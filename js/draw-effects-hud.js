@@ -131,7 +131,7 @@ function drawProjBase(p) {
     }
     ctx.restore();
   } else if (p.type === 'homing' || p.type === 'rain') {
-    const y = GROUND - p.y, rad = ((p.big ? p.r * 1.7 : 22) + Math.sin(globalT * 0.7 + p.idx) * 2) * Math.min(1, p.t / 8); // (the Thunder Ball drawn as big as it hits)
+    const y = GROUND - p.y, rad = ((p.big ? p.r * 1.7 : 22) + Math.sin(globalT * 0.7 + (p.idx || 0)) * 2) * Math.min(1, p.t / 8); // (the Thunder Ball drawn as big as it hits)
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     const g = ctx.createRadialGradient(p.x, y, 1, p.x, y, rad + 1);
     if (p.qi) { g.addColorStop(0, 'rgba(240,255,255,.95)'); g.addColorStop(0.35, 'rgba(125,235,255,.85)'); g.addColorStop(1, 'rgba(40,160,255,0)'); }
@@ -449,7 +449,8 @@ function drawFrameData() { // training: each fighter's last attack — 発生, �
     const left = i === 0, x = left ? 30 : W - 30, y = H - 30, w = 420;
     const adv = d.res == null ? (f.state === 'attack' || projs.some(p => p.owner === f && !p.dead) ? '' : L('miss', '空振り')) // (a shot still flying: not a miss yet)
       : `${d.res === 'block' ? L('Guard', 'ガード') : d.res === 'armor' ? L('Armor', 'アーマー') : L('Hit', 'ヒット')} ${d.wait ? '…' : typeof d.adv === 'number' ? sign(d.adv) : { launch: L('launch', '打ち上げ'), stun: L('stun', '気絶'), kd: L('down', 'ダウン'), gb: L('guard break', 'ガードブレイク') }[d.adv] || ''}`;
-    const nums = `${L('Startup', '発生')} ${d.su != null ? d.su + 'F' : '—'}   ${L('Active', '持続')} ${d.act != null ? d.act : '—'}   ${L('Recovery', '硬直')} ${d.rec != null ? d.rec : '—'}`;
+    const fr = v => v != null ? v + 'F' : '—'; // (every figure in frames; the live ones are measured from what the attack really did: see fdMeasure)
+    const nums = `${L('Startup', '発生')} ${fr(d.su)}   ${L('Active', '持続')} ${fr(d.act)}   ${L('Recovery', '硬直')} ${fr(d.rec)}`;
     ctx.save(); ctx.fillStyle = 'rgba(8,6,26,.66)'; rr(left ? x - 8 : x - w + 8, y - 34, w, 44, 8); ctx.fill();
     ctx.textAlign = left ? 'left' : 'right'; ctx.textBaseline = 'alphabetic';
     ctx.font = `600 13px 'Rajdhani', 'Segoe UI', system-ui, sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillText(`${nm(f.ch)} · ${moveName(d.label)}`, x, y - 18);
@@ -524,6 +525,7 @@ function drawSuperFX(front) {
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, cy, 260, 0, Math.PI * 2); ctx.fill();
     return;
   }
+  if (f.key === 'ninja' && typeof isSpec === 'function' && isSpec(f)) return; // (Kuro's supers: no name banner)
   const a = Math.min(1, t / 6, sf.t / 6);
   ctx.save(); ctx.globalAlpha = a;
   ctx.fillStyle = f.ch.bannerCol;

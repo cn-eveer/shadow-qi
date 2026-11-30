@@ -200,7 +200,7 @@ function trainingUpkeep() {
     const hurt = f.state === 'hitstun' || f.state === 'knock' || f.state === 'down' || f.state === 'getup' || f.state === 'roll' || f.state === 'slashed' || f.state === 'recover' || f.state === 'blockstun' || f.state === 'gbreak';
     f.calm = hurt ? 0 : f.calm + 1;
     if (f.calm > 40 && f.hp < 1000 && !(f.healT > 0) && f.ch.possess !== 'double') f.hp = Math.min(1000, f.hp + 10); // health comes back naturally once they're left alone (0 to full in under two seconds) — not Tanaka in double possession: it eats his health
-    if (game.mpFull && f.state !== 'attack' && f.meter < 100) f.meter = Math.min(100, f.meter + 0.5); // and MP fills steadily for both (0 to full in about three seconds; M turns it off)
+    if (game.mpFull && f.state !== 'attack' && f.meter < (f.ch.meterMax || 100)) f.meter = Math.min(f.ch.meterMax || 100, f.meter + 0.5); // and MP fills steadily for both (0 to full in about three seconds; M turns it off)
   }
   updateTrack();
 }
@@ -260,6 +260,7 @@ function step() {
   for (const f of fighters) if (f.golem) golemSeparate(f, other(f)); // (Hohen's golem and the opponent never stand inside each other)
   checkHits(a, b); checkHits(b, a);
   updateProjs(); FX_OWNER = null;
+  if (game.sideF === game.frame) bodyKeep(a, b); // (every fighter's body box: still apart, still on their own sides)
   fighters.forEach(updatePose);
   if (game.training) trainingUpkeep();
   if (game.training && !game.demo) fdWatch();
@@ -300,7 +301,7 @@ function fightTick() {
     if (!(game.freeze > 0) && f.tw && f.tw[2] && f.pose) { let d = 0; for (const k of PK) d = Math.max(d, Math.abs(f.pose[k] - f.tw[2][k])); f.stillN = f.state === 'attack' && d < 0.3 ? (f.stillN || 0) + 1 : 0; }
     f.tw = [f.x, f.y, f.pose, f.hipUp || 0]; } // (where everyone was before this step: drawing blends from here)
   if (!game.superFlash) { FX_OWNER = game.flood ? game.flood.owner : null; floodTick(); FX_OWNER = null; } // (the flood runs on every frame of the fight, hit-stop included; its bubbles and splashes are its kappa's colour)
-  if (!game.superFlash) for (const f of fighters) loopGuardTick(f);
+  if (!game.superFlash) for (const f of fighters) { loopGuardTick(f); liftCapTick(f); }
   updateParts();
   if (game.shake > 0) { game.shake *= 0.86; if (game.shake < 0.3) game.shake = 0; }
   if (game.superFlash) {

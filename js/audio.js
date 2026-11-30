@@ -2,7 +2,7 @@
 /* ================= audio ================= */
 // Everything is synthesised on the fly with Web Audio: no sound files.
 // Master chain: sound effects and music → compressor → limiter → speakers, with a long stereo hall reverb on a send.
-let AC = null, sound = true, noiseBuf = null, music = true, BUS = null, REV = null, MUS = null, musTimer = null, SAT = null, VIB = null, CHOIR_M = null, CHOIR_S = null;
+let AC = null, sound = false /* (off by default: the Sound button turns it on) */, noiseBuf = null, music = true, BUS = null, REV = null, MUS = null, musTimer = null, SAT = null, VIB = null, CHOIR_M = null, CHOIR_S = null;
 function initAudio() {
   if (AC) { if (AC.state !== 'running') AC.resume(); if (music && sound && !musTimer) musicStart(); return; }
   const Ctor = window.AudioContext || window.webkitAudioContext;

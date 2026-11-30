@@ -780,7 +780,7 @@ WIN.alchemist = {
 };
 // joining the roster
 Object.assign(DIVE_STRIKE, { alchemist: 'Falling Stone', alchemistFused: 'Boulder Dive' }); // (↓ + U in the air)
-CHAR_ORDER.push('alchemist'); DEMO_VS.alchemist = 'ninja'; GHOST_TINT.alchemist = new Proxy({}, { get: () => '#e8f4ff' });
+if (!HIDDEN_CHARS.has('alchemist')) CHAR_ORDER.push('alchemist'); DEMO_VS.alchemist = 'ninja'; GHOST_TINT.alchemist = new Proxy({}, { get: () => '#e8f4ff' });
 // sample combos: one quick and one long for each way the three of them can stand — the golem in front of him or behind the opponent,
 // Hohen close in or far back — then the super, the armour and the stone skin
 const ALCHEMIST_DEMOS = [
@@ -898,3 +898,15 @@ const FUSED_ROUTES = [ // what the CPU plays in the golem armour (like Tetsu's r
   { name: 'Armour: boulder toss', vs: 'route', cpu: { min: 130, max: 260, fused: true }, steps: [S('→ → + I', 'start', { btn: 'hp', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
 ];
 DEMOS.alchemist = [...ALCHEMIST_DEMOS, ...FUSED_ROUTES]; COMBO_SET.alchemist = ALCHEMIST_DEMOS.filter(d => d.vs !== 'self'); PUNISH_SET.alchemist = ALCHEMIST_DEMOS.filter(d => d.vs === 'self');
+
+// Hohen's ground strings: the golem's blow uses the same hit-stun as any other string hit — counted from his own remaining frames, +5 on
+// a hit (+3 for a heavy, their recovery counted in) and STRING_GUARD_MAX when guarded — not a fixed stun of its own (which left him far ahead, even on guard)
+{ const base = golemHit; golemHit = function (f, o, h, hb, hu) {
+    const mv = f.state === 'attack' && f.move;
+    if (mv && !mv.air && !mv.jug && !mv.super && f.y <= 0 && (mv.chain || mv.chainDepth) && mv.startup < 900) {
+      const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - f.mf), heavy = mv.str === 1 || h.heavy;
+      const fin = h.launch || h.kd || h.stunT || h.bounce; // (a finisher that launches, knocks down or stuns keeps its own: those are already minus on a guard)
+      if (!fin) h = { ...h, stun: Math.max(MIN_HITSTUN, left + (heavy ? 3 : 5)), bstun: Math.min(h.bstun != null ? h.bstun : 99, Math.max(4, left + STRING_GUARD_MAX)) };
+    }
+    return base.call(this, f, o, h, hb, hu);
+  }; }

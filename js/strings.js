@@ -24,9 +24,9 @@ const STRINGS = {
     //  K:     the final blow, a high: guard the low 4th crouching and it passes over; slow, out a long time and slow to recover;
     //         guarded standing, a fast attack punishes it from up close
     n2: SG('p', 'Kunai Slash', 'slashW', 'slash', { fixedFrames: true, guardGap: 12, startup: 4, active: 6, recovery: 12, advHit: 14, advBlock: -2, blade: true, trail: { cx: 15, cy: 105, r: 70, a0: 70, a1: -30, col: '225,235,255' } }),
-    n3: SG('p', 'Reverse Slash', 'slash', 'kReverse', { fixedFrames: true, str: 1, dmg: 40, pre: 10, guardGap: 12, startup: 6, active: 6, recovery: 18, advHit: 14, advBlock: -5, hitbox: [20,98,55,140], blade: true, trail: { cx: 15, cy: 110, r: 70, a0: -30, a1: 70, col: '225,235,255' } }),
+    n3: SG('p', 'Reverse Slash', 'slash', 'kReverse', { fixedFrames: true, str: 1, dmg: 40, pre: 4, /* (was 10: a long pause in the string) */ guardGap: 12, startup: 6, active: 6, recovery: 18, advHit: 14, advBlock: -5, hitbox: [20,98,55,140], blade: true, trail: { cx: 15, cy: 110, r: 70, a0: -30, a1: 70, col: '225,235,255' } }),
     n4: SG('p', 'Shadow Step', 'crouch', 'cPunch', { fixedFrames: true, startup: 3, active: 6, recovery: 10, advBlock: 0, /* (−6 with the guard stall: safe even against an 8F jab) */ low: true, hitbox: [15,105,0,42], launch: true, launchVy: 9, trip: true, blade: true, step: 10, speedFx: true }),
-    nF: SF('k', 'Shadow Crescent', 'spinW', 'roundhouse', { fixedFrames: true, pre: 8, startup: 10, active: 9, recovery: 24, advBlock: -6, /* (−12 once the guard stall is added) */ bpush: 3.5, noFiveLag: true, spin: [3, 9], hitbox: [15,105,112,175], high: true, // (a high: it passes over someone crouching)
+    nF: SF('k', 'Shadow Crescent', 'spinW', 'roundhouse', { fixedFrames: true, pre: 4, /* (was 8) */ startup: 10, active: 9, recovery: 24, advBlock: -6, /* (−12 once the guard stall is added) */ bpush: 3.5, noFiveLag: true, spin: [3, 9], hitbox: [15,105,112,175], high: true, // (a high: it passes over someone crouching)
       dmg: 88, hitstop: 16, gdrain: 26, kdVx: 17, kdVy: 10, push: 6, // a heavy blow: hits hard, freezes the screen longer, sends them flying, tears into a guard
       trail: { cx: 0, cy: 80, r: 120, a0: -80, a1: 70, col: '190,150,255' },
       onFrame(f, o, mf) { if (mf === f.move.startup + 1) { sfx('swing'); game.shake = Math.max(game.shake, 4); const x = f.x + f.facing * 70, y = GROUND - f.y - 90; parts.push({ type: 'ring', x, y, r: 10, vr: 7, life: 14, max: 14, col: '190,150,255' }); for (let i = 0; i < 8; i++) parts.push({ type: 'speed', x, y: y + rnd(-30, 30), vx: f.facing * rnd(6, 11), vy: rnd(-1, 1), life: 10, max: 10, col: '190,150,255' }); }
@@ -35,7 +35,7 @@ const STRINGS = {
     nE: SF('k', 'Crescent Kick', 'kickW', 'highKick', { dmg: 50, trail: { cx: 0, cy: 62, r: 78, a0: -45, a1: 95, col: '190,150,255' } }),
     nl2: SG('k', 'Sweep Slash', 'crouch', 'lowKick', { low: true, blade: true, hitbox: [20,90,8,44], recovery: 16, advBlock: -6 }), // J, J: slow to recover (16, 12 after his faster recovery) and −6 when guarded: a low that can be punished
     nlE: SF('k', 'Shadow Snap Kick', 'kickW', 'midKick', { step: 8, hitbox: [15,100,45,130], kdVy: 5 }), // J, J, K / J, K: low, low… then a mid (guard the lows crouching and this one hits)
-    nD: SF('k', 'Shadow Reaper', 'crouch', 'sweep', { fixedFrames: true, pre: 6, startup: 10, active: 7, recovery: 22, advBlock: -6, /* (−12 with the guard stall) */ noFiveLag: true, low: true, step: 8, hitbox: [0,105,0,34], kd: true, kdVx: 6, kdVy: 6 }), // U, U, ↓ + K: the low ending (U, U, K drops from above instead)
+    nD: SF('k', 'Shadow Reaper', 'crouch', 'sweep', { fixedFrames: true, pre: 3, /* (was 6) */ startup: 10, active: 7, recovery: 22, advBlock: -6, /* (−12 with the guard stall) */ noFiveLag: true, low: true, step: 8, hitbox: [0,105,0,34], kd: true, kdVx: 6, kdVy: 6 }), // U, U, ↓ + K: the low ending (U, U, K drops from above instead)
     jPalm: SJ('p', 'Rising Kunai Slash', 'jabW', 'kunaiRise', { blade: true, trail: { cx: 10, cy: 90, r: 80, a0: -30, a1: 90, col: '225,235,255' } }),
     jElbow: SJ('p', 'Twin Kunai', 'slashW', 'slash', { blade: true, multi: 2, interval: 3, dmg: 14, lastDmg: 16 }),
     jUpper: SJ('p', 'Shadow Upper', 'uppercutW', 'uppercut', { speedFx: true, dmg: 30, jugVy: 8 }),
@@ -955,7 +955,7 @@ function updateProjs() {
       if (overlap(hb, hu)) {
         const pr = applyHit(p.owner, tgt, { dmg: p.dmg, stun: p.stun, bstun: p.bstun, push: p.push, kd: !!p.kd, type: 'mid', chip: !!p.chip, hitstop: p.hitstop, height: p.height,
           proj: true, str: p.kd ? 2 : 1, superHit: !!p.superHit, gMul: p.gMul, low: !!p.lowHit, overhead: !!p.overhead, kdVx: p.kdVx, kdVy: p.kdVy, jugVy: p.jugVy, fixedLift: !!p.fixedLift, launch: !!p.launch, launchVy: p.launchVy, bounce: !!p.bounce, stunT: p.stunT, stunKind: p.stunKind, gdrain: p.type === 'shuriken' || p.type === 'homing' ? 5 : p.juggle ? 4 : 8,
-          label: p.type === 'pfist' ? (p.superHit ? 'Crystal Storm' : 'Crystal Shard') : p.type === 'shuriken' ? 'Shuriken' : p.type === 'homing' ? 'Lightning Ball' : p.type === 'wave' ? 'Earth Stomp' : p.type === 'rain' ? (p.qi ? 'Qi Spiral' : 'Lightning Rain') : p.type === 'qi' ? 'Qi Blast' : p.relay ? 'Clone Relay' : p.juggle ? 'Shadow Army' : 'Shadow Clone' }, Math.sign(p.vx) || p.dir, hb, hu);
+          label: p.label ? p.label : p.type === 'pfist' ? (p.superHit ? 'Crystal Storm' : 'Crystal Shard') : p.type === 'shuriken' ? 'Shuriken' : p.type === 'homing' ? 'Lightning Ball' : p.type === 'wave' ? 'Earth Stomp' : p.type === 'rain' ? (p.qi ? 'Qi Spiral' : 'Lightning Rain') : p.type === 'qi' ? 'Qi Blast' : p.relay ? 'Clone Relay' : p.juggle ? 'Shadow Army' : 'Shadow Clone' }, Math.sign(p.vx) || p.dir, hb, hu);
         p.dead = true;
         if (p.type === 'clone') puff(p.x, 70);
         if (p.army) p.armyRes = pr;
@@ -989,3 +989,12 @@ function updateProjs() {
   for (let i = projs.length - 1; i >= 0; i--) if (projs[i].dead) projs.splice(i, 1);
 }
 
+
+// string hits on the ground: no special hit-stun of their own — +5 on a hit for a light hit, +3 for a heavy one, as the training counter
+// shows it (the opponent's recovery after the hit-stun counted in), and always minus when guarded
+const STRING_GUARD_MAX = -2; // (a guarded string hit leaves its user at least this far behind)
+{ const base = chainMove; chainMove = function (id, f) {
+    const mv = base.apply(this, arguments);
+    if (mv && !mv.air && !mv.jug && f && f.y <= 0) { mv.hitAdv = mv.str === 1 ? 3 : 5; /* (hitAdv: the advantage itself, recovery included — see fixAdv) */ mv.advBlock = Math.min(mv.advBlock != null ? mv.advBlock : 0, STRING_GUARD_MAX); }
+    return mv;
+  }; }
