@@ -11,7 +11,8 @@ Object.assign(POSES, {
   tsGathL: {t:14,a1u:40,a1l:120,a2u:10,a2l:110,l1u:30,l1l:-20,l2u:-30,l2l:-60},
   tsChamberK: {t:-10,a1u:60,a1l:140,a2u:20,a2l:120,l1u:115,l1l:10,l2u:-6,l2l:-4},
   tsSlide: {t:22,a1u:80,a1l:120,a2u:30,a2l:115,l1u:70,l1l:-10,l2u:-35,l2l:-60},
-  tsU: {t:14,a1u:58.3,a1l:115.1,a2u:35,a2l:120,l1u:58,l1l:4,l2u:-28,l2l:-52},
+  tsU: {t:20,a1u:97,a1l:93,a2u:-55,a2l:-85,l1u:64,l1l:4,l2u:-54,l2l:-16}, // the Qi Jab: a long, level straight punch, the body thrown into it
+  tsUW: {t:-16,a1u:-38,a1l:28,a2u:82,a2l:104,l1u:58,l1l:0,l2u:-38,l2l:-12}, // its wind-up: the fist pulled right back to the hip, the other hand up as a guard, leaning back
   tsJ: {t:-18,a1u:70,a1l:140,a2u:25,a2l:120,l1u:125,l1l:95,l2u:-2,l2l:-6},
   tsI: {t:26,a1u:94.6,a1l:111,a2u:-40,a2l:40,l1u:70,l1l:8,l2u:-40,l2l:-62},
   tsK: {t:-20,a1u:120,a1l:165,a2u:-45,a2l:-20,l1u:128,l1l:118,l2u:-2,l2l:-6},
@@ -85,7 +86,7 @@ Object.assign(POSES, {
 });
 { const PB = PAGE_POSES.brawler = PAGE_POSES.brawler || {}, C = SPEC_CFG.brawler;
   C.idle = 'tsStance'; C.crouch = 'tsCrouch';
-  Object.assign(PB, { U: [['tsGathL', 'tsU']], J: [['tsChamberK', 'tsJ']], I: [['tsGath', 'tsI']], K: [['tsChamberK', 'tsK']],
+  Object.assign(PB, { U: [['tsUW', 'tsU']], J: [['tsChamberK', 'tsJ']], I: [['tsGath', 'tsI']], K: [['tsChamberK', 'tsK']],
     '↓ + U': [['tsCrouch', 'tsdU']], '↓ + J': [['tsCrouch', 'tsdJ']], '↓ + I': [['tsCrouch', 'tsdI']], '↓ + K': [['tsCrouch', 'tsdK']],
     'U, I': [['tsGathL', 'tsU'], ['tsCrouch', 'tsUp']], 'K, K': [['tsChamberK', 'tsK'], ['tsChamberK', 'tsHeel']],
     '→ → + U': [['tsSlide', 'tsMeteor1'], ['tsCrouch', 'tsMeteor2']], '→ → + I': [['tsSlide', 'tsDrive']], '→ → + K': [['tsSlide', 'tsShoulder'], ['tsShoulder', 'tsBurst']],

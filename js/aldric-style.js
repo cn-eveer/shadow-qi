@@ -229,7 +229,7 @@ const AL_OATH = { refill: 0.3, cost: 0.5, adv: 3 };
   return mv; }; }
 { const base = update; update = function (f, o, inp) {
   if (f && f.key === 'paladin' && isSpec(f)) {
-    if (f.kAwake > 0) { if (!['blockstun', 'gbreak'].includes(f.state)) f.guard = Math.min(100, f.guard + AL_OATH.refill); f.guardIdle = Math.max(f.guardIdle || 0, 46); }
+    if (f.kAwake > 0) { if (!['blockstun', 'gbreak'].includes(f.state) && !(f.aegisT > 0)) f.guard = Math.min(100, f.guard + AL_OATH.refill); /* (not while the Aegis is up: it has to pay for itself) */ f.guardIdle = Math.max(f.guardIdle || 0, 46); }
     if (f.shieldOut && !projs.some(p => p.owner === f && p.type === 'alshield' && !p.dead)) f.shieldOut = false; // (the thrown shield is back on his arm)
   }
   return base.apply(this, arguments); }; }
@@ -246,7 +246,7 @@ const AL_OATH = { refill: 0.3, cost: 0.5, adv: 3 };
   return r; }; }
 
 // ---------- the shots: ← → + U the Light Wave (a crescent of light), ← → + I the Shield Throw (the shield flung out, spinning) ----------
-const ALT_SHOT = { alLightWave: { l: 'Light Wave', h: 'mid', su: 18, rc: 20, g: -2, ht: 3, dm: 32 }, alShieldThrow: { l: 'Shield Throw', h: 'mid', su: 22, rc: 22, g: -3, ht: 2, dm: 46 } };
+const ALT_SHOT = { alLightWave: { l: 'Light Wave', h: 'mid', su: 18, rc: 20, g: 6, ht: 10, dm: 32 }, alShieldThrow: { l: 'Shield Throw', h: 'mid', su: 22, rc: 22, g: 8, ht: 12, dm: 46 } };
 for (const e of Object.values(ALT_SHOT)) { SPEC.paladin.HT[e.l] = e.h; SPEC_SHOT[e.l] = { hit: e.ht, blk: e.g, kd: false }; }
 function alShotPose(f, mf) { const mv = f.move, S = mv.startup, P_ = POSES[mv.pose], W_ = POSES[mv.wind], h = Math.max(1, S * 0.6); if (mf > S + 8) return null; if (mf >= S) return P_;
   return mf < h ? lerpPose(f.prevPose || W_, W_, ease(mf / h)) : lerpPose(W_, P_, ease(clamp((mf - h) / Math.max(1, S - h), 0, 1))); }
@@ -256,8 +256,8 @@ function alShotMove(id) { const e = ALT_SHOT[id], wave = id === 'alLightWave';
     onFrame(f, o, mf) { f.vx = 0; const S = f.move.startup;
       if (mf === 2) sfx('draw');
       if (mf === S) { sfx(wave ? 'slash' : 'throw'); game.shake = Math.max(game.shake, 2);
-        if (wave) spawnPJ(f, 'alwave', { x: f.x + f.facing * 56, y: 98, vx: f.facing * 11, life: 50, r: 28, label: e.l, dmg: e.dm, stun: 16, bstun: 8, push: 1.2, hitstop: 7, chip: true, height: 'mid', gdrain: 6 });
-        else { f.shieldOut = true; spawnPJ(f, 'alshield', { x: f.x + f.facing * 50, y: 100, vx: f.facing * 14, life: 36, r: 30, label: e.l, dmg: e.dm, stun: 20, bstun: 12, push: 1.5, hitstop: 8, chip: true, height: 'mid', gdrain: 10 }); } } } };
+        if (wave) spawnPJ(f, 'alwave', { x: f.x + f.facing * 56, y: 98, vx: f.facing * 11, life: 50, r: 28, label: e.l, dmg: e.dm, stun: 24, bstun: 14, push: 1.2, hitstop: 7, chip: true, height: 'mid', gdrain: 6 });
+        else { f.shieldOut = true; spawnPJ(f, 'alshield', { x: f.x + f.facing * 50, y: 100, vx: f.facing * 14, life: 36, r: 30, label: e.l, dmg: e.dm, stun: 28, bstun: 18, push: 1.5, hitstop: 8, chip: true, height: 'mid', gdrain: 10 }); } } } };
 }
 { const base = drawProjBase; drawProjBase = function (p) {
   if (p.type === 'alshield') return base.call(this, { ...p, type: 'aegis' }); // (the thrown shield, spinning edge over edge)

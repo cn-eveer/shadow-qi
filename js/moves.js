@@ -335,8 +335,8 @@ function specialMoveBase(id) {
     // ----- Mei -----
     case 'staffThrow': return { id, label: 'Staff Boomerang', pre: 4, startup: 10, active: 2, recovery: 18, wind: 'thrustW', pose: 'thrust', proj: 'staffBoom', limit: 1, // ← → + U: the staff spins out like a boomerang and comes back
       onFrame(f, o, mf) { if (mf === f.move.startup) spawnStaffBoom(f, 'boom'); } };
-    case 'staffWhirl': return { id, label: 'Staff Whirlwind', pre: 4, startup: 12, active: 2, recovery: 18, wind: 'staffSwingW', pose: 'thrust', proj: 'staffBoom', limit: 1, // ← → + I: thrown spinning, it whirls in front of her for three hits
-      onFrame(f, o, mf) { if (mf === f.move.startup) spawnStaffBoom(f, 'triple'); } };
+    case 'staffWhirl': return { id, label: 'Staff Whirlwind', pre: 4, startup: 12, active: 2, recovery: 18, wind: 'staffLowW', pose: 'staffSwingUp', proj: 'staffBoom', limit: 1, // ← → + I: thrown spinning from low, it curves up like an uppercut and launches them
+      onFrame(f, o, mf) { if (mf === f.move.startup) spawnStaffBoom(f, 'rise'); } };
     case 'extendStaff': return { id, label: 'Extending Staff', startup: 11, active: 6, recovery: 18, wind: 'thrustW', pose: 'thrust', staffExt: 170, speedFx: true, spinWind: true,
       hitbox: [30,320,82,122], dmg: 62, stun: 20, bstun: 12, push: 7, type: 'mid', hitstop: 9, gdrain: 10,
       onFrame(f, o, mf) { if (mf === 11) { sfx('slash'); parts.push({ type: 'streak', x: 0, x0: f.x + f.facing * 60, x1: f.x + f.facing * 320, y: GROUND - f.y - 100 * f.ch.scale, life: 10, max: 10 }); } } };
@@ -550,12 +550,12 @@ function specialMoveBase(id) {
     // ← ← + J: Aegis. A dome of light closes around him and stops everything, from the front, from behind and from above; it lasts four seconds, no holding,
     // and he moves, jumps and attacks freely inside it. The casting is the only opening (hit him then: counter). It feeds on his guard meter
     // (a little every moment, more for each hit); if the meter runs out, his guard breaks and the dome goes
-    case 'plAegis': return { id, label: 'Aegis', startup: 14, active: 1, recovery: 8, wind: 'pCounter', pose: 'pCounter', aegis: true,
+    case 'plAegis': return { id, label: 'Aegis', startup: 8, active: 1, recovery: 8, wind: 'pCounter', pose: 'pCounter', aegis: true,
       onFrame(f, o, mf) {
         f.vx = 0;
         if (mf === 3) sfx('charge');
-        if (mf < 14 && mf % 3 === 0) parts.push({ type: 'ring', x: f.x, y: GROUND - f.y - 100, r: 70 - mf * 4, vr: -1, life: 6, max: 6, col: '190,225,255' }); // casting: the light gathers (hit him now: counter)
-        if (mf === 14) { sfx('orb'); if (!(f.aegisT > 0)) { f.aegisT = 240; f.aegisHitT = null; f.aegisFloor = Math.max(0, f.guard - AEGIS_COST); } } // (not again while it's up) (it may use 40% of the guard meter, no more)
+        if (mf < 8 && mf % 2 === 0) parts.push({ type: 'ring', x: f.x, y: GROUND - f.y - 100, r: 70 - mf * 7, vr: -1, life: 6, max: 6, col: '190,225,255' }); // casting: the light gathers (hit him now: counter)
+        if (mf === 8) { sfx('orb'); if (!(f.aegisT > 0)) { f.aegisT = 240; f.aegisHitT = null; f.aegisN = 0; f.aegisFloor = Math.max(0, f.guard - AEGIS_COST); } } // (not again while it's up) (it may use 40% of the guard meter, no more)
       } };
     // super: Sanctuary. He plants the sword and a dome of light swells around him: caught inside, they're held and burned
     // again and again while his guard refills and his wounds close, then the dome bursts

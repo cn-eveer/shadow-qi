@@ -4,6 +4,17 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.6.2', date: '2026-12-01', notes: [
+    { g: 'アルドリック', items: [
+      '攻撃のダメージを20%下げた',
+      'イージスを弱く（2回で壊れる）、発動を速く（8F）。つかみはイージスを通る。パワーアップ中はイージス中のガード回復が止まる',
+      '←→+U・←→+Iがのけぞり・ガード硬直が長く、ガードされても有利に',
+    ] },
+    { g: 'その他', items: [
+      'メイ：←→+I（旋風棍）を復活。低い位置から投げた棍がアッパーのように上へ曲がって飛び、当たると打ち上げ',
+      'テツ：Uの動きを見やすく（引きの構えとまっすぐな突き、突きのエフェクト）',
+    ] },
+  ] },
   { v: '1.6.1', date: '2026-12-01', notes: [
     { g: '新キャラ調整', items: [
       'アルドリックとジェシーをクロたちと同じシステムに刷新し、選択画面に復帰',

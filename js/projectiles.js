@@ -418,7 +418,7 @@ function verdictPillar(f, o, last) { // one brand bursts: a pillar of light come
 // Bastion March finisher: the shield flies out spinning, hits up to three times and comes back to his hand
 function spawnStaffBoom(f, mode) { // Mei throws her staff: 'boom' spins out and back (a hit each way), 'triple' whirls out in front for three hits, then comes back
   f.staffOut = true;
-  projs.push({ id: ++serial, type: 'staffBoom', mode, owner: f, x: f.x + f.facing * 50, y: 100, vx: f.facing * (mode === 'boom' ? 19 : 30), vy: 0, dir: f.facing, hits: 0, last: -99, life: 170, t: 0, outT: mode === 'boom' ? 28 : 55 }); // (the whirlwind flies up to 7/10 of the stage)
+  projs.push({ id: ++serial, type: 'staffBoom', mode, owner: f, x: f.x + f.facing * 50, y: 100, vx: f.facing * (mode === 'boom' ? 19 : mode === 'rise' ? 20 : 30), vy: 0, dir: f.facing, hits: 0, last: -99, life: 170, t: 0, outT: mode === 'boom' ? 28 : mode === 'rise' ? 32 : 55 }); // ('rise': thrown low, it curves up like an uppercut) // (the whirlwind flies up to 7/10 of the stage)
   sfx('throw');
 }
 function staffBack(f) { // she grabs her staff back (it vanishes from the air)

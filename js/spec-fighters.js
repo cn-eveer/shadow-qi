@@ -40,7 +40,7 @@ const SPEC_CFG = {
   // ---------------- Tetsu (brawler): Bajiquan qi master ----------------
   brawler: {
     idle: 'teIdle', crouch: 'teCrouch', aura: '255,215,90', power: ['SUPER SAIYAN', 'スーパーサイヤ'],
-    normals: { U: { pose: 'teU', wind: 'teGathL' }, J: { pose: 'teJ', wind: 'teGathL' }, I: { pose: 'teI', wind: 'teGath' }, K: { pose: 'teK', wind: 'teGath' },
+    normals: { U: { pose: 'teU', wind: 'teUW' }, J: { pose: 'teJ', wind: 'teGathL' }, I: { pose: 'teI', wind: 'teGath' }, K: { pose: 'teK', wind: 'teGath' },
       dU: { pose: 'ted_U', wind: 'teCpG' }, dJ: { pose: 'ted_J', wind: 'teCpG' }, dI: { pose: 'ted_I', wind: 'teDPW', inv: [0, 12] }, dK: { pose: 'ted_K', wind: 'teSwpC' } },
     air: { p0: { pose: 'teap0G', poseA: 'teap0A', wind: 'teAjC' }, k0: { pose: 'teak0G', poseA: 'teak0A', wind: 'teAkC' }, p1: { pose: 'teap1G', poseA: 'teap1A', wind: 'teAhW' }, k1: { pose: 'teak1G', poseA: 'teak1A', wind: 'kuAeW' } }, meteor: ['kuMeteorC', 'kuMeteor'],
     strings: { 'U, I': ['tUp'], 'K, K': ['tAxe2'] },
@@ -75,6 +75,7 @@ const SPEC_CFG = {
     stringPose: { mUp: ['staffLowW', 'staffSwingUp'], mSwing2: ['slamW', 'staffSlam'] },
     tech: {
       '← → + U': { id: 'staffThrow', slot: 'bf:lp', mode: 'shot' },
+      '← → + I': { id: 'staffWhirl', slot: 'bf:hp', mode: 'shot' }, // (the staff thrown from low, curving up like an uppercut)
       '→ → + U': { id: 'mCloudRush', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'cloudSit', poses: ['staffJab', 'staffSwingUp'], winds: ['staffJabW', 'staffLowW'] },
       '→ → + I': { id: 'mLunge', slot: 'fPH', mode: 'seq', go: 'dash', goPose: 'thrustW', poses: ['thrust'], winds: ['thrustW'] },
       '→ → + K': { id: 'mCloudDive', slot: 'fKH', mode: 'seq', go: 'leap', floor: true, goPose: 'cloudSit', poses: ['staffSlamAir', 'staffSlam'], winds: ['slamWAir', 'slamW'] },

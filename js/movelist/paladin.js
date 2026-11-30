@@ -20,15 +20,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Air Pommel / Air Knee / Air Cleave / Air Shield Drop<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
           <tr><td>Smiting Dive<small>Mid. The sword driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Shield Drop<small>Mid. The shield dropped on them from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Light Wave<small>Mid. 18F · −2 guarded · +3 on hit. A crescent of light across the stage.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Shield Throw<small>Mid. 22F · −3 guarded · +2 on hit. The shield flung out, spinning (it is off his arm while it flies).</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Light Wave<small>Mid. 18F · +6 guarded · +10 on hit. A crescent of light across the stage; long hit-stun and guard-stun, so he is ahead after it.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Shield Throw<small>Mid. 22F · +8 guarded · +12 on hit. The shield flung out, spinning (it is off his arm while it flies).</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Rampart Charge<small>Mid. 22F · −10 guarded · knockdown. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Judgement Thrust<small>Mid. 20F · −14 guarded · launches. A lunging thrust with a blade of light.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Crouching Slash<small>Low. 24F · −13 guarded · bounces them. He runs in low and cuts at their legs.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Crusader Leap<small>Mid. 30F · −15 guarded · bounces them. A heavy leap; he crashes down sword first.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Bulwark Parry<small>A shield parry from the 5th frame for 14 frames. A blow from the front is caught and he shoves them far away, unhurt. Works even while guarding.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Riposte Parry<small>The same quick parry, answered with a riposte (60 damage, knockdown).</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Aegis<small>A sphere of light stops everything, from the front, behind and above, for four seconds; he moves and attacks freely inside it. It uses 40% of his guard meter, each hit wears it down much faster (a quarter of the damage gets through). After a short cast (hit him then for a counter hit).</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Aegis<small>A sphere of light stops everything, from the front, behind and above, for four seconds; he moves and attacks freely inside it. It uses 40% of his guard meter, and it holds only two hits before it breaks (a quarter of the damage gets through). Grabs go through it. The power-up's guard refill is off while it is up. A very short cast, 8 frames (hit him then for a counter hit).</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Rising Parry<small>A low parry from the 8th frame: he crouches with the shield down. A low caught from the front is answered with a rising strike that launches (46).</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Oath of Light (power-up, 1 bar)<small>A long, unguarded gathering (56F): a hit stops it. For 10 s a halo wards him: his guard meter refills fast (about 18 a second), each guarded hit costs him half as much, his blows are 3 frames less punishable on guard, and all his blows do 1.25× health damage (not more guard-meter damage).</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Desperate Shield Charge (35% guard meter)<small>Mid. 15F · −22 guarded · launches (60). Costs guard meter, not MP. Armored from the first frame through the hit. Can be thrown out of any recovery, a walk or a dash, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
@@ -81,15 +81,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>空中柄打ち／空中膝／空中大斬り／空中盾落とし<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
           <tr><td>裁きの急降下<small>中段。空中から剣を突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
           <tr><td>盾落とし<small>中段。空中から盾を落とす：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
-          <tr><td>光波<small>中段。18F・ガード−2・ヒット+3。光の三日月が画面を飛ぶ。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>盾投げ<small>中段。22F・ガード−3・ヒット+2。盾を回転させて投げる（飛んでいる間は腕から外れる）。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>光波<small>中段。18F・ガード+6・ヒット+10。光の三日月が画面を飛ぶ。のけぞり・ガード硬直が長く、当たったあとはアルドリックが有利。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>盾投げ<small>中段。22F・ガード+8・ヒット+12。盾を回転させて投げる（飛んでいる間は腕から外れる）。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>城壁突撃<small>中段。22F・ガード−10・ダウン。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>裁きの突き<small>中段。20F・ガード−14・打ち上げ。光の刃をのばす突進突き。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>しゃがみ斬り<small>下段。24F・ガード−13・バウンド。低く駆け込み足元を斬る。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>聖戦の跳躍<small>中段。30F・ガード−15・バウンド。重い跳躍から剣ごと落下する。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>盾受け流し<small>5フレ目から14フレ続く盾の構え。正面の攻撃を受けると遠くへ突き放す（ダメージなし）。ガード中にも出せる。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>リポスト受け流し<small>同じ素早い受け流しから、リポストで反撃（60ダメージ・ダウン）。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>イージス<small>光の球が正面・背後・上からのすべての攻撃を4秒間止め、その中で自由に動き攻撃できる。ガードゲージの4割を使い、攻撃を受けるたびに大きく減る（ダメージの4分の1は通る）。発動に少し時間がかかる（その間に攻撃されるとカウンター）。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>イージス<small>光の球が正面・背後・上からのすべての攻撃を4秒間止め、その中で自由に動き攻撃できる。ガードゲージの4割を使い、2回攻撃を受けると壊れる（ダメージの4分の1は通る）。つかみは通る。パワーアップ中のガード回復はイージス中は止まる。発動は8Fと短い（その間に攻撃されるとカウンター）。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>突き上げ受け流し<small>8フレ目から効く下段受け流し：盾を床近くに構える。正面の下段を受けると下から突き上げて打ち上げる（46）。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>光の誓い（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）。10秒間、光の輪が身を守る：ガードゲージが素早く回復（毎秒約18）し、ガードの消耗は半分、技はガードされても3フレーム軽くなり、全ての攻撃が1.25倍のダメージ（ガードゲージへのダメージは変わらない）。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>捨て身盾突進（ガードゲージ35%）<small>中段。15F・ガード−22・打ち上げ（60）。MPではなくガードゲージを使う。最初から当たるまでアーマー付き。攻撃後の隙・歩き・ダッシュから出せるが、被弾中・ガード中は出せない。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
