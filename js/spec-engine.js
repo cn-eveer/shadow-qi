@@ -333,7 +333,7 @@ function specPowerMove() {
 }
 // each fighter's own power-up (on request): Kuro — his next 5 techniques are each followed by his shadow, which strikes again a moment later;
 // Tetsu — armor on every attack for 5 s; Mei — her staff reaches further for 10 s
-const SPEC_POWER = { ninja: { t: 1200, shadows: 5 }, brawler: { t: 300 }, staff: { t: 600, reach: 50 } }, KSHADOW_DELAY = 10;
+const SPEC_POWER = { ninja: { t: 600, shadows: 5 }, brawler: { t: 600 }, staff: { t: 600, reach: 50 } }, KSHADOW_DELAY = 10;
 function specPowerBurst(f) { // each one's own burst: Kuro's shadow steps out of him, Tetsu stamps a shockwave through the floor, Mei's golden cloud swirls round her
   const X = f.x, Y = GROUND - f.y;
   if (f.key === 'ninja') { puff(X, 60); puff(X - f.facing * 30, 60); f.kShadowTrail = Array.from({ length: KSHADOW_DELAY + 1 }, () => ({ x: X - f.facing * 8, y: f.y, pose: { ...f.pose }, hu: f.hipUp })); sfx('clone'); }
@@ -440,7 +440,7 @@ function kuroCancel(f, o, inp) {
   if (f.kAirGuardT > 0) { f.kAirGuardT--; f.vx *= 0.85; }
   return base.apply(this, arguments);
 }; }
-{ const base = hasArmor; hasArmor = function (f) { const mv = isSpec(f) && f.state === 'attack' && f.move; if (mv && f.key === 'brawler' && f.kAwake > 0 && mv.startup < 900 && f.mf <= mv.startup + (mv.active || 0)) return true; /* (Tetsu's power-up: armor on every attack) */ if (mv && mv.kSpec) return !!(mv.kArm && f.mf >= mv.kArm[0] && f.mf <= mv.kArm[1]); return base.apply(this, arguments); }; }
+{ const base = hasArmor; hasArmor = function (f) { const mv = isSpec(f) && f.state === 'attack' && f.move; if (mv && f.key === 'brawler' && f.kAwake > 0 && mv.startup < 900 && f.mf <= mv.startup + (mv.active || 0) + 10) return true; /* (Tetsu's power-up: armor on every attack) */ if (mv && mv.kSpec) return !!(mv.kArm && f.mf >= mv.kArm[0] && f.mf <= mv.kArm[1]); return base.apply(this, arguments); }; }
 { const base = heightOfLabel; heightOfLabel = function (key, label) { const S = SPEC[key]; return S && S.HT[label] ? S.HT[label] : base.apply(this, arguments); }; }
 
 // ---------- projectiles ----------
@@ -538,13 +538,14 @@ const KJ_LAUNCH = 13, KJ_HOLD = 3, KJ_LIMIT = 8, KLAUNCH_REC = 6;
 // the page's Chip, Meter and Starter columns
 // combo scaling by the hit's place in the combo: normals and strings 100% → 25%; a TECHNIQUE (anything that isn't a normal, a string or a super) used inside a combo 0.5× → 0.2×;
 // supers do their own total (spec-balance.js) and take SUPER_COMBO_K inside a combo; the power-up raises every non-super attack's HP damage 1.25× (the guard meter is not touched)
-const KSCALE = [1, 1, 0.85, 0.75, 0.65, 0.55, 0.45, 0.38, 0.3, 0.25], POWER_DMG = 1.25;
+const KSCALE = [1, 1, 0.85, 0.75, 0.65, 0.55, 0.45, 0.38, 0.3, 0.25], POWER_DMG = 1.25, POWER_DMG_TETSU = 1.5; // (Tetsu's power-up hits harder than the others': ×1.5)
 const kLight = mv => !!mv && mv.normal && mv.str === 0 && !mv.inString;
-const specChip = (a, h) => { const mv = a.state === 'attack' && a.move; if (!h.dmg) return 0; const k = (mv && mv.super) || h.superHit ? 0.2 : (h.proj || (mv && !mv.normal)) ? 0.12 : 0.05; return Math.max(1, Math.round(h.dmg * k * (a.kAwake > 0 && !((mv && mv.super) || h.superHit) ? POWER_DMG : 1))); };
+const specChip = (a, h) => { const mv = a.state === 'attack' && a.move; if (!h.dmg) return 0; const k = (mv && mv.super) || h.superHit ? 0.2 : (h.proj || (mv && !mv.normal)) ? 0.12 : 0.05; return Math.max(1, Math.round(h.dmg * k * (a.kAwake > 0 && !((mv && mv.super) || h.superHit) ? (a.key === 'brawler' ? POWER_DMG_TETSU : POWER_DMG) : 1))); };
 const specDmg = (a, d, h) => { const mv = a.state === 'attack' && a.move, n = d.combo || 1; if (h.noDmg) return 0;
   const sup = (mv && mv.super) || h.superHit; let k;
   if (sup) { if (mv && mv.kSupMid == null) mv.kSupMid = n > 1; k = (mv ? mv.kSupMid : n > 1) ? SPEC_DMG.SUPER_COMBO_K : 1; }
-  else { const tech = h.tech || h.proj || (mv && !mv.normal && !mv.inString); k = n < 2 ? 1 : tech ? Math.max(0.2, 0.5 - 0.04 * (n - 2)) : KSCALE[Math.min(n, KSCALE.length) - 1]; if (a.kAwake > 0) k *= POWER_DMG; }
+  else { const tech = h.tech || h.proj || (mv && !mv.normal && !mv.inString); k = n < 2 ? 1 : tech ? Math.max(0.2, 0.5 - 0.04 * (n - 2)) : KSCALE[Math.min(n, KSCALE.length) - 1]; if (a.kAwake > 0) k *= a.key === 'brawler' ? POWER_DMG_TETSU : POWER_DMG; }
+  if (a.key === 'psychic') k *= sup ? (k < 1 ? 1.22 : 1) : (n < 2 ? 1.1 : 1.35); // (Lyra hits more often than anyone, so her blows count for more: +10% alone, +35% inside a combo, her supers in a combo +22%; her standalone supers keep the 40% / 25% caps)
   return Math.max(1, Math.round((h.dmg || 0) * k)); };
 { const base = applyHit; applyHit = function (a, d, h) {
   const am = a && a.meter, dm0 = d && d.meter, r = base.apply(this, arguments), dmg = (h && h.dmg) || 0;

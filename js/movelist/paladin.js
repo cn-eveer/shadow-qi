@@ -4,107 +4,123 @@
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card paladin" data-tab="paladin" data-lang="en">
       <h2>ALDRIC<span>Holy Paladin</span></h2>
-      <p class="blurb">A towering knight in full plate, wreathed in pale blue holy light. He is slow and sturdy: he walks and swings with weight, hits barely move him, and he has the biggest guard meter in the game. His game is built on three things: parrying, techniques you hold the button for, and the Aegis that protects him from every side.</p>
-      <p class="note"><b>v1.3.9.</b> The Aegis now really feeds on his guard meter: about ten a second while it’s up, and every hit tears a huge piece out of it (two to four hits break it; it no longer refills while the Aegis is up), and it lasts four seconds at most. The sphere fades as it runs out, then flickers and cracks near the end, so the opponent can see when it will give out. Sanctuary’s dome now swells more slowly: dash out before it reaches you.</p>
-      <p class="note"><b>Shining blade.</b> When he strikes, the steel shines — a bright edge along the blade and a glint running to its point.</p>
-      <p class="note"><b>Auto guard.</b> Standing still, he guards by himself (except throws). The moment he moves, attacks, or is still recovering from an attack, he can be hit like anyone else, so wait for him to commit and punish him.</p>
-      <p class="note"><b>Theme.</b> Holy steel · pale blue and silver. A knight sworn to guard others before himself. Signatures: U, U, K Bulwark Breaker (shield, then a cleave that leaves a cross of light); U, U, I Heaven’s Rise (a pillar of light lifts them).</p>
-      <p class="note"><b>In mid-air.</b> In a juggle, U, U, I relaunches and U, U, K finishes with moves different from the ground string (shield lift, sword lift, ascension, cross of judgement). Jumping after them, U, U, I and U, U, K become: air slash, air shield bash, blade halo flurry, plunging light.</p>
-      <h3>Held techniques (hold the button)</h3>
+      <p class="blurb">A towering knight in full plate, wreathed in pale blue holy light. Sword in one hand, shield on the other arm: his normals are shield jabs and heavy cuts, his techniques charge, leap and thrust across the stage, and his guard meter is the biggest in the game. His signature is the Aegis, a dome of light that protects him from every side.</p>
+      <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every blow is the sword or the shield itself: the blade or the shield on his arm is the hit box. Each move has its own pose and footwork (a step behind the shield, a planted cleave, a lunge, a hop) and holy light on the strike.</p>
+      <p class="note"><b>Auto guard.</b> Standing still, he guards by himself (except throws). The moment he moves or attacks he can be hit like anyone else.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Rampart Charge<small>Hold → → + U: he digs in, lowers the shield and builds into a raging charge, red light streaming off the shield. Front attacks and projectiles bounce off. It runs four tenths of the stage at most; the shield hits all through the run: crash into them and the Rampart Slam lands right there, or let go for it.</small></td><td class="cmd">→ → + U (hold)</td></tr>
+          <tr><td>Shield Jab<small>High. 11F · −3 guarded · +4 on hit. A step in behind the shield.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Low Cut<small>Low. 13F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Heavy Cleave<small>Mid. 17F · −10 guarded · knockdown. The greatsword brought down from overhead.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Heavy Thrust<small>Mid. 18F · −12 guarded · +1 on hit. A lunging thrust.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Crouch Shield Jab<small>Low. 11F · −4 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Crouch Sword Poke<small>Low. 12F · −5 guarded · +2 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Rising Shield<small>Mid. 15F · −16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Shield Trip<small>Low. 16F · −13 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Air Pommel / Air Knee / Air Cleave / Air Shield Drop<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
+          <tr><td>Smiting Dive<small>Mid. The sword driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Shield Drop<small>Mid. The shield dropped on them from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Light Wave<small>Mid. 18F · −2 guarded · +3 on hit. A crescent of light across the stage.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Shield Throw<small>Mid. 22F · −3 guarded · +2 on hit. The shield flung out, spinning (it is off his arm while it flies).</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Rampart Charge<small>Mid. 22F · −10 guarded · knockdown. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Judgement Thrust<small>Mid. 20F · −14 guarded · launches. A lunging thrust with a blade of light.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Crouching Slash<small>Low. 24F · −13 guarded · bounces them. He runs in low and cuts at their legs.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Crusader Leap<small>Mid. 30F · −15 guarded · bounces them. A heavy leap; he crashes down sword first.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Bulwark Parry<small>A shield parry from the 5th frame for 14 frames. A blow from the front is caught and he shoves them far away, unhurt. Works even while guarding.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Riposte Parry<small>The same quick parry, answered with a riposte (60 damage, knockdown).</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Aegis<small>A sphere of light stops everything, from the front, behind and above, for four seconds; he moves and attacks freely inside it. It uses 40% of his guard meter, each hit wears it down much faster (a quarter of the damage gets through). After a short cast (hit him then for a counter hit).</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Rising Parry<small>A low parry from the 8th frame: he crouches with the shield down. A low caught from the front is answered with a rising strike that launches (46).</small></td><td class="cmd">← ← + K</td></tr>
+          <tr class="super"><td>Oath of Light (power-up, 1 bar)<small>A long, unguarded gathering (56F): a hit stops it. For 10 s a halo wards him: his guard meter refills fast (about 18 a second), each guarded hit costs him half as much, his blows are 3 frames less punishable on guard, and all his blows do 1.25× health damage (not more guard-meter damage).</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr><td>Desperate Shield Charge (35% guard meter)<small>Mid. 15F · −22 guarded · launches (60). Costs guard meter, not MP. Armored from the first frame through the hit. Can be thrown out of any recovery, a walk or a dash, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Grab<small>Cannot be guarded. Rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
+          <tr class="super"><td>Lv2: Cross of Judgement (2 bars)<small>Six cuts, the last a cross of light that knocks them down. 245 damage (the last counts double); 0.45× inside a combo (about 112). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3: Sanctuary (3 bars)<small>He plants the sword, wings of light open and a dome swells: eight pulses burn everyone inside, then it bursts. About 395 damage (the last counts double); about 180 inside a combo. His guard meter refills and he mends a little. Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
-      <h3>Heavy techniques</h3>
+      <h3>Strings</h3>
+      <p class="note">Press the next button while the previous hit is coming out. Guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Heavy Cleave<small>An overhead cleave that knocks them down.</small></td><td class="cmd">I</td></tr>
-          <tr><td>Heavy Thrust<small>He steps in with a thrust that pushes them away.</small></td><td class="cmd">K</td></tr>
-          <tr><td>Judgement Thrust<small>A slow, deliberate wind-up, then a lunging thrust across a third of the stage that lifts them for a juggle.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Crouching Slash<small>He drops low and rushes up to four tenths of the stage, slashing down at their legs. A bounce: it hits the body as well as the legs. Slow to come out (30 frames), with a long active window (20 frames).</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Crusader Leap<small>A heavy, slow leap of four tenths of the stage at most; the sword is live all the way, swinging down through the fall, and he crashes down sword-first with an impact that rolls out to both sides. Bounces them, and even hits them while they lie on the floor.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Rising Shield<small>Up close: heaves the shield upward and launches them.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Holy Thrust<small>Shield Jab, Shield Bash (11F · −4), Rising Slash (−4), Overhead Cleave (−6), Holy Thrust. Last hit 18F · −18 guarded · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>Heaven’s Rise<small>Shield Jab, … , Heaven’s Rise. 17F · −14 guarded · launches. Leads into juggles.</small></td><td class="cmd">U, I / U, U, I</td></tr>
+          <tr><td>Bulwark Breaker<small>The shield smash, then the cleave that leaves a cross of light. 18F · −18 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>Low Cleave<small>Low. 18F · −16 guarded · launches.</small></td><td class="cmd">U, ↓ + I</td></tr>
+          <tr><td>Tripping Shield<small>Low. 17F · −14 guarded · knockdown.</small></td><td class="cmd">U, ↓ + K</td></tr>
+          <tr><td>Low Cut 2 / Shield Sweep<small>Low. J, J (11F · −6), then K: Shield Sweep 17F · −16 guarded · knockdown. J, K goes straight to the sweep.</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
-      <h3>Parry and protect</h3>
+      <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots about 30–45). Supers: 395 / 245 alone, about 180 / 112 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
+      <p class="note"><b>Cancels.</b> U, J, I, K, ↓ + U, ↓ + J, ↓ + I, ↓ + K cancel into any technique or a super on hit; string finishers cancel into a super.</p>
+      <p class="note"><b>Juggles.</b> A launch gives a juggle: U, U, K (shield lift, sword lift, Cross of Judgement); I in a juggle is Ascension, which lifts again. At most 2 launches and 2 bounces per combo.</p>
+      <button class="pill watch" data-watch="paladin">▶ Watch Aldric’s sample combos</button>
+      <h3>26 samples</h3>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Push Parry<small>A shield guard that works from the 5th frame and lasts 14 frames. Parry an attack from the front and he shoves them far away, unhurt. Quick back to guard if it misses, and it comes out even while he’s guarding a blow. Projectiles from the front (Jesse’s shots too) fly straight back at whoever threw them; Lyra’s magic leaves her stunned.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Riposte Parry<small>The same quick parry, but he answers with a sword riposte that hurts them and knocks them away. Quick back to guard. Projectiles from the front (Jesse’s shots too) fly straight back at whoever threw them; Lyra’s magic leaves her stunned.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Aegis<small>A sphere of light closes around him and stops everything, from the front, from behind and from above, where a parry only works from the front. It takes a moment to cast (hit him then for a counter hit), then it stays up for four seconds — no holding — and he moves, jumps and attacks freely inside it. It uses 40% of his guard meter, no more: the four seconds use it all, and each hit (a quarter of its damage gets through) uses a good deal more, so two or three heavy blows end it early. Afterwards his guard meter comes back slowly.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Rising Parry<small>A low parry from the 8th frame: he crouches with the shield down by the floor. Parry a low attack from the front and he strikes up under them: it launches, and the combo begins. Mid attacks aren’t parried, and highs go over him. Quick back to guard. Projectiles from the front (Jesse’s shots too) fly straight back at whoever threw them; Lyra’s magic leaves her stunned.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr class="super"><td>Super: Sanctuary<small>He plants the sword, wings of light open, and a dome of light swells around him. Caught inside, they are held and burned again and again while his health and guard come back; then the dome bursts. He is invincible while it opens. Needs a full MP meter.</small></td><td class="cmd">U + J</td></tr>
-        </tbody>
-      </table></div>
-      <button class="pill watch" data-watch="paladin">▶ Watch Aldric’s techniques</button>
-      <h3>9 samples</h3>
-      <div class="scroll"><table>
-        <tbody>
-          <tr><td>1–6. Combos<small>1 Judgement Thrust. 2 Crouching Slash. 3 Crusader Leap. 4 Rising Parry (a low). 5 Riposte Parry (knocks them away). 6 Rampart Charge from far away, then the Crusader Leap on them lying down. The juggles end with sword lift, shield lift, halo cleave (U, U, K).</small></td><td class="cmd">see note</td></tr>
-          <tr><td>7–9. Techniques<small>7 Aegis stopping an attack. 8 Sanctuary. 9 Push Parry.</small></td><td class="cmd"></td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">Heavy techniques recover slowly when they miss or are guarded, but quickly when they land, so a hit leads straight into a juggle.</p>
-      <p class="note"><b>Combo strings.</b> U, U, U, U, K: shield bash, rising slash, overhead cleave, holy thrust. I from any point: Ascending Shield launches; K ends with a pommel smash. U, ↓ + I: low cleave (lifts them); U, ↓ + K: shield trip. Both low. J, J, K: low cut, shield sweep. In a juggle: shield lift, sword lift, rising cleave, judgement cleave.</p>
-      <h3>Max combos</h3>
-      <div class="scroll"><table>
-        <tbody>
-          <tr><td>10. Max combo: lift, lift, bounce<small>↓ + I, U, U, I (Ascension), → → + J (Crouching Slash), K.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>11. Max combo: bounce, bounce<small>→ → + K (Crusader Leap), U, U, → → + J (Crouching Slash), U, K.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>1–6. Strings and launchers<small>The five-hit string, Heaven’s Rise, Low Cleave, Bulwark Breaker, the low string, Rising Shield.</small></td><td class="cmd">see note</td></tr>
+          <tr><td>7–12. Techniques and cancels<small>Judgement Thrust, Crouching Slash, Crusader Leap, Rampart Charge, Heavy Cleave into Judgement Thrust, Heavy Thrust into Crusader Leap.</small></td><td class="cmd"></td></tr>
+          <tr><td>13–19. Shots, parries, Aegis, tackle<small>Light Wave, Shield Throw, Rising Parry, Riposte Parry, Bulwark Parry, Aegis, Shield Charge.</small></td><td class="cmd"></td></tr>
+          <tr><td>20–26. Power-up, supers, grab, max combos<small>Oath of Light, Cross of Judgement, Sanctuary, Heavy Thrust into Sanctuary, Grab, lift·lift·bounce, bounce·lift.</small></td><td class="cmd"></td></tr>
         </tbody>
       </table></div>
     </article>
     <article class="card paladin" data-tab="paladin" data-lang="ja" hidden>
       <h2>アルドリック<span>聖騎士</span></h2>
-      <p class="blurb">淡い青の聖なる光をまとう、全身鎧の大柄な騎士。動きは重く頑丈：一歩一歩、一振り一振りに重みがあり、攻撃を受けてもほとんど下がらず、ガードゲージはゲームで一番大きい。戦い方の柱は三つ：受け流し、押し続ける技、そしてあらゆる方向から身を守るイージス。</p>
-      <p class="note"><b>v1.3.9。</b>イージスは本当にガードゲージを消費するように：張っている間は1秒に約10、攻撃を受けるたびに大きく削られる（2〜4発で割れる。張っている間は回復しない）。最大4秒。光の球は残りが減るほど薄くなり、終わり際には点滅してひびが入るので、相手にも切れる時がわかる。聖域のドームはゆっくり広がるように：届く前にダッシュで逃げよう。</p>
-      <p class="note"><b>輝く剣。</b>斬りつけると剣そのものが輝く：刃に沿った光と、切っ先へ走るきらめき。</p>
-      <p class="note"><b>オートガード。</b> 静かに立っているときは自動でガードする（投げ以外）。動いた瞬間、攻撃中、攻撃後の戻りの間は普通に当たるので、動き出したところを狙って反撃しよう。</p>
-      <p class="note"><b>テーマ.</b> 聖なる鋼・淡い青と銀。自らより他者を守ると誓った騎士。決め技：U、U、K「城壁崩し」（盾から光の十字を残す斬り）／U、U、I「天への昇り」（光の柱が持ち上げる）。</p>
-      <p class="note"><b>空中。</b> 空中追撃では、U、U、Iで再打ち上げ、U、U、Kで締める地上とは違う技（盾持ち上げ、剣上げ、昇天、裁きの十字）。ジャンプして追うと、U、U、IとU、U、Kは：空中斬り、空中盾打ち、剣輪連撃、急降下の光。</p>
-      <h3>押し続ける技（ボタン長押し）</h3>
+      <p class="blurb">淡い青の聖なる光をまとう、全身鎧の大柄な騎士。片手に剣、もう片腕に盾：通常技は盾突きと重い斬り、必殺技は画面を駆け、跳び、突き抜け、ガードゲージはゲームで一番大きい。決め手はあらゆる方向から身を守る光のドーム、イージス。</p>
+      <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。すべての攻撃は剣や盾そのものが当たり判定。技ごとに専用のポーズと足運び（盾の陰での踏み込み、踏みしめた振り下ろし、突進、跳躍）があり、命中時に聖なる光が走る。</p>
+      <p class="note"><b>オートガード。</b> 静かに立っているときは自動でガードする（投げ以外）。動いたり攻撃した瞬間は普通に当たる。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>城壁突撃<small>→→+Uを押し続ける：踏ん張って盾を下げ、怒りの突進へと加速し、盾から赤い光がほとばしる。正面の攻撃と飛び道具は弾く。最長で画面の4/10まで進み、突進中も盾に当たり判定があり、ぶつかったその場で城壁の一撃が決まる（離しても出る）。</small></td><td class="cmd">→ → + U（長押し）</td></tr>
+          <tr><td>盾突き<small>上段。11F・ガード−3・ヒット+4。盾の陰で踏み込む。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>下段斬り<small>下段。13F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>大斬り<small>中段。17F・ガード−10・ダウン。大剣を頭上から振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>大突き<small>中段。18F・ガード−12・ヒット+1。踏み込みの突き。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>しゃがみ盾突き<small>下段。11F・ガード−4・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>しゃがみ剣突き<small>下段。12F・ガード−5・ヒット+2。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>盾上げ<small>中段。15F・ガード−16・打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>盾足払い<small>下段。16F・ガード−13・ダウン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>空中柄打ち／空中膝／空中大斬り／空中盾落とし<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
+          <tr><td>裁きの急降下<small>中段。空中から剣を突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
+          <tr><td>盾落とし<small>中段。空中から盾を落とす：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
+          <tr><td>光波<small>中段。18F・ガード−2・ヒット+3。光の三日月が画面を飛ぶ。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>盾投げ<small>中段。22F・ガード−3・ヒット+2。盾を回転させて投げる（飛んでいる間は腕から外れる）。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>城壁突撃<small>中段。22F・ガード−10・ダウン。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>裁きの突き<small>中段。20F・ガード−14・打ち上げ。光の刃をのばす突進突き。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>しゃがみ斬り<small>下段。24F・ガード−13・バウンド。低く駆け込み足元を斬る。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>聖戦の跳躍<small>中段。30F・ガード−15・バウンド。重い跳躍から剣ごと落下する。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>盾受け流し<small>5フレ目から14フレ続く盾の構え。正面の攻撃を受けると遠くへ突き放す（ダメージなし）。ガード中にも出せる。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>リポスト受け流し<small>同じ素早い受け流しから、リポストで反撃（60ダメージ・ダウン）。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>イージス<small>光の球が正面・背後・上からのすべての攻撃を4秒間止め、その中で自由に動き攻撃できる。ガードゲージの4割を使い、攻撃を受けるたびに大きく減る（ダメージの4分の1は通る）。発動に少し時間がかかる（その間に攻撃されるとカウンター）。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>突き上げ受け流し<small>8フレ目から効く下段受け流し：盾を床近くに構える。正面の下段を受けると下から突き上げて打ち上げる（46）。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr class="super"><td>光の誓い（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）。10秒間、光の輪が身を守る：ガードゲージが素早く回復（毎秒約18）し、ガードの消耗は半分、技はガードされても3フレーム軽くなり、全ての攻撃が1.25倍のダメージ（ガードゲージへのダメージは変わらない）。</small></td><td class="cmd">パンチ + キック</td></tr>
+          <tr><td>捨て身盾突進（ガードゲージ35%）<small>中段。15F・ガード−22・打ち上げ（60）。MPではなくガードゲージを使う。最初から当たるまでアーマー付き。攻撃後の隙・歩き・ダッシュから出せるが、被弾中・ガード中は出せない。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>つかみ<small>ガード不能。駆け寄って掴み、投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
+          <tr class="super"><td>Lv2超必殺技：裁きの十字（2ゲージ）<small>六連斬り、最後は光の十字で倒す。245ダメージ（最後は2倍）、コンボ中は0.45倍（約112）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3超必殺技：聖域（3ゲージ）<small>剣を突き立てると光の翼が開き、ドームが広がる。8回の波動が中の相手を焼き、最後に爆裂。約395ダメージ（最後は2倍）、コンボ中は約180。ガードゲージが回復し体力も少し戻る。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
-      <h3>重い技</h3>
+      <h3>連続技</h3>
+      <p class="note">前の技が出ている間に次のボタンを押す。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>大斬り<small>ダウンさせる振り下ろし。</small></td><td class="cmd">I</td></tr>
-          <tr><td>大突き<small>踏み込んで突き、相手を押し出す。</small></td><td class="cmd">K</td></tr>
-          <tr><td>裁きの突き<small>ゆっくりと重い溜めから、画面の三分の一を突き抜ける突きで浮かせる。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>しゃがみ斬り<small>低く構えて画面の4/10まで突進し、足元へ斬り下ろす。バウンド技：脚だけでなく胴にも当たる。発生は遅め（30フレーム）、持続は長い（20フレーム）。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>聖戦の跳躍<small>画面の4/10までの重くゆっくりした跳躍。跳躍中も剣に当たり判定があり、落ちながら振り下ろし、剣ごと落下して衝撃が左右に広がる。相手をバウンドさせ、倒れている相手にも当たる。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>盾上げ<small>至近距離で盾を振り上げて打ち上げる。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>聖なる突き<small>盾突き、盾殴り（11F・−4）、昇り斬り（−4）、振り下ろし大斬り（−6）、聖なる突き。最後は18F・ガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>天への昇り<small>17F・ガード−14・打ち上げ。空中コンボへ。</small></td><td class="cmd">U, I / U, U, I</td></tr>
+          <tr><td>城壁崩し<small>盾で砕き、光の十字を残す大斬り。18F・ガード−18・ダウン。</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>下段大斬り<small>下段。18F・ガード−16・打ち上げ。</small></td><td class="cmd">U, ↓ + I</td></tr>
+          <tr><td>盾引っかけ<small>下段。17F・ガード−14・ダウン。</small></td><td class="cmd">U, ↓ + K</td></tr>
+          <tr><td>下段斬り2／盾払い<small>下段。J、J（11F・−6）、K：盾払い 17F・ガード−16・ダウン。J、Kなら直接盾払い。</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
-      <h3>受け流し・守り</h3>
+      <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具約30〜45）。超必殺技は単発395／245、コンボ中は約180／112。コンボ中の必殺技は0.5倍から0.2倍。体力は1000。</p>
+      <p class="note"><b>キャンセル。</b> U、J、I、K、↓+U、↓+J、↓+I、↓+Kはヒット時に必殺技か超必殺技へ、連携の締めは超必殺技へキャンセルできる。</p>
+      <p class="note"><b>空中追撃。</b> 打ち上げ後はU、U、K（盾上げ、剣上げ、裁きの十字）。空中追撃中のIは昇天（再び打ち上げる）。打ち上げは2回、バウンドは2回まで。</p>
+      <button class="pill watch" data-watch="paladin">▶ アルドリックのコンボ見本を見る</button>
+      <h3>26の見本</h3>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>押し返し<small>5フレ目から効く、盾の構え（持続14フレ）。正面の攻撃を受け流すと、盾で遠くへ突き放す（ダメージなし）。外しても素早くガードに戻れ、ガード中にも出せる。正面からの飛び道具（ジェシーの弾も）は撃った相手に跳ね返し、ライラの魔法はライラをスタンさせる。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>リポスト受け流し<small>同じ素早い受け流しから、剣のリポストでダメージを与えて吹き飛ばす。素早くガードに戻れる。正面からの飛び道具（ジェシーの弾も）は撃った相手に跳ね返し、ライラの魔法はライラをスタンさせる。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>イージス<small>光の球が体を包み、正面・背後・上からのすべての攻撃を止める（受け流しは正面のみ）。発動に少し時間がかかり（その間に攻撃されるとカウンター）、そのあと4秒間、押し続けなくても張り続けられ、張ったまま自由に動き、ジャンプし、攻撃もできる。使うのはガードゲージの4割まで：4秒間でそれを使い切り、攻撃を受けるたびに大きく減る（ダメージは4分の1だけ通る）ので、重い攻撃を2、3回受けると早く消える。そのあとガードゲージはゆっくり回復する。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>突き上げ受け流し<small>8フレ目から効く下段受け流し：しゃがんで盾を床近くに構える。正面の下段攻撃を受け流すと、下から突き上げて浮かせ、そのまま連続技へ。中段は受け流せず、上段は頭上を抜ける。素早くガードに戻れる。正面からの飛び道具（ジェシーの弾も）は撃った相手に跳ね返し、ライラの魔法はライラをスタンさせる。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr class="super"><td>超必殺技：聖域<small>剣を突き立てると光の翼が開き、光のドームが広がる。中に捕らわれた相手は何度も焼かれ、その間に体力とガードが回復し、最後にドームが弾ける。ドームが開くまでは無敵。MP満タンが必要。</small></td><td class="cmd">U + J</td></tr>
-        </tbody>
-      </table></div>
-      <button class="pill watch" data-watch="paladin">▶ アルドリックの技を見る</button>
-      <h3>9の見本</h3>
-      <div class="scroll"><table>
-        <tbody>
-          <tr><td>1〜6. コンボ<small>1 裁きの突き。2 しゃがみ斬り。3 聖戦の跳躍。4 受け流しから突き上げ。5 受け流しからリポスト（吹き飛ばす）。6 遠くからの城壁突撃、倒れた相手に聖戦の跳躍。空中追撃は剣上げ・盾上げ・光輪の斬り（U、U、K）。</small></td><td class="cmd">注を参照</td></tr>
-          <tr><td>7〜9. 技の見本<small>7 攻撃を止めるイージス。8 聖域。9 盾の押し返し。</small></td><td class="cmd"></td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">重い技は外したりガードされると隙が大きいが、当たるとすぐ動けるので、そのまま空中追撃につながる。</p>
-      <p class="note"><b>連続技。</b> U、U、U、U、K：盾打ち・斬り上げ・振り下ろし・聖なる突き。途中のIで盾上げ（打ち上げ）、Kで柄打ち。U、↓+I：下段の斬り上げ（浮かせる）／U、↓+K：下段の盾払い。J、J、K：下段斬り・盾払い。空中追撃：盾持ち上げ・剣上げ・昇り斬り・裁きの斬り。</p>
-      <h3>最大コンボ</h3>
-      <div class="scroll"><table>
-        <tbody>
-          <tr><td>10. 最大コンボ：打ち上げ・打ち上げ・バウンド<small>↓+I、U、U、I（昇天）、→→+J（しゃがみ斬り）、K。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>11. 最大コンボ：バウンド・バウンド<small>→→+K（聖戦の跳躍）、U、U、→→+J（しゃがみ斬り）、U、K。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>1〜6. 連携と打ち上げ<small>5ヒット連携、天への昇り、下段大斬り、城壁崩し、下段連携、盾上げ。</small></td><td class="cmd">注を参照</td></tr>
+          <tr><td>7〜12. 必殺技とキャンセル<small>裁きの突き、しゃがみ斬り、聖戦の跳躍、城壁突撃、大斬りから裁きの突き、大突きから聖戦の跳躍。</small></td><td class="cmd"></td></tr>
+          <tr><td>13〜19. 飛び道具・受け流し・イージス・タックル<small>光波、盾投げ、突き上げ受け流し、リポスト受け流し、盾受け流し、イージス、捨て身盾突進。</small></td><td class="cmd"></td></tr>
+          <tr><td>20〜26. パワーアップ・超必殺技・つかみ・最大コンボ<small>光の誓い、裁きの十字、聖域、大突きから聖域、つかみ、打ち上げ・打ち上げ・バウンド、バウンド・打ち上げ。</small></td><td class="cmd"></td></tr>
         </tbody>
       </table></div>
     </article>

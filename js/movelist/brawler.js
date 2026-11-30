@@ -33,7 +33,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Qi Wave<small>High. 26F · travels 350 px · +6 guarded · stuns. One big, slow ball.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Earth Stomp<small>Low. 14F · ±0 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Cyclone Lariat<small>High · 2 hits. 25F · −4 guarded · bounces them off the floor. Armor 4–24F (absorbs one hit).</small></td><td class="cmd">← ← + K</td></tr>
-          <tr class="super"><td>Lv1: Super Saiyan (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. For 5 seconds every attack has armor: it takes a blow and keeps going.</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr class="super"><td>Lv1: Super Saiyan (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. For 10 seconds his attacks hit ×1.5 and every one has armor, even against strong blows, through its recovery's first 10 frames; he takes only 60% of what lands. Grabs still go through.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Desperation Tackle (35% guard meter)<small>Mid. 16F · −14 guarded · launches. Costs guard meter, not MP. Armor from its first frame to the end of its hit: it takes a blow and keeps going. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Qi Barrage (2 bars)<small>5 hits. 6F · −20 guarded · knockdown (a wall splat near a wall). Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
@@ -89,7 +89,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>気功波<small>上段。26F・飛距離350px・ガード+6・ヒット：気絶。 大きく遅い一発。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>大地踏み<small>下段。14F・ガード±0・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>旋風ラリアット<small>上段・2ヒット。25F・ガード−4・ヒット：バウンド。 4〜24Fアーマー（1発耐える）。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr class="super"><td>Lv1：超気（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。5秒間、すべての攻撃にアーマーが付き、攻撃を受けても止まらない。</small></td><td class="cmd">パンチ + キック</td></tr>
+          <tr class="super"><td>Lv1：超気（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。10秒間、攻撃のダメージが1.5倍になり、すべての攻撃にアーマーが付く（強い攻撃でも止まらず、硬直の最初の10Fまで続く）。受けるダメージは60%。つかみは通る。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>捨て身タックル（ガードゲージ35%）<small>中段。16F・ガード−14・ヒット：打ち上げ。MPではなくガードゲージを使う。出始めから攻撃判定の終わりまでアーマー：攻撃を受けても止まらない。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せる。やられ中・ガード中は出せない。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2：気弾連打（2ゲージ）<small>5ヒット。6F・ガード−20・ヒット：ダウン（壁際なら壁張り付き）。 発生から持続まで無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>

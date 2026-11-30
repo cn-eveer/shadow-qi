@@ -70,6 +70,9 @@ const LYS = { // string hits (the first hit is the normal itself)
   yl2: { l: 'Floor Glyph 2', h: 'low', su: 11, ac: 4, rc: 11, g: -6, dm: 14, pose: 'lyRune', wind: 'lyRuneW', set: { floorGlyph: 140 }, foot: ['glide', 12], am: 10 },
   ylE: { l: 'Glyph Trip', h: 'low', su: 17, ac: 4, rc: 22, g: -16, dm: 80, pose: 'lyHeave', wind: 'lyAscW', set: { floorGlyph: 160 }, foot: ['glide', 24], aim: 0, spin: 1 },
 };
+// the caster's pace: every normal and string hit has a visible wind-up — 3 frames more start-up than before (and 3 more recovery on the light ones), so her magic is
+// never instant. The guard and hit advantages stay as designed (they are set on the move, not by its recovery).
+for (const e of [...Object.values(LYN), ...Object.values(LYS)]) { const light = e.rc <= 15; e.su += light ? 9 : 5; /* (the light hits 9 more, the heavy ones and the finishers 5: a longer wait would break the juggles) */ if (e.suFar) e.suFar += 5; if (light && e.rc <= 12) e.rc += 3; if (e.max) e.max = Math.round(e.max * 0.55); /* (a shorter reach: about half of what it was) */ }
 const LYT = { // techniques (the shots and summons keep the game's own spawn code; this is their pose, footwork and numbers)
   phantomFist: { l: 'Crystal Shard', h: 'mid', su: 16, rc: 22, g: -8, pose: 'lyThrust', wind: 'lyThrustW', foot: ['drift', 26, 0], aim: 1 },
   crushFist: { l: 'Falling Star', h: 'mid', su: 22, rc: 16, g: -16, pose: 'lyCall', wind: 'lyCallW', foot: ['rise', 34], aim: 1 },
@@ -80,6 +83,7 @@ const LYT = { // techniques (the shots and summons keep the game's own spawn cod
   lyraGroundTrap: { l: 'Rune Seal', h: null, su: 14, rc: 20, pose: 'lyTrapG', wind: 'lyPlantW', foot: ['drift', 24, 0], aim: 0, trap: 1 },
   lyraAirTrap: { l: 'Crystal Circle', h: null, su: 14, rc: 20, pose: 'lyTrapA', wind: 'lySummonW', foot: ['rise', 26], aim: 0, trap: 1, spin: 1 },
 };
+for (const e of Object.values(LYT)) { e.su += 10; e.rc += 10; } // (every technique of hers: 10 frames more start-up and 10 more recovery — the guard and hit advantages stay as designed)
 CHARS.psychic.frames = {};
 for (const [k, e] of Object.entries(LYN)) CHARS.psychic.frames[k] = { su: e.su, suFar: e.suFar, act: e.ac, rec: e.rc + 1, blk: e.g };
 for (const [k, e] of Object.entries(LYS)) CHARS.psychic.frames['$' + k] = { su: e.su, act: e.ac, rec: e.rc + 1, blk: e.g };
@@ -297,7 +301,7 @@ JA_SUPER['PRISM BARRAGE'] = 'プリズムバラージ'; // (the banner)
 // K: a circle high in the air (about the top of a jump). Someone who jumps up into it has a crystal fall on them from above (60, knocks them down, can't be guarded) and it is spent.
 const LY_TRAP = { g: { r: 46, y: 0 }, a: { r: 105, y: 205 } }, LY_TRAP_FORM = 12, LY_TRAP_LIFE = 312;
 function lyTrapMove(id) { const G = id === 'lyraGroundTrap', k = G ? 'g' : 'a';
-  return { id, label: G ? 'Rune Seal' : 'Crystal Circle', startup: 14, active: 2, recovery: 20, wind: G ? 'lyPlantW' : 'lySummonW', pose: G ? 'lyTrapG' : 'lyTrapA', selfMove: true, noGuardLag: true, hitbox: null, dmg: 0,
+  return { id, label: G ? 'Rune Seal' : 'Crystal Circle', startup: 24, active: 2, recovery: 30, wind: G ? 'lyPlantW' : 'lySummonW', pose: G ? 'lyTrapG' : 'lyTrapA', selfMove: true, noGuardLag: true, hitbox: null, dmg: 0,
     onFrame(f, o, mf) { if (mf === 2) { f.lyTrap = f.lyTrap || {}; f.lyTrap[k] = { x: clamp((f.x + o.x) / 2, WALL_L + 30, WALL_R - 30), t: 0 }; sfx('charge'); }
       const T = f.lyTrap && f.lyTrap[k]; if (T && mf % 2 === 0 && mf < 18) parts.push({ type: 'aura', x: T.x + rnd(-LY_TRAP[k].r, LY_TRAP[k].r), y: GROUND - LY_TRAP[k].y - rnd(0, 40), vx: 0, vy: -1.2, life: 14, max: 14, r: 3, col: '215,170,255' }); } }; }
 const lyTrapOf = (L, k) => L && L.key === 'psychic' && isSpec(L) && L.lyTrap && L.lyTrap[k] && L.lyTrap[k].t >= LY_TRAP_FORM ? L.lyTrap[k] : null;
@@ -353,7 +357,7 @@ function lyOrbRay(f, o, i, n) { const [x, y] = sorbPos(f, i, n), tx = o.x, ty = 
   applyHit(f, o, { dmg: 16, stun: 16, bstun: 8, push: 1, type: 'mid', chip: true, hitstop: 4, proj: true, str: 1, gdrain: 4, juggle: true, jugVy: 5, label: 'Orb Burst' }, Math.sign(o.x - f.x) || f.facing, hb, hu); }
 { const base = specialMove; specialMove = function (id) { const mv = base.apply(this, arguments); if (!mv || id !== 'orbBurst') return mv;
   mv.onFrame = (f, o, mf) => { const n = f.sorbs ? f.sorbs.length : 0; if (n) { if (mf >= 12 && (mf - 12) % 3 === 0 && (mf - 12) / 3 < n) lyOrbRay(f, o, (mf - 12) / 3, n); } else if (mf === 12) burstRay(f, o, 0, 1); }; return mv; }; }
-{ const base = orbAssist; orbAssist = function (f, mv) { if (f && f.key === 'psychic' && isSpec(f)) return; return base.apply(this, arguments); }; } // (the orbs fire only in her Orb Burst, not on every attack)
+// (the orbs of her power-up join every attack that lands or is guarded with a ray each — draw-fighters.js orbAssist, one volley per attack — and fire all at once in her Orb Burst)
 
 // ---------- in the air: → → + I Crystal Smash, ← ← + K Shard Smash (a crystal smashed down on them with the staff, aimed at them wherever they are) ----------
 { const hit = (l, ht, dm) => ({ l, h: 'mid', su: 14, ac: 4, rc: 24, g: null, ht, a: [0, 10, 0, 10], dm });
@@ -399,3 +403,19 @@ const LY_MUL = { 'Triple Ray': 0.55, 'Levitate': 0.55, 'Rune Burst': 0.55, 'Rune
 { const base = chainMove; chainMove = function (id, f) { const mv = base.apply(this, arguments); if (mv && f && f.key === 'psychic' && ['aPalm', 'aElbow', 'aKunai', 'aSpin', 'aMeteor', 'airSmash'].includes(id)) { mv.dmg = Math.round((mv.dmg || 0) * 0.5); if (mv.lastDmg) mv.lastDmg = Math.round(mv.lastDmg * 0.5); } return mv; }; } // (air normals 0.5 x)
 
 delete SUPER_EQ.thousandFists; // (Crystal Storm's own numbers are final: the old evening-out factor would add 30% to the 400 total)
+
+for (const id of ['orbBurst', 'tripleRay']) { const fr = CHARS.psychic.frames[id]; if (fr && fr.blk != null && !fr.lyAdj) { fr.blk += 1; fr.lyAdj = true; } } // (the rays land a frame after the table's contact: +1 puts the measured guard advantage on the table's number)
+
+// Lyra and Jesse: a string's next hit comes only once the hit before it has recovered (state.js, chainRec). So that a string still comes together on a hit, the hit-stun of a normal that has a
+// next hit is kept long enough for it: the rest of the recovery, the next hit's start-up and a couple of frames more.
+CHARS.psychic.chainRec = new Set(['y2', 'y3', 'y4', 'yl2']); CHARS.gunman.chainRec = new Set(['g2', 'g3', 'g4', 'gl2']); // (the string ids of the next jab: U, U, U / J, J)
+{ const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments), mv = a && a.state === 'attack' && a.move;
+  if (r === 'hit' && mv && a.ch.chainRec && mv.chain && mv.normal && !mv.air && d.state === 'hitstun') { const jab = Object.values(mv.chain).some(id => a.ch.chainRec.has(id)), left = jab ? Math.max(0, mv.startup + mv.active + mv.recovery - a.mf) : 0, next = jab ? 21 : 32; d.stun = Math.max(d.stun, left + next); } // (a string's next hit — a jab after the recovery, a finisher at once — lands on them)
+  return r; }; }
+
+// Lyra's normals and strings are for the ground: they hit someone standing, crouching or lying there, and never someone in the air (a jump-in, or one who has been launched);
+// her juggle attacks (mv.jug) are the other way round: they hit only someone in the air, never one on the ground. And she has no jump attacks of her own — only her two air techniques.
+{ const base = update; update = function (f, o, inp) { if (f && f.key === 'psychic' && isSpec(f) && f.state === 'jump' && inp && inp.btn && !inp.ff && !inp.bb && !inp.sup && !inp.grab) arguments[2] = inp = { ...inp, btn: null }; return base.apply(this, arguments); }; }
+{ const base = applyHit; applyHit = function (a, d, h) { const mv = a && a.key === 'psychic' && isSpec(a) && a.state === 'attack' && a.move;
+  if (mv && mv.normal && !mv.air && d && !(h && h.grab)) { const airborne = d.y > 25 || (d.state === 'knock' && d.y > 0); if (mv.jug ? !airborne : airborne) return null; }
+  return base.apply(this, arguments); }; }
