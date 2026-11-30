@@ -708,4 +708,12 @@ Object.assign(LABEL_JA, {
   "Lv3 Super: Hundred Strikes Pillar": "Lv3超必殺技：百裂棍", "Hundred Strikes Pillar": "百裂棍", "Lv3 Super: Hundred Strikes Pillar (air)": "Lv3超必殺技：百裂棍（空中）", "Hundred Strikes Pillar (air)": "百裂棍（空中）", "Pillar finisher": "百裂棍（締め）",
 });
 for (let i = 1; i <= 11; i++) { LABEL_JA['Qi Pulse ' + i] = '気功波動' + i; LABEL_JA['Strike ' + i] = '百裂' + i; }
+// Aldric (the reworked move set: aldric-style.js)
+Object.assign(LABEL_JA, {
+  "Shield Jab": "盾突き", "Tripping Shield": "盾引っかけ", "Bulwark Parry": "盾受け流し",
+  "Light Wave": "光波", "Shield Throw": "盾投げ", "Smiting Dive": "裁きの急降下", "Shield Drop": "盾落とし",
+  "Desperate Shield Charge": "捨て身盾突進", "Shield Charge": "盾突進",
+  "Lv2 Super: Cross of Judgement": "Lv2超必殺技：裁きの十字", "Rising Oath Cut": "誓いの昇り斬り", "Left Oath Cut": "誓いの左斬り", "Right Oath Cut": "誓いの右斬り", "Shield Oath Bash": "誓いの盾打ち", "Oath Thrust": "誓いの突き",
+  "Lv3 Super: Sanctuary": "Lv3超必殺技：聖域", "Sanctuary Pulse": "聖域の波動", "Sanctuary Burst": "聖域の爆裂",
+});
 const moveName = l => (game.lang === 'ja' && LABEL_JA[l]) || l;

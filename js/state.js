@@ -2,7 +2,7 @@
 /* ================= game state ================= */
 const ALL_CHARS = ['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist'];
 // the fighters after Lyra are hidden for now (not yet reworked): not in the pickers, the move-list tabs, the online picker or the opening. Their code stays; delete one from this set to bring them back.
-const HIDDEN_CHARS = new Set(['paladin', 'kappa', 'gunman', 'salary', 'alchemist']);
+const HIDDEN_CHARS = new Set(['kappa', 'salary', 'alchemist']);
 const CHAR_ORDER = ALL_CHARS.filter(k => !HIDDEN_CHARS.has(k));
 const L = (en, ja) => game.lang === 'ja' ? ja : en; // English or Japanese
 const nm = ch => game.lang === 'ja' ? ch.nameJa : ch.name;
@@ -42,7 +42,7 @@ function resetFighter(f) {
     ko: false, cguard: false, crouchHit: false, backHeld: false, walkPh: 0, pose: { ...POSES.idle }, prevPose: { ...POSES.idle },
     hipUp: null, serial: 0, jumpSerial: 0, guard: 100, guardIdle: 0, lastToward: 0, sideT: -99, calm: 0,
     shadow: false, followQ: null, lastResult: null, shadowRun: false, atkCD: 0, resting: 0, ammo: f.ch.ammo || 0, reloadT: 0,
-    rises: '', ups: 0, bounces: 0, extendBonus: 0, jugSpent: false, juggle: false, airT: 0, kAllowUp: false, kRose: false, kPrevY: null, kRefuseT: -1, kNoLandPop: false, // (a new round or sample starts with the combo counters at zero)
+    kAwake: 0, sorbs: [], rises: '', ups: 0, bounces: 0, extendBonus: 0, jugSpent: false, juggle: false, airT: 0, kAllowUp: false, kRose: false, kPrevY: null, kRefuseT: -1, kNoLandPop: false, // (a new round or sample starts with the combo counters at zero)
   });
   f.golem = f.key === 'alchemist' ? newGolem(f) : null; // (the alchemist's stone golem, standing behind him)
   if (f.ctrl.reset) f.ctrl.reset();
@@ -322,9 +322,9 @@ function runMove(f, o, inp) {
   if (mv.fx && FX_TICK[mv.fx]) FX_TICK[mv.fx](f, mv);
   // combos: the next button pressed while this hit is still going queues the next hit of the chain
   const ckey = inp.btn && mv.chain ? ((inp.down && mv.chain['d' + inp.btn]) ? 'd' + inp.btn : inp.btn) : null; // ↓ + button can pick a different next hit
-  if (ckey && !f.chainQ && !mv.lagLock && mv.chain[ckey] && !inp.ff && !inp.bb && !inp.sup && !inp.fuse && f.mf <= mv.startup + mv.active + (mv.chainLate || 0)) { f.chainQ = mv.chain[ckey]; f.chainBt = inp.bt; } // (a string only if the next button comes before this hit's recovery: pressed later, it's a separate attack once the recovery is over)
+  if (ckey && !f.chainQ && !mv.lagLock && mv.chain[ckey] && !inp.ff && !inp.bb && !inp.sup && !inp.fuse && f.mf <= mv.startup + mv.active + (f.ch.chainRec && f.ch.chainRec.has(mv.chain[ckey]) && !mv.jug && !mv.air ? mv.recovery : (mv.chainLate || 0))) { f.chainQ = mv.chain[ckey]; f.chainBt = inp.bt; } // (a string only if the next button comes before this hit's recovery: pressed later, it's a separate attack once the recovery is over)
   if (inp.btn && !f.chainQ && f.mf > mv.startup + mv.active && f.y <= 0) f.recBuf = { inp: { ...inp }, t: game.frame }; // (pressed during the recovery: kept, and done as a separate attack the moment it's over)
-  if (f.chainQ && (f.mf >= mv.startup + mv.active || (f.hitConnected && f.mf > mv.startup && !mv.jug && !mv.air && f.y <= 0))) { // (a ground string: once this hit has connected the next one comes straight away; on a whiff, and in juggles and the air, after its active frames)
+  if (f.chainQ && (f.ch.chainRec && f.ch.chainRec.has(f.chainQ) && !mv.jug && !mv.air && f.y <= 0 ? f.mf >= mv.startup + mv.active + mv.recovery /* (Lyra and Jesse: the next jab of a string comes only once this one has recovered) */ : (f.mf >= mv.startup + mv.active || (f.hitConnected && f.mf > mv.startup && !mv.jug && !mv.air && f.y <= 0)))) { // (a ground string: once this hit has connected the next one comes straight away; on a whiff, and in juggles and the air, after its active frames)
     const id = f.chainQ; f.chainQ = null;
     const nm = chainMove(id, f);
     // only the press that queued this hit is used up, so a quick next press still counts for the following hit

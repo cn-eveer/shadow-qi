@@ -19,7 +19,7 @@ const OP_BATTLE = [ // a highlight reel: each clip starts right at the action (f
   { key: 'ninja', name: '14. DP into Lv3', len: 195, sup: true }, { key: 'staff', name: '8. Rising Staff juggle', len: 205 },
   { key: 'psychic', name: '3. Falling Star: Spirit Fist finish', len: 180 }, { key: 'brawler', name: '10. Meteor Fist into Lv3', len: 205, sup: true },
   { key: 'kappa', name: '8. Great Flood (super)', len: 290, sup: true }, { key: 'salary', name: '6. Devil Possession: Demon Uppercut', len: 255 },
-  { key: 'gunman', name: '8. High Noon (super)', len: 150, sup: true }, { key: 'paladin', name: '8. Sanctuary (super)', len: 150, sup: true },
+  { key: 'gunman', name: '16. High Noon (3 bars)', len: 170, sup: true }, { key: 'paladin', name: '22. Sanctuary (Lv3)', len: 200, sup: true },
   // Hohen, the newest, gets a run of his own: his spotlight first (pre), then the golem's long combo, the golem armour's Great Core Cannon, and Magnum Opus
   { key: 'alchemist', name: '2. Golem in front (long): lift, lift, bounce', len: 260, pre: OP_NEW }, { key: 'alchemist', name: '21. Armour: Great Core Cannon', len: 205, sup: true },
   { key: 'alchemist', name: '9. Magnum Opus', from: 1, len: 215, sup: true }].filter(c => !HIDDEN_CHARS.has(c.key)); // (the golem bursts into stones that encase them, then the circle erupts)
@@ -379,7 +379,7 @@ const OP_TEAM = [ // back row first (drawn behind, a little higher up the ridge)
   { key: 'brawler', pose: 'opBrawler', x: 612, y: -10, sc: 1, f: -1, enter: 'drop', fx: 'qi' },
   { key: 'gunman', pose: 'opGunman', x: 797, y: 0, sc: 1, f: -1, enter: 'slide', fx: 'dust' },
 ].filter(m => !HIDDEN_CHARS.has(m.key));
-{ const X = { ninja: 250, psychic: 410, staff: 570, brawler: 730 }; for (const m of OP_TEAM) if (X[m.key] != null) m.x = X[m.key]; } // (the hidden fighters left the group: the rest stand evenly spaced)
+{ const X = { psychic: 190, paladin: 480, staff: 770, ninja: 335, brawler: 625, gunman: 850 }; for (const m of OP_TEAM) if (X[m.key] != null) m.x = X[m.key]; } // (the hidden fighters left the group: the rest stand evenly spaced)
 
 function opGroup(k) { // everyone together, then the logo
   const gy = H - 70;
@@ -524,7 +524,8 @@ function loop(now) {
     if (++qT > 120 && slowAvg > 21 && DPR > 1.3) { QMAX = Math.max(1.25, DPR - 0.5); fitCanvas(); qT = 0; slowAvg = STEP; } }
   if (Math.abs(dt - STEP) < 1.5) dt = STEP; else if (Math.abs(dt - STEP / 2) < 1) dt = STEP / 2; // snap to the screen's refresh, so a frame that arrives a hair early or late doesn't run zero or two game steps
   acc += dt;
-  if (NET.on && game.mode === 'fight') { while (acc >= STEP) { if (!netStep()) { acc = Math.min(acc, STEP); break; } acc -= STEP; } }
+  if (NET.on && game.mode === 'fight') { // online: a wait for the opponent's buttons no longer throws the time away — the steps it cost are caught up (a few per frame) once they arrive, so the match doesn't run in slow motion after every hiccup
+    acc = Math.min(acc, STEP * 8); let ran = 0; while (acc >= STEP && ran < 4) { if (!netStep()) break; acc -= STEP; ran++; } }
   else while (acc >= STEP) { tick(); acc -= STEP; }
   RENDER_ALPHA = slowAvg < 13 ? clamp(acc / STEP, 0, 1) : 1; // (blend between steps only on fast screens, 90 Hz and up; at 60 Hz every frame shows the newest step, with no added delay)
   render();

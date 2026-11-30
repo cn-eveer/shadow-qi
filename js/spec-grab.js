@@ -8,10 +8,11 @@ Object.assign(POSES, {
   grabThrow: { t: -14, a1u: 165, a1l: 175, a2u: 155, a2l: 170, l1u: 14, l1l: 4, l2u: -12, l2l: 0 },  // heaving them over
 });
 const GRAB_DMG = 150; // a big throw: 15% of the HP (it is a high, it can be ducked or jumped, and it costs a punch's worth of risk)
-for (const key of ['ninja', 'brawler', 'staff', 'psychic']) { if (!SPEC[key]) continue;
+function specGrabAdd(key, P) { if (!SPEC[key]) return; // (P: a fighter's own poses for the rush, and the throw — aldric-style.js adds Aldric this way: he loads after this file)
   const id = 'grab_' + key, row = { nm: 'Grab', hits: [{ l: 'Grab', h: 'high', su: 22, ac: 4, rc: 32, g: null, ht: 'hit:kd', a: [0, 74, 0, 100], dm: GRAB_DMG, tr: 230 }] };
-  KSEQ[id] = specSeqDef(row, { go: 'dash', goPose: 'grabReach', winds: ['grabReach'], poses: ['grabThrow'] }, { owner: key, grab: true, eff: 'kd' });
+  KSEQ[id] = specSeqDef(row, { go: 'dash', goPose: (P && P.reach) || 'grabReach', winds: [(P && P.reach) || 'grabReach'], poses: [(P && P.throw) || 'grabThrow'] }, { owner: key, grab: true, eff: 'kd' });
   SPEC[key].ids.add(id); SPEC[key].grab = id; }
+for (const key of ['ninja', 'brawler', 'staff', 'psychic']) specGrabAdd(key);
 { const base = update; update = function (f, o, inp) {
   if (isSpec(f) && inp && inp.grab && f.y <= 0 && !f.kGrabNow && SPEC[f.key] && SPEC[f.key].grab) {
     const free = ['stand', 'crouch', 'walk', 'dash', 'land'].includes(f.state), early = f.state === 'attack' && f.move && f.move.startup < 900 && !f.move.kSpec && f.mf <= 4 && !f.hitConnected;

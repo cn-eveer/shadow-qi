@@ -243,7 +243,8 @@ function tanakaPlan(f, o, dist, r) {
 // the fan, the heavy shots, the dynamite, the dance — backs away when they come close, and uses the sky shot and the backflip to get out
 function jessePlan(f, o, dist, r) {
   const air = o.y > 40;
-  if (f.reloadT > 0 || f.ammo <= 0) { // out of bullets
+  if (typeof jesseCpu === 'function' && isSpec(f)) { const jc = jesseCpu(f, o, dist, r); if (jc) return jc; } // (jesse-style.js: zoning, Dead-Eye, supers, the sky shot on a jump)
+  if (f.ch.ammo && (f.reloadT > 0 || f.ammo <= 0)) { // out of bullets (he has no ammo limit any more)
     if (dist < 170) return r < 0.34 ? { btn: 'hk', bb: true } : r < 0.55 ? { btn: 'lp', bb: true } : r < 0.75 ? { dash: -1 } : { walk: -1 };
     return r < 0.3 ? { btn: 'lp', bb: true } : r < 0.5 ? { walk: -1 } : null;
   }
@@ -453,6 +454,7 @@ class CPU {
       if (f.ch.doubleJump && !f.dj && f.vy < 2 && f.vy > -4 && Math.random() < (o.state === 'attack' ? 0.3 : 0.02)) { out.up = true; out.upPress = true; out.h = fwd; return out; } // Mei's second jump
       if (!f.airAttacked && f.y > 60 && f.vy < 0 && dist > 50 && dist < 170 && Math.random() < 0.05) { out.btn = 'hk'; out.down = true; return out; } // dive kick
       if (f.key === 'psychic' && isSpec(f) && !f.airAttacked && f.y > 60 && o.y <= 0 && o.state !== 'knock' && dist < 440 && Math.random() < 0.12) { const c = Math.random() < 0.5; out.btn = c ? 'hp' : 'hk'; if (c) out.ff = true; else out.bb = true; return out; } // (Lyra above them: Crystal Smash or Shard Smash)
+      if (f.key === 'paladin' && isSpec(f) && !f.airAttacked && f.y > 60 && o.y <= 0 && o.state !== 'knock' && dist < 300 && Math.random() < 0.12) { const c = Math.random() < 0.5; out.btn = c ? 'hp' : 'hk'; if (c) out.ff = true; else out.bb = true; return out; } // (Aldric above them: the Smiting Dive or the Shield Drop)
       if (!f.airAttacked && dist < 120 && f.vy < 0 && f.y < 110 && Math.random() < 0.35) out.btn = Math.random() < 0.5 ? 'hk' : 'hp';
       return out;
     }
@@ -525,6 +527,7 @@ class CPU {
     } else if (f.meter >= 100 && dist < 520 && r < 0.3) return { btn: 'hp', sup: true };
     if (f.key === 'gunman') { const jp = jessePlan(f, o, dist, r); if (jp) return jp; } // (Jesse: a gunslinger who keeps his distance and counts his bullets)
     if (f.key === 'salary') { const tp = tanakaPlan(f, o, dist, r); if (tp) return tp; } // (Tanaka: his own plan, for himself and for each spirit that takes him)
+    if (f.key === 'paladin' && isSpec(f) && typeof aldricCpu === 'function') { const ap = aldricCpu(f, o, dist, r); if (ap) return ap; } // (Aldric: parries, the Aegis, the wave and the shield throw from range, the charge and the leap to close in: aldric-style.js)
     if (dist < 330 && Math.random() < 0.07) { // rising versions used on their own
       const opts = N ? (dist < 110 ? [{ btn: 'lp', bb: true, down: true }, { btn: 'hk', bb: true, down: true }] : [{ btn: 'hp', bb: true, down: true }, { btn: 'lk', ff: true, down: true }, { btn: 'hp', ff: true, down: true }])
         : (dist < 110 ? [{ btn: 'lp', ff: true, down: true }, { btn: 'hk', ff: true, down: true }, { btn: 'hk', bb: true, down: true }] : [{ btn: 'lp', bb: true, down: true }, { btn: 'hp', ff: true, down: true }]);

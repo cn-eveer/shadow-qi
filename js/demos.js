@@ -29,13 +29,13 @@ const LYRA_DEMOS = [
   { name: '4. Triple Ray: one juggle', cpu: { min: 120, max: 250 }, tail: 'launch, rune burst, rune chain, trinity burst', ax: 340, bx: 540,
     note: 'Three rays at once; the third leaves them stunned (a stun is not a lift). ↓ + K, then rune burst, rune chain, trinity burst.',
     steps: [S('← ← + I', 'start', { btn: 'hp', bb: true }), S('↓ + K', 'stun', { btn: 'hk', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '4. Triple Ray: two juggles', cpu: { min: 120, max: 250 }, tail: 'launch, rune burst, rune chain, Crystal Meteor, trinity burst', ax: 340, bx: 540,
-    note: 'The rays stun them (a stun is not a lift). ↓ + K launches; rune burst, rune chain, then I: Crystal Meteor lifts them again. K: Trinity Burst.',
-    steps: [S('← ← + I', 'start', { btn: 'hp', bb: true }), S('↓ + K', 'stun', { btn: 'hk', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '5. Counter Gravity Well: one juggle', cpu: { counter: true }, tail: 'rune burst, rune chain, trinity burst', ax: 400, bx: 500, vs: 'kappa', dummy: { inp: { btn: 'lp', bb: true } }, /* (Kappa's Water Bubble: slow enough to catch as it starts — Kuro's techniques are too quick now) */
-    note: 'A crushing gravity glyph catches their Water Bubble as it starts and launches them. Rune burst, rune chain, trinity burst.',
+  { name: '4. Triple Ray: two juggles', cpu: { min: 120, max: 250 }, tail: 'launch, rune burst, Crystal Meteor, trinity burst', ax: 340, bx: 540,
+    note: 'The rays stun them (a stun is not a lift). ↓ + K launches; rune burst, then I: Crystal Meteor lifts them again. K: Trinity Burst.',
+    steps: [S('← ← + I', 'start', { btn: 'hp', bb: true }), S('↓ + K', 'stun', { btn: 'hk', down: true }), S('U', 'air', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('K', 'chain', { btn: 'hk' })] },
+  { name: '5. Counter Gravity Well: one juggle', cpu: { counter: true }, tail: 'rune burst, rune chain, trinity burst', ax: 400, bx: 500, vs: 'kappa', dummy: { inp: { btn: 'hp', bb: true } }, /* (Kappa's Geyser: slow enough to catch as it starts — Lyra's slower normals need the longer start-up) */
+    note: 'A crushing gravity glyph catches their Geyser as it starts and launches them. Rune burst, rune chain, trinity burst.',
     steps: [S('K (counter)', 'counter', { btn: 'hk' }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '5. Counter Gravity Well: two juggles', cpu: { counter: true }, tail: 'rune burst, rune chain, Crystal Meteor, trinity burst', ax: 400, bx: 500, vs: 'kappa', dummy: { inp: { btn: 'lp', bb: true } }, /* (Kappa's Water Bubble: slow enough to catch as it starts — Kuro's techniques are too quick now) */
+  { name: '5. Counter Gravity Well: two juggles', cpu: { counter: true }, tail: 'rune burst, rune chain, Crystal Meteor, trinity burst', ax: 400, bx: 500, vs: 'kappa', dummy: { inp: { btn: 'hp', bb: true } }, /* (Kappa's Geyser: slow enough to catch as it starts — Lyra's slower normals need the longer start-up) */
     note: 'Crystals fall on them wherever they are: rune burst, rune chain, then I: Crystal Meteor lifts them again. K: Trinity Burst.',
     steps: [S('K (counter)', 'counter', { btn: 'hk' }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '6. Ground trap: one juggle', cpu: { min: 200, max: 430 }, tail: 'rune lattice, psychic lift, rune burst, rune chain, trinity burst', ax: 250, bx: 600,
@@ -59,9 +59,6 @@ const LYRA_DEMOS = [
   { name: 'Lyra mid-air: juggle', tail: 'rune burst, rune chain, crystal meteor, trinity burst', ax: 400, bx: 480,
     note: 'Launch with ↓ + K, then in the juggle: U, U, I relaunches and K finishes — the aerial versions, different from the ground string (rune burst, rune chain, crystal meteor, trinity burst).',
     steps: [S('↓ + K', 'start', { btn: 'hk', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: 'Lyra mid-air: jumping', tail: 'air rune, air crystal, shard barrage, orbit burst', ax: 400, bx: 480,
-    note: 'Launch with ↓ + K, jump after them (W), then U, U, I, K in the air (air rune, air crystal, shard barrage, orbit burst).',
-    steps: [S('↓ + K', 'start', { btn: 'hk', down: true }), S('W', 'jump', { up: true }), S('U', 'airHit', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '12. Crystal Smash (in the air)', tail: 'crystal smash', ax: 400, bx: 610,
     note: 'Jump, then → → + I in the air: a giant crystal is smashed straight down on them with the staff (knockdown, ~105 damage, from any distance).',
     steps: [S('W', 'jump', { up: true }), S('→ → + I', 'jumpIn', { btn: 'hp', ff: true })] },
@@ -190,7 +187,6 @@ const JA_DEMO = {
   "Guard U + J: Deadline Rush (safe)": { n: "ガード U+J：Deadline Rush（反撃不可）", tail: '', note: '' },
   'Jesse charge: Dead-Eye': { n: 'ジェシーの溜め撃ち：デッドアイ', tail: '', note: '→→+Iを押し続ける：照準が合い、画面を貫く「デッドアイショット」。' },
   'Lyra mid-air: juggle': { n: 'ライラの空中技：追撃', tail: '持ち上げの紋、水晶の雨、星の柱、三角の爆発', note: '↓+Iで打ち上げ、空中追撃でU、U、Iで再打ち上げ、Kで締め。地上の連続技とは違う空中版（持ち上げの紋、水晶の雨、星の柱、三角の爆発）。' },
-  'Lyra mid-air: jumping': { n: 'ライラの空中技：ジャンプ', tail: '空中の紋、空中水晶、破片の連射、軌道の爆発', note: '↓+Iで打ち上げ、W で追ってジャンプし、空中でU、U、I、K（空中の紋、空中水晶、破片の連射、軌道の爆発）。' },
   '12. Crystal Smash (in the air)': { n: '12. クリスタルスマッシュ（空中）', tail: 'クリスタルスマッシュ', note: 'ジャンプして空中で→→+I：杖で巨大な水晶を真下に叩きつける（ダウン、約105ダメージ、どの距離でも）。' },
   '13. Shard Smash (in the air)': { n: '13. シャードスマッシュ（空中）', tail: 'シャードスマッシュ', note: 'ジャンプして空中で←←+K：杖を回して振り下ろし、水晶の欠片の束を叩きつける（バウンド、約105ダメージ、どの距離でも）。' },
   '14. Gravity Field orbs: Orb Burst': { n: '14. 重力領域のオーブ：オーブ連射', tail: '重力領域、オーブ連射', note: 'P+K：重力領域が広がり、10秒間3つのオーブが周りを回る。←←+U：オーブ連射は各オーブから光線を放つ（パワーアップなしなら杖の先から1本）。' },
@@ -270,7 +266,7 @@ const JA_DEMO = {
   '3. Falling Star: two juggles': { n: '3. 落ちる星：2回打ち上げ', tail: '落ちる星、浮遊の紋、霊の紋、力の押し出し', note: '浮遊の紋のあと→→+Iをもう一度：二つ目の星で再バウンド、紋・霊の紋・押し出し。' },
   '4. Triple Ray: one juggle': { n: '4. 三連光線：1回打ち上げ', tail: '打ち上げ、浮遊の紋、霊の紋、力の押し出し', note: '三本の光線を同時に放ち、三本目で気絶（打ち上げに数えない）。←←+Iのあと↓+K、紋・霊の紋・押し出し。' },
   '4. Triple Ray: two juggles': { n: '4. 三連光線：2回打ち上げ', tail: '打ち上げ、昇る星、空中の紋、空中押し出し', note: '三連光線で気絶、↓+K、浮遊の紋、昇る星で再び持ち上げ、ジャンプして空中の紋・空中押し出し。' },
-  '5. Counter Gravity Well: one juggle': { n: '5. カウンター重力井戸：1回打ち上げ', tail: '浮遊の紋、霊の紋、力の押し出し', note: '重力の紋が水泡の出がかりを押し潰して打ち上げ。紋・霊の紋・押し出し。' },
+  '5. Counter Gravity Well: one juggle': { n: '5. カウンター重力井戸：1回打ち上げ', tail: '浮遊の紋、霊の紋、力の押し出し', note: '重力の紋が間欠泉の出がかりを押し潰して打ち上げ。紋・霊の紋・押し出し。' },
   '5. Counter Gravity Well: two juggles': { n: '5. カウンター重力井戸：2回打ち上げ', tail: '空中の紋、念動流星、力の押し出し', note: '浮遊の紋、ジャンプして空中の紋、↓+Kの念動流星で再バウンド、押し出し。' },
   '6. Ground trap: one juggle': { n: '6. 強オーブ：1回打ち上げ', tail: 'オーブ光線、浮遊の紋、霊の紋、力の押し出し', note: '←←+Jで強オーブを3つ召喚。次の攻撃ごとに1つが光線を放つ。念動浮上、紋・霊の紋・押し出し。' },
   '6. Air trap: two juggles': { n: '6. 長オーブ：2回打ち上げ', tail: 'オーブ光線、昇る星、浮遊の紋、霊の紋、力の押し出し', note: '←←+Kで長持ちするオーブを5つ召喚し、攻撃のたびに光線。念動浮上、紋、昇る星、紋・霊の紋・押し出し。' }
