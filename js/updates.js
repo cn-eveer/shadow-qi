@@ -4,6 +4,25 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.6.0', date: '2026-11-30', notes: [
+    { g: 'クロ・テツ・メイ・ライラ', items: [
+      '技・ポーズ・エフェクトを一人ずつ刷新。技は1ヒット制で、追撃で繋ぐ',
+      '打ち上げとバウンドは各2回まで',
+      'ゲージ1はパワーアップ（P+K）、↓+P+Kは捨て身タックルに',
+      '新技：つかみ技（U+I）。ガード不能の上段',
+      'ライラ：←←+J・←←+Kを罠に。空中の叩きつけ技を追加',
+    ] },
+    { g: 'バランス', items: [
+      '技のダメージを全体的に調整。超必殺技は上限を設け、連続技中は減衰',
+      'ガードゲージの減りを軽減',
+      'CPUの連続技とガードを改善',
+    ] },
+    { g: 'その他', items: [
+      'オープニングの音は初期オフに',
+      'ライラより後のキャラは調整が済むまで非表示',
+      '動作を軽量化',
+    ] },
+  ] },
   { v: '1.5.4', date: '2026-11-05', notes: [
     { g: '攻撃の高さ', items: [
       '攻撃の高さを上段・中段・下段の三つに。中下段と上中段は廃止',

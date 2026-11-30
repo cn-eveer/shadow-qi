@@ -1,0 +1,24 @@
+'use strict';
+/* The grab (つかみ技): U + I together, for Kuro, Tetsu, Mei and Lyra. It is a rush in like → → + U that cannot be guarded; the only answer is to hit the one grabbing during the
+   rush or the reach (it has no armor and no invincibility). It is a high: it passes over a crouching fighter and misses a jumping one, deals 150 and knocks them down.
+   Both punch buttons together: the first of them starts a normal, which the grab takes over while it is still in its first frames. */
+Object.assign(POSES, {
+  grabReach: { t: 42, a1u: 96, a1l: 104, a2u: 84, a2l: 98, l1u: 62, l1l: 10, l2u: -34, l2l: -22 },   // the rush: both arms out in front, body leaning in
+  grabHold:  { t: 28, a1u: 120, a1l: 150, a2u: 110, a2l: 145, l1u: 40, l1l: 6, l2u: -20, l2l: -10 }, // clutching them
+  grabThrow: { t: -14, a1u: 165, a1l: 175, a2u: 155, a2l: 170, l1u: 14, l1l: 4, l2u: -12, l2l: 0 },  // heaving them over
+});
+const GRAB_DMG = 150; // a big throw: 15% of the HP (it is a high, it can be ducked or jumped, and it costs a punch's worth of risk)
+for (const key of ['ninja', 'brawler', 'staff', 'psychic']) { if (!SPEC[key]) continue;
+  const id = 'grab_' + key, row = { nm: 'Grab', hits: [{ l: 'Grab', h: 'high', su: 22, ac: 4, rc: 32, g: null, ht: 'hit:kd', a: [0, 74, 0, 100], dm: GRAB_DMG, tr: 230 }] };
+  KSEQ[id] = specSeqDef(row, { go: 'dash', goPose: 'grabReach', winds: ['grabReach'], poses: ['grabThrow'] }, { owner: key, grab: true, eff: 'kd' });
+  SPEC[key].ids.add(id); SPEC[key].grab = id; }
+{ const base = update; update = function (f, o, inp) {
+  if (isSpec(f) && inp && inp.grab && f.y <= 0 && !f.kGrabNow && SPEC[f.key] && SPEC[f.key].grab) {
+    const free = ['stand', 'crouch', 'walk', 'dash', 'land'].includes(f.state), early = f.state === 'attack' && f.move && f.move.startup < 900 && !f.move.kSpec && f.mf <= 4 && !f.hitConnected;
+    if (free || early) { f.kGrabNow = true; f.move = null; setState(f, 'stand'); startMove(f, kuroSeq(SPEC[f.key].grab, f), 1); arguments[2] = inp = { ...inp, btn: null, grab: false }; } }
+  if (!inp || !inp.grab) f.kGrabNow = false;
+  return base.apply(this, arguments);
+}; }
+{ const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments), mv = a && a.move;
+  if (mv && mv.kGrab && d && d.state !== 'guard') { popText(d.x, GROUND - 190, L('GRAB!', 'つかみ！'), '255,220,120'); }
+  return r; }; }

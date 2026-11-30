@@ -12,17 +12,17 @@ const OP_ROSTER = [
   { key: 'gunman', pose: ['gIdle', 'gAim', 'gTwin'], col: '255,200,120' },
   { key: 'salary', pose: ['sIdle', 'charge', 'win'], col: '200,205,225' },
   { key: 'alchemist', pose: ['alIdle', 'alThrowW', 'alThrow'], col: '255,200,120' },
-];
-const OP_CUT = 150, OP_PRO = 130, OP_NEW = 170, OP_CLASH = 110, OP_CLASHES = [['ninja', 'staff'], ['brawler', 'paladin'], ['psychic', 'ninja']];
+].filter(c => !HIDDEN_CHARS.has(c.key));
+const OP_CUT = 150, OP_PRO = 130, OP_NEW = 170, OP_CLASH = 110, OP_CLASHES = [['ninja', 'staff'], ['brawler', 'paladin'], ['psychic', 'ninja']].filter(p => p.every(k => !HIDDEN_CHARS.has(k)));
 // real battle footage: the actual game, playing one of each fighter's sample combos, filmed up close
 const OP_BATTLE = [ // a highlight reel: each clip starts right at the action (from: the step to start on; upto: the step to stop before — Mei ends on her super) and runs until the combo's last hit has landed; supers and big combos. Samples are found by name, so adding samples never shifts the reel
-  { key: 'ninja', name: '6. Lightning stun: two juggles', from: 2, len: 195, sup: true }, { key: 'staff', name: '6. Jump-in Falling Staff: two juggles', from: 2, upto: 4, len: 205, sup: true },
-  { key: 'psychic', name: '3. Falling Star: Spirit Fist finish', len: 180 }, { key: 'brawler', name: '6. Qi Parry: two juggles', from: 3, len: 205, sup: true },
+  { key: 'ninja', name: '14. DP into Lv3', len: 195, sup: true }, { key: 'staff', name: '8. Rising Staff juggle', len: 205 },
+  { key: 'psychic', name: '3. Falling Star: Spirit Fist finish', len: 180 }, { key: 'brawler', name: '10. Meteor Fist into Lv3', len: 205, sup: true },
   { key: 'kappa', name: '8. Great Flood (super)', len: 290, sup: true }, { key: 'salary', name: '6. Devil Possession: Demon Uppercut', len: 255 },
   { key: 'gunman', name: '8. High Noon (super)', len: 150, sup: true }, { key: 'paladin', name: '8. Sanctuary (super)', len: 150, sup: true },
   // Hohen, the newest, gets a run of his own: his spotlight first (pre), then the golem's long combo, the golem armour's Great Core Cannon, and Magnum Opus
   { key: 'alchemist', name: '2. Golem in front (long): lift, lift, bounce', len: 260, pre: OP_NEW }, { key: 'alchemist', name: '21. Armour: Great Core Cannon', len: 205, sup: true },
-  { key: 'alchemist', name: '9. Magnum Opus', from: 1, len: 215, sup: true }]; // (the golem bursts into stones that encase them, then the circle erupts)
+  { key: 'alchemist', name: '9. Magnum Opus', from: 1, len: 215, sup: true }].filter(c => !HIDDEN_CHARS.has(c.key)); // (the golem bursts into stones that encase them, then the circle erupts)
 const OP_NEWS = { head: () => L('A NEW CHALLENGER!', '新たな挑戦者、参戦！'), sub: () => L('THE NINTH WARRIOR', '九人目の戦士'), badge: () => L('NEW!', '新登場') }; // (the spotlight's words, and the badge's)
 const opDemoIdx = c => { const i = (COMBO_SET[c.key] || []).findIndex(d => d.name === c.name); return i >= 0 ? i : 0; };
 const OP_BAT0 = OP_PRO, OP_CLASH0 = OP_BAT0 + OP_BATTLE.reduce((n, c) => n + (c.pre || 0) + c.len, 0); // (no slow roster cuts or clashes any more: straight into the action)
@@ -378,7 +378,9 @@ const OP_TEAM = [ // back row first (drawn behind, a little higher up the ridge)
   { key: 'ninja', pose: 'opNinja', x: 242, y: -10, sc: 1, f: 1, enter: 'smoke', fx: 'shadow' },
   { key: 'brawler', pose: 'opBrawler', x: 612, y: -10, sc: 1, f: -1, enter: 'drop', fx: 'qi' },
   { key: 'gunman', pose: 'opGunman', x: 797, y: 0, sc: 1, f: -1, enter: 'slide', fx: 'dust' },
-];
+].filter(m => !HIDDEN_CHARS.has(m.key));
+{ const X = { ninja: 250, psychic: 410, staff: 570, brawler: 730 }; for (const m of OP_TEAM) if (X[m.key] != null) m.x = X[m.key]; } // (the hidden fighters left the group: the rest stand evenly spaced)
+
 function opGroup(k) { // everyone together, then the logo
   const gy = H - 70;
   opSky(k, true);

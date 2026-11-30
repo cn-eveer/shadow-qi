@@ -1088,11 +1088,11 @@ function specialMoveBase(id) {
           const a = rnd(0, Math.PI * 2), r = 150, cx = o.x, cy = o.y + 80;
           const x = cx + Math.cos(a) * r, y = Math.max(20, cy + Math.sin(a) * r * 0.7);
           const dx = cx - x, dy = cy - y, L = Math.hypot(dx, dy) || 1;
-          spawnPFist(f, { x, y, vx: dx / L * 13, vy: dy / L * 13, sc: 0.55, dmg: 16, push: 0.5, life: 24, juggle: true, superHit: true, stun: 22 });
+          spawnPFist(f, { x, y, vx: dx / L * 13, vy: dy / L * 13, sc: 0.55, dmg: 23, push: 0.5, life: 24, juggle: true, superHit: true, stun: 22 });
         }
         if (mf === 62) { // and one giant fist; up close it bounces them back to her
           const close = Math.abs(o.x - f.x) < 240;
-          spawnPFist(f, { x: o.x - f.facing * 160, y: o.y + 90, vx: f.facing * 14, vy: 0, sc: 1.3, dmg: 90, push: 3, life: 20, juggle: true, superHit: true, stun: 24,
+          spawnPFist(f, { x: o.x - f.facing * 160, y: o.y + 90, vx: f.facing * 14, vy: 0, sc: 1.3, dmg: 46, push: 3, life: 20, juggle: true, superHit: true, stun: 24,
             kd: !close, kdVx: 9, kdVy: 10, launch: close, launchVy: 12, bounce: close, endOwner: close, r: 40 });
         }
       } };

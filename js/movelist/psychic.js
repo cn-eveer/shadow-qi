@@ -6,13 +6,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h2>LYRA<span>Psychic Sage</span></h2>
       <p class="blurb">A calm sage in a long robe who floats just above the ground. She never throws a punch: her power takes the shape of turning rune circles, crystals of light and orbs that fight beside her. She carries a tall staff topped with a glowing crystal and casts every spell through it.</p>
       <p class="note"><b>v1.3.9: her staff.</b> She holds it low down — a short end below her hand, the long end with the crystal out in front — and her rays and Crystal Shard come out of the crystal at its tip.</p>
+      <p class="note"><b>Her staff is her weapon.</b> Every blow is a staff action — a flick, an overhead slam, a low sweep along the floor, a scoop, a lance-like thrust — and the staff points at the glyph or crystal it casts: that magic is the hit box. Every move has its own pose and its own footwork (a hover-glide in, a float back before the cast, a hop, a blink to a new spot) and leaves a faint trail.</p>
       <p class="note"><b>Slow magic, quick feet.</b> Her attacks are the slowest in the game to come out — every magic circle holds for a moment before its crystal falls — but she walks, backs off and jumps faster than anyone.</p>
       <p class="note"><b>Crystals.</b> On the ground, a rune circle flares right where they stand, then a crystal falls into it out of a second magic circle that opens above them (or spears up out of a floor rune). Her U, U, K uses magic circles only. In a juggle she never moves: crystals form above them, wherever they are up to half the stage away, and fall on them, several at a time (U: a rune bursts on them, U: a chain of runes, I: a magic circle opens above them and the crystal meteor falls out of it and lifts them again, K: a triangular magic circle closes around them and explodes).</p>
       <p class="note"><b>Theme.</b> Astral crystal · lilac and crystal blue. A calm sage who reads the stars. Signatures: U, U, K Constellation Burst (three runes join into a constellation and burst); U, U, I Crystal Ascension (crystal spires grow under them).</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Strong Orbs<small>Summons 3 strong pink orbs. Each time one of her attacks hits or is guarded, one also fires a heavy ray at them, then that orb is spent.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Long Orbs<small>Summons 5 blue orbs that last much longer. Every ready one fires a lighter ray whenever one of her attacks hits or is guarded.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Rune Seal (obstacle)<small>A standing rune seal forms on the floor halfway between them (a 12-frame tell) and lasts about 5 seconds. Someone on the floor cannot walk or dash through it, and a dashing technique without armor (→ → + U, the grab…) stops at it; the moment they reach it, crystals burst up out of the ground under them: 60 damage, launches, cannot be guarded, and the seal is spent. A jump goes over it. One at a time; it ends if she is hit.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Crystal Circle (air trap)<small>A circle opens high in the air halfway between them, about the height of a jump’s peak, and lasts about 5 seconds. Whoever jumps up into it has a crystal fall on them from above: 60 damage, knockdown, cannot be guarded, and the circle is spent. One at a time; it ends if she is hit.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Crystal Smash (in the air)<small>In the air, the staff is smashed down and one giant crystal slams straight down on them, from any distance: a knockdown for 70 damage.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Shard Smash (in the air)<small>In the air, the staff whirls and swings down, and a cluster of shards smashes down on them from any distance: a bounce for 70 damage.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Ripple and Glyph Burst<small>Light and heavy punch: a rune circle flares right where they stand. Ripple reaches about 400px; Glyph Burst reaches from one end of the stage to the other, but the further away they are, the longer it takes (16F up close, up to 28F across the stage).</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
           <tr><td>Floor Glyph<small>Light kick button: no kick. A rune circle flares on the floor at their feet, wherever they are (out to about 450px), and light bursts up. Hits low.</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>Gravity Well<small>Heavy kick. A gravity glyph crushes down on them — from one end of the stage to the other, slower the further away they are (16F to 28F); launches if it counters or punishes.</small></td><td class="keys"><kbd>K</kbd></td></tr>
@@ -20,11 +23,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Falling Star<small>A giant fist of light forms above them and falls, bouncing them back toward her. In a combo it becomes a blazing star meteor out of a magic circle that slams them into the floor, and they bounce up again.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Psychic Lift<small>A glowing ring under their feet, then a column of light that lifts them and draws them toward her. Works from across the stage, but they can see it coming.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Spirit Fist<small>A giant fist of light punches far out in front of her (about a third of the stage), three hits that send them flying.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Orb Burst<small>Every health orb fires a ray at them (with none, one ray from her hand).</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Orb Burst<small>With the Gravity Field on, her three orbs each fire a ray at them; without it, one ray from the staff tip.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Triple Ray<small>Three rays at once from her hands, reaching almost half the stage; the third leaves them stunned.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Ground Burst<small>She barely moves, only raises her hand, and the ground bursts open under them in a column of light: a low, three hits — wherever they are, slower the further away (16F to 28F).</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Glyph Trip<small>A glyph opens under their feet, wherever they are: a low that launches them for a juggle. Even guarded, it pops them up off the ground (16F to 28F).</small></td><td class="cmd">↓ + K</td></tr>
-          <tr class="super"><td>Super: Crystal Storm<small>Crystal shards rain in from every side, then one giant crystal. Up close it bounces them back to her. Sixteen hits. Not invincible and no armor: hit her before the crystals come and it stops. Needs a full MP gauge.</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr><td>Gravity Field (power-up)<small>1 bar. A long gathering — 56 frames, not invincible, a hit cancels it — the staff goes up and whirls, and a field of gravity spreads about 330 px around her for 10 seconds: whoever is inside it walks, dashes and jumps at about half speed, and all her attacks do 1.25× health damage (not more guard-meter damage) — and three orbs orbit her for as long as it lasts (they are what her Orb Burst fires).</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr><td>Desperate Staff Ram<small>Costs 35% of the guard meter. She drives the staff into them like a lance; armored from the first frame through the hit, and it launches them for a juggle (60 damage). The hit is the staff itself.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
+          <tr class="super"><td>Lv2 Super: Prism Barrage<small>2 bars. The staff held high, six crystals fall on them one after another wherever they are (in the air too); the last knocks them down. 250 damage in all (the last hit counts double); 0.45× inside a combo (about 112). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3 Super: Crystal Storm<small>3 bars. The staff whirled overhead, crystal shards rain in from every side, then one giant crystal. Up close it bounces them back to her. Up to sixteen hits, about 400 damage in all (40% of health, the last hit counts double); 0.45× inside a combo (about 180). Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <button class="pill watch" data-watch="psychic">▶ Watch Lyra’s sample combos</button>
@@ -37,7 +44,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>3. Falling Star<small>One juggle: → → + I, U, U, K. Two juggles: → → + I, U, → → + I (a second star bounces them again), U, U, K.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>4. Triple Ray<small>A stun, not a lift. One juggle: ← ← + I, ↓ + K, U, U, K. Two juggles: ← ← + I, ↓ + K, U, U, I (Crystal Meteor), K.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>5. Counter Gravity Well<small>The heavy kick launches when it catches an attack starting up. One juggle: K, U, U, K. Two juggles: K, U, U, I (Crystal Meteor lifts them again), K.</small></td><td class="cmd">K</td></tr>
-          <tr><td>6. Orb summons<small>One juggle: ← ← + J (strong orbs), → → + J, U, U, K. Two juggles: ← ← + K (long orbs), → → + J, U, I, K. The orbs add rays to every hit.</small></td><td class="cmd">← ← + J / K</td></tr>
+          <tr><td>6. Traps<small>One juggle: ← ← + J (rune lattice), → → + J, U, U, K. Two juggles: ← ← + K (crystal net), → → + J, U, I, K.</small></td><td class="cmd">← ← + J / K</td></tr>
           <tr><td>7. Max combo: lift, lift, bounce<small>→ → + J (Psychic Lift), U, I (Crystal Meteor), → → + I (Falling Star), K.</small></td><td class="cmd">→ → + J</td></tr>
         </tbody>
       </table></div>
@@ -48,13 +55,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h2>ライラ<span>超能力の賢者</span></h2>
       <p class="blurb">長いローブをまとい、地面から少し浮いた静かな賢者。拳は振るわず、回る魔法陣と光の水晶、そばで戦うオーブで戦う。どの攻撃も一瞬力を溜めてから放つ。光る水晶のついた長い杖を持ち、すべての術を杖から放つ。</p>
       <p class="note"><b>v1.3.9：杖。</b>杖の下の方を握るように（手の下は短く、水晶のついた長い方が前に）。光線と水晶の欠片は、杖の先の水晶から放たれる。</p>
+      <p class="note"><b>杖が武器。</b>すべての攻撃は杖の動き（払い、頭上からの叩きつけ、床すれすれの薙ぎ、すくい上げ、槍のような突き）で、杖の先が魔法の紋や水晶を指し、その魔法が当たり判定になる。技ごとに専用のポーズと足運び（滑り込む、後ろに浮いてから放つ、跳ねる、瞬間移動）があり、うっすら残像が出る。</p>
       <p class="note"><b>遅い魔法、速い足。</b>攻撃の発生は全キャラで一番遅い（魔法陣が少し留まってから水晶が落ちる）が、歩き・後退・ジャンプは誰よりも速い。</p>
       <p class="note"><b>水晶。</b> 地上では相手の立っている場所に魔法陣が光り、頭上に開いたもう一つの魔法陣から水晶が落ちる（床の紋からは水晶が突き上がる）。U、U、Kは魔法陣だけで戦う。空中追撃ではライラは動かない：画面の半分まで、相手がどこにいてもその上に水晶が現れて次々と降り注ぐ（U：魔法陣の炸裂、U：魔法陣の連鎖、I：頭上高くに大きな魔法陣が開き、巨大な水晶の流星が落ちて再び浮かせる、K：三角の爆発）。</p>
       <p class="note"><b>テーマ.</b> 星と水晶・薄紫と水晶色。星を読む静かな賢者。決め技：U、U、K「星座の爆発」（3つの紋が星座を結び炸裂）／U、U、I「水晶の昇天」（足元から水晶の柱）。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>強オーブ<small>強いピンクのオーブを3つ召喚。攻撃が当たるかガードされるたびに、1つが強い光線を放って消える。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>長オーブ<small>長持ちする青いオーブを5つ召喚。攻撃が当たるかガードされるたびに、準備のできたオーブが光線を放つ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>魔紋の封印（障害物）<small>二人の中間の床に魔紋の封印が立つ（12Fの予兆）。約5秒間残る。地上の相手は歩きもダッシュも、アーマーのない突進技も通り抜けられず、触れた瞬間に足元から水晶が突き上がる：ダメージ60・打ち上げ・ガード不能で、封印は消える。ジャンプで飛び越えられる。同時に一つ、彼女がやられると消える。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>水晶の円環（空中の罠）<small>二人の中間の高い空中（ジャンプの頂点あたり）に円環が開く。約5秒間残る。ジャンプで飛び込むと上から水晶が降り注ぐ：ダメージ60・ダウン・ガード不能で、円環は消える。同時に一つ、彼女がやられると消える。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>クリスタルスマッシュ（空中）<small>空中で杖を振り下ろし、巨大な水晶を真下に叩きつける。どの距離でも届き、ダウン、70ダメージ。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>シャードスマッシュ（空中）<small>空中で杖を回して振り下ろし、水晶の欠片の束を叩きつける。どの距離でも届き、バウンド、70ダメージ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>波紋と紋章爆発<small>弱・強パンチ：相手の立っている場所に魔法陣が光る。波紋は約400pxまで。紋章爆発は画面の端から端まで届くが、遠いほど発生が遅い（近くで16F、最大28F）。</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
           <tr><td>床の紋<small>キックではなく、相手がどこにいても（約450pxまで）足元の床に魔法陣が現れて光が噴き上がる。下段。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>重力井戸<small>強キック。重力の紋で押し潰す。画面の端から端まで届き、遠いほど発生が遅い（16F〜28F）。カウンターで打ち上げ。</small></td><td class="keys"><kbd>K</kbd></td></tr>
@@ -62,11 +72,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>落ちる星<small>相手の上に巨大な光の拳ができて落下、手前にバウンドさせる。空中コンボ中は魔法陣から燃える星の流星が降り、床に叩きつけてバウンドさせる。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>念動浮上<small>足元に光の輪、そして光の柱で持ち上げて引き寄せる。遠くからでも届くが見切られやすい。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>霊気の拳<small>巨大な光の拳が3回殴り、遠くへ押し出す。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>オーブ破裂<small>オーブが全部、光線を放つ（オーブがなければ手から1本）。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>オーブ破裂<small>重力領域の間は3つのオーブがそれぞれ光線を放つ。パワーアップなしでは杖の先から1本。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>三連光線<small>両手から3本の光線を同時に放つ。3本目で気絶。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>大地噴出<small>手を上げるだけで、相手の足元から光の柱が噴き上がる。下段3ヒット。どこにいても届き、遠いほど発生が遅い（16F〜28F）。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>躓きの紋<small>相手がどこにいても足元に紋が開く。下段で打ち上げて空中コンボへ。ガードされても地面から浮かせる（16F〜28F）。</small></td><td class="cmd">↓ + K</td></tr>
-          <tr class="super"><td>超必殺技：水晶の嵐<small>四方から水晶の欠片が降り注ぎ、最後に巨大な水晶。至近距離なら手前にバウンド。16ヒット。無敵もアーマーもなく、水晶が来る前に攻撃を受けると止まる。MP満タンが必要。</small></td><td class="cmd">パンチ + キック</td></tr>
+          <tr><td>重力領域（パワーアップ）<small>1ゲージ。56フレームの長い溜め（無敵なし、攻撃を受けると中断）のあと、杖を掲げて回すと、彼女のまわり約330pxに重力の領域が10秒間広がる。中にいる相手は歩き・ダッシュ・ジャンプが半分ほどの速さになり、彼女の攻撃は体力ダメージが1.25倍（ガードゲージへのダメージは変わらない）。その間、3つのオーブが周りを回る（オーブ破裂が撃つのはこのオーブ）。</small></td><td class="cmd">パンチ + キック</td></tr>
+          <tr><td>捨て身杖突き<small>ガードゲージ35%を消費。杖を槍のように突き出して突進。最初のフレームから当たるまでアーマー付きで、打ち上げて空中コンボへ（60ダメージ）。当たり判定は杖そのもの。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
+          <tr class="super"><td>Lv2超必殺技：プリズムバラージ<small>2ゲージ。杖を高く掲げ、6つの水晶が相手のいる場所（空中でも）へ次々に降り注ぎ、最後の1発でダウン。合計250ダメージ（最後の1発は2倍）、コンボ中は0.45倍（約112）。発動中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3超必殺技：水晶の嵐<small>3ゲージ。杖を頭上で回し、四方から水晶の欠片が降り注ぎ、最後に巨大な水晶。至近距離なら手前にバウンド。最大16ヒット、合計約400ダメージ（体力の40%、最後の1発は2倍）、コンボ中は0.45倍（約180）。発動中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <button class="pill watch" data-watch="psychic">▶ ライラのコンボ見本を見る</button>
@@ -79,7 +93,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>3. 落ちる星<small>1回：→→+I、U、U、K。2回：→→+I、U、→→+I（二つ目の星）、U、U、K。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>4. 三連光線<small>気絶は打ち上げに数えない。1回：←←+I、↓+K、U、U、K。2回：←←+I、↓+K、U、U、I（水晶流星）、K。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>5. カウンター重力井戸<small>1回：K、U、U、K。2回：K、U、U、I（水晶流星）、K。</small></td><td class="cmd">K</td></tr>
-          <tr><td>6. オーブ召喚<small>1回：←←+J（強オーブ）、→→+J、U、U、K。2回：←←+K（長オーブ）、→→+J、U、I、K。オーブがすべての攻撃に光線を加える。</small></td><td class="cmd">← ← + J / K</td></tr>
+          <tr><td>魔紋の封印（障害物）<small>二人の中間の床に魔紋の封印が立つ（12Fの予兆）。約5秒間残る。地上の相手は歩きもダッシュも、アーマーのない突進技も通り抜けられず、触れた瞬間に足元から水晶が突き上がる：ダメージ60・打ち上げ・ガード不能で、封印は消える。ジャンプで飛び越えられる。同時に一つ、彼女がやられると消える。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>7. 最大コンボ：打ち上げ・打ち上げ・バウンド<small>→→+J（念動浮上）、U、I（水晶流星）、→→+I（落ちる星）、K。</small></td><td class="cmd">→ → + J</td></tr>
         </tbody>
       </table></div>

@@ -43,6 +43,7 @@ function updateTbar() {
   tbar.hidden = !(game.mode === 'fight' && game.training && !game.demo);
   tbar.querySelector('[data-t="dummy"]').textContent = L(`Dummy: ${DUMMY_LABEL[game.dummyMode]} (T)`, `ダミー：${DUMMY_LABEL[game.dummyMode]} (T)`);
   tbar.querySelector('[data-t="mp"]').textContent = L(`MP refill: ${game.mpFull ? 'on' : 'off'} (M)`, `MP回復：${game.mpFull ? 'オン' : 'オフ'} (M)`);
+  const cb = tbar.querySelector('[data-t="counter"]'); cb.textContent = L(`Counter: ${game.trainCounter ? 'on' : 'off'} (O)`, `カウンター：${game.trainCounter ? 'オン' : 'オフ'} (O)`); cb.setAttribute('aria-pressed', String(!!game.trainCounter)); cb.title = L('On: your first hit on the dummy is a counter hit and can’t be guarded; from the second hit on it guards once its hit-stun is over', 'オン：ダミーへの最初の一撃はカウンターでガード不能。二撃目以降はヒット硬直が解ければガードする');
   tbar.querySelector('[data-t="reset"]').textContent = L('Reset to start position (R)', '初期位置に戻す (R)');
   const lb = tbar.querySelector('[data-t="list"]'); lb.textContent = L(`Moves: ${game.moveList ? 'on' : 'off'} (L)`, `技表：${game.moveList ? 'オン' : 'オフ'} (L)`); lb.setAttribute('aria-pressed', String(!!game.moveList));
   const hb = tbar.querySelector('[data-t="hitbox"]'); hb.textContent = L(`Hitboxes: ${game.showHitboxes ? 'on' : 'off'} (H)`, `当たり判定：${game.showHitboxes ? 'オン' : 'オフ'} (H)`); hb.setAttribute('aria-pressed', String(!!game.showHitboxes));
@@ -54,6 +55,7 @@ function updateTbar() {
 function trainingAction(t) {
   if (t === 'dummy') game.dummyMode = DUMMY_MODES[(DUMMY_MODES.indexOf(game.dummyMode) + 1) % DUMMY_MODES.length];
   else if (t === 'mp') game.mpFull = !game.mpFull;
+  else if (t === 'counter') game.trainCounter = !game.trainCounter;
   else if (t === 'reset') resetPositions();
   else if (t === 'list') game.moveList = !game.moveList;
   else if (t === 'hitbox') game.showHitboxes = !game.showHitboxes;
@@ -131,7 +133,7 @@ function showMenu() {
   const c = game.p1Char;
   // (the CPU can be the same fighter: a mirror match, the CPU in the second palette and its effects in another hue)
   const blurbs = {}; // each fighter's explanation, shown in full for the one you've picked
-  const pick = (k, blurb, ja) => { blurbs[k] = L(blurb, ja); return `<button class="pick ${k} ${c === k ? 'on' : ''}" data-char="${k}" aria-pressed="${c === k}"><b>${nm(CHARS[k])}</b><small>${L(CHARS[k].title, CHARS[k].titleJa)}</small></button>`; };
+  const pick = (k, blurb, ja) => { blurbs[k] = L(blurb, ja); if (HIDDEN_CHARS.has(k)) return ''; return `<button class="pick ${k} ${c === k ? 'on' : ''}" data-char="${k}" aria-pressed="${c === k}"><b>${nm(CHARS[k])}</b><small>${L(CHARS[k].title, CHARS[k].titleJa)}</small></button>`; };
   ov.hidden = false;
   ov.innerHTML = `${IS_MOBILE ? `<div class="mtop"><button class="ghost sm" data-act="lang" lang="${game.lang === 'ja' ? 'en' : 'ja'}">${game.lang === 'ja' ? 'English' : '日本語'}</button><button class="ghost sm" data-act="settings">${L('⚙ Settings', '⚙ 設定')}</button></div>` : ''}<div class="panel menu">
     <div class="logo">SHADOW <span class="x">✕</span> QI</div>
@@ -193,7 +195,7 @@ function pauseMenuHTML() {
         <div class="pmrow"><button class="ghost" data-act="sound">${on(sound, 'Sound', 'サウンド')}</button><button class="ghost" data-act="music">${on(music, 'Music', 'BGM')}</button><button class="ghost" data-act="lang" lang="${game.lang === 'ja' ? 'en' : 'ja'}">${game.lang === 'ja' ? 'English' : '日本語'}</button></div>
         <button class="ghost" data-act="menu">${L('Quit to menu', 'メニューへ')}</button>
       </div>
-      <div class="hint">${game.training ? L('T changes the dummy, M turns MP refill on or off, R resets positions. ', 'Tでダミー切替、MでMP回復のオン・オフ、Rで位置リセット。') : ''}${L('↑ ↓ to choose, Enter to select, Esc to resume.', '↑↓で選択、Enterで決定、Escで再開。')}</div>
+      <div class="hint">${game.training ? L('T changes the dummy, M turns MP refill on or off, O turns Counter on or off, R resets positions. ', 'Tでダミー切替、MでMP回復のオン・オフ、Oでカウンターのオン・オフ、Rで位置リセット。') : ''}${L('↑ ↓ to choose, Enter to select, Esc to resume.', '↑↓で選択、Enterで決定、Escで再開。')}</div>
     </div>`;
 }
 function refreshPause() { // redraw the pause menu (after a language or sound change) keeping the focused button
@@ -273,6 +275,7 @@ window.addEventListener('keydown', e => {
     else if (game.training && !game.paused) {
       if (e.code === 'KeyT') trainingAction('dummy');
       else if (e.code === 'KeyM') trainingAction('mp');
+      else if (e.code === 'KeyO') trainingAction('counter');
       else if (e.code === 'KeyR') trainingAction('reset');
       else if (e.code === 'KeyL') trainingAction('list');
       else if (e.code === 'KeyH') trainingAction('hitbox');
@@ -406,7 +409,7 @@ drawer.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click',
 applyLang();
 
 canvas.addEventListener('pointerdown', () => { if (game.mode === 'opening') { if (OP.soundAsked) { OP.soundAsked = false; initAudio(); return; } skipOpening(); } else if (game.mode === 'splash') startOpening(); });
-startOpening(); OP.soundAsked = !(AC && AC.state === 'running'); // the opening plays every time the site opens
+startOpening(); OP.soundAsked = false; // the opening plays every time the site opens (sound is off by default: no "click for sound" prompt, any key or click skips)
 // ---- phones and tablets: on-screen controls ----
 const touchUI = document.getElementById('touch'), rotUI = document.getElementById('rotate');
 if (IS_MOBILE) document.body.classList.add('mobile');

@@ -1,106 +1,130 @@
 'use strict';
 // Move list: Kuro, in English and then Japanese (shown in the ⚙ Settings drawer and used for the training move card).
 // Loaded before the game scripts; it fills the empty <section id="info"> in index.html.
+// Generated from the frame data page (js/spec-data.js): names, heights, startup (発生), guard and hit advantage.
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card ninja" data-tab="ninja" data-lang="en">
       <h2>KURO<span>Shadow Ninja</span></h2>
-      <p class="blurb">Quick on his feet and lighter on damage, and he recovers quickly from every move. Tricks you with shadows and clones, cuts in with his sword, stuns with fire and lightning, and has many ways to launch you into a long juggle.</p>
-      <p class="note"><b>Hand signs.</b> Before each of his moderate and heavy techniques Kuro forms three seals, and a spirit rises behind him with the seal’s name above his head — learn them and you know what’s coming (and can jab him before it does): Dragon 龍 = Sky Drop Kick, Tiger 虎 = Thunder Ball, Phoenix 鳳 = Fire Breath, Serpent 蛇 = Shadow Charge Upper, Crane 鶴 = Iai Slash, Fox 狐 = Shadow Clone, Rat 鼠 = Vanish Slide, Raven 烏 = Vanish Drop Kick. In combos the phoenix also rises for his juggle Fire Spout, and a Bull 牛 for the last kick of U, U, K (Crescent Moon Drop). Each spirit stays where he cast it and slowly drifts away.</p>
-      <p class="note"><b>Theme.</b> Shadow & moonlight · violet and silver. A silent assassin from a burned-down mountain village who fights from the shadows. Signatures: U, U, K Crescent Moon Drop (vanishes, drops a crescent heel from above); U, U, I Moonrise Kunai (a full moon of kunai).</p>
+      <p class="blurb">A close-range ninja whose moves are the twelve zodiac animals: short, fast normals, strings that end in a knockdown, launch or cross-up, dashing techniques that cover the stage, and a parry.</p>
+      <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Kunai Slash<small>Heavy punch. Lunges in with a wide blade slash.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Crescent Kick<small>Heavy kick. A high arcing kick that also catches jumpers.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Moon Tempest<small>A crescent of shadow along the floor: a high — duck under it or jump it — short-lived (0.4 s). 14F, 5 frames of recovery, even when guarded; knocks down.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Full Moon Tempest<small>A tall, slow crescent that lasts much longer: it can’t be jumped. A high: duck under it. 18F, 5 frames of recovery, even when guarded; knocks down.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Sweep<small>Low, with a long reach. Knocks down; like the Crescent Kick, on a counter hit or a punish it launches them instead: juggle with U, U, K.</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>Shadow Charge Upper<small>Looks exactly like Shadow Clone Strike, but the shadow dashing in is the real Kuro and the one doing the hand sign is a decoy. It ends in a smooth rising uppercut that launches the opponent so you can juggle them. If the uppercut is guarded or misses, pick a follow-up instead. If he’s hit before the uppercut, he vanishes and reappears behind the attacker, free to act — no strike and no stun.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr class="sub"><td>Shadow Strike<small>Reappears behind the opponent and slashes. Hit from behind, they’re left stunned, so you can launch them with ↓ + I.</small></td><td class="cmd">then U</td></tr>
-          <tr class="sub"><td>Shadow Leap<small>Jumps high and crashes down about a second later, bouncing the opponent into a juggle. Walking back can dodge it.</small></td><td class="cmd">then I</td></tr>
-          <tr class="sub"><td>Shadow Slide<small>Low sliding kick that pops the opponent up; he slides through, ends up behind and can juggle them.</small></td><td class="cmd">then J</td></tr>
-          <tr class="sub"><td>Shadow Roundhouse<small>Turns all the way around, then swings a roundhouse that sends the opponent flying. Can be interrupted during the turn.</small></td><td class="cmd">then K</td></tr>
-          <tr><td>Iai Slash<small>Settles into a stance with his hand on the sword, then dashes straight through the opponent in one cut and stops behind them. The cut lands a moment later and they fall; on a counter hit or a punish it launches them instead. Guarded, he’s open behind them (−18).</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Shadow Clone Strike<small>High: it passes over a crouching fighter. A clone dashes in and kicks while Kuro holds the hand sign. Hitting the clone breaks it.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Sky Drop Kick<small>High: duck under it. Teleports above the opponent and drops a kick that bounces them off the ground into a juggle, landing behind them. Juggle with any attack, or pick a follow-up:</small></td><td class="cmd">→ → + K</td></tr>
-          <tr class="sub"><td>Drop Slide<small>Low slide back into the opponent.</small></td><td class="cmd">then J</td></tr>
-          <tr class="sub"><td>Turnaround Kick<small>Turns around (a little quicker) into a roundhouse that sends the opponent flying. Can be interrupted during the turn.</small></td><td class="cmd">then K</td></tr>
-          <tr><td>Fire Breath<small>High: it passes over a crouching fighter. Under half a second of hand signs, then a long stream of fire. If it hits Kuro recovers well first (+10); guarded it’s −14. Getting hit during the hand signs stops it.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Thunder Ball<small>High: it passes over a crouching fighter. A short casting raises one great thunder ball overhead, swelling as he signs, then it chases the opponent. If they hit, the opponent is electrified and stunned, so you can dash in and combo. Kuro is free soon after it flies, so it’s safe guarded. Getting hit before it launches cancels it.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Vanish Slide<small>Leaves a shadow standing on guard (it blocks up to two attacks), back-dashes as a shadow, then slides in and knocks the opponent down, coming out behind them; on a counter hit or a punish it pops them up for a juggle. Guarded, he stops where he is (−16).</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Vanish Drop Kick<small>High: duck under it. Leaves a shadow standing on guard, back-dashes as a shadow, then leaps high over long-range attacks and brings his heel down, bouncing the opponent off the ground into a juggle. It only travels about a quarter of the stage, so it can land short of a distant opponent.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr class="super"><td>Super: Shadow Army<small>Three tides of clones: mids from both sides (guard standing), then lows from both sides (guard crouching), then one dives slowly from above (stand). If the dive hits, a last clone kicks them at body height from behind, back toward Kuro; if not, it comes in low from behind once the dive has landed (crouch, the other way) and sweeps them off their feet. With them in the corner, every clone comes from Kuro’s side and the tides last longer. In a combo, ten clones keep them up and the last bounces them back to Kuro. Even when guarded. Not invincible: until the clones come out, light hits from up close don't stop it (he still takes their full damage — enough of it finishes him), but heavy attacks, techniques and anything from further away do. Needs a full MP gauge.</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr><td>Rat Jab<small>High. 9F · −1 guarded · +9 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Boar Stomp Kick<small>High. 9F · −2 guarded · +5 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Tiger Claw Slash<small>High. 14F · −5 guarded · +14 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Horse Hoof Kick<small>High. 18F · −6 guarded · +16 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Snake Fang Jab<small>Low. 8F · −1 guarded · +6 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Dog Nip Kick<small>Low. 9F · −2 guarded · +5 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Ox Horn Uppercut<small>High. 12F · −12 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Snake Tail Sweep<small>Low. 14F · −10 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Monkey Fist<small>Mid. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
+          <tr><td>Rabbit Flying Kick<small>Mid. 9F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
+          <tr><td>Bird Talon Slash<small>Mid. 12F · +5 guarded · +12 on hit. Horizontal, for air-to-air.</small></td><td class="cmd">I in the air</td></tr>
+          <tr><td>Horse Hoof Drop<small>Mid. 15F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
+          <tr><td>Bull Dive<small>Mid. 10F · −5 guarded · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
+          <tr><td>Monkey Stoop Slash<small>Mid. 11F · −8 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Bird Wheel Kick<small>Mid. 15F · −5 guarded · bounces them off the floor.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Boar Tusk Tempest<small>High. 20F · travels 403 px · +2 guarded · +9 on hit.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Snake Rising Fang<small>High. 24F · −35 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Dog Kunai Slash<small>High. 22F · −8 guarded · +4 on hit.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Ox Stampede Kick<small>Mid. 24F · −4 guarded · +6 on hit.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Dragon Drop Kick<small>Mid. 22–40F · −12 guarded · bounces them off the floor.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Sheep Wool Counter<small>A parry from the 8th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with an unblockable blow (ram toss) that knocks down.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Tiger Thunder Ball<small>High. 19F · travels 350 px · +2 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Mouse Slide<small>Low. 22F · −20 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Rabbit Back-flip Kick<small>High. 25F · −10 guarded · bounces them off the floor.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr class="super"><td>Lv1: Shadow Clone (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. His next 5 techniques are each followed by his shadow, which repeats the attack a moment later for a second hit (half damage).</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr><td>Desperation Tackle (35% guard meter)<small>Mid. 16F · −14 guarded · launches. Costs guard meter, not MP. Armor from its first frame to the end of its hit: it takes a blow and keeps going. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
+          <tr class="super"><td>Lv2: Ox-Bull-Dog Barrage (2 bars)<small>5 hits. 13F · −20 guarded · knockdown (a wall splat near a wall). Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv2: Rabbit-Snake-Mouse Dive (air) (2 bars)<small>4 hits. 13F · −18 guarded · knockdown. Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
+          <tr class="super"><td>Lv3: Twelve Beasts Barrage (3 bars)<small>12 hits. 8F · −40 guarded · launches. Invincible through startup and active frames. Also in the air (12 hits, falling to the ground).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
+      <h3>Strings</h3>
+      <p class="note">Press the next button while the previous hit is still coming out (pressed after it, it’s a separate attack). On hit they always connect; guarded, the numbers are for the last hit.</p>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>Rat Flurry<small>Rat Jab, Rat Jab 2, Rat Thrust. High. 9F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>Boar Rising Tusk<small>Rat Jab, Rising Tusk. High. 9F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Snake Coil Chain<small>Rat Jab, Rat Jab 2, Snake Coil Sweep. High, Low. 9F · −15 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>Horse Gallop Pass<small>Horse Gallop Slash, Horse Pass (cut lands from behind). High. 14F · −5 guarded · knockdown. Crosses up: guard the other way.</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>Goat Somersault<small>Horse Hoof Kick, Goat Somersault Heel (somersault). High, Mid. 18F · −5 guarded · bounces them off the floor. Ends with an overhead: guard standing.</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>Boar Stomp Kick<small>Ox Stampede Kick, Boar Stomp Kick. Mid, High. 24F · — guarded.</small></td><td class="cmd">→ → + J, J</td></tr>
+          <tr><td>Snake Strike<small>Ox Stampede Kick, Snake Strike. Mid, High. 24F · — guarded.</small></td><td class="cmd">→ → + J, U</td></tr>
+          <tr><td>Hound Bite Cut<small>Ox Stampede Kick, Hound Bite Cut. Mid, High. 24F · — guarded · knockdown.</small></td><td class="cmd">→ → + J, I</td></tr>
+          <tr><td>Rat Dash Kick<small>Dragon Drop Kick, Rat Dash Kick. Mid. 22–40F · — guarded.</small></td><td class="cmd">→ → + K, J</td></tr>
+          <tr><td>Bull Push<small>Dragon Drop Kick, Bull Push. Mid. 22–40F · — guarded · knockdown.</small></td><td class="cmd">→ → + K, K</td></tr>
+          <tr><td>Hound Cross Cut<small>Dog Kunai Slash, Hound Cross Cut. High. 22F · — guarded · knockdown.</small></td><td class="cmd">→ → + I, I</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars and can be cancelled into from any normal or technique that hits.</p>
+      <p class="note"><b>Chip and scaling.</b> Guarded hits chip 5% (normals), 12% (techniques) or 20% (supers), never the last point. In a combo each hit does 100%, 100%, 80%, 70% … down to 10%; a light starter (U, J, ↓ + U, ↓ + J, air U, air J) 20% less; supers never below 30 / 40 / 50%.</p>
+      <p class="note"><b>Cancels.</b> U, J, I, K, ↓ + U and ↓ + J cancel into any technique (on hit or guard) or a super (on hit). Jump attacks cancel into an air technique or the air Lv2 on hit.</p>
+      <p class="note"><b>Highs and crouching.</b> High normals and strings pass over a crouching fighter; techniques and supers can’t be ducked.</p>
+      <p class="note"><b>Juggles.</b> A launch sends them high and they fall at the normal pace; 8 juggle hits, then they drop out, and one bounce per combo. In a juggle the jump goes up to their height.</p>
       <button class="pill watch" data-watch="ninja">▶ Watch Kuro’s sample combos</button>
-      <p class="note"><b>In mid-air.</b> In a juggle, U, U, I relaunches and U, U, K finishes with moves different from the ground string (rising kunai slash, twin kunai, shadow clone rise, shadow slash). Jumping after them, U, U, I and U, U, K become: air kunai slash, air reverse slash, kunai rain, shadow wheel.</p>
-      <h3>Six combos, each with one or two juggles</h3>
-      <div class="scroll"><table>
-        <tbody>
-          <tr><td>1. Uppercut Launcher<small>One juggle: ↓ + I, U, U, K. Two juggles: ↓ + I, U, ← ← + U (Fire Spout lifts them again), K.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>2. Shadow Charge Upper<small>One juggle: → → + U, U, U, K. Two juggles: → → + U, U, I (Shadow Clone Rise lifts them again), K.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>3. Shadow Ambush<small>When the charge uppercut is guarded, U slashes them from behind and stuns them. One juggle: ↓ + I, U, U, K. Two juggles: ↓ + I, U, I, K.</small></td><td class="cmd">→ → + U, then U</td></tr>
-          <tr><td>4. Sky Drop Kick<small>One juggle: → → + K, U, U, K. Two juggles: → → + K, U, W, U, ↓ + K (Shadow Meteor bounces them again), K.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>5. Counter Crescent<small>The heavy kick launches when it catches an attack starting up. One juggle: K, U, U, K. Two juggles: K, U, U, I, K.</small></td><td class="cmd">K</td></tr>
-          <tr><td>6. Lightning stun<small>Thunder Ball stuns them; dash in and launch. One juggle: ↓ + I, U, U, K. Two juggles: ↓ + I, U, Punch + Kick (Shadow Army up close bounces them again), U, K.</small></td><td class="cmd">← ← + I, then ↓ + I</td></tr>
-          <tr><td>7. Max combo: lift, lift, bounce<small>→ → + U, U, I (Shadow Clone Rise), → → + K (Sky Drop Kick), K.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>8. Max combo: bounce, lift<small>→ → + K (Sky Drop Kick), U, ← ← + U (Fire Spout), U, U, U, K.</small></td><td class="cmd">→ → + K</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">A combo can lift (L) and bounce (B) the opponent only in these orders: L L, L L B, L B, L B L, B B or B L — each followed by a finisher. U, U, I in a juggle counts as a lift. One more lift or bounce than that and they drop out of the combo (“LIFT LIMIT” / “BOUNCE LIMIT”) and can’t be hit again until they land. A stun doesn’t count. Other starters: U then ↓ + I, Vanish Slide (← ← + J), Vanish Drop Kick (← ← + K), Fire Breath’s stun (← ← + U) and Shadow Army up close.</p>
-      <p class="note">While the opponent is launched, Kuro’s ← ← + U, ← ← + I, → → + J, → → + I and ← ← + K turn into these juggle versions. In the air near them, U starts the air string, I the kunai flurry, K the Air Smash, and ↓ + K the Shadow Meteor, which bounces them off the ground so you can keep going (once per combo).</p>
-      <p class="note">Press each button as the previous hit lands. To watch them all (each starter with one juggle, then with two, and the two max combos) with the inputs on screen, pick Kuro combos on the title screen.</p>
-      <h3>Combo techniques on their own</h3>
-      <div class="scroll"><table>
-        <tbody>
-          <tr><td>Shadow Meteor<small>A dive kick from any jump. Knocks down.</small></td><td class="cmd">↓ + K in the air</td></tr>
-          <tr><td>Anti-air<small>Near a jumping opponent, U, I and K become the rising palm, Rising Kunai and spin kick, and the specials above come out on their own. In the air, U, I and K start the air string against them.</small></td><td class="cmd">U, I, K</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note"><b>Combo strings.</b> U, U, U, U, K: kunai slash (fast, high), kunai slash (fast, mid), reverse slash (medium, mid — they can start guarding here), shadow step (fast, low: it trips them), shadow crescent (the final blow, a high: crouch to duck it). I from any point: Kunai Rise launches; K ends early with a crescent kick. J, J, K (or J, K): sweep slash (low), sweep slash (low), shadow snap kick (a mid — guard the lows crouching and it hits). U, U, ↓ + K ends low instead: shadow reaper, a sweep that knocks down (U, U, K drops from above: guess which). In a juggle: rising kunai slash, twin kunai, shadow upper, moon crescent.</p>
     </article>
     <article class="card ninja" data-tab="ninja" data-lang="ja" hidden>
       <h2>クロ<span>影の忍者</span></h2>
-      <p class="blurb">身軽で一撃は軽めだが、どの技も隙が少ない。影と分身で惑わせ、刀で斬り込み、炎と雷で気絶させ、長いコンボにつなぐ。</p>
-      <p class="note"><b>印を結ぶ。</b> クロは中技・重い技の前に三つの印を結び、背後に霊獣が現れ、頭上に印の名が出る。覚えれば何が来るか分かる（その間にジャブで止められる）：龍＝スカイドロップキック、虎＝雷撃連弾、鳳＝火遁の息、蛇＝影走り昇拳、鶴＝居合斬り、狐＝影分身、鼠＝消影滑り、烏＝消影落とし蹴り。コンボ中も空中の火柱（ファイアスパウト）では鳳凰が、U、U、Kの最後の蹴り（三日月落とし）では牛が現れる。霊獣は印を結んだ場所に残り、ゆっくり消えていく。</p>
-      <p class="note"><b>テーマ.</b> 影と月光・紫と銀。焼け落ちた山里出身、影から戦う無言の刺客。決め技：U、U、K「三日月落とし」（消えて頭上から三日月のかかと）／U、U、I「月昇りクナイ」（クナイが満月を描く）。</p>
+      <p class="blurb">十二支の動物を技にした接近戦の忍者。短く速い通常技、ダウン・打ち上げ・めくりで締める連続技、画面を駆ける必殺技、そして当て身。</p>
+      <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>クナイ斬り<small>強パンチ。大きく踏み込んで斬りつける。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>三日月蹴り<small>強キック。弧を描く高い蹴り。カウンターや確定反撃で当てると打ち上げる。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>月の嵐<small>影の三日月が床を走る。上段：しゃがむかジャンプでかわせ、すぐ消える（0.4秒）。発生14F、硬直5、ガードされても五分。ダウンを奪う。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>満月の嵐<small>背の高いゆっくりした三日月で、長く残る。ジャンプでかわせない。上段：しゃがんでかわす。発生18F、硬直5、ガードされても五分。ダウンを奪う。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>足払い<small>下段でリーチが長い。ダウンを奪う。三日月蹴りと同じく、カウンターや確定反撃で当てると打ち上げ、U、U、Kで追撃できる。</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>影突進アッパー<small>分身の術に見せかけて、本物のクロが影となって突進し、なめらかなアッパーで打ち上げる。ガードされたら追加入力（下記）。突進前に攻撃されると消えて背後に現れる。斬りも気絶もなく、すぐ動ける。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr class="sub"><td>影斬り<small>背後に現れて斬る。背後から当たると相手は気絶。</small></td><td class="cmd">続けて U</td></tr>
-          <tr class="sub"><td>影跳び<small>高く跳んで約1秒後に落下、バウンドさせる。</small></td><td class="cmd">続けて I</td></tr>
-          <tr class="sub"><td>影滑り<small>下段スライディングで浮かせ、背後に抜ける。</small></td><td class="cmd">続けて J</td></tr>
-          <tr class="sub"><td>影回し蹴り<small>一回転してから回し蹴りで吹き飛ばす。回転中は潰される。</small></td><td class="cmd">続けて K</td></tr>
-          <tr><td>居合斬り<small>構えてから一瞬で相手を斬り抜ける。少し遅れて斬撃が入る。カウンターや確定反撃で当てると打ち上げる。ガードされると背後で隙（−18）。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>分身の術<small>上段：しゃがむと頭上を通る。分身が突進して蹴る。分身は攻撃で壊せる。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>天落蹴り<small>上段：しゃがんでかわせる。相手の上にワープして落下蹴り、バウンドさせる。追加でJ（滑り込み）かK（振り向き蹴り）。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>火遁<small>上段：しゃがむと頭上を通る。印を結んでから炎を吐く。当たればクロが先に動ける（+10）、ガードされると−14。印の途中で攻撃されると止まる。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>雷球<small>上段：しゃがむと頭上を通る。大きな雷の球をひとつ浮かべ（印を結ぶ間に膨らむ）、追尾させる。当たると感電して気絶。球が飛んだらクロはすぐ動けるので、ガードされても安全。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>消身滑り<small>ガードする影を残して下がり、滑り込んでダウンを奪う。カウンターや確定反撃なら浮かせて追撃できる。ガードされるとその場で止まる（−16）。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>消身踵落とし<small>上段：しゃがんでかわせる。影を残して下がり、高く跳んで踵落とし。バウンドさせる。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr class="super"><td>超必殺技：影分身・軍勢<small>分身が3つの波で襲う：両側から中段（立ちガード）、両側から下段（しゃがみガード）、最後に上からゆっくり急降下（立ち）。急降下が当たれば最後の1体が背後から中段で蹴り、クロの方へ吹き飛ばす。当たらなければ着地後に背後から下段（しゃがんで逆向きにガード）、当たると足を払って転ばせる。相手が画面端なら全てクロ側から来て、波が長くなる。コンボ中なら10体で浮かせ続け、最後の1体で手前にバウンド。ガードされても五分。無敵ではない：分身が出るまで、近くからの弱い攻撃では止まらない（ダメージはそのまま受け、体力が尽きればKO）が、強い攻撃・必殺技・離れた位置からの攻撃では止まる。MP満タンが必要。</small></td><td class="cmd">パンチ + キック</td></tr>
+          <tr><td>鼠の突き<small>上段。9F・ガード−1・ヒット+9。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>猪踏み蹴り<small>上段。9F・ガード−2・ヒット+5。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>虎爪斬り<small>上段。14F・ガード−5・ヒット+14。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>馬蹄蹴り<small>上段。18F・ガード−6・ヒット+16。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>蛇牙突き<small>下段。8F・ガード−1・ヒット+6。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>犬噛み蹴り<small>下段。9F・ガード−2・ヒット+5。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>牛角昇打<small>上段。12F・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>蛇尾払い<small>下段。14F・ガード−10・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>猿拳<small>中段。8F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で U</td></tr>
+          <tr><td>兎飛び蹴り<small>中段。9F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>
+          <tr><td>鳥爪斬り<small>中段。12F・ガード+5・ヒット+12。 横に振る対空・空対空。</small></td><td class="cmd">空中で I</td></tr>
+          <tr><td>馬蹄落とし<small>中段。15F・ガード+6・ヒット+14。</small></td><td class="cmd">空中で K</td></tr>
+          <tr><td>牛突進<small>中段。10F・ガード−5・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
+          <tr><td>猿落斬<small>中段。11F・ガード−8・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
+          <tr><td>鳥輪蹴り<small>中段。15F・ガード−5・ヒット：バウンド。</small></td><td class="cmd">空中で ← ← + K</td></tr>
+          <tr><td>猪牙嵐<small>上段。20F・飛距離403px・ガード+2・ヒット+9。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>蛇昇牙<small>上段。24F・ガード−35・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>犬クナイ斬り<small>上段。22F・ガード−8・ヒット+4。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>牛突蹴り<small>中段。24F・ガード−4・ヒット+6。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>龍落とし<small>中段。22–40F・ガード−12・ヒット：バウンド。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>羊毛返し<small>8F目から29F間の当て身。上段・中段・下段を取り、取るとガード不能の一撃（羊投げ）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>虎雷球<small>上段。19F・飛距離350px・ガード+2・ヒット：気絶。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>鼠滑り<small>下段。22F・ガード−20・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>兎宙返り蹴り<small>上段。25F・ガード−10・ヒット：バウンド。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr class="super"><td>Lv1：影分身の術（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。次の必殺技5回に影が付き、少し遅れて同じ攻撃でもう一度当たる（半分の威力）。</small></td><td class="cmd">パンチ + キック</td></tr>
+          <tr><td>捨て身タックル（ガードゲージ35%）<small>中段。16F・ガード−14・ヒット：打ち上げ。MPではなくガードゲージを使う。出始めから攻撃判定の終わりまでアーマー：攻撃を受けても止まらない。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せる。やられ中・ガード中は出せない。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
+          <tr class="super"><td>Lv2：牛牛犬連撃（2ゲージ）<small>5ヒット。13F・ガード−20・ヒット：ダウン（壁際なら壁張り付き）。 発生から持続まで無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv2：兎蛇鼠落とし（空中）（2ゲージ）<small>4ヒット。13F・ガード−18・ヒット：ダウン。 発生から持続まで無敵。</small></td><td class="cmd">空中で ← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3：十二支乱舞（3ゲージ）<small>12ヒット。8F・ガード−40・ヒット：打ち上げ。 発生から持続まで無敵。 空中でも出せる（12ヒット、地面へ落ちながら）。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
+      <h3>連続技</h3>
+      <p class="note">前の攻撃が出ている間に次のボタンを押す（後から押すと別の攻撃になる）。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>鼠連撃<small>鼠の突き→鼠の突き2→鼠の貫き。上段。9F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>猪牙昇<small>鼠の突き→昇り牙。上段。9F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>蛇巻き<small>鼠の突き→鼠の突き2→蛇巻き払い。上段・下段。9F・ガード−15・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>馬駆け抜け<small>馬駆け斬り→馬抜け（背後から斬る）。上段。14F・ガード−5・ヒット：ダウン。 めくり：逆にガード。</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>山羊返し<small>馬蹄蹴り→山羊返しの踵（宙返り）。上段・中段。18F・ガード−5・ヒット：バウンド。 中段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>猪踏み蹴り<small>牛突蹴り→猪踏み蹴り。中段・上段。24F・ガード—。</small></td><td class="cmd">→ → + J, J</td></tr>
+          <tr><td>蛇の一撃<small>牛突蹴り→蛇の一撃。中段・上段。24F・ガード—。</small></td><td class="cmd">→ → + J, U</td></tr>
+          <tr><td>犬噛み斬り<small>牛突蹴り→犬噛み斬り。中段・上段。24F・ガード—・ヒット：ダウン。</small></td><td class="cmd">→ → + J, I</td></tr>
+          <tr><td>鼠走り蹴り<small>龍落とし→鼠走り蹴り。中段。22–40F・ガード—。</small></td><td class="cmd">→ → + K, J</td></tr>
+          <tr><td>牛押し<small>龍落とし→牛押し。中段。22–40F・ガード—・ヒット：ダウン。</small></td><td class="cmd">→ → + K, K</td></tr>
+          <tr><td>犬抜け斬り（背後から斬る）<small>犬クナイ斬り→犬抜け斬り（背後から斬る）。上段。22F・ガード—・ヒット：ダウン。</small></td><td class="cmd">→ → + I, I</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技はゲージを本数で使い、当たった通常技・必殺技からキャンセルできる。</p>
+      <p class="note"><b>削りと補正。</b> ガードの削りは通常技5%・必殺技12%・超必殺技20%（最後の1は削れない）。コンボのダメージは100%・100%・80%・70%…最低10%。弱攻撃始動（U・J・↓+U・↓+J・空中U・空中J）はさらに20%減。超必殺技は30／40／50%より下がらない。</p>
+      <p class="note"><b>キャンセル。</b> U・J・I・K・↓+U・↓+Jは必殺技（ヒット・ガード）か超必殺技（ヒット）へキャンセルできる。ジャンプ攻撃はヒットで空中必殺技か空中Lv2へ。</p>
+      <p class="note"><b>上段としゃがみ。</b> 上段の通常技と連続技はしゃがんだ相手の上を空振りする。必殺技と超必殺技はしゃがんでもかわせない。</p>
+      <p class="note"><b>空中コンボ。</b> 打ち上げは高く上がり、普通の速さで落ちる。8ヒットで落ちる。バウンドは1回。コンボ中のジャンプは相手の高さまで届く。</p>
       <button class="pill watch" data-watch="ninja">▶ クロのコンボ見本を見る</button>
-      <p class="note"><b>空中。</b> 空中追撃では、U、U、Iで再打ち上げ、U、U、Kで締める地上とは違う技（昇りクナイ斬り、双クナイ、影分身昇り、影斬り）。ジャンプして追うと、U、U、IとU、U、Kは：空中クナイ斬り、空中逆斬り、クナイの雨、影車。</p>
-      <h3>6つのコンボ（1回打ち上げ／2回打ち上げ）</h3>
-      <div class="scroll"><table>
-        <tbody>
-          <tr><td>1. アッパー打ち上げ<small>1回：↓+I、U、U、K。2回：↓+I、U、←←+U（火柱）、K。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>2. 影突進アッパー<small>1回：→→+U、U、U、K。2回：→→+U、U、I（影分身昇り）、K。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>3. 影の奇襲<small>突進アッパーをガードされたらUで背後から斬って気絶。1回：↓+I、U、U、K。2回：↓+I、U、I、K。</small></td><td class="cmd">→ → + U → U</td></tr>
-          <tr><td>4. 天落蹴り<small>1回：→→+K、U、U、K。2回：→→+K、U、W、U、↓+K（影流星）、K。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>5. カウンター三日月蹴り<small>出がかりの攻撃を潰すと打ち上げ。1回：K、U、U、K。2回：K、U、U、I、K。</small></td><td class="cmd">K</td></tr>
-          <tr><td>6. 雷で気絶<small>雷球で気絶させてダッシュ。1回：↓+I、U、U、K。2回：↓+I、U、P+K（至近の影分身）、U、K。</small></td><td class="cmd">← ← + I → ↓ + I</td></tr>
-          <tr><td>7. 最大コンボ：打ち上げ・打ち上げ・バウンド<small>→→+U、U、I（影分身昇り）、→→+K（天落蹴り）、K。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>8. 最大コンボ：バウンド・打ち上げ<small>→→+K（天落蹴り）、U、←←+U（火柱）、U、U、U、K。</small></td><td class="cmd">→ → + K</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">空中の相手に←←+U・←←+I・→→+J・→→+I・←←+Kを使うと追撃版（火柱・雷の雨・分身中継・空中居合・消身踵）になる。ボタンと一緒に↓を押すと単体でも使える。空中で↓+Kは影流星（急降下蹴り）。</p>
-      <p class="note"><b>連続技。</b> U、U、U、U、K：クナイ斬り（速い・上段）・クナイ斬り（速い・中段）・逆斬り（中くらい・中段：ここからガードできる）・影踏み（速い・下段：転ばせる）・影の三日月（締めの一撃・上段：しゃがめばかわせる）。途中のIでクナイ昇り（打ち上げ）、Kで三日月蹴り。J、J、K（またはJ、K）：払い斬り（下段）・払い斬り（下段）・影の中段蹴り（中段：しゃがんで下段を防いでいると当たる）。U、U、↓＋Kは下段で終わる：影の大鎌（ダウンを奪う足払い。U、U、Kは上から落ちるので読み合い）。空中追撃：昇りクナイ斬り・双クナイ・影アッパー・月の三日月。</p>
     </article>
 `);

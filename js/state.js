@@ -1,6 +1,9 @@
 'use strict';
 /* ================= game state ================= */
-const CHAR_ORDER = ['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary'];
+const ALL_CHARS = ['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist'];
+// the fighters after Lyra are hidden for now (not yet reworked): not in the pickers, the move-list tabs, the online picker or the opening. Their code stays; delete one from this set to bring them back.
+const HIDDEN_CHARS = new Set(['paladin', 'kappa', 'gunman', 'salary', 'alchemist']);
+const CHAR_ORDER = ALL_CHARS.filter(k => !HIDDEN_CHARS.has(k));
 const L = (en, ja) => game.lang === 'ja' ? ja : en; // English or Japanese
 const nm = ch => game.lang === 'ja' ? ch.nameJa : ch.name;
 const JA_POP = { 'TOSS!': '投げ！', 'AEGIS': 'イージス', 'NO MP': 'MP不足', 'BRAND': '烙印', 'DEFLECT!': '弾いた！', 'SHIELD': '盾', 'LAUNCH!': '打ち上げ！', 'BOUNCE!': 'バウンド！', 'COUNTER!': 'カウンター！', 'COUNTER LAUNCH!': 'カウンター打ち上げ！', 'PUNISH!': '確定反撃！',
@@ -10,7 +13,7 @@ const JA_POP = { 'TOSS!': '投げ！', 'AEGIS': 'イージス', 'NO MP': 'MP不�
 const JA_SUPER = { 'ANGEL POSSESSION!': '天使憑依！', 'DEVIL POSSESSION!': '悪魔憑依！', 'GREAT FLOOD': '大洪水', 'HIGH NOON': '真昼の決闘', 'DEADLINE RUSH': '締め切りラッシュ', "HEAVEN'S GATE": '天国の門', 'INFERNAL CONTRACT': '地獄の契約', 'SANCTUARY': '聖域', 'HOLY JUDGEMENT': '聖なる審判', 'SHADOW ARMY': '影分身・軍勢', 'GREAT QI CANNON': '大気功砲', 'GREAT SAGE PILLAR': '斉天大聖の柱', 'CRYSTAL STORM': '水晶の嵐' };
 const game = { mode: 'menu', paused: false, vsCPU: true, p1Char: 'ninja', p2Char: 'brawler', lang: (() => { try { return localStorage.getItem('sq-lang') || 'ja'; } catch (e) { return 'ja'; } })(), diff: (() => { try { return localStorage.getItem('sq-diff') || 'medium'; } catch (e) { return 'medium'; } })(), round: 1, phase: 'intro', phaseT: 0, timer: 99 * 60,
   frame: 0, freeze: 0, slow: 0, shake: 0, combo: null, superFlash: null, roundWinner: null,
-  training: false, watch: false, dummyMode: 'stand', mpFull: true, track: null, advInfo: null,
+  training: false, watch: false, dummyMode: 'stand', mpFull: true, trainCounter: false, track: null, advInfo: null,
   heights: (() => { try { return localStorage.getItem('sq-heights') !== '0'; } catch (e) { return true; } })(), // training: show each attack's height
   autoGuard: (() => { try { return localStorage.getItem('sq-autoguard') !== '0'; } catch (e) { return true; } })() }; // the player guards by himself (Settings)
 let fighters = [];
@@ -39,6 +42,7 @@ function resetFighter(f) {
     ko: false, cguard: false, crouchHit: false, backHeld: false, walkPh: 0, pose: { ...POSES.idle }, prevPose: { ...POSES.idle },
     hipUp: null, serial: 0, jumpSerial: 0, guard: 100, guardIdle: 0, lastToward: 0, sideT: -99, calm: 0,
     shadow: false, followQ: null, lastResult: null, shadowRun: false, atkCD: 0, resting: 0, ammo: f.ch.ammo || 0, reloadT: 0,
+    rises: '', ups: 0, bounces: 0, extendBonus: 0, jugSpent: false, juggle: false, airT: 0, kAllowUp: false, kRose: false, kPrevY: null, kRefuseT: -1, kNoLandPop: false, // (a new round or sample starts with the combo counters at zero)
   });
   f.golem = f.key === 'alchemist' ? newGolem(f) : null; // (the alchemist's stone golem, standing behind him)
   if (f.ctrl.reset) f.ctrl.reset();
@@ -49,30 +53,34 @@ function setState(f, s) {
   if (s === 'stand' || s === 'crouch') f.stunUsed = false;
   if (s === 'stand' || s === 'crouch' || s === 'down') { f.ups = 0; f.bounces = 0; f.rises = ''; f.extendBonus = 0; } // the combo is over: lifts and bounces start counting again
 }
-// each combo can lift the opponent up twice (a launch, a relaunch or a bounce); the third one barely raises them
-// The only ways a combo can lift (L) and bounce (B) them, each followed by a finisher:
-//   L L,  L L B,  L B,  L B L,  B B,  B L   (and the start of any of these)
-// Anything else (a third lift, B L L, L B B, B B L...) and they drop out of the combo, untouchable until they land.
-const RISE_PATTERNS = ['LLB', 'LBL', 'BB', 'BL'];
+// each combo can launch (打ち上げ, L) the opponent twice and bounce (バウンド, B) them twice, in any order (every character).
+// Past that a launcher or a bounce move still hits, but doesn't raise them: they fall, and can still be hit on the way down.
+const LIFT_MAX = 2, BOUNCE_MAX = 2;
 const AIR_MAX = 300; // frames (5 seconds) a juggle can keep them in the air
-function loopGuardTick(f) { // the endless-loop guard (counted on every frame of the fight, hit-stop included, so it's real time): anyone held in hit-stun, stun or a juggle for 4.5 seconds in a row can't be hit again until they've been free a moment
+function liftCapTick(f) { // once a combo has used its launches, nothing raises them any more (a juggle hit's little lift, a move that carries them up…) — only a bounce still within its limit
+  const capped = f.state === 'knock' && ((f.rises || '').split('L').length - 1) >= LIFT_MAX; // (knocked out of the juggle too: no pop up on the way down)
+  if (capped && f.kAllowUp) { if (f.kPrevY != null && f.y > f.kPrevY) f.kRose = true; else if (f.kRose && f.kPrevY != null && f.y < f.kPrevY) { f.kAllowUp = false; f.kRose = false; } } // (the bounce rises once, to its top)
+  else if (capped && f.kPrevY != null && f.y > f.kPrevY) { f.y = f.kPrevY; f.vy = Math.min(f.vy, 0); f.floatT = 0; }
+  if (f.state !== 'knock') { f.kAllowUp = false; f.kRose = false; }
+  f.kPrevY = f.state === 'knock' ? f.y : null;
+}
+function loopGuardTick(f) { // how long anyone has been held in hit-stun, stun or a juggle (real time); it no longer ends a combo
     const stuck = ['hitstun', 'knock', 'stunned', 'slashed', 'dizzy'].includes(f.state);
-    if (stuck) { f.stuckT = (f.stuckT || 0) + 1; f.freeT = 0; if (f.stuckT === LOOP_MAX && !f.loopGuard) { f.loopGuard = 1; if (f.state === 'knock') { f.juggle = false; f.jugSpent = true; } popText(f.x, GROUND - f.y - 205, L('COMBO BREAK', 'コンボ終了'), '205,205,220'); } }
+    if (stuck) { f.stuckT = (f.stuckT || 0) + 1; f.freeT = 0; } // (no COMBO BREAK any more: a long combo or a full super isn't cut off after 4.5 seconds — the juggle limits still end juggles)
     else { f.freeT = (f.freeT || 0) + 1; if (f.freeT >= 12) { f.stuckT = 0; if (f.loopGuard) f.loopGuard = 0; } else if (f.loopGuard) f.loopGuard = 1; }
   }
 const DIVE_STRIKE = { ninja: 'Kunai Dive', brawler: 'Meteor Elbow', staff: 'Staff Pogo Strike', psychic: 'Crystal Dive', paladin: 'Shield Dive', kappa: 'Claw Dive', gunman: 'Rain of Lead', salary: 'Briefcase Drop', salaryAngel: 'Feather Dive', salaryDevil: 'Hellfire Drop' }; // ↓ + U in the air
 const CEILING = 340; // the highest anyone can go (their head stays on screen)
 const LOOP_MAX = 270; // frames (4.5 seconds) anyone can be kept stuck in one combo, on the ground or in the air
-const RISE_OK = new Set(RISE_PATTERNS.flatMap(p => [...p].map((_, i) => p.slice(0, i + 1))));
 function registerRise(d, kind, a) {
   const seq = (d.rises || '') + kind;
   if (kind === 'L') d.ups = (d.ups || 0) + 1; else d.bounces = (d.bounces || 0) + 1;
-  if (RISE_OK.has(seq)) { if (seq.length === 2 && (d.rises || '').length === 1) d.extendBonus = EXTEND_BONUS; d.rises = seq; d.liftT = globalT; return false; } // (the second lift or bounce: the combo earns its extension bonus) // (every lift or bounce within the rules restarts the hold timer)
-  popText(d.x, GROUND - d.y - 200, kind === 'L' ? 'LIFT LIMIT' : 'BOUNCE LIMIT', '205,205,220'); d.jugSpent = true;
-  return true;
+  if (((d.rises || '').split(kind).length - 1) >= (kind === 'L' ? LIFT_MAX : BOUNCE_MAX)) { popText(d.x, GROUND - d.y - 200, kind === 'L' ? 'LIFT LIMIT' : 'BOUNCE LIMIT', '205,205,220'); d.kRefuseT = game.frame; return true; } // (it hits; they don't go up)
+  if (seq.length === 2 && (d.rises || '').length === 1) d.extendBonus = EXTEND_BONUS; // (the second lift or bounce: the combo earns its extension bonus)
+  d.rises = seq; d.liftT = globalT; if (kind === 'B') d.kBounceT = game.frame; d.kAllowUp = true; d.kRose = false; return false; /* (the launch or bounce within its limit rises once, to its top — liftCapTick lets it) */ // (every lift or bounce within the limits restarts the hold timer)
 }
 const registerUp = (d, a) => registerRise(d, 'L', a);
-const registerBounce = d => registerRise(d, 'B');
+const registerBounce = (d, a) => registerRise(d, 'B', a);
 function pjHitFX(p, tgt) {
   const x = tgt.x, y = GROUND - tgt.y - 40;
   if (p.type === 'puddle') { popText(x, GROUND - 190, L('SLIP!', 'ツルッ！'), '200,150,90'); for (let i = 0; i < 10; i++) parts.push({ type: 'aura', x: x + vrnd(-30, 30), y: GROUND - 6, vx: vrnd(-3, 3), vy: -vrnd(2, 6), life: 18, max: 18, r: 3.5, col: '120,75,40' }); } // coffee everywhere
@@ -100,7 +108,7 @@ function resolveSpecial(f, o, inp) {
     if (f.ch.spAuto) { const aid = f.ch.spAuto(f, o, k, heavy, inp); if (aid) return aid; } // (Tanaka's forms: the right version comes out by itself)
     if (inp.down && f.y <= 0 && !inAir(o) && f.ch.spLow) { const lid = (heavy && f.ch.spLow[k + 'H']) || f.ch.spLow[k]; if (lid) return lid; } // (a low version: hold ↓ with the technique)
     // rising version: automatic against an opponent in the air, or on demand by holding ↓ with the button
-    return (sid && JUGGLE_SP[sid] && f.y <= 0 && ((inp.down && !f.ch.noLowSp) || inAir(o))) ? JUGGLE_SP[sid] : sid;
+    return (sid && JUGGLE_SP[sid] && !f.ch.noJugSp && f.y <= 0 && ((inp.down && !f.ch.noLowSp) || inAir(o))) ? JUGGLE_SP[sid] : sid;
   }
   if (inp.down && isP && heavy) return f.ch.sp.dP || null; // ↓ + I
   return null;
@@ -112,6 +120,7 @@ function startMove(f, mv, str, keepBuffer) {
   f.prevPose = { ...f.pose };
   if ((f.key === 'paladin' || ((f.key === 'kappa' || f.key === 'salary') && mv && !mv.grab && !(mv.manualY && f.key === 'kappa') && !mv.longRange && !mv.jug && !mv.tail)) && mv && mv.hitbox && !mv.poseFn && !mv.parry && !mv.held && !mv.super && mv.startup < 900 && mv.pose) { mv.poseFn = evenSwing; if (mv.hitFrom == null) mv.hitFrom = Math.max(1, f.key === 'salary' && tanakaEarly(mv) ? Math.round(mv.startup * 0.35) : mv.startup - (f.key === 'salary' && /uppercut/.test(mv.pose) ? 5 : 3)); }
   if (f.key === 'salary' && mv && mv.tail && !mv.jug && !mv.low && mv.hitFrom == null && mv.startup < 900) mv.hitFrom = Math.max(1, Math.round(mv.startup * 0.4)); // (the devil's tail: live early in its even sweep — not a low one, whose tip only reaches the floor late in it) // (Tanaka's uppercuts: live a little earlier still, catching them on the way up through their body) // (Aldric: an even swing, live from early on — see aldricSwing)
+  { const ht = mv && heightOfLabel(f.key, mv.label); if (ht) mv.height = ht; } // (its one fixed height, from the table in heights.js — what the guard and the training tags go by)
   f.move = mv; f.mf = 0; f.str = str; f.hitCount = 0; f.lastHitMf = -99; f.hitConnected = false; f.serial = ++serial; f.armorHits = 0;
   f.shadow = false; f.followQ = null; f.lastResult = null; f.chainQ = null; f.shadowRun = false;
   if (f.ctrl.consume && !keepBuffer) f.ctrl.consume();
@@ -132,7 +141,7 @@ function startMove(f, mv, str, keepBuffer) {
   // every heavy attack gets a readable wind-up: at least 6 frames of early motion before it can hit (fast heavies gain a few frames)
   // every attack gets a wind-up animation before it can hit (frames are added where the move was quicker than that):
   // heavy buttons 12 frames, techniques 10, combo finishers and heavy string hits 9, everything else (jabs, string and juggle hits, air attacks, throws) 6
-  if (mv.startup < 900 && !mv.held && !mv.parry && !mv.super && !mv.barrier && !mv.aegis && !(mv.startup <= 3 && mv.active >= 14) && !mv.antiDone) {
+  if (mv.startup < 900 && !mv.held && !mv.parry && !mv.super && !mv.barrier && !mv.aegis && !(mv.startup <= 3 && mv.active >= 14) && !mv.antiDone && !(mv.chainDepth && !mv.jug && !mv.air)) { // (not a ground string's next hit: it comes out on its own startup, with no wind-up added)
     mv.antiDone = true;
     const heavy = mv.str === 1 || str === 1, tier = !mv.normal ? techTier(mv) : null; mv.tier = tier;
     const want = !mv.normal ? (tier === 'fast' ? 6 : 10) : mv.air ? 6 : heavy && !mv.inString && !mv.jug ? 12 : heavy ? 9 : 6; // (attacks in the air: 6, there's only so long before landing)
@@ -221,34 +230,51 @@ function startJump(f, inp) {
 }
 function endMove(f) {
   const mv = f.move; f.move = null; f.shadow = false; f.hidden = false; f.shadowRun = false;
-  if (mv && mv.normal && mv.str === 1 && !mv.launch) f.atkCD = f.ch.atkCD || 14; // heavy attacks: a short wait before the next attack (not after a launcher, so you can juggle)
-  if (mv && !mv.air && !mv.jug) {
-    if (mv.chainDepth) restAfter(f, STRING_REST, true);
-    else if (mv.normal && mv.str === 0 && (reeling(other(f)) || projs.some(p => p.owner === f && !p.dead))) restAfter(f, JAB_REST, false);
-  }
+  // (no hidden wait after an attack any more: once its recovery is over he can attack at once — what the training frame data shows is true)
   if (f.y > 0) { setState(f, 'jump'); f.airAttacked = !(mv && mv.airFollow); } // Air Cyclone leaves him free to attack in the air
   else setState(f, (mv && mv.crouch && f.inp.down) ? 'crouch' : 'stand');
+  const rb = f.recBuf; f.recBuf = null;
+  if (rb && game.frame - rb.t <= 20 && f.y <= 0 && f.atkCD <= 0) { const o = other(f); if (o) tryAttack(f, o, rb.inp); } // (the button pressed during the recovery: a separate attack, on the first free frame)
 }
 // No endless U: after a ground string (U U, U U U, U U U U K, J J K, or a technique it went into) its user stops for breath, and after a
 // single U or J that hit or was guarded they wait a moment too. Either way they can't attack again until the opponent has been out of
 // hit-stun or guard for that long (shots still in the air included), so the opponent always gets a moment to act.
 const STRING_REST = 12, JAB_REST = 6;
-// training: the frame data of each fighter's last attack, always on screen (see drawFrameData) — 発生 (the frame it can first hit,
-// from the press), 持続 (active frames), 硬直 (recovery when it misses), and 硬直差 once it hits or is guarded: who can act first, by how much
+// training: the frame data of each fighter's last attack, always on screen (see drawFrameData) — 発生 (the first frame it can hit, counted
+// from the press), 持続 (frames it can hit), 硬直 (frames after the last active frame until he can act), and 硬直差 once it hits or is
+// guarded: who can act first, by how much. Every number is measured from what the move really does, frame by frame (hit-stop is not a
+// frame: the fight doesn't advance during it) — never from the move's own startup / active / recovery, which a hitFrom, a speed-up, a cut
+// on hit or a guard stall can all change. Until the move has played, the figures are its planned ones.
 const FD_FREE = s => s === 'stand' || s === 'crouch' || s === 'guard';
+const FD_HURT = new Set(['hitstun', 'knock', 'down', 'getup', 'stunned', 'slashed', 'gbreak', 'blockstun', 'recover', 'roll']);
+const fdLive = (f, mv) => f.mf > (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) && f.mf <= mv.startup + (mv.active || 0); // (checkHits' own window: hitFrom — dangerous before its official active frames — counts)
 function fdStart(f, mv) {
   if (!game.training || game.demo) return;
-  f.fd = { label: mv.label || '', su: mv.startup < 900 ? f.pre + mv.startup + 1 : null, act: mv.active < 900 ? mv.active : null, rec: mv.recovery, t0: game.frame, res: null, adv: null, wait: false, atkT: null, defT: null, held: mv.startup >= 900 };
+  const su = mv.startup < 900 ? f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 1 : null;
+  f.fd = { label: mv.label || '', mv, su, act: mv.active < 900 ? mv.active + (mv.hitbox && mv.hitFrom != null ? mv.startup - mv.hitFrom : 0) : null, rec: mv.recovery, t0: game.frame, res: null, adv: null, wait: false, atkT: null, defT: null, held: mv.startup >= 900,
+    live: false, done: false, liveN: 0, recN: 0, early: false };
 }
-function fdContact(a, r) { // each hit or guard of the attack: 発生 from the first, 硬直差 after the last
+function fdContact(a, r) { // each hit or guard of the attack: 硬直差 after the last (and 発生, if the hit came before the live window was seen)
   const d = a.fd; if (!d) return;
-  if (!d.res) d.su = game.frame - d.t0 + 1;
+  if (!d.live && !d.res && !d.early) { d.su = game.frame - d.t0 + 1; d.early = true; } // (a shot hits the moment it leaves: before the live window that follows its firing frame)
   d.res = r; d.adv = null; d.wait = true; d.atkT = d.defT = null;
   if (d.held && a.move) { d.act = a.move.active; d.rec = a.move.recovery; } // (a held attack: its frames are only known once it's let go)
 }
-function fdWatch() { // each step: once both can act again, the advantage
-  for (const f of fighters) { const d = f.fd, o = other(f); if (d && !d.res && !d.live && f.state === 'attack' && f.move && f.move.startup < 900 && f.mf > f.move.startup) { d.live = true; d.su = game.frame - d.t0 + 1; } // (its first active frame, as it really came: a technique may have been sped up)
-    if (!d || !d.wait) continue;
+function fdMeasure(f, d) { // one step of the attack: count the frames it can hit, then the frames until he is out of the move
+  if (d.done || d.held) return;
+  if (f.state === 'attack' && f.move === d.mv) {
+    if (fdLive(f, d.mv)) { if (!d.live) { d.live = true; if (!d.early) d.su = game.frame - d.t0 + 1; d.liveN = 0; } d.liveN++; d.recN = 0; }
+    else if (d.live) d.recN++; // (after the last active frame, still in the move)
+    return;
+  }
+  d.done = true; // out of the move: it ended, or he was hit out of it
+  if (d.live && d.recN > 0) { d.act = d.liveN; d.rec = d.recN; } // (it played through its recovery: the real figures)
+  else if (d.live && !FD_HURT.has(f.state)) { d.act = d.liveN; d.rec = 0; } // (the move's last active frame was its last: nothing to recover from)
+}
+function fdWatch() { // each step: measure the move, and once both can act again, the advantage
+  for (const f of fighters) { const d = f.fd, o = other(f); if (!d) continue;
+    fdMeasure(f, d);
+    if (!d.wait) continue;
     if (['knock', 'down', 'getup', 'stunned', 'slashed', 'gbreak'].includes(o.state)) { d.adv = o.state === 'knock' ? 'launch' : o.state === 'stunned' ? 'stun' : o.state === 'gbreak' ? 'gb' : 'kd'; d.wait = false; continue; }
     if (d.atkT == null && FD_FREE(f.state) && f.state !== 'attack') d.atkT = game.frame; if (d.defT == null && FD_FREE(o.state)) d.defT = game.frame;
     if (d.atkT != null && d.defT != null) { d.adv = d.defT - d.atkT; d.wait = false; } }
@@ -282,10 +308,12 @@ function runMove(f, o, inp) {
   if (f.ch.possess === 'angel' && f.y > 0 && mv.air && f.hitConnected && inp && inp.upPress && !f.dj && f.mf > mv.startup) { // the angel's wings: jump again out of an air attack that hit, and keep the combo going
     f.move = null; setState(f, 'jump'); f.dj = true; f.vy = 11; f.vx = f.facing * 2; f.flipT = 20; f.airAttacked = false; sfx('rise');
     for (let i = 0; i < 6; i++) parts.push({ type: 'aura', x: f.x + rnd(-20, 20), y: GROUND - f.y - 40, vx: rnd(-1, 1), vy: rnd(0.5, 2), life: 16, max: 16, r: 3, col: '255,248,225' }); return; }
-  if (mv.stepIn && f.mf <= mv.startup + (mv.active || 0) && f.y <= 0 && !f.hitConnected && Math.abs(o.x - f.x) > mv.stepIn * f.ch.scale) f.vx = f.facing * (f.key === 'kappa' ? 12 : 9); // (a string's follow-up steps in after them)
+  if (mv.stepIn && f.mf <= mv.startup + (mv.active || 0) && f.y <= 0 && !f.hitConnected && Math.abs(o.x - f.x) > mv.stepIn * f.ch.scale) f.vx = f.facing * (f.key === 'kappa' ? 12 : 9);
+  else if (mv.stepIn && !mv.selfMove && f.vx) f.vx = 0; // (the step-in is over — in the air, close enough, or it hit: it stops, instead of carrying him on through them) // (a string's follow-up steps in after them)
   if (f.pre > 0) { // gathering qi: he can't act yet, and any hit cancels the technique
     if (mv.superPre && mv.lockX == null) mv.lockX = o.x; // (a super that lands on a spot aims at where they stood when it began)
     if (mv.superPre && f.pre % 3 === 0) superWindFX(f);
+    { const ck = inp && inp.btn && mv.chain ? ((inp.down && mv.chain['d' + inp.btn]) ? 'd' + inp.btn : inp.btn) : null; if (ck && !f.chainQ && !mv.lagLock && mv.chain[ck] && !inp.ff && !inp.bb && !inp.sup && !inp.fuse) { f.chainQ = mv.chain[ck]; f.chainBt = inp.bt; } } // (pressed during the wind-up: also the string's next hit)
     f.pre--; f.vx *= 0.6; if (!(mv.antiPre && !mv.pre)) gatherFX(f);
     if (f.pre === 0) { f.prevPose = { ...f.pose }; if (mv.onStart) mv.onStart(f, o); }
     return;
@@ -294,8 +322,9 @@ function runMove(f, o, inp) {
   if (mv.fx && FX_TICK[mv.fx]) FX_TICK[mv.fx](f, mv);
   // combos: the next button pressed while this hit is still going queues the next hit of the chain
   const ckey = inp.btn && mv.chain ? ((inp.down && mv.chain['d' + inp.btn]) ? 'd' + inp.btn : inp.btn) : null; // ↓ + button can pick a different next hit
-  if (ckey && !f.chainQ && !mv.lagLock && mv.chain[ckey] && !inp.ff && !inp.bb && !inp.sup && !inp.fuse) { f.chainQ = mv.chain[ckey]; f.chainBt = inp.bt; }
-  if (f.chainQ && f.mf >= mv.startup + mv.active) {
+  if (ckey && !f.chainQ && !mv.lagLock && mv.chain[ckey] && !inp.ff && !inp.bb && !inp.sup && !inp.fuse && f.mf <= mv.startup + mv.active + (mv.chainLate || 0)) { f.chainQ = mv.chain[ckey]; f.chainBt = inp.bt; } // (a string only if the next button comes before this hit's recovery: pressed later, it's a separate attack once the recovery is over)
+  if (inp.btn && !f.chainQ && f.mf > mv.startup + mv.active && f.y <= 0) f.recBuf = { inp: { ...inp }, t: game.frame }; // (pressed during the recovery: kept, and done as a separate attack the moment it's over)
+  if (f.chainQ && (f.mf >= mv.startup + mv.active || (f.hitConnected && f.mf > mv.startup && !mv.jug && !mv.air && f.y <= 0))) { // (a ground string: once this hit has connected the next one comes straight away; on a whiff, and in juggles and the air, after its active frames)
     const id = f.chainQ; f.chainQ = null;
     const nm = chainMove(id, f);
     // only the press that queued this hit is used up, so a quick next press still counts for the following hit
@@ -305,7 +334,7 @@ function runMove(f, o, inp) {
   // natural combos (Tekken style): a light attack that hit or was guarded can go straight into any other attack —
   // into another light one only from the first hit, so U and J strings can't run into each other over and over
   if (mv.normal && mv.str === 0 && !mv.air && !mv.lagLock && f.y <= 0 && f.hitConnected && inp.btn && !f.chainQ && !(mv.chain && mv.chain[inp.btn])
-      && !inp.ff && !inp.bb && !inp.sup && !inp.fuse && f.mf >= mv.startup + mv.active) {
+      && !inp.ff && !inp.bb && !inp.sup && !inp.fuse && f.mf >= mv.startup + mv.active && o.state === 'knock' && o.juggle) { // (only on someone launched: on the ground the light attack plays out its recovery)
     if (tryAttack(f, o, inp, !!mv.chainDepth)) { f.move.chainDepth = (mv.chainDepth || 0) + 1; return; }
   }
   // follow-ups (Shadow Ambush, Sky Drop Kick): a button inside the window queues the next move
@@ -331,7 +360,7 @@ function runMove(f, o, inp) {
     const early = f.mf <= 4 && ((inp.sup && f.meter >= 100) || (inp.fuse && f.fuseG >= 100)); // (← → + J + K: the same grace for Hohen's fusion)
     if (early || (f.hitConnected && f.mf > mv.startup && !mv.lagLock)) { // (not out of a guarded launcher)
       const sid = resolveSpecial(f, o, inp);
-      if (sid && (!early || sid === f.ch.sup || sid === f.ch.fuseSp)) {
+      if (sid && (!early || sid === f.ch.sup || sid === f.ch.fuseSp) && ((o.state === 'knock' && o.juggle) || sid === f.ch.sup || sid === f.ch.fuseSp)) { // (on the ground a normal plays out its recovery: only on someone launched into a juggle — or the super — can a technique cut into it)
         const s2 = specialMove(sid);
         if (s2 && !s2.air && (!s2.proj || countProj(f, s2.proj) < s2.limit)) { if (mv.chainDepth) s2.chainDepth = mv.chainDepth + 1; startMove(f, s2, STR[inp.btn[0]]); return; } // (out of a string: still a string, so it ends with a rest)
       }
@@ -365,10 +394,10 @@ function land(f) {
     if (f.move && (f.move.air || f.move.untilLand)) { const lt = f.move.landT || 4; f.move = null; setState(f, 'land'); f.landT = lt; f.vx = 0; dustAt(f.x, false); }
   } else if (f.state === 'knock') {
     if (f.bounceOnLand && !f.ko) { // ground bounce from Shadow Meteor: back up into the air, still juggleable
-      const weak = registerBounce(f);
-      f.bounceOnLand = false; f.y = 1; f.vy = weak ? 0.5 : 9.5; f.jug = Math.max(0, (f.jug || 0) - 3);
+      const weak = registerBounce(f, fighters.find(x => x !== f)); // (the one who spiked them)
+      f.bounceOnLand = false; f.y = 1; f.vy = weak ? 0 : 9.5; f.jug = Math.max(0, (f.jug || 0) - 3);
       dustAt(f.x, true); parts.push({ type: 'ering', x: f.x, y: GROUND, r: 10, vr: 11, life: 18, max: 18, col: '190,150,255' }, { type: 'ering', x: f.x, y: GROUND, r: 4, vr: 6, life: 22, max: 22, col: '240,220,255' });
-      game.shake = Math.max(game.shake, 10); if (!weak) popText(f.x, GROUND - 130, 'BOUNCE!', '255,190,90'); sfx('bounce');
+      game.shake = Math.max(game.shake, 10); if (!weak && !f.kNoLandPop) popText(f.x, GROUND - 130, 'BOUNCE!', '255,190,90'); f.kNoLandPop = false; sfx('bounce'); // (a bounce already announced at the hit isn't announced again on landing)
       return;
     }
     setState(f, 'down'); f.vx *= 0.35; f.otgUsed = false; f.juggle = false; f.mBounced = false; f.bounceOnLand = false; f.kdSerial = ++serial; dustAt(f.x, true); game.shake = Math.max(game.shake, 4); sfx('land');
@@ -442,7 +471,7 @@ function update(f, o, inp) {
         const isP = inp.btn[1] === 'p', str = STR[inp.btn[0]];
         f.airAttacked = true;
         // air juggle: near a launched opponent, U starts the air string, I the flurry, K smashes them down
-        if (inAir(o) && Math.abs(o.x - f.x) < 130 && o.state === 'knock' && o.juggle) { const am = chainMove(inp.btn === 'lp' ? 'aPalm' : inp.btn === 'hp' ? 'aKunai' : inp.down ? 'aMeteor' : 'airSmash', f); startMove(f, am, am.str); }
+        if (!(typeof SPEC !== 'undefined' && SPEC[f.key]) && inAir(o) && Math.abs(o.x - f.x) < 130 && o.state === 'knock' && o.juggle) { /* (Kuro: any button in the air is his jump attack) */ const am = chainMove(inp.btn === 'lp' ? 'aPalm' : inp.btn === 'hp' ? 'aKunai' : inp.down ? 'aMeteor' : 'airSmash', f); startMove(f, am, am.str); }
         else if (inp.down && inp.btn === 'hk' && f.y > 30) { const am = chainMove('aMeteor', f); startMove(f, am, am.str); } // dive kick from any jump
         else if (inp.down && inp.btn === 'lp' && f.y > 30) { // ↓ + U in the air: a diving strike with his weapon or fist, straight down at them (an overhead: guard it standing)
           const am = chainMove('aMeteor', f), ai = normalMove(f.ch, 'p', 1, 'j'); am.label = DIVE_STRIKE[f.ch.lookKey || f.key] || 'Dive Strike'; if (ai && ai.pose && f.key !== 'gunman') am.pose = ai.pose; am.dmg = Math.round((am.dmg || 40) * 0.85); am.overhead = true; startMove(f, am, am.str); }
@@ -457,7 +486,7 @@ function update(f, o, inp) {
           const k = f.stunKind;
           setState(f, 'stunned'); f.stunT = f.pendingStun; f.pendingStun = 0; f.stunUsed = true; f.st0 = ++serial;
           popText(f.x, GROUND - 185, 'STUNNED!', k === 'shock' ? '170,215,255' : k === 'shadow' ? '195,160,255' : k === 'psy' ? '255,160,235' : '255,170,90'); sfx(k === 'shock' ? 'zap' : k === 'shadow' ? 'vanish' : 'flame');
-        } else setState(f, 'recover');
+        } else setState(f, inp && inp.down ? 'crouch' : 'stand'); // (hit-stun over: free at once — no hidden recovery after it)
       }
       break;
     case 'stunned':
@@ -518,7 +547,7 @@ function update(f, o, inp) {
         setState(f, 'stand'); break;
       }
       f.vx = 0;
-      f.meter = Math.min(100, f.meter + f.ch.chargeRate);
+      f.meter = Math.min(f.ch.meterMax || 100, f.meter + f.ch.chargeRate);
       if (globalT % 3 === 0) auraParticle(f);
       qiGather(f, f.st, Math.min(1, f.st / 90)); // qi flows into him while he charges
       if (f.st % 18 === 0) sfx('charge');
@@ -555,8 +584,18 @@ function pushApart(a, b) {
   if (a.hidden || b.hidden) return;
   const ghost = f => f.state === 'attack' && f.move && f.move.noPush;
   if (ghost(a) || ghost(b)) return;
-  const lying = s => s === 'down' || s === 'knock' || s === 'roll' || s === 'broll';
+  const lying = s => s === 'down' || s === 'roll' || s === 'broll';
   if (lying(a.state) || lying(b.state)) return;
+  if (a.state === 'knock' || b.state === 'knock') { // launched into the air: still a body — the other one can't jump or dash through it (only they are moved, so the juggle keeps its arc)
+    if (a.state === 'knock' && b.state === 'knock') return;
+    const k = a.state === 'knock' ? a : b, f = k === a ? b : a;
+    if (Math.abs(f.y - k.y) > 80) return; // (well below or above them: walk under a high juggle, as before)
+    const minK = 46 * (a.ch.scale + b.ch.scale) / 2, dxK = f.x - k.x; if (Math.abs(dxK) >= minK) return;
+    const side = dxK === 0 ? -k.facing : Math.sign(dxK); // (which side of them he was on: he stays on it)
+    f.x = clamp(k.x + side * minK, WALL_L, WALL_R);
+    if (Math.abs(f.x - k.x) < minK - 0.5) k.x = clamp(f.x - side * minK, WALL_L, WALL_R); // (at the wall: they're moved instead)
+    return;
+  }
   if (Math.abs(a.y - b.y) > ((a.y > 30 || b.y > 30) ? 70 : 95)) return; // a jump high enough passes right over them
   const min = 46 * (a.ch.scale + b.ch.scale) / 2;
   const dx = b.x - a.x;
@@ -571,3 +610,39 @@ function pushApart(a, b) {
   }
 }
 
+
+// everyone steers in the air (jumping, or in a jump attack — not launched or knocked down): ← → ease the sideways speed toward their
+// jump speed that way; holding the other way turns them back mid-jump
+const AIR_STEER = { hold: 0.2, let: 0 }; // (let: 0 — with no direction held the jump keeps its momentum; only holding ← or → steers)
+{ const base = update; update = function (f, o, inp) {
+    if (f.y > 0 && inp && (f.state === 'jump' || (f.state === 'attack' && f.move && f.move.air && f.move.normal)) && !(f.grabLock > 0) && !floodOwner(f)) {
+      const h = inp.h || 0; f.vx += (h * f.ch.jumpX - f.vx) * (h ? AIR_STEER.hold : AIR_STEER.let); }
+    return base.apply(this, arguments);
+  }; }
+// every fighter's body box (pushbox): about 46 px wide (scaled with the fighter), 0–70 px up. Two bodies on the ground never come closer
+// than that, and never end up on each other's other side — not from a dash, a lunge, a push or a big step in one frame (which used to slip
+// one past the other and keep him there). Crossing over is only for a jump high enough to pass over their head, a move made to go through
+// (noPush: Shadow Pass, the vanishes and dives…), someone hidden, launched or lying on the floor.
+const PUSH_W = 46, PUSH_H = 70;
+const pushMin = (a, b) => PUSH_W * (a.ch.scale + b.ch.scale) / 2;
+{ const base = pushApart; pushApart = function (a, b) {
+  base.apply(this, arguments);
+  const free = f => f.hidden || f.y > 60 || (f.state === 'attack' && f.move && f.move.noPush) || ['knock', 'down', 'roll', 'broll', 'getup', 'ko'].includes(f.state);
+  const moved = game.sideF === game.frame - 1 ? Math.abs(a.x - game.sideAx) + Math.abs(b.x - game.sideBx) : 1e9; // (set somewhere else by the game — a reset, a new round, a sample's setup: not a slip)
+  const side = Math.sign(b.x - a.x), prev = moved < 100 ? game.side : 0; // (only from the frame just before)
+  if (prev && side !== prev && !free(a) && !free(b)) { // they slipped past each other on the ground: put them back on their own sides, a body apart
+    const min = pushMin(a, b), mid = clamp((a.x + b.x) / 2, WALL_L + min / 2, WALL_R - min / 2);
+    a.x = mid - prev * min / 2; b.x = mid + prev * min / 2;
+  }
+  game.side = Math.sign(b.x - a.x) || prev || game.side; game.sideF = game.frame; game.sideAx = a.x; game.sideBx = b.x;
+}; }
+// …and once more at the end of the frame: hits, pulls, shots and move endings come after the push-apart, and can't leave two bodies inside
+// each other or on swapped sides either (Kuro's Counter Vanish, a teleport behind them, is one of the moves made to cross)
+function bodyKeep(a, b) {
+  const free = f => f.hidden || f.y > 60 || (f.state === 'attack' && f.move && (f.move.noPush || f.move.id === 'counterVanish')) || ['knock', 'down', 'roll', 'broll', 'getup', 'ko', 'caught'].includes(f.state) || f.grabLock > 0;
+  if (free(a) || free(b) || Math.abs(a.y - b.y) > 60 || !game.side || Math.abs(a.x - game.sideAx) + Math.abs(b.x - game.sideBx) > 100) return;
+  const min = pushMin(a, b), dx = b.x - a.x;
+  if (Math.sign(dx) === game.side && Math.abs(dx) >= min - 0.5) return;
+  const mid = clamp((a.x + b.x) / 2, WALL_L + min / 2, WALL_R - min / 2);
+  a.x = mid - game.side * min / 2; b.x = mid + game.side * min / 2; game.sideAx = a.x; game.sideBx = b.x;
+}

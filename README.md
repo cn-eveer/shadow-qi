@@ -35,7 +35,7 @@ Nine fighters · combos & supers · CPU battles (4 difficulties) · training · 
 - **Readable fights** — technique tells, armor, counters, punish windows, high / low guarding, visible wake-up invincibility
 - **Every super can be escaped** — the four biggest can only be guarded; the rest come out after an invincible wind-up and can be jumped over or dashed away from (a hint shows which)
 - **CPU battles** on four difficulties: かんたん / ふつう / むずかしい / 地獄 (Easy / Medium / Hard / Hell)
-- **Training** with a move card that shows one move at a time (name and command) to practise each one, and a label on every hit showing how high the attack reached (上段 / 上中段 / 中段 / 中下段 / 下段 — it can be switched off in ⚙ Settings)
+- **Training** with a move card that shows one move at a time (name and command) to practise each one, and a label on every hit showing how high the attack reached (上段 / 中段 / 下段 — it can be switched off in ⚙ Settings)
 - **Sample combos and punishes** for every fighter, played out with the inputs on screen — including a *max combo* for each
 - **Online battles** — random match or a room number, browser to browser
 - An **opening movie** drawn live in the game engine, **entrance poses** before every round, and **victory animations**: three per fighter by health left, plus a match-win celebration
@@ -61,7 +61,7 @@ A combo can **lift** (L) and **bounce** (B) the opponent only in these orders, e
 - **U, U** in the air doesn't raise them: it holds them for a moment (less with every attack), and after the second lift it brings them down — only the finisher is left.
 - **Damage drops as the combo goes on**: the first hit is full, the second does 90%, then 8% less per hit; hits after the second lift or bounce do 60% on top of that.
 - No juggle lasts more than 5 seconds, and ground strings can't be looped: hit-stun shrinks after the first few hits, a string (U, U, U, U, K or a shorter one, J, J, K) can't be started over into itself, and when it ends its user stops for breath and can't attack until the opponent has been free for a moment. A single U or J that hits or is guarded leaves a short gap too.
-- **Guarding is a guess**, by attack height: *high* attacks pass over a crouching fighter; *high + mid* and *mid* ones are stopped by either guard; *mid + low* ones — launchers rising off the floor, rising juggles, bounces and drops, and swings that reach the legs — hit a crouching guard (“MID + LOW!”); *low* ones — sweeps and slides, even those that launch — need a crouching guard. Mid, mid + low and low attacks can all be jumped over. Training shows each attack's height as it lands.
+- **Guarding is a guess**, by attack height — three of them, and every technique has one fixed height (the table is `js/heights.js`): *high* attacks pass over a crouching fighter and are stopped by a standing guard; *mid* ones are stopped by a standing guard and hit a crouching fighter; *low* ones — sweeps and slides, launchers rising off the floor, bounces and drops, swings that reach the legs — need a crouching guard. Mid and low attacks can be jumped over. Training shows each attack's height as it lands, and its frame data (発生 / 持続 / 硬直 / 硬直差) as it really played.
 
 Every fighter's sample combos (title screen → *combos*) show these patterns, the max combos included.
 

@@ -339,7 +339,9 @@ function drawPaladin(J, C, o) {
 // Lyra's staff: a slender rod topped with a glowing crystal; she points it to cast
 function drawMageStaff(J, C, o) {
   let ux = J.h1[0] - J.e1[0], uy = J.h1[1] - J.e1[1] + 9; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L; // along the forearm, tipped upward
-  const top = [J.h1[0] + ux * 104, J.h1[1] + uy * 104], bot = [J.h1[0] - ux * 24, J.h1[1] - uy * 24]; // (held low down: a short end below her hand, the long end with the crystal out in front)
+  if (typeof LYRA_SPIN !== 'undefined' && LYRA_SPIN != null) { ux = Math.cos(LYRA_SPIN); uy = Math.sin(LYRA_SPIN); } // (lyra-style.js: the staff whirled round her hand — the power-up and the supers)
+  const ext = typeof LYRA_EXT !== 'undefined' ? LYRA_EXT : 0; // (and stretched or drawn in so its crystal reaches the magic it casts)
+  const top = [J.h1[0] + ux * (104 + ext), J.h1[1] + uy * (104 + ext)], bot = [J.h1[0] - ux * 24, J.h1[1] - uy * 24]; // (held low down: a short end below her hand, the long end with the crystal out in front)
   seg(bot, top, 5, '#3e2a55'); seg(bot, top, 3, '#7a5aa0'); dot(bot, 3, C.trim);
   const nx = -uy, ny = ux, c = [top[0] + ux * 9, top[1] + uy * 9];
   ctx.strokeStyle = C.trim; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(c[0], c[1], 10, 0, Math.PI * 2); ctx.stroke();      // the ring holding the crystal
