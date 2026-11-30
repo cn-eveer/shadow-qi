@@ -32,3 +32,6 @@ const SPEC_DMG = {
     }
   }
 }
+
+// Mei's ← → + I Staff Whirlwind: the staff thrown spinning from low, rising in a curve like an uppercut; one hit that launches. (Added here, after the damage pass: its 70 is final.)
+if (!SPEC_DATA.staff.some(r => r.c === '← → + I')) SPEC_DATA.staff.push({ c: '← → + I', nm: 'Staff Whirlwind', hits: [{ l: 'Staff Whirlwind', h: 'mid', su: 24, ac: 3, rc: 22, g: 2, ht: null, dm: 70, p: 380 }] });

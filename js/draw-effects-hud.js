@@ -33,7 +33,7 @@ function drawProj(p) { drawProjs([p]); }
 function drawProjBase(p) {
   if (PJ.has(p.type)) { pjDraw(p); return; }
   if (p.type === 'staffBoom') { // Mei's staff, spinning end over end (the whirlwind spins faster)
-    const C = p.owner.alt && CHARS.staff.altColors ? CHARS.staff.altColors : CHARS.staff.colors, an = p.t * (p.mode === 'triple' ? 0.75 : 0.5) * p.dir, ux = Math.cos(an) * 92, uy = Math.sin(an) * 92, x = p.x, y = GROUND - p.y;
+    const C = p.owner.alt && CHARS.staff.altColors ? CHARS.staff.altColors : CHARS.staff.colors, an = p.t * (p.mode === 'triple' ? 0.75 : p.mode === 'rise' ? 0.65 : 0.5) * p.dir, ux = Math.cos(an) * 92, uy = Math.sin(an) * 92, x = p.x, y = GROUND - p.y;
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(255,205,110,.28)'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(x, y, 92, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
     seg([x - ux, y - uy], [x + ux, y + uy], 5.2, C.staffB); seg([x - ux, y - uy], [x + ux, y + uy], 3.6, C.staff);
     seg([x - ux, y - uy], [x - ux * 0.9, y - uy * 0.9], 6, C.cap); seg([x + ux * 0.9, y + uy * 0.9], [x + ux, y + uy], 6, C.cap);

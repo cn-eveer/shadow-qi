@@ -25,6 +25,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Staff Vault Smash<small>Mid · 2 hits. 13F · −8 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Cloud Hop Strike<small>Mid · 2 hits. 16F · −5 guarded · bounces them off the floor.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Staff Boomerang<small>High. 22F · travels 380 px · +2 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Staff Whirlwind<small>Mid. 24F · travels 380 px · +2 guarded · launches · 70. Like the Boomerang, but thrown from low: the spinning staff curves up like an uppercut, and what it catches is launched for a juggle. One hit, going out.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Cloud Rush<small>High · 2 hits. 22F · −12 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Long Staff Lunge<small>High. 24F · +3 guarded · knockdown (a wall splat near a wall).</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Pole Spin Kick<small>Mid. 14F · −14 guarded.</small></td><td class="cmd">→ → + J</td></tr>
@@ -78,6 +79,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>棒高跳び叩き<small>中段・2ヒット。13F・ガード−8・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
           <tr><td>雲跳び打ち<small>中段・2ヒット。16F・ガード−5・ヒット：バウンド。</small></td><td class="cmd">空中で ← ← + K</td></tr>
           <tr><td>棍ブーメラン<small>上段。22F・飛距離380px・ガード+2・ヒット+6。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>旋風棍<small>中段。24F・飛距離380px・ガード+2・打ち上げ・70。ブーメランと似ているが、低い位置から投げ、回る棍がアッパーのように上へ曲がって飛ぶ。当たると打ち上げ。ヒットは行きの1回。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>雲走り<small>上段・2ヒット。22F・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>長棍突進<small>上段。24F・ガード+3・ヒット：ダウン（壁際なら壁張り付き）。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>棒回転蹴り<small>中段。14F・ガード−14。</small></td><td class="cmd">→ → + J</td></tr>

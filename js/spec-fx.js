@@ -347,3 +347,10 @@ const TK_RGB = '255,150,70', tkCol = f => f && f.key === 'ninja' ? '140,90,230' 
   ctx.restore();
   return base.apply(this, arguments);
 }; }
+
+// Tetsu's Qi Jab (U): so the punch can be seen — a bright streak out along the arm and a ring of qi where the fist lands, the frame the hit comes out
+{ const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
+  if (f && f.key === 'brawler' && isSpec(f) && f.state === 'attack' && f.move && f.move.label === 'Qi Jab' && f.mf === f.move.startup) { const F = f.facing, x = f.x + F * 58, y = GROUND - f.y - 108;
+    for (let i = 0; i < 3; i++) parts.push({ type: 'ray', x: x - F * 24, y: y + (i - 1) * 6, x1: x + F * (60 + i * 14), y1: y + (i - 1) * 6, life: 6, max: 6, col: '255,230,150' });
+    parts.push({ type: 'ering', x: x + F * 38, y, r: 6, vr: 7, life: 8, max: 8, col: '255,225,130' }); parts.push({ type: 'star', x: x + F * 42, y, r: 14, vr: 1.2, life: 6, max: 6, col: '255,245,200', rot: 0.4 }); }
+  return r; }; }
