@@ -233,9 +233,11 @@ function kuroSeqFrame(f, o, mf, mv) {
   const d = mv.kSeq, H = mv.kHits, S0 = H[0].su, dir = f.kDir || f.facing; f.facing = dir; f.vx = 0;
   const gap = Math.abs(o.x - f.x), want = f.key === 'staff' ? 96 : 44, /* (Mei strikes from staff length) */ toGo = Math.max(0, gap - want) * (Math.sign(o.x - f.x) === dir ? 1 : 0), left = Math.max(1, S0 - 1 - mf), moved = Math.abs(f.x - f.kX0);
   const step = (sp) => { const v = Math.min(sp, toGo, Math.max(0, (d.travel || 0) - moved)); f.x = clamp(f.x + dir * v, WALL_L, WALL_R); };
+  // a dash goes at one speed whatever the distance (its travel over its start-up): from far away it runs the whole way, from close it covers the short way in a few frames at that same speed and stands ready for the hit
+  const dashSp = Math.max(6, (d.travel || 280) / Math.max(1, S0 - 1)), dashStep = () => { if (toGo > 0) step(dashSp); };
   if (mf < S0 - 1) { // the approach
-    if (d.go === 'dash' || d.go === 'vanish' || d.go === 'step') step(toGo / left);
-    if (d.go === 'backstep') { const back = Math.floor((S0 - 1) * 0.4); if (mf <= back) f.x = clamp(f.x - dir * 3, WALL_L, WALL_R); else step(toGo / Math.max(1, left)); } // (a hop back, then in)
+    if (d.go === 'dash' || d.go === 'vanish' || d.go === 'step') dashStep();
+    if (d.go === 'backstep') { const back = Math.floor((S0 - 1) * 0.4); if (mf <= back) f.x = clamp(f.x - dir * 3, WALL_L, WALL_R); else dashStep(); } // (a hop back, then in)
     if (d.go === 'vanish') { f.hidden = mf >= 3 && mf < S0 - 3; if (mf === S0 - 3) puff(f.x, 40); }
     if (d.go === 'leap') { const up = S0 - 10; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.max(0, gap - want) / Math.max(1, up - mf + 1)); } else if (mf > S0 - 6) f.y = Math.max(0, f.y - 30); }
     if (d.go === 'bat') { const up = S0 - 8; f.hidden = mf >= 3 && mf < S0 - 5; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.max(0, gap - want) / Math.max(1, up - mf + 1)); } else if (mf === S0 - 5) puff(f.x, 140); else if (mf > S0 - 4) f.y = Math.max(0, f.y - 30); }

@@ -24,10 +24,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Fan the Hammer<small>Mid, 17F, guard −10, hit +3, 67. He slaps the hammer with his other hand, three tracers fanned: one wide hit. Cancels into a super on a hit.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Quick Draw<small>High, 11F, guard −5, hit +5, 42. His fastest technique: one lightning-fast shot as he slides in; a little safer than most. (The held Dead-Eye Shot is gone: Dead-Eye is now the power-up.)</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Roll Shot<small>Mid, 19F, guard −12, hit +2, 70. Slides in low along the floor (most high attacks pass over him), then springs up and fires.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Jump Shot<small>High, 17F, guard −12, hit +2, 76. Leaps forward and fires down on them.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Jump Shot<small>High, 17F, guard −12, hit +2, 76. Leaps high (230) and fires down on them from the top. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Dynamite<small>Low, 15F, 65, launches. A lit stick lobbed at them; it explodes where it lands and blows them into the air. It lands long after he has recovered, so it has no guard disadvantage: a trap, not a pressure move.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Make ’em Dance<small>Low, 18F, guard −14, 30. Shots kick up the dust at their boots; the last one hits and leaves them dancing on the spot (stunned).</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Backflip Shot<small>High, 16F, guard −6, hit +2, 40. Flips away and shoots on the way.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Backflip Shot<small>High, 16F, guard −6, hit +2, 40. Flips high into the air (190) and shoots down on them from the top. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Showdown<small>Waits with his hands on the holsters. Attack him from the front and he draws first: Draw!, 60, lifts them into a juggle.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Bank Shot<small>Mid, 13F, guard −8, hit +2, 57. Fires at the floor in front: the bullet bounces up into them.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Double Heavy Shot<small>High, 23F, guard −20, 85, knocks down. Both guns raised, one huge shot. Slow to come out and very slow to recover.</small></td><td class="cmd">← → + I</td></tr>
@@ -77,7 +77,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ファニング<small>中段、発生17F、ガード−10、ヒット+3、67。もう一方の手でハンマーを叩き、三本の光跡が扇状に走るが当たりは広い一つ。ヒット時にスーパーへキャンセルできる。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>早撃ち<small>上段、発生11F、ガード−5、ヒット+5、42。一番速い必殺技：滑り込みながら稲妻の一発。反撃されにくい。（溜め撃ちのデッドアイショットは廃止、デッドアイはパワーアップになった。）</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>ロールショット<small>中段、発生19F、ガード−12、ヒット+2、70。床を低く滑って（上段はほぼ頭上を通る）跳ね起きて撃つ。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ジャンプショット<small>上段、発生17F、ガード−12、ヒット+2、76。前へ跳んで真下に撃ち込む。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ジャンプショット<small>上段、発生17F、ガード−12、ヒット+2、76。高く（230）前へ跳んで頂点から真下に撃ち込む。空中にいる間にボタンを押すと、そのまま空中攻撃・空中技へつながる。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ダイナマイト<small>下段、発生15F、65、打ち上げ。火のついた棒を投げる。落ちた場所で爆発して相手を宙に吹き飛ばす。爆発は硬直が終わったあとなのでガード不利はない：圧力ではなく置き技。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>踊れ！<small>下段、発生18F、ガード−14、30。足元の砂ぼこりが跳ね、最後の一発が当たると相手はその場で踊る（気絶）。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>バク転ショット<small>上段、発生16F、ガード−6、ヒット+2、40。後ろへ宙返りしながら撃つ。</small></td><td class="cmd">← ← + J</td></tr>

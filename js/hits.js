@@ -514,10 +514,10 @@ function applyHit(a, d, h, side, hb, hu) {
     game.freeze = Math.max(game.freeze, 3); return null;
   }
   if (d.aegisT > 0 && !(h.grab || (a.move && a.move.kGrab)) && !['hitstun', 'knock', 'down', 'getup', 'gbreak', 'stunned', 'slashed'].includes(d.state)) { // Aegis: from any side, at the cost of guard meter
-    d.guard -= ((h.gdrain || 6) * 2.4 + (h.dmg || 0) * 0.35 + 6) / 6; d.guardIdle = 0; d.aegisHitT = game.frame; d.aegisN = (d.aegisN || 0) + 1; /* (the light holds two hits, then breaks) */ // (each hit wears the light down: about three heavy blows use up its 40% of the meter)
+    d.guard -= ((h.gdrain || 6) * 2.4 + (h.dmg || 0) * 0.35 + 6) / 6; d.guardIdle = 0; d.aegisHitT = game.frame; d.aegisN = (d.aegisN || 0) + 1; /* (the light holds three hits, then breaks) */ // (each hit wears the light down: about three heavy blows use up its 40% of the meter)
     d.hp = Math.max(1, d.hp - Math.ceil((h.dmg || 0) * 0.25)); // a quarter of the damage still gets through the light
     if (d.guard <= 0) { d.guard = 0; d.guardSlowT = 600; d.aegisT = 0; setState(d, 'gbreak'); d.stun = 50 + GBREAK_EXTRA; d.move = null; popText(d.x, GROUND - d.y - 165, 'GUARD BREAK!', '255,120,130'); sparks(cx, cy, 'big'); sfx('break'); game.freeze = Math.max(game.freeze, 10); return 'block'; }
-    if (d.guard <= (d.aegisFloor || 0) || d.aegisN >= 2) { d.aegisT = 0; aegisSpent(d); sparks(cx, cy, 'big'); sfx('break'); popText(d.x, GROUND - d.y - 190, 'AEGIS BROKEN', '190,225,255'); game.freeze = Math.max(game.freeze, 6); return 'block'; } // (its quarter of the meter is used up: the light shatters, but his own guard holds)
+    if (d.guard <= (d.aegisFloor || 0) || d.aegisN >= 3) { d.aegisT = 0; aegisSpent(d); sparks(cx, cy, 'big'); sfx('break'); popText(d.x, GROUND - d.y - 190, 'AEGIS BROKEN', '190,225,255'); game.freeze = Math.max(game.freeze, 6); return 'block'; } // (its quarter of the meter is used up: the light shatters, but his own guard holds)
     sparks(cx, cy, 'block'); sfx('block'); if (!d.passT || game.frame - d.passT > 12) { d.passT = game.frame; popText(d.x, GROUND - d.y - 190, 'AEGIS', '190,225,255'); }
     game.freeze = Math.max(game.freeze, 3); return 'block';
   }
@@ -810,3 +810,12 @@ function fixAdv(a, d, h, r) {
   for (const f of fighters) { if (f.hidden) continue; const sp = isSpec(f); if (sp && f.y > SPEC_PUSH.air) continue; const w = sp ? SPEC_PUSH.half : PUSH_W * f.ch.scale / 2; drawHitBox({ x0: f.x - w, x1: f.x + w, y0: f.y, y1: f.y + (sp ? SPEC_PUSH.h : PUSH_H * f.ch.scale) }, '255,215,60', 0.08, 0.9); } // (Kuro, Tetsu, Mei: the page's body box, none in the air)
   return base.apply(this, arguments);
 }; }
+
+// Clashes: when two specials (techniques, supers) are active at once, the one that was started FIRST wins — the later one is voided and takes the hit — instead of whoever's blow happened to be
+// checked first. (A later move that comes out faster still wins by being faster: this only settles a true clash, both moves out and hitting.)
+{ const base = startMove; startMove = function (f) { const r = base.apply(this, arguments); if (f && f.state === 'attack') f.moveT = game.frame; return r; }; }
+{ const base = applyHit; applyHit = function (a, d, h) {
+  const ma = a && a.state === 'attack' && a.move, md = d && d.state === 'attack' && d.move;
+  if (ma && md && !ma.normal && !md.normal && !ma.parry && !md.parry && !ma.aegis && !md.aegis && !(h && (h.grab || h.orbRay)) && ma.startup < 900 && md.startup < 900
+      && d.mf > md.startup && d.mf <= md.startup + (md.active || 0) + 2 && !game.noClashRule && (d.moveT != null && a.moveT != null) && d.moveT < a.moveT && (d.hitConnected || (md.dbgBox && md.dbgBoxMf >= d.mf - 1 && (() => { const hu = hurtbox(a, true); return !!hu && overlap(md.dbgBox, hu); })()))) return null; // (they started first and are hitting now: the later one doesn't land)
+  return base.apply(this, arguments); }; }

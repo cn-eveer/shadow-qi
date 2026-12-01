@@ -447,3 +447,8 @@ Object.assign(JA_DEMO, {
   '25. Max combo: lift, lift, bounce': { n: '25. 最大コンボ：打ち上げ・打ち上げ・バウンド', tail: '盾上げ、昇天、しゃがみ斬り、裁きの十字', note: 'コンボの上限まで：↓+Iで打ち上げ（1）、U、I（昇天）で再び打ち上げ（2）、→→+J（しゃがみ斬り）でバウンド（3）、K。' },
   '26. Max combo: bounce, lift': { n: '26. 最大コンボ：バウンド・打ち上げ', tail: '跳躍でバウンド、盾上げ、昇天、裁きの十字', note: '→→+Kでバウンド（1）、U、I（昇天）で打ち上げ（2）、Kで締め。' },
 });
+
+// the Aegis ends when Aldric lands a hit of his own (a blow that is guarded doesn't count): he can't fight from inside it
+{ const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments);
+  if (r === 'hit' && a && a.key === 'paladin' && isSpec(a) && a.aegisT > 0 && !(h && h.orbRay)) { a.aegisT = 0; aegisSpent(a); popText(a.x, GROUND - a.y - 190, L('AEGIS ENDS', 'イージス解除'), '190,225,255'); }
+  return r; }; }

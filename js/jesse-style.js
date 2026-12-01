@@ -108,6 +108,9 @@ delete SPEC_SHOT.Dynamite; delete SPEC_SHOT["Make 'em Dance"]; // (the explosion
 
 // ---------- firing ----------
 const jeEase = k => k * k * (3 - 2 * k);
+// ← ← + J and → → + K leap high (Backflip Shot 190, Jump Shot 230 — a jump is about 240) and fire down on them from the top of the arc; either can be followed by an air attack (see the cancel at the end)
+const JE_FLIP_A = 190, JE_JUMP_A = 230;
+function jeAimDown(f, o, y0, extra) { const gap = Math.abs(o.x - f.x), vx0 = clamp(gap / 6, 10, 22), need = Math.max(3, Math.ceil(f.y / 36), Math.round((gap - 36) / vx0)), vx = clamp((gap - 36) / need, 6, 22); jeFire(f, { x: 36, y: y0, yAdd: 1, vx, vy: -f.y / need, life: need + 14, ...extra }); } // (aimed: it comes down on them from where he is in the air, at any range)
 function jeFire(f, s) { // one of the move's bullets
   const mv = f.move, o2 = { y: s.y, vx: s.vx || 22, vy: s.vy, range: s.rg, life: s.life, dmg: s.dm, stun: s.st, bstun: s.bs, push: s.ps, gdrain: s.gd, low: !!s.low, kd: !!s.kd, launch: !!s.launch, launchVy: s.lv, jugVy: s.jv, big: !!s.big, lvl: s.lvl, bounce: s.bn, stunT: s.stT, stunKind: s.stK };
   if (s.x != null) o2.x = f.x + f.facing * s.x; if (s.yAdd) o2.y += f.y;
@@ -177,7 +180,7 @@ function jeSet(mv, id) { const e = JT[id]; mv.label = e.l; mv.height = e.h; mv.l
       poseFn: (f, mf) => mf <= 2 ? lerpPose(f.prevPose || POSES.gLow, POSES.slideKick, mf / 2) : mf <= 14 ? POSES.slideKick : mf <= 17 ? lerpPose(POSES.slideKick, POSES.jeRollUp, (mf - 14) / 3) : null,
       onFrame(f, o, mf) { if (mf <= 14) { f.vx = f.facing * 8; if (mf % 3 === 0) dustAt(f.x, false); } else f.vx *= 0.5; if (mf === S) { jeFire(f, { y: 74, rg: 330, dm: e.dm }); } } }); break;
     case 'gnJumpShot': Object.assign(mv, { startup: S, active: 34 - S, wind: 'jump', pose: 'jeJumpS',
-      onFrame(f, o, mf) { f.vx = f.facing * 4.5; f.y = mf <= 34 ? 150 * Math.sin(Math.PI * mf / 34) : 0; if (mf === S) { sfx('draw'); { const gap = Math.abs(o.x - f.x), vx = clamp(gap / 6, 10, 22), n = Math.max(2, Math.round((gap - 36) / vx)); jeFire(f, { x: 36, y: 70, yAdd: 1, vx, vy: -f.y / n, life: 26, dm: e.dm, hh: { height: 'high' } }); } /* (aimed: it comes down on them from where he is in the air, at any range) */ } if (mf === 34) { f.y = 0; dustAt(f.x, false); } } }); break;
+      onFrame(f, o, mf) { f.vx = f.facing * 4.5; f.y = mf <= 34 ? JE_JUMP_A * Math.sin(Math.PI * mf / 34) : 0; if (mf === S) { sfx('draw'); jeAimDown(f, o, 70, { dm: e.dm, hh: { height: 'high' } }); /* (aimed: it comes down on them from where he is in the air, at any range) */ } if (mf === 34) { f.y = 0; dustAt(f.x, false); } } }); break;
     case 'gnDyna': Object.assign(mv, { wind: 'jeLobW', pose: 'jeLob', prePose: 'jeLobW', active: 2,
       onFrame(f, o, mf) { if (mf === S) { sfx('throw'); const dx = clamp(Math.abs(o.x - f.x), 100, 420);
         spawnPJ(f, 'dyna', { x: f.x + f.facing * 30, y: 140, vx: f.facing * dx / 44, vy: 9, g: 0.45, life: 140, r: 14, explode: { r: 74, h: { dmg: e.dm, stun: 22, bstun: 14, push: 2, gdrain: 16, launch: true, launchVy: 12, label: 'Dynamite' } } }); } } }); break;
@@ -188,8 +191,8 @@ function jeSet(mv, id) { const e = JT[id]; mv.label = e.l; mv.height = e.h; mv.l
         if (mf === S) jeFire(f, { y: 40, vx: 24, rg: 340, low: 1, dm: e.dm, st: 24, ps: 0.2, stT: 64, stK: 'dance' }); } }); break;
     case 'gnBackflip': Object.assign(mv, { startup: S, active: 26 - S, wind: 'jump', pose: 'jeFlip',
       onStart(f) { f.bfx = f.x; },
-      onFrame(f, o, mf) { f.vx = 0; f.x = clamp(f.bfx - f.facing * 130 * Math.min(1, mf / 26), WALL_L, WALL_R); f.y = mf <= 26 ? 110 * Math.sin(Math.PI * mf / 26) : 0; f.flipT = mf < 18 ? 18 - mf : 0; f.flipMax = 18;
-        if (mf === S) jeFire(f, { x: 36, y: 80, yAdd: 1, vx: 18, vy: -6, life: 22, dm: e.dm, hh: { height: 'high' } }); } }); break;
+      onFrame(f, o, mf) { f.vx = 0; f.x = clamp(f.bfx - f.facing * 130 * Math.min(1, mf / 26), WALL_L, WALL_R); f.y = mf <= 26 ? JE_FLIP_A * Math.sin(Math.PI * mf / 26) : 0; f.flipT = mf < 18 ? 18 - mf : 0; f.flipMax = 18;
+        if (mf === S) jeAimDown(f, o, 80, { dm: e.dm, hh: { height: 'high' } }); } }); break;
     case 'gnDouble': Object.assign(mv, { startup: S, active: 3, wind: 'jeDbl', pose: 'jeDbl', prePose: 'jeDbl', hitbox: null,
       onFrame(f, o, mf) { f.vx = 0; if (mf === S) jeFire(f, { y: 120, rg: 340, dm: e.dm, lvl: 2, kd: 1, vx: 26 }); if (mf === S + 4) { sfx('shot'); parts.push({ type: 'star', x: f.x + f.facing * 60, y: GROUND - 112, r: 22, vr: 1.2, life: 8, max: 8, col: '255,230,170', rot: 1 }); } } }); break;
     case 'gnBank': Object.assign(mv, { startup: S, active: 3, wind: 'jeBankW', pose: 'jeBank', prePose: 'jeBankW', jFoot: ['slide', 12],
@@ -413,3 +416,11 @@ JA_SUPER['BULLET HAIL'] = '弾丸の嵐'; JA_SUPER['HIGH NOON'] = '真昼の決�
 // ---------- damage: the old shots, evened to the shared rules ----------
 // Normals D(g) = 16 + 4.2 x (-g) in [14, 80]; techniques about 1.15 x that in [45, 85] (a quick, safe shot less); strings: the middle hits 0.55 x, the last D(g);
 // air normals 0.5 x; Rain of Lead / Ricochet Dive 70; Pistol-Whip Charge 60; Bullet Hail 245 and High Noon 395 in all. The tables above hold every number; the juggle shots keep the old ones.
+
+// After the Backflip Shot or the Jump Shot has fired, a button pressed while he is still high ends the move and he goes on in the air from where the arc was: an air attack, or an air technique
+{ const base = update; update = function (f, o, inp) {
+  const mv = f && f.key === 'gunman' && isSpec(f) && f.state === 'attack' && f.move;
+  if (mv && (mv.id === 'gnBackflip' || mv.id === 'gnJumpShot') && inp && inp.btn && !inp.sup && !inp.grab && f.y > 40 && f.mf > mv.startup + 2) {
+    const flip = mv.id === 'gnBackflip', A = flip ? JE_FLIP_A : JE_JUMP_A, T = flip ? 26 : 34;
+    f.move = null; setState(f, 'jump'); f.vy = A * (Math.PI / T) * Math.cos(Math.PI * f.mf / T); f.vx = flip ? -f.facing * 5 : f.facing * 4.5; f.airAttacked = false; f.flipT = 0; f.hitCount = 0; }
+  return base.apply(this, arguments); }; }
