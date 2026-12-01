@@ -22,7 +22,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>Crouching attacks<small>↓ + J is a low kick and ↓ + K a sweep that knocks down. ↓ + U is a low punch and ↓ + I an uppercut that launches (Tetsu’s ↓ + I is Rising Fist).</small></td><td class="cmd">↓ + attack</td></tr>
           <tr><td>Jump attacks<small>The heavy ones, Hammer Fist and Flying Kick, reach further.</small></td><td class="cmd">attack in air</td></tr>
-          <tr><td>Super<small>Press both together. Needs a full MP gauge.</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr><td>Power-up, tackle and supers<small>Press Punch and Kick together — or just the O key, which is both at once. With ↓, ← ←, → → and in the air they are the tackle, the Lv2 and the Lv3 supers. Needs MP (the tackle: guard meter).</small></td><td class="cmd">Punch + Kick / O</td></tr>
           <tr><td>Special cancel<small>Right after a normal attack connects, enter a special to chain into it.</small></td><td class="cmd">hit, then special</td></tr>
         </tbody>
       </table></div>
@@ -102,7 +102,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>しゃがみ攻撃<small>↓+Jは下段蹴り、↓+Kはダウンを奪う足払い。↓+Iは打ち上げ（キャラごとに形が違う）。</small></td><td class="cmd">↓ + 攻撃</td></tr>
           <tr><td>ジャンプ攻撃<small>強攻撃はリーチが長い。</small></td><td class="cmd">空中で攻撃</td></tr>
-          <tr><td>超必殺技<small>同時押し。MPゲージ満タンが必要。</small></td><td class="cmd">パンチ + キック</td></tr>
+          <tr><td>パワーアップ・タックル・超必殺技<small>パンチとキックの同時押し、またはOキー1つ（両方を同時に押したことになる）。↓・←←・→→や空中と組み合わせて、タックル・Lv2・Lv3。MPが必要（タックルはガードゲージ）。</small></td><td class="cmd">パンチ + キック / O</td></tr>
           <tr><td>必殺技キャンセル<small>通常技が当たった直後に必殺技を入力するとつながる。</small></td><td class="cmd">ヒット → 必殺技</td></tr>
         </tbody>
       </table></div>

@@ -43,7 +43,7 @@ function updateTbar() {
   tbar.hidden = !(game.mode === 'fight' && game.training && !game.demo);
   tbar.querySelector('[data-t="dummy"]').textContent = L(`Dummy: ${DUMMY_LABEL[game.dummyMode]} (T)`, `ダミー：${DUMMY_LABEL[game.dummyMode]} (T)`);
   tbar.querySelector('[data-t="mp"]').textContent = L(`MP refill: ${game.mpFull ? 'on' : 'off'} (M)`, `MP回復：${game.mpFull ? 'オン' : 'オフ'} (M)`);
-  const cb = tbar.querySelector('[data-t="counter"]'); cb.textContent = L(`Counter: ${game.trainCounter ? 'on' : 'off'} (O)`, `カウンター：${game.trainCounter ? 'オン' : 'オフ'} (O)`); cb.setAttribute('aria-pressed', String(!!game.trainCounter)); cb.title = L('On: your first hit on the dummy is a counter hit and can’t be guarded; from the second hit on it guards once its hit-stun is over', 'オン：ダミーへの最初の一撃はカウンターでガード不能。二撃目以降はヒット硬直が解ければガードする');
+  const cb = tbar.querySelector('[data-t="counter"]'); cb.textContent = L(`Counter: ${game.trainCounter ? 'on' : 'off'} (N)`, `カウンター：${game.trainCounter ? 'オン' : 'オフ'} (N)`); cb.setAttribute('aria-pressed', String(!!game.trainCounter)); cb.title = L('On: your first hit on the dummy is a counter hit and can’t be guarded; from the second hit on it guards once its hit-stun is over', 'オン：ダミーへの最初の一撃はカウンターでガード不能。二撃目以降はヒット硬直が解ければガードする');
   tbar.querySelector('[data-t="reset"]').textContent = L('Reset to start position (R)', '初期位置に戻す (R)');
   const lb = tbar.querySelector('[data-t="list"]'); lb.textContent = L(`Moves: ${game.moveList ? 'on' : 'off'} (L)`, `技表：${game.moveList ? 'オン' : 'オフ'} (L)`); lb.setAttribute('aria-pressed', String(!!game.moveList));
   const hb = tbar.querySelector('[data-t="hitbox"]'); hb.textContent = L(`Hitboxes: ${game.showHitboxes ? 'on' : 'off'} (H)`, `当たり判定：${game.showHitboxes ? 'オン' : 'オフ'} (H)`); hb.setAttribute('aria-pressed', String(!!game.showHitboxes));
@@ -84,6 +84,7 @@ function repInput(tok) { // one command → its input (null: not one this can do
 function repSteps(cmd) { // a command → the presses that do it (as the sample combos play them)
   cmd = cmd.replace(/（長押し）/, ' (hold)').replace(/\s+/g, ' ').trim();
   if (/^(U \+ J|Punch \+ Kick)$/.test(cmd)) return { steps: [S(cmd, 'start', { btn: 'lp', sup: true })], sup: true };
+  { const sm = cmd.match(/^(← ← \+ |→ → \+ |↓ \+ )Punch \+ Kick$/); if (sm) { const inp = { btn: 'hp', sup: true }; if (sm[1].startsWith('←')) inp.bb = true; else if (sm[1].startsWith('→')) inp.ff = true; else inp.down = true; return { steps: [S(cmd, 'start', inp)], sup: true }; } } // (← ← + O, → → + O and ↓ + O: the Lv2, the Lv3 and the tackle, for the training dummy too)
   const hold = /\(hold\)/.test(cmd); cmd = cmd.replace(/ ?\(hold\)/, '');
   const [first, then] = cmd.split(/, then /);
   if (then) { const a = repInput(first), b = repInput(then); return a && b ? { steps: [S(first, 'start', a), S(then, 'follow', b)] } : null; }
@@ -275,7 +276,7 @@ window.addEventListener('keydown', e => {
     else if (game.training && !game.paused) {
       if (e.code === 'KeyT') trainingAction('dummy');
       else if (e.code === 'KeyM') trainingAction('mp');
-      else if (e.code === 'KeyO') trainingAction('counter');
+      else if (e.code === 'KeyN') trainingAction('counter'); // (O is Punch + Kick now)
       else if (e.code === 'KeyR') trainingAction('reset');
       else if (e.code === 'KeyL') trainingAction('list');
       else if (e.code === 'KeyH') trainingAction('hitbox');

@@ -4,6 +4,18 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.6.3', date: '2026-12-01', notes: [
+    { g: '操作・システム', items: [
+      'Oキー：パンチ+キックを1キーで（パワーアップ・タックル・Lv2・Lv3）。トレーニングのカウンター切替はNキーに',
+      'トレーニングのダミーも←←+O・→→+O（Lv2・Lv3）・↓+Oを出せるように',
+      '必殺技がぶつかったら先に出した方が勝つ',
+      '突進技は相手との距離に関係なく同じ速さで走る',
+    ] },
+    { g: 'キャラ調整', items: [
+      'アルドリック：イージスは3回で壊れ、自分の攻撃がヒットすると解除',
+      'ジェシー：←←+J・→→+Kがより高く跳び、空中攻撃・空中技へつなげられる',
+    ] },
+  ] },
   { v: '1.6.2', date: '2026-12-01', notes: [
     { g: 'アルドリック', items: [
       '攻撃のダメージを20%下げた',

@@ -1,7 +1,7 @@
 'use strict';
 /* ================= input ================= */
 const MAPS = {
-  p1: { left: 'KeyA', right: 'KeyD', up: 'KeyW', down: 'KeyS', lp: 'KeyU', hp: 'KeyI', lk: 'KeyJ', hk: 'KeyK', charge: 'KeyP' },
+  p1: { left: 'KeyA', right: 'KeyD', up: 'KeyW', down: 'KeyS', lp: 'KeyU', hp: 'KeyI', lk: 'KeyJ', hk: 'KeyK', charge: 'KeyP', sp: 'KeyO' }, // (sp: O is Punch + Kick in one key — the power-up, the tackle and the supers)
 };
 const ALT = { left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown' };
 const ALT2 = { up: 'Space' }; // Space jumps too
@@ -32,6 +32,7 @@ class Human {
     const ff = this.ffDir === toward && frame - this.ffT <= 12, bb = this.ffDir === -toward && frame - this.ffT <= 18; // (← ← then → + button: a little longer to fit the → in)
     let btn = null;
     for (const b of BTN_ORDER) if (pressed.has(m[b])) { btn = b; break; }
+    const spKey = pressed.has(m.sp); if (spKey && !btn) btn = 'hp'; // (O: both buttons at once)
     if (btn) {
       // Punch + Kick only counts as "together" if the real key presses were close, even across a hit pause
       if (pressed.has(m.lp) || pressed.has(m.hp)) this.lastP = Math.max(pressed.has(m.lp) ? pressT[m.lp] : -999, pressed.has(m.hp) ? pressT[m.hp] : -999);
@@ -40,7 +41,7 @@ class Human {
       if (pressed.has(m.lk)) this.lastJ = pressT[m.lk]; if (pressed.has(m.hk)) this.lastKk = pressT[m.hk];
       // (grab: U + I, counted only on the frame a punch is pressed: the old press times stay behind, and a kick pressed later must not read them as a new grab)
       // Punch + Kick within 4 frames of each other = super; ← → then J + K together = Hohen's fusion
-      this.held = { btn, sup: Math.abs(this.lastP - this.lastK) <= 4, grab: (pressed.has(m.lp) || pressed.has(m.hp)) && Math.abs(this.lastLp - this.lastHp) <= 4 && Math.abs(this.lastP - this.lastK) > 4, fuse: Math.abs(this.lastJ - this.lastKk) <= 4 && frame - this.bfT <= 20, bf: frame - this.bfT <= 20, ff, bb, t: frame }; // (bf: ← then → before the button)
+      this.held = { btn, sup: spKey || Math.abs(this.lastP - this.lastK) <= 4, grab: !spKey && (pressed.has(m.lp) || pressed.has(m.hp)) && Math.abs(this.lastLp - this.lastHp) <= 4 && Math.abs(this.lastP - this.lastK) > 4, fuse: Math.abs(this.lastJ - this.lastKk) <= 4 && frame - this.bfT <= 20, bf: frame - this.bfT <= 20, ff, bb, t: frame }; // (bf: ← then → before the button)
     }
     // a press stays buffered for a few frames, so a punish can be entered during guard stun
     const hb = this.held && frame - this.held.t <= 5 ? this.held : null;
@@ -636,7 +637,7 @@ class Dummy {
       return out;
     }
     if (frame < this.next || !((f.state === 'stand' || f.state === 'crouch') && f.atkCD <= 0)) return idle;
-    if (R.sup) f.meter = 100; // (a super needs a full gauge)
+    if (R.sup) f.meter = Math.max(f.meter, 300); // (a super needs its gauge: the Lv3 all three bars)
     if (f.key === 'salary') setDummyForm(f, R.form || null); // (Tanaka: himself, or the form the chosen command is for)
     this.rst = { i: 0 }; this.rt0 = frame;
     return comboStep(f, o, R.steps, this.rst, { ...EMPTY });
