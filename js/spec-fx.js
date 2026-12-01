@@ -300,7 +300,10 @@ const TK_RGB = '255,150,70', tkCol = f => f && f.key === 'ninja' ? '140,90,230' 
 }; }
 // a whole-body turn for a move that asks for one (Kuro's somersault and swoop): the body is drawn turned about its middle
 { const base = drawFighter; drawFighter = function (f) {
-  const mv = f && f.state === 'attack' && f.move, a = mv && mv.kRot ? mv.kRot(f, f.mf) : 0; if (!a) return base.apply(this, arguments);
+  const mv = f && f.state === 'attack' && f.move, sh = mv && mv.kSpinH ? mv.kSpinH(f, f.mf) : 0;
+  if (sh) { const cx = f.x + (f.animDX || 0), c = Math.cos(sh), sx = (c < 0 ? -1 : 1) * Math.max(0.14, Math.abs(c)); ctx.save(); ctx.translate(cx, 0); ctx.scale(sx, 1); ctx.translate(-cx, 0); // (a spin about the vertical: the body stays upright and turns like a top)
+    try { return base.apply(this, arguments); } finally { ctx.restore(); } }
+  const a = mv && mv.kRot ? mv.kRot(f, f.mf) : 0; if (!a) return base.apply(this, arguments);
   const cx = f.x + (f.animDX || 0), cy = GROUND - f.y - 65 * f.ch.scale; ctx.save(); ctx.translate(cx, cy); ctx.rotate(a); ctx.translate(-cx, -cy);
   try { return base.apply(this, arguments); } finally { ctx.restore(); }
 }; }

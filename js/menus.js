@@ -113,8 +113,8 @@ function repList(ch) {
     const strs = stringsOf(ch); // (a row whose command is a run of buttons but no string of his — the anti-air U, I, K — isn't a string)
     for (const c of cmds) { if (strs && /^[UIJK↓ +]+(, [UIJK↓ +]+)+$/.test(c) && !strs.some(s => s.cmd === c)) continue; const r = repSteps(c); if (!r) continue; const had = out.find(m => m.label === c); if (had) had.name = had.name || name; else out.push({ label: c, name, ...r }); }
   });
-  if (ch === 'salary') { // Tanaka: every command can also be practised as the angel, the devil and both (the dummy takes that form before it does the command)
-    const base = out.slice(), FORMS = [['angel', L('Angel', '天使憑依'), '\u200b'], ['devil', L('Devil', '悪魔憑依'), '\u200b\u200b'], ['double', L('Angel + Devil', '二重憑依'), '\u200b\u200b\u200b']];
+  if (ch === 'salary' && !SPEC.salary) { // Tanaka (before his spec rework, tanaka-style.js: no forms any more): every command can also be practised as the angel, the devil and both (the dummy takes that form before it does the command)
+    const base = out.slice(), FORMS = [['angel', L('Angel', '天使憑依'), '\u200b'], ['devil', L('Devil', '悪魔憑依'), '\u200b\u200b']];
     for (const [form, fname, pad] of FORMS) for (const m of base) { if (/^← ← \+ [IK]$/.test(m.label) && form !== 'double') continue; out.push({ ...m, label: m.label + pad, name: fname + (m.name ? ' · ' + m.name : ''), form }); } // (the two calls themselves are only for the base form)
   }
   return out;
@@ -145,9 +145,9 @@ function showMenu() {
       ${pick('staff', 'Staff Prodigy. Long staff, high jumps, air attacks.', '棍の天才。長い棍、高いジャンプ、空中からの攻撃。')}
       ${pick('psychic', 'Psychic Sage. Rune circles, crystals of light, and orbs that fight beside her.', '超能力の賢者。魔法陣、光の水晶、ともに戦うオーブ。')}
       ${pick('paladin', 'Holy Paladin. Slow and sturdy: parries, held techniques and the Aegis.', '聖騎士。重く頑丈：受け流し、長押し技、イージス。')}
-      ${pick('kappa', 'Mythic Kappa. Cute, with a dish on his head: claws, water, plate throws and sumo throws.', '幻獣カッパ。頭に皿の可愛いカッパ：爪、水、皿投げ、相撲の投げ。')}
+      ${pick('kappa', 'Mythic Kappa. Cute, with a dish on his head: claws, a shell, and water that floods the whole stage.', '幻獣カッパ。頭に皿の可愛いカッパ：爪、甲羅、ステージ全体を水没させる水。')}
       ${pick('gunman', 'Gunslinger. Two revolvers and a long coat: mid-range shots, jump shots, no kicks.', 'ガンマン。二丁拳銃とロングコート：中距離の射撃、ジャンプショット、足技なし。')}
-      ${pick('salary', 'Salaryman. An angel and a devil ride his shoulders, and either can take him over.', 'サラリーマン。両肩の天使と悪魔、どちらかに憑依されて戦う。')}
+      ${pick('salary', 'Salaryman. Briefcase, necktie and the morning train; an angel and a devil ride his shoulders and answer his calls.', 'サラリーマン。カバンとネクタイ、そして満員電車。両肩の天使と悪魔が呼びかけに応える。')}
       ${pick('alchemist', 'Golem Doctor. U and I: his stone golem’s blows. J and K: his own stone-knuckle and glowing stones. Strung together, they fight as one.', 'ゴーレム博士。U・Iは石のゴーレムの攻撃、J・Kは博士自身の石拳と光る石。つなげて二人で一つの戦い方。')}
     </div>
     <div class="pickinfo"><span><b>${nm(CHARS[c])}</b> ${blurbs[c]}</span><button class="ghost sm" data-act="moves">${L('Move list', '技表')}</button></div>
@@ -196,7 +196,7 @@ function pauseMenuHTML() {
         <div class="pmrow"><button class="ghost" data-act="sound">${on(sound, 'Sound', 'サウンド')}</button><button class="ghost" data-act="music">${on(music, 'Music', 'BGM')}</button><button class="ghost" data-act="lang" lang="${game.lang === 'ja' ? 'en' : 'ja'}">${game.lang === 'ja' ? 'English' : '日本語'}</button></div>
         <button class="ghost" data-act="menu">${L('Quit to menu', 'メニューへ')}</button>
       </div>
-      <div class="hint">${game.training ? L('T changes the dummy, M turns MP refill on or off, O turns Counter on or off, R resets positions. ', 'Tでダミー切替、MでMP回復のオン・オフ、Oでカウンターのオン・オフ、Rで位置リセット。') : ''}${L('↑ ↓ to choose, Enter to select, Esc to resume.', '↑↓で選択、Enterで決定、Escで再開。')}</div>
+      <div class="hint">${game.training ? L('T changes the dummy, M turns MP refill on or off, N turns Counter on or off, R resets positions. ', 'Tでダミー切替、MでMP回復のオン・オフ、Nでカウンターのオン・オフ、Rで位置リセット。') : ''}${L('↑ ↓ to choose, Enter to select, Esc to resume.', '↑↓で選択、Enterで決定、Escで再開。')}</div>
     </div>`;
 }
 function refreshPause() { // redraw the pause menu (after a language or sound change) keeping the focused button

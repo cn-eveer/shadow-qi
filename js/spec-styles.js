@@ -120,7 +120,8 @@ Object.assign(POSES, {
   Object.assign(C.supers['↓ + Punch + Kick'], { goPose: 'tkDash', poses: ['thrust'], winds: ['thrustW'] });
   if (!D.some(x => x.c === '→ → + J')) D.push({ c: '→ → + J', nm: 'Sliding Staff Sweep', hits: [{ l: 'Sliding Staff Sweep', h: 'low', su: 18, ac: 6, rc: 20, g: -10, ht: 'hit:kd', a: [20, 150, 0, 40], dm: 70, tr: 220, cx: 'super' }] });
   C.tech['→ → + J'] = { id: 'mSlideSweep', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'staffSweep', noPage: true, poses: ['staffSweep'], winds: ['staffLowW'] };
-  Object.assign(C.tech['← ← + K'], { go: 'backstep', goPose: 'crouch' }); // (a hop back, then in to the rising upper; → → + U is the cloud dash)
+  Object.assign(C.tech['← ← + K'], { go: 'backstep', goPose: 'crouch', backFrac: 0.36, backSpd: 7, dsp: 14, travel: 400 }); // (a long hop back (about 100 px), then in about 300+ px (net 400 px from where it began) to the rising upper; → → + U is the cloud dash)
+  { const r = SPEC_DATA.staff.find(x => x.c === '← ← + K'); if (r && r.hits[0]) r.hits[0].su = 40; } // (the longer run takes longer: it comes out on frame 40)
   const TH = ['thrustW', 'thrust'], RS = ['staffLowW', 'staffSwingUp'], OH = ['slamW', 'staffSlam'], SW = ['staffLowW', 'staffSweep'], SP = ['staffWhirl', 'airStaffWhirl'], RI = ['staffWhirl', 'staffRise'],
     JB = ['staffJabW', 'staffJab'], SG = ['staffSwingW', 'staffSwing'], UP = ['staffSwingUp', 'staffUp'], SA = ['slamWAir', 'staffSlamAir'];
   const B = { thrust: [40, 160, 85, 115], rise: [20, 130, 60, 150], smash: [40, 150, 20, 80], sweep: [30, 160, 0, 40], spin: [20, 150, 40, 130], high: [50, 170, 100, 130], swing: [20, 120, 50, 110], low: [40, 160, 30, 60], fin: [15, 140, 95, 150] };

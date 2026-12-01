@@ -32,10 +32,10 @@ const LYRA_DEMOS = [
   { name: '4. Triple Ray: two juggles', cpu: { min: 120, max: 250 }, tail: 'launch, rune burst, Crystal Meteor, trinity burst', ax: 340, bx: 540,
     note: 'The rays stun them (a stun is not a lift). ↓ + K launches; rune burst, then I: Crystal Meteor lifts them again. K: Trinity Burst.',
     steps: [S('← ← + I', 'start', { btn: 'hp', bb: true }), S('↓ + K', 'stun', { btn: 'hk', down: true }), S('U', 'air', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '5. Counter Gravity Well: one juggle', cpu: { counter: true }, tail: 'rune burst, rune chain, trinity burst', ax: 400, bx: 500, vs: 'kappa', dummy: { inp: { btn: 'hp', bb: true } }, /* (Kappa's Geyser: slow enough to catch as it starts — Lyra's slower normals need the longer start-up) */
+  { name: '5. Counter Gravity Well: one juggle', cpu: { counter: true }, tail: 'rune burst, rune chain, trinity burst', ax: 400, bx: 500, vs: 'kappa', dummy: { inp: { btn: 'hk', bb: true } }, /* (Kappa's Geyser: slow enough to catch as it starts — Lyra's slower normals need the longer start-up) */
     note: 'A crushing gravity glyph catches their Geyser as it starts and launches them. Rune burst, rune chain, trinity burst.',
     steps: [S('K (counter)', 'counter', { btn: 'hk' }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '5. Counter Gravity Well: two juggles', cpu: { counter: true }, tail: 'rune burst, rune chain, Crystal Meteor, trinity burst', ax: 400, bx: 500, vs: 'kappa', dummy: { inp: { btn: 'hp', bb: true } }, /* (Kappa's Geyser: slow enough to catch as it starts — Lyra's slower normals need the longer start-up) */
+  { name: '5. Counter Gravity Well: two juggles', cpu: { counter: true }, tail: 'rune burst, rune chain, Crystal Meteor, trinity burst', ax: 400, bx: 500, vs: 'kappa', dummy: { inp: { btn: 'hk', bb: true } }, /* (Kappa's Geyser: slow enough to catch as it starts — Lyra's slower normals need the longer start-up) */
     note: 'Crystals fall on them wherever they are: rune burst, rune chain, then I: Crystal Meteor lifts them again. K: Trinity Burst.',
     steps: [S('K (counter)', 'counter', { btn: 'hk' }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '6. Ground trap: one juggle', cpu: { min: 200, max: 430 }, tail: 'rune lattice, psychic lift, rune burst, rune chain, trinity burst', ax: 250, bx: 600,

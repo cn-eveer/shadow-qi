@@ -26,7 +26,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Cyclone Air Kick<small>Mid · 2 hits. 15F · −5 guarded · bounces them off the floor.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Qi Blast<small>High. 20F · travels 403 px · +2 guarded · +12 on hit.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Meteor Fist<small>High · 2 hits. 20F · +2 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Qi Drive Palm<small>High. 22F · +5 guarded · +14 on hit. Armor 6–21F (absorbs one hit).</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Qi Drive Palm<small>High. 22F · +5 guarded · +14 on hit. Armor 6–21F (absorbs one hit). Press ↓ at any time before it hits to cancel it: he stops where he is and recovers quickly.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Qi Scoop<small>Low. 18F · −21 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Shoulder Charge<small>Mid · 2 hits. 22–40F · +6 guarded · bounces them off the floor. Armor 6–21F (absorbs one hit).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Push Parry<small>A parry from the 8th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (qi palm counter, elbow counter, throw counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
@@ -34,7 +34,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Earth Stomp<small>Low. 14F · ±0 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Cyclone Lariat<small>High · 2 hits. 25F · −4 guarded · bounces them off the floor. Armor 4–24F (absorbs one hit).</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Super Saiyan (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. For 10 seconds his attacks hit ×1.5 and every one has armor, even against strong blows, through its recovery's first 10 frames; he takes only 60% of what lands. Grabs still go through.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Desperation Tackle (35% guard meter)<small>Mid. 16F · −14 guarded · launches. Costs guard meter, not MP. Armor from its first frame to the end of its hit: it takes a blow and keeps going. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Desperation Tackle (35% guard meter)<small>Mid. 16F · 0 guarded (not minus) · launches. Costs guard meter, not MP. Armor from its first frame to the end of its hit: it takes a blow and keeps going. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun. It runs up to 280 px at one steady speed, however far they are (the further, the later it comes out), with little recovery after.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Qi Barrage (2 bars)<small>5 hits. 6F · −20 guarded · knockdown (a wall splat near a wall). Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Meteor Qi Dive (air) (2 bars)<small>4 hits. 6F · −18 guarded · knockdown. Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
@@ -82,7 +82,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>空中旋風脚<small>中段・2ヒット。15F・ガード−5・ヒット：バウンド。</small></td><td class="cmd">空中で ← ← + K</td></tr>
           <tr><td>気弾<small>上段。20F・飛距離403px・ガード+2・ヒット+12。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>流星拳<small>上段・2ヒット。20F・ガード+2・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>気功ドライブ掌<small>上段。22F・ガード+5・ヒット+14。 6〜21Fアーマー（1発耐える）。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>気功ドライブ掌<small>上段。22F・ガード+5・ヒット+14。 6〜21Fアーマー（1発耐える）。当たる前ならいつでも↓でキャンセルでき、その場で止まって素早く構えに戻る。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>気の掬い<small>下段。18F・ガード−21・ヒット：ダウン。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>鉄山靠<small>中段・2ヒット。22–40F・ガード+6・ヒット：バウンド。 6〜21Fアーマー（1発耐える）。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>押し受け<small>8F目から29F間の当て身。上段・中段・下段を取り、取るとガード不能の3連撃（気掌返し・肘返し・投げ返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
@@ -90,7 +90,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>大地踏み<small>下段。14F・ガード±0・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>旋風ラリアット<small>上段・2ヒット。25F・ガード−4・ヒット：バウンド。 4〜24Fアーマー（1発耐える）。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：超気（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。10秒間、攻撃のダメージが1.5倍になり、すべての攻撃にアーマーが付く（強い攻撃でも止まらず、硬直の最初の10Fまで続く）。受けるダメージは60%。つかみは通る。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr><td>捨て身タックル（ガードゲージ35%）<small>中段。16F・ガード−14・ヒット：打ち上げ。MPではなくガードゲージを使う。出始めから攻撃判定の終わりまでアーマー：攻撃を受けても止まらない。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せる。やられ中・ガード中は出せない。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>捨て身タックル（ガードゲージ35%）<small>中段。16F・ガード0（不利なし）・ヒット：打ち上げ。MPではなくガードゲージを使う。出始めから攻撃判定の終わりまでアーマー：攻撃を受けても止まらない。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せる。やられ中・ガード中は出せない。走る速さは距離に関係なく一定で、最大280px。技後の硬直も短い。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2：気弾連打（2ゲージ）<small>5ヒット。6F・ガード−20・ヒット：ダウン（壁際なら壁張り付き）。 発生から持続まで無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv2：流星気落とし（空中）（2ゲージ）<small>4ヒット。6F・ガード−18・ヒット：ダウン。 発生から持続まで無敵。</small></td><td class="cmd">空中で ← ← + パンチ + キック</td></tr>

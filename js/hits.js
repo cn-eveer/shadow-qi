@@ -396,7 +396,7 @@ const guardBig = (a, h) => !!(h.superHit || h.spx || (!h.proj && a.state === 'at
 const GUARD_METER = 3.0; // the guard meter lasts this many times as long (every guarded hit costs that much less) (3.0, was 1.5: guarding wore it down too fast — half the drain)
 function guardCost(a, d, h, big) {
   const sup = h.superHit || (a.move && a.move.super), rush = a.move && ((a.move.rushTag && !a.move.rushOpen) || FINISHERS.has(a.move.id)), base = (h.gdrain || 0) * 0.6 + (h.dmg || 0) * 0.1;
-  return base * (big ? (sup ? 1.3 : rush ? 1.2 : 2.6) : 1) /* (a rush is one technique: only its opening costs the full price) */ * (d.ch.guardMul || 1) * (a.ch.guardDmgMul || 1) * (h.gMul || 1) / GUARD_METER;// (gMul: a hit that's heavy only when it lands)
+  return base * (big ? (sup ? 1.3 : rush ? 1.2 : 2.6) : 1) /* (a rush is one technique: only its opening costs the full price) */ * (d.ch.guardMul || 1) * (a.ch.guardDmgMul || 1) * (h.gMul || 1) * guardTier(d.guard) / GUARD_METER;// (gMul: a hit that's heavy only when it lands)
 }
 const chipOf = (h, big) => Math.max(1, Math.ceil((h.dmg || 0) * (big ? CHIP_BIG : h.chip ? 0.075 : CHIP)));
 // Kuro's launchers (U, U, I, ↓ + I, any attack that lifts them) leave a big opening when guarded
@@ -467,7 +467,10 @@ function showHeight(d, side, hb, h, miss) {
 }
 // MP: landing a blow fills it most per hit, taking one a little less, getting one guarded only a little; guarding fills it steadily;
 // an attack that misses fills nothing
-const MP_HIT = 0.07, MP_TAKEN = 0.045, MP_GUARDED = 0.025, MP_GUARD = 5;
+const MP_K = 0.2, MP_HIT = 0.07 * MP_K, MP_TAKEN = 0.045 * MP_K, MP_GUARDED = 0.025 * MP_K, MP_GUARD = 5 * MP_K; // (MP fills 80% slower than the original: every gain × 0.2)
+// Guard meter at zero: it stays empty for 5 s (GUARD_OUT) before coming back at 70% (GUARD_REFILL); reaching zero is not a stun; the 6th guarded hit in that time (GUARD_OUT_HITS 5) stuns them for 5 s, and the moment it ends the meter is back at 70%.
+// While the meter is high, guarding is cheap; low, dear: above 70% the guard damage is halved, from 35% to 70% it is as it is, below 35% it is 10% more.
+const GUARD_OUT = 300, GUARD_OUT_HITS = 5, GUARD_REFILL = 70, guardTier = g => g > 70 ? 0.5 : g >= 35 ? 1 : 1.1;
 const GBREAK_EXTRA = 60, GBREAK_DMG = 1.3; // a guard break: stunned a second longer than the blow's own guard-break time, and everything that lands on them meanwhile hurts 30% more
 function applyHit(a, d, h, side, hb, hu) {
   { const ht = fixedHeight(a, h, hb, d); if (ht !== h.height) h = { ...h, height: ht }; } // (a technique's height never changes: not with the frame it lands on, nor with who it lands on — see heights.js)
@@ -516,7 +519,7 @@ function applyHit(a, d, h, side, hb, hu) {
   if (d.aegisT > 0 && !(h.grab || (a.move && a.move.kGrab)) && !['hitstun', 'knock', 'down', 'getup', 'gbreak', 'stunned', 'slashed'].includes(d.state)) { // Aegis: from any side, at the cost of guard meter
     d.guard -= ((h.gdrain || 6) * 2.4 + (h.dmg || 0) * 0.35 + 6) / 6; d.guardIdle = 0; d.aegisHitT = game.frame; d.aegisN = (d.aegisN || 0) + 1; /* (the light holds three hits, then breaks) */ // (each hit wears the light down: about three heavy blows use up its 40% of the meter)
     d.hp = Math.max(1, d.hp - Math.ceil((h.dmg || 0) * 0.25)); // a quarter of the damage still gets through the light
-    if (d.guard <= 0) { d.guard = 0; d.guardSlowT = 600; d.aegisT = 0; setState(d, 'gbreak'); d.stun = 50 + GBREAK_EXTRA; d.move = null; popText(d.x, GROUND - d.y - 165, 'GUARD BREAK!', '255,120,130'); sparks(cx, cy, 'big'); sfx('break'); game.freeze = Math.max(game.freeze, 10); return 'block'; }
+    if (d.guard <= 0) { d.guard = 0; d.guardSlowT = 600; d.aegisT = 0; d.guardOutT = GUARD_OUT; d.guardOutHits = 0; d.guardOutLong = false; popText(d.x, GROUND - d.y - 175, L('GUARD EMPTY', 'ガードゲージ0'), '255,150,150'); sparks(cx, cy, 'big'); sfx('break'); game.freeze = Math.max(game.freeze, 6); return 'block'; } // (the light is gone, the meter empty: no stun)
     if (d.guard <= (d.aegisFloor || 0) || d.aegisN >= 3) { d.aegisT = 0; aegisSpent(d); sparks(cx, cy, 'big'); sfx('break'); popText(d.x, GROUND - d.y - 190, 'AEGIS BROKEN', '190,225,255'); game.freeze = Math.max(game.freeze, 6); return 'block'; } // (its quarter of the meter is used up: the light shatters, but his own guard holds)
     sparks(cx, cy, 'block'); sfx('block'); if (!d.passT || game.frame - d.passT > 12) { d.passT = game.frame; popText(d.x, GROUND - d.y - 190, 'AEGIS', '190,225,255'); }
     game.freeze = Math.max(game.freeze, 3); return 'block';
@@ -567,9 +570,11 @@ function applyHit(a, d, h, side, hb, hu) {
   if (hc !== 'low' && low && !airGuard && canGuard && (holding || autoAll)) popText(d.x, GROUND - d.y - 175, L('MID!', '中段！'), '255,200,120'); // (crouch-guarding a mid: it hits)
   if (canGuard && (holding || autoBlock || autoAll) && !lowHit) {
     const pushB = (h.bpush != null ? h.bpush : (h.push || 1) * 0.9) * (h.rushTag ? 1 : a.ch.pushMul || 1); // (rush strings keep their own spacing)
-    const big = guardBig(a, h); d.guard -= guardCost(a, d, h, big); d.guardIdle = 0;
-    if (d.guard <= 0) {
-      d.guard = 0; setState(d, 'gbreak'); d.stun = (h.gbstun || 45) + GBREAK_EXTRA; d.vx = side * 3; d.move = null;
+    const big = guardBig(a, h), empty = d.guardOutT > 0; if (!empty) d.guard -= guardCost(a, d, h, big); d.guardIdle = 0; // (an empty guard meter has nothing left to lose: the hits are counted instead)
+    const longBreak = empty && ++d.guardOutHits > GUARD_OUT_HITS;
+    if (!empty && d.guard <= 0) { d.guard = 0; d.guardOutT = GUARD_OUT; d.guardOutHits = 0; d.guardOutLong = false; popText(d.x, GROUND - d.y - 175, L('GUARD EMPTY', 'ガードゲージ0'), '255,150,150'); } // (an empty meter is not a stun: it stays at zero for 5 s, and the blow is still guarded)
+    if (longBreak) {
+      d.guard = 0; setState(d, 'gbreak'); d.stun = GUARD_OUT; d.vx = side * 3; d.move = null; d.guardOutLong = true; d.guardOutT = GUARD_OUT;
       if (h.dmg) { d.hp = Math.max(1, d.hp - Math.round(h.dmg * 0.5)); d.flash = 7; } // (the blow that breaks the guard goes half through)
       popText(d.x, GROUND - d.y - 165, 'GUARD BREAK!', '255,120,130');
       sparks(cx, cy, 'big'); sfx('break');
@@ -607,7 +612,8 @@ function applyHit(a, d, h, side, hb, hu) {
   if ((punish || counter) && a.move && (a.move.multi || 1) > 1) a.move.cpCarry = true; // (a multi-hit blow that opened on a counter or punish: its launching hit still counts as one, though they're in hit-stun by then)
   const meteorBounce = h.meteor && !d.mBounced && (d.y > 0 || d.juggle); // the meteor bounces someone in the air once per combo; otherwise it knocks down
   const nl = h.neutralLaunch && !juggling; // Fire Spout / Qi Geyser launch someone who isn't juggled yet
-  if (d.state === 'gbreak') d.guard = 50;
+  if (d.state === 'gbreak' && !(d.guardOutT > 0)) d.guard = 50;
+  if (d.guardOutT > 0 && !d.guardOutLong && d.state !== 'gbreak' && ++d.guardOutHits > GUARD_OUT_HITS) { d.guardOutLong = true; d.guardOutT = GUARD_OUT; d.guardOutTrip = true; } // (a blow that lands on an empty guard meter counts like a guarded one: the 6th stuns for 5 s — see below)
   d.combo = inCombo ? d.combo + 1 : 1;
   if (d.combo === 1) d.comboSerial = a.serial; // the move that started the combo
   const tech = h.tech || (h.proj && !h.juggle && !h.superHit), airTech = tech && juggling;
@@ -625,7 +631,7 @@ function applyHit(a, d, h, side, hb, hu) {
   if (a.ch.dmgFn) dmg = a.ch.dmgFn(a, d, h, dmg); // (a fighter's own damage rule: Kuro's frame data page)
   if (h.noDmg) dmg = 0; // (a blow that only catches them — the devil's Hell Chain drags them in, it doesn't hurt)
   if (d.extendBonus && !isSup) { dmg += d.extendBonus; d.extendBonus = 0; popText(d.x, GROUND - d.y - 175, L('EXTENDED +', '追撃ボーナス +') + EXTEND_BONUS, '255,225,140'); } // (the second lift or bounce extends the combo: a one-time bonus)
-  d.hp = Math.max(0, d.hp - dmg);
+  d.hp = Math.max(0, d.hp - dmg); if (game.training && !game.demo) { const c = game.dmgCtr; game.dmgCtr = { side: a.side, last: dmg, total: (d.combo <= 1 || !c || c.side !== a.side ? 0 : c.total) + dmg, n: d.combo <= 1 || !c || c.side !== a.side ? 1 : c.n + 1, t: 240, hist: [...(d.combo <= 1 || !c || c.side !== a.side ? [] : c.hist), { l: h.label || (a.move && a.move.label) || '', dm: dmg }].slice(-40) }; } // (training: the damage counter — the last hit, and the whole combo)
   if (a.y > 0 && a.state === 'attack' && a.move && a.move.air && d.juggle && !a.move.manualY && a.move.chain && Object.values(a.move.chain).some(Boolean)) a.vy = Math.max(a.vy, 3.2); // an air combo: hitting them keeps him hanging in the air a moment
   if (a.key === 'kappa' && d.lastVenom !== a.serial) { // the kappa's claws carry river venom
     d.lastVenom = a.serial; d.venom = (d.venomT > 0 ? d.venom : 0) + 1; d.venomT = 180;
@@ -733,7 +739,7 @@ function checkHits(a, o) {
   else if (a.key === 'psychic' && (boxes = lyraParts(a, mv, o))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
   else if (a.key === 'staff' && !isSpec(a) && a.pose && !/kick|Kick/.test((mv.pose || '') + ' ' + (mv.label || ''))) { boxes = staffBoxes(a, mv); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); }
   if (mv.iai || mv.sweepBox) hb = iaiSweepBox(a, mv, hb); // a tight box on the limb itself, swept along its own path so a fast or diagonal motion can't tunnel past someone between two frames (mv.sweepBox: any other move whose tracked limb moves fast enough to need the same thing — Vanish Drop Kick's diagonal arc, say)
-  if (floodOwner(a)) hb = { ...hb, x0: -200, x1: W + 200 }; // the flood carries the kappa's every blow: it reaches them anywhere on the stage // Mei: the staff hits along its front half, out to the tip — not at her fists
+  if (floodOwner(a) && !game.flood.tide) hb = { ...hb, x0: -200, x1: W + 200 }; // the flood carries the kappa's every blow: it reaches them anywhere on the stage // Mei: the staff hits along its front half, out to the tip — not at her fists
   mv.dbgBox = hb; mv.dbgParts = boxes; mv.dbgBoxMf = a.mf; // training's H overlay reads this back, so it draws exactly the box just computed here — never a separate, possibly stale recomputation (iaiSweepBox in particular keeps its own frame-to-frame state, which a second call would corrupt)
   if (hitDecoys(a, hb)) { // a guarding shadow soaked up this attack
     a.hitCount = multi; a.hitConnected = true; a.lastResult = 'block'; a.vx -= (Math.sign(o.x - a.x) || a.facing) * 2;
@@ -765,7 +771,7 @@ function checkHits(a, o) {
   }
   const res = applyHit(a, o, hit, Math.sign(o.x - a.x) || a.facing, touch, hu);
   if (res) { a.hitCount++; a.lastHitMf = a.mf; a.hitConnected = true; a.lastResult = res; }
-  if (res && floodOwner(a) && Math.abs(o.x - a.x) > 140) { const n = Math.ceil(Math.abs(o.x - a.x) / 26); for (let i = 0; i < n; i++) { const k = i / n; parts.push({ type: 'aura', x: lerp(a.x, o.x, k), y: GROUND - lerp(a.y + 90, o.y + 90, k) + Math.sin(k * Math.PI) * -20, vx: 0, vy: -0.4, life: 12 + i % 4, max: 16, r: 4, col: '150,220,255' }); } } // (a jet of water carries the blow across)
+  if (res && floodOwner(a) && !game.flood.tide && Math.abs(o.x - a.x) > 140) { const n = Math.ceil(Math.abs(o.x - a.x) / 26); for (let i = 0; i < n; i++) { const k = i / n; parts.push({ type: 'aura', x: lerp(a.x, o.x, k), y: GROUND - lerp(a.y + 90, o.y + 90, k) + Math.sin(k * Math.PI) * -20, vx: 0, vy: -0.4, life: 12 + i % 4, max: 16, r: 4, col: '150,220,255' }); } } // (a jet of water carries the blow across)
   if (res === 'block' && !mv.super && !mv.guardStalled) { mv.guardStalled = true; mv.recovery += GUARD_STALL; a.recoilT = GUARD_STALL + 8; } // guarded: he's knocked off balance — a short stall every fighter shows, before he can act again
   if (res === 'hit' && mv.hover && a.y > 0) a.vy = Math.max(a.vy, 2.5); // hang in the air a moment during air juggles
 }
@@ -819,3 +825,8 @@ function fixAdv(a, d, h, r) {
   if (ma && md && !ma.normal && !md.normal && !ma.parry && !md.parry && !ma.aegis && !md.aegis && !(h && (h.grab || h.orbRay)) && ma.startup < 900 && md.startup < 900
       && d.mf > md.startup && d.mf <= md.startup + (md.active || 0) + 2 && !game.noClashRule && (d.moveT != null && a.moveT != null) && d.moveT < a.moveT && (d.hitConnected || (md.dbgBox && md.dbgBoxMf >= d.mf - 1 && (() => { const hu = hurtbox(a, true); return !!hu && overlap(md.dbgBox, hu); })()))) return null; // (they started first and are hitting now: the later one doesn't land)
   return base.apply(this, arguments); }; }
+
+// the 6th blow on an empty guard meter, guarded or not, is a guard break: if it leaves them standing in hit-stun on the ground they are stunned for 5 s (launched or knocked down, the meter is simply back at 70% when they get up)
+{ const base = applyHit; applyHit = function (a, d) { const r = base.apply(this, arguments);
+  if (d && d.guardOutTrip) { d.guardOutTrip = false; popText(d.x, GROUND - d.y - 165, 'GUARD BREAK!', '255,120,130'); if (r === 'hit' && d.y <= 0 && d.state === 'hitstun' && d.hp > 0) { setState(d, 'gbreak'); d.stun = GUARD_OUT; d.vx = 0; d.move = null; } }
+  return r; }; }

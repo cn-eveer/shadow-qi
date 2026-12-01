@@ -60,7 +60,7 @@ function netHash() { // a quick fingerprint of the game state, to notice if the 
 function netStep() { // one frame of an online match; false = still waiting for the opponent's buttons
   const tf = NET.tick + NET.delay;
   if (NET.local[tf] == null) { NET.local[tf] = netLocalMask(); netSendInputs(); }
-  if (NET.remote[NET.tick] == null) { NET.stallT++; if (NET.stallT % 20 === 0) netSendInputs(); if (NET.stallT > 60 * 20) netEnd(L('The connection timed out.', '接続がタイムアウトしました。')); return false; }
+  if (NET.remote[NET.tick] == null) { NET.stallT++; if (NET.stallT % 6 === 0) netSendInputs(); if (NET.stallT > 60 * 20) netEnd(L('The connection timed out.', '接続がタイムアウトしました。')); return false; }
   NET.stallT = 0; NET.cur = NET.tick;
   tick();
   if (NET.tick % 120 === 0 && game.mode === 'fight') { const h = netHash(); NET.ck[NET.tick] = h; netSend({ t: 'ck', mid: NET.mid, tick: NET.tick, h }); if (NET.host) netSend({ t: 'fix', mid: NET.mid, tick: NET.tick, s: netState() }); }
@@ -90,7 +90,7 @@ function netReceive(msg) {
   }
 }
 function netStartAsHost() { // the host decides the seed and the input delay, then both games start together
-  const rtt = (NET.rtts && NET.rtts.length ? Math.min(...NET.rtts) : NET.rtt) || 120, delay = clamp(Math.round(rtt / 2 / STEP) + 2, 3, 10);
+  const rtt = (NET.rtts && NET.rtts.length ? Math.min(...NET.rtts) : NET.rtt) || 120, delay = clamp(Math.round(rtt / 2 / STEP) + 1, 2, 9); // (a frame less padding than before: the controls answer sooner; a stall is caught up quickly)
   const cfg = { t: 'start', mid: (NET.mid || 0) + 1, seed: (Math.random() * 4294967296) >>> 0, chars: [game.p1Char, NET.oppChar], names: [NET.name, NET.oppName], delay };
   netSend(cfg); netBegin(cfg);
 }

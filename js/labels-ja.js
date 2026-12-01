@@ -101,6 +101,7 @@ const LABEL_JA = {
   "Barrier": "バリア",
   "Beak Peck": "くちばし突き",
   "Beast Lunge": "獣の飛びかかり",
+  "Hellfire Geyser": "業火の噴出",
   "Beckon": "手招き",
   "Bedrock Burst": "岩盤炸裂",
   "Bedrock Stride": "岩肌の行進",
@@ -251,7 +252,7 @@ const LABEL_JA = {
   "Gotcha!": "捕まえた！",
   "Gravity Drop": "重力落とし",
   "Gravity Well": "重力井戸",
-  "Great Flood": "大洪水",
+  "Great Flood": "大洪水", "Torrent Fury": "激流の乱舞", "Torrent Claw": "激流の爪", "Torrent Finish": "激流の終撃",
   "Great Sage Pillar": "斉天大聖の柱",
   "Great Sweep": "大払い",
   "Ground Burst": "大地噴出",
@@ -716,4 +717,21 @@ Object.assign(LABEL_JA, {
   "Lv2 Super: Cross of Judgement": "Lv2超必殺技：裁きの十字", "Rising Oath Cut": "誓いの昇り斬り", "Left Oath Cut": "誓いの左斬り", "Right Oath Cut": "誓いの右斬り", "Shield Oath Bash": "誓いの盾打ち", "Oath Thrust": "誓いの突き",
   "Lv3 Super: Sanctuary": "Lv3超必殺技：聖域", "Sanctuary Pulse": "聖域の波動", "Sanctuary Burst": "聖域の爆裂",
 });
-const moveName = l => (game.lang === 'ja' && LABEL_JA[l]) || l;
+// Tanaka (the reworked move set: tanaka-style.js)
+Object.assign(LABEL_JA, {
+  "Business Card Jab": "名刺ジャブ", "Shin Kick": "すね蹴り", "Rush Shove": "体当たりプッシュ", "Pen Stab": "ペン突き", "Stapler Smack": "ホッチキス殴り", "Overtime Uppercut": "残業アッパー",
+  "Necktie Flick": "ネクタイ払い", "Briefcase Bump": "カバン押し", "Hip Check": "ヒップチェック", "Panic Shove": "慌てた突き飛ばし", "Promotion Uppercut": "昇進アッパー", "Heel Stomp": "かかと踏み",
+  "Air Card Flick": "空中名刺弾き", "Air Heel Kick": "空中かかと蹴り", "Paper Cut Dash": "ペーパーカットダッシュ", "Wet Floor Slide": "濡れた床スライド", "Rush Hour Kick": "ラッシュアワーキック",
+  "Bow Parry": "お辞儀受け流し", "Angel Possession": "天使憑依", "Devil Possession": "悪魔憑依", "Rising Apology": "申し訳アッパー", "Angel's Ward": "天使の結界", "Halo Smite": "天使の掌打", "Devil's Trap": "悪魔の罠", "Tail Trip": "しっぽ払い",
+  "Express Dive": "急行ダイブ", "Rush Hour Charge": "満員電車タックル", "Shoulder Charge": "肩タックル",
+  "Lv2 Super: Paperwork Avalanche": "Lv2超必殺技：書類雪崩", "Paper Flurry": "紙の刃", "Desk Slam": "机叩きつけ",
+  "Lv3 Super: Rush Hour Express": "Lv3超必殺技：ラッシュアワー急行", "Express Carriage": "急行の車両", "Express Impact": "急行の衝突",
+});
+// Kappa's new moves (kappa-style.js)
+Object.assign(LABEL_JA, {
+  "Claw Jab": "爪突き", "Beak Snap": "くちばし噛みつき", "Creek Jab": "小川の爪突き", "Whirlpool Spin": "渦潮スピン", "Rising Geyser": "昇る間欠泉", "Ankle Claw 2": "足元爪2", "Undertow Rake": "底流の爪",
+  "Dish Throw": "皿投げ", "Shell Parry": "甲羅受け流し", "Shell Bump": "甲羅の体当たり", "Shell Spin Dash": "甲羅スピンダッシュ", "Claw Plunge": "爪の急降下", "Shell Drop": "甲羅落とし",
+  "Desperate Shell Charge": "捨て身甲羅突進", "Shell Charge": "甲羅突進", "Lv2 Super: Rapids Rake": "Lv2超必殺技：急流の爪", "Rapids Claw": "急流の爪", "Whirlpool Finish": "渦潮の締め",
+  "Lv3 Super: Great Flood": "Lv3超必殺技：大洪水", "Lv3 Super: Torrent Fury": "Lv3超必殺技：激流の乱舞", "Flood Surge": "洪水の奔流", "Great Wave": "大波", "Claw Dive": "爪の急降下", "High Tide": "満ち潮", "Great Flood": "大洪水", "Rapids Rake": "急流の爪",
+});
+let moveName = l => (game.lang === 'ja' && LABEL_JA[l]) || l;

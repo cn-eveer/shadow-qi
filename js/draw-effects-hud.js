@@ -165,6 +165,7 @@ function drawProjBase(p) {
 function drawParts() {
   ctx.lineCap = 'round';
   for (const p of parts) { // (the second fighter's particles were recoloured when they were made)
+    if (game.lite && (p.type === 'smoke' || p.type === 'aura') && (p.life & 1)) continue; // (a slow device: every other puff of smoke and glow)
     const a = clamp(p.life / p.max, 0, 1);
     if (p.type === 'paper') { p.vy += 0.18; p.vx *= 0.97; p.rot += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.abs(Math.sin(p.rot * 2)) * 0.8 + 0.2); ctx.globalAlpha = Math.min(1, a * 1.5); ctx.fillStyle = '#f5f5f0'; ctx.fillRect(-6, -8, 12, 16); ctx.fillStyle = '#9aa4b8'; ctx.fillRect(-4, -5, 8, 1); ctx.fillRect(-4, -2, 8, 1); ctx.fillRect(-4, 1, 6, 1); ctx.restore(); continue; } // a sheet of paper fluttering down
     if (p.type === 'crystal') { drawCrystal(p.x, p.y, p.r, Math.min(1, a * 1.4), p.rot); continue; } // a crystal falling onto them
@@ -336,7 +337,7 @@ function paintStage() {
   g.addColorStop(0, 'rgba(8,4,20,0)'); g.addColorStop(1, 'rgba(8,4,20,.42)');
   b.fillStyle = g; b.fillRect(0, 0, W, H);
 }
-let QMAX = 3; // the highest resolution allowed; lowered if the frame rate drops (see loop)
+let QMAX = 2; // the highest resolution allowed (2×: crisp enough, and a 3× canvas of a retina screen was the main cost); lowered if the frame rate drops (see loop)
 function fitCanvas() { // render at the real screen resolution so edges stay crisp at any window size
   const w = canvas.getBoundingClientRect().width || W;
   const s = Math.min(QMAX, clamp(Math.max(2, w * (window.devicePixelRatio || 1) / W), 2, 3)); // HQ: at least 2× (supersampled), so lines and effects stay smooth and clear — unless the device can't keep up (QMAX)
@@ -370,7 +371,7 @@ function healthBar(f, x, left) {
   // guard meter
   const gy = y + h + 5, gh = 7, gw = w - 60, gx = left ? x + 60 : x;
   ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(gx - 2, gy - 2, gw + 4, gh + 4);
-  ctx.fillStyle = f.state === 'gbreak' ? (globalT % 10 < 5 ? '#ff4d5e' : '#4a1420') : '#121a2a';
+  ctx.fillStyle = f.state === 'gbreak' || f.guardOutT > 0 ? (globalT % 10 < 5 ? '#ff4d5e' : '#4a1420') : '#121a2a';
   ctx.fillRect(gx, gy, gw, gh);
   const gl = gw * f.guard / 100;
   ctx.fillStyle = f.guard < 34 ? (globalT % 20 < 10 ? '#ff8a6b' : '#d9534f') : '#8fd0ff';
@@ -474,7 +475,7 @@ function drawHUD() {
   if (game.online) { ctx.font = SMALL; ctx.textAlign = 'center'; ctx.fillStyle = NET.stallT > 30 ? '#ffb36b' : 'rgba(255,255,255,.7)'; ctx.fillText(NET.stallT > 30 ? L('Waiting for opponent…', '相手を待っています…') : `${Math.round(NET.rtt)} ms`, 480, 82); }
   if (game.demo) drawDemo();
   if (game.training && !game.demo) drawFrameData();
-  if (game.combo) {
+  if (game.combo && !(game.training && !game.demo && game.dmgCtr)) {
     const c = game.combo, left = c.side === 0, x = left ? 44 : W - 44;
     ctx.textAlign = left ? 'left' : 'right'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
     ctx.font = `38px ${HUD}`; ctx.lineWidth = 6; ctx.strokeStyle = '#1a0710';
@@ -482,6 +483,17 @@ function drawHUD() {
     ctx.strokeText(ht, x, 150); ctx.fillStyle = '#ffd23f'; ctx.fillText(ht, x, 150);
     ctx.font = `14px ${HUD}`; ctx.fillStyle = '#fff'; ctx.fillText(L('COMBO', 'コンボ'), x, 170);
   }
+  if (game.dmgCtr && game.training && !game.demo) { // training: the hit counter as usual (bigger), and the damage in numbers below it
+    const c = game.dmgCtr, left = c.side === 0, x = left ? 44 : W - 44, al = Math.min(1, c.t / 40);
+    ctx.save(); ctx.globalAlpha = al; ctx.textAlign = left ? 'left' : 'right'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1a0710';
+    ctx.font = `58px ${HUD}`; ctx.lineWidth = 8; const ht = L(`${c.n} ${c.n === 1 ? 'HIT' : 'HITS'}`, `${c.n} ヒット`); ctx.strokeText(ht, x, 168); ctx.fillStyle = '#ffd23f'; ctx.fillText(ht, x, 168);
+    ctx.font = `26px ${HUD}`; ctx.lineWidth = 5; const tt = L(`DAMAGE ${c.total}`, `ダメージ ${c.total}`); ctx.strokeText(tt, x, 202); ctx.fillStyle = '#ff7a5c'; ctx.fillText(tt, x, 202);
+    ctx.font = `14px ${HUD}`; ctx.fillStyle = '#fff'; ctx.fillText(L(`last hit ${c.last}`, `最後の1発 ${c.last}`), x, 224);
+    // the damage history of this combo: every hit, newest at the bottom (the last ten)
+    const hs = c.hist || [], from = Math.max(0, hs.length - 10); ctx.font = `600 14px 'Rajdhani', 'Segoe UI', system-ui, sans-serif`; ctx.lineWidth = 4;
+    for (let i = from; i < hs.length; i++) { const y = 250 + (i - from) * 19, last = i === hs.length - 1, txt = left ? `${i + 1}. ${moveName(hs[i].l)}  ${hs[i].dm}` : `${moveName(hs[i].l)}  ${hs[i].dm}  .${i + 1}`;
+      ctx.strokeText(txt, x, y); ctx.fillStyle = last ? '#ffd23f' : 'rgba(255,255,255,.82)'; ctx.fillText(txt, x, y); }
+    ctx.restore(); }
   if (game.routeName && !game.demo) { // the CPU is playing one of the sample combos: show which
     const r = game.routeName, left = r.side === 0, x = left ? 44 : W - 44, al = Math.min(1, r.t / 20);
     ctx.textAlign = left ? 'left' : 'right'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';

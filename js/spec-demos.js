@@ -132,7 +132,7 @@ function specDemo(key, c, i) {
   if (bars) d.aMeter = bars * 100;
   if (c.awk) { d.awake = true; d.ax = 330; d.bx = 520; }
   if (c.wall) { d.ax = 760; d.bx = 840; }
-  if (c.ch) { d.vs = 'kappa'; d.dummy = { inp: { btn: 'lp', bb: true } }; if (c.ch === 'PC') d.ax = 425;
+  if (c.ch) { d.vs = 'kappa'; d.dummy = { inp: { btn: 'hp', bf: true } }; /* (Kappa's Water Bubble: a slow throw to counter) */ if (c.ch === 'PC') d.ax = 425;
     const r0 = rowOf(first), su = r0 && r0.hits[0].su; if (su > 16) { steps[0].when = 'start'; d.dummy = { seq: [[su - (key === 'staff' ? 3 : 7), { btn: 'hp' }]] }; } } // (Mei moves through her startup: they start a little later) // (a slow starter: it's out first and they attack into it)
   if (c.steps[0].jumpIn) { d.ax = 206; d.bx = 470; }
   if (first === '← ← + U') { d.bx = 470; d.dummy = { seq: [10, 11, 12, 13, 14, 15, 16].map(t => [t, { btn: 'lp' }]) }; } // (the jab, pressed over a few frames: a single-frame press can land on a frame they can't act)
