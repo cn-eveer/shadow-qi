@@ -565,7 +565,7 @@ function applyHit(a, d, h, side, hb, hu) {
   if (autoBlock && !holding) popTextOnce(d, L('AUTO GUARD', 'オートガード'));
   // a crouching guard stops lows only — a mid hits someone crouching, as a counter hit (highs pass over them, see ducksUnder);
   // a standing guard stops highs and mids but not lows
-  const lowHit = !airGuard && !(a.state === 'attack' && a.move && a.move.kNoHeight) && ((hc === 'low' && !low) || (hc === 'mid' && low)); // (kNoHeight: Kuro's supers have no height — guarded standing or crouching)
+  const lowHit = !airGuard && !(a.state === 'attack' && a.move && a.move.kNoHeight) && (hc === 'mid' && low); // (a standing guard — holding back, walking back — now stops lows too; only a crouching guard can be hit by a mid) (kNoHeight: Kuro's supers have no height — guarded standing or crouching)
   showHeight(d, side, hb, h);
   if (hc !== 'low' && low && !airGuard && canGuard && (holding || autoAll)) popText(d.x, GROUND - d.y - 175, L('MID!', '中段！'), '255,200,120'); // (crouch-guarding a mid: it hits)
   if (canGuard && (holding || autoBlock || autoAll) && !lowHit) {
@@ -601,6 +601,18 @@ function applyHit(a, d, h, side, hb, hu) {
     trackAdv(a, d, 'block', h.label);
     return 'block';
   }
+  if (game.training && !game.demo && d.ctrl instanceof Human && (!d.guardWhyT || game.frame - d.guardWhyT > 25)) { // training: why this blow was not guarded (so you can see what to change)
+    const busy = ['hitstun', 'knock', 'down', 'getup', 'stunned', 'slashed', 'gbreak', 'roll', 'broll'].includes(d.state); let why = null;
+    if (!busy) why = h.grab || (a.move && a.move.kGrab) ? L('A throw: it can’t be guarded (jump or hit them first)', '投げ：ガード不可（ジャンプか先に攻撃）')
+      : (h.unblockable || (a.move && a.move.unblockable && a.state === 'attack')) ? L('Unblockable: dodge it', 'ガード不可：かわす')
+      : d.guardOutT > 0 && d.guard <= 0 && canGuard && (holding || autoAll) ? L('Guard meter is empty', 'ガードゲージが0')
+      : d.state === 'attack' ? L('You were attacking: no guard while attacking', '攻撃中はガードできない')
+      : d.state === 'dash' || d.state === 'walk' ? L('Dashing forward: no guard', '前ダッシュ中はガードできない')
+      : (d.state === 'jump' || d.y > 0) && !airGuard ? L('In the air: hold back to guard', '空中：後ろを入れてガード')
+      : !canGuard ? L(`Can’t guard in this state (${d.state})`, `この状態ではガードできない（${d.state}）`)
+      : !(holding || autoBlock || autoAll) ? L('Not holding back: hold ← (away from them) to guard', '後ろに入れていない：相手と反対方向を押す')
+      : lowHit ? L('A MID: guard standing (back only)', '中段：立ちガード（後ろだけ）') : null;
+    if (why) { d.guardWhyT = game.frame; popText(d.x, GROUND - d.y - 215, why, '255,230,150'); } }
   const inCombo = d.state === 'hitstun' || d.state === 'knock' || d.state === 'stunned'; // a stunned fighter can't escape, so the combo keeps counting
   const juggling = d.state === 'knock' && d.juggle;
   const punish = (d.state === 'attack' && d.move && d.mf > d.move.startup + d.move.active) || d.state === 'land';
