@@ -2,7 +2,7 @@
 /* ================= game state ================= */
 const ALL_CHARS = ['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist'];
 // the fighters after Lyra are hidden for now (not yet reworked): not in the pickers, the move-list tabs, the online picker or the opening. Their code stays; delete one from this set to bring them back.
-const HIDDEN_CHARS = new Set(['kappa', 'salary', 'alchemist']);
+const HIDDEN_CHARS = new Set(['alchemist', 'salary']); // (Tanaka is hidden for now)
 const CHAR_ORDER = ALL_CHARS.filter(k => !HIDDEN_CHARS.has(k));
 const L = (en, ja) => game.lang === 'ja' ? ja : en; // English or Japanese
 const nm = ch => game.lang === 'ja' ? ch.nameJa : ch.name;
@@ -13,7 +13,7 @@ const JA_POP = { 'TOSS!': '投げ！', 'AEGIS': 'イージス', 'NO MP': 'MP不�
 const JA_SUPER = { 'ANGEL POSSESSION!': '天使憑依！', 'DEVIL POSSESSION!': '悪魔憑依！', 'GREAT FLOOD': '大洪水', 'HIGH NOON': '真昼の決闘', 'DEADLINE RUSH': '締め切りラッシュ', "HEAVEN'S GATE": '天国の門', 'INFERNAL CONTRACT': '地獄の契約', 'SANCTUARY': '聖域', 'HOLY JUDGEMENT': '聖なる審判', 'SHADOW ARMY': '影分身・軍勢', 'GREAT QI CANNON': '大気功砲', 'GREAT SAGE PILLAR': '斉天大聖の柱', 'CRYSTAL STORM': '水晶の嵐' };
 const game = { mode: 'menu', paused: false, vsCPU: true, p1Char: 'ninja', p2Char: 'brawler', lang: (() => { try { return localStorage.getItem('sq-lang') || 'ja'; } catch (e) { return 'ja'; } })(), diff: (() => { try { return localStorage.getItem('sq-diff') || 'medium'; } catch (e) { return 'medium'; } })(), round: 1, phase: 'intro', phaseT: 0, timer: 99 * 60,
   frame: 0, freeze: 0, slow: 0, shake: 0, combo: null, superFlash: null, roundWinner: null,
-  training: false, watch: false, dummyMode: 'stand', mpFull: true, trainCounter: false, track: null, advInfo: null,
+  training: false, watch: false, lite: false, dummyMode: 'stand', mpFull: true, trainCounter: false, track: null, advInfo: null,
   heights: (() => { try { return localStorage.getItem('sq-heights') !== '0'; } catch (e) { return true; } })(), // training: show each attack's height
   autoGuard: (() => { try { return localStorage.getItem('sq-autoguard') !== '0'; } catch (e) { return true; } })() }; // the player guards by himself (Settings)
 let fighters = [];
@@ -42,7 +42,7 @@ function resetFighter(f) {
     ko: false, cguard: false, crouchHit: false, backHeld: false, walkPh: 0, pose: { ...POSES.idle }, prevPose: { ...POSES.idle },
     hipUp: null, serial: 0, jumpSerial: 0, guard: 100, guardIdle: 0, lastToward: 0, sideT: -99, calm: 0,
     shadow: false, followQ: null, lastResult: null, shadowRun: false, atkCD: 0, resting: 0, ammo: f.ch.ammo || 0, reloadT: 0,
-    kAwake: 0, sorbs: [], rises: '', ups: 0, bounces: 0, extendBonus: 0, jugSpent: false, juggle: false, airT: 0, kAllowUp: false, kRose: false, kPrevY: null, kRefuseT: -1, kNoLandPop: false, // (a new round or sample starts with the combo counters at zero)
+    taMode: null, taModeT: 0, taBurnT: 0, kPoisonT: 0, guardOutT: 0, guardOutHits: 0, guardOutLong: false, kAwake: 0, kAwakeMax: 0, kShadowN: 0, kShadowLast: false, kShadowQ: null, kShadowTrail: null, sorbs: [], rises: '', ups: 0, bounces: 0, extendBonus: 0, jugSpent: false, juggle: false, airT: 0, kAllowUp: false, kRose: false, kPrevY: null, kRefuseT: -1, kNoLandPop: false, // (a new round or sample starts with the combo counters at zero)
   });
   f.golem = f.key === 'alchemist' ? newGolem(f) : null; // (the alchemist's stone golem, standing behind him)
   if (f.ctrl.reset) f.ctrl.reset();
@@ -478,7 +478,7 @@ function update(f, o, inp) {
         else startMove(f, normalMove(f.ch, isP ? 'p' : 'k', str, 'j'), str);
       }
       break;
-    case 'attack': if (floodVictim(f) && game.frame % 5 === 0 && f.move && f.mf <= f.move.startup) break; runMove(f, o, inp); if (f.state === 'attack') techSpeed(f, o, inp); if (floodOwner(f) && f.state === 'attack' && game.frame % 5 === 0 && f.move && f.mf <= f.move.startup + (f.move.active || 0)) runMove(f, o, inp); if (f.move && f.move.lvl != null && !f.move.fired && f.state === 'attack') qiGather(f, f.mf, Math.min(1, f.mf / 120), f.key === 'gunman' ? '255,200,110' : null); break; // held charge attacks gather qi too // (flooded: the kappa's attacks come out a fifth faster, the other's a fifth slower — but recovery isn't touched, so the kappa can still be punished and the other can still get away)
+    case 'attack': if (floodVictim(f) && game.frame % 5 === 0 && f.move && f.mf <= f.move.startup) break; runMove(f, o, inp); if (f.state === 'attack') techSpeed(f, o, inp); if (floodOwner(f) && !game.flood.tide && f.state === 'attack' && game.frame % 5 === 0 && f.move && f.mf <= f.move.startup + (f.move.active || 0)) runMove(f, o, inp); if (f.move && f.move.lvl != null && !f.move.fired && f.state === 'attack') qiGather(f, f.mf, Math.min(1, f.mf / 120), f.key === 'gunman' ? '255,200,110' : null); break; // held charge attacks gather qi too // (flooded: the kappa's attacks come out a fifth faster, the other's a fifth slower — but recovery isn't touched, so the kappa can still be punished and the other can still get away)
     case 'land': if (f.st >= f.landT) setState(f, 'stand'); break;
     case 'hitstun':
       if (f.st >= f.stun) {
@@ -547,12 +547,12 @@ function update(f, o, inp) {
         setState(f, 'stand'); break;
       }
       f.vx = 0;
-      f.meter = Math.min(f.ch.meterMax || 100, f.meter + f.ch.chargeRate);
+      f.meter = Math.min(f.ch.meterMax || 100, f.meter + f.ch.chargeRate * MP_K); // (charging fills MP 60% slower too)
       if (globalT % 3 === 0) auraParticle(f);
       qiGather(f, f.st, Math.min(1, f.st / 90)); // qi flows into him while he charges
       if (f.st % 18 === 0) sfx('charge');
       break;
-    case 'gbreak': if (f.st >= f.stun) { setState(f, 'stand'); f.guard = 70; } break; // back on their feet with most of the guard meter
+    case 'gbreak': if (f.st >= f.stun) { setState(f, 'stand'); if (f.guardOutLong || !(f.guardOutT > 0)) { f.guard = GUARD_REFILL; f.guardOutT = 0; f.guardOutLong = false; f.guardOutHits = 0; } else f.guard = 0; } break; // back on their feet: the long stun ends with 70% of the meter; a first break leaves it empty until its 5 s are over
   }
   if ((f.y > 0 || f.vy > 0) && !(f.state === 'attack' && f.move && f.move.manualY)) {
     const hang = f.state === 'knock' && f.floatT > 0 ? (f.floatT--, 0.25) : 1; // held by a juggle hit: they hang in the air for a moment (without rising)
@@ -574,6 +574,8 @@ function update(f, o, inp) {
   f.dispHp = Math.max(f.hp, f.dispHp - ((f.state === 'hitstun' || f.state === 'knock') ? 0 : 6));
   // guard meter refills slowly once you stop guarding
   const guarding = f.state === 'guard' || f.state === 'blockstun' || f.state === 'gbreak' || (f.state === 'crouch' && f.backHeld) || (f.state === 'attack' && f.move && f.move.aegis) || f.aegisT > 0; // (no recovery while the Aegis is up)
+  if (f.guardOutLong && f.guardOutT > 0 && !['gbreak', 'hitstun', 'knock', 'down', 'getup', 'stunned', 'slashed'].includes(f.state)) { f.guard = GUARD_REFILL; f.guardOutT = 0; f.guardOutLong = false; f.guardOutHits = 0; popText(f.x, GROUND - f.y - 175, L('GUARD BACK', 'ガード回復'), '143,208,255'); } // (the stun is over — also when a blow cut it short: the meter is back at 70% at once)
+  if (f.guardOutT > 0) { f.guard = 0; f.guardIdle = 0; if (!(f.state === 'gbreak' && f.guardOutLong) && --f.guardOutT <= 0) { f.guard = GUARD_REFILL; f.guardOutT = 0; f.guardOutHits = 0; popText(f.x, GROUND - f.y - 175, L('GUARD BACK', 'ガード回復'), '143,208,255'); } } // (the empty meter: 5 s at zero, then 70%)
   if (guarding) f.guardIdle = 0;
   else if (++f.guardIdle > 45) f.guard = Math.min(100, f.guard + (f.guardSlowT > 0 ? 0.02 : 0.07)); // (slowly after the Aegis)
   if (f.guardSlowT > 0) f.guardSlowT--;

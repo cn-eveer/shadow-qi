@@ -23,3 +23,25 @@ for (const key of ['ninja', 'brawler', 'staff', 'psychic']) specGrabAdd(key);
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments), mv = a && a.move;
   if (mv && mv.kGrab && d && d.state !== 'guard') { popText(d.x, GROUND - 190, L('GRAB!', 'つかみ！'), '255,220,120'); }
   return r; }; }
+
+// A special or super that has been evaded — they are now BEHIND its user, and not caught in it — no longer makes him invincible: a hit from behind (a special too) lands and interrupts the move
+{ const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
+  const mv = f && isSpec(f) && f.state === 'attack' && f.move;
+  if (mv && f.invul > 0 && (mv.kSuperCost || mv.kInv || mv.super) && o && !['hitstun', 'knock', 'stunned', 'down', 'blockstun'].includes(o.state) && (o.x - f.x) * (f.kDir || f.facing) < -14) f.invul = 0;
+  return r; }; }
+
+// Mei's ← ← + K: ↓ pressed while she is hopping back cancels it — she still finishes the move's run but nothing strikes, and she is back in neutral a moment later
+{ const base = update; update = function (f, o, inp) {
+  const mv = f && f.key === 'staff' && isSpec(f) && f.state === 'attack' && f.move && f.move.id === 'mCloudUpper' && f.move.kHits && f.move;
+  if (mv && !mv.kFeint && inp && inp.down && f.mf >= 1 && f.mf <= Math.floor((mv.kHits[0].su - 1) * ((mv.kSeq && mv.kSeq.backFrac) || 0.4)) && !f.hitConnected) {
+    mv.kFeint = true; mv.kFeintMf = f.mf; mv.startup = Math.min(mv.startup, f.mf + 8); mv.active = 0; mv.recovery = 4; mv.hitbox = null; sfx('draw'); // (a cancel ends the move a few frames later: little recovery)
+    mv.poseFn = (f2, mf) => lerpPose(POSES.crouch, POSES.idle, ease(clamp((mf - mv.kFeintMf) / 8, 0, 1))); }
+  const r = base.apply(this, arguments); if (mv && mv.kFeint) mv.hitbox = null; return r; }; }
+
+// Tetsu's → → + I: ↓ pressed at any time before it hits cancels it — he stops where he is, nothing strikes, and he is back in neutral a moment later
+{ const base = update; update = function (f, o, inp) {
+  const mv = f && f.key === 'brawler' && isSpec(f) && f.state === 'attack' && f.move && f.move.id === 'tDrivePalm' && f.move.kHits && f.move;
+  if (mv && !mv.kFeint && inp && inp.down && f.mf >= 1 && f.mf <= mv.startup + (mv.active || 0) && !f.hitConnected) {
+    mv.kFeint = true; mv.kFeintMf = f.mf; mv.kFeintX = f.x; mv.startup = Math.min(mv.startup, f.mf + 8); mv.active = 0; mv.recovery = 4; mv.hitbox = null; mv.kArm = null; mv.armor = null; sfx('draw');
+    mv.poseFn = (f2, mf) => lerpPose(POSES.crouch, POSES.idle, ease(clamp((mf - mv.kFeintMf) / 8, 0, 1))); }
+  const r = base.apply(this, arguments); if (mv && mv.kFeint) { mv.hitbox = null; f.x = mv.kFeintX; f.vx = 0; } return r; }; }

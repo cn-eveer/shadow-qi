@@ -156,9 +156,10 @@ const JA = {
 };
 function jeAir(mv, key, ch) { const e = JA[key]; if (!e || !mv.air) return mv;
   mv.label = e.l; mv.pose = e.pose; mv.wind = e.wind; mv.prePose = e.wind; mv.antiDone = true; mv.hitbox = null; delete mv.poseFn; mv.kCx = 'air';
-  mv.onFrame = (f, o, mf) => { if (mf !== mv.startup) return; // aimed: the bullet comes down on them (on the ground or in the air) from where he is, at any range
-    const y0 = key === 'p0' ? 80 : 70, ahead = Math.sign(o.x - f.x) === f.facing, gap = ahead ? Math.max(0, Math.abs(o.x - f.x) - 40) : 260, vx = clamp((gap + 40) / 5 / 1.4, 8, 16), n = Math.max(2, Math.round(gap / (vx * 1.4))), ty = ahead ? o.y + 80 : 0,
-      q = { x: 40, vx, life: n + 10, dm: e.dm, yAdd: 1, y: y0, vy: -clamp((f.y + y0 - ty) / n / 1.4, 2, 30) }; jeFire(f, q); if (e.two) jeFire(f, { ...q, y: q.y - 12, vy: q.vy - 3, vx: Math.max(8, q.vx - 3) }); };
+  const seq = key === 'k1', gapMf = 7; // (air K: two shots one after the other, the second following the first a moment later; air I: both at once)
+  mv.onFrame = (f, o, mf) => { if (mf !== mv.startup && !(seq && mf === mv.startup + gapMf)) return; // aimed: the bullet comes down on them (on the ground or in the air) from where he is, reaching further than her ground shots (230 px) and flying more out in front than down
+    const y0 = key === 'p0' ? 80 : 70, ahead = Math.sign(o.x - f.x) === f.facing, reach = 230, real = ahead ? Math.max(0, Math.abs(o.x - f.x) - 40) : 260, gap = Math.min(real, reach), vx = clamp((gap + 40) / 5 / 1.4, 8, 16), n = Math.max(2, Math.round(gap / (vx * 1.4))), ty = ahead && real <= reach ? o.y + 80 : 0,
+      q = { x: 40, vx, life: n + 10, rg: 270, dm: e.dm, yAdd: 1, y: y0, vy: -clamp((f.y + y0 - ty) / n / 1.4, 1.5, vx * clamp(2.6 - real / 110, 0.8, 2.6)) }; /* (steep only when they are right under her; further out a shallower angle: the bullet flies out in front of her, only slowly falling) */ jeFire(f, q); if (e.two && !seq) jeFire(f, { ...q, y: q.y - 12, vy: q.vy - 3, vx: Math.max(8, q.vx - 3) }); };
   return mv; }
 const JE_AIRSTR = { aPalm: 1, aElbow: 1, aKunai: 1, aSpin: 1, aMeteor: 1, airSmash: 1 };
 function jeAirStr(mv, id) { if (id === 'aPalm' || id === 'aElbow') mv.kCx = 'air'; mv.dmg = Math.round((mv.dmg || 0) * 0.5); if (mv.lastDmg) mv.lastDmg = Math.round(mv.lastDmg * 0.5); } // (air normals 0.5 x)
@@ -253,12 +254,12 @@ function jeSet(mv, id) { const e = JT[id]; mv.label = e.l; mv.height = e.h; mv.l
   bh.hits.forEach((h, i) => { h.pose = i === 5 ? 'jeBlast' : ['jeBarA', 'jeBarB', 'jeBarC'][i % 3]; h.wind = i === 5 ? 'jeTwinW' : 'jeBarB'; });
   KSEQ.jeBarrage = bh; SPEC.gunman.ids.add('jeBarrage'); SPEC.gunman.HT['Hail Shot'] = 'mid'; SPEC.gunman.HT['Hail Finale'] = 'mid';
   // High Noon (Lv3): everything stops; ten shots at their boots from both guns, then one great last shot — 395 in all
-  const ns = [hit('Noon Shot', 'low', 26, 3, 0, null, null, BOX, 32)];
-  for (let i = 1; i < 10; i++) ns.push(hit('Noon Shot', 'low', 5, 3, 0, null, null, BOX, 32));
-  ns.push(hit('High Noon', 'low', 12, 4, 30, null, 'hit:kd', BOX, 75));
+  const ns = [hit('Noon Shot', 'mid', 26, 3, 0, null, null, BOX, 32)];
+  for (let i = 1; i < 10; i++) ns.push(hit('Noon Shot', 'mid', 5, 3, 0, null, null, BOX, 32));
+  ns.push(hit('High Noon', 'mid', 12, 4, 30, null, 'hit:kd', BOX, 75));
   const hn = specSeqDef({ nm: 'Lv3 Super: High Noon', hits: ns }, { go: 'none', winds: ['jeNoonW'], poses: ['jeNoonA', 'jeNoonB'] }, { owner: 'gunman', sup: 3, name: 'HIGH NOON', gap: -1 });
   hn.hits.forEach((h, i) => { h.pose = i === 10 ? 'jeNoonF' : ['jeNoonA', 'jeNoonB'][i % 2]; h.wind = i === 10 ? 'jeNoonW' : 'jeNoonB'; });
-  KSEQ.jeNoon = hn; SPEC.gunman.ids.add('jeNoon'); SPEC.gunman.HT['Noon Shot'] = 'low'; SPEC.gunman.HT['High Noon'] = 'low';
+  KSEQ.jeNoon = hn; SPEC.gunman.ids.add('jeNoon'); SPEC.gunman.HT['Noon Shot'] = 'mid'; SPEC.gunman.HT['High Noon'] = 'mid';
   // in the air: → → + I Rain of Lead (the guns straight down on them: knocks down), ← ← + K Ricochet Dive (a flip, the shot bouncing off the floor: bounces them)
   const ah = (l, ht, dm) => ({ l, h: 'mid', su: 14, ac: 4, rc: 24, g: null, ht, a: [0, 10, 0, 10], dm });
   KSEQ.jeRain = specSeqDef({ nm: 'Rain of Lead', hits: [ah('Rain of Lead', 'hit:kd', 70)] }, { go: 'air', air: 'float', winds: ['jeAirW'], poses: ['jeAirRain'] }, { owner: 'gunman' });
@@ -267,10 +268,13 @@ function jeSet(mv, id) { const e = JT[id]; mv.label = e.l; mv.height = e.h; mv.l
 // the supers' shots: the hit box is the bullet — a narrow box at the bullet's height where the bullet arrives, aimed at them (Bullet Hail at the body, High Noon at their boots),
 // not a wall from the floor to the head. Jumping over a High Noon shot, or ducking a Hail one, makes it miss. (A juggled opponent is still reached, as in every super.)
 { const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (!f || f.key !== 'gunman' || (id !== 'jeBarrage' && id !== 'jeNoon')) return mv;
-  const of = mv.onFrame, low = id === 'jeNoon', NEAR = 20, FAR = 520;
+  const of = mv.onFrame, noon = id === 'jeNoon', NEAR = 20, FAR = 520, H = mv.kHits;
   mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (!mv.hitbox) return;
+    let k = mv.jeK || 0; for (let i = 0; i < H.length; i++) if (mf >= H[i].su - 1 && mf <= H[i].su - 2 + H[i].act) k = i; mv.jeK = k;
+    const low = false, high = false; // (High Noon is a mid attack: every shot at the body, guarded standing or crouching)
+    if (noon) { mv.height = 'mid'; mv.low = false; mv.high = false; }
     const gap = clamp((o2.x - f2.x) * f2.facing, NEAR, FAR); // (aimed at them: the bullet arrives where they stand, at its own height)
-    let box = [gap - 34, gap + 34, low ? 0 : 62, low ? 46 : 112];
+    let box = [gap - 34, gap + 34, noon ? 40 : 62, noon ? 150 : 112];
     if (o2.y - f2.y > 20 && (o2.state === 'knock' || o2.juggle)) { const dy = o2.y - f2.y; box = [box[0], box[1], box[2] + dy, box[3] + dy]; }
     mv.hitbox = box; };
   return mv; }; }
@@ -285,7 +289,7 @@ function jeTracers(f, o, mv) { // a tracer from his gun to them, at every hit of
   if (id === 'jeTackle') { mv.label = 'Pistol-Whip Charge'; mv.onFrame0 = mv.onFrame; }
   if (id === 'jeBarrage' || id === 'jeNoon') { const noon = id === 'jeNoon', of = mv.onFrame, H = mv.kHits; mv.label = noon ? 'High Noon' : 'Bullet Hail';
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); let k = -1; for (let i = 0; i < H.length; i++) if (mf >= H[i].su - 1 && mf <= H[i].su - 2 + H[i].act) k = i;
-      if (k >= 0 && mf === H[k].su - 1) { const last = k === H.length - 1; sfx(last ? 'hitH' : 'shot'); game.shake = Math.max(game.shake, last ? 10 : 2); for (let i = 0; i < (last ? 12 : 4); i++) parts.push({ type: 'spark', x: o2.x + rnd(-20, 20), y: GROUND - o2.y - (noon ? 6 : 80), vx: rnd(-4, 4), vy: -rnd(2, last ? 9 : 5), life: 14, max: 14, col: '255,220,140' }); if (noon) dustAt(o2.x, last); }
+      if (k >= 0 && mf === H[k].su - 1) { const last = k === H.length - 1; sfx(last ? 'hitH' : 'shot'); game.shake = Math.max(game.shake, last ? 10 : 2); for (let i = 0; i < (last ? 12 : 4); i++) parts.push({ type: 'spark', x: o2.x + rnd(-20, 20), y: GROUND - o2.y - 80, vx: rnd(-4, 4), vy: -rnd(2, last ? 9 : 5), life: 14, max: 14, col: '255,220,140' }); if (noon) dustAt(o2.x, last); }
       if (mf < 14 && mf % 3 === 0) parts.push({ type: 'aura', x: f2.x + rnd(-24, 24), y: GROUND - f2.y - rnd(20, 130), vx: 0, vy: -1.2, life: 16, max: 16, r: 4, col: '255,210,120' }); };
     mv.drawFX = (f2, o2) => jeTracers(f2, o2, mv); }
   if (id === 'jeRain' || id === 'jeRicoDive') { const rain = id === 'jeRain', of = mv.onFrame, H0 = mv.kHits[0]; mv.hitbox = null; mv.noGuardLag = true;
@@ -424,3 +428,65 @@ JA_SUPER['BULLET HAIL'] = '弾丸の嵐'; JA_SUPER['HIGH NOON'] = '真昼の決�
     const flip = mv.id === 'gnBackflip', A = flip ? JE_FLIP_A : JE_JUMP_A, T = flip ? 26 : 34;
     f.move = null; setState(f, 'jump'); f.vy = A * (Math.PI / T) * Math.cos(Math.PI * f.mf / T); f.vx = flip ? -f.facing * 5 : f.facing * 4.5; f.airAttacked = false; f.flipT = 0; f.hitCount = 0; }
   return base.apply(this, arguments); }; }
+
+// ---------- on request ("her shooting animation is too plain: make it move a lot, or change the stances — on the specials only") ----------
+// every technique now has stances of its own that read clearly from far away: the crouched hammer-fan with the free hand sweeping up and down, the lean back and the twirl of a quick draw,
+// a deep wind-up and lunge for the Dynamite, a low slide for the Bank Shot, a full turn on the heel before the Double Heavy Shot, a swaying dance — and the leaps and the roll turn the whole body
+Object.assign(POSES, {
+  jeFanUp: P(28, 100, 106, 172, 150, ...CL), jeFanSwp: P(36, 96, 100, 10, 24, ...CL), // the hammer fan: the free hand high, then swept low across the gun
+  jeLeanBack: P(-36, 108, 114, 60, 50, 36, 8, -30, -26), jeSpinGun: P(-4, 124, 144, 150, 172, 40, 4, -40, -14), // thrown back firing high / both guns twirled overhead
+  jeThrowWind: P(-34, 176, 178, 20, 30, 30, 4, -30, -14), jeThrow: P(48, 60, 40, 24, 30, 72, 12, -50, -30), // the stick: the arm cocked far back, then a deep lunge
+  jeSlideGun: P(-52, 92, 94, 30, 24, 75, 92, 70, -100), jeWideX: P(0, 150, 160, 60, 40, 40, 4, -40, -14),
+  jeKneel: P(46, 96, 100, 36, 26, 92, -22, 30, -88), jeHatDip: P(14, 150, 170, 20, 30, 40, 4, -40, -14), jeSideDraw: P(10, 124, 130, 16, 26, 58, 10, -52, -20), // (a kneeling shot / the hat brim pulled down / a draw from the side)
+});
+function jeKeyPose(f, mf, keys, sway) { if (sway) f.animDX = sway(f, mf); if (mf > keys[keys.length - 1][0] + 2) return null;
+  for (let i = 0; i < keys.length; i++) if (mf <= keys[i][0]) { const p0 = i ? POSES[keys[i - 1][1]] : (f.prevPose || POSES.gHolster), f0 = i ? keys[i - 1][0] : 0; return lerpPose(p0, POSES[keys[i][1]], ease(clamp((mf - f0) / Math.max(1, keys[i][0] - f0), 0, 1))); }
+  return POSES[keys[keys.length - 1][1]]; }
+{ const base = specialMove; specialMove = function (id) { const mv = base.apply(this, arguments); if (!mv || !JT[id]) return mv; const S = JT[id].su - 1, of0 = mv.onFrame, F = x => x.facing, set = (keys, sway) => { mv.poseFn = (f, mf) => jeKeyPose(f, mf, keys, sway); }, TAU = Math.PI * 2;
+  switch (id) {
+    case 'gnFan': set([[3, 'jeFanUp'], [6, 'jeFanSwp'], [9, 'jeFanUp'], [12, 'jeFanSwp'], [S, 'jeFan'], [S + 2, 'jeFanUp'], [S + 4, 'jeFanSwp'], [S + 6, 'jeFanUp'], [S + 9, 'jeLeanBack']], (f, mf) => F(f) * 10 * Math.sin(mf * 0.8));
+      mv.kRot = (f, mf) => mf < S + 10 ? F(f) * 0.16 * Math.sin(mf * 0.8) : 0; break; // (rocking side to side as the free hand fans)
+    case 'gnQuick': set([[2, 'jeLeanBack'], [Math.max(3, S - 2), 'jeSnapW'], [S, 'jeDraw'], [S + 3, 'jeSpinGun'], [S + 9, 'jeSpinGun']], (f, mf) => F(f) * (mf <= S ? -8 * Math.sin(Math.PI * mf / S) : 0));
+      mv.kSpinH = (f, mf) => mf > S && mf <= S + 10 ? TAU * ease((mf - S) / 10) : 0; break; // (the twirl after the shot: a full turn on the heel)
+    case 'gnDyna': set([[5, 'jeThrowWind'], [Math.max(6, S - 3), 'jeThrowWind'], [S, 'jeThrow'], [S + 7, 'jeThrow']], (f, mf) => F(f) * (mf < S - 3 ? -12 * ease(mf / (S - 3)) : -12 + 34 * ease(clamp((mf - (S - 3)) / 6, 0, 1)))); break;
+    case 'gnBank': set([[3, 'jeSlideGun'], [S + 6, 'jeSlideGun']], (f, mf) => F(f) * 36 * ease(clamp(mf / (S + 2), 0, 1)));
+      mv.onFrame = (f, o, mf) => { of0.call(this, f, o, mf); if (mf < S && mf % 2 === 0) dustAt(f.x + F(f) * 10, false); }; break; // (a long low slide, kicking up dust)
+    case 'gnDouble': set([[5, 'jeSpinGun'], [12, 'jeCross'], [S - 3, 'jeDbl'], [S, 'jeBlast'], [S + 3, 'jeLeanBack'], [S + 8, 'jeCockW']]);
+      mv.kSpinH = (f, mf) => mf >= 6 && mf <= S - 3 ? TAU * ease((mf - 6) / Math.max(1, S - 9)) : 0; // (a full turn on the heel, then both guns level)
+      mv.onFrame = (f, o, mf) => { of0.call(this, f, o, mf); if (mf > S && mf <= S + 8) f.x = clamp(f.x - F(f) * 3, WALL_L, WALL_R); }; break;
+    case 'gnDance': set([[3, 'jeDanceW'], [6, 'jeDanceR'], [9, 'jeDance'], [12, 'jeDanceR'], [15, 'jeDanceW'], [S, 'jeDance'], [S + 4, 'jeDanceR']], (f, mf) => F(f) * 14 * Math.sin(mf * 0.9));
+      mv.kRot = (f, mf) => mf < S + 4 ? F(f) * 0.12 * Math.sin(mf * 0.9 + 1.2) : 0; break; // (the swaying dance: every stance shifted from side to side)
+    case 'gnRoll': mv.kRot = (f, mf) => mf >= 1 && mf <= 14 ? F(f) * TAU * ease(mf / 14) : 0; break; // (a full forward roll)
+    case 'gnJumpShot': mv.kRot = (f, mf) => mf >= 2 && mf <= S ? F(f) * TAU * ease(clamp((mf - 2) / Math.max(1, S - 4), 0, 1)) : 0; break; // (a somersault up the arc, upright to fire)
+    case 'gnShowdown': set([[3, 'jeShow'], [9, 'jeDrawW'], [14, 'jeShow'], [20, 'jeDrawW'], [26, 'jeShow']]); break;
+  }
+  return mv; }; }
+
+// ---------- her two supers, no longer plain (→ → + O High Noon, ← ← + O Bullet Hail) ----------
+// Bullet Hail: she spins up on her heel with both guns twirling, then fires fanned from a crouch rocking side to side, twirls again between shots and ends with a heavy blast leaning in.
+// High Noon: the duel — a hat tipped in a dead stillness, dust sweeping past, the slow draw, ten shots low and cold, then the guns thrown up and spun overhead and one great last shot, thrown back by it.
+{ const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (!mv || !f || f.key !== 'gunman' || (id !== 'jeBarrage' && id !== 'jeNoon')) return mv;
+  const H = mv.kHits, TAU = Math.PI * 2, noon = id === 'jeNoon', n = H.length, last = H[n - 1], F = x => x.facing, of = mv.onFrame, drawFx0 = mv.drawFX;
+  const u = i => H[i].su - 1; // the frame of hit i
+  let keys, spin, rot, sway;
+  if (!noon) { keys = [[4, 'jeSpinGun'], [14, 'jeSpinGun'], [u(0), 'jeFanUp'], [u(1), 'jeFanSwp'], [u(2), 'jeLeanBack'], [u(3), 'jeFanUp'], [u(4), 'jeFanSwp'], [u(5) - 2, 'jeWideX'], [u(5), 'jeBlast'], [u(5) + 8, 'jeBlast']];
+    spin = mf => mf >= 1 && mf < u(0) - 1 ? TAU * 2 * ease(mf / (u(0) - 1)) : mf >= u(2) && mf <= u(4) ? TAU * ease((mf - u(2)) / Math.max(1, u(4) - u(2))) : 0;
+    rot = mf => mf >= u(0) && mf < u(5) ? F(f) * 0.16 * Math.sin(mf * 0.9) : 0; sway = (ff, mf) => mf >= u(0) && mf < u(5) ? F(ff) * 12 * Math.sin(mf * 0.9) : F(ff) * (mf >= u(5) ? 10 : 0); }
+  else { // High Noon: the duel, a different stance for every shot — hat tipped in the stillness, the slow draw, then low shots from a crouch, a kneel and a slide, high ones thrown back, both guns crossed or spread, a full turn between, and the guns twirled up for the last great shot
+    const LOWP = ['jeNoonA', 'jeKneel', 'jeSlideGun', 'jeFanSwp', 'jeNoonB'], HIP = ['jeTwin', 'jeLeanBack', 'jeDbl', 'jeCross', 'jeSideDraw'];
+    keys = [[3, 'jeShow'], [9, 'jeShow'], [15, 'jeHatDip'], [u(0) - 4, 'jeNoonW'], [u(0), 'jeNoonA']]; for (let i = 1; i < n - 1; i++) keys.push([u(i), i % 2 ? HIP[(i - 1) / 2 | 0] : LOWP[i / 2 | 0]]);
+    keys.push([u(n - 2) + 2, 'jeSpinGun'], [u(n - 1) - 3, 'jeSpinGun'], [u(n - 1), 'jeNoonF'], [u(n - 1) + 14, 'jeLeanBack']);
+    const turn = (a, b, mf) => mf > u(a) + 1 && mf < u(b) - 1 ? TAU * ease((mf - u(a) - 1) / Math.max(1, u(b) - u(a) - 2)) : 0; // (a full turn on the heel between two shots)
+    spin = mf => turn(3, 4, mf) || turn(6, 7, mf) || (mf > u(n - 2) + 1 && mf < u(n - 1) - 3 ? TAU * 2 * ease((mf - u(n - 2) - 1) / Math.max(1, u(n - 1) - u(n - 2) - 4)) : 0);
+    rot = mf => mf >= u(n - 1) && mf < u(n - 1) + 14 ? -F(f) * 0.3 * Math.sin(Math.PI * (mf - u(n - 1)) / 14) : mf >= u(0) && mf < u(n - 1) - 4 ? F(f) * 0.12 * Math.sin(mf * 0.7) : 0;
+    sway = (ff, mf) => mf >= u(n - 1) ? -F(ff) * 18 * Math.sin(Math.PI * clamp((mf - u(n - 1)) / 14, 0, 1)) : mf >= u(0) ? F(ff) * 7 * Math.sin(mf * 0.45) : 0; }
+  mv.poseFn = (f2, mf) => jeKeyPose(f2, mf, keys, sway); mv.kSpinH = (f2, mf) => spin(mf); mv.kRot = (f2, mf) => rot(mf);
+  mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf);
+    if (!noon) { if (mf < u(0) && mf % 2 === 0) { const an = mf * 0.9; parts.push({ type: 'spark', x: f2.x + Math.cos(an) * 46, y: GROUND - f2.y - 100 + Math.sin(an) * 30, vx: Math.cos(an) * 2, vy: Math.sin(an) * 2, life: 10, max: 10, col: '255,230,150' }); } // (the twirling guns' flashes circle her)
+      if (mf >= u(0) && mf < u(5) && mf % 3 === 0) parts.push({ type: 'star', x: f2.x + F(f2) * 62, y: GROUND - f2.y - 100 + rnd(-14, 14), r: 12, vr: 1, life: 5, max: 5, col: '255,235,170', rot: mf }); }
+    else { if (mf % 3 === 0) parts.push({ type: 'smoke', x: f2.x - F(f2) * 400 + rnd(0, 800) * F(f2), y: GROUND - rnd(4, 40), vx: F(f2) * rnd(5, 9), vy: -0.1, r: rnd(5, 10), vr: 0.2, life: 40, max: 40, col: '200,170,120' }); // (the wind sweeping dust through the empty street)
+      for (let i = 0; i < n - 1; i++) if (mf === u(i)) { const lo = i % 2 === 0; parts.push({ type: 'star', x: f2.x + F(f2) * 62, y: GROUND - f2.y - (lo ? 50 : 118), r: 13, vr: 1, life: 6, max: 6, col: '255,240,190', rot: i }); for (let q = 0; q < 3; q++) parts.push({ type: 'smoke', x: f2.x + F(f2) * 64, y: GROUND - f2.y - (lo ? 50 : 118), vx: F(f2) * rnd(0.3, 1), vy: -rnd(0.4, 1.2), r: rnd(3, 6), vr: 0.25, life: 22, max: 22, col: '220,215,205' }); } // (a muzzle flash and a curl of gun smoke from every shot)
+      if (mf === u(n - 1)) { game.shake = Math.max(game.shake, 14); parts.push({ type: 'ering', x: f2.x + F(f2) * 60, y: GROUND - f2.y - 110, r: 14, vr: 16, life: 18, max: 18, col: '255,225,150' }); } } };
+  mv.drawFX = (f2, o2) => { if (drawFx0) drawFx0(f2, o2); if (noon && f2.mf < u(n - 1) + 16) fxLighter(() => { const t = f2.mf, r = 70 + t * 1.6 + Math.sin(t * 0.3) * 6; // (a low white sun behind her: the high noon)
+      const g = ctx.createRadialGradient(f2.x, GROUND - f2.y - 150, 8, f2.x, GROUND - f2.y - 150, r); g.addColorStop(0, 'rgba(255,248,210,0.55)'); g.addColorStop(1, 'rgba(255,200,110,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f2.x, GROUND - f2.y - 150, r, 0, TAU); ctx.fill(); }); };
+  return mv; }; }

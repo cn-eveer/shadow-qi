@@ -10,7 +10,7 @@
    - jump attacks: landing recovery, recovery in the air in a juggle, a box for a grounded and for an airborne opponent
    - chip, meter gain and combo scaling as the page's columns; juggles, bounces, wall splat */
 const SPEC = {}, KT = {}, KSEQ = {}, KOLD = new Set(), SPEC_SHOT = {}, SPEC_PARRY = {};
-const isSpec = f => !!(f && f.key && SPEC[f.key] && f.ch === CHARS[f.key]);
+const isSpec = f => !!(f && f.key && SPEC[f.key] && (f.ch === CHARS[f.key] || (f.ch && f.ch.__base === CHARS[f.key]))); // (__base: Tanaka's possessed look — the same fighter, with a different command list)
 const specOf = f => SPEC[f.key];
 const KUP = { // push (the slide on a hit and on a guard), by group
   light: { push: 0.8, bpush: 2.8 }, heavy: { push: 1.2, bpush: 4.0 }, airL: { push: 0.55, bpush: 2.0 }, airH: { push: 0.65, bpush: 2.4 }, tech: { push: 1.35, bpush: 4.8 },
@@ -34,7 +34,7 @@ function specSeqDef(r, t, extra) {
   const hits = specHits(r, t), last = r.hits[r.hits.length - 1], e = specEff(last.ht), [, far] = specSu(r.hits[0].su);
   return { label: r.nm || r.hits[0].l, go: t.go || 'none', air: t.air, travel: t.travel != null ? t.travel : (r.hits[0].tr || 0), goPose: t.goPose, rec: NUM(last.rc) != null ? last.rc : 22,
     blk: NUM(last.g), hit: e.hit, eff: e.launch ? 'launch' : e.bounce ? 'bounce' : e.kd ? 'kd' : null, splat: e.splat, cx: last.cx || null, p: 'tech', hits,
-    suFar: far ? [hits[0].su, far] : null, inv: t.inv, armor: t.armor, plainMid: t.plainMid, pagePoses: !!t.pagePoses, ...extra };
+    suFar: far ? [hits[0].su, far] : null, backFrac: t.backFrac, backSpd: t.backSpd, dsp: t.dsp, inv: t.inv, armor: t.armor, plainMid: t.plainMid, pagePoses: !!t.pagePoses, ...extra };
 }
 // the page's super animations: where each hit is struck from, measured from the first hit (px forward). Kuro's and Mei's (SEQ), Tetsu's own (SEQT)
 const SUPER_DX = (() => { const K = { 'Punch + Kick': [0, 8, 4], '← ← + Punch + Kick': [0, 30, 50, 58, 62], '(in air) ← ← + Punch + Kick': [0, 26, 40, 50],
@@ -207,6 +207,7 @@ function kuroSeq(id, f) {
   const d = KSEQ[id], o = other(f), awake = false && f && f.kAwake > 0 && !d.sup; // (the old shared power-up speed: off — see SPEC_POWER)
   let hits = d.hits.map(h => ({ ...h }));
   if (d.suFar) { const dist = Math.abs(o.x - f.x); hits[0].su = clamp(Math.round((18 + Math.round(dist / 40 / 1.25)) * 1.25), d.suFar[0], d.suFar[1]); for (let i = 1; i < hits.length; i++) hits[i].su = hits[0].su + (d.hits[i].su - d.hits[0].su); } // (the further away, the longer)
+  if ((d.sup || d.tackle) && d.go === 'dash') { const want = f && f.key === 'staff' ? 96 : 44, reach = Math.min(Math.max(0, Math.abs(o.x - f.x) - want), d.travel || 200), delta = Math.ceil(reach / (d.dsp || SUP_DASH)) + 2 - hits[0].su; if (delta > 0) hits.forEach(h => { h.su += delta; }); } // (a super that dashes runs at the speed of the other dashing techniques; the further away they are, the longer it takes to get there — its first blow comes out on arrival)
   if (awake) { const cut = hits[0].su - Math.max(1, Math.round(hits[0].su * 0.75)); hits.forEach(h => { h.su -= cut; h.act += 2; }); } // (the power-up: 25% quicker, 2 frames longer)
   const n = hits.length, S0 = hits[0].su, last = hits[n - 1], P = KUP[d.p] || {};
   const mv = { id, label: d.label, kSeq: d, kHits: hits, kSpec: true, startup: S0 - 2, active: (last.su - 2 + last.act) - (S0 - 2), recovery: d.rec + 1,
@@ -224,7 +225,7 @@ function kuroSeq(id, f) {
   };
   if (d.sup) Object.assign(mv, { super: true, name: d.name, noInvul: true, kSuperCost: d.sup, kNoHeight: true, kSupMin: [0, 0.3, 0.4, 0.5][d.sup], kInvAll: S0 + mv.active });
   if (d.go === 'air') mv.kAirTech = true;
-  if (d.tackle) mv.kTackle = true;
+  if (d.tackle) { mv.kTackle = true; if (d.armor) mv.kArm = [d.armor[0], hits[0].su - 1 + hits[0].act]; } // (the armor lasts to the blow, however far the charge has to run)
   if (d.air === 'flip') { mv.kRot = (f, mf) => mf < S0 - 1 ? f.facing * Math.PI * 2 * ease(clamp(mf / (S0 - 1), 0, 1)) : 0; if (STRINGS.ninja.kFlip) mv.drawFX = STRINGS.ninja.kFlip.drawFX; } // (the somersault, then the heel's crescent)
   if (d.air === 'whirl') mv.kRot = (f, mf) => mf < S0 - 1 ? -f.facing * 0.35 * Math.sin(Math.PI * clamp(mf / (S0 - 1), 0, 1)) : 0; // (Tetsu's whirling roundhouse: he turns away to wind it, then the leg lashes out level)
   return mv;
@@ -234,10 +235,10 @@ function kuroSeqFrame(f, o, mf, mv) {
   const gap = Math.abs(o.x - f.x), want = f.key === 'staff' ? 96 : 44, /* (Mei strikes from staff length) */ toGo = Math.max(0, gap - want) * (Math.sign(o.x - f.x) === dir ? 1 : 0), left = Math.max(1, S0 - 1 - mf), moved = Math.abs(f.x - f.kX0);
   const step = (sp) => { const v = Math.min(sp, toGo, Math.max(0, (d.travel || 0) - moved)); f.x = clamp(f.x + dir * v, WALL_L, WALL_R); };
   // a dash goes at one speed whatever the distance (its travel over its start-up): from far away it runs the whole way, from close it covers the short way in a few frames at that same speed and stands ready for the hit
-  const dashSp = Math.max(6, (d.travel || 280) / Math.max(1, S0 - 1)), dashStep = () => { if (toGo > 0) step(dashSp); };
+  const tideK = f.key === 'kappa' && f.kAwake > 0 && game.flood && game.flood.tide && game.flood.owner === f ? 2 : 1, /* (High Tide: his dashes run twice as fast) */ dashSp = tideK * (d.dsp || (d.sup ? SUP_DASH : Math.max(6, (d.travel || 280) / Math.max(1, S0 - 1)))), dashStep = () => { if (toGo > 0) step(dashSp); };
   if (mf < S0 - 1) { // the approach
     if (d.go === 'dash' || d.go === 'vanish' || d.go === 'step') dashStep();
-    if (d.go === 'backstep') { const back = Math.floor((S0 - 1) * 0.4); if (mf <= back) f.x = clamp(f.x - dir * 3, WALL_L, WALL_R); else dashStep(); } // (a hop back, then in)
+    if (d.go === 'backstep') { const back = Math.floor((S0 - 1) * (d.backFrac || 0.4)); if (mf <= back) f.x = clamp(f.x - dir * (d.backSpd || 3), WALL_L, WALL_R); else dashStep(); } // (a hop back, then in)
     if (d.go === 'vanish') { f.hidden = mf >= 3 && mf < S0 - 3; if (mf === S0 - 3) puff(f.x, 40); }
     if (d.go === 'leap') { const up = S0 - 10; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.max(0, gap - want) / Math.max(1, up - mf + 1)); } else if (mf > S0 - 6) f.y = Math.max(0, f.y - 30); }
     if (d.go === 'bat') { const up = S0 - 8; f.hidden = mf >= 3 && mf < S0 - 5; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.max(0, gap - want) / Math.max(1, up - mf + 1)); } else if (mf === S0 - 5) puff(f.x, 140); else if (mf > S0 - 4) f.y = Math.max(0, f.y - 30); }
@@ -347,7 +348,13 @@ function specPowerOn(f) { const P = SPEC_POWER[f.key] || { t: KAWAKE }; f.kAwake
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
   if (f.key === 'ninja' && isSpec(f) && f.kShadowN > 0 && f.move && !f.move.normal && !f.move.super && !f.move.kPower && !f.move.inString) { f.move.kShadow = true; f.kShadowTrail = []; if (--f.kShadowN <= 0) f.kShadowLast = true; }
   return r; }; }
-{ const base = applyHit; applyHit = function (a, d, h, side, hb, hu) { const r = base.apply(this, arguments);
+{ const base = applyHit; applyHit = function (a, d, h, side, hb, hu) {
+  if (h && h.kShadowHit && d) { // (Kuro's shadow echo: just an extra hit — damage, hit count and a flash. It never launches, bounces, lifts or knocks down, and it leaves the juggle exactly as the real hit left it)
+    const keep = { vx: d.vx, vy: d.vy, y: d.y, state: d.state, st: d.st, stun: d.stun, rises: d.rises, ups: d.ups, bounces: d.bounces, juggle: d.juggle, jugSpent: d.jugSpent, kAllowUp: d.kAllowUp, kRose: d.kRose, kRefuseT: d.kRefuseT, extendBonus: d.extendBonus, move: d.move, airT: d.airT };
+    const r0 = base.call(this, a, d, { ...h, launch: false, bounce: false, kd: false, juggle: false, meteor: false, relaunch: false, kdVx: 0, kdVy: 0, launchVy: 0, jugVy: 0, push: 0 }, side, hb, hu);
+    if (d.hp > 0 && d.state !== 'ko') Object.assign(d, keep);
+    return r0; }
+  const r = base.apply(this, arguments);
   if (a && a.key === 'ninja' && isSpec(a) && !(h && h.kShadowHit) && (r === 'hit' || r === 'block') && a.state === 'attack' && a.move && a.move.kShadow)
     (a.kShadowQ = a.kShadowQ || []).push({ t: game.frame + KSHADOW_DELAY, h: { ...h, dmg: Math.max(1, Math.round((h.dmg || 0) * 0.5)), kShadowHit: true }, side, hb, hu });
   return r; }; }
@@ -504,7 +511,8 @@ const kuroTechDm = c => { const r = SPEC_DATA.ninja.find(x => x.c === c); return
 { const base = meterBar; meterBar = function (f, x, y, w, h, left) {
   if (!isSpec(f)) return base.apply(this, arguments);
   const seg = (w - 8) / 3;
-  for (let i = 0; i < 3; i++) { const fx = left ? x + w - (i + 1) * seg - i * 4 : x + i * (seg + 4); base.call(this, { ...f, meter: clamp(f.meter - i * 100, 0, 100) }, fx, y, seg, h, left); }
+  const m0 = f.meter; // (each bar is drawn with its own third of the meter: set and put back, instead of copying the whole fighter three times a frame)
+  try { for (let i = 0; i < 3; i++) { const fx = left ? x + w - (i + 1) * seg - i * 4 : x + i * (seg + 4); f.meter = clamp(m0 - i * 100, 0, 100); base.call(this, f, fx, y, seg, h, left); } } finally { f.meter = m0; }
   if (f.kAwake > 0) { ctx.fillStyle = `rgba(${(SPEC_CFG[f.key] || {}).aura || '170,110,255'},.9)`; const tw = w * (f.key === 'ninja' && f.kShadowN != null && SPEC_POWER.ninja.shadows ? (f.kShadowN + (f.kShadowLast ? 1 : 0)) / SPEC_POWER.ninja.shadows : f.kAwake / (f.kAwakeMax || KAWAKE)); ctx.fillRect(left ? x + w - tw : x, y + h + 3, tw, 3); }
 }; }
 
@@ -540,20 +548,21 @@ const KJ_LAUNCH = 13, KJ_HOLD = 3, KJ_LIMIT = 8, KLAUNCH_REC = 6;
 // the page's Chip, Meter and Starter columns
 // combo scaling by the hit's place in the combo: normals and strings 100% → 25%; a TECHNIQUE (anything that isn't a normal, a string or a super) used inside a combo 0.5× → 0.2×;
 // supers do their own total (spec-balance.js) and take SUPER_COMBO_K inside a combo; the power-up raises every non-super attack's HP damage 1.25× (the guard meter is not touched)
-const KSCALE = [1, 1, 0.85, 0.75, 0.65, 0.55, 0.45, 0.38, 0.3, 0.25], POWER_DMG = 1.25, POWER_DMG_TETSU = 1.5; // (Tetsu's power-up hits harder than the others': ×1.5)
+const SUP_DASH = 14; // (px per frame: the dash of a super, like the dashing techniques' 11–14)
+const KSCALE = [1, 1, 0.85, 0.75, 0.65, 0.55, 0.45, 0.38, 0.3, 0.25], POWER_DMG = 1.25, POWER_DMG_TETSU = 1.5, powerDmgOf = a => a.key === 'brawler' ? POWER_DMG_TETSU : a.key === 'ninja' ? 1 : POWER_DMG; /* (Kuro's power-up adds no damage: its shadow echoes are the extra) */ // (Tetsu's power-up hits harder than the others': ×1.5)
 const kLight = mv => !!mv && mv.normal && mv.str === 0 && !mv.inString;
-const specChip = (a, h) => { const mv = a.state === 'attack' && a.move; if (!h.dmg) return 0; const k = (mv && mv.super) || h.superHit ? 0.2 : (h.proj || (mv && !mv.normal)) ? 0.12 : 0.05; return Math.max(1, Math.round(h.dmg * k * (a.kAwake > 0 && !((mv && mv.super) || h.superHit) ? (a.key === 'brawler' ? POWER_DMG_TETSU : POWER_DMG) : 1))); };
+const specChip = (a, h) => { const mv = a.state === 'attack' && a.move; if (!h.dmg) return 0; const k = (mv && mv.super) || h.superHit ? 0.2 : (h.proj || (mv && !mv.normal)) ? 0.12 : 0.05; return Math.max(1, Math.round(h.dmg * k * (a.kAwake > 0 && !((mv && mv.super) || h.superHit) ? powerDmgOf(a) : 1))); };
 const specDmg = (a, d, h) => { const mv = a.state === 'attack' && a.move, n = d.combo || 1; if (h.noDmg) return 0;
   const sup = (mv && mv.super) || h.superHit; let k;
   if (sup) { if (mv && mv.kSupMid == null) mv.kSupMid = n > 1; k = (mv ? mv.kSupMid : n > 1) ? SPEC_DMG.SUPER_COMBO_K : 1; }
-  else { const tech = h.tech || h.proj || (mv && !mv.normal && !mv.inString); k = n < 2 ? 1 : tech ? Math.max(0.2, 0.5 - 0.04 * (n - 2)) : KSCALE[Math.min(n, KSCALE.length) - 1]; if (a.kAwake > 0) k *= a.key === 'brawler' ? POWER_DMG_TETSU : POWER_DMG; }
+  else { const tech = h.tech || h.proj || (mv && !mv.normal && !mv.inString); k = n < 2 ? 1 : tech ? Math.max(0.2, 0.5 - 0.04 * (n - 2)) : KSCALE[Math.min(n, KSCALE.length) - 1]; if (a.kAwake > 0) k *= powerDmgOf(a); }
   if (a.key === 'paladin') k *= 0.8; // (Aldric hits 20% softer: normals, techniques and supers)
   if (a.key === 'psychic') k *= sup ? (k < 1 ? 1.22 : 1) : (n < 2 ? 1.1 : 1.35); // (Lyra hits more often than anyone, so her blows count for more: +10% alone, +35% inside a combo, her supers in a combo +22%; her standalone supers keep the 40% / 25% caps)
   return Math.max(1, Math.round((h.dmg || 0) * k)); };
 { const base = applyHit; applyHit = function (a, d, h) {
   const am = a && a.meter, dm0 = d && d.meter, r = base.apply(this, arguments), dmg = (h && h.dmg) || 0;
   if (dmg && (r === 'hit' || r === 'block') && a && d) {
-    const gA = r === 'hit' ? Math.round(dmg * 0.6) : Math.max(2, Math.round(dmg * 0.08)), gD = r === 'hit' ? Math.round(dmg * 0.4) : Math.max(4, Math.round(dmg * 0.12));
+    const gA = r === 'hit' ? Math.round(dmg * 0.6 * MP_K) : Math.max(1, Math.round(dmg * 0.08 * MP_K)), gD = r === 'hit' ? Math.round(dmg * 0.4 * MP_K) : Math.max(3, Math.round(dmg * 0.12 * MP_K));
     if (isSpec(a)) a.meter = a.state === 'attack' && a.move && a.move.super ? am : Math.min(300, am + gA); // (no MP from his own super's hits)
     if (isSpec(d)) d.meter = Math.min(300, dm0 + gD);
   }

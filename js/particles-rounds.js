@@ -137,6 +137,7 @@ function updateParts() {
     if (p.vr) p.r += p.vr;
   }
   for (let i = parts.length - 1; i >= 0; i--) if (parts[i].life <= 0) parts.splice(i, 1);
+  { const cap = game.lite ? 70 : 170; if (parts.length > cap) parts.splice(0, parts.length - cap); } // (a cap on the particles: a super never floods the frame)
 }
 
 /* ================= round flow ================= */
@@ -165,7 +166,7 @@ function startRound(n) {
 }
 function resetPositions() {
   for (const f of fighters) { if (CHARS[f.key]) f.ch = CHARS[f.key]; f.possT = 0; f.aegisT = 0; f.grabLock = 0; f.btnEdge = {}; f.plateOut = false; f.poisonT = 0; f.venom = 0; f.spirit = null; f.stuckT = 0; f.freeT = 0; f.loopGuard = 0; f.repLabel = null; f.repN = 0; f.liftT = null; f.recoilT = 0; f.settleT = 0; f.stunUsed = false; f.pendingStun = 0; f.stunT = 0; f.extendBonus = 0; f.prePoss = null; f.wholeRound = false; f.wholeKind = null; } // (a fresh start: no combo counters carried over from the last one) // (a sample combo starts the salaryman unpossessed)
-  projs.length = 0; game.flood = null; game.track = null; game.advInfo = null; game.combo = null; game.routeName = null; fighters.forEach(f => { f.sorbs = []; });
+  projs.length = 0; game.flood = null; game.track = null; game.advInfo = null; game.combo = null; game.dmgCtr = null; game.routeName = null; fighters.forEach(f => { f.sorbs = []; });
   for (const f of fighters) resetFighter(f);
   fighters.forEach(updatePose);
 }
@@ -200,7 +201,7 @@ function trainingUpkeep() {
     const hurt = f.state === 'hitstun' || f.state === 'knock' || f.state === 'down' || f.state === 'getup' || f.state === 'roll' || f.state === 'slashed' || f.state === 'recover' || f.state === 'blockstun' || f.state === 'gbreak';
     f.calm = hurt ? 0 : f.calm + 1;
     if (f.calm > 40 && f.hp < 1000 && !(f.healT > 0) && f.ch.possess !== 'double') f.hp = Math.min(1000, f.hp + 10); // health comes back naturally once they're left alone (0 to full in under two seconds) — not Tanaka in double possession: it eats his health
-    if (game.mpFull && f.state !== 'attack' && f.meter < (f.ch.meterMax || 100)) f.meter = Math.min(f.ch.meterMax || 100, f.meter + 0.5); // and MP fills steadily for both (0 to full in about three seconds; M turns it off)
+    if (game.mpFull && f.state !== 'attack' && f.meter < (f.ch.meterMax || 100)) f.meter = Math.min(f.ch.meterMax || 100, f.meter + 6); // and MP refills on its own for both, to full (0 to 3 bars in under a second; M turns it off)
   }
   updateTrack();
 }
@@ -266,6 +267,7 @@ function step() {
   if (game.training && !game.demo) fdWatch();
   if (game.demo) demoUpkeep();
   if (game.combo && --game.combo.t <= 0) game.combo = null;
+  if (game.dmgCtr && --game.dmgCtr.t <= 0) game.dmgCtr = null;
   if (game.routeName && --game.routeName.t <= 0) game.routeName = null;
   if (game.phase === 'intro') {
     if (!game.demo) for (const f of fighters) if (f.key === 'salary') prePossessTick(f, game.phaseT);

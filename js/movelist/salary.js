@@ -4,97 +4,121 @@
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card salary" data-tab="salary" data-lang="en">
       <h2>TANAKA<span>Salaryman</span></h2>
-      <p class="blurb">An ordinary office worker in a suit and tie, briefcase in hand, with a tiny angel and a tiny devil riding on his shoulders. On his own he’s a plain fighter; let one of them take him over and everything changes for fifteen seconds (a timer shows over his head), then he goes back to normal.</p>
-      <p class="note"><b>His four modes</b> (v1.3.9).</p>
-      <table class="moves"><tbody>
-        <tr><td>Normal Tanaka<small><b>Strong:</b> guards on his own when he isn’t attacking; office supplies (pen, stapler, mug) from range; can call either spirit at any time. <b>Weak:</b> slow (walk 3.0), short reach, lowest damage (×1.0)..</small></td><td class="cmd">start</td></tr>
-        <tr><td>Angel (← ← + I)<small><b>Strong:</b> heals 10 HP a second, and his I and K heal him when they land (6) and more when they are guarded (14); Blessing heals him and restores his guard; double jump; eye rays that pick the right height by themselves; invincible Ascending Gaze, Seraph Dive (a high jump that flies straight at them, half the stage at most, armored on the way down), Holy Ascension that dashes in with armor. <b>Weak:</b> the lowest damage of the three spirits (×1.15)..</small></td><td class="cmd">15 s</td></tr>
-        <tr><td>Devil (← ← + K)<small><b>Strong:</b> heavy damage (×1.35); fast attacks; quick on his feet (walk 3.9); the tail reaches far. <b>Weak:</b> burns 25 HP of his own a second; nothing heals him; takes full damage..</small></td><td class="cmd">15 s</td></tr>
-        <tr><td>Angel + Devil (call the other while possessed)<small><b>Strong:</b> the most damage (×1.5); takes half damage (no armor: any hit stops him, and he can be launched); burns anyone close (10 every 0.4 s). <b>Weak:</b> can’t guard at all; far bigger, so easy to hit; burns 25 HP of his own a second (never below 1) and nothing heals him, not even training’s refill; runs on what’s left of the first possession, twice as fast (11 s if he was possessed before the round).</small></td><td class="cmd">time left ÷ 2</td></tr>
-      </tbody></table>
-      <p class="note"><b>Possess before the round.</b> During the countdown, ← ← + I (angel) or ← ← + K (devil) — online battles too — and he stays in that form <b>for the whole round</b>, with no timer (it drains about a third as much health). The double can’t be called before the round: call the other spirit during the fight, and when the double wears off he’s back in the form he chose. Double possession: he grows far bigger and takes half damage, but has no armor. <b>Supers:</b> as himself, <b>Ultimate Dogeza</b> (flat on the floor in the deepest apology, sliding at them: low hits — jump it, or guard crouching); angel, <b>Heaven’s Gate</b> (down on one knee, palms pressed together, he prays — and holy rays pour down on them); devil, <b>Hellish Frenzy</b> (a frenzy of tail strikes swinging high, mid and low — every one can be guarded, standing or crouching). Every super lands about the same damage.</p>
-      <p class="note"><b>v1.3.9.</b> As himself his attacks now do full damage, and every form’s juggles hit harder. The devil (×2.0) burns his own health five times as fast as before, and the double (×2.1) ten times as fast. A possession lasts fifteen seconds. <b>Easier commands:</b> possessed, ← ← + J picks the right version by itself — the angel’s ray goes up after someone in the air and down at someone crouching, and the devil’s tail comes down from overhead on someone crouching (the ↑ and ↓ versions still work).</p>
-      <p class="note"><b>Double possession.</b> Possessed by one, call the other (← ← + I for the angel, ← ← + K for the devil) and both take him at once: wings and halo, horns and tail. His blows grow with him: he fights with the devil’s claws and tail (everything on J and K is tail), reaching further, and they still land on someone of normal size. He can’t guard at all, so he takes only half damage — that’s his only protection: no armor, no healing, and he can be launched into a juggle; a field of holy light and hellfire burns anyone who stays close. It doesn’t restart the clock: it runs on what’s left of the first possession, twice as fast, and eats his health. <b>→ → + J Rush Hour Kick:</b> a sprint into a flying kick that launches — and takes a big bite out of a guard. <b>← ← → + J (devil):</b> after ← ←, hold → and press J — the Hell Chain grabs them, even through a guard (no damage; J + K in time breaks it).</p>
-      <p class="note"><b>Devil form: everything on J and K is his tail, and reaches further.</b> ← ← + J Tail Whip (waist height), ← ← ↑ + J Tail Hammer (he turns his back and brings it down from overhead — guard it <b>standing</b>), ← ← ↓ + J Tail Sweep (low), ← ← → + J Hell Chain (a thick tail from his belly, waist height: a grab that does no damage — it catches them even guarding and drags them in; J + K in time breaks it), → → + J Tail Lash, → → + K Tail Hook (launches), ← ← + K Soul Drain (the tail coils round them). Feints: ← ← ↓ + K Feint Sweep (he shouts to look out above and springs up, tail raised high, then comes down and slides in low — guard it <b>crouching</b>), ← ← ↑ + K Feint Hammer (he shouts to look out below and sweeps the tail low along the floor, then brings it down from overhead — guard it <b>standing</b>). <b>Angel form:</b> ← ← + J Heaven’s Gaze (a ray from his eyes, waist height), ← ← ↓ + J Humble Gaze (the ray at their feet), ← ← ↑ + J Ascending Gaze (soars out of reach, invincible, and fires down at them), ← ← → + J Seraph Dive (18F: a high jump that flies straight at them, half the stage at most; the dive is armored). <b>Himself:</b> ← ← + J Dogeza Uppercut dashes in crouched in a shining apology, then springs up; → → + K Sliding Dogeza slides in flat on the floor as a low. <b>Possession:</b> the little angel or devil grows into a full-size spirit, half again his height, and merges into him from behind.</p>
-      <p class="note"><b>Low techniques (hold ↓ with the technique; guard them crouching).</b> Himself: → → ↓ + J Wet Floor Slide (slides in feet first, knocks down), ← ← ↓ + J Spilled Coffee (a puddle they slip on). Devil form: → → ↓ + J Hell Crawl (claws low on all fours and launches), ← ← ↓ + J Tail Sweep (the tail lashes round at their ankles)</p>
-      <p class="note"><b>Office supplies (himself only).</b> ↓ + U throws a pen straight across the stage, ↓ + J lobs the stapler in an arc, and I in the air drops his coffee mug on them. <b>Angel form:</b> he can double jump and guard in the air; his air string is longer (U, U, U, U), and W during a landed air hit jumps again on his wings to keep it going.</p>
-      <p class="note"><b>Auto guard.</b> Standing still, he guards by himself in every form (except throws). Walking, attacking, or still recovering from an attack, he can be hit and punished.</p>
-      <p class="note"><b>Three forms.</b> As himself his attacks do normal damage. Possessed by the angel he does a little more (×1.15) and heals 10 HP a second. Possessed by the devil his attacks do 1.35 times the damage, but the devil eats 25 HP of his a second (it can’t finish him).</p>
-      <p class="note"><b>As himself.</b> No strong kicks: just punches, the briefcase and running away. K is a Shove and Run, and his strings end with a shove and a dash away (hit and run).</p>
-      <p class="note"><b>Theme.</b> Office overtime · slate and a red tie. An ordinary worker with an angel and a devil on his shoulders. Signatures: U, U, K Deadline Dropkick; U, U, I Promotion Uppercut (with confetti). Angel: Seraph Wing Sweep / Halo Ascension. Devil: Infernal Tail Lash / Hellgate Upper.</p>
+      <p class="blurb">An ordinary office worker in a suit and tie, briefcase in hand, with a tiny angel and a tiny devil riding on his shoulders. He fights with what an office has: business cards, a necktie, the briefcase, a stapler, a sheet of paper that cuts like a blade, the morning train. His signature is the Devil Possession: the Rush Hour Express thunders through the whole stage.</p>
+      <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every blow's hit box is his fist, foot, briefcase or palms in the pose it is struck in; each move has its own pose and footwork (scurrying in behind a business card, a plain step, a lunge, a plant) and its own paper, dust or spark on the strike.</p>
+      <p class="note"><b>Auto guard.</b> Standing still, he guards by himself (except throws). The moment he moves or attacks he can be hit like anyone else.</p>
+      <p class="note"><b>The angel and the devil.</b> They are still on his shoulders: ← ← + I calls the angel and ← ← + K the devil, in every form (the standard one and both possessed ones; calling the other one swaps the form, calling the same one renews its 10 s). Each form has its own commands. The Lv3 is the Devil Possession itself. (Double possession is off for now.)</p>
+      <p class="note"><b>Pace.</b> Light normals come out in 14–16 frames, heavy ones in 19–21; a jab of a string comes only after the one before it has recovered, so strings are steady, not a flurry.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Business Card<small>Flicks a business card like a shuriken.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Briefcase Smash<small>A big overhead swing with the briefcase.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Rush Hour Tackle<small>Barrels in and pops them up.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Sliding Dogeza<small>Throws himself flat in a full apology and slides across the floor on his belly: a low that launches them.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Hot Coffee<small>Splashes hot coffee: they’re scalded and stunned.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Dogeza Uppercut<small>Dashes in crouched in a full kneeling apology (it ducks under high attacks)… then springs up with an uppercut at mid height that lifts them.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Wet Floor Slide<small>Hold ↓ with → → + J: he slides in feet first and knocks them down (a low).</small></td><td class="cmd">→ → ↓ + J</td></tr>
-          <tr><td>Spilled Coffee<small>Hold ↓ with ← ← + J: a puddle of coffee they slip on (a low).</small></td><td class="cmd">← ← ↓ + J</td></tr>
-          <tr><td>Ascending Gaze / Tail Hammer<small>Hold ↑ with ← ← + J. Only with the angel (Ascending Gaze) or the devil (Tail Hammer); as himself it is the Dogeza Uppercut.</small></td><td class="cmd">← ← ↑ + J</td></tr>
-          <tr><td>Seraph Dive / Hell Chain<small>Hold → after ← ← and press J. Only with the angel (Seraph Dive) or the devil (Hell Chain); as himself it is the Dogeza Uppercut.</small></td><td class="cmd">← ← → + J</td></tr>
-          <tr><td>Angel Possession<small>With a cut-in the angel dives into him. He stands still in prayer, a halo over his head and his fists glowing with light, and he can double jump. He fights hit and away: strike, then step back. Divine Jab (→ → + U), Halo Fist stuns them (→ → + I), Angel Glide (→ → + J), Holy Ascension (→ → + K), Blessing heals (← ← + U), Holy Ward reflects (← ← + I), Feather Step backs away untouchable (← ← + J), ← ← + K switches to the devil. His strings stun instead of knocking down. Super: Heaven’s Gate.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Devil Possession<small>With a cut-in the devil takes over. He drops into a low, beastly crouch, moves faster and his normal attacks and strings come out faster; he fights wild and lures them in. Beast Lunge (→ → + U), Savage Maul, a flurry of claws (→ → + I), Shadow Claw (→ → + J), Demon Uppercut (→ → + K), Beckon: “come here~”, attack him and he mauls you back (← ← + U), Hell Chain grabs them, even guarding (← ← → + J; J + K breaks it), feints on ← ← ↓ + K and ← ← ↑ + K, Soul Drain grab heals him (← ← + K), ← ← + I switches to the angel. Super: Hellish Frenzy.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr class="super"><td>Super: Ultimate Dogeza<small>Flat on the floor in the deepest apology ever made, he slides at them — low hits, again and again. Jump it, or guard crouching.</small></td><td class="cmd">U + J</td></tr>
+          <tr><td>Business Card Jab<small>High. 15F · −3 guarded · +4 on hit. A business card held out at their face as he scurries in, papers fluttering.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Shin Kick<small>Low. 16F · −6 guarded · +2 on hit. A kick at the shin.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Briefcase Swing<small>Mid. 20F · −10 guarded · knockdown. The briefcase over his shoulder, then down through them.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Rush Shove<small>Mid. 21F · −12 guarded · +1 on hit. A lunging shove with both hands.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Pen Stab<small>Mid. 14F · −2 guarded · +4 on hit. A pen stabbed out from a crouch.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Stapler Smack<small>Low. 15F · −5 guarded · +3 on hit. The stapler smacked at the shin.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Overtime Uppercut<small>Mid. 19F · −16 guarded · launches. A fist from the floor, for a promotion.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Briefcase Trip<small>Low. 20F · −13 guarded · knockdown. The briefcase swept along the floor at their feet.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Air Card Flick / Air Knee / Air Briefcase Drop / Air Heel Kick<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
+          <tr><td>Briefcase Meteor<small>Mid. The briefcase driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Express Dive<small>Mid. A diving kick from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Business Card<small>Mid. 16F · +6 guarded · +10 on hit. A business card flung flat across the stage; long hit-stun and guard-stun, so he is ahead after it. 32.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Stapler Toss<small>Mid. 22F · +8 guarded · +12 on hit. The office stapler lobbed in an arc. 46.</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Paper Cut Dash<small>High. 22F · −10 guarded · knockdown. A crouched run across the stage, a sheet of paper held out like a blade.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Briefcase Smash<small>Mid, overhead. 28F · −14 guarded · launches. A desperate leap, the briefcase brought down.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Wet Floor Slide<small>Low. 24F · −13 guarded · bounces them. He sets down a sign and slips past it, feet first.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Rush Hour Kick<small>Mid. 26F · −15 guarded · knockdown. "I'm late!" A sprint and a flying kick.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr class="super"><td>Angel Possession (1 bar)<small>The little angel rises off his shoulder, grows behind him and steps into him (a long, unguarded call; MP 100). For 10 s: his guard meter refills fast, guarding costs half, every blow that lands heals 3 HP, he takes 15% less (and deals 10% less) — and his commands change: → → + U Divine Jab, → → + I Halo Fist, → → + J Angel Glide, → → + K Holy Ascension, ← ← + U Blessing, ← ← + I Holy Ward, ← ← + J Heaven’s Gaze; ← ← + K calls the devil instead. His heavy punch is the Holy Palm.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr class="super"><td>Devil Possession (1 bar)<small>The little devil rises off his shoulder, grows behind him and steps into him (a long, unguarded call; MP 100). For 10 s: every blow does 30% more and is 2 frames less punishable on guard, but he takes 15% more — and his commands change: → → + U Beast Lunge, → → + I Savage Maul, → → + J Tail Lash, → → + K Tail Hook, ← ← + U Beckon, ← ← + J Tail Whip, ← ← + K Soul Drain; ← ← + I calls the angel instead. His heavy punch is the Hellclaw.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Dogeza Uppercut<small>Mid. 22F · −14 guarded · launches. He dashes in bowed low in a full apology... then springs up with an uppercut.</small></td><td class="cmd">← → + K</td></tr>
+          <tr class="super"><td>Overtime (power-up, 1 bar)<small>A long, unguarded gathering (56F): a can of coffee, a hit stops it. For 10 s he has a contract with both: the angel mends him (his guard meter refills fast, each guarded hit costs him half as much, every blow that lands heals 4) and the devil drives every blow (2 frames less punishable on guard, and all his blows do 1.25× damage; the guard meter is not changed). A halo shows over his head, hellfire at his feet.</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr><td>Rush Hour Charge (35% guard meter)<small>Mid. 15F · 0 guarded (not minus) · launches (60). A shoulder charge that costs guard meter, not MP. Armored from the first frame through the hit. Can be thrown out of any recovery, a walk or a dash, but not out of hit-stun or guard-stun. It runs up to 280 px at one steady speed, however far they are (the further, the later it comes out), with little recovery after.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Grab<small>Cannot be guarded. Drops the briefcase, rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
+          <tr class="super"><td>Lv2: Paperwork Avalanche (2 bars)<small>A stack of paper heaved into the air, five flurries of cuts, then the desk comes down. 245 damage (the last counts double); 0.45× inside a combo (about 112). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3: Devil Possession: Rush Hour Express (3 bars)<small>The devil takes him, the platform shakes, and the Rush Hour Express thunders through the whole stage, carriage after carriage: eight hits, then the last one. About 395 damage (the last counts double); about 180 inside a combo. Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
-      <button class="pill watch" data-watch="salary">▶ Watch Tanaka’s combos</button>
-      <p class="note">Possession lasts fifteen seconds; when it runs out he’s an ordinary salaryman again and the little angel and devil are back on his shoulders.</p>
-      <p class="note"><b>Combo strings.</b> As himself, U, U, U, U, K: briefcase swing, necktie whip, shoulder bump, commuter kick (I launches with a briefcase upper). Possessed by the angel: wing slap, halo chop, feather palm, heaven kick. By the devil: hellclaw, horn butt, tail whip, brimstone kick. Each form has its own juggle and air moves too.</p>
-          <p class="note"><b>In mid-air.</b> In a juggle, U, U, I relaunches and U, U, K finishes with moves different from the ground string (briefcase lift, necktie whip, elevator uppercut, paperwork storm kick). Jumping after them, U, U, I and U, U, K become: air briefcase, air tie whip, air paper storm, briefcase meteor.</p>
-      <h3>Max combos</h3>
+      <h3>Strings</h3>
+      <p class="note">Press the next button while the previous hit is coming out. Guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>9. Max combo: lift, bounce, lift<small>↓ + I, U, W, U, ↓ + K (Meteor Knee), U, I (Elevator Uppercut), K.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Panic Shove<small>Business Card Jab, Necktie Flick (15F · −4), Briefcase Bump (−4), Hip Check (−6), Panic Shove. Last hit 20F · −18 guarded · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>Promotion Uppercut<small>Business Card Jab, … , Promotion Uppercut. 19F · −14 guarded · launches. Leads into juggles.</small></td><td class="cmd">U, I / U, U, I</td></tr>
+          <tr><td>Deadline Dash<small>A sprinting shove, papers flying. 22F · −18 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>Heel Stomp / Briefcase Sweep<small>Low. J, J (14F · −6), then K: Briefcase Sweep 20F · −16 guarded · knockdown. J, K goes straight to the sweep.</small></td><td class="cmd">J, J, K</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots 32 and 46). Supers: 395 / 245 alone, about 180 / 112 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
+      <p class="note"><b>Cancels.</b> U, J, I, K, ↓ + U, ↓ + J, ↓ + I, ↓ + K cancel into any technique or a super on hit; string finishers cancel into a super.</p>
+      <p class="note"><b>Juggles.</b> A launch gives a juggle: U, U, K (Briefcase Lift, Necktie Whip, the Paperwork Storm); I in a juggle is the Elevator Uppercut, which lifts again. At most 2 launches and 2 bounces per combo.</p>
+      <button class="pill watch" data-watch="salary">▶ Watch Tanaka’s combos</button>
+      <h3>25 samples</h3>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>1–5. Strings and launchers<small>The five-hit string, Promotion Uppercut, Overtime Uppercut, Deadline Dash, the low string.</small></td><td class="cmd">see note</td></tr>
+          <tr><td>6–12. Techniques and cancels<small>Paper Cut Dash, Briefcase Smash, Wet Floor Slide, Rush Hour Kick, Dogeza Uppercut, Briefcase Swing into Briefcase Smash, Rush Shove into Dogeza Uppercut.</small></td><td class="cmd"></td></tr>
+          <tr><td>13–18. Shots, parries, tackle<small>Business Card, Stapler Toss, Angel Possession, Angel’s Ward, Devil Possession, Rush Hour Charge.</small></td><td class="cmd"></td></tr>
+          <tr><td>19–25. Power-up, supers, grab, max combos<small>Overtime, Paperwork Avalanche, Rush Hour Express, Briefcase Smash into Express, Grab, lift·lift·bounce, bounce·lift.</small></td><td class="cmd"></td></tr>
         </tbody>
       </table></div>
     </article>
     <article class="card salary" data-tab="salary" data-lang="ja" hidden>
       <h2>田中<span>サラリーマン</span></h2>
-      <p class="blurb">スーツにネクタイ、手には書類カバン。両肩には小さな天使と小さな悪魔。素の田中は普通の戦い方だが、どちらかに憑依されると15秒間すべてが変わり（頭上に残り時間）、時間が切れると普通の人間に戻る。</p>
-      <p class="note"><b>4つの姿</b>（v1.3.9）。</p>
-      <table class="moves"><tbody>
-        <tr><td>素の田中<small><b>強み：</b>攻撃していない時は自動でガード。文房具（ペン・ホッチキス・マグカップ）で遠距離攻撃。いつでも天使・悪魔を呼べる。<b>弱み：</b>動きが遅い（歩き3.0）、リーチが短い、攻撃力が最も低い（×1.0）。</small></td><td class="cmd">開始時</td></tr>
-        <tr><td>天使（←←+I）<small><b>強み：</b>1秒に10回復。IとKが当たると回復（6）、ガードされるとさらに多く回復（14）。祝福で体力とガードゲージが回復。二段ジャンプ。高さを自動で合わせる目の光線。無敵の昇天の眼差し、高く跳んで相手へまっすぐ飛ぶセラフダイブ（最大で画面の半分、降下中はアーマー）、アーマーで突進する昇天のアッパー。<b>弱み：</b>3つの憑依の中で攻撃力が最も低い（×1.15）。</small></td><td class="cmd">15秒</td></tr>
-        <tr><td>悪魔（←←+K）<small><b>強み：</b>攻撃力が高い（×1.35）。攻撃が速い。足が速い（歩き3.9）。尻尾のリーチが長い。<b>弱み：</b>自分の体力が1秒に25減る。回復手段はない。受けるダメージは普通。</small></td><td class="cmd">15秒</td></tr>
-        <tr><td>天使＋悪魔（憑依中にもう一方を呼ぶ）<small><b>強み：</b>攻撃力が最も高い（×1.5）。受けるダメージ半分（アーマーなし：どの攻撃でも止まり、打ち上げられる）。近くの相手を焼く（0.4秒ごとに10）。<b>弱み：</b>ガードが一切できない。体が大きく当たりやすい。自分の体力が1秒に25減り（1未満にはならない）、トレーニングの自動回復も含め回復手段はない。1回目の憑依の残り時間を2倍速で使う（ラウンド前の憑依からなら11秒）。</small></td><td class="cmd">残り時間÷2</td></tr>
-      </tbody></table>
-      <p class="note"><b>ラウンド前の憑依。</b>カウントダウン中に←←+I（天使）か←←+K（悪魔）（オンライン対戦でも）。そうすると<b>そのラウンドの間ずっと</b>その姿で戦う（残り時間の表示なし。体力の消耗は約3分の1）。二重憑依はラウンド前にはできない：対戦中にもう一方を呼ぶと二重憑依になり、終わるとラウンド前に選んだ姿に戻る。二重憑依ではずっと大きくなり、受けるダメージは半分だが、アーマーはない。<b>超必殺技：</b>素の田中は<b>究極の土下座</b>（床に伏して全力で謝りながら滑り込む：下段。ジャンプかしゃがみガード）。天使は<b>天国の門</b>（片膝をつき手を合わせて神に祈ると、聖なる光が相手に降り注ぐ）。悪魔は<b>地獄の乱舞</b>（尻尾を上・中・下へ振り回す乱れ打ち。立ち・しゃがみどちらのガードでも防げる）。どの超必殺技もほぼ同じダメージ。</p>
-      <p class="note"><b>v1.3.9。</b>素の田中の攻撃は100%のダメージに、どの姿でも空中追撃が強く。悪魔（×2.0）が削る自分の体力は以前の5倍、二重憑依（×2.1）は10倍に。憑依は15秒続く。<b>コマンドを簡単に：</b>憑依中の←←+Jは状況に合わせて自動で変わる。天使の光線は空中の相手には上へ、しゃがんだ相手には足元へ。悪魔の尻尾はしゃがんだ相手には頭上から振り下ろす（↑・↓のコマンドもそのまま使える）。</p>
-      <p class="note"><b>二重憑依。</b>片方に憑依されている間にもう片方を呼ぶ（天使は←←＋I、悪魔は←←＋K）と、両方が同時に宿る：翼と輪、角と尻尾。攻撃も体と一緒に大きくなる：悪魔の爪と尻尾で戦い（J・Kはすべて尻尾）、リーチが長く、普通の大きさの相手にもしっかり当たる。ガードは一切できない（そのため受けるダメージは半分。守りはそれだけで、アーマーも回復もなく、打ち上げられてコンボされる）。近くにいる相手は聖なる光と地獄の炎の場に焼かれる。時間はリセットされず、1回目の憑依の残り時間を2倍速で使い、体力も削られる。<b>→→＋J ラッシュアワーキック：</b>全力疾走から飛び蹴りで打ち上げる。ガードの上からも大きく削る。<b>←←→＋J（悪魔）：</b>←←のあと→を押しながらJ。地獄の鎖で掴む（ガードされても掴む。ダメージなし。J＋Kで抜けられる）。</p>
-      <p class="note"><b>悪魔憑依：J・Kの技はすべて尻尾、リーチも長い。</b>←←＋J 尻尾ムチ（中段）、←←↑＋J 尻尾ハンマー（背を向けて頭上から振り下ろす：<b>立ちガード</b>で防ぐ）、←←↓＋J 尻尾払い（下段）、←←→＋J 地獄の鎖（腹から出る太い尻尾、中段。ダメージのないつかみ技：ガードしていても捕まえて引き寄せる。間に合えばJ＋Kで外せる）、→→＋J 尻尾ラッシュ、→→＋K 尻尾フック（打ち上げ）、←←＋K 魂吸い（尻尾で巻き取る）。フェイント：←←↓＋K フェイント払い（「上だ！」と叫んで尻尾を高く掲げて跳び上がり、着地して低く滑り込む：<b>しゃがみガード</b>で防ぐ）、←←↑＋K フェイント叩き（「下だ！」と叫んで尻尾を低く払い、頭上から振り下ろす：<b>立ちガード</b>で防ぐ）。<b>天使憑依：</b>←←＋J 天の眼差し（目からの光線、中段）、←←↓＋J 謙虚な眼差し（足元への光線）、←←↑＋J 昇天の眼差し（無敵で舞い上がり、上から撃つ）、←←→＋J セラフダイブ（18F。高く跳んで相手へまっすぐ飛ぶ。最大で画面の半分。急降下はアーマー）。<b>素の田中：</b>←←＋J 土下座アッパーは土下座の姿勢でしゃがんだまま突っ込んで跳ね起きる。→→＋K 滑り土下座は床に伏して滑り込む下段攻撃に。<b>憑依：</b>小さな天使・悪魔が田中の1.5倍の大きさの本物の姿になり、背後から田中に宿る。</p>
-      <p class="note"><b>下段の技（技のコマンドに↓を加える。しゃがみガードで防ぐ）。</b>素の田中：→→↓＋J 濡れた床スライド（足から滑り込んでダウン）、←←↓＋J こぼれたコーヒー（滑る水たまり）。悪魔憑依：→→↓＋J 地獄這い（四つん這いで足元を裂き、打ち上げる）、←←↓＋J 尾払い（尻尾で足元をなぎ払う）。</p>
-      <p class="note"><b>文房具投げ（素の田中のみ）。</b>↓＋Uでペンを投げ、↓＋Jでホッチキスを放物線で投げ、空中でIを押すとマグカップを落とす。<b>天使憑依：</b>二段ジャンプと空中ガードができ、空中の連撃が長い（U、U、U、U）。空中攻撃のヒット中にWで翼の二段ジャンプをしてコンボを続けられる。</p>
-      <p class="note"><b>オートガード。</b> どの姿でも、静かに立っているときは自動でガードする（投げ以外）。歩いている、攻撃中、攻撃後の戻りの間は当たり、反撃される。</p>
-      <p class="note"><b>3つの姿。</b> 素の田中は通常の攻撃力。天使憑依では攻撃力が少し上がり（×1.15）、1秒に10回復。悪魔憑依では攻撃力1.35倍だが、悪魔が1秒に25体力を奪う（それで倒れることはない）。</p>
-      <p class="note"><b>素の田中。</b> 強いキックはなく、パンチとカバンと逃げ足だけ。Kは押しのけて逃げる「シーブ＆ラン」、連続技も押しのけて走って逃げる（ヒット＆ラン）。</p>
-      <p class="note"><b>テーマ.</b> 残業のオフィス・灰青と赤いネクタイ。両肩に天使と悪魔を乗せた普通の会社員。決め技：U、U、K「締め切りドロップキック」／U、U、I「昇進アッパー」（紙吹雪つき）。天使：熾天使の翼払い／天使の輪の昇天。悪魔：地獄のしっぽ打ち／地獄門アッパー。</p>
+      <p class="blurb">スーツにネクタイ、カバンを提げた平凡な会社員。両肩には小さな天使と小さな悪魔。オフィスにあるもので戦う：名刺、ネクタイ、カバン、ホッチキス、刃のように切れる紙、そして朝の電車。必殺技は悪魔憑依：ラッシュアワー急行が画面全体を駆け抜ける。</p>
+      <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。すべての攻撃の当たり判定は、その技のポーズでの拳・足・カバン・手のひら。技ごとに専用のポーズと足運び（名刺を差し出してちょこちょこ踏み込む、ふつうの一歩、突っ込み、踏みしめ）と、命中時の紙・砂ぼこり・火花がある。</p>
+      <p class="note"><b>オートガード。</b> 静かに立っているときは自動でガードする（投げ以外）。動いたり攻撃した瞬間は普通に当たる。</p>
+      <p class="note"><b>天使と悪魔。</b> 両肩にいる。←←+Iで天使、←←+Kで悪魔を呼ぶ（通常でも憑依中でも常に同じ。別の方を呼ぶと切り替わり、同じ方なら10秒に延長）。憑依中は技のコマンドが入れ替わる。Lv3は悪魔憑依そのもの。（二重憑依は一時廃止）</p>
+      <p class="note"><b>テンポ。</b> 弱攻撃の発生は14〜16フレーム、強攻撃は19〜21フレーム。連携の弱攻撃は前の一撃の硬直が終わってから出るので、乱打ではなく落ち着いた連携になる。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>名刺手裏剣<small>名刺を手裏剣のように飛ばす。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>カバン叩き<small>書類カバンを大きく振り下ろす。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>満員電車タックル<small>突っ込んで浮かせる。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>滑り土下座<small>床に伏して全力で謝りながら腹ばいで滑り込む下段攻撃。打ち上げる。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>熱いコーヒー<small>熱いコーヒーをかけて、やけどで気絶。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>土下座アッパー<small>しゃがんで土下座の姿勢のまま突っ込み（上段攻撃をくぐる）…からの跳ね起きアッパー（中段）で浮かせる。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>濡れた床スライド<small>→→＋Jに↓を加える：足から滑り込んでダウンさせる（下段）。</small></td><td class="cmd">→ → ↓ + J</td></tr>
-          <tr><td>こぼれたコーヒー<small>←←＋Jに↓を加える：滑るコーヒーの水たまり（下段）。</small></td><td class="cmd">← ← ↓ + J</td></tr>
-          <tr><td>昇天の眼差し／尾ハンマー<small>←←＋Jに↑を加える。天使（昇天の眼差し）か悪魔（尾ハンマー）の時だけ。素の田中では土下座アッパーになる。</small></td><td class="cmd">← ← ↑ + J</td></tr>
-          <tr><td>セラフダイブ／地獄の鎖<small>←←のあと→を押しながらJ。天使（セラフダイブ）か悪魔（地獄の鎖）の時だけ。素の田中では土下座アッパーになる。</small></td><td class="cmd">← ← → + J</td></tr>
-          <tr><td>天使憑依<small>カットインとともに天使が飛び込む。祈りの姿勢で静かに構え、頭に天使の輪、拳は光に包まれ、二段ジャンプができる。ヒット＆アウェイ：打って一歩下がる。神の拳（→→+U）、光輪の拳で気絶（→→+I）、天使の滑空（→→+J）、聖なる昇天（→→+K）、祝福で回復（←←+U）、聖なる守りで反射（←←+I）、羽根の後退で無敵の後退（←←+J）、←←+Kで悪魔に交代。連続技はダウンではなく気絶。超必殺技：天国の門。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>悪魔憑依<small>カットインとともに悪魔が乗り移る。獣のように低く構え、動きも通常技・連続技も速くなる。荒々しく戦い、相手をおびき寄せる。獣の跳びかかり（→→+U）、野蛮な引き裂き（→→+I）、影の爪（→→+J）、悪魔のアッパー（→→+K）、手招き「おいで～」：攻撃してきたら反撃で引き裂く（←←+U）、地獄の鎖で掴む（←←→+J。ガードされても掴み、J+Kで抜けられる）、←←↓+K・←←↑+Kはフェイント、魂吸いのつかみで回復（←←+K）、←←+Iで天使に交代。超必殺技：地獄の乱舞。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr class="super"><td>超必殺技：究極の土下座<small>床に伏して全力で謝りながら滑り込み、下段を連続で当てる。ジャンプかしゃがみガードで。</small></td><td class="cmd">U + J</td></tr>
+          <tr><td>名刺ジャブ<small>上段。15F・ガード−3・ヒット+4。名刺を相手の顔の前に差し出しながらちょこちょこ踏み込む。書類が舞う。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>すね蹴り<small>下段。16F・ガード−6・ヒット+2。すねへの蹴り。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>カバン振り<small>中段。20F・ガード−10・ダウン。肩越しに構えたカバンを振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>体当たりプッシュ<small>中段。21F・ガード−12・ヒット+1。両手で突き飛ばす踏み込みの押し。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>ペン突き<small>中段。14F・ガード−2・ヒット+4。しゃがんだまま突き出すペン。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>ホッチキス殴り<small>下段。15F・ガード−5・ヒット+3。すねへのホッチキス。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>残業アッパー<small>中段。19F・ガード−16・打ち上げ。昇進をかけて床から振り上げる拳。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>カバン足引っかけ<small>下段。20F・ガード−13・ダウン。床を這うように払うカバン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>空中名刺弾き／空中膝／空中カバン落とし／空中かかと蹴り<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
+          <tr><td>カバン流星<small>中段。空中からカバンを突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
+          <tr><td>急行ダイブ<small>中段。空中からの急降下キック：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
+          <tr><td>名刺手裏剣<small>中段。16F・ガード+6・ヒット+10。名刺が画面を真っ直ぐ飛ぶ。のけぞり・ガード硬直が長く、当たったあとは田中が有利。32。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>ホッチキス投げ<small>中段。22F・ガード+8・ヒット+12。オフィスのホッチキスを山なりに投げる。46。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>ペーパーカットダッシュ<small>上段。22F・ガード−10・ダウン。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>カバン叩き<small>中段（頭上から）。28F・ガード−14・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>濡れた床スライド<small>下段。24F・ガード−13・バウンド。看板を置いて、そのまま足から滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>ラッシュアワーキック<small>中段。26F・ガード−15・ダウン。「遅刻だ！」全力疾走からの飛び蹴り。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr class="super"><td>天使憑依（1ゲージ）<small>肩の小さな天使が舞い上がり、背後で大きくなって彼に入り込む（長く無防備な呼び出し、MP100）。10秒間：ガードゲージが素早く回復し、ガードで減る量は半分、攻撃が当たるたびに3回復し、受けるダメージが15%減る（与えるダメージも10%減）。さらに技が入れ替わる：→→+U 神聖ジャブ、→→+I 光輪拳、→→+J 天使の滑空、→→+K 聖なる上昇、←←+U 祝福、←←+I 聖なる結界、←←+J 天の眼差し。←←+Kで代わりに悪魔を呼ぶ。強パンチは聖掌。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr class="super"><td>悪魔憑依（1ゲージ）<small>肩の小さな悪魔が舞い上がり、背後で大きくなって彼に入り込む（長く無防備な呼び出し、MP100）。10秒間：攻撃のダメージが30%増え、ガードされても2フレ有利になるが、受けるダメージが15%増える。さらに技が入れ替わる：→→+U 獣の突進、→→+I 蛮爪、→→+J 尾の連打、→→+K 尾の鉤打ち、←←+U 手招き、←←+J 尾の鞭、←←+K 魂吸い。←←+Iで代わりに天使を呼ぶ。強パンチは地獄爪。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>土下座アッパー<small>中段。22F・ガード−14・打ち上げ。深々と頭を下げたまま駆け寄り…跳ね起きてアッパー。</small></td><td class="cmd">← → + K</td></tr>
+          <tr class="super"><td>残業（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）：缶コーヒーをあおる。10秒間、二人と契約する：天使が彼を癒し（ガードゲージが素早く回復、ガードの消耗は半分、当てるたびに4回復）、悪魔が全ての攻撃を後押しする（技はガードされても2フレーム軽くなり、全ての攻撃が1.25倍のダメージ。ガードゲージは変わらない）。頭上に光の輪、足元に地獄の炎。</small></td><td class="cmd">パンチ + キック</td></tr>
+          <tr><td>満員電車タックル（ガードゲージ35%）<small>中段。15F・ガード0（不利なし）・打ち上げ（60）。MPではなくガードゲージを使う肩からのタックル。最初から当たるまでアーマー付き。攻撃後の隙・歩き・ダッシュからでも出せるが、のけぞり・ガード硬直中は不可。走る速さは距離に関係なく一定で、最大280px。技後の硬直も短い。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>つかみ<small>ガード不能。カバンを放り出して駆け寄り、掴んで投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
+          <tr class="super"><td>Lv2超必殺技：書類雪崩（2ゲージ）<small>書類の山を放り上げ、五連の紙の刃、最後に机を叩きつける。245ダメージ（最後は2倍）、コンボ中は0.45倍（約112）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3超必殺技：悪魔憑依・ラッシュアワー急行（3ゲージ）<small>悪魔が乗り移り、ホームが揺れ、満員の急行が画面全体を駆け抜ける：8両、そして最後の一撃。約395ダメージ（最後は2倍）、コンボ中は約180。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
-      <button class="pill watch" data-watch="salary">▶ 田中のコンボを見る</button>
-      <p class="note">憑依は15秒。時間が切れると普通のサラリーマンに戻り、小さな天使と悪魔が肩に戻ってくる。</p>
-      <p class="note"><b>連続技。</b> 素の田中はU、U、U、U、K：カバン振り・ネクタイ鞭・肩当て・通勤キック（Iでカバンアッパー）。天使憑依：翼打ち・天使の輪チョップ・羽根掌・天国キック。悪魔憑依：地獄の爪・角の頭突き・しっぽ打ち・硫黄キック。空中追撃と空中技もそれぞれ違う。</p>
-          <p class="note"><b>空中。</b> 空中追撃では、U、U、Iで再打ち上げ、U、U、Kで締める地上とは違う技（カバン上げ、ネクタイ鞭、エレベーターアッパー、書類嵐キック）。ジャンプして追うと、U、U、IとU、U、Kは：空中カバン、空中ネクタイ、空中書類嵐、カバン隕石。</p>
-      <h3>最大コンボ</h3>
+      <h3>連続技</h3>
+      <p class="note">前の技が出ている間に次のボタンを押す。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>9. 最大コンボ：打ち上げ・バウンド・打ち上げ<small>↓+I、U、W、U、↓+K（流星膝）、U、I（エレベーターアッパー）、K。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>慌てた突き飛ばし<small>名刺ジャブ、ネクタイ払い（15F・−4）、カバン押し（−4）、ヒップチェック（−6）、慌てた突き飛ばし。最後は20F・ガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>昇進アッパー<small>名刺ジャブ、…、昇進アッパー。19F・ガード−14・打ち上げ。空中コンボへ。</small></td><td class="cmd">U, I / U, U, I</td></tr>
+          <tr><td>締め切りダッシュ<small>全力疾走の突き飛ばし、書類が舞う。22F・ガード−18・ダウン。</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>かかと踏み／カバン足払い<small>下段。J、J（14F・−6）、K：カバン足払い 20F・ガード−16・ダウン。J、Kなら直接足払い。</small></td><td class="cmd">J, J, K</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具32と46）。超必殺技は単発395／245、コンボ中は約180／112。コンボ中の必殺技は0.5倍から0.2倍。HPは1000。</p>
+      <p class="note"><b>キャンセル。</b> U、J、I、K、↓+U、↓+J、↓+I、↓+Kはヒット時に必殺技か超必殺技へ、連携の締めは超必殺技へキャンセルできる。</p>
+      <p class="note"><b>空中追撃。</b> 打ち上げ後はU、U、K（カバン持ち上げ、ネクタイ打ち、書類の嵐）。空中追撃中のIはエレベーターアッパー（再び打ち上げる）。打ち上げは2回、バウンドは2回まで。</p>
+      <button class="pill watch" data-watch="salary">▶ 田中のコンボ見本を見る</button>
+      <h3>25の見本</h3>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>1〜5. 連携と打ち上げ<small>5ヒット連携、昇進アッパー、残業アッパー、締め切りダッシュ、下段連携。</small></td><td class="cmd">注を参照</td></tr>
+          <tr><td>6〜12. 必殺技とキャンセル<small>ペーパーカットダッシュ、カバン叩き、濡れた床スライド、ラッシュアワーキック、土下座アッパー、カバン振りからカバン叩き、体当たりから土下座アッパー。</small></td><td class="cmd"></td></tr>
+          <tr><td>13〜18. 飛び道具・受け流し・タックル<small>名刺手裏剣、ホッチキス投げ、天使憑依、天使の結界、悪魔憑依、満員電車タックル。</small></td><td class="cmd"></td></tr>
+          <tr><td>19〜25. パワーアップ・超必殺技・つかみ・最大コンボ<small>残業、書類雪崩、ラッシュアワー急行、カバン叩きから急行、つかみ、打ち上げ・打ち上げ・バウンド、バウンド・打ち上げ。</small></td><td class="cmd"></td></tr>
         </tbody>
       </table></div>
     </article>
