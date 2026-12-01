@@ -4,6 +4,13 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.6.5', date: '2026-12-02', notes: [
+    { g: 'システム', items: [
+      'ガード：下段攻撃はしゃがみガード（後ろ＋下）でしか防げないように戻した。立ちガード（後ろを入れる・後ろに歩く）では下段を食らう。空中から↓+Uの急降下攻撃も下段',
+      'スマホ・タブレット：Oボタン（パンチ＋キックを1ボタンで：パワーアップ・タックル・超必殺技）とGRABボタン（UとIの同時押し：投げ）を追加。ボタンは U I / J K / O GRAB の並びで、それぞれの下に小さく説明を表示',
+      '操作説明：ガードと下段攻撃、スマホの操作、急降下攻撃の説明を新しいルールに合わせて更新',
+    ] },
+  ] },
   { v: '1.6.4', date: '2026-12-02', notes: [
     { g: 'キャラ', items: [
       'カッパ：パワーアップは満ち潮（遠くから攻撃すると泳いで近づき、攻撃が毒を与える。毒では倒れない）。←←+Iは甲羅スピンダッシュ（↓でキャンセル、連続2回まで）',
