@@ -31,7 +31,7 @@ function spawnClone(f, sup, idx, dmg, lvl, near) { // (dmg: a super's own damage
 }
 const ARMY_LAST = { dmg: 160, kd: true, kdVx: 10, kdVy: 9, hitstop: 14, w: 34, gMul: 0.3 }; // Shadow Army's last clone: a heavy kick that knocks them away — from behind, back toward Kuro
 const ARMY_SWEEP = { ...ARMY_LAST, kdVx: 3, kdVy: 5 }; // (low: it sweeps their feet out — they drop where they stand)
-function spawnDiveClone(f, overhead) { // the Shadow Army finisher drops from above (overhead: guard it standing)
+function spawnDiveClone(f, overhead) { // the Shadow Army finisher drops from above (overhead: coming down from above makes it a low — guard it crouching)
   const o = other(f), close = Math.abs(o.x - f.x) < 240; // up close, it bounces them back toward Kuro so he can keep the combo going
   projs.push({ id: ++serial, type: 'clone', owner: f, x: o.x, y: 0, yOff: f.move && f.move.dodge ? 420 : Math.max(200, o.y + 120), fall: true, fallSp: f.move && f.move.dodge ? 10 : 18, /* (on its own it comes down slowly: time to see it) */ vx: 0, vy: 0, w: 34, h0: 0, h1: 120, // (it starts high: its shadow on the floor gives time to dash away)
     dmg: overhead ? 110 : 85, stun: 24, bstun: 16, push: 3, kd: !close, kdVx: 9, kdVy: 10, launch: close, launchVy: 12, bounce: close, endOwner: close,
