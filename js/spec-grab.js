@@ -45,3 +45,11 @@ for (const key of ['ninja', 'brawler', 'staff', 'psychic']) specGrabAdd(key);
     mv.kFeint = true; mv.kFeintMf = f.mf; mv.kFeintX = f.x; mv.startup = Math.min(mv.startup, f.mf + 8); mv.active = 0; mv.recovery = 4; mv.hitbox = null; mv.kArm = null; mv.armor = null; sfx('draw');
     mv.poseFn = (f2, mf) => lerpPose(POSES.crouch, POSES.idle, ease(clamp((mf - mv.kFeintMf) / 8, 0, 1))); }
   const r = base.apply(this, arguments); if (mv && mv.kFeint) { mv.hitbox = null; f.x = mv.kFeintX; f.vx = 0; } return r; }; }
+
+// Tetsu's ← ← + I (Qi Wave) stuns whoever it hits: one caught in the air (a jump-in) is stunned as soon as they land instead of lying down
+{ const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments);
+  if (r === 'hit' && a.key === 'brawler' && h && h.label === 'Qi Wave' && d.state === 'knock' && d.combo <= 1) d.qiStun = h.stunT || 55;
+  return r; }; }
+{ const base = update; update = function (f, o, inp) { if (f.qiStun && f.state === 'down' && f.y <= 0 && f.hp > 0) { const T = f.qiStun; f.qiStun = 0; setState(f, 'stunned'); f.stunT = T; f.stunKind = 'shock'; f.stunUsed = true; f.st0 = ++serial; }
+  else if (f.qiStun && (f.state === 'stand' || f.state === 'getup' || f.ko)) f.qiStun = 0;
+  return base.apply(this, arguments); }; }

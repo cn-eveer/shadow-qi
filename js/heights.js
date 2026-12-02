@@ -24,7 +24,7 @@ const HEIGHTS = {
     'Low Kick': 'low', // ↓ + J
     'Sweep': 'low', // ↓ + K
     'Low Punch': 'mid', // ↓ + U
-    'Lightning Ball': 'high', // ← ← + I
+    'Lightning Ball': 'mid', // ← ← + I
     'Vanish Slide': 'low', // ← ← + J
     'Vanish Drop Kick': 'high', // ← ← + K
     'Fire Breath': 'high', // ← ← + U
@@ -57,6 +57,7 @@ const HEIGHTS = {
     'Qi Palm': 'mid', // I
     'Light Kick': 'low', // J
     'Axe Kick': 'mid', // K
+    'Crescent Heel (overhead)': 'mid', // K, K
     'Light Punch': 'high', // U
     'Low Kick': 'low', // J, J
     'Crescent High Kick': 'high', // J, K
@@ -70,11 +71,11 @@ const HEIGHTS = {
     'Low Punch': 'mid', // ↓ + U
     'Earth Stomp': 'low', // ← ← + J
     'Cyclone Lariat': 'mid', // ← ← + K
-    'Qi Blast': 'high', // ← → + U
+    'Qi Blast': 'mid', // ← → + U
     'Crouching Upper': 'mid', // → → + I
     'Qi Sweep': 'low', // → → + J
     'Shoulder Charge': 'mid', // → → + K
-    'Meteor Fist': 'high', // → → + U
+    'Meteor Fist': 'ovh', // → → + U (an overhead: 頭上段)
     'Air Cyclone': 'high', // ← ← ↓ + K
     'Qi Spiral': 'low', // ← ← ↓ + U
     'Qi Geyser': 'low', // → → ↓ + I
@@ -114,7 +115,7 @@ const HEIGHTS = {
     'Monkey Feint': 'mid', // ← ← + K
     'Staff Windmill': 'mid', // ← ← + U
     'Staff Whirlwind': 'high', // ← → + I
-    'Staff Boomerang': 'high', // ← → + U
+    'Staff Boomerang': 'mid', // ← → + U
     'Pole Vault Smash': 'low', // → → + I
     'Pole Spin Kick': 'mid', // → → + J
     'Sweeping Staff': 'low', // → → + K
@@ -155,10 +156,10 @@ const HEIGHTS = {
     'Glyph Trip': 'low', // J, U, K
     'Crystal Needle': 'high', // U, U, U, U
     'Floor Rune': 'low', // U, U, U, U
-    'Ground Burst': 'low', // ↓ + I
+    'Ground Burst': 'high', // ↓ + I
     'Crouch Floor Glyph': 'low', // ↓ + J
     'Triple Ray': 'high', // ← ← + I
-    'Orb Ray': 'high', // ← ← + U
+    'Orb Ray': 'mid', // ← ← + U
     'Falling Star': 'low', // → → + I
     'Psychic Lift': 'low', // → → + J
     'Spirit Fist': 'high', // → → + K
@@ -257,12 +258,12 @@ const HEIGHTS = {
     'Sky Shot': 'low', // ↓ + I
     'Crouch Shot': 'low', // ↓ + J
     "Make 'em Dance": 'low', // ← ← + I
-    'Backflip Shot': 'high', // ← ← + J
+    'Backflip Shot': 'mid', // ← ← + J
     'Dynamite': 'low', // ← ← + U
     'Double Heavy Shot': 'high', // ← → + K
     'Quick Draw': 'high', // → → + I
     'Roll Shot': 'high', // → → + J
-    'Jump Shot': 'high', // → → + K
+    'Jump Shot': 'mid', // → → + K
     'Fan the Hammer': 'high', // → → + U
     'Air Twin Shot': 'high', // jump, I
     'Air Double Shot': 'high', // jump, K
@@ -417,7 +418,8 @@ const HEIGHT_BY_HIT = { ninja: ['Shadow Army'], psychic: ['Crystal Storm'] };
 const HEIGHTS_LATE = []; // (labels hit that the table doesn't list: kept as first worked out, so a test can say which to add)
 function heightOfLabel(key, label) { const t = HEIGHTS[key]; return t && label ? t[label] : undefined; }
 // The one height of a blow: from the table (by the blow's own name, then by the technique it came out of).
-function fixedHeight(a, h, hb, d) {
+function fixedHeight(a, h, hb, d) { const r = fixedHeight0(a, h, hb, d); return h && h.proj && r === 'high' ? 'mid' : r; } // (a shot is never a high: 中段)
+function fixedHeight0(a, h, hb, d) {
   const k = a && a.key, ml = a && a.move && a.move.label;
   if (!k) return h.height;
   const by = HEIGHT_BY_HIT[k]; if (by && (by.includes(h.label) || (!h.label && by.includes(ml)))) return h.height; // (a super that mixes heights: each hit says its own, or its box does)

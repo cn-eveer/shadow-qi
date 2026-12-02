@@ -24,15 +24,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Bull Dive<small>Mid. 10F · −5 guarded · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
           <tr><td>Monkey Stoop Slash<small>Mid. 11F · −8 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Bird Wheel Kick<small>Mid. 15F · −5 guarded · bounces them off the floor.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Boar Tusk Tempest<small>High. 20F · travels 403 px · +2 guarded · +9 on hit.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Boar Tusk Tempest<small>Mid. 20F · travels 403 px · +2 guarded · +9 on hit.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Snake Rising Fang<small>High. 24F · −35 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Dog Kunai Slash<small>High. 22F · −8 guarded · +4 on hit.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Ox Stampede Kick<small>Mid. 24F · −4 guarded · +6 on hit.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Dragon Drop Kick<small>Mid. 22–40F · −12 guarded · bounces them off the floor.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Sheep Wool Counter<small>A parry from the 8th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with an unblockable blow (ram toss) that knocks down.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Tiger Thunder Ball<small>High. 19F · travels 350 px · +2 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Tiger Thunder Ball<small>Mid. 19F · travels 350 px · +2 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Mouse Slide<small>Low. 22F · −20 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Rabbit Back-flip Kick<small>High. 25F · −10 guarded · bounces them off the floor.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Rabbit Back-flip Kick<span class="tg aa">Anti-air</span><small>High. 25F · −10 guarded · bounces them off the floor. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Shadow Clone (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. His next 5 techniques are each followed by his shadow, which repeats the attack a moment later for a second hit (half damage).</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Desperation Tackle (35% guard meter)<small>Mid. 16F · 0 guarded (not minus) · launches. Costs guard meter, not MP. Armor from its first frame to the end of its hit: it takes a blow and keeps going. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun. It runs up to 280 px at one steady speed, however far they are (the further, the later it comes out), with little recovery after.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
@@ -86,15 +86,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>牛突進<small>中段。10F・ガード−5・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
           <tr><td>猿落斬<small>中段。11F・ガード−8・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
           <tr><td>鳥輪蹴り<small>中段。15F・ガード−5・ヒット：バウンド。</small></td><td class="cmd">空中で ← ← + K</td></tr>
-          <tr><td>猪牙嵐<small>上段。20F・飛距離403px・ガード+2・ヒット+9。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>猪牙嵐<small>中段。20F・飛距離403px・ガード+2・ヒット+9。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>蛇昇牙<small>上段。24F・ガード−35・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>犬クナイ斬り<small>上段。22F・ガード−8・ヒット+4。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>牛突蹴り<small>中段。24F・ガード−4・ヒット+6。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>龍落とし<small>中段。22–40F・ガード−12・ヒット：バウンド。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>羊毛返し<small>8F目から29F間の当て身。上段・中段・下段を取り、取るとガード不能の一撃（羊投げ）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>虎雷球<small>上段。19F・飛距離350px・ガード+2・ヒット：気絶。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>虎雷球<small>中段。19F・飛距離350px・ガード+2・ヒット：気絶。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>鼠滑り<small>下段。22F・ガード−20・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>兎宙返り蹴り<small>上段。25F・ガード−10・ヒット：バウンド。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>兎宙返り蹴り<span class="tg aa">対空</span><small>上段。25F・ガード−10・ヒット：バウンド。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：影分身の術（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。次の必殺技5回に影が付き、少し遅れて同じ攻撃でもう一度当たる（半分の威力）。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>捨て身タックル（ガードゲージ35%）<small>中段。16F・ガード0（不利なし）・ヒット：打ち上げ。MPではなくガードゲージを使う。出始めから攻撃判定の終わりまでアーマー：攻撃を受けても止まらない。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せる。やられ中・ガード中は出せない。走る速さは距離に関係なく一定で、最大280px。技後の硬直も短い。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>

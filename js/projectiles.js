@@ -253,12 +253,16 @@ function lyraAim(f, o, mv) {
     const [x0, y0] = mv.aim0[key]; mv[key] = [clamp(dx, 30, Math.max(170, x0)), clamp(dy, y0 - 90, y0 + 90), ...p.slice(2)]; }
 }
 function lyraReach(f, o, maxD, minD) {
+  const airTarget = o.y > 12 && o.state !== 'down'; // (someone in the air — a jump attack, a dive, an overhead — is aimed at too: her normals work as anti-airs)
+  if (f.move && f.move.lyFix && o.state !== 'knock' && !airTarget) return; // (U, J, I, K and the jabs of her strings don't home: only on someone in a juggle or bounce, or in the air)
   const mv = f.move, s = f.ch.scale, ahead = (o.x - f.x) * f.facing / s, base = mv.psyFist ? mv.psyFist[0] : mv.floorGlyph != null ? mv.floorGlyph : mv.groundBurst;
   if (base == null) return;
-  const gol = o.golem; let at = ahead; // (Hohen out of her range, his golem in it: the spell goes for the golem)
+  const tF = airTarget ? Math.max(0, mv.startup + 2 - f.mf) : 0, oy = airTarget ? o.y + o.vy * tF - 0.5 * G * 0.62 * tF * tF : o.y; // (someone in the air: aimed where they will be when it lands)
+  const gol = o.golem; let at = ahead + (airTarget ? (o.vx || 0) * tF * f.facing / s : 0); // (Hohen out of her range, his golem in it: the spell goes for the golem)
   if (gol && !gol.broken && !gol.hidden && ahead > maxD) { const ga = (gol.x - f.x) * f.facing / s; if (ga >= 0 && ga <= maxD) at = ga; }
   const d = clamp(at, Math.min(minD, 45), maxD), shift = d - base; // (someone right up close: the spell lands on them, not past them — its hitbox is only the magic itself)
   if (mv.psyFist) mv.psyFist = [d, ...mv.psyFist.slice(1)];
+  if (mv.psyFist && mv.lyFix && airTarget && !mv.floorGlyph) mv.psyFist[1] = clamp(oy + 75 - f.y, 40, 330); // (up to where they are)
   if (mv.floorGlyph) mv.floorGlyph = d; else if (mv.groundBurst) mv.groundBurst = d;
   if (mv.hitbox) mv.hitbox = [mv.hitbox[0] + shift, mv.hitbox[1] + shift, mv.hitbox[2], mv.hitbox[3]];
 }

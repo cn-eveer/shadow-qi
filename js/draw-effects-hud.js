@@ -165,7 +165,7 @@ function drawProjBase(p) {
 function drawParts() {
   ctx.lineCap = 'round';
   for (const p of parts) { // (the second fighter's particles were recoloured when they were made)
-    if (game.lite && (p.type === 'smoke' || p.type === 'aura') && (p.life & 1)) continue; // (a slow device: every other puff of smoke and glow)
+    if ((game.lite || game.liteM || game.fxHeavy) && (p.type === 'smoke' || p.type === 'aura' || p.type === 'spark' && game.fxHeavy) && (p.life & 1)) continue; // (a slow device: every other puff of smoke and glow)
     const a = clamp(p.life / p.max, 0, 1);
     if (p.type === 'paper') { p.vy += 0.18; p.vx *= 0.97; p.rot += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.abs(Math.sin(p.rot * 2)) * 0.8 + 0.2); ctx.globalAlpha = Math.min(1, a * 1.5); ctx.fillStyle = '#f5f5f0'; ctx.fillRect(-6, -8, 12, 16); ctx.fillStyle = '#9aa4b8'; ctx.fillRect(-4, -5, 8, 1); ctx.fillRect(-4, -2, 8, 1); ctx.fillRect(-4, 1, 6, 1); ctx.restore(); continue; } // a sheet of paper fluttering down
     if (p.type === 'crystal') { drawCrystal(p.x, p.y, p.r, Math.min(1, a * 1.4), p.rot); continue; } // a crystal falling onto them

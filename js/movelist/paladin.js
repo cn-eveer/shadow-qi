@@ -21,12 +21,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Smiting Dive<small>Mid. The sword driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Shield Drop<small>Mid. The shield dropped on them from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Light Wave<small>Mid. 18F · +6 guarded · +10 on hit. A crescent of light across the stage; long hit-stun and guard-stun, so he is ahead after it.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Shield Throw<small>Mid. 22F · +8 guarded · +12 on hit. The shield flung out, spinning (it is off his arm while it flies).</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Shield Throw<small>Mid. 22F · +8 guarded · stuns. The shield flung out, spinning (it is off his arm while it flies). It goes through a crouching guard.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Rampart Charge<small>Mid. 22F · −10 guarded · knockdown. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Judgement Thrust<small>Mid. 20F · −14 guarded · launches. A lunging thrust with a blade of light.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Crouching Slash<small>Low. 24F · −13 guarded · bounces them. He runs in low and cuts at their legs.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Crusader Leap<small>Mid. 30F · −15 guarded · bounces them. A heavy leap; he crashes down sword first.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Bulwark Parry<small>A shield parry from the 5th frame for 14 frames. A blow from the front is caught and he shoves them far away, unhurt. Works even while guarding.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Crusader Leap<span class="tg ovh">Overhead</span><small>Overhead. 30F · −15 guarded · bounces them. A heavy leap; he crashes down sword first.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Bulwark Parry<small>A shield parry from the 5th frame for 14 frames. A blow from the front is caught and he shoves them far away, unhurt. Works even while guarding. It also parries jump attacks and overheads, and holds 12 frames longer against them.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Riposte Parry<small>The same quick parry, answered with a riposte (60 damage, knockdown).</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Aegis<small>A sphere of light stops everything, from the front, behind and above, for four seconds; he moves and attacks freely inside it. It uses 40% of his guard meter, and it holds only three hits before it breaks (a quarter of the damage gets through). It ends as soon as Aldric lands a hit of his own (a guarded one doesn't count). Grabs go through it. The power-up's guard refill is off while it is up. A very short cast, 8 frames (hit him then for a counter hit).</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Rising Parry<small>A low parry from the 8th frame: he crouches with the shield down. A low caught from the front is answered with a rising strike that launches (46).</small></td><td class="cmd">← ← + K</td></tr>
@@ -82,12 +82,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>裁きの急降下<small>中段。空中から剣を突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
           <tr><td>盾落とし<small>中段。空中から盾を落とす：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
           <tr><td>光波<small>中段。18F・ガード+6・ヒット+10。光の三日月が画面を飛ぶ。のけぞり・ガード硬直が長く、当たったあとはアルドリックが有利。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>盾投げ<small>中段。22F・ガード+8・ヒット+12。盾を回転させて投げる（飛んでいる間は腕から外れる）。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>盾投げ<small>中段。22F・ガード+8・ヒット：気絶。盾を回転させて投げる（飛んでいる間は腕から外れる）。しゃがみガードを抜ける。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>城壁突撃<small>中段。22F・ガード−10・ダウン。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>裁きの突き<small>中段。20F・ガード−14・打ち上げ。光の刃をのばす突進突き。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>しゃがみ斬り<small>下段。24F・ガード−13・バウンド。低く駆け込み足元を斬る。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>聖戦の跳躍<small>中段。30F・ガード−15・バウンド。重い跳躍から剣ごと落下する。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>盾受け流し<small>5フレ目から14フレ続く盾の構え。正面の攻撃を受けると遠くへ突き放す（ダメージなし）。ガード中にも出せる。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>聖戦の跳躍<span class="tg ovh">頭上段</span><small>頭上段。30F・ガード−15・バウンド。重い跳躍から剣ごと落下する。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>盾受け流し<small>5フレ目から14フレ続く盾の構え。正面の攻撃を受けると遠くへ突き放す（ダメージなし）。ガード中にも出せる。空中攻撃と頭上段には12フレーム長く効く。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>リポスト受け流し<small>同じ素早い受け流しから、リポストで反撃（60ダメージ・ダウン）。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>イージス<small>光の球が正面・背後・上からのすべての攻撃を4秒間止め、その中で自由に動き攻撃できる。ガードゲージの4割を使い、3回攻撃を受けると壊れ、アルドリック自身の攻撃がヒットしても（ガードされた場合は除く）消える（ダメージの4分の1は通る）。つかみは通る。パワーアップ中のガード回復はイージス中は止まる。発動は8Fと短い（その間に攻撃されるとカウンター）。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>突き上げ受け流し<small>8フレ目から効く下段受け流し：盾を床近くに構える。正面の下段を受けると下から突き上げて打ち上げる（46）。</small></td><td class="cmd">← ← + K</td></tr>

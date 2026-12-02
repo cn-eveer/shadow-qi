@@ -114,6 +114,7 @@ function jeAimDown(f, o, y0, extra) { const gap = Math.abs(o.x - f.x), vx0 = cla
 function jeFire(f, s) { // one of the move's bullets
   const mv = f.move, o2 = { y: s.y, vx: s.vx || 22, vy: s.vy, range: s.rg, life: s.life, dmg: s.dm, stun: s.st, bstun: s.bs, push: s.ps, gdrain: s.gd, low: !!s.low, kd: !!s.kd, launch: !!s.launch, launchVy: s.lv, jugVy: s.jv, big: !!s.big, lvl: s.lvl, bounce: s.bn, stunT: s.stT, stunKind: s.stK };
   if (s.x != null) o2.x = f.x + f.facing * s.x; if (s.yAdd) o2.y += f.y;
+  { const tg = other(f); if (mv && (mv.normal || mv.inString) && f.y <= 0 && !mv.air && tg && tg.y > 12 && tg.state !== 'down' && !s.low && s.vy == null) { const gap = Math.abs(tg.x - f.x), fr = Math.max(2, Math.round((gap - 36) / (s.vx || 22))); o2.vy = clamp((tg.y + 70 - o2.y) / fr, -2, 14); o2.life = Math.max(o2.life || 0, fr + 8); } } // (against someone in the air — a jump attack, a dive: the shot is aimed up at them, so her normals work as anti-airs)
   shoot(f, o2); const p = projs[projs.length - 1]; if (p && p.owner === f) { if (s.r) p.r = s.r; if (s.hh) Object.assign(p.h, s.hh); }
   if (mv && mv.jFx) jeFx(f, mv.jFx);
 }
