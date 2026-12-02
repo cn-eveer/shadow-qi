@@ -12,8 +12,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Theme.</b> Astral crystal · lilac and crystal blue. A calm sage who reads the stars. Signatures: U, U, K Constellation Burst (three runes join into a constellation and burst); U, U, I Crystal Ascension (crystal spires grow under them).</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Rune Seal (obstacle)<small>A standing rune seal forms on the floor halfway between them (a 12-frame tell) and lasts about 5 seconds. Someone on the floor cannot walk or dash through it, and a dashing technique without armor (→ → + U, the grab…) stops at it; the moment they reach it, crystals burst up out of the ground under them: 60 damage, launches, cannot be guarded, and the seal is spent. A jump goes over it. One at a time; it ends if she is hit.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Crystal Circle (air trap)<small>A circle opens high in the air halfway between them, about the height of a jump’s peak, and lasts about 5 seconds. Whoever jumps up into it has a crystal fall on them from above: 60 damage, knockdown, cannot be guarded, and the circle is spent. One at a time; it ends if she is hit.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Rune Seal (obstacle)<small>A fast set-up: a standing rune seal forms on the floor close in front of her (about 130px) and lasts about 5 seconds. Someone on the floor cannot walk or dash through it, and a dashing technique without armor stops at its edge. When they reach it, crystals burst up under them: 60 damage, launches, cannot be guarded, and the seal is spent. A jump goes over it. Only one seal can stand at a time: setting one removes the other. It ends if she is hit.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Far Rune Seal (obstacle)<small>The same rune seal, set far out in front of her (most of the way to them, 300px or more), just as fast. Only one seal can stand at a time: setting one removes the other. It ends if she is hit. When someone is launched by it, her juggle follow-ups reach them at any distance.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Crystal Smash (in the air)<small>In the air, the staff is smashed down and one giant crystal slams straight down on them, from any distance: a knockdown for 70 damage.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Shard Smash (in the air)<small>In the air, the staff whirls and swings down, and a cluster of shards falls slowly from high above onto them, from any distance (time to see it and get away): a bounce for 70 damage.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Ripple and Glyph Burst<small>No homing. U, Ripple: fast, short, a high; it knocks them back to where I and K land. I, Glyph Burst: a long-range blast about 330px in front of her — it misses anyone nearer or much further. Against someone in a juggle or bounce, both home in on them.</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
@@ -30,8 +30,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Gravity Field (power-up)<small>1 bar. A long gathering — 56 frames, not invincible, a hit cancels it — the staff goes up and whirls, and a field of gravity spreads about 330 px around her for 10 seconds: whoever is inside it walks, dashes and jumps at about half speed, and all her attacks do 1.25× health damage (not more guard-meter damage) — and three orbs orbit her for as long as it lasts: each attack that lands or is guarded is joined by a ray from them, and her Orb Burst fires them all.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Desperate Staff Ram<small>Costs 35% of the guard meter. She drives the staff into them like a lance; armored from the first frame through the hit, and it launches them for a juggle (60 damage). The hit is the staff itself.走る速さは距離に関係なく一定で、最大280px。技後の硬直も短い。</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2 Super: Prism Barrage<small>2 bars. The staff held high, six crystals fall on them one after another wherever they are (in the air too); the last knocks them down. 250 damage in all (the last hit counts double); 0.45× inside a combo (about 112). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
-          <tr class="super"><td>Lv3 Super: Crystal Storm<small>3 bars. The staff whirled overhead, crystal shards rain in from every side, then one giant crystal. Up close it bounces them back to her. Up to sixteen hits, about 400 damage in all (40% of health, the last hit counts double); 0.45× inside a combo (about 180). Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv2 Super: Prism Barrage<small>2 bars. The staff held high, six crystals fall on them one after another wherever they are (in the air too); the last knocks them down. 250 damage in all (the last hit counts double); 0.75× inside a combo (about 188). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3 Super: Crystal Storm<small>3 bars. The staff whirled overhead, crystal shards rain in from every side, then one giant crystal. Up close it bounces them back to her. Up to sixteen hits, about 400 damage in all (40% of health, the last hit counts double); 0.75× inside a combo (about 290). Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <button class="pill watch" data-watch="psychic">▶ Watch Lyra’s sample combos</button>
@@ -61,8 +61,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>テーマ.</b> 星と水晶・薄紫と水晶色。星を読む静かな賢者。決め技：U、U、K「星座の爆発」（3つの紋が星座を結び炸裂）／U、U、I「水晶の昇天」（足元から水晶の柱）。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>魔紋の封印（障害物）<small>二人の中間の床に魔紋の封印が立つ（12Fの予兆）。約5秒間残る。地上の相手は歩きもダッシュも、アーマーのない突進技も通り抜けられず、触れた瞬間に足元から水晶が突き上がる：ダメージ60・打ち上げ・ガード不能で、封印は消える。ジャンプで飛び越えられる。同時に一つ、彼女がやられると消える。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>水晶の円環（空中の罠）<small>二人の中間の高い空中（ジャンプの頂点あたり）に円環が開く。約5秒間残る。ジャンプで飛び込むと上から水晶が降り注ぐ：ダメージ60・ダウン・ガード不能で、円環は消える。同時に一つ、彼女がやられると消える。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>魔紋の封印（障害物）<small>素早く出せる設置技：彼女のすぐ前（約130px）の床に魔紋の封印が立ち、約5秒間残る。地上の相手は歩きもダッシュも、アーマーのない突進技も通り抜けられず、封印の縁で止まる。触れると足元から水晶が突き上がる：ダメージ60・打ち上げ・ガード不能で、封印は消える。ジャンプで飛び越えられる。封印は同時に一つまで：新しく立てると、もう一方は消える。彼女がやられると消える。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>遠隔の魔紋封印（障害物）<small>同じ魔紋の封印を、彼女の遠く前方（相手のほうへ300px以上）に素早く立てる。封印は同時に一つまで：新しく立てると、もう一方は消える。彼女がやられると消える。封印で打ち上げた相手には、どれだけ遠くてもジャグルで追撃できる。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>クリスタルスマッシュ（空中）<small>空中で杖を振り下ろし、巨大な水晶を真下に叩きつける。どの距離でも届き、ダウン、70ダメージ。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>シャードスマッシュ（空中）<small>空中で杖を回して振り下ろし、水晶の欠片の束を高いところからゆっくり落とす。どの距離でも届き、落ちてくる間に見て避けられる。バウンド、70ダメージ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>波紋と紋章爆発<small>追尾しない。U・波紋：速くて短い上段。当たると相手をIとKが届く位置まで押し戻す。I・紋章爆発：彼女の約330px先に出る長距離の爆発で、それより近い・遠い相手には当たらない。打ち上げ中・バウンド中の相手には両方とも追尾する。</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
@@ -79,8 +79,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>重力領域（パワーアップ）<small>1ゲージ。56フレームの長い溜め（無敵なし、攻撃を受けると中断）のあと、杖を掲げて回すと、彼女のまわり約330pxに重力の領域が10秒間広がる。中にいる相手は歩き・ダッシュ・ジャンプが半分ほどの速さになり、彼女の攻撃は体力ダメージが1.25倍（ガードゲージへのダメージは変わらない）。その間、3つのオーブが周りを回り、攻撃が当たる（ガードされる）たびに光線を放つ。オーブ破裂は3つ同時に撃つ。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>捨て身杖突き<small>ガードゲージ35%を消費。杖を槍のように突き出して突進。最初のフレームから当たるまでアーマー付きで、打ち上げて空中コンボへ（60ダメージ）。当たり判定は杖そのもの。走る速さは距離に関係なく一定で、最大280px。技後の硬直も短い。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2超必殺技：プリズムバラージ<small>2ゲージ。杖を高く掲げ、6つの水晶が相手のいる場所（空中でも）へ次々に降り注ぎ、最後の1発でダウン。合計250ダメージ（最後の1発は2倍）、コンボ中は0.45倍（約112）。発動中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
-          <tr class="super"><td>Lv3超必殺技：水晶の嵐<small>3ゲージ。杖を頭上で回し、四方から水晶の欠片が降り注ぎ、最後に巨大な水晶。至近距離なら手前にバウンド。最大16ヒット、合計約400ダメージ（体力の40%、最後の1発は2倍）、コンボ中は0.45倍（約180）。発動中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv2超必殺技：プリズムバラージ<small>2ゲージ。杖を高く掲げ、6つの水晶が相手のいる場所（空中でも）へ次々に降り注ぎ、最後の1発でダウン。合計250ダメージ（最後の1発は2倍）、コンボ中は0.75倍（約188）。発動中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3超必殺技：水晶の嵐<small>3ゲージ。杖を頭上で回し、四方から水晶の欠片が降り注ぎ、最後に巨大な水晶。至近距離なら手前にバウンド。最大16ヒット、合計約400ダメージ（体力の40%、最後の1発は2倍）、コンボ中は0.75倍（約290）。発動中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <button class="pill watch" data-watch="psychic">▶ ライラのコンボ見本を見る</button>
@@ -93,7 +93,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>3. 落ちる星<small>1回：→→+I、U、U、K。2回：→→+I、U、→→+I（二つ目の星）、U、U、K。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>4. 三連光線<small>気絶は打ち上げに数えない。1回：←←+I、↓+K、U、U、K。2回：←←+I、↓+K、U、U、I（水晶流星）、K。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>5. カウンター重力井戸<small>1回：K、U、U、K。2回：K、U、U、I（水晶流星）、K。</small></td><td class="cmd">K</td></tr>
-          <tr><td>魔紋の封印（障害物）<small>二人の中間の床に魔紋の封印が立つ（12Fの予兆）。約5秒間残る。地上の相手は歩きもダッシュも、アーマーのない突進技も通り抜けられず、触れた瞬間に足元から水晶が突き上がる：ダメージ60・打ち上げ・ガード不能で、封印は消える。ジャンプで飛び越えられる。同時に一つ、彼女がやられると消える。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>魔紋の封印（障害物）<small>素早く出せる設置技：彼女のすぐ前（約130px）の床に魔紋の封印が立ち、約5秒間残る。地上の相手は歩きもダッシュも、アーマーのない突進技も通り抜けられず、封印の縁で止まる。触れると足元から水晶が突き上がる：ダメージ60・打ち上げ・ガード不能で、封印は消える。ジャンプで飛び越えられる。彼女がやられると消える。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>7. 最大コンボ：打ち上げ・打ち上げ・バウンド<small>→→+J（念動浮上）、U、I（水晶流星）、→→+I（落ちる星）、K。</small></td><td class="cmd">→ → + J</td></tr>
         </tbody>
       </table></div>

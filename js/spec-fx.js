@@ -351,9 +351,25 @@ const TK_RGB = '255,150,70', tkCol = f => f && f.key === 'ninja' ? '140,90,230' 
   return base.apply(this, arguments);
 }; }
 
-// Tetsu's Qi Jab (U): so the punch can be seen — a bright streak out along the arm and a ring of qi where the fist lands, the frame the hit comes out
-{ const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
-  if (f && f.key === 'brawler' && isSpec(f) && f.state === 'attack' && f.move && f.move.label === 'Qi Jab' && f.mf === f.move.startup) { const F = f.facing, x = f.x + F * 58, y = GROUND - f.y - 108;
-    for (let i = 0; i < 3; i++) parts.push({ type: 'ray', x: x - F * 24, y: y + (i - 1) * 6, x1: x + F * (60 + i * 14), y1: y + (i - 1) * 6, life: 6, max: 6, col: '255,230,150' });
-    parts.push({ type: 'ering', x: x + F * 38, y, r: 6, vr: 7, life: 8, max: 8, col: '255,225,130' }); parts.push({ type: 'star', x: x + F * 42, y, r: 14, vr: 1.2, life: 6, max: 6, col: '255,245,200', rot: 0.4 }); }
+// The jab's effect (Tetsu's Qi Jab, Kuro's Rat Jab: U): so the punch can be seen — a bright streak out along the arm and a ring where the fist lands, the frame the hit comes out.
+// It stays inside the hitbox: the streak runs from the fist to the front edge of the box, the ring and the flash sit on that edge and are no bigger than the box is tall.
+const JAB_FX = { 'Qi Jab': ['255,230,150', '255,225,130', '255,245,200'], 'Rat Jab': ['215,225,255', '170,200,255', '240,245,255'], 'Rat Jab 2': ['215,225,255', '170,200,255', '240,245,255'] };
+{ const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments), mv = f && isSpec(f) && f.state === 'attack' && f.move, C = mv && (f.key === 'brawler' || f.key === 'ninja') && JAB_FX[mv.label];
+  if (C && mv.hitbox && f.mf === mv.startup) { const F = f.facing, s = f.ch.scale || 1, hb = mv.hitbox, xa = f.x + F * hb[0] * s, xb = f.x + F * hb[1] * s, hh = Math.max(8, (hb[3] - hb[2]) * s / 2), y = GROUND - f.y - (hb[2] + hb[3]) / 2 * s;
+    for (let i = 0; i < 3; i++) parts.push({ type: 'ray', x: xa - F * 6, y: y + (i - 1) * Math.min(6, hh * 0.45), x1: xb - F * i * 3, y1: y + (i - 1) * Math.min(6, hh * 0.45), life: 6, max: 6, col: C[0] });
+    parts.push({ type: 'ering', x: xb - F * 3, y, r: 3, vr: Math.max(0.6, (hh - 3) / 8), life: 8, max: 8, col: C[1] }); parts.push({ type: 'star', x: xb - F * 4, y, r: Math.min(hh, 12), vr: 0.4, life: 6, max: 6, col: C[2], rot: 0.4 }); }
+  return r; }; }
+
+// Every normal's effects stay inside its hitbox: a ring, a flash, a claw mark or a streak that comes out with a normal attack's strike is moved onto the box and made no bigger
+// or longer than it (before, a Tetsu K ring grew to three times the reach of the blow)
+const FX_CLAMP = new Set(['ring', 'ering', 'star', 'ray', 'claw', 'slashx', 'hex']);
+{ const base = update; update = function (f, o, inp) { const n0 = parts.length, r = base.apply(this, arguments), mv = f && f.state === 'attack' && f.move;
+  if (mv && mv.hitbox && (mv.normal || mv.inString) && parts.length > n0 && f.mf >= mv.startup - 1 && f.mf <= mv.startup + (mv.active || 0) + 1) {
+    const F = f.facing, s = f.ch.scale || 1, hb = mv.hitbox, xa = f.x + F * Math.min(hb[0], hb[1]) * s, xb = f.x + F * Math.max(hb[0], hb[1]) * s, lo = Math.min(xa, xb), hi = Math.max(xa, xb), hh = Math.max(8, Math.abs(hb[3] - hb[2]) * s / 2 + 4);
+    for (let i = n0; i < parts.length; i++) { const p = parts[i]; if (!FX_CLAMP.has(p.type) || p.fxClamped) continue; p.fxClamped = true;
+      if (p.x1 != null) { p.x1 = clamp(p.x1, lo, hi); p.x = clamp(p.x, lo - 20, hi); }
+      else if (typeof p.x === 'number') p.x = clamp(p.x, lo, hi);
+      if ((p.type === 'ring' || p.type === 'ering') && p.vr > 0 && p.max) { const fin = (p.r || 0) + p.vr * p.max; if (fin > hh) p.vr = Math.max(0.2, (hh - (p.r || 0)) / p.max); }
+      else if (p.type === 'star' || p.type === 'hex') p.r = Math.min(p.r || hh, hh);
+      else if (p.type === 'claw') p.r = Math.min(p.r || 40, Math.max(12, Math.max(hb[0], hb[1]) * s + 10 - (p.x - f.x) * F)); } }
   return r; }; }

@@ -557,7 +557,7 @@ const specDmg = (a, d, h) => { const mv = a.state === 'attack' && a.move, n = d.
   if (sup) { if (mv && mv.kSupMid == null) mv.kSupMid = n > 1; k = (mv ? mv.kSupMid : n > 1) ? SPEC_DMG.SUPER_COMBO_K : 1; }
   else { const tech = h.tech || h.proj || (mv && !mv.normal && !mv.inString); k = n < 2 ? 1 : tech ? Math.max(0.2, 0.5 - 0.04 * (n - 2)) : KSCALE[Math.min(n, KSCALE.length) - 1]; if (a.kAwake > 0) k *= powerDmgOf(a); }
   if (a.key === 'paladin') k *= 0.8; // (Aldric hits 20% softer: normals, techniques and supers)
-  if (a.key === 'psychic') k *= sup ? (k < 1 ? 1.22 : 1) : (n < 2 ? 1.1 : 1.35); // (Lyra hits more often than anyone, so her blows count for more: +10% alone, +35% inside a combo, her supers in a combo +22%; her standalone supers keep the 40% / 25% caps)
+  if (a.key === 'psychic') k *= sup ? (k < 1 ? 1.08 : 1) : (n < 2 ? 1.1 : 1.35); // (Lyra hits more often than anyone, so her blows count for more: +10% alone, +35% inside a combo, her supers in a combo +8% (with the 0.7× of every super, about the same as the others' 0.7); her standalone supers keep the 40% / 25% caps)
   return Math.max(1, Math.round((h.dmg || 0) * k)); };
 { const base = applyHit; applyHit = function (a, d, h) {
   const am = a && a.meter, dm0 = d && d.meter, r = base.apply(this, arguments), dmg = (h && h.dmg) || 0;

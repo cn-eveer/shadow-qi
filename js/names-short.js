@@ -286,6 +286,8 @@ const SHORT_NAMES = {
   "Rune Seal": ["Rune Seal", "魔法陣の封印"],
   "Crystal Circle (air trap)": ["Crystal Ring", "水晶の輪"],
   "Crystal Circle": ["Crystal Ring", "水晶の輪"],
+  "Far Rune Seal": ["Far Seal", "遠い封印"],
+  "Far Rune Seal (obstacle)": ["Far Seal", "遠い封印"],
   "Rune Eruption": ["Rune Erupt", "魔法陣の突き上げ"],
   "Crystal Fall": ["Crystal Fall", "水晶落とし"],
   "Crystal Smash (in the air)": ["Crystal Smash", "水晶砕き"],

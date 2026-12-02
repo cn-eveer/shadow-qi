@@ -22,7 +22,14 @@ for (const key of ['ninja', 'brawler', 'staff', 'psychic']) specGrabAdd(key);
 }; }
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments), mv = a && a.move;
   if (mv && mv.kGrab && d && d.state !== 'guard') { popText(d.x, GROUND - 190, L('GRAB!', 'つかみ！'), '255,220,120'); }
+  if (mv && mv.kGrab && r === 'hit' && d) d.grabNoCombo = true; // (thrown: no follow-up can hit them any more — except the desperation tackle)
   return r; }; }
+// after a grab the combo can only go on with the desperation tackle (↓ + O): every other attack — a normal, a technique, a super — passes through them until they are back on their feet
+{ const base = hurtbox; hurtbox = function (d, juggle, low) {
+  if (d && d.grabNoCombo) { if (!['knock', 'down', 'hitstun', 'stunned'].includes(d.state)) d.grabNoCombo = false;
+    else { const A = other(d), tk = !!(A && A !== d && A.state === 'attack' && A.move && A.move.kTackle); if (!tk) return null;
+      return d.state === 'down' ? { x0: d.x - 58, x1: d.x + 58, y0: 0, y1: 90 } : base.call(this, d, true, true); } }
+  return base.apply(this, arguments); }; }
 
 // A special or super that has been evaded — they are now BEHIND its user, and not caught in it — no longer makes him invincible: a hit from behind (a special too) lands and interrupts the move
 { const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
@@ -52,4 +59,8 @@ for (const key of ['ninja', 'brawler', 'staff', 'psychic']) specGrabAdd(key);
   return r; }; }
 { const base = update; update = function (f, o, inp) { if (f.qiStun && f.state === 'down' && f.y <= 0 && f.hp > 0) { const T = f.qiStun; f.qiStun = 0; setState(f, 'stunned'); f.stunT = T; f.stunKind = 'shock'; f.stunUsed = true; f.st0 = ++serial; }
   else if (f.qiStun && (f.state === 'stand' || f.state === 'getup' || f.ko)) f.qiStun = 0;
+  return base.apply(this, arguments); }; }
+
+// Mei's ← → + I (Staff Whirlwind) only starts a juggle on someone in the air: on one standing on the floor it is a plain hit (no launch, no juggle)
+{ const base = applyHit; applyHit = function (a, d, h) { if (a && a.key === 'staff' && h && h.label === 'Staff Whirlwind' && d && d.y <= 12 && d.state !== 'knock') arguments[2] = { ...h, launch: false, launchVy: 0, relaunch: false, juggle: false, kd: false, bounce: false, jugVy: 0 };
   return base.apply(this, arguments); }; }

@@ -16,7 +16,7 @@ const OP_ROSTER = [
 const OP_CUT = 150, OP_PRO = 130, OP_NEW = 170, OP_CLASH = 110, OP_CLASHES = [['ninja', 'staff'], ['brawler', 'paladin'], ['psychic', 'ninja']].filter(p => p.every(k => !HIDDEN_CHARS.has(k)));
 // real battle footage: the actual game, playing one of each fighter's sample combos, filmed up close
 const OP_BATTLE = [ // a highlight reel: each clip starts right at the action (from: the step to start on; upto: the step to stop before — Mei ends on her super) and runs until the combo's last hit has landed; supers and big combos. Samples are found by name, so adding samples never shifts the reel
-  { key: 'ninja', name: '14. DP into Lv3', len: 195, sup: true }, { key: 'staff', name: '8. Rising Staff juggle', len: 205 },
+  { key: 'ninja', name: '14. DP into Lv3', len: 195, sup: true }, { key: 'staff', name: '12. Cloud Rush launcher into Lv3', len: 205, sup: true },
   { key: 'psychic', name: '3. Falling Star: Spirit Fist finish', len: 180 }, { key: 'brawler', name: '10. Meteor Fist into Lv3', len: 205, sup: true },
   { key: 'kappa', name: '22. Torrent Fury (Lv3)', len: 210, sup: true }, { key: 'salary', name: '21. Rush Hour Express (Lv3)', len: 210, sup: true },
   { key: 'gunman', name: '16. High Noon (3 bars)', len: 170, sup: true }, { key: 'paladin', name: '22. Sanctuary (Lv3)', len: 200, sup: true },
@@ -487,6 +487,37 @@ function tweenFighters(A) {
   return held;
 }
 function untweenFighters(held) { fighters.forEach((f, n) => { if (held[n]) [f.x, f.y, f.pose, f.hipUp] = held[n]; }); }
+// ---------- the battle camera ----------
+// Street Fighter 6's framing: a fighter stands about 40% of the screen's height (here 1.5× the stage drawing: about 215 of 540 px), the camera holds both of them in shot and
+// follows them along the stage, backing off as they move apart (or one jumps high) and coming in as they close. Nothing in the game's own numbers changes: it only films the stage closer.
+const CAM_ZMAX = 1.5, CAM = { z: 0, mx: W / 2, my: H / 2 };
+// the stage's two walls: stone, with a bright edge and a shadow along it, drawn wherever the camera looks past the end of the stage (the fighters stop WALL_EDGE short of it)
+const WALL_EDGE = 30; let wallTile = null;
+function drawWalls() {
+  const z = CAM.z || 1, L = CAM.mx - W / 2 / z, R = CAM.mx + W / 2 / z, top = CAM.my - H / 2 / z - 20, bot = CAM.my + H / 2 / z + 20, xl = WALL_L - WALL_EDGE, xr = WALL_R + WALL_EDGE;
+  if (L >= xl && R <= xr) return;
+  if (!wallTile) { const t = document.createElement('canvas'); t.width = 96; t.height = 64; const c = t.getContext('2d'); c.fillStyle = '#3b3050'; c.fillRect(0, 0, 96, 64); c.strokeStyle = 'rgba(15,10,30,.75)'; c.lineWidth = 2;
+    for (let r = 0; r < 4; r++) { const y = r * 16; c.beginPath(); c.moveTo(0, y); c.lineTo(96, y); c.stroke(); for (let x = (r & 1) * 24 + 24; x < 120; x += 48) { c.beginPath(); c.moveTo(x - (r & 1 ? 0 : 0), y); c.lineTo(x, y + 16); c.stroke(); } }
+    c.fillStyle = 'rgba(255,255,255,.05)'; for (let r = 0; r < 4; r++) c.fillRect(2, r * 16 + 2, 94, 3); wallTile = ctx.createPattern(t, 'repeat'); }
+  const side = (x0, x1, edge, dir) => { // x0..x1: the wall's body; edge: the face the fighters stand against; dir: which way the shadow falls (into the wall)
+    ctx.save(); ctx.fillStyle = wallTile; ctx.fillRect(x0, top, x1 - x0, bot - top);
+    const g = ctx.createLinearGradient(edge, 0, edge + dir * 70, 0); g.addColorStop(0, 'rgba(10,6,25,.0)'); g.addColorStop(1, 'rgba(10,6,25,.55)'); ctx.fillStyle = g; ctx.fillRect(Math.min(edge, edge + dir * 70), top, 70, bot - top);
+    ctx.fillStyle = 'rgba(255,225,170,.9)'; ctx.fillRect(edge - (dir < 0 ? 0 : 3), top, 3, bot - top); // the bright edge, plainly where the stage stops
+    const gl = ctx.createLinearGradient(edge, 0, edge - dir * 46, 0); gl.addColorStop(0, 'rgba(255,200,120,.28)'); gl.addColorStop(1, 'rgba(255,200,120,0)'); ctx.fillStyle = gl; ctx.fillRect(Math.min(edge, edge - dir * 46), top, 46, bot - top); ctx.restore(); };
+  if (L < xl) side(L - 40, xl, xl, -1);
+  if (R > xr) side(xr, R + 40, xr, 1);
+}
+function battleCam() {
+  const [a, b] = fighters; if (!a || !b) return CAM;
+  const sa = a.ch.scale || 1, sb = b.ch.scale || 1, minX = Math.min(a.x, b.x) - 100, maxX = Math.max(a.x, b.x) + 100;
+  const topY = GROUND - Math.max(Math.min(a.y, 300) + 175 * sa, Math.min(b.y, 300) + 175 * sb) - 20, botY = GROUND + 30;
+  const zT = clamp(Math.min(W / (maxX - minX), (H - 40) / (botY - topY), CAM_ZMAX), 1, CAM_ZMAX);
+  if (!CAM.z || game.camSnap) { CAM.z = zT; game.camSnap = false; } else CAM.z += (zT - CAM.z) * (zT < CAM.z ? 0.3 : 0.08); // (backing off is quick, so nobody leaves the shot; coming back in is slow and smooth)
+  const z = CAM.z, PAD = 85, mxT = clamp((minX + maxX) / 2, W / 2 / z - PAD, W - W / 2 / z + PAD), myT = clamp(GROUND + 58 - H / (2 * z), H / 2 / z, H - H / 2 / z);
+  if (CAM.snap0 !== game.round || game.camSnap) { CAM.mx = mxT; CAM.my = myT; CAM.snap0 = game.round; } else { CAM.mx += (mxT - CAM.mx) * 0.2; CAM.my += (myT - CAM.my) * 0.2; }
+  CAM.mx = clamp(CAM.mx, W / 2 / z - PAD, W - W / 2 / z + PAD); CAM.my = clamp(CAM.my, H / 2 / z, H - H / 2 / z);
+  return CAM;
+}
 function render() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
@@ -494,7 +525,9 @@ function render() {
   if (game.mode === 'opening') { renderOpening(); return; }
   const sh = game.shake, sx = sh ? vrnd(-sh, sh) : 0, sy = sh ? vrnd(-sh, sh) * 0.6 : 0;
   ctx.save(); ctx.translate(sx, sy);
+  if (game.mode !== 'menu' && fighters.length >= 2) { const c = battleCam(); ctx.translate(W / 2, H / 2); ctx.scale(c.z, c.z); ctx.translate(-c.mx, -c.my); } // (the battle camera: close in on the two of them, like a modern fighting game)
   ctx.drawImage(bg, 0, 0, W, H);
+  if (game.mode !== 'menu' && fighters.length >= 2) drawWalls(); // (past either end of the stage the camera shows a stone wall, so it is plain where the stage stops)
   if (game.mode === 'menu' || !fighters.length) { drawPreview(); ctx.restore(); return; }
   if (game.superFlash) drawSuperFX(false);
   const held = tweenFighters(RENDER_ALPHA); // (drawn in between the last two game steps: smooth on any screen)

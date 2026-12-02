@@ -132,6 +132,9 @@ Object.assign(POSES, {
   teL3c: {t:26,a1u:112.9,a1l:41.6,a2u:125,a2l:205,l1u:62,l1l:0,l2u:-52,l2l:-14}, // teKao: h1 at 60,88
   teL3f: {t:-2,a1u:134.3,a1l:84,a2u:88,a2l:90,l1u:56,l1l:-2,l2u:-48,l2l:-10}, // teKame: h1 at 40,118
   teDrv: {t:30.9,a1u:111.9,a1l:96.9,a2u:96,a2l:72,l1u:56,l1l:-2,l2u:-48,l2l:-10}, // teDPalm: h1 at 72,108
+  teChopRun: {t:6,a1u:150,a1l:168,a2u:60,a2l:150,l1u:50,l1l:-5,l2u:-40,l2l:-10}, // the run in: the lead hand already raised over the head
+  teChopW: {t:-12,a1u:158,a1l:170,a2u:62,a2l:120,l1u:70,l1l:-8,l2u:-30,l2l:-18}, // → → + I: the lead hand raised high over the head, held flat like a blade
+  teChop: {t:30,a1u:62,a1l:44,a2u:60,a2l:118,l1u:56,l1l:-2,l2u:-48,l2l:-10}, // …and chopped down and forward on them (手刀)
   kap0G: {t:60.8,a1u:24.1,a1l:24,a2u:30,a2l:160,l1u:110,l1l:20,l2u:40,l2l:-40}, // kuAjD: limb at 63,31, // kaU: h1 at 63,31
   kap0A: {t:54,a1u:3.6,a1l:69.9,a2u:30,a2l:160,l1u:110,l1l:20,l2u:40,l2l:-40}, // kuAj: limb at 63,50, // kaU: h1 at 63,50
   kak0G: {t:-12,a1u:60,a1l:150,a2u:30,a2l:160,l1u:48.8,l1l:49,l2u:50,l2l:-60}, // kuAkD: limb at 47,14, // kaJ: f1 at 47,14

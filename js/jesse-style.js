@@ -65,7 +65,7 @@ const JN = { // normals
   J: { l: 'Shin Shot', h: 'low', su: 12, ac: 3, rc: 12, g: -6, ht: 2, pose: 'jeLow', wind: 'jeLowW', foot: ['slide', 16], cx: 'tech', fx: 'dust', shots: [{ y: 40, rg: 300, low: 1, dm: 41 }] },
   I: { l: 'Twin Shot', h: 'mid', su: 16, ac: 4, rc: 16, g: -10, ht: 1, pose: 'jeTwin', wind: 'jeTwinW', foot: ['slide', 20], cx: 'tech', fx: 'twin', shots: [{ y: 82, rg: 340, dm: 30 }, { t: 2, y: 72, rg: 340, dm: 30 }] },
   K: { l: 'Heavy Shot', h: 'high', su: 20, ac: 3, rc: 21, g: -16, ht: null, pose: 'jeHeavy', wind: 'jeCockW', foot: ['back', 10], cx: 'tech', fx: 'heavy', shots: [{ y: 118, rg: 320, dm: 80, big: 1, kd: 1 }] },
-  dU: { l: 'Snap Shot', h: 'mid', su: 9, ac: 3, rc: 9, g: -2, ht: 4, pose: 'jeSnap', wind: 'jeSnapW', cx: 'tech', shots: [{ y: 66, rg: 240, dm: 24 }] },
+  dU: { l: 'Snap Shot', h: 'low', su: 9, ac: 3, rc: 9, g: -2, ht: 4, pose: 'jeSnap', wind: 'jeSnapW', cx: 'tech', shots: [{ y: 50, rg: 240, low: 1, dm: 24 }] },
   dJ: { l: 'Crouch Shot', h: 'low', su: 12, ac: 3, rc: 12, g: -5, ht: 3, pose: 'jeCrLow', wind: 'jeCrLowW', foot: ['slide', 10], cx: 'tech', fx: 'dust', shots: [{ y: 40, rg: 290, low: 1, dm: 37 }] },
   dI: { l: 'Sky Shot', h: 'low', su: 17, ac: 3, rc: 20, g: -14, ht: null, pose: 'jeSky', wind: 'jeSkyW', cx: 'tech', fx: 'floor', shots: [{ x: 34, y: 84, vx: 16, vy: -7, bn: 1, rg: STG, launch: 1, lv: 12, jv: 11, dm: 75 }] },
   dK: { l: 'Ground Shot', h: 'low', su: 15, ac: 3, rc: 20, g: -12, ht: null, pose: 'jeGrnd', wind: 'jeGrndW', foot: ['slide', 20], cx: 'tech', fx: 'dust', shots: [{ y: 46, rg: 310, low: 1, kd: 1, big: 1, dm: 66 }] },
@@ -114,7 +114,7 @@ function jeAimDown(f, o, y0, extra) { const gap = Math.abs(o.x - f.x), vx0 = cla
 function jeFire(f, s) { // one of the move's bullets
   const mv = f.move, o2 = { y: s.y, vx: s.vx || 22, vy: s.vy, range: s.rg, life: s.life, dmg: s.dm, stun: s.st, bstun: s.bs, push: s.ps, gdrain: s.gd, low: !!s.low, kd: !!s.kd, launch: !!s.launch, launchVy: s.lv, jugVy: s.jv, big: !!s.big, lvl: s.lvl, bounce: s.bn, stunT: s.stT, stunKind: s.stK };
   if (s.x != null) o2.x = f.x + f.facing * s.x; if (s.yAdd) o2.y += f.y;
-  { const tg = other(f); if (mv && (mv.normal || mv.inString) && f.y <= 0 && !mv.air && tg && tg.y > 12 && tg.state !== 'down' && !s.low && s.vy == null) { const gap = Math.abs(tg.x - f.x), fr = Math.max(2, Math.round((gap - 36) / (s.vx || 22))); o2.vy = clamp((tg.y + 70 - o2.y) / fr, -2, 14); o2.life = Math.max(o2.life || 0, fr + 8); } } // (against someone in the air — a jump attack, a dive: the shot is aimed up at them, so her normals work as anti-airs)
+  { const tg = other(f); if (mv && (mv.normal || mv.inString) && f.y <= 0 && !mv.air && tg && tg.y > 12 && tg.state !== 'down' && !s.low && s.vy == null) { let gap = Math.abs(tg.x - f.x), fr = 6; for (let k = 0; k < 3; k++) { fr = Math.max(6, Math.round((gap - 36) / (s.vx || 22))); gap = Math.abs(tg.x + (tg.vx || 0) * fr - f.x); } const ty = tg.y + tg.vy * fr - 0.5 * G * 0.62 * fr * fr; o2.vx = clamp((gap - 36) / fr, 7, s.vx || 22); o2.vy = clamp((ty + 70 - o2.y) / fr, -3, 11); o2.life = Math.max(o2.life || 0, fr + 10); } } // (against someone in the air — a jump attack, a dive: the shot is aimed at where they will be, slower when they are close, so her normals work as anti-airs)
   shoot(f, o2); const p = projs[projs.length - 1]; if (p && p.owner === f) { if (s.r) p.r = s.r; if (s.hh) Object.assign(p.h, s.hh); }
   if (mv && mv.jFx) jeFx(f, mv.jFx);
 }

@@ -11,11 +11,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>Shield Jab<small>High. 11F · −3 guarded · +4 on hit. A step in behind the shield.</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>Low Cut<small>Low. 13F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Heavy Cleave<small>Mid. 17F · −10 guarded · knockdown. The greatsword brought down from overhead.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Heavy Cleave<small>High. 17F · −10 guarded · knockdown. The greatsword brought down from overhead.</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>Heavy Thrust<small>Mid. 18F · −12 guarded · +1 on hit. A lunging thrust.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Crouch Shield Jab<small>Low. 11F · −4 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Crouch Sword Poke<small>Low. 12F · −5 guarded · +2 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Shield<small>Mid. 15F · −16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Rising Shield<small>High. 15F · −16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Shield Trip<small>Low. 16F · −13 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Pommel / Air Knee / Air Cleave / Air Shield Drop<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
           <tr><td>Smiting Dive<small>Mid. The sword driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
@@ -33,8 +33,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Oath of Light (power-up, 1 bar)<small>A long, unguarded gathering (56F): a hit stops it. For 10 s a halo wards him: his guard meter refills fast (about 18 a second), each guarded hit costs him half as much, his blows are 3 frames less punishable on guard, and all his blows do 1.25× health damage (not more guard-meter damage).</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Desperate Shield Charge (35% guard meter)<small>Mid. 15F · 0 guarded (not minus) · launches (60). Costs guard meter, not MP. Armored from the first frame through the hit. Can be thrown out of any recovery, a walk or a dash, but not out of hit-stun or guard-stun. It runs up to 280 px at one steady speed, however far they are (the further, the later it comes out), with little recovery after.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2: Cross of Judgement (2 bars)<small>Six cuts, the last a cross of light that knocks them down. 245 damage (the last counts double); 0.45× inside a combo (about 112). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
-          <tr class="super"><td>Lv3: Sanctuary (3 bars)<small>He plants the sword, wings of light open and a dome swells: eight pulses burn everyone inside, then it bursts. About 395 damage (the last counts double); about 180 inside a combo. His guard meter refills and he mends a little. Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv2: Cross of Judgement (2 bars)<small>Six cuts, the last a cross of light that knocks them down. 245 damage (the last counts double); 0.7× inside a combo (about 172). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3: Sanctuary (3 bars)<small>He plants the sword, wings of light open and a dome swells: eight pulses burn everyone inside, then it bursts. About 395 damage (the last counts double); about 275 inside a combo. His guard meter refills and he mends a little. Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <h3>Strings</h3>
@@ -49,7 +49,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Low Cut 2 / Shield Sweep<small>Low. J, J (11F · −6), then K: Shield Sweep 17F · −16 guarded · knockdown. J, K goes straight to the sweep.</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
-      <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots about 30–45). Supers: 395 / 245 alone, about 180 / 112 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
+      <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots about 30–45). Supers: 395 / 245 alone, about 275 / 172 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
       <p class="note"><b>Cancels.</b> U, J, I, K, ↓ + U, ↓ + J, ↓ + I, ↓ + K cancel into any technique or a super on hit; string finishers cancel into a super.</p>
       <p class="note"><b>Juggles.</b> A launch gives a juggle: U, U, K (shield lift, sword lift, Cross of Judgement); I in a juggle is Ascension, which lifts again. At most 2 launches and 2 bounces per combo.</p>
       <button class="pill watch" data-watch="paladin">▶ Watch Aldric’s sample combos</button>
@@ -72,11 +72,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>盾突き<small>上段。11F・ガード−3・ヒット+4。盾の陰で踏み込む。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>下段斬り<small>下段。13F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>大斬り<small>中段。17F・ガード−10・ダウン。大剣を頭上から振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>大斬り<small>上段。17F・ガード−10・ダウン。大剣を頭上から振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>大突き<small>中段。18F・ガード−12・ヒット+1。踏み込みの突き。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>しゃがみ盾突き<small>下段。11F・ガード−4・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>しゃがみ剣突き<small>下段。12F・ガード−5・ヒット+2。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>盾上げ<small>中段。15F・ガード−16・打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>盾上げ<small>上段。15F・ガード−16・打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>盾足払い<small>下段。16F・ガード−13・ダウン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中柄打ち／空中膝／空中大斬り／空中盾落とし<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
           <tr><td>裁きの急降下<small>中段。空中から剣を突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
@@ -94,8 +94,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>光の誓い（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）。10秒間、光の輪が身を守る：ガードゲージが素早く回復（毎秒約18）し、ガードの消耗は半分、技はガードされても3フレーム軽くなり、全ての攻撃が1.25倍のダメージ（ガードゲージへのダメージは変わらない）。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>捨て身盾突進（ガードゲージ35%）<small>中段。15F・ガード0（不利なし）・打ち上げ（60）。MPではなくガードゲージを使う。最初から当たるまでアーマー付き。攻撃後の隙・歩き・ダッシュから出せるが、被弾中・ガード中は出せない。走る速さは距離に関係なく一定で、最大280px。技後の硬直も短い。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。駆け寄って掴み、投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2超必殺技：裁きの十字（2ゲージ）<small>六連斬り、最後は光の十字で倒す。245ダメージ（最後は2倍）、コンボ中は0.45倍（約112）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
-          <tr class="super"><td>Lv3超必殺技：聖域（3ゲージ）<small>剣を突き立てると光の翼が開き、ドームが広がる。8回の波動が中の相手を焼き、最後に爆裂。約395ダメージ（最後は2倍）、コンボ中は約180。ガードゲージが回復し体力も少し戻る。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv2超必殺技：裁きの十字（2ゲージ）<small>六連斬り、最後は光の十字で倒す。245ダメージ（最後は2倍）、コンボ中は0.7倍（約172）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3超必殺技：聖域（3ゲージ）<small>剣を突き立てると光の翼が開き、ドームが広がる。8回の波動が中の相手を焼き、最後に爆裂。約395ダメージ（最後は2倍）、コンボ中は約275。ガードゲージが回復し体力も少し戻る。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <h3>連続技</h3>
@@ -110,7 +110,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>下段斬り2／盾払い<small>下段。J、J（11F・−6）、K：盾払い 17F・ガード−16・ダウン。J、Kなら直接盾払い。</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
-      <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具約30〜45）。超必殺技は単発395／245、コンボ中は約180／112。コンボ中の必殺技は0.5倍から0.2倍。体力は1000。</p>
+      <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具約30〜45）。超必殺技は単発395／245、コンボ中は約275／172。コンボ中の必殺技は0.5倍から0.2倍。体力は1000。</p>
       <p class="note"><b>キャンセル。</b> U、J、I、K、↓+U、↓+J、↓+I、↓+Kはヒット時に必殺技か超必殺技へ、連携の締めは超必殺技へキャンセルできる。</p>
       <p class="note"><b>空中追撃。</b> 打ち上げ後はU、U、K（盾上げ、剣上げ、裁きの十字）。空中追撃中のIは昇天（再び打ち上げる）。打ち上げは2回、バウンドは2回まで。</p>
       <button class="pill watch" data-watch="paladin">▶ アルドリックのコンボ見本を見る</button>

@@ -1,0 +1,49 @@
+'use strict';
+/* The sample combos (コンボ見本): ten for each fighter, picked from every one the fighter has, to show every kind of start — a string, a launcher, a special, a jump-in, a low,
+   the tackle, a stun, a counter or a parry — and the longest and the strongest combos last. They are numbered 1 to 10 in this order (the number in a name is replaced), and
+   the technique card's コンボ tab, the sample's title and the opening reel follow the new names. Loaded after every file that defines samples (spec-demos.js), before menus.js. */
+
+// The longest sample of each fighter (the ninth): two lifts and two bounces, the most a combo allows. Built from the steps of the fighter's own samples, so the timing is theirs.
+const LONGEST = {
+  ninja: [['→ → + K', 'start'], ['U', 'air'], ['↓ + I', 'linkBuf'], ['U', 'air'], ['↓ + I', 'linkBuf'], ['W', 'jump'], ['I', 'airChain'], ['← ← + K', 'cancel']],
+  brawler: [['↓ + I', 'start'], ['← ← + K', 'cancel'], ['↓ + I', 'air'], ['W', 'jump'], ['J', 'airChain'], ['← ← + K', 'cancel'], ['↓ + I', 'air'], ['← ← + Punch + Kick', 'cancel']],
+  staff: [['K', 'start'], ['K', 'chain'], ['↓ + I', 'linkBuf'], ['← ← + K', 'cancel'], ['U', 'air'], ['I', 'chain'], ['↓ + I', 'linkBuf'], ['↓ + Punch + Kick', 'cancel']],
+  psychic: [['↓ + K', 'start'], ['→ → + I', 'cancel'], ['U', 'air'], ['→ → + I', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
+  paladin: [['→ → + J', 'start'], ['U', 'air'], ['I', 'chain'], ['↓ + I', 'chain'], ['→ → + K', 'cancel'], ['U', 'air'], ['U', 'chain'], ['J', 'chain']],
+  kappa: [['→ → + K', 'start'], ['U', 'air'], ['I', 'chain'], ['← ← + K', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
+  gunman: [['↓ + I', 'start'], ['W', 'jump'], ['U', 'airHit'], ['← ← + K', 'cancel'], ['↓ + I', 'start'], ['W', 'jump'], ['U', 'airHit'], ['← ← + K', 'cancel']],
+};
+const LONGEST_TXT = { // [EN note, JA note] — the order of the keys is on the card; the name and the numbers are set below
+  ninja: ['Dragon Drop Kick bounces them, then two uppercut lifts in the air, and the Rabbit Back-flip bounces them again.', '龍落としでバウンド、アッパーで2回打ち上げ、最後に兎宙返りでもう一度バウンド。'],
+  brawler: ['Rising Fist lifts, Cyclone Lariat bounces, Rising Fist lifts again, an air chain, the Lariat bounces once more and the Lv2 ends it.', '浮上拳で打ち上げ、旋風ラリアットでバウンド、もう一度打ち上げ、空中連携、再びバウンドしてLv2で締める。'],
+  staff: ['Axe Combo bounce, Rising Staff lifts, a juggle, another lift, the Cloud Rising Upper bounces, then the staff ram.', '連撃でバウンド、昇り棍で打ち上げ、追撃、もう一度打ち上げ、雲昇棍でバウンド、最後に棍の突進。'],
+  psychic: ['Glyph Trip lifts, Falling Star bounces, a juggle, a second Falling Star bounces, another lift, and the string ends it.', '躓きの紋で打ち上げ、落ちる星でバウンド、追撃、二つ目の落ちる星でバウンド、もう一度打ち上げて連携で締める。'],
+  paladin: ['Crouching Slash lifts, Heaven’s Rise and Low Cleave lift again, the Crusader Leap bounces, a juggle, and the low string ends it.', 'しゃがみ斬りで打ち上げ、昇天と下段大斬りで打ち上げ、聖戦の跳躍でバウンド、追撃、下段連携で締める。'],
+  kappa: ['Pounce bounces, the Geyser Hop lifts, the Geyser bounces them again, a juggle, another lift and the beak ends it.', '飛びかかりでバウンド、間欠泉跳びで打ち上げ、間欠泉でもう一度バウンド、追撃、打ち上げてくちばしで締める。'],
+  gunman: ['Sky Shot lifts, Ricochet Dive bounces them, Sky Shot lifts them again and a second Ricochet Dive bounces them.', 'スカイショットで打ち上げ、跳弾ダイブでバウンド、もう一度スカイショットで打ち上げ、跳弾ダイブで二度目のバウンド。'],
+};
+for (const key of Object.keys(LONGEST)) { const all = (DEMOS[key] || []).filter(d => d.vs !== 'self'), steps = [];
+  for (const [k, w] of LONGEST[key]) { let st = null; for (const d of all) { st = d.steps.find(x => x.key === k && x.when === w); if (st) break; } if (!st) { console.warn('longest step missing', key, k, w); steps.length = 0; break; } steps.push(st); }
+  if (!steps.length) continue;
+  const ref = all.find(d => d.steps[0].key === steps[0].key && d.steps[0].when === steps[0].when), nm = 'Longest: two lifts and two bounces', t = LONGEST_TXT[key];
+  const d = { ...ref, name: nm, steps, note: t[0], tail: LONGEST[key].map(q => q[0]).filter((q, i, a) => a.indexOf(q) === i && q !== 'W').join(', ') };
+  Object.defineProperty(JA_DEMO, nm, { value: { n: '最長コンボ：打ち上げ2回＋バウンド2回', tail: d.tail, note: t[1] }, configurable: true, enumerable: true, writable: true });
+  COMBO_SET[key].push(d); }
+
+const COMBO_PICK = {
+  ninja: ["1. Jab confirm", "3. Ox charge → Snake Strike", "5. Dragon bounce → Rat Dash Kick → flurry", "10. Thunder stun → heavy confirm", "12. String launcher → bound", "13. Uppercut launcher → air slash", "18. Counter-hit Horse Hoof Kick link", "19. Punish counter → uppercut juggle", "Longest: two lifts and two bounces", "14. DP into Lv3"],
+  brawler: ["1. Jab confirm", "3. Jump-in links into launcher", "4. Low confirm into the tackle", "5. Bread and butter", "6. Palm into Qi Wave", "8. Rising Fist juggle", "12. Counter-hit Axe Kick link", "13. Punish counter → Rising Fist", "Longest: two lifts and two bounces", "10. Meteor Fist into Lv3"],
+  staff: ["1. Tap confirm into Cloud Launcher", "2. Tap links into the staff ram", "4. Low confirm into the staff ram", "5. Long Thrust into Cloud Rush", "8. Rising Staff juggle", "14. Counter-hit Long Thrust link", "15. Punish counter → Rising Staff", "9. Rising Staff air chain", "Longest: two lifts and two bounces", "12. Cloud Rush launcher into Lv3"],
+  psychic: ["Lyra string: launcher", "1. Glyph Trip: two juggles", "2. Psychic Lift: two juggles", "3. Falling Star: two juggles", "4. Triple Ray: two juggles", "5. Counter Gravity Well: two juggles", "6. Ground trap: one juggle", "8. Staff Ram: launch", "Longest: two lifts and two bounces", "11. Crystal Storm: Lv3"],
+  paladin: ["1. Five-hit string", "2. Heaven’s Rise launcher", "3. Low Cleave launcher", "7. Judgement Thrust", "9. Crusader Leap", "11. Heavy Cleave into Judgement Thrust", "15. Rising Parry", "17. Bulwark Parry", "Longest: two lifts and two bounces", "23. Heavy Cleave into Sanctuary"],
+  kappa: ["1. Whirlpool string: five hits", "2. Rising Geyser launcher", "5. Low string: Belly Trip", "8. Pounce bounces", "12. Beak Snap into Pounce", "15. Water Bubble stun", "17. Shell Spin Dash", "28. Shell Drop bounces", "Longest: two lifts and two bounces", "23. Belly Slide into Torrent Fury"],
+  gunman: ["Jesse string: five hits", "1. Sky Shot: one juggle", "4. Jump Shot into the string", "5. Quick Draw into the string", "6. Make 'em Dance, then Sky Shot", "3. Showdown: draws first", "17. Pistol-Whip Charge launches", "20. Lift, lift", "Longest: two lifts and two bounces", "14. Quick Draw into Bullet Hail"],
+};
+{ const renumber = (nm, i) => /^\d+\.\s/.test(nm) ? nm.replace(/^\d+\.\s/, (i + 1) + '. ') : (i + 1) + '. ' + nm, renamed = {};
+  for (const key of Object.keys(COMBO_PICK)) { const all = COMBO_SET[key] || [], list = [];
+    COMBO_PICK[key].forEach((old, i) => { const d = all.find(x => x.name === old); if (!d) { console.warn('combo sample missing', key, old); return; }
+      const nm = renumber(old, list.length), ja = JA_DEMO[old]; if (ja) { try { Object.defineProperty(JA_DEMO, nm, { value: { ...ja, n: ja.n ? renumber(ja.n, list.length) : ja.n }, configurable: true, enumerable: true, writable: true }); } catch (e) { console.warn('JA name', nm, e.message); } }
+      renamed[key + '|' + old] = nm; d.name = nm; list.push(d); });
+    COMBO_SET[key] = list; }
+  const OPEN = { psychic: '11. Crystal Storm: Lv3', kappa: '23. Belly Slide into Torrent Fury', gunman: '14. Quick Draw into Bullet Hail', paladin: '23. Heavy Cleave into Sanctuary' }; // (the reel's clips whose sample is no longer in the ten: the nearest one that is)
+  for (const c of OP_BATTLE) { if (OPEN[c.key] && !renamed[c.key + '|' + c.name]) c.name = OPEN[c.key]; const nm = renamed[c.key + '|' + c.name]; if (nm) c.name = nm; } } // (the opening reel finds its sample by name)

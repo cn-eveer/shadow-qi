@@ -18,7 +18,7 @@ const SPEC_CFG = {
       '← → + U': { id: 'moonTempest', slot: 'bf:lp', mode: 'shot' },
       '→ → + U': { id: 'shadowCharge', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'dash' }, // (dashes in like → → + J, at the same pace: spec-kuro-tech.js; the page's rising-fang pose for the hit)
       '→ → + I': { id: 'swordSlash', slot: 'fPH', mode: 'old' },
-      '→ → + J': { id: 'cloneStrike', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'dash', noPage: true, poses: ['kK'], winds: ['kuCoilK'] }, // (his own charging ox kick: spec-kuro-tech.js)
+      '→ → + J': { id: 'cloneStrike', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'dash', noPage: true, poses: ['kHeel'], winds: ['kHeelW'] }, // (his own charging ox kick, now a heel drop from above: spec-kuro-tech.js)
       '→ → + K': { id: 'teleKick', slot: 'fKH', mode: 'old', boxes: [[8, 70, -15, 25], [25, 70, 50, 70]] }, // (the dive's box rides the kicking foot, as on the page)
       '← ← + U': { id: 'kuroParry', slot: 'bP', mode: 'parry', counter: 'kuroCounter', poses: ['kPalm', 'kElbow', 'kThrust'], winds: ['palmW', 'kPalm', 'slashW'] },
       '← ← + I': { id: 'fireballs', slot: 'bPH', mode: 'shot' },
@@ -48,7 +48,7 @@ const SPEC_CFG = {
     tech: {
       '← → + U': { id: 'qiBlast', slot: 'bf:lp', mode: 'shot' },
       '→ → + U': { id: 'meteorFist', slot: 'fP', mode: 'old' },
-      '→ → + I': { id: 'tDrivePalm', slot: 'fPH', mode: 'seq', go: 'dash', travel: 340, dsp: 14, goPose: 'teDash', poses: ['teDrv'], winds: ['teGath'], armor: [6, 21] },
+      '→ → + I': { id: 'tDrivePalm', slot: 'fPH', mode: 'seq', go: 'dash', travel: 340, dsp: 14, goPose: 'teChopRun', poses: ['teChop'], winds: ['teChopW'], armor: [6, 21] },
       '→ → + K': { id: 'shoulder', slot: 'fKH', mode: 'old', armor: [6, 21] },
       '← ← + U': { id: 'tParry', slot: 'bP', mode: 'parry', counter: 'tCounter', base: 'pushParry', poses: ['teDPalm', 'teStompP', 'teKao'], winds: ['teGath', 'teGathL', 'teGath'] },
       '← ← + I': { id: 'tQiWave', slot: 'bPH', mode: 'shot', base: 'qiBlast', wave: true },
@@ -76,7 +76,7 @@ const SPEC_CFG = {
     tech: {
       '← → + U': { id: 'staffThrow', slot: 'bf:lp', mode: 'shot' },
       '← → + I': { id: 'staffWhirl', slot: 'bf:hp', mode: 'shot' }, // (the staff thrown from low, curving up like an uppercut)
-      '→ → + U': { id: 'mCloudRush', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'cloudSit', poses: ['staffJab', 'staffSwingUp'], winds: ['staffJabW', 'staffLowW'] },
+      '→ → + U': { id: 'mCloudRush', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'cloudSit', poses: ['staffSweep', 'staffFloorPoke'], winds: ['staffLowW', 'staffLowW'] },
       '→ → + I': { id: 'mLunge', slot: 'fPH', mode: 'seq', go: 'dash', goPose: 'thrustW', poses: ['thrust'], winds: ['thrustW'] },
       '→ → + K': { id: 'mCloudDive', slot: 'fKH', mode: 'seq', go: 'leap', floor: true, goPose: 'cloudSit', poses: ['staffSlamAir', 'staffSlam'], winds: ['slamWAir', 'slamW'] },
       '← ← + U': { id: 'mParry', slot: 'bP', mode: 'parry', counter: 'mCounter', base: 'pushParry', parryPose: 'staffWhirl', poses: ['staffJab', 'thrust', 'staffSwing'], winds: ['staffJabW', 'thrustW', 'staffSwingW'] },
