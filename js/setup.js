@@ -74,6 +74,7 @@ const POSES = {
   palm: P(18, 98,96, -60,-20, 45,5, -45,-30),
   axeW: P(-15, 50,150, 20,130, 165,172, -8,-4),
   axe: P(25, 30,110, -30,40, 75,50, -20,-10),
+  kHeelW: P(-24, 44,140, 12,118, 172,178, -10,-6), kHeel: P(34, 22,84, -42,30, 62,26, -22,-12), // → → + J: the leg swung high, then the heel dropped from above
   jPunchH: P(25, 100,40, 95,35, 100,15, 60,-35),
   jKickH: P(-15, 40,130, -20,60, 88,88, 40,-40),
   // Kuro's shadow techniques

@@ -6,12 +6,12 @@
      shots, parry counters and set-ups 0.55–0.6× their old damage; jump attacks 0.5×; air techniques 70; the desperation tackle 60;
      a string's middle hits 0.55×, its last hit D(g).
    - Supers: a standalone Lv3 does 395 in all (just under 40% of the HP), a Lv2 245 (just under 25%), spread over its hits, the last one counting double. Inside a combo
-     specDmg (spec-engine.js) takes 0.45× of that (about 180 and 112).
+     specDmg (spec-engine.js) takes 0.7× of that (about 277 and 172; it was 0.45×).
    Combo scaling and the power-up's ×1.25 are in specDmg, not here. */
 const SPEC_DMG = {
   D: g => g == null || g >= 0 ? 14 : Math.max(14, Math.min(80, Math.round(16 + 4.2 * -g))),
   FAC: { ninja: 1.0, brawler: 1.12, staff: 1.0, psychic: 1.0 },
-  SUPER_TOTAL: { 2: 245, 3: 395 }, SUPER_COMBO_K: 0.45, TACKLE: 60, AIR_TECH: 70,
+  SUPER_TOTAL: { 2: 245, 3: 395 }, SUPER_COMBO_K: 0.7, TACKLE: 60, AIR_TECH: 70,
   kind(c) { return /Punch \+ Kick/.test(c) ? (c.startsWith('↓') ? 'tackle' : c === 'Punch + Kick' ? 'power' : /← ←/.test(c) ? 'lv2' : 'lv3') : /^\(in air\) [→←]/.test(c) ? 'airtech' : /^\(in air\) /.test(c) ? 'air'
     : /^[→←] [→←] \+ [UIJK], [UIJK]$/.test(c) || /^← → \+ [UIJK], [UIJK]$/.test(c) ? 'follow' : /[→←]/.test(c) ? 'tech' : /, /.test(c) ? 'string' : 'normal'; },
 };

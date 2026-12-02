@@ -184,6 +184,7 @@ function shoot(f, o) { // bullets fly 40% faster than before; o.range (in pixels
   sfx('shot'); if (lvl === 2) sfx('hitH');
 }
 // Lyra's crystals: they form above the opponent and fall on them, wherever they are (up to half the stage away); she never has to move
+const lyNear = (f, o) => Math.abs(o.x - f.x) <= (o.state === 'knock' ? 760 : 400); // (in a juggle her spells reach across the stage: a far rune seal throws them out there)
 const LYRA_RANGE = 400, LYRA_FAR = 900; // (her heavy spells — I, K, ↓ + I, ↓ + K — reach from one end of the stage to the other)
 function drawCrystal(x, y, r, a, rot) { // a long crystal of light, pale blue to pink
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0); ctx.globalAlpha = a;
@@ -222,7 +223,7 @@ function triExplode(x, y) { // the triangle detonates
 }
 function crystalShatter(x, y, big) { for (let i = 0; i < (big ? 12 : 7); i++) { const an = R() * Math.PI * 2; parts.push({ type: 'spark', x, y, vx: Math.cos(an) * rnd(2, 6), vy: Math.sin(an) * rnd(2, 6) - 1, life: 14, max: 14, col: i % 2 ? '200,225,255' : '255,190,245' }); } parts.push({ type: 'ring', x, y, r: 6, vr: big ? 6 : 4, life: 12, max: 12, col: '230,220,255' }); }
 function lyraCrystals(f, o, mf) { // each juggle hit: crystals form above them and fall; she stays where she is
-  const mv = f.move, n = mv.crystals, near = Math.abs(o.x - f.x) <= LYRA_RANGE; f.vx = 0;
+  const mv = f.move, n = mv.crystals, near = Math.abs(o.x - f.x) <= (o.state === 'knock' ? 760 : LYRA_RANGE); f.vx = 0; // (a juggle far across the stage — thrown there by a far rune seal — can still be followed up)
   for (let k = 0; k < n; k++) {
     const hitF = mv.startup + k * mv.gap, r = mv.csize || 18;
     if (mf === hitF - 12 && !mv.runes) parts.push({ type: 'skycircle', x: o.x + (k - (n - 1) / 2) * 14, y: GROUND - o.y - 262 - k * 10, r: (mv.csize || 18) * 2.6, life: 18, max: 18 }); // the circle opens first, and holds...
@@ -253,6 +254,7 @@ function lyraAim(f, o, mv) {
     const [x0, y0] = mv.aim0[key]; mv[key] = [clamp(dx, 30, Math.max(170, x0)), clamp(dy, y0 - 90, y0 + 90), ...p.slice(2)]; }
 }
 function lyraReach(f, o, maxD, minD) {
+  if (o.state === 'knock') maxD = Math.max(maxD, 720); // (a juggle can be followed up at any distance: a rune seal far across the stage launches them out there, and her spells still reach)
   const airTarget = o.y > 12 && o.state !== 'down'; // (someone in the air — a jump attack, a dive, an overhead — is aimed at too: her normals work as anti-airs)
   if (f.move && f.move.lyFix && o.state !== 'knock' && !airTarget) return; // (U, J, I, K and the jabs of her strings don't home: only on someone in a juggle or bounce, or in the air)
   const mv = f.move, s = f.ch.scale, ahead = (o.x - f.x) * f.facing / s, base = mv.psyFist ? mv.psyFist[0] : mv.floorGlyph != null ? mv.floorGlyph : mv.groundBurst;
@@ -262,7 +264,7 @@ function lyraReach(f, o, maxD, minD) {
   if (gol && !gol.broken && !gol.hidden && ahead > maxD) { const ga = (gol.x - f.x) * f.facing / s; if (ga >= 0 && ga <= maxD) at = ga; }
   const d = clamp(at, Math.min(minD, 45), maxD), shift = d - base; // (someone right up close: the spell lands on them, not past them — its hitbox is only the magic itself)
   if (mv.psyFist) mv.psyFist = [d, ...mv.psyFist.slice(1)];
-  if (mv.psyFist && mv.lyFix && airTarget && !mv.floorGlyph) mv.psyFist[1] = clamp(oy + 75 - f.y, 40, 330); // (up to where they are)
+  if (mv.psyFist && mv.lyFix && airTarget && !mv.floorGlyph) mv.psyFist[1] = clamp(oy + 75 - f.y, 40, 330), mv.psyFist[2] = Math.max(mv.psyFist[2] || 1, 1.8); // (up to where they are, and a wider spell: it has to catch someone who is moving)
   if (mv.floorGlyph) mv.floorGlyph = d; else if (mv.groundBurst) mv.groundBurst = d;
   if (mv.hitbox) mv.hitbox = [mv.hitbox[0] + shift, mv.hitbox[1] + shift, mv.hitbox[2], mv.hitbox[3]];
 }

@@ -71,7 +71,7 @@ const KPN = { // normals (foot: his footwork; fx: the water or claws on the stri
   K: { l: 'Beak Snap', h: 'mid', su: 22, ac: 4, rc: 17, g: -12, ht: 1, dm: 66, a: [14, 118, 64, 124], pose: 'kpBeak', wind: 'kpBeakW', foot: ['lunge', 24], fx: 'peck', cx: 'tech' },
   dU: { l: 'Creek Jab', h: 'low', su: 14, ac: 3, rc: 9, g: -4, ht: 3, dm: 33, a: [10, 98, 24, 64], pose: 'kpCrJab', wind: 'kpCrJabW', foot: ['skitter', 12], fx: 'claw', cx: 'tech' },
   dJ: { l: 'Belly Dive', h: 'low', su: 15, ac: 4, rc: 12, g: -5, ht: 2, dm: 37, a: [10, 122, 0, 36], pose: 'kpDive', wind: 'kpDiveW', foot: ['dive', 26], fx: 'splashLow', cx: 'tech', set: { bodyHurt: true } },
-  dI: { l: 'Surfacing Rake', h: 'mid', su: 19, ac: 4, rc: 19, g: -16, ht: 'launch', dm: 80, a: [10, 112, 30, 164], pose: 'kpRise', wind: 'kpRiseW', foot: ['plant'], fx: 'geyserSmall', cx: 'tech' },
+  dI: { l: 'Surfacing Rake', h: 'low', su: 19, ac: 4, rc: 19, g: -16, ht: 'launch', dm: 80, a: [10, 112, 0, 100], pose: 'kpRise', wind: 'kpRiseW', foot: ['plant'], fx: 'geyserSmall', cx: 'tech' },
   dK: { l: 'Shell Sweep', h: 'low', su: 21, ac: 4, rc: 18, g: -13, ht: null, dm: 71, a: [-24, 128, 0, 32], pose: 'kpSweep', wind: 'kpSweepW', foot: ['step', 16], fx: 'splashLow', cx: 'tech', set: { kd: true } },
 };
 const KPS = { // string hits (the first hit is the normal itself)
@@ -79,7 +79,7 @@ const KPS = { // string hits (the first hit is the normal itself)
   c3: { l: 'Beak Peck', h: 'high', su: 16, ac: 3, rc: 10, g: -4, dm: 14, a: [14, 106, 84, 128], pose: 'kpPeck', wind: 'kpPeckW', foot: ['step', 10], fx: 'peck' },
   c4: { l: 'Tail Sweep', h: 'low', su: 17, ac: 4, rc: 12, g: -6, dm: 15, a: [-20, 124, 0, 32], pose: 'kpTail', wind: 'kpTailW', foot: ['plant'], fx: 'splashLow' },
   cF: { l: 'Whirlpool Spin', h: 'mid', su: 22, ac: 5, rc: 22, g: -18, dm: 80, a: [-30, 112, 10, 130], pose: 'kpSpin', wind: 'kpSpinW', foot: ['lunge', 20], fx: 'whirl', cx: 'super', set: { kd: true, kdVx: 8 } },
-  cL: { l: 'Rising Geyser', h: 'mid', su: 19, ac: 4, rc: 20, g: -14, ht: 'launch', dm: 75, a: [10, 104, 30, 190], pose: 'kpGeyser', wind: 'kpGeyserW', foot: ['plant'], fx: 'geyserSmall', cx: 'super' },
+  cL: { l: 'Rising Geyser', h: 'low', su: 19, ac: 4, rc: 20, g: -14, ht: 'launch', dm: 75, a: [10, 104, 0, 110], pose: 'kpGeyser', wind: 'kpGeyserW', foot: ['plant'], fx: 'geyserSmall', cx: 'super' },
   cE: { l: 'Shell Slam', h: 'mid', su: 21, ac: 5, rc: 22, g: -18, dm: 80, a: [-10, 110, 20, 130], pose: 'kpSlam', wind: 'kpSlamW', foot: ['hop', 14, 14], fx: 'shell', cx: 'super', set: { kd: true, kdVx: 8 } },
   cl2: { l: 'Ankle Claw 2', h: 'low', su: 15, ac: 3, rc: 11, g: -6, dm: 14, a: [10, 100, 0, 34], pose: 'kpAnkle2', wind: 'kpLowW', foot: ['step', 10], fx: 'clawLow' },
   clE: { l: 'Belly Trip', h: 'low', su: 20, ac: 4, rc: 22, g: -16, dm: 80, a: [0, 124, 0, 34], pose: 'kpTrip', wind: 'kpTripW', foot: ['dive', 22], fx: 'splashLow', cx: 'super', set: { kd: true } },
@@ -186,12 +186,12 @@ function kpAir(mv, key) { const e = KPA[key]; if (!e) return mv; for (const k of
 
 // ---------- his techniques: each one hit (a sequence built like Aldric's), with a pose, a footwork and the water of its own ----------
 const KPQ = { // (the shots and the parries are listed too, for the move list and the CPU)
-  kpFrenzyRush: { l: 'Claw Frenzy', h: 'mid', su: 22, ac: 6, rc: 18, g: -10, ht: 'hit:kd', a: [10, 116, 20, 150], dm: 67, tr: 280, go: 'dash', goPose: 'kpFrenzyW', wind: 'kpFrenzyW', pose: 'kpFrenzy', armor: 1 },
-  kpWaterCannon: { l: 'Water Cannon', h: 'mid', su: 24, ac: 4, rc: 22, g: -14, ht: 'hit:kd', a: [30, 410, 72, 140], dm: 80, tr: 0, go: 'none', wind: 'kpCannonW', pose: 'kpCannon' },
+  kpFrenzyRush: { l: 'Claw Frenzy', h: 'mid', su: 22, ac: 6, rc: 18, g: -10, ht: 'hit:kd', a: [10, 116, 58, 132], dm: 67, tr: 280, go: 'dash', goPose: 'kpFrenzyW', wind: 'kpFrenzyW', pose: 'kpFrenzy', armor: 1 },
+  kpWaterCannon: { l: 'Water Cannon', h: 'high', su: 24, ac: 4, rc: 22, g: -14, ht: 'hit:kd', a: [30, 410, 95, 135], dm: 80, tr: 0, go: 'none', wind: 'kpCannonW', pose: 'kpCannon' },
   kpBellySlide: { l: 'Belly Slide', h: 'low', su: 20, ac: 7, rc: 20, g: -13, ht: 'hit:launch', a: [10, 128, 0, 40], dm: 76, tr: 250, go: 'dash', goPose: 'kpSlideW', wind: 'kpSlideW', pose: 'kpSlide' },
   kpPounceLeap: { l: 'Pounce', h: 'mid', su: 28, ac: 6, rc: 24, g: -15, ht: 'hit:bounce', a: [-20, 124, 0, 120], dm: 83, tr: 300, go: 'leap', goPose: 'kpLeapW', wind: 'kpLeapW', pose: 'kpLeap' },
   kpShellSpinDash: { l: 'Shell Spin Dash', h: 'low', su: 40, backFrac: 0.6, backSpd: 4, dsp: 13.5, ac: 7, rc: 22, g: -13, ht: 'hit:kd', a: [10, 128, 0, 40], dm: 74, tr: 260, go: 'backstep', goPose: 'kpParry', wind: 'kpParry', pose: 'kpSlide', armor: 2 }, // ← ← + I (armored from the first frame of the spin through the blow): back into the shell, spinning, then a low dash at them — launches on a counter or a punish
-  kpGeyserRise: { l: 'Geyser', h: 'mid', su: 24, ac: 4, rc: 22, g: -15, ht: 'hit:launch', a: [60, 120, 0, 170], dm: 78, tr: 0, go: 'none', wind: 'kpGeyserCastW', pose: 'kpGeyserCast' },
+  kpGeyserRise: { l: 'Geyser', h: 'low', su: 24, ac: 4, rc: 22, g: -15, ht: 'hit:launch', a: [60, 120, 0, 110], dm: 78, tr: 0, go: 'none', wind: 'kpGeyserCastW', pose: 'kpGeyserCast' },
 };
 const KPT_SHOT = { kpDishThrow: { l: 'Dish Throw', h: 'mid', su: 18, rc: 22, g: 5, ht: 16, dm: 32 }, kpBubble: { l: 'Water Bubble', h: 'mid', su: 22, rc: 24, g: null, ht: null, dm: 34 } };
 const KPP = { // the counters: a parry from the 5th frame; the counter answers a blow from the front (unblockable)
@@ -443,3 +443,9 @@ function kappaCpu(f, o, dist, r) {
     if (inp && inp.btn === 'hp' && freshBB && !inp.sup && !inp.down && f.mf >= 3 && f.mf < mv.startup && !f.hitConnected && (f.kSpinN || 1) < 2) { f.kSpinCxT = game.frame; f.move = null; setState(f, 'stand'); f.mf = 0; f.hitCount = 0; f.hitConnected = false; sfx('draw'); }
     else if (inp && (inp.btn || inp.bb || inp.ff || inp.bf || inp.sup || inp.grab) && f.mf <= mv.startup + (mv.active || 0)) arguments[2] = inp = { ...inp, btn: null, bb: false, ff: false, bf: false, sup: false, grab: false }; }
   const r = base.apply(this, arguments); if (mv && mv.id === 'kpShellSpinDash' && mv.kFeint) mv.hitbox = null; return r; }; }
+
+// Kappa's in-air ← ← + K (Shell Drop) always bounces whoever it hits in the air: it is the finisher of an air combo, so neither the bounce limit (two bounces in a combo)
+// nor a juggle that has run out of attacks can turn it into a plain hit that does not bounce them (the bounces already in the combo stay counted, up to the limit)
+{ const base = applyHit; applyHit = function (a, d, h) {
+  if (a && a.key === 'kappa' && h && h.label === 'Shell Drop' && d && d.state === 'knock' && d.hp > 0) { d.jugSpent = false; d.juggle = true; const r = d.rises || ''; if ((r.split('B').length - 1) >= BOUNCE_MAX) d.rises = r.replace('B', ''); }
+  return base.apply(this, arguments); }; }

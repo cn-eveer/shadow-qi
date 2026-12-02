@@ -442,25 +442,26 @@ function specialMoveBase(id) {
         else if (mf <= 44) { const e = (mf - 30) / 14; f.x = lerp(f.dive.x0, f.dive.tx, e); f.y = Math.max(0, 220 * (1 - e)); }
         if (mf === 44) { f.y = 0; dustAt(f.x, true); game.shake = Math.max(game.shake, 4); }
       } };
-    case 'vaultBack': return { id, label: 'Back Vault Smash', startup: 14, active: 10, recovery: 16, wind: 'vault', pose: 'staffSlamAir', manualY: true, noPush: true, selfMove: true, // ← ← + J: Pole Vault Smash backwards — she plants the staff, vaults back away from them and brings it down on them as she goes
-      hitbox: [-10,200,-20,130], dmg: 58, stun: 20, bstun: 14, push: 3, launch: true, launchVy: 12, type: 'mid', hitstop: 11, gdrain: 12, // (hitbox: the fallback for other systems; the real one is the staff)
-      staffExt: 50, staffFront: true, hitFrom: 7,
-      trail: { cx: 20, cy: 90, r: 120, a0: 110, a1: -30, col: '255,205,110' },
-      poseFn(f, mf) { // the staff planted upright, then brought down in front of her through the end of the wind-up and the active frames (evenly), held there to the landing
-        const mv = f.move, su = mv.startup, L = su + 10; if (mf > L + 2) return null;
+    case 'vaultBack': return { id, label: 'Back Vault Smash', startup: 26, active: 6, recovery: 18, wind: 'vault', pose: 'staffFloorPoke', manualY: true, noPush: true, selfMove: true, low: true, // ← ← + J: Pole Vault backwards — she plants the staff, vaults back away from them, lands crouched and sweeps the staff low along the floor
+      hitbox: [20,200,0,40], dmg: 58, stun: 20, bstun: 14, push: 3, launch: true, launchVy: 12, type: 'low', hitstop: 11, gdrain: 12, // (hitbox: the fallback for other systems; the real one is the staff)
+      staffExt: 50, staffFront: true, hitFrom: 20,
+      trail: { cx: 20, cy: 30, r: 130, a0: -10, a1: -80, col: '255,205,110' },
+      poseFn(f, mf) { // the staff planted upright for the vault, then down low along the floor for the sweep
+        const mv = f.move, su = mv.startup, V = 14; if (mf > su + mv.active + 2) return null;
         if (mf <= 4) return lerpPose(f.prevPose, POSES.vault, easeOutQ(mf / 4));
-        if (mf <= su + 4) return lerpPose(POSES.vault, POSES.staffSlamAir, (mf - 4) / su);
-        return POSES.staffSlamAir;
+        if (mf <= V) return POSES.vault;
+        return lerpPose(POSES.vault, POSES.staffFloorPoke, easeOutQ(clamp((mf - V) / Math.max(1, su - V - 2), 0, 1)));
       },
       onStart(f, o) {
         const side = Math.sign(o.x - f.x) || f.facing; f.facing = side;
         f.leap = { x0: f.x, tx: clamp(f.x - side * 120, WALL_L, WALL_R) }; sfx('rise');
       },
-      onFrame(f, o, mf) { // vaults back off the planted staff, swinging it down on them
+      onFrame(f, o, mf) { // vaults back off the planted staff, lands, then sweeps it low across the floor
         if (f.hitConnected && o.juggle && Math.abs(o.x - f.x) > 80) o.vx = Math.sign(f.x - o.x) * clamp((Math.abs(o.x - f.x) - 80) / 12, 1, 9); // (the staff drags them along after her, so the juggle can follow)
-        f.vx = 0; const L = f.move.startup + 10;
-        if (mf <= L) { const e = mf / L; f.x = lerp(f.leap.x0, f.leap.tx, e); f.y = 175 * Math.sin(Math.PI * e); } // (as high as Pole Vault Smash)
-        if (mf === L) { f.y = 0; dustAt(f.x, true); sfx('land'); }
+        f.vx = 0; const V = 14;
+        if (mf <= V) { const e = mf / V; f.x = lerp(f.leap.x0, f.leap.tx, e); f.y = 120 * Math.sin(Math.PI * e); } // (the vault)
+        if (mf === V) { f.y = 0; dustAt(f.x, true); sfx('land'); }
+        if (mf > V && mf < f.move.startup) f.y = 0;
       } };
     case 'feint': return { id, label: 'Monkey Feint', startup: 22, active: 6, recovery: 16, wind: 'crouch', pose: 'thrust', staffExt: 60, selfMove: true, speedFx: true,
       hitbox: [20,220,70,125], dmg: 52, stun: 20, bstun: 12, push: 6, type: 'mid', hitstop: 9, gdrain: 10,

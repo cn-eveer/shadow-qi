@@ -32,11 +32,11 @@ Nine fighters · combos & supers · CPU battles (4 difficulties) · training · 
 ## Features
 
 - **Combos and supers** — strings, launchers, juggles, bounces, charge attacks and a super for every fighter
-- **Readable fights** — technique tells, armor, counters, punish windows, high / low guarding, visible wake-up invincibility
+- **Readable fights** — technique tells, armor, counters, punish windows, high / mid / low / overhead guarding, anti-air techniques, visible wake-up invincibility, and a close-up camera that follows both fighters
 - **Every super can be escaped** — the four biggest can only be guarded; the rest come out after an invincible wind-up and can be jumped over or dashed away from (a hint shows which)
-- **CPU battles** on four difficulties: かんたん / ふつう / むずかしい / 地獄 (Easy / Medium / Hard / Hell)
+- **CPU battles** on four difficulties: かんたん / ふつう / むずかしい / 地獄 (Easy / Medium / Hard / Hell); the CPU uses specials, dash attacks, grabs, anti-airs and air techniques, mixes up highs, mids, lows and overheads, and goes for the strong combos
 - **Training** with a move card that shows one move at a time (name and command) to practise each one, and a label on every hit showing how high the attack reached (上段 / 中段 / 下段 — it can be switched off in ⚙ Settings)
-- **Sample combos and punishes** for every fighter, played out with the inputs on screen — including a *max combo* for each
+- **Sample combos and punishes** — ten combos for every fighter (different starts, counters, and the longest and strongest last) and punish samples, played out with the inputs on screen
 - **Online battles** — random match or a room number, browser to browser
 - An **opening movie** drawn live in the game engine, **entrance poses** before every round, and **victory animations**: three per fighter by health left, plus a match-win celebration
 - **Sound** — a piano score that builds into a climax as the round heats up, an announcer (“Round 1! Fight! … Player 1 wins!”), and hit sounds that match each fighter's weapon

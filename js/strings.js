@@ -85,7 +85,7 @@ const STRINGS = {
     jElbow: LCR('Rune Chain', { runes: true, crystals: 4, gap: 3, cdmg: [8, 8, 8, 12], jugVy: 5.5, lastJug: 7.5, csize: 13 }),
     jUpper: LCR('Twin Runes', { runes: true, crystals: 2, gap: 5, cdmg: [16, 20], jugVy: 8, csize: 22 }),
     jSpin: { kind: 'k', str: 1, label: 'Trinity Burst', wind: 'psyRaise', pose: 'psyCast', jug: true, stay: true, startup: 14, active: 3, recovery: 16, dmg: 0, hitbox: null, // a triangular magic circle closes around them... and explodes
-    onFrame: (f, o, mf) => { f.vx = 0; if (mf === 2) sfx('charge'); if (mf === f.move.startup && Math.abs(o.x - f.x) <= LYRA_RANGE) { const y = GROUND - o.y - 70 * o.ch.scale; columnHit(f, o, { dmg: 46, stun: 24, bstun: 12, push: 2, kd: true, kdVx: 11, kdVy: 9, hitstop: 14, label: 'Trinity Burst' }); triExplode(o.x, y); if (o.state === 'knock') { f.hitConnected = true; f.lastResult = 'hit'; } } },
+    onFrame: (f, o, mf) => { f.vx = 0; if (mf === 2) sfx('charge'); if (mf === f.move.startup && lyNear(f, o)) { const y = GROUND - o.y - 70 * o.ch.scale; columnHit(f, o, { dmg: 46, stun: 24, bstun: 12, push: 2, kd: true, kdVx: 11, kdVy: 9, hitstop: 14, label: 'Trinity Burst' }); triExplode(o.x, y); if (o.state === 'knock') { f.hitConnected = true; f.lastResult = 'hit'; } } },
     drawFX: (f, o) => { const S = f.move.startup; if (!o || f.mf < 1 || f.mf > S + 1) return; const k = f.mf / S; drawTriCircle(o.x, GROUND - o.y - 70 * o.ch.scale, 110 - 45 * k, Math.min(1, 0.3 + k), f.mf * 0.18); } },
     aPalm: SA('p', 'Air Rune', 'airPsyBoth', { psyFist: [80, 70, 0.6] }), aElbow: SA('p', 'Air Crystal', 'airPsyDown', { psyFist: [80, 50, 0.6, 0.5] }),
     aKunai: SA('p', 'Air Crystal Storm', 'airPsyBoth', { str: 1, startup: 4, active: 9, recovery: 8, multi: 3, interval: 3, dmg: 12, lastDmg: 20, jugVy: 3.5, psyFist: [90, 70, 0.75] }),
@@ -251,7 +251,7 @@ Object.assign(STRINGS.staff, {
 Object.assign(STRINGS.psychic, {
   jRise: { kind: 'p', str: 1, label: 'Crystal Meteor', wind: 'psyRaise', pose: 'psyCast', jug: true, stay: true, startup: 19, active: 3, recovery: 17, dmg: 0, hitbox: null, relaunch: true, // a great magic circle opens high above them and a giant crystal meteor falls out of it
     onFrame: (f, o, mf) => { f.vx = 0; const S = f.move.startup; if (mf === 2) sfx('charge');
-      if (mf === S && Math.abs(o.x - f.x) <= LYRA_RANGE) { const y = GROUND - o.y - 70 * o.ch.scale;
+      if (mf === S && lyNear(f, o)) { const y = GROUND - o.y - 70 * o.ch.scale;
         columnHit(f, o, { dmg: 36, stun: 24, bstun: 12, push: 0.4, juggle: true, jugVy: 10, relaunch: true, hitstop: 12, label: 'Crystal Meteor' });
         crystalShatter(o.x, y, true); crystalShatter(o.x, y, true); parts.push({ type: 'ring', x: o.x, y, r: 12, vr: 9, life: 16, max: 16, col: '255,210,250' }); game.shake = Math.max(game.shake, 7); sfx('hitH');
         if (o.state === 'knock') { f.hitConnected = true; f.lastResult = 'hit'; } } },
@@ -411,7 +411,7 @@ Object.assign(STRINGS.psychic, {
     onFrame(f, o, mf) { // three stars of runes around them, joined by light, then the whole constellation bursts
       const S = f.move.startup;
       if (mf === 4 || mf === 8 || mf === 12) sfx('orb');
-      if (mf === S && Math.abs(o.x - f.x) <= LYRA_RANGE) { columnHit(f, o, { dmg: 62, stun: 24, bstun: 14, push: 3, kd: true, kdVx: 10, kdVy: 8, hitstop: 12, gdrain: 16, label: 'Constellation Burst' }); triExplode(o.x, GROUND - o.y - 90); }
+      if (mf === S && lyNear(f, o)) { columnHit(f, o, { dmg: 62, stun: 24, bstun: 14, push: 3, kd: true, kdVx: 10, kdVy: 8, hitstop: 12, gdrain: 16, label: 'Constellation Burst' }); triExplode(o.x, GROUND - o.y - 90); }
     },
     drawFX(f, o) { const S = f.move.startup; if (!o || f.mf < 3 || f.mf > S + 10) return; const a = f.mf <= S ? 1 : 1 - (f.mf - S) / 10, cx = o.x, cy = GROUND - o.y - 90;
       const pts = [-Math.PI / 2, Math.PI / 6, Math.PI * 5 / 6].map((an, k) => ({ x: cx + Math.cos(an) * 62, y: cy + Math.sin(an) * 62, on: f.mf >= 4 + k * 4 }));

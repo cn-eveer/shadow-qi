@@ -1,7 +1,7 @@
 'use strict';
 /* ================= input ================= */
 const MAPS = {
-  p1: { left: 'KeyA', right: 'KeyD', up: 'KeyW', down: 'KeyS', lp: 'KeyU', hp: 'KeyI', lk: 'KeyJ', hk: 'KeyK', charge: 'KeyP', sp: 'KeyO' }, // (sp: O is Punch + Kick in one key — the power-up, the tackle and the supers)
+  p1: { left: 'KeyA', right: 'KeyD', up: 'KeyW', down: 'KeyS', lp: 'KeyU', hp: 'KeyI', lk: 'KeyJ', hk: 'KeyK', charge: 'KeyP', sp: 'KeyO', grab: 'KeyL' }, // (sp: O is Punch + Kick in one key — the power-up, the tackle and the supers)
 };
 const ALT = { left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown' };
 const ALT2 = { up: 'Space' }; // Space jumps too
@@ -33,6 +33,7 @@ class Human {
     let btn = null;
     for (const b of BTN_ORDER) if (pressed.has(m[b])) { btn = b; break; }
     const spKey = pressed.has(m.sp); if (spKey && !btn) btn = 'hp'; // (O: both buttons at once)
+    const grabKey = pressed.has(m.grab); if (grabKey && !btn) btn = 'lp'; // (L: the grab, the same as U + I)
     if (btn) {
       // Punch + Kick only counts as "together" if the real key presses were close, even across a hit pause
       if (pressed.has(m.lp) || pressed.has(m.hp)) this.lastP = Math.max(pressed.has(m.lp) ? pressT[m.lp] : -999, pressed.has(m.hp) ? pressT[m.hp] : -999);
@@ -41,7 +42,7 @@ class Human {
       if (pressed.has(m.lk)) this.lastJ = pressT[m.lk]; if (pressed.has(m.hk)) this.lastKk = pressT[m.hk];
       // (grab: U + I, counted only on the frame a punch is pressed: the old press times stay behind, and a kick pressed later must not read them as a new grab)
       // Punch + Kick within 4 frames of each other = super; ← → then J + K together = Hohen's fusion
-      this.held = { btn, sup: spKey || Math.abs(this.lastP - this.lastK) <= 4, grab: !spKey && (pressed.has(m.lp) || pressed.has(m.hp)) && Math.abs(this.lastLp - this.lastHp) <= 4 && Math.abs(this.lastP - this.lastK) > 4, fuse: Math.abs(this.lastJ - this.lastKk) <= 4 && frame - this.bfT <= 20, bf: frame - this.bfT <= 20, ff, bb, t: frame }; // (bf: ← then → before the button)
+      this.held = { btn, sup: spKey || Math.abs(this.lastP - this.lastK) <= 4, grab: grabKey || !spKey && (pressed.has(m.lp) || pressed.has(m.hp)) && Math.abs(this.lastLp - this.lastHp) <= 4 && Math.abs(this.lastP - this.lastK) > 4, fuse: Math.abs(this.lastJ - this.lastKk) <= 4 && frame - this.bfT <= 20, bf: frame - this.bfT <= 20, ff, bb, t: frame }; // (bf: ← then → before the button)
     }
     // a press stays buffered for a few frames, so a punish can be entered during guard stun
     const hb = this.held && frame - this.held.t <= 5 ? this.held : null;
@@ -54,8 +55,9 @@ class Human {
 /* ================= CPU ================= */
 function threatOfLowDummy() {}
 // a low is coming (guard crouching)? judged like the hit itself (heightClass): anything else is guarded standing
-const isLowAtk = o => golemLowAtk(o) || !!(o && o.state === 'attack' && o.move && (o.move.hitbox ? heightClass(o.move, boxOf(o, o.move.hitbox)) === 'low' : o.move.height ? o.move.height === 'low' : (!o.move.midHit && (o.move.low || fromAbove(o.move) || rising(o.move) || /low|Low|slide|Sweep|sweep|Belly/.test(o.move.pose || ''))))) ||
-  nearestProjLow(o); // (a shockwave along the floor, a shot at the feet, a launcher, a drop from above: all lows now — guarded crouching) (midHit: a kick button that throws or punches at body height — not a low)
+const isOvhAtk = o => !!(o && o.state === 'attack' && o.move && (o.y > 12 || o.move.meteor || o.move.overhead || (typeof heightOfLabel === 'function' && heightOfLabel(o.key, o.move.label) === 'ovh'))); // (an overhead — from the air or from above: a crouching guard doesn't stop it, so the guard stays standing)
+const isLowAtk = o => !isOvhAtk(o) && (golemLowAtk(o) || !!(o && o.state === 'attack' && o.move && (o.move.hitbox ? heightClass(o.move, boxOf(o, o.move.hitbox)) === 'low' : o.move.height ? o.move.height === 'low' : (!o.move.midHit && (o.move.low || fromAbove(o.move) || rising(o.move) || /low|Low|slide|Sweep|sweep|Belly/.test(o.move.pose || ''))))) ||
+  nearestProjLow(o)); // (a shockwave along the floor, a shot at the feet, a launcher, a drop from above: all lows now — guarded crouching) (midHit: a kick button that throws or punches at body height — not a low)
 function nearestProjLow(o) { // guard at the height of whichever of their projectiles reaches you first (a low one further back can wait: stand for the mid in front of it)
   const t = o && other(o); let best = null, bd = Infinity;
   for (const p of projs) { if (p.owner !== o || p.type === 'decoy' || p.type === 'guardShadow') continue;
@@ -183,7 +185,7 @@ function nextHitBlk(f, mv, tok) {
 const SMART = { easy: 0.3, medium: 0.75, hard: 0.9, hell: 1 };
 const smart = () => game.watch ? 0.85 : (SMART[game.diff] ?? 0.75);
 // Kuro's sample combos were made for his old multi-hit techniques: he combos from what lands instead
-const useRoutes = f => f.key !== 'ninja';
+const useRoutes = f => true; // (every fighter plays the sample combos now, Kuro too)
 // out of a normal that connected (Kuro, Tetsu, Mei): a super on a hit when the meter is there, else a technique that launches or knocks down;
 // on a guard, only a technique that is safe (or a little plus) — pressure
 function pickCancel(f, o, mv, hit, dist) {
@@ -512,7 +514,7 @@ class CPU {
     const N = f.key === 'ninja', r = Math.random(), s = Math.random() < 0.5 ? 'l' : 'h';
     if (f.golem && (f.fuseG >= 100 || f.meter >= 100)) { const hp = hohenPlan(f, o, dist, r); if (hp && (hp.fuse || hp.sup)) return hp; } // (Hohen: the armour or the super first, when they're ready)
     if (o.golem && Math.random() < 0.75) { const vg = vsGolemPlan(f, o, dist); if (vg) return vg; } // (against Hohen: over the golem, or through it)
-    if (useRoutes(f) && Math.random() < (game.watch ? (dist < 95 ? 0.1 : 0.5) : Math.min(0.6, 0.18 * dif().combo))) { const rt = pickRoute(f, 'neutral', dist); if (rt) { this.route = rt; return {}; } } // go for one of the sample combos
+    if (useRoutes(f) && Math.random() < (game.watch ? (dist < 95 ? 0.1 : 0.5) : Math.min(0.8, 0.3 * dif().combo))) { const rt = pickRoute(f, 'neutral', dist); if (rt) { this.route = rt; return {}; } } // go for one of the sample combos
     if (typeof isSpec === 'function' && isSpec(f)) { // (Kuro, Tetsu, Mei: MP goes on the Lv2 / Lv3 supers and the Lv1 power-up (P + K); ↓ + P + K is the guard-meter tackle, used now and then up close)
       if (f.meter >= 300 && dist < 300 && r < 0.3) return { btn: 'hp', sup: true, ff: true };
       if (f.meter >= 200 && dist < 260 && r < 0.3) return { btn: 'hp', sup: true, bb: true };

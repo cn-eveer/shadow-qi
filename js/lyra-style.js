@@ -66,8 +66,8 @@ const LYS = { // string hits (the first hit is the normal itself)
   y3: { l: 'Crystal Needle', h: 'high', su: 12, ac: 4, rc: 10, g: -4, fix: 1, dm: 14, pose: 'lyNeedle', wind: 'lyNeedleW', set: { psyFist: [120, 140, 0.6, -0.5] }, foot: ['drift', 8, 14], aim: 0 },
   y4: { l: 'Floor Rune', h: 'low', su: 13, ac: 4, rc: 12, g: -6, fix: 1, dm: 15, pose: 'lyChop', wind: 'lyStarW', set: { floorGlyph: 140 }, foot: ['glide', 12], am: 10 },
   yF: { l: 'Starburst', h: 'mid', su: 18, ac: 5, rc: 22, g: -18, dm: 80, pose: 'lyStar', wind: 'lyStarW', set: { psyFist: [140, 105, 1.05] }, foot: ['hop', 16, 10], aim: 0, spin: 1 },
-  yL: { l: 'Crystal Ascension', h: 'mid', su: 18, ac: 3, rc: 22, g: -14, pose: 'lyAsc', wind: 'lyAscW', foot: ['glide', 14] },
-  yE: { l: 'Constellation Burst', h: 'mid', su: 20, ac: 3, rc: 22, g: -14, pose: 'lyCon', wind: 'lyConW', foot: ['hop', 14, 0] },
+  yL: { l: 'Crystal Ascension', h: 'low', su: 18, ac: 3, rc: 22, g: -14, pose: 'lyAsc', wind: 'lyAscW', foot: ['glide', 14] },
+  yE: { l: 'Constellation Burst', h: 'low', su: 20, ac: 3, rc: 22, g: -14, pose: 'lyCon', wind: 'lyConW', foot: ['hop', 14, 0] },
   yl2: { l: 'Floor Glyph 2', h: 'low', su: 11, ac: 4, rc: 11, g: -6, fix: 1, dm: 14, pose: 'lyRune', wind: 'lyRuneW', set: { floorGlyph: 140 }, foot: ['glide', 12], am: 10 },
   ylE: { l: 'Glyph Trip', h: 'low', su: 17, ac: 4, rc: 22, g: -16, dm: 80, pose: 'lyHeave', wind: 'lyAscW', set: { floorGlyph: 160 }, foot: ['glide', 24], aim: 0, spin: 1 },
 };
@@ -81,8 +81,8 @@ const LYT = { // techniques (the shots and summons keep the game's own spawn cod
   forceWave: { l: 'Spirit Fist', h: 'mid', dm: 50, last: 22, su: 14, rc: 20, g: -16, pose: 'lyPalm', wind: 'lyPalmW', foot: ['blink', 56], aim: 0 },
   orbBurst: { l: 'Orb Burst', h: 'mid', su: 22, rc: 18, g: -10, pose: 'lyOrb', wind: 'lyOrbW', foot: ['rise', 22], spin: 1 },
   tripleRay: { l: 'Triple Ray', h: 'high', su: 14, rc: 22, g: -14, pose: 'lyRay', wind: 'lyRayW', foot: ['backhop', 60], aim: 1 },
-  lyraGroundTrap: { l: 'Rune Seal', h: null, su: 14, rc: 20, pose: 'lyTrapG', wind: 'lyPlantW', foot: ['drift', 24, 0], aim: 0, trap: 1 },
-  lyraAirTrap: { l: 'Crystal Circle', h: null, su: 14, rc: 20, pose: 'lyTrapA', wind: 'lySummonW', foot: ['rise', 26], aim: 0, trap: 1, spin: 1 },
+  lyraGroundTrap: { l: 'Rune Seal', h: null, su: 2, rc: 12, pose: 'lyTrapG', wind: 'lyPlantW', foot: ['drift', 24, 0], aim: 0, trap: 1 },
+  lyraAirTrap: { l: 'Far Rune Seal', h: null, su: 4, rc: 12, pose: 'lyTrapA', wind: 'lySummonW', foot: ['rise', 26], aim: 0, trap: 1, spin: 1 },
 };
 for (const e of Object.values(LYT)) { e.su += 10; e.rc += 10; } // (every technique of hers: 10 frames more start-up and 10 more recovery — the guard and hit advantages stay as designed)
 CHARS.psychic.frames = {};
@@ -273,24 +273,6 @@ function lyAir(mv, key) { const e = LYA[key]; if (!e) return mv; mv.label = e.l;
   Object.assign(mv, { pose: 'lyPower', wind: 'lyPowerSet', prePose: 'lyPowerSet', noInvul: true, kSupMin: 0.7, lyAim: 0, super: true });
   const of = mv.onFrame; mv.onFrame = (f, o, mf) => { f.invul = Math.max(f.invul || 0, 2); f.lySpin = mf <= 62 ? globalT * 0.55 : null; of(f, o, mf); }; return mv; }; }
 
-// the Prism Barrage and Crystal Storm: an opponent in the air (launched, juggled) is held there while the super lasts, so every hit lands — before, one who fell and landed during
-// the gathering or the storm was missed by the rest of the hits
-{ const base = update; update = function (f, o, inp) { if (f.key === 'psychic' && isSpec(f) && f.state === 'attack' && f.move && f.move.super && o && o !== f && o.state === 'knock' && o.y > 0 && o.hp > 0) { o.floatT = Math.max(o.floatT || 0, 3); o.vy = clamp(o.vy, -1, 2); }
-  return base.apply(this, arguments); }; }
-
-// U and J hit short; once she is free again the one they hit is knocked back to where I and K land (LY_FAR), unless she goes on into the next hit of a string
-const LY_JABS = new Set(['Ripple', 'Floor Glyph', 'Glyph Spark', 'Crystal Needle', 'Floor Rune', 'Floor Glyph 2']);
-{ const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments), mv = a && a.state === 'attack' && a.move;
-  if (r === 'hit' && mv && a.key === 'psychic' && isSpec(a) && d.state === 'hitstun' && d.y <= 0 && LY_JABS.has(mv.label)) d.lyKB = { a, mv, serial: a.serial, go: false, n: 0 };
-  return r; }; }
-{ const base = update; update = function (f, o, inp) { const K = o && o.lyKB;
-  if (K && f === K.a) {
-    if (o.state !== 'hitstun' || f.serial !== K.serial && f.state === 'attack' || f.chainQ) o.lyKB = null;
-    else { if (!K.go && (f.state !== 'attack' || f.move !== K.mv || f.mf >= K.mv.startup + K.mv.active + K.mv.recovery - 1)) K.go = true;
-      if (K.go) { const dist = (o.x - f.x) * f.facing, need = LY_FAR - dist; if (!K.n) o.stun = Math.max(o.stun, 14);
-        if (need > 1 && K.n < 12) { o.x = clamp(o.x + f.facing * Math.min(need, 28), WALL_L, WALL_R); K.n++; } else o.lyKB = null; } } }
-  return base.apply(this, arguments); }; }
-
 // ---------- her juggles keep her own moves (the rising versions of her techniques, and the juggle strings from the ground) ----------
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) { const r = base.apply(this, arguments);
   if (f.key === 'psychic' && r && JUGGLE_SP[r] && f.y <= 0 && o && (inp.down || inAir(o))) return JUGGLE_SP[r];
@@ -318,10 +300,10 @@ JA_SUPER['PRISM BARRAGE'] = 'プリズムバラージ'; // (the banner)
 // J: a standing rune seal. Someone on the floor can't walk or dash through it; when they reach it, crystals burst up out of the ground under them (60, launches, can't be guarded)
 // and the seal is spent. A jump goes over it.
 // K: a circle high in the air (about the top of a jump). Someone who jumps up into it has a crystal fall on them from above (60, knocks them down, can't be guarded) and it is spent.
-const LY_TRAP = { g: { r: 46, y: 0 }, a: { r: 105, y: 205 } }, LY_TRAP_FORM = 12, LY_TRAP_LIFE = 312;
-function lyTrapMove(id) { const G = id === 'lyraGroundTrap', k = G ? 'g' : 'a';
-  return { id, label: G ? 'Rune Seal' : 'Crystal Circle', startup: 24, active: 2, recovery: 30, wind: G ? 'lyPlantW' : 'lySummonW', pose: G ? 'lyTrapG' : 'lyTrapA', selfMove: true, noGuardLag: true, hitbox: null, dmg: 0,
-    onFrame(f, o, mf) { if (mf === 2) { f.lyTrap = f.lyTrap || {}; f.lyTrap[k] = { x: clamp((f.x + o.x) / 2, WALL_L + 30, WALL_R - 30), t: 0 }; sfx('charge'); }
+const LY_TRAP = { g: { r: 46, y: 0 }, f: { r: 46, y: 0 }, a: { r: 105, y: 205 } }, LY_TRAP_FORM = 12, LY_TRAP_LIFE = 312;
+function lyTrapMove(id) { const G = id === 'lyraGroundTrap', k = G ? 'g' : 'f'; // ← ← + J: a rune seal close in front of her; ← ← + K: the same seal, far out — both quick to set
+  return { id, label: G ? 'Rune Seal' : 'Far Rune Seal', startup: G ? 12 : 14, active: 2, recovery: 22, wind: G ? 'lyPlantW' : 'lySummonW', pose: G ? 'lyTrapG' : 'lyTrapA', selfMove: true, noGuardLag: true, hitbox: null, dmg: 0,
+    onFrame(f, o, mf) { if (mf === 2) { f.lyTrap = {}; /* (one seal at a time: setting a new one removes the other) */ const dist = Math.abs(o.x - f.x), d = G ? 130 : clamp(dist * 0.85, 300, 540); f.lyTrap[k] = { x: clamp(f.x + f.facing * d, WALL_L + 30, WALL_R - 30), t: 0 }; sfx('charge'); }
       const T = f.lyTrap && f.lyTrap[k]; if (T && mf % 2 === 0 && mf < 18) parts.push({ type: 'aura', x: T.x + rnd(-LY_TRAP[k].r, LY_TRAP[k].r), y: GROUND - LY_TRAP[k].y - rnd(0, 40), vx: 0, vy: -1.2, life: 14, max: 14, r: 3, col: '215,170,255' }); } }; }
 const lyTrapOf = (L, k) => L && L.key === 'psychic' && isSpec(L) && L.lyTrap && L.lyTrap[k] && L.lyTrap[k].t >= LY_TRAP_FORM ? L.lyTrap[k] : null;
 { const base = update; update = function (f, o, inp) {
@@ -330,19 +312,20 @@ const lyTrapOf = (L, k) => L && L.key === 'psychic' && isSpec(L) && L.lyTrap && 
     // (the power-up's three orbs: they orbit her for as long as it lasts)
     if (f.kAwake > 0) { f.sorbs = f.sorbs || []; while (f.sorbs.length < 3) f.sorbs.push({ kind: 'long', life: 999, cd: 0 }); for (const q of f.sorbs) q.life = 999; } else if (f.sorbs && f.sorbs.length) f.sorbs = [];
     return base.apply(this, arguments); }
-  const L = o && f !== o ? o : null, G = lyTrapOf(L, 'g'), A = lyTrapOf(L, 'a'); if (!G && !A) return base.apply(this, arguments);
-  const x0 = f.x, FL = ['stand', 'crouch', 'guard', 'dash', 'bdash', 'walk'], onFloor = f.y <= 0 && FL.includes(f.state);
-  if (G && onFloor && inp && Math.abs(x0 - G.x) < LY_TRAP.g.r) arguments[2] = inp = { ...inp, dashTap: 0 };
+  const L = o && f !== o ? o : null, SEALS = ['g', 'f'].map(k => ({ k, T: lyTrapOf(L, k) })).filter(q => q.T); if (!SEALS.length) return base.apply(this, arguments);
+  const x0 = f.x, FL = ['stand', 'crouch', 'guard', 'dash', 'bdash', 'walk'], onFloor = f.y <= 0 && FL.includes(f.state), R = LY_TRAP.g.r;
+  if (onFloor && inp && SEALS.some(q => Math.abs(x0 - q.T.x) < R)) arguments[2] = inp = { ...inp, dashTap: 0 };
   const r = base.apply(this, arguments);
-  if (G && f.y <= 0 && FL.includes(f.state) && (Math.abs(x0 - G.x) < LY_TRAP.g.r || Math.abs(f.x - G.x) < LY_TRAP.g.r)) { f.x = x0; f.vx = 0; if (f.state === 'dash' || f.state === 'bdash') setState(f, 'stand'); lyTrigger(L, 'g', f); }
-  else if (G && f.state === 'attack' && f.move && !hasArmor(f) && Math.abs(f.x - x0) > 0.01) { // a technique that carries them sideways (a dash, a vanish, a leap, a grab) without armor can't get through the seal: it stops at its edge, whatever it does in between
-    const lo = G.x - LY_TRAP.g.r, hi = G.x + LY_TRAP.g.r, a0 = Math.min(x0, f.x), b0 = Math.max(x0, f.x);
-    if (b0 > lo && a0 < hi) { f.x = x0 <= lo ? lo : x0 >= hi ? hi : x0; f.vx = 0; if (!(f.invul > 0 || f.hidden)) lyTrigger(L, 'g', f); } } // (an invincible or vanished one is held at the edge, and the seal waits until it can be hit)
-  else if (A && f.y > 110 && f.y < 320 && f.state === 'jump' && Math.abs(f.x - A.x) < LY_TRAP.a.r) lyTrigger(L, 'a', f);
+  for (const q of SEALS) { const T = q.T;
+    if (f.y <= 0 && FL.includes(f.state) && (Math.abs(x0 - T.x) < R || Math.abs(f.x - T.x) < R)) { f.x = x0; f.vx = 0; if (f.state === 'dash' || f.state === 'bdash') setState(f, 'stand'); lyTrigger(L, q.k, f); break; }
+    else if (f.state === 'attack' && f.move && !hasArmor(f) && Math.abs(f.x - x0) > 0.01) { // a technique that carries them sideways (a dash, a vanish, a leap, a grab) without armor can't get through the seal: it stops at its edge, whatever it does in between
+      const lo = T.x - R, hi = T.x + R, a0 = Math.min(x0, f.x), b0 = Math.max(x0, f.x);
+      if (b0 > lo && a0 < hi) { f.x = x0 <= lo ? lo : x0 >= hi ? hi : x0; f.vx = 0; if (!(f.invul > 0 || f.hidden)) lyTrigger(L, q.k, f); break; } } } // (an invincible or vanished one is held at the edge, and the seal waits until it can be hit)
   return r; }; }
 // the trap goes off: crystals out of the ground under them (J) or falling on them from above (K)
-const LY_TRAP_HIT = { g: { dmg: 60, stun: 34, bstun: 20, push: 2, type: 'mid', hitstop: 8, proj: true, str: 1, gdrain: 6, launch: true, launchVy: 10, unblockable: true, juggle: true, jugVy: 4, label: 'Rune Eruption', height: 'mid' },
+const LY_TRAP_HIT = { f: null, g: { dmg: 60, stun: 34, bstun: 20, push: 2, type: 'mid', hitstop: 8, proj: true, str: 1, gdrain: 6, launch: true, launchVy: 10, unblockable: true, juggle: true, jugVy: 4, label: 'Rune Eruption', height: 'low' },
   a: { dmg: 60, stun: 34, bstun: 20, push: 2, type: 'mid', hitstop: 8, proj: true, str: 1, gdrain: 6, kd: true, kdVx: 2, kdVy: 6, unblockable: true, label: 'Crystal Fall', height: 'mid' } };
+LY_TRAP_HIT.f = LY_TRAP_HIT.g;
 function lyTrigger(L, k, v) { if (!L.lyTrap || !L.lyTrap[k]) return; delete L.lyTrap[k]; L.lyFX = L.lyFX || []; L.lyFX.push({ k, x: v.x, y: v.y, t: 0 }); sfx('hitH'); game.shake = Math.max(game.shake, 6);
   const hu = hurtbox(v, true); if (hu) applyHit(L, v, { ...LY_TRAP_HIT[k] }, Math.sign(v.x - L.x) || L.facing, hu, hu); }
 function lyShard(x, y, w, h, a, up) { const g = ctx.createLinearGradient(x, y, x, y + (up ? -h : h)); g.addColorStop(0, `rgba(150,170,255,${a})`); g.addColorStop(1, `rgba(255,235,255,${a})`); ctx.fillStyle = g;
@@ -350,7 +333,7 @@ function lyShard(x, y, w, h, a, up) { const g = ctx.createLinearGradient(x, y, x
 function lyDrawTraps(f) { const t = globalT;
   if (f.lyTrap) for (const k of Object.keys(f.lyTrap)) { const T = f.lyTrap[k], R = LY_TRAP[k].r, form = Math.min(1, T.t / LY_TRAP_FORM), fade = Math.min(1, (LY_TRAP_LIFE - T.t) / 30) * (T.t >= LY_TRAP_FORM ? 1 : 0.6), cx = T.x;
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 2;
-    if (k === 'g') { // an upright seal standing on the floor, with crystals at its foot
+    if (k === 'g' || k === 'f') { // an upright seal standing on the floor, with crystals at its foot
       const cy = GROUND - 62, ry = 62 * form, rx = 24; const g = ctx.createRadialGradient(cx, cy, 3, cx, cy, ry); g.addColorStop(0, `rgba(190,150,255,${0.1 * fade})`); g.addColorStop(1, `rgba(225,190,255,${0.32 * fade})`);
       ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = `rgba(230,200,255,${0.9 * fade})`;
       for (const m of [1, 0.66, 0.33]) { ctx.beginPath(); ctx.ellipse(cx, cy, rx * m, ry * m, 0, 0, Math.PI * 2); ctx.stroke(); }
@@ -364,7 +347,7 @@ function lyDrawTraps(f) { const t = globalT;
       for (let i = 0; i < 6; i++) { const an = i * Math.PI / 3 + t * 0.03; lyShard(cx + Math.cos(an) * rr * 0.8, cy + Math.sin(an) * rr * 0.8 * tilt, 9, 22 * form, 0.8 * fade, false); } }
     ctx.restore(); }
   if (f.lyFX) { f.lyFX = f.lyFX.filter(e => ++e.t < 26); for (const e of f.lyFX) { const a = 1 - e.t / 26; ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    if (e.k === 'g') for (let i = -3; i <= 3; i++) lyShard(e.x + i * 13, GROUND - e.y, 12, (70 - Math.abs(i) * 9) * Math.min(1, e.t / 4), a, true);
+    if (e.k === 'g' || e.k === 'f') for (let i = -3; i <= 3; i++) lyShard(e.x + i * 13, GROUND - e.y, 12, (70 - Math.abs(i) * 9) * Math.min(1, e.t / 4), a, true);
     else for (let i = -2; i <= 2; i++) { const yy = GROUND - e.y - 90 - (1 - Math.min(1, e.t / 5)) * 260; lyShard(e.x + i * 14, yy, 12, -(60 - Math.abs(i) * 8), a, true); }
     ctx.restore(); } } }
 { const base = drawFighter; drawFighter = function (f) { if (f && f.key === 'psychic' && isSpec(f)) lyDrawTraps(f); return base.apply(this, arguments); }; }
@@ -402,7 +385,7 @@ function lySmashFX(f, o, mv, H) { const k = f.mf - (H.su - 1); const FL = c0(mv)
 { const base = popText; popText = function (x, y, text) { if (/DESPERATION TACKLE|捨て身タックル/.test(text) && fighters.some(f => f && f.key === 'psychic' && f.state === 'attack' && f.move && f.move.kTackle && Math.abs(f.x - x) < 8)) return; return base.apply(this, arguments); }; }
 
 // the CPU's Lyra: a trap at mid range (the ground lattice for walkers, the air net for jumpers), Orb Burst while the power-up's orbs orbit her, a jump now and then for the air smashes
-function lyraCpu(f, o, dist) { const G = f.lyTrap && f.lyTrap.g, A = f.lyTrap && f.lyTrap.a, r = Math.random(), idle = !['attack', 'hitstun', 'knock'].includes(o.state);
+function lyraCpu(f, o, dist) { const G = f.lyTrap && f.lyTrap.g, A = f.lyTrap && f.lyTrap.f, r = Math.random(), idle = !['attack', 'hitstun', 'knock'].includes(o.state);
   if (f.kAwake > 0 && f.sorbs && f.sorbs.length && dist < 460 && r < 0.3) return { btn: 'lp', bb: true };
   if (o.state === 'jump' && !A && dist > 120 && dist < 500 && r < 0.3) return { btn: 'hk', bb: true };
   if (!G && idle && dist > 220 && dist < 520 && r < 0.14) return { btn: 'lk', bb: true };
@@ -437,5 +420,5 @@ CHARS.psychic.chainRec = new Set(['y2', 'y3', 'y4', 'yl2']); CHARS.gunman.chainR
 // her juggle attacks (mv.jug) are the other way round: they hit only someone in the air, never one on the ground. And she has no jump attacks of her own — only her two air techniques.
 { const base = update; update = function (f, o, inp) { if (f && f.key === 'psychic' && isSpec(f) && f.state === 'jump' && inp && inp.btn && !inp.ff && !inp.bb && !inp.sup && !inp.grab) arguments[2] = inp = { ...inp, btn: null }; return base.apply(this, arguments); }; }
 { const base = applyHit; applyHit = function (a, d, h) { const mv = a && a.key === 'psychic' && isSpec(a) && a.state === 'attack' && a.move;
-  if (mv && mv.normal && !mv.air && d && !(h && h.grab)) { const airborne = d.y > 25 || (d.state === 'knock' && d.y > 0); if (mv.jug ? !airborne : airborne) return null; }
+  if (mv && mv.normal && !mv.air && d && !(h && h.grab)) { const airborne = d.y > 25 || (d.state === 'knock' && d.y > 0); if (mv.jug ? !airborne : (airborne && (d.state === 'knock' || !mv.lyFix))) return null; } // (her ground normals U, J, I, K now also catch someone in the air who is not juggled — a jump attack, a dive: they are her anti-airs)
   return base.apply(this, arguments); }; }

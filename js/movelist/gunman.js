@@ -16,7 +16,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Shin Shot<small>Low, 18F, guard −6, hit +2, 41. Slides in and shoots at their shins.</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>Twin Shot<small>Mid, 19F, guard −10, hit +1, 60 (two shots). Plants his feet and fires both guns; hits a crouching fighter too.</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>Heavy Shot<small>High, 23F, guard −16, 80, knocks down. One big shot with a hard recoil.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Snap Shot<small>Mid, 15F, guard −2, hit +4, 24, short range. A crouching quick draw — his fastest button.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Snap Shot<small>Low, 15F, guard −2, hit +4, 24, short range. A crouching quick draw — his fastest button.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Crouch Shot<small>Low, 18F, guard −5, hit +3, 37. Slides low and shoots at the shin.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Sky Shot<small>Low, 20F, guard −14, 75, launches. Fires at the floor in front of him: the bullet ricochets up off it and lifts them (out to six tenths of the stage). Starts a juggle.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Ground Shot<small>Low, 18F, guard −12, 66, knocks down. Slides in and fires flat along the floor.</small></td><td class="cmd">↓ + K</td></tr>
@@ -36,8 +36,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Dead-Eye (power-up)<small>1 bar. A long gathering — 56 frames, not invincible, a hit cancels it — one gun to the sky, the other on them, and a golden sight closes on them. For 10 seconds every draw is 3 frames quicker, every bullet flies 35% faster, and every blow does 1.25× health damage (not more guard-meter damage).</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Pistol-Whip Charge<small>Costs 35% of the guard meter. He sinks low and charges in shoulder first, swinging the gun butt round: armored from the first frame through the hit, 60 damage, launches them for a juggle. Can be thrown out of any recovery (not out of hit-stun or guard-stun).走る速さは距離に関係なく一定で、最大280px。技後の硬直も短い。</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U with both guns holstered, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2 Super: Bullet Hail<small>2 bars. Five shots fanned from the hip, then a heavy one that knocks them down; the tracers strike wherever they are. 245 damage in all (the last hit counts double); 0.45× inside a combo (about 112). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
-          <tr class="super"><td>Lv3 Super: High Noon<small>3 bars. Everything stops: ten shots at their body (mid: guard standing or crouching), then one great last shot that knocks them flat. About 395 damage in all (40% of health); 0.45× inside a combo (about 180). Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv2 Super: Bullet Hail<small>2 bars. Five shots fanned from the hip, then a heavy one that knocks them down; the tracers strike wherever they are. 245 damage in all (the last hit counts double); 0.7× inside a combo (about 172). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3 Super: High Noon<small>3 bars. Everything stops: ten shots at their body (mid: guard standing or crouching), then one great last shot that knocks them flat. About 395 damage in all (40% of health); 0.7× inside a combo (about 275). Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <button class="pill watch" data-watch="gunman">▶ Watch Jesse’s combos</button>
@@ -69,7 +69,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>すね撃ち<small>下段、発生18F、ガード−6、ヒット+2、41。滑り込んですねを撃つ。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>二丁撃ち<small>中段、発生19F、ガード−10、ヒット+1、60（2発）。足を踏ん張って両方の銃を撃つ。しゃがみにも当たる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>ヘビーショット<small>上段、発生23F、ガード−16、80、ダウン。反動の大きい一発。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>スナップショット<small>中段、発生15F、ガード−2、ヒット+4、24、射程は短い。しゃがんだままの早撃ち：一番速いボタン。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>スナップショット<small>下段、発生15F、ガード−2、ヒット+4、24、射程は短い。しゃがんだままの早撃ち：一番速いボタン。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>しゃがみ撃ち<small>下段、発生18F、ガード−5、ヒット+3、37。低く滑ってすねを撃つ。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>スカイショット<small>下段、発生20F、ガード−14、75、打ち上げ。目の前の床を撃ち、跳ね上がった弾が相手を持ち上げる（画面の6割まで）。追撃の起点。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>地面撃ち<small>下段、発生18F、ガード−12、66、ダウン。滑り込んで床すれすれに撃つ。</small></td><td class="cmd">↓ + K</td></tr>
@@ -89,8 +89,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>デッドアイ（パワーアップ）<small>ゲージ1本。長い溜め（56F、無敵なし、被弾で中断）で片方の銃を空へ、もう一方を相手へ向け、金色の照準が絞られる。10秒間、抜く速さが3F速くなり、弾速が35%上がり、すべての攻撃のダメージが1.25倍（ガードゲージへのダメージは変わらない）。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ピストルホイップ突進<small>ガードゲージ35%を消費。低く構えて肩から突っ込み、銃の台尻を振り回す：最初のフレームからヒットまでアーマー、60ダメージ、打ち上げて追撃へ。どの硬直中でも出せる（ヒット中・ガード中は不可）。走る速さは距離に関係なく一定で、最大280px。技後の硬直も短い。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。両方の銃をしまって→→+Uのように突進し、つかんで投げる：150ダメージ、ダウン。上段：しゃがみかジャンプでかわせる。アーマーなし：突進中・つかみ動作中に攻撃を当てれば止められる。両方のパンチを同時に押す。出たばかりのパンチを上書きする。</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2スーパー：弾丸の嵐<small>ゲージ2本。腰から5発を扇状に撃ち、最後の重い一発でダウン。光跡は相手がどこにいても当たる。合計245ダメージ（最後の一発は倍）、コンボ中は0.45倍（約112）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
-          <tr class="super"><td>Lv3スーパー：真昼の決闘<small>ゲージ3本。すべてが止まり、胴体に10発（中段：立ちでもしゃがみでもガード可）、最後に巨大な一撃で吹き飛ばす。合計約395ダメージ（体力の40%）、コンボ中は0.45倍（約180）。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv2スーパー：弾丸の嵐<small>ゲージ2本。腰から5発を扇状に撃ち、最後の重い一発でダウン。光跡は相手がどこにいても当たる。合計245ダメージ（最後の一発は倍）、コンボ中は0.7倍（約172）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3スーパー：真昼の決闘<small>ゲージ3本。すべてが止まり、胴体に10発（中段：立ちでもしゃがみでもガード可）、最後に巨大な一撃で吹き飛ばす。合計約395ダメージ（体力の40%）、コンボ中は0.7倍（約275）。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <button class="pill watch" data-watch="gunman">▶ ジェシーのコンボ見本を見る</button>

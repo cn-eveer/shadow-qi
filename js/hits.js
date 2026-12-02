@@ -292,7 +292,7 @@ function hurtbox(d, juggle, low) {
   if (d.loopGuard > 0) return null; // stuck too long in one combo: nothing more can hit them until they're free (no endless loops)
   // lying down: only a low attack can still reach, once per knockdown
   if (d.state === 'down') return (low && !d.otgUsed && d.st > 4) ? { x0: d.x - 58, x1: d.x + 58, y0: 0, y1: 28 } : null;
-  if (d.state === 'knock' && (d.jugSpent || (!juggle && !d.juggle))) return null; // launched opponents can be hit by anything (until the juggle is spent)
+  if (d.state === 'knock' && (d.jugSpent || (!juggle && !d.juggle)) && !(() => { const A = other(d); return !!(A && A !== d && A.state === 'attack' && A.move && A.move.super && !A.move.kTackle); })()) return null; // launched opponents can be hit by anything (until the juggle is spent) — and a Lv2 or Lv3 super lands on them even then
   const atkMv = d.state === 'attack' && d.move;
   if (d.key === 'salary' && /devil|double/.test(d.ch.possess || '') && d.pose && d.state !== 'knock' && !(atkMv && d.move.bodyHurt)) { // (the devil hunches and leans, and turns his back for the tail: fitted to the body he's drawn as)
     const hb = poseHurtbox(d, true), lowD = d.state === 'crouch' || (d.state === 'blockstun' && d.cguard) || (d.state === 'hitstun' && d.crouchHit) || (atkMv && d.move.crouch);
@@ -451,6 +451,7 @@ function heightClass(h, hb) {
 }
 // Training: each attack's height, shown where it lands (Settings → attack heights). A mid is split by how far up it reaches on them:
 // high (anything reaching above a standing head: it passes over a crouching fighter) and mid (the body)
+const OVH_EXEMPT = new Set(['Rabbit Drop Kick (drop)', 'Rabbit Back-flip Crescent', 'Rabbit Back-flip Kick']); // (Kuro's ← ← + K is a high even though he is in the air: crouching ducks it)
 const HEIGHT_TAGS = { ovh: ['OVERHEAD', '頭上段', '255,170,110'], high: ['HIGH', '上段', '150,205,255'], mid: ['MID', '中段', '255,226,120'], low: ['LOW', '下段', '255,125,160'] };
 function heightTag(h, hb, d) {
   if (h.ovh) return 'ovh';
@@ -475,7 +476,7 @@ const GUARD_OUT = 300, GUARD_OUT_HITS = 5, GUARD_REFILL = 70, guardTier = g => g
 const GBREAK_EXTRA = 60, GBREAK_DMG = 1.3; // a guard break: stunned a second longer than the blow's own guard-break time, and everything that lands on them meanwhile hurts 30% more
 function applyHit(a, d, h, side, hb, hu) {
   { let ht = fixedHeight(a, h, hb, d); if (ht === 'ovh') { ht = 'mid'; if (!h.ovh) h = { ...h, ovh: true }; } if (ht !== h.height) h = { ...h, height: ht }; } // (a technique's height never changes: not with the frame it lands on, nor with who it lands on — see heights.js)
-  if (d.jugSpent && d.state === 'knock') return null; // the juggle limit was reached: nothing can pick them up again before they land (no infinite juggles)
+  if (d.jugSpent && d.state === 'knock' && !(a.move && a.move.super && !a.move.kTackle)) return null; // (a Lv2 or Lv3 super still lands on someone whose juggle ran out) the juggle limit was reached: nothing can pick them up again before they land (no infinite juggles)
   if (a.ch.dmgMul && h.dmg) h = { ...h, dmg: Math.round(h.dmg * a.ch.dmgMul) }; // a fighter-wide power boost (Mei, Lyra)
   { const sk = a.move && a.move.super ? a.move.id + (a.ch.possess || '') : null; if (sk && SUPER_EQ[sk] && h.dmg) h = { ...h, dmg: Math.max(1, Math.round(h.dmg * SUPER_EQ[sk] * (SUPER_REF[a.key] && !a.ch.possess ? SUPER_REF[a.key] / (a.ch.dmgMul || 1) : 1))) }; } // (supers stay even whatever a fighter's overall damage is set to) // every super lands about the same total damage (not the kappa's flood or Aldric's sanctuary)
   if (h.dmg && a.ctrl instanceof CPU && !game.watch && !game.training && !game.online) h = { ...h, dmg: Math.round(h.dmg * dif().dmg) }; // the CPU hits softer on Easy, harder on Hard and Hell
@@ -556,7 +557,7 @@ function applyHit(a, d, h, side, hb, hu) {
   const autoAll = !airGuard && autoGuardFor(d, -side), hc = heightClass(h, hb);
   const low = !!d.inp.down || d.state === 'crouch'; // (crouching: the guard is a crouching one — lows only)
   // an overhead (頭上段): a jump attack or a blow from above (a meteor, a drop, an overhead) — a crouching guard doesn't stop it and it passes no high-duck: only a standing guard does, and it combos (bounces)
-  const ovh = !!(h.ovh || (h.meteor && !h.heightFixed) || h.overhead || (a.y > 12 && !h.proj && a.state === 'attack' && !h.grab)); if (ovh && !h.ovh) h = { ...h, ovh: true };
+  const ovh = !!(h.ovh || (h.meteor && !h.heightFixed) || h.overhead || (a.y > 12 && !h.proj && a.state === 'attack' && !h.grab && !OVH_EXEMPT.has(h.label))); if (ovh && !h.ovh) h = { ...h, ovh: true };
   if (!(isSpec(a) && a.state === 'attack' && a.move && !a.move.normal && !a.move.inString && !a.move.kGrab && !(a.key === 'gunman' && h.proj) && d.state === 'hitstun') && !ovh && ducksUnder(d, h, hb)) { /* (every high passes over a crouching fighter, techniques, shots and supers too; only the later hits of a technique that has already caught them go on hitting) */ showHeight(d, side, hb, h, true); return null; } // a high over someone crouching: it whiffs, like a punch over their head
   // holding away guards every attack, standing or crouching;
   // for a moment after the sides swap (a cross-up), holding either direction still guards

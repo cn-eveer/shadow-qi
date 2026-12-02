@@ -13,7 +13,8 @@ const AL_ST = [30, 4, -28, -12], AL_LUNGE = [56, 4, -46, -30], AL_CR = [85, -15,
 Object.assign(POSES, {
   alJabW: P(-6, 40, 170, 30, 84, ...AL_ST), alJab: P(18, 24, 176, 104, 104, 46, 4, -40, -22), // U: the shield drawn to the chest, then driven out at head height
   alLowW: P(14, 120, 150, 56, 90, 44, 4, -36, -14), // J: the sword drawn high behind (the strike is pLowCut)
-  alHeavyW: P(-14, 176, 178, 54, 84, 26, 6, -26, -10), alHeavy: P(36, 78, 22, 50, 64, 62, 8, -48, -42), // I: the greatsword over his head, then brought down through them
+  alJLow: P(64, 44, 6, 62, 92, 85, -15, 20, -90), // J: bent low, the blade carried along the shin
+  alHeavyW: P(-14, 176, 178, 54, 84, 26, 6, -26, -10), alHeavy: P(20, 122, 96, 50, 64, 62, 8, -48, -42), // I: the greatsword over his head, then brought down through them
   alThrustW: P(4, 36, 76, 56, 86, 30, 6, -30, -12), alThrust: P(24, 92, 90, 56, 82, 66, 10, -54, -74), // K: the sword drawn to the hip, then a planted thrust
   alCrJabW: P(30, -14, 150, 36, 66, ...AL_CR), alCrJab: P(40, -26, 160, 98, 70, ...AL_CR), // ↓ U: crouched, the shield jabbed out low
   alPokeW: P(44, 40, 62, 58, 80, ...AL_CR), alPoke: P(52, 70, 50, 58, 66, ...AL_CR), // ↓ J: a poke at the ankles from behind the shield
@@ -25,7 +26,7 @@ Object.assign(POSES, {
   alHolyW: P(2, 50, 80, 64, 92, 32, 6, -30, -12), alHoly: P(26, 100, 98, 40, 60, 70, 8, -56, -78), // U, U, U, U, K: the holy thrust, the sword out at arm's length
   alAscW: P(6, 36, 30, 50, -10, 40, 0, -26, -40), alAsc: P(-8, 40, 60, 112, 160, 34, 2, -14, -40), // U, I: the shield heaved up under their chin
   alBreakW: P(-8, 150, 172, 70, 100, 30, 6, -30, -12), alBreak: P(30, 100, 46, 100, 100, 58, 6, -44, -34), // U, K: shield smash, then the cleave behind it
-  alLowBW: P(20, 110, 150, 56, 90, 70, 0, -30, -60), alLowB: P(34, 76, 30, 56, 80, 78, -10, -24, -82), // J, J: the back-cut
+  alLowBW: P(20, 110, 150, 56, 90, 70, 0, -30, -60), alLowB: P(54, 52, 12, 56, 80, 78, -10, -24, -82), // J, J: the back-cut
   alSweepW: P(38, 40, 60, 40, 10, 82, -14, 10, -84), alSweep: P(48, 60, 70, 94, 18, 92, -12, 26, -94), // J, J, K: the shield swept along the floor
   alLowUpW: P(44, 50, 40, 60, 80, 88, -16, 14, -90), alLowUp: P(40, 130, 100, 60, 70, 84, -12, 22, -90), // U, ↓ I: a low cleave that lifts them
   alHookW: P(46, 30, 50, 90, 30, 84, -14, 16, -88), alHook: P(52, 50, 60, 104, 40, 94, -12, 28, -94), // U, ↓ K: the shield hooks their ankles
@@ -65,12 +66,12 @@ SPEC_POWER.paladin = { t: 600 }; SPEC_POWER_POSE.paladin = 'alPower';
 // box: what hits — 'sword' (the blade, from the pommel to the tip), 'shield' (the shield on his back arm) or 'both'; the box in the table's pose is measured, not typed
 const ALN = { // normals (foot: his footwork; fx: the holy light on the strike; wr: the wrist; ext: a blade of light past the tip)
   U: { l: 'Shield Jab', h: 'high', su: 11, ac: 3, rc: 10, g: -3, ht: 4, dm: 29, pose: 'alJab', wind: 'alJabW', box: 'shield', foot: ['shuffle', 22], fx: 'ring', cx: 'tech' },
-  J: { l: 'Low Cut', h: 'low', su: 13, ac: 4, rc: 12, g: -6, ht: 2, dm: 41, pose: 'pLowCut', wind: 'alLowW', box: 'sword', foot: ['step', 14], fx: 'slashLow', cx: 'tech' },
-  I: { l: 'Heavy Cleave', h: 'mid', su: 17, ac: 5, rc: 17, g: -10, ht: null, dm: 58, pose: 'alHeavy', wind: 'alHeavyW', box: 'sword', foot: ['plant'], fx: 'cross', cx: 'tech', set: { kd: true } },
+  J: { l: 'Low Cut', h: 'low', su: 13, ac: 4, rc: 12, g: -6, ht: 2, dm: 41, pose: 'alJLow', wind: 'alLowW', box: 'sword', foot: ['step', 14], fx: 'slashLow', cx: 'tech' },
+  I: { l: 'Heavy Cleave', h: 'high', su: 17, ac: 5, rc: 17, g: -10, ht: null, dm: 58, pose: 'alHeavy', wind: 'alHeavyW', box: 'sword', foot: ['plant'], fx: 'cross', cx: 'tech', set: { kd: true } },
   K: { l: 'Heavy Thrust', h: 'mid', su: 18, ac: 4, rc: 16, g: -12, ht: 1, dm: 66, pose: 'alThrust', wind: 'alThrustW', box: 'sword', foot: ['lunge', 26], fx: 'spark', ext: 20, cx: 'tech' },
   dU: { l: 'Crouch Shield Jab', h: 'low', su: 11, ac: 3, rc: 9, g: -4, ht: 3, dm: 33, pose: 'alCrJab', wind: 'alCrJabW', box: 'shield', foot: ['shuffle', 14], fx: 'ring', cx: 'tech' },
   dJ: { l: 'Crouch Sword Poke', h: 'low', su: 12, ac: 4, rc: 12, g: -5, ht: 2, dm: 37, pose: 'alPoke', wind: 'alPokeW', box: 'sword', foot: ['step', 12], fx: 'spark', cx: 'tech' },
-  dI: { l: 'Rising Shield', h: 'mid', su: 15, ac: 4, rc: 19, g: -16, ht: 'launch', dm: 80, pose: 'alRise', wind: 'alRiseW', box: 'shield', foot: ['plant'], fx: 'beam', cx: 'tech' },
+  dI: { l: 'Rising Shield', h: 'high', su: 15, ac: 4, rc: 19, g: -16, ht: 'launch', dm: 80, pose: 'alRise', wind: 'alRiseW', box: 'shield', foot: ['plant'], fx: 'beam', cx: 'tech' },
   dK: { l: 'Shield Trip', h: 'low', su: 16, ac: 4, rc: 18, g: -13, ht: null, dm: 71, pose: 'alTrip', wind: 'alTripW', box: 'shield', foot: ['step', 16], fx: 'dust', cx: 'tech', set: { kd: true } },
 };
 const ALS = { // string hits (the first hit is the normal itself)
