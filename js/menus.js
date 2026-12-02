@@ -98,6 +98,8 @@ function repList(ch) {
   const en = rows('en'), loc = rows(game.lang), same = en.length === loc.length, out = [];
   const nameOf = td => [...td.childNodes].filter(n => !(n.nodeType === 1 && n.tagName === 'SMALL')).map(n => n.textContent).join('').trim();
   for (const c of REP_BASICS) { const r = repSteps(c); if (r) out.push({ label: c, ...r }); }
+  for (const [k, btn] of [['U', 'lp'], ['I', 'hp'], ['J', 'lk'], ['K', 'hk']]) out.push({ label: '↑ + ' + k, name: L('Jump attack', 'ジャンプ攻撃'), steps: [S('W', 'jump', { up: true }), S(k, 'airAny', { btn })] }); // (in-air attacks: it jumps, then attacks near the top)
+  for (const [k, btn, ff] of [['I', 'hp', 1], ['K', 'hk', 0]]) out.push({ label: (ff ? '→ → ' : '← ← ') + '↑ + ' + k, name: L('Air technique', '空中技'), steps: [S('W', 'jump', { up: true }), S(k, 'airAny', ff ? { btn, ff: true } : { btn, bb: true })] });
   for (const s of stringsOf(ch) || REP_STR_FALLBACK.map(c => ({ cmd: c }))) { const r = repSteps(s.cmd); if (r && !out.some(m => m.label === s.cmd)) out.push({ label: s.cmd, name: s.label ? L(s.label, '連続技') : '', ...r }); } // (all his strings)
   let parent = null, juggle = false;
   en.forEach((tr, i) => {

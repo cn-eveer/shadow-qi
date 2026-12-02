@@ -4,6 +4,11 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.6.6', date: '2026-12-02', notes: [
+    { g: 'トレーニング', items: [
+      'ダミーが空中攻撃をするようになった：技表の「相手」タブに、ジャンプ攻撃（↑＋U・I・J・K）と空中技（→→↑＋I、←←↑＋K）を追加。▶で繰り返す',
+    ] },
+  ] },
   { v: '1.6.5', date: '2026-12-02', notes: [
     { g: 'システム', items: [
       'ガード：下段攻撃はしゃがみガード（後ろ＋下）でしか防げないように戻した。立ちガード（後ろを入れる・後ろに歩く）では下段を食らう。空中から↓+Uの急降下攻撃も下段',
