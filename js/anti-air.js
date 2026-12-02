@@ -1,0 +1,16 @@
+'use strict';
+/* Anti-airs: Kuro's ← ← + K, Tetsu's ← ← + K, Mei's ← ← + J and ← ← + K, Lyra's → → + K and Kappa's K and Jesse's ← ← + J have armor against jump attacks and overheads — an attacker in the air, or a blow from above —
+   which land and hurt a little but don't stop them, so the technique wins. Against anything else they have no extra armor.
+   And Overheads (頭上段): Tetsu's → → + U, Mei's → → + K and ← ← + I, Lyra's → → + I, Aldric's → → + K, Kappa's → → + K, Jesse's ← ← + U. Tetsu's ← ← + K, K and K, K's heel are mids. (The spec data's heights are read before the table.) */
+let AA_CTX = null;
+const AA_IDS = { ninja: ['vanishDrop'], brawler: ['tornado'], staff: ['vaultBack', 'mCloudUpper'], psychic: ['forceWave'], gunman: ['gnBackflip'] }, AA_LABELS = { kappa: ['Beak Snap'] };
+const aaOverhead = (a, h) => !!(a && h && ((a.y || 0) > 12 || h.meteor || h.overhead || h.ovh || (heightOfLabel(a.key, h.label) === 'ovh')));
+{ const base = applyHit; applyHit = function (a, d, h) { const prev = AA_CTX; AA_CTX = { air: aaOverhead(a, h) }; try { return base.apply(this, arguments); } finally { AA_CTX = prev; } }; }
+function aaArmor(f) { const mv = f && f.move; return !!(AA_CTX && AA_CTX.air && isSpec(f) && f.state === 'attack' && mv && ((AA_IDS[f.key] && AA_IDS[f.key].includes(mv.id)) || (AA_LABELS[f.key] && AA_LABELS[f.key].includes(mv.label))) && f.mf >= 2); } // (strong blows stop Tetsu and Jesse as a rule; an air attack or an overhead doesn't stop their anti-air)
+{ const base = hasArmor; hasArmor = function (f) { if (aaArmor(f)) return true; return base.apply(this, arguments); }; }
+if (SPEC.brawler) Object.assign(SPEC.brawler.HT, { 'Meteor Fist': 'ovh', 'Cyclone Lariat': 'mid', 'Axe Kick': 'mid', 'Crescent Heel (overhead)': 'mid' });
+if (SPEC.staff) Object.assign(SPEC.staff.HT, { 'Cloud Dive Strike': 'ovh', 'Cloud Somersault': 'ovh' });
+if (SPEC.psychic) Object.assign(SPEC.psychic.HT, { 'Falling Star': 'ovh' });
+if (SPEC.paladin) Object.assign(SPEC.paladin.HT, { 'Crusader Leap': 'ovh' });
+if (SPEC.kappa) Object.assign(SPEC.kappa.HT, { 'Pounce': 'ovh' });
+if (SPEC.gunman) Object.assign(SPEC.gunman.HT, { 'Dynamite': 'ovh' });

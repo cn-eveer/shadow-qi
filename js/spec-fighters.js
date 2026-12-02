@@ -48,7 +48,7 @@ const SPEC_CFG = {
     tech: {
       '← → + U': { id: 'qiBlast', slot: 'bf:lp', mode: 'shot' },
       '→ → + U': { id: 'meteorFist', slot: 'fP', mode: 'old' },
-      '→ → + I': { id: 'tDrivePalm', slot: 'fPH', mode: 'seq', go: 'dash', goPose: 'teDash', poses: ['teDrv'], winds: ['teGath'], armor: [6, 21] },
+      '→ → + I': { id: 'tDrivePalm', slot: 'fPH', mode: 'seq', go: 'dash', travel: 340, dsp: 14, goPose: 'teDash', poses: ['teDrv'], winds: ['teGath'], armor: [6, 21] },
       '→ → + K': { id: 'shoulder', slot: 'fKH', mode: 'old', armor: [6, 21] },
       '← ← + U': { id: 'tParry', slot: 'bP', mode: 'parry', counter: 'tCounter', base: 'pushParry', poses: ['teDPalm', 'teStompP', 'teKao'], winds: ['teGath', 'teGathL', 'teGath'] },
       '← ← + I': { id: 'tQiWave', slot: 'bPH', mode: 'shot', base: 'qiBlast', wave: true },
@@ -58,9 +58,9 @@ const SPEC_CFG = {
     },
     supers: {
       'Punch + Kick': { id: 'tLv1', go: 'step', poses: ['teL1a', 'kKnee', 'teL1c'], winds: ['teGath', 'kneeW', 'teKameC'], knee: 1 },
-      '← ← + Punch + Kick': { id: 'tLv2', go: 'dash', goPose: 'teDash', poses: ['teL2a', 'teL2b', 'teL2a', 'teL2b', 'teL2c'], winds: ['teGathL', 'teGath', 'teGathL', 'teGath', 'teDPW'] },
+      '← ← + Punch + Kick': { id: 'tLv2', go: 'dash', travel: 340, goPose: 'teDash', poses: ['teL2a', 'teL2b', 'teL2a', 'teL2b', 'teL2c'], winds: ['teGathL', 'teGath', 'teGathL', 'teGath', 'teDPW'] },
       '(in air) ← ← + Punch + Kick': { id: 'tLv2Air', go: 'air', air: 'dive', poses: ['teAk', 'teAkD', 'teCpS', 'teDP'], winds: ['teAkC', 'teAkC', 'teCpG', 'teDPW'] },
-      '→ → + Punch + Kick': { id: 'tLv3', go: 'dash', goPose: 'teDash', poses: ['teL3a', 'teL3b', 'teL3a', 'teL3b', 'teL3c', 'teL3a', 'teL3b', 'teL3a', 'teL3b', 'teL3c', 'teL3a', 'teL3f'],
+      '→ → + Punch + Kick': { id: 'tLv3', go: 'dash', travel: 340, goPose: 'teDash', poses: ['teL3a', 'teL3b', 'teL3a', 'teL3b', 'teL3c', 'teL3a', 'teL3b', 'teL3a', 'teL3b', 'teL3c', 'teL3a', 'teL3f'],
         winds: ['teGathL', 'teGath', 'teGathL', 'teGath', 'teGath', 'teGathL', 'teGath', 'teGathL', 'teGath', 'teGath', 'teGathL', 'teKameC'] },
       '(in air) → → + Punch + Kick': { id: 'tLv3Air', go: 'air', air: 'float', poses: ['teAj', 'teAh', 'teAk', 'teAj', 'teAh', 'teAk', 'teAj', 'teAh', 'teAk', 'teAj', 'teAh', 'teKame'] },
     },

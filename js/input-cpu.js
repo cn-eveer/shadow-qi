@@ -60,7 +60,7 @@ function nearestProjLow(o) { // guard at the height of whichever of their projec
   const t = o && other(o); let best = null, bd = Infinity;
   for (const p of projs) { if (p.owner !== o || p.type === 'decoy' || p.type === 'guardShadow') continue;
     const b = projBox(p), d = t ? Math.max(0, b.x0 - t.x, t.x - b.x1) : 0; if (d < bd) { bd = d; best = p; } }
-  return !!best && (best.h ? heightClass({ ...best.h, height: fixedHeight(best.owner, best.h, projBox(best), t) }, projBox(best)) : (best.low || fromAbove(best) ? 'low' : 'mid')) === 'low';
+  return !!best && (best.h ? heightClass({ ...best.h, height: fixedHeight(best.owner, best.h, projBox(best), t) }, projBox(best)) : (best.low ? 'low' : 'mid')) === 'low' && !fromAbove(best.h || best);
 }
 function threatOf(f, o) {
   const dist = Math.abs(o.x - f.x), gt = golemThreat(f, o); if (gt) return gt; // (the golem's blow)

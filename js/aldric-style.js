@@ -257,7 +257,7 @@ function alShotMove(id) { const e = ALT_SHOT[id], wave = id === 'alLightWave';
       if (mf === 2) sfx('draw');
       if (mf === S) { sfx(wave ? 'slash' : 'throw'); game.shake = Math.max(game.shake, 2);
         if (wave) spawnPJ(f, 'alwave', { x: f.x + f.facing * 56, y: 98, vx: f.facing * 11, life: 50, r: 28, label: e.l, dmg: e.dm, stun: 24, bstun: 14, push: 1.2, hitstop: 7, chip: true, height: 'mid', gdrain: 6 });
-        else { f.shieldOut = true; spawnPJ(f, 'alshield', { x: f.x + f.facing * 50, y: 100, vx: f.facing * 14, life: 36, r: 30, label: e.l, dmg: e.dm, stun: 28, bstun: 18, push: 1.5, hitstop: 8, chip: true, height: 'mid', gdrain: 10 }); } } } };
+        else { f.shieldOut = true; spawnPJ(f, 'alshield', { x: f.x + f.facing * 50, y: 100, vx: f.facing * 14, life: 36, r: 30, label: e.l, dmg: e.dm, stun: 28, bstun: 18, push: 1.5, hitstop: 8, chip: true, height: 'mid', gdrain: 10, stunT: 52, stunKind: 'holy' }); } } } };
 }
 { const base = drawProjBase; drawProjBase = function (p) {
   if (p.type === 'alshield') return base.call(this, { ...p, type: 'aegis' }); // (the thrown shield, spinning edge over edge)

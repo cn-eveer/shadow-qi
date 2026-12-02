@@ -4,6 +4,26 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.6.7', date: '2026-12-02', notes: [
+    { g: 'システム', items: [
+      'ガード：しゃがみガードでは中段を防げない（当たってダウンするが、打ち上げ・コンボにはならない）。飛び道具はしゃがみガードで防げる（←←Iのような気絶技は抜ける）。空中ではガードできない',
+      '頭上段を追加：ジャンプ攻撃と上から来る技は、しゃがみガードで防げず立ちガードで防ぐ。しゃがみ中に当たるとコンボ（バウンド）につながる。上段の飛び道具は中段に変更',
+      '対空技を追加：空中攻撃・頭上段にアーマーで勝つ。Kuro・Tetsuの←←K、Meiの←←J・←←K、Lyraの→→K、KappaのK、Jesseの←←J',
+      '頭上段：Tetsuの→→U、Meiの→→K・←←I、Lyraの→→I、Aldricの→→K、Kappaの→→K、Jesseの←←U。Aldricの←←Uは空中攻撃・頭上段を長くパリィできる',
+      'オンライン・ミラー戦・派手な技が重なる場面を軽量化',
+    ] },
+    { g: 'キャラクター', items: [
+      'Lyra：U・J・I・Kは追尾しない。U・Jは速くて近く、当てると相手をI・Kの届く位置まで押し戻す。I・Kは約330px先の長距離。打ち上げ中・バウンド中・空中の相手には追尾する。空中←←Kは高い所からゆっくり落ちる。Lv2・Lv3は空中の相手に全段当たる',
+      'Kappa：UやJ単発で有利フレームが大きすぎた不具合を修正',
+      'Tetsu：ダッシュ系の技・超必殺技を速さそのままに遠くまで届くよう変更',
+      'Tetsu：←←I（気功波）は空中で当たっても、着地後に気絶する',
+      'Aldric：←→I（盾投げ）が当たると気絶する（しゃがみガードを抜ける）。Tetsu・Kuroの←←I、Kappaの←→Iと同じ',
+      'Jesse：通常技は空中の相手に向けて撃つ',
+    ] },
+    { g: 'トレーニング', items: [
+      '技表に頭上段・対空の説明を追加',
+    ] },
+  ] },
   { v: '1.6.6', date: '2026-12-02', notes: [
     { g: 'トレーニング', items: [
       'ダミーが空中攻撃をするようになった：技表の「相手」タブに、ジャンプ攻撃（↑＋U・I・J・K）と空中技（→→↑＋I、←←↑＋K）を追加。▶で繰り返す',

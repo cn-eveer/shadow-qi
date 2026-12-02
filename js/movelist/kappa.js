@@ -12,7 +12,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Claw Jab<small>High. 15F · −3 guarded · +4 on hit. A skitter in, the claw jabbed out at head height.</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>Ankle Claw<small>Low. 16F · −6 guarded · +2 on hit. Crouched, the claw raked along their ankles.</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>Rending Claws<small>Mid. 20F · −10 guarded · knockdown. Both claws over his head, then crossed down in an X.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Beak Snap<small>Mid. 22F · −12 guarded · +1 on hit. The head drawn back, then the beak snapping out in a lunge.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Beak Snap<span class="tg aa">Anti-air</span><small>Mid. 22F · −12 guarded · +1 on hit. The head drawn back, then the beak snapping out in a lunge. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Creek Jab<small>Low. 14F · −4 guarded · +3 on hit. A quick claw out of the crouch.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Belly Dive<small>Low. 15F · −5 guarded · +2 on hit. He dives in head first and slides along the floor, flat and low.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Surfacing Rake<small>Mid. 19F · −16 guarded · launches. The claws brought up from the floor with a splash.</small></td><td class="cmd">↓ + I</td></tr>
@@ -25,7 +25,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Claw Frenzy<small>Mid. 22F · −10 guarded · knockdown. He charges across the stage, armored, and rakes them down in a wild X (one hit).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Water Cannon<small>Mid. 24F · −14 guarded · knockdown. A jet of water from his beak, across about two fifths of the stage.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Belly Slide<small>Low. 20F · −13 guarded · launches. He drops flat and slides in along the floor.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Pounce<small>Mid. 28F · −15 guarded · bounces them. A leap like a wild animal, claws first.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Pounce<span class="tg ovh">Overhead</span><small>Overhead. 28F · −15 guarded · bounces them. A leap like a wild animal, claws first.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Shell Parry<small>A parry from the 5th frame for 14 frames: he curls into the shell. A blow from the front is caught and the shell bumps them away (50 damage, knockdown).</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Shell Spin Dash<small>Low. 40F · −13 guarded · 74, knockdown. He goes back into his shell, spinning upright like a top, then dashes in low. Do ← ← + I again while he is spinning (before the blow) for another spin dash — twice in a row at most, and the second has no armor. Press ↓ while it is going, before the blow comes out, to cancel it: he still spins back and goes forward, but nothing strikes, and he is back in neutral a moment later. Buttons pressed during it do nothing. Armored from the spin to the end of the blow: it takes a hit and keeps going. Landing on a counter or a punish (a blow that has just missed), it launches them for a juggle.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Shell Guard<small>Turns his back and pulls into his shell: blows bounce off, projectiles fly straight back at whoever threw them, and Lyra’s magic and Jesse’s shots leave them stunned. If something hit the shell, he spins out of it: one hit, 56 damage, knockdown.</small></td><td class="cmd">← ← + J</td></tr>
@@ -73,7 +73,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>爪突き<small>上段。15F・ガード−3・ヒット+4。小走りで踏み込み、頭の高さに爪を突き出す。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>足元爪<small>下段。16F・ガード−6・ヒット+2。しゃがんで足首を爪でかく。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>引き裂き爪<small>中段。20F・ガード−10・ダウン。両の爪を頭上に振りかぶり、X字に振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>くちばし噛みつき<small>中段。22F・ガード−12・ヒット+1。頭を引き、踏み込んでくちばしで噛みつく。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>くちばし噛みつき<span class="tg aa">対空</span><small>中段。22F・ガード−12・ヒット+1。頭を引き、踏み込んでくちばしで噛みつく。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>小川の爪突き<small>下段。14F・ガード−4・ヒット+3。しゃがんだまま素早く爪を突き出す。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>腹ばいダイブ<small>下段。15F・ガード−5・ヒット+2。頭から飛び込み、平たく低く床を滑る。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>浮上かき<small>中段。19F・ガード−16・打ち上げ。水しぶきとともに床から爪を振り上げる。</small></td><td class="cmd">↓ + I</td></tr>
@@ -86,7 +86,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>狂乱の爪<small>中段。22F・ガード−10・ダウン。アーマー付きで画面を駆け抜け、荒々しいX字の爪で叩き伏せる（1ヒット）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>水鉄砲<small>中段。24F・ガード−14・ダウン。くちばしから放つ水流が画面の約5分の2を貫く。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>腹ばいスライド<small>下段。20F・ガード−13・打ち上げ。平たく伏せて床を滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>飛びかかり<small>中段。28F・ガード−15・バウンド。野獣のように爪を先に飛びかかる。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>飛びかかり<span class="tg ovh">頭上段</span><small>頭上段。28F・ガード−15・バウンド。野獣のように爪を先に飛びかかる。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>甲羅受け流し<small>5フレ目から14フレームの受け流し：甲羅に丸まる。正面の攻撃を受けると甲羅で突き飛ばす（50ダメージ・ダウン）。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>甲羅スピンダッシュ<small>下段。40F・ガード−13・74・ダウン。甲羅に入って、立ったまま独楽のように回りながら後ろへ下がり、低く突っ込む。回っている間（攻撃が出る前）に←←+Iをもう一度入れるとスピンダッシュをやり直せる（連続2回まで。2回目はアーマーなし）。出ている間（攻撃が出る前）に↓を押すとキャンセル：回って前に進むが攻撃は出ず、すぐに立ち状態に戻る。途中でボタンを押しても何も起きない。回り始めから攻撃が当たるまでアーマー付き：攻撃を受けても止まらない。カウンターや確定反撃（空振りした相手）に当たると打ち上げて追撃へ。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>甲羅ガード<small>背を向けて甲羅に引っ込む：攻撃は弾かれ、飛び道具は撃った相手へそのまま跳ね返り、ライラの魔法やジェシーの弾は相手を気絶させる。甲羅に何か当たると回転して飛び出す：1ヒット、56ダメージ、ダウン。</small></td><td class="cmd">← ← + J</td></tr>

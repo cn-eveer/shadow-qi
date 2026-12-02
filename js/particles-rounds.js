@@ -137,12 +137,16 @@ function updateParts() {
     if (p.vr) p.r += p.vr;
   }
   for (let i = parts.length - 1; i >= 0; i--) if (parts[i].life <= 0) parts.splice(i, 1);
-  { const cap = game.lite ? 70 : 170; if (parts.length > cap) parts.splice(0, parts.length - cap); } // (a cap on the particles: a super never floods the frame)
+  // (lighter when much happens at once: both fighters in a special, many particles or shots — fewer puffs and a lower cap until it calms down)
+  { let sp = 0; for (const f of fighters) if (f && f.state === 'attack' && f.move && (f.move.super || f.move.kSeq || f.move.aura || f.move.kTackle)) sp++;
+    game.fxHeavy = sp >= 2 || parts.length > 110 || projs.length > 6 || (game.online && sp >= 1 && parts.length > 60); }
+  { const cap = game.lite || game.liteM ? 60 : game.fxHeavy ? 80 : 170; if (parts.length > cap) parts.splice(0, parts.length - cap); } // (a cap on the particles: a super never floods the frame)
 }
 
 /* ================= round flow ================= */
 function startMatch(training, watch, demo) {
   initAudio();
+  game.liteM = !!game.online || game.p1Char === game.p2Char; if (game.online && game.p1Char === game.p2Char && QMAX > 1.5) { QMAX = 1.5; fitCanvas(); } // (online and mirror matches: the lighter drawing, and online mirrors a lower resolution)
   game.demoUpto = null; game.demo = !!demo; game.training = !!training || game.demo; game.watch = !!watch && !game.training; // watch: CPU vs CPU, demo: Kuro sample combos
   const p1 = game.p1Char;
   const p2 = game.demo ? DEMO_VS[p1] : game.p2Char; // sample combos always play against the same partner

@@ -46,7 +46,7 @@ function lyraParts(f, mv, o) {
   if (mv.psyFist) { const [px, py, sc] = mv.psyFist, R = Math.max(14, 30 * (sc || 1) * s), c = at(px, py); out.push(box(c[0], c[1], R, R)); }
   if (mv.giantFist) { const [gx, gy, sc] = mv.giantFist, k = (sc || 1) * s, c = at(gx, gy); out.push({ x0: Math.min(c[0] - d * 34 * k, c[0] + d * 28 * k), x1: Math.max(c[0] - d * 34 * k, c[0] + d * 28 * k), y0: Math.max(0, c[1] - 22 * k), y1: c[1] + 22 * k }); }
   if (mv.floorGlyph) { const gx = f.x + d * mv.floorGlyph * s; out.push({ x0: gx - 38, x1: gx + 38, y0: 0, y1: 40 }); }
-  if (mv.groundBurst) { const gx = f.x + d * mv.groundBurst * s; out.push({ x0: gx - 36, x1: gx + 36, y0: 0, y1: 200 }); }
+  if (mv.groundBurst) { const gx = f.x + d * mv.groundBurst * s; out.push({ x0: gx - 36, x1: gx + 36, y0: mv.groundHigh ? 100 * s : 0, y1: mv.groundHigh ? 240 * s : 200 }); }
   if (mv.shardsTo && o) { const k = (f.mf - mv.startup + 3) / 9; for (let i = 0; i < 3; i++) { const t = clamp(k * 2.2 - i * 0.15, 0, 1), x = lerp(f.x + d * 30, o.x, t), y = lerp(f.y + 100, o.y + 70, t) - (i - 1) * 12; out.push(box(x, y, 14, 9)); } } // (the three shards, where Shard Barrage draws them)
   if (mv.orbitRunes) for (let i = 0; i < 4; i++) { const an = f.mf * 0.4 + i * Math.PI / 2, r = 40 + f.mf * 3; out.push(box(f.x + Math.cos(an) * r, f.y + 90 - Math.sin(an) * r * 0.5, 14, 14)); } // (Orbit Burst's four runes, as drawn)
   return out.length ? out : null;
@@ -451,8 +451,9 @@ function heightClass(h, hb) {
 }
 // Training: each attack's height, shown where it lands (Settings → attack heights). A mid is split by how far up it reaches on them:
 // high (anything reaching above a standing head: it passes over a crouching fighter) and mid (the body)
-const HEIGHT_TAGS = { high: ['HIGH', '上段', '150,205,255'], mid: ['MID', '中段', '255,226,120'], low: ['LOW', '下段', '255,125,160'] };
+const HEIGHT_TAGS = { ovh: ['OVERHEAD', '頭上段', '255,170,110'], high: ['HIGH', '上段', '150,205,255'], mid: ['MID', '中段', '255,226,120'], low: ['LOW', '下段', '255,125,160'] };
 function heightTag(h, hb, d) {
+  if (h.ovh) return 'ovh';
   if (h.height === 'high' || h.height === 'mid') return h.height;
   const c = heightClass(h, hb), s = d.ch.scale;
   return c !== 'mid' || !hb ? c : hb.y0 >= 95 * s || hb.y1 > 135 * s ? 'high' : 'mid'; // (a crouching fighter is 95 tall, a standing one 135: a blow over the standing head is a high, whatever it reaches down to)
@@ -473,7 +474,7 @@ const MP_K = 0.2, MP_HIT = 0.07 * MP_K, MP_TAKEN = 0.045 * MP_K, MP_GUARDED = 0.
 const GUARD_OUT = 300, GUARD_OUT_HITS = 5, GUARD_REFILL = 70, guardTier = g => g > 70 ? 0.5 : g >= 35 ? 1 : 1.1;
 const GBREAK_EXTRA = 60, GBREAK_DMG = 1.3; // a guard break: stunned a second longer than the blow's own guard-break time, and everything that lands on them meanwhile hurts 30% more
 function applyHit(a, d, h, side, hb, hu) {
-  { const ht = fixedHeight(a, h, hb, d); if (ht !== h.height) h = { ...h, height: ht }; } // (a technique's height never changes: not with the frame it lands on, nor with who it lands on — see heights.js)
+  { let ht = fixedHeight(a, h, hb, d); if (ht === 'ovh') { ht = 'mid'; if (!h.ovh) h = { ...h, ovh: true }; } if (ht !== h.height) h = { ...h, height: ht }; } // (a technique's height never changes: not with the frame it lands on, nor with who it lands on — see heights.js)
   if (d.jugSpent && d.state === 'knock') return null; // the juggle limit was reached: nothing can pick them up again before they land (no infinite juggles)
   if (a.ch.dmgMul && h.dmg) h = { ...h, dmg: Math.round(h.dmg * a.ch.dmgMul) }; // a fighter-wide power boost (Mei, Lyra)
   { const sk = a.move && a.move.super ? a.move.id + (a.ch.possess || '') : null; if (sk && SUPER_EQ[sk] && h.dmg) h = { ...h, dmg: Math.max(1, Math.round(h.dmg * SUPER_EQ[sk] * (SUPER_REF[a.key] && !a.ch.possess ? SUPER_REF[a.key] / (a.ch.dmgMul || 1) : 1))) }; } // (supers stay even whatever a fighter's overall damage is set to) // every super lands about the same total damage (not the kappa's flood or Aldric's sanctuary)
@@ -498,7 +499,7 @@ function applyHit(a, d, h, side, hb, hu) {
   const kDash = d.key === 'kappa' && d.state === 'dash' && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit; // the kappa's dash has armor: hits land, but don't stop him
   const strong = !!(h.heavy || h.tech || h.launch || h.kd || (h.str || 0) >= 1); // (a heavy blow, a technique, a launcher, a knockdown)
   const supArmor = d.state === 'attack' && d.move && d.move.supArmor && d.mf <= d.move.startup && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit && !strong && Math.abs(a.x - d.x) < 220; // Tetsu's and Kuro's supers, before they come out: light hits from up close don't stop it (strong ones and anything from further away do)
-  if (supArmor || kDash || (d.state === 'attack' && d.move && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit && hasArmor(d) && !((d.key === 'brawler' || d.key === 'gunman') && strong && !(d.key === 'brawler' && d.kAwake > 0)) && (d.pre > 0 || d.move.startup >= 900 || d.mf <= d.move.startup + (d.move.active || 0) + (d.key === 'brawler' && d.kAwake > 0 ? 10 : 0)))) { // (Tetsu powered up: strong blows don't stop him either, the armor lasts 10 frames into the recovery, and it takes only 60% of what lands)
+  if (supArmor || kDash || (d.state === 'attack' && d.move && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit && hasArmor(d) && !((d.key === 'brawler' || d.key === 'gunman') && strong && !(d.key === 'brawler' && d.kAwake > 0) && !(typeof aaArmor === 'function' && aaArmor(d))) && (d.pre > 0 || d.move.startup >= 900 || d.mf <= d.move.startup + (d.move.active || 0) + (d.key === 'brawler' && d.kAwake > 0 ? 10 : 0)))) { // (Tetsu powered up: strong blows don't stop him either, the armor lasts 10 frames into the recovery, and it takes only 60% of what lands)
     const dmg = Math.max(1, Math.round(h.dmg * (supArmor ? 1 : d.key === 'brawler' && d.kAwake > 0 ? 0.6 : 0.85))); // (the super's armor takes them in full: one that would finish him still does)
     if (d.hp - dmg > 0) {
       d.hp -= dmg; d.flash = 4; d.healT = 0;
@@ -528,7 +529,7 @@ function applyHit(a, d, h, side, hb, hu) {
     sparks(cx, cy, 'block'); sfx('block'); if (!d.passT || game.frame - d.passT > 12) { d.passT = game.frame; popText(d.x, GROUND - d.y - 180, 'SHIELD', '255,225,140'); }
     game.freeze = Math.max(game.freeze, 3); return 'block';
   }
-  if (d.state === 'attack' && d.move && d.move.parry && !(a.move && a.move.kGrab) && d.mf > d.move.startup && d.mf <= d.move.startup + d.move.active && !(d.move.frontOnly && side !== -d.facing) && !(h.proj && d.move.noProjParry) && (a.key !== 'psychic' || d.move.projStun) && !(d.move.lowParry && !h.low && !h.proj && a.key !== 'psychic')) { parryCounter(d, a, h); return null; } // (noProjParry: Tetsu's parries answer blows, not projectiles; Lyra's magic can't be parried — except by Aldric's parries, projStun, which stun whoever shot or cast it)
+  if (d.state === 'attack' && d.move && d.move.parry && !(a.move && a.move.kGrab) && d.mf > d.move.startup && d.mf <= d.move.startup + d.move.active + (d.key === 'paladin' && ((a.y || 0) > 12 || h.meteor || h.overhead || heightOfLabel(a.key, h.label) === 'ovh') ? 12 : 0) /* (Aldric's ← ← + U parry holds longer against jump attacks and overheads) */ && !(d.move.frontOnly && side !== -d.facing) && !(h.proj && d.move.noProjParry) && (a.key !== 'psychic' || d.move.projStun) && !(d.move.lowParry && !h.low && !h.proj && a.key !== 'psychic')) { parryCounter(d, a, h); return null; } // (noProjParry: Tetsu's parries answer blows, not projectiles; Lyra's magic can't be parried — except by Aldric's parries, projStun, which stun whoever shot or cast it)
   if (d.state === 'down') { // ground hit: a low attack on a downed opponent
     const dmg = Math.max(1, Math.round(h.dmg * 0.6));
     d.hp = Math.max(game.training ? 1 : 0, d.hp - dmg); d.otgUsed = true; d.flash = 7;
@@ -545,7 +546,7 @@ function applyHit(a, d, h, side, hb, hu) {
     if (!h.proj) a.vx -= side * 2;
     return 'block';
   }
-  const airGuard = (d.state === 'jump' || (d.state === 'land' && d.y > 0)) && !h.grab; // jumping (not launched): they can guard in the air
+  const airGuard = false; // (no guarding in the air any more: a jump can't guard)
   // training, Counter on: the first hit of an attack on the dummy (nothing has touched it for TRAIN_CH_GAP frames) is a counter hit and can't be guarded;
   // from the second on, it guards as usual (the moment its hit-stun or guard-stun is over)
   const trainCH = game.training && !game.demo && game.trainCounter && d.ctrl instanceof Dummy && d !== a && !h.grab
@@ -554,7 +555,9 @@ function applyHit(a, d, h, side, hb, hu) {
   const canGuard = !trainCH && !h.unblockable && !(a.move && a.move.unblockable && a.state === 'attack') && (!d.ch.noGuard && ((d.state === 'stand' || d.state === 'crouch' || d.state === 'guard' || d.state === 'blockstun' || d.state === 'recover' || d.state === 'bdash' || midCombo) && d.y <= 0 && !h.grab) || airGuard); // a throw can't be guarded; a back dash still guards
   const autoAll = !airGuard && autoGuardFor(d, -side), hc = heightClass(h, hb);
   const low = !!d.inp.down || d.state === 'crouch'; // (crouching: the guard is a crouching one — lows only)
-  if (!(isSpec(a) && a.state === 'attack' && a.move && !a.move.normal && !a.move.inString && !a.move.kGrab && !(a.key === 'gunman' && h.proj)) && ducksUnder(d, h, hb)) { /* (Kuro's, Tetsu's and Mei's techniques and supers can't be ducked: only his high normals and strings) */ showHeight(d, side, hb, h, true); return null; } // a high over someone crouching: it whiffs, like a punch over their head
+  // an overhead (頭上段): a jump attack or a blow from above (a meteor, a drop, an overhead) — a crouching guard doesn't stop it and it passes no high-duck: only a standing guard does, and it combos (bounces)
+  const ovh = !!(h.ovh || (h.meteor && !h.heightFixed) || h.overhead || (a.y > 12 && !h.proj && a.state === 'attack' && !h.grab)); if (ovh && !h.ovh) h = { ...h, ovh: true };
+  if (!(isSpec(a) && a.state === 'attack' && a.move && !a.move.normal && !a.move.inString && !a.move.kGrab && !(a.key === 'gunman' && h.proj) && d.state === 'hitstun') && !ovh && ducksUnder(d, h, hb)) { /* (every high passes over a crouching fighter, techniques, shots and supers too; only the later hits of a technique that has already caught them go on hitting) */ showHeight(d, side, hb, h, true); return null; } // a high over someone crouching: it whiffs, like a punch over their head
   // holding away guards every attack, standing or crouching;
   // for a moment after the sides swap (a cross-up), holding either direction still guards
   const holding = d.inp.h === side || (!h.noGrace && d.inp.h !== 0 && game.frame - d.sideT <= 10)
@@ -566,9 +569,13 @@ function applyHit(a, d, h, side, hb, hu) {
   // a crouching guard stops lows only — a mid hits someone crouching, as a counter hit (highs pass over them, see ducksUnder);
   // a standing guard stops highs and mids but not lows
   const noHeight = a.state === 'attack' && a.move && a.move.kNoHeight; // (kNoHeight: Kuro's supers have no height — guarded standing or crouching)
-  const lowHit = !airGuard && !noHeight && ((hc === 'low' && !low) || (hc === 'mid' && low)); // a low must be guarded crouching (holding back or walking back doesn't stop it, nor does Aldric's auto guard); a mid hits a crouching guard
+  const stunPass = !!h.stunT, // (a technique that leaves them stunned, like ← ← + I, goes through a crouching guard: only standing guard stops it)
+    lowHit = !airGuard && !noHeight && (ovh ? low : ((hc === 'low' && !low) || (hc === 'mid' && low && (stunPass || !h.proj)))); // a low must be guarded crouching (holding back or walking back doesn't stop it, nor does Aldric's auto guard); a mid hits a crouching guard
   showHeight(d, side, hb, h);
-  if (hc !== 'low' && low && !airGuard && canGuard && (holding || autoAll)) popText(d.x, GROUND - d.y - 175, L('MID!', '中段！'), '255,200,120'); // (crouch-guarding a mid: it hits)
+  if (hc !== 'low' && !ovh && low && !airGuard && canGuard && (holding || autoAll) && !h.grab && (stunPass || !h.proj)) { // a mid against a crouching guard: it isn't guarded — it hits and knocks them down (no combo from it); a stunning technique (← ← + I) goes through too
+    popText(d.x, GROUND - d.y - 175, stunPass ? L('STUN: hits a crouch guard', '気絶技：しゃがみガードに当たる') : L('MID! knocked down', '中段！ダウン'), '255,200,120');
+    if (!stunPass) { h = { ...h, launch: false, relaunch: false, bounce: false, meteor: false, cpLaunch: false, neutralLaunch: false, juggle: false, stunT: 0, kd: true, kdVx: h.kdVx || 4, kdVy: h.kdVy || 0 }; } }
+  else if (ovh && low && canGuard && (holding || autoAll)) popText(d.x, GROUND - d.y - 175, L('OVERHEAD!', '頭上段！'), '255,170,110'); // (an overhead through a crouching guard)
   if (canGuard && (holding || autoBlock || autoAll) && !lowHit) {
     const pushB = (h.bpush != null ? h.bpush : (h.push || 1) * 0.9) * (h.rushTag ? 1 : a.ch.pushMul || 1); // (rush strings keep their own spacing)
     const big = guardBig(a, h), empty = d.guardOutT > 0; if (!empty) d.guard -= guardCost(a, d, h, big); d.guardIdle = 0; // (an empty guard meter has nothing left to lose: the hits are counted instead)
@@ -609,16 +616,17 @@ function applyHit(a, d, h, side, hb, hu) {
       : d.guardOutT > 0 && d.guard <= 0 && canGuard && (holding || autoAll) ? L('Guard meter is empty', 'ガードゲージが0')
       : d.state === 'attack' ? L('You were attacking: no guard while attacking', '攻撃中はガードできない')
       : d.state === 'dash' || d.state === 'walk' ? L('Dashing forward: no guard', '前ダッシュ中はガードできない')
-      : (d.state === 'jump' || d.y > 0) && !airGuard ? L('In the air: hold back to guard', '空中：後ろを入れてガード')
+      : (d.state === 'jump' || d.y > 0) && !airGuard ? L('In the air: no guard', '空中ではガードできない')
       : !canGuard ? L(`Can’t guard in this state (${d.state})`, `この状態ではガードできない（${d.state}）`)
       : !(holding || autoBlock || autoAll) ? L('Not holding back: hold ← (away from them) to guard', '後ろに入れていない：相手と反対方向を押す')
-      : lowHit && hc === 'mid' ? L('A MID: guard standing (back only)', '中段：立ちガード（後ろだけ）') : null; // (a low that hits a standing guard shows nothing)
+      : lowHit && ovh ? L('An overhead: guard standing (back only)', '頭上段：立ちガード（後ろだけ）')
+      : lowHit && hc === 'mid' ? L('A mid: guard standing (back only)', '中段：立ちガード（後ろだけ）') : null; // (a low that hits a standing guard shows nothing)
     if (why) { d.guardWhyT = game.frame; popText(d.x, GROUND - d.y - 215, why, '255,230,150'); } }
   const inCombo = d.state === 'hitstun' || d.state === 'knock' || d.state === 'stunned'; // a stunned fighter can't escape, so the combo keeps counting
   const juggling = d.state === 'knock' && d.juggle;
   const punish = (d.state === 'attack' && d.move && d.mf > d.move.startup + d.move.active) || d.state === 'land';
   if (d.spirit && !d.spirit.broken && d.state === 'attack' && d.move && (d.pre > 0 || d.mf <= d.move.startup)) d.spirit.broken = game.frame; // (his technique was stopped: the seal breaks)
-  const crouchCaught = !airGuard && d.y <= 0 && low && hc !== 'low' && ['stand', 'crouch', 'guard', 'blockstun', 'recover'].includes(d.state); // a mid caught them crouching
+  const crouchCaught = !airGuard && d.y <= 0 && low && hc !== 'low' && !h.cmid && ['stand', 'crouch', 'guard', 'blockstun', 'recover'].includes(d.state); // a mid caught them crouching
   const counter = trainCH || (d.state === 'attack' && d.move && (d.mf <= d.move.startup || d.move.heal)) || crouchCaught; // (praying leaves Aldric wide open)
   if (d.state === 'attack' && d.move && (d.pre > 0 || ((d.move.pre || d.move.slow) && d.mf <= d.move.startup))) { popText(d.x, GROUND - 200, 'INTERRUPTED!', '255,220,120'); d.pre = 0; } // a technique hit while gathering or casting is lost
   const cpl = h.cpLaunch && (punish || counter || h.cpCarry) && d.y <= 0; // Kuro's Crescent Kick launches on a counter or punish
@@ -762,7 +770,7 @@ function checkHits(a, o) {
   const touch = hu && (boxes ? boxes.find(b => overlap(b, hu)) : overlap(hb, hu) && hb); // (Mei's staff: only the stick itself connects)
   if (!touch) {
     if (hu && hb.x0 < hu.x1 && hb.x1 > hu.x0) mv.passed = hb; // (in reach, but over or under them)
-    if (mv.passed && !a.hitConnected && a.mf === mv.startup + mv.active) showHeight(o, Math.sign(o.x - a.x) || a.facing, mv.passed, mv, true);
+    if (mv.passed && !a.hitConnected && a.mf === mv.startup + mv.active) showHeight(o, Math.sign(o.x - a.x) || a.facing, mv.passed, { ...mv, height: fixedHeight(a, mv, mv.passed, o) }, true);
     return;
   }
   const last = a.hitCount === multi - 1;

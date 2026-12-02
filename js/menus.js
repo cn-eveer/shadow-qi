@@ -96,7 +96,7 @@ function repSteps(cmd) { // a command → the presses that do it (as the sample 
 function repList(ch) {
   const rows = lang => [...document.querySelectorAll(`article.card[data-tab="${ch}"][data-lang="${lang}"] .scroll:not(.combo) tbody tr`)];
   const en = rows('en'), loc = rows(game.lang), same = en.length === loc.length, out = [];
-  const nameOf = td => [...td.childNodes].filter(n => !(n.nodeType === 1 && n.tagName === 'SMALL')).map(n => n.textContent).join('').trim();
+  const nameOf = td => [...td.childNodes].filter(n => !(n.nodeType === 1 && (n.tagName === 'SMALL' || n.tagName === 'SPAN'))).map(n => n.textContent).join('').trim();
   for (const c of REP_BASICS) { const r = repSteps(c); if (r) out.push({ label: c, ...r }); }
   for (const [k, btn] of [['U', 'lp'], ['I', 'hp'], ['J', 'lk'], ['K', 'hk']]) out.push({ label: '↑ + ' + k, name: L('Jump attack', 'ジャンプ攻撃'), steps: [S('W', 'jump', { up: true }), S(k, 'airAny', { btn })] }); // (in-air attacks: it jumps, then attacks near the top)
   for (const [k, btn, ff] of [['I', 'hp', 1], ['K', 'hk', 0]]) out.push({ label: (ff ? '→ → ' : '← ← ') + '↑ + ' + k, name: L('Air technique', '空中技'), steps: [S('W', 'jump', { up: true }), S(k, 'airAny', ff ? { btn, ff: true } : { btn, bb: true })] });
@@ -501,7 +501,7 @@ function moveListOf(ch) {
   const out = []; let parent = null;
   card.querySelectorAll('.scroll:not(.combo) table tbody tr').forEach(tr => {
     const td = tr.querySelectorAll('td'); if (td.length < 2) return;
-    const name = [...td[0].childNodes].filter(n => !(n.nodeType === 1 && n.tagName === 'SMALL')).map(n => n.textContent).join('').trim();
+    const name = [...td[0].childNodes].filter(n => !(n.nodeType === 1 && (n.tagName === 'SMALL' || n.tagName === 'SPAN'))).map(n => n.textContent).join('').trim();
     const cmd = td[td.length - 1].textContent.trim();
     if (tr.classList.contains('sub') && parent) out.push({ name, cmd: `${parent.cmd}, ${cmd}` }); // a follow-up: the move it follows, then its button
     else { parent = { name, cmd }; out.push(parent); }

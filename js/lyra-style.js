@@ -51,28 +51,29 @@ SPEC_POWER.psychic = { t: 600 }; SPEC_POWER_POSE.psychic = 'lyPower';
 const LY_FIELD = 330, LY_FIELD_SLOW = 0.55; // (the Gravity Field: the opponent within 330 px moves at 55% speed while it lasts)
 
 // ---------- the frame data: 発生 su (from the nearest hit to the furthest: suFar), 持続 act, 硬直 rc, 硬直差 on guard g / on hit ht, damage dm, height h ----------
+const LY_FAR = 330; // (I and K land this far in front of her, wherever they stand; U and J are short, and knock them back to here)
 const LYN = { // normals; fx: where the magic lands (a psyFist [forward, height, size], a floorGlyph, a groundBurst); foot: her footwork
-  U: { l: 'Ripple', h: 'high', su: 11, ac: 5, rc: 10, g: -3, ht: 4, dm: 29, pose: 'lyFlick', wind: 'lyFlickW', set: { psyFist: [100, 112, 0.6], noCrystal: true }, max: 400, min: 80, foot: ['glide', 16], am: 12, cx: 'tech' },
-  J: { l: 'Floor Glyph', h: 'low', su: 13, ac: 6, rc: 12, g: -6, ht: 2, dm: 41, pose: 'lySweep', wind: 'lyLowW', set: { floorGlyph: 140 }, max: 400, min: 110, foot: ['drift', 14, 24], am: 10, cx: 'tech' },
-  I: { l: 'Glyph Burst', h: 'mid', su: 16, suFar: 26, ac: 8, rc: 15, g: -9, ht: 2, dm: 54, pose: 'lySlam', wind: 'lyOverW', set: { psyFist: [150, 118, 1.05], push: 8 }, max: 900, min: 120, foot: ['hop', 22, 18], cx: 'tech' },
-  K: { l: 'Gravity Well', h: 'mid', su: 17, suFar: 28, ac: 6, rc: 17, g: -12, ht: 0, dm: 66, pose: 'lyPlunge', wind: 'lyPlungeW', set: { psyFist: [130, 40, 1.15, 1] }, max: 900, min: 110, foot: ['drift', 20, 30], cx: 'tech' },
+  U: { l: 'Ripple', h: 'high', su: 11, ac: 5, rc: 10, g: -3, ht: 4, dm: 29, pose: 'lyFlick', wind: 'lyFlickW', set: { psyFist: [100, 112, 0.6], noCrystal: true }, max: 400, min: 80, fix: 1, foot: ['glide', 16], am: 12, cx: 'tech' },
+  J: { l: 'Floor Glyph', h: 'low', su: 13, ac: 6, rc: 12, g: -6, ht: 2, dm: 41, pose: 'lySweep', wind: 'lyLowW', set: { floorGlyph: 105 }, max: 400, min: 110, fix: 1, foot: ['drift', 14, 24], am: 10, cx: 'tech' },
+  I: { l: 'Glyph Burst', h: 'mid', su: 16, suFar: 26, ac: 8, rc: 15, g: -9, ht: 2, dm: 54, pose: 'lySlam', wind: 'lyOverW', set: { psyFist: [LY_FAR, 118, 1.3], push: 8 }, max: 900, min: 120, fix: 1, foot: ['hop', 22, 18], cx: 'tech' },
+  K: { l: 'Gravity Well', h: 'mid', su: 17, suFar: 28, ac: 6, rc: 17, g: -12, ht: 0, dm: 66, pose: 'lyPlunge', wind: 'lyPlungeW', set: { psyFist: [LY_FAR, 82, 1.4, 1] }, max: 900, min: 110, fix: 1, foot: ['drift', 20, 30], cx: 'tech' },
   dJ: { l: 'Crouch Floor Glyph', h: 'low', su: 12, ac: 5, rc: 11, g: -5, ht: 3, dm: 37, pose: 'lyCrTap', wind: 'lyCrW', set: { floorGlyph: 130 }, max: 160, min: 45, am: 8, cx: 'tech' },
-  dI: { l: 'Ground Burst', h: 'low', su: 17, suFar: 27, ac: 12, rc: 16, g: -14, ht: null, dm: 20, last: 35, pose: 'lyLift', wind: 'lyPlantW', set: { groundBurst: 115 }, max: 900, min: 115, cx: 'tech' },
+  dI: { l: 'Ground Burst', h: 'high', su: 17, suFar: 27, ac: 12, rc: 16, g: -14, ht: null, dm: 20, last: 35, pose: 'lyLift', wind: 'lyPlantW', set: { groundBurst: 115, groundHigh: true }, max: 900, min: 115, cx: 'tech' },
   dK: { l: 'Glyph Trip', h: 'low', su: 17, suFar: 27, ac: 5, rc: 19, g: -13, ht: 'launch', dm: 71, pose: 'lyHook', wind: 'lyHookW', set: { floorGlyph: 160 }, max: 900, min: 160, foot: ['glide', 30], am: 8, cx: 'tech' },
 };
 const LYS = { // string hits (the first hit is the normal itself)
-  y2: { l: 'Glyph Spark', h: 'high', su: 11, ac: 4, rc: 10, g: -4, dm: 13, pose: 'lyBack', wind: 'lyBackW', set: { psyFist: [100, 112, 0.6], noCrystal: true }, foot: ['glide', 10], am: 12 },
-  y3: { l: 'Crystal Needle', h: 'high', su: 12, ac: 4, rc: 10, g: -4, dm: 14, pose: 'lyNeedle', wind: 'lyNeedleW', set: { psyFist: [120, 140, 0.6, -0.5] }, foot: ['drift', 8, 14], aim: 0 },
-  y4: { l: 'Floor Rune', h: 'low', su: 13, ac: 4, rc: 12, g: -6, dm: 15, pose: 'lyChop', wind: 'lyStarW', set: { floorGlyph: 140 }, foot: ['glide', 12], am: 10 },
+  y2: { l: 'Glyph Spark', h: 'high', su: 11, ac: 4, rc: 10, g: -4, fix: 1, dm: 13, pose: 'lyBack', wind: 'lyBackW', set: { psyFist: [100, 112, 0.6], noCrystal: true }, foot: ['glide', 10], am: 12 },
+  y3: { l: 'Crystal Needle', h: 'high', su: 12, ac: 4, rc: 10, g: -4, fix: 1, dm: 14, pose: 'lyNeedle', wind: 'lyNeedleW', set: { psyFist: [120, 140, 0.6, -0.5] }, foot: ['drift', 8, 14], aim: 0 },
+  y4: { l: 'Floor Rune', h: 'low', su: 13, ac: 4, rc: 12, g: -6, fix: 1, dm: 15, pose: 'lyChop', wind: 'lyStarW', set: { floorGlyph: 140 }, foot: ['glide', 12], am: 10 },
   yF: { l: 'Starburst', h: 'mid', su: 18, ac: 5, rc: 22, g: -18, dm: 80, pose: 'lyStar', wind: 'lyStarW', set: { psyFist: [140, 105, 1.05] }, foot: ['hop', 16, 10], aim: 0, spin: 1 },
   yL: { l: 'Crystal Ascension', h: 'mid', su: 18, ac: 3, rc: 22, g: -14, pose: 'lyAsc', wind: 'lyAscW', foot: ['glide', 14] },
   yE: { l: 'Constellation Burst', h: 'mid', su: 20, ac: 3, rc: 22, g: -14, pose: 'lyCon', wind: 'lyConW', foot: ['hop', 14, 0] },
-  yl2: { l: 'Floor Glyph 2', h: 'low', su: 11, ac: 4, rc: 11, g: -6, dm: 14, pose: 'lyRune', wind: 'lyRuneW', set: { floorGlyph: 140 }, foot: ['glide', 12], am: 10 },
+  yl2: { l: 'Floor Glyph 2', h: 'low', su: 11, ac: 4, rc: 11, g: -6, fix: 1, dm: 14, pose: 'lyRune', wind: 'lyRuneW', set: { floorGlyph: 140 }, foot: ['glide', 12], am: 10 },
   ylE: { l: 'Glyph Trip', h: 'low', su: 17, ac: 4, rc: 22, g: -16, dm: 80, pose: 'lyHeave', wind: 'lyAscW', set: { floorGlyph: 160 }, foot: ['glide', 24], aim: 0, spin: 1 },
 };
 // the caster's pace: every normal and string hit has a visible wind-up — 3 frames more start-up than before (and 3 more recovery on the light ones), so her magic is
 // never instant. The guard and hit advantages stay as designed (they are set on the move, not by its recovery).
-for (const e of [...Object.values(LYN), ...Object.values(LYS)]) { const light = e.rc <= 15; e.su += light ? 9 : 5; /* (the light hits 9 more, the heavy ones and the finishers 5: a longer wait would break the juggles) */ if (e.suFar) e.suFar += 5; if (light && e.rc <= 12) e.rc += 3; if (e.max) e.max = Math.round(e.max * 0.55); /* (a shorter reach: about half of what it was) */ }
+for (const e of [...Object.values(LYN), ...Object.values(LYS)]) { if (e === LYN.U || e === LYN.J) continue; /* (U and J keep their quick frames) */ const light = e.rc <= 15; e.su += light ? 9 : 5; /* (the light hits 9 more, the heavy ones and the finishers 5: a longer wait would break the juggles) */ if (e.suFar) e.suFar += 5; if (light && e.rc <= 12) e.rc += 3; if (e.max) e.max = Math.round(e.max * 0.55); /* (a shorter reach: about half of what it was) */ }
 const LYT = { // techniques (the shots and summons keep the game's own spawn code; this is their pose, footwork and numbers)
   phantomFist: { l: 'Crystal Shard', h: 'mid', su: 16, rc: 22, g: -8, pose: 'lyThrust', wind: 'lyThrustW', foot: ['drift', 26, 0], aim: 1 },
   crushFist: { l: 'Falling Star', h: 'mid', su: 22, rc: 16, g: -16, pose: 'lyCall', wind: 'lyCallW', foot: ['rise', 34], aim: 1 },
@@ -200,9 +201,9 @@ function lyDress(mv, e, kind) {
   if (e.set) Object.assign(mv, e.set);
   if (e.g != null) { mv.advBlock = mv.blockAdv = e.g; }
   if (e.ht != null && typeof e.ht === 'number') { mv.specHit = mv.advHit = mv.hitAdv = e.ht; } else if (e.ht === 'launch') { mv.launch = true; mv.kd = false; }
-  mv.kSpec = false; mv.kCx = e.cx || null; mv.antiDone = true; mv.fmDone = true; mv.lyAim = e.aim != null ? e.aim : !!(e.set || kind === 'n'); mv.lySpin = !!e.spin; mv.lyAimMax = e.am || 32;
+  mv.kSpec = false; mv.kCx = e.cx || null; mv.antiDone = true; mv.fmDone = true; mv.lyAim = e.aim != null ? e.aim : !!(e.set || kind === 'n'); mv.lySpin = !!e.spin; mv.lyAimMax = e.am || 32; mv.lyFix = !!e.fix;
   if (e.foot) { mv.lyFoot = e.foot; mv.selfMove = true; if (e.foot[0] === 'hop' || e.foot[0] === 'rise' || e.foot[0] === 'backhop') mv.manualY = true; }
-  if (e.max) { const own = mv.onFrame, S = e.max, M = e.min; mv.onFrame = (f, o, mf) => { if (own) own(f, o, mf); if (mf <= mv.startup && (mv.psyFist || mv.floorGlyph || mv.groundBurst)) lyraReach(f, o, S, M); }; }
+  if (e.max) { const own = mv.onFrame, S = e.max, M = e.min, fix = !!e.fix; mv.onFrame = (f, o, mf) => { if (own) own(f, o, mf); if (mf <= mv.startup && (mv.psyFist || mv.floorGlyph || mv.groundBurst) && (!fix || o.state === 'knock')) lyraReach(f, o, S, M); }; } // (U, J, I and K don't home: they land where they land; only on someone in a juggle or bounce do they find them)
   return mv;
 }
 { const base = normalMove; normalMove = function (ch, kind, str, stance) { const mv = base.apply(this, arguments); if (!mv || ch !== CHARS.psychic) return mv;
@@ -271,6 +272,24 @@ function lyAir(mv, key) { const e = LYA[key]; if (!e) return mv; mv.label = e.l;
 { const base = specialMove; specialMove = function (id) { const mv = base.apply(this, arguments); if (!mv || id !== 'thousandFists') return mv;
   Object.assign(mv, { pose: 'lyPower', wind: 'lyPowerSet', prePose: 'lyPowerSet', noInvul: true, kSupMin: 0.7, lyAim: 0, super: true });
   const of = mv.onFrame; mv.onFrame = (f, o, mf) => { f.invul = Math.max(f.invul || 0, 2); f.lySpin = mf <= 62 ? globalT * 0.55 : null; of(f, o, mf); }; return mv; }; }
+
+// the Prism Barrage and Crystal Storm: an opponent in the air (launched, juggled) is held there while the super lasts, so every hit lands — before, one who fell and landed during
+// the gathering or the storm was missed by the rest of the hits
+{ const base = update; update = function (f, o, inp) { if (f.key === 'psychic' && isSpec(f) && f.state === 'attack' && f.move && f.move.super && o && o !== f && o.state === 'knock' && o.y > 0 && o.hp > 0) { o.floatT = Math.max(o.floatT || 0, 3); o.vy = clamp(o.vy, -1, 2); }
+  return base.apply(this, arguments); }; }
+
+// U and J hit short; once she is free again the one they hit is knocked back to where I and K land (LY_FAR), unless she goes on into the next hit of a string
+const LY_JABS = new Set(['Ripple', 'Floor Glyph', 'Glyph Spark', 'Crystal Needle', 'Floor Rune', 'Floor Glyph 2']);
+{ const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments), mv = a && a.state === 'attack' && a.move;
+  if (r === 'hit' && mv && a.key === 'psychic' && isSpec(a) && d.state === 'hitstun' && d.y <= 0 && LY_JABS.has(mv.label)) d.lyKB = { a, mv, serial: a.serial, go: false, n: 0 };
+  return r; }; }
+{ const base = update; update = function (f, o, inp) { const K = o && o.lyKB;
+  if (K && f === K.a) {
+    if (o.state !== 'hitstun' || f.serial !== K.serial && f.state === 'attack' || f.chainQ) o.lyKB = null;
+    else { if (!K.go && (f.state !== 'attack' || f.move !== K.mv || f.mf >= K.mv.startup + K.mv.active + K.mv.recovery - 1)) K.go = true;
+      if (K.go) { const dist = (o.x - f.x) * f.facing, need = LY_FAR - dist; if (!K.n) o.stun = Math.max(o.stun, 14);
+        if (need > 1 && K.n < 12) { o.x = clamp(o.x + f.facing * Math.min(need, 28), WALL_L, WALL_R); K.n++; } else o.lyKB = null; } } }
+  return base.apply(this, arguments); }; }
 
 // ---------- her juggles keep her own moves (the rising versions of her techniques, and the juggle strings from the ground) ----------
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) { const r = base.apply(this, arguments);
@@ -360,9 +379,9 @@ function lyOrbRay(f, o, i, n) { const [x, y] = sorbPos(f, i, n), tx = o.x, ty = 
 // (the orbs of her power-up join every attack that lands or is guarded with a ray each — draw-fighters.js orbAssist, one volley per attack — and fire all at once in her Orb Burst)
 
 // ---------- in the air: → → + I Crystal Smash, ← ← + K Shard Smash (a crystal smashed down on them with the staff, aimed at them wherever they are) ----------
-{ const hit = (l, ht, dm) => ({ l, h: 'mid', su: 14, ac: 4, rc: 24, g: null, ht, a: [0, 10, 0, 10], dm });
+{ const hit = (l, ht, dm, su = 14) => ({ l, h: 'mid', su, ac: 4, rc: 24, g: null, ht, a: [0, 10, 0, 10], dm });
   const cs = specSeqDef({ nm: 'Crystal Smash', hits: [hit('Crystal Smash', 'hit:kd', 70)] }, { go: 'air', air: 'float', winds: ['lyAirW'], poses: ['lyAirSlam'] }, { owner: 'psychic' });
-  const ss = specSeqDef({ nm: 'Shard Smash', hits: [hit('Shard Smash', 'hit:bounce', 70)] }, { go: 'air', air: 'float', winds: ['lyAirW'], poses: ['lyAirDive'] }, { owner: 'psychic' });
+  const ss = specSeqDef({ nm: 'Shard Smash', hits: [hit('Shard Smash', 'hit:bounce', 70, 30)] }, { go: 'air', air: 'float', winds: ['lyAirW'], poses: ['lyAirDive'] }, { owner: 'psychic' });
   KSEQ.lyraCrystalSmash = cs; KSEQ.lyraShardSmash = ss; SPEC.psychic.ids.add('lyraCrystalSmash'); SPEC.psychic.ids.add('lyraShardSmash'); }
 { const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (!f || f.key !== 'psychic' || (id !== 'lyraCrystalSmash' && id !== 'lyraShardSmash')) return mv;
   const crystal = id === 'lyraCrystalSmash', of = mv.onFrame, H = mv.kHits[0]; mv.lyAim = 0; mv.lySmash = crystal ? 'c' : 's'; mv.lySpin = !crystal; mv.hitbox = null; mv.noGuardLag = true;
@@ -370,11 +389,12 @@ function lyOrbRay(f, o, i, n) { const [x, y] = sorbPos(f, i, n), tx = o.x, ty = 
     if (mv.hitbox) { const dx = clamp((o2.x - f2.x) * f2.facing, 30, 460); mv.psyFist = [dx, o2.y + 75 - f2.y, crystal ? 1.5 : 1.05, crystal ? 0 : 1]; } else mv.psyFist = null;
     if (mf === H.su - 1) { game.shake = Math.max(game.shake, crystal ? 9 : 6); sfx('hitH'); puffCol(o2.x, o2.y + 40, crystal ? '255,200,250' : '170,220,255'); } };
   mv.drawFX = (f2, o2) => lySmashFX(f2, o2, mv, H); return mv; }; }
-function lySmashFX(f, o, mv, H) { const k = f.mf - (H.su - 1); if (k < -10 || k > 8) return; const tx = o.x, ty = GROUND - o.y - 8, c = mv.lySmash === 'c', fall = clamp((k + 10) / 10, 0, 1), e = fall * fall, fade = k > 2 ? Math.max(0, 1 - (k - 2) / 6) : 1;
+const c0 = mv => mv.lySmash === 'c';
+function lySmashFX(f, o, mv, H) { const k = f.mf - (H.su - 1); const FL = c0(mv) ? 10 : 26; if (k < -FL || k > 8) return; const tx = o.x, ty = GROUND - o.y - 8, c = mv.lySmash === 'c', fall = clamp((k + FL) / FL, 0, 1), e = fall * fall, fade = k > 2 ? Math.max(0, 1 - (k - 2) / 6) : 1;
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   const shard = (x, y, w, h, a) => { const g = ctx.createLinearGradient(x, y - h, x, y + h * 0.4); g.addColorStop(0, `rgba(255,235,255,${a})`); g.addColorStop(1, `rgba(150,170,255,${a})`); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x, y + h * 0.4); ctx.lineTo(x + w, y - h * 0.3); ctx.lineTo(x + w * 0.4, y - h); ctx.lineTo(x - w * 0.4, y - h); ctx.lineTo(x - w, y - h * 0.3); ctx.closePath(); ctx.fill(); };
   if (c) { const y = ty - 300 * (1 - e); shard(tx, y, 34, 120, 0.9 * fade); ctx.strokeStyle = `rgba(255,220,255,${0.8 * fade})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(tx, y - 120); ctx.lineTo(tx, y - 360); ctx.stroke(); }
-  else for (let i = 0; i < 5; i++) { const ox = (i - 2) * 22, d = clamp((k + 10 - i * 1.2) / 10, 0, 1), y = ty - 260 * (1 - d * d) - Math.abs(i - 2) * 6; shard(tx + ox, y, 10, 44, 0.9 * fade); }
+  else for (let i = 0; i < 5; i++) { const ox = (i - 2) * 22, d = clamp((k + FL - i * 1.8) / FL, 0, 1), y = ty - 520 * (1 - d * d) - Math.abs(i - 2) * 6; shard(tx + ox, y, 10, 44, 0.9 * fade); }
   if (k >= 0) { ctx.strokeStyle = `rgba(255,230,255,${0.9 * fade})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(tx, GROUND - 4, (c ? 40 : 30) + k * 10, (c ? 10 : 8) + k * 2, 0, 0, Math.PI * 2); ctx.stroke(); }
   ctx.restore(); }
 
@@ -410,7 +430,7 @@ for (const id of ['orbBurst', 'tripleRay']) { const fr = CHARS.psychic.frames[id
 // next hit is kept long enough for it: the rest of the recovery, the next hit's start-up and a couple of frames more.
 CHARS.psychic.chainRec = new Set(['y2', 'y3', 'y4', 'yl2']); CHARS.gunman.chainRec = new Set(['g2', 'g3', 'g4', 'gl2']); // (the string ids of the next jab: U, U, U / J, J)
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments), mv = a && a.state === 'attack' && a.move;
-  if (r === 'hit' && mv && a.ch.chainRec && mv.chain && mv.normal && !mv.air && d.state === 'hitstun') { const jab = Object.values(mv.chain).some(id => a.ch.chainRec.has(id)), left = jab ? Math.max(0, mv.startup + mv.active + mv.recovery - a.mf) : 0, next = jab ? 21 : 32; d.stun = Math.max(d.stun, left + next); } // (a string's next hit — a jab after the recovery, a finisher at once — lands on them)
+  if (r === 'hit' && mv && a.key !== 'kappa' && a.ch.chainRec && mv.chain && mv.normal && !mv.air && d.state === 'hitstun') { const jab = Object.values(mv.chain).some(id => a.ch.chainRec.has(id)), left = jab ? Math.max(0, mv.startup + mv.active + mv.recovery - a.mf) : 0, next = jab ? 21 : 32; d.stun = Math.max(d.stun, left + next); } // (a string's next hit — a jab after the recovery, a finisher at once — lands on them)
   return r; }; }
 
 // Lyra's normals and strings are for the ground: they hit someone standing, crouching or lying there, and never someone in the air (a jump-in, or one who has been launched);

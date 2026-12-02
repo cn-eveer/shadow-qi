@@ -106,8 +106,13 @@ CHARS.kappa.chainRec = new Set(['c2', 'c3', 'c4', 'cl2']); // (the string ids of
   return r; }; }
 { const base = applyHit; applyHit = function (a, d, h) { if (a && a.key === 'kappa' && isSpec(a) && d) d.venomT = 0;
   if (a && a.key === 'kappa' && isSpec(a) && d && d !== a && a.kAwake > 0 && game.flood && game.flood.tide && game.flood.owner === a && h && h.dmg) { if (!(d.kPoisonT > 0)) popText(d.x, GROUND - d.y - 190, L('POISONED!', '毒！'), '150,230,110'); d.kPoisonT = KP_POISON.t; } /* (during the tide his blows poison: it ticks while the tide lasts and never kills) */ /* (no river venom: the poison was damage nobody counted — see the move list) */ const r = base.apply(this, arguments), mv = a && a.key === 'kappa' && isSpec(a) && a.state === 'attack' && a.move;
-  if (r === 'hit' && mv && a.ch.chainRec && mv.chain && mv.normal && !mv.air && d.state === 'hitstun') { const jab = Object.values(mv.chain).some(id => a.ch.chainRec.has(id)), left = jab ? Math.max(0, mv.startup + mv.active + mv.recovery - a.mf) : 0, next = jab ? 21 : 32; d.stun = Math.max(d.stun, left + next); } // (a string's next hit lands on them: see Lyra and Jesse)
+  if (r === 'hit' && mv && a.chainQ) kpStringPlus(a, d); // (the next button was already pressed: see below)
   return r; }; }
+// a string's next hit lands on them only once that next button is pressed (on a hit, and the opponent is still stunned by this blow); a lone hit leaves just its own small plus,
+// so they can guard or hit back — before, every string-starting hit held them 21 frames whether he went on or not
+function kpStringPlus(a, d) { const mv = a.state === 'attack' && a.move; if (!mv || !a.chainQ || !a.hitConnected || d.state !== 'hitstun' || a.kpPlusFor === a.serial + ':' + a.chainQ) return;
+  a.kpPlusFor = a.serial + ':' + a.chainQ; const nx = KPS[a.chainQ], left = Math.max(0, mv.startup + mv.active + mv.recovery - a.mf); d.stun = Math.max(d.stun, left + (nx ? nx.su : 18) + 2); }
+{ const base = update; update = function (f, o, inp) { if (f.key === 'kappa' && isSpec(f) && f.chainQ && f.state === 'attack' && f.hitConnected && o && o.state === 'hitstun') kpStringPlus(f, o); return base.apply(this, arguments); }; }
 
 // ---------- hit boxes: the table's own (a claw's reach is a number, not a guess from the pose) ----------
 { const base = kappaParts; kappaParts = function (f, mv) { if (!isSpec(f)) return base.apply(this, arguments); if (mv.kSeq || mv.kpFixed) return [boxOf(f, mv.hitbox)]; return base.apply(this, arguments); }; }
