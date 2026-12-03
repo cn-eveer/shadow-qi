@@ -24,11 +24,11 @@ function staffSeg(f, mv) {
   const ext = staffExtAt(f, mv); // (as drawn: see drawFighter)
   const spin = mv.spinStaff && f.mf > Math.max(1, mv.startup - 4) ? staffSpinAt(f, mv) : null;
   let [a, b] = staffLine(J, ext, spin, mv.floorSpin); if (mv.staffFront && spin == null) a = J.h1; // (staffFront: only the striking end, hand to tip — a low poke's hitbox stays low)
-  const W = p => [f.x + (f.animDX || 0) + d * s * p[0], f.y + s * (p[1] + hu)];
+  const W = p => lbRot(f, [f.x + (f.animDX || 0) + d * s * p[0], f.y + s * (p[1] + hu)]);
   return [W(a), W(b)]; // (the whole staff as drawn, butt end to tip)
 }
-function staffBoxes(f, mv) {
-  if (mv.spinStaff && !mv.floorSpin && f.mf > Math.max(1, mv.startup - 4)) { // twirling: the staff is a blur all the way round her hand — a disc of small boxes out to its length, not a rectangle
+function staffBoxes(f, mv, line) {
+  if (!line && mv.spinStaff && !mv.floorSpin && f.mf > Math.max(1, mv.startup - 4)) { // twirling: the staff is a blur all the way round her hand — a disc of small boxes out to its length, not a rectangle
     const J = solve(livePose(f)), s = f.ch.scale, hu = f.hipUp || 0, c = [f.x + (f.animDX || 0) + f.facing * s * J.h1[0], f.y + s * (J.h1[1] + hu)], r = 14 * s, out = [];
     for (const R of [0, 32, 62, 92]) for (let k = 0; k < (R ? Math.round(R / 8) : 1); k++) { const an = k / Math.round(R / 8 || 1) * Math.PI * 2, x = c[0] + Math.cos(an) * R * s, y = c[1] + Math.sin(an) * R * s; out.push({ x0: x - r, x1: x + r, y0: Math.max(0, y - r), y1: y + r }); }
     return out;
@@ -337,7 +337,8 @@ function wholeBodyBox(d) {
     if (!(d.state === 'hitstun' || d.state === 'stunned' || d.state === 'gbreak' || (d.state === 'knock' && d.juggle))) return b;
     return { x0: b.x0 - COMBO_HURT, x1: b.x1 + COMBO_HURT, y0: Math.max(0, b.y0 - COMBO_HURT), y1: b.y1 + COMBO_HURT };
   }; }
-const overlap = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+const overlap0 = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+const overlap = (a, b) => overlap0(a, b) && (!(a.parts || b.parts) || (b.parts ? b.parts.some(p => overlap0(a, p)) : a.parts.some(p => overlap0(p, b)))); // (a hurt box that carries its body parts — limb-boxes.js — is touched only where a part is)
 const atWall = d => d.x <= WALL_L + 1 || d.x >= WALL_R - 1;
 // training only (H): the boxes hit detection actually uses this frame — hurtboxes in blue, an active hitbox in red, a flying
 // projectile's in orange — drawn in world space (y: height above the floor), the same boxes checkHits and the projectile
@@ -349,7 +350,7 @@ function drawHitBox(b, col, fillA, lineA) {
   ctx.strokeStyle = `rgba(${col},${lineA})`; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h); ctx.restore();
 }
 function drawHitboxDebug() {
-  for (const f of fighters) { if (f.hidden) continue; drawHitBox(hurtbox(f, !!f.juggle, true), '90,180,255', 0.16, 0.85); if (f.golem && !f.golem.broken && !f.golem.hidden) { drawHitBox(golemBox(f.golem), '90,180,255', 0.12, 0.7); if (f.golem.dbgParts && game.frame - f.golem.dbgMf <= 1) for (const b of f.golem.dbgParts) drawHitBox(b, '255,70,70', 0.3, 0.95); } } // (Hohen's golem: its own hurtbox, and its blow while it's out)
+  for (const f of fighters) { if (f.hidden) continue; if (!lbOn(f)) drawHitBox(hurtbox(f, !!f.juggle, true), '90,180,255', 0.16, 0.85); if (f.golem && !f.golem.broken && !f.golem.hidden) { drawHitBox(golemBox(f.golem), '90,180,255', 0.12, 0.7); if (f.golem.dbgParts && game.frame - f.golem.dbgMf <= 1) for (const b of f.golem.dbgParts) drawHitBox(b, '255,70,70', 0.3, 0.95); } } // (Hohen's golem: its own hurtbox, and its blow while it's out)
   for (const f of fighters) {
     const mv = f.state === 'attack' && f.move; if (!mv || !mv.hitbox) continue;
     if (f.mf <= (mv.hitFrom != null ? mv.hitFrom : mv.startup) || f.mf > mv.startup + mv.active) continue; // (only while it can actually hit: checkHits' own window)
@@ -692,7 +693,7 @@ function applyHit(a, d, h, side, hb, hu) {
     if (h.relaunch) { d.relaunched = true; d.relaunchN = (d.relaunchN || 0) + 1; }
     const big = re || h.relaunch || lift >= 9.5, weak = big && registerUp(d, a); // a big lift (Rising Kunai, Fire Spout, Qi Geyser...) counts as a lift — every time, so U, U, I can't keep lifting them
     const holdOver = d.liftT != null && globalT - d.liftT > JUG_HOLD_MAX && !h.relaunch && !h.bounce && !(re || big); // (U, U... has held them long enough since the last lift: from now on they only fall)
-    const supJug = isSpec(a) && a.state === 'attack' && a.move && a.move.super; // (Kuro's, Tetsu's and Mei's supers: every hit lands on someone in the air — no lift or hit limit cuts one short)
+    const supJug = (isSpec(a) && a.state === 'attack' && a.move && a.move.super) ; // (Kuro's, Tetsu's and Mei's supers: every hit lands on someone in the air — no lift or hit limit cuts one short)
     if (!supJug && (d.jugMoves || 0) > (a.key === 'psychic' ? JUG_ATTACKS_MAX - 2 : JUG_ATTACKS_MAX) && !h.relaunch && !h.bounce && !h.kd && !(re || big)) { d.juggle = false; d.jugSpent = true; popText(d.x, GROUND - d.y - 200, 'LIFT LIMIT', '205,205,220'); } // (too many attacks without a new lift: they drop out)
     const liftsUsed = ((d.rises || '').match(/L/g) || []).length;
     if (weak) d.vy = Math.min(d.vy, 0); // past the rules: U, U, I doesn't raise them at all
@@ -745,6 +746,41 @@ function hitDecoys(a, hb) {
   }
   return false;
 }
+// (Weapons and magic only — Mei's staff, Aldric's sword and shield, Lyra's glyphs. Everyone else's blows are fitted to the body itself by bodyFit below.)
+// Hit boxes measured against the drawing (an audit that draws each blow and compares how far the picture reaches with how far the box does): a positive number lengthens the box
+// forwards, a negative one shortens it. Only blows whose picture is the fighter's own limb, weapon or summoned animal are listed; rays, geysers and other effects keep their own boxes.
+const HB_ADJ = { "paladin|Air Knee": 79, "paladin|Air Shield Drop": 21, "paladin|Crouching Slash": 28, "paladin|Crusader Leap": 12, "paladin|Heaven's Rise": 104, "paladin|Judgement Thrust": 75, "paladin|Low Cut 2": -13, "paladin|Shield Bash": 72, "paladin|Shield Drop": 72, "paladin|Shield Sweep": 106, "paladin|Shield Trip": 82, "paladin|Smiting Dive": -22, "psychic|Air Tap": 15, "psychic|Crystal Smash": 13, "psychic|Glyph Burst": 14, "psychic|Glyph Spark": 14, "psychic|Ripple": 56, "staff|Back Swing (overhead)": 22, "staff|Butt Strike": 30, "staff|Low Butt Strike": 41, "staff|Sliding Staff Sweep": 14 };
+// Body fit: a blow thrown with the fighter's own fist, foot, claw or tail has a box that reaches exactly as far as that limb (its tip plus a hand's width) and covers the height the
+// limb is at — whatever the blow's picture adds around it (a summoned animal, a pillar of light, slash marks, sparks) is not part of the box. Blows that are thrown from afar
+// (geysers, cannons, rays, chains, glyphs) and the weapon fighters keep their own boxes.
+const BODY_FIT = { pad: 12, floor: 82, skipKeys: new Set(['staff', 'paladin', 'psychic', 'gunman']), skip: /Back-flip|Geyser|Cannon|Gaze|Chain|Surfacing|Bubble|Wave|Spark|Burst|Ripple|Glyph|Crystal|Storm|Beam|Ray|Rain|Shot|Whip|Beckon|Bless|Parry|Ward|Trap/ };
+function bodyFit(a, mv, hb) {
+  if (BODY_FIT.skipKeys.has(a.key) || !a.pose || mv.proj || mv.grab || mv.super || BODY_FIT.skip.test(mv.label || '')) return hb;
+  const J = solve(a.pose), s = a.ch.scale || 1, hu = a.hipUp || 0, d = a.facing > 0 ? 1 : -1; let bt = null;
+  for (const q of [J.h1, J.h2, J.f1, J.f2, J.head, J.sh, J.hip]) if (!bt || q[0] > bt[0]) bt = q; // (any part of the body: a hip check or a head-butt reaches with the hip or the head)
+  const reach = Math.max(s * bt[0] + BODY_FIT.pad, BODY_FIT.floor, lbContact(a)), tipY = a.y + s * (bt[1] + hu), cur = d > 0 ? hb.x1 - a.x : a.x - hb.x0; if (!(reach > 20)) return hb;
+  const lo = d > 0 ? hb.x0 - a.x : a.x - hb.x1, R = Math.max(reach, lo + 24);
+  const y0 = Math.min(hb.y0, tipY - 14), y1 = Math.max(hb.y1, tipY + 14);
+  return d > 0 ? { x0: hb.x0, x1: a.x + R, y0, y1 } : { x0: a.x - R, x1: hb.x1, y0, y1 };
+}
+function bodyFitParts(a, mv, hb, boxes) { // the same fit for blows boxed in several parts (Kappa's claws, Tanaka's): no part reaches past the limb's tip
+  if (BODY_FIT.skipKeys.has(a.key) || !a.pose || mv.proj || mv.grab || mv.super || mv.tail || /Tail/.test(mv.label || '') || BODY_FIT.skip.test(mv.label || '')) return [hb, boxes];
+  const J = solve(a.pose), s = a.ch.scale || 1, d = a.facing > 0 ? 1 : -1; let bt = null; for (const q of [J.h1, J.h2, J.f1, J.f2, J.head, J.sh, J.hip]) if (!bt || q[0] > bt[0]) bt = q;
+  const lim = a.x + d * Math.max(s * bt[0] + BODY_FIT.pad, BODY_FIT.floor, lbContact(a)); if (!(s * bt[0] > 10)) return [hb, boxes];
+  const nb = boxes.map(b => d > 0 ? { ...b, x1: Math.min(b.x1, lim) } : { ...b, x0: Math.max(b.x0, lim) }).filter(b => b.x1 - b.x0 > 4); if (!nb.length) return [hb, boxes];
+  return [nb.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })), nb];
+}
+// the weapon's own height: blows whose staff or sword reaches above the box the blow was given (found by drawing each blow and looking for a weapon tip with no box beside it)
+const HB_WEAPON_Y1 = { 'staff|Low Sweep': 88, 'staff|Low Butt Strike': 76, 'staff|Back Swing (overhead)': 104, 'paladin|Low Cut': 80, 'paladin|Low Cut 2': 80 };
+function weaponTall(a, mv, hb, boxes) { const y1 = HB_WEAPON_Y1[a.key + '|' + (mv.label || '')]; if (y1 == null) return [hb, boxes]; const top = a.y + y1; if (hb.y1 >= top) return [hb, boxes]; return [{ ...hb, y1: top }, boxes ? boxes.map(b => ({ ...b, y1: Math.max(b.y1, top) })) : boxes]; }
+function weaponFloor(a, mv, hb, boxes) { // Mei's and Aldric's blows reach at least touching distance, like everyone's (the weapon's own boxes stay)
+  if ((a.key !== 'staff' && a.key !== 'paladin') || mv.proj || mv.grab || mv.super) return [hb, boxes]; const d = a.facing > 0 ? 1 : -1, far = d > 0 ? hb.x1 : hb.x0, need = a.x + d * Math.max(BODY_FIT.floor, lbContact(a)); if (d * (need - far) <= 0) return [hb, boxes];
+  const ext = d > 0 ? { x0: far - 4, x1: need, y0: hb.y0, y1: hb.y1 } : { x0: need, x1: far + 4, y0: hb.y0, y1: hb.y1 }; return [d > 0 ? { ...hb, x1: need } : { ...hb, x0: need }, boxes ? boxes.concat([ext]) : boxes]; }
+function hbAdjust(a, mv, hb, boxes) { if (!boxes) hb = bodyFit(a, mv, hb); else [hb, boxes] = bodyFitParts(a, mv, hb, boxes); [hb, boxes] = weaponFloor(a, mv, hb, boxes); [hb, boxes] = weaponTall(a, mv, hb, boxes); const k = HB_ADJ[a.key + '|' + (mv.label || '')]; if (!k) return [hb, boxes]; const d = a.facing > 0 ? 1 : -1, lim = d > 0 ? hb.x1 + k : hb.x0 - k;
+  if (k > 0) { if (boxes) { const o = boxes.reduce((u, b) => (d > 0 ? b.x1 > u.x1 : b.x0 < u.x0) ? b : u, boxes[0]); boxes = boxes.concat([d > 0 ? { x0: o.x1 - 6, x1: lim, y0: o.y0, y1: o.y1 } : { x0: lim, x1: o.x0 + 6, y0: o.y0, y1: o.y1 }]); } hb = d > 0 ? { ...hb, x1: lim } : { ...hb, x0: lim }; }
+  else { const lo = d > 0 ? Math.max(hb.x0 + 30, lim) : null, hi = d < 0 ? Math.min(hb.x1 - 30, lim) : null; hb = d > 0 ? { ...hb, x1: lo } : { ...hb, x0: hi };
+    if (boxes) boxes = boxes.map(b => d > 0 ? { ...b, x1: Math.min(b.x1, lo) } : { ...b, x0: Math.max(b.x0, hi) }).filter(b => b.x1 - b.x0 > 4); }
+  return [hb, boxes]; }
 function checkHits(a, o) {
   if (a.state !== 'attack' || !a.move || !a.move.hitbox) return;
   const mv = a.move;
@@ -756,19 +792,23 @@ function checkHits(a, o) {
   let boxes = null;
   if (a.key === 'staff' && !isSpec(a) && a.pose && mv.spinStaff && mv.limbJoint) { boxes = staffBoxes(a, mv).concat([hb]); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (a kick with the staff twirling: both the foot and the staff hit)
   else if (a.key === 'paladin' && a.pose && !mv.super) { boxes = aldricParts(a, mv); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); }
+  else if (a.key === 'staff' && a.pose && mv.kAirTech && typeof lbHit === 'function') { boxes = staffBoxes(a, mv, true).concat(lbHit(a)); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (Mei's air technique: the staff as drawn and the leg that kicks)
   else if (a.key === 'salary' && a.pose && !mv.super && (boxes = tanakaParts(a, mv))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
   else if (a.key === 'kappa' && a.pose && !mv.super && (boxes = kappaParts(a, mv))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
   else if (a.key === 'psychic' && (boxes = lyraParts(a, mv, o))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
   else if (a.key === 'staff' && !isSpec(a) && a.pose && !/kick|Kick/.test((mv.pose || '') + ' ' + (mv.label || ''))) { boxes = staffBoxes(a, mv); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); }
   if (mv.iai || mv.sweepBox) hb = iaiSweepBox(a, mv, hb); // a tight box on the limb itself, swept along its own path so a fast or diagonal motion can't tunnel past someone between two frames (mv.sweepBox: any other move whose tracked limb moves fast enough to need the same thing — Vanish Drop Kick's diagonal arc, say)
   if (floodOwner(a) && !game.flood.tide) hb = { ...hb, x0: -200, x1: W + 200 }; // the flood carries the kappa's every blow: it reaches them anywhere on the stage // Mei: the staff hits along its front half, out to the tip — not at her fists
+  [hb, boxes] = hbAdjust(a, mv, hb, boxes);
   mv.dbgBox = hb; mv.dbgParts = boxes; mv.dbgBoxMf = a.mf; // training's H overlay reads this back, so it draws exactly the box just computed here — never a separate, possibly stale recomputation (iaiSweepBox in particular keeps its own frame-to-frame state, which a second call would corrupt)
   if (hitDecoys(a, hb)) { // a guarding shadow soaked up this attack
     a.hitCount = multi; a.hitConnected = true; a.lastResult = 'block'; a.vx -= (Math.sign(o.x - a.x) || a.facing) * 2;
     return;
   }
   const hu = hurtbox(o, !!mv.juggle, !!mv.low);
-  const touch = hu && (boxes ? boxes.find(b => overlap(b, hu)) : overlap(hb, hu) && hb); // (Mei's staff: only the stick itself connects)
+  if (lbHitEligible(a, mv) && !(o.state === 'knock' || (o.y > 12 && !(a.y > 12 && mv.kAirTech)))) { boxes = lbHit(a); hb = lbUnion(boxes); mv.dbgBox = hb; mv.dbgParts = boxes; } // (the boxes along the limb that throws the blow — against a body on the ground; a juggle in the air keeps the blow's own box)
+  const grabbing = !!(mv.grab || mv.kGrab || mv.super || a.key === 'staff' || a.key === 'paladin'); // (a grab, a super and a swing of Mei's staff or Aldric's sword are special cases: a grab takes hold of the whole body, a super and a long weapon sweep cover an area — all are tested against the body's whole box, not the thin boxes of its parts)
+  const touch = hu && (grabbing ? ((boxes ? boxes.find(b => overlap0(b, hu)) : overlap0(hb, hu) && hb)) : lbOn(o) ? lbTouch(boxes || [hb], hu) : (boxes ? boxes.find(b => overlap(b, hu)) : overlap(hb, hu) && hb)); // (Mei's staff: only the stick itself connects)
   if (!touch) {
     if (hu && hb.x0 < hu.x1 && hb.x1 > hu.x0) mv.passed = hb; // (in reach, but over or under them)
     if (mv.passed && !a.hitConnected && a.mf === mv.startup + mv.active) showHeight(o, Math.sign(o.x - a.x) || a.facing, mv.passed, { ...mv, height: fixedHeight(a, mv, mv.passed, o) }, true);
@@ -833,11 +873,7 @@ function fixAdv(a, d, h, r) {
   } else if (L) f.advLock = null;
   return base.apply(this, arguments);
 }; }
-// training's H overlay: each fighter's body box (pushbox) in yellow, as wide as the closest two bodies can stand
-{ const base = drawHitboxDebug; drawHitboxDebug = function () {
-  for (const f of fighters) { if (f.hidden) continue; const sp = isSpec(f); if (sp && f.y > SPEC_PUSH.air) continue; const w = sp ? SPEC_PUSH.half : PUSH_W * f.ch.scale / 2; drawHitBox({ x0: f.x - w, x1: f.x + w, y0: f.y, y1: f.y + (sp ? SPEC_PUSH.h : PUSH_H * f.ch.scale) }, '255,215,60', 0.08, 0.9); } // (Kuro, Tetsu, Mei: the page's body box, none in the air)
-  return base.apply(this, arguments);
-}; }
+// (training's H overlay: the body's collision box is drawn by body-box.js, as it is this frame)
 
 // Clashes: when two specials (techniques, supers) are active at once, the one that was started FIRST wins — the later one is voided and takes the hit — instead of whoever's blow happened to be
 // checked first. (A later move that comes out faster still wins by being faster: this only settles a true clash, both moves out and hitting.)

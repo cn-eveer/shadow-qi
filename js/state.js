@@ -2,7 +2,7 @@
 /* ================= game state ================= */
 const ALL_CHARS = ['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist'];
 // the fighters after Lyra are hidden for now (not yet reworked): not in the pickers, the move-list tabs, the online picker or the opening. Their code stays; delete one from this set to bring them back.
-const HIDDEN_CHARS = new Set(['alchemist', 'salary']); // (Tanaka is hidden for now)
+const HIDDEN_CHARS = new Set(['alchemist']); // (Hohen is hidden for now)
 const CHAR_ORDER = ALL_CHARS.filter(k => !HIDDEN_CHARS.has(k));
 const L = (en, ja) => game.lang === 'ja' ? ja : en; // English or Japanese
 const nm = ch => game.lang === 'ja' ? ch.nameJa : ch.name;
@@ -51,14 +51,15 @@ function setState(f, s) {
   f.state = s; f.st = 0;
   if (s !== 'knock') { f.jugSpent = false; f.airT = 0; } // back on the floor (or hit out of it): a new juggle can start
   if (s === 'stand' || s === 'crouch') f.stunUsed = false;
-  if (s === 'stand' || s === 'crouch' || s === 'down') { f.ups = 0; f.bounces = 0; f.rises = ''; f.extendBonus = 0; } // the combo is over: lifts and bounces start counting again
+  if (s === 'stand' || s === 'crouch' || s === 'down') { f.ups = 0; f.bounces = 0; f.rises = ''; f.extendBonus = 0; f.taCapOn = false; f.rAll = ''; } // the combo is over: lifts and bounces start counting again
 }
 // each combo can launch (打ち上げ, L) the opponent twice and bounce (バウンド, B) them twice, in any order (every character).
 // Past that a launcher or a bounce move still hits, but doesn't raise them: they fall, and can still be hit on the way down.
 const LIFT_MAX = 2, BOUNCE_MAX = 2;
+const liftMax = d => d && d.taCapOn ? 1 : LIFT_MAX, bounceMax = d => d && d.taCapOn ? 1 : BOUNCE_MAX; // (Tanaka's combos: one lift and one bounce for each form he fights in; a change of form starts the count again)
 const AIR_MAX = 300; // frames (5 seconds) a juggle can keep them in the air
 function liftCapTick(f) { // once a combo has used its launches, nothing raises them any more (a juggle hit's little lift, a move that carries them up…) — only a bounce still within its limit
-  const capped = f.state === 'knock' && ((f.rises || '').split('L').length - 1) >= LIFT_MAX; // (knocked out of the juggle too: no pop up on the way down)
+  const capped = f.state === 'knock' && ((f.rises || '').split('L').length - 1) >= liftMax(f); // (knocked out of the juggle too: no pop up on the way down)
   if (capped && f.kAllowUp) { if (f.kPrevY != null && f.y > f.kPrevY) f.kRose = true; else if (f.kRose && f.kPrevY != null && f.y < f.kPrevY) { f.kAllowUp = false; f.kRose = false; } } // (the bounce rises once, to its top)
   else if (capped && f.kPrevY != null && f.y > f.kPrevY) { f.y = f.kPrevY; f.vy = Math.min(f.vy, 0); f.floatT = 0; }
   if (f.state !== 'knock') { f.kAllowUp = false; f.kRose = false; }
@@ -75,7 +76,7 @@ const LOOP_MAX = 270; // frames (4.5 seconds) anyone can be kept stuck in one co
 function registerRise(d, kind, a) {
   const seq = (d.rises || '') + kind;
   if (kind === 'L') d.ups = (d.ups || 0) + 1; else d.bounces = (d.bounces || 0) + 1;
-  if (((d.rises || '').split(kind).length - 1) >= (kind === 'L' ? LIFT_MAX : BOUNCE_MAX)) { popText(d.x, GROUND - d.y - 200, kind === 'L' ? 'LIFT LIMIT' : 'BOUNCE LIMIT', '205,205,220'); d.kRefuseT = game.frame; return true; } // (it hits; they don't go up)
+  if (((d.rises || '').split(kind).length - 1) >= (kind === 'L' ? liftMax(d) : bounceMax(d))) { popText(d.x, GROUND - d.y - 200, kind === 'L' ? 'LIFT LIMIT' : 'BOUNCE LIMIT', '205,205,220'); d.kRefuseT = game.frame; return true; } // (it hits; they don't go up)
   if (seq.length === 2 && (d.rises || '').length === 1) d.extendBonus = EXTEND_BONUS; // (the second lift or bounce: the combo earns its extension bonus)
   d.rises = seq; d.liftT = globalT; if (kind === 'B') d.kBounceT = game.frame; d.kAllowUp = true; d.kRose = false; return false; /* (the launch or bounce within its limit rises once, to its top — liftCapTick lets it) */ // (every lift or bounce within the limits restarts the hold timer)
 }
@@ -366,7 +367,7 @@ function runMove(f, o, inp) {
       }
     }
   }
-  if (mv.onFrame) mv.onFrame(f, o, f.mf);
+  if (mv.onFrame) mv.onFrame(f, typeof dashFrozen === 'function' ? dashFrozen(f, o, mv) : o, f.mf);
   if (f.key === 'psychic' && (mv.air || mv.jug || (o.state === 'knock' && o.juggle)) && f.mf <= mv.startup + (mv.active || 0)) lyraAim(f, o, mv); // (her air and juggle spells form on them)
   if (mv.claw && f.mf === mv.startup + 1) clawSwipe(f, mv.claw, o); // the kappa's claws leave three slashes in the air
   if (f.move !== mv) return;
@@ -625,7 +626,7 @@ const AIR_STEER = { hold: 0.2, let: 0 }; // (let: 0 — with no direction held t
 // than that, and never end up on each other's other side — not from a dash, a lunge, a push or a big step in one frame (which used to slip
 // one past the other and keep him there). Crossing over is only for a jump high enough to pass over their head, a move made to go through
 // (noPush: Shadow Pass, the vanishes and dives…), someone hidden, launched or lying on the floor.
-const PUSH_W = 46, PUSH_H = 70;
+const PUSH_W = 46, PUSH_H = 135;
 const pushMin = (a, b) => PUSH_W * (a.ch.scale + b.ch.scale) / 2;
 { const base = pushApart; pushApart = function (a, b) {
   base.apply(this, arguments);

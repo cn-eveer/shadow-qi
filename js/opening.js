@@ -18,7 +18,7 @@ const OP_CUT = 150, OP_PRO = 130, OP_NEW = 170, OP_CLASH = 110, OP_CLASHES = [['
 const OP_BATTLE = [ // a highlight reel: each clip starts right at the action (from: the step to start on; upto: the step to stop before — Mei ends on her super) and runs until the combo's last hit has landed; supers and big combos. Samples are found by name, so adding samples never shifts the reel
   { key: 'ninja', name: '14. DP into Lv3', len: 195, sup: true }, { key: 'staff', name: '12. Cloud Rush launcher into Lv3', len: 205, sup: true },
   { key: 'psychic', name: '3. Falling Star: Spirit Fist finish', len: 180 }, { key: 'brawler', name: '10. Meteor Fist into Lv3', len: 205, sup: true },
-  { key: 'kappa', name: '22. Torrent Fury (Lv3)', len: 210, sup: true }, { key: 'salary', name: '21. Rush Hour Express (Lv3)', len: 210, sup: true },
+  { key: 'kappa', name: '22. Torrent Fury (Lv3)', len: 210, sup: true }, { key: 'salary', name: '21. Rush Hour Express (Lv3)', len: 210 },
   { key: 'gunman', name: '16. High Noon (3 bars)', len: 170, sup: true }, { key: 'paladin', name: '22. Sanctuary (Lv3)', len: 200, sup: true },
   // Hohen, the newest, gets a run of his own: his spotlight first (pre), then the golem's long combo, the golem armour's Great Core Cannon, and Magnum Opus
   { key: 'alchemist', name: '2. Golem in front (long): lift, lift, bounce', len: 260, pre: OP_NEW }, { key: 'alchemist', name: '21. Armour: Great Core Cannon', len: 205, sup: true },

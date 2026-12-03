@@ -20,9 +20,11 @@ for (const key of ['ninja', 'brawler', 'staff', 'psychic']) specGrabAdd(key);
   if (!inp || !inp.grab) f.kGrabNow = false;
   return base.apply(this, arguments);
 }; }
-{ const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments), mv = a && a.move;
+{ const base = applyHit; applyHit = function (a, d, h) { if (a && a.move && a.move.kTackle && d && d.grabNoCombo && d.state === 'down') { setState(d, 'knock'); d.y = 1; d.vy = 0; d.vx = 0; d.juggle = true; d.jugSpent = false; } // (the tackle that catches them lying after a throw lifts them: the combo starts from it, not a plain hit on the floor)
+  const r = base.apply(this, arguments), mv = a && a.move;
   if (mv && mv.kGrab && d && d.state !== 'guard') { popText(d.x, GROUND - 190, L('GRAB!', 'つかみ！'), '255,220,120'); }
   if (mv && mv.kGrab && r === 'hit' && d) d.grabNoCombo = true; // (thrown: no follow-up can hit them any more — except the desperation tackle)
+  if (mv && mv.kTackle && r === 'hit' && d && d.grabNoCombo) d.grabNoCombo = false; // (the tackle caught them: the combo goes on from there, juggles and supers included)
   return r; }; }
 // after a grab the combo can only go on with the desperation tackle (↓ + O): every other attack — a normal, a technique, a super — passes through them until they are back on their feet
 { const base = hurtbox; hurtbox = function (d, juggle, low) {

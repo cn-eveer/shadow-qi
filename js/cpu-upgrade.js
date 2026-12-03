@@ -8,23 +8,24 @@ const AA_MOVES = { // ← ← / → → techniques and normals that beat a jump-
   staff: [{ btn: 'hk', bb: true, lo: 60, hi: 260 }, { btn: 'lk', bb: true, lo: 40, hi: 200 }],
   psychic: [{ btn: 'hp', lo: 60, hi: 380 }, { btn: 'hk', ff: true, lo: 100, hi: 360 }, { btn: 'lp', lo: 50, hi: 300 }],
   paladin: [{ btn: 'lp', bb: true, lo: 0, hi: 170, near: true }], kappa: [{ btn: 'hk', lo: 30, hi: 140 }],
-  gunman: [{ btn: 'lk', bb: true, lo: 90, hi: 300 }, { btn: 'lp', lo: 100, hi: 300 }] };
+  gunman: [{ btn: 'lk', bb: true, lo: 90, hi: 300 }, { btn: 'lp', lo: 100, hi: 300 }], salary: [{ btn: 'hk', lo: 30, hi: 200 }] };
 const OVH_MOVES = { // against a crouching guard: overheads (a crouching guard doesn't stop them)
   ninja: [{ btn: 'hk', ff: true, lo: 120, hi: 330 }], brawler: [{ btn: 'lp', ff: true, lo: 120, hi: 300 }],
   staff: [{ btn: 'hk', ff: true, lo: 130, hi: 330 }, { btn: 'hp', bb: true, lo: 60, hi: 200 }], psychic: [{ btn: 'hp', ff: true, lo: 80, hi: 520 }],
-  paladin: [{ btn: 'hk', ff: true, lo: 150, hi: 330 }], kappa: [{ btn: 'hk', ff: true, lo: 150, hi: 330 }], gunman: [{ btn: 'lp', bb: true, lo: 120, hi: 420 }] };
+  paladin: [{ btn: 'hk', ff: true, lo: 150, hi: 330 }], kappa: [{ btn: 'hk', ff: true, lo: 150, hi: 330 }], gunman: [{ btn: 'lp', bb: true, lo: 120, hi: 420 }], salary: [{ btn: 'hp', ff: true, lo: 150, hi: 320 }] };
 const LOW_MOVES = { // against a standing guard: lows
   ninja: [{ btn: 'lk', bb: true, lo: 70, hi: 200 }, { btn: 'hk', down: true, lo: 40, hi: 120 }], brawler: [{ btn: 'lk', ff: true, lo: 50, hi: 200 }, { btn: 'hk', down: true, lo: 40, hi: 120 }],
   staff: [{ btn: 'lk', ff: true, lo: 80, hi: 220 }, { btn: 'hk', down: true, lo: 60, hi: 200 }], psychic: [{ btn: 'lk', lo: 40, hi: 300 }, { btn: 'hk', down: true, lo: 40, hi: 300 }],
   paladin: [{ btn: 'lk', lo: 40, hi: 140 }, { btn: 'hk', down: true, lo: 40, hi: 130 }], kappa: [{ btn: 'lk', lo: 30, hi: 110 }, { btn: 'hk', down: true, lo: 30, hi: 110 }],
-  gunman: [{ btn: 'lk', lo: 60, hi: 300 }, { btn: 'hk', down: true, lo: 60, hi: 300 }] };
+  gunman: [{ btn: 'lk', lo: 60, hi: 300 }, { btn: 'hk', down: true, lo: 60, hi: 300 }], salary: [{ btn: 'lk', ff: true, lo: 60, hi: 260 }, { btn: 'hk', down: true, lo: 40, hi: 160 }] };
 const DASH_MOVES = { // dash attacks to close in
   ninja: [{ btn: 'lp', ff: true }, { btn: 'lk', ff: true }], brawler: [{ btn: 'hp', ff: true }, { btn: 'hk', ff: true }], staff: [{ btn: 'lp', ff: true }, { btn: 'hp', ff: true }],
   psychic: [{ btn: 'lp', ff: true }, { btn: 'lk', ff: true }], paladin: [{ btn: 'lp', ff: true }, { btn: 'hp', ff: true }], kappa: [{ btn: 'lp', ff: true }, { btn: 'lk', ff: true }, { btn: 'hp', ff: true }],
-  gunman: [{ btn: 'lp', ff: true }, { btn: 'hp', ff: true }] };
+  gunman: [{ btn: 'lp', ff: true }, { btn: 'hp', ff: true }], salary: [{ btn: 'lp', ff: true }, { btn: 'lk', ff: true }] };
 const CPU_AIR_TECH = { // in the air: the two air techniques
   ninja: [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }], brawler: [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }], staff: [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }],
-  psychic: [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }], paladin: [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }], kappa: [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }], gunman: [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }] };
+  psychic: [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }], paladin: [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }], kappa: [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }], gunman: [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }],
+  salary: [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }] };
 const upFree = f => (f.state === 'stand' || f.state === 'crouch' || f.state === 'walk') && f.atkCD <= 0 && f.y <= 0 && !f.pre;
 const upPick = (list, dist) => { const ok = (list || []).filter(m => dist >= m.lo && dist <= m.hi); return ok.length ? ok[Math.random() * ok.length | 0] : null; };
 const upOut = (m, extra) => ({ h: 0, down: !!m.down, up: false, btn: m.btn, sup: false, ff: !!m.ff, bb: !!m.bb, charge: false, ...(extra || {}) });

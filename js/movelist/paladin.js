@@ -15,7 +15,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Heavy Thrust<small>Mid. 18F · −12 guarded · +1 on hit. A lunging thrust.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Crouch Shield Jab<small>Low. 11F · −4 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Crouch Sword Poke<small>Low. 12F · −5 guarded · +2 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Shield<small>High. 15F · −16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Rising Blade<small>High. 15F · −16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Shield Trip<small>Low. 16F · −13 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Pommel / Air Knee / Air Cleave / Air Shield Drop<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
           <tr><td>Smiting Dive<small>Mid. The sword driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
@@ -51,12 +51,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       </table></div>
       <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots about 30–45). Supers: 395 / 245 alone, about 275 / 172 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
       <p class="note"><b>Cancels.</b> U, J, I, K, ↓ + U, ↓ + J, ↓ + I, ↓ + K cancel into any technique or a super on hit; string finishers cancel into a super.</p>
-      <p class="note"><b>Juggles.</b> A launch gives a juggle: U, U, K (shield lift, sword lift, Cross of Judgement); I in a juggle is Ascension, which lifts again. At most 2 launches and 2 bounces per combo.</p>
+      <p class="note"><b>Juggles.</b> A launch gives a juggle: U, U, K (blade lift, sword lift, Cross of Judgement); I in a juggle is Ascension, which lifts again. At most 2 launches and 2 bounces per combo.</p>
       <button class="pill watch" data-watch="paladin">▶ Watch Aldric’s sample combos</button>
       <h3>26 samples</h3>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>1–6. Strings and launchers<small>The five-hit string, Heaven’s Rise, Low Cleave, Bulwark Breaker, the low string, Rising Shield.</small></td><td class="cmd">see note</td></tr>
+          <tr><td>1–6. Strings and launchers<small>The five-hit string, Heaven’s Rise, Low Cleave, Bulwark Breaker, the low string, Rising Blade.</small></td><td class="cmd">see note</td></tr>
           <tr><td>7–12. Techniques and cancels<small>Judgement Thrust, Crouching Slash, Crusader Leap, Rampart Charge, Heavy Cleave into Judgement Thrust, Heavy Thrust into Crusader Leap.</small></td><td class="cmd"></td></tr>
           <tr><td>13–19. Shots, parries, Aegis, tackle<small>Light Wave, Shield Throw, Rising Parry, Riposte Parry, Bulwark Parry, Aegis, Shield Charge.</small></td><td class="cmd"></td></tr>
           <tr><td>20–26. Power-up, supers, grab, max combos<small>Oath of Light, Cross of Judgement, Sanctuary, Heavy Thrust into Sanctuary, Grab, lift·lift·bounce, bounce·lift.</small></td><td class="cmd"></td></tr>
@@ -76,7 +76,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>大突き<small>中段。18F・ガード−12・ヒット+1。踏み込みの突き。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>しゃがみ盾突き<small>下段。11F・ガード−4・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>しゃがみ剣突き<small>下段。12F・ガード−5・ヒット+2。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>盾上げ<small>上段。15F・ガード−16・打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>剣上げ<small>上段。15F・ガード−16・打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>盾足払い<small>下段。16F・ガード−13・ダウン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中柄打ち／空中膝／空中大斬り／空中盾落とし<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
           <tr><td>裁きの急降下<small>中段。空中から剣を突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
@@ -112,12 +112,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       </table></div>
       <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具約30〜45）。超必殺技は単発395／245、コンボ中は約275／172。コンボ中の必殺技は0.5倍から0.2倍。体力は1000。</p>
       <p class="note"><b>キャンセル。</b> U、J、I、K、↓+U、↓+J、↓+I、↓+Kはヒット時に必殺技か超必殺技へ、連携の締めは超必殺技へキャンセルできる。</p>
-      <p class="note"><b>空中追撃。</b> 打ち上げ後はU、U、K（盾上げ、剣上げ、裁きの十字）。空中追撃中のIは昇天（再び打ち上げる）。打ち上げは2回、バウンドは2回まで。</p>
+      <p class="note"><b>空中追撃。</b> 打ち上げ後はU、U、K（剣上げ、剣上げ、裁きの十字）。空中追撃中のIは昇天（再び打ち上げる）。打ち上げは2回、バウンドは2回まで。</p>
       <button class="pill watch" data-watch="paladin">▶ アルドリックのコンボ見本を見る</button>
       <h3>26の見本</h3>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>1〜6. 連携と打ち上げ<small>5ヒット連携、天への昇り、下段大斬り、城壁崩し、下段連携、盾上げ。</small></td><td class="cmd">注を参照</td></tr>
+          <tr><td>1〜6. 連携と打ち上げ<small>5ヒット連携、天への昇り、下段大斬り、城壁崩し、下段連携、剣上げ。</small></td><td class="cmd">注を参照</td></tr>
           <tr><td>7〜12. 必殺技とキャンセル<small>裁きの突き、しゃがみ斬り、聖戦の跳躍、城壁突撃、大斬りから裁きの突き、大突きから聖戦の跳躍。</small></td><td class="cmd"></td></tr>
           <tr><td>13〜19. 飛び道具・受け流し・イージス・タックル<small>光波、盾投げ、突き上げ受け流し、リポスト受け流し、盾受け流し、イージス、捨て身盾突進。</small></td><td class="cmd"></td></tr>
           <tr><td>20〜26. パワーアップ・超必殺技・つかみ・最大コンボ<small>光の誓い、裁きの十字、聖域、大突きから聖域、つかみ、打ち上げ・打ち上げ・バウンド、バウンド・打ち上げ。</small></td><td class="cmd"></td></tr>

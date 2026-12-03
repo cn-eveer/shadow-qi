@@ -187,7 +187,7 @@ const HEIGHTS = {
     'Bulwark Breaker': 'mid', // U, K
     'Shield Bash': 'mid', // U, U
     'Rising Slash': 'mid', // U, U, U
-    'Rising Shield': 'low', // ↓ + I
+    'Rising Blade': 'high', // ↓ + I
     'Crouch Sword Poke': 'low', // ↓ + J
     'Shield Trip': 'low', // ↓ + K
     'Crouch Shield Jab': 'low', // ↓ + U

@@ -13,12 +13,13 @@ const AL_ST = [30, 4, -28, -12], AL_LUNGE = [56, 4, -46, -30], AL_CR = [85, -15,
 Object.assign(POSES, {
   alJabW: P(-6, 40, 170, 30, 84, ...AL_ST), alJab: P(18, 24, 176, 104, 104, 46, 4, -40, -22), // U: the shield drawn to the chest, then driven out at head height
   alLowW: P(14, 120, 150, 56, 90, 44, 4, -36, -14), // J: the sword drawn high behind (the strike is pLowCut)
+  alRiseCut: P(10, 120, 70, 60, 80, 66, 8, -30, -24), // ↓ I (上段): the blade carried up from low to shoulder and head height, level, through them
   alJLow: P(64, 44, 6, 62, 92, 85, -15, 20, -90), // J: bent low, the blade carried along the shin
   alHeavyW: P(-14, 176, 178, 54, 84, 26, 6, -26, -10), alHeavy: P(20, 122, 96, 50, 64, 62, 8, -48, -42), // I: the greatsword over his head, then brought down through them
   alThrustW: P(4, 36, 76, 56, 86, 30, 6, -30, -12), alThrust: P(24, 92, 90, 56, 82, 66, 10, -54, -74), // K: the sword drawn to the hip, then a planted thrust
   alCrJabW: P(30, -14, 150, 36, 66, ...AL_CR), alCrJab: P(40, -26, 160, 98, 70, ...AL_CR), // ↓ U: crouched, the shield jabbed out low
   alPokeW: P(44, 40, 62, 58, 80, ...AL_CR), alPoke: P(52, 70, 50, 58, 66, ...AL_CR), // ↓ J: a poke at the ankles from behind the shield
-  alRiseW: P(40, 20, 30, 50, -20, 84, -18, -14, -76), alRise: P(-6, 30, 50, 120, 152, 34, 2, -12, -40), // ↓ I: the shield brought up from the floor, over his head
+  alRiseW: P(40, 20, 30, 50, -20, 84, -18, -14, -76), alRise: P(-6, 30, 50, 120, 152, 34, 2, -12, -40), // ↓ I: the blade swung up from low
   alTripW: P(44, 30, 70, 60, 20, 84, -14, 20, -88), alTrip: P(50, 40, 60, 108, 54, 90, -12, 24, -92), // ↓ K: the shield hooked along the floor
   alBashW: P(-10, 40, 82, 18, 46, ...AL_ST), alBash: P(26, 26, 62, 98, 98, 58, 6, -46, -32), // U, U: the shield bash (the sword held back)
   alUpW: P(8, 40, 20, 50, 70, 40, 4, -34, -16), alUp: P(4, 70, 128, 66, 92, 40, 2, -20, -42), // U, U, U: a rising slash, the blade up through them
@@ -71,7 +72,7 @@ const ALN = { // normals (foot: his footwork; fx: the holy light on the strike; 
   K: { l: 'Heavy Thrust', h: 'mid', su: 18, ac: 4, rc: 16, g: -12, ht: 1, dm: 66, pose: 'alThrust', wind: 'alThrustW', box: 'sword', foot: ['lunge', 26], fx: 'spark', ext: 20, cx: 'tech' },
   dU: { l: 'Crouch Shield Jab', h: 'low', su: 11, ac: 3, rc: 9, g: -4, ht: 3, dm: 33, pose: 'alCrJab', wind: 'alCrJabW', box: 'shield', foot: ['shuffle', 14], fx: 'ring', cx: 'tech' },
   dJ: { l: 'Crouch Sword Poke', h: 'low', su: 12, ac: 4, rc: 12, g: -5, ht: 2, dm: 37, pose: 'alPoke', wind: 'alPokeW', box: 'sword', foot: ['step', 12], fx: 'spark', cx: 'tech' },
-  dI: { l: 'Rising Shield', h: 'high', su: 15, ac: 4, rc: 19, g: -16, ht: 'launch', dm: 80, pose: 'alRise', wind: 'alRiseW', box: 'shield', foot: ['plant'], fx: 'beam', cx: 'tech' },
+  dI: { l: 'Rising Blade', h: 'high', su: 15, ac: 4, rc: 19, g: -16, ht: 'launch', dm: 80, pose: 'alRiseCut', wind: 'alRiseBack', box: 'sword', foot: ['plant'], fx: 'slashUp', cx: 'tech' },
   dK: { l: 'Shield Trip', h: 'low', su: 16, ac: 4, rc: 18, g: -13, ht: null, dm: 71, pose: 'alTrip', wind: 'alTripW', box: 'shield', foot: ['step', 16], fx: 'dust', cx: 'tech', set: { kd: true } },
 };
 const ALS = { // string hits (the first hit is the normal itself)
@@ -108,7 +109,7 @@ function alGeom(pn, wr, ext, mode) { // [x0, x1, y0, y1] in px from where he sta
   return AL_GEO[k] = [Math.max(0, Math.round(Math.min(...xs) * s)), Math.round(Math.max(...xs) * s), Math.max(0, Math.round((Math.min(...ys) + hu) * s)), Math.round((Math.max(...ys) + hu) * s)];
 }
 function alParts(f, mv, mode) { // his blow's boxes this frame: the blade swept since the last frame, and/or the shield
-  const J = solve(livePose(f)), s = f.ch.scale, d = f.facing, hu = f.hipUp || 0, W_ = p => [f.x + (f.animDX || 0) + d * s * p[0], f.y + s * (p[1] + hu)], r = 12 * s;
+  const J = solve(livePose(f)), s = f.ch.scale, d = f.facing, hu = f.hipUp || 0, W_ = p => lbRot(f, [f.x + (f.animDX || 0) + d * s * p[0], f.y + s * (p[1] + hu)]), r = 12 * s;
   const sq = (p, hw, hh) => ({ x0: p[0] - hw, x1: p[0] + hw, y0: Math.max(0, p[1] - hh), y1: p[1] + hh }), out = [];
   if (mode !== 'shield') {
     const [ux, uy] = swordDir(J, mv.wrist != null ? mv.wrist : 0.25, null), len = 104 + staffExtAt(f, mv), seg = [W_([J.h1[0] - ux * 16, J.h1[1] - uy * 16]), W_([J.h1[0] + ux * (12 + len), J.h1[1] + uy * (12 + len)])];
@@ -120,6 +121,7 @@ function alParts(f, mv, mode) { // his blow's boxes this frame: the blade swept 
 }
 { const base = aldricParts; aldricParts = function (f, mv) {
   if (!isSpec(f)) return base.apply(this, arguments);
+  if (mv.kAirTech && (mv.id === 'alSmite' || mv.id === 'alShieldDrop')) return alParts(f, mv, mv.id === 'alSmite' ? 'sword' : 'shield'); // (his air techniques: the blade of the Smiting Dive, the shield of the Shield Drop — as drawn)
   if (mv.kSeq || mv.alFixed || !mv.alBox) return [boxOf(f, mv.hitbox)]; // (a technique, a shot, a parry's answer: the table's own box)
   return alParts(f, mv, mv.alBox); }; }
 
@@ -328,10 +330,10 @@ const ALDRIC_COMBOS = [
   { name: '1. Five-hit string', cpu: { min: 0, max: 95 }, tail: 'shield bash, rising slash, overhead cleave, holy thrust', ax: 400, bx: 480,
     note: 'U, U, U, U, K: shield bash, rising slash, overhead cleave, and the Holy Thrust that knocks them down.',
     steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '2. Heaven’s Rise launcher', cpu: { min: 0, max: 95 }, tail: 'shield lift, sword lift, Cross of Judgement', ax: 400, bx: 480,
-    note: 'U, U, I: the shield heaves them up. Then the juggle: U, U, K (shield lift, sword lift, Cross of Judgement).',
+  { name: '2. Heaven’s Rise launcher', cpu: { min: 0, max: 95 }, tail: 'blade lift, sword lift, Cross of Judgement', ax: 400, bx: 480,
+    note: 'U, U, I: the shield heaves them up. Then the juggle: U, U, K (blade lift, sword lift, Cross of Judgement).',
     steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '3. Low Cleave launcher', cpu: { min: 0, max: 95 }, tail: 'shield lift, sword lift, Cross of Judgement', ax: 400, bx: 480,
+  { name: '3. Low Cleave launcher', cpu: { min: 0, max: 95 }, tail: 'blade lift, sword lift, Cross of Judgement', ax: 400, bx: 480,
     note: 'U, then ↓ + I: a low cleave that lifts them. Then U, U, K. (↓ + K instead trips them.)',
     steps: [S('U', 'start', { btn: 'lp' }), S('↓ + I', 'chain', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '4. Bulwark Breaker', cpu: { min: 0, max: 95 }, tail: '', ax: 400, bx: 480,
@@ -340,25 +342,25 @@ const ALDRIC_COMBOS = [
   { name: '5. Low string', cpu: { min: 0, max: 95 }, tail: '', ax: 400, bx: 480,
     note: 'J, J, K: low cut, low cut, and the Shield Sweep along the floor that knocks them down.',
     steps: [S('J', 'start', { btn: 'lk' }), S('J', 'chain', { btn: 'lk' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '6. Rising Shield juggle', cpu: { min: 0, max: 95 }, tail: 'shield lift, sword lift, Cross of Judgement', ax: 400, bx: 480,
+  { name: '6. Rising Blade juggle', cpu: { min: 0, max: 95 }, tail: 'blade lift, sword lift, Cross of Judgement', ax: 400, bx: 480,
     note: '↓ + I: the shield comes up from the floor and launches them. U, U, K.',
     steps: [S('↓ + I', 'start', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '7. Judgement Thrust', cpu: { min: 140, max: 320 }, tail: 'shield lift, sword lift, Cross of Judgement', ax: 260, bx: 520,
+  { name: '7. Judgement Thrust', cpu: { min: 140, max: 320 }, tail: 'blade lift, sword lift, Cross of Judgement', ax: 260, bx: 520,
     note: '→ → + I: a lunging thrust across a third of the stage that launches them. U, U, K.',
     steps: [S('→ → + I', 'start', { btn: 'hp', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '8. Crouching Slash', cpu: { min: 120, max: 300 }, tail: 'Crouching Slash bounce, shield lift, sword lift, Cross of Judgement', ax: 300, bx: 520,
+  { name: '8. Crouching Slash', cpu: { min: 120, max: 300 }, tail: 'Crouching Slash bounce, blade lift, sword lift, Cross of Judgement', ax: 300, bx: 520,
     note: '→ → + J: he drops low and runs in, slashing at their legs. A low that bounces them. U, U, K.',
     steps: [S('→ → + J', 'start', { btn: 'lk', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '9. Crusader Leap', cpu: { min: 150, max: 330 }, tail: 'leap bounce, shield lift, sword lift, Cross of Judgement', ax: 260, bx: 520,
+  { name: '9. Crusader Leap', cpu: { min: 150, max: 330 }, tail: 'leap bounce, blade lift, sword lift, Cross of Judgement', ax: 260, bx: 520,
     note: '→ → + K: a heavy leap, then he crashes down on them sword first. A bounce. U, U, K.',
     steps: [S('→ → + K', 'start', { btn: 'hk', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '10. Rampart Charge', cpu: { min: 160, max: 330 }, tail: '', ax: 260, bx: 560,
     note: '→ → + U: he lowers the shield and charges across the stage, armored, and slams them flat.',
     steps: [S('→ → + U', 'start', { btn: 'lp', ff: true })] },
-  { name: '11. Heavy Cleave into Judgement Thrust', cpu: { min: 0, max: 105 }, tail: 'Judgement Thrust, shield lift, sword lift, Cross of Judgement', ax: 380, bx: 470,
+  { name: '11. Heavy Cleave into Judgement Thrust', cpu: { min: 0, max: 105 }, tail: 'Judgement Thrust, blade lift, sword lift, Cross of Judgement', ax: 380, bx: 470,
     note: 'I: the greatsword comes down. Cancel it (even guarded) into → → + I. Then U, U, K.',
     steps: [S('I', 'start', { btn: 'hp' }), S('→ → + I', 'cancel', { btn: 'hp', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '12. Heavy Thrust into Crusader Leap', cpu: { min: 0, max: 110 }, tail: 'leap bounce, shield lift, sword lift, Cross of Judgement', ax: 380, bx: 470,
+  { name: '12. Heavy Thrust into Crusader Leap', cpu: { min: 0, max: 110 }, tail: 'leap bounce, blade lift, sword lift, Cross of Judgement', ax: 380, bx: 470,
     note: 'K: the planted thrust. Cancel it into → → + K: the leap bounces them. U, U, K.',
     steps: [S('K', 'start', { btn: 'hk' }), S('→ → + K', 'cancel', { btn: 'hk', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '13. Light Wave', cpu: { min: 150, max: 420 }, tail: 'shield jab, shield bash', ax: 420, bx: 500,
@@ -367,7 +369,7 @@ const ALDRIC_COMBOS = [
   { name: '14. Shield Throw', cpu: { min: 150, max: 420 }, tail: 'shield jab, shield bash', ax: 420, bx: 500,
     note: '← → + I: the shield is flung out spinning. Follow in with U, U.',
     steps: [S('← → + I', 'start', { btn: 'hp', bf: true }), S('U', 'link', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' })] },
-  { name: '15. Rising Parry', cpu: { parry: true }, tail: 'rising strike, shield lift, sword lift, Cross of Judgement', ax: 400, bx: 500, dummy: { at: 2, inp: { btn: 'lk' } },
+  { name: '15. Rising Parry', cpu: { parry: true }, tail: 'rising strike, blade lift, sword lift, Cross of Judgement', ax: 400, bx: 500, dummy: { at: 2, inp: { btn: 'lk' } },
     note: '← ← + K: crouch and parry their low kick from the 8th frame, then strike up under them: it launches. U, U, K.',
     steps: [S('← ← + K', 'start', { btn: 'hk', bb: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '16. Riposte Parry', cpu: { parry: true }, tail: 'riposte', ax: 400, bx: 500, dummy: { at: 0, inp: { btn: 'hp' } },
@@ -379,7 +381,7 @@ const ALDRIC_COMBOS = [
   { name: '18. Aegis', tail: 'Cross of Judgement', ax: 400, bx: 500, aMeter: 200, dummy: { at: 14, inp: { btn: 'hp' } },
     note: '← ← + J: after a short cast (it can be countered), a dome of light stops everything from any side for four seconds, and he moves and attacks freely inside it. It uses 40% of his guard meter; each hit wears it down.',
     steps: [S('← ← + J', 'start', { btn: 'lk', bb: true }), S('← ← + P + K', 'start', { btn: 'hp', sup: true, bb: true })] },
-  { name: '19. Shield Charge', cpu: { min: 0, max: 260 }, tail: 'shield lift, sword lift, Cross of Judgement', ax: 340, bx: 520,
+  { name: '19. Shield Charge', cpu: { min: 0, max: 260 }, tail: 'blade lift, sword lift, Cross of Judgement', ax: 340, bx: 520,
     note: '↓ + P + K: the Desperate Shield Charge (35% of the guard meter, not MP). Armored from the first frame, it launches them. U, U, K.',
     steps: [S('↓ + P + K', 'start', { btn: 'hp', sup: true, down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '20. Oath of Light', cpu: { min: 0, max: 110, meter: true }, tail: 'Heavy Thrust, Cross of Judgement', ax: 380, bx: 470, aMeter: 300,
@@ -397,10 +399,10 @@ const ALDRIC_COMBOS = [
   { name: '24. Grab', cpu: { min: 0, max: 200 }, tail: '', ax: 360, bx: 520,
     note: 'U + I: he rushes in and seizes them. It cannot be guarded; a high, so ducking or jumping avoids it, and any hit on him as he rushes stops it. 150 damage.',
     steps: [S('U + I', 'start', { btn: 'lp', grab: true })] },
-  { name: '25. Max combo: lift, lift, bounce', cpu: { min: 0, max: 95 }, tail: 'Rising Shield, shield lift, Ascension, Crouching Slash, Cross of Judgement', ax: 400, bx: 480,
+  { name: '25. Max combo: lift, lift, bounce', cpu: { min: 0, max: 95 }, tail: 'Rising Blade, blade lift, Ascension, Crouching Slash, Cross of Judgement', ax: 400, bx: 480,
     note: 'The most a combo allows: ↓ + I lifts them (1), U, I: Ascension lifts them again (2), → → + J: Crouching Slash bounces them (3), K.',
     steps: [S('↓ + I', 'start', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('→ → + J', 'cancel', { btn: 'lk', ff: true }), S('K', 'air', { btn: 'hk' })] },
-  { name: '26. Max combo: bounce, lift', cpu: { min: 0, max: 100 }, tail: 'leap bounce, shield lift, Ascension, Cross of Judgement', ax: 330, bx: 520,
+  { name: '26. Max combo: bounce, lift', cpu: { min: 0, max: 100 }, tail: 'leap bounce, blade lift, Ascension, Cross of Judgement', ax: 330, bx: 520,
     note: '→ → + K bounces them (1), U, I: Ascension lifts them (2), and K finishes.',
     steps: [S('→ → + K', 'start', { btn: 'hk', ff: true }), S('U', 'air', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('K', 'chain', { btn: 'hk' })] },
 ];
@@ -422,31 +424,31 @@ function aldricCpu(f, o, dist, r) {
 }
 Object.assign(JA_DEMO, {
   '1. Five-hit string': { n: '1. 5ヒット連携', tail: '盾殴り、昇り斬り、振り下ろし大斬り、聖なる突き', note: 'U、U、U、U、K：盾殴り、昇り斬り、振り下ろし大斬り、そして相手を倒す聖なる突き。' },
-  '2. Heaven’s Rise launcher': { n: '2. 天への昇りで打ち上げ', tail: '盾上げ、剣上げ、裁きの十字', note: 'U、U、I：盾で突き上げて浮かせる。そのあと空中追撃：U、U、K（盾上げ、剣上げ、裁きの十字）。' },
-  '3. Low Cleave launcher': { n: '3. 下段大斬りで打ち上げ', tail: '盾上げ、剣上げ、裁きの十字', note: 'U、続けて↓+I：浮かせる下段の大斬り。そのあとU、U、K。（↓+Kなら足を払って転ばせる。）' },
+  '2. Heaven’s Rise launcher': { n: '2. 天への昇りで打ち上げ', tail: '剣上げ、剣上げ、裁きの十字', note: 'U、U、I：盾で突き上げて浮かせる。そのあと空中追撃：U、U、K（剣上げ、剣上げ、裁きの十字）。' },
+  '3. Low Cleave launcher': { n: '3. 下段大斬りで打ち上げ', tail: '剣上げ、剣上げ、裁きの十字', note: 'U、続けて↓+I：浮かせる下段の大斬り。そのあとU、U、K。（↓+Kなら足を払って転ばせる。）' },
   '4. Bulwark Breaker': { n: '4. 城壁崩し', tail: '', note: 'U、K：盾で砕き、光の十字を残す大斬りで倒す。' },
   '5. Low string': { n: '5. 下段連携', tail: '', note: 'J、J、K：下段斬り、下段斬り、そして床を這う盾払いで倒す。' },
-  '6. Rising Shield juggle': { n: '6. 盾上げの空中コンボ', tail: '盾上げ、剣上げ、裁きの十字', note: '↓+I：盾を床から振り上げて打ち上げる。U、U、K。' },
-  '7. Judgement Thrust': { n: '7. 裁きの突き', tail: '盾上げ、剣上げ、裁きの十字', note: '→→+I：画面の三分の一を突き抜ける突きで打ち上げる。U、U、K。' },
-  '8. Crouching Slash': { n: '8. しゃがみ斬り', tail: 'しゃがみ斬りでバウンド、盾上げ、剣上げ、裁きの十字', note: '→→+J：低く構えて突進し、足元を斬る下段技でバウンドさせる。U、U、K。' },
-  '9. Crusader Leap': { n: '9. 聖戦の跳躍', tail: '跳躍でバウンド、盾上げ、剣上げ、裁きの十字', note: '→→+K：重い跳躍から剣ごと落下してバウンドさせる。U、U、K。' },
+  '6. Rising Blade juggle': { n: '6. 剣上げの空中コンボ', tail: '剣上げ、剣上げ、裁きの十字', note: '↓+I：剣を低い位置から斬り上げて打ち上げる。U、U、K。' },
+  '7. Judgement Thrust': { n: '7. 裁きの突き', tail: '剣上げ、剣上げ、裁きの十字', note: '→→+I：画面の三分の一を突き抜ける突きで打ち上げる。U、U、K。' },
+  '8. Crouching Slash': { n: '8. しゃがみ斬り', tail: 'しゃがみ斬りでバウンド、剣上げ、剣上げ、裁きの十字', note: '→→+J：低く構えて突進し、足元を斬る下段技でバウンドさせる。U、U、K。' },
+  '9. Crusader Leap': { n: '9. 聖戦の跳躍', tail: '跳躍でバウンド、剣上げ、剣上げ、裁きの十字', note: '→→+K：重い跳躍から剣ごと落下してバウンドさせる。U、U、K。' },
   '10. Rampart Charge': { n: '10. 城壁突撃', tail: '', note: '→→+U：盾を構えて画面を駆け抜け、アーマー付きで相手を叩き伏せる。' },
-  '11. Heavy Cleave into Judgement Thrust': { n: '11. 大斬りから裁きの突き', tail: '裁きの突き、盾上げ、剣上げ、裁きの十字', note: 'I：大剣を振り下ろす。ガードされてもキャンセルして→→+I。そのあとU、U、K。' },
-  '12. Heavy Thrust into Crusader Leap': { n: '12. 大突きから聖戦の跳躍', tail: '跳躍でバウンド、盾上げ、剣上げ、裁きの十字', note: 'K：踏み込みの突き。キャンセルして→→+K：跳躍でバウンドさせる。U、U、K。' },
+  '11. Heavy Cleave into Judgement Thrust': { n: '11. 大斬りから裁きの突き', tail: '裁きの突き、剣上げ、剣上げ、裁きの十字', note: 'I：大剣を振り下ろす。ガードされてもキャンセルして→→+I。そのあとU、U、K。' },
+  '12. Heavy Thrust into Crusader Leap': { n: '12. 大突きから聖戦の跳躍', tail: '跳躍でバウンド、剣上げ、剣上げ、裁きの十字', note: 'K：踏み込みの突き。キャンセルして→→+K：跳躍でバウンドさせる。U、U、K。' },
   '13. Light Wave': { n: '13. 光波', tail: '盾突き、盾殴り', note: '←→+U：光の三日月が画面を飛ぶ。当たるとこちらが有利：U、Uで追撃。' },
   '14. Shield Throw': { n: '14. 盾投げ', tail: '盾突き、盾殴り', note: '←→+I：盾を回転させて投げる。そのままU、Uで追撃。' },
-  '15. Rising Parry': { n: '15. 突き上げ受け流し', tail: '突き上げ、盾上げ、剣上げ、裁きの十字', note: '←←+K：しゃがんで8フレ目から相手の下段蹴りを受け流し、下から突き上げて浮かせる。U、U、K。' },
+  '15. Rising Parry': { n: '15. 突き上げ受け流し', tail: '突き上げ、剣上げ、剣上げ、裁きの十字', note: '←←+K：しゃがんで8フレ目から相手の下段蹴りを受け流し、下から突き上げて浮かせる。U、U、K。' },
   '16. Riposte Parry': { n: '16. リポスト受け流し', tail: 'リポスト', note: '←←+I：5フレ目から受け流し、リポストでダメージを与えて吹き飛ばす。' },
   '17. Bulwark Parry': { n: '17. 盾受け流し', tail: '盾の押し返し、裁きの十字', note: '←←+U：5フレ目から正面の攻撃を盾で受け、ダメージなしで突き放す。先に動けるので、ダッシュで追ってLv2超必殺技。' },
   '18. Aegis': { n: '18. イージス', tail: '裁きの十字', note: '←←+J：短い詠唱（ここを攻撃されるとカウンター）のあと、光の球が4秒間あらゆる方向からの攻撃を止め、その中で自由に動き攻撃できる。ガードゲージの4割を使い、攻撃を受けるたびに削られる。' },
-  '19. Shield Charge': { n: '19. 捨て身盾突進', tail: '盾上げ、剣上げ、裁きの十字', note: '↓+P+K：捨て身盾突進（MPではなくガードゲージの35%）。最初からアーマーが付き、打ち上げる。U、U、K。' },
+  '19. Shield Charge': { n: '19. 捨て身盾突進', tail: '剣上げ、剣上げ、裁きの十字', note: '↓+P+K：捨て身盾突進（MPではなくガードゲージの35%）。最初からアーマーが付き、打ち上げる。U、U、K。' },
   '20. Oath of Light': { n: '20. 光の誓い', tail: '大突き、裁きの十字', note: 'P+K（1ゲージ）：長い溜め（当てられると中断）のあと10秒間、ガードゲージが素早く回復し、ガードの消耗は半分、技はガードされても3フレーム軽くなり、全ての攻撃が1.25倍のダメージ。ここではK、そしてLv2超必殺技。' },
   '21. Cross of Judgement (Lv2)': { n: '21. 裁きの十字（Lv2）', tail: '', note: 'K、続けて←←+P+K（2ゲージ）：六連斬り、最後は光の十字で倒す。単発で245ダメージ（最後のヒットは2倍）、コンボ中は約112。' },
   '22. Sanctuary (Lv3)': { n: '22. 聖域（Lv3）', tail: '', note: '→→+P+K（3ゲージ）：剣を突き立てると光の翼が開き、ドームが広がる。中の相手を8回の波動が焼き、最後に爆裂。単発で約395ダメージ（最後のヒットは2倍）、コンボ中は約180。' },
   '23. Heavy Cleave into Sanctuary': { n: '23. 大突きから聖域', tail: '', note: 'K、→→+I（裁きの突きで打ち上げ）、空中の相手に→→+P+K：聖域。' },
   '24. Grab': { n: '24. つかみ', tail: '', note: 'U+I：駆け寄って掴む。ガード不能。上段なのでしゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。150ダメージ。' },
-  '25. Max combo: lift, lift, bounce': { n: '25. 最大コンボ：打ち上げ・打ち上げ・バウンド', tail: '盾上げ、昇天、しゃがみ斬り、裁きの十字', note: 'コンボの上限まで：↓+Iで打ち上げ（1）、U、I（昇天）で再び打ち上げ（2）、→→+J（しゃがみ斬り）でバウンド（3）、K。' },
-  '26. Max combo: bounce, lift': { n: '26. 最大コンボ：バウンド・打ち上げ', tail: '跳躍でバウンド、盾上げ、昇天、裁きの十字', note: '→→+Kでバウンド（1）、U、I（昇天）で打ち上げ（2）、Kで締め。' },
+  '25. Max combo: lift, lift, bounce': { n: '25. 最大コンボ：打ち上げ・打ち上げ・バウンド', tail: '剣上げ、昇天、しゃがみ斬り、裁きの十字', note: 'コンボの上限まで：↓+Iで打ち上げ（1）、U、I（昇天）で再び打ち上げ（2）、→→+J（しゃがみ斬り）でバウンド（3）、K。' },
+  '26. Max combo: bounce, lift': { n: '26. 最大コンボ：バウンド・打ち上げ', tail: '跳躍でバウンド、剣上げ、昇天、裁きの十字', note: '→→+Kでバウンド（1）、U、I（昇天）で打ち上げ（2）、Kで締め。' },
 });
 
 // the Aegis ends when Aldric lands a hit of his own (a blow that is guarded doesn't count): he can't fight from inside it

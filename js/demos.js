@@ -203,7 +203,7 @@ const JA_DEMO = {
   'Tanaka mid-air: juggle': { n: '田中の空中技：追撃', tail: 'カバン上げ、ネクタイ鞭、エレベーターアッパー、書類嵐キック', note: '↓+Iで打ち上げ、空中追撃でU、U、Iで再打ち上げ、Kで締め。地上の連続技とは違う空中版（カバン上げ、ネクタイ鞭、エレベーターアッパー、書類嵐キック）。' },
   'Tanaka mid-air: jumping': { n: '田中の空中技：ジャンプ', tail: '空中カバン、空中ネクタイ、空中書類嵐、カバン隕石', note: '↓+Iで打ち上げ、W で追ってジャンプし、空中でU、U、I、K（空中カバン、空中ネクタイ、空中書類嵐、カバン隕石）。' },
   'Lyra string: U, U, K': { n: 'ライラの連続技：U、U、K', tail: '', note: 'U、Uのあと K：星座の爆発。' },
-  'Aldric string: low launcher': { n: 'アルドリックの連携：下段の打ち上げ', tail: '盾上げ、剣上げ、裁きの斬り', note: 'U、続けて↓+I：下段の斬りで浮かせ、そのまま空中追撃のU、U、K（盾上げ・剣上げ・裁きの斬り）。↓+Kなら足を払って転ばせる。' },
+  'Aldric string: low launcher': { n: 'アルドリックの連携：下段の打ち上げ', tail: '剣上げ、剣上げ、裁きの斬り', note: 'U、続けて↓+I：下段の斬りで浮かせ、そのまま空中追撃のU、U、K（剣上げ・剣上げ・裁きの斬り）。↓+Kなら足を払って転ばせる。' },
   'Aldric string: U, U, K': { n: 'アルドリックの連続技：U、U、K', tail: '', note: 'U、Uのあと K：城壁崩し。' },
   'Kappa string: low launcher': { n: 'カッパの連携：下段の打ち上げ', tail: 'かき上げ、くちばし突き、甲羅砲弾', note: 'U、続けて↓+I：下段の「浮上かき」で打ち上げ、そのまま空中追撃のU、U、K（かき上げ・くちばし突き・甲羅砲弾）。↓+Kなら下段で転ばせる。' },
   'Kappa string: U, U, K': { n: 'カッパの連続技：U、U、K', tail: '', note: 'U、Uのあと K：渦巻き引っかき。' },
@@ -212,7 +212,7 @@ const JA_DEMO = {
   'Lyra string: five hits': { n: 'ライラの連続技：5ヒット', tail: '紋の火花、水晶の針、床の紋、星の爆発', note: 'U、U、U、U、そしてK：ライラだけの5ヒット連続技（紋の火花、水晶の針、床の紋、星の爆発）。' },
   'Lyra string: launcher': { n: 'ライラの連続技：打ち上げ', tail: '浮遊の紋、持ち上げの紋、水晶の雨、重力落とし', note: 'U、Uのあと Iで打ち上げ、ライラだけの空中追撃 U、U、K（浮遊の紋、持ち上げの紋、水晶の雨、重力落とし）。' },
   'Aldric string: five hits': { n: 'アルドリックの連続技：5ヒット', tail: '盾打ち、斬り上げ、振り下ろし、聖なる突き', note: 'U、U、U、U、そしてK：アルドリックだけの5ヒット連続技（盾打ち、斬り上げ、振り下ろし、聖なる突き）。' },
-  'Aldric string: launcher': { n: 'アルドリックの連続技：打ち上げ', tail: '盾上げ、盾持ち上げ、剣上げ、裁きの斬り', note: 'U、Uのあと Iで打ち上げ、アルドリックだけの空中追撃 U、U、K（盾上げ、盾持ち上げ、剣上げ、裁きの斬り）。' },
+  'Aldric string: launcher': { n: 'アルドリックの連続技：打ち上げ', tail: '剣上げ、盾持ち上げ、剣上げ、裁きの斬り', note: 'U、Uのあと Iで打ち上げ、アルドリックだけの空中追撃 U、U、K（剣上げ、盾持ち上げ、剣上げ、裁きの斬り）。' },
   'Kappa string: five hits': { n: 'カッパの連続技：5ヒット', tail: '裏爪、くちばし噛み、二連かき、渦巻き投げ', note: 'U、U、U、U、そしてK：カッパだけの5ヒット連続技（裏爪、くちばし噛み、二連かき、渦巻き投げ）。' },
   'Kappa string: launcher': { n: 'カッパの連続技：打ち上げ', tail: '爪かき上げ、かき上げ追撃、くちばし突き、甲羅砲弾', note: 'U、Uのあと Iで打ち上げ、カッパだけの空中追撃 U、U、K（爪かき上げ、かき上げ追撃、くちばし突き、甲羅砲弾）。' },
   'Jesse string: five hits': { n: 'ジェシーの連続技：5ヒット', tail: '二発目、クロスドロー、回転撃ち、至近距離の一撃', note: 'U、U、U、U、そしてK：ジェシーだけの5ヒット連続技（二発目、クロスドロー、回転撃ち、至近距離の一撃）。' },
@@ -248,10 +248,10 @@ const JA_DEMO = {
   '6. Devil Possession: Demon Uppercut': { n: '6. 悪魔憑依：悪魔のアッパー', tail: '悪魔のアッパー、掌底、肘、回し蹴り', note: '←←+K：小さな悪魔が乗り移る（赤いツノ）。→→+Kで炎の悪魔アッパー。掌底・肘・回し蹴り。' },
   '7. Devil: Hell Chain lure': { n: '7. 悪魔：地獄の鎖で引き寄せ', tail: '鎖、地獄の爪、角の頭突き、地獄門アッパー、爪上げ、角の頭突き、地獄キック', note: '悪魔憑依中は獣のように低く構える。←←+Jの「地獄の鎖」で引き寄せ、U、U、Iから空中追撃。' },
   '8. Devil: Soul Drain': { n: '8. 悪魔：魂吸い', tail: '', note: '悪魔憑依中：←←+Kでつかみ（ガード不能）、魂を吸い取る。' },
-  '1. Judgement Thrust': { n: '1. 裁きの突き', tail: '剣上げ、盾上げ、光輪の斬り', note: '→→+I：重い溜めから画面を突き抜ける突きで浮かせる。剣上げ・盾上げ・光輪の斬り。' },
-  '2. Crouching Slash': { n: '2. しゃがみ斬り', tail: 'しゃがみ斬り、剣上げ、盾上げ、光輪の斬り', note: '→→+J：低く構えて画面の4/10まで突進し、足元へ斬り下ろしてバウンド。剣上げ・盾上げ・光輪の斬り。' },
-  '3. Crusader Leap': { n: '3. 聖戦の跳躍', tail: '跳躍バウンド、剣上げ、盾上げ、光輪の斬り', note: '→→+K：重い跳躍から剣ごと落下し、相手がバウンド。剣上げ・盾上げ・光輪の斬り。' },
-  '4. Rising Parry': { n: '4. 受け流しから突き上げ', tail: '突き上げ、剣上げ、盾上げ、光輪の斬り', note: '←←+K：しゃがんで下段蹴りを8フレ目から受け流し、下から突き上げて浮かせる。剣上げ・盾上げ・光輪の斬り。' },
+  '1. Judgement Thrust': { n: '1. 裁きの突き', tail: '剣上げ、剣上げ、光輪の斬り', note: '→→+I：重い溜めから画面を突き抜ける突きで浮かせる。剣上げ・剣上げ・光輪の斬り。' },
+  '2. Crouching Slash': { n: '2. しゃがみ斬り', tail: 'しゃがみ斬り、剣上げ、剣上げ、光輪の斬り', note: '→→+J：低く構えて画面の4/10まで突進し、足元へ斬り下ろしてバウンド。剣上げ・剣上げ・光輪の斬り。' },
+  '3. Crusader Leap': { n: '3. 聖戦の跳躍', tail: '跳躍バウンド、剣上げ、剣上げ、光輪の斬り', note: '→→+K：重い跳躍から剣ごと落下し、相手がバウンド。剣上げ・剣上げ・光輪の斬り。' },
+  '4. Rising Parry': { n: '4. 受け流しから突き上げ', tail: '突き上げ、剣上げ、剣上げ、光輪の斬り', note: '←←+K：しゃがんで下段蹴りを8フレ目から受け流し、下から突き上げて浮かせる。剣上げ・剣上げ・光輪の斬り。' },
   '5. Riposte Parry': { n: '5. 受け流しからリポスト', tail: 'リポスト', note: '←←+I：5フレ目から受け流し、ダメージを与えて吹き飛ばすリポスト。' },
   '6. Rampart Charge, Crusader Leap': { n: '6. 城壁突撃から聖戦の跳躍', tail: '城壁の一撃、跳躍のダウン追い打ち', note: '→→+Uを遠くから押し続ける：怒りの盾突撃で叩き伏せ、→→+Kの跳躍で倒れた相手に落ちる。' },
   '7. Aegis': { n: '7. イージス', tail: '', note: '←←+J：少しの詠唱（その間はカウンターを受ける）の後、光のドームが4秒間どの方向の攻撃も止め、張ったまま自由に動いて攻撃もできる。ダメージは4分の1だけ通りガードが削られ、終わるとガードゲージは半分になる。' },
@@ -272,17 +272,17 @@ const JA_DEMO = {
   '6. Air trap: two juggles': { n: '6. 長オーブ：2回打ち上げ', tail: 'オーブ光線、昇る星、浮遊の紋、霊の紋、力の押し出し', note: '←←+Kで長持ちするオーブを5つ召喚し、攻撃のたびに光線。念動浮上、紋、昇る星、紋・霊の紋・押し出し。' }
 };
 const ALDRIC_DEMOS = [
-  { name: '1. Judgement Thrust', cpu: { min: 140, max: 320 }, tail: 'sword lift, shield lift, halo cleave', ax: 260, bx: 520,
-    note: '→ → + I: a slow, heavy wind-up, then a lunge across the stage that lifts them. Sword lift, shield lift, halo cleave.',
+  { name: '1. Judgement Thrust', cpu: { min: 140, max: 320 }, tail: 'sword lift, blade lift, halo cleave', ax: 260, bx: 520,
+    note: '→ → + I: a slow, heavy wind-up, then a lunge across the stage that lifts them. Sword lift, blade lift, halo cleave.',
     steps: [S('→ → + I', 'start', { btn: 'hp', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '2. Crouching Slash', cpu: { min: 0, max: 150 }, tail: 'crouching slash, sword lift, shield lift, halo cleave', ax: 340, bx: 480,
-    note: '→ → + J: he drops low and rushes up to four tenths of the stage, slashing down at their legs. It bounces them. Sword lift, shield lift, halo cleave.',
+  { name: '2. Crouching Slash', cpu: { min: 0, max: 150 }, tail: 'crouching slash, sword lift, blade lift, halo cleave', ax: 340, bx: 480,
+    note: '→ → + J: he drops low and rushes up to four tenths of the stage, slashing down at their legs. It bounces them. Sword lift, blade lift, halo cleave.',
     steps: [S('→ → + J', 'start', { btn: 'lk', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '3. Crusader Leap', cpu: { min: 150, max: 330 }, tail: 'leap bounce, sword lift, shield lift, halo cleave', ax: 260, bx: 520,
-    note: '→ → + K: a heavy leap, then he crashes down sword-first and they bounce. Sword lift, shield lift, halo cleave.',
+  { name: '3. Crusader Leap', cpu: { min: 150, max: 330 }, tail: 'leap bounce, sword lift, blade lift, halo cleave', ax: 260, bx: 520,
+    note: '→ → + K: a heavy leap, then he crashes down sword-first and they bounce. Sword lift, blade lift, halo cleave.',
     steps: [S('→ → + K', 'start', { btn: 'hk', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '4. Rising Parry', cpu: { parry: true }, tail: 'rising strike, sword lift, shield lift, halo cleave', ax: 400, bx: 500, dummy: { at: 2, inp: { btn: 'lk' } },
-    note: '← ← + K: crouch and parry their low kick from the 8th frame and strike up under them: it launches. Sword lift, shield lift, halo cleave.',
+  { name: '4. Rising Parry', cpu: { parry: true }, tail: 'rising strike, sword lift, blade lift, halo cleave', ax: 400, bx: 500, dummy: { at: 2, inp: { btn: 'lk' } },
+    note: '← ← + K: crouch and parry their low kick from the 8th frame and strike up under them: it launches. Sword lift, blade lift, halo cleave.',
     steps: [S('← ← + K', 'start', { btn: 'hk', bb: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '5. Riposte Parry', cpu: { parry: true }, tail: 'riposte', ax: 400, bx: 500, dummy: { at: 0, inp: { btn: 'hp' } },
     note: '← ← + I: parry from the 5th frame and answer with a riposte that hurts and knocks them away.',
@@ -299,26 +299,26 @@ const ALDRIC_DEMOS = [
   { name: '9. Push Parry', cpu: { parry: true }, tail: 'shield shove', ax: 400, bx: 500, dummy: { at: 0, inp: { btn: 'hp' } },
     note: '← ← + U: parry from the 5th frame and shove them away with the shield, unhurt.',
     steps: [S('← ← + U', 'start', { btn: 'lp', bb: true })] },
-  { name: '10. Max combo: lift, lift, bounce', cpu: { min: 0, max: 100 }, tail: 'shield lift, sword lift, Ascension, Crouching Slash, cross of judgement', ax: 400, bx: 480,
+  { name: '10. Max combo: lift, lift, bounce', cpu: { min: 0, max: 100 }, tail: 'blade lift, sword lift, Ascension, Crouching Slash, cross of judgement', ax: 400, bx: 480,
     note: 'The most a combo allows: ↓ + I lifts them (1), U, U, I: Ascension lifts them again (2), → → + J: Crouching Slash bounces them (3), K.',
     steps: [S('↓ + I', 'start', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('→ → + J', 'cancel', { btn: 'lk', ff: true }), S('K', 'air', { btn: 'hk' })] },
-  { name: '11. Max combo: bounce, bounce', cpu: { min: 0, max: 100 }, tail: 'shield lift, sword lift, Crouching Slash, shield lift, cross of judgement', ax: 330, bx: 520,
+  { name: '11. Max combo: bounce, bounce', cpu: { min: 0, max: 100 }, tail: 'blade lift, sword lift, Crouching Slash, blade lift, cross of judgement', ax: 330, bx: 520,
     note: '→ → + K: Crusader Leap bounces them (1), U, U, then → → + J: Crouching Slash bounces them again (2), U, K.',
     steps: [S('→ → + K', 'start', { btn: 'hk', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('→ → + J', 'cancel', { btn: 'lk', ff: true }), S('U', 'air', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: 'Aldric string: five hits', tail: 'shield bash, rising slash, overhead cleave, holy thrust', ax: 380, bx: 490,
     note: 'U, U, U, U, then K: Aldric’s own five-hit string (shield bash, rising slash, overhead cleave, holy thrust).',
     steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: 'Aldric string: launcher', cpu: { min: 0, max: 100 }, tail: 'ascending shield, shield lift, sword lift, judgement cleave', ax: 380, bx: 490,
-    note: 'U, U, then I: the signature launcher; then Aldric’s own juggle: U, U, K (ascending shield, shield lift, sword lift, judgement cleave).',
+  { name: 'Aldric string: launcher', cpu: { min: 0, max: 100 }, tail: 'ascending shield, blade lift, sword lift, judgement cleave', ax: 380, bx: 490,
+    note: 'U, U, then I: the signature launcher; then Aldric’s own juggle: U, U, K (ascending shield, blade lift, sword lift, judgement cleave).',
     steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: 'Aldric string: low launcher', cpu: { min: 0, max: 100 }, tail: 'shield lift, sword lift, judgement cleave', ax: 380, bx: 490,
-    note: 'U, then ↓ + I: a low cleave that lifts them, then the juggle: U, U, K (shield lift, sword lift, judgement cleave). ↓ + K instead trips them.',
+  { name: 'Aldric string: low launcher', cpu: { min: 0, max: 100 }, tail: 'blade lift, sword lift, judgement cleave', ax: 380, bx: 490,
+    note: 'U, then ↓ + I: a low cleave that lifts them, then the juggle: U, U, K (blade lift, sword lift, judgement cleave). ↓ + K instead trips them.',
     steps: [S('U', 'start', { btn: 'lp' }), S('↓ + I', 'chain', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: 'Aldric string: U, U, K', tail: '', ax: 390, bx: 480,
     note: 'U, U, then K: Bulwark Breaker.',
     steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: 'Aldric mid-air: juggle', tail: 'shield lift, sword lift, ascension, cross of judgement', ax: 400, bx: 480,
-    note: 'Launch with ↓ + I, then in the juggle: U, U, I relaunches and K finishes — the aerial versions, different from the ground string (shield lift, sword lift, ascension, cross of judgement).',
+  { name: 'Aldric mid-air: juggle', tail: 'blade lift, sword lift, ascension, cross of judgement', ax: 400, bx: 480,
+    note: 'Launch with ↓ + I, then in the juggle: U, U, I relaunches and K finishes — the aerial versions, different from the ground string (blade lift, sword lift, ascension, cross of judgement).',
     steps: [S('↓ + I', 'start', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: 'Aldric mid-air: jumping', tail: 'air slash, air shield bash, blade halo flurry, plunging light', ax: 400, bx: 480,
     note: 'Launch with ↓ + I, jump after them (W), then U, U, I, K in the air (air slash, air shield bash, blade halo flurry, plunging light).',
@@ -632,7 +632,7 @@ function comboStep(f, o, steps, st, out) {
     if (!done) { if (threatened(f, o) || f.state === 'blockstun' || projs.some(p => p.owner === o)) { out.h = -(golemGuardDir(f, o) || fwd); if (isLowAtk(o)) out.down = true; } return out; } // (against Hohen's golem: guard away from it)
     st.i++; return comboStep(f, o, steps, st, out);
   }
-  if (s.when === 'punish' && free && s.inp.reach && dist > s.inp.reach) { out.dashTap = 1; return out; } // too far: dash in first
+  if (s.when === 'punish' && free && s.inp.reach && dist > demoClose(f, o, s.inp.reach)) { out.dashTap = 1; return out; } // too far: dash in first
   const canCancel = f.state === 'attack' && f.move && f.move.normal && f.move.str === 0 && f.hitConnected && f.mf >= f.move.startup + f.move.active;
   let go = false;
   if (s.when === 'start') go = free;
@@ -645,11 +645,11 @@ function comboStep(f, o, steps, st, out) {
   else if (s.when === 'chain') go = f.state === 'attack' && f.move && f.move.chain && !f.chainQ && f.mf >= 2;
   else if (s.when === 'follow') go = f.state === 'attack' && f.move && f.move.follow && !f.followQ && f.mf >= f.move.follow.from;
   else if (s.when === 'stun' && o.state === 'stunned') { // dash in on a stunned opponent, then launch
-    if (dist > 85 && free) { if (dist > 160) out.dashTap = 1; else out.h = fwd; return out; }
+    if (dist > demoClose(f, o, 85) && free) { if (dist > 160) out.dashTap = 1; else out.h = fwd; return out; }
     go = free;
   }
   else if (s.when === 'air' && o.state === 'knock' && o.juggle) { // chase a launched opponent: dash if they're far
-    if (dist > (f.key === 'psychic' ? LYRA_RANGE - 40 : f.key === 'gunman' || (f.key === 'alchemist' && !f.ch.fused) || s.inp.noChase ? 330 : 100) && free) { if (dist > 120) out.dashTap = 1; else out.h = fwd; return out; } // (Lyra casts from where she stands)
+    if (dist > (f.key === 'psychic' ? LYRA_RANGE - 40 : f.key === 'gunman' || (f.key === 'alchemist' && !f.ch.fused) || s.inp.noChase ? 330 : demoClose(f, o, 100)) && free) { if (dist > 120) out.dashTap = 1; else out.h = fwd; return out; } // (Lyra casts from where she stands)
     const Fh = s.btn === 'lp' || s.btn === 'lk' ? 10 : 15, yF = o.y + o.vy * Fh - 0.5 * G * 0.62 * Fh * Fh; // where they'll be when the attack (wind-up included) lands
     go = (free && o.vy < 4 && (o.y < 150 || (o.vy < 0 && yF < 90))) || canCancel; // (a slower attack starts sooner as they fall from high up) juggle attacks reach up high; wait until they stop shooting upward
   } else if (s.when === 'counter') {
@@ -709,6 +709,8 @@ function pickRoute(f, kind, dist) {
   r.i0 = r.i;
   return r;
 }
+// how close the demo walks in: the distance it was written for, or — when the two bodies' collision boxes keep them farther apart than that (limb-boxes.js) — their touching distance and a little more
+function demoClose(f, o, base) { return typeof lbPairMin === 'function' && (lbOn(f) || lbOn(o)) ? Math.max(base, lbPairMin(f, o, Math.sign(o.x - f.x) || f.facing) + 8) : base; }
 function setupDemo(i) {
   game.demoIdx = i;
   const d0 = curDemos()[i], vs = d0.vs === 'self' ? fighters[0].key : (d0.vs || DEMO_VS[fighters[0].key]);

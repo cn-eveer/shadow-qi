@@ -316,7 +316,7 @@ const SHORT_NAMES = {
   "Heavy Thrust": ["Heavy Thrust", "重い突き"],
   "Crouch Shield Jab": ["Crouch Jab", "しゃがみ盾突き"],
   "Crouch Sword Poke": ["Poke", "しゃがみ突き"],
-  "Rising Shield": ["Shield Rise", "盾かち上げ"],
+  "Rising Blade": ["Blade Rise", "剣かち上げ"],
   "Shield Trip": ["Trip", "盾足払い"],
   "Shield Bash": ["Bash", "盾殴り"],
   "Rising Slash": ["Up Slash", "昇り斬り"],
