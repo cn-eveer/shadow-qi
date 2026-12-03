@@ -26,25 +26,26 @@ function drawNinja(J, C, o) {
     ctx.lineWidth = 8 - i; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); prev = p;
   }
   // back limbs
-  seg(J.hip, J.k2, 12, C.back); seg(J.k2, J.f2, 10, C.back); seg(mid(J.k2, J.f2, 0.55), J.f2, 10, C.dark); foot(J.k2, J.f2, 8, 7, C.dark);
-  seg(J.sh, J.e2, 9, C.back); seg(J.e2, J.h2, 8, C.back); dot(J.h2, 5, C.dark);
+  seg(J.p2, J.k2, 12, C.back); seg(J.k2, J.f2, 10, C.back); seg(mid(J.k2, J.f2, 0.55), J.f2, 10, C.dark); foot(J.k2, J.f2, 8, 7, C.dark);
+  seg(J.s2, J.e2, 9, C.back); seg(J.e2, J.h2, 8, C.back); dot(J.h2, 5, C.dark);
   // scabbard on the back; the handle shows while the sword is sheathed
   const sb0 = [J.sh[0] - n[0] * 9 + td[0] * 6, J.sh[1] - n[1] * 9 + td[1] * 6], sb1 = [J.hip[0] - n[0] * 16 - td[0] * 8, J.hip[1] - n[1] * 16 - td[1] * 8];
   seg(sb0, sb1, 5, '#2a1d14');
   if (!o.sword) seg(sb0, [sb0[0] + td[0] * 11 - n[0] * 3, sb0[1] + td[1] * 11 - n[1] * 3], 4, '#4a3524');
   // torso, strap, sash
-  seg(J.hip, J.sh, 21, C.cloth);
-  seg([J.sh[0] - n[0] * 7, J.sh[1] - n[1] * 7], [J.hip[0] + n[0] * 7 + td[0] * 8, J.hip[1] + n[1] * 7 + td[1] * 8], 3, C.wrap);
-  const sp = [J.hip[0] + td[0] * 6, J.hip[1] + td[1] * 6];
-  seg([sp[0] - n[0] * 10, sp[1] - n[1] * 10], [sp[0] + n[0] * 10, sp[1] + n[1] * 10], 6, C.accent);
-  seg([sp[0] - n[0] * 9, sp[1] - n[1] * 9], [sp[0] - n[0] * 16 - 2, sp[1] - n[1] * 16 - 10], 4, C.accent);
-  const cp = mid(J.hip, J.sh, 0.72); // a small chest plate
+  if (J.c) { seg(J.hip, J.waist, 21, C.cloth); seg(J.waist, J.sh, 21, C.cloth); } else seg(J.hip, J.sh, 21, C.cloth); // (two bones when the chest is bent over the pelvis, the one straight bone otherwise)
+  const nL = [J.tdL[1], -J.tdL[0]]; // (the pelvis's own sideways, for the sash)
+  seg([J.sh[0] - n[0] * 7, J.sh[1] - n[1] * 7], [J.hip[0] + nL[0] * 7 + J.tdL[0] * 8, J.hip[1] + nL[1] * 7 + J.tdL[1] * 8], 3, C.wrap);
+  const sp = [J.hip[0] + J.tdL[0] * 6, J.hip[1] + J.tdL[1] * 6];
+  seg([sp[0] - nL[0] * 10, sp[1] - nL[1] * 10], [sp[0] + nL[0] * 10, sp[1] + nL[1] * 10], 6, C.accent);
+  seg([sp[0] - nL[0] * 9, sp[1] - nL[1] * 9], [sp[0] - nL[0] * 16 - 2, sp[1] - nL[1] * 16 - 10], 4, C.accent);
+  const cp = mid(J.waist, J.sh, 0.52); // a small chest plate (on the chest bone)
   seg([cp[0] - n[0] * 6, cp[1] - n[1] * 6], [cp[0] + n[0] * 6, cp[1] + n[1] * 6], 8, C.metal || '#8d97b0');
   seg([cp[0] - n[0] * 5 + td[0] * 2, cp[1] - n[1] * 5 + td[1] * 2], [cp[0] + n[0] * 5 + td[0] * 2, cp[1] + n[1] * 5 + td[1] * 2], 1.6, '#d6dcea');
   // front leg
-  seg(J.hip, J.k1, 12, C.cloth); seg(J.k1, J.f1, 10, C.cloth); seg(mid(J.k1, J.f1, 0.55), J.f1, 10, C.wrap); foot(J.k1, J.f1, 8, 7, C.dark);
-  // head
-  ctx.save(); ctx.translate(J.head[0], J.head[1]); ctx.rotate(-Math.atan2(td[0], td[1]));
+  seg(J.p1, J.k1, 12, C.cloth); seg(J.k1, J.f1, 10, C.cloth); seg(mid(J.k1, J.f1, 0.55), J.f1, 10, C.wrap); foot(J.k1, J.f1, 8, 7, C.dark);
+  // head (it can turn away from the chest's line: eyes up on the opponent in a deep lean)
+  ctx.save(); ctx.translate(J.head[0], J.head[1]); ctx.rotate(-Math.atan2(J.hdir[0], J.hdir[1]));
   dot([0, 0], 11.5, C.cloth);
   ctx.fillStyle = C.skin; ctx.beginPath(); ctx.ellipse(5, 1.5, 7, 3.6, 0, 0, Math.PI * 2); ctx.fill();
   dot([8, 1.6], 1.4, '#14121c');
@@ -55,9 +56,9 @@ function drawNinja(J, C, o) {
   ctx.beginPath(); ctx.moveTo(-11, 6); ctx.quadraticCurveTo(-17, 3 + Math.sin(t * 0.27) * 3, -22, -2 + Math.sin(t * 0.27 + 1) * 4); ctx.stroke();
   ctx.restore();
   // front arm
-  seg(J.sh, J.e1, 9, C.cloth); seg(J.e1, J.h1, 8, C.cloth); seg(mid(J.e1, J.h1, 0.45), J.h1, 8.5, C.wrap); dot(J.h1, 5.5, C.glove);
+  seg(J.s1, J.e1, 9, C.cloth); seg(J.e1, J.h1, 8, C.cloth); seg(mid(J.e1, J.h1, 0.45), J.h1, 8.5, C.wrap); dot(J.h1, 5.5, C.glove);
   seg(mid(J.e1, J.h1, 0.25), mid(J.e1, J.h1, 0.62), 9.5, C.metal || '#8d97b0'); // arm guard
-  seg(J.sh, mid(J.sh, J.e1, 0.42), 13, C.metal || '#8d97b0'); seg(J.sh, mid(J.sh, J.e1, 0.42), 9, C.cloth); // shoulder guard
+  seg(J.s1, mid(J.s1, J.e1, 0.42), 13, C.metal || '#8d97b0'); seg(J.s1, mid(J.s1, J.e1, 0.42), 9, C.cloth); // shoulder guard
   if (o.sword) { // katana: grip, guard and a long blade along the forearm
     const dx = J.h1[0] - J.e1[0], dy = J.h1[1] - J.e1[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
     seg([J.h1[0] - ux * 9, J.h1[1] - uy * 9], J.h1, 4, '#3b2a1e');
