@@ -777,7 +777,7 @@ function updateProjs() {
     if (p.type === 'beam') {
       const own = p.owner;
       p.life--;
-      if (own.state !== 'attack' || !own.move || (own.move.id !== 'qiCannon' && own.move.id !== 'afCannon') || p.life <= 0) { p.dead = true; continue; } // (Tetsu's Qi Cannon, or Hohen's Core Cannon in the golem armour)
+      if (own.state !== 'attack' || !own.move || (own.move.id !== 'qiCannon' && own.move.id !== 'afCannon' && own.move.id !== 'afCannon2') || p.life <= 0) { p.dead = true; continue; } // (Tetsu's Qi Cannon, or Hohen's Core Cannon in the golem armour)
       if (p.hits < p.max && p.t - p.last >= p.interval) {
         const tgt = other(own), hu = hurtbox(tgt, true), hb = projBox(p);
         if (hu && overlap(hb, hu)) {

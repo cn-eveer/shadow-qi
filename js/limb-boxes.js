@@ -7,7 +7,7 @@
    - the COLLISION box: the same parts, so two bodies push each other apart where they really touch (height by height), in the air as on the ground.
    Whatever a blow's picture adds around the limb — an animal, a pillar of light, slash marks — is not part of it. Blows thrown from afar, with a weapon, or by throwing something, keep their own boxes.
    Loaded after body-box.js. */
-const LB_FIT = new Set(['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary']); // (the hurt box and the collision box: everyone's body — never a weapon, a shield or a staff)
+const LB_FIT = new Set(['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist']); // (the hurt box and the collision box: everyone's body — never a weapon, a shield or a staff)
 const LB_HIT = new Set(['ninja', 'brawler', 'kappa', 'salary']); // (the hit box of a fist or foot blow: Mei's staff, Aldric's sword and shield keep their own, and Jesse's and Lyra's blows are projectiles and keep theirs)
 const LB_R = { torso: 21, head: 18, arm: 10, leg: 12, hand: 11, foot: 12 }; // (hurt boxes: a little generous round each bone)
 const LB_RP = { torso: 12, head: 12, arm: 5, leg: 7, hand: 6, foot: 7 }; // (collision boxes: the bones' own thickness)
