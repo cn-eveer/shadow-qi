@@ -232,27 +232,37 @@ function kuroSeq(id, f) {
 }
 function kuroSeqFrame(f, o, mf, mv) {
   const d = mv.kSeq, H = mv.kHits, S0 = H[0].su, dir = f.kDir || f.facing; f.facing = dir; f.vx = 0;
-  const gap = Math.abs(o.x - f.x), want = f.key === 'staff' ? 96 : 44, /* (Mei strikes from staff length) */ toGo = Math.max(0, gap - want) * (Math.sign(o.x - f.x) === dir ? 1 : 0), left = Math.max(1, S0 - 1 - mf), moved = Math.abs(f.x - f.kX0);
-  const step = (sp) => { const v = Math.min(sp, toGo, Math.max(0, (d.travel || 0) - moved)); f.x = clamp(f.x + dir * v, WALL_L, WALL_R); };
+  const gap = Math.abs(o.x - f.x), want = typeof LB_HIT !== 'undefined' && LB_HIT.has(f.key) && typeof lbReachOf === 'function' ? Math.max(30, 24 + lbReachOf(f, mv, H[0].pose, (H[0].a && H[0].a[1] != null ? H[0].a[1] : 0) * (f.ch.scale || 1)) - 4) /* (the dash ends where the limb's own reach is a few pixels into his body) */ : d.sup || d.tackle || mv.kTackle ? (f.key === 'staff' ? 96 : 44) : Math.max(f.key === 'staff' ? 96 : 44, 24 + (H[0].a && H[0].a[1] != null ? H[0].a[1] : 0) * (f.ch.scale || 1) - 22), /* (a weapon's dash ends where the weapon's reach is a few pixels into his body: Mei, with the longest reach, stops well short of him) */ left = Math.max(1, S0 - 1 - mf), moved = Math.abs(f.x - f.kX0);
+  // the dash's reach is fixed when it starts (no homing): the way to the opponent — the least that touches him, and a few pixels more — or its full travel from far away (at most 35% of the
+  // stage), and he can step back out of it. (It starts when the approach does: after the hop back of a backstep, not before.)
+  const touchGap = want; /* (already within reach: there is nowhere to dash to) */
+  const initD = () => { if (mv.kDashD == null) { mv.kDashX0 = f.x; mv.kDashD = Math.max(0, Math.min(d.travel || 280, 336, (Math.sign(o.x - f.x) === dir && gap > touchGap ? Math.max(0, gap - want) + 2 : 0))); } };
+  const remD = () => { initD(); return Math.max(0, mv.kDashD - Math.max(0, (f.x - mv.kDashX0) * dir)); };
+  if (mv.kDashD == null && d.go !== 'backstep') initD(); // (decided on the first frame: whatever the bodies do afterwards, the dash does not grow)
+  const toGo = mv.kDashD != null ? remD() : (Math.sign(o.x - f.x) === dir && gap > touchGap ? Math.max(0, gap - want) + 2 : 0);
+  const step = (sp) => { const v = Math.min(sp, remD()); f.x = clamp(f.x + dir * v, WALL_L, WALL_R); };
   // a dash goes at one speed whatever the distance (its travel over its start-up): from far away it runs the whole way, from close it covers the short way in a few frames at that same speed and stands ready for the hit
   const tideK = f.key === 'kappa' && f.kAwake > 0 && game.flood && game.flood.tide && game.flood.owner === f ? 2 : 1, /* (High Tide: his dashes run twice as fast) */ dashSp = tideK * (d.dsp || (d.sup ? SUP_DASH : Math.max(6, (d.travel || 280) / Math.max(1, S0 - 1)))), dashStep = () => { if (toGo > 0) step(dashSp); };
   if (mf < S0 - 1) { // the approach
     if (d.go === 'dash' || d.go === 'vanish' || d.go === 'step') dashStep();
     if (d.go === 'backstep') { const back = Math.floor((S0 - 1) * (d.backFrac || 0.4)); if (mf <= back) f.x = clamp(f.x - dir * (d.backSpd || 3), WALL_L, WALL_R); else dashStep(); } // (a hop back, then in)
     if (d.go === 'vanish') { f.hidden = mf >= 3 && mf < S0 - 3; if (mf === S0 - 3) puff(f.x, 40); }
-    if (d.go === 'leap') { const up = S0 - 10; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.max(0, gap - want) / Math.max(1, up - mf + 1)); } else if (mf > S0 - 6) f.y = Math.max(0, f.y - 30); }
-    if (d.go === 'bat') { const up = S0 - 8; f.hidden = mf >= 3 && mf < S0 - 5; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.max(0, gap - want) / Math.max(1, up - mf + 1)); } else if (mf === S0 - 5) puff(f.x, 140); else if (mf > S0 - 4) f.y = Math.max(0, f.y - 30); }
-    if (d.go === 'air') { if (d.air === 'drop' || d.air === 'swoop') f.y = Math.max(0, f.y + 0.5); else if (d.air === 'flip' || d.air === 'whirl') { f.y += 1.2; step(2); } else if (d.air !== 'float') f.y = Math.max(0, f.y - 1); }
+    if (d.go === 'leap') { const up = S0 - 10; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(toGo / Math.max(1, up - mf + 1)); } else if (mf > S0 - 6) f.y = Math.max(0, f.y - 30); }
+    if (d.go === 'bat') { const up = S0 - 8; f.hidden = mf >= 3 && mf < S0 - 5; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(toGo / Math.max(1, up - mf + 1)); } else if (mf === S0 - 5) puff(f.x, 140); else if (mf > S0 - 4) f.y = Math.max(0, f.y - 30); }
+    if (d.go === 'air') { const comes = (d.air === 'swoop' || d.air === 'dive' || d.air === 'flip' || d.air === 'whirl') && o.y <= 12 && o.state !== 'knock'; /* (down on someone on the floor; after one in the air the blow stays up with them) */ // (a dive comes down steadily from its first frames to the end of the blow — never hangs and then drops through the floor in two frames)
+      if (comes && mf >= 2) f.y = Math.max(0, f.y - f.y / Math.max(1, S0 + H[0].act - 1 - mf));
+      if (d.air === 'flip' || d.air === 'whirl') step(2);
+      if (!comes) { if (d.air === 'drop' || d.air === 'swoop') f.y = Math.max(0, f.y + 0.5); else if (d.air === 'flip' || d.air === 'whirl') { f.y += 1.2; } else if (d.air !== 'float') f.y = Math.max(0, f.y - 1); } }
   } else { // the hits
     if (d.go === 'leap' || d.go === 'bat') f.y = Math.max(0, f.y - 30);
     if (d.go === 'vanish' && H[1] && mf < H[1].su - 1) step(4); // (the slide keeps going)
     if (d.go === 'air' && d.air === 'drop' && f.y > 0) { f.y = Math.max(0, f.y - 12); f.x = clamp(f.x + dir * 5, WALL_L, WALL_R); }
     if (d.go === 'air' && d.air === 'wheel') { f.y = Math.max(0, f.y - 3); if (Math.abs(f.x - f.kX0) < (d.travel || 0)) f.x = clamp(f.x + dir * 4, WALL_L, WALL_R); }
-    if (d.go === 'air' && d.air === 'swoop' && f.y > 0) { const left = Math.max(1, S0 - 2 + H[0].act - mf); f.y = Math.max(0, f.y - Math.max(10, f.y / left)); if (Math.sign(o.x - f.x) === dir && Math.abs(o.x - f.x) > 34) f.x = clamp(f.x + dir * 7, WALL_L, WALL_R); } // (down at them, stopping at their body)
+    if (d.go === 'air' && d.air === 'swoop' && f.y > 0) { const left = Math.max(1, S0 - 2 + H[0].act - mf); f.y = Math.max(0, f.y - Math.max(10, f.y / left)); if (mv.kSwoopD == null) mv.kSwoopD = Math.max(0, Math.min(336, (Math.sign(o.x - f.x) === dir ? Math.abs(o.x - f.x) - 34 : 0) + 4)); const sw = Math.min(7, Math.max(0, mv.kSwoopD - Math.abs(f.x - f.kX0))); if (sw > 0) f.x = clamp(f.x + dir * sw, WALL_L, WALL_R); /* (the way is fixed when it starts: no homing) */ } // (down at them, stopping at their body)
     if (d.go === 'air' && (d.air === 'flip' || d.air === 'whirl') && f.y > 0) { const left = Math.max(1, S0 - 2 + H[0].act - mf); f.y = Math.max(0, f.y - Math.max(8, f.y / left)); /* (from any height — Mei jumps highest — it comes down on them before the blow ends) */ if (Math.abs(f.x - f.kX0) < (d.travel || 0) && (Math.sign(o.x - f.x) !== dir || Math.abs(o.x - f.x) > 34)) f.x = clamp(f.x + dir * 4, WALL_L, WALL_R); }
-    if (d.go === 'air' && d.air === 'dive' && f.y > 0) { f.y = Math.max(0, f.y - 8); f.x = clamp(f.x + dir * 4, WALL_L, WALL_R); }
+    if (d.go === 'air' && d.air === 'dive' && f.y > 0) { const left = Math.max(1, S0 - 2 + H[0].act - mf); f.y = Math.max(0, f.y - Math.max(8, f.y / left)); /* (the dive comes down onto them from any height: the foot is at their height by the time the blow ends) */ f.x = clamp(f.x + dir * 4, WALL_L, WALL_R); }
   }
-  if (mf >= S0 - 1 && f.hitConnected && d.go !== 'leap' && d.go !== 'bat') { const g = Math.abs(o.x - f.x), keep = f.key === 'staff' ? 96 : 50; if (g > keep && Math.sign(o.x - f.x) === dir) f.x = clamp(f.x + dir * Math.min(6, g - keep), WALL_L, WALL_R); } // (he keeps up with them between hits)
+  if (mf >= S0 - 1 && f.hitConnected && d.go !== 'leap' && d.go !== 'bat') { const g = Math.abs(o.x - f.x), keep = f.key === 'staff' ? 96 : 50; { const slack = f.key === 'staff' || f.key === 'paladin' ? 0 : 12, spd = f.key === 'staff' || f.key === 'paladin' ? 4 : 2; if (g > keep + slack && Math.sign(o.x - f.x) === dir) f.x = clamp(f.x + dir * Math.min(spd, g - keep - slack), WALL_L, WALL_R); } } // (he keeps up with them between hits — a little: the blow's own reach does the rest)
   if (d.sup && f.hitConnected && o.state === 'knock' && o.juggle && o.y > 0 && mf <= mv.startup + mv.active) { const hold = d.go === 'air' ? f.y + 10 : 70; if (o.y > hold) o.y += (hold - o.y) * 0.2; o.vy = 0; } // (a super holds someone it caught in the air at its height: every hit reaches them, none carries them off)
   for (const h of H) if (h.hop && mf >= h.su - 7 && mf < h.su - 1) f.y = Math.min(h.hop, f.y + h.hop / 5); // (a hop starts before its hit comes out)
   let k = -1; for (let i = 0; i < H.length; i++) if (mf >= H[i].su - 1 && mf <= H[i].su - 2 + H[i].act) k = i;
@@ -300,7 +310,7 @@ function kuroOld(mv, id) {
   const own = mv.onFrame;
   mv.onFrame = function (f, o, mf) {
     if (id === 'vanishSlide' && f.hitConnected) f.vx = 0; else if (own) own.apply(this, arguments);
-    if (f.hitConnected && f.y <= 0 && d.go !== 'leap' && id !== 'teleKick' && id !== 'vanishDrop') { const g = Math.abs(o.x - f.x); if (g > 50) f.x = clamp(f.x + Math.sign(o.x - f.x) * Math.min(8, g - 50), WALL_L, WALL_R); } // (between hits he keeps up with them)
+    if (f.hitConnected && f.y <= 0 && d.go !== 'leap' && id !== 'teleKick' && id !== 'vanishDrop') { const g = Math.abs(o.x - f.x); if (g > 56) f.x = clamp(f.x + Math.sign(o.x - f.x) * Math.min(3, g - 56), WALL_L, WALL_R); } // (between hits he keeps up with them, a little)
     const rel = mf - mv.startup; let k = -1; for (let i = 0; i < H.length; i++) if (rel >= H[i].su - s0 + 1 && rel <= H[i].su - s0 + H[i].act) k = i;
     if (k < 0) return; const h = H[k]; if (f.hitCount < k) f.hitCount = k;
     if (Math.sign(o.x - f.x) === -f.facing && Math.abs(o.x - f.x) > 10) { f.facing = -f.facing; mv.kPassed = true; } // (it carried him past them: the next hit is toward them)
@@ -442,7 +452,7 @@ function kuroCancel(f, o, inp) {
     // the desperation tackle (↓ + P + K) can be thrown out of ANY recovery: the recovery of an attack (hit, guarded or whiffed), the landing after a jump attack,
     // a walk or a dash — it costs guard meter, not MP, and starts at once. Not out of hit-stun or guard-stun (that would be an escape)
     if (inp && inp.sup && inp.down && inp.btn && f.y <= 0 && !f.kTackleNow) {
-      const rec = (f.state === 'attack' && f.move && f.move.startup < 900 && !f.move.kTackle && !f.move.kPower && f.mf > f.move.startup + (f.move.active || 0)) || f.state === 'land' || f.state === 'dash' || f.state === 'walk';
+      const rec = (f.state === 'attack' && f.move && f.move.startup < 900 && !f.move.kTackle && !f.move.kPower && f.mf > f.move.startup + (f.move.active || 0)) || (f.state === 'attack' && f.move && f.move.kGrab && (f.hitConnected || f.lastResult === 'hit')) /* (a grab that has thrown them: the desperation tackle can follow at once) */ || f.state === 'land' || f.state === 'dash' || f.state === 'walk';
       if (rec) { const sid = kuroSuperId(f, inp), S = specOf(f); if (sid && sid === S.tackle) { f.kTackleNow = true; f.move = null; setState(f, 'stand'); startMove(f, kuroSeq(sid, f), 1); inp = { ...inp, btn: null, sup: false, down: false }; arguments[2] = inp; } } }
     if (!inp || !inp.sup) f.kTackleNow = false;
   }
@@ -597,7 +607,7 @@ const specDmg = (a, d, h) => { const mv = a.state === 'attack' && a.move, n = d.
   return r;
 }; }
 // (a spike into the floor is a bounce: past the bounce limit it doesn't happen — they just fall)
-function spikeRefused(d, a) { if (!isSpec(a) || d.kBounceT === game.frame || ((d.rises || '').split('B').length - 1) < BOUNCE_MAX) return false; popText(d.x, GROUND - d.y - 200, 'BOUNCE LIMIT', '205,205,220'); return true; }
+function spikeRefused(d, a) { if (!isSpec(a) || d.kBounceT === game.frame || ((d.rises || '').split('B').length - 1) < bounceMax(d)) return false; popText(d.x, GROUND - d.y - 200, 'BOUNCE LIMIT', '205,205,220'); return true; }
 // a bounce counts once (the hit counts it; touching the floor doesn't count it again)
 { const base = registerRise; registerRise = function (d, kind) { if (kind === 'B' && d.kSkipLandB) { d.kSkipLandB = false; d.kNoLandPop = true; return false; } return base.apply(this, arguments); }; }
 // Kuro's Falling Moon Slash: just a mid (no knockdown, no lift), short recovery on a hit
@@ -682,19 +692,20 @@ const MEI_BUTT_L = new Set(['Butt Strike', 'Windmill Swing', 'Low Butt Strike'])
 // ---------- body collision (the page's pushbox) ----------
 // Kuro, Tetsu and Mei: a body 44 px wide (22 each side) and 70 px tall. Two bodies on the ground never come closer than that and keep their sides;
 // whoever is moving into the other (attacking, dashing) is the one stopped, two still bodies share the push, and at a wall the other one is pushed
-// out. Above 30 px in the air there is no body (jumps can cross over); moves made to pass through (noPush) and launched or lying bodies don't push.
-const SPEC_PUSH = { half: 22, h: 70, air: 30 };
+// out. A jump meets the body in the air (only a fighter whose feet are above the other's head may cross over); moves made to pass through (noPush) and launched or lying bodies don't push.
+const SPEC_PUSH = { half: 22, h: 135, air: 135 }; // (the body box covers the whole body, feet to the top of the head: nobody walks through a fighter whose head is above their feet)
 const specPair = (a, b) => isSpec(a) || isSpec(b);
-const specMin = (a, b) => isSpec(a) && isSpec(b) ? SPEC_PUSH.half * 2 : SPEC_PUSH.half + 23 * (isSpec(a) ? b : a).ch.scale; // (against another fighter: half of his own box)
-const specFree = f => f.hidden || f.y > SPEC_PUSH.air || (f.state === 'attack' && f.move && (f.move.noPush || f.move.id === 'counterVanish')) || ['knock', 'down', 'roll', 'broll', 'getup', 'ko', 'caught'].includes(f.state) || f.grabLock > 0;
+const specMin = (a, b, sd) => (lbOn(a) || lbOn(b)) ? lbPairMin(a, b, sd) : (isSpec(a) ? bodyExt(a, sd) : 23 * a.ch.scale) + (isSpec(b) ? bodyExt(b, -sd) : 23 * b.ch.scale); // (how far each body reaches toward the other this frame — Kuro's from his limb boxes, see limb-boxes.js)
+const specFree = f => f.hidden || (f.state === 'attack' && f.move && (f.move.noPush || f.move.id === 'counterVanish')) || ['knock', 'down', 'roll', 'broll', 'getup', 'ko', 'caught'].includes(f.state) || f.grabLock > 0;
 const specMoving = f => f.state === 'attack' || f.state === 'dash';
-const specPassing = f => f.hidden || f.state === 'jump' || ['knock', 'down', 'roll', 'broll', 'getup', 'ko', 'caught'].includes(f.state) || f.grabLock > 0 ||
+const specPassing = f => f.hidden || ['knock', 'down', 'roll', 'broll', 'getup', 'ko', 'caught'].includes(f.state) || f.grabLock > 0 ||
   (f.state === 'attack' && f.move && (f.move.noPush || f.move.id === 'counterVanish' || f.move.air || f.move.kAir || (f.move.kSeq && f.move.kSeq.go === 'air'))); // (a jump, a move made to pass through, a launched body: it may end up on the other side — a dive or a rising strike lands back on its own)
 { const base = pushApart; pushApart = function (a, b) {
   if (!specPair(a, b) || a.state === 'knock' || b.state === 'knock') return base.apply(this, arguments); // (a launched body: the game's own rule — the juggle keeps its arc)
   const recent = game.sideF === game.frame - 1 && Math.abs(a.x - game.sideAx) + Math.abs(b.x - game.sideBx) < 100;
-  if (specFree(a) || specFree(b)) { if (specPassing(a) || specPassing(b) || !recent) game.side = Math.sign(b.x - a.x) || game.side || 1; game.sideF = game.frame; game.sideAx = a.x; game.sideBx = b.x; return; } // (crossing allowed: the side follows where they are; only off the ground: they keep their sides)
-  const sd = (recent && game.side) || Math.sign(b.x - a.x) || a.facing, min = specMin(a, b), gap = (b.x - a.x) * sd;
+  const clearY = bodiesClearY(a, b); // (one is over the other's head: it may cross; otherwise a jump meets the body and stops at it)
+  if (specFree(a) || specFree(b) || clearY) { if (specPassing(a) || specPassing(b) || clearY || !recent) game.side = Math.sign(b.x - a.x) || game.side || 1; game.sideF = game.frame; game.sideAx = a.x; game.sideBx = b.x; return; } // (crossing allowed: the side follows where they are; only off the ground: they keep their sides)
+  const sd = (recent && game.side) || Math.sign(b.x - a.x) || a.facing, min = specMin(a, b, sd), gap = (b.x - a.x) * sd;
   if (gap < min) { const need = min - gap, ma = specMoving(a), mb = specMoving(b), wa = ma && !mb ? 1 : mb && !ma ? 0 : 0.5;
     a.x -= sd * need * wa; b.x += sd * need * (1 - wa);
     for (const [f, o, dir] of [[a, b, -sd], [b, a, sd]]) { const cl = clamp(f.x, WALL_L, WALL_R); if (cl !== f.x) { f.x = cl; o.x = clamp(cl - dir * min, WALL_L, WALL_R); } } } // (at the wall: the other one is pushed out)
@@ -702,8 +713,8 @@ const specPassing = f => f.hidden || f.state === 'jump' || ['knock', 'down', 'ro
 }; }
 { const base = bodyKeep; bodyKeep = function (a, b) { // (end of the frame: hits, pulls and move endings can't leave them inside each other or swapped)
   if (!specPair(a, b)) return base.apply(this, arguments);
-  if (specFree(a) || specFree(b) || !game.side || Math.abs(a.x - game.sideAx) + Math.abs(b.x - game.sideBx) > 100) return;
-  const min = specMin(a, b), gap = (b.x - a.x) * game.side; if (gap >= min - 0.5) return;
+  if (specFree(a) || specFree(b) || bodiesClearY(a, b) || !game.side || Math.abs(a.x - game.sideAx) + Math.abs(b.x - game.sideBx) > 100) return;
+  const min = specMin(a, b, game.side), gap = (b.x - a.x) * game.side; if (gap >= min - 0.5) return;
   const need = min - gap, ma = specMoving(a), mb = specMoving(b), wa = ma && !mb ? 1 : mb && !ma ? 0 : 0.5;
   a.x -= game.side * need * wa; b.x += game.side * need * (1 - wa);
   for (const [f, o, dir] of [[a, b, -game.side], [b, a, game.side]]) { const cl = clamp(f.x, WALL_L, WALL_R); if (cl !== f.x) { f.x = cl; o.x = clamp(cl - dir * min, WALL_L, WALL_R); } }

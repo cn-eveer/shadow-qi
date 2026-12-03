@@ -7,9 +7,9 @@
 const LONGEST = {
   ninja: [['→ → + K', 'start'], ['U', 'air'], ['↓ + I', 'linkBuf'], ['U', 'air'], ['↓ + I', 'linkBuf'], ['W', 'jump'], ['I', 'airChain'], ['← ← + K', 'cancel']],
   brawler: [['↓ + I', 'start'], ['← ← + K', 'cancel'], ['↓ + I', 'air'], ['W', 'jump'], ['J', 'airChain'], ['← ← + K', 'cancel'], ['↓ + I', 'air'], ['← ← + Punch + Kick', 'cancel']],
-  staff: [['K', 'start'], ['K', 'chain'], ['↓ + I', 'linkBuf'], ['← ← + K', 'cancel'], ['U', 'air'], ['I', 'chain'], ['↓ + I', 'linkBuf'], ['↓ + Punch + Kick', 'cancel']],
+  staff: [['K', 'start'], ['K', 'chain'], ['↓ + I', 'linkBuf'], ['← ← + K', 'cancel'], ['U', 'air'], ['I', 'chain'], ['↓ + I', 'linkBuf']],
   psychic: [['↓ + K', 'start'], ['→ → + I', 'cancel'], ['U', 'air'], ['→ → + I', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
-  paladin: [['→ → + J', 'start'], ['U', 'air'], ['I', 'chain'], ['↓ + I', 'chain'], ['→ → + K', 'cancel'], ['U', 'air'], ['U', 'chain'], ['J', 'chain']],
+  paladin: [['→ → + J', 'start'], ['U', 'air'], ['I', 'chain'], ['↓ + I', 'chain'], ['→ → + K', 'cancel'], ['U', 'air'], ['U', 'chain']],
   kappa: [['→ → + K', 'start'], ['U', 'air'], ['I', 'chain'], ['← ← + K', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
   gunman: [['↓ + I', 'start'], ['W', 'jump'], ['U', 'airHit'], ['← ← + K', 'cancel'], ['↓ + I', 'start'], ['W', 'jump'], ['U', 'airHit'], ['← ← + K', 'cancel']],
 };
@@ -37,6 +37,7 @@ const COMBO_PICK = {
   psychic: ["Lyra string: launcher", "1. Glyph Trip: two juggles", "2. Psychic Lift: two juggles", "3. Falling Star: two juggles", "4. Triple Ray: two juggles", "5. Counter Gravity Well: two juggles", "6. Ground trap: one juggle", "8. Staff Ram: launch", "Longest: two lifts and two bounces", "11. Crystal Storm: Lv3"],
   paladin: ["1. Five-hit string", "2. Heaven’s Rise launcher", "3. Low Cleave launcher", "7. Judgement Thrust", "9. Crusader Leap", "11. Heavy Cleave into Judgement Thrust", "15. Rising Parry", "17. Bulwark Parry", "Longest: two lifts and two bounces", "23. Heavy Cleave into Sanctuary"],
   kappa: ["1. Whirlpool string: five hits", "2. Rising Geyser launcher", "5. Low string: Belly Trip", "8. Pounce bounces", "12. Beak Snap into Pounce", "15. Water Bubble stun", "17. Shell Spin Dash", "28. Shell Drop bounces", "Longest: two lifts and two bounces", "23. Belly Slide into Torrent Fury"],
+  salary: ["1. Five-hit paperwork string", "2. Promotion launcher", "3. Briefcase Smash", "4. Overtime Uppercut", "5. Briefcase Trip", "6. Briefcase Swing", "23. Grab", "8. Angel: Halo Fist", "9. Angel: Dogeza Uppercut", "10. Angel: Holy Ascension", "11. Angel: Rising Halo", "12. Angel: Wing Sweep", "13. Angel: Halo Swing", "14. Angel: Angel Glide", "15. Devil: Horn Charge", "16. Devil: Pitchfork Rise", "17. Devil: Dogeza Uppercut", "18. Devil: Tail Sweep", "19. Devil: Hellfire Geyser", "20. Devil: Tail Lash", "21. Devil: Hell Hook", "22. Mid-combo: Normal → Angel", "23. Mid-combo: Normal → Devil", "24. Mid-combo: Angel → Devil", "25. Mid-combo: Normal → Angel → Devil"], // (25: seven normal, seven angel, seven devil, four that change form in the combo)
   gunman: ["Jesse string: five hits", "1. Sky Shot: one juggle", "4. Jump Shot into the string", "5. Quick Draw into the string", "6. Make 'em Dance, then Sky Shot", "3. Showdown: draws first", "17. Pistol-Whip Charge launches", "20. Lift, lift", "Longest: two lifts and two bounces", "14. Quick Draw into Bullet Hail"],
 };
 { const renumber = (nm, i) => /^\d+\.\s/.test(nm) ? nm.replace(/^\d+\.\s/, (i + 1) + '. ') : (i + 1) + '. ' + nm, renamed = {};
@@ -45,5 +46,5 @@ const COMBO_PICK = {
       const nm = renumber(old, list.length), ja = JA_DEMO[old]; if (ja) { try { Object.defineProperty(JA_DEMO, nm, { value: { ...ja, n: ja.n ? renumber(ja.n, list.length) : ja.n }, configurable: true, enumerable: true, writable: true }); } catch (e) { console.warn('JA name', nm, e.message); } }
       renamed[key + '|' + old] = nm; d.name = nm; list.push(d); });
     COMBO_SET[key] = list; }
-  const OPEN = { psychic: '11. Crystal Storm: Lv3', kappa: '23. Belly Slide into Torrent Fury', gunman: '14. Quick Draw into Bullet Hail', paladin: '23. Heavy Cleave into Sanctuary' }; // (the reel's clips whose sample is no longer in the ten: the nearest one that is)
+  const OPEN = { psychic: '11. Crystal Storm: Lv3', kappa: '23. Belly Slide into Torrent Fury', gunman: '14. Quick Draw into Bullet Hail', paladin: '23. Heavy Cleave into Sanctuary', salary: '25. Mid-combo: Normal → Angel → Devil' }; // (the reel's clips whose sample is no longer in the ten: the nearest one that is)
   for (const c of OP_BATTLE) { if (OPEN[c.key] && !renamed[c.key + '|' + c.name]) c.name = OPEN[c.key]; const nm = renamed[c.key + '|' + c.name]; if (nm) c.name = nm; } } // (the opening reel finds its sample by name)

@@ -568,7 +568,7 @@ function chainMoveBase(id, f) {
       hitbox: [-15,90,-40,115], meteor: true, kd: true, kdVx: 1, kdVy: -8, hitstop: 11, gdrain: 10, wind: 'jump', pose: 'diveKick', selfMove: true,
       trail: { cx: 0, cy: 40, r: 70, a0: 160, a1: 260, col: K ? '190,150,255' : FXC },
       onStart(f) { f.vy = 3; f.vx = f.facing * 2; }, // a little hop over them...
-      onFrame(f, o, mf) { if (mf === 4) { f.vy = -14; f.vx = f.facing * 5; } } }; // ...then dive feet-first
+      onFrame(f, o, mf) { if (mf === 4) { f.vx = f.facing * 5; } } }; // ...then dive feet-first, falling at the jump's own gravity (no extra speed)
       if (K) Object.assign(m, { limbJoint: 'f1', limbReach: 26, limbBack: 14, limbUp: 16, limbDown: 16, sweepBox: true, bodyHurt: true }); // Kuro: a compact box on the diving foot, swept along the fast dive, in place of the shared, oversized guess (and reaching below the floor)
       if (f.key === 'brawler') Object.assign(m, { limbJoint: 'f1', limbReach: 66, limbBack: 14, limbUp: 16, limbDown: 16, sweepBox: true, bodyHurt: true }); // Tetsu: a compact box on the diving foot too, with enough reach that his own hurtbox never leads it through the dive
       return m; }

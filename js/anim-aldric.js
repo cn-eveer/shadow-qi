@@ -8,7 +8,7 @@ Object.assign(POSES, {
   alRiseBack: P(-24, 40, 60, 120, 150, 34, 2, -12, -40), alSideSw: P(24, 20, 70, 100, 60, 70, 6, -50, -50), alBackSw: P(-10, 160, 120, 60, 40, 60, 0, -50, -40), // (a lean back under the rising cut / a flat sweep out to the side / the sword drawn across behind)
   alLeapUp: P(-14, 176, 180, 130, 140, 50, 40, -10, 30), alCrossFall: P(46, 100, 90, 70, 70, 80, -10, -40, -60), // (high in the air, both arms up / the cross coming down)
   alRaiseArms: P(-12, 170, 175, 160, 172, 20, 2, -18, -6), alSpread: P(0, 110, 120, 105, 110, 30, 6, -30, -14), alPalms: P(10, 60, 70, 150, 120, 36, 4, -36, -12), // (arms to the sky / spread wide / palms offered out)
-  alShieldSky: P(-8, 40, 90, 70, 170, 28, 4, -26, -10), alSwordSky: P(-8, 176, 100, 170, 70, 28, 4, -26, -10), alBow: P(54, 60, 50, 36, 30, 40, 6, -30, -14), // (the shield lifted / the sword lifted / a bow)
+  alShieldSky: P(-8, 40, 90, 70, 170, 28, 4, -26, -10), alSwordSky: P(-8, 176, 100, 170, 70, 28, 4, -26, -10), alBow: P(54, 60, 50, 36, 30, 40, 6, -30, -14), // (the blade lifted / the sword lifted / a bow)
   alGreatW: P(-22, 178, 180, 150, 170, 30, 6, -30, -12), alGreat: P(50, 90, 30, 60, 50, 74, -8, -44, -56), // (the sword far back over the head / the great cleave down)
 });
 const alKey = (f, mf, keys, last) => { if (mf > keys[keys.length - 1][0] + 2) return null; for (let i = 0; i < keys.length; i++) if (mf <= keys[i][0]) { const p0 = i ? POSES[keys[i - 1][1]] : (f.prevPose || POSES.alKneelOath), f0 = i ? keys[i - 1][0] : 0; return lerpPose(p0, POSES[keys[i][1]], ease(clamp((mf - f0) / Math.max(1, keys[i][0] - f0), 0, 1))); } return POSES[keys[keys.length - 1][1]]; };
