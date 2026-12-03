@@ -149,7 +149,7 @@ function drawProjBase(p) {
     ctx.restore();
   } else if (p.type === 'beam') {
     const b = projBox(p), grow = Math.min(1, p.t / 6), fade = Math.min(1, p.life / 8);
-    const cb = p.coreBeam, yc = GROUND - (cb ? 88 : 125), hh = (cb ? 70 : 110 + Math.sin(p.t * 0.9) * 6) * grow * fade, C = cb ? ['255,170,60', '255,215,130'] : ['60,200,255', '140,240,255']; // (Hohen's Core Cannon: gold, out of his belly)
+    const cb = p.coreBeam, lv = p.coreLv || 3, yc = GROUND - (cb ? 88 : 125), hh = (cb ? (lv === 2 ? 40 : 98 + Math.sin(p.t * 0.9) * 5) : 110 + Math.sin(p.t * 0.9) * 6) * grow * fade, C = cb ? (lv === 2 ? ['255,95,50', '255,175,120'] : ['255,200,70', '255,245,200']) : ['60,200,255', '140,240,255']; // (Hohen's Core Cannon, out of his belly: Lv2 a thin ember-red beam, Lv3 a thick white-gold one)
     const x0 = b.x0, w = b.x1 - b.x0;
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     ctx.fillStyle = `rgba(${C[0]},.35)`; ctx.fillRect(x0, yc - hh - 10, w, (hh + 10) * 2);
@@ -390,8 +390,8 @@ function healthBar(f, x, left) {
   const nw = ctx.measureText(nm(f.ch)).width;
   ctx.font = SMALL; ctx.fillStyle = 'rgba(255,255,255,.78)';
   ctx.fillText(game.online ? (f.netName || '') + (f.side === NET.side ? L(' (you)', '（あなた）') : '') : game.watch ? 'CPU ' + (f.side + 1) : game.demo ? (f.side === 0 ? L('DEMO', '見本') : L('DUMMY', 'ダミー')) : f.side === 0 ? L('YOU', 'あなた') : (game.training ? L('DUMMY', 'ダミー') : 'CPU'), left ? x + nw + 8 : x + w - nw - 8, ny + 4);
-  if (f.ch.ammo) (f.key === 'alchemist' ? stoneRow : ammoRow)(f, left ? x + w - 52 : x + 52, ny + 9, left);
-  if (f.golem) fuseGauge(f, left ? x + w - 52 : x + 52, ny + 17, left); // (Hohen: the fusion gauge, under his stones)
+  if (f.ch.ammo && f.key !== 'alchemist') ammoRow(f, left ? x + w - 52 : x + 52, ny + 9, left);
+  if (f.golem) fuseGauge(f, left ? x + w - 52 : x + 52, ny + 9, left); // (Hohen: the fusion gauge, under his stones)
   for (let i = 0; i < (game.training ? 0 : 2); i++) {
     const cx = left ? x + w - 10 - i * 20 : x + 10 + i * 20;
     ctx.beginPath(); ctx.arc(cx, ny + 9, 6.5, 0, Math.PI * 2);

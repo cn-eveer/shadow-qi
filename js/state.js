@@ -2,7 +2,7 @@
 /* ================= game state ================= */
 const ALL_CHARS = ['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist'];
 // the fighters after Lyra are hidden for now (not yet reworked): not in the pickers, the move-list tabs, the online picker or the opening. Their code stays; delete one from this set to bring them back.
-const HIDDEN_CHARS = new Set(['alchemist']); // (Hohen is hidden for now)
+const HIDDEN_CHARS = new Set([]); // (Hohen is selectable on the 1.6.10 branch so he can be checked)
 const CHAR_ORDER = ALL_CHARS.filter(k => !HIDDEN_CHARS.has(k));
 const L = (en, ja) => game.lang === 'ja' ? ja : en; // English or Japanese
 const nm = ch => game.lang === 'ja' ? ch.nameJa : ch.name;

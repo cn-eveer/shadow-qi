@@ -16,10 +16,17 @@
 CHARS.alchemist = {
   name: 'HOHEN', title: 'Golem Doctor', nameJa: 'ホーエン', titleJa: 'ゴーレム博士', dmgMul: 1.15, scale: 1, walk: 1.8, back: 1.5, jumpX: 2.8, noDash: true, jumpV: 17, jugDmg: 1,
   pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.6, auraCol: '255,200,120', fxCol: '255,200,120',
-  ammo: 10, // ten glowing stones in his pockets: every stone he throws or sets as a trap uses one, and they come back one at a time
-  sp: { fK: 'alUpStone', fKH: 'alTrap', fP: 'alShield', fPH: 'alTackle', bKH: 'alBedrock' }, sup: 'alOpus', fuseSp: 'alFuse',
+  meterMax: 300, // (1.6.10: three bars like the others — P + K the golem armour (1 bar), ← ← + P + K Magnum Opus (2 bars), and in the armour → → + P + K the Great Core Cannon (3 bars))
+  // (no stone limit and no stone gauge any more: he throws one stone at a time, as often as he likes)
+  sp: { fK: 'alUpStone', fKH: 'alTrap', fP: 'alShield', fPH: 'alGolemTackle', bKH: 'alBedrock' }, sup: 'alOpus', fuseSp: 'alFuse',
   spBF: { lp: 'alKnuckleThrow', hk: 'alBigStone' }, // ← → + U: his stone-knuckle / thrown stone · ← → + K: one great stone that breaks a guard
-  guardMul: 1 / 0.7, // (his guard meter lasts seven tenths as long as Kuro's) // (← → + J + K with a full fusion gauge: the golem armour)
+  guardMul: 1 / 0.7, // (his guard meter lasts seven tenths as long as Kuro's) // (P + K, 1 bar: the golem armour)
+  frames: { // 発生 is what each technique's wind-up already is; 持続, 硬直 and 硬直差 on guard are set here (see moveFrames). The golem's blows keep GOLEM_ACT's own numbers.
+    alUpStone: { act: 2, rec: 16, blk: -8 }, alTrap: { act: 2, rec: 16 },
+    alBedrock: { act: 4, rec: 16, blk: -18 }, // (a heavy: punishable when guarded)
+    alKnuckleThrow: { act: 2, rec: 24, blk: -12 }, alBigStone: { blk: 3 }, // (the far throw is slow and leaves him open; up close the knuckle is plus on guard, set on the move; the Great Stone is plus on guard)
+    alStoneSweep: { act: 3, rec: 18, blk: -13 }, alElbow: { act: 3, rec: 20, blk: -12 },
+    alPalm: { act: 2, rec: 26, blk: -16 }, alFan: { act: 2, rec: 22, blk: -10 } },
   normalLook: {},
   colors: { coat: '#f4f6f8', coatB: '#d4d9de', pants: '#3a3f4f', pantsB: '#2b2f3b', shoe: '#2a2a30', shirt: '#cfe3f2', skin: '#efc9a4', hair: '#8e8f96', glass: '#2a2a30', stetho: '#2b2b33' },
   meterCol: ['#d98a2c', '#ffe0a8'], bannerCol: 'rgba(150,110,60,.9)', idle: 'alIdle', chargePose: 'alStoneUp', winPose: 'alPresent', atkCD: 8, recoverT: 10, hitFx: 'star',
@@ -27,8 +34,8 @@ CHARS.alchemist = {
 };
 Object.assign(CHARS.alchemist, { altColors: { ...CHARS.alchemist.colors, coat: '#d9e6dc', coatB: '#b7c9bb', shirt: '#f0d8c0', hair: '#4a3b2e' } });
 Object.assign(POSES, { // throwing a stone: the arm drawn back behind him with the weight on the back foot, then whipped through and forward
-  alThrowW: P(-14, -105,-150, 30,60, 22,10, -26,-14),
-  alThrow: P(22, 100,92, -26,14, 36,6, -24,-10), // (the release: the arm out level at the shoulder, not across his face)
+  hoThrowW: P(-14, -105,-150, 30,60, 22,10, -26,-14),
+  hoThrow: P(22, 100,92, -26,14, 36,6, -24,-10), // (the release: the arm out level at the shoulder, not across his face)
   alThrowLow: P(30, 70,86, -10,30, 40,4, -26,-12),
   alKnuckleW: P(-6, 20,120, -30,20, 24,6, -24,-10), alKnuckle: P(18, 92,92, -30,40, 34,6, -26,-10), // a stone held in the fist, driven straight out
   alOpus: P(-8, 160,172, 150,168, 22,4, -22,-8), // both arms raised
@@ -42,7 +49,7 @@ Object.assign(POSES, { // throwing a stone: the arm drawn back behind him with t
 // U, I: the golem · J, K: Hohen · ↓ + U: golem low punch · ↓ + I: golem uppercut (a launcher) · ↓ + J / ↓ + K: his low stones
 // → → + J: stone lob (stuns) · → → + K: trap stone · → → + U: shield bash · → → + I: tackle (in a juggle: Golem Meteor, the bounce)
 // ← ← + K: Bedrock Stride (stone skin: armour, then a burst all round him) · in a juggle: U the golem's rising jab, I Stone Pillar, K Stone Comet
-// U + J: Magnum Opus (the super) · ← → + J + K with a full fusion gauge: the golem armour for twenty seconds
+// ← ← + U + J: Magnum Opus (Lv2, 2 bars) · U + J (P + K): the golem armour for ten seconds (the power-up, 1 bar) · in it → → + U + J: Great Core Cannon (Lv3, 3 bars)
 const conductIn = (f, mv, mf) => { // the doctor keeps conducting until the golem has thrown the blow he ordered: no new order (or string step) before it lands
   const g = f.golem; if (!g || mf <= mv.startup) return; // (and for a heavy blow that's guarded or misses, until the golem has nearly recovered: he's committed to it, so it can be punished)
   const a = g.act, A = a && GOLEM_ACT[a.kind], mine = a && a.by === f.serial;
@@ -59,7 +66,7 @@ function selfPunch(f, o, p) { // his own blow (the stone-knuckle)
 }
 function hohenStone(f, o, ex = {}) { // J: up close a stone-knuckle (no stone spent); from further off, a thrown stone
   if (nearO(f, o) || ex.knuckle) { const x = f.x + f.facing * 62, y = GROUND - f.y - 104; parts.push({ type: 'ring', x, y, r: 6, vr: 3.5, life: 10, max: 10, col: '255,210,120' }); sfx('swing');
-    selfPunch(f, o, { box: [0, 100, 60, 140], dmg: Math.round(24 * (ex.k || 1) * holdMul(f)), stun: 22, bstun: 10, push: 1.4, hitstop: 6, gdrain: 5, label: ex.label === 'Stone Barrage' ? 'Stone Barrage' : 'Stone Knuckle', ...(ex.h || {}) }); }
+    selfPunch(f, o, { box: [0, 100, 60, 140], dmg: Math.round(24 * (ex.k || 1) * holdMul(f)), stun: 22, bstun: 10, push: 1.4, hitstop: 6, gdrain: 5, label: ex.label === 'Stone Blow' ? 'Stone Blow' : 'Stone Knuckle', ...(ex.h || {}) }); }
   else alchemistStone(f, o, 70, ex);
 }
 // one beat: he gestures (the golem gets its order on that frame), or he strikes / throws himself
@@ -71,14 +78,14 @@ const beat = (label, pose, kind, ex = {}) => ({ label, startup: 4, active: 2, re
     if (mf === mv.startup) { if (mv.punchNow) { f.vx = 0; hohenStone(f, o, { knuckle: true }); } else if (kind) golemOrder(f, kind); if (ex.also) ex.also(f, o); }
     if (ex.each && mf >= mv.startup) ex.each(f, o, mf - mv.startup);
     conductIn(f, mv, mf); } });
-const throwAnim = n => (f, mf) => { const mv = f.move; if (mf < mv.startup || mf > mv.startup + n) return null; const k = (mf - mv.startup) % 7; return lerpPose(POSES.alThrowW, POSES.alThrow, clamp(k / 2, 0, 1)); }; // (each stone of a volley gets its own throw)
+const throwAnim = n => (f, mf) => { const mv = f.move; if (mf < mv.startup || mf > mv.startup + n) return null; const k = (mf - mv.startup) % 7; return lerpPose(POSES.hoThrowW, POSES.hoThrow, clamp(k / 2, 0, 1)); }; // (each stone of a volley gets its own throw)
 const KNUCKLE = { wind: 'alKnuckleW', pose: 'alKnuckle', startup: 6, recovery: 9 };
 const volleyBeat = lvl => (f, o, k) => { if (k <= 14 && k % 7 === 0) alchemistVolley(f, o, lvl, k / 7); }; // three stones, seven frames apart
 // the duet strings: up to three presses of U and J in any order, then a finisher
 const DUET1 = { lp: 'aU2', lk: 'aJ2', hp: 'aGrab', dhp: 'aUp', hk: 'aVol' }, DUET2 = { lp: 'aHam', lk: 'aJF', hp: 'aGrab', dhp: 'aUp', hk: 'aVol' };
-const hStone = (label, chain) => beat(label, 'alThrow', null, { noSmear: true, wind: 'alThrowW', startup: 7, recovery: 13, near: KNUCKLE, also: (f, o) => hohenStone(f, o), chain, midHit: true }); // (the next press can come a little late and still string; midHit: on J, but a stone or a knuckle at body height — guard it standing)
+const hStone = (label, chain) => beat(label, 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 7, recovery: 13, near: KNUCKLE, also: (f, o) => hohenStone(f, o), chain, midHit: true }); // (the next press can come a little late and still string; midHit: on J, but a stone or a knuckle at body height — guard it standing)
 {
-  const throwing = (label, fn, ex = {}) => beat(label, 'alThrow', null, { noSmear: true, wind: 'alThrowW', startup: 9, recovery: 14, also: fn, ...ex });
+  const throwing = (label, fn, ex = {}) => beat(label, 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 9, recovery: 14, also: fn, ...ex });
   const L = CHARS.alchemist.normalLook;
   L.sp0 = beat('Golem Jab', 'gAim', 'lp', { chain: DUET1, holdPunch: true });
   L.cp0 = beat('Golem Body Punch', 'gLow', 'lowp', { crouch: true, wind: 'crouch', chain: DUET1 });
@@ -97,16 +104,12 @@ const STONE_REGEN = 90; // frames for a stone to come back (a second and a half)
 const GRAB_CD = 150; // frames after a hold lets go before the golem can grab again (no grab loops)
 const GOLEM_ESCAPE = 20; // frames the one held has to break the golem's grab (J + K)
 const HOLD_HITS = 4; // hits a held opponent takes before the golem's grip gives (no endless stones on someone held)
-function useStone(f) { // one stone from his pockets (false, with a click, when they're all out)
-  if (f.ammo > 0) { f.ammo--; return true; }
-  if (!(f.dryT > game.frame - 12)) { f.dryT = game.frame; sfx('dry'); popText(f.x + f.facing * 40, GROUND - f.y - 150, L('NO STONES', '石切れ'), '225,225,235'); }
-  return false;
-}
+function useStone(f) { return true; } // (no stone limit: kept so every throw reads the same)
 const VOLLEY_GDRAIN = [6, 18, 30, 45]; // guard damage of each stone, by gauge: a full charge (MAX) breaks a full guard
 function alchemistVolley(f, o, lvl, i = 0) { alchemistStone(f, o, 70, { k: 0.7 + 0.25 * lvl, sp: 10 + lvl * 1.5, big: lvl >= 2, label: 'Stone Volley', fan: i, // (the third stone knocks them down; a charged volley shoves them further, guarded or not)
   h: { gdrain: i === 2 && lvl >= 3 ? 70 : VOLLEY_GDRAIN[lvl], push: 1.2 + Math.max(0, lvl - 1) * 1.6, bpush: 1.2 + lvl * 1.5, gbstun: 45 + lvl * 8, ...(i === 2 ? { kd: true, kdVx: 9 + lvl * 2, kdVy: 7 } : {}) } }); }
 function alchemistStone(f, o, y, ex) { // one glowing stone, thrown flat (aimed at them when he or they are in the air)
-  if (!useStone(f)) return;
+  if (!ex.free && !useStone(f)) return; // (free: the ← → + U throw never spends a stone)
   const d = f.facing, air = f.y > 20 || o.y > 40, x0 = f.x + d * 34, y0 = f.y + (air ? 70 : y), cols = ['110,255,220', '255,190,80', '150,170,255'];
   const h = { dmg: Math.round(26 * (ex.k || 1) * holdMul(f)), stun: 22, bstun: 10, push: 1.4, gdrain: 6, hitstop: 5, low: !air && y < 40, label: ex.label || 'Stone Throw', ...(ex.h || {}) };
   const reeling = o.state === 'hitstun' || o.state === 'stunned', far = Math.abs(o.x - x0); // (thrown into a combo, a stone flies to meet them while they're still reeling; in the open it keeps its own pace)
@@ -158,19 +161,19 @@ function bedrockBurst(f, o) { // the end of the Bedrock Stride: his stone skin b
 // his specials, his super and the fusion
 { const smb = specialMoveBase; specialMoveBase = function (id) {
   const order = (label, pose, fn) => ({ id, label, startup: 5, active: 2, recovery: 5, wind: 'idle', pose, hitbox: null, antiDone: true, onFrame: (f, o, mf) => { if (mf === f.move.startup) fn(f, o); conductIn(f, f.move, mf); } });
-  if (id === 'alKnuckleThrow') return { ...beat('Stone Knuckle / Throw', 'alThrow', null, { noSmear: true, wind: 'alThrowW', startup: 7, recovery: 1, near: { ...KNUCKLE, recovery: 1 }, also: (f, o) => hohenStone(f, o, { h: { noGuardLag: true } }), chain: DUET1, midHit: true }), id, noGuardLag: true }; // (no 硬直, close or far: he's free the moment it's out — and not minus on guard) // ← → + U: up close a stone-knuckle, from further off a thrown stone (what J used to be)
-  if (id === 'alBigStone') return { id, noSmear: true, label: 'Great Stone', startup: 18, active: 2, recovery: 1, /* (no 硬直) */ wind: 'alThrowW', pose: 'alThrow', hitbox: null, // ← → + K: one great stone, slow to throw, that tears more than half out of a guard
+  if (id === 'alKnuckleThrow') return { ...beat('Stone Knuckle / Throw', 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 16, recovery: 24, near: { ...KNUCKLE, recovery: 1, blockAdv: 1, noGuardLag: true }, also: (f, o) => hohenStone(f, o, { free: true, sp: 5.5 }), chain: DUET1, midHit: true }), id }; // ← → + U: up close a stone-knuckle (no 硬直, plus on guard); from further off a slow, heavy throw of a stone from his pocket (no stone spent, no limit) — he's open for a long recovery after it
+  if (id === 'alBigStone') return { id, noSmear: true, label: 'Great Stone', startup: 18, active: 2, recovery: 1, /* (no 硬直) */ wind: 'hoThrowW', pose: 'hoThrow', hitbox: null, // ← → + K: one great stone, slow to throw, that tears more than half out of a guard
     onFrame: (f, o, mf) => { if (mf === f.move.startup) alchemistStone(f, o, 76, { k: 1.8, sp: 11, big: true, label: 'Great Stone', h: { gdrain: 45, gbstun: 60, push: 3, bpush: 5, kd: true, kdVx: 11, kdVy: 7, noGuardLag: true } }); }, noGuardLag: true }; // (a full guard takes it, down to just under half: the second one breaks it)
-  if (id === 'alUpStone') return { id, noSmear: true, label: 'Stone Lob', startup: 10, active: 2, recovery: 16, wind: 'alThrowW', pose: 'alThrow', hitbox: null, overhead: true, onFrame: (f, o, mf) => { if (mf === f.move.startup) alchemistLob(f, o); } };
-  if (id === 'alTrap') return { id, noSmear: true, label: 'Trap Stone', startup: 12, active: 2, recovery: 16, wind: 'alThrowW', pose: 'alThrowLow', hitbox: null, onFrame: (f, o, mf) => { if (mf === f.move.startup) alchemistTrap(f); } };
+  if (id === 'alUpStone') return { id, noSmear: true, label: 'Stone Lob', startup: 10, active: 2, recovery: 16, wind: 'hoThrowW', pose: 'hoThrow', hitbox: null, overhead: true, onFrame: (f, o, mf) => { if (mf === f.move.startup) alchemistLob(f, o); } };
+  if (id === 'alTrap') return { id, noSmear: true, label: 'Trap Stone', startup: 12, active: 2, recovery: 16, wind: 'hoThrowW', pose: 'alThrowLow', hitbox: null, onFrame: (f, o, mf) => { if (mf === f.move.startup) alchemistTrap(f); } };
   if (id === 'alShield') return order('Order: Shield Bash', 'gTwin', f => golemOrder(f, 'shield'));
-  if (id === 'alTackle') return order('Order: Tackle', 'gAim', (f, o) => { // (on someone launched into the air: the Golem Meteor instead)
+  if (id === 'alGolemTackle') return order('Order: Tackle', 'gAim', (f, o) => { // (on someone launched into the air: the Golem Meteor instead)
     if (o.state === 'knock' && o.juggle && f.golem && !f.golem.broken) { golemStart(f, 'meteor', f.serial); f.move.label = 'Order: Golem Meteor'; } else golemOrder(f, 'tackle'); });
   if (id === 'alBedrock') return { id, label: 'Bedrock Stride', startup: 20, active: 4, recovery: 16, wind: 'alBrace', pose: 'alBrace', hitbox: null, selfMove: true, stoneSkin: true, // ← ← + K: his skin turns to stone (armour) as he strides in, then it bursts
     onFrame: (f, o, mf) => { const mv = f.move; f.vx = mf < mv.startup ? f.facing * 2.4 : f.vx * 0.5; if (mf < mv.startup && mf % 5 === 0) { dustAt(f.x, false); sfx('land'); } if (mf === mv.startup) bedrockBurst(f, o); } };
-  if (id === 'alOpus') return { id, super: true, name: 'MAGNUM OPUS', label: 'Magnum Opus', startup: 16, active: 70, recovery: 18, wind: 'alThrowW', pose: 'alOpus', aura: true,
-    onStart(f) { f.invul = 50; }, onFrame: opusFrame, // (he throws: the arm winds back and whips through for each stone)
-    poseFn: (f, mf) => { const k = mf - (f.move.throwT || -99); return k >= 0 && k < 7 ? lerpPose(POSES.alThrowW, POSES.alThrow, clamp(k / 3, 0, 1)) : null; } };
+  if (id === 'alOpus' || id === 'alOpusMax') return { id, super: true, name: id === 'alOpus' ? 'MAGNUM OPUS' : 'GRAND OPUS', label: id === 'alOpus' ? 'Magnum Opus' : 'Grand Opus', startup: OPUS_CFG[id].su, active: OPUS_CFG[id].burst, recovery: 18, unblockable: true, wind: 'hoThrowW', pose: 'alOpus', aura: true,
+    onStart(f) { f.invul = OPUS_CFG[id].fly[1] + 4; }, onFrame: opusFrame, // (he throws: the arm winds back and whips through for each stone)
+    poseFn: (f, mf) => { const k = mf - (f.move.throwT || -99); return k >= 0 && k < 7 ? lerpPose(POSES.hoThrowW, POSES.hoThrow, clamp(k / 3, 0, 1)) : null; } };
   if (id === 'alFuse') return { id, label: 'Golem Fusion', startup: FUSE_IN[1] + 2, active: 2, recovery: 12, wind: 'alOpus', pose: 'alOpus', aura: true, hitbox: null, antiDone: true,
     onStart(f) { f.invul = FUSE_IN[1] + 20; f.fuseG = 0; game.superFlash = { f, name: 'GOLEM FUSION', t: SUPER_CUT, max: SUPER_CUT }; sfx('super'); }, onFrame: fuseFrame,
     poseFn: (f, mf) => mf > FUSE_IN[1] - 4 ? lerpPose(POSES.alOpus, POSES.alBrace, clamp((mf - FUSE_IN[1] + 4) / 5, 0, 1)) : null }; // (arms up as the stones come, then he sets himself as the helmet locks)
@@ -179,7 +182,7 @@ function bedrockBurst(f, o) { // the end of the Bedrock Stride: his stone skin b
   const rocks = (f, n, r, y, col) => { for (let i = 0; i < n; i++) { const an = rnd(0, Math.PI * 2); parts.push({ type: 'spark', x: f.x + Math.cos(an) * r, y: GROUND - f.y - y + Math.sin(an) * r * 0.6, vx: -Math.cos(an) * r / 9, vy: -Math.sin(an) * r / 14, life: 10, max: 10, col: col || '200,160,110' }); } }; // (stones and grit drawn in to him)
   if (id === 'afBeam') return fused('qiBlast', { label: 'Core Beam', wind: 'alOpus', pose: 'alBrace', proj: 'core', limit: 1, // → → + U: the core in his belly swells and fires a slow ball of core light
     onFrame: (f, o, mf) => { if (mf < 13 && mf % 2 === 0) rocks(f, 2, 40, 80, '255,200,110'); if (mf === 13) { const d = f.facing; spawnPJ(f, 'core', { dir: d, x: f.x + d * 50, y: f.y + 82, vx: d * 6.5, life: 200, r: 22, h: { dmg: 75, stun: 20, bstun: 16, push: 5, hitstop: 8, chip: true, label: 'Core Beam' } }); sfx('flame'); game.shake = Math.max(game.shake, 3); } } });
-  if (id === 'afBoulderRoll') return fused('qiOrb', { label: 'Rolling Boulder', wind: 'alThrowW', pose: 'alThrow', proj: 'stone', limit: 2, // ← ← + U: the rocks around him pack into a boulder, rolled at them: it hits three times
+  if (id === 'afBoulderRoll') return fused('qiOrb', { label: 'Rolling Boulder', wind: 'hoThrowW', pose: 'hoThrow', proj: 'stone', limit: 2, // ← ← + U: the rocks around him pack into a boulder, rolled at them: it hits three times
     onFrame: (f, o, mf) => { if (mf < 14 && mf % 2 === 0) rocks(f, 2, 46, 70); if (mf === 14) { const d = f.facing; spawnPJ(f, 'stone', { dir: d, x: f.x + d * 60, y: 26, vx: d * 3.6, life: 150, r: 24, hits: 3, interval: 10, glow: '255,190,80', h: { dmg: 24, stun: 18, bstun: 10, push: 2, hitstop: 5, chip: true, label: 'Rolling Boulder' } }); sfx('throw'); } } });
   if (id === 'afWall') return fused('qiParry', { label: 'Stone Wall', wind: 'alBrace', pose: 'alBrace', parryInto: 'afWallBurst', // ← ← + I: a wall of stone springs up before him; whatever hits it, he bursts through
     onFrame: (f, o, mf) => { if (mf === 5) { dustAt(f.x + f.facing * 40, true); sfx('land'); } },
@@ -193,7 +196,7 @@ function bedrockBurst(f, o) { // the end of the Bedrock Stride: his stone skin b
   const rockHit = (f, o, x, w, y1, h) => { (game.dbgRays = game.dbgRays || []).push({ boxes: [{ x0: x - w, x1: x + w, y0: 0, y1 }], t: game.frame }); /* (training's hitbox view shows the rock) */ const hu = hurtbox(o, true, !!h.low); if (!hu || Math.abs(o.x - x) > w) return; applyHit(f, o, { type: 'mid', chip: true, proj: true, str: 1, gdrain: 8, ...h }, Math.sign(o.x - f.x) || f.facing, { x0: x - w, x1: x + w, y0: 0, y1 }, hu); }; // (rock bursting out of the floor where it stands)
   const erupt = (f, x, h, w) => { f.pillars.push({ x, t: 3, T: 22, h, w }); dustAt(x, true); cracks(x); sfx('break'); game.shake = Math.max(game.shake, 4); };
   const pdef = (label, ex) => ({ id, label, hitbox: null, type: 'mid', ...ex });
-  if (id === 'afBoulder') return pdef('Boulder Toss', { pre: 6, startup: 22, active: 2, recovery: 20, wind: 'alOpus', pose: 'alThrow', // → → + I: rocks fly up into his hands and pack into a boulder; he hurls it over in an arc and it crashes down on them (the bounce)
+  if (id === 'afBoulder') return pdef('Boulder Toss', { pre: 6, startup: 22, active: 2, recovery: 20, wind: 'alOpus', pose: 'hoThrow', // → → + I: rocks fly up into his hands and pack into a boulder; he hurls it over in an arc and it crashes down on them (the bounce)
     onFrame: (f, o, mf) => { f.vx = 0; if (mf < 20 && mf % 2 === 0) rocks(f, 3, 50, 165); if (mf !== 22) return; const d = f.facing, x0 = f.x + d * 20, T = 26, vx = clamp((o.x - x0) / T, -16, 16);
       spawnPJ(f, 'stone', { dir: d, x: x0, y: f.y + 170, vx, vy: (o.y + 60 - 170 + 0.3 * T * T) / T, g: 0.6, life: 60, r: 26, glow: '255,190,80', h: { dmg: 62, stun: 20, bstun: 14, push: 3, hitstop: 11, gdrain: 12, overhead: true, launch: true, launchVy: 10, bounce: true, label: 'Boulder Toss' } }); sfx('throw'); },
     drawFX(f) { if (f.mf > 22) return; const k = Math.min(1, f.mf / 18); ctx.save(); ctx.globalAlpha = Math.max(0.2, k); rockAt(f.x - f.facing * 4, GROUND - f.y - 168 * f.ch.scale, 50 * k + 8, 44 * k + 6, f.mf * 0.05, golemPal(f)); ctx.restore(); } });
@@ -209,7 +212,8 @@ function bedrockBurst(f, o) { // the end of the Bedrock Stride: his stone skin b
     onStart(f) { f.invul = 5; },
     onFrame: (f, o, mf) => { f.vx = 0; if (mf !== 6) return; const x = f.x + f.facing * 58; erupt(f, x, 210, 40); rockHit(f, o, x, 50, 250, { dmg: 85, stun: 20, bstun: 16, push: 4, hitstop: 10, launch: true, launchVy: 14, gdrain: 8, label: 'Pillar Spike' }); } });
   if (id === 'afjHammer') return pdef('Boulder Crash', { startup: 8, active: 2, recovery: 18, wind: 'alOpus', pose: 'alThrowLow', // (in a juggle) a boulder he calls down drops out of the sky onto them and spikes them into the floor (the bounce)
-    onFrame: (f, o, mf) => { f.vx = 0; if (mf === 2) rocks(f, 4, 50, 160); if (mf !== 8) return; spawnPJ(f, 'stone', { dir: f.facing, x: o.x + (o.vx || 0) * 5, y: Math.min(400, o.y + 120), vx: 0, vy: -20, g: 0.4, life: 30, r: 28, glow: '255,190,80', h: { dmg: 45, stun: 20, bstun: 12, push: 1, hitstop: 12, gdrain: 10, meteor: true, kd: true, kdVx: 1, kdVy: -8, juggle: true, label: 'Boulder Crash' } }); sfx('rise'); } });
+    onFrame: (f, o, mf) => { f.vx = 0; if (mf < 8 && mf % 2 === 0) rocks(f, 3, 50, 160); if (mf !== 2) return; // (the boulder is called at once and is seen falling for six frames before it reaches where it used to appear: it no longer lands out of sight)
+      spawnPJ(f, 'stone', { dir: f.facing, x: clamp(o.x + (o.vx || 0) * 11, WALL_L + 20, WALL_R - 20), y: Math.min(560, Math.min(400, o.y + 120) + 140), vx: 0, vy: -20, g: 0.4, life: 40, r: 28, glow: '255,190,80', big: true, h: { dmg: 45, stun: 20, bstun: 12, push: 1, hitstop: 12, gdrain: 10, meteor: true, kd: true, kdVx: 1, kdVy: -8, juggle: true, label: 'Boulder Crash' } }); sfx('rise'); } });
   if (id === 'afjShoulder') return pdef('Stone Arm', { startup: 6, active: 2, recovery: 18, wind: 'alBrace', pose: 'alThrowLow', // (in a juggle) the stone arm bursts up under them
     onFrame: (f, o, mf) => { f.vx = 0; if (mf !== 6) return; const x = clamp(o.x, WALL_L + 20, WALL_R - 20); erupt(f, x, Math.min(300, o.y + 130), 34); rockHit(f, o, x, 46, o.y + 160, { dmg: 55, stun: 20, bstun: 12, push: 3, kd: true, kdVx: 15, kdVy: 9, hitstop: 13, juggle: true, label: 'Stone Arm' }); } });
   // ...and their juggle versions (on someone launched), like Tetsu's
@@ -220,48 +224,72 @@ function bedrockBurst(f, o) { // the end of the Bedrock Stride: his stone skin b
   if (id === 'afjSpiral') return fused('jSpiral', { label: 'Stone Spiral', wind: 'alOpus', pose: 'alThrowLow', // stones burst up out of the floor through them, one after another
     onFrame: (f, o, mf) => { if (mf >= 6 && mf <= 21 && (mf - 6) % 5 === 0) { const i = (mf - 6) / 5; spawnPJ(f, 'stone', { dir: f.facing, x: o.x + (i % 2 ? 14 : -14), y: 4, vx: 0, vy: 13, life: 26, r: 13, glow: ['110,255,220', '255,190,80', '150,170,255', '255,230,120'][i],
       h: { dmg: i === 3 ? 26 : 15, stun: 18, bstun: 10, push: 0.3, hitstop: 4, juggle: true, jugVy: i === 3 ? 9 : 6.5, fixedLift: true, chip: true, label: 'Stone Spiral' } }); sfx('throw'); } } });
-  if (id === 'afCannon') return { ...smb('qiCannon'), supArmor: false, /* (invincible in the wind-up, like the other supers) */ id, name: 'GREAT CORE CANNON', label: 'Core Cannon', wind: 'alOpus', pose: 'alBrace', aura: true, // U + J in the armour: the golem's core in his belly fires a great beam
-    onStart(f, o) { f.invul = 30; if (['hitstun', 'stunned', 'knock'].includes(o.state)) f.move.startup = 9; }, // (in a combo the core is already lit: it fires at once)
-    onFrame: (f, o, mf) => { const S = f.move.startup; if (mf < S && mf % 2 === 0) rocks(f, 3, 60, 85, '255,210,130'); if (mf === S + 1) { spawnBeam(f); const b = projs[projs.length - 1]; if (b && b.type === 'beam') b.coreBeam = true; } } };
+  if (id === 'afCannon' || id === 'afCannon2') return { ...smb('qiCannon'), startup: smb('qiCannon').startup + (id === 'afCannon' ? 10 : 0), supArmor: false, /* (invincible in the wind-up, like the other supers) */ id, name: id === 'afCannon' ? 'GREAT CORE CANNON' : 'CORE CANNON', label: id === 'afCannon' ? 'Great Core Cannon' : 'Core Cannon', wind: 'alOpus', pose: 'alBrace', aura: true, // U + J in the armour: the golem's core in his belly fires a great beam
+    onStart(f, o) { f.invul = 30; if (['hitstun', 'stunned', 'knock'].includes(o.state)) f.move.startup = id === 'afCannon' ? 14 : 9; }, // (in a combo the core is already lit: it fires at once)
+    onFrame: (f, o, mf) => { const S = f.move.startup, lv3 = f.move.id === 'afCannon'; if (mf < S && mf % 2 === 0) rocks(f, lv3 ? 6 : 3, lv3 ? 90 : 60, 85, lv3 ? '255,240,200' : '255,150,90'); if (mf === S + 1) { spawnBeam(f); const b = projs[projs.length - 1]; if (b && b.type === 'beam') { b.coreBeam = true; b.coreLv = lv3 ? 3 : 2; } if (lv3) game.shake = Math.max(game.shake, 14); } } }; // (Lv2: a thin ember-red beam; Lv3: a thick white-gold one, charged longer — both can be guarded)
+  // ---- Hohen's own blows (1.6.10): no golem orders — his fist, his boot, his stones and the rock under him ----
+  if (id === 'alPalm') return pdef('Transmute Palm', { startup: 16, active: 2, recovery: 26, wind: 'alThrowLow', pose: 'alKnuckle', // ← → + I: he slaps the floor and the ground turns to rock under them — a spike that launches (slow: punishable when guarded)
+    onFrame: (f, o, mf) => { f.vx = 0; if (mf < 14 && mf % 4 === 0) rocks(f, 2, 36, 20, '255,210,140'); if (mf !== 16) return; const x = clamp(f.x + f.facing * clamp(Math.abs(o.x - f.x), 70, 140), WALL_L + 20, WALL_R - 20); erupt(f, x, 170, 34);
+      rockHit(f, o, x, 46, 200, { dmg: 54, stun: 22, bstun: 14, push: 3, hitstop: 10, launch: true, launchVy: 12, gdrain: 10, label: 'Transmute Palm' }); } });
+  if (id === 'alStoneSweep') return pdef('Stone Sweep', { startup: 10, active: 3, recovery: 18, wind: 'crouch', pose: 'slideKick', low: true, crouch: true, // ← → + J: a stone-heeled sweep along the floor (low)
+    onFrame: (f, o, mf) => { f.vx = 0; if (mf !== 10) return; sfx('swing'); dustAt(f.x + f.facing * 70, false);
+      selfPunch(f, o, { box: [10, 120, 0, 42], low: true, type: 'low', dmg: 36, stun: 22, bstun: 10, push: 1.8, hitstop: 7, gdrain: 6, kd: true, kdVx: 4, kdVy: 6, label: 'Stone Sweep' }); } });
+  if (id === 'alElbow') return pdef('Elbow Drive', { startup: 12, active: 3, recovery: 20, wind: 'alKnuckleW', pose: 'alKnuckle', selfMove: true, // ← ← + I: he drives in behind a stone elbow (the one way he closes the gap himself)
+    onFrame: (f, o, mf) => { const S = f.move.startup; f.vx = mf < S ? f.facing * 5.2 : f.vx * 0.4; if (mf < S && mf % 4 === 0) dustAt(f.x, false); if (mf !== S) return; sfx('swing');
+      selfPunch(f, o, { box: [0, 92, 70, 135], dmg: 46, stun: 22, bstun: 14, push: 3, hitstop: 8, gdrain: 9, label: 'Elbow Drive' }); } });
+  if (id === 'alFan') return pdef('Gem Shot', { startup: 10, active: 2, recovery: 22, wind: 'hoThrowW', pose: 'hoThrow', noSmear: true, poseFn: throwAnim(2), // ← ← + U: one glowing stone off his fingertips, quick and flat (knocks down)
+    onFrame: (f, o, mf) => { f.vx = 0; if (mf === 10) alchemistStone(f, o, 76, { k: 1.5, sp: 12, label: 'Gem Shot', h: { gdrain: 8, push: 1.6, kd: true, kdVx: 8, kdVy: 6, hitstop: 8 } }); } });
+  // ---- 1.6.10: the desperation tackle (↓ + P + K, 35% of the guard meter) and his two air techniques ----
+  if (id === 'alDesperate') return { id, label: 'Desperate Charge', startup: 6, active: 24, recovery: 16, wind: 'alBrace', pose: 'alBrace', hitbox: null, selfMove: true, stoneSkin: true, noGuardLag: true, blockAdv: 0, advBlock: 0, antiDone: true, fmDone: true, framesDone: true, // he lowers his shoulder and charges 280 px at one steady speed, armoured in his stone skin: not punished on guard, little recovery
+    onFrame: (f, o, mf) => { const mv = f.move; if (mf < mv.startup || mv.spent) { f.vx *= 0.5; return; } f.vx = f.facing * 18; mv.trav = (mv.trav || 0) + 18; if (mf % 3 === 0) dustAt(f.x, false);
+      selfPunch(f, o, { box: [10, 100, 30, 165], dmg: 52, stun: 24, bstun: 14, push: 3, hitstop: 10, launch: true, launchVy: 12, gdrain: 15, label: 'Desperate Charge', heavy: true });
+      if (f.hitConnected || mv.trav >= 280) { mv.spent = true; mv.active = Math.max(1, mf - mv.startup + 1); } } };
+  if (id === 'alAirBoulder') return { ...beat('Falling Boulder', 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 9, recovery: 14, also: (f, o) => alchemistStone(f, o, 70, { k: 2.6, sp: 12, big: true, label: 'Falling Boulder', h: { dmg: 76, gdrain: 14, push: 2, kd: true, kdVx: 7, kdVy: 6, hitstop: 9 } }) }), id, air: true }; // (→ → + I in the air: one great stone hurled down at them)
+  if (id === 'alAirRain') return { ...beat('Gem Drop', 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 8, recovery: 16, also: (f, o) => alchemistStone(f, o, 70, { k: 2.4, sp: 13, label: 'Gem Drop', h: { dmg: 70, gdrain: 8, push: 1.4, kd: true, kdVx: 6, kdVy: 6, hitstop: 8 } }) }), id, air: true }; // (← ← + K in the air: one glowing stone driven down at them)
   return smb(id); }; }
 TELLS.alchemist = { a: 'alStoneUp', b: 'alBrace', fx: 'gems' }; // (before a technique: three of his glowing stones circle his hands)
-TECH_TIER.alShield = 'fast'; TECH_TIER.alTackle = 'fast'; TECH_TIER.alUpStone = 'fast'; TECH_TIER.alTrap = 'fast'; Object.assign(JUGGLE_SP, { afBeam: 'afjGeyser', afBoulder: 'afjHammer', afShoulder: 'afjShoulder', afBoulderRoll: 'afjSpiral' }); for (const k of ['afjGeyser', 'afjHammer', 'afjShoulder', 'afjSpiral']) RISING_IDS.add(k); TECH_TIER.afPillar = 'fast'; // (in the armour, on someone launched: the juggle versions)
-TECH_TIER.alFuse = 'fast'; TECH_TIER.alBedrock = 'heavy'; TECH_TIER.afWall = 'fast';
-SUPER_DODGE.alOpus = 'guard'; SUPER_DODGE.afCannon = 'guard'; SUPER_EQ.afCannon = 1.028; SUPER_EQ.alOpus = 2.23; SUPER_REF.alchemist = 1; // (every super lands about the same total damage)
-Object.assign(JA_SUPER, { 'MAGNUM OPUS': '大いなる錬成', 'GOLEM FUSION': 'ゴーレム融合', 'GREAT CORE CANNON': '大コアキャノン' });
-// Magnum Opus (U + J): the golem bursts apart and its stones fly onto them, a shell of rock that pins them where they stand; he throws six
+TECH_TIER.alShield = 'fast'; TECH_TIER.alGolemTackle = 'fast'; TECH_TIER.alUpStone = 'fast'; TECH_TIER.alTrap = 'fast'; Object.assign(JUGGLE_SP, { afBeam: 'afjGeyser', afBoulder: 'afjHammer', afShoulder: 'afjShoulder', afBoulderRoll: 'afjSpiral' }); for (const k of ['afjGeyser', 'afjHammer', 'afjShoulder', 'afjSpiral']) RISING_IDS.add(k); TECH_TIER.afPillar = 'fast'; // (in the armour, on someone launched: the juggle versions)
+TECH_TIER.alPalm = 'mod'; TECH_TIER.alStoneSweep = 'fast'; TECH_TIER.alElbow = 'fast'; TECH_TIER.alFan = 'fast';
+TECH_TIER.alFuse = 'fast'; TECH_TIER.alDesperate = 'fast'; TECH_TIER.alAirBoulder = 'fast'; TECH_TIER.alAirRain = 'fast'; TECH_TIER.alBedrock = 'heavy'; TECH_TIER.afWall = 'fast';
+SUPER_DODGE.alOpus = 'guard'; SUPER_DODGE.alOpusMax = 'guard'; SUPER_DODGE.afCannon = 'guard'; SUPER_DODGE.afCannon2 = 'guard'; SUPER_EQ.afCannon = 1.80; SUPER_EQ.afCannon2 = 1.115; SUPER_EQ.alOpus = 1.91; SUPER_EQ.alOpusMax = 3.37; /* (a standalone Lv2 lands 245, a Lv3 395, like the others) */ SUPER_REF.alchemist = 1; // (every super lands about the same total damage)
+Object.assign(JA_SUPER, { 'MAGNUM OPUS': '大いなる錬成', 'GOLEM FUSION': 'ゴーレム融合', 'GREAT CORE CANNON': '大コアキャノン', 'GRAND OPUS': '大いなる業', 'CORE CANNON': 'コアキャノン' });
+// Magnum Opus (← ← + P + K, 2 bars): the golem bursts apart and its stones fly onto them, a shell of rock that pins them where they stand; he throws six
 // glowing stones on the floor around them, and when the circle is closed it erupts and blasts them up. Then the golem pulls itself together.
-const OPUS_FLY = [12, 26], OPUS_THROWS = [30, 37, 44, 51, 58, 65], OPUS_BURST = 76; // frames: the golem's stones in flight, his six throws, the burst
-const OPUS_RX = 104; // the circle's radius on the floor
+const OPUS_CFG = { // frames: the golem's stones in flight (the hit comes at the second number), the stones he throws round them, the burst; and the look of each level
+  alOpus: { su: 20, fly: [22, 42], throws: [46, 53, 60, 67, 74, 81], burst: 92, rx: 104, cols: ['110,255,220', '255,190,80', '150,170,255'] }, // Lv2: six stones, a hexagram
+  alOpusMax: { su: 28, fly: [30, 62], throws: [66, 70, 74, 78, 82, 86, 90, 94, 98, 102, 106, 110], burst: 124, rx: 140, cols: ['255,255,255', '255,150,230', '190,160,255'], big: true } }; // Lv3: twelve stones, a double circle, much later
 function opusFrame(f, o, mf) {
-  const g = f.golem, mv = f.move; f.vx = 0;
-  if (mf === 1) { f.opus = { cx: o.x, gx: g.x, gy: g.broken ? 0 : g.y, t: 0, stones: [], bind: false, burst: false }; g.broken = true; g.brokenT = 9999; g.hidden = true; g.act = null; g.queue = null; if (g.hold) golemRelease(f, o, false); }
+  const g = f.golem, mv = f.move; f.vx = 0; const cfg = OPUS_CFG[mv.id] || OPUS_CFG.alOpus, FLY = cfg.fly, N = cfg.throws.length;
+  if (mf === 1) { f.opus = { cfg, cx: o.x, gx: g.x, gy: g.broken ? 0 : g.y, t: 0, stones: [], bind: false, burst: false }; g.broken = true; g.brokenT = 9999; g.hidden = true; g.act = null; g.queue = null; if (g.hold) golemRelease(f, o, false); }
   const c = f.opus; if (!c) return; c.t = mf;
-  if (mf === OPUS_FLY[0]) { sfx('break'); game.shake = Math.max(game.shake, 5); for (let i = 0; i < 18; i++) parts.push({ type: 'spark', x: c.gx + rnd(-40, 40), y: GROUND - rnd(20, 150), vx: rnd(-4, 4), vy: rnd(-2, 4), life: 16, max: 16, col: '200,160,100' }); } // it bursts apart
-  if (mf > OPUS_FLY[0] && mf < OPUS_FLY[1]) c.cx = lerp(c.cx, o.x, 0.35); // (the stones home in on them)
-  if (mf === OPUS_FLY[1]) { c.cx = clamp(o.x, WALL_L + 40, WALL_R - 40); sfx('hitH'); game.shake = Math.max(game.shake, 7);
-    if (Math.abs(o.x - c.cx) < 90) { columnHit(f, o, { dmg: 30, stun: 30, bstun: 20, push: 0, juggle: true, hitstop: 8, gdrain: 10, label: 'Magnum Opus', superHit: true }); if (o.state === 'hitstun' || o.state === 'knock') { c.bind = true; popText(o.x, GROUND - 200, L('ENCASED!', '岩封じ！'), '255,215,140'); } } }
+  if (mf === FLY[0]) { sfx('break'); game.shake = Math.max(game.shake, 5); for (let i = 0; i < 18; i++) parts.push({ type: 'spark', x: c.gx + rnd(-40, 40), y: GROUND - rnd(20, 150), vx: rnd(-4, 4), vy: rnd(-2, 4), life: 16, max: 16, col: '200,160,100' }); } // it bursts apart
+  if (mf > FLY[0] && mf < FLY[1]) c.cx = lerp(c.cx, o.x, 0.35); // (the stones home in on them)
+  if (mf === FLY[1]) { c.cx = clamp(o.x, WALL_L + 40, WALL_R - 40); sfx('hitH'); game.shake = Math.max(game.shake, 7);
+    const grounded = o.y <= 30 || ['hitstun', 'knock', 'stunned', 'gbreak', 'down'].includes(o.state); // (unblockable and unavoidable on the ground, wherever they stand — the one escape is up in the air)
+    if (!grounded) { popText(o.x, GROUND - o.y - 190, L('DODGED', 'かわした'), '200,220,255'); c.missed = true; }
+    else if (Math.abs(o.x - c.cx) < 90) { columnHit(f, o, { dmg: 30, stun: 30, bstun: 20, push: 0, juggle: true, hitstop: 8, gdrain: 10, label: mv.label, superHit: true, unblockable: true }); if (o.state === 'hitstun' || o.state === 'knock') { c.bind = true; popText(o.x, GROUND - 200, L('ENCASED!', '岩封じ！'), '255,215,140'); } } }
   if (c.bind && !c.burst && !o.ko) { if (o.state !== 'stunned') { setState(o, 'stunned'); o.stunKind = 'held'; } o.stunT = 12; o.x = c.cx; o.vx = 0; o.vy = 0; o.juggle = false; if (o.y > 0) o.y = Math.max(0, o.y - 14); } // (the stone shell holds them: pulled down to the floor and kept there)
-  const ti = OPUS_THROWS.indexOf(mf);
-  if (ti >= 0) { const an = Math.PI * (0.5 + ti / 3), tx = c.cx + Math.cos(an) * OPUS_RX; c.stones.push({ an, x0: f.x + f.facing * 30, y0: GROUND - f.y - 120, tx, t: 0 }); sfx('throw'); mv.throwT = mf; } // a stone thrown to each point of the circle
-  for (const st of c.stones) if (st.t < 10 && ++st.t === 10) { sfx('select'); parts.push({ type: 'ring', x: st.tx, y: GROUND - 4 + Math.sin(st.an) * OPUS_RX * 0.2, r: 6, vr: 3, life: 12, max: 12, col: '255,210,120' });
-    if (c.bind) columnHit(f, o, { dmg: 9, stun: 20, bstun: 8, push: 0, juggle: true, hitstop: 2, gdrain: 3, label: 'Magnum Opus', superHit: true }); } // (each stone that lands sends a jolt through the circle)
-  if (mf === OPUS_BURST) { c.burst = true; mv.active = mf - mv.startup + 2;
-    for (let i = 0; i < 5; i++) f.pillars.push({ x: c.cx + (i - 2) * 30, t: 3, T: 30, h: 250 - Math.abs(i - 2) * 50, w: 30 });
+  const ti = cfg.throws.indexOf(mf);
+  if (ti >= 0) { const an = Math.PI * (0.5 + ti * 2 / N), tx = c.cx + Math.cos(an) * cfg.rx; c.stones.push({ an, x0: f.x + f.facing * 30, y0: GROUND - f.y - 120, tx, t: 0 }); sfx('throw'); mv.throwT = mf; } // a stone thrown to each point of the circle
+  for (const st of c.stones) if (st.t < 10 && ++st.t === 10) { sfx('select'); parts.push({ type: 'ring', x: st.tx, y: GROUND - 4 + Math.sin(st.an) * cfg.rx * 0.2, r: 6, vr: 3, life: 12, max: 12, col: cfg.big ? '255,235,255' : '255,210,120' });
+    if (c.bind) columnHit(f, o, { dmg: cfg.big ? 5 : 9, stun: 20, bstun: 8, push: 0, juggle: true, hitstop: 2, gdrain: 3, label: mv.label, superHit: true, unblockable: true }); } // (each stone that lands sends a jolt through the circle)
+  if (mf === cfg.burst) { c.burst = true; mv.active = mf - mv.startup + 2;
+    for (let i = 0; i < (cfg.big ? 9 : 5); i++) f.pillars.push({ x: c.cx + (i - (cfg.big ? 4 : 2)) * (cfg.big ? 26 : 30), t: 3, T: 30, h: (cfg.big ? 330 : 250) - Math.abs(i - (cfg.big ? 4 : 2)) * 50, w: 30 });
     parts.push({ type: 'ering', x: c.cx, y: GROUND, r: 14, vr: 12, life: 20, max: 20, col: '255,200,110' }, { type: 'ering', x: c.cx, y: GROUND, r: 6, vr: 7, life: 24, max: 24, col: '255,240,200' });
-    for (let i = 0; i < 24; i++) parts.push({ type: 'spark', x: c.cx + rnd(-30, 30), y: GROUND - rnd(20, 140), vx: rnd(-6, 6), vy: rnd(3, 11), life: 22, max: 22, col: i % 2 ? '255,220,140' : '170,130,80' }); // the shell shatters
-    game.shake = Math.max(game.shake, 14); game.freeze = Math.max(game.freeze, 6); sfx('bounce'); dustAt(c.cx, true);
-    if (Math.abs(o.x - c.cx) < 140) columnHit(f, o, { dmg: 90, stun: 30, bstun: 16, push: 2, kd: true, kdVx: 3, kdVy: 17, hitstop: 16, gdrain: 20, label: 'Magnum Opus', superHit: true }); // (burst up into the air, and down)
+    if (cfg.big) parts.push({ type: 'ering', x: c.cx, y: GROUND, r: 20, vr: 16, life: 26, max: 26, col: '255,150,230' });
+    for (let i = 0; i < (cfg.big ? 40 : 24); i++) parts.push({ type: 'spark', x: c.cx + rnd(-30, 30), y: GROUND - rnd(20, 140), vx: rnd(-6, 6), vy: rnd(3, 11), life: 22, max: 22, col: i % 2 ? '255,220,140' : '170,130,80' }); // the shell shatters
+    game.shake = Math.max(game.shake, cfg.big ? 18 : 14); game.freeze = Math.max(game.freeze, 6); sfx('bounce'); dustAt(c.cx, true);
+    if (!c.missed && Math.abs(o.x - c.cx) < 140) columnHit(f, o, { dmg: 90, stun: 30, bstun: 16, push: 2, kd: true, kdVx: 3, kdVy: 17, hitstop: 16, gdrain: 20, label: mv.label, superHit: true, unblockable: true }); // (burst up into the air, and down)
     opusEnd(f); }
 }
 function opusEnd(f) { // the super is over (or he was knocked out of it): the stones fall where the circle was and the golem pulls itself together there
   const g = f.golem, c = f.opus; if (!c || c.fade != null) return;
   c.fade = 0; c.bind = false; g.hidden = false; g.broken = true; g.quiet = true; g.brokenT = 50; g.x = clamp(c.cx - Math.sign(c.cx - f.x || 1) * 70, WALL_L, WALL_R); g.y = 0; g.vy = 0;
 }
-// the golem armour (← → + J + K with a full fusion gauge): the golem comes apart and its stones lock onto him piece by piece,
-// boots first and the helmet last. For twenty seconds he fights in it himself — stone fists, heavier blows, harder to hurt —
+// the golem armour (P + K, 1 bar): the golem comes apart and its stones lock onto him piece by piece,
+// boots first and the helmet last. For ten seconds he fights in it himself — stone fists, heavier blows, harder to hurt —
 // then the armour crumbles and the golem rises from the stones.
-const FUSE_T = 1200, FUSE_IN = [2, 40]; // frames the armour lasts; the frames over which its pieces fly onto him
+const FUSE_T = 600, FUSE_IN = [2, 40]; // frames the armour lasts; the frames over which its pieces fly onto him
 const FUSE_GAUGE_T = 1800; // frames of fighting that fill the fusion gauge on their own (thirty seconds; landing and taking hits fills it faster)
 const ARMOR_PARTS = [ // the order the pieces lock on, and where on him (height in his units) each one flies to
   ['boots', 12], ['greaves', 38], ['knees', 55], ['thighs', 75], ['belt', 92], ['chest', 125], ['pauldrons', 150], ['vambraces', 112], ['gauntlets', 100], ['helmet', 178]];
@@ -279,7 +307,7 @@ function fuseFrame(f, o, mf) {
     parts.push({ type: 'ring', x: f.x, y: GROUND - 110, r: 12, vr: 9, life: 20, max: 20, col: '255,200,110' }, { type: 'ering', x: f.x, y: GROUND, r: 10, vr: 9, life: 18, max: 18, col: '255,210,130' });
     for (let i = 0; i < 18; i++) { const an = i * Math.PI / 9; parts.push({ type: 'spark', x: f.x, y: GROUND - 110, vx: Math.cos(an) * 7, vy: Math.sin(an) * 7, life: 18, max: 18, col: '255,210,130' }); } }
 }
-function fuseEnd(f) { // twenty seconds are up: the armour crumbles off him and the golem pulls itself together beside him
+function fuseEnd(f) { // ten seconds are up: the armour crumbles off him and the golem pulls itself together beside him
   const g = f.golem; f.fuseT = 0; f.fuse = null; if (f.ch.fused) f.ch = CHARS.alchemist; if (!g) return;
   g.hidden = false; g.broken = true; g.quiet = true; g.brokenT = 50; g.x = clamp(f.x - f.facing * 70, WALL_L, WALL_R); g.y = 0; g.vy = 0;
   popText(f.x, GROUND - 220, L('ARMOUR OFF', 'アーマー解除'), '230,220,200'); sfx('break'); game.shake = Math.max(game.shake, 5);
@@ -351,7 +379,7 @@ function golemSeize(f, o) { // the grab: if the golem was in front of him, it tu
   popText(o.x, GROUND - 190, L('GRABBED!', '捕まえた！'), '255,215,140'); sfx('block'); game.shake = Math.max(game.shake, 3);
 }
 function golemRelease(f, o, recover) { const g = f.golem; g.hold = null; g.grabCD = GRAB_CD; if (recover && o.state === 'stunned') setState(o, 'recover'); }
-function golemBox(g) { return { x0: g.x - 46, x1: g.x + 46, y0: g.y, y1: g.y + (g.crouch || (g.act && /^low/.test(g.act.kind)) ? 125 : 165) }; }
+function golemBox(g) { return { x0: g.x - 46, x1: g.x + 46, y0: g.y, y1: g.y + (g.crouch || (g.act && /^low/.test(g.act.kind)) ? 138 : 179) }; } // (the torso's width, and up to the top of its head)
 function golemBreak(f, text) { // it comes apart (beaten apart, or worn out): a heap of stones that pulls itself together five seconds later
   const g = f.golem; g.broken = true; g.brokenT = GOLEM_REBUILD; g.act = null; g.queue = null; g.vy = 0; g.y = 0; if (g.hold) golemRelease(f, other(f), true);
   popText(g.x, GROUND - 200, text, '255,170,110'); game.shake = Math.max(game.shake, 7); sfx('break');
@@ -389,12 +417,9 @@ function golemUpdate(f, o) {
   if (g.flash > 0) g.flash--;
   f.pillars = f.pillars.filter(p => ++p.t < p.T);
   if (f.fuse && !(f.move && f.move.id === 'alFuse')) { f.fuse = null; if (g.hidden) { g.hidden = false; g.brokenT = 50; g.quiet = true; } } else if (f.fuse) f.fuse.t++; // (knocked out of the fusion before it took: the stones fall back into a golem)
-  if (f.opus && f.opus.fade == null && !(f.move && f.move.id === 'alOpus')) opusEnd(f); if (f.opus && f.opus.fade != null && ++f.opus.fade > 30) f.opus = null;
+  if (f.opus && f.opus.fade == null && !(f.move && /^alOpus/.test(f.move.id))) opusEnd(f); if (f.opus && f.opus.fade != null && ++f.opus.fade > 30) f.opus = null;
   if (f.fuseT > 0 && game.phase === 'fight' && --f.fuseT <= 0) fuseEnd(f);
-  if (fight) { // the fusion gauge: it fills as the fight goes on, faster for every hit he lands or takes (training: always full)
-    const dealt = Math.max(0, (f.oHp != null ? f.oHp : o.hp) - o.hp), taken = Math.max(0, (f.myHp != null ? f.myHp : f.hp) - f.hp);
-    if (!f.ch.fused && !f.fuse) f.fuseG = Math.min(100, (f.fuseG || 0) + 100 / FUSE_GAUGE_T + dealt * 0.1 + taken * 0.08);
-    if (game.training && !game.demo && !f.ch.fused && !f.fuse) f.fuseG = 100; }
+  // (no fusion gauge any more: the armour is the 1-bar power-up)
   f.oHp = o.hp; f.myHp = f.hp;
   if (fight) { if (f.ammo < f.ch.ammo) { if ((f.stoneT = (f.stoneT || 0) + 1) >= STONE_REGEN) { f.stoneT = 0; f.ammo++; sfx('select'); parts.push({ type: 'ring', x: f.x, y: GROUND - f.y - 60, r: 8, vr: 3, life: 10, max: 10, col: '255,220,140' }); } } else f.stoneT = 0; } // (the stones come back one at a time)
   if (!g.broken && fight && --g.life <= 0) golemBreak(f, L('WORN OUT', '崩れた')); // (it lasts thirty seconds, whatever its health)
@@ -608,7 +633,8 @@ function drawFuseBar(f) { // the time left in the armour, over his head
   const k = f.fuseT / FUSE_T, x = f.x - 30, y = GROUND - f.y - 222 * f.ch.scale;
   ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(x - 1, y - 1, 62, 7); ctx.fillStyle = k > 0.25 ? '#e0a95a' : '#e06a4a'; ctx.fillRect(x, y, 60 * k, 5);
 }
-function fuseGauge(f, x, y, left) { // under his stones: the fusion gauge (full: ← → + J + K), or the armour's time left while he wears it
+function fuseGauge(f, x, y, left) { // under his stones: the armour's time left while he wears it (the armour is a 1-bar power-up now: no separate fusion gauge)
+  if (!f.ch.fused) return;
   const w = 108, x0 = left ? x - w + 6 : x - 6, fused = f.ch.fused, k = fused ? f.fuseT / FUSE_T : (f.fuseG || 0) / 100, full = !fused && k >= 1;
   ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(x0 - 1, y - 1, w + 2, 6);
   ctx.fillStyle = fused ? '#e0a95a' : full ? `rgba(255,215,120,${0.75 + 0.25 * Math.sin(globalT * 0.25)})` : '#9c7a52'; ctx.fillRect(left ? x0 + w * (1 - k) : x0, y, w * k, 4);
@@ -624,22 +650,23 @@ function drawPillar(p, pal) { // a pillar (or spike) of rock bursting up out of 
   ctx.restore();
 }
 function drawOpusFloor(f) { // under them: the stones he has thrown, and the circle that joins them once they've landed
-  const c = f.opus, pal = golemPal(f), landed = c.stones.filter(st => st.t >= 10), k = c.fade != null ? Math.max(0, 1 - c.fade / 30) : 1, full = c.burst ? 1 : landed.length / OPUS_THROWS.length;
+  const c = f.opus, pal = golemPal(f), landed = c.stones.filter(st => st.t >= 10), k = c.fade != null ? Math.max(0, 1 - c.fade / 30) : 1, full = c.burst ? 1 : landed.length / c.cfg.throws.length, RX = c.cfg.rx;
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  if (landed.length) { ctx.save(); ctx.translate(c.cx, GROUND - 2); ctx.scale(1, 0.2); ctx.lineWidth = 4; ctx.strokeStyle = `rgba(${pal.glow},${(0.4 + 0.5 * full) * k})`; ctx.beginPath(); ctx.arc(0, 0, OPUS_RX, Math.PI / 2, Math.PI / 2 + Math.PI * 2 * full); ctx.stroke(); // the circle draws itself from stone to stone
-    if (full >= 1) { ctx.strokeStyle = `rgba(${pal.hot},${0.7 * k})`; ctx.lineWidth = 3; for (const r0 of [0, Math.PI]) { ctx.beginPath(); for (let i = 0; i <= 3; i++) { const an = r0 + Math.PI / 2 + i * Math.PI * 2 / 3; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(an) * OPUS_RX, Math.sin(an) * OPUS_RX); } ctx.stroke(); }
-      const gg = ctx.createRadialGradient(0, 0, 4, 0, 0, OPUS_RX * 1.2); gg.addColorStop(0, `rgba(${pal.core},${0.45 * k})`); gg.addColorStop(1, `rgba(${pal.core},0)`); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, 0, OPUS_RX * 1.2, 0, Math.PI * 2); ctx.fill(); }
+  if (landed.length) { ctx.save(); ctx.translate(c.cx, GROUND - 2); ctx.scale(1, 0.2); ctx.lineWidth = 4; ctx.strokeStyle = `rgba(${pal.glow},${(0.4 + 0.5 * full) * k})`; ctx.beginPath(); ctx.arc(0, 0, RX, Math.PI / 2, Math.PI / 2 + Math.PI * 2 * full); ctx.stroke(); // the circle draws itself from stone to stone
+    if (full >= 1) { ctx.strokeStyle = `rgba(${pal.hot},${0.7 * k})`; ctx.lineWidth = 3; for (const r0 of [0, Math.PI]) { ctx.beginPath(); for (let i = 0; i <= 3; i++) { const an = r0 + Math.PI / 2 + i * Math.PI * 2 / 3; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(an) * RX, Math.sin(an) * RX); } ctx.stroke(); }
+      const gg = ctx.createRadialGradient(0, 0, 4, 0, 0, RX * 1.2); gg.addColorStop(0, `rgba(${pal.core},${0.45 * k})`); gg.addColorStop(1, `rgba(${pal.core},0)`); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, 0, RX * 1.2, 0, Math.PI * 2); ctx.fill(); }
+    if (c.cfg.big && landed.length) { ctx.strokeStyle = `rgba(255,170,240,${(0.3 + 0.5 * full) * k})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, RX * 0.55, 0, Math.PI * 2 * full); ctx.stroke(); if (full >= 1) { ctx.beginPath(); for (let i = 0; i <= 12; i++) { const an = Math.PI / 2 + i * Math.PI / 6; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(an) * RX, Math.sin(an) * RX); } ctx.stroke(); } } // (Lv3: an inner ring and a twelve-sided star)
     ctx.restore(); }
-  for (const st of c.stones) { const e = Math.min(1, st.t / 10), y1 = GROUND - 4 + Math.sin(st.an) * OPUS_RX * 0.2, x = lerp(st.x0, st.tx, e), y = lerp(st.y0, y1, e) - Math.sin(Math.PI * e) * 90; gemGlow([x, y], ['110,255,220', '255,190,80', '150,170,255'][c.stones.indexOf(st) % 3], 5 * k, globalT); }
+  for (const st of c.stones) { const e = Math.min(1, st.t / 10), y1 = GROUND - 4 + Math.sin(st.an) * RX * 0.2, x = lerp(st.x0, st.tx, e), y = lerp(st.y0, y1, e) - Math.sin(Math.PI * e) * 90; gemGlow([x, y], c.cfg.cols[c.stones.indexOf(st) % 3], 5 * k, globalT); }
   ctx.restore();
 }
 function drawOpusFront(f) { // in front of them: the golem's pieces flying in, then the shell of rock around them, glowing as the circle fills
   const c = f.opus; if (!c || c.burst) return; const o = other(f), t = c.t, pal = golemPal(f);
-  if (t < OPUS_FLY[0]) return;
-  const e = Math.min(1, (t - OPUS_FLY[0]) / (OPUS_FLY[1] - OPUS_FLY[0])), ee = e * e * (3 - 2 * e);
+  if (t < c.cfg.fly[0]) return;
+  const e = Math.min(1, (t - c.cfg.fly[0]) / (c.cfg.fly[1] - c.cfg.fly[0])), ee = e * e * (3 - 2 * e);
   GOLEM_ROCKS.forEach(([x, y, w, h], i) => { const sx = c.gx + x * 1.4 + w * 0.7, sy = GROUND - c.gy + y * 1.4 + h * 0.7, an = i * 0.7, tx = o.x + Math.cos(an) * 26, ty = GROUND - o.y - 22 - (i * 17) % 130; // (each piece settles somewhere on them, legs to shoulders)
     rockAt(lerp(sx, tx, ee), lerp(sy, ty, ee) - Math.sin(Math.PI * e) * 70, w * 1.1, h * 1.1, (1 - ee) * (i % 2 ? 4 : -4) + i, pal); });
-  if (e >= 1 && c.bind) { const lit = c.stones.filter(st => st.t >= 10).length / OPUS_THROWS.length; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(${pal.core},${0.3 + 0.6 * lit})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(o.x - 10, GROUND - 10); ctx.lineTo(o.x + 6, GROUND - 60); ctx.lineTo(o.x - 8, GROUND - 110); ctx.moveTo(o.x + 14, GROUND - 30); ctx.lineTo(o.x + 4, GROUND - 90); ctx.stroke(); ctx.restore(); } // (cracks of light through the shell)
+  if (e >= 1 && c.bind) { const lit = c.stones.filter(st => st.t >= 10).length / c.cfg.throws.length; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(${pal.core},${0.3 + 0.6 * lit})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(o.x - 10, GROUND - 10); ctx.lineTo(o.x + 6, GROUND - 60); ctx.lineTo(o.x - 8, GROUND - 110); ctx.moveTo(o.x + 14, GROUND - 30); ctx.lineTo(o.x + 4, GROUND - 90); ctx.stroke(); ctx.restore(); } // (cracks of light through the shell)
 }
 function drawGolemFront(f) { if (f.fuse) drawFuseFront(f); if (f.opus) drawOpusFront(f); } // (drawn over both fighters)
 function drawGolemFigure(x, y, facing, k) { // the golem on its own, with a fist raised (the opening's group shot): it rises out of the ground as k goes 0 → 1
@@ -708,16 +735,15 @@ STRINGS.alchemist = { // the duet strings (any mix of U and J, three presses, th
   aHam: beat('Golem Hammer', 'gTwin', 'ham', { startup: 2 }),
   aGrab: beat('Golem Grab', 'gTwin', 'hp', { startup: 2 }),
   aUp: beat('Golem Uppercut', 'gTwin', 'upper', { startup: 2 }), // (in a string the order comes quicker: he's already pointing)
-  aVol: beat('Heavy Stone', 'alThrow', null, { noSmear: true, wind: 'alThrowW', startup: 6, recovery: 14, poseFn: throwAnim(2), // J / U … then K: one heavy stone that knocks them down (no longer a volley of three)
+  aVol: beat('Heavy Stone', 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 6, recovery: 14, poseFn: throwAnim(2), // J / U … then K: one heavy stone that knocks them down (no longer a volley of three)
     each: (f, o, k) => { if (k === 0) alchemistStone(f, o, 70, { k: 2, sp: 11.5, big: true, label: 'Heavy Stone', h: { gdrain: 18, push: 2, bpush: 3, kd: true, kdVx: 11, kdVy: 7 } }); } }),
-  aJF: beat('Stone Barrage', 'alThrow', null, { noSmear: true, wind: 'alThrowW', startup: 6, recovery: 26, near: { ...KNUCKLE, recovery: 26 }, // (a string-ender: it keeps its own long recovery up close too)
-    poseFn: throwAnim(9), // two blows (knuckles up close, stones from afar), the second one knocks them down
-    each: (f, o, k) => { if (k === 0) hohenStone(f, o, { label: 'Stone Barrage' }); if (k === 7) hohenStone(f, o, { k: 1.3, label: 'Stone Barrage', h: { kd: true, kdVx: 9, kdVy: 7, hitstop: 9 } }); } }),
+  aJF: beat('Stone Blow', 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 6, recovery: 26, near: { ...KNUCKLE, recovery: 26 }, // (a string-ender: one blow — a knuckle up close, one stone from afar — that knocks them down; it keeps its own long recovery)
+    each: (f, o, k) => { if (k === 0) hohenStone(f, o, { k: 1.8, label: 'Stone Blow', h: { kd: true, kdVx: 9, kdVy: 7, hitstop: 9 } }); } }),
   jPalm: beat('Golem Rising Jab', 'gAim', 'rise', { jug: true, stay: true }),
-  jStone: beat('Aimed Stone', 'alThrow', null, { noSmear: true, jug: true, stay: true, wind: 'alThrowW', startup: 7, recovery: 10, also: (f, o) => alchemistStone(f, o, 70, { k: 1.2, h: { juggle: true } }) }), // (J after the golem's rising jab: his stone while it holds them up)
+  jStone: beat('Aimed Stone', 'hoThrow', null, { noSmear: true, jug: true, stay: true, wind: 'hoThrowW', startup: 7, recovery: 10, also: (f, o) => alchemistStone(f, o, 70, { k: 1.2, h: { juggle: true } }) }), // (J after the golem's rising jab: his stone while it holds them up)
   jRise: { kind: 'p', str: 1, label: 'Stone Pillar', jug: true, stay: true, startup: 9, active: 2, recovery: 16, wind: 'gTwin', pose: 'alThrowLow', hitbox: null, antiDone: true, relaunch: true,
     onFrame: (f, o, mf) => { if (mf === 1) golemStart(f, 'pound', f.serial); if (mf === f.move.startup) stonePillar(f, o); } },
-  jSpin: { kind: 'k', str: 1, label: 'Stone Comet', jug: true, stay: true, startup: 8, active: 2, recovery: 16, wind: 'alThrowW', pose: 'alThrow', hitbox: null, antiDone: true, kd: true,
+  jSpin: { kind: 'k', str: 1, label: 'Stone Comet', jug: true, stay: true, startup: 8, active: 2, recovery: 16, wind: 'hoThrowW', pose: 'hoThrow', hitbox: null, antiDone: true, kd: true,
     onFrame: (f, o, mf) => { if (mf === f.move.startup) stoneComet(f, o); } },
 };
 { const t = STRINGS.alchemist; t.jElbow = { ...t.jPalm, label: 'Golem Rising Jab 2' }; t.jUpper = { ...t.jPalm, label: 'Golem Rising Jab 3' };
@@ -729,6 +755,42 @@ Object.assign(FUSED_LOOK, { sk0: hStone('Stone Knuckle / Throw', DUET1), sk1: { 
 Object.assign(FUSED_LOOK, { sp0: { label: 'Stone Jab', advHit: 11, push: 2 }, cp0: { label: 'Low Stone Jab' }, sp1: { label: 'Stone Smash' }, cp1: { label: 'Stone Uppercut' }, jp0: { label: 'Air Stone Jab' }, jp1: { label: 'Air Stone Smash' } }); // (his own stone fists)
 const FUSED_CH = { ...CHARS.alchemist, fused: true, lookKey: 'alchemistFused', normalLook: FUSED_LOOK, dmgMul: 1.15 * 1.3, takeMul: 0.7, scale: 1.12, idle: 'alArmorIdle', walk: 2.0, back: 1.7, noDash: false, /* (in the golem armour he can dash and back dash) */ pDmg: 1.1,
   sp: { fP: 'afBeam', fPH: 'afBoulder', fK: 'afSlide', fKH: 'afShoulder', bP: 'afBoulderRoll', bPH: 'afWall', bK: 'afQuake', bKH: 'afCyclone', dP: 'afPillar' }, sup: 'afCannon', fuseSp: null }; // (Tetsu's commands, his own techniques)
+FUSED_CH.spBF = { ...CHARS.alchemist.spBF }; // (the armour keeps only its own ← → blows)
+Object.assign(CHARS.alchemist.sp, { bP: 'alFan', bPH: 'alElbow' }); Object.assign(CHARS.alchemist.spBF, { hp: 'alPalm', lk: 'alStoneSweep' }); // (1.6.10: ← ← + U Gem Fan, ← ← + I Elbow Drive, ← → + I Transmute Palm, ← → + J Stone Sweep)
+// ---- 1.6.10: three bars. P + K is the golem armour (the power-up, 1 bar), ← ← + P + K Magnum Opus (Lv2, 2 bars), and in the armour → → + P + K the Great Core Cannon (Lv3, 3 bars) ----
+const AL_COST = { alFuse: 100, alOpus: 200, alOpusMax: 300, afCannon2: 200, afCannon: 300 }, AL_TACKLE_GUARD = 35;
+{ const base = resolveSpecial; resolveSpecial = function (f, o, inp) {
+  if (f.key === 'alchemist' && inp.btn && (inp.sup || inp.fuse)) {
+    const m = f.meter, plain = !inp.ff && !inp.bb, fused = f.ch.fused;
+    if (inp.down && plain && inp.sup) return f.guard >= AL_TACKLE_GUARD ? 'alDesperate' : null; // (↓ + P + K: the desperation tackle, from the guard meter)
+    if (inp.sup && inp.bb) { const id = fused ? 'afCannon2' : 'alOpus'; return m >= AL_COST[id] ? id : null; } // (Lv2, 2 bars)
+    if (inp.sup && inp.ff) { const id = fused ? 'afCannon' : 'alOpusMax'; return m >= AL_COST[id] ? id : null; } // (Lv3, 3 bars)
+    if (!fused && (inp.fuse || (inp.sup && plain)) && f.golem && !f.fuse) return m >= AL_COST.alFuse ? 'alFuse' : null; // (P + K: the armour, 1 bar)
+    return null;
+  }
+  return base.apply(this, arguments); }; }
+{ const base = startMove; startMove = function (f, mv) { const m0 = f && f.meter, r = base.apply(this, arguments);
+  if (f && f.key === 'alchemist' && mv && AL_COST[mv.id] && f.move === mv) f.meter = Math.max(0, m0 - AL_COST[mv.id]); // (the super's own reset to zero gives way to its price in bars)
+  if (f && f.key === 'alchemist' && mv && mv.id === 'alDesperate' && f.move === mv) { f.guard = Math.max(0, f.guard - AL_TACKLE_GUARD); f.guardIdle = 0; } // (the tackle is paid from the guard meter)
+  return r; }; }
+{ const base = update; update = function (f, o, inp) { // (1.6.10: the grab key is the golem's grab; in the air → → + I and ← ← + K are his air techniques)
+  if (f && f.key === 'alchemist' && inp && !f.ch.fused) {
+    if (inp.grab && f.y <= 0 && ['stand', 'crouch', 'walk', 'land'].includes(f.state)) arguments[2] = inp = { ...inp, btn: 'hp', grab: false, down: false, ff: false, bb: false, bf: false };
+  }
+  if (f && f.key === 'alchemist' && inp && inp.btn && f.state === 'jump' && f.y > 40 && !f.airAttacked && !inp.sup && ((inp.ff && inp.btn === 'hp') || (inp.bb && inp.btn === 'hk')) && !(o.state === 'knock' && o.juggle)) {
+    f.airAttacked = true; const mv = specialMove(inp.btn === 'hp' ? 'alAirBoulder' : 'alAirRain'); if (mv) { startMove(f, mv, STR[inp.btn[0]]); arguments[2] = inp = { ...inp, btn: null }; } }
+  return base.apply(this, arguments); }; }
+{ const base = meterBar; meterBar = function (f, x, y, w, h, left) {
+  if (!f || f.key !== 'alchemist') return base.apply(this, arguments);
+  const seg = (w - 8) / 3, m0 = f.meter; // (three bars, each drawn with its own third of the meter)
+  try { for (let i = 0; i < 3; i++) { const fx = left ? x + w - (i + 1) * seg - i * 4 : x + i * (seg + 4); f.meter = clamp(m0 - i * 100, 0, 100); base.call(this, f, fx, y, seg, h, left); } } finally { f.meter = m0; } }; }
+{ const base = applyHit; applyHit = function (a, d, h) { // (the same meter gain as the spec fighters, on a 300 meter)
+  const am = a && a.meter, dm0 = d && d.meter, r = base.apply(this, arguments), dmg = (h && h.dmg) || 0;
+  if (dmg && (r === 'hit' || r === 'block') && a && d) {
+    const gA = r === 'hit' ? Math.round(dmg * 0.6 * MP_K) : Math.max(1, Math.round(dmg * 0.08 * MP_K)), gD = r === 'hit' ? Math.round(dmg * 0.4 * MP_K) : Math.max(3, Math.round(dmg * 0.12 * MP_K));
+    if (a.key === 'alchemist') a.meter = a.state === 'attack' && a.move && a.move.super ? am : Math.min(300, am + gA); // (no MP from his own super's hits)
+    if (d.key === 'alchemist') d.meter = Math.min(300, dm0 + gD); }
+  return r; }; }
 STRINGS.alchemistFused = { // stone fists: overhand smashes, a core-light burst from his belly, pillars of rock
   n2: SG('p', 'Stone Straight', 'jabW', 'straight'), n3: SG('p', 'Stone Hook', 'alKnuckleW', 'alKnuckle', { dmg: 30 }), n4: SG('p', 'Overhand Smash', 'alOpus', 'alThrowLow', { hitbox: [20, 90, 40, 130], push: 2 }),
   nF: SF('p', 'Golem Hammer', 'alOpus', 'alThrowLow', { dmg: 70, kdVx: 13, onFrame: (f, o, mf) => { if (mf === f.move.startup + 1) { dustAt(f.x + f.facing * 60, true); cracks(f.x + f.facing * 60); } } }),
@@ -746,13 +808,19 @@ STRINGS.alchemistFused = { // stone fists: overhand smashes, a core-light burst 
 // the CPU Hohen: the armour as soon as it's ready, the super when it will land, room when someone gets past the golem, stones from afar
 function hohenPlan(f, o, dist, r) {
   const g = f.golem, between = g && !g.broken && !g.hidden && Math.sign(g.x - o.x) === Math.sign(f.x - o.x), reeling = o.state === 'stunned' || o.state === 'hitstun';
-  if (f.ch.fuseSp && f.fuseG >= 100 && dist > 80) return { btn: 'hk', fuse: true };
-  if (f.meter >= 100 && f.ch.sup && (reeling || (dist < 320 && r < 0.4) || (o.key === 'psychic' && r < 0.5))) return { btn: 'hp', sup: true }; // (against Lyra, who stays far away, the super from anywhere)
+  if (f.ch.fused) { if (f.meter >= 300 && (reeling || (dist < 300 && r < 0.4))) return { btn: 'hp', sup: true, ff: true }; if (f.meter >= 200 && reeling && r < 0.5) return { btn: 'hp', sup: true, bb: true }; } // (in the armour: the Great Core Cannon, 3 bars)
+  else {
+    if (f.meter >= 300 && (reeling || (dist < 320 && r < 0.4))) return { btn: 'hp', sup: true, ff: true }; // (Grand Opus, 3 bars)
+    if (f.meter >= 200 && (reeling || (dist < 320 && r < 0.4) || (o.key === 'psychic' && r < 0.5))) return { btn: 'hp', sup: true, bb: true }; // (Magnum Opus, 2 bars; against Lyra, who stays far away, from anywhere)
+    if (f.meter >= 100 && dist > 80 && r < 0.5) return { btn: 'hp', sup: true }; // (the armour, 1 bar: P + K)
+  }
   if (f.ch.fused) return null; // (in the armour he fights up close: the usual plans and his armour routes)
   if (o.key === 'psychic') { // Lyra casts from where she stands and never backs away, and he is slow: he walks up to her under his stones instead of backing off
     if (dist > 230) return r < 0.5 ? { walk: 1 } : r < 0.65 ? { btn: 'hk' } : r < 0.78 ? { btn: 'lk', ff: true } : r < 0.88 ? { btn: 'lk' } : { btn: 'hp', ff: true };
     if (dist > 110) return r < 0.4 ? { walk: 1 } : r < 0.55 ? { btn: 'hk' } : r < 0.7 ? { btn: 'lk', ff: true } : r < 0.85 ? { btn: 'lp', ff: true } : { btn: 'hp', ff: true };
   }
+  if (dist < 130 && r < 0.1) return { btn: 'lk', bf: true }; // (his own: the Stone Sweep up close)
+  if (dist > 100 && dist < 240 && r < 0.2) return r < 0.07 ? { btn: 'hp', bf: true } : r < 0.14 ? { btn: 'hp', bb: true } : { btn: 'lp', bb: true }; // (Transmute Palm, Elbow Drive, Gem Shot)
   if (dist < 95 && !between && r < 0.45) return r < 0.25 ? { dash: -1 } : { jump: -1 }; // someone got inside, past the golem: make room
   if (dist < 95 && r < 0.75) return r < 0.2 ? { btn: 'lk' } : r < 0.35 ? { btn: 'lp' } : r < 0.45 ? { btn: 'hk', bb: true } : r < 0.6 ? { btn: 'hp' } : { btn: 'hp', down: true }; // close: knuckle, golem jab, Bedrock Stride, grab, uppercut
   if (dist > 300) return r < 0.25 ? { btn: 'hk' } : r < 0.4 ? { btn: 'lk', ff: true } : r < 0.52 ? { btn: 'hk', ff: true } : r < 0.66 ? { btn: 'lk' } : r < 0.75 ? { btn: 'hp', ff: true } : { walk: -0.5 }; // far: volleys, lobs, traps, the tackle
@@ -780,7 +848,7 @@ WIN.alchemist = {
 };
 // joining the roster
 Object.assign(DIVE_STRIKE, { alchemist: 'Falling Stone', alchemistFused: 'Boulder Dive' }); // (↓ + U in the air)
-if (!HIDDEN_CHARS.has('alchemist')) CHAR_ORDER.push('alchemist'); DEMO_VS.alchemist = 'ninja'; GHOST_TINT.alchemist = new Proxy({}, { get: () => '#e8f4ff' });
+if (!HIDDEN_CHARS.has('alchemist') && !CHAR_ORDER.includes('alchemist')) CHAR_ORDER.push('alchemist'); DEMO_VS.alchemist = 'ninja'; GHOST_TINT.alchemist = new Proxy({}, { get: () => '#e8f4ff' });
 // sample combos: one quick and one long for each way the three of them can stand — the golem in front of him or behind the opponent,
 // Hohen close in or far back — then the super, the armour and the stone skin
 const ALCHEMIST_DEMOS = [
@@ -808,12 +876,12 @@ const ALCHEMIST_DEMOS = [
   { name: '8. Golem behind them (long): lob, grab, heave', tail: 'stone lob, grab from behind, heave, rising jab, pillar, meteor, comet', ax: 150, bx: 430, gx: 510, cpu: { min: 240, max: 460, golem: 'behind' },
     note: '→ → + J: a lobbed stone drops on them and stuns. I: the golem grabs them from behind, I: the heave (lift 1), U, I: rising jab and pillar (lift 2), → → + I: meteor (bounce), K: comet.',
     steps: [S('→ → + J', 'start', { btn: 'lk', ff: true }), S('I', 'link', { btn: 'hp' }), S('I', 'link', { btn: 'hp' }), S('U', 'air', { btn: 'lp' }), S('I', 'air', { btn: 'hp' }), S('→ → + I', 'air', { btn: 'hp', ff: true }), S('K', 'air', { btn: 'hk' })] },
-  { name: '9. Magnum Opus', tail: 'lob and stun, Magnum Opus', ax: 250, bx: 470, cpu: { meter: true, min: 160, max: 420 },
-    note: '→ → + J stuns them, then U + J: the golem bursts into stones that fly onto them and pin them in a shell of rock. He throws six glowing stones around them, and when the circle closes it erupts and blasts them up.',
-    steps: [S('→ → + J', 'start', { btn: 'lk', ff: true }), S('U + J', 'link', { btn: 'hp', sup: true })] },
+  { name: '9. Magnum Opus', tail: 'lob and stun, Magnum Opus', ax: 250, bx: 470, aMeter: 200, cpu: { meter: true, min: 160, max: 420 },
+    note: '→ → + J stuns them, then ← ← + U + J (Lv2, 2 bars): the golem bursts into stones that fly onto them and pin them in a shell of rock. He throws six glowing stones around them, and when the circle closes it erupts and blasts them up.',
+    steps: [S('→ → + J', 'start', { btn: 'lk', ff: true }), S('← ← + U + J', 'link', { btn: 'hp', sup: true, bb: true })] },
   { name: '10. Golem armour', tail: 'armour, stone jab, upper, stone lift, overhand smash, core burst', ax: 300, bx: 385, gx: 230, cpu: { min: 60, max: 110, fuse: true },
-    note: '← → + J + K with a full fusion gauge: the golem comes apart and its stones lock onto him piece by piece, boots to helmet. For twenty seconds he fights in it himself: U stone jab, I pillar upper, U, U, K core burst from his belly.',
-    steps: [S('← → + J + K', 'start', { btn: 'hk', fuse: true }), S('U', 'start', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
+    note: 'U + J (P + K, 1 bar): the golem comes apart and its stones lock onto him piece by piece, boots to helmet. For ten seconds he fights in it himself: U stone jab, I pillar upper, U, U, K core burst from his belly.',
+    steps: [S('U + J', 'start', { btn: 'hp', sup: true }), S('U', 'start', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '11. Bedrock Stride through a jab', tail: 'stone skin takes the jab, the burst', ax: 300, bx: 400, gx: 230, dummy: { at: 22, inp: { btn: 'lp' } },
     note: '← ← + K: his skin turns to stone as he strides in — their jab lands but doesn’t stop him (armour) — then it bursts all round him and knocks them down.',
     steps: [S('← ← + K', 'start', { btn: 'hk', bb: true })] },
@@ -821,13 +889,13 @@ const ALCHEMIST_DEMOS = [
   { name: '12. Armour, close (quick): fists into the Stone Arm', tail: 'stone jab, stone straight, stone arm', ax: 330, bx: 410, armored: true, cpu: { min: 40, max: 110, fused: true },
     note: 'Up close in the armour. U, U, then → → + K: a giant arm of stone bursts out of the floor and smashes them away.',
     steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('→ → + K', 'cancel', { btn: 'hk', ff: true })] },
-  { name: '13. Armour, close (long): lift, lift, bounce', tail: 'pillar spike, stone lift, pillar upper, boulder crash, stone lift, overhand smash, core burst', ax: 400, bx: 470, armored: true, cpu: { min: 30, max: 90, fused: true },
-    note: 'The most a combo allows, in the armour: ↓ + I: Pillar Spike (lift 1), U, I: pillar upper (lift 2), → → + I: Boulder Crash (bounce), U, U, K.',
-    steps: [S('↓ + I', 'start', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('→ → + I', 'cancel', { btn: 'hp', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
+  { name: '13. Armour, close (long): lift, lift, bounce', tail: 'pillar spike, stone lift, pillar upper, boulder crash, core burst', ax: 400, bx: 500, armored: true, cpu: { min: 30, max: 90, fused: true },
+    note: 'The most a combo allows, in the armour: ↓ + I: Pillar Spike (lift 1), U, I: pillar upper (lift 2), → → + I: Boulder Crash (bounce), K: Core Burst.',
+    steps: [S('↓ + I', 'start', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('→ → + I', 'cancel', { btn: 'hp', ff: true }), S('K', 'air', { btn: 'hk' })] },
   { name: '14. Armour, mid range (quick): rubble wave, boulder crash', tail: 'rubble wave, boulder crash, stone arm', ax: 280, bx: 460, armored: true, cpu: { min: 140, max: 220, fused: true },
     note: '→ → + J: a low surge of rubble scoops them up. → → + I: a boulder drops out of the sky onto them (the bounce). → → + K: the stone arm bursts up under them as they come down.',
     steps: [S('→ → + J', 'start', { btn: 'lk', ff: true }), S('→ → + I', 'air', { btn: 'hp', ff: true, noChase: true }), S('→ → + K', 'air', { btn: 'hk', ff: true, noChase: true })] },
-  { name: '15. Armour, mid range (long): rubble wave, crash, geyser', tail: 'rubble wave, stone lift, boulder crash, stone lift, core geyser, overhand smash, core burst', ax: 280, bx: 390, armored: true, cpu: { min: 140, max: 220, fused: true },
+  { name: '15. Armour, mid range (long): rubble wave, crash, geyser', tail: 'rubble wave, stone lift, boulder crash, stone lift, core geyser, overhand smash, core burst', ax: 280, bx: 410, armored: true, cpu: { min: 140, max: 220, fused: true },
     note: '→ → + J scoops them up (lift 1). U, then → → + I: Boulder Crash (bounce). U, then → → + U: core light erupts under them (lift 2). U, K.',
     steps: [S('→ → + J', 'start', { btn: 'lk', ff: true }), S('U', 'air', { btn: 'lp' }), S('→ → + I', 'cancel', { btn: 'hp', ff: true }), S('U', 'air', { btn: 'lp' }), S('→ → + U', 'cancel', { btn: 'lp', ff: true }), S('U', 'air', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '16. Armour, far (quick): boulder toss, stone spiral', tail: 'boulder toss, stone spiral', ax: 200, bx: 450, armored: true, cpu: { min: 200, max: 320, fused: true },
@@ -845,9 +913,9 @@ const ALCHEMIST_DEMOS = [
   { name: '20. Armour: Rock Eruption into Core Geyser', tail: 'rock eruption, stone lift, core geyser, stone lift, overhand smash, core burst', ax: 330, bx: 420, armored: true, cpu: { min: 60, max: 120, fused: true },
     note: '← ← + K: three pillars of rock erupt in a line, marching out from him; the last throws them up. U, then → → + U: core light bursts up out of the floor under them (a second lift). U, U, K.',
     steps: [S('← ← + K', 'start', { btn: 'hk', bb: true }), S('U', 'air', { btn: 'lp' }), S('→ → + U', 'cancel', { btn: 'lp', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '21. Armour: Great Core Cannon', tail: 'stone jab, stone straight, Great Core Cannon', ax: 330, bx: 410, armored: true, cpu: { min: 40, max: 110, fused: true, meter: true },
-    note: 'U, U, then U + J: the golem’s core in his belly fires a great beam of gold that pins them and blasts them away.',
-    steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('U + J', 'cancel', { btn: 'hp', sup: true })] },
+  { name: '21. Armour: Great Core Cannon', tail: 'stone jab, stone straight, Great Core Cannon', ax: 330, bx: 410, armored: true, aMeter: 300, cpu: { min: 40, max: 110, fused: true, meter: true },
+    note: 'U, U, then → → + U + J (Lv3, 3 bars, in the armour): the golem’s core in his belly fires a great beam of gold that pins them and blasts them away.',
+    steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('→ → + U + J', 'cancel', { btn: 'hp', sup: true, ff: true })] },
   // how to beat him: each of his risky moves, played by a mirror, guarded and punished (and the safe ones, just guarded)
   { name: 'Punish ↓ + I: Golem Uppercut', vs: 'self', tail: '', note: '', ax: 420, bx: 520, dummy: { at: 4, inp: { down: true, btn: 'hp' }, guardAfter: true },
     steps: [S('Guard ←', 'guard', {}), S('U', 'punish', { btn: 'lp', reach: 999 }), S('U', 'chain', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' })] },
@@ -871,11 +939,11 @@ Object.assign(JA_DEMO, {
   '6. Pincer (long): grab from behind': { n: '6. 挟み撃ち（長）：背後から掴み', tail: '石拳、背後から掴み、石拳、持ち上げ、ライジングジャブ、石柱、メテオ、コメット', note: 'J：石拳、I：ゴーレムが背後から掴み、博士の方へ向けて押さえる。J：もう一度石拳、I：持ち上げ（浮かせ1）、U、I：ライジングジャブと石柱（浮かせ2）、→→+I：メテオ（バウンド）、K：コメット。' },
   '7. Golem behind them (quick): jab, stone, heavy stone': { n: '7. ゴーレムが相手の後ろ（短）：ジャブ、石、重い石', tail: '背後からゴーレムのジャブ、石、重い石', note: '博士は遠く、ゴーレムは相手の向こう側。U：ゴーレムが博士の方へ殴り、J：石で迎え、K：重い石でダウン。' },
   '8. Golem behind them (long): lob, grab, heave': { n: '8. ゴーレムが相手の後ろ（長）：山なり、掴み、持ち上げ', tail: '山なり投げ、背後から掴み、持ち上げ、ライジングジャブ、石柱、メテオ、コメット', note: '→→+J：山なりの石で気絶。I：ゴーレムが背後から掴み、I：持ち上げ（浮かせ1）、U、I：ライジングジャブと石柱（浮かせ2）、→→+I：メテオ（バウンド）、K：コメット。' },
-  '9. Magnum Opus': { n: '9. 大いなる錬成', tail: '山なり投げ（気絶）、大いなる錬成', note: '→→+Jで気絶させ、U+J：ゴーレムが石に砕けて相手に飛びつき、岩の殻で閉じ込める。博士が周りに光る石を6つ投げ、円が閉じると錬成陣が炸裂して打ち上げる。' },
-  '10. Golem armour': { n: '10. ゴーレムアーマー', tail: 'アーマー、石のジャブ、石柱アッパー、石の持ち上げ、振り下ろし、コアバースト', note: '融合ゲージ満タンで← → + J + K：ゴーレムが砕け、石がブーツからヘルメットまで一つずつ博士に装着される。20秒間、博士自身が鎧で戦う：U 石のジャブ、I 石柱アッパー、U、U、K コアバースト。' },
+  '9. Magnum Opus': { n: '9. 大いなる錬成', tail: '山なり投げ（気絶）、大いなる錬成', note: '→→+Jで気絶させ、←←+U+J（Lv2・2ゲージ）：ゴーレムが石に砕けて相手に飛びつき、岩の殻で閉じ込める。博士が周りに光る石を6つ投げ、円が閉じると錬成陣が炸裂して打ち上げる。' },
+  '10. Golem armour': { n: '10. ゴーレムアーマー', tail: 'アーマー、石のジャブ、石柱アッパー、石の持ち上げ、振り下ろし、コアバースト', note: 'U+J（パワーアップ・1ゲージ）：ゴーレムが砕け、石がブーツからヘルメットまで一つずつ博士に装着される。20秒間、博士自身が鎧で戦う：U 石のジャブ、I 石柱アッパー、U、U、K コアバースト。' },
   '11. Bedrock Stride through a jab': { n: '11. 岩肌の行進でジャブを受け止める', tail: '石の肌でジャブを受け、炸裂', note: '←←+K：肌が石になって前進する——相手のジャブは当たるが止まらない（アーマー）——そして周囲に炸裂してダウン。' },
   '12. Armour, close (quick): fists into the Stone Arm': { n: '12. アーマー・近距離（短）：拳からストーンアーム', tail: '石のジャブ、ストレート、ストーンアーム', note: 'アーマーで接近戦。U、U、そして→→+K：床から巨大な石の腕が突き出し、殴り飛ばす。' },
-  '13. Armour, close (long): lift, lift, bounce': { n: '13. アーマー・近距離（長）：浮かせ、浮かせ、バウンド', tail: 'ピラースパイク、石の持ち上げ、石柱アッパー、ボルダークラッシュ、石の持ち上げ、振り下ろし、コアバースト', note: 'アーマー中のコンボ上限：↓+I：ピラースパイク（浮かせ1）、U、I：石柱アッパー（浮かせ2）、→→+I：ボルダークラッシュ（バウンド）、U、U、K。' },
+  '13. Armour, close (long): lift, lift, bounce': { n: '13. アーマー・近距離（長）：浮かせ、浮かせ、バウンド', tail: 'ピラースパイク、石の持ち上げ、石柱アッパー、ボルダークラッシュ、コアバースト', note: 'アーマー中のコンボ上限：↓+I：ピラースパイク（浮かせ1）、U、I：石柱アッパー（浮かせ2）、→→+I：ボルダークラッシュ（バウンド）、K：コアバースト。' },
   '14. Armour, mid range (quick): rubble wave, boulder crash': { n: '14. アーマー・中距離（短）：ラブルウェーブ、ボルダークラッシュ', tail: 'ラブルウェーブ、ボルダークラッシュ、ストーンアーム', note: '→→+J：低く押し寄せる瓦礫がすくい上げる。→→+I：空から大岩が落ちてくる（バウンド）。→→+K：落ちてくる相手の真下から石の腕が突き出す。' },
   '15. Armour, mid range (long): rubble wave, crash, geyser': { n: '15. アーマー・中距離（長）：瓦礫、大岩、ガイザー', tail: 'ラブルウェーブ、石の持ち上げ、ボルダークラッシュ、石の持ち上げ、コアガイザー、振り下ろし、コアバースト', note: '→→+Jですくい上げ（浮かせ1）。U、→→+I：ボルダークラッシュ（バウンド）。U、→→+U：足元からコアの光が噴き上がる（浮かせ2）。U、K。' },
   '16. Armour, far (quick): boulder toss, stone spiral': { n: '16. アーマー・遠距離（短）：ボルダートス、ストーンスパイラル', tail: 'ボルダートス、ストーンスパイラル', note: '画面の端から。→→+I：大岩を弧を描いて投げ、落ちてバウンドさせる。←←+U：床から石が次々と突き上がる。' },
@@ -883,7 +951,7 @@ Object.assign(JA_DEMO, {
   '18. Armour, counter (quick): stone wall': { n: '18. アーマー・返し技（短）：ストーンウォール', tail: 'ストーンウォール、ウォールバースト、振り下ろし、コアバースト', note: '←←+I：石の壁がせり上がり、相手の攻撃を受け止めて突き破り、浮かせる。U、そしてK。' },
   '19. Armour, counter (long): stone wall, two lifts': { n: '19. アーマー・返し技（長）：ストーンウォール、二回浮かせ', tail: 'ストーンウォール、ウォールバースト、石の持ち上げ、石柱アッパー、石の持ち上げ、振り下ろし、コアバースト', note: '←←+I：壁が攻撃を受け止めて突き破る（浮かせ1）。U、I：石柱アッパー（浮かせ2）。U、U、K。' },
   '20. Armour: Rock Eruption into Core Geyser': { n: '20. アーマー：ロックイラプションからコアガイザー', tail: 'ロックイラプション、石の持ち上げ、コアガイザー、石の持ち上げ、振り下ろし、コアバースト', note: '←←+K：岩の柱が三本、博士から順に噴き出し、最後の一本で打ち上げる。U、そして→→+U：足元の床からコアの光が噴き上がる（2回目の浮かせ）。U、U、K。' },
-  '21. Armour: Great Core Cannon': { n: '21. アーマー：大コアキャノン', tail: '石のジャブ、ストレート、大コアキャノン', note: 'U、U、そしてU+J：腹のゴーレムのコアから金色の巨大なビームが相手を押さえつけ、吹き飛ばす。' },
+  '21. Armour: Great Core Cannon': { n: '21. アーマー：大コアキャノン', tail: '石のジャブ、ストレート、大コアキャノン', note: 'U、U、そして→→+U+J（Lv3・3ゲージ、アーマー中）：腹のゴーレムのコアから金色の巨大なビームが相手を押さえつけ、吹き飛ばす。' },
   'Punish ↓ + I: Golem Uppercut': { n: '反撃 ↓ + I：ゴーレムアッパー', tail: '', note: '' },
   'Punish U, U, U: Golem Hammer': { n: '反撃 U、U、U：ゴーレムハンマー', tail: '', note: '' },
   'Punish ← ← + K: Bedrock Stride': { n: '反撃 ← ← + K：岩肌の行進', tail: '', note: '' },

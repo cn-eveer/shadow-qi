@@ -372,11 +372,18 @@ const HEIGHTS = {
     'Stone Knuckle': 'high', // U, J
     'Stone Throw': 'mid', // U, J
     'Heavy Stone': 'mid', // U, K
-    'Stone Barrage': 'mid', // U, U, J
+    'Stone Blow': 'mid', // U, U, J
     'Golem Hammer': 'high', // U, U, U
     'Golem Body Punch': 'mid', // ↓ + U
     'Bedrock Burst': 'low', // ← ← + K
     'Great Stone': 'mid', // ← → + K
+    'Desperate Charge': 'mid', // ↓ + P + K
+    'Falling Boulder': 'mid', // → → + I (in the air)
+    'Gem Drop': 'mid', // ← ← + K (in the air)
+    'Transmute Palm': 'mid', // ← → + I (a spike of rock under them)
+    'Stone Sweep': 'low', // ← → + J
+    'Elbow Drive': 'mid', // ← ← + I
+    'Gem Shot': 'mid', // ← ← + U
     'Golem Hook': 'high', // ← → + J, U
     'Golem Tackle': 'mid', // → → + I
     'Stone Lob': 'low', // → → + J
@@ -393,7 +400,7 @@ const HEIGHTS = {
     'Boulder Toss': 'low', // follow-up or combo hit
     'Core Beam': 'mid', // follow-up or combo hit
     'Core Burst': 'low', // follow-up or combo hit
-    'Core Cannon': 'low', // follow-up or combo hit
+    'Core Cannon': 'mid', // the armour's Lv2 / Lv3 beam, out of his belly: guardable standing
     'Core Geyser': 'low', // follow-up or combo hit
     'Golem Heave': 'low', // follow-up or combo hit
     'Golem Meteor': 'high', // follow-up or combo hit

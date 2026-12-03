@@ -11,7 +11,7 @@ const OP_ROSTER = [
   { key: 'kappa', pose: ['kIdle', 'kToss', 'kThrow'], col: '120,220,200' },
   { key: 'gunman', pose: ['gIdle', 'gAim', 'gTwin'], col: '255,200,120' },
   { key: 'salary', pose: ['sIdle', 'charge', 'win'], col: '200,205,225' },
-  { key: 'alchemist', pose: ['alIdle', 'alThrowW', 'alThrow'], col: '255,200,120' },
+  { key: 'alchemist', pose: ['alIdle', 'hoThrowW', 'hoThrow'], col: '255,200,120' },
 ].filter(c => !HIDDEN_CHARS.has(c.key));
 const OP_CUT = 150, OP_PRO = 130, OP_NEW = 170, OP_CLASH = 110, OP_CLASHES = [['ninja', 'staff'], ['brawler', 'paladin'], ['psychic', 'ninja']].filter(p => p.every(k => !HIDDEN_CHARS.has(k)));
 // real battle footage: the actual game, playing one of each fighter's sample combos, filmed up close
@@ -373,13 +373,13 @@ const OP_TEAM = [ // back row first (drawn behind, a little higher up the ridge)
   { key: 'paladin', pose: 'opPaladin', x: 335, y: -44, sc: 0.88, f: 1, enter: 'drop', fx: 'wings' },
   { key: 'staff', pose: 'opStaff', x: 705, y: -40, sc: 0.88, f: -1, enter: 'drop', fx: 'spin' },
   { key: 'salary', pose: 'opSalary', x: 890, y: -30, sc: 0.88, f: -1, enter: 'slide', fx: 'papers' },
-  { key: 'alchemist', pose: 'opAlchemist', x: 520, y: -46, sc: 0.84, f: 1, enter: 'fade', fx: 'golem' }, // (back row, centre: his golem looms behind him)
+  { key: 'alchemist', pose: 'opAlchemist', x: 545, y: -46, sc: 0.84, f: 1, enter: 'fade', fx: 'golem' }, // (back row, centre: his golem looms behind him)
   { key: 'kappa', pose: 'opKappa', x: 60, y: 0, sc: 1, f: 1, enter: 'jump', fx: 'water' },
   { key: 'ninja', pose: 'opNinja', x: 242, y: -10, sc: 1, f: 1, enter: 'smoke', fx: 'shadow' },
-  { key: 'brawler', pose: 'opBrawler', x: 612, y: -10, sc: 1, f: -1, enter: 'drop', fx: 'qi' },
+  { key: 'brawler', pose: 'opBrawler', x: 630, y: -10, sc: 1, f: -1, enter: 'drop', fx: 'qi' },
   { key: 'gunman', pose: 'opGunman', x: 797, y: 0, sc: 1, f: -1, enter: 'slide', fx: 'dust' },
 ].filter(m => !HIDDEN_CHARS.has(m.key));
-{ const X = { psychic: 190, paladin: 480, staff: 770, ninja: 335, brawler: 625, gunman: 850 }; for (const m of OP_TEAM) if (X[m.key] != null) m.x = X[m.key]; } // (the hidden fighters left the group: the rest stand evenly spaced)
+if (HIDDEN_CHARS.size) { const X = { psychic: 190, paladin: 480, staff: 770, ninja: 335, brawler: 625, gunman: 850 }; for (const m of OP_TEAM) if (X[m.key] != null) m.x = X[m.key]; } // (only when someone is hidden — with all nine the layout above is already evenly spaced; the hidden fighters left the group: the rest stand evenly spaced)
 
 function opGroup(k) { // everyone together, then the logo
   const gy = H - 70;
