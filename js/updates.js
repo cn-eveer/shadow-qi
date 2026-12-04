@@ -4,6 +4,11 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.6.12', date: '2026-12-04', notes: [
+    { g: '黒（Kuro）', items: [
+      '技どうしの動きが似すぎていた組み合わせを数値で測り直し（全身の関節位置の平均差）、近かった技（ネズミ連携2・上突き・蛇の下段連携）の構えを作り直して、はっきり区別できるように'
+    ] }
+  ] },
   { v: '1.6.11', date: '2026-12-03', notes: [
     { g: '黒（Kuro）', items: [
       '技ごとに専用の構えとモーションを追加。通常技（立ち・しゃがみ・空中）と連携技（U連打、↑系、下段など）が、それぞれ干支の名前どおりの動きになった（ネズミ＝縮こまって素早く突く、トラ＝大きく振りかぶって引き裂く、イノシシ＝膝を上げて踏み込む、ウマ＝後ろ脚を大きく振り上げる、ヘビ＝地を這って伸びる、ウシ＝頭を下げて突き上げる、など）',

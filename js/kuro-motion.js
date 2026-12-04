@@ -169,21 +169,21 @@ POSES['km_hd'] = kmFrom('kak1G', { c: 8, hd: -14, pt: 12, a: [140, 120, -70, -30
 POSES['km_hdF'] = kmFrom('kak1G', { c: 10, hd: -18, pt: 14, a: [130, 110, -76, -34], l: [null, null, 6, -34] });
 // ---- the string hits
 // U,U — Rat Jab 2: the rear shoulder comes round hard (the hips turned the other way from the first jab)
-kmDef('km_r2W',   { t: 26, c: 18, hd: -30, tw: 30, pt: 24, a: [30, 130, 60, 40], l: [52, 4, -14, -64] });
-kmDef('km_r2',    { t: 14, c: 6, hd: -18, tw: -26, pt: -30, a: [90, 92, 40, 140], l: [56, 10, -8, -44] });
-kmDef('km_r2F',   { t: 16, c: 6, hd: -16, tw: -32, pt: -34, a: [94, 94, 40, 144], l: [58, 12, -8, -42] });
+kmDef('km_r2W',   { t: 16, c: 22, hd: -24, tw: 34, pt: 28, a: [20, 120, 50, 20], l: [40, 6, -30, -60] });
+kmDef('km_r2',    { t: 20, c: 4, hd: -14, tw: -30, pt: -34, a: [90, 92, -30, -70], l: [52, 10, -44, -50] });
+kmDef('km_r2F',   { t: 20, c: 2, hd: -12, tw: -36, pt: -40, a: [94, 94, -34, -74], l: [54, 12, -46, -50] });
 // U,U,U — Rat Thrust: a long lunging step, the whole body one line behind the blade hand
 kmDef('km_r3W',   { t: 12, c: 14, hd: -24, tw: -34, pt: -12, a: [34, 150, 20, 60], l: [20, -4, 4, -90] });
 kmDef('km_r3',    { t: 38, c: -4, hd: -40, tw: 38, pt: 20, a: [86, 84, -50, -20], l: [84, 6, 4, -6] });
 kmDef('km_r3F',   { t: 44, c: -4, hd: -44, tw: 42, pt: 24, a: [92, 88, -56, -22], l: [88, 8, 6, -4] });
 // string finisher — Rising Tusk: crouch and drive up with the whole body, an uppercut with the head thrown back
-kmDef('km_tuW',   { t: 42, c: 24, hd: 18, tw: -18, a: [20, 70, 36, 50], l: [76, -4, 52, -34] });
-kmDef('km_tu',    { t: 4, c: -20, hd: -22, tw: 22, a: [44, 146, -30, 20], l: [30, 6, -12, -20] });
-kmDef('km_tuF',   { t: -2, c: -24, hd: -16, tw: 26, a: [34, 156, -36, 20], l: [20, 4, -14, -12] });
+kmDef('km_tuW',   { t: 40, c: 26, hd: 18, tw: -22, a: [20, 70, 36, 50], l: [60, -4, 10, -60] });
+kmDef('km_tu',    { t: 6, c: -16, hd: -24, tw: 24, a: [44, 146, -50, -10], l: [14, 4, 96, 60] });
+kmDef('km_tuF',   { t: 4, c: -20, hd: -20, tw: 28, a: [34, 156, -56, -10], l: [8, 2, 104, 64] });
 // string low — Snake Coil Sweep
-kmDef('km_coW',   { t: 44, c: 8, hd: -44, tw: -30, pt: -32, a: [30, 24, 14, 16], l: [72, -54, 70, -38] });
-kmDef('km_co',    { t: 38, c: 6, hd: -40, tw: 16, pt: 36, a: [40, 32, -44, -12], l: [78, 82, 66, -40] });
-kmDef('km_coF',   { t: 36, c: 6, hd: -38, tw: 22, pt: 42, a: [44, 34, -50, -16], l: [80, 86, 64, -40] });
+kmDef('km_coW',   { t: 30, c: 14, hd: -40, tw: -52, pt: -56, a: [20, 20, 60, 70], l: [40, -10, 6, -80] });
+kmDef('km_co',    { t: 50, c: 4, hd: -44, tw: 56, pt: 58, a: [30, 26, -80, -76], l: [78, 82, 66, -40] });
+kmDef('km_coF',   { t: 52, c: 4, hd: -46, tw: 62, pt: 64, a: [32, 28, -84, -80], l: [80, 86, 64, -40] });
 // string — Horse Pass: the cut lands as he runs through, shoulders square to the far side
 kmDef('km_psW',   { t: 28, c: 10, hd: -30, tw: -40, pt: -30, a: [10, 20, 60, 70], l: [62, -6, -26, -70] });
 kmDef('km_ps',    { t: 22, c: -6, hd: -22, tw: 44, pt: 30, a: [76, 80, -60, -10], l: [60, 10, -30, -46] });
