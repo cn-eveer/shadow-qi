@@ -561,8 +561,10 @@ kmDef('km_sgDragon', { t: 12, c: 4, hd: -18, tw: -20, pt: -6, a: [168, 180, 6, 5
 kmDef('km_sgCrane',  { t: 8, c: 2, hd: -12, tw: -30, pt: -8, a: [96, 150, -34, 14], l: KM_SGL, z: [0, 0, 0, 0] });
 kmDef('km_sgMonkey', { t: 20, c: 10, hd: -8, tw: -14, pt: -4, a: [74, 176, 14, 128], l: KM_SGL, z: [0, 0, 0, 0] });
 const KM_SEQ = { shadowCharge: ['Snake', 'Ram', 'Snake'], swordSlash: ['Monkey', 'Ram', 'Tiger'], cloneStrike: ['Ram', 'Dragon', 'Tiger'], teleKick: ['Dragon', 'Tiger', 'Dragon'], fireballs: ['Tiger', 'Ram', 'Tiger'],
-  vanishSlide: ['Snake', 'Monkey'], vanishDrop: ['Tiger', 'Crane'], moonTempest: ['Ram', 'Snake'], kFallMoon: ['Monkey'], kMoonWheel: ['Crane'] };
-const KM_SIGN = { shadowCharge: 0.5, swordSlash: 0.5, cloneStrike: 0.5, teleKick: 0.5, fireballs: 0.55, vanishSlide: 0.5, vanishDrop: 0.5, moonTempest: 0.5, kFallMoon: 0.45, kMoonWheel: 0.45 }; // (the share of the startup spent on signs)
+  vanishSlide: ['Snake', 'Monkey'], vanishDrop: ['Tiger', 'Crane'], moonTempest: ['Ram', 'Snake'], kFallMoon: ['Monkey'], kMoonWheel: ['Crane'], kuroCounter: ['Tiger'], kTackle: ['Ram', 'Snake'] };
+// the last two techniques get their animals too: the Sheep for the counter, the Horse for the desperation tackle (the same spirit, glow and dots as the rest)
+for (const [id, z] of [['kuroCounter', '未'], ['kTackle', '午']]) { const Zd = ZOD[z]; KURO_SIGNS[id] = { animal: Zd.spirit, kanji: z, en: Zd.e + ' Seal', ja: Zd.j + 'の印', col: Zd.rgb, seq: ['seal', 'seal3', 'seal5'] }; }
+const KM_SIGN = { shadowCharge: 0.5, swordSlash: 0.5, cloneStrike: 0.5, teleKick: 0.5, fireballs: 0.55, vanishSlide: 0.5, vanishDrop: 0.5, moonTempest: 0.5, kFallMoon: 0.45, kMoonWheel: 0.45, kuroCounter: 0.6, kTackle: 0.5 }; // (the share of the startup spent on signs)
 // the authored key poses themselves keep inside the body's limits, so every blend between two of them does too (an elbow or knee set the wrong way round, an arm flung behind the back)
 for (const n of Object.keys(POSES)) if (/^km_/.test(n)) Object.assign(POSES[n], kmLimit(POSES[n]));
 

@@ -4,6 +4,11 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.6.16', date: '2026-12-04', notes: [
+    { g: '黒（Kuro）', items: [
+      '残りの技にも印を追加：羊のカウンターは虎の印、捨て身のタックルは馬の印を結びます。これで黒の12の特殊技すべてが、攻撃の前に手印を結びます（始動フレームの中に収まるので、フレーム数・ダメージ・当たり判定は変わりません）'
+    ] }
+  ] },
   { v: '1.6.15', date: '2026-12-04', notes: [
     { g: '黒（Kuro）', items: [
       '人形のような動きを修正：頭の動きを大幅に抑えました（首の可動域を狭め、頭の向きは数フレームかけてなめらかに・体の傾きにつられて跳ねないように）。胴や腰のひねりも急にねじれず、なめらかに入って戻ります',
