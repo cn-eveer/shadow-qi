@@ -5,12 +5,45 @@
    2. Their own shape. While a move winds up (the tell, the wind-up, the startup) and while it recovers, each move leans, turns and sets its guard hand and its feet in a way of its own
       (the numbers are in move-style-data.js: tuned so no two moves of a fighter open the same way). The offsets are zero on the frames that can hit.
    Nothing here changes timing: the frames are the game's own. */
-const MS = { on: true, real: true, style: true, D: (typeof MS_DATA !== 'undefined' ? MS_DATA : {}) };
+const MS = { on: true, real: true, style: true, vc: {}, D: (typeof MS_DATA !== 'undefined' ? MS_DATA : {}) };
 // the channels of a move's own shape: lean, chest, head, shoulder turn, hip turn, head turn, then (arm: swing, bend) x 2 and (leg: swing, knee) x 2
 const MS_CH = ['t', 'c', 'hd', 'tw', 'pt', 'hy', 'a1u', 'a1f', 'a2u', 'a2f', 'l1u', 'l1k', 'l2u', 'l2k'];
 const MS_MAX = [16, 13, 10, 28, 28, 20, 40, 34, 40, 34, 22, 28, 22, 28];  // (how far each may go)
 const MS_ARM = { staff: 0.45, psychic: 0.8, paladin: 0.45, gunman: 0.55 }; // (a hand that holds a staff, a sword or a gun moves less: the weapon points where the forearm does)
 const MS_Z = { staff: 1, psychic: 1 };
+// Lyra and Jesse: ONE stance for each height, shared by every move of that height, so the height can be read from the pose before the blow comes
+// (high: tall and leaning back, hand up | mid: square, hand at the chest | low: crouched, hand to the floor | 頭上 overhead: reaching high, looking up, feet off the ground).
+// Same order as MS_CH. Each move keeps a small mark of its own on top of its height's stance (MS_HRES).
+const MS_H = {
+  psychic: {
+    high: [-6, -5, -8, -8, 0, 6, 34, 10, 20, 8, 0, 0, 0, 0],
+    mid:  [3, 0, 0, 0, 0, 0, 16, 0, 16, 0, 4, -8, -4, -8],
+    low:  [14, 8, 6, 10, 6, 0, -30, 6, -14, 0, 14, -26, -10, -26],
+    ovh:  [-8, -6, -10, 0, 0, 0, 40, 4, 40, 4, 18, -18, 8, -22],
+  },
+  gunman: {
+    high: [-8, -6, -8, -10, -6, 8, 38, 6, 16, 14, 0, 0, 0, 0],
+    mid:  [3, 0, 0, 14, 10, -6, 12, -8, -10, 24, 4, -10, -4, -10],
+    low:  [14, 8, 6, 10, 6, 0, -26, 4, -22, 8, 14, -28, -10, -28],
+    ovh:  [-10, -6, -10, 0, 0, 0, 40, 4, 36, 10, 20, -20, 8, -24],
+  },
+};
+const MS_HRES = 0.4;   // (how much of a move's own mark is kept on top of its height's stance)
+// the one height of a move, as the game reads it: from a jump or a leap it comes from above (頭上); else the height table; else low if it says so; else mid
+function msHeight(f, mv) {
+  if (mv.msH) return mv.msH; // (read once, when the move starts: it keeps its stance through a leap)
+  return (mv.msH = msHeight0(f, mv));
+}
+function msHeight0(f, mv) {
+  if ((f.y || 0) > 12 || mv.overhead || mv.ovh || mv.meteor) return 'ovh';
+  const t = typeof heightOfLabel === 'function' ? heightOfLabel(f.key, mv.label) || mv.height : mv.height;
+  return t === 'ovh' || t === 'high' || t === 'low' || t === 'mid' ? t : mv.low ? 'low' : 'mid';
+}
+function msVec(f, mv, v) {   // the shape for this move: its height's stance plus its own small mark
+  const H = MS_H[f.key]; if (!H) return v;
+  const c = msHeight(f, mv), ck = f.key + c + msKey(mv); if (MS.vc[ck]) return MS.vc[ck];
+  const b = H[c]; return (MS.vc[ck] = b.map((x, i) => x + (v ? v[i] * MS_HRES : 0)));
+}
 function msKey(mv) {
   if (mv.msK) return mv.msK;
   return (mv.msK = mv.strKey ? 'str:' + mv.strKey : mv.normal && mv.stance && mv.kind != null && !mv.inString ? mv.stance + mv.kind + mv.str : mv.id ? 'sp:' + mv.id : mv.label || '?');
@@ -59,7 +92,7 @@ function msStyled(P, v, env, ak, live) {
 // pose that is drawn is tidied and given its shape, so no blow, no guard and no frame can change.
 function msDisplayPose(f) {
   const p = f.pose; if (!MS.on || !p || f.key === 'ninja') return p;
-  const mv = f.state === 'attack' && f.move, D = mv && MS.style && MS.D[f.key], v = D && D[msKey(mv)];
+  const mv = f.state === 'attack' && f.move, D = mv && MS.style && MS.D[f.key], v0 = D && D[msKey(mv)], v = mv && MS.style && MS_H[f.key] ? msVec(f, mv, v0) : v0;
   if (!v) return MS.real ? msRealize(p, !!(mv && msLive(f, mv))) : p;
   return msStyled(p, v, msEnv(f, mv), MS_ARM[f.key] != null ? MS_ARM[f.key] : 1, msLive(f, mv));
 }
