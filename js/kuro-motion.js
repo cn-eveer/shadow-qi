@@ -23,21 +23,23 @@ function kmDepth(name, o) { const b = POSES[name]; if (!b) throw new Error('kmDe
 function kmFrom(base, o) { const b = { ...POSES[base] }; for (const k of ['t', 'c', 'hd', 'tw', 'pt', 'hy']) if (o[k] !== undefined) b[k] = o[k]; if (o.z) ['za1', 'za2', 'zl1', 'zl2'].forEach((k, i) => { if (o.z[i] != null) b[k] = o.z[i]; }); if (o.a) ['a1u', 'a1l', 'a2u', 'a2l'].forEach((k, i) => { if (o.a[i] != null) b[k] = o.a[i]; }); if (o.l) ['l1u', 'l1l', 'l2u', 'l2l'].forEach((k, i) => { if (o.l[i] != null) b[k] = o.l[i]; }); return b; }
 
 // ---- two-bone IK: the angles (0 = down, 90 = forward) that put a limb's tip on (tx, ty), as near as its bones reach; the elbow / knee bends the way the hint angle does
-function kmIK(origin, L1, L2, tx, ty, hintU) {
+function kmIK(origin, L1, L2, tx, ty, hintU, arm) {
   const vx = tx - origin[0], vy = ty - origin[1], D0 = Math.hypot(vx, vy) || 1e-6;
   const D = Math.min(Math.max(D0, Math.abs(L1 - L2) + 0.01), L1 + L2 - 0.01), beta = Math.atan2(vx, -vy);
   const g = Math.acos(Math.max(-1, Math.min(1, (L1 * L1 + D * D - L2 * L2) / (2 * L1 * D))));
-  const c0 = beta + g, c1 = beta - g;
-  let ua = Math.abs(KM_W(c0 / KM_R - hintU)) <= Math.abs(KM_W(c1 / KM_R - hintU)) ? c0 : c1;
-  const ex = origin[0] + Math.sin(ua) * L1, ey = origin[1] - Math.cos(ua) * L1, px = origin[0] + vx / D0 * D, py = origin[1] + vy / D0 * D;
-  const u = hintU + KM_W(ua / KM_R - hintU), l = Math.atan2(px - ex, -(py - ey)) / KM_R;
-  return [u, u + KM_W(l - u)];
+  const px = origin[0] + vx / D0 * D, py = origin[1] + vy / D0 * D;
+  const sol = ua => { const ex = origin[0] + Math.sin(ua) * L1, ey = origin[1] - Math.cos(ua) * L1, u = hintU + KM_W(ua / KM_R - hintU), l = Math.atan2(px - ex, -(py - ey)) / KM_R; return { u, b: KM_W(l - u) }; };
+  const A = sol(beta + g), B = sol(beta - g);
+  // an elbow bends only forward-in (the forearm swings up toward the shoulder), a knee only back: of the two ways to reach the point, the one a real joint can make (the nearer to the hint if both can)
+  const ok = x => arm ? x.b > -3 : x.b < 3;
+  const pick = ok(A) && !ok(B) ? A : ok(B) && !ok(A) ? B : Math.abs(KM_W(A.u - hintU)) <= Math.abs(KM_W(B.u - hintU)) ? A : B;
+  return [pick.u, pick.u + pick.b];
 }
 // the pose with one limb ('a1' 'a2' 'l1' 'l2') put on a point [x from the hip, height above the ground]; returns a new pose
 function kmFit(p, limb, ref) {
   const q = { ...p }, arm = limb[0] === 'a', n = limb[1];
   for (let i = 0; i < 3; i++) { // (the hip's height depends on the pose, which depends on the limb: a few rounds settle it)
-    const J = solve(q), hu = hipFor(q), fs = Math.cos((q['z' + limb] || 0) * KM_R), [u, l] = kmIK(arm ? J['s' + n] : J['p' + n], (arm ? SEG.UA : SEG.TH) * fs, (arm ? SEG.LA : SEG.SH) * fs, ref[0], ref[1] - hu, q[limb + 'u']);
+    const J = solve(q), hu = hipFor(q), fs = Math.cos((q['z' + limb] || 0) * KM_R), [u, l] = kmIK(arm ? J['s' + n] : J['p' + n], (arm ? SEG.UA : SEG.TH) * fs, (arm ? SEG.LA : SEG.SH) * fs, ref[0], ref[1] - hu, q[limb + 'u'], arm);
     q[limb + 'u'] = u; q[limb + 'l'] = l;
   }
   return q;
@@ -68,7 +70,7 @@ function kmKeys(mv) {
   return mv.kmK;
 }
 function kmPoseOf(f, name) { if (name === 'prev') return f.prevPose; if (name === 'idle') return POSES[f.ch.idle || 'idle'] || POSES.idle; return POSES[name] || POSES[f.ch.idle || 'idle'] || POSES.idle; }
-function kmEval(f, mf, mv) {
+function kmEvalRaw(f, mf, mv) {
   const trk = mv.kmTrk, K = kmKeys(mv), S = mv.startup, E = S + (mv.active || 0), R = E + (mv.recovery || 0);
   if (mf > R) return null;
   let p, i = 0; while (i < K.length && K[i].t < mf) i++;
@@ -84,6 +86,31 @@ function kmEval(f, mf, mv) {
   return p;
 }
 
+// ---- the speed limit: a joint only turns so far in one frame (a leg swinging 150 degrees in a single frame is a teleport, not a kick). The frames that can hit stay exactly as authored;
+// the wind-up before them is moved earlier so the limb is already on its way, and the follow-through after them can't snap back faster than a body can.
+const KM_VMAX = { u: 42, flex: 56, t: 22, c: 24, hd: 30, tw: 30, pt: 30, hy: 40, z: 40 };
+function kmSmooth(f, mv) {
+  const S = mv.startup, E = S + (mv.active || 0), R = E + (mv.recovery || 0), keep = f.animDX, raw = [];
+  for (let m = 0; m <= R; m++) raw.push(kmEvalRaw(f, m, mv) || {});
+  f.animDX = keep;
+  const un = get => raw.map(get); // (the blends are plain lerps of the authored numbers, so the series are already continuous: no wrapping)
+  const limit = (a, vm) => { const v = a.slice(); // (backward from the first live frame, forward from the last: the live frames themselves are never touched)
+    for (let i = Math.min(S, R) - 1; i >= 0; i--) v[i] = clamp(v[i], v[i + 1] - vm, v[i + 1] + vm);
+    for (let i = E + 1; i <= R; i++) v[i] = v[i - 1] + clamp(v[i] - v[i - 1], -vm, vm);
+    return v.map((x, i) => x - a[i]); };
+  const out = raw.map(p => ({ ...p }));
+  for (const [u, l] of [['a1u', 'a1l'], ['a2u', 'a2l'], ['l1u', 'l1l'], ['l2u', 'l2l']]) {
+    const du = limit(un(p => p[u]), KM_VMAX.u), db = limit(un(p => p[l] - p[u]), KM_VMAX.flex);
+    out.forEach((o, i) => { if (du[i] || db[i]) { o[u] = raw[i][u] + du[i]; o[l] = raw[i][l] + du[i] + db[i]; } }); }
+  for (const k of ['t', 'c', 'hd', 'tw', 'pt', 'hy', 'za1', 'za2', 'zl1', 'zl2']) {
+    if (!raw.some(p => p[k] != null)) continue;
+    const d = limit(un(p => p[k] || 0), KM_VMAX[k] || KM_VMAX.z); out.forEach((o, i) => { if (d[i]) o[k] = (raw[i][k] || 0) + d[i]; }); }
+  return out; }
+function kmEval(f, mf, mv) {
+  const r = kmEvalRaw(f, mf, mv); if (!r) return r;
+  if (mf === 0 || !mv.kmSm) mv.kmSm = kmSmooth(f, mv);
+  return mv.kmSm[mf] || r; }
+
 // ---- hooking in: every move he starts gets its track's poseFn (the original one stays behind it, for the frames the track doesn't cover and for the contact points)
 const kmKeyOf = mv => mv.strKey || (mv.normal && mv.stance ? mv.stance + mv.kind + mv.str : mv.id);
 { const base = startMove; startMove = function (f, mv, str, keepBuffer) {
@@ -97,6 +124,31 @@ const kmKeyOf = mv => mv.strKey || (mv.normal && mv.stance ? mv.stance + mv.kind
       const K = kmKeys(mv), B = kmPoseOf(f, K[0].p), p = kmMix(f.prevPose, B, KM_EASE.out(clamp((el + 1) / tot, 0, 1))); if (f.pre === 1) f.prevPose = { ...p }; return p; }
     return base.apply(this, arguments); }; }
 
+// ---- the body's limits: whatever a track, a blend or a whip ease asks for, no joint goes where a real one can't (an elbow bending backward, a knee folding forward, an arm wrenched behind the back, a head turned all the way round)
+const KM_MOD = (d, lo) => ((d - lo) % 360 + 360) % 360 + lo;
+KM.limit = true;
+function kmLimit(p, rep) {
+  if (!KM.limit || !p) return p;
+  const q = { ...p }, note = (k, x) => { if (rep && x > 0.5) rep[k] = Math.max(rep[k] || 0, Math.round(x)); };
+  const tw = q.tw || 0, pt = q.pt || 0, sT = Math.abs(Math.sin(tw * KM_R)), lean = Math.max(0, (q.t || 0) + 0.5 * (q.c || 0));
+  for (const n of ['a1', 'a2']) { // the arm: it swings back only so far behind the shoulder (further when the shoulders are turned), and up only to straight overhead
+    let u = q[n + 'u'], l = q[n + 'l']; const lo = -(60 + 50 * sT) - lean, hi = 190 - Math.min(0, (q.t || 0));
+    if (u < lo) { note('arm wrenched back', lo - u); l += lo - u; u = lo; } else if (u > hi) { note('arm past overhead', u - hi); l -= u - hi; u = hi; }
+    let d = KM_MOD(l - u, -108); // the elbow: it bends one way only, from straight to about 150 degrees
+    if (d < -5) { note('elbow bent backward', -5 - d); d = -5; } else if (d > 150) { note('elbow folded past its limit', d - 150); d = 150; }
+    q[n + 'u'] = u; q[n + 'l'] = u + d; }
+  for (const n of ['l1', 'l2']) { // the leg: the hip extends back only so far, and the knee bends one way only, from straight to about 150
+    let u = q[n + 'u'], l = q[n + 'l']; const lo = -55 - 0.5 * Math.max(0, q.t || 0), hi = 175;
+    if (u < lo) { note('leg swung back too far', lo - u); l += lo - u; u = lo; } else if (u > hi) { note('leg raised past its limit', u - hi); l -= u - hi; u = hi; }
+    let d = KM_MOD(l - u, -252);
+    if (d > 5) { note('knee bent forward', d - 5); d = 5; } else if (d < -150) { note('knee folded past its limit', -150 - d); d = -150; }
+    q[n + 'u'] = u; q[n + 'l'] = u + d; }
+  if (q.c != null) { const c = clamp(q.c, -30, 45); note('spine bent past its limit', Math.abs(q.c - c)); q.c = c; }
+  if (q.hd != null) { const h = clamp(q.hd, -65, 45); note('neck bent past its limit', Math.abs(q.hd - h)); q.hd = h; }
+  if (q.tw != null || q.pt != null) { const dd = clamp(tw - pt, -60, 60); note('spine twisted past its limit', Math.abs(tw - pt - dd)); if (dd !== tw - pt) q.tw = pt + dd; }
+  if (q.hy != null) { const h = clamp(KM_W(q.hy - (q.tw || 0)), -80, 80); note('neck turned past its limit', Math.abs(KM_W(q.hy - (q.tw || 0)) - h)); q.hy = (q.tw || 0) + h; }
+  return q;
+}
 /* ================= the stances and key poses =================
    Angles: limbs 0 = down, 90 = forward, 180 = up; t = the torso's lean forward; c = the chest bent over the pelvis (+ hunches, - arches);
    hd = the head against the chest's line (- lifts it: eyes up on the opponent); tw / pt = shoulders / hips turned (+ front side forward).
@@ -377,3 +429,118 @@ kmRec('kPass', 0.5, 'out', 'out3');  kmRec('kFlip', 0.5, 'io', 'back');
 kmRec('shadowCharge', 0.45, 'in', 'out'); kmRec('swordSlash', 0.7, 'io', 'in'); kmRec('cloneStrike', 0.4, 'back', 'io'); kmRec('teleKick', 0.5, 'spring', 'out');
 kmRec('vanishSlide', 0.5, 'io', 'out3'); kmRec('vanishDrop', 0.5, 'out', 'back'); kmRec('moonTempest', 0.4, 'spring', 'out'); kmRec('kFallMoon', 0.5, 'io', 'spring');
 kmRec('kMoonWheel', 0.45, 'out3', 'io'); kmRec('kuroCounter', 0.72, 'io', 'io'); kmRec('kTackle', 0.55, 'in', 'out3');
+
+/* ================= keeping every move apart =================
+   Measured over the animation phase by phase (joint positions in px, the third axis included), then the free joints of each key pose were pushed apart until no two
+   moves are closer than 30 px in their wind-up, their hit or their recovery. The striking limb is not touched: it still sits on the move's original contact point, and the hit box
+   (the chain of the limb that throws the blow) stays where the move's own pose put it. */
+const KMT = {
+  km_bird: { c: 5.1, hd: -32.1, tw: 37.6, pt: 18.3, hy: -0.9, za2: 0, zl1: -4, zl2: -41.3, t: 40.3, a2u: 60, a2l: 140, l1u: 122.7, l1l: 16.4, l2u: 63.8, l2l: -50.3 },
+  km_birdF: { c: -0.9, hd: -34.4, tw: 43.2, pt: 22.2, hy: 5.9, za2: 0, zl1: -17.8, zl2: -33.1, t: 43.1, a2u: 60, a2l: 140, l1u: 115.1, l1l: 15, l2u: 48.8, l2l: -71.9 },
+  km_birdW: { c: -33.2, hd: 6.9, pt: -41.1, hy: -40.8, za2: 2.1, zl1: 24.7, zl2: 22.1, t: -32.7, a2u: -50.5, a2l: -11.1, l1u: 21.1, l1l: -59.1, l2u: -26.6 },
+  km_boar: { c: -15.3, hd: 16.4, tw: 35.4, pt: 43.5, za1: -8.9, za2: -3.1, zl2: -24.1, t: -24.2, a1u: 68.9, a1l: 62, a2u: -50.2, a2l: -26.6, l2u: 10.6, l2l: -2.9 },
+  km_boarF: { c: 0.5, hd: 26.1, tw: 62.5, pt: 47.8, hy: -1.1, za1: -8.4, za2: -15.1, zl2: -6.9, t: -4.3, a1u: 61.5, a1l: 56.2, a2u: -52, a2l: -26, l2u: 14.2, l2l: 7.5 },
+  km_boarW: { c: -20.2, hd: 3.7, tw: -57.7, pt: -49.9, hy: -13.9, za1: -34.1, za2: 57.3, zl2: -22, t: -23.9, a1u: 46.9, a1l: 90.9, a2u: -26, a2l: 18.3, l2u: -5.1, l2l: -6.9 },
+  km_bt: { c: 28.4, hd: 25.6, tw: 53.8, pt: 31.1, hy: 0.2, za2: -40.9, zl1: -21.5, zl2: -14.4, t: 32.5, a2u: -63.8, a2l: -44.1, l1u: 53.1, l1l: 2.8, l2u: -27.3, l2l: -44.3 },
+  km_btF: { c: 8.3, hd: 22.5, tw: 62, pt: 39.5, hy: 8, za2: -39.5, zl1: -70, zl2: -10.8, t: 15.1, a2u: -76.8, a2l: -49.5, l1u: 51.1, l1l: 1.4, l2u: -23.3, l2l: -34.7 },
+  km_btW: { c: 35, hd: 39.5, tw: -73.8, pt: -22.9, hy: -27.7, za2: 30.1, zl1: 26.9, zl2: 25.4, t: 37.9, a2u: 81.9, a2l: 98.4, l1u: 63.8, l1l: 13.4, l2u: -38, l2l: -64.9 },
+  km_bw: { c: -10, hd: -12, tw: -79.8, hy: -26.4, za1: -0.3, za2: -0.5, zl2: 0.2, t: 26.6, a1u: 122, a1l: 118.9, a2u: -120.5, a2l: -115.4, l2u: -17.2, pt: -36 },
+  km_bwF: { c: -11, hd: -8.3, pt: -43.4, za1: -5.9, za2: 16, zl2: -2.5, t: 14, a1u: 136.6, a1l: 123.2, a2u: -136.3, a2l: -138.1, l2u: -14.3, l2l: -10.7, tw: -90, hy: -30.6 },
+  km_bwW: { c: 35, hd: -6.7, tw: 4.6, pt: 0.6, hy: -19.2, za1: 22.9, za2: 15.6, zl2: 26, t: 43.5, a1u: 30.3, a1l: 146.7, a2u: 32.9, a2l: 150.1, l2u: 125.5, l2l: 143.7 },
+  km_co: { c: 11.1, hd: -38.9, tw: 57.3, pt: 30.4, hy: 0.5, za1: 14.6, za2: -63.2, zl2: 29.5, t: 60.7, a1u: 42.4, a1l: 38.9, a2u: -76.8, a2l: -75, l2u: 80.3, l2l: -55.4 },
+  km_coF: { c: -7.8, hd: -50.2, tw: 66.7, pt: 14.5, hy: -0.5, za1: 1.2, za2: -31.8, zl2: 59.1, t: 51.8, a1u: 35.1, a1l: 32.9, a2u: -82.3, a2l: -82.2, l2u: 87.8, l2l: -71 },
+  km_coW: { c: -5, hd: -43.1, tw: -49.5, pt: -58.2, hy: -66.3, za1: 40.1, za2: 16.6, zl2: -18.3, t: 18.4, a1u: 7, a1l: 13.6, a2u: 71.9, a2l: 80.1, l2u: -1.1, l2l: -88.4 },
+  km_dog: { c: 6.5, hd: -50.7, tw: 18.9, hy: -1.7, za1: -32.8, za2: 42.4, zl2: -17.4, t: 48.6, a1u: 1.4, a1l: 7.4, a2u: -19.9, a2l: -5.4, l2u: 72.3, l2l: -69.2, pt: 41.6 },
+  km_dogV: { c: -15.1, hd: -60, tw: -28.6, pt: 19.2, hy: -35.7, za1: 13.9, za2: 22.7, zl2: -70, t: 12, a1u: -27.9, a1l: -22.4, a2u: 6.4, a2l: 9.9, l2u: 83.9, l2l: -43.1 },
+  km_dogW: { c: 13.5, hd: -44.6, tw: -23, pt: -54.3, hy: -44.2, za1: 5.7, za2: -4.4, zl2: 30.3, t: 43.3, a1u: 18.7, a1l: 15.2, a2u: 160.6, a2l: 160.8, l2u: 56.8, l2l: -35.8 },
+  km_dr: { c: -25.6, hd: 28, tw: 22, pt: -35.6, hy: -0.2, za1: -6.2, za2: -26.1, zl2: -19.9, a1u: 151.5, a1l: 132.3, a2u: -98.3, a2l: -78, l2u: 46.8, l2l: 47.8, t: -35.7 },
+  km_drF: { c: -24.3, hd: 28.7, tw: 28, pt: -11.1, hy: 1.7, za1: -14.1, za2: -37.9, zl2: -19.3, a1u: 161.6, a1l: 138.1, a2u: -104.9, a2l: -86.7, l2u: 65.2, l2l: 38.2, t: -38.9 },
+  km_fang: { c: -5.2, hd: -38.8, tw: 42.8, za2: -39.8, zl1: 0.5, t: 65.9, a2u: -60, a2l: -41.6, l1u: 108.3, l1l: 20.2, l2u: -54.4, l2l: -75.9, zl2: 1.3 },
+  km_fangF: { c: -8.1, hd: -17.7, tw: 44.6, pt: 28.4, hy: -0.3, za2: -47.8, zl1: -18.5, zl2: -21.5, t: 87.4, a2u: -65, a2l: -39.9, l1u: 123.7, l1l: 16.1, l2u: -70.7, l2l: -68.4 },
+  km_fangRun: { pt: 4.8, t: 54.6, a2u: -48.5, l1u: 53.7, l1l: 4.9, l2l: -71.9, tw: 10.6, za2: -30.8 },
+  km_fangV: { c: 35, hd: -28.6, tw: -20.2, pt: -5.6, hy: -18.5, za2: 13.2, zl1: -70, zl2: -51.2, t: 74.6, a2u: 38.2, a2l: 71.4, l1u: 92, l1l: -14, l2u: -46.3, l2l: -72.6 },
+  km_fangW: { c: 30.6, tw: -37.2, pt: -22.3, za2: 30.5, zl1: 1.6, t: 57.7, a2u: 39.3, a2l: 30.4, l1u: 85.9, l2l: -67.5, l2u: -33.6 },
+  km_gt: { c: -14.9, hd: 1.3, tw: 8, pt: 41.5, hy: 0.2, za1: 6.8, za2: -29.5, zl2: 27.1, t: -18.2, a1u: 123.6, a1l: 101.4, a2u: -38.6, l2u: -38.2, l2l: -54.7, a2l: -29.6 },
+  km_gtF: { c: 9.8, hd: -1.5, tw: -2.5, pt: 41.3, hy: 0, za1: 70, za2: -70, zl2: 1.3, t: 10.1, a1u: 128.7, a1l: 105.7, a2u: -35.7, a2l: -27.8, l2u: 2.9, l2l: -4.2 },
+  km_gtW: { hd: 20.3, t: -40.8, a2u: 99.9, l2u: -39.1, c: -25.1, tw: -18, pt: 24.4, za2: 30.5, a1l: 150, a2l: 120.3 },
+  km_hd: { c: 21.5, hd: -1.5, tw: -6.1, pt: 26.1, hy: 0.1, za1: 7.3, za2: -50.8, zl2: -17, t: 2.8, a1u: 144.4, a1l: 123.8, a2u: -70.3, a2l: -29.5, l2u: 40.2, l2l: -46.4 },
+  km_hdF: { c: 16.5, hd: -10.5, tw: 15.1, pt: 23.5, hy: 2.8, za1: 8.6, za2: -28.7, zl2: -37.8, t: -10.6, a1u: 129.4, a1l: 106.8, a2u: -74.5, a2l: -37.3, l2u: 28.4, l2l: -50.2 },
+  km_hdW: { hd: 12.3, hy: -14.8, za2: -1.2, t: -28.3, a1u: 121.6, a2u: -81.3, a2l: -29.8, l2u: -11, l2l: -37.8, c: -16.9, tw: -21.2, a1l: 90.8 },
+  km_hor: { c: -7.3, hd: 10.9, tw: 38.6, pt: 68.6, hy: -0.7, za1: 43.1, za2: -35.3, zl2: -0.8, t: -37.8, a1u: 153.3, a1l: 116, a2u: -73.1, a2l: -24.9, l2u: 0.7, l2l: -10.6 },
+  km_horF: { c: -11.3, hd: 11.7, tw: 23.7, hy: 10.8, za1: 67.8, za2: -41.7, zl2: 6.8, t: -36.9, a1u: 171.9, a1l: 126.7, a2u: -80, a2l: -25.5, l2u: -7.5, l2l: -13.8, pt: 71.8 },
+  km_horW: { c: 12.8, hd: -25.3, tw: 64.7, pt: 51.7, za2: -33, zl2: -60.9, t: 20, a1u: 102.5, a1l: 65.5, a2u: -58.6, a2l: -34.5, l2u: 9, l2l: -14.5 },
+  km_iai: { c: -25.5, hd: -36.9, tw: 90, pt: 39.9, hy: 0.8, za2: -27.7, zl1: 4, zl2: -6.3, t: 19.2, a2u: -75.6, a2l: -24, l1u: 35.3, l1l: -4.5, l2u: -52.4, l2l: -47.2 },
+  km_iaiF: { c: 10, hd: -14, tw: 32.2, pt: 41.4, hy: 37.4, za2: -55.7, zl1: 4, zl2: -32.6, t: 37.6, a2u: -75.3, a2l: -33.3, l1u: 51.9, l1l: 26.1, l2u: -80.6, l2l: -65.4 },
+  km_iaiRun: { c: 4.2, hd: -24.4, tw: -47.7, pt: -22.9, hy: 1.1, za2: -2.2, zl1: 2.7, zl2: 5.1, t: 1.6, a2u: 70.1, a2l: 121.4, l1u: 71.7, l1l: -7.1, l2u: -35.5, l2l: -64.1 },
+  km_iaiW: { c: 5.1, hd: -22.6, tw: -75.7, pt: -38.4, hy: 2, za2: 38.1, zl1: 0.1, t: 5.8, a2u: 74.4, a2l: 126.2, l1u: 77.2, l1l: -12.1, l2u: -42.8, l2l: -60.6, zl2: 1.4 },
+  km_mk: { c: 14.1, hd: -46.9, tw: 34.9, pt: 29.1, hy: 0, za2: 40.5, zl1: 70, zl2: 24.2, t: 59.8, a2l: 121, l1u: 6.1, l1l: 154.6, l2u: -12.9, l2l: 131.3, a2u: 149.2 },
+  km_mkF: { c: 25.1, hd: -51.2, tw: 38.4, pt: -9.1, hy: -0.2, za2: 51.1, zl1: 70, zl2: 26.9, t: 73, a2u: 155, a2l: 124.4, l1u: 29.6, l1l: 135.1, l2u: -24.9, l2l: 138.5 },
+  km_mkW: { c: 23.8, hd: -12.6, zl2: -2, t: 2.8, a2l: 149, l2l: 140.1, tw: -21.4, hy: -34.1, l1u: 95.9 },
+  km_mon: { hd: -25, tw: 13.5, pt: 5.8, za2: -1.8, zl1: 34.9, zl2: 14.6, t: 56.9, a2u: -48.3, a2l: -25.7, l1u: 116.6, l1l: 19.2, l2u: 67.5, l2l: 44.5, c: 10.6 },
+  km_monF: { hd: -32.8, tw: 37.6, pt: 6.7, hy: -1.5, za2: 6, zl1: 14.8, zl2: 15.7, t: 71.5, a2u: -59.4, a2l: -31.8, l1u: 139.7, l1l: 17.4, l2u: 36, l2l: 34.8, c: 7.7 },
+  km_monW: { c: 23.1, hd: -10.9, tw: -58, hy: -34, za2: 49.4, zl1: 64.5, zl2: 20.8, t: 38.9, a2u: 65.9, a2l: 151.5, l1u: 99.4, l1l: 130.5, l2u: 64.5, l2l: 105.8, pt: -20.5 },
+  km_ms: { c: -12.9, hd: -26.6, tw: 26.2, pt: 10.9, hy: -9.3, za1: 1.3, za2: 47.1, zl2: -1.8, a1u: 68.9, a1l: 101.6, a2u: -51.9, a2l: -30.9, l2u: 34.3, l2l: -67.5, t: -38.9 },
+  km_msF: { c: -17.4, hd: -31.8, tw: 31.8, pt: 29.4, hy: -9.1, za1: 24.5, za2: 63.4, zl2: -11.7, t: -54.1, a1u: 64.6, a1l: 100.4, a2u: -56.5, a2l: -34.7, l2u: 40, l2l: -78.9 },
+  km_msW: { c: 18.7, hd: -50.4, tw: -41.3, pt: -18.7, hy: -36.7, za1: 14.9, za2: -2.7, zl2: -43.8, t: 24.5, a1u: 16.5, a1l: 50.9, a2u: 37.3, a2l: 64.2, l2u: 52.5, l2l: -73.4 },
+  km_ox: { c: -9.9, hd: -20.1, tw: 53.1, pt: 3.3, hy: -10.9, za2: -12.9, zl1: 10, zl2: -10.9, t: -6.1, a2u: -31.6, a2l: 22.9, l1u: 5.6, l1l: -3.1, l2l: -24.1, l2u: -14.9 },
+  km_oxF: { hd: -14.1, tw: 76.9, pt: 4.3, hy: -26.7, za2: -10.4, zl1: 28.1, zl2: -13.5, t: -7.2, a2u: -44.5, a2l: 18.7, l1u: -9.9, l1l: -18.8, l2u: -15.8, l2l: -9.6, c: -11.4 },
+  km_oxRun: { c: 35, hd: 31.1, tw: 7.9, pt: 2.9, za2: 33.7, zl2: -3, t: 57.1, a1l: 67.8, a2u: 80.8, l2l: -61.2, za1: 25.2, a1u: 98.3, l2u: -47.5 },
+  km_oxV: { c: -35, hd: -51.2, tw: 11.9, pt: 7.5, hy: -25.3, za2: 5, zl1: -47.7, zl2: 12.6, t: 0.6, a2u: 19.9, a2l: 96.2, l1u: 94.2, l1l: 15.5, l2u: -51.9, l2l: -89.4 },
+  km_oxW: { c: 29.9, hd: 30.6, tw: -66.2, pt: -20.5, hy: -52.5, za2: 41.7, zl1: 6.1, zl2: -13, t: 60.7, a2u: 25.4, a2l: 62, l1u: 89.2, l1l: -2.4, l2u: 71.7, l2l: -45.3 },
+  km_ps: { c: -15.9, hd: -22.8, tw: 69.5, pt: 36.5, hy: 39.5, za2: -32.7, zl1: -3, zl2: -4.2, t: 19.5, a2u: 163.8, a2l: 150.6, l1u: 34.4, l1l: 6.7, l2u: -75.8, l2l: -64 },
+  km_psF: { c: -11, hd: -41.7, tw: 90, pt: 58.6, hy: 90, za2: -7.4, zl1: 2.4, zl2: 16.1, t: 16.3, a2u: 216.5, a2l: 191.2, l1u: -5.9, l1l: 2, l2u: -113.7, l2l: -88.7 },
+  km_psW: { c: 4.7, hd: -36.4, tw: -44.9, pt: -28.8, hy: -19.1, za2: 9.3, zl1: -16.2, zl2: -42.3, t: 45.5, a2u: 79.3, a2l: 72, l1u: 55.3, l1l: -6.1, l2u: -54.5, l2l: -93 },
+  km_r2: { c: -0.1, hd: -11.8, tw: -35.3, pt: -35.5, za2: 22.5, zl1: -4.8, zl2: 0.5, t: 31.9, a2u: -33, a2l: -69.1, l1u: 49.7, l1l: 9.4, l2u: -49.3, l2l: -49.8 },
+  km_r2F: { c: -0.7, hd: -7.2, tw: -18.1, pt: -44.4, hy: -1.6, za2: 43.1, zl1: 16.5, zl2: -70, t: 25.1, a2u: -44.2, a2l: -73.2, l1u: 26.9, l1l: -4.6, l2u: -53.2, l2l: -52.4 },
+  km_r2W: { c: 1.2, hd: -31.7, tw: -11.8, pt: 9.7, hy: 14.7, za2: -68.2, zl1: 34.7, zl2: -70, t: 18.8, a2u: 57.5, a2l: 17.7, l1u: -40.8, l1l: -26.4, l2u: -87.5, l2l: -105.5 },
+  km_r3: { c: -12.5, hd: -44.6, tw: 77.6, pt: -2.5, hy: -0.4, za2: -13.8, zl1: 69.6, zl2: -6.8, t: 22.7, a2u: -74.8, a2l: -39.3, l1u: 98.1, l1l: -3.2, l2u: 33.2, l2l: 31.2 },
+  km_r3F: { c: 0.8, hd: -33.2, tw: 0.1, pt: 11.6, hy: 0.9, za2: -23.2, zl1: 61, zl2: -5.5, t: 33.3, a2u: -47.7, a2l: -21.6, l1u: 82, l1l: -0.5, l2u: 28.1, l2l: 36 },
+  km_r3W: { c: 9.4, hd: -26.8, tw: -61.3, pt: -21, hy: -16.6, za2: 51.2, zl1: -3.7, zl2: -63.9, t: -1.1, a2u: 18.3, a2l: 57.4, l1u: 0.8, l1l: -4.3, l2u: 16.9, l2l: -94.6 },
+  km_rab: { c: -22.3, hd: 19.9, pt: 28.6, hy: 0.4, za2: -23.8, zl2: 38.1, a1u: 151.6, a1l: 131.3, a2u: -60.6, a2l: -30.9, l2u: 110.8, l2l: 125.8, za1: 0.5, t: -15 },
+  km_rabF: { c: -17.1, hd: 21.3, pt: 29.7, za1: 1.4, za2: -27.9, zl2: 36.1, t: -18.8, a1u: 157, a2u: -65.6, a2l: -34.7, l2l: 130, a1l: 134.8, l2u: 115.3, tw: 26 },
+  km_rabW: { c: 16.1, hd: -15.2, tw: -32, hy: -18.6, za1: -3.7, za2: -6, zl2: 39.9, t: 9.2, a1u: 39.4, a1l: 151, a2u: 44, a2l: 151.1, l2u: 102.5, l2l: 130 },
+  km_rat: { c: 20.2, hd: -17.2, tw: 18.1, pt: 8.7, hy: -0.2, za2: -7.9, zl1: 11.4, zl2: -10.8, t: 25.5, a2u: 46.4, a2l: 154.8, l1u: 69.1, l1l: 21.5, l2u: 6.7, l2l: -44.3 },
+  km_ratF: { c: 18.5, hd: -18, tw: 35.9, pt: 3.7, hy: 2.7, za2: -19.2, zl1: 19.3, zl2: -24.7, t: 21.5, a2u: 67.2, a2l: 148.5, l1u: 90, l1l: 29, l2u: 18.6, l2l: -22.9 },
+  km_ratV: { c: -3.2, hd: -42.3, tw: -75.9, pt: -30.9, hy: -30.1, za2: 70, zl1: 29.9, zl2: 70, t: 2.7, a2u: 72.9, a2l: 141.7, l1u: 52.8, l1l: 15.1, l2u: 14.5, l2l: -41.2 },
+  km_ratW: { c: 22, hd: -25.4, tw: -76, pt: -40.9, hy: -48.6, za2: 57.5, zl1: 12.2, zl2: 23.9, t: 36.7, a2u: 62.2, a2l: 153.8, l1u: 16, l1l: -1.2, l2u: 13.5, l2l: -65.4 },
+  km_rb: { c: 14.3, hd: 14.2, tw: 17.5, pt: 19.2, za1: 1.5, za2: -37.1, zl2: 28.7, t: -4.2, a1u: 95.9, a1l: 58.9, a2u: -84.1, a2l: -60.7, l2u: -14.5, l2l: -25.8 },
+  km_rbF: { c: -22.3, hd: 9.3, tw: 23.3, pt: 24.3, hy: 0.5, za1: -32.1, za2: -61.5, t: -34.6, a1u: 70.9, a1l: 52.3, a2u: -95.9, a2l: -67.5, l2u: -22.4, l2l: -40.1, zl2: 28.5 },
+  km_rbW: { c: 30.6, hd: -24.5, tw: -0.3, pt: -20.3, hy: -10.2, za1: -36.8, za2: -11.3, zl2: 39.3, t: 25, a1u: 27.1, a1l: 60.8, a2u: 8.7, a2l: 55.9, l2u: 75.4, l2l: -68.8 },
+  km_sn: { c: 14.5, hd: -59.6, tw: 24.2, pt: 19.4, za2: -52.6, zl1: -2.2, zl2: 0.2, t: 82.5, a2u: 25.8, a2l: 31.9, l1u: 86.3, l1l: 0.4, l2u: 75.9, l2l: -37.1 },
+  km_snF: { c: 13.4, hd: -59.9, tw: 23.5, pt: 24.4, hy: -0.7, za2: -35.8, zl1: -1.4, zl2: -25.1, t: 76.4, a2u: 36.2, a2l: 41.2, l1u: 94.8, l1l: 3.9, l2u: 78.6, l2l: -44.9 },
+  km_snV: { c: 20.7, hd: -44.1, tw: -13, pt: -14.5, hy: -19, za2: -13.4, zl1: 32.3, zl2: -7.4, t: 77.8, a2u: 49.4, a2l: 57.8, l1u: 89.9, l1l: -4.4, l2u: 88.1, l2l: -38.3 },
+  km_snW: { c: -10, hd: -41.3, tw: -43.7, pt: -36.8, hy: -32.3, za2: 68.3, zl1: -28, zl2: -8.1, t: 63.1, a2u: 13.9, a2l: 18.9, l1u: 95.7, l1l: -0.3, l2u: 76.5, l2l: -50.6 },
+  km_st: { c: -23.6, hd: 5.8, tw: 13.2, pt: 30.7, hy: 2.2, za1: 2.4, za2: -40.3, zl2: 22.5, t: -17.2, a1u: 120.9, a1l: 75.9, a2u: -121.7, a2l: -67, l2u: -4.6, l2l: -7.7 },
+  km_stF: { c: -11.8, hd: 1.4, tw: 14.2, pt: 34.1, hy: 1.8, za1: -10.5, za2: -54.6, zl2: 26.8, t: -24.1, a1u: 124.6, a1l: 80.8, a2u: -135.7, a2l: -75.8, l2u: -7.5, l2l: -4.5 },
+  km_stV: { c: 30.9, hd: 25.9, tw: -34.1, pt: -14.4, hy: -16, za1: 22.9, za2: -10, zl2: 21.4, t: 52, a1u: 95.5, a1l: 88.9, a2u: 85, a2l: 96.8, l2u: 7.6, l2l: -57.2 },
+  km_stW: { c: 35, hd: 28, tw: -43.1, pt: -19.6, hy: -44.9, za1: 31.6, za2: 30.9, zl2: -2.8, t: 41.1, a1u: 120.6, a1l: 89.7, a2u: 100.8, a2l: 81.3 },
+  km_sw: { c: 0.4, hd: -23.7, tw: -43.8, pt: -8.7, hy: 0.3, za2: 54.4, zl1: 3.4, zl2: 4.4, t: 33.1, a2u: 78.2, a2l: 85.8, l1u: 66.9, l1l: 13.1, l2u: -62.4, l2l: -41 },
+  km_swF: { c: -0.4, hd: -31.6, tw: -61.2, pt: 20.9, hy: 1.2, za2: 55.1, zl1: -12.4, zl2: -18.8, t: 39.2, a2u: 87, a2l: 88.9, l1u: 35.8, l1l: 20, l2u: -79.7, l2l: -61.1 },
+  km_swW: { c: 21.1, hd: -16.4, tw: 10.4, pt: -0.9, hy: -13.2, za2: 29, zl1: 28.8, zl2: 2.5, t: -18.8, a2u: 78.6, a2l: 182.7, l1u: 35.5, l1l: -5.2, l2u: -33.4, l2l: -40 },
+  km_swp: { c: -8.9, hd: -39.9, tw: 13.7, pt: 59.1, hy: 0.1, za1: 1.4, za2: 53.1, zl2: 18.1, t: 34.8, a1u: 40.2, a1l: 30, a2u: -41.3, a2l: -11.8, l2u: 89.6, l2l: -36.4 },
+  km_swpF: { c: -18.4, hd: -38.4, tw: 18.7, pt: 59.3, hy: 7.9, za1: 2.2, za2: 59.3, zl2: 36.5, t: 18.1, a1u: 41.2, a1l: 30.4, a2u: -50.3, a2l: -16, l2u: 71.1, l2l: -49.7 },
+  km_swpV: { c: 17.8, hd: -44.8, tw: -21.7, pt: 13.7, hy: -19.4, za1: 1.7, za2: 7.7, zl2: 2.8, t: 52, a1u: 35.3, a1l: 56.6, a2u: 18.6, a2l: 46.4, l2u: 78.5, l2l: -36.5 },
+  km_swpW: { c: -3.7, hd: -47.1, tw: -64.6, pt: -61.1, hy: -28.5, za1: -32.3, za2: 32.6, zl2: 26.6, t: 18.6, a1u: 33.3, a1l: 25.2, a2u: 1.3, a2l: 8.9, l2u: 64.6, l2l: -32 },
+  km_tb: { c: -15.9, hd: -51.9, tw: 6.9, pt: 20.5, hy: 3.7, za1: -35.6, za2: -28.9, zl1: -2.1, zl2: -1.2, t: 5.5, a1u: 101.7, a1l: 100.5, a2u: 103, a2l: 100.4, l1u: 60, l1l: 16.2, l2l: -53.6, l2u: -29.6 },
+  km_tbF: { c: -35, hd: -48.9, tw: 35.4, pt: 26.7, hy: 2.7, za1: -1.4, za2: -21.8, zl1: -25.2, zl2: 0, t: 17.2, a1u: 114.6, a1l: 106.3, a2u: 106.6, a2l: 107.6, l1u: 75.5, l1l: 18.3, l2u: -29.8, l2l: -46.8 },
+  km_tbG: { c: 35, hd: -23, tw: -63.3, pt: -45.4, za1: 4.2, za2: -7.7, zl1: -5, zl2: -3.9, t: 40.5, a1u: -19.2, a1l: 87.4, a2u: -30.9, a2l: 78.2, l1u: 89.2, l1l: -26.7, l2u: -43.4, l2l: -85.7 },
+  km_tbW: { c: 35, hd: -23.1, tw: -46.4, pt: -42.4, hy: -30.3, za1: 38.9, za2: -11, zl1: -19.2, zl2: -2.9, t: 51.5, a1u: -11.7, a1l: 74.8, a2u: -22, a2l: 67.5, l1u: 91.4, l1l: -29.3, l2u: -42.6, l2l: -81.5 },
+  km_tig: { c: 8.2, hd: -27.1, tw: 60.7, pt: 34, hy: 0.5, za2: -43.7, zl1: 18, zl2: 16.7, t: 39, a2u: -39.2, a2l: 29.5, l1u: 53.9, l1l: 8.6, l2u: -44, l2l: -37.2 },
+  km_tigF: { c: 10.7, hd: -54.4, tw: 90, pt: 71.9, hy: 15.3, za2: -14.8, zl1: 38.6, zl2: 31.5, a2u: -49.1, a2l: 12.2, l1u: 77, l1l: 49.1, l2u: -29.3, l2l: -26.6, t: 33.4 },
+  km_tigV: { c: 21.1, hd: -48.2, tw: 72.1, pt: 43.3, hy: 1.6, za2: -30.8, zl1: -29.6, zl2: 27.1, t: 25.9, a2u: -34.4, a2l: 87.3, l1u: 113.5, l1l: 44.6, l2u: -46.5, l2l: -96 },
+  km_tigW: { hd: 9.4, tw: -74, pt: -33.7, za2: -19.8, zl1: -3.8, zl2: -24.1, t: -7.8, a2u: -36.5, a2l: 4.7, l1u: 31.2, l1l: -13.7, l2u: -28.4, l2l: -60.9, c: -14.6 },
+  km_tk: { c: 34.7, hd: 18.1, tw: 69.3, hy: 0.1, za2: -39.8, zl1: -8.3, zl2: 2.3, t: -6.7, a2u: 56.3, a2l: 70.5, l1u: 47.3, l1l: -30.4, l2u: -33.3, l2l: -41.1, pt: 32.3 },
+  km_tkF: { c: 25.3, hd: 48.6, tw: 12.8, pt: 80, hy: 3.7, za2: -70, zl1: -27.3, zl2: 70, t: 11.4, a2u: 75.2, a2l: 81.1, l1u: 19, l1l: -8.7, l2u: -56.5, l2l: -45.8 },
+  km_tkW: { c: 20.4, hd: 27.7, tw: -17.2, pt: -14.5, hy: -29, za2: -38.5, zl1: -5.3, zl2: 18, t: 38, a2u: 84.5, a2l: 78.3, l1u: 102.6, l1l: -20.6, l2u: -15.7, l2l: -58.8 },
+  km_tu: { c: -17.3, hd: -23.3, tw: 32.6, pt: 3.2, hy: -6.2, za2: -52, zl1: 3.5, zl2: 34.3, t: 2, a2u: -51.6, a2l: -9.2, l1u: 3.2, l1l: 1.1, l2u: 99.6, l2l: 64.8 },
+  km_tuF: { c: -20.8, hd: -17.7, tw: 16.1, pt: 10.8, za2: -52.1, zl2: 41.4, t: 10.8, a2u: -55.3, a2l: -8.5, l1u: 1.4, l1l: 4.5, l2l: 63.7, l2u: 107, zl1: 25.3 },
+  km_tuW: { c: 4.6, hd: 25.3, tw: -7.7, pt: -4.7, hy: -15.6, za2: 22, zl1: 35.4, zl2: 1.4, t: 25.9, a2u: -11.5, a2l: 38.3, l1u: 75.3, l1l: 4.1, l2u: 2.4, l2l: -60.8 },
+};
+for (const [name, ch] of Object.entries(KMT)) Object.assign(POSES[name], ch);
+// the authored key poses themselves keep inside the body's limits, so every blend between two of them does too (an elbow or knee set the wrong way round, an arm flung behind the back)
+for (const n of Object.keys(POSES)) if (/^km_/.test(n)) Object.assign(POSES[n], kmLimit(POSES[n]));
+
+// every pose he is drawn in passes the body's limits last (the authored key poses stay as they are: only what no body can do is pulled back)
+{ const bm = movePose; movePose = function (f) { const r = bm.apply(this, arguments); return f && f.key === 'ninja' ? kmLimit(r) : r; };
+  const bw = walkPose; walkPose = function (f) { const r = bw.apply(this, arguments); return f && f.key === 'ninja' ? kmLimit(r) : r; };
+  const bt = targetPose; targetPose = function (f) { const r = bt.apply(this, arguments); return f && f.key === 'ninja' ? kmLimit(r) : r; }; }
