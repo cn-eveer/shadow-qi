@@ -68,7 +68,7 @@ function kmKeys(mv) {
   // the hand signs: the opening of the startup (no frames are added) is his seals, one to three of them, each snapping into place and held; the wind-up takes what is left
   const sf = KM_SIGN[mv.id], sg = sf && KURO_SIGNS[mv.id], sq = KM_SEQ[mv.id];
   if (sf && sg && sq) { const n = Math.max(1, Math.min(sq.length, Math.floor(S * sf / 4))), w = sf / n, sk = [];
-    for (let i = 0; i < n; i++) { const nm = 'km_sg' + sq[i]; sk.push([0, i * w + w * 0.35, nm, 'out'], [0, (i + 1) * w, nm, 'lin']); }
+    for (let i = 0; i < n; i++) { const nm = kmSignPose(mv.id, sq[i]); sk.push([0, i * w + w * 0.35, nm, 'out'], [0, (i + 1) * w, nm, 'lin']); }
     keys = sk.concat(keys.map(k => k[0] === 0 ? [0, sf + (1 - sf) * k[1], k[2], k[3]] : k)); mv.kmSignN = Math.round(S * sf); }
   mv.kmK = keys.map(k => { last = Math.max(last, ph[k[0]][0] + ph[k[0]][1] * k[1]); return { t: last, p: k[2], e: k[3] || 'io' }; });
   mv.kmDX = (mv.kmTrk.dx || []).map(k => ({ t: ph[k[0]][0] + ph[k[0]][1] * k[1], v: k[2], e: k[3] || 'io' }));
@@ -562,9 +562,20 @@ kmDef('km_sgCrane',  { t: 8, c: 2, hd: -12, tw: -30, pt: -8, a: [96, 150, -34, 1
 kmDef('km_sgMonkey', { t: 20, c: 10, hd: -8, tw: -14, pt: -4, a: [74, 176, 14, 128], l: KM_SGL, z: [0, 0, 0, 0] });
 const KM_SEQ = { shadowCharge: ['Snake', 'Ram', 'Snake'], swordSlash: ['Monkey', 'Ram', 'Tiger'], cloneStrike: ['Ram', 'Dragon', 'Tiger'], teleKick: ['Dragon', 'Tiger', 'Dragon'], fireballs: ['Tiger', 'Ram', 'Tiger'],
   vanishSlide: ['Snake', 'Monkey'], vanishDrop: ['Tiger', 'Crane'], moonTempest: ['Ram', 'Snake'], kFallMoon: ['Monkey'], kMoonWheel: ['Crane'], kuroCounter: ['Tiger'], kTackle: ['Ram', 'Snake'] };
+// each move casts its seals in its own stance: the seal shape gives the hands, and the rest of him (the lean, the turn, the legs) is half way to the move's own wind-up pose,
+// with the hands raised or lowered a little by a per-move amount, so no two moves open on the same picture even where they share a seal
+function kmSignPose(id, shape) {
+  const nm = 'km_sg_' + id + '_' + shape; if (POSES[nm]) return nm;
+  const T = KM.T[id], wk = T && T.keys.map(k => POSES[k[2]]).find(Boolean) || POSES.km_idle, base = kmMix(POSES.km_idle, wk, KM_SGW[id] != null ? KM_SGW[id] : 0.35), sh = POSES['km_sg' + shape], d = KM_SGD[id] || [0, 0, 0, 0], o = { ...base };
+  ['a1u', 'a1l', 'a2u', 'a2l'].forEach((k, i) => { o[k] = sh[k] + d[i]; });
+  if (d.length > 4) { o.t = clamp(o.t + d[4], 2, 36); o.tw = (o.tw || 0) + d[5]; o.pt = (o.pt || 0) + d[6]; o.l1u += d[7]; o.l2u -= d[7]; o.l1l -= d[7] * 0.5; o.l2l -= d[7] * 0.5; }
+  o.hd = sh.hd; o.c = base.c * 0.6 + sh.c * 0.4; o.za1 = o.za2 = 0; POSES[nm] = kmLimit(o); return nm;
+}
+const KM_SGW = {"shadowCharge": 0.1, "swordSlash": 0.55, "cloneStrike": 0.1, "teleKick": 0.1, "fireballs": 0.1, "vanishSlide": 0.55, "vanishDrop": 0.55, "moonTempest": 0.2, "kFallMoon": 0.55, "kMoonWheel": 0.45, "kuroCounter": 0.1, "kTackle": 0.55};   // (how far toward the wind-up pose the stance goes while he casts: per move, default half)
+const KM_SGD = {"shadowCharge": [-40, -40, -39.9, -40, -14, 28, 28, 14], "swordSlash": [-40, 26.4, 40, -33.3, -14, -28, -28, 12.5], "cloneStrike": [23.3, -40, -26.0, -39.8, -7.3, -28, -28, -14], "teleKick": [-40, -40, 0.3, -39.9, 14, 10.1, 28, 14], "fireballs": [-40, 37.0, 40, 40, -14, 28, -28, -14], "vanishSlide": [-40, 6.6, 21.2, 18.1, 5.7, -28, -27.8, -14], "vanishDrop": [40, -1.4, -40, -40, -14, 28, -6.5, -14], "moonTempest": [40, 40, 8.6, -40, 14, -15.6, 18.6, -14], "kFallMoon": [40, 40, -40, 9.4, -14, 28, -11.0, 14], "kMoonWheel": [-40, -28.8, -9.4, -28.4, 14, 28, 17.0, -3.0], "kuroCounter": [40, 40, -40, 11.3, -14, 22.9, 28, 14], "kTackle": [-4.2, -40, -8.4, -40, -9.9, 28, -28, 6.5]};   // (per move: the hands' raise / drop [front upper, front fore, back upper, back fore], then the lean, the shoulder turn, the hip turn and the stance width)
 // the last two techniques get their animals too: the Sheep for the counter, the Horse for the desperation tackle (the same spirit, glow and dots as the rest)
 for (const [id, z] of [['kuroCounter', '未'], ['kTackle', '午']]) { const Zd = ZOD[z]; KURO_SIGNS[id] = { animal: Zd.spirit, kanji: z, en: Zd.e + ' Seal', ja: Zd.j + 'の印', col: Zd.rgb, seq: ['seal', 'seal3', 'seal5'] }; }
-const KM_SIGN = { shadowCharge: 0.5, swordSlash: 0.5, cloneStrike: 0.5, teleKick: 0.5, fireballs: 0.55, vanishSlide: 0.5, vanishDrop: 0.5, moonTempest: 0.5, kFallMoon: 0.45, kMoonWheel: 0.45, kuroCounter: 0.6, kTackle: 0.5 }; // (the share of the startup spent on signs)
+const KM_SIGN = { shadowCharge: 0.5, swordSlash: 0.5, cloneStrike: 0.5, teleKick: 0.5, fireballs: 0.55, vanishSlide: 0.5, vanishDrop: 0.5, moonTempest: 0.5, kFallMoon: 0.45, kMoonWheel: 0.45, kuroCounter: 0.75, kTackle: 0.5 }; // (the share of the startup spent on signs)
 // the authored key poses themselves keep inside the body's limits, so every blend between two of them does too (an elbow or knee set the wrong way round, an arm flung behind the back)
 for (const n of Object.keys(POSES)) if (/^km_/.test(n)) Object.assign(POSES[n], kmLimit(POSES[n]));
 
