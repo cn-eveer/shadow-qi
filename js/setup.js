@@ -17,8 +17,16 @@ let globalT = 0, serial = 0;
 
 /* ================= skeleton & poses ================= */
 // Angles in degrees. Limbs: 0 = straight down, 90 = forward, 180 = up, -90 = back. Torso t: lean forward from vertical.
-const SEG = { T: 48, UA: 25, LA: 24, TH: 30, SH: 31, NECK: 7, HEAD: 11 };
+const SEG = { T: 48, UA: 25, LA: 24, TH: 30, SH: 31, NECK: 7, HEAD: 11, LT: 20, SW: 12, HW: 8 }; // (LT: the pelvis-to-waist part of the torso, the rest is the chest; SW / HW: half the shoulder / hip width, shown only when a pose twists)
 const PK = ['t','a1u','a1l','a2u','a2l','l1u','l1l','l2u','l2l'];
+// Optional extra joints, all in degrees and all 0 when a pose leaves them out (so every pose that doesn't name them is exactly as before):
+//   c  — the chest bends over the pelvis (the torso is two bones, not one stick: a coil, a crouch with the head up, a back-arch)
+//   hd — the head turns away from the chest's line (eyes up on the opponent in a deep lean, a nod, a dodge)
+//   tw — the shoulders turn about the spine: + sends the front shoulder forward and the back one behind (a punch's shoulder drive)
+//   pt — the hips turn the same way (a kick's hip chamber)
+// the third axis (toward the camera): tw / pt / hy turn the shoulders / hips / head about the spine in the world (+ = turned away from the camera, − = toward it; 0 = side-on, facing his opponent);
+// za1 za2 zl1 zl2: a limb pointing toward (+) or away from (−) the camera, in degrees: it shortens (foreshortening) and, near the camera, is drawn a little larger
+const XK = ['c', 'hd', 'tw', 'pt', 'hy', 'za1', 'za2', 'zl1', 'zl2'];
 const P = (...v) => { const o = {}; PK.forEach((k, i) => { o[k] = v[i]; }); return o; };
 const CL = [85, -15, 20, -90]; // crouch legs
 const POSES = {
@@ -282,19 +290,27 @@ function lerpPose(a, b, t) {
   if (t <= 0) return { ...a }; if (t >= 1) return { ...b };
   const o = { t: a.t + (b.t - a.t) * t };
   for (const [u, l] of LIMB) { o[u] = a[u] + (b[u] - a[u]) * t; const ba = wrap180(a[l] - a[u]), bb = wrap180(b[l] - b[u]); o[l] = o[u] + ba + wrap180(bb - ba) * t; }
+  for (const k of XK) { const av = a[k], bv = b[k]; if (av !== undefined || bv !== undefined) o[k] = (av || 0) + ((bv || 0) - (av || 0)) * t; } // (the extra joints blend too; a pose without them counts as 0)
   return o;
 }
 function solve(p) {
   const dv = a => [Math.sin(a * RAD), -Math.cos(a * RAD)];
-  const td = [Math.sin(p.t * RAD), Math.cos(p.t * RAD)];
-  const hip = [0, 0], sh = [td[0] * SEG.T, td[1] * SEG.T];
-  const head = [sh[0] + td[0] * (SEG.NECK + SEG.HEAD), sh[1] + td[1] * (SEG.NECK + SEG.HEAD)];
-  const limb = (o, a, b, L1, L2) => { const u = dv(a), v = dv(b); const m = [o[0] + u[0] * L1, o[1] + u[1] * L1]; return [m, [m[0] + v[0] * L2, m[1] + v[1] * L2]]; };
-  const [e1, h1] = limb(sh, p.a1u, p.a1l, SEG.UA, SEG.LA);
-  const [e2, h2] = limb(sh, p.a2u, p.a2l, SEG.UA, SEG.LA);
-  const [k1, f1] = limb(hip, p.l1u, p.l1l, SEG.TH, SEG.SH);
-  const [k2, f2] = limb(hip, p.l2u, p.l2l, SEG.TH, SEG.SH);
-  return { td, hip, sh, head, e1, h1, e2, h2, k1, f1, k2, f2 };
+  const c = p.c || 0, hd = p.hd || 0, tw = p.tw || 0, pt = p.pt || 0;
+  const tdL = [Math.sin(p.t * RAD), Math.cos(p.t * RAD)]; // the pelvis-to-waist bone
+  const td = c ? [Math.sin((p.t + c) * RAD), Math.cos((p.t + c) * RAD)] : tdL; // the chest bone (the whole torso's line when c is 0)
+  const hip = [0, 0], waist = [tdL[0] * SEG.LT, tdL[1] * SEG.LT];
+  const sh = c ? [waist[0] + td[0] * (SEG.T - SEG.LT), waist[1] + td[1] * (SEG.T - SEG.LT)] : [td[0] * SEG.T, td[1] * SEG.T];
+  const hdir = hd ? [Math.sin((p.t + c + hd) * RAD), Math.cos((p.t + c + hd) * RAD)] : td; // where the head points
+  const head = [sh[0] + hdir[0] * (SEG.NECK + SEG.HEAD), sh[1] + hdir[1] * (SEG.NECK + SEG.HEAD)];
+  const sw = tw ? Math.sin(tw * RAD) * SEG.SW : 0, hw = pt ? Math.sin(pt * RAD) * SEG.HW : 0;
+  const s1 = [sh[0] + sw, sh[1]], s2 = [sh[0] - sw, sh[1]], p1 = [hip[0] + hw, hip[1]], p2 = [hip[0] - hw, hip[1]]; // (where each arm and each leg is rooted: the shoulder / hip line turned about the spine)
+  const limb = (o, a, b, L1, L2, z) => { const u = dv(a), v = dv(b), k = z ? Math.cos(z * RAD) : 1; L1 *= k; L2 *= k; const m = [o[0] + u[0] * L1, o[1] + u[1] * L1]; return [m, [m[0] + v[0] * L2, m[1] + v[1] * L2]]; }; // (a limb that points at the camera or away from it is shorter on the screen)
+  const [e1, h1] = limb(s1, p.a1u, p.a1l, SEG.UA, SEG.LA, p.za1);
+  const [e2, h2] = limb(s2, p.a2u, p.a2l, SEG.UA, SEG.LA, p.za2);
+  const [k1, f1] = limb(p1, p.l1u, p.l1l, SEG.TH, SEG.SH, p.zl1);
+  const [k2, f2] = limb(p2, p.l2u, p.l2l, SEG.TH, SEG.SH, p.zl2);
+  const sc = z => z ? 1 + 0.28 * Math.sin(z * RAD) : 1; // (nearer the camera: drawn larger)
+  return { td, hip, sh, head, e1, h1, e2, h2, k1, f1, k2, f2, tdL, waist, hdir, s1, s2, p1, p2, c, tw, pt, hy: p.hy || 0, z: [p.za1 || 0, p.za2 || 0, p.zl1 || 0, p.zl2 || 0], ds: [sc(p.za1), sc(p.za2), sc(p.zl1), sc(p.zl2)] };
 }
 function hipFor(p) {
   const J = solve(p);
