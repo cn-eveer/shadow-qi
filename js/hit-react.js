@@ -94,7 +94,7 @@ function hrPose(f, r) {
     if (!HR.on || !f || !f.hr || f.state === 'attack' || f.grabLock > 0) { if (f) f.hrBase = null; return r; }
     const q = hrPose(f, r);
     f.hrBase = q !== r ? r : null; // (the pose without the reaction: the hurt and collision boxes use it, so a reaction never moves where the body can be hit)
-    return q !== r && f.key === 'ninja' && typeof kmLimit === 'function' ? kmLimit(q) : q; }; }
+    return q !== r && typeof poseFix === 'function' ? poseFix(f, q) : q; }; }
 if (typeof lbWorld === 'function') { const base = lbWorld; lbWorld = function (f) { // (limb-boxes.js: the body boxes follow the pose the game would have shown, not the reaction on top of it)
     if (f && f.hrBase && f.hr) { const p = f.pose; f.pose = f.hrBase; try { return base.apply(this, arguments); } finally { f.pose = p; } }
     return base.apply(this, arguments); }; }
