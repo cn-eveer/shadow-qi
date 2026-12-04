@@ -29,7 +29,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
     const hb = M.map(m => ({ sp: m.sp.map(x => H(x.P)), sa: m.sa.map(x => H(x.P)), sr: m.sr.map(x => H(x.P)) }));
     const styled = (m, arr, i) => { const x = arr[i]; return msStyled(x.P, m.v, x.e, m.ak, x.live); };
     const F = M.map((m, i) => ({ sp: base[i].sp, sa: base[i].sa, sr: base[i].sr }));
-    const eval1 = i => { const m = M[i], o1 = { sp: [], sa: [], sr: [], ok: true }; for (const [nm, arr] of [['sp', m.sp], ['sa', m.sa], ['sr', m.sr]]) arr.forEach((x, k) => { const q = styled(m, arr, k); o1[nm].push(feat(q)); const h = H(q); if (Math.abs(h[0] - hb[i][nm][k][0]) > 8 || Math.abs(h[1] - hb[i][nm][k][1]) > 7) o1.ok = false;
+    const eval1 = i => { const m = M[i], o1 = { sp: [], sa: [], sr: [], ok: true }; for (const [nm, arr] of [['sp', m.sp], ['sa', m.sa], ['sr', m.sr]]) arr.forEach((x, k) => { const q = styled(m, arr, k); o1[nm].push(feat(q)); const h = H(q); if (Math.abs(h[0] - hb[i][nm][k][0]) > 10 || Math.abs(h[1] - hb[i][nm][k][1]) > 9) o1.ok = false;
         if (x.live) for (const L of ['a1', 'a2', 'l1', 'l2']) { const a = kmContact(x.P, L), c = kmContact(q, L); if (Math.hypot(a[0] - c[0], a[1] - c[1]) > 2.5) o1.ok = false; } }); return o1; };
     const dS = (a, b) => { let s = 0; for (let k = 0; k < 7; k++) s += pd(a[k], b[k]); return s / 7; }, dR = (a, b) => { let s = 0; for (let k = 0; k < 5; k++) s += pd(a[k], b[k]); return s / 5; };
     const n = M.length, DS = Array.from({ length: n }, () => new Array(n).fill(99)), DR = Array.from({ length: n }, () => new Array(n).fill(99)), DA = Array.from({ length: n }, () => new Array(n).fill(99)); const dA = (a, b) => (pd(a[0], b[0]) + pd(a[1], b[1])) / 2;

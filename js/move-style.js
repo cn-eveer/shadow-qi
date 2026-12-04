@@ -8,8 +8,8 @@
 const MS = { on: true, real: true, style: true, D: (typeof MS_DATA !== 'undefined' ? MS_DATA : {}) };
 // the channels of a move's own shape: lean, chest, head, shoulder turn, hip turn, head turn, then (arm: swing, bend) x 2 and (leg: swing, knee) x 2
 const MS_CH = ['t', 'c', 'hd', 'tw', 'pt', 'hy', 'a1u', 'a1f', 'a2u', 'a2f', 'l1u', 'l1k', 'l2u', 'l2k'];
-const MS_MAX = [12, 10, 10, 20, 20, 15, 36, 30, 36, 30, 20, 26, 20, 26];  // (how far each may go)
-const MS_ARM = { staff: 0.45, psychic: 0.45, paladin: 0.45, gunman: 0.55 }; // (a hand that holds a staff, a sword or a gun moves less: the weapon points where the forearm does)
+const MS_MAX = [16, 13, 10, 28, 28, 20, 40, 34, 40, 34, 22, 28, 22, 28];  // (how far each may go)
+const MS_ARM = { staff: 0.45, psychic: 0.8, paladin: 0.45, gunman: 0.55 }; // (a hand that holds a staff, a sword or a gun moves less: the weapon points where the forearm does)
 const MS_Z = { staff: 1, psychic: 1 };
 function msKey(mv) {
   if (mv.msK) return mv.msK;
