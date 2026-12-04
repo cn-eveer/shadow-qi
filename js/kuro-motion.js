@@ -64,8 +64,13 @@ const KM_EASE = {
 // a track key is [phase, fraction, pose, ease]: phase 0 = the startup, 1 = the active frames, 2 = the recovery; the time is that fraction of the phase
 function kmKeys(mv) {
   if (mv.kmK) return mv.kmK;
-  const S = mv.startup, E = S + (mv.active || 0), R = E + (mv.recovery || 0), ph = [[0, S], [S, E - S], [E, R - E]]; let last = 0;
-  mv.kmK = mv.kmTrk.keys.map(k => { last = Math.max(last, ph[k[0]][0] + ph[k[0]][1] * k[1]); return { t: last, p: k[2], e: k[3] || 'io' }; });
+  const S = mv.startup, E = S + (mv.active || 0), R = E + (mv.recovery || 0), ph = [[0, S], [S, E - S], [E, R - E]]; let last = 0, keys = mv.kmTrk.keys;
+  // the hand signs: the opening of the startup (no frames are added) is his seals, one to three of them, each snapping into place and held; the wind-up takes what is left
+  const sf = KM_SIGN[mv.id], sg = sf && KURO_SIGNS[mv.id], sq = KM_SEQ[mv.id];
+  if (sf && sg && sq) { const n = Math.max(1, Math.min(sq.length, Math.floor(S * sf / 4))), w = sf / n, sk = [];
+    for (let i = 0; i < n; i++) { const nm = 'km_sg' + sq[i]; sk.push([0, i * w + w * 0.35, nm, 'out'], [0, (i + 1) * w, nm, 'lin']); }
+    keys = sk.concat(keys.map(k => k[0] === 0 ? [0, sf + (1 - sf) * k[1], k[2], k[3]] : k)); mv.kmSignN = Math.round(S * sf); }
+  mv.kmK = keys.map(k => { last = Math.max(last, ph[k[0]][0] + ph[k[0]][1] * k[1]); return { t: last, p: k[2], e: k[3] || 'io' }; });
   mv.kmDX = (mv.kmTrk.dx || []).map(k => ({ t: ph[k[0]][0] + ph[k[0]][1] * k[1], v: k[2], e: k[3] || 'io' }));
   return mv.kmK;
 }
@@ -88,7 +93,7 @@ function kmEvalRaw(f, mf, mv) {
 
 // ---- the speed limit: a joint only turns so far in one frame (a leg swinging 150 degrees in a single frame is a teleport, not a kick). The frames that can hit stay exactly as authored;
 // the wind-up before them is moved earlier so the limb is already on its way, and the follow-through after them can't snap back faster than a body can.
-const KM_VMAX = { u: 42, flex: 56, t: 22, c: 24, hd: 30, tw: 30, pt: 30, hy: 40, z: 40 };
+const KM_VMAX = { u: 42, flex: 56, t: 14, c: 14, hd: 9, tw: 16, pt: 16, hy: 14, z: 30 };
 function kmSmooth(f, mv) {
   const S = mv.startup, E = S + (mv.active || 0), R = E + (mv.recovery || 0), keep = f.animDX, raw = [];
   for (let m = 0; m <= R; m++) raw.push(kmEvalRaw(f, m, mv) || {});
@@ -105,6 +110,14 @@ function kmSmooth(f, mv) {
   for (const k of ['t', 'c', 'hd', 'tw', 'pt', 'hy', 'za1', 'za2', 'zl1', 'zl2']) {
     if (!raw.some(p => p[k] != null)) continue;
     const d = limit(un(p => p[k] || 0), KM_VMAX[k] || KM_VMAX.z); out.forEach((o, i) => { if (d[i]) o[k] = (raw[i][k] || 0) + d[i]; }); }
+  // the trunk and hips ease in and out of their turns and leans (a moving average over the frames that can't hit), so he doesn't jerk from pose to pose like a puppet
+  for (const k of ['t', 'c', 'tw', 'pt']) { let v = out.map(p => p[k] || 0);
+    for (let pass = 0; pass < 2; pass++) v = v.map((x, i) => { if (i >= S && i <= E) return x; let a = 0, n = 0; for (let d = -2; d <= 2; d++) { const j = i + d; if (j >= 0 && j < v.length) { a += v[j]; n++; } } return a / n; });
+    out.forEach((p, i) => { if (p[k] != null || v[i]) p[k] = v[i]; }); }
+  // the head rides the body rather than flying with it: its own turn (the lean of the trunk plus the neck) is smoothed over a few frames and stays near where it began, the way a person keeps their eyes level
+  const H = out.map(p => (p.t || 0) + (p.c || 0) + (p.hd || 0)), H0 = H[0]; let Hs = H.slice();
+  for (let pass = 0; pass < 2; pass++) Hs = Hs.map((_, i) => { let a = 0, n = 0; for (let k = -3; k <= 3; k++) { const j = i + k; if (j >= 0 && j < Hs.length) { a += Hs[j]; n++; } } return a / n; });
+  out.forEach((p, i) => { const tgt = H0 + clamp(Hs[i] - H0, -30, 30) * 0.8; p.hd = clamp(tgt - (p.t || 0) - (p.c || 0), -28, 18); });
   return out; }
 function kmEval(f, mf, mv) {
   const r = kmEvalRaw(f, mf, mv); if (!r) return r;
@@ -143,10 +156,11 @@ function kmLimit(p, rep) {
     let d = KM_MOD(l - u, -252);
     if (d > 5) { note('knee bent forward', d - 5); d = 5; } else if (d < -150) { note('knee folded past its limit', -150 - d); d = -150; }
     q[n + 'u'] = u; q[n + 'l'] = u + d; }
-  if (q.c != null) { const c = clamp(q.c, -30, 45); note('spine bent past its limit', Math.abs(q.c - c)); q.c = c; }
-  if (q.hd != null) { const h = clamp(q.hd, -65, 45); note('neck bent past its limit', Math.abs(q.hd - h)); q.hd = h; }
-  if (q.tw != null || q.pt != null) { const dd = clamp(tw - pt, -60, 60); note('spine twisted past its limit', Math.abs(tw - pt - dd)); if (dd !== tw - pt) q.tw = pt + dd; }
-  if (q.hy != null) { const h = clamp(KM_W(q.hy - (q.tw || 0)), -80, 80); note('neck turned past its limit', Math.abs(KM_W(q.hy - (q.tw || 0)) - h)); q.hy = (q.tw || 0) + h; }
+  if (q.c != null) { const c = clamp(q.c, -24, 36); note('spine bent past its limit', Math.abs(q.c - c)); q.c = c; }
+  if (q.hd != null) { const h = clamp(q.hd, -28, 18); note('neck bent past its limit', Math.abs(q.hd - h)); q.hd = h; }
+  if (q.tw != null || q.pt != null) { const dd = clamp(tw - pt, -45, 45); note('spine twisted past its limit', Math.abs(tw - pt - dd)); if (dd !== tw - pt) q.tw = pt + dd; }
+  if (q.tw != null) q.tw = clamp(q.tw, -65, 65); if (q.pt != null) q.pt = clamp(q.pt, -50, 50);
+  if (q.hy != null) { const h = clamp(KM_W(q.hy - (q.tw || 0)), -45, 45); note('neck turned past its limit', Math.abs(KM_W(q.hy - (q.tw || 0)) - h)); q.hy = (q.tw || 0) + h; }
   return q;
 }
 /* ================= the stances and key poses =================
@@ -537,6 +551,18 @@ const KMT = {
   km_tuW: { c: 4.6, hd: 25.3, tw: -7.7, pt: -4.7, hy: -15.6, za2: 22, zl1: 35.4, zl2: 1.4, t: 25.9, a2u: -11.5, a2l: 38.3, l1u: 75.3, l1l: 4.1, l2u: 2.4, l2l: -60.8 },
 };
 for (const [name, ch] of Object.entries(KMT)) Object.assign(POSES[name], ch);
+// ---- the hand signs: his low crouch with the hands doing the seal; six clear shapes (simple, and different from each other in silhouette), each move cast in its own order of them
+//  ram: the two fists out at the chest | tiger: the hands joined high, fingers up | snake: the hands low at the belly | dragon: one hand to the sky, one to the ground | crane: wings, one arm out behind | monkey: one hand at the cheek
+const KM_SGL = [POSES.km_idle.l1u, POSES.km_idle.l1l, POSES.km_idle.l2u, POSES.km_idle.l2l];
+kmDef('km_sgRam',    { t: 20, c: 10, hd: -12, tw: -10, pt: -4, a: [22, 104, 34, 96], l: KM_SGL, z: [0, 0, 0, 0] });
+kmDef('km_sgTiger',  { t: 16, c: 8, hd: -14, tw: -16, pt: -4, a: [56, 170, 48, 172], l: KM_SGL, z: [0, 0, 0, 0] });
+kmDef('km_sgSnake',  { t: 30, c: 14, hd: -10, tw: -10, pt: -4, a: [10, 64, 4, 70], l: KM_SGL, z: [0, 0, 0, 0] });
+kmDef('km_sgDragon', { t: 12, c: 4, hd: -18, tw: -20, pt: -6, a: [168, 180, 6, 58], l: KM_SGL, z: [0, 0, 0, 0] });
+kmDef('km_sgCrane',  { t: 8, c: 2, hd: -12, tw: -30, pt: -8, a: [96, 150, -34, 14], l: KM_SGL, z: [0, 0, 0, 0] });
+kmDef('km_sgMonkey', { t: 20, c: 10, hd: -8, tw: -14, pt: -4, a: [74, 176, 14, 128], l: KM_SGL, z: [0, 0, 0, 0] });
+const KM_SEQ = { shadowCharge: ['Snake', 'Ram', 'Snake'], swordSlash: ['Monkey', 'Ram', 'Tiger'], cloneStrike: ['Ram', 'Dragon', 'Tiger'], teleKick: ['Dragon', 'Tiger', 'Dragon'], fireballs: ['Tiger', 'Ram', 'Tiger'],
+  vanishSlide: ['Snake', 'Monkey'], vanishDrop: ['Tiger', 'Crane'], moonTempest: ['Ram', 'Snake'], kFallMoon: ['Monkey'], kMoonWheel: ['Crane'] };
+const KM_SIGN = { shadowCharge: 0.5, swordSlash: 0.5, cloneStrike: 0.5, teleKick: 0.5, fireballs: 0.55, vanishSlide: 0.5, vanishDrop: 0.5, moonTempest: 0.5, kFallMoon: 0.45, kMoonWheel: 0.45 }; // (the share of the startup spent on signs)
 // the authored key poses themselves keep inside the body's limits, so every blend between two of them does too (an elbow or knee set the wrong way round, an arm flung behind the back)
 for (const n of Object.keys(POSES)) if (/^km_/.test(n)) Object.assign(POSES[n], kmLimit(POSES[n]));
 
