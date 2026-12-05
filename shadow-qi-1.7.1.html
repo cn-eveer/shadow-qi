@@ -21333,7 +21333,7 @@ const F171 = (() => {
   // ---- techniques: per fighter, by input (sp.<key> / bf.<button> / air.ffhp / air.bbhk) ----
   const T = {
     ninja: {   // Kuro
-      'sp.bPH': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'sp.fK': { su: 12, rec: 0, blk: 0, hit: 0 },
+      'sp.bPH': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'sp.fK': { su: 12, rec: 8, blk: -8, hit: 4, ctr: 7 },
       'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'sp.bK': { su: 18, rec: 20, blk: -14 }, 'sp.fPH': { su: 8, rec: 16, blk: -14 }, 'sp.fP': { su: 20, rec: 14, blk: -20 }, 'sp.fKH': { su: 24, rec: 12, blk: -14 } },
     brawler: { // Tetsu
       'sp.bPH': { su: 16, rec: 0, blk: 0, hit: 12 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'sp.fKH': { su: 14, rec: 20, blk: -14 }, 'sp.fP': { su: 16, rec: 22, blk: -12 },
@@ -21381,7 +21381,9 @@ const F171 = (() => {
     if (t.su != null) {
       const now = f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, d = t.su + (t.cmd !== 'dI' && SU_ADJ[keyOf(f)] || 0) + (f.y > 0 && keyOf(f) === 'ninja' ? 1 : 0) - now; // (Kuro's air techniques count one frame less than the formula) // (the training counter reads one more than pre + startup + 1)
       if (d > 0) f.pre += d;
-      else if (d < 0) { const cut = Math.min(f.pre, -d); f.pre -= cut; const rem = -d - cut; if (rem > 0) { mv.startup = Math.max(1, mv.startup - rem); if (mv.hitFrom != null) mv.hitFrom = Math.max(1, mv.hitFrom - rem); } }
+      else if (d < 0) { const cut = Math.min(f.pre, -d); f.pre -= cut; const rem = -d - cut; if (rem > 0) { mv.startup = Math.max(1, mv.startup - rem); if (mv.hitFrom != null) mv.hitFrom = Math.max(1, mv.hitFrom - rem);
+        if (mv.kSeq && mv.kSeq.hits) { const same = mv.kHits === mv.kSeq.hits, hs = mv.kSeq.hits.map(h => ({ ...h, su: Math.max(1, h.su - rem) })); // (a sequence technique hits on its own clock: its hits move up with the start-up, or the active frames would be over before the blow lands)
+          mv.kSeq = { ...mv.kSeq, hits: hs }; if (same || mv.kHits) mv.kHits = hs; } } }
       if (mv.preTotal != null) mv.preTotal = f.pre; if (mv.tellPre) mv.tellPre = Math.min(mv.tellPre, f.pre); if (mv.antiPre) mv.antiPre = Math.min(mv.antiPre, f.pre);
     }
     if (t.rec != null) { mv.recovery = t.rec + 1;  /* (the counter reads one less than the recovery) */ mv.recPlusAmt = 0; mv.fmRec = 0; }
