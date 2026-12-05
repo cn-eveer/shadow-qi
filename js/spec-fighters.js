@@ -16,6 +16,7 @@ const SPEC_CFG = {
     stringPose: { n2: ['kuCoil', 'kJab2'], n3: ['kuCoil', 'kThrust'], nL: ['kuCoilLow', 'kRise'], nD: ['kuCoilLow', 'kSweep2'], kPass: ['slashW', 'kPassCut'], kFlip: ['tuck', 'kFlipHeel'] },
     tech: {
       '← → + U': { id: 'moonTempest', slot: 'bf:lp', mode: 'shot' },
+      '← → + I': { id: 'fullMoon', slot: 'bf:hp', mode: 'shot' }, // (1.7.1: Full Moon Tempest is back — the tall, slow moon from the floor up; it costs half a bar)
       '→ → + U': { id: 'shadowCharge', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'dash' }, // (dashes in like → → + J, at the same pace: spec-kuro-tech.js; the page's rising-fang pose for the hit)
       '→ → + I': { id: 'swordSlash', slot: 'fPH', mode: 'old' },
       '→ → + J': { id: 'cloneStrike', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'dash', noPage: true, poses: ['kHeel'], winds: ['kHeelW'] }, // (his own charging ox kick, now a heel drop from above: spec-kuro-tech.js)

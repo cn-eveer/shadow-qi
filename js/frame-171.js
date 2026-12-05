@@ -27,7 +27,7 @@ const F171 = (() => {
   const T = {
     ninja: {   // Kuro
       'sp.bPH': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'sp.fK': { su: 12, rec: 8, blk: -8, hit: 4, ctr: 7 },
-      'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'sp.bK': { su: 18, rec: 20, blk: -14 }, 'sp.fPH': { su: 8, rec: 16, blk: -14 }, 'sp.fP': { su: 20, rec: 14, blk: -20 }, 'sp.fKH': { su: 24, rec: 12, blk: -14 } },
+      'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'sp.bK': { su: 18, rec: 20, blk: -14 }, 'sp.bP': { su: 4, rec: 7 }, 'bf.hp': { su: 18, rec: 0, blk: 0 }, 'sp.fPH': { su: 8, rec: 16, blk: -14 }, 'sp.fP': { su: 20, rec: 14, blk: -20 }, 'sp.fKH': { su: 24, rec: 12, blk: -14 } },
     brawler: { // Tetsu
       'sp.bPH': { su: 16, rec: 0, blk: 0, hit: 12 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'sp.fKH': { su: 14, rec: 20, blk: -14 }, 'sp.fP': { su: 16, rec: 22, blk: -12 },
       'sp.bKH': { blk: -18 }, 'sp.fK': { su: 16, rec: 16, blk: -20 } },
@@ -64,7 +64,7 @@ const F171 = (() => {
   const NK = { p0: 'U', p1: 'I', k0: 'J', k1: 'K' };
   const keyOf = f => f.key === 'salary' || (f.ch && f.ch.__base && f.ch.__base.key === 'salary') ? 'salary' : f.key;
   const targetOf = (f, mv) => {
-    const k = keyOf(f); if (!mv || mv.startup >= 900 || mv.held || mv.inString || mv.chainDepth || mv.jug || mv.super || mv.parry) return null;
+    const k = keyOf(f); if (!mv || mv.startup >= 900 || mv.held || mv.inString || mv.chainDepth || mv.jug || mv.super || (mv.parry && mv.id !== 'kuroParry')) return null;
     if (mv.normal) { if (mv.air) return null; const cmd = (mv.stance === 'c' ? 'd' : '') + NK[mv.kind + mv.str], r = N[cmd]; if (!r || r.su[k] == null) return null;
       return { cmd, su: r.su[k], rec: r.rec[k], hit: r.hit[k], ctr: r.ctr[k], blk: r.blk[k], plain: PLAIN[cmd] && !(cmd === 'dK' && k === 'psychic'), nopush: !!NOPUSH[cmd] }; }
     if (!IDS[k]) build(); return IDS[k] && IDS[k][mv.id] || null;
@@ -84,11 +84,13 @@ const F171 = (() => {
     if (t.blk != null) { mv.blockAdv = mv.advBlock = t.blk; mv.noGuardLag = true; f.lastMoveTech = false; }
     if (t.plain) { mv.launch = false; mv.kd = false; mv.bounce = false; mv.cpLaunch = false; if (mv.shots) mv.shots = mv.shots.map(q => ({ ...q, launch: false, kd: false })); } // (Jesse's bullets carry the launch / knockdown themselves)
     if (t.nopush) { mv.push = 0; mv.bpush = 0; }
-    if (f.fd && f.fd.mv === mv) { f.fd.su = mv.startup < 900 ? f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 1 : null; f.fd.rec = mv.recovery - 1; } // (the training counter's planned figures)
+    if (f.fd && f.fd.mv === mv) { f.fd.su = mv.startup < 900 ? f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2 : null; f.fd.rec = mv.recovery - 1; } // (the training counter's planned figures)
   };
   return { N, T, IDS, targetOf, apply, build };
 })();
-{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' ? f.move : null; if (m && !m.f171) { const t = F171.targetOf(f, m); if (t) F171.apply(f, m, t); }
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' ? f.move : null; if (m && !m.f171) { const t = F171.targetOf(f, m), s0 = m.startup, h0 = m.hitFrom; if (t) F171.apply(f, m, t);
+    if (t && m.id === 'vanishDrop' && f.key === 'ninja' && t.su != null) { // Kuro ← ← + K: its leap is timed frame by frame, so its start-up is played faster (not cut) — the foot still arrives where it did, in fewer frames
+      m.startup = s0; if (h0 != null) m.hitFrom = h0; m.speedHold = null; m.speedUp = s0 / Math.max(1, t.su - 2 - f.pre - VD_K); } }
   if (m && f.y > 0 && !m.f171 && !m.f171t && m.id !== 'aMeteor' && (m.normal || AIR_STR.has(m.id)) && !m.f171air) { m.f171air = true; // 1.7.1: air normals come out faster — U and J in 4F, I and K in 5F (as the training counter reads it: tell + start-up + 2)
     const heavy = m.str === 1 || /^(aKunai|aSpin|airSmash)$/.test(m.id), tgt = heavy ? 5 : 4; m.startup = Math.max(1, tgt - 2 - (f.pre || 0)); }
   if (m && m.id === 'teleKick' && f.key === 'ninja' && !m.f171hi) { m.f171hi = true; // 1.7.1: Kuro's → → + K Dragon Drop Kick (Sky Drop Kick): he appears much higher and comes down slower, the kick active as he passes their head
@@ -96,7 +98,7 @@ const F171 = (() => {
     m.onFrame = function (f, o, mf) { f.vx = 0;
       if (mf === 6) { f.hidden = true; f.invul = 10; puff(f.x, 60); sfx('vanish'); }
       if (mf === 10) { const side = Math.sign(o.x - f.x) || f.facing, up = o.y > 30 || (o.state === 'knock' && o.juggle); f.move.limbUp = up ? 18 : 6;
-        f.tele = up ? { x1: clamp(o.x - side * 30, WALL_L, WALL_R), x2: clamp(o.x + side * 55, WALL_L, WALL_R), h: CEILING - 20 } : { x1: clamp(o.x - side * 105, WALL_L, WALL_R), x2: clamp(o.x - side * 25, WALL_L, WALL_R), h: 260 };
+        f.tele = up ? { x1: clamp(o.x - side * 30, WALL_L, WALL_R), x2: clamp(o.x + side * 55, WALL_L, WALL_R), h: CEILING - 20 } : { x1: clamp(o.x - side * 105, WALL_L, WALL_R), x2: clamp(o.x - side * 25, WALL_L, WALL_R), h: 235 };
         f.x = f.tele.x1; f.y = f.tele.h; f.facing = side; f.hidden = false; f.invul = 0; puff(f.x, f.y + 60); }
       if (f.tele && mf > 10 && mf < T1) { const e = Math.max(0, (mf - 13) / (T1 - 13)); f.x = lerp(f.tele.x1, f.tele.x2, e); f.y = f.tele.h * (1 - e) + Math.sin((mf - 10) * 0.5) * (e < 0.01 ? 3 : 0); }
       if (mf === T1) { f.y = 0; dustAt(f.x, false); } }; }
@@ -104,6 +106,7 @@ const F171 = (() => {
 // the gap itself, set last (after every fighter's own hit code has had its say): once a 1.7.1 move hits or is guarded, the defender's stun is set so the
 // two of them are exactly `hit` / `ctr` / `blk` frames apart. A guard minus bigger than the recovery holds the attacker for the difference — on guard only.
 // 1.7.1: the air ← ← + K (every fighter) only knocks down; it bounces them only inside a juggle (they are already launched) or on a counter hit (they were starting something)
+const VD_K = 0; // (fine tuning of Kuro's ← ← + K start-up)
 const AIR_STR = new Set(['aPalm', 'aElbow', 'aKunai', 'aSpin', 'airSmash']); // (the air strings of Jesse, Lyra and Kappa)
 const airBB = (a, mv) => { const S = typeof SPEC !== 'undefined' ? (SPEC[a.ch.lookKey || a.key] || SPEC[a.key]) : null; return !!mv && (mv.id === (S && S.airTech && S.airTech.bbhk) || mv.id === 'alAirRain'); };
 { const base = applyHit; applyHit = function (a, d, h) { const mv = a && a.state === 'attack' && a.move;
@@ -114,7 +117,8 @@ const airBB = (a, mv) => { const S = typeof SPEC !== 'undefined' ? (SPEC[a.ch.lo
   return base.apply(this, arguments); }; }
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments); const mv = a && a.state === 'attack' && a.move, t = mv && mv.f171t; if (!t || !d || mv.startup >= 900) return r;
   const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf);
-  if (r === 'hit' && d.state === 'hitstun' && typeof t.hit === 'number' && !a.y) d.stun = Math.max(1, left + t.hit + (d.wasCounter ? (typeof t.ctr === 'number' ? t.ctr - t.hit : counterStunOf(a)) : 0));
+  if (r === 'hit' && d.state === 'hitstun' && d.pendingStun > 0 && typeof t.hit === 'number') { const total = Math.max(2, left + t.hit), pend = Math.min(d.pendingStun, Math.max(1, total - 1)); d.pendingStun = pend; d.stun = total - pend; } // (a hit that leaves them stunned — Thunder Ball, Qi Wave: the hit-stun plus the stun after it add up to the gap)
+  else if (r === 'hit' && d.state === 'hitstun' && typeof t.hit === 'number' && !a.y) d.stun = Math.max(1, left + t.hit + (d.wasCounter ? (typeof t.ctr === 'number' ? t.ctr - t.hit : counterStunOf(a)) : 0));
   else if (r === 'block' && d.state === 'blockstun' && t.blk != null && !a.y) { const stall = !mv.guardStalled && !mv.super && !h.proj ? GUARD_STALL : 0; let want = left + stall + t.blk; if (want < 1) { mv.recovery += 1 - want; want = 1; } d.stun = want; }
   return r; }; }
 
