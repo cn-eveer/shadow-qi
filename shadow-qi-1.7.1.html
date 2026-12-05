@@ -21378,20 +21378,20 @@ const F171 = (() => {
     kappa: {
       'sp.fPH': { su: 14, rec: 16, blk: -16 }, 'sp.fP': { su: 14, rec: 14, blk: -14 }, 'sp.bPH': { su: 18, rec: 16, blk: -12 }, 'sp.fK': { su: 20, rec: 14, blk: -16 } },
     gunman: {  // Jesse
-      'sp.bK': { su: 16, rec: 14, blk: -14 }, 'sp.fPH': { su: 12, rec: 18, blk: -18 }, 'bf.hp': { su: 14, rec: 10, blk: -10 }, 'sp.fKH': { su: 14, rec: 10, blk: -10 } },
+      'sp.bK': { su: 16, rec: 14, blk: -14, air: true }, 'sp.fPH': { su: 12, rec: 18, blk: -18 }, 'bf.hp': { su: 14, rec: 10, blk: -10 }, 'sp.fKH': { su: 14, rec: 10, blk: -10 } },
     salary: {  // Tanaka
       'sp.fP': { su: 10, rec: 16, blk: -14 }, 'sp.fKH': { su: 18, rec: 12, blk: -14 }, 'bf.hk': { blk: -18 }, 'sp.fK': { su: 24, rec: 16, blk: -16 } },
   };
   // ---- the rest of the techniques, set by the pattern of the ones above: the same command on the other fighters (→→U 16/16/−14 ... →→K 18/12/−14 ... ← ← + J 18/18/−14 ... light projectile 14/0/0 +4,
   //      heavy projectile 18/0/0 +12) and that fighter's own style (Jesse's guns 10–14, Mei's staff 10–14, Lyra's beams 16). Nothing launches from a guard plus: every melee technique ends −8 … −20. Parries and stances keep what they have.
   const T2 = {
-    brawler: { 'sp.fPH': { su: 14, rec: 16, blk: -14 }, 'sp.bK': { su: 16, rec: 16, blk: -14 }, 'sp.bKH': { su: 20, rec: 18 } },
-    kappa: { 'sp.fKH': { su: 22, rec: 14, blk: -14 }, 'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
-    salary: { 'sp.fPH': { su: 18, rec: 16, blk: -16 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.hk': { su: 20, rec: 20 } },
+    brawler: { 'sp.bP': { su: 4, rec: 7 }, 'sp.fPH': { su: 14, rec: 16, blk: -14 }, 'sp.bK': { su: 16, rec: 16, blk: -14 }, 'sp.bKH': { su: 20, rec: 18 } },
+    kappa: { 'sp.bP': { su: 4, rec: 7 }, 'sp.fKH': { su: 22, rec: 14, blk: -14 }, 'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
+    salary: { 'sp.bP': { su: 4, rec: 7 }, 'sp.fPH': { su: 18, rec: 16, blk: -16 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.hk': { su: 20, rec: 20 } },
     alchemist: { 'sp.fK': { su: 12, rec: 14, blk: -14 }, 'sp.fKH': { su: 18, rec: 14, blk: -12 }, 'sp.fP': { su: 16, rec: 18, blk: -14 }, 'sp.fPH': { su: 16, rec: 16, blk: -16 }, 'sp.bKH': { su: 24, rec: 16, blk: -14 },
       'sp.bP': { su: 14, rec: 16, blk: -12 }, 'sp.bPH': { su: 16, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 10, blk: -10 }, 'bf.hk': { su: 24, rec: 16, blk: -14 }, 'bf.hp': { su: 22, rec: 18, blk: -16 }, 'bf.lk': { su: 14, rec: 16, blk: -14 } },
-    staff: { 'sp.fK': { su: 18, rec: 16, blk: -14 }, 'sp.fKH': { su: 22, rec: 12, blk: -14 }, 'bf.hp': { su: 18, rec: 14, blk: -10 } },
-    paladin: { 'sp.fPH': { su: 14, rec: 16 }, 'sp.fKH': { su: 24, rec: 14, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
+    staff: { 'sp.bP': { su: 4, rec: 7 }, 'sp.fK': { su: 18, rec: 16, blk: -14 }, 'sp.fKH': { su: 22, rec: 12, blk: -14 }, 'bf.hp': { su: 18, rec: 14, blk: -10 } },
+    paladin: { 'sp.bP': { su: 4, rec: 7 }, 'sp.fPH': { su: 14, rec: 16 }, 'sp.fKH': { su: 24, rec: 14, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
     gunman: { 'sp.fP': { su: 16, rec: 14, blk: -14 }, 'sp.fK': { su: 16, rec: 14, blk: -14 }, 'sp.bP': { su: 16, rec: 16, blk: -14 }, 'sp.bPH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 10, blk: -10 } },
     psychic: { 'sp.fP': { su: 16, rec: 16, blk: -14 }, 'sp.fPH': { su: 16, rec: 16, blk: -16 }, 'sp.fK': { su: 20, rec: 16, blk: -16 }, 'sp.fKH': { rec: 18, blk: -16 }, 'sp.bP': { su: 16, rec: 16, blk: -14 }, 'sp.bK': { su: 16, rec: 18, blk: -14 }, 'sp.bKH': { su: 18, rec: 18, blk: -14 } },
   };
@@ -21414,8 +21414,16 @@ const F171 = (() => {
   const SU_ADJ = { gunman: 1 }; // (Jesse's bullets leave a frame earlier than the count says)
   const NK = { p0: 'U', p1: 'I', k0: 'J', k1: 'K' };
   const keyOf = f => f.key === 'salary' || (f.ch && f.ch.__base && f.ch.__base.key === 'salary') ? 'salary' : f.key;
+  // the steps of a string (U U, U U U, J K, ... the finishers): the light steps (U and J) are the same blow as the normal, so they take the normal's whole row (start, recovery, hit, counter, guard, no knock-back);
+  // the heavy steps (I and K, the finishers) keep their own launch / knockdown, their own windup and guard, but never slower than 18F or longer than 22F of recovery
+  const stringTarget = (f, mv, k) => {
+    const cmd = (mv.low || mv.stance === 'c' ? 'd' : '') + NK[mv.kind + mv.str], r = N[cmd]; if (!r || r.su[k] == null) return null;
+    if (mv.str === 0 && !mv.launch && !mv.kd && !mv.bounce) return { cmd, su: r.su[k], rec: r.rec[k], hit: r.hit[k], ctr: r.ctr[k], blk: r.blk[k], plain: false, nopush: !!NOPUSH[cmd], str: true };
+    const cur = (f.pre || 0) + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, rc = (mv.recovery || 0) - 1, o = { cmd, str: true };
+    if (cur > 18) o.su = 18; if (rc > 22) o.rec = 22; return o.su != null || o.rec != null ? o : null; };
   const targetOf = (f, mv) => {
-    const k = keyOf(f); if (!mv || mv.startup >= 900 || mv.held || mv.inString || mv.chainDepth || mv.jug || mv.super || (mv.parry && mv.id !== 'kuroParry')) return null;
+    const k = keyOf(f); if (mv && mv.inString && !mv.chainDepth && !mv.jug && !mv.held && !mv.super && !mv.air && mv.startup < 900 && mv.kind && k !== 'alchemist' && f.y <= 0) return stringTarget(f, mv, k); // (the steps of a string: see stringTarget)
+    if (!mv || mv.startup >= 900 || mv.held || mv.inString || mv.chainDepth || mv.jug || mv.super || (mv.parry && !(IDS[k] || (build(), IDS[k]) || {})[mv.id])) return null;
     if (mv.normal) { if (mv.air) return null; const cmd = (mv.stance === 'c' ? 'd' : '') + NK[mv.kind + mv.str], r = N[cmd]; if (!r || r.su[k] == null) return null;
       return { cmd, su: r.su[k], rec: r.rec[k], hit: r.hit[k], ctr: r.ctr[k], blk: r.blk[k], plain: PLAIN[cmd] && !(cmd === 'dK' && k === 'psychic'), nopush: !!NOPUSH[cmd] }; }
     if (!IDS[k]) build(); return IDS[k] && IDS[k][mv.id] || null;
@@ -21440,6 +21448,7 @@ const F171 = (() => {
   return { N, T, IDS, targetOf, apply, build };
 })();
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' ? f.move : null; if (m && !m.f171) { const t = F171.targetOf(f, m), s0 = m.startup, h0 = m.hitFrom, pre0 = f.pre || 0; if (t) F171.apply(f, m, t);
+    if (f) f.lastF171t = m && m.f171t || null; // (what a projectile that outlives its move should be measured by)
     if (t && pre0 > 0 && !f.pre && m.onStart) { f.prevPose = { ...f.pose }; m.onStart(f, other(f)); } // (the wind-up was cut away completely: its start-up hook, which waits for the wind-up to end, runs now)
     if (t && m.id === 'vanishDrop' && f.key === 'ninja' && t.su != null) { // Kuro ← ← + K: its leap is timed frame by frame, so its start-up is played faster (not cut) — the foot still arrives where it did, in fewer frames
       m.startup = s0; if (h0 != null) m.hitFrom = h0; m.speedHold = null; m.speedUp = s0 / Math.max(1, t.su - 2 - f.pre - VD_K); } }
@@ -21474,9 +21483,12 @@ const airBB = (a, mv) => { const S = typeof SPEC !== 'undefined' ? (SPEC[a.ch.lo
   const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf);
   if (r === 'hit' && d.state === 'hitstun' && d.pendingStun > 0 && typeof t.hit === 'number') { const total = Math.max(2, left + t.hit), pend = Math.min(d.pendingStun, Math.max(1, total - 1)); d.pendingStun = pend; d.stun = total - pend; } // (a hit that leaves them stunned — Thunder Ball, Qi Wave: the hit-stun plus the stun after it add up to the gap)
   else if (r === 'hit' && d.state === 'hitstun' && typeof t.hit === 'number' && !a.y) d.stun = Math.max(1, left + t.hit + (d.wasCounter ? (typeof t.ctr === 'number' ? t.ctr - t.hit : counterStunOf(a)) : 0));
-  else if (r === 'block' && d.state === 'blockstun' && t.blk != null && !a.y) { const stall = !mv.guardStalled && !mv.super && !h.proj ? GUARD_STALL : 0; let want = left + stall + t.blk; if (want < 1) { mv.recovery += 1 - want; want = 1; } d.stun = want; }
+  else if (r === 'block' && d.state === 'blockstun' && t.blk != null && (!a.y || t.air)) { const stall = !mv.guardStalled && !mv.super && !h.proj ? GUARD_STALL : 0; let want = left + stall + t.blk; if (want < 1) { mv.recovery += 1 - want; want = 1; } d.stun = want; }
   return r; }; }
 
+// 1.7.1: a projectile that reaches them after its thrower's move is over (a fireball, a plate, a grenade) is guarded by the thrower's numbers: the guard figure counted from the hit, never plus
+{ const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments); const live = a && a.state === 'attack' && a.move && a.move.f171t, t = !live && h && h.proj && a && a.lastF171t;
+  if (t && r === 'block' && d && d.state === 'blockstun' && t.blk != null && !a.y) d.stun = Math.max(1, Math.min(d.stun, t.blk)); return r; }; }
 if (typeof SPEC !== 'undefined') for (const k of Object.keys(SPEC)) { const KA = SPEC[k] && SPEC[k].KA; if (KA) for (const e of ['p0', 'k0', 'p1', 'k1']) if (KA[e]) KA[e].su = e[1] === '1' ? 5 : 4; } // (1.7.1: air normals of the technique-table fighters: 4F for U and J, 5F for I and K)
 // 1.7.1: U and J never run into ↓ + I (as a string or a link): the ↓ + I pressed during a light ground normal is kept and comes out as a separate attack once the light one is over
 { const base = update; update = function (f, o, inp) {
@@ -21497,6 +21509,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '通常技（立ち・しゃがみ）と全キャラの主な特殊技・空中技の「発生・硬直・ヒット・ガード・カウンター」を作り直しました（トレーニングの数字がそのまま新しい値です）',
       '空中通常技は発生が早くなりました（U・J＝4F、I・K＝5F）。空中 ↓＋攻撃は通常の落下速度です',
       '残りの特殊技も、すでに決めた技の並び（同じコマンドの他キャラ・そのキャラの他の技）に合わせて発生・硬直・ガードを揃えました。飛び道具（弱）は14F・硬直0・ガード0・ヒット+4、（強）は18F・硬直0・ガード0・ヒット+12。受け流し・構えは変更なし',
+      '連携（U U、U U U、J Kなど）：軽い段（U・J）は通常技と同じ数字（発生6〜10F・硬直0〜8F・ヒット+2〜+3F・ガード0〜−8F）に統一。重い段・締めの技は打ち上げ／ダウンはそのままで、発生18F以内・硬直22F以内に',
+      '←←＋U の受け流し（テツ・メイ・カッパ・田中・アルドリック）をクロと同じ発生4F・硬直7Fに。ゲージ技・ゲージ0の突進技は変更なし。時間差で届く飛び道具のガードは、投げた技の数字（+なし）で計算',
       '空中技（→→＋I、←←＋K）の発生がクロ・ジェシー以外で1F早かったのを修正（9F／12F、リラ14F／16F、ジェシー12F／14F）。ホーエンのゴーレムの通常技も、I・Kで打ち上がらずヒット硬直になります'
     ] },
     { g: 'クロ（Kuro）', items: [
