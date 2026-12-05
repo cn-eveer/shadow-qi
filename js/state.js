@@ -226,7 +226,7 @@ function tryAttack(f, o, inp, noLight) { // (noLight: anything but a light attac
   return true;
 }
 function startJump(f, inp) {
-  setState(f, 'jump'); f.vy = (f.ch.jumpV || JUMP_V) * JUMP_HIGH * (floodVictim(f) ? 0.8 : 1); f.vx = inp.h * f.ch.jumpX * (f.poisonT > 0 ? 0.7 : 1) * (floodVictim(f) ? 0.8 : 1); f.airAttacked = false; f.airShuri = false; f.jumpSerial = ++serial; f.dj = false;
+  setState(f, 'jump'); f.jumpG = floodVictim(f) ? 0 : JUMP_G; f.vy = (f.ch.jumpV || JUMP_V) * JUMP_HIGH * (floodVictim(f) ? 0.8 : JUMP_S); f.vx = inp.h * f.ch.jumpX * (f.poisonT > 0 ? 0.7 : 1) * (floodVictim(f) ? 0.8 : 1); f.airAttacked = false; f.airShuri = false; f.jumpSerial = ++serial; f.dj = false;
   dustAt(f.x, false);
 }
 function endMove(f) {
@@ -307,7 +307,7 @@ function runMove(f, o, inp) {
   const mv = f.move;
   if (!mv) { setState(f, 'stand'); return; }
   if (f.ch.possess === 'angel' && f.y > 0 && mv.air && f.hitConnected && inp && inp.upPress && !f.dj && f.mf > mv.startup) { // the angel's wings: jump again out of an air attack that hit, and keep the combo going
-    f.move = null; setState(f, 'jump'); f.dj = true; f.vy = 11; f.vx = f.facing * 2; f.flipT = 20; f.airAttacked = false; sfx('rise');
+    f.move = null; setState(f, 'jump'); f.dj = true; f.jumpG = 0; f.vy = 11; f.vx = f.facing * 2; f.flipT = 20; f.airAttacked = false; sfx('rise');
     for (let i = 0; i < 6; i++) parts.push({ type: 'aura', x: f.x + rnd(-20, 20), y: GROUND - f.y - 40, vx: rnd(-1, 1), vy: rnd(0.5, 2), life: 16, max: 16, r: 3, col: '255,248,225' }); return; }
   if (mv.stepIn && f.mf <= mv.startup + (mv.active || 0) && f.y <= 0 && !f.hitConnected && Math.abs(o.x - f.x) > mv.stepIn * f.ch.scale) f.vx = f.facing * (f.key === 'kappa' ? 12 : 9);
   else if (mv.stepIn && !mv.selfMove && f.vx) f.vx = 0; // (the step-in is over — in the air, close enough, or it hit: it stops, instead of carrying him on through them) // (a string's follow-up steps in after them)
@@ -559,10 +559,11 @@ function update(f, o, inp) {
     const hang = f.state === 'knock' && f.floatT > 0 ? (f.floatT--, 0.25) : 1; // held by a juggle hit: they hang in the air for a moment (without rising)
     const jugG = G * (0.62 + 0.04 * Math.min(f.jugMoves || 0, 10)); // the longer the juggle (in attacks), the faster they fall
     const wet = floodOwner(f) && f.state !== 'knock' ? 0.12 : floodVictim(f) && f.state === 'jump' ? 0.64 : 1; // (their jump: about the same height, a quarter slower) // (under the flood: the kappa barely sinks; the others float up and sink back slowly)
-    f.vy -= ((f.state === 'knock' && f.juggle) ? jugG : G) * hang * wet; f.y += f.vy;
+    const jg = f.jumpG && (f.state === 'jump' || (f.state === 'attack' && f.move && f.move.air && f.move.normal)) ? f.jumpG : 1; // (1.7.1: a lower, quicker jump — only the jump itself and the air normals fall harder; juggles and special leaps keep their gravity)
+    f.vy -= ((f.state === 'knock' && f.juggle) ? jugG : G) * hang * wet * jg; f.y += f.vy;
     if (f.y > CEILING) { f.y = CEILING; f.vy = Math.min(f.vy, 0); } // (the top of the screen: nobody is launched out of sight) // launched opponents float a little, like in Tekken
     if (f.state === 'knock' && f.juggle && !f.jugSpent && (f.airT = (f.airT || 0) + 1) > AIR_MAX) { f.jugSpent = true; f.juggle = false; popText(f.x, GROUND - f.y - 200, 'LIFT LIMIT', '205,205,220'); } // no juggle lasts longer than this, whatever is used
-    if (f.y <= 0) { f.y = 0; f.vy = 0; land(f); }
+    if (f.y <= 0) { f.y = 0; f.vy = 0; f.jumpG = 0; land(f); }
   }
   if (f.state === 'attack') capTravel(f);
   f.x += f.vx;
@@ -618,7 +619,7 @@ function pushApart(a, b) {
 // jump speed that way; holding the other way turns them back mid-jump
 const AIR_STEER = { hold: 0.2, let: 0 }; // (let: 0 — with no direction held the jump keeps its momentum; only holding ← or → steers)
 { const base = update; update = function (f, o, inp) {
-    if (f.y > 0 && inp && (f.state === 'jump' || (f.state === 'attack' && f.move && f.move.air && f.move.normal)) && !(f.grabLock > 0) && !floodOwner(f)) {
+    if (f.y > 0 && inp && f.ch.airSteer && (f.state === 'jump' || (f.state === 'attack' && f.move && f.move.air && f.move.normal)) && !(f.grabLock > 0) && !floodOwner(f)) {
       const h = inp.h || 0; f.vx += (h * f.ch.jumpX - f.vx) * (h ? AIR_STEER.hold : AIR_STEER.let); }
     return base.apply(this, arguments);
   }; }

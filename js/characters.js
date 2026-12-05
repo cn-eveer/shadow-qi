@@ -92,7 +92,7 @@ const CHARS = {
     meterCol: ['#14a8c8', '#b4f7ff'], bannerCol: 'rgba(16,150,190,.88)', fxCol: '125,235,255', idle: 'idleT', chargePose: 'charge', winPose: 'win', atkCD: 14, recoverT: 12, hitFx: 'hex',
   },
   staff: {
-    reachAdd: 28, name: 'MEI', title: 'Staff Prodigy', nameJa: 'メイ', titleJa: '棍の天才', dmgMul: 0.88, guardDmgMul: 0.6, slowTech: 4, pushMul: 1.6, prePose: 'chargeB', jugDmg: 1.15, scale: 0.94, walk: 3.6, back: 3.0, jumpX: 4.8, jumpV: 19.5, doubleJump: true,
+    reachAdd: 28, name: 'MEI', title: 'Staff Prodigy', nameJa: 'メイ', titleJa: '棍の天才', dmgMul: 0.88, guardDmgMul: 0.6, slowTech: 4, pushMul: 1.6, prePose: 'chargeB', jugDmg: 1.15, scale: 0.94, walk: 3.6, back: 3.0, jumpX: 4.8, jumpV: 19.5, airSteer: true,
     pDmg: 1.35, kDmg: 1.2, pReach: 1.9, kReach: 1.0, chargeRate: 0.66, auraCol: '255,200,90', fxCol: '255,205,110',
     spBF: { lp: 'staffThrow', hp: 'staffWhirl' }, // ← → + U: Staff Boomerang, ← → + I: Staff Whirlwind
     sp: { fP: 'extendStaff', fPH: 'vaultSmash', fK: 'poleKick', fKH: 'sweepStaff', bP: 'windmill', bPH: 'cloudLeap', bK: 'vaultBack', bKH: 'feint' }, sup: 'greatSage',

@@ -485,7 +485,7 @@ const kuroTechDm = c => { const r = SPEC_DATA.ninja.find(x => x.c === c); return
   const K = isSpec(a) && h && SPEC_SHOT[h.label]; if (K && K.kd === false && h.kd) { arguments[2] = h = { ...h, kd: false }; }
   const r = base.apply(this, arguments);
   if (K) { const mv = a.state === 'attack' && a.move, left = mv && mv.startup < 900 ? Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf) : 0;
-    if (r === 'hit' && d.state === 'hitstun' && K.hit != null) d.stun = Math.max(MIN_HITSTUN, left + K.hit) + (d.wasCounter ? counterStunOf(a) : 0);
+    if (r === 'hit' && d.state === 'hitstun' && K.hit != null) d.stun = Math.max(minHS(mv), left + K.hit) + (d.wasCounter ? counterStunOf(a) : 0);
     if (r === 'block' && d.state === 'blockstun' && K.blk != null) d.stun = Math.max(1, left + K.blk); }
   return r;
 }; }

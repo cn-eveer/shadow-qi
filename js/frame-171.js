@@ -1,0 +1,124 @@
+'use strict';
+/* ================= 1.7.1 frame data =================
+   The designed numbers for the normals and for the techniques that were reworked in 1.7.1, kept in one place and applied on top of every
+   move the moment it starts (a wrapper around startMove, loaded after every fighter's own file). Nothing else in the move definitions is touched.
+   Each entry: su = 発生 (what the training counter shows: the frame the move first hits, counted from the press), rec = 硬直 (frames after the
+   last active frame until he can act), blk = 硬直差 when guarded (the whole gap: how far behind he is), hit = 硬直差 on a hit, ctr = on a counter hit.
+   Guard minus bigger than the recovery: he is held for the difference, only when the move is guarded (fixAdv in hits.js). */
+const F171 = (() => {
+  const ORD = ['brawler', 'kappa', 'ninja', 'salary', 'alchemist', 'staff', 'paladin', 'gunman', 'psychic']; // Tetsu, Kappa, Kuro, Tanaka, Hohen, Mei, Aldric, Jesse, Lyra
+  const by = (a, over) => { const o = {}; ORD.forEach((k, i) => o[k] = a[i]); return Object.assign(o, over || {}); };
+  const all = (v, over) => by(ORD.map(() => v), over);
+  // ---- normals: per command, per fighter ----
+  const N = {
+    U:  { su: by([6, 6, 7, 7, 8, 8, 8, 8, 8]),         rec: all(0, { gunman: 4, psychic: 5 }),  hit: all(2),                       ctr: all(4, { gunman: 2, psychic: 2 }),  blk: all(0, { gunman: -4, psychic: -5 }) },
+    I:  { su: by([9, 9, 10, 10, 11, 11, 11, 11, 11]),  rec: all(3, { gunman: 6, psychic: 7 }),  hit: all(3, { gunman: 2 }),        ctr: all(8, { gunman: 5, psychic: 5 }),  blk: all(-7, { gunman: -9, psychic: -9 }) },
+    J:  { su: by([5, 5, 6, 6, 7, 7, 7, 7, 7]),         rec: all(2, { gunman: 6, psychic: 8 }),  hit: all(2),                       ctr: all(4, { gunman: 2, psychic: 2 }),  blk: all(-1, { gunman: -6, psychic: -8 }) },
+    K:  { su: by([7, 7, 8, 8, 9, 9, 9, 9, 9]),         rec: all(6, { gunman: 10, psychic: 12 }), hit: all(4),                      ctr: all(9, { gunman: 6, psychic: 6 }),  blk: all(-3, { alchemist: -1, gunman: -3, psychic: -5 }) },
+    dU: { su: by([7, 7, 8, 8, 9, 9, 9, 9, null]),      rec: all(3, { gunman: 6 }),              hit: all(3, { gunman: 2 }),        ctr: all(5, { gunman: 2 }),                blk: all(-5, { gunman: -6 }) },
+    dI: { su: by([11, 11, 12, 12, 13, 13, 13, 14, 14]), rec: all(6, { gunman: 10, psychic: 12 }), hit: all('juggle', { psychic: 8 }), ctr: all('juggle', { psychic: 8 }),  blk: all(-11, { alchemist: -10, gunman: -12, psychic: -12 }) },
+    dJ: { su: by([8, 8, 9, 9, 10, 10, 10, 10, 10]),    rec: all(4, { gunman: 7, psychic: 8 }),  hit: all(3),                       ctr: all(5, { gunman: 3, psychic: 3 }),  blk: all(-7, { alchemist: -5, gunman: -7, psychic: -8 }) },
+    dK: { su: by([7, 7, 8, 8, 9, 9, 9, 9, 9]),         rec: all(9, { gunman: 13, psychic: 15 }), hit: all(5, { psychic: 'juggle' }), ctr: all(10, { gunman: 5, psychic: 'juggle' }), blk: all(-11, { gunman: -13, psychic: -15 }) },
+  };
+  // the commands that leave the opponent in hit-stun (no launch, no knockdown): everything but ↓I (a juggle) and Lyra's ↓K (a juggle)
+  const PLAIN = { U: 1, I: 1, J: 1, K: 1, dU: 1, dJ: 1, dK: 1 };
+  const NOPUSH = { U: 1, J: 1, K: 1, dU: 1, dJ: 1, dK: 1, dI: 1 }; // (I alone knocks back, on a hit and on guard; ↓I only on a hit, and it's a juggle)
+  // ---- techniques: per fighter, by input (sp.<key> / bf.<button> / air.ffhp / air.bbhk) ----
+  const T = {
+    ninja: {   // Kuro
+      'sp.bPH': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'sp.fK': { su: 12, rec: 0, blk: 0, hit: 0 },
+      'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'sp.bK': { su: 18, rec: 20, blk: -14 }, 'sp.fPH': { su: 8, rec: 16, blk: -14 }, 'sp.fP': { su: 20, rec: 14, blk: -20 }, 'sp.fKH': { su: 24, rec: 12, blk: -14 } },
+    brawler: { // Tetsu
+      'sp.bPH': { su: 16, rec: 0, blk: 0, hit: 12 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'sp.fKH': { su: 14, rec: 20, blk: -14 }, 'sp.fP': { su: 16, rec: 22, blk: -12 },
+      'sp.bKH': { blk: -18 }, 'sp.fK': { su: 16, rec: 16, blk: -20 } },
+    staff: {   // Mei
+      'sp.bKH': { su: 20, rec: 16, blk: -14 }, 'sp.fPH': { su: 14, rec: 14, blk: -8 }, 'bf.lp': { su: 10, rec: 10, blk: -10 }, 'sp.bPH': { su: 12, rec: 8, blk: -10 },
+      'sp.fP': { su: 20, rec: 20, blk: -20 }, 'sp.bK': { su: 20, rec: 18, blk: -16 } },
+    psychic: { // Lyra
+      'sp.bPH': { su: 16, rec: 16, blk: -16 }, 'sp.fKH': { su: 12 } },
+    paladin: { // Aldric
+      'sp.fP': { su: 16, rec: 16, blk: -14 }, 'sp.fPH': { blk: -18 }, 'sp.fK': { su: 24, rec: 18, blk: -18 } },
+    kappa: {
+      'sp.fPH': { su: 14, rec: 16, blk: -16 }, 'sp.fP': { su: 14, rec: 14, blk: -14 }, 'sp.bPH': { su: 18, rec: 16, blk: -12 }, 'sp.fK': { su: 20, rec: 14, blk: -16 } },
+    gunman: {  // Jesse
+      'sp.bK': { su: 16, rec: 14, blk: -14 }, 'sp.fPH': { su: 12, rec: 18, blk: -18 }, 'bf.hp': { su: 14, rec: 10, blk: -10 }, 'sp.fKH': { su: 14, rec: 10, blk: -10 } },
+    salary: {  // Tanaka
+      'sp.fP': { su: 10, rec: 16, blk: -14 }, 'sp.fKH': { su: 18, rec: 12, blk: -14 }, 'bf.hk': { blk: -18 }, 'sp.fK': { su: 24, rec: 16, blk: -16 } },
+  };
+  // the air techniques (→ → + I and ← ← + K in the air): everyone, then Jesse and Lyra
+  const AIR = { ffhp: { all: { su: 9, rec: 12, blk: -10 }, gunman: { su: 12, rec: 14, blk: -10 }, psychic: { su: 14, rec: 16, blk: -12 } },
+                bbhk: { all: { su: 12, rec: 18, blk: -18 }, gunman: { su: 14, rec: 20, blk: -20 }, psychic: { su: 16, rec: 22, blk: -22 } } };
+  for (const k of ORD) { const t = T[k] = T[k] || {}; t['air.ffhp'] = AIR.ffhp[k] || AIR.ffhp.all; t['air.bbhk'] = AIR.bbhk[k] || AIR.bbhk.all; }
+  // ---- id lookup: which move id each input resolves to, per fighter (built once the characters exist) ----
+  const IDS = {}; // fighter key → move id → entry
+  const build = () => {
+    for (const k of ORD) { const ch = CHARS[k]; if (!ch) continue; const m = IDS[k] = {}, S = SPEC[ch.lookKey || k] || SPEC[k] || {};
+      const put = (inp, id) => { if (id && T[k][inp]) m[id] = T[k][inp]; };
+      for (const [s, id] of Object.entries(ch.sp || {})) put('sp.' + s, id);
+      for (const [s, id] of Object.entries(ch.spBF || {})) put('bf.' + s, id);
+      if (S.airTech) { put('air.ffhp', S.airTech.ffhp); put('air.bbhk', S.airTech.bbhk); }
+      if (k === 'alchemist') { put('air.ffhp', 'alAirBoulder'); put('air.bbhk', 'alAirRain'); } // (Hohen's two stone throws from the air)
+    }
+  };
+  const SU_ADJ = { gunman: 1 }; // (Jesse's bullets leave a frame earlier than the count says)
+  const NK = { p0: 'U', p1: 'I', k0: 'J', k1: 'K' };
+  const keyOf = f => f.key === 'salary' || (f.ch && f.ch.__base && f.ch.__base.key === 'salary') ? 'salary' : f.key;
+  const targetOf = (f, mv) => {
+    const k = keyOf(f); if (!mv || mv.startup >= 900 || mv.held || mv.inString || mv.chainDepth || mv.jug || mv.super || mv.parry) return null;
+    if (mv.normal) { if (mv.air) return null; const cmd = (mv.stance === 'c' ? 'd' : '') + NK[mv.kind + mv.str], r = N[cmd]; if (!r || r.su[k] == null) return null;
+      return { cmd, su: r.su[k], rec: r.rec[k], hit: r.hit[k], ctr: r.ctr[k], blk: r.blk[k], plain: PLAIN[cmd] && !(cmd === 'dK' && k === 'psychic'), nopush: !!NOPUSH[cmd] }; }
+    if (!IDS[k]) build(); return IDS[k] && IDS[k][mv.id] || null;
+  };
+  const apply = (f, mv, t) => {
+    mv.speedUp = 0; f.spdAcc = 0; mv.f171 = true; mv.f171t = t;
+    if (t.su != null) {
+      const now = f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, d = t.su + (t.cmd !== 'dI' && SU_ADJ[keyOf(f)] || 0) - now; // (the training counter reads one more than pre + startup + 1)
+      if (d > 0) f.pre += d;
+      else if (d < 0) { const cut = Math.min(f.pre, -d); f.pre -= cut; const rem = -d - cut; if (rem > 0) { mv.startup = Math.max(1, mv.startup - rem); if (mv.hitFrom != null) mv.hitFrom = Math.max(1, mv.hitFrom - rem); } }
+      if (mv.preTotal != null) mv.preTotal = f.pre; if (mv.tellPre) mv.tellPre = Math.min(mv.tellPre, f.pre); if (mv.antiPre) mv.antiPre = Math.min(mv.antiPre, f.pre);
+    }
+    if (t.rec != null) { mv.recovery = t.rec + 1;  /* (the counter reads one less than the recovery) */ mv.recPlusAmt = 0; mv.fmRec = 0; }
+    if (typeof t.hit === 'number') { mv.minHS = 1; mv.specHit = mv.advHit = mv.hitAdv = t.hit; if (typeof t.ctr === 'number') mv.counterStun = t.ctr - t.hit; }
+    if (t.blk != null) { mv.blockAdv = mv.advBlock = t.blk; mv.noGuardLag = true; f.lastMoveTech = false; }
+    if (t.plain) { mv.launch = false; mv.kd = false; mv.bounce = false; mv.cpLaunch = false; if (mv.shots) mv.shots = mv.shots.map(q => ({ ...q, launch: false, kd: false })); } // (Jesse's bullets carry the launch / knockdown themselves)
+    if (t.nopush) { mv.push = 0; mv.bpush = 0; }
+    if (f.fd && f.fd.mv === mv) { f.fd.su = mv.startup < 900 ? f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 1 : null; f.fd.rec = mv.recovery - 1; } // (the training counter's planned figures)
+  };
+  return { N, T, IDS, targetOf, apply, build };
+})();
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' ? f.move : null; if (m && !m.f171) { const t = F171.targetOf(f, m); if (t) F171.apply(f, m, t); }
+  if (m && f.y > 0 && !m.f171 && !m.f171t && m.id !== 'aMeteor' && (m.normal || AIR_STR.has(m.id)) && !m.f171air) { m.f171air = true; // 1.7.1: air normals come out faster — U and J in 4F, I and K in 5F (as the training counter reads it: tell + start-up + 2)
+    const heavy = m.str === 1 || /^(aKunai|aSpin|airSmash)$/.test(m.id), tgt = heavy ? 5 : 4; m.startup = Math.max(1, tgt - 2 - (f.pre || 0)); }
+  if (m && m.id === 'teleKick' && f.key === 'ninja' && !m.f171hi) { m.f171hi = true; // 1.7.1: Kuro's → → + K Dragon Drop Kick (Sky Drop Kick): he appears much higher and comes down slower, the kick active as he passes their head
+    const T1 = Math.max(24, (m.startup || 22) + (m.active || 11) + 6); // (fixed at the start: a hit shortens the active frames, not the fall)
+    m.onFrame = function (f, o, mf) { f.vx = 0;
+      if (mf === 6) { f.hidden = true; f.invul = 10; puff(f.x, 60); sfx('vanish'); }
+      if (mf === 10) { const side = Math.sign(o.x - f.x) || f.facing, up = o.y > 30 || (o.state === 'knock' && o.juggle); f.move.limbUp = up ? 18 : 6;
+        f.tele = up ? { x1: clamp(o.x - side * 30, WALL_L, WALL_R), x2: clamp(o.x + side * 55, WALL_L, WALL_R), h: CEILING - 20 } : { x1: clamp(o.x - side * 105, WALL_L, WALL_R), x2: clamp(o.x - side * 25, WALL_L, WALL_R), h: 260 };
+        f.x = f.tele.x1; f.y = f.tele.h; f.facing = side; f.hidden = false; f.invul = 0; puff(f.x, f.y + 60); }
+      if (f.tele && mf > 10 && mf < T1) { const e = Math.max(0, (mf - 13) / (T1 - 13)); f.x = lerp(f.tele.x1, f.tele.x2, e); f.y = f.tele.h * (1 - e) + Math.sin((mf - 10) * 0.5) * (e < 0.01 ? 3 : 0); }
+      if (mf === T1) { f.y = 0; dustAt(f.x, false); } }; }
+  return r; }; } // (every move, as it starts: the 1.7.1 numbers go on top of whatever it was given)
+// the gap itself, set last (after every fighter's own hit code has had its say): once a 1.7.1 move hits or is guarded, the defender's stun is set so the
+// two of them are exactly `hit` / `ctr` / `blk` frames apart. A guard minus bigger than the recovery holds the attacker for the difference — on guard only.
+// 1.7.1: the air ← ← + K (every fighter) only knocks down; it bounces them only inside a juggle (they are already launched) or on a counter hit (they were starting something)
+const AIR_STR = new Set(['aPalm', 'aElbow', 'aKunai', 'aSpin', 'airSmash']); // (the air strings of Jesse, Lyra and Kappa)
+const airBB = (a, mv) => { const S = typeof SPEC !== 'undefined' ? (SPEC[a.ch.lookKey || a.key] || SPEC[a.key]) : null; return !!mv && (mv.id === (S && S.airTech && S.airTech.bbhk) || mv.id === 'alAirRain'); };
+{ const base = applyHit; applyHit = function (a, d, h) { const mv = a && a.state === 'attack' && a.move;
+  if (mv && d && h && airBB(a, mv) && (mv.bounce || h.bounce || h.launch)) {
+    const juggled = d.state === 'knock' && d.juggle, counter = d.state === 'attack' && d.move && (d.pre > 0 || d.mf <= d.move.startup);
+    if (!juggled && !counter) { const sv = [mv.bounce, mv.launch]; mv.bounce = false; mv.launch = false; arguments[2] = h = { ...h, bounce: false, launch: false, relaunch: false, kd: true, kdVx: h.kdVx || 3, kdVy: 0 };
+      const r = base.apply(this, arguments); mv.bounce = sv[0]; mv.launch = sv[1]; return r; } }
+  return base.apply(this, arguments); }; }
+{ const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments); const mv = a && a.state === 'attack' && a.move, t = mv && mv.f171t; if (!t || !d || mv.startup >= 900) return r;
+  const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf);
+  if (r === 'hit' && d.state === 'hitstun' && typeof t.hit === 'number' && !a.y) d.stun = Math.max(1, left + t.hit + (d.wasCounter ? (typeof t.ctr === 'number' ? t.ctr - t.hit : counterStunOf(a)) : 0));
+  else if (r === 'block' && d.state === 'blockstun' && t.blk != null && !a.y) { const stall = !mv.guardStalled && !mv.super && !h.proj ? GUARD_STALL : 0; let want = left + stall + t.blk; if (want < 1) { mv.recovery += 1 - want; want = 1; } d.stun = want; }
+  return r; }; }
+
+if (typeof SPEC !== 'undefined') for (const k of Object.keys(SPEC)) { const KA = SPEC[k] && SPEC[k].KA; if (KA) for (const e of ['p0', 'k0', 'p1', 'k1']) if (KA[e]) KA[e].su = e[1] === '1' ? 5 : 4; } // (1.7.1: air normals of the technique-table fighters: 4F for U and J, 5F for I and K)
+// 1.7.1: U and J never run into ↓ + I (as a string or a link): the ↓ + I pressed during a light ground normal is kept and comes out as a separate attack once the light one is over
+{ const base = update; update = function (f, o, inp) {
+  if (f && inp && inp.down && inp.btn === 'hp' && f.state === 'attack' && f.move && f.move.normal && f.move.str === 0 && !f.move.air && f.y <= 0 && !inp.ff && !inp.bb && !inp.sup) {
+    f.recBuf = { inp: { ...inp }, t: game.frame }; arguments[2] = { ...inp, btn: null }; }
+  return base.apply(this, arguments); }; }
