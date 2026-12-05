@@ -14703,9 +14703,11 @@ DEMOS.alchemist = [...ALCHEMIST_DEMOS, ...FUSED_ROUTES]; COMBO_SET.alchemist = A
 { const base = golemHit; golemHit = function (f, o, h, hb, hu) {
     const mv = f.state === 'attack' && f.move;
     if (mv && !mv.air && !mv.jug && !mv.super && f.y <= 0 && (mv.chain || mv.chainDepth) && mv.startup < 900) {
-      const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - f.mf), heavy = mv.str === 1 || h.heavy;
+      let left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - f.mf); const heavy = mv.str === 1 || h.heavy;
       const fin = h.launch || h.kd || h.stunT || h.bounce; // (a finisher that launches, knocks down or stuns keeps its own: those are already minus on a guard)
-      if (!fin) h = { ...h, stun: Math.max(MIN_HITSTUN, left + (heavy ? 3 : 5)), bstun: Math.min(h.bstun != null ? h.bstun : 99, Math.max(4, left + STRING_GUARD_MAX)) };
+      const st = mv.chainDepth && typeof F171 !== 'undefined' && F171.strTarget ? F171.strTarget(f, mv, 'alchemist') : null; // 1.7.1: the longer the string, the more minus on a guard (see frame-171.js); his recovery is stretched to fit it
+      if (st && st.blk != null) { const need = 6 - st.blk; if (left < need) { mv.recovery += need - left; left = need; } h = { ...h, bstun: Math.max(4, left + st.blk - 2) }; /* (two frames of guard-hold follow the block-stun) */ if (!fin) h = { ...h, stun: Math.max(MIN_HITSTUN, left + (heavy ? 3 : 5)) }; }
+      else if (!fin) h = { ...h, stun: Math.max(MIN_HITSTUN, left + (heavy ? 3 : 5)), bstun: Math.min(h.bstun != null ? h.bstun : 99, Math.max(4, left + STRING_GUARD_MAX)) };
     }
     return base.call(this, f, o, h, hb, hu);
   }; }
@@ -21420,7 +21422,9 @@ const F171 = (() => {
   // 1.7.1 strings: the longer the string, the bigger the opening when it is guarded. A light step (U, J) is at least −6 (the 2nd hit), −8 (3rd), −10 (4th), −12 (5th);
   // an I or K step is at least −10 (I) / −12 (K) and 2 more for every hit it comes later. Recovery grows by the same amount, so a miss is punished the same way
   const lightMinus = n => n <= 2 ? -6 : n === 3 ? -8 : n === 4 ? -10 : -12, heavyMinus = (n, kind) => Math.max(-20, (kind === 'p' ? -10 : -12) - 2 * Math.max(0, n - 2));
-  const stringTarget = (f, mv, k) => {
+  const HO_STR = { aU2: ['p', 0], aJ2: ['k', 0], aHam: ['p', 1], aGrab: ['p', 1], aUp: ['p', 1], aVol: ['k', 1], aJF: ['k', 1] }; // (Hohen's steps carry no button of their own: the golem's blows count as I, the stones as K)
+  const stringTarget = (f, mv0, k) => {
+    const ho = k === 'alchemist' && HO_STR[mv0.strKey || mv0.id]; const mv = ho ? Object.assign(Object.create(mv0), { kind: ho[0], str: ho[1] }) : mv0;
     const cmd = (mv.low || mv.stance === 'c' || (typeof heightOfLabel === 'function' && heightOfLabel(k, mv.label) === 'low' || /Sweep|Trip/.test(mv.label || '')) ? 'd' : '') + NK[mv.kind + mv.str], r = N[cmd]; if (!r || r.su[k] == null) return null;
     const n = (mv.chainDepth || 1) + 1, adj = STR_ADJ[k + '.' + mv.strKey] || {}, rowBlk = r.blk[k], rowRec = r.rec[k];
     const blk = Math.min(rowBlk, mv.str === 0 ? lightMinus(n) : heavyMinus(n, mv.kind)) + (adj.blk || 0), rec = rowRec + Math.max(0, Math.abs(blk) - Math.abs(rowBlk)); // (a step that is already more minus than this keeps its row)
@@ -21451,9 +21455,10 @@ const F171 = (() => {
     if (t.nopush) { mv.push = 0; mv.bpush = 0; }
     if (f.fd && f.fd.mv === mv) { f.fd.su = mv.startup < 900 ? f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2 : null; f.fd.rec = mv.recovery - 1; } // (the training counter's planned figures)
   };
-  return { N, T, IDS, targetOf, apply, build };
+  return { N, T, IDS, targetOf, apply, build, strTarget: stringTarget };
 })();
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' ? f.move : null; if (m && !m.f171) { const t = F171.targetOf(f, m), s0 = m.startup, h0 = m.hitFrom, pre0 = f.pre || 0; if (t) F171.apply(f, m, t);
+    if (m && f && f.key === 'alchemist' && m.inString && m.chainDepth && !m.air && !m.jug && !m.super && !m.f171str) { m.f171str = true; const sr = F171.strTarget(f, m, 'alchemist'); if (sr && sr.rec != null) { m.recovery = Math.max(m.recovery, sr.rec + 1); if (/^(aJ2|aVol|aJF)$/.test(m.strKey || m.id) && sr.blk != null) { m.blockAdv = m.advBlock = sr.blk; m.noGuardLag = true; if (m.near) m.near = { ...m.near, blockAdv: sr.blk, advBlock: sr.blk, recovery: Math.max(m.near.recovery || 0, sr.rec + 1), noGuardLag: true }; } } } // 1.7.1: Hohen's chained steps recover as long as everyone's (the guard minus follows in alchemist.js, where the golem's blow lands)
     if (f) f.lastF171t = m && m.f171t || null; // (what a projectile that outlives its move should be measured by)
     if (t && pre0 > 0 && !f.pre && m.onStart) { f.prevPose = { ...f.pose }; m.onStart(f, other(f)); } // (the wind-up was cut away completely: its start-up hook, which waits for the wind-up to end, runs now)
     if (t && m.id === 'vanishDrop' && f.key === 'ninja' && t.su != null) { // Kuro ← ← + K: its leap is timed frame by frame, so its start-up is played faster (not cut) — the foot still arrives where it did, in fewer frames

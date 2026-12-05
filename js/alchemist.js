@@ -972,9 +972,11 @@ DEMOS.alchemist = [...ALCHEMIST_DEMOS, ...FUSED_ROUTES]; COMBO_SET.alchemist = A
 { const base = golemHit; golemHit = function (f, o, h, hb, hu) {
     const mv = f.state === 'attack' && f.move;
     if (mv && !mv.air && !mv.jug && !mv.super && f.y <= 0 && (mv.chain || mv.chainDepth) && mv.startup < 900) {
-      const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - f.mf), heavy = mv.str === 1 || h.heavy;
+      let left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - f.mf); const heavy = mv.str === 1 || h.heavy;
       const fin = h.launch || h.kd || h.stunT || h.bounce; // (a finisher that launches, knocks down or stuns keeps its own: those are already minus on a guard)
-      if (!fin) h = { ...h, stun: Math.max(MIN_HITSTUN, left + (heavy ? 3 : 5)), bstun: Math.min(h.bstun != null ? h.bstun : 99, Math.max(4, left + STRING_GUARD_MAX)) };
+      const st = mv.chainDepth && typeof F171 !== 'undefined' && F171.strTarget ? F171.strTarget(f, mv, 'alchemist') : null; // 1.7.1: the longer the string, the more minus on a guard (see frame-171.js); his recovery is stretched to fit it
+      if (st && st.blk != null) { const need = 6 - st.blk; if (left < need) { mv.recovery += need - left; left = need; } h = { ...h, bstun: Math.max(4, left + st.blk - 2) }; /* (two frames of guard-hold follow the block-stun) */ if (!fin) h = { ...h, stun: Math.max(MIN_HITSTUN, left + (heavy ? 3 : 5)) }; }
+      else if (!fin) h = { ...h, stun: Math.max(MIN_HITSTUN, left + (heavy ? 3 : 5)), bstun: Math.min(h.bstun != null ? h.bstun : 99, Math.max(4, left + STRING_GUARD_MAX)) };
     }
     return base.call(this, f, o, h, hb, hu);
   }; }
