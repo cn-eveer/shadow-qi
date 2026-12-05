@@ -72,7 +72,7 @@ const F171 = (() => {
   const apply = (f, mv, t) => {
     mv.speedUp = 0; f.spdAcc = 0; mv.f171 = true; mv.f171t = t;
     if (t.su != null) {
-      const now = f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, d = t.su + (t.cmd !== 'dI' && SU_ADJ[keyOf(f)] || 0) - now; // (the training counter reads one more than pre + startup + 1)
+      const now = f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, d = t.su + (t.cmd !== 'dI' && SU_ADJ[keyOf(f)] || 0) + (f.y > 0 && keyOf(f) === 'ninja' ? 1 : 0) - now; // (Kuro's air techniques count one frame less than the formula) // (the training counter reads one more than pre + startup + 1)
       if (d > 0) f.pre += d;
       else if (d < 0) { const cut = Math.min(f.pre, -d); f.pre -= cut; const rem = -d - cut; if (rem > 0) { mv.startup = Math.max(1, mv.startup - rem); if (mv.hitFrom != null) mv.hitFrom = Math.max(1, mv.hitFrom - rem); } }
       if (mv.preTotal != null) mv.preTotal = f.pre; if (mv.tellPre) mv.tellPre = Math.min(mv.tellPre, f.pre); if (mv.antiPre) mv.antiPre = Math.min(mv.antiPre, f.pre);
