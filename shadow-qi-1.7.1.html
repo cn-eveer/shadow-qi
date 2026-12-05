@@ -4991,12 +4991,12 @@ const LYRA_DEMOS = [
   { name: '4. Triple Ray: two juggles', cpu: { min: 120, max: 250 }, tail: 'launch, rune burst, Crystal Meteor, trinity burst', ax: 340, bx: 540,
     note: 'The rays stun them (a stun is not a lift). ↓ + K launches; rune burst, then I: Crystal Meteor lifts them again. K: Trinity Burst.',
     steps: [S('← ← + I', 'start', { btn: 'hp', bb: true }), S('↓ + K', 'stun', { btn: 'hk', down: true }), S('U', 'air', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '5. Counter Gravity Well: one juggle', cpu: { counter: true }, tail: 'rune burst, rune chain, trinity burst', ax: 400, bx: 770, vs: 'kappa', dummy: { inp: { btn: 'hp' } }, /* (Kappa's Geyser: slow enough to catch as it starts — Lyra's slower normals need the longer start-up) */
-    note: 'A crushing gravity glyph catches their attack as it starts and launches them. Rune burst, rune chain, trinity burst.',
-    steps: [S('K (counter)', 'counter', { btn: 'hk', cDist: 380 }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '5. Counter Gravity Well: two juggles', cpu: { counter: true }, tail: 'rune burst, rune chain, Crystal Meteor, trinity burst', ax: 400, bx: 770, vs: 'kappa', dummy: { inp: { btn: 'hp' } }, /* (Kappa's Geyser: slow enough to catch as it starts — Lyra's slower normals need the longer start-up) */
-    note: 'Crystals fall on them wherever they are: rune burst, rune chain, then I: Crystal Meteor lifts them again. K: Trinity Burst.',
-    steps: [S('K (counter)', 'counter', { btn: 'hk', cDist: 380 }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('K', 'chain', { btn: 'hk' })] },
+  { name: '5. Counter Gravity Well: stun combo', cpu: { counter: true }, tail: 'triple ray, rune burst, Crystal Meteor', ax: 400, bx: 770, vs: 'kappa', dummy: { inp: { btn: 'hp' } }, /* (Kappa's Geyser: slow enough to catch as it starts — Lyra's slower normals need the longer start-up) */
+    note: 'A crushing gravity glyph catches their attack as it starts (a counter hit, plain: +9 for Lyra). Cancel it into ← ← + I, the Triple Ray, which stuns them; then U, I.',
+    steps: [S('K (counter)', 'counter', { btn: 'hk', cDist: 380 }), S('← ← + I', 'cancel', { btn: 'hp', bb: true }), S('U', 'stun', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' })] },
+  { name: '5. Counter Gravity Well: stun, then a juggle', cpu: { counter: true }, tail: 'triple ray, launch, rune burst, Crystal Meteor, trinity burst', ax: 400, bx: 770, vs: 'kappa', dummy: { inp: { btn: 'hp' } }, /* (Kappa's Geyser: slow enough to catch as it starts — Lyra's slower normals need the longer start-up) */
+    note: 'The counter-hit Gravity Well cancels into the Triple Ray (← ← + I), which stuns them. ↓ + K launches; rune burst, then I: Crystal Meteor lifts them again. K: Trinity Burst.',
+    steps: [S('K (counter)', 'counter', { btn: 'hk', cDist: 380 }), S('← ← + I', 'cancel', { btn: 'hp', bb: true }), S('↓ + K', 'stun', { btn: 'hk', down: true }), S('U', 'air', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '6. Ground trap: one juggle', cpu: { min: 200, max: 430 }, tail: 'rune lattice, psychic lift, rune burst, rune chain, trinity burst', ax: 250, bx: 600,
     note: '← ← + J: a rune lattice forms on the floor halfway between them — whoever stands in it can’t walk or dash for 5 seconds. Psychic Lift, then rune burst, rune chain, trinity burst.',
     steps: [S('← ← + J', 'start', { btn: 'lk', bb: true }), S('→ → + J', 'start', { btn: 'lk', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
@@ -5225,8 +5225,8 @@ const JA_DEMO = {
   '3. Falling Star: two juggles': { n: '3. 落ちる星：2回打ち上げ', tail: '落ちる星、浮遊の紋、霊の紋、力の押し出し', note: '浮遊の紋のあと→→+Iをもう一度：二つ目の星で再バウンド、紋・霊の紋・押し出し。' },
   '4. Triple Ray: one juggle': { n: '4. 三連光線：1回打ち上げ', tail: '打ち上げ、浮遊の紋、霊の紋、力の押し出し', note: '三本の光線を同時に放ち、三本目で気絶（打ち上げに数えない）。←←+Iのあと↓+K、紋・霊の紋・押し出し。' },
   '4. Triple Ray: two juggles': { n: '4. 三連光線：2回打ち上げ', tail: '打ち上げ、昇る星、空中の紋、空中押し出し', note: '三連光線で気絶、↓+K、浮遊の紋、昇る星で再び持ち上げ、ジャンプして空中の紋・空中押し出し。' },
-  '5. Counter Gravity Well: one juggle': { n: '5. カウンター重力井戸：1回打ち上げ', tail: '浮遊の紋、霊の紋、力の押し出し', note: '重力の紋が相手の技の出がかりを押し潰して打ち上げ。紋・霊の紋・押し出し。' },
-  '5. Counter Gravity Well: two juggles': { n: '5. カウンター重力井戸：2回打ち上げ', tail: '空中の紋、念動流星、力の押し出し', note: '浮遊の紋、ジャンプして空中の紋、↓+Kの念動流星で再バウンド、押し出し。' },
+  '5. Counter Gravity Well: stun combo': { n: '5. カウンター重力井戸：気絶コンボ', tail: '三連光線、浮遊の紋、念動流星', note: '重力の紋が相手の技の出がかりを押し潰す（カウンターは通常ヒット：リラは+9）。←←+Iの三連光線にキャンセルして気絶させ、U、I。' },
+  '5. Counter Gravity Well: stun, then a juggle': { n: '5. カウンター重力井戸：気絶から打ち上げ', tail: '三連光線、打ち上げ、浮遊の紋、念動流星、力の押し出し', note: 'カウンターの重力井戸を←←+Iの三連光線にキャンセルして気絶させ、↓+Kで打ち上げ。浮遊の紋、I：念動流星でもう一度浮かせ、K：力の押し出し。' },
   '6. Ground trap: one juggle': { n: '6. 強オーブ：1回打ち上げ', tail: 'オーブ光線、浮遊の紋、霊の紋、力の押し出し', note: '←←+Jで強オーブを3つ召喚。次の攻撃ごとに1つが光線を放つ。念動浮上、紋・霊の紋・押し出し。' },
   '6. Air trap: two juggles': { n: '6. 長オーブ：2回打ち上げ', tail: 'オーブ光線、昇る星、浮遊の紋、霊の紋、力の押し出し', note: '←←+Kで長持ちするオーブを5つ召喚し、攻撃のたびに光線。念動浮上、紋、昇る星、紋・霊の紋・押し出し。' }
 };
@@ -5609,8 +5609,8 @@ function comboStep(f, o, steps, st, out) {
   }
   else if (s.when === 'air' && o.state === 'knock' && o.juggle) { // chase a launched opponent: dash if they're far
     if (dist > (f.key === 'psychic' ? LYRA_RANGE - 40 : f.key === 'gunman' || (f.key === 'alchemist' && !f.ch.fused) || s.inp.noChase ? 330 : demoClose(f, o, 100)) && free) { if (dist > 120) out.dashTap = 1; else out.h = fwd; return out; } // (Lyra casts from where she stands)
-    const Fh = s.btn === 'lp' || s.btn === 'lk' ? 10 : 15, yF = o.y + o.vy * Fh - 0.5 * G * 0.62 * Fh * Fh; // where they'll be when the attack (wind-up included) lands
-    go = (free && o.vy < 4 && (o.y < 150 || (o.vy < 0 && yF < 90))) || canCancel; // (a slower attack starts sooner as they fall from high up) juggle attacks reach up high; wait until they stop shooting upward
+    const Fh = s.inp.fh || (s.btn === 'lp' || s.btn === 'lk' ? 10 : 15), yF = o.y + o.vy * Fh - 0.5 * G * 0.62 * Fh * Fh; // where they'll be when the attack (wind-up included) lands
+    go = s.inp.yMax != null ? (free && o.vy <= 0 && o.y < s.inp.yMax) || (canCancel && o.y < s.inp.yMax) /* (a fast low blow: wait until they've fallen to its height) */ : (free && o.vy < 4 && (o.y < 150 || (o.vy < 0 && yF < 90))) || canCancel; // (a slower attack starts sooner as they fall from high up) juggle attacks reach up high; wait until they stop shooting upward
   } else if (s.when === 'counter') {
     go = free && o.state === 'attack' && o.move && o.mf <= o.move.startup && dist < (s.inp.cDist || 130);
   } else if (s.when === 'jump') {
@@ -5710,7 +5710,7 @@ function drawDemo() {
   const who = fighters[0].ch.name[0] + fighters[0].ch.name.slice(1).toLowerCase();
   const pun = game.demoSet === 'punish';
   ctx.fillText(L(`${who} ${pun ? 'punish sample' : 'sample combo'} ${game.demoIdx + 1} of ${curDemos().length}`, `${nm(fighters[0].ch)}の${pun ? '反撃見本' : 'コンボ見本'} ${game.demoIdx + 1}/${curDemos().length}`), x, y + 8);
-  ctx.font = `17px ${HUD}`; ctx.fillStyle = '#ffd27a'; ctx.fillText(L(d.name.toUpperCase(), (JA_DEMO[d.name] || {}).n || d.name), x, y + 24);
+  ctx.font = `17px ${HUD}`; ctx.fillStyle = '#ffd27a'; ctx.fillText(L(d.name.toUpperCase(), (d.ja || JA_DEMO[d.name] || {}).n || d.name), x, y + 24);
   ctx.font = "700 15px 'Rajdhani', 'Segoe UI', system-ui, sans-serif";
   const pad = 9, gap = 16, ws = d.steps.map(s => ctx.measureText(s.key).width + pad * 2);
   const total = ws.reduce((p, q) => p + q, 0) + gap * (ws.length - 1);
@@ -16161,7 +16161,7 @@ const KJ_LAUNCH = 13, KJ_HOLD = 3, KJ_LIMIT = 8, KLAUNCH_REC = 6;
 // in his own juggle, his jump goes to where they are, not over them
 { const base = startJump; startJump = function (f, inp) {
   const r = base.apply(this, arguments), o = other(f);
-  if (isSpec(f) && o && o.kJug && o.state === 'knock' && o.juggle) { const top = Math.max(40, o.y + 25); f.vy = Math.sqrt(2 * G * top); const t = f.vy / G, dx = o.x - f.x; f.vx = Math.sign(dx) * Math.min(6, Math.max(0, Math.abs(dx) - 40) / Math.max(1, t)); }
+  if (isSpec(f) && o && o.kJug && o.state === 'knock' && o.juggle) { const top = Math.max(40, o.y + 25); const gj = G * (f.jumpG || 1); /* (1.7.1: the jump's own, stronger gravity) */ f.vy = Math.sqrt(2 * gj * top); const t = f.vy / gj, dx = o.x - f.x; f.vx = Math.sign(dx) * Math.min(6, Math.max(0, Math.abs(dx) - 40) / Math.max(1, t)); }
   return r;
 }; }
 // the page's Chip, Meter and Starter columns
@@ -17582,7 +17582,7 @@ const ALDRIC_COMBOS = [
   { name: '14. Shield Throw', cpu: { min: 150, max: 420 }, tail: 'shield jab, shield bash', ax: 420, bx: 500,
     note: '← → + I: the shield is flung out spinning. Follow in with U, U.',
     steps: [S('← → + I', 'start', { btn: 'hp', bf: true }), S('U', 'link', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' })] },
-  { name: '15. Rising Parry', cpu: { parry: true }, tail: 'rising strike, blade lift, sword lift, Cross of Judgement', ax: 400, bx: 500, dummy: { at: 2, inp: { btn: 'lk' } },
+  { name: '15. Rising Parry', cpu: { parry: true }, tail: 'rising strike, blade lift, sword lift, Cross of Judgement', ax: 400, bx: 500, dummy: { at: 5, inp: { btn: 'lk' } },
     note: '← ← + K: crouch and parry their low kick from the 8th frame, then strike up under them: it launches. U, U, K.',
     steps: [S('← ← + K', 'start', { btn: 'hk', bb: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '16. Riposte Parry', cpu: { parry: true }, tail: 'riposte', ax: 400, bx: 500, dummy: { at: 0, inp: { btn: 'hp' } },
@@ -18528,7 +18528,7 @@ JA_SUPER['RAPIDS RAKE'] = '急流の爪'; JA_SUPER['TORRENT FURY'] = '激流の�
     { name: '14. Dish Throw', cpu: { min: 150, max: 420 }, tail: 'claw jab, backhand claw', ax: 420, bx: 500, steps: [sc('← → + U', 'start', { btn: 'lp', bf: true }), sc('U', 'link', { btn: 'lp' }), sc('U', 'chain', { btn: 'lp' })] },
     { name: '15. Water Bubble stun', cpu: { min: 160, max: 420 }, tail: 'stun, surfacing rake, rake lift, shell cannonball', ax: 300, bx: 520, steps: [sc('← → + I', 'start', { btn: 'hp', bf: true }), sc('↓ + I', 'stun', { btn: 'hp', down: true }), ...J1] },
     { name: '16. Shell Parry', cpu: { parry: true }, tail: 'shell bump', ax: 400, bx: 500, dummy: { at: 2, inp: { btn: 'hp' } }, steps: [sc('← ← + U', 'start', { btn: 'lp', bb: true })] },
-    { name: '17. Shell Spin Dash', cpu: { parry: true }, tail: 'spin dash punish, rake lift, beak peck, shell cannonball', ax: 380, bx: 490, dummy: { at: 30, inp: { btn: 'hp' } }, steps: [sc('← ← + I', 'start', { btn: 'hp', bb: true }), ...J1] },
+    { name: '17. Shell Spin Dash', cpu: { parry: true }, tail: 'spin dash punish, rake lift, beak peck, shell cannonball', ax: 380, bx: 490, dummy: { at: 13, inp: { btn: 'hp' } }, steps: [sc('← ← + I', 'start', { btn: 'hp', bb: true }), ...J1] },
     { name: '18. Shell Guard', cpu: { parry: true }, tail: 'shell spin', ax: 430, bx: 500, dummy: { at: 12, inp: { btn: 'lk', down: true } }, steps: [sc('← ← + J', 'start', { btn: 'lk', bb: true })] },
     { name: '19. Shell Charge', cpu: { min: 0, max: 260 }, tail: 'rake lift, beak peck, shell cannonball', ax: 340, bx: 520, steps: [sc('↓ + P + K', 'start', { btn: 'hp', sup: true, down: true }), ...J1] },
     { name: '20. High Tide', cpu: { min: 0, max: 110, meter: true }, tail: 'beak snap, rapids rake', ax: 380, bx: 470, aMeter: 300,
@@ -19121,6 +19121,35 @@ DEMOS.salary = SALARY_DEMOS; COMBO_SET.salary = SALARY_DEMOS.filter(d => d.vs !=
     "25. Mid-combo: Normal → Angel → Devil": { n: "25. コンボ中に切り替え：通常 → 天使 → 悪魔", tail: '', note: "U, U, I, →→+J, ←←+I, I, →→+J, ←←+K, I, →→+I。形態を切り替えるたび（←←+Iで天使、←←+Kで悪魔）に打ち上げ・バウンドの数が0に戻るので、このコンボは打ち上げ3回・バウンド3回（各形態で1回ずつ）。" },
   }); }
 
+// 1.7.1: the possession samples checked again against the new frame data (found by search: every step lands). ↓ + K is a fast low blow now, so those steps wait until they have fallen to its height;
+// a light normal no longer links into ↓ + I, so the samples carry on with the strings and cancels that do connect
+{ const FIX = {
+    "3. Briefcase Smash": [["→ → + I", 'start', { btn: "hp", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 100 }], ["→ → + U", 'cancel', { btn: "lp", ff: true }], ["↓ + K", 'cancel', { btn: "hk", down: true }]],
+    "4. Overtime Uppercut": [["↓ + I", 'start', { btn: "hp", down: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 100 }], ["→ → + U", 'cancel', { btn: "lp", ff: true }], ["↓ + K", 'cancel', { btn: "hk", down: true }]],
+    "5. Briefcase Trip": [["↓ + K", 'start', { btn: "hk", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["U", 'air', { btn: "lp" }], ["U", 'air', { btn: "lp" }]],
+    "6. Briefcase Swing": [["I", 'start', { btn: "hp" }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["U", 'air', { btn: "lp" }], ["U", 'air', { btn: "lp" }]],
+    "8. Angel: Halo Fist": [["W", 'start', { btn: "hp", bb: true }], ["→ → + I", 'start', { btn: "hp", ff: true }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 70 }], ["J", 'cancel', { btn: "lk" }]],
+    "9. Angel: Dogeza Uppercut": [["W", 'start', { btn: "hp", bb: true }], ["← → + K", 'start', { btn: "hk", bf: true }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 70 }], ["J", 'cancel', { btn: "lk" }]],
+    "10. Angel: Holy Ascension": [["W", 'start', { btn: "hp", bb: true }], ["→ → + K", 'start', { btn: "hk", ff: true }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 70 }], ["J", 'cancel', { btn: "lk" }]],
+    "11. Angel: Rising Halo": [["W", 'start', { btn: "hp", bb: true }], ["↓ + I", 'start', { btn: "hp", down: true }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 70 }], ["J", 'cancel', { btn: "lk" }]],
+    "12. Angel: Wing Sweep": [["W", 'start', { btn: "hp", bb: true }], ["↓ + K", 'start', { btn: "hk", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["U", 'air', { btn: "lp" }], ["U", 'air', { btn: "lp" }]],
+    "13. Angel: Halo Swing": [["W", 'start', { btn: "hp", bb: true }], ["I", 'start', { btn: "hp" }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["U", 'air', { btn: "lp" }], ["U", 'air', { btn: "lp" }]],
+    "14. Angel: Angel Glide": [["W", 'start', { btn: "hp", bb: true }], ["→ → + J", 'start', { btn: "lk", ff: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["U", 'air', { btn: "lp" }], ["U", 'air', { btn: "lp" }]],
+    "15. Devil: Horn Charge": [["W", 'start', { btn: "hk", bb: true }], ["K", 'start', { btn: "hk" }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true }], ["→ → + I", 'air', { btn: "hp", ff: true }], ["↓ + I", 'start', { btn: "hp", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }]],
+    "16. Devil: Pitchfork Rise": [["W", 'start', { btn: "hk", bb: true }], ["↓ + I", 'start', { btn: "hp", down: true }], ["↓ + K", 'air', { btn: "hk", down: true }], ["→ → + I", 'air', { btn: "hp", ff: true }], ["↓ + I", 'start', { btn: "hp", down: true }], ["→ → + I", 'cancel', { btn: "hp", ff: true }]],
+    "17. Devil: Dogeza Uppercut": [["W", 'start', { btn: "hk", bb: true }], ["← → + K", 'start', { btn: "hk", bf: true }], ["↓ + K", 'air', { btn: "hk", down: true }], ["→ → + I", 'air', { btn: "hp", ff: true }], ["↓ + I", 'start', { btn: "hp", down: true }], ["→ → + I", 'cancel', { btn: "hp", ff: true }]],
+    "18. Devil: Tail Sweep": [["W", 'start', { btn: "hk", bb: true }], ["↓ + K", 'start', { btn: "hk", down: true }], ["→ → + I", 'cancel', { btn: "hp", ff: true }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["↓ + K", 'air', { btn: "hk", down: true }], ["→ → + I", 'start', { btn: "hp", ff: true }]],
+    "19. Devil: Hellfire Geyser": [["W", 'start', { btn: "hk", bb: true }], ["→ → + K", 'start', { btn: "hk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true }], ["→ → + I", 'air', { btn: "hp", ff: true }], ["↓ + I", 'start', { btn: "hp", down: true }], ["→ → + I", 'cancel', { btn: "hp", ff: true }]],
+    "20. Devil: Tail Lash": [["W", 'start', { btn: "hk", bb: true }], ["→ → + J", 'start', { btn: "lk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true }], ["→ → + I", 'air', { btn: "hp", ff: true }], ["↓ + I", 'start', { btn: "hp", down: true }], ["→ → + I", 'cancel', { btn: "hp", ff: true }]],
+    "21. Devil: Hell Hook": [["W", 'start', { btn: "hk", bb: true }], ["I", 'start', { btn: "hp" }], ["→ → + I", 'cancel', { btn: "hp", ff: true }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["↓ + K", 'air', { btn: "hk", down: true }], ["→ → + I", 'start', { btn: "hp", ff: true }]],
+  };
+  const tok = s => s.key.replace(/ /g, ''), seq = st => st.filter(s => s.key !== 'W').map(tok).join(', ');
+  for (const [nm, arr] of Object.entries(FIX)) { const d = SALARY_DEMOS.find(x => x.name === nm); if (!d) continue;
+    d.steps = arr.map(a => S(a[0], a[1], a[2])); const q = seq(d.steps), ja = JA_DEMO[nm];
+    if (/ then /.test(d.note)) d.note = d.note.replace(/ then [^.]+\./, ' then ' + q + '.'); else d.note = d.note.replace(/^[^:]+: /, q + ': ');
+    if (ja && /のあと /.test(ja.note)) ja.note = ja.note.replace(/のあと [^。]+。/, 'のあと ' + q + '。'); else if (ja) ja.note = ja.note.replace(/^[^：]+：/, q + '：'); }
+}
+
 // ---------- the CPU's Tanaka: a nervous office worker who answers first, flings paper from range and rushes in when he has to ----------
 // parries when a blow is starting (the Angel's Ward), and the angel or the devil called from afar, the card and the stapler from range, the paper cut, the smash,
 // the slide or the kick to close in, and a jump now and then for the air techniques
@@ -19444,7 +19473,7 @@ Object.assign(POSES, {
   kmMVaultK: P(-30, 150,160, 130,150, 100,30, 130,60), kmMLow: P(60, 70,30, 50,30, 100,-30, 20,-100),
 });
 // a keyframed pose through a super: [wind-up, strike] per hit (the strike lands on the hit's frame), the original run-in before the first wind-up
-function kmKeys(mv, H, pairs, tail) { const k = [];
+function kmSeqKeys(mv, H, pairs, tail) { const k = [];
   pairs.forEach(([w, s], i) => { const u = H[i].su - 1; k.push([u - 3, w], [u, s], [u + Math.max(1, H[i].act - 2), s]); }); if (tail) k.push([H[H.length - 1].su + H[H.length - 1].act + 4, tail]); return k; }
 function kmPose(f, mf, keys, orig) { const k0 = keys[0][0];
   if (mf < k0 - 2) return orig ? orig(f, mf) : null; if (mf > keys[keys.length - 1][0] + 1) return orig ? orig(f, mf) : null;
@@ -19492,7 +19521,7 @@ const kmHitAt = (H, mf) => { for (let i = 0; i < H.length; i++) if (mf === H[i].
       rot = (f2, mf) => { for (let i = 0; i < n; i++) if (mf >= u(i) - 4 && mf <= u(i) + 5) return F(f2) * [0, 0.1, 0.1, 0.22, 0, 0.15, -0.3, 0.2, 0.22, -0.15, 0.1, -0.3][i] * Math.sin(Math.PI * clamp((mf - u(i) + 4) / 9, 0, 1)); return 0; };
       dx = (f2, mf) => F(f2) * (mf >= u(0) ? 14 * Math.sin((mf - u(0)) * 0.3) : 0); hitFx = (i, f2) => { burst(f2.x + F(f2) * 90, hy(f2) + (i % 2 ? 50 : -10), '255,240,190', i === n - 1 ? 8 : 1); if (i === n - 1) game.shake = Math.max(game.shake, 12); }; break;
   }
-  const keys = kmKeys(mv, H, pairs, tail); mv.poseFn = (f2, mf) => kmPose(f2, mf, keys, pf0); mv.kSpinH = (f2, mf) => spin(mf); mv.kRot = (f2, mf) => rot(f2, mf);
+  const keys = kmSeqKeys(mv, H, pairs, tail); mv.poseFn = (f2, mf) => kmPose(f2, mf, keys, pf0); mv.kSpinH = (f2, mf) => spin(mf); mv.kRot = (f2, mf) => rot(f2, mf);
   mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); f2.animDX = mf > end + 6 ? 0 : dx(f2, mf) * (mf > end ? Math.max(0, 1 - (mf - end) / 6) : 1);
     const i = kmHitAt(H, mf + 1); if (i >= 0) hitFx(i, f2); // (the blow's flash as it lands)
     if (f2.key === 'ninja' && mf % 2 === 0 && mf >= 3 && mf < end) { (f2.kmGhost = f2.kmGhost || []).unshift({ x: f2.x + (f2.animDX || 0), p: f2.pose, y: f2.y, sp: mv.kSpinH(f2, mf) }); f2.kmGhost.length = Math.min(f2.kmGhost.length, 3); } // (shadows left behind)
@@ -19692,7 +19721,7 @@ if (SPEC.ninja) Object.assign(SPEC.ninja.HT, { 'Dragon Drop Kick': 'ovh', 'Drago
    game's demo steps; they replace these three fighters' old string combos and punish samples. */
 const SPEC_COMBOS = {
   ninja: [ // Kuro: strings, his techniques' follow-ups, launches and bounces into juggles, the tackle, supers
-  { type: 'Links', n: 'Jab confirm', tier: 'Short · weak', bars: '0', steps: [{ r: 'U' }, { r: 'U, U, K', h: 0, k: 'link' }, { r: 'U, U, K', h: 1, k: 'string' }, { r: 'U, U, K', h: 2, k: 'string' }] },
+  { type: 'Links', n: 'Jab confirm', tier: 'Short · weak', bars: '0', steps: [{ r: 'U, U, K', h: 0 }, { r: 'U, U, K', h: 1, k: 'string' }, { r: 'U, U, K', h: 2, k: 'string' }] },
   { type: 'Links', n: 'Jab links into the tackle', tier: 'Short · medium', bars: '0', steps: [{ r: 'U' }, { r: 'U', k: 'link' }, { r: '↓ + U', k: 'link' }, { r: '↓ + Punch + Kick', k: 'scancel' }, { r: 'U, U, U', h: 0, k: 'juggle' }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Cancels', n: 'Ox charge → Snake Strike', tier: 'Short · medium', bars: '0', steps: [{ r: '→ → + J, U', h: 0 }, { r: '→ → + J, U', h: 1, k: 'string' }] },
   { type: 'Cancels', n: 'Ox charge → Hound Bite Cut', tier: 'Short · medium', bars: '0', steps: [{ r: '→ → + J, I', h: 0 }, { r: '→ → + J, I', h: 1, k: 'string' }] },
@@ -19709,7 +19738,7 @@ const SPEC_COMBOS = {
   { type: 'Cancels', n: 'Cross-up punish', tier: 'Short · strong', bars: '2', steps: [{ r: 'I, I', h: 0 }, { r: 'I, I', h: 1, k: 'string' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
   { type: 'Juggles', n: 'Air chain: lights recover in the air', tier: 'Medium · long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) J', k: 'airchain' }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Juggles', n: 'Heavy air normal ends the chain (lands first)', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) I', k: 'airchain' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
-  { type: 'Counter', n: 'Counter-hit Horse Hoof Kick link', tier: 'Medium · strong', bars: '0', ch: 'CH', steps: [{ r: 'K' }, { r: 'U', k: 'link' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
+  { type: 'Counter', n: 'Counter-hit Horse Hoof Kick link', tier: 'Medium · strong', bars: '0', ch: 'CH', steps: [{ r: 'K' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Counter', n: 'Punish counter → uppercut juggle', tier: 'Long · strong', bars: '0', ch: 'PC', steps: [{ r: 'I' }, { r: '↓ + I', k: 'link' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Counter', n: 'Sheep Wool Counter (parry) → Lv2', tier: 'Short · strong', bars: '2', steps: [{ r: '← ← + U' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
   { type: 'Juggles', n: 'Tackle launch → flurry', tier: 'Medium', bars: '0', steps: [{ r: '↓ + Punch + Kick' }, { r: 'U, U, U', h: 0, k: 'juggle' }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
@@ -19717,7 +19746,7 @@ const SPEC_COMBOS = {
   brawler: [ // Tetsu: strong normals and strings, armor approaches, the tackle, Rising Fist juggles
   { type: 'Links', n: 'Jab confirm', tier: 'Short · weak', bars: '0', steps: [{ r: 'U' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }] },
   { type: 'Links', n: 'Jab links into the tackle', tier: 'Short · medium', bars: '0', steps: [{ r: 'U' }, { r: 'U', k: 'link' }, { r: '↓ + U', k: 'link' }, { r: '↓ + Punch + Kick', k: 'scancel' }] },
-  { type: 'Links', n: 'Jump-in links into launcher', tier: 'Long · strong', bars: '0', steps: [{ r: '(in air) K', jumpIn: true }, { r: 'U', k: 'link' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
+  { type: 'Links', n: 'Jump-in links into launcher', tier: 'Long · strong', bars: '0', steps: [{ r: '(in air) K', jumpIn: true }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Cancels', n: 'Low confirm into the tackle', tier: 'Short · medium', bars: '0', steps: [{ r: '↓ + J' }, { r: '↓ + Punch + Kick', k: 'scancel' }] },
   { type: 'Cancels', n: 'Bread and butter', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I', k: 'tcancel' }] },
   { type: 'Cancels', n: 'Palm into Qi Wave', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '← ← + I', k: 'tcancel' }] },
@@ -19726,7 +19755,7 @@ const SPEC_COMBOS = {
   { type: 'Juggles', n: 'Rising Fist air chain', tier: 'Medium · long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) J', k: 'airchain' }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Juggles', n: 'Meteor Fist into Lv3', tier: 'Medium · strongest', bars: '3', steps: [{ r: 'K' }, { r: '→ → + U', k: 'tcancel' }, { r: '→ → + Punch + Kick', k: 'juggle' }] },
   { type: 'Juggles', n: 'Wall carry (near the wall)', tier: 'Long · strongest', bars: '3', wall: true, steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }, { r: '→ → + Punch + Kick', k: 'scancel' }] },
-  { type: 'Counter', n: 'Counter-hit Axe Kick link', tier: 'Medium · strong', bars: '0', ch: 'CH', steps: [{ r: 'K' }, { r: 'U', k: 'link' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
+  { type: 'Counter', n: 'Counter-hit Axe Kick link', tier: 'Medium · strong', bars: '0', ch: 'CH', steps: [{ r: 'K' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Counter', n: 'Punish counter → Rising Fist', tier: 'Long · strong', bars: '0', ch: 'PC', steps: [{ r: 'I' }, { r: '↓ + I', k: 'link' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Counter', n: 'Push Parry → Lv2', tier: 'Short · strong', bars: '2', steps: [{ r: '← ← + U' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
   { type: 'Cancels', n: 'Axe Kick into Drive Palm', tier: 'Short · medium', bars: '0', steps: [{ r: 'K' }, { r: '→ → + I', k: 'tcancel' }] },
@@ -19739,8 +19768,8 @@ const SPEC_COMBOS = {
   { type: 'Juggles', n: 'Tackle launch → Rising Fist', tier: 'Medium', bars: '0', steps: [{ r: '↓ + Punch + Kick' }, { r: '↓ + I', k: 'juggle' }] },
 ],
   staff: [ // Mei: long reach, the staff ram and sweep, anti-airs and cloud juggles
-  { type: 'Links', n: 'Tap confirm into Cloud Launcher', tier: 'Short · weak', bars: '0', steps: [{ r: 'U' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }] },
-  { type: 'Links', n: 'Tap links into the staff ram', tier: 'Short · medium', bars: '0', steps: [{ r: 'U' }, { r: 'U', k: 'link' }, { r: '↓ + U', k: 'link' }, { r: '↓ + Punch + Kick', k: 'scancel' }] },
+  { type: 'Links', n: 'Tap confirm into Cloud Launcher', tier: 'Short · weak', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
+  { type: 'Links', n: 'Tap links into the staff ram', tier: 'Short · medium', bars: '0', steps: [{ r: 'U' }, { r: '↓ + Punch + Kick', k: 'scancel' }] },
   { type: 'Links', n: 'Cloud Launcher confirm', tier: 'Medium', bars: '0', steps: [{ r: 'U' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Cancels', n: 'Low confirm into the staff ram', tier: 'Short · medium', bars: '0', steps: [{ r: '↓ + J' }, { r: '↓ + Punch + Kick', k: 'scancel' }] },
   { type: 'Cancels', n: 'Long Thrust into Cloud Rush', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }] },
@@ -19752,7 +19781,7 @@ const SPEC_COMBOS = {
   { type: 'Juggles', n: 'Long Thrust into Lv3', tier: 'Medium · strongest', bars: '3', steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }, { r: '→ → + Punch + Kick', k: 'juggle' }] },
   { type: 'Juggles', n: 'Cloud Rush launcher into Lv3', tier: 'Medium · strongest', bars: '3', steps: [{ r: 'K' }, { r: '→ → + U', k: 'tcancel' }, { r: '→ → + Punch + Kick', k: 'juggle' }] },
   { type: 'Juggles', n: 'Long 2-bar finisher', tier: 'Long · strong', bars: '2', steps: [{ r: 'I' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
-  { type: 'Counter', n: 'Counter-hit Long Thrust link', tier: 'Medium · strong', bars: '0', ch: 'CH', steps: [{ r: 'I' }, { r: 'U', k: 'link' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }] },
+  { type: 'Counter', n: 'Counter-hit Long Thrust link', tier: 'Medium · strong', bars: '0', ch: 'CH', steps: [{ r: 'I' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }] },
   { type: 'Counter', n: 'Punish counter → Rising Staff', tier: 'Long · strong', bars: '0', ch: 'PC', steps: [{ r: 'I' }, { r: '↓ + I', k: 'link' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Counter', n: 'Whirling Guard → Lv2', tier: 'Short · strong', bars: '2', steps: [{ r: '← ← + U' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
   { type: 'Cancels', n: 'Long Thrust into the sliding sweep', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + J', k: 'tcancel' }] },
@@ -19822,7 +19851,7 @@ function specDemo(key, c, i) {
   if (c.wall) { d.ax = 760; d.bx = 840; }
   if (c.ch) { d.vs = 'kappa'; d.dummy = { inp: { btn: 'hp', bf: true } }; /* (Kappa's Water Bubble: a slow throw to counter) */ if (c.ch === 'PC') d.ax = 425;
     const r0 = rowOf(first), su = r0 && r0.hits[0].su; if (su > 16) { steps[0].when = 'start'; d.dummy = { seq: [[su - (key === 'staff' ? 3 : 7), { btn: 'hp' }]] }; } } // (Mei moves through her startup: they start a little later) // (a slow starter: it's out first and they attack into it)
-  if (c.steps[0].jumpIn) { d.ax = 206; d.bx = 470; }
+  if (c.steps[0].jumpIn) { d.ax = 280; d.bx = 470; } // (1.7.1: the lower jump carries him less far across the floor)
   if (first === '← ← + U') { d.bx = 470; d.dummy = { seq: [10, 11, 12, 13, 14, 15, 16].map(t => [t, { btn: 'lp' }]) }; } // (the jab, pressed over a few frames: a single-frame press can land on a frame they can't act)
   if (first === '← → + U') { d.bx = 455; steps[1] = S(steps[1].key, 'punish', { ...steps[1].inp, reach: 70 }); } // (the blast pushes them out of reach: dash in, then the jab)
   return d;
@@ -19850,36 +19879,36 @@ function specDemo(key, c, i) {
 
 // The longest sample of each fighter (the ninth): two lifts and two bounces, the most a combo allows. Built from the steps of the fighter's own samples, so the timing is theirs.
 const LONGEST = {
-  ninja: [['→ → + K', 'start'], ['U', 'air'], ['↓ + I', 'linkBuf'], ['U', 'air'], ['↓ + I', 'linkBuf'], ['W', 'jump'], ['I', 'airChain'], ['← ← + K', 'cancel']],
-  brawler: [['↓ + I', 'start'], ['← ← + K', 'cancel'], ['↓ + I', 'air'], ['W', 'jump'], ['J', 'airChain'], ['← ← + K', 'cancel'], ['↓ + I', 'air'], ['← ← + Punch + Kick', 'cancel']],
-  staff: [['K', 'start'], ['K', 'chain'], ['↓ + I', 'linkBuf'], ['← ← + K', 'cancel'], ['U', 'air'], ['I', 'chain'], ['↓ + I', 'linkBuf']],
+  ninja: [["→ → + K", 'start', { btn: "hk", ff: true }], ["U", 'air', { btn: "lp" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["K", 'air', { btn: "hk" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["W", 'jump', { up: true }], ["I", 'airChain', { btn: "hp" }], ["← ← + K", 'cancel', { btn: "hk", bb: true }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
+  brawler: [["↓ + I", 'start', { btn: "hp", down: true }], ["← ← + K", 'cancel', { btn: "hk", bb: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["I", 'air', { btn: "hp" }], ["J", 'chain', { btn: "lk" }], ["U", 'air', { btn: "lp" }], ["↓ + I", 'air', { btn: "hp", down: true }], ["← ← + Punch + Kick", 'cancel', { btn: "hp", sup: true, bb: true }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
+  staff: [["K", 'start', { btn: "hk" }], ["K", 'chain', { btn: "hk" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["← ← + K", 'air', { btn: "hk", bb: true }], ["U", 'air', { btn: "lp" }], ["I", 'air', { btn: "hp" }], ["U", 'air', { btn: "lp" }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
   psychic: [['↓ + K', 'start'], ['→ → + I', 'cancel'], ['U', 'air'], ['→ → + I', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
   paladin: [['→ → + J', 'start'], ['U', 'air'], ['I', 'chain'], ['↓ + I', 'chain'], ['→ → + K', 'cancel'], ['U', 'air'], ['U', 'chain']],
   kappa: [['→ → + K', 'start'], ['U', 'air'], ['I', 'chain'], ['← ← + K', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
   gunman: [['↓ + I', 'start'], ['W', 'jump'], ['U', 'airHit'], ['← ← + K', 'cancel'], ['↓ + I', 'start'], ['W', 'jump'], ['U', 'airHit'], ['← ← + K', 'cancel']],
 };
 const LONGEST_TXT = { // [EN note, JA note] — the order of the keys is on the card; the name and the numbers are set below
-  ninja: ['Dragon Drop Kick bounces them, then two uppercut lifts in the air, and the Rabbit Back-flip bounces them again.', '龍落としでバウンド、アッパーで2回打ち上げ、最後に兎宙返りでもう一度バウンド。'],
-  brawler: ['Rising Fist lifts, Cyclone Lariat bounces, Rising Fist lifts again, an air chain, the Lariat bounces once more and the Lv2 ends it.', '浮上拳で打ち上げ、旋風ラリアットでバウンド、もう一度打ち上げ、空中連携、再びバウンドしてLv2で締める。'],
-  staff: ['Axe Combo bounce, Rising Staff lifts, a juggle, another lift, the Cloud Rising Upper bounces, then the staff ram.', '連撃でバウンド、昇り棍で打ち上げ、追撃、もう一度打ち上げ、雲昇棍でバウンド、最後に棍の突進。'],
+  ninja: ['Dragon Drop Kick bounces them, a juggle hit, an uppercut lift, another juggle hit, a second uppercut lift, and the Rabbit Back-flip bounces them again.', '龍落としでバウンド、追撃、アッパーで打ち上げ、追撃、もう一度打ち上げ、最後に兎宙返りでもう一度バウンド。'],
+  brawler: ['Rising Fist lifts, Cyclone Lariat bounces, Rising Fist lifts again, a juggle (I, J, U), one more Rising Fist and the Lv2 ends it.', '浮上拳で打ち上げ、旋風ラリアットでバウンド、もう一度打ち上げ、追撃（I、J、U）、さらに浮上拳、最後にLv2で締める。'],
+  staff: ['Axe Combo (K, K), Rising Staff lifts them, Cloud Rising Upper bounces them in the air, then the juggle carries on: U, I, U.', '連撃（K、K）から昇り棍で打ち上げ、空中で雲昇棍でバウンド、さらに追撃のU、I、U。'],
   psychic: ['Glyph Trip lifts, Falling Star bounces, a juggle, a second Falling Star bounces, another lift, and the string ends it.', '躓きの紋で打ち上げ、落ちる星でバウンド、追撃、二つ目の落ちる星でバウンド、もう一度打ち上げて連携で締める。'],
   paladin: ['Crouching Slash lifts, Heaven’s Rise and Low Cleave lift again, the Crusader Leap bounces, a juggle, and the low string ends it.', 'しゃがみ斬りで打ち上げ、昇天と下段大斬りで打ち上げ、聖戦の跳躍でバウンド、追撃、下段連携で締める。'],
   kappa: ['Pounce bounces, the Geyser Hop lifts, the Geyser bounces them again, a juggle, another lift and the beak ends it.', '飛びかかりでバウンド、間欠泉跳びで打ち上げ、間欠泉でもう一度バウンド、追撃、打ち上げてくちばしで締める。'],
   gunman: ['Sky Shot lifts, Ricochet Dive bounces them, Sky Shot lifts them again and a second Ricochet Dive bounces them.', 'スカイショットで打ち上げ、跳弾ダイブでバウンド、もう一度スカイショットで打ち上げ、跳弾ダイブで二度目のバウンド。'],
 };
 for (const key of Object.keys(LONGEST)) { const all = (DEMOS[key] || []).filter(d => d.vs !== 'self'), steps = [];
-  for (const [k, w] of LONGEST[key]) { let st = null; for (const d of all) { st = d.steps.find(x => x.key === k && x.when === w); if (st) break; } if (!st) { console.warn('longest step missing', key, k, w); steps.length = 0; break; } steps.push(st); }
+  for (const [k, w, inp] of LONGEST[key]) { let st = inp ? S(k, w, inp) : null; if (!st) for (const d of all) { st = d.steps.find(x => x.key === k && x.when === w); if (st) break; } if (!st) { console.warn('longest step missing', key, k, w); steps.length = 0; break; } steps.push(st); }
   if (!steps.length) continue;
   const ref = all.find(d => d.steps[0].key === steps[0].key && d.steps[0].when === steps[0].when), nm = 'Longest: two lifts and two bounces', t = LONGEST_TXT[key];
   const d = { ...ref, name: nm, steps, note: t[0], tail: LONGEST[key].map(q => q[0]).filter((q, i, a) => a.indexOf(q) === i && q !== 'W').join(', ') };
-  Object.defineProperty(JA_DEMO, nm, { value: { n: '最長コンボ：打ち上げ2回＋バウンド2回', tail: d.tail, note: t[1] }, configurable: true, enumerable: true, writable: true });
+  d.ja = { n: '最長コンボ：打ち上げ2回＋バウンド2回', tail: d.tail, note: t[1] }; // (per fighter: the name is shared, so the Japanese text rides on the sample itself)
   COMBO_SET[key].push(d); }
 
 const COMBO_PICK = {
   ninja: ["1. Jab confirm", "3. Ox charge → Snake Strike", "5. Dragon bounce → Rat Dash Kick → flurry", "10. Thunder stun → heavy confirm", "12. String launcher → bound", "13. Uppercut launcher → air slash", "18. Counter-hit Horse Hoof Kick link", "19. Punish counter → uppercut juggle", "Longest: two lifts and two bounces", "14. DP into Lv3"],
   brawler: ["1. Jab confirm", "3. Jump-in links into launcher", "4. Low confirm into the tackle", "5. Bread and butter", "6. Palm into Qi Wave", "8. Rising Fist juggle", "12. Counter-hit Axe Kick link", "13. Punish counter → Rising Fist", "Longest: two lifts and two bounces", "10. Meteor Fist into Lv3"],
   staff: ["1. Tap confirm into Cloud Launcher", "2. Tap links into the staff ram", "4. Low confirm into the staff ram", "5. Long Thrust into Cloud Rush", "8. Rising Staff juggle", "14. Counter-hit Long Thrust link", "15. Punish counter → Rising Staff", "9. Rising Staff air chain", "Longest: two lifts and two bounces", "12. Cloud Rush launcher into Lv3"],
-  psychic: ["Lyra string: launcher", "1. Glyph Trip: two juggles", "2. Psychic Lift: two juggles", "3. Falling Star: two juggles", "4. Triple Ray: two juggles", "5. Counter Gravity Well: two juggles", "6. Ground trap: one juggle", "8. Staff Ram: launch", "Longest: two lifts and two bounces", "11. Crystal Storm: Lv3"],
+  psychic: ["Lyra string: launcher", "1. Glyph Trip: two juggles", "2. Psychic Lift: two juggles", "3. Falling Star: two juggles", "4. Triple Ray: two juggles", "5. Counter Gravity Well: stun, then a juggle", "6. Ground trap: one juggle", "8. Staff Ram: launch", "Longest: two lifts and two bounces", "11. Crystal Storm: Lv3"],
   paladin: ["1. Five-hit string", "2. Heaven’s Rise launcher", "3. Low Cleave launcher", "7. Judgement Thrust", "9. Crusader Leap", "11. Heavy Cleave into Judgement Thrust", "15. Rising Parry", "17. Bulwark Parry", "Longest: two lifts and two bounces", "23. Heavy Cleave into Sanctuary"],
   kappa: ["1. Whirlpool string: five hits", "2. Rising Geyser launcher", "5. Low string: Belly Trip", "8. Pounce bounces", "12. Beak Snap into Pounce", "15. Water Bubble stun", "17. Shell Spin Dash", "28. Shell Drop bounces", "Longest: two lifts and two bounces", "23. Belly Slide into Torrent Fury"],
   salary: ["1. Five-hit paperwork string", "2. Promotion launcher", "3. Briefcase Smash", "4. Overtime Uppercut", "5. Briefcase Trip", "6. Briefcase Swing", "23. Grab", "8. Angel: Halo Fist", "9. Angel: Dogeza Uppercut", "10. Angel: Holy Ascension", "11. Angel: Rising Halo", "12. Angel: Wing Sweep", "13. Angel: Halo Swing", "14. Angel: Angel Glide", "15. Devil: Horn Charge", "16. Devil: Pitchfork Rise", "17. Devil: Dogeza Uppercut", "18. Devil: Tail Sweep", "19. Devil: Hellfire Geyser", "20. Devil: Tail Lash", "21. Devil: Hell Hook", "22. Mid-combo: Normal → Angel", "23. Mid-combo: Normal → Devil", "24. Mid-combo: Angel → Devil", "25. Mid-combo: Normal → Angel → Devil"], // (25: seven normal, seven angel, seven devil, four that change form in the combo)
@@ -19888,7 +19917,7 @@ const COMBO_PICK = {
 { const renumber = (nm, i) => /^\d+\.\s/.test(nm) ? nm.replace(/^\d+\.\s/, (i + 1) + '. ') : (i + 1) + '. ' + nm, renamed = {};
   for (const key of Object.keys(COMBO_PICK)) { const all = COMBO_SET[key] || [], list = [];
     COMBO_PICK[key].forEach((old, i) => { const d = all.find(x => x.name === old); if (!d) { console.warn('combo sample missing', key, old); return; }
-      const nm = renumber(old, list.length), ja = JA_DEMO[old]; if (ja) { try { Object.defineProperty(JA_DEMO, nm, { value: { ...ja, n: ja.n ? renumber(ja.n, list.length) : ja.n }, configurable: true, enumerable: true, writable: true }); } catch (e) { console.warn('JA name', nm, e.message); } }
+      const nm = renumber(old, list.length), ja = JA_DEMO[old]; if (d.ja) { d.ja = { ...d.ja, n: renumber(d.ja.n, list.length) }; const lj = d.ja; try { Object.defineProperty(JA_DEMO, nm, { get() { const c = (typeof fighters !== 'undefined' && fighters[0] && fighters[0].key) || (typeof game !== 'undefined' && game.p1Char); const x = (COMBO_SET[c] || []).find(q => q.name === nm); return (x && x.ja) || lj; }, configurable: true, enumerable: true }); } catch (e) { console.warn('JA name', nm, e.message); } } else if (ja) { try { Object.defineProperty(JA_DEMO, nm, { value: { ...ja, n: ja.n ? renumber(ja.n, list.length) : ja.n }, configurable: true, enumerable: true, writable: true }); } catch (e) { console.warn('JA name', nm, e.message); } }
       renamed[key + '|' + old] = nm; d.name = nm; list.push(d); });
     COMBO_SET[key] = list; }
   const OPEN = { psychic: '11. Crystal Storm: Lv3', kappa: '23. Belly Slide into Torrent Fury', gunman: '14. Quick Draw into Bullet Hail', paladin: '23. Heavy Cleave into Sanctuary', salary: '25. Mid-combo: Normal → Angel → Devil' }; // (the reel's clips whose sample is no longer in the ten: the nearest one that is)
@@ -21396,7 +21425,8 @@ const F171 = (() => {
   };
   return { N, T, IDS, targetOf, apply, build };
 })();
-{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' ? f.move : null; if (m && !m.f171) { const t = F171.targetOf(f, m), s0 = m.startup, h0 = m.hitFrom; if (t) F171.apply(f, m, t);
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' ? f.move : null; if (m && !m.f171) { const t = F171.targetOf(f, m), s0 = m.startup, h0 = m.hitFrom, pre0 = f.pre || 0; if (t) F171.apply(f, m, t);
+    if (t && pre0 > 0 && !f.pre && m.onStart) { f.prevPose = { ...f.pose }; m.onStart(f, other(f)); } // (the wind-up was cut away completely: its start-up hook, which waits for the wind-up to end, runs now)
     if (t && m.id === 'vanishDrop' && f.key === 'ninja' && t.su != null) { // Kuro ← ← + K: its leap is timed frame by frame, so its start-up is played faster (not cut) — the foot still arrives where it did, in fewer frames
       m.startup = s0; if (h0 != null) m.hitFrom = h0; m.speedHold = null; m.speedUp = s0 / Math.max(1, t.su - 2 - f.pre - VD_K); } }
   if (m && f.y > 0 && !m.f171 && !m.f171t && m.id !== 'aMeteor' && (m.normal || AIR_STR.has(m.id)) && !m.f171air) { m.f171air = true; // 1.7.1: air normals come out faster — U and J in 4F, I and K in 5F (as the training counter reads it: tell + start-up + 2)
@@ -21416,7 +21446,7 @@ const F171 = (() => {
 // 1.7.1: the air ← ← + K (every fighter) only knocks down; it bounces them only inside a juggle (they are already launched) or on a counter hit (they were starting something)
 const VD_K = 0; // (fine tuning of Kuro's ← ← + K start-up)
 const AIR_STR = new Set(['aPalm', 'aElbow', 'aKunai', 'aSpin', 'airSmash']); // (the air strings of Jesse, Lyra and Kappa)
-const airBB = (a, mv) => { const S = typeof SPEC !== 'undefined' ? (SPEC[a.ch.lookKey || a.key] || SPEC[a.key]) : null; return !!mv && (mv.id === (S && S.airTech && S.airTech.bbhk) || mv.id === 'alAirRain'); };
+const airBB = (a, mv) => { const S = typeof SPEC !== 'undefined' ? (SPEC[a.ch.lookKey || a.key] || SPEC[a.key]) : null; return !!mv && !!mv.id && (mv.id === (S && S.airTech && S.airTech.bbhk) || mv.id === 'alAirRain'); }; // (a move with no id is none of them: Hohen's golem blows have none, and undefined === undefined would strip their launch)
 { const base = applyHit; applyHit = function (a, d, h) { const mv = a && a.state === 'attack' && a.move;
   if (mv && d && h && airBB(a, mv) && (mv.bounce || h.bounce || h.launch)) {
     const juggled = d.state === 'knock' && d.juggle, counter = d.state === 'attack' && d.move && (d.pre > 0 || d.mf <= d.move.startup);
@@ -21461,7 +21491,9 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'カウンターは「相手が攻撃を出しかけ（発生の間）」のときだけ。歩き・ステップ・回復中はカウンターになりません',
       '後ろ歩きはガードできます。バックステップ中はガードできません。前歩き・前ステップ中は攻撃を受けます',
       '空中 ←←＋K は、ダウンさせるだけです。バウンドするのは追撃中かカウンターのときだけ',
-      'クロ →→＋K（龍落とし）：ずっと高い位置に現れ、ゆっくり落ちてきます'
+      'クロ →→＋K（龍落とし）：ずっと高い位置に現れ、ゆっくり落ちてきます',
+      'コンボ見本を新しいフレームデータに合わせて見直しました（つなぎは連携に変更、カウンターや受け流しの相手の攻撃タイミング、飛び込みの間合いを調整。ライラのカウンターは気絶コンボに）',
+      'クロ・テツ・メイのLv3（3ゲージ）技を出すとエラーになる不具合を修正しました'
     ] }
   ] },
   { v: '1.7.0', date: '2026-12-04', notes: [
@@ -22606,7 +22638,7 @@ function moveListOf(ch) {
   out.splice(at < 0 ? out.length : at, 0, ...strs);
   return out;
 }
-const comboListOf = ch => (COMBO_SET[ch] || []).map(d => ({ name: L(d.name, (JA_DEMO[d.name] || {}).n || d.name), keys: d.steps.map(s => s.key) })); // (the same combos as the sample combos)
+const comboListOf = ch => (COMBO_SET[ch] || []).map(d => ({ name: L(d.name, (d.ja || JA_DEMO[d.name] || {}).n || d.name), keys: d.steps.map(s => s.key) })); // (the same combos as the sample combos)
 function stepMoveList(d) {
   const tab = game.listTab || 'moves', n = tab === 'combos' ? comboListOf(fighters[0].key).length : tab === 'opp' ? repMoves.length : tlistMoves.length; if (!n) return;
   if (tab === 'combos') tcomboIdx = (tcomboIdx + d + n) % n; else if (tab === 'opp') { game.repIdx = ((game.repIdx || 0) + d + n) % n; setRepeat(); } else tlistIdx = (tlistIdx + d + n) % n;

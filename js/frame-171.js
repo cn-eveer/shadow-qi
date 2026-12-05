@@ -88,7 +88,8 @@ const F171 = (() => {
   };
   return { N, T, IDS, targetOf, apply, build };
 })();
-{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' ? f.move : null; if (m && !m.f171) { const t = F171.targetOf(f, m), s0 = m.startup, h0 = m.hitFrom; if (t) F171.apply(f, m, t);
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' ? f.move : null; if (m && !m.f171) { const t = F171.targetOf(f, m), s0 = m.startup, h0 = m.hitFrom, pre0 = f.pre || 0; if (t) F171.apply(f, m, t);
+    if (t && pre0 > 0 && !f.pre && m.onStart) { f.prevPose = { ...f.pose }; m.onStart(f, other(f)); } // (the wind-up was cut away completely: its start-up hook, which waits for the wind-up to end, runs now)
     if (t && m.id === 'vanishDrop' && f.key === 'ninja' && t.su != null) { // Kuro ← ← + K: its leap is timed frame by frame, so its start-up is played faster (not cut) — the foot still arrives where it did, in fewer frames
       m.startup = s0; if (h0 != null) m.hitFrom = h0; m.speedHold = null; m.speedUp = s0 / Math.max(1, t.su - 2 - f.pre - VD_K); } }
   if (m && f.y > 0 && !m.f171 && !m.f171t && m.id !== 'aMeteor' && (m.normal || AIR_STR.has(m.id)) && !m.f171air) { m.f171air = true; // 1.7.1: air normals come out faster — U and J in 4F, I and K in 5F (as the training counter reads it: tell + start-up + 2)
@@ -108,7 +109,7 @@ const F171 = (() => {
 // 1.7.1: the air ← ← + K (every fighter) only knocks down; it bounces them only inside a juggle (they are already launched) or on a counter hit (they were starting something)
 const VD_K = 0; // (fine tuning of Kuro's ← ← + K start-up)
 const AIR_STR = new Set(['aPalm', 'aElbow', 'aKunai', 'aSpin', 'airSmash']); // (the air strings of Jesse, Lyra and Kappa)
-const airBB = (a, mv) => { const S = typeof SPEC !== 'undefined' ? (SPEC[a.ch.lookKey || a.key] || SPEC[a.key]) : null; return !!mv && (mv.id === (S && S.airTech && S.airTech.bbhk) || mv.id === 'alAirRain'); };
+const airBB = (a, mv) => { const S = typeof SPEC !== 'undefined' ? (SPEC[a.ch.lookKey || a.key] || SPEC[a.key]) : null; return !!mv && !!mv.id && (mv.id === (S && S.airTech && S.airTech.bbhk) || mv.id === 'alAirRain'); }; // (a move with no id is none of them: Hohen's golem blows have none, and undefined === undefined would strip their launch)
 { const base = applyHit; applyHit = function (a, d, h) { const mv = a && a.state === 'attack' && a.move;
   if (mv && d && h && airBB(a, mv) && (mv.bounce || h.bounce || h.launch)) {
     const juggled = d.state === 'knock' && d.juggle, counter = d.state === 'attack' && d.move && (d.pre > 0 || d.mf <= d.move.startup);

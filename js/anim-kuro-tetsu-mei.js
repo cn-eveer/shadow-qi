@@ -26,7 +26,7 @@ Object.assign(POSES, {
   kmMVaultK: P(-30, 150,160, 130,150, 100,30, 130,60), kmMLow: P(60, 70,30, 50,30, 100,-30, 20,-100),
 });
 // a keyframed pose through a super: [wind-up, strike] per hit (the strike lands on the hit's frame), the original run-in before the first wind-up
-function kmKeys(mv, H, pairs, tail) { const k = [];
+function kmSeqKeys(mv, H, pairs, tail) { const k = [];
   pairs.forEach(([w, s], i) => { const u = H[i].su - 1; k.push([u - 3, w], [u, s], [u + Math.max(1, H[i].act - 2), s]); }); if (tail) k.push([H[H.length - 1].su + H[H.length - 1].act + 4, tail]); return k; }
 function kmPose(f, mf, keys, orig) { const k0 = keys[0][0];
   if (mf < k0 - 2) return orig ? orig(f, mf) : null; if (mf > keys[keys.length - 1][0] + 1) return orig ? orig(f, mf) : null;
@@ -74,7 +74,7 @@ const kmHitAt = (H, mf) => { for (let i = 0; i < H.length; i++) if (mf === H[i].
       rot = (f2, mf) => { for (let i = 0; i < n; i++) if (mf >= u(i) - 4 && mf <= u(i) + 5) return F(f2) * [0, 0.1, 0.1, 0.22, 0, 0.15, -0.3, 0.2, 0.22, -0.15, 0.1, -0.3][i] * Math.sin(Math.PI * clamp((mf - u(i) + 4) / 9, 0, 1)); return 0; };
       dx = (f2, mf) => F(f2) * (mf >= u(0) ? 14 * Math.sin((mf - u(0)) * 0.3) : 0); hitFx = (i, f2) => { burst(f2.x + F(f2) * 90, hy(f2) + (i % 2 ? 50 : -10), '255,240,190', i === n - 1 ? 8 : 1); if (i === n - 1) game.shake = Math.max(game.shake, 12); }; break;
   }
-  const keys = kmKeys(mv, H, pairs, tail); mv.poseFn = (f2, mf) => kmPose(f2, mf, keys, pf0); mv.kSpinH = (f2, mf) => spin(mf); mv.kRot = (f2, mf) => rot(f2, mf);
+  const keys = kmSeqKeys(mv, H, pairs, tail); mv.poseFn = (f2, mf) => kmPose(f2, mf, keys, pf0); mv.kSpinH = (f2, mf) => spin(mf); mv.kRot = (f2, mf) => rot(f2, mf);
   mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); f2.animDX = mf > end + 6 ? 0 : dx(f2, mf) * (mf > end ? Math.max(0, 1 - (mf - end) / 6) : 1);
     const i = kmHitAt(H, mf + 1); if (i >= 0) hitFx(i, f2); // (the blow's flash as it lands)
     if (f2.key === 'ninja' && mf % 2 === 0 && mf >= 3 && mf < end) { (f2.kmGhost = f2.kmGhost || []).unshift({ x: f2.x + (f2.animDX || 0), p: f2.pose, y: f2.y, sp: mv.kSpinH(f2, mf) }); f2.kmGhost.length = Math.min(f2.kmGhost.length, 3); } // (shadows left behind)

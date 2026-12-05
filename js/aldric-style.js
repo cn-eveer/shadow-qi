@@ -369,7 +369,7 @@ const ALDRIC_COMBOS = [
   { name: '14. Shield Throw', cpu: { min: 150, max: 420 }, tail: 'shield jab, shield bash', ax: 420, bx: 500,
     note: '← → + I: the shield is flung out spinning. Follow in with U, U.',
     steps: [S('← → + I', 'start', { btn: 'hp', bf: true }), S('U', 'link', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' })] },
-  { name: '15. Rising Parry', cpu: { parry: true }, tail: 'rising strike, blade lift, sword lift, Cross of Judgement', ax: 400, bx: 500, dummy: { at: 2, inp: { btn: 'lk' } },
+  { name: '15. Rising Parry', cpu: { parry: true }, tail: 'rising strike, blade lift, sword lift, Cross of Judgement', ax: 400, bx: 500, dummy: { at: 5, inp: { btn: 'lk' } },
     note: '← ← + K: crouch and parry their low kick from the 8th frame, then strike up under them: it launches. U, U, K.',
     steps: [S('← ← + K', 'start', { btn: 'hk', bb: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '16. Riposte Parry', cpu: { parry: true }, tail: 'riposte', ax: 400, bx: 500, dummy: { at: 0, inp: { btn: 'hp' } },

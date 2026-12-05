@@ -552,7 +552,7 @@ const KJ_LAUNCH = 13, KJ_HOLD = 3, KJ_LIMIT = 8, KLAUNCH_REC = 6;
 // in his own juggle, his jump goes to where they are, not over them
 { const base = startJump; startJump = function (f, inp) {
   const r = base.apply(this, arguments), o = other(f);
-  if (isSpec(f) && o && o.kJug && o.state === 'knock' && o.juggle) { const top = Math.max(40, o.y + 25); f.vy = Math.sqrt(2 * G * top); const t = f.vy / G, dx = o.x - f.x; f.vx = Math.sign(dx) * Math.min(6, Math.max(0, Math.abs(dx) - 40) / Math.max(1, t)); }
+  if (isSpec(f) && o && o.kJug && o.state === 'knock' && o.juggle) { const top = Math.max(40, o.y + 25); const gj = G * (f.jumpG || 1); /* (1.7.1: the jump's own, stronger gravity) */ f.vy = Math.sqrt(2 * gj * top); const t = f.vy / gj, dx = o.x - f.x; f.vx = Math.sign(dx) * Math.min(6, Math.max(0, Math.abs(dx) - 40) / Math.max(1, t)); }
   return r;
 }; }
 // the page's Chip, Meter and Starter columns

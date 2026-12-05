@@ -498,6 +498,35 @@ DEMOS.salary = SALARY_DEMOS; COMBO_SET.salary = SALARY_DEMOS.filter(d => d.vs !=
     "25. Mid-combo: Normal → Angel → Devil": { n: "25. コンボ中に切り替え：通常 → 天使 → 悪魔", tail: '', note: "U, U, I, →→+J, ←←+I, I, →→+J, ←←+K, I, →→+I。形態を切り替えるたび（←←+Iで天使、←←+Kで悪魔）に打ち上げ・バウンドの数が0に戻るので、このコンボは打ち上げ3回・バウンド3回（各形態で1回ずつ）。" },
   }); }
 
+// 1.7.1: the possession samples checked again against the new frame data (found by search: every step lands). ↓ + K is a fast low blow now, so those steps wait until they have fallen to its height;
+// a light normal no longer links into ↓ + I, so the samples carry on with the strings and cancels that do connect
+{ const FIX = {
+    "3. Briefcase Smash": [["→ → + I", 'start', { btn: "hp", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 100 }], ["→ → + U", 'cancel', { btn: "lp", ff: true }], ["↓ + K", 'cancel', { btn: "hk", down: true }]],
+    "4. Overtime Uppercut": [["↓ + I", 'start', { btn: "hp", down: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 100 }], ["→ → + U", 'cancel', { btn: "lp", ff: true }], ["↓ + K", 'cancel', { btn: "hk", down: true }]],
+    "5. Briefcase Trip": [["↓ + K", 'start', { btn: "hk", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["U", 'air', { btn: "lp" }], ["U", 'air', { btn: "lp" }]],
+    "6. Briefcase Swing": [["I", 'start', { btn: "hp" }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["U", 'air', { btn: "lp" }], ["U", 'air', { btn: "lp" }]],
+    "8. Angel: Halo Fist": [["W", 'start', { btn: "hp", bb: true }], ["→ → + I", 'start', { btn: "hp", ff: true }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 70 }], ["J", 'cancel', { btn: "lk" }]],
+    "9. Angel: Dogeza Uppercut": [["W", 'start', { btn: "hp", bb: true }], ["← → + K", 'start', { btn: "hk", bf: true }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 70 }], ["J", 'cancel', { btn: "lk" }]],
+    "10. Angel: Holy Ascension": [["W", 'start', { btn: "hp", bb: true }], ["→ → + K", 'start', { btn: "hk", ff: true }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 70 }], ["J", 'cancel', { btn: "lk" }]],
+    "11. Angel: Rising Halo": [["W", 'start', { btn: "hp", bb: true }], ["↓ + I", 'start', { btn: "hp", down: true }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 70 }], ["J", 'cancel', { btn: "lk" }]],
+    "12. Angel: Wing Sweep": [["W", 'start', { btn: "hp", bb: true }], ["↓ + K", 'start', { btn: "hk", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["U", 'air', { btn: "lp" }], ["U", 'air', { btn: "lp" }]],
+    "13. Angel: Halo Swing": [["W", 'start', { btn: "hp", bb: true }], ["I", 'start', { btn: "hp" }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["U", 'air', { btn: "lp" }], ["U", 'air', { btn: "lp" }]],
+    "14. Angel: Angel Glide": [["W", 'start', { btn: "hp", bb: true }], ["→ → + J", 'start', { btn: "lk", ff: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["U", 'air', { btn: "lp" }], ["U", 'air', { btn: "lp" }]],
+    "15. Devil: Horn Charge": [["W", 'start', { btn: "hk", bb: true }], ["K", 'start', { btn: "hk" }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true }], ["→ → + I", 'air', { btn: "hp", ff: true }], ["↓ + I", 'start', { btn: "hp", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }]],
+    "16. Devil: Pitchfork Rise": [["W", 'start', { btn: "hk", bb: true }], ["↓ + I", 'start', { btn: "hp", down: true }], ["↓ + K", 'air', { btn: "hk", down: true }], ["→ → + I", 'air', { btn: "hp", ff: true }], ["↓ + I", 'start', { btn: "hp", down: true }], ["→ → + I", 'cancel', { btn: "hp", ff: true }]],
+    "17. Devil: Dogeza Uppercut": [["W", 'start', { btn: "hk", bb: true }], ["← → + K", 'start', { btn: "hk", bf: true }], ["↓ + K", 'air', { btn: "hk", down: true }], ["→ → + I", 'air', { btn: "hp", ff: true }], ["↓ + I", 'start', { btn: "hp", down: true }], ["→ → + I", 'cancel', { btn: "hp", ff: true }]],
+    "18. Devil: Tail Sweep": [["W", 'start', { btn: "hk", bb: true }], ["↓ + K", 'start', { btn: "hk", down: true }], ["→ → + I", 'cancel', { btn: "hp", ff: true }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["↓ + K", 'air', { btn: "hk", down: true }], ["→ → + I", 'start', { btn: "hp", ff: true }]],
+    "19. Devil: Hellfire Geyser": [["W", 'start', { btn: "hk", bb: true }], ["→ → + K", 'start', { btn: "hk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true }], ["→ → + I", 'air', { btn: "hp", ff: true }], ["↓ + I", 'start', { btn: "hp", down: true }], ["→ → + I", 'cancel', { btn: "hp", ff: true }]],
+    "20. Devil: Tail Lash": [["W", 'start', { btn: "hk", bb: true }], ["→ → + J", 'start', { btn: "lk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true }], ["→ → + I", 'air', { btn: "hp", ff: true }], ["↓ + I", 'start', { btn: "hp", down: true }], ["→ → + I", 'cancel', { btn: "hp", ff: true }]],
+    "21. Devil: Hell Hook": [["W", 'start', { btn: "hk", bb: true }], ["I", 'start', { btn: "hp" }], ["→ → + I", 'cancel', { btn: "hp", ff: true }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["↓ + K", 'air', { btn: "hk", down: true }], ["→ → + I", 'start', { btn: "hp", ff: true }]],
+  };
+  const tok = s => s.key.replace(/ /g, ''), seq = st => st.filter(s => s.key !== 'W').map(tok).join(', ');
+  for (const [nm, arr] of Object.entries(FIX)) { const d = SALARY_DEMOS.find(x => x.name === nm); if (!d) continue;
+    d.steps = arr.map(a => S(a[0], a[1], a[2])); const q = seq(d.steps), ja = JA_DEMO[nm];
+    if (/ then /.test(d.note)) d.note = d.note.replace(/ then [^.]+\./, ' then ' + q + '.'); else d.note = d.note.replace(/^[^:]+: /, q + ': ');
+    if (ja && /のあと /.test(ja.note)) ja.note = ja.note.replace(/のあと [^。]+。/, 'のあと ' + q + '。'); else if (ja) ja.note = ja.note.replace(/^[^：]+：/, q + '：'); }
+}
+
 // ---------- the CPU's Tanaka: a nervous office worker who answers first, flings paper from range and rushes in when he has to ----------
 // parries when a blow is starting (the Angel's Ward), and the angel or the devil called from afar, the card and the stapler from range, the paper cut, the smash,
 // the slide or the kick to close in, and a jump now and then for the air techniques

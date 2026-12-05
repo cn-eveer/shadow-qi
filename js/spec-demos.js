@@ -4,7 +4,7 @@
    game's demo steps; they replace these three fighters' old string combos and punish samples. */
 const SPEC_COMBOS = {
   ninja: [ // Kuro: strings, his techniques' follow-ups, launches and bounces into juggles, the tackle, supers
-  { type: 'Links', n: 'Jab confirm', tier: 'Short · weak', bars: '0', steps: [{ r: 'U' }, { r: 'U, U, K', h: 0, k: 'link' }, { r: 'U, U, K', h: 1, k: 'string' }, { r: 'U, U, K', h: 2, k: 'string' }] },
+  { type: 'Links', n: 'Jab confirm', tier: 'Short · weak', bars: '0', steps: [{ r: 'U, U, K', h: 0 }, { r: 'U, U, K', h: 1, k: 'string' }, { r: 'U, U, K', h: 2, k: 'string' }] },
   { type: 'Links', n: 'Jab links into the tackle', tier: 'Short · medium', bars: '0', steps: [{ r: 'U' }, { r: 'U', k: 'link' }, { r: '↓ + U', k: 'link' }, { r: '↓ + Punch + Kick', k: 'scancel' }, { r: 'U, U, U', h: 0, k: 'juggle' }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Cancels', n: 'Ox charge → Snake Strike', tier: 'Short · medium', bars: '0', steps: [{ r: '→ → + J, U', h: 0 }, { r: '→ → + J, U', h: 1, k: 'string' }] },
   { type: 'Cancels', n: 'Ox charge → Hound Bite Cut', tier: 'Short · medium', bars: '0', steps: [{ r: '→ → + J, I', h: 0 }, { r: '→ → + J, I', h: 1, k: 'string' }] },
@@ -21,7 +21,7 @@ const SPEC_COMBOS = {
   { type: 'Cancels', n: 'Cross-up punish', tier: 'Short · strong', bars: '2', steps: [{ r: 'I, I', h: 0 }, { r: 'I, I', h: 1, k: 'string' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
   { type: 'Juggles', n: 'Air chain: lights recover in the air', tier: 'Medium · long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) J', k: 'airchain' }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Juggles', n: 'Heavy air normal ends the chain (lands first)', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) I', k: 'airchain' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
-  { type: 'Counter', n: 'Counter-hit Horse Hoof Kick link', tier: 'Medium · strong', bars: '0', ch: 'CH', steps: [{ r: 'K' }, { r: 'U', k: 'link' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
+  { type: 'Counter', n: 'Counter-hit Horse Hoof Kick link', tier: 'Medium · strong', bars: '0', ch: 'CH', steps: [{ r: 'K' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Counter', n: 'Punish counter → uppercut juggle', tier: 'Long · strong', bars: '0', ch: 'PC', steps: [{ r: 'I' }, { r: '↓ + I', k: 'link' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Counter', n: 'Sheep Wool Counter (parry) → Lv2', tier: 'Short · strong', bars: '2', steps: [{ r: '← ← + U' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
   { type: 'Juggles', n: 'Tackle launch → flurry', tier: 'Medium', bars: '0', steps: [{ r: '↓ + Punch + Kick' }, { r: 'U, U, U', h: 0, k: 'juggle' }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
@@ -29,7 +29,7 @@ const SPEC_COMBOS = {
   brawler: [ // Tetsu: strong normals and strings, armor approaches, the tackle, Rising Fist juggles
   { type: 'Links', n: 'Jab confirm', tier: 'Short · weak', bars: '0', steps: [{ r: 'U' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }] },
   { type: 'Links', n: 'Jab links into the tackle', tier: 'Short · medium', bars: '0', steps: [{ r: 'U' }, { r: 'U', k: 'link' }, { r: '↓ + U', k: 'link' }, { r: '↓ + Punch + Kick', k: 'scancel' }] },
-  { type: 'Links', n: 'Jump-in links into launcher', tier: 'Long · strong', bars: '0', steps: [{ r: '(in air) K', jumpIn: true }, { r: 'U', k: 'link' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
+  { type: 'Links', n: 'Jump-in links into launcher', tier: 'Long · strong', bars: '0', steps: [{ r: '(in air) K', jumpIn: true }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Cancels', n: 'Low confirm into the tackle', tier: 'Short · medium', bars: '0', steps: [{ r: '↓ + J' }, { r: '↓ + Punch + Kick', k: 'scancel' }] },
   { type: 'Cancels', n: 'Bread and butter', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I', k: 'tcancel' }] },
   { type: 'Cancels', n: 'Palm into Qi Wave', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '← ← + I', k: 'tcancel' }] },
@@ -38,7 +38,7 @@ const SPEC_COMBOS = {
   { type: 'Juggles', n: 'Rising Fist air chain', tier: 'Medium · long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) J', k: 'airchain' }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Juggles', n: 'Meteor Fist into Lv3', tier: 'Medium · strongest', bars: '3', steps: [{ r: 'K' }, { r: '→ → + U', k: 'tcancel' }, { r: '→ → + Punch + Kick', k: 'juggle' }] },
   { type: 'Juggles', n: 'Wall carry (near the wall)', tier: 'Long · strongest', bars: '3', wall: true, steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }, { r: '→ → + Punch + Kick', k: 'scancel' }] },
-  { type: 'Counter', n: 'Counter-hit Axe Kick link', tier: 'Medium · strong', bars: '0', ch: 'CH', steps: [{ r: 'K' }, { r: 'U', k: 'link' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
+  { type: 'Counter', n: 'Counter-hit Axe Kick link', tier: 'Medium · strong', bars: '0', ch: 'CH', steps: [{ r: 'K' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Counter', n: 'Punish counter → Rising Fist', tier: 'Long · strong', bars: '0', ch: 'PC', steps: [{ r: 'I' }, { r: '↓ + I', k: 'link' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Counter', n: 'Push Parry → Lv2', tier: 'Short · strong', bars: '2', steps: [{ r: '← ← + U' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
   { type: 'Cancels', n: 'Axe Kick into Drive Palm', tier: 'Short · medium', bars: '0', steps: [{ r: 'K' }, { r: '→ → + I', k: 'tcancel' }] },
@@ -51,8 +51,8 @@ const SPEC_COMBOS = {
   { type: 'Juggles', n: 'Tackle launch → Rising Fist', tier: 'Medium', bars: '0', steps: [{ r: '↓ + Punch + Kick' }, { r: '↓ + I', k: 'juggle' }] },
 ],
   staff: [ // Mei: long reach, the staff ram and sweep, anti-airs and cloud juggles
-  { type: 'Links', n: 'Tap confirm into Cloud Launcher', tier: 'Short · weak', bars: '0', steps: [{ r: 'U' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }] },
-  { type: 'Links', n: 'Tap links into the staff ram', tier: 'Short · medium', bars: '0', steps: [{ r: 'U' }, { r: 'U', k: 'link' }, { r: '↓ + U', k: 'link' }, { r: '↓ + Punch + Kick', k: 'scancel' }] },
+  { type: 'Links', n: 'Tap confirm into Cloud Launcher', tier: 'Short · weak', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
+  { type: 'Links', n: 'Tap links into the staff ram', tier: 'Short · medium', bars: '0', steps: [{ r: 'U' }, { r: '↓ + Punch + Kick', k: 'scancel' }] },
   { type: 'Links', n: 'Cloud Launcher confirm', tier: 'Medium', bars: '0', steps: [{ r: 'U' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Cancels', n: 'Low confirm into the staff ram', tier: 'Short · medium', bars: '0', steps: [{ r: '↓ + J' }, { r: '↓ + Punch + Kick', k: 'scancel' }] },
   { type: 'Cancels', n: 'Long Thrust into Cloud Rush', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }] },
@@ -64,7 +64,7 @@ const SPEC_COMBOS = {
   { type: 'Juggles', n: 'Long Thrust into Lv3', tier: 'Medium · strongest', bars: '3', steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }, { r: '→ → + Punch + Kick', k: 'juggle' }] },
   { type: 'Juggles', n: 'Cloud Rush launcher into Lv3', tier: 'Medium · strongest', bars: '3', steps: [{ r: 'K' }, { r: '→ → + U', k: 'tcancel' }, { r: '→ → + Punch + Kick', k: 'juggle' }] },
   { type: 'Juggles', n: 'Long 2-bar finisher', tier: 'Long · strong', bars: '2', steps: [{ r: 'I' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
-  { type: 'Counter', n: 'Counter-hit Long Thrust link', tier: 'Medium · strong', bars: '0', ch: 'CH', steps: [{ r: 'I' }, { r: 'U', k: 'link' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }] },
+  { type: 'Counter', n: 'Counter-hit Long Thrust link', tier: 'Medium · strong', bars: '0', ch: 'CH', steps: [{ r: 'I' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }] },
   { type: 'Counter', n: 'Punish counter → Rising Staff', tier: 'Long · strong', bars: '0', ch: 'PC', steps: [{ r: 'I' }, { r: '↓ + I', k: 'link' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Counter', n: 'Whirling Guard → Lv2', tier: 'Short · strong', bars: '2', steps: [{ r: '← ← + U' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
   { type: 'Cancels', n: 'Long Thrust into the sliding sweep', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + J', k: 'tcancel' }] },
@@ -134,7 +134,7 @@ function specDemo(key, c, i) {
   if (c.wall) { d.ax = 760; d.bx = 840; }
   if (c.ch) { d.vs = 'kappa'; d.dummy = { inp: { btn: 'hp', bf: true } }; /* (Kappa's Water Bubble: a slow throw to counter) */ if (c.ch === 'PC') d.ax = 425;
     const r0 = rowOf(first), su = r0 && r0.hits[0].su; if (su > 16) { steps[0].when = 'start'; d.dummy = { seq: [[su - (key === 'staff' ? 3 : 7), { btn: 'hp' }]] }; } } // (Mei moves through her startup: they start a little later) // (a slow starter: it's out first and they attack into it)
-  if (c.steps[0].jumpIn) { d.ax = 206; d.bx = 470; }
+  if (c.steps[0].jumpIn) { d.ax = 280; d.bx = 470; } // (1.7.1: the lower jump carries him less far across the floor)
   if (first === '← ← + U') { d.bx = 470; d.dummy = { seq: [10, 11, 12, 13, 14, 15, 16].map(t => [t, { btn: 'lp' }]) }; } // (the jab, pressed over a few frames: a single-frame press can land on a frame they can't act)
   if (first === '← → + U') { d.bx = 455; steps[1] = S(steps[1].key, 'punish', { ...steps[1].inp, reach: 70 }); } // (the blast pushes them out of reach: dash in, then the jab)
   return d;

@@ -32,12 +32,12 @@ const LYRA_DEMOS = [
   { name: '4. Triple Ray: two juggles', cpu: { min: 120, max: 250 }, tail: 'launch, rune burst, Crystal Meteor, trinity burst', ax: 340, bx: 540,
     note: 'The rays stun them (a stun is not a lift). ↓ + K launches; rune burst, then I: Crystal Meteor lifts them again. K: Trinity Burst.',
     steps: [S('← ← + I', 'start', { btn: 'hp', bb: true }), S('↓ + K', 'stun', { btn: 'hk', down: true }), S('U', 'air', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '5. Counter Gravity Well: one juggle', cpu: { counter: true }, tail: 'rune burst, rune chain, trinity burst', ax: 400, bx: 770, vs: 'kappa', dummy: { inp: { btn: 'hp' } }, /* (Kappa's Geyser: slow enough to catch as it starts — Lyra's slower normals need the longer start-up) */
-    note: 'A crushing gravity glyph catches their attack as it starts and launches them. Rune burst, rune chain, trinity burst.',
-    steps: [S('K (counter)', 'counter', { btn: 'hk', cDist: 380 }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '5. Counter Gravity Well: two juggles', cpu: { counter: true }, tail: 'rune burst, rune chain, Crystal Meteor, trinity burst', ax: 400, bx: 770, vs: 'kappa', dummy: { inp: { btn: 'hp' } }, /* (Kappa's Geyser: slow enough to catch as it starts — Lyra's slower normals need the longer start-up) */
-    note: 'Crystals fall on them wherever they are: rune burst, rune chain, then I: Crystal Meteor lifts them again. K: Trinity Burst.',
-    steps: [S('K (counter)', 'counter', { btn: 'hk', cDist: 380 }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('K', 'chain', { btn: 'hk' })] },
+  { name: '5. Counter Gravity Well: stun combo', cpu: { counter: true }, tail: 'triple ray, rune burst, Crystal Meteor', ax: 400, bx: 770, vs: 'kappa', dummy: { inp: { btn: 'hp' } }, /* (Kappa's Geyser: slow enough to catch as it starts — Lyra's slower normals need the longer start-up) */
+    note: 'A crushing gravity glyph catches their attack as it starts (a counter hit, plain: +9 for Lyra). Cancel it into ← ← + I, the Triple Ray, which stuns them; then U, I.',
+    steps: [S('K (counter)', 'counter', { btn: 'hk', cDist: 380 }), S('← ← + I', 'cancel', { btn: 'hp', bb: true }), S('U', 'stun', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' })] },
+  { name: '5. Counter Gravity Well: stun, then a juggle', cpu: { counter: true }, tail: 'triple ray, launch, rune burst, Crystal Meteor, trinity burst', ax: 400, bx: 770, vs: 'kappa', dummy: { inp: { btn: 'hp' } }, /* (Kappa's Geyser: slow enough to catch as it starts — Lyra's slower normals need the longer start-up) */
+    note: 'The counter-hit Gravity Well cancels into the Triple Ray (← ← + I), which stuns them. ↓ + K launches; rune burst, then I: Crystal Meteor lifts them again. K: Trinity Burst.',
+    steps: [S('K (counter)', 'counter', { btn: 'hk', cDist: 380 }), S('← ← + I', 'cancel', { btn: 'hp', bb: true }), S('↓ + K', 'stun', { btn: 'hk', down: true }), S('U', 'air', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '6. Ground trap: one juggle', cpu: { min: 200, max: 430 }, tail: 'rune lattice, psychic lift, rune burst, rune chain, trinity burst', ax: 250, bx: 600,
     note: '← ← + J: a rune lattice forms on the floor halfway between them — whoever stands in it can’t walk or dash for 5 seconds. Psychic Lift, then rune burst, rune chain, trinity burst.',
     steps: [S('← ← + J', 'start', { btn: 'lk', bb: true }), S('→ → + J', 'start', { btn: 'lk', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
@@ -266,8 +266,8 @@ const JA_DEMO = {
   '3. Falling Star: two juggles': { n: '3. 落ちる星：2回打ち上げ', tail: '落ちる星、浮遊の紋、霊の紋、力の押し出し', note: '浮遊の紋のあと→→+Iをもう一度：二つ目の星で再バウンド、紋・霊の紋・押し出し。' },
   '4. Triple Ray: one juggle': { n: '4. 三連光線：1回打ち上げ', tail: '打ち上げ、浮遊の紋、霊の紋、力の押し出し', note: '三本の光線を同時に放ち、三本目で気絶（打ち上げに数えない）。←←+Iのあと↓+K、紋・霊の紋・押し出し。' },
   '4. Triple Ray: two juggles': { n: '4. 三連光線：2回打ち上げ', tail: '打ち上げ、昇る星、空中の紋、空中押し出し', note: '三連光線で気絶、↓+K、浮遊の紋、昇る星で再び持ち上げ、ジャンプして空中の紋・空中押し出し。' },
-  '5. Counter Gravity Well: one juggle': { n: '5. カウンター重力井戸：1回打ち上げ', tail: '浮遊の紋、霊の紋、力の押し出し', note: '重力の紋が相手の技の出がかりを押し潰して打ち上げ。紋・霊の紋・押し出し。' },
-  '5. Counter Gravity Well: two juggles': { n: '5. カウンター重力井戸：2回打ち上げ', tail: '空中の紋、念動流星、力の押し出し', note: '浮遊の紋、ジャンプして空中の紋、↓+Kの念動流星で再バウンド、押し出し。' },
+  '5. Counter Gravity Well: stun combo': { n: '5. カウンター重力井戸：気絶コンボ', tail: '三連光線、浮遊の紋、念動流星', note: '重力の紋が相手の技の出がかりを押し潰す（カウンターは通常ヒット：リラは+9）。←←+Iの三連光線にキャンセルして気絶させ、U、I。' },
+  '5. Counter Gravity Well: stun, then a juggle': { n: '5. カウンター重力井戸：気絶から打ち上げ', tail: '三連光線、打ち上げ、浮遊の紋、念動流星、力の押し出し', note: 'カウンターの重力井戸を←←+Iの三連光線にキャンセルして気絶させ、↓+Kで打ち上げ。浮遊の紋、I：念動流星でもう一度浮かせ、K：力の押し出し。' },
   '6. Ground trap: one juggle': { n: '6. 強オーブ：1回打ち上げ', tail: 'オーブ光線、浮遊の紋、霊の紋、力の押し出し', note: '←←+Jで強オーブを3つ召喚。次の攻撃ごとに1つが光線を放つ。念動浮上、紋・霊の紋・押し出し。' },
   '6. Air trap: two juggles': { n: '6. 長オーブ：2回打ち上げ', tail: 'オーブ光線、昇る星、浮遊の紋、霊の紋、力の押し出し', note: '←←+Kで長持ちするオーブを5つ召喚し、攻撃のたびに光線。念動浮上、紋、昇る星、紋・霊の紋・押し出し。' }
 };
@@ -650,8 +650,8 @@ function comboStep(f, o, steps, st, out) {
   }
   else if (s.when === 'air' && o.state === 'knock' && o.juggle) { // chase a launched opponent: dash if they're far
     if (dist > (f.key === 'psychic' ? LYRA_RANGE - 40 : f.key === 'gunman' || (f.key === 'alchemist' && !f.ch.fused) || s.inp.noChase ? 330 : demoClose(f, o, 100)) && free) { if (dist > 120) out.dashTap = 1; else out.h = fwd; return out; } // (Lyra casts from where she stands)
-    const Fh = s.btn === 'lp' || s.btn === 'lk' ? 10 : 15, yF = o.y + o.vy * Fh - 0.5 * G * 0.62 * Fh * Fh; // where they'll be when the attack (wind-up included) lands
-    go = (free && o.vy < 4 && (o.y < 150 || (o.vy < 0 && yF < 90))) || canCancel; // (a slower attack starts sooner as they fall from high up) juggle attacks reach up high; wait until they stop shooting upward
+    const Fh = s.inp.fh || (s.btn === 'lp' || s.btn === 'lk' ? 10 : 15), yF = o.y + o.vy * Fh - 0.5 * G * 0.62 * Fh * Fh; // where they'll be when the attack (wind-up included) lands
+    go = s.inp.yMax != null ? (free && o.vy <= 0 && o.y < s.inp.yMax) || (canCancel && o.y < s.inp.yMax) /* (a fast low blow: wait until they've fallen to its height) */ : (free && o.vy < 4 && (o.y < 150 || (o.vy < 0 && yF < 90))) || canCancel; // (a slower attack starts sooner as they fall from high up) juggle attacks reach up high; wait until they stop shooting upward
   } else if (s.when === 'counter') {
     go = free && o.state === 'attack' && o.move && o.mf <= o.move.startup && dist < (s.inp.cDist || 130);
   } else if (s.when === 'jump') {
@@ -751,7 +751,7 @@ function drawDemo() {
   const who = fighters[0].ch.name[0] + fighters[0].ch.name.slice(1).toLowerCase();
   const pun = game.demoSet === 'punish';
   ctx.fillText(L(`${who} ${pun ? 'punish sample' : 'sample combo'} ${game.demoIdx + 1} of ${curDemos().length}`, `${nm(fighters[0].ch)}の${pun ? '反撃見本' : 'コンボ見本'} ${game.demoIdx + 1}/${curDemos().length}`), x, y + 8);
-  ctx.font = `17px ${HUD}`; ctx.fillStyle = '#ffd27a'; ctx.fillText(L(d.name.toUpperCase(), (JA_DEMO[d.name] || {}).n || d.name), x, y + 24);
+  ctx.font = `17px ${HUD}`; ctx.fillStyle = '#ffd27a'; ctx.fillText(L(d.name.toUpperCase(), (d.ja || JA_DEMO[d.name] || {}).n || d.name), x, y + 24);
   ctx.font = "700 15px 'Rajdhani', 'Segoe UI', system-ui, sans-serif";
   const pad = 9, gap = 16, ws = d.steps.map(s => ctx.measureText(s.key).width + pad * 2);
   const total = ws.reduce((p, q) => p + q, 0) + gap * (ws.length - 1);
