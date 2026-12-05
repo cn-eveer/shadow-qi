@@ -410,8 +410,8 @@ DEMOS.salary = SALARY_DEMOS; COMBO_SET.salary = SALARY_DEMOS.filter(d => d.vs !=
   { name: "4. Overtime Uppercut", cpu: { min: 0, max: 100 }, tail: '', ax: 400, bx: 480,
     note: "↓+I, ↓+K, →→+J, ↓+K, →→+I: Overtime Uppercut starts it. One lift and one bounce (his limit in each form).",
     steps: [S("↓ + I", 'start', { btn: "hp", down: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + J", 'cancel', { btn: "lk", ff: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
-  { name: "5. Briefcase Trip", cpu: { min: 0, max: 100 }, tail: '', ax: 400, bx: 480,
-    note: "↓+K, →→+J, ↓+I, ↓+K, →→+I: Briefcase Trip starts it. One lift and one bounce (his limit in each form).",
+  { name: "5. Wet Floor Slide", cpu: { min: 0, max: 100 }, tail: '', ax: 400, bx: 480,
+    note: "→→+J, ↓+I, ↓+K, →→+I: the Wet Floor Slide starts it. One lift and one bounce (his limit in each form).",
     steps: [S("↓ + K", 'start', { btn: "hk", down: true }), S("→ → + J", 'cancel', { btn: "lk", ff: true }), S("↓ + I", 'air', { btn: "hp", down: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
   { name: "6. Briefcase Swing", cpu: { min: 0, max: 100 }, tail: '', ax: 400, bx: 480,
     note: "I, →→+J, ↓+I, ↓+K, →→+I: Briefcase Swing starts it. One lift and one bounce (his limit in each form).",
@@ -476,7 +476,7 @@ DEMOS.salary = SALARY_DEMOS; COMBO_SET.salary = SALARY_DEMOS.filter(d => d.vs !=
   Object.assign(JA_DEMO, {
     "3. Briefcase Smash": { n: "3. カバン叩き", tail: '', note: "→→+I, ↓+K, →→+J, ↓+K, →→+I：カバン叩きから。打ち上げ1回・バウンド1回（田中は形態ごとの上限）。" },
     "4. Overtime Uppercut": { n: "4. 残業アッパー", tail: '', note: "↓+I, ↓+K, →→+J, ↓+K, →→+I：残業アッパーから。打ち上げ1回・バウンド1回（田中は形態ごとの上限）。" },
-    "5. Briefcase Trip": { n: "5. カバン足掛け", tail: '', note: "↓+K, →→+J, ↓+I, ↓+K, →→+I：カバン足掛けから。打ち上げ1回・バウンド1回（田中は形態ごとの上限）。" },
+    "5. Wet Floor Slide": { n: "5. 濡れた床スライド", tail: '', note: "→→+J, ↓+I, ↓+K, →→+I：濡れた床スライドから。打ち上げ1回・バウンド1回（田中は形態ごとの上限）。" },
     "6. Briefcase Swing": { n: "6. カバン振り", tail: '', note: "I, →→+J, ↓+I, ↓+K, →→+I：カバン振りから。打ち上げ1回・バウンド1回（田中は形態ごとの上限）。" },
     "8. Angel: Halo Fist": { n: "8. 天使憑依：光輪拳", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと →→+I, ↓+I, →→+J, ↓+K, →→+I。天使専用の技。" },
     "9. Angel: Dogeza Uppercut": { n: "9. 天使憑依：土下座アッパー", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと ←→+K, ↓+I, →→+J, ↓+K, →→+I。天使専用の技。" },
@@ -503,7 +503,7 @@ DEMOS.salary = SALARY_DEMOS; COMBO_SET.salary = SALARY_DEMOS.filter(d => d.vs !=
 { const FIX = {
     "3. Briefcase Smash": [["→ → + I", 'start', { btn: "hp", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 100 }], ["→ → + U", 'cancel', { btn: "lp", ff: true }], ["↓ + K", 'cancel', { btn: "hk", down: true }]],
     "4. Overtime Uppercut": [["↓ + I", 'start', { btn: "hp", down: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 100 }], ["→ → + U", 'cancel', { btn: "lp", ff: true }], ["↓ + K", 'cancel', { btn: "hk", down: true }]],
-    "5. Briefcase Trip": [["↓ + K", 'start', { btn: "hk", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["U", 'air', { btn: "lp" }], ["U", 'air', { btn: "lp" }]],
+    "5. Wet Floor Slide": [["→ → + J", 'start', { btn: "lk", ff: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["U", 'air', { btn: "lp" }], ["U", 'air', { btn: "lp" }]],
     "6. Briefcase Swing": [["I", 'start', { btn: "hp" }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["U", 'air', { btn: "lp" }], ["U", 'air', { btn: "lp" }]],
     "8. Angel: Halo Fist": [["W", 'start', { btn: "hp", bb: true }], ["→ → + I", 'start', { btn: "hp", ff: true }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 70 }], ["J", 'cancel', { btn: "lk" }]],
     "9. Angel: Dogeza Uppercut": [["W", 'start', { btn: "hp", bb: true }], ["← → + K", 'start', { btn: "hk", bf: true }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["→ → + J", 'cancel', { btn: "lk", ff: true }], ["↓ + K", 'air', { btn: "hk", down: true, yMax: 70 }], ["J", 'cancel', { btn: "lk" }]],

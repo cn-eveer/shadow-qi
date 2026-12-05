@@ -79,10 +79,11 @@ const F171 = (() => {
   const keyOf = f => f.key === 'salary' || (f.ch && f.ch.__base && f.ch.__base.key === 'salary') ? 'salary' : f.key;
   // the steps of a string (U U, U U U, J K, ... the finishers): the light steps (U and J) are the same blow as the normal, so they take the normal's whole row (start, recovery, hit, counter, guard, no knock-back);
   // the heavy steps (I and K, the finishers) keep their own launch / knockdown and windup (never slower than 18F), and take the recovery and the guard minus of the I / K row
+  const STR_ADJ = { 'psychic.yL': { blk: 1 }, 'psychic.yE': { blk: 1 } };
   const stringTarget = (f, mv, k) => {
     const cmd = (mv.low || mv.stance === 'c' || (typeof heightOfLabel === 'function' && heightOfLabel(k, mv.label) === 'low' || /Sweep|Trip/.test(mv.label || '')) ? 'd' : '') + NK[mv.kind + mv.str], r = N[cmd]; if (!r || r.su[k] == null) return null;
     if (mv.str === 0 && !mv.launch && !mv.kd && !mv.bounce) return { cmd, su: r.su[k], rec: r.rec[k], hit: r.hit[k], ctr: r.ctr[k], blk: r.blk[k], plain: false, nopush: !!NOPUSH[cmd], str: true };
-    const cur = (f.pre || 0) + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, o = { cmd, str: true, rec: r.rec[k], blk: r.blk[k] }; // (recovery and the guard minus: the row of the same button, I or K — ↓I / ↓K for the low ones)
+    const cur = (f.pre || 0) + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, o = { cmd, str: true, rec: r.rec[k] + ((STR_ADJ[k + '.' + mv.strKey] || {}).rec || 0), blk: r.blk[k] + ((STR_ADJ[k + '.' + mv.strKey] || {}).blk || 0) }; // (STR_ADJ: the few steps whose own animation reads a frame off in the training counter) // (recovery and the guard minus: the row of the same button, I or K — ↓I / ↓K for the low ones)
     if (cur > 18) o.su = 18; return o; };
   const targetOf = (f, mv) => {
     const k = keyOf(f); if (mv && mv.inString && !mv.chainDepth && !mv.jug && !mv.held && !mv.super && !mv.air && mv.startup < 900 && mv.kind && k !== 'alchemist' && f.y <= 0) return stringTarget(f, mv, k); // (the steps of a string: see stringTarget)
