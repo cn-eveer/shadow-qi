@@ -78,12 +78,12 @@ const F171 = (() => {
   const NK = { p0: 'U', p1: 'I', k0: 'J', k1: 'K' };
   const keyOf = f => f.key === 'salary' || (f.ch && f.ch.__base && f.ch.__base.key === 'salary') ? 'salary' : f.key;
   // the steps of a string (U U, U U U, J K, ... the finishers): the light steps (U and J) are the same blow as the normal, so they take the normal's whole row (start, recovery, hit, counter, guard, no knock-back);
-  // the heavy steps (I and K, the finishers) keep their own launch / knockdown, their own windup and guard, but never slower than 18F or longer than 22F of recovery
+  // the heavy steps (I and K, the finishers) keep their own launch / knockdown and windup (never slower than 18F), and take the recovery and the guard minus of the I / K row
   const stringTarget = (f, mv, k) => {
-    const cmd = (mv.low || mv.stance === 'c' ? 'd' : '') + NK[mv.kind + mv.str], r = N[cmd]; if (!r || r.su[k] == null) return null;
+    const cmd = (mv.low || mv.stance === 'c' || (typeof heightOfLabel === 'function' && heightOfLabel(k, mv.label) === 'low' || /Sweep|Trip/.test(mv.label || '')) ? 'd' : '') + NK[mv.kind + mv.str], r = N[cmd]; if (!r || r.su[k] == null) return null;
     if (mv.str === 0 && !mv.launch && !mv.kd && !mv.bounce) return { cmd, su: r.su[k], rec: r.rec[k], hit: r.hit[k], ctr: r.ctr[k], blk: r.blk[k], plain: false, nopush: !!NOPUSH[cmd], str: true };
-    const cur = (f.pre || 0) + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, rc = (mv.recovery || 0) - 1, o = { cmd, str: true };
-    if (cur > 18) o.su = 18; if (rc > 22) o.rec = 22; return o.su != null || o.rec != null ? o : null; };
+    const cur = (f.pre || 0) + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, o = { cmd, str: true, rec: r.rec[k], blk: r.blk[k] }; // (recovery and the guard minus: the row of the same button, I or K — ↓I / ↓K for the low ones)
+    if (cur > 18) o.su = 18; return o; };
   const targetOf = (f, mv) => {
     const k = keyOf(f); if (mv && mv.inString && !mv.chainDepth && !mv.jug && !mv.held && !mv.super && !mv.air && mv.startup < 900 && mv.kind && k !== 'alchemist' && f.y <= 0) return stringTarget(f, mv, k); // (the steps of a string: see stringTarget)
     if (!mv || mv.startup >= 900 || mv.held || mv.inString || mv.chainDepth || mv.jug || mv.super || (mv.parry && !(IDS[k] || (build(), IDS[k]) || {})[mv.id])) return null;
