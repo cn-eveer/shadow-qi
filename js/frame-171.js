@@ -45,6 +45,20 @@ const F171 = (() => {
     salary: {  // Tanaka
       'sp.fP': { su: 10, rec: 16, blk: -14 }, 'sp.fKH': { su: 18, rec: 12, blk: -14 }, 'bf.hk': { blk: -18 }, 'sp.fK': { su: 24, rec: 16, blk: -16 } },
   };
+  // ---- the rest of the techniques, set by the pattern of the ones above: the same command on the other fighters (→→U 16/16/−14 ... →→K 18/12/−14 ... ← ← + J 18/18/−14 ... light projectile 14/0/0 +4,
+  //      heavy projectile 18/0/0 +12) and that fighter's own style (Jesse's guns 10–14, Mei's staff 10–14, Lyra's beams 16). Nothing launches from a guard plus: every melee technique ends −8 … −20. Parries and stances keep what they have.
+  const T2 = {
+    brawler: { 'sp.fPH': { su: 14, rec: 16, blk: -14 }, 'sp.bK': { su: 16, rec: 16, blk: -14 }, 'sp.bKH': { su: 20, rec: 18 } },
+    kappa: { 'sp.fKH': { su: 22, rec: 14, blk: -14 }, 'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
+    salary: { 'sp.fPH': { su: 18, rec: 16, blk: -16 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.hk': { su: 20, rec: 20 } },
+    alchemist: { 'sp.fK': { su: 12, rec: 14, blk: -14 }, 'sp.fKH': { su: 18, rec: 14, blk: -12 }, 'sp.fP': { su: 16, rec: 18, blk: -14 }, 'sp.fPH': { su: 16, rec: 16, blk: -16 }, 'sp.bKH': { su: 24, rec: 16, blk: -14 },
+      'sp.bP': { su: 14, rec: 16, blk: -12 }, 'sp.bPH': { su: 16, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 10, blk: -10 }, 'bf.hk': { su: 24, rec: 16, blk: -14 }, 'bf.hp': { su: 22, rec: 18, blk: -16 }, 'bf.lk': { su: 14, rec: 16, blk: -14 } },
+    staff: { 'sp.fK': { su: 18, rec: 16, blk: -14 }, 'sp.fKH': { su: 22, rec: 12, blk: -14 }, 'bf.hp': { su: 18, rec: 14, blk: -10 } },
+    paladin: { 'sp.fPH': { su: 14, rec: 16 }, 'sp.fKH': { su: 24, rec: 14, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
+    gunman: { 'sp.fP': { su: 16, rec: 14, blk: -14 }, 'sp.fK': { su: 16, rec: 14, blk: -14 }, 'sp.bP': { su: 16, rec: 16, blk: -14 }, 'sp.bPH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 10, blk: -10 } },
+    psychic: { 'sp.fP': { su: 16, rec: 16, blk: -14 }, 'sp.fPH': { su: 16, rec: 16, blk: -16 }, 'sp.fK': { su: 20, rec: 16, blk: -16 }, 'sp.fKH': { rec: 18, blk: -16 }, 'sp.bP': { su: 16, rec: 16, blk: -14 }, 'sp.bK': { su: 16, rec: 18, blk: -14 }, 'sp.bKH': { su: 18, rec: 18, blk: -14 } },
+  };
+  for (const k of Object.keys(T2)) { const t = T[k] = T[k] || {}; for (const [inp, e] of Object.entries(T2[k])) t[inp] = Object.assign({}, t[inp] || {}, e); }
   // the air techniques (→ → + I and ← ← + K in the air): everyone, then Jesse and Lyra
   const AIR = { ffhp: { all: { su: 9, rec: 12, blk: -10 }, gunman: { su: 12, rec: 14, blk: -10 }, psychic: { su: 14, rec: 16, blk: -12 } },
                 bbhk: { all: { su: 12, rec: 18, blk: -18 }, gunman: { su: 14, rec: 20, blk: -20 }, psychic: { su: 16, rec: 22, blk: -22 } } };
@@ -72,7 +86,7 @@ const F171 = (() => {
   const apply = (f, mv, t) => {
     mv.speedUp = 0; f.spdAcc = 0; mv.f171 = true; mv.f171t = t;
     if (t.su != null) {
-      const now = f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, d = t.su + (t.cmd !== 'dI' && SU_ADJ[keyOf(f)] || 0) + (f.y > 0 && keyOf(f) === 'ninja' ? 1 : 0) - now; // (Kuro's air techniques count one frame less than the formula) // (the training counter reads one more than pre + startup + 1)
+      const now = f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, d = t.su + (t.cmd !== 'dI' && SU_ADJ[keyOf(f)] || 0) + (f.y > 0 && !SU_ADJ[keyOf(f)] ? 1 : 0) - now; // (an air technique counts one frame less than the formula, for everyone but Jesse, whose bullets already carry the +1) // (the training counter reads one more than pre + startup + 1)
       if (d > 0) f.pre += d;
       else if (d < 0) { const cut = Math.min(f.pre, -d); f.pre -= cut; const rem = -d - cut; if (rem > 0) { mv.startup = Math.max(1, mv.startup - rem); if (mv.hitFrom != null) mv.hitFrom = Math.max(1, mv.hitFrom - rem);
         if (mv.kSeq && mv.kSeq.hits) { const same = mv.kHits === mv.kSeq.hits, hs = mv.kSeq.hits.map(h => ({ ...h, su: Math.max(1, h.su - rem) })); // (a sequence technique hits on its own clock: its hits move up with the start-up, or the active frames would be over before the blow lands)
@@ -115,6 +129,9 @@ const airBB = (a, mv) => { const S = typeof SPEC !== 'undefined' ? (SPEC[a.ch.lo
     const juggled = d.state === 'knock' && d.juggle, counter = d.state === 'attack' && d.move && (d.pre > 0 || d.mf <= d.move.startup);
     if (!juggled && !counter) { const sv = [mv.bounce, mv.launch]; mv.bounce = false; mv.launch = false; arguments[2] = h = { ...h, bounce: false, launch: false, relaunch: false, kd: true, kdVx: h.kdVx || 3, kdVy: 0 };
       const r = base.apply(this, arguments); mv.bounce = sv[0]; mv.launch = sv[1]; return r; } }
+  return base.apply(this, arguments); }; }
+{ const base = applyHit; applyHit = function (a, d, h) { const mv = a && a.state === 'attack' && a.move, t = mv && mv.f171t; // Hohen's golem blows carry their own launch / knockdown in the hit they send: a plain 1.7.1 command strips it there too
+  if (t && t.plain && h && a.golem && (h.launch || h.kd || h.bounce || h.juggle)) arguments[2] = h = { ...h, launch: false, kd: false, bounce: false, relaunch: false, juggle: false };
   return base.apply(this, arguments); }; }
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments); const mv = a && a.state === 'attack' && a.move, t = mv && mv.f171t; if (!t || !d || mv.startup >= 900) return r;
   const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf);
