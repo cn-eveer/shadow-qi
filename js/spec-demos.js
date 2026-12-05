@@ -13,7 +13,7 @@ const SPEC_COMBOS = {
   { type: 'Cancels', n: 'Hound cross-through', tier: 'Short · strong', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I, I', h: 0, k: 'tcancel' }, { r: '→ → + I, I', h: 1, k: 'string' }] },
   { type: 'Cancels', n: 'Bread and butter', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I', k: 'tcancel' }] },
   { type: 'Cancels', n: 'Poke into slide', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '← ← + J', k: 'tcancel' }] },
-  { type: 'Links', n: 'Thunder stun → heavy confirm', tier: 'Medium', bars: '0', steps: [{ r: '← ← + I' }, { r: 'I', k: 'juggle' }, { r: '→ → + I', k: 'tcancel' }] },
+  { type: 'Links', n: 'Thunder stun → heavy confirm', tier: 'Medium', bars: '0', steps: [{ r: '← ← + I' }, { r: 'I', k: 'juggle' }] },
   { type: 'Juggles', n: 'DP launcher (Tekken juggle)', tier: 'Medium', bars: '0', steps: [{ r: 'K' }, { r: '→ → + U', k: 'tcancel' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Juggles', n: 'String launcher → bound', tier: 'Medium · long', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Juggles', n: 'Uppercut launcher → air slash', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },

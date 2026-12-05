@@ -80,13 +80,18 @@ const F171 = (() => {
   // the steps of a string (U U, U U U, J K, ... the finishers): the light steps (U and J) are the same blow as the normal, so they take the normal's whole row (start, recovery, hit, counter, guard, no knock-back);
   // the heavy steps (I and K, the finishers) keep their own launch / knockdown and windup (never slower than 18F), and take the recovery and the guard minus of the I / K row
   const STR_ADJ = { 'psychic.yL': { blk: 1 }, 'psychic.yE': { blk: 1 } };
+  // 1.7.1 strings: the longer the string, the bigger the opening when it is guarded. A light step (U, J) is at least −6 (the 2nd hit), −8 (3rd), −10 (4th), −12 (5th);
+  // an I or K step is at least −10 (I) / −12 (K) and 2 more for every hit it comes later. Recovery grows by the same amount, so a miss is punished the same way
+  const lightMinus = n => n <= 2 ? -6 : n === 3 ? -8 : n === 4 ? -10 : -12, heavyMinus = (n, kind) => Math.max(-20, (kind === 'p' ? -10 : -12) - 2 * Math.max(0, n - 2));
   const stringTarget = (f, mv, k) => {
     const cmd = (mv.low || mv.stance === 'c' || (typeof heightOfLabel === 'function' && heightOfLabel(k, mv.label) === 'low' || /Sweep|Trip/.test(mv.label || '')) ? 'd' : '') + NK[mv.kind + mv.str], r = N[cmd]; if (!r || r.su[k] == null) return null;
-    if (mv.str === 0 && !mv.launch && !mv.kd && !mv.bounce) return { cmd, su: r.su[k], rec: r.rec[k], hit: r.hit[k], ctr: r.ctr[k], blk: r.blk[k], plain: false, nopush: !!NOPUSH[cmd], str: true };
-    const cur = (f.pre || 0) + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, o = { cmd, str: true, rec: r.rec[k] + ((STR_ADJ[k + '.' + mv.strKey] || {}).rec || 0), blk: r.blk[k] + ((STR_ADJ[k + '.' + mv.strKey] || {}).blk || 0) }; // (STR_ADJ: the few steps whose own animation reads a frame off in the training counter) // (recovery and the guard minus: the row of the same button, I or K — ↓I / ↓K for the low ones)
+    const n = (mv.chainDepth || 1) + 1, adj = STR_ADJ[k + '.' + mv.strKey] || {}, rowBlk = r.blk[k], rowRec = r.rec[k];
+    const blk = Math.min(rowBlk, mv.str === 0 ? lightMinus(n) : heavyMinus(n, mv.kind)) + (adj.blk || 0), rec = rowRec + Math.max(0, Math.abs(blk) - Math.abs(rowBlk)); // (a step that is already more minus than this keeps its row)
+    if (mv.str === 0 && !mv.launch && !mv.kd && !mv.bounce) return { cmd, su: r.su[k], rec, hit: r.hit[k], ctr: r.ctr[k], blk, plain: false, nopush: !!NOPUSH[cmd], str: true };
+    const cur = (f.pre || 0) + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, o = { cmd, str: true, rec, blk };
     if (cur > 18) o.su = 18; return o; };
   const targetOf = (f, mv) => {
-    const k = keyOf(f); if (mv && mv.inString && !mv.chainDepth && !mv.jug && !mv.held && !mv.super && !mv.air && mv.startup < 900 && mv.kind && k !== 'alchemist' && f.y <= 0) return stringTarget(f, mv, k); // (the steps of a string: see stringTarget)
+    const k = keyOf(f); if (mv && mv.inString && !mv.jug && !mv.held && !mv.super && !mv.air && mv.startup < 900 && mv.kind && k !== 'alchemist' && f.y <= 0) return stringTarget(f, mv, k); // (the steps of a string: see stringTarget)
     if (!mv || mv.startup >= 900 || mv.held || mv.inString || mv.chainDepth || mv.jug || mv.super || (mv.parry && !(IDS[k] || (build(), IDS[k]) || {})[mv.id])) return null;
     if (mv.normal) { if (mv.air) return null; const cmd = (mv.stance === 'c' ? 'd' : '') + NK[mv.kind + mv.str], r = N[cmd]; if (!r || r.su[k] == null) return null;
       return { cmd, su: r.su[k], rec: r.rec[k], hit: r.hit[k], ctr: r.ctr[k], blk: r.blk[k], plain: PLAIN[cmd] && !(cmd === 'dK' && k === 'psychic'), nopush: !!NOPUSH[cmd] }; }
