@@ -103,6 +103,11 @@ const MEI_REACH = 70;
   for (const t of Object.values(SPEC_CFG.staff.tech || {})) for (const b of t.boxes || []) far(b); }
 // Tetsu's extra strings (rows added in spec-kuro-tech.js): U, U, K · J, I · I, I
 Object.assign(SPEC_CFG.brawler.strings, { 'U, U, K': ['tJab2', 'tStamp'], 'J, I': ['tKickPalm'], 'I, I': ['tElbow'] });
+Object.assign(SPEC_CFG.brawler.strings, { 'U, U, U': ['tJab2', 'tJab3'], 'U, U, I': ['tJab2', 'tUp2'] }); // (1.7.1: every fighter has U, U, U / U, U, I / U, U, K)
+Object.assign(SPEC_CFG.brawler.stringPose, { tJab3: ['pt_tGathL', 'pt_tStompP_r22_0'], tUp2: SPEC_CFG.brawler.stringPose.tUp });
+Object.assign(SPEC_CFG.ninja.strings, { 'U, U, I': ['n2', 'nL2'] }); Object.assign(SPEC_CFG.ninja.stringPose, { nL2: SPEC_CFG.ninja.stringPose.nL });
+Object.assign(SPEC_CFG.staff.strings, { 'U, U, U': ['mJab2', 'mJab3'], 'U, U, I': ['mJab2', 'mUp2'], 'U, U, K': ['mJab2', 'mRam'] });
+Object.assign(SPEC_CFG.staff.stringPose, { mJab2: ['staffJabW', 'staffJab'], mJab3: ['staffLowW', 'staffLowThrust'], mUp2: SPEC_CFG.staff.stringPose.mUp, mRam: ['slamW', 'staffSlam'] });
 Object.assign(SPEC_CFG.brawler.stringPose, { tJab2: ['pt_tGathL', 'pt_tStompP_r22_0'], tStamp: ['pt_tGathL', 'pt_tStampK_r1_0'], tKickPalm: ['pt_tGath', 'pt_tDPalm_r2_0'], tElbow: ['teGath', 'teKao'] });
 // Mei's J and K (on request): the page draws them exactly like U and I; here they go backward — she leans in, then pulls her body back
 // as the staff's butt end drives into them (spec-engine.js: MEI_BUTT turns the staff round for them)

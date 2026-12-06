@@ -48,6 +48,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Qi Upper<small>Qi Jab, Rising Upper. High. 8F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Axe Combo<small>Axe Kick, Crescent Heel. Mid, Mid. 18F · −5 guarded · bounces them off the floor.</small></td><td class="cmd">K, K</td></tr>
           <tr><td>Twin Jab Stamp<small>Qi Jab, Twin Qi Jab, Stamping Kick. High, Mid. 7F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>Twin Jab Palm<small>Qi Jab, Twin Qi Jab, Qi Palm Thrust. High, Mid. 7F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>Twin Jab Upper<small>Qi Jab, Twin Qi Jab, Rising Upper. High. 7F · −12 guarded · launches.</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>Kick-Palm Burst<small>Quick Kick, Kick-Palm Burst. High. 8F · −4 guarded · knockdown.</small></td><td class="cmd">J, I</td></tr>
           <tr><td>Iron Elbow<small>Qi Palm, Iron Elbow. High, Mid. 15F · −6 guarded · knockdown (a wall splat near a wall).</small></td><td class="cmd">I, I</td></tr>
         </tbody>
@@ -104,6 +106,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>気昇打<small>気の突き→昇り打ち。上段。8F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>踵落とし連撃<small>踵落とし→三日月踵。中段・中段。18F・ガード−5・ヒット：バウンド。</small></td><td class="cmd">K, K</td></tr>
           <tr><td>連拳踏み蹴り<small>気の突き→気の連拳→踏み蹴り。上段・中段。7F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>連拳掌打<small>気の突き→気の連拳→気の掌突き。上段・中段。7F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>連拳昇打<small>気の突き→気の連拳→昇り打ち。上段。7F・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>蹴り掌打<small>速蹴り→蹴り掌打。上段。8F・ガード−4・ヒット：ダウン。</small></td><td class="cmd">J, I</td></tr>
           <tr><td>鉄肘<small>気掌→鉄肘。上段・中段。15F・ガード−6・ヒット：ダウン（壁際なら壁張り付き）。</small></td><td class="cmd">I, I</td></tr>
         </tbody>

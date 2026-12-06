@@ -48,6 +48,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Rat Flurry<small>Rat Jab, Rat Jab 2, Rat Thrust. High. 9F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
           <tr><td>Boar Rising Tusk<small>Rat Jab, Rising Tusk. High. 9F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Snake Coil Chain<small>Rat Jab, Rat Jab 2, Snake Coil Sweep. High, Low. 9F · −15 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>Rat Rising Tusk<small>Rat Jab, Rat Jab 2, Rising Tusk. High. 9F · −12 guarded · launches.</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>Horse Gallop Pass<small>Horse Gallop Slash, Horse Pass (cut lands from behind). High. 14F · −5 guarded · knockdown. Crosses up: guard the other way.</small></td><td class="cmd">I, I</td></tr>
           <tr><td>Goat Somersault<small>Horse Hoof Kick, Goat Somersault Heel (somersault). High, Mid. 18F · −5 guarded · bounces them off the floor. Ends with an overhead: guard standing.</small></td><td class="cmd">K, K</td></tr>
           <tr><td>Boar Stomp Kick<small>Ox Stampede Kick, Boar Stomp Kick. Mid, High. 24F · — guarded.</small></td><td class="cmd">→ → + J, J</td></tr>
@@ -110,6 +111,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>鼠連撃<small>鼠の突き→鼠の突き2→鼠の貫き。上段。9F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
           <tr><td>猪牙昇<small>鼠の突き→昇り牙。上段。9F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>蛇巻き<small>鼠の突き→鼠の突き2→蛇巻き払い。上段・下段。9F・ガード−15・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>子の昇り牙<small>鼠の突き→鼠の突き2→昇り牙。上段。9F・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>馬駆け抜け<small>馬駆け斬り→馬抜け（背後から斬る）。上段。14F・ガード−5・ヒット：ダウン。 めくり：逆にガード。</small></td><td class="cmd">I, I</td></tr>
           <tr><td>山羊返し<small>馬蹄蹴り→山羊返しの踵（宙返り）。上段・中段。18F・ガード−5・ヒット：バウンド。 中段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
           <tr><td>猪踏み蹴り<small>牛突蹴り→猪踏み蹴り。中段・上段。24F・ガード—。</small></td><td class="cmd">→ → + J, J</td></tr>

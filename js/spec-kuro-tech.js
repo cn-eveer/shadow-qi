@@ -30,6 +30,17 @@
   add('J, I', 'Kick-Palm Burst', [{ l: 'Kick-Palm Burst', h: 'high', su: 12, ac: 4, rc: 18, g: -4, ht: 'hit:kd', a: [53, 92, 98, 118], st: 10, dm: 65 }]);
   add('I, I', 'Iron Elbow', [{ l: 'Iron Elbow', h: 'mid', su: 14, ac: 4, rc: 22, g: -6, ht: 'hit:down · wall splat', a: [40, 82, 80, 120], st: 18, dm: 70 }]); }
 // ↓ + P + K (on request): no Lv1 super any more — a desperation tackle (捨て身タックル) for Kuro, Tetsu and Mei: it costs guard meter, not MP,
+// 1.7.1: everyone has the three-hit strings U, U, U / U, U, I / U, U, K — Kuro gains U, U, I; Tetsu gains U, U, U and U, U, I; Mei gains U, U and all three
+{ const rowOf = (k, c) => SPEC_DATA[k].find(r => r.c === c), first = (k, c) => ({ ...rowOf(k, c).hits[0], rc: null, g: null, ht: null }), cl = h => JSON.parse(JSON.stringify(h)), put = (k, c, nm, hs) => { if (!rowOf(k, c)) SPEC_DATA[k].push({ c, nm, hits: hs }); };
+  { const u2 = cl(rowOf('ninja', 'U, U, U').hits[1]), up = cl(rowOf('ninja', 'U, I').hits[1]); put('ninja', 'U, U, I', 'Rat Rising Tusk', [first('ninja', 'U'), u2, up]); }
+  { const b2 = cl(rowOf('brawler', 'U, U, K').hits[1]), up = cl(rowOf('brawler', 'U, I').hits[1]);
+    put('brawler', 'U, U, U', 'Twin Jab Palm', [first('brawler', 'U'), b2, { l: 'Qi Palm Thrust', h: 'mid', su: 11, ac: 4, rc: 22, g: -8, ht: 'hit:down', a: [52, 92, 94, 116], st: 12, dm: 55 }]);
+    put('brawler', 'U, U, I', 'Twin Jab Upper', [first('brawler', 'U'), b2, up]); }
+  { const m2 = { l: 'Staff Tap 2', h: 'high', su: 9, ac: 3, a: [50, 88, 94, 112], st: 10, dm: 28, cx: 'super' }, up = cl(rowOf('staff', 'U, I').hits[1]);
+    put('staff', 'U, U, U', 'Staff Flurry', [first('staff', 'U'), m2, { l: 'Pole Drive', h: 'mid', su: 12, ac: 4, rc: 22, g: -8, ht: 'hit:down', a: [55, 100, 90, 116], st: 12, dm: 55, cx: 'super' }]);
+    put('staff', 'U, U, I', 'Staff Cloud Lift', [first('staff', 'U'), m2, up]);
+    put('staff', 'U, U, K', 'Staff Ram Chain', [first('staff', 'U'), m2, { l: 'Butt Drive', h: 'mid', su: 15, ac: 4, rc: 24, g: -12, ht: 'hit:kd', a: [50, 104, 60, 104], st: 14, dm: 60, cx: 'super' }]); }
+}
 // has armor from its first frame to the end of its hit, and launches on a hit
 const TACKLE_GUARD = 35; // (of the 100 guard meter)
 for (const k of ['ninja', 'brawler', 'staff']) { const r = SPEC_DATA[k].find(x => x.c === 'Punch + Kick'); if (!r) continue;

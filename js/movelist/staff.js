@@ -47,6 +47,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>Cloud Launcher<small>Staff Tap, Rising Staff Finish. High. 10F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Staff Flurry<small>Staff Tap, Staff Tap 2, Pole Drive. High, Mid. 9F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>Staff Cloud Lift<small>Staff Tap, Staff Tap 2, Rising Staff Finish. High. 9F · −12 guarded · launches.</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>Staff Ram Chain<small>Staff Tap, Staff Tap 2, Butt Drive. High, Mid. 9F · −14 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
           <tr><td>Double Swing<small>Windmill Swing, Back Swing (overhead). High, Mid. 24F · −5 guarded · bounces them off the floor. Ends with an overhead: guard standing.</small></td><td class="cmd">K, K</td></tr>
         </tbody>
       </table></div>
@@ -101,6 +104,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>雲昇り打ち<small>杖突き→昇り棍（締め）。上段。10F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>杖連打<small>杖突き→杖突き2→棍の押し込み。上段・中段。9F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>雲昇り連打<small>杖突き→杖突き2→昇り棍（締め）。上段。9F・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>杖突き連撃<small>杖突き→杖突き2→石突き押し。上段・中段。9F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
           <tr><td>二連旋回<small>風車旋回→返し打ち（中段）。上段・中段。24F・ガード−5・ヒット：バウンド。 中段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
         </tbody>
       </table></div>
