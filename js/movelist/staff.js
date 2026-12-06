@@ -30,7 +30,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Long Staff Lunge<small>High. 24F · +3 guarded · knockdown (a wall splat near a wall).</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Pole Spin Kick<small>Mid. 14F · −14 guarded.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Cloud Dive Strike<span class="tg ovh">Overhead</span><small>Overhead · 2 hits. 22–40F · −2 guarded · bounces them off the floor.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Whirling Guard<small>A parry from the 8th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (staff counter, elbow counter, butt counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Whirling Guard<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (staff counter, elbow counter, butt counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Cloud Somersault<span class="tg ovh">Overhead</span><small>Overhead. 21F · −18 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Back Vault Smash<span class="tg aa">Anti-air</span><small>Low. 26F · −16 guarded · launches. She vaults back, lands crouched and sweeps the staff low along the floor. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Cloud Rising Upper<span class="tg aa">Anti-air</span><small>High · 2 hits. 40F · −5 guarded · bounces them off the floor. Anti-air. Invincible 4–16F. A long hop back (about 100 px), then a fast dash in (about 300 px) to the rising upper. Press ↓ while she is hopping back to cancel it: no strike, and she is back in neutral a moment later.</small></td><td class="cmd">← ← + K</td></tr>
@@ -90,7 +90,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>長棍突進<small>上段。24F・ガード+3・ヒット：ダウン（壁際なら壁張り付き）。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>棒回転蹴り<small>中段。14F・ガード−14。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>雲落とし<span class="tg ovh">頭上段</span><small>頭上段・2ヒット。22–40F・ガード−2・ヒット：バウンド。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>旋棍受け<small>8F目から29F間の当て身。上段・中段・下段を取り、取るとガード不能の3連撃（棍返し・肘返し・石突き返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>旋棍受け<small>4F目から29F間の当て身。上段・中段・下段を取り、取るとガード不能の3連撃（棍返し・肘返し・石突き返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>觔斗雲<span class="tg ovh">頭上段</span><small>頭上段。21F・ガード−18・ヒット：ダウン。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>後ろ棒高跳び叩き<span class="tg aa">対空</span><small>下段。26F・ガード−16・ヒット：打ち上げ。後ろへ跳び、しゃがんで着地し、杖で足元を払う。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>雲昇棍<span class="tg aa">対空</span><small>上段・2ヒット。40F・ガード−5・ヒット：バウンド。 対空。 4〜16F無敵。長く後ろへ跳び（約100px）、そこから速く前へ踏み込んで（約300px）昇り打つ。後ろへ跳んでいる間に↓を押すとキャンセル（攻撃は出ず、すぐ立ち状態に戻る）。</small></td><td class="cmd">← ← + K</td></tr>

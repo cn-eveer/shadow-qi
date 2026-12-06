@@ -27,7 +27,7 @@ const F171 = (() => {
   const T = {
     ninja: {   // Kuro
       'sp.bPH': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'sp.fK': { su: 12, rec: 8, blk: -8, hit: 4, ctr: 7 },
-      'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'sp.bK': { su: 18, rec: 20, blk: -14 }, 'sp.bP': { su: 4, rec: 7 }, 'sp.fPH': { su: 18, rec: 16, blk: -14 }, 'sp.fP': { su: 20, rec: 14, blk: -20 }, 'sp.fKH': { su: 24, rec: 12, blk: -14 } },
+      'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'sp.bK': { su: 18, rec: 20, blk: -14 }, 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 18, rec: 16, blk: -14 }, 'sp.fP': { su: 20, rec: 14, blk: -20 }, 'sp.fKH': { su: 24, rec: 12, blk: -14 } },
     brawler: { // Tetsu
       'sp.bPH': { su: 16, rec: 0, blk: 0, hit: 12 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'sp.fKH': { su: 14, rec: 20, blk: -14 }, 'sp.fP': { su: 16, rec: 22, blk: -12 },
       'sp.bKH': { blk: -18 }, 'sp.fK': { su: 16, rec: 16, blk: -20 } },
@@ -48,13 +48,13 @@ const F171 = (() => {
   // ---- the rest of the techniques, set by the pattern of the ones above: the same command on the other fighters (→→U 16/16/−14 ... →→K 18/12/−14 ... ← ← + J 18/18/−14 ... light projectile 14/0/0 +4,
   //      heavy projectile 18/0/0 +12) and that fighter's own style (Jesse's guns 10–14, Mei's staff 10–14, Lyra's beams 16). Nothing launches from a guard plus: every melee technique ends −8 … −20. Parries and stances keep what they have.
   const T2 = {
-    brawler: { 'sp.bP': { su: 4, rec: 7 }, 'sp.fPH': { su: 14, rec: 16, blk: -14 }, 'sp.bK': { su: 16, rec: 16, blk: -14 }, 'sp.bKH': { su: 20, rec: 18 } },
-    kappa: { 'sp.bP': { su: 4, rec: 7 }, 'sp.fKH': { su: 22, rec: 14, blk: -14 }, 'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
-    salary: { 'sp.bP': { su: 4, rec: 7 }, 'sp.fPH': { su: 18, rec: 16, blk: -16 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.hk': { su: 20, rec: 20 } },
+    brawler: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 14, rec: 16, blk: -14 }, 'sp.bK': { su: 16, rec: 16, blk: -14 }, 'sp.bKH': { su: 20, rec: 18 } },
+    kappa: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fKH': { su: 22, rec: 14, blk: -14 }, 'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
+    salary: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 18, rec: 16, blk: -16 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.hk': { su: 20, rec: 20 } },
     alchemist: { 'sp.fK': { su: 12, rec: 14, blk: -14 }, 'sp.fKH': { su: 18, rec: 14, blk: -12 }, 'sp.fP': { su: 16, rec: 18, blk: -14 }, 'sp.fPH': { su: 16, rec: 16, blk: -16 }, 'sp.bKH': { su: 24, rec: 16, blk: -14 },
       'sp.bP': { su: 14, rec: 16, blk: -12 }, 'sp.bPH': { su: 16, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 10, blk: -10 }, 'bf.hk': { su: 24, rec: 16, blk: -14 }, 'bf.hp': { su: 22, rec: 18, blk: -16 }, 'bf.lk': { su: 14, rec: 16, blk: -14 } },
-    staff: { 'sp.bP': { su: 4, rec: 7 }, 'sp.fK': { su: 18, rec: 16, blk: -14 }, 'sp.fKH': { su: 22, rec: 12, blk: -14 }, 'bf.hp': { su: 18, rec: 14, blk: -10 } },
-    paladin: { 'sp.bP': { su: 4, rec: 7 }, 'sp.fPH': { su: 14, rec: 16 }, 'sp.fKH': { su: 24, rec: 14, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
+    staff: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fK': { su: 18, rec: 16, blk: -14 }, 'sp.fKH': { su: 22, rec: 12, blk: -14 }, 'bf.hp': { su: 18, rec: 14, blk: -10 } },
+    paladin: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 14, rec: 16 }, 'sp.fKH': { su: 24, rec: 14, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
     gunman: { 'sp.fP': { su: 16, rec: 14, blk: -14 }, 'sp.fK': { su: 16, rec: 14, blk: -14 }, 'sp.bP': { su: 16, rec: 16, blk: -14 }, 'sp.bPH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 10, blk: -10 } },
     psychic: { 'sp.fP': { su: 16, rec: 16, blk: -14 }, 'sp.fPH': { su: 16, rec: 16, blk: -16 }, 'sp.fK': { su: 20, rec: 16, blk: -16 }, 'sp.fKH': { rec: 18, blk: -16 }, 'sp.bP': { su: 16, rec: 16, blk: -14 }, 'sp.bK': { su: 16, rec: 18, blk: -14 }, 'sp.bKH': { su: 18, rec: 18, blk: -14 } },
   };
@@ -63,10 +63,13 @@ const F171 = (() => {
   const AIR = { ffhp: { all: { su: 9, rec: 12, blk: -10 }, gunman: { su: 12, rec: 14, blk: -10 }, psychic: { su: 14, rec: 16, blk: -12 } },
                 bbhk: { all: { su: 12, rec: 18, blk: -18 }, gunman: { su: 14, rec: 20, blk: -20 }, psychic: { su: 16, rec: 22, blk: -22 } } };
   for (const k of ORD) { const t = T[k] = T[k] || {}; t['air.ffhp'] = AIR.ffhp[k] || AIR.ffhp.all; t['air.bbhk'] = AIR.bbhk[k] || AIR.bbhk.all; }
+  // 1.7.1: every parry (← ← + U for Kuro, Tetsu, Mei, Aldric, Kappa, Tanaka; Aldric's ← ← + I and prayer, Jesse's Showdown, Tanaka's Devil's Trap): ready on the 4th frame, 8F to recover
+  for (const k of ['brawler', 'kappa', 'ninja', 'salary', 'staff', 'paladin']) T[k]['sp.bP'] = { su: 4, rec: 8, parry: true };
+  T.paladin['sp.bPH'] = { su: 4, rec: 8, parry: true }; T.paladin['sp.bKH'] = { su: 4, rec: 8, parry: true }; T.gunman['sp.bKH'] = { su: 4, rec: 8, parry: true }; T.salary['sp.bK'] = { su: 4, rec: 8, parry: true };
   // 1.7.1 (later request): every normal and every technique recovers 5F longer and is 5F more minus on guard (hit / counter advantage stay as they were; parries and the strings' own rule are not touched)
   const REC_PLUS = 5, BLK_PLUS = 5, N0 = JSON.parse(JSON.stringify(N)); // (N0: the normals as they were — the steps of a string keep their own rule)
   for (const c of Object.keys(N)) for (const k of ORD) { if (typeof N[c].rec[k] === 'number') N[c].rec[k] += REC_PLUS; if (typeof N[c].blk[k] === 'number') N[c].blk[k] -= BLK_PLUS; }
-  for (const k of Object.keys(T)) for (const inp of Object.keys(T[k])) { const e = T[k][inp]; if (!e || (inp === 'sp.bP' && e.blk == null)) continue; // (the ← ← + U parry keeps its numbers)
+  for (const k of Object.keys(T)) for (const inp of Object.keys(T[k])) { const e = T[k][inp]; if (!e || e.parry) continue; // (the parries keep their own numbers: 4F / 8F)
     T[k][inp] = { ...e, ...(e.rec != null ? { rec: e.rec + REC_PLUS } : e.blk != null ? { recAdd: REC_PLUS } : {}), ...(e.blk != null ? { blk: e.blk - BLK_PLUS } : {}) }; }
   // ---- id lookup: which move id each input resolves to, per fighter (built once the characters exist) ----
   const IDS = {}; // fighter key → move id → entry
@@ -107,7 +110,7 @@ const F171 = (() => {
   const apply = (f, mv, t) => {
     mv.speedUp = 0; f.spdAcc = 0; mv.f171 = true; mv.f171t = t;
     if (t.su != null) {
-      const now = f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, d = t.su + (t.cmd !== 'dI' && SU_ADJ[keyOf(f)] || 0) + (f.y > 0 && !SU_ADJ[keyOf(f)] ? 1 : 0) - now; // (an air technique counts one frame less than the formula, for everyone but Jesse, whose bullets already carry the +1) // (the training counter reads one more than pre + startup + 1)
+      const now = f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, d = t.su + (t.cmd !== 'dI' && !t.parry && SU_ADJ[keyOf(f)] || 0) + (f.y > 0 && !SU_ADJ[keyOf(f)] ? 1 : 0) - now; // (an air technique counts one frame less than the formula, for everyone but Jesse, whose bullets already carry the +1) // (the training counter reads one more than pre + startup + 1)
       if (d > 0) f.pre += d;
       else if (d < 0) { const cut = Math.min(f.pre, -d); f.pre -= cut; const rem = -d - cut; if (rem > 0) { mv.startup = Math.max(1, mv.startup - rem); if (mv.hitFrom != null) mv.hitFrom = Math.max(1, mv.hitFrom - rem);
         if (mv.kSeq && mv.kSeq.hits) { const same = mv.kHits === mv.kSeq.hits, hs = mv.kSeq.hits.map(h => ({ ...h, su: Math.max(1, h.su - rem) })); // (a sequence technique hits on its own clock: its hits move up with the start-up, or the active frames would be over before the blow lands)

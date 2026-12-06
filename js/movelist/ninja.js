@@ -29,7 +29,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Dog Kunai Slash<small>High. 22F · −8 guarded · +4 on hit.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Ox Stampede Kick<small>Mid. 24F · −4 guarded · +6 on hit.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Dragon Drop Kick<small>Overhead. 22–40F · −12 guarded · bounces them off the floor.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Sheep Wool Counter<small>A parry from the 8th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with an unblockable blow (ram toss) that knocks down.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Sheep Wool Counter<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with an unblockable blow (ram toss) that knocks down.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Tiger Thunder Ball<small>Mid. 19F · travels 350 px · +2 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Mouse Slide<small>Low. 22F · −20 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Rabbit Back-flip Kick<span class="tg aa">Anti-air</span><small>High. 25F · −10 guarded · bounces them off the floor. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">← ← + K</td></tr>
@@ -95,7 +95,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>犬クナイ斬り<small>上段。22F・ガード−8・ヒット+4。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>牛突蹴り<small>中段。24F・ガード−4・ヒット+6。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>龍落とし<small>頭上段。22–40F・ガード−12・ヒット：バウンド。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>羊毛返し<small>8F目から29F間の当て身。上段・中段・下段を取り、取るとガード不能の一撃（羊投げ）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>羊毛返し<small>4F目から29F間の当て身。上段・中段・下段を取り、取るとガード不能の一撃（羊投げ）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>虎雷球<small>中段。19F・飛距離350px・ガード+2・ヒット：気絶。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>鼠滑り<small>下段。22F・ガード−20・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>兎宙返り蹴り<span class="tg aa">対空</span><small>上段。25F・ガード−10・ヒット：バウンド。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">← ← + K</td></tr>
