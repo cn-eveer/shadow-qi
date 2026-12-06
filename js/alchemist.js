@@ -82,7 +82,7 @@ const throwAnim = n => (f, mf) => { const mv = f.move; if (mf < mv.startup || mf
 const KNUCKLE = { wind: 'alKnuckleW', pose: 'alKnuckle', startup: 6, recovery: 9 };
 const volleyBeat = lvl => (f, o, k) => { if (k <= 14 && k % 7 === 0) alchemistVolley(f, o, lvl, k / 7); }; // three stones, seven frames apart
 // the duet strings: up to three presses of U and J in any order, then a finisher
-const DUET1 = { lp: 'aU2', lk: 'aJ2', hp: 'aGrab', dhp: 'aUp', hk: 'aVol' }, DUET2 = { lp: 'aHam', lk: 'aJF', hp: 'aGrab', dhp: 'aUp', hk: 'aVol' };
+const DUET1 = { lp: 'aU2', lk: 'aJ2', hp: 'aUp', dhp: 'aUp', hk: 'aVol' }, DUET2 = { lp: 'aHam', lk: 'aJF', hp: 'aUp', dhp: 'aUp', hk: 'aVol' };
 const hStone = (label, chain) => beat(label, 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 7, recovery: 13, near: KNUCKLE, also: (f, o) => hohenStone(f, o), chain, midHit: true }); // (the next press can come a little late and still string; midHit: on J, but a stone or a knuckle at body height — guard it standing)
 {
   const throwing = (label, fn, ex = {}) => beat(label, 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 9, recovery: 14, also: fn, ...ex });
@@ -357,7 +357,7 @@ function golemStrike(f, g, a, A, o) {
 }
 function golemOrder(f, kind) { // queue the golem's next blow (I while it holds them: the heave)
   const g = f.golem; if (!g || f.ko || g.broken) return;
-  if (g.hold) { if (kind !== 'hp') return; kind = 'heave'; }
+  if (g.hold) { if (kind !== 'hp' && kind !== 'upper') return; kind = 'heave'; }
   g.queue = kind; g.qT = 0; g.qBy = f.serial;
 }
 function golemStart(f, kind, by) { const g = f.golem, o = other(f); if (!g || g.broken) return; g.facing = Math.sign(o.x - g.x) || g.facing; g.alt = !g.alt; g.act = { kind, t: 0, id: ++serial, hit: false, alt: g.alt, by: by != null ? by : g.qBy }; g.queue = null; if (['hp', 'heave', 'ham', 'upper'].includes(kind)) sfx('swing'); }
