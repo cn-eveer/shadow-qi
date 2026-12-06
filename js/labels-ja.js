@@ -702,7 +702,7 @@ Object.assign(LABEL_JA, {
   "Lv3 Super: Great Qi Cannon": "Lv3超必殺技：大気功砲", "Great Qi Cannon": "大気功砲", "Lv3 Super: Great Qi Cannon (air)": "Lv3超必殺技：大気功砲（空中）", "Great Qi Cannon (air)": "大気功砲（空中）", "Great Qi Cannon blast": "大気功砲（爆発）",
   // Mei
   "Rising Staff": "昇り棍", "Staff Boomerang": "棍ブーメラン",
-  "Staff Tap": "杖突き", "Staff Tap 2": "杖突き2", "Pole Drive": "棍の押し込み", "Butt Drive": "石突き押し", "Qi Palm Thrust": "気の掌突き", "Butt Strike": "石突き", "Long Staff Thrust": "長棍突き", "Windmill Swing": "風車旋回",
+  "Staff Tap": "杖突き", "Staff Tap 2": "杖突き2", "Pole Drive": "棍の押し込み", "Boar Stomp Kick 2": "猪踏み蹴り2", "Rat Rear Kick": "鼠の後ろ蹴り", "Quick Kick 2": "速蹴り2", "Heel Smash": "踵砕き", "Butt Strike 2": "石突き2", "Butt Smash": "石突き砕き", "Butt Drive": "石突き押し", "Qi Palm Thrust": "気の掌突き", "Butt Strike": "石突き", "Long Staff Thrust": "長棍突き", "Windmill Swing": "風車旋回",
   "Low Tap": "下段突き", "Low Butt Strike": "下段石突き", "Low Sweep": "足払い",
   "Air Tap": "空中突き", "Air Butt Strike": "空中石突き", "Air Long Thrust": "空中長棍", "Air Staff Drop": "空中叩き落とし", "Cloud Dive": "雲急降下",
   "Staff Vault Smash": "棒高跳び叩き", "Vault Smash (drop)": "棒高跳び叩き（落下）", "Vault Rising Tap (crouching)": "昇り突き（しゃがみ）",

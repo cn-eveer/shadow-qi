@@ -40,6 +40,11 @@
     put('staff', 'U, U, U', 'Staff Flurry', [first('staff', 'U'), m2, { l: 'Pole Drive', h: 'mid', su: 12, ac: 4, rc: 22, g: -8, ht: 'hit:down', a: [55, 100, 90, 116], st: 12, dm: 55, cx: 'super' }]);
     put('staff', 'U, U, I', 'Staff Cloud Lift', [first('staff', 'U'), m2, up]);
     put('staff', 'U, U, K', 'Staff Ram Chain', [first('staff', 'U'), m2, { l: 'Butt Drive', h: 'mid', su: 15, ac: 4, rc: 24, g: -12, ht: 'hit:kd', a: [50, 104, 60, 104], st: 14, dm: 60, cx: 'super' }]); }
+  // J, J / J, K / J, J, K for the three who had no J string
+  { const jj = (k, l2, kick) => { put(k, 'J, J', l2.nm, [first(k, 'J'), l2.h]); put(k, 'J, K', kick.nm, [first(k, 'J'), kick.h]); put(k, 'J, J, K', l2.nm + ' + ' + kick.nm, [first(k, 'J'), cl(l2.h), cl(kick.h)]); };
+    jj('ninja', { nm: 'Boar Twin Kick', h: { l: 'Boar Stomp Kick 2', h: 'high', su: 8, ac: 3, a: [46, 80, 90, 106], st: 8, dm: 28, cx: 'super' } }, { nm: 'Boar Heel Drop', h: { l: 'Rat Rear Kick', h: 'mid', su: 12, ac: 4, rc: 22, g: -12, ht: 'hit:kd', a: [48, 92, 60, 100], st: 12, dm: 60, cx: 'super' } });
+    jj('brawler', { nm: 'Twin Quick Kick', h: { l: 'Quick Kick 2', h: 'high', su: 8, ac: 3, a: [46, 80, 90, 106], st: 8, dm: 30, cx: 'super' } }, { nm: 'Quick Heel Smash', h: { l: 'Heel Smash', h: 'mid', su: 12, ac: 4, rc: 22, g: -12, ht: 'hit:kd', a: [48, 92, 60, 100], st: 12, dm: 62, cx: 'super' } });
+    jj('staff', { nm: 'Twin Butt Strike', h: { l: 'Butt Strike 2', h: 'high', su: 8, ac: 3, a: [46, 70, 90, 106], st: 8, dm: 26, cx: 'super' } }, { nm: 'Butt Smash', h: { l: 'Butt Smash', h: 'mid', su: 13, ac: 4, rc: 24, g: -12, ht: 'hit:kd', a: [50, 100, 60, 104], st: 12, dm: 60, cx: 'super' } }); }
 }
 // has armor from its first frame to the end of its hit, and launches on a hit
 const TACKLE_GUARD = 35; // (of the 100 guard meter)

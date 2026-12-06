@@ -107,6 +107,9 @@ Object.assign(SPEC_CFG.brawler.strings, { 'U, U, U': ['tJab2', 'tJab3'], 'U, U, 
 Object.assign(SPEC_CFG.brawler.stringPose, { tJab3: ['pt_tGathL', 'pt_tStompP_r22_0'], tUp2: SPEC_CFG.brawler.stringPose.tUp });
 Object.assign(SPEC_CFG.ninja.strings, { 'U, U, I': ['n2', 'nL2'] }); Object.assign(SPEC_CFG.ninja.stringPose, { nL2: SPEC_CFG.ninja.stringPose.nL });
 Object.assign(SPEC_CFG.staff.strings, { 'U, U, U': ['mJab2', 'mJab3'], 'U, U, I': ['mJab2', 'mUp2'], 'U, U, K': ['mJab2', 'mRam'] });
+Object.assign(SPEC_CFG.ninja.strings, { 'J, J': ['nJ2'], 'J, K': ['nJK'], 'J, J, K': ['nJ2', 'nJK2'] }); Object.assign(SPEC_CFG.ninja.stringPose, { nJ2: ['kuCoilK', 'kJ'], nJK: ['kuCoilK', 'kK'], nJK2: ['kuCoilK', 'kK'] });
+Object.assign(SPEC_CFG.brawler.strings, { 'J, J': ['tJ2'], 'J, K': ['tJK'], 'J, J, K': ['tJ2', 'tJK2'] }); Object.assign(SPEC_CFG.brawler.stringPose, { tJ2: ['teGathL', 'teJ'], tJK: ['teGath', 'teK'], tJK2: ['teGath', 'teK'] });
+Object.assign(SPEC_CFG.staff.strings, { 'J, J': ['mJ2'], 'J, K': ['mJK'], 'J, J, K': ['mJ2', 'mJK2'] }); Object.assign(SPEC_CFG.staff.stringPose, { mJ2: ['staffSwingW', 'staffSwing'], mJK: ['slamW', 'staffSlam'], mJK2: ['slamW', 'staffSlam'] });
 Object.assign(SPEC_CFG.staff.stringPose, { mJab2: ['staffJabW', 'staffJab'], mJab3: ['staffLowW', 'staffLowThrust'], mUp2: SPEC_CFG.staff.stringPose.mUp, mRam: ['slamW', 'staffSlam'] });
 Object.assign(SPEC_CFG.brawler.stringPose, { tJab2: ['pt_tGathL', 'pt_tStompP_r22_0'], tStamp: ['pt_tGathL', 'pt_tStampK_r1_0'], tKickPalm: ['pt_tGath', 'pt_tDPalm_r2_0'], tElbow: ['teGath', 'teKao'] });
 // Mei's J and K (on request): the page draws them exactly like U and I; here they go backward — she leans in, then pulls her body back
