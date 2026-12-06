@@ -53,7 +53,7 @@ Object.assign(POSES, { // throwing a stone: the arm drawn back behind him with t
 const conductIn = (f, mv, mf) => { // the doctor keeps conducting until the golem has thrown the blow he ordered: no new order (or string step) before it lands
   const g = f.golem; if (!g || mf <= mv.startup) return; // (and for a heavy blow that's guarded or misses, until the golem has nearly recovered: he's committed to it, so it can be punished)
   const a = g.act, A = a && GOLEM_ACT[a.kind], mine = a && a.by === f.serial;
-  const busy = (g.queue && g.qBy === f.serial) || (mine && !a.hit && a.t < A.su + A.ac), committed = mine && !A.light && a.res !== 'hit' && a.t < A.su + A.ac + A.rec - 4;
+  const busy = (g.queue && g.qBy === f.serial) || (mine && !a.hit && a.t < A.su + A.ac), committed = mine && !A.light && a.res !== 'hit' && a.t < A.su + A.ac + A.rec + 2; // (1.7.1: five frames longer than the golem's own swing: every recovery is +5)
   if (busy && mf - mv.startup < 90) mv.active = Math.max(mv.active, mf - mv.startup + 2); // (still giving the order: the string can't go on yet)
   else if (committed) mv.recovery = Math.max(mv.recovery, mf - mv.startup - mv.active + 2); // (it's been thrown and missed or been guarded: he's open)
 };

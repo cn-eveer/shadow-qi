@@ -63,6 +63,11 @@ const F171 = (() => {
   const AIR = { ffhp: { all: { su: 9, rec: 12, blk: -10 }, gunman: { su: 12, rec: 14, blk: -10 }, psychic: { su: 14, rec: 16, blk: -12 } },
                 bbhk: { all: { su: 12, rec: 18, blk: -18 }, gunman: { su: 14, rec: 20, blk: -20 }, psychic: { su: 16, rec: 22, blk: -22 } } };
   for (const k of ORD) { const t = T[k] = T[k] || {}; t['air.ffhp'] = AIR.ffhp[k] || AIR.ffhp.all; t['air.bbhk'] = AIR.bbhk[k] || AIR.bbhk.all; }
+  // 1.7.1 (later request): every normal and every technique recovers 5F longer and is 5F more minus on guard (hit / counter advantage stay as they were; parries and the strings' own rule are not touched)
+  const REC_PLUS = 5, BLK_PLUS = 5, N0 = JSON.parse(JSON.stringify(N)); // (N0: the normals as they were — the steps of a string keep their own rule)
+  for (const c of Object.keys(N)) for (const k of ORD) { if (typeof N[c].rec[k] === 'number') N[c].rec[k] += REC_PLUS; if (typeof N[c].blk[k] === 'number') N[c].blk[k] -= BLK_PLUS; }
+  for (const k of Object.keys(T)) for (const inp of Object.keys(T[k])) { const e = T[k][inp]; if (!e || (inp === 'sp.bP' && e.blk == null)) continue; // (the ← ← + U parry keeps its numbers)
+    T[k][inp] = { ...e, ...(e.rec != null ? { rec: e.rec + REC_PLUS } : e.blk != null ? { recAdd: REC_PLUS } : {}), ...(e.blk != null ? { blk: e.blk - BLK_PLUS } : {}) }; }
   // ---- id lookup: which move id each input resolves to, per fighter (built once the characters exist) ----
   const IDS = {}; // fighter key → move id → entry
   const build = () => {
@@ -86,7 +91,7 @@ const F171 = (() => {
   const HO_STR = { aU2: ['p', 0], aJ2: ['k', 0], aHam: ['p', 1], aGrab: ['p', 1], aUp: ['p', 1], aVol: ['k', 1], aJF: ['k', 1] }; // (Hohen's steps carry no button of their own: the golem's blows count as I, the stones as K)
   const stringTarget = (f, mv0, k) => {
     const ho = k === 'alchemist' && HO_STR[mv0.strKey || mv0.id]; const mv = ho ? Object.assign(Object.create(mv0), { kind: ho[0], str: ho[1] }) : mv0;
-    const cmd = (mv.low || mv.stance === 'c' || (typeof heightOfLabel === 'function' && heightOfLabel(k, mv.label) === 'low' || /Sweep|Trip/.test(mv.label || '')) ? 'd' : '') + NK[mv.kind + mv.str], r = N[cmd]; if (!r || r.su[k] == null) return null;
+    const cmd = (mv.low || mv.stance === 'c' || (typeof heightOfLabel === 'function' && heightOfLabel(k, mv.label) === 'low' || /Sweep|Trip/.test(mv.label || '')) ? 'd' : '') + NK[mv.kind + mv.str], r = N0[cmd]; if (!r || r.su[k] == null) return null;
     const n = (mv.chainDepth || 1) + 1, adj = STR_ADJ[k + '.' + mv.strKey] || {}, rowBlk = r.blk[k], rowRec = r.rec[k];
     const blk = Math.min(rowBlk, mv.str === 0 ? lightMinus(n) : heavyMinus(n, mv.kind)) + (adj.blk || 0), rec = rowRec + Math.max(0, Math.abs(blk) - Math.abs(rowBlk)); // (a step that is already more minus than this keeps its row)
     if (mv.str === 0 && !mv.launch && !mv.kd && !mv.bounce) return { cmd, su: r.su[k], rec, hit: r.hit[k], ctr: r.ctr[k], blk, plain: false, nopush: !!NOPUSH[cmd], str: true };
@@ -109,6 +114,7 @@ const F171 = (() => {
           mv.kSeq = { ...mv.kSeq, hits: hs }; if (same || mv.kHits) mv.kHits = hs; } } }
       if (mv.preTotal != null) mv.preTotal = f.pre; if (mv.tellPre) mv.tellPre = Math.min(mv.tellPre, f.pre); if (mv.antiPre) mv.antiPre = Math.min(mv.antiPre, f.pre);
     }
+    if (t.rec == null && t.recAdd) mv.recovery += t.recAdd;
     if (t.rec != null) { mv.recovery = t.rec + 1;  /* (the counter reads one less than the recovery) */ mv.recPlusAmt = 0; mv.fmRec = 0; }
     if (typeof t.hit === 'number') { mv.minHS = 1; mv.specHit = mv.advHit = mv.hitAdv = t.hit; if (typeof t.ctr === 'number') mv.counterStun = t.ctr - t.hit; }
     if (t.blk != null) { mv.blockAdv = mv.advBlock = t.blk; mv.noGuardLag = true; f.lastMoveTech = false; }
@@ -194,3 +200,11 @@ const chainLate = (f, inp, lc) => { // the next step of the string just ended (l
       if (game.frame - lc.t > LATE_CHAIN || (f.state !== 'stand' && f.state !== 'crouch' && f.state !== 'walk')) f.lastChain = null;
       else if (inp && inp.btn && !f.pre && !(inp.down && inp.btn === 'hp' && lc.mv.str === 0) && chainLate(f, inp, lc)) arguments[2] = { ...inp, btn: null }; }
     return base.apply(this, arguments); }; }
+
+// 1.7.1 (later request): the techniques the table above does not list recover 5F longer and are 5F more minus on guard as well (the listed ones got it in the table)
+const TECH_IDS = {};
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' ? f.move : null;
+    if (m && m.id && !m.f171 && !m.f171t && !m.f171x && !m.normal && !m.inString && !m.chainDepth && !m.super && !m.parry && !m.jug && !m.held && m.startup < 900 && m.recovery < 90 && f.ch) {
+      const ids = TECH_IDS[f.key] || (TECH_IDS[f.key] = new Set([...Object.values(f.ch.sp || {}), ...Object.values(f.ch.spBF || {})]));
+      if (ids.has(m.id)) { m.f171x = true; m.recovery += 5; if (typeof m.blockAdv === 'number') m.advBlock = m.blockAdv = m.blockAdv - 5; } }
+    return r; }; }
