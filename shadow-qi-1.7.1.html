@@ -613,7 +613,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         </tbody>
       </table></div>
       <p class="note">Press the next button while the previous hit is still going. Pressed later, it’s just a single attack. On top of these strings, any light attack (U or J) that hits or is guarded can go straight into another attack, so you can build your own combos, for example J then I. Crouching ducks the jabs, and kicking low between hits interrupts a combo.</p>
-      <p class="note"><b>Guarded launchers.</b> A launcher that’s guarded (U, U, I, ↓ + I, anything that lifts them) leaves a big opening.</p>
+      <p class="note"><b>Guarded launchers.</b> A launcher that’s guarded (↓ + I, anything that lifts them) leaves a big opening.</p>
       <h3>Launchers and juggles</h3>
       <div class="scroll"><table>
         <tbody>
@@ -741,16 +741,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Horse Hoof Drop<small>Overhead. 15F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>Bull Dive<small>Mid. 10F · −5 guarded · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
           <tr><td>Monkey Stoop Slash<small>Mid. 11F · −8 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Bird Wheel Kick<small>Mid. 15F · −5 guarded · bounces them off the floor.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Bird Wheel Kick<small>Mid. 15F · −5 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Boar Tusk Tempest<small>Mid. 20F · travels 403 px · +2 guarded · +9 on hit.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Snake Rising Fang<small>Low. 24F · −35 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Dog Kunai Slash<small>High. 22F · −8 guarded · +4 on hit.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Ox Stampede Kick<small>Mid. 24F · −4 guarded · +6 on hit.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Dragon Drop Kick<small>Overhead. 22–40F · −12 guarded · bounces them off the floor.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Dragon Drop Kick<small>Overhead. 22–40F · −12 guarded · knocks them down.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Sheep Wool Counter<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with an unblockable blow (ram toss) that knocks down.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Tiger Thunder Ball<small>Mid. 19F · travels 350 px · +2 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Mouse Slide<small>Low. 22F · −20 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Rabbit Back-flip Kick<span class="tg aa">Anti-air</span><small>High. 25F · −10 guarded · bounces them off the floor. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Rabbit Back-flip Kick<span class="tg aa">Anti-air</span><small>High. 25F · −10 guarded · knocks them down. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Shadow Clone (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. His next 5 techniques are each followed by his shadow, which repeats the attack a moment later for a second hit (half damage).</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Desperation Tackle (35% guard meter)<small>Mid. 16F · 0 guarded (not minus) · launches. Costs guard meter, not MP. Armor from its first frame to the end of its hit: it takes a blow and keeps going. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun. It runs up to 280 px at one steady speed, however far they are (the further, the later it comes out), with little recovery after.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
@@ -769,9 +769,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Boar Twin Kick<small>Boar Stomp Kick, Boar Stomp Kick 2. High. 9F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
           <tr><td>Boar Heel Drop<small>Boar Stomp Kick, Rat Rear Kick. High, Mid. 9F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
           <tr><td>Boar Chain Kick<small>Boar Stomp Kick, Boar Stomp Kick 2, Rat Rear Kick. High, Mid. 9F · −14 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>Rat Rising Tusk<small>Rat Jab, Rat Jab 2, Rising Tusk. High. 9F · −12 guarded · launches.</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>Rat Rising Tusk<small>Rat Jab, Rat Jab 2, Rising Tusk. High. 9F · −12 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>Horse Gallop Pass<small>Horse Gallop Slash, Horse Pass (cut lands from behind). High. 14F · −5 guarded · knockdown. Crosses up: guard the other way.</small></td><td class="cmd">I, I</td></tr>
-          <tr><td>Goat Somersault<small>Horse Hoof Kick, Goat Somersault Heel (somersault). High, Mid. 18F · −5 guarded · bounces them off the floor. Ends with an overhead: guard standing.</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>Goat Somersault<small>Horse Hoof Kick, Goat Somersault Heel (somersault). High, Mid. 18F · −5 guarded · knocks them down. Ends with an overhead: guard standing.</small></td><td class="cmd">K, K</td></tr>
           <tr><td>Boar Stomp Kick<small>Ox Stampede Kick, Boar Stomp Kick. Mid, High. 24F · — guarded.</small></td><td class="cmd">→ → + J, J</td></tr>
           <tr><td>Snake Strike<small>Ox Stampede Kick, Snake Strike. Mid, High. 24F · — guarded.</small></td><td class="cmd">→ → + J, U</td></tr>
           <tr><td>Hound Bite Cut<small>Ox Stampede Kick, Hound Bite Cut. Mid, High. 24F · — guarded · knockdown.</small></td><td class="cmd">→ → + J, I</td></tr>
@@ -807,16 +807,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>馬蹄落とし<small>頭上段。15F・ガード+6・ヒット+14。</small></td><td class="cmd">空中で K</td></tr>
           <tr><td>牛突進<small>中段。10F・ガード−5・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
           <tr><td>猿落斬<small>中段。11F・ガード−8・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
-          <tr><td>鳥輪蹴り<small>中段。15F・ガード−5・ヒット：バウンド。</small></td><td class="cmd">空中で ← ← + K</td></tr>
+          <tr><td>鳥輪蹴り<small>中段。15F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
           <tr><td>猪牙嵐<small>中段。20F・飛距離403px・ガード+2・ヒット+9。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>蛇昇牙<small>下段。24F・ガード−35・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>犬クナイ斬り<small>上段。22F・ガード−8・ヒット+4。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>牛突蹴り<small>中段。24F・ガード−4・ヒット+6。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>龍落とし<small>頭上段。22–40F・ガード−12・ヒット：バウンド。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>龍落とし<small>頭上段。22–40F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>羊毛返し<small>4F目から29F間の当て身。上段・中段・下段を取り、取るとガード不能の一撃（羊投げ）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>虎雷球<small>中段。19F・飛距離350px・ガード+2・ヒット：気絶。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>鼠滑り<small>下段。22F・ガード−20・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>兎宙返り蹴り<span class="tg aa">対空</span><small>上段。25F・ガード−10・ヒット：バウンド。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>兎宙返り蹴り<span class="tg aa">対空</span><small>上段。25F・ガード−10・ヒット：ダウン。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：影分身の術（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。次の必殺技5回に影が付き、少し遅れて同じ攻撃でもう一度当たる（半分の威力）。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>捨て身タックル（ガードゲージ35%）<small>中段。16F・ガード0（不利なし）・ヒット：打ち上げ。MPではなくガードゲージを使う。出始めから攻撃判定の終わりまでアーマー：攻撃を受けても止まらない。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せる。やられ中・ガード中は出せない。走る速さは距離に関係なく一定で、最大280px。技後の硬直も短い。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
@@ -835,9 +835,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>猪の連蹴り<small>猪踏み蹴り→猪踏み蹴り2。上段。9F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
           <tr><td>猪の踵落とし<small>猪踏み蹴り→鼠の後ろ蹴り。上段・中段。9F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
           <tr><td>猪の連鎖蹴り<small>猪踏み蹴り→猪踏み蹴り2→鼠の後ろ蹴り。上段・中段。9F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>子の昇り牙<small>鼠の突き→鼠の突き2→昇り牙。上段。9F・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>子の昇り牙<small>鼠の突き→鼠の突き2→昇り牙。上段。9F・ガード−12・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>馬駆け抜け<small>馬駆け斬り→馬抜け（背後から斬る）。上段。14F・ガード−5・ヒット：ダウン。 めくり：逆にガード。</small></td><td class="cmd">I, I</td></tr>
-          <tr><td>山羊返し<small>馬蹄蹴り→山羊返しの踵（宙返り）。上段・中段。18F・ガード−5・ヒット：バウンド。 中段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>山羊返し<small>馬蹄蹴り→山羊返しの踵（宙返り）。上段・中段。18F・ガード−5・ヒット：ダウン。 中段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
           <tr><td>猪踏み蹴り<small>牛突蹴り→猪踏み蹴り。中段・上段。24F・ガード—。</small></td><td class="cmd">→ → + J, J</td></tr>
           <tr><td>蛇の一撃<small>牛突蹴り→蛇の一撃。中段・上段。24F・ガード—。</small></td><td class="cmd">→ → + J, U</td></tr>
           <tr><td>犬噛み斬り<small>牛突蹴り→犬噛み斬り。中段・上段。24F・ガード—・ヒット：ダウン。</small></td><td class="cmd">→ → + J, I</td></tr>
@@ -882,16 +882,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Axe Drop<small>Overhead. 15F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>Meteor Kick<small>Mid. 10F · −5 guarded · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
           <tr><td>Falling Qi Hammer<small>Mid · 2 hits. 11F · −8 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Cyclone Air Kick<small>Mid · 2 hits. 15F · −5 guarded · bounces them off the floor.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Cyclone Air Kick<small>Mid · 2 hits. 15F · −5 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Qi Blast<small>Mid. 20F · travels 403 px · +2 guarded · +12 on hit.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Meteor Fist<span class="tg ovh">Overhead</span><small>Overhead · 2 hits. 20F · +2 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Qi Drive Palm<small>Mid. A downward hand chop (手刀). 22F · +5 guarded · +14 on hit. Armor 6–21F (absorbs one hit). Press ↓ at any time before it hits to cancel it: he stops where he is and recovers quickly.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Qi Scoop<small>Low. 18F · −21 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Shoulder Charge<small>Mid · 2 hits. 22–40F · +6 guarded · bounces them off the floor. Armor 6–21F (absorbs one hit).</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Shoulder Charge<small>Mid · 2 hits. 22–40F · +6 guarded · knocks them down. Armor 6–21F (absorbs one hit).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Push Parry<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (qi palm counter, elbow counter, throw counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Qi Wave<small>Mid. 26F · travels 350 px · +6 guarded · stuns. One big, slow ball.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Earth Stomp<small>Low. 14F · ±0 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Cyclone Lariat<span class="tg aa">Anti-air</span><small>Mid · 2 hits. 25F · −4 guarded · bounces them off the floor. Armor 4–24F (absorbs one hit). Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Cyclone Lariat<span class="tg aa">Anti-air</span><small>Mid · 2 hits. 25F · −4 guarded · knocks them down. Armor 4–24F (absorbs one hit). Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Super Saiyan (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. For 10 seconds his attacks hit ×1.5 and every one has armor, even against strong blows, through its recovery's first 10 frames; he takes only 60% of what lands. Grabs still go through.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Desperation Tackle (35% guard meter)<small>Mid. 16F · 0 guarded (not minus) · launches. Costs guard meter, not MP. Armor from its first frame to the end of its hit: it takes a blow and keeps going. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun. It runs up to 280 px at one steady speed, however far they are (the further, the later it comes out), with little recovery after.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
@@ -905,13 +905,13 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>Qi Upper<small>Qi Jab, Rising Upper. High. 8F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>Axe Combo<small>Axe Kick, Crescent Heel. Mid, Mid. 18F · −5 guarded · bounces them off the floor.</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>Axe Combo<small>Axe Kick, Crescent Heel. Mid, Mid. 18F · −5 guarded · knocks them down.</small></td><td class="cmd">K, K</td></tr>
           <tr><td>Twin Jab Stamp<small>Qi Jab, Twin Qi Jab, Stamping Kick. High, Mid. 7F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
           <tr><td>Twin Quick Kick<small>Quick Kick, Quick Kick 2. High. 8F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
           <tr><td>Quick Heel Smash<small>Quick Kick, Heel Smash. High, Mid. 8F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
           <tr><td>Quick Chain Kick<small>Quick Kick, Quick Kick 2, Heel Smash. High, Mid. 8F · −14 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
           <tr><td>Twin Jab Palm<small>Qi Jab, Twin Qi Jab, Qi Palm Thrust. High, Mid. 7F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>Twin Jab Upper<small>Qi Jab, Twin Qi Jab, Rising Upper. High. 7F · −12 guarded · launches.</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>Twin Jab Upper<small>Qi Jab, Twin Qi Jab, Rising Upper. High. 7F · −12 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>Kick-Palm Burst<small>Quick Kick, Kick-Palm Burst. High. 8F · −4 guarded · knockdown.</small></td><td class="cmd">J, I</td></tr>
           <tr><td>Iron Elbow<small>Qi Palm, Iron Elbow. High, Mid. 15F · −6 guarded · knockdown (a wall splat near a wall).</small></td><td class="cmd">I, I</td></tr>
         </tbody>
@@ -943,16 +943,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>空中踵落とし<small>頭上段。15F・ガード+6・ヒット+14。</small></td><td class="cmd">空中で K</td></tr>
           <tr><td>流星蹴り<small>中段。10F・ガード−5・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
           <tr><td>落気槌<small>中段・2ヒット。11F・ガード−8・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
-          <tr><td>空中旋風脚<small>中段・2ヒット。15F・ガード−5・ヒット：バウンド。</small></td><td class="cmd">空中で ← ← + K</td></tr>
+          <tr><td>空中旋風脚<small>中段・2ヒット。15F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
           <tr><td>気弾<small>中段。20F・飛距離403px・ガード+2・ヒット+12。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>流星拳<span class="tg ovh">頭上段</span><small>頭上段・2ヒット。20F・ガード+2・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>気功ドライブ掌<small>中段。振り下ろす手刀。22F・ガード+5・ヒット+14。 6〜21Fアーマー（1発耐える）。当たる前ならいつでも↓でキャンセルでき、その場で止まって素早く構えに戻る。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>気の掬い<small>下段。18F・ガード−21・ヒット：ダウン。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>鉄山靠<small>中段・2ヒット。22–40F・ガード+6・ヒット：バウンド。 6〜21Fアーマー（1発耐える）。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>鉄山靠<small>中段・2ヒット。22–40F・ガード+6・ヒット：ダウン。 6〜21Fアーマー（1発耐える）。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>押し受け<small>4F目から29F間の当て身。上段・中段・下段を取り、取るとガード不能の3連撃（気掌返し・肘返し・投げ返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>気功波<small>中段。26F・飛距離350px・ガード+6・ヒット：気絶。 大きく遅い一発。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>大地踏み<small>下段。14F・ガード±0・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>旋風ラリアット<span class="tg aa">対空</span><small>中段・2ヒット。25F・ガード−4・ヒット：バウンド。 4〜24Fアーマー（1発耐える）。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>旋風ラリアット<span class="tg aa">対空</span><small>中段・2ヒット。25F・ガード−4・ヒット：ダウン。 4〜24Fアーマー（1発耐える）。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：超気（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。10秒間、攻撃のダメージが1.5倍になり、すべての攻撃にアーマーが付く（強い攻撃でも止まらず、硬直の最初の10Fまで続く）。受けるダメージは60%。つかみは通る。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>捨て身タックル（ガードゲージ35%）<small>中段。16F・ガード0（不利なし）・ヒット：打ち上げ。MPではなくガードゲージを使う。出始めから攻撃判定の終わりまでアーマー：攻撃を受けても止まらない。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せる。やられ中・ガード中は出せない。走る速さは距離に関係なく一定で、最大280px。技後の硬直も短い。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
@@ -966,13 +966,13 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>気昇打<small>気の突き→昇り打ち。上段。8F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>踵落とし連撃<small>踵落とし→三日月踵。中段・中段。18F・ガード−5・ヒット：バウンド。</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>踵落とし連撃<small>踵落とし→三日月踵。中段・中段。18F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">K, K</td></tr>
           <tr><td>連拳踏み蹴り<small>気の突き→気の連拳→踏み蹴り。上段・中段。7F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
           <tr><td>連続速蹴り<small>速蹴り→速蹴り2。上段。8F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
           <tr><td>速蹴り踵砕き<small>速蹴り→踵砕き。上段・中段。8F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
           <tr><td>速蹴り連鎖<small>速蹴り→速蹴り2→踵砕き。上段・中段。8F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
           <tr><td>連拳掌打<small>気の突き→気の連拳→気の掌突き。上段・中段。7F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>連拳昇打<small>気の突き→気の連拳→昇り打ち。上段。7F・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>連拳昇打<small>気の突き→気の連拳→昇り打ち。上段。7F・ガード−12・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>蹴り掌打<small>速蹴り→蹴り掌打。上段。8F・ガード−4・ヒット：ダウン。</small></td><td class="cmd">J, I</td></tr>
           <tr><td>鉄肘<small>気掌→鉄肘。上段・中段。15F・ガード−6・ヒット：ダウン（壁際なら壁張り付き）。</small></td><td class="cmd">I, I</td></tr>
         </tbody>
@@ -1013,17 +1013,17 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Air Staff Drop<small>Overhead. 18F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>Cloud Dive<small>Mid. 12F · −5 guarded · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
           <tr><td>Staff Vault Smash<small>Mid · 2 hits. 13F · −8 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Cloud Hop Strike<small>Mid · 2 hits. 16F · −5 guarded · bounces them off the floor.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Cloud Hop Strike<small>Mid · 2 hits. 16F · −5 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Staff Boomerang<small>Mid. 22F · travels 380 px · +2 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Staff Whirlwind<small>Mid. 24F · travels 380 px · +2 guarded · 70. It starts a juggle only on someone in the air; on one standing on the floor it is a plain hit. Like the Boomerang, but thrown from low: the spinning staff curves up like an uppercut, and what it catches is launched for a juggle. One hit, going out.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Cloud Rush<small>Low · 2 hits. 22F · −12 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Long Staff Lunge<small>High. 24F · +3 guarded · knockdown (a wall splat near a wall).</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Pole Spin Kick<small>Mid. 14F · −14 guarded.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Cloud Dive Strike<span class="tg ovh">Overhead</span><small>Overhead · 2 hits. 22–40F · −2 guarded · bounces them off the floor.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Cloud Dive Strike<span class="tg ovh">Overhead</span><small>Overhead · 2 hits. 22–40F · −2 guarded · knocks them down.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Whirling Guard<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (staff counter, elbow counter, butt counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Cloud Somersault<span class="tg ovh">Overhead</span><small>Overhead. 21F · −18 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Back Vault Smash<span class="tg aa">Anti-air</span><small>Low. 26F · −16 guarded · launches. She vaults back, lands crouched and sweeps the staff low along the floor. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Cloud Rising Upper<span class="tg aa">Anti-air</span><small>High · 2 hits. 40F · −5 guarded · bounces them off the floor. Anti-air. Invincible 4–16F. A long hop back (about 100 px), then a fast dash in (about 300 px) to the rising upper. Press ↓ while she is hopping back to cancel it: no strike, and she is back in neutral a moment later.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Cloud Rising Upper<span class="tg aa">Anti-air</span><small>High · 2 hits. 40F · −5 guarded · knocks them down. Anti-air. Invincible 4–16F. A long hop back (about 100 px), then a fast dash in (about 300 px) to the rising upper. Press ↓ while she is hopping back to cancel it: no strike, and she is back in neutral a moment later.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Golden Cloud (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. For 10 seconds her staff reaches about 50px further on every strike.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Desperation Tackle (35% guard meter)<small>Mid. 16F · 0 guarded (not minus) · launches. Costs guard meter, not MP. Armor from its first frame to the end of its hit: it takes a blow and keeps going. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun. It runs up to 280 px at one steady speed, however far they are (the further, the later it comes out), with little recovery after.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
@@ -1038,12 +1038,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>Cloud Launcher<small>Staff Tap, Rising Staff Finish. High. 10F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Staff Flurry<small>Staff Tap, Staff Tap 2, Pole Drive. High, Mid. 9F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>Staff Cloud Lift<small>Staff Tap, Staff Tap 2, Rising Staff Finish. High. 9F · −12 guarded · launches.</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>Staff Cloud Lift<small>Staff Tap, Staff Tap 2, Rising Staff Finish. High. 9F · −12 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>Staff Ram Chain<small>Staff Tap, Staff Tap 2, Butt Drive. High, Mid. 9F · −14 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
           <tr><td>Twin Butt Strike<small>Butt Strike, Butt Strike 2. High. 9F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
           <tr><td>Butt Smash<small>Butt Strike, Butt Smash. High, Mid. 9F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
           <tr><td>Butt Chain Smash<small>Butt Strike, Butt Strike 2, Butt Smash. High, Mid. 9F · −14 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>Double Swing<small>Windmill Swing, Back Swing (overhead). High, Mid. 24F · −5 guarded · bounces them off the floor. Ends with an overhead: guard standing.</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>Double Swing<small>Windmill Swing, Back Swing (overhead). High, Mid. 24F · −5 guarded · knocks them down. Ends with an overhead: guard standing.</small></td><td class="cmd">K, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars and can be cancelled into from any normal or technique that hits.</p>
@@ -1073,17 +1073,17 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>空中叩き落とし<small>頭上段。18F・ガード+6・ヒット+14。</small></td><td class="cmd">空中で K</td></tr>
           <tr><td>雲急降下<small>中段。12F・ガード−5・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
           <tr><td>棒高跳び叩き<small>中段・2ヒット。13F・ガード−8・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
-          <tr><td>雲跳び打ち<small>中段・2ヒット。16F・ガード−5・ヒット：バウンド。</small></td><td class="cmd">空中で ← ← + K</td></tr>
+          <tr><td>雲跳び打ち<small>中段・2ヒット。16F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
           <tr><td>棍ブーメラン<small>中段。22F・飛距離380px・ガード+2・ヒット+6。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>旋風棍<small>中段。24F・飛距離380px・ガード+2・70。空中の相手に当たったときだけジャグルになる。地上の相手には普通のヒット。ブーメランと似ているが、低い位置から投げ、回る棍がアッパーのように上へ曲がって飛ぶ。当たると打ち上げ。ヒットは行きの1回。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>雲走り<small>下段・2ヒット。22F・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>長棍突進<small>上段。24F・ガード+3・ヒット：ダウン（壁際なら壁張り付き）。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>棒回転蹴り<small>中段。14F・ガード−14。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>雲落とし<span class="tg ovh">頭上段</span><small>頭上段・2ヒット。22–40F・ガード−2・ヒット：バウンド。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>雲落とし<span class="tg ovh">頭上段</span><small>頭上段・2ヒット。22–40F・ガード−2・ヒット：ダウン。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>旋棍受け<small>4F目から29F間の当て身。上段・中段・下段を取り、取るとガード不能の3連撃（棍返し・肘返し・石突き返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>觔斗雲<span class="tg ovh">頭上段</span><small>頭上段。21F・ガード−18・ヒット：ダウン。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>後ろ棒高跳び叩き<span class="tg aa">対空</span><small>下段。26F・ガード−16・ヒット：打ち上げ。後ろへ跳び、しゃがんで着地し、杖で足元を払う。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>雲昇棍<span class="tg aa">対空</span><small>上段・2ヒット。40F・ガード−5・ヒット：バウンド。 対空。 4〜16F無敵。長く後ろへ跳び（約100px）、そこから速く前へ踏み込んで（約300px）昇り打つ。後ろへ跳んでいる間に↓を押すとキャンセル（攻撃は出ず、すぐ立ち状態に戻る）。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>雲昇棍<span class="tg aa">対空</span><small>上段・2ヒット。40F・ガード−5・ヒット：ダウン。 対空。 4〜16F無敵。長く後ろへ跳び（約100px）、そこから速く前へ踏み込んで（約300px）昇り打つ。後ろへ跳んでいる間に↓を押すとキャンセル（攻撃は出ず、すぐ立ち状態に戻る）。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：金雲（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。10秒間、すべての棍の攻撃が約50px長く届く。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>捨て身タックル（ガードゲージ35%）<small>中段。16F・ガード0（不利なし）・ヒット：打ち上げ。MPではなくガードゲージを使う。出始めから攻撃判定の終わりまでアーマー：攻撃を受けても止まらない。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せる。やられ中・ガード中は出せない。走る速さは距離に関係なく一定で、最大280px。技後の硬直も短い。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
@@ -1098,12 +1098,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>雲昇り打ち<small>杖突き→昇り棍（締め）。上段。10F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>杖連打<small>杖突き→杖突き2→棍の押し込み。上段・中段。9F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>雲昇り連打<small>杖突き→杖突き2→昇り棍（締め）。上段。9F・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>雲昇り連打<small>杖突き→杖突き2→昇り棍（締め）。上段。9F・ガード−12・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>杖突き連撃<small>杖突き→杖突き2→石突き押し。上段・中段。9F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
           <tr><td>石突き連打<small>石突き→石突き2。上段。9F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
           <tr><td>石突き砕き<small>石突き→石突き砕き。上段・中段。9F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
           <tr><td>石突き連鎖<small>石突き→石突き2→石突き砕き。上段・中段。9F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>二連旋回<small>風車旋回→返し打ち（中段）。上段・中段。24F・ガード−5・ヒット：バウンド。 中段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>二連旋回<small>風車旋回→返し打ち（中段）。上段・中段。24F・ガード−5・ヒット：ダウン。 中段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技はゲージを本数で使い、当たった通常技・必殺技からキャンセルできる。</p>
@@ -1128,7 +1128,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Her staff is her weapon.</b> Every blow is a staff action — a flick, an overhead slam, a low sweep along the floor, a scoop, a lance-like thrust — and the staff points at the glyph or crystal it casts: that magic is the hit box. Every move has its own pose and its own footwork (a hover-glide in, a float back before the cast, a hop, a blink to a new spot) and leaves a faint trail.</p>
       <p class="note"><b>Slow magic, quick feet.</b> Her attacks are the slowest in the game to come out — every magic circle holds for a moment before its crystal falls — but she walks, backs off and jumps faster than anyone.</p>
       <p class="note"><b>Crystals.</b> On the ground, a rune circle flares right where they stand, then a crystal falls into it out of a second magic circle that opens above them (or spears up out of a floor rune). Her U, U, K uses magic circles only. In a juggle she never moves: crystals form above them, wherever they are up to half the stage away, and fall on them, several at a time (U: a rune bursts on them, U: a chain of runes, I: a magic circle opens above them and the crystal meteor falls out of it and lifts them again, K: a triangular magic circle closes around them and explodes).</p>
-      <p class="note"><b>Theme.</b> Astral crystal · lilac and crystal blue. A calm sage who reads the stars. Signatures: U, U, K Constellation Burst (three runes join into a constellation and burst); U, U, I Crystal Ascension (crystal spires grow under them).</p>
+      <p class="note"><b>Theme.</b> Astral crystal · lilac and crystal blue. A calm sage who reads the stars. Signatures: U, U, K Constellation Burst (three runes join into a constellation and burst); U, I Crystal Ascension (crystal spires grow under them; after U, U it only knocks back).</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td>Rune Seal (obstacle)<small>A fast set-up: a standing rune seal forms on the floor close in front of her (about 130px) and lasts about 5 seconds. Someone on the floor cannot walk or dash through it, and a dashing technique without armor stops at its edge. When they reach it, crystals burst up under them: 60 damage, launches, cannot be guarded, and the seal is spent. A jump goes over it. Only one seal can stand at a time: setting one removes the other. It ends if she is hit.</small></td><td class="cmd">← ← + J</td></tr>
@@ -1267,7 +1267,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>Holy Thrust<small>Shield Jab, Shield Bash (11F · −4), Rising Slash (−4), Overhead Cleave (−6), Holy Thrust. Last hit 18F · −18 guarded · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Heaven’s Rise<small>Shield Jab, … , Heaven’s Rise. 17F · −14 guarded · launches. Leads into juggles.</small></td><td class="cmd">U, I / U, U, I</td></tr>
+          <tr><td>Heaven’s Rise<small>Shield Jab, … , Heaven’s Rise. 17F · −14 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Bulwark Breaker<small>The shield smash, then the cleave that leaves a cross of light. 18F · −18 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
           <tr><td>Low Cleave<small>Low. 18F · −16 guarded · launches.</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>Tripping Shield<small>Low. 17F · −14 guarded · knockdown.</small></td><td class="cmd">U, ↓ + K</td></tr>
@@ -1328,7 +1328,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>聖なる突き<small>盾突き、盾殴り（11F・−4）、昇り斬り（−4）、振り下ろし大斬り（−6）、聖なる突き。最後は18F・ガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>天への昇り<small>17F・ガード−14・打ち上げ。空中コンボへ。</small></td><td class="cmd">U, I / U, U, I</td></tr>
+          <tr><td>天への昇り<small>17F・ガード−14・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>城壁崩し<small>盾で砕き、光の十字を残す大斬り。18F・ガード−18・ダウン。</small></td><td class="cmd">U, K</td></tr>
           <tr><td>下段大斬り<small>下段。18F・ガード−16・打ち上げ。</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>盾引っかけ<small>下段。17F・ガード−14・ダウン。</small></td><td class="cmd">U, ↓ + K</td></tr>
@@ -1397,7 +1397,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>Whirlpool Spin<small>Claw Jab, Backhand Claw (15F · −4), Beak Peck (a high, −4), Tail Sweep (a low, −6), Whirlpool Spin. Last hit 22F · −18 guarded · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Rising Geyser<small>Claw Jab, … , Rising Geyser. 19F · −14 guarded · launches. Leads into juggles.</small></td><td class="cmd">U, I / U, U, I</td></tr>
+          <tr><td>Rising Geyser<small>Claw Jab, … , Rising Geyser. 19F · −14 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Shell Slam<small>The shell thrown into them. 21F · −18 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
           <tr><td>Undertow Rake<small>Low. 19F · −16 guarded · launches.</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>Tail Trip<small>Low. 19F · −14 guarded · knockdown.</small></td><td class="cmd">U, ↓ + K</td></tr>
@@ -1458,7 +1458,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>渦潮スピン<small>爪突き、裏爪（15F・−4）、くちばし突き（上段・−4）、尾払い（下段・−6）、渦潮スピン。最後は22F・ガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>昇る間欠泉<small>19F・ガード−14・打ち上げ。空中コンボへ。</small></td><td class="cmd">U, I / U, U, I</td></tr>
+          <tr><td>昇る間欠泉<small>19F・ガード−14・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>甲羅叩き<small>甲羅をぶつける。21F・ガード−18・ダウン。</small></td><td class="cmd">U, K</td></tr>
           <tr><td>底流の爪<small>下段。19F・ガード−16・打ち上げ。</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>尾足払い<small>下段。19F・ガード−14・ダウン。</small></td><td class="cmd">U, ↓ + K</td></tr>
@@ -1494,7 +1494,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>No ammo, no armor.</b> The old 15 bullets and the 4-second reload are gone (an empty gun was a move with no frame data); the 3-bar meter is his resource, like the others. His techniques have no armor any more — only the tackle does. Every technique is one hit: Fan the Hammer is three tracers but one wide hit, Make ’em Dance one shot that leaves them dancing.</p>
       <p class="note"><b>Footwork.</b> Every shot has its own pose and footwork: he steps back as he draws his Hip Shot, slides in for the Shin Shot, plants for the Twin Shot, throws himself backward on the Backflip Shot, and the Roll Shot slides along the floor and springs up firing.</p>
       <p class="note"><b>Holstered.</b> At rest his hands sit on his guns in their holsters; they come out in a flash only when he attacks.</p>
-      <p class="note"><b>Theme.</b> Desert sundown · amber and dust. A drifter who never draws second. Signatures: U, U, K Hammer Fan Finale (a gun twirl, then three fanned shots); U, U, I Ricochet Launcher (a shot off the floor lifts them).</p>
+      <p class="note"><b>Theme.</b> Desert sundown · amber and dust. A drifter who never draws second. Signatures: U, U, K Hammer Fan Finale (a gun twirl, then three fanned shots); I Ricochet Launcher (a shot off the floor lifts them; after U, U it only knocks back).</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td>Hip Shot<small>High, 17F, guard −3, hit +4, 29. A quick shot from the hip as he steps back. Reaches about a third of the stage. Cancels into a technique on a hit or a guard.</small></td><td class="keys"><kbd>U</kbd></td></tr>
@@ -1642,7 +1642,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>Panic Shove<small>Business Card Jab, Necktie Flick (15F · −4), Briefcase Bump (−4), Hip Check (−6), Panic Shove. Last hit 20F · −18 guarded · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Promotion Uppercut<small>Business Card Jab, … , Promotion Uppercut. 19F · −14 guarded · launches. Leads into juggles.</small></td><td class="cmd">U, I / U, U, I</td></tr>
+          <tr><td>Promotion Uppercut<small>Business Card Jab, … , Promotion Uppercut. 19F · −14 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Deadline Dash<small>A sprinting shove, papers flying. 22F · −18 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
           <tr><td>Heel Stomp / Briefcase Sweep<small>Low. J, J (14F · −6), then K: Briefcase Sweep 20F · −16 guarded · knockdown. J, K goes straight to the sweep.</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
@@ -1703,7 +1703,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>慌てた突き飛ばし<small>名刺ジャブ、ネクタイ払い（15F・−4）、カバン押し（−4）、ヒップチェック（−6）、慌てた突き飛ばし。最後は20F・ガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>昇進アッパー<small>名刺ジャブ、…、昇進アッパー。19F・ガード−14・打ち上げ。空中コンボへ。</small></td><td class="cmd">U, I / U, U, I</td></tr>
+          <tr><td>昇進アッパー<small>名刺ジャブ、…、昇進アッパー。19F・ガード−14・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>締め切りダッシュ<small>全力疾走の突き飛ばし、書類が舞う。22F・ガード−18・ダウン。</small></td><td class="cmd">U, K</td></tr>
           <tr><td>かかと踏み／カバン足払い<small>下段。J、J（14F・−6）、K：カバン足払い 20F・ガード−16・ダウン。J、Kなら直接足払い。</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
@@ -1733,7 +1733,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card alchemist" data-tab="alchemist" data-lang="en">
       <h2>HOHEN<span>Golem Doctor</span></h2>
       <p class="blurb">An alchemist and doctor in a white coat, glowing stones on his chest and in his pockets, and Mortar, his stone golem. <b>U, I, J and K are all the golem’s blows</b> (J and K its lows); Hohen’s own are ← → + U (a stone-knuckle up close, a slow stone throw further off), ← → + K (the Great Stone), ← → + I (Transmute Palm), ← → + J (Stone Sweep), ← ← + I (Elbow Drive), ← ← + U (Gem Fan), ↓ + J and his strings. His guard meter is small: seven tenths of Kuro’s. The golem walks out to stand between him and the opponent, and never attacks by itself. Ordered, it throws the blow at once from where it stands, with a fixed reach like anyone’s (it doesn’t walk in first): out of reach, it misses.</p>
-      <p class="note"><b>Duet strings.</b> Any mix of U and J, up to three presses (the first J is the golem’s thrust, a later one his stone-knuckle), then a finisher: U the golem’s hammer, J his stone barrage, K one heavy stone that knocks them down, I (and ↓ + I) the golem’s uppercut, which launches. Where they stand changes the combo — golem in front of him or behind the opponent, Hohen close in or far back (see the sample combos). In a juggle: U the golem’s rising jab, J his aimed stone, I the stone pillar, → → + I the meteor, K the Stone Comet. At most lift, lift, bounce.</p>
+      <p class="note"><b>Duet strings.</b> Any mix of U and J, up to three presses (the first J is the golem’s thrust, a later one his stone-knuckle), then a finisher: U the golem’s hammer, J his stone barrage, K one heavy stone that knocks them down, I the golem’s uppercut (it only knocks back), ↓ + I the same uppercut as a launcher. Where they stand changes the combo — golem in front of him or behind the opponent, Hohen close in or far back (see the sample combos). In a juggle: U the golem’s rising jab, J his aimed stone, I the stone pillar, → → + I the meteor, K the Stone Comet. At most lift, lift, bounce.</p>
       <p class="note"><b>The golem is solid.</b> The opponent can’t walk through it: they have to jump over it or break it (it has its own health, a third of a fighter’s; blows and shots that hit it don’t reach him). It lasts thirty seconds before it crumbles; beaten apart or worn out, it’s rebuilt five seconds later. On the ground it never stands inside the opponent: they’re always kept its width apart. Left on the opponent’s far side, it hops back over them. <b>No stone limit</b>: every command throws one stone at a time.</p>
       <p class="note"><b>How to fight him.</b> Hit the conductor: when Hohen is hit, the golem’s order is lost and its grab lets go. Hohen can’t dash or back dash (except in the golem armour; his Elbow Drive steps in), the golem never dashes, jumps or hops. Held by the golem, press J + K together within the first 20 frames to break free (Hohen can go on hitting you meanwhile). The grab key (L, or U + I) is the golem’s grab. The golem’s blows can be countered too: hit it while it winds up and its blow is lost and it takes 40% more. Guard away from whoever is attacking — the golem or him. The golem’s heavy blows (hammer, uppercut, tackle) leave Hohen committed when they’re guarded or miss: punish him. Jump the grab and the Bedrock burst; throw him out of his stone skin. See the punish samples.</p>
       <div class="scroll"><table>
@@ -5040,8 +5040,8 @@ const LYRA_DEMOS = [
     note: 'U, U, U, U, then K: Lyra’s own five-hit string (glyph spark, crystal needle, floor rune, starburst).',
     steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: 'Lyra string: launcher', cpu: { min: 0, max: 100 }, tail: 'levitation rune, rune burst, rune chain, trinity burst', ax: 380, bx: 490,
-    note: 'U, U, then I: the signature launcher; then Lyra’s own juggle: U, U, K (levitation rune, rune burst, rune chain, trinity burst).',
-    steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
+    note: '↓ + K: the launcher; then Lyra’s own juggle: U, U, K (levitation rune, rune burst, rune chain, trinity burst).',
+    steps: [S('↓ + K', 'start', { btn: 'hk', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: 'Lyra string: U, U, K', tail: '', ax: 390, bx: 480,
     note: 'U, U, then K: Constellation Burst.',
     steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
@@ -5199,7 +5199,7 @@ const JA_DEMO = {
   'Jesse string: U, U, K': { n: 'ジェシーの連続技：U、U、K', tail: '', note: 'U、Uのあと K：ファニング・フィナーレ。' },
   'Tanaka string: U, U, K': { n: '田中の連続技：U、U、K', tail: '', note: 'U、Uのあと K：締め切りダッシュ。必死に押しのけて逃げる。' },
   'Lyra string: five hits': { n: 'ライラの連続技：5ヒット', tail: '紋の火花、水晶の針、床の紋、星の爆発', note: 'U、U、U、U、そしてK：ライラだけの5ヒット連続技（紋の火花、水晶の針、床の紋、星の爆発）。' },
-  'Lyra string: launcher': { n: 'ライラの連続技：打ち上げ', tail: '浮遊の紋、持ち上げの紋、水晶の雨、重力落とし', note: 'U、Uのあと Iで打ち上げ、ライラだけの空中追撃 U、U、K（浮遊の紋、持ち上げの紋、水晶の雨、重力落とし）。' },
+  'Lyra string: launcher': { n: 'ライラの連続技：打ち上げ', tail: '浮遊の紋、持ち上げの紋、水晶の雨、重力落とし', note: '↓＋Kで打ち上げ、ライラだけの空中追撃 U、U、K（浮遊の紋、持ち上げの紋、水晶の雨、重力落とし）。' },
   'Aldric string: five hits': { n: 'アルドリックの連続技：5ヒット', tail: '盾打ち、斬り上げ、振り下ろし、聖なる突き', note: 'U、U、U、U、そしてK：アルドリックだけの5ヒット連続技（盾打ち、斬り上げ、振り下ろし、聖なる突き）。' },
   'Aldric string: launcher': { n: 'アルドリックの連続技：打ち上げ', tail: '剣上げ、盾持ち上げ、剣上げ、裁きの斬り', note: 'U、Uのあと Iで打ち上げ、アルドリックだけの空中追撃 U、U、K（剣上げ、盾持ち上げ、剣上げ、裁きの斬り）。' },
   'Kappa string: five hits': { n: 'カッパの連続技：5ヒット', tail: '裏爪、くちばし噛み、二連かき、渦巻き投げ', note: 'U、U、U、U、そしてK：カッパだけの5ヒット連続技（裏爪、くちばし噛み、二連かき、渦巻き投げ）。' },
@@ -6364,6 +6364,7 @@ function pushApart(a, b) {
     if (Math.abs(f.x - k.x) < minK - 0.5) k.x = clamp(f.x - side * minK, WALL_L, WALL_R); // (at the wall: they're moved instead)
     return;
   }
+  if ((a.y > 8) !== (b.y > 8)) return; // 1.7.1: one is in the air and the other on the ground: the jumper goes right over them (no body in the way at any height); two in the air still meet
   if (Math.abs(a.y - b.y) > ((a.y > 30 || b.y > 30) ? 70 : 95)) return; // a jump high enough passes right over them
   const min = 46 * (a.ch.scale + b.ch.scale) / 2;
   const dx = b.x - a.x;
@@ -6395,10 +6396,10 @@ const PUSH_W = 46, PUSH_H = 135;
 const pushMin = (a, b) => PUSH_W * (a.ch.scale + b.ch.scale) / 2;
 { const base = pushApart; pushApart = function (a, b) {
   base.apply(this, arguments);
-  const free = f => f.hidden || f.y > 60 || (f.state === 'attack' && f.move && f.move.noPush) || ['knock', 'down', 'roll', 'broll', 'getup', 'ko'].includes(f.state);
+  const mixed = (a.y > 8) !== (b.y > 8), free = f => f.hidden || (f.state === 'attack' && f.move && f.move.noPush) || ['knock', 'down', 'roll', 'broll', 'getup', 'ko'].includes(f.state); // (mixed: a jumper over a standing body may cross; two jumpers may not)
   const moved = game.sideF === game.frame - 1 ? Math.abs(a.x - game.sideAx) + Math.abs(b.x - game.sideBx) : 1e9; // (set somewhere else by the game — a reset, a new round, a sample's setup: not a slip)
   const side = Math.sign(b.x - a.x), prev = moved < 100 ? game.side : 0; // (only from the frame just before)
-  if (prev && side !== prev && !free(a) && !free(b)) { // they slipped past each other on the ground: put them back on their own sides, a body apart
+  if (prev && side !== prev && !free(a) && !free(b) && !mixed) { // they slipped past each other on the ground: put them back on their own sides, a body apart
     const min = pushMin(a, b), mid = clamp((a.x + b.x) / 2, WALL_L + min / 2, WALL_R - min / 2);
     a.x = mid - prev * min / 2; b.x = mid + prev * min / 2;
   }
@@ -6407,8 +6408,8 @@ const pushMin = (a, b) => PUSH_W * (a.ch.scale + b.ch.scale) / 2;
 // …and once more at the end of the frame: hits, pulls, shots and move endings come after the push-apart, and can't leave two bodies inside
 // each other or on swapped sides either (Kuro's Counter Vanish, a teleport behind them, is one of the moves made to cross)
 function bodyKeep(a, b) {
-  const free = f => f.hidden || f.y > 60 || (f.state === 'attack' && f.move && (f.move.noPush || f.move.id === 'counterVanish')) || ['knock', 'down', 'roll', 'broll', 'getup', 'ko', 'caught'].includes(f.state) || f.grabLock > 0;
-  if (free(a) || free(b) || Math.abs(a.y - b.y) > 60 || !game.side || Math.abs(a.x - game.sideAx) + Math.abs(b.x - game.sideBx) > 100) return;
+  const free = f => f.hidden || (f.state === 'attack' && f.move && (f.move.noPush || f.move.id === 'counterVanish')) || ['knock', 'down', 'roll', 'broll', 'getup', 'ko', 'caught'].includes(f.state) || f.grabLock > 0;
+  if (free(a) || free(b) || (a.y > 8) !== (b.y > 8) || Math.abs(a.y - b.y) > 60 || !game.side || Math.abs(a.x - game.sideAx) + Math.abs(b.x - game.sideBx) > 100) return;
   const min = pushMin(a, b), dx = b.x - a.x;
   if (Math.sign(dx) === game.side && Math.abs(dx) >= min - 0.5) return;
   const mid = clamp((a.x + b.x) / 2, WALL_L + min / 2, WALL_R - min / 2);
@@ -17599,8 +17600,8 @@ const ALDRIC_COMBOS = [
     note: 'U, U, U, U, K: shield bash, rising slash, overhead cleave, and the Holy Thrust that knocks them down.',
     steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '2. Heaven’s Rise launcher', cpu: { min: 0, max: 95 }, tail: 'blade lift, sword lift, Cross of Judgement', ax: 400, bx: 480,
-    note: 'U, U, I: the shield heaves them up. Then the juggle: U, U, K (blade lift, sword lift, Cross of Judgement).',
-    steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
+    note: '↓ + I: the shield heaves them up. Then the juggle: U, U, K (blade lift, sword lift, Cross of Judgement).',
+    steps: [S('↓ + I', 'start', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '3. Low Cleave launcher', cpu: { min: 0, max: 95 }, tail: 'blade lift, sword lift, Cross of Judgement', ax: 400, bx: 480,
     note: 'U, then ↓ + I: a low cleave that lifts them. Then U, U, K. (↓ + K instead trips them.)',
     steps: [S('U', 'start', { btn: 'lp' }), S('↓ + I', 'chain', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
@@ -17692,7 +17693,7 @@ function aldricCpu(f, o, dist, r) {
 }
 Object.assign(JA_DEMO, {
   '1. Five-hit string': { n: '1. 5ヒット連携', tail: '盾殴り、昇り斬り、振り下ろし大斬り、聖なる突き', note: 'U、U、U、U、K：盾殴り、昇り斬り、振り下ろし大斬り、そして相手を倒す聖なる突き。' },
-  '2. Heaven’s Rise launcher': { n: '2. 天への昇りで打ち上げ', tail: '剣上げ、剣上げ、裁きの十字', note: 'U、U、I：盾で突き上げて浮かせる。そのあと空中追撃：U、U、K（剣上げ、剣上げ、裁きの十字）。' },
+  '2. Heaven’s Rise launcher': { n: '2. 天への昇りで打ち上げ', tail: '剣上げ、剣上げ、裁きの十字', note: '↓＋I：盾で突き上げて浮かせる。そのあと空中追撃：U、U、K（剣上げ、剣上げ、裁きの十字）。' },
   '3. Low Cleave launcher': { n: '3. 下段大斬りで打ち上げ', tail: '剣上げ、剣上げ、裁きの十字', note: 'U、続けて↓+I：浮かせる下段の大斬り。そのあとU、U、K。（↓+Kなら足を払って転ばせる。）' },
   '4. Bulwark Breaker': { n: '4. 城壁崩し', tail: '', note: 'U、K：盾で砕き、光の十字を残す大斬りで倒す。' },
   '5. Low string': { n: '5. 下段連携', tail: '', note: 'J、J、K：下段斬り、下段斬り、そして床を這う盾払いで倒す。' },
@@ -18567,7 +18568,7 @@ JA_SUPER['RAPIDS RAKE'] = '急流の爪'; JA_SUPER['TORRENT FURY'] = '激流の�
     { name: '1. Whirlpool string: five hits', cpu: { min: 0, max: 95 }, tail: 'backhand claw, beak peck, tail sweep, whirlpool spin', ax: 400, bx: 480,
       steps: [sc('U', 'start', { btn: 'lp' }), sc('U', 'chain', { btn: 'lp' }), sc('U', 'chain', { btn: 'lp' }), sc('U', 'chain', { btn: 'lp' }), sc('K', 'chain', { btn: 'hk' })] },
     { name: '2. Rising Geyser launcher', cpu: { min: 0, max: 95 }, tail: 'rake lift, beak peck, shell cannonball', ax: 400, bx: 480,
-      steps: [sc('U', 'start', { btn: 'lp' }), sc('U', 'chain', { btn: 'lp' }), sc('I', 'chain', { btn: 'hp' }), ...J1] },
+      steps: [sc('↓ + I', 'start', { btn: 'hp', down: true }), ...J1] },
     { name: '3. Undertow Rake launcher', cpu: { min: 0, max: 95 }, tail: 'rake lift, beak peck, shell cannonball', ax: 400, bx: 480,
       steps: [sc('U', 'start', { btn: 'lp' }), sc('↓ + I', 'chain', { btn: 'hp', down: true }), ...J1] },
     { name: '4. Shell Slam', cpu: { min: 0, max: 95 }, tail: '', ax: 400, bx: 480, steps: [sc('U', 'start', { btn: 'lp' }), sc('K', 'chain', { btn: 'hk' })] },
@@ -18603,7 +18604,7 @@ JA_SUPER['RAPIDS RAKE'] = '急流の爪'; JA_SUPER['TORRENT FURY'] = '激流の�
   ];
   const T = { // [English note, Japanese name, Japanese tail, Japanese note]
     '1. Whirlpool string: five hits': ['U, U, U, U, K: backhand claw, beak peck (a high), tail sweep (a low), then the Whirlpool Spin that knocks them down.', '1. 渦潮の5ヒット連携', '裏拳の爪、くちばし突き、尾払い、渦潮スピン', 'U、U、U、U、K：裏拳の爪、くちばし突き（上段）、尾払い（下段）、そして相手を倒す渦潮スピン。'],
-    '2. Rising Geyser launcher': ['U, U, I: a column of water lifts them. Then the juggle: U, U, K (rake lift, beak peck, shell cannonball).', '2. 昇る間欠泉で打ち上げ', '爪の掬い上げ、くちばしつつき、甲羅砲弾', 'U、U、I：水柱で相手を浮かせる。そのあと空中追撃：U、U、K（爪の掬い上げ、くちばしつつき、甲羅砲弾）。'],
+    '2. Rising Geyser launcher': ['↓ + I: a column of water lifts them. Then the juggle: U, U, K (rake lift, beak peck, shell cannonball).', '2. 昇る間欠泉で打ち上げ', '爪の掬い上げ、くちばしつつき、甲羅砲弾', '↓＋I：水柱で相手を浮かせる。そのあと空中追撃：U、U、K（爪の掬い上げ、くちばしつつき、甲羅砲弾）。'],
     '3. Undertow Rake launcher': ['U, then ↓ + I: a low rake from under that lifts them. Then U, U, K. (↓ + K instead trips them.)', '3. 底流の爪で打ち上げ', '爪の掬い上げ、くちばしつつき、甲羅砲弾', 'U、続けて↓+I：下から掬う下段の爪で浮かせる。そのあとU、U、K。（↓+Kなら足を払って転ばせる。）'],
     '4. Shell Slam': ['U, K: the shell thrown into them, a knockdown.', '4. 甲羅突き', '', 'U、K：甲羅をぶつけて倒す。'],
     '5. Low string: Belly Trip': ['J, J, K: ankle claw, ankle claw, and the Belly Trip along the floor that knocks them down.', '5. 下段連携：腹ばい足払い', '', 'J、J、K：足元の爪、足元の爪、そして床を這う腹ばい足払いで倒す。'],
@@ -19014,8 +19015,8 @@ const TANAKA_COMBOS = [
     note: 'U, U, U, U, K: a business card jab, a necktie flick, the briefcase pushed out, a clumsy hip check and the Panic Shove that knocks them down.',
     steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '2. Promotion launcher', cpu: { min: 0, max: 95 }, tail: 'briefcase lift, necktie whip, paperwork storm', ax: 400, bx: 480,
-    note: 'U, U, I: the Promotion Uppercut launches them. Then the juggle: U, U, K (briefcase lift, necktie whip, the Paperwork Storm).',
-    steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
+    note: '↓ + I: the Overtime Uppercut launches them. Then the juggle: U, U, K (briefcase lift, necktie whip, the Paperwork Storm).',
+    steps: [S('↓ + I', 'start', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '3. Overtime Uppercut juggle', cpu: { min: 0, max: 95 }, tail: 'briefcase lift, necktie whip, paperwork storm', ax: 400, bx: 480,
     note: '↓ + I: a fist from the floor launches them. U, U, K.',
     steps: [S('↓ + I', 'start', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
@@ -19220,7 +19221,7 @@ function tanakaCpu(f, o, dist, r) {
 }
 Object.assign(JA_DEMO, {
   '1. Five-hit paperwork string': { n: '1. 5ヒット書類連携', tail: 'ネクタイ払い、カバン押し、ヒップチェック、慌てた突き飛ばし', note: 'U、U、U、U、K：名刺ジャブ、ネクタイ払い、カバンを押し出し、ぎこちないヒップチェック、そして相手を倒す「慌てた突き飛ばし」。' },
-  '2. Promotion launcher': { n: '2. 昇進アッパーで打ち上げ', tail: 'カバン持ち上げ、ネクタイ打ち、書類の嵐', note: 'U、U、I：昇進アッパーで打ち上げる。そのあと空中追撃：U、U、K（カバン持ち上げ、ネクタイ打ち、書類の嵐）。' },
+  '2. Promotion launcher': { n: '2. 昇進アッパーで打ち上げ', tail: 'カバン持ち上げ、ネクタイ打ち、書類の嵐', note: '↓＋I：残業アッパーで打ち上げる。そのあと空中追撃：U、U、K（カバン持ち上げ、ネクタイ打ち、書類の嵐）。' },
   '3. Overtime Uppercut juggle': { n: '3. 残業アッパーの空中コンボ', tail: 'カバン持ち上げ、ネクタイ打ち、書類の嵐', note: '↓+I：床から拳を振り上げて打ち上げる。U、U、K。' },
   '4. Deadline Dash': { n: '4. 締め切りダッシュ', tail: '', note: 'U、K：締め切りは今日だ！全力疾走の突き飛ばしで、書類が舞い、相手を倒す。' },
   '5. Shin, heel and sweep': { n: '5. 下段連携', tail: '', note: 'J、J、K：すね蹴り、つま先へのかかと落とし、そして床を払うカバン足払いで倒す。' },
@@ -19936,7 +19937,7 @@ function specDemo(key, c, i) {
 const LONGEST = {
   ninja: [["→ → + K", 'start', { btn: "hk", ff: true }], ["U", 'air', { btn: "lp" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["K", 'air', { btn: "hk" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["W", 'jump', { up: true }], ["I", 'airChain', { btn: "hp" }], ["← ← + K", 'cancel', { btn: "hk", bb: true }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
   brawler: [["↓ + I", 'start', { btn: "hp", down: true }], ["← ← + K", 'cancel', { btn: "hk", bb: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["I", 'air', { btn: "hp" }], ["J", 'chain', { btn: "lk" }], ["← ← + Punch + Kick", 'cancel', { btn: "hp", sup: true, bb: true }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
-  staff: [["K", 'start', { btn: "hk" }], ["K", 'chain', { btn: "hk" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["← ← + K", 'air', { btn: "hk", bb: true }], ["U", 'air', { btn: "lp" }], ["I", 'air', { btn: "hp" }], ["U", 'air', { btn: "lp" }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
+  staff: [["↓ + I", 'start', { btn: "hp", down: true }], ["← ← + K", 'air', { btn: "hk", bb: true }], ["U", 'air', { btn: "lp" }], ["I", 'air', { btn: "hp" }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
   psychic: [['↓ + K', 'start'], ['→ → + I', 'cancel'], ['U', 'air'], ['→ → + I', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
   paladin: [['→ → + J', 'start'], ['U', 'air'], ['I', 'chain'], ['↓ + I', 'chain'], ['→ → + K', 'cancel'], ['U', 'air'], ['U', 'chain']],
   kappa: [['→ → + K', 'start'], ['U', 'air'], ['I', 'chain'], ['← ← + K', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
@@ -19945,7 +19946,7 @@ const LONGEST = {
 const LONGEST_TXT = { // [EN note, JA note] — the order of the keys is on the card; the name and the numbers are set below
   ninja: ['Dragon Drop Kick bounces them, a juggle hit, an uppercut lift, another juggle hit, a second uppercut lift, and the Rabbit Back-flip bounces them again.', '龍落としでバウンド、追撃、アッパーで打ち上げ、追撃、もう一度打ち上げ、最後に兎宙返りでもう一度バウンド。'],
   brawler: ['Rising Fist lifts, Cyclone Lariat bounces, Rising Fist lifts again, a juggle (I, J) and the Lv2 ends it.', '浮上拳で打ち上げ、旋風ラリアットでバウンド、もう一度打ち上げ、追撃（I、J）、最後にLv2で締める。'],
-  staff: ['Axe Combo (K, K), Rising Staff lifts them, Cloud Rising Upper bounces them in the air, then the juggle carries on: U, I, U.', '連撃（K、K）から昇り棍で打ち上げ、空中で雲昇棍でバウンド、さらに追撃のU、I、U。'],
+  staff: ['↓ + I lifts them, ← ← + K in the air bounces them, then the juggle carries on: U, I.', '↓＋Iで打ち上げ、空中で←←＋Kでバウンド、さらに追撃のU、I。'],
   psychic: ['Glyph Trip lifts, Falling Star bounces, a juggle, a second Falling Star bounces, another lift, and the string ends it.', '躓きの紋で打ち上げ、落ちる星でバウンド、追撃、二つ目の落ちる星でバウンド、もう一度打ち上げて連携で締める。'],
   paladin: ['Crouching Slash lifts, Heaven’s Rise and Low Cleave lift again, the Crusader Leap bounces, a juggle, and the low string ends it.', 'しゃがみ斬りで打ち上げ、昇天と下段大斬りで打ち上げ、聖戦の跳躍でバウンド、追撃、下段連携で締める。'],
   kappa: ['Pounce bounces, the Geyser Hop lifts, the Geyser bounces them again, a juggle, another lift and the beak ends it.', '飛びかかりでバウンド、間欠泉跳びで打ち上げ、間欠泉でもう一度バウンド、追撃、打ち上げてくちばしで締める。'],
@@ -20073,7 +20074,7 @@ function bodyBox(f) { const h = BODY_BOX.minHalf;
   const b = jointsBox(f, true); return { x0: Math.min(b.x0, f.x - h), x1: Math.max(b.x1, f.x + h), y0: b.y0, y1: b.y1 }; }
 const bodyExt = (f, sd) => BODY_BOX.push * (f.ch && f.ch.scale ? Math.max(0.9, f.ch.scale / (CHARS[f.key] && CHARS[f.key].scale || f.ch.scale)) : 1);
 // A jump meets the other body in the air, but a fighter whose feet are above the other's chest may go over him (and land on the far side); at any lower height they stop at each other.
-const bodiesClearY = (a, b) => { const A = bodyBox(a), B = bodyBox(b); return A.y0 >= B.y1 - 45 || B.y0 >= A.y1 - 45; }; // (feet above his chest: over him)
+const bodiesClearY = (a, b) => { if ((a.y > 8) !== (b.y > 8)) return true; /* (1.7.1: a jumper goes over a body on the ground, whatever the height; two jumpers meet) */ const A = bodyBox(a), B = bodyBox(b); return A.y0 >= B.y1 - 45 || B.y0 >= A.y1 - 45; }; // (feet above his chest: over him)
 // The hurt box (what the opponent's blows are tested against) is the same silhouette — feet to the top of the head, back foot to front hand — so it is smaller or longer with each pose:
 // crouched, leaning back, a fist or a foot thrown out (the limb that is itself throwing a blow stays out of it, as before). Launched and lying bodies keep the game's own boxes.
 { const base = hurtbox; hurtbox = function (d) { const hb = base.apply(this, arguments);
@@ -20179,9 +20180,9 @@ if (KSEQ.shadowCharge && KSEQ.shadowCharge.label === 'Snake Rising Fang') { for 
 
 // ---------- dashes stop at contact ----------
 // A dash, a charge, a lunge or a leap ends with the bodies touching (a few pixels of overlap at most) — it never carries a fighter deep into the other or through him. Moves made to pass
-// through (a cut from behind, a vanish) are left alone, and so is a fighter high above the other's head.
+// through (a cut from behind, a vanish) are left alone, and so is a jump (1.7.1: a jumper, with or without a jump attack, goes over the other's head at any height).
 { const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
-    if (f && o && lbOn(f) && f.y < 100 && o.y <= 12 && !o.hidden && (f.state === 'attack' || f.state === 'dash' || f.state === 'jump') && !['knock', 'down', 'getup', 'roll', 'ko'].includes(o.state)) { const mv = f.state === 'attack' && f.move;
+    if (f && o && lbOn(f) && f.y < 100 && o.y <= 12 && !o.hidden && (f.state === 'attack' || f.state === 'dash') && !(f.y > 8 && f.state === 'attack' && f.move && f.move.air) && !['knock', 'down', 'getup', 'roll', 'ko'].includes(o.state)) { const mv = f.state === 'attack' && f.move;
       if (mv && (/Pass|Behind|Vanish|Tele|Back-flip|Cross Cut/.test(mv.label || '') || (mv.kSeq && (mv.kSeq.go === 'vanish' || mv.kSeq.go === 'bat')))) return r;
       const d = Math.sign(o.x - f.x) || f.facing, gap = (o.x - f.x) * d, limit = lbPairMin(f, o, d) - 6;
       if (gap < limit && gap > -60) { f.x = clamp(o.x - d * limit, WALL_L, WALL_R); } }
@@ -21604,23 +21605,18 @@ const TECH_IDS = {};
       if (ids.has(m.id)) { m.f171x = true; m.recovery += 5; if (typeof m.blockAdv === 'number') m.advBlock = m.blockAdv = m.blockAdv - 5; } }
     return r; }; }
 
-// 1.7.1: a string that hits is a true string — if the next button of the string is pressed in time (during the hit, through the recovery, up to the frame they would be free), they stay in hit-stun until that next step lands,
-// so U, U, I always reaches the launch and the juggle (before, they were free a few frames earlier and just guarded the I: it only pushed them back). Not pressed: nothing changes, the hit advantage is the move's own.
-{ const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments); const mv = a && a.state === 'attack' && a.move;
-    if (r === 'hit' && d && d.state === 'hitstun' && mv && mv.chain && (mv.chainDepth >= 1 || mv.normal) && !mv.air && !mv.jug && !mv.super && a.y <= 0 && mv.startup < 900)
-      d.strHold = { a, mv, depth: mv.chainDepth || 0, base: game.frame + (d.stun - d.st), locked: false };
+// 1.7.1: U, U, I (the I that comes third in a string) no longer launches or knocks down — it only knocks them back; and the K, K strings (Kuro, Tetsu, Mei) knock down without the bounce.
+// Nothing holds them in a string any more: between the hits they are free as soon as their stun is over (they can guard, jump or hit back).
+const KK_IDS = new Set(['kFlip', 'tAxe2', 'mSwing2']);
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' ? f.move : null;
+    if (m && m.chainDepth && !m.f171fin && !m.air && !m.jug && !m.super) {
+      if (m.chainDepth === 2 && m.kind === 'p' && m.str === 1) { m.f171fin = 'plain'; m.launch = false; m.kd = false; m.bounce = false; m.cpLaunch = false; if (m.shots) m.shots = m.shots.map(q => ({ ...q, launch: false, kd: false })); }
+      else if (m.chainDepth === 1 && KK_IDS.has(m.strKey || m.id)) { m.f171fin = 'kd'; m.launch = false; m.bounce = false; m.kd = true; m.kdVx = 6; m.kdVy = 5; } }
     return r; }; }
-{ const base = update; update = function (f, o, inp) {
-    const hd = f && f.strHold;
-    if (hd) { const a = hd.a;
-      if (f.state !== 'hitstun' || a.state === 'hitstun' || a.state === 'knock' || game.frame > hd.base + 60) f.strHold = null;
-      else { const deeper = a.state === 'attack' && a.move && a.move !== hd.mv && (a.move.chainDepth || 0) > hd.depth, same = a.state === 'attack' && a.move === hd.mv, buffered = same && !!(a.recBuf || a.chainQ);
-        if (deeper) { if (!hd.locked) { hd.locked = true; f.stun = Math.max(f.stun, f.st + (a.pre || 0) + (a.move.startup || 0) + (a.move.active || 0) + 3); } }
-        else if (!hd.locked && game.frame >= hd.base - 1) { if (buffered) hd.locked = true; else f.strHold = null; }
-        const gb = a.golem && a.golem.act && !a.golem.act.hit && !a.golem.act.res; // (Hohen: the golem's blow lands on its own clock, after his order — hold them until it has landed or missed)
-        if (hd.locked && gb) f.stun = Math.max(f.stun, f.st + 3);
-        else if (hd.locked && !deeper && !buffered && !same) { f.stun = Math.min(f.stun, f.st + Math.max(1, hd.base - game.frame)); f.strHold = null; }
-        if (hd.locked && buffered) f.stun = Math.max(f.stun, f.st + 6); } }
+{ const base = applyHit; applyHit = function (a, d, h) { const mv = a && a.state === 'attack' && a.move;
+    if (mv && h && mv.f171fin) {
+      if (mv.f171fin === 'plain' && (h.launch || h.kd || h.bounce || h.juggle || h.relaunch || h.meteor || h.cpLaunch || h.neutralLaunch)) arguments[2] = h = { ...h, launch: false, kd: false, bounce: false, juggle: false, relaunch: false, meteor: false, cpLaunch: false, neutralLaunch: false, launchVy: 0, jugVy: 0 };
+      else if (mv.f171fin === 'kd' && (h.launch || h.bounce || h.relaunch)) arguments[2] = h = { ...h, launch: false, bounce: false, relaunch: false, kd: true, kdVx: 6, kdVy: 5, launchVy: 0 }; }
     return base.apply(this, arguments); }; }
 
 </script>
@@ -21637,7 +21633,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '連携：全員にU,U,U／U,U,I／U,U,K と J,J／J,K（Kuro・Tetsu・Meiに追加、MeiのU連携を新設）',
       '連携のガード：U・Jの段は2段目−6F・3段目−8F、長くなるほど不利（4段目−10F、5段目−12F）。I・Kの段は−10〜−12F以上で、1段ごとに−2F。硬直も同じだけ伸びます',
       '連携の入力：次のボタンは持続中・硬直中・硬直が終わって4F以内なら連携（U連打が「ただのU」にならない）',
-      '連携がヒットしたら、次の段が間に合う限り相手は動けない（U,U,Iが必ず打ち上げ→追撃になり、ガード・ジャンプで抜けられない）。ホーエンのU,U,Iはゴーレムのアッパー（打ち上げ）',
+      'U,U,I（3段目のI）は打ち上げずノックバックのみ。K,K（クロ・テツ・メイ）はバウンドせずダウンのみ。ホーエンのU,U,Iはゴーレムのアッパー（ノックバックのみ）',
       '空中通常技が速くなりました（U・J 4F、I・K 5F）'
     ] },
     { g: 'キャラ別', items: [
@@ -21648,6 +21644,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     ] },
     { g: 'システム', items: [
       'ジャンプが低く短くなり、空中で動けるのはメイだけ',
+      'ジャンプで相手の頭上を越えられる（地上の相手には当たり判定なし）。二人同時にジャンプした時だけ空中でぶつかり、すり抜けない',
       'U・J から↓＋Iへはつながらず、カウンターは相手の発生中だけ',
       '後ろ歩きはガード可、バックステップはガード不可、前歩きは被弾',
       '空中 ←←＋K はダウンのみ',

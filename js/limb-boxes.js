@@ -91,9 +91,9 @@ if (KSEQ.shadowCharge && KSEQ.shadowCharge.label === 'Snake Rising Fang') { for 
 
 // ---------- dashes stop at contact ----------
 // A dash, a charge, a lunge or a leap ends with the bodies touching (a few pixels of overlap at most) — it never carries a fighter deep into the other or through him. Moves made to pass
-// through (a cut from behind, a vanish) are left alone, and so is a fighter high above the other's head.
+// through (a cut from behind, a vanish) are left alone, and so is a jump (1.7.1: a jumper, with or without a jump attack, goes over the other's head at any height).
 { const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
-    if (f && o && lbOn(f) && f.y < 100 && o.y <= 12 && !o.hidden && (f.state === 'attack' || f.state === 'dash' || f.state === 'jump') && !['knock', 'down', 'getup', 'roll', 'ko'].includes(o.state)) { const mv = f.state === 'attack' && f.move;
+    if (f && o && lbOn(f) && f.y < 100 && o.y <= 12 && !o.hidden && (f.state === 'attack' || f.state === 'dash') && !(f.y > 8 && f.state === 'attack' && f.move && f.move.air) && !['knock', 'down', 'getup', 'roll', 'ko'].includes(o.state)) { const mv = f.state === 'attack' && f.move;
       if (mv && (/Pass|Behind|Vanish|Tele|Back-flip|Cross Cut/.test(mv.label || '') || (mv.kSeq && (mv.kSeq.go === 'vanish' || mv.kSeq.go === 'bat')))) return r;
       const d = Math.sign(o.x - f.x) || f.facing, gap = (o.x - f.x) * d, limit = lbPairMin(f, o, d) - 6;
       if (gap < limit && gap > -60) { f.x = clamp(o.x - d * limit, WALL_L, WALL_R); } }

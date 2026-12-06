@@ -343,7 +343,7 @@ JA_SUPER['RAPIDS RAKE'] = '急流の爪'; JA_SUPER['TORRENT FURY'] = '激流の�
     { name: '1. Whirlpool string: five hits', cpu: { min: 0, max: 95 }, tail: 'backhand claw, beak peck, tail sweep, whirlpool spin', ax: 400, bx: 480,
       steps: [sc('U', 'start', { btn: 'lp' }), sc('U', 'chain', { btn: 'lp' }), sc('U', 'chain', { btn: 'lp' }), sc('U', 'chain', { btn: 'lp' }), sc('K', 'chain', { btn: 'hk' })] },
     { name: '2. Rising Geyser launcher', cpu: { min: 0, max: 95 }, tail: 'rake lift, beak peck, shell cannonball', ax: 400, bx: 480,
-      steps: [sc('U', 'start', { btn: 'lp' }), sc('U', 'chain', { btn: 'lp' }), sc('I', 'chain', { btn: 'hp' }), ...J1] },
+      steps: [sc('↓ + I', 'start', { btn: 'hp', down: true }), ...J1] },
     { name: '3. Undertow Rake launcher', cpu: { min: 0, max: 95 }, tail: 'rake lift, beak peck, shell cannonball', ax: 400, bx: 480,
       steps: [sc('U', 'start', { btn: 'lp' }), sc('↓ + I', 'chain', { btn: 'hp', down: true }), ...J1] },
     { name: '4. Shell Slam', cpu: { min: 0, max: 95 }, tail: '', ax: 400, bx: 480, steps: [sc('U', 'start', { btn: 'lp' }), sc('K', 'chain', { btn: 'hk' })] },
@@ -379,7 +379,7 @@ JA_SUPER['RAPIDS RAKE'] = '急流の爪'; JA_SUPER['TORRENT FURY'] = '激流の�
   ];
   const T = { // [English note, Japanese name, Japanese tail, Japanese note]
     '1. Whirlpool string: five hits': ['U, U, U, U, K: backhand claw, beak peck (a high), tail sweep (a low), then the Whirlpool Spin that knocks them down.', '1. 渦潮の5ヒット連携', '裏拳の爪、くちばし突き、尾払い、渦潮スピン', 'U、U、U、U、K：裏拳の爪、くちばし突き（上段）、尾払い（下段）、そして相手を倒す渦潮スピン。'],
-    '2. Rising Geyser launcher': ['U, U, I: a column of water lifts them. Then the juggle: U, U, K (rake lift, beak peck, shell cannonball).', '2. 昇る間欠泉で打ち上げ', '爪の掬い上げ、くちばしつつき、甲羅砲弾', 'U、U、I：水柱で相手を浮かせる。そのあと空中追撃：U、U、K（爪の掬い上げ、くちばしつつき、甲羅砲弾）。'],
+    '2. Rising Geyser launcher': ['↓ + I: a column of water lifts them. Then the juggle: U, U, K (rake lift, beak peck, shell cannonball).', '2. 昇る間欠泉で打ち上げ', '爪の掬い上げ、くちばしつつき、甲羅砲弾', '↓＋I：水柱で相手を浮かせる。そのあと空中追撃：U、U、K（爪の掬い上げ、くちばしつつき、甲羅砲弾）。'],
     '3. Undertow Rake launcher': ['U, then ↓ + I: a low rake from under that lifts them. Then U, U, K. (↓ + K instead trips them.)', '3. 底流の爪で打ち上げ', '爪の掬い上げ、くちばしつつき、甲羅砲弾', 'U、続けて↓+I：下から掬う下段の爪で浮かせる。そのあとU、U、K。（↓+Kなら足を払って転ばせる。）'],
     '4. Shell Slam': ['U, K: the shell thrown into them, a knockdown.', '4. 甲羅突き', '', 'U、K：甲羅をぶつけて倒す。'],
     '5. Low string: Belly Trip': ['J, J, K: ankle claw, ankle claw, and the Belly Trip along the floor that knocks them down.', '5. 下段連携：腹ばい足払い', '', 'J、J、K：足元の爪、足元の爪、そして床を這う腹ばい足払いで倒す。'],

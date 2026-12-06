@@ -212,21 +212,16 @@ const TECH_IDS = {};
       if (ids.has(m.id)) { m.f171x = true; m.recovery += 5; if (typeof m.blockAdv === 'number') m.advBlock = m.blockAdv = m.blockAdv - 5; } }
     return r; }; }
 
-// 1.7.1: a string that hits is a true string — if the next button of the string is pressed in time (during the hit, through the recovery, up to the frame they would be free), they stay in hit-stun until that next step lands,
-// so U, U, I always reaches the launch and the juggle (before, they were free a few frames earlier and just guarded the I: it only pushed them back). Not pressed: nothing changes, the hit advantage is the move's own.
-{ const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments); const mv = a && a.state === 'attack' && a.move;
-    if (r === 'hit' && d && d.state === 'hitstun' && mv && mv.chain && (mv.chainDepth >= 1 || mv.normal) && !mv.air && !mv.jug && !mv.super && a.y <= 0 && mv.startup < 900)
-      d.strHold = { a, mv, depth: mv.chainDepth || 0, base: game.frame + (d.stun - d.st), locked: false };
+// 1.7.1: U, U, I (the I that comes third in a string) no longer launches or knocks down — it only knocks them back; and the K, K strings (Kuro, Tetsu, Mei) knock down without the bounce.
+// Nothing holds them in a string any more: between the hits they are free as soon as their stun is over (they can guard, jump or hit back).
+const KK_IDS = new Set(['kFlip', 'tAxe2', 'mSwing2']);
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' ? f.move : null;
+    if (m && m.chainDepth && !m.f171fin && !m.air && !m.jug && !m.super) {
+      if (m.chainDepth === 2 && m.kind === 'p' && m.str === 1) { m.f171fin = 'plain'; m.launch = false; m.kd = false; m.bounce = false; m.cpLaunch = false; if (m.shots) m.shots = m.shots.map(q => ({ ...q, launch: false, kd: false })); }
+      else if (m.chainDepth === 1 && KK_IDS.has(m.strKey || m.id)) { m.f171fin = 'kd'; m.launch = false; m.bounce = false; m.kd = true; m.kdVx = 6; m.kdVy = 5; } }
     return r; }; }
-{ const base = update; update = function (f, o, inp) {
-    const hd = f && f.strHold;
-    if (hd) { const a = hd.a;
-      if (f.state !== 'hitstun' || a.state === 'hitstun' || a.state === 'knock' || game.frame > hd.base + 60) f.strHold = null;
-      else { const deeper = a.state === 'attack' && a.move && a.move !== hd.mv && (a.move.chainDepth || 0) > hd.depth, same = a.state === 'attack' && a.move === hd.mv, buffered = same && !!(a.recBuf || a.chainQ);
-        if (deeper) { if (!hd.locked) { hd.locked = true; f.stun = Math.max(f.stun, f.st + (a.pre || 0) + (a.move.startup || 0) + (a.move.active || 0) + 3); } }
-        else if (!hd.locked && game.frame >= hd.base - 1) { if (buffered) hd.locked = true; else f.strHold = null; }
-        const gb = a.golem && a.golem.act && !a.golem.act.hit && !a.golem.act.res; // (Hohen: the golem's blow lands on its own clock, after his order — hold them until it has landed or missed)
-        if (hd.locked && gb) f.stun = Math.max(f.stun, f.st + 3);
-        else if (hd.locked && !deeper && !buffered && !same) { f.stun = Math.min(f.stun, f.st + Math.max(1, hd.base - game.frame)); f.strHold = null; }
-        if (hd.locked && buffered) f.stun = Math.max(f.stun, f.st + 6); } }
+{ const base = applyHit; applyHit = function (a, d, h) { const mv = a && a.state === 'attack' && a.move;
+    if (mv && h && mv.f171fin) {
+      if (mv.f171fin === 'plain' && (h.launch || h.kd || h.bounce || h.juggle || h.relaunch || h.meteor || h.cpLaunch || h.neutralLaunch)) arguments[2] = h = { ...h, launch: false, kd: false, bounce: false, juggle: false, relaunch: false, meteor: false, cpLaunch: false, neutralLaunch: false, launchVy: 0, jugVy: 0 };
+      else if (mv.f171fin === 'kd' && (h.launch || h.bounce || h.relaunch)) arguments[2] = h = { ...h, launch: false, bounce: false, relaunch: false, kd: true, kdVx: 6, kdVy: 5, launchVy: 0 }; }
     return base.apply(this, arguments); }; }

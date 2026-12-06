@@ -7,7 +7,7 @@
 const LONGEST = {
   ninja: [["→ → + K", 'start', { btn: "hk", ff: true }], ["U", 'air', { btn: "lp" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["K", 'air', { btn: "hk" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["W", 'jump', { up: true }], ["I", 'airChain', { btn: "hp" }], ["← ← + K", 'cancel', { btn: "hk", bb: true }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
   brawler: [["↓ + I", 'start', { btn: "hp", down: true }], ["← ← + K", 'cancel', { btn: "hk", bb: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["I", 'air', { btn: "hp" }], ["J", 'chain', { btn: "lk" }], ["← ← + Punch + Kick", 'cancel', { btn: "hp", sup: true, bb: true }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
-  staff: [["K", 'start', { btn: "hk" }], ["K", 'chain', { btn: "hk" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["← ← + K", 'air', { btn: "hk", bb: true }], ["U", 'air', { btn: "lp" }], ["I", 'air', { btn: "hp" }], ["U", 'air', { btn: "lp" }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
+  staff: [["↓ + I", 'start', { btn: "hp", down: true }], ["← ← + K", 'air', { btn: "hk", bb: true }], ["U", 'air', { btn: "lp" }], ["I", 'air', { btn: "hp" }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
   psychic: [['↓ + K', 'start'], ['→ → + I', 'cancel'], ['U', 'air'], ['→ → + I', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
   paladin: [['→ → + J', 'start'], ['U', 'air'], ['I', 'chain'], ['↓ + I', 'chain'], ['→ → + K', 'cancel'], ['U', 'air'], ['U', 'chain']],
   kappa: [['→ → + K', 'start'], ['U', 'air'], ['I', 'chain'], ['← ← + K', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
@@ -16,7 +16,7 @@ const LONGEST = {
 const LONGEST_TXT = { // [EN note, JA note] — the order of the keys is on the card; the name and the numbers are set below
   ninja: ['Dragon Drop Kick bounces them, a juggle hit, an uppercut lift, another juggle hit, a second uppercut lift, and the Rabbit Back-flip bounces them again.', '龍落としでバウンド、追撃、アッパーで打ち上げ、追撃、もう一度打ち上げ、最後に兎宙返りでもう一度バウンド。'],
   brawler: ['Rising Fist lifts, Cyclone Lariat bounces, Rising Fist lifts again, a juggle (I, J) and the Lv2 ends it.', '浮上拳で打ち上げ、旋風ラリアットでバウンド、もう一度打ち上げ、追撃（I、J）、最後にLv2で締める。'],
-  staff: ['Axe Combo (K, K), Rising Staff lifts them, Cloud Rising Upper bounces them in the air, then the juggle carries on: U, I, U.', '連撃（K、K）から昇り棍で打ち上げ、空中で雲昇棍でバウンド、さらに追撃のU、I、U。'],
+  staff: ['↓ + I lifts them, ← ← + K in the air bounces them, then the juggle carries on: U, I.', '↓＋Iで打ち上げ、空中で←←＋Kでバウンド、さらに追撃のU、I。'],
   psychic: ['Glyph Trip lifts, Falling Star bounces, a juggle, a second Falling Star bounces, another lift, and the string ends it.', '躓きの紋で打ち上げ、落ちる星でバウンド、追撃、二つ目の落ちる星でバウンド、もう一度打ち上げて連携で締める。'],
   paladin: ['Crouching Slash lifts, Heaven’s Rise and Low Cleave lift again, the Crusader Leap bounces, a juggle, and the low string ends it.', 'しゃがみ斬りで打ち上げ、昇天と下段大斬りで打ち上げ、聖戦の跳躍でバウンド、追撃、下段連携で締める。'],
   kappa: ['Pounce bounces, the Geyser Hop lifts, the Geyser bounces them again, a juggle, another lift and the beak ends it.', '飛びかかりでバウンド、間欠泉跳びで打ち上げ、間欠泉でもう一度バウンド、追撃、打ち上げてくちばしで締める。'],

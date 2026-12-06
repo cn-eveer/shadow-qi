@@ -600,6 +600,7 @@ function pushApart(a, b) {
     if (Math.abs(f.x - k.x) < minK - 0.5) k.x = clamp(f.x - side * minK, WALL_L, WALL_R); // (at the wall: they're moved instead)
     return;
   }
+  if ((a.y > 8) !== (b.y > 8)) return; // 1.7.1: one is in the air and the other on the ground: the jumper goes right over them (no body in the way at any height); two in the air still meet
   if (Math.abs(a.y - b.y) > ((a.y > 30 || b.y > 30) ? 70 : 95)) return; // a jump high enough passes right over them
   const min = 46 * (a.ch.scale + b.ch.scale) / 2;
   const dx = b.x - a.x;
@@ -631,10 +632,10 @@ const PUSH_W = 46, PUSH_H = 135;
 const pushMin = (a, b) => PUSH_W * (a.ch.scale + b.ch.scale) / 2;
 { const base = pushApart; pushApart = function (a, b) {
   base.apply(this, arguments);
-  const free = f => f.hidden || f.y > 60 || (f.state === 'attack' && f.move && f.move.noPush) || ['knock', 'down', 'roll', 'broll', 'getup', 'ko'].includes(f.state);
+  const mixed = (a.y > 8) !== (b.y > 8), free = f => f.hidden || (f.state === 'attack' && f.move && f.move.noPush) || ['knock', 'down', 'roll', 'broll', 'getup', 'ko'].includes(f.state); // (mixed: a jumper over a standing body may cross; two jumpers may not)
   const moved = game.sideF === game.frame - 1 ? Math.abs(a.x - game.sideAx) + Math.abs(b.x - game.sideBx) : 1e9; // (set somewhere else by the game — a reset, a new round, a sample's setup: not a slip)
   const side = Math.sign(b.x - a.x), prev = moved < 100 ? game.side : 0; // (only from the frame just before)
-  if (prev && side !== prev && !free(a) && !free(b)) { // they slipped past each other on the ground: put them back on their own sides, a body apart
+  if (prev && side !== prev && !free(a) && !free(b) && !mixed) { // they slipped past each other on the ground: put them back on their own sides, a body apart
     const min = pushMin(a, b), mid = clamp((a.x + b.x) / 2, WALL_L + min / 2, WALL_R - min / 2);
     a.x = mid - prev * min / 2; b.x = mid + prev * min / 2;
   }
@@ -643,8 +644,8 @@ const pushMin = (a, b) => PUSH_W * (a.ch.scale + b.ch.scale) / 2;
 // …and once more at the end of the frame: hits, pulls, shots and move endings come after the push-apart, and can't leave two bodies inside
 // each other or on swapped sides either (Kuro's Counter Vanish, a teleport behind them, is one of the moves made to cross)
 function bodyKeep(a, b) {
-  const free = f => f.hidden || f.y > 60 || (f.state === 'attack' && f.move && (f.move.noPush || f.move.id === 'counterVanish')) || ['knock', 'down', 'roll', 'broll', 'getup', 'ko', 'caught'].includes(f.state) || f.grabLock > 0;
-  if (free(a) || free(b) || Math.abs(a.y - b.y) > 60 || !game.side || Math.abs(a.x - game.sideAx) + Math.abs(b.x - game.sideBx) > 100) return;
+  const free = f => f.hidden || (f.state === 'attack' && f.move && (f.move.noPush || f.move.id === 'counterVanish')) || ['knock', 'down', 'roll', 'broll', 'getup', 'ko', 'caught'].includes(f.state) || f.grabLock > 0;
+  if (free(a) || free(b) || (a.y > 8) !== (b.y > 8) || Math.abs(a.y - b.y) > 60 || !game.side || Math.abs(a.x - game.sideAx) + Math.abs(b.x - game.sideBx) > 100) return;
   const min = pushMin(a, b), dx = b.x - a.x;
   if (Math.sign(dx) === game.side && Math.abs(dx) >= min - 0.5) return;
   const mid = clamp((a.x + b.x) / 2, WALL_L + min / 2, WALL_R - min / 2);

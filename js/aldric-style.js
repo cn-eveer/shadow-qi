@@ -331,8 +331,8 @@ const ALDRIC_COMBOS = [
     note: 'U, U, U, U, K: shield bash, rising slash, overhead cleave, and the Holy Thrust that knocks them down.',
     steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '2. Heaven’s Rise launcher', cpu: { min: 0, max: 95 }, tail: 'blade lift, sword lift, Cross of Judgement', ax: 400, bx: 480,
-    note: 'U, U, I: the shield heaves them up. Then the juggle: U, U, K (blade lift, sword lift, Cross of Judgement).',
-    steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
+    note: '↓ + I: the shield heaves them up. Then the juggle: U, U, K (blade lift, sword lift, Cross of Judgement).',
+    steps: [S('↓ + I', 'start', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '3. Low Cleave launcher', cpu: { min: 0, max: 95 }, tail: 'blade lift, sword lift, Cross of Judgement', ax: 400, bx: 480,
     note: 'U, then ↓ + I: a low cleave that lifts them. Then U, U, K. (↓ + K instead trips them.)',
     steps: [S('U', 'start', { btn: 'lp' }), S('↓ + I', 'chain', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
@@ -424,7 +424,7 @@ function aldricCpu(f, o, dist, r) {
 }
 Object.assign(JA_DEMO, {
   '1. Five-hit string': { n: '1. 5ヒット連携', tail: '盾殴り、昇り斬り、振り下ろし大斬り、聖なる突き', note: 'U、U、U、U、K：盾殴り、昇り斬り、振り下ろし大斬り、そして相手を倒す聖なる突き。' },
-  '2. Heaven’s Rise launcher': { n: '2. 天への昇りで打ち上げ', tail: '剣上げ、剣上げ、裁きの十字', note: 'U、U、I：盾で突き上げて浮かせる。そのあと空中追撃：U、U、K（剣上げ、剣上げ、裁きの十字）。' },
+  '2. Heaven’s Rise launcher': { n: '2. 天への昇りで打ち上げ', tail: '剣上げ、剣上げ、裁きの十字', note: '↓＋I：盾で突き上げて浮かせる。そのあと空中追撃：U、U、K（剣上げ、剣上げ、裁きの十字）。' },
   '3. Low Cleave launcher': { n: '3. 下段大斬りで打ち上げ', tail: '剣上げ、剣上げ、裁きの十字', note: 'U、続けて↓+I：浮かせる下段の大斬り。そのあとU、U、K。（↓+Kなら足を払って転ばせる。）' },
   '4. Bulwark Breaker': { n: '4. 城壁崩し', tail: '', note: 'U、K：盾で砕き、光の十字を残す大斬りで倒す。' },
   '5. Low string': { n: '5. 下段連携', tail: '', note: 'J、J、K：下段斬り、下段斬り、そして床を這う盾払いで倒す。' },

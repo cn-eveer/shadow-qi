@@ -21,7 +21,7 @@ function bodyBox(f) { const h = BODY_BOX.minHalf;
   const b = jointsBox(f, true); return { x0: Math.min(b.x0, f.x - h), x1: Math.max(b.x1, f.x + h), y0: b.y0, y1: b.y1 }; }
 const bodyExt = (f, sd) => BODY_BOX.push * (f.ch && f.ch.scale ? Math.max(0.9, f.ch.scale / (CHARS[f.key] && CHARS[f.key].scale || f.ch.scale)) : 1);
 // A jump meets the other body in the air, but a fighter whose feet are above the other's chest may go over him (and land on the far side); at any lower height they stop at each other.
-const bodiesClearY = (a, b) => { const A = bodyBox(a), B = bodyBox(b); return A.y0 >= B.y1 - 45 || B.y0 >= A.y1 - 45; }; // (feet above his chest: over him)
+const bodiesClearY = (a, b) => { if ((a.y > 8) !== (b.y > 8)) return true; /* (1.7.1: a jumper goes over a body on the ground, whatever the height; two jumpers meet) */ const A = bodyBox(a), B = bodyBox(b); return A.y0 >= B.y1 - 45 || B.y0 >= A.y1 - 45; }; // (feet above his chest: over him)
 // The hurt box (what the opponent's blows are tested against) is the same silhouette — feet to the top of the head, back foot to front hand — so it is smaller or longer with each pose:
 // crouched, leaning back, a fist or a foot thrown out (the limb that is itself throwing a blow stays out of it, as before). Launched and lying bodies keep the game's own boxes.
 { const base = hurtbox; hurtbox = function (d) { const hb = base.apply(this, arguments);

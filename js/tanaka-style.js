@@ -336,8 +336,8 @@ const TANAKA_COMBOS = [
     note: 'U, U, U, U, K: a business card jab, a necktie flick, the briefcase pushed out, a clumsy hip check and the Panic Shove that knocks them down.',
     steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '2. Promotion launcher', cpu: { min: 0, max: 95 }, tail: 'briefcase lift, necktie whip, paperwork storm', ax: 400, bx: 480,
-    note: 'U, U, I: the Promotion Uppercut launches them. Then the juggle: U, U, K (briefcase lift, necktie whip, the Paperwork Storm).',
-    steps: [S('U', 'start', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('I', 'chain', { btn: 'hp' }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
+    note: '↓ + I: the Overtime Uppercut launches them. Then the juggle: U, U, K (briefcase lift, necktie whip, the Paperwork Storm).',
+    steps: [S('↓ + I', 'start', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '3. Overtime Uppercut juggle', cpu: { min: 0, max: 95 }, tail: 'briefcase lift, necktie whip, paperwork storm', ax: 400, bx: 480,
     note: '↓ + I: a fist from the floor launches them. U, U, K.',
     steps: [S('↓ + I', 'start', { btn: 'hp', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
@@ -542,7 +542,7 @@ function tanakaCpu(f, o, dist, r) {
 }
 Object.assign(JA_DEMO, {
   '1. Five-hit paperwork string': { n: '1. 5ヒット書類連携', tail: 'ネクタイ払い、カバン押し、ヒップチェック、慌てた突き飛ばし', note: 'U、U、U、U、K：名刺ジャブ、ネクタイ払い、カバンを押し出し、ぎこちないヒップチェック、そして相手を倒す「慌てた突き飛ばし」。' },
-  '2. Promotion launcher': { n: '2. 昇進アッパーで打ち上げ', tail: 'カバン持ち上げ、ネクタイ打ち、書類の嵐', note: 'U、U、I：昇進アッパーで打ち上げる。そのあと空中追撃：U、U、K（カバン持ち上げ、ネクタイ打ち、書類の嵐）。' },
+  '2. Promotion launcher': { n: '2. 昇進アッパーで打ち上げ', tail: 'カバン持ち上げ、ネクタイ打ち、書類の嵐', note: '↓＋I：残業アッパーで打ち上げる。そのあと空中追撃：U、U、K（カバン持ち上げ、ネクタイ打ち、書類の嵐）。' },
   '3. Overtime Uppercut juggle': { n: '3. 残業アッパーの空中コンボ', tail: 'カバン持ち上げ、ネクタイ打ち、書類の嵐', note: '↓+I：床から拳を振り上げて打ち上げる。U、U、K。' },
   '4. Deadline Dash': { n: '4. 締め切りダッシュ', tail: '', note: 'U、K：締め切りは今日だ！全力疾走の突き飛ばしで、書類が舞い、相手を倒す。' },
   '5. Shin, heel and sweep': { n: '5. 下段連携', tail: '', note: 'J、J、K：すね蹴り、つま先へのかかと落とし、そして床を払うカバン足払いで倒す。' },

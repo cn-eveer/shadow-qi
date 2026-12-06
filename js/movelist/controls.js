@@ -44,7 +44,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         </tbody>
       </table></div>
       <p class="note">Press the next button while the previous hit is still going. Pressed later, it’s just a single attack. On top of these strings, any light attack (U or J) that hits or is guarded can go straight into another attack, so you can build your own combos, for example J then I. Crouching ducks the jabs, and kicking low between hits interrupts a combo.</p>
-      <p class="note"><b>Guarded launchers.</b> A launcher that’s guarded (U, U, I, ↓ + I, anything that lifts them) leaves a big opening.</p>
+      <p class="note"><b>Guarded launchers.</b> A launcher that’s guarded (↓ + I, anything that lifts them) leaves a big opening.</p>
       <h3>Launchers and juggles</h3>
       <div class="scroll"><table>
         <tbody>
