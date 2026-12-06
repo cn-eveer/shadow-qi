@@ -27,7 +27,7 @@ const F171 = (() => {
   const T = {
     ninja: {   // Kuro
       'sp.bPH': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'sp.fK': { su: 12, rec: 8, blk: -8, hit: 4, ctr: 7 },
-      'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'sp.bK': { su: 18, rec: 20, blk: -14 }, 'sp.bP': { su: 4, rec: 7 }, 'bf.hp': { su: 18, rec: 0, blk: 0 }, 'sp.fPH': { su: 18, rec: 16, blk: -14 }, 'sp.fP': { su: 20, rec: 14, blk: -20 }, 'sp.fKH': { su: 24, rec: 12, blk: -14 } },
+      'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'sp.bK': { su: 18, rec: 20, blk: -14 }, 'sp.bP': { su: 4, rec: 7 }, 'sp.fPH': { su: 18, rec: 16, blk: -14 }, 'sp.fP': { su: 20, rec: 14, blk: -20 }, 'sp.fKH': { su: 24, rec: 12, blk: -14 } },
     brawler: { // Tetsu
       'sp.bPH': { su: 16, rec: 0, blk: 0, hit: 12 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'sp.fKH': { su: 14, rec: 20, blk: -14 }, 'sp.fP': { su: 16, rec: 22, blk: -12 },
       'sp.bKH': { blk: -18 }, 'sp.fK': { su: 16, rec: 16, blk: -20 } },

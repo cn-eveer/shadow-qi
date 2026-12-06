@@ -10,7 +10,7 @@ const CHARS = {
     techSpeed: { shadowCharge: 4.5, swordSlash: 2.4, cloneStrike: 1.2, teleKick: 2.25, flame: 2.1, fireballs: 4, /* (Thunder Ball: 17F startup — it was 10, 8F) */ vanishSlide: 5, vanishDrop: 5.5, ambushLeap: 5, teleSpin: 1.68, ambushBehind: 1.35, ambushSlide: 1.25, ambushKick: 1.3,
       jFire: 1.45, jRain: 1.5, jClone: 1.55, jIai: 1.45, jVanishHeel: 1.45 },
     techDelay: { teleSlide: 5 }, // (and the other way: frames added before this one — the Drop Slide comes out a little later)
-    spBF: { lp: 'moonTempest', hp: 'fullMoon' }, // ← → + U / I: Moon Tempest, Full Moon Tempest (his I is no longer held to charge)
+    spBF: { lp: 'moonTempest' }, // ← → + U: Moon Tempest (Full Moon Tempest, ← → + I, was removed)
     superPreMul: 0.2, // (Shadow Army: a shorter warning before the clones come — 発生 faster)
     normalHeight: { cp1: 'high' }, // (his ↓ + I Uppercut Launcher is a high: it passes over a crouching fighter)
     noLowSp: true, // (no ↓ versions of his techniques on demand: they still come out by themselves on someone in the air)
