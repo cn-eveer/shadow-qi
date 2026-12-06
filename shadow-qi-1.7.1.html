@@ -21535,6 +21535,33 @@ if (typeof SPEC !== 'undefined') for (const k of Object.keys(SPEC)) { const KA =
     f.recBuf = { inp: { ...inp }, t: game.frame }; arguments[2] = { ...inp, btn: null }; }
   return base.apply(this, arguments); }; }
 
+// 1.7.1: strings are easy to keep going — the next button of a string counts while the hit is active (as before), through its recovery, and up to 4 frames after the recovery is over:
+// pressing U again then is the next hit of the string, not a fresh U (Tekken-style). The press is kept like any other buffered input.
+const LATE_CHAIN = 4;
+const chainLate = (f, inp, lc) => { // the next step of the string just ended (lc = { mv, t, depth }) for this press, or false
+  const mv = lc && lc.mv; if (!mv || !mv.chain || !inp || !inp.btn || inp.ff || inp.bb || inp.bf || inp.sup || inp.fuse || inp.charge || f.y > 0) return false;
+  const id = (inp.down && mv.chain['d' + inp.btn]) ? mv.chain['d' + inp.btn] : mv.chain[inp.btn]; if (!id) return false;
+  const nm = chainMove(id, f); if (!nm) return false;
+  f.resting = 0; f.atkCD = 0; f.chainQ = null; f.lastChain = null;
+  const gap = nm.guardGap && f.lastResult === 'block' ? nm.guardGap : 0;
+  nm.chainDepth = (lc.depth || 0) + 1; nm.fiveEnder = nm.chainDepth >= 4 && !nm.air && !nm.jug;
+  startMove(f, nm, nm.str, true); if (gap) { f.pre += gap; nm.preTotal = f.pre; }
+  if (f.ctrl && f.ctrl.consumeIf) f.ctrl.consumeIf(inp.bt); return true;
+};
+{ const base = endMove; endMove = function (f) {
+    const mv = f.move, ground = mv && mv.chain && (mv.normal || mv.chainDepth) && !mv.air && !mv.jug && !mv.super && f.y <= 0 && mv.startup < 900;
+    const lc = ground ? { mv, t: game.frame, depth: mv.chainDepth || 0 } : null, rb = f.recBuf;
+    if (lc && rb && game.frame - rb.t <= 20) { // (pressed during the recovery: that is the next step of the string)
+      const key = (rb.inp.down && mv.chain['d' + rb.inp.btn]) ? 'd' + rb.inp.btn : rb.inp.btn;
+      if (mv.chain[key] && !(rb.inp.down && rb.inp.btn === 'hp' && mv.str === 0)) { f.recBuf = null; const r = base.apply(this, arguments); if (!chainLate(f, rb.inp, lc)) f.lastChain = lc; return r; } }
+    f.lastChain = lc; return base.apply(this, arguments); }; }
+{ const base = update; update = function (f, o, inp) {
+    const lc = f && f.lastChain;
+    if (lc) {
+      if (game.frame - lc.t > LATE_CHAIN || (f.state !== 'stand' && f.state !== 'crouch' && f.state !== 'walk')) f.lastChain = null;
+      else if (inp && inp.btn && !f.pre && !(inp.down && inp.btn === 'hp' && lc.mv.str === 0) && chainLate(f, inp, lc)) arguments[2] = { ...inp, btn: null }; }
+    return base.apply(this, arguments); }; }
+
 </script>
     <script>
 'use strict';
@@ -21548,6 +21575,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '通常技・連携・空中技・全キャラの特殊技の発生／硬直／ガードを作り直し（トレーニングの数字がそのまま新しい値）',
       '連携：ガードされると、U・Jの段は2段目−6F・3段目−8F、長くなるほど不利（4段目−10F、5段目−12F）。I・Kの段は−10〜−12F以上で、1段増えるごとに−2F。硬直も同じだけ伸びます',
       '全員にU,U,U／U,U,I／U,U,Kを用意（Kuro：U,U,I追加／Tetsu：U,U,U・U,U,I追加／Mei：U連携を新設）。2段目は全員ガード−6F（硬直7F以上）',
+      '連携の入力：次のボタンは発生〜持続中、硬直中、硬直が終わって4F以内なら連携になります（U連打が「ただのU」にならない）',
       '空中通常技が速くなりました（U・J 4F、I・K 5F）'
     ] },
     { g: 'キャラ別', items: [

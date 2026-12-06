@@ -167,3 +167,30 @@ if (typeof SPEC !== 'undefined') for (const k of Object.keys(SPEC)) { const KA =
   if (f && inp && inp.down && inp.btn === 'hp' && f.state === 'attack' && f.move && f.move.normal && f.move.str === 0 && !f.move.air && f.y <= 0 && !inp.ff && !inp.bb && !inp.sup) {
     f.recBuf = { inp: { ...inp }, t: game.frame }; arguments[2] = { ...inp, btn: null }; }
   return base.apply(this, arguments); }; }
+
+// 1.7.1: strings are easy to keep going — the next button of a string counts while the hit is active (as before), through its recovery, and up to 4 frames after the recovery is over:
+// pressing U again then is the next hit of the string, not a fresh U (Tekken-style). The press is kept like any other buffered input.
+const LATE_CHAIN = 4;
+const chainLate = (f, inp, lc) => { // the next step of the string just ended (lc = { mv, t, depth }) for this press, or false
+  const mv = lc && lc.mv; if (!mv || !mv.chain || !inp || !inp.btn || inp.ff || inp.bb || inp.bf || inp.sup || inp.fuse || inp.charge || f.y > 0) return false;
+  const id = (inp.down && mv.chain['d' + inp.btn]) ? mv.chain['d' + inp.btn] : mv.chain[inp.btn]; if (!id) return false;
+  const nm = chainMove(id, f); if (!nm) return false;
+  f.resting = 0; f.atkCD = 0; f.chainQ = null; f.lastChain = null;
+  const gap = nm.guardGap && f.lastResult === 'block' ? nm.guardGap : 0;
+  nm.chainDepth = (lc.depth || 0) + 1; nm.fiveEnder = nm.chainDepth >= 4 && !nm.air && !nm.jug;
+  startMove(f, nm, nm.str, true); if (gap) { f.pre += gap; nm.preTotal = f.pre; }
+  if (f.ctrl && f.ctrl.consumeIf) f.ctrl.consumeIf(inp.bt); return true;
+};
+{ const base = endMove; endMove = function (f) {
+    const mv = f.move, ground = mv && mv.chain && (mv.normal || mv.chainDepth) && !mv.air && !mv.jug && !mv.super && f.y <= 0 && mv.startup < 900;
+    const lc = ground ? { mv, t: game.frame, depth: mv.chainDepth || 0 } : null, rb = f.recBuf;
+    if (lc && rb && game.frame - rb.t <= 20) { // (pressed during the recovery: that is the next step of the string)
+      const key = (rb.inp.down && mv.chain['d' + rb.inp.btn]) ? 'd' + rb.inp.btn : rb.inp.btn;
+      if (mv.chain[key] && !(rb.inp.down && rb.inp.btn === 'hp' && mv.str === 0)) { f.recBuf = null; const r = base.apply(this, arguments); if (!chainLate(f, rb.inp, lc)) f.lastChain = lc; return r; } }
+    f.lastChain = lc; return base.apply(this, arguments); }; }
+{ const base = update; update = function (f, o, inp) {
+    const lc = f && f.lastChain;
+    if (lc) {
+      if (game.frame - lc.t > LATE_CHAIN || (f.state !== 'stand' && f.state !== 'crouch' && f.state !== 'walk')) f.lastChain = null;
+      else if (inp && inp.btn && !f.pre && !(inp.down && inp.btn === 'hp' && lc.mv.str === 0) && chainLate(f, inp, lc)) arguments[2] = { ...inp, btn: null }; }
+    return base.apply(this, arguments); }; }
