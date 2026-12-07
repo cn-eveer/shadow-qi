@@ -5,7 +5,7 @@
 const NETV = 8, NET_PREFIX = 'shadowqi-v' + NETV + '-', RAND_SLOTS = 6;
 const NBIT = { left: 1, right: 2, up: 4, down: 8, lp: 16, hp: 32, lk: 64, hk: 128, charge: 256, sp: 512 };
 const NET = { on: false, peer: null, conn: null, host: false, side: 0, delay: 4, tick: 0, cur: 0, local: {}, remote: {}, sentUpTo: -1,
-  name: '', oppName: '', names: ['', ''], rtt: 0, stallT: 0, status: '', mode: null, busy: false, ck: {}, rematch: [false, false], joinTimer: null };
+  name: '', oppName: '', names: ['', ''], rtt: 0, stallT: 0, status: '', mode: null, busy: false, ck: {}, rematch: [false, false], joinTimer: null, phase: 'idle', roomSlot: -1, roomTitle: '', draftTitle: '', rooms: [], probe: null, refT: null };
 function netLocalMask() { // this player's buttons right now
   let m = 0; const k = c => keys.has(MAPS.p1[c]) || (ALT[c] && keys.has(ALT[c])) || (ALT2[c] && keys.has(ALT2[c]));
   for (const c in NBIT) if (k(c)) m |= NBIT[c];
@@ -76,7 +76,7 @@ function netReceive(msg) {
     case 'hello': if (msg.v !== NETV) { netEnd(L('Your opponent is on a different version. Reload the page (Ctrl/Cmd + Shift + R) and try again.', '相手のバージョンが違います。ページを再読み込みして（Ctrl/Cmd + Shift + R）もう一度。')); break; }
       NET.oppName = String(msg.name || '?').slice(0, 12); NET.oppChar = CHARS[msg.char] ? msg.char : 'ninja';
       if (NET.host && !NET.on) { if (NET.mode && game.mode === 'online') { NET.rtts = []; for (let i = 0; i < 5; i++) setTimeout(() => netSend({ t: 'ping', at: performance.now() }), i * 70); /* (measure the line first: the delay comes from the best of five round trips) */ clearTimeout(NET.startT); NET.startT = setTimeout(() => { if (NET.host && !NET.on && NET.conn && NET.mode) netStartAsHost(); }, 420); } else netEnd(); } break;
-    case 'busy': if (NET.mode !== 'random') netStatus(L('That player is already in a match.', 'その相手はすでに対戦中です。')); break; // (a random search just moves on)
+    case 'busy': if (NET.mode !== 'random') netStatus(L('That player is already in a match.', 'その相手はすでに対戦中です。'), 'idle'); break; // (a random search just moves on)
     case 'start': netBegin(msg); break;
     case 'in': for (let i = 0; i < msg.m.length; i++) if (NET.remote[msg.f + i] == null && msg.f + i >= NET.tick - 30) NET.remote[msg.f + i] = msg.m[i]; break;
     case 'ping': netSend({ t: 'pong', at: msg.at }); break;
@@ -121,10 +121,12 @@ function netEnd(msg) { // leave online play and go back to the title screen
   NET.on = false; game.online = false; clearInterval(NET.pingT); clearTimeout(NET.joinTimer);
   try { if (NET.conn) NET.conn.close(); } catch (e) {}
   try { if (NET.peer) NET.peer.destroy(); } catch (e) {}
-  NET.conn = null; NET.peer = null; NET.mode = null; NET.waitMsg = null;
-  if (wasOn && msg) { showMenu(); showOnline(msg); } else if (msg) netStatus(msg);
+  try { if (NET.probe) NET.probe.destroy(); } catch (e) {}
+  clearInterval(NET.refT); NET.conn = null; NET.peer = null; NET.probe = null; NET.mode = null; NET.waitMsg = null; NET.phase = 'idle'; NET.roomTitle = ''; NET.roomSlot = -1;
+  if (wasOn && msg) { showMenu(); showOnline(msg); } else if (msg) { NET.status = msg; if (game.mode === 'online') showOnline(msg); }
 }
-function netStatus(t) { NET.status = t; const el = document.getElementById('netStatus'); if (el) el.textContent = t; }
+// the lobby's state: 'idle' (free), 'search' / 'wait' (random match), 'room' (waiting in your own room), 'join' (joining a room), 'link' (connected, starting). Anything but 'idle' locks the fighter and the name.
+function netStatus(t, ph) { NET.status = t; if (ph && ph !== NET.phase) { NET.phase = ph; if (game.mode === 'online') { showOnline(t); return; } } const el = document.getElementById('netStatus'); if (el) { const tx = el.querySelector('.nst'); (tx || el).textContent = t; } }
 function loadPeer() { // PeerJS (WebRTC helper) is loaded only when online play is opened
   return new Promise((res, rej) => {
     if (window.Peer) return res();
@@ -138,7 +140,7 @@ function netWire(conn) { // a connected opponent: say hello, listen for messages
   conn.on('data', netReceive);
   conn.on('close', () => {
     if (NET.conn !== conn) return;
-    if (!NET.on && NET.waitMsg && NET.peer && !NET.peer.destroyed) { NET.conn = null; netStatus(NET.waitMsg); return; } // (it fell through before the match started: still waiting in our slot or room)
+    if (!NET.on && NET.waitMsg && NET.peer && !NET.peer.destroyed) { NET.conn = null; netStatus(NET.waitMsg, NET.mode === 'room' ? 'room' : 'wait'); return; } // (it fell through before the match started: still waiting in our slot or room)
     netEnd(L('The connection was closed.', '接続が切れました。'));
   });
   const hello = () => { netSend({ t: 'hello', name: NET.name, char: game.p1Char, v: NETV }); netSend({ t: 'ping', at: performance.now() }); };
@@ -152,11 +154,17 @@ function hostAs(id) { // try to take this id and wait for someone to connect; re
     peer.on('disconnected', () => { if (done && !peer.destroyed && !NET.on) setTimeout(() => { try { if (!peer.destroyed && peer.disconnected) peer.reconnect(); } catch (e) {} }, 500); }); // (the free signalling server drops idle waiters: a dropped one is nobody's opponent — take the name back)
     peer.on('error', e => { if (!done) { done = true; try { peer.destroy(); } catch (x) {} res(false); } else if (e.type !== 'peer-unavailable') netStatus(L('Connection problem: ', '接続エラー：') + e.type); });
     peer.on('connection', c => {
-      if (!NET.on && (!NET.mode || game.mode !== 'online')) { c.on('open', () => { try { c.close(); } catch (e) {} }); try { c.close(); } catch (e) {} return; } // (not looking for a match any more — left the lobby, or never searched: nobody gets matched to us)
-      if (NET.conn) { c.on('open', () => { c.send({ t: 'busy' }); setTimeout(() => c.close(), 300); }); return; } // (already in a match, or already connecting to someone)
-      netStatus(L('Connecting to an opponent…', '対戦相手と接続中…')); netWire(c);
-      const giveUp = setTimeout(() => { if (NET.conn === c && !c.open) { NET.conn = null; try { c.close(); } catch (e) {} if (NET.waitMsg) netStatus(NET.waitMsg); } }, 15000); // (WebRTC can be slow, on an iPad especially — but a connection that never opens mustn't hold the slot)
-      c.on('open', () => { clearTimeout(giveUp); netStatus(L('Opponent found! Starting…', '相手が見つかりました！開始します…')); });
+      let decided = false;
+      c.on('data', function first(d) { // the first message decides: a probe (someone reading the room list) just gets our card and is closed; anything else is an opponent
+        if (decided) return; decided = true;
+        if (d && d.t === 'probe') { const send = () => { try { c.send({ t: 'info', title: NET.roomTitle || '', name: NET.name || '', char: game.p1Char, busy: !!(NET.conn || NET.on), v: NETV }); } catch (e) {} setTimeout(() => { try { c.close(); } catch (e) {} }, 500); }; send(); return; }
+        if (!NET.on && (!NET.mode || game.mode !== 'online')) { try { c.close(); } catch (e) {} return; } // (not looking for a match any more — left the lobby, or never searched: nobody gets matched to us)
+        if (NET.conn) { try { c.send({ t: 'busy' }); } catch (e) {} setTimeout(() => c.close(), 300); return; } // (already in a match, or already connecting to someone)
+        netStatus(L('Connecting to an opponent…', '対戦相手と接続中…'), 'link'); netWire(c); netReceive(d);
+        const giveUp = setTimeout(() => { if (NET.conn === c && !NET.on) { NET.conn = null; try { c.close(); } catch (e) {} if (NET.waitMsg) netStatus(NET.waitMsg, NET.mode === 'room' ? 'room' : 'wait'); } }, 15000); // (WebRTC can be slow, on an iPad especially — but a connection that never opens mustn't hold the slot)
+        c.on('open', () => clearTimeout(giveUp)); if (c.open) clearTimeout(giveUp);
+        netStatus(L('Opponent found! Starting…', '相手が見つかりました！開始します…'), 'link');
+      });
     });
   });
 }
@@ -176,16 +184,16 @@ function joinId(id, guestPeer) { // try to connect to a host; resolves true once
 }
 function newGuestPeer() { return new Promise((res, rej) => { const p = new Peer(PEER_OPTS); p.on('open', () => res(p)); p.on('error', e => rej(e)); }); }
 async function netRandom() { // random match: join someone waiting, or wait in a free slot yourself
-  NET.mode = 'random'; NET.waitMsg = null; netStatus(L('Looking for an opponent…', '対戦相手を探しています…'));
+  NET.mode = 'random'; NET.waitMsg = null; netStatus(L('Looking for an opponent…', '対戦相手を探しています…'), 'search');
   try {
     await loadPeer();
     const guest = await newGuestPeer(); NET.peer = guest;
-    for (let k = 0; k < RAND_SLOTS && NET.mode === 'random'; k++) if (await joinId(NET_PREFIX + 'rand-' + k, guest)) return netStatus(L('Opponent found! Starting…', '相手が見つかりました！開始します…'));
+    for (let k = 0; k < RAND_SLOTS && NET.mode === 'random'; k++) if (await joinId(NET_PREFIX + 'rand-' + k, guest)) return netStatus(L('Opponent found! Starting…', '相手が見つかりました！開始します…'), 'link');
     if (NET.mode !== 'random') return;
     guest.destroy(); NET.peer = null;
     for (let k = 0; k < RAND_SLOTS && NET.mode === 'random'; k++) {
       if (await hostAs(NET_PREFIX + 'rand-' + k)) {
-        NET.waitMsg = L('Waiting for an opponent… (share the page with a friend!)', '対戦相手を待っています…（友だちにページを共有しよう！）'); netStatus(NET.waitMsg);
+        NET.waitMsg = L('Waiting for an opponent… (share the page with a friend!)', '対戦相手を待っています…（友だちにページを共有しよう！）'); netStatus(NET.waitMsg, 'wait');
         const myK = k, retry = async () => { // meanwhile, check now and then whether someone is waiting in an earlier slot
           if (NET.on || NET.mode !== 'random' || myK === 0) return;
           if (NET.conn) { NET.joinTimer = setTimeout(retry, 5000); return; } // (someone is connecting to us: look again later, in case it falls through)
@@ -196,53 +204,112 @@ async function netRandom() { // random match: join someone waiting, or wait in a
         return;
       }
     }
-    netStatus(L('All match slots are busy. Try again in a moment.', '空きがありません。少し待ってからもう一度。'));
-  } catch (e) { netStatus(L('Could not reach the matchmaking server.', 'マッチングサーバーに接続できませんでした。')); }
+    NET.mode = null; netStatus(L('All match slots are busy. Try again in a moment.', '空きがありません。少し待ってからもう一度。'), 'idle');
+  } catch (e) { NET.mode = null; netStatus(L('Could not reach the matchmaking server.', 'マッチングサーバーに接続できませんでした。'), 'idle'); }
 }
-setInterval(() => { if (!NET.on && (NET.mode || NET.peer || NET.conn) && game.mode !== 'online') netEnd(); }, 1000); // (a search or a waiting slot never outlives the online lobby, however it was left)
-async function netCreateRoom(code) {
-  NET.mode = 'room'; NET.waitMsg = null; netStatus(L('Creating room ' + code + '…', 'ルーム ' + code + ' を作成中…'));
+setInterval(() => { if (!NET.on && (NET.mode || NET.peer || NET.conn || NET.probe) && game.mode !== 'online') netEnd(); }, 1000); // (a search, a waiting slot or the room-list peer never outlives the online lobby, however it was left)
+
+// ---- rooms: no codes. A room is one of ROOM_SLOTS fixed names on the matchmaking server; its host answers a "probe" with a card (title, name, fighter, busy), so everyone in the lobby sees the list.
+const ROOM_SLOTS = 12, roomId = k => NET_PREFIX + 'room-' + k;
+async function netCreateRoom(title) {
+  NET.mode = 'room'; NET.waitMsg = null; NET.roomTitle = title; netStatus(L('Opening your room…', 'ルームを作成中…'), 'room');
   try {
     await loadPeer();
-    if (await hostAs(NET_PREFIX + 'room-' + code)) { NET.waitMsg = L('Room ' + code + ' is open. Waiting for your opponent to join…', 'ルーム ' + code + ' を作成しました。相手の参加を待っています…'); netStatus(NET.waitMsg); }
-    else netStatus(L('Room ' + code + ' is already in use. Pick another number.', 'ルーム ' + code + ' は使用中です。別の番号にしてください。'));
-  } catch (e) { netStatus(L('Could not reach the matchmaking server.', 'マッチングサーバーに接続できませんでした。')); }
+    for (let k = 0; k < ROOM_SLOTS && NET.mode === 'room'; k++) if (await hostAs(roomId(k))) {
+      NET.roomSlot = k; NET.waitMsg = L('Room open. Waiting for an opponent…', 'ルームを公開しました。相手を待っています…'); netStatus(NET.waitMsg, 'room'); return; }
+    if (NET.mode === 'room') { NET.mode = null; netStatus(L('All rooms are in use. Join one from the list, or try again in a moment.', 'ルームがいっぱいです。一覧から参加するか、少し待ってからもう一度。'), 'idle'); }
+  } catch (e) { NET.mode = null; netStatus(L('Could not reach the matchmaking server.', 'マッチングサーバーに接続できませんでした。'), 'idle'); }
 }
-async function netJoinRoom(code) {
-  NET.mode = 'room'; NET.waitMsg = null; netStatus(L('Joining room ' + code + '…', 'ルーム ' + code + ' に参加中…'));
+async function netJoinRoom(slot) {
+  NET.mode = 'room'; NET.waitMsg = null; netStatus(L('Joining the room…', 'ルームに参加中…'), 'join');
   try {
     await loadPeer();
     const guest = await newGuestPeer(); NET.peer = guest;
-    if (!(await joinId(NET_PREFIX + 'room-' + code, guest))) netStatus(NET.lastBusy ? L('That player is already in a match.', 'その相手はすでに対戦中です。') : L('Room ' + code + ' was not found.', 'ルーム ' + code + ' が見つかりません。'));
-    else netStatus(L('Connected! Starting…', '接続しました！開始します…'));
-  } catch (e) { netStatus(L('Could not reach the matchmaking server.', 'マッチングサーバーに接続できませんでした。')); }
+    if (!(await joinId(roomId(slot), guest))) { const busy = NET.lastBusy; NET.mode = null; try { guest.destroy(); } catch (e) {} NET.peer = null; netStatus(busy ? L('That room is already in a match.', 'そのルームはすでに対戦中です。') : L('That room is gone. Pick another one.', 'そのルームはもうありません。別のルームを選んでください。'), 'idle'); netRefreshRooms(); }
+    else netStatus(L('Connected! Starting…', '接続しました！開始します…'), 'link');
+  } catch (e) { NET.mode = null; netStatus(L('Could not reach the matchmaking server.', 'マッチングサーバーに接続できませんでした。'), 'idle'); }
 }
-function showOnline(msg) { // the online lobby: username first, then random match or a room number
-  game.mode = 'online'; ov.hidden = false;
-  const saved = (() => { try { return localStorage.getItem('sq-name') || ''; } catch (e) { return ''; } })();
-  const c = game.p1Char;
-  ov.innerHTML = `<div class="panel">
+async function netListRooms() { // every open room: [{ slot, title, name, char, busy }]
+  await loadPeer();
+  if (!NET.probe || NET.probe.destroyed) NET.probe = await newGuestPeer();
+  const peer = NET.probe, found = [];
+  await Promise.all(Array.from({ length: ROOM_SLOTS }, (_, k) => new Promise(done => {
+    if (k === NET.roomSlot && NET.mode === 'room') return done(); // (our own room)
+    const id = roomId(k); let fin = false, c = null, t = null;
+    const finish = v => { if (fin) return; fin = true; clearTimeout(t); peer.off('error', onErr); if (v) found.push({ slot: k, ...v }); try { c && c.close(); } catch (e) {} done(); };
+    const onErr = e => { if (e && e.type === 'peer-unavailable' && String(e.message || '').includes(id)) finish(null); };
+    peer.on('error', onErr);
+    try { c = peer.connect(id, { reliable: true }); } catch (e) { return finish(null); }
+    c.on('open', () => { try { c.send({ t: 'probe' }); } catch (e) {} });
+    c.on('data', d => { if (d && d.t === 'info') finish({ title: String(d.title || '').slice(0, 24), name: String(d.name || '').slice(0, 12), char: d.char, busy: !!d.busy }); });
+    c.on('error', () => finish(null));
+    t = setTimeout(() => finish(null), 7000);
+  })));
+  return found.sort((a, b) => a.slot - b.slot);
+}
+let roomsBusy = false;
+async function netRefreshRooms() { // redraw the room list in place (the rest of the lobby stays as it is)
+  if (roomsBusy || game.mode !== 'online' || NET.phase !== 'idle') return;
+  roomsBusy = true; const el = document.getElementById('roomList'); if (el) el.classList.add('loading');
+  try { NET.rooms = await netListRooms(); NET.roomsErr = false; } catch (e) { NET.rooms = []; NET.roomsErr = true; }
+  roomsBusy = false; if (game.mode === 'online') drawRooms();
+}
+function drawRooms() {
+  const el = document.getElementById('roomList'); if (!el) return; el.classList.remove('loading');
+  const rooms = NET.rooms || [], ja = game.lang === 'ja';
+  const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  el.innerHTML = NET.roomsErr ? `<div class="rempty">${L('Could not load the room list.', 'ルーム一覧を読み込めませんでした。')}</div>`
+    : !rooms.length ? `<div class="rempty">${L('No open rooms yet. Create one!', 'まだルームがありません。作ってみよう！')}</div>`
+    : rooms.map(r => `<div class="room ${r.busy ? 'busy' : ''}"><div class="rinfo"><b>${esc(r.title || L('(no title)', '（無題）'))}</b><small>${esc(r.name || '?')} · ${CHARS[r.char] ? esc(nm(CHARS[r.char])) : ''}</small></div><button class="go sm" data-room="${r.slot}" ${r.busy ? 'disabled' : ''}>${r.busy ? L('In a match', '対戦中') : L('Join', '参加')}</button></div>`).join('');
+  el.querySelectorAll('[data-room]').forEach(b => b.addEventListener('click', () => { initAudio(); if (!lobbyName()) return; if (NET.mode) netEnd(); netJoinRoom(+b.dataset.room); }));
+}
+function lobbyName() { const e = document.getElementById('netName'), v = e ? e.value.trim() : (NET.name || ''); if (!v) { netStatus(L('Please enter your username first.', '先にユーザー名を入力してください。')); if (e) e.focus(); return false; }
+  NET.name = v.slice(0, 12); try { localStorage.setItem('sq-name', NET.name); } catch (e2) {} return true; }
+function showOnline(msg) { // the online lobby: username and fighter on the left; Random match (the big blue button), your own room and the room list on the right
+  game.mode = 'online'; ov.hidden = false; if (IS_MOBILE && lastMenuView !== true) { lastMenuView = true; layoutTouch(); }
+  clearInterval(NET.refT);
+  const ph = NET.phase || 'idle', busy = ph !== 'idle', c = game.p1Char;
+  const saved = NET.name || (() => { try { return localStorage.getItem('sq-name') || ''; } catch (e) { return ''; } })();
+  const draftTitle = NET.draftTitle || '', esc = t => String(t).replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const wait = ph === 'search' || ph === 'wait' || ph === 'room' || ph === 'join' || ph === 'link';
+  const text = msg || NET.status || (busy ? '' : L('Enter your name, then play a random opponent or pick a room.', '名前を入れて、ランダムマッチかルームで対戦しよう。'));
+  const randBtn = ph === 'search' || ph === 'wait' ? `<button class="go online big waiting" disabled><span class="spin"></span><span>${L('Searching…', '対戦相手を探し中…')}</span></button>`
+    : ph === 'link' ? `<button class="go online big waiting" disabled><span class="spin"></span><span>${L('Connecting…', '接続中…')}</span></button>`
+    : `<button class="go online big" data-net="random" ${busy ? 'disabled' : ''}><span>${L('Random match', 'ランダムマッチ')}</span><small>${L('Find an opponent now', 'すぐに相手を探す')}</small></button>`;
+  const roomBox = ph === 'room' ? `<div class="roombox waiting"><span class="spin"></span><div><b>${esc(NET.roomTitle || '')}</b><small>${L('Your room is open — waiting for an opponent', 'ルーム公開中 — 参加を待っています')}</small></div></div>`
+    : ph === 'join' ? `<div class="roombox waiting"><span class="spin"></span><div><b>${L('Joining the room…', 'ルームに参加中…')}</b></div></div>`
+    : `<div class="roomnew"><input id="netTitle" class="netin" maxlength="24" placeholder="${L('Room title / comment (required)', 'ルーム名・コメント（必須）')}" value="${esc(draftTitle)}" ${busy ? 'disabled' : ''}><button class="go sm" data-net="create" ${busy ? 'disabled' : ''}>${L('Create room', 'ルーム作成')}</button></div>`;
+  ov.innerHTML = `<div class="panel lobby ${busy ? 'busy' : ''}">
+    <button class="ghost sm lback" data-net="back">${L('‹ Back', '‹ 戻る')}</button>
     <div class="logo sm">${L('ONLINE BATTLE', 'オンライン対戦')}</div>
-    <div class="lbl">${L('Username (required)', 'ユーザー名（必須）')}</div>
-    <input id="netName" class="netin" maxlength="12" autocomplete="nickname" placeholder="${L('Your name', 'あなたの名前')}" value="${saved.replace(/"/g, '')}">
-    <div class="vsrow">${L('Your fighter:', '使用キャラ：')} ${CHAR_ORDER.map(k => `<button class="${k === c ? 'on' : ''}" data-netchar="${k}" aria-pressed="${k === c}">${nm(CHARS[k])}</button>`).join('')}</div>
-    <div class="row onrow"><button class="go" data-net="random">${L('Random match', 'ランダムマッチ')}</button></div>
-    <div class="row"><input id="netRoom" class="netin room" inputmode="numeric" maxlength="6" placeholder="${L('Room no.', 'ルーム番号')}"><button class="ghost" data-net="create">${L('Create room', 'ルーム作成')}</button><button class="ghost" data-net="join">${L('Join room', 'ルームに参加')}</button></div>
-    <div class="hint" id="netStatus" role="status">${msg || L('Enter a username, then find a random opponent or use a room number to play a friend.', 'ユーザー名を入力して、ランダムマッチか、ルーム番号で友だちと対戦。')}</div>
-    <div class="row"><button class="ghost" data-net="back">${L('Back', '戻る')}</button></div>
+    <div class="lcols">
+      <div class="lleft">
+        <div class="lbl">${L('Username (required)', 'ユーザー名（必須）')}</div>
+        <input id="netName" class="netin" maxlength="12" autocomplete="nickname" placeholder="${L('Your name', 'あなたの名前')}" value="${esc(saved)}" ${busy ? 'disabled' : ''}>
+        <div class="lbl">${busy ? L('Your fighter (locked while you wait)', '使用キャラ（待機中は変更できません）') : L('Your fighter', '使用キャラ')}</div>
+        <div class="vsrow chars">${CHAR_ORDER.map(k => `<button class="${k === c ? 'on' : ''}" data-netchar="${k}" aria-pressed="${k === c}" ${busy ? 'disabled' : ''}>${nm(CHARS[k])}</button>`).join('')}</div>
+        <div class="netstat ${ph}" id="netStatus" role="status" aria-live="polite">${wait ? '<span class="spin"></span>' : ''}<span class="nst">${esc(text)}</span></div>
+      </div>
+      <div class="lright">
+        ${randBtn}
+        ${roomBox}
+        ${wait ? `<button class="ghost cancel" data-net="cancel">${L('Cancel', 'キャンセル')}</button>` : `<div class="roomhead"><span>${L('Open rooms', 'ルーム一覧')}</span><button class="ghost sm" data-net="refresh">${L('Refresh', '更新')}</button></div><div class="roomlist loading" id="roomList"><div class="rempty">${L('Looking for rooms…', 'ルームを探しています…')}</div></div>`}
+      </div>
+    </div>
   </div>`;
-  const nameOk = () => { const v = document.getElementById('netName').value.trim(); if (!v) { netStatus(L('Please enter your username first.', '先にユーザー名を入力してください。')); document.getElementById('netName').focus(); return false; }
-    NET.name = v.slice(0, 12); try { localStorage.setItem('sq-name', NET.name); } catch (e) {} return true; };
-  ov.querySelectorAll('[data-netchar]').forEach(b => b.addEventListener('click', () => { game.p1Char = b.dataset.netchar; const v = document.getElementById('netName').value; showOnline(NET.status); document.getElementById('netName').value = v; }));
+  const nameEl = document.getElementById('netName'), titleEl = document.getElementById('netTitle');
+  if (nameEl) nameEl.addEventListener('input', () => { NET.name = nameEl.value.slice(0, 12); });
+  if (titleEl) titleEl.addEventListener('input', () => { NET.draftTitle = titleEl.value; });
+  ov.querySelectorAll('[data-netchar]').forEach(b => b.addEventListener('click', () => { if (NET.phase !== 'idle') return; game.p1Char = b.dataset.netchar; showOnline(NET.status); }));
   ov.querySelectorAll('[data-net]').forEach(b => b.addEventListener('click', () => {
     initAudio(); const a = b.dataset.net;
-    if (a === 'back') { netEnd(); showMenu(); return; }
-    if (!nameOk()) return;
-    if (NET.mode) { netEnd(); }
-    const code = (document.getElementById('netRoom').value || '').replace(/\D/g, '').slice(0, 6);
-    if (a === 'random') netRandom();
-    else if (a === 'create') { const cc = code || String(1000 + Math.floor(Math.random() * 9000)); document.getElementById('netRoom').value = cc; netCreateRoom(cc); }
-    else if (a === 'join') { if (!code) return netStatus(L('Enter the room number to join.', '参加するルーム番号を入力してください。')); netJoinRoom(code); }
+    if (a === 'back') { netEnd(); NET.phase = 'idle'; NET.status = ''; showMenu(); return; }
+    if (a === 'cancel') { netEnd(); NET.phase = 'idle'; NET.status = L('Cancelled.', 'キャンセルしました。'); showOnline(NET.status); return; }
+    if (a === 'refresh') { netRefreshRooms(); return; }
+    if (NET.phase !== 'idle') return;
+    if (!lobbyName()) return;
+    if (a === 'random') { if (NET.mode) netEnd(); netRandom(); }
+    else if (a === 'create') { const t = (document.getElementById('netTitle').value || '').trim(); if (!t) { netStatus(L('Please give your room a title or comment first.', '先にルーム名かコメントを入力してください。')); document.getElementById('netTitle').focus(); return; } NET.draftTitle = t; if (NET.mode) netEnd(); netCreateRoom(t.slice(0, 24)); }
   }));
+  if (ph === 'idle') { drawRooms(); netRefreshRooms(); NET.refT = setInterval(() => { if (game.mode !== 'online' || NET.phase !== 'idle') clearInterval(NET.refT); else netRefreshRooms(); }, 8000); }
 }
-

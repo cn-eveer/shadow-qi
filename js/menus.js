@@ -133,6 +133,7 @@ function toggleRepeat() { game.repeatOn = !game.repeatOn; setRepeat(); sfx('sele
 function stepEvery(d) { const i = REP_EVERY.indexOf(game.repEvery || 1.5); game.repEvery = REP_EVERY[clamp(i + d, 0, REP_EVERY.length - 1)]; setRepeat(); sfx('select'); updateMoveList(); }
 function showMenu() {
   game.mode = 'menu'; game.paused = false; game.netMenu = false; tbar.hidden = true; dbar.hidden = true;
+  if (IS_MOBILE && lastMenuView !== true) { lastMenuView = true; layoutTouch(); }
   const c = game.p1Char;
   // (the CPU can be the same fighter: a mirror match, the CPU in the second palette and its effects in another hue)
   const blurbs = {}; // each fighter's explanation, shown in full for the one you've picked
@@ -140,6 +141,8 @@ function showMenu() {
   ov.hidden = false;
   ov.innerHTML = `${IS_MOBILE ? `<div class="mtop"><button class="ghost sm" data-act="lang" lang="${game.lang === 'ja' ? 'en' : 'ja'}">${game.lang === 'ja' ? 'English' : '日本語'}</button><button class="ghost sm" data-act="settings">${L('⚙ Settings', '⚙ 設定')}</button></div>` : ''}<div class="panel menu">
     <div class="logo">SHADOW <span class="x">✕</span> QI</div>
+    <div class="mcols">
+    <div class="mleft">
     <div class="lbl">${L('Pick your fighter.', 'キャラクターを選んでください')}</div>
     <div class="picks">
       ${pick('ninja', 'Shadow Ninja. Clones, a sword, fire and lightning.', '影の忍者。分身、刀、炎と雷。')}
@@ -153,10 +156,14 @@ function showMenu() {
       ${pick('alchemist', 'Golem Doctor. U and I: his stone golem’s blows. J and K: his own stone-knuckle and glowing stones. Strung together, they fight as one.', 'ゴーレム博士。U・Iは石のゴーレムの攻撃、J・Kは博士自身の石拳と光る石。つなげて二人で一つの戦い方。')}
     </div>
     <div class="pickinfo"><span><b>${nm(CHARS[c])}</b> ${blurbs[c]}</span><button class="ghost sm" data-act="moves">${L('Move list', '技表')}</button></div>
+    </div>
+    <div class="mright">
     <div class="vsrow">${L('CPU opponent:', 'CPUの相手：')} ${CHAR_ORDER.map(k => `<button class="${game.p2Char === k ? 'on' : ''}" data-vs="${k}" aria-pressed="${game.p2Char === k}">${nm(CHARS[k])}</button>`).join('')}</div>
     <div class="vsrow">${L('Difficulty:', '難易度：')} ${DIFF_ORDER.map(k => `<button class="${game.diff === k ? 'on' : ''}" data-diff="${k}" aria-pressed="${game.diff === k}">${L(...DIFF_NAMES[k])}</button>`).join('')}</div>
-    <div class="row"><button class="go" data-act="start">${L('FIGHT', '対戦')}</button><button class="ghost" data-act="training">${L('Training', 'トレーニング')}</button><button class="ghost" data-act="watch">${L('CPU vs CPU', 'CPU対CPU')}</button><button class="ghost" data-act="opening">${L('Opening', 'オープニング')}</button>${COMBO_SET[c] && COMBO_SET[c].length ? `<button class="ghost" data-act="demo" data-who="${c}">${L(CHARS[c].name[0] + CHARS[c].name.slice(1).toLowerCase() + ' combos', nm(CHARS[c]) + 'のコンボ見本')}</button>` : ''}${PUNISH_SET[c] && PUNISH_SET[c].length ? `<button class="ghost" data-act="punish" data-who="${c}">${L(CHARS[c].name[0] + CHARS[c].name.slice(1).toLowerCase() + ' punishes', nm(CHARS[c]) + 'の反撃見本')}</button>` : ''}</div>
-    <div class="row onrow"><button class="ghost" data-act="online">${L('Online battle', 'オンライン対戦')}</button></div>
+    <div class="row mainrow"><button class="go" data-act="start">${L('VS CPU', 'CPU対戦')}</button><button class="go online" data-act="online"><span>${L('Online battle', 'オンライン対戦')}</span><small>${L('Play real people', '世界の人と対戦')}</small></button></div>
+    <div class="row subrow"><button class="ghost sub" data-act="training">${L('Training', 'トレーニング')}</button><button class="ghost sub" data-act="watch">${L('CPU vs CPU', 'CPU対CPU')}</button><button class="ghost sub" data-act="opening">${L('Opening', 'オープニング')}</button>${COMBO_SET[c] && COMBO_SET[c].length ? `<button class="ghost sub" data-act="demo" data-who="${c}">${L('Combo samples', 'コンボ見本')}</button>` : ''}${PUNISH_SET[c] && PUNISH_SET[c].length ? `<button class="ghost sub" data-act="punish" data-who="${c}">${L('Punish samples', '反撃見本')}</button>` : ''}</div>
+    </div>
+    </div>
     <div class="hint">${L('A and D pick your fighter, W and S pick the opponent. Enter to fight, T for training, C to watch CPU vs CPU, V for your fighter’s sample combos, P for punish samples.', 'A・Dでキャラ選択、W・Sで相手を選択。Enterで対戦、Tでトレーニング、CでCPU対CPU、Vでコンボ見本、Pで反撃見本。')}</div>
     <div class="ver"><button class="vlink" data-act="news">v${APP_VERSION} · ${L('What’s new', '更新情報')}</button></div>
   </div>`;
@@ -450,7 +457,8 @@ function layoutTouch() {
   if (!IS_MOBILE) return;
   if (touchUI.parentNode !== document.body) document.body.appendChild(touchUI); // (out of the game panel, so it can sit beside it)
   const vw = innerWidth, vh = innerHeight, ins = safeInsets(), usable = vw - ins.l - ins.r;
-  const side = usable / vh >= 1.9 ? Math.min(usable * 0.21, Math.max((usable - vh * 16 / 9) / 2, usable * 0.17)) : 0; // width of each side panel: only on phones wider than the game (most are ~19.5:9); a 16:9 screen keeps the controls over the game
+  const menuView = game.mode === 'menu' || game.mode === 'online'; // (the title screen and the online lobby have no touch controls: the game screen takes the whole phone)
+  const side = !menuView && usable / vh >= 1.9 ? Math.min(usable * 0.21, Math.max((usable - vh * 16 / 9) / 2, usable * 0.17)) : 0; // width of each side panel: only on phones wider than the game (most are ~19.5:9); a 16:9 screen keeps the controls over the game
   stageEl.style.width = (side ? usable - side * 2 : Math.min(usable, vh * 16 / 9)) + 'px';
   const pad = document.getElementById('tpad'), btns = document.getElementById('tbtns'), pause = document.getElementById('tpause');
   let size, padL, btnL, top, bw, btnT; // (the buttons: 2 × 3, U I / J K / O GRAB, a small label under each — taller than the pad)
@@ -480,11 +488,13 @@ addEventListener('resize', () => requestAnimationFrame(fitOverlay));
 const TOUCH_KEYS = ['left', 'right', 'up', 'down', 'lp', 'hp', 'lk', 'hk', 'sp'];
 const TOUCH_LABELS = { lp: ['Light P', '弱P'], hp: ['Heavy P', '強P'], sp: ['P + K', 'P+K'], lk: ['Low K', '下段K'], hk: ['Mid K', '中段K'], 'lp+hp': ['U + I', 'U+I'] }; // (the small label under each touch button)
 let touchLang = '';
+let lastMenuView = null;
 function updateTouchUI() { // shown only on a phone or tablet, during play (not in menus or pauses); watching samples or CPU vs CPU, only the pause button (the way back to the menu)
   const show = IS_MOBILE && game.mode === 'fight' && !game.paused && !game.netMenu && drawer.hidden, viewOnly = !!(game.demo || game.watch);
   if (touchUI.classList.contains('viewonly') !== viewOnly) { touchUI.classList.toggle('viewonly', viewOnly); if (viewOnly) for (const k of TOUCH_KEYS) keys.delete(MAPS.p1[k]); }
   if (touchUI.hidden === show) { touchUI.hidden = !show; if (!show) for (const k of TOUCH_KEYS) keys.delete(MAPS.p1[k]); }
   if (show && touchLang !== game.lang) { touchLang = game.lang; for (const b of document.querySelectorAll('#tbtns button')) { const t = TOUCH_LABELS[b.dataset.k], sm = b.querySelector('small'); if (t && sm) sm.textContent = L(t[0], t[1]); } }
+  if (IS_MOBILE) { const mv = game.mode === 'menu' || game.mode === 'online'; if (mv !== lastMenuView) { lastMenuView = mv; layoutTouch(); requestAnimationFrame(fitOverlay); } }
   const portrait = IS_MOBILE && innerHeight > innerWidth;
   if (rotUI.hidden === portrait) { rotUI.hidden = !portrait; if (portrait && game.mode === 'fight' && !game.paused && !NET.on && !game.demo) togglePause(true); } // turned upright mid-fight: pause
   if (portrait) { const ja = game.lang === 'ja'; document.getElementById('rotTxt').textContent = ja ? 'スマホを横向きにしてください' : 'Turn your phone sideways to play'; document.getElementById('rotSub').textContent = ja ? 'Shadow ✕ Qi は横画面でプレイします' : 'Shadow ✕ Qi plays in landscape'; }

@@ -118,28 +118,33 @@ canvas{display:block;width:100%;height:100%}
 .pickinfo b{font:400 clamp(13px,1.8vw,17px) var(--hud);margin-right:4px}
 .pickinfo span{flex:1}
 .ghost.sm{font-size:clamp(11px,1.4vw,14px);padding:.3em .9em;white-space:nowrap}
-@container (max-height: 560px){.pick{padding:clamp(5px,1vw,10px)}.lbl{margin:6px 0 6px}.row{margin-top:8px}}
-@container (max-height: 420px){.pick small{display:none}.hint{display:none}.ver{display:none}}
-@container (max-height: 400px){.logo{font-size:24px}.pick b{font-size:15px}.go{font-size:16px}.ghost{font-size:12px}}
-/* character select: a narrower panel between the two fighters, so both stay in view behind it */
-.overlay:has(.panel.menu){background:linear-gradient(180deg,rgba(14,10,30,.18),rgba(14,10,30,.38))}
-.panel.menu{width:min(640px,52cqw)}
-.panel.menu .logo{font-size:clamp(18px,4.4cqw,52px)}
-.panel.menu .lbl{margin:clamp(4px,1.2cqw,14px) 0 clamp(4px,.8cqw,8px)}
+/* title screen: two columns — your fighter and its blurb on the left; the opponent, difficulty and the buttons on the right — so it always fits one view, never scrolls.
+   Online battle is the big blue button next to VS CPU; the rest are small sub buttons. Sizes follow the game screen's width (cqw), with a minimum that is still a good touch target. */
+.overlay:has(.panel.menu){background:linear-gradient(180deg,rgba(14,10,30,.18),rgba(14,10,30,.46));overflow:hidden;align-items:center;padding:1.5%}
+.panel.menu{width:min(1040px,96cqw);margin:0 auto}
+.panel.menu .logo{font-size:clamp(20px,3.4cqw,46px)}
+.panel.menu .mcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(8px,2cqw,26px);align-items:start;margin-top:clamp(4px,.9cqw,12px)}
+.panel.menu .mleft,.panel.menu .mright{min-width:0;display:flex;flex-direction:column;gap:clamp(5px,1cqw,12px)}
+.panel.menu .lbl{margin:0;font-size:clamp(11px,1.3cqw,15px)}
 .panel.menu .picks{gap:clamp(4px,.8cqw,10px)}
-.panel.menu .pick{padding:clamp(4px,.8cqw,10px) clamp(5px,1cqw,12px);border-radius:10px}
-.panel.menu .pick b{font-size:clamp(11px,1.9cqw,22px)}
-.panel.menu .pick small{font-size:clamp(9px,1.05cqw,12px)}
-.panel.menu .pickinfo{font-size:clamp(10px,1.2cqw,13px);padding:clamp(4px,.8cqw,8px) clamp(6px,1cqw,12px)}
-.panel.menu .pickinfo b{font-size:clamp(11px,1.4cqw,15px)}
-.panel.menu .vsrow,.panel.menu .vsrow button{font-size:clamp(10px,1.2cqw,13px)}
-.panel.menu .vsrow button{padding:2px 9px}
-.panel.menu .row{gap:clamp(4px,.8cqw,10px);margin-top:clamp(6px,1.2cqw,14px)}
-.panel.menu .go{font-size:clamp(13px,2.1cqw,24px)}
-.panel.menu .ghost{font-size:clamp(10px,1.35cqw,16px);padding:.3em .8em}
-.panel.menu .hint{font-size:clamp(10px,1.15cqw,13px)}
-body.mobile .panel.menu .hint{display:none}
-body.mobile .panel.menu{width:min(640px,68cqw)} /* (a little wider on phones, so the rows don't wrap as much) */
+.panel.menu .pick{padding:clamp(4px,.7cqw,10px) clamp(6px,1cqw,12px);border-radius:10px;min-height:clamp(34px,4.6cqw,60px);display:flex;flex-direction:column;justify-content:center}
+.panel.menu .pick b{font-size:clamp(12px,1.9cqw,24px);white-space:nowrap}
+.panel.menu .pick small{font-size:clamp(9px,1.05cqw,13px)}
+.panel.menu .pickinfo{margin-top:0;font-size:clamp(10px,1.25cqw,14px);padding:clamp(5px,.9cqw,10px) clamp(7px,1.1cqw,14px);min-height:clamp(40px,5.2cqw,70px)}
+.panel.menu .pickinfo b{font-size:clamp(12px,1.5cqw,17px)}
+.panel.menu .vsrow{margin-top:0;gap:clamp(4px,.7cqw,8px);font-size:clamp(10px,1.2cqw,14px)}
+.panel.menu .vsrow button{font-size:clamp(11px,1.3cqw,15px);padding:0 clamp(8px,1.1cqw,14px);min-height:clamp(30px,3.6cqw,44px)}
+.panel.menu .row{margin-top:0;gap:clamp(5px,.9cqw,12px);align-items:stretch}
+.panel.menu .go{font-size:clamp(14px,2.3cqw,28px);min-height:clamp(42px,6.4cqw,80px);padding:.3em .6em;display:flex;align-items:center;justify-content:center;flex:1}
+.panel.menu .go.online{flex:1.9;flex-direction:column;gap:2px;min-height:clamp(52px,7.6cqw,96px);font-size:clamp(16px,2.9cqw,36px);background:linear-gradient(180deg,#52a9ff,#2563eb);color:#fff;box-shadow:0 4px 0 #123a8f,0 0 22px rgba(70,140,255,.45);text-shadow:0 2px 0 rgba(10,30,90,.5)}
+.panel.menu .go.online:active{box-shadow:0 2px 0 #123a8f}
+.panel.menu .go.online small{font:700 clamp(9px,1.1cqw,13px) var(--body);opacity:.9;text-shadow:none}
+.panel.menu .subrow{flex-wrap:wrap}
+.panel.menu .ghost.sub{flex:1 1 30%;font-size:clamp(10px,1.3cqw,15px);padding:0 .5em;min-height:clamp(32px,4cqw,48px);border-radius:10px;white-space:nowrap}
+.panel.menu .hint{font-size:clamp(10px,1.1cqw,13px);margin-top:clamp(4px,.8cqw,10px)}
+.panel.menu .ver{margin-top:clamp(2px,.5cqw,6px)}
+body.mobile .panel.menu .hint,body.mobile .panel.menu .ver{display:none}
+@container (max-height: 420px){.panel.menu .pick small{display:none}.panel.menu .hint,.panel.menu .ver{display:none}}
 /* phones have no header: language and settings sit in the corner of the title screen */
 .mtop{position:absolute;top:8px;right:8px;display:flex;gap:6px;z-index:2}
 .mtop .ghost.sm{background:rgba(14,12,32,.55);font-size:12px}
@@ -270,3 +275,45 @@ body.mobile .drawer :is(small,.blurb,.note,h3,.scroll.combo,details.notes,.secal
 .tlist .tk{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px 5px;max-width:min(76cqw,720px);margin-top:3px}
 .tlist .tk span{font:400 clamp(12px,1.9cqw,19px) var(--hud);color:#ffd98a;letter-spacing:.02em;white-space:nowrap;padding:1px 6px;border:1px solid rgba(255,217,138,.35);border-radius:6px;background:rgba(255,255,255,.06)}
 .tlist .tk i{font-style:normal;opacity:.5}
+
+/* ---- online lobby: one view, no page scroll (only the room list scrolls inside itself) ---- */
+.overlay:has(.panel.lobby){overflow:hidden;align-items:center;padding:1.5%}
+.panel.lobby{width:min(1040px,96cqw);margin:0 auto;position:relative}
+.panel.lobby .logo{font-size:clamp(18px,3cqw,40px)}
+.panel.lobby .lback{position:absolute;left:0;top:0;background:rgba(14,12,32,.55)}
+.panel.lobby .lcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(8px,2cqw,26px);align-items:start;margin-top:clamp(4px,1cqw,12px);text-align:left}
+.panel.lobby .lleft,.panel.lobby .lright{min-width:0;display:flex;flex-direction:column;gap:clamp(5px,1cqw,12px)}
+.panel.lobby .lbl{margin:0;font:700 clamp(11px,1.3cqw,15px) var(--body);opacity:.85}
+.panel.lobby .netin{width:100%;box-sizing:border-box;text-align:left;font-size:clamp(13px,1.8cqw,20px);min-height:clamp(32px,4cqw,48px)}
+.panel.lobby .netin:disabled{opacity:.55}
+.panel.lobby .vsrow{justify-content:flex-start;margin-top:0;gap:clamp(4px,.7cqw,8px)}
+.panel.lobby .vsrow button{font-size:clamp(11px,1.3cqw,15px);padding:0 clamp(8px,1.1cqw,14px);min-height:clamp(30px,3.6cqw,44px)}
+.panel.lobby .vsrow button:disabled{cursor:not-allowed;opacity:.45}
+.panel.lobby .vsrow button.on:disabled{opacity:1;border-color:#52a9ff;background:rgba(82,169,255,.35);box-shadow:0 0 0 2px rgba(82,169,255,.35)}
+.panel.lobby .go.big{width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:clamp(52px,7.6cqw,96px);font-size:clamp(16px,2.9cqw,36px);background:linear-gradient(180deg,#52a9ff,#2563eb);color:#fff;border:0;border-radius:14px;box-shadow:0 5px 0 #123a8f}
+.panel.lobby .go.big small{font:700 clamp(9px,1.1cqw,13px) var(--body);opacity:.9}
+.panel.lobby .go.big.waiting{flex-direction:row;gap:.6em;background:linear-gradient(180deg,#f5b942,#d9870d);box-shadow:0 5px 0 #8a5206;animation:netpulse 1.3s ease-in-out infinite;cursor:default}
+.panel.lobby .go.sm{font-size:clamp(12px,1.6cqw,18px);padding:0 1em;min-height:clamp(32px,4cqw,48px);white-space:nowrap;border-radius:10px}
+.panel.lobby .go:disabled:not(.waiting){opacity:.5;cursor:not-allowed}
+.panel.lobby .roomnew{display:flex;gap:clamp(5px,.8cqw,10px)}
+.panel.lobby .roombox{display:flex;align-items:center;gap:.7em;padding:clamp(6px,1cqw,12px);border-radius:12px;background:rgba(245,185,66,.16);border:2px solid #f5b942}
+.panel.lobby .roombox b{display:block;font-size:clamp(13px,1.7cqw,20px)}
+.panel.lobby .roombox small{font:600 clamp(10px,1.2cqw,14px) var(--body);opacity:.85}
+.panel.lobby .roomhead{display:flex;align-items:center;justify-content:space-between;font:700 clamp(11px,1.3cqw,15px) var(--body)}
+.panel.lobby .roomlist{display:flex;flex-direction:column;gap:clamp(3px,.6cqw,8px);max-height:clamp(70px,17cqw,230px);overflow-y:auto;overscroll-behavior:contain;padding:clamp(3px,.5cqw,6px);border-radius:12px;background:rgba(10,8,26,.45);border:2px solid rgba(255,255,255,.14)}
+.panel.lobby .roomlist.loading{opacity:.6}
+.panel.lobby .rempty{padding:1.2em .5em;text-align:center;font:600 clamp(11px,1.3cqw,15px) var(--body);opacity:.75}
+.panel.lobby .room{display:flex;align-items:center;gap:.6em;padding:clamp(4px,.7cqw,8px) clamp(6px,.9cqw,10px);border-radius:10px;background:rgba(255,255,255,.08)}
+.panel.lobby .room.busy{opacity:.55}
+.panel.lobby .rinfo{flex:1;min-width:0}
+.panel.lobby .rinfo b{display:block;font-size:clamp(12px,1.6cqw,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel.lobby .rinfo small{font:600 clamp(10px,1.15cqw,13px) var(--body);opacity:.75}
+.panel.lobby .cancel{align-self:stretch;min-height:clamp(36px,4.4cqw,52px);font-size:clamp(13px,1.7cqw,19px);border-color:#ff8a9d;color:#ffd3da}
+.panel.lobby .netstat{display:flex;align-items:center;gap:.6em;min-height:clamp(34px,4.4cqw,52px);padding:clamp(5px,.9cqw,10px) clamp(7px,1.1cqw,14px);border-radius:10px;background:rgba(10,8,26,.55);border:2px solid rgba(255,255,255,.16);font:700 clamp(11px,1.4cqw,16px) var(--body)}
+.panel.lobby .netstat.search,.panel.lobby .netstat.wait,.panel.lobby .netstat.room,.panel.lobby .netstat.join,.panel.lobby .netstat.link{border-color:#f5b942;background:rgba(245,185,66,.16)}
+.panel.lobby .netstat.link{border-color:#5fe08a;background:rgba(95,224,138,.18)}
+.spin{flex:none;width:1.1em;height:1.1em;border-radius:50%;border:.18em solid rgba(255,255,255,.35);border-top-color:#fff;animation:netspin .8s linear infinite}
+@keyframes netspin{to{transform:rotate(360deg)}}
+@keyframes netpulse{50%{filter:brightness(1.18)}}
+@container (max-height: 420px){.panel.lobby .lbl{display:none}.panel.lobby .roomlist{max-height:clamp(56px,15cqw,120px)}}
+.panel.lobby .go.big.waiting{opacity:1;color:#2b1700;text-shadow:none}

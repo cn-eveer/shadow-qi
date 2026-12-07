@@ -214,6 +214,7 @@ const TECH_IDS = {};
 
 // 1.7.1: U, U, I (the I that comes third in a string) no longer launches or knocks down — it only knocks them back; and the K, K strings (Kuro, Tetsu, Mei) knock down without the bounce.
 // Nothing holds them in a string any more: between the hits they are free as soon as their stun is over (they can guard, jump or hit back).
+const KB_MUL = 2.6; // (U, U, I's knock-back: times the move's own push)
 const KK_IDS = new Set(['kFlip', 'tAxe2', 'mSwing2']);
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' ? f.move : null;
     if (m && m.chainDepth && !m.f171fin && !m.air && !m.jug && !m.super) {
@@ -222,6 +223,7 @@ const KK_IDS = new Set(['kFlip', 'tAxe2', 'mSwing2']);
     return r; }; }
 { const base = applyHit; applyHit = function (a, d, h) { const mv = a && a.state === 'attack' && a.move;
     if (mv && h && mv.f171fin) {
+      if (mv.f171fin === 'plain') arguments[2] = h = { ...h, push: Math.max(h.push || 1, 1) * KB_MUL, bpush: h.bpush != null ? h.bpush * KB_MUL : undefined }; // (knocked well back: a third of the stage's walk, not a nudge)
       if (mv.f171fin === 'plain' && (h.launch || h.kd || h.bounce || h.juggle || h.relaunch || h.meteor || h.cpLaunch || h.neutralLaunch)) arguments[2] = h = { ...h, launch: false, kd: false, bounce: false, juggle: false, relaunch: false, meteor: false, cpLaunch: false, neutralLaunch: false, launchVy: 0, jugVy: 0 };
       else if (mv.f171fin === 'kd' && (h.launch || h.bounce || h.relaunch)) arguments[2] = h = { ...h, launch: false, bounce: false, relaunch: false, kd: true, kdVx: 6, kdVy: 5, launchVy: 0 }; }
     return base.apply(this, arguments); }; }
