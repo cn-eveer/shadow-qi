@@ -317,3 +317,62 @@ body.mobile .drawer :is(small,.blurb,.note,h3,.scroll.combo,details.notes,.secal
 @keyframes netpulse{50%{filter:brightness(1.18)}}
 @container (max-height: 420px){.panel.lobby .lbl{display:none}.panel.lobby .roomlist{max-height:clamp(56px,15cqw,120px)}}
 .panel.lobby .go.big.waiting{opacity:1;color:#2b1700;text-shadow:none}
+
+/* ---- phones: compact, sized by the screen's HEIGHT (landscape phones are short), centred, never scrolling ---- */
+body.mobile{background:#0e0a1e}
+body.mobile .overlay:has(.panel.menu),body.mobile .overlay:has(.panel.lobby){padding:1% 1.5%;align-items:center;justify-content:center}
+body.mobile .panel.menu,body.mobile .panel.lobby{width:min(1040px,100%);margin:0 auto}
+body.mobile .panel.menu .logo{font-size:clamp(15px,7.2cqh,30px);margin-top:0}
+body.mobile .mtop{top:5px;right:6px;gap:5px}
+body.mobile .mtop .ghost.sm{font-size:clamp(10px,3cqh,12px);padding:.2em .7em;border-width:1.5px}
+body.mobile .panel.menu .mcols{margin-top:3.4cqh;gap:2.4cqh 2.6cqw}
+body.mobile .panel.menu .mleft,body.mobile .panel.menu .mright{gap:2.8cqh}
+body.mobile .panel.menu .lbl{font-size:clamp(9px,3cqh,12px)}
+body.mobile .panel.menu .picks{gap:2cqh 1.1cqw}
+body.mobile .panel.menu .pick{min-height:0;height:clamp(22px,7.6cqh,32px);padding:0 1.2cqw;border-radius:8px}
+body.mobile .panel.menu .pick b{font-size:clamp(10px,3.6cqh,15px)}
+body.mobile .panel.menu .pick small{display:none}
+body.mobile .panel.menu .pickinfo{min-height:0;font-size:clamp(9px,3cqh,12px);padding:1cqh 1.4cqw;line-height:1.25}
+body.mobile .panel.menu .pickinfo b{font-size:clamp(10px,3.4cqh,14px)}
+body.mobile .panel.menu .vsrow{gap:.8cqh .5cqw;font-size:clamp(9px,2.9cqh,12px)}
+body.mobile .panel.menu .vsrow button{min-height:0;height:clamp(19px,6cqh,26px);padding:0 .8cqw;font-size:clamp(9px,2.8cqh,11px)}
+body.mobile .panel.menu .go{min-height:0;height:clamp(30px,10cqh,42px);font-size:clamp(13px,4.6cqh,19px);border-radius:10px}
+body.mobile .panel.menu .go.online{flex:1.6;height:clamp(36px,12cqh,50px);font-size:clamp(13px,5cqh,20px);box-shadow:0 3px 0 #123a8f}
+body.mobile .panel.menu .go.online small{font-size:clamp(8px,2.5cqh,11px)}
+body.mobile .panel.menu .subrow{flex-wrap:nowrap;gap:.8cqw}
+body.mobile .panel.menu .ghost.sub{flex:1 1 0;min-width:0;min-height:0;height:clamp(22px,7.4cqh,30px);font-size:clamp(8px,2.5cqh,11px);padding:0 .2em;border-width:1.5px;border-radius:8px;overflow:hidden}
+/* the lobby, compact the same way */
+body.mobile .panel.lobby .logo{font-size:clamp(15px,6.4cqh,26px)}
+body.mobile .panel.lobby .lback{font-size:clamp(10px,3cqh,12px);padding:.2em .7em;border-width:1.5px}
+body.mobile .panel.lobby .lcols{margin-top:4cqh;gap:2cqh 2.6cqw}
+body.mobile .panel.lobby .lleft,body.mobile .panel.lobby .lright{gap:3cqh}
+body.mobile .panel.lobby .netin{min-height:0;height:clamp(26px,9cqh,38px);font-size:clamp(11px,3.8cqh,15px);padding:0 .7em}
+body.mobile .panel.lobby .vsrow button{min-height:0;height:clamp(22px,7.4cqh,30px);font-size:clamp(10px,3cqh,12px);padding:0 1.1cqw}
+body.mobile .panel.lobby .go.big{min-height:0;height:clamp(38px,14cqh,58px);font-size:clamp(14px,5.4cqh,22px);box-shadow:0 3px 0 #123a8f}
+body.mobile .panel.lobby .go.big.waiting{box-shadow:0 3px 0 #8a5206}
+body.mobile .panel.lobby .go.big small{font-size:clamp(8px,2.5cqh,11px)}
+body.mobile .panel.lobby .go.sm{min-height:0;height:clamp(26px,9cqh,38px);font-size:clamp(10px,3.4cqh,14px);padding:0 .8em}
+body.mobile .panel.lobby .cancel{min-height:0;height:clamp(28px,9.6cqh,40px);font-size:clamp(11px,3.8cqh,15px)}
+body.mobile .panel.lobby .netstat{min-height:0;font-size:clamp(10px,3.2cqh,13px);padding:1.2cqh 1.4cqw}
+body.mobile .panel.lobby .roomhead{font-size:clamp(9px,3cqh,12px)}
+body.mobile .panel.lobby .roomhead .ghost.sm{height:clamp(20px,6.4cqh,26px);padding:0 .8em;font-size:clamp(9px,2.9cqh,12px)}
+body.mobile .panel.lobby .roomlist{max-height:clamp(52px,30cqh,120px)}
+body.mobile .panel.lobby .room{padding:.8cqh 1.2cqw}
+body.mobile .panel.lobby .room .go.sm{height:clamp(22px,7.4cqh,30px)}
+body.mobile .panel.lobby .rinfo b{font-size:clamp(11px,3.6cqh,14px)}
+body.mobile .panel.lobby .rinfo small{font-size:clamp(9px,2.8cqh,11px)}
+body.mobile .panel.lobby .rempty{padding:1.2cqh .5em;font-size:clamp(10px,3cqh,12px)}
+body.mobile .panel.lobby .lbl{display:none}
+
+/* ---- phones, simplified: dropdowns instead of chip rows, plain text links instead of boxed sub-buttons ---- */
+.msel{display:flex;flex-direction:column;align-items:stretch;gap:.5cqh;min-width:0;flex:1;text-align:left;font:700 clamp(9px,2.8cqh,11px) var(--body);color:rgba(245,242,255,.8)}
+.msel select{appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;height:clamp(26px,8.4cqh,36px);padding:0 1.8em 0 .8em;border-radius:10px;border:1.5px solid rgba(255,255,255,.3);color:#fff;font:700 clamp(11px,3.6cqh,15px) var(--body);background:rgba(14,12,32,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right .7em center}
+.msel select:disabled{opacity:.5}
+.cpuset{display:flex;gap:2cqw}
+body.mobile .panel.menu .lbl{display:none}
+body.mobile .panel.menu .mcols{margin-top:5cqh}
+body.mobile .panel.menu .mright{gap:3.4cqh}
+body.mobile .panel.menu .ghost.sub{border:0;background:transparent;opacity:.85;text-decoration:underline;text-underline-offset:3px;font-size:clamp(9px,2.9cqh,12px);height:clamp(20px,6.6cqh,26px)}
+body.mobile .panel.menu .subrow{justify-content:space-between;margin-top:-.4cqh}
+.panel.lobby .netstat.empty{display:none}
+body.mobile .panel.lobby .lleft{gap:3.4cqh}

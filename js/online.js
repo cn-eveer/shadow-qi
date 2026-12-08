@@ -272,7 +272,7 @@ function showOnline(msg) { // the online lobby: username and fighter on the left
   const saved = NET.name || (() => { try { return localStorage.getItem('sq-name') || ''; } catch (e) { return ''; } })();
   const draftTitle = NET.draftTitle || '', esc = t => String(t).replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const wait = ph === 'search' || ph === 'wait' || ph === 'room' || ph === 'join' || ph === 'link';
-  const text = msg || NET.status || (busy ? '' : L('Enter your name, then play a random opponent or pick a room.', '名前を入れて、ランダムマッチかルームで対戦しよう。'));
+  const text = msg || NET.status || '';
   const randBtn = ph === 'search' || ph === 'wait' ? `<button class="go online big waiting" disabled><span class="spin"></span><span>${L('Searching…', '対戦相手を探し中…')}</span></button>`
     : ph === 'link' ? `<button class="go online big waiting" disabled><span class="spin"></span><span>${L('Connecting…', '接続中…')}</span></button>`
     : `<button class="go online big" data-net="random" ${busy ? 'disabled' : ''}><span>${L('Random match', 'ランダムマッチ')}</span><small>${L('Find an opponent now', 'すぐに相手を探す')}</small></button>`;
@@ -287,8 +287,8 @@ function showOnline(msg) { // the online lobby: username and fighter on the left
         <div class="lbl">${L('Username (required)', 'ユーザー名（必須）')}</div>
         <input id="netName" class="netin" maxlength="12" autocomplete="nickname" placeholder="${L('Your name', 'あなたの名前')}" value="${esc(saved)}" ${busy ? 'disabled' : ''}>
         <div class="lbl">${busy ? L('Your fighter (locked while you wait)', '使用キャラ（待機中は変更できません）') : L('Your fighter', '使用キャラ')}</div>
-        <div class="vsrow chars">${CHAR_ORDER.map(k => `<button class="${k === c ? 'on' : ''}" data-netchar="${k}" aria-pressed="${k === c}" ${busy ? 'disabled' : ''}>${nm(CHARS[k])}</button>`).join('')}</div>
-        <div class="netstat ${ph}" id="netStatus" role="status" aria-live="polite">${wait ? '<span class="spin"></span>' : ''}<span class="nst">${esc(text)}</span></div>
+        ${IS_MOBILE ? `<label class="msel"><span>${L('Fighter', '使用キャラ')}</span><select data-netsel ${busy ? 'disabled' : ''}>${CHAR_ORDER.map(k => `<option value="${k}" ${k === c ? 'selected' : ''}>${nm(CHARS[k])}</option>`).join('')}</select></label>` : `<div class="vsrow chars">${CHAR_ORDER.map(k => `<button class="${k === c ? 'on' : ''}" data-netchar="${k}" aria-pressed="${k === c}" ${busy ? 'disabled' : ''}>${nm(CHARS[k])}</button>`).join('')}</div>`}
+        <div class="netstat ${ph} ${text || wait ? '' : 'empty'}" id="netStatus" role="status" aria-live="polite">${wait ? '<span class="spin"></span>' : ''}<span class="nst">${esc(text)}</span></div>
       </div>
       <div class="lright">
         ${randBtn}
@@ -300,6 +300,7 @@ function showOnline(msg) { // the online lobby: username and fighter on the left
   const nameEl = document.getElementById('netName'), titleEl = document.getElementById('netTitle');
   if (nameEl) nameEl.addEventListener('input', () => { NET.name = nameEl.value.slice(0, 12); });
   if (titleEl) titleEl.addEventListener('input', () => { NET.draftTitle = titleEl.value; });
+  const nsel = ov.querySelector('[data-netsel]'); if (nsel) nsel.addEventListener('change', () => { if (NET.phase !== 'idle') return; game.p1Char = nsel.value; showOnline(NET.status); });
   ov.querySelectorAll('[data-netchar]').forEach(b => b.addEventListener('click', () => { if (NET.phase !== 'idle') return; game.p1Char = b.dataset.netchar; showOnline(NET.status); }));
   ov.querySelectorAll('[data-net]').forEach(b => b.addEventListener('click', () => {
     initAudio(); const a = b.dataset.net;

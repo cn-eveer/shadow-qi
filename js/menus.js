@@ -158,8 +158,10 @@ function showMenu() {
     <div class="pickinfo"><span><b>${nm(CHARS[c])}</b> ${blurbs[c]}</span><button class="ghost sm" data-act="moves">${L('Move list', '技表')}</button></div>
     </div>
     <div class="mright">
+    ${IS_MOBILE ? `<div class="cpuset"><label class="msel"><span>${L('CPU opponent', 'CPUの相手')}</span><select data-vsel>${CHAR_ORDER.map(k => `<option value="${k}" ${game.p2Char === k ? 'selected' : ''}>${nm(CHARS[k])}</option>`).join('')}</select></label><label class="msel"><span>${L('Difficulty', '難易度')}</span><select data-dsel>${DIFF_ORDER.map(k => `<option value="${k}" ${game.diff === k ? 'selected' : ''}>${L(...DIFF_NAMES[k])}</option>`).join('')}</select></label></div>` : `
     <div class="vsrow">${L('CPU opponent:', 'CPUの相手：')} ${CHAR_ORDER.map(k => `<button class="${game.p2Char === k ? 'on' : ''}" data-vs="${k}" aria-pressed="${game.p2Char === k}">${nm(CHARS[k])}</button>`).join('')}</div>
     <div class="vsrow">${L('Difficulty:', '難易度：')} ${DIFF_ORDER.map(k => `<button class="${game.diff === k ? 'on' : ''}" data-diff="${k}" aria-pressed="${game.diff === k}">${L(...DIFF_NAMES[k])}</button>`).join('')}</div>
+    `}
     <div class="row mainrow"><button class="go" data-act="start">${L('VS CPU', 'CPU対戦')}</button><button class="go online" data-act="online"><span>${L('Online battle', 'オンライン対戦')}</span><small>${L('Play real people', '世界の人と対戦')}</small></button></div>
     <div class="row subrow"><button class="ghost sub" data-act="training">${L('Training', 'トレーニング')}</button><button class="ghost sub" data-act="watch">${L('CPU vs CPU', 'CPU対CPU')}</button><button class="ghost sub" data-act="opening">${L('Opening', 'オープニング')}</button>${COMBO_SET[c] && COMBO_SET[c].length ? `<button class="ghost sub" data-act="demo" data-who="${c}">${L('Combo samples', 'コンボ見本')}</button>` : ''}${PUNISH_SET[c] && PUNISH_SET[c].length ? `<button class="ghost sub" data-act="punish" data-who="${c}">${L('Punish samples', '反撃見本')}</button>` : ''}</div>
     </div>
@@ -168,6 +170,9 @@ function showMenu() {
     <div class="ver"><button class="vlink" data-act="news">v${APP_VERSION} · ${L('What’s new', '更新情報')}</button></div>
   </div>`;
   bindOverlay();
+  const vsel = ov.querySelector('[data-vsel]'), dsel = ov.querySelector('[data-dsel]');
+  if (vsel) vsel.addEventListener('change', () => { initAudio(); game.p2Char = vsel.value; sfx('select'); });
+  if (dsel) dsel.addEventListener('change', () => { initAudio(); setDiff(dsel.value); sfx('select'); });
 }
 function showResult(w) {
   game.lastWinner = w;
