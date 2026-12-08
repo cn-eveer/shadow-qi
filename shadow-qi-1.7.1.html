@@ -13496,13 +13496,14 @@ function netWire(conn) { // a connected opponent: say hello, listen for messages
   const hello = () => { netSend({ t: 'hello', name: NET.name, char: game.p1Char, v: NETV }); netSend({ t: 'ping', at: performance.now() }); };
   if (conn.open) hello(); else conn.on('open', hello);
 }
-function hostAs(id) { // try to take this id and wait for someone to connect; resolves false if the id is taken
+function hostAs(id) { // try to take this id and wait for someone to connect; resolves true (taken by us), false (somebody else has this id) or 'error' (the matchmaking server couldn't be reached — NOT the same as "taken")
   return new Promise(res => {
     const peer = new Peer(id, PEER_OPTS);
     let done = false;
-    peer.on('open', () => { if (done) return; done = true; NET.peer = peer; NET.host = true; res(true); });
+    const giveUp = setTimeout(() => { if (!done) { done = true; try { peer.destroy(); } catch (x) {} res('error'); } }, 10000); // (the server never answered)
+    peer.on('open', () => { if (done) return; done = true; clearTimeout(giveUp); NET.peer = peer; NET.host = true; res(true); });
     peer.on('disconnected', () => { if (done && !peer.destroyed && !NET.on) setTimeout(() => { try { if (!peer.destroyed && peer.disconnected) peer.reconnect(); } catch (e) {} }, 500); }); // (the free signalling server drops idle waiters: a dropped one is nobody's opponent — take the name back)
-    peer.on('error', e => { if (!done) { done = true; try { peer.destroy(); } catch (x) {} res(false); } else if (e.type !== 'peer-unavailable') netStatus(L('Connection problem: ', '接続エラー：') + e.type); });
+    peer.on('error', e => { if (!done) { done = true; clearTimeout(giveUp); try { peer.destroy(); } catch (x) {} res(e && e.type === 'unavailable-id' ? false : 'error'); } else if (e.type !== 'peer-unavailable') netStatus(L('Connection problem: ', '接続エラー：') + e.type); });
     peer.on('connection', c => {
       let decided = false;
       c.on('data', function first(d) { // the first message decides: a probe (someone reading the room list) just gets our card and is closed; anything else is an opponent
@@ -13533,6 +13534,15 @@ function joinId(id, guestPeer) { // try to connect to a host; resolves true once
   });
 }
 function newGuestPeer() { return new Promise((res, rej) => { const p = new Peer(PEER_OPTS); p.on('open', () => res(p)); p.on('error', e => rej(e)); }); }
+async function hostFirstFree(ids, still) { // take the first free id of the list: true (the one we got is in NET.hostedId) | 'full' (every id belongs to somebody else) | 'error' (the server is unreachable). A server hiccup is retried, never mistaken for a full list.
+  let errs = 0;
+  for (let i = 0; i < ids.length && still(); i++) {
+    const r = await hostAs(ids[i]);
+    if (r === true) { NET.hostedId = ids[i]; return true; }
+    if (r === 'error') { if (++errs >= 3) return 'error'; await new Promise(z => setTimeout(z, 700 * errs)); i--; } // (the same id again)
+  }
+  return 'full';
+}
 async function netRandom() { // random match: join someone waiting, or wait in a free slot yourself
   NET.mode = 'random'; NET.waitMsg = null; netStatus(L('Looking for an opponent…', '対戦相手を探しています…'), 'search');
   try {
@@ -13541,8 +13551,10 @@ async function netRandom() { // random match: join someone waiting, or wait in a
     for (let k = 0; k < RAND_SLOTS && NET.mode === 'random'; k++) if (await joinId(NET_PREFIX + 'rand-' + k, guest)) return netStatus(L('Opponent found! Starting…', '相手が見つかりました！開始します…'), 'link');
     if (NET.mode !== 'random') return;
     guest.destroy(); NET.peer = null;
-    for (let k = 0; k < RAND_SLOTS && NET.mode === 'random'; k++) {
-      if (await hostAs(NET_PREFIX + 'rand-' + k)) {
+    const rids = Array.from({ length: RAND_SLOTS }, (_, k) => NET_PREFIX + 'rand-' + k), hr = await hostFirstFree(rids, () => NET.mode === 'random');
+    if (NET.mode !== 'random') return;
+    {
+      if (hr === true) { const k = rids.indexOf(NET.hostedId);
         NET.waitMsg = L('Waiting for an opponent… (share the page with a friend!)', '対戦相手を待っています…（友だちにページを共有しよう！）'); netStatus(NET.waitMsg, 'wait');
         const myK = k, retry = async () => { // meanwhile, check now and then whether someone is waiting in an earlier slot
           if (NET.on || NET.mode !== 'random' || myK === 0) return;
@@ -13554,20 +13566,22 @@ async function netRandom() { // random match: join someone waiting, or wait in a
         return;
       }
     }
-    NET.mode = null; netStatus(L('All match slots are busy. Try again in a moment.', '空きがありません。少し待ってからもう一度。'), 'idle');
+    NET.mode = null; netStatus(hr === 'error' ? L('Could not reach the matchmaking server. Check your connection and try again.', 'マッチングサーバーに接続できません。通信を確認してもう一度お試しください。') : L('All match slots are busy. Try again in a moment.', '空きがありません。少し待ってからもう一度。'), 'idle');
   } catch (e) { NET.mode = null; netStatus(L('Could not reach the matchmaking server.', 'マッチングサーバーに接続できませんでした。'), 'idle'); }
 }
 setInterval(() => { if (!NET.on && (NET.mode || NET.peer || NET.conn || NET.probe) && game.mode !== 'online') netEnd(); }, 1000); // (a search, a waiting slot or the room-list peer never outlives the online lobby, however it was left)
 
 // ---- rooms: no codes. A room is one of ROOM_SLOTS fixed names on the matchmaking server; its host answers a "probe" with a card (title, name, fighter, busy), so everyone in the lobby sees the list.
-const ROOM_SLOTS = 12, roomId = k => NET_PREFIX + 'room-' + k;
+const ROOM_SLOTS = 20, roomId = k => NET_PREFIX + 'room-' + k;
 async function netCreateRoom(title) {
   NET.mode = 'room'; NET.waitMsg = null; NET.roomTitle = title; netStatus(L('Opening your room…', 'ルームを作成中…'), 'room');
   try {
     await loadPeer();
-    for (let k = 0; k < ROOM_SLOTS && NET.mode === 'room'; k++) if (await hostAs(roomId(k))) {
-      NET.roomSlot = k; NET.waitMsg = L('Room open. Waiting for an opponent…', 'ルームを公開しました。相手を待っています…'); netStatus(NET.waitMsg, 'room'); return; }
-    if (NET.mode === 'room') { NET.mode = null; netStatus(L('All rooms are in use. Join one from the list, or try again in a moment.', 'ルームがいっぱいです。一覧から参加するか、少し待ってからもう一度。'), 'idle'); }
+    const off = Math.floor(Math.random() * ROOM_SLOTS), order = Array.from({ length: ROOM_SLOTS }, (_, n) => (off + n) % ROOM_SLOTS); // (from a random slot: abandoned names a crashed tab left behind don't pile up at the front)
+    const hr = await hostFirstFree(order.map(roomId), () => NET.mode === 'room');
+    if (NET.mode !== 'room') return;
+    if (hr === true) { NET.roomSlot = order[order.map(roomId).indexOf(NET.hostedId)]; NET.waitMsg = L('Room open. Waiting for an opponent…', 'ルームを公開しました。相手を待っています…'); netStatus(NET.waitMsg, 'room'); return; }
+    NET.mode = null; netStatus(hr === 'error' ? L('Could not reach the matchmaking server. Check your connection and try again.', 'マッチングサーバーに接続できません。通信を確認してもう一度お試しください。') : L('All rooms are in use. Join one from the list, or try again in a moment.', 'ルームがいっぱいです。一覧から参加するか、少し待ってからもう一度。'), 'idle');
   } catch (e) { NET.mode = null; netStatus(L('Could not reach the matchmaking server.', 'マッチングサーバーに接続できませんでした。'), 'idle'); }
 }
 async function netJoinRoom(slot) {
@@ -21828,6 +21842,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'オンライン：待機中はボタンが「探し中…」に変わり、スマホでも分かる表示とキャンセルボタンを追加。待機中はキャラとユーザー名を変更できません',
       'U,U,Iの連携のあとの押し戻しを強化（さらに大きくノックバック）',
       'スマホ：トレーニング／見本のボタンを画面の上に移動',
+      'オンライン：通信の一時的なエラーのときに「ルームがいっぱい」と出てしまう不具合を修正（自動で再試行し、本当に満員のときだけ表示）。ルーム数も20に増加',
       'ジャンプが低く短くなり、空中で動けるのはメイだけ',
       'ジャンプで相手の頭上を越えられる（地上の相手には当たり判定なし）。二人同時にジャンプした時だけ空中でぶつかり、すり抜けない',
       'U・J から↓＋Iへはつながらず、カウンターは相手の発生中だけ',
