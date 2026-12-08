@@ -2,7 +2,7 @@
 /* ================= online play (WebRTC through PeerJS; lockstep with input delay) ================= */
 // Both players run the same deterministic game. Each frame, every player sends their buttons for a frame a few
 // frames ahead (the input delay); a frame is simulated only once both players' buttons for it have arrived.
-const NETV = 8, NET_PREFIX = 'shadowqi-v' + NETV + '-', RAND_SLOTS = 6;
+const NETV = 9, NET_PREFIX = 'shadowqi-v' + NETV + '-', RAND_SLOTS = 8; // (a new version number = a fresh set of names on the matchmaking server: no leftovers of old versions or crashed tabs)
 const NBIT = { left: 1, right: 2, up: 4, down: 8, lp: 16, hp: 32, lk: 64, hk: 128, charge: 256, sp: 512 };
 const NET = { on: false, peer: null, conn: null, host: false, side: 0, delay: 4, tick: 0, cur: 0, local: {}, remote: {}, sentUpTo: -1,
   name: '', oppName: '', names: ['', ''], rtt: 0, stallT: 0, status: '', mode: null, busy: false, ck: {}, rematch: [false, false], joinTimer: null, phase: 'idle', roomSlot: -1, roomTitle: '', draftTitle: '', rooms: [], probe: null, refT: null };
@@ -185,9 +185,9 @@ function joinId(id, guestPeer) { // try to connect to a host; resolves true once
 }
 function newGuestPeer() { return new Promise((res, rej) => { const p = new Peer(PEER_OPTS); p.on('open', () => res(p)); p.on('error', e => rej(e)); }); }
 async function hostFirstFree(ids, still) { // take the first free id of the list: true (the one we got is in NET.hostedId) | 'full' (every id belongs to somebody else) | 'error' (the server is unreachable). A server hiccup is retried, never mistaken for a full list.
-  let errs = 0;
+  let errs = 0; NET.hostTaken = 0;
   for (let i = 0; i < ids.length && still(); i++) {
-    const r = await hostAs(ids[i]);
+    const r = await hostAs(ids[i]); if (r === false) NET.hostTaken++;
     if (r === true) { NET.hostedId = ids[i]; return true; }
     if (r === 'error') { if (++errs >= 3) return 'error'; await new Promise(z => setTimeout(z, 700 * errs)); i--; } // (the same id again)
   }
@@ -222,7 +222,7 @@ async function netRandom() { // random match: join someone waiting, or wait in a
 setInterval(() => { if (!NET.on && (NET.mode || NET.peer || NET.conn || NET.probe) && game.mode !== 'online') netEnd(); }, 1000); // (a search, a waiting slot or the room-list peer never outlives the online lobby, however it was left)
 
 // ---- rooms: no codes. A room is one of ROOM_SLOTS fixed names on the matchmaking server; its host answers a "probe" with a card (title, name, fighter, busy), so everyone in the lobby sees the list.
-const ROOM_SLOTS = 20, roomId = k => NET_PREFIX + 'room-' + k;
+const ROOM_SLOTS = 40, roomId = k => NET_PREFIX + 'room-' + k;
 async function netCreateRoom(title) {
   NET.mode = 'room'; NET.waitMsg = null; NET.roomTitle = title; netStatus(L('Opening your room…', 'ルームを作成中…'), 'room');
   try {
@@ -231,7 +231,7 @@ async function netCreateRoom(title) {
     const hr = await hostFirstFree(order.map(roomId), () => NET.mode === 'room');
     if (NET.mode !== 'room') return;
     if (hr === true) { NET.roomSlot = order[order.map(roomId).indexOf(NET.hostedId)]; NET.waitMsg = L('Room open. Waiting for an opponent…', 'ルームを公開しました。相手を待っています…'); netStatus(NET.waitMsg, 'room'); return; }
-    NET.mode = null; netStatus(hr === 'error' ? L('Could not reach the matchmaking server. Check your connection and try again.', 'マッチングサーバーに接続できません。通信を確認してもう一度お試しください。') : L('All rooms are in use. Join one from the list, or try again in a moment.', 'ルームがいっぱいです。一覧から参加するか、少し待ってからもう一度。'), 'idle');
+    NET.mode = null; netStatus(hr === 'error' ? L('Could not reach the matchmaking server. Check your connection and try again.', 'マッチングサーバーに接続できません。通信を確認してもう一度お試しください。') : L('All rooms are in use (' + NET.hostTaken + '/' + ROOM_SLOTS + '). Join one from the list, or try again in a moment.', 'ルームがいっぱいです（' + NET.hostTaken + '/' + ROOM_SLOTS + '）。一覧から参加するか、少し待ってからもう一度。'), 'idle');
   } catch (e) { NET.mode = null; netStatus(L('Could not reach the matchmaking server.', 'マッチングサーバーに接続できませんでした。'), 'idle'); }
 }
 async function netJoinRoom(slot) {
@@ -257,7 +257,7 @@ async function netListRooms() { // every open room: [{ slot, title, name, char, 
     c.on('open', () => { try { c.send({ t: 'probe' }); } catch (e) {} });
     c.on('data', d => { if (d && d.t === 'info') finish({ title: String(d.title || '').slice(0, 24), name: String(d.name || '').slice(0, 12), char: d.char, busy: !!d.busy }); });
     c.on('error', () => finish(null));
-    t = setTimeout(() => finish(null), 7000);
+    t = setTimeout(() => finish(null), 4000);
   })));
   return found.sort((a, b) => a.slot - b.slot);
 }
