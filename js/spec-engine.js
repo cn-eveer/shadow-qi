@@ -379,7 +379,7 @@ function specPowerOn(f) { const P = SPEC_POWER[f.key] || { t: KAWAKE }; f.kAwake
     if (f.kShadowLast && !(mv && mv.kShadow) && !(f.kShadowQ && f.kShadowQ.length)) { f.kShadowLast = false; f.kAwake = 0; } } // (the fifth shadow done: the power-up ends)
   return r; }; }
 { const base = drawFighter; drawFighter = function (f) {
-  if (f && f.kShadowTrail && f.kShadowTrail.length && !f.hidden) { const p = f.kShadowTrail[0], hot = f.kCloneHitT && game.frame - f.kCloneHitT < 8; // (the clone, a few frames behind him: it flares as it strikes)
+  if (f && f.kShadowTrail && f.kShadowTrail.length && !f.hidden) { const p0 = f.kShadowTrail[0], fr = kuroDoubleReach(f) * f.facing * 0.9, p = { ...p0, x: p0.x + fr }, hot = f.kCloneHitT && game.frame - f.kCloneHitT < 8; // (the clone, a few frames behind him: it flares as it strikes)
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const [dx, dy] of [[-2, 0], [2, 0], [0, -2], [0, 2]]) drawBody(f.key, p.pose, p.x + dx, GROUND - p.y + dy, f.facing, p.hu, { scale: f.ch.scale, tint: hot ? '#d8b8ff' : '#9a6cff', alpha: hot ? 0.5 : 0.3 }); ctx.restore();
     drawBody(f.key, p.pose, p.x, GROUND - p.y, f.facing, p.hu, { scale: f.ch.scale, tint: '#5b3aa8', alpha: hot ? 0.85 : 0.6 }); }
   return base.apply(this, arguments); }; }
@@ -388,6 +388,10 @@ function specPowerOn(f) { const P = SPEC_POWER[f.key] || { t: KAWAKE }; f.kAwake
 // Mei's: every forward strike reaches further (and her staff is drawn out to it)
 const meiPowerReach = f => f && f.key === 'staff' && isSpec(f) && f.kAwake > 0 ? (SPEC_POWER.staff.reach || 0) : 0;
 { const base = boxOf; boxOf = function (f, hb) { const R = meiPowerReach(f); if (R && Array.isArray(hb) && hb[1] > 40) arguments[1] = [hb[0], hb[1] + R, hb[2], hb[3]]; return base.apply(this, arguments); }; }
+// Kuro's: while his shadow is out (the power-up) it stands a little in front of him, and every forward blow reaches as far as the shadow (his own hurt box stays as it was)
+const KURO_DOUBLE_REACH = 60;
+const kuroDoubleReach = f => f && f.key === 'ninja' && isSpec(f) && f.kAwake > 0 && (f.kShadowN > 0 || f.kShadowLast) ? KURO_DOUBLE_REACH : 0;
+{ const base = boxOf; boxOf = function (f, hb) { const R = kuroDoubleReach(f); if (R && Array.isArray(hb) && hb[1] > 40) arguments[1] = [hb[0], hb[1] + R, hb[2], hb[3]]; return base.apply(this, arguments); }; }
 // (a sequence built for the fighter who does it: specialMove doesn't know who, so startMove rebuilds it for him)
 { const base = startMove; startMove = function (f, mv) {
   if (isSpec(f) && mv && mv.kSeq && !mv.kFor) { const m2 = kuroSeq(mv.id, f); m2.kFor = true; arguments[1] = mv = m2; }

@@ -16241,7 +16241,7 @@ function specPowerOn(f) { const P = SPEC_POWER[f.key] || { t: KAWAKE }; f.kAwake
     if (f.kShadowLast && !(mv && mv.kShadow) && !(f.kShadowQ && f.kShadowQ.length)) { f.kShadowLast = false; f.kAwake = 0; } } // (the fifth shadow done: the power-up ends)
   return r; }; }
 { const base = drawFighter; drawFighter = function (f) {
-  if (f && f.kShadowTrail && f.kShadowTrail.length && !f.hidden) { const p = f.kShadowTrail[0], hot = f.kCloneHitT && game.frame - f.kCloneHitT < 8; // (the clone, a few frames behind him: it flares as it strikes)
+  if (f && f.kShadowTrail && f.kShadowTrail.length && !f.hidden) { const p0 = f.kShadowTrail[0], fr = kuroDoubleReach(f) * f.facing * 0.9, p = { ...p0, x: p0.x + fr }, hot = f.kCloneHitT && game.frame - f.kCloneHitT < 8; // (the clone, a few frames behind him: it flares as it strikes)
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const [dx, dy] of [[-2, 0], [2, 0], [0, -2], [0, 2]]) drawBody(f.key, p.pose, p.x + dx, GROUND - p.y + dy, f.facing, p.hu, { scale: f.ch.scale, tint: hot ? '#d8b8ff' : '#9a6cff', alpha: hot ? 0.5 : 0.3 }); ctx.restore();
     drawBody(f.key, p.pose, p.x, GROUND - p.y, f.facing, p.hu, { scale: f.ch.scale, tint: '#5b3aa8', alpha: hot ? 0.85 : 0.6 }); }
   return base.apply(this, arguments); }; }
@@ -16250,6 +16250,10 @@ function specPowerOn(f) { const P = SPEC_POWER[f.key] || { t: KAWAKE }; f.kAwake
 // Mei's: every forward strike reaches further (and her staff is drawn out to it)
 const meiPowerReach = f => f && f.key === 'staff' && isSpec(f) && f.kAwake > 0 ? (SPEC_POWER.staff.reach || 0) : 0;
 { const base = boxOf; boxOf = function (f, hb) { const R = meiPowerReach(f); if (R && Array.isArray(hb) && hb[1] > 40) arguments[1] = [hb[0], hb[1] + R, hb[2], hb[3]]; return base.apply(this, arguments); }; }
+// Kuro's: while his shadow is out (the power-up) it stands a little in front of him, and every forward blow reaches as far as the shadow (his own hurt box stays as it was)
+const KURO_DOUBLE_REACH = 60;
+const kuroDoubleReach = f => f && f.key === 'ninja' && isSpec(f) && f.kAwake > 0 && (f.kShadowN > 0 || f.kShadowLast) ? KURO_DOUBLE_REACH : 0;
+{ const base = boxOf; boxOf = function (f, hb) { const R = kuroDoubleReach(f); if (R && Array.isArray(hb) && hb[1] > 40) arguments[1] = [hb[0], hb[1] + R, hb[2], hb[3]]; return base.apply(this, arguments); }; }
 // (a sequence built for the fighter who does it: specialMove doesn't know who, so startMove rebuilds it for him)
 { const base = startMove; startMove = function (f, mv) {
   if (isSpec(f) && mv && mv.kSeq && !mv.kFor) { const m2 = kuroSeq(mv.id, f); m2.kFor = true; arguments[1] = mv = m2; }
@@ -20412,6 +20416,11 @@ function dashFrozen(f, o, mv) {
     if (f && o && lbOn(f) && f.state === 'attack' && f.move && f.hitConnected && f.y <= 0 && !f.move.air && !f.move.kAir && !(f.move.kSeq && ['vanish', 'bat', 'leap'].includes(f.move.kSeq.go))) { const d = f.facing > 0 ? 1 : -1; if (f.vx * d > 1.5) f.vx *= 0.45; }
     return r; }; }
 
+// Kuro's shadow (the power-up) stands a little in front of him: every blow's boxes reach as far as the shadow (his own hurt boxes are not touched)
+{ const base = lbHit; lbHit = function (f) { const out = base.apply(this, arguments), R = typeof kuroDoubleReach === 'function' ? kuroDoubleReach(f) : 0;
+    if (R && f.state === 'attack') for (const b of out) { if (f.facing >= 0) b.x1 += R; else b.x0 -= R; }
+    return out; }; }
+
 </script>
     <script>
 'use strict';
@@ -22037,6 +22046,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '全キャラ：技の硬直が長いほどダメージが大きくなる。超必殺技以外のすべてのコマンド（通常技・連携・技・ゴーレム・飛び道具）が、硬直0Fで元の55%、10Fで80%、20Fで105%、24F以上で115%のダメージになり、そこからさらに全員+25%（リラだけ+40%、テツは+25%から10%減、カッパ・ジェシーは10%減をさらにもう1回）。ガード時の削りも同じ割合。超必殺技はそのまま',
       'ガードゲージ：30%を切ると回復がとても遅くなり、少ないほどさらに遅い（0で通常の5%、30で通常速度。0から30まで約23秒。以前は約4秒）',
       'CPU対CPUは自動的に「地獄」の強さで戦う（自分で選んだ難易度の設定はそのまま）',
+      'クロ：パワーアップ中、分身が本体の少し前に立ち、すべての攻撃が分身の位置まで届くようになった（リーチ+60。本体の食らい判定はそのまま）',
       'CPUの反応と判断を人間の速さに：反応（相手の技を見てから動くまで）は、ふつう0.28〜0.43秒、むずかしい0.22〜0.32秒、地獄0.17〜0.25秒（かんたんは据え置き）。判断の間隔も長くし、田中・ホーエン・リラだけ特別に速い設定もやめた。発生の遅い技へのジャブ割り込みも、技を見てからになった',
       '追撃ボーナス（2回目の打ち上げ・バウンドで入る+26）を廃止',
       '田中：憑依にゲージは不要になり、クールダウンだけで呼べる（憑依中のコンボ中の切り替えはこれまで通り）。ゲージは超必殺技に使える',

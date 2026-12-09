@@ -116,3 +116,8 @@ function dashFrozen(f, o, mv) {
 { const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
     if (f && o && lbOn(f) && f.state === 'attack' && f.move && f.hitConnected && f.y <= 0 && !f.move.air && !f.move.kAir && !(f.move.kSeq && ['vanish', 'bat', 'leap'].includes(f.move.kSeq.go))) { const d = f.facing > 0 ? 1 : -1; if (f.vx * d > 1.5) f.vx *= 0.45; }
     return r; }; }
+
+// Kuro's shadow (the power-up) stands a little in front of him: every blow's boxes reach as far as the shadow (his own hurt boxes are not touched)
+{ const base = lbHit; lbHit = function (f) { const out = base.apply(this, arguments), R = typeof kuroDoubleReach === 'function' ? kuroDoubleReach(f) : 0;
+    if (R && f.state === 'attack') for (const b of out) { if (f.facing >= 0) b.x1 += R; else b.x0 -= R; }
+    return out; }; }
