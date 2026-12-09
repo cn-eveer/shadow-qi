@@ -375,10 +375,10 @@ const TANAKA_COMBOS = [
     note: '← → + I: the office stapler lobbed in an arc. Follow in with U, U.',
     steps: [S('← → + I', 'start', { btn: 'hp', bf: true }), S('U', 'link', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' })] },
   { name: '15. Angel Possession', cpu: { min: 0, max: 100, meter: true }, tail: 'the form’s own technique', ax: 380, bx: 470, aMeter: 200,
-    note: '← ← + I (no bar, only a cooldown): he calls the angel for 10 s: his guard meter refills, guarding costs half, the damage of the last blow that hit him flows back, and he takes 15% less (and deals 10% less). Here (the call is the first, hidden step): → → + U.',
+    note: '← ← + I (no bar, only a cooldown): he calls the angel for 10 s: his guard meter refills, guarding costs half, the damage of the last blow that hit him flows back, and he takes 15% less (damage dealt: normal). Here (the call is the first, hidden step): → → + U.',
     steps: [S('W', 'start', { btn: 'hp', bb: true }), S('→ → + U', 'start', { btn: 'lp', ff: true })] },
   { name: '17. Devil Possession', cpu: { min: 0, max: 100, meter: true }, tail: 'the form’s own technique', ax: 380, bx: 470, aMeter: 200,
-    note: '← ← + K (no bar, only a cooldown): he calls the devil for 10 s: every blow does 30% more and is 2 frames safer on guard, but he takes 15% more. Here (the call is the first, hidden step): → → + U.',
+    note: '← ← + K (no bar, only a cooldown): he calls the devil for 10 s: every blow does 20% more and is 2 frames safer on guard, but he takes 15% more. Here (the call is the first, hidden step): → → + U.',
     steps: [S('W', 'start', { btn: 'hk', bb: true }), S('→ → + U', 'start', { btn: 'lp', ff: true })] },
   { name: '18. Rush Hour Charge', cpu: { min: 0, max: 260 }, tail: 'briefcase lift, necktie whip, paperwork storm', ax: 340, bx: 520,
     note: '↓ + P + K: the Rush Hour Charge (35% of the guard meter, not MP). Armored from the first frame, it launches them. U, U, K.',
@@ -555,9 +555,9 @@ Object.assign(JA_DEMO, {
   '12. Rush Shove into Dogeza Uppercut': { n: '12. 体当たりから土下座アッパー', tail: '土下座アッパー、カバン持ち上げ、ネクタイ打ち、書類の嵐', note: 'K：突き飛ばし。キャンセルして←←+K：土下座アッパーで打ち上げる。U、U、K。' },
   '13. Business Card': { n: '13. 名刺投げ', tail: '名刺ジャブ、ネクタイ払い', note: '←→+U：名刺が画面を飛ぶ。当たるとこちらが有利：U、Uで追撃。' },
   '14. Stapler Toss': { n: '14. ホッチキス投げ', tail: '名刺ジャブ、ネクタイ払い', note: '←→+I：オフィスのホッチキスを山なりに投げる。そのままU、Uで追撃。' },
-  '15. Angel Possession': { n: '15. 天使憑依', tail: '憑依中の技', note: '←←+I（ゲージ不要、クールダウンのみ）：10秒間天使を呼ぶ。ガードゲージが回復し、ガードの消耗は半分、当てるたびに回復し、受けるダメージは15%減（与えるダメージは10%減）。そのあと（呼び出しは最初の隠しステップ）→→+U。' },
+  '15. Angel Possession': { n: '15. 天使憑依', tail: '憑依中の技', note: '←←+I（ゲージ不要、クールダウンのみ）：10秒間天使を呼ぶ。ガードゲージが回復し、ガードの消耗は半分、当てるたびに回復し、受けるダメージは15%減（与えるダメージは通常）。そのあと（呼び出しは最初の隠しステップ）→→+U。' },
   '15. Bow Parry': { n: '15. お辞儀受け流し', tail: '申し訳アッパー、カバン持ち上げ、ネクタイ打ち、書類の嵐', note: '←←+U：深くお辞儀をして、5フレ目から正面の攻撃を受け流し、アッパーで打ち上げる。U、U、K。' },
-  '17. Devil Possession': { n: '17. 悪魔憑依', tail: '憑依中の技', note: '←←+K（ゲージ不要、クールダウンのみ）：10秒間悪魔を呼ぶ。攻撃のダメージが30%増え、ガードされても2フレ有利になるが、受けるダメージは15%増。そのあと（呼び出しは最初の隠しステップ）→→+U。' },
+  '17. Devil Possession': { n: '17. 悪魔憑依', tail: '憑依中の技', note: '←←+K（ゲージ不要、クールダウンのみ）：10秒間悪魔を呼ぶ。攻撃のダメージが20%増え、ガードされても2フレ有利になるが、受けるダメージは15%増。そのあと（呼び出しは最初の隠しステップ）→→+U。' },
   "17. Devil's Trap": { n: '17. 悪魔の罠', tail: 'しっぽ払い、カバン持ち上げ、ネクタイ打ち、書類の嵐', note: '←←+J：肩の悪魔が下段の罠を仕掛ける。正面の下段攻撃を受け止め、しっぽで跳ね上げる。U、U、K。' },
   '18. Rush Hour Charge': { n: '18. 満員電車タックル', tail: 'カバン持ち上げ、ネクタイ打ち、書類の嵐', note: '↓+P+K：満員電車タックル（MPではなくガードゲージの35%）。最初からアーマーが付き、打ち上げる。U、U、K。' },
   '19. Overtime': { n: '19. 残業', tail: '体当たり、Lv2超必殺技', note: 'P+K（1ゲージ）：長い溜め（缶コーヒーをあおる。当てられると中断）のあと10秒間、天使が彼を癒し（ガードゲージが素早く回復、ガードの消耗は半分、最後に受けた攻撃のダメージが戻る）、悪魔が全ての攻撃を後押しする：技はガードされても2フレーム軽くなり、ダメージ1.25倍。ここではK、そしてLv2超必殺技。' },
@@ -568,9 +568,9 @@ Object.assign(JA_DEMO, {
 });
 
 // ---------- the angel and the devil: ← ← + U calls the angel, ← ← + J the devil (1 bar each, 10 s, one at a time) ----------
-// Angel: his guard meter refills (0.3 a frame), guarding costs him half, the damage of the last blow that hit him flows back (recoverable damage, below), he takes 15% less and deals 10% less.
-// Devil: every blow does 30% more and is 2 frames less punishable on guard, but he takes 15% more.
-const TA_MODE = { t: 600, cost: 100, aRefill: 0.3, aGuard: 0.5, aHeal: 0, aDealt: 0.9, aTaken: 0.85, dDealt: 1.3, dTaken: 1.15, dAdv: 2 };
+// Angel: his guard meter refills (0.3 a frame), guarding costs him half, the damage of the last blow that hit him flows back (recoverable damage, below), he takes 15% less (damage dealt: normal).
+// Devil: every blow does 20% more and is 2 frames less punishable on guard, but he takes 15% more.
+const TA_MODE = { t: 600, cost: 100, aRefill: 0.3, aGuard: 0.5, aHeal: 0, aDealt: 1, aTaken: 0.85, dDealt: 1.2, dTaken: 1.15, dAdv: 2, nDealt: 0.8 }; // (1.7.2: his own form deals 80%, the angel normal damage, the devil 120%)
 // (the call is the old possession itself: the little spirit rises off his shoulder, grows behind him into its full form and steps into him — the moves 'smAngel' and 'smDevil'; when it
 //  merges, startPossession is intercepted below: instead of the old angel / devil form, he stays himself with this mode's rules and the possessed look)
 const TA_LOOK = {};
@@ -640,7 +640,7 @@ function taStartMode(f, kind) { f.taMode = kind; f.taModeT = TA_MODE.t; f.ch = t
   return base.apply(this, arguments); }; }
 { const base = guardCost; guardCost = function (a, d, h, big) { const r = base.apply(this, arguments); return d && d.key === 'salary' && d.taMode === 'angel' ? r * TA_MODE.aGuard : r; }; }
 { const base = applyHit; applyHit = function (a, d, h) {
-  if (h && h.dmg) { let k = 1; if (a && a.key === 'salary' && a.taMode) k *= a.taMode === 'angel' ? TA_MODE.aDealt : TA_MODE.dDealt; if (d && d.key === 'salary' && d.taMode) k *= d.taMode === 'angel' ? TA_MODE.aTaken : TA_MODE.dTaken;
+  if (h && h.dmg) { let k = 1; if (a && a.key === 'salary' && a.taMode) k *= a.taMode === 'angel' ? TA_MODE.aDealt : TA_MODE.dDealt; else if (a && a.key === 'salary' && isSpec(a) && !(a.kAwake > 0) && !h.superHit && !(a.move && a.move.super)) k *= TA_MODE.nDealt; if (d && d.key === 'salary' && d.taMode) k *= d.taMode === 'angel' ? TA_MODE.aTaken : TA_MODE.dTaken;
     if (k !== 1) arguments[2] = h = { ...h, dmg: Math.max(1, Math.round(h.dmg * k)) }; }
   const mv = a && a.key === 'salary' && a.taMode && a.state === 'attack' && a.move;
   if (mv && a.taMode === 'devil' && !mv.taDev && mv.blockAdv != null && mv.blockAdv < 0) { mv.taDev = true; mv.blockAdv = mv.advBlock = Math.min(0, mv.blockAdv + TA_MODE.dAdv); }
