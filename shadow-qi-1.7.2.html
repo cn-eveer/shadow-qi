@@ -4873,7 +4873,7 @@ class CPU {
         this.threatKey = th.key;
         // already guarding (in guard stun, just out of it, or holding guard while behind): the next blow of their string or pressure is guarded at once
         const onGuard = f.state === 'blockstun' || frame - (this.blockT ?? -99) <= 20 || frame < (this.guardUntil || 0);
-        this.reactAt = onGuard ? frame : frame + (game.watch ? 3 + Math.random() * 5 : dif().react[0] + Math.random() * (dif().react[1] - dif().react[0])) | 0; // reacts later against a player
+        this.reactAt = onGuard ? frame : frame + (dif().react[0] + Math.random() * (dif().react[1] - dif().react[0])) | 0; // (human speed at every level — CPU vs CPU plays at 地獄) // reacts later against a player
         const r = Math.random(), jumpProj = game.watch ? 0.7 : 0.85, blockP = Math.max(onGuard ? guardP() : game.watch ? 0.62 : dif().block, f.ch.cpuBlock || 0, th.kind === 'proj' && o.golem ? 0.85 : 0); // (Hohen's stones: guard them) // (more defensive: guards most attacks) // watching: a little less perfect defense, so more combos land
         const duckable = th.kind === 'high' && !(isSpec(o) && o.move && !o.move.normal && !o.move.inString); // (Kuro's, Tetsu's and Mei's techniques can't be ducked)
         this.def = (duckable && !onGuard && r < 0.3) ? 'duck' : r < blockP ? 'block' : (th.kind === 'proj' && r < jumpProj) ? 'jump' : (th.kind === 'air' && !N && r < 0.72) ? 'dp' : (th.kind === 'air' && r < 0.88) ? 'aa' : 'none';
@@ -4914,7 +4914,7 @@ class CPU {
       this.wakeWait = null; if (dist < 115 && Math.random() < (game.watch ? 0.7 : 0.55)) { out.btn = 'lp'; return out; } }
     if (actionable && !th && o.state === 'attack' && o.move && dist < 140 && o.mf <= o.move.startup && Math.random() < 0.5) { out.h = -gdir; if (isLowAtk(o)) out.down = true; return out; } // they're starting something nearby: guard first
     if (frame < this.chargeUntil && f.meter < 100 && actionable && !th) { out.charge = true; return out; }
-    if (frame >= this.next) { this.plan = this.decide(f, o, dist); this.next = frame + (game.watch ? 10 + Math.random() * 20 : dif().think[0] + Math.random() * (dif().think[1] - dif().think[0])) | 0; } // thinks less often against a player (and attacks less recklessly)
+    if (frame >= this.next) { this.plan = this.decide(f, o, dist); this.next = frame + (dif().think[0] + Math.random() * (dif().think[1] - dif().think[0])) | 0; } // thinks less often against a player (and attacks less recklessly)
     if (isSpec(f) && (f.state === 'stand' || f.state === 'walk') && f.atkCD <= 0 && o.y <= 0 && dist < 220 && dist > 50 && ['guard', 'blockstun', 'stand', 'crouch', 'walk'].includes(o.state) && frame >= (this.grabCD || 0)
       && Math.random() < ((o.state === 'guard' || o.state === 'blockstun') ? 0.05 : 0.015) * (0.5 + smart())) { this.plan = { btn: 'lp', grab: true }; this.grabCD = frame + 120; this.next = frame + 12; } // (the grab: guarding doesn't stop it)
     const p = this.plan;
@@ -21833,9 +21833,9 @@ const KK_IDS = new Set(['kFlip', 'tAxe2', 'mSwing2']);
 // (loaded after frame-171.js; everything here wraps or replaces the CPU's plans, so the rules and the frame data stay as they were)
 
 // --- every level above Easy thinks a little sooner, guards and punishes more, and goes for combos more often (player vs CPU) ---
-Object.assign(DIFFS.medium, { react: [7, 15], block: 0.88, think: [26, 60], combo: 1.2, punish: 0.45 });
-Object.assign(DIFFS.hard, { react: [4, 9], block: 0.94, think: [12, 30], combo: 2.1, punish: 0.75 });
-Object.assign(DIFFS.hell, { react: [2, 5], block: 0.97, think: [8, 20], combo: 2.8, punish: 0.92 });
+Object.assign(DIFFS.medium, { react: [17, 26], block: 0.88, think: [30, 62], combo: 1.2, punish: 0.45 });
+Object.assign(DIFFS.hard, { react: [13, 19], block: 0.94, think: [22, 44], combo: 2.1, punish: 0.75 });
+Object.assign(DIFFS.hell, { react: [10, 15], block: 0.97, think: [18, 34], combo: 2.8, punish: 0.92 });
 CHARS.salary.cpuBlock = Math.max(CHARS.salary.cpuBlock || 0, 0.95); // (Tanaka guards: he is the one who answers first)
 
 // --- variety: the same technique is not chosen again and again (a CPU vs CPU fight shows what each fighter can do) ---
@@ -21982,7 +21982,7 @@ function tanakaForm(f, o, dist, r) {
     return base.apply(this, arguments); }; }
 
 // ---------- per-fighter CPU sharpness: how fast it thinks and reacts (1 = as before) — tuned so that, CPU vs CPU, every fighter holds his own ----------
-const CPU_SKILL = { salary: 1.6, alchemist: 1.5, psychic: 1.5 };
+const CPU_SKILL = {}; // (no fighter thinks faster than a person any more: reaction 10–26 frames by level)
 { const base = CPU.prototype.read; CPU.prototype.read = function (f, frame, o) { const k = CPU_SKILL[f.key] || 1, n0 = this.next, r0 = this.reactAt, o0 = this.threatKey; const out = base.apply(this, arguments);
     if (k !== 1) { if (this.next !== n0 && this.next > frame) this.next = frame + Math.max(4, Math.round((this.next - frame) / k)); if (this.reactAt !== r0 && this.reactAt > frame) this.reactAt = frame + Math.round((this.reactAt - frame) / k); }
     return out; }; }
@@ -22006,7 +22006,7 @@ function tanakaPunishRoute(f, o, dist, gap) {
         if (this.pnK !== k && gap > 0 && gap < 99) {
           const rt = Math.random() < P ? tanakaPunishRoute(f, o, dist, gap) : null; if (rt) { this.pnK = k; this.route = rt; return { ...EMPTY }; }
           const c = pickPunish(f, o, gap, dist); if (c) { this.pnK = k; if (Math.random() < P) { const out = { ...EMPTY }; this.punishWith(f, o, gap, dist, out); this.next = frame + 8; return out; } } } }
-      else if (o.move.startup >= 14 && !o.move.grab && this.jbK !== o.serial) { const left = (o.pre || 0) + o.move.startup - o.mf, j = normalInfo(f, 'lp', false);
+      else if (o.move.startup >= 14 && !o.move.grab && this.jbK !== o.serial && o.mf >= dif().react[1]) { /* (it has to see the blow first: after its reaction time) */ const left = (o.pre || 0) + o.move.startup - o.mf, j = normalInfo(f, 'lp', false);
         if (j && left > 0 && j.su + 2 <= left && j.reach + 22 >= dist && dist < 150) { this.jbK = o.serial; if (Math.random() < (f.key === 'salary' ? 0.85 : 0.5 * P)) { this.next = frame + 8; return { ...EMPTY, btn: 'lp' }; } } } }
     return base.apply(this, arguments); }; }
 
@@ -22037,6 +22037,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '全キャラ：技の硬直が長いほどダメージが大きくなる。超必殺技以外のすべてのコマンド（通常技・連携・技・ゴーレム・飛び道具）が、硬直0Fで元の55%、10Fで80%、20Fで105%、24F以上で115%のダメージになり、そこからさらに全員+25%（リラだけ+40%、テツは+25%から10%減、カッパ・ジェシーは10%減をさらにもう1回）。ガード時の削りも同じ割合。超必殺技はそのまま',
       'ガードゲージ：30%を切ると回復がとても遅くなり、少ないほどさらに遅い（0で通常の5%、30で通常速度。0から30まで約23秒。以前は約4秒）',
       'CPU対CPUは自動的に「地獄」の強さで戦う（自分で選んだ難易度の設定はそのまま）',
+      'CPUの反応と判断を人間の速さに：反応（相手の技を見てから動くまで）は、ふつう0.28〜0.43秒、むずかしい0.22〜0.32秒、地獄0.17〜0.25秒（かんたんは据え置き）。判断の間隔も長くし、田中・ホーエン・リラだけ特別に速い設定もやめた。発生の遅い技へのジャブ割り込みも、技を見てからになった',
       '追撃ボーナス（2回目の打ち上げ・バウンドで入る+26）を廃止',
       '田中：憑依にゲージは不要になり、クールダウンだけで呼べる（憑依中のコンボ中の切り替えはこれまで通り）。ゲージは超必殺技に使える',
       '田中：憑依ゲージ（クールダウン表示）が、ラウンド勝利の丸印と重ならないよう位置をずらした'

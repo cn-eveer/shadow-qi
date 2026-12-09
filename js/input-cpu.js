@@ -427,7 +427,7 @@ class CPU {
         this.threatKey = th.key;
         // already guarding (in guard stun, just out of it, or holding guard while behind): the next blow of their string or pressure is guarded at once
         const onGuard = f.state === 'blockstun' || frame - (this.blockT ?? -99) <= 20 || frame < (this.guardUntil || 0);
-        this.reactAt = onGuard ? frame : frame + (game.watch ? 3 + Math.random() * 5 : dif().react[0] + Math.random() * (dif().react[1] - dif().react[0])) | 0; // reacts later against a player
+        this.reactAt = onGuard ? frame : frame + (dif().react[0] + Math.random() * (dif().react[1] - dif().react[0])) | 0; // (human speed at every level — CPU vs CPU plays at 地獄) // reacts later against a player
         const r = Math.random(), jumpProj = game.watch ? 0.7 : 0.85, blockP = Math.max(onGuard ? guardP() : game.watch ? 0.62 : dif().block, f.ch.cpuBlock || 0, th.kind === 'proj' && o.golem ? 0.85 : 0); // (Hohen's stones: guard them) // (more defensive: guards most attacks) // watching: a little less perfect defense, so more combos land
         const duckable = th.kind === 'high' && !(isSpec(o) && o.move && !o.move.normal && !o.move.inString); // (Kuro's, Tetsu's and Mei's techniques can't be ducked)
         this.def = (duckable && !onGuard && r < 0.3) ? 'duck' : r < blockP ? 'block' : (th.kind === 'proj' && r < jumpProj) ? 'jump' : (th.kind === 'air' && !N && r < 0.72) ? 'dp' : (th.kind === 'air' && r < 0.88) ? 'aa' : 'none';
@@ -468,7 +468,7 @@ class CPU {
       this.wakeWait = null; if (dist < 115 && Math.random() < (game.watch ? 0.7 : 0.55)) { out.btn = 'lp'; return out; } }
     if (actionable && !th && o.state === 'attack' && o.move && dist < 140 && o.mf <= o.move.startup && Math.random() < 0.5) { out.h = -gdir; if (isLowAtk(o)) out.down = true; return out; } // they're starting something nearby: guard first
     if (frame < this.chargeUntil && f.meter < 100 && actionable && !th) { out.charge = true; return out; }
-    if (frame >= this.next) { this.plan = this.decide(f, o, dist); this.next = frame + (game.watch ? 10 + Math.random() * 20 : dif().think[0] + Math.random() * (dif().think[1] - dif().think[0])) | 0; } // thinks less often against a player (and attacks less recklessly)
+    if (frame >= this.next) { this.plan = this.decide(f, o, dist); this.next = frame + (dif().think[0] + Math.random() * (dif().think[1] - dif().think[0])) | 0; } // thinks less often against a player (and attacks less recklessly)
     if (isSpec(f) && (f.state === 'stand' || f.state === 'walk') && f.atkCD <= 0 && o.y <= 0 && dist < 220 && dist > 50 && ['guard', 'blockstun', 'stand', 'crouch', 'walk'].includes(o.state) && frame >= (this.grabCD || 0)
       && Math.random() < ((o.state === 'guard' || o.state === 'blockstun') ? 0.05 : 0.015) * (0.5 + smart())) { this.plan = { btn: 'lp', grab: true }; this.grabCD = frame + 120; this.next = frame + 12; } // (the grab: guarding doesn't stop it)
     const p = this.plan;

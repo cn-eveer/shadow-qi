@@ -2,9 +2,9 @@
 // (loaded after frame-171.js; everything here wraps or replaces the CPU's plans, so the rules and the frame data stay as they were)
 
 // --- every level above Easy thinks a little sooner, guards and punishes more, and goes for combos more often (player vs CPU) ---
-Object.assign(DIFFS.medium, { react: [7, 15], block: 0.88, think: [26, 60], combo: 1.2, punish: 0.45 });
-Object.assign(DIFFS.hard, { react: [4, 9], block: 0.94, think: [12, 30], combo: 2.1, punish: 0.75 });
-Object.assign(DIFFS.hell, { react: [2, 5], block: 0.97, think: [8, 20], combo: 2.8, punish: 0.92 });
+Object.assign(DIFFS.medium, { react: [17, 26], block: 0.88, think: [30, 62], combo: 1.2, punish: 0.45 });
+Object.assign(DIFFS.hard, { react: [13, 19], block: 0.94, think: [22, 44], combo: 2.1, punish: 0.75 });
+Object.assign(DIFFS.hell, { react: [10, 15], block: 0.97, think: [18, 34], combo: 2.8, punish: 0.92 });
 CHARS.salary.cpuBlock = Math.max(CHARS.salary.cpuBlock || 0, 0.95); // (Tanaka guards: he is the one who answers first)
 
 // --- variety: the same technique is not chosen again and again (a CPU vs CPU fight shows what each fighter can do) ---
@@ -151,7 +151,7 @@ function tanakaForm(f, o, dist, r) {
     return base.apply(this, arguments); }; }
 
 // ---------- per-fighter CPU sharpness: how fast it thinks and reacts (1 = as before) — tuned so that, CPU vs CPU, every fighter holds his own ----------
-const CPU_SKILL = { salary: 1.6, alchemist: 1.5, psychic: 1.5 };
+const CPU_SKILL = {}; // (no fighter thinks faster than a person any more: reaction 10–26 frames by level)
 { const base = CPU.prototype.read; CPU.prototype.read = function (f, frame, o) { const k = CPU_SKILL[f.key] || 1, n0 = this.next, r0 = this.reactAt, o0 = this.threatKey; const out = base.apply(this, arguments);
     if (k !== 1) { if (this.next !== n0 && this.next > frame) this.next = frame + Math.max(4, Math.round((this.next - frame) / k)); if (this.reactAt !== r0 && this.reactAt > frame) this.reactAt = frame + Math.round((this.reactAt - frame) / k); }
     return out; }; }
@@ -175,7 +175,7 @@ function tanakaPunishRoute(f, o, dist, gap) {
         if (this.pnK !== k && gap > 0 && gap < 99) {
           const rt = Math.random() < P ? tanakaPunishRoute(f, o, dist, gap) : null; if (rt) { this.pnK = k; this.route = rt; return { ...EMPTY }; }
           const c = pickPunish(f, o, gap, dist); if (c) { this.pnK = k; if (Math.random() < P) { const out = { ...EMPTY }; this.punishWith(f, o, gap, dist, out); this.next = frame + 8; return out; } } } }
-      else if (o.move.startup >= 14 && !o.move.grab && this.jbK !== o.serial) { const left = (o.pre || 0) + o.move.startup - o.mf, j = normalInfo(f, 'lp', false);
+      else if (o.move.startup >= 14 && !o.move.grab && this.jbK !== o.serial && o.mf >= dif().react[1]) { /* (it has to see the blow first: after its reaction time) */ const left = (o.pre || 0) + o.move.startup - o.mf, j = normalInfo(f, 'lp', false);
         if (j && left > 0 && j.su + 2 <= left && j.reach + 22 >= dist && dist < 150) { this.jbK = o.serial; if (Math.random() < (f.key === 'salary' ? 0.85 : 0.5 * P)) { this.next = frame + 8; return { ...EMPTY, btn: 'lp' }; } } } }
     return base.apply(this, arguments); }; }
 
