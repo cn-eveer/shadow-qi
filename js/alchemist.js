@@ -393,6 +393,10 @@ function golemDamage(f, n, x, y) { // the golem takes a hit; at zero health it c
   g.hp = Math.max(0, g.hp - n); g.flash = 5; sfx('hitH'); sparks(x, y, 'hit');
   if (g.hp <= 0) golemBreak(f, L('GOLEM DOWN!', 'ゴーレム撃破！'));
 }
+// Overlap rule: a blow that would land on the alchemist AND his golem at once goes only into the golem, at double damage; he just reels (hit-stun, no damage) and can't attack meanwhile
+const GOLEM_COVER_MUL = 2, GOLEM_COVER_STUN = 18;
+function golemCovers(f, box) { const g = f.golem; if (!g || g.broken || g.hidden || ['knock', 'down', 'ko', 'stunned', 'gbreak'].includes(f.state)) return false; const hu = hurtbox(f, false, false); return !!hu && overlap(box, golemBox(g)) && overlap(box, hu); }
+function golemCoverStun(f) { if (f.state !== 'hitstun') setState(f, 'hitstun'); f.stun = Math.max(f.stun || 0, GOLEM_COVER_STUN); f.vx = 0; f.crouchHit = false; f.move = null; }
 function golemTakeHits(f, o) { // the opponent's attacks can hit the golem too (it stands in the way of blows meant for him)
   const g = f.golem, gb = golemBox(g);
   if (o.state === 'attack' && o.move && o.move.hitbox && o.mf > o.move.startup && o.mf <= o.move.startup + (o.move.active || 1) && !g.seen['m' + o.serial]) {
@@ -401,13 +405,14 @@ function golemTakeHits(f, o) { // the opponent's attacks can hit the golem too (
   for (const p of projs) {
     if (p.owner !== o || p.dead || g.seen['p' + p.id] || !(p.h || p.dmg) || p.type === 'decoy' || p.type === 'guardShadow') continue;
     const sa = g.act && GOLEM_ACT[g.act.kind]; if (sa && sa.shield && g.act.t >= sa.su - 4 && g.act.t <= sa.su + sa.ac + 4 && overlap(projBox(p), { x0: Math.min(g.x, g.x + g.facing * 90), x1: Math.max(g.x, g.x + g.facing * 90), y0: 0, y1: 160 })) { g.seen['p' + p.id] = 1; if (!p.pierce && p.type !== 'beam' && p.type !== 'flame') p.dead = true; sparks(p.x, GROUND - p.y, 'block'); sfx('block'); continue; } // (the shield stops shots)
-    if (overlap(projBox(p), gb)) { g.seen['p' + p.id] = 1; golemDamage(f, Math.round(((p.h && p.h.dmg) || p.dmg || 15) * (o.ch.dmgMul || 1)), p.x, GROUND - p.y); if (!p.pierce && !p.hold && p.type !== 'beam' && p.type !== 'flame') p.dead = true; }
+    if (overlap(projBox(p), gb)) { g.seen['p' + p.id] = 1; const both = golemCovers(f, projBox(p)); golemDamage(f, Math.round(((p.h && p.h.dmg) || p.dmg || 15) * (o.ch.dmgMul || 1) * (both ? GOLEM_COVER_MUL : 1)), p.x, GROUND - p.y); if (both) golemCoverStun(f); if (!p.pierce && !p.hold && p.type !== 'beam' && p.type !== 'flame') p.dead = true; }
   }
 }
+let golemCalling = false;
 function golemHit(f, o, h, hb, hu) { // resolved as if the golem were the attacker: its side decides the guard
   h = { ...h, push: 0.001, bpush: 0.001, lastPush: 0.001, kdVx: 0.001 }; // (the golem never pushes or pulls them: its blows land where they stand — a tiny value, 0 would mean the default)
   const g = f.golem, sv = [f.x, f.facing, f.vx, f.serial, f.kb]; f.x = g.x; f.facing = g.facing; f.serial = g.act ? g.act.id : ++serial;
-  let res; try { res = applyHit(f, o, h, Math.sign(o.x - g.x) || g.facing, hb, hu); } finally { [f.x, f.facing, f.vx, f.serial, f.kb] = sv; } // (the wall pushes the attacker back: not the alchemist, when it's the golem that hit)
+  let res; golemCalling = true; try { res = applyHit(f, o, h, Math.sign(o.x - g.x) || g.facing, hb, hu); } finally { golemCalling = false; [f.x, f.facing, f.vx, f.serial, f.kb] = sv; } // (the wall pushes the attacker back: not the alchemist, when it's the golem that hit)
   if (res && o.state !== 'ko') { o.vx = 0; o.kb = 0; } // (nothing carries them sideways)
   return res;
 }
@@ -980,4 +985,18 @@ DEMOS.alchemist = [...ALCHEMIST_DEMOS, ...FUSED_ROUTES]; COMBO_SET.alchemist = A
       else if (!fin) h = { ...h, stun: Math.max(MIN_HITSTUN, left + (heavy ? 3 : 5)), bstun: Math.min(h.bstun != null ? h.bstun : 99, Math.max(4, left + STRING_GUARD_MAX)) };
     }
     return base.call(this, f, o, h, hb, hu);
+  }; }
+
+// the redirect itself: a melee blow whose box reaches both him and the golem hurts only the golem (once per blow; if the golem already took its normal hit this frame, the rest is added so it totals double)
+{ const base = applyHit; applyHit = function (a, d, h, side, hb, hu) {
+    if (!golemCalling && d.key === 'alchemist' && d.golem && a !== d && !h.proj && !h.superHit && !h.grab && a.move && !a.move.super && !a.move.grab && a.state === 'attack') {
+      const mv = a.move, fresh = mv.dbgBoxMf != null && mv.dbgBoxMf >= a.mf - 1, boxes = fresh && mv.dbgParts ? mv.dbgParts : [fresh && mv.dbgBox ? mv.dbgBox : hb];
+      if (boxes.some(b => golemCovers(d, b)) || golemCovers(d, hb)) {
+        const g = d.golem, n = Math.round((h.dmg || mv.dmg || 20) * (a.ch.dmgMul || 1)), key = 'm' + a.serial, done = g.seen[key];
+        g.seen[key] = 1; golemDamage(d, done ? Math.round(n * (GOLEM_COVER_MUL - 1)) : Math.round(n * GOLEM_COVER_MUL), g.x, GROUND - 90 - g.y);
+        golemCoverStun(d); game.freeze = Math.max(game.freeze, h.hitstop || 4);
+        return 'hit';
+      }
+    }
+    return base.apply(this, arguments);
   }; }

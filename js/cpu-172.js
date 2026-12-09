@@ -190,5 +190,36 @@ function tanakaPunishRoute(f, o, dist, gap) {
   for (const d of DEMOS.salary || []) { if (!d.steps || !calls(d) || /^19\. Overtime|Avalanche|Express/.test(d.name) || d.taGated) continue;
     d.taGated = true; const ok = d.cpuOK; d.cpuNeed = 0; d.cpuOK = (f, k, dist) => (!!f.taMode || !(f.taCD > 0)) && !(f.kAwake > 0) && (!ok || ok(f, k, dist)); } }
 
+// ---------- Kuro's CPU: patient and defensive — he waits for a real opening instead of throwing blows, and answers a committed blow with the armored Desperation Tackle (a winning trade) ----------
+// (a real opening: they are reeling, down, recovering or landing, or still stuck in the recovery of a blow that missed / was guarded; anything else, he holds his ground)
+const kVuln = o => { const s = o.state; if (['hitstun', 'blockstun', 'knock', 'down', 'stunned', 'gbreak', 'recover', 'land'].includes(s)) return true; return s === 'attack' && !!o.move && o.move.startup < 900 && o.mf > o.move.startup + (o.move.active || 0) && busyLeft(o) >= 8; };
+const KURO_PASSIVE = true, KURO_TRADE = true;
+const KURO_SAFE_P = 0.85, KURO_UNSAFE_P = 0.35;
+const KURO_TRADE_P = { easy: 0.15, medium: 0.4, hard: 0.6, hell: 0.75 }, KURO_POKE_P = 0.1;
+{ const base = CPU.prototype.read; CPU.prototype.read = function (f, frame, o) {
+    if (KURO_TRADE && f.key === 'ninja' && isSpec(f) && o && o !== f && f.y <= 0 && o.y <= 0 && f.atkCD <= 0 && !this.route
+        && (f.state === 'stand' || f.state === 'crouch' || f.state === 'guard' || f.state === 'walk') && f.guard >= TACKLE_GUARD + 15
+        && o.state === 'attack' && o.move && o.move.startup < 900 && o.move.hitbox && !o.move.proj && !o.move.grab && !o.move.super && this.tkK !== o.serial) {
+      const dist = Math.abs(o.x - f.x), left = (o.pre || 0) + o.move.startup - o.mf, tkSu = 14; // (the tackle's armor covers frames 1–21: it has to be on before their blow lands, and still be covering when it does)
+      if (dist < 250 && left >= 2 && left <= 17 && o.mf >= (dif().react[0] || 0)) { this.tkK = o.serial; if (Math.random() < (game.watch ? 0.8 : KURO_TRADE_P[game.diff] || 0.4)) { this.next = frame + 10; return { ...EMPTY, btn: 'hp', sup: true, down: true }; } } }
+    return base.apply(this, arguments); }; }
+{ const base = CPU.prototype.decide; CPU.prototype.decide = function (f, o, dist) {
+    if (!KURO_PASSIVE || !(f.key === 'ninja' && isSpec(f)) || !o || this.route) return base.apply(this, arguments);
+    const had = this.route, out = base.apply(this, arguments), open = kVuln(o);
+    if (open) return out; // (a real opening: as before)
+    if (this.route) return out; // (a combo route he has already set up goes ahead)
+    const r = Math.random(), j = normalInfo(f, 'lp', false), poke = j && j.reach + 22 >= dist && dist < 140 && r < KURO_POKE_P;
+    if (poke) return { btn: Math.random() < 0.5 ? 'lp' : 'lk' }; // (the odd quick poke from close range, nothing that can be punished)
+    if (out && out.sup && !out.down && Math.random() < 0.35) return out; // (the bar still goes on the supers now and then)
+    if (out && (out.chargeMP != null)) return out;
+    if (out && !out.dash && !out.jump && !out.btn && !out.sup) return out; // (plain walking / waiting)
+    if (out && out.btn && !out.ff && !out.bb && !out.bf && !out.dash && !out.jump && !out.sup && !(out.dir === 'd' && out.btn[0] === 'h') && Math.random() < KURO_SAFE_P) return out; // (his quick normals and strings: only some of them go out)
+    // everything else — dashes, jumps, techniques, strings, launchers — is not thrown out: he holds a range outside their reach and guards
+    const Rr = Math.min(210, Math.max(150, ...['lp', 'hp', 'lk', 'hk'].map(b => (normalInfo(o, b, false) || {}).reach || 0)) + 25);
+    if (dist > Rr + 110 || Math.random() < KURO_UNSAFE_P) return out; // (far away nothing can hit him: the approach, the fireballs and the charging of MP are as before)
+    if (dist < Rr + 90) return r < 0.06 ? { walk: -1 } : r < 0.14 ? { walk: 1 } : {}; // (he stands and guards: backing off only gives them the corner)
+    return r < 0.55 ? { walk: 1 } : {};
+  }; }
+
 // ---------- CPU vs CPU always plays at 地獄 (hell): while a watch match is on, the difficulty reads as hell; the player's own choice (menu, saved setting) is untouched ----------
 { let saved = game.diff; Object.defineProperty(game, 'diff', { configurable: true, enumerable: true, get() { return game.watch && game.mode !== 'menu' ? 'hell' : saved; }, set(v) { saved = v; } }); }

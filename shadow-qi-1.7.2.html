@@ -14352,6 +14352,10 @@ function golemDamage(f, n, x, y) { // the golem takes a hit; at zero health it c
   g.hp = Math.max(0, g.hp - n); g.flash = 5; sfx('hitH'); sparks(x, y, 'hit');
   if (g.hp <= 0) golemBreak(f, L('GOLEM DOWN!', 'ゴーレム撃破！'));
 }
+// Overlap rule: a blow that would land on the alchemist AND his golem at once goes only into the golem, at double damage; he just reels (hit-stun, no damage) and can't attack meanwhile
+const GOLEM_COVER_MUL = 2, GOLEM_COVER_STUN = 18;
+function golemCovers(f, box) { const g = f.golem; if (!g || g.broken || g.hidden || ['knock', 'down', 'ko', 'stunned', 'gbreak'].includes(f.state)) return false; const hu = hurtbox(f, false, false); return !!hu && overlap(box, golemBox(g)) && overlap(box, hu); }
+function golemCoverStun(f) { if (f.state !== 'hitstun') setState(f, 'hitstun'); f.stun = Math.max(f.stun || 0, GOLEM_COVER_STUN); f.vx = 0; f.crouchHit = false; f.move = null; }
 function golemTakeHits(f, o) { // the opponent's attacks can hit the golem too (it stands in the way of blows meant for him)
   const g = f.golem, gb = golemBox(g);
   if (o.state === 'attack' && o.move && o.move.hitbox && o.mf > o.move.startup && o.mf <= o.move.startup + (o.move.active || 1) && !g.seen['m' + o.serial]) {
@@ -14360,13 +14364,14 @@ function golemTakeHits(f, o) { // the opponent's attacks can hit the golem too (
   for (const p of projs) {
     if (p.owner !== o || p.dead || g.seen['p' + p.id] || !(p.h || p.dmg) || p.type === 'decoy' || p.type === 'guardShadow') continue;
     const sa = g.act && GOLEM_ACT[g.act.kind]; if (sa && sa.shield && g.act.t >= sa.su - 4 && g.act.t <= sa.su + sa.ac + 4 && overlap(projBox(p), { x0: Math.min(g.x, g.x + g.facing * 90), x1: Math.max(g.x, g.x + g.facing * 90), y0: 0, y1: 160 })) { g.seen['p' + p.id] = 1; if (!p.pierce && p.type !== 'beam' && p.type !== 'flame') p.dead = true; sparks(p.x, GROUND - p.y, 'block'); sfx('block'); continue; } // (the shield stops shots)
-    if (overlap(projBox(p), gb)) { g.seen['p' + p.id] = 1; golemDamage(f, Math.round(((p.h && p.h.dmg) || p.dmg || 15) * (o.ch.dmgMul || 1)), p.x, GROUND - p.y); if (!p.pierce && !p.hold && p.type !== 'beam' && p.type !== 'flame') p.dead = true; }
+    if (overlap(projBox(p), gb)) { g.seen['p' + p.id] = 1; const both = golemCovers(f, projBox(p)); golemDamage(f, Math.round(((p.h && p.h.dmg) || p.dmg || 15) * (o.ch.dmgMul || 1) * (both ? GOLEM_COVER_MUL : 1)), p.x, GROUND - p.y); if (both) golemCoverStun(f); if (!p.pierce && !p.hold && p.type !== 'beam' && p.type !== 'flame') p.dead = true; }
   }
 }
+let golemCalling = false;
 function golemHit(f, o, h, hb, hu) { // resolved as if the golem were the attacker: its side decides the guard
   h = { ...h, push: 0.001, bpush: 0.001, lastPush: 0.001, kdVx: 0.001 }; // (the golem never pushes or pulls them: its blows land where they stand — a tiny value, 0 would mean the default)
   const g = f.golem, sv = [f.x, f.facing, f.vx, f.serial, f.kb]; f.x = g.x; f.facing = g.facing; f.serial = g.act ? g.act.id : ++serial;
-  let res; try { res = applyHit(f, o, h, Math.sign(o.x - g.x) || g.facing, hb, hu); } finally { [f.x, f.facing, f.vx, f.serial, f.kb] = sv; } // (the wall pushes the attacker back: not the alchemist, when it's the golem that hit)
+  let res; golemCalling = true; try { res = applyHit(f, o, h, Math.sign(o.x - g.x) || g.facing, hb, hu); } finally { golemCalling = false; [f.x, f.facing, f.vx, f.serial, f.kb] = sv; } // (the wall pushes the attacker back: not the alchemist, when it's the golem that hit)
   if (res && o.state !== 'ko') { o.vx = 0; o.kb = 0; } // (nothing carries them sideways)
   return res;
 }
@@ -14939,6 +14944,20 @@ DEMOS.alchemist = [...ALCHEMIST_DEMOS, ...FUSED_ROUTES]; COMBO_SET.alchemist = A
       else if (!fin) h = { ...h, stun: Math.max(MIN_HITSTUN, left + (heavy ? 3 : 5)), bstun: Math.min(h.bstun != null ? h.bstun : 99, Math.max(4, left + STRING_GUARD_MAX)) };
     }
     return base.call(this, f, o, h, hb, hu);
+  }; }
+
+// the redirect itself: a melee blow whose box reaches both him and the golem hurts only the golem (once per blow; if the golem already took its normal hit this frame, the rest is added so it totals double)
+{ const base = applyHit; applyHit = function (a, d, h, side, hb, hu) {
+    if (!golemCalling && d.key === 'alchemist' && d.golem && a !== d && !h.proj && !h.superHit && !h.grab && a.move && !a.move.super && !a.move.grab && a.state === 'attack') {
+      const mv = a.move, fresh = mv.dbgBoxMf != null && mv.dbgBoxMf >= a.mf - 1, boxes = fresh && mv.dbgParts ? mv.dbgParts : [fresh && mv.dbgBox ? mv.dbgBox : hb];
+      if (boxes.some(b => golemCovers(d, b)) || golemCovers(d, hb)) {
+        const g = d.golem, n = Math.round((h.dmg || mv.dmg || 20) * (a.ch.dmgMul || 1)), key = 'm' + a.serial, done = g.seen[key];
+        g.seen[key] = 1; golemDamage(d, done ? Math.round(n * (GOLEM_COVER_MUL - 1)) : Math.round(n * GOLEM_COVER_MUL), g.x, GROUND - 90 - g.y);
+        golemCoverStun(d); game.freeze = Math.max(game.freeze, h.hitstop || 4);
+        return 'hit';
+      }
+    }
+    return base.apply(this, arguments);
   }; }
 
 </script>
@@ -22031,6 +22050,37 @@ function tanakaPunishRoute(f, o, dist, gap) {
   for (const d of DEMOS.salary || []) { if (!d.steps || !calls(d) || /^19\. Overtime|Avalanche|Express/.test(d.name) || d.taGated) continue;
     d.taGated = true; const ok = d.cpuOK; d.cpuNeed = 0; d.cpuOK = (f, k, dist) => (!!f.taMode || !(f.taCD > 0)) && !(f.kAwake > 0) && (!ok || ok(f, k, dist)); } }
 
+// ---------- Kuro's CPU: patient and defensive — he waits for a real opening instead of throwing blows, and answers a committed blow with the armored Desperation Tackle (a winning trade) ----------
+// (a real opening: they are reeling, down, recovering or landing, or still stuck in the recovery of a blow that missed / was guarded; anything else, he holds his ground)
+const kVuln = o => { const s = o.state; if (['hitstun', 'blockstun', 'knock', 'down', 'stunned', 'gbreak', 'recover', 'land'].includes(s)) return true; return s === 'attack' && !!o.move && o.move.startup < 900 && o.mf > o.move.startup + (o.move.active || 0) && busyLeft(o) >= 8; };
+const KURO_PASSIVE = true, KURO_TRADE = true;
+const KURO_SAFE_P = 0.85, KURO_UNSAFE_P = 0.35;
+const KURO_TRADE_P = { easy: 0.15, medium: 0.4, hard: 0.6, hell: 0.75 }, KURO_POKE_P = 0.1;
+{ const base = CPU.prototype.read; CPU.prototype.read = function (f, frame, o) {
+    if (KURO_TRADE && f.key === 'ninja' && isSpec(f) && o && o !== f && f.y <= 0 && o.y <= 0 && f.atkCD <= 0 && !this.route
+        && (f.state === 'stand' || f.state === 'crouch' || f.state === 'guard' || f.state === 'walk') && f.guard >= TACKLE_GUARD + 15
+        && o.state === 'attack' && o.move && o.move.startup < 900 && o.move.hitbox && !o.move.proj && !o.move.grab && !o.move.super && this.tkK !== o.serial) {
+      const dist = Math.abs(o.x - f.x), left = (o.pre || 0) + o.move.startup - o.mf, tkSu = 14; // (the tackle's armor covers frames 1–21: it has to be on before their blow lands, and still be covering when it does)
+      if (dist < 250 && left >= 2 && left <= 17 && o.mf >= (dif().react[0] || 0)) { this.tkK = o.serial; if (Math.random() < (game.watch ? 0.8 : KURO_TRADE_P[game.diff] || 0.4)) { this.next = frame + 10; return { ...EMPTY, btn: 'hp', sup: true, down: true }; } } }
+    return base.apply(this, arguments); }; }
+{ const base = CPU.prototype.decide; CPU.prototype.decide = function (f, o, dist) {
+    if (!KURO_PASSIVE || !(f.key === 'ninja' && isSpec(f)) || !o || this.route) return base.apply(this, arguments);
+    const had = this.route, out = base.apply(this, arguments), open = kVuln(o);
+    if (open) return out; // (a real opening: as before)
+    if (this.route) return out; // (a combo route he has already set up goes ahead)
+    const r = Math.random(), j = normalInfo(f, 'lp', false), poke = j && j.reach + 22 >= dist && dist < 140 && r < KURO_POKE_P;
+    if (poke) return { btn: Math.random() < 0.5 ? 'lp' : 'lk' }; // (the odd quick poke from close range, nothing that can be punished)
+    if (out && out.sup && !out.down && Math.random() < 0.35) return out; // (the bar still goes on the supers now and then)
+    if (out && (out.chargeMP != null)) return out;
+    if (out && !out.dash && !out.jump && !out.btn && !out.sup) return out; // (plain walking / waiting)
+    if (out && out.btn && !out.ff && !out.bb && !out.bf && !out.dash && !out.jump && !out.sup && !(out.dir === 'd' && out.btn[0] === 'h') && Math.random() < KURO_SAFE_P) return out; // (his quick normals and strings: only some of them go out)
+    // everything else — dashes, jumps, techniques, strings, launchers — is not thrown out: he holds a range outside their reach and guards
+    const Rr = Math.min(210, Math.max(150, ...['lp', 'hp', 'lk', 'hk'].map(b => (normalInfo(o, b, false) || {}).reach || 0)) + 25);
+    if (dist > Rr + 110 || Math.random() < KURO_UNSAFE_P) return out; // (far away nothing can hit him: the approach, the fireballs and the charging of MP are as before)
+    if (dist < Rr + 90) return r < 0.06 ? { walk: -1 } : r < 0.14 ? { walk: 1 } : {}; // (he stands and guards: backing off only gives them the corner)
+    return r < 0.55 ? { walk: 1 } : {};
+  }; }
+
 // ---------- CPU vs CPU always plays at 地獄 (hell): while a watch match is on, the difficulty reads as hell; the player's own choice (menu, saved setting) is untouched ----------
 { let saved = game.diff; Object.defineProperty(game, 'diff', { configurable: true, enumerable: true, get() { return game.watch && game.mode !== 'menu' ? 'hell' : saved; }, set(v) { saved = v; } }); }
 
@@ -22053,7 +22103,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '追撃ボーナス（2回目の打ち上げ・バウンドで入る+26）を廃止',
       '田中：憑依にゲージは不要になり、クールダウンだけで呼べる（憑依中のコンボ中の切り替えはこれまで通り）。ゲージは超必殺技に使える',
       '田中：与えるダメージを、通常時は80%、天使憑依中は通常どおり（以前は90%）、悪魔憑依中は120%（以前は130%）に。超必殺技は変わらず',
-      '田中：憑依ゲージ（クールダウン表示）が、ラウンド勝利の丸印と重ならないよう位置をずらした'
+      '田中：憑依ゲージ（クールダウン表示）が、ラウンド勝利の丸印と重ならないよう位置をずらした',
+      'ホーエン：相手の攻撃がホーエン本人とゴーレムの両方に当たる位置では、ダメージはゴーレムだけが2倍で受け、ホーエンは食らいモーション（ダメージなし）になって、その間は攻撃できない'
     ] },
     { g: '連携', items: [
       'U,U,I（3段目のI）は打ち上げずノックバックのみ。K,K（クロ・テツ・メイ）はバウンドせずダウンのみ。ホーエンのU,U,Iはゴーレムのアッパー（ノックバックのみ）'
@@ -22069,6 +22120,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '田中：CPUは天使・悪魔の憑依を、打ち上げ・バウンド中のコンボの途中でだけ切り替える（ガード中や通常のヒット中、コンボの外では呼ばない）。打ち上げ2回・バウンド2回、条件が合えば3回。打ち上げ技（残業アッパー、カバン叩き、カバン振り）から始まるコンボを追加',
       '田中：クールダウンが明けていれば、始めるコンボは必ず憑依を切り替えるコンボ（天使→悪魔、悪魔→天使など）。相手の技の空振りやスタンの隙、ジャブが当たった時に優先して使い、憑依はこのコンボのために温存する',
       '田中：憑依中は形態ごとの技を間合いに合わせて使う',
+      'クロ：CPUが受け身・防御重視に。相手に隙（食らい中・ダウン・技の硬直中・空振りの後）がない時は安易に技を出さず、間合いの外で立ってガードして待つ。相手が大技を振ってきたら、アーマー付きの捨て身タックル（ガードゲージ消費）を合わせて相打ち勝ちを狙う',
       'CPU：1.7.1の新しい発生・硬直のデータを読むようになった（田中のUを15Fと思い込んでいた）。ガードした後・空振りされた後に相手の硬直が残っていれば、間に合う最も強い技で確実に反撃する（田中はクールダウンが明けていれば↓I始動の憑依切り替えコンボ）。田中は相手の発生の遅い大技が見えたら、ガードせずに素早いジャブで先に当て、そのまま追撃する',
       'CPU同士の対戦：考える間隔と反応を速くし、コンボ狙いを増やした。田中・ホーエン・リラは判断をさらに速く。田中はカウンターヒットからも憑依切り替えコンボを狙い、ガードを固くした'
     ] },
