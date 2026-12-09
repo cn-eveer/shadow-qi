@@ -29,6 +29,32 @@ for (const d of DEMOS.salary || []) {
   else if (/Angel Possession|Devil Possession/.test(n)) { const m = /Angel/.test(n) ? 'angel' : 'devil'; d.cpuNeed = f => (f.taMode === m ? 0 : f.hp < 350 ? 100 : 200); }
   else if (/^19\. Overtime|Avalanche|Express|into Express/.test(n)) d.cpuNeed = d.aMeter; // (the supers keep their price)
 }
+// launcher-start combos that change possession in the middle (every step lands: found by search): 2 bounces for one bar, 3 for two
+for (const d of DEMOS.salary || []) if (/Mid-combo/.test(d.name)) d.bounce = /Normal → Angel → Devil/.test(d.name) ? 3 : 2;
+{ const T = { '↓+I': { btn: 'hp', down: true }, '→→+J': { btn: 'lk', ff: true }, '→→+I': { btn: 'hp', ff: true }, '←←+I': { btn: 'hp', bb: true }, '←←+K': { btn: 'hk', bb: true }, I: { btn: 'hp' } };
+  const lab = k => k.replace('↓+I', '↓ + I').replace('→→+', '→ → + ').replace('←←+', '← ← + '), A = k => [k, 'air'], C = k => [k, 'cancel'], St = k => [k, 'start'];
+  const mk = (name, ja, bounce, need, ok, rng, seq) => { const d = { name, cpu: { min: rng[0], max: rng[1], meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300, bounce, cpuNeed: need, cpuOK: ok, note: name, steps: seq.map(([k, w]) => S(lab(k), w, { ...T[k] })) };
+    DEMOS.salary.push(d); JA_DEMO[name] = { n: ja, tail: '', note: ja }; return d; };
+  const notA = f => f.taMode !== 'angel', notD = f => f.taMode !== 'devil', up = [0, 95], dash = [150, 330], sw = [0, 105];
+  mk('Launch: Overtime Uppercut, slide, angel (2 bounces)', '打ち上げ→スライド→天使憑依（バウンド2回）', 2, 100, notA, up, [St('↓+I'), C('→→+J'), C('←←+I'), A('I'), C('→→+J'), A('↓+I')]);
+  mk('Launch: Overtime Uppercut, slide, devil (2 bounces)', '打ち上げ→スライド→悪魔憑依（バウンド2回）', 2, 100, notD, up, [St('↓+I'), C('→→+J'), C('←←+K'), A('I'), C('→→+I'), A('↓+I')]);
+  mk('Launch: Briefcase Smash, slide, angel (2 bounces)', 'カバン叩き→スライド→天使憑依（バウンド2回）', 2, 100, notA, dash, [St('→→+I'), C('→→+J'), C('←←+I'), A('I'), C('→→+J'), A('↓+I')]);
+  mk('Launch: Briefcase Smash, slide, devil (2 bounces)', 'カバン叩き→スライド→悪魔憑依（バウンド2回）', 2, 100, notD, dash, [St('→→+I'), C('→→+J'), C('←←+K'), A('I'), C('→→+I'), A('↓+I')]);
+  mk('Launch: Briefcase Swing, smash, slide, angel (2 bounces)', 'カバン振り→カバン叩き→スライド→天使憑依（バウンド2回）', 2, 100, notA, sw, [St('I'), C('→→+I'), C('→→+J'), C('←←+I'), A('I'), C('→→+J'), A('↓+I')]);
+  mk('Launch: Briefcase Swing, smash, slide, devil (2 bounces)', 'カバン振り→カバン叩き→スライド→悪魔憑依（バウンド2回）', 2, 100, notD, sw, [St('I'), C('→→+I'), C('→→+J'), C('←←+K'), A('I'), C('→→+I'), A('↓+I')]);
+  mk('Launch: Overtime Uppercut, angel then devil (3 bounces)', '打ち上げ→天使→悪魔憑依（バウンド3回）', 3, 200, notA, up, [St('↓+I'), C('→→+J'), C('←←+I'), A('I'), C('→→+J'), C('←←+K'), A('I'), C('→→+I'), A('↓+I')]);
+  mk('Launch: Overtime Uppercut, devil then angel (3 bounces)', '打ち上げ→悪魔→天使憑依（バウンド3回）', 3, 200, notD, up, [St('↓+I'), C('→→+J'), C('←←+K'), A('I'), C('→→+I'), C('←←+I'), A('I'), C('→→+J'), A('↓+I')]);
+  mk('Launch: Briefcase Smash, angel then devil (3 bounces)', 'カバン叩き→天使→悪魔憑依（バウンド3回）', 3, 200, notA, dash, [St('→→+I'), C('→→+J'), C('←←+I'), A('I'), C('→→+J'), C('←←+K'), A('I'), C('→→+I')]);
+  mk('Launch: Overtime Uppercut, angel then devil, short (3 bounces)', '打ち上げ→天使→悪魔憑依・短（バウンド3回）', 3, 200, notA, up, [St('↓+I'), C('→→+J'), C('←←+I'), A('I'), C('→→+J'), C('←←+K'), A('I'), C('→→+I')]);
+  mk('Launch: Overtime Uppercut, devil then angel, short (3 bounces)', '打ち上げ→悪魔→天使憑依・短（バウンド3回）', 3, 200, notD, up, [St('↓+I'), C('→→+J'), C('←←+K'), A('I'), C('→→+I'), C('←←+I'), A('I'), C('→→+J')]); }
+// with the bar for a change of possession, every combo he starts is one of these (2 bounces; 3 with two bars) — the plain ones are for when he cannot change
+function cpuPreferList(f, kind, list) {
+  if (!f || f.key !== 'salary' || f.meter < 100) return list;
+  const B = list.filter(d => d.bounce >= 2); if (!B.length) return list;
+  const B3 = f.meter >= 200 ? B.filter(d => d.bounce >= 3) : []; return B3.length && Math.random() < 0.7 ? B3 : B;
+}
+// no call outside a juggle: the samples that open with the call (hidden step W) are for the training mode only — the CPU plays them only with the form already on
+for (const d of DEMOS.salary || []) if (d.steps && d.steps[0] && d.steps[0].key === 'W') { const m = d.steps[0].inp.btn === 'hp' ? 'angel' : 'devil'; const ok = d.cpuOK; d.cpuOK = f => f.taMode === m && (!ok || ok(f)); d.cpuNeed = 0; }
 // a jab that landed: the long strings and the form-changing combos follow it (they all open with U)
 for (const d of DEMOS.salary || []) if (d.cpu && d.steps[0] && d.steps[0].key === 'U' && d.steps[0].when === 'start' && d.steps.length >= 2 && !/Guard|Punish|Counter/.test(d.name)) d.cpuConfirm = true;
 // the form's own combo already in force: skip the call (it costs a bar and a mode already on is not called again)
@@ -38,7 +64,7 @@ for (const d of DEMOS.salary || []) if (d.cpu && d.steps[0] && d.steps[0].key ==
 // what a route is worth to Tanaka beyond its length: the ones that change possession in the middle are the longest, and a form already on wants its own combos
 function tanakaRouteBonus(f, r) {
   if (!f || f.key !== 'salary' || !r) return 0; const n = r.demo || r.name || '';
-  let b = 0; if (/Mid-combo/.test(n)) b += 14; else if (/Angel|Devil/.test(n) && !/Possession$/.test(n)) b += 6;
+  let b = 0; if (/Mid-combo|^Launch:/.test(n)) b += 14 + (/3 bounces|Angel → Devil → /.test(n) ? 4 : 0); else if (/Angel|Devil/.test(n) && !/Possession$/.test(n)) b += 6;
   if (f.taMode) { const m = /Angel/.test(n) ? 'angel' : /Devil/.test(n) ? 'devil' : null; if (m === f.taMode) b += 5; else if (m && /Mid-combo/.test(n) === false) b -= 4; }
   else if (/^\d+\. (Angel|Devil)|Mid-combo/.test(n) && f.hp < 400) b -= 3;
   return b;
@@ -56,13 +82,13 @@ const taCall = m => m === 'angel' ? { btn: 'hp', bb: true } : { btn: 'hk', bb: t
 const taSafe = (f, o, dist) => o.state === 'down' || o.state === 'getup' || o.state === 'stunned' || o.state === 'knock' || (dist > 210 && !['attack', 'dash', 'jump'].includes(o.state) && !projs.some(q => q.owner === o && !q.dead));
 // the combos that change possession in the middle (U, U, I, slide, ←← call, I, slide, ↓ + I: two lifts and two bounces): started up close, when they can't hit him first
 function tanakaMidRoute(f, o, dist) {
-  if (!f.ctrl || f.ctrl.route || f.meter < 100 || dist > 100 || o.y > 0 || !['stand', 'walk', 'crouch'].includes(f.state) || f.atkCD > 0) return null;
+  if (!f.ctrl || f.ctrl.route || f.meter < 100 || dist > 340 || o.y > 0 || !['stand', 'walk', 'crouch'].includes(f.state) || f.atkCD > 0) return null;
   const whiff = o.state === 'attack' && o.move && !o.hitConnected && o.mf > o.move.startup + (o.move.active || 0) && o.move.startup < 900, sure = o.state === 'stunned' || whiff; // (a sure opening: they're stunned, or their blow missed and they are still recovering)
   if (!sure && !['stand', 'walk', 'crouch'].includes(o.state)) return null; // (not at a guard: the jab would only be blocked)
-  if (Math.random() > (sure ? 0.95 : (game.watch ? 0.3 : Math.min(0.5, 0.18 * dif().combo + 0.08)))) return null; // (otherwise only a gamble now and then — the jab-confirm below is how it usually starts)
-  const L = DEMOS.salary.filter(d => /Mid-combo/.test(d.name) && d.cpu && (!d.cpuOK || d.cpuOK(f)) && f.meter >= (typeof d.cpuNeed === 'function' ? d.cpuNeed(f) : d.cpuNeed ?? 100));
-  if (!L.length) return null;
-  const hist = f.ctrl.routeHist || (f.ctrl.routeHist = []), W = L.map(d => Math.pow(0.35, hist.filter(x => x === d.name).length) * (f.meter >= 200 && /Angel → Devil|Normal → Angel → Devil/.test(d.name) ? 2.5 : 1)); // (with two bars: the ones with the most calls and bounces) let tot = 0; for (const w of W) tot += w;
+  if (Math.random() > (sure ? 0.95 : (game.watch ? 0.3 : Math.min(0.5, 0.18 * dif().combo + 0.08)))) return null;
+  let L = DEMOS.salary.filter(d => d.bounce >= 2 && d.cpu && dist >= d.cpu.min && dist <= d.cpu.max && (!d.cpuOK || d.cpuOK(f)) && f.meter >= (typeof d.cpuNeed === 'function' ? d.cpuNeed(f) : d.cpuNeed ?? 100));
+  if (!L.length) return null; { const B3 = f.meter >= 200 ? L.filter(d => d.bounce >= 3) : []; if (B3.length && Math.random() < 0.7) L = B3; } // (two bars: three bounces)
+  const hist = f.ctrl.routeHist || (f.ctrl.routeHist = []), W = L.map(d => Math.pow(0.35, hist.filter(x => x === d.name).length));
   let tot = 0; for (const w of W) tot += w;
   let x = Math.random() * tot, d = L[L.length - 1]; for (let i = 0; i < L.length; i++) if ((x -= W[i]) <= 0) { d = L[i]; break; }
   hist.push(d.name); if (hist.length > 6) hist.shift();
@@ -91,7 +117,7 @@ function tanakaForm(f, o, dist, r) {
     if (f.meter < 100 && !f.taMode && ['down', 'getup'].includes(o.state) && dist > 140) return { chargeMP: 50 }; // (they're getting up: a free moment to gather the bar for the next combo)
     const mr = tanakaMidRoute(f, o, dist); if (mr) { f.ctrl.route = mr; return {}; } // (the long combos that change possession in the middle: two lifts and two bounces)
     if (f.meter < 100 && idle && dist > 280 && r < 0.22) return { chargeMP: 30 + (Math.random() * 30 | 0) }; // (gathers the bar for them: he can't change form without it)
-    const fp = tanakaForm(f, o, dist, Math.random()); if (fp) return fp;
+    // (no calls out of a combo any more: the angel and the devil are called only in the middle of a juggle — the combos above)
     if (dist < 105 && idle && o.y <= 0 && r < 0.5) return r < 0.34 ? { btn: 'lp' } : r < 0.44 ? { btn: 'lk' } : { btn: 'lp', chain: ['lp', 'hk'] }; // (up close: the jab that the long combos follow)
     if (idle && o.y <= 0 && dist > 140 && f.y <= 0 && Math.random() < 0.45) { const t = taPick(TA_TECH[f.taMode || 'normal'], dist); if (t) return t; } // (the technique that carries to where they stand)
     if (f.taMode && idle && dist > 330 && r < 0.45) return { walk: 1 }; // (possessed: close the distance — the form's techniques want range)

@@ -666,7 +666,7 @@ function comboStep(f, o, steps, st, out) {
   } else if (s.when === 'link') { // after a move with lots of hitstun: act again as soon as he's free
     go = free && (o.state === 'hitstun' || o.state === 'stunned');
   } else if (s.when === 'cancel') {
-    go = f.state === 'attack' && f.move && !f.chainQ && f.hitConnected && f.mf > f.move.startup; // after the queued hit has started and landed
+    go = f.state === 'attack' && f.move && !f.chainQ && f.hitConnected && f.mf > f.move.startup && !(f.key === 'salary' && s.inp.bb && !s.inp.sup && (s.inp.btn === 'hp' || s.inp.btn === 'hk') && !(o.state === 'knock' && o.juggle)); // after the queued hit has started and landed (Tanaka's call of the angel or the devil only while they are in the air in a juggle or a bounce — never on a guard or a plain hit)
   } else if (s.when === 'ground' && o.state === 'down' && o.st > 6) {
     if (dist > 75 && free && !s.inp.far) { out.h = fwd; return out; } // (a leap doesn't need to walk in first)
     go = free;
@@ -701,7 +701,8 @@ function pickRoute(f, kind, dist) {
     return !!c[kind];
   });
   if (!list.length) return null;
-  const d = list[Math.random() * list.length | 0];
+  const pool = typeof cpuPreferList === 'function' ? cpuPreferList(f, kind, list) : list; // (1.7.2: Tanaka with the bar for a change of possession plays only the combos that change it: 2–3 bounces)
+  const d = pool[Math.random() * pool.length | 0];
   const r = { name: d.name, steps: d.steps, i: 0, wait: null, last: 0, shown: false };
   if (kind === 'confirm') r.steps = [{ ...d.steps[0], when: 'cancel' }, ...d.steps.slice(1)];
   r.demo = d.name; r.kind = kind;
