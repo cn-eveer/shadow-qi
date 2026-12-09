@@ -375,10 +375,10 @@ const TANAKA_COMBOS = [
     note: '← → + I: the office stapler lobbed in an arc. Follow in with U, U.',
     steps: [S('← → + I', 'start', { btn: 'hp', bf: true }), S('U', 'link', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' })] },
   { name: '15. Angel Possession', cpu: { min: 0, max: 100, meter: true }, tail: 'the form’s own technique', ax: 380, bx: 470, aMeter: 200,
-    note: '← ← + I (1 bar): he calls the angel for 10 s: his guard meter refills, guarding costs half, the damage of the last blow that hit him flows back, and he takes 15% less (and deals 10% less). Here (the call is the first, hidden step): → → + U.',
+    note: '← ← + I (no bar, only a cooldown): he calls the angel for 10 s: his guard meter refills, guarding costs half, the damage of the last blow that hit him flows back, and he takes 15% less (and deals 10% less). Here (the call is the first, hidden step): → → + U.',
     steps: [S('W', 'start', { btn: 'hp', bb: true }), S('→ → + U', 'start', { btn: 'lp', ff: true })] },
   { name: '17. Devil Possession', cpu: { min: 0, max: 100, meter: true }, tail: 'the form’s own technique', ax: 380, bx: 470, aMeter: 200,
-    note: '← ← + K (1 bar): he calls the devil for 10 s: every blow does 30% more and is 2 frames safer on guard, but he takes 15% more. Here (the call is the first, hidden step): → → + U.',
+    note: '← ← + K (no bar, only a cooldown): he calls the devil for 10 s: every blow does 30% more and is 2 frames safer on guard, but he takes 15% more. Here (the call is the first, hidden step): → → + U.',
     steps: [S('W', 'start', { btn: 'hk', bb: true }), S('→ → + U', 'start', { btn: 'lp', ff: true })] },
   { name: '18. Rush Hour Charge', cpu: { min: 0, max: 260 }, tail: 'briefcase lift, necktie whip, paperwork storm', ax: 340, bx: 520,
     note: '↓ + P + K: the Rush Hour Charge (35% of the guard meter, not MP). Armored from the first frame, it launches them. U, U, K.',
@@ -417,46 +417,46 @@ DEMOS.salary = SALARY_DEMOS; COMBO_SET.salary = SALARY_DEMOS.filter(d => d.vs !=
     note: "I, →→+J, ↓+I, ↓+K, →→+I: Briefcase Swing starts it. One lift and one bounce (his limit in each form).",
     steps: [S("I", 'start', { btn: "hp" }), S("→ → + J", 'cancel', { btn: "lk", ff: true }), S("↓ + I", 'air', { btn: "hp", down: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
   { name: "8. Angel: Halo Fist", cpu: { min: 0, max: 100, meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300,
-    note: "Angel Possession (the call is the first, hidden step; 1 bar), then →→+I, ↓+I, →→+J, ↓+K, →→+I. The angel’s own normals and techniques.",
+    note: "Angel Possession (the call is the first, hidden step; no bar), then →→+I, ↓+I, →→+J, ↓+K, →→+I. The angel’s own normals and techniques.",
     steps: [S("W", 'start', { btn: "hp", bb: true }), S("→ → + I", 'start', { btn: "hp", ff: true }), S("↓ + I", 'linkBuf', { btn: "hp", down: true }), S("→ → + J", 'cancel', { btn: "lk", ff: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
   { name: "9. Angel: Dogeza Uppercut", cpu: { min: 0, max: 100, meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300,
-    note: "Angel Possession (the call is the first, hidden step; 1 bar), then ←→+K, ↓+I, →→+J, ↓+K, →→+I. The angel’s own normals and techniques.",
+    note: "Angel Possession (the call is the first, hidden step; no bar), then ←→+K, ↓+I, →→+J, ↓+K, →→+I. The angel’s own normals and techniques.",
     steps: [S("W", 'start', { btn: "hp", bb: true }), S("← → + K", 'start', { btn: "hk", bf: true }), S("↓ + I", 'linkBuf', { btn: "hp", down: true }), S("→ → + J", 'cancel', { btn: "lk", ff: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
   { name: "10. Angel: Holy Ascension", cpu: { min: 0, max: 100, meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300,
-    note: "Angel Possession (the call is the first, hidden step; 1 bar), then →→+K, ↓+I, →→+J, ↓+K, →→+I. The angel’s own normals and techniques.",
+    note: "Angel Possession (the call is the first, hidden step; no bar), then →→+K, ↓+I, →→+J, ↓+K, →→+I. The angel’s own normals and techniques.",
     steps: [S("W", 'start', { btn: "hp", bb: true }), S("→ → + K", 'start', { btn: "hk", ff: true }), S("↓ + I", 'linkBuf', { btn: "hp", down: true }), S("→ → + J", 'cancel', { btn: "lk", ff: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
   { name: "11. Angel: Rising Halo", cpu: { min: 0, max: 100, meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300,
-    note: "Angel Possession (the call is the first, hidden step; 1 bar), then ↓+I, ↓+I, →→+J, ↓+K, →→+I. The angel’s own normals and techniques.",
+    note: "Angel Possession (the call is the first, hidden step; no bar), then ↓+I, ↓+I, →→+J, ↓+K, →→+I. The angel’s own normals and techniques.",
     steps: [S("W", 'start', { btn: "hp", bb: true }), S("↓ + I", 'start', { btn: "hp", down: true }), S("↓ + I", 'linkBuf', { btn: "hp", down: true }), S("→ → + J", 'cancel', { btn: "lk", ff: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
   { name: "12. Angel: Wing Sweep", cpu: { min: 0, max: 100, meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300,
-    note: "Angel Possession (the call is the first, hidden step; 1 bar), then ↓+K, →→+J, ↓+I, ↓+K, →→+I. The angel’s own normals and techniques.",
+    note: "Angel Possession (the call is the first, hidden step; no bar), then ↓+K, →→+J, ↓+I, ↓+K, →→+I. The angel’s own normals and techniques.",
     steps: [S("W", 'start', { btn: "hp", bb: true }), S("↓ + K", 'start', { btn: "hk", down: true }), S("→ → + J", 'cancel', { btn: "lk", ff: true }), S("↓ + I", 'air', { btn: "hp", down: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
   { name: "13. Angel: Halo Swing", cpu: { min: 0, max: 100, meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300,
-    note: "Angel Possession (the call is the first, hidden step; 1 bar), then I, →→+J, ↓+I, ↓+K, →→+I. The angel’s own normals and techniques.",
+    note: "Angel Possession (the call is the first, hidden step; no bar), then I, →→+J, ↓+I, ↓+K, →→+I. The angel’s own normals and techniques.",
     steps: [S("W", 'start', { btn: "hp", bb: true }), S("I", 'start', { btn: "hp" }), S("→ → + J", 'cancel', { btn: "lk", ff: true }), S("↓ + I", 'air', { btn: "hp", down: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
   { name: "14. Angel: Angel Glide", cpu: { min: 0, max: 100, meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300,
-    note: "Angel Possession (the call is the first, hidden step; 1 bar), then →→+J, ↓+I, ↓+K, →→+I. The angel’s own normals and techniques.",
+    note: "Angel Possession (the call is the first, hidden step; no bar), then →→+J, ↓+I, ↓+K, →→+I. The angel’s own normals and techniques.",
     steps: [S("W", 'start', { btn: "hp", bb: true }), S("→ → + J", 'start', { btn: "lk", ff: true }), S("↓ + I", 'air', { btn: "hp", down: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
   { name: "15. Devil: Horn Charge", cpu: { min: 0, max: 100, meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300,
-    note: "Devil Possession (the call is the first, hidden step; 1 bar), then K, →→+J, ↓+K, →→+I, ↓+K, →→+J. The devil’s own normals and techniques.",
+    note: "Devil Possession (the call is the first, hidden step; no bar), then K, →→+J, ↓+K, →→+I, ↓+K, →→+J. The devil’s own normals and techniques.",
     steps: [S("W", 'start', { btn: "hk", bb: true }), S("K", 'start', { btn: "hk" }), S("→ → + J", 'cancel', { btn: "lk", ff: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + J", 'cancel', { btn: "lk", ff: true })] },
   { name: "16. Devil: Pitchfork Rise", cpu: { min: 0, max: 100, meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300,
-    note: "Devil Possession (the call is the first, hidden step; 1 bar), then ↓+I, ↓+K, →→+I, ↓+K, →→+I. The devil’s own normals and techniques.",
+    note: "Devil Possession (the call is the first, hidden step; no bar), then ↓+I, ↓+K, →→+I, ↓+K, →→+I. The devil’s own normals and techniques.",
     steps: [S("W", 'start', { btn: "hk", bb: true }), S("↓ + I", 'start', { btn: "hp", down: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
   { name: "17. Devil: Dogeza Uppercut", cpu: { min: 0, max: 100, meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300,
-    note: "Devil Possession (the call is the first, hidden step; 1 bar), then ←→+K, ↓+K, →→+I, ↓+K, →→+I. The devil’s own normals and techniques.",
+    note: "Devil Possession (the call is the first, hidden step; no bar), then ←→+K, ↓+K, →→+I, ↓+K, →→+I. The devil’s own normals and techniques.",
     steps: [S("W", 'start', { btn: "hk", bb: true }), S("← → + K", 'start', { btn: "hk", bf: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
   { name: "18. Devil: Tail Sweep", cpu: { min: 0, max: 100, meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300,
-    note: "Devil Possession (the call is the first, hidden step; 1 bar), then ↓+K, →→+I, ↓+I, ↓+K, →→+I. The devil’s own normals and techniques.",
+    note: "Devil Possession (the call is the first, hidden step; no bar), then ↓+K, →→+I, ↓+I, ↓+K, →→+I. The devil’s own normals and techniques.",
     steps: [S("W", 'start', { btn: "hk", bb: true }), S("↓ + K", 'start', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true }), S("↓ + I", 'linkBuf', { btn: "hp", down: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
   { name: "19. Devil: Hellfire Geyser", cpu: { min: 0, max: 100, meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300,
-    note: "Devil Possession (the call is the first, hidden step; 1 bar), then →→+K, ↓+K, →→+I, ↓+K, →→+I. The devil’s own normals and techniques.",
+    note: "Devil Possession (the call is the first, hidden step; no bar), then →→+K, ↓+K, →→+I, ↓+K, →→+I. The devil’s own normals and techniques.",
     steps: [S("W", 'start', { btn: "hk", bb: true }), S("→ → + K", 'start', { btn: "hk", ff: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
   { name: "20. Devil: Tail Lash", cpu: { min: 0, max: 100, meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300,
-    note: "Devil Possession (the call is the first, hidden step; 1 bar), then →→+J, ↓+K, →→+I, ↓+K, →→+I. The devil’s own normals and techniques.",
+    note: "Devil Possession (the call is the first, hidden step; no bar), then →→+J, ↓+K, →→+I, ↓+K, →→+I. The devil’s own normals and techniques.",
     steps: [S("W", 'start', { btn: "hk", bb: true }), S("→ → + J", 'start', { btn: "lk", ff: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
   { name: "21. Devil: Hell Hook", cpu: { min: 0, max: 100, meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300,
-    note: "Devil Possession (the call is the first, hidden step; 1 bar), then I, →→+I, ↓+I, ↓+K, →→+I. The devil’s own normals and techniques.",
+    note: "Devil Possession (the call is the first, hidden step; no bar), then I, →→+I, ↓+I, ↓+K, →→+I. The devil’s own normals and techniques.",
     steps: [S("W", 'start', { btn: "hk", bb: true }), S("I", 'start', { btn: "hp" }), S("→ → + I", 'cancel', { btn: "hp", ff: true }), S("↓ + I", 'linkBuf', { btn: "hp", down: true }), S("↓ + K", 'air', { btn: "hk", down: true }), S("→ → + I", 'cancel', { btn: "hp", ff: true })] },
   { name: "22. Mid-combo: Normal → Angel", cpu: { min: 0, max: 100, meter: true }, tail: '', ax: 400, bx: 480, aMeter: 300,
     note: "U, U, I, →→+J, ←←+I, I, →→+J, ↓+I. Each change of form (←←+I the angel, ←←+K the devil) starts the lift and bounce count again, so this combo makes 2 lifts and 2 bounces (one of each in every form).",
@@ -478,20 +478,20 @@ DEMOS.salary = SALARY_DEMOS; COMBO_SET.salary = SALARY_DEMOS.filter(d => d.vs !=
     "4. Overtime Uppercut": { n: "4. 残業アッパー", tail: '', note: "↓+I, ↓+K, →→+J, ↓+K, →→+I：残業アッパーから。打ち上げ1回・バウンド1回（田中は形態ごとの上限）。" },
     "5. Wet Floor Slide": { n: "5. 濡れた床スライド", tail: '', note: "→→+J, ↓+I, ↓+K, →→+I：濡れた床スライドから。打ち上げ1回・バウンド1回（田中は形態ごとの上限）。" },
     "6. Briefcase Swing": { n: "6. カバン振り", tail: '', note: "I, →→+J, ↓+I, ↓+K, →→+I：カバン振りから。打ち上げ1回・バウンド1回（田中は形態ごとの上限）。" },
-    "8. Angel: Halo Fist": { n: "8. 天使憑依：光輪拳", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと →→+I, ↓+I, →→+J, ↓+K, →→+I。天使専用の技。" },
-    "9. Angel: Dogeza Uppercut": { n: "9. 天使憑依：土下座アッパー", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと ←→+K, ↓+I, →→+J, ↓+K, →→+I。天使専用の技。" },
-    "10. Angel: Holy Ascension": { n: "10. 天使憑依：聖なる上昇", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと →→+K, ↓+I, →→+J, ↓+K, →→+I。天使専用の技。" },
-    "11. Angel: Rising Halo": { n: "11. 天使憑依：昇る光輪", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと ↓+I, ↓+I, →→+J, ↓+K, →→+I。天使専用の技。" },
-    "12. Angel: Wing Sweep": { n: "12. 天使憑依：翼の足払い", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと ↓+K, →→+J, ↓+I, ↓+K, →→+I。天使専用の技。" },
-    "13. Angel: Halo Swing": { n: "13. 天使憑依：光輪ぶん回し", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと I, →→+J, ↓+I, ↓+K, →→+I。天使専用の技。" },
-    "14. Angel: Angel Glide": { n: "14. 天使憑依：天使の滑空", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと →→+J, ↓+I, ↓+K, →→+I。天使専用の技。" },
-    "15. Devil: Horn Charge": { n: "15. 悪魔憑依：角の突進", tail: '', note: "悪魔憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと K, →→+J, ↓+K, →→+I, ↓+K, →→+J。悪魔専用の技。" },
-    "16. Devil: Pitchfork Rise": { n: "16. 悪魔憑依：三叉槍の突き上げ", tail: '', note: "悪魔憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと ↓+I, ↓+K, →→+I, ↓+K, →→+I。悪魔専用の技。" },
-    "17. Devil: Dogeza Uppercut": { n: "17. 悪魔憑依：土下座アッパー", tail: '', note: "悪魔憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと ←→+K, ↓+K, →→+I, ↓+K, →→+I。悪魔専用の技。" },
-    "18. Devil: Tail Sweep": { n: "18. 悪魔憑依：尾の薙ぎ払い", tail: '', note: "悪魔憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと ↓+K, →→+I, ↓+I, ↓+K, →→+I。悪魔専用の技。" },
-    "19. Devil: Hellfire Geyser": { n: "19. 悪魔憑依：地獄の間欠泉", tail: '', note: "悪魔憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと →→+K, ↓+K, →→+I, ↓+K, →→+I。悪魔専用の技。" },
-    "20. Devil: Tail Lash": { n: "20. 悪魔憑依：尾の連打", tail: '', note: "悪魔憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと →→+J, ↓+K, →→+I, ↓+K, →→+I。悪魔専用の技。" },
-    "21. Devil: Hell Hook": { n: "21. 悪魔憑依：地獄フック", tail: '', note: "悪魔憑依（呼び出しは最初の隠しステップ、1ゲージ）のあと I, →→+I, ↓+I, ↓+K, →→+I。悪魔専用の技。" },
+    "8. Angel: Halo Fist": { n: "8. 天使憑依：光輪拳", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、ゲージ不要）のあと →→+I, ↓+I, →→+J, ↓+K, →→+I。天使専用の技。" },
+    "9. Angel: Dogeza Uppercut": { n: "9. 天使憑依：土下座アッパー", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、ゲージ不要）のあと ←→+K, ↓+I, →→+J, ↓+K, →→+I。天使専用の技。" },
+    "10. Angel: Holy Ascension": { n: "10. 天使憑依：聖なる上昇", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、ゲージ不要）のあと →→+K, ↓+I, →→+J, ↓+K, →→+I。天使専用の技。" },
+    "11. Angel: Rising Halo": { n: "11. 天使憑依：昇る光輪", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、ゲージ不要）のあと ↓+I, ↓+I, →→+J, ↓+K, →→+I。天使専用の技。" },
+    "12. Angel: Wing Sweep": { n: "12. 天使憑依：翼の足払い", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、ゲージ不要）のあと ↓+K, →→+J, ↓+I, ↓+K, →→+I。天使専用の技。" },
+    "13. Angel: Halo Swing": { n: "13. 天使憑依：光輪ぶん回し", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、ゲージ不要）のあと I, →→+J, ↓+I, ↓+K, →→+I。天使専用の技。" },
+    "14. Angel: Angel Glide": { n: "14. 天使憑依：天使の滑空", tail: '', note: "天使憑依（呼び出しは最初の隠しステップ、ゲージ不要）のあと →→+J, ↓+I, ↓+K, →→+I。天使専用の技。" },
+    "15. Devil: Horn Charge": { n: "15. 悪魔憑依：角の突進", tail: '', note: "悪魔憑依（呼び出しは最初の隠しステップ、ゲージ不要）のあと K, →→+J, ↓+K, →→+I, ↓+K, →→+J。悪魔専用の技。" },
+    "16. Devil: Pitchfork Rise": { n: "16. 悪魔憑依：三叉槍の突き上げ", tail: '', note: "悪魔憑依（呼び出しは最初の隠しステップ、ゲージ不要）のあと ↓+I, ↓+K, →→+I, ↓+K, →→+I。悪魔専用の技。" },
+    "17. Devil: Dogeza Uppercut": { n: "17. 悪魔憑依：土下座アッパー", tail: '', note: "悪魔憑依（呼び出しは最初の隠しステップ、ゲージ不要）のあと ←→+K, ↓+K, →→+I, ↓+K, →→+I。悪魔専用の技。" },
+    "18. Devil: Tail Sweep": { n: "18. 悪魔憑依：尾の薙ぎ払い", tail: '', note: "悪魔憑依（呼び出しは最初の隠しステップ、ゲージ不要）のあと ↓+K, →→+I, ↓+I, ↓+K, →→+I。悪魔専用の技。" },
+    "19. Devil: Hellfire Geyser": { n: "19. 悪魔憑依：地獄の間欠泉", tail: '', note: "悪魔憑依（呼び出しは最初の隠しステップ、ゲージ不要）のあと →→+K, ↓+K, →→+I, ↓+K, →→+I。悪魔専用の技。" },
+    "20. Devil: Tail Lash": { n: "20. 悪魔憑依：尾の連打", tail: '', note: "悪魔憑依（呼び出しは最初の隠しステップ、ゲージ不要）のあと →→+J, ↓+K, →→+I, ↓+K, →→+I。悪魔専用の技。" },
+    "21. Devil: Hell Hook": { n: "21. 悪魔憑依：地獄フック", tail: '', note: "悪魔憑依（呼び出しは最初の隠しステップ、ゲージ不要）のあと I, →→+I, ↓+I, ↓+K, →→+I。悪魔専用の技。" },
     "22. Mid-combo: Normal → Angel": { n: "22. コンボ中に切り替え：通常 → 天使", tail: '', note: "U, U, I, →→+J, ←←+I, I, →→+J, ↓+I。形態を切り替えるたび（←←+Iで天使、←←+Kで悪魔）に打ち上げ・バウンドの数が0に戻るので、このコンボは打ち上げ2回・バウンド2回（各形態で1回ずつ）。" },
     "23. Mid-combo: Normal → Devil": { n: "23. コンボ中に切り替え：通常 → 悪魔", tail: '', note: "U, U, I, →→+J, ←←+K, I, →→+I, ↓+I。形態を切り替えるたび（←←+Iで天使、←←+Kで悪魔）に打ち上げ・バウンドの数が0に戻るので、このコンボは打ち上げ2回・バウンド2回（各形態で1回ずつ）。" },
     "24. Mid-combo: Angel → Devil": { n: "24. コンボ中に切り替え：天使 → 悪魔", tail: '', note: "U, U, I, →→+J, ←←+K, I, →→+I, ↓+I。形態を切り替えるたび（←←+Iで天使、←←+Kで悪魔）に打ち上げ・バウンドの数が0に戻るので、このコンボは打ち上げ2回・バウンド2回（各形態で1回ずつ）。" },
@@ -534,7 +534,7 @@ DEMOS.salary = SALARY_DEMOS; COMBO_SET.salary = SALARY_DEMOS.filter(d => d.vs !=
 function tanakaCpu(f, o, dist, r) {
   const idle = !['attack', 'hitstun', 'knock', 'blockstun', 'down', 'getup'].includes(o.state), threat = o.state === 'attack' && o.move && o.y <= 0;
   if (threat && dist < 150 && o.move.startup >= 10 && o.mf <= Math.max(2, o.move.startup - 6) && r < 0.3) return { btn: 'lp', bb: true }; // (a blow is starting: the Bow Parry)
-  if (idle && !f.taMode && f.meter >= 100 && dist > 200 && r < 0.1) return r < 0.05 ? { btn: 'hp', bb: true } : { btn: 'hk', bb: true }; // (calling the angel or the devil, from afar)
+  if (idle && !f.taMode && !(f.taCD > 0) && dist > 200 && r < 0.1) return r < 0.05 ? { btn: 'hp', bb: true } : { btn: 'hk', bb: true }; // (calling the angel or the devil, from afar)
   if (idle && o.y <= 0 && dist > 230 && dist < 520 && r < 0.3) return r < 0.13 ? { btn: 'lp', bf: true } : r < 0.22 ? { btn: 'hp', bf: true } : { btn: 'lp', ff: true }; // (the card, the stapler, the paper cut from range)
   if (idle && dist > 150 && dist < 420 && r < 0.5) return r < 0.14 ? { btn: 'lp', ff: true } : r < 0.28 ? { btn: 'hp', ff: true } : r < 0.38 ? { btn: 'lk', ff: true } : r < 0.46 ? { btn: 'hk', ff: true } : { btn: 'hk', bf: true }; // (closing in: the cut, the smash, the slide, the kick, the dogeza)
   if (f.y <= 0 && idle && dist > 160 && dist < 360 && r < 0.56) return { jump: 1 };
@@ -555,9 +555,9 @@ Object.assign(JA_DEMO, {
   '12. Rush Shove into Dogeza Uppercut': { n: '12. 体当たりから土下座アッパー', tail: '土下座アッパー、カバン持ち上げ、ネクタイ打ち、書類の嵐', note: 'K：突き飛ばし。キャンセルして←←+K：土下座アッパーで打ち上げる。U、U、K。' },
   '13. Business Card': { n: '13. 名刺投げ', tail: '名刺ジャブ、ネクタイ払い', note: '←→+U：名刺が画面を飛ぶ。当たるとこちらが有利：U、Uで追撃。' },
   '14. Stapler Toss': { n: '14. ホッチキス投げ', tail: '名刺ジャブ、ネクタイ払い', note: '←→+I：オフィスのホッチキスを山なりに投げる。そのままU、Uで追撃。' },
-  '15. Angel Possession': { n: '15. 天使憑依', tail: '憑依中の技', note: '←←+I（1ゲージ）：10秒間天使を呼ぶ。ガードゲージが回復し、ガードの消耗は半分、当てるたびに回復し、受けるダメージは15%減（与えるダメージは10%減）。そのあと（呼び出しは最初の隠しステップ）→→+U。' },
+  '15. Angel Possession': { n: '15. 天使憑依', tail: '憑依中の技', note: '←←+I（ゲージ不要、クールダウンのみ）：10秒間天使を呼ぶ。ガードゲージが回復し、ガードの消耗は半分、当てるたびに回復し、受けるダメージは15%減（与えるダメージは10%減）。そのあと（呼び出しは最初の隠しステップ）→→+U。' },
   '15. Bow Parry': { n: '15. お辞儀受け流し', tail: '申し訳アッパー、カバン持ち上げ、ネクタイ打ち、書類の嵐', note: '←←+U：深くお辞儀をして、5フレ目から正面の攻撃を受け流し、アッパーで打ち上げる。U、U、K。' },
-  '17. Devil Possession': { n: '17. 悪魔憑依', tail: '憑依中の技', note: '←←+K（1ゲージ）：10秒間悪魔を呼ぶ。攻撃のダメージが30%増え、ガードされても2フレ有利になるが、受けるダメージは15%増。そのあと（呼び出しは最初の隠しステップ）→→+U。' },
+  '17. Devil Possession': { n: '17. 悪魔憑依', tail: '憑依中の技', note: '←←+K（ゲージ不要、クールダウンのみ）：10秒間悪魔を呼ぶ。攻撃のダメージが30%増え、ガードされても2フレ有利になるが、受けるダメージは15%増。そのあと（呼び出しは最初の隠しステップ）→→+U。' },
   "17. Devil's Trap": { n: '17. 悪魔の罠', tail: 'しっぽ払い、カバン持ち上げ、ネクタイ打ち、書類の嵐', note: '←←+J：肩の悪魔が下段の罠を仕掛ける。正面の下段攻撃を受け止め、しっぽで跳ね上げる。U、U、K。' },
   '18. Rush Hour Charge': { n: '18. 満員電車タックル', tail: 'カバン持ち上げ、ネクタイ打ち、書類の嵐', note: '↓+P+K：満員電車タックル（MPではなくガードゲージの35%）。最初からアーマーが付き、打ち上げる。U、U、K。' },
   '19. Overtime': { n: '19. 残業', tail: '体当たり、Lv2超必殺技', note: 'P+K（1ゲージ）：長い溜め（缶コーヒーをあおる。当てられると中断）のあと10秒間、天使が彼を癒し（ガードゲージが素早く回復、ガードの消耗は半分、最後に受けた攻撃のダメージが戻る）、悪魔が全ての攻撃を後押しする：技はガードされても2フレーム軽くなり、ダメージ1.25倍。ここではK、そしてLv2超必殺技。' },
@@ -623,7 +623,7 @@ function taFormFx(f, mv) { const d = f.facing, hb = mv.hitbox; if (!hb) return; 
     if (mv.hitbox && !mv.taFormFx && f.mf >= (mv.startup || 0)) { mv.taFormFx = true; taFormFx(f, mv); }
     else if (!mv.taFormFx && f.mf > 2 && f.mf % 3 === 0 && f.mf < (mv.startup || 0)) parts.push({ type: 'aura', x: f.x - f.facing * rnd(6, 26), y: GROUND - f.y - rnd(20, 150), vx: -f.facing * rnd(0.5, 1.5), vy: f.taMode === 'angel' ? -rnd(0.4, 1) : rnd(-0.6, 0.2), life: 16, max: 16, r: rnd(2, 3.5), col: f.taMode === 'angel' ? '255,240,190' : '255,100,50' }); }
   return r; }; }
-function taStartMode(f, kind) { if (f.meter >= TA_MODE.cost) f.meter -= TA_MODE.cost; f.taMode = kind; f.taModeT = TA_MODE.t; f.ch = taLookCh(kind);
+function taStartMode(f, kind) { f.taMode = kind; f.taModeT = TA_MODE.t; f.ch = taLookCh(kind);
   popText(f.x, GROUND - f.y - 200, kind === 'angel' ? L('ANGEL POSSESSION!', '天使憑依！') : L('DEVIL POSSESSION!', '悪魔憑依！'), kind === 'angel' ? '255,230,150' : '255,90,70');
   for (let i = 0; i < 16; i++) { const an = i * Math.PI / 8; parts.push({ type: 'spark', x: f.x, y: GROUND - f.y - 110, vx: Math.cos(an) * 6, vy: Math.sin(an) * 6, life: 18, max: 18, col: kind === 'angel' ? '255,240,190' : '255,90,60' }); }
   parts.push({ type: 'ring', x: f.x, y: GROUND - f.y - 110, r: 10, vr: 8, life: 18, max: 18, col: kind === 'angel' ? '255,230,150' : '255,90,70' }); sfx(kind === 'angel' ? 'super' : 'ko'); }
@@ -631,9 +631,8 @@ function taStartMode(f, kind) { if (f.meter >= TA_MODE.cost) f.meter -= TA_MODE.
 { const base = specialMove; specialMove = function (id) { if (id === 'taAngelCall' || id === 'taDevilCall') { const mv = base.call(this, id === 'taAngelCall' ? 'smAngel' : 'smDevil'); if (mv) { const os = mv.onStart; mv.onStart = function (f) { if (os) os.apply(this, arguments); if (f.move) f.move.toDouble = false; }; /* (no double possession: the other spirit replaces this one) */ mv.id = id; mv.label = id === 'taAngelCall' ? 'Angel Possession' : 'Devil Possession'; } return mv; } const mv = base.apply(this, arguments); const SU = { saBless: 18, sdBeckon: 18, sdDrain: 22, sdChainB: 20 }; if (mv && SU[id] && mv.startup < SU[id]) mv.startup = SU[id]; /* (the form's utility moves are no longer instant) */ return mv; }; }
 { const base = update; update = function (f, o, inp) {
   if (f && f.key === 'salary' && isSpec(f)) {
-    // a call needs the MP, and a mode already on is not called again
+    // a call needs no MP (only the cooldown), and a mode already on is not called again
     // (the calls: ← ← + U the angel, ← ← + J the devil; once possessed, the other one is called by the form's own command — ← ← + K in the angel, ← ← + I in the devil)
-    if (inp && inp.bb && !inp.sup && f.state !== 'attack' && f.meter < TA_MODE.cost && !(f.kAwake > 0) && (inp.btn === 'hp' || inp.btn === 'hk')) arguments[2] = inp = { ...inp, btn: null, bb: false };
     if (f.taModeT > 0) { f.taModeT--; if (f.ko || game.phase !== 'fight') { f.taModeT = 0; }
       if (f.taModeT <= 0) { f.taMode = null; f.ch = CHARS.salary; popText(f.x, GROUND - f.y - 190, L('POSSESSION ENDS', '憑依終了'), '200,200,210'); }
       else { if (f.taMode === 'angel' && !['blockstun', 'gbreak'].includes(f.state)) { f.guard = Math.min(100, f.guard + TA_MODE.aRefill); f.guardIdle = Math.max(f.guardIdle || 0, 46); }
@@ -658,7 +657,6 @@ function taCallMove(id) { const angel = id === 'taAngelCall', kind = angel ? 'an
   return { id, label: angel ? 'Angel Possession' : 'Devil Possession', startup: 3, active: 1, recovery: 3, wind: angel ? 'saPray' : 'sdIdle', pose: 'sArch', aura: true, selfMove: true, noGuardLag: true, framesDone: true, antiDone: true, fmDone: true, taCall: true, hitbox: null, dmg: 0,
     onFrame(f, o, mf) { f.vx = 0; if (mf === 2) { if (f.taMode === kind) popText(f.x, GROUND - f.y - 200, L('ALREADY POSSESSED', 'すでに憑依中'), '200,200,210');
         else if (f.taCD > 0 && !(f.taMode && o && o.hp > 0 && ['hitstun', 'knock', 'stunned', 'blockstun'].includes(o.state) && (o.combo || 0) >= 1)) popText(f.x, GROUND - f.y - 200, L('COOLDOWN', 'クールダウン中'), '200,200,210');
-        else if (f.meter < TA_MODE.cost) popText(f.x, GROUND - f.y - 200, L('NEEDS A BAR', 'ゲージが足りない'), '200,200,210');
         else { startPossession(f, kind); f.taCD = Math.max(f.taCD || 0, TA_MODE.cd); } } } }; }
 { const base = specialMove; specialMove = function (id) { if (id === 'taAngelCall' || id === 'taDevilCall') return taCallMove(id); return base.apply(this, arguments); }; }
 { const base = taStartMode; taStartMode = function (f, kind) { const r = base.apply(this, arguments), o = other(f);
@@ -675,7 +673,7 @@ function taCallMove(id) { const angel = id === 'taAngelCall', kind = angel ? 'an
     if (f.taModeT === 1) f.taCD = Math.max(f.taCD || 0, TA_MODE.cd); // (the possession is about to end: the cooldown starts now)
     // the call cancels out of a blow's recovery (or right after it hits): the combo goes on
     const id = inp && inp.bb && !inp.sup && !(f.kAwake > 0) ? (inp.btn === 'hp' ? 'taAngelCall' : inp.btn === 'hk' ? 'taDevilCall' : null) : null;
-    if (id && f.state === 'attack' && f.move && f.move.startup < 900 && !f.move.taCall && !f.move.kTackle && !f.move.super && !f.taCallNow && (f.mf > f.move.startup + (f.move.active || 0) || (f.hitConnected && f.mf > f.move.startup)) && f.meter >= TA_MODE.cost) {
+    if (id && f.state === 'attack' && f.move && f.move.startup < 900 && !f.move.taCall && !f.move.kTackle && !f.move.super && !f.taCallNow && (f.mf > f.move.startup + (f.move.active || 0) || (f.hitConnected && f.mf > f.move.startup))) {
       f.taCallNow = true; f.move = null; setState(f, 'stand'); f.atkCD = 0; startMove(f, specialMove(id), 1); arguments[2] = inp = { ...inp, btn: null, bb: false }; }
     if (!inp || !inp.bb) f.taCallNow = false; }
   return base.apply(this, arguments); }; }
@@ -775,16 +773,15 @@ Object.assign(TAA_F.devil.p0, { pose: 'taDvP0' }); Object.assign(TAA_F.devil.k0,
 
 // ---------- the possession gauge: what is on, how long is left, and when he can call again ----------
 // under his MP bars, on the side away from his name: a form's time left while it lasts (gold for the angel, red for the devil); then the cooldown filling up; then "READY" once it is over
-// and he has a bar (and "NEEDS MP" while he has not); Overtime shows the same rule: the call is shut while it lasts.
+// (no MP needed); Overtime shows the same rule: the call is shut while it lasts.
 { const base = meterBar; meterBar = function (f, x, y, w, h, left) { const r = base.apply(this, arguments);
     if (!f || f.key !== 'salary' || !isSpec(f) || f.ko || game.phase === 'menu') return r;
     let txt, frac, col;
     if (f.kAwake > 0) { txt = L('OVERTIME: no calls', '残業中：憑依不可'); frac = f.kAwake / (f.kAwakeMax || 600); col = '255,235,170'; }
     else if (f.taMode) { const s = Math.ceil((f.taModeT || 0) / 60); txt = (f.taMode === 'angel' ? L('ANGEL ', '天使 ') : L('DEVIL ', '悪魔 ')) + s + L('s · swap in combos only', '秒 ・切替はコンボ中のみ'); frac = (f.taModeT || 0) / TA_MODE.t; col = f.taMode === 'angel' ? '255,230,150' : '255,90,70'; }
     else if (f.taCD > 0) { txt = L('POSSESS ', '憑依 ') + L('cooldown ', 'クールダウン ') + (f.taCD / 60).toFixed(1) + 's'; frac = 1 - f.taCD / TA_MODE.cd; col = '180,190,210'; }
-    else if (f.meter >= TA_MODE.cost) { txt = L('POSSESS READY', '憑依 OK'); frac = 1; col = '150,255,170'; }
-    else { txt = L('POSSESS: needs 1 bar', '憑依：ゲージ1本必要'); frac = f.meter / TA_MODE.cost; col = '200,150,150'; }
-    const bw = 96, bx = left ? x + w - bw : x, by = y + h + 9;
+    else { txt = L('POSSESS READY', '憑依 OK'); frac = 1; col = '150,255,170'; }
+    const bw = 96, off = 56, bx = left ? x + w - bw - off : x + off, by = y + h + 9; // (off: clear of the round-win dots at the inner edge)
     ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(bx - 1, by - 1, bw + 2, 5); ctx.fillStyle = `rgba(${col},.9)`; const fw = bw * Math.max(0, Math.min(1, frac)); ctx.fillRect(left ? bx + bw - fw : bx, by, fw, 3);
     ctx.font = `10px ${HUD}`; ctx.textBaseline = 'top'; ctx.textAlign = left ? 'right' : 'left'; ctx.fillStyle = `rgb(${col})`; ctx.fillText(txt, left ? bx + bw : bx, by + 6); ctx.restore();
     return r; }; }

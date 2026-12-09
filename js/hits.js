@@ -430,7 +430,9 @@ const JUG_HOLD = 2, JUG_FLOAT = 22; // an ordinary juggle hit doesn't raise them
 const STUN_DECAY_AFTER = 6; // hits in a combo before ground hit-stun starts to shrink
 const COMBO_DECAY = 0.08, COMBO_DECAY_TECH = 0.1, COMBO_FLOOR = 0.25, COMBO_FLOOR_TECH = 0.2; // each hit after the second in a combo does 8% less (10% for techniques), down to a quarter (a fifth for techniques)
 const AFTER_TWO_RISES = 1.0; // hits after the second lift or bounce do their normal damage
-const EXTEND_BONUS = 26; // a combo that adds its second lift or bounce (within the rules) earns this much extra damage, once — so juggle → bounce → finisher always does clearly more than juggle → finisher
+const CMD_DMG = 0.5; // 1.7.2: every command (normals, strings, techniques, golem, shots) does half of its old damage; the supers (and a hit that carries superHit) keep theirs
+const cmdMul = (a, h) => (h && h.superHit) || (a && a.move && a.move.super) ? 1 : CMD_DMG;
+const EXTEND_BONUS = 0; // 1.7.2: no extension bonus any more (it was 26) // a combo that adds its second lift or bounce (within the rules) earns this much extra damage, once — so juggle → bounce → finisher always does clearly more than juggle → finisher
 const BOUNCE_DMG = 1.3; // a bounce (slammed into the floor and back up) hits 30% harder
 // How high an attack hits, from its animation (where its hitbox reaches when it connects) and what it does:
 //   'low'     the legs (sweeps, slides, floor shockwaves), and everything that reaches them: launchers rising off the floor,
@@ -503,7 +505,7 @@ function applyHit(a, d, h, side, hb, hu) {
   const strong = !!(h.heavy || h.tech || h.launch || h.kd || (h.str || 0) >= 1); // (a heavy blow, a technique, a launcher, a knockdown)
   const supArmor = d.state === 'attack' && d.move && d.move.supArmor && d.mf <= d.move.startup && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit && !strong && Math.abs(a.x - d.x) < 220; // Tetsu's and Kuro's supers, before they come out: light hits from up close don't stop it (strong ones and anything from further away do)
   if (supArmor || kDash || (d.state === 'attack' && d.move && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit && hasArmor(d) && !((d.key === 'brawler' || d.key === 'gunman') && strong && !(d.key === 'brawler' && d.kAwake > 0) && !(typeof aaArmor === 'function' && aaArmor(d))) && (d.pre > 0 || d.move.startup >= 900 || d.mf <= d.move.startup + (d.move.active || 0) + (d.key === 'brawler' && d.kAwake > 0 ? 10 : 0)))) { // (Tetsu powered up: strong blows don't stop him either, the armor lasts 10 frames into the recovery, and it takes only 60% of what lands)
-    const dmg = Math.max(1, Math.round(h.dmg * (supArmor ? 1 : d.key === 'brawler' && d.kAwake > 0 ? 0.6 : 0.85))); // (the super's armor takes them in full: one that would finish him still does)
+    const dmg = Math.max(1, Math.round(h.dmg * cmdMul(a, h) * (supArmor ? 1 : d.key === 'brawler' && d.kAwake > 0 ? 0.6 : 0.85))); // (the super's armor takes them in full: one that would finish him still does)
     if (d.hp - dmg > 0) {
       d.hp -= dmg; d.flash = 4; d.healT = 0;
       sparks(cx, cy, 'hit'); sfx('hitL'); if (!d.armorT || game.frame - d.armorT > 20) { d.armorT = game.frame; popText(d.x, GROUND - d.y - 175, L('ARMOR', 'アーマー'), '125,235,255'); }
@@ -595,7 +597,7 @@ function applyHit(a, d, h, side, hb, hu) {
     }
     if (airGuard) { // guarded in the air: pushed back a little, still falling, can't attack until the block wears off
       d.vx = side * Math.max(2, pushB * 0.7); d.vy = Math.min(d.vy, 3); d.atkCD = Math.max(d.atkCD || 0, h.bstun || 10); d.airAttacked = true;
-      d.hp = Math.max(1, d.hp - (a.ch.chipFn ? a.ch.chipFn(a, h) : chipOf(h, big)));
+      d.hp = Math.max(1, d.hp - (a.ch.chipFn ? a.ch.chipFn(a, h) : Math.max(1, Math.ceil(chipOf(h, big) * cmdMul(a, h)))));
       d.meter = Math.min(d.ch.meterMax || 100, d.meter + MP_GUARD - 1); a.meter = Math.min(a.ch.meterMax || 100, a.meter + (h.dmg || 0) * MP_GUARDED); sparks(cx, cy, 'block'); sfx('block'); popTextOnce(d, L('AIR GUARD', '空中ガード'));
       trackAdv(a, d, 'block', h.label); game.freeze = Math.max(game.freeze, 3); techGuardLag(a, d, h); launcherGuardLag(a, d, h);
       return 'block';
@@ -603,7 +605,7 @@ function applyHit(a, d, h, side, hb, hu) {
     setState(d, 'blockstun'); d.stun = h.bstun || 10; d.cguard = low; d.vx = side * pushB;
     if (h.guardPop && d.y <= 0) { d.y = 1; d.vy = 7.5; } // (Lyra's Glyph Trip: guarded, it still pops them up off the ground — they land, still guarding)
     techGuardLag(a, d, h); launcherGuardLag(a, d, h); // a technique or a launcher that's guarded leaves its user open
-    d.hp = Math.max(1, d.hp - (a.ch.chipFn ? a.ch.chipFn(a, h) : chipOf(h, big))); // chip damage through the guard: a little for anything, more for techniques and supers
+    d.hp = Math.max(1, d.hp - (a.ch.chipFn ? a.ch.chipFn(a, h) : Math.max(1, Math.ceil(chipOf(h, big) * cmdMul(a, h))))); // chip damage through the guard: a little for anything, more for techniques and supers
     if (!h.proj) wallPush(a, d, side); // guarded against the wall: the attacker slides back instead
     d.meter = Math.min(d.ch.meterMax || 100, d.meter + MP_GUARD); // ...guarding (more than anything else)...
     a.meter = Math.min(a.ch.meterMax || 100, a.meter + (h.dmg || 0) * MP_GUARDED); // ...and, a little, getting a blow guarded (much less than landing it)
@@ -653,6 +655,7 @@ function applyHit(a, d, h, side, hb, hu) {
   const comboScale = d.combo > 1 && a.serial !== d.comboSerial && !h.fullDmg ? clamp(0.6 + frames / 120, 0.65, 0.95) : 1; // (a few big, separate heavy techniques keep it all)
   let dmg = Math.max(1, Math.round(h.dmg * scale * riseScale * comboScale * (tech ? (airTech ? AIR_TECH : TECH_DMG) : 1) * (h.bounce && h.launch ? BOUNCE_DMG : 1) * (d.ch.takeMul || 1) * (d.state === 'gbreak' ? GBREAK_DMG : 1))); // (takeMul: a form that's harder to hurt — Hohen fused with his golem)
   if (a.ch.dmgFn) dmg = a.ch.dmgFn(a, d, h, dmg); // (a fighter's own damage rule: Kuro's frame data page)
+  dmg = Math.max(1, Math.round(dmg * cmdMul(a, h)));
   if (h.noDmg) dmg = 0; // (a blow that only catches them — the devil's Hell Chain drags them in, it doesn't hurt)
   if (d.extendBonus && !isSup) { dmg += d.extendBonus; d.extendBonus = 0; popText(d.x, GROUND - d.y - 175, L('EXTENDED +', '追撃ボーナス +') + EXTEND_BONUS, '255,225,140'); } // (the second lift or bounce extends the combo: a one-time bonus)
   d.hp = Math.max(0, d.hp - dmg); if (game.training && !game.demo) { const c = game.dmgCtr; game.dmgCtr = { side: a.side, last: dmg, total: (d.combo <= 1 || !c || c.side !== a.side ? 0 : c.total) + dmg, n: d.combo <= 1 || !c || c.side !== a.side ? 1 : c.n + 1, t: 240, hist: [...(d.combo <= 1 || !c || c.side !== a.side ? [] : c.hist), { l: h.label || (a.move && a.move.label) || '', dm: dmg }].slice(-40) }; } // (training: the damage counter — the last hit, and the whole combo)
