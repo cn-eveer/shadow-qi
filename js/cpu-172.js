@@ -189,3 +189,6 @@ function tanakaPunishRoute(f, o, dist, gap) {
 { const calls = d => d.steps.some(st => st.key === 'W' || (st.inp && st.inp.bb && (st.inp.btn === 'hp' || st.inp.btn === 'hk') && !st.inp.sup));
   for (const d of DEMOS.salary || []) { if (!d.steps || !calls(d) || /^19\. Overtime|Avalanche|Express/.test(d.name) || d.taGated) continue;
     d.taGated = true; const ok = d.cpuOK; d.cpuNeed = 0; d.cpuOK = (f, k, dist) => (!!f.taMode || !(f.taCD > 0)) && !(f.kAwake > 0) && (!ok || ok(f, k, dist)); } }
+
+// ---------- CPU vs CPU always plays at 地獄 (hell): while a watch match is on, the difficulty reads as hell; the player's own choice (menu, saved setting) is untouched ----------
+{ let saved = game.diff; Object.defineProperty(game, 'diff', { configurable: true, enumerable: true, get() { return game.watch && game.mode !== 'menu' ? 'hell' : saved; }, set(v) { saved = v; } }); }
