@@ -99,7 +99,7 @@ const hStone = (label, chain) => beat(label, 'hoThrow', null, { noSmear: true, w
   L.jk1 = throwing('Air Stone Volley', (f, o) => alchemistVolley(f, o, 0, 1), { startup: 7 });
   L.sk1 = beat('Golem Backhand', 'gAim', 'lowk'); // K: the golem's heavy backhand at head height (K no longer charges a volley: the great stone is ← → + K)
 }
-const GOLEM_LIFE = 1800, GOLEM_REBUILD = 300, GOLEM_HP = 420; // frames the golem lasts before it crumbles (thirty seconds) and takes to rebuild (five); its own health (1.7.2: 420, it was 250)
+const GOLEM_LIFE = 1800, GOLEM_REBUILD = 300, GOLEM_HP = 600; // frames the golem lasts before it crumbles (thirty seconds) and takes to rebuild (five); its own health (1.7.2: 600, it was 250)
 const STONE_REGEN = 90; // frames for a stone to come back (a second and a half)
 const GRAB_CD = 150; // frames after a hold lets go before the golem can grab again (no grab loops)
 const GOLEM_ESCAPE = 20; // frames the one held has to break the golem's grab (J + K)
@@ -315,6 +315,7 @@ function fuseEnd(f) { // ten seconds are up: the armour crumbles off him and the
 }
 function armourUp(f) { const g = f.golem; if (!g) return; f.ch = FUSED_CH; f.fuseT = FUSE_T; f.fuse = null; g.broken = true; g.hidden = true; g.brokenT = 9999; g.act = null; g.queue = null; g.hold = null; } // (a sample that starts with him already in the armour)
 const armorOf = f => (f.ch.fused ? ARMOR_PARTS.length : f.fuse ? f.fuse.n : f.move && f.move.stoneSkin ? 'skin' : 0); // (how much of the armour to draw on him)
+const GOLEM_CHASE = 0.8; // (1.7.2: how fast it walks and dashes in toward the opponent — the blows' own lunges keep GOLEM_SLOW)
 const GOLEM_SLOW = 0.5; // (the golem moves at 50% of its old speed: slow and heavy — a little quicker in 1.7.2)
 const GOLEM_ACT = { // startup / active / recovery (frames), and the blow
   lp: { su: 9, ac: 3, rec: 17, recHit: 12, light: true, reach: [-20, 85], y: [40, 140], h: { dmg: 27, stun: 22, bstun: 11, push: 1.4, hitstop: 6, str: 0, gdrain: 4, height: 'mid', label: 'Golem Jab' } }, // U: mid
@@ -476,8 +477,8 @@ function golemUpdate(f, o) {
     if (q) golemStart(f, q); // (every order is thrown at once, right where the golem stands, with its own fixed reach: no walking in first, no lunge)
     if (!g.act) {
       const overhead = o.state === 'jump' && o.y > 40 && dist < GOLEM_GAP; // (someone jumping over it: it holds its ground rather than run in under them and push them back)
-      if (inp.h && !overhead) { const away = Math.sign(inp.h) === -(Math.sign(o.x - f.x) || f.facing), sp = (g.y > 0 ? 3.5 : 2.6) * GOLEM_SLOW; g.x += dir * sp; g.spd = sp; } // it always moves toward the opponent: when he backs away it dashes in, when he walks in it walks in
-      else if (g.y <= 0 && !g.crouch && dist > (q ? 80 : GOLEM_GAP + 6)) { const sp = 2.5 * GOLEM_SLOW; g.x += dir * sp; g.spd = sp; } // otherwise it walks to the opponent itself
+      if (inp.h && !overhead) { const away = Math.sign(inp.h) === -(Math.sign(o.x - f.x) || f.facing), sp = (g.y > 0 ? 3.5 : 2.6) * GOLEM_CHASE; g.x += dir * sp; g.spd = sp; } // it always moves toward the opponent: when he backs away it dashes in, when he walks in it walks in
+      else if (g.y <= 0 && !g.crouch && dist > (q ? 80 : GOLEM_GAP + 6)) { const sp = 2.5 * GOLEM_CHASE; g.x += dir * sp; g.spd = sp; } // otherwise it walks to the opponent itself
       const between = Math.sign(g.x - o.x) === Math.sign(f.x - o.x); // (it belongs between him and them: on their far side, with nothing to do, it hops back over them)
       g.farT = !between && !q && !inp.h && g.y <= 0 ? (g.farT || 0) + 1 : 0;
       /* (it used to hop back over them here: the golem doesn't jump) */

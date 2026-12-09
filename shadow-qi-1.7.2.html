@@ -14058,7 +14058,7 @@ const hStone = (label, chain) => beat(label, 'hoThrow', null, { noSmear: true, w
   L.jk1 = throwing('Air Stone Volley', (f, o) => alchemistVolley(f, o, 0, 1), { startup: 7 });
   L.sk1 = beat('Golem Backhand', 'gAim', 'lowk'); // K: the golem's heavy backhand at head height (K no longer charges a volley: the great stone is ← → + K)
 }
-const GOLEM_LIFE = 1800, GOLEM_REBUILD = 300, GOLEM_HP = 420; // frames the golem lasts before it crumbles (thirty seconds) and takes to rebuild (five); its own health (1.7.2: 420, it was 250)
+const GOLEM_LIFE = 1800, GOLEM_REBUILD = 300, GOLEM_HP = 600; // frames the golem lasts before it crumbles (thirty seconds) and takes to rebuild (five); its own health (1.7.2: 600, it was 250)
 const STONE_REGEN = 90; // frames for a stone to come back (a second and a half)
 const GRAB_CD = 150; // frames after a hold lets go before the golem can grab again (no grab loops)
 const GOLEM_ESCAPE = 20; // frames the one held has to break the golem's grab (J + K)
@@ -14274,6 +14274,7 @@ function fuseEnd(f) { // ten seconds are up: the armour crumbles off him and the
 }
 function armourUp(f) { const g = f.golem; if (!g) return; f.ch = FUSED_CH; f.fuseT = FUSE_T; f.fuse = null; g.broken = true; g.hidden = true; g.brokenT = 9999; g.act = null; g.queue = null; g.hold = null; } // (a sample that starts with him already in the armour)
 const armorOf = f => (f.ch.fused ? ARMOR_PARTS.length : f.fuse ? f.fuse.n : f.move && f.move.stoneSkin ? 'skin' : 0); // (how much of the armour to draw on him)
+const GOLEM_CHASE = 0.8; // (1.7.2: how fast it walks and dashes in toward the opponent — the blows' own lunges keep GOLEM_SLOW)
 const GOLEM_SLOW = 0.5; // (the golem moves at 50% of its old speed: slow and heavy — a little quicker in 1.7.2)
 const GOLEM_ACT = { // startup / active / recovery (frames), and the blow
   lp: { su: 9, ac: 3, rec: 17, recHit: 12, light: true, reach: [-20, 85], y: [40, 140], h: { dmg: 27, stun: 22, bstun: 11, push: 1.4, hitstop: 6, str: 0, gdrain: 4, height: 'mid', label: 'Golem Jab' } }, // U: mid
@@ -14435,8 +14436,8 @@ function golemUpdate(f, o) {
     if (q) golemStart(f, q); // (every order is thrown at once, right where the golem stands, with its own fixed reach: no walking in first, no lunge)
     if (!g.act) {
       const overhead = o.state === 'jump' && o.y > 40 && dist < GOLEM_GAP; // (someone jumping over it: it holds its ground rather than run in under them and push them back)
-      if (inp.h && !overhead) { const away = Math.sign(inp.h) === -(Math.sign(o.x - f.x) || f.facing), sp = (g.y > 0 ? 3.5 : 2.6) * GOLEM_SLOW; g.x += dir * sp; g.spd = sp; } // it always moves toward the opponent: when he backs away it dashes in, when he walks in it walks in
-      else if (g.y <= 0 && !g.crouch && dist > (q ? 80 : GOLEM_GAP + 6)) { const sp = 2.5 * GOLEM_SLOW; g.x += dir * sp; g.spd = sp; } // otherwise it walks to the opponent itself
+      if (inp.h && !overhead) { const away = Math.sign(inp.h) === -(Math.sign(o.x - f.x) || f.facing), sp = (g.y > 0 ? 3.5 : 2.6) * GOLEM_CHASE; g.x += dir * sp; g.spd = sp; } // it always moves toward the opponent: when he backs away it dashes in, when he walks in it walks in
+      else if (g.y <= 0 && !g.crouch && dist > (q ? 80 : GOLEM_GAP + 6)) { const sp = 2.5 * GOLEM_CHASE; g.x += dir * sp; g.spd = sp; } // otherwise it walks to the opponent itself
       const between = Math.sign(g.x - o.x) === Math.sign(f.x - o.x); // (it belongs between him and them: on their far side, with nothing to do, it hops back over them)
       g.farT = !between && !q && !inp.h && g.y <= 0 ? (g.farT || 0) + 1 : 0;
       /* (it used to hop back over them here: the golem doesn't jump) */
@@ -15500,9 +15501,9 @@ const SPEC_CFG = {
     stringPose: { n2: ['kuCoil', 'kJab2'], n3: ['kuCoil', 'kThrust'], nL: ['kuCoilLow', 'kRise'], nD: ['kuCoilLow', 'kSweep2'], kPass: ['slashW', 'kPassCut'], kFlip: ['tuck', 'kFlipHeel'] },
     tech: {
       '← → + U': { id: 'moonTempest', slot: 'bf:lp', mode: 'shot' },
-      '→ → + U': { id: 'shadowCharge', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'dash' }, // (dashes in like → → + J, at the same pace: spec-kuro-tech.js; the page's rising-fang pose for the hit)
+      '→ → + U': { id: 'shadowCharge', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'dash', dsp: 15.8 }, // (dashes in like → → + J, at the same pace: spec-kuro-tech.js; the page's rising-fang pose for the hit)
       '→ → + I': { id: 'swordSlash', slot: 'fPH', mode: 'old' },
-      '→ → + J': { id: 'cloneStrike', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'dash', noPage: true, poses: ['kHeel'], winds: ['kHeelW'] }, // (his own charging ox kick, now a heel drop from above: spec-kuro-tech.js)
+      '→ → + J': { id: 'cloneStrike', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'dash', dsp: 18, noPage: true, poses: ['kHeel'], winds: ['kHeelW'] }, // (his own charging ox kick, now a heel drop from above: spec-kuro-tech.js)
       '→ → + K': { id: 'teleKick', slot: 'fKH', mode: 'old', boxes: [[8, 70, -15, 25], [25, 70, 50, 70]] }, // (the dive's box rides the kicking foot, as on the page)
       '← ← + U': { id: 'kuroParry', slot: 'bP', mode: 'parry', counter: 'kuroCounter', poses: ['kPalm', 'kElbow', 'kThrust'], winds: ['palmW', 'kPalm', 'slashW'] },
       '← ← + I': { id: 'fireballs', slot: 'bPH', mode: 'shot' },
@@ -22046,6 +22047,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '全キャラ：技の硬直が長いほどダメージが大きくなる。超必殺技以外のすべてのコマンド（通常技・連携・技・ゴーレム・飛び道具）が、硬直0Fで元の55%、10Fで80%、20Fで105%、24F以上で115%のダメージになり、そこからさらに全員+25%（リラだけ+40%、テツは+25%から10%減、カッパ・ジェシーは10%減をさらにもう1回）。ガード時の削りも同じ割合。超必殺技はそのまま',
       'ガードゲージ：30%を切ると回復がとても遅くなり、少ないほどさらに遅い（0で通常の5%、30で通常速度。0から30まで約23秒。以前は約4秒）',
       'CPU対CPUは自動的に「地獄」の強さで戦う（自分で選んだ難易度の設定はそのまま）',
+      'クロ：→→J（踵落とし）のダッシュの速さを、距離や相手の近さに関わらず一定にし、→→Uより少し速い程度に落とした（以前は約1.7倍速かった）。届く距離は少し短くなる',
       'クロ：パワーアップ中、分身が本体の少し前に立ち、すべての攻撃が分身の位置まで届くようになった（リーチ+60。本体の食らい判定はそのまま）',
       'CPUの反応と判断を人間の速さに：反応（相手の技を見てから動くまで）は、ふつう0.28〜0.43秒、むずかしい0.22〜0.32秒、地獄0.17〜0.25秒（かんたんは据え置き）。判断の間隔も長くし、田中・ホーエン・リラだけ特別に速い設定もやめた。発生の遅い技へのジャブ割り込みも、技を見てからになった',
       '追撃ボーナス（2回目の打ち上げ・バウンドで入る+26）を廃止',
@@ -22063,7 +22065,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     { g: 'CPU強化', items: [
       'CPU全体：ふつう・むずかしい・地獄は反応が速く、ガードと反撃・コンボ狙いが増えた（かんたんは据え置き）。プレイヤー対CPUでは歩く速さも少し上げた',
       'CPU：相手の攻撃に重ねてコンボを始めなくなった。同じコンボ・同じ技を続けて選びにくくなり、CPU同士の対戦でいろいろなコンボと技が出る',
-      'ホーエン：ゴーレムのHPを250→420、移動速度を40%→50%に。CPUはゴーレムを温存し（鎧は体力が3割を切った時やゴーレムが壊れた時だけ）、ゴーレムが相手に近い時は殴る・つかむ・足元を狙うを使い分ける。ゴーレムのいる時はゴーレム用コンボを多く使う',
+      'ホーエン：ゴーレムのHPを250→600に。相手に向かって歩く・走り寄る速さを大きく上げた（攻撃中の突進の速さは50%）。CPUはゴーレムを温存し（鎧は体力が3割を切った時やゴーレムが壊れた時だけ）、ゴーレムが相手に近い時は殴る・つかむ・足元を狙うを使い分ける。ゴーレムのいる時はゴーレム用コンボを多く使う',
       '田中：CPUは天使・悪魔の憑依を、打ち上げ・バウンド中のコンボの途中でだけ切り替える（ガード中や通常のヒット中、コンボの外では呼ばない）。打ち上げ2回・バウンド2回、条件が合えば3回。打ち上げ技（残業アッパー、カバン叩き、カバン振り）から始まるコンボを追加',
       '田中：クールダウンが明けていれば、始めるコンボは必ず憑依を切り替えるコンボ（天使→悪魔、悪魔→天使など）。相手の技の空振りやスタンの隙、ジャブが当たった時に優先して使い、憑依はこのコンボのために温存する',
       '田中：憑依中は形態ごとの技を間合いに合わせて使う',

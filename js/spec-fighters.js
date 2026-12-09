@@ -16,9 +16,9 @@ const SPEC_CFG = {
     stringPose: { n2: ['kuCoil', 'kJab2'], n3: ['kuCoil', 'kThrust'], nL: ['kuCoilLow', 'kRise'], nD: ['kuCoilLow', 'kSweep2'], kPass: ['slashW', 'kPassCut'], kFlip: ['tuck', 'kFlipHeel'] },
     tech: {
       '← → + U': { id: 'moonTempest', slot: 'bf:lp', mode: 'shot' },
-      '→ → + U': { id: 'shadowCharge', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'dash' }, // (dashes in like → → + J, at the same pace: spec-kuro-tech.js; the page's rising-fang pose for the hit)
+      '→ → + U': { id: 'shadowCharge', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'dash', dsp: 15.8 }, // (dashes in like → → + J, at the same pace: spec-kuro-tech.js; the page's rising-fang pose for the hit)
       '→ → + I': { id: 'swordSlash', slot: 'fPH', mode: 'old' },
-      '→ → + J': { id: 'cloneStrike', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'dash', noPage: true, poses: ['kHeel'], winds: ['kHeelW'] }, // (his own charging ox kick, now a heel drop from above: spec-kuro-tech.js)
+      '→ → + J': { id: 'cloneStrike', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'dash', dsp: 18, noPage: true, poses: ['kHeel'], winds: ['kHeelW'] }, // (his own charging ox kick, now a heel drop from above: spec-kuro-tech.js)
       '→ → + K': { id: 'teleKick', slot: 'fKH', mode: 'old', boxes: [[8, 70, -15, 25], [25, 70, 50, 70]] }, // (the dive's box rides the kicking foot, as on the page)
       '← ← + U': { id: 'kuroParry', slot: 'bP', mode: 'parry', counter: 'kuroCounter', poses: ['kPalm', 'kElbow', 'kThrust'], winds: ['palmW', 'kPalm', 'slashW'] },
       '← ← + I': { id: 'fireballs', slot: 'bPH', mode: 'shot' },
