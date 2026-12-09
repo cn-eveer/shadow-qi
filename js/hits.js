@@ -430,8 +430,9 @@ const JUG_HOLD = 2, JUG_FLOAT = 22; // an ordinary juggle hit doesn't raise them
 const STUN_DECAY_AFTER = 6; // hits in a combo before ground hit-stun starts to shrink
 const COMBO_DECAY = 0.08, COMBO_DECAY_TECH = 0.1, COMBO_FLOOR = 0.25, COMBO_FLOOR_TECH = 0.2; // each hit after the second in a combo does 8% less (10% for techniques), down to a quarter (a fifth for techniques)
 const AFTER_TWO_RISES = 1.0; // hits after the second lift or bounce do their normal damage
-const CMD_DMG = 0.5; // 1.7.2: every command (normals, strings, techniques, golem, shots) does half of its old damage; the supers (and a hit that carries superHit) keep theirs
-const cmdMul = (a, h) => (h && h.superHit) || (a && a.move && a.move.super) ? 1 : CMD_DMG;
+// 1.7.2: damage follows the move's recovery — the longer he is stuck after it, the harder it hits (0F: x0.55 ... 20F: x1.05 ... 24F and more: x1.15 of the move's own damage); the supers keep theirs
+const CMD_DMG = { base: 0.55, per: 0.025, max: 1.15 };
+const cmdMul = (a, h) => { if ((h && h.superHit) || (a && a.move && a.move.super)) return 1; const m = a && a.move, rec = m && m.recovery != null ? Math.max(0, Math.min(60, m.recovery - 1)) : 10; return Math.min(CMD_DMG.max, CMD_DMG.base + CMD_DMG.per * rec); };
 const EXTEND_BONUS = 0; // 1.7.2: no extension bonus any more (it was 26) // a combo that adds its second lift or bounce (within the rules) earns this much extra damage, once — so juggle → bounce → finisher always does clearly more than juggle → finisher
 const BOUNCE_DMG = 1.3; // a bounce (slammed into the floor and back up) hits 30% harder
 // How high an attack hits, from its animation (where its hitbox reaches when it connects) and what it does:
