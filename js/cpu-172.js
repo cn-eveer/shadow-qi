@@ -5,7 +5,7 @@
 Object.assign(DIFFS.medium, { react: [7, 15], block: 0.88, think: [26, 60], combo: 1.2, punish: 0.45 });
 Object.assign(DIFFS.hard, { react: [4, 9], block: 0.94, think: [12, 30], combo: 2.1, punish: 0.75 });
 Object.assign(DIFFS.hell, { react: [2, 5], block: 0.97, think: [8, 20], combo: 2.8, punish: 0.92 });
-CHARS.salary.cpuBlock = Math.max(CHARS.salary.cpuBlock || 0, 0.8); // (Tanaka guards: he is the one who answers first)
+CHARS.salary.cpuBlock = Math.max(CHARS.salary.cpuBlock || 0, 0.95); // (Tanaka guards: he is the one who answers first)
 
 // --- variety: the same technique is not chosen again and again (a CPU vs CPU fight shows what each fighter can do) ---
 const planKey = p => p && p.btn ? [p.btn, p.ff ? 'f' : p.bb ? 'b' : p.bf ? 'x' : '', p.down ? 'd' : '', p.sup ? 's' : '', p.chain ? 'c' + p.chain.length : ''].join('') : null;
@@ -47,6 +47,9 @@ for (const d of DEMOS.salary || []) if (/Mid-combo/.test(d.name)) d.bounce = /No
   mk('Launch: Briefcase Smash, angel then devil (3 bounces)', 'カバン叩き→天使→悪魔憑依（バウンド3回）', 3, 200, notA, dash, [St('→→+I'), C('→→+J'), C('←←+I'), A('I'), C('→→+J'), C('←←+K'), A('I'), C('→→+I')]);
   mk('Launch: Overtime Uppercut, angel then devil, short (3 bounces)', '打ち上げ→天使→悪魔憑依・短（バウンド3回）', 3, 200, notA, up, [St('↓+I'), C('→→+J'), C('←←+I'), A('I'), C('→→+J'), C('←←+K'), A('I'), C('→→+I')]);
   mk('Launch: Overtime Uppercut, devil then angel, short (3 bounces)', '打ち上げ→悪魔→天使憑依・短（バウンド3回）', 3, 200, notD, up, [St('↓+I'), C('→→+J'), C('←←+K'), A('I'), C('→→+I'), C('←←+I'), A('I'), C('→→+J')]); }
+// the same combos from a counter hit: when they start a slow blow in front of him, ↓ + I hits first (a sure launch) and the rest follows
+for (const d of DEMOS.salary.filter(d => /^Launch:/.test(d.name) && d.steps[0].key === '↓ + I')) { const nm = 'Counter ' + d.name; if (DEMOS.salary.some(x => x.name === nm)) continue;
+  DEMOS.salary.push({ ...d, name: nm, cpu: { counter: true, meter: true, min: 0, max: 130 }, steps: [S('↓ + I', 'counter', { ...d.steps[0].inp, cDist: 125 }), ...d.steps.slice(1)] }); JA_DEMO[nm] = { n: 'カウンター：' + (JA_DEMO[d.name] || {}).n, tail: '', note: '' }; }
 // with the bar for a change of possession, every combo he starts is one of these (2 bounces; 3 with two bars) — the plain ones are for when he cannot change
 function cpuPreferList(f, kind, list) {
   if (!f || f.key !== 'salary' || f.meter < 100) return list;
@@ -85,7 +88,7 @@ function tanakaMidRoute(f, o, dist) {
   if (!f.ctrl || f.ctrl.route || f.meter < 100 || dist > 340 || o.y > 0 || !['stand', 'walk', 'crouch'].includes(f.state) || f.atkCD > 0) return null;
   const whiff = o.state === 'attack' && o.move && !o.hitConnected && o.mf > o.move.startup + (o.move.active || 0) && o.move.startup < 900, sure = o.state === 'stunned' || whiff; // (a sure opening: they're stunned, or their blow missed and they are still recovering)
   if (!sure && !['stand', 'walk', 'crouch'].includes(o.state)) return null; // (not at a guard: the jab would only be blocked)
-  if (Math.random() > (sure ? 0.95 : (game.watch ? 0.3 : Math.min(0.5, 0.18 * dif().combo + 0.08)))) return null;
+  if (Math.random() > (sure ? 0.95 : (game.watch ? 0.25 : Math.min(0.5, 0.18 * dif().combo + 0.08)))) return null;
   let L = DEMOS.salary.filter(d => d.bounce >= 2 && d.cpu && dist >= d.cpu.min && dist <= d.cpu.max && (!d.cpuOK || d.cpuOK(f)) && f.meter >= (typeof d.cpuNeed === 'function' ? d.cpuNeed(f) : d.cpuNeed ?? 100));
   if (!L.length) return null; { const B3 = f.meter >= 200 ? L.filter(d => d.bounce >= 3) : []; if (B3.length && Math.random() < 0.7) L = B3; } // (two bars: three bounces)
   const hist = f.ctrl.routeHist || (f.ctrl.routeHist = []), W = L.map(d => Math.pow(0.35, hist.filter(x => x === d.name).length));
@@ -116,10 +119,10 @@ function tanakaForm(f, o, dist, r) {
     if (threat && dist < 150 && o.move.startup >= 10 && o.mf <= Math.max(2, o.move.startup - 6) && r < 0.3 && !f.taMode) return { btn: 'lp', bb: true }; // (the Bow Parry: only in his own form — the possessed techniques differ)
     if (f.meter < 100 && !f.taMode && ['down', 'getup'].includes(o.state) && dist > 140) return { chargeMP: 50 }; // (they're getting up: a free moment to gather the bar for the next combo)
     const mr = tanakaMidRoute(f, o, dist); if (mr) { f.ctrl.route = mr; return {}; } // (the long combos that change possession in the middle: two lifts and two bounces)
-    if (f.meter < 100 && idle && dist > 280 && r < 0.22) return { chargeMP: 30 + (Math.random() * 30 | 0) }; // (gathers the bar for them: he can't change form without it)
+    if (f.meter < 100 && idle && dist > 250 && r < (game.watch ? 0.35 : 0.22)) return { chargeMP: 30 + (Math.random() * 30 | 0) }; // (gathers the bar for them: he can't change form without it)
     // (no calls out of a combo any more: the angel and the devil are called only in the middle of a juggle — the combos above)
     if (dist < 105 && idle && o.y <= 0 && r < 0.5) return r < 0.34 ? { btn: 'lp' } : r < 0.44 ? { btn: 'lk' } : { btn: 'lp', chain: ['lp', 'hk'] }; // (up close: the jab that the long combos follow)
-    if (idle && o.y <= 0 && dist > 140 && f.y <= 0 && Math.random() < 0.45) { const t = taPick(TA_TECH[f.taMode || 'normal'], dist); if (t) return t; } // (the technique that carries to where they stand)
+    if (idle && o.y <= 0 && dist > 140 && f.y <= 0 && Math.random() < 0.12) { const t = taPick(TA_TECH[f.taMode || 'normal'], dist); if (t) return t; } // (the technique that carries to where they stand)
     if (f.taMode && idle && dist > 330 && r < 0.45) return { walk: 1 }; // (possessed: close the distance — the form's techniques want range)
     return base.apply(this, arguments); }; }
 
@@ -146,3 +149,9 @@ function tanakaForm(f, o, dist, r) {
     const g = f.golem;
     if (g && !g.broken && !g.hidden && !f.ch.fused && !this.route && Math.random() < (game.watch ? 0.5 : Math.min(0.75, 0.3 * dif().combo + 0.15)) && !['knock', 'down'].includes(o.state)) { const rt = pickRoute(f, 'neutral', dist); if (rt) { this.route = rt; return {}; } }
     return base.apply(this, arguments); }; }
+
+// ---------- per-fighter CPU sharpness: how fast it thinks and reacts (1 = as before) — tuned so that, CPU vs CPU, every fighter holds his own ----------
+const CPU_SKILL = { salary: 1.6, alchemist: 1.5, psychic: 1.5 };
+{ const base = CPU.prototype.read; CPU.prototype.read = function (f, frame, o) { const k = CPU_SKILL[f.key] || 1, n0 = this.next, r0 = this.reactAt, o0 = this.threatKey; const out = base.apply(this, arguments);
+    if (k !== 1) { if (this.next !== n0 && this.next > frame) this.next = frame + Math.max(4, Math.round((this.next - frame) / k)); if (this.reactAt !== r0 && this.reactAt > frame) this.reactAt = frame + Math.round((this.reactAt - frame) / k); }
+    return out; }; }

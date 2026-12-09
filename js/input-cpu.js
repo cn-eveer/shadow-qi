@@ -427,7 +427,7 @@ class CPU {
         this.threatKey = th.key;
         // already guarding (in guard stun, just out of it, or holding guard while behind): the next blow of their string or pressure is guarded at once
         const onGuard = f.state === 'blockstun' || frame - (this.blockT ?? -99) <= 20 || frame < (this.guardUntil || 0);
-        this.reactAt = onGuard ? frame : frame + (game.watch ? 4 + Math.random() * 7 : dif().react[0] + Math.random() * (dif().react[1] - dif().react[0])) | 0; // reacts later against a player
+        this.reactAt = onGuard ? frame : frame + (game.watch ? 3 + Math.random() * 5 : dif().react[0] + Math.random() * (dif().react[1] - dif().react[0])) | 0; // reacts later against a player
         const r = Math.random(), jumpProj = game.watch ? 0.7 : 0.85, blockP = Math.max(onGuard ? guardP() : game.watch ? 0.62 : dif().block, f.ch.cpuBlock || 0, th.kind === 'proj' && o.golem ? 0.85 : 0); // (Hohen's stones: guard them) // (more defensive: guards most attacks) // watching: a little less perfect defense, so more combos land
         const duckable = th.kind === 'high' && !(isSpec(o) && o.move && !o.move.normal && !o.move.inString); // (Kuro's, Tetsu's and Mei's techniques can't be ducked)
         this.def = (duckable && !onGuard && r < 0.3) ? 'duck' : r < blockP ? 'block' : (th.kind === 'proj' && r < jumpProj) ? 'jump' : (th.kind === 'air' && !N && r < 0.72) ? 'dp' : (th.kind === 'air' && r < 0.88) ? 'aa' : 'none';
@@ -468,7 +468,7 @@ class CPU {
       this.wakeWait = null; if (dist < 115 && Math.random() < (game.watch ? 0.7 : 0.55)) { out.btn = 'lp'; return out; } }
     if (actionable && !th && o.state === 'attack' && o.move && dist < 140 && o.mf <= o.move.startup && Math.random() < 0.5) { out.h = -gdir; if (isLowAtk(o)) out.down = true; return out; } // they're starting something nearby: guard first
     if (frame < this.chargeUntil && f.meter < 100 && actionable && !th) { out.charge = true; return out; }
-    if (frame >= this.next) { this.plan = this.decide(f, o, dist); this.next = frame + (game.watch ? 16 + Math.random() * 26 : dif().think[0] + Math.random() * (dif().think[1] - dif().think[0])) | 0; } // thinks less often against a player (and attacks less recklessly)
+    if (frame >= this.next) { this.plan = this.decide(f, o, dist); this.next = frame + (game.watch ? 10 + Math.random() * 20 : dif().think[0] + Math.random() * (dif().think[1] - dif().think[0])) | 0; } // thinks less often against a player (and attacks less recklessly)
     if (isSpec(f) && (f.state === 'stand' || f.state === 'walk') && f.atkCD <= 0 && o.y <= 0 && dist < 220 && dist > 50 && ['guard', 'blockstun', 'stand', 'crouch', 'walk'].includes(o.state) && frame >= (this.grabCD || 0)
       && Math.random() < ((o.state === 'guard' || o.state === 'blockstun') ? 0.05 : 0.015) * (0.5 + smart())) { this.plan = { btn: 'lp', grab: true }; this.grabCD = frame + 120; this.next = frame + 12; } // (the grab: guarding doesn't stop it)
     const p = this.plan;
@@ -514,7 +514,7 @@ class CPU {
     const N = f.key === 'ninja', r = Math.random(), s = Math.random() < 0.5 ? 'l' : 'h';
     if (f.golem && (f.fuseG >= 100 || f.meter >= 100)) { const hp = hohenPlan(f, o, dist, r); if (hp && (hp.fuse || hp.sup)) return hp; } // (Hohen: the armour or the super first, when they're ready)
     if (o.golem && Math.random() < 0.75) { const vg = vsGolemPlan(f, o, dist); if (vg) return vg; } // (against Hohen: over the golem, or through it)
-    if (useRoutes(f) && Math.random() < (game.watch ? (dist < 95 ? 0.1 : 0.5) : Math.min(0.8, 0.3 * dif().combo))) { const rt = pickRoute(f, 'neutral', dist); if (rt) { this.route = rt; return {}; } } // go for one of the sample combos
+    if (useRoutes(f) && Math.random() < (game.watch ? (dist < 95 ? 0.3 : 0.55) : Math.min(0.8, 0.3 * dif().combo))) { const rt = pickRoute(f, 'neutral', dist); if (rt) { this.route = rt; return {}; } } // go for one of the sample combos
     if (typeof isSpec === 'function' && isSpec(f)) { // (Kuro, Tetsu, Mei: MP goes on the Lv2 / Lv3 supers and the Lv1 power-up (P + K); ↓ + P + K is the guard-meter tackle, used now and then up close)
       if (f.meter >= 300 && dist < 300 && r < 0.3) return { btn: 'hp', sup: true, ff: true };
       if (f.meter >= 200 && dist < 260 && r < 0.3) return { btn: 'hp', sup: true, bb: true };
