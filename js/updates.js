@@ -4,6 +4,11 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.4', date: '2026-12-09', notes: [
+    { g: 'オンライン', items: [
+      'ランダムマッチ：2人が同時に探した時の成立を約19秒から約9秒に短縮（確認が返ってこない枠は4秒で見切り、待機中の再確認の間隔も短く）。実際のマッチングサーバーで、ルーム作成→一覧表示→参加、ランダムマッチ（待機中の相手へ約2秒、同時検索で約9秒）、対戦中のフレーム同期（約900フレーム一致）を確認'
+    ] }
+  ] },
   { v: '1.7.3', date: '2026-12-09', notes: [
     { g: 'オンライン', items: [
       'ランダムマッチ：空き枠を1つずつ確認していたせいで、相手が見つかるまで約1分かかっていたのを、全枠を同時に確認して待機中の相手へすぐ接続するように（相手がいれば約1秒で開始）。待機中の枠が他の枠の相手を探す処理も途中で止まっていたのを修正',

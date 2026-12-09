@@ -195,7 +195,7 @@ async function hostFirstFree(ids, still) { // take the first free id of the list
 }
 // A connection to an EMPTY name only gives up after about six seconds (the signalling server waits for the owner before it answers "peer-unavailable"), so names are never checked one after another:
 // probeIds asks all of them at once and every owner answers with its card (title, name, fighter, busy). onFound is called as each card arrives.
-function probeIds(peer, ids, onFound, still) {
+function probeIds(peer, ids, onFound, still, wait) {
   const found = [];
   return Promise.all(ids.map(id => new Promise(done => {
     let fin = false, c = null, t = null;
@@ -207,13 +207,13 @@ function probeIds(peer, ids, onFound, still) {
     c.on('open', () => { try { c.send({ t: 'probe' }); } catch (e) {} });
     c.on('data', d => { if (d && d.t === 'info') finish({ title: String(d.title || '').slice(0, 24), name: String(d.name || '').slice(0, 12), char: d.char, busy: !!d.busy }); });
     c.on('error', () => finish(null));
-    t = setTimeout(() => finish(null), 10000); // (a slow connection still gets its answer in; an empty name is over after ~6 s)
+    t = setTimeout(() => finish(null), wait || 10000); // (an empty name answers "unavailable" within a second or so; a name that came alive just as we asked never answers, so a search doesn't wait long on one)
   }))).then(() => found);
 }
 async function randomJoin(guest, ids, still) { // probe every random name at once and join the first one with somebody waiting as soon as it answers (a host that was taken meanwhile says "busy": on to the next one)
   const queue = [], seen = new Set(); let allDone = false, wake = null;
   const poke = () => { if (wake) { const w = wake; wake = null; w(); } };
-  probeIds(guest, ids, l => { for (const c of l) if (!c.busy && !seen.has(c.id)) { seen.add(c.id); queue.push(c); } poke(); }, still).then(() => { allDone = true; poke(); });
+  probeIds(guest, ids, l => { for (const c of l) if (!c.busy && !seen.has(c.id)) { seen.add(c.id); queue.push(c); } poke(); }, still, 4000).then(() => { allDone = true; poke(); });
   for (;;) {
     if (!still()) return false;
     if (queue.length) { const c = queue.shift(); if (await joinId(c.id, guest)) return true; continue; }
@@ -239,9 +239,9 @@ async function netRandom() { // random match: join someone waiting, or wait in a
           if (NET.on || NET.mode !== 'random' || myK === 0) return;
           if (NET.conn) { NET.joinTimer = setTimeout(retry, 5000); return; } // (someone is connecting to us: look again later, in case it falls through)
           try { const g2 = await newGuestPeer(); if (await randomJoin(g2, rids.slice(0, myK), () => !NET.on && NET.mode === 'random' && !NET.conn)) { const old = NET.peer; NET.peer = g2; NET.waitMsg = null; try { old.destroy(); } catch (e) {} return; } /* (we joined them: no longer waiting in our own slot) */ g2.destroy(); } catch (e) {} // (the waiting slot keeps looking for somebody in an earlier one)
-          NET.joinTimer = setTimeout(retry, 5000 + Math.random() * 3000);
+          NET.joinTimer = setTimeout(retry, 2500 + Math.random() * 2000);
         };
-        NET.joinTimer = setTimeout(retry, 4000 + Math.random() * 3000);
+        NET.joinTimer = setTimeout(retry, 1200 + Math.random() * 1500);
         return;
       }
     }

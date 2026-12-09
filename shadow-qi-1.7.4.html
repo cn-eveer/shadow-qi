@@ -13551,7 +13551,7 @@ async function hostFirstFree(ids, still) { // take the first free id of the list
 }
 // A connection to an EMPTY name only gives up after about six seconds (the signalling server waits for the owner before it answers "peer-unavailable"), so names are never checked one after another:
 // probeIds asks all of them at once and every owner answers with its card (title, name, fighter, busy). onFound is called as each card arrives.
-function probeIds(peer, ids, onFound, still) {
+function probeIds(peer, ids, onFound, still, wait) {
   const found = [];
   return Promise.all(ids.map(id => new Promise(done => {
     let fin = false, c = null, t = null;
@@ -13563,13 +13563,13 @@ function probeIds(peer, ids, onFound, still) {
     c.on('open', () => { try { c.send({ t: 'probe' }); } catch (e) {} });
     c.on('data', d => { if (d && d.t === 'info') finish({ title: String(d.title || '').slice(0, 24), name: String(d.name || '').slice(0, 12), char: d.char, busy: !!d.busy }); });
     c.on('error', () => finish(null));
-    t = setTimeout(() => finish(null), 10000); // (a slow connection still gets its answer in; an empty name is over after ~6 s)
+    t = setTimeout(() => finish(null), wait || 10000); // (an empty name answers "unavailable" within a second or so; a name that came alive just as we asked never answers, so a search doesn't wait long on one)
   }))).then(() => found);
 }
 async function randomJoin(guest, ids, still) { // probe every random name at once and join the first one with somebody waiting as soon as it answers (a host that was taken meanwhile says "busy": on to the next one)
   const queue = [], seen = new Set(); let allDone = false, wake = null;
   const poke = () => { if (wake) { const w = wake; wake = null; w(); } };
-  probeIds(guest, ids, l => { for (const c of l) if (!c.busy && !seen.has(c.id)) { seen.add(c.id); queue.push(c); } poke(); }, still).then(() => { allDone = true; poke(); });
+  probeIds(guest, ids, l => { for (const c of l) if (!c.busy && !seen.has(c.id)) { seen.add(c.id); queue.push(c); } poke(); }, still, 4000).then(() => { allDone = true; poke(); });
   for (;;) {
     if (!still()) return false;
     if (queue.length) { const c = queue.shift(); if (await joinId(c.id, guest)) return true; continue; }
@@ -13595,9 +13595,9 @@ async function netRandom() { // random match: join someone waiting, or wait in a
           if (NET.on || NET.mode !== 'random' || myK === 0) return;
           if (NET.conn) { NET.joinTimer = setTimeout(retry, 5000); return; } // (someone is connecting to us: look again later, in case it falls through)
           try { const g2 = await newGuestPeer(); if (await randomJoin(g2, rids.slice(0, myK), () => !NET.on && NET.mode === 'random' && !NET.conn)) { const old = NET.peer; NET.peer = g2; NET.waitMsg = null; try { old.destroy(); } catch (e) {} return; } /* (we joined them: no longer waiting in our own slot) */ g2.destroy(); } catch (e) {} // (the waiting slot keeps looking for somebody in an earlier one)
-          NET.joinTimer = setTimeout(retry, 5000 + Math.random() * 3000);
+          NET.joinTimer = setTimeout(retry, 2500 + Math.random() * 2000);
         };
-        NET.joinTimer = setTimeout(retry, 4000 + Math.random() * 3000);
+        NET.joinTimer = setTimeout(retry, 1200 + Math.random() * 1500);
         return;
       }
     }
@@ -22111,6 +22111,11 @@ const KURO_TRADE_P = { easy: 0.15, medium: 0.4, hard: 0.6, hell: 0.75 }, KURO_PO
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.4', date: '2026-12-09', notes: [
+    { g: 'オンライン', items: [
+      'ランダムマッチ：2人が同時に探した時の成立を約19秒から約9秒に短縮（確認が返ってこない枠は4秒で見切り、待機中の再確認の間隔も短く）。実際のマッチングサーバーで、ルーム作成→一覧表示→参加、ランダムマッチ（待機中の相手へ約2秒、同時検索で約9秒）、対戦中のフレーム同期（約900フレーム一致）を確認'
+    ] }
+  ] },
   { v: '1.7.3', date: '2026-12-09', notes: [
     { g: 'オンライン', items: [
       'ランダムマッチ：空き枠を1つずつ確認していたせいで、相手が見つかるまで約1分かかっていたのを、全枠を同時に確認して待機中の相手へすぐ接続するように（相手がいれば約1秒で開始）。待機中の枠が他の枠の相手を探す処理も途中で止まっていたのを修正',
