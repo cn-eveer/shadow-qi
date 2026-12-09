@@ -431,7 +431,7 @@ const STUN_DECAY_AFTER = 6; // hits in a combo before ground hit-stun starts to 
 const COMBO_DECAY = 0.08, COMBO_DECAY_TECH = 0.1, COMBO_FLOOR = 0.25, COMBO_FLOOR_TECH = 0.2; // each hit after the second in a combo does 8% less (10% for techniques), down to a quarter (a fifth for techniques)
 const AFTER_TWO_RISES = 1.0; // hits after the second lift or bounce do their normal damage
 // 1.7.2: damage follows the move's recovery — the longer he is stuck after it, the harder it hits (0F: x0.55 ... 20F: x1.05 ... 24F and more: x1.15 of the move's own damage), then +25% (Lyra +40%); the supers keep theirs
-const CMD_DMG = { base: 0.55, per: 0.025, max: 1.15, all: 1.25, psychic: 1.4, kappa: 1.25 * 0.9, gunman: 1.25 * 0.9, brawler: 1.25 * 0.9 }; // (all: +25% for everyone, Lyra +40% instead; Kappa, Jesse and Tetsu -10% of that)
+const CMD_DMG = { base: 0.55, per: 0.025, max: 1.15, all: 1.25, psychic: 1.4, kappa: 1.25 * 0.9 * 0.9, gunman: 1.25 * 0.9 * 0.9, brawler: 1.25 * 0.9 }; // (all: +25% for everyone, Lyra +40% instead; Tetsu -10% of that, Kappa and Jesse -10% twice)
 const cmdMul = (a, h) => { if ((h && h.superHit) || (a && a.move && a.move.super)) return 1; const m = a && a.move, rec = m && m.recovery != null ? Math.max(0, Math.min(60, m.recovery - 1)) : 10; return Math.min(CMD_DMG.max, CMD_DMG.base + CMD_DMG.per * rec) * (a && CMD_DMG[a.key] || CMD_DMG.all); };
 const EXTEND_BONUS = 0; // 1.7.2: no extension bonus any more (it was 26) // a combo that adds its second lift or bounce (within the rules) earns this much extra damage, once — so juggle → bounce → finisher always does clearly more than juggle → finisher
 const BOUNCE_DMG = 1.3; // a bounce (slammed into the floor and back up) hits 30% harder
