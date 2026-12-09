@@ -99,7 +99,7 @@ const hStone = (label, chain) => beat(label, 'hoThrow', null, { noSmear: true, w
   L.jk1 = throwing('Air Stone Volley', (f, o) => alchemistVolley(f, o, 0, 1), { startup: 7 });
   L.sk1 = beat('Golem Backhand', 'gAim', 'lowk'); // K: the golem's heavy backhand at head height (K no longer charges a volley: the great stone is ← → + K)
 }
-const GOLEM_LIFE = 1800, GOLEM_REBUILD = 300, GOLEM_HP = 250; // frames the golem lasts before it crumbles (thirty seconds) and takes to rebuild (five); its own health (a third of a fighter's)
+const GOLEM_LIFE = 1800, GOLEM_REBUILD = 300, GOLEM_HP = 420; // frames the golem lasts before it crumbles (thirty seconds) and takes to rebuild (five); its own health (1.7.2: 420, it was 250)
 const STONE_REGEN = 90; // frames for a stone to come back (a second and a half)
 const GRAB_CD = 150; // frames after a hold lets go before the golem can grab again (no grab loops)
 const GOLEM_ESCAPE = 20; // frames the one held has to break the golem's grab (J + K)
@@ -315,7 +315,7 @@ function fuseEnd(f) { // ten seconds are up: the armour crumbles off him and the
 }
 function armourUp(f) { const g = f.golem; if (!g) return; f.ch = FUSED_CH; f.fuseT = FUSE_T; f.fuse = null; g.broken = true; g.hidden = true; g.brokenT = 9999; g.act = null; g.queue = null; g.hold = null; } // (a sample that starts with him already in the armour)
 const armorOf = f => (f.ch.fused ? ARMOR_PARTS.length : f.fuse ? f.fuse.n : f.move && f.move.stoneSkin ? 'skin' : 0); // (how much of the armour to draw on him)
-const GOLEM_SLOW = 0.4; // (the golem moves at 40% of its old speed: slow and heavy)
+const GOLEM_SLOW = 0.5; // (the golem moves at 50% of its old speed: slow and heavy — a little quicker in 1.7.2)
 const GOLEM_ACT = { // startup / active / recovery (frames), and the blow
   lp: { su: 9, ac: 3, rec: 17, recHit: 12, light: true, reach: [-20, 85], y: [40, 140], h: { dmg: 27, stun: 22, bstun: 11, push: 1.4, hitstop: 6, str: 0, gdrain: 4, height: 'mid', label: 'Golem Jab' } }, // U: mid
   lp2: { su: 8, ac: 3, rec: 17, recHit: 12, light: true, reach: [-20, 90], y: [40, 140], h: { dmg: 28, stun: 22, bstun: 11, push: 1.4, hitstop: 6, str: 0, gdrain: 5, height: 'high', label: 'Golem Hook' } }, // U, U: the other fist, at head height — a high

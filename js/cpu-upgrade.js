@@ -64,4 +64,16 @@ for (const key of ['ninja', 'brawler', 'staff']) for (const d of DEMOS[key] || [
   d.cpu = /Punch/.test(k) ? (/^↓/.test(k) ? { min: 0, max: 160 } : { min: 0, max: 220, meter: true }) : /^(↓ \+ )?[UIJK]$/.test(k) ? { min: 0, max: 105 } : /[→←]/.test(k) ? { min: 130, max: 330 } : d.cpu || {}; }
 const ROUTE_STRONG = /Lv3|Lv2|Longest|Max combo|bounce|Sanctuary|Hail|Noon|Storm|Fury|Express|Oath|Judgement|2-bar/i;
 const routeScore = r => r ? r.steps.length * 1.5 + (ROUTE_STRONG.test(r.name || '') ? 8 : 0) : -1;
-{ const base = pickRoute; pickRoute = function (f, kind, dist) { let best = null; const tries = game.watch ? 3 : ({ easy: 1, medium: 2, hard: 4, hell: 6 }[game.diff] ?? 2); for (let i = 0; i < tries; i++) { const r = base.call(this, f, kind, dist); if (r && routeScore(r) > routeScore(best)) best = r; } return best; }; }
+// (1.7.2) the route it takes is no longer always the strongest one: it gathers a few candidates and picks among them by strength, and a route it just played is much less likely again — so a CPU vs CPU fight shows many different combos
+const routeBonus = (f, r) => (typeof tanakaRouteBonus === 'function' ? tanakaRouteBonus(f, r) : 0);
+{ const base = pickRoute; pickRoute = function (f, kind, dist) {
+    if (kind === 'neutral') { const o = other(f); if (o && o.state === 'attack' && o.move && dist < 280 && o.mf <= o.move.startup + (o.move.active || 0) && !o.hitConnected) return null; // (never start a combo into their blow: wait until it has been guarded or has missed)
+      if (o && (o.state === 'dash' || (o.state === 'jump' && o.y > 40)) && dist < 220) return null; }
+    const tries = game.watch ? 9 : ({ easy: 1, medium: 4, hard: 6, hell: 8 }[game.diff] ?? 3), cands = new Map();
+    for (let i = 0; i < tries; i++) { const r = base.call(this, f, kind, dist); if (r) { const k = r.demo || r.name; if (!cands.has(k)) cands.set(k, r); } }
+    if (!cands.size) return null;
+    const ctl = f.ctrl, hist = ctl ? (ctl.routeHist = ctl.routeHist || []) : null, temp = game.watch ? 16 : 9; // (watching: flatter, so more of them show up)
+    let tot = 0; const w = [...cands.values()].map(r => { const k = r.demo || r.name, used = hist ? hist.filter(x => x === k).length : 0, wt = Math.exp((routeScore(r) + routeBonus(f, r)) / temp) * Math.pow(0.3, used); tot += wt; return [wt, r]; });
+    let x = Math.random() * tot, pick = w[w.length - 1][1]; for (const [wt, r] of w) { if ((x -= wt) <= 0) { pick = r; break; } }
+    if (hist) { hist.push(pick.demo || pick.name); if (hist.length > 6) hist.shift(); }
+    return pick; }; }

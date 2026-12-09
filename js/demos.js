@@ -689,12 +689,13 @@ class DemoCtrl { // plays the current sample combo, one step at a time
 function pickRoute(f, kind, dist) {
   const list = DEMOS[f.key].filter(d => {
     const c = d.cpu, s0 = d.steps[0].inp; if (!c) return false;
-    if (c.meter && f.meter < (d.aMeter || 100)) return false;
+    if (c.meter && f.meter < (d.cpuNeed !== undefined ? (typeof d.cpuNeed === 'function' ? d.cpuNeed(f) : d.cpuNeed) : (d.aMeter || 100))) return false; // (cpuNeed: what the CPU really has to spend — Tanaka's possession combos show 3 bars for the sample, but cost 1 per call)
+    if (d.cpuOK && !d.cpuOK(f, kind, dist)) return false;
     if (f.golem) { // Hohen: routes for the golem armour only in it; a route that needs the golem in front of him or behind them only when it's there
       if (!!c.fused !== !!f.ch.fused || (c.fuse && f.meter < 100)) return false;
       if (c.golem) { const g = f.golem, o = other(f); if (g.broken || g.hidden || (c.golem === 'front') !== (Math.sign(g.x - o.x) === Math.sign(f.x - o.x))) return false; } }
     if (kind === 'neutral') return !c.counter && !c.parry && dist >= c.min && dist <= c.max;
-    if (kind === 'confirm') return s0.btn === 'hp' && s0.down && !s0.ff && !s0.bb; // starts with ↓ + I
+    if (kind === 'confirm') return (s0.btn === 'hp' && s0.down && !s0.ff && !s0.bb) || !!d.cpuConfirm; // starts with ↓ + I (or a sample marked to follow a landed jab: cpuConfirm)
     if (kind === 'stun') return d.steps.some(st => st.when === 'stun');
     if (kind === 'juggle') return d.steps[1] && d.steps[1].when === 'air';
     return !!c[kind];

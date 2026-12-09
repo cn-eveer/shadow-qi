@@ -5787,12 +5787,13 @@ class DemoCtrl { // plays the current sample combo, one step at a time
 function pickRoute(f, kind, dist) {
   const list = DEMOS[f.key].filter(d => {
     const c = d.cpu, s0 = d.steps[0].inp; if (!c) return false;
-    if (c.meter && f.meter < (d.aMeter || 100)) return false;
+    if (c.meter && f.meter < (d.cpuNeed !== undefined ? (typeof d.cpuNeed === 'function' ? d.cpuNeed(f) : d.cpuNeed) : (d.aMeter || 100))) return false; // (cpuNeed: what the CPU really has to spend — Tanaka's possession combos show 3 bars for the sample, but cost 1 per call)
+    if (d.cpuOK && !d.cpuOK(f, kind, dist)) return false;
     if (f.golem) { // Hohen: routes for the golem armour only in it; a route that needs the golem in front of him or behind them only when it's there
       if (!!c.fused !== !!f.ch.fused || (c.fuse && f.meter < 100)) return false;
       if (c.golem) { const g = f.golem, o = other(f); if (g.broken || g.hidden || (c.golem === 'front') !== (Math.sign(g.x - o.x) === Math.sign(f.x - o.x))) return false; } }
     if (kind === 'neutral') return !c.counter && !c.parry && dist >= c.min && dist <= c.max;
-    if (kind === 'confirm') return s0.btn === 'hp' && s0.down && !s0.ff && !s0.bb; // starts with ↓ + I
+    if (kind === 'confirm') return (s0.btn === 'hp' && s0.down && !s0.ff && !s0.bb) || !!d.cpuConfirm; // starts with ↓ + I (or a sample marked to follow a landed jab: cpuConfirm)
     if (kind === 'stun') return d.steps.some(st => st.when === 'stun');
     if (kind === 'juggle') return d.steps[1] && d.steps[1].when === 'air';
     return !!c[kind];
@@ -6325,7 +6326,7 @@ function update(f, o, inp) {
       if (inp.down) { if (f.state !== 'crouch') setState(f, 'crouch'); f.vx = !f.backHeld && Math.sign(inp.h) === toward ? toward * f.ch.walk * 0.45 * (f.poisonT > 0 ? 0.6 : 1) * floodWalkMul(f) : 0; break; } // (crouching, ↓ + forward edges forward; ↓ + back stays the crouching guard)
       if ((f.backHeld || autoGuardFor(f, toward)) && threatened(f, o)) { if (f.state !== 'guard') setState(f, 'guard'); f.vx = 0; break; } // (auto guard: standing still is enough)
       if (f.state !== 'stand') setState(f, 'stand');
-      f.vx = inp.h * (f.backHeld ? f.ch.back : f.ch.walk) * (f.ctrl instanceof CPU && !game.watch ? 0.75 : 1) * (f.poisonT > 0 ? 0.6 : 1) * floodWalkMul(f); // the CPU walks slower against a player; poison slows anyone; in the flood the kappa swims fast and the other wades
+      f.vx = inp.h * (f.backHeld ? f.ch.back : f.ch.walk) * (f.ctrl instanceof CPU && !game.watch ? 0.88 : 1) * (f.poisonT > 0 ? 0.6 : 1) * floodWalkMul(f); // the CPU walks slower against a player; poison slows anyone; in the flood the kappa swims fast and the other wades
       if (f.vx) f.walkPh += Math.abs(f.vx) * 0.085 * (f.backHeld ? -1 : 1);
       break;
     }
@@ -14052,7 +14053,7 @@ const hStone = (label, chain) => beat(label, 'hoThrow', null, { noSmear: true, w
   L.jk1 = throwing('Air Stone Volley', (f, o) => alchemistVolley(f, o, 0, 1), { startup: 7 });
   L.sk1 = beat('Golem Backhand', 'gAim', 'lowk'); // K: the golem's heavy backhand at head height (K no longer charges a volley: the great stone is ← → + K)
 }
-const GOLEM_LIFE = 1800, GOLEM_REBUILD = 300, GOLEM_HP = 250; // frames the golem lasts before it crumbles (thirty seconds) and takes to rebuild (five); its own health (a third of a fighter's)
+const GOLEM_LIFE = 1800, GOLEM_REBUILD = 300, GOLEM_HP = 420; // frames the golem lasts before it crumbles (thirty seconds) and takes to rebuild (five); its own health (1.7.2: 420, it was 250)
 const STONE_REGEN = 90; // frames for a stone to come back (a second and a half)
 const GRAB_CD = 150; // frames after a hold lets go before the golem can grab again (no grab loops)
 const GOLEM_ESCAPE = 20; // frames the one held has to break the golem's grab (J + K)
@@ -14268,7 +14269,7 @@ function fuseEnd(f) { // ten seconds are up: the armour crumbles off him and the
 }
 function armourUp(f) { const g = f.golem; if (!g) return; f.ch = FUSED_CH; f.fuseT = FUSE_T; f.fuse = null; g.broken = true; g.hidden = true; g.brokenT = 9999; g.act = null; g.queue = null; g.hold = null; } // (a sample that starts with him already in the armour)
 const armorOf = f => (f.ch.fused ? ARMOR_PARTS.length : f.fuse ? f.fuse.n : f.move && f.move.stoneSkin ? 'skin' : 0); // (how much of the armour to draw on him)
-const GOLEM_SLOW = 0.4; // (the golem moves at 40% of its old speed: slow and heavy)
+const GOLEM_SLOW = 0.5; // (the golem moves at 50% of its old speed: slow and heavy — a little quicker in 1.7.2)
 const GOLEM_ACT = { // startup / active / recovery (frames), and the blow
   lp: { su: 9, ac: 3, rec: 17, recHit: 12, light: true, reach: [-20, 85], y: [40, 140], h: { dmg: 27, stun: 22, bstun: 11, push: 1.4, hitstop: 6, str: 0, gdrain: 4, height: 'mid', label: 'Golem Jab' } }, // U: mid
   lp2: { su: 8, ac: 3, rec: 17, recHit: 12, light: true, reach: [-20, 90], y: [40, 140], h: { dmg: 28, stun: 22, bstun: 11, push: 1.4, hitstop: 6, str: 0, gdrain: 5, height: 'high', label: 'Golem Hook' } }, // U, U: the other fist, at head height — a high
@@ -20238,7 +20239,19 @@ for (const key of ['ninja', 'brawler', 'staff']) for (const d of DEMOS[key] || [
   d.cpu = /Punch/.test(k) ? (/^↓/.test(k) ? { min: 0, max: 160 } : { min: 0, max: 220, meter: true }) : /^(↓ \+ )?[UIJK]$/.test(k) ? { min: 0, max: 105 } : /[→←]/.test(k) ? { min: 130, max: 330 } : d.cpu || {}; }
 const ROUTE_STRONG = /Lv3|Lv2|Longest|Max combo|bounce|Sanctuary|Hail|Noon|Storm|Fury|Express|Oath|Judgement|2-bar/i;
 const routeScore = r => r ? r.steps.length * 1.5 + (ROUTE_STRONG.test(r.name || '') ? 8 : 0) : -1;
-{ const base = pickRoute; pickRoute = function (f, kind, dist) { let best = null; const tries = game.watch ? 3 : ({ easy: 1, medium: 2, hard: 4, hell: 6 }[game.diff] ?? 2); for (let i = 0; i < tries; i++) { const r = base.call(this, f, kind, dist); if (r && routeScore(r) > routeScore(best)) best = r; } return best; }; }
+// (1.7.2) the route it takes is no longer always the strongest one: it gathers a few candidates and picks among them by strength, and a route it just played is much less likely again — so a CPU vs CPU fight shows many different combos
+const routeBonus = (f, r) => (typeof tanakaRouteBonus === 'function' ? tanakaRouteBonus(f, r) : 0);
+{ const base = pickRoute; pickRoute = function (f, kind, dist) {
+    if (kind === 'neutral') { const o = other(f); if (o && o.state === 'attack' && o.move && dist < 280 && o.mf <= o.move.startup + (o.move.active || 0) && !o.hitConnected) return null; // (never start a combo into their blow: wait until it has been guarded or has missed)
+      if (o && (o.state === 'dash' || (o.state === 'jump' && o.y > 40)) && dist < 220) return null; }
+    const tries = game.watch ? 9 : ({ easy: 1, medium: 4, hard: 6, hell: 8 }[game.diff] ?? 3), cands = new Map();
+    for (let i = 0; i < tries; i++) { const r = base.call(this, f, kind, dist); if (r) { const k = r.demo || r.name; if (!cands.has(k)) cands.set(k, r); } }
+    if (!cands.size) return null;
+    const ctl = f.ctrl, hist = ctl ? (ctl.routeHist = ctl.routeHist || []) : null, temp = game.watch ? 16 : 9; // (watching: flatter, so more of them show up)
+    let tot = 0; const w = [...cands.values()].map(r => { const k = r.demo || r.name, used = hist ? hist.filter(x => x === k).length : 0, wt = Math.exp((routeScore(r) + routeBonus(f, r)) / temp) * Math.pow(0.3, used); tot += wt; return [wt, r]; });
+    let x = Math.random() * tot, pick = w[w.length - 1][1]; for (const [wt, r] of w) { if ((x -= wt) <= 0) { pick = r; break; } }
+    if (hist) { hist.push(pick.demo || pick.name); if (hist.length > 6) hist.shift(); }
+    return pick; }; }
 
 </script>
     <script>
@@ -21814,19 +21827,149 @@ const KK_IDS = new Set(['kFlip', 'tAxe2', 'mSwing2']);
 
 </script>
     <script>
+// ---------- 1.7.2: a stronger CPU — Hohen's golem plan, Tanaka's two possessions, and more variety ----------
+// (loaded after frame-171.js; everything here wraps or replaces the CPU's plans, so the rules and the frame data stay as they were)
+
+// --- every level above Easy thinks a little sooner, guards and punishes more, and goes for combos more often (player vs CPU) ---
+Object.assign(DIFFS.medium, { react: [7, 15], block: 0.88, think: [26, 60], combo: 1.2, punish: 0.45 });
+Object.assign(DIFFS.hard, { react: [4, 9], block: 0.94, think: [12, 30], combo: 2.1, punish: 0.75 });
+Object.assign(DIFFS.hell, { react: [2, 5], block: 0.97, think: [8, 20], combo: 2.8, punish: 0.92 });
+CHARS.salary.cpuBlock = Math.max(CHARS.salary.cpuBlock || 0, 0.8); // (Tanaka guards: he is the one who answers first)
+
+// --- variety: the same technique is not chosen again and again (a CPU vs CPU fight shows what each fighter can do) ---
+const planKey = p => p && p.btn ? [p.btn, p.ff ? 'f' : p.bb ? 'b' : p.bf ? 'x' : '', p.down ? 'd' : '', p.sup ? 's' : '', p.chain ? 'c' + p.chain.length : ''].join('') : null;
+{ const base = CPU.prototype.decide; CPU.prototype.decide = function (f, o, dist) {
+    let p = base.apply(this, arguments); const k = planKey(p); if (!k) return p;
+    const h = this.techHist || (this.techHist = []);
+    for (let i = 0; i < 2 && h.filter(x => x === planKey(p)).length >= 2; i++) { const p2 = base.apply(this, arguments); if (!p2 || !p2.btn) break; p = p2; }
+    h.push(planKey(p)); if (h.length > 8) h.shift(); return p; }; }
+
+// ---------- Tanaka: when to call the angel or the devil, and which of the form's techniques fit the range ----------
+// the cost of a sample that calls a form: one bar per call (the samples show 3 bars; the CPU only has to hold what it spends)
+const taFormOf = d => /Angel/.test(d.name) && !/Devil/.test(d.name) ? 'angel' : /Devil/.test(d.name) && !/Angel/.test(d.name) ? 'devil' : null;
+for (const d of DEMOS.salary || []) {
+  if (!d.cpu || !d.cpu.meter) continue;
+  const n = d.name;
+  if (/Mid-combo: Normal → Angel → Devil/.test(n)) { d.cpuNeed = 200; d.cpuOK = f => !f.taMode; }
+  else if (/Mid-combo: Normal → (Angel|Devil)/.test(n)) { d.cpuNeed = 100; d.cpuOK = f => !f.taMode; }
+  else if (/Mid-combo: Angel → Devil/.test(n)) { d.cpuNeed = f => (f.taMode === 'angel' ? 100 : 200); d.cpuOK = f => f.taMode !== 'devil'; }
+  else if (/^\d+\. (Angel|Devil)/.test(n)) { const m = /Angel/.test(n.replace(/^\d+\. /, '')) ? 'angel' : 'devil'; d.cpuNeed = f => (f.taMode === m ? 0 : 100); d.cpuOK = f => f.taMode !== (m === 'angel' ? 'devil' : 'angel') || f.meter >= 100; } // (the other form on: calling this one switches over)
+  else if (/Angel Possession|Devil Possession/.test(n)) { const m = /Angel/.test(n) ? 'angel' : 'devil'; d.cpuNeed = f => (f.taMode === m ? 0 : 100); }
+  else if (/^19\. Overtime|Avalanche|Express|into Express/.test(n)) d.cpuNeed = d.aMeter; // (the supers keep their price)
+}
+// a jab that landed: the long strings and the form-changing combos follow it (they all open with U)
+for (const d of DEMOS.salary || []) if (d.cpu && d.steps[0] && d.steps[0].key === 'U' && d.steps[0].when === 'start' && d.steps.length >= 2 && !/Guard|Punish|Counter/.test(d.name)) d.cpuConfirm = true;
+// the form's own combo already in force: skip the call (it costs a bar and a mode already on is not called again)
+{ const base = pickRoute; pickRoute = function (f, kind, dist) { const r = base.apply(this, arguments);
+    if (r && f.key === 'salary' && f.taMode && r.i === 0 && r.steps[0] && r.steps[0].key === 'W') { const m = r.steps[0].inp.btn === 'hp' ? 'angel' : 'devil'; if (m === f.taMode) { r.i = 1; r.i0 = 1; } }
+    return r; }; }
+// what a route is worth to Tanaka beyond its length: the ones that change possession in the middle are the longest, and a form already on wants its own combos
+function tanakaRouteBonus(f, r) {
+  if (!f || f.key !== 'salary' || !r) return 0; const n = r.demo || r.name || '';
+  let b = 0; if (/Mid-combo/.test(n)) b += 14; else if (/Angel|Devil/.test(n) && !/Possession$/.test(n)) b += 6;
+  if (f.taMode) { const m = /Angel/.test(n) ? 'angel' : /Devil/.test(n) ? 'devil' : null; if (m === f.taMode) b += 5; else if (m && /Mid-combo/.test(n) === false) b -= 4; }
+  else if (/^\d+\. (Angel|Devil)|Mid-combo/.test(n) && f.hp < 400) b -= 3;
+  return b;
+}
+// the techniques of each form (and of Tanaka himself) by how far they carry: [command, nearest, farthest, weight]
+const TA_TECH = {
+  normal: [[{ btn: 'lp', ff: true }, 140, 330, 2], [{ btn: 'hp', ff: true }, 150, 330, 3], [{ btn: 'lk', ff: true }, 120, 300, 2.5], [{ btn: 'hk', ff: true }, 150, 330, 2], [{ btn: 'hk', bf: true }, 120, 300, 2.5],
+    [{ btn: 'lp', bf: true }, 150, 420, 1.5], [{ btn: 'hp', bf: true }, 150, 420, 1.5]],
+  angel: [[{ btn: 'lp', ff: true }, 110, 300, 2], [{ btn: 'hp', ff: true }, 110, 320, 3], [{ btn: 'lk', ff: true }, 150, 380, 2], [{ btn: 'hk', ff: true }, 90, 250, 3], [{ btn: 'lk', bb: true }, 170, 420, 1.5]],
+  devil: [[{ btn: 'lp', ff: true }, 90, 270, 3], [{ btn: 'hp', ff: true }, 120, 330, 2.5], [{ btn: 'lk', ff: true }, 120, 350, 2], [{ btn: 'hk', ff: true }, 60, 180, 3]],
+};
+const taPick = (list, dist) => { const ok = list.filter(t => dist >= t[1] && dist <= t[2]); if (!ok.length) return null; let tot = 0; for (const t of ok) tot += t[3]; let x = Math.random() * tot; for (const t of ok) if ((x -= t[3]) <= 0) return { ...t[0] }; return { ...ok[0][0] }; };
+const taCall = m => m === 'angel' ? { btn: 'hp', bb: true } : { btn: 'hk', bb: true };
+// the time to call: they can't hit him while the spirit rises (it takes a moment)
+const taSafe = (f, o, dist) => o.state === 'down' || o.state === 'getup' || o.state === 'stunned' || o.state === 'knock' || (dist > 210 && !['attack', 'dash', 'jump'].includes(o.state) && !projs.some(q => q.owner === o && !q.dead));
+// choose the form by the state of the fight
+function tanakaForm(f, o, dist, r) {
+  if (f.meter < 100 || !taSafe(f, o, dist) || f.state === 'attack') return null;
+  const hpR = f.hp / 1000, oR = o.hp / 1000, m = f.taMode, left = f.taModeT || 0, low = f.guard < 40;
+  if (!m) {
+    if ((hpR < 0.5 || low) && r < 0.55) return taCall('angel'); // hurt, or the guard is nearly gone: the angel mends him
+    if ((oR < 0.55 || hpR >= 0.5) && r < 0.4) return taCall('devil'); // healthy, or they are the hurt one: the devil's strength
+    if (r < 0.15) return taCall(Math.random() < 0.5 ? 'angel' : 'devil');
+  } else if (m === 'angel') {
+    if (hpR > 0.65 && f.guard > 60 && (left < 400 || oR < 0.5) && r < 0.4) return taCall('devil'); // done mending: now he hits
+  } else if (m === 'devil') {
+    if ((hpR < 0.4 || low) && r < 0.6) return taCall('angel'); // he's taking the extra damage: the angel
+    if (left < 90 && f.meter >= 200 && r < 0.3) return taCall('angel');
+  }
+  return null;
+}
+{ const base = tanakaCpu; tanakaCpu = function (f, o, dist, r) {
+    const idle = !['attack', 'hitstun', 'knock', 'blockstun', 'down', 'getup'].includes(o.state), threat = o.state === 'attack' && o.move && o.y <= 0;
+    if (threat && dist < 150 && o.move.startup >= 10 && o.mf <= Math.max(2, o.move.startup - 6) && r < 0.3 && !f.taMode) return { btn: 'lp', bb: true }; // (the Bow Parry: only in his own form — the possessed techniques differ)
+    const fp = tanakaForm(f, o, dist, Math.random()); if (fp) return fp;
+    if (dist < 105 && idle && o.y <= 0 && r < 0.5) return r < 0.34 ? { btn: 'lp' } : r < 0.44 ? { btn: 'lk' } : { btn: 'lp', chain: ['lp', 'hk'] }; // (up close: the jab that the long combos follow)
+    if (idle && o.y <= 0 && dist > 140 && f.y <= 0 && Math.random() < 0.45) { const t = taPick(TA_TECH[f.taMode || 'normal'], dist); if (t) return t; } // (the technique that carries to where they stand)
+    if (f.taMode && idle && dist > 330 && r < 0.45) return { walk: 1 }; // (possessed: close the distance — the form's techniques want range)
+    return base.apply(this, arguments); }; }
+
+// ---------- Hohen: the golem works, the armour is for when it is gone, and the stones keep them out ----------
+{ const base = hohenPlan; hohenPlan = function (f, o, dist, r) {
+    const g = f.golem; if (!g) return base.apply(this, arguments);
+    const up = !g.broken && !g.hidden && !f.ch.fused, hpR = f.hp / 1000, reeling = o.state === 'stunned' || o.state === 'hitstun';
+    if (!up) return base.apply(this, arguments);
+    // the supers stay as they were (they need the golem out of the way: Magnum Opus uses it up), but not the armour: it hides the golem, and the golem is the point
+    if (f.meter >= 300 && (reeling || (dist < 320 && r < 0.4))) return { btn: 'hp', sup: true, ff: true };
+    if (f.meter >= 200 && (reeling || (dist < 320 && r < 0.3) || (o.key === 'psychic' && r < 0.4))) return { btn: 'hp', sup: true, bb: true };
+    if (f.meter >= 100 && hpR < 0.3 && dist > 80 && r < 0.5) return { btn: 'hp', sup: true }; // (the armour: only when he is nearly down)
+    const gd = Math.abs(g.x - o.x), idle = !(g.act || g.queue), guarding = o.state === 'guard' || o.state === 'blockstun';
+    if (g.hold) return null; // (the golem has them: the combo plays itself)
+    if (idle && gd < 100 && o.y <= 0 && !['knock', 'down'].includes(o.state)) { // the golem is on them: order its blows by what they are doing
+      if (guarding) return r < 0.4 ? { btn: 'hp' } : r < 0.7 ? { btn: 'lp', dir: 'd' } : { btn: 'lk' }; // (a grab, the low punch, the straight thrust: the guard doesn't stop the grab)
+      if (reeling) return r < 0.5 ? { btn: 'hp', down: true } : { btn: 'lp', chain: ['lp', 'lp', 'hk'] };
+      return r < 0.3 ? { btn: 'lp', chain: ['lp', 'lp', 'hk'] } : r < 0.5 ? { btn: 'lk' } : r < 0.65 ? { btn: 'hk' } : r < 0.78 ? { btn: 'hp' } : null; }
+    if (idle && gd >= 100 && gd < 230 && o.y <= 0 && dist > 130 && r < 0.4) return r < 0.2 ? { btn: 'lk', ff: true } : { btn: 'lp', ff: true }; // (the golem is closing in: his stones go over its shoulder to hold them there)
+    return base.apply(this, arguments); }; }
+// and the golem routes (the samples with the golem in front or behind) are gone for more often, while it stands
+{ const base = CPU.prototype.decide; CPU.prototype.decide = function (f, o, dist) {
+    const g = f.golem;
+    if (g && !g.broken && !g.hidden && !f.ch.fused && !this.route && Math.random() < (game.watch ? 0.5 : Math.min(0.75, 0.3 * dif().combo + 0.15)) && !['knock', 'down'].includes(o.state)) { const rt = pickRoute(f, 'neutral', dist); if (rt) { this.route = rt; return {}; } }
+    return base.apply(this, arguments); }; }
+
+</script>
+    <script>
 'use strict';
 /* ================= version, release notes (更新情報) and the update check ================= */
 // RELEASES: newest first, always written in Japanese. The running version is the ?v= this script was loaded with (index.html);
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.2', date: '2026-12-09', notes: [
+    { g: '連携', items: [
+      'U,U,I（3段目のI）は打ち上げずノックバックのみ。K,K（クロ・テツ・メイ）はバウンドせずダウンのみ。ホーエンのU,U,Iはゴーレムのアッパー（ノックバックのみ）'
+    ] },
+    { g: 'システム', items: [
+      'ジャンプで相手の頭上を越えられる（地上の相手には当たり判定なし）。二人同時にジャンプした時だけ空中でぶつかり、すり抜けない',
+      'U,U,Iの連携のあとの押し戻しを強化（さらに大きくノックバック）'
+    ] },
+    { g: 'CPU強化', items: [
+      'CPU全体：ふつう・むずかしい・地獄は反応が速く、ガードと反撃・コンボ狙いが増えた（かんたんは据え置き）。プレイヤー対CPUでは歩く速さも少し上げた',
+      'CPU：相手の攻撃に重ねてコンボを始めなくなった。同じコンボ・同じ技を続けて選びにくくなり、CPU同士の対戦でいろいろなコンボと技が出る',
+      'ホーエン：ゴーレムのHPを250→420、移動速度を40%→50%に。CPUはゴーレムを温存し（鎧は体力が3割を切った時やゴーレムが壊れた時だけ）、ゴーレムが相手に近い時は殴る・つかむ・足元を狙うを使い分ける。ゴーレムのいる時はゴーレム用コンボを多く使う',
+      '田中：CPUが天使・悪魔憑依を状況で使い分ける（体力やガードゲージが減ったら天使、元気な時や相手が弱った時は悪魔、天使が終わる頃に悪魔へ切り替え）。憑依は相手が倒れている時や遠い時に呼ぶ',
+      '田中：憑依中は形態ごとの技を間合いに合わせて使う。ジャブが当たったら、途中で憑依を切り替える長いコンボ（通常→天使→悪魔など）や形態コンボへつなぐ'
+    ] },
+    { g: 'スマホ・メニュー', items: [
+      'メニューを1画面に収め、スクロール不要に。スマホはボタンを小さくすっきりと：CPUの相手・難易度・使用キャラはプルダウン式、サブメニューは文字リンクに',
+      'スマホ：トレーニング／見本のボタンを画面の上に移動'
+    ] },
+    { g: 'オンライン', items: [
+      'オンライン対戦：メインメニューで青い大きなボタンに（CPU対戦の隣）。ほかは小さなサブボタンに',
+      'オンライン：ルームコード廃止。ルーム一覧から参加／タイトル（コメント）付きでルーム作成。ユーザー名は必須',
+      'オンライン：待機中はボタンが「探し中…」に変わり、スマホでも分かる表示とキャンセルボタンを追加。待機中はキャラとユーザー名を変更できません',
+      'オンライン：通信の一時的なエラーのときに「ルームがいっぱい」と出てしまう不具合を修正（自動で再試行し、本当に満員のときだけ表示）。ルーム数も40に増加。オンラインの名前空間を一新し、過去の接続の残りでルームが埋まらないように'
+    ] }
+  ] },
   { v: '1.7.1', date: '2026-12-05', notes: [
     { g: 'フレームデータ', items: [
       '通常技・空中技・全キャラの技：発生／硬直／ガードを作り直し。さらに通常技と技は硬直+5F・ガード時−5F（ヒット／カウンターの有利Fはそのまま、パリィは変更なし）',
       '連携：全員にU,U,U／U,U,I／U,U,K と J,J／J,K（Kuro・Tetsu・Meiに追加、MeiのU連携を新設）',
       '連携のガード：U・Jの段は2段目−6F・3段目−8F、長くなるほど不利（4段目−10F、5段目−12F）。I・Kの段は−10〜−12F以上で、1段ごとに−2F。硬直も同じだけ伸びます',
       '連携の入力：次のボタンは持続中・硬直中・硬直が終わって4F以内なら連携（U連打が「ただのU」にならない）',
-      'U,U,I（3段目のI）は打ち上げずノックバックのみ。K,K（クロ・テツ・メイ）はバウンドせずダウンのみ。ホーエンのU,U,Iはゴーレムのアッパー（ノックバックのみ）',
       '空中通常技が速くなりました（U・J 4F、I・K 5F）'
     ] },
     { g: 'キャラ別', items: [
@@ -21836,15 +21979,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ホーエン：ゴーレムのI・Kは打ち上げず、ヒット硬直に'
     ] },
     { g: 'システム', items: [
-      'メニューを1画面に収め、スクロール不要に。スマホはボタンを小さくすっきりと：CPUの相手・難易度・使用キャラはプルダウン式、サブメニューは文字リンクに',
-      'オンライン対戦：メインメニューで青い大きなボタンに（CPU対戦の隣）。ほかは小さなサブボタンに',
-      'オンライン：ルームコード廃止。ルーム一覧から参加／タイトル（コメント）付きでルーム作成。ユーザー名は必須',
-      'オンライン：待機中はボタンが「探し中…」に変わり、スマホでも分かる表示とキャンセルボタンを追加。待機中はキャラとユーザー名を変更できません',
-      'U,U,Iの連携のあとの押し戻しを強化（さらに大きくノックバック）',
-      'スマホ：トレーニング／見本のボタンを画面の上に移動',
-      'オンライン：通信の一時的なエラーのときに「ルームがいっぱい」と出てしまう不具合を修正（自動で再試行し、本当に満員のときだけ表示）。ルーム数も40に増加。オンラインの名前空間を一新し、過去の接続の残りでルームが埋まらないように',
       'ジャンプが低く短くなり、空中で動けるのはメイだけ',
-      'ジャンプで相手の頭上を越えられる（地上の相手には当たり判定なし）。二人同時にジャンプした時だけ空中でぶつかり、すり抜けない',
       'U・J から↓＋Iへはつながらず、カウンターは相手の発生中だけ',
       '後ろ歩きはガード可、バックステップはガード不可、前歩きは被弾',
       '空中 ←←＋K はダウンのみ',
@@ -21877,31 +22012,31 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '新技（博士自身）：錬成掌（←→+I）、石の足払い（←→+J）、岩肘突進（←←+I）、宝石弾（←←+U）、空中の落下大岩（→→+I）・宝石落とし（←←+K）。捨て身タックル（↓+P+K）を追加',
       '←→+Uは近くで石拳、離れるとゆっくり重い石投げ（硬直あり）。石の数制限と石ゲージは廃止し、石は1回に1つだけ（石の一撃・宝石弾など）',
       'ゴーレムの→→+Iがアルドリックの技になっていた不具合と、石投げの構えがアルドリックのものだった不具合を修正。コンボ中のボルダークラッシュの岩が見えるように',
-      '当たり判定・食らい判定・押し合い判定を博士の体の動きに合わせ、ゴーレムは頭まで判定。技ごとの硬直・硬直差を調整、コンボ見本を修正',
+      '当たり判定・食らい判定・押し合い判定を博士の体の動きに合わせ、ゴーレムは頭まで判定。技ごとの硬直・硬直差を調整、コンボ見本を修正'
     ] },
     { g: 'オープニング', items: [
-      'ホーエンとアルドリックが重なる問題を修正',
-    ] },
+      'ホーエンとアルドリックが重なる問題を修正'
+    ] }
   ] },
   { v: '1.6.9', date: '2026-12-03', notes: [
     { g: 'キャラクター', items: [
       '田中が復活：天使憑依・悪魔憑依（同時に一体・クールダウン6秒・コンボ中も切り替え可）。残り時間とクールダウンをゲージ表示',
       '田中：打ち上げ・バウンドは形態ごとに1回ずつ。コンボ見本は25個（通常・天使・悪魔7個ずつ＋切り替え4個）',
       '田中：残業は通常の姿に輪・翼・角・尻尾をまとい、最後に受けたダメージを回復。残業中は←←+I／←←+Kが攻撃になる',
-      '田中：Lv3（ラッシュアワー急行）が遠い相手にも当たる。業火の噴出は中段に',
+      '田中：Lv3（ラッシュアワー急行）が遠い相手にも当たる。業火の噴出は中段に'
     ] },
     { g: '判定・動作', items: [
       '当たり判定・食らい判定・押し合い判定を体（拳・足・爪）に合わせて作り直し。武器とエフェクトは判定に含めない。ジェシーとリラの攻撃判定は変更なし',
       'ダッシュ：相手との距離で突進距離が変わり（近いと最小限、最大でも画面の約30〜35%）、追尾せず、技のあとは前に進まない',
       '空中の→→+I・←←+Kは手足に沿った判定。急降下技は一定の速さで降り、地上の相手に当たる。相手を飛び越えられる',
-      '空中で↓+Kは通常の重力。つかみ・超必殺は体全体で判定',
+      '空中で↓+Kは通常の重力。つかみ・超必殺は体全体で判定'
     ] },
     { g: '高さ', items: [
       'Aldric：↓+Iは剣の上段斬り上げ。しゃがみ小技・足払いは低く、Heavy Thrustは胸の高さに',
       '田中：昇る光輪・三叉槍は頭の高さ、昇天は胸の高さ、悪魔の足踏みは足元に。Kuro：→→Uは足元に',
       'Kuro・Tetsuの蹴りは脚、拳は腕で判定',
-      '修正：つかみのあと捨て身タックルでコンボがつながらない不具合',
-    ] },
+      '修正：つかみのあと捨て身タックルでコンボがつながらない不具合'
+    ] }
   ] },
   { v: '1.6.8', date: '2026-12-02', notes: [
     { g: 'システム', items: [
@@ -21909,7 +22044,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '操作：Lキーで投げ（U+Iも可）。技表の切替はVキー。投げのあとの追撃は捨て身タックルだけ',
       '超必殺技（ゲージ2・3）：コンボ中も全段当たる。ダメージは単発の約45%から約70%に',
       'コンボ見本：全キャラ10個。9番は最長（打ち上げ2回＋バウンド2回）、10番は最強',
-      'CPU強化：必殺技・ダッシュ攻撃・投げ・対空・空中技を使い、中段・頭上段・下段の守りと攻めを使い分け、強いコンボを狙う',
+      'CPU強化：必殺技・ダッシュ攻撃・投げ・対空・空中技を使い、中段・頭上段・下段の守りと攻めを使い分け、強いコンボを狙う'
     ] },
     { g: '高さ・動作', items: [
       'Kuro：→→Uを下段、→→Kを頭上段。→→Jは踵落とし',
@@ -21917,8 +22052,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'Mei：→→Uを下段。←←Jは跳んで着地し足元を払う。←→Iは空中の相手にだけジャグル',
       'Kappa：↓I・←←K・U,Iの昇る間欠泉を下段、→→Iを上段、→→Uを中段に。空中←←Kは必ずバウンド',
       'Aldric：Jを低い下段、Iと↓Iを上段に。Jesse：↓Uを下段に',
-      'Lyra：U,I・U,Kを下段に。U・I・Kは空中の相手にも当たる。←←J・←←Kは素早い魔紋の封印（近く・遠く、同時に一つ）で、当たった相手は遠くでも追撃できる',
-    ] },
+      'Lyra：U,I・U,Kを下段に。U・I・Kは空中の相手にも当たる。←←J・←←Kは素早い魔紋の封印（近く・遠く、同時に一つ）で、当たった相手は遠くでも追撃できる'
+    ] }
   ] },
   { v: '1.6.7', date: '2026-12-02', notes: [
     { g: 'システム', items: [
@@ -21926,7 +22061,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '頭上段を追加：ジャンプ攻撃と上から来る技は、しゃがみガードで防げず立ちガードで防ぐ。しゃがみ中に当たるとコンボ（バウンド）につながる。上段の飛び道具は中段に変更',
       '対空技を追加：空中攻撃・頭上段にアーマーで勝つ。Kuro・Tetsuの←←K、Meiの←←J・←←K、Lyraの→→K、KappaのK、Jesseの←←J',
       '頭上段：Tetsuの→→U、Meiの→→K・←←I、Lyraの→→I、Aldricの→→K、Kappaの→→K、Jesseの←←U。Aldricの←←Uは空中攻撃・頭上段を長くパリィできる',
-      'オンライン・ミラー戦・派手な技が重なる場面を軽量化',
+      'オンライン・ミラー戦・派手な技が重なる場面を軽量化'
     ] },
     { g: 'キャラクター', items: [
       'Lyra：U・J・I・Kは追尾しない。U・Jは速くて近く、当てると相手をI・Kの届く位置まで押し戻す。I・Kは約330px先の長距離。打ち上げ中・バウンド中・空中の相手には追尾する。空中←←Kは高い所からゆっくり落ちる。Lv2・Lv3は空中の相手に全段当たる',
@@ -21934,23 +22069,23 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'Tetsu：ダッシュ系の技・超必殺技を速さそのままに遠くまで届くよう変更',
       'Tetsu：←←I（気功波）は空中で当たっても、着地後に気絶する',
       'Aldric：←→I（盾投げ）が当たると気絶する（しゃがみガードを抜ける）。Tetsu・Kuroの←←I、Kappaの←→Iと同じ',
-      'Jesse：通常技は空中の相手に向けて撃つ',
+      'Jesse：通常技は空中の相手に向けて撃つ'
     ] },
     { g: 'トレーニング', items: [
-      '技表に頭上段・対空の説明を追加',
-    ] },
+      '技表に頭上段・対空の説明を追加'
+    ] }
   ] },
   { v: '1.6.6', date: '2026-12-02', notes: [
     { g: 'トレーニング', items: [
-      'ダミーが空中攻撃をするようになった：技表の「相手」タブに、ジャンプ攻撃（↑＋U・I・J・K）と空中技（→→↑＋I、←←↑＋K）を追加。▶で繰り返す',
-    ] },
+      'ダミーが空中攻撃をするようになった：技表の「相手」タブに、ジャンプ攻撃（↑＋U・I・J・K）と空中技（→→↑＋I、←←↑＋K）を追加。▶で繰り返す'
+    ] }
   ] },
   { v: '1.6.5', date: '2026-12-02', notes: [
     { g: 'システム', items: [
       'ガード：下段攻撃はしゃがみガード（後ろ＋下）でしか防げないように戻した。立ちガード（後ろを入れる・後ろに歩く）では下段を食らう。空中から↓+Uの急降下攻撃も下段',
       'スマホ・タブレット：Oボタン（パンチ＋キックを1ボタンで：パワーアップ・タックル・超必殺技）とGRABボタン（UとIの同時押し：投げ）を追加。ボタンは U I / J K / O GRAB の並びで、それぞれの下に小さく説明を表示',
-      '操作説明：ガードと下段攻撃、スマホの操作、急降下攻撃の説明を新しいルールに合わせて更新',
-    ] },
+      '操作説明：ガードと下段攻撃、スマホの操作、急降下攻撃の説明を新しいルールに合わせて更新'
+    ] }
   ] },
   { v: '1.6.4', date: '2026-12-02', notes: [
     { g: 'キャラ', items: [
@@ -21960,7 +22095,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'メイ：←←+Kは約100px後ろへ跳び約300px前へ。後ろへ跳ぶ間に↓でキャンセル可',
       'テツ：→→+Iは、当たる前なら↓でキャンセル可',
       'ジェシー：空中通常技は前方へ浅い角度で飛び、射程が少し伸びた。空中Kは2発を1発ずつ撃つ。ハイヌーンは中段（胴体）に10発。必殺技・超必殺技の動きを大きく',
-      'クロ：パワーアップでダメージは増えず、分身の追撃はバウンド・浮きに影響しない。パワーアップが次のラウンドに残る不具合を修正（全員）',
+      'クロ：パワーアップでダメージは増えず、分身の追撃はバウンド・浮きに影響しない。パワーアップが次のラウンドに残る不具合を修正（全員）'
     ] },
     { g: 'システム', items: [
       '技名を全キャラで短くシンプルに（重複しない名前に）。技表・トレーニング表示・ダメージ履歴に反映',
@@ -21972,48 +22107,48 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'トレーニング：ダメージ表示を追加（ヒット数の下に合計ダメージ・最後の1発、さらにコンボ中の1発ごとのダメージ履歴）',
       'MPの溜まりをさらに遅く（元の0.2倍）。トレーニングではMPが自動で満タンに',
       '↓+O（捨て身タックル）：最大280px、速さは一定、ガードされても不利なし、硬直短め（全員）',
-      '突進する超必殺技も他の突進技と同じ速さに。避けられた必殺技は背後からの攻撃で止まる',
-    ] },
+      '突進する超必殺技も他の突進技と同じ速さに。避けられた必殺技は背後からの攻撃で止まる'
+    ] }
   ] },
   { v: '1.6.3', date: '2026-12-01', notes: [
     { g: '操作・システム', items: [
       'Oキー：パンチ+キックを1キーで（パワーアップ・タックル・Lv2・Lv3）。トレーニングのカウンター切替はNキーに',
       'トレーニングのダミーも←←+O・→→+O（Lv2・Lv3）・↓+Oを出せるように',
       '必殺技がぶつかったら先に出した方が勝つ',
-      '突進技は相手との距離に関係なく同じ速さで走る',
+      '突進技は相手との距離に関係なく同じ速さで走る'
     ] },
     { g: 'キャラ調整', items: [
       'アルドリック：イージスは3回で壊れ、自分の攻撃がヒットすると解除',
-      'ジェシー：←←+J・→→+Kがより高く跳び、空中攻撃・空中技へつなげられる',
-    ] },
+      'ジェシー：←←+J・→→+Kがより高く跳び、空中攻撃・空中技へつなげられる'
+    ] }
   ] },
   { v: '1.6.2', date: '2026-12-01', notes: [
     { g: 'アルドリック', items: [
       '攻撃のダメージを20%下げた',
       'イージスを弱く（2回で壊れる）、発動を速く（8F）。つかみはイージスを通る。パワーアップ中はイージス中のガード回復が止まる',
-      '←→+U・←→+Iがのけぞり・ガード硬直が長く、ガードされても有利に',
+      '←→+U・←→+Iがのけぞり・ガード硬直が長く、ガードされても有利に'
     ] },
     { g: 'その他', items: [
       'メイ：←→+I（旋風棍）を復活。低い位置から投げた棍がアッパーのように上へ曲がって飛び、当たると打ち上げ',
-      'テツ：Uの動きを見やすく（引きの構えとまっすぐな突き、突きのエフェクト）',
-    ] },
+      'テツ：Uの動きを見やすく（引きの構えとまっすぐな突き、突きのエフェクト）'
+    ] }
   ] },
   { v: '1.6.1', date: '2026-12-01', notes: [
     { g: '新キャラ調整', items: [
       'アルドリックとジェシーをクロたちと同じシステムに刷新し、選択画面に復帰',
       'ライラとジェシー：通常技の発生を遅く、飛び道具の射程を短く。ライラの技は発生・硬直を延長、通常技は地上の相手だけ・追撃技は空中の相手だけに当たる',
-      'ライラの攻撃力を強化。重力領域のオーブが攻撃に合わせて光線を放つように',
+      'ライラの攻撃力を強化。重力領域のオーブが攻撃に合わせて光線を放つように'
     ] },
     { g: 'バランス', items: [
       'テツのスーパーサイヤ人を強化（長く・強く・アーマー強化）',
-      'クロのパワーアップは10秒に（全員10秒）',
+      'クロのパワーアップは10秒に（全員10秒）'
     ] },
     { g: '修正', items: [
       'つかみ技はパリィやアーマーで止められない。つかみのあとに別のボタンで再びつかみが出る不具合を修正',
       'ランダムマッチの接続不良と、待っていないのに対戦が始まる不具合を修正。待機人数の表示を廃止',
       'パワーアップがラウンドをまたいで残る不具合を修正',
-      'ジェシーの当たり判定と、ライラの魔紋の封印を修正',
-    ] },
+      'ジェシーの当たり判定と、ライラの魔紋の封印を修正'
+    ] }
   ] },
   { v: '1.6.0', date: '2026-11-30', notes: [
     { g: 'クロ・テツ・メイ・ライラ', items: [
@@ -22021,18 +22156,18 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '打ち上げとバウンドは各2回まで',
       'ゲージ1はパワーアップ（P+K）、↓+P+Kは捨て身タックルに',
       '新技：つかみ技（U+I）。ガード不能の上段',
-      'ライラ：←←+J・←←+Kを罠に。空中の叩きつけ技を追加',
+      'ライラ：←←+J・←←+Kを罠に。空中の叩きつけ技を追加'
     ] },
     { g: 'バランス', items: [
       '技のダメージを全体的に調整。超必殺技は上限を設け、連続技中は減衰',
       'ガードゲージの減りを軽減',
-      'CPUの連続技とガードを改善',
+      'CPUの連続技とガードを改善'
     ] },
     { g: 'その他', items: [
       'オープニングの音は初期オフに',
       'ライラより後のキャラは調整が済むまで非表示',
-      '動作を軽量化',
-    ] },
+      '動作を軽量化'
+    ] }
   ] },
   { v: '1.5.4', date: '2026-11-05', notes: [
     { g: '攻撃の高さ', items: [
@@ -22040,7 +22175,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '旧・中下段（床から伸び上がる打ち上げ、バウンド・落下技、上からの振り下ろし、足元まで届く大振り、画面全体の超必殺技）はすべて下段に：しゃがみガードで防ぐ。立ちガードでは防げない',
       '旧・上中段は上段に：立った頭より上まで届く攻撃は、しゃがむと頭上を通り過ぎる',
       'トレーニングの高さ表示は上段・中段・下段のみ。CPUは旧・中下段をしゃがんでガードする',
-      '操作説明とホーエン・クロ・メイの技表を更新',
+      '操作説明とホーエン・クロ・メイの技表を更新'
     ] },
     { g: 'クロ', items: [
       '←←+I 雷球：ホーミングをやめて直進。壁に当たると消える。射程300px。相手が空中なら胸の高さから出る',
@@ -22051,91 +22186,91 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '←←+J 影スライド：当たり判定の長さ112→78',
       '→→+U 影突進アッパー：突進前に攻撃されたら消えて背後に現れるだけ。斬りも気絶もなく、すぐ動ける',
       '狐の印の霊獣を赤に',
-      '上段に：↓+I アッパー、→→+J 分身の術、→→+K 天落蹴り、←←+U 火遁、←←+I 雷球、←←+K 消身踵落とし、←→+U 月の嵐、←→+I 満月の嵐（しゃがむとすべて頭上を通る）',
+      '上段に：↓+I アッパー、→→+J 分身の術、→→+K 天落蹴り、←←+U 火遁、←←+I 雷球、←←+K 消身踵落とし、←→+U 月の嵐、←→+I 満月の嵐（しゃがむとすべて頭上を通る）'
     ] },
     { g: 'テツ', items: [
-      '中段に：I 気功掌、K 踵落とし、↓+I 昇龍拳、→→+I 潜り昇拳、←←+K 旋風ラリアット。上段に：→→+U 流星拳、←→+U 気功弾、←→+I 疾風気弾',
+      '中段に：I 気功掌、K 踵落とし、↓+I 昇龍拳、→→+I 潜り昇拳、←←+K 旋風ラリアット。上段に：→→+U 流星拳、←→+U 気功弾、←→+I 疾風気弾'
     ] },
     { g: 'ホーエン', items: [
       'ゴーレムに下段なし：ジャブ・ボディブロー（↓+U）・突き（J）・アッパー・シールドバッシュ・タックル・掴みは中段、フック（U、U）・ハンマー・裏拳（K）・メテオは上段（しゃがんでかわせる）。拳の動きも体と頭の高さに合わせた',
       '名前の変更：下段パンチ→ボディブロー、下段蹴り→突き、足払い→裏拳',
-      'ゴーレムの発生を速く：ジャブ11→9、フック10→8、下段パンチ13→11、下段キック13→11、足払い17→14、ハンマー16→13、アッパー19→16フレーム',
+      'ゴーレムの発生を速く：ジャブ11→9、フック10→8、下段パンチ13→11、下段キック13→11、足払い17→14、ハンマー16→13、アッパー19→16フレーム'
     ] },
     { g: 'アルドリック', items: [
       '攻撃力 ×1.08→×0.92',
-      'イージス：使うガードゲージを4分の1→4割に。受けた攻撃ごとの消耗も約1.7倍',
+      'イージス：使うガードゲージを4分の1→4割に。受けた攻撃ごとの消耗も約1.7倍'
     ] },
     { g: 'カッパ', items: [
-      '大洪水中、離れた相手を投げ（K・J）やベリースライドで捕らえるとゲームが止まる不具合を修正',
-    ] },
+      '大洪水中、離れた相手を投げ（K・J）やベリースライドで捕らえるとゲームが止まる不具合を修正'
+    ] }
   ] },
   { v: '1.5.3', date: '2026-11-04', notes: [
     { g: 'アルドリック', items: [
-      '→→+J しゃがみ斬り：発生16→30フレーム、持続14→20フレーム',
+      '→→+J しゃがみ斬り：発生16→30フレーム、持続14→20フレーム'
     ] },
     { g: 'ホーエン', items: [
       'ゴーレム：命令するとその場ですぐ攻撃（以前は相手に約100pxまで近づくまで攻撃せず、45フレームで命令が消えていた）',
       'ゴーレムのリーチを一定に（以前は拳が相手まで伸び、ジャブで最大約190px届いた。今はジャブ約110px）',
       'ゴーレムの攻撃ダメージ1.3倍（ジャブ27→35、足払い44→57、ハンマー48→62など）',
-      '掴み中のU：以前は離れていると拳が相手の位置に現れて当たった。今は博士が歩み寄って殴り、近くでのみ当たる',
+      '掴み中のU：以前は離れていると拳が相手の位置に現れて当たった。今は博士が歩み寄って殴り、近くでのみ当たる'
     ] },
     { g: '技表', items: [
       'アルドリック・ホーエンの技表を更新',
       '技表を見やすく：長い解説は「解説・ルールを読む」に折りたたみ（以前は技の一覧の前に並んでいた）、文字を大きく、行を色分け、コマンドを右に揃えた',
       '解説は1文ずつ改行し、コマンド（U、U、Kなど）を強調、連続技の流れを「›」でつないだ',
-      '操作：項目ごとに見出しを付けて区切った（以前は長い文章が続いていた）。最初から全部開いていて、項目ごと・「すべて閉じる」で折りたためる',
-    ] },
+      '操作：項目ごとに見出しを付けて区切った（以前は長い文章が続いていた）。最初から全部開いていて、項目ごと・「すべて閉じる」で折りたためる'
+    ] }
   ] },
   { v: '1.5.2', date: '2026-11-03', notes: [
   ] },
   { v: '1.5.1', date: '2026-11-02', notes: [
     { g: '技表', items: [
       'ホーエン・カッパ・テツ・ジェシーの技表を1.5.0の内容に更新（カッパの↓+U・↓+J・↓+K など）',
-      'トレーニングの説明にHキー（当たり判定の表示）を追加',
-    ] },
+      'トレーニングの説明にHキー（当たり判定の表示）を追加'
+    ] }
   ] },
   { v: '1.5.0', date: '2026-11-02', notes: [
     { g: 'システム', items: [
       '全キャラの当たり判定を見た目どおりに：武器・手足・魔法そのものが当たり、振りに沿って滑らかに動く。やられ判定も体の形に合わせた',
       'ガードブレイクの硬直を+60フレームに延長し、ダメージもアップ',
       'MPの回復を遅く：ガードで最も多く、ガードされた攻撃は少なめ、空振りでは回復しない',
-      '受け流しは飛び道具を跳ね返す。受け流された攻撃はその場で止まる',
+      '受け流しは飛び道具を跳ね返す。受け流された攻撃はその場で止まる'
     ] },
     { g: 'トレーニング', items: [
       'Hキーで当たり判定・やられ判定を表示',
-      'HPとMPが自然に回復（両キャラ）',
+      'HPとMPが自然に回復（両キャラ）'
     ] },
     { g: 'クロ', items: [
       '各技の判定を手足に合わせて小さく。↓+Kは消失スライドのような見た目に（その場で）',
-      '←←+Iは大きな雷球に',
+      '←←+Iは大きな雷球に'
     ] },
     { g: 'テツ', items: [
       '→→+Uは跳躍中も当たり、→→+Iは中段の拳から必ず打ち上げるアッパーに',
       '↓+Kはクロの足払いと同じに。←→+Iは疾風気弾（1発）に',
-      '受け流しの持続は14F',
+      '受け流しの持続は14F'
     ] },
     { g: 'メイ', items: [
       '棒そのものが当たり判定に。↓+J・↓+K・→→+Kは低い姿勢のまま',
-      '←←+Jは後ろ棒高跳び叩きに',
+      '←←+Jは後ろ棒高跳び叩きに'
     ] },
     { g: 'ライラ', items: [
-      '魔法そのものが当たり判定に。←←+U・←←+Iの光線にも判定。↓+Uは削除',
+      '魔法そのものが当たり判定に。←←+U・←←+Iの光線にも判定。↓+Uは削除'
     ] },
     { g: 'アルドリック', items: [
       'Uは盾で殴り、→→+Uは盾を前に突進。→→+Kは跳躍中、→→+Jはダッシュの始めから当たる',
       '受け流しは14F。←←+Uはガード中（ガード硬直中も）に出せ、←←+Kは下段受け流し',
-      'イージスはガードゲージの1/4で持続。しゃがみがより低く',
+      'イージスはガードゲージの1/4で持続。しゃがみがより低く'
     ] },
     { g: 'カッパ', items: [
       '爪が当たり判定に。やられ判定は甲羅からくちばし・爪までの体に合わせた',
       '↓+U・↓+J・↓+Kは頭から床を泳ぐ低い突進に',
       '←←+Jは背を向けて甲羅で受け流す（ライラ・ジェシーは気絶、飛び道具は跳ね返す）',
-      '投げは24Fかけて決まり、抜けやすく。J投げとK投げで掴み方が違う',
+      '投げは24Fかけて決まり、抜けやすく。J投げとK投げで掴み方が違う'
     ] },
     { g: 'ジェシー', items: [
       'Iの溜めを削除。必殺技は無敵の代わりにアーマー付き',
       '→→+Jはクロの消失スライドのように低く滑り込む',
-      '↓+Iは床で跳ねて上へ（画面の6/10まで）。←→+U・←→+Iの射程を少し延長',
+      '↓+Iは床で跳ねて上へ（画面の6/10まで）。←→+U・←→+Iの射程を少し延長'
     ] },
     { g: 'ホーエン', items: [
       'J・Kはゴーレムの下段、↓+Kはゴーレムの足払い。K締めの石は大きな石1つに。K溜めを削除',
@@ -22143,8 +22278,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ゴーレム融合は近くの相手を気絶させる。融合中もJ・K・↓+Kが使える',
       'ゴーレムにやられ判定を追加し、拳で当たるように。掴みはJ+Kを20F以内で抜けられる（掴み中もホーエンは攻撃可）',
       'ゴーレムは相手と重ならない。ミラー対戦では近いほう（相手かゴーレム）を攻撃し、ゴーレム同士はすり抜けない',
-      'ガードゲージはクロの7/10',
-    ] },
+      'ガードゲージはクロの7/10'
+    ] }
   ] },
   { v: '1.4.8', date: '2026-10-29', notes: [
     { g: 'カッパ', items: [
@@ -22153,13 +22288,13 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'U、↓+I（下段の打ち上げ）とU、↓+K（下段）を追加',
       '投げ（J・K）は18Fに。掴まれた相手は10フレームの間にI+U（J）／J+K（K）で外せる。U+I+JでUの連携も外せる',
       '水鉄砲は長射程・長持続に。飛びかかりは画面の4/10まで、狂乱の爪は12ヒットで、どちらもアーマー付き',
-      '引き波は必ず相手の背後から出る下段に。引き寄せるのは最大で画面の半分まで',
+      '引き波は必ず相手の背後から出る下段に。引き寄せるのは最大で画面の半分まで'
     ] },
     { g: 'ジェシー', items: [
       'すべての技のフレームを調整（U・↓+Uは12F）。↓+Uは下段の撃ちに',
       'Uの連携は12／15／18F、ダイナマイトは21F。すべての技の硬直を延長',
       '決闘は、弾がなくても銃で相手を突き飛ばす',
-      'K長押しの溜め撃ちを削除し、←→+K「ダブルヘビーショット」を追加',
+      'K長押しの溜め撃ちを削除し、←→+K「ダブルヘビーショット」を追加'
     ] },
     { g: 'ホーエン', items: [
       '↓+J・↓+Kの石は、しゃがんで胸の高さに投げる中段に（以前は下段）',
@@ -22168,13 +22303,13 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ゴーレムの攻撃もカウンターできる（振りかぶり中に当てると攻撃が潰れ、ダメージ1.4倍）',
       'ホーエン自身の移動も遅く',
       'ゴーレムが掴んでいる間、相手が離れているとホーエンのUが当たらない不具合を修正（石の拳がその場に届く）',
-      'ゴーレムの掴みは、掴まれた側がU+I+Jを8フレーム以内に押すと抜け出せる',
+      'ゴーレムの掴みは、掴まれた側がU+I+Jを8フレーム以内に押すと抜け出せる'
     ] },
     { g: 'その他', items: [
       'ライラのU・Jは、ホーエンが射程外でゴーレムが射程内ならゴーレムを攻撃',
       'CPUのジェシーが、自分の技を使いこなすように',
-      'トレーニングのフレーム表示の技名が、設定した言語（日本語）で表示されるように',
-    ] },
+      'トレーニングのフレーム表示の技名が、設定した言語（日本語）で表示されるように'
+    ] }
   ] },
   { v: '1.4.7', date: '2026-10-29', notes: [
     { g: 'アルドリック', items: [
@@ -22185,15 +22320,15 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '→→+Jは風車からしゃがみ斬りに変更（下段、4/10まで突進してバウンド）',
       '←←+U 押し返し（5F）、←←+I リポスト受け流し（5F、ダメージ）、←←+K 突き上げ受け流し（8F、打ち上げ）。癒しの手は削除',
       'イージスは押し続け不要で4秒間。張ったまま動いて攻撃もできる',
-      'I・Kの溜め技（天裂き・エクスカリバー）を削除',
+      'I・Kの溜め技（天裂き・エクスカリバー）を削除'
     ] },
     { g: '受け流し（テツ・アルドリック）', items: [
-      '飛び道具は受け流せず、そのまま当たる（以前は吸収）',
+      '飛び道具は受け流せず、そのまま当たる（以前は吸収）'
     ] },
     { g: 'ライラ', items: [
       'ライラの攻撃はすべての受け流しに止められない',
-      '技表のコンボ表記を現在の技に合わせて修正',
-    ] },
+      '技表のコンボ表記を現在の技に合わせて修正'
+    ] }
   ] },
   { v: '1.4.6', date: '2026-10-29', notes: [
     { g: 'ライラ', items: [
@@ -22203,8 +22338,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '↓+Iは下段3ヒット、↓+Kは下段で打ち上げ（ガードされても浮かせる）',
       '霊気の拳（→→+K）は14Fでリーチ延長。オーブは攻撃が当たるかガードされた時に光線を放つ',
       'I長押しの溜め技を削除',
-      '超必殺技「水晶の嵐」：16ヒットでダメージ増加。無敵なし（攻撃を受けると止まる）',
-    ] },
+      '超必殺技「水晶の嵐」：16ヒットでダメージ増加。無敵なし（攻撃を受けると止まる）'
+    ] }
   ] },
   { v: '1.4.5', date: '2026-10-29', notes: [
     { g: 'メイ', items: [
@@ -22215,18 +22350,18 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '攻撃でほとんど前に出ず、棍の長さで戦う。硬直は少し長く',
       '中段・中下段の攻撃は頭上まで届き、ジャンプや上からの攻撃を迎え撃てる',
       'I長押しの溜め技を削除',
-      '超必殺技：無敵をなくし、近くからの弱い攻撃に耐えるアーマーに',
+      '超必殺技：無敵をなくし、近くからの弱い攻撃に耐えるアーマーに'
     ] },
     { g: 'クロ', items: [
       '天落蹴り（→→+K）：相手の上に現れた後は攻撃を受けるように',
-      '三日月落とし（U、K／U、U、K）：移動は短い距離のみ（遠くから相手の上に瞬間移動しない）',
+      '三日月落とし（U、K／U、U、K）：移動は短い距離のみ（遠くから相手の上に瞬間移動しない）'
     ] },
     { g: 'トレーニング', items: [
-      '技表にすべての連続技とコマンドを表示。「相手」タブのダミーがすべて再現し、その場で技を出す',
+      '技表にすべての連続技とコマンドを表示。「相手」タブのダミーがすべて再現し、その場で技を出す'
     ] },
     { g: 'システム', items: [
-      '飛び道具同士がぶつかると相殺（超必殺技の飛び道具は打ち消されない）',
-    ] },
+      '飛び道具同士がぶつかると相殺（超必殺技の飛び道具は打ち消されない）'
+    ] }
   ] },
   { v: '1.4.4', date: '2026-10-29', notes: [
     { g: 'テツ', items: [
@@ -22235,12 +22370,12 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '新しい受け流し：←←+U 気の押し返し（ダメージなしで押し返す）、←←+I 蹴り返し（反撃の蹴り）',
       '新しい連続技：U、U、U、U、↓+K（下段）、J、J、↓+K（中段）。J、J、Kは上段に',
       'アーマーは肩当て・旋風ラリアットのみ。強い攻撃では止まる',
-      'I長押しの溜め技を削除',
+      'I長押しの溜め技を削除'
     ] },
     { g: '超必殺技（クロ・テツ）', items: [
-      '無敵をなくし、近くからの弱い攻撃に耐えるアーマーに（ダメージは受ける。強い攻撃では止まる）',
+      '無敵をなくし、近くからの弱い攻撃に耐えるアーマーに（ダメージは受ける。強い攻撃では止まる）'
     ] },
-    'オンライン対戦は1.4.4同士でのみ遊べます',
+    'オンライン対戦は1.4.4同士でのみ遊べます'
   ] },
   { v: '1.4.3', date: '2026-10-29', notes: [
     { g: 'システム', items: [
@@ -22248,45 +22383,45 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ガードを一新：立ちガードは下段以外、しゃがみガードは下段のみ。オートガード（⚙設定）を追加',
       'ガード時に少しダメージとガードゲージ減少（ゲージは以前の1.5倍長持ち）',
       'ガード・カウンター時のフレームを調整',
-      '攻撃・飛び道具の射程に上限（カッパの飛びかかり・引き波は最大240、以前は制限なし）',
+      '攻撃・飛び道具の射程に上限（カッパの飛びかかり・引き波は最大240、以前は制限なし）'
     ] },
     { g: 'オンライン対戦', items: [
       'ランダムマッチで対戦が始まらないことがある不具合を修正',
-      'ランダムマッチの待ち人数を表示',
+      'ランダムマッチの待ち人数を表示'
     ] },
     { g: 'トレーニング', items: [
       '反撃練習（技表の「相手」タブ）とダミーの動き5種類を追加',
-      '攻撃のフレームを画面下に表示（見方は⚙設定で説明）',
+      '攻撃のフレームを画面下に表示（見方は⚙設定で説明）'
     ] },
     { g: 'クロ', items: [
       '忍術（必殺技）の出が速く',
       '新しい必殺技「月の嵐」「満月の嵐」',
-      '超必殺技「影分身・軍勢」を一新',
+      '超必殺技「影分身・軍勢」を一新'
     ] },
-    'スマホ：コンボ見本・観戦中も一時停止ボタンでメニューに戻れるように',
+    'スマホ：コンボ見本・観戦中も一時停止ボタンでメニューに戻れるように'
   ] },
   { v: '1.4.2', date: '2026-10-29', notes: [
     { g: 'トレーニング', items: [
       'コンボ表を追加（C）：コンボ見本の入力を1つずつ表示。◀ ▶ または , . で切り替え。技表（L）とは切り替えで表示',
-      '技表・コンボ表を少し下に表示（ホーエンの石と融合ゲージに重ならないように）',
+      '技表・コンボ表を少し下に表示（ホーエンの石と融合ゲージに重ならないように）'
     ] },
     { g: 'キャラクター', items: [
       { g: 'カッパ', items: ['ジャンプが少し高く（最高点 約184 → 207）'] },
       { g: 'ホーエン', items: [
         'ゴーレムを飛び越えやすく：ジャンプで越えようとする相手の下に、ゴーレムが走り込まなくなった（以前はホーエンが下がると約半分のジャンプが押し戻されていた）',
-        'ゴーレムの復活は5秒後に（以前は4秒）',
-      ] },
-    ] },
+        'ゴーレムの復活は5秒後に（以前は4秒）'
+      ] }
+    ] }
   ] },
   { v: '1.4.1', date: '2026-10-28', notes: [
     { g: 'システム', items: [
-      'オープニングが最初の画面で止まったまま始まらないことがある不具合を修正',
-    ] },
+      'オープニングが最初の画面で止まったまま始まらないことがある不具合を修正'
+    ] }
   ] },
   { v: '1.4.0', date: '2026-10-28', notes: [
     { g: 'システム', items: [
       'キャラ選択は9人を3×3で表示',
-      'オープニング：ホーエンが参戦（「新たな挑戦者、参戦！」の登場シーンと「新登場」バッジ、コンボ映像3本、集合ショットにゴーレムと一緒に）。魔法陣のルーンは9つに',
+      'オープニング：ホーエンが参戦（「新たな挑戦者、参戦！」の登場シーンと「新登場」バッジ、コンボ映像3本、集合ショットにゴーレムと一緒に）。魔法陣のルーンは9つに'
     ] },
     { g: 'キャラクター', items: [
       { g: '新キャラ：ホーエン（ゴーレム博士）', items: [
@@ -22298,47 +22433,47 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
         '岩肌の行進（← ←＋K）：石の肌で攻撃を受け止めながら前進し、炸裂',
         'コンボ見本21種（ゴーレムの位置ごと・アーマーの距離ごとに短い／長い）、反撃見本、技表（ホーエン対策つき）',
         '登場・勝利の演出とセリフ（ゴーレムも一緒にポーズ）。CPUも石・融合・超必殺技を使い、ほかのCPUはゴーレムを飛び越えるか壊す',
-        'オンライン対戦でも使える（ゴーレムアーマーの← →＋J＋Kも）',
+        'オンライン対戦でも使える（ゴーレムアーマーの← →＋J＋Kも）'
       ] },
-      { g: 'ジェシー', items: ['弾は15発に（以前は10発）。リロードは4秒に短縮（以前は5秒）'] },
-    ] },
+      { g: 'ジェシー', items: ['弾は15発に（以前は10発）。リロードは4秒に短縮（以前は5秒）'] }
+    ] }
   ] },
   { v: '1.3.10', date: '2026-10-28', notes: [
     { g: 'システム', items: [
       '同キャラ対戦や超必殺技で画面が止まる・カクつく問題を修正（2人目のエフェクトの色を軽い方法で変える）',
       '動きをなめらかに：高リフレッシュレートの画面ではコマの間も描く、腕や脚が一回転しない、構えが固まったままにならない、姿勢が急に飛ばない',
       'CPU戦で同じキャラを選べることがタイトル画面でも分かるように',
-      'オープニング：全員のコンボが最後まで入る（メイは超必殺技、ライラは霊気の拳で締め）',
+      'オープニング：全員のコンボが最後まで入る（メイは超必殺技、ライラは霊気の拳で締め）'
     ] },
     { g: 'キャラクター', items: [
       { g: 'ライラ', items: ['コンボ見本「落ちる星：霊気の拳で締め」を追加'] },
-      { g: 'カッパ', items: ['大洪水の見本は投げ上げのあと U、U、K で締め'] },
-    ] },
+      { g: 'カッパ', items: ['大洪水の見本は投げ上げのあと U、U、K で締め'] }
+    ] }
   ] },
   { v: '1.3.9', date: '2026-10-27', notes: [
     { g: 'システム', items: [
       { g: '超必殺技', items: [
         'どれにもかわし方：大気功砲・水晶の嵐・天国の門・地獄の乱舞はガードのみ、ほかはジャンプかダッシュでかわせる（出るまで無敵、暗転後にヒント）',
-        'ダメージはフルヒットで約220にそろえた（大洪水・聖域は別）',
+        'ダメージはフルヒットで約220にそろえた（大洪水・聖域は別）'
       ] },
       { g: 'コンボ', items: [
         '2回目の打ち上げ・バウンドのあとも締めまで当たる（一度だけ+26のボーナス）',
         '締め技は、バウンド直後の低い相手や少し離れた相手にも届く',
-        'ダメージ減衰は「ヒット数」ではなく「攻撃の数」で数える',
+        'ダメージ減衰は「ヒット数」ではなく「攻撃の数」で数える'
       ] },
       { g: '無限ループ防止', items: [
         '空中のU、Uは、最後の打ち上げ・バウンドから2.5秒で相手が落ちる',
         '同じコンボで4.5秒以上動けなくなることはない（全キャラ・全コマンドで検査済み）',
-        '同じ技を繰り返すたびに気絶が短くなる（壁際ループ防止）',
+        '同じ技を繰り返すたびに気絶が短くなる（壁際ループ防止）'
       ] },
       { g: '攻防', items: [
         'ガードされると攻撃側が体勢を崩す（少し隙が増え、のけぞる）',
         '飛び道具・遠距離攻撃はすべてジャンプでかわせる（コンボで浮いた相手には当たる）',
-        '全キャラに空中↓+Uの急降下攻撃。しゃがんだまま前進できる（↓＋前）',
+        '全キャラに空中↓+Uの急降下攻撃。しゃがんだまま前進できる（↓＋前）'
       ] },
       '同キャラ対戦：2人目のエフェクト（大洪水の水も）は色を変えて表示。CPU戦でも同じキャラを選べる',
       'オープニングを最新の内容に更新',
-      '不具合修正：打ち上げで画面外に消える、見本を続けて再生すると気絶が効かない など',
+      '不具合修正：打ち上げで画面外に消える、見本を続けて再生すると気絶が効かない など'
     ] },
     { g: 'キャラクター', items: [
       { g: 'クロ', items: ['影分身・軍勢がコンボで浮いた相手にも当たる'] },
@@ -22350,22 +22485,22 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
         '大洪水：直接は当たらず、10秒間ステージが水没。カッパは回復し、泳いで速く動き攻撃も速い。相手は溺れて遅くなる',
         '←←+Kは新技「引き波」：相手の背後から波で引き寄せ（ガードしていても）、当たれば地上の連続技へ',
         'ダッシュと飛びかかりにアーマー。ダッシュは飛び道具の下をくぐり、甲羅ガードは飛び道具を跳ね返す',
-        '毒は3秒以内に3回で回り、8秒続く',
+        '毒は3秒以内に3回で回り、8秒続く'
       ] },
-      { g: 'ジェシー', items: ['真昼の決闘：画面のどこでも届き、足元を撃つ下段に（ジャンプかしゃがみガード）。演出を強化', '通常射撃は胸の高さ、下段射撃は膝の高さ'] },
-    ] },
+      { g: 'ジェシー', items: ['真昼の決闘：画面のどこでも届き、足元を撃つ下段に（ジャンプかしゃがみガード）。演出を強化', '通常射撃は胸の高さ、下段射撃は膝の高さ'] }
+    ] }
   ] },
   { v: '1.3.8', date: '2026-10-27', notes: [
     { g: 'システム', items: ['更新情報とバージョン表示（設定・タイトル画面）', '新しいバージョンが出たら、キャッシュを使わずに再読み込みするか確認'] },
-    { g: 'キャラクター', items: [{ g: 'ジェシー', items: ['弾は10発。撃ち尽くすと5秒リロード（残弾は名前の横）'] }] },
+    { g: 'キャラクター', items: [{ g: 'ジェシー', items: ['弾は10発。撃ち尽くすと5秒リロード（残弾は名前の横）'] }] }
   ] },
   { v: '1.3.7', date: '2026-10-27', notes: [
     { g: 'システム', items: [
       '連撃のあとはひと息つく（Uの無限連打を防止）',
       'ガードは攻撃の高さで決まる：上段・上中段・中段・中下段・下段',
-      'トレーニングで当たった高さを表示（設定でオン・オフ）',
+      'トレーニングで当たった高さを表示（設定でオン・オフ）'
     ] },
-    { g: 'キャラクター', items: [{ g: 'アルドリック', items: ['U、U、Kの2発目が外れると相手が動けなくなる不具合を修正'] }] },
+    { g: 'キャラクター', items: [{ g: 'アルドリック', items: ['U、U、Kの2発目が外れると相手が動けなくなる不具合を修正'] }] }
   ] },
   { v: '1.3.6', date: '2026-10-27', notes: [{ g: 'システム', items: ['技表からフレームデータを削除', 'トレーニングとコンボダメージの説明を更新'] }] },
   { v: '1.3.5', date: '2026-10-27', notes: [{ g: 'システム', items: ['ヘッダーを常に1行に（ページがスクロールしない）'] }] },
@@ -22375,33 +22510,33 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
   { v: '1.3.1', date: '2026-10-27', notes: [
     { g: 'システム', items: [
       { g: 'コンボ', items: ['打ち上げ・バウンドは L L、L L B、L B、L B L、B B、B L だけ（＋締め）', '空中のU、Uは相手を少し止めるだけ', 'コンボが長いほど1ヒットのダメージが下がる'] },
-      'スマホの操作ボタンを画面横のパネルに',
+      'スマホの操作ボタンを画面横のパネルに'
     ] },
-    { g: 'キャラクター', items: ['すべてのコンボ見本を新しいルールに合わせて調整'] },
+    { g: 'キャラクター', items: ['すべてのコンボ見本を新しいルールに合わせて調整'] }
   ] },
   { v: '1.3.0', date: '2026-10-26', notes: [
     { g: 'システム', items: ['新しい音楽・アナウンサーの声・キャラごとの打撃音', '打ち上げとバウンドの回数を制限（無限コンボ防止）', 'CPUの強さを4段階に', '日本語を標準の言語に'] },
-    { g: 'キャラクター', items: ['全キャラに最大コンボの見本', 'ラウンド前の登場ポーズ'] },
+    { g: 'キャラクター', items: ['全キャラに最大コンボの見本', 'ラウンド前の登場ポーズ'] }
   ] },
   { v: '1.2.0', date: '2026-10-26', notes: [
     { g: 'システム', items: ['新しいオープニング', 'トレーニングの技カード', 'MPゲージをガードゲージの下に'] },
-    { g: 'キャラクター', items: ['勝利アニメーション（残り体力で3種類、セリフつき）'] },
+    { g: 'キャラクター', items: ['勝利アニメーション（残り体力で3種類、セリフつき）'] }
   ] },
   { v: '1.1.1', date: '2026-10-26', notes: [{ g: 'システム', items: ['スマホで画面いっぱいに表示', 'トレーニングに技表ボタン（L）', 'キャラ選択メニューを軽く'] }] },
   { v: '1.1.0', date: '2026-10-26', notes: [
     { g: 'システム', items: ['溜め攻撃（Iを長押し）', 'スマホ・タブレットに対応'] },
-    { g: 'キャラクター', items: ['新キャラ3人：アルドリック、カッパ、ジェシー', 'メイとライラのバランスを調整'] },
+    { g: 'キャラクター', items: ['新キャラ3人：アルドリック、カッパ、ジェシー', 'メイとライラのバランスを調整'] }
   ] },
   { v: '1.0.3', date: '2026-10-26', notes: [{ g: 'システム', items: ['READMEを新しく'] }] },
   { v: '1.0.2', date: '2026-10-25', notes: [
     { g: 'システム', items: ['大技よりコンボが強く（強い技は80%、空中の相手には60%）'] },
-    { g: 'キャラクター', items: ['ライラの連撃に間を追加', 'メイのラッシュ技、クロの居合斬りなどを調整'] },
+    { g: 'キャラクター', items: ['ライラの連撃に間を追加', 'メイのラッシュ技、クロの居合斬りなどを調整'] }
   ] },
   { v: '1.0.1', date: '2026-10-25', notes: [{ g: 'キャラクター', items: [{ g: 'ライラ', items: ['空中追撃を強化、2回打ち上げのコンボの続き'] }] }] },
   { v: '1.0.0', date: '2026-10-25', notes: [
     { g: 'システム', items: ['画面がくっきり', '一時停止メニュー（Esc）とカウントダウン', 'オンライン対戦の改善（同キャラは色違い、再戦の不具合を修正）', '← ← で素早いバックダッシュ'] },
-    { g: 'キャラクター', items: ['バランス調整（テツのアーマー、メイとライラの押し戻し、クロの技、CPUの反応）'] },
-  ] },
+    { g: 'キャラクター', items: ['バランス調整（テツのアーマー、メイとライラの押し戻し、クロの技、CPUの反応）'] }
+  ] }
 ];
 const APP_VERSION = ((document.currentScript && /[?&]v=([\d.]+)/.exec(document.currentScript.src)) || [])[1] || RELEASES[0].v;
 let updLatest = null, updLast = 0, updAsked = null, updToast = null;
