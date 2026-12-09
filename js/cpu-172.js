@@ -155,3 +155,32 @@ const CPU_SKILL = { salary: 1.6, alchemist: 1.5, psychic: 1.5 };
 { const base = CPU.prototype.read; CPU.prototype.read = function (f, frame, o) { const k = CPU_SKILL[f.key] || 1, n0 = this.next, r0 = this.reactAt, o0 = this.threatKey; const out = base.apply(this, arguments);
     if (k !== 1) { if (this.next !== n0 && this.next > frame) this.next = frame + Math.max(4, Math.round((this.next - frame) / k)); if (this.reactAt !== r0 && this.reactAt > frame) this.reactAt = frame + Math.round((this.reactAt - frame) / k); }
     return out; }; }
+
+// ---------- guard, then the sure punish — or a quick jab that beats their big move ----------
+// (a) once their blow has been guarded (or has missed) and they are still stuck in it: he always answers with the best attack that fits the opening — with the bar, the launcher into the combo that changes possession
+// (b) a slow blow of theirs is starting in front of him: a quick jab hits first (instead of guarding), and the jab's hit goes on into the combo
+function tanakaPunishRoute(f, o, dist, gap) {
+  if (f.key !== 'salary' || f.meter < 100 || gap < 15 || dist > 110 || !f.ctrl) return null;
+  let L = DEMOS.salary.filter(d => /^Launch:/.test(d.name) && d.steps[0].key === '↓ + I' && d.steps[0].when === 'start' && (!d.cpuOK || d.cpuOK(f)) && f.meter >= (typeof d.cpuNeed === 'function' ? d.cpuNeed(f) : d.cpuNeed ?? 100));
+  if (!L.length) return null; { const B3 = f.meter >= 200 ? L.filter(d => d.bounce >= 3) : []; if (B3.length && Math.random() < 0.7) L = B3; }
+  const d = L[Math.random() * L.length | 0]; return { name: d.name, steps: d.steps, i: 0, wait: null, last: 0, shown: false, demo: d.name, kind: 'neutral', i0: 0 };
+}
+{ const base = CPU.prototype.read; CPU.prototype.read = function (f, frame, o) {
+    if (f.state === 'blockstun') this.bsT2 = frame;
+    const free = f.state === 'stand' || f.state === 'crouch' || f.state === 'guard' || f.state === 'walk';
+    if (free && f.atkCD <= 0 && !this.route && o && o.y <= 0 && f.y <= 0 && !(f.reloadT > 0) && o.state === 'attack' && o.move && o.move.startup < 900 && !o.move.proj) {
+      const dist = Math.abs(o.x - f.x), P = game.watch ? 0.95 : f.key === 'salary' ? (game.diff === 'easy' ? 0.2 : 1) : Math.min(0.98, dif().punish * 1.15);
+      const afterBlock = frame - (this.bsT2 ?? -99) <= 10, whiff = !o.hitConnected && o.mf > o.move.startup + (o.move.active || 0);
+      if (afterBlock || whiff) { const k = o.serial + ':' + (afterBlock ? 'b' : 'w'), gap = busyLeft(o);
+        if (this.pnK !== k && gap > 0 && gap < 99) {
+          const rt = Math.random() < P ? tanakaPunishRoute(f, o, dist, gap) : null; if (rt) { this.pnK = k; this.route = rt; return { ...EMPTY }; }
+          const c = pickPunish(f, o, gap, dist); if (c) { this.pnK = k; if (Math.random() < P) { const out = { ...EMPTY }; this.punishWith(f, o, gap, dist, out); this.next = frame + 8; return out; } } } }
+      else if (o.move.startup >= 14 && !o.move.grab && this.jbK !== o.serial) { const left = (o.pre || 0) + o.move.startup - o.mf, j = normalInfo(f, 'lp', false);
+        if (j && left > 0 && j.su + 2 <= left && j.reach + 22 >= dist && dist < 150) { this.jbK = o.serial; if (Math.random() < (f.key === 'salary' ? 0.85 : 0.5 * P)) { this.next = frame + 8; return { ...EMPTY, btn: 'lp' }; } } } }
+    return base.apply(this, arguments); }; }
+
+// ---------- the CPU reads the 1.7.1 frame table (it used the older per-fighter numbers: Tanaka's jab looked like 15F when it is 7F) ----------
+{ const base = normalInfo; normalInfo = function (f, btn, down) { const n = base.apply(this, arguments); if (!n) return n;
+    try { const k = (typeof F171 !== 'undefined' && (f.key === 'salary' || (f.ch && f.ch.__base && f.ch.__base.key === 'salary') ? 'salary' : f.key)), r = k && F171.N[(down ? 'd' : '') + TOK_KEY[btn]];
+      if (r && r.su[k] != null) { n.su = r.su[k] - 1; n.blk = r.blk[k]; } } catch (e) {}
+    return n; }; }
