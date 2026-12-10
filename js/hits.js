@@ -758,7 +758,7 @@ const HB_ADJ = { "paladin|Air Knee": 79, "paladin|Air Shield Drop": 21, "paladin
 // Body fit: a blow thrown with the fighter's own fist, foot, claw or tail has a box that reaches exactly as far as that limb (its tip plus a hand's width) and covers the height the
 // limb is at — whatever the blow's picture adds around it (a summoned animal, a pillar of light, slash marks, sparks) is not part of the box. Blows that are thrown from afar
 // (geysers, cannons, rays, chains, glyphs) and the weapon fighters keep their own boxes.
-const BODY_FIT = { pad: 12, floor: 82, skipKeys: new Set(['staff', 'paladin', 'psychic', 'gunman']), skip: /Back-flip|Geyser|Cannon|Gaze|Chain|Surfacing|Bubble|Wave|Spark|Burst|Ripple|Glyph|Crystal|Storm|Beam|Ray|Rain|Shot|Whip|Beckon|Bless|Parry|Ward|Trap/ };
+const BODY_FIT = { pad: 12, floor: 82, skipKeys: new Set(['staff', 'paladin', 'psychic', 'gunman', 'kagu']), skip: /Back-flip|Geyser|Cannon|Gaze|Chain|Surfacing|Bubble|Wave|Spark|Burst|Ripple|Glyph|Crystal|Storm|Beam|Ray|Rain|Shot|Whip|Beckon|Bless|Parry|Ward|Trap/ };
 function bodyFit(a, mv, hb) {
   if (BODY_FIT.skipKeys.has(a.key) || !a.pose || mv.proj || mv.grab || mv.super || BODY_FIT.skip.test(mv.label || '')) return hb;
   const J = solve(a.pose), s = a.ch.scale || 1, hu = a.hipUp || 0, d = a.facing > 0 ? 1 : -1; let bt = null;
@@ -798,6 +798,7 @@ function checkHits(a, o) {
   if (a.key === 'staff' && !isSpec(a) && a.pose && mv.spinStaff && mv.limbJoint) { boxes = staffBoxes(a, mv).concat([hb]); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (a kick with the staff twirling: both the foot and the staff hit)
   else if (a.key === 'paladin' && a.pose && !mv.super) { boxes = aldricParts(a, mv); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); }
   else if (a.key === 'staff' && a.pose && mv.kAirTech && typeof lbHit === 'function') { boxes = staffBoxes(a, mv, true).concat(lbHit(a)); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (Mei's air technique: the staff as drawn and the leg that kicks)
+  else if (a.key === 'kagu' && a.pose && typeof kaguParts === 'function' && (boxes = kaguParts(a, mv))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); // (Kagura: the katana as drawn — new-style.js)
   else if (a.key === 'salary' && a.pose && !mv.super && (boxes = tanakaParts(a, mv))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
   else if (a.key === 'kappa' && a.pose && !mv.super && (boxes = kappaParts(a, mv))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
   else if (a.key === 'psychic' && (boxes = lyraParts(a, mv, o))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
@@ -805,6 +806,7 @@ function checkHits(a, o) {
   if (mv.iai || mv.sweepBox) hb = iaiSweepBox(a, mv, hb); // a tight box on the limb itself, swept along its own path so a fast or diagonal motion can't tunnel past someone between two frames (mv.sweepBox: any other move whose tracked limb moves fast enough to need the same thing — Vanish Drop Kick's diagonal arc, say)
   if (floodOwner(a) && !game.flood.tide) hb = { ...hb, x0: -200, x1: W + 200 }; // the flood carries the kappa's every blow: it reaches them anywhere on the stage // Mei: the staff hits along its front half, out to the tip — not at her fists
   [hb, boxes] = hbAdjust(a, mv, hb, boxes);
+  if (mv.kGrab) { const gd = a.facing > 0 ? 1 : -1, raw = boxOf(a, meleeBox(a, mv.hitbox)), need = Math.max(gd > 0 ? raw.x1 - a.x : a.x - raw.x0, typeof lbContact === 'function' ? lbContact(a) : 0); hb = gd > 0 ? { ...raw, x1: a.x + need } : { ...raw, x0: a.x - need }; boxes = null; } // (the grab, U + I: its own box in front of the body, reaching at least to a body it is touching — never the arms of the pose that heaves them over, which point up and back)
   mv.dbgBox = hb; mv.dbgParts = boxes; mv.dbgBoxMf = a.mf; // training's H overlay reads this back, so it draws exactly the box just computed here — never a separate, possibly stale recomputation (iaiSweepBox in particular keeps its own frame-to-frame state, which a second call would corrupt)
   if (hitDecoys(a, hb)) { // a guarding shadow soaked up this attack
     a.hitCount = multi; a.hitConnected = true; a.lastResult = 'block'; a.vx -= (Math.sign(o.x - a.x) || a.facing) * 2;

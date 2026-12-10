@@ -105,3 +105,33 @@ CPU_AIR_TECH.kagu = CPU_AIR_TECH.mirai = [{ btn: 'hp', ff: true }, { btn: 'hk', 
 for (const key of ['kagu', 'mirai']) for (const d of DEMOS[key] || []) { if (d.cpu) continue; const k = d.steps[0].key;
   d.cpu = { ...(/^(↓ \+ )?[UIJK]$/.test(k) ? { min: 0, max: 100 } : { min: 120, max: 300 }), meter: !!d.aMeter };
   if (/Flame Mantle|Full Boost/.test(d.name)) d.cpuOK = f => f.kAwake > 0; } // (the power-up samples: only while it is on)
+
+/* ---- the grab (U + I): the shared rule — a rush that cannot be guarded, a high, 150 damage, knockdown — with their own poses ---- */
+// Kagura: the katana stays in the scabbard; his free hand takes the collar, a turn of the hips throws them over. Mirai: a jet hop in, both gauntlets clamp, the boots fire and she heaves them over her head.
+Object.assign(POSES, {
+  kgGrabReach: P(34, 58, 72, 102, 96, 72, 14, -46, -30), kgGrabThrow: P(-24, 150, 118, 176, 158, 28, 10, -26, -6),
+  mrGrabReach: P(28, 102, 112, 90, 106, 82, 30, -18, -42), mrGrabThrow: P(-32, 172, 192, 158, 186, 52, 40, -42, 12),
+});
+if (typeof specGrabAdd === 'function') { specGrabAdd('kagu', { reach: 'kgGrabReach', throw: 'kgGrabThrow' }); specGrabAdd('mirai', { reach: 'mrGrabReach', throw: 'mrGrabThrow' });
+  for (const k of ['kagu', 'mirai']) if (SPEC[k] && SPEC[k].HT) SPEC[k].HT.Grab = 'high'; }
+if (typeof KG_SW !== 'undefined') KG_SW.Grab = { sheath: true };
+
+/* ---- Kagura's hit box is the katana ----
+   Every cut is boxed along the blade as it is drawn (KG_SW in new-draw.js: the same angles the picture uses): a thrust is the blade held out, a cut is the arc the blade sweeps.
+   The blow's own box from its data stays as the height band — a high cut still passes over a crouching fighter, a low one still has to be guarded low — and the blade adds the reach.
+   A blow always reaches a body it is touching. Supers, the grab and the tackle (the hilt, the scabbard) keep their own boxes. */
+function kaguParts(a, mv) {
+  if (!mv || !mv.hitbox || mv.super || mv.kGrab || mv.kTackle || mv.proj || typeof KG_SW === 'undefined') return null;
+  const A = nfAct(a), S = A && KG_SW[A.l]; if (!S || S.sheath || S.hold != null) return null;
+  const raw = boxOf(a, meleeBox(a, mv.hitbox)), J = solve(a.pose), s = a.ch.scale || 1, d = a.facing > 0 ? 1 : -1, cx = a.x + (a.animDX || 0), hx = J.h1[0], hy = J.h1[1] + (a.hipUp || 0);
+  const hgt = (mv.kHits && mv.kHits[A.i] && mv.kHits[A.i].h) || mv.height, high = hgt === 'high' && a.y <= 0; // (a high cut keeps its height band — it still passes over a crouching fighter; any other cut is boxed wherever the blade goes)
+  const r = 8 * s, y0 = high ? raw.y0 - 8 : -1e9, y1 = high ? raw.y1 + 8 : 1e9, back = (d > 0 ? raw.x0 - cx : cx - raw.x1) < 0, out = [{ ...raw }];
+  const wn = mv.kHits ? mv.kHits[A.i] && mv.kHits[A.i].wind : mv.wind, J0 = wn && POSES[wn] && S.a ? solve(POSES[wn]) : null, h0 = J0 ? [J0.h1[0], J0.h1[1] + (a.hipUp || 0)] : [hx, hy]; // (a cut starts where the wind-up holds the hilt and ends where the hand is now)
+  const blade = (deg, k, t) => { const hx = h0[0] + (J.h1[0] - h0[0]) * t, hy = h0[1] + (J.h1[1] + (a.hipUp || 0) - h0[1]) * t, th = deg * Math.PI / 180, ux = Math.cos(th), uy = Math.sin(th) * k, m = Math.max(0.3, Math.hypot(ux, uy)), L = 12 + KG_BL * m;
+    for (const q of [0.3, 0.5, 0.7, 0.86, 1]) { const fx = s * (hx + ux / m * L * q), py = a.y + s * (hy + uy / m * L * q); if ((fx < 6 && !back) || py + r < y0 || py - r > y1) continue; const px = cx + d * fx;
+      out.push({ x0: px - r, x1: px + r, y0: Math.max(y0, py - r, a.y <= 0 ? 0 : -1e9), y1: Math.min(y1, py + r) }); } };
+  if (S.th != null) blade(S.th, 1, 1); else { const n = Math.max(1, Math.ceil(Math.abs(S.a[1] - S.a[0]) / 12)); for (let i = 0; i <= n; i++) blade(S.a[0] + (S.a[1] - S.a[0]) * i / n, S.k == null ? 1 : S.k, i / n); }
+  const far = out.reduce((m, b) => Math.max(m, d > 0 ? b.x1 - a.x : a.x - b.x0), 0), need = Math.max(typeof BODY_FIT !== 'undefined' ? BODY_FIT.floor : 82, typeof lbContact === 'function' ? lbContact(a) : 0);
+  if (far < need) out.push(d > 0 ? { x0: a.x + far - 4, x1: a.x + need, y0: raw.y0, y1: raw.y1 } : { x0: a.x - need, x1: a.x - far + 4, y0: raw.y0, y1: raw.y1 }); // (touching distance)
+  return out;
+}
