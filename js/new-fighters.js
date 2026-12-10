@@ -100,14 +100,14 @@ DEMO_VS.kagu = 'ninja'; DEMO_VS.mirai = 'ninja';
 // His school is the Hitō style (緋灯流, "scarlet lantern"): eleven numbered forms and a final one. Every attack is a cut or a thrust of the katana.
 SPEC_DATA.kagu = [
   // normals (the 1.7.1 numbers: U 17 · I 35 · J 22 · K 42)
-  { c: 'U', nm: 'Tip Thrust', hits: [NH('Tip Thrust', 'high', 8, 2, 6, 0, 2, [46, 78, 92, 112], 17, { st: 12, cx: 'tech' })] },
-  { c: 'J', nm: 'Shin Reap', hits: [NH('Shin Reap', 'mid', 7, 3, 7, -1, 2, [42, 84, 40, 76], 22, { st: 8, cx: 'tech' })] },
-  { c: 'I', nm: 'Kesa Cut', hits: [NH('Kesa Cut', 'mid', 11, 4, 14, -7, 3, [55, 135, 86, 122], 35, { st: 10, cx: 'tech' })] },
-  { c: 'K', nm: 'Body Reap', hits: [NH('Body Reap', 'mid', 9, 4, 13, -3, 4, [44, 100, 50, 100], 42, { st: 14, cx: 'tech' })] },
-  { c: '↓ + U', nm: 'Low Thrust', hits: [NH('Low Thrust', 'low', 9, 2, 7, -5, 3, [50, 78, 10, 28], 15, { st: 10, cx: 'tech' })] },
-  { c: '↓ + J', nm: 'Foot Cut', hits: [NH('Foot Cut', 'low', 10, 3, 9, -7, 3, [45, 95, 6, 24], 20, { st: 12, cx: 'tech' })] },
-  { c: '↓ + I', nm: 'Rising Wind', hits: [NH('Rising Wind', 'high', 13, 6, 18, -11, 'hit:launch', [28, 70, 90, 160], 56, { st: 12, cx: 'super' })] },
-  { c: '↓ + K', nm: 'Grass Reap', hits: [NH('Grass Reap', 'low', 9, 4, 14, -11, 5, [50, 110, 0, 22], 44, { st: 14 })] },
+  { c: 'U', nm: 'Tip Thrust', hits: [NH('Tip Thrust', 'high', 8, 2, 8, -2, 0, [46, 78, 92, 112], 18, { st: 12, cx: 'tech' })] },
+  { c: 'J', nm: 'Shin Reap', hits: [NH('Shin Reap', 'mid', 7, 3, 9, -3, 0, [42, 84, 40, 76], 22, { st: 8, cx: 'tech' })] },
+  { c: 'I', nm: 'Kesa Cut', hits: [NH('Kesa Cut', 'mid', 11, 4, 17, -10, 0, [55, 135, 86, 122], 38, { st: 10, cx: 'tech' })] },
+  { c: 'K', nm: 'Body Reap', hits: [NH('Body Reap', 'mid', 9, 4, 16, -6, 1, [44, 100, 50, 100], 44, { st: 14, cx: 'tech' })] },
+  { c: '↓ + U', nm: 'Low Thrust', hits: [NH('Low Thrust', 'low', 9, 2, 9, -7, 1, [50, 78, 10, 28], 15, { st: 10, cx: 'tech' })] },
+  { c: '↓ + J', nm: 'Foot Cut', hits: [NH('Foot Cut', 'low', 10, 3, 11, -9, 1, [45, 95, 6, 24], 21, { st: 12, cx: 'tech' })] },
+  { c: '↓ + I', nm: 'Rising Wind', hits: [NH('Rising Wind', 'high', 13, 6, 22, -15, 'hit:launch', [28, 70, 90, 160], 59, { st: 12, cx: 'super' })] },
+  { c: '↓ + K', nm: 'Grass Reap', hits: [NH('Grass Reap', 'low', 9, 4, 18, -15, 1, [50, 110, 0, 22], 47, { st: 14 })] },
   // jump attacks
   { c: '(in air) U', nm: 'Air Thrust', hits: [NH('Air Thrust', 'mid', 8, 10, 4, 2, 10, [40, 75, 59, 75], 15, { aa: [40, 75, 42, 58], st: 0, cx: 'air', air: 36, ar: 6 })] },
   { c: '(in air) J', nm: 'Air Reap', hits: [NH('Air Reap', 'mid', 8, 12, 4, 2, 10, [30, 64, 56, 72], 15, { aa: [30, 64, 42, 58], st: 0, cx: 'air', air: 50, ar: 7 })] },
@@ -118,17 +118,17 @@ SPEC_DATA.kagu = [
   { c: 'J, K', nm: 'Double Reap', hits: [NH('Shin Reap', 'mid', 7, 3, null, null, null, [42, 84, 40, 76], 12, { st: 8, cx: 'tech' }), NH('Through Cut', 'mid', 14, 4, 20, -12, 'hit:kd', [44, 100, 50, 100], 52, { st: 12 })] },
   { c: 'I, I', nm: 'Kesa and Return', hits: [NH('Kesa Cut', 'mid', 11, 4, null, null, null, [55, 135, 86, 122], 22, { st: 10, cx: 'tech' }), NH('Reverse Kesa', 'mid', 15, 5, 20, -12, 'hit:kd', [55, 140, 70, 122], 48, { st: 6 })] },
   // the forms
-  { c: '← → + U', nm: 'First Form: Running Bonfire', hits: [NH('First Form: Running Bonfire', 'mid', 22, 3, 21, 2, 6, null, 38, { p: 380 })] },
-  { c: '→ → + U', nm: 'Second Form: Drawn Fire', hits: [NH('Second Form: Drawn Fire', 'mid', 22, 6, 26, -14, 'hit:kd', [20, 130, 70, 120], 66, { tr: 260 })] },
-  { c: '→ → + I', nm: 'Third Form: Layered Flames', hits: [NS('Layered Flames 1', 'mid', 16, 3, [40, 120, 80, 120], 26, { tr: 120 }), NH('Layered Flames 2', 'mid', 10, 4, 22, -12, 'hit:kd', [40, 125, 60, 125], 44)] },
-  { c: '→ → + J', nm: 'Fourth Form: Creeping Fire', hits: [NH('Fourth Form: Creeping Fire', 'low', 18, 8, 22, -14, 'hit:kd', [20, 110, 0, 30], 58, { tr: 220 })] },
-  { c: '→ → + K', nm: 'Fifth Form: Fire Pillar', hits: [NH('Fifth Form: Fire Pillar', 'high', 14, 9, 28, -22, 'hit:launch', [25, 95, 60, 190], 70, { tr: 60 })] },
-  { c: '← ← + U', nm: 'Sixth Form: Lantern Return', hits: [NH('Lantern Stance', null, 6, 24, 26, null, null, null, 0), NS('Sixth Form: Lantern Return', 'mid', 5, 5, [30, 110, 70, 125], 40, { })] },
-  { c: '← ← + I', nm: 'Seventh Form: Bonfire Moon', hits: [NS('Bonfire Moon 1', 'mid', 14, 4, [10, 120, 70, 125], 28, { tr: 40 }), NH('Bonfire Moon 2', 'mid', 8, 5, 24, -14, 'hit:kd', [10, 125, 70, 125], 44)] },
-  { c: '← ← + J', nm: 'Eighth Form: Lingering Ember', hits: [NH('Eighth Form: Lingering Ember', 'mid', 16, 5, 20, -10, 'hit:kd', [20, 100, 40, 100], 56, { tr: 100 })] },
-  { c: '← ← + K', nm: 'Ninth Form: Leaping Spark', hits: [NS('Leaping Spark 1', 'mid', 22, 8, [25, 85, 50, 120], 30, { tr: 110 }), NH('Leaping Spark 2', 'high', 10, 7, 26, -16, 'hit:launch', [25, 95, 50, 150], 50)] },
-  { c: '(in air) → → + I', nm: 'Tenth Form: Dripping Fire', hits: [NS('Dripping Fire (dive)', 'mid', 11, 14, [30, 90, 40, 80], 30, { air: 110, tr: 60 }), NH('Tenth Form: Dripping Fire', 'mid', 6, 9, 12, -8, 'hit:down', [30, 95, 40, 90], 40)] },
-  { c: '(in air) ← ← + K', nm: 'Eleventh Form: Spark Turn', hits: [NS('Spark Turn (wheel)', 'mid', 15, 11, [20, 80, 40, 100], 28, { air: 120, tr: 100 }), NH('Eleventh Form: Spark Turn', 'mid', 4, 11, 15, -5, 'hit:bounce', [30, 85, 40, 80], 35, { cx: 'airsuper' })] },
+  { c: '← → + U', nm: 'First Form: Running Bonfire', hits: [NH('First Form: Running Bonfire', 'mid', 22, 3, 25, -2, 2, null, 43, { p: 380 })] },
+  { c: '→ → + U', nm: 'Second Form: Drawn Fire', hits: [NH('Second Form: Drawn Fire', 'mid', 22, 6, 32, -20, 'hit:kd', [20, 130, 70, 120], 82, { tr: 260 })] },
+  { c: '→ → + I', nm: 'Third Form: Layered Flames', hits: [NS('Layered Flames 1', 'mid', 16, 3, [40, 120, 80, 120], 29, { tr: 120 }), NH('Layered Flames 2', 'mid', 10, 4, 26, -16, 'hit:kd', [40, 125, 60, 125], 49)] },
+  { c: '→ → + J', nm: 'Fourth Form: Creeping Fire', hits: [NH('Fourth Form: Creeping Fire', 'low', 18, 8, 28, -20, 'hit:kd', [20, 110, 0, 30], 72, { tr: 220 })] },
+  { c: '→ → + K', nm: 'Fifth Form: Fire Pillar', hits: [NH('Fifth Form: Fire Pillar', 'high', 14, 9, 34, -28, 'hit:launch', [25, 95, 60, 190], 87, { tr: 60 })] },
+  { c: '← ← + U', nm: 'Sixth Form: Lantern Return', hits: [NH('Lantern Stance', null, 6, 24, 30, null, null, null, 0), NS('Sixth Form: Lantern Return', 'mid', 5, 5, [30, 110, 70, 125], 46, { })] },
+  { c: '← ← + I', nm: 'Seventh Form: Bonfire Moon', hits: [NS('Bonfire Moon 1', 'mid', 14, 4, [10, 120, 70, 125], 32, { tr: 40 }), NH('Bonfire Moon 2', 'mid', 8, 5, 28, -18, 'hit:kd', [10, 125, 70, 125], 51)] },
+  { c: '← ← + J', nm: 'Eighth Form: Lingering Ember', hits: [NH('Eighth Form: Lingering Ember', 'mid', 16, 5, 24, -14, 'hit:kd', [20, 100, 40, 100], 65, { tr: 100 })] },
+  { c: '← ← + K', nm: 'Ninth Form: Leaping Spark', hits: [NS('Leaping Spark 1', 'mid', 22, 8, [25, 85, 50, 120], 37, { tr: 110 }), NH('Leaping Spark 2', 'high', 10, 7, 32, -22, 'hit:launch', [25, 95, 50, 150], 62)] },
+  { c: '(in air) → → + I', nm: 'Tenth Form: Dripping Fire', hits: [NS('Dripping Fire (dive)', 'mid', 11, 14, [30, 90, 40, 80], 35, { air: 110, tr: 60 }), NH('Tenth Form: Dripping Fire', 'mid', 6, 9, 16, -12, 'hit:down', [30, 95, 40, 90], 46)] },
+  { c: '(in air) ← ← + K', nm: 'Eleventh Form: Spark Turn', hits: [NS('Spark Turn (wheel)', 'mid', 15, 11, [20, 80, 40, 100], 32, { air: 120, tr: 100 }), NH('Eleventh Form: Spark Turn', 'mid', 4, 11, 19, -9, 'hit:bounce', [30, 85, 40, 80], 41, { cx: 'airsuper' })] },
   // supers: Lv2 (← ← + P + K, two bars)
   { c: '← ← + Punch + Kick', nm: 'Lv2 Super: Final Form: Thousand Lanterns', hits: [NS('Lantern Cut 1', null, 7, 7, [40, 120, 40, 125], 41, { tr: 200 }), NS('Lantern Cut 2', null, 12, 7, [40, 125, 40, 125], 41), NS('Lantern Cut 3', null, 12, 7, [40, 125, 40, 125], 41), NS('Lantern Cut 4', null, 12, 7, [40, 130, 40, 125], 41), NH('Ten Thousand Blossoms', null, 12, 7, 30, -20, 'hit:down', [40, 135, 40, 125], 82)] },
   // Lv3 (→ → + P + K, three bars), the air versions, and the guard-meter ram (↓ + P + K)
@@ -207,6 +207,26 @@ SPEC_CFG.kagu = {
     '↓ + Punch + Kick': { id: 'kgTackle', tackle: true, go: 'dash', goPose: 'kgTkGo', noPage: true, poses: ['kgTk'], winds: ['kgTkGo'] },
   },
 };
+/* ---- Kagura's cuts hit several times ----
+   The blade passes THROUGH them: one cut lands two to five times (the same name, the same pose, one swing), the damage of the cut shared out between its hits.
+   KG_HITS: for each technique and super, how many times each of its cuts lands. KG_MULTI: the same for the normals, the jump attacks and the strings' second cuts (see new-style.js). */
+const KG_HITS = { '→ → + U': [3], '→ → + I': [2, 3], '→ → + J': [4], '→ → + K': [5], '← ← + U': [1, 3], '← ← + I': [3, 3], '← ← + J': [3], '← ← + K': [2, 3], '← ← + Punch + Kick': [2, 2, 2, 2, 1] };
+// in the air a blow's timing carries him (a dive, a somersault): those cuts keep their one frame of contact, and their other hits follow by themselves two frames apart (new-style.js: kgEcho)
+const KG_ECHO = { 'Dripping Fire (dive)': 2, 'Tenth Form: Dripping Fire': 2, 'Spark Turn (wheel)': 3, 'Eleventh Form: Spark Turn': 3, 'Falling Lantern 1': 2, 'Falling Lantern 2': 2, 'Landing Lantern': 2 };
+const KG_MULTI = { 'Tip Thrust': 2, 'Shin Reap': 2, 'Kesa Cut': 3, 'Body Reap': 3, 'Low Thrust': 2, 'Foot Cut': 2, 'Rising Wind': 2, 'Grass Reap': 3,
+  'Air Thrust': 2, 'Air Reap': 2, 'Helm Splitter': 3, 'Air Sweep': 3, 'Rising Cut': 2, 'Through Cut': 3, 'Reverse Kesa': 3 };
+const KG_GAP = 2; // (frames between two hits of one cut)
+{ const spread = (arr, map, sub) => arr ? map.map(([i, q]) => q && sub ? sub(i) : arr[i % arr.length]) : arr;
+  for (const r of SPEC_DATA.kagu) { const counts = KG_HITS[r.c]; if (!counts) continue; const hits = [], map = [];
+    r.hits.forEach((h, i) => { const n = counts[i] || 1, per = Math.round((h.dm || 0) / n);
+      for (let q = 0; q < n; q++) { const last = q === n - 1, s = { ...h, su: q ? KG_GAP : h.su, ac: last ? h.ac : KG_GAP, dm: last ? (h.dm || 0) - per * (n - 1) : per };
+        if (!last) { delete s.rc; delete s.g; delete s.ht; delete s.cx; } if (q) { delete s.tr; delete s.st; } hits.push(s); map.push([i, q]); } });
+    r.hits = hits;
+    const t = (SPEC_CFG.kagu.tech || {})[r.c] || (SPEC_CFG.kagu.supers || {})[r.c]; if (!t) continue;
+    const off = t.mode === 'parry' ? 1 : 0, m = map.filter(([i]) => i >= off).map(([i, q]) => [i - off, q]), poses = t.poses; // (a parry's poses are its answer's: the stance has its own)
+    t.winds = spread(t.winds, m, i => poses[i % poses.length]); t.poses = spread(poses, m); // (a later hit of the same cut: he is already in the cut's pose)
+    if (t.hitMoves) t.hitMoves = m.map(([i, q]) => q ? {} : t.hitMoves[i] || {}); } }
+
 SPEC_CFG.mirai = {
   idle: 'mrIdle', crouch: 'mrCrouch', aura: '88,224,255', power: ['FULL BOOST', 'フルブースト'],
   normals: { U: { pose: 'mrU', wind: 'mrUW' }, J: { pose: 'mrJ', wind: 'mrJW' }, I: { pose: 'mrI', wind: 'mrIW' }, K: { pose: 'mrK', wind: 'mrKW' },
@@ -247,7 +267,7 @@ const NF_COMBOS = {
     { type: 'Cancels', n: 'Kesa into Layered Flames', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I', k: 'tcancel' }] },
     { type: 'Cancels', n: 'Kesa into Bonfire Moon', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '← ← + I', k: 'tcancel' }] },
     { type: 'Juggles', n: 'Rising Wind, Kesa', tier: 'Medium · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: 'I', k: 'juggle' }] },
-    { type: 'Cancels', n: 'Double Reap into Fire Pillar', tier: 'Short · strong', bars: '0', steps: [{ r: 'J, K', h: 0 }, { r: '→ → + K', k: 'tcancel' }] },
+    { type: 'Cancels', n: 'Body Reap into Creeping Fire', tier: 'Short · strong', bars: '0', steps: [{ r: 'K' }, { r: '→ → + J', k: 'tcancel' }] },
     { type: 'Supers', n: 'Kesa into Thousand Lanterns', tier: 'Long · strong', bars: '2', steps: [{ r: 'I' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
     { type: 'Supers', n: 'Kesa into Twelve Lanterns', tier: 'Long · strongest', bars: '3', steps: [{ r: 'I' }, { r: '→ → + Punch + Kick', k: 'scancel' }] },
     { type: 'Power-up', n: 'Flame Mantle string', tier: 'Medium · strong', bars: '0', awk: true, ax: 420, bx: 500, steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
@@ -294,7 +314,7 @@ const NF_JA = { // move names (every hit's name too) and sample-combo names
 };
 const NF_COMBO_JA = {
   'Rising Wind into Spark Turn': '逆風から火の粉返し', 'Fire Pillar into Spark Turn': '立ち火柱から火の粉返し', 'Rising Cut, Spark Turn, Kesa and Return': '斬り上げ・火の粉返し・袈裟返し',
-  'Updraft into Loop Boost': 'アップドラフトからループブースト', 'Cyclone Lift into Loop Boost': 'サイクロンリフトからループブースト', 'Updraft Burst, Loop Boost, Triple Spring': 'アップドラフト・ループブースト・トリプルスプリング', 'Thrust into rising cut': '突きから斬り上げ', 'Kesa into Drawn Fire': '袈裟斬りから弐ノ型 抜き火', 'Kesa into Layered Flames': '袈裟斬りから参ノ型 焔重ね', 'Kesa into Bonfire Moon': '袈裟斬りから漆ノ型 篝月', 'Rising Wind, Kesa': '逆風から袈裟斬り', 'Double Reap into Fire Pillar': '二段薙ぎから伍ノ型 立ち火柱',
+  'Updraft into Loop Boost': 'アップドラフトからループブースト', 'Cyclone Lift into Loop Boost': 'サイクロンリフトからループブースト', 'Updraft Burst, Loop Boost, Triple Spring': 'アップドラフト・ループブースト・トリプルスプリング', 'Thrust into rising cut': '突きから斬り上げ', 'Kesa into Drawn Fire': '袈裟斬りから弐ノ型 抜き火', 'Kesa into Layered Flames': '袈裟斬りから参ノ型 焔重ね', 'Kesa into Bonfire Moon': '袈裟斬りから漆ノ型 篝月', 'Rising Wind, Kesa': '逆風から袈裟斬り', 'Body Reap into Creeping Fire': '胴薙ぎから肆ノ型 地這い火',
   'Kesa into Thousand Lanterns': '袈裟斬りから終ノ型 千灯万華', 'Kesa into Twelve Lanterns': '袈裟斬りから奥義 十二灯・緋天巡り', 'Blaster into Gadget Full Course': 'ブラスターからガジェット・フルコース', 'Flame Mantle string': '焔纏いの連携', 'Triple Spring': '三連バネ', 'Spring into Updraft': 'バネパンチからアップドラフト', 'Blaster into Vortex Cannon': 'ブラスターからボルテックス砲', 'Blaster into Rocket Kick': 'ブラスターからロケットキック',
   'Blaster into Rapid Blaster': 'ブラスターからラピッドブラスター', 'Updraft, Cyclone Lift': 'アップドラフトからサイクロンリフト', 'Blaster into Hyper Typhoon Cannon': 'ブラスターからハイパー台風キャノン', 'Full Boost Triple Spring': 'フルブースト中の三連バネ' };
 Object.assign(LABEL_JA, NF_JA);
@@ -302,7 +322,7 @@ Object.assign(LABEL_JA, NF_JA);
 /* ---------------------------------------------------------------- the four shots ---------------------------------------------------------------- */
 // the numbers (発生, 硬直差, damage) are the table's: spec-engine.js sets them on the move; what a shot is — how fast, how big, what it does on a hit — is here
 const NF_SHOT = {
-  kgFlame:     { label: 'First Form: Running Bonfire', pose: 'kgF1', wind: 'kgF1W', type: 'kgwave',    y: 52,  vx: 11, r: 24, life: 36, kd: false, height: 'mid', sfx: 'slash' },
+  kgFlame:     { label: 'First Form: Running Bonfire', pose: 'kgF1', wind: 'kgF1W', type: 'kgwave',    y: 52,  vx: 11, r: 24, life: 36, hits: 3, kd: false, height: 'mid', sfx: 'slash' },
   mrMissile:   { label: 'Pocket Rocket', pose: 'mrRk', wind: 'mrRkW', type: 'mrmissile', y: 112, vx: 15, r: 11, life: 28, kd: false, height: 'mid', sfx: 'shot' },
   mrAirCannon: { label: 'Vortex Cannon', pose: 'mrVx', wind: 'mrVxW', type: 'mrcannon',  y: 114, vx: 17, r: 18, life: 26, kd: true,  height: 'mid', sfx: 'shot' },
   mrTyphoon:   { label: 'Typhoon Core',  pose: 'mrTy', wind: 'mrTyW', type: 'mrtyphoon', y: 100, vx: 7,  r: 32, life: 52, kd: false, stun: 36, height: 'mid', sfx: 'orb' },
@@ -312,8 +332,8 @@ for (const t of ['kgwave', 'mrmissile', 'mrcannon', 'mrtyphoon']) PJ.add(t);
   const S = NF_SHOT[id]; if (!S) return base.apply(this, arguments);
   return { id, label: S.label, height: S.height, startup: 14, active: 2, recovery: 10, fixedFrames: true, wind: S.wind, pose: S.pose, hitbox: null, aura: false,
     onFrame(f, o, mf) { f.vx *= 0.6; if (mf !== f.move.startup) return; const e = KT[id] || {}; sfx(S.sfx);
-      spawnPJ(f, S.type, { x: f.x + f.facing * 64 * f.ch.scale, y: S.y, vx: f.facing * S.vx, life: S.life, r: S.r,
-        h: { dmg: e.dmg || 30, stun: S.stun || 18, bstun: 8, push: 2, gdrain: 8, kd: !!S.kd, kdVx: 9, kdVy: 6, height: S.height, label: e.label || S.label } });
+      spawnPJ(f, S.type, { x: f.x + f.facing * 64 * f.ch.scale, y: S.y, vx: f.facing * S.vx, life: S.life, r: S.r, hits: S.hits || 1, interval: 3,
+        h: { dmg: Math.round((e.dmg || 30) / (S.hits || 1)), stun: S.stun || 18, bstun: 8, push: 2, gdrain: 8, kd: !!S.kd, kdVx: 9, kdVy: 6, height: S.height, label: e.label || S.label } });
       for (let i = 0; i < 6; i++) parts.push({ type: 'spark', x: f.x + f.facing * 60, y: GROUND - S.y + rnd(-8, 8), vx: f.facing * rnd(1, 4), vy: rnd(-2, 1), life: 10, max: 10, col: S.type === 'kgwave' ? '255,150,70' : '120,230,255' }); } };
 }; }
 { const base = pjDraw; pjDraw = function (p) {

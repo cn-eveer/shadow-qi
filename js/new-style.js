@@ -60,7 +60,7 @@ function nsLantern(x, y, cols, al, burst) { // a paper lantern of fire hung in t
   ctx.fillStyle = `rgba(40,20,14,${0.8 * al})`; ctx.fillRect(x - 4.5, y - 11, 9, 2.4); ctx.fillRect(x - 4.5, y + 8.6, 9, 2.4);
 }
 // which lantern each blow of a super lights: [how many per blow, the name of the last blow that bursts them all]
-const NS_LANTERN = { kgLv2: [3, 'Ten Thousand Blossoms'], kgLv2Air: [4, 'Blossom Landing'], kgLv3: [1, 'Scarlet Sky'], kgLv3Air: [1, 'Scarlet Sky'] };
+const NS_LANTERN = { kgLv2: [1.5, 'Ten Thousand Blossoms'], kgLv2Air: [4, 'Blossom Landing'], kgLv3: [1, 'Scarlet Sky'], kgLv3Air: [1, 'Scarlet Sky'] };
 function nsKaguraFX(f) {
   const A = nfAct(f); if (!A) return;
   const cols = NS_FIRE(f), dir = f.facing, gy = GROUND, d = A.d, pw = f.kAwake > 0 ? 1.25 : 1, l = A.l;
@@ -89,7 +89,7 @@ function nsKaguraFX(f) {
 { const base = drawFighter; drawFighter = function (f) {
     const r = base.apply(this, arguments);
     if (f && !f.hidden && isSpec(f) && game.phase !== 'menu') {
-      if (f.key === 'kagu') { if (f.state === 'attack' && f.move) nsKaguraFX(f);
+      if (f.key === 'kagu') { if (f.state === 'attack' && f.move) nsKaguraFX(f); if (game.phase === 'fight' && !f.ko && game.mode !== 'opening') kgLights(f);
         if (f.kAwake > 0 && globalT % 5 === 0 && !f.ko) parts.push({ type: 'aura', x: f.x + vrnd(-22, 22), y: GROUND - f.y - vrnd(10, 120), vx: vrnd(-0.4, 0.4), vy: -vrnd(1, 2.4), life: 24, max: 24, r: vrnd(1.4, 2.6), col: NS_FIRE(f)[1] }); }
       else if (f.key === 'mirai' && f.mDash > 0 && globalT % 2 === 0) parts.push({ type: 'aura', x: f.x - f.facing * vrnd(20, 40), y: GROUND - f.y - vrnd(50, 110), vx: -f.facing * vrnd(1, 3), vy: vrnd(-0.4, 0.4), life: 14, max: 14, r: vrnd(1.6, 3), col: '255,190,90' });
     }
@@ -135,3 +135,79 @@ function kaguParts(a, mv) {
   if (far < need) out.push(d > 0 ? { x0: a.x + far - 4, x1: a.x + need, y0: raw.y0, y1: raw.y1 } : { x0: a.x - need, x1: a.x - far + 4, y0: raw.y0, y1: raw.y1 }); // (touching distance)
   return out;
 }
+
+/* ---- Kagura: cuts that land several times (the normals, the jump attacks, the strings' second cuts: KG_MULTI in new-fighters.js; the techniques are split in their table) ---- */
+{ const base = startMove; startMove = function (f) { const r = base.apply(this, arguments), mv = f && f.move; // (after the game has set the move's frames)
+    if (f && f.key === 'kagu' && isSpec(f) && f.state === 'attack' && mv && !mv.kHits && !mv.kgMulti && KG_MULTI[mv.label] > 1 && mv.hitbox && mv.dmg > 0) { const n = KG_MULTI[mv.label], gap = mv.air ? 3 : KG_GAP, need = (n - 1) * gap + 1, per = Math.round(mv.dmg / n);
+      mv.kgMulti = n; if (mv.air) { mv.kgEcho = n; return r; } // (a jump attack ends on its first hit — the game's rule — so its other hits follow by themselves, two frames apart: see kgEcho below)
+      const lastDmg = mv.dmg - per * (n - 1); mv.dmg = per; mv.multi = n; mv.interval = gap; mv.lastDmg = lastDmg;
+      if ((mv.active || 1) < need) { const add = need - (mv.active || 1); mv.active = need; mv.recovery = Math.max(1, (mv.recovery || 0) - add); } // (the blade stays in them a little longer; the whole move is as long as its table says)
+      if (mv.push != null) { mv.lastPush = mv.push; mv.push = Math.min(mv.push, 0.15); } }
+    return r; }; }
+
+/* ---- Kagura's own rule: the burning blade ----
+   Every hit he lands with the katana (a guarded one does not count) lights one of the three lights at his feet. At three the katana is engulfed in flame, and the next ONE sword
+   command that touches them — hit or guarded — is stronger: +10 frames for him when it is guarded, and when it hits +7 frames and damage x1.25, on top of the command's own numbers
+   (every hit of that command). Then the flame goes out and the count starts again; the hits of the flamed command do not count. The hilt ram, the grab and the shot's fire are not the blade. */
+const KG_FLAME = { need: 3, guard: 10, hit: 7, dmg: 1.25 };
+const kgSword = (a, h) => { const mv = a && a.state === 'attack' && a.move; return mv && !mv.kTackle && !mv.kGrab && !mv.kPower && !(h && h.proj) ? mv : null; };
+{ const base = applyHit; applyHit = function (a, d, h) {
+    if (!(a && a.key === 'kagu' && isSpec(a) && d && a !== d && h)) return base.apply(this, arguments);
+    const mv = kgSword(a, h); let curL = h.label; if (mv && mv.kHits) { const H = mv.kHits; let q = 0; for (let i = 1; i < H.length; i++) if (a.mf >= H[i].su - 1) q = i; curL = H[q].l || curL; } // (the blow of the technique that is landing now)
+    const echoN = mv && !h.kgEchoHit ? (mv.kHits ? KG_ECHO[curL] : mv.kgEcho) || 0 : 0; let echoLast = 0;
+    if (echoN > 1 || (mv && !h.kgEchoHit && a.kgEcho)) kgFlush(a); // (a new cut: the hits still owed by the one before land now)
+    if (echoN > 1 && h.dmg) { const per = Math.round(h.dmg / echoN); echoLast = h.dmg - per * (echoN - 1); arguments[2] = h = { ...h, dmg: per }; }
+    if (mv && a.kgFlame && !mv.kgLit) mv.kgFlamed = true; // (the command that lit the blade is not the one that spends it)
+    const fl = !!(mv && mv.kgFlamed);
+    if (mv) { let more = false; // (a hit that is not the last of its cut: a short hit-stop, so a cut that lands three times is still one cut)
+      if (h.kgEchoHit) more = !h.kgEchoEnd; else if (echoN > 1) more = true; else if (mv.kHits) { const H = mv.kHits; let q = 0; for (let i = 1; i < H.length; i++) if (a.mf >= H[i].su - 1) q = i; more = !!(H[q + 1] && H[q + 1].l === H[q].l); } else more = (mv.multi || 1) > 1 && a.hitCount < mv.multi - 1;
+      if (more) arguments[2] = h = { ...h, hitstop: Math.min(h.hitstop != null ? h.hitstop : 8, 3) }; }
+    if (fl && h.dmg && !h.kgEchoHit) { arguments[2] = h = { ...h, dmg: Math.round(h.dmg * KG_FLAME.dmg) }; echoLast = Math.round(echoLast * KG_FLAME.dmg); }
+    const r = base.apply(this, arguments); if (!mv) { if (r === 'hit' && h.proj && !a.kgFlame) kgCount(a, null); return r; }
+    if (echoN > 1 && (r === 'hit' || r === 'block')) a.kgEcho = { mv, d, left: echoN - 1, t: KG_GAP, last: echoLast, rest: Array.prototype.slice.call(arguments, 3), // (the cut's other hits: the same blow, without its launch — the first hit has done that)
+      h: { ...h, kgEchoHit: true, launch: false, bounce: false, kd: false, relaunch: false, neutralLaunch: false, meteor: false, cpLaunch: false, stunT: 0, push: 0, jugVy: 0, launchVy: 0, kdVx: 0, kdVy: 0 } };
+    if (fl && (r === 'hit' || r === 'block')) { if (a.kgFlame) { a.kgFlame = false; a.kgHits = 0; a.kgOutT = 30; }
+      if (r === 'hit' && d.state === 'hitstun') d.stun += KG_FLAME.hit; else if (r === 'block' && d.state === 'blockstun') d.stun += KG_FLAME.guard; }
+    else if (r === 'hit' && !fl && !a.kgFlame) kgCount(a, mv);
+    return r; }; }
+function kgFlush(a) { const e = a.kgEcho; if (!e) return; a.kgEcho = null; if (e.d.ko || e.d.hp <= 0) return; while (e.left-- > 0) applyHit(a, e.d, { ...e.h, dmg: e.left === 0 ? e.last : e.h.dmg, kgEchoEnd: e.left === 0, hitstop: 0 }, ...e.rest); }
+function kgCount(a, mv) { a.kgHits = (a.kgHits || 0) + 1; a.kgHitT = 14;
+  if (a.kgHits >= KG_FLAME.need) { a.kgFlame = true; a.kgHits = KG_FLAME.need; if (mv) mv.kgLit = true; popText(a.x, GROUND - a.y - 205, L('BLADE ABLAZE!', '炎刀！'), '255,150,50'); sfx('flame'); } }
+{ const base = update; update = function (f, o, inp) { if (f && f.key === 'kagu') { if (f.kgHitT > 0) f.kgHitT--; if (f.kgOutT > 0) f.kgOutT--;
+    const e = f.kgEcho; if (e && (f.state !== 'attack' || f.move !== e.mv || e.d.ko)) { kgFlush(f); f.kgBuf = null; }
+    else if (e && --e.t <= 0) { e.left--; e.t = KG_GAP; const last = e.left <= 0; if (last) f.kgEcho = null; applyHit(f, e.d, { ...e.h, dmg: last ? e.last : e.h.dmg, kgEchoEnd: last }, ...e.rest); // (the next hit of the same cut)
+      if (last) { const b = f.kgBuf; f.kgBuf = null; if (b && f.state === 'attack' && f.move === e.mv && kuroCancel(f, o, b)) return; } } }
+    return base.apply(this, arguments); }; }
+// (a cancel pressed while the cut's later hits are still landing waits for the last of them)
+{ const base = kuroCancel; kuroCancel = function (f, o, inp) { if (f && f.key === 'kagu' && f.kgEcho && f.move === f.kgEcho.mv) { f.kgBuf = { ...inp }; return false; } return base.apply(this, arguments); }; }
+// the three lights at his feet: one for each hit landed; all three blaze while the katana is engulfed
+function kgLights(f) { const cols = NS_FIRE(f), n = f.kgFlame ? 3 : Math.min(3, f.kgHits || 0), y = GROUND + 15, t = globalT;
+  ctx.save();
+  for (let i = 0; i < 3; i++) { const x = f.x + (i - 1) * 15, on = i < n, pop = on && i === n - 1 && f.kgHitT > 0 ? 1 + f.kgHitT / 14 : 1;
+    ctx.fillStyle = on ? `rgba(${cols[2]},.95)` : 'rgba(20,16,24,.6)'; ctx.strokeStyle = on ? `rgba(${cols[1]},.95)` : 'rgba(255,255,255,.28)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    if (on) nsTongue(x, y - 1, (f.kgFlame ? 7 : 5) * pop, (f.kgFlame ? 20 + 5 * Math.sin(t * 0.3 + i * 2) : 11) * pop, cols, 0.95, i + 1); }
+  ctx.restore(); }
+// The damage rule counts the hits of a combo: every hit after the first does less. Kagura's cuts land several times each, so for him the rule counts CUTS — the hits of one cut
+// all do what that cut does at that point of the combo. A cut split into three hits deals what the same cut would deal as one: his damage is on everybody's scale.
+{ const base = CHARS.kagu.dmgFn; if (base) CHARS.kagu.dmgFn = function (a, d, h) {
+    const mv = a && a.state === 'attack' && a.move; let key = 'p:' + ((h && h.label) || '');
+    if (mv && !(h && h.proj)) { let i0 = 0; if (mv.kHits) { const H = mv.kHits; let q = 0; for (let i = 1; i < H.length; i++) if (a.mf >= H[i].su - 1) q = i; i0 = q; while (i0 > 0 && H[i0 - 1].l === H[q].l) i0--; } key = a.serial + ':' + i0; }
+    const same = key === d.kgCutKey && (!mv || mv === d.kgCutMv); // (the same cut of the same move)
+    if ((d.combo || 1) <= 1) d.kgCutN = 1; else if (!same) d.kgCutN = (d.kgCutN || 1) + 1;
+    d.kgCutKey = key; d.kgCutMv = mv || null;
+    const keep = d.combo; d.combo = d.kgCutN; try { return base.apply(this, arguments); } finally { d.combo = keep; } }; }
+// A cut that lands several times cancels after its last hit, like anyone's multi-hit blow. If one of its hits has missed (a juggled body carried out of the blade's path),
+// the cut still cancels: the hit that should have come next has had its frame and missed.
+{ const base = kuroCancel; kuroCancel = function (f, o, inp) { const mv = f && f.key === 'kagu' && f.move;
+    if (!(mv && mv.kgMulti && f.hitCount >= 1 && f.hitCount < mv.multi && f.mf - f.lastHitMf > mv.interval)) return base.apply(this, arguments);
+    const keep = mv.multi; mv.multi = f.hitCount; const r = base.apply(this, arguments); if (f.move === mv) mv.multi = keep; return r; }; }
+// A string's next button pressed while a cut is still landing its hits (U, I · J, K · I, I) waits for the last of them: the second cut never cuts the first one short.
+{ const base = update; update = function (f, o, inp) { const mv = f && f.key === 'kagu' && f.state === 'attack' && f.move;
+    if (mv && mv.kgMulti && mv.multi > 1 && mv.chain) {
+      const pending = f.hitCount < mv.multi && f.mf <= mv.startup + mv.active && !(f.hitCount >= 1 && f.mf - f.lastHitMf > mv.interval);
+      if (pending) { if (f.chainQ) { mv.kgQ = f.chainQ; mv.kgBt = f.chainBt; f.chainQ = null; }
+        const ck = inp && inp.btn && !inp.ff && !inp.bb && !inp.sup ? ((inp.down && mv.chain['d' + inp.btn]) ? 'd' + inp.btn : inp.btn) : null;
+        if (ck && mv.chain[ck]) { if (!mv.kgQ) { mv.kgQ = mv.chain[ck]; mv.kgBt = inp.bt; } arguments[2] = inp = { ...inp, btn: null }; } }
+      else if (mv.kgQ && !f.chainQ) { f.chainQ = mv.kgQ; f.chainBt = mv.kgBt; mv.kgQ = null; } }
+    return base.apply(this, arguments); }; }

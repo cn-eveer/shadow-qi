@@ -24,9 +24,9 @@ const OP_BATTLE = [ // a highlight reel: each clip starts right at the action (f
   { key: 'gunman', name: '16. High Noon (3 bars)', len: 170, sup: true }, { key: 'paladin', name: '22. Sanctuary (Lv3)', len: 200, sup: true },
   { key: 'alchemist', name: '9. Magnum Opus', from: 1, len: 215, sup: true }, // (the golem bursts into stones that encase them, then the circle erupts)
   // Kagura and Mirai, the newest, each get a run of their own: the spotlight first (pre), then two techniques, a long juggle, the Lv2 and the Lv3 — each clip captioned with what it shows
-  { key: 'kagu', name: '2. Kesa into Drawn Fire', len: 72, pre: OP_NEW, cap: true }, { key: 'kagu', name: '4. Kesa into Bonfire Moon', len: 74, cap: true },
-  { key: 'kagu', name: '12. Rising Cut, Spark Turn, Kesa and Return', len: 142, cap: true }, { key: 'kagu', name: '7. Kesa into Thousand Lanterns', len: 152, sup: true, cap: true },
-  { key: 'kagu', name: '8. Kesa into Twelve Lanterns', len: 240, sup: true, cap: true },
+  { key: 'kagu', name: '2. Kesa into Drawn Fire', len: 94, pre: OP_NEW, cap: true }, { key: 'kagu', name: '4. Kesa into Bonfire Moon', len: 104, cap: true },
+  { key: 'kagu', name: '12. Rising Cut, Spark Turn, Kesa and Return', len: 172, cap: true }, { key: 'kagu', name: '7. Kesa into Thousand Lanterns', len: 183, sup: true, cap: true },
+  { key: 'kagu', name: '8. Kesa into Twelve Lanterns', len: 254, sup: true, cap: true },
   { key: 'mirai', name: '5. Blaster into Rapid Blaster', len: 76, pre: OP_NEW, cap: true }, { key: 'mirai', name: '4. Blaster into Rocket Kick', len: 62, cap: true },
   { key: 'mirai', name: '12. Updraft Burst, Loop Boost, Triple Spring', len: 138, cap: true }, { key: 'mirai', name: '7. Blaster into Hyper Typhoon Cannon', len: 150, sup: true, cap: true },
   { key: 'mirai', name: '8. Blaster into Gadget Full Course', len: 236, sup: true, cap: true }].filter(c => !HIDDEN_CHARS.has(c.key));

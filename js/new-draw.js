@@ -18,7 +18,8 @@ function nfAct(f) {
   if (mv.parryInto) return { l: f.key === 'kagu' ? 'Lantern Stance' : 'Holo Shield (stance)', i: 0, n: 1, d: mf - (mv.startup || 0), act: mv.active || 10, mv }; // (the parry's stance, before the answer)
   if (mv.kHits && mv.kHits.length) { const H = mv.kHits; let i = 0;
     for (let q = 1; q < H.length; q++) if (mf >= H[q].su - 1 - Math.min(6, Math.max(2, H[q].su - H[q - 1].su - 2))) i = q;
-    const h = H[i]; return { l: h.l || mv.label, i, n: H.length, d: mf - (h.su - 1), act: typeof h.act === 'number' ? h.act : 8, mv, sup: !!mv.super }; }
+    let i0 = i, i1 = i; while (i0 > 0 && H[i0 - 1].l === H[i].l) i0--; while (i1 < H.length - 1 && H[i1 + 1].l === H[i].l) i1++; // (a cut that lands several times is ONE blow: one swing, one name)
+    const h = H[i0], e = H[i1]; return { l: h.l || mv.label, i, n: H.length, d: mf - (h.su - 1), act: e.su - h.su + (typeof e.act === 'number' ? e.act : 8), mv, sup: !!mv.super }; }
   return { l: mv.label, i: 0, n: 1, d: mf - (mv.startup || 0), act: mv.active || 2, mv, normal: true };
 }
 const nfRad = d => d * Math.PI / 180, nfEase = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
@@ -53,20 +54,21 @@ function kgBlade(f, o) {
   if (o.flash) return null;
   if (!f) return o.armed ? { th: nfRad(28), k: 1, es: -1, fire: NF.openingFlame } : null;
   if (f.key !== 'kagu') return null;
-  const pw = f.kAwake > 0;
-  if (f.state === 'guard' || f.state === 'blockstun') return { th: nfRad(82), k: 1, es: 1, fire: pw ? 1.2 : 0.3 };
+  const pw = f.kAwake > 0, eng = !!f.kgFlame || !!(f.state === 'attack' && f.move && f.move.kgFlamed), fm = eng ? 1.7 : 1; // (eng: the katana is engulfed — see the flame rule in new-style.js)
+  if (f.state === 'guard' || f.state === 'blockstun') return { th: nfRad(82), k: 1, es: 1, fire: eng ? 1.9 : pw ? 1.2 : 0.3, eng };
   if (f.state === 'win') return { th: nfRad(-34), k: 1, es: -1, fire: 0.5 };
   const A = nfAct(f);
-  if (!A) return pw && !['hitstun', 'knock', 'down', 'getup', 'ko', 'stunned'].includes(f.state) ? { th: nfRad(-38), k: 1, es: -1, fire: 1.1 } : null; // (the mantle: carried drawn and low, burning)
+  if (!A) return (pw || eng) && !['hitstun', 'knock', 'down', 'getup', 'ko', 'stunned'].includes(f.state) ? { th: nfRad(eng ? -30 : -38), k: 1, es: -1, fire: eng ? 1.9 : 1.1, eng } : null; // (the mantle: carried drawn and low, burning)
   const S = KG_SW[A.l]; if (!S) return { th: nfRad(20), k: 1, es: -1, fire: 0.5 };
   if (S.sheath) return null;
-  const fire = (S.fire || 1) * (A.normal ? 0.75 : A.sup ? 1.25 : 1) * (pw ? 1.35 : 1), d = A.d;
-  if (S.hold != null) return { th: nfRad(S.hold), k: 1, es: 1, fire };
-  if (S.th != null) return { th: nfRad(S.th), k: 1, es: -1, fire, trail: d >= -2 ? { thrust: true, al: d <= A.act ? 1 : Math.max(0, 1 - (d - A.act) / 7), grow: nfEase((d + 2) / 3) } : null };
+  const fire = (S.fire || 1) * (A.normal ? 0.75 : A.sup ? 1.25 : 1) * (pw ? 1.35 : 1) * fm, d = A.d;
+  if (S.hold != null) return { th: nfRad(S.hold), k: 1, es: 1, fire, eng };
+  if (S.th != null) return { th: nfRad(S.th), k: 1, es: -1, fire, eng, trail: d >= -2 ? { thrust: true, al: d <= A.act ? 1 : Math.max(0, 1 - (d - A.act) / 7), grow: nfEase((d + 2) / 3) } : null };
   if (S.iai && d < -4) return null;
   const k = S.k == null ? 1 : S.k, s = nfEase((d + 4) / 5), th = S.a[0] + (S.a[1] - S.a[0]) * s;
-  return { th: nfRad(th), k, es: S.a[1] > S.a[0] ? 1 : -1, fire,
-    trail: d >= -4 ? { t0: nfRad(S.a[0] + (S.a[1] - S.a[0]) * nfEase((d - 1) / 8)), t1: nfRad(th), k, al: d <= 1 ? 1 : Math.max(0, 1 - (d - 1) / 9) } : null };
+  const held = Math.max(1, A.act - 2); // (a cut that lands several times: the crescent stays lit while it is still cutting)
+  return { th: nfRad(th), k, es: S.a[1] > S.a[0] ? 1 : -1, fire, eng,
+    trail: d >= -4 ? { t0: nfRad(S.a[0] + (S.a[1] - S.a[0]) * nfEase((d - held) / 8)), t1: nfRad(th), k, al: d <= held ? 1 : Math.max(0, 1 - (d - held) / 9) } : null };
 }
 const KG_BL = 62; // the blade's length
 // the flame colours of a palette: the rim, the body, the white-hot core
@@ -103,6 +105,13 @@ function kgKatana(h, B, c) { // the katana in hand: wrapped hilt, guard, collar,
     for (let i = 0; i < 7; i++) { const q = 0.16 + i * 0.125, p = cen(q), hgt = (6 + 8 * nfFlick(t, i)) * fl, bx = -nx, by = -ny; // tongues off the back of the blade
       ctx.fillStyle = `rgba(${i % 2 ? body : rim},.5)`; ctx.beginPath(); ctx.moveTo(p[0] - dx * 3.4, p[1] - dy * 3.4); ctx.quadraticCurveTo(p[0] + bx * hgt * 0.5 - dx * 5, p[1] + by * hgt * 0.5 - dy * 5 + hgt * 0.25, p[0] + bx * hgt - dx * 7, p[1] + by * hgt - dy * 7 + hgt * 0.5); ctx.quadraticCurveTo(p[0] + bx * hgt * 0.4 + dx * 3, p[1] + by * hgt * 0.4 + dy * 3, p[0] + dx * 3.4, p[1] + dy * 3.4); ctx.closePath(); ctx.fill(); }
     dot(tip, 3.2 * fl, `rgba(${core},.8)`); ctx.restore(); }
+  if (B.eng) { const [rim, body] = kgFire(c), t = globalT; ctx.save(); ctx.globalCompositeOperation = 'lighter'; // engulfed: the whole blade wrapped in flame, tongues off both sides
+    seg(cen(0.04), cen(1), 16, `rgba(${rim},.16)`);
+    for (let i = 0; i < 9; i++) { const q = 0.08 + i * 0.11, p = cen(q), sd = i % 2 ? 1 : -1, hgt = 12 + 12 * nfFlick(t * 1.3, i + 3);
+      ctx.fillStyle = `rgba(${i % 3 ? body : rim},.42)`; ctx.beginPath(); ctx.moveTo(p[0] - dx * 5, p[1] - dy * 5);
+      ctx.quadraticCurveTo(p[0] + nx * sd * hgt * 0.7 - dx * 4, p[1] + ny * sd * hgt * 0.7 - dy * 4 + hgt * 0.3, p[0] + nx * sd * hgt * 0.5 - dx * 12, p[1] + ny * sd * hgt * 0.5 - dy * 12 + hgt * 0.9);
+      ctx.quadraticCurveTo(p[0] + dx * 2, p[1] + dy * 2, p[0] + dx * 5, p[1] + dy * 5); ctx.closePath(); ctx.fill(); }
+    ctx.restore(); }
 }
 
 /* ---------------------------------------------------------------- Mirai: what each gadget shows ---------------------------------------------------------------- */
