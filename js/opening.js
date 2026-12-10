@@ -13,7 +13,7 @@ const OP_ROSTER = [
   { key: 'salary', pose: ['sIdle', 'charge', 'win'], col: '200,205,225' },
   { key: 'alchemist', pose: ['alIdle', 'hoThrowW', 'hoThrow'], col: '255,200,120' },
   { key: 'kagu', pose: ['kgIdle', 'kgIai', 'kgIaiCut'], col: '255,140,60' },
-  { key: 'mirai', pose: ['mrIdle', 'mrCannonW', 'mrCannon'], col: '110,225,255' },
+  { key: 'mirai', pose: ['mrIdle', 'mrVxW', 'mrVx'], col: '110,225,255' },
 ].filter(c => !HIDDEN_CHARS.has(c.key));
 const OP_CUT = 150, OP_PRO = 130, OP_NEW = 170, OP_CLASH = 110, OP_CLASHES = [['ninja', 'staff'], ['brawler', 'paladin'], ['psychic', 'ninja']].filter(p => p.every(k => !HIDDEN_CHARS.has(k)));
 // real battle footage: the actual game, playing one of each fighter's sample combos, filmed up close
@@ -25,7 +25,7 @@ const OP_BATTLE = [ // a highlight reel: each clip starts right at the action (f
   // Hohen, the newest, gets a run of his own: his spotlight first (pre), then the golem's long combo, the golem armour's Great Core Cannon, and Magnum Opus
   { key: 'alchemist', name: '2. Golem in front (long): grab, knuckle, jabs, pillar, meteor', len: 260, pre: OP_NEW }, { key: 'alchemist', name: '21. Armour: Great Core Cannon', len: 205, sup: true },
   { key: 'alchemist', name: '9. Magnum Opus', from: 1, len: 215, sup: true },
-  { key: 'kagu', name: '7. Slash into Fire of Kagutsuchi', len: 205, sup: true }, { key: 'mirai', name: '7. Charge Shot into Hyper Typhoon Cannon', len: 205, sup: true }].filter(c => !HIDDEN_CHARS.has(c.key)); // (the golem bursts into stones that encase them, then the circle erupts)
+  { key: 'kagu', name: '7. Kesa into Thousand Lanterns', len: 205, sup: true }, { key: 'mirai', name: '7. Blaster into Hyper Typhoon Cannon', len: 205, sup: true }].filter(c => !HIDDEN_CHARS.has(c.key)); // (the golem bursts into stones that encase them, then the circle erupts)
 const OP_NEWS = { head: () => L('A NEW CHALLENGER!', '新たな挑戦者、参戦！'), sub: () => L('THE NINTH WARRIOR', '九人目の戦士'), badge: () => L('NEW!', '新登場') }; // (the spotlight's words, and the badge's)
 const opDemoIdx = c => { const i = (COMBO_SET[c.key] || []).findIndex(d => d.name === c.name); return i >= 0 ? i : 0; };
 const OP_BAT0 = OP_PRO, OP_CLASH0 = OP_BAT0 + OP_BATTLE.reduce((n, c) => n + (c.pre || 0) + c.len, 0); // (no slow roster cuts or clashes any more: straight into the action)
@@ -369,7 +369,7 @@ Object.assign(POSES, {
   opGunman: P(-4, 90,90, 150,170, 38,0, -38,-14),     // one gun aimed, the other pointed at the sky
   opSalary: P(-6, 90,90, 155,170, 38,0, -38,-12),     // the briefcase held high, a hand thrust forward
   opKagu: P(10, 80,100, 24,106, 34,6, -26,-10),      // the blade drawn and held low, the other hand open: calm, ready
-  opMirai: P(4, 168,172, 40,118, 14,4, -22,-8),      // one arm up with the gadget glowing, a cheerful grin
+  opMirai: P(-6, 160,176, -30,50, 20,8, -30,-10),      // one arm up with the gadget glowing, a cheerful grin
   opAlchemist: P(-4, 128,162, -66,-40, 26,3, -24,-8), // a glowing stone held up to the light, the other hand open toward his golem
 });
 // the closing shot: everyone arrives in their own way and holds their own pose, at different depths around the logo

@@ -1,9 +1,9 @@
 'use strict';
-/* ================= Kagutsuchi (カグヅチ) and Mirai (ミライ) =================
+/* ================= Kagura (カグラ, key: kagu) and Mirai (ミライ) =================
    Two new fighters built on the frame-data engine (spec-engine.js) like Kuro, Tetsu and Mei: every number is in a SPEC_DATA row, every animation in SPEC_CFG.
    This file is loaded just before spec-engine.js, which then builds both of them with the others. Their drawing is in new-draw.js.
-   Kagutsuchi: a plain, formal wandering swordsman (rurouni). The katana stays sheathed until a blade move; fire runs along it.
-     P + K  迦具土降ろし (1 bar, 10 s): the blade burns — every blow adds a burn; the flame follows each cut.
+   Kagura: a plain, formal wandering swordsman (rurouni) of the Hitō style (緋灯流). The katana rests in its scabbard; every attack draws it, and fire follows each cut.
+     P + K  焔纏い Flame Mantle (1 bar, 10 s): the blade burns — every blow that lands sets them burning.
    Mirai: a kid otaku girl in a cat-ear hoodie, with gadget gauntlets and jet boots. Wind. She steers in the air (like Mei) and has a battery that fuels jets.
      P + K  フルブースト (1 bar, 10 s): the boots stay lit and every move comes out faster.                                                               */
 const NF = {
@@ -16,43 +16,68 @@ const NH = (l, h, su, ac, rc, g, ht, a, dm, x) => ({ l, h, su, ac, rc, g, ht, a,
 const NS = (l, h, su, ac, a, dm, x) => ({ l, h, su, ac, a, dm, ...(x || {}) });
 
 /* ---------------------------------------------------------------- poses ---------------------------------------------------------------- */
+// P(torso lean, front arm upper/lower, back arm upper/lower, front leg upper/lower, back leg upper/lower) — degrees, 0 = straight down, 90 = forward.
+// Every pose here is their own: nobody else's stance, wind-up or strike is reused.
 Object.assign(POSES, {
-  // ---- Kagutsuchi: the hand rests on the sheathed sword's hilt; blade moves draw it ----
-  kgIdle: P(3, 32,118, 14,112, 12,2, -14,-6),
-  kgCrouch: P(40, 60,140, 40,130, ...CL),
-  kgU: P(18, 90,92, 14,112, 26,6, -30,-12), kgUW: P(8, 20,125, 14,112, 18,4, -22,-10),
-  kgI: P(32, 75,78, 60,72, 44,10, -34,-16), kgIW: P(-10, 150,168, 125,150, 14,2, -26,-14),
-  kgJ: P(10, 40,125, 15,115, 80,76, -8,-4), kgJW: P(-5, 40,125, 15,115, 75,-30, -8,-4),
-  kgK: P(-15, 40,120, 10,110, 92,90, -8,-4), kgKW: P(-5, 40,125, 15,115, 75,-30, -8,-4),
-  kgdU: P(40, 80,100, 40,130, ...CL), kgdI: P(10, 160,172, 125,150, ...CL), kgdJ: P(30, 60,140, 40,130, 60,95, 20,-90), kgdK: P(45, 20,10, 40,20, 65,92, 0,-90),
-  kgIai: P(24, 42,112, 20,105, 62,14, -38,-16), kgIaiCut: P(30, 90,92, 30,102, 66,16, -42,-18), kgIaiEnd: P(14, 70,96, 22,104, 40,10, -30,-14),
-  kgRiseW: P(40, 20,90, 20,100, 85,25, -20,-40), kgRise: P(-8, 168,172, 120,150, 70,8, -14,-10),
-  kgDrop: P(36, 70,72, 62,70, 48,8, -30,-50), kgDropW: P(-6, 165,172, 125,150, 60,10, 30,-25),
-  kgAirI: P(36, 70,72, 62,70, 48,8, -30,-50), kgAirK: P(-15, 40,120, 10,110, 95,92, -8,-4),
-  kgSpinW: P(10, 30,120, -30,60, 30,10, -35,-20), kgSpin: P(28, 88,90, 70,88, 38,8, -34,-14),
-  kgParry: P(0, 62,82, 40,78, 22,5, -26,-12), kgParryCut: P(30, 100,100, 30,102, 66,16, -42,-18),
-  kgSup1: P(14, 40,112, 20,106, 40,8, -34,-14), kgSup2: P(-6, 170,176, 150,170, 20,0, -30,-10), kgSup3: P(40, 70,70, 62,70, 50,10, -34,-10),
-  kgPower: P(-6, 172,178, 150,170, 20,0, -30,-10), kgWin: P(6, 60,100, 20,106, 14,2, -14,-6),
-  // ---- Mirai: gauntlets out, boots jetting ----
-  mrIdle: P(6, 40,125, 24,112, 14,4, -22,-8), mrCrouch: P(40, 60,140, 40,130, ...CL),
-  mrU: P(16, 90,90, 24,112, 26,6, -30,-12), mrUW: P(10, 30,128, 24,112, 18,4, -26,-10),
-  mrI: P(24, 90,92, 86,90, 34,8, -36,-16), mrIW: P(-4, 20,150, 20,150, 22,4, -28,-12),
-  mrJ: P(5, 40,125, 15,115, 90,60, -8,-4), mrJW: P(-5, 40,125, 15,115, 75,-30, -8,-4),
-  mrK: P(-15, 40,120, 10,110, 95,92, -8,-4), mrKW: P(-5, 40,125, 15,115, 75,-30, -8,-4),
-  mrdU: P(40, 80,100, 40,130, ...CL), mrdI: P(8, 150,170, 30,120, ...CL), mrdJ: P(30, 60,140, 40,130, 60,95, 20,-90), mrdK: P(45, 20,10, 40,20, 65,92, 0,-90),
-  mrCannon: P(18, 88,90, 84,88, 26,6, -30,-12), mrCannonW: P(0, 30,140, 30,138, 18,4, -28,-12),
-  mrJet: P(-60, 130,120, 120,110, 104,100, 80,70), mrJetW: P(-6, 110,110, 100,100, 30,20, -10,-30),
-  mrUpper: P(-8, 168,172, 120,150, 70,8, -14,-10), mrUpperW: P(40, 20,90, 20,100, 85,25, -20,-40),
-  mrSpinW: P(10, 30,120, -30,60, 30,10, -35,-20), mrSpin: P(-32, -45,10, 65,100, 106,96, -16,-6),
-  mrParry: P(2, 70,70, 60,64, 20,4, -28,-12), mrParryShot: P(30, 88,90, 80,86, 40,14, -36,-16),
-  mrAirP: P(30, 88,90, 80,86, 40,14, -36,-16), mrAirK: P(-15, 40,120, 10,110, 95,92, -8,-4),
-  mrSup1: P(0, 120,150, 120,150, 14,2, -22,-8), mrSup2: P(-8, 172,176, 170,174, 14,2, -22,-8), mrSup3: P(26, 88,90, 86,90, 36,10, -36,-16),
-  mrPower: P(-8, 172,176, 170,174, 14,2, -22,-8), mrWin: P(4, 168,172, 30,120, 14,4, -22,-8),
+  // ---- Kagura: the blade rests in the scabbard (hand on the hilt); every attack draws it. Two hands on the hilt for the big cuts ----
+  kgIdle: P(8, 14,52, 2,34, 20,-6, -22,-20), kgCrouch: P(40, 30,80, 20,60, ...CL),
+  kgUW: P(2, -30,60, 0,40, 14,-4, -20,-14), kgU: P(22, 92,94, -30,-50, 40,6, -38,-22),                // Tip Thrust: one hand, the other thrown back
+  kgJW: P(16, -20,30, -10,20, 24,-4, -24,-16), kgJ: P(44, 44,52, -40,-70, 56,-8, -44,-34),               // Shin Reap: from behind the hip, low across the shins
+  kgIW: P(-6, 160,150, 150,140, 16,-2, -24,-14), kgI: P(30, 70,74, 60,68, 46,6, -36,-22),             // Kesa Cut: from overhead, down across the shoulder
+  kgKW: P(-14, -50,-10, -60,20, 22,-2, -30,-10), kgK: P(26, 100,96, -60,-80, 58,4, -46,-30),                // Body Reap: from the rear hip, level through the body
+  kgdU: P(42, 84,88, 40,70, ...CL), kgdJW: P(36, -10,40, 0,30, ...CL), kgdJ: P(38, 60,70, 50,64, ...CL),
+  kgdIW: P(44, 30,50, 24,44, ...CL), kgdI: P(-12, 166,172, 10,40, 34,-16, -14,-30),                    // Rising Wind: up from the floor to the sky
+  kgdKW: P(40, -20,20, -10,10, ...CL), kgdK: P(50, 62,70, 50,62, ...CL),
+  kgAirU: P(20, 70,74, -20,-40, 30,-30, -10,-60), kgAirJ: P(10, 80,80, 60,70, 40,-20, -20,-50),
+  kgAirIW: P(-10, 165,155, 155,145, 30,-20, 10,-50), kgAirI: P(36, 60,64, 52,58, 50,0, -20,-60), kgAirK: P(-10, 100,95, 85,90, 20,-40, -30,-70),
+  kgRiseW: P(30, 40,50, 30,44, 30,-4, -30,-20), kgRise: P(-18, 176,180, 150,170, 44,-20, -30,-4),       // (U, I) the rising cut
+  kgK2: P(48, 120,112, 100,104, 70,-6, -56,-40), kgRK: P(10, 128,140, -20,10, 40,0, -36,-18),            // (J, K) cut through · (I, I) the reverse kesa
+  kgF1W: P(26, -10,30, 0,24, 30,-6, -30,-20), kgF1: P(30, 110,124, 96,112, 70,-20, -30,-70),            // 壱 Running Bonfire: a scoop along the floor
+  kgIai: P(46, 34,70, -10,20, 64,-16, -52,-36), kgIaiCut: P(26, 96,92, -40,-60, 60,4, -50,-34),         // 弐 Drawn Fire: the running draw
+  kgF3W: P(0, 150,120, 140,110, 20,0, -26,-14), kgF3a: P(34, 60,60, 50,54, 52,8, -40,-26), kgF3b: P(-4, 150,130, 136,118, 30,8, -40,-10), // 参 Layered Flames: down, then back up across it
+  kgF4: P(62, 70,84, 56,76, 80,84, -10,-100),                                                          // 肆 Creeping Fire: a slide, the blade along the floor
+  kgF5W: P(46, 20,40, 12,32, 60,-10, -30,-50), kgF5: P(-12, 172,176, 164,170, 40,-10, -10,-20),       // 伍 Fire Pillar
+  kgParry: P(-10, 110,170, 70,150, 26,6, -34,-4), kgParryCut: P(36, 50,56, 38,48, 40,-12, -44,-36),    // 陸 Lantern Return: the blade upright before the face
+  kgF7W: P(10, 120,60, 100,40, 20,0, -24,-12), kgF7a: P(4, 90,90, -80,-90, 24,0, -24,-12), kgF7b: P(40, 60,44, 48,36, 60,0, -30,-50), // 漆 Bonfire Moon: a full turn
+  kgF8W: P(-6, -20,80, -30,60, 10,0, -30,-10), kgF8: P(52, 98,96, 56,104, 78,-8, -58,-42),              // 捌 Lingering Ember: back, then the long thrust
+  kgF9Go: P(10, 150,160, 140,150, 60,-40, 20,-70), kgF9a: P(40, 60,60, 50,56, 50,-20, -10,-70), kgF9b: P(-6, 150,164, 138,152, 70,-40, 10,-60), // 玖 Leaping Spark
+  kgF10W: P(0, 160,150, 150,140, 40,-30, 0,-60), kgF10: P(50, 60,62, 50,56, 30,-50, -30,-80), kgF10b: P(46, 50,54, 40,48, ...CL), // 拾 Dripping Fire: the dive
+  kgF11W: P(60, 80,100, 70,90, 100,-20, 80,-40), kgF11: P(30, 66,70, 56,62, 60,10, -10,-50),          // 拾壱 Spark Turn
+  kgSupW: P(-20, 176,150, 168,140, 30,10, -40,0), kgSup: P(46, 48,54, 40,46, 74,-30, -24,-84),         // 終 Thousand Lanterns: the last cut
+  kgPower: P(-4, 110,165, 96,155, 14,0, -20,-10), kgWin: P(4, 40,60, -4,30, 12,0, -16,-8),
+  kgNoto: P(20, 30,70, 10,50, 60,-40, -30,-90),                                                          // 奥義: the blade slides home
+  kgTkSet: P(36, 12,54, 2,36, 40,-14, -36,-40), kgTkGo: P(44, 10,60, 0,40, 56,-10, -46,-30), kgTk: P(30, 70,100, 10,40, 60,0, -50,-34), // Hilt Ram: the pommel leads, the blade stays home
+  // ---- Mirai: light on her feet, gauntlets up; every move is a gadget — the spring fist, the blaster, the fan, the boots' jets ----
+  mrIdle: P(6, 60,150, 40,140, 16,-4, -20,-12), mrCrouch: P(34, 96,160, 20,120, ...CL),
+  mrUW: P(-8, -30,100, 50,150, 16,-4, -24,-8), mrU: P(30, 100,96, -60,-20, 44,-8, -42,-26),               // Spring Punch
+  mrJW: P(-4, 50,140, 30,130, 70,-30, -8,-4), mrJ: P(-10, 40,130, 10,110, 84,70, -8,-4),              // Snap Boot
+  mrIW: P(-6, 40,160, 60,120, 12,-2, -22,-10), mrI: P(12, 90,90, 70,96, 30,2, -30,-16),               // Point Blaster: the other hand braces the cannon arm
+  mrKW: P(10, 60,130, -20,40, 30,-60, -6,-2), mrK: P(-28, 30,100, -50,-20, 110,104, -10,-4),          // Booster Heel: the jet swings the leg round
+  mrdU: P(52, 84,88, -30,30, ...CL), mrdJ: P(36, 40,150, 60,140, 72,86, 24,-92),
+  mrdIW: P(46, 30,60, 40,70, ...CL), mrdI: P(-10, 160,170, 20,60, 24,-4, -26,-6),                    // Updraft Fan
+  mrdK: P(-56, -30,-60, -50,-80, 86,88, 70,80),                                                       // Jet Slide: feet first
+  mrAirU: P(24, 86,88, 30,140, 40,-30, -10,-60), mrAirJ: P(-6, 50,140, 30,130, 80,60, -20,-70),
+  mrAirI: P(30, 50,52, 60,110, 30,-40, -20,-70), mrAirK: P(-6, 60,150, 40,140, 20,10, 10,-80),        // Dive Blaster · Rocket Stomp
+  mrRkW: P(30, 50,140, 40,130, 40,-40, -40,-90), mrRk: P(40, 80,100, 20,60, 40,-40, -40,-90),         // Pocket Rocket: down on one knee, the pack fires
+  mrVxW: P(-10, 150,120, 140,110, 14,-4, -26,-10), mrVx: P(26, 104,98, 72,80, 46,-4, -40,-26),             // Vortex Cannon: both palms
+  mrGunW: P(-6, -20,70, -10,60, 18,-2, -28,-10), mrGunA: P(-6, 94,94, -10,100, 20,6, -30,-6), mrGunB: P(4, 10,110, 96,92, 26,0, -28,-14), mrGunC: P(-8, 92,92, 84,84, 22,10, -34,-8), // Rapid Blaster: one arm, the other, both
+  mrJetW: P(20, 20,100, 0,80, 50,-30, -30,-60), mrJet: P(-62, -140,-150, -120,-140, 102,100, 60,20),  // Rocket Kick
+  mrUpperW: P(44, 30,70, 20,60, 70,-20, -20,-50), mrUpper: P(-10, 176,178, -20,40, 60,-30, -6,-4),    // Cyclone Lift
+  mrParry: P(-2, 84,100, 60,130, 14,-2, -22,-12), mrParryShot: P(6, 100,96, -50,-80, 30,10, -40,-10),    // Holo Shield
+  mrTyW: P(4, 70,110, 60,100, 16,-2, -22,-12), mrTy: P(30, 66,76, 56,66, 56,-10, -46,-36),              // Typhoon Core: wound up between the hands
+  mrBackW: P(-14, 60,150, 40,140, 40,20, 10,-10), mrBack: P(40, -10,60, 20,120, 50,0, -44,-30),       // Reverse Thruster: the shoulder
+  mrSpinW: P(16, 70,140, 50,130, 24,-20, -24,-20), mrSpinA: P(-34, 60,150, -60,-30, 104,98, -12,-4), mrSpinB: P(-30, -50,-20, 50,140, -12,-4, 106,100), // Propeller Kick
+  mrMeteorW: P(10, -20,90, 20,120, 30,-40, -20,-70), mrMeteor: P(56, 96,98, -40,-70, 20,-40, -40,-80), // Meteor Punch
+  mrLoopW: P(70, 60,120, 50,110, 110,-10, 90,-30), mrLoop: P(-20, 40,130, 20,120, 100,96, 40,-40),    // Loop Boost
+  mrSup1: P(12, 90,90, 60,100, 44,-8, -44,-28), mrSup2: P(24, 86,88, 58,98, 56,-14, -52,-34), mrSup3: P(-16, 100,96, 70,104, 24,6, -40,-10), // the cannon: braced, leaning in, the recoil
+  mrPower: P(-4, 60,170, 50,160, 70,-30, -8,-4), mrWin: P(-8, 150,176, -30,60, 10,4, -40,-90),
+  mrSky: P(30, 60,62, 56,58, 30,-30, -20,-60),                                                         // the cannon from the air: both arms down at them
+  mrTkSet: P(40, -10,40, -20,30, 44,-16, -38,-42), mrTkGo: P(50, -30,40, -40,30, 60,-10, -50,-30), mrTk: P(46, 20,110, -40,20, 64,0, -52,-34), // Boost Tackle: the shoulder, the pack roaring
 });
 
 /* ---------------------------------------------------------------- the fighters ---------------------------------------------------------------- */
 CHARS.kagu = {
-  name: 'KAGUTSUCHI', title: 'Wandering Samurai', nameJa: 'カグヅチ', titleJa: '流浪の侍', dmgMul: 1, scale: 1.02, walk: 2.9, back: 2.3, jumpX: 3.8, jumpV: 18, jugDmg: 1,
+  name: 'KAGURA', title: 'Wandering Samurai', nameJa: 'カグラ', titleJa: '流浪の侍', dmgMul: 1, scale: 1.02, walk: 2.9, back: 2.3, jumpX: 3.8, jumpV: 18, jugDmg: 1,
   pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.66, auraCol: '255,140,60', fxCol: '255,150,70',
   sp: {}, spBF: {}, sup: null,
   colors: { kimono: '#3d4d72', hakama: '#6c717c', obi: '#2b2b33', hair: '#2a1a14', trim: '#d9633a', flame: '#ff7a2e', saya: '#241a14', skin: '#e6c19b', tabi: '#ece6da' },
@@ -71,176 +96,216 @@ CHARS.kagu.key = 'kagu'; CHARS.mirai.key = 'mirai';
 GHOST_TINT.kagu = new Proxy({}, { get: () => '#ffb27a' }); GHOST_TINT.mirai = new Proxy({}, { get: () => '#9fefff' });
 DEMO_VS.kagu = 'ninja'; DEMO_VS.mirai = 'ninja';
 
-/* ---------------------------------------------------------------- Kagutsuchi: the move table ---------------------------------------------------------------- */
+/* ---------------------------------------------------------------- Kagura: the move table ---------------------------------------------------------------- */
+// His school is the Hitō style (緋灯流, "scarlet lantern"): eleven numbered forms and a final one. Every attack is a cut or a thrust of the katana.
 SPEC_DATA.kagu = [
   // normals (the 1.7.1 numbers: U 17 · I 35 · J 22 · K 42)
-  { c: 'U', nm: 'Pommel Strike', hits: [NH('Pommel Strike', 'high', 8, 2, 6, 0, 2, [46, 78, 92, 112], 17, { st: 12, cx: 'tech' })] },
-  { c: 'J', nm: 'Shin Kick', hits: [NH('Shin Kick', 'mid', 7, 3, 7, -1, 2, [42, 84, 40, 76], 22, { st: 8, cx: 'tech' })] },
-  { c: 'I', nm: 'Drawing Slash', hits: [NH('Drawing Slash', 'mid', 11, 4, 14, -7, 3, [55, 135, 86, 122], 35, { st: 10, cx: 'tech' })] },
-  { c: 'K', nm: 'Front Kick', hits: [NH('Front Kick', 'mid', 9, 4, 13, -3, 4, [44, 100, 50, 100], 42, { st: 14, cx: 'tech' })] },
-  { c: '↓ + U', nm: 'Low Pommel', hits: [NH('Low Pommel', 'low', 9, 2, 7, -5, 3, [50, 78, 10, 28], 15, { st: 10, cx: 'tech' })] },
-  { c: '↓ + J', nm: 'Low Cut', hits: [NH('Low Cut', 'low', 10, 3, 9, -7, 3, [45, 95, 6, 24], 20, { st: 12, cx: 'tech' })] },
-  { c: '↓ + I', nm: 'Rising Slash', hits: [NH('Rising Slash', 'high', 13, 6, 18, -11, 'hit:launch', [28, 70, 90, 160], 40, { st: 12, cx: 'super' })] },
-  { c: '↓ + K', nm: 'Ankle Sweep', hits: [NH('Ankle Sweep', 'low', 9, 4, 14, -11, 5, [50, 110, 0, 22], 30, { st: 14 })] },
+  { c: 'U', nm: 'Tip Thrust', hits: [NH('Tip Thrust', 'high', 8, 2, 6, 0, 2, [46, 78, 92, 112], 17, { st: 12, cx: 'tech' })] },
+  { c: 'J', nm: 'Shin Reap', hits: [NH('Shin Reap', 'mid', 7, 3, 7, -1, 2, [42, 84, 40, 76], 22, { st: 8, cx: 'tech' })] },
+  { c: 'I', nm: 'Kesa Cut', hits: [NH('Kesa Cut', 'mid', 11, 4, 14, -7, 3, [55, 135, 86, 122], 35, { st: 10, cx: 'tech' })] },
+  { c: 'K', nm: 'Body Reap', hits: [NH('Body Reap', 'mid', 9, 4, 13, -3, 4, [44, 100, 50, 100], 42, { st: 14, cx: 'tech' })] },
+  { c: '↓ + U', nm: 'Low Thrust', hits: [NH('Low Thrust', 'low', 9, 2, 7, -5, 3, [50, 78, 10, 28], 15, { st: 10, cx: 'tech' })] },
+  { c: '↓ + J', nm: 'Foot Cut', hits: [NH('Foot Cut', 'low', 10, 3, 9, -7, 3, [45, 95, 6, 24], 20, { st: 12, cx: 'tech' })] },
+  { c: '↓ + I', nm: 'Rising Wind', hits: [NH('Rising Wind', 'high', 13, 6, 18, -11, 'hit:launch', [28, 70, 90, 160], 56, { st: 12, cx: 'super' })] },
+  { c: '↓ + K', nm: 'Grass Reap', hits: [NH('Grass Reap', 'low', 9, 4, 14, -11, 5, [50, 110, 0, 22], 44, { st: 14 })] },
   // jump attacks
-  { c: '(in air) U', nm: 'Air Pommel', hits: [NH('Air Pommel', 'mid', 8, 10, 4, 2, 10, [40, 75, 59, 75], 15, { aa: [40, 75, 42, 58], st: 0, cx: 'air', air: 36, ar: 6 })] },
-  { c: '(in air) J', nm: 'Air Kick', hits: [NH('Air Kick', 'mid', 8, 12, 4, 2, 10, [30, 64, 56, 72], 15, { aa: [30, 64, 42, 58], st: 0, cx: 'air', air: 50, ar: 7 })] },
-  { c: '(in air) I', nm: 'Air Slash', hits: [NH('Air Slash', 'mid', 11, 8, 4, 5, 12, [33, 105, 52, 70], 28, { aa: [33, 105, 41, 59], st: 0, cx: 'air', air: 34, ar: 10 })] },
-  { c: '(in air) K', nm: 'Air Heel Drop', hits: [NH('Air Heel Drop', 'mid', 12, 8, 4, 6, 14, [28, 85, 54, 70], 30, { aa: [28, 85, 42, 58], st: 0, cx: 'air', air: 30, ar: 12 })] },
+  { c: '(in air) U', nm: 'Air Thrust', hits: [NH('Air Thrust', 'mid', 8, 10, 4, 2, 10, [40, 75, 59, 75], 15, { aa: [40, 75, 42, 58], st: 0, cx: 'air', air: 36, ar: 6 })] },
+  { c: '(in air) J', nm: 'Air Reap', hits: [NH('Air Reap', 'mid', 8, 12, 4, 2, 10, [30, 64, 56, 72], 15, { aa: [30, 64, 42, 58], st: 0, cx: 'air', air: 50, ar: 7 })] },
+  { c: '(in air) I', nm: 'Helm Splitter', hits: [NH('Helm Splitter', 'mid', 11, 8, 4, 5, 12, [33, 105, 52, 70], 28, { aa: [33, 105, 41, 59], st: 0, cx: 'air', air: 34, ar: 10 })] },
+  { c: '(in air) K', nm: 'Air Sweep', hits: [NH('Air Sweep', 'mid', 12, 8, 4, 6, 14, [28, 85, 54, 70], 30, { aa: [28, 85, 42, 58], st: 0, cx: 'air', air: 30, ar: 12 })] },
   // strings
-  { c: 'U, I', nm: 'Pommel and Rising Cut', hits: [NH('Pommel Strike', 'high', 8, 2, null, null, null, [46, 78, 92, 112], 12, { st: 12, cx: 'tech' }), NH('Rising Cut', 'high', 15, 5, 24, -10, 'hit:launch', [30, 75, 95, 150], 38, { st: 8 })] },
-  { c: 'J, K', nm: 'Kick Combination', hits: [NH('Shin Kick', 'mid', 7, 3, null, null, null, [42, 84, 40, 76], 12, { st: 8, cx: 'tech' }), NH('Front Kick', 'mid', 14, 4, 20, -12, 'hit:kd', [44, 100, 50, 100], 36, { st: 12 })] },
-  { c: 'I, I', nm: 'Double Slash', hits: [NH('Drawing Slash', 'mid', 11, 4, null, null, null, [55, 135, 86, 122], 22, { st: 10, cx: 'tech' }), NH('Return Slash', 'mid', 15, 5, 20, -12, 'hit:kd', [55, 140, 70, 122], 40, { st: 6 })] },
-  // techniques
-  { c: '← → + U', nm: 'Flame Runner', hits: [NH('Flame Runner', 'mid', 22, 3, 21, 2, 6, null, 33, { p: 380 })] },
-  { c: '→ → + U', nm: 'Spark Draw', hits: [NH('Spark Draw', 'mid', 22, 6, 26, -14, 'hit:kd', [20, 130, 70, 120], 55, { tr: 260 })] },
-  { c: '→ → + I', nm: 'Blaze Combo', hits: [NS('Blaze Cut 1', 'mid', 16, 3, [40, 120, 80, 120], 22, { tr: 120 }), NH('Blaze Cut 2', 'mid', 10, 4, 22, -12, 'hit:kd', [40, 125, 60, 125], 38)] },
-  { c: '→ → + J', nm: 'Sliding Cut', hits: [NH('Sliding Cut', 'low', 18, 8, 22, -14, 'hit:kd', [20, 110, 0, 30], 46, { tr: 220 })] },
-  { c: '→ → + K', nm: 'Rising Flame', hits: [NH('Rising Flame', 'high', 14, 9, 28, -22, 'hit:launch', [25, 95, 60, 190], 60, { tr: 60 })] },
-  { c: '← ← + U', nm: 'Return Flame', hits: [NH('Return Stance', null, 6, 24, 26, null, null, null, 0), NS('Return Flame', 'mid', 5, 5, [30, 110, 70, 125], 40, { })] },
-  { c: '← ← + I', nm: 'Flame Wheel', hits: [NS('Flame Wheel 1', 'mid', 14, 4, [10, 120, 70, 125], 24, { tr: 40 }), NH('Flame Wheel 2', 'mid', 8, 5, 24, -14, 'hit:kd', [10, 125, 70, 125], 36)] },
-  { c: '← ← + J', nm: 'Back Heel Flame', hits: [NH('Back Heel Flame', 'mid', 16, 5, 20, -10, 'hit:kd', [20, 100, 40, 100], 44, { tr: 100 })] },
-  { c: '← ← + K', nm: 'Moon Leap Cut', hits: [NS('Moon Leap', 'mid', 22, 8, [25, 85, 50, 120], 26, { tr: 110 }), NH('Moon Cut', 'high', 10, 7, 26, -16, 'hit:launch', [25, 95, 50, 150], 46)] },
-  { c: '(in air) → → + I', nm: 'Falling Flame', hits: [NS('Falling Flame (drop)', 'mid', 11, 14, [30, 90, 40, 80], 30, { air: 110, tr: 60 }), NH('Falling Flame', 'mid', 6, 9, 12, -8, 'hit:down', [30, 95, 40, 90], 40)] },
-  { c: '(in air) ← ← + K', nm: 'Heel Wheel', hits: [NS('Heel Wheel (arc)', 'mid', 15, 11, [20, 80, 40, 100], 28, { air: 120, tr: 100 }), NH('Heel Wheel', 'mid', 4, 11, 15, -5, 'hit:bounce', [30, 85, 40, 80], 35, { cx: 'airsuper' })] },
+  { c: 'U, I', nm: 'Thrust and Rising Cut', hits: [NH('Tip Thrust', 'high', 8, 2, null, null, null, [46, 78, 92, 112], 12, { st: 12, cx: 'tech' }), NH('Rising Cut', 'high', 15, 5, 24, -10, 'hit:launch', [30, 75, 95, 150], 50, { st: 8 })] },
+  { c: 'J, K', nm: 'Double Reap', hits: [NH('Shin Reap', 'mid', 7, 3, null, null, null, [42, 84, 40, 76], 12, { st: 8, cx: 'tech' }), NH('Through Cut', 'mid', 14, 4, 20, -12, 'hit:kd', [44, 100, 50, 100], 52, { st: 12 })] },
+  { c: 'I, I', nm: 'Kesa and Return', hits: [NH('Kesa Cut', 'mid', 11, 4, null, null, null, [55, 135, 86, 122], 22, { st: 10, cx: 'tech' }), NH('Reverse Kesa', 'mid', 15, 5, 20, -12, 'hit:kd', [55, 140, 70, 122], 48, { st: 6 })] },
+  // the forms
+  { c: '← → + U', nm: 'First Form: Running Bonfire', hits: [NH('First Form: Running Bonfire', 'mid', 22, 3, 21, 2, 6, null, 38, { p: 380 })] },
+  { c: '→ → + U', nm: 'Second Form: Drawn Fire', hits: [NH('Second Form: Drawn Fire', 'mid', 22, 6, 26, -14, 'hit:kd', [20, 130, 70, 120], 66, { tr: 260 })] },
+  { c: '→ → + I', nm: 'Third Form: Layered Flames', hits: [NS('Layered Flames 1', 'mid', 16, 3, [40, 120, 80, 120], 26, { tr: 120 }), NH('Layered Flames 2', 'mid', 10, 4, 22, -12, 'hit:kd', [40, 125, 60, 125], 44)] },
+  { c: '→ → + J', nm: 'Fourth Form: Creeping Fire', hits: [NH('Fourth Form: Creeping Fire', 'low', 18, 8, 22, -14, 'hit:kd', [20, 110, 0, 30], 58, { tr: 220 })] },
+  { c: '→ → + K', nm: 'Fifth Form: Fire Pillar', hits: [NH('Fifth Form: Fire Pillar', 'high', 14, 9, 28, -22, 'hit:launch', [25, 95, 60, 190], 70, { tr: 60 })] },
+  { c: '← ← + U', nm: 'Sixth Form: Lantern Return', hits: [NH('Lantern Stance', null, 6, 24, 26, null, null, null, 0), NS('Sixth Form: Lantern Return', 'mid', 5, 5, [30, 110, 70, 125], 40, { })] },
+  { c: '← ← + I', nm: 'Seventh Form: Bonfire Moon', hits: [NS('Bonfire Moon 1', 'mid', 14, 4, [10, 120, 70, 125], 28, { tr: 40 }), NH('Bonfire Moon 2', 'mid', 8, 5, 24, -14, 'hit:kd', [10, 125, 70, 125], 44)] },
+  { c: '← ← + J', nm: 'Eighth Form: Lingering Ember', hits: [NH('Eighth Form: Lingering Ember', 'mid', 16, 5, 20, -10, 'hit:kd', [20, 100, 40, 100], 56, { tr: 100 })] },
+  { c: '← ← + K', nm: 'Ninth Form: Leaping Spark', hits: [NS('Leaping Spark 1', 'mid', 22, 8, [25, 85, 50, 120], 30, { tr: 110 }), NH('Leaping Spark 2', 'high', 10, 7, 26, -16, 'hit:launch', [25, 95, 50, 150], 50)] },
+  { c: '(in air) → → + I', nm: 'Tenth Form: Dripping Fire', hits: [NS('Dripping Fire (dive)', 'mid', 11, 14, [30, 90, 40, 80], 30, { air: 110, tr: 60 }), NH('Tenth Form: Dripping Fire', 'mid', 6, 9, 12, -8, 'hit:down', [30, 95, 40, 90], 40)] },
+  { c: '(in air) ← ← + K', nm: 'Eleventh Form: Spark Turn', hits: [NS('Spark Turn (wheel)', 'mid', 15, 11, [20, 80, 40, 100], 28, { air: 120, tr: 100 }), NH('Eleventh Form: Spark Turn', 'mid', 4, 11, 15, -5, 'hit:bounce', [30, 85, 40, 80], 35, { cx: 'airsuper' })] },
   // supers: Lv2 (← ← + P + K, two bars)
-  { c: '← ← + Punch + Kick', nm: 'Lv2 Super: Fire of Kagutsuchi', hits: [NS('Flame Cut 1', null, 7, 7, [40, 120, 40, 125], 41, { tr: 200 }), NS('Flame Cut 2', null, 12, 7, [40, 125, 40, 125], 41), NS('Flame Cut 3', null, 12, 7, [40, 125, 40, 125], 41), NS('Flame Cut 4', null, 12, 7, [40, 130, 40, 125], 41), NH('Kagutsuchi, Descending', null, 12, 7, 30, -20, 'hit:down', [40, 135, 40, 125], 82)] },
-  { c: 'Punch + Kick', nm: 'Descent of Kagutsuchi (power-up)', hits: [NH('Burning Blade', null, 10, 8, 31, -24, 'hit:down · power-up', [50, 110, 80, 120], 40)] },
+  { c: '← ← + Punch + Kick', nm: 'Lv2 Super: Final Form: Thousand Lanterns', hits: [NS('Lantern Cut 1', null, 7, 7, [40, 120, 40, 125], 41, { tr: 200 }), NS('Lantern Cut 2', null, 12, 7, [40, 125, 40, 125], 41), NS('Lantern Cut 3', null, 12, 7, [40, 125, 40, 125], 41), NS('Lantern Cut 4', null, 12, 7, [40, 130, 40, 125], 41), NH('Ten Thousand Blossoms', null, 12, 7, 30, -20, 'hit:down', [40, 135, 40, 125], 82)] },
+  // Lv3 (→ → + P + K, three bars), the air versions, and the guard-meter ram (↓ + P + K)
+  { c: '(in air) ← ← + Punch + Kick', nm: 'Lv2 Super: Final Form: Thousand Lanterns (air)', hits: [NS('Falling Lantern 1', null, 7, 11, [20, 130, 40, 90], 49, { air: 60 }), NS('Falling Lantern 2', null, 12, 9, [20, 130, 40, 90], 49, { air: 60 }), NS('Landing Lantern', null, 12, 6, [20, 130, 40, 90], 49), NH('Blossom Landing', null, 12, 'until landing', 22, -18, 'hit:down', [20, 130, 40, 90], 98)] },
+  { c: '→ → + Punch + Kick', nm: 'Lv3 Super: Secret Art: Twelve Lanterns', hits: [NS('Lantern 1', null, 9, 6, [30, 135, 50, 125], 30, { tr: 220 }), NS('Lantern 2', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 3', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 4', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 5', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 6', null, 11, 6, [30, 135, 50, 125], 30, { g: -40, gapBs: -6 }), NS('Lantern 7', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 8', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 9', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 10', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 11', null, 11, 6, [30, 135, 50, 125], 30), NH('Scarlet Sky', null, 13, 8, 40, -40, 'hit:launch', [15, 135, 95, 140], 61)] },
+  { c: '(in air) → → + Punch + Kick', nm: 'Lv3 Super: Secret Art: Twelve Lanterns (air)', hits: [NS('Lantern 1', null, 9, 6, [30, 135, 50, 125], 30, { air: 60 }), NS('Lantern 2', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 3', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 4', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 5', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 6', null, 11, 6, [30, 135, 50, 125], 30, { g: -40, gapBs: -6 }), NS('Lantern 7', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 8', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 9', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 10', null, 11, 6, [30, 135, 50, 125], 30), NS('Lantern 11', null, 11, 6, [30, 135, 50, 125], 30), NH('Scarlet Sky', null, 13, 8, 40, -40, 'hit:launch', [15, 135, 95, 140], 61)] },
+  { c: '↓ + Punch + Kick', nm: 'Hilt Ram', hits: [NH('Hilt Ram', 'mid', 16, 6, 26, -14, 'hit:launch', [30, 115, 60, 110], 60, { tr: 150, cx: null })] },
+  { c: 'Punch + Kick', nm: 'Flame Mantle (power-up)', hits: [NH('Mantle Burst', null, 10, 8, 31, -24, 'hit:down · power-up', [50, 110, 80, 120], 40)] },
 ];
 
 /* ---------------------------------------------------------------- Mirai: the move table ---------------------------------------------------------------- */
 SPEC_DATA.mirai = [
-  { c: 'U', nm: 'Gauntlet Jab', hits: [NH('Gauntlet Jab', 'high', 6, 2, 6, 0, 2, [46, 80, 92, 112], 17, { st: 12, cx: 'tech' })] },
-  { c: 'J', nm: 'Quick Boot', hits: [NH('Quick Boot', 'mid', 5, 3, 6, -1, 2, [42, 82, 40, 76], 22, { st: 8, cx: 'tech' })] },
-  { c: 'I', nm: 'Charge Shot', hits: [NH('Charge Shot', 'mid', 9, 4, 13, -7, 3, [50, 135, 84, 120], 35, { st: 8, cx: 'tech' })] },
-  { c: 'K', nm: 'Jet Boot', hits: [NH('Jet Boot', 'mid', 7, 4, 12, -3, 4, [44, 100, 50, 100], 42, { st: 14, cx: 'tech' })] },
-  { c: '↓ + U', nm: 'Low Jab', hits: [NH('Low Jab', 'low', 7, 2, 6, -5, 3, [50, 80, 10, 28], 15, { st: 10, cx: 'tech' })] },
-  { c: '↓ + J', nm: 'Low Boot', hits: [NH('Low Boot', 'low', 8, 3, 8, -7, 3, [45, 92, 6, 24], 20, { st: 12, cx: 'tech' })] },
-  { c: '↓ + I', nm: 'Upward Blast', hits: [NH('Upward Blast', 'high', 11, 6, 16, -11, 'hit:launch', [26, 66, 90, 165], 40, { st: 10, cx: 'super' })] },
-  { c: '↓ + K', nm: 'Slide Boot', hits: [NH('Slide Boot', 'low', 7, 4, 13, -11, 5, [50, 110, 0, 22], 30, { st: 14 })] },
-  { c: '(in air) U', nm: 'Air Jab', hits: [NH('Air Jab', 'mid', 6, 10, 4, 2, 10, [40, 75, 59, 75], 15, { aa: [40, 75, 42, 58], st: 0, cx: 'air', air: 36, ar: 6 })] },
-  { c: '(in air) J', nm: 'Air Boot', hits: [NH('Air Boot', 'mid', 6, 12, 4, 2, 10, [30, 64, 56, 72], 15, { aa: [30, 64, 42, 58], st: 0, cx: 'air', air: 50, ar: 7 })] },
-  { c: '(in air) I', nm: 'Air Charge', hits: [NH('Air Charge', 'mid', 9, 8, 4, 5, 12, [33, 105, 52, 70], 28, { aa: [33, 105, 41, 59], st: 0, cx: 'air', air: 34, ar: 10 })] },
-  { c: '(in air) K', nm: 'Air Jet Boot', hits: [NH('Air Jet Boot', 'mid', 10, 8, 4, 6, 14, [28, 85, 54, 70], 30, { aa: [28, 85, 42, 58], st: 0, cx: 'air', air: 30, ar: 12 })] },
-  { c: 'U, I', nm: 'Jab and Upward Blast', hits: [NH('Gauntlet Jab', 'high', 6, 2, null, null, null, [46, 80, 92, 112], 12, { st: 12, cx: 'tech' }), NH('Upward Blast', 'high', 13, 5, 24, -10, 'hit:launch', [30, 70, 95, 150], 38, { st: 8 })] },
-  { c: 'J, K', nm: 'Boot Combination', hits: [NH('Quick Boot', 'mid', 5, 3, null, null, null, [42, 82, 40, 76], 12, { st: 8, cx: 'tech' }), NH('Jet Boot', 'mid', 12, 4, 20, -12, 'hit:kd', [44, 100, 50, 100], 36, { st: 12 })] },
-  { c: 'U, U, U', nm: 'Triple Jab', hits: [NH('Gauntlet Jab', 'high', 6, 2, null, null, null, [46, 80, 92, 112], 10, { st: 12, cx: 'tech' }), NH('Gauntlet Jab 2', 'high', 8, 2, null, null, null, [46, 80, 92, 112], 10, { st: 8 }), NH('Gauntlet Burst', 'high', 10, 3, 22, -9, 'hit:kd', [46, 110, 90, 118], 32, { st: 8 })] },
-  { c: '← → + U', nm: 'Micro Missile', hits: [NH('Micro Missile', 'mid', 18, 3, 19, 2, 6, null, 33, { p: 400 })] },
-  { c: '→ → + U', nm: 'Air Cannon', hits: [NH('Air Cannon', 'mid', 14, 3, 21, -4, 'hit:kd', null, 48, { p: 420 })] },
-  { c: '→ → + I', nm: 'Gadget Barrage', hits: [NS('Gadget Shot 1', 'mid', 12, 3, [40, 125, 80, 120], 14, { tr: 60 }), NS('Gadget Shot 2', 'mid', 7, 3, [40, 125, 80, 120], 14), NH('Gadget Shot 3', 'mid', 7, 4, 22, -12, 'hit:kd', [40, 130, 80, 120], 24)] },
-  { c: '→ → + J', nm: 'Jet Kick', hits: [NH('Jet Kick', 'mid', 14, 6, 22, -12, 'hit:kd', [10, 120, 20, 100], 50, { tr: 340 })] },
-  { c: '→ → + K', nm: 'Tornado Upper', hits: [NH('Tornado Upper', 'high', 12, 9, 28, -22, 'hit:launch', [25, 95, 60, 190], 58, { tr: 60 })] },
-  { c: '← ← + U', nm: 'Wind Wall', hits: [NH('Wind Wall Stance', null, 6, 24, 26, null, null, null, 0), NS('Wind Burst', 'mid', 5, 5, [20, 110, 50, 140], 38, { })] },
-  { c: '← ← + I', nm: 'Typhoon Ball', hits: [NH('Typhoon Ball', 'mid', 26, 8, 22, 6, 'hit:stun', null, 70, { p: 350 })] },
-  { c: '← ← + J', nm: 'Backstep Boost', hits: [NH('Backstep Boost', 'mid', 16, 6, 20, -10, 'hit:kd', [20, 100, 40, 100], 42, { tr: 140 })] },
-  { c: '← ← + K', nm: 'Windmill Kick', hits: [NS('Windmill Kick 1', 'mid', 16, 6, [20, 90, 40, 110], 24, { tr: 30 }), NH('Windmill Kick 2', 'mid', 8, 7, 26, -16, 'hit:launch', [20, 95, 40, 140], 42)] },
-  { c: '(in air) → → + I', nm: 'Air Dash Punch', hits: [NS('Air Dash Punch (dash)', 'mid', 9, 14, [30, 90, 40, 80], 30, { air: 110, tr: 90 }), NH('Air Dash Punch', 'mid', 6, 9, 12, -8, 'hit:down', [30, 100, 40, 90], 38)] },
-  { c: '(in air) ← ← + K', nm: 'Jet Flip Kick', hits: [NS('Jet Flip Kick (arc)', 'mid', 15, 11, [20, 80, 40, 100], 28, { air: 120, tr: 100 }), NH('Jet Flip Kick', 'mid', 4, 11, 15, -5, 'hit:bounce', [30, 85, 40, 80], 35, { cx: 'airsuper' })] },
-  { c: '← ← + Punch + Kick', nm: 'Lv2 Super: Hyper Typhoon Cannon', hits: [NS('Typhoon Shot 1', null, 7, 7, [40, 140, 40, 125], 40, { tr: 160 }), NS('Typhoon Shot 2', null, 12, 7, [40, 150, 40, 125], 40), NS('Typhoon Shot 3', null, 12, 7, [40, 160, 40, 125], 40), NS('Typhoon Shot 4', null, 12, 7, [40, 170, 40, 125], 40), NH('Hyper Typhoon Cannon', null, 12, 7, 30, -20, 'hit:down', [40, 190, 30, 130], 80)] },
+  { c: 'U', nm: 'Spring Punch', hits: [NH('Spring Punch', 'high', 6, 2, 6, 0, 2, [46, 80, 92, 112], 17, { st: 12, cx: 'tech' })] },
+  { c: 'J', nm: 'Snap Boot', hits: [NH('Snap Boot', 'mid', 5, 3, 6, -1, 2, [42, 82, 40, 76], 22, { st: 8, cx: 'tech' })] },
+  { c: 'I', nm: 'Point Blaster', hits: [NH('Point Blaster', 'mid', 9, 4, 13, -7, 3, [50, 135, 84, 120], 35, { st: 8, cx: 'tech' })] },
+  { c: 'K', nm: 'Booster Heel', hits: [NH('Booster Heel', 'mid', 7, 4, 12, -3, 4, [44, 100, 50, 100], 42, { st: 14, cx: 'tech' })] },
+  { c: '↓ + U', nm: 'Stun Rod', hits: [NH('Stun Rod', 'low', 7, 2, 6, -5, 3, [50, 80, 10, 28], 15, { st: 10, cx: 'tech' })] },
+  { c: '↓ + J', nm: 'Ankle Snap', hits: [NH('Ankle Snap', 'low', 8, 3, 8, -7, 3, [45, 92, 6, 24], 20, { st: 12, cx: 'tech' })] },
+  { c: '↓ + I', nm: 'Updraft Fan', hits: [NH('Updraft Fan', 'high', 11, 6, 16, -11, 'hit:launch', [26, 66, 90, 165], 50, { st: 10, cx: 'super' })] },
+  { c: '↓ + K', nm: 'Jet Slide', hits: [NH('Jet Slide', 'low', 7, 4, 13, -11, 5, [50, 110, 0, 22], 40, { st: 14 })] },
+  { c: '(in air) U', nm: 'Air Spring Punch', hits: [NH('Air Spring Punch', 'mid', 6, 10, 4, 2, 10, [40, 75, 59, 75], 15, { aa: [40, 75, 42, 58], st: 0, cx: 'air', air: 36, ar: 6 })] },
+  { c: '(in air) J', nm: 'Air Snap Boot', hits: [NH('Air Snap Boot', 'mid', 6, 12, 4, 2, 10, [30, 64, 56, 72], 15, { aa: [30, 64, 42, 58], st: 0, cx: 'air', air: 50, ar: 7 })] },
+  { c: '(in air) I', nm: 'Dive Blaster', hits: [NH('Dive Blaster', 'mid', 9, 8, 4, 5, 12, [33, 105, 52, 70], 28, { aa: [33, 105, 41, 59], st: 0, cx: 'air', air: 34, ar: 10 })] },
+  { c: '(in air) K', nm: 'Rocket Stomp', hits: [NH('Rocket Stomp', 'mid', 10, 8, 4, 6, 14, [28, 85, 54, 70], 30, { aa: [28, 85, 42, 58], st: 0, cx: 'air', air: 30, ar: 12 })] },
+  { c: 'U, I', nm: 'Spring and Updraft', hits: [NH('Spring Punch', 'high', 6, 2, null, null, null, [46, 80, 92, 112], 12, { st: 12, cx: 'tech' }), NH('Updraft Burst', 'high', 13, 5, 24, -10, 'hit:launch', [30, 70, 95, 150], 46, { st: 8 })] },
+  { c: 'J, K', nm: 'Boot and Booster', hits: [NH('Snap Boot', 'mid', 5, 3, null, null, null, [42, 82, 40, 76], 12, { st: 8, cx: 'tech' }), NH('Booster Finish', 'mid', 12, 4, 20, -12, 'hit:kd', [44, 100, 50, 100], 48, { st: 12 })] },
+  { c: 'U, U, U', nm: 'Triple Spring', hits: [NH('Spring Punch', 'high', 6, 2, null, null, null, [46, 80, 92, 112], 10, { st: 12, cx: 'tech' }), NH('Spring Punch 2', 'high', 8, 2, null, null, null, [46, 80, 92, 112], 10, { st: 8 }), NH('Twin Blaster', 'high', 10, 3, 22, -9, 'hit:kd', [46, 110, 90, 118], 38, { st: 8 })] },
+  { c: '← → + U', nm: 'Pocket Rocket', hits: [NH('Pocket Rocket', 'mid', 18, 3, 19, 2, 6, null, 33, { p: 400 })] },
+  { c: '→ → + U', nm: 'Vortex Cannon', hits: [NH('Vortex Cannon', 'mid', 14, 3, 21, -4, 'hit:kd', null, 52, { p: 420 })] },
+  { c: '→ → + I', nm: 'Rapid Blaster', hits: [NS('Rapid Shot 1', 'mid', 12, 3, [40, 125, 80, 120], 16, { tr: 60 }), NS('Rapid Shot 2', 'mid', 7, 3, [40, 125, 80, 120], 16), NH('Rapid Shot 3', 'mid', 7, 4, 22, -12, 'hit:kd', [40, 130, 80, 120], 30)] },
+  { c: '→ → + J', nm: 'Rocket Kick', hits: [NH('Rocket Kick', 'mid', 14, 6, 22, -12, 'hit:kd', [10, 120, 20, 100], 58, { tr: 340 })] },
+  { c: '→ → + K', nm: 'Cyclone Lift', hits: [NH('Cyclone Lift', 'high', 12, 9, 28, -22, 'hit:launch', [25, 95, 60, 190], 66, { tr: 60 })] },
+  { c: '← ← + U', nm: 'Holo Shield', hits: [NH('Holo Shield (stance)', null, 6, 24, 26, null, null, null, 0), NS('Holo Shield', 'mid', 5, 5, [20, 110, 50, 140], 38, { })] },
+  { c: '← ← + I', nm: 'Typhoon Core', hits: [NH('Typhoon Core', 'mid', 26, 8, 22, 6, 'hit:stun', null, 70, { p: 350 })] },
+  { c: '← ← + J', nm: 'Reverse Thruster', hits: [NH('Reverse Thruster', 'mid', 16, 6, 20, -10, 'hit:kd', [20, 100, 40, 100], 52, { tr: 140 })] },
+  { c: '← ← + K', nm: 'Propeller Kick', hits: [NS('Propeller Kick 1', 'mid', 16, 6, [20, 90, 40, 110], 26, { tr: 30 }), NH('Propeller Kick 2', 'mid', 8, 7, 26, -16, 'hit:launch', [20, 95, 40, 140], 48)] },
+  { c: '(in air) → → + I', nm: 'Meteor Punch', hits: [NS('Meteor Punch (dive)', 'mid', 9, 14, [30, 90, 40, 80], 30, { air: 110, tr: 90 }), NH('Meteor Punch', 'mid', 6, 9, 12, -8, 'hit:down', [30, 100, 40, 90], 38)] },
+  { c: '(in air) ← ← + K', nm: 'Loop Boost', hits: [NS('Loop Boost (loop)', 'mid', 15, 11, [20, 80, 40, 100], 28, { air: 120, tr: 100 }), NH('Loop Boost', 'mid', 4, 11, 15, -5, 'hit:bounce', [30, 85, 40, 80], 35, { cx: 'airsuper' })] },
+  { c: '← ← + Punch + Kick', nm: 'Lv2 Super: Hyper Typhoon Cannon', hits: [NS('Cannon Shot 1', null, 7, 7, [40, 140, 40, 125], 40, { tr: 160 }), NS('Cannon Shot 2', null, 12, 7, [40, 150, 40, 125], 40), NS('Cannon Shot 3', null, 12, 7, [40, 160, 40, 125], 40), NS('Cannon Shot 4', null, 12, 7, [40, 170, 40, 125], 40), NH('Hyper Typhoon Cannon', null, 12, 7, 30, -20, 'hit:down', [40, 190, 30, 130], 80)] },
+  { c: '(in air) ← ← + Punch + Kick', nm: 'Lv2 Super: Hyper Typhoon Cannon (air)', hits: [NS('Sky Cannon 1', null, 7, 11, [20, 150, 40, 90], 49, { air: 60 }), NS('Sky Cannon 2', null, 12, 9, [20, 150, 40, 90], 49, { air: 60 }), NS('Sky Cannon 3', null, 12, 6, [20, 150, 40, 90], 49), NH('Sky Cannon Finish', null, 12, 'until landing', 22, -18, 'hit:down', [20, 150, 40, 90], 98)] },
+  { c: '→ → + Punch + Kick', nm: 'Lv3 Super: Gadget Full Course', hits: [NS('Full Course 1', null, 8, 6, [30, 135, 50, 125], 30, { tr: 220 }), NS('Full Course 2', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 3', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 4', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 5', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 6', null, 11, 6, [30, 135, 50, 125], 30, { g: -40, gapBs: -6 }), NS('Full Course 7', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 8', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 9', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 10', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 11', null, 11, 6, [30, 135, 50, 125], 30), NH('Grand Cyclone', null, 13, 8, 40, -40, 'hit:launch', [15, 135, 95, 140], 61)] },
+  { c: '(in air) → → + Punch + Kick', nm: 'Lv3 Super: Gadget Full Course (air)', hits: [NS('Full Course 1', null, 8, 6, [30, 135, 50, 125], 30, { air: 60 }), NS('Full Course 2', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 3', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 4', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 5', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 6', null, 11, 6, [30, 135, 50, 125], 30, { g: -40, gapBs: -6 }), NS('Full Course 7', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 8', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 9', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 10', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 11', null, 11, 6, [30, 135, 50, 125], 30), NH('Grand Cyclone', null, 13, 8, 40, -40, 'hit:launch', [15, 135, 95, 140], 61)] },
+  { c: '↓ + Punch + Kick', nm: 'Boost Tackle', hits: [NH('Boost Tackle', 'mid', 16, 6, 26, -14, 'hit:launch', [30, 115, 60, 110], 60, { tr: 150, cx: null })] },
   { c: 'Punch + Kick', nm: 'Full Boost (power-up)', hits: [NH('Full Boost', null, 10, 8, 31, -24, 'hit:down · power-up', [50, 110, 80, 120], 40)] },
 ];
 
 /* ---------------------------------------------------------------- how each is played ---------------------------------------------------------------- */
 SPEC_CFG.kagu = {
-  idle: 'kgIdle', crouch: 'kgCrouch', aura: '255,130,50', power: ['KAGUTSUCHI DESCENDS', '迦具土降ろし'],
+  idle: 'kgIdle', crouch: 'kgCrouch', aura: '255,130,50', power: ['FLAME MANTLE', '焔纏い'],
   normals: { U: { pose: 'kgU', wind: 'kgUW' }, J: { pose: 'kgJ', wind: 'kgJW' }, I: { pose: 'kgI', wind: 'kgIW' }, K: { pose: 'kgK', wind: 'kgKW' },
-    dU: { pose: 'kgdU', wind: 'cPunchW' }, dJ: { pose: 'kgdJ', wind: 'crouch' }, dI: { pose: 'kgdI', wind: 'kgRiseW' }, dK: { pose: 'kgdK', wind: 'crouch' } },
-  air: { p0: { pose: 'jPunch', poseA: 'jPunch', wind: 'jump' }, k0: { pose: 'jKick', poseA: 'jKick', wind: 'jump' }, p1: { pose: 'kgAirI', poseA: 'kgAirI', wind: 'kgDropW' }, k1: { pose: 'kgAirK', poseA: 'kgAirK', wind: 'jump' } },
+    dU: { pose: 'kgdU', wind: 'kgCrouch' }, dJ: { pose: 'kgdJ', wind: 'kgdJW' }, dI: { pose: 'kgdI', wind: 'kgdIW' }, dK: { pose: 'kgdK', wind: 'kgdKW' } },
+  air: { p0: { pose: 'kgAirU', poseA: 'kgAirU', wind: 'kgF9Go' }, k0: { pose: 'kgAirJ', poseA: 'kgAirJ', wind: 'kgF9Go' }, p1: { pose: 'kgAirI', poseA: 'kgAirI', wind: 'kgAirIW' }, k1: { pose: 'kgAirK', poseA: 'kgAirK', wind: 'kgAirIW' } },
   strings: { 'U, I': ['kgS1'], 'J, K': ['kgS2'], 'I, I': ['kgS3'] },
-  stringPose: { kgS1: ['kgRiseW', 'kgRise'], kgS2: ['kgKW', 'kgK'], kgS3: ['kgIW', 'kgI'] },
+  stringPose: { kgS1: ['kgRiseW', 'kgRise'], kgS2: ['kgKW', 'kgK2'], kgS3: ['kgI', 'kgRK'] },
   tech: {
     '← → + U': { id: 'kgFlame', slot: 'bf:lp', mode: 'shot' },
     '→ → + U': { id: 'kgSpark', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'kgIai', dsp: 14, poses: ['kgIaiCut'], winds: ['kgIai'] },
-    '→ → + I': { id: 'kgBlaze', slot: 'fPH', mode: 'seq', go: 'step', poses: ['kgI', 'kgSpin'], winds: ['kgIW', 'kgSpinW'] },
-    '→ → + J': { id: 'kgSlide', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'kgdK', dsp: 14, poses: ['kgdK'], winds: ['crouch'] },
-    '→ → + K': { id: 'kgRise', slot: 'fKH', mode: 'seq', go: 'dash', goPose: 'kgRiseW', dsp: 9, poses: ['kgRise'], winds: ['kgRiseW'] },
+    '→ → + I': { id: 'kgBlaze', slot: 'fPH', mode: 'seq', go: 'step', poses: ['kgF3a', 'kgF3b'], winds: ['kgF3W', 'kgF3a'] },
+    '→ → + J': { id: 'kgSlide', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'kgF4', dsp: 14, poses: ['kgF4'], winds: ['kgF4'] },
+    '→ → + K': { id: 'kgRise', slot: 'fKH', mode: 'seq', go: 'dash', goPose: 'kgF5W', dsp: 9, poses: ['kgF5'], winds: ['kgF5W'] },
     '← ← + U': { id: 'kgParry', slot: 'bP', mode: 'parry', counter: 'kgCounter', base: 'pushParry', parryPose: 'kgParry', poses: ['kgParryCut'], winds: ['kgParry'] },
-    '← ← + I': { id: 'kgWheel', slot: 'bPH', mode: 'seq', go: 'step', poses: ['kgSpin', 'kgI'], winds: ['kgSpinW', 'kgIW'] },
-    '← ← + J': { id: 'kgHeel', slot: 'bK', mode: 'seq', go: 'backstep', poses: ['kgK'], winds: ['kgKW'] },
-    '← ← + K': { id: 'kgMoon', slot: 'bKH', mode: 'seq', go: 'leap', goPose: 'jump', poses: ['kgDrop', 'kgRise'], winds: ['kgDropW', 'kgRiseW'] },
-    '(in air) → → + I': { id: 'kgFall', mode: 'seq', go: 'air', air: 'drop', poses: ['kgDrop', 'kgDrop'], winds: ['kgDropW', 'kgDropW'] },
-    '(in air) ← ← + K': { id: 'kgHeelWheel', mode: 'seq', go: 'air', air: 'flip', travel: 110, poses: ['kgAirK'], winds: ['tuck'] },
+    '← ← + I': { id: 'kgWheel', slot: 'bPH', mode: 'seq', go: 'step', poses: ['kgF7a', 'kgF7b'], winds: ['kgF7W', 'kgF7a'] },
+    '← ← + J': { id: 'kgHeel', slot: 'bK', mode: 'seq', go: 'backstep', poses: ['kgF8'], winds: ['kgF8W'] },
+    '← ← + K': { id: 'kgMoon', slot: 'bKH', mode: 'seq', go: 'leap', goPose: 'kgF9Go', poses: ['kgF9a', 'kgF9b'], winds: ['kgF9Go', 'kgF5W'] },
+    '(in air) → → + I': { id: 'kgFall', mode: 'seq', go: 'air', air: 'drop', poses: ['kgF10', 'kgF10b'], winds: ['kgF10W', 'kgF10'] },
+    '(in air) ← ← + K': { id: 'kgHeelWheel', mode: 'seq', go: 'air', air: 'flip', travel: 110, poses: ['kgF11'], winds: ['kgF11W'] },
   },
   supers: {
-    'Punch + Kick': { id: 'kgLv1', go: 'step', poses: ['kgSup3'], winds: ['kgSup1'] },
-    '← ← + Punch + Kick': { id: 'kgLv2', go: 'dash', goPose: 'kgIai', poses: ['kgIaiCut', 'kgSpin', 'kgI', 'kgSpin', 'kgSup3'], winds: ['kgIai', 'kgSpinW', 'kgIW', 'kgSpinW', 'kgSup2'] },
+    'Punch + Kick': { id: 'kgLv1', go: 'step', poses: ['kgSup'], winds: ['kgSupW'] },
+    '← ← + Punch + Kick': { id: 'kgLv2', go: 'dash', goPose: 'kgIai', poses: ['kgIaiCut', 'kgF3b', 'kgF7a', 'kgF3a', 'kgSup'], winds: ['kgIai', 'kgF3a', 'kgF7W', 'kgF3W', 'kgSupW'] },
+    '(in air) ← ← + Punch + Kick': { id: 'kgLv2Air', go: 'air', air: 'dive', poses: ['kgAirI', 'kgF10', 'kgF10b', 'kgSup'], winds: ['kgAirIW', 'kgF10W', 'kgF10', 'kgSupW'] },
+    '→ → + Punch + Kick': { id: 'kgLv3', go: 'dash', goPose: 'kgIai',
+      poses: ['kgIaiCut', 'kgRK', 'kgK', 'kgU', 'kgF3a', 'kgF3b', 'kgF7a', 'kgJ', 'kgdI', 'kgF8', 'kgF7b', 'kgNoto'], winds: ['kgIai', 'kgI', 'kgKW', 'kgUW', 'kgF3W', 'kgF3a', 'kgF7W', 'kgJW', 'kgdIW', 'kgF8W', 'kgF7a', 'kgSup'],
+      hitMoves: [{}, { adv: 14 }, { adv: -10 }, { adv: 16 }, { hop: 20 }, { adv: -14 }, { adv: 18 }, { adv: 10 }, { hop: 30 }, { adv: -12 }, { adv: 16 }, { adv: -20 }] },
+    '(in air) → → + Punch + Kick': { id: 'kgLv3Air', go: 'air', air: 'float', poses: ['kgAirU', 'kgAirJ', 'kgAirI', 'kgAirK', 'kgAirU', 'kgAirJ', 'kgAirI', 'kgAirK', 'kgAirU', 'kgAirJ', 'kgAirI', 'kgF9b'] },
+    '↓ + Punch + Kick': { id: 'kgTackle', tackle: true, go: 'dash', goPose: 'kgTkGo', noPage: true, poses: ['kgTk'], winds: ['kgTkGo'] },
   },
 };
 SPEC_CFG.mirai = {
   idle: 'mrIdle', crouch: 'mrCrouch', aura: '88,224,255', power: ['FULL BOOST', 'フルブースト'],
   normals: { U: { pose: 'mrU', wind: 'mrUW' }, J: { pose: 'mrJ', wind: 'mrJW' }, I: { pose: 'mrI', wind: 'mrIW' }, K: { pose: 'mrK', wind: 'mrKW' },
-    dU: { pose: 'mrdU', wind: 'cPunchW' }, dJ: { pose: 'mrdJ', wind: 'crouch' }, dI: { pose: 'mrdI', wind: 'mrUpperW' }, dK: { pose: 'mrdK', wind: 'crouch' } },
-  air: { p0: { pose: 'jPunch', poseA: 'jPunch', wind: 'jump' }, k0: { pose: 'jKick', poseA: 'jKick', wind: 'jump' }, p1: { pose: 'mrAirP', poseA: 'mrAirP', wind: 'mrCannonW' }, k1: { pose: 'mrAirK', poseA: 'mrAirK', wind: 'jump' } },
+    dU: { pose: 'mrdU', wind: 'mrCrouch' }, dJ: { pose: 'mrdJ', wind: 'mrCrouch' }, dI: { pose: 'mrdI', wind: 'mrdIW' }, dK: { pose: 'mrdK', wind: 'mrCrouch' } },
+  air: { p0: { pose: 'mrAirU', poseA: 'mrAirU', wind: 'mrLoopW' }, k0: { pose: 'mrAirJ', poseA: 'mrAirJ', wind: 'mrLoopW' }, p1: { pose: 'mrAirI', poseA: 'mrAirI', wind: 'mrMeteorW' }, k1: { pose: 'mrAirK', poseA: 'mrAirK', wind: 'mrLoopW' } },
   strings: { 'U, I': ['mrS1'], 'J, K': ['mrS2'], 'U, U, U': ['mrS3', 'mrS4'] },
-  stringPose: { mrS1: ['mrUpperW', 'mrUpper'], mrS2: ['mrKW', 'mrK'], mrS3: ['mrUW', 'mrU'], mrS4: ['mrIW', 'mrI'] },
+  stringPose: { mrS1: ['mrdIW', 'mrdI'], mrS2: ['mrKW', 'mrK'], mrS3: ['mrGunW', 'mrGunB'], mrS4: ['mrGunW', 'mrGunC'] },
   tech: {
     '← → + U': { id: 'mrMissile', slot: 'bf:lp', mode: 'shot' },
     '→ → + U': { id: 'mrAirCannon', slot: 'fP', mode: 'shot' },
-    '→ → + I': { id: 'mrBarrage', slot: 'fPH', mode: 'seq', go: 'step', poses: ['mrCannon', 'mrCannon', 'mrCannon'], winds: ['mrCannonW', 'mrCannonW', 'mrCannonW'] },
+    '→ → + I': { id: 'mrBarrage', slot: 'fPH', mode: 'seq', go: 'step', poses: ['mrGunA', 'mrGunB', 'mrGunC'], winds: ['mrGunW', 'mrGunA', 'mrGunB'] },
     '→ → + J': { id: 'mrJetKick', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'mrJet', dsp: 17, poses: ['mrJet'], winds: ['mrJetW'] },
     '→ → + K': { id: 'mrUpper', slot: 'fKH', mode: 'seq', go: 'dash', goPose: 'mrUpperW', dsp: 9, poses: ['mrUpper'], winds: ['mrUpperW'] },
     '← ← + U': { id: 'mrParry', slot: 'bP', mode: 'parry', counter: 'mrCounter', base: 'pushParry', parryPose: 'mrParry', poses: ['mrParryShot'], winds: ['mrParry'] },
     '← ← + I': { id: 'mrTyphoon', slot: 'bPH', mode: 'shot' },
-    '← ← + J': { id: 'mrBack', slot: 'bK', mode: 'seq', go: 'backstep', poses: ['mrK'], winds: ['mrKW'] },
-    '← ← + K': { id: 'mrMill', slot: 'bKH', mode: 'seq', go: 'step', poses: ['mrSpin', 'mrSpin'], winds: ['mrSpinW', 'mrSpinW'] },
-    '(in air) → → + I': { id: 'mrAirDash', mode: 'seq', go: 'air', air: 'drop', poses: ['mrAirP', 'mrAirP'], winds: ['mrCannonW', 'mrCannonW'] },
-    '(in air) ← ← + K': { id: 'mrFlip', mode: 'seq', go: 'air', air: 'flip', travel: 110, poses: ['mrAirK'], winds: ['tuck'] },
+    '← ← + J': { id: 'mrBack', slot: 'bK', mode: 'seq', go: 'backstep', poses: ['mrBack'], winds: ['mrBackW'] },
+    '← ← + K': { id: 'mrMill', slot: 'bKH', mode: 'seq', go: 'step', poses: ['mrSpinA', 'mrSpinB'], winds: ['mrSpinW', 'mrSpinA'] },
+    '(in air) → → + I': { id: 'mrAirDash', mode: 'seq', go: 'air', air: 'drop', poses: ['mrMeteor', 'mrMeteor'], winds: ['mrMeteorW', 'mrMeteor'] },
+    '(in air) ← ← + K': { id: 'mrFlip', mode: 'seq', go: 'air', air: 'flip', travel: 110, poses: ['mrLoop'], winds: ['mrLoopW'] },
   },
   supers: {
     'Punch + Kick': { id: 'mrLv1', go: 'step', poses: ['mrSup3'], winds: ['mrSup1'] },
     '← ← + Punch + Kick': { id: 'mrLv2', go: 'step', poses: ['mrSup3', 'mrSup3', 'mrSup3', 'mrSup3', 'mrSup3'], winds: ['mrSup1', 'mrSup1', 'mrSup1', 'mrSup1', 'mrSup2'] },
+    '(in air) ← ← + Punch + Kick': { id: 'mrLv2Air', go: 'air', air: 'dive', poses: ['mrSky', 'mrSky', 'mrSky', 'mrSup3'], winds: ['mrMeteorW', 'mrSky', 'mrSky', 'mrSup2'] },
+    '→ → + Punch + Kick': { id: 'mrLv3', go: 'dash', goPose: 'mrTkGo',
+      poses: ['mrU', 'mrGunB', 'mrU', 'mrGunA', 'mrGunB', 'mrGunC', 'mrRk', 'mrRk', 'mrRk', 'mrK', 'mrSpinB', 'mrUpper'], winds: ['mrUW', 'mrGunW', 'mrUW', 'mrIW', 'mrGunA', 'mrGunB', 'mrRkW', 'mrRkW', 'mrRkW', 'mrKW', 'mrSpinA', 'mrUpperW'],
+      hitMoves: [{}, { adv: 8 }, { adv: 8 }, { adv: -14 }, {}, {}, { adv: -10 }, {}, {}, { adv: 30 }, { adv: 10 }, { hop: 30 }] },
+    '(in air) → → + Punch + Kick': { id: 'mrLv3Air', go: 'air', air: 'float', poses: ['mrAirU', 'mrAirI', 'mrAirJ', 'mrAirK', 'mrAirU', 'mrAirI', 'mrAirJ', 'mrAirK', 'mrAirU', 'mrAirI', 'mrAirJ', 'mrUpper'] },
+    '↓ + Punch + Kick': { id: 'mrTackle', tackle: true, go: 'dash', goPose: 'mrTkGo', noPage: true, poses: ['mrTk'], winds: ['mrTkGo'] },
   },
 };
 
 /* ---------------------------------------------------------------- sample combos and Japanese names ---------------------------------------------------------------- */
 const NF_COMBOS = {
   kagu: [
-    { type: 'Links', n: 'Pommel into rising cut', tier: 'Short · medium', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
-    { type: 'Cancels', n: 'Slash into Spark Draw', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }] },
-    { type: 'Cancels', n: 'Slash into Blaze Combo', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I', k: 'tcancel' }] },
-    { type: 'Cancels', n: 'Slash into Flame Wheel', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '← ← + I', k: 'tcancel' }] },
-    { type: 'Juggles', n: 'Rising slash, Spark Draw', tier: 'Medium · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: 'I', k: 'juggle' }] },
-    { type: 'Cancels', n: 'Kick string into Rising Flame', tier: 'Short · strong', bars: '0', steps: [{ r: 'J, K', h: 0 }, { r: '→ → + K', k: 'tcancel' }] },
-    { type: 'Supers', n: 'Slash into Fire of Kagutsuchi', tier: 'Long · strong', bars: '2', steps: [{ r: 'I' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
-    { type: 'Power-up', n: 'Burning blade string', tier: 'Medium · strong', bars: '0', awk: true, ax: 420, bx: 500, steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
+    { type: 'Links', n: 'Thrust into rising cut', tier: 'Short · medium', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
+    { type: 'Cancels', n: 'Kesa into Drawn Fire', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }] },
+    { type: 'Cancels', n: 'Kesa into Layered Flames', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I', k: 'tcancel' }] },
+    { type: 'Cancels', n: 'Kesa into Bonfire Moon', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '← ← + I', k: 'tcancel' }] },
+    { type: 'Juggles', n: 'Rising Wind, Kesa', tier: 'Medium · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: 'I', k: 'juggle' }] },
+    { type: 'Cancels', n: 'Double Reap into Fire Pillar', tier: 'Short · strong', bars: '0', steps: [{ r: 'J, K', h: 0 }, { r: '→ → + K', k: 'tcancel' }] },
+    { type: 'Supers', n: 'Kesa into Thousand Lanterns', tier: 'Long · strong', bars: '2', steps: [{ r: 'I' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
+    { type: 'Supers', n: 'Kesa into Twelve Lanterns', tier: 'Long · strongest', bars: '3', steps: [{ r: 'I' }, { r: '→ → + Punch + Kick', k: 'scancel' }] },
+    { type: 'Power-up', n: 'Flame Mantle string', tier: 'Medium · strong', bars: '0', awk: true, ax: 420, bx: 500, steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
+    { type: 'Juggles', n: 'Rising Wind into Spark Turn', tier: 'Medium · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
+    { type: 'Juggles', n: 'Fire Pillar into Spark Turn', tier: 'Medium · strong', bars: '0', steps: [{ r: 'K' }, { r: '→ → + K', k: 'tcancel' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
+    { type: 'Juggles', n: 'Rising Cut, Spark Turn, Kesa and Return', tier: 'Long · strong', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'I, I', h: 0, k: 'juggle', land: true }, { r: 'I, I', h: 1, k: 'string' }] },
   ],
   mirai: [
-    { type: 'Links', n: 'Triple jab', tier: 'Short · weak', bars: '0', steps: [{ r: 'U, U, U', h: 0 }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
-    { type: 'Links', n: 'Jab into upward blast', tier: 'Short · medium', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
-    { type: 'Cancels', n: 'Charge Shot into Air Cannon', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }] },
-    { type: 'Cancels', n: 'Charge Shot into Jet Kick', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + J', k: 'tcancel' }] },
-    { type: 'Cancels', n: 'Charge Shot into Gadget Barrage', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I', k: 'tcancel' }] },
-    { type: 'Juggles', n: 'Upward blast, Tornado Upper', tier: 'Medium · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '→ → + K', k: 'juggle' }] },
-    { type: 'Supers', n: 'Charge Shot into Hyper Typhoon Cannon', tier: 'Long · strong', bars: '2', steps: [{ r: 'I' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
-    { type: 'Power-up', n: 'Boosted triple jab', tier: 'Medium · strong', bars: '0', awk: true, ax: 420, bx: 500, steps: [{ r: 'U, U, U', h: 0 }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
+    { type: 'Links', n: 'Triple Spring', tier: 'Short · weak', bars: '0', steps: [{ r: 'U, U, U', h: 0 }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
+    { type: 'Links', n: 'Spring into Updraft', tier: 'Short · medium', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
+    { type: 'Cancels', n: 'Blaster into Vortex Cannon', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }] },
+    { type: 'Cancels', n: 'Blaster into Rocket Kick', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + J', k: 'tcancel' }] },
+    { type: 'Cancels', n: 'Blaster into Rapid Blaster', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I', k: 'tcancel' }] },
+    { type: 'Juggles', n: 'Updraft, Cyclone Lift', tier: 'Medium · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '→ → + K', k: 'juggle' }] },
+    { type: 'Supers', n: 'Blaster into Hyper Typhoon Cannon', tier: 'Long · strong', bars: '2', steps: [{ r: 'I' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
+    { type: 'Supers', n: 'Blaster into Gadget Full Course', tier: 'Long · strongest', bars: '3', steps: [{ r: 'I' }, { r: '→ → + Punch + Kick', k: 'scancel' }] },
+    { type: 'Power-up', n: 'Full Boost Triple Spring', tier: 'Medium · strong', bars: '0', awk: true, ax: 420, bx: 500, steps: [{ r: 'U, U, U', h: 0 }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
+    { type: 'Juggles', n: 'Updraft into Loop Boost', tier: 'Medium · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
+    { type: 'Juggles', n: 'Cyclone Lift into Loop Boost', tier: 'Medium · strong', bars: '0', steps: [{ r: 'K' }, { r: '→ → + K', k: 'tcancel' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
+    { type: 'Juggles', n: 'Updraft Burst, Loop Boost, Triple Spring', tier: 'Long · strong', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   ],
 };
 const NF_JA = { // move names (every hit's name too) and sample-combo names
-  'Pommel Strike': '柄打ち', 'Shin Kick': 'すね蹴り', 'Drawing Slash': '抜刀の大振り', 'Front Kick': '蹴り', 'Low Pommel': '下段柄打ち', 'Low Cut': '下段斬り', 'Rising Slash': '斬り上げ', 'Ankle Sweep': '足払い',
-  'Air Pommel': '空中柄打ち', 'Air Kick': '空中蹴り', 'Air Slash': '空中斬り', 'Air Heel Drop': '空中かかと落とし', 'Pommel and Rising Cut': '柄打ち・昇り斬り', 'Rising Cut': '昇り斬り', 'Kick Combination': '蹴り連携', 'Double Slash': '二連斬り', 'Return Slash': '返し斬り',
-  'Flame Runner': '火走り', 'Spark Draw': '火花（居合）', 'Blaze Combo': '烈火の連斬', 'Blaze Cut 1': '烈火斬り一', 'Blaze Cut 2': '烈火斬り二', 'Sliding Cut': '滑り斬り', 'Rising Flame': '昇り火', 'Return Flame': '返し火', 'Return Stance': '返しの構え',
-  'Flame Wheel': '火炎車', 'Flame Wheel 1': '火炎車一', 'Flame Wheel 2': '火炎車二', 'Back Heel Flame': '後ろ火かかと', 'Moon Leap Cut': '月跳び斬り', 'Moon Leap': '月跳び', 'Moon Cut': '月斬り', 'Falling Flame': '降り火', 'Falling Flame (drop)': '降り火（落下）',
-  'Heel Wheel': '輪かかと', 'Heel Wheel (arc)': '輪かかと（弧）', 'Lv2 Super: Fire of Kagutsuchi': 'Lv2超必殺技：火之迦具土', 'Fire of Kagutsuchi': '火之迦具土', 'Flame Cut 1': '火斬り一', 'Flame Cut 2': '火斬り二', 'Flame Cut 3': '火斬り三', 'Flame Cut 4': '火斬り四', 'Kagutsuchi, Descending': '迦具土降臨',
-  'Descent of Kagutsuchi (power-up)': '迦具土降ろし', 'Burning Blade': '燃える刃',
-  'Gauntlet Jab': 'ガントレット', 'Gauntlet Jab 2': 'ガントレット二', 'Gauntlet Burst': 'ガントレット連射', 'Quick Boot': 'すばやいブーツ', 'Charge Shot': 'チャージ弾', 'Jet Boot': 'ジェットブーツ', 'Low Jab': '下段ジャブ', 'Low Boot': '下段ブーツ', 'Upward Blast': '突き上げ弾', 'Slide Boot': 'スライディング',
-  'Air Jab': '空中ジャブ', 'Air Boot': '空中ブーツ', 'Air Charge': '空中チャージ', 'Air Jet Boot': '空中ジェットブーツ', 'Jab and Upward Blast': 'ジャブ・突き上げ弾', 'Boot Combination': 'ブーツ連携', 'Triple Jab': '三連ジャブ',
-  'Micro Missile': 'マイクロミサイル', 'Air Cannon': 'エアキャノン', 'Gadget Barrage': 'ガジェット連射', 'Gadget Shot 1': 'ガジェット弾一', 'Gadget Shot 2': 'ガジェット弾二', 'Gadget Shot 3': 'ガジェット弾三', 'Jet Kick': 'ジェットキック', 'Tornado Upper': '竜巻アッパー',
-  'Wind Wall': '風の壁', 'Wind Wall Stance': '風の壁の構え', 'Wind Burst': '風の反撃', 'Typhoon Ball': '台風弾', 'Backstep Boost': 'バックブースト', 'Windmill Kick': '風車キック', 'Windmill Kick 1': '風車キック一', 'Windmill Kick 2': '風車キック二',
-  'Air Dash Punch': '空中ダッシュパンチ', 'Air Dash Punch (dash)': '空中ダッシュパンチ（ダッシュ）', 'Jet Flip Kick': 'ジェット宙返り蹴り', 'Jet Flip Kick (arc)': 'ジェット宙返り蹴り（弧）', 'Lv2 Super: Hyper Typhoon Cannon': 'Lv2超必殺技：ハイパー台風キャノン', 'Hyper Typhoon Cannon': 'ハイパー台風キャノン',
-  'Typhoon Shot 1': '台風弾一', 'Typhoon Shot 2': '台風弾二', 'Typhoon Shot 3': '台風弾三', 'Typhoon Shot 4': '台風弾四', 'Full Boost (power-up)': 'フルブースト', 'Full Boost': 'フルブースト',
+  'Tip Thrust': '切先突き', 'Shin Reap': '脛薙ぎ', 'Kesa Cut': '袈裟斬り', 'Body Reap': '胴薙ぎ', 'Low Thrust': '下段突き', 'Foot Cut': '足元斬り', 'Rising Wind': '逆風', 'Grass Reap': '草薙ぎ',
+  'Air Thrust': '空中突き', 'Air Reap': '空中薙ぎ', 'Helm Splitter': '兜割り', 'Air Sweep': '空中回し斬り', 'Thrust and Rising Cut': '突き・斬り上げ', 'Rising Cut': '斬り上げ', 'Double Reap': '二段薙ぎ', 'Through Cut': '抜き胴', 'Kesa and Return': '袈裟・逆袈裟', 'Reverse Kesa': '逆袈裟',
+  'First Form: Running Bonfire': '壱ノ型 篝火走り', 'Second Form: Drawn Fire': '弐ノ型 抜き火', 'Third Form: Layered Flames': '参ノ型 焔重ね', 'Layered Flames 1': '焔重ね・一', 'Layered Flames 2': '焔重ね・二',
+  'Fourth Form: Creeping Fire': '肆ノ型 地這い火', 'Fifth Form: Fire Pillar': '伍ノ型 立ち火柱', 'Sixth Form: Lantern Return': '陸ノ型 灯返し', 'Lantern Stance': '灯の構え',
+  'Seventh Form: Bonfire Moon': '漆ノ型 篝月', 'Bonfire Moon 1': '篝月・一', 'Bonfire Moon 2': '篝月・二', 'Eighth Form: Lingering Ember': '捌ノ型 残り火', 'Ninth Form: Leaping Spark': '玖ノ型 飛び火', 'Leaping Spark 1': '飛び火・一', 'Leaping Spark 2': '飛び火・二',
+  'Tenth Form: Dripping Fire': '拾ノ型 火垂れ', 'Dripping Fire (dive)': '火垂れ（降下）', 'Eleventh Form: Spark Turn': '拾壱ノ型 火の粉返し', 'Spark Turn (wheel)': '火の粉返し（回転）',
+  'Lv2 Super: Final Form: Thousand Lanterns': 'Lv2超必殺技：終ノ型 千灯万華', 'Final Form: Thousand Lanterns': '終ノ型 千灯万華', 'Lantern Cut 1': '灯斬り・一', 'Lantern Cut 2': '灯斬り・二', 'Lantern Cut 3': '灯斬り・三', 'Lantern Cut 4': '灯斬り・四', 'Ten Thousand Blossoms': '万華',
+  'Flame Mantle (power-up)': '焔纏い', 'Mantle Burst': '纏い火',
+  'Hilt Ram': '柄当て', 'Lv2 Super: Final Form: Thousand Lanterns (air)': 'Lv2超必殺技：終ノ型 千灯万華（空中）', 'Final Form: Thousand Lanterns (air)': '終ノ型 千灯万華（空中）', 'Falling Lantern 1': '降り灯・一', 'Falling Lantern 2': '降り灯・二', 'Landing Lantern': '着地の灯', 'Blossom Landing': '万華落とし',
+  'Lv3 Super: Secret Art: Twelve Lanterns': 'Lv3超必殺技：奥義 十二灯・緋天巡り', 'Secret Art: Twelve Lanterns': '奥義 十二灯・緋天巡り', 'Lv3 Super: Secret Art: Twelve Lanterns (air)': 'Lv3超必殺技：奥義 十二灯・緋天巡り（空中）', 'Secret Art: Twelve Lanterns (air)': '奥義 十二灯・緋天巡り（空中）', 'Scarlet Sky': '緋天',
+  'Lantern 1': '灯・一', 'Lantern 2': '灯・二', 'Lantern 3': '灯・三', 'Lantern 4': '灯・四', 'Lantern 5': '灯・五', 'Lantern 6': '灯・六', 'Lantern 7': '灯・七', 'Lantern 8': '灯・八', 'Lantern 9': '灯・九', 'Lantern 10': '灯・十', 'Lantern 11': '灯・十一',
+  'Spring Punch': 'バネパンチ', 'Spring Punch 2': 'バネパンチ二', 'Twin Blaster': 'ツインブラスター', 'Snap Boot': 'スナップブーツ', 'Point Blaster': 'ゼロ距離ブラスター', 'Booster Heel': 'ブースターヒール', 'Stun Rod': 'スタンロッド', 'Ankle Snap': '足元スナップ', 'Updraft Fan': 'アップドラフト', 'Jet Slide': 'ジェットスライド',
+  'Air Spring Punch': '空中バネパンチ', 'Air Snap Boot': '空中スナップブーツ', 'Dive Blaster': 'ダイブブラスター', 'Rocket Stomp': 'ロケットストンプ', 'Spring and Updraft': 'バネ・アップドラフト', 'Updraft Burst': 'アップドラフト弾', 'Boot and Booster': 'ブーツ・ブースター', 'Booster Finish': 'ブースターフィニッシュ', 'Triple Spring': '三連バネ',
+  'Pocket Rocket': 'ポケットロケット', 'Vortex Cannon': 'ボルテックス砲', 'Rapid Blaster': 'ラピッドブラスター', 'Rapid Shot 1': 'ラピッド弾一', 'Rapid Shot 2': 'ラピッド弾二', 'Rapid Shot 3': 'ラピッド弾三', 'Rocket Kick': 'ロケットキック', 'Cyclone Lift': 'サイクロンリフト',
+  'Holo Shield': 'ホロシールド', 'Holo Shield (stance)': 'ホロシールド（構え）', 'Typhoon Core': 'タイフーンコア', 'Reverse Thruster': 'リバーススラスター', 'Propeller Kick': 'プロペラキック', 'Propeller Kick 1': 'プロペラキック一', 'Propeller Kick 2': 'プロペラキック二',
+  'Meteor Punch': 'メテオパンチ', 'Meteor Punch (dive)': 'メテオパンチ（降下）', 'Loop Boost': 'ループブースト', 'Loop Boost (loop)': 'ループブースト（宙返り）', 'Lv2 Super: Hyper Typhoon Cannon': 'Lv2超必殺技：ハイパー台風キャノン', 'Hyper Typhoon Cannon': 'ハイパー台風キャノン',
+  'Boost Tackle': 'ブーストタックル', 'Lv2 Super: Hyper Typhoon Cannon (air)': 'Lv2超必殺技：ハイパー台風キャノン（空中）', 'Hyper Typhoon Cannon (air)': 'ハイパー台風キャノン（空中）', 'Sky Cannon 1': '空中キャノン一', 'Sky Cannon 2': '空中キャノン二', 'Sky Cannon 3': '空中キャノン三', 'Sky Cannon Finish': '空中キャノン・フィニッシュ',
+  'Lv3 Super: Gadget Full Course': 'Lv3超必殺技：ガジェット・フルコース', 'Gadget Full Course': 'ガジェット・フルコース', 'Lv3 Super: Gadget Full Course (air)': 'Lv3超必殺技：ガジェット・フルコース（空中）', 'Gadget Full Course (air)': 'ガジェット・フルコース（空中）', 'Grand Cyclone': '大竜巻',
+  'Full Course 1': 'フルコース一', 'Full Course 2': 'フルコース二', 'Full Course 3': 'フルコース三', 'Full Course 4': 'フルコース四', 'Full Course 5': 'フルコース五', 'Full Course 6': 'フルコース六', 'Full Course 7': 'フルコース七', 'Full Course 8': 'フルコース八', 'Full Course 9': 'フルコース九', 'Full Course 10': 'フルコース十', 'Full Course 11': 'フルコース十一',
+  'Cannon Shot 1': 'キャノン弾一', 'Cannon Shot 2': 'キャノン弾二', 'Cannon Shot 3': 'キャノン弾三', 'Cannon Shot 4': 'キャノン弾四', 'Full Boost (power-up)': 'フルブースト', 'Full Boost': 'フルブースト',
 };
-const NF_COMBO_JA = { 'Pommel into rising cut': '柄打ちから昇り斬り', 'Slash into Spark Draw': '抜刀から火花', 'Slash into Blaze Combo': '抜刀から烈火の連斬', 'Slash into Flame Wheel': '抜刀から火炎車', 'Rising slash, Spark Draw': '斬り上げから火花', 'Kick string into Rising Flame': '蹴り連携から昇り火',
-  'Slash into Fire of Kagutsuchi': '抜刀から火之迦具土', 'Burning blade string': '燃える刃の連携', 'Triple jab': '三連ジャブ', 'Jab into upward blast': 'ジャブから突き上げ弾', 'Charge Shot into Air Cannon': 'チャージ弾からエアキャノン', 'Charge Shot into Jet Kick': 'チャージ弾からジェットキック',
-  'Charge Shot into Gadget Barrage': 'チャージ弾からガジェット連射', 'Upward blast, Tornado Upper': '突き上げ弾から竜巻アッパー', 'Charge Shot into Hyper Typhoon Cannon': 'チャージ弾からハイパー台風キャノン', 'Boosted triple jab': 'ブースト中の三連ジャブ' };
+const NF_COMBO_JA = {
+  'Rising Wind into Spark Turn': '逆風から火の粉返し', 'Fire Pillar into Spark Turn': '立ち火柱から火の粉返し', 'Rising Cut, Spark Turn, Kesa and Return': '斬り上げ・火の粉返し・袈裟返し',
+  'Updraft into Loop Boost': 'アップドラフトからループブースト', 'Cyclone Lift into Loop Boost': 'サイクロンリフトからループブースト', 'Updraft Burst, Loop Boost, Triple Spring': 'アップドラフト・ループブースト・トリプルスプリング', 'Thrust into rising cut': '突きから斬り上げ', 'Kesa into Drawn Fire': '袈裟斬りから弐ノ型 抜き火', 'Kesa into Layered Flames': '袈裟斬りから参ノ型 焔重ね', 'Kesa into Bonfire Moon': '袈裟斬りから漆ノ型 篝月', 'Rising Wind, Kesa': '逆風から袈裟斬り', 'Double Reap into Fire Pillar': '二段薙ぎから伍ノ型 立ち火柱',
+  'Kesa into Thousand Lanterns': '袈裟斬りから終ノ型 千灯万華', 'Kesa into Twelve Lanterns': '袈裟斬りから奥義 十二灯・緋天巡り', 'Blaster into Gadget Full Course': 'ブラスターからガジェット・フルコース', 'Flame Mantle string': '焔纏いの連携', 'Triple Spring': '三連バネ', 'Spring into Updraft': 'バネパンチからアップドラフト', 'Blaster into Vortex Cannon': 'ブラスターからボルテックス砲', 'Blaster into Rocket Kick': 'ブラスターからロケットキック',
+  'Blaster into Rapid Blaster': 'ブラスターからラピッドブラスター', 'Updraft, Cyclone Lift': 'アップドラフトからサイクロンリフト', 'Blaster into Hyper Typhoon Cannon': 'ブラスターからハイパー台風キャノン', 'Full Boost Triple Spring': 'フルブースト中の三連バネ' };
 Object.assign(LABEL_JA, NF_JA);
 
 /* ---------------------------------------------------------------- the four shots ---------------------------------------------------------------- */
 // the numbers (発生, 硬直差, damage) are the table's: spec-engine.js sets them on the move; what a shot is — how fast, how big, what it does on a hit — is here
 const NF_SHOT = {
-  kgFlame:     { label: 'Flame Runner',  pose: 'kgIaiCut', wind: 'kgIai', type: 'kgwave',    y: 52,  vx: 11, r: 24, life: 36, kd: false, height: 'mid', sfx: 'slash' },
-  mrMissile:   { label: 'Micro Missile', pose: 'mrCannon', wind: 'mrCannonW', type: 'mrmissile', y: 112, vx: 15, r: 11, life: 28, kd: false, height: 'mid', sfx: 'shot' },
-  mrAirCannon: { label: 'Air Cannon',    pose: 'mrCannon', wind: 'mrCannonW', type: 'mrcannon',  y: 114, vx: 17, r: 18, life: 26, kd: true,  height: 'mid', sfx: 'shot' },
-  mrTyphoon:   { label: 'Typhoon Ball',  pose: 'mrCannon', wind: 'mrCannonW', type: 'mrtyphoon', y: 100, vx: 7,  r: 32, life: 52, kd: false, stun: 36, height: 'mid', sfx: 'orb' },
+  kgFlame:     { label: 'First Form: Running Bonfire', pose: 'kgF1', wind: 'kgF1W', type: 'kgwave',    y: 52,  vx: 11, r: 24, life: 36, kd: false, height: 'mid', sfx: 'slash' },
+  mrMissile:   { label: 'Pocket Rocket', pose: 'mrRk', wind: 'mrRkW', type: 'mrmissile', y: 112, vx: 15, r: 11, life: 28, kd: false, height: 'mid', sfx: 'shot' },
+  mrAirCannon: { label: 'Vortex Cannon', pose: 'mrVx', wind: 'mrVxW', type: 'mrcannon',  y: 114, vx: 17, r: 18, life: 26, kd: true,  height: 'mid', sfx: 'shot' },
+  mrTyphoon:   { label: 'Typhoon Core',  pose: 'mrTy', wind: 'mrTyW', type: 'mrtyphoon', y: 100, vx: 7,  r: 32, life: 52, kd: false, stun: 36, height: 'mid', sfx: 'orb' },
 };
 for (const t of ['kgwave', 'mrmissile', 'mrcannon', 'mrtyphoon']) PJ.add(t);
 { const base = specialMoveBase; specialMoveBase = function (id) {
@@ -277,7 +342,7 @@ for (const t of ['kgwave', 'mrmissile', 'mrcannon', 'mrtyphoon']) PJ.add(t);
 /* ---- what makes them play differently ---- */
 // Mirai is frailer: she takes 1000/850 of the damage (the game's life bar is the same size for everyone, so "850 HP" is done as 17.6% more damage taken).
 CHARS.mirai.takeMul = 1000 / 850;
-// Kagutsuchi, powered up (P + K): every blow that lands sets them burning for 3 s (the same slow burn as Tanaka's devil: 1 HP every 0.3 s, it never kills).
+// Kagura, powered up (P + K): every blow that lands sets them burning for 3 s (the same slow burn as Tanaka's devil: 1 HP every 0.3 s, it never kills).
 // Mirai, in Full Boost: +10% damage.
 { const base = applyHit; applyHit = function (a, d, h) {
   if (d && d.ch && d.ch.takeMul && h && h.dmg) arguments[2] = h = { ...h, dmg: Math.round(h.dmg * d.ch.takeMul) };
@@ -320,27 +385,16 @@ const MR = { drain: 0.25, charge: 0.6, dashCost: 25, dashV: 10.5, dashT: 13 };
     ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(x - 1, y - 1, w + 2, 6); ctx.fillStyle = f.kAwake > 0 ? '#ffe066' : v > 0.25 ? '#6ee7ff' : '#ff6a6a'; ctx.fillRect(x, y, w * v, 4); ctx.restore(); }
   return r; }; }
 
-/* ---- the CPU: how Kagutsuchi and Mirai fight (called from CPU.decide in input-cpu.js; null = leave it to the usual plan) ---- */
+/* ---- the CPU: how Kagura and Mirai fight (called from CPU.decide in input-cpu.js; null = leave it to the usual plan) ---- */
 // U = lp, I = hp, J = lk, K = hk. Both parry with ← ← + U against a blow that is just starting.
 function nfCpu(f, o, dist, r) {
   const idle = !['attack', 'hitstun', 'knock', 'blockstun', 'down', 'getup'].includes(o.state), proj = projs.some(q => q.owner === o && !q.dead), threat = o.state === 'attack' && o.move && o.y <= 0;
   if (threat && dist < 150 && o.move.startup >= 10 && o.mf <= Math.max(2, o.move.startup - 6) && r < 0.28) return { btn: 'lp', bb: true }; // (a blow is starting: parry it)
   if (o.y > 40 && o.state !== 'knock' && dist < 150 && r < 0.4) return f.key === 'kagu' ? { btn: 'hp', down: true } : { btn: 'hk', ff: true }; // (they're coming down on us: Rising Slash / Rising Boot)
-  if (f.key === 'kagu') {
-    if (dist > 360) return idle && r < 0.4 ? { btn: 'lp', bf: true } : r < 0.6 ? { dash: 1 } : r < 0.7 ? { jump: 1 } : { walk: 1 }; // (the fire wave from afar, or close in)
-    if (dist > 230) return r < 0.2 ? { btn: 'lp', ff: true } : r < 0.34 ? { btn: 'lk', ff: true } : r < 0.46 ? { btn: 'hp', ff: true } : r < 0.55 && idle ? { btn: 'lp', bf: true } : r < 0.62 ? { jump: 1 } : { walk: 1 };
-    if (dist > 140) return r < 0.14 ? { btn: 'hk', bb: true } : r < 0.26 ? { btn: 'hp', bb: true } : r < 0.38 ? { btn: 'lk', ff: true } : r < 0.5 ? { btn: 'hp' } : r < 0.56 ? { btn: 'lk', bb: true } : { walk: 1 }; // (the wheel, the leap, the draw: out to the blade's reach)
-    if (r < 0.2) return { btn: 'lp' }; if (r < 0.34) return { btn: 'lk' }; if (r < 0.44) return { btn: 'hp' }; if (r < 0.54) return { btn: 'lk', dir: 'd' };
-    if (r < 0.62) return { btn: 'hk' }; if (r < 0.7) return { btn: 'lp', dir: 'd' }; if (r < 0.76) return { btn: 'hp', dir: 'd' };
-    return r < 0.88 ? {} : { walk: -1 };
-  }
-  // Mirai: shots and jets from a distance, in and out with the air dash; up close she is quick but frail, so she backs off or jumps away
-  if (dist > 380) return idle && r < 0.26 ? { btn: 'lp', bf: true } : r < 0.4 ? { btn: 'hp', bb: true } : r < 0.52 ? { btn: 'lp', ff: true } : r < 0.66 ? { jump: 1 } : r < 0.74 ? { dash: 1 } : { walk: 1 };
-  if (dist > 220) return r < 0.2 ? { btn: 'lk', ff: true } : r < 0.32 ? { btn: 'lp', ff: true } : r < 0.42 && idle ? { btn: 'lp', bf: true } : r < 0.55 ? { jump: 1 } : r < 0.62 ? { btn: 'hp', bb: true } : { walk: 1 };
-  if (dist > 120) return r < 0.2 ? { btn: 'hp', ff: true } : r < 0.34 ? { btn: 'lk', ff: true } : r < 0.46 ? { btn: 'hp' } : r < 0.54 ? { btn: 'lk', bb: true } : r < 0.62 ? { jump: -1 } : r < 0.7 ? { walk: -1 } : { walk: 1 };
-  if (r < 0.2) return { btn: 'lp' }; if (r < 0.32) return { btn: 'lk' }; if (r < 0.4) return { btn: 'hp' }; if (r < 0.48) return { btn: 'hk', ff: true };
-  if (r < 0.55) return { btn: 'hk', bb: true }; if (r < 0.62) return { btn: 'lk', dir: 'd' }; if (r < 0.68) return { btn: 'lp', dir: 'd' };
-  return r < 0.78 ? { jump: -1 } : r < 0.88 ? { walk: -1 } : {};
+  // from afar, with nothing coming: the shot (Running Bonfire / Pocket Rocket; Mirai also the Vortex Cannon and the Typhoon Core). Everything else is the shared CPU's choice:
+  // it knows each move's reach and how safe it is, plays the sample combos, guards and punishes (their tables are filled in new-style.js)
+  if (dist > 300 && idle && !proj && r < 0.22) return f.key === 'kagu' ? { btn: 'lp', bf: true } : r < 0.1 ? { btn: 'lp', bf: true } : r < 0.17 ? { btn: 'lp', ff: true } : { btn: 'hp', bb: true };
+  return null;
 }
 // in the air, Mirai air-dashes toward them (or away from a danger) when the battery has it; true = she did
 function nfAir(f, o, dist, fwd, out) {
