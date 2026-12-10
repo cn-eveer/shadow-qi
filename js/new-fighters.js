@@ -469,9 +469,9 @@ function nfCpu(f, o, dist, r) {
   if (o.y > 40 && o.state !== 'knock' && dist < 150 && r < 0.4) return f.key === 'kagu' ? { btn: 'hp', down: true } : { btn: 'hk', ff: true }; // (they're coming down on us: Rising Slash / Rising Boot)
   // from afar, with nothing coming: the shot (Running Bonfire / Pocket Rocket; Mirai also the Vortex Cannon and the Typhoon Core). Everything else is the shared CPU's choice:
   // it knows each move's reach and how safe it is, plays the sample combos, guards and punishes (their tables are filled in new-style.js)
-  if (dist > 300 && idle && !proj && r < 0.22) return f.key === 'kagu' ? { btn: 'lp', bf: true } : r < 0.1 ? { btn: 'lp', bf: true } : r < 0.17 ? { btn: 'lp', ff: true } : { btn: 'hp', bb: true };
+  if (dist > 300 && idle && !proj && r < (f.key === 'mirai' ? 0.4 : 0.22)) return f.key === 'kagu' ? { btn: 'lp', bf: true } : r < 0.1 ? { btn: 'lp', bf: true } : r < 0.17 ? { btn: 'lp', ff: true } : { btn: 'hp', bb: true };
   // Mirai: Jet Knuckle (→ → + U, fast and long) as a poke from mid range
-  if (f.key === 'mirai' && idle && dist > 150 && dist < 300 && f.state !== 'attack' && r < 0.14) return { btn: 'lp', ff: true };
+  if (f.key === 'mirai' && idle && dist > 140 && dist < 320 && f.state !== 'attack' && r < 0.5) return { btn: 'lp', ff: true };
   return null;
 }
 // in the air, Mirai steers toward them, and out of a jump or a hit's end she goes on with an air technique (the chain), answering what they do:
