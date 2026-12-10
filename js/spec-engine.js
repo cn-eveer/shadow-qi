@@ -346,7 +346,7 @@ function specPowerMove() {
 }
 // each fighter's own power-up (on request): Kuro — his next 5 techniques are each followed by his shadow, which strikes again a moment later;
 // Tetsu — armor on every attack for 5 s; Mei — her staff reaches further for 10 s
-const SPEC_POWER = { ninja: { t: 600 }, brawler: { t: 600 }, staff: { t: 600, reach: 50 } }, KSHADOW_DELAY = 10;
+const SPEC_POWER = { ninja: { t: 600 }, brawler: { t: 600 }, staff: { t: 600, reach: 50 } }, KSHADOW_DELAY = 5;
 function specPowerBurst(f) { // each one's own burst: Kuro's shadow steps out of him, Tetsu stamps a shockwave through the floor, Mei's golden cloud swirls round her
   const X = f.x, Y = GROUND - f.y;
   if (f.key === 'ninja') { puff(X, 60); puff(X - f.facing * 30, 60); f.kShadowTrail = Array.from({ length: KSHADOW_DELAY + 1 }, () => ({ x: X - f.facing * 8, y: f.y, pose: { ...f.pose }, hu: f.hipUp })); sfx('clone'); }

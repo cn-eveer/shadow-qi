@@ -16247,7 +16247,7 @@ function specPowerMove() {
 }
 // each fighter's own power-up (on request): Kuro — his next 5 techniques are each followed by his shadow, which strikes again a moment later;
 // Tetsu — armor on every attack for 5 s; Mei — her staff reaches further for 10 s
-const SPEC_POWER = { ninja: { t: 600 }, brawler: { t: 600 }, staff: { t: 600, reach: 50 } }, KSHADOW_DELAY = 10;
+const SPEC_POWER = { ninja: { t: 600 }, brawler: { t: 600 }, staff: { t: 600, reach: 50 } }, KSHADOW_DELAY = 5;
 function specPowerBurst(f) { // each one's own burst: Kuro's shadow steps out of him, Tetsu stamps a shockwave through the floor, Mei's golden cloud swirls round her
   const X = f.x, Y = GROUND - f.y;
   if (f.key === 'ninja') { puff(X, 60); puff(X - f.facing * 30, 60); f.kShadowTrail = Array.from({ length: KSHADOW_DELAY + 1 }, () => ({ x: X - f.facing * 8, y: f.y, pose: { ...f.pose }, hu: f.hipUp })); sfx('clone'); }
@@ -22198,6 +22198,11 @@ const KURO_TRADE_P = { easy: 0.15, medium: 0.4, hard: 0.6, hell: 0.75 }, KURO_PO
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.10', date: '2026-12-10', notes: [
+    { g: 'クロ：パワーアップ（影分身）', items: [
+      '分身の攻撃が出るまでの遅れを短く：本体の10フレーム後 → 5フレーム後（U なら本体の5フレーム後に分身の判定が出る）。それ以外は 1.7.9 と同じ'
+    ] }
+  ] },
   { v: '1.7.9', date: '2026-12-10', notes: [
     { g: 'クロ：パワーアップ（影分身）', items: [
       '分身が必殺技だけでなく、すべての攻撃を繰り返すように：通常技（U・I・J・K・しゃがみ・空中）、連携（U,U,U など）、必殺技のどれも、出した10フレーム後に分身が同じ技を出す（自分の判定・ダメージは本体の半分は今まで通り）',

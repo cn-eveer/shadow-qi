@@ -4,6 +4,11 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.10', date: '2026-12-10', notes: [
+    { g: 'クロ：パワーアップ（影分身）', items: [
+      '分身の攻撃が出るまでの遅れを短く：本体の10フレーム後 → 5フレーム後（U なら本体の5フレーム後に分身の判定が出る）。それ以外は 1.7.9 と同じ'
+    ] }
+  ] },
   { v: '1.7.9', date: '2026-12-10', notes: [
     { g: 'クロ：パワーアップ（影分身）', items: [
       '分身が必殺技だけでなく、すべての攻撃を繰り返すように：通常技（U・I・J・K・しゃがみ・空中）、連携（U,U,U など）、必殺技のどれも、出した10フレーム後に分身が同じ技を出す（自分の判定・ダメージは本体の半分は今まで通り）',
