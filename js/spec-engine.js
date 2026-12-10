@@ -34,7 +34,7 @@ function specSeqDef(r, t, extra) {
   const hits = specHits(r, t), last = r.hits[r.hits.length - 1], e = specEff(last.ht), [, far] = specSu(r.hits[0].su);
   return { label: r.nm || r.hits[0].l, go: t.go || 'none', air: t.air, travel: t.travel != null ? t.travel : (r.hits[0].tr || 0), goPose: t.goPose, rec: NUM(last.rc) != null ? last.rc : 22,
     blk: NUM(last.g), hit: e.hit, eff: e.launch ? 'launch' : e.bounce ? 'bounce' : e.kd ? 'kd' : null, splat: e.splat, cx: last.cx || null, p: 'tech', hits,
-    suFar: far ? [hits[0].su, far] : null, backFrac: t.backFrac, backSpd: t.backSpd, dsp: t.dsp, inv: t.inv, armor: t.armor, plainMid: t.plainMid, pagePoses: !!t.pagePoses, glide: t.glide, glideFrom: t.glideFrom, glideN: t.glideN, stayHigh: t.stayHigh, ...extra };
+    suFar: far ? [hits[0].su, far] : null, backFrac: t.backFrac, backSpd: t.backSpd, dsp: t.dsp, inv: t.inv, armor: t.armor, plainMid: t.plainMid, pagePoses: !!t.pagePoses, glide: t.glide, glideFrom: t.glideFrom, glideN: t.glideN, stayHigh: t.stayHigh, dropX: t.dropX, dropHome: t.dropHome, dropV: t.dropV, climb: t.climb, climbFrom: t.climbFrom, climbN: t.climbN, cross: t.cross, settle: t.settle, ...extra };
 }
 // the page's super animations: where each hit is struck from, measured from the first hit (px forward). Kuro's and Mei's (SEQ), Tetsu's own (SEQT)
 const SUPER_DX = (() => { const K = { 'Punch + Kick': [0, 8, 4], '← ← + Punch + Kick': [0, 30, 50, 58, 62], '(in air) ← ← + Punch + Kick': [0, 26, 40, 50],
@@ -256,7 +256,7 @@ function kuroSeqFrame(f, o, mf, mv) {
   } else { // the hits
     if (d.go === 'leap' || d.go === 'bat') f.y = Math.max(0, f.y - 30);
     if (d.go === 'vanish' && H[1] && mf < H[1].su - 1) step(4); // (the slide keeps going)
-    if (d.go === 'air' && d.air === 'drop' && f.y > 0) { f.y = Math.max(0, f.y - 12); f.x = clamp(f.x + dir * 5, WALL_L, WALL_R); }
+    if (d.go === 'air' && d.air === 'drop' && f.y > 0) { f.y = Math.max(0, f.y - (d.dropV || 12)); f.x = clamp(f.x + (d.dropHome ? Math.sign(o.x - f.x) * Math.min(d.dropHome, Math.max(0, Math.abs(o.x - f.x) - 24)) : dir * (d.dropX != null ? d.dropX : 5)), WALL_L, WALL_R); } // (dropHome: the dive steers over them, then comes straight down)
     if (d.go === 'air' && d.air === 'wheel') { f.y = Math.max(0, f.y - 3); if (Math.abs(f.x - f.kX0) < (d.travel || 0)) f.x = clamp(f.x + dir * 4, WALL_L, WALL_R); }
     if (d.go === 'air' && d.air === 'swoop' && f.y > 0) { const left = Math.max(1, S0 - 2 + H[0].act - mf); f.y = Math.max(0, f.y - Math.max(10, f.y / left)); if (mv.kSwoopD == null) mv.kSwoopD = Math.max(0, Math.min(336, (Math.sign(o.x - f.x) === dir ? Math.abs(o.x - f.x) - 34 : 0) + 4)); const sw = Math.min(7, Math.max(0, mv.kSwoopD - Math.abs(f.x - f.kX0))); if (sw > 0) f.x = clamp(f.x + dir * sw, WALL_L, WALL_R); /* (the way is fixed when it starts: no homing) */ } // (down at them, stopping at their body)
     if (d.go === 'air' && (d.air === 'flip' || d.air === 'whirl') && f.y > 0 && !(d.stayHigh && f.y > d.stayHigh)) { const left = Math.max(1, S0 - 2 + H[0].act - mf); f.y = Math.max(0, f.y - Math.max(8, f.y / left)); /* (from any height — Mei jumps highest — it comes down on them before the blow ends) */ if (Math.abs(f.x - f.kX0) < (d.travel || 0) && (Math.sign(o.x - f.x) !== dir || Math.abs(o.x - f.x) > 34)) f.x = clamp(f.x + dir * 4, WALL_L, WALL_R); }
@@ -275,7 +275,9 @@ function kuroSeqFrame(f, o, mf, mv) {
   } else mv.hitbox = null;
   for (let i = 1; i < H.length; i++) { const h = H[i]; if (!h.adv) continue; const a0 = H[i - 1].su - 1, a1 = h.su - 1; if (mf >= a0 && mf < a1) f.x = clamp(f.x + dir * h.adv / Math.max(1, a1 - a0), WALL_L, WALL_R); } // (a super's step in before each hit)
   const hopping = H.some(h => h.hop && mf >= h.su - 7 && mf <= h.su - 2 + h.act);
-  if (d.glide && mf >= (d.glideFrom || 0) && mf < (d.glideFrom || 0) + (d.glideN || mv.startup + mv.active + 1) && !(d.glide * (Math.sign(o.x - f.x) === dir ? 1 : -1) > 0 && Math.abs(o.x - f.x) < 36 && Math.abs(o.y - f.y) < 90)) f.x = clamp(f.x + dir * d.glide, WALL_L, WALL_R); // (a jet glide in the air: forward or back, stopping at their body)
+  if (d.glide && mf >= (d.glideFrom || 0) && mf < (d.glideFrom || 0) + (d.glideN || mv.startup + mv.active + 1) && !(!d.cross && d.glide * (Math.sign(o.x - f.x) === dir ? 1 : -1) > 0 && Math.abs(o.x - f.x) < 36 && Math.abs(o.y - f.y) < 90)) f.x = clamp(f.x + dir * d.glide, WALL_L, WALL_R); // (a jet glide in the air: forward or back, stopping at their body)
+  if (d.climb && mf >= (d.climbFrom || 0) && mf < (d.climbFrom || 0) + (d.climbN || 12)) f.y += d.climb; // (a climb on the jets: straight up)
+  if (d.settle != null && o.y <= 40 && f.y > d.settle && mf >= (d.glideFrom || 0) && mf < (d.glideFrom || 0) + (d.glideN || 12)) f.y = Math.max(d.settle, f.y - Math.max(4, (f.y - d.settle) / Math.max(1, (d.glideFrom || 0) + (d.glideN || 12) - mf))); // (a rush that comes down to their height on the way)
   if (f.y > 0 && !hopping && d.air !== 'stay' && (mf > mv.startup + mv.active || d.go === 'step' || d.go === 'dash' || d.go === 'none')) f.y = Math.max(0, f.y - 8); // (back down after a hop or an air super)
   if (d.awaken && f.hitConnected && f.lastResult === 'hit' && !mv.awoke) { const C = SPEC_CFG[f.key] || {}; mv.awoke = true; f.kAwake = f.kAwakeMax = (SPEC_POWER[f.key] || { t: KAWAKE }).t; popText(f.x, GROUND - 200, L(...(C.power || ['POWER-UP', 'パワーアップ'])), C.aura || '200,150,255'); sfx('super'); }
 }
