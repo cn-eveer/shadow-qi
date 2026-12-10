@@ -118,17 +118,17 @@ function kgKatana(h, B, c) { // the katana in hand: wrapped hilt, guard, collar,
 // three looks that never mix: JETS (orange flame, white core: boot soles and the pack), WIND (white-cyan spirals, rings, funnels: palms and the fan),
 // BLASTER (pink-yellow plasma and a muzzle star: the gauntlets' muzzles). g: which gadget a blow shows; arm / leg: f front, b back, 2 both.
 const MR_FX = {
-  'Spring Punch': { g: 'spring', arm: 'f' }, 'Spring Punch 2': { g: 'spring', arm: 'b' }, 'Air Spring Punch': { g: 'spring', arm: 'f' }, 'Twin Blaster': { g: 'bolt', arm: '2' },
-  'Snap Boot': { g: 'boot', leg: 'f', p: 0.6 }, 'Air Snap Boot': { g: 'boot', leg: 'f', p: 0.6 }, 'Ankle Snap': { g: 'boot', leg: 'f', p: 0.5 },
-  'Point Blaster': { g: 'bolt', arm: 'f' }, 'Dive Blaster': { g: 'bolt', arm: 'f' },
-  'Booster Heel': { g: 'boot', leg: 'f', p: 1.3, arc: true }, 'Booster Finish': { g: 'boot', leg: 'f', p: 1.5, arc: true }, 'Rocket Stomp': { g: 'boot', leg: 'f', p: 1.4 },
-  'Stun Rod': { g: 'rod' }, 'Updraft Fan': { g: 'updraft' }, 'Updraft Burst': { g: 'updraft' }, 'Jet Slide': { g: 'pack', p: 0.9, dust: true },
-  'Pocket Rocket': { g: 'hatch' }, 'Vortex Cannon': { g: 'palms' }, 'Rapid Shot 1': { g: 'bolt', arm: 'f' }, 'Rapid Shot 2': { g: 'bolt', arm: 'b' }, 'Rapid Shot 3': { g: 'bolt', arm: '2' },
-  'Rocket Kick': { g: 'pack', p: 1.5, boots: true, lines: true }, 'Cyclone Lift': { g: 'cyclone' }, 'Holo Shield (stance)': { g: 'shield' }, 'Holo Shield': { g: 'shield', burst: true },
+  'Clockwork Punch': { g: 'spring', arm: 'f' }, 'Clockwork Punch 2': { g: 'spring', arm: 'b' }, 'Twin Blaster': { g: 'bolt', arm: '2' },
+  'Jet Heel': { g: 'boot', leg: 'f', p: 0.6 }, 'Air Heel': { g: 'boot', leg: 'f', p: 0.6 }, 'Ankle Snap': { g: 'boot', leg: 'f', p: 0.5 },
+  'Laser Baton': { g: 'baton' }, 'Air Baton': { g: 'baton' }, 'Jet Dive': { g: 'pack', p: 1.1 },
+  'Roller Kick': { g: 'boot', leg: 'f', p: 0.9, arc: true, dust: true }, 'Booster Finish': { g: 'boot', leg: 'f', p: 1.5, arc: true }, 'Rocket Stomp': { g: 'boot', leg: 'f', p: 1.4 },
+  'Mini Drone': { g: 'drone' }, 'Heart Balloon': { g: 'heart' }, 'Updraft Burst': { g: 'updraft' }, 'Jet Slide': { g: 'pack', p: 0.9, dust: true },
+  'Pocket Rocket': { g: 'hatch' }, 'Heart Beam': { g: 'palms', heart: true }, 'Gatling Nail 1': { g: 'bolt', arm: 'f' }, 'Gatling Nail 2': { g: 'bolt', arm: 'b' }, 'Gatling Nail 3': { g: 'bolt', arm: 'f' }, 'Gatling Nail 4': { g: 'bolt', arm: 'b' }, 'Gatling Nail 5': { g: 'bolt', arm: '2' },
+  'Rocket Kick': { g: 'pack', p: 1.5, boots: true, lines: true }, 'Sky Lift': { g: 'cyclone' }, 'Holo Shield (stance)': { g: 'shield' }, 'Holo Shield': { g: 'shield', burst: true },
   'Typhoon Core': { g: 'core' }, 'Reverse Thruster': { g: 'pack', p: 1.2, rev: true }, 'Propeller Kick 1': { g: 'prop', leg: 'f' }, 'Propeller Kick 2': { g: 'prop', leg: 'b' },
   'Meteor Punch (dive)': { g: 'meteor' }, 'Meteor Punch': { g: 'meteor' }, 'Loop Boost (loop)': { g: 'boot', leg: '2', p: 1.2 }, 'Loop Boost': { g: 'boot', leg: 'f', p: 1.3, arc: true },
-  'Cannon Shot 1': { g: 'cannon' }, 'Cannon Shot 2': { g: 'cannon' }, 'Cannon Shot 3': { g: 'cannon' }, 'Cannon Shot 4': { g: 'cannon' }, 'Hyper Typhoon Cannon': { g: 'cannon', beam: true },
-  'Sky Cannon 1': { g: 'cannon' }, 'Sky Cannon 2': { g: 'cannon' }, 'Sky Cannon 3': { g: 'cannon' }, 'Sky Cannon Finish': { g: 'cannon', beam: true },
+  'Magic Shot 1': { g: 'cannon' }, 'Magic Shot 2': { g: 'cannon' }, 'Magic Shot 3': { g: 'cannon' }, 'Magic Shot 4': { g: 'cannon' }, 'Magical Beam': { g: 'cannon', beam: true, heart: true },
+  'Sky Beam 1': { g: 'cannon' }, 'Sky Beam 2': { g: 'cannon' }, 'Sky Beam 3': { g: 'cannon' }, 'Sky Beam Finish': { g: 'cannon', beam: true, heart: true },
   'Full Course 1': { g: 'spring', arm: 'f' }, 'Full Course 2': { g: 'spring', arm: 'b' }, 'Full Course 3': { g: 'spring', arm: 'f' }, 'Full Course 4': { g: 'bolt', arm: 'f' }, 'Full Course 5': { g: 'bolt', arm: 'b' }, 'Full Course 6': { g: 'bolt', arm: '2' },
   'Full Course 7': { g: 'hatch', fly: true }, 'Full Course 8': { g: 'hatch', fly: true }, 'Full Course 9': { g: 'hatch', fly: true }, 'Full Course 10': { g: 'boot', leg: 'f', p: 1.4, arc: true }, 'Full Course 11': { g: 'boot', leg: 'b', p: 1.4, arc: true }, 'Grand Cyclone': { g: 'cyclone', big: true },
   'Boost Tackle': { g: 'pack', p: 1.6, lines: true }, 'Full Boost': { g: 'wings' }, 'Power-up': { g: 'wings' },
@@ -279,9 +279,21 @@ function drawMirai(J, C0, o) {
   if (G === 'rod') { const L = 12 + 30 * pw, e = [h[0] + ux * L, h[1] + uy * L]; seg(h, e, 3, '#9aa3b8'); seg([h[0] + ux * (L - 9), h[1] + uy * (L - 9)], e, 4.6, '#ffe36a');
     lit(() => { dot(e, 7 * pw, `rgba(${MR_PLASMA[2]},${0.6 * pw})`); ctx.strokeStyle = `rgba(255,240,140,${0.95 * pw})`; ctx.lineWidth = 1.6;
       for (let i = 0; i < 3; i++) { const an = t * 0.9 + i * 2.1; let px = e[0], py = e[1]; ctx.beginPath(); ctx.moveTo(px, py); for (let j = 1; j <= 4; j++) { px = e[0] + Math.cos(an) * j * 5 + Math.sin(t * 1.7 + j * 3 + i) * 4; py = e[1] + Math.sin(an) * j * 5 + Math.cos(t * 1.3 + j * 2 + i) * 4; ctx.lineTo(px, py); } ctx.stroke(); } }); }
+  else if (G === 'baton') { const L = 14 + 44 * Math.max(pw, run * 0.6), e = [h[0] + ux * L, h[1] + uy * L], b0 = [h[0] + ux * 4, h[1] + uy * 4], sw = (A.d >= 0 ? Math.min(1, A.d / 5) : 0); // a rod of light: pink glow, white core, a trail where it swept
+    lit(() => { seg(b0, e, 9, `rgba(${MR_PLASMA[0]},${0.32 * pw})`); seg(b0, e, 4.4, `rgba(${MR_PLASMA[1]},${0.85 * pw})`); seg(b0, e, 1.8, `rgba(255,255,255,${pw})`);
+      ctx.strokeStyle = `rgba(${MR_PLASMA[1]},${0.55 * pw * sw})`; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(e[0] - uy * 26 - ux * 6, e[1] + ux * 26 - uy * 6); ctx.quadraticCurveTo(e[0] + ux * 14 - uy * 10, e[1] + uy * 14 + ux * 10, e[0], e[1]); ctx.stroke(); });
+    mrStar(e, 6 + 7 * pw, pw, MR_PLASMA); }
+  else if (G === 'drone') { const q = Math.min(1, Math.max(0, (d + 4) / 9)), bx = h[0] + 14 + q * 52, by = floor + 22 + Math.sin(t * 0.5) * 2 - q * 10, spin = t * 1.3; // a small drone skims the floor in front of her
+    dot([bx, by], 7.5 * Math.max(0.4, pw), '#cfd6e6'); dot([bx, by + 1], 5, '#8e98b0'); dot([bx + 3, by + 1], 2.2, '#ff5a8a');
+    for (const sx of [-1, 1]) { seg([bx + sx * 7, by + 5], [bx + sx * 7, by + 9], 1.6, '#7e87a0'); lit(() => { seg([bx + sx * 7 - Math.cos(spin) * 9, by + 9], [bx + sx * 7 + Math.cos(spin) * 9, by + 9], 2, `rgba(${WIND},${0.8 * pw})`); }); }
+    lit(() => { seg([bx, by - 6], [bx, floor + 2], 2.4, `rgba(${MR_PLASMA[1]},${0.55 * pw})`); mrStar([bx, floor + 3], 6 * pw, pw, MR_PLASMA); }); }
+  else if (G === 'heart') { const rise = Math.min(1, Math.max(0, (d + 2) / 8)), cx = h[0] + 16, cy = h[1] + 4 + rise * 44, r = 9 + 14 * pw; // a heart-shaped balloon swells in her hands and carries them up
+    lit(() => { nsHeart(cx, cy, r * 1.5, -1); ctx.fillStyle = `rgba(255,120,205,${0.25 * pw})`; ctx.fill(); });
+    nsHeart(cx, cy, r, -1); ctx.fillStyle = `rgba(255,105,190,${0.92 * Math.max(0.5, pw)})`; ctx.fill(); ctx.strokeStyle = 'rgba(255,235,250,.9)'; ctx.lineWidth = 2; ctx.stroke();
+    dot([cx - r * 0.38, cy + r * 0.35], r * 0.16, 'rgba(255,255,255,.85)'); seg([cx, cy - r * 0.8], [cx + 3, cy - r * 1.9], 1.2, 'rgba(255,255,255,.6)'); }
   else if (G === 'updraft') { const bx = h[0] + 8; mrSpiral([bx, floor], [bx + 8, h[1] + 58], 24, 8, 2.6, -t * 0.55, pw, 2.8); mrSpiral([bx, floor], [bx + 8, h[1] + 58], 24, 8, 2.6, -t * 0.55 + Math.PI, pw * 0.8, 2.2);
     lit(() => { ctx.strokeStyle = `rgba(${WIND},${0.6 * pw})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(bx, floor + 2, 26, 6, 0, 0, Math.PI * 2); ctx.stroke(); }); }
-  else if (G === 'palms') lit(() => { for (let i = 0; i < 3; i++) { const r = (8 + i * 8) * pw, cxx = m[0] + ux * (4 + i * 7), cyy = m[1] + uy * (4 + i * 7); ctx.strokeStyle = `rgba(${i ? WIND : '255,255,255'},${(0.9 - i * 0.22) * pw})`; ctx.lineWidth = 2.6 - i * 0.6; ctx.beginPath(); ctx.ellipse(cxx, cyy, r * 0.32, r, Math.atan2(uy, ux), t * 0.5 + i, t * 0.5 + i + 4.6); ctx.stroke(); } })
+  else if (G === 'palms') lit(() => { if (X.heart) { nsHeart(m[0] + ux * 16 * pw, m[1] + uy * 16 * pw, 6 + 16 * pw, -1); ctx.strokeStyle = `rgba(255,170,225,${0.95 * pw})`; ctx.lineWidth = 2.4; ctx.stroke(); ctx.fillStyle = `rgba(255,120,205,${0.3 * pw})`; ctx.fill(); } for (let i = 0; i < 3; i++) { const r = (8 + i * 8) * pw, cxx = m[0] + ux * (4 + i * 7), cyy = m[1] + uy * (4 + i * 7); ctx.strokeStyle = `rgba(${i ? WIND : '255,255,255'},${(0.9 - i * 0.22) * pw})`; ctx.lineWidth = 2.6 - i * 0.6; ctx.beginPath(); ctx.ellipse(cxx, cyy, r * 0.32, r, Math.atan2(uy, ux), t * 0.5 + i, t * 0.5 + i + 4.6); ctx.stroke(); } })
   else if (G === 'cyclone') { const bx = J.hip[0] + (X.big ? 40 : 24), H = X.big ? 190 : 125, R = X.big ? 52 : 30; for (let i = 0; i < (X.big ? 3 : 2); i++) mrSpiral([bx, floor], [bx + 6, floor + H * pw], 8, R, X.big ? 4 : 3, -t * 0.6 + i * Math.PI * (X.big ? 0.67 : 1), pw * (1 - i * 0.15), 2.4 - i * 0.4);
     lit(() => { ctx.strokeStyle = `rgba(${WIND},${0.55 * pw})`; ctx.lineWidth = 2; for (let i = 0; i < 2; i++) { ctx.beginPath(); ctx.ellipse(bx, floor + 2, 16 + i * 14, 4 + i * 3, 0, t * 0.4 + i * 2, t * 0.4 + i * 2 + 4.4); ctx.stroke(); } }); }
   else if (G === 'shield') lit(() => { const cx = h[0] + 18, cy = J.sh[1] - 16, fl = 0.75 + 0.25 * Math.sin(t * 0.7);
@@ -293,6 +305,7 @@ function drawMirai(J, C0, o) {
   else if (G === 'meteor') { mrFlame([h[0] + ux * 10, h[1] + uy * 10], -ux, -uy, 54 * run, 26); lit(() => { dot([h[0] + ux * 12, h[1] + uy * 12], 9 * run, `rgba(${MR_JETCOL[2]},${0.85 * run})`); }); }
   else if (G === 'cannon') { const L = (X.beam ? 170 : 78) * pw, e = [m[0] + ux * L, m[1] + uy * L], R = X.beam ? 30 : 17; // wind wrapped round a core of plasma
     lit(() => { seg(m, e, X.beam ? 13 : 7, `rgba(${MR_PLASMA[0]},${0.3 * pw})`); seg(m, e, X.beam ? 6 : 3, `rgba(${MR_PLASMA[2]},${0.9 * pw})`); });
-    mrSpiral(m, e, 5, R, X.beam ? 4 : 2.5, -t * 0.9, pw, 2.2); mrSpiral(m, e, 5, R, X.beam ? 4 : 2.5, -t * 0.9 + Math.PI, pw * 0.8, 1.8); mrStar(m, (X.beam ? 20 : 12) * pw, pw, MR_PLASMA); }
+    mrSpiral(m, e, 5, R, X.beam ? 4 : 2.5, -t * 0.9, pw, 2.2); mrSpiral(m, e, 5, R, X.beam ? 4 : 2.5, -t * 0.9 + Math.PI, pw * 0.8, 1.8); mrStar(m, (X.beam ? 20 : 12) * pw, pw, MR_PLASMA);
+    if (X.heart) lit(() => { for (let i = 1; i <= 5; i++) { const q = (i * 0.17 + t * 0.012) % 1, p = [m[0] + ux * L * q, m[1] + uy * L * q + Math.sin(t * 0.3 + i * 2) * 8]; nsHeart(p[0], p[1], 6 + 6 * (1 - q), -1); ctx.fillStyle = `rgba(255,170,225,${0.85 * pw * (1 - q * 0.5)})`; ctx.fill(); } }); }
 }
 DRAWERS.kagu = drawKagu; DRAWERS.mirai = drawMirai;

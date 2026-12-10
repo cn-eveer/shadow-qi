@@ -27,9 +27,9 @@ const OP_BATTLE = [ // a highlight reel: each clip starts right at the action (f
   { key: 'kagu', name: '2. Kesa into Drawn Fire', len: 94, pre: OP_NEW, cap: true }, { key: 'kagu', name: '4. Kesa into Bonfire Moon', len: 104, cap: true },
   { key: 'kagu', name: '12. Rising Cut, Spark Turn, Kesa and Return', len: 172, cap: true }, { key: 'kagu', name: '7. Kesa into Thousand Lanterns', len: 183, sup: true, cap: true },
   { key: 'kagu', name: '8. Kesa into Twelve Lanterns', len: 254, sup: true, cap: true },
-  { key: 'mirai', name: '5. Blaster into Rapid Blaster', len: 76, pre: OP_NEW, cap: true }, { key: 'mirai', name: '4. Blaster into Rocket Kick', len: 62, cap: true },
-  { key: 'mirai', name: '12. Updraft Burst, Loop Boost, Triple Spring', len: 138, cap: true }, { key: 'mirai', name: '7. Blaster into Hyper Typhoon Cannon', len: 150, sup: true, cap: true },
-  { key: 'mirai', name: '8. Blaster into Gadget Full Course', len: 236, sup: true, cap: true }].filter(c => !HIDDEN_CHARS.has(c.key));
+  { key: 'mirai', name: '5. Baton into Gatling Nail', len: 90, pre: OP_NEW, cap: true }, { key: 'mirai', name: '4. Baton into Rocket Kick', len: 72, cap: true },
+  { key: 'mirai', name: '12. Updraft Burst, Loop Boost, Triple Clockwork', len: 144, cap: true }, { key: 'mirai', name: '7. Baton into Magical Beam', len: 170, sup: true, cap: true },
+  { key: 'mirai', name: '8. Baton into Gadget Full Course', len: 238, sup: true, cap: true }].filter(c => !HIDDEN_CHARS.has(c.key));
 const OP_NTH = { kagu: ['THE TENTH WARRIOR', '十人目の戦士'], mirai: ['THE ELEVENTH WARRIOR', '十一人目の戦士'] };
 const opCap = c => { const n = c.name.replace(/^\d+\. /, ''); return L(n, (typeof NF_COMBO_JA !== 'undefined' && NF_COMBO_JA[n]) || n); }; // (a clip's caption: the sample's name)
 const OP_NEWS = { head: () => L('A NEW CHALLENGER!', '新たな挑戦者、参戦！'), sub: key => L(...(OP_NTH[key] || ['A NEW WARRIOR', '新たな戦士'])), badge: () => L('NEW!', '新登場') }; // (the spotlight's words, and the badge's)
