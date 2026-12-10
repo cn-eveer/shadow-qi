@@ -20198,8 +20198,8 @@ for (const key of Object.keys(LONGEST)) { const all = (DEMOS[key] || []).filter(
   COMBO_SET[key].push(d); }
 
 const COMBO_PICK = {
-  ninja: ["1. Jab confirm", "3. Ox charge → Snake Strike", "5. Dragon bounce → Rat Dash Kick → flurry", "10. Thunder stun → heavy confirm", "12. String launcher → bound", "13. Uppercut launcher → air slash", "18. Counter-hit Horse Hoof Kick link", "19. Low launcher → uppercut juggle", "Longest: two lifts and two bounces", "14. DP into Lv3"],
-  brawler: ["1. Counter-hit Palm into jab", "3. Jump-in links into launcher", "4. Tackle into air juggle", "5. Bread and butter", "6. Palm into Qi Wave", "8. Rising Fist juggle", "12. Counter-hit Axe Kick link", "13. Low launcher → Rising Fist", "Longest: two lifts and two bounces", "10. Meteor Fist into Lv3"],
+  ninja: ["1. Jab confirm", "3. Ox charge → Snake Strike", "5. Dragon bounce → Rat Dash Kick → flurry", "10. Thunder stun → heavy confirm", "12. String launcher → bound", "13. Uppercut launcher → air slash", "19. Low launcher → uppercut juggle", "Longest: two lifts and two bounces", "14. DP into Lv3"],
+  brawler: ["1. Counter-hit Palm into jab", "3. Jump-in links into launcher", "4. Tackle into air juggle", "5. Bread and butter", "6. Palm into Qi Wave", "8. Rising Fist juggle", "13. Low launcher → Rising Fist", "Longest: two lifts and two bounces", "10. Meteor Fist into Lv3"],
   staff: ["1. Tap confirm into Cloud Launcher", "2. Staff ram into air juggle", "4. Staff ram into air strike", "5. Cloud Rush launcher", "8. Rising Staff juggle", "14. Counter-hit Long Thrust link", "15. Low launcher → Rising Staff", "9. Rising Staff air chain", "Longest: two lifts and two bounces", "12. Cloud Rush launcher into Lv3"],
   psychic: ["Lyra string: launcher", "1. Glyph Trip: two juggles", "2. Psychic Lift: two juggles", "3. Falling Star: two juggles", "4. Triple Ray: two juggles", "5. Counter Gravity Well: stun, then a juggle", "6. Ground trap: one juggle", "8. Staff Ram: launch", "Longest: two lifts and two bounces", "11. Crystal Storm: Lv3"],
   paladin: ["1. Five-hit string", "2. Heaven’s Rise launcher", "3. Low Cleave launcher", "7. Judgement Thrust", "9. Crusader Leap", "11. Counter-hit Cleave into Judgement Thrust", "15. Rising Parry", "17. Bulwark Parry", "Longest: two lifts and two bounces", "23. Heavy Cleave into Sanctuary"],
@@ -21885,15 +21885,17 @@ const KK_IDS = new Set(['kFlip', 'tAxe2', 'mSwing2']);
    Keys: p = punch (U, I), k = kick (J, K); 0 = light, 1 = heavy; s = standing, c = crouching. Strings (U,U,U…) use the light value of their fighter; finishers that knock down,
    launch or stun keep their own push. Shots (projectiles), the golem's blows and techniques are untouched. */
 const NORMAL_PUSH = {
-  ninja: {p0s: 24, p1s: 37, k0s: 43, k1s: 45, p0c: 16, k0c: 17, k1c: 30},
-  brawler: {p0s: 25, p1s: 38, k0s: 40, k1s: 45, p0c: 22, k0c: 31, k1c: 19},
+  ninja: {p0s: 24, p1s: 90, k0s: 43, k1s: 45, p0c: 16, k0c: 17, k1c: 30},
+  brawler: {p0s: 25, p1s: 90, k0s: 40, k1s: 45, p0c: 22, k0c: 31, k1c: 19},
   staff: {p0s: 48, p1s: 90, k0s: 59, k1s: 78, p0c: 57, k0c: 52, k1c: 73},
   psychic: {p0s: 44, k0s: 33, k0c: 42, k1c: 37},
-  paladin: {p0s: 57, p1s: 85, k0s: 50, k1s: 85, p0c: 43, k0c: 66, k1c: 61},
-  kappa: {p0s: 13, p1s: 22, k0s: 20, k1s: 11, p0c: 24, k0c: 32, k1c: 17},
-  gunman: {p0s: 48, p1s: 80, k0s: 48, k1s: 80, p0c: 67, k0c: 80, k1c: 80},
-  salary: {p0s: 46, p1s: 43, k0s: 28, k1s: 42, p0c: 31, k0c: 20, k1c: 19},
+  paladin: {p0s: 57, p1s: 90, k0s: 50, k1s: 85, p0c: 43, k0c: 66, k1c: 61},
+  kappa: {p0s: 13, p1s: 90, k0s: 20, k1s: 11, p0c: 24, k0c: 32, k1c: 17},
+  gunman: {p0s: 48, p1s: 90, k0s: 48, k1s: 80, p0c: 67, k0c: 80, k1c: 80},
+  salary: {p0s: 46, p1s: 90, k0s: 28, k1s: 42, p0c: 31, k0c: 20, k1c: 19},
 };
+const K_KD = new Set(['ninja', 'brawler', 'staff', 'paladin', 'kappa', 'salary']); // (fighters whose single standing K now knocks down; Kuro, Tetsu and the Staff fighter keep K as the string starter — K, K — whose second hit is the knockdown, and it is flung just as far)
+const K_FAR_VX = 11; // (knockdown speed: about 3x the usual 4)
 const PUSH_PX = 15; // (a push of 1 slides them about 15 px: velocity 3 that fades by a fifth each frame)
 function normalPushPx(a, mv) {
   const row = NORMAL_PUSH[a.key]; if (!row) return 0;
@@ -21908,6 +21910,10 @@ function normalPushPx(a, mv) {
 const PUSH_HOLD = 40;
 { const base = applyHit; applyHit = function (a, d, h) {
     const mv = a && a.state === 'attack' && a.move; let px = 0;
+    if (mv && mv.normal && !mv.air && !mv.jug && !mv.super && !mv.grab && h && !h.grab && !h.superHit && !h.juggle && !h.launch && !h.bounce && !h.stunT && a.y <= 0 && d.y <= 0 && d.state !== 'knock' && !d.juggle && !(mv.stance === 'c' || mv.crouch) && mv.str === 1) { // (only against someone on the ground: a hit on a juggled opponent stays what it was)
+      if (mv.kind === 'p' && h.kd && !h.proj) { h = { ...h, kd: false }; arguments[2] = h; } // I: never a knockdown — it is the big push instead (see NORMAL_PUSH p1s)
+      else if (mv.kind === 'k' && !mv.inString && !mv.chainDepth && K_KD.has(a.key)) { h = { ...h, kd: true, kdVx: Math.max(h.kdVx || 0, K_FAR_VX), kdVy: h.kdVy || 8.5 }; arguments[2] = h; } // K: knocks down, and far
+    }
     if (mv && mv.normal && !mv.air && !mv.jug && !mv.super && !mv.grab && h && !h.proj && !h.kd && !h.launch && !h.bounce && !h.juggle && !h.stunT && !h.grab && !h.superHit && a.y <= 0) {
       px = normalPushPx(a, mv);
       if (px) { const u = px / PUSH_PX / (a.ch.pushMul || 1); h = { ...h, push: u, bpush: u }; arguments[2] = h; }
@@ -22175,6 +22181,14 @@ const KURO_TRADE_P = { easy: 0.15, medium: 0.4, hard: 0.6, hell: 0.75 }, KURO_PO
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.6', date: '2026-12-10', notes: [
+    { g: '通常技 I・K', items: [
+      'I（立ち強パンチ）：誰が使ってもダウンはせず、大きく押し飛ばす（ヒットで約90px、ガードでも同じだけ離れる）。クロ・テツの I,I の2発目に付いていたダウンも無くした',
+      'K（立ち強キック）：クロ・テツ・スタッフ・パラディン・カッパ・サラリーマンは、1発当たると必ずダウンして遠くまで飛ぶ（約250px）。連続技の途中の空中の相手や、浮いている相手に当てた時は今まで通り',
+      'クロ・テツの K,K の連携は、1発目でダウンするため繋がらなくなった（K,K の2発目だけが飛ばす技ではなくなった）。それに合わせて、カウンターのKから繋ぐコンボ見本（クロ・テツ）の2本を外した',
+      'ガンマン・サイキックは弾が主体の技なので、I・K は今回は変更なし。ホーエンのゴーレムの攻撃も変更なし'
+    ] }
+  ] },
   { v: '1.7.5', date: '2026-12-10', notes: [
     { g: '通常技（U・I・J・K と しゃがみ ↓U・↓I・↓J・↓K）', items: [
       '地上の通常技が当たる（ガードされる）たびに、相手を少しずつ後ろへ押すように。押された分は積み重なり、連打していても U・J は約5発、I・K と ↓ 通常技は約3発で技の届かない距離まで離れる（途中でも、攻撃側が歩いたり踏み込んだりして詰め直せるのは最後の1発手前まで）',

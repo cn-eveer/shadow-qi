@@ -6,15 +6,17 @@
    Keys: p = punch (U, I), k = kick (J, K); 0 = light, 1 = heavy; s = standing, c = crouching. Strings (U,U,U…) use the light value of their fighter; finishers that knock down,
    launch or stun keep their own push. Shots (projectiles), the golem's blows and techniques are untouched. */
 const NORMAL_PUSH = {
-  ninja: {p0s: 24, p1s: 37, k0s: 43, k1s: 45, p0c: 16, k0c: 17, k1c: 30},
-  brawler: {p0s: 25, p1s: 38, k0s: 40, k1s: 45, p0c: 22, k0c: 31, k1c: 19},
+  ninja: {p0s: 24, p1s: 90, k0s: 43, k1s: 45, p0c: 16, k0c: 17, k1c: 30},
+  brawler: {p0s: 25, p1s: 90, k0s: 40, k1s: 45, p0c: 22, k0c: 31, k1c: 19},
   staff: {p0s: 48, p1s: 90, k0s: 59, k1s: 78, p0c: 57, k0c: 52, k1c: 73},
   psychic: {p0s: 44, k0s: 33, k0c: 42, k1c: 37},
-  paladin: {p0s: 57, p1s: 85, k0s: 50, k1s: 85, p0c: 43, k0c: 66, k1c: 61},
-  kappa: {p0s: 13, p1s: 22, k0s: 20, k1s: 11, p0c: 24, k0c: 32, k1c: 17},
-  gunman: {p0s: 48, p1s: 80, k0s: 48, k1s: 80, p0c: 67, k0c: 80, k1c: 80},
-  salary: {p0s: 46, p1s: 43, k0s: 28, k1s: 42, p0c: 31, k0c: 20, k1c: 19},
+  paladin: {p0s: 57, p1s: 90, k0s: 50, k1s: 85, p0c: 43, k0c: 66, k1c: 61},
+  kappa: {p0s: 13, p1s: 90, k0s: 20, k1s: 11, p0c: 24, k0c: 32, k1c: 17},
+  gunman: {p0s: 48, p1s: 90, k0s: 48, k1s: 80, p0c: 67, k0c: 80, k1c: 80},
+  salary: {p0s: 46, p1s: 90, k0s: 28, k1s: 42, p0c: 31, k0c: 20, k1c: 19},
 };
+const K_KD = new Set(['ninja', 'brawler', 'staff', 'paladin', 'kappa', 'salary']); // (fighters whose single standing K now knocks down; Kuro, Tetsu and the Staff fighter keep K as the string starter — K, K — whose second hit is the knockdown, and it is flung just as far)
+const K_FAR_VX = 11; // (knockdown speed: about 3x the usual 4)
 const PUSH_PX = 15; // (a push of 1 slides them about 15 px: velocity 3 that fades by a fifth each frame)
 function normalPushPx(a, mv) {
   const row = NORMAL_PUSH[a.key]; if (!row) return 0;
@@ -29,6 +31,10 @@ function normalPushPx(a, mv) {
 const PUSH_HOLD = 40;
 { const base = applyHit; applyHit = function (a, d, h) {
     const mv = a && a.state === 'attack' && a.move; let px = 0;
+    if (mv && mv.normal && !mv.air && !mv.jug && !mv.super && !mv.grab && h && !h.grab && !h.superHit && !h.juggle && !h.launch && !h.bounce && !h.stunT && a.y <= 0 && d.y <= 0 && d.state !== 'knock' && !d.juggle && !(mv.stance === 'c' || mv.crouch) && mv.str === 1) { // (only against someone on the ground: a hit on a juggled opponent stays what it was)
+      if (mv.kind === 'p' && h.kd && !h.proj) { h = { ...h, kd: false }; arguments[2] = h; } // I: never a knockdown — it is the big push instead (see NORMAL_PUSH p1s)
+      else if (mv.kind === 'k' && !mv.inString && !mv.chainDepth && K_KD.has(a.key)) { h = { ...h, kd: true, kdVx: Math.max(h.kdVx || 0, K_FAR_VX), kdVy: h.kdVy || 8.5 }; arguments[2] = h; } // K: knocks down, and far
+    }
     if (mv && mv.normal && !mv.air && !mv.jug && !mv.super && !mv.grab && h && !h.proj && !h.kd && !h.launch && !h.bounce && !h.juggle && !h.stunT && !h.grab && !h.superHit && a.y <= 0) {
       px = normalPushPx(a, mv);
       if (px) { const u = px / PUSH_PX / (a.ch.pushMul || 1); h = { ...h, push: u, bpush: u }; arguments[2] = h; }
