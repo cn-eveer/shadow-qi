@@ -170,7 +170,7 @@ SPEC_DATA.mirai = [
   { c: '← ← + I', nm: 'Typhoon Core', hits: [NH('Typhoon Core', 'mid', 26, 8, 22, 6, 'hit:stun', null, 70, { p: 350 })] },
   { c: '← ← + J', nm: 'Drone Launcher', hits: [NH('Drone Launcher', 'mid', 16, 3, 20, -6, 'hit:stun', null, 36, { p: 380 })] },
   { c: '← ← + K', nm: 'Propeller Kick', hits: [NS('Propeller Kick 1', 'mid', 16, 6, [20, 90, 40, 110], 26, { tr: 30 }), NH('Propeller Kick 2', 'mid', 8, 7, 26, -16, 'hit:launch', [20, 95, 40, 140], 48)] },
-  { c: '(in air) → → + I', nm: 'Meteor Punch', hits: [NS('Meteor Punch (dive)', 'mid', 9, 14, [30, 150, -240, 80], 30, { air: 110, tr: 130 }), NH('Meteor Punch', 'mid', 6, 9, 12, -8, 'hit:down', [30, 150, -240, 90], 38, { cx: 'air' })] },
+  { c: '(in air) → → + I', nm: 'Meteor Punch', hits: [NS('Meteor Punch (dive)', 'mid', 9, 14, [0, 120, -260, 70], 34, { air: 110, tr: 0 }), NH('Meteor Punch', 'mid', 6, 9, 12, -8, 'hit:down', [0, 120, -260, 80], 46, { cx: 'air' })] },
   { c: '(in air) ← ← + K', nm: 'Loop Boost', hits: [NS('Loop Boost (loop)', 'high', 14, 8, [-30, 110, -60, 150], 24), NH('Loop Boost', 'mid', 4, 8, 16, -8, 'hit:bounce', [-100, 0, -50, 100], 36, { cx: 'air' })] },
   { c: '(in air) → → + U', nm: 'Jet Rush', hits: [NS('Jet Rush 1', 'mid', 8, 6, [30, 150, -40, 110], 22), NH('Jet Rush 2', 'mid', 6, 6, 14, -6, 4, [30, 150, -40, 110], 22, { cx: 'air' })] },
   { c: '(in air) → → + J', nm: 'Jet Heel Dive', hits: [NS('Jet Heel Dive (dive)', 'mid', 10, 12, [-25, 55, -90, 15], 14), NH('Jet Heel Dive', 'mid', 6, 6, 14, -6, 4, [-25, 55, -90, 15], 26, { cx: 'air' })] },
@@ -262,12 +262,12 @@ SPEC_CFG.mirai = {
     '← ← + I': { id: 'mrTyphoon', slot: 'bPH', mode: 'shot' },
     '← ← + J': { id: 'mrDrone', slot: 'bK', mode: 'shot' },
     '← ← + K': { id: 'mrMill', slot: 'bKH', mode: 'seq', go: 'step', poses: ['mrSpinA', 'mrSpinB'], winds: ['mrSpinW', 'mrSpinA'] },
-    '(in air) → → + I': { id: 'mrAirDash', mode: 'seq', go: 'air', air: 'drop', poses: ['mrMeteor', 'mrMeteor'], winds: ['mrMeteorW', 'mrMeteor'] },
+    '(in air) → → + I': { id: 'mrAirDash', mode: 'seq', go: 'air', air: 'drop', dropX: 0, dropV: 20, poses: ['mrMeteor', 'mrMeteor'], winds: ['mrMeteorW', 'mrMeteor'] },
     '(in air) ← ← + K': { id: 'mrFlip', mode: 'seq', go: 'air', air: 'stay', glide: 11, glideFrom: 3, glideN: 18, cross: true, settle: 60, poses: ['mrLoopM', 'mrLoop'], winds: ['mrLoopW', 'mrLoopM'] }, // (a somersault OVER them: first the heel from above, then she lands behind them and kicks back)
     '(in air) → → + U': { id: 'mrJetRush', mode: 'seq', go: 'air', air: 'stay', glide: 12, glideFrom: 0, glideN: 18, settle: 40, poses: ['mrRush', 'mrRush'], winds: ['mrRushW', 'mrRush'] }, // (a long flat rush on the arm jets that comes down to their height on the way)
     '(in air) → → + J': { id: 'mrHeelDive', mode: 'seq', go: 'air', air: 'drop', dropHome: 9, dropV: 16, poses: ['mrDive', 'mrDive'], winds: ['mrDiveW', 'mrDive'] }, // (a somersault, then straight down on the heel jet)
     '(in air) → → + K': { id: 'mrAirLift', mode: 'seq', go: 'air', air: 'stay', climb: 7, climbFrom: 8, climbN: 14, poses: ['mrLift'], winds: ['mrLiftW'] }, // (a kick thrown up while she climbs straight up on the jets)
-    '(in air) ← ← + I': { id: 'mrAirTy', mode: 'seq', go: 'air', air: 'stay', poses: ['mrTy'], winds: ['mrTyW'] }, // (she stops in the air and fires three whirlwinds down in a fan: see the update below)
+    '(in air) ← ← + I': { id: 'mrAirTy', mode: 'seq', go: 'air', air: 'stay', poses: ['mrTy'], winds: ['mrTyW'] }, // (she stops in the air and fires ONE whirlwind down at an angle: see the update below)
     '(in air) ← ← + J': { id: 'mrBackJet', mode: 'seq', go: 'air', air: 'stay', glide: -12, glideFrom: 8, glideN: 20, poses: ['mrBack'], winds: ['mrBackW'] }, // (the heel first, then the jets throw her far back)
     '(in air) ← → + U': { id: 'mrFlare', mode: 'seq', go: 'air', air: 'stay', poses: ['mrVx'], winds: ['mrVxW'] }, // (Sky Flare: the air anti-air)
   },
@@ -446,10 +446,12 @@ const mrChainMax = f => f.kAwake > 0 ? MR.chainBoost : MR.chain;
   if (f.y <= 0) f.mrChain = 0;
   const mv = f.state === 'attack' && f.move;
   if (mv && mv.kAirTech && f.mrSer !== f.serial) { f.mrSer = f.serial; f.mrChain = (f.mrChain || 0) + 1; } // (counted once per move started)
-  // Air Typhoon Core: she hangs still in the air, and when the blow comes out three whirlwinds fly down in a fan
+  // Air Typhoon Core: she hangs still in the air, and when the blow comes out one whirlwind flies down at an angle
+  // the small anti-gravity jet in her boots: every jump (forward, up, back) and the Reverse Jet hang a little longer
+  if (f.key === 'mirai' && f.y > 4 && f.vy < 0 && (f.state === 'jump' || (mv && mv.id === 'mrBackJet'))) { f.vy += G * 0.24; if (f.mrJetT = ((f.mrJetT || 0) + 1) % 3, f.mrJetT === 0) parts.push({ type: 'spark', x: f.x - f.facing * 6, y: GROUND - f.y - 4, vx: rnd(-0.6, 0.6), vy: rnd(1, 2.5), life: 12, max: 12, col: '255,170,70' }); }
   if (mv && mv.id === 'mrAirTy') { f.vy = 0; f.vx = 0; if (!mv.mrFired && f.mf >= mv.startup + 1) { mv.mrFired = true; sfx('orb');
-    for (const ang of [14, 36, 60]) { const r = ang * Math.PI / 180; spawnPJ(f, 'mrtyphoon', { x: f.x + f.facing * 46, y: f.y + 84, vx: f.facing * 7 * Math.cos(r), vy: -7 * Math.sin(r), g: 0.001, life: 60, r: 20, hits: 1, interval: 3,
-      h: { dmg: Math.round(18 * (MR.dmg || 1)), stun: 34, bstun: 8, push: 2, gdrain: 8, kd: false, height: 'mid', label: 'Air Typhoon Core' } }); }
+    for (const ang of [38]) { const r = ang * Math.PI / 180; spawnPJ(f, 'mrtyphoon', { x: f.x + f.facing * 46, y: f.y + 84, vx: f.facing * 7 * Math.cos(r), vy: -7 * Math.sin(r), g: 0.001, life: 60, r: 20, hits: 1, interval: 3,
+      h: { dmg: Math.round(26 * (MR.dmg || 1)), stun: 34, bstun: 8, push: 2, gdrain: 8, kd: false, height: 'mid', label: 'Air Typhoon Core' } }); }
     for (let i = 0; i < 8; i++) parts.push({ type: 'spark', x: f.x + f.facing * 50, y: GROUND - f.y - 84 + rnd(-8, 8), vx: f.facing * rnd(1, 4), vy: rnd(-3, 1), life: 10, max: 10, col: '120,230,255' }); } }
   // the dives (Meteor Punch, Jet Heel Dive): on a hit, a guard or even a miss she springs back up into the air (and can go on), as long as the chain has room
   if (mv && (mv.id === 'mrAirDash' || mv.id === 'mrHeelDive') && !mv.mrReb && f.y < 90 && (f.mrChain || 0) < mrChainMax(f)
