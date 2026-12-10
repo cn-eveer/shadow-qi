@@ -13045,8 +13045,7 @@ const OP_PRO = 56, OP_GRID = 190, OP_NEW = 170, OP_CUT = 150; // OP_GRID: the ni
 // the two newest fighters get a spotlight of their own, then a real CPU-vs-CPU fight filmed (the actual game; each fight has a fixed random seed, so it is the same fight every time:
 // the seeds were picked by sweeping many matches for the ones with the most going on, see tools/op-seeds.js). from: steps to fast-forward before the camera starts; len: frames filmed
 const OP_MATCHES = [
-  { a: 'kagu', b: 'alchemist', seed: 17, from: 184, len: 290, intro: 'kagu', pas: true }, { a: 'mirai', b: 'ninja', seed: 3, from: 120, len: 290, intro: 'mirai', pas: true },
-  { a: 'kagu', b: 'mirai', seed: 42, from: 112, len: 270, hp: 380, fin: true }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
+  { a: 'kagu', b: 'alchemist', seed: 17, from: 184, len: 290, intro: 'kagu', pas: true }, { a: 'mirai', b: 'ninja', seed: 3, from: 120, len: 290, intro: 'mirai', pas: true }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
 const OP_NTH = { kagu: ['THE TENTH WARRIOR', '十人目の戦士'], mirai: ['THE ELEVENTH WARRIOR', '十一人目の戦士'] };
 const OP_NEWS = { head: () => L('A NEW CHALLENGER!', '新たな挑戦者、参戦！'), sub: key => L(...(OP_NTH[key] || ['A NEW WARRIOR', '新たな戦士'])), badge: () => L('NEW!', '新登場') };
 const OP_OLD = OP_ROSTER.filter(r => r.key !== 'kagu' && r.key !== 'mirai'); // the nine who were here before
@@ -23563,7 +23562,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     { g: 'オープニングの作り直し', items: [
       '全体を約67秒から約28秒に短縮。既存9人は紹介なしで、新キャラ2人に時間をかけた構成',
       '既存9人（クロ・テツ・メイ・ライラ・アルドリック・カッパ・ジェシー・田中・ホーエン）は、画面を3×3に分けて同時に登場。キャラを大きく映し、得意技（構え→溜め→必殺の一撃）だけを見せる。名前は小さな札にして、対戦はしない',
-      'カグラとミライは、それぞれ専用の紹介（「新たな挑戦者、参戦！」→ 抜刀と十二の灯 / ジェットで着地して手からロケットを撃つ → 名前と称号とNEWバッジ）。紹介のあとの映像は、より大きく寄って、相手が反撃せず立ったまま、技が全部当たる見せ方。最後にカグラ対ミライの決戦（これは実際の対戦）',
+      'カグラとミライは、それぞれ専用の紹介（「新たな挑戦者、参戦！」→ 抜刀と十二の灯 / ジェットで着地して手からロケットを撃つ → 名前と称号とNEWバッジ）。紹介のあとの映像は、より大きく寄って、相手が反撃せず立ったまま、技が全部当たる見せ方',
       'ミライの紹介ポーズは、手を真上に上げて顔が隠れていたのをやめ、手からロケットを撃つポーズに変更（全員集合の画面も同じポーズ）',
       '戦う映像は乱数を固定してあり、毎回同じ試合になる（コンボ・超必殺・技の種類が多く出る試合を事前に自動で選んだ）。重い端末（画質を自動で下げたとき）でも同じ試合になる',
     ] },
