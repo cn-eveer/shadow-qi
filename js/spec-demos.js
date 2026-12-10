@@ -130,7 +130,7 @@ function specDemo(key, c, i) {
     note: (c.ch === 'CH' ? 'Counter hit: ' : c.ch === 'PC' ? 'Punish counter: ' : '') + en.join('') + (bars ? ` (${bars} bar${bars > 1 ? 's' : ''})` : '') + (c.awk ? ' — with the Lv1 power-up on.' : '.') + (c.wall ? ' Near the wall.' : ''),
     noteJA: (c.ch === 'CH' ? 'カウンター：' : c.ch === 'PC' ? '確定反撃：' : '') + ja.join('') + (bars ? `（${bars}ゲージ）` : '') + (c.awk ? '　Lv1のパワーアップ中。' : '。') + (c.wall ? '壁際で。' : '') };
   if (bars) d.aMeter = bars * 100;
-  if (c.awk) { d.awake = true; d.ax = 330; d.bx = 520; }
+  if (c.awk) { d.awake = true; d.ax = c.ax || 330; d.bx = c.bx || 520; }
   if (c.wall) { d.ax = 760; d.bx = 840; }
   if (c.ch) { d.vs = 'kappa'; d.dummy = { inp: { btn: 'hp', bf: true } }; /* (Kappa's Water Bubble: a slow throw to counter) */ if (c.ch === 'PC') d.ax = 425;
     const r0 = rowOf(first), su = r0 && r0.hits[0].su; if (su > 16) { steps[0].when = 'start'; d.dummy = { seq: [[su - (key === 'staff' ? 3 : 7), { btn: 'hp' }]] }; } } // (Mei moves through her startup: they start a little later) // (a slow starter: it's out first and they attack into it)
@@ -139,7 +139,7 @@ function specDemo(key, c, i) {
   if (first === '← → + U') { d.bx = 455; steps[1] = S(steps[1].key, 'punish', { ...steps[1].inp, reach: 70 }); } // (the blast pushes them out of reach: dash in, then the jab)
   return d;
 }
-{ const LIST = { ninja: KURO_DEMOS, brawler: TETSU_DEMOS, staff: BAO_DEMOS }, BY = {};
+{ Object.assign(SPEC_COMBOS, NF_COMBOS); Object.assign(SPEC_COMBO_JA, NF_COMBO_JA); const LIST = { ninja: KURO_DEMOS, brawler: TETSU_DEMOS, staff: BAO_DEMOS, kagu: [], mirai: [] }, BY = {};
   for (const key in SPEC_COMBOS) {
     const list = SPEC_COMBOS[key].map((c, i) => specDemo(key, c, i)); BY[key] = {};
     LIST[key].length = 0; LIST[key].push(...list); DEMOS[key] = LIST[key];
