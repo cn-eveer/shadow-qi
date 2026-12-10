@@ -167,14 +167,14 @@ SPEC_DATA.mirai = [
   { c: '← ← + I', nm: 'Typhoon Core', hits: [NH('Typhoon Core', 'mid', 26, 8, 22, 6, 'hit:stun', null, 70, { p: 350 })] },
   { c: '← ← + J', nm: 'Drone Launcher', hits: [NH('Drone Launcher', 'mid', 16, 3, 20, -6, 'hit:stun', null, 36, { p: 380 })] },
   { c: '← ← + K', nm: 'Propeller Kick', hits: [NS('Propeller Kick 1', 'mid', 16, 6, [20, 90, 40, 110], 26, { tr: 30 }), NH('Propeller Kick 2', 'mid', 8, 7, 26, -16, 'hit:launch', [20, 95, 40, 140], 48)] },
-  { c: '(in air) → → + I', nm: 'Meteor Punch', hits: [NS('Meteor Punch (dive)', 'mid', 9, 14, [30, 90, 40, 80], 30, { air: 110, tr: 90 }), NH('Meteor Punch', 'mid', 6, 9, 12, -8, 'hit:down', [30, 100, 40, 90], 38, { cx: 'air' })] },
-  { c: '(in air) ← ← + K', nm: 'Loop Boost', hits: [NS('Loop Boost (loop)', 'mid', 15, 11, [20, 80, 40, 100], 28, { air: 120, tr: 100 }), NH('Loop Boost', 'mid', 4, 11, 15, -5, 'hit:bounce', [30, 85, 40, 80], 35, { cx: 'air' })] },
-  { c: '(in air) → → + U', nm: 'Jet Rush', hits: [NS('Jet Rush 1', 'mid', 8, 5, [30, 115, 50, 125], 22), NH('Jet Rush 2', 'mid', 6, 5, 14, -6, 4, [30, 115, 50, 125], 22, { cx: 'air' })] },
-  { c: '(in air) → → + J', nm: 'Jet Heel Dive', hits: [NS('Jet Heel Dive (dive)', 'mid', 8, 12, [10, 120, 20, 100], 14, { air: 110, tr: 90 }), NH('Jet Heel Dive', 'mid', 6, 8, 14, -6, 4, [10, 120, 20, 100], 24, { cx: 'air' })] },
-  { c: '(in air) → → + K', nm: 'Air Sky Lift', hits: [NH('Air Sky Lift', 'high', 11, 8, 18, -16, 'hit:launch', [25, 110, 40, 200], 50, { cx: 'air' })] },
-  { c: '(in air) ← ← + I', nm: 'Air Typhoon Core', hits: [NS('Air Typhoon Core 1', 'mid', 16, 4, [30, 150, -110, 60], 16), NS('Air Typhoon Core 2', 'mid', 4, 4, [30, 150, -110, 60], 16), NH('Air Typhoon Core 3', 'mid', 4, 4, 16, -6, 'hit:stun', [30, 150, -110, 60], 16, { cx: 'air' })] },
-  { c: '(in air) ← ← + J', nm: 'Reverse Jet', hits: [NH('Reverse Jet', 'mid', 10, 6, 12, -6, 4, [20, 100, 45, 110], 24, { cx: 'air' })] },
-  { c: '(in air) ← → + U', nm: 'Sky Flare', hits: [NH('Sky Flare', 'high', 9, 6, 12, -6, 'hit:launch', [20, 120, 40, 220], 28, { cx: 'air' })] },
+  { c: '(in air) → → + I', nm: 'Meteor Punch', hits: [NS('Meteor Punch (dive)', 'mid', 9, 14, [30, 150, -240, 80], 30, { air: 110, tr: 130 }), NH('Meteor Punch', 'mid', 6, 9, 12, -8, 'hit:down', [30, 150, -240, 90], 38, { cx: 'air' })] },
+  { c: '(in air) ← ← + K', nm: 'Loop Boost', hits: [NS('Loop Boost (loop)', 'mid', 15, 11, [20, 130, -240, 100], 28, { air: 120, tr: 100 }), NH('Loop Boost', 'mid', 4, 11, 15, -5, 'hit:bounce', [30, 130, -240, 100], 35, { cx: 'air' })] },
+  { c: '(in air) → → + U', nm: 'Jet Rush', hits: [NS('Jet Rush 1', 'mid', 8, 5, [30, 150, -240, 125], 22), NH('Jet Rush 2', 'mid', 6, 5, 14, -6, 4, [30, 150, -240, 125], 22, { cx: 'air' })] },
+  { c: '(in air) → → + J', nm: 'Jet Heel Dive', hits: [NS('Jet Heel Dive (dive)', 'mid', 8, 12, [10, 160, -240, 100], 14, { air: 110, tr: 140 }), NH('Jet Heel Dive', 'mid', 6, 8, 14, -6, 4, [10, 160, -240, 100], 24, { cx: 'air' })] },
+  { c: '(in air) → → + K', nm: 'Air Sky Lift', hits: [NH('Air Sky Lift', 'high', 11, 8, 18, -16, 'hit:launch', [25, 130, -200, 200], 50, { cx: 'air' })] },
+  { c: '(in air) ← ← + I', nm: 'Air Typhoon Core', hits: [NS('Air Typhoon Core 1', 'mid', 16, 4, [30, 280, -240, 60], 16), NS('Air Typhoon Core 2', 'mid', 4, 4, [30, 280, -240, 60], 16), NH('Air Typhoon Core 3', 'mid', 4, 4, 16, -6, 'hit:stun', [30, 280, -240, 60], 16, { cx: 'air' })] },
+  { c: '(in air) ← ← + J', nm: 'Reverse Jet', hits: [NH('Reverse Jet', 'mid', 10, 6, 12, -6, 4, [20, 130, -240, 110], 24, { cx: 'air' })] },
+  { c: '(in air) ← → + U', nm: 'Sky Flare', hits: [NH('Sky Flare', 'high', 9, 6, 12, -6, 'hit:launch', [20, 120, -240, 220], 28, { cx: 'air' })] },
   { c: '← ← + Punch + Kick', nm: 'Lv2 Super: Magical Beam', hits: [NS('Magic Shot 1', null, 7, 7, [40, 560, 40, 125], 40, { tr: 160 }), NS('Magic Shot 2', null, 12, 7, [40, 560, 40, 125], 40), NS('Magic Shot 3', null, 12, 7, [40, 560, 40, 125], 40), NS('Magic Shot 4', null, 12, 7, [40, 560, 40, 125], 40), NH('Magical Beam', null, 12, 7, 30, -20, 'hit:down', [40, 580, 30, 130], 80)] },
   { c: '(in air) ← ← + Punch + Kick', nm: 'Lv2 Super: Magical Beam (air)', hits: [NS('Sky Beam 1', null, 7, 11, [20, 150, 40, 90], 49, { air: 60 }), NS('Sky Beam 2', null, 12, 9, [20, 150, 40, 90], 49, { air: 60 }), NS('Sky Beam 3', null, 12, 6, [20, 150, 40, 90], 49), NH('Sky Beam Finish', null, 12, 'until landing', 22, -18, 'hit:down', [20, 150, 40, 90], 98)] },
   { c: '→ → + Punch + Kick', nm: 'Lv3 Super: Gadget Full Course', hits: [NS('Full Course 1', null, 8, 6, [30, 135, 50, 125], 30, { tr: 220 }), NS('Full Course 2', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 3', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 4', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 5', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 6', null, 11, 6, [30, 135, 50, 125], 30, { g: -40, gapBs: -6 }), NS('Full Course 7', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 8', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 9', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 10', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 11', null, 11, 6, [30, 135, 50, 125], 30), NH('Grand Cyclone', null, 13, 8, 40, -40, 'hit:launch', [15, 135, 95, 140], 61)] },
@@ -446,15 +446,16 @@ const mrChainMax = f => f.kAwake > 0 ? MR.chainBoost : MR.chain;
   // the dives (Meteor Punch, Jet Heel Dive): on a hit, a guard or even a miss she springs back up into the air (and can go on), as long as the chain has room
   if (mv && (mv.id === 'mrAirDash' || mv.id === 'mrHeelDive') && !mv.mrReb && f.y < 90 && (f.mrChain || 0) < mrChainMax(f)
     && (f.hitConnected ? f.mf - (f.lastHitMf || 0) >= 3 && (f.lastResult === 'hit' || f.lastResult === 'block') : f.y < 30 && f.mf > mv.startup + 2)) {
-    mv.mrReb = true; f.y = Math.max(f.y, 10); endMove(f); f.vy = 9.5; f.vx = -f.facing * 2.2; f.airAttacked = false; }
+    mv.mrReb = true; f.y = Math.max(f.y, 10); endMove(f); f.vy = 18; f.vx = -f.facing * 2.2; f.airAttacked = false; }
   // the ground rushes (Jet Knuckle, Rocket Kick, Gatling Nail, Propeller Kick): when the blow is over, hit, guarded or missed, she springs back up into the air, ready for an air technique
   if (mv && MR_UP.has(mv.id) && f.y <= 0 && !mv.mrReb && f.mf >= (mv.startup + mv.active) && (!f.hitConnected || f.mf - (f.lastHitMf || 0) >= 3)) {
-    mv.mrReb = true; f.y = 10; endMove(f); f.vy = 10; f.vx = -f.facing * 1.8; f.airAttacked = false; f.mrChain = 0; }
+    mv.mrReb = true; f.y = 10; endMove(f); f.vy = 18; f.vx = -f.facing * 1.8; f.airAttacked = false; f.mrChain = 0; }
   return base.apply(this, arguments);
 }; }
 // an air technique ends with her still in the air: a short hover, and she may attack again until the chain's limit
 { const base = endMove; endMove = function (f) { const mv = f && f.move, r = base.apply(this, arguments);
-  if (f && f.key === 'mirai' && isSpec(f) && mv && mv.kAirTech && f.y > 0 && f.state === 'jump') { f.vx = 0; f.vy = Math.max(f.vy, 1.5); f.airAttacked = (f.mrChain || 0) >= mrChainMax(f); }
+  if (f && f.key === 'mirai' && isSpec(f) && mv && mv.kAirTech && f.y > 0 && f.state === 'jump') { f.vx = 0; f.vy = f.y < 220 ? Math.max(f.vy, 8) : Math.max(f.vy, 1.5); // (and she climbs: each air technique ends higher than it began, up to about the top of a jump)
+    f.airAttacked = (f.mrChain || 0) >= mrChainMax(f); }
   return r; }; }
 // the hearts under her life bar (called from healthBar): filled pink, filling while one comes back, gold in Full Boost
 function mrHeartRow(f, x, y, left) {
