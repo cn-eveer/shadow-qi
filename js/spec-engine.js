@@ -346,7 +346,7 @@ function specPowerMove() {
 }
 // each fighter's own power-up (on request): Kuro — his next 5 techniques are each followed by his shadow, which strikes again a moment later;
 // Tetsu — armor on every attack for 5 s; Mei — her staff reaches further for 10 s
-const SPEC_POWER = { ninja: { t: 600, shadows: 5 }, brawler: { t: 600 }, staff: { t: 600, reach: 50 } }, KSHADOW_DELAY = 10;
+const SPEC_POWER = { ninja: { t: 600 }, brawler: { t: 600 }, staff: { t: 600, reach: 50 } }, KSHADOW_DELAY = 10;
 function specPowerBurst(f) { // each one's own burst: Kuro's shadow steps out of him, Tetsu stamps a shockwave through the floor, Mei's golden cloud swirls round her
   const X = f.x, Y = GROUND - f.y;
   if (f.key === 'ninja') { puff(X, 60); puff(X - f.facing * 30, 60); f.kShadowTrail = Array.from({ length: KSHADOW_DELAY + 1 }, () => ({ x: X - f.facing * 8, y: f.y, pose: { ...f.pose }, hu: f.hipUp })); sfx('clone'); }
@@ -354,16 +354,16 @@ function specPowerBurst(f) { // each one's own burst: Kuro's shadow steps out of
   if (f.key === 'staff') for (let i = 0; i < 16; i++) { const an = i / 16 * Math.PI * 2; parts.push({ type: 'smoke', x: X + Math.cos(an) * 50, y: Y - 20 + Math.sin(an) * 14, vx: -Math.sin(an) * 2, vy: -0.6, r: rnd(8, 13), vr: 0.3, life: 28, max: 28, col: '255,236,180' }); }
 }
 function specPowerOn(f) { const P = SPEC_POWER[f.key] || { t: KAWAKE }; f.kAwake = f.kAwakeMax = P.t; f.kShadowN = P.shadows || 0; }
-// Kuro's shadow (the power-up): a technique started while it's on is repeated by his DOUBLE, KSHADOW_DELAY frames behind him. The double stands a little in front of where he was,
+// Kuro's shadow (the power-up, 10 s): EVERY attack he starts while it lasts — normals, strings, techniques, air moves (not the supers, grabs or the power-up itself) — is repeated by his DOUBLE, KSHADOW_DELAY frames behind him. The double stands a little in front of where he was,
 // repeats his every move and has a hit box of its own: the box of that frame of the technique, put where the double is. It lands (or is guarded, or misses) on its own — whether or not
 // the real blow did — at half damage. When the real blow has already landed or been guarded, the double's is just an extra hit: it never launches, bounces, lifts or knocks down and it
 // leaves the juggle as the real hit left it; when the real blow missed and the double's connects, it is a real hit.
 const KCLONE_DX = 46; // (how far in front of his own position the double stands)
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
-  if (f.key === 'ninja' && isSpec(f) && f.kShadowN > 0 && f.move && !f.move.normal && !f.move.super && !f.move.kPower && !f.move.inString) { f.move.kShadow = true; f.kc = { mv: f.move, snaps: [], hitCount: 0, lastHitMf: -99, hc: false }; if (--f.kShadowN <= 0) f.kShadowLast = true; }
+  if (f.key === 'ninja' && isSpec(f) && f.kAwake > 0 && f.move && f.state === 'attack' && !f.move.super && !f.move.kPower && !f.move.grab && !f.move.kGrab && !f.move.kuroParry && f.move.id !== 'kuroParry') { f.move.kShadow = true; (f.kcs = f.kcs || []).push({ mv: f.move, snaps: [], hitCount: 0, lastHitMf: -99, hc: false }); } // (each attack has its own double: they overlap when the next one starts before the last one's double is through)
   return r; }; }
-function kuroCloneStrike(f, o, s) { // the double's blow this frame: f's own attack fields are swapped for the double's, the real hit test runs, and everything is put back
-  const kc = f.kc, keep = { x: f.x, y: f.y, animDX: f.animDX, facing: f.facing, pose: f.pose, hipUp: f.hipUp, mf: f.mf, move: f.move, state: f.state, hitCount: f.hitCount, lastHitMf: f.lastHitMf, hitConnected: f.hitConnected, lastResult: f.lastResult, vx: f.vx, vy: f.vy, hidden: f.hidden };
+function kuroCloneStrike(f, o, s, kc) { // the double's blow this frame: f's own attack fields are swapped for the double's, the real hit test runs, and everything is put back
+  const keep = { x: f.x, y: f.y, animDX: f.animDX, facing: f.facing, pose: f.pose, hipUp: f.hipUp, mf: f.mf, move: f.move, state: f.state, hitCount: f.hitCount, lastHitMf: f.lastHitMf, hitConnected: f.hitConnected, lastResult: f.lastResult, vx: f.vx, vy: f.vy, hidden: f.hidden };
   Object.assign(f, { x: clamp(s.x + s.facing * KCLONE_DX, WALL_L, WALL_R), y: s.y, animDX: s.ax, facing: s.facing, pose: s.pose, hipUp: s.hu, mf: s.mf, move: s.mv, state: 'attack', hitCount: kc.hitCount, lastHitMf: kc.lastHitMf, hitConnected: kc.hc, hidden: false });
   f.kcNow = true; try { checkHits(f, o); } finally { f.kcNow = false;
     kc.hitCount = f.hitCount; kc.lastHitMf = f.lastHitMf; kc.hc = f.hitConnected; if (f.hitConnected && !keep.hitConnected) f.kCloneHitT = game.frame;
@@ -380,17 +380,17 @@ function kuroCloneStrike(f, o, s) { // the double's blow this frame: f's own att
     const r1 = base.apply(this, arguments); if (r1) parts.push({ type: 'ering', x: d.x, y: GROUND - d.y - 80, r: 6, vr: 7, life: 14, max: 14, col: '120,80,200' }); return r1; }
   return base.apply(this, arguments); }; }
 { const base = update; update = function (f) { const r = base.apply(this, arguments);
-  if (f && f.key === 'ninja' && isSpec(f)) { const o = other(f), kc = f.kc;
-    if (kc) { const att = f.state === 'attack' && f.move === kc.mv;
+  if (f && f.key === 'ninja' && isSpec(f)) { const o = other(f);
+    if (f.kcs && f.kcs.length) f.kcs = f.kcs.filter(kc => { const att = f.state === 'attack' && f.move === kc.mv;
       kc.snaps.push({ mf: att ? f.mf : null, mv: att ? { ...f.move } : null, x: f.x, y: f.y, ax: f.animDX || 0, facing: f.facing, pose: { ...f.pose }, hu: f.hipUp }); // (what he does this frame: the double does it KSHADOW_DELAY frames later)
       if (kc.snaps.length > KSHADOW_DELAY + 1) kc.snaps.shift();
       const s = kc.snaps.length > KSHADOW_DELAY ? kc.snaps[0] : null;
-      if (s && s.mf != null && o && !o.ko && o.state !== 'down' && o.state !== 'getup' && o.state !== 'ko') kuroCloneStrike(f, o, s);
-      if (!att && !kc.snaps.some(q => q.mf != null)) f.kc = null; }
-    const on = f.kShadowN > 0 || f.kShadowLast || f.kc;
+      if (s && s.mf != null && o && !o.ko && o.state !== 'down' && o.state !== 'getup' && o.state !== 'ko') kuroCloneStrike(f, o, s, kc);
+      return att || kc.snaps.some(q => q.mf != null); });
+    const on = f.kAwake > 0 || (f.kcs && f.kcs.length);
     if (on) { (f.kShadowTrail = f.kShadowTrail || []).push({ x: f.x + (f.animDX || 0) - f.facing * 8, y: f.y, pose: { ...f.pose }, hu: f.hipUp }); if (f.kShadowTrail.length > KSHADOW_DELAY + 1) f.kShadowTrail.shift(); }
     else if (f.kShadowTrail && f.kShadowTrail.length) { f.kShadowTrail.shift(); if (!f.kShadowTrail.length) f.kShadowTrail = null; }
-    if (f.kShadowLast && !f.kc && !(f.state === 'attack' && f.move && f.move.kShadow)) { f.kShadowLast = false; f.kAwake = 0; } } // (the fifth shadow done: the power-up ends)
+    } // (the power-up simply runs out after its 10 s)
   return r; }; }
 { const base = drawFighter; drawFighter = function (f) {
   if (f && f.kShadowTrail && f.kShadowTrail.length && !f.hidden) { const p0 = f.kShadowTrail[0], fr = (KCLONE_DX + 8) * f.facing, p = { ...p0, x: p0.x + fr }, hot = f.kCloneHitT && game.frame - f.kCloneHitT < 8; // (the double, a few frames behind him, a little in front: it flares as it strikes)

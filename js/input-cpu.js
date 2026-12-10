@@ -521,7 +521,7 @@ class CPU {
       // the power-up with a spare bar (not enough for Lv2 yet; usually it saves on for the supers), never while they're attacking or close enough to hit him first
       // (the power-up takes 40 frames and a hit cancels it: only from far away with nothing coming, or while they're down)
       if (f.meter >= 100 && f.meter < 200 && !(f.kAwake > 0) && ((dist > 220 && !['attack', 'dash', 'jump'].includes(o.state) && !projs.some(q => q.owner === o)) || o.state === 'down') && r < 0.12) return { btn: 'hp', sup: true };
-      if (f.key === 'ninja' && f.kShadowN > 0 && dist < 320 && r < 0.45) { const T = specTechs(f).filter(c => !c.cost && c.reach + 22 >= dist); if (T.length) return { ...T[Math.random() * T.length | 0].inp }; } // (powered up: each technique brings a shadow's second hit)
+      if (f.key === 'ninja' && f.kAwake > 0 && dist < 320 && r < 0.45) { const T = specTechs(f).filter(c => !c.cost && c.reach + 22 >= dist); if (T.length) return { ...T[Math.random() * T.length | 0].inp }; } // (powered up: each technique brings a shadow's second hit)
       if (f.key === 'brawler' && f.kAwake > 0) { // (powered up: armor on every attack — he walks through their pokes)
         if (dist > 150) return r < 0.5 ? { dash: 1 } : r < 0.7 ? { btn: 'lp', ff: true } : { walk: 1 };
         const own = cpuStrings(f); if (r < 0.5 && own.length) { const q = own[Math.random() * own.length | 0]; return { btn: q.start.btn, chain: q.toks.slice() }; }

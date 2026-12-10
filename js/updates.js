@@ -4,6 +4,13 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.9', date: '2026-12-10', notes: [
+    { g: 'クロ：パワーアップ（影分身）', items: [
+      '分身が必殺技だけでなく、すべての攻撃を繰り返すように：通常技（U・I・J・K・しゃがみ・空中）、連携（U,U,U など）、必殺技のどれも、出した10フレーム後に分身が同じ技を出す（自分の判定・ダメージは本体の半分は今まで通り）',
+      '回数制限（必殺技5回）をやめて、パワーアップの10秒間ずっと続くように（ゲージ表示は残り時間）。続けて技を出した時は分身も重なって動く',
+      '超必殺技・投げ・パワーアップ自身・パリィは分身なし。クロのCPUも、パワーアップ中は技を出す回数が増える'
+    ] }
+  ] },
   { v: '1.7.8', date: '2026-12-10', notes: [
     { g: 'クロ：パワーアップ（影分身）', items: [
       '分身が自分の攻撃判定を持つように：クロが技を出した10フレーム後に、分身が同じ動きでその技をもう一度出す。分身は少し前に立っていて、その位置の判定で当たる（当たる・ガードされる・空振りが、本体とは別に決まる）。ダメージは本体の半分',

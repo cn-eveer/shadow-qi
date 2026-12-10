@@ -31,7 +31,7 @@ function normalPushPx(a, mv) {
 // At the wall the push goes to the attacker instead (wallPush), as before.
 const PUSH_HOLD = 40;
 { const base = applyHit; applyHit = function (a, d, h) {
-    const mv = a && a.state === 'attack' && a.move; let px = 0, kFar = false;
+    const mv = a && a.state === 'attack' && a.move && !a.kcNow; let px = 0, kFar = false; // (not for Kuro's double: its blow takes whatever the real one did)
     if (mv && mv.normal && !mv.air && !mv.jug && !mv.super && !mv.grab && h && !h.grab && !h.superHit && !h.juggle && !h.launch && !h.bounce && !h.stunT && a.y <= 0 && d.y <= 0 && d.state !== 'knock' && !d.juggle && !(mv.stance === 'c' || mv.crouch) && mv.str === 1) { // (only against someone on the ground: a hit on a juggled opponent stays what it was)
       if (mv.kind === 'p' && h.kd && !h.proj) { h = { ...h, kd: false }; arguments[2] = h; } // I: never a knockdown — it is the big push instead (see NORMAL_PUSH p1s)
       else if (mv.kind === 'k' && !mv.inString && !mv.chainDepth && K_KD.has(a.key)) { h = { ...h, kd: true, kdVx: Math.max(h.kdVx || 0, K_FAR_VX), kdVy: h.kdVy || 8.5, bpush: K_FAR_PX / 5 / (a.ch.pushMul || 1) }; arguments[2] = h; kFar = true; } // K: knocks down, and far
