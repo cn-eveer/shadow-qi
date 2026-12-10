@@ -21896,6 +21896,7 @@ const NORMAL_PUSH = {
 };
 const K_KD = new Set(['ninja', 'brawler', 'staff', 'paladin', 'kappa', 'salary']); // (fighters whose single standing K now knocks down; Kuro, Tetsu and the Staff fighter keep K as the string starter — K, K — whose second hit is the knockdown, and it is flung just as far)
 const K_FAR_VX = 11; // (knockdown speed: about 3x the usual 4)
+const K_FAR_PX = 235; // (and a guarded K pushes just as far: slide = 5 x speed)
 const PUSH_PX = 15; // (a push of 1 slides them about 15 px: velocity 3 that fades by a fifth each frame)
 function normalPushPx(a, mv) {
   const row = NORMAL_PUSH[a.key]; if (!row) return 0;
@@ -21909,16 +21910,20 @@ function normalPushPx(a, mv) {
 // At the wall the push goes to the attacker instead (wallPush), as before.
 const PUSH_HOLD = 40;
 { const base = applyHit; applyHit = function (a, d, h) {
-    const mv = a && a.state === 'attack' && a.move; let px = 0;
+    const mv = a && a.state === 'attack' && a.move; let px = 0, kFar = false;
     if (mv && mv.normal && !mv.air && !mv.jug && !mv.super && !mv.grab && h && !h.grab && !h.superHit && !h.juggle && !h.launch && !h.bounce && !h.stunT && a.y <= 0 && d.y <= 0 && d.state !== 'knock' && !d.juggle && !(mv.stance === 'c' || mv.crouch) && mv.str === 1) { // (only against someone on the ground: a hit on a juggled opponent stays what it was)
       if (mv.kind === 'p' && h.kd && !h.proj) { h = { ...h, kd: false }; arguments[2] = h; } // I: never a knockdown — it is the big push instead (see NORMAL_PUSH p1s)
-      else if (mv.kind === 'k' && !mv.inString && !mv.chainDepth && K_KD.has(a.key)) { h = { ...h, kd: true, kdVx: Math.max(h.kdVx || 0, K_FAR_VX), kdVy: h.kdVy || 8.5 }; arguments[2] = h; } // K: knocks down, and far
+      else if (mv.kind === 'k' && !mv.inString && !mv.chainDepth && K_KD.has(a.key)) { h = { ...h, kd: true, kdVx: Math.max(h.kdVx || 0, K_FAR_VX), kdVy: h.kdVy || 8.5, bpush: K_FAR_PX / 5 / (a.ch.pushMul || 1) }; arguments[2] = h; kFar = true; } // K: knocks down, and far
     }
     if (mv && mv.normal && !mv.air && !mv.jug && !mv.super && !mv.grab && h && !h.proj && !h.kd && !h.launch && !h.bounce && !h.juggle && !h.stunT && !h.grab && !h.superHit && a.y <= 0) {
       px = normalPushPx(a, mv);
-      if (px) { const u = px / PUSH_PX / (a.ch.pushMul || 1); h = { ...h, push: u, bpush: u }; arguments[2] = h; }
+      if (px) { const u = px / PUSH_PX / (a.ch.pushMul || 1); h = { ...h, push: u, bpush: u * 3 }; arguments[2] = h; } // (a hit slides them 3 x push, a guard slides them bpush: x3 so a guarded blow pushes exactly as far as a hit)
     }
     const dist0 = Math.abs(d.x - a.x), r = base.apply(this, arguments);
+    if ((px || kFar) && r === 'block' && d.state === 'blockstun' && !h.proj) { // (guard: the block stun is short and the slide stops with it, so pick the speed that covers the same distance as the hit would — slide in n frames = speed x (1 - 0.8^n) / 0.2)
+      const side = Math.sign(d.x - a.x) || a.facing, n = Math.max(1, d.stun | 0);
+      d.vx = side * Math.min(80, (kFar ? K_FAR_PX : px) * 0.2 / (1 - Math.pow(0.8, n))); wallPush(a, d, side);
+    }
     if (px && (r === 'hit' || r === 'block') && isSpec(a) && a.kb) { // (the special-move engine halves the wall push-back: for normals the attacker takes the whole of what the wall wouldn't)
       const side = Math.sign(d.x - a.x) || a.facing, v = Math.abs(d.vx), room = side > 0 ? WALL_R - d.x : d.x - WALL_L, lost = clamp(1 - room / (v / 0.2), 0, 1);
       if (v && lost > 0) a.kb = -side * v * lost;
@@ -22181,10 +22186,16 @@ const KURO_TRADE_P = { easy: 0.15, medium: 0.4, hard: 0.6, hell: 0.75 }, KURO_PO
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.7', date: '2026-12-10', notes: [
+    { g: '通常技のガード時の押し', items: [
+      'ガードした時も、ヒットした時と同じ距離だけ相手を押し離すように。I は約90px、K は約235px、U・J・↓ 通常技も技ごとのヒット時の押し量と同じ（今まではガードの方が短く止まっていた：ガード硬直が短く、その間に滑り切れなかったため）',
+      '壁際でガードされた時も、押し切れなかった分だけ攻撃側が下がる'
+    ] }
+  ] },
   { v: '1.7.6', date: '2026-12-10', notes: [
     { g: '通常技 I・K', items: [
       'I（立ち強パンチ）：誰が使ってもダウンはせず、大きく押し飛ばす（ヒットで約90px、ガードでも同じだけ離れる）。クロ・テツの I,I の2発目に付いていたダウンも無くした',
-      'K（立ち強キック）：クロ・テツ・スタッフ・パラディン・カッパ・サラリーマンは、1発当たると必ずダウンして遠くまで飛ぶ（約250px）。連続技の途中の空中の相手や、浮いている相手に当てた時は今まで通り',
+      'K（立ち強キック）：クロ・テツ・スタッフ・パラディン・カッパ・サラリーマンは、1発当たると必ずダウンして遠くまで飛ぶ（約235px）。連続技の途中の空中の相手や、浮いている相手に当てた時は今まで通り',
       'クロ・テツの K,K の連携は、1発目でダウンするため繋がらなくなった（K,K の2発目だけが飛ばす技ではなくなった）。それに合わせて、カウンターのKから繋ぐコンボ見本（クロ・テツ）の2本を外した',
       'ガンマン・サイキックは弾が主体の技なので、I・K は今回は変更なし。ホーエンのゴーレムの攻撃も変更なし'
     ] }
