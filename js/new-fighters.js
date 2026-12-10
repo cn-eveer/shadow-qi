@@ -409,7 +409,7 @@ CHARS.mirai.takeMul = 1000 / 850;
 // 6.5 s each (3.5 s in Full Boost), and only while she is not being attacked: a hit or a guard stops the clock for a second.
 // In the air she steers with ← → at all times (no battery, no air dash). Full Boost (20 s): her jump runs ×1.35 as far and ×1.15 as high, and the hearts come back twice as fast.
 // An air technique leaves her in the air: up to three in one jump (four in Full Boost), each one cancelling on hit into the next (→ → + I, → → + U, ← ← + J …).
-const MR = { heal: 390, healBoost: 210, hurtHold: 60, barT: 12, chain: 3, chainBoost: 4, jx: 1.35, jv: 1.15, jx0: CHARS.mirai.jumpX, jv0: CHARS.mirai.jumpV };
+const MR = { dmg: 1.5, heal: 390, healBoost: 210, hurtHold: 60, barT: 12, chain: 3, chainBoost: 4, jx: 1.35, jv: 1.15, jx0: CHARS.mirai.jumpX, jv0: CHARS.mirai.jumpV };
 const mrChainMax = f => f.kAwake > 0 ? MR.chainBoost : MR.chain;
 { const base = applyHit; applyHit = function (a, d, h) {
   if (d && d.key === 'mirai' && isSpec(d) && a && a !== d && h && game.phase === 'fight' && d.state === 'attack' && d.move && d.y > 0 && !d.move.super && !d.move.kTackle && !d.move.kGrab && !h.grab && !h.superHit && !(a.move && a.move.kGrab)) {
@@ -419,6 +419,7 @@ const mrChainMax = f => f.kAwake > 0 ? MR.chainBoost : MR.chain;
       for (let i = 0; i < 10; i++) parts.push({ type: 'spark', x: d.x + rnd(-24, 24), y: GROUND - d.y - rnd(30, 120), vx: rnd(-3, 3), vy: rnd(-3, 2), life: 16, max: 16, col: '255,150,225' });
       return null; }
   }
+  if (a && a.key === 'mirai' && isSpec(a) && h && h.dmg && MR.dmg !== 1) arguments[2] = h = { ...h, dmg: Math.round(h.dmg * MR.dmg) }; // (her blows hit harder)
   const r = base.apply(this, arguments);
   if (d && d.key === 'mirai' && isSpec(d) && (r === 'hit' || r === 'block')) d.mrHurtT = MR.hurtHold;
   return r; }; }
