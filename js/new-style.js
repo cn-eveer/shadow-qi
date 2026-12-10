@@ -89,7 +89,7 @@ function nsKaguraFX(f) {
 { const base = drawFighter; drawFighter = function (f) {
     const r = base.apply(this, arguments);
     if (f && !f.hidden && isSpec(f) && game.phase !== 'menu') {
-      if (f.key === 'kagu') { if (f.state === 'attack' && f.move) nsKaguraFX(f); if (game.phase === 'fight' && !f.ko && game.mode !== 'opening') kgLights(f);
+      if (f.key === 'kagu') { if (f.state === 'attack' && f.move) nsKaguraFX(f); if (game.phase === 'fight' && !f.ko && game.mode !== 'opening') { if (f.kgIgnT > 0) kgIgnite(f); else if (f.kgFlame) kgBlaze(f); }
         if (f.kAwake > 0 && globalT % 5 === 0 && !f.ko) parts.push({ type: 'aura', x: f.x + vrnd(-22, 22), y: GROUND - f.y - vrnd(10, 120), vx: vrnd(-0.4, 0.4), vy: -vrnd(1, 2.4), life: 24, max: 24, r: vrnd(1.4, 2.6), col: NS_FIRE(f)[1] }); }
       else if (f.key === 'mirai' && game.phase === 'fight' && !f.ko && game.mode !== 'opening') { mrLights(f);
         if (f.mDash > 0 && globalT % 2 === 0) parts.push({ type: 'aura', x: f.x - f.facing * vrnd(20, 40), y: GROUND - f.y - vrnd(50, 110), vx: -f.facing * vrnd(1, 3), vy: vrnd(-0.4, 0.4), life: 14, max: 14, r: vrnd(1.6, 3), col: '255,190,90' }); }
@@ -178,9 +178,9 @@ const kgSword = (a, h) => { const mv = a && a.state === 'attack' && a.move; retu
     return r; }; }
 function kgFlush(a) { const e = a.kgEcho; if (!e) return; a.kgEcho = null; if (e.d.ko || e.d.hp <= 0) return; while (e.left-- > 0) applyHit(a, e.d, { ...e.h, dmg: e.left === 0 ? e.last : e.h.dmg, kgEchoEnd: e.left === 0, hitstop: 0 }, ...e.rest); }
 function kgCount(a, mv) { const R = MH_RULE[a.key]; a.kgHits = (a.kgHits || 0) + 1; a.kgHitT = 14;
-  if (a.kgHits >= R.need) { a.kgFlame = true; a.kgHits = R.need; if (mv) mv.kgLit = true;
+  if (a.kgHits >= R.need) { if (!a.kgFlame && a.key === 'kagu') a.kgIgnT = 26; a.kgFlame = true; a.kgHits = R.need; if (mv) mv.kgLit = true;
     if (a.key === 'mirai') { popText(a.x, GROUND - a.y - 205, L('SPARK HEART!', 'スパークハート！'), '255,130,220'); sfx('orb'); } else { popText(a.x, GROUND - a.y - 205, L('BLADE ABLAZE!', '炎刀！'), '255,150,50'); sfx('flame'); } } }
-{ const base = update; update = function (f, o, inp) { if (f && MH_MULTI[f.key]) { if (f.kgHitT > 0) f.kgHitT--; if (f.kgOutT > 0) f.kgOutT--; if (f.kgBurst && --f.kgBurst.t <= 0) f.kgBurst = null;
+{ const base = update; update = function (f, o, inp) { if (f && MH_MULTI[f.key]) { if (f.kgHitT > 0) f.kgHitT--; if (f.kgIgnT > 0) f.kgIgnT--; if (f.kgOutT > 0) f.kgOutT--; if (f.kgBurst && --f.kgBurst.t <= 0) f.kgBurst = null;
     if (f.kgBuf && !f.kgEcho) { const mb = f.state === 'attack' && f.move; // (a cancel pressed while the cut was still landing: it fires as soon as the last hit has)
       if (!mb || --f.kgBufT <= 0) f.kgBuf = null; else if (!(mb.kgMulti && f.hitCount >= 1 && f.hitCount < mb.multi && f.mf - f.lastHitMf <= mb.interval)) { const m0 = f.move, s0 = f.serial; runMove(f, o, f.kgBuf); if (f.move !== m0 || f.serial !== s0) { f.kgBuf = null; return; } } } // (it is tried every frame until it takes — a launcher's juggle starts a few frames after its last hit — for up to 10 frames)
     const e = f.kgEcho; if (e && (f.state !== 'attack' || f.move !== e.mv || e.d.ko)) { kgFlush(f); f.kgBuf = null; }
@@ -189,14 +189,20 @@ function kgCount(a, mv) { const R = MH_RULE[a.key]; a.kgHits = (a.kgHits || 0) +
     return base.apply(this, arguments); }; }
 // (a cancel pressed while the cut's later hits are still landing waits for the last of them)
 { const base = kuroCancel; kuroCancel = function (f, o, inp) { if (f && MH_MULTI[f.key] && f.kgEcho && f.move === f.kgEcho.mv) { f.kgBuf = { ...inp }; f.kgBufT = 14; return false; } return base.apply(this, arguments); }; }
-// the three lights at his feet: one for each hit landed; all three blaze while the katana is engulfed
-function kgLights(f) { const cols = NS_FIRE(f), n = f.kgFlame ? 3 : Math.min(3, f.kgHits || 0), y = GROUND + 15, t = globalT;
-  ctx.save();
-  for (let i = 0; i < 3; i++) { const x = f.x + (i - 1) * 15, on = i < n, pop = on && i === n - 1 && f.kgHitT > 0 ? 1 + f.kgHitT / 14 : 1;
-    ctx.fillStyle = on ? `rgba(${cols[2]},.95)` : 'rgba(20,16,24,.6)'; ctx.strokeStyle = on ? `rgba(${cols[1]},.95)` : 'rgba(255,255,255,.28)'; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    if (on) nsTongue(x, y - 1, (f.kgFlame ? 7 : 5) * pop, (f.kgFlame ? 20 + 5 * Math.sin(t * 0.3 + i * 2) : 11) * pop, cols, 0.95, i + 1); }
+// the blade lights itself: nothing to read off a gauge. Each hit landed warms the blade a little more (see kgBlade); at the third it bursts into flame on its own (kgIgnite),
+// and while it burns Kagura stands in a carpet of fire with embers rising off her (kgBlaze)
+function kgIgnite(f) { const q = 1 - f.kgIgnT / 26, cols = NS_FIRE(f), x = f.x, y = GROUND - f.y - 70 * (f.ch.scale || 1);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const r = 30 + 150 * q, a = 1 - q; ctx.strokeStyle = `rgba(255,196,64,${a})`; ctx.lineWidth = 7 * a + 1; ctx.beginPath(); ctx.ellipse(x, GROUND + 6, r, r * 0.3, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = `rgba(255,38,92,${a * 0.8})`; ctx.lineWidth = 4 * a + 1; ctx.beginPath(); ctx.ellipse(x, GROUND + 6, r * 0.65, r * 0.2, 0, 0, Math.PI * 2); ctx.stroke();
+  const g = ctx.createRadialGradient(x, y, 4, x, y, 90 * (0.4 + q)); g.addColorStop(0, `rgba(255,255,255,${0.6 * a})`); g.addColorStop(0.4, `rgba(255,190,70,${0.4 * a})`); g.addColorStop(1, 'rgba(255,60,90,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 90, 0, Math.PI * 2); ctx.fill();
+  for (let i = -4; i <= 4; i++) nsTongue(x + i * 17 * (0.4 + q), GROUND + 6, 8, (60 + 24 * Math.sin(i * 1.9)) * (1 - q * 0.5) * Math.min(1, q * 6 + 0.3), cols, a, i + 6);
   ctx.restore(); }
+function kgBlaze(f) { const cols = NS_FIRE(f), t = globalT, x = f.x, y = GROUND + 8;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = -3; i <= 3; i++) nsTongue(x + i * 15, y, 6, 12 + 11 * Math.sin(t * 0.32 + i * 1.7) ** 2, cols, 0.7, i + 4);
+  ctx.restore();
+  if (t % 3 === 0 && !f.ko) parts.push({ type: 'aura', x: f.x + vrnd(-24, 24), y: GROUND - f.y - vrnd(10, 130), vx: vrnd(-0.4, 0.4), vy: -vrnd(1.2, 2.6), life: 22, max: 22, r: vrnd(2, 4.5), col: Math.random() < 0.5 ? '255,196,64' : '255,60,90' }); }
 // Mirai's Spark Heart: three hearts at her feet, one for each hit landed; all three glow while the next gadget is charged. When it lands, a big heart bursts from the one it touches.
 function nsHeart(x, y, r, up) { ctx.beginPath(); for (let i = 0; i <= 28; i++) { const t = i / 28 * Math.PI * 2, px = 16 * Math.pow(Math.sin(t), 3), py = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); if (i) ctx.lineTo(x + px * r / 16, y - up * py * r / 16); else ctx.moveTo(x + px * r / 16, y - up * py * r / 16); } ctx.closePath(); }
 function mrLights(f) { const n = f.kgFlame ? 3 : Math.min(3, f.kgHits || 0), y = GROUND - f.y - 172 * (f.ch.scale || 1), t = globalT; ctx.save(); // (three hearts over her head)

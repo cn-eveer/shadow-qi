@@ -13,7 +13,7 @@ const { chromium } = require('playwright'); const path = require('path');
       if (only != null && mi !== only) return;
       const cand = [];
       for (let seed = 1; seed <= seeds; seed++) {
-        opPrepMatch({ a: m.a, b: m.b, seed, from: 0, hp: m.hp }); const rec = []; let ko = -1;
+        opPrepMatch({ a: m.a, b: m.b, seed, from: 0, hp: m.hp, pas: m.pas }); const rec = []; let ko = -1;
         for (let n = 0; n < 900; n++) {
           if (game.phase !== 'fight' && game.phase !== 'ko') break;
           opSim(); const [x, y] = fighters;
@@ -28,7 +28,7 @@ const { chromium } = require('playwright'); const path = require('path');
           const koIn = ko >= s && ko < s + len, koGood = ko >= s + len - 90 && ko <= s + len - 25;
           if (!m.fin && (koIn || w.some(r => r.ph === 'ko'))) continue; // only the finale may end in a K.O.
           if (m.fin && !koGood) continue;
-          let score = (d0 + d1) / 12 + 6 * Math.min(cmax, 8) + 25 * Math.min(sup, 2) + 2.5 * Math.min(mv.size, 14) + (d0 > 0 && d1 > 0 ? 22 : 0) - 0.35 * idle - s / 40;
+          let score = (d0 + d1) / 12 + 6 * Math.min(cmax, 8) + 25 * Math.min(sup, 2) + 2.5 * Math.min(mv.size, 14) + ((m.pas ? d1 > 0 : d0 > 0 && d1 > 0) ? 22 : 0) - 0.35 * idle - s / 40;
           if (!best || score > best.score) best = { seed, from: s, score: Math.round(score), dmg: [d0, d1], combo: cmax, sup, moves: mv.size, idle, ko };
         }
         if (best) cand.push(best);

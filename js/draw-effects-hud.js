@@ -529,6 +529,12 @@ function drawAnnounce() {
   ctx.fillStyle = g; ctx.fillText(txt, 0, 0);
   ctx.restore();
 }
+let SUPER_JA_UP = null;
+function superJa(name) { // a super's banner in Japanese: the hand-written table first, then the move's own Japanese name (the banner's English is the move name in capitals)
+  if (JA_SUPER[name]) return JA_SUPER[name];
+  if (!SUPER_JA_UP) { SUPER_JA_UP = {}; for (const [k, v] of Object.entries(LABEL_JA)) { const u = k.toUpperCase(); if (!SUPER_JA_UP[u]) SUPER_JA_UP[u] = v; } }
+  return SUPER_JA_UP[name] || name;
+}
 function drawSuperFX(front) {
   const sf = game.superFlash, f = sf.f, t = (sf.max || 45) - sf.t;
   if (!front) {
@@ -545,7 +551,7 @@ function drawSuperFX(front) {
   ctx.beginPath(); ctx.moveTo(0, 168); ctx.lineTo(W, 150); ctx.lineTo(W, 206); ctx.lineTo(0, 224); ctx.closePath(); ctx.fill();
   ctx.font = `38px ${HUD}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const slide = (1 - Math.min(1, t / 10)) * 220 * (f.side === 0 ? -1 : 1);
-  ctx.fillText(L(sf.name, JA_SUPER[sf.name] || sf.name), W / 2 + slide, 188);
+  ctx.fillText(L(sf.name, superJa(sf.name)), W / 2 + slide, 188);
   ctx.restore();
 }
 function drawPreview() {

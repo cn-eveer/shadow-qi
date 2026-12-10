@@ -54,7 +54,7 @@ function kgBlade(f, o) {
   if (o.flash) return null;
   if (!f) return o.armed ? { th: nfRad(28), k: 1, es: -1, fire: NF.openingFlame } : null;
   if (f.key !== 'kagu') return null;
-  const pw = f.kAwake > 0, eng = !!f.kgFlame || !!(f.state === 'attack' && f.move && f.move.kgFlamed), fm = eng ? 1.7 : 1; // (eng: the katana is engulfed — see the flame rule in new-style.js)
+  const pw = f.kAwake > 0, eng = !!f.kgFlame || !!(f.state === 'attack' && f.move && f.move.kgFlamed), fm = eng ? 1.7 : 1 + 0.18 * (f.kgHits || 0); // (each hit landed warms the blade; eng: the katana is engulfed — see the flame rule in new-style.js)
   if (f.state === 'guard' || f.state === 'blockstun') return { th: nfRad(82), k: 1, es: 1, fire: eng ? 1.9 : pw ? 1.2 : 0.3, eng };
   if (f.state === 'win') return { th: nfRad(-34), k: 1, es: -1, fire: 0.5 };
   const A = nfAct(f);
@@ -105,12 +105,16 @@ function kgKatana(h, B, c) { // the katana in hand: wrapped hilt, guard, collar,
     for (let i = 0; i < 7; i++) { const q = 0.16 + i * 0.125, p = cen(q), hgt = (6 + 8 * nfFlick(t, i)) * fl, bx = -nx, by = -ny; // tongues off the back of the blade
       ctx.fillStyle = `rgba(${i % 2 ? body : rim},.5)`; ctx.beginPath(); ctx.moveTo(p[0] - dx * 3.4, p[1] - dy * 3.4); ctx.quadraticCurveTo(p[0] + bx * hgt * 0.5 - dx * 5, p[1] + by * hgt * 0.5 - dy * 5 + hgt * 0.25, p[0] + bx * hgt - dx * 7, p[1] + by * hgt - dy * 7 + hgt * 0.5); ctx.quadraticCurveTo(p[0] + bx * hgt * 0.4 + dx * 3, p[1] + by * hgt * 0.4 + dy * 3, p[0] + dx * 3.4, p[1] + dy * 3.4); ctx.closePath(); ctx.fill(); }
     dot(tip, 3.2 * fl, `rgba(${core},.8)`); ctx.restore(); }
-  if (B.eng) { const [rim, body] = kgFire(c), t = globalT; ctx.save(); ctx.globalCompositeOperation = 'lighter'; // engulfed: the whole blade wrapped in flame, tongues off both sides
-    seg(cen(0.04), cen(1), 16, `rgba(${rim},.16)`);
-    for (let i = 0; i < 9; i++) { const q = 0.08 + i * 0.11, p = cen(q), sd = i % 2 ? 1 : -1, hgt = 12 + 12 * nfFlick(t * 1.3, i + 3);
-      ctx.fillStyle = `rgba(${i % 3 ? body : rim},.42)`; ctx.beginPath(); ctx.moveTo(p[0] - dx * 5, p[1] - dy * 5);
-      ctx.quadraticCurveTo(p[0] + nx * sd * hgt * 0.7 - dx * 4, p[1] + ny * sd * hgt * 0.7 - dy * 4 + hgt * 0.3, p[0] + nx * sd * hgt * 0.5 - dx * 12, p[1] + ny * sd * hgt * 0.5 - dy * 12 + hgt * 0.9);
+  if (B.eng) { const t = globalT, blue = /^#[0-6]/.test(c.flame || '#f'), rim = blue ? '120,110,255' : '255,38,92', body = blue ? '150,220,255' : '255,196,64', core = '255,255,255'; // engulfed: a look of its own — crimson and gold, a white core, flame wrapping the blade, a fireball at the tip (the plain fire is orange)
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    seg(cen(0.04), cen(1), 20, `rgba(${rim},.2)`); seg(cen(0.04), cen(1), 9, `rgba(${body},.45)`); seg(cen(0.06), cen(1), 2.6, `rgba(${core},.95)`);
+    for (const ph of [0, Math.PI]) { ctx.strokeStyle = `rgba(${ph ? rim : body},.75)`; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.beginPath(); // two ribbons of flame winding round the blade
+      for (let i = 0; i <= 14; i++) { const q = 0.06 + i * 0.066, p = cen(q), w = Math.sin(q * 15 - t * 0.5 + ph) * (7 + 3 * q), x = p[0] + nx * w, y = p[1] + ny * w; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); }
+    for (let i = 0; i < 11; i++) { const q = 0.06 + i * 0.09, p = cen(q), sd = i % 2 ? 1 : -1, hgt = 16 + 16 * nfFlick(t * 1.4, i + 3);
+      ctx.fillStyle = `rgba(${i % 3 ? body : rim},.5)`; ctx.beginPath(); ctx.moveTo(p[0] - dx * 5, p[1] - dy * 5);
+      ctx.quadraticCurveTo(p[0] + nx * sd * hgt * 0.7 - dx * 4, p[1] + ny * sd * hgt * 0.7 - dy * 4 + hgt * 0.3, p[0] + nx * sd * hgt * 0.5 - dx * 14, p[1] + ny * sd * hgt * 0.5 - dy * 14 + hgt * 1.1);
       ctx.quadraticCurveTo(p[0] + dx * 2, p[1] + dy * 2, p[0] + dx * 5, p[1] + dy * 5); ctx.closePath(); ctx.fill(); }
+    const tp = cen(1); dot(tp, 11 + 3 * Math.sin(t * 0.5), `rgba(${rim},.4)`); dot(tp, 6.5, `rgba(${body},.75)`); dot(tp, 3.4, `rgba(${core},.95)`); // the fireball at the tip
     ctx.restore(); }
 }
 

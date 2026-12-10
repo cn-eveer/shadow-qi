@@ -19,7 +19,7 @@ const OP_PRO = 56, OP_GRID = 190, OP_NEW = 170, OP_CUT = 150; // OP_GRID: the ni
 // the two newest fighters get a spotlight of their own, then a real CPU-vs-CPU fight filmed (the actual game; each fight has a fixed random seed, so it is the same fight every time:
 // the seeds were picked by sweeping many matches for the ones with the most going on, see tools/op-seeds.js). from: steps to fast-forward before the camera starts; len: frames filmed
 const OP_MATCHES = [
-  { a: 'alchemist', b: 'kagu', seed: 25, from: 124, len: 290, intro: 'kagu' }, { a: 'mirai', b: 'ninja', seed: 37, from: 60, len: 290, intro: 'mirai' },
+  { a: 'kagu', b: 'alchemist', seed: 17, from: 184, len: 290, intro: 'kagu', pas: true }, { a: 'mirai', b: 'ninja', seed: 37, from: 104, len: 290, intro: 'mirai', pas: true },
   { a: 'kagu', b: 'mirai', seed: 42, from: 112, len: 270, hp: 380, fin: true }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
 const OP_NTH = { kagu: ['THE TENTH WARRIOR', '十人目の戦士'], mirai: ['THE ELEVENTH WARRIOR', '十一人目の戦士'] };
 const OP_NEWS = { head: () => L('A NEW CHALLENGER!', '新たな挑戦者、参戦！'), sub: key => L(...(OP_NTH[key] || ['A NEW WARRIOR', '新たな戦士'])), badge: () => L('NEW!', '新登場') };
@@ -36,6 +36,7 @@ function opSim() { // one game step of a filmed fight, on its own clock and its 
 function opPrepMatch(m) { // set up the real game behind the scenes for a match (the fast-forward to its best part comes after: opRunUp)
   OP.prep = { m, n: 0 }; OP.muted = true; OP.rs = m.seed >>> 0; OP.gt = 0;
   game.p1Char = m.a; game.p2Char = m.b; startMatch(false, true);
+  if (m.pas) { fighters[1].ctrl = new Dummy(); game.dummyMode = 'stand'; } // (the newcomer's showcase: the other one just stands there, so every hit lands)
   game.mode = 'opening'; updateTbar(); ov.hidden = true;
   for (const f of fighters) { f.meter = f.ch.meterMax || 100; if (m.hp) f.hp = f.dispHp = m.hp; } // (full gauges, so supers show up; the finale starts worn down so it ends in a K.O.)
   game.phase = 'fight'; game.phaseT = 0; game.frame = 0; rngState = (Math.imul(m.seed, 2654435761) ^ 0x9E3779B9) >>> 0; // (skip the round intro nobody sees)
@@ -56,7 +57,7 @@ function opStartMatch(i) {
   opCamUpdate();
 }
 function opCamUpdate() { // once per game step: where the camera wants to be (close, punching in on the big moments, always keeping BOTH fighters in shot), eased toward it
-  const [a, b] = fighters, zt = game.superFlash || OP.punch > 0 ? 1.95 : 1.5;
+  const [a, b] = fighters, pas = OP_MATCHES[OP.m] && OP_MATCHES[OP.m].pas, zt = game.superFlash || OP.punch > 0 ? (pas ? 2.5 : 1.95) : (pas ? 2.0 : 1.5);
   const wide = a.state === 'attack' && a.move && /^sm(Angel|Devil)$/.test(a.move.id || '') ? 120 : 0; // (a possession: room for the spirits on both sides)
   const minX = Math.min(a.x, b.x) - 80 - wide, maxX = Math.max(a.x, b.x) + 80 + wide;
   const poss = a.state === 'attack' && a.move && (a.move.id === 'smAngel' || a.move.id === 'smDevil') && a.mf < 54;
@@ -250,9 +251,9 @@ function opCut(r, k) { // one fighter's moment: entrance, wind-up, the signature
   opPose(r.key, pose, x, y, 1, o);
   ctx.restore();
   // the name, slammed in
-  const nk = clamp((k - 20) / 10, 0, 1), sc = 1 + (1 - ease(nk)) * 1.6;
-  ctx.save(); ctx.translate(690, 250); ctx.scale(sc, sc); opBigText(nm(ch), 0, 0, game.lang === 'ja' ? 72 : 86, '#ffffff', nk, 'center', true); ctx.restore();
-  opBigText(L(ch.title, ch.titleJa).toUpperCase(), 690, 318, 24, `rgb(${col})`, clamp((k - 34) / 12, 0, 1));
+  if (!OP.tile) { const nk = clamp((k - 20) / 10, 0, 1), sc = 1 + (1 - ease(nk)) * 1.6; // (in the 3 × 3 the name is a small plate under the fighter instead: see opGrid)
+    ctx.save(); ctx.translate(690, 250); ctx.scale(sc, sc); opBigText(nm(ch), 0, 0, game.lang === 'ja' ? 72 : 86, '#ffffff', nk, 'center', true); ctx.restore();
+    opBigText(L(ch.title, ch.titleJa).toUpperCase(), 690, 318, 24, `rgb(${col})`, clamp((k - 34) / 12, 0, 1)); }
   if (k >= 62 && k < 70) opFlash(0.5 - (k - 62) * 0.06);
   if (k < 6) opFlash(0.9 - k * 0.15);
 }
@@ -289,7 +290,7 @@ function opNewcomer(key, k) { // a new fighter's spotlight, before their clips: 
   const q = k - 46; // his moment
   opBackdrop(col, q);
   opSpeedLines(col, 0.35, -1, 14);
-  const zoom = 1.3 - 0.15 * ease(q / (OP_NEW - 46)), cx = 330, cy = gy - 100, x = lerp(220, 300, ease(q / 24));
+  const zoom = 1.8 - 0.2 * ease(q / (OP_NEW - 46)), cx = 330, cy = gy - 110, x = lerp(220, 300, ease(q / 24));
   ctx.save(); ctx.translate(cx, cy); ctx.scale(zoom, zoom); ctx.translate(-cx, -cy);
   if (r.key === 'kagu') { // Kagura: hand on the hilt; he sinks; the draw cuts a line of fire across the screen; twelve lanterns light behind him, one by one
     const cols = kgFire(ch.colors), cut = q - 34;
@@ -315,7 +316,12 @@ function opNewcomer(key, k) { // a new fighter's spotlight, before their clips: 
     if (q >= land && q < land + 26) { const a = 1 - (q - land) / 26; opShock(x, gy, 40 + (q - land) * 9, '190,245,255', a); mrSpiral([x, gy], [x + 4, gy - 190], 62, 16, 3, -q * 0.35, a, 2.6); mrSpiral([x, gy], [x + 4, gy - 190], 62, 16, 3, -q * 0.35 + Math.PI, a * 0.8, 2); }
     const pose = fly ? lerpPose(POSES.mrDash, POSES.mrJump, clamp((q - 16) / 10, 0, 1)) : q < land + 8 ? POSES.mrLand : q < 50 ? lerpPose(POSES.mrLand, POSES.mrIdle, ease((q - land - 8) / 10)) : lerpPose(POSES.mrIdle, POSES.opMirai, ease((q - 50) / 10));
     opPose(r.key, pose, fly ? px : x, fly ? py : gy, 1, { aura: q > 50, alpha: ease(q / 8) });
-    if (q >= 54) mrStar([x + 12, gy - 178], 9 + 9 * ease((q - 54) / 8) + 2 * Math.sin(globalT * 0.3), 1, MR_PLASMA);
+    if (q >= 52) { // rockets leave the gauntlet one after another, up and away
+      const hx = x + 74, hy = gy - 176, ang = -0.62; mrStar([hx, hy], 7 + 6 * Math.max(0, 1 - ((q - 52) % 22) / 8), 1, MR_PLASMA);
+      for (let n = 0; n < 5; n++) { const t0 = 52 + n * 22, u = q - t0; if (u < 0 || u > 70) continue; const d = u * 17, px2 = hx + Math.cos(ang) * d, py2 = hy + Math.sin(ang) * d - u * u * 0.002;
+        ctx.save(); ctx.translate(px2, py2); ctx.rotate(ang); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(0, 0, 15, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#ff7ac8'; ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(8, -5); ctx.lineTo(8, 5); ctx.closePath(); ctx.fill(); ctx.restore();
+        mrFlame([px2 - Math.cos(ang) * 14, py2 - Math.sin(ang) * 14], -Math.cos(ang), -Math.sin(ang), 34, 7); }
+    }
   }
   ctx.restore();
   const nk = clamp((q - 50) / 10, 0, 1), sc = 1 + (1 - ease(nk)) * 1.6, ns = game.lang === 'ja' ? 72 : 86, nb = textBitmap(nm(ch), ns, '#ffffff', true), nw = (nb.w - nb.pad * 2) * ns / nb.q; // the name, slammed in, and the badge stamped on its corner
@@ -365,7 +371,7 @@ Object.assign(POSES, {
   opGunman: P(-4, 90,90, 150,170, 38,0, -38,-14),     // one gun aimed, the other pointed at the sky
   opSalary: P(-6, 90,90, 155,170, 38,0, -38,-12),     // the briefcase held high, a hand thrust forward
   opKagu: P(10, 80,100, 24,106, 34,6, -26,-10),      // the blade drawn and held low, the other hand open: calm, ready
-  opMirai: P(-6, 160,176, -30,50, 20,8, -30,-10),      // one arm up with the gadget glowing, a cheerful grin
+  opMirai: P(-8, 118,124, -36,34, 20,6, -30,-10),      // firing a rocket from the gauntlet: the arm out and up, the face clear of it
   opAlchemist: P(-4, 128,162, -66,-40, 26,3, -24,-8), // a glowing stone held up to the light, the other hand open toward his golem
 });
 // the closing shot: everyone arrives in their own way and holds their own pose, at different depths around the logo
@@ -388,8 +394,10 @@ function opGrid(k) { // the nine who were here before, 3 × 3: each in their own
   ctx.fillStyle = '#05040f'; ctx.fillRect(0, 0, W, H);
   OP_OLD.forEach((r, i) => {
     const tx = (i % 3) * (W / 3), ty = Math.floor(i / 3) * (H / 3), kk = k - i * 3; if (kk < 0) return;
-    ctx.save(); ctx.beginPath(); ctx.rect(tx, ty, W / 3, H / 3); ctx.clip(); ctx.translate(tx, ty); ctx.scale(1 / 3, 1 / 3);
-    opCut(r, Math.min(OP_CUT - 1, kk)); ctx.restore();
+    const Z = 1.9; // zoomed in on the fighter (the tile shows a 505 × 284 piece of the scene around where they stand and strike)
+    ctx.save(); ctx.beginPath(); ctx.rect(tx, ty, W / 3, H / 3); ctx.clip(); ctx.translate(tx + W / 6, ty + H / 6 + 6); ctx.scale(Z / 3, Z / 3); ctx.translate(-370, -(H - 90 - 100));
+    OP.tile = true; try { opCut(r, Math.min(OP_CUT - 1, kk)); } finally { OP.tile = false; } ctx.restore();
+    const pa = ease((kk - 14) / 8); if (pa > 0) { ctx.save(); ctx.globalAlpha = pa; ctx.fillStyle = `rgba(${r.col},0.9)`; ctx.beginPath(); ctx.moveTo(tx, ty + H / 3 - 30); ctx.lineTo(tx + 150, ty + H / 3 - 30); ctx.lineTo(tx + 136, ty + H / 3); ctx.lineTo(tx, ty + H / 3); ctx.closePath(); ctx.fill(); opBigText(nm(CHARS[r.key]), tx + 10, ty + H / 3 - 11, 17, '#ffffff', 1, 'left', true); ctx.restore(); }
     const w = ease(kk / 8); if (w < 1) { ctx.fillStyle = `rgba(${r.col},${1 - w})`; ctx.fillRect(tx, ty, W / 3, H / 3); } // (the tile flashes in)
   });
   ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 1; i < 3; i++) { ctx.moveTo(i * W / 3, 0); ctx.lineTo(i * W / 3, H); ctx.moveTo(0, i * H / 3); ctx.lineTo(W, i * H / 3); } ctx.stroke();

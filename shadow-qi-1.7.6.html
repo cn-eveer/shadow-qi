@@ -12974,6 +12974,12 @@ function drawAnnounce() {
   ctx.fillStyle = g; ctx.fillText(txt, 0, 0);
   ctx.restore();
 }
+let SUPER_JA_UP = null;
+function superJa(name) { // a super's banner in Japanese: the hand-written table first, then the move's own Japanese name (the banner's English is the move name in capitals)
+  if (JA_SUPER[name]) return JA_SUPER[name];
+  if (!SUPER_JA_UP) { SUPER_JA_UP = {}; for (const [k, v] of Object.entries(LABEL_JA)) { const u = k.toUpperCase(); if (!SUPER_JA_UP[u]) SUPER_JA_UP[u] = v; } }
+  return SUPER_JA_UP[name] || name;
+}
 function drawSuperFX(front) {
   const sf = game.superFlash, f = sf.f, t = (sf.max || 45) - sf.t;
   if (!front) {
@@ -12990,7 +12996,7 @@ function drawSuperFX(front) {
   ctx.beginPath(); ctx.moveTo(0, 168); ctx.lineTo(W, 150); ctx.lineTo(W, 206); ctx.lineTo(0, 224); ctx.closePath(); ctx.fill();
   ctx.font = `38px ${HUD}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const slide = (1 - Math.min(1, t / 10)) * 220 * (f.side === 0 ? -1 : 1);
-  ctx.fillText(L(sf.name, JA_SUPER[sf.name] || sf.name), W / 2 + slide, 188);
+  ctx.fillText(L(sf.name, superJa(sf.name)), W / 2 + slide, 188);
   ctx.restore();
 }
 function drawPreview() {
@@ -13032,7 +13038,7 @@ const OP_PRO = 56, OP_GRID = 190, OP_NEW = 170, OP_CUT = 150; // OP_GRID: the ni
 // the two newest fighters get a spotlight of their own, then a real CPU-vs-CPU fight filmed (the actual game; each fight has a fixed random seed, so it is the same fight every time:
 // the seeds were picked by sweeping many matches for the ones with the most going on, see tools/op-seeds.js). from: steps to fast-forward before the camera starts; len: frames filmed
 const OP_MATCHES = [
-  { a: 'alchemist', b: 'kagu', seed: 25, from: 124, len: 290, intro: 'kagu' }, { a: 'mirai', b: 'ninja', seed: 37, from: 60, len: 290, intro: 'mirai' },
+  { a: 'kagu', b: 'alchemist', seed: 17, from: 184, len: 290, intro: 'kagu', pas: true }, { a: 'mirai', b: 'ninja', seed: 37, from: 104, len: 290, intro: 'mirai', pas: true },
   { a: 'kagu', b: 'mirai', seed: 42, from: 112, len: 270, hp: 380, fin: true }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
 const OP_NTH = { kagu: ['THE TENTH WARRIOR', '十人目の戦士'], mirai: ['THE ELEVENTH WARRIOR', '十一人目の戦士'] };
 const OP_NEWS = { head: () => L('A NEW CHALLENGER!', '新たな挑戦者、参戦！'), sub: key => L(...(OP_NTH[key] || ['A NEW WARRIOR', '新たな戦士'])), badge: () => L('NEW!', '新登場') };
@@ -13049,6 +13055,7 @@ function opSim() { // one game step of a filmed fight, on its own clock and its 
 function opPrepMatch(m) { // set up the real game behind the scenes for a match (the fast-forward to its best part comes after: opRunUp)
   OP.prep = { m, n: 0 }; OP.muted = true; OP.rs = m.seed >>> 0; OP.gt = 0;
   game.p1Char = m.a; game.p2Char = m.b; startMatch(false, true);
+  if (m.pas) { fighters[1].ctrl = new Dummy(); game.dummyMode = 'stand'; } // (the newcomer's showcase: the other one just stands there, so every hit lands)
   game.mode = 'opening'; updateTbar(); ov.hidden = true;
   for (const f of fighters) { f.meter = f.ch.meterMax || 100; if (m.hp) f.hp = f.dispHp = m.hp; } // (full gauges, so supers show up; the finale starts worn down so it ends in a K.O.)
   game.phase = 'fight'; game.phaseT = 0; game.frame = 0; rngState = (Math.imul(m.seed, 2654435761) ^ 0x9E3779B9) >>> 0; // (skip the round intro nobody sees)
@@ -13069,7 +13076,7 @@ function opStartMatch(i) {
   opCamUpdate();
 }
 function opCamUpdate() { // once per game step: where the camera wants to be (close, punching in on the big moments, always keeping BOTH fighters in shot), eased toward it
-  const [a, b] = fighters, zt = game.superFlash || OP.punch > 0 ? 1.95 : 1.5;
+  const [a, b] = fighters, pas = OP_MATCHES[OP.m] && OP_MATCHES[OP.m].pas, zt = game.superFlash || OP.punch > 0 ? (pas ? 2.5 : 1.95) : (pas ? 2.0 : 1.5);
   const wide = a.state === 'attack' && a.move && /^sm(Angel|Devil)$/.test(a.move.id || '') ? 120 : 0; // (a possession: room for the spirits on both sides)
   const minX = Math.min(a.x, b.x) - 80 - wide, maxX = Math.max(a.x, b.x) + 80 + wide;
   const poss = a.state === 'attack' && a.move && (a.move.id === 'smAngel' || a.move.id === 'smDevil') && a.mf < 54;
@@ -13263,9 +13270,9 @@ function opCut(r, k) { // one fighter's moment: entrance, wind-up, the signature
   opPose(r.key, pose, x, y, 1, o);
   ctx.restore();
   // the name, slammed in
-  const nk = clamp((k - 20) / 10, 0, 1), sc = 1 + (1 - ease(nk)) * 1.6;
-  ctx.save(); ctx.translate(690, 250); ctx.scale(sc, sc); opBigText(nm(ch), 0, 0, game.lang === 'ja' ? 72 : 86, '#ffffff', nk, 'center', true); ctx.restore();
-  opBigText(L(ch.title, ch.titleJa).toUpperCase(), 690, 318, 24, `rgb(${col})`, clamp((k - 34) / 12, 0, 1));
+  if (!OP.tile) { const nk = clamp((k - 20) / 10, 0, 1), sc = 1 + (1 - ease(nk)) * 1.6; // (in the 3 × 3 the name is a small plate under the fighter instead: see opGrid)
+    ctx.save(); ctx.translate(690, 250); ctx.scale(sc, sc); opBigText(nm(ch), 0, 0, game.lang === 'ja' ? 72 : 86, '#ffffff', nk, 'center', true); ctx.restore();
+    opBigText(L(ch.title, ch.titleJa).toUpperCase(), 690, 318, 24, `rgb(${col})`, clamp((k - 34) / 12, 0, 1)); }
   if (k >= 62 && k < 70) opFlash(0.5 - (k - 62) * 0.06);
   if (k < 6) opFlash(0.9 - k * 0.15);
 }
@@ -13302,7 +13309,7 @@ function opNewcomer(key, k) { // a new fighter's spotlight, before their clips: 
   const q = k - 46; // his moment
   opBackdrop(col, q);
   opSpeedLines(col, 0.35, -1, 14);
-  const zoom = 1.3 - 0.15 * ease(q / (OP_NEW - 46)), cx = 330, cy = gy - 100, x = lerp(220, 300, ease(q / 24));
+  const zoom = 1.8 - 0.2 * ease(q / (OP_NEW - 46)), cx = 330, cy = gy - 110, x = lerp(220, 300, ease(q / 24));
   ctx.save(); ctx.translate(cx, cy); ctx.scale(zoom, zoom); ctx.translate(-cx, -cy);
   if (r.key === 'kagu') { // Kagura: hand on the hilt; he sinks; the draw cuts a line of fire across the screen; twelve lanterns light behind him, one by one
     const cols = kgFire(ch.colors), cut = q - 34;
@@ -13328,7 +13335,12 @@ function opNewcomer(key, k) { // a new fighter's spotlight, before their clips: 
     if (q >= land && q < land + 26) { const a = 1 - (q - land) / 26; opShock(x, gy, 40 + (q - land) * 9, '190,245,255', a); mrSpiral([x, gy], [x + 4, gy - 190], 62, 16, 3, -q * 0.35, a, 2.6); mrSpiral([x, gy], [x + 4, gy - 190], 62, 16, 3, -q * 0.35 + Math.PI, a * 0.8, 2); }
     const pose = fly ? lerpPose(POSES.mrDash, POSES.mrJump, clamp((q - 16) / 10, 0, 1)) : q < land + 8 ? POSES.mrLand : q < 50 ? lerpPose(POSES.mrLand, POSES.mrIdle, ease((q - land - 8) / 10)) : lerpPose(POSES.mrIdle, POSES.opMirai, ease((q - 50) / 10));
     opPose(r.key, pose, fly ? px : x, fly ? py : gy, 1, { aura: q > 50, alpha: ease(q / 8) });
-    if (q >= 54) mrStar([x + 12, gy - 178], 9 + 9 * ease((q - 54) / 8) + 2 * Math.sin(globalT * 0.3), 1, MR_PLASMA);
+    if (q >= 52) { // rockets leave the gauntlet one after another, up and away
+      const hx = x + 74, hy = gy - 176, ang = -0.62; mrStar([hx, hy], 7 + 6 * Math.max(0, 1 - ((q - 52) % 22) / 8), 1, MR_PLASMA);
+      for (let n = 0; n < 5; n++) { const t0 = 52 + n * 22, u = q - t0; if (u < 0 || u > 70) continue; const d = u * 17, px2 = hx + Math.cos(ang) * d, py2 = hy + Math.sin(ang) * d - u * u * 0.002;
+        ctx.save(); ctx.translate(px2, py2); ctx.rotate(ang); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(0, 0, 15, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#ff7ac8'; ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(8, -5); ctx.lineTo(8, 5); ctx.closePath(); ctx.fill(); ctx.restore();
+        mrFlame([px2 - Math.cos(ang) * 14, py2 - Math.sin(ang) * 14], -Math.cos(ang), -Math.sin(ang), 34, 7); }
+    }
   }
   ctx.restore();
   const nk = clamp((q - 50) / 10, 0, 1), sc = 1 + (1 - ease(nk)) * 1.6, ns = game.lang === 'ja' ? 72 : 86, nb = textBitmap(nm(ch), ns, '#ffffff', true), nw = (nb.w - nb.pad * 2) * ns / nb.q; // the name, slammed in, and the badge stamped on its corner
@@ -13378,7 +13390,7 @@ Object.assign(POSES, {
   opGunman: P(-4, 90,90, 150,170, 38,0, -38,-14),     // one gun aimed, the other pointed at the sky
   opSalary: P(-6, 90,90, 155,170, 38,0, -38,-12),     // the briefcase held high, a hand thrust forward
   opKagu: P(10, 80,100, 24,106, 34,6, -26,-10),      // the blade drawn and held low, the other hand open: calm, ready
-  opMirai: P(-6, 160,176, -30,50, 20,8, -30,-10),      // one arm up with the gadget glowing, a cheerful grin
+  opMirai: P(-8, 118,124, -36,34, 20,6, -30,-10),      // firing a rocket from the gauntlet: the arm out and up, the face clear of it
   opAlchemist: P(-4, 128,162, -66,-40, 26,3, -24,-8), // a glowing stone held up to the light, the other hand open toward his golem
 });
 // the closing shot: everyone arrives in their own way and holds their own pose, at different depths around the logo
@@ -13401,8 +13413,10 @@ function opGrid(k) { // the nine who were here before, 3 × 3: each in their own
   ctx.fillStyle = '#05040f'; ctx.fillRect(0, 0, W, H);
   OP_OLD.forEach((r, i) => {
     const tx = (i % 3) * (W / 3), ty = Math.floor(i / 3) * (H / 3), kk = k - i * 3; if (kk < 0) return;
-    ctx.save(); ctx.beginPath(); ctx.rect(tx, ty, W / 3, H / 3); ctx.clip(); ctx.translate(tx, ty); ctx.scale(1 / 3, 1 / 3);
-    opCut(r, Math.min(OP_CUT - 1, kk)); ctx.restore();
+    const Z = 1.9; // zoomed in on the fighter (the tile shows a 505 × 284 piece of the scene around where they stand and strike)
+    ctx.save(); ctx.beginPath(); ctx.rect(tx, ty, W / 3, H / 3); ctx.clip(); ctx.translate(tx + W / 6, ty + H / 6 + 6); ctx.scale(Z / 3, Z / 3); ctx.translate(-370, -(H - 90 - 100));
+    OP.tile = true; try { opCut(r, Math.min(OP_CUT - 1, kk)); } finally { OP.tile = false; } ctx.restore();
+    const pa = ease((kk - 14) / 8); if (pa > 0) { ctx.save(); ctx.globalAlpha = pa; ctx.fillStyle = `rgba(${r.col},0.9)`; ctx.beginPath(); ctx.moveTo(tx, ty + H / 3 - 30); ctx.lineTo(tx + 150, ty + H / 3 - 30); ctx.lineTo(tx + 136, ty + H / 3); ctx.lineTo(tx, ty + H / 3); ctx.closePath(); ctx.fill(); opBigText(nm(CHARS[r.key]), tx + 10, ty + H / 3 - 11, 17, '#ffffff', 1, 'left', true); ctx.restore(); }
     const w = ease(kk / 8); if (w < 1) { ctx.fillStyle = `rgba(${r.col},${1 - w})`; ctx.fillRect(tx, ty, W / 3, H / 3); } // (the tile flashes in)
   });
   ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 1; i < 3; i++) { ctx.moveTo(i * W / 3, 0); ctx.lineTo(i * W / 3, H); ctx.moveTo(0, i * H / 3); ctx.lineTo(W, i * H / 3); } ctx.stroke();
@@ -16309,7 +16323,7 @@ SPEC_DATA.mirai = [
   { c: '← ← + K', nm: 'Propeller Kick', hits: [NS('Propeller Kick 1', 'mid', 16, 6, [20, 90, 40, 110], 26, { tr: 30 }), NH('Propeller Kick 2', 'mid', 8, 7, 26, -16, 'hit:launch', [20, 95, 40, 140], 48)] },
   { c: '(in air) → → + I', nm: 'Meteor Punch', hits: [NS('Meteor Punch (dive)', 'mid', 9, 14, [30, 90, 40, 80], 30, { air: 110, tr: 90 }), NH('Meteor Punch', 'mid', 6, 9, 12, -8, 'hit:down', [30, 100, 40, 90], 38)] },
   { c: '(in air) ← ← + K', nm: 'Loop Boost', hits: [NS('Loop Boost (loop)', 'mid', 15, 11, [20, 80, 40, 100], 28, { air: 120, tr: 100 }), NH('Loop Boost', 'mid', 4, 11, 15, -5, 'hit:bounce', [30, 85, 40, 80], 35, { cx: 'airsuper' })] },
-  { c: '← ← + Punch + Kick', nm: 'Lv2 Super: Magical Beam', hits: [NS('Magic Shot 1', null, 7, 7, [40, 140, 40, 125], 40, { tr: 160 }), NS('Magic Shot 2', null, 12, 7, [40, 150, 40, 125], 40), NS('Magic Shot 3', null, 12, 7, [40, 160, 40, 125], 40), NS('Magic Shot 4', null, 12, 7, [40, 170, 40, 125], 40), NH('Magical Beam', null, 12, 7, 30, -20, 'hit:down', [40, 190, 30, 130], 80)] },
+  { c: '← ← + Punch + Kick', nm: 'Lv2 Super: Magical Beam', hits: [NS('Magic Shot 1', null, 7, 7, [40, 560, 40, 125], 40, { tr: 160 }), NS('Magic Shot 2', null, 12, 7, [40, 560, 40, 125], 40), NS('Magic Shot 3', null, 12, 7, [40, 560, 40, 125], 40), NS('Magic Shot 4', null, 12, 7, [40, 560, 40, 125], 40), NH('Magical Beam', null, 12, 7, 30, -20, 'hit:down', [40, 580, 30, 130], 80)] },
   { c: '(in air) ← ← + Punch + Kick', nm: 'Lv2 Super: Magical Beam (air)', hits: [NS('Sky Beam 1', null, 7, 11, [20, 150, 40, 90], 49, { air: 60 }), NS('Sky Beam 2', null, 12, 9, [20, 150, 40, 90], 49, { air: 60 }), NS('Sky Beam 3', null, 12, 6, [20, 150, 40, 90], 49), NH('Sky Beam Finish', null, 12, 'until landing', 22, -18, 'hit:down', [20, 150, 40, 90], 98)] },
   { c: '→ → + Punch + Kick', nm: 'Lv3 Super: Gadget Full Course', hits: [NS('Full Course 1', null, 8, 6, [30, 135, 50, 125], 30, { tr: 220 }), NS('Full Course 2', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 3', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 4', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 5', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 6', null, 11, 6, [30, 135, 50, 125], 30, { g: -40, gapBs: -6 }), NS('Full Course 7', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 8', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 9', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 10', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 11', null, 11, 6, [30, 135, 50, 125], 30), NH('Grand Cyclone', null, 13, 8, 40, -40, 'hit:launch', [15, 135, 95, 140], 61)] },
   { c: '(in air) → → + Punch + Kick', nm: 'Lv3 Super: Gadget Full Course (air)', hits: [NS('Full Course 1', null, 8, 6, [30, 135, 50, 125], 30, { air: 60 }), NS('Full Course 2', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 3', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 4', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 5', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 6', null, 11, 6, [30, 135, 50, 125], 30, { g: -40, gapBs: -6 }), NS('Full Course 7', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 8', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 9', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 10', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 11', null, 11, 6, [30, 135, 50, 125], 30), NH('Grand Cyclone', null, 13, 8, 40, -40, 'hit:launch', [15, 135, 95, 140], 61)] },
@@ -16646,7 +16660,7 @@ function kgBlade(f, o) {
   if (o.flash) return null;
   if (!f) return o.armed ? { th: nfRad(28), k: 1, es: -1, fire: NF.openingFlame } : null;
   if (f.key !== 'kagu') return null;
-  const pw = f.kAwake > 0, eng = !!f.kgFlame || !!(f.state === 'attack' && f.move && f.move.kgFlamed), fm = eng ? 1.7 : 1; // (eng: the katana is engulfed — see the flame rule in new-style.js)
+  const pw = f.kAwake > 0, eng = !!f.kgFlame || !!(f.state === 'attack' && f.move && f.move.kgFlamed), fm = eng ? 1.7 : 1 + 0.18 * (f.kgHits || 0); // (each hit landed warms the blade; eng: the katana is engulfed — see the flame rule in new-style.js)
   if (f.state === 'guard' || f.state === 'blockstun') return { th: nfRad(82), k: 1, es: 1, fire: eng ? 1.9 : pw ? 1.2 : 0.3, eng };
   if (f.state === 'win') return { th: nfRad(-34), k: 1, es: -1, fire: 0.5 };
   const A = nfAct(f);
@@ -16697,12 +16711,16 @@ function kgKatana(h, B, c) { // the katana in hand: wrapped hilt, guard, collar,
     for (let i = 0; i < 7; i++) { const q = 0.16 + i * 0.125, p = cen(q), hgt = (6 + 8 * nfFlick(t, i)) * fl, bx = -nx, by = -ny; // tongues off the back of the blade
       ctx.fillStyle = `rgba(${i % 2 ? body : rim},.5)`; ctx.beginPath(); ctx.moveTo(p[0] - dx * 3.4, p[1] - dy * 3.4); ctx.quadraticCurveTo(p[0] + bx * hgt * 0.5 - dx * 5, p[1] + by * hgt * 0.5 - dy * 5 + hgt * 0.25, p[0] + bx * hgt - dx * 7, p[1] + by * hgt - dy * 7 + hgt * 0.5); ctx.quadraticCurveTo(p[0] + bx * hgt * 0.4 + dx * 3, p[1] + by * hgt * 0.4 + dy * 3, p[0] + dx * 3.4, p[1] + dy * 3.4); ctx.closePath(); ctx.fill(); }
     dot(tip, 3.2 * fl, `rgba(${core},.8)`); ctx.restore(); }
-  if (B.eng) { const [rim, body] = kgFire(c), t = globalT; ctx.save(); ctx.globalCompositeOperation = 'lighter'; // engulfed: the whole blade wrapped in flame, tongues off both sides
-    seg(cen(0.04), cen(1), 16, `rgba(${rim},.16)`);
-    for (let i = 0; i < 9; i++) { const q = 0.08 + i * 0.11, p = cen(q), sd = i % 2 ? 1 : -1, hgt = 12 + 12 * nfFlick(t * 1.3, i + 3);
-      ctx.fillStyle = `rgba(${i % 3 ? body : rim},.42)`; ctx.beginPath(); ctx.moveTo(p[0] - dx * 5, p[1] - dy * 5);
-      ctx.quadraticCurveTo(p[0] + nx * sd * hgt * 0.7 - dx * 4, p[1] + ny * sd * hgt * 0.7 - dy * 4 + hgt * 0.3, p[0] + nx * sd * hgt * 0.5 - dx * 12, p[1] + ny * sd * hgt * 0.5 - dy * 12 + hgt * 0.9);
+  if (B.eng) { const t = globalT, blue = /^#[0-6]/.test(c.flame || '#f'), rim = blue ? '120,110,255' : '255,38,92', body = blue ? '150,220,255' : '255,196,64', core = '255,255,255'; // engulfed: a look of its own — crimson and gold, a white core, flame wrapping the blade, a fireball at the tip (the plain fire is orange)
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    seg(cen(0.04), cen(1), 20, `rgba(${rim},.2)`); seg(cen(0.04), cen(1), 9, `rgba(${body},.45)`); seg(cen(0.06), cen(1), 2.6, `rgba(${core},.95)`);
+    for (const ph of [0, Math.PI]) { ctx.strokeStyle = `rgba(${ph ? rim : body},.75)`; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.beginPath(); // two ribbons of flame winding round the blade
+      for (let i = 0; i <= 14; i++) { const q = 0.06 + i * 0.066, p = cen(q), w = Math.sin(q * 15 - t * 0.5 + ph) * (7 + 3 * q), x = p[0] + nx * w, y = p[1] + ny * w; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); }
+    for (let i = 0; i < 11; i++) { const q = 0.06 + i * 0.09, p = cen(q), sd = i % 2 ? 1 : -1, hgt = 16 + 16 * nfFlick(t * 1.4, i + 3);
+      ctx.fillStyle = `rgba(${i % 3 ? body : rim},.5)`; ctx.beginPath(); ctx.moveTo(p[0] - dx * 5, p[1] - dy * 5);
+      ctx.quadraticCurveTo(p[0] + nx * sd * hgt * 0.7 - dx * 4, p[1] + ny * sd * hgt * 0.7 - dy * 4 + hgt * 0.3, p[0] + nx * sd * hgt * 0.5 - dx * 14, p[1] + ny * sd * hgt * 0.5 - dy * 14 + hgt * 1.1);
       ctx.quadraticCurveTo(p[0] + dx * 2, p[1] + dy * 2, p[0] + dx * 5, p[1] + dy * 5); ctx.closePath(); ctx.fill(); }
+    const tp = cen(1); dot(tp, 11 + 3 * Math.sin(t * 0.5), `rgba(${rim},.4)`); dot(tp, 6.5, `rgba(${body},.75)`); dot(tp, 3.4, `rgba(${core},.95)`); // the fireball at the tip
     ctx.restore(); }
 }
 
@@ -23302,7 +23320,7 @@ function nsKaguraFX(f) {
 { const base = drawFighter; drawFighter = function (f) {
     const r = base.apply(this, arguments);
     if (f && !f.hidden && isSpec(f) && game.phase !== 'menu') {
-      if (f.key === 'kagu') { if (f.state === 'attack' && f.move) nsKaguraFX(f); if (game.phase === 'fight' && !f.ko && game.mode !== 'opening') kgLights(f);
+      if (f.key === 'kagu') { if (f.state === 'attack' && f.move) nsKaguraFX(f); if (game.phase === 'fight' && !f.ko && game.mode !== 'opening') { if (f.kgIgnT > 0) kgIgnite(f); else if (f.kgFlame) kgBlaze(f); }
         if (f.kAwake > 0 && globalT % 5 === 0 && !f.ko) parts.push({ type: 'aura', x: f.x + vrnd(-22, 22), y: GROUND - f.y - vrnd(10, 120), vx: vrnd(-0.4, 0.4), vy: -vrnd(1, 2.4), life: 24, max: 24, r: vrnd(1.4, 2.6), col: NS_FIRE(f)[1] }); }
       else if (f.key === 'mirai' && game.phase === 'fight' && !f.ko && game.mode !== 'opening') { mrLights(f);
         if (f.mDash > 0 && globalT % 2 === 0) parts.push({ type: 'aura', x: f.x - f.facing * vrnd(20, 40), y: GROUND - f.y - vrnd(50, 110), vx: -f.facing * vrnd(1, 3), vy: vrnd(-0.4, 0.4), life: 14, max: 14, r: vrnd(1.6, 3), col: '255,190,90' }); }
@@ -23391,9 +23409,9 @@ const kgSword = (a, h) => { const mv = a && a.state === 'attack' && a.move; retu
     return r; }; }
 function kgFlush(a) { const e = a.kgEcho; if (!e) return; a.kgEcho = null; if (e.d.ko || e.d.hp <= 0) return; while (e.left-- > 0) applyHit(a, e.d, { ...e.h, dmg: e.left === 0 ? e.last : e.h.dmg, kgEchoEnd: e.left === 0, hitstop: 0 }, ...e.rest); }
 function kgCount(a, mv) { const R = MH_RULE[a.key]; a.kgHits = (a.kgHits || 0) + 1; a.kgHitT = 14;
-  if (a.kgHits >= R.need) { a.kgFlame = true; a.kgHits = R.need; if (mv) mv.kgLit = true;
+  if (a.kgHits >= R.need) { if (!a.kgFlame && a.key === 'kagu') a.kgIgnT = 26; a.kgFlame = true; a.kgHits = R.need; if (mv) mv.kgLit = true;
     if (a.key === 'mirai') { popText(a.x, GROUND - a.y - 205, L('SPARK HEART!', 'スパークハート！'), '255,130,220'); sfx('orb'); } else { popText(a.x, GROUND - a.y - 205, L('BLADE ABLAZE!', '炎刀！'), '255,150,50'); sfx('flame'); } } }
-{ const base = update; update = function (f, o, inp) { if (f && MH_MULTI[f.key]) { if (f.kgHitT > 0) f.kgHitT--; if (f.kgOutT > 0) f.kgOutT--; if (f.kgBurst && --f.kgBurst.t <= 0) f.kgBurst = null;
+{ const base = update; update = function (f, o, inp) { if (f && MH_MULTI[f.key]) { if (f.kgHitT > 0) f.kgHitT--; if (f.kgIgnT > 0) f.kgIgnT--; if (f.kgOutT > 0) f.kgOutT--; if (f.kgBurst && --f.kgBurst.t <= 0) f.kgBurst = null;
     if (f.kgBuf && !f.kgEcho) { const mb = f.state === 'attack' && f.move; // (a cancel pressed while the cut was still landing: it fires as soon as the last hit has)
       if (!mb || --f.kgBufT <= 0) f.kgBuf = null; else if (!(mb.kgMulti && f.hitCount >= 1 && f.hitCount < mb.multi && f.mf - f.lastHitMf <= mb.interval)) { const m0 = f.move, s0 = f.serial; runMove(f, o, f.kgBuf); if (f.move !== m0 || f.serial !== s0) { f.kgBuf = null; return; } } } // (it is tried every frame until it takes — a launcher's juggle starts a few frames after its last hit — for up to 10 frames)
     const e = f.kgEcho; if (e && (f.state !== 'attack' || f.move !== e.mv || e.d.ko)) { kgFlush(f); f.kgBuf = null; }
@@ -23402,14 +23420,20 @@ function kgCount(a, mv) { const R = MH_RULE[a.key]; a.kgHits = (a.kgHits || 0) +
     return base.apply(this, arguments); }; }
 // (a cancel pressed while the cut's later hits are still landing waits for the last of them)
 { const base = kuroCancel; kuroCancel = function (f, o, inp) { if (f && MH_MULTI[f.key] && f.kgEcho && f.move === f.kgEcho.mv) { f.kgBuf = { ...inp }; f.kgBufT = 14; return false; } return base.apply(this, arguments); }; }
-// the three lights at his feet: one for each hit landed; all three blaze while the katana is engulfed
-function kgLights(f) { const cols = NS_FIRE(f), n = f.kgFlame ? 3 : Math.min(3, f.kgHits || 0), y = GROUND + 15, t = globalT;
-  ctx.save();
-  for (let i = 0; i < 3; i++) { const x = f.x + (i - 1) * 15, on = i < n, pop = on && i === n - 1 && f.kgHitT > 0 ? 1 + f.kgHitT / 14 : 1;
-    ctx.fillStyle = on ? `rgba(${cols[2]},.95)` : 'rgba(20,16,24,.6)'; ctx.strokeStyle = on ? `rgba(${cols[1]},.95)` : 'rgba(255,255,255,.28)'; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    if (on) nsTongue(x, y - 1, (f.kgFlame ? 7 : 5) * pop, (f.kgFlame ? 20 + 5 * Math.sin(t * 0.3 + i * 2) : 11) * pop, cols, 0.95, i + 1); }
+// the blade lights itself: nothing to read off a gauge. Each hit landed warms the blade a little more (see kgBlade); at the third it bursts into flame on its own (kgIgnite),
+// and while it burns Kagura stands in a carpet of fire with embers rising off her (kgBlaze)
+function kgIgnite(f) { const q = 1 - f.kgIgnT / 26, cols = NS_FIRE(f), x = f.x, y = GROUND - f.y - 70 * (f.ch.scale || 1);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const r = 30 + 150 * q, a = 1 - q; ctx.strokeStyle = `rgba(255,196,64,${a})`; ctx.lineWidth = 7 * a + 1; ctx.beginPath(); ctx.ellipse(x, GROUND + 6, r, r * 0.3, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = `rgba(255,38,92,${a * 0.8})`; ctx.lineWidth = 4 * a + 1; ctx.beginPath(); ctx.ellipse(x, GROUND + 6, r * 0.65, r * 0.2, 0, 0, Math.PI * 2); ctx.stroke();
+  const g = ctx.createRadialGradient(x, y, 4, x, y, 90 * (0.4 + q)); g.addColorStop(0, `rgba(255,255,255,${0.6 * a})`); g.addColorStop(0.4, `rgba(255,190,70,${0.4 * a})`); g.addColorStop(1, 'rgba(255,60,90,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 90, 0, Math.PI * 2); ctx.fill();
+  for (let i = -4; i <= 4; i++) nsTongue(x + i * 17 * (0.4 + q), GROUND + 6, 8, (60 + 24 * Math.sin(i * 1.9)) * (1 - q * 0.5) * Math.min(1, q * 6 + 0.3), cols, a, i + 6);
   ctx.restore(); }
+function kgBlaze(f) { const cols = NS_FIRE(f), t = globalT, x = f.x, y = GROUND + 8;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = -3; i <= 3; i++) nsTongue(x + i * 15, y, 6, 12 + 11 * Math.sin(t * 0.32 + i * 1.7) ** 2, cols, 0.7, i + 4);
+  ctx.restore();
+  if (t % 3 === 0 && !f.ko) parts.push({ type: 'aura', x: f.x + vrnd(-24, 24), y: GROUND - f.y - vrnd(10, 130), vx: vrnd(-0.4, 0.4), vy: -vrnd(1.2, 2.6), life: 22, max: 22, r: vrnd(2, 4.5), col: Math.random() < 0.5 ? '255,196,64' : '255,60,90' }); }
 // Mirai's Spark Heart: three hearts at her feet, one for each hit landed; all three glow while the next gadget is charged. When it lands, a big heart bursts from the one it touches.
 function nsHeart(x, y, r, up) { ctx.beginPath(); for (let i = 0; i <= 28; i++) { const t = i / 28 * Math.PI * 2, px = 16 * Math.pow(Math.sin(t), 3), py = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); if (i) ctx.lineTo(x + px * r / 16, y - up * py * r / 16); else ctx.moveTo(x + px * r / 16, y - up * py * r / 16); } ctx.closePath(); }
 function mrLights(f) { const n = f.kgFlame ? 3 : Math.min(3, f.kgHits || 0), y = GROUND - f.y - 172 * (f.ch.scale || 1), t = globalT; ctx.save(); // (three hearts over her head)
@@ -23483,7 +23507,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     ] },
     { g: 'カグラの作り直し：多段ヒット・炎の刀・硬直とダメージ', items: [
       '斬撃はどれも2〜3回当たる多段に（U・J・↓U・↓J 2段、I・K・↓K 3段、↓I 2段、壱ノ型 3段、弐〜拾ノ型 3〜6段、空中の通常技 2〜3段、超必殺技は9・12段）。1回の斬撃が何度当たっても、ダメージは一太刀ぶん（ほかのキャラと同じ水準）で、コンボの目減りも斬撃ごとに数える',
-      '固有能力「炎の刀」：攻撃を3ヒットさせると刀が炎に包まれる（足元の灯が3つ点灯・「炎刀！」）。次に相手に触れた刀の技は、ガードされても自分が+10F、ヒットすれば+7Fとダメージ1.25倍（その技のすべてのヒットに）。使うと炎は消え、数え直し。刀を使わない技（柄当て・つかみ・体当たり・パワーアップ）は対象外',
+      '固有能力「炎の刀」：攻撃を3ヒットさせると刀が自動で炎に包まれる（点火の輪とともに炎が立ち上がり、「炎刀！」。足元の灯のゲージはなくした。ヒットするたびに刀の炎が少しずつ強くなる）。炎の刀は赤とオレンジの通常の炎と違い、深紅と金の炎が刀に巻きつき、先端に火の玉が出る。燃えている間は足元に炎が広がり、火の粉が舞う。次に相手に触れた刀の技は、ガードされても自分が+10F、ヒットすれば+7Fとダメージ1.25倍（その技のすべてのヒットに）。使うと炎は消え、数え直し。刀を使わない技（柄当て・つかみ・体当たり・パワーアップ）は対象外',
       '技ごとの硬直を2〜6F長くした代わりに、ダメージを増やした（通常技で約7〜16%、必殺技で約9〜25%。超必殺技は据え置き）。ヒット時・ガード時の硬直差は通常時で ほぼ0〜+1・−2〜−15',
       'ヒット数が増えたぶん、連続技の見本もダメージが増えている（例：コンボ見本8は313→394）。見本6は「胴薙ぎから肆ノ型 地這い火」に差し替え（Jは+0になったため、遅い型へはつながらない）',
       '攻撃判定は刀身に沿って動き、やられ判定・押し合い判定は体の動きに沿うように。空振りや届かない問題を直した',
@@ -23498,9 +23522,15 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     ] },
     { g: 'オープニングの作り直し', items: [
       '全体を約67秒から約28秒に短縮。既存9人は紹介なしで、新キャラ2人に時間をかけた構成',
-      '既存9人（クロ・テツ・メイ・ライラ・アルドリック・カッパ・ジェシー・田中・ホーエン）は、画面を3×3に分けて同時に登場。それぞれの得意技（構え→溜め→必殺の一撃）だけを見せる。対戦はしない',
-      'カグラとミライは、それぞれ専用の紹介（「新たな挑戦者、参戦！」→ 抜刀と十二の灯 / ジェットで着地 → 名前と称号とNEWバッジ）のあとに、実際のゲームでCPU同士が戦う映像（ホーヘン対カグラ、ミライ対クロ）。最後にカグラ対ミライの決戦',
+      '既存9人（クロ・テツ・メイ・ライラ・アルドリック・カッパ・ジェシー・田中・ホーエン）は、画面を3×3に分けて同時に登場。キャラを大きく映し、得意技（構え→溜め→必殺の一撃）だけを見せる。名前は小さな札にして、対戦はしない',
+      'カグラとミライは、それぞれ専用の紹介（「新たな挑戦者、参戦！」→ 抜刀と十二の灯 / ジェットで着地して手からロケットを撃つ → 名前と称号とNEWバッジ）。紹介のあとの映像は、より大きく寄って、相手が反撃せず立ったまま、技が全部当たる見せ方。最後にカグラ対ミライの決戦（これは実際の対戦）',
+      'ミライの紹介ポーズは、手を真上に上げて顔が隠れていたのをやめ、手からロケットを撃つポーズに変更（全員集合の画面も同じポーズ）',
       '戦う映像は乱数を固定してあり、毎回同じ試合になる（コンボ・超必殺・技の種類が多く出る試合を事前に自動で選んだ）。重い端末（画質を自動で下げたとき）でも同じ試合になる',
+    ] },
+    { g: '必殺技名の日本語表示と、ミライの超必殺の届く距離', items: [
+      '超必殺技のバナーが、日本語を選んでいてもカグラ・ミライ・クロ・テツ・メイなど一部の技名が英語のまま出ていた不具合を直した。全キャラの超必殺技名を日本語で確認済み',
+      'ミライの Lv2 超必殺「魔法少女ビーム」が、約240px以上離れた相手に1発しか当たらない（以前は届かなかった）不具合を直し、画面の端近くまで全9ヒットが届くように',
+      'カグラの超必殺は全距離で全ヒットすることを確認（空中版のLv3は、ほかのキャラと同じく空中の相手向けの技で、地上の相手には当たらない）',
     ] },
     { g: 'つかみ技の修正（U+I）', items: [
       'つかみが当たらないことがあった問題を直した（クロ・ブロウラー・テツ、タナカが近距離で外していた）。つかみ専用の判定にして、相手の体に触れる距離まで届く。ガード中の相手にも当たり、しゃがみ・ジャンプには当たらない（上段）',
