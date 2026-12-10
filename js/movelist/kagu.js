@@ -19,7 +19,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Grass Reap<small>Low. 3 hits. 9F · −15 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Thrust<span class="tg ovh">Overhead</span><small>Overhead. 2 hits. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Reap<span class="tg ovh">Overhead</span><small>Overhead. 2 hits. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
-          <tr><td>Helm Splitter<span class="tg ovh">Overhead</span><span class="tg aaa">Anti-anti-air</span><small>Overhead. 3 hits. 11F · +5 guarded · +12 on hit. Anti-anti-air: anti-air armor does not stop it, so it wins against the anti-airs.</small></td><td class="cmd">I in the air</td></tr>
+          <tr><td>Helm Splitter<span class="tg ovh">Overhead</span><small>Overhead. 3 hits. 11F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Air Sweep<span class="tg ovh">Overhead</span><small>Overhead. 3 hits. 12F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>First Form: Running Bonfire<small>Mid. 3 hits. 22F · travels 380 px · −2 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Second Form: Drawn Fire<small>Mid. 3 hits. 22F · moves about 260 px · −20 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
@@ -30,7 +30,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Seventh Form: Bonfire Moon<small>Mid. 6 hits. 14F · −18 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Eighth Form: Lingering Ember<small>Mid. 3 hits. 16F · moves about 100 px · −14 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Ninth Form: Leaping Spark<small>Mid. 5 hits. 22F · moves about 110 px · −22 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>Tenth Form: Dripping Fire<span class="tg ovh">Overhead</span><span class="tg aaa">Anti-anti-air</span><small>Overhead. 4 hits. 11F · −12 guarded · knockdown. Anti-anti-air: anti-air armor does not stop it, so it wins against the anti-airs.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Tenth Form: Dripping Fire<span class="tg ovh">Overhead</span><small>Overhead. 4 hits. 11F · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Eleventh Form: Spark Turn<span class="tg ovh">Overhead</span><small>Overhead. 3 hits. 15F · −9 guarded · bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr class="super"><td>Lv2: Final Form: Thousand Lanterns (2 bars)<small>9 hits. 7F · moves about 200 px · −20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Final Form: Thousand Lanterns (air) (2 bars)<small>7 hits. 7F · −18 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
@@ -70,7 +70,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>草薙ぎ<small>下段。3ヒット。発生9F · ガード時−15 · ヒット時+1。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中突き<span class="tg ovh">頭上段</span><small>頭上段。2ヒット。発生8F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 U</td></tr>
           <tr><td>空中薙ぎ<span class="tg ovh">頭上段</span><small>頭上段。2ヒット。発生8F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 J</td></tr>
-          <tr><td>兜割り<span class="tg ovh">頭上段</span><span class="tg aaa">対対空</span><small>頭上段。3ヒット。発生11F · ガード時+5 · ヒット時+12。 対対空：対空のアーマーに止められず、対空に勝つ。</small></td><td class="cmd">空中 I</td></tr>
+          <tr><td>兜割り<span class="tg ovh">頭上段</span><small>頭上段。3ヒット。発生11F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>空中回し斬り<span class="tg ovh">頭上段</span><small>頭上段。3ヒット。発生12F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
           <tr><td>壱ノ型 篝火走り<small>中段。3ヒット。発生22F · 射程380px · ガード時−2 · ヒット時+2。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>弐ノ型 抜き火<small>中段。3ヒット。発生22F · 約260px進む · ガード時−20 · ダウン。</small></td><td class="cmd">→ → + U</td></tr>
@@ -81,7 +81,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>漆ノ型 篝月<small>中段。6ヒット。発生14F · ガード時−18 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>捌ノ型 残り火<small>中段。3ヒット。発生16F · 約100px進む · ガード時−14 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>玖ノ型 飛び火<small>中段。5ヒット。発生22F · 約110px進む · ガード時−22 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>拾ノ型 火垂れ<span class="tg ovh">頭上段</span><span class="tg aaa">対対空</span><small>頭上段。4ヒット。発生11F · ガード時−12 · ダウン。 対対空：対空のアーマーに止められず、対空に勝つ。</small></td><td class="cmd">空中 → → + I</td></tr>
+          <tr><td>拾ノ型 火垂れ<span class="tg ovh">頭上段</span><small>頭上段。4ヒット。発生11F · ガード時−12 · ダウン。</small></td><td class="cmd">空中 → → + I</td></tr>
           <tr><td>拾壱ノ型 火の粉返し<span class="tg ovh">頭上段</span><small>頭上段。3ヒット。発生15F · ガード時−9 · バウンド。</small></td><td class="cmd">空中 ← ← + K</td></tr>
           <tr class="super"><td>Lv2: 終ノ型 千灯万華（2ゲージ）<small>9ヒット。発生7F · 約200px進む · ガード時−20 · ダウン。</small></td><td class="cmd">← ← + パンチ+キック</td></tr>
           <tr class="super"><td>Lv2: 終ノ型 千灯万華（空中）（2ゲージ）<small>7ヒット。発生7F · ガード時−18 · ダウン。</small></td><td class="cmd">空中 ← ← + パンチ+キック</td></tr>

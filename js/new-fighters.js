@@ -418,7 +418,7 @@ CHARS.mirai.takeMul = 1000 / 850;
 // 6.5 s each (3.5 s in Full Boost), and only while she is not being attacked: a hit or a guard stops the clock for a second.
 // In the air she steers with ← → at all times (no battery, no air dash). Full Boost (20 s): her jump runs ×1.35 as far and ×1.15 as high, and the hearts come back twice as fast.
 // An air technique leaves her in the air: up to three in one jump (four in Full Boost), each one cancelling on hit into the next (→ → + I, → → + U, ← ← + J …).
-const MR = { dmg: 1.1, heal: 390, healBoost: 210, hurtHold: 60, barT: 12, chain: 6, chainBoost: 8, jx: 1.35, jv: 1.15, jx0: CHARS.mirai.jumpX, jv0: CHARS.mirai.jumpV };
+const MR = { dmg: 1.1, heal: 720, healBoost: 390, hurtHold: 60, barT: 12, chain: 6, chainBoost: 8, jx: 1.35, jv: 1.15, jx0: CHARS.mirai.jumpX, jv0: CHARS.mirai.jumpV };
 const MR_UP = new Set(['mrJetKnuckle', 'mrJetKick', 'mrBarrage', 'mrMill']);
 const mrChainMax = f => f.kAwake > 0 ? MR.chainBoost : MR.chain;
 { const base = applyHit; applyHit = function (a, d, h) {
