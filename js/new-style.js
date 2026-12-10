@@ -2,7 +2,7 @@
 /* ================= Kagura and Mirai: the way they carry themselves, and what their arts leave in the air =================
    Loaded late, on top of everything shared. Nothing here changes a number of the fight: it is poses (their own guard, jump, landing, dash, walk — no other fighter stands
    like them) and drawing (the fire a form leaves behind, the lanterns of the supers). The katana and the gadgets themselves are in new-draw.js. */
-SPEC_POWER.kagu = { t: 600 }; SPEC_POWER_POSE.kagu = 'kgPower'; SPEC_POWER.mirai = { t: 600 }; SPEC_POWER_POSE.mirai = 'mrPower';
+SPEC_POWER.kagu = { t: 600 }; SPEC_POWER_POSE.kagu = 'kgPower'; SPEC_POWER.mirai = { t: 1200 }; SPEC_POWER_POSE.mirai = 'mrPower';
 const nsNew = f => f && (f.key === 'kagu' || f.key === 'mirai');
 { const P = (t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l) => ({ t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l }), CL = [85, -15, 20, -90];
   Object.assign(POSES, {
@@ -91,8 +91,7 @@ function nsKaguraFX(f) {
     if (f && !f.hidden && isSpec(f) && game.phase !== 'menu') {
       if (f.key === 'kagu') { if (f.state === 'attack' && f.move) nsKaguraFX(f); if (game.phase === 'fight' && !f.ko && game.mode !== 'opening') { if (f.kgIgnT > 0) kgIgnite(f); else if (f.kgFlame) kgBlaze(f); }
         if (f.kAwake > 0 && globalT % 5 === 0 && !f.ko) parts.push({ type: 'aura', x: f.x + vrnd(-22, 22), y: GROUND - f.y - vrnd(10, 120), vx: vrnd(-0.4, 0.4), vy: -vrnd(1, 2.4), life: 24, max: 24, r: vrnd(1.4, 2.6), col: NS_FIRE(f)[1] }); }
-      else if (f.key === 'mirai' && game.phase === 'fight' && !f.ko && game.mode !== 'opening') { mrLights(f);
-        if (f.mDash > 0 && globalT % 2 === 0) parts.push({ type: 'aura', x: f.x - f.facing * vrnd(20, 40), y: GROUND - f.y - vrnd(50, 110), vx: -f.facing * vrnd(1, 3), vy: vrnd(-0.4, 0.4), life: 14, max: 14, r: vrnd(1.6, 3), col: '255,190,90' }); }
+      else if (f.key === 'mirai' && game.phase === 'fight' && !f.ko) { if (typeof mrBarrierFX === 'function') mrBarrierFX(f); }
     }
     return r;
   }; }
@@ -102,7 +101,7 @@ AA_MOVES.kagu = [{ btn: 'hp', down: true, lo: 30, hi: 130 }, { btn: 'hk', ff: tr
 OVH_MOVES.kagu = [{ btn: 'hk', bb: true, lo: 100, hi: 240 }]; OVH_MOVES.mirai = [];
 LOW_MOVES.kagu = [{ btn: 'lk', ff: true, lo: 90, hi: 300 }, { btn: 'hk', down: true, lo: 40, hi: 110 }, { btn: 'lk', down: true, lo: 40, hi: 95 }]; LOW_MOVES.mirai = [{ btn: 'hk', down: true, lo: 40, hi: 110 }, { btn: 'lk', down: true, lo: 40, hi: 92 }];
 DASH_MOVES.kagu = [{ btn: 'lp', ff: true }, { btn: 'lk', ff: true }, { btn: 'hp', ff: true }]; DASH_MOVES.mirai = [{ btn: 'lk', ff: true }, { btn: 'hp', ff: true }, { btn: 'lp', ff: true }];
-CPU_AIR_TECH.kagu = CPU_AIR_TECH.mirai = [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }];
+CPU_AIR_TECH.kagu = [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }]; CPU_AIR_TECH.mirai = CPU_AIR_TECH.kagu;
 for (const key of ['kagu', 'mirai']) for (const d of DEMOS[key] || []) { if (d.cpu) continue; const k = d.steps[0].key;
   d.cpu = { ...(/^(↓ \+ )?[UIJK]$/.test(k) ? { min: 0, max: 100 } : { min: 120, max: 300 }), meter: !!d.aMeter };
   if (/Flame Mantle|Full Boost/.test(d.name)) d.cpuOK = f => f.kAwake > 0; } // (the power-up samples: only while it is on)
@@ -151,7 +150,7 @@ function kaguParts(a, mv) {
    command that touches them — hit or guarded — is stronger: +10 frames for him when it is guarded, and when it hits +7 frames and damage x1.25, on top of the command's own numbers
    (every hit of that command). Then the flame goes out and the count starts again; the hits of the flamed command do not count. The hilt ram, the grab and the shot's fire are not the blade. */
 const KG_FLAME = { need: 3, guard: 10, hit: 7, dmg: 1.25 };
-const MH_RULE = { kagu: KG_FLAME, mirai: { need: 3, guard: 8, hit: 0, dmg: 1.2 } }; // (Mirai's Spark Heart: three hits light the heart; the next gadget that touches them is stronger)
+const MH_RULE = { kagu: KG_FLAME }; // (Mirai has no such rule any more: her hearts are a barrier, see new-fighters.js)
 const kgSword = (a, h) => { const mv = a && a.state === 'attack' && a.move; return mv && !mv.kTackle && !mv.kGrab && !mv.kPower && !(h && h.proj) ? mv : null; };
 { const base = applyHit; applyHit = function (a, d, h) {
     if (!(a && MH_MULTI[a.key] && isSpec(a) && d && a !== d && h)) return base.apply(this, arguments);
@@ -166,7 +165,6 @@ const kgSword = (a, h) => { const mv = a && a.state === 'attack' && a.move; retu
       if (h.kgEchoHit) more = !h.kgEchoEnd; else if (echoN > 1) more = true; else if (mv.kHits) { const H = mv.kHits; let q = 0; for (let i = 1; i < H.length; i++) if (a.mf >= H[i].su - 1) q = i; more = !!(H[q + 1] && H[q + 1].l === H[q].l); } else more = (mv.multi || 1) > 1 && a.hitCount < mv.multi - 1;
       if (more) arguments[2] = h = { ...h, hitstop: Math.min(h.hitstop != null ? h.hitstop : 8, 3) }; }
     if (fl && h.dmg && !h.kgEchoHit) { arguments[2] = h = { ...h, dmg: Math.round(h.dmg * R.dmg) }; echoLast = Math.round(echoLast * R.dmg); }
-    if (!mv && a.key === 'mirai' && h.proj && a.kgFlame && h.dmg) arguments[2] = h = { ...h, dmg: Math.round(h.dmg * R.dmg), kgShotFlamed: true }; // (a charged heart: her shot is the next thing to touch them)
     const r = base.apply(this, arguments);
     if (!mv && h.kgShotFlamed && (r === 'hit' || r === 'block')) { a.kgFlame = false; a.kgHits = 0; a.kgOutT = 30; a.kgBurst = { x: d.x, y: d.y, t: 18 }; if (r === 'block' && d.state === 'blockstun') d.stun += R.guard; return r; }
     if (!mv) { if (r === 'hit' && h.proj && !a.kgFlame) kgCount(a, null); return r; }
@@ -177,9 +175,9 @@ const kgSword = (a, h) => { const mv = a && a.state === 'attack' && a.move; retu
     else if (r === 'hit' && !fl && !a.kgFlame) kgCount(a, mv);
     return r; }; }
 function kgFlush(a) { const e = a.kgEcho; if (!e) return; a.kgEcho = null; if (e.d.ko || e.d.hp <= 0) return; while (e.left-- > 0) applyHit(a, e.d, { ...e.h, dmg: e.left === 0 ? e.last : e.h.dmg, kgEchoEnd: e.left === 0, hitstop: 0 }, ...e.rest); }
-function kgCount(a, mv) { const R = MH_RULE[a.key]; a.kgHits = (a.kgHits || 0) + 1; a.kgHitT = 14;
+function kgCount(a, mv) { const R = MH_RULE[a.key]; if (!R) return; a.kgHits = (a.kgHits || 0) + 1; a.kgHitT = 14;
   if (a.kgHits >= R.need) { if (!a.kgFlame && a.key === 'kagu') a.kgIgnT = 26; a.kgFlame = true; a.kgHits = R.need; if (mv) mv.kgLit = true;
-    if (a.key === 'mirai') { popText(a.x, GROUND - a.y - 205, L('SPARK HEART!', 'スパークハート！'), '255,130,220'); sfx('orb'); } else { popText(a.x, GROUND - a.y - 205, L('BLADE ABLAZE!', '炎刀！'), '255,150,50'); sfx('flame'); } } }
+    popText(a.x, GROUND - a.y - 205, L('BLADE ABLAZE!', '炎刀！'), '255,150,50'); sfx('flame'); } }
 { const base = update; update = function (f, o, inp) { if (f && MH_MULTI[f.key]) { if (f.kgHitT > 0) f.kgHitT--; if (f.kgIgnT > 0) f.kgIgnT--; if (f.kgOutT > 0) f.kgOutT--; if (f.kgBurst && --f.kgBurst.t <= 0) f.kgBurst = null;
     if (f.kgBuf && !f.kgEcho) { const mb = f.state === 'attack' && f.move; // (a cancel pressed while the cut was still landing: it fires as soon as the last hit has)
       if (!mb || --f.kgBufT <= 0) f.kgBuf = null; else if (!(mb.kgMulti && f.hitCount >= 1 && f.hitCount < mb.multi && f.mf - f.lastHitMf <= mb.interval)) { const m0 = f.move, s0 = f.serial; runMove(f, o, f.kgBuf); if (f.move !== m0 || f.serial !== s0) { f.kgBuf = null; return; } } } // (it is tried every frame until it takes — a launcher's juggle starts a few frames after its last hit — for up to 10 frames)
@@ -187,6 +185,8 @@ function kgCount(a, mv) { const R = MH_RULE[a.key]; a.kgHits = (a.kgHits || 0) +
     else if (e && --e.t <= 0) { e.left--; e.t = KG_GAP; const last = e.left <= 0; if (last) f.kgEcho = null; applyHit(f, e.d, { ...e.h, dmg: last ? e.last : e.h.dmg, kgEchoEnd: last }, ...e.rest); // (the next hit of the same cut)
       if (last) { const b = f.kgBuf; f.kgBuf = null; if (b && f.state === 'attack' && f.move === e.mv && kuroCancel(f, o, b)) return; } } }
     return base.apply(this, arguments); }; }
+// (Mirai: no more air techniques cancelled into once the chain's limit is reached)
+{ const base = kuroCancel; kuroCancel = function (f, o, inp) { if (f && f.key === 'mirai' && isSpec(f) && f.y > 0 && typeof mrChainMax === 'function' && (f.mrChain || 0) >= mrChainMax(f) && !inp.sup) return false; return base.apply(this, arguments); }; }
 // (a cancel pressed while the cut's later hits are still landing waits for the last of them)
 { const base = kuroCancel; kuroCancel = function (f, o, inp) { if (f && MH_MULTI[f.key] && f.kgEcho && f.move === f.kgEcho.mv) { f.kgBuf = { ...inp }; f.kgBufT = 14; return false; } return base.apply(this, arguments); }; }
 // the blade lights itself: nothing to read off a gauge. Each hit landed warms the blade a little more (see kgBlade); at the third it bursts into flame on its own (kgIgnite),
@@ -203,16 +203,8 @@ function kgBlaze(f) { const cols = NS_FIRE(f), t = globalT, x = f.x, y = GROUND 
   for (let i = -3; i <= 3; i++) nsTongue(x + i * 15, y, 6, 12 + 11 * Math.sin(t * 0.32 + i * 1.7) ** 2, cols, 0.7, i + 4);
   ctx.restore();
   if (t % 3 === 0 && !f.ko) parts.push({ type: 'aura', x: f.x + vrnd(-24, 24), y: GROUND - f.y - vrnd(10, 130), vx: vrnd(-0.4, 0.4), vy: -vrnd(1.2, 2.6), life: 22, max: 22, r: vrnd(2, 4.5), col: Math.random() < 0.5 ? '255,196,64' : '255,60,90' }); }
-// Mirai's Spark Heart: three hearts at her feet, one for each hit landed; all three glow while the next gadget is charged. When it lands, a big heart bursts from the one it touches.
+// the heart shape (Mirai's hearts under her life bar, her barrier, the balloon and the beam)
 function nsHeart(x, y, r, up) { ctx.beginPath(); for (let i = 0; i <= 28; i++) { const t = i / 28 * Math.PI * 2, px = 16 * Math.pow(Math.sin(t), 3), py = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); if (i) ctx.lineTo(x + px * r / 16, y - up * py * r / 16); else ctx.moveTo(x + px * r / 16, y - up * py * r / 16); } ctx.closePath(); }
-function mrLights(f) { const n = f.kgFlame ? 3 : Math.min(3, f.kgHits || 0), y = GROUND - f.y - 172 * (f.ch.scale || 1), t = globalT; ctx.save(); // (three hearts over her head)
-  for (let i = 0; i < 3; i++) { const x = f.x + (i - 1) * 17, on = i < n, pop = on && i === n - 1 && f.kgHitT > 0 ? 1 + f.kgHitT / 14 : 1, r = (on ? 6.4 : 5.2) * pop * (f.kgFlame ? 1 + 0.18 * Math.sin(t * 0.3 + i * 2) : 1);
-    nsHeart(x, y, r, 1); ctx.fillStyle = on ? 'rgba(255,120,205,.95)' : 'rgba(20,16,24,.55)'; ctx.fill(); ctx.strokeStyle = on ? 'rgba(255,225,245,.95)' : 'rgba(255,255,255,.28)'; ctx.lineWidth = 1.1; ctx.stroke(); }
-  if (f.kgFlame && !f.ko) { ctx.globalCompositeOperation = 'lighter'; const x = f.x, y2 = GROUND - f.y - 92 * (f.ch.scale || 1), k = 1 + 0.12 * Math.sin(t * 0.35); nsHeart(x - f.facing * 14, y2, 11 * k, 1); ctx.fillStyle = 'rgba(255,110,200,.35)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,230,250,.8)'; ctx.lineWidth = 1.6; ctx.stroke(); } // (the heart on her chest glows)
-  const b = f.kgBurst; if (b) { const q = 1 - b.t / 18, bx = b.x, by = GROUND - b.y - 90; ctx.globalCompositeOperation = 'lighter';
-    nsHeart(bx, by, 14 + 40 * q, 1); ctx.fillStyle = `rgba(255,120,210,${0.5 * (1 - q)})`; ctx.fill(); ctx.strokeStyle = `rgba(255,240,250,${0.95 * (1 - q)})`; ctx.lineWidth = 3 * (1 - q) + 1; ctx.stroke();
-    for (let i = 0; i < 6; i++) { const an = i * Math.PI / 3 + t * 0.05, rr = 20 + 60 * q; nsHeart(bx + Math.cos(an) * rr, by + Math.sin(an) * rr * 0.8, 5 * (1 - q) + 2, 1); ctx.fillStyle = `rgba(255,200,235,${0.9 * (1 - q)})`; ctx.fill(); } }
-  ctx.restore(); }
 // The damage rule counts the hits of a combo: every hit after the first does less. Kagura's cuts land several times each, so for him the rule counts CUTS — the hits of one cut
 // all do what that cut does at that point of the combo. A cut split into three hits deals what the same cut would deal as one: his damage is on everybody's scale.
 for (const mk of ['kagu', 'mirai']) { const base = CHARS[mk].dmgFn; if (base) CHARS[mk].dmgFn = function (a, d, h) {

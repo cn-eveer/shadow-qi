@@ -127,8 +127,8 @@ const MR_FX = {
   'Laser Baton': { g: 'baton' }, 'Air Baton': { g: 'baton' }, 'Jet Dive': { g: 'pack', p: 1.1 },
   'Roller Kick': { g: 'boot', leg: 'f', p: 0.9, arc: true, dust: true }, 'Booster Finish': { g: 'boot', leg: 'f', p: 1.5, arc: true }, 'Rocket Stomp': { g: 'boot', leg: 'f', p: 1.4 },
   'Mini Drone': { g: 'drone' }, 'Heart Balloon': { g: 'heart' }, 'Updraft Burst': { g: 'updraft' }, 'Jet Slide': { g: 'pack', p: 0.9, dust: true },
-  'Pocket Rocket': { g: 'hatch' }, 'Heart Beam': { g: 'palms', heart: true }, 'Gatling Nail 1': { g: 'bolt', arm: 'f' }, 'Gatling Nail 2': { g: 'bolt', arm: 'b' }, 'Gatling Nail 3': { g: 'bolt', arm: 'f' }, 'Gatling Nail 4': { g: 'bolt', arm: 'b' }, 'Gatling Nail 5': { g: 'bolt', arm: '2' },
-  'Rocket Kick': { g: 'pack', p: 1.5, boots: true, lines: true }, 'Sky Lift': { g: 'cyclone' }, 'Holo Shield (stance)': { g: 'shield' }, 'Holo Shield': { g: 'shield', burst: true },
+  'Pocket Rocket': { g: 'hatch' }, 'Jet Knuckle': { g: 'spring', arm: 'f', jet: 1.3 }, 'Jet Rush 1': { g: 'spring', arm: 'f', jet: 1.2 }, 'Jet Rush 2': { g: 'spring', arm: 'b', jet: 1.2 }, 'Sky Flare': { g: 'cannon' }, 'Reverse Jet': { g: 'pack', p: 1.2, rev: true }, 'Drone Launcher': { g: 'hatch' }, 'Gatling Nail 1': { g: 'bolt', arm: 'f' }, 'Gatling Nail 2': { g: 'bolt', arm: 'b' }, 'Gatling Nail 3': { g: 'bolt', arm: 'f' }, 'Gatling Nail 4': { g: 'bolt', arm: 'b' }, 'Gatling Nail 5': { g: 'bolt', arm: '2' },
+  'Rocket Kick': { g: 'pack', p: 1.5, boots: true, lines: true }, 'Sky Lift': { g: 'cyclone', jet: 1.2 }, 'Holo Shield (stance)': { g: 'shield' }, 'Holo Shield': { g: 'shield', burst: true },
   'Typhoon Core': { g: 'core' }, 'Reverse Thruster': { g: 'pack', p: 1.2, rev: true }, 'Propeller Kick 1': { g: 'prop', leg: 'f' }, 'Propeller Kick 2': { g: 'prop', leg: 'b' },
   'Meteor Punch (dive)': { g: 'meteor' }, 'Meteor Punch': { g: 'meteor' }, 'Loop Boost (loop)': { g: 'boot', leg: '2', p: 1.2 }, 'Loop Boost': { g: 'boot', leg: 'f', p: 1.3, arc: true },
   'Magic Shot 1': { g: 'cannon' }, 'Magic Shot 2': { g: 'cannon' }, 'Magic Shot 3': { g: 'cannon' }, 'Magic Shot 4': { g: 'cannon' }, 'Magical Beam': { g: 'cannon', beam: true, heart: true },
@@ -201,8 +201,8 @@ function drawMirai(J, C0, o) {
   const f = NF.cur, c = nfPal(C0, NF_DEF.mirai), t = globalT, td = J.td, n = [td[1], -td[0]], sk = c.skin, big = 1.12, sh = NF.shade, hexA = NF.hexA;
   const live = f && f.key === 'mirai' && !o.flash && !o.ghost, A = live ? nfAct(f) : null, X = A ? MR_FX[A.l] : null, G = X ? X.g : null, d = A ? A.d : 0;
   const pw = X ? nfBump(d, 5, Math.max(2, A.act), 7) : 0, run = X ? nfBump(d, 10, A.act + 3, 8) : 0; // (pw: a burst at the hit · run: a burn that lasts the whole rush)
-  const air = live && f.state === 'jump', dash = live && f.mDash > 0, skate = live && f.state === 'dash', boost = live && f.kAwake > 0, sp = f && f.vx ? Math.max(-3, Math.min(3, f.vx * f.facing * 0.4)) : 0;
-  const bat = f ? Math.max(0, Math.min(1, f.mBat != null ? f.mBat / 100 : f.meter / 300)) : 0.7;
+  const air = live && f.state === 'jump', dash = false, skate = live && f.state === 'dash', boost = live && f.kAwake > 0, sp = f && f.vx ? Math.max(-3, Math.min(3, f.vx * f.facing * 0.4)) : 0;
+  const bat = f && f.mrHeart != null ? Math.max(0, Math.min(1, f.mrHeart / 3)) : 1; // (the pack's four lamps show her hearts)
   const up = (p, dd, k) => [p[0] + td[0] * dd + n[0] * k, p[1] + td[1] * dd + n[1] * k];
   const unit = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; };
   const lit = fn => { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; fn(); ctx.restore(); };
@@ -242,8 +242,8 @@ function drawMirai(J, C0, o) {
     for (let i = 0; i < 3; i++) { const an = nfRad(150 - i * 24 + Math.sin(t * 0.12 + i) * 4), L = (62 - i * 13) * k, e = [cc[0] + Math.cos(an) * L, cc[1] + Math.sin(an) * L], q = [cc[0] + Math.cos(an + 0.5) * L * 0.5, cc[1] + Math.sin(an + 0.5) * L * 0.5];
       ctx.fillStyle = `rgba(${WIND},${0.3 * k})`; ctx.beginPath(); ctx.moveTo(cc[0], cc[1]); ctx.quadraticCurveTo(q[0], q[1], e[0], e[1]); ctx.quadraticCurveTo(cc[0] + Math.cos(an - 0.25) * L * 0.6, cc[1] + Math.sin(an - 0.25) * L * 0.6, cc[0], cc[1]); ctx.fill();
       seg(cc, e, 1.6, `rgba(255,255,255,${0.7 * k})`); } });
-  if (live && ((G === 'pack' && X.lines && run > 0.1) || dash)) lit(() => { const k = dash ? 1 : run; for (let i = 0; i < 5; i++) { const y = J.hip[1] - 14 + i * 17 + Math.sin(t * 0.9 + i * 2.1) * 5, x0 = J.hip[0] - 30 - ((t * 9 + i * 23) % 46); seg([x0, y], [x0 - 34 - i * 5, y], 1.6, `rgba(255,255,255,${0.5 * k})`); } });
-  if (live) { const pk = G === 'pack' ? X.p * run : G === 'meteor' ? 1.3 * run : dash ? 1.2 : 0;
+  if (live && ((G === 'pack' && X.lines && run > 0.1) || (X && X.jet && run > 0.1) || dash)) lit(() => { const k = dash ? 1 : run; for (let i = 0; i < 5; i++) { const y = J.hip[1] - 14 + i * 17 + Math.sin(t * 0.9 + i * 2.1) * 5, x0 = J.hip[0] - 30 - ((t * 9 + i * 23) % 46); seg([x0, y], [x0 - 34 - i * 5, y], 1.6, `rgba(255,255,255,${0.5 * k})`); } });
+  if (live) { const pk = G === 'pack' ? X.p * run : G === 'meteor' ? 1.3 * run : X && X.jet ? X.jet * run : dash ? 1.2 : 0;
     if (pk > 0.05) { if (X && X.rev) { mrFlame(up(cc, -4, 6), 0.86, -0.5, 40 * pk, 10); mrFlame(up(cc, 6, 6), 0.94, -0.34, 34 * pk, 9); } // (the reverse thrusters fire forward)
       else { const vx = -td[0] * 0.55 - 0.8, vy = -td[1] * 0.55 - 0.25, m = Math.hypot(vx, vy) || 1; mrFlame(noz, vx / m, vy / m, 46 * pk, 13); mrFlame(up(noz, 4, -3), vx / m, vy / m + 0.12, 30 * pk, 8); } }
     if (X && X.dust && run > 0.1) lit(() => { for (let i = 0; i < 4; i++) dot([J.f2[0] - 12 - i * 13 - (t * 3 % 13), floor + 5 + i * 2.5], (5 + i * 2.2) * run, `rgba(230,236,245,${0.22 * run})`); }); }

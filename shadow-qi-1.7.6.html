@@ -2075,7 +2075,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card mirai" data-tab="mirai" data-lang="en">
       <h2>MIRAI<span>Gadget Girl</span></h2>
-      <p class="blurb">A gadget girl: spring fists and blasters in the gauntlets, jets in the boots and the pack, wind from her palms. Jets burn orange, wind is white-blue, the blaster is pink. She can steer in the air and air-dash (double-tap → → or ← ← in the air; 25 battery, once per jump). Steering drains the battery, the floor recharges it. Her gadgets land two or three times each (for the damage of one blow). Every hit that connects lights a heart over her head; at three hearts the next gadget that touches them is stronger: x1.2 damage, and 8 frames better when guarded. Then the hearts go out and the count starts again. She takes about 18% more damage (850 HP). P + K is Full Boost for ten seconds: wings of light, unlimited battery and air dashes, +10% damage.</p>
+      <p class="blurb">A gadget girl: spring fists and blasters in the gauntlets, jets in the boots and the pack, wind from her palms. Jets burn orange, wind is white-blue, the blaster is pink. → → moves are rushes on her arm and leg jets; ← ← moves are gadgets. She steers in the air at all times (no air dash). Three hearts sit under her life bar: while she is attacking in the air, a heart takes the next blow that would hit her (an anti-air, a shot) and her attack goes on. Throws and supers go through; one heart covers 12 frames. A heart comes back every 6.5 seconds, but only while she is not being attacked (a hit or a guard stops the clock for one second). Her air techniques leave her in the air: after one hits she can cancel into the next, up to three in one jump (four in Full Boost). Her gadgets land two or three times each (for the damage of one blow). She takes about 18% more damage (850 HP). P + K is Full Boost for twenty seconds: wings of light, her jumps go about 1.35x as far and 1.15x as high, a heart comes back every 3.5 seconds, +10% damage.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
@@ -2092,21 +2092,24 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Jet Dive<small>Mid. 3 hits. 9F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Rocket Stomp<small>Mid. 2 hits. 10F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>Pocket Rocket<small>Mid. 18F · travels 400 px · +2 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Heart Beam<small>Mid. 3 hits. 14F · travels 420 px · −4 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Jet Knuckle<small>Mid. 14F · rushes about 200 px on the arm jet · −6 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Gatling Nail<small>Mid. 5 hits. 12F · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Rocket Kick<small>Mid. 3 hits. 14F · moves about 340 px · −12 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Rocket Kick<small>Mid. 3 hits. 14F · moves about 340 px, flat out (her hurt box is low: a high passes over) · −12 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Sky Lift<small>High. 3 hits. 12F · −22 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Holo Shield<small>Mid. 2 hits. 6F.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Typhoon Core<small>Mid. 3 hits. 26F · travels 350 px · +6 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Reverse Thruster<small>Mid. 2 hits. 16F · moves about 140 px · −10 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Drone Launcher<small>Mid. 2 hits. 16F · travels 380 px · −6 guarded · stuns.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Propeller Kick<small>Mid. 5 hits. 16F · −16 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>Meteor Punch<small>Mid. 3 hits. 9F · −8 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Loop Boost<small>Mid. 3 hits. 15F · −5 guarded · bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Meteor Punch<small>Mid. 3 hits. 9F · −8 guarded · knockdown. On a hit or a guard she springs back up into the air. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Loop Boost<small>Mid. 3 hits. 15F · −5 guarded · bounces them. From high up it stays up there. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Jet Rush<small>Mid. 2 hits. 8F · rushes about 150 px, flat (her hurt box is low: a high passes over) · −6 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + U in the air</td></tr>
+          <tr><td>Reverse Jet<small>Mid. 10F · she backs away about 120 px while kicking · −6 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + J in the air</td></tr>
+          <tr><td>Sky Flare<small>High. 9F · up and forward: the air anti-air · launches. Cancels into an air technique on hit.</small></td><td class="cmd">← → + U in the air</td></tr>
           <tr class="super"><td>Lv2: Magical Beam (2 bars)<small>9 hits. 7F · moves about 160 px · −20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Magical Beam (air) (2 bars)<small>7 hits. 7F · −18 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv3: Gadget Full Course (3 bars)<small>12 hits. 8F · moves about 220 px · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3: Gadget Full Course (air) (3 bars)<small>12 hits. 8F · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
-          <tr class="super"><td>Lv1: Full Boost (1 bar)<small>Power-up. The gathering is long and unguarded (about 48F): a hit stops it. Lasts 10 seconds.</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr class="super"><td>Lv1: Full Boost (1 bar)<small>Power-up. The gathering is long and unguarded (about 48F): a hit stops it. Lasts 20 seconds: longer, higher jumps, hearts back every 3.5 seconds, +10% damage.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Desperation Tackle (35% guard meter)<small>Mid. 16F · 0 guarded (not minus) · launches. Costs guard meter, not MP. Armor from its first frame to the end of its hit: it takes a blow and keeps going. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun. It runs up to 280 px at one steady speed, however far they are (the further, the later it comes out), with little recovery after.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
         </tbody>
@@ -2126,7 +2129,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     </article>
     <article class="card mirai" data-tab="mirai" data-lang="ja" hidden>
       <h2>ミライ<span>ガジェット少女</span></h2>
-      <p class="blurb">ガジェットで戦う少女。腕にはバネの拳とブラスター、ブーツと背中のパックにジェット、手のひらから風。ジェットはオレンジの炎、風は白と水色、ブラスターはピンクの光。空中で動きを操作でき、エアダッシュ（空中で→→か←←・電池25・1ジャンプに1回）もできる。動かすと電池が減り、地面で回復する。ガジェットはどれも2〜3回当たる（ダメージは一撃ぶん）。技が当たるたびに頭上のハートが点灯し、3つそろうと次に相手に触れたガジェットは強くなる（ダメージ1.2倍・ガードされても+8F）。使うとハートは消え、数え直し。体力は850相当（受けるダメージ約1.18倍）。P+Kで10秒間「フルブースト」：光の翼が出て、電池・エアダッシュ無制限、ダメージ1割増し。</p>
+      <p class="blurb">ガジェットで戦う少女。腕にはバネの拳とブラスター、ブーツと背中のパックにジェット、手のひらから風。ジェットはオレンジの炎、風は白と水色、ブラスターはピンクの光。→→の技は腕や脚のジェットで突っ込む技、←←の技はガジェットを使う技。空中ではいつでも動きを操作できる（エアダッシュはなし）。体力バーの下に3つのハートがあり、空中で攻撃している最中に受けた攻撃（対空・飛び道具）をハート1つで1回無効にして、攻撃を続ける。投げと超必殺技は貫通し、ハート1つで12フレームぶんをかばう。ハートは6.5秒で1つ回復するが、攻撃を受けていないあいだだけ（被弾・ガードの後は1秒止まる）。空中技は終わっても空中に残り、ヒットすれば次の空中技へキャンセルできる（1回のジャンプで3回まで、フルブースト中は4回）。ガジェットはどれも2〜3回当たる（ダメージは一撃ぶん）。体力は850相当（受けるダメージ約1.18倍）。P+Kで20秒間「フルブースト」：光の翼が出て、ジャンプが約1.35倍遠く・約1.15倍高くなり、ハートが3.5秒で1つ回復し、ダメージ+10%。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
       <div class="scroll"><table>
         <tbody>
@@ -2143,21 +2146,24 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ジェットダイブ<small>中段。3ヒット。発生9F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>ロケットストンプ<small>中段。2ヒット。発生10F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
           <tr><td>ポケットロケット<small>中段。発生18F · 射程400px · ガード時+2 · ヒット時+6。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ハートビーム<small>中段。3ヒット。発生14F · 射程420px · ガード時−4 · ダウン。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ジェットナックル<small>中段。発生14F · 腕のジェットで約200px突進 · ガード時−6 · ダウン。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>ガトリング・ネイル<small>中段。5ヒット。発生12F · ガード時−12 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>ロケットキック<small>中段。3ヒット。発生14F · 約340px進む · ガード時−12 · ダウン。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>ロケットキック<small>中段。3ヒット。発生14F · 低い姿勢で約340px進む（上段は上を通過） · ガード時−12 · ダウン。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>スカイリフト<small>上段。3ヒット。発生12F · ガード時−22 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ホロシールド<small>中段。2ヒット。発生6F。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>タイフーンコア<small>中段。3ヒット。発生26F · 射程350px · ガード時+6 · スタン。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>リバーススラスター<small>中段。2ヒット。発生16F · 約140px進む · ガード時−10 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>ドローン射出<small>中段。2ヒット。発生16F · 射程380px · ガード時−6 · スタン。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>プロペラキック<small>中段。5ヒット。発生16F · ガード時−16 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>メテオパンチ<small>中段。3ヒット。発生9F · ガード時−8 · ダウン。</small></td><td class="cmd">空中 → → + I</td></tr>
-          <tr><td>ループブースト<small>中段。3ヒット。発生15F · ガード時−5 · バウンド。</small></td><td class="cmd">空中 ← ← + K</td></tr>
+          <tr><td>メテオパンチ<small>中段。3ヒット。発生9F · ガード時−8 · ダウン。ヒットかガードで空中に跳ね返る。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + I</td></tr>
+          <tr><td>ループブースト<small>中段。3ヒット。発生15F · ガード時−5 · バウンド。高いところでは高いまま宙返り。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + K</td></tr>
+          <tr><td>ジェットラッシュ<small>中段。2ヒット。発生8F · 低い姿勢で約150px突進（上段は上を通過） · ガード時−6。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + U</td></tr>
+          <tr><td>リバースジェット<small>中段。発生10F · 蹴りながら約120px後退 · ガード時−6。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + J</td></tr>
+          <tr><td>スカイフレア<small>上段。発生9F · 前上方への空中対空 · 打ち上げ。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← → + U</td></tr>
           <tr class="super"><td>Lv2: 魔法少女ビーム（2ゲージ）<small>9ヒット。発生7F · 約160px進む · ガード時−20 · ダウン。</small></td><td class="cmd">← ← + パンチ+キック</td></tr>
           <tr class="super"><td>Lv2: 魔法少女ビーム（空中）（2ゲージ）<small>7ヒット。発生7F · ガード時−18 · ダウン。</small></td><td class="cmd">空中 ← ← + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: ガジェット・フルコース（3ゲージ）<small>12ヒット。発生8F · 約220px進む · ガード時−40 · 打ち上げ。</small></td><td class="cmd">→ → + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: ガジェット・フルコース（空中）（3ゲージ）<small>12ヒット。発生8F · ガード時−40 · 打ち上げ。</small></td><td class="cmd">空中 → → + パンチ+キック</td></tr>
-          <tr class="super"><td>フルブースト（1ゲージ）<small>パワーアップ。ためは長く無防備（約48F）で、被弾で中断される。10秒間、攻撃のたびに追加の効果。</small></td><td class="cmd">パンチ+キック</td></tr>
+          <tr class="super"><td>フルブースト（1ゲージ）<small>パワーアップ。ためは長く無防備（約48F）で、被弾で中断される。20秒間：ジャンプが遠く・高くなり、ハートが3.5秒で1つ回復し、ダメージ+10%。</small></td><td class="cmd">パンチ+キック</td></tr>
           <tr><td>捨て身タックル（ガードゲージ35%）<small>中段。16F・ガード0（不利なし）・ヒット：打ち上げ。MPではなくガードゲージを使う。出始めから攻撃判定の終わりまでアーマー：攻撃を受けても止まらない。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せる。やられ中・ガード中は出せない。走る速さは距離に関係なく一定で、最大280px。技後の硬直も短い。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
         </tbody>
@@ -12838,6 +12844,7 @@ function healthBar(f, x, left) {
   ctx.fillText(game.online ? (f.netName || '') + (f.side === NET.side ? L(' (you)', '（あなた）') : '') : game.watch ? 'CPU ' + (f.side + 1) : game.demo ? (f.side === 0 ? L('DEMO', '見本') : L('DUMMY', 'ダミー')) : f.side === 0 ? L('YOU', 'あなた') : (game.training ? L('DUMMY', 'ダミー') : 'CPU'), left ? x + nw + 8 : x + w - nw - 8, ny + 4);
   if (f.ch.ammo && f.key !== 'alchemist') ammoRow(f, left ? x + w - 52 : x + 52, ny + 9, left);
   if (f.golem) fuseGauge(f, left ? x + w - 52 : x + 52, ny + 9, left); // (Hohen: the fusion gauge, under his stones)
+  if (f.key === 'mirai' && typeof mrHeartRow === 'function') mrHeartRow(f, left ? x + w - 60 : x + 60, ny + 9, left); // (Mirai: her three hearts)
   for (let i = 0; i < (game.training ? 0 : 2); i++) {
     const cx = left ? x + w - 10 - i * 20 : x + 10 + i * 20;
     ctx.beginPath(); ctx.arc(cx, ny + 9, 6.5, 0, Math.PI * 2);
@@ -13038,7 +13045,7 @@ const OP_PRO = 56, OP_GRID = 190, OP_NEW = 170, OP_CUT = 150; // OP_GRID: the ni
 // the two newest fighters get a spotlight of their own, then a real CPU-vs-CPU fight filmed (the actual game; each fight has a fixed random seed, so it is the same fight every time:
 // the seeds were picked by sweeping many matches for the ones with the most going on, see tools/op-seeds.js). from: steps to fast-forward before the camera starts; len: frames filmed
 const OP_MATCHES = [
-  { a: 'kagu', b: 'alchemist', seed: 17, from: 184, len: 290, intro: 'kagu', pas: true }, { a: 'mirai', b: 'ninja', seed: 37, from: 104, len: 290, intro: 'mirai', pas: true },
+  { a: 'kagu', b: 'alchemist', seed: 17, from: 184, len: 290, intro: 'kagu', pas: true }, { a: 'mirai', b: 'ninja', seed: 3, from: 120, len: 290, intro: 'mirai', pas: true },
   { a: 'kagu', b: 'mirai', seed: 42, from: 112, len: 270, hp: 380, fin: true }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
 const OP_NTH = { kagu: ['THE TENTH WARRIOR', '十人目の戦士'], mirai: ['THE ELEVENTH WARRIOR', '十一人目の戦士'] };
 const OP_NEWS = { head: () => L('A NEW CHALLENGER!', '新たな挑戦者、参戦！'), sub: key => L(...(OP_NTH[key] || ['A NEW WARRIOR', '新たな戦士'])), badge: () => L('NEW!', '新登場') };
@@ -16161,7 +16168,7 @@ if (!SPEC_DATA.staff.some(r => r.c === '← → + I')) SPEC_DATA.staff.push({ c:
    Kagura: a plain, formal wandering swordsman (rurouni) of the Hitō style (緋灯流). The katana rests in its scabbard; every attack draws it, and fire follows each cut.
      P + K  焔纏い Flame Mantle (1 bar, 10 s): the blade burns — every blow that lands sets them burning.
    Mirai: a kid otaku girl in a cat-ear hoodie, with gadget gauntlets and jet boots. Wind. She steers in the air (like Mei) and has a battery that fuels jets.
-     P + K  フルブースト (1 bar, 10 s): the boots stay lit and every move comes out faster.                                                               */
+     P + K  フルブースト (1 bar, 20 s): the boots stay lit, her jumps go farther and higher, her hearts come back twice as fast.                                                               */
 const NF = {
   shade: (hex, d) => { const v = parseInt(hex.slice(1), 16), c = x => Math.max(0, Math.min(255, x)); return '#' + ((1 << 24) | (c((v >> 16) + d) << 16) | (c(((v >> 8) & 255) + d) << 8) | c((v & 255) + d)).toString(16).slice(1); },
   hexA: (hex, a) => { const v = parseInt(hex.slice(1), 16); return `rgba(${v >> 16},${(v >> 8) & 255},${v & 255},${a})`; },
@@ -16217,12 +16224,14 @@ Object.assign(POSES, {
   mrRkW: P(30, 50,140, 40,130, 40,-40, -40,-90), mrRk: P(40, 80,100, 20,60, 40,-40, -40,-90),         // Pocket Rocket: down on one knee, the pack fires
   mrVxW: P(-10, 150,120, 140,110, 14,-4, -26,-10), mrVx: P(26, 104,98, 72,80, 46,-4, -40,-26),             // Vortex Cannon: both palms
   mrGunW: P(-6, -20,70, -10,60, 18,-2, -28,-10), mrGunA: P(-6, 94,94, -10,100, 20,6, -30,-6), mrGunB: P(4, 10,110, 96,92, 26,0, -28,-14), mrGunC: P(-8, 92,92, 84,84, 22,10, -34,-8), // Rapid Blaster: one arm, the other, both
-  mrJetW: P(20, 20,100, 0,80, 50,-30, -30,-60), mrJet: P(-62, -140,-150, -120,-140, 102,100, 60,20),  // Rocket Kick
+  mrJetW: P(20, 20,100, 0,80, 50,-30, -30,-60), mrJet: P(-62, -140,-150, -120,-140, 102,100, 60,20),  // Rocket Kick (old)
+  mrJetLow: P(-84, -52,-60, -30,-40, 100,98, 70,40),  // Rocket Kick: flat out, the legs thrusting ahead
   mrUpperW: P(44, 30,70, 20,60, 70,-20, -20,-50), mrUpper: P(-10, 176,178, -20,40, 60,-30, -6,-4),    // Cyclone Lift
   mrParry: P(-2, 84,100, 60,130, 14,-2, -22,-12), mrParryShot: P(6, 100,96, -50,-80, 30,10, -40,-10),    // Holo Shield
   mrTyW: P(4, 70,110, 60,100, 16,-2, -22,-12), mrTy: P(30, 66,76, 56,66, 56,-10, -46,-36),              // Typhoon Core: wound up between the hands
   mrBackW: P(-14, 60,150, 40,140, 40,20, 10,-10), mrBack: P(40, -10,60, 20,120, 50,0, -44,-30),       // Reverse Thruster: the shoulder
   mrSpinW: P(16, 70,140, 50,130, 24,-20, -24,-20), mrSpinA: P(-34, 60,150, -60,-30, 104,98, -12,-4), mrSpinB: P(-30, -50,-20, 50,140, -12,-4, 106,100), // Propeller Kick
+  mrRushW: P(30, 60,100, 40,90, 20,-30, -20,-60), mrRush: P(76, 98,100, 90,94, -50,-68, -64,-84),               // Jet Rush: flat out on the arm jets, the legs trailing
   mrMeteorW: P(10, -20,90, 20,120, 30,-40, -20,-70), mrMeteor: P(56, 96,98, -40,-70, 20,-40, -40,-80), // Meteor Punch
   mrLoopW: P(70, 60,120, 50,110, 110,-10, 90,-30), mrLoop: P(-20, 40,130, 20,120, 100,96, 40,-40),    // Loop Boost
   mrSup1: P(12, 90,90, 60,100, 44,-8, -44,-28), mrSup2: P(24, 86,88, 58,98, 56,-14, -52,-34), mrSup3: P(-16, 100,96, 70,104, 24,6, -40,-10), // the cannon: braced, leaning in, the recoil
@@ -16313,16 +16322,19 @@ SPEC_DATA.mirai = [
   { c: 'J, K', nm: 'Heel and Booster', hits: [NH('Jet Heel', 'mid', 5, 3, null, null, null, [42, 82, 40, 76], 12, { st: 8, cx: 'tech' }), NH('Booster Finish', 'mid', 12, 4, 20, -12, 'hit:kd', [44, 100, 50, 100], 48, { st: 12 })] },
   { c: 'U, U, U', nm: 'Triple Clockwork', hits: [NH('Clockwork Punch', 'high', 6, 2, null, null, null, [46, 80, 92, 112], 10, { st: 12, cx: 'tech' }), NH('Clockwork Punch 2', 'high', 8, 2, null, null, null, [46, 80, 92, 112], 10, { st: 8 }), NH('Twin Blaster', 'high', 10, 3, 22, -9, 'hit:kd', [46, 110, 90, 118], 38, { st: 8 })] },
   { c: '← → + U', nm: 'Pocket Rocket', hits: [NH('Pocket Rocket', 'mid', 18, 3, 19, 2, 6, null, 33, { p: 400 })] },
-  { c: '→ → + U', nm: 'Heart Beam', hits: [NH('Heart Beam', 'mid', 14, 3, 21, -4, 'hit:kd', null, 52, { p: 420 })] },
+  { c: '→ → + U', nm: 'Jet Knuckle', hits: [NH('Jet Knuckle', 'mid', 14, 3, 18, -6, 'hit:kd', [40, 105, 70, 125], 48, { tr: 200 })] },
   { c: '→ → + I', nm: 'Gatling Nail', hits: [NS('Gatling Nail 1', 'mid', 12, 2, [40, 125, 80, 120], 12, { tr: 60 }), NS('Gatling Nail 2', 'mid', 5, 2, [40, 125, 80, 120], 12), NS('Gatling Nail 3', 'mid', 5, 2, [40, 125, 80, 120], 12), NS('Gatling Nail 4', 'mid', 5, 2, [40, 125, 80, 120], 12), NH('Gatling Nail 5', 'mid', 5, 4, 22, -12, 'hit:kd', [40, 130, 80, 120], 26)] },
   { c: '→ → + J', nm: 'Rocket Kick', hits: [NH('Rocket Kick', 'mid', 14, 6, 22, -12, 'hit:kd', [10, 120, 20, 100], 58, { tr: 340 })] },
   { c: '→ → + K', nm: 'Sky Lift', hits: [NH('Sky Lift', 'high', 12, 9, 28, -22, 'hit:launch', [25, 95, 60, 190], 66, { tr: 60 })] },
   { c: '← ← + U', nm: 'Holo Shield', hits: [NH('Holo Shield (stance)', null, 6, 24, 26, null, null, null, 0), NS('Holo Shield', 'mid', 5, 5, [20, 110, 50, 140], 38, { })] },
   { c: '← ← + I', nm: 'Typhoon Core', hits: [NH('Typhoon Core', 'mid', 26, 8, 22, 6, 'hit:stun', null, 70, { p: 350 })] },
-  { c: '← ← + J', nm: 'Reverse Thruster', hits: [NH('Reverse Thruster', 'mid', 16, 6, 20, -10, 'hit:kd', [20, 100, 40, 100], 52, { tr: 140 })] },
+  { c: '← ← + J', nm: 'Drone Launcher', hits: [NH('Drone Launcher', 'mid', 16, 3, 20, -6, 'hit:stun', null, 36, { p: 380 })] },
   { c: '← ← + K', nm: 'Propeller Kick', hits: [NS('Propeller Kick 1', 'mid', 16, 6, [20, 90, 40, 110], 26, { tr: 30 }), NH('Propeller Kick 2', 'mid', 8, 7, 26, -16, 'hit:launch', [20, 95, 40, 140], 48)] },
-  { c: '(in air) → → + I', nm: 'Meteor Punch', hits: [NS('Meteor Punch (dive)', 'mid', 9, 14, [30, 90, 40, 80], 30, { air: 110, tr: 90 }), NH('Meteor Punch', 'mid', 6, 9, 12, -8, 'hit:down', [30, 100, 40, 90], 38)] },
-  { c: '(in air) ← ← + K', nm: 'Loop Boost', hits: [NS('Loop Boost (loop)', 'mid', 15, 11, [20, 80, 40, 100], 28, { air: 120, tr: 100 }), NH('Loop Boost', 'mid', 4, 11, 15, -5, 'hit:bounce', [30, 85, 40, 80], 35, { cx: 'airsuper' })] },
+  { c: '(in air) → → + I', nm: 'Meteor Punch', hits: [NS('Meteor Punch (dive)', 'mid', 9, 14, [30, 90, 40, 80], 30, { air: 110, tr: 90 }), NH('Meteor Punch', 'mid', 6, 9, 12, -8, 'hit:down', [30, 100, 40, 90], 38, { cx: 'air' })] },
+  { c: '(in air) ← ← + K', nm: 'Loop Boost', hits: [NS('Loop Boost (loop)', 'mid', 15, 11, [20, 80, 40, 100], 28, { air: 120, tr: 100 }), NH('Loop Boost', 'mid', 4, 11, 15, -5, 'hit:bounce', [30, 85, 40, 80], 35, { cx: 'air' })] },
+  { c: '(in air) → → + U', nm: 'Jet Rush', hits: [NS('Jet Rush 1', 'mid', 8, 5, [30, 115, 50, 125], 22), NH('Jet Rush 2', 'mid', 6, 5, 14, -6, 4, [30, 115, 50, 125], 22, { cx: 'air' })] },
+  { c: '(in air) ← ← + J', nm: 'Reverse Jet', hits: [NH('Reverse Jet', 'mid', 10, 6, 12, -6, 4, [20, 100, 45, 110], 24, { cx: 'air' })] },
+  { c: '(in air) ← → + U', nm: 'Sky Flare', hits: [NH('Sky Flare', 'high', 9, 6, 12, -6, 'hit:launch', [20, 120, 40, 220], 28, { cx: 'air' })] },
   { c: '← ← + Punch + Kick', nm: 'Lv2 Super: Magical Beam', hits: [NS('Magic Shot 1', null, 7, 7, [40, 560, 40, 125], 40, { tr: 160 }), NS('Magic Shot 2', null, 12, 7, [40, 560, 40, 125], 40), NS('Magic Shot 3', null, 12, 7, [40, 560, 40, 125], 40), NS('Magic Shot 4', null, 12, 7, [40, 560, 40, 125], 40), NH('Magical Beam', null, 12, 7, 30, -20, 'hit:down', [40, 580, 30, 130], 80)] },
   { c: '(in air) ← ← + Punch + Kick', nm: 'Lv2 Super: Magical Beam (air)', hits: [NS('Sky Beam 1', null, 7, 11, [20, 150, 40, 90], 49, { air: 60 }), NS('Sky Beam 2', null, 12, 9, [20, 150, 40, 90], 49, { air: 60 }), NS('Sky Beam 3', null, 12, 6, [20, 150, 40, 90], 49), NH('Sky Beam Finish', null, 12, 'until landing', 22, -18, 'hit:down', [20, 150, 40, 90], 98)] },
   { c: '→ → + Punch + Kick', nm: 'Lv3 Super: Gadget Full Course', hits: [NS('Full Course 1', null, 8, 6, [30, 135, 50, 125], 30, { tr: 220 }), NS('Full Course 2', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 3', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 4', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 5', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 6', null, 11, 6, [30, 135, 50, 125], 30, { g: -40, gapBs: -6 }), NS('Full Course 7', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 8', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 9', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 10', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 11', null, 11, 6, [30, 135, 50, 125], 30), NH('Grand Cyclone', null, 13, 8, 40, -40, 'hit:launch', [15, 135, 95, 140], 61)] },
@@ -16399,16 +16411,19 @@ SPEC_CFG.mirai = {
   stringPose: { mrS1: ['mrdIW', 'mrdI'], mrS2: ['mrKW', 'mrK'], mrS3: ['mrGunW', 'mrGunB'], mrS4: ['mrGunW', 'mrGunC'] },
   tech: {
     '← → + U': { id: 'mrMissile', slot: 'bf:lp', mode: 'shot' },
-    '→ → + U': { id: 'mrAirCannon', slot: 'fP', mode: 'shot' },
-    '→ → + I': { id: 'mrBarrage', slot: 'fPH', mode: 'seq', go: 'step', poses: ['mrGunA', 'mrGunB', 'mrGunC'], winds: ['mrGunW', 'mrGunA', 'mrGunB'] },
-    '→ → + J': { id: 'mrJetKick', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'mrJet', dsp: 17, poses: ['mrJet'], winds: ['mrJetW'] },
+    '→ → + U': { id: 'mrJetKnuckle', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'mrGunW', dsp: 14, poses: ['mrGunA'], winds: ['mrGunW'] }, // (the arm's jet drives her in: → → is a rush of jets, ← ← the gadgets)
+    '→ → + I': { id: 'mrBarrage', slot: 'fPH', mode: 'seq', go: 'step', travel: 120, poses: ['mrGunA', 'mrGunB', 'mrGunC'], winds: ['mrGunW', 'mrGunA', 'mrGunB'] },
+    '→ → + J': { id: 'mrJetKick', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'mrJetLow', dsp: 17, poses: ['mrJetLow'], winds: ['mrJetW'] }, // (flat out: her hurt box is low enough for a high blow to pass over)
     '→ → + K': { id: 'mrUpper', slot: 'fKH', mode: 'seq', go: 'dash', goPose: 'mrUpperW', dsp: 9, poses: ['mrUpper'], winds: ['mrUpperW'] },
     '← ← + U': { id: 'mrParry', slot: 'bP', mode: 'parry', counter: 'mrCounter', base: 'pushParry', parryPose: 'mrParry', poses: ['mrParryShot'], winds: ['mrParry'] },
     '← ← + I': { id: 'mrTyphoon', slot: 'bPH', mode: 'shot' },
-    '← ← + J': { id: 'mrBack', slot: 'bK', mode: 'seq', go: 'backstep', poses: ['mrBack'], winds: ['mrBackW'] },
+    '← ← + J': { id: 'mrDrone', slot: 'bK', mode: 'shot' },
     '← ← + K': { id: 'mrMill', slot: 'bKH', mode: 'seq', go: 'step', poses: ['mrSpinA', 'mrSpinB'], winds: ['mrSpinW', 'mrSpinA'] },
     '(in air) → → + I': { id: 'mrAirDash', mode: 'seq', go: 'air', air: 'drop', poses: ['mrMeteor', 'mrMeteor'], winds: ['mrMeteorW', 'mrMeteor'] },
-    '(in air) ← ← + K': { id: 'mrFlip', mode: 'seq', go: 'air', air: 'flip', travel: 110, poses: ['mrLoop'], winds: ['mrLoopW'] },
+    '(in air) ← ← + K': { id: 'mrFlip', mode: 'seq', go: 'air', air: 'flip', travel: 110, stayHigh: 90, poses: ['mrLoop'], winds: ['mrLoopW'] }, // (from high up the loop stays up there)
+    '(in air) → → + U': { id: 'mrJetRush', mode: 'seq', go: 'air', air: 'stay', glide: 9, poses: ['mrRush', 'mrRush'], winds: ['mrRushW', 'mrRush'] }, // (a flat rush on the arm jets, low and quick)
+    '(in air) ← ← + J': { id: 'mrBackJet', mode: 'seq', go: 'air', air: 'stay', glide: -8.5, glideFrom: 8, glideN: 14, poses: ['mrBack'], winds: ['mrBackW'] }, // (back out of their reach, kicking)
+    '(in air) ← → + U': { id: 'mrFlare', mode: 'seq', go: 'air', air: 'stay', poses: ['mrVx'], winds: ['mrVxW'] }, // (Sky Flare: the air anti-air)
   },
   supers: {
     'Punch + Kick': { id: 'mrLv1', go: 'step', poses: ['mrSup3'], winds: ['mrSup1'] },
@@ -16443,7 +16458,7 @@ const NF_COMBOS = {
   mirai: [
     { type: 'Links', n: 'Triple Clockwork', tier: 'Short · weak', bars: '0', steps: [{ r: 'U, U, U', h: 0 }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
     { type: 'Links', n: 'Clockwork into Updraft', tier: 'Short · medium', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
-    { type: 'Cancels', n: 'Baton into Heart Beam', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }] },
+    { type: 'Cancels', n: 'Baton into Jet Knuckle', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }] },
     { type: 'Cancels', n: 'Baton into Rocket Kick', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + J', k: 'tcancel' }] },
     { type: 'Cancels', n: 'Baton into Gatling Nail', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I', k: 'tcancel' }] },
     { type: 'Juggles', n: 'Balloon, Sky Lift', tier: 'Medium · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '→ → + K', k: 'juggle' }] },
@@ -16452,6 +16467,8 @@ const NF_COMBOS = {
     { type: 'Power-up', n: 'Full Boost Triple Clockwork', tier: 'Medium · strong', bars: '0', awk: true, ax: 420, bx: 500, steps: [{ r: 'U, U, U', h: 0 }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
     { type: 'Juggles', n: 'Balloon into Loop Boost', tier: 'Medium · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
     { type: 'Juggles', n: 'Sky Lift into Loop Boost', tier: 'Medium · strong', bars: '0', steps: [{ r: 'K' }, { r: '→ → + K', k: 'tcancel' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
+    { type: 'Juggles', n: 'Balloon, Jet Rush, Reverse Jet', tier: 'Medium · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) → → + U', k: 'juggle', jump: true }, { r: '(in air) ← ← + J', k: 'aircancel' }] },
+    { type: 'Juggles', n: 'Sky Lift, Sky Flare, Meteor Punch', tier: 'Medium · strong', bars: '0', steps: [{ r: 'K' }, { r: '→ → + K', k: 'tcancel' }, { r: '(in air) ← → + U', k: 'juggle', jump: true }, { r: '(in air) → → + I', k: 'aircancel' }] },
     { type: 'Juggles', n: 'Updraft Burst, Loop Boost, Triple Clockwork', tier: 'Long · strong', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   ],
 };
@@ -16485,25 +16502,25 @@ const NF_COMBO_JA = {
 Object.assign(LABEL_JA, NF_JA);
 Object.assign(LABEL_JA, { // Mirai's gadgets, by their new names
   'Clockwork Punch': 'ゼンマイパンチ', 'Clockwork Punch 2': 'ゼンマイパンチ二', 'Air Baton': 'エアバトン', 'Jet Heel': 'ジェットヒール', 'Air Heel': 'エアヒール', 'Laser Baton': 'レーザーバトン', 'Jet Dive': 'ジェットダイブ',
-  'Mini Drone': 'ミニドローン', 'Heart Balloon': 'ハートバルーン', 'Roller Kick': 'ローラーキック', 'Heart Beam': 'ハートビーム', 'Gatling Nail': 'ガトリング・ネイル', 'Sky Lift': 'スカイリフト',
+  'Mini Drone': 'ミニドローン', 'Heart Balloon': 'ハートバルーン', 'Roller Kick': 'ローラーキック', 'Heart Beam': 'ハートビーム', 'Jet Knuckle': 'ジェットナックル', 'Drone Launcher': 'ドローン射出', 'Jet Rush': 'ジェットラッシュ', 'Jet Rush 1': 'ジェットラッシュ一', 'Jet Rush 2': 'ジェットラッシュ二', 'Reverse Jet': 'リバースジェット', 'Sky Flare': 'スカイフレア', 'Gatling Nail': 'ガトリング・ネイル', 'Sky Lift': 'スカイリフト',
   'Gatling Nail 1': 'ガトリング弾一', 'Gatling Nail 2': 'ガトリング弾二', 'Gatling Nail 3': 'ガトリング弾三', 'Gatling Nail 4': 'ガトリング弾四', 'Gatling Nail 5': 'ガトリング弾五',
   'Clockwork and Updraft': 'ゼンマイ・アップドラフト', 'Heel and Booster': 'ヒール・ブースター', 'Triple Clockwork': '三連ゼンマイ',
   'Lv2 Super: Magical Beam': 'Lv2超必殺技：魔法少女ビーム', 'Magical Beam': '魔法少女ビーム', 'Lv2 Super: Magical Beam (air)': 'Lv2超必殺技：魔法少女ビーム（空中）', 'Magical Beam (air)': '魔法少女ビーム（空中）',
   'Magic Shot 1': 'マジック弾一', 'Magic Shot 2': 'マジック弾二', 'Magic Shot 3': 'マジック弾三', 'Magic Shot 4': 'マジック弾四', 'Sky Beam 1': '空中ビーム一', 'Sky Beam 2': '空中ビーム二', 'Sky Beam 3': '空中ビーム三', 'Sky Beam Finish': '空中ビーム・フィニッシュ',
   'Triple Clockwork ': '三連ゼンマイ' });
-Object.assign(NF_COMBO_JA, { 'Triple Clockwork': '三連ゼンマイ', 'Clockwork into Updraft': 'ゼンマイからアップドラフト', 'Baton into Heart Beam': 'バトンからハートビーム', 'Baton into Rocket Kick': 'バトンからロケットキック', 'Baton into Gatling Nail': 'バトンからガトリング・ネイル',
+Object.assign(NF_COMBO_JA, { 'Triple Clockwork': '三連ゼンマイ', 'Clockwork into Updraft': 'ゼンマイからアップドラフト', 'Baton into Jet Knuckle': 'バトンからジェットナックル', 'Baton into Rocket Kick': 'バトンからロケットキック', 'Baton into Gatling Nail': 'バトンからガトリング・ネイル',
   'Balloon, Sky Lift': 'ハートバルーンからスカイリフト', 'Baton into Magical Beam': 'バトンから魔法少女ビーム', 'Baton into Gadget Full Course': 'バトンからガジェット・フルコース', 'Full Boost Triple Clockwork': 'フルブースト中の三連ゼンマイ',
-  'Balloon into Loop Boost': 'ハートバルーンからループブースト', 'Sky Lift into Loop Boost': 'スカイリフトからループブースト', 'Updraft Burst, Loop Boost, Triple Clockwork': 'アップドラフト・ループブースト・三連ゼンマイ' });
+  'Balloon into Loop Boost': 'ハートバルーンからループブースト', 'Balloon, Jet Rush, Reverse Jet': 'ハートバルーンからジェットラッシュ、リバースジェット', 'Sky Lift, Sky Flare, Meteor Punch': 'スカイリフトからスカイフレア、メテオパンチ', 'Sky Lift into Loop Boost': 'スカイリフトからループブースト', 'Updraft Burst, Loop Boost, Triple Clockwork': 'アップドラフト・ループブースト・三連ゼンマイ' });
 
 /* ---------------------------------------------------------------- the four shots ---------------------------------------------------------------- */
 // the numbers (発生, 硬直差, damage) are the table's: spec-engine.js sets them on the move; what a shot is — how fast, how big, what it does on a hit — is here
 const NF_SHOT = {
   kgFlame:     { label: 'First Form: Running Bonfire', pose: 'kgF1', wind: 'kgF1W', type: 'kgwave',    y: 52,  vx: 11, r: 24, life: 36, hits: 3, kd: false, height: 'mid', sfx: 'slash' },
   mrMissile:   { label: 'Pocket Rocket', pose: 'mrRk', wind: 'mrRkW', type: 'mrmissile', y: 112, vx: 15, r: 11, life: 28, kd: false, height: 'mid', sfx: 'shot' },
-  mrAirCannon: { label: 'Heart Beam', pose: 'mrVx', wind: 'mrVxW', type: 'mrcannon',  y: 114, vx: 17, r: 20, life: 26, hits: 3, kd: true,  height: 'mid', sfx: 'shot' },
+  mrDrone:     { label: 'Drone Launcher', pose: 'mrGunA', wind: 'mrGunW', type: 'mrdrone', y: 78, vx: 9, r: 14, life: 46, hits: 2, kd: false, stun: 22, height: 'mid', sfx: 'shot' },
   mrTyphoon:   { label: 'Typhoon Core',  pose: 'mrTy', wind: 'mrTyW', type: 'mrtyphoon', y: 100, vx: 7,  r: 32, life: 52, hits: 3, kd: false, stun: 36, height: 'mid', sfx: 'orb' },
 };
-for (const t of ['kgwave', 'mrmissile', 'mrcannon', 'mrtyphoon']) PJ.add(t);
+for (const t of ['kgwave', 'mrmissile', 'mrcannon', 'mrtyphoon', 'mrdrone']) PJ.add(t);
 { const base = specialMoveBase; specialMoveBase = function (id) {
   const S = NF_SHOT[id]; if (!S) return base.apply(this, arguments);
   return { id, label: S.label, height: S.height, startup: 14, active: 2, recovery: 10, fixedFrames: true, wind: S.wind, pose: S.pose, hitbox: null, aura: false,
@@ -16525,6 +16542,10 @@ for (const t of ['kgwave', 'mrmissile', 'mrcannon', 'mrtyphoon']) PJ.add(t);
     ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-30, 0); ctx.lineTo(-4, 0); ctx.stroke();
     ctx.fillStyle = '#e8f7ff'; ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-4, -5); ctx.lineTo(-10, -5); ctx.lineTo(-10, 5); ctx.lineTo(-4, 5); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#ffe066'; ctx.fillRect(-10, -3, 3, 6); }
+  else if (p.type === 'mrdrone') { // a little drone with spinning rotors and a pink eye, a trail of sparks behind it
+    ctx.strokeStyle = 'rgba(255,150,225,.4)'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-34, 4); ctx.lineTo(-6, 0); ctx.stroke();
+    ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#cfd6e6'; ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#8e98b0'; ctx.beginPath(); ctx.arc(0, 2, 6, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#ff5a8a'; ctx.beginPath(); ctx.arc(4, 1, 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(120,225,255,.85)'; ctx.lineWidth = 2; for (const sx of [-1, 1]) { const c0 = Math.cos(t * 1.4) * 9; ctx.beginPath(); ctx.moveTo(sx * 7 - c0, -10); ctx.lineTo(sx * 7 + c0, -10); ctx.stroke(); } }
   else if (p.type === 'mrcannon') { // a ball of compressed air: rings that spin round it
     const g = ctx.createRadialGradient(0, 0, 2, 0, 0, r * 1.6); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(0.4, 'rgba(100,225,255,.7)'); g.addColorStop(1, 'rgba(60,160,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 1.6, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = 'rgba(200,245,255,.8)'; ctx.lineWidth = 2.4; for (let i = 0; i < 3; i++) { const q = (t * 0.2 + i / 3) % 1; ctx.beginPath(); ctx.ellipse(-q * 40, 0, 5 + q * 10, 8 + q * 20, 0, 0, Math.PI * 2); ctx.globalAlpha = 1 - q; ctx.stroke(); } ctx.globalAlpha = 1; }
@@ -16545,41 +16566,62 @@ CHARS.mirai.takeMul = 1000 / 850;
   if (a && a.key === 'mirai' && isSpec(a) && a.kAwake > 0 && h && h.dmg) arguments[2] = h = { ...h, dmg: Math.round(h.dmg * 1.1) };
   const r = base.apply(this, arguments);
   if (r === 'hit' && a && d && a !== d && a.key === 'kagu' && isSpec(a) && a.kAwake > 0 && d.hp > 1) { if (!(d.taBurnT > 0)) popText(d.x, GROUND - d.y - 190, L('BURNING!', '炎上！'), '255,120,60'); d.taBurnT = TA_BURN.t; }
-  if (r === 'hit' && a && a.key === 'mirai' && isSpec(a)) a.mBat = Math.min(100, (a.mBat == null ? 100 : a.mBat) + 4); // (a hit tops the battery up)
   return r; }; }
-// Mirai's battery (0–100, shown on the pack on her back and under her feet): steering in the air drains it, an air dash costs 25, standing on the floor charges it.
-// With it flat she can't steer. Double-tap → → (or ← ←) in the air, with no button, for an air dash: a short, flat, fast burst, once per jump (Full Boost: no limit, no cost).
-const MR = { drain: 0.25, charge: 0.6, dashCost: 25, dashV: 10.5, dashT: 13 };
+// Mirai's hearts: three, shown under her life bar. While she is ATTACKING IN THE AIR, a heart takes the next hit that would land on her (an anti-air, a shot): it breaks, she takes
+// nothing and her attack goes on. Supers and grabs go through. One heart covers 12 frames (a multi-hit blow costs one heart, not three). They come back one by one,
+// 6.5 s each (3.5 s in Full Boost), and only while she is not being attacked: a hit or a guard stops the clock for a second.
+// In the air she steers with ← → at all times (no battery, no air dash). Full Boost (20 s): her jump runs ×1.35 as far and ×1.15 as high, and the hearts come back twice as fast.
+// An air technique leaves her in the air: up to three in one jump (four in Full Boost), each one cancelling on hit into the next (→ → + I, → → + U, ← ← + J …).
+const MR = { heal: 390, healBoost: 210, hurtHold: 60, barT: 12, chain: 3, chainBoost: 4, jx: 1.35, jv: 1.15, jx0: CHARS.mirai.jumpX, jv0: CHARS.mirai.jumpV };
+const mrChainMax = f => f.kAwake > 0 ? MR.chainBoost : MR.chain;
+{ const base = applyHit; applyHit = function (a, d, h) {
+  if (d && d.key === 'mirai' && isSpec(d) && a && a !== d && h && game.phase === 'fight' && d.state === 'attack' && d.move && d.y > 0 && !d.move.super && !d.move.kTackle && !d.move.kGrab && !h.grab && !h.superHit && !(a.move && a.move.kGrab)) {
+    if (d.mrBarT > 0) return null; // (inside the 12 frames of the heart that has just broken)
+    if ((d.mrHeart == null ? 3 : d.mrHeart) >= 1) { d.mrHeart = (d.mrHeart == null ? 3 : d.mrHeart) - 1; d.mrBarT = MR.barT; d.mrHurtT = MR.hurtHold; d.mrBarX = a.x;
+      popText(d.x, GROUND - d.y - 190, L('BARRIER!', 'バリア！'), '255,150,225'); sfx('orb'); game.freeze = Math.max(game.freeze, 3);
+      for (let i = 0; i < 10; i++) parts.push({ type: 'spark', x: d.x + rnd(-24, 24), y: GROUND - d.y - rnd(30, 120), vx: rnd(-3, 3), vy: rnd(-3, 2), life: 16, max: 16, col: '255,150,225' });
+      return null; }
+  }
+  const r = base.apply(this, arguments);
+  if (d && d.key === 'mirai' && isSpec(d) && (r === 'hit' || r === 'block')) d.mrHurtT = MR.hurtHold;
+  return r; }; }
 { const base = update; update = function (f, o, inp) {
-  if (!(f && f.key === 'mirai' && isSpec(f) && game.phase === 'fight')) return base.apply(this, arguments);
-  if (f.mBat == null) f.mBat = 100;
-  const boost = f.kAwake > 0, h = (inp && inp.h) || 0, air = f.y > 0 && f.state === 'jump', free = air || (f.y > 0 && f.state === 'attack' && f.move && f.move.air && f.move.normal);
-  // the game's own double tap (inp.dashTap: 1 = toward them, -1 = away) starts the air dash
-  const tap = air && !(f.mDash > 0) && inp && inp.dashTap ? inp.dashTap * (f.facing || 1) : 0;
-  if (tap && (boost || (!f.mDashed && f.mBat >= MR.dashCost)) && !(f.grabLock > 0)) {
-    f.mDash = MR.dashT; f.mDashD = tap; f.mDashed = !boost; if (!boost) f.mBat -= MR.dashCost; f.vx = tap * MR.dashV;
-    sfx('swing'); for (let i = 0; i < 8; i++) parts.push({ type: 'spark', x: f.x - tap * 20, y: GROUND - f.y - rnd(20, 90), vx: -tap * rnd(2, 6), vy: rnd(-1, 1), life: 12, max: 12, col: '150,235,255' });
-    popText(f.x, GROUND - f.y - 150, L('AIR DASH!', 'エアダッシュ！'), '140,230,255');
+  if (!(f && f.key === 'mirai' && isSpec(f))) return base.apply(this, arguments);
+  const boost = f.kAwake > 0;
+  f.ch.jumpX = MR.jx0 * (boost ? MR.jx : 1); f.ch.jumpV = MR.jv0 * (boost ? MR.jv : 1); // (Full Boost: faster and longer in the air)
+  if (game.phase === 'fight') {
+    if (f.mrHeart == null) f.mrHeart = 3;
+    if (f.mrBarT > 0) f.mrBarT--; if (f.mrHurtT > 0) f.mrHurtT--;
+    const hurt = ['hitstun', 'knock', 'blockstun', 'gbreak', 'down', 'getup'].includes(f.state) || f.mrHurtT > 0;
+    if (!hurt && f.mrHeart < 3) f.mrHeart = Math.min(3, f.mrHeart + 1 / (boost ? MR.healBoost : MR.heal));
   }
-  if (f.y <= 0) { f.mDashed = false; f.mDash = 0; f.mBat = Math.min(100, f.mBat + (boost ? 1.5 : MR.charge)); }
-  else if (free && h && !boost && !(f.mDash > 0)) f.mBat = Math.max(0, f.mBat - MR.drain);
-  if (free && f.mBat <= 0 && !boost && inp && inp.h) arguments[2] = inp = { ...inp, h: 0 }; // flat battery: no steering (the momentum of the jump stays)
-  if (f.mDash > 0 && (f.state === 'jump' || f.state === 'attack') && f.y > 0) {
-    const y0 = f.y; f.mDash--; const r = base.apply(this, arguments);
-    if (f.y > 0 && f.state !== 'hitstun' && f.state !== 'knock') { f.y = y0; f.vy = 0; f.vx = f.mDashD * MR.dashV * (0.55 + 0.45 * f.mDash / MR.dashT); }
-    else f.mDash = 0;
-    if (globalT % 2 === 0) parts.push({ type: 'spark', x: f.x - f.mDashD * 26, y: GROUND - f.y - rnd(20, 90), vx: -f.mDashD * rnd(1, 3), vy: rnd(-1, 1), life: 10, max: 10, col: '150,235,255' });
-    return r;
-  }
-  f.mDash = 0;
+  if (f.y <= 0) f.mrChain = 0;
+  const mv = f.state === 'attack' && f.move;
+  if (mv && mv.kAirTech && f.mrSer !== f.serial) { f.mrSer = f.serial; f.mrChain = (f.mrChain || 0) + 1; } // (counted once per move started)
+  // Meteor Punch: on a hit or a guard she springs back up into the air (and can go on); on a miss she lands as before
+  if (mv && mv.id === 'mrAirDash' && f.hitConnected && !mv.mrReb && f.mf - (f.lastHitMf || 0) >= 3 && f.y < 90 && (f.mrChain || 0) < mrChainMax(f) && (f.lastResult === 'hit' || f.lastResult === 'block')) {
+    mv.mrReb = true; f.y = Math.max(f.y, 10); endMove(f); f.vy = 9.5; f.vx = -f.facing * 2.2; f.airAttacked = false; }
   return base.apply(this, arguments);
 }; }
-// (a small battery bar under her feet)
-{ const base = drawFighter; drawFighter = function (f) {
-  const r = base.apply(this, arguments);
-  if (f && f.key === 'mirai' && isSpec(f) && game.phase !== 'menu' && !f.ko) { const w = 46, v = f.kAwake > 0 ? 1 : Math.max(0, Math.min(1, (f.mBat == null ? 100 : f.mBat) / 100)), x = f.x - w / 2, y = GROUND + 12;
-    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(x - 1, y - 1, w + 2, 6); ctx.fillStyle = f.kAwake > 0 ? '#ffe066' : v > 0.25 ? '#6ee7ff' : '#ff6a6a'; ctx.fillRect(x, y, w * v, 4); ctx.restore(); }
+// an air technique ends with her still in the air: a short hover, and she may attack again until the chain's limit
+{ const base = endMove; endMove = function (f) { const mv = f && f.move, r = base.apply(this, arguments);
+  if (f && f.key === 'mirai' && isSpec(f) && mv && mv.kAirTech && f.y > 0 && f.state === 'jump') { f.vx = 0; f.vy = Math.max(f.vy, 1.5); f.airAttacked = (f.mrChain || 0) >= mrChainMax(f); }
   return r; }; }
+// the hearts under her life bar (called from healthBar): filled pink, filling while one comes back, gold in Full Boost
+function mrHeartRow(f, x, y, left) {
+  const v = f.mrHeart == null ? 3 : f.mrHeart, boost = f.kAwake > 0, t = globalT;
+  for (let i = 0; i < 3; i++) { const cx = left ? x - i * 21 : x + i * 21, k = Math.max(0, Math.min(1, v - i)), full = k >= 1;
+    ctx.save(); nsHeart(cx, y + 1, 9, 1); ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fill(); ctx.clip();
+    if (k > 0) { ctx.fillStyle = boost ? '#ffd23f' : full ? '#ff6fc8' : 'rgba(255,111,200,.7)'; ctx.fillRect(cx - 10, y + 11 - 21 * k, 20, 21 * k); }
+    if (f.mrBarT > 0 && f.mrBarT > MR.barT - 6 && Math.ceil(v) === i) { ctx.fillStyle = `rgba(255,255,255,${(f.mrBarT - (MR.barT - 6)) / 6})`; ctx.fillRect(cx - 10, y - 10, 20, 22); }
+    ctx.restore(); nsHeart(cx, y + 1, 9, 1); ctx.strokeStyle = full ? (boost ? '#fff3b0' : '#ffd6f1') : 'rgba(255,255,255,.4)'; ctx.lineWidth = 1.4; ctx.stroke(); }
+}
+// a broken heart's bubble: round her while it lasts
+function mrBarrierFX(f) { const q = f.mrBarT > 0 ? f.mrBarT / MR.barT : 0; if (q <= 0) return; const cx = f.x, cy = GROUND - f.y - 78 * (f.ch.scale || 1), r = 66 - 22 * q;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(cx, cy, r * 0.4, cx, cy, r); g.addColorStop(0, 'rgba(255,150,225,0)'); g.addColorStop(0.8, `rgba(255,150,225,${0.3 * q})`); g.addColorStop(1, `rgba(255,235,250,${0.8 * q})`);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  nsHeart(cx, cy - 6, 30 + 30 * (1 - q), 1); ctx.strokeStyle = `rgba(255,240,250,${0.9 * q})`; ctx.lineWidth = 2.4; ctx.stroke();
+  ctx.restore(); }
 
 /* ---- the CPU: how Kagura and Mirai fight (called from CPU.decide in input-cpu.js; null = leave it to the usual plan) ---- */
 // U = lp, I = hp, J = lk, K = hk. Both parry with ← ← + U against a blow that is just starting.
@@ -16590,15 +16632,19 @@ function nfCpu(f, o, dist, r) {
   // from afar, with nothing coming: the shot (Running Bonfire / Pocket Rocket; Mirai also the Vortex Cannon and the Typhoon Core). Everything else is the shared CPU's choice:
   // it knows each move's reach and how safe it is, plays the sample combos, guards and punishes (their tables are filled in new-style.js)
   if (dist > 300 && idle && !proj && r < 0.22) return f.key === 'kagu' ? { btn: 'lp', bf: true } : r < 0.1 ? { btn: 'lp', bf: true } : r < 0.17 ? { btn: 'lp', ff: true } : { btn: 'hp', bb: true };
+  // Mirai: Jet Knuckle (→ → + U, fast and long) as a poke from mid range
+  if (f.key === 'mirai' && idle && dist > 150 && dist < 300 && f.state !== 'attack' && r < 0.14) return { btn: 'lp', ff: true };
   return null;
 }
-// in the air, Mirai air-dashes toward them (or away from a danger) when the battery has it; true = she did
+// in the air, Mirai steers toward them, and out of a jump or a hit's end she goes on with an air technique (the chain), answering what they do:
+// Sky Flare against someone coming at her from above, Reverse Jet away from a blow, Jet Rush / Meteor Punch to go in. true = she did
 function nfAir(f, o, dist, fwd, out) {
   if (f.key !== 'mirai' || !isSpec(f)) return false;
-  const boost = f.kAwake > 0, can = !(f.mDash > 0) && (boost || (!f.mDashed && (f.mBat == null ? 100 : f.mBat) >= 25));
   if (dist > 110) out.h = fwd; // (steer toward them)
-  if (can && f.y > 70 && dist > 170 && Math.random() < (boost ? 0.14 : 0.07)) { out.dashTap = 1; out.h = fwd; return true; }
-  if (can && f.y > 70 && dist < 90 && o.state === 'attack' && Math.random() < 0.08) { out.dashTap = -1; out.h = -fwd; return true; } // (away from a blow)
+  const free = !f.airAttacked && f.state === 'jump', R = Math.random(), up = o.y - f.y > 20 || (o.state === 'attack' && o.y > 40);
+  if (free && f.y > 60 && dist < 150 && up && R < 0.18) { out.btn = 'lp'; out.bf = true; return true; } // (Sky Flare: they are above, or coming down)
+  if (free && f.y > 60 && dist < 100 && o.state === 'attack' && o.y <= 40 && R < 0.12) { out.btn = 'lk'; out.bb = true; return true; } // (Reverse Jet: out of the way of a blow below)
+  if (free && f.y > 70 && dist > 120 && dist < 320 && o.y <= 40 && R < (f.kAwake > 0 ? 0.1 : 0.06)) { out.btn = Math.random() < 0.5 ? 'lp' : 'hp'; out.ff = true; out.h = fwd; return true; } // (Jet Rush / Meteor Punch: in)
   return false;
 }
 
@@ -16733,8 +16779,8 @@ const MR_FX = {
   'Laser Baton': { g: 'baton' }, 'Air Baton': { g: 'baton' }, 'Jet Dive': { g: 'pack', p: 1.1 },
   'Roller Kick': { g: 'boot', leg: 'f', p: 0.9, arc: true, dust: true }, 'Booster Finish': { g: 'boot', leg: 'f', p: 1.5, arc: true }, 'Rocket Stomp': { g: 'boot', leg: 'f', p: 1.4 },
   'Mini Drone': { g: 'drone' }, 'Heart Balloon': { g: 'heart' }, 'Updraft Burst': { g: 'updraft' }, 'Jet Slide': { g: 'pack', p: 0.9, dust: true },
-  'Pocket Rocket': { g: 'hatch' }, 'Heart Beam': { g: 'palms', heart: true }, 'Gatling Nail 1': { g: 'bolt', arm: 'f' }, 'Gatling Nail 2': { g: 'bolt', arm: 'b' }, 'Gatling Nail 3': { g: 'bolt', arm: 'f' }, 'Gatling Nail 4': { g: 'bolt', arm: 'b' }, 'Gatling Nail 5': { g: 'bolt', arm: '2' },
-  'Rocket Kick': { g: 'pack', p: 1.5, boots: true, lines: true }, 'Sky Lift': { g: 'cyclone' }, 'Holo Shield (stance)': { g: 'shield' }, 'Holo Shield': { g: 'shield', burst: true },
+  'Pocket Rocket': { g: 'hatch' }, 'Jet Knuckle': { g: 'spring', arm: 'f', jet: 1.3 }, 'Jet Rush 1': { g: 'spring', arm: 'f', jet: 1.2 }, 'Jet Rush 2': { g: 'spring', arm: 'b', jet: 1.2 }, 'Sky Flare': { g: 'cannon' }, 'Reverse Jet': { g: 'pack', p: 1.2, rev: true }, 'Drone Launcher': { g: 'hatch' }, 'Gatling Nail 1': { g: 'bolt', arm: 'f' }, 'Gatling Nail 2': { g: 'bolt', arm: 'b' }, 'Gatling Nail 3': { g: 'bolt', arm: 'f' }, 'Gatling Nail 4': { g: 'bolt', arm: 'b' }, 'Gatling Nail 5': { g: 'bolt', arm: '2' },
+  'Rocket Kick': { g: 'pack', p: 1.5, boots: true, lines: true }, 'Sky Lift': { g: 'cyclone', jet: 1.2 }, 'Holo Shield (stance)': { g: 'shield' }, 'Holo Shield': { g: 'shield', burst: true },
   'Typhoon Core': { g: 'core' }, 'Reverse Thruster': { g: 'pack', p: 1.2, rev: true }, 'Propeller Kick 1': { g: 'prop', leg: 'f' }, 'Propeller Kick 2': { g: 'prop', leg: 'b' },
   'Meteor Punch (dive)': { g: 'meteor' }, 'Meteor Punch': { g: 'meteor' }, 'Loop Boost (loop)': { g: 'boot', leg: '2', p: 1.2 }, 'Loop Boost': { g: 'boot', leg: 'f', p: 1.3, arc: true },
   'Magic Shot 1': { g: 'cannon' }, 'Magic Shot 2': { g: 'cannon' }, 'Magic Shot 3': { g: 'cannon' }, 'Magic Shot 4': { g: 'cannon' }, 'Magical Beam': { g: 'cannon', beam: true, heart: true },
@@ -16807,8 +16853,8 @@ function drawMirai(J, C0, o) {
   const f = NF.cur, c = nfPal(C0, NF_DEF.mirai), t = globalT, td = J.td, n = [td[1], -td[0]], sk = c.skin, big = 1.12, sh = NF.shade, hexA = NF.hexA;
   const live = f && f.key === 'mirai' && !o.flash && !o.ghost, A = live ? nfAct(f) : null, X = A ? MR_FX[A.l] : null, G = X ? X.g : null, d = A ? A.d : 0;
   const pw = X ? nfBump(d, 5, Math.max(2, A.act), 7) : 0, run = X ? nfBump(d, 10, A.act + 3, 8) : 0; // (pw: a burst at the hit · run: a burn that lasts the whole rush)
-  const air = live && f.state === 'jump', dash = live && f.mDash > 0, skate = live && f.state === 'dash', boost = live && f.kAwake > 0, sp = f && f.vx ? Math.max(-3, Math.min(3, f.vx * f.facing * 0.4)) : 0;
-  const bat = f ? Math.max(0, Math.min(1, f.mBat != null ? f.mBat / 100 : f.meter / 300)) : 0.7;
+  const air = live && f.state === 'jump', dash = false, skate = live && f.state === 'dash', boost = live && f.kAwake > 0, sp = f && f.vx ? Math.max(-3, Math.min(3, f.vx * f.facing * 0.4)) : 0;
+  const bat = f && f.mrHeart != null ? Math.max(0, Math.min(1, f.mrHeart / 3)) : 1; // (the pack's four lamps show her hearts)
   const up = (p, dd, k) => [p[0] + td[0] * dd + n[0] * k, p[1] + td[1] * dd + n[1] * k];
   const unit = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; };
   const lit = fn => { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; fn(); ctx.restore(); };
@@ -16848,8 +16894,8 @@ function drawMirai(J, C0, o) {
     for (let i = 0; i < 3; i++) { const an = nfRad(150 - i * 24 + Math.sin(t * 0.12 + i) * 4), L = (62 - i * 13) * k, e = [cc[0] + Math.cos(an) * L, cc[1] + Math.sin(an) * L], q = [cc[0] + Math.cos(an + 0.5) * L * 0.5, cc[1] + Math.sin(an + 0.5) * L * 0.5];
       ctx.fillStyle = `rgba(${WIND},${0.3 * k})`; ctx.beginPath(); ctx.moveTo(cc[0], cc[1]); ctx.quadraticCurveTo(q[0], q[1], e[0], e[1]); ctx.quadraticCurveTo(cc[0] + Math.cos(an - 0.25) * L * 0.6, cc[1] + Math.sin(an - 0.25) * L * 0.6, cc[0], cc[1]); ctx.fill();
       seg(cc, e, 1.6, `rgba(255,255,255,${0.7 * k})`); } });
-  if (live && ((G === 'pack' && X.lines && run > 0.1) || dash)) lit(() => { const k = dash ? 1 : run; for (let i = 0; i < 5; i++) { const y = J.hip[1] - 14 + i * 17 + Math.sin(t * 0.9 + i * 2.1) * 5, x0 = J.hip[0] - 30 - ((t * 9 + i * 23) % 46); seg([x0, y], [x0 - 34 - i * 5, y], 1.6, `rgba(255,255,255,${0.5 * k})`); } });
-  if (live) { const pk = G === 'pack' ? X.p * run : G === 'meteor' ? 1.3 * run : dash ? 1.2 : 0;
+  if (live && ((G === 'pack' && X.lines && run > 0.1) || (X && X.jet && run > 0.1) || dash)) lit(() => { const k = dash ? 1 : run; for (let i = 0; i < 5; i++) { const y = J.hip[1] - 14 + i * 17 + Math.sin(t * 0.9 + i * 2.1) * 5, x0 = J.hip[0] - 30 - ((t * 9 + i * 23) % 46); seg([x0, y], [x0 - 34 - i * 5, y], 1.6, `rgba(255,255,255,${0.5 * k})`); } });
+  if (live) { const pk = G === 'pack' ? X.p * run : G === 'meteor' ? 1.3 * run : X && X.jet ? X.jet * run : dash ? 1.2 : 0;
     if (pk > 0.05) { if (X && X.rev) { mrFlame(up(cc, -4, 6), 0.86, -0.5, 40 * pk, 10); mrFlame(up(cc, 6, 6), 0.94, -0.34, 34 * pk, 9); } // (the reverse thrusters fire forward)
       else { const vx = -td[0] * 0.55 - 0.8, vy = -td[1] * 0.55 - 0.25, m = Math.hypot(vx, vy) || 1; mrFlame(noz, vx / m, vy / m, 46 * pk, 13); mrFlame(up(noz, 4, -3), vx / m, vy / m + 0.12, 30 * pk, 8); } }
     if (X && X.dust && run > 0.1) lit(() => { for (let i = 0; i < 4; i++) dot([J.f2[0] - 12 - i * 13 - (t * 3 % 13), floor + 5 + i * 2.5], (5 + i * 2.2) * run, `rgba(230,236,245,${0.22 * run})`); }); }
@@ -16958,7 +17004,7 @@ function specSeqDef(r, t, extra) {
   const hits = specHits(r, t), last = r.hits[r.hits.length - 1], e = specEff(last.ht), [, far] = specSu(r.hits[0].su);
   return { label: r.nm || r.hits[0].l, go: t.go || 'none', air: t.air, travel: t.travel != null ? t.travel : (r.hits[0].tr || 0), goPose: t.goPose, rec: NUM(last.rc) != null ? last.rc : 22,
     blk: NUM(last.g), hit: e.hit, eff: e.launch ? 'launch' : e.bounce ? 'bounce' : e.kd ? 'kd' : null, splat: e.splat, cx: last.cx || null, p: 'tech', hits,
-    suFar: far ? [hits[0].su, far] : null, backFrac: t.backFrac, backSpd: t.backSpd, dsp: t.dsp, inv: t.inv, armor: t.armor, plainMid: t.plainMid, pagePoses: !!t.pagePoses, ...extra };
+    suFar: far ? [hits[0].su, far] : null, backFrac: t.backFrac, backSpd: t.backSpd, dsp: t.dsp, inv: t.inv, armor: t.armor, plainMid: t.plainMid, pagePoses: !!t.pagePoses, glide: t.glide, glideFrom: t.glideFrom, glideN: t.glideN, stayHigh: t.stayHigh, ...extra };
 }
 // the page's super animations: where each hit is struck from, measured from the first hit (px forward). Kuro's and Mei's (SEQ), Tetsu's own (SEQT)
 const SUPER_DX = (() => { const K = { 'Punch + Kick': [0, 8, 4], '← ← + Punch + Kick': [0, 30, 50, 58, 62], '(in air) ← ← + Punch + Kick': [0, 26, 40, 50],
@@ -16990,7 +17036,7 @@ function specBuild(key) {
   const ch = CHARS[key], sp = { fP: null, fPH: null, fK: null, fKH: null, bP: null, bPH: null, bK: null, bKH: null }, spBF = {};
   for (const [c, t0] of Object.entries(cfg.tech || {})) { const r = by[c]; if (!r) continue; const t = t0.mode === 'seq' || t0.mode === 'old' ? ppT(c, t0) : t0.mode === 'parry' && PP[c] ? { ...ppT(c, t0, 1), parryPose: PP[c][0][1] } : t0; S.ids.add(t.id);
     if (t.slot) { if (t.slot.startsWith('bf:')) spBF[t.slot.slice(3)] = t.id; else sp[t.slot] = t.id; }
-    if (c.startsWith('(in air) → →')) S.airTech.ffhp = t.id; else if (c.startsWith('(in air) ← ←')) S.airTech.bbhk = t.id;
+    { const am = c.match(/^\(in air\) (→ →|← ←|← →) \+ ([UIJK])$/); if (am) S.airTech[(am[1] === '→ →' ? 'ff' : am[1] === '← ←' ? 'bb' : 'bf') + { U: 'lp', I: 'hp', J: 'lk', K: 'hk' }[am[2]]] = t.id; } // (any air technique by its command: → → / ← ← / ← → + a button)
     const hits = specHits(r, t), last = r.hits[r.hits.length - 1], e = specEff(last.ht), span = hits[hits.length - 1].su - hits[0].su + hits[hits.length - 1].act, [su0, far] = specSu(r.hits[0].su);
     if (t.mode === 'seq') KSEQ[t.id] = specSeqDef(r, t, { owner: key });
     else if (t.mode === 'old') { KSEQ[t.id] = specSeqDef(r, t, { owner: key }); KOLD.add(t.id);
@@ -17173,17 +17219,17 @@ function kuroSeqFrame(f, o, mf, mv) {
     if (d.go === 'vanish') { f.hidden = mf >= 3 && mf < S0 - 3; if (mf === S0 - 3) puff(f.x, 40); }
     if (d.go === 'leap') { const up = S0 - 10; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(toGo / Math.max(1, up - mf + 1)); } else if (mf > S0 - 6) f.y = Math.max(0, f.y - 30); }
     if (d.go === 'bat') { const up = S0 - 8; f.hidden = mf >= 3 && mf < S0 - 5; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(toGo / Math.max(1, up - mf + 1)); } else if (mf === S0 - 5) puff(f.x, 140); else if (mf > S0 - 4) f.y = Math.max(0, f.y - 30); }
-    if (d.go === 'air') { const comes = (d.air === 'swoop' || d.air === 'dive' || d.air === 'flip' || d.air === 'whirl') && o.y <= 12 && o.state !== 'knock'; /* (down on someone on the floor; after one in the air the blow stays up with them) */ // (a dive comes down steadily from its first frames to the end of the blow — never hangs and then drops through the floor in two frames)
+    if (d.go === 'air') { const comes = (d.air === 'swoop' || d.air === 'dive' || d.air === 'flip' || d.air === 'whirl') && o.y <= 12 && o.state !== 'knock' && !(d.stayHigh && f.y > d.stayHigh); /* (down on someone on the floor; after one in the air the blow stays up with them) */ // (a dive comes down steadily from its first frames to the end of the blow — never hangs and then drops through the floor in two frames)
       if (comes && mf >= 2) f.y = Math.max(0, f.y - f.y / Math.max(1, S0 + H[0].act - 1 - mf));
       if (d.air === 'flip' || d.air === 'whirl') step(2);
-      if (!comes) { if (d.air === 'drop' || d.air === 'swoop') f.y = Math.max(0, f.y + 0.5); else if (d.air === 'flip' || d.air === 'whirl') { f.y += 1.2; } else if (d.air !== 'float') f.y = Math.max(0, f.y - 1); } }
+      if (!comes) { if (d.air === 'drop' || d.air === 'swoop') f.y = Math.max(0, f.y + 0.5); else if (d.air === 'flip' || d.air === 'whirl') { f.y += 1.2; } else if (d.air !== 'float' && d.air !== 'stay') f.y = Math.max(0, f.y - 1); } }
   } else { // the hits
     if (d.go === 'leap' || d.go === 'bat') f.y = Math.max(0, f.y - 30);
     if (d.go === 'vanish' && H[1] && mf < H[1].su - 1) step(4); // (the slide keeps going)
     if (d.go === 'air' && d.air === 'drop' && f.y > 0) { f.y = Math.max(0, f.y - 12); f.x = clamp(f.x + dir * 5, WALL_L, WALL_R); }
     if (d.go === 'air' && d.air === 'wheel') { f.y = Math.max(0, f.y - 3); if (Math.abs(f.x - f.kX0) < (d.travel || 0)) f.x = clamp(f.x + dir * 4, WALL_L, WALL_R); }
     if (d.go === 'air' && d.air === 'swoop' && f.y > 0) { const left = Math.max(1, S0 - 2 + H[0].act - mf); f.y = Math.max(0, f.y - Math.max(10, f.y / left)); if (mv.kSwoopD == null) mv.kSwoopD = Math.max(0, Math.min(336, (Math.sign(o.x - f.x) === dir ? Math.abs(o.x - f.x) - 34 : 0) + 4)); const sw = Math.min(7, Math.max(0, mv.kSwoopD - Math.abs(f.x - f.kX0))); if (sw > 0) f.x = clamp(f.x + dir * sw, WALL_L, WALL_R); /* (the way is fixed when it starts: no homing) */ } // (down at them, stopping at their body)
-    if (d.go === 'air' && (d.air === 'flip' || d.air === 'whirl') && f.y > 0) { const left = Math.max(1, S0 - 2 + H[0].act - mf); f.y = Math.max(0, f.y - Math.max(8, f.y / left)); /* (from any height — Mei jumps highest — it comes down on them before the blow ends) */ if (Math.abs(f.x - f.kX0) < (d.travel || 0) && (Math.sign(o.x - f.x) !== dir || Math.abs(o.x - f.x) > 34)) f.x = clamp(f.x + dir * 4, WALL_L, WALL_R); }
+    if (d.go === 'air' && (d.air === 'flip' || d.air === 'whirl') && f.y > 0 && !(d.stayHigh && f.y > d.stayHigh)) { const left = Math.max(1, S0 - 2 + H[0].act - mf); f.y = Math.max(0, f.y - Math.max(8, f.y / left)); /* (from any height — Mei jumps highest — it comes down on them before the blow ends) */ if (Math.abs(f.x - f.kX0) < (d.travel || 0) && (Math.sign(o.x - f.x) !== dir || Math.abs(o.x - f.x) > 34)) f.x = clamp(f.x + dir * 4, WALL_L, WALL_R); }
     if (d.go === 'air' && d.air === 'dive' && f.y > 0) { const left = Math.max(1, S0 - 2 + H[0].act - mf); f.y = Math.max(0, f.y - Math.max(8, f.y / left)); /* (the dive comes down onto them from any height: the foot is at their height by the time the blow ends) */ f.x = clamp(f.x + dir * 4, WALL_L, WALL_R); }
   }
   if (mf >= S0 - 1 && f.hitConnected && d.go !== 'leap' && d.go !== 'bat') { const g = Math.abs(o.x - f.x), keep = f.key === 'staff' ? 96 : 50; { const slack = f.key === 'staff' || f.key === 'paladin' ? 0 : 12, spd = f.key === 'staff' || f.key === 'paladin' ? 4 : 2; if (g > keep + slack && Math.sign(o.x - f.x) === dir) f.x = clamp(f.x + dir * Math.min(spd, g - keep - slack), WALL_L, WALL_R); } } // (he keeps up with them between hits — a little: the blow's own reach does the rest)
@@ -17199,8 +17245,9 @@ function kuroSeqFrame(f, o, mf, mv) {
   } else mv.hitbox = null;
   for (let i = 1; i < H.length; i++) { const h = H[i]; if (!h.adv) continue; const a0 = H[i - 1].su - 1, a1 = h.su - 1; if (mf >= a0 && mf < a1) f.x = clamp(f.x + dir * h.adv / Math.max(1, a1 - a0), WALL_L, WALL_R); } // (a super's step in before each hit)
   const hopping = H.some(h => h.hop && mf >= h.su - 7 && mf <= h.su - 2 + h.act);
-  if (f.y > 0 && !hopping && (mf > mv.startup + mv.active || d.go === 'step' || d.go === 'dash' || d.go === 'none')) f.y = Math.max(0, f.y - 8); // (back down after a hop or an air super)
-  if (d.awaken && f.hitConnected && f.lastResult === 'hit' && !mv.awoke) { const C = SPEC_CFG[f.key] || {}; mv.awoke = true; f.kAwake = KAWAKE; popText(f.x, GROUND - 200, L(...(C.power || ['POWER-UP', 'パワーアップ'])), C.aura || '200,150,255'); sfx('super'); }
+  if (d.glide && mf >= (d.glideFrom || 0) && mf < (d.glideFrom || 0) + (d.glideN || mv.startup + mv.active + 1) && !(d.glide * (Math.sign(o.x - f.x) === dir ? 1 : -1) > 0 && Math.abs(o.x - f.x) < 36 && Math.abs(o.y - f.y) < 90)) f.x = clamp(f.x + dir * d.glide, WALL_L, WALL_R); // (a jet glide in the air: forward or back, stopping at their body)
+  if (f.y > 0 && !hopping && d.air !== 'stay' && (mf > mv.startup + mv.active || d.go === 'step' || d.go === 'dash' || d.go === 'none')) f.y = Math.max(0, f.y - 8); // (back down after a hop or an air super)
+  if (d.awaken && f.hitConnected && f.lastResult === 'hit' && !mv.awoke) { const C = SPEC_CFG[f.key] || {}; mv.awoke = true; f.kAwake = f.kAwakeMax = (SPEC_POWER[f.key] || { t: KAWAKE }).t; popText(f.x, GROUND - 200, L(...(C.power || ['POWER-UP', 'パワーアップ'])), C.aura || '200,150,255'); sfx('super'); }
 }
 function kuroSeqPose(f, mf, mv) {
   const d = mv.kSeq, H = mv.kHits; if (mf > mv.startup + mv.active) return null;
@@ -17360,7 +17407,7 @@ const kuroDoubleReach = f => 0;
 }; }
 // supers and techniques by command: no fallback from a heavy slot to a light one (an empty slot is no technique)
 function kuroSuperId(f, inp) { const S = specOf(f); const id = f.y > 0 ? (inp.bb ? S.sup['2a'] : inp.ff ? S.sup['3a'] : null) : inp.ff ? S.sup[3] : inp.bb ? S.sup[2] : inp.down ? S.tackle : 'specPower'; if (id === 'specPower') return f.meter >= 100 && !(f.kAwake > 0) ? id : null; if (id && id === S.tackle) return f.guard >= TACKLE_GUARD ? id : null; return id && f.meter >= KSEQ[id].sup * 100 ? id : null; } // (the tackle costs guard meter)
-function kuroAirTechId(f, inp) { const S = specOf(f); if (inp.sup) return kuroSuperId(f, inp); if (inp.ff && inp.btn === 'hp') return S.airTech.ffhp || null; if (inp.bb && inp.btn === 'hk') return S.airTech.bbhk || null; return null; }
+function kuroAirTechId(f, inp) { const S = specOf(f); if (inp.sup) return kuroSuperId(f, inp); const d = inp.ff ? 'ff' : inp.bb ? 'bb' : inp.bf ? 'bf' : null; return d ? S.airTech[d + inp.btn] || null : null; }
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) {
   if (!isSpec(f) || !inp || !inp.btn) return base.apply(this, arguments);
   if (inp.sup) return kuroSuperId(f, inp);
@@ -17392,8 +17439,8 @@ function kuroCancel(f, o, inp) {
   if (isSpec(f)) {
     if (f.kAwake > 0) { f.kAwake--; if (globalT % 4 === 0) parts.push({ type: 'aura', x: f.x + rnd(-22, 22), y: GROUND - f.y - rnd(10, 140), vx: 0, vy: -rnd(0.5, 1.5), life: 18, max: 18, r: rnd(3, 6), col: (SPEC_CFG[f.key] || {}).aura || '170,110,255' }); }
     const mv = f.state === 'attack' && f.move; if (mv && mv.kInv && f.mf >= mv.kInv[0] && f.mf <= mv.kInv[1]) f.invul = Math.max(f.invul || 0, 1);
-    if (f.state === 'jump' && inp && inp.btn && !f.airAttacked && (inp.sup || inp.ff || inp.bb)) { const sid = kuroAirTechId(f, inp);
-      if (sid) { f.airAttacked = true; startMove(f, kuroSeq(sid, f), 1); inp = { ...inp, btn: null, sup: false, ff: false, bb: false }; arguments[2] = inp; } }
+    if (f.state === 'jump' && inp && inp.btn && !f.airAttacked && (inp.sup || inp.ff || inp.bb || inp.bf)) { const sid = kuroAirTechId(f, inp);
+      if (sid) { f.airAttacked = true; startMove(f, kuroSeq(sid, f), 1); inp = { ...inp, btn: null, sup: false, ff: false, bb: false, bf: false }; arguments[2] = inp; } }
     // the desperation tackle (↓ + P + K) can be thrown out of ANY recovery: the recovery of an attack (hit, guarded or whiffed), the landing after a jump attack,
     // a walk or a dash — it costs guard meter, not MP, and starts at once. Not out of hit-stun or guard-stun (that would be an escape)
     if (inp && inp.sup && inp.down && inp.btn && f.y <= 0 && !f.kTackleNow) {
@@ -23233,7 +23280,7 @@ const KURO_TRADE_P = { easy: 0.15, medium: 0.4, hard: 0.6, hell: 0.75 }, KURO_PO
 /* ================= Kagura and Mirai: the way they carry themselves, and what their arts leave in the air =================
    Loaded late, on top of everything shared. Nothing here changes a number of the fight: it is poses (their own guard, jump, landing, dash, walk — no other fighter stands
    like them) and drawing (the fire a form leaves behind, the lanterns of the supers). The katana and the gadgets themselves are in new-draw.js. */
-SPEC_POWER.kagu = { t: 600 }; SPEC_POWER_POSE.kagu = 'kgPower'; SPEC_POWER.mirai = { t: 600 }; SPEC_POWER_POSE.mirai = 'mrPower';
+SPEC_POWER.kagu = { t: 600 }; SPEC_POWER_POSE.kagu = 'kgPower'; SPEC_POWER.mirai = { t: 1200 }; SPEC_POWER_POSE.mirai = 'mrPower';
 const nsNew = f => f && (f.key === 'kagu' || f.key === 'mirai');
 { const P = (t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l) => ({ t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l }), CL = [85, -15, 20, -90];
   Object.assign(POSES, {
@@ -23322,8 +23369,7 @@ function nsKaguraFX(f) {
     if (f && !f.hidden && isSpec(f) && game.phase !== 'menu') {
       if (f.key === 'kagu') { if (f.state === 'attack' && f.move) nsKaguraFX(f); if (game.phase === 'fight' && !f.ko && game.mode !== 'opening') { if (f.kgIgnT > 0) kgIgnite(f); else if (f.kgFlame) kgBlaze(f); }
         if (f.kAwake > 0 && globalT % 5 === 0 && !f.ko) parts.push({ type: 'aura', x: f.x + vrnd(-22, 22), y: GROUND - f.y - vrnd(10, 120), vx: vrnd(-0.4, 0.4), vy: -vrnd(1, 2.4), life: 24, max: 24, r: vrnd(1.4, 2.6), col: NS_FIRE(f)[1] }); }
-      else if (f.key === 'mirai' && game.phase === 'fight' && !f.ko && game.mode !== 'opening') { mrLights(f);
-        if (f.mDash > 0 && globalT % 2 === 0) parts.push({ type: 'aura', x: f.x - f.facing * vrnd(20, 40), y: GROUND - f.y - vrnd(50, 110), vx: -f.facing * vrnd(1, 3), vy: vrnd(-0.4, 0.4), life: 14, max: 14, r: vrnd(1.6, 3), col: '255,190,90' }); }
+      else if (f.key === 'mirai' && game.phase === 'fight' && !f.ko) { if (typeof mrBarrierFX === 'function') mrBarrierFX(f); }
     }
     return r;
   }; }
@@ -23333,7 +23379,7 @@ AA_MOVES.kagu = [{ btn: 'hp', down: true, lo: 30, hi: 130 }, { btn: 'hk', ff: tr
 OVH_MOVES.kagu = [{ btn: 'hk', bb: true, lo: 100, hi: 240 }]; OVH_MOVES.mirai = [];
 LOW_MOVES.kagu = [{ btn: 'lk', ff: true, lo: 90, hi: 300 }, { btn: 'hk', down: true, lo: 40, hi: 110 }, { btn: 'lk', down: true, lo: 40, hi: 95 }]; LOW_MOVES.mirai = [{ btn: 'hk', down: true, lo: 40, hi: 110 }, { btn: 'lk', down: true, lo: 40, hi: 92 }];
 DASH_MOVES.kagu = [{ btn: 'lp', ff: true }, { btn: 'lk', ff: true }, { btn: 'hp', ff: true }]; DASH_MOVES.mirai = [{ btn: 'lk', ff: true }, { btn: 'hp', ff: true }, { btn: 'lp', ff: true }];
-CPU_AIR_TECH.kagu = CPU_AIR_TECH.mirai = [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }];
+CPU_AIR_TECH.kagu = [{ btn: 'hp', ff: true }, { btn: 'hk', bb: true }]; CPU_AIR_TECH.mirai = CPU_AIR_TECH.kagu;
 for (const key of ['kagu', 'mirai']) for (const d of DEMOS[key] || []) { if (d.cpu) continue; const k = d.steps[0].key;
   d.cpu = { ...(/^(↓ \+ )?[UIJK]$/.test(k) ? { min: 0, max: 100 } : { min: 120, max: 300 }), meter: !!d.aMeter };
   if (/Flame Mantle|Full Boost/.test(d.name)) d.cpuOK = f => f.kAwake > 0; } // (the power-up samples: only while it is on)
@@ -23382,7 +23428,7 @@ function kaguParts(a, mv) {
    command that touches them — hit or guarded — is stronger: +10 frames for him when it is guarded, and when it hits +7 frames and damage x1.25, on top of the command's own numbers
    (every hit of that command). Then the flame goes out and the count starts again; the hits of the flamed command do not count. The hilt ram, the grab and the shot's fire are not the blade. */
 const KG_FLAME = { need: 3, guard: 10, hit: 7, dmg: 1.25 };
-const MH_RULE = { kagu: KG_FLAME, mirai: { need: 3, guard: 8, hit: 0, dmg: 1.2 } }; // (Mirai's Spark Heart: three hits light the heart; the next gadget that touches them is stronger)
+const MH_RULE = { kagu: KG_FLAME }; // (Mirai has no such rule any more: her hearts are a barrier, see new-fighters.js)
 const kgSword = (a, h) => { const mv = a && a.state === 'attack' && a.move; return mv && !mv.kTackle && !mv.kGrab && !mv.kPower && !(h && h.proj) ? mv : null; };
 { const base = applyHit; applyHit = function (a, d, h) {
     if (!(a && MH_MULTI[a.key] && isSpec(a) && d && a !== d && h)) return base.apply(this, arguments);
@@ -23397,7 +23443,6 @@ const kgSword = (a, h) => { const mv = a && a.state === 'attack' && a.move; retu
       if (h.kgEchoHit) more = !h.kgEchoEnd; else if (echoN > 1) more = true; else if (mv.kHits) { const H = mv.kHits; let q = 0; for (let i = 1; i < H.length; i++) if (a.mf >= H[i].su - 1) q = i; more = !!(H[q + 1] && H[q + 1].l === H[q].l); } else more = (mv.multi || 1) > 1 && a.hitCount < mv.multi - 1;
       if (more) arguments[2] = h = { ...h, hitstop: Math.min(h.hitstop != null ? h.hitstop : 8, 3) }; }
     if (fl && h.dmg && !h.kgEchoHit) { arguments[2] = h = { ...h, dmg: Math.round(h.dmg * R.dmg) }; echoLast = Math.round(echoLast * R.dmg); }
-    if (!mv && a.key === 'mirai' && h.proj && a.kgFlame && h.dmg) arguments[2] = h = { ...h, dmg: Math.round(h.dmg * R.dmg), kgShotFlamed: true }; // (a charged heart: her shot is the next thing to touch them)
     const r = base.apply(this, arguments);
     if (!mv && h.kgShotFlamed && (r === 'hit' || r === 'block')) { a.kgFlame = false; a.kgHits = 0; a.kgOutT = 30; a.kgBurst = { x: d.x, y: d.y, t: 18 }; if (r === 'block' && d.state === 'blockstun') d.stun += R.guard; return r; }
     if (!mv) { if (r === 'hit' && h.proj && !a.kgFlame) kgCount(a, null); return r; }
@@ -23408,9 +23453,9 @@ const kgSword = (a, h) => { const mv = a && a.state === 'attack' && a.move; retu
     else if (r === 'hit' && !fl && !a.kgFlame) kgCount(a, mv);
     return r; }; }
 function kgFlush(a) { const e = a.kgEcho; if (!e) return; a.kgEcho = null; if (e.d.ko || e.d.hp <= 0) return; while (e.left-- > 0) applyHit(a, e.d, { ...e.h, dmg: e.left === 0 ? e.last : e.h.dmg, kgEchoEnd: e.left === 0, hitstop: 0 }, ...e.rest); }
-function kgCount(a, mv) { const R = MH_RULE[a.key]; a.kgHits = (a.kgHits || 0) + 1; a.kgHitT = 14;
+function kgCount(a, mv) { const R = MH_RULE[a.key]; if (!R) return; a.kgHits = (a.kgHits || 0) + 1; a.kgHitT = 14;
   if (a.kgHits >= R.need) { if (!a.kgFlame && a.key === 'kagu') a.kgIgnT = 26; a.kgFlame = true; a.kgHits = R.need; if (mv) mv.kgLit = true;
-    if (a.key === 'mirai') { popText(a.x, GROUND - a.y - 205, L('SPARK HEART!', 'スパークハート！'), '255,130,220'); sfx('orb'); } else { popText(a.x, GROUND - a.y - 205, L('BLADE ABLAZE!', '炎刀！'), '255,150,50'); sfx('flame'); } } }
+    popText(a.x, GROUND - a.y - 205, L('BLADE ABLAZE!', '炎刀！'), '255,150,50'); sfx('flame'); } }
 { const base = update; update = function (f, o, inp) { if (f && MH_MULTI[f.key]) { if (f.kgHitT > 0) f.kgHitT--; if (f.kgIgnT > 0) f.kgIgnT--; if (f.kgOutT > 0) f.kgOutT--; if (f.kgBurst && --f.kgBurst.t <= 0) f.kgBurst = null;
     if (f.kgBuf && !f.kgEcho) { const mb = f.state === 'attack' && f.move; // (a cancel pressed while the cut was still landing: it fires as soon as the last hit has)
       if (!mb || --f.kgBufT <= 0) f.kgBuf = null; else if (!(mb.kgMulti && f.hitCount >= 1 && f.hitCount < mb.multi && f.mf - f.lastHitMf <= mb.interval)) { const m0 = f.move, s0 = f.serial; runMove(f, o, f.kgBuf); if (f.move !== m0 || f.serial !== s0) { f.kgBuf = null; return; } } } // (it is tried every frame until it takes — a launcher's juggle starts a few frames after its last hit — for up to 10 frames)
@@ -23418,6 +23463,8 @@ function kgCount(a, mv) { const R = MH_RULE[a.key]; a.kgHits = (a.kgHits || 0) +
     else if (e && --e.t <= 0) { e.left--; e.t = KG_GAP; const last = e.left <= 0; if (last) f.kgEcho = null; applyHit(f, e.d, { ...e.h, dmg: last ? e.last : e.h.dmg, kgEchoEnd: last }, ...e.rest); // (the next hit of the same cut)
       if (last) { const b = f.kgBuf; f.kgBuf = null; if (b && f.state === 'attack' && f.move === e.mv && kuroCancel(f, o, b)) return; } } }
     return base.apply(this, arguments); }; }
+// (Mirai: no more air techniques cancelled into once the chain's limit is reached)
+{ const base = kuroCancel; kuroCancel = function (f, o, inp) { if (f && f.key === 'mirai' && isSpec(f) && f.y > 0 && typeof mrChainMax === 'function' && (f.mrChain || 0) >= mrChainMax(f) && !inp.sup) return false; return base.apply(this, arguments); }; }
 // (a cancel pressed while the cut's later hits are still landing waits for the last of them)
 { const base = kuroCancel; kuroCancel = function (f, o, inp) { if (f && MH_MULTI[f.key] && f.kgEcho && f.move === f.kgEcho.mv) { f.kgBuf = { ...inp }; f.kgBufT = 14; return false; } return base.apply(this, arguments); }; }
 // the blade lights itself: nothing to read off a gauge. Each hit landed warms the blade a little more (see kgBlade); at the third it bursts into flame on its own (kgIgnite),
@@ -23434,16 +23481,8 @@ function kgBlaze(f) { const cols = NS_FIRE(f), t = globalT, x = f.x, y = GROUND 
   for (let i = -3; i <= 3; i++) nsTongue(x + i * 15, y, 6, 12 + 11 * Math.sin(t * 0.32 + i * 1.7) ** 2, cols, 0.7, i + 4);
   ctx.restore();
   if (t % 3 === 0 && !f.ko) parts.push({ type: 'aura', x: f.x + vrnd(-24, 24), y: GROUND - f.y - vrnd(10, 130), vx: vrnd(-0.4, 0.4), vy: -vrnd(1.2, 2.6), life: 22, max: 22, r: vrnd(2, 4.5), col: Math.random() < 0.5 ? '255,196,64' : '255,60,90' }); }
-// Mirai's Spark Heart: three hearts at her feet, one for each hit landed; all three glow while the next gadget is charged. When it lands, a big heart bursts from the one it touches.
+// the heart shape (Mirai's hearts under her life bar, her barrier, the balloon and the beam)
 function nsHeart(x, y, r, up) { ctx.beginPath(); for (let i = 0; i <= 28; i++) { const t = i / 28 * Math.PI * 2, px = 16 * Math.pow(Math.sin(t), 3), py = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); if (i) ctx.lineTo(x + px * r / 16, y - up * py * r / 16); else ctx.moveTo(x + px * r / 16, y - up * py * r / 16); } ctx.closePath(); }
-function mrLights(f) { const n = f.kgFlame ? 3 : Math.min(3, f.kgHits || 0), y = GROUND - f.y - 172 * (f.ch.scale || 1), t = globalT; ctx.save(); // (three hearts over her head)
-  for (let i = 0; i < 3; i++) { const x = f.x + (i - 1) * 17, on = i < n, pop = on && i === n - 1 && f.kgHitT > 0 ? 1 + f.kgHitT / 14 : 1, r = (on ? 6.4 : 5.2) * pop * (f.kgFlame ? 1 + 0.18 * Math.sin(t * 0.3 + i * 2) : 1);
-    nsHeart(x, y, r, 1); ctx.fillStyle = on ? 'rgba(255,120,205,.95)' : 'rgba(20,16,24,.55)'; ctx.fill(); ctx.strokeStyle = on ? 'rgba(255,225,245,.95)' : 'rgba(255,255,255,.28)'; ctx.lineWidth = 1.1; ctx.stroke(); }
-  if (f.kgFlame && !f.ko) { ctx.globalCompositeOperation = 'lighter'; const x = f.x, y2 = GROUND - f.y - 92 * (f.ch.scale || 1), k = 1 + 0.12 * Math.sin(t * 0.35); nsHeart(x - f.facing * 14, y2, 11 * k, 1); ctx.fillStyle = 'rgba(255,110,200,.35)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,230,250,.8)'; ctx.lineWidth = 1.6; ctx.stroke(); } // (the heart on her chest glows)
-  const b = f.kgBurst; if (b) { const q = 1 - b.t / 18, bx = b.x, by = GROUND - b.y - 90; ctx.globalCompositeOperation = 'lighter';
-    nsHeart(bx, by, 14 + 40 * q, 1); ctx.fillStyle = `rgba(255,120,210,${0.5 * (1 - q)})`; ctx.fill(); ctx.strokeStyle = `rgba(255,240,250,${0.95 * (1 - q)})`; ctx.lineWidth = 3 * (1 - q) + 1; ctx.stroke();
-    for (let i = 0; i < 6; i++) { const an = i * Math.PI / 3 + t * 0.05, rr = 20 + 60 * q; nsHeart(bx + Math.cos(an) * rr, by + Math.sin(an) * rr * 0.8, 5 * (1 - q) + 2, 1); ctx.fillStyle = `rgba(255,200,235,${0.9 * (1 - q)})`; ctx.fill(); } }
-  ctx.restore(); }
 // The damage rule counts the hits of a combo: every hit after the first does less. Kagura's cuts land several times each, so for him the rule counts CUTS — the hits of one cut
 // all do what that cut does at that point of the combo. A cut split into three hits deals what the same cut would deal as one: his damage is on everybody's scale.
 for (const mk of ['kagu', 'mirai']) { const base = CHARS[mk].dmgFn; if (base) CHARS[mk].dmgFn = function (a, d, h) {
@@ -23496,14 +23535,15 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'カグラの超必殺技：終ノ型 千灯万華（←←+P+K・2ゲージ、空中でも可）、奥義 十二灯・緋天巡り（→→+P+K・3ゲージ、空中でも可）。斬るたびに相手の周りへ炎の灯籠がともり、最後の一撃で全部が花のように弾ける。↓+P+K は柄当て（捨て身タックル・ガードゲージ35%、ほかのキャラと同じルール）',
       'カグラのパワーアップ「焔纏い」（P+K・1ゲージ・10秒）：刃が燃え、技が当たるたびに相手が3秒間「炎上」する（0.3秒ごとに1ダメージ・倒しきることはない）',
       'ミライ（ガジェット少女）：バネで飛び出す拳、ブラスター、扇の上昇気流、ブーツと背中のジェットで戦う。見た目は3種類に統一：ジェットはオレンジの炎、風は白と水色の渦、ブラスターはピンクの光。立ち・ガード・ジャンプ・ダッシュも専用の姿勢。体力は850相当（受けるダメージが約1.18倍）',
-      'ミライの必殺技：ポケットロケット（←→+U）、ハートビーム（→→+U・3ヒット）、ガトリング・ネイル（→→+I・5連射）、ロケットキック（→→+J）、スカイリフト（→→+K・打ち上げ）、ホロシールド（←←+U・受け流し）、タイフーンコア（←←+I・気絶）、リバーススラスター（←←+J）、プロペラキック（←←+K）、メテオパンチ（空中→→+I）、ループブースト（空中←←+K）',
+      'ミライの必殺技：ポケットロケット（←→+U）、ジェットナックル（→→+U・腕のジェットで突進するパンチ）、ガトリング・ネイル（→→+I・踏み込みながら5連射）、ロケットキック（→→+J・低い姿勢で突進するので上段の対空をくぐる）、スカイリフト（→→+K・打ち上げ）、ホロシールド（←←+U・受け流し）、タイフーンコア（←←+I・気絶）、ドローン射出（←←+J）、プロペラキック（←←+K）。→→は脚と腕のジェットで突っ込む技、←←はガジェットを使う技',
       'ミライの超必殺技：魔法少女ビーム（←←+P+K・2ゲージ、空中でも可）、ガジェット・フルコース（→→+P+K・3ゲージ、空中でも可：ゼンマイ拳→ブラスター→ロケット→ジェットキック→大竜巻）。↓+P+K はブーストタックル（捨て身タックル）',
-      'ミライの電池（0〜100）：空中で動かすと減り、地面に立つと回復する。空になると空中で操作できない。足元に残量バーを表示。エアダッシュは空中で → → か ← ←（電池25・1回のジャンプで1回まで）',
-      'ミライのパワーアップ「フルブースト」（P+K・1ゲージ・10秒）：背中に光の翼が出て、電池が減らず、エアダッシュを何回でも使え、ダメージが1割増える',
+      'ミライの空中技（空中のあとも地面に戻らず、空中で次の技へつなげる）：スカイフレア（空中←→+U・前上方への空中対空）、ジェットラッシュ（空中→→+U・低い姿勢で水平に突進する2ヒット）、リバースジェット（空中←←+J・後ろへ下がりながら蹴る）、メテオパンチ（空中→→+I・ヒットかガードで空中に跳ね返る）、ループブースト（空中←←+K・高いところでは高いまま宙返りでかわす）。技がヒットすると次の空中技へキャンセルでき、1回のジャンプで3回まで（フルブースト中は4回）',
+      'ミライのハートバリア：体力バーの下に3つのハート。空中で攻撃している最中に受けた攻撃（対空・飛び道具）を、ハート1つで1回無効にして攻撃を続ける（投げと超必殺技は貫通。多段技は1回ぶん）。ハートは6.5秒で1つ回復し、攻撃を受けているあいだ（被弾・ガードの直後の1秒を含む）は回復しない。バッテリーと空中ダッシュ、スパークハートは廃止。空中の操作はいつでもできる',
+      'ミライのパワーアップ「フルブースト」（P+K・1ゲージ・20秒）：背中に光の翼が出て、ジャンプが約1.35倍遠く・約1.15倍高くなり、ハートが3.5秒で1つ回復し、ダメージが1割増える',
       '2人の姿勢（構え・技・ガードなど126個）は、ほかのキャラのどの姿勢とも重ならないように作ってある',
-      '2人とも技表（⚙設定→技表）にタブを追加。コンボ見本は各12本（打ち上げ→空中技→着地後の連携まで繋ぐ長いものを含む）',
+      '2人とも技表（⚙設定→技表）にタブを追加。コンボ見本はカグラ12本・ミライ14本（打ち上げ→空中技→着地後の連携まで繋ぐ長いものを含む）',
       'オープニング：ホーヘンの新キャラ扱いをやめ、新キャラ（カグラ・ミライ）に時間をかけた構成に作り直し（下の「オープニングの作り直し」参照）',
-      'CPU：2人とも対空・下段・中段の崩し・ダッシュ攻撃・空中技・コンボ見本を使う。ハードのCPU同士の勝率は、カグラ約55%（作り直し前は約26%）、ミライ約15%（作り直し前は約9%・まだ弱いので引き続き調整）',
+      'CPU：2人とも対空・下段・中段の崩し・ダッシュ攻撃・空中技・コンボ見本を使う。ハードのCPU同士の勝率は、カグラ約48%（作り直し前は約26%）、ミライ約14%（作り直し前は約9%・ハートと空中技の作り直し後に測り直した値。まだ弱いので引き続き調整）',
     ] },
     { g: 'カグラの作り直し：多段ヒット・炎の刀・硬直とダメージ', items: [
       '斬撃はどれも2〜3回当たる多段に（U・J・↓U・↓J 2段、I・K・↓K 3段、↓I 2段、壱ノ型 3段、弐〜拾ノ型 3〜6段、空中の通常技 2〜3段、超必殺技は9・12段）。1回の斬撃が何度当たっても、ダメージは一太刀ぶん（ほかのキャラと同じ水準）で、コンボの目減りも斬撃ごとに数える',

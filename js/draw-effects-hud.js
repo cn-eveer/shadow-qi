@@ -393,6 +393,7 @@ function healthBar(f, x, left) {
   ctx.fillText(game.online ? (f.netName || '') + (f.side === NET.side ? L(' (you)', '（あなた）') : '') : game.watch ? 'CPU ' + (f.side + 1) : game.demo ? (f.side === 0 ? L('DEMO', '見本') : L('DUMMY', 'ダミー')) : f.side === 0 ? L('YOU', 'あなた') : (game.training ? L('DUMMY', 'ダミー') : 'CPU'), left ? x + nw + 8 : x + w - nw - 8, ny + 4);
   if (f.ch.ammo && f.key !== 'alchemist') ammoRow(f, left ? x + w - 52 : x + 52, ny + 9, left);
   if (f.golem) fuseGauge(f, left ? x + w - 52 : x + 52, ny + 9, left); // (Hohen: the fusion gauge, under his stones)
+  if (f.key === 'mirai' && typeof mrHeartRow === 'function') mrHeartRow(f, left ? x + w - 60 : x + 60, ny + 9, left); // (Mirai: her three hearts)
   for (let i = 0; i < (game.training ? 0 : 2); i++) {
     const cx = left ? x + w - 10 - i * 20 : x + 10 + i * 20;
     ctx.beginPath(); ctx.arc(cx, ny + 9, 6.5, 0, Math.PI * 2);

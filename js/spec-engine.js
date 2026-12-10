@@ -34,7 +34,7 @@ function specSeqDef(r, t, extra) {
   const hits = specHits(r, t), last = r.hits[r.hits.length - 1], e = specEff(last.ht), [, far] = specSu(r.hits[0].su);
   return { label: r.nm || r.hits[0].l, go: t.go || 'none', air: t.air, travel: t.travel != null ? t.travel : (r.hits[0].tr || 0), goPose: t.goPose, rec: NUM(last.rc) != null ? last.rc : 22,
     blk: NUM(last.g), hit: e.hit, eff: e.launch ? 'launch' : e.bounce ? 'bounce' : e.kd ? 'kd' : null, splat: e.splat, cx: last.cx || null, p: 'tech', hits,
-    suFar: far ? [hits[0].su, far] : null, backFrac: t.backFrac, backSpd: t.backSpd, dsp: t.dsp, inv: t.inv, armor: t.armor, plainMid: t.plainMid, pagePoses: !!t.pagePoses, ...extra };
+    suFar: far ? [hits[0].su, far] : null, backFrac: t.backFrac, backSpd: t.backSpd, dsp: t.dsp, inv: t.inv, armor: t.armor, plainMid: t.plainMid, pagePoses: !!t.pagePoses, glide: t.glide, glideFrom: t.glideFrom, glideN: t.glideN, stayHigh: t.stayHigh, ...extra };
 }
 // the page's super animations: where each hit is struck from, measured from the first hit (px forward). Kuro's and Mei's (SEQ), Tetsu's own (SEQT)
 const SUPER_DX = (() => { const K = { 'Punch + Kick': [0, 8, 4], '← ← + Punch + Kick': [0, 30, 50, 58, 62], '(in air) ← ← + Punch + Kick': [0, 26, 40, 50],
@@ -66,7 +66,7 @@ function specBuild(key) {
   const ch = CHARS[key], sp = { fP: null, fPH: null, fK: null, fKH: null, bP: null, bPH: null, bK: null, bKH: null }, spBF = {};
   for (const [c, t0] of Object.entries(cfg.tech || {})) { const r = by[c]; if (!r) continue; const t = t0.mode === 'seq' || t0.mode === 'old' ? ppT(c, t0) : t0.mode === 'parry' && PP[c] ? { ...ppT(c, t0, 1), parryPose: PP[c][0][1] } : t0; S.ids.add(t.id);
     if (t.slot) { if (t.slot.startsWith('bf:')) spBF[t.slot.slice(3)] = t.id; else sp[t.slot] = t.id; }
-    if (c.startsWith('(in air) → →')) S.airTech.ffhp = t.id; else if (c.startsWith('(in air) ← ←')) S.airTech.bbhk = t.id;
+    { const am = c.match(/^\(in air\) (→ →|← ←|← →) \+ ([UIJK])$/); if (am) S.airTech[(am[1] === '→ →' ? 'ff' : am[1] === '← ←' ? 'bb' : 'bf') + { U: 'lp', I: 'hp', J: 'lk', K: 'hk' }[am[2]]] = t.id; } // (any air technique by its command: → → / ← ← / ← → + a button)
     const hits = specHits(r, t), last = r.hits[r.hits.length - 1], e = specEff(last.ht), span = hits[hits.length - 1].su - hits[0].su + hits[hits.length - 1].act, [su0, far] = specSu(r.hits[0].su);
     if (t.mode === 'seq') KSEQ[t.id] = specSeqDef(r, t, { owner: key });
     else if (t.mode === 'old') { KSEQ[t.id] = specSeqDef(r, t, { owner: key }); KOLD.add(t.id);
@@ -249,17 +249,17 @@ function kuroSeqFrame(f, o, mf, mv) {
     if (d.go === 'vanish') { f.hidden = mf >= 3 && mf < S0 - 3; if (mf === S0 - 3) puff(f.x, 40); }
     if (d.go === 'leap') { const up = S0 - 10; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(toGo / Math.max(1, up - mf + 1)); } else if (mf > S0 - 6) f.y = Math.max(0, f.y - 30); }
     if (d.go === 'bat') { const up = S0 - 8; f.hidden = mf >= 3 && mf < S0 - 5; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(toGo / Math.max(1, up - mf + 1)); } else if (mf === S0 - 5) puff(f.x, 140); else if (mf > S0 - 4) f.y = Math.max(0, f.y - 30); }
-    if (d.go === 'air') { const comes = (d.air === 'swoop' || d.air === 'dive' || d.air === 'flip' || d.air === 'whirl') && o.y <= 12 && o.state !== 'knock'; /* (down on someone on the floor; after one in the air the blow stays up with them) */ // (a dive comes down steadily from its first frames to the end of the blow — never hangs and then drops through the floor in two frames)
+    if (d.go === 'air') { const comes = (d.air === 'swoop' || d.air === 'dive' || d.air === 'flip' || d.air === 'whirl') && o.y <= 12 && o.state !== 'knock' && !(d.stayHigh && f.y > d.stayHigh); /* (down on someone on the floor; after one in the air the blow stays up with them) */ // (a dive comes down steadily from its first frames to the end of the blow — never hangs and then drops through the floor in two frames)
       if (comes && mf >= 2) f.y = Math.max(0, f.y - f.y / Math.max(1, S0 + H[0].act - 1 - mf));
       if (d.air === 'flip' || d.air === 'whirl') step(2);
-      if (!comes) { if (d.air === 'drop' || d.air === 'swoop') f.y = Math.max(0, f.y + 0.5); else if (d.air === 'flip' || d.air === 'whirl') { f.y += 1.2; } else if (d.air !== 'float') f.y = Math.max(0, f.y - 1); } }
+      if (!comes) { if (d.air === 'drop' || d.air === 'swoop') f.y = Math.max(0, f.y + 0.5); else if (d.air === 'flip' || d.air === 'whirl') { f.y += 1.2; } else if (d.air !== 'float' && d.air !== 'stay') f.y = Math.max(0, f.y - 1); } }
   } else { // the hits
     if (d.go === 'leap' || d.go === 'bat') f.y = Math.max(0, f.y - 30);
     if (d.go === 'vanish' && H[1] && mf < H[1].su - 1) step(4); // (the slide keeps going)
     if (d.go === 'air' && d.air === 'drop' && f.y > 0) { f.y = Math.max(0, f.y - 12); f.x = clamp(f.x + dir * 5, WALL_L, WALL_R); }
     if (d.go === 'air' && d.air === 'wheel') { f.y = Math.max(0, f.y - 3); if (Math.abs(f.x - f.kX0) < (d.travel || 0)) f.x = clamp(f.x + dir * 4, WALL_L, WALL_R); }
     if (d.go === 'air' && d.air === 'swoop' && f.y > 0) { const left = Math.max(1, S0 - 2 + H[0].act - mf); f.y = Math.max(0, f.y - Math.max(10, f.y / left)); if (mv.kSwoopD == null) mv.kSwoopD = Math.max(0, Math.min(336, (Math.sign(o.x - f.x) === dir ? Math.abs(o.x - f.x) - 34 : 0) + 4)); const sw = Math.min(7, Math.max(0, mv.kSwoopD - Math.abs(f.x - f.kX0))); if (sw > 0) f.x = clamp(f.x + dir * sw, WALL_L, WALL_R); /* (the way is fixed when it starts: no homing) */ } // (down at them, stopping at their body)
-    if (d.go === 'air' && (d.air === 'flip' || d.air === 'whirl') && f.y > 0) { const left = Math.max(1, S0 - 2 + H[0].act - mf); f.y = Math.max(0, f.y - Math.max(8, f.y / left)); /* (from any height — Mei jumps highest — it comes down on them before the blow ends) */ if (Math.abs(f.x - f.kX0) < (d.travel || 0) && (Math.sign(o.x - f.x) !== dir || Math.abs(o.x - f.x) > 34)) f.x = clamp(f.x + dir * 4, WALL_L, WALL_R); }
+    if (d.go === 'air' && (d.air === 'flip' || d.air === 'whirl') && f.y > 0 && !(d.stayHigh && f.y > d.stayHigh)) { const left = Math.max(1, S0 - 2 + H[0].act - mf); f.y = Math.max(0, f.y - Math.max(8, f.y / left)); /* (from any height — Mei jumps highest — it comes down on them before the blow ends) */ if (Math.abs(f.x - f.kX0) < (d.travel || 0) && (Math.sign(o.x - f.x) !== dir || Math.abs(o.x - f.x) > 34)) f.x = clamp(f.x + dir * 4, WALL_L, WALL_R); }
     if (d.go === 'air' && d.air === 'dive' && f.y > 0) { const left = Math.max(1, S0 - 2 + H[0].act - mf); f.y = Math.max(0, f.y - Math.max(8, f.y / left)); /* (the dive comes down onto them from any height: the foot is at their height by the time the blow ends) */ f.x = clamp(f.x + dir * 4, WALL_L, WALL_R); }
   }
   if (mf >= S0 - 1 && f.hitConnected && d.go !== 'leap' && d.go !== 'bat') { const g = Math.abs(o.x - f.x), keep = f.key === 'staff' ? 96 : 50; { const slack = f.key === 'staff' || f.key === 'paladin' ? 0 : 12, spd = f.key === 'staff' || f.key === 'paladin' ? 4 : 2; if (g > keep + slack && Math.sign(o.x - f.x) === dir) f.x = clamp(f.x + dir * Math.min(spd, g - keep - slack), WALL_L, WALL_R); } } // (he keeps up with them between hits — a little: the blow's own reach does the rest)
@@ -275,8 +275,9 @@ function kuroSeqFrame(f, o, mf, mv) {
   } else mv.hitbox = null;
   for (let i = 1; i < H.length; i++) { const h = H[i]; if (!h.adv) continue; const a0 = H[i - 1].su - 1, a1 = h.su - 1; if (mf >= a0 && mf < a1) f.x = clamp(f.x + dir * h.adv / Math.max(1, a1 - a0), WALL_L, WALL_R); } // (a super's step in before each hit)
   const hopping = H.some(h => h.hop && mf >= h.su - 7 && mf <= h.su - 2 + h.act);
-  if (f.y > 0 && !hopping && (mf > mv.startup + mv.active || d.go === 'step' || d.go === 'dash' || d.go === 'none')) f.y = Math.max(0, f.y - 8); // (back down after a hop or an air super)
-  if (d.awaken && f.hitConnected && f.lastResult === 'hit' && !mv.awoke) { const C = SPEC_CFG[f.key] || {}; mv.awoke = true; f.kAwake = KAWAKE; popText(f.x, GROUND - 200, L(...(C.power || ['POWER-UP', 'パワーアップ'])), C.aura || '200,150,255'); sfx('super'); }
+  if (d.glide && mf >= (d.glideFrom || 0) && mf < (d.glideFrom || 0) + (d.glideN || mv.startup + mv.active + 1) && !(d.glide * (Math.sign(o.x - f.x) === dir ? 1 : -1) > 0 && Math.abs(o.x - f.x) < 36 && Math.abs(o.y - f.y) < 90)) f.x = clamp(f.x + dir * d.glide, WALL_L, WALL_R); // (a jet glide in the air: forward or back, stopping at their body)
+  if (f.y > 0 && !hopping && d.air !== 'stay' && (mf > mv.startup + mv.active || d.go === 'step' || d.go === 'dash' || d.go === 'none')) f.y = Math.max(0, f.y - 8); // (back down after a hop or an air super)
+  if (d.awaken && f.hitConnected && f.lastResult === 'hit' && !mv.awoke) { const C = SPEC_CFG[f.key] || {}; mv.awoke = true; f.kAwake = f.kAwakeMax = (SPEC_POWER[f.key] || { t: KAWAKE }).t; popText(f.x, GROUND - 200, L(...(C.power || ['POWER-UP', 'パワーアップ'])), C.aura || '200,150,255'); sfx('super'); }
 }
 function kuroSeqPose(f, mf, mv) {
   const d = mv.kSeq, H = mv.kHits; if (mf > mv.startup + mv.active) return null;
@@ -436,7 +437,7 @@ const kuroDoubleReach = f => 0;
 }; }
 // supers and techniques by command: no fallback from a heavy slot to a light one (an empty slot is no technique)
 function kuroSuperId(f, inp) { const S = specOf(f); const id = f.y > 0 ? (inp.bb ? S.sup['2a'] : inp.ff ? S.sup['3a'] : null) : inp.ff ? S.sup[3] : inp.bb ? S.sup[2] : inp.down ? S.tackle : 'specPower'; if (id === 'specPower') return f.meter >= 100 && !(f.kAwake > 0) ? id : null; if (id && id === S.tackle) return f.guard >= TACKLE_GUARD ? id : null; return id && f.meter >= KSEQ[id].sup * 100 ? id : null; } // (the tackle costs guard meter)
-function kuroAirTechId(f, inp) { const S = specOf(f); if (inp.sup) return kuroSuperId(f, inp); if (inp.ff && inp.btn === 'hp') return S.airTech.ffhp || null; if (inp.bb && inp.btn === 'hk') return S.airTech.bbhk || null; return null; }
+function kuroAirTechId(f, inp) { const S = specOf(f); if (inp.sup) return kuroSuperId(f, inp); const d = inp.ff ? 'ff' : inp.bb ? 'bb' : inp.bf ? 'bf' : null; return d ? S.airTech[d + inp.btn] || null : null; }
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) {
   if (!isSpec(f) || !inp || !inp.btn) return base.apply(this, arguments);
   if (inp.sup) return kuroSuperId(f, inp);
@@ -468,8 +469,8 @@ function kuroCancel(f, o, inp) {
   if (isSpec(f)) {
     if (f.kAwake > 0) { f.kAwake--; if (globalT % 4 === 0) parts.push({ type: 'aura', x: f.x + rnd(-22, 22), y: GROUND - f.y - rnd(10, 140), vx: 0, vy: -rnd(0.5, 1.5), life: 18, max: 18, r: rnd(3, 6), col: (SPEC_CFG[f.key] || {}).aura || '170,110,255' }); }
     const mv = f.state === 'attack' && f.move; if (mv && mv.kInv && f.mf >= mv.kInv[0] && f.mf <= mv.kInv[1]) f.invul = Math.max(f.invul || 0, 1);
-    if (f.state === 'jump' && inp && inp.btn && !f.airAttacked && (inp.sup || inp.ff || inp.bb)) { const sid = kuroAirTechId(f, inp);
-      if (sid) { f.airAttacked = true; startMove(f, kuroSeq(sid, f), 1); inp = { ...inp, btn: null, sup: false, ff: false, bb: false }; arguments[2] = inp; } }
+    if (f.state === 'jump' && inp && inp.btn && !f.airAttacked && (inp.sup || inp.ff || inp.bb || inp.bf)) { const sid = kuroAirTechId(f, inp);
+      if (sid) { f.airAttacked = true; startMove(f, kuroSeq(sid, f), 1); inp = { ...inp, btn: null, sup: false, ff: false, bb: false, bf: false }; arguments[2] = inp; } }
     // the desperation tackle (↓ + P + K) can be thrown out of ANY recovery: the recovery of an attack (hit, guarded or whiffed), the landing after a jump attack,
     // a walk or a dash — it costs guard meter, not MP, and starts at once. Not out of hit-stun or guard-stun (that would be an escape)
     if (inp && inp.sup && inp.down && inp.btn && f.y <= 0 && !f.kTackleNow) {
