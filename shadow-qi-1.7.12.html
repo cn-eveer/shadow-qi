@@ -16265,10 +16265,13 @@ const KCLONE_DX = 46; // (how far in front of his own position the double stands
   return r; }; }
 function kuroCloneStrike(f, o, s, kc) { // the double's blow this frame: f's own attack fields are swapped for the double's, the real hit test runs, and everything is put back
   const keep = { x: f.x, y: f.y, animDX: f.animDX, facing: f.facing, pose: f.pose, hipUp: f.hipUp, mf: f.mf, move: f.move, state: f.state, hitCount: f.hitCount, lastHitMf: f.lastHitMf, hitConnected: f.hitConnected, lastResult: f.lastResult, vx: f.vx, vy: f.vy, hidden: f.hidden };
-  Object.assign(f, { x: clamp(s.x + s.facing * KCLONE_DX, WALL_L, WALL_R), y: s.y, animDX: s.ax, facing: s.facing, pose: s.pose, hipUp: s.hu, mf: s.mf, move: s.mv, state: 'attack', hitCount: kc.hitCount, lastHitMf: kc.lastHitMf, hitConnected: kc.hc, hidden: false });
+  // (the real blow is sending them flying: the double still reaches the one it was thrown with — it follows them, and for its hit they count as standing there, unable to guard)
+  const fly = kc.oHit && o.state === 'knock' && !o.juggleLock, FLY = ['state', 'y', 'vx', 'vy', 'stun', 'st', 'juggle', 'jug', 'move', 'airT', 'rises', 'ups', 'bounces', 'jugSpent', 'kAllowUp', 'kRose', 'kRefuseT', 'extendBonus', 'liftT', 'floatT', 'crouchHit', 'repLabel', 'repN', 'stuckT', 'inp', 'pendingStun', 'relaunched', 'relaunchN', 'jugMoves', 'pose', 'hipUp', 'facing', 'animDX', 'hrBase'];
+  let realO = null; if (fly) { realO = {}; for (const k of FLY) realO[k] = o[k]; o.state = 'stand'; o.y = 0; o.vx = 0; o.vy = 0; o.inp = { ...EMPTY, held: {} }; o.pose = JSON.parse(JSON.stringify(kc.oHit.pose)); o.hipUp = kc.oHit.hu; o.facing = kc.oHit.facing; o.animDX = 0; o.hrBase = null; }
+  Object.assign(f, { x: clamp(s.x + s.facing * KCLONE_DX + (fly ? o.x - kc.oHit.x : 0), WALL_L, WALL_R), y: s.y, animDX: s.ax, facing: s.facing, pose: s.pose, hipUp: s.hu, mf: s.mf, move: s.mv, state: 'attack', hitCount: kc.hitCount, lastHitMf: kc.lastHitMf, hitConnected: kc.hc, hidden: false });
   f.kcNow = true; try { checkHits(f, o); } finally { f.kcNow = false;
     kc.hitCount = f.hitCount; kc.lastHitMf = f.lastHitMf; kc.hc = f.hitConnected; if (f.hitConnected && !keep.hitConnected) f.kCloneHitT = game.frame;
-    const kb = f.kb; Object.assign(f, keep); f.kb = kb; } }
+    const kb = f.kb; Object.assign(f, keep); f.kb = kb; if (realO) Object.assign(o, realO); } }
 { const base = applyHit; applyHit = function (a, d, h, side, hb, hu) {
   if (a && a.kcNow && h && d) { // (the double's blow)
     h = { ...h, dmg: Math.max(1, Math.round((h.dmg || 0) * 0.5)), kShadowHit: true }; arguments[2] = h;
@@ -16283,6 +16286,8 @@ function kuroCloneStrike(f, o, s, kc) { // the double's blow this frame: f's own
 { const base = update; update = function (f) { const r = base.apply(this, arguments);
   if (f && f.key === 'ninja' && isSpec(f)) { const o = other(f);
     if (f.kcs && f.kcs.length) f.kcs = f.kcs.filter(kc => { const att = f.state === 'attack' && f.move === kc.mv;
+      if (att && f.hitConnected && !kc.oHit && o) kc.oHit = { x: o.x, y: o.y, ...(kc.oPre || { pose: { ...o.pose }, hu: o.hipUp, facing: o.facing }) }; // (where they were when the real blow landed, and how they stood a frame before it)
+      if (o && !kc.oHit && o.pose && !['knock', 'hitstun', 'blockstun', 'stunned', 'down'].includes(o.state)) kc.oPre = { pose: JSON.parse(JSON.stringify(o.pose)), hu: o.hipUp, facing: o.facing };
       kc.snaps.push({ mf: att ? f.mf : null, mv: att ? { ...f.move } : null, x: f.x, y: f.y, ax: f.animDX || 0, facing: f.facing, pose: { ...f.pose }, hu: f.hipUp }); // (what he does this frame: the double does it KSHADOW_DELAY frames later)
       if (kc.snaps.length > KSHADOW_DELAY + 1) kc.snaps.shift();
       const s = kc.snaps.length > KSHADOW_DELAY ? kc.snaps[0] : null;
@@ -20210,8 +20215,8 @@ for (const key of Object.keys(LONGEST)) { const all = (DEMOS[key] || []).filter(
   COMBO_SET[key].push(d); }
 
 const COMBO_PICK = {
-  ninja: ["1. Jab confirm", "3. Ox charge → Snake Strike", "5. Dragon bounce → Rat Dash Kick → flurry", "10. Thunder stun → heavy confirm", "12. String launcher → bound", "13. Uppercut launcher → air slash", "19. Low launcher → uppercut juggle", "Longest: two lifts and two bounces", "14. DP into Lv3"],
-  brawler: ["1. Counter-hit Palm into jab", "3. Jump-in links into launcher", "4. Tackle into air juggle", "5. Bread and butter", "6. Palm into Qi Wave", "8. Rising Fist juggle", "13. Low launcher → Rising Fist", "Longest: two lifts and two bounces", "10. Meteor Fist into Lv3"],
+  ninja: ["1. Jab confirm", "3. Ox charge → Snake Strike", "5. Dragon bounce → Rat Dash Kick → flurry", "10. Thunder stun → heavy confirm", "12. String launcher → bound", "13. Uppercut launcher → air slash", "18. Counter-hit Horse Hoof Kick link", "19. Low launcher → uppercut juggle", "Longest: two lifts and two bounces", "14. DP into Lv3"],
+  brawler: ["1. Counter-hit Palm into jab", "3. Jump-in links into launcher", "4. Tackle into air juggle", "5. Bread and butter", "6. Palm into Qi Wave", "8. Rising Fist juggle", "12. Counter-hit Axe Kick link", "13. Low launcher → Rising Fist", "Longest: two lifts and two bounces", "10. Meteor Fist into Lv3"],
   staff: ["1. Tap confirm into Cloud Launcher", "2. Staff ram into air juggle", "4. Staff ram into air strike", "5. Cloud Rush launcher", "8. Rising Staff juggle", "14. Counter-hit Long Thrust link", "15. Low launcher → Rising Staff", "9. Rising Staff air chain", "Longest: two lifts and two bounces", "12. Cloud Rush launcher into Lv3"],
   psychic: ["Lyra string: launcher", "1. Glyph Trip: two juggles", "2. Psychic Lift: two juggles", "3. Falling Star: two juggles", "4. Triple Ray: two juggles", "5. Counter Gravity Well: stun, then a juggle", "6. Ground trap: one juggle", "8. Staff Ram: launch", "Longest: two lifts and two bounces", "11. Crystal Storm: Lv3"],
   paladin: ["1. Five-hit string", "2. Heaven’s Rise launcher", "3. Low Cleave launcher", "7. Judgement Thrust", "9. Crusader Leap", "11. Counter-hit Cleave into Judgement Thrust", "15. Rising Parry", "17. Bulwark Parry", "Longest: two lifts and two bounces", "23. Heavy Cleave into Sanctuary"],
@@ -21906,7 +21911,8 @@ const NORMAL_PUSH = {
   gunman: {p0s: 48, p1s: 90, k0s: 48, k1s: 80, p0c: 67, k0c: 80, k1c: 80},
   salary: {p0s: 46, p1s: 90, k0s: 28, k1s: 42, p0c: 31, k0c: 20, k1c: 19},
 };
-const K_KD = new Set(['ninja', 'brawler', 'staff', 'paladin', 'kappa', 'salary']); // (fighters whose single standing K now knocks down; Kuro, Tetsu and the Staff fighter keep K as the string starter — K, K — whose second hit is the knockdown, and it is flung just as far)
+const K_KD = new Set(['paladin', 'kappa', 'salary']);
+const K_STRING = new Set(['ninja', 'brawler', 'staff']); // (fighters whose single standing K knocks down; Kuro, Tetsu and the Staff fighter keep K as the string starter — K, K — whose second hit is the knockdown, flung just as far: K_STRING)
 const K_FAR_VX = 11; // (knockdown speed: about 3x the usual 4)
 const K_FAR_PX = 235; // (and a guarded K pushes just as far: slide = 5 x speed)
 const PUSH_PX = 15; // (a push of 1 slides them about 15 px: velocity 3 that fades by a fifth each frame)
@@ -21925,6 +21931,7 @@ const PUSH_HOLD = 40;
     const mv = a && a.state === 'attack' && !a.kcNow && a.move; let px = 0, kFar = false; // (not for Kuro's double: its blow takes whatever the real one did)
     if (mv && mv.normal && !mv.air && !mv.jug && !mv.super && !mv.grab && h && !h.grab && !h.superHit && !h.juggle && !h.launch && !h.bounce && !h.stunT && a.y <= 0 && d.y <= 0 && d.state !== 'knock' && !d.juggle && !(mv.stance === 'c' || mv.crouch) && mv.str === 1) { // (only against someone on the ground: a hit on a juggled opponent stays what it was)
       if (mv.kind === 'p' && h.kd && !h.proj) { h = { ...h, kd: false }; arguments[2] = h; } // I: never a knockdown — it is the big push instead (see NORMAL_PUSH p1s)
+      else if (mv.kind === 'k' && K_STRING.has(a.key) && h.kd && !h.proj) { h = { ...h, kdVx: Math.max(h.kdVx || 0, K_FAR_VX), kdVy: h.kdVy || 8.5, bpush: K_FAR_PX / 5 / (a.ch.pushMul || 1) }; arguments[2] = h; kFar = true; } // (Kuro, Tetsu, Mei: K starts K, K — the second K is their knockdown, flung just as far)
       else if (mv.kind === 'k' && !mv.inString && !mv.chainDepth && K_KD.has(a.key)) { h = { ...h, kd: true, kdVx: Math.max(h.kdVx || 0, K_FAR_VX), kdVy: h.kdVy || 8.5, bpush: K_FAR_PX / 5 / (a.ch.pushMul || 1) }; arguments[2] = h; kFar = true; } // K: knocks down, and far
     }
     if (mv && mv.normal && !mv.air && !mv.jug && !mv.super && !mv.grab && h && !h.proj && !h.kd && !h.launch && !h.bounce && !h.juggle && !h.stunT && !h.grab && !h.superHit && a.y <= 0) {
@@ -22198,6 +22205,14 @@ const KURO_TRADE_P = { easy: 0.15, medium: 0.4, hard: 0.6, hell: 0.75 }, KURO_PO
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.12', date: '2026-12-10', notes: [
+    { g: 'クロ：パワーアップ（影分身）と K,K', items: [
+      'クロのパワーアップ中の K,K（馬蹴り → 山羊の宙返りかかと）が4発当たるように：本体の K・分身の K・本体の宙返りかかと・分身の宙返りかかと。K,K の2発目が出ない状態を直した',
+      '原因：1.7.6 で K を「1発でダウン」にしたため、K,K の1発目で相手が倒れて2発目に繋がらなくなっていた。クロ・テツ・スタッフは K の1発目はダウンせず、K,K の2発目が遠くまで飛ばす形に戻した（パラディン・カッパ・サラリーマンの K は今まで通り1発でダウン）',
+      '本体の技で相手が吹っ飛ぶ時（→→+K のドラゴンドロップキックなど）も、分身の技がその相手に届いて当たるように（分身は吹っ飛ぶ相手を追いかける）',
+      'テツ・クロのカウンターの K から繋ぐコンボ見本（2本）を元に戻した'
+    ] }
+  ] },
   { v: '1.7.11', date: '2026-12-10', notes: [
     { g: '不具合の修正', items: [
       '1.7.9 から、通常技の押し・K のダウン・I の大きな押し（ヒット・ガード）が全部効かなくなっていたのを修正（クロの分身の対応で書き換えた時に、条件の判定を壊していた）。K は誰が当てても1発でダウンして遠くまで飛び、I は大きく押し飛ばす（ガードでも同じ距離）状態に戻った',

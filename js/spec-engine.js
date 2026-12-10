@@ -364,10 +364,13 @@ const KCLONE_DX = 46; // (how far in front of his own position the double stands
   return r; }; }
 function kuroCloneStrike(f, o, s, kc) { // the double's blow this frame: f's own attack fields are swapped for the double's, the real hit test runs, and everything is put back
   const keep = { x: f.x, y: f.y, animDX: f.animDX, facing: f.facing, pose: f.pose, hipUp: f.hipUp, mf: f.mf, move: f.move, state: f.state, hitCount: f.hitCount, lastHitMf: f.lastHitMf, hitConnected: f.hitConnected, lastResult: f.lastResult, vx: f.vx, vy: f.vy, hidden: f.hidden };
-  Object.assign(f, { x: clamp(s.x + s.facing * KCLONE_DX, WALL_L, WALL_R), y: s.y, animDX: s.ax, facing: s.facing, pose: s.pose, hipUp: s.hu, mf: s.mf, move: s.mv, state: 'attack', hitCount: kc.hitCount, lastHitMf: kc.lastHitMf, hitConnected: kc.hc, hidden: false });
+  // (the real blow is sending them flying: the double still reaches the one it was thrown with — it follows them, and for its hit they count as standing there, unable to guard)
+  const fly = kc.oHit && o.state === 'knock' && !o.juggleLock, FLY = ['state', 'y', 'vx', 'vy', 'stun', 'st', 'juggle', 'jug', 'move', 'airT', 'rises', 'ups', 'bounces', 'jugSpent', 'kAllowUp', 'kRose', 'kRefuseT', 'extendBonus', 'liftT', 'floatT', 'crouchHit', 'repLabel', 'repN', 'stuckT', 'inp', 'pendingStun', 'relaunched', 'relaunchN', 'jugMoves', 'pose', 'hipUp', 'facing', 'animDX', 'hrBase'];
+  let realO = null; if (fly) { realO = {}; for (const k of FLY) realO[k] = o[k]; o.state = 'stand'; o.y = 0; o.vx = 0; o.vy = 0; o.inp = { ...EMPTY, held: {} }; o.pose = JSON.parse(JSON.stringify(kc.oHit.pose)); o.hipUp = kc.oHit.hu; o.facing = kc.oHit.facing; o.animDX = 0; o.hrBase = null; }
+  Object.assign(f, { x: clamp(s.x + s.facing * KCLONE_DX + (fly ? o.x - kc.oHit.x : 0), WALL_L, WALL_R), y: s.y, animDX: s.ax, facing: s.facing, pose: s.pose, hipUp: s.hu, mf: s.mf, move: s.mv, state: 'attack', hitCount: kc.hitCount, lastHitMf: kc.lastHitMf, hitConnected: kc.hc, hidden: false });
   f.kcNow = true; try { checkHits(f, o); } finally { f.kcNow = false;
     kc.hitCount = f.hitCount; kc.lastHitMf = f.lastHitMf; kc.hc = f.hitConnected; if (f.hitConnected && !keep.hitConnected) f.kCloneHitT = game.frame;
-    const kb = f.kb; Object.assign(f, keep); f.kb = kb; } }
+    const kb = f.kb; Object.assign(f, keep); f.kb = kb; if (realO) Object.assign(o, realO); } }
 { const base = applyHit; applyHit = function (a, d, h, side, hb, hu) {
   if (a && a.kcNow && h && d) { // (the double's blow)
     h = { ...h, dmg: Math.max(1, Math.round((h.dmg || 0) * 0.5)), kShadowHit: true }; arguments[2] = h;
@@ -382,6 +385,8 @@ function kuroCloneStrike(f, o, s, kc) { // the double's blow this frame: f's own
 { const base = update; update = function (f) { const r = base.apply(this, arguments);
   if (f && f.key === 'ninja' && isSpec(f)) { const o = other(f);
     if (f.kcs && f.kcs.length) f.kcs = f.kcs.filter(kc => { const att = f.state === 'attack' && f.move === kc.mv;
+      if (att && f.hitConnected && !kc.oHit && o) kc.oHit = { x: o.x, y: o.y, ...(kc.oPre || { pose: { ...o.pose }, hu: o.hipUp, facing: o.facing }) }; // (where they were when the real blow landed, and how they stood a frame before it)
+      if (o && !kc.oHit && o.pose && !['knock', 'hitstun', 'blockstun', 'stunned', 'down'].includes(o.state)) kc.oPre = { pose: JSON.parse(JSON.stringify(o.pose)), hu: o.hipUp, facing: o.facing };
       kc.snaps.push({ mf: att ? f.mf : null, mv: att ? { ...f.move } : null, x: f.x, y: f.y, ax: f.animDX || 0, facing: f.facing, pose: { ...f.pose }, hu: f.hipUp }); // (what he does this frame: the double does it KSHADOW_DELAY frames later)
       if (kc.snaps.length > KSHADOW_DELAY + 1) kc.snaps.shift();
       const s = kc.snaps.length > KSHADOW_DELAY ? kc.snaps[0] : null;

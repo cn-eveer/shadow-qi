@@ -15,7 +15,8 @@ const NORMAL_PUSH = {
   gunman: {p0s: 48, p1s: 90, k0s: 48, k1s: 80, p0c: 67, k0c: 80, k1c: 80},
   salary: {p0s: 46, p1s: 90, k0s: 28, k1s: 42, p0c: 31, k0c: 20, k1c: 19},
 };
-const K_KD = new Set(['ninja', 'brawler', 'staff', 'paladin', 'kappa', 'salary']); // (fighters whose single standing K now knocks down; Kuro, Tetsu and the Staff fighter keep K as the string starter — K, K — whose second hit is the knockdown, and it is flung just as far)
+const K_KD = new Set(['paladin', 'kappa', 'salary']);
+const K_STRING = new Set(['ninja', 'brawler', 'staff']); // (fighters whose single standing K knocks down; Kuro, Tetsu and the Staff fighter keep K as the string starter — K, K — whose second hit is the knockdown, flung just as far: K_STRING)
 const K_FAR_VX = 11; // (knockdown speed: about 3x the usual 4)
 const K_FAR_PX = 235; // (and a guarded K pushes just as far: slide = 5 x speed)
 const PUSH_PX = 15; // (a push of 1 slides them about 15 px: velocity 3 that fades by a fifth each frame)
@@ -34,6 +35,7 @@ const PUSH_HOLD = 40;
     const mv = a && a.state === 'attack' && !a.kcNow && a.move; let px = 0, kFar = false; // (not for Kuro's double: its blow takes whatever the real one did)
     if (mv && mv.normal && !mv.air && !mv.jug && !mv.super && !mv.grab && h && !h.grab && !h.superHit && !h.juggle && !h.launch && !h.bounce && !h.stunT && a.y <= 0 && d.y <= 0 && d.state !== 'knock' && !d.juggle && !(mv.stance === 'c' || mv.crouch) && mv.str === 1) { // (only against someone on the ground: a hit on a juggled opponent stays what it was)
       if (mv.kind === 'p' && h.kd && !h.proj) { h = { ...h, kd: false }; arguments[2] = h; } // I: never a knockdown — it is the big push instead (see NORMAL_PUSH p1s)
+      else if (mv.kind === 'k' && K_STRING.has(a.key) && h.kd && !h.proj) { h = { ...h, kdVx: Math.max(h.kdVx || 0, K_FAR_VX), kdVy: h.kdVy || 8.5, bpush: K_FAR_PX / 5 / (a.ch.pushMul || 1) }; arguments[2] = h; kFar = true; } // (Kuro, Tetsu, Mei: K starts K, K — the second K is their knockdown, flung just as far)
       else if (mv.kind === 'k' && !mv.inString && !mv.chainDepth && K_KD.has(a.key)) { h = { ...h, kd: true, kdVx: Math.max(h.kdVx || 0, K_FAR_VX), kdVy: h.kdVy || 8.5, bpush: K_FAR_PX / 5 / (a.ch.pushMul || 1) }; arguments[2] = h; kFar = true; } // K: knocks down, and far
     }
     if (mv && mv.normal && !mv.air && !mv.jug && !mv.super && !mv.grab && h && !h.proj && !h.kd && !h.launch && !h.bounce && !h.juggle && !h.stunT && !h.grab && !h.superHit && a.y <= 0) {
