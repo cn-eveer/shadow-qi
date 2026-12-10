@@ -60,6 +60,7 @@ const PUSH_HOLD = 40;
     return r;
   }; }
 { const base = checkHits; checkHits = function (a, o) {
+    if (a && a.kcNow) return base.apply(this, arguments); // (Kuro's double: it stands where it stands — the attacker's own walk-in rule is for the real body)
     const ex = a && a.pexch;
     if (ex) {
       if (ex.tgt !== o || game.frame - ex.t > PUSH_HOLD || ['knock', 'down', 'ko'].includes(o.state) || ['hitstun', 'knock', 'blockstun', 'stunned', 'down', 'gbreak', 'ko'].includes(a.state)) a.pexch = null;
@@ -72,3 +73,10 @@ const PUSH_HOLD = 40;
     if (a && a.pexch) a.pexch.ax = a.x;
     return r;
   }; }
+// A normal that lands and is cancelled into a technique (or a super): the push that was still carrying them away stops there, so the technique — a two-hit kick, a slide — reaches them
+// where they stand and every hit of it lands (1.7.5). Without this the big push of I (and the others) left them out of reach of the follow-up's later hits.
+{ const base = startMove; startMove = function (f, mv) {
+    const r = base.apply(this, arguments);
+    try { const ex = f && f.pexch, m = f && f.state === 'attack' && f.move;
+      if (ex && m && !m.normal && !f.kcNow && game.frame - ex.t <= 20) { const o = ex.tgt; if (o && other(f) === o && ['hitstun', 'blockstun'].includes(o.state) && Math.abs(o.vx) > 0.5) o.vx = 0; } } catch (e) {}
+    return r; }; }

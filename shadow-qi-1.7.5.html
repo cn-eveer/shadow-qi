@@ -16268,7 +16268,7 @@ function kuroCloneStrike(f, o, s, kc) { // the double's blow this frame: f's own
   // (the real blow is sending them flying: the double still reaches the one it was thrown with — it follows them, and for its hit they count as standing there, unable to guard)
   const fly = kc.oHit && o.state === 'knock' && !o.juggleLock, FLY = ['state', 'y', 'vx', 'vy', 'stun', 'st', 'juggle', 'jug', 'move', 'airT', 'rises', 'ups', 'bounces', 'jugSpent', 'kAllowUp', 'kRose', 'kRefuseT', 'extendBonus', 'liftT', 'floatT', 'crouchHit', 'repLabel', 'repN', 'stuckT', 'inp', 'pendingStun', 'relaunched', 'relaunchN', 'jugMoves', 'pose', 'hipUp', 'facing', 'animDX', 'hrBase'];
   let realO = null; if (fly) { realO = {}; for (const k of FLY) realO[k] = o[k]; o.state = 'stand'; o.y = 0; o.vx = 0; o.vy = 0; o.inp = { ...EMPTY, held: {} }; o.pose = JSON.parse(JSON.stringify(kc.oHit.pose)); o.hipUp = kc.oHit.hu; o.facing = kc.oHit.facing; o.animDX = 0; o.hrBase = null; }
-  Object.assign(f, { x: clamp(s.x + s.facing * KCLONE_DX + (fly ? o.x - kc.oHit.x : 0), WALL_L, WALL_R), y: s.y, animDX: s.ax, facing: s.facing, pose: s.pose, hipUp: s.hu, mf: s.mf, move: s.mv, state: 'attack', hitCount: kc.hitCount, lastHitMf: kc.lastHitMf, hitConnected: kc.hc, hidden: false });
+  Object.assign(f, { x: clamp(s.x + s.facing * KCLONE_DX + (kc.oHit ? o.x - kc.oHit.x : 0), WALL_L, WALL_R), y: s.y, animDX: s.ax, facing: s.facing, pose: s.pose, hipUp: s.hu, mf: s.mf, move: s.mv, state: 'attack', hitCount: kc.hitCount, lastHitMf: kc.lastHitMf, hitConnected: kc.hc, hidden: false });
   f.kcNow = true; try { checkHits(f, o); } finally { f.kcNow = false;
     kc.hitCount = f.hitCount; kc.lastHitMf = f.lastHitMf; kc.hc = f.hitConnected; if (f.hitConnected && !keep.hitConnected) f.kCloneHitT = game.frame;
     const kb = f.kb; Object.assign(f, keep); f.kb = kb; if (realO) Object.assign(o, realO); } }
@@ -21956,6 +21956,7 @@ const PUSH_HOLD = 40;
     return r;
   }; }
 { const base = checkHits; checkHits = function (a, o) {
+    if (a && a.kcNow) return base.apply(this, arguments); // (Kuro's double: it stands where it stands — the attacker's own walk-in rule is for the real body)
     const ex = a && a.pexch;
     if (ex) {
       if (ex.tgt !== o || game.frame - ex.t > PUSH_HOLD || ['knock', 'down', 'ko'].includes(o.state) || ['hitstun', 'knock', 'blockstun', 'stunned', 'down', 'gbreak', 'ko'].includes(a.state)) a.pexch = null;
@@ -21968,6 +21969,13 @@ const PUSH_HOLD = 40;
     if (a && a.pexch) a.pexch.ax = a.x;
     return r;
   }; }
+// A normal that lands and is cancelled into a technique (or a super): the push that was still carrying them away stops there, so the technique — a two-hit kick, a slide — reaches them
+// where they stand and every hit of it lands (1.7.5). Without this the big push of I (and the others) left them out of reach of the follow-up's later hits.
+{ const base = startMove; startMove = function (f, mv) {
+    const r = base.apply(this, arguments);
+    try { const ex = f && f.pexch, m = f && f.state === 'attack' && f.move;
+      if (ex && m && !m.normal && !f.kcNow && game.frame - ex.t <= 20) { const o = ex.tgt; if (o && other(f) === o && ['hitstun', 'blockstun'].includes(o.state) && Math.abs(o.vx) > 0.5) o.vx = 0; } } catch (e) {}
+    return r; }; }
 
 </script>
     <script>
@@ -22205,59 +22213,27 @@ const KURO_TRADE_P = { easy: 0.15, medium: 0.4, hard: 0.6, hell: 0.75 }, KURO_PO
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
-  { v: '1.7.12', date: '2026-12-10', notes: [
-    { g: 'クロ：パワーアップ（影分身）と K,K', items: [
-      'クロのパワーアップ中の K,K（馬蹴り → 山羊の宙返りかかと）が4発当たるように：本体の K・分身の K・本体の宙返りかかと・分身の宙返りかかと。K,K の2発目が出ない状態を直した',
-      '原因：1.7.6 で K を「1発でダウン」にしたため、K,K の1発目で相手が倒れて2発目に繋がらなくなっていた。クロ・テツ・スタッフは K の1発目はダウンせず、K,K の2発目が遠くまで飛ばす形に戻した（パラディン・カッパ・サラリーマンの K は今まで通り1発でダウン）',
-      '本体の技で相手が吹っ飛ぶ時（→→+K のドラゴンドロップキックなど）も、分身の技がその相手に届いて当たるように（分身は吹っ飛ぶ相手を追いかける）',
-      'テツ・クロのカウンターの K から繋ぐコンボ見本（2本）を元に戻した'
-    ] }
-  ] },
-  { v: '1.7.11', date: '2026-12-10', notes: [
-    { g: '不具合の修正', items: [
-      '1.7.9 から、通常技の押し・K のダウン・I の大きな押し（ヒット・ガード）が全部効かなくなっていたのを修正（クロの分身の対応で書き換えた時に、条件の判定を壊していた）。K は誰が当てても1発でダウンして遠くまで飛び、I は大きく押し飛ばす（ガードでも同じ距離）状態に戻った',
-      '連打した時に U・J が約5発、I・K と ↓ 通常技が約3発で届かなくなる動きも元通り'
-    ] }
-  ] },
-  { v: '1.7.10', date: '2026-12-10', notes: [
-    { g: 'クロ：パワーアップ（影分身）', items: [
-      '分身の攻撃が出るまでの遅れを短く：本体の10フレーム後 → 5フレーム後（U なら本体の5フレーム後に分身の判定が出る）。それ以外は 1.7.9 と同じ'
-    ] }
-  ] },
-  { v: '1.7.9', date: '2026-12-10', notes: [
-    { g: 'クロ：パワーアップ（影分身）', items: [
-      '分身が必殺技だけでなく、すべての攻撃を繰り返すように：通常技（U・I・J・K・しゃがみ・空中）、連携（U,U,U など）、必殺技のどれも、出した10フレーム後に分身が同じ技を出す（自分の判定・ダメージは本体の半分は今まで通り）',
-      '回数制限（必殺技5回）をやめて、パワーアップの10秒間ずっと続くように（ゲージ表示は残り時間）。続けて技を出した時は分身も重なって動く',
-      '超必殺技・投げ・パワーアップ自身・パリィは分身なし。クロのCPUも、パワーアップ中は技を出す回数が増える'
-    ] }
-  ] },
-  { v: '1.7.8', date: '2026-12-10', notes: [
-    { g: 'クロ：パワーアップ（影分身）', items: [
-      '分身が自分の攻撃判定を持つように：クロが技を出した10フレーム後に、分身が同じ動きでその技をもう一度出す。分身は少し前に立っていて、その位置の判定で当たる（当たる・ガードされる・空振りが、本体とは別に決まる）。ダメージは本体の半分',
-      '本体の技が当たって（ガードされて）いる最中に分身が当たった時は、これまで通りの追加ヒット（打ち上げ・バウンド・ダウンはしない）。本体が外れて分身だけが当たった時は、普通のヒットとして当たる',
-      '分身がいる間にクロ本人の攻撃判定が伸びていたのをやめた（リーチが伸びるのではなく、分身の判定で届かせる）。浮いている相手には分身の判定が届かないことがある（打ち上げ技の場合）'
-    ] }
-  ] },
-  { v: '1.7.7', date: '2026-12-10', notes: [
-    { g: '通常技のガード時の押し', items: [
-      'ガードした時も、ヒットした時と同じ距離だけ相手を押し離すように。I は約90px、K は約235px、U・J・↓ 通常技も技ごとのヒット時の押し量と同じ（今まではガードの方が短く止まっていた：ガード硬直が短く、その間に滑り切れなかったため）',
-      '壁際でガードされた時も、押し切れなかった分だけ攻撃側が下がる'
-    ] }
-  ] },
-  { v: '1.7.6', date: '2026-12-10', notes: [
-    { g: '通常技 I・K', items: [
-      'I（立ち強パンチ）：誰が使ってもダウンはせず、大きく押し飛ばす（ヒットで約90px、ガードでも同じだけ離れる）。クロ・テツの I,I の2発目に付いていたダウンも無くした',
-      'K（立ち強キック）：クロ・テツ・スタッフ・パラディン・カッパ・サラリーマンは、1発当たると必ずダウンして遠くまで飛ぶ（約235px）。連続技の途中の空中の相手や、浮いている相手に当てた時は今まで通り',
-      'クロ・テツの K,K の連携は、1発目でダウンするため繋がらなくなった（K,K の2発目だけが飛ばす技ではなくなった）。それに合わせて、カウンターのKから繋ぐコンボ見本（クロ・テツ）の2本を外した',
-      'ガンマン・サイキックは弾が主体の技なので、I・K は今回は変更なし。ホーエンのゴーレムの攻撃も変更なし'
-    ] }
-  ] },
   { v: '1.7.5', date: '2026-12-10', notes: [
-    { g: '通常技（U・I・J・K と しゃがみ ↓U・↓I・↓J・↓K）', items: [
-      '地上の通常技が当たる（ガードされる）たびに、相手を少しずつ後ろへ押すように。押された分は積み重なり、連打していても U・J は約5発、I・K と ↓ 通常技は約3発で技の届かない距離まで離れる（途中でも、攻撃側が歩いたり踏み込んだりして詰め直せるのは最後の1発手前まで）',
-      '押す量は技ごとに調整（1発あたり約10〜90px。リーチの長い技ほど大きく、短い技は小さく）。連続技・派生技（U,U,U…）や、ノックダウン・打ち上げ・スタンの技、飛び道具、必殺技、ホーエンのゴーレムの攻撃は今まで通り',
-      '相手が壁際で押し込めない時は、押せなかった分だけ攻撃側が後ろへ下がる（壁際の連打も同じ発数で止まる）。特殊技エンジンのキャラ（クロ・テツなど）は壁際で下がる量が計算エラー（NaN）で常に 0 になっていたのを修正',
-      '用意してある連続技サンプル109本は全部今まで通り最後まで繋がる。ガンマン・サイキックの通常技は弾が主体のため、今回は変更なし'
+    { g: '通常技（U・I・J・K と しゃがみ ↓U・↓I・↓J・↓K）の押し', items: [
+      '地上の通常技が当たる（ガードされる）たびに、相手を少しずつ後ろへ押すように。押された分は積み重なり、連打していても U・J は約5発、I・K と ↓ 通常技は約3発で技の届かない距離まで離れる（攻撃側が歩いたり踏み込んだりして詰め直せるのは最後の1発手前まで）。↓ の通常技は3発で離れる',
+      '押す量は技ごとに調整（リーチの長い技ほど大きく、短い技は小さく）。相手が壁際で押し込めない時は、押せなかった分だけ攻撃側が後ろへ下がる（壁際の連打も同じ発数で止まる）。クロ・テツなど特殊技エンジンのキャラは、壁際で下がる量が計算エラー（NaN）で常に 0 になっていたのも修正',
+      'ガードした時も、ヒットした時と同じ距離だけ相手を押し離す（今まではガードの方が短く止まっていた）',
+      '通常技が当たってから必殺技・超必殺技に繋いだ時は、相手を押し離している動きがそこで止まるように。押された相手に必殺技の2発目以降が届かなくなっていたのを直した（クロの→+K、テツのショルダーチャージなど、全キャラ）'
+    ] },
+    { g: 'I（立ち強パンチ）と K（立ち強キック）', items: [
+      'I：誰が使ってもダウンはせず、大きく押し飛ばす（ヒットでもガードでも約90px）。クロ・テツの I,I の2発目に付いていたダウンも無くした',
+      'K：パラディン・カッパ・サラリーマンは、1発当たると必ずダウンして遠くまで飛ぶ（約235px、ガードでも同じだけ離れる）。クロ・テツ・スタッフは K が連携（K,K）の1発目なので、1発目はダウンせず、2発目（宙返りかかとなど）が遠くまで飛ばす',
+      '連続技の途中の空中の相手や、浮いている相手に当てた時は今まで通り。ガンマン・サイキックの通常技は弾が主体なので変更なし。ホーエンのゴーレムの攻撃も変更なし'
+    ] },
+    { g: 'クロ：パワーアップ（影分身）', items: [
+      '分身が自分の攻撃判定を持つように：クロが技を出した5フレーム後に、分身が同じ動きでその技をもう一度出す。分身は少し前に立っていて、その位置の判定で当たる（当たる・ガードされる・外れるは分身ごとに決まる）。ダメージは半分',
+      '必殺技だけでなく、通常技（しゃがみ・空中も）・連携・必殺技のすべてに分身が付く（超必殺技・投げ・パワーアップ自身・パリィは分身なし）。回数制限はなく、パワーアップの10秒間ずっと続く。続けて技を出すと分身も重なって動く',
+      '連携は全部、本体と分身で2倍の回数当たる：U,U,U は6発、U,I・U,U,K・U,U,I・I,I・K,K・J,J・J,K は本体＋分身、K,K は4発（本体の K・分身の K・本体の宙返りかかと・分身の宙返りかかと）、J,J,K は6発',
+      '本体の技で相手が押し飛ばされたり吹っ飛んだりしても、分身は相手を追いかけて当たる（I で押し離された後や、→→+K のドラゴンドロップキックなど）。本体の技が当たっている（ガードされている）最中の分身は追加ヒットで、打ち上げ・バウンド・ダウンはしない。本体が外れて分身だけ当たった時は普通の1発',
+      'クロ本人の攻撃判定が分身の間だけ伸びていたのをやめた。クロのCPUは、パワーアップ中は技を出す回数が増える。打ち上げ技など、相手がすでに浮いていると分身が届かないことがある'
+    ] },
+    { g: 'コンボ見本', items: [
+      '用意してある連続技サンプルは全部今まで通り最後まで繋がる（カウンターの K から繋ぐクロ・テツの2本も含む）'
     ] }
   ] },
   { v: '1.7.4', date: '2026-12-09', notes: [
