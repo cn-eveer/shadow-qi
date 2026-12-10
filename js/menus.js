@@ -160,6 +160,8 @@ function showMenu() {
       ${pick('gunman', 'Gunslinger. Two revolvers and a long coat: mid-range shots, jump shots, no kicks.', 'ガンマン。二丁拳銃とロングコート：中距離の射撃、ジャンプショット、足技なし。')}
       ${pick('salary', 'Salaryman. Briefcase, necktie and the morning train; an angel and a devil ride his shoulders and answer his calls.', 'サラリーマン。カバンとネクタイ、そして満員電車。両肩の天使と悪魔が呼びかけに応える。')}
       ${pick('alchemist', 'Golem Doctor. U and I: his stone golem’s blows. J and K: his own stone-knuckle and glowing stones. Strung together, they fight as one.', 'ゴーレム博士。U・Iは石のゴーレムの攻撃、J・Kは博士自身の石拳と光る石。つなげて二人で一つの戦い方。')}
+      ${pick('kagu', 'Wandering Samurai. A plain, formal swordsman: katana, fire and a burning blade (P + K).', '流浪の侍。質素で礼儀正しい剣士：刀と炎、P+Kで刃が燃える。')}
+      ${pick('mirai', 'Gadget Girl. Steers in the air with jet boots, wind and shots from her arm gadgets.', 'ガジェット少女。ジェットブーツで空中を操作し、腕のガジェットから風や弾を放つ。')}
     </div>
     <div class="pickinfo"><span><b>${nm(CHARS[c])}</b> ${blurbs[c]}</span><button class="ghost sm" data-act="moves">${L('Move list', '技表')}</button></div>
     </div>
@@ -333,9 +335,9 @@ function applyLang() { // header, drawer, tabs and which language of the command
   drawer.querySelectorAll('[data-l]').forEach(el => { const [en, ja] = el.dataset.l.split('|'); el.textContent = L(en, ja); });
   drawer.querySelectorAll('[data-diff]').forEach(b => { b.textContent = L(...DIFF_NAMES[b.dataset.diff]); b.classList.toggle('on', b.dataset.diff === game.diff); b.setAttribute('aria-pressed', String(b.dataset.diff === game.diff)); });
   const tagEl = document.getElementById('tagline');
-  tagEl.textContent = IS_MOBILE ? L('Nine fighters. Touch controls: the pad on the left, U I J K on the right.', '9人のファイター。タッチ操作：左のパッドで移動、右のU・I・J・Kで攻撃。') : L('Nine fighters. CPU battles on four difficulties, training, sample combos and online battles. Keyboard required.', '9人のファイター。4段階の難易度のCPU戦、トレーニング、コンボ見本、オンライン対戦。キーボードで操作します。');
+  tagEl.textContent = IS_MOBILE ? L('Eleven fighters. Touch controls: the pad on the left, U I J K on the right.', '11人のファイター。タッチ操作：左のパッドで移動、右のU・I・J・Kで攻撃。') : L('Eleven fighters. CPU battles on four difficulties, training, sample combos and online battles. Keyboard required.', '11人のファイター。4段階の難易度のCPU戦、トレーニング、コンボ見本、オンライン対戦。キーボードで操作します。');
   tagEl.title = tagEl.textContent; // (the whole line on hover, when it's shortened)
-  const tabNames = { ctl: ['Controls', '操作'], ninja: ['Kuro', 'クロ'], brawler: ['Tetsu', 'テツ'], staff: ['Mei', 'メイ'], psychic: ['Lyra', 'ライラ'], paladin: ['Aldric', 'アルドリック'], kappa: ['Kappa', 'カッパ'], alchemist: ['Hohen', 'ホーエン'], gunman: ['Jesse', 'ジェシー'], salary: ['Tanaka', '田中'] };
+  const tabNames = { ctl: ['Controls', '操作'], ninja: ['Kuro', 'クロ'], brawler: ['Tetsu', 'テツ'], staff: ['Mei', 'メイ'], psychic: ['Lyra', 'ライラ'], paladin: ['Aldric', 'アルドリック'], kappa: ['Kappa', 'カッパ'], alchemist: ['Hohen', 'ホーエン'], gunman: ['Jesse', 'ジェシー'], salary: ['Tanaka', '田中'], kagu: ['Kagutsuchi', 'カグヅチ'], mirai: ['Mirai', 'ミライ'] };
   drawer.querySelectorAll('.tabs button').forEach(b => { b.textContent = L(...tabNames[b.dataset.tab]); b.classList.toggle('on', b.dataset.tab === drawerTab); b.setAttribute('aria-selected', String(b.dataset.tab === drawerTab)); });
   drawer.querySelectorAll('article.card').forEach(a => { a.hidden = !(a.dataset.tab === drawerTab && a.dataset.lang === game.lang); });
 }
