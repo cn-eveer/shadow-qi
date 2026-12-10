@@ -454,6 +454,7 @@ class CPU {
       }
     }
     if (f.state === 'jump') {
+      if (typeof nfAir === 'function' && nfAir(f, o, dist, fwd, out)) return out; // (Mirai's air dash)
       if (f.ch.doubleJump && !f.dj && f.vy < 2 && f.vy > -4 && Math.random() < (o.state === 'attack' ? 0.3 : 0.02)) { out.up = true; out.upPress = true; out.h = fwd; return out; } // Mei's second jump
       if (!f.airAttacked && f.y > 60 && f.vy < 0 && dist > 50 && dist < 170 && Math.random() < 0.05) { out.btn = 'hk'; out.down = true; return out; } // dive kick
       if (f.key === 'psychic' && isSpec(f) && !f.airAttacked && f.y > 60 && o.y <= 0 && o.state !== 'knock' && dist < 440 && Math.random() < 0.12) { const c = Math.random() < 0.5; out.btn = c ? 'hp' : 'hk'; if (c) out.ff = true; else out.bb = true; return out; } // (Lyra above them: Crystal Smash or Shard Smash)
@@ -532,6 +533,7 @@ class CPU {
     if (f.key === 'salary') { const tp = isSpec(f) && typeof tanakaCpu === 'function' ? tanakaCpu(f, o, dist, r) : tanakaPlan(f, o, dist, r); if (tp) return tp; } // (Tanaka: tanakaCpu in tanaka-style.js — parries, the card and the stapler from range, the rushes to close in; tanakaPlan is the old possession plan)
     if (f.key === 'kappa' && isSpec(f) && typeof kappaCpu === 'function') { const kp = kappaCpu(f, o, dist, r); if (kp) return kp; } // (Kappa: parries, the shell guard, the dish, bubble and cannon from range, the frenzy, slide, pounce and geyser to close in: kappa-style.js)
     if (f.key === 'paladin' && isSpec(f) && typeof aldricCpu === 'function') { const ap = aldricCpu(f, o, dist, r); if (ap) return ap; } // (Aldric: parries, the Aegis, the wave and the shield throw from range, the charge and the leap to close in: aldric-style.js)
+    if ((f.key === 'kagu' || f.key === 'mirai') && isSpec(f) && typeof nfCpu === 'function') { const np = nfCpu(f, o, dist, r); if (np) return np; } // (Kagutsuchi and Mirai: new-fighters.js)
     if (dist < 330 && Math.random() < 0.07) { // rising versions used on their own
       const opts = N ? (dist < 110 ? [{ btn: 'lp', bb: true, down: true }, { btn: 'hk', bb: true, down: true }] : [{ btn: 'hp', bb: true, down: true }, { btn: 'lk', ff: true, down: true }, { btn: 'hp', ff: true, down: true }])
         : (dist < 110 ? [{ btn: 'lp', ff: true, down: true }, { btn: 'hk', ff: true, down: true }, { btn: 'hk', bb: true, down: true }] : [{ btn: 'lp', bb: true, down: true }, { btn: 'hp', ff: true, down: true }]);

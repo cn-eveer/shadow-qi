@@ -2,7 +2,7 @@
 /* ================= Kagutsuchi and Mirai: how they are drawn (the design they were given: A — the wandering swordsman, the hoodie girl) =================
    Both draw on the game's skeleton (solve → J) with the brush helpers (seg, dot, foot, mid). What a move shows besides the pose — the sword drawn or sheathed, the flame on
    the blade, the jets on the boots, the glow of the gauntlet — is read from the fighter being drawn (NF.cur, set by drawFighter below). */
-NF.cur = null;
+NF.cur = null; NF.openingFlame = 0.9; // (the opening's group shot has no fighter to read: Kagutsuchi's blade burns steadily there)
 { const base = drawFighter; drawFighter = function (f) { const keep = NF.cur; NF.cur = f; try { return base.apply(this, arguments); } finally { NF.cur = keep; } }; }
 // a palette that never fails: a ghost or flash tint gives the colour for everything, a missing entry falls back
 const nfPal = (C, def) => new Proxy({}, { get: (_, k) => { const v = C[k]; return typeof v === 'string' ? v : def[k]; } });
@@ -19,7 +19,7 @@ const kgArmed = f => { // the blade is out: guarding, in a blade move, or in the
   return !KG_UNARMED.has(mv.id);
 };
 const kgFlame = f => { // how brightly the blade burns
-  if (!f) return 0;
+  if (!f) return NF.openingFlame || 0;
   if (f.kAwake > 0) return 1.3 + (f.heat ? f.heat * 0.15 : 0);
   const mv = f.state === 'attack' && f.move; if (!mv) return f.state === 'win' ? 0.6 : 0;
   return mv.normal ? 0.2 : mv.super ? 1.6 : 0.95;
@@ -31,7 +31,7 @@ const mrCannon = f => !!f && (f.state === 'attack' && !!f.move && !(f.move.norma
 /* ---------------------------------------------------------------- Kagutsuchi ---------------------------------------------------------------- */
 function drawKagu(J, C0, o) {
   const f = NF.cur, o0 = C0, c = nfPal(C0, NF_DEF.kagu), t = globalT, td = J.td, n = [td[1], -td[0]], sk = c.skin, sh = NF.shade, hexA = NF.hexA;
-  const drawn = o.flash ? false : kgArmed(f) && !(f && f.key !== 'kagu'), fl = drawn ? kgFlame(f) : 0, sw = f && f.vx ? Math.max(-3, Math.min(3, f.vx * f.facing * 0.4)) : 0;
+  const drawn = o.flash ? false : (o.armed && !f) || (kgArmed(f) && !(f && f.key !== 'kagu')), fl = drawn ? kgFlame(f) : 0, sw = f && f.vx ? Math.max(-3, Math.min(3, f.vx * f.facing * 0.4)) : 0;
   const up = (p, d, k) => [p[0] + td[0] * d + n[0] * k, p[1] + td[1] * d + n[1] * k];
   const hb = up(J.hip, 7, -2);
   const scabbard = () => { const tip = [hb[0] - 38, hb[1] - 14], hilt = [hb[0] + 10, hb[1] + 3];

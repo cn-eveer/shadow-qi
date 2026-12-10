@@ -319,3 +319,35 @@ const MR = { drain: 0.25, charge: 0.6, dashCost: 25, dashV: 10.5, dashT: 13 };
   if (f && f.key === 'mirai' && isSpec(f) && game.phase !== 'menu' && !f.ko) { const w = 46, v = f.kAwake > 0 ? 1 : Math.max(0, Math.min(1, (f.mBat == null ? 100 : f.mBat) / 100)), x = f.x - w / 2, y = GROUND + 12;
     ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(x - 1, y - 1, w + 2, 6); ctx.fillStyle = f.kAwake > 0 ? '#ffe066' : v > 0.25 ? '#6ee7ff' : '#ff6a6a'; ctx.fillRect(x, y, w * v, 4); ctx.restore(); }
   return r; }; }
+
+/* ---- the CPU: how Kagutsuchi and Mirai fight (called from CPU.decide in input-cpu.js; null = leave it to the usual plan) ---- */
+// U = lp, I = hp, J = lk, K = hk. Both parry with ← ← + U against a blow that is just starting.
+function nfCpu(f, o, dist, r) {
+  const idle = !['attack', 'hitstun', 'knock', 'blockstun', 'down', 'getup'].includes(o.state), proj = projs.some(q => q.owner === o && !q.dead), threat = o.state === 'attack' && o.move && o.y <= 0;
+  if (threat && dist < 150 && o.move.startup >= 10 && o.mf <= Math.max(2, o.move.startup - 6) && r < 0.28) return { btn: 'lp', bb: true }; // (a blow is starting: parry it)
+  if (o.y > 40 && o.state !== 'knock' && dist < 150 && r < 0.4) return f.key === 'kagu' ? { btn: 'hp', down: true } : { btn: 'hk', ff: true }; // (they're coming down on us: Rising Slash / Rising Boot)
+  if (f.key === 'kagu') {
+    if (dist > 360) return idle && r < 0.4 ? { btn: 'lp', bf: true } : r < 0.6 ? { dash: 1 } : r < 0.7 ? { jump: 1 } : { walk: 1 }; // (the fire wave from afar, or close in)
+    if (dist > 230) return r < 0.2 ? { btn: 'lp', ff: true } : r < 0.34 ? { btn: 'lk', ff: true } : r < 0.46 ? { btn: 'hp', ff: true } : r < 0.55 && idle ? { btn: 'lp', bf: true } : r < 0.62 ? { jump: 1 } : { walk: 1 };
+    if (dist > 140) return r < 0.14 ? { btn: 'hk', bb: true } : r < 0.26 ? { btn: 'hp', bb: true } : r < 0.38 ? { btn: 'lk', ff: true } : r < 0.5 ? { btn: 'hp' } : r < 0.56 ? { btn: 'lk', bb: true } : { walk: 1 }; // (the wheel, the leap, the draw: out to the blade's reach)
+    if (r < 0.2) return { btn: 'lp' }; if (r < 0.34) return { btn: 'lk' }; if (r < 0.44) return { btn: 'hp' }; if (r < 0.54) return { btn: 'lk', dir: 'd' };
+    if (r < 0.62) return { btn: 'hk' }; if (r < 0.7) return { btn: 'lp', dir: 'd' }; if (r < 0.76) return { btn: 'hp', dir: 'd' };
+    return r < 0.88 ? {} : { walk: -1 };
+  }
+  // Mirai: shots and jets from a distance, in and out with the air dash; up close she is quick but frail, so she backs off or jumps away
+  if (dist > 380) return idle && r < 0.26 ? { btn: 'lp', bf: true } : r < 0.4 ? { btn: 'hp', bb: true } : r < 0.52 ? { btn: 'lp', ff: true } : r < 0.66 ? { jump: 1 } : r < 0.74 ? { dash: 1 } : { walk: 1 };
+  if (dist > 220) return r < 0.2 ? { btn: 'lk', ff: true } : r < 0.32 ? { btn: 'lp', ff: true } : r < 0.42 && idle ? { btn: 'lp', bf: true } : r < 0.55 ? { jump: 1 } : r < 0.62 ? { btn: 'hp', bb: true } : { walk: 1 };
+  if (dist > 120) return r < 0.2 ? { btn: 'hp', ff: true } : r < 0.34 ? { btn: 'lk', ff: true } : r < 0.46 ? { btn: 'hp' } : r < 0.54 ? { btn: 'lk', bb: true } : r < 0.62 ? { jump: -1 } : r < 0.7 ? { walk: -1 } : { walk: 1 };
+  if (r < 0.2) return { btn: 'lp' }; if (r < 0.32) return { btn: 'lk' }; if (r < 0.4) return { btn: 'hp' }; if (r < 0.48) return { btn: 'hk', ff: true };
+  if (r < 0.55) return { btn: 'hk', bb: true }; if (r < 0.62) return { btn: 'lk', dir: 'd' }; if (r < 0.68) return { btn: 'lp', dir: 'd' };
+  return r < 0.78 ? { jump: -1 } : r < 0.88 ? { walk: -1 } : {};
+}
+// in the air, Mirai air-dashes toward them (or away from a danger) when the battery has it; true = she did
+function nfAir(f, o, dist, fwd, out) {
+  if (f.key !== 'mirai' || !isSpec(f)) return false;
+  const boost = f.kAwake > 0, can = !(f.mDash > 0) && (boost || (!f.mDashed && (f.mBat == null ? 100 : f.mBat) >= 25));
+  if (dist > 110) out.h = fwd; // (steer toward them)
+  if (can && f.y > 70 && dist > 170 && Math.random() < (boost ? 0.14 : 0.07)) { out.dashTap = 1; out.h = fwd; return true; }
+  if (can && f.y > 70 && dist < 90 && o.state === 'attack' && Math.random() < 0.08) { out.dashTap = -1; out.h = -fwd; return true; } // (away from a blow)
+  return false;
+}

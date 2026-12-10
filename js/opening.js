@@ -12,6 +12,8 @@ const OP_ROSTER = [
   { key: 'gunman', pose: ['gIdle', 'gAim', 'gTwin'], col: '255,200,120' },
   { key: 'salary', pose: ['sIdle', 'charge', 'win'], col: '200,205,225' },
   { key: 'alchemist', pose: ['alIdle', 'hoThrowW', 'hoThrow'], col: '255,200,120' },
+  { key: 'kagu', pose: ['kgIdle', 'kgIai', 'kgIaiCut'], col: '255,140,60' },
+  { key: 'mirai', pose: ['mrIdle', 'mrCannonW', 'mrCannon'], col: '110,225,255' },
 ].filter(c => !HIDDEN_CHARS.has(c.key));
 const OP_CUT = 150, OP_PRO = 130, OP_NEW = 170, OP_CLASH = 110, OP_CLASHES = [['ninja', 'staff'], ['brawler', 'paladin'], ['psychic', 'ninja']].filter(p => p.every(k => !HIDDEN_CHARS.has(k)));
 // real battle footage: the actual game, playing one of each fighter's sample combos, filmed up close
@@ -22,7 +24,8 @@ const OP_BATTLE = [ // a highlight reel: each clip starts right at the action (f
   { key: 'gunman', name: '16. High Noon (3 bars)', len: 170, sup: true }, { key: 'paladin', name: '22. Sanctuary (Lv3)', len: 200, sup: true },
   // Hohen, the newest, gets a run of his own: his spotlight first (pre), then the golem's long combo, the golem armour's Great Core Cannon, and Magnum Opus
   { key: 'alchemist', name: '2. Golem in front (long): grab, knuckle, jabs, pillar, meteor', len: 260, pre: OP_NEW }, { key: 'alchemist', name: '21. Armour: Great Core Cannon', len: 205, sup: true },
-  { key: 'alchemist', name: '9. Magnum Opus', from: 1, len: 215, sup: true }].filter(c => !HIDDEN_CHARS.has(c.key)); // (the golem bursts into stones that encase them, then the circle erupts)
+  { key: 'alchemist', name: '9. Magnum Opus', from: 1, len: 215, sup: true },
+  { key: 'kagu', name: '7. Slash into Fire of Kagutsuchi', len: 205, sup: true }, { key: 'mirai', name: '7. Charge Shot into Hyper Typhoon Cannon', len: 205, sup: true }].filter(c => !HIDDEN_CHARS.has(c.key)); // (the golem bursts into stones that encase them, then the circle erupts)
 const OP_NEWS = { head: () => L('A NEW CHALLENGER!', '新たな挑戦者、参戦！'), sub: () => L('THE NINTH WARRIOR', '九人目の戦士'), badge: () => L('NEW!', '新登場') }; // (the spotlight's words, and the badge's)
 const opDemoIdx = c => { const i = (COMBO_SET[c.key] || []).findIndex(d => d.name === c.name); return i >= 0 ? i : 0; };
 const OP_BAT0 = OP_PRO, OP_CLASH0 = OP_BAT0 + OP_BATTLE.reduce((n, c) => n + (c.pre || 0) + c.len, 0); // (no slow roster cuts or clashes any more: straight into the action)
@@ -108,7 +111,7 @@ const OP = { t: 0, clip: -1, muted: false };
 function warmOpening() { // prepare the opening's titles ahead of time, a few per frame, so none is drawn for the first time mid-movie
   if (OP.warm) return; OP.warm = true;
   let jobs; try { // (if the titles can't be listed, the movie still starts: the warm-up only saves a stutter)
-  const line = L('NINE WARRIORS. ONE STAGE.', '九人の戦士、ひとつの舞台。'), tag = L('NINE WARRIORS. ONE STAGE.', '九人の戦士。ひとつの舞台。');
+  const line = L('ELEVEN WARRIORS. ONE STAGE.', '十一人の戦士、ひとつの舞台。'), tag = L('ELEVEN WARRIORS. ONE STAGE.', '十一人の戦士。ひとつの舞台。');
   jobs = [[line, 48, '#ffe7b0', true], [line, 52, '#ffe7b0', true], [line, 56, '#ffe7b0', true], [line, 60, '#ffe7b0', true], ['SHADOW', 84, '#ffffff', false], ['✕', 72, '#ff6b8a', false], ['QI', 84, '#ffffff', false],
     [tag, 24, '#ffd27a', false], [L('SUPER!', '超必殺！'), 48, '#ffd23f', true], [L('PRESS ENTER', 'Enterキーで開始'), 20, '#ffffff', false], [L('TAP TO START', 'タップで開始'), 20, '#ffffff', false],
     ...OP_BATTLE.map(c => [L(CHARS[c.key].title, CHARS[c.key].titleJa).toUpperCase(), 32, '#ffffff', true]),
@@ -365,6 +368,8 @@ Object.assign(POSES, {
   opKappa: P(14, 105,145, 125,160, 60,0, -60,-4),     // a wide sumo stance, claws up
   opGunman: P(-4, 90,90, 150,170, 38,0, -38,-14),     // one gun aimed, the other pointed at the sky
   opSalary: P(-6, 90,90, 155,170, 38,0, -38,-12),     // the briefcase held high, a hand thrust forward
+  opKagu: P(10, 80,100, 24,106, 34,6, -26,-10),      // the blade drawn and held low, the other hand open: calm, ready
+  opMirai: P(4, 168,172, 40,118, 14,4, -22,-8),      // one arm up with the gadget glowing, a cheerful grin
   opAlchemist: P(-4, 128,162, -66,-40, 26,3, -24,-8), // a glowing stone held up to the light, the other hand open toward his golem
 });
 // the closing shot: everyone arrives in their own way and holds their own pose, at different depths around the logo
@@ -378,6 +383,8 @@ const OP_TEAM = [ // back row first (drawn behind, a little higher up the ridge)
   { key: 'ninja', pose: 'opNinja', x: 242, y: -10, sc: 1, f: 1, enter: 'smoke', fx: 'shadow' },
   { key: 'brawler', pose: 'opBrawler', x: 630, y: -10, sc: 1, f: -1, enter: 'drop', fx: 'qi' },
   { key: 'gunman', pose: 'opGunman', x: 797, y: 0, sc: 1, f: -1, enter: 'slide', fx: 'dust' },
+  { key: 'kagu', pose: 'opKagu', x: 385, y: 0, sc: 1, f: 1, enter: 'fade', fx: 'embers' }, // (front row, between Kuro and Tetsu: the blade drawn, embers drifting up)
+  { key: 'mirai', pose: 'opMirai', x: 505, y: 0, sc: 1, f: -1, enter: 'jump', fx: 'wind' }, // (she hops in, one arm up, wind swirling round her boots)
 ].filter(m => !HIDDEN_CHARS.has(m.key));
 if (HIDDEN_CHARS.size) { const X = { psychic: 190, paladin: 480, staff: 770, ninja: 335, brawler: 625, gunman: 850 }; for (const m of OP_TEAM) if (X[m.key] != null) m.x = X[m.key]; } // (only when someone is hidden — with all nine the layout above is already evenly spaced; the hidden fighters left the group: the rest stand evenly spaced)
 
@@ -406,7 +413,9 @@ function opGroup(k) { // everyone together, then the logo
     if (m.fx === 'qi' && life > 16) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const r = 80 + 6 * Math.sin(globalT * 0.25); const qg = ctx.createRadialGradient(x, y - 110, 4, x, y - 110, r); qg.addColorStop(0, 'rgba(220,250,255,.8)'); qg.addColorStop(1, 'rgba(125,235,255,0)'); ctx.fillStyle = qg; ctx.beginPath(); ctx.arc(x, y - 110, r, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
     if (m.fx === 'shadow' && life > 10) for (let c = 2; c >= 1; c--) opPose(m.key, p, x - m.f * c * 22, y, m.f, { tint: SHADOW_TINT, alpha: 0.16 * (3 - c) * ee });
     const glow = ctx.createRadialGradient(x, y, 2, x, y, 90); glow.addColorStop(0, `rgba(${col},${0.45 * ee})`); glow.addColorStop(1, `rgba(${col},0)`); ctx.fillStyle = glow; ctx.beginPath(); ctx.ellipse(x, y, 90, 18, 0, 0, Math.PI * 2); ctx.fill();
-    opPose(m.key, p, x, y, m.f, { alpha: a * (back ? 0.93 : 1), aura: life > 30, wrist: 0.6, gunOut: true, staffSpin: m.key === 'staff' && life < 30 ? globalT * 0.7 : null });
+    opPose(m.key, p, x, y, m.f, { alpha: a * (back ? 0.93 : 1), aura: life > 30, wrist: 0.6, gunOut: true, armed: true, staffSpin: m.key === 'staff' && life < 30 ? globalT * 0.7 : null });
+    if (m.fx === 'embers' && life > 10) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let e2 = 0; e2 < 9; e2++) { const ph = ((globalT * 0.012 + e2 * 0.113) % 1), ex = x + Math.sin(e2 * 2.1 + globalT * 0.03) * 38, ey = y - 20 - ph * 190; ctx.fillStyle = `rgba(255,${150 + e2 * 8},60,${0.8 * (1 - ph)})`; ctx.beginPath(); ctx.arc(ex, ey, 2.4 * (1 - ph) + 0.8, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
+    if (m.fx === 'wind' && life > 10) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(190,245,255,.7)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; for (let w = 0; w < 3; w++) { const an0 = globalT * 0.09 + w * 2.1; ctx.beginPath(); for (let q = 0; q <= 8; q++) { const an = an0 + q * 0.4, rr = 34 + q * 3; const px = x + Math.cos(an) * rr, py = y - 8 + Math.sin(an) * 9 - q * 3; if (q) ctx.lineTo(px, py); else ctx.moveTo(px, py); } ctx.stroke(); } ctx.restore(); }
     if (m.fx === 'orbs') { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let o = 0; o < 5; o++) { const an = globalT * 0.05 + o * 1.256; ctx.fillStyle = o % 2 ? 'rgba(130,190,255,.9)' : 'rgba(255,130,220,.9)'; ctx.beginPath(); ctx.arc(x + Math.cos(an) * 70, y - 100 + Math.sin(an) * 24, 6, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
     if (m.enter !== 'fade' && life >= 16 && life < 40) { const q = (life - 16) / 24; opShock(x, y, 30 + q * 120, col, 1 - q); if (life < 22) opBurst(x, y - 40, 90, col, 1 - (life - 16) / 6); } // the landing
     if (m.enter === 'smoke' && life < 24) { ctx.save(); ctx.globalAlpha = 1 - life / 24; ctx.fillStyle = 'rgba(120,90,170,.7)'; for (let c = 0; c < 8; c++) { ctx.beginPath(); ctx.arc(x + Math.cos(c * 0.8) * (20 + life * 2), y - 70 + Math.sin(c * 1.3) * (30 + life), 18 + life, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
@@ -424,7 +433,7 @@ function opGroup(k) { // everyone together, then the logo
     opBigText('SHADOW', -tot / 2 + w1 / 2, 0, 84, '#ffffff', lk); opBigText('✕', -tot / 2 + w1 + gap + w2 / 2, 0, 72, '#ff6b8a', lk); opBigText('QI', tot / 2 - w3 / 2, 0, 84, '#ffffff', lk);
     if (k > L0 + 14) { const sx = ((k - L0 - 14) * 14) % 900 - 450; ctx.save(); ctx.globalCompositeOperation = 'lighter'; const sg = ctx.createLinearGradient(sx - 60, 0, sx + 60, 0); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(255,255,255,.35)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sg; ctx.fillRect(-tot / 2 - 20, -50, tot + 40, 100); ctx.restore(); } // a gleam runs across the title
     ctx.restore();
-    opBigText(L('NINE WARRIORS. ONE STAGE.', '九人の戦士。ひとつの舞台。'), W / 2, 178, 22, '#ffd27a', clamp((k - L0 - 18) / 15, 0, 1));
+    opBigText(L('ELEVEN WARRIORS. ONE STAGE.', '十一人の戦士。ひとつの舞台。'), W / 2, 178, 22, '#ffd27a', clamp((k - L0 - 18) / 15, 0, 1));
     if (k > L0 + 20) opShock(W / 2, 112, 300 + Math.sin(globalT * 0.05) * 8, '255,210,140', 0.22);
   }
   if (k > L0 + 40 && globalT % 50 < 32) opBigText(IS_MOBILE ? L('TAP TO START', 'タップで開始') : L('PRESS ENTER', 'Enterキーで開始'), W / 2, H - 22, 20, '#ffffff', 1);
@@ -447,7 +456,7 @@ function opPrologue(t) { // prologue: a magic circle draws itself across the nig
     ctx.save(); ctx.translate(x, y); ctx.rotate(-spin); ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.fillText('ᚠᚢᚦᚨᚱᚲᚷᚹᚺ'[i], 0, 1); ctx.restore(); });
   ctx.restore();
   const l1 = clamp((t - 74) / 10, 0, 1) * clamp((OP_PRO - 6 - t) / 8, 0, 1), sc = 1 + 0.25 * (1 - ease((t - 74) / 14));
-  opBigText(L('NINE WARRIORS. ONE STAGE.', '九人の戦士、ひとつの舞台。'), W / 2, H / 2 + 10, 46 * sc, '#ffe7b0', l1, 'center', true);
+  opBigText(L('ELEVEN WARRIORS. ONE STAGE.', '十一人の戦士、ひとつの舞台。'), W / 2, H / 2 + 10, 46 * sc, '#ffe7b0', l1, 'center', true);
   if (t > OP_PRO - 14) opFlash((t - (OP_PRO - 14)) / 14);
 }
 function renderOpening() {
