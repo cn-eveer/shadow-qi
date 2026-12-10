@@ -13051,7 +13051,7 @@ const OP_PRO = 56, OP_GRID = 190, OP_NEW = 170, OP_CUT = 150; // OP_GRID: the ni
 // the two newest fighters get a spotlight of their own, then a real CPU-vs-CPU fight filmed (the actual game; each fight has a fixed random seed, so it is the same fight every time:
 // the seeds were picked by sweeping many matches for the ones with the most going on, see tools/op-seeds.js). from: steps to fast-forward before the camera starts; len: frames filmed
 const OP_MATCHES = [
-  { a: 'kagu', b: 'alchemist', seed: 17, from: 184, len: 290, intro: 'kagu', pas: true }, { a: 'mirai', b: 'ninja', seed: 14, from: 88, len: 290, intro: 'mirai', pas: true }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
+  { a: 'kagu', b: 'alchemist', seed: 17, from: 184, len: 290, intro: 'kagu', pas: true }, { a: 'mirai', b: 'ninja', seed: 14, from: 92, len: 290, intro: 'mirai', pas: true }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
 const OP_NTH = { kagu: ['THE TENTH WARRIOR', '十人目の戦士'], mirai: ['THE ELEVENTH WARRIOR', '十一人目の戦士'] };
 const OP_NEWS = { head: () => L('A NEW CHALLENGER!', '新たな挑戦者、参戦！'), sub: key => L(...(OP_NTH[key] || ['A NEW WARRIOR', '新たな戦士'])), badge: () => L('NEW!', '新登場') };
 const OP_OLD = OP_ROSTER.filter(r => r.key !== 'kagu' && r.key !== 'mirai'); // the nine who were here before
@@ -16583,7 +16583,7 @@ CHARS.mirai.takeMul = 1000 / 850;
 // 6.5 s each (3.5 s in Full Boost), and only while she is not being attacked: a hit or a guard stops the clock for a second.
 // In the air she steers with ← → at all times (no battery, no air dash). Full Boost (20 s): her jump runs ×1.35 as far and ×1.15 as high, and the hearts come back twice as fast.
 // An air technique leaves her in the air: up to three in one jump (four in Full Boost), each one cancelling on hit into the next (→ → + I, → → + U, ← ← + J …).
-const MR = { dmg: 1.5, heal: 390, healBoost: 210, hurtHold: 60, barT: 12, chain: 6, chainBoost: 8, jx: 1.35, jv: 1.15, jx0: CHARS.mirai.jumpX, jv0: CHARS.mirai.jumpV };
+const MR = { dmg: 1.1, heal: 390, healBoost: 210, hurtHold: 60, barT: 12, chain: 6, chainBoost: 8, jx: 1.35, jv: 1.15, jx0: CHARS.mirai.jumpX, jv0: CHARS.mirai.jumpV };
 const MR_UP = new Set(['mrJetKnuckle', 'mrJetKick', 'mrBarrage', 'mrMill']);
 const mrChainMax = f => f.kAwake > 0 ? MR.chainBoost : MR.chain;
 { const base = applyHit; applyHit = function (a, d, h) {
@@ -23558,7 +23558,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     ] },
     { g: 'ミライのCPUを強化', items: [
       'ミライのCPUが、遠くからはドローン射出などの飛び道具を、中距離ではジェットナックルを、これまでよりずっと多く出すように',
-      'ハードのCPU同士の勝率は、ミライは空中技の強化でさらに上がった（1.7.6では約36%、その前は約14%）。カグラは約45%（炎の刀が7ヒットになった後の値）',
+      'ハードのCPU同士の勝率は、ミライ約45%（1.7.6では約36%、その前は約14%。空中技を強くしたぶん、ダメージ倍率は1.5倍から1.1倍に下げて合わせた）。カグラは約44%（炎の刀が7ヒットになった後の値）',
     ] },
   ] },
   { v: '1.7.6', date: '2026-12-10', notes: [
@@ -23572,7 +23572,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ミライの超必殺技：魔法少女ビーム（←←+P+K・2ゲージ、空中でも可）、ガジェット・フルコース（→→+P+K・3ゲージ、空中でも可：ゼンマイ拳→ブラスター→ロケット→ジェットキック→大竜巻）。↓+P+K はブーストタックル（捨て身タックル）',
       'ミライの空中技（空中のあとも地面に戻らず、空中で次の技へつなげる）：スカイフレア（空中←→+U・前上方への空中対空）、ジェットラッシュ（空中→→+U・低い姿勢で水平に突進する2ヒット）、リバースジェット（空中←←+J・後ろへ下がりながら蹴る）、メテオパンチ（空中→→+I・ヒットかガードで空中に跳ね返る）、ループブースト（空中←←+K・高いところでは高いまま宙返りでかわす）。技がヒットすると次の空中技へキャンセルでき、1回のジャンプで3回まで（フルブースト中は4回）',
       'ミライのハートバリア：体力バーの下に3つのハート。空中で攻撃している最中に受けた攻撃（対空・飛び道具）を、ハート1つで1回無効にして攻撃を続ける（投げと超必殺技は貫通。多段技は1回ぶん）。ハートは6.5秒で1つ回復し、攻撃を受けているあいだ（被弾・ガードの直後の1秒を含む）は回復しない。バッテリーと空中ダッシュ、スパークハートは廃止。空中の操作はいつでもできる',
-      'ミライのダメージ：すべての技のダメージを1.5倍に（体力850相当・フルブーストの+1割はそのまま）',
+      'ミライのダメージ：すべての技のダメージを1.1倍に（体力850相当・フルブーストの+1割はそのまま）',
       'ミライのパワーアップ「フルブースト」（P+K・1ゲージ・20秒）：背中に光の翼が出て、ジャンプが約1.35倍遠く・約1.15倍高くなり、ハートが3.5秒で1つ回復し、ダメージが1割増える',
       '2人の姿勢（構え・技・ガードなど126個）は、ほかのキャラのどの姿勢とも重ならないように作ってある',
       '2人とも技表（⚙設定→技表）にタブを追加。コンボ見本はカグラ12本・ミライ14本（打ち上げ→空中技→着地後の連携まで繋ぐ長いものを含む）',
