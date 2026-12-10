@@ -42,7 +42,7 @@ function resetFighter(f) {
     ko: false, cguard: false, crouchHit: false, backHeld: false, walkPh: 0, pose: { ...POSES.idle }, prevPose: { ...POSES.idle },
     hipUp: null, serial: 0, jumpSerial: 0, guard: 100, guardIdle: 0, lastToward: 0, sideT: -99, calm: 0,
     shadow: false, followQ: null, lastResult: null, shadowRun: false, atkCD: 0, resting: 0, ammo: f.ch.ammo || 0, reloadT: 0,
-    taMode: null, taModeT: 0, taBurnT: 0, kPoisonT: 0, guardOutT: 0, guardOutHits: 0, guardOutLong: false, kAwake: 0, kAwakeMax: 0, kShadowN: 0, kShadowLast: false, kShadowQ: null, kShadowTrail: null, sorbs: [], rises: '', ups: 0, bounces: 0, extendBonus: 0, jugSpent: false, juggle: false, airT: 0, kAllowUp: false, kRose: false, kPrevY: null, kRefuseT: -1, kNoLandPop: false, // (a new round or sample starts with the combo counters at zero)
+    taMode: null, taModeT: 0, taBurnT: 0, kPoisonT: 0, guardOutT: 0, guardOutHits: 0, guardOutLong: false, kAwake: 0, kAwakeMax: 0, kShadowN: 0, kShadowLast: false, kShadowQ: null, kc: null, kShadowTrail: null, sorbs: [], rises: '', ups: 0, bounces: 0, extendBonus: 0, jugSpent: false, juggle: false, airT: 0, kAllowUp: false, kRose: false, kPrevY: null, kRefuseT: -1, kNoLandPop: false, // (a new round or sample starts with the combo counters at zero)
   });
   f.golem = f.key === 'alchemist' ? newGolem(f) : null; // (the alchemist's stone golem, standing behind him)
   if (f.ctrl.reset) f.ctrl.reset();
