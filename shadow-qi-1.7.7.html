@@ -21464,7 +21464,7 @@ const bodiesClearY = (a, b) => { if ((a.y > 8) !== (b.y > 8)) return true; /* (1
    - the COLLISION box: the same parts, so two bodies push each other apart where they really touch (height by height), in the air as on the ground.
    Whatever a blow's picture adds around the limb — an animal, a pillar of light, slash marks — is not part of it. Blows thrown from afar, with a weapon, or by throwing something, keep their own boxes.
    Loaded after body-box.js. */
-const LB_FIT = new Set(['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist', 'kagu']); // (the hurt box and the collision box: everyone's body — never a weapon, a shield or a staff)
+const LB_FIT = new Set(['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist', 'kagu', 'mirai']); // (the hurt box and the collision box: everyone's body — never a weapon, a shield or a staff)
 const LB_HIT = new Set(['ninja', 'brawler', 'kappa', 'salary']); // (the hit box of a fist or foot blow: Mei's staff, Aldric's sword and shield keep their own, and Jesse's and Lyra's blows are projectiles and keep theirs)
 const LB_R = { torso: 21, head: 18, arm: 10, leg: 12, hand: 11, foot: 12 }; // (hurt boxes: a little generous round each bone)
 const LB_RP = { torso: 12, head: 12, arm: 5, leg: 7, hand: 6, foot: 7 }; // (collision boxes: the bones' own thickness)
@@ -21532,7 +21532,7 @@ const LB_REACHED = {};
 // how far a blow reaches: what it did the last time (the boxes' own forward edge), or — the first time — the forward-most hand or foot of the pose it is struck in, and a hand's width
 function lbReachOf(f, mv, poseName, raw) { const k = f.key + '|' + (mv.label || ''); if (LB_REACHED[k]) return LB_REACHED[k]; const P = poseName && POSES[poseName], r0 = 0.55 * (raw || 0); if (!P) return Math.max(24, r0); const J = solve(P), s = f.ch.scale || 1; return Math.max(24, r0, s * Math.max(J.h1[0], J.h2[0], J.f1[0], J.f2[0]) + 8); } // (the pose alone under-reads a blow that comes down from above: at least over half of the box it was given)
 { const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
-    if (f && o && lbOn(f) && f.state === 'attack' && f.move && f.move.hitbox && ((LB_HIT.has(f.key) && lbHitEligible(f, f.move)) || ((f.key === 'staff' || f.key === 'paladin') && !f.move.proj && !f.move.grab && !f.move.super)) && !f.move.air && f.y <= 0 && !f.hitConnected && !(f.move.kSeq && ['dash', 'leap', 'backstep', 'vanish', 'bat', 'step'].includes(f.move.kSeq.go))) { /* (not a dash: a dash's reach is fixed when it starts) */ const mv = f.move, S = mv.startup || 0, A = mv.active || 1, d = f.facing > 0 ? 1 : -1, key = f.key + '|' + (mv.label || '');
+    if (f && o && lbOn(f) && f.state === 'attack' && f.move && f.move.hitbox && ((LB_HIT.has(f.key) && lbHitEligible(f, f.move)) || ((f.key === 'staff' || f.key === 'paladin' || f.key === 'mirai') && !f.move.proj && !f.move.grab && !f.move.super)) && !f.move.air && f.y <= 0 && !f.hitConnected && !(f.move.kSeq && ['dash', 'leap', 'backstep', 'vanish', 'bat', 'step'].includes(f.move.kSeq.go))) { /* (not a dash: a dash's reach is fixed when it starts) */ const mv = f.move, S = mv.startup || 0, A = mv.active || 1, d = f.facing > 0 ? 1 : -1, key = f.key + '|' + (mv.label || '');
       const fresh = mv.dbgBox && mv.dbgBoxMf === f.mf; if (fresh) { const reach = d > 0 ? mv.dbgBox.x1 - f.x : f.x - mv.dbgBox.x0; LB_REACHED[key] = Math.max(LB_REACHED[key] || 0, reach); }
       if (f.mf >= 2 && f.mf <= S + A && (mv.lbSteppedPx || 0) < 64) { const parts = lbHurtParts(o), reach = fresh ? (d > 0 ? mv.dbgBox.x1 - f.x : f.x - mv.dbgBox.x0) : (LB_REACHED[key] || 18); let need = 1e9;
         if (parts && fresh && mv.dbgParts) { for (const b of mv.dbgParts) for (const p of parts) { if (p.y1 < b.y0 || p.y0 > b.y1) continue; need = Math.min(need, d > 0 ? p.x0 - b.x1 : b.x0 - p.x1); } } // (the least gap, along the floor, between a box of the blow and a part of the body at the same height)
@@ -23562,6 +23562,9 @@ for (const mk of ['kagu', 'mirai']) { const base = CHARS[mk].dmgFn; if (base) CH
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.7', date: '2026-12-10', notes: [
+    { g: 'ミライ：当たり判定', items: [
+      'ミライのやられ判定と押し合い判定を、他のキャラと同じく体の骨（胴・頭・腕・脚）に沿った小さな箱にした。空中の逆さの姿勢や回転でも、手足のある場所だけに当たる。技の攻撃判定は、空中技に合わせて調整した今までの箱のまま（骨に沿わせると技が外れるため）。押し合い判定が変わった分、地上の技は少し踏み込んで当たる',
+    ] },
     { g: 'ミライ：空中に戻る動き', items: [
       '空中 →→+J の新技「ジェットヒールダイブ」を追加（かかとのジェットで斜めに急降下する蹴り。地上の相手にも当たり、ヒット・ガード・空振りのどれでも空中に跳ね返り、ヒットすれば次の空中技へキャンセルできる）。これで空中は →→+U（ジェットラッシュ）・→→+I（メテオパンチ）・→→+J がそろった',
       '地上の技（ジェットナックル・ロケットキック・ガトリング・ネイル・プロペラキック）のあとは、当たっても、ガードされても、空振りでも空中に跳び上がり、すぐ空中技へつなげられる。メテオパンチも空振りで着地せず跳ね返る。空中技のあとも、いつも空中に残って次の空中技を出せる',
@@ -23607,7 +23610,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ガジェットはどれも2〜3回当たる多段に（通常技 2〜3段、ガトリング・ネイル 5段、ロケットキック 3段、スカイリフト 3段、魔法少女ビーム 9段、空中技 2〜3段）。1回の技が何度当たっても、ダメージは一撃ぶん（ほかのキャラと同じ水準。測定でほぼ±5%）',
       '魔法少女ビーム（旧ハイパー台風キャノン）には、ビームに沿ってハートが流れる演出を追加。技名・技表・コンボ見本名も新しい名前に',
       'コンボ中の2撃目以降の入力は、前の技の最後のヒットまで待って、すぐ出るように（多段技からのキャンセルが取りこぼされないように）。カグラのコンボ見本は、これでつながり方が本来どおりになり、ダメージが少し下がった（見本3：141→111、見本4：151→116、見本11：241→163）',
-      '今回できなかったこと：ミライのやられ判定・押し合い判定を体に沿わせる件（試すと既存の技が外れるため、従来の四角のまま）。ミライのCPUの強さは上の「新キャラクター」の項目を参照',
+      'ミライのやられ判定・押し合い判定は1.7.7で体に沿うようになった。ミライのCPUの強さは上の「新キャラクター」の項目を参照',
     ] },
     { g: 'オープニングの作り直し', items: [
       '全体を約67秒から約28秒に短縮。既存9人は紹介なしで、新キャラ2人に時間をかけた構成',
