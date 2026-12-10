@@ -16421,7 +16421,7 @@ const kuroTechDm = c => { const r = SPEC_DATA.ninja.find(x => x.c === c); return
   if (isSpec(a) && r === 'block' && d.y > 0) { d.kAirGuardT = 20; d.vx = Math.sign(d.vx || 1) * Math.min(Math.abs(d.vx), 2); }
   return r;
 }; }
-{ const base = wallPush; wallPush = function (a) { const kb0 = a.kb; const r = base.apply(this, arguments); if (isSpec(a) && a.kb !== kb0) a.kb = kb0 + (a.kb - kb0) * 0.5; return r; }; }
+{ const base = wallPush; wallPush = function (a) { const kb0 = a.kb || 0; const r = base.apply(this, arguments); if (isSpec(a) && a.kb !== kb0) a.kb = kb0 + ((a.kb || 0) - kb0) * 0.5; return r; }; }
 // the meter: three bars, and the power-up's time under it
 { const base = meterBar; meterBar = function (f, x, y, w, h, left) {
   if (!isSpec(f)) return base.apply(this, arguments);
@@ -21877,6 +21877,70 @@ const KK_IDS = new Set(['kFlip', 'tAxe2', 'mSwing2']);
 
 </script>
     <script>
+'use strict';
+/* ================= 1.7.5: every ground normal (U / I / J / K and their crouching versions) pushes the opponent back a little, on a hit and on a guard =================
+   Spamming one normal can no longer keep someone locked in for ever: each hit moves them a few pixels further away, and after 5 hits (standing U, J) or 3 hits (I, K and every crouching normal ↓U ↓I ↓J ↓K) they are
+   past the move's reach (reach measured from the game itself, step-in included). Against the wall the attacker is pushed back instead (wallPush in hits.js, as for any push).
+   px per hit = (the move's furthest hit distance - the closest standing distance, 40) / 5 or 3, kept between 14 px and 48 px (standing U, J) or 80 px (the 3-hit ones).
+   Keys: p = punch (U, I), k = kick (J, K); 0 = light, 1 = heavy; s = standing, c = crouching. Strings (U,U,U…) use the light value of their fighter; finishers that knock down,
+   launch or stun keep their own push. Shots (projectiles), the golem's blows and techniques are untouched. */
+const NORMAL_PUSH = {
+  ninja: {p0s: 24, p1s: 37, k0s: 43, k1s: 45, p0c: 16, k0c: 17, k1c: 30},
+  brawler: {p0s: 25, p1s: 38, k0s: 40, k1s: 45, p0c: 22, k0c: 31, k1c: 19},
+  staff: {p0s: 48, p1s: 90, k0s: 59, k1s: 78, p0c: 57, k0c: 52, k1c: 73},
+  psychic: {p0s: 44, k0s: 33, k0c: 42, k1c: 37},
+  paladin: {p0s: 57, p1s: 85, k0s: 50, k1s: 85, p0c: 43, k0c: 66, k1c: 61},
+  kappa: {p0s: 13, p1s: 22, k0s: 20, k1s: 11, p0c: 24, k0c: 32, k1c: 17},
+  gunman: {p0s: 48, p1s: 80, k0s: 48, k1s: 80, p0c: 67, k0c: 80, k1c: 80},
+  salary: {p0s: 46, p1s: 43, k0s: 28, k1s: 42, p0c: 31, k0c: 20, k1c: 19},
+};
+const PUSH_PX = 15; // (a push of 1 slides them about 15 px: velocity 3 that fades by a fifth each frame)
+function normalPushPx(a, mv) {
+  const row = NORMAL_PUSH[a.key]; if (!row) return 0;
+  const heavy = mv.str === 1, stance = mv.stance === 'c' || mv.crouch ? 'c' : 's';
+  if (mv.kind === 'p' || mv.kind === 'k') { const v = row[mv.kind + (heavy ? 1 : 0) + stance]; if (v) return v; }
+  const L = heavy ? [row.p1s, row.k1s] : [row.p0s, row.k0s], vs = L.filter(Boolean); return vs.length ? Math.round(vs.reduce((s, x) => s + x, 0) / vs.length) : 0;
+}
+// The attacker steps in with most normals (and walks in between them), so a push alone is closed again on the next blow. So the pushes ADD UP for the length of the exchange:
+// every normal that lands (or is guarded) raises the spacing by its push, and while the blows keep coming (PUSH_HOLD frames after the last one) the attacker's OWN forward
+// movement can't take him closer than that spacing (a defender who walks in is not stopped). Past the move's reach (U, J: 5 hits, I, K, ↓ normals: 3 hits) the blows no longer connect.
+// At the wall the push goes to the attacker instead (wallPush), as before.
+const PUSH_HOLD = 40;
+{ const base = applyHit; applyHit = function (a, d, h) {
+    const mv = a && a.state === 'attack' && a.move; let px = 0;
+    if (mv && mv.normal && !mv.air && !mv.jug && !mv.super && !mv.grab && h && !h.proj && !h.kd && !h.launch && !h.bounce && !h.juggle && !h.stunT && !h.grab && !h.superHit && a.y <= 0) {
+      px = normalPushPx(a, mv);
+      if (px) { const u = px / PUSH_PX / (a.ch.pushMul || 1); h = { ...h, push: u, bpush: u }; arguments[2] = h; }
+    }
+    const dist0 = Math.abs(d.x - a.x), r = base.apply(this, arguments);
+    if (px && (r === 'hit' || r === 'block') && isSpec(a) && a.kb) { // (the special-move engine halves the wall push-back: for normals the attacker takes the whole of what the wall wouldn't)
+      const side = Math.sign(d.x - a.x) || a.facing, v = Math.abs(d.vx), room = side > 0 ? WALL_R - d.x : d.x - WALL_L, lost = clamp(1 - room / (v / 0.2), 0, 1);
+      if (v && lost > 0) a.kb = -side * v * lost;
+    }
+    if (px && (r === 'hit' || r === 'block')) {
+      const ex = a.pexch;
+      const lim = mv.str === 1 || mv.stance === 'c' || mv.crouch ? 3 : 5; // (hits the blows may keep connecting for: U, J 5 / I, K and every crouching normal 3)
+      if (!ex || ex.tgt !== d || game.frame - ex.t > PUSH_HOLD) a.pexch = { tgt: d, sep: dist0 + px, t: game.frame, n: 1, lim };
+      else { ex.sep = Math.max(ex.sep, dist0) + px; ex.t = game.frame; ex.n++; ex.lim = Math.min(ex.lim, lim); }
+    }
+    return r;
+  }; }
+{ const base = checkHits; checkHits = function (a, o) {
+    const ex = a && a.pexch;
+    if (ex) {
+      if (ex.tgt !== o || game.frame - ex.t > PUSH_HOLD || ['knock', 'down', 'ko'].includes(o.state) || ['hitstun', 'knock', 'blockstun', 'stunned', 'down', 'gbreak', 'ko'].includes(a.state)) a.pexch = null;
+      else if (ex.ax != null && ex.n >= ex.lim - 1 && !(a.state === 'attack' && a.move && !a.move.normal)) { // (the first blows of an exchange — a designed string — close in as they always did; from the last one on, the walk-in and the step-in are held back. Techniques and supers are never) // (cancel what the attacker moved TOWARDS the opponent since the last frame while he is inside the built-up spacing)
+        const dir = Math.sign(o.x - a.x) || a.facing, adv = (a.x - ex.ax) * dir, dist = Math.abs(o.x - a.x);
+        if (adv > 0 && dist < ex.sep) a.x = clamp(a.x - dir * Math.min(adv, ex.sep - dist), WALL_L, WALL_R);
+      }
+    }
+    const r = base.apply(this, arguments);
+    if (a && a.pexch) a.pexch.ax = a.x;
+    return r;
+  }; }
+
+</script>
+    <script>
 // ---------- 1.7.2: a stronger CPU — Hohen's golem plan, Tanaka's two possessions, and more variety ----------
 // (loaded after frame-171.js; everything here wraps or replaces the CPU's plans, so the rules and the frame data stay as they were)
 
@@ -22111,6 +22175,14 @@ const KURO_TRADE_P = { easy: 0.15, medium: 0.4, hard: 0.6, hell: 0.75 }, KURO_PO
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.5', date: '2026-12-10', notes: [
+    { g: '通常技（U・I・J・K と しゃがみ ↓U・↓I・↓J・↓K）', items: [
+      '地上の通常技が当たる（ガードされる）たびに、相手を少しずつ後ろへ押すように。押された分は積み重なり、連打していても U・J は約5発、I・K と ↓ 通常技は約3発で技の届かない距離まで離れる（途中でも、攻撃側が歩いたり踏み込んだりして詰め直せるのは最後の1発手前まで）',
+      '押す量は技ごとに調整（1発あたり約10〜90px。リーチの長い技ほど大きく、短い技は小さく）。連続技・派生技（U,U,U…）や、ノックダウン・打ち上げ・スタンの技、飛び道具、必殺技、ホーエンのゴーレムの攻撃は今まで通り',
+      '相手が壁際で押し込めない時は、押せなかった分だけ攻撃側が後ろへ下がる（壁際の連打も同じ発数で止まる）。特殊技エンジンのキャラ（クロ・テツなど）は壁際で下がる量が計算エラー（NaN）で常に 0 になっていたのを修正',
+      '用意してある連続技サンプル109本は全部今まで通り最後まで繋がる。ガンマン・サイキックの通常技は弾が主体のため、今回は変更なし'
+    ] }
+  ] },
   { v: '1.7.4', date: '2026-12-09', notes: [
     { g: 'オンライン', items: [
       'ランダムマッチ：2人が同時に探した時の成立を約19秒から約9秒に短縮（確認が返ってこない枠は4秒で見切り、待機中の再確認の間隔も短く）。実際のマッチングサーバーで、ルーム作成→一覧表示→参加、ランダムマッチ（待機中の相手へ約2秒、同時検索で約9秒）、対戦中のフレーム同期（約900フレーム一致）を確認'

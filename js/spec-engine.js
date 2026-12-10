@@ -520,7 +520,7 @@ const kuroTechDm = c => { const r = SPEC_DATA.ninja.find(x => x.c === c); return
   if (isSpec(a) && r === 'block' && d.y > 0) { d.kAirGuardT = 20; d.vx = Math.sign(d.vx || 1) * Math.min(Math.abs(d.vx), 2); }
   return r;
 }; }
-{ const base = wallPush; wallPush = function (a) { const kb0 = a.kb; const r = base.apply(this, arguments); if (isSpec(a) && a.kb !== kb0) a.kb = kb0 + (a.kb - kb0) * 0.5; return r; }; }
+{ const base = wallPush; wallPush = function (a) { const kb0 = a.kb || 0; const r = base.apply(this, arguments); if (isSpec(a) && a.kb !== kb0) a.kb = kb0 + ((a.kb || 0) - kb0) * 0.5; return r; }; }
 // the meter: three bars, and the power-up's time under it
 { const base = meterBar; meterBar = function (f, x, y, w, h, left) {
   if (!isSpec(f)) return base.apply(this, arguments);
