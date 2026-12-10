@@ -1,7 +1,7 @@
 'use strict';
 /* ================= render loop ================= */
 /* ================= opening movie (drawn in-engine, Smash Bros style) ================= */
-// Timeline in frames (60 per second): prologue, one cut per fighter, three clashes, then everyone together and the logo.
+// Timeline in frames (60 per second): a short cold open, real CPU-vs-CPU fights filmed (the two newest fighters among them), then everyone together and the logo.
 const OP_ROSTER = [
   { key: 'ninja', pose: ['dash', 'uppercutW', 'uppercut'], col: '150,110,230' },
   { key: 'brawler', pose: ['charge', 'palmW', 'blast'], col: '110,220,255' },
@@ -15,48 +15,42 @@ const OP_ROSTER = [
   { key: 'kagu', pose: ['kgIdle', 'kgIai', 'kgIaiCut'], col: '255,140,60' },
   { key: 'mirai', pose: ['mrIdle', 'mrVxW', 'mrVx'], col: '110,225,255' },
 ].filter(c => !HIDDEN_CHARS.has(c.key));
-const OP_CUT = 150, OP_PRO = 130, OP_NEW = 170, OP_CLASH = 110, OP_CLASHES = [['ninja', 'staff'], ['brawler', 'paladin'], ['psychic', 'ninja']].filter(p => p.every(k => !HIDDEN_CHARS.has(k)));
-// real battle footage: the actual game, playing one of each fighter's sample combos, filmed up close
-const OP_BATTLE = [ // a highlight reel: each clip starts right at the action (from: the step to start on; upto: the step to stop before — Mei ends on her super) and runs until the combo's last hit has landed; supers and big combos. Samples are found by name, so adding samples never shifts the reel
-  { key: 'ninja', name: '14. DP into Lv3', len: 195, sup: true }, { key: 'staff', name: '12. Cloud Rush launcher into Lv3', len: 205, sup: true },
-  { key: 'psychic', name: '3. Falling Star: Spirit Fist finish', len: 180 }, { key: 'brawler', name: '10. Meteor Fist into Lv3', len: 205, sup: true },
-  { key: 'kappa', name: '22. Torrent Fury (Lv3)', len: 210, sup: true }, { key: 'salary', name: '21. Rush Hour Express (Lv3)', len: 210 },
-  { key: 'gunman', name: '16. High Noon (3 bars)', len: 170, sup: true }, { key: 'paladin', name: '22. Sanctuary (Lv3)', len: 200, sup: true },
-  { key: 'alchemist', name: '9. Magnum Opus', from: 1, len: 215, sup: true }, // (the golem bursts into stones that encase them, then the circle erupts)
-  // Kagura and Mirai, the newest, each get a run of their own: the spotlight first (pre), then two techniques, a long juggle, the Lv2 and the Lv3 — each clip captioned with what it shows
-  { key: 'kagu', name: '2. Kesa into Drawn Fire', len: 94, pre: OP_NEW, cap: true }, { key: 'kagu', name: '4. Kesa into Bonfire Moon', len: 104, cap: true },
-  { key: 'kagu', name: '12. Rising Cut, Spark Turn, Kesa and Return', len: 172, cap: true }, { key: 'kagu', name: '7. Kesa into Thousand Lanterns', len: 183, sup: true, cap: true },
-  { key: 'kagu', name: '8. Kesa into Twelve Lanterns', len: 254, sup: true, cap: true },
-  { key: 'mirai', name: '5. Baton into Gatling Nail', len: 90, pre: OP_NEW, cap: true }, { key: 'mirai', name: '4. Baton into Rocket Kick', len: 72, cap: true },
-  { key: 'mirai', name: '12. Updraft Burst, Loop Boost, Triple Clockwork', len: 144, cap: true }, { key: 'mirai', name: '7. Baton into Magical Beam', len: 170, sup: true, cap: true },
-  { key: 'mirai', name: '8. Baton into Gadget Full Course', len: 238, sup: true, cap: true }].filter(c => !HIDDEN_CHARS.has(c.key));
-const OP_NTH = { kagu: ['THE TENTH WARRIOR', '十人目の戦士'], mirai: ['THE ELEVENTH WARRIOR', '十一人目の戦士'] };
-const opCap = c => { const n = c.name.replace(/^\d+\. /, ''); return L(n, (typeof NF_COMBO_JA !== 'undefined' && NF_COMBO_JA[n]) || n); }; // (a clip's caption: the sample's name)
-const OP_NEWS = { head: () => L('A NEW CHALLENGER!', '新たな挑戦者、参戦！'), sub: key => L(...(OP_NTH[key] || ['A NEW WARRIOR', '新たな戦士'])), badge: () => L('NEW!', '新登場') }; // (the spotlight's words, and the badge's)
-const opDemoIdx = c => { const i = (COMBO_SET[c.key] || []).findIndex(d => d.name === c.name); return i >= 0 ? i : 0; };
-const OP_BAT0 = OP_PRO, OP_CLASH0 = OP_BAT0 + OP_BATTLE.reduce((n, c) => n + (c.pre || 0) + c.len, 0); // (no slow roster cuts or clashes any more: straight into the action)
-const OP_GROUP = OP_CLASH0, OP_END = OP_GROUP + 260;
-function opClipAt(t) { let s0 = OP_BAT0; for (let i = 0; i < OP_BATTLE.length; i++) { const c = OP_BATTLE[i], pre = c.pre || 0; if (t < s0 + pre + c.len) return t >= s0 ? { i, k: t - s0 - pre } : null; s0 += pre + c.len; } return null; } // (k < 0: the clip's spotlight, before it)
-function opSim() { game.freeze = Math.min(game.freeze, 2); game.mode = 'fight'; fightTick(); game.mode = 'opening'; } // (short hit-stops only: in a movie a long one reads as a stutter)
-function opPrepClip(i) { // set up the real game behind the scenes for clip i (the run-up to the combo comes after: opRunUp)
-  const c = OP_BATTLE[i]; OP.prep = { i, n: 0, done: false };
-  OP.muted = true;
-  game.p1Char = c.key; game.demoSet = 'combos'; startMatch(true, false, true); setupDemo(opDemoIdx(c)); game.demoUpto = c.upto != null ? c.upto : null;
+const OP_PRO = 56; // a short cold open: the circle lights up, then straight into the fights
+// the movie: real CPU-vs-CPU matches of the actual game, filmed. Each fight has a fixed random seed, so it is the same fight every time (the seeds were
+// picked by sweeping many matches for the ones with the most going on: tools/op-seeds.js). from: steps to fast-forward before the camera starts; len: frames filmed
+const OP_MATCHES = [
+  { a: 'ninja', b: 'staff', seed: 47, from: 176, len: 210 }, { a: 'brawler', b: 'paladin', seed: 15, from: 112, len: 210 },
+  { a: 'psychic', b: 'kappa', seed: 8, from: 316, len: 210 }, { a: 'salary', b: 'gunman', seed: 25, from: 144, len: 210 },
+  { a: 'alchemist', b: 'kagu', seed: 25, from: 124, len: 290, nw: 'kagu' }, { a: 'mirai', b: 'ninja', seed: 37, from: 60, len: 290, nw: 'mirai' },
+  { a: 'kagu', b: 'mirai', seed: 42, from: 112, len: 270, hp: 380, fin: true }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
+const OP_NEWS = { head: () => L('A NEW CHALLENGER!', '新たな挑戦者、参戦！'), badge: () => L('NEW!', '新登場') };
+const OP_BAT0 = OP_PRO, OP_GROUP = OP_BAT0 + OP_MATCHES.reduce((n, m) => n + m.len, 0), OP_END = OP_GROUP + 260;
+function opMatchAt(t) { let s0 = OP_BAT0; for (let i = 0; i < OP_MATCHES.length; i++) { const m = OP_MATCHES[i]; if (t < s0 + m.len) return t >= s0 ? { i, k: t - s0 } : null; s0 += m.len; } return null; }
+function opRand() { let t = (OP.rs = (OP.rs + 0x6D2B79F5) >>> 0); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; } // (the fighters' choices come from this: see opening-seed.js)
+function opSim() { // one game step of a filmed fight, on its own clock and its own random stream, so the fight is the same wherever it runs
+  game.freeze = Math.min(game.freeze, 2); const g0 = globalT, l0 = game.lite, m0 = game.liteM; globalT = OP.gt++; game.lite = game.liteM = false; game.mode = 'fight'; OP.sim = true; // (a slow screen's lighter drawing must not change the fight: the particle cap is part of it) // (short hit-stops only: in a movie a long one reads as a stutter)
+  try { fightTick(); } finally { OP.sim = false; game.mode = 'opening'; globalT = g0; game.lite = l0; game.liteM = m0; }
+}
+function opPrepMatch(m) { // set up the real game behind the scenes for a match (the fast-forward to its best part comes after: opRunUp)
+  OP.prep = { m, n: 0 }; OP.muted = true; OP.rs = m.seed >>> 0; OP.gt = 0;
+  game.p1Char = m.a; game.p2Char = m.b; startMatch(false, true);
   game.mode = 'opening'; updateTbar(); ov.hidden = true;
-  game.phase = 'fight'; game.phaseT = 0; if (game.demoState) { game.demoState.phase = 'run'; game.demoState.t = 0; } // (skip the round and sample intros nobody sees: far less to simulate)
+  for (const f of fighters) { f.meter = f.ch.meterMax || 100; if (m.hp) f.hp = f.dispHp = m.hp; } // (full gauges, so supers show up; the finale starts worn down so it ends in a K.O.)
+  game.phase = 'fight'; game.phaseT = 0; game.frame = 0; rngState = (Math.imul(m.seed, 2654435761) ^ 0x9E3779B9) >>> 0; // (skip the round intro nobody sees)
   OP.muted = false;
 }
-function opRunUp(max) { // run the prepared clip up to the moment its combo starts, at most `max` steps now (so it can be spread over frames)
-  const p = OP.prep, c = OP_BATTLE[p.i]; OP.muted = true;
-  for (let k = 0; k < max && !p.done; k++) { opSim(); p.n++; if ((game.phase === 'fight' && fighters[0].state === 'attack' && game.demoState.i >= (c.from || 0)) || p.n >= 900) p.done = true; }
-  OP.muted = false; return p.done;
+function opRunUp(max) { // fast-forward the prepared match to where the camera starts, at most `max` steps now (so it can be spread over frames)
+  const p = OP.prep; OP.muted = true; let k = 0;
+  while (k++ < max && p.n < p.m.from) { opSim(); p.n++; }
+  OP.muted = false; return p.n >= p.m.from;
 }
-function opStartClip(i) {
-  if (!OP.prep || OP.prep.i !== i) opPrepClip(i);
-  opRunUp(900);
-  parts.length = 0; // (the set-up's particles are never seen)
-  OP.prep = null; OP.clip = i; OP.z = null; OP.cx = null; OP.cy = null; OP.cam = null; OP.pcam = null; OP.punch = 0; OP.slowT = 0; OP.lastHp = fighters[1].hp; OP.half = false;
-  for (const f of fighters) f.tw = null; // (the clip's first frame: nothing to blend from)
+function opStartMatch(i) {
+  const m = OP_MATCHES[i];
+  if (!OP.prep || OP.prep.m !== m) opPrepMatch(m);
+  opRunUp(1e9);
+  for (const q of parts) q.old = true; // (the fast-forward's particles are never seen: hidden, not removed, so the fight stays exactly the same)
+  OP.prep = null; OP.m = i; OP.z = null; OP.cx = null; OP.cy = null; OP.cam = null; OP.pcam = null; OP.punch = 0; OP.lastHp = [fighters[0].hp, fighters[1].hp];
+  for (const f of fighters) f.tw = null; // (the first frame: nothing to blend from)
   opCamUpdate();
 }
 function opCamUpdate() { // once per game step: where the camera wants to be (close, punching in on the big moments, always keeping BOTH fighters in shot), eased toward it
@@ -73,8 +67,8 @@ function opCamUpdate() { // once per game step: where the camera wants to be (cl
   OP.cam = { z, mx: clamp(OP.cx, W / 2 / z, W - W / 2 / z), my: clamp(OP.cy, H / 2 / z, H - H / 2 / z) };
   if (!OP.pcam) OP.pcam = OP.cam;
 }
-function opRenderClip(i, k) { // the live game, filmed: zoomed in on the action, letterboxed, with a title tag and the hit counter
-  const c = OP_BATTLE[i], r = OP_ROSTER.find(q => q.key === c.key);
+function opRenderMatch(i, k) { // the live game, filmed: zoomed in on the fight, letterboxed, a name plate for each fighter, and the hit counter
+  const m = OP_MATCHES[i], ra = OP_ROSTER.find(q => q.key === m.a), rb = OP_ROSTER.find(q => q.key === m.b);
   if (!OP.cam) opCamUpdate();
   const A = RENDER_ALPHA, c0 = OP.pcam, c1 = OP.cam; // drawn in between the last two game steps (smooth on 90–144 Hz screens)
   const z = lerp(c0.z, c1.z, A), mx = lerp(c0.mx, c1.mx, A), my = lerp(c0.my, c1.my, A), sh = game.shake * 0.5; // (half the shake: the camera already punches in)
@@ -95,36 +89,41 @@ function opRenderClip(i, k) { // the live game, filmed: zoomed in on the action,
   ctx.restore();
   untweenFighters(held); // (back to where the game has them)
   if (game.superFlash) drawSuperFX(true);
-  // a slanted tag with the fighter's title (not their name), and the hit counter
-  const tk = ease(k / 14);
-  ctx.save(); ctx.translate(-260 * (1 - tk), 0);
-  ctx.fillStyle = `rgba(${r.col},0.85)`; ctx.beginPath(); ctx.moveTo(0, 50); ctx.lineTo(300, 50); ctx.lineTo(270, 100); ctx.lineTo(0, 100); ctx.closePath(); ctx.fill();
-  opBigText(L(CHARS[c.key].title, CHARS[c.key].titleJa).toUpperCase(), 24, 76, 30, '#ffffff', 1, 'left', true);
-  if (c.cap) { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.moveTo(0, 104); ctx.lineTo(266, 104); ctx.lineTo(250, 134); ctx.lineTo(0, 134); ctx.closePath(); ctx.fill(); opBigText(opCap(c), 24, 120, L(24, 22), '#ffffff', 1, 'left', true); } // (the newest fighters' clips say what they show)
-  if (OP_BATTLE.some(b => b.pre && b.key === c.key)) opNewBadge(318, 74, 0.82, 1, 0.22); // (the newest fighter: a NEW badge on the corner of his banner, in each of his clips)
-  ctx.restore();
-  if ((game.superFlash && fighters[0].move && fighters[0].move.super) || (c.sup && OP.punch > 0 && fighters[0].move && fighters[0].move.super)) { /* only a real super gets the SUPER! banner */ opSpeedLines(r.col, 0.5, fighters[0].facing > 0 ? 1 : -1, 18); opBigText(L('SUPER!', '超必殺！'), W / 2, H - 80, 46, '#ffd23f', 1, 'center', true); }
+  // a name plate in each corner (slanted, in the fighter's colour); the newcomer's wears a NEW badge
+  const tk = ease(k / 14), plate = (r, key, left) => {
+    ctx.save(); ctx.translate((left ? -1 : 1) * 300 * (1 - tk), 0); ctx.fillStyle = `rgba(${r.col},0.88)`; ctx.beginPath();
+    if (left) { ctx.moveTo(0, H - 96); ctx.lineTo(300, H - 96); ctx.lineTo(272, H - 48); ctx.lineTo(0, H - 48); } else { ctx.moveTo(W, H - 96); ctx.lineTo(W - 300, H - 96); ctx.lineTo(W - 272, H - 48); ctx.lineTo(W, H - 48); }
+    ctx.closePath(); ctx.fill(); opBigText(nm(CHARS[key]).toUpperCase(), left ? 22 : W - 22, H - 62, 28, '#ffffff', 1, left ? 'left' : 'right', true);
+    if (key === 'kagu' || key === 'mirai') opNewBadge(left ? 290 : W - 290, H - 104, 0.9, 1, left ? 0.22 : -0.22);
+    ctx.restore(); };
+  plate(ra, m.a, true); plate(rb, m.b, false);
+  if (m.nw && k < 78) { // the newcomer's fight opens with the warning stamp, over the action
+    const a = k < 8 ? k / 8 : k > 66 ? (78 - k) / 12 : 1, sb = ease(k / 10), col = OP_ROSTER.find(q => q.key === m.nw).col;
+    ctx.save(); ctx.globalAlpha = clamp(a, 0, 1); opStripes(64 - (1 - sb) * 40, 12, k * 5, col, 1);
+    const sc = 1 + (1 - ease(k / 8)) * 1.6; ctx.translate(W / 2, 118); ctx.scale(sc, sc); opBigText(OP_NEWS.head(), 0, 0, L(46, 40), '#ffffff', 1, 'center', true); ctx.restore();
+    ctx.save(); ctx.globalAlpha = clamp(a, 0, 1); opStripes(150 + (1 - sb) * 40, 12, -k * 5, col, 1); ctx.restore();
+    if (k < 8) opFlash(0.5 - k * 0.06);
+  }
+  if (game.superFlash && game.superFlash.f) { const r = OP_ROSTER.find(q => q.key === game.superFlash.f.key); if (r) { opSpeedLines(r.col, 0.5, game.superFlash.f.facing > 0 ? 1 : -1, 18); opBigText(L('SUPER!', '超必殺！'), W / 2, H - 80, 46, '#ffd23f', 1, 'center', true); } }
   { const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.85); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H); } // a vignette: the eye goes to the action
   const cb = game.combo;
-  if (cb && cb.n >= 2) { opBigText(L(`${cb.n} HITS`, `${cb.n} ヒット`), W - 40, 92, 40, '#ffd23f', 1, 'right', true); opBigText(L('COMBO', 'コンボ'), W - 40, 124, 16, '#ffffff', 1, 'right'); }
-  if (k < 12) { // the cut: slanted panels in the fighter's colour slash away
+  if (cb && cb.n >= 2) { const lf = cb.side === 0, x = lf ? 40 : W - 40, al = lf ? 'left' : 'right'; opBigText(L(`${cb.n} HITS`, `${cb.n} ヒット`), x, 92, 40, '#ffd23f', 1, al, true); opBigText(L('COMBO', 'コンボ'), x, 124, 16, '#ffffff', 1, al); }
+  if (k < 12) { // the cut: slanted panels in the colour of the match's first fighter slash away
     const e = easeIn(k / 12); ctx.save(); // starts covering the frame, then whips away
-    for (let i = 0; i < 3; i++) { const off = e * (W + 400) * (1 + i * 0.25); ctx.fillStyle = i === 1 ? 'rgba(255,255,255,.9)' : `rgba(${r.col},${0.95 - i * 0.2})`;
-      ctx.beginPath(); ctx.moveTo(-200 + off + i * 60, 0); ctx.lineTo(W + 200 + off + i * 60, 0); ctx.lineTo(W + off + i * 60, H); ctx.lineTo(-400 + off + i * 60, H); ctx.closePath(); ctx.fill(); }
+    for (let q = 0; q < 3; q++) { const off = e * (W + 400) * (1 + q * 0.25); ctx.fillStyle = q === 1 ? 'rgba(255,255,255,.9)' : `rgba(${ra.col},${0.95 - q * 0.2})`;
+      ctx.beginPath(); ctx.moveTo(-200 + off + q * 60, 0); ctx.lineTo(W + 200 + off + q * 60, 0); ctx.lineTo(W + off + q * 60, H); ctx.lineTo(-400 + off + q * 60, H); ctx.closePath(); ctx.fill(); }
     ctx.restore(); if (k < 3) opFlash(0.7 - k * 0.2);
   }
 }
-const OP = { t: 0, clip: -1, muted: false };
+const OP = { t: 0, m: -1, muted: false, rs: 1, gt: 0, sim: false };
 function warmOpening() { // prepare the opening's titles ahead of time, a few per frame, so none is drawn for the first time mid-movie
   if (OP.warm) return; OP.warm = true;
   let jobs; try { // (if the titles can't be listed, the movie still starts: the warm-up only saves a stutter)
   const line = L('ELEVEN WARRIORS. ONE STAGE.', '十一人の戦士、ひとつの舞台。'), tag = L('ELEVEN WARRIORS. ONE STAGE.', '十一人の戦士。ひとつの舞台。');
-  jobs = [[line, 48, '#ffe7b0', true], [line, 52, '#ffe7b0', true], [line, 56, '#ffe7b0', true], [line, 60, '#ffe7b0', true], ['SHADOW', 84, '#ffffff', false], ['✕', 72, '#ff6b8a', false], ['QI', 84, '#ffffff', false],
+  jobs = [['SHADOW', 84, '#ffffff', false], ['✕', 72, '#ff6b8a', false], ['QI', 84, '#ffffff', false],
     [tag, 24, '#ffd27a', false], [L('SUPER!', '超必殺！'), 48, '#ffd23f', true], [L('PRESS ENTER', 'Enterキーで開始'), 20, '#ffffff', false], [L('TAP TO START', 'タップで開始'), 20, '#ffffff', false],
-    ...OP_BATTLE.map(c => [L(CHARS[c.key].title, CHARS[c.key].titleJa).toUpperCase(), 32, '#ffffff', true]),
-    ...OP_BATTLE.filter(c => c.pre).flatMap(c => [[nm(CHARS[c.key]), L(86, 72), '#ffffff', true], [L(CHARS[c.key].title, CHARS[c.key].titleJa).toUpperCase(), 24, `rgb(${OP_ROSTER.find(r => r.key === c.key).col})`, false]]),
-    [OP_NEWS.head(), L(56, 48), '#ffffff', true], ...OP_BATTLE.filter(c => c.pre).map(c => [OP_NEWS.sub(c.key), 24, '#ffd27a', false]), [OP_NEWS.badge(), L(20, 15), '#ffffff', true],
-    ...OP_BATTLE.filter(c => c.cap).map(c => [opCap(c), L(24, 22), '#ffffff', true])];
+    ...OP_ROSTER.map(r => [nm(CHARS[r.key]).toUpperCase(), 28, '#ffffff', true]),
+    [OP_NEWS.head(), L(46, 40), '#ffffff', true], [OP_NEWS.badge(), L(20, 15), '#ffffff', true]];
   for (let n = 2; n <= 24; n++) jobs.push([L(`${n} HITS`, `${n} ヒット`), 40, '#ffd23f', true]);
   jobs.push([L('COMBO', 'コンボ'), 16, '#ffffff', false]);
   jobs.push(() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); x.font = `18px ${HUD}`; x.fillText('ᚠᚢᚦᚨᚱᚲᚷᚹᚺ', 0, 20); }); // the prologue's runes (the browser has to find a font for them)
@@ -140,39 +139,29 @@ const warmWhenLoaded = () => { if (document.fonts && document.fonts.ready) docum
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', warmWhenLoaded); else warmWhenLoaded(); // (only once every script has run: the titles need every fighter, and Hohen's are in alchemist.js, loaded after this file)
 function startOpening() { warmOpening();
   if (game.mode !== 'opening') OP.save = { p1: game.p1Char, p2: game.p2Char }; // the footage borrows the fighter picks; put them back afterwards
-  initAudio(); game.mode = 'opening'; OP.t = 0; OP.clip = -1; OP.prep = null; ov.hidden = true; ov.innerHTML = '';
+  initAudio(); game.mode = 'opening'; OP.t = 0; OP.m = -1; OP.prep = null; ov.hidden = true; ov.innerHTML = '';
   try { localStorage.setItem('sq-opening', '1'); } catch (e) {}
 }
-function endOpening() { if (game.mode !== 'opening') return; game.demoUpto = null; if (OP.save) { game.p1Char = OP.save.p1; game.p2Char = OP.save.p2; } game.demo = false; game.training = false; showMenu(); }
-function skipOpening() { if (OP.t < OP_GROUP) { OP.t = OP_GROUP; OP.clip = -1; } else if (OP.t > OP_GROUP + 110) endOpening(); }
-function openingTick() { // the sound cues of the movie
+function endOpening() { if (game.mode !== 'opening') return; game.demoUpto = null; if (OP.save) { game.p1Char = OP.save.p1; game.p2Char = OP.save.p2; } game.demo = false; game.training = false; game.watch = false; showMenu(); }
+function skipOpening() { if (OP.t < OP_GROUP) { OP.t = OP_GROUP; OP.m = -1; OP.prep = null; } else if (OP.t > OP_GROUP + 110) endOpening(); }
+function openingTick() { // the sound cues of the movie, and the step of the fight being filmed
   if (!OP.ready) return; // (still preparing the titles: the movie hasn't started)
   const t = ++OP.t;
   if (t === 1) sfx('charge');
-
   if (t === 6) sfx('hitH');
-  if (t > 20 && t <= 20 + OP_ROSTER.length * 7 && (t - 20) % 7 === 0) sfx('select'); // the runes light up, one for each fighter
+  if (t > 8 && t <= 8 + OP_ROSTER.length * 3 && (t - 8) % 3 === 0) sfx('select'); // the runes light up, one for each fighter
   if (t === OP_PRO - 12) sfx('super');
-  const c = t - OP_PRO, ci = Math.floor(c / OP_CUT), k = c - ci * OP_CUT;
-  if (false && c >= 0 && ci < OP_ROSTER.length) {
-    if (k === 0) sfx('slash');
-    if (k === 62) sfx(['slash', 'beam', 'hitH', 'orb', 'beam'][ci]);
-    if (k === 70) sfx('hitH');
-  }
-  const cl = opClipAt(t);
-  if (cl && cl.k < 0) { const nk = cl.k + OP_BATTLE[cl.i].pre; OP.clip = -1; // a new fighter's spotlight: its cues, and the clip set up a little at a time behind it
-    if (nk === 1) sfx('super'); if (nk === 7) { sfx('hitH'); sfx('break'); } if (nk === 15) sfx('select');
-    if (nk === 52) sfx('rise'); if (nk === 80) { if (OP_BATTLE[cl.i].key === 'kagu') { sfx('slash'); sfx('hitH'); } else { sfx('land'); sfx('swing'); } } if (nk === 96) sfx('hitH'); if (nk === 108) sfx('select');
-    if (!OP.prep || OP.prep.i !== cl.i) opPrepClip(cl.i); opRunUp(8);
-  } else if (cl) { if (OP.clip !== cl.i || cl.k === 0) opStartClip(cl.i);
-    const b = fighters[1]; if (b && b.hp < OP.lastHp - 30) { OP.slowT = 14; OP.punch = 18; } if (b) OP.lastHp = b.hp; // a heavy hit: punch in and slow down
+  const mi = opMatchAt(t);
+  if (mi) { const m = OP_MATCHES[mi.i]; if (OP.m !== mi.i || mi.k === 0) opStartMatch(mi.i);
+    if (mi.k === 0) sfx('swing');
+    if (m.nw && mi.k === 3) sfx('super'); if (m.nw && mi.k === 12) { sfx('hitH'); sfx('break'); }
+    const [a, b] = fighters; if (a.hp < OP.lastHp[0] - 30 || b.hp < OP.lastHp[1] - 30) OP.punch = 18; OP.lastHp = [a.hp, b.hp]; // a heavy hit: the camera punches in
     if (game.superFlash) OP.punch = 20;
-    OP.half = !OP.half; if (OP.slowT > 0) OP.slowT--; if (OP.punch > 0) OP.punch--;
-    opSim(); opCamUpdate(); // (no slow motion: running every other frame looked choppy; the camera punches in on the big hits instead)
-  } else OP.clip = -1;
-  if (t >= OP_PRO - 40 && t < OP_PRO) { if (!OP.prep || OP.prep.i !== 0) opPrepClip(0); opRunUp(8); } // the first clip is set up a little at a time during the end of the prologue, not all in one frame
-  const d = t - OP_CLASH0, di = Math.floor(d / OP_CLASH), dk = d - di * OP_CLASH;
-  if (d >= 0 && di < OP_CLASHES.length) { if (dk === 0) sfx('swing'); if (dk === 34) { sfx('hitH'); sfx('break'); } }
+    if (OP.punch > 0) OP.punch--;
+    if (game.phase === 'fight' || game.phase === 'ko') opSim(); // (after the K.O. blow it holds on the last picture: no round-end screens)
+    opCamUpdate();
+  } else OP.m = -1;
+  if (t >= OP_PRO - 40 && t < OP_PRO) { if (!OP.prep || OP.prep.m !== OP_MATCHES[0]) opPrepMatch(OP_MATCHES[0]); opRunUp(8); } // the first fight is set up a little at a time during the end of the cold open, not all in one frame
   if (t === OP_GROUP + 2) sfx('rise');
   if (t > OP_GROUP && (t - OP_GROUP) % 9 === 6 && t - OP_GROUP < 80) sfx('hitH'); // each fighter lands
   if (t === OP_GROUP + 86) { sfx('super'); sfx('ko'); }
@@ -218,55 +207,6 @@ function opBurst(x, y, r, col, a) { // rays bursting from a point
   const g = ctx.createRadialGradient(x, y, 2, x, y, r * 0.6); g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, `rgba(${col},0)`);
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 0.6, 0, Math.PI * 2); ctx.fill(); ctx.restore();
 }
-function opBackdrop(col, k) { // a dark sky washed with the fighter's colour, and a diagonal band behind the name
-  const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#07051a'); g.addColorStop(0.55, `rgba(${col},0.35)`); g.addColorStop(1, '#0b0820');
-  ctx.fillStyle = '#07051a'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  const off = (1 - ease(k / 18)) * 600;
-  ctx.fillStyle = `rgba(${col},0.55)`; ctx.beginPath(); ctx.moveTo(W * 0.48 + off, 0); ctx.lineTo(W + off, 0); ctx.lineTo(W * 0.72 + off, H); ctx.lineTo(W * 0.2 + off, H); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.moveTo(W * 0.55 + off, 0); ctx.lineTo(W * 0.6 + off, 0); ctx.lineTo(W * 0.32 + off, H); ctx.lineTo(W * 0.27 + off, H); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(0, H - 70, W, 70);
-}
-function opCut(r, k) { // one fighter's moment: entrance, wind-up, the signature strike, name slammed across the screen
-  const ch = CHARS[r.key], col = r.col, gy = H - 90;
-  opBackdrop(col, k);
-  opSpeedLines(col, k < 60 ? 1 : 0.5, -1);
-  const zoom = 1.35 - 0.2 * ease(k / OP_CUT), cx = 330, cy = gy - 100;
-  ctx.save(); ctx.translate(cx, cy); ctx.scale(zoom, zoom); ctx.translate(-cx, -cy);
-  const enter = ease(k / 30), x = lerp(-140, 300, enter);
-  const ph = k < 40 ? 0 : k < 62 ? 1 : 2, pk = ph === 0 ? 1 : ph === 1 ? (k - 40) / 22 : (k - 62) / 8;
-  const pose = ph === 0 ? POSES[r.pose[0]] : lerpPose(POSES[r.pose[ph - 1]], POSES[r.pose[ph]], clamp(pk, 0, 1));
-  let y = gy, o = { aura: k > 30 };
-  if (r.key === 'ninja') { // a shadow dash with clones behind him, then the rising slash
-    for (let i = 3; i >= 1; i--) opPose('ninja', pose, x - i * 46 * (k < 40 ? 1 : 0.4), gy, 1, { tint: SHADOW_TINT, alpha: 0.18 * (4 - i) });
-    if (k >= 62 && k < 90) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(200,170,255,${1 - (k - 62) / 28})`; ctx.lineWidth = 8;
-      ctx.beginPath(); ctx.arc(x + 40, gy - 110, 120, Math.PI * 0.75, Math.PI * 1.9); ctx.stroke(); ctx.restore(); }
-  }
-  if (r.key === 'brawler' && k > 20 && k < 62) for (let i = 0; i < 10; i++) { const an = i * 0.63 + k * 0.2, rr = 90 - (k - 20) * 1.6; ctx.fillStyle = 'rgba(125,235,255,.8)'; ctx.beginPath(); ctx.arc(x + 20 + Math.cos(an) * rr, gy - 110 + Math.sin(an) * rr, 3, 0, Math.PI * 2); ctx.fill(); }
-  if (r.key === 'brawler' && k >= 62) { const a = clamp(1 - (k - 100) / 40, 0, 1), L = Math.min(900, (k - 62) * 60); ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    const g = ctx.createLinearGradient(0, gy - 150, 0, gy - 70); g.addColorStop(0, 'rgba(125,235,255,0)'); g.addColorStop(0.5, `rgba(220,250,255,${a})`); g.addColorStop(1, 'rgba(125,235,255,0)');
-    ctx.fillStyle = g; ctx.fillRect(x + 70, gy - 150, L, 80); ctx.restore(); opBurst(x + 80, gy - 110, 90, '125,235,255', a); }
-  if (r.key === 'staff') { o.staffSpin = k < 62 ? globalT * 0.7 : null; if (k >= 40 && k < 70) y = gy - 160 * Math.sin(Math.PI * clamp((k - 40) / 30, 0, 1)); if (k < 70) o.staffExt = 0; else o.staffExt = 60;
-    if (k >= 70) { const a = clamp(1 - (k - 70) / 40, 0, 1); opShock(x + 140, gy, 40 + (k - 70) * 8, '255,205,110', a); opBurst(x + 140, gy - 20, 110, '255,205,110', a); } }
-  if (r.key === 'psychic') { y = gy - 10 - Math.sin(globalT * 0.08) * 6;
-    for (let i = 0; i < 5; i++) { const an = globalT * 0.05 + i * 1.256; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = i % 2 ? 'rgba(130,190,255,.9)' : 'rgba(255,130,220,.9)';
-      ctx.beginPath(); ctx.arc(x + Math.cos(an) * 80, gy - 110 + Math.sin(an) * 30, 8, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
-    if (k >= 50) drawPsyFist(x + 150, gy - 110, 1.4 + (k > 62 ? 0.4 : 0), 1, clamp(1 - (k - 110) / 30, 0, 1), 0);
-    if (k >= 62) for (let i = 0; i < 6; i++) { const sx = x + 150 + (k - 62) * (14 + i * 3), sy = gy - 170 + i * 22; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(210,240,255,.9)';
-      ctx.beginPath(); ctx.moveTo(sx + 26, sy); ctx.lineTo(sx, sy - 6); ctx.lineTo(sx - 10, sy); ctx.lineTo(sx, sy + 6); ctx.closePath(); ctx.fill(); ctx.restore(); } }
-  if (r.key === 'kappa' && k >= 62) { const px = x + 60 + (k - 62) * 12, py = gy - 150 + Math.sin((k - 62) * 0.2) * 10; ctx.save(); ctx.translate(px, py); ctx.scale(1, 0.4 + 0.3 * Math.abs(Math.sin(k * 0.4))); ctx.fillStyle = '#f4f7fb'; ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#7cc6ef'; ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.fill(); ctx.restore(); o.plateOut = true; }
-  if (r.key === 'gunman' && k >= 50) { for (let i = 0; i < 4; i++) { const bx = x + 80 + ((k - 50) * 30 + i * 70) % 600; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(255,230,150,.8)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(bx, gy - 118 + (i % 2) * 20); ctx.lineTo(bx - 30, gy - 118 + (i % 2) * 20); ctx.stroke(); ctx.restore(); }
-    if ((k - 50) % 6 < 2) opBurst(x + 80, gy - 120, 50, '255,230,150', 0.8); }
-  if (r.key === 'salary') { if (k >= 62 && k < 100) { drawWingsAt(x - 10, gy - 160, clamp((k - 62) / 15, 0, 1)); o.possess = 'angel'; } if (k >= 100) { o.possess = 'devil'; opBurst(x, gy - 110, 120, '255,90,60', clamp(1 - (k - 100) / 30, 0, 1)); } }
-  if (r.key === 'paladin') { if (k > 10 && k < 70) drawWingsAt(x, gy - 160, clamp((k - 10) / 20, 0, 1)); if (k >= 62) o.staffExt = Math.min(320, (k - 62) * 40); o.wrist = k >= 40 ? 0 : 0.6; o.edge = k >= 62; }
-  opPose(r.key, pose, x, y, 1, o);
-  ctx.restore();
-  // the name, slammed in
-  const nk = clamp((k - 20) / 10, 0, 1), sc = 1 + (1 - ease(nk)) * 1.6;
-  ctx.save(); ctx.translate(690, 250); ctx.scale(sc, sc); opBigText(nm(ch), 0, 0, game.lang === 'ja' ? 72 : 86, '#ffffff', nk, 'center', true); ctx.restore();
-  opBigText(L(ch.title, ch.titleJa).toUpperCase(), 690, 318, 24, `rgb(${col})`, clamp((k - 34) / 12, 0, 1));
-  if (k >= 62 && k < 70) opFlash(0.5 - (k - 62) * 0.06);
-  if (k < 6) opFlash(0.9 - k * 0.15);
-}
 function opNewBadge(x, y, s, a, rot = -0.2) { // the NEW badge: a red starburst stamped NEW, pulsing a little
   if (a <= 0) return;
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.globalAlpha *= a;
@@ -283,59 +223,6 @@ function opStripes(y, h, off, col, a) { // a hazard band: the fighter's colour o
   for (let x = -h - 40 + ((off % 40) + 40) % 40; x < W + h; x += 40) { ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x + 18, y + h); ctx.lineTo(x + 18 + h, y); ctx.lineTo(x + h, y); ctx.closePath(); ctx.fill(); }
   ctx.restore();
 }
-function opNewcomer(i, k) { // a new fighter's spotlight, before their clips: A NEW CHALLENGER! stamped between hazard bands, then their own moment (Kagura's draw, Mirai's landing) and the name
-  const r = OP_ROSTER.find(q => q.key === OP_BATTLE[i].key), ch = CHARS[r.key], col = r.col, gy = H - 90;
-  if (k < 46) { // the warning
-    ctx.fillStyle = '#0a0612'; ctx.fillRect(0, 0, W, H);
-    const red = 0.22 + 0.18 * Math.abs(Math.sin(k * 0.22)), g = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, W * 0.6); g.addColorStop(0, `rgba(232,48,79,${red})`); g.addColorStop(1, 'rgba(232,48,79,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    const sb = ease(k / 10); opStripes(H / 2 - 104 - (1 - sb) * 80, 24, k * 5, col, sb); opStripes(H / 2 + 80 + (1 - sb) * 80, 24, -k * 5, col, sb);
-    const tk = clamp((k - 6) / 8, 0, 1), sc = 1 + (1 - ease(tk)) * 2;
-    ctx.save(); ctx.translate(W / 2, H / 2 - 18); ctx.scale(sc, sc); opBigText(OP_NEWS.head(), 0, 0, L(56, 48), '#ffffff', tk, 'center', true); ctx.restore();
-    opBigText(OP_NEWS.sub(r.key), W / 2, H / 2 + 38, 24, '#ffd27a', clamp((k - 16) / 8, 0, 1));
-    if (k >= 14) opNewBadge(W / 2 + L(352, 272), H / 2 - 62, 1.1 + (1 - ease((k - 14) / 6)) * 1.5, clamp((k - 14) / 4, 0, 1), -0.25);
-    if (k >= 6 && k < 12) opFlash(0.6 - (k - 6) * 0.1);
-    if (k > 38) opFlash((k - 38) / 8);
-    return;
-  }
-  const q = k - 46; // his moment
-  opBackdrop(col, q);
-  opSpeedLines(col, 0.35, -1, 14);
-  const zoom = 1.3 - 0.15 * ease(q / (OP_NEW - 46)), cx = 330, cy = gy - 100, x = lerp(220, 300, ease(q / 24));
-  ctx.save(); ctx.translate(cx, cy); ctx.scale(zoom, zoom); ctx.translate(-cx, -cy);
-  if (r.key === 'kagu') { // Kagura: hand on the hilt; he sinks; the draw cuts a line of fire across the screen; twelve lanterns light behind him, one by one
-    const cols = kgFire(ch.colors), cut = q - 34;
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 12; i++) { const a = clamp((q - 42 - i * 3) / 6, 0, 1); if (a <= 0) continue; const an = Math.PI * (1.06 + i * 0.08), px = x + 30 + Math.cos(an) * 215, py = gy - 96 + Math.sin(an) * 150 + Math.sin(globalT * 0.08 + i) * 3; nsLantern(px, py, cols, a, 0); }
-    if (cut >= 0) { const g = cut < 6 ? 1 : Math.max(0, 1 - (cut - 6) / 26), x1 = x + 40 + Math.min(1, cut / 4) * 560, y = gy - 96;
-      if (g > 0) { for (const [w, col, al] of [[22, cols[0], 0.3], [10, cols[1], 0.65], [3, cols[2], 1]]) { ctx.strokeStyle = `rgba(${col},${al * g})`; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 70, y + 16); ctx.quadraticCurveTo(x + 200, y - 22, x1, y + 4); ctx.stroke(); }
-        for (let i = 0; i < 9; i++) { const fx = x + 70 + i * 58; if (fx < x1) nsTongue(fx, gy, 20, (26 + 26 * Math.sin(i * 1.7 + 1) ** 2) * g, cols, g * 0.9, i); } } }
-    for (let e = 0; e < 8; e++) { const ph = (globalT * 0.013 + e * 0.127) % 1; ctx.fillStyle = `rgba(${cols[1]},${0.8 * (1 - ph)})`; ctx.beginPath(); ctx.arc(x + Math.sin(e * 2.3 + globalT * 0.03) * 44, gy - 10 - ph * 200, 2.6 * (1 - ph) + 0.7, 0, Math.PI * 2); ctx.fill(); }
-    ctx.restore();
-    const pose = q < 20 ? POSES.kgIdle : cut < 0 ? lerpPose(POSES.kgIdle, POSES.kgIai, ease((q - 20) / 12)) : cut < 14 ? lerpPose(POSES.kgIai, POSES.kgIaiCut, ease(cut / 3)) : lerpPose(POSES.kgIaiCut, POSES.opKagu, ease((cut - 14) / 12));
-    opPose(r.key, pose, x + (cut >= 0 ? Math.min(1, cut / 4) * 26 : 0), gy, 1, { aura: cut >= 0, alpha: ease(q / 14), armed: cut >= -1 });
-    if (cut >= 0 && cut < 5) opFlash(0.55 - cut * 0.11);
-  } else { // Mirai: in on the jets from the top of the screen, a landing that kicks up a ring of wind, then the gauntlet raised: wings of light, the blaster's star
-    const land = 28, u = ease(Math.min(1, q / land)), px = lerp(-40, x, u), py = gy - 300 * Math.pow(1 - u, 1.4), fly = q < land;
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
-    if (fly) for (let i = 0; i < 5; i++) { const yy = py - 110 + i * 22; ctx.strokeStyle = `rgba(255,255,255,${0.5 - i * 0.06})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px - 30 - i * 6, yy - 14); ctx.lineTo(px - 130 - i * 22, yy - 70 - i * 6); ctx.stroke(); }
-    if (q >= 50) { const k = ease((q - 50) / 12); for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { const an = -Math.PI / 2 + sd * (0.55 + i * 0.36) + Math.sin(globalT * 0.1 + i) * 0.04, L2 = (128 - i * 26) * k, bx = x - 14, by = gy - 118, e = [bx + Math.cos(an) * L2, by + Math.sin(an) * L2];
-        ctx.fillStyle = `rgba(120,225,255,${0.3 * k})`; ctx.beginPath(); ctx.moveTo(bx, by); ctx.quadraticCurveTo(bx + Math.cos(an - sd * 0.4) * L2 * 0.6, by + Math.sin(an - sd * 0.4) * L2 * 0.6, e[0], e[1]); ctx.quadraticCurveTo(bx + Math.cos(an + sd * 0.25) * L2 * 0.6, by + Math.sin(an + sd * 0.25) * L2 * 0.6, bx, by); ctx.fill();
-        ctx.strokeStyle = `rgba(255,255,255,${0.75 * k})`; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(e[0], e[1]); ctx.stroke(); } }
-    ctx.restore();
-    if (fly) { mrFlame([px - 22, py - 78], -0.62, -0.78, 70, 15); mrFlame([px - 4, py - 4], -0.5, 0.86, 30, 9); mrFlame([px + 12, py - 2], -0.5, 0.86, 26, 8); }
-    if (q >= land && q < land + 26) { const a = 1 - (q - land) / 26; opShock(x, gy, 40 + (q - land) * 9, '190,245,255', a); mrSpiral([x, gy], [x + 4, gy - 190], 62, 16, 3, -q * 0.35, a, 2.6); mrSpiral([x, gy], [x + 4, gy - 190], 62, 16, 3, -q * 0.35 + Math.PI, a * 0.8, 2); }
-    const pose = fly ? lerpPose(POSES.mrDash, POSES.mrJump, clamp((q - 16) / 10, 0, 1)) : q < land + 8 ? POSES.mrLand : q < 50 ? lerpPose(POSES.mrLand, POSES.mrIdle, ease((q - land - 8) / 10)) : lerpPose(POSES.mrIdle, POSES.opMirai, ease((q - 50) / 10));
-    opPose(r.key, pose, fly ? px : x, fly ? py : gy, 1, { aura: q > 50, alpha: ease(q / 8) });
-    if (q >= 54) mrStar([x + 12, gy - 178], 9 + 9 * ease((q - 54) / 8) + 2 * Math.sin(globalT * 0.3), 1, MR_PLASMA);
-  }
-  ctx.restore();
-  const nk = clamp((q - 50) / 10, 0, 1), sc = 1 + (1 - ease(nk)) * 1.6, ns = game.lang === 'ja' ? 72 : 86, nb = textBitmap(nm(ch), ns, '#ffffff', true), nw = (nb.w - nb.pad * 2) * ns / nb.q; // the name, slammed in, and the badge stamped on its corner
-  ctx.save(); ctx.translate(690, 250); ctx.scale(sc, sc); opBigText(nm(ch), 0, 0, ns, '#ffffff', nk, 'center', true); ctx.restore();
-  opBigText(L(ch.title, ch.titleJa).toUpperCase(), 690, 318, 24, `rgb(${col})`, clamp((q - 58) / 12, 0, 1));
-  if (q >= 62) opNewBadge(690 + nw / 2 + 30, 204, 1 + (1 - ease((q - 62) / 6)) * 1.2, clamp((q - 62) / 4, 0, 1), 0.2);
-  if (q >= 50 && q < 58) opFlash(0.5 - (q - 50) * 0.06);
-  if (q < 8) opFlash(1 - q / 8);
-}
 function drawWingsAt(x, y, k) { // the paladin's wings of light, for the movie
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
   for (const side of [-1, 1]) for (let i = 0; i < 7; i++) {
@@ -344,22 +231,6 @@ function drawWingsAt(x, y, k) { // the paladin's wings of light, for the movie
     ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + Math.cos(an) * L * 0.6 - side * 10, y + Math.sin(an) * L * 0.4, x + Math.cos(an - side * 0.5) * L, y + Math.sin(an - side * 0.5) * L * 0.8); ctx.stroke();
   }
   ctx.restore();
-}
-function opClash(pair, k) { // two fighters charge in from both sides and collide in a burst of light
-  const [a, b] = pair, ca = OP_ROSTER.find(r => r.key === a).col, cb = OP_ROSTER.find(r => r.key === b).col, gy = H - 90;
-  const g = ctx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, `rgba(${ca},.5)`); g.addColorStop(0.5, '#0a0718'); g.addColorStop(1, `rgba(${cb},.5)`);
-  ctx.fillStyle = '#0a0718'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  opSpeedLines(ca, 0.6, 1, 14); opSpeedLines(cb, 0.6, -1, 14);
-  const hit = k >= 34, e = ease(k / 34), shake = hit && k < 54 ? (54 - k) * 0.5 : 0;
-  ctx.save(); ctx.translate(vrnd(-shake, shake), vrnd(-shake, shake));
-  const zoom = hit ? 1.25 + (k - 34) * 0.002 : 1; ctx.translate(W / 2, gy - 100); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -(gy - 100));
-  const xa = hit ? W / 2 - 70 : lerp(-120, W / 2 - 70, e), xb = hit ? W / 2 + 70 : lerp(W + 120, W / 2 + 70, e);
-  const atk = { ninja: 'uppercut', brawler: 'palm', staff: 'thrust', psychic: 'psyPush', paladin: 'pThrust' };
-  opPose(a, hit ? atk[a] : 'dash', xa, gy, 1, { aura: true, staffExt: hit && a === 'staff' ? 40 : 0, wrist: 0 });
-  opPose(b, hit ? atk[b] : 'dash', xb, gy, -1, { aura: true, staffExt: hit && b === 'staff' ? 40 : 0, wrist: 0 });
-  if (hit) { const a2 = clamp(1 - (k - 34) / 50, 0, 1); opBurst(W / 2, gy - 110, 200, '255,240,200', a2); opShock(W / 2, gy, (k - 34) * 14, '255,255,255', a2); }
-  ctx.restore();
-  if (hit) { opBigText('VS', W / 2, 110, 64, '#ffd27a', clamp((k - 36) / 8, 0, 1), 'center', true); opFlash(k < 40 ? 1 - (k - 34) / 6 : 0); }
 }
 function opSky(k, warm) { // a night of wonders: aurora, a great moon, stars, drifting motes of every fighter's colour
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#060418'); g.addColorStop(0.55, warm ? '#2a1450' : '#140c34'); g.addColorStop(1, '#090614');
@@ -463,7 +334,7 @@ function opGroup(k) { // everyone together, then the logo
 }
 function opPrologue(t) { // prologue: a magic circle draws itself across the night sky, its eight runes lighting up one by one (t can fall between steps)
   opSky(t, false);
-  const cx = W / 2, cy = H / 2 + 10, R0 = 170, draw = ease(t / 40), spin = t * 0.01, z = 1 + easeIn(clamp((t - (OP_PRO - 30)) / 30, 0, 1)) * 2.4;
+  const cx = W / 2, cy = H / 2 + 10, R0 = 170, draw = ease(t / 24), spin = t * 0.01, z = 1 + easeIn(clamp((t - (OP_PRO - 30)) / 30, 0, 1)) * 2.4;
   ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.rotate(spin); ctx.globalCompositeOperation = 'lighter';
   for (const [lw, col] of [[11, 'rgba(255,190,110,.18)'], [3, 'rgba(255,215,150,.9)']]) { // a soft glow under a bright line (cheaper than a canvas blur)
     ctx.strokeStyle = col; ctx.lineWidth = lw;
@@ -471,27 +342,22 @@ function opPrologue(t) { // prologue: a magic circle draws itself across the nig
     ctx.beginPath(); ctx.arc(0, 0, R0 * 0.82, Math.PI, Math.PI + Math.PI * 2 * draw); ctx.stroke();
   }
   ctx.strokeStyle = 'rgba(255,215,150,.9)'; ctx.lineWidth = 3;
-  if (t > 14) { const sk = ease((t - 14) / 30), n = OP_ROSTER.length, step = Math.floor((n - 1) / 2); ctx.beginPath(); for (let i = 0; i <= n; i++) { const an = -Math.PI / 2 + i * Math.PI * 2 * step / n; const pt = [Math.cos(an) * R0 * 0.82, Math.sin(an) * R0 * 0.82]; if (i === 0) ctx.moveTo(...pt); else if (i / n <= sk) ctx.lineTo(...pt); } ctx.stroke(); } // a star with a point under each rune
+  if (t > 6) { const sk = ease((t - 6) / 18), n = OP_ROSTER.length, step = Math.floor((n - 1) / 2); ctx.beginPath(); for (let i = 0; i <= n; i++) { const an = -Math.PI / 2 + i * Math.PI * 2 * step / n; const pt = [Math.cos(an) * R0 * 0.82, Math.sin(an) * R0 * 0.82]; if (i === 0) ctx.moveTo(...pt); else if (i / n <= sk) ctx.lineTo(...pt); } ctx.stroke(); } // a star with a point under each rune
   ctx.font = `18px ${HUD}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  OP_ROSTER.forEach((r, i) => { const on = t > 20 + i * 7, an = -Math.PI / 2 + i * Math.PI * 2 / OP_ROSTER.length, x = Math.cos(an) * R0, y = Math.sin(an) * R0;
-    if (!on) return; const a = clamp((t - 20 - i * 7) / 6, 0, 1);
+  OP_ROSTER.forEach((r, i) => { const on = t > 8 + i * 3, an = -Math.PI / 2 + i * Math.PI * 2 / OP_ROSTER.length, x = Math.cos(an) * R0, y = Math.sin(an) * R0;
+    if (!on) return; const a = clamp((t - 8 - i * 3) / 5, 0, 1);
     const g = ctx.createRadialGradient(x, y, 1, x, y, 34); g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(0.4, `rgba(${r.col},${a})`); g.addColorStop(1, `rgba(${r.col},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 34, 0, Math.PI * 2); ctx.fill();
     ctx.save(); ctx.translate(x, y); ctx.rotate(-spin); ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.fillText('ᚠᚢᚦᚨᚱᚲᚷᚹᚺ'[i], 0, 1); ctx.restore(); });
   ctx.restore();
-  const l1 = clamp((t - 74) / 10, 0, 1) * clamp((OP_PRO - 6 - t) / 8, 0, 1), sc = 1 + 0.25 * (1 - ease((t - 74) / 14));
-  opBigText(L('ELEVEN WARRIORS. ONE STAGE.', '十一人の戦士、ひとつの舞台。'), W / 2, H / 2 + 10, 46 * sc, '#ffe7b0', l1, 'center', true);
   if (t > OP_PRO - 14) opFlash((t - (OP_PRO - 14)) / 14);
 }
 function renderOpening() {
   const t = OP.t, tf = OP.ready ? t + RENDER_ALPHA : t; // tf: the movie's time between game steps, for smooth drawing on fast screens
   ctx.fillStyle = '#05040f'; ctx.fillRect(0, 0, W, H);
   if (t < OP_PRO) opPrologue(tf);
-  else if (t < OP_CLASH0) {
-    const cl = opClipAt(t);
-    if (cl && cl.k < 0) opNewcomer(cl.i, cl.k + OP_BATTLE[cl.i].pre + (tf - t));
-    else if (cl && OP.clip === cl.i && fighters.length) opRenderClip(cl.i, cl.k + (tf - t)); else { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
-  } else if (t < OP_GROUP) {
-    const d = t - OP_CLASH0, i = Math.floor(d / OP_CLASH); opClash(OP_CLASHES[i], d - i * OP_CLASH);
+  else if (t < OP_GROUP) {
+    const mi = opMatchAt(t);
+    if (mi && OP.m === mi.i && fighters.length) opRenderMatch(mi.i, mi.k + (tf - t)); else { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
   } else opGroup(tf - OP_GROUP);
   // letterbox, and how to skip
   ctx.fillStyle = '#000'; if (t < OP_GROUP) { ctx.fillRect(0, 0, W, 34); ctx.fillRect(0, H - 34, W, 34); }
