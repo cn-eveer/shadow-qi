@@ -4,6 +4,12 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.11', date: '2026-12-10', notes: [
+    { g: '不具合の修正', items: [
+      '1.7.9 から、通常技の押し・K のダウン・I の大きな押し（ヒット・ガード）が全部効かなくなっていたのを修正（クロの分身の対応で書き換えた時に、条件の判定を壊していた）。K は誰が当てても1発でダウンして遠くまで飛び、I は大きく押し飛ばす（ガードでも同じ距離）状態に戻った',
+      '連打した時に U・J が約5発、I・K と ↓ 通常技が約3発で届かなくなる動きも元通り'
+    ] }
+  ] },
   { v: '1.7.10', date: '2026-12-10', notes: [
     { g: 'クロ：パワーアップ（影分身）', items: [
       '分身の攻撃が出るまでの遅れを短く：本体の10フレーム後 → 5フレーム後（U なら本体の5フレーム後に分身の判定が出る）。それ以外は 1.7.9 と同じ'
