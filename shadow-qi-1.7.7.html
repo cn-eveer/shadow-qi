@@ -269,6 +269,7 @@ td:first-child{font-weight:700}
 td .tg{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;vertical-align:middle;color:#fff;line-height:1.5}
 td .tg.ovh{background:#c9692c}
 td .tg.aa{background:#2f7fc0}
+td .tg.aaa{background:#8a4fc7}
 td small{display:block;color:var(--muted);font-weight:500;font-size:13.5px;line-height:1.55;margin-top:3px}
 td.keys,td.cmd{white-space:nowrap;text-align:right;width:1%;padding-left:14px}
 td[colspan]{background:var(--note-bg)!important;color:var(--cc);font-weight:700;font-size:14px;padding:8px 10px;border-top:2px solid var(--cc)}
@@ -1974,23 +1975,23 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Body Reap<small>Mid. 3 hits. 9F · −6 guarded · +1 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Low Thrust<small>Low. 2 hits. 9F · −7 guarded · +1 on hit.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Foot Cut<small>Low. 2 hits. 10F · −9 guarded · +1 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Wind<small>High. 2 hits. 13F · −15 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Rising Wind<span class="tg aa">Anti-air</span><small>High. 2 hits. 13F · −15 guarded · launches. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Grass Reap<small>Low. 3 hits. 9F · −15 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>Air Thrust<small>Mid. 2 hits. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
-          <tr><td>Air Reap<small>Mid. 2 hits. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
-          <tr><td>Helm Splitter<small>Mid. 3 hits. 11F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
-          <tr><td>Air Sweep<small>Mid. 3 hits. 12F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
+          <tr><td>Air Thrust<span class="tg ovh">Overhead</span><small>Overhead. 2 hits. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
+          <tr><td>Air Reap<span class="tg ovh">Overhead</span><small>Overhead. 2 hits. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
+          <tr><td>Helm Splitter<span class="tg ovh">Overhead</span><span class="tg aaa">Anti-anti-air</span><small>Overhead. 3 hits. 11F · +5 guarded · +12 on hit. Anti-anti-air: anti-air armor does not stop it, so it wins against the anti-airs.</small></td><td class="cmd">I in the air</td></tr>
+          <tr><td>Air Sweep<span class="tg ovh">Overhead</span><small>Overhead. 3 hits. 12F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>First Form: Running Bonfire<small>Mid. 3 hits. 22F · travels 380 px · −2 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Second Form: Drawn Fire<small>Mid. 3 hits. 22F · moves about 260 px · −20 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Third Form: Layered Flames<small>Mid. 5 hits. 16F · moves about 120 px · −16 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Fourth Form: Creeping Fire<small>Low. 4 hits. 18F · moves about 220 px · −20 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Fifth Form: Fire Pillar<small>High. 5 hits. 14F · −28 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Fifth Form: Fire Pillar<span class="tg aa">Anti-air</span><small>High. 5 hits. 14F · −28 guarded · launches. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Sixth Form: Lantern Return<small>Mid. 3 hits. 6F.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Seventh Form: Bonfire Moon<small>Mid. 6 hits. 14F · −18 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Eighth Form: Lingering Ember<small>Mid. 3 hits. 16F · moves about 100 px · −14 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Ninth Form: Leaping Spark<small>Mid. 5 hits. 22F · moves about 110 px · −22 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>Tenth Form: Dripping Fire<small>Mid. 4 hits. 11F · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Eleventh Form: Spark Turn<small>Mid. 3 hits. 15F · −9 guarded · bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Tenth Form: Dripping Fire<span class="tg ovh">Overhead</span><span class="tg aaa">Anti-anti-air</span><small>Overhead. 4 hits. 11F · −12 guarded · knockdown. Anti-anti-air: anti-air armor does not stop it, so it wins against the anti-airs.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Eleventh Form: Spark Turn<span class="tg ovh">Overhead</span><small>Overhead. 3 hits. 15F · −9 guarded · bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr class="super"><td>Lv2: Final Form: Thousand Lanterns (2 bars)<small>9 hits. 7F · moves about 200 px · −20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Final Form: Thousand Lanterns (air) (2 bars)<small>7 hits. 7F · −18 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv3: Secret Art: Twelve Lanterns (3 bars)<small>12 hits. 9F · moves about 220 px · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
@@ -2025,23 +2026,23 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>胴薙ぎ<small>中段。3ヒット。発生9F · ガード時−6 · ヒット時+1。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>下段突き<small>下段。2ヒット。発生9F · ガード時−7 · ヒット時+1。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>足元斬り<small>下段。2ヒット。発生10F · ガード時−9 · ヒット時+1。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>逆風<small>上段。2ヒット。発生13F · ガード時−15 · 打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>逆風<span class="tg aa">対空</span><small>上段。2ヒット。発生13F · ガード時−15 · 打ち上げ。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>草薙ぎ<small>下段。3ヒット。発生9F · ガード時−15 · ヒット時+1。</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>空中突き<small>中段。2ヒット。発生8F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 U</td></tr>
-          <tr><td>空中薙ぎ<small>中段。2ヒット。発生8F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 J</td></tr>
-          <tr><td>兜割り<small>中段。3ヒット。発生11F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
-          <tr><td>空中回し斬り<small>中段。3ヒット。発生12F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
+          <tr><td>空中突き<span class="tg ovh">頭上段</span><small>頭上段。2ヒット。発生8F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 U</td></tr>
+          <tr><td>空中薙ぎ<span class="tg ovh">頭上段</span><small>頭上段。2ヒット。発生8F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 J</td></tr>
+          <tr><td>兜割り<span class="tg ovh">頭上段</span><span class="tg aaa">対対空</span><small>頭上段。3ヒット。発生11F · ガード時+5 · ヒット時+12。 対対空：対空のアーマーに止められず、対空に勝つ。</small></td><td class="cmd">空中 I</td></tr>
+          <tr><td>空中回し斬り<span class="tg ovh">頭上段</span><small>頭上段。3ヒット。発生12F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
           <tr><td>壱ノ型 篝火走り<small>中段。3ヒット。発生22F · 射程380px · ガード時−2 · ヒット時+2。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>弐ノ型 抜き火<small>中段。3ヒット。発生22F · 約260px進む · ガード時−20 · ダウン。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>参ノ型 焔重ね<small>中段。5ヒット。発生16F · 約120px進む · ガード時−16 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>肆ノ型 地這い火<small>下段。4ヒット。発生18F · 約220px進む · ガード時−20 · ダウン。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>伍ノ型 立ち火柱<small>上段。5ヒット。発生14F · ガード時−28 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>伍ノ型 立ち火柱<span class="tg aa">対空</span><small>上段。5ヒット。発生14F · ガード時−28 · 打ち上げ。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>陸ノ型 灯返し<small>中段。3ヒット。発生6F。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>漆ノ型 篝月<small>中段。6ヒット。発生14F · ガード時−18 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>捌ノ型 残り火<small>中段。3ヒット。発生16F · 約100px進む · ガード時−14 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>玖ノ型 飛び火<small>中段。5ヒット。発生22F · 約110px進む · ガード時−22 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>拾ノ型 火垂れ<small>中段。4ヒット。発生11F · ガード時−12 · ダウン。</small></td><td class="cmd">空中 → → + I</td></tr>
-          <tr><td>拾壱ノ型 火の粉返し<small>中段。3ヒット。発生15F · ガード時−9 · バウンド。</small></td><td class="cmd">空中 ← ← + K</td></tr>
+          <tr><td>拾ノ型 火垂れ<span class="tg ovh">頭上段</span><span class="tg aaa">対対空</span><small>頭上段。4ヒット。発生11F · ガード時−12 · ダウン。 対対空：対空のアーマーに止められず、対空に勝つ。</small></td><td class="cmd">空中 → → + I</td></tr>
+          <tr><td>拾壱ノ型 火の粉返し<span class="tg ovh">頭上段</span><small>頭上段。3ヒット。発生15F · ガード時−9 · バウンド。</small></td><td class="cmd">空中 ← ← + K</td></tr>
           <tr class="super"><td>Lv2: 終ノ型 千灯万華（2ゲージ）<small>9ヒット。発生7F · 約200px進む · ガード時−20 · ダウン。</small></td><td class="cmd">← ← + パンチ+キック</td></tr>
           <tr class="super"><td>Lv2: 終ノ型 千灯万華（空中）（2ゲージ）<small>7ヒット。発生7F · ガード時−18 · ダウン。</small></td><td class="cmd">空中 ← ← + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: 奥義 十二灯・緋天巡り（3ゲージ）<small>12ヒット。発生9F · 約220px進む · ガード時−40 · 打ち上げ。</small></td><td class="cmd">→ → + パンチ+キック</td></tr>
@@ -2087,27 +2088,27 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Ankle Snap<small>Low. 2 hits. 8F · −7 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Heart Balloon<small>High. 2 hits. 11F · −11 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Jet Slide<small>Low. 3 hits. 7F · −11 guarded · +5 on hit.</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>Air Baton<small>Mid. 2 hits. 6F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
-          <tr><td>Air Heel<small>Mid. 2 hits. 6F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
-          <tr><td>Jet Dive<small>Mid. 3 hits. 9F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
-          <tr><td>Rocket Stomp<small>Mid. 2 hits. 10F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
+          <tr><td>Air Baton<span class="tg ovh">Overhead</span><small>Overhead. 2 hits. 6F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
+          <tr><td>Air Heel<span class="tg ovh">Overhead</span><small>Overhead. 2 hits. 6F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
+          <tr><td>Jet Dive<span class="tg ovh">Overhead</span><small>Overhead. 3 hits. 9F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
+          <tr><td>Rocket Stomp<span class="tg ovh">Overhead</span><small>Overhead. 2 hits. 10F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>Pocket Rocket<small>Mid. 18F · travels 400 px · +2 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Jet Knuckle<small>Mid. 14F · rushes about 200 px on the arm jet · −6 guarded · knockdown. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Gatling Nail<small>Mid. 5 hits. 12F · −12 guarded · knockdown. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Rocket Kick<small>Mid. 3 hits. 14F · moves about 340 px, flat out (her hurt box is low: a high passes over) · −12 guarded · knockdown. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Sky Lift<small>High. 3 hits. 12F · −22 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Sky Lift<span class="tg aa">Anti-air</span><small>High. 3 hits. 12F · −22 guarded · launches. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Holo Shield<small>Mid. 2 hits. 6F.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Typhoon Core<small>Mid. 3 hits. 26F · travels 350 px · +6 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Drone Launcher<small>Mid. 2 hits. 16F · travels 380 px · −6 guarded · stuns.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Propeller Kick<small>Mid. 5 hits. 16F · −16 guarded · launches. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>Meteor Punch<small>Mid. 3 hits. 9F · she drops STRAIGHT DOWN on a fist: the heavy slam, unlike the flat Jet Rush · −8 guarded · knockdown. Hit, guarded or missed, she springs back up into the air. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Loop Boost<small>Overhead, then mid. 2 hits. 14F · she somersaults OVER them and lands behind: the heel comes from above, then she kicks back at them · −8 guarded · bounces them. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Jet Rush<small>Mid. 2 hits. 8F · a long flat rush (about 200 px) that comes down to their height on the way · −6 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + U in the air</td></tr>
-          <tr><td>Jet Heel Dive<small>Mid. 2 hits. 10F · a somersault, then she steers over them and drops straight down on the heel jet · −6 guarded. Hit, guarded or missed, she springs back up. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + J in the air</td></tr>
-          <tr><td>Air Sky Lift<small>High. 11F · she climbs about 100 px straight up on the jets, kicking: for carrying a launched or airborne opponent higher · −16 guarded · launches. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + K in the air</td></tr>
+          <tr><td>Meteor Punch<span class="tg ovh">Overhead</span><span class="tg aaa">Anti-anti-air</span><small>Overhead. 3 hits. 9F · she drops STRAIGHT DOWN on a fist: the heavy slam, unlike the flat Jet Rush · −8 guarded · knockdown. Hit, guarded or missed, she springs back up into the air. Cancels into an air technique on hit. Anti-anti-air: anti-air armor does not stop it, so it wins against the anti-airs.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Loop Boost<span class="tg ovh">Overhead</span><small>Overhead, then mid. 2 hits. 14F · she somersaults OVER them and lands behind: the heel comes from above, then she kicks back at them · −8 guarded · bounces them. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Jet Rush<span class="tg ovh">Overhead</span><small>Overhead. 2 hits. 8F · a long flat rush (about 200 px) that comes down to their height on the way · −6 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + U in the air</td></tr>
+          <tr><td>Jet Heel Dive<span class="tg ovh">Overhead</span><span class="tg aaa">Anti-anti-air</span><small>Overhead. 2 hits. 10F · a somersault, then she steers over them and drops straight down on the heel jet · −6 guarded. Hit, guarded or missed, she springs back up. Cancels into an air technique on hit. Anti-anti-air: anti-air armor does not stop it, so it wins against the anti-airs.</small></td><td class="cmd">→ → + J in the air</td></tr>
+          <tr><td>Air Sky Lift<span class="tg ovh">Overhead</span><span class="tg aa">Anti-air</span><small>Overhead. 11F · she climbs about 100 px straight up on the jets, kicking: for carrying a launched or airborne opponent higher · −16 guarded · launches. Cancels into an air technique on hit. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">→ → + K in the air</td></tr>
           <tr><td>Air Typhoon Core<small>Mid. 14F · she stops in the air and fires ONE whirlwind down at an angle (26 damage) · stuns.</small></td><td class="cmd">← ← + I in the air</td></tr>
-          <tr><td>Reverse Jet<small>Mid. 10F · the heel first, then the jets throw her about 240 px back: an escape that still hits · −2 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + J in the air</td></tr>
-          <tr><td>Sky Flare<small>High. 9F · up and forward: the air anti-air · launches. Cancels into an air technique on hit.</small></td><td class="cmd">← → + U in the air</td></tr>
+          <tr><td>Reverse Jet<span class="tg ovh">Overhead</span><small>Overhead. 10F · the heel first, then the jets throw her about 240 px back: an escape that still hits · −2 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + J in the air</td></tr>
+          <tr><td>Sky Flare<span class="tg ovh">Overhead</span><span class="tg aa">Anti-air</span><small>Overhead. 9F · up and forward: the air anti-air · launches. Cancels into an air technique on hit. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">← → + U in the air</td></tr>
           <tr class="super"><td>Lv2: Magical Beam (2 bars)<small>9 hits. 7F · moves about 160 px · −20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Magical Beam (air) (2 bars)<small>7 hits. 7F · −18 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv3: Gadget Full Course (3 bars)<small>12 hits. 8F · moves about 220 px · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
@@ -2144,27 +2145,27 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>足元スナップ<small>下段。2ヒット。発生8F · ガード時−7 · ヒット時+3。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>ハートバルーン<small>上段。2ヒット。発生11F · ガード時−11 · 打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>ジェットスライド<small>下段。3ヒット。発生7F · ガード時−11 · ヒット時+5。</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>エアバトン<small>中段。2ヒット。発生6F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 U</td></tr>
-          <tr><td>エアヒール<small>中段。2ヒット。発生6F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 J</td></tr>
-          <tr><td>ジェットダイブ<small>中段。3ヒット。発生9F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
-          <tr><td>ロケットストンプ<small>中段。2ヒット。発生10F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
+          <tr><td>エアバトン<span class="tg ovh">頭上段</span><small>頭上段。2ヒット。発生6F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 U</td></tr>
+          <tr><td>エアヒール<span class="tg ovh">頭上段</span><small>頭上段。2ヒット。発生6F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 J</td></tr>
+          <tr><td>ジェットダイブ<span class="tg ovh">頭上段</span><small>頭上段。3ヒット。発生9F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
+          <tr><td>ロケットストンプ<span class="tg ovh">頭上段</span><small>頭上段。2ヒット。発生10F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
           <tr><td>ポケットロケット<small>中段。発生18F · 射程400px · ガード時+2 · ヒット時+6。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>ジェットナックル<small>中段。発生14F · 腕のジェットで約200px突進 · ガード時−6 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>ガトリング・ネイル<small>中段。5ヒット。発生12F · ガード時−12 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>ロケットキック<small>中段。3ヒット。発生14F · 低い姿勢で約340px進む（上段は上を通過） · ガード時−12 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>スカイリフト<small>上段。3ヒット。発生12F · ガード時−22 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>スカイリフト<span class="tg aa">対空</span><small>上段。3ヒット。発生12F · ガード時−22 · 打ち上げ。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ホロシールド<small>中段。2ヒット。発生6F。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>タイフーンコア<small>中段。3ヒット。発生26F · 射程350px · ガード時+6 · スタン。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>ドローン射出<small>中段。2ヒット。発生16F · 射程380px · ガード時−6 · スタン。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>プロペラキック<small>中段。5ヒット。発生16F · ガード時−16 · 打ち上げ。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>メテオパンチ<small>中段。3ヒット。発生9F · 真下へ拳で叩きつける重い一撃（横に進むジェットラッシュとは別物） · ガード時−8 · ダウン。ヒットかガードで空中に跳ね返る。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + I</td></tr>
-          <tr><td>ループブースト<small>上段→中段。2ヒット。発生14F · 相手の頭上を宙返りで越えて背後に着地する。上からかかと、そのあと振り向いて背中へ蹴る · ガード時−8 · 相手が跳ねる。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + K</td></tr>
-          <tr><td>ジェットラッシュ<small>中段。2ヒット。発生8F · 約200px飛ぶ長い水平の突進。飛びながら相手の高さまで降りてくる · ガード時−6。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + U</td></tr>
-          <tr><td>ジェットヒールダイブ<small>中段。2ヒット。発生10F · 宙返りのあと、相手の上へ寄ってからかかとのジェットで真下に急降下 · ガード時−6。ヒット・ガード・空振りのどれでも空中に跳ね返る。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + J</td></tr>
-          <tr><td>空中スカイリフト<small>上段。発生11F · ジェットで約100px真上へ昇りながら蹴り上げる。打ち上げた相手・空中の相手をさらに高く運ぶ用 · ガード時−16 · 打ち上げ。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + K</td></tr>
+          <tr><td>メテオパンチ<span class="tg ovh">頭上段</span><span class="tg aaa">対対空</span><small>頭上段。3ヒット。発生9F · 真下へ拳で叩きつける重い一撃（横に進むジェットラッシュとは別物） · ガード時−8 · ダウン。ヒットかガードで空中に跳ね返る。ヒットすれば空中技へキャンセル可。 対対空：対空のアーマーに止められず、対空に勝つ。</small></td><td class="cmd">空中 → → + I</td></tr>
+          <tr><td>ループブースト<span class="tg ovh">頭上段</span><small>上段→中段。2ヒット。発生14F · 相手の頭上を宙返りで越えて背後に着地する。上からかかと、そのあと振り向いて背中へ蹴る · ガード時−8 · 相手が跳ねる。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + K</td></tr>
+          <tr><td>ジェットラッシュ<span class="tg ovh">頭上段</span><small>頭上段。2ヒット。発生8F · 約200px飛ぶ長い水平の突進。飛びながら相手の高さまで降りてくる · ガード時−6。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + U</td></tr>
+          <tr><td>ジェットヒールダイブ<span class="tg ovh">頭上段</span><span class="tg aaa">対対空</span><small>頭上段。2ヒット。発生10F · 宙返りのあと、相手の上へ寄ってからかかとのジェットで真下に急降下 · ガード時−6。ヒット・ガード・空振りのどれでも空中に跳ね返る。ヒットすれば空中技へキャンセル可。 対対空：対空のアーマーに止められず、対空に勝つ。</small></td><td class="cmd">空中 → → + J</td></tr>
+          <tr><td>空中スカイリフト<span class="tg ovh">頭上段</span><span class="tg aa">対空</span><small>頭上段。発生11F · ジェットで約100px真上へ昇りながら蹴り上げる。打ち上げた相手・空中の相手をさらに高く運ぶ用 · ガード時−16 · 打ち上げ。ヒットすれば空中技へキャンセル可。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">空中 → → + K</td></tr>
           <tr><td>空中タイフーンコア<small>中段。発生14F · 空中でぴたりと止まり、風の渦を1つ、斜め下へ撃つ（26ダメージ） · 気絶。</small></td><td class="cmd">空中 ← ← + I</td></tr>
-          <tr><td>リバースジェット<small>中段。発生10F · 先にかかとで蹴り、そのあとジェットで約240px後ろへ飛ぶ。逃げながら当てる技 · ガード時−2。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + J</td></tr>
-          <tr><td>スカイフレア<small>上段。発生9F · 前上方への空中対空 · 打ち上げ。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← → + U</td></tr>
+          <tr><td>リバースジェット<span class="tg ovh">頭上段</span><small>頭上段。発生10F · 先にかかとで蹴り、そのあとジェットで約240px後ろへ飛ぶ。逃げながら当てる技 · ガード時−2。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + J</td></tr>
+          <tr><td>スカイフレア<span class="tg ovh">頭上段</span><span class="tg aa">対空</span><small>頭上段。発生9F · 前上方への空中対空 · 打ち上げ。ヒットすれば空中技へキャンセル可。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">空中 ← → + U</td></tr>
           <tr class="super"><td>Lv2: 魔法少女ビーム（2ゲージ）<small>9ヒット。発生7F · 約160px進む · ガード時−20 · ダウン。</small></td><td class="cmd">← ← + パンチ+キック</td></tr>
           <tr class="super"><td>Lv2: 魔法少女ビーム（空中）（2ゲージ）<small>7ヒット。発生7F · ガード時−18 · ダウン。</small></td><td class="cmd">空中 ← ← + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: ガジェット・フルコース（3ゲージ）<small>12ヒット。発生8F · 約220px進む · ガード時−40 · 打ち上げ。</small></td><td class="cmd">→ → + パンチ+キック</td></tr>
@@ -23544,6 +23545,16 @@ for (const mk of ['kagu', 'mirai']) { const base = CHARS[mk].dmgFn; if (base) CH
       else if (mv.kgQ && !f.chainQ) { f.chainQ = mv.kgQ; f.chainBt = mv.kgBt; mv.kgQ = null; } }
     return base.apply(this, arguments); }; }
 
+// ---------- 頭上段 / 対空 / 対対空 for Kagura and Mirai ----------
+// 頭上段: every blow thrown in the air (the game's own rule). 対空: armor against an air attack or an overhead (the same as the other fighters' anti-airs).
+// 対対空: an air blow that anti-air armor does not stop — it wins against the 対空. Priority: 対対空 > 対空 armor > an ordinary blow.
+Object.assign(AA_LABELS, { kagu: ['Rising Wind', 'Fifth Form: Fire Pillar'], mirai: ['Sky Lift', 'Sky Flare', 'Air Sky Lift'] });
+const AAA_LABELS = { kagu: ['Helm Splitter', 'Tenth Form: Dripping Fire'], mirai: ['Meteor Punch', 'Jet Heel Dive'] };
+let AAA_CTX = false;
+{ const base = applyHit; applyHit = function (a, d, h) { const prev = AAA_CTX, L = AAA_LABELS[a && a.key], mv = a && a.state === 'attack' && a.move;
+    AAA_CTX = !!(L && mv && (L.includes(mv.label) || (h && L.includes(h.label)))); try { return base.apply(this, arguments); } finally { AAA_CTX = prev; } }; }
+{ const base = aaArmor; aaArmor = function (f) { return AAA_CTX ? false : base.apply(this, arguments); }; }
+
 </script>
     <script>
 'use strict';
@@ -23565,6 +23576,10 @@ for (const mk of ['kagu', 'mirai']) { const base = CHARS[mk].dmgFn; if (base) CH
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.7', date: '2026-12-10', notes: [
+    { g: 'カグラ・ミライ：頭上段・対空・対対空', items: [
+      '技表に 頭上段（空中で出す技）・対空・対対空 の印を付けた。対空（アーマーで空中攻撃と頭上段に勝つ）：カグラの逆風・伍ノ型、ミライのスカイリフト・空中スカイリフト・スカイフレア',
+      '新しく 対対空 を追加：対空のアーマーに止められず、対空に勝つ空中の技（カグラの兜割り・拾ノ型、ミライのメテオパンチ・ジェットヒールダイブ）。優先順位は 対対空 ＞ 対空のアーマー ＞ ふつうの技',
+    ] },
     { g: 'ミライ：当たり判定', items: [
       'ミライの攻撃判定も、拳や足の骨に沿った箱に作り直した（拳の技は腕、蹴りは脚。ガジェットの先端ぶん少し長い）',
       'ミライのやられ判定と押し合い判定を、他のキャラと同じく体の骨（胴・頭・腕・脚）に沿った小さな箱にした。空中の逆さの姿勢や回転でも、手足のある場所だけに当たる。技の攻撃判定は、空中技に合わせて調整した今までの箱のまま（骨に沿わせると技が外れるため）。押し合い判定が変わった分、地上の技は少し踏み込んで当たる',

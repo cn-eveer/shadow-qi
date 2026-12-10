@@ -229,3 +229,13 @@ for (const mk of ['kagu', 'mirai']) { const base = CHARS[mk].dmgFn; if (base) CH
         if (ck && mv.chain[ck]) { if (!mv.kgQ) { mv.kgQ = mv.chain[ck]; mv.kgBt = inp.bt; } arguments[2] = inp = { ...inp, btn: null }; } }
       else if (mv.kgQ && !f.chainQ) { f.chainQ = mv.kgQ; f.chainBt = mv.kgBt; mv.kgQ = null; } }
     return base.apply(this, arguments); }; }
+
+// ---------- 頭上段 / 対空 / 対対空 for Kagura and Mirai ----------
+// 頭上段: every blow thrown in the air (the game's own rule). 対空: armor against an air attack or an overhead (the same as the other fighters' anti-airs).
+// 対対空: an air blow that anti-air armor does not stop — it wins against the 対空. Priority: 対対空 > 対空 armor > an ordinary blow.
+Object.assign(AA_LABELS, { kagu: ['Rising Wind', 'Fifth Form: Fire Pillar'], mirai: ['Sky Lift', 'Sky Flare', 'Air Sky Lift'] });
+const AAA_LABELS = { kagu: ['Helm Splitter', 'Tenth Form: Dripping Fire'], mirai: ['Meteor Punch', 'Jet Heel Dive'] };
+let AAA_CTX = false;
+{ const base = applyHit; applyHit = function (a, d, h) { const prev = AAA_CTX, L = AAA_LABELS[a && a.key], mv = a && a.state === 'attack' && a.move;
+    AAA_CTX = !!(L && mv && (L.includes(mv.label) || (h && L.includes(h.label)))); try { return base.apply(this, arguments); } finally { AAA_CTX = prev; } }; }
+{ const base = aaArmor; aaArmor = function (f) { return AAA_CTX ? false : base.apply(this, arguments); }; }

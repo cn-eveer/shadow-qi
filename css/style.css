@@ -196,6 +196,7 @@ td:first-child{font-weight:700}
 td .tg{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;vertical-align:middle;color:#fff;line-height:1.5}
 td .tg.ovh{background:#c9692c}
 td .tg.aa{background:#2f7fc0}
+td .tg.aaa{background:#8a4fc7}
 td small{display:block;color:var(--muted);font-weight:500;font-size:13.5px;line-height:1.55;margin-top:3px}
 td.keys,td.cmd{white-space:nowrap;text-align:right;width:1%;padding-left:14px}
 td[colspan]{background:var(--note-bg)!important;color:var(--cc);font-weight:700;font-size:14px;padding:8px 10px;border-top:2px solid var(--cc)}
