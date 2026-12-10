@@ -273,3 +273,49 @@ for (const t of ['kgwave', 'mrmissile', 'mrcannon', 'mrtyphoon']) PJ.add(t);
     for (let i = 0; i < 4; i++) { const a0 = t * 0.35 + i * Math.PI / 2; ctx.beginPath(); for (let s = 0; s <= 8; s++) { const a = a0 + s * 0.35, rr = 6 + s * (r / 9); const px = Math.cos(a) * rr, py = Math.sin(a) * rr * 0.9; if (s) ctx.lineTo(px, py); else ctx.moveTo(px, py); } ctx.stroke(); } }
   ctx.restore();
 }; }
+
+/* ---- what makes them play differently ---- */
+// Mirai is frailer: she takes 1000/850 of the damage (the game's life bar is the same size for everyone, so "850 HP" is done as 17.6% more damage taken).
+CHARS.mirai.takeMul = 1000 / 850;
+// Kagutsuchi, powered up (P + K): every blow that lands sets them burning for 3 s (the same slow burn as Tanaka's devil: 1 HP every 0.3 s, it never kills).
+// Mirai, in Full Boost: +10% damage.
+{ const base = applyHit; applyHit = function (a, d, h) {
+  if (d && d.ch && d.ch.takeMul && h && h.dmg) arguments[2] = h = { ...h, dmg: Math.round(h.dmg * d.ch.takeMul) };
+  if (a && a.key === 'mirai' && isSpec(a) && a.kAwake > 0 && h && h.dmg) arguments[2] = h = { ...h, dmg: Math.round(h.dmg * 1.1) };
+  const r = base.apply(this, arguments);
+  if (r === 'hit' && a && d && a !== d && a.key === 'kagu' && isSpec(a) && a.kAwake > 0 && d.hp > 1) { if (!(d.taBurnT > 0)) popText(d.x, GROUND - d.y - 190, L('BURNING!', '炎上！'), '255,120,60'); d.taBurnT = TA_BURN.t; }
+  if (r === 'hit' && a && a.key === 'mirai' && isSpec(a)) a.mBat = Math.min(100, (a.mBat == null ? 100 : a.mBat) + 4); // (a hit tops the battery up)
+  return r; }; }
+// Mirai's battery (0–100, shown on the pack on her back and under her feet): steering in the air drains it, an air dash costs 25, standing on the floor charges it.
+// With it flat she can't steer. Double-tap → → (or ← ←) in the air, with no button, for an air dash: a short, flat, fast burst, once per jump (Full Boost: no limit, no cost).
+const MR = { drain: 0.25, charge: 0.6, dashCost: 25, dashV: 10.5, dashT: 13 };
+{ const base = update; update = function (f, o, inp) {
+  if (!(f && f.key === 'mirai' && isSpec(f) && game.phase === 'fight')) return base.apply(this, arguments);
+  if (f.mBat == null) f.mBat = 100;
+  const boost = f.kAwake > 0, h = (inp && inp.h) || 0, air = f.y > 0 && f.state === 'jump', free = air || (f.y > 0 && f.state === 'attack' && f.move && f.move.air && f.move.normal);
+  // the game's own double tap (inp.dashTap: 1 = toward them, -1 = away) starts the air dash
+  const tap = air && !(f.mDash > 0) && inp && inp.dashTap ? inp.dashTap * (f.facing || 1) : 0;
+  if (tap && (boost || (!f.mDashed && f.mBat >= MR.dashCost)) && !(f.grabLock > 0)) {
+    f.mDash = MR.dashT; f.mDashD = tap; f.mDashed = !boost; if (!boost) f.mBat -= MR.dashCost; f.vx = tap * MR.dashV;
+    sfx('swing'); for (let i = 0; i < 8; i++) parts.push({ type: 'spark', x: f.x - tap * 20, y: GROUND - f.y - rnd(20, 90), vx: -tap * rnd(2, 6), vy: rnd(-1, 1), life: 12, max: 12, col: '150,235,255' });
+    popText(f.x, GROUND - f.y - 150, L('AIR DASH!', 'エアダッシュ！'), '140,230,255');
+  }
+  if (f.y <= 0) { f.mDashed = false; f.mDash = 0; f.mBat = Math.min(100, f.mBat + (boost ? 1.5 : MR.charge)); }
+  else if (free && h && !boost && !(f.mDash > 0)) f.mBat = Math.max(0, f.mBat - MR.drain);
+  if (free && f.mBat <= 0 && !boost && inp && inp.h) arguments[2] = inp = { ...inp, h: 0 }; // flat battery: no steering (the momentum of the jump stays)
+  if (f.mDash > 0 && (f.state === 'jump' || f.state === 'attack') && f.y > 0) {
+    const y0 = f.y; f.mDash--; const r = base.apply(this, arguments);
+    if (f.y > 0 && f.state !== 'hitstun' && f.state !== 'knock') { f.y = y0; f.vy = 0; f.vx = f.mDashD * MR.dashV * (0.55 + 0.45 * f.mDash / MR.dashT); }
+    else f.mDash = 0;
+    if (globalT % 2 === 0) parts.push({ type: 'spark', x: f.x - f.mDashD * 26, y: GROUND - f.y - rnd(20, 90), vx: -f.mDashD * rnd(1, 3), vy: rnd(-1, 1), life: 10, max: 10, col: '150,235,255' });
+    return r;
+  }
+  f.mDash = 0;
+  return base.apply(this, arguments);
+}; }
+// (a small battery bar under her feet)
+{ const base = drawFighter; drawFighter = function (f) {
+  const r = base.apply(this, arguments);
+  if (f && f.key === 'mirai' && isSpec(f) && game.phase !== 'menu' && !f.ko) { const w = 46, v = f.kAwake > 0 ? 1 : Math.max(0, Math.min(1, (f.mBat == null ? 100 : f.mBat) / 100)), x = f.x - w / 2, y = GROUND + 12;
+    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(x - 1, y - 1, w + 2, 6); ctx.fillStyle = f.kAwake > 0 ? '#ffe066' : v > 0.25 ? '#6ee7ff' : '#ff6a6a'; ctx.fillRect(x, y, w * v, 4); ctx.restore(); }
+  return r; }; }

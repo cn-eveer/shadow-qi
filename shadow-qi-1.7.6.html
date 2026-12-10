@@ -657,7 +657,9 @@ body.mobile.hasbar .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(
           ><button data-tab="paladin">Aldric</button
           ><button data-tab="gunman">Jesse</button
           ><button data-tab="kappa">Kappa</button
-          ><button data-tab="salary">Tanaka</button>
+          ><button data-tab="salary">Tanaka</button
+          ><button data-tab="kagu">Kagutsuchi</button
+          ><button data-tab="mirai">Mirai</button>
         </div>
         <div class="dbody">
           <section class="info" id="info"></section>
@@ -1950,6 +1952,210 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>・大コアキャノン <small>Lv3超必殺技（3ゲージ・アーマー中）：腹から出る太い白金のビーム。溜めが長く、ガード可能。</small></td><td class="cmd">→ → + U + J</td></tr>
         </tbody>
       </table></div>
+    </article>
+`);
+
+</script>
+    <script>
+'use strict';
+// Move list: Kagutsuchi, in English and then Japanese (shown in the ⚙ Settings drawer and used for the training move card).
+// Loaded before the game scripts; it fills the empty <section id="info"> in index.html.
+// Generated from the move table in js/new-fighters.js: names, heights, startup (発生), guard and hit advantage.
+document.getElementById('info').insertAdjacentHTML('beforeend', `
+    <article class="card kagu" data-tab="kagu" data-lang="en">
+      <h2>KAGUTSUCHI<span>Wandering Samurai</span></h2>
+      <p class="blurb">A plain, formal swordsman with a katana and fire. The blade stays sheathed for U, J and K and comes out for I and every technique; P + K sets the blade burning for ten seconds: every blow that lands leaves them burning for 3 seconds (1 HP every 0.3 s, never lethal).</p>
+      <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>Pommel Strike<small>High. 8F · 0 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Shin Kick<small>Mid. 7F · −1 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Drawing Slash<small>Mid. 11F · −7 guarded · +3 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Front Kick<small>Mid. 9F · −3 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Low Pommel<small>Low. 9F · −5 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Low Cut<small>Low. 10F · −7 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Rising Slash<small>High. 13F · −11 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Ankle Sweep<small>Low. 9F · −11 guarded · +5 on hit.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Air Pommel<small>Mid. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
+          <tr><td>Air Kick<small>Mid. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
+          <tr><td>Air Slash<small>Mid. 11F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
+          <tr><td>Air Heel Drop<small>Mid. 12F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
+          <tr><td>Flame Runner<small>Mid. 22F · travels 380 px · +2 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Spark Draw<small>Mid. 22F · moves about 260 px · −14 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Blaze Combo<small>Mid. 2 hits. 16F · moves about 120 px · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Sliding Cut<small>Low. 18F · moves about 220 px · −14 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Rising Flame<small>High. 14F · −22 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Return Flame<small>Mid. 6F.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Flame Wheel<small>Mid. 2 hits. 14F · −14 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Back Heel Flame<small>Mid. 16F · moves about 100 px · −10 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Moon Leap Cut<small>Mid. 2 hits. 22F · moves about 110 px · −16 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Falling Flame<small>Mid. 2 hits. 11F · −8 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Heel Wheel<small>Mid. 2 hits. 15F · −5 guarded · bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr class="super"><td>Lv2: Fire of Kagutsuchi (2 bars)<small>5 hits. 7F · moves about 200 px · −20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv1: Descent of Kagutsuchi (1 bar)<small>Power-up. The gathering is long and unguarded (about 48F): a hit stops it. Lasts 10 seconds.</small></td><td class="cmd">Punch + Kick</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Strings</h3>
+      <p class="note">Press the next button while the previous hit is still coming out. On hit they always connect; guarded, the numbers are for the last hit.</p>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>Pommel and Rising Cut<small>Pommel Strike › Rising Cut. High. 2 hits. 8F · −10 guarded · launches.</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Kick Combination<small>Shin Kick › Front Kick. Mid. 2 hits. 7F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>Double Slash<small>Drawing Slash › Return Slash. Mid. 2 hits. 11F · −12 guarded · knockdown.</small></td><td class="cmd">I, I</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars.</p>
+      <p class="note"><b>Cancels.</b> U, J, I, K, ↓ + U and ↓ + J cancel into any technique (on hit or guard) or a super (on hit). Jump attacks cancel into an air technique on hit.</p>
+      <p class="note"><b>Highs and crouching.</b> High normals and strings pass over a crouching fighter; techniques and supers can’t be ducked.</p>
+    </article>
+
+    <article class="card kagu" data-tab="kagu" data-lang="ja" hidden>
+      <h2>カグヅチ<span>流浪の侍</span></h2>
+      <p class="blurb">質素で礼儀正しい、刀と炎の剣士。U・J・Kでは刀を抜かず、Iと必殺技で抜刀する。P+Kで10秒間、刃が燃え、当たった相手を3秒間炎上させる（0.3秒ごとに1ダメージ・倒しきらない）。</p>
+      <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>柄打ち<small>上段。発生8F · ガード時0 · ヒット時+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>すね蹴り<small>中段。発生7F · ガード時−1 · ヒット時+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>抜刀の大振り<small>中段。発生11F · ガード時−7 · ヒット時+3。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>蹴り<small>中段。発生9F · ガード時−3 · ヒット時+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>下段柄打ち<small>下段。発生9F · ガード時−5 · ヒット時+3。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>下段斬り<small>下段。発生10F · ガード時−7 · ヒット時+3。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>斬り上げ<small>上段。発生13F · ガード時−11 · 打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>足払い<small>下段。発生9F · ガード時−11 · ヒット時+5。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>空中柄打ち<small>中段。発生8F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 U</td></tr>
+          <tr><td>空中蹴り<small>中段。発生8F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 J</td></tr>
+          <tr><td>空中斬り<small>中段。発生11F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
+          <tr><td>空中かかと落とし<small>中段。発生12F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
+          <tr><td>火走り<small>中段。発生22F · 射程380px · ガード時+2 · ヒット時+6。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>火花（居合）<small>中段。発生22F · 約260px進む · ガード時−14 · ダウン。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>烈火の連斬<small>中段。2ヒット。発生16F · 約120px進む · ガード時−12 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>滑り斬り<small>下段。発生18F · 約220px進む · ガード時−14 · ダウン。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>昇り火<small>上段。発生14F · ガード時−22 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>返し火<small>中段。発生6F。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>火炎車<small>中段。2ヒット。発生14F · ガード時−14 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>後ろ火かかと<small>中段。発生16F · 約100px進む · ガード時−10 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>月跳び斬り<small>中段。2ヒット。発生22F · 約110px進む · ガード時−16 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>降り火<small>中段。2ヒット。発生11F · ガード時−8 · ダウン。</small></td><td class="cmd">空中 → → + I</td></tr>
+          <tr><td>輪かかと<small>中段。2ヒット。発生15F · ガード時−5 · バウンド。</small></td><td class="cmd">空中 ← ← + K</td></tr>
+          <tr class="super"><td>Lv2: 火之迦具土（2ゲージ）<small>5ヒット。発生7F · 約200px進む · ガード時−20 · ダウン。</small></td><td class="cmd">← ← + パンチ+キック</td></tr>
+          <tr class="super"><td>迦具土降ろし（1ゲージ）<small>パワーアップ。ためは長く無防備（約48F）で、被弾で中断される。10秒間、攻撃のたびに追加の効果。</small></td><td class="cmd">パンチ+キック</td></tr>
+        </tbody>
+      </table></div>
+      <h3>連続技</h3>
+      <p class="note">前の攻撃が出ている間に次のボタンを押す。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>柄打ち・昇り斬り<small>柄打ち › 昇り斬り. 上段。2ヒット。発生8F · ガード時−10 · 打ち上げ。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>蹴り連携<small>すね蹴り › 蹴り. 中段。2ヒット。発生7F · ガード時−12 · ダウン。</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>二連斬り<small>抜刀の大振り › 返し斬り. 中段。2ヒット。発生11F · ガード時−12 · ダウン。</small></td><td class="cmd">I, I</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技は本数分を消費。</p>
+      <p class="note"><b>キャンセル。</b> U・J・I・K・↓+U・↓+Jは必殺技（ヒット・ガード）か超必殺技（ヒット）へキャンセルできる。ジャンプ攻撃は空中必殺技へ。</p>
+      <p class="note"><b>上段としゃがみ。</b> 上段の通常技と連続技はしゃがんだ相手の上を空振りする。必殺技と超必殺技はしゃがんでもかわせない。</p>
+    </article>
+`);
+
+</script>
+    <script>
+'use strict';
+// Move list: Mirai, in English and then Japanese (shown in the ⚙ Settings drawer and used for the training move card).
+// Loaded before the game scripts; it fills the empty <section id="info"> in index.html.
+// Generated from the move table in js/new-fighters.js: names, heights, startup (発生), guard and hit advantage.
+document.getElementById('info').insertAdjacentHTML('beforeend', `
+    <article class="card mirai" data-tab="mirai" data-lang="en">
+      <h2>MIRAI<span>Gadget Girl</span></h2>
+      <p class="blurb">A kid otaku girl with gadget gauntlets and jet boots. Wind and shots from the arms, kicks from the boots. She can steer in the air and air-dash (double-tap → → or ← ← in the air; 25 battery, once per jump). Steering drains the battery, the floor recharges it. She takes about 18% more damage (850 HP). P + K is Full Boost for ten seconds: unlimited battery and air dashes, +10% damage.</p>
+      <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>Gauntlet Jab<small>High. 6F · 0 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Quick Boot<small>Mid. 5F · −1 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Charge Shot<small>Mid. 9F · −7 guarded · +3 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Jet Boot<small>Mid. 7F · −3 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Low Jab<small>Low. 7F · −5 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Low Boot<small>Low. 8F · −7 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Upward Blast<small>High. 11F · −11 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Slide Boot<small>Low. 7F · −11 guarded · +5 on hit.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Air Jab<small>Mid. 6F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
+          <tr><td>Air Boot<small>Mid. 6F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
+          <tr><td>Air Charge<small>Mid. 9F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
+          <tr><td>Air Jet Boot<small>Mid. 10F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
+          <tr><td>Micro Missile<small>Mid. 18F · travels 400 px · +2 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Air Cannon<small>Mid. 14F · travels 420 px · −4 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Gadget Barrage<small>Mid. 3 hits. 12F · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Jet Kick<small>Mid. 14F · moves about 340 px · −12 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Tornado Upper<small>High. 12F · −22 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Wind Wall<small>Mid. 6F.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Typhoon Ball<small>Mid. 26F · travels 350 px · +6 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Backstep Boost<small>Mid. 16F · moves about 140 px · −10 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Windmill Kick<small>Mid. 2 hits. 16F · −16 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Air Dash Punch<small>Mid. 2 hits. 9F · −8 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Jet Flip Kick<small>Mid. 2 hits. 15F · −5 guarded · bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr class="super"><td>Lv2: Hyper Typhoon Cannon (2 bars)<small>5 hits. 7F · moves about 160 px · −20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv1: Full Boost (1 bar)<small>Power-up. The gathering is long and unguarded (about 48F): a hit stops it. Lasts 10 seconds.</small></td><td class="cmd">Punch + Kick</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Strings</h3>
+      <p class="note">Press the next button while the previous hit is still coming out. On hit they always connect; guarded, the numbers are for the last hit.</p>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>Jab and Upward Blast<small>Gauntlet Jab › Upward Blast. High. 2 hits. 6F · −10 guarded · launches.</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Boot Combination<small>Quick Boot › Jet Boot. Mid. 2 hits. 5F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>Triple Jab<small>Gauntlet Jab › Gauntlet Jab 2 › Gauntlet Burst. High. 3 hits. 6F · −9 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars.</p>
+      <p class="note"><b>Cancels.</b> U, J, I, K, ↓ + U and ↓ + J cancel into any technique (on hit or guard) or a super (on hit). Jump attacks cancel into an air technique on hit.</p>
+      <p class="note"><b>Highs and crouching.</b> High normals and strings pass over a crouching fighter; techniques and supers can’t be ducked.</p>
+    </article>
+
+    <article class="card mirai" data-tab="mirai" data-lang="ja" hidden>
+      <h2>ミライ<span>ガジェット少女</span></h2>
+      <p class="blurb">腕とブーツにガジェットを付けたオタクの少女。腕から風と弾、ブーツで蹴り。空中で動きを操作でき、エアダッシュ（空中で→→か←←・電池25・1ジャンプに1回）もできる。動かすと電池が減り、地面で回復する。体力は850相当（受けるダメージ約1.18倍）。P+Kで10秒間「フルブースト」：電池・エアダッシュ無制限、ダメージ1割増し。</p>
+      <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>ガントレット<small>上段。発生6F · ガード時0 · ヒット時+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>すばやいブーツ<small>中段。発生5F · ガード時−1 · ヒット時+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>チャージ弾<small>中段。発生9F · ガード時−7 · ヒット時+3。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>ジェットブーツ<small>中段。発生7F · ガード時−3 · ヒット時+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>下段ジャブ<small>下段。発生7F · ガード時−5 · ヒット時+3。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>下段ブーツ<small>下段。発生8F · ガード時−7 · ヒット時+3。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>突き上げ弾<small>上段。発生11F · ガード時−11 · 打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>スライディング<small>下段。発生7F · ガード時−11 · ヒット時+5。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>空中ジャブ<small>中段。発生6F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 U</td></tr>
+          <tr><td>空中ブーツ<small>中段。発生6F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 J</td></tr>
+          <tr><td>空中チャージ<small>中段。発生9F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
+          <tr><td>空中ジェットブーツ<small>中段。発生10F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
+          <tr><td>マイクロミサイル<small>中段。発生18F · 射程400px · ガード時+2 · ヒット時+6。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>エアキャノン<small>中段。発生14F · 射程420px · ガード時−4 · ダウン。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ガジェット連射<small>中段。3ヒット。発生12F · ガード時−12 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>ジェットキック<small>中段。発生14F · 約340px進む · ガード時−12 · ダウン。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>竜巻アッパー<small>上段。発生12F · ガード時−22 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>風の壁<small>中段。発生6F。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>台風弾<small>中段。発生26F · 射程350px · ガード時+6 · スタン。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>バックブースト<small>中段。発生16F · 約140px進む · ガード時−10 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>風車キック<small>中段。2ヒット。発生16F · ガード時−16 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>空中ダッシュパンチ<small>中段。2ヒット。発生9F · ガード時−8 · ダウン。</small></td><td class="cmd">空中 → → + I</td></tr>
+          <tr><td>ジェット宙返り蹴り<small>中段。2ヒット。発生15F · ガード時−5 · バウンド。</small></td><td class="cmd">空中 ← ← + K</td></tr>
+          <tr class="super"><td>Lv2: ハイパー台風キャノン（2ゲージ）<small>5ヒット。発生7F · 約160px進む · ガード時−20 · ダウン。</small></td><td class="cmd">← ← + パンチ+キック</td></tr>
+          <tr class="super"><td>フルブースト（1ゲージ）<small>パワーアップ。ためは長く無防備（約48F）で、被弾で中断される。10秒間、攻撃のたびに追加の効果。</small></td><td class="cmd">パンチ+キック</td></tr>
+        </tbody>
+      </table></div>
+      <h3>連続技</h3>
+      <p class="note">前の攻撃が出ている間に次のボタンを押す。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>ジャブ・突き上げ弾<small>ガントレット › 突き上げ弾. 上段。2ヒット。発生6F · ガード時−10 · 打ち上げ。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>ブーツ連携<small>すばやいブーツ › ジェットブーツ. 中段。2ヒット。発生5F · ガード時−12 · ダウン。</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>三連ジャブ<small>ガントレット › ガントレット二 › ガントレット連射. 上段。3ヒット。発生6F · ガード時−9 · ダウン。</small></td><td class="cmd">U, U, U</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技は本数分を消費。</p>
+      <p class="note"><b>キャンセル。</b> U・J・I・K・↓+U・↓+Jは必殺技（ヒット・ガード）か超必殺技（ヒット）へキャンセルできる。ジャンプ攻撃は空中必殺技へ。</p>
+      <p class="note"><b>上段としゃがみ。</b> 上段の通常技と連続技はしゃがんだ相手の上を空振りする。必殺技と超必殺技はしゃがんでもかわせない。</p>
     </article>
 `);
 
@@ -5875,7 +6081,7 @@ function drawDemo() {
     <script>
 'use strict';
 /* ================= game state ================= */
-const ALL_CHARS = ['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist'];
+const ALL_CHARS = ['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist', 'kagu', 'mirai'];
 // the fighters after Lyra are hidden for now (not yet reworked): not in the pickers, the move-list tabs, the online picker or the opening. Their code stays; delete one from this set to bring them back.
 const HIDDEN_CHARS = new Set([]); // (Hohen is selectable on the 1.6.10 branch so he can be checked)
 const CHAR_ORDER = ALL_CHARS.filter(k => !HIDDEN_CHARS.has(k));
@@ -15900,6 +16106,458 @@ if (!SPEC_DATA.staff.some(r => r.c === '← → + I')) SPEC_DATA.staff.push({ c:
 </script>
     <script>
 'use strict';
+/* ================= Kagutsuchi (カグヅチ) and Mirai (ミライ) =================
+   Two new fighters built on the frame-data engine (spec-engine.js) like Kuro, Tetsu and Mei: every number is in a SPEC_DATA row, every animation in SPEC_CFG.
+   This file is loaded just before spec-engine.js, which then builds both of them with the others. Their drawing is in new-draw.js.
+   Kagutsuchi: a plain, formal wandering swordsman (rurouni). The katana stays sheathed until a blade move; fire runs along it.
+     P + K  迦具土降ろし (1 bar, 10 s): the blade burns — every blow adds a burn; the flame follows each cut.
+   Mirai: a kid otaku girl in a cat-ear hoodie, with gadget gauntlets and jet boots. Wind. She steers in the air (like Mei) and has a battery that fuels jets.
+     P + K  フルブースト (1 bar, 10 s): the boots stay lit and every move comes out faster.                                                               */
+const NF = {
+  shade: (hex, d) => { const v = parseInt(hex.slice(1), 16), c = x => Math.max(0, Math.min(255, x)); return '#' + ((1 << 24) | (c((v >> 16) + d) << 16) | (c(((v >> 8) & 255) + d) << 8) | c((v & 255) + d)).toString(16).slice(1); },
+  hexA: (hex, a) => { const v = parseInt(hex.slice(1), 16); return `rgba(${v >> 16},${(v >> 8) & 255},${v & 255},${a})`; },
+};
+// a hit of a row: [name, height, 発生 su, 持続 ac, 硬直 rc, 硬直差 on guard g, 硬直差 on hit ht, area [near, far, bottom, top], damage dm, extras (st step-in, cx cancel, tr travel, ...)]
+const NH = (l, h, su, ac, rc, g, ht, a, dm, x) => ({ l, h, su, ac, rc, g, ht, a, dm, ...(x || {}) });
+// a later hit of a sequence (su counted from the previous hit): no 硬直 until the last
+const NS = (l, h, su, ac, a, dm, x) => ({ l, h, su, ac, a, dm, ...(x || {}) });
+
+/* ---------------------------------------------------------------- poses ---------------------------------------------------------------- */
+Object.assign(POSES, {
+  // ---- Kagutsuchi: the hand rests on the sheathed sword's hilt; blade moves draw it ----
+  kgIdle: P(3, 32,118, 14,112, 12,2, -14,-6),
+  kgCrouch: P(40, 60,140, 40,130, ...CL),
+  kgU: P(18, 90,92, 14,112, 26,6, -30,-12), kgUW: P(8, 20,125, 14,112, 18,4, -22,-10),
+  kgI: P(32, 75,78, 60,72, 44,10, -34,-16), kgIW: P(-10, 150,168, 125,150, 14,2, -26,-14),
+  kgJ: P(10, 40,125, 15,115, 80,76, -8,-4), kgJW: P(-5, 40,125, 15,115, 75,-30, -8,-4),
+  kgK: P(-15, 40,120, 10,110, 92,90, -8,-4), kgKW: P(-5, 40,125, 15,115, 75,-30, -8,-4),
+  kgdU: P(40, 80,100, 40,130, ...CL), kgdI: P(10, 160,172, 125,150, ...CL), kgdJ: P(30, 60,140, 40,130, 60,95, 20,-90), kgdK: P(45, 20,10, 40,20, 65,92, 0,-90),
+  kgIai: P(24, 42,112, 20,105, 62,14, -38,-16), kgIaiCut: P(30, 90,92, 30,102, 66,16, -42,-18), kgIaiEnd: P(14, 70,96, 22,104, 40,10, -30,-14),
+  kgRiseW: P(40, 20,90, 20,100, 85,25, -20,-40), kgRise: P(-8, 168,172, 120,150, 70,8, -14,-10),
+  kgDrop: P(36, 70,72, 62,70, 48,8, -30,-50), kgDropW: P(-6, 165,172, 125,150, 60,10, 30,-25),
+  kgAirI: P(36, 70,72, 62,70, 48,8, -30,-50), kgAirK: P(-15, 40,120, 10,110, 95,92, -8,-4),
+  kgSpinW: P(10, 30,120, -30,60, 30,10, -35,-20), kgSpin: P(28, 88,90, 70,88, 38,8, -34,-14),
+  kgParry: P(0, 62,82, 40,78, 22,5, -26,-12), kgParryCut: P(30, 100,100, 30,102, 66,16, -42,-18),
+  kgSup1: P(14, 40,112, 20,106, 40,8, -34,-14), kgSup2: P(-6, 170,176, 150,170, 20,0, -30,-10), kgSup3: P(40, 70,70, 62,70, 50,10, -34,-10),
+  kgPower: P(-6, 172,178, 150,170, 20,0, -30,-10), kgWin: P(6, 60,100, 20,106, 14,2, -14,-6),
+  // ---- Mirai: gauntlets out, boots jetting ----
+  mrIdle: P(6, 40,125, 24,112, 14,4, -22,-8), mrCrouch: P(40, 60,140, 40,130, ...CL),
+  mrU: P(16, 90,90, 24,112, 26,6, -30,-12), mrUW: P(10, 30,128, 24,112, 18,4, -26,-10),
+  mrI: P(24, 90,92, 86,90, 34,8, -36,-16), mrIW: P(-4, 20,150, 20,150, 22,4, -28,-12),
+  mrJ: P(5, 40,125, 15,115, 90,60, -8,-4), mrJW: P(-5, 40,125, 15,115, 75,-30, -8,-4),
+  mrK: P(-15, 40,120, 10,110, 95,92, -8,-4), mrKW: P(-5, 40,125, 15,115, 75,-30, -8,-4),
+  mrdU: P(40, 80,100, 40,130, ...CL), mrdI: P(8, 150,170, 30,120, ...CL), mrdJ: P(30, 60,140, 40,130, 60,95, 20,-90), mrdK: P(45, 20,10, 40,20, 65,92, 0,-90),
+  mrCannon: P(18, 88,90, 84,88, 26,6, -30,-12), mrCannonW: P(0, 30,140, 30,138, 18,4, -28,-12),
+  mrJet: P(-60, 130,120, 120,110, 104,100, 80,70), mrJetW: P(-6, 110,110, 100,100, 30,20, -10,-30),
+  mrUpper: P(-8, 168,172, 120,150, 70,8, -14,-10), mrUpperW: P(40, 20,90, 20,100, 85,25, -20,-40),
+  mrSpinW: P(10, 30,120, -30,60, 30,10, -35,-20), mrSpin: P(-32, -45,10, 65,100, 106,96, -16,-6),
+  mrParry: P(2, 70,70, 60,64, 20,4, -28,-12), mrParryShot: P(30, 88,90, 80,86, 40,14, -36,-16),
+  mrAirP: P(30, 88,90, 80,86, 40,14, -36,-16), mrAirK: P(-15, 40,120, 10,110, 95,92, -8,-4),
+  mrSup1: P(0, 120,150, 120,150, 14,2, -22,-8), mrSup2: P(-8, 172,176, 170,174, 14,2, -22,-8), mrSup3: P(26, 88,90, 86,90, 36,10, -36,-16),
+  mrPower: P(-8, 172,176, 170,174, 14,2, -22,-8), mrWin: P(4, 168,172, 30,120, 14,4, -22,-8),
+});
+
+/* ---------------------------------------------------------------- the fighters ---------------------------------------------------------------- */
+CHARS.kagu = {
+  name: 'KAGUTSUCHI', title: 'Wandering Samurai', nameJa: 'カグヅチ', titleJa: '流浪の侍', dmgMul: 1, scale: 1.02, walk: 2.9, back: 2.3, jumpX: 3.8, jumpV: 18, jugDmg: 1,
+  pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.66, auraCol: '255,140,60', fxCol: '255,150,70',
+  sp: {}, spBF: {}, sup: null,
+  colors: { kimono: '#3d4d72', hakama: '#6c717c', obi: '#2b2b33', hair: '#2a1a14', trim: '#d9633a', flame: '#ff7a2e', saya: '#241a14', skin: '#e6c19b', tabi: '#ece6da' },
+  meterCol: ['#e0572e', '#ffd08a'], bannerCol: 'rgba(200,70,30,.9)', idle: 'kgIdle', chargePose: 'kgPower', winPose: 'kgWin', atkCD: 8, recoverT: 9, hitFx: 'star',
+};
+Object.assign(CHARS.kagu, { altColors: { ...CHARS.kagu.colors, kimono: '#6a2d2d', hakama: '#2f3340', obi: '#d8c9a0', trim: '#9ad0ff', flame: '#6ab8ff', haori: '#1e1f27' } });
+CHARS.mirai = {
+  name: 'MIRAI', title: 'Gadget Girl', nameJa: 'ミライ', titleJa: 'ガジェット少女', dmgMul: 1, scale: 0.92, walk: 3.5, back: 3.0, jumpX: 4.6, jumpV: 19, jugDmg: 1, airSteer: true,
+  pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.7, auraCol: '88,224,255', fxCol: '120,230,255',
+  sp: {}, spBF: {}, sup: null,
+  colors: { top: '#f0a8c8', bottom: '#3a3f6a', hair: '#5a3a8a', boot: '#e8eef7', glow: '#58e0ff', accent: '#ffe066', pack: '#2c3050', skin: '#f6d2b8', gauntlet: '#bcd0e6' },
+  meterCol: ['#33b8e8', '#d4f6ff'], bannerCol: 'rgba(40,150,200,.9)', idle: 'mrIdle', chargePose: 'mrPower', winPose: 'mrWin', atkCD: 7, recoverT: 8, hitFx: 'star',
+};
+Object.assign(CHARS.mirai, { altColors: { ...CHARS.mirai.colors, top: '#7b5cff', bottom: '#ff7ac8', hair: '#ffd04a', glow: '#ff8cf0', accent: '#58e0ff' } });
+CHARS.kagu.key = 'kagu'; CHARS.mirai.key = 'mirai';
+GHOST_TINT.kagu = new Proxy({}, { get: () => '#ffb27a' }); GHOST_TINT.mirai = new Proxy({}, { get: () => '#9fefff' });
+DEMO_VS.kagu = 'ninja'; DEMO_VS.mirai = 'ninja';
+
+/* ---------------------------------------------------------------- Kagutsuchi: the move table ---------------------------------------------------------------- */
+SPEC_DATA.kagu = [
+  // normals (the 1.7.1 numbers: U 17 · I 35 · J 22 · K 42)
+  { c: 'U', nm: 'Pommel Strike', hits: [NH('Pommel Strike', 'high', 8, 2, 6, 0, 2, [46, 78, 92, 112], 17, { st: 12, cx: 'tech' })] },
+  { c: 'J', nm: 'Shin Kick', hits: [NH('Shin Kick', 'mid', 7, 3, 7, -1, 2, [42, 84, 40, 76], 22, { st: 8, cx: 'tech' })] },
+  { c: 'I', nm: 'Drawing Slash', hits: [NH('Drawing Slash', 'mid', 11, 4, 14, -7, 3, [55, 135, 86, 122], 35, { st: 10, cx: 'tech' })] },
+  { c: 'K', nm: 'Front Kick', hits: [NH('Front Kick', 'mid', 9, 4, 13, -3, 4, [44, 100, 50, 100], 42, { st: 14, cx: 'tech' })] },
+  { c: '↓ + U', nm: 'Low Pommel', hits: [NH('Low Pommel', 'low', 9, 2, 7, -5, 3, [50, 78, 10, 28], 15, { st: 10, cx: 'tech' })] },
+  { c: '↓ + J', nm: 'Low Cut', hits: [NH('Low Cut', 'low', 10, 3, 9, -7, 3, [45, 95, 6, 24], 20, { st: 12, cx: 'tech' })] },
+  { c: '↓ + I', nm: 'Rising Slash', hits: [NH('Rising Slash', 'high', 13, 6, 18, -11, 'hit:launch', [28, 70, 90, 160], 40, { st: 12, cx: 'super' })] },
+  { c: '↓ + K', nm: 'Ankle Sweep', hits: [NH('Ankle Sweep', 'low', 9, 4, 14, -11, 5, [50, 110, 0, 22], 30, { st: 14 })] },
+  // jump attacks
+  { c: '(in air) U', nm: 'Air Pommel', hits: [NH('Air Pommel', 'mid', 8, 10, 4, 2, 10, [40, 75, 59, 75], 15, { aa: [40, 75, 42, 58], st: 0, cx: 'air', air: 36, ar: 6 })] },
+  { c: '(in air) J', nm: 'Air Kick', hits: [NH('Air Kick', 'mid', 8, 12, 4, 2, 10, [30, 64, 56, 72], 15, { aa: [30, 64, 42, 58], st: 0, cx: 'air', air: 50, ar: 7 })] },
+  { c: '(in air) I', nm: 'Air Slash', hits: [NH('Air Slash', 'mid', 11, 8, 4, 5, 12, [33, 105, 52, 70], 28, { aa: [33, 105, 41, 59], st: 0, cx: 'air', air: 34, ar: 10 })] },
+  { c: '(in air) K', nm: 'Air Heel Drop', hits: [NH('Air Heel Drop', 'mid', 12, 8, 4, 6, 14, [28, 85, 54, 70], 30, { aa: [28, 85, 42, 58], st: 0, cx: 'air', air: 30, ar: 12 })] },
+  // strings
+  { c: 'U, I', nm: 'Pommel and Rising Cut', hits: [NH('Pommel Strike', 'high', 8, 2, null, null, null, [46, 78, 92, 112], 12, { st: 12, cx: 'tech' }), NH('Rising Cut', 'high', 15, 5, 24, -10, 'hit:launch', [30, 75, 95, 150], 38, { st: 8 })] },
+  { c: 'J, K', nm: 'Kick Combination', hits: [NH('Shin Kick', 'mid', 7, 3, null, null, null, [42, 84, 40, 76], 12, { st: 8, cx: 'tech' }), NH('Front Kick', 'mid', 14, 4, 20, -12, 'hit:kd', [44, 100, 50, 100], 36, { st: 12 })] },
+  { c: 'I, I', nm: 'Double Slash', hits: [NH('Drawing Slash', 'mid', 11, 4, null, null, null, [55, 135, 86, 122], 22, { st: 10, cx: 'tech' }), NH('Return Slash', 'mid', 15, 5, 20, -12, 'hit:kd', [55, 140, 70, 122], 40, { st: 6 })] },
+  // techniques
+  { c: '← → + U', nm: 'Flame Runner', hits: [NH('Flame Runner', 'mid', 22, 3, 21, 2, 6, null, 33, { p: 380 })] },
+  { c: '→ → + U', nm: 'Spark Draw', hits: [NH('Spark Draw', 'mid', 22, 6, 26, -14, 'hit:kd', [20, 130, 70, 120], 55, { tr: 260 })] },
+  { c: '→ → + I', nm: 'Blaze Combo', hits: [NS('Blaze Cut 1', 'mid', 16, 3, [40, 120, 80, 120], 22, { tr: 120 }), NH('Blaze Cut 2', 'mid', 10, 4, 22, -12, 'hit:kd', [40, 125, 60, 125], 38)] },
+  { c: '→ → + J', nm: 'Sliding Cut', hits: [NH('Sliding Cut', 'low', 18, 8, 22, -14, 'hit:kd', [20, 110, 0, 30], 46, { tr: 220 })] },
+  { c: '→ → + K', nm: 'Rising Flame', hits: [NH('Rising Flame', 'high', 14, 9, 28, -22, 'hit:launch', [25, 95, 60, 190], 60, { tr: 60 })] },
+  { c: '← ← + U', nm: 'Return Flame', hits: [NH('Return Stance', null, 6, 24, 26, null, null, null, 0), NS('Return Flame', 'mid', 5, 5, [30, 110, 70, 125], 40, { })] },
+  { c: '← ← + I', nm: 'Flame Wheel', hits: [NS('Flame Wheel 1', 'mid', 14, 4, [10, 120, 70, 125], 24, { tr: 40 }), NH('Flame Wheel 2', 'mid', 8, 5, 24, -14, 'hit:kd', [10, 125, 70, 125], 36)] },
+  { c: '← ← + J', nm: 'Back Heel Flame', hits: [NH('Back Heel Flame', 'mid', 16, 5, 20, -10, 'hit:kd', [20, 100, 40, 100], 44, { tr: 100 })] },
+  { c: '← ← + K', nm: 'Moon Leap Cut', hits: [NS('Moon Leap', 'mid', 22, 8, [25, 85, 50, 120], 26, { tr: 110 }), NH('Moon Cut', 'high', 10, 7, 26, -16, 'hit:launch', [25, 95, 50, 150], 46)] },
+  { c: '(in air) → → + I', nm: 'Falling Flame', hits: [NS('Falling Flame (drop)', 'mid', 11, 14, [30, 90, 40, 80], 30, { air: 110, tr: 60 }), NH('Falling Flame', 'mid', 6, 9, 12, -8, 'hit:down', [30, 95, 40, 90], 40)] },
+  { c: '(in air) ← ← + K', nm: 'Heel Wheel', hits: [NS('Heel Wheel (arc)', 'mid', 15, 11, [20, 80, 40, 100], 28, { air: 120, tr: 100 }), NH('Heel Wheel', 'mid', 4, 11, 15, -5, 'hit:bounce', [30, 85, 40, 80], 35, { cx: 'airsuper' })] },
+  // supers: Lv2 (← ← + P + K, two bars)
+  { c: '← ← + Punch + Kick', nm: 'Lv2 Super: Fire of Kagutsuchi', hits: [NS('Flame Cut 1', null, 7, 7, [40, 120, 40, 125], 41, { tr: 200 }), NS('Flame Cut 2', null, 12, 7, [40, 125, 40, 125], 41), NS('Flame Cut 3', null, 12, 7, [40, 125, 40, 125], 41), NS('Flame Cut 4', null, 12, 7, [40, 130, 40, 125], 41), NH('Kagutsuchi, Descending', null, 12, 7, 30, -20, 'hit:down', [40, 135, 40, 125], 82)] },
+  { c: 'Punch + Kick', nm: 'Descent of Kagutsuchi (power-up)', hits: [NH('Burning Blade', null, 10, 8, 31, -24, 'hit:down · power-up', [50, 110, 80, 120], 40)] },
+];
+
+/* ---------------------------------------------------------------- Mirai: the move table ---------------------------------------------------------------- */
+SPEC_DATA.mirai = [
+  { c: 'U', nm: 'Gauntlet Jab', hits: [NH('Gauntlet Jab', 'high', 6, 2, 6, 0, 2, [46, 80, 92, 112], 17, { st: 12, cx: 'tech' })] },
+  { c: 'J', nm: 'Quick Boot', hits: [NH('Quick Boot', 'mid', 5, 3, 6, -1, 2, [42, 82, 40, 76], 22, { st: 8, cx: 'tech' })] },
+  { c: 'I', nm: 'Charge Shot', hits: [NH('Charge Shot', 'mid', 9, 4, 13, -7, 3, [50, 135, 84, 120], 35, { st: 8, cx: 'tech' })] },
+  { c: 'K', nm: 'Jet Boot', hits: [NH('Jet Boot', 'mid', 7, 4, 12, -3, 4, [44, 100, 50, 100], 42, { st: 14, cx: 'tech' })] },
+  { c: '↓ + U', nm: 'Low Jab', hits: [NH('Low Jab', 'low', 7, 2, 6, -5, 3, [50, 80, 10, 28], 15, { st: 10, cx: 'tech' })] },
+  { c: '↓ + J', nm: 'Low Boot', hits: [NH('Low Boot', 'low', 8, 3, 8, -7, 3, [45, 92, 6, 24], 20, { st: 12, cx: 'tech' })] },
+  { c: '↓ + I', nm: 'Upward Blast', hits: [NH('Upward Blast', 'high', 11, 6, 16, -11, 'hit:launch', [26, 66, 90, 165], 40, { st: 10, cx: 'super' })] },
+  { c: '↓ + K', nm: 'Slide Boot', hits: [NH('Slide Boot', 'low', 7, 4, 13, -11, 5, [50, 110, 0, 22], 30, { st: 14 })] },
+  { c: '(in air) U', nm: 'Air Jab', hits: [NH('Air Jab', 'mid', 6, 10, 4, 2, 10, [40, 75, 59, 75], 15, { aa: [40, 75, 42, 58], st: 0, cx: 'air', air: 36, ar: 6 })] },
+  { c: '(in air) J', nm: 'Air Boot', hits: [NH('Air Boot', 'mid', 6, 12, 4, 2, 10, [30, 64, 56, 72], 15, { aa: [30, 64, 42, 58], st: 0, cx: 'air', air: 50, ar: 7 })] },
+  { c: '(in air) I', nm: 'Air Charge', hits: [NH('Air Charge', 'mid', 9, 8, 4, 5, 12, [33, 105, 52, 70], 28, { aa: [33, 105, 41, 59], st: 0, cx: 'air', air: 34, ar: 10 })] },
+  { c: '(in air) K', nm: 'Air Jet Boot', hits: [NH('Air Jet Boot', 'mid', 10, 8, 4, 6, 14, [28, 85, 54, 70], 30, { aa: [28, 85, 42, 58], st: 0, cx: 'air', air: 30, ar: 12 })] },
+  { c: 'U, I', nm: 'Jab and Upward Blast', hits: [NH('Gauntlet Jab', 'high', 6, 2, null, null, null, [46, 80, 92, 112], 12, { st: 12, cx: 'tech' }), NH('Upward Blast', 'high', 13, 5, 24, -10, 'hit:launch', [30, 70, 95, 150], 38, { st: 8 })] },
+  { c: 'J, K', nm: 'Boot Combination', hits: [NH('Quick Boot', 'mid', 5, 3, null, null, null, [42, 82, 40, 76], 12, { st: 8, cx: 'tech' }), NH('Jet Boot', 'mid', 12, 4, 20, -12, 'hit:kd', [44, 100, 50, 100], 36, { st: 12 })] },
+  { c: 'U, U, U', nm: 'Triple Jab', hits: [NH('Gauntlet Jab', 'high', 6, 2, null, null, null, [46, 80, 92, 112], 10, { st: 12, cx: 'tech' }), NH('Gauntlet Jab 2', 'high', 8, 2, null, null, null, [46, 80, 92, 112], 10, { st: 8 }), NH('Gauntlet Burst', 'high', 10, 3, 22, -9, 'hit:kd', [46, 110, 90, 118], 32, { st: 8 })] },
+  { c: '← → + U', nm: 'Micro Missile', hits: [NH('Micro Missile', 'mid', 18, 3, 19, 2, 6, null, 33, { p: 400 })] },
+  { c: '→ → + U', nm: 'Air Cannon', hits: [NH('Air Cannon', 'mid', 14, 3, 21, -4, 'hit:kd', null, 48, { p: 420 })] },
+  { c: '→ → + I', nm: 'Gadget Barrage', hits: [NS('Gadget Shot 1', 'mid', 12, 3, [40, 125, 80, 120], 14, { tr: 60 }), NS('Gadget Shot 2', 'mid', 7, 3, [40, 125, 80, 120], 14), NH('Gadget Shot 3', 'mid', 7, 4, 22, -12, 'hit:kd', [40, 130, 80, 120], 24)] },
+  { c: '→ → + J', nm: 'Jet Kick', hits: [NH('Jet Kick', 'mid', 14, 6, 22, -12, 'hit:kd', [10, 120, 20, 100], 50, { tr: 340 })] },
+  { c: '→ → + K', nm: 'Tornado Upper', hits: [NH('Tornado Upper', 'high', 12, 9, 28, -22, 'hit:launch', [25, 95, 60, 190], 58, { tr: 60 })] },
+  { c: '← ← + U', nm: 'Wind Wall', hits: [NH('Wind Wall Stance', null, 6, 24, 26, null, null, null, 0), NS('Wind Burst', 'mid', 5, 5, [20, 110, 50, 140], 38, { })] },
+  { c: '← ← + I', nm: 'Typhoon Ball', hits: [NH('Typhoon Ball', 'mid', 26, 8, 22, 6, 'hit:stun', null, 70, { p: 350 })] },
+  { c: '← ← + J', nm: 'Backstep Boost', hits: [NH('Backstep Boost', 'mid', 16, 6, 20, -10, 'hit:kd', [20, 100, 40, 100], 42, { tr: 140 })] },
+  { c: '← ← + K', nm: 'Windmill Kick', hits: [NS('Windmill Kick 1', 'mid', 16, 6, [20, 90, 40, 110], 24, { tr: 30 }), NH('Windmill Kick 2', 'mid', 8, 7, 26, -16, 'hit:launch', [20, 95, 40, 140], 42)] },
+  { c: '(in air) → → + I', nm: 'Air Dash Punch', hits: [NS('Air Dash Punch (dash)', 'mid', 9, 14, [30, 90, 40, 80], 30, { air: 110, tr: 90 }), NH('Air Dash Punch', 'mid', 6, 9, 12, -8, 'hit:down', [30, 100, 40, 90], 38)] },
+  { c: '(in air) ← ← + K', nm: 'Jet Flip Kick', hits: [NS('Jet Flip Kick (arc)', 'mid', 15, 11, [20, 80, 40, 100], 28, { air: 120, tr: 100 }), NH('Jet Flip Kick', 'mid', 4, 11, 15, -5, 'hit:bounce', [30, 85, 40, 80], 35, { cx: 'airsuper' })] },
+  { c: '← ← + Punch + Kick', nm: 'Lv2 Super: Hyper Typhoon Cannon', hits: [NS('Typhoon Shot 1', null, 7, 7, [40, 140, 40, 125], 40, { tr: 160 }), NS('Typhoon Shot 2', null, 12, 7, [40, 150, 40, 125], 40), NS('Typhoon Shot 3', null, 12, 7, [40, 160, 40, 125], 40), NS('Typhoon Shot 4', null, 12, 7, [40, 170, 40, 125], 40), NH('Hyper Typhoon Cannon', null, 12, 7, 30, -20, 'hit:down', [40, 190, 30, 130], 80)] },
+  { c: 'Punch + Kick', nm: 'Full Boost (power-up)', hits: [NH('Full Boost', null, 10, 8, 31, -24, 'hit:down · power-up', [50, 110, 80, 120], 40)] },
+];
+
+/* ---------------------------------------------------------------- how each is played ---------------------------------------------------------------- */
+SPEC_CFG.kagu = {
+  idle: 'kgIdle', crouch: 'kgCrouch', aura: '255,130,50', power: ['KAGUTSUCHI DESCENDS', '迦具土降ろし'],
+  normals: { U: { pose: 'kgU', wind: 'kgUW' }, J: { pose: 'kgJ', wind: 'kgJW' }, I: { pose: 'kgI', wind: 'kgIW' }, K: { pose: 'kgK', wind: 'kgKW' },
+    dU: { pose: 'kgdU', wind: 'cPunchW' }, dJ: { pose: 'kgdJ', wind: 'crouch' }, dI: { pose: 'kgdI', wind: 'kgRiseW' }, dK: { pose: 'kgdK', wind: 'crouch' } },
+  air: { p0: { pose: 'jPunch', poseA: 'jPunch', wind: 'jump' }, k0: { pose: 'jKick', poseA: 'jKick', wind: 'jump' }, p1: { pose: 'kgAirI', poseA: 'kgAirI', wind: 'kgDropW' }, k1: { pose: 'kgAirK', poseA: 'kgAirK', wind: 'jump' } },
+  strings: { 'U, I': ['kgS1'], 'J, K': ['kgS2'], 'I, I': ['kgS3'] },
+  stringPose: { kgS1: ['kgRiseW', 'kgRise'], kgS2: ['kgKW', 'kgK'], kgS3: ['kgIW', 'kgI'] },
+  tech: {
+    '← → + U': { id: 'kgFlame', slot: 'bf:lp', mode: 'shot' },
+    '→ → + U': { id: 'kgSpark', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'kgIai', dsp: 14, poses: ['kgIaiCut'], winds: ['kgIai'] },
+    '→ → + I': { id: 'kgBlaze', slot: 'fPH', mode: 'seq', go: 'step', poses: ['kgI', 'kgSpin'], winds: ['kgIW', 'kgSpinW'] },
+    '→ → + J': { id: 'kgSlide', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'kgdK', dsp: 14, poses: ['kgdK'], winds: ['crouch'] },
+    '→ → + K': { id: 'kgRise', slot: 'fKH', mode: 'seq', go: 'dash', goPose: 'kgRiseW', dsp: 9, poses: ['kgRise'], winds: ['kgRiseW'] },
+    '← ← + U': { id: 'kgParry', slot: 'bP', mode: 'parry', counter: 'kgCounter', base: 'pushParry', parryPose: 'kgParry', poses: ['kgParryCut'], winds: ['kgParry'] },
+    '← ← + I': { id: 'kgWheel', slot: 'bPH', mode: 'seq', go: 'step', poses: ['kgSpin', 'kgI'], winds: ['kgSpinW', 'kgIW'] },
+    '← ← + J': { id: 'kgHeel', slot: 'bK', mode: 'seq', go: 'backstep', poses: ['kgK'], winds: ['kgKW'] },
+    '← ← + K': { id: 'kgMoon', slot: 'bKH', mode: 'seq', go: 'leap', goPose: 'jump', poses: ['kgDrop', 'kgRise'], winds: ['kgDropW', 'kgRiseW'] },
+    '(in air) → → + I': { id: 'kgFall', mode: 'seq', go: 'air', air: 'drop', poses: ['kgDrop', 'kgDrop'], winds: ['kgDropW', 'kgDropW'] },
+    '(in air) ← ← + K': { id: 'kgHeelWheel', mode: 'seq', go: 'air', air: 'flip', travel: 110, poses: ['kgAirK'], winds: ['tuck'] },
+  },
+  supers: {
+    'Punch + Kick': { id: 'kgLv1', go: 'step', poses: ['kgSup3'], winds: ['kgSup1'] },
+    '← ← + Punch + Kick': { id: 'kgLv2', go: 'dash', goPose: 'kgIai', poses: ['kgIaiCut', 'kgSpin', 'kgI', 'kgSpin', 'kgSup3'], winds: ['kgIai', 'kgSpinW', 'kgIW', 'kgSpinW', 'kgSup2'] },
+  },
+};
+SPEC_CFG.mirai = {
+  idle: 'mrIdle', crouch: 'mrCrouch', aura: '88,224,255', power: ['FULL BOOST', 'フルブースト'],
+  normals: { U: { pose: 'mrU', wind: 'mrUW' }, J: { pose: 'mrJ', wind: 'mrJW' }, I: { pose: 'mrI', wind: 'mrIW' }, K: { pose: 'mrK', wind: 'mrKW' },
+    dU: { pose: 'mrdU', wind: 'cPunchW' }, dJ: { pose: 'mrdJ', wind: 'crouch' }, dI: { pose: 'mrdI', wind: 'mrUpperW' }, dK: { pose: 'mrdK', wind: 'crouch' } },
+  air: { p0: { pose: 'jPunch', poseA: 'jPunch', wind: 'jump' }, k0: { pose: 'jKick', poseA: 'jKick', wind: 'jump' }, p1: { pose: 'mrAirP', poseA: 'mrAirP', wind: 'mrCannonW' }, k1: { pose: 'mrAirK', poseA: 'mrAirK', wind: 'jump' } },
+  strings: { 'U, I': ['mrS1'], 'J, K': ['mrS2'], 'U, U, U': ['mrS3', 'mrS4'] },
+  stringPose: { mrS1: ['mrUpperW', 'mrUpper'], mrS2: ['mrKW', 'mrK'], mrS3: ['mrUW', 'mrU'], mrS4: ['mrIW', 'mrI'] },
+  tech: {
+    '← → + U': { id: 'mrMissile', slot: 'bf:lp', mode: 'shot' },
+    '→ → + U': { id: 'mrAirCannon', slot: 'fP', mode: 'shot' },
+    '→ → + I': { id: 'mrBarrage', slot: 'fPH', mode: 'seq', go: 'step', poses: ['mrCannon', 'mrCannon', 'mrCannon'], winds: ['mrCannonW', 'mrCannonW', 'mrCannonW'] },
+    '→ → + J': { id: 'mrJetKick', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'mrJet', dsp: 17, poses: ['mrJet'], winds: ['mrJetW'] },
+    '→ → + K': { id: 'mrUpper', slot: 'fKH', mode: 'seq', go: 'dash', goPose: 'mrUpperW', dsp: 9, poses: ['mrUpper'], winds: ['mrUpperW'] },
+    '← ← + U': { id: 'mrParry', slot: 'bP', mode: 'parry', counter: 'mrCounter', base: 'pushParry', parryPose: 'mrParry', poses: ['mrParryShot'], winds: ['mrParry'] },
+    '← ← + I': { id: 'mrTyphoon', slot: 'bPH', mode: 'shot' },
+    '← ← + J': { id: 'mrBack', slot: 'bK', mode: 'seq', go: 'backstep', poses: ['mrK'], winds: ['mrKW'] },
+    '← ← + K': { id: 'mrMill', slot: 'bKH', mode: 'seq', go: 'step', poses: ['mrSpin', 'mrSpin'], winds: ['mrSpinW', 'mrSpinW'] },
+    '(in air) → → + I': { id: 'mrAirDash', mode: 'seq', go: 'air', air: 'drop', poses: ['mrAirP', 'mrAirP'], winds: ['mrCannonW', 'mrCannonW'] },
+    '(in air) ← ← + K': { id: 'mrFlip', mode: 'seq', go: 'air', air: 'flip', travel: 110, poses: ['mrAirK'], winds: ['tuck'] },
+  },
+  supers: {
+    'Punch + Kick': { id: 'mrLv1', go: 'step', poses: ['mrSup3'], winds: ['mrSup1'] },
+    '← ← + Punch + Kick': { id: 'mrLv2', go: 'step', poses: ['mrSup3', 'mrSup3', 'mrSup3', 'mrSup3', 'mrSup3'], winds: ['mrSup1', 'mrSup1', 'mrSup1', 'mrSup1', 'mrSup2'] },
+  },
+};
+
+/* ---------------------------------------------------------------- sample combos and Japanese names ---------------------------------------------------------------- */
+const NF_COMBOS = {
+  kagu: [
+    { type: 'Links', n: 'Pommel into rising cut', tier: 'Short · medium', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
+    { type: 'Cancels', n: 'Slash into Spark Draw', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }] },
+    { type: 'Cancels', n: 'Slash into Blaze Combo', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I', k: 'tcancel' }] },
+    { type: 'Cancels', n: 'Slash into Flame Wheel', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '← ← + I', k: 'tcancel' }] },
+    { type: 'Juggles', n: 'Rising slash, Spark Draw', tier: 'Medium · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: 'I', k: 'juggle' }] },
+    { type: 'Cancels', n: 'Kick string into Rising Flame', tier: 'Short · strong', bars: '0', steps: [{ r: 'J, K', h: 0 }, { r: '→ → + K', k: 'tcancel' }] },
+    { type: 'Supers', n: 'Slash into Fire of Kagutsuchi', tier: 'Long · strong', bars: '2', steps: [{ r: 'I' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
+    { type: 'Power-up', n: 'Burning blade string', tier: 'Medium · strong', bars: '0', awk: true, ax: 420, bx: 500, steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
+  ],
+  mirai: [
+    { type: 'Links', n: 'Triple jab', tier: 'Short · weak', bars: '0', steps: [{ r: 'U, U, U', h: 0 }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
+    { type: 'Links', n: 'Jab into upward blast', tier: 'Short · medium', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
+    { type: 'Cancels', n: 'Charge Shot into Air Cannon', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }] },
+    { type: 'Cancels', n: 'Charge Shot into Jet Kick', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + J', k: 'tcancel' }] },
+    { type: 'Cancels', n: 'Charge Shot into Gadget Barrage', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I', k: 'tcancel' }] },
+    { type: 'Juggles', n: 'Upward blast, Tornado Upper', tier: 'Medium · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '→ → + K', k: 'juggle' }] },
+    { type: 'Supers', n: 'Charge Shot into Hyper Typhoon Cannon', tier: 'Long · strong', bars: '2', steps: [{ r: 'I' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
+    { type: 'Power-up', n: 'Boosted triple jab', tier: 'Medium · strong', bars: '0', awk: true, ax: 420, bx: 500, steps: [{ r: 'U, U, U', h: 0 }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
+  ],
+};
+const NF_JA = { // move names (every hit's name too) and sample-combo names
+  'Pommel Strike': '柄打ち', 'Shin Kick': 'すね蹴り', 'Drawing Slash': '抜刀の大振り', 'Front Kick': '蹴り', 'Low Pommel': '下段柄打ち', 'Low Cut': '下段斬り', 'Rising Slash': '斬り上げ', 'Ankle Sweep': '足払い',
+  'Air Pommel': '空中柄打ち', 'Air Kick': '空中蹴り', 'Air Slash': '空中斬り', 'Air Heel Drop': '空中かかと落とし', 'Pommel and Rising Cut': '柄打ち・昇り斬り', 'Rising Cut': '昇り斬り', 'Kick Combination': '蹴り連携', 'Double Slash': '二連斬り', 'Return Slash': '返し斬り',
+  'Flame Runner': '火走り', 'Spark Draw': '火花（居合）', 'Blaze Combo': '烈火の連斬', 'Blaze Cut 1': '烈火斬り一', 'Blaze Cut 2': '烈火斬り二', 'Sliding Cut': '滑り斬り', 'Rising Flame': '昇り火', 'Return Flame': '返し火', 'Return Stance': '返しの構え',
+  'Flame Wheel': '火炎車', 'Flame Wheel 1': '火炎車一', 'Flame Wheel 2': '火炎車二', 'Back Heel Flame': '後ろ火かかと', 'Moon Leap Cut': '月跳び斬り', 'Moon Leap': '月跳び', 'Moon Cut': '月斬り', 'Falling Flame': '降り火', 'Falling Flame (drop)': '降り火（落下）',
+  'Heel Wheel': '輪かかと', 'Heel Wheel (arc)': '輪かかと（弧）', 'Lv2 Super: Fire of Kagutsuchi': 'Lv2超必殺技：火之迦具土', 'Fire of Kagutsuchi': '火之迦具土', 'Flame Cut 1': '火斬り一', 'Flame Cut 2': '火斬り二', 'Flame Cut 3': '火斬り三', 'Flame Cut 4': '火斬り四', 'Kagutsuchi, Descending': '迦具土降臨',
+  'Descent of Kagutsuchi (power-up)': '迦具土降ろし', 'Burning Blade': '燃える刃',
+  'Gauntlet Jab': 'ガントレット', 'Gauntlet Jab 2': 'ガントレット二', 'Gauntlet Burst': 'ガントレット連射', 'Quick Boot': 'すばやいブーツ', 'Charge Shot': 'チャージ弾', 'Jet Boot': 'ジェットブーツ', 'Low Jab': '下段ジャブ', 'Low Boot': '下段ブーツ', 'Upward Blast': '突き上げ弾', 'Slide Boot': 'スライディング',
+  'Air Jab': '空中ジャブ', 'Air Boot': '空中ブーツ', 'Air Charge': '空中チャージ', 'Air Jet Boot': '空中ジェットブーツ', 'Jab and Upward Blast': 'ジャブ・突き上げ弾', 'Boot Combination': 'ブーツ連携', 'Triple Jab': '三連ジャブ',
+  'Micro Missile': 'マイクロミサイル', 'Air Cannon': 'エアキャノン', 'Gadget Barrage': 'ガジェット連射', 'Gadget Shot 1': 'ガジェット弾一', 'Gadget Shot 2': 'ガジェット弾二', 'Gadget Shot 3': 'ガジェット弾三', 'Jet Kick': 'ジェットキック', 'Tornado Upper': '竜巻アッパー',
+  'Wind Wall': '風の壁', 'Wind Wall Stance': '風の壁の構え', 'Wind Burst': '風の反撃', 'Typhoon Ball': '台風弾', 'Backstep Boost': 'バックブースト', 'Windmill Kick': '風車キック', 'Windmill Kick 1': '風車キック一', 'Windmill Kick 2': '風車キック二',
+  'Air Dash Punch': '空中ダッシュパンチ', 'Air Dash Punch (dash)': '空中ダッシュパンチ（ダッシュ）', 'Jet Flip Kick': 'ジェット宙返り蹴り', 'Jet Flip Kick (arc)': 'ジェット宙返り蹴り（弧）', 'Lv2 Super: Hyper Typhoon Cannon': 'Lv2超必殺技：ハイパー台風キャノン', 'Hyper Typhoon Cannon': 'ハイパー台風キャノン',
+  'Typhoon Shot 1': '台風弾一', 'Typhoon Shot 2': '台風弾二', 'Typhoon Shot 3': '台風弾三', 'Typhoon Shot 4': '台風弾四', 'Full Boost (power-up)': 'フルブースト', 'Full Boost': 'フルブースト',
+};
+const NF_COMBO_JA = { 'Pommel into rising cut': '柄打ちから昇り斬り', 'Slash into Spark Draw': '抜刀から火花', 'Slash into Blaze Combo': '抜刀から烈火の連斬', 'Slash into Flame Wheel': '抜刀から火炎車', 'Rising slash, Spark Draw': '斬り上げから火花', 'Kick string into Rising Flame': '蹴り連携から昇り火',
+  'Slash into Fire of Kagutsuchi': '抜刀から火之迦具土', 'Burning blade string': '燃える刃の連携', 'Triple jab': '三連ジャブ', 'Jab into upward blast': 'ジャブから突き上げ弾', 'Charge Shot into Air Cannon': 'チャージ弾からエアキャノン', 'Charge Shot into Jet Kick': 'チャージ弾からジェットキック',
+  'Charge Shot into Gadget Barrage': 'チャージ弾からガジェット連射', 'Upward blast, Tornado Upper': '突き上げ弾から竜巻アッパー', 'Charge Shot into Hyper Typhoon Cannon': 'チャージ弾からハイパー台風キャノン', 'Boosted triple jab': 'ブースト中の三連ジャブ' };
+Object.assign(LABEL_JA, NF_JA);
+
+/* ---------------------------------------------------------------- the four shots ---------------------------------------------------------------- */
+// the numbers (発生, 硬直差, damage) are the table's: spec-engine.js sets them on the move; what a shot is — how fast, how big, what it does on a hit — is here
+const NF_SHOT = {
+  kgFlame:     { label: 'Flame Runner',  pose: 'kgIaiCut', wind: 'kgIai', type: 'kgwave',    y: 52,  vx: 11, r: 24, life: 36, kd: false, height: 'mid', sfx: 'slash' },
+  mrMissile:   { label: 'Micro Missile', pose: 'mrCannon', wind: 'mrCannonW', type: 'mrmissile', y: 112, vx: 15, r: 11, life: 28, kd: false, height: 'mid', sfx: 'shot' },
+  mrAirCannon: { label: 'Air Cannon',    pose: 'mrCannon', wind: 'mrCannonW', type: 'mrcannon',  y: 114, vx: 17, r: 18, life: 26, kd: true,  height: 'mid', sfx: 'shot' },
+  mrTyphoon:   { label: 'Typhoon Ball',  pose: 'mrCannon', wind: 'mrCannonW', type: 'mrtyphoon', y: 100, vx: 7,  r: 32, life: 52, kd: false, stun: 36, height: 'mid', sfx: 'orb' },
+};
+for (const t of ['kgwave', 'mrmissile', 'mrcannon', 'mrtyphoon']) PJ.add(t);
+{ const base = specialMoveBase; specialMoveBase = function (id) {
+  const S = NF_SHOT[id]; if (!S) return base.apply(this, arguments);
+  return { id, label: S.label, height: S.height, startup: 14, active: 2, recovery: 10, fixedFrames: true, wind: S.wind, pose: S.pose, hitbox: null, aura: false,
+    onFrame(f, o, mf) { f.vx *= 0.6; if (mf !== f.move.startup) return; const e = KT[id] || {}; sfx(S.sfx);
+      spawnPJ(f, S.type, { x: f.x + f.facing * 64 * f.ch.scale, y: S.y, vx: f.facing * S.vx, life: S.life, r: S.r,
+        h: { dmg: e.dmg || 30, stun: S.stun || 18, bstun: 8, push: 2, gdrain: 8, kd: !!S.kd, kdVx: 9, kdVy: 6, height: S.height, label: e.label || S.label } });
+      for (let i = 0; i < 6; i++) parts.push({ type: 'spark', x: f.x + f.facing * 60, y: GROUND - S.y + rnd(-8, 8), vx: f.facing * rnd(1, 4), vy: rnd(-2, 1), life: 10, max: 10, col: S.type === 'kgwave' ? '255,150,70' : '120,230,255' }); } };
+}; }
+{ const base = pjDraw; pjDraw = function (p) {
+  if (p.type.slice(0, 2) !== 'kg' && p.type.slice(0, 2) !== 'mr') return base.apply(this, arguments);
+  const x = p.x, y = GROUND - p.y, d = Math.sign(p.vx) || 1, t = p.t || 0, r = p.r || 20;
+  ctx.save(); ctx.translate(x, y); ctx.scale(d, 1); ctx.globalCompositeOperation = 'lighter';
+  if (p.type === 'kgwave') { // a low wave of fire running along the floor
+    const g = ctx.createRadialGradient(-6, 0, 2, -6, 0, r * 1.7); g.addColorStop(0, 'rgba(255,240,190,.95)'); g.addColorStop(0.35, 'rgba(255,150,50,.8)'); g.addColorStop(1, 'rgba(220,60,20,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(-6, 0, r * 1.9, r * 1.1, 0, 0, Math.PI * 2); ctx.fill();
+    for (let i = 0; i < 6; i++) { const ph = (t * 0.25 + i * 0.37) % 1, hx = -i * 11, hh = (10 + 12 * (1 - ph)) * (r / 24); ctx.fillStyle = `rgba(255,${120 + i * 14},40,${0.7 - i * 0.08})`; ctx.beginPath(); ctx.moveTo(hx + 6, 6); ctx.quadraticCurveTo(hx, -hh * 0.5, hx - 4 + Math.sin(t * 0.5 + i) * 3, -hh - 4); ctx.quadraticCurveTo(hx - 8, -hh * 0.3, hx - 10, 6); ctx.closePath(); ctx.fill(); } }
+  else if (p.type === 'mrmissile') { // a little rocket with a bright trail
+    ctx.strokeStyle = 'rgba(120,230,255,.45)'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-46, 0); ctx.lineTo(-6, 0); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-30, 0); ctx.lineTo(-4, 0); ctx.stroke();
+    ctx.fillStyle = '#e8f7ff'; ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-4, -5); ctx.lineTo(-10, -5); ctx.lineTo(-10, 5); ctx.lineTo(-4, 5); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffe066'; ctx.fillRect(-10, -3, 3, 6); }
+  else if (p.type === 'mrcannon') { // a ball of compressed air: rings that spin round it
+    const g = ctx.createRadialGradient(0, 0, 2, 0, 0, r * 1.6); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(0.4, 'rgba(100,225,255,.7)'); g.addColorStop(1, 'rgba(60,160,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 1.6, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(200,245,255,.8)'; ctx.lineWidth = 2.4; for (let i = 0; i < 3; i++) { const q = (t * 0.2 + i / 3) % 1; ctx.beginPath(); ctx.ellipse(-q * 40, 0, 5 + q * 10, 8 + q * 20, 0, 0, Math.PI * 2); ctx.globalAlpha = 1 - q; ctx.stroke(); } ctx.globalAlpha = 1; }
+  else if (p.type === 'mrtyphoon') { // a small whirlwind: spirals of wind round a bright core
+    const g = ctx.createRadialGradient(0, 0, 3, 0, 0, r * 1.5); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(0.5, 'rgba(120,235,255,.45)'); g.addColorStop(1, 'rgba(80,190,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 1.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(210,248,255,.85)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    for (let i = 0; i < 4; i++) { const a0 = t * 0.35 + i * Math.PI / 2; ctx.beginPath(); for (let s = 0; s <= 8; s++) { const a = a0 + s * 0.35, rr = 6 + s * (r / 9); const px = Math.cos(a) * rr, py = Math.sin(a) * rr * 0.9; if (s) ctx.lineTo(px, py); else ctx.moveTo(px, py); } ctx.stroke(); } }
+  ctx.restore();
+}; }
+
+/* ---- what makes them play differently ---- */
+// Mirai is frailer: she takes 1000/850 of the damage (the game's life bar is the same size for everyone, so "850 HP" is done as 17.6% more damage taken).
+CHARS.mirai.takeMul = 1000 / 850;
+// Kagutsuchi, powered up (P + K): every blow that lands sets them burning for 3 s (the same slow burn as Tanaka's devil: 1 HP every 0.3 s, it never kills).
+// Mirai, in Full Boost: +10% damage.
+{ const base = applyHit; applyHit = function (a, d, h) {
+  if (d && d.ch && d.ch.takeMul && h && h.dmg) arguments[2] = h = { ...h, dmg: Math.round(h.dmg * d.ch.takeMul) };
+  if (a && a.key === 'mirai' && isSpec(a) && a.kAwake > 0 && h && h.dmg) arguments[2] = h = { ...h, dmg: Math.round(h.dmg * 1.1) };
+  const r = base.apply(this, arguments);
+  if (r === 'hit' && a && d && a !== d && a.key === 'kagu' && isSpec(a) && a.kAwake > 0 && d.hp > 1) { if (!(d.taBurnT > 0)) popText(d.x, GROUND - d.y - 190, L('BURNING!', '炎上！'), '255,120,60'); d.taBurnT = TA_BURN.t; }
+  if (r === 'hit' && a && a.key === 'mirai' && isSpec(a)) a.mBat = Math.min(100, (a.mBat == null ? 100 : a.mBat) + 4); // (a hit tops the battery up)
+  return r; }; }
+// Mirai's battery (0–100, shown on the pack on her back and under her feet): steering in the air drains it, an air dash costs 25, standing on the floor charges it.
+// With it flat she can't steer. Double-tap → → (or ← ←) in the air, with no button, for an air dash: a short, flat, fast burst, once per jump (Full Boost: no limit, no cost).
+const MR = { drain: 0.25, charge: 0.6, dashCost: 25, dashV: 10.5, dashT: 13 };
+{ const base = update; update = function (f, o, inp) {
+  if (!(f && f.key === 'mirai' && isSpec(f) && game.phase === 'fight')) return base.apply(this, arguments);
+  if (f.mBat == null) f.mBat = 100;
+  const boost = f.kAwake > 0, h = (inp && inp.h) || 0, air = f.y > 0 && f.state === 'jump', free = air || (f.y > 0 && f.state === 'attack' && f.move && f.move.air && f.move.normal);
+  // the game's own double tap (inp.dashTap: 1 = toward them, -1 = away) starts the air dash
+  const tap = air && !(f.mDash > 0) && inp && inp.dashTap ? inp.dashTap * (f.facing || 1) : 0;
+  if (tap && (boost || (!f.mDashed && f.mBat >= MR.dashCost)) && !(f.grabLock > 0)) {
+    f.mDash = MR.dashT; f.mDashD = tap; f.mDashed = !boost; if (!boost) f.mBat -= MR.dashCost; f.vx = tap * MR.dashV;
+    sfx('swing'); for (let i = 0; i < 8; i++) parts.push({ type: 'spark', x: f.x - tap * 20, y: GROUND - f.y - rnd(20, 90), vx: -tap * rnd(2, 6), vy: rnd(-1, 1), life: 12, max: 12, col: '150,235,255' });
+    popText(f.x, GROUND - f.y - 150, L('AIR DASH!', 'エアダッシュ！'), '140,230,255');
+  }
+  if (f.y <= 0) { f.mDashed = false; f.mDash = 0; f.mBat = Math.min(100, f.mBat + (boost ? 1.5 : MR.charge)); }
+  else if (free && h && !boost && !(f.mDash > 0)) f.mBat = Math.max(0, f.mBat - MR.drain);
+  if (free && f.mBat <= 0 && !boost && inp && inp.h) arguments[2] = inp = { ...inp, h: 0 }; // flat battery: no steering (the momentum of the jump stays)
+  if (f.mDash > 0 && (f.state === 'jump' || f.state === 'attack') && f.y > 0) {
+    const y0 = f.y; f.mDash--; const r = base.apply(this, arguments);
+    if (f.y > 0 && f.state !== 'hitstun' && f.state !== 'knock') { f.y = y0; f.vy = 0; f.vx = f.mDashD * MR.dashV * (0.55 + 0.45 * f.mDash / MR.dashT); }
+    else f.mDash = 0;
+    if (globalT % 2 === 0) parts.push({ type: 'spark', x: f.x - f.mDashD * 26, y: GROUND - f.y - rnd(20, 90), vx: -f.mDashD * rnd(1, 3), vy: rnd(-1, 1), life: 10, max: 10, col: '150,235,255' });
+    return r;
+  }
+  f.mDash = 0;
+  return base.apply(this, arguments);
+}; }
+// (a small battery bar under her feet)
+{ const base = drawFighter; drawFighter = function (f) {
+  const r = base.apply(this, arguments);
+  if (f && f.key === 'mirai' && isSpec(f) && game.phase !== 'menu' && !f.ko) { const w = 46, v = f.kAwake > 0 ? 1 : Math.max(0, Math.min(1, (f.mBat == null ? 100 : f.mBat) / 100)), x = f.x - w / 2, y = GROUND + 12;
+    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(x - 1, y - 1, w + 2, 6); ctx.fillStyle = f.kAwake > 0 ? '#ffe066' : v > 0.25 ? '#6ee7ff' : '#ff6a6a'; ctx.fillRect(x, y, w * v, 4); ctx.restore(); }
+  return r; }; }
+
+</script>
+    <script>
+'use strict';
+/* ================= Kagutsuchi and Mirai: how they are drawn (the design they were given: A — the wandering swordsman, the hoodie girl) =================
+   Both draw on the game's skeleton (solve → J) with the brush helpers (seg, dot, foot, mid). What a move shows besides the pose — the sword drawn or sheathed, the flame on
+   the blade, the jets on the boots, the glow of the gauntlet — is read from the fighter being drawn (NF.cur, set by drawFighter below). */
+NF.cur = null;
+{ const base = drawFighter; drawFighter = function (f) { const keep = NF.cur; NF.cur = f; try { return base.apply(this, arguments); } finally { NF.cur = keep; } }; }
+// a palette that never fails: a ghost or flash tint gives the colour for everything, a missing entry falls back
+const nfPal = (C, def) => new Proxy({}, { get: (_, k) => { const v = C[k]; return typeof v === 'string' ? v : def[k]; } });
+const NF_DEF = { kagu: CHARS.kagu.colors, mirai: CHARS.mirai.colors };
+const nfFlick = (t, k) => 0.75 + 0.25 * Math.sin(t * 0.35 + k * 1.7);
+
+/* ---- what the fighter is doing, for the drawers ---- */
+const KG_UNARMED = new Set(['kgHeel', 'kgHeelWheel', 'kgSlide']); // (kicks: the hand stays on the hilt)
+const kgArmed = f => { // the blade is out: guarding, in a blade move, or in the power-up
+  if (!f) return false;
+  if (f.kAwake > 0 || f.state === 'guard' || f.state === 'blockstun' || f.state === 'win') return true;
+  const mv = f.state === 'attack' && f.move; if (!mv) return false;
+  if (mv.normal) return !(mv.kind === 'k' || mv.str === 0);
+  return !KG_UNARMED.has(mv.id);
+};
+const kgFlame = f => { // how brightly the blade burns
+  if (!f) return 0;
+  if (f.kAwake > 0) return 1.3 + (f.heat ? f.heat * 0.15 : 0);
+  const mv = f.state === 'attack' && f.move; if (!mv) return f.state === 'win' ? 0.6 : 0;
+  return mv.normal ? 0.2 : mv.super ? 1.6 : 0.95;
+};
+const MR_JET = new Set(['mrJetKick', 'mrUpper', 'mrAirDash', 'mrFlip', 'mrBack', 'mrMill', 'mrLv2']);
+const mrJet = f => !!f && (f.y > 8 || f.kAwake > 0 || (f.state === 'attack' && f.move && (MR_JET.has(f.move.id) || (f.move.normal && f.move.kind === 'k' && f.move.str === 1))) || f.state === 'dash');
+const mrCannon = f => !!f && (f.state === 'attack' && !!f.move && !(f.move.normal && f.move.kind === 'k') && !/Boot|Kick|Heel/.test(f.move.label || '')) || (f && f.kAwake > 0);
+
+/* ---------------------------------------------------------------- Kagutsuchi ---------------------------------------------------------------- */
+function drawKagu(J, C0, o) {
+  const f = NF.cur, o0 = C0, c = nfPal(C0, NF_DEF.kagu), t = globalT, td = J.td, n = [td[1], -td[0]], sk = c.skin, sh = NF.shade, hexA = NF.hexA;
+  const drawn = o.flash ? false : kgArmed(f) && !(f && f.key !== 'kagu'), fl = drawn ? kgFlame(f) : 0, sw = f && f.vx ? Math.max(-3, Math.min(3, f.vx * f.facing * 0.4)) : 0;
+  const up = (p, d, k) => [p[0] + td[0] * d + n[0] * k, p[1] + td[1] * d + n[1] * k];
+  const hb = up(J.hip, 7, -2);
+  const scabbard = () => { const tip = [hb[0] - 38, hb[1] - 14], hilt = [hb[0] + 10, hb[1] + 3];
+    seg(tip, hilt, 5.4, c.saya); seg([tip[0] + 2, tip[1] + 1], [tip[0] + 9, tip[1] + 3.6], 3, c.trim);
+    if (!drawn) { seg(hilt, [hilt[0] + 14, hilt[1] + 5], 4.6, '#2f2a2a'); seg([hilt[0] + 1, hilt[1] - 4], [hilt[0] + 1, hilt[1] + 7], 3, '#c9a227'); for (let i = 0; i < 3; i++) dot([hilt[0] + 5 + i * 3.4, hilt[1] + 1.6 + i * 1.2], 1.2, '#e8e0cc'); } };
+  const hakama = (hip, k, fo, w1, w2, col, colB) => { seg(hip, k, w1, col); seg(k, fo, w2, colB || col); };
+  const tabi = (k, fo) => { seg(mid(k, fo, 0.72), fo, 7, c.tabi); foot(k, fo, 8, 6, sh(c.tabi, -18)); seg(mid(k, fo, 0.9), mid(k, fo, 0.95), 7.5, '#5a3f2a'); };
+  // back leg and arm
+  hakama(J.hip, J.k2, J.f2, 17, 14, c.hakama, sh(c.hakama, -14)); tabi(J.k2, J.f2);
+  seg(J.sh, J.e2, 10, sh(c.kimono, -18)); seg(J.e2, J.h2, 9, sh(c.kimono, -18)); dot(J.h2, 4.6, sk);
+  scabbard();
+  // the hakama skirt over the thighs
+  { ctx.fillStyle = c.hakama; ctx.beginPath(); const hw = 12, a1 = up(J.hip, 2, hw), a2 = up(J.hip, 2, -hw), m1 = mid(J.hip, J.k1, 0.95), m2 = mid(J.hip, J.k2, 0.95), b1 = [m1[0] + n[0] * 14, m1[1] + n[1] * 14], b2 = [m2[0] - n[0] * 14, m2[1] - n[1] * 14];
+    ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); ctx.lineTo(b2[0], b2[1]); ctx.lineTo(b1[0], b1[1]); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = sh(c.hakama, -22); ctx.lineWidth = 1.2; for (let i = -1; i <= 1; i++) { const q = up(J.hip, 0, i * 6), r = [m1[0] + n[0] * (i * 9 + 3), m1[1] + n[1] * (i * 9 + 3)]; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(r[0], r[1]); ctx.stroke(); } }
+  // torso, collar, sash
+  seg(J.hip, J.sh, 24, c.kimono);
+  seg(up(J.hip, 4, -5), up(J.sh, -1, -4), 3, sh(c.kimono, -24));
+  seg(J.sh, up(J.sh, -12, 2), 7, '#ece6da'); seg(up(J.sh, 1, 5), up(J.sh, -13, 0), 3, '#f4efe4');
+  { const bp = up(J.hip, 5, 0); seg([bp[0] - n[0] * 12, bp[1] - n[1] * 12], [bp[0] + n[0] * 12, bp[1] + n[1] * 12], 8, c.obi); seg(bp, [bp[0] - n[0] * 14 - 5 - sw, bp[1] - n[1] * 14 - 17 + Math.sin(t * 0.14) * 1.5], 3.4, c.obi); }
+  // neck and head
+  seg(J.sh, J.head, 8.5, sk);
+  ctx.save(); ctx.translate(J.head[0], J.head[1]); ctx.rotate(-Math.atan2(td[0], td[1]));
+  { const tail = (ax, ay, len, w, col) => { let pv = [ax, ay]; for (let i = 1; i <= len; i++) { const q = [ax - i * 6.2 - sw * i * 0.5, ay - i * 1.8 + Math.sin(t * 0.2 + i * 0.7) * i * 0.7]; seg(pv, q, Math.max(2.2, w - i * 1.1), col); pv = q; } }; tail(-8, 5, 5, 7, c.hair); }
+  dot([0, 0], 11.6, sk);
+  ctx.fillStyle = c.hair; ctx.beginPath(); ctx.arc(0, 0.6, 12.4, Math.PI * 0.1, Math.PI * 1.22); ctx.closePath(); ctx.fill();
+  seg([6.5, 7.5], [11.5, 3], 2.6, c.hair); seg([2, 9], [8, 6.6], 2.4, c.hair); // the fringe
+  { const hurt = f && (f.state === 'hitstun' || f.state === 'knock' || f.state === 'stunned'); dot([7.3, 1], 2, '#fffaf2'); dot([8, 1], 1.2, '#1a1418'); seg([4.4, hurt ? 3 : 4.2], [10.4, hurt ? 4.6 : 3.4], 1.5, sh(c.hair, 12));
+    if (hurt) { ctx.fillStyle = '#5a2a2a'; ctx.beginPath(); ctx.ellipse(7.2, -5.4, 2, 2.2, 0, 0, Math.PI * 2); ctx.fill(); } else seg([5.4, -5], [8.6, -5.2], 1.1, '#8a5a4a'); }
+  ctx.restore();
+  // front leg
+  hakama(J.hip, J.k1, J.f1, 17, 14, c.hakama); tabi(J.k1, J.f1);
+  // front arm (the wide sleeve), and the blade in hand
+  seg(J.sh, J.e1, 11, c.kimono); seg(J.e1, J.h1, 10, c.kimono); seg(mid(J.e1, J.h1, 0.4), mid(J.e1, J.h1, 0.62), 12.5, sh(c.kimono, -10)); seg(mid(J.e1, J.h1, 0.78), J.h1, 8, '#ece6da'); dot(J.h1, 5.2, sk);
+  if (drawn) {
+    const dx = J.h1[0] - J.e1[0], dy = J.h1[1] - J.e1[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, tip = [J.h1[0] + ux * 66, J.h1[1] + uy * 66];
+    seg([J.h1[0] - ux * 11, J.h1[1] - uy * 11], J.h1, 4.6, '#2f2a2a'); seg([J.h1[0] - uy * 5.6, J.h1[1] + ux * 5.6], [J.h1[0] + uy * 5.6, J.h1[1] - ux * 5.6], 3.2, '#c9a227');
+    seg(J.h1, tip, 3.6, '#e8edf6'); seg(J.h1, tip, 1.4, '#ffffff');
+    if (fl > 0 && !o.flash) { ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      seg(mid(J.h1, tip, 0.1), tip, 7 * fl, hexA(c.flame, 0.35)); seg(mid(J.h1, tip, 0.2), tip, 3.6 * fl, hexA(c.flame, 0.9));
+      for (let i = 0; i < 6; i++) { const q = mid(J.h1, tip, 0.2 + i * 0.14), h = (7 + 7 * nfFlick(t, i)) * fl; ctx.fillStyle = hexA(c.flame, 0.55); ctx.beginPath(); ctx.moveTo(q[0] - uy * 3, q[1] + ux * 3); ctx.quadraticCurveTo(q[0] - uy - ux * 4, q[1] - h * 0.6 + ux, q[0] - ux * 5, q[1] - h); ctx.quadraticCurveTo(q[0] + uy * 3, q[1] - h * 0.3, q[0] + uy * 3, q[1] - ux * 3); ctx.closePath(); ctx.fill(); }
+      ctx.restore(); }
+  }
+}
+
+/* ---------------------------------------------------------------- Mirai ---------------------------------------------------------------- */
+function drawMirai(J, C0, o) {
+  const f = NF.cur, c = nfPal(C0, NF_DEF.mirai), t = globalT, td = J.td, n = [td[1], -td[0]], sk = c.skin, big = 1.12, sh = NF.shade, hexA = NF.hexA;
+  const jet = !o.flash && mrJet(f), cannon = !o.flash && mrCannon(f), sp = f && f.vx ? Math.max(-3, Math.min(3, f.vx * f.facing * 0.4)) : 0;
+  const bat = f ? Math.max(0, Math.min(1, f.mBat != null ? f.mBat / 100 : f.meter / 300)) : 0.7;
+  const up = (p, d, k) => [p[0] + td[0] * d + n[0] * k, p[1] + td[1] * d + n[1] * k];
+  const jetFlame = (k, fo) => { if (!jet) return; const dx = fo[0] - k[0], dy = fo[1] - k[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, hl = 14 + 7 * nfFlick(t, 2);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; const hx = [fo[0] - ux * 6 - uy * 5, fo[1] - uy * 6 + ux * 5];
+    seg(hx, [hx[0], hx[1] - hl], 9, hexA(c.glow, 0.28)); seg(hx, [hx[0], hx[1] - hl * 0.7], 5, hexA(c.glow, 0.7)); seg(hx, [hx[0], hx[1] - hl * 0.4], 2.4, 'rgba(255,255,255,.9)'); ctx.restore(); };
+  const boot = (k, fo, col) => { seg(mid(k, fo, 0.34), fo, 12, col); foot(k, fo, 10, 8, col); seg(mid(k, fo, 0.3), mid(k, fo, 0.42), 14, hexA(c.glow, 0.9)); dot([fo[0], fo[1]], 2.2, c.glow); };
+  const sock = (hip, k, fo, col) => { seg(hip, k, 9, col); seg(k, fo, 8, col); };
+  const gaunt = (e, h, col, front) => { const dx = h[0] - e[0], dy = h[1] - e[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    seg(mid(e, h, 0.34), h, 12.5, col); seg(mid(e, h, 0.72), mid(e, h, 0.82), 14, c.accent); const m = [h[0] + ux * 7, h[1] + uy * 7]; seg(h, m, 9, sh(col, -20), 9); dot(m, 3.4, c.glow);
+    if (front && cannon) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; dot(m, 6 + 3 * nfFlick(t, 4), hexA(c.glow, 0.5)); dot(m, 3, 'rgba(255,255,255,.9)'); ctx.restore(); } };
+  const skirt = () => { const w = 14, hm = mid(J.hip, J.k1, 0.58), hm2 = mid(J.hip, J.k2, 0.58); ctx.fillStyle = c.bottom; ctx.beginPath(); const a = up(J.hip, 3, 10), b = up(J.hip, 3, -10);
+    ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(hm2[0] - n[0] * w, hm2[1] - n[1] * w); ctx.lineTo(hm[0] + n[0] * w, hm[1] + n[1] * w); ctx.closePath(); ctx.fill(); };
+  // back arm and leg
+  sock(J.hip, J.k2, J.f2, '#2a2f4a'); boot(J.k2, J.f2, sh(c.boot, -22)); jetFlame(J.k2, J.f2);
+  seg(J.sh, J.e2, 11, sh(c.top, -18)); seg(J.e2, J.h2, 10, sh(c.top, -18)); gaunt(J.e2, J.h2, sh(c.gauntlet, -24), false);
+  // the battery pack on her back: four lamps show how full it is
+  { const cc = [J.sh[0] - n[0] * 15 - td[0] * 12, J.sh[1] - n[1] * 15 - td[1] * 12]; seg(up(cc, -12, 0), up(cc, 10, 0), 15, c.pack); seg(up(cc, -9, 1), up(cc, 8, 1), 3, sh(c.pack, 30));
+    for (let i = 0; i < 4; i++) dot(up(cc, -7 + i * 5, 4), 1.6, i / 4 < bat ? c.glow : '#2b2f45'); }
+  // torso: the oversized hoodie
+  seg(J.hip, J.sh, 25, c.top);
+  seg(up(J.hip, 4, 8), up(J.hip, 4, -8), 8, sh(c.top, -14)); seg(up(J.sh, -3, 4), up(J.hip, 14, 4), 2, '#ffffff'); seg(up(J.sh, -3, -3), up(J.hip, 14, -3), 2, '#ffffff');
+  skirt();
+  // head: cat-ear hood, goggles on the forehead, twin tails
+  seg(J.sh, J.head, 8, sk);
+  ctx.save(); ctx.translate(J.head[0], J.head[1]); ctx.rotate(-Math.atan2(td[0], td[1])); ctx.scale(big, big);
+  const tail = (ax, ay, len, w, col, dir) => { let pv = [ax, ay]; for (let i = 1; i <= len; i++) { const q = [ax - i * 3.4 * dir[0] - sp * i * 0.5, ay + (-i * 4.4) * dir[1] + Math.sin(t * 0.18 + i * 0.8) * i * 0.8]; seg(pv, q, Math.max(2, w - i * 0.9), col); pv = q; } };
+  ctx.fillStyle = sh(c.top, -10); ctx.beginPath(); ctx.moveTo(-12, 4); ctx.lineTo(-13, 20); ctx.lineTo(-3, 13); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(3, 13); ctx.lineTo(9, 20); ctx.lineTo(12, 5); ctx.closePath(); ctx.fill(); // the ears
+  tail(-8, 6, 5, 7.5, c.hair, [1.2, 1]); tail(-5, 8, 5, 6.5, sh(c.hair, -10), [0.8, 1.2]);
+  dot([0, 0], 12, sk);
+  ctx.fillStyle = c.hair; ctx.beginPath(); ctx.arc(0, 0.8, 12.9, Math.PI * 0.04, Math.PI * 1.2); ctx.closePath(); ctx.fill();
+  seg([6.5, 8], [12, 3], 2.8, c.hair); seg([2, 10], [8.6, 7], 2.6, c.hair);
+  { const hurt = f && (f.state === 'hitstun' || f.state === 'knock' || f.state === 'stunned'), shout = f && f.state === 'attack';
+    dot([7.2, 0.6], 3.6, '#ffffff'); dot([8, 0.4], 2.4, c.glow); dot([8.4, 0.5], 1.3, '#1a1830'); dot([7, 1.8], 0.9, '#ffffff'); seg([4, hurt ? 3.6 : 4.8], [10, hurt ? 5 : 4.4], 1.2, sh(c.hair, 10));
+    dot([4.4, -3.2], 2.2, 'rgba(255,120,140,.35)');
+    if (hurt || shout) { ctx.fillStyle = '#a0505a'; ctx.beginPath(); ctx.ellipse(7.2, -5.2, 2.2, shout ? 1.8 : 2.4, 0, 0, Math.PI * 2); ctx.fill(); } else seg([6, -5.2], [8.6, -5.2], 1, '#a0505a'); }
+  seg([-12, 7], [12, 7], 2.6, '#3a3f50'); dot([-3, 9.5], 4.8, '#3a3f50'); dot([-3, 9.5], 3.4, hexA(c.glow, 0.85)); dot([5, 9.8], 4.8, '#3a3f50'); dot([5, 9.8], 3.4, hexA(c.glow, 0.85)); // the goggles
+  ctx.restore();
+  // front leg and arm
+  sock(J.hip, J.k1, J.f1, '#2a2f4a'); boot(J.k1, J.f1, c.boot); jetFlame(J.k1, J.f1);
+  seg(J.sh, J.e1, 11.5, c.top); seg(J.e1, J.h1, 10.5, c.top); seg(mid(J.e1, J.h1, 0.3), mid(J.e1, J.h1, 0.5), 12.4, sh(c.top, -12)); gaunt(J.e1, J.h1, c.gauntlet, true);
+}
+DRAWERS.kagu = drawKagu; DRAWERS.mirai = drawMirai;
+
+</script>
+    <script>
+'use strict';
 /* ================= Fighters built from the frame data page: Kuro, Tetsu, Mei =================
    spec-data.js holds the page's numbers, spec-fighters.js how each move is played, spec-poses.js the poses. This builds the moves and the rules
    the page describes, for every fighter in SPEC_CFG:
@@ -20157,7 +20815,7 @@ function specDemo(key, c, i) {
     note: (c.ch === 'CH' ? 'Counter hit: ' : c.ch === 'PC' ? 'Punish counter: ' : '') + en.join('') + (bars ? ` (${bars} bar${bars > 1 ? 's' : ''})` : '') + (c.awk ? ' — with the Lv1 power-up on.' : '.') + (c.wall ? ' Near the wall.' : ''),
     noteJA: (c.ch === 'CH' ? 'カウンター：' : c.ch === 'PC' ? '確定反撃：' : '') + ja.join('') + (bars ? `（${bars}ゲージ）` : '') + (c.awk ? '　Lv1のパワーアップ中。' : '。') + (c.wall ? '壁際で。' : '') };
   if (bars) d.aMeter = bars * 100;
-  if (c.awk) { d.awake = true; d.ax = 330; d.bx = 520; }
+  if (c.awk) { d.awake = true; d.ax = c.ax || 330; d.bx = c.bx || 520; }
   if (c.wall) { d.ax = 760; d.bx = 840; }
   if (c.ch) { d.vs = 'kappa'; d.dummy = { inp: { btn: 'hp', bf: true } }; /* (Kappa's Water Bubble: a slow throw to counter) */ if (c.ch === 'PC') d.ax = 425;
     const r0 = rowOf(first), su = r0 && r0.hits[0].su; if (su > 16) { steps[0].when = 'start'; d.dummy = { seq: [[su - (key === 'staff' ? 3 : 7), { btn: 'hp' }]] }; } } // (Mei moves through her startup: they start a little later) // (a slow starter: it's out first and they attack into it)
@@ -20166,7 +20824,7 @@ function specDemo(key, c, i) {
   if (first === '← → + U') { d.bx = 455; steps[1] = S(steps[1].key, 'punish', { ...steps[1].inp, reach: 70 }); } // (the blast pushes them out of reach: dash in, then the jab)
   return d;
 }
-{ const LIST = { ninja: KURO_DEMOS, brawler: TETSU_DEMOS, staff: BAO_DEMOS }, BY = {};
+{ Object.assign(SPEC_COMBOS, NF_COMBOS); Object.assign(SPEC_COMBO_JA, NF_COMBO_JA); const LIST = { ninja: KURO_DEMOS, brawler: TETSU_DEMOS, staff: BAO_DEMOS, kagu: [], mirai: [] }, BY = {};
   for (const key in SPEC_COMBOS) {
     const list = SPEC_COMBOS[key].map((c, i) => specDemo(key, c, i)); BY[key] = {};
     LIST[key].length = 0; LIST[key].push(...list); DEMOS[key] = LIST[key];
@@ -22213,6 +22871,17 @@ const KURO_TRADE_P = { easy: 0.15, medium: 0.4, hard: 0.6, hell: 0.75 }, KURO_PO
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.6', date: '2026-12-10', notes: [
+    { g: '新キャラクター2人：カグヅチ・ミライ（キャラ選択は11人に）', items: [
+      'カグヅチ（流浪の侍）：質素で礼儀正しい刀と炎の剣士。U・J・K は刀を抜かずに戦い、I と必殺技で抜刀する。炎の波（←→+U）、受け流し（←←+U）、空中の落下斬り（空中で→→+I）など。超必殺技は「火之迦具土」',
+      'カグヅチのパワーアップ（P+K・1ゲージ・10秒）：刃が燃え、技が当たるたびに相手が3秒間「炎上」する（0.3秒ごとに1ダメージ・倒しきることはない）',
+      'ミライ（ガジェット少女）：腕と足にガジェットを付けたパーカーのオタク少女。腕から風と弾、ブーツで蹴り。空中で動きを操作できる。体力は850相当（受けるダメージが約1.18倍）。超必殺技は「ハイパー台風キャノン」',
+      'ミライの電池（0〜100）：空中で動かすと減り、地面に立つと回復する。空になると空中で操作できない。足元に残量バーを表示',
+      'ミライのエアダッシュ：空中で → → か ← ←（ボタンなし）。低く速く約13フレーム進む。電池を25使い、1回のジャンプで1回まで',
+      'ミライのパワーアップ「フルブースト」（P+K・1ゲージ・10秒）：電池が減らず、エアダッシュを何回でも使え、ダメージが1割増える',
+      '2人とも技表（⚙設定→技表）にタブを追加。通常技・連携・必殺技・超必殺技・コンボ見本（各8本）つき'
+    ] },
+  ] },
   { v: '1.7.5', date: '2026-12-10', notes: [
     { g: '通常技（U・I・J・K と しゃがみ ↓U・↓I・↓J・↓K）の押し', items: [
       '地上の通常技が当たる（ガードされる）たびに、相手を少しずつ後ろへ押すように。押された分は積み重なり、連打していても U・J は約5発、I・K と ↓ 通常技は約3発で技の届かない距離まで離れる（攻撃側が歩いたり踏み込んだりして詰め直せるのは最後の1発手前まで）。↓ の通常技は3発で離れる',
@@ -23103,6 +23772,8 @@ function showMenu() {
       ${pick('gunman', 'Gunslinger. Two revolvers and a long coat: mid-range shots, jump shots, no kicks.', 'ガンマン。二丁拳銃とロングコート：中距離の射撃、ジャンプショット、足技なし。')}
       ${pick('salary', 'Salaryman. Briefcase, necktie and the morning train; an angel and a devil ride his shoulders and answer his calls.', 'サラリーマン。カバンとネクタイ、そして満員電車。両肩の天使と悪魔が呼びかけに応える。')}
       ${pick('alchemist', 'Golem Doctor. U and I: his stone golem’s blows. J and K: his own stone-knuckle and glowing stones. Strung together, they fight as one.', 'ゴーレム博士。U・Iは石のゴーレムの攻撃、J・Kは博士自身の石拳と光る石。つなげて二人で一つの戦い方。')}
+      ${pick('kagu', 'Wandering Samurai. A plain, formal swordsman: katana, fire and a burning blade (P + K).', '流浪の侍。質素で礼儀正しい剣士：刀と炎、P+Kで刃が燃える。')}
+      ${pick('mirai', 'Gadget Girl. Steers in the air with jet boots, wind and shots from her arm gadgets.', 'ガジェット少女。ジェットブーツで空中を操作し、腕のガジェットから風や弾を放つ。')}
     </div>
     <div class="pickinfo"><span><b>${nm(CHARS[c])}</b> ${blurbs[c]}</span><button class="ghost sm" data-act="moves">${L('Move list', '技表')}</button></div>
     </div>
@@ -23276,9 +23947,9 @@ function applyLang() { // header, drawer, tabs and which language of the command
   drawer.querySelectorAll('[data-l]').forEach(el => { const [en, ja] = el.dataset.l.split('|'); el.textContent = L(en, ja); });
   drawer.querySelectorAll('[data-diff]').forEach(b => { b.textContent = L(...DIFF_NAMES[b.dataset.diff]); b.classList.toggle('on', b.dataset.diff === game.diff); b.setAttribute('aria-pressed', String(b.dataset.diff === game.diff)); });
   const tagEl = document.getElementById('tagline');
-  tagEl.textContent = IS_MOBILE ? L('Nine fighters. Touch controls: the pad on the left, U I J K on the right.', '9人のファイター。タッチ操作：左のパッドで移動、右のU・I・J・Kで攻撃。') : L('Nine fighters. CPU battles on four difficulties, training, sample combos and online battles. Keyboard required.', '9人のファイター。4段階の難易度のCPU戦、トレーニング、コンボ見本、オンライン対戦。キーボードで操作します。');
+  tagEl.textContent = IS_MOBILE ? L('Eleven fighters. Touch controls: the pad on the left, U I J K on the right.', '11人のファイター。タッチ操作：左のパッドで移動、右のU・I・J・Kで攻撃。') : L('Eleven fighters. CPU battles on four difficulties, training, sample combos and online battles. Keyboard required.', '11人のファイター。4段階の難易度のCPU戦、トレーニング、コンボ見本、オンライン対戦。キーボードで操作します。');
   tagEl.title = tagEl.textContent; // (the whole line on hover, when it's shortened)
-  const tabNames = { ctl: ['Controls', '操作'], ninja: ['Kuro', 'クロ'], brawler: ['Tetsu', 'テツ'], staff: ['Mei', 'メイ'], psychic: ['Lyra', 'ライラ'], paladin: ['Aldric', 'アルドリック'], kappa: ['Kappa', 'カッパ'], alchemist: ['Hohen', 'ホーエン'], gunman: ['Jesse', 'ジェシー'], salary: ['Tanaka', '田中'] };
+  const tabNames = { ctl: ['Controls', '操作'], ninja: ['Kuro', 'クロ'], brawler: ['Tetsu', 'テツ'], staff: ['Mei', 'メイ'], psychic: ['Lyra', 'ライラ'], paladin: ['Aldric', 'アルドリック'], kappa: ['Kappa', 'カッパ'], alchemist: ['Hohen', 'ホーエン'], gunman: ['Jesse', 'ジェシー'], salary: ['Tanaka', '田中'], kagu: ['Kagutsuchi', 'カグヅチ'], mirai: ['Mirai', 'ミライ'] };
   drawer.querySelectorAll('.tabs button').forEach(b => { b.textContent = L(...tabNames[b.dataset.tab]); b.classList.toggle('on', b.dataset.tab === drawerTab); b.setAttribute('aria-selected', String(b.dataset.tab === drawerTab)); });
   drawer.querySelectorAll('article.card').forEach(a => { a.hidden = !(a.dataset.tab === drawerTab && a.dataset.lang === game.lang); });
 }

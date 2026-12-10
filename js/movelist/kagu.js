@@ -5,7 +5,7 @@
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card kagu" data-tab="kagu" data-lang="en">
       <h2>KAGUTSUCHI<span>Wandering Samurai</span></h2>
-      <p class="blurb">A plain, formal swordsman with a katana and fire. The blade stays sheathed for U, J and K and comes out for I and every technique; P + K sets the blade burning for ten seconds.</p>
+      <p class="blurb">A plain, formal swordsman with a katana and fire. The blade stays sheathed for U, J and K and comes out for I and every technique; P + K sets the blade burning for ten seconds: every blow that lands leaves them burning for 3 seconds (1 HP every 0.3 s, never lethal).</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
@@ -52,7 +52,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
 
     <article class="card kagu" data-tab="kagu" data-lang="ja" hidden>
       <h2>カグヅチ<span>流浪の侍</span></h2>
-      <p class="blurb">質素で礼儀正しい、刀と炎の剣士。U・J・Kでは刀を抜かず、Iと必殺技で抜刀する。P+Kで10秒間、刃が燃える。</p>
+      <p class="blurb">質素で礼儀正しい、刀と炎の剣士。U・J・Kでは刀を抜かず、Iと必殺技で抜刀する。P+Kで10秒間、刃が燃え、当たった相手を3秒間炎上させる（0.3秒ごとに1ダメージ・倒しきらない）。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
       <div class="scroll"><table>
         <tbody>

@@ -5,7 +5,7 @@
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card mirai" data-tab="mirai" data-lang="en">
       <h2>MIRAI<span>Gadget Girl</span></h2>
-      <p class="blurb">A kid otaku girl with gadget gauntlets and jet boots. Wind and shots from the arms, kicks from the boots. She can steer in the air. P + K lights the boots for ten seconds.</p>
+      <p class="blurb">A kid otaku girl with gadget gauntlets and jet boots. Wind and shots from the arms, kicks from the boots. She can steer in the air and air-dash (double-tap → → or ← ← in the air; 25 battery, once per jump). Steering drains the battery, the floor recharges it. She takes about 18% more damage (850 HP). P + K is Full Boost for ten seconds: unlimited battery and air dashes, +10% damage.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
@@ -52,7 +52,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
 
     <article class="card mirai" data-tab="mirai" data-lang="ja" hidden>
       <h2>ミライ<span>ガジェット少女</span></h2>
-      <p class="blurb">腕とブーツにガジェットを付けたオタクの少女。腕から風と弾、ブーツで蹴り。空中で動きを操作できる。P+Kで10秒間ブーツが点灯する。</p>
+      <p class="blurb">腕とブーツにガジェットを付けたオタクの少女。腕から風と弾、ブーツで蹴り。空中で動きを操作でき、エアダッシュ（空中で→→か←←・電池25・1ジャンプに1回）もできる。動かすと電池が減り、地面で回復する。体力は850相当（受けるダメージ約1.18倍）。P+Kで10秒間「フルブースト」：電池・エアダッシュ無制限、ダメージ1割増し。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
       <div class="scroll"><table>
         <tbody>
