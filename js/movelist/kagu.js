@@ -5,7 +5,7 @@
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card kagu" data-tab="kagu" data-lang="en">
       <h2>KAGURA<span>Wandering Samurai</span></h2>
-      <p class="blurb">A wandering swordsman of the Hitō style: a katana and fire. Every attack is the blade, and no two cuts move alike. Every cut lands two or three times (for the damage of one cut). Three hits that connect light the katana (the three lights under his feet): the next sword command that touches them is 10 frames better when guarded, and on hit 7 frames better with ×1.25 damage. Then the flame goes out and the count starts again. His techniques are eleven numbered forms; the supers hang lanterns of fire round the enemy and burst them. P + K is the Flame Mantle for ten seconds: the blade burns, and every blow that lands leaves them burning for 3 seconds (1 HP every 0.3 s, never lethal).</p>
+      <p class="blurb">A wandering swordsman of the Hitō style: a katana and fire. Every attack is the blade, and no two cuts move alike. Every cut lands two or three times (for the damage of one cut). Seven hits that connect (one cut is two or three hits) light the katana by themselves: the next sword command that touches them is 10 frames better when guarded, and on hit 7 frames better with ×1.25 damage. Then the flame goes out and the count starts again. His techniques are eleven numbered forms; the supers hang lanterns of fire round the enemy and burst them. P + K is the Flame Mantle for ten seconds: the blade burns, and every blow that lands leaves them burning for 3 seconds (1 HP every 0.3 s, never lethal).</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
@@ -56,7 +56,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     </article>
     <article class="card kagu" data-tab="kagu" data-lang="ja" hidden>
       <h2>カグラ<span>流浪の侍</span></h2>
-      <p class="blurb">緋灯流（ひとうりゅう）の流浪の剣士。刀と炎で戦い、攻撃はすべて刀。斬撃はどれも2〜3回当たる（ダメージは一太刀ぶん）。攻撃を3ヒットさせると刀が炎に包まれる（足元の灯が3つ点灯）：次に相手に触れた刀の技は、ガードされても+10F、ヒット時は+7F・ダメージ1.25倍。使うと炎は消え、数え直しになる。必殺技は壱ノ型から拾壱ノ型まで、斬り方がすべて違う。超必殺技は相手の周りに炎の灯籠をともし、最後に咲かせる。P+Kで10秒間「焔纏い」：刃が燃え、当たった相手を3秒間炎上させる（0.3秒ごとに1ダメージ・倒しきらない）。</p>
+      <p class="blurb">緋灯流（ひとうりゅう）の流浪の剣士。刀と炎で戦い、攻撃はすべて刀。斬撃はどれも2〜3回当たる（ダメージは一太刀ぶん）。攻撃を7ヒットさせると（斬撃1回で2〜3ヒット）刀が自動で炎に包まれる（足元の灯が3つ点灯）：次に相手に触れた刀の技は、ガードされても+10F、ヒット時は+7F・ダメージ1.25倍。使うと炎は消え、数え直しになる。必殺技は壱ノ型から拾壱ノ型まで、斬り方がすべて違う。超必殺技は相手の周りに炎の灯籠をともし、最後に咲かせる。P+Kで10秒間「焔纏い」：刃が燃え、当たった相手を3秒間炎上させる（0.3秒ごとに1ダメージ・倒しきらない）。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
       <div class="scroll"><table>
         <tbody>

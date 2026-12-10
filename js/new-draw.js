@@ -54,7 +54,7 @@ function kgBlade(f, o) {
   if (o.flash) return null;
   if (!f) return o.armed ? { th: nfRad(28), k: 1, es: -1, fire: NF.openingFlame } : null;
   if (f.key !== 'kagu') return null;
-  const pw = f.kAwake > 0, eng = !!f.kgFlame || !!(f.state === 'attack' && f.move && f.move.kgFlamed), fm = eng ? 1.7 : 1 + 0.18 * (f.kgHits || 0); // (each hit landed warms the blade; eng: the katana is engulfed — see the flame rule in new-style.js)
+  const pw = f.kAwake > 0, eng = !!f.kgFlame || !!(f.state === 'attack' && f.move && f.move.kgFlamed), fm = eng ? 1.7 : 1 + 0.077 * (f.kgHits || 0); // (each hit landed warms the blade; eng: the katana is engulfed — see the flame rule in new-style.js)
   if (f.state === 'guard' || f.state === 'blockstun') return { th: nfRad(82), k: 1, es: 1, fire: eng ? 1.9 : pw ? 1.2 : 0.3, eng };
   if (f.state === 'win') return { th: nfRad(-34), k: 1, es: -1, fire: 0.5 };
   const A = nfAct(f);

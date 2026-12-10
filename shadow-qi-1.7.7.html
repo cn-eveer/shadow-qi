@@ -1964,7 +1964,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card kagu" data-tab="kagu" data-lang="en">
       <h2>KAGURA<span>Wandering Samurai</span></h2>
-      <p class="blurb">A wandering swordsman of the Hitō style: a katana and fire. Every attack is the blade, and no two cuts move alike. Every cut lands two or three times (for the damage of one cut). Three hits that connect light the katana (the three lights under his feet): the next sword command that touches them is 10 frames better when guarded, and on hit 7 frames better with ×1.25 damage. Then the flame goes out and the count starts again. His techniques are eleven numbered forms; the supers hang lanterns of fire round the enemy and burst them. P + K is the Flame Mantle for ten seconds: the blade burns, and every blow that lands leaves them burning for 3 seconds (1 HP every 0.3 s, never lethal).</p>
+      <p class="blurb">A wandering swordsman of the Hitō style: a katana and fire. Every attack is the blade, and no two cuts move alike. Every cut lands two or three times (for the damage of one cut). Seven hits that connect (one cut is two or three hits) light the katana by themselves: the next sword command that touches them is 10 frames better when guarded, and on hit 7 frames better with ×1.25 damage. Then the flame goes out and the count starts again. His techniques are eleven numbered forms; the supers hang lanterns of fire round the enemy and burst them. P + K is the Flame Mantle for ten seconds: the blade burns, and every blow that lands leaves them burning for 3 seconds (1 HP every 0.3 s, never lethal).</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
@@ -2015,7 +2015,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     </article>
     <article class="card kagu" data-tab="kagu" data-lang="ja" hidden>
       <h2>カグラ<span>流浪の侍</span></h2>
-      <p class="blurb">緋灯流（ひとうりゅう）の流浪の剣士。刀と炎で戦い、攻撃はすべて刀。斬撃はどれも2〜3回当たる（ダメージは一太刀ぶん）。攻撃を3ヒットさせると刀が炎に包まれる（足元の灯が3つ点灯）：次に相手に触れた刀の技は、ガードされても+10F、ヒット時は+7F・ダメージ1.25倍。使うと炎は消え、数え直しになる。必殺技は壱ノ型から拾壱ノ型まで、斬り方がすべて違う。超必殺技は相手の周りに炎の灯籠をともし、最後に咲かせる。P+Kで10秒間「焔纏い」：刃が燃え、当たった相手を3秒間炎上させる（0.3秒ごとに1ダメージ・倒しきらない）。</p>
+      <p class="blurb">緋灯流（ひとうりゅう）の流浪の剣士。刀と炎で戦い、攻撃はすべて刀。斬撃はどれも2〜3回当たる（ダメージは一太刀ぶん）。攻撃を7ヒットさせると（斬撃1回で2〜3ヒット）刀が自動で炎に包まれる（足元の灯が3つ点灯）：次に相手に触れた刀の技は、ガードされても+10F、ヒット時は+7F・ダメージ1.25倍。使うと炎は消え、数え直しになる。必殺技は壱ノ型から拾壱ノ型まで、斬り方がすべて違う。超必殺技は相手の周りに炎の灯籠をともし、最後に咲かせる。P+Kで10秒間「焔纏い」：刃が燃え、当たった相手を3秒間炎上させる（0.3秒ごとに1ダメージ・倒しきらない）。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
       <div class="scroll"><table>
         <tbody>
@@ -16725,7 +16725,7 @@ function kgBlade(f, o) {
   if (o.flash) return null;
   if (!f) return o.armed ? { th: nfRad(28), k: 1, es: -1, fire: NF.openingFlame } : null;
   if (f.key !== 'kagu') return null;
-  const pw = f.kAwake > 0, eng = !!f.kgFlame || !!(f.state === 'attack' && f.move && f.move.kgFlamed), fm = eng ? 1.7 : 1 + 0.18 * (f.kgHits || 0); // (each hit landed warms the blade; eng: the katana is engulfed — see the flame rule in new-style.js)
+  const pw = f.kAwake > 0, eng = !!f.kgFlame || !!(f.state === 'attack' && f.move && f.move.kgFlamed), fm = eng ? 1.7 : 1 + 0.077 * (f.kgHits || 0); // (each hit landed warms the blade; eng: the katana is engulfed — see the flame rule in new-style.js)
   if (f.state === 'guard' || f.state === 'blockstun') return { th: nfRad(82), k: 1, es: 1, fire: eng ? 1.9 : pw ? 1.2 : 0.3, eng };
   if (f.state === 'win') return { th: nfRad(-34), k: 1, es: -1, fire: 0.5 };
   const A = nfAct(f);
@@ -23446,7 +23446,7 @@ function kaguParts(a, mv) {
    Every hit he lands with the katana (a guarded one does not count) lights one of the three lights at his feet. At three the katana is engulfed in flame, and the next ONE sword
    command that touches them — hit or guarded — is stronger: +10 frames for him when it is guarded, and when it hits +7 frames and damage x1.25, on top of the command's own numbers
    (every hit of that command). Then the flame goes out and the count starts again; the hits of the flamed command do not count. The hilt ram, the grab and the shot's fire are not the blade. */
-const KG_FLAME = { need: 3, guard: 10, hit: 7, dmg: 1.25 };
+const KG_FLAME = { need: 7, guard: 10, hit: 7, dmg: 1.25 };
 const MH_RULE = { kagu: KG_FLAME }; // (Mirai has no such rule any more: her hearts are a barrier, see new-fighters.js)
 const kgSword = (a, h) => { const mv = a && a.state === 'attack' && a.move; return mv && !mv.kTackle && !mv.kGrab && !mv.kPower && !(h && h.proj) ? mv : null; };
 { const base = applyHit; applyHit = function (a, d, h) {
@@ -23553,11 +23553,12 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '地上の技（ジェットナックル・ロケットキック・ガトリング・ネイル・プロペラキック）のあとは、当たっても、ガードされても、空振りでも空中に跳び上がり、すぐ空中技へつなげられる。メテオパンチも空振りで着地せず跳ね返る。空中技のあとも、いつも空中に残って次の空中技を出せる',
       '空中技のつなぎの上限を、1回のジャンプで3回（フルブースト中は4回）から、6回（フルブースト中は8回）に増やした',
       '空中 →→+K「空中スカイリフト」（上へ突き上げる蹴り・打ち上げ）と、空中 ←←+I「空中タイフーンコア」（前の下へ風の渦・3ヒット・気絶）を追加。ヒットすれば空中技へキャンセル可',
+      '空中技は、どの高さからでも地上の相手に届くように当たり判定を下へ広げた（ジェットラッシュ・リバースジェット・ループブースト・スカイフレアなど全部。以前は高い所から出すと空振りしていた）。跳ね返りは通常ジャンプの高さまで上がり、空中技のあとはさらに上へ昇る',
       'CPUも空中で →→+J・→→+K・←←+I を使う',
     ] },
     { g: 'ミライのCPUを強化', items: [
       'ミライのCPUが、遠くからはドローン射出などの飛び道具を、中距離ではジェットナックルを、これまでよりずっと多く出すように',
-      'ハードのCPU同士の勝率は、ミライ約45%（1.7.6では約36%、その前は約14%）。カグラは約45%',
+      'ハードのCPU同士の勝率は、ミライは空中技の強化でさらに上がった（1.7.6では約36%、その前は約14%）。カグラは約45%（炎の刀が7ヒットになった後の値）',
     ] },
   ] },
   { v: '1.7.6', date: '2026-12-10', notes: [
@@ -23580,7 +23581,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     ] },
     { g: 'カグラの作り直し：多段ヒット・炎の刀・硬直とダメージ', items: [
       '斬撃はどれも2〜3回当たる多段に（U・J・↓U・↓J 2段、I・K・↓K 3段、↓I 2段、壱ノ型 3段、弐〜拾ノ型 3〜6段、空中の通常技 2〜3段、超必殺技は9・12段）。1回の斬撃が何度当たっても、ダメージは一太刀ぶん（ほかのキャラと同じ水準）で、コンボの目減りも斬撃ごとに数える',
-      '固有能力「炎の刀」：攻撃を3ヒットさせると刀が自動で炎に包まれる（点火の輪とともに炎が立ち上がり、「炎刀！」。足元の灯のゲージはなくした。ヒットするたびに刀の炎が少しずつ強くなる）。炎の刀は赤とオレンジの通常の炎と違い、深紅と金の炎が刀に巻きつき、先端に火の玉が出る。燃えている間は足元に炎が広がり、火の粉が舞う。次に相手に触れた刀の技は、ガードされても自分が+10F、ヒットすれば+7Fとダメージ1.25倍（その技のすべてのヒットに）。使うと炎は消え、数え直し。刀を使わない技（柄当て・つかみ・体当たり・パワーアップ）は対象外',
+      '固有能力「炎の刀」：攻撃を7ヒットさせると（斬撃1回で2〜3ヒットなので、約3回の斬撃）刀が自動で炎に包まれる（点火の輪とともに炎が立ち上がり、「炎刀！」。足元の灯のゲージはなくした。ヒットするたびに刀の炎が少しずつ強くなる）。炎の刀は赤とオレンジの通常の炎と違い、深紅と金の炎が刀に巻きつき、先端に火の玉が出る。燃えている間は足元に炎が広がり、火の粉が舞う。次に相手に触れた刀の技は、ガードされても自分が+10F、ヒットすれば+7Fとダメージ1.25倍（その技のすべてのヒットに）。使うと炎は消え、数え直し。刀を使わない技（柄当て・つかみ・体当たり・パワーアップ）は対象外',
       '技ごとの硬直を2〜6F長くした代わりに、ダメージを増やした（通常技で約7〜16%、必殺技で約9〜25%。超必殺技は据え置き）。ヒット時・ガード時の硬直差は通常時で ほぼ0〜+1・−2〜−15',
       'ヒット数が増えたぶん、連続技の見本もダメージが増えている（例：コンボ見本8は313→394）。見本6は「胴薙ぎから肆ノ型 地這い火」に差し替え（Jは+0になったため、遅い型へはつながらない）',
       '攻撃判定は刀身に沿って動き、やられ判定・押し合い判定は体の動きに沿うように。空振りや届かない問題を直した',
