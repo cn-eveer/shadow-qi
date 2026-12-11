@@ -69,7 +69,7 @@ const F171 = (() => {
   // 1.7.8: → → + U and → → + J of everyone: no launch, bounce or knockdown (a plain hit), 2F faster, and the hit and the guard of the I (→ → + U) and the K (→ → + J):
   // +3F / −12F and +4F / −8F (the −5 below is the general guard plus; the guard minus bigger than the recovery holds the attacker on guard only)
   { const SU0 = { ninja: [20, 12], brawler: [16, 16], staff: [20, 18], psychic: [15, 20], paladin: [16, 24], kappa: [14, 20], gunman: [17, 17], salary: [10, 24], alchemist: [null, 11] };
-    for (const k of ORD) { const t = T[k] = T[k] || {}, su = SU0[k]; if (!su) continue;
+    for (const k of ORD) { const t = T[k] = T[k] || {}, su = SU0[k]; if (!su || k === 'salary') continue; // (Tanaka keeps the old →→U / →→J: launchers)
       if (su[0] != null) t['sp.fP'] = { ...(t['sp.fP'] || {}), su: su[0] - 2, hit: 3, blk: -7, plain: true };
       t['sp.fK'] = { ...(t['sp.fK'] || {}), su: su[1] - 2, ...(k === 'alchemist' ? {} : { hit: 4 }), blk: -3, plain: true }; } }
   // 1.7.1 (later request): every normal and every technique recovers 5F longer and is 5F more minus on guard (hit / counter advantage stay as they were; parries and the strings' own rule are not touched)
