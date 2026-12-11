@@ -31,6 +31,7 @@ for (const key of Object.keys(LONGEST)) { const all = (DEMOS[key] || []).filter(
   COMBO_SET[key].push(d); }
 
 const COMBO_PICK = {
+  alchemist: [],
   ninja: ["1. Jab confirm", "3. Ox charge → Snake Strike", "5. Dragon bounce → Rat Dash Kick → flurry", "10. Thunder stun → heavy confirm", "12. String launcher → bound", "13. Uppercut launcher → air slash", "18. Counter-hit Horse Hoof Kick link", "19. Low launcher → uppercut juggle", "Longest: two lifts and two bounces", "14. DP into Lv3"],
   brawler: ["1. Counter-hit Palm into jab", "3. Jump-in links into launcher", "4. Tackle into air juggle", "5. Bread and butter", "6. Palm into Qi Wave", "8. Rising Fist juggle", "12. Counter-hit Axe Kick link", "13. Low launcher → Rising Fist", "Longest: two lifts and two bounces", "10. Meteor Fist into Lv3"],
   staff: ["1. Tap confirm into Cloud Launcher", "2. Staff ram into air juggle", "4. Staff ram into air strike", "5. Cloud Rush launcher", "8. Rising Staff juggle", "14. Counter-hit Long Thrust link", "15. Low launcher → Rising Staff", "9. Rising Staff air chain", "Longest: two lifts and two bounces", "12. Cloud Rush launcher into Lv3"],
@@ -40,6 +41,25 @@ const COMBO_PICK = {
   salary: ["1. Five-hit paperwork string", "2. Promotion launcher", "3. Briefcase Smash", "4. Overtime Uppercut", "5. Wet Floor Slide", "23. Grab", "8. Angel: Halo Fist", "9. Angel: Dogeza Uppercut", "10. Angel: Holy Ascension", "11. Angel: Rising Halo", "14. Angel: Angel Glide", "16. Devil: Pitchfork Rise", "17. Devil: Dogeza Uppercut", "19. Devil: Hellfire Geyser", "20. Devil: Tail Lash", "22. Mid-combo: Normal → Angel", "23. Mid-combo: Normal → Devil", "24. Mid-combo: Angel → Devil", "25. Mid-combo: Normal → Angel → Devil"], // (25: seven normal, seven angel, seven devil, four that change form in the combo)
   gunman: ["Jesse string: five hits", "1. Sky Shot: one juggle", "4. Jump Shot into the string", "5. Quick Draw into the string", "6. Make 'em Dance, then Sky Shot", "3. Showdown: draws first", "17. Pistol-Whip Charge launches", "20. Lift, lift", "Longest: two lifts and two bounces", "14. Quick Draw into Bullet Hail"],
 };
+// 1.7.7: the ten samples are chosen by rule, not by hand: no two start with the same command and no two end with the same one (a maximum matching of starts to finishers
+// over every sample the fighter has; if the fighter ends nearly everything with one move, the last two (then three) commands are compared instead), spread from short to long, the longest last.
+function pickDistinctCombos(all, n) {
+  const startOf = d => d.steps[0].key, finOf = (d, k) => d.steps.slice(-k).map(s => s.key).join('>');
+  let best = [];
+  for (let k = 1; k <= 3; k++) {
+    const edges = new Map(); for (const d of all) { const e = startOf(d) + '\u0001' + finOf(d, k), c = edges.get(e); if (!c || d.steps.length > c.steps.length) edges.set(e, d); }
+    const adj = new Map(); for (const [e, d] of edges) { const [s] = e.split('\u0001'); if (!adj.has(s)) adj.set(s, []); adj.get(s).push([e.split('\u0001')[1], d]); }
+    const owner = new Map(); // finisher → [start, sample]
+    const tryS = (s, seen) => { for (const [f, d] of adj.get(s)) { if (seen.has(f)) continue; seen.add(f); if (!owner.has(f) || tryS(owner.get(f)[0], seen)) { owner.set(f, [s, d]); return true; } } return false; };
+    for (const s of adj.keys()) tryS(s, new Set());
+    const m = [...owner.values()].map(v => v[1]); if (m.length > best.length) best = m; if (best.length >= Math.min(n, 6)) break;
+  }
+  best.sort((x, y) => x.steps.length - y.steps.length);
+  if (best.length > n) { const out = []; for (let i = 0; i < n; i++) out.push(best[Math.round(i * (best.length - 1) / (n - 1))]); best = [...new Set(out)]; }
+  const li = best.findIndex(d => /^Longest/.test(d.name)); if (li >= 0 && li !== best.length - 1) best.push(best.splice(li, 1)[0]);
+  return best;
+}
+for (const key of Object.keys(COMBO_PICK)) { const all = COMBO_SET[key] || []; if (all.length) COMBO_PICK[key] = pickDistinctCombos(all, 10).map(d => d.name); }
 { const renumber = (nm, i) => /^\d+\.\s/.test(nm) ? nm.replace(/^\d+\.\s/, (i + 1) + '. ') : (i + 1) + '. ' + nm, renamed = {};
   for (const key of Object.keys(COMBO_PICK)) { const all = COMBO_SET[key] || [], list = [];
     COMBO_PICK[key].forEach((old, i) => { const d = all.find(x => x.name === old); if (!d) { console.warn('combo sample missing', key, old); return; }
