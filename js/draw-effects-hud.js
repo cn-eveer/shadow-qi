@@ -567,6 +567,7 @@ function drawSuperFX(front) {
   ctx.restore();
 }
 function drawPreview() {
+  if (game.mode === 'select' || game.mode === 'online') { drawSelectPreview(); return; }
   const p2 = game.p2Char, mirror = p2 === game.p1Char; // (the same fighter on both sides: the CPU wears the second palette, as in the match)
   [[game.p1Char, 150, 1], [p2, 810, -1]].forEach(([key, x, fc], i) => {
     const sel = i === 0;

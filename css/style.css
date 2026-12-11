@@ -379,3 +379,96 @@ body.mobile .panel.lobby .lleft{gap:3.4cqh}
 
 body.mobile.hasbar main{padding-top:32px;box-sizing:border-box}
 body.mobile.hasbar .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px), (100dvh - 32px) * 16 / 9)}
+
+/* ===== 1.7.9 menus: the centred title menu and the shared fighter-select screen ===== */
+.overlay:has(.mainmenu){background:linear-gradient(180deg,rgba(14,10,30,.12),rgba(14,10,30,.6));overflow:hidden;align-items:center}
+.panel.mainmenu{width:min(460px,92cqw)}
+.panel.mainmenu .logo{font-size:clamp(24px,5.2cqw,60px);margin-bottom:clamp(8px,2cqw,26px)}
+.mlist{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.2cqw,14px)}
+.mbtn{width:min(100%,24cqw);min-width:230px;box-sizing:border-box;min-height:clamp(38px,5.6cqw,68px);display:flex;align-items:center;justify-content:center;font:400 clamp(15px,2.3cqw,28px) var(--hud);letter-spacing:.06em;color:#f5f2ff;cursor:pointer;
+  background:linear-gradient(180deg,rgba(60,52,104,.86),rgba(26,22,58,.9));border:2px solid rgba(255,255,255,.34);border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .1s,border-color .12s,filter .12s}
+.mbtn:hover,.mbtn:focus-visible{border-color:#fff;filter:brightness(1.18);transform:translateY(-1px)}
+.mbtn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.45)}
+.mbtn.p1{background:linear-gradient(180deg,#ff8aa6,#e0446c);border-color:#ffd0dc;color:#2a0b16;box-shadow:0 4px 0 #8c2440,inset 0 1px 0 rgba(255,255,255,.4)}
+.mbtn.p2{background:linear-gradient(180deg,#5db1ff,#2563eb);border-color:#bfe0ff;color:#fff;box-shadow:0 4px 0 #123a8f,inset 0 1px 0 rgba(255,255,255,.4)}
+.mfoot{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:clamp(8px,1.6cqw,20px);opacity:.85}
+body.mobile .mbtn{min-height:clamp(30px,11cqh,44px);min-width:0;width:min(100%,46cqw);font-size:clamp(13px,4.4cqh,20px)}
+body.mobile .mlist{gap:clamp(4px,1.8cqh,8px)}
+body.mobile .panel.mainmenu .logo{font-size:clamp(20px,9cqh,38px);margin-bottom:clamp(4px,2cqh,12px)}
+/* the fighter-select screen (also the online lobby): back top left, the grid in the middle, the fighters zoomed on both sides, a note on each bottom left / right */
+.overlay:has(.selscr){padding:0;overflow:hidden;align-items:stretch;background:linear-gradient(180deg,rgba(14,10,30,.1),rgba(14,10,30,.42))}
+.selscr{position:relative;width:100%;height:100%;color:#f5f2ff;font-family:var(--body)}
+.selscr .sback{position:absolute;left:1.6cqw;top:1.6cqw;background:rgba(14,12,32,.62);z-index:3}
+.selscr .seltop{position:absolute;left:0;right:0;top:1.2cqw;text-align:center;pointer-events:none}
+.selscr .seltop .logo{font-size:clamp(16px,3cqw,38px);margin:0}
+.selscr .selask{font:700 clamp(11px,1.7cqw,19px) var(--body);margin-top:.3cqw;text-shadow:0 2px 6px #000}
+.selsteps{display:flex;justify-content:center;gap:.8cqw;margin-top:.5cqw}
+.selsteps .chip{font:700 clamp(9px,1.2cqw,14px) var(--body);padding:.15em .9em;border-radius:999px;border:2px solid rgba(255,255,255,.3);background:rgba(14,12,32,.6);opacity:.7}
+.selsteps .chip.on{opacity:1;border-color:#fff;background:rgba(255,255,255,.2)}
+.selsteps .chip.done{border-color:#5fe08a;opacity:.95}
+.selscr .selmid{position:absolute;left:50%;transform:translateX(-50%);top:11.5cqw;width:41cqw;display:flex;flex-direction:column;gap:.9cqw}
+.selscr .selgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7cqw}
+.selscr .pick{min-height:5.9cqw;padding:.4cqw .6cqw;border-radius:10px;display:flex;flex-direction:column;justify-content:center;background:rgba(14,12,32,.74)}
+.selscr .pick b{font-size:clamp(11px,1.75cqw,22px);white-space:nowrap}
+.selscr .pick small{font-size:clamp(8px,1cqw,12px)}
+.selscr .pick:disabled:not(.on){opacity:.4;cursor:not-allowed}
+.selscr .selok{width:100%;box-sizing:border-box;min-height:5.6cqw;font-size:2.2cqw;display:flex;align-items:center;justify-content:center}
+.selscr .seldiff{display:flex;align-items:center;justify-content:center;gap:.6cqw;font:700 clamp(10px,1.3cqw,15px) var(--body)}
+.selscr .seldiff button{font:400 clamp(10px,1.3cqw,15px) var(--hud);color:#fff;background:rgba(14,12,32,.7);border:2px solid rgba(255,255,255,.2);border-radius:999px;padding:.15em .9em;cursor:pointer}
+.selscr .seldiff button.on{border-color:#fff;background:rgba(255,255,255,.2)}
+.selinfo{position:absolute;bottom:1.4cqw;width:27.5cqw;box-sizing:border-box;padding:1cqw 1.2cqw;border-radius:12px;background:rgba(12,10,28,.82);border:2px solid rgba(255,255,255,.2);text-align:left;font:600 clamp(9px,1.2cqw,14px)/1.4 var(--body)}
+.selinfo.L{left:1.5cqw}.selinfo.R{right:1.5cqw}
+.selinfo.act{border-color:#fff}
+.selinfo .sih{display:flex;align-items:baseline;gap:.6cqw;margin-bottom:.3cqw}
+.selinfo .sih b{font:400 clamp(12px,1.8cqw,22px) var(--hud)}
+.selinfo .sih small{opacity:.8;font-size:clamp(8px,1.05cqw,12px)}
+.selinfo p{margin:0 0 .4cqw}
+.selinfo .spw{opacity:.95}
+.selinfo .spw span{display:inline-block;font:700 clamp(8px,1cqw,12px) var(--body);padding:0 .6em;border-radius:999px;background:#ffd27a;color:#2a1b00;margin-right:.4em}
+.selscr.online .selmid{left:27cqw;transform:none;width:39cqw}
+.selscr.online .selmid .pick{min-height:5.4cqw}
+.selscr.online .selmid .go.selok{background:#ff7a96}
+.selscr.online.confirmed .selmid .go.selok{background:transparent;color:#f5f2ff;border:2px solid rgba(255,255,255,.4);box-shadow:none}
+.selscr .selright{position:absolute;right:1.5cqw;top:11.5cqw;bottom:1.4cqw;width:28cqw;box-sizing:border-box;padding:1.2cqw;border-radius:14px;background:rgba(12,10,28,.82);border:2px solid rgba(255,255,255,.22);display:flex;flex-direction:column;gap:.9cqw;text-align:left;overflow:hidden}
+.selscr .selright.off{opacity:.55;justify-content:center;align-items:center;text-align:center;border-style:dashed}
+.selright .rwait{display:flex;flex-direction:column;gap:.6cqw;font:600 clamp(10px,1.3cqw,15px)/1.45 var(--body)}
+.selright .rwait b{font:400 clamp(13px,1.9cqw,22px) var(--hud)}
+.selright .netin{font-weight:700;border-radius:10px;border:2px solid rgba(255,255,255,.3);background:rgba(10,8,26,.6);color:#fff}
+.selright .roomlist{max-height:none;flex:1;min-height:0}
+.selright .lbl{margin:0;font:700 clamp(11px,1.3cqw,15px) var(--body);opacity:.85}
+.selright .netin{width:100%;box-sizing:border-box;text-align:left;font-size:clamp(13px,1.8cqw,20px);min-height:clamp(32px,4cqw,48px)}
+.selright .netin:disabled{opacity:.55}
+.selright .vsrow{justify-content:flex-start;margin-top:0;gap:clamp(4px,.7cqw,8px)}
+.selright .vsrow button{font-size:clamp(11px,1.3cqw,15px);padding:0 clamp(8px,1.1cqw,14px);min-height:clamp(30px,3.6cqw,44px)}
+.selright .vsrow button:disabled{cursor:not-allowed;opacity:.45}
+.selright .vsrow button.on:disabled{opacity:1;border-color:#52a9ff;background:rgba(82,169,255,.35);box-shadow:0 0 0 2px rgba(82,169,255,.35)}
+.selright .go.big{width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:5.6cqw;font-size:2.2cqw;background:linear-gradient(180deg,#52a9ff,#2563eb);color:#fff;border:0;border-radius:14px;box-shadow:0 5px 0 #123a8f}
+.selright .go.big small{font:700 clamp(9px,1.1cqw,13px) var(--body);opacity:.9}
+.selright .go.big.waiting{flex-direction:row;gap:.6em;background:linear-gradient(180deg,#f5b942,#d9870d);box-shadow:0 5px 0 #8a5206;animation:netpulse 1.3s ease-in-out infinite;cursor:default}
+.selright .go.sm{font-size:clamp(12px,1.6cqw,18px);padding:0 1em;min-height:clamp(32px,4cqw,48px);white-space:nowrap;border-radius:10px}
+.selright .go:disabled:not(.waiting){opacity:.5;cursor:not-allowed}
+.selright .roomnew{display:flex;gap:clamp(5px,.8cqw,10px)}
+.selright .roombox{display:flex;align-items:center;gap:.7em;padding:clamp(6px,1cqw,12px);border-radius:12px;background:rgba(245,185,66,.16);border:2px solid #f5b942}
+.selright .roombox b{display:block;font-size:clamp(13px,1.7cqw,20px)}
+.selright .roombox small{font:600 clamp(10px,1.2cqw,14px) var(--body);opacity:.85}
+.selright .roomhead{display:flex;align-items:center;justify-content:space-between;font:700 clamp(11px,1.3cqw,15px) var(--body)}
+.selright .roomlist{display:flex;flex-direction:column;gap:clamp(3px,.6cqw,8px);max-height:clamp(70px,17cqw,230px);overflow-y:auto;overscroll-behavior:contain;padding:clamp(3px,.5cqw,6px);border-radius:12px;background:rgba(10,8,26,.45);border:2px solid rgba(255,255,255,.14)}
+.selright .roomlist.loading{opacity:.6}
+.selright .rempty{padding:1.2em .5em;text-align:center;font:600 clamp(11px,1.3cqw,15px) var(--body);opacity:.75}
+.selright .room{display:flex;align-items:center;gap:.6em;padding:clamp(4px,.7cqw,8px) clamp(6px,.9cqw,10px);border-radius:10px;background:rgba(255,255,255,.08)}
+.selright .room.busy{opacity:.55}
+.selright .rinfo{flex:1;min-width:0}
+.selright .rinfo b{display:block;font-size:clamp(12px,1.6cqw,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selright .rinfo small{font:600 clamp(10px,1.15cqw,13px) var(--body);opacity:.75}
+.selright .cancel{align-self:stretch;min-height:clamp(36px,4.4cqw,52px);font-size:clamp(13px,1.7cqw,19px);border-color:#ff8a9d;color:#ffd3da}
+.selright .netstat{display:flex;align-items:center;gap:.6em;min-height:clamp(34px,4.4cqw,52px);padding:clamp(5px,.9cqw,10px) clamp(7px,1.1cqw,14px);border-radius:10px;background:rgba(10,8,26,.55);border:2px solid rgba(255,255,255,.16);font:700 clamp(11px,1.4cqw,16px) var(--body)}
+.selright .netstat.search,.selright .netstat.wait,.selright .netstat.room,.selright .netstat.join,.selright .netstat.link{border-color:#f5b942;background:rgba(245,185,66,.16)}
+.selright .netstat.link{border-color:#5fe08a;background:rgba(95,224,138,.18)}
+.spin{flex:none;width:1.1em;height:1.1em;border-radius:50%;border:.18em solid rgba(255,255,255,.35);border-top-color:#fff;animation:netspin .8s linear infinite}
+.selright .lbl{margin:0;font:700 clamp(10px,1.2cqw,14px) var(--body);opacity:.85}
+.selright .go.big{min-height:5.6cqw}
+.selright .go.sm{min-height:4.4cqw}
+.selright .netin{width:100%;box-sizing:border-box;min-height:4.4cqw;padding:.2em .7em;font-size:clamp(12px,1.6cqw,18px)}
+.selright .roomnew{display:flex;gap:.6cqw}
+.selright .roomnew .netin{flex:1;min-width:0}
+body.mobile .selscr .selok,body.mobile .selscr .selright .go.big{min-height:0;height:clamp(26px,11cqh,40px)}

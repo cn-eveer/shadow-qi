@@ -1,0 +1,89 @@
+'use strict';
+/* ================= the new menus (1.7.9): a centred main menu, and one character-select screen shared by VS CPU, Training, CPU vs CPU, Combo samples and Online =================
+   Back sits top left, the grid of fighters in the middle, the chosen fighters zoomed in on the left and right of the stage, and a short note on each (style + power-up) bottom left / right.
+   Pick a fighter, press OK; for the modes with an opponent the second pick follows. Quitting a match from the pause menu comes back here, not to the title. */
+const SEL_INFO = { // style: two short sentences · power: one
+  ninja: { style: ['A swift ninja with a sword, clones, fire and lightning. He is best at fast pressure and tricky mix-ups.', '刀・分身・炎と雷を使う素早い忍者。速い攻めと揺さぶりが得意です。'], power: ['Shadow Awakening: for 10 seconds shadows echo his strikes.', '影の覚醒：10秒間、影が攻撃に続いて追撃します。'] },
+  brawler: { style: ['A heavy-fisted brawler who fights with qi. Strong punches and qi blasts reward getting close.', '気を操る重い拳の格闘家。強いパンチと気功弾で、近づくほど有利です。'], power: ['Qi Awakening: for 10 seconds his qi flares and his attacks hit harder.', '気の覚醒：10秒間、気が燃え上がり攻撃が強くなります。'] },
+  staff: { style: ['A staff prodigy with long reach and high jumps. She fights best from above, with air attacks.', '長い棍と高いジャンプの天才。空中からの攻撃が得意です。'], power: ['Awakening: for 10 seconds her staff reaches even farther.', '覚醒：10秒間、棍のリーチがさらに伸びます。'] },
+  psychic: { style: ['A sage with rune circles and crystals of light. Orbs fight beside her from a distance.', '魔法陣と光の水晶を操る賢者。オーブがともに戦い、離れた間合いが得意です。'], power: ['Gravity Field: three orbs circle her for 10 seconds and fire rays.', '重力領域：10秒間、3つのオーブが周りを回り光線を放ちます。'] },
+  paladin: { style: ['A slow, sturdy holy knight. He parries, holds techniques and can shelter behind the Aegis.', '遅いが頑丈な聖騎士。受け流しと長押し技、イージスで耐え抜きます。'], power: ['Oath of Light: a halo wards him for 10 seconds.', '光の誓い：10秒間、光の輪が身を守ります。'] },
+  kappa: { style: ['A cute kappa with claws, a shell and a dish on his head. His water can flood the whole stage.', '頭に皿のある可愛いカッパ。爪と甲羅、ステージ全体を水没させる水が武器です。'], power: ['High Tide: the stage floods for 10 seconds.', '満ち潮：10秒間、ステージが水に沈みます。'] },
+  gunman: { style: ['A gunslinger with two revolvers and a long coat. He shoots at mid-range and from the air, and never kicks.', '二丁拳銃とロングコートのガンマン。中距離とジャンプからの射撃が得意で、足技はありません。'], power: ['Dead-Eye: for 10 seconds he draws quicker and his bullets fly faster.', 'デッドアイ：10秒間、抜き撃ちが速くなり弾も速く飛びます。'] },
+  salary: { style: ['A salaryman with a briefcase and necktie. An angel and a devil on his shoulders answer his calls.', 'カバンとネクタイのサラリーマン。両肩の天使と悪魔が呼びかけに応えます。'], power: ['Overtime: for 10 seconds the angel mends him and the devil drives him on.', '残業：10秒間、天使が回復させ、悪魔が背中を押します。'] },
+  alchemist: { style: ['A doctor who fights beside his stone golem. U and I are the golem, J and K are his own stones, and strung together they work as one.', 'ゴーレムとともに戦う博士。U・Iはゴーレム、J・Kは博士自身の攻撃で、つなげて二人で一つの戦い方です。'], power: ['Golem Armour: he wears the golem like armour for 10 seconds.', 'ゴーレムアーマー：10秒間、ゴーレムを鎧としてまといます。'] },
+  kagu: { style: ['A plain, formal wandering samurai of the Hitō style. Eleven forms of katana and fire.', '質素で礼儀正しい流浪の侍。刀と炎の十一の型で戦います。'], power: ['Flame Mantle: his blade burns for 10 seconds.', '炎の外套：10秒間、刃が燃え上がります。'] },
+  mirai: { style: ['A gadget girl who steers in the air with jet boots. She fights with wind and shots from her arm gadgets.', 'ジェットブーツで空中を自在に動くガジェット少女。風と腕のガジェットの弾で戦います。'], power: ['Full Boost: for 20 seconds she jumps farther and higher and deals 10% more damage.', 'フルブースト：20秒間、ジャンプが遠く高くなり、ダメージが10%増えます。'] },
+  tamer: { style: ['An Ice Age boy who fights with a spear from the back of a mammoth. A sabre-toothed cat and an eagle join in when he calls.', 'マンモスに乗って槍で戦う氷河期の少年。呼びかけに剣歯虎と大鷲が加勢します。'], power: ['Herd Bond: for 10 seconds his friends glow with ice and he deals 15% more damage.', '群れの絆：10秒間、仲間が氷をまとい、ダメージが15%増えます。'] },
+};
+const MENU_MODE = () => game.mode === 'menu' || game.mode === 'select' || game.mode === 'online';
+const SEL_TWO = { cpu: true, training: true, watch: true, demo: false };
+function selEnter() { // (the same things the title screen did when it opened)
+  game.paused = false; game.netMenu = false; tbar.hidden = true; dbar.hidden = true; syncBar();
+  if (IS_MOBILE && lastMenuView !== true) { lastMenuView = true; layoutTouch(); }
+  ov.hidden = false;
+}
+function selGridHTML(cur, locked) {
+  return CHAR_ORDER.filter(k => !HIDDEN_CHARS.has(k)).map(k => `<button class="pick ${k} ${cur === k ? 'on' : ''}" data-selc="${k}" aria-pressed="${cur === k}" ${locked ? 'disabled' : ''}><b>${nm(CHARS[k])}</b><small>${L(CHARS[k].title, CHARS[k].titleJa)}</small></button>`).join('');
+}
+function selInfoHTML(key, side, act) {
+  const I = SEL_INFO[key]; if (!I) return '';
+  return `<div class="selinfo ${side} ${act ? 'act' : ''}"><div class="sih"><b>${nm(CHARS[key])}</b><small>${L(CHARS[key].title, CHARS[key].titleJa)}</small></div><p>${L(I.style[0], I.style[1])}</p><p class="spw"><span>${L('Power-up', 'パワーアップ')}</span> ${L(I.power[0], I.power[1])}</p></div>`;
+}
+const SEL_TITLE = { cpu: ['VS CPU', 'CPU対戦'], training: ['TRAINING', 'トレーニング'], watch: ['CPU VS CPU', 'CPU対CPU'], demo: ['COMBO SAMPLES', 'コンボ見本'], online: ['ONLINE BATTLE', 'オンライン対戦'] };
+function showSelect(kind, step) {
+  game.mode = 'select'; game.selKind = kind; const two = SEL_TWO[kind]; game.selStep = two && step === 'p2' ? 'p2' : 'p1'; selEnter();
+  const st = game.selStep, cur = st === 'p1' ? game.p1Char : game.p2Char;
+  const ask = st === 'p1' ? L('Choose your fighter', 'あなたのキャラクターを選んでください') : kind === 'training' ? L('Choose the training dummy', 'トレーニング相手を選んでください') : kind === 'watch' ? L('Choose the second CPU', '2人目のCPUを選んでください') : L('Choose your opponent', '対戦相手を選んでください');
+  const chip = (n, txt, on, done) => `<span class="chip ${on ? 'on' : ''} ${done ? 'done' : ''}">${done ? '✓ ' : ''}${txt}</span>`;
+  const steps = two ? `<div class="selsteps">${chip(1, kind === 'watch' ? 'CPU 1' : L('You', 'あなた'), st === 'p1', st === 'p2')}${chip(2, kind === 'watch' ? 'CPU 2' : kind === 'training' ? L('Dummy', 'ダミー') : L('Opponent', '相手'), st === 'p2', false)}</div>` : '';
+  const diff = st === 'p2' && (kind === 'cpu' || kind === 'watch') ? `<div class="seldiff"><span>${L('Difficulty', '難易度')}</span>${DIFF_ORDER.map(k => `<button class="${game.diff === k ? 'on' : ''}" data-seldiff="${k}" aria-pressed="${game.diff === k}">${L(...DIFF_NAMES[k])}</button>`).join('')}</div>` : '';
+  const okTxt = two && st === 'p1' ? L('OK', 'OK') : kind === 'demo' ? L('OK — watch', 'OK ・見る') : L('OK — fight!', 'OK ・対戦！');
+  ov.innerHTML = `<div class="selscr ${kind}">
+    <button class="ghost sm sback" data-sel="back">${L('‹ Back', '‹ 戻る')}</button>
+    <div class="seltop"><div class="logo sm">${L(...SEL_TITLE[kind])}</div><div class="selask">${ask}</div>${steps}</div>
+    <div class="selmid"><div class="selgrid">${selGridHTML(cur, false)}</div>${diff}<button class="go selok" data-sel="ok">${okTxt}</button></div>
+    ${selInfoHTML(game.p1Char, 'L', st === 'p1')}${two ? selInfoHTML(game.p2Char, 'R', st === 'p2') : ''}
+  </div>`;
+  selBind(kind);
+}
+function selBind(kind) {
+  ov.querySelectorAll('[data-selc]').forEach(b => b.addEventListener('click', () => { initAudio(); selPick(b.dataset.selc); }));
+  ov.querySelectorAll('[data-seldiff]').forEach(b => b.addEventListener('click', () => { initAudio(); game.diff = b.dataset.seldiff; try { localStorage.setItem('sq-diff', game.diff); } catch (e) {} applyLang(); sfx('select'); showSelect(kind, game.selStep); }));
+  ov.querySelectorAll('[data-sel]').forEach(b => b.addEventListener('click', () => { initAudio(); if (b.dataset.sel === 'ok') selOK(); else selBack(); }));
+  const ok = ov.querySelector('.selok'); if (ok) ok.focus({ preventScroll: true });
+}
+function selPick(k) { if (game.selStep === 'p2') game.p2Char = k; else game.p1Char = k; sfx('select'); showSelect(game.selKind, game.selStep); }
+function selOK() {
+  const kind = game.selKind; sfx('select');
+  if (SEL_TWO[kind] && game.selStep === 'p1') { showSelect(kind, 'p2'); return; }
+  if (kind === 'cpu') startMatch(false, false);
+  else if (kind === 'training') startMatch(true);
+  else if (kind === 'watch') startMatch(false, true);
+  else if (kind === 'demo') { game.demoSet = 'combos'; startMatch(true, false, true); }
+}
+function selBack() { sfx('select'); if (SEL_TWO[game.selKind] && game.selStep === 'p2') showSelect(game.selKind, 'p1'); else showMenu(); }
+function selStepChar(d) { // the arrow keys: left / right one fighter, up / down one row of the three-wide grid
+  const L2 = CHAR_ORDER.filter(k => !HIDDEN_CHARS.has(k)), cur = game.selStep === 'p2' ? game.p2Char : game.p1Char, i = L2.indexOf(cur);
+  selPick(L2[(i + d + L2.length) % L2.length]);
+}
+// where a quit-to-menu goes: back to the fighter pick of the mode you were in
+function backToSelect() { const k = game.demo ? 'demo' : game.training ? 'training' : game.watch ? 'watch' : 'cpu'; showSelect(k, 'p1'); }
+// the zoomed fighters on both sides of the stage. Each is fitted into its own side column (never over the buttons in the middle): the zoom comes from his drawn width and height
+const SEL_EXT = { ninja: [43, 61, 128], brawler: [43, 69, 149], staff: [34, 166, 165], psychic: [37, 46, 242], paladin: [54, 117, 211], kappa: [32, 73, 99], gunman: [35, 34, 163], salary: [36, 42, 144], alchemist: [60, 60, 146], kagu: [45, 38, 144], mirai: [32, 43, 134], tamer: [85, 114, 199] }; // [left, right, height] at 1× facing right (measured)
+function drawSelectPreview() {
+  const online = game.mode === 'online', two = !online && SEL_TWO[game.selKind], p1 = game.p1Char, p2 = game.p2Char, mirror = two && p2 === p1, GY = 352;
+  const one = (key, x0, x1, fc, on, alt) => {
+    const E = SEL_EXT[key] || [50, 60, 170], sl = fc > 0 ? E[0] : E[1], sr = fc > 0 ? E[1] : E[0] , Z = Math.min(1.62, 318 / E[2], (x1 - x0) / (sl + sr + 16)), x = x0 + ((x1 - x0) - (sl + sr) * Z) / 2 + sl * Z;
+    ctx.save(); ctx.beginPath(); ctx.rect(x0 - 4, 0, x1 - x0 + 8, H); ctx.clip(); // (nothing, not even a long weapon, crosses into the middle)
+    ctx.translate(x, GY); ctx.scale(Z, Z); ctx.translate(-x, -GROUND);
+    const g = ctx.createRadialGradient(x, GROUND, 4, x, GROUND, 120); g.addColorStop(0, `rgba(${CHARS[key].auraCol},${on ? 0.55 : 0.25})`); g.addColorStop(1, `rgba(${CHARS[key].auraCol},0)`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, GROUND, 120, 28, 0, 0, Math.PI * 2); ctx.fill();
+    const p = idlePose(globalT * 0.04 + (fc < 0 ? 1.7 : 0), key); drawShadow(x, 0, CHARS[key].scale);
+    opPose(key, p, x, GROUND, fc, { aura: on, alpha: on ? 1 : 0.55, alt });
+    ctx.restore();
+  };
+  const st = online ? 'p1' : game.selStep;
+  one(p1, 6, 264, 1, st === 'p1', false);
+  if (two) one(p2, W - 264, W - 6, -1, st === 'p2', mirror);
+}

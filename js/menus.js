@@ -7,17 +7,17 @@ function bindOverlay() {
     if (d.diff) { setDiff(d.diff); sfx('select'); return; }
     if (d.char) { game.p1Char = d.char; sfx('select'); showMenu(); }
     if (d.vs) { game.p2Char = d.vs; sfx('select'); showMenu(); }
-    else if (d.act === 'start') startMatch(false, false);
-    else if (d.act === 'online') showOnline();
+    else if (d.act === 'start') showSelect('cpu');
+    else if (d.act === 'online') { NET.charOK = false; showOnline(); }
     else if (d.act === 'opening') startOpening();
     else if (d.act === 'moves') { drawerTab = game.p1Char; openDrawer(true, 'moves'); } // the selected fighter's full move list
     else if (d.act === 'skipop') { initAudio(); try { localStorage.setItem('sq-opening', '1'); } catch (x) {} showMenu(); }
     else if (d.act === 'rematch') startMatch(false, game.watch);
-    else if (d.act === 'watch') startMatch(false, true);
-    else if (d.act === 'demo') { if (d.who) game.p1Char = d.who; game.demoSet = 'combos'; startMatch(true, false, true); }
+    else if (d.act === 'watch') showSelect('watch');
+    else if (d.act === 'demo') showSelect('demo');
     else if (d.act === 'punish') { if (d.who) game.p1Char = d.who; game.demoSet = 'punish'; startMatch(true, false, true); }
-    else if (d.act === 'training') startMatch(true);
-    else if (d.act === 'menu') showMenu();
+    else if (d.act === 'training') showSelect('training');
+    else if (d.act === 'menu') backToSelect();
     else if (d.act === 'resume') togglePause(false);
     else if (d.act === 'restart') startMatch(game.training && !game.demo, game.watch, game.demo);
     else if (d.act === 'moves') { drawerTab = game.demo ? game.p1Char : (fighters[0] ? fighters[0].key : 'ctl'); openDrawer(true, 'moves'); }
@@ -138,51 +138,25 @@ function setRepeat() {
 }
 function toggleRepeat() { game.repeatOn = !game.repeatOn; setRepeat(); sfx('select'); updateMoveList(); }
 function stepEvery(d) { const i = REP_EVERY.indexOf(game.repEvery || 1.5); game.repEvery = REP_EVERY[clamp(i + d, 0, REP_EVERY.length - 1)]; setRepeat(); sfx('select'); updateMoveList(); }
-function showMenu() {
+function showMenu() { // the title screen: the modes in one centred column, every button the same size
   game.mode = 'menu'; game.paused = false; game.netMenu = false; tbar.hidden = true; dbar.hidden = true; syncBar();
   if (IS_MOBILE && lastMenuView !== true) { lastMenuView = true; layoutTouch(); }
-  const c = game.p1Char;
-  // (the CPU can be the same fighter: a mirror match, the CPU in the second palette and its effects in another hue)
-  const blurbs = {}; // each fighter's explanation, shown in full for the one you've picked
-  const pick = (k, blurb, ja) => { blurbs[k] = L(blurb, ja); if (HIDDEN_CHARS.has(k)) return ''; return `<button class="pick ${k} ${c === k ? 'on' : ''}" data-char="${k}" aria-pressed="${c === k}"><b>${nm(CHARS[k])}</b><small>${L(CHARS[k].title, CHARS[k].titleJa)}</small></button>`; };
   ov.hidden = false;
-  ov.innerHTML = `${IS_MOBILE ? `<div class="mtop"><button class="ghost sm" data-act="lang" lang="${game.lang === 'ja' ? 'en' : 'ja'}">${game.lang === 'ja' ? 'English' : '日本語'}</button><button class="ghost sm" data-act="settings">${L('⚙ Settings', '⚙ 設定')}</button></div>` : ''}<div class="panel menu">
+  const B = (act, en, ja, cls = '') => `<button class="mbtn ${cls}" data-act="${act}"><span>${L(en, ja)}</span></button>`;
+  ov.innerHTML = `${IS_MOBILE ? `<div class="mtop"><button class="ghost sm" data-act="lang" lang="${game.lang === 'ja' ? 'en' : 'ja'}">${game.lang === 'ja' ? 'English' : '日本語'}</button></div>` : ''}<div class="panel menu mainmenu">
     <div class="logo">SHADOW <span class="x">✕</span> QI</div>
-    <div class="mcols">
-    <div class="mleft">
-    <div class="lbl">${L('Pick your fighter.', 'キャラクターを選んでください')}</div>
-    <div class="picks">
-      ${pick('ninja', 'Shadow Ninja. Clones, a sword, fire and lightning.', '影の忍者。分身、刀、炎と雷。')}
-      ${pick('brawler', 'Qi Brawler. Heavy fists and qi blasts.', '気の拳士。重い拳と気功弾。')}
-      ${pick('staff', 'Staff Prodigy. Long staff, high jumps, air attacks.', '棍の天才。長い棍、高いジャンプ、空中からの攻撃。')}
-      ${pick('psychic', 'Psychic Sage. Rune circles, crystals of light, and orbs that fight beside her.', '超能力の賢者。魔法陣、光の水晶、ともに戦うオーブ。')}
-      ${pick('paladin', 'Holy Paladin. Slow and sturdy: parries, held techniques and the Aegis.', '聖騎士。重く頑丈：受け流し、長押し技、イージス。')}
-      ${pick('kappa', 'Mythic Kappa. Cute, with a dish on his head: claws, a shell, and water that floods the whole stage.', '幻獣カッパ。頭に皿の可愛いカッパ：爪、甲羅、ステージ全体を水没させる水。')}
-      ${pick('gunman', 'Gunslinger. Two revolvers and a long coat: mid-range shots, jump shots, no kicks.', 'ガンマン。二丁拳銃とロングコート：中距離の射撃、ジャンプショット、足技なし。')}
-      ${pick('salary', 'Salaryman. Briefcase, necktie and the morning train; an angel and a devil ride his shoulders and answer his calls.', 'サラリーマン。カバンとネクタイ、そして満員電車。両肩の天使と悪魔が呼びかけに応える。')}
-      ${pick('alchemist', 'Golem Doctor. U and I: his stone golem’s blows. J and K: his own stone-knuckle and glowing stones. Strung together, they fight as one.', 'ゴーレム博士。U・Iは石のゴーレムの攻撃、J・Kは博士自身の石拳と光る石。つなげて二人で一つの戦い方。')}
-      ${pick('kagu', 'Wandering Samurai. A plain, formal swordsman of the Hitō style: eleven forms of katana and fire, and a burning blade (P + K).', '流浪の侍。質素で礼儀正しい緋灯流の剣士：刀と炎の十一の型、P+Kで刃が燃える。')}
-      ${pick('mirai', 'Gadget Girl. Steers in the air with jet boots, wind and shots from her arm gadgets.', 'ガジェット少女。ジェットブーツで空中を操作し、腕のガジェットから風や弾を放つ。')}
-      ${pick('tamer', 'Beast Tamer. An Ice Age boy with a spear: an eagle, a sabre-toothed cat and a mammoth answer his calls.', '獣使いの少年。氷河期の少年が槍で戦い、大鷲、剣歯虎、マンモスが呼びかけに応える。')}
+    <div class="mlist">
+      ${B('start', 'VS CPU', 'CPU対戦', 'p1')}
+      ${B('online', 'ONLINE', 'オンライン対戦', 'p2')}
+      ${B('training', 'TRAINING', 'トレーニング')}
+      ${B('demo', 'COMBO SAMPLES', 'コンボ見本')}
+      ${B('watch', 'CPU VS CPU', 'CPU対CPU')}
+      ${B('settings', 'SETTINGS', '設定')}
     </div>
-    <div class="pickinfo"><span><b>${nm(CHARS[c])}</b> ${blurbs[c]}</span><button class="ghost sm" data-act="moves">${L('Move list', '技表')}</button></div>
-    </div>
-    <div class="mright">
-    ${IS_MOBILE ? `<div class="cpuset"><label class="msel"><span>${L('CPU opponent', 'CPUの相手')}</span><select data-vsel>${CHAR_ORDER.map(k => `<option value="${k}" ${game.p2Char === k ? 'selected' : ''}>${nm(CHARS[k])}</option>`).join('')}</select></label><label class="msel"><span>${L('Difficulty', '難易度')}</span><select data-dsel>${DIFF_ORDER.map(k => `<option value="${k}" ${game.diff === k ? 'selected' : ''}>${L(...DIFF_NAMES[k])}</option>`).join('')}</select></label></div>` : `
-    <div class="vsrow">${L('CPU opponent:', 'CPUの相手：')} ${CHAR_ORDER.map(k => `<button class="${game.p2Char === k ? 'on' : ''}" data-vs="${k}" aria-pressed="${game.p2Char === k}">${nm(CHARS[k])}</button>`).join('')}</div>
-    <div class="vsrow">${L('Difficulty:', '難易度：')} ${DIFF_ORDER.map(k => `<button class="${game.diff === k ? 'on' : ''}" data-diff="${k}" aria-pressed="${game.diff === k}">${L(...DIFF_NAMES[k])}</button>`).join('')}</div>
-    `}
-    <div class="row mainrow"><button class="go" data-act="start">${L('VS CPU', 'CPU対戦')}</button><button class="go online" data-act="online"><span>${L('Online battle', 'オンライン対戦')}</span><small>${L('Play real people', '世界の人と対戦')}</small></button></div>
-    <div class="row subrow"><button class="ghost sub" data-act="training">${L('Training', 'トレーニング')}</button><button class="ghost sub" data-act="watch">${L('CPU vs CPU', 'CPU対CPU')}</button><button class="ghost sub" data-act="opening">${L('Opening', 'オープニング')}</button>${COMBO_SET[c] && COMBO_SET[c].length ? `<button class="ghost sub" data-act="demo" data-who="${c}">${L('Combo samples', 'コンボ見本')}</button>` : ''}${PUNISH_SET[c] && PUNISH_SET[c].length ? `<button class="ghost sub" data-act="punish" data-who="${c}">${L('Punish samples', '反撃見本')}</button>` : ''}</div>
-    </div>
-    </div>
-    <div class="hint">${L('A and D pick your fighter, W and S pick the opponent. Enter to fight, T for training, C to watch CPU vs CPU, V for your fighter’s sample combos, P for punish samples.', 'A・Dでキャラ選択、W・Sで相手を選択。Enterで対戦、Tでトレーニング、CでCPU対CPU、Vでコンボ見本、Pで反撃見本。')}</div>
-    <div class="ver"><button class="vlink" data-act="news">v${APP_VERSION} · ${L('What’s new', '更新情報')}</button></div>
+    <div class="mfoot"><button class="vlink" data-act="opening">${L('Opening', 'オープニング')}</button><span>·</span><button class="vlink" data-act="news">v${APP_VERSION} · ${L('What’s new', '更新情報')}</button></div>
   </div>`;
   bindOverlay();
-  const vsel = ov.querySelector('[data-vsel]'), dsel = ov.querySelector('[data-dsel]');
-  if (vsel) vsel.addEventListener('change', () => { initAudio(); game.p2Char = vsel.value; sfx('select'); });
-  if (dsel) dsel.addEventListener('change', () => { initAudio(); setDiff(dsel.value); sfx('select'); });
+  const f = ov.querySelector('[data-act=start]'); if (f) f.focus({ preventScroll: true });
 }
 function showResult(w) {
   game.lastWinner = w;
@@ -271,21 +245,24 @@ window.addEventListener('keydown', e => {
   if (game.mode === 'splash') { e.preventDefault(); startOpening(); return; }
   if (e.code === 'Escape' && !drawer.hidden && game.mode !== 'fight') { openDrawer(false); return; }
   if (game.mode === 'menu') {
-    const cyc = (k, d, skip) => { const L = CHAR_ORDER.filter(x => x !== skip); return L[(L.indexOf(k) + d + L.length) % L.length]; };
-    if (['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(e.code)) { game.p1Char = cyc(game.p1Char, e.code === 'KeyA' || e.code === 'ArrowLeft' ? -1 : 1); sfx('select'); showMenu(); }
-    else if (['KeyW','KeyS','ArrowUp','ArrowDown'].includes(e.code)) { e.preventDefault(); game.p2Char = cyc(game.p2Char, e.code === 'KeyW' || e.code === 'ArrowUp' ? -1 : 1); sfx('select'); showMenu(); }
-    else if (e.code === 'Enter') { e.preventDefault(); startMatch(false, false); }
-    else if (e.code === 'KeyT') startMatch(true);
-    else if (e.code === 'KeyC') startMatch(false, true);
-    else if (e.code === 'KeyV' && COMBO_SET[game.p1Char].length) { game.demoSet = 'combos'; startMatch(true, false, true); }
-    else if (e.code === 'KeyP' && PUNISH_SET[game.p1Char].length) { game.demoSet = 'punish'; startMatch(true, false, true); }
+    if (e.code === 'KeyT') showSelect('training');
+    else if (e.code === 'KeyC') showSelect('watch');
+    else if (e.code === 'KeyV') showSelect('demo');
+    else if (e.code === 'ArrowDown' || e.code === 'ArrowUp' || e.code === 'KeyS' || e.code === 'KeyW') { e.preventDefault(); menuMove(e.code === 'ArrowUp' || e.code === 'KeyW' ? -1 : 1); }
+  } else if (game.mode === 'select') {
+    if (e.code === 'Escape') { e.preventDefault(); selBack(); }
+    else if (['ArrowLeft', 'KeyA'].includes(e.code)) { e.preventDefault(); selStepChar(-1); }
+    else if (['ArrowRight', 'KeyD'].includes(e.code)) { e.preventDefault(); selStepChar(1); }
+    else if (['ArrowUp', 'KeyW'].includes(e.code)) { e.preventDefault(); selStepChar(-3); }
+    else if (['ArrowDown', 'KeyS'].includes(e.code)) { e.preventDefault(); selStepChar(3); }
+    else if (e.code === 'Enter') { e.preventDefault(); selOK(); }
   } else if (game.mode === 'result') {
     if (game.online) { // online: Enter asks for a rematch, Esc leaves
       if (e.code === 'Enter') { e.preventDefault(); netAskRematch(); }
       else if (e.code === 'Escape') { netSend({ t: 'bye' }); netEnd(); showMenu(); }
     }
     else if (e.code === 'Enter') { e.preventDefault(); startMatch(false, game.watch); }
-    else if (e.code === 'Escape') showMenu();
+    else if (e.code === 'Escape') backToSelect();
   } else if (game.mode === 'fight') {
     const menuOpen = game.paused || game.netMenu;
     if (e.code === 'Escape') { e.preventDefault(); if (!drawer.hidden) openDrawer(false); else if (NET.on) netMenu(!game.netMenu); else togglePause(); }
@@ -320,7 +297,7 @@ const drawer = document.getElementById('drawer');
 let drawerTab = 'ctl', drawerMode = 'settings'; // the drawer shows either the settings or the move list
 function toggleSound() { sound = !sound; initAudio(); if (!sound) musicStop(); else if (music) musicStart(); applyLang(); }
 function toggleMusic() { music = !music; initAudio(); if (music && sound) musicStart(); else musicStop(); applyLang(); }
-function setLang(l) { game.lang = l; try { localStorage.setItem('sq-lang', l); } catch (e) {} applyLang(); if (game.mode === 'menu') showMenu(); else if (game.mode === 'result') showResult(game.lastWinner); else if (game.paused) refreshPause(); else if (game.netMenu) netMenu(true); updateTbar(); }
+function setLang(l) { game.lang = l; try { localStorage.setItem('sq-lang', l); } catch (e) {} applyLang(); if (game.mode === 'menu') showMenu(); else if (game.mode === 'select') showSelect(game.selKind, game.selStep); else if (game.mode === 'online') showOnline(NET.status); else if (game.mode === 'result') showResult(game.lastWinner); else if (game.paused) refreshPause(); else if (game.netMenu) netMenu(true); updateTbar(); }
 function toggleHeights() { game.heights = !game.heights; try { localStorage.setItem('sq-heights', game.heights ? '1' : '0'); } catch (e) {} if (!game.heights) parts.forEach(q => { if (q.type === 'htag') q.life = 0; }); applyLang(); }
 function toggleAutoGuard() { game.autoGuard = !game.autoGuard; try { localStorage.setItem('sq-autoguard', game.autoGuard ? '1' : '0'); } catch (e) {} applyLang(); }
 function setDiff(k) { game.diff = k; try { localStorage.setItem('sq-diff', k); } catch (e) {} applyLang(); if (game.mode === 'menu') showMenu(); }
@@ -473,7 +450,7 @@ function layoutTouch() {
   if (!IS_MOBILE) return;
   if (touchUI.parentNode !== document.body) document.body.appendChild(touchUI); // (out of the game panel, so it can sit beside it)
   const vw = innerWidth, vh0 = innerHeight, ins = safeInsets(), usable = vw - ins.l - ins.r, vh = vh0 - (document.body.classList.contains('hasbar') ? 32 : 0); // (vh: the height the game screen can use — the training bar takes a strip at the top)
-  const menuView = game.mode === 'menu' || game.mode === 'online'; // (the title screen and the online lobby have no touch controls: the game screen takes the whole phone)
+  const menuView = game.mode === 'menu' || game.mode === 'online' || game.mode === 'select'; // (the title screen and the online lobby have no touch controls: the game screen takes the whole phone)
   const side = !menuView && usable / vh >= 1.9 ? Math.min(usable * 0.21, Math.max((usable - vh * 16 / 9) / 2, usable * 0.17)) : 0; // width of each side panel: only on phones wider than the game (most are ~19.5:9); a 16:9 screen keeps the controls over the game
   stageEl.style.width = (side ? usable - side * 2 : Math.min(usable, vh * 16 / 9)) + 'px';
   const pad = document.getElementById('tpad'), btns = document.getElementById('tbtns'), pause = document.getElementById('tpause');
@@ -510,7 +487,7 @@ function updateTouchUI() { // shown only on a phone or tablet, during play (not 
   if (touchUI.classList.contains('viewonly') !== viewOnly) { touchUI.classList.toggle('viewonly', viewOnly); if (viewOnly) for (const k of TOUCH_KEYS) keys.delete(MAPS.p1[k]); }
   if (touchUI.hidden === show) { touchUI.hidden = !show; if (!show) for (const k of TOUCH_KEYS) keys.delete(MAPS.p1[k]); }
   if (show && touchLang !== game.lang) { touchLang = game.lang; for (const b of document.querySelectorAll('#tbtns button')) { const t = TOUCH_LABELS[b.dataset.k], sm = b.querySelector('small'); if (t && sm) sm.textContent = L(t[0], t[1]); } }
-  if (IS_MOBILE) { const mv = game.mode === 'menu' || game.mode === 'online'; if (mv !== lastMenuView) { lastMenuView = mv; layoutTouch(); requestAnimationFrame(fitOverlay); } }
+  if (IS_MOBILE) { const mv = game.mode === 'menu' || game.mode === 'online' || game.mode === 'select'; if (mv !== lastMenuView) { lastMenuView = mv; layoutTouch(); requestAnimationFrame(fitOverlay); } }
   const portrait = IS_MOBILE && innerHeight > innerWidth;
   if (rotUI.hidden === portrait) { rotUI.hidden = !portrait; if (portrait && game.mode === 'fight' && !game.paused && !NET.on && !game.demo) togglePause(true); } // turned upright mid-fight: pause
   if (portrait) { const ja = game.lang === 'ja'; document.getElementById('rotTxt').textContent = ja ? 'スマホを横向きにしてください' : 'Turn your phone sideways to play'; document.getElementById('rotSub').textContent = ja ? 'Shadow ✕ Qi は横画面でプレイします' : 'Shadow ✕ Qi plays in landscape'; }

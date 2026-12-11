@@ -254,7 +254,7 @@ function drawSpecSuperBG() {
         for (let j = 0; j < 3; j++) ctx.drawImage(cs0, x + j * 30 - 34, y - (j % 2) * 10 - 34, 68, 68); } ctx.globalAlpha = 1; }
     ctx.restore(); }
 }
-{ const base = drawShadow; drawShadow = function () { if (SPEC_BG_FRAME !== game.frame && game.mode !== 'menu') { SPEC_BG_FRAME = game.frame; try { drawSpecSuperBG(); } catch (e) { /* (never let an effect stop the game) */ } } return base.apply(this, arguments); }; }
+{ const base = drawShadow; drawShadow = function () { if (SPEC_BG_FRAME !== game.frame && !MENU_MODE()) { SPEC_BG_FRAME = game.frame; try { drawSpecSuperBG(); } catch (e) { /* (never let an effect stop the game) */ } } return base.apply(this, arguments); }; }
 
 // ---------- P + K, the desperation tackle (捨て身タックル): its look ----------
 // it starts with its name, a burst of dust and a jolt; through the charge it leaves after-images and kicks up dust, with speed lines ahead;

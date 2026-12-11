@@ -312,31 +312,30 @@ function showOnline(msg) { // the online lobby: username and fighter on the left
   const roomBox = ph === 'room' ? `<div class="roombox waiting"><span class="spin"></span><div><b>${esc(NET.roomTitle || '')}</b><small>${L('Your room is open — waiting for an opponent', 'ルーム公開中 — 参加を待っています')}</small></div></div>`
     : ph === 'join' ? `<div class="roombox waiting"><span class="spin"></span><div><b>${L('Joining the room…', 'ルームに参加中…')}</b></div></div>`
     : `<div class="roomnew"><input id="netTitle" class="netin" maxlength="24" placeholder="${L('Room title / comment (required)', 'ルーム名・コメント（必須）')}" value="${esc(draftTitle)}" ${busy ? 'disabled' : ''}><button class="go sm" data-net="create" ${busy ? 'disabled' : ''}>${L('Create room', 'ルーム作成')}</button></div>`;
-  ov.innerHTML = `<div class="panel lobby ${busy ? 'busy' : ''}">
-    <button class="ghost sm lback" data-net="back">${L('‹ Back', '‹ 戻る')}</button>
-    <div class="logo sm">${L('ONLINE BATTLE', 'オンライン対戦')}</div>
-    <div class="lcols">
-      <div class="lleft">
+  const ok = !!NET.charOK || busy;
+  const rightHTML = ok ? `
         <div class="lbl">${L('Username (required)', 'ユーザー名（必須）')}</div>
         <input id="netName" class="netin" maxlength="12" autocomplete="nickname" placeholder="${L('Your name', 'あなたの名前')}" value="${esc(saved)}" ${busy ? 'disabled' : ''}>
-        <div class="lbl">${busy ? L('Your fighter (locked while you wait)', '使用キャラ（待機中は変更できません）') : L('Your fighter', '使用キャラ')}</div>
-        ${IS_MOBILE ? `<label class="msel"><span>${L('Fighter', '使用キャラ')}</span><select data-netsel ${busy ? 'disabled' : ''}>${CHAR_ORDER.map(k => `<option value="${k}" ${k === c ? 'selected' : ''}>${nm(CHARS[k])}</option>`).join('')}</select></label>` : `<div class="vsrow chars">${CHAR_ORDER.map(k => `<button class="${k === c ? 'on' : ''}" data-netchar="${k}" aria-pressed="${k === c}" ${busy ? 'disabled' : ''}>${nm(CHARS[k])}</button>`).join('')}</div>`}
-        <div class="netstat ${ph} ${text || wait ? '' : 'empty'}" id="netStatus" role="status" aria-live="polite">${wait ? '<span class="spin"></span>' : ''}<span class="nst">${esc(text)}</span></div>
-      </div>
-      <div class="lright">
         ${randBtn}
         ${roomBox}
-        ${wait ? `<button class="ghost cancel" data-net="cancel">${L('Cancel', 'キャンセル')}</button>` : `<div class="roomhead"><span>${L('Open rooms', 'ルーム一覧')}</span><button class="ghost sm" data-net="refresh">${L('Refresh', '更新')}</button></div><div class="roomlist loading" id="roomList"><div class="rempty">${L('Looking for rooms…', 'ルームを探しています…')}</div></div>`}
-      </div>
-    </div>
+                ${wait ? `<button class="ghost cancel" data-net="cancel">${L('Cancel', 'キャンセル')}</button>` : `<div class="roomhead"><span>${L('Open rooms', 'ルーム一覧')}</span><button class="ghost sm" data-net="refresh">${L('Refresh', '更新')}</button></div><div class="roomlist loading" id="roomList"><div class="rempty">${L('Looking for rooms…', 'ルームを探しています…')}</div></div>`}
+        <div class="netstat ${ph} ${text || wait ? '' : 'empty'}" id="netStatus" role="status" aria-live="polite">${wait ? '<span class="spin"></span>' : ''}<span class="nst">${esc(text)}</span></div>`
+    : `<div class="rwait"><b>${L('Choose your fighter first', 'まずキャラクターを選んでください')}</b><span>${L('Press OK to confirm. Then you can start a random match, create a room or join one.', 'OKで確定すると、ランダムマッチ・ルーム作成・ルーム参加ができます。')}</span></div>`;
+  ov.innerHTML = `<div class="selscr online ${ok ? 'confirmed' : ''} ${busy ? 'busy' : ''}">
+    <button class="ghost sm sback" data-net="back">${L('‹ Back', '‹ 戻る')}</button>
+    <div class="seltop"><div class="logo sm">${L('ONLINE BATTLE', 'オンライン対戦')}</div><div class="selask">${ok ? (busy ? L('Fighter locked while you wait', '待機中はキャラを変更できません') : L('Ready — find a match', '準備OK — 対戦相手を探そう')) : L('Choose your fighter', 'あなたのキャラクターを選んでください')}</div></div>
+    <div class="selmid"><div class="selgrid">${selGridHTML(c, ok)}</div>${ok ? `<button class="go selok" data-net="change" ${busy ? 'disabled' : ''}>${L('Change fighter', 'キャラを変更')}</button>` : `<button class="go selok" data-net="ok">OK</button>`}</div>
+    ${selInfoHTML(c, 'L', !ok)}
+    <div class="selright ${ok ? '' : 'off'}">${rightHTML}</div>
   </div>`;
   const nameEl = document.getElementById('netName'), titleEl = document.getElementById('netTitle');
   if (nameEl) nameEl.addEventListener('input', () => { NET.name = nameEl.value.slice(0, 12); });
   if (titleEl) titleEl.addEventListener('input', () => { NET.draftTitle = titleEl.value; });
-  const nsel = ov.querySelector('[data-netsel]'); if (nsel) nsel.addEventListener('change', () => { if (NET.phase !== 'idle') return; game.p1Char = nsel.value; showOnline(NET.status); });
-  ov.querySelectorAll('[data-netchar]').forEach(b => b.addEventListener('click', () => { if (NET.phase !== 'idle') return; game.p1Char = b.dataset.netchar; showOnline(NET.status); }));
+  ov.querySelectorAll('[data-selc]').forEach(b => b.addEventListener('click', () => { initAudio(); if (NET.charOK || NET.phase !== 'idle') return; game.p1Char = b.dataset.selc; sfx('select'); showOnline(NET.status); }));
   ov.querySelectorAll('[data-net]').forEach(b => b.addEventListener('click', () => {
     initAudio(); const a = b.dataset.net;
+    if (a === 'ok') { NET.charOK = true; sfx('select'); showOnline(NET.status); return; }
+    if (a === 'change') { if (NET.phase !== 'idle') return; NET.charOK = false; sfx('select'); showOnline(NET.status); return; }
     if (a === 'back') { netEnd(); NET.phase = 'idle'; NET.status = ''; showMenu(); return; }
     if (a === 'cancel') { netEnd(); NET.phase = 'idle'; NET.status = L('Cancelled.', 'キャンセルしました。'); showOnline(NET.status); return; }
     if (a === 'refresh') { netRefreshRooms(); return; }
@@ -345,5 +344,5 @@ function showOnline(msg) { // the online lobby: username and fighter on the left
     if (a === 'random') { if (NET.mode) netEnd(); netRandom(); }
     else if (a === 'create') { const t = (document.getElementById('netTitle').value || '').trim(); if (!t) { netStatus(L('Please give your room a title or comment first.', '先にルーム名かコメントを入力してください。')); document.getElementById('netTitle').focus(); return; } NET.draftTitle = t; if (NET.mode) netEnd(); netCreateRoom(t.slice(0, 24)); }
   }));
-  if (ph === 'idle') { drawRooms(); netRefreshRooms(); NET.refT = setInterval(() => { if (game.mode !== 'online' || NET.phase !== 'idle') clearInterval(NET.refT); else netRefreshRooms(); }, 8000); }
+  if (ph === 'idle' && ok) { drawRooms(); netRefreshRooms(); NET.refT = setInterval(() => { if (game.mode !== 'online' || NET.phase !== 'idle') clearInterval(NET.refT); else netRefreshRooms(); }, 8000); }
 }
