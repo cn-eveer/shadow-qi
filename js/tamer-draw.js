@@ -162,7 +162,7 @@ function urFriends(f, J, c) { // Garu in front of Don's forefeet, Sora circling 
 }
 function urMount(f, J, c, ride) { // he rides the mammoth Don: it stands on the floor, he sits on its back (the body is drawn 'ride' higher); Sora perches on its brow
   if (urLying(J)) return; const air = f.y > 6, fl = Math.min(J.f1[1], J.f2[1]) - 4 - ride, gl = air ? -(UR_HIP + f.y / 0.84) : fl;
-  ctx.save(); ctx.translate(0, -ride); const g0 = air ? gl : fl + ride; urMammoth(c, -26, g0 + UR_LIFT, 1, UR_SW, 0.8, UR_WALK, UR_STOMP, UR_LUNGE, UR_HR, UR_SHOCK); if (!UR_TIGER_BUSY) { ctx.save(); if (UR_TILT && !air) { const px = -63; ctx.translate(px, g0); ctx.rotate(-UR_TILT); ctx.translate(-px, -g0); } urSaber(c, 16, g0 - 2, UR_TIGER_ROAR ? 0.01 : 0, 0, 1.25, 0); ctx.restore(); } ctx.restore();
+  ctx.save(); ctx.translate(0, -ride); const g0 = air ? gl : fl + ride; urMammoth(c, -26, g0 + UR_LIFT, 1, UR_SW, 0.8, UR_WALK, UR_STOMP, UR_LUNGE, UR_HR, UR_SHOCK); if (!UR_TIGER_BUSY) { ctx.save(); if (UR_TILT && !air) { const px = -63; ctx.translate(px, g0); ctx.rotate(-UR_TILT); ctx.translate(-px, -g0); } urSaber(c, -34, g0 - 2, UR_TIGER_ROAR ? 0.01 : 0, 0, 1.25, 0); ctx.restore(); } ctx.restore();
 }
 
 /* ---- his body and spear ---- */

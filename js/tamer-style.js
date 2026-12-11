@@ -71,19 +71,19 @@ WIN.tamer = {
 };
 
 /* ---- the mammoth is his body: Don's body and head are hurt boxes and collision boxes (nobody walks into the head), and the rider's own parts sit where he is drawn (carried 45 px up on Don's back) ---- */
-const UR_RIDE_PX = 54, UR_MOUNT = [[-85, 32, 118], [22, 74, 120]]; // (the mammoth's body and head/trunk: x range from his hip, height — in the fighter's own units)
+const UR_RIDE_PX = 54, UR_MOUNT = [[-85, 32, 118], [22, 98, 128]]; // (the mammoth's body and head/trunk: x range from his hip, height — in the fighter's own units)
 const urMounted = f => f && f.key === 'tamer' && f.y <= 6 && !['knock', 'down', 'getup', 'ko'].includes(f.state);
 { const base = lbBody; lbBody = function (f) {
   const out = base.apply(this, arguments); if (!urMounted(f)) return out;
   const s = f.ch.scale || 1, dir = f.facing * (typeof tailSxOf === 'function' && tailSxOf(f) < 0 ? -1 : 1), cx = f.x + (f.animDX || 0);
   for (const b of out) { b.y0 += UR_RIDE_PX * s; b.y1 += UR_RIDE_PX * s; }                                  // (he is seated up on the back)
-  for (const [x0, x1, h] of UR_MOUNT) { const a = cx + dir * s * x0, b = cx + dir * s * x1; out.push({ x0: Math.min(a, b), x1: Math.max(a, b), y0: f.y, y1: f.y + s * h, tag: 'mount' }); }
+  for (const [x0, x1, h] of UR_MOUNT) { const ex = x0 > 0 ? 34 * (typeof UR_LUNGE === 'number' ? UR_LUNGE : 0) : 0; const a = cx + dir * s * x0, b = cx + dir * s * (x1 + ex); out.push({ x0: Math.min(a, b), x1: Math.max(a, b), y0: f.y, y1: f.y + s * h, tag: 'mount' }); }
   return out;
 }; }
 { const base = hurtbox; hurtbox = function (d) { const hb = base.apply(this, arguments); if (!hb || !urMounted(d)) return hb;
-  const s = d.ch.scale || 1, dir = d.facing * (typeof tailSxOf === 'function' && tailSxOf(d) < 0 ? -1 : 1), cx = d.x + (d.animDX || 0), xs = UR_MOUNT.flatMap(m => [cx + dir * s * m[0], cx + dir * s * m[1]]);
+  const s = d.ch.scale || 1, dir = d.facing * (typeof tailSxOf === 'function' && tailSxOf(d) < 0 ? -1 : 1), cx = d.x + (d.animDX || 0), xs = UR_MOUNT.flatMap(m => [cx + dir * s * m[0], cx + dir * s * (m[1] + (m[0] > 0 ? 34 : 0))]);
   return { ...hb, x0: Math.min(hb.x0, ...xs), x1: Math.max(hb.x1, ...xs), y0: Math.min(hb.y0, d.y), y1: Math.max(hb.y1, d.y + (UR_RIDE_PX + 100) * s) }; }; }
 
-/* ---- balance: the mammoth makes him a big target (hurt boxes cover Don's whole body), so what lands on him hurts less (see UR_DEF) ---- */
-const UR_DEF = 0.8 / 1.2; // (a fifth less for the big target, and his health raised by another 0.2: damage taken = 0.8 / 1.2 ≈ 0.667)
-for (const k of Object.keys(CHARS)) { if (k === 'tamer') continue; const base = CHARS[k].dmgFn; CHARS[k].dmgFn = function (a, d, h, dmg) { if (base) dmg = base.apply(this, arguments); return d && d.key === 'tamer' && h && !h.noDef ? Math.max(1, Math.round(dmg * UR_DEF)) : dmg; }; }
+/* ---- balance: the mammoth makes him a big target (hurt boxes cover Don's whole body), so he starts each round with extra green health on top of the normal bar: it is taken first, and once it is gone he is the same as everyone ---- */
+const UR_GREEN = 200;
+{ const base = resetFighter; resetFighter = function (f) { const r = base.apply(this, arguments); f.greenHp = f.key === 'tamer' ? UR_GREEN : 0; f.greenFlash = 0; return r; }; }

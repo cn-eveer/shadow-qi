@@ -367,6 +367,9 @@ function healthBar(f, x, left) {
   g.addColorStop(0, low ? '#ffb36b' : '#fff27a'); g.addColorStop(1, low ? '#ff5a36' : '#f5a524');
   const hw = w * f.hp / 1000;
   fill(hw, g);
+  if (f.greenHp > 0) { // Uru's extra health: a green stretch at the damaged end of the bar, taken first
+    const gl = Math.min(hw, w * f.greenHp / 1000), gx0 = left ? x + w - hw : x + hw - gl, gg = ctx.createLinearGradient(0, y, 0, y + h); gg.addColorStop(0, f.greenFlash > 0 ? '#eaffc8' : '#9cf58a'); gg.addColorStop(1, '#2fb34a');
+    ctx.fillStyle = gg; ctx.fillRect(gx0, y, gl, h); ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(gx0, y + 3, gl, 3); ctx.fillStyle = '#d6ffc9'; ctx.fillRect(left ? gx0 : gx0 + gl - 2, y, 2, h); if (f.greenFlash > 0) f.greenFlash--; }
   ctx.fillStyle = 'rgba(255,255,255,.35)';
   if (left) ctx.fillRect(x + w - hw, y + 3, hw, 3); else ctx.fillRect(x, y + 3, hw, 3);
   // guard meter
