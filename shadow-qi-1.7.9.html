@@ -24727,11 +24727,35 @@ Object.assign(AA_LABELS, { kagu: ['Rising Wind', 'Fifth Form: Fire Pillar'] });
     const key = f && (f.key === 'mirai' ? 'mrLockT' : f.key === 'staff' ? 'meLockT' : null);
     if (!key) return base.apply(this, arguments);
     const mv = f.state === 'attack' ? f.move : null, was = f[key] || 0, blk = mv && f.hitConnected && f.lastResult === 'block' && typeof mv.blockAdv === 'number' ? mv.blockAdv : null;
+    const hitAdv = mv && f.hitConnected && f.lastResult === 'hit' && typeof mv.specHit === 'number' ? mv.specHit : null;
     const r = base.apply(this, arguments);
     if (blk != null && !was && f[key] > 0 && f.state === 'jump' && o && o.state === 'blockstun') {
       const lock = Math.max(f[key], 1 - blk); f[key] = lock; o.stun = Math.max(1, (o.st || 0) + lock + blk + SPRING_FIX); }
+    if (hitAdv != null && !was && f[key] > 0 && f.state === 'jump' && o && o.state === 'hitstun' && o.y <= 0) { o.stun = Math.max(1, (o.st || 0) + f[key] + hitAdv + SPRING_FIX); o.advLock = null; } // (and a hit: the declared plus, counted from the end of her lock)
     return r; }; }
 const SPRING_FIX = 1;
+
+// 1.7.9: a hit follows the number the move declares. Strings' later blows and the air normals of some fighters still got the old "+7 to +10 on every hit" rule although they declare their own
+// advantage (advHit / hitAdv / specHit): the hit-stun is now counted from the declared number (a counter hit keeps its bonus, Kagura's lit blade its +7). Launches, knockdowns and juggles are untouched.
+{ const base = applyHit; applyHit = function (a, d, h) {
+    const r = base.apply(this, arguments);
+    const mv = a && a.state === 'attack' ? a.move : null;
+    if (r === 'hit' && mv && d && d.state === 'hitstun' && d.y <= 0 && !mv.super && !mv.jug && !(h && ((h.proj && !(a.key === 'gunman' && mv.normal && mv.air)) || h.stunT))) { // (still standing in hit-stun: a blow that launched or knocked them down never gets here)
+      const decl = typeof mv.specHit === 'number' ? mv.specHit : typeof mv.hitAdv === 'number' ? mv.hitAdv : typeof mv.advHit === 'number' ? mv.advHit : null;
+      const plus = decl == null ? null : decl + (d.wasCounter && typeof counterStunOf === 'function' ? counterStunOf(a) : 0) + (mv.kgFlamed ? KG_FLAME.hit : 0);
+      if (plus != null && mv.normal && mv.air && d.advLock && d.advLock.a === a) { d.advLock.plus = plus; d.stun = Math.max(1, plus); }
+      else if (plus != null && (mv.inString || mv.chainDepth) && !mv.air && a.y <= 0) { const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf); d.stun = Math.max(1, left + plus); d.advLock = null; }
+    }
+    return r; }; }
+
+// 1.7.9: guarded blows whose real minus was not the declared one (Kappa's Shell Slam; Hohen's Elbow Drive, Stone Sweep and his stone strings): the guard stun is counted from the declared number.
+const GUARD_DECL = { kappa: /^Shell Slam$/, alchemist: /^(Elbow Drive|Stone Sweep|Stone Knuckle \/ Throw|Stone Blow)$/ }, GUARD_DECL_FIX = { kappa: 9 };
+{ const base = applyHit; applyHit = function (a, d, h) {
+    const r = base.apply(this, arguments);
+    const mv = a && a.state === 'attack' ? a.move : null, re = mv && GUARD_DECL[a.key];
+    if (r === 'block' && re && re.test(mv.label || '') && d && d.state === 'blockstun' && typeof mv.blockAdv === 'number' && !(h && h.proj)) {
+      const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf); d.stun = Math.max(1, left + mv.blockAdv + (GUARD_DECL_FIX[a.key] || 0)); }
+    return r; }; }
 
 </script>
     <script>
@@ -24927,6 +24951,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ガード時の不利フレームを修正：技のあとに空中へ跳ね上がる突進技（ミライのジェットナックル・ロケットキック・ガトリングネイル・プロペラキック、メイのロングスタッフランジ・クラウドラッシュ）は、ガードされても設定より不利が小さくなっていました。設定どおりの不利フレームになるよう直しました。',
       'ウルの ↓J（すね突き）が当たらなかった不具合を修正：当たり判定が槍の穂先（後ろ上）に付いていたため、石突き（前に突き出す側）に付け直しました。',
       '飛び道具のガード時不利を修正：カグラ・ミライ・ウルの飛び道具（走り篝火・ポケットロケット・ドローン・タイフーンコア・槍投げ）は、硬直を5F伸ばしたぶんガード硬直も伸びていて、不利が設定より5F小さいままでした。設定どおりになるよう直しました。',
+      'フレームを設定値どおりに統一：全12キャラの全コマンド（通常技・空中技・連携・必殺技・飛び道具）を実機で計測し、設定とずれていたものを直しました。連携の2発目以降と一部キャラの空中通常技のヒット時有利、ミライのジェットナックル／ロケットキックのヒット時有利、カッパのシェルスラムとホーエンのエルボードライブ・ストーンスイープ・石の連携のガード時不利が、設定値どおりになります。ジェシーとライラのガード時不利は変更していません。',
       '当たり判定をアニメーションに合わせ直しました：槍・ドンの牙と鼻・ガルの爪と牙・ソラの突進が、実際に描かれている攻撃部位の位置だけに判定を持ちます（スーパーを除く）。',
       'ウルのサンプルコンボを作り直し：全て途中で相手が立たない本物の連続技（打ち上げ・空中追撃・バウンド・ガルの飛びかかりで締め）に差し替え、最後まで通ることを確認しました。',
       'ウルが転がるとき、ドン・ガル・ソラまで一緒に回らないように修正しました。',

@@ -241,8 +241,32 @@ Object.assign(AA_LABELS, { kagu: ['Rising Wind', 'Fifth Form: Fire Pillar'] });
     const key = f && (f.key === 'mirai' ? 'mrLockT' : f.key === 'staff' ? 'meLockT' : null);
     if (!key) return base.apply(this, arguments);
     const mv = f.state === 'attack' ? f.move : null, was = f[key] || 0, blk = mv && f.hitConnected && f.lastResult === 'block' && typeof mv.blockAdv === 'number' ? mv.blockAdv : null;
+    const hitAdv = mv && f.hitConnected && f.lastResult === 'hit' && typeof mv.specHit === 'number' ? mv.specHit : null;
     const r = base.apply(this, arguments);
     if (blk != null && !was && f[key] > 0 && f.state === 'jump' && o && o.state === 'blockstun') {
       const lock = Math.max(f[key], 1 - blk); f[key] = lock; o.stun = Math.max(1, (o.st || 0) + lock + blk + SPRING_FIX); }
+    if (hitAdv != null && !was && f[key] > 0 && f.state === 'jump' && o && o.state === 'hitstun' && o.y <= 0) { o.stun = Math.max(1, (o.st || 0) + f[key] + hitAdv + SPRING_FIX); o.advLock = null; } // (and a hit: the declared plus, counted from the end of her lock)
     return r; }; }
 const SPRING_FIX = 1;
+
+// 1.7.9: a hit follows the number the move declares. Strings' later blows and the air normals of some fighters still got the old "+7 to +10 on every hit" rule although they declare their own
+// advantage (advHit / hitAdv / specHit): the hit-stun is now counted from the declared number (a counter hit keeps its bonus, Kagura's lit blade its +7). Launches, knockdowns and juggles are untouched.
+{ const base = applyHit; applyHit = function (a, d, h) {
+    const r = base.apply(this, arguments);
+    const mv = a && a.state === 'attack' ? a.move : null;
+    if (r === 'hit' && mv && d && d.state === 'hitstun' && d.y <= 0 && !mv.super && !mv.jug && !(h && ((h.proj && !(a.key === 'gunman' && mv.normal && mv.air)) || h.stunT))) { // (still standing in hit-stun: a blow that launched or knocked them down never gets here)
+      const decl = typeof mv.specHit === 'number' ? mv.specHit : typeof mv.hitAdv === 'number' ? mv.hitAdv : typeof mv.advHit === 'number' ? mv.advHit : null;
+      const plus = decl == null ? null : decl + (d.wasCounter && typeof counterStunOf === 'function' ? counterStunOf(a) : 0) + (mv.kgFlamed ? KG_FLAME.hit : 0);
+      if (plus != null && mv.normal && mv.air && d.advLock && d.advLock.a === a) { d.advLock.plus = plus; d.stun = Math.max(1, plus); }
+      else if (plus != null && (mv.inString || mv.chainDepth) && !mv.air && a.y <= 0) { const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf); d.stun = Math.max(1, left + plus); d.advLock = null; }
+    }
+    return r; }; }
+
+// 1.7.9: guarded blows whose real minus was not the declared one (Kappa's Shell Slam; Hohen's Elbow Drive, Stone Sweep and his stone strings): the guard stun is counted from the declared number.
+const GUARD_DECL = { kappa: /^Shell Slam$/, alchemist: /^(Elbow Drive|Stone Sweep|Stone Knuckle \/ Throw|Stone Blow)$/ }, GUARD_DECL_FIX = { kappa: 9 };
+{ const base = applyHit; applyHit = function (a, d, h) {
+    const r = base.apply(this, arguments);
+    const mv = a && a.state === 'attack' ? a.move : null, re = mv && GUARD_DECL[a.key];
+    if (r === 'block' && re && re.test(mv.label || '') && d && d.state === 'blockstun' && typeof mv.blockAdv === 'number' && !(h && h.proj)) {
+      const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf); d.stun = Math.max(1, left + mv.blockAdv + (GUARD_DECL_FIX[a.key] || 0)); }
+    return r; }; }
