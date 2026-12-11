@@ -765,13 +765,13 @@ function pjDraw(p) {
   ctx.restore();
 }
 // no shot travels further than this from where it was thrown (supers, and the shield that comes back, aside): it fades out
-const PROJ_RANGE = 520, PROJ_FREE = new Set(['beam', 'aegis', 'staffBoom', 'decoy', 'guardShadow', 'trap']);
+const PROJ_RANGE = Math.round((WALL_R - WALL_L) / 2) /* (half the stage: no shot flies further, except at someone caught in a juggle) */, PROJ_FREE = new Set(['beam', 'aegis', 'staffBoom', 'decoy', 'guardShadow', 'trap']);
 function updateProjs() {
   for (const p of projs) {
     FX_OWNER = p.owner; // (sparks from a projectile are its owner's)
     if (p.dead) continue;
     p.t = (p.t || 0) + 1;
-    if (p.vx && !p.sup && !p.boomerang && p.x0 != null && !PROJ_FREE.has(p.type) && Math.abs(p.x - p.x0) > PROJ_RANGE) {
+    if (p.vx && !p.sup && !p.boomerang && p.x0 != null && !PROJ_FREE.has(p.type) && Math.abs(p.x - p.x0) > PROJ_RANGE && !(other(p.owner) && other(p.owner).state === 'knock' && other(p.owner).juggle)) {
       p.dead = true; for (let i = 0; i < 5; i++) parts.push({ type: 'aura', x: p.x, y: GROUND - p.y, vx: rnd(-1, 1), vy: rnd(-1, 1), life: 12, max: 12, r: 3, col: '220,220,235' }); continue; }
     if (PJ.has(p.type)) { pjUpdate(p); continue; }
     if (p.type === 'beam') {

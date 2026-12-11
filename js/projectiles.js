@@ -185,7 +185,7 @@ function shoot(f, o) { // bullets fly 40% faster than before; o.range (in pixels
 }
 // Lyra's crystals: they form above the opponent and fall on them, wherever they are (up to half the stage away); she never has to move
 const lyNear = (f, o) => Math.abs(o.x - f.x) <= (o.state === 'knock' ? 760 : 400); // (in a juggle her spells reach across the stage: a far rune seal throws them out there)
-const LYRA_RANGE = 400, LYRA_FAR = 900; // (her heavy spells — I, K, ↓ + I, ↓ + K — reach from one end of the stage to the other)
+const LYRA_RANGE = 400, LYRA_FAR = 438; // (her heavy spells reach half the stage at most; only a juggle is followed further)
 function drawCrystal(x, y, r, a, rot) { // a long crystal of light, pale blue to pink
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0); ctx.globalAlpha = a;
   const g = ctx.createLinearGradient(0, -r * 1.6, 0, r * 1.6); g.addColorStop(0, '#f6f0ff'); g.addColorStop(0.5, '#b9dcff'); g.addColorStop(1, '#ff9be8');
@@ -254,6 +254,7 @@ function lyraAim(f, o, mv) {
     const [x0, y0] = mv.aim0[key]; mv[key] = [clamp(dx, 30, Math.max(170, x0)), clamp(dy, y0 - 90, y0 + 90), ...p.slice(2)]; }
 }
 function lyraReach(f, o, maxD, minD) {
+  if (!(o.state === 'knock' && o.juggle)) return; // (no homing: her spells land at the spot they were made for, wherever the opponent is, even in the air — only someone caught in a juggle is found, at any distance)
   if (o.state === 'knock') maxD = Math.max(maxD, 720); // (a juggle can be followed up at any distance: a rune seal far across the stage launches them out there, and her spells still reach)
   const airTarget = o.y > 12 && o.state !== 'down'; // (someone in the air — a jump attack, a dive, an overhead — is aimed at too: her normals work as anti-airs)
   if (f.move && f.move.lyFix && o.state !== 'knock' && !airTarget) return; // (U, J, I, K and the jabs of her strings don't home: only on someone in a juggle or bounce, or in the air)

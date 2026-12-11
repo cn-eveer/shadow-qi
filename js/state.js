@@ -368,7 +368,7 @@ function runMove(f, o, inp) {
     }
   }
   if (mv.onFrame) mv.onFrame(f, typeof dashFrozen === 'function' ? dashFrozen(f, o, mv) : o, f.mf);
-  if (f.key === 'psychic' && (mv.air || mv.jug || (o.state === 'knock' && o.juggle)) && f.mf <= mv.startup + (mv.active || 0)) lyraAim(f, o, mv); // (her air and juggle spells form on them)
+  if (f.key === 'psychic' && (o.state === 'knock' && o.juggle) && f.mf <= mv.startup + (mv.active || 0)) lyraAim(f, o, mv); // (her air and juggle spells form on them)
   if (mv.claw && f.mf === mv.startup + 1) clawSwipe(f, mv.claw, o); // the kappa's claws leave three slashes in the air
   if (f.move !== mv) return;
   if (f.mf >= mv.startup + mv.active + mv.recovery && !(f.guardLagUntil > game.frame && (!mv.normal || mv.fiveEnder) && f.y <= 0)) endMove(f); // (a guarded technique: still stuck until its opening is over)

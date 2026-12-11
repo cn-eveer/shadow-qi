@@ -323,8 +323,8 @@ const lyTrapOf = (L, k) => L && L.key === 'psychic' && isSpec(L) && L.lyTrap && 
       if (b0 > lo && a0 < hi) { f.x = x0 <= lo ? lo : x0 >= hi ? hi : x0; f.vx = 0; if (!(f.invul > 0 || f.hidden)) lyTrigger(L, q.k, f); break; } } } // (an invincible or vanished one is held at the edge, and the seal waits until it can be hit)
   return r; }; }
 // the trap goes off: crystals out of the ground under them (J) or falling on them from above (K)
-const LY_TRAP_HIT = { f: null, g: { dmg: 60, stun: 34, bstun: 20, push: 2, type: 'mid', hitstop: 8, proj: true, str: 1, gdrain: 6, launch: true, launchVy: 10, unblockable: true, juggle: true, jugVy: 4, label: 'Rune Eruption', height: 'low' },
-  a: { dmg: 60, stun: 34, bstun: 20, push: 2, type: 'mid', hitstop: 8, proj: true, str: 1, gdrain: 6, kd: true, kdVx: 2, kdVy: 6, unblockable: true, label: 'Crystal Fall', height: 'mid' } };
+const LY_TRAP_HIT = { f: null, g: { dmg: 60, stun: 34, bstun: 20, push: 2, type: 'mid', hitstop: 8, proj: true, str: 1, gdrain: 6, launch: true, launchVy: 10, juggle: true, jugVy: 4, label: 'Rune Eruption', height: 'low' },
+  a: { dmg: 60, stun: 34, bstun: 20, push: 2, type: 'mid', hitstop: 8, proj: true, str: 1, gdrain: 6, kd: true, kdVx: 2, kdVy: 6, label: 'Crystal Fall', height: 'mid' } };
 LY_TRAP_HIT.f = LY_TRAP_HIT.g;
 function lyTrigger(L, k, v) { if (!L.lyTrap || !L.lyTrap[k]) return; delete L.lyTrap[k]; L.lyFX = L.lyFX || []; L.lyFX.push({ k, x: v.x, y: v.y, t: 0 }); sfx('hitH'); game.shake = Math.max(game.shake, 6);
   const hu = hurtbox(v, true); if (hu) applyHit(L, v, { ...LY_TRAP_HIT[k] }, Math.sign(v.x - L.x) || L.facing, hu, hu); }

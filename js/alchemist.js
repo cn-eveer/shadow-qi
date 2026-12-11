@@ -114,7 +114,7 @@ function alchemistStone(f, o, y, ex) { // one glowing stone, thrown flat (aimed 
   const h = { dmg: Math.round(26 * (ex.k || 1) * holdMul(f)), stun: 22, bstun: 10, push: 1.4, gdrain: 6, hitstop: 5, low: !air && y < 40, label: ex.label || 'Stone Throw', ...(ex.h || {}) };
   const reeling = o.state === 'hitstun' || o.state === 'stunned', far = Math.abs(o.x - x0); // (thrown into a combo, a stone flies to meet them while they're still reeling; in the open it keeps its own pace)
   let vx = d * Math.max(ex.sp || 10, reeling ? Math.min(34, far / 9) : 0), vy = 0;
-  if (air) { const sp = ex.sp ? ex.sp + 2 : 13, t = Math.min(30, Math.abs(o.x - x0) / sp), fall = o.state === 'knock' ? (o.vy || 0) * t - 0.31 * G * t * t : 0; // (aimed where they'll be when it gets there: a falling opponent is met, not missed)
+  if (air && o.state === 'knock' && o.juggle) { const sp = ex.sp ? ex.sp + 2 : 13, t = Math.min(30, Math.abs(o.x - x0) / sp), fall = o.state === 'knock' ? (o.vy || 0) * t - 0.31 * G * t * t : 0; // (aimed where they'll be when it gets there: a falling opponent is met, not missed)
     const an = Math.atan2(Math.max(30, o.y + 60 + fall) - y0, o.x + (o.vx || 0) * t - x0) + (ex.fan || 0) * 0.12; vx = Math.cos(an) * sp; vy = Math.sin(an) * sp; }
   spawnPJ(f, 'stone', { dir: Math.sign(vx) || d, x: x0, y: y0, vx, vy, life: 64, r: ex.big ? 14 : 11, glow: cols[(ex.fan || 0) % 3], h, delay: 2 }); sfx('throw'); // (delay: seen leaving his hand even point-blank)
 }
