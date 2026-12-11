@@ -55,7 +55,8 @@ function updateTbar() {
   const hb = tbar.querySelector('[data-t="hitbox"]'); hb.textContent = L(`Hitboxes: ${game.showHitboxes ? 'on' : 'off'} (H)`, `当たり判定：${game.showHitboxes ? 'オン' : 'オフ'} (H)`); hb.setAttribute('aria-pressed', String(!!game.showHitboxes));
   const dl = game.demoSet === 'punish' ? { prev: ['Previous punish (A)', '前の反撃 (A)'], replay: ['Replay (R)', 'もう一度 (R)'], next: ['Next punish (D)', '次の反撃 (D)'], switch: ['Switch fighter (F)', 'キャラ切替 (F)'] }
     : { prev: ['Previous combo (A)', '前のコンボ (A)'], replay: ['Replay (R)', 'もう一度 (R)'], next: ['Next combo (D)', '次のコンボ (D)'], switch: ['Switch fighter (F)', 'キャラ切替 (F)'] };
-  dbar.querySelectorAll('button').forEach(b => { const t = dl[b.dataset.d]; if (t) b.textContent = L(t[0], t[1]); });
+  dl.auto = [`Auto replay: ${game.demoLoop ? 'on' : 'off'} (L)`, `自動リプレイ：${game.demoLoop ? 'オン' : 'オフ'} (L)`];
+  dbar.querySelectorAll('button').forEach(b => { const t = dl[b.dataset.d]; if (t) b.textContent = L(t[0], t[1]); if (b.dataset.d === 'auto') b.setAttribute('aria-pressed', String(!!game.demoLoop)); });
   if (IS_MOBILE) [...tbar.children, ...dbar.children].forEach(b => { if (b.tagName === 'BUTTON') b.textContent = b.textContent.replace(/ \([A-Z]\)$/, ''); }); // no keyboard on a phone
 }
 function trainingAction(t) {
@@ -294,6 +295,7 @@ window.addEventListener('keydown', e => {
       else if (e.code === 'KeyD' || e.code === 'ArrowRight') demoAction('next');
       else if (e.code === 'KeyR') demoAction('replay');
       else if (e.code === 'KeyF') demoAction('switch');
+      else if (e.code === 'KeyL') demoAction('auto');
     }
     else if (game.training && !game.paused) {
       if (e.code === 'KeyT') trainingAction('dummy');

@@ -477,7 +477,7 @@ function drawHUD() {
   if (game.online) { ctx.font = SMALL; ctx.textAlign = 'center'; ctx.fillStyle = NET.stallT > 30 ? '#ffb36b' : 'rgba(255,255,255,.7)'; ctx.fillText(NET.stallT > 30 ? L('Waiting for opponent…', '相手を待っています…') : `${Math.round(NET.rtt)} ms`, 480, 82); }
   if (game.demo) drawDemo();
   if (game.training && !game.demo) drawFrameData();
-  if (game.combo && !(game.training && !game.demo && game.dmgCtr)) {
+  if (game.combo && !(game.training && game.dmgCtr)) {
     const c = game.combo, left = c.side === 0, x = left ? 44 : W - 44;
     ctx.textAlign = left ? 'left' : 'right'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
     ctx.font = `38px ${HUD}`; ctx.lineWidth = 6; ctx.strokeStyle = '#1a0710';
@@ -485,15 +485,15 @@ function drawHUD() {
     ctx.strokeText(ht, x, 150); ctx.fillStyle = '#ffd23f'; ctx.fillText(ht, x, 150);
     ctx.font = `14px ${HUD}`; ctx.fillStyle = '#fff'; ctx.fillText(L('COMBO', 'コンボ'), x, 170);
   }
-  if (game.dmgCtr && game.training && !game.demo) { // training: the hit counter as usual (bigger), and the damage in numbers below it
-    const c = game.dmgCtr, left = c.side === 0, x = left ? 44 : W - 44, al = Math.min(1, c.t / 40);
+  if (game.dmgCtr && game.training) { // training: the hit counter as usual (bigger), and the damage in numbers below it
+    const c = game.dmgCtr, left = c.side === 0, x = left ? 44 : W - 44, al = Math.min(1, c.t / 40), dy = game.demo ? 62 : 0; // (the sample combos' key box sits above it)
     ctx.save(); ctx.globalAlpha = al; ctx.textAlign = left ? 'left' : 'right'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1a0710';
-    ctx.font = `58px ${HUD}`; ctx.lineWidth = 8; const ht = L(`${c.n} ${c.n === 1 ? 'HIT' : 'HITS'}`, `${c.n} ヒット`); ctx.strokeText(ht, x, 168); ctx.fillStyle = '#ffd23f'; ctx.fillText(ht, x, 168);
-    ctx.font = `26px ${HUD}`; ctx.lineWidth = 5; const tt = L(`DAMAGE ${c.total}`, `ダメージ ${c.total}`); ctx.strokeText(tt, x, 202); ctx.fillStyle = '#ff7a5c'; ctx.fillText(tt, x, 202);
-    ctx.font = `14px ${HUD}`; ctx.fillStyle = '#fff'; ctx.fillText(L(`last hit ${c.last}`, `最後の1発 ${c.last}`), x, 224);
+    ctx.font = `58px ${HUD}`; ctx.lineWidth = 8; const ht = L(`${c.n} ${c.n === 1 ? 'HIT' : 'HITS'}`, `${c.n} ヒット`); ctx.strokeText(ht, x, 168 + dy); ctx.fillStyle = '#ffd23f'; ctx.fillText(ht, x, 168 + dy);
+    ctx.font = `26px ${HUD}`; ctx.lineWidth = 5; const tt = L(`DAMAGE ${c.total}`, `ダメージ ${c.total}`); ctx.strokeText(tt, x, 202 + dy); ctx.fillStyle = '#ff7a5c'; ctx.fillText(tt, x, 202 + dy);
+    ctx.font = `14px ${HUD}`; ctx.fillStyle = '#fff'; ctx.fillText(L(`last hit ${c.last}`, `最後の1発 ${c.last}`), x, 224 + dy);
     // the damage history of this combo: every hit, newest at the bottom (the last ten)
     const hs = c.hist || [], from = Math.max(0, hs.length - 10); ctx.font = `600 14px 'Rajdhani', 'Segoe UI', system-ui, sans-serif`; ctx.lineWidth = 4;
-    for (let i = from; i < hs.length; i++) { const y = 250 + (i - from) * 19, last = i === hs.length - 1, txt = left ? `${i + 1}. ${moveName(hs[i].l)}  ${hs[i].dm}` : `${moveName(hs[i].l)}  ${hs[i].dm}  .${i + 1}`;
+    for (let i = from; i < hs.length; i++) { const y = 250 + dy + (i - from) * 19, last = i === hs.length - 1, txt = left ? `${i + 1}. ${moveName(hs[i].l)}  ${hs[i].dm}` : `${moveName(hs[i].l)}  ${hs[i].dm}  .${i + 1}`;
       ctx.strokeText(txt, x, y); ctx.fillStyle = last ? '#ffd23f' : 'rgba(255,255,255,.82)'; ctx.fillText(txt, x, y); }
     ctx.restore(); }
   if (game.routeName && !game.demo) { // the CPU is playing one of the sample combos: show which

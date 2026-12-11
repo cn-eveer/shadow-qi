@@ -724,7 +724,7 @@ function setupDemo(i) {
   if (d.armored && a.golem) armourUp(a); // (Hohen's armour samples start with it already on)
   if (d.ahp) { a.hp = d.ahp; a.healT = 600; }
   fighters.forEach(updatePose);
-  game.demoState = { phase: 'intro', t: 0, i: 0, idle: 0 };
+  game.demoState = { phase: 'intro', t: 0, i: 0, idle: 0 }; game.dmgCtr = null;
 }
 function demoUpkeep() { // show the name, play it, wait for things to settle, move on
   const st = game.demoState;
@@ -736,38 +736,46 @@ function demoUpkeep() { // show the name, play it, wait for things to settle, mo
     const settled = a.state !== 'attack' && !projs.length && ['stand', 'crouch', 'guard', 'down', 'getup', 'recover'].includes(b.state);
     st.idle = ((st.i >= d.steps.length || st.t > 300) && settled) ? st.idle + 1 : 0;
     if (st.idle > 45 || st.t > 420) { st.phase = 'outro'; st.t = 0; }
-  } else if (st.phase === 'outro' && st.t >= 50) setupDemo((game.demoIdx + 1) % curDemos().length);
+  } else if (st.phase === 'outro' && st.t >= 50) setupDemo(game.demoLoop ? game.demoIdx : (game.demoIdx + 1) % curDemos().length); // (auto replay: the same sample again)
 }
 function demoAction(t) {
   if (t === 'switch') { game.p1Char = CHAR_ORDER[(CHAR_ORDER.indexOf(game.p1Char) + 1) % CHAR_ORDER.length]; sfx('select'); startMatch(true, false, true); return; }
+  if (t === 'auto') { game.demoLoop = !game.demoLoop; sfx('select'); updateTbar(); return; }
   const n = curDemos().length;
   setupDemo(t === 'prev' ? (game.demoIdx + n - 1) % n : t === 'next' ? (game.demoIdx + 1) % n : game.demoIdx);
   sfx('select');
 }
 function drawDemo() {
   const d = curDemos()[game.demoIdx], st = game.demoState || { i: 0, phase: 'intro' };
-  const x = W / 2, y = 84, w = 580, h = 82;
+  const x = W / 2, y = 84, w = 520, h = 112; // (a fixed box: the keys wrap onto at most two rows, shrinking to fit)
   ctx.fillStyle = 'rgba(10,10,24,.8)'; rr(x - w / 2, y, w, h, 10); ctx.fill();
   ctx.textAlign = 'center'; ctx.textBaseline = 'top';
   ctx.font = SMALL; ctx.fillStyle = 'rgba(255,255,255,.7)';
   const who = fighters[0].ch.name[0] + fighters[0].ch.name.slice(1).toLowerCase();
   const pun = game.demoSet === 'punish';
-  ctx.fillText(L(`${who} ${pun ? 'punish sample' : 'sample combo'} ${game.demoIdx + 1} of ${curDemos().length}`, `${nm(fighters[0].ch)}の${pun ? '反撃見本' : 'コンボ見本'} ${game.demoIdx + 1}/${curDemos().length}`), x, y + 8);
-  ctx.font = `17px ${HUD}`; ctx.fillStyle = '#ffd27a'; ctx.fillText(L(d.name.toUpperCase(), (d.ja || JA_DEMO[d.name] || {}).n || d.name), x, y + 24);
-  ctx.font = "700 15px 'Rajdhani', 'Segoe UI', system-ui, sans-serif";
-  const pad = 9, gap = 16, ws = d.steps.map(s => ctx.measureText(s.key).width + pad * 2);
-  const total = ws.reduce((p, q) => p + q, 0) + gap * (ws.length - 1);
-  let cx = x - total / 2;
-  const by = y + 50, bh = 24;
-  ctx.textBaseline = 'middle';
-  d.steps.forEach((s, i) => { // keys already pressed turn green, the next one pulses
-    const done = i < st.i, next = i === st.i && st.phase === 'run';
-    ctx.fillStyle = done ? 'rgba(143,240,164,.25)' : next ? `rgba(255,210,90,${0.3 + 0.25 * Math.sin(globalT * 0.3)})` : 'rgba(255,255,255,.08)';
-    rr(cx, by, ws[i], bh, 6); ctx.fill();
-    ctx.strokeStyle = done ? '#8ff0a4' : next ? '#ffd25a' : 'rgba(255,255,255,.25)'; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = done ? '#c8ffd4' : '#ffffff'; ctx.fillText(s.key, cx + ws[i] / 2, by + bh / 2 + 1);
-    if (i < ws.length - 1) { ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillText('›', cx + ws[i] + gap / 2, by + bh / 2); }
-    cx += ws[i] + gap;
+  ctx.fillText(L(`${who} ${pun ? 'punish sample' : 'sample combo'} ${game.demoIdx + 1} of ${curDemos().length}`, `${nm(fighters[0].ch)}の${pun ? '反撃見本' : 'コンボ見本'} ${game.demoIdx + 1}/${curDemos().length}`), x, y + 6);
+  ctx.font = `16px ${HUD}`; ctx.fillStyle = '#ffd27a'; let ttl = L(d.name.toUpperCase(), (d.ja || JA_DEMO[d.name] || {}).n || d.name);
+  while (ttl.length > 4 && ctx.measureText(ttl).width > w - 20) ttl = ttl.slice(0, -2) + '…';
+  ctx.fillText(ttl, x, y + 21);
+  const maxW = w - 20; let fs = 15, pad = 8, gap = 14, rows;
+  for (;;) { // the biggest size at which every key fits in two rows
+    ctx.font = `700 ${fs}px 'Rajdhani', 'Segoe UI', system-ui, sans-serif`;
+    const ws = d.steps.map(s => ctx.measureText(s.key).width + pad * 2); rows = [[]]; let rw = 0;
+    ws.forEach((wd, i) => { const need = (rows[rows.length - 1].length ? gap : 0) + wd; if (rw + need > maxW && rows[rows.length - 1].length) { rows.push([]); rw = 0; } rows[rows.length - 1].push({ i, wd }); rw += (rows[rows.length - 1].length > 1 ? gap : 0) + wd; });
+    if (rows.length <= 2 || fs <= 8) break;
+    fs--; if (pad > 3) pad--; if (gap > 8) gap--;
+  }
+  const bh = fs + 9; ctx.textBaseline = 'middle';
+  rows.forEach((row, ri) => {
+    const total = row.reduce((p, q) => p + q.wd, 0) + gap * (row.length - 1), by = y + 44 + ri * (bh + 6) + (rows.length === 1 ? (bh + 6) / 2 : 0);
+    let cx = x - total / 2;
+    row.forEach((it, k) => { const i = it.i, s = d.steps[i], done = i < st.i, next = i === st.i && st.phase === 'run'; // keys already pressed turn green, the next one pulses
+      ctx.fillStyle = done ? 'rgba(143,240,164,.25)' : next ? `rgba(255,210,90,${0.3 + 0.25 * Math.sin(globalT * 0.3)})` : 'rgba(255,255,255,.08)';
+      rr(cx, by, it.wd, bh, 6); ctx.fill();
+      ctx.strokeStyle = done ? '#8ff0a4' : next ? '#ffd25a' : 'rgba(255,255,255,.25)'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = done ? '#c8ffd4' : '#ffffff'; ctx.fillText(s.key, cx + it.wd / 2, by + bh / 2 + 1);
+      if (k < row.length - 1) { ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillText('›', cx + it.wd + gap / 2, by + bh / 2); }
+      cx += it.wd + gap; });
   });
   ctx.textBaseline = 'top'; // (the long explanation is no longer shown here; the move lists in ⚙ Settings describe everything)
 }

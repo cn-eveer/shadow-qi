@@ -489,6 +489,7 @@ body.mobile.hasbar .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(
         <button class="pill" data-d="replay">Replay (R)</button>
         <button class="pill" data-d="next">Next combo (D)</button>
         <button class="pill" data-d="switch">Switch fighter (F)</button>
+        <button class="pill" data-d="auto" aria-pressed="false">Auto replay: off (L)</button>
       </div>
       <div class="tbar" id="tbar" hidden>
         <button class="pill" data-t="reset">Reset to start position (R)</button>
@@ -6060,7 +6061,7 @@ function setupDemo(i) {
   if (d.armored && a.golem) armourUp(a); // (Hohen's armour samples start with it already on)
   if (d.ahp) { a.hp = d.ahp; a.healT = 600; }
   fighters.forEach(updatePose);
-  game.demoState = { phase: 'intro', t: 0, i: 0, idle: 0 };
+  game.demoState = { phase: 'intro', t: 0, i: 0, idle: 0 }; game.dmgCtr = null;
 }
 function demoUpkeep() { // show the name, play it, wait for things to settle, move on
   const st = game.demoState;
@@ -6072,38 +6073,46 @@ function demoUpkeep() { // show the name, play it, wait for things to settle, mo
     const settled = a.state !== 'attack' && !projs.length && ['stand', 'crouch', 'guard', 'down', 'getup', 'recover'].includes(b.state);
     st.idle = ((st.i >= d.steps.length || st.t > 300) && settled) ? st.idle + 1 : 0;
     if (st.idle > 45 || st.t > 420) { st.phase = 'outro'; st.t = 0; }
-  } else if (st.phase === 'outro' && st.t >= 50) setupDemo((game.demoIdx + 1) % curDemos().length);
+  } else if (st.phase === 'outro' && st.t >= 50) setupDemo(game.demoLoop ? game.demoIdx : (game.demoIdx + 1) % curDemos().length); // (auto replay: the same sample again)
 }
 function demoAction(t) {
   if (t === 'switch') { game.p1Char = CHAR_ORDER[(CHAR_ORDER.indexOf(game.p1Char) + 1) % CHAR_ORDER.length]; sfx('select'); startMatch(true, false, true); return; }
+  if (t === 'auto') { game.demoLoop = !game.demoLoop; sfx('select'); updateTbar(); return; }
   const n = curDemos().length;
   setupDemo(t === 'prev' ? (game.demoIdx + n - 1) % n : t === 'next' ? (game.demoIdx + 1) % n : game.demoIdx);
   sfx('select');
 }
 function drawDemo() {
   const d = curDemos()[game.demoIdx], st = game.demoState || { i: 0, phase: 'intro' };
-  const x = W / 2, y = 84, w = 580, h = 82;
+  const x = W / 2, y = 84, w = 520, h = 112; // (a fixed box: the keys wrap onto at most two rows, shrinking to fit)
   ctx.fillStyle = 'rgba(10,10,24,.8)'; rr(x - w / 2, y, w, h, 10); ctx.fill();
   ctx.textAlign = 'center'; ctx.textBaseline = 'top';
   ctx.font = SMALL; ctx.fillStyle = 'rgba(255,255,255,.7)';
   const who = fighters[0].ch.name[0] + fighters[0].ch.name.slice(1).toLowerCase();
   const pun = game.demoSet === 'punish';
-  ctx.fillText(L(`${who} ${pun ? 'punish sample' : 'sample combo'} ${game.demoIdx + 1} of ${curDemos().length}`, `${nm(fighters[0].ch)}の${pun ? '反撃見本' : 'コンボ見本'} ${game.demoIdx + 1}/${curDemos().length}`), x, y + 8);
-  ctx.font = `17px ${HUD}`; ctx.fillStyle = '#ffd27a'; ctx.fillText(L(d.name.toUpperCase(), (d.ja || JA_DEMO[d.name] || {}).n || d.name), x, y + 24);
-  ctx.font = "700 15px 'Rajdhani', 'Segoe UI', system-ui, sans-serif";
-  const pad = 9, gap = 16, ws = d.steps.map(s => ctx.measureText(s.key).width + pad * 2);
-  const total = ws.reduce((p, q) => p + q, 0) + gap * (ws.length - 1);
-  let cx = x - total / 2;
-  const by = y + 50, bh = 24;
-  ctx.textBaseline = 'middle';
-  d.steps.forEach((s, i) => { // keys already pressed turn green, the next one pulses
-    const done = i < st.i, next = i === st.i && st.phase === 'run';
-    ctx.fillStyle = done ? 'rgba(143,240,164,.25)' : next ? `rgba(255,210,90,${0.3 + 0.25 * Math.sin(globalT * 0.3)})` : 'rgba(255,255,255,.08)';
-    rr(cx, by, ws[i], bh, 6); ctx.fill();
-    ctx.strokeStyle = done ? '#8ff0a4' : next ? '#ffd25a' : 'rgba(255,255,255,.25)'; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = done ? '#c8ffd4' : '#ffffff'; ctx.fillText(s.key, cx + ws[i] / 2, by + bh / 2 + 1);
-    if (i < ws.length - 1) { ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillText('›', cx + ws[i] + gap / 2, by + bh / 2); }
-    cx += ws[i] + gap;
+  ctx.fillText(L(`${who} ${pun ? 'punish sample' : 'sample combo'} ${game.demoIdx + 1} of ${curDemos().length}`, `${nm(fighters[0].ch)}の${pun ? '反撃見本' : 'コンボ見本'} ${game.demoIdx + 1}/${curDemos().length}`), x, y + 6);
+  ctx.font = `16px ${HUD}`; ctx.fillStyle = '#ffd27a'; let ttl = L(d.name.toUpperCase(), (d.ja || JA_DEMO[d.name] || {}).n || d.name);
+  while (ttl.length > 4 && ctx.measureText(ttl).width > w - 20) ttl = ttl.slice(0, -2) + '…';
+  ctx.fillText(ttl, x, y + 21);
+  const maxW = w - 20; let fs = 15, pad = 8, gap = 14, rows;
+  for (;;) { // the biggest size at which every key fits in two rows
+    ctx.font = `700 ${fs}px 'Rajdhani', 'Segoe UI', system-ui, sans-serif`;
+    const ws = d.steps.map(s => ctx.measureText(s.key).width + pad * 2); rows = [[]]; let rw = 0;
+    ws.forEach((wd, i) => { const need = (rows[rows.length - 1].length ? gap : 0) + wd; if (rw + need > maxW && rows[rows.length - 1].length) { rows.push([]); rw = 0; } rows[rows.length - 1].push({ i, wd }); rw += (rows[rows.length - 1].length > 1 ? gap : 0) + wd; });
+    if (rows.length <= 2 || fs <= 8) break;
+    fs--; if (pad > 3) pad--; if (gap > 8) gap--;
+  }
+  const bh = fs + 9; ctx.textBaseline = 'middle';
+  rows.forEach((row, ri) => {
+    const total = row.reduce((p, q) => p + q.wd, 0) + gap * (row.length - 1), by = y + 44 + ri * (bh + 6) + (rows.length === 1 ? (bh + 6) / 2 : 0);
+    let cx = x - total / 2;
+    row.forEach((it, k) => { const i = it.i, s = d.steps[i], done = i < st.i, next = i === st.i && st.phase === 'run'; // keys already pressed turn green, the next one pulses
+      ctx.fillStyle = done ? 'rgba(143,240,164,.25)' : next ? `rgba(255,210,90,${0.3 + 0.25 * Math.sin(globalT * 0.3)})` : 'rgba(255,255,255,.08)';
+      rr(cx, by, it.wd, bh, 6); ctx.fill();
+      ctx.strokeStyle = done ? '#8ff0a4' : next ? '#ffd25a' : 'rgba(255,255,255,.25)'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = done ? '#c8ffd4' : '#ffffff'; ctx.fillText(s.key, cx + it.wd / 2, by + bh / 2 + 1);
+      if (k < row.length - 1) { ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillText('›', cx + it.wd + gap / 2, by + bh / 2); }
+      cx += it.wd + gap; });
   });
   ctx.textBaseline = 'top'; // (the long explanation is no longer shown here; the move lists in ⚙ Settings describe everything)
 }
@@ -7428,7 +7437,7 @@ function applyHit(a, d, h, side, hb, hu) {
   dmg = Math.max(1, Math.round(dmg * cmdMul(a, h)));
   if (h.noDmg) dmg = 0; // (a blow that only catches them — the devil's Hell Chain drags them in, it doesn't hurt)
   if (d.extendBonus && !isSup) { dmg += d.extendBonus; d.extendBonus = 0; popText(d.x, GROUND - d.y - 175, L('EXTENDED +', '追撃ボーナス +') + EXTEND_BONUS, '255,225,140'); } // (the second lift or bounce extends the combo: a one-time bonus)
-  d.hp = Math.max(0, d.hp - dmg); if (game.training && !game.demo) { const c = game.dmgCtr; game.dmgCtr = { side: a.side, last: dmg, total: (d.combo <= 1 || !c || c.side !== a.side ? 0 : c.total) + dmg, n: d.combo <= 1 || !c || c.side !== a.side ? 1 : c.n + 1, t: 240, hist: [...(d.combo <= 1 || !c || c.side !== a.side ? [] : c.hist), { l: h.label || (a.move && a.move.label) || '', dm: dmg }].slice(-40) }; } // (training: the damage counter — the last hit, and the whole combo)
+  d.hp = Math.max(0, d.hp - dmg); if (game.training) { const c = game.dmgCtr; game.dmgCtr = { side: a.side, last: dmg, total: (d.combo <= 1 || !c || c.side !== a.side ? 0 : c.total) + dmg, n: d.combo <= 1 || !c || c.side !== a.side ? 1 : c.n + 1, t: game.demo ? 600 : 240, hist: [...(d.combo <= 1 || !c || c.side !== a.side ? [] : c.hist), { l: h.label || (a.move && a.move.label) || '', dm: dmg }].slice(-40) }; } // (training: the damage counter — the last hit, and the whole combo)
   if (a.y > 0 && a.state === 'attack' && a.move && a.move.air && d.juggle && !a.move.manualY && a.move.chain && Object.values(a.move.chain).some(Boolean)) a.vy = Math.max(a.vy, 3.2); // an air combo: hitting them keeps him hanging in the air a moment
   if (a.key === 'kappa' && d.lastVenom !== a.serial) { // the kappa's claws carry river venom
     d.lastVenom = a.serial; d.venom = (d.venomT > 0 ? d.venom : 0) + 1; d.venomT = 180;
@@ -12934,7 +12943,7 @@ function drawHUD() {
   if (game.online) { ctx.font = SMALL; ctx.textAlign = 'center'; ctx.fillStyle = NET.stallT > 30 ? '#ffb36b' : 'rgba(255,255,255,.7)'; ctx.fillText(NET.stallT > 30 ? L('Waiting for opponent…', '相手を待っています…') : `${Math.round(NET.rtt)} ms`, 480, 82); }
   if (game.demo) drawDemo();
   if (game.training && !game.demo) drawFrameData();
-  if (game.combo && !(game.training && !game.demo && game.dmgCtr)) {
+  if (game.combo && !(game.training && game.dmgCtr)) {
     const c = game.combo, left = c.side === 0, x = left ? 44 : W - 44;
     ctx.textAlign = left ? 'left' : 'right'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
     ctx.font = `38px ${HUD}`; ctx.lineWidth = 6; ctx.strokeStyle = '#1a0710';
@@ -12942,15 +12951,15 @@ function drawHUD() {
     ctx.strokeText(ht, x, 150); ctx.fillStyle = '#ffd23f'; ctx.fillText(ht, x, 150);
     ctx.font = `14px ${HUD}`; ctx.fillStyle = '#fff'; ctx.fillText(L('COMBO', 'コンボ'), x, 170);
   }
-  if (game.dmgCtr && game.training && !game.demo) { // training: the hit counter as usual (bigger), and the damage in numbers below it
-    const c = game.dmgCtr, left = c.side === 0, x = left ? 44 : W - 44, al = Math.min(1, c.t / 40);
+  if (game.dmgCtr && game.training) { // training: the hit counter as usual (bigger), and the damage in numbers below it
+    const c = game.dmgCtr, left = c.side === 0, x = left ? 44 : W - 44, al = Math.min(1, c.t / 40), dy = game.demo ? 62 : 0; // (the sample combos' key box sits above it)
     ctx.save(); ctx.globalAlpha = al; ctx.textAlign = left ? 'left' : 'right'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1a0710';
-    ctx.font = `58px ${HUD}`; ctx.lineWidth = 8; const ht = L(`${c.n} ${c.n === 1 ? 'HIT' : 'HITS'}`, `${c.n} ヒット`); ctx.strokeText(ht, x, 168); ctx.fillStyle = '#ffd23f'; ctx.fillText(ht, x, 168);
-    ctx.font = `26px ${HUD}`; ctx.lineWidth = 5; const tt = L(`DAMAGE ${c.total}`, `ダメージ ${c.total}`); ctx.strokeText(tt, x, 202); ctx.fillStyle = '#ff7a5c'; ctx.fillText(tt, x, 202);
-    ctx.font = `14px ${HUD}`; ctx.fillStyle = '#fff'; ctx.fillText(L(`last hit ${c.last}`, `最後の1発 ${c.last}`), x, 224);
+    ctx.font = `58px ${HUD}`; ctx.lineWidth = 8; const ht = L(`${c.n} ${c.n === 1 ? 'HIT' : 'HITS'}`, `${c.n} ヒット`); ctx.strokeText(ht, x, 168 + dy); ctx.fillStyle = '#ffd23f'; ctx.fillText(ht, x, 168 + dy);
+    ctx.font = `26px ${HUD}`; ctx.lineWidth = 5; const tt = L(`DAMAGE ${c.total}`, `ダメージ ${c.total}`); ctx.strokeText(tt, x, 202 + dy); ctx.fillStyle = '#ff7a5c'; ctx.fillText(tt, x, 202 + dy);
+    ctx.font = `14px ${HUD}`; ctx.fillStyle = '#fff'; ctx.fillText(L(`last hit ${c.last}`, `最後の1発 ${c.last}`), x, 224 + dy);
     // the damage history of this combo: every hit, newest at the bottom (the last ten)
     const hs = c.hist || [], from = Math.max(0, hs.length - 10); ctx.font = `600 14px 'Rajdhani', 'Segoe UI', system-ui, sans-serif`; ctx.lineWidth = 4;
-    for (let i = from; i < hs.length; i++) { const y = 250 + (i - from) * 19, last = i === hs.length - 1, txt = left ? `${i + 1}. ${moveName(hs[i].l)}  ${hs[i].dm}` : `${moveName(hs[i].l)}  ${hs[i].dm}  .${i + 1}`;
+    for (let i = from; i < hs.length; i++) { const y = 250 + dy + (i - from) * 19, last = i === hs.length - 1, txt = left ? `${i + 1}. ${moveName(hs[i].l)}  ${hs[i].dm}` : `${moveName(hs[i].l)}  ${hs[i].dm}  .${i + 1}`;
       ctx.strokeText(txt, x, y); ctx.fillStyle = last ? '#ffd23f' : 'rgba(255,255,255,.82)'; ctx.fillText(txt, x, y); }
     ctx.restore(); }
   if (game.routeName && !game.demo) { // the CPU is playing one of the sample combos: show which
@@ -16456,25 +16465,25 @@ mhSplit('mirai', MR_HITS);
 /* ---------------------------------------------------------------- sample combos and Japanese names ---------------------------------------------------------------- */
 const NF_COMBOS = {
   kagu: [
-    { type: 'Blade Ablaze', n: 'Blade Ablaze: Tip Thrust Chain, Grass Reap, Drawn Fire', tier: 'Medium · strong', bars: '0', steps: [{ r: 'U' }, { r: 'U', k: 'link' }, { r: 'U', k: 'link' }, { r: 'U', k: 'link' }, { r: '↓ + K', k: 'link' }, { r: 'U', k: 'link' }, { r: 'I', k: 'link' }, { r: '→ → + U', k: 'tcancel' }] },
-    { type: 'Blade Ablaze', n: 'Blade Ablaze: Shin Reap, Tip Thrust Chain, Body Reap, Grass Reap', tier: 'Medium · strong', bars: '0', steps: [{ r: 'J' }, { r: 'U', k: 'link' }, { r: 'U', k: 'link' }, { r: 'U', k: 'link' }, { r: 'K', k: 'link' }, { r: 'U', k: 'link' }, { r: '↓ + K', k: 'link' }] },
-    { type: 'Blade Ablaze', n: 'Blade Ablaze: Grass Reap, Tip Thrust Chain, Grass Reap, Drawn Fire', tier: 'Medium · strong', bars: '0', steps: [{ r: '↓ + K' }, { r: 'U', k: 'link' }, { r: 'U', k: 'link' }, { r: '↓ + K', k: 'link' }, { r: 'U', k: 'link' }, { r: 'I', k: 'link' }, { r: '→ → + U', k: 'tcancel' }] },
+    { type: 'Blade Ablaze', n: 'Blade Ablaze: Tip Thrust Chain, Grass Reap, Rising Wind, Air Chain, Drawn Fire', tier: 'Long · strongest', bars: '0', steps: [{ r: 'U' }, { r: 'U', k: 'link' }, { r: 'U', k: 'link' }, { r: 'U', k: 'link' }, { r: '↓ + K', k: 'link' }, { r: 'U', k: 'link' }, { r: '↓ + I', k: 'link' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'I', k: 'juggle', land: true }, { r: '→ → + U', k: 'tcancel' }] },
+    { type: 'Blade Ablaze', n: 'Blade Ablaze: Shin Reap, Thrust Chain, Body Reap, Rising Wind, Fire Pillar, Leaping Spark', tier: 'Long · strongest', bars: '0', steps: [{ r: 'J' }, { r: 'U', k: 'link' }, { r: 'U', k: 'link' }, { r: 'U', k: 'link' }, { r: 'K', k: 'link' }, { r: 'U', k: 'link' }, { r: '↓ + I', k: 'link' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) J', k: 'airchain' }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'K', k: 'juggle', land: true }, { r: '→ → + K', k: 'tcancel' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + K', k: 'juggle', land: true }] },
+    { type: 'Blade Ablaze', n: 'Blade Ablaze: Grass Reap, Thrust Chain, Body Reap, Rising Wind, Creeping Fire', tier: 'Long · strongest', bars: '0', steps: [{ r: '↓ + K' }, { r: 'U', k: 'link' }, { r: 'U', k: 'link' }, { r: 'K', k: 'link' }, { r: '↓ + I', k: 'link' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'K', k: 'juggle', land: true }, { r: '→ → + J', k: 'tcancel' }] },
     { type: 'Juggles', n: 'Fire Pillar, Spark Turn, Rising Wind, Spark Turn, Kesa and Return', tier: 'Long · strongest', bars: '0', steps: [{ r: 'K' }, { r: '→ → + K', k: 'tcancel' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'I, I', h: 0, k: 'juggle', land: true }, { r: 'I, I', h: 1, k: 'string' }] },
     { type: 'Juggles', n: 'Kesa, Fire Pillar, Spark Turn, Fire Pillar, Spark Turn, Bonfire Moon', tier: 'Long · strongest', bars: '0', steps: [{ r: 'I' }, { r: '→ → + K', k: 'tcancel' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'K', k: 'juggle', land: true }, { r: '→ → + K', k: 'tcancel' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'I', k: 'juggle', land: true }, { r: '← ← + I', k: 'tcancel' }] },
-    { type: 'Juggles', n: 'Rising Wind, Spark Turn, Fire Pillar, Spark Turn, Drawn Fire', tier: 'Long · strongest', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'K', k: 'juggle', land: true }, { r: '→ → + K', k: 'tcancel' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'I', k: 'juggle', land: true }, { r: '→ → + U', k: 'tcancel' }] },
+    { type: 'Juggles', n: 'Rising Wind, Spark Turn, Rising Wind, Spark Turn, Lingering Ember', tier: 'Long · strongest', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + U', k: 'juggle', land: true }] },
     { type: 'Supers', n: 'Lantern Return into Thousand Lanterns', tier: 'Long · strong', bars: '2', steps: [{ r: '← → + U' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
     { type: 'Supers', n: 'Rising Cut, Spark Turn, Rising Wind, Spark Turn, Twelve Lanterns', tier: 'Long · strongest', bars: '3', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'I', k: 'juggle', land: true }, { r: '→ → + Punch + Kick', k: 'scancel' }] },
   ],
   mirai: [
-    { type: 'Juggles', n: 'Sky Lift, Loop Boost, Heart Balloon, Loop Boost, Rocket Kick', tier: 'Long · strongest', bars: '0', steps: [{ r: 'K' }, { r: '→ → + K', k: 'tcancel' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'I', k: 'juggle', land: true }, { r: '→ → + J', k: 'tcancel' }] },
-    { type: 'Juggles', n: 'Heart Balloon, Loop Boost, Updraft Burst, Loop Boost, Jet Knuckle', tier: 'Long · strongest', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, I', h: 0, k: 'juggle', land: true }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'I', k: 'juggle', land: true }, { r: '→ → + U', k: 'tcancel' }] },
-    { type: 'Juggles', n: 'Updraft Burst, Loop Boost, Heart Balloon, Loop Boost, Triple Clockwork', tier: 'Long · strongest', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
-    { type: 'Juggles', n: 'Pocket Rocket, Updraft Burst, Loop Boost, Heart Balloon, Loop Boost, Heel and Booster', tier: 'Long · strongest', bars: '0', steps: [{ r: '← → + U' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'J, K', h: 0, k: 'juggle', land: true }, { r: 'J, K', h: 1, k: 'string' }] },
-    { type: 'Juggles', n: 'Ankle Snap, Updraft Burst, Loop Boost, Heart Balloon, Loop Boost, Reverse Thruster', tier: 'Long · strongest', bars: '0', steps: [{ r: '↓ + J' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + J', k: 'juggle', land: true }] },
-    { type: 'Juggles', n: 'Mini Drone, Updraft Burst, Loop Boost, Heart Balloon, Loop Boost, Typhoon Core', tier: 'Long · strongest', bars: '0', steps: [{ r: '↓ + U' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + I', k: 'juggle', land: true }] },
-    { type: 'Juggles', n: 'Jet Heel, Heart Balloon, Loop Boost, Updraft Burst, Loop Boost, Heel Dive', tier: 'Long · strongest', bars: '0', steps: [{ r: 'J' }, { r: '↓ + I', k: 'link' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, I', h: 0, k: 'juggle', land: true }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '(in air) → → + J', k: 'aircancel' }] },
-    { type: 'Supers', n: 'Laser Baton, Updraft Burst, Loop Boost, Heart Balloon, Loop Boost, Magical Beam', tier: 'Long · strongest', bars: '2', steps: [{ r: 'I' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'I', k: 'juggle', land: true }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
-    { type: 'Supers', n: 'Jet Slide, Heart Balloon, Loop Boost, Updraft Burst, Loop Boost, Gadget Full Course', tier: 'Long · strongest', bars: '3', steps: [{ r: '↓ + K' }, { r: '↓ + I', k: 'link' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, I', h: 0, k: 'juggle', land: true }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'I', k: 'juggle', land: true }, { r: '→ → + Punch + Kick', k: 'scancel' }] },
+    { type: 'Juggles', n: 'Sky Lift, Rocket Stomp, Jet Rush, Loop Boost, Heart Balloon, Air Baton, Air Heel, Loop Boost, Rocket Kick', tier: 'Long · strongest', bars: '0', steps: [{ r: 'K' }, { r: '→ → + K', k: 'tcancel' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) → → + U', k: 'aircancel' }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) J', k: 'airchain' }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'I', k: 'juggle', land: true }, { r: '→ → + J', k: 'tcancel' }] },
+    { type: 'Juggles', n: 'Heart Balloon, Air Heel, Air Baton, Loop Boost, Updraft Burst, Rocket Stomp, Loop Boost, Jet Knuckle', tier: 'Long · strongest', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) U', k: 'airchain' }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, I', h: 0, k: 'juggle', land: true }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'I', k: 'juggle', land: true }, { r: '→ → + U', k: 'tcancel' }] },
+    { type: 'Juggles', n: 'Updraft Burst, Air Baton, Air Heel, Loop Boost, Heart Balloon, Air Heel, Loop Boost, Triple Clockwork', tier: 'Long · strongest', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) J', k: 'airchain' }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
+    { type: 'Juggles', n: 'Pocket Rocket, Updraft Burst, Air Heel, Loop Boost, Heart Balloon, Rocket Stomp, Loop Boost, Heel and Booster', tier: 'Long · strongest', bars: '0', steps: [{ r: '← → + U' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'J, K', h: 0, k: 'juggle', land: true }, { r: 'J, K', h: 1, k: 'string' }] },
+    { type: 'Juggles', n: 'Ankle Snap, Updraft Burst, Air Baton, Air Heel, Loop Boost, Heart Balloon, Rocket Stomp, Jet Rush, Loop Boost, Reverse Thruster', tier: 'Long · strongest', bars: '0', steps: [{ r: '↓ + J' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) J', k: 'airchain' }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) → → + U', k: 'aircancel' }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + J', k: 'juggle', land: true }] },
+    { type: 'Juggles', n: 'Mini Drone, Updraft Burst, Air Heel, Loop Boost, Heart Balloon, Air Baton, Rocket Stomp, Loop Boost, Typhoon Core', tier: 'Long · strongest', bars: '0', steps: [{ r: '↓ + U' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) K', k: 'airchain' }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + I', k: 'juggle', land: true }] },
+    { type: 'Juggles', n: 'Jet Heel, Heart Balloon, Air Baton, Reverse Jet, Loop Boost, Updraft Burst, Rocket Stomp, Loop Boost, Heel Dive', tier: 'Long · strongest', bars: '0', steps: [{ r: 'J' }, { r: '↓ + I', k: 'link' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + J', k: 'aircancel' }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, I', h: 0, k: 'juggle', land: true }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '(in air) → → + J', k: 'aircancel' }] },
+    { type: 'Supers', n: 'Laser Baton, Updraft Burst, Air Baton, Air Heel, Loop Boost, Heart Balloon, Air Baton, Loop Boost, Magical Beam', tier: 'Long · strongest', bars: '2', steps: [{ r: 'I' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) J', k: 'airchain' }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'I', k: 'juggle', land: true }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
+    { type: 'Supers', n: 'Jet Slide, Heart Balloon, Rocket Stomp, Loop Boost, Updraft Burst, Air Heel, Jet Rush, Loop Boost, Gadget Full Course', tier: 'Long · strongest', bars: '3', steps: [{ r: '↓ + K' }, { r: '↓ + I', k: 'link' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, I', h: 0, k: 'juggle', land: true }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) → → + U', k: 'aircancel' }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'I', k: 'juggle', land: true }, { r: '→ → + Punch + Kick', k: 'scancel' }] },
     { type: 'Power-up', n: 'Full Boost Triple Clockwork', tier: 'Medium · strong', bars: '0', awk: true, ax: 420, bx: 500, steps: [{ r: 'U, U, U', h: 0 }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
     { type: 'Links', n: 'Heel and Booster', tier: 'Short · medium', bars: '0', steps: [{ r: 'J, K', h: 0 }, { r: 'J, K', h: 1, k: 'string' }] },
   ],
@@ -16520,7 +16529,7 @@ Object.assign(LABEL_JA, { // Mirai's gadgets, by their new names
 Object.assign(NF_COMBO_JA, { 'Triple Clockwork': '三連ゼンマイ', 'Clockwork into Updraft': 'ゼンマイからアップドラフト', 'Baton into Jet Knuckle': 'バトンからジェットナックル', 'Baton into Rocket Kick': 'バトンからロケットキック', 'Baton into Gatling Nail': 'バトンからガトリング・ネイル',
   'Balloon, Sky Lift': 'ハートバルーンからスカイリフト', 'Baton into Magical Beam': 'バトンから魔法少女ビーム', 'Baton into Gadget Full Course': 'バトンからガジェット・フルコース', 'Full Boost Triple Clockwork': 'フルブースト中の三連ゼンマイ',
   'Balloon into Loop Boost': 'ハートバルーンからループブースト', 'Balloon, Jet Rush, Reverse Jet': 'ハートバルーンからジェットラッシュ、リバースジェット', 'Sky Lift, Sky Flare, Meteor Punch': 'スカイリフトからスカイフレア、メテオパンチ', 'Sky Lift into Loop Boost': 'スカイリフトからループブースト', 'Updraft Burst, Loop Boost, Triple Clockwork': 'アップドラフト・ループブースト・三連ゼンマイ' });
-Object.assign(NF_COMBO_JA, {"Blade Ablaze: Tip Thrust Chain, Grass Reap, Drawn Fire": "刃が燃える：切先突き連打・草薙ぎ・抜き火", "Blade Ablaze: Shin Reap, Tip Thrust Chain, Body Reap, Grass Reap": "刃が燃える：脛薙ぎ・切先突き連打・胴薙ぎ・草薙ぎ", "Blade Ablaze: Grass Reap, Tip Thrust Chain, Grass Reap, Drawn Fire": "刃が燃える：草薙ぎ・切先突き連打・草薙ぎ・抜き火", "Fire Pillar, Spark Turn, Rising Wind, Spark Turn, Kesa and Return": "立ち火柱・火の粉返し・逆風・火の粉返し・袈裟返し", "Kesa, Fire Pillar, Spark Turn, Fire Pillar, Spark Turn, Bonfire Moon": "袈裟・立ち火柱・火の粉返し・立ち火柱・火の粉返し・篝月", "Rising Wind, Spark Turn, Fire Pillar, Spark Turn, Drawn Fire": "逆風・火の粉返し・立ち火柱・火の粉返し・抜き火", "Lantern Return into Thousand Lanterns": "灯返しから千灯万華", "Rising Cut, Spark Turn, Rising Wind, Spark Turn, Twelve Lanterns": "斬り上げ・火の粉返し・逆風・火の粉返し・十二灯", "Sky Lift, Loop Boost, Heart Balloon, Loop Boost, Rocket Kick": "スカイリフト・ループブースト・ハートバルーン・ループブースト・ロケットキック", "Heart Balloon, Loop Boost, Updraft Burst, Loop Boost, Jet Knuckle": "ハートバルーン・ループブースト・アップドラフト弾・ループブースト・ジェットナックル", "Updraft Burst, Loop Boost, Heart Balloon, Loop Boost, Triple Clockwork": "アップドラフト弾・ループブースト・ハートバルーン・ループブースト・三連ゼンマイ", "Pocket Rocket, Updraft Burst, Loop Boost, Heart Balloon, Loop Boost, Heel and Booster": "ポケットロケット・アップドラフト弾・ループブースト・ハートバルーン・ループブースト・かかととブースター", "Ankle Snap, Updraft Burst, Loop Boost, Heart Balloon, Loop Boost, Reverse Thruster": "足元スナップ・アップドラフト弾・ループブースト・ハートバルーン・ループブースト・リバーススラスター", "Mini Drone, Updraft Burst, Loop Boost, Heart Balloon, Loop Boost, Typhoon Core": "ミニドローン・アップドラフト弾・ループブースト・ハートバルーン・ループブースト・タイフーンコア", "Roller Kick, Heart Balloon, Loop Boost, Updraft Burst, Loop Boost, Sky Flare": "ローラーキック・ハートバルーン・ループブースト・アップドラフト弾・ループブースト・スカイフレア", "Jet Heel, Heart Balloon, Loop Boost, Updraft Burst, Loop Boost, Heel Dive": "ジェットヒール・ハートバルーン・ループブースト・アップドラフト弾・ループブースト・ヒールダイブ", "Laser Baton, Updraft Burst, Loop Boost, Heart Balloon, Loop Boost, Magical Beam": "レーザーバトン・アップドラフト弾・ループブースト・ハートバルーン・ループブースト・魔法少女ビーム", "Jet Slide, Heart Balloon, Loop Boost, Updraft Burst, Loop Boost, Gadget Full Course": "ジェットスライド・ハートバルーン・ループブースト・アップドラフト弾・ループブースト・ガジェット・フルコース", "Full Boost Triple Clockwork": "フルブースト三連ゼンマイ", "Heel and Booster": "かかととブースター"});
+Object.assign(NF_COMBO_JA, {"Blade Ablaze: Tip Thrust Chain, Grass Reap, Rising Wind, Air Chain, Drawn Fire": "刃が燃える：切先突き連打・草薙ぎ・逆風・空中連携・抜き火", "Blade Ablaze: Shin Reap, Thrust Chain, Body Reap, Rising Wind, Fire Pillar, Leaping Spark": "刃が燃える：脛薙ぎ・切先突き連打・胴薙ぎ・逆風・立ち火柱・飛び火", "Blade Ablaze: Grass Reap, Thrust Chain, Body Reap, Rising Wind, Creeping Fire": "刃が燃える：草薙ぎ・切先突き連打・胴薙ぎ・逆風・地這い火", "Fire Pillar, Spark Turn, Rising Wind, Spark Turn, Kesa and Return": "立ち火柱・火の粉返し・逆風・火の粉返し・袈裟返し", "Kesa, Fire Pillar, Spark Turn, Fire Pillar, Spark Turn, Bonfire Moon": "袈裟・立ち火柱・火の粉返し・立ち火柱・火の粉返し・篝月", "Rising Wind, Spark Turn, Rising Wind, Spark Turn, Lingering Ember": "逆風・火の粉返し・逆風・火の粉返し・残り火", "Lantern Return into Thousand Lanterns": "灯返しから千灯万華", "Rising Cut, Spark Turn, Rising Wind, Spark Turn, Twelve Lanterns": "斬り上げ・火の粉返し・逆風・火の粉返し・十二灯", "Sky Lift, Rocket Stomp, Jet Rush, Loop Boost, Heart Balloon, Air Baton, Air Heel, Loop Boost, Rocket Kick": "スカイリフト・ロケットストンプ・ジェットラッシュ・ループブースト・ハートバルーン・エアバトン・エアヒール・ループブースト・ロケットキック", "Heart Balloon, Air Heel, Air Baton, Loop Boost, Updraft Burst, Rocket Stomp, Loop Boost, Jet Knuckle": "ハートバルーン・エアヒール・エアバトン・ループブースト・アップドラフト弾・ロケットストンプ・ループブースト・ジェットナックル", "Updraft Burst, Air Baton, Air Heel, Loop Boost, Heart Balloon, Air Heel, Loop Boost, Triple Clockwork": "アップドラフト弾・エアバトン・エアヒール・ループブースト・ハートバルーン・エアバトン・ループブースト・三連ゼンマイ", "Pocket Rocket, Updraft Burst, Air Heel, Loop Boost, Heart Balloon, Rocket Stomp, Loop Boost, Heel and Booster": "ポケットロケット・アップドラフト弾・エアヒール・ループブースト・ハートバルーン・ロケットストンプ・ループブースト・かかととブースター", "Ankle Snap, Updraft Burst, Air Baton, Air Heel, Loop Boost, Heart Balloon, Rocket Stomp, Jet Rush, Loop Boost, Reverse Thruster": "足元スナップ・アップドラフト弾・エアバトン・エアヒール・ループブースト・ハートバルーン・ロケットストンプ・ジェットラッシュ・ループブースト・リバーススラスター", "Mini Drone, Updraft Burst, Air Heel, Loop Boost, Heart Balloon, Air Baton, Rocket Stomp, Loop Boost, Typhoon Core": "ミニドローン・アップドラフト弾・エアヒール・ループブースト・ハートバルーン・エアバトン・ロケットストンプ・ループブースト・タイフーンコア", "Jet Heel, Heart Balloon, Air Baton, Reverse Jet, Loop Boost, Updraft Burst, Rocket Stomp, Loop Boost, Heel Dive": "ジェットヒール・ハートバルーン・エアバトン・リバースジェット・ループブースト・アップドラフト弾・ロケットストンプ・ループブースト・ヒールダイブ", "Laser Baton, Updraft Burst, Air Baton, Air Heel, Loop Boost, Heart Balloon, Air Baton, Loop Boost, Magical Beam": "レーザーバトン・アップドラフト弾・エアバトン・エアヒール・ループブースト・ハートバルーン・エアバトン・ループブースト・魔法少女ビーム", "Jet Slide, Heart Balloon, Rocket Stomp, Loop Boost, Updraft Burst, Air Heel, Jet Rush, Loop Boost, Gadget Full Course": "ジェットスライド・ハートバルーン・ロケットストンプ・ループブースト・アップドラフト弾・エアヒール・ジェットラッシュ・ループブースト・ガジェット・フルコース", "Full Boost Triple Clockwork": "フルブースト三連ゼンマイ", "Heel and Booster": "かかととブースター"});
 
 /* ---------------------------------------------------------------- the four shots ---------------------------------------------------------------- */
 // the numbers (発生, 硬直差, damage) are the table's: spec-engine.js sets them on the move; what a shot is — how fast, how big, what it does on a hit — is here
@@ -23567,7 +23576,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
   { v: '1.7.7', date: '2026-12-10', notes: [
     { g: 'カグラ・ミライ：コンボ見本の作り直し', items: [
       '見本のコンボを全部作り直した：打ち上げ2回＋バウンド2回までを使い切り、バウンドや打ち上げのあとに必ず別の締め技（袈裟返し・抜き火・地這い火・篝月・焔重ね・飛び火・残り火・灯返し・かかととブースター・三連ゼンマイ・ロケットキック・メテオパンチなど）が入るよ。同じ内容のコンボは削除。さらに、開始技もコンボごとに全部違う（カグラ：U／J／↓K／K／I／↓I／U,I／←→U、ミライ：K／↓I／U,I／←→U／↓J／↓U／J／I／↓K）。',
-      'カグラ専用：「刃が燃える」コンボを追加。7ヒットで刃に火がつき、次の技が +7硬直・ダメージ1.25倍になる。この硬直でしかつながらない連携（U×4 → 草薙ぎ → U → I → 抜き火 など）を見本にした。',
+      'カグラ専用：「刃が燃える」コンボ（3個、ダメージ409〜452）。最初の7ヒットで刃に火がつき、次の技が +7硬直・ダメージ1.25倍になる。その硬直のおかげで、軽い技を重ねて草薙ぎ・胴薙ぎ・逆風へつなげ、そのまま打ち上げ2回＋バウンド2回まで入る。',
+      'コンボ見本モード：「自動リプレイ（L）」を追加（オンだと同じコンボをくり返す）。トレーニングと同じ「ダメージ履歴」（1発ごとの技名とダメージ）も表示。コマンド表示は枠の大きさを固定し、長いときは最大2行に折り返す。',
       'ミライ：打ち上げ（ハートバルーン・スカイリフト・アップドラフト）→ループブースト→もう一度打ち上げ→ループブースト→別の締め技、の2周コンボを多数追加。2回目の打ち上げは ↓+I か U,I から（スカイリフトの2連続は不可）。',
     ] },
     { g: 'カグラ・ミライ：頭上段・対空', items: [
@@ -24429,7 +24439,8 @@ function updateTbar() {
   const hb = tbar.querySelector('[data-t="hitbox"]'); hb.textContent = L(`Hitboxes: ${game.showHitboxes ? 'on' : 'off'} (H)`, `当たり判定：${game.showHitboxes ? 'オン' : 'オフ'} (H)`); hb.setAttribute('aria-pressed', String(!!game.showHitboxes));
   const dl = game.demoSet === 'punish' ? { prev: ['Previous punish (A)', '前の反撃 (A)'], replay: ['Replay (R)', 'もう一度 (R)'], next: ['Next punish (D)', '次の反撃 (D)'], switch: ['Switch fighter (F)', 'キャラ切替 (F)'] }
     : { prev: ['Previous combo (A)', '前のコンボ (A)'], replay: ['Replay (R)', 'もう一度 (R)'], next: ['Next combo (D)', '次のコンボ (D)'], switch: ['Switch fighter (F)', 'キャラ切替 (F)'] };
-  dbar.querySelectorAll('button').forEach(b => { const t = dl[b.dataset.d]; if (t) b.textContent = L(t[0], t[1]); });
+  dl.auto = [`Auto replay: ${game.demoLoop ? 'on' : 'off'} (L)`, `自動リプレイ：${game.demoLoop ? 'オン' : 'オフ'} (L)`];
+  dbar.querySelectorAll('button').forEach(b => { const t = dl[b.dataset.d]; if (t) b.textContent = L(t[0], t[1]); if (b.dataset.d === 'auto') b.setAttribute('aria-pressed', String(!!game.demoLoop)); });
   if (IS_MOBILE) [...tbar.children, ...dbar.children].forEach(b => { if (b.tagName === 'BUTTON') b.textContent = b.textContent.replace(/ \([A-Z]\)$/, ''); }); // no keyboard on a phone
 }
 function trainingAction(t) {
@@ -24668,6 +24679,7 @@ window.addEventListener('keydown', e => {
       else if (e.code === 'KeyD' || e.code === 'ArrowRight') demoAction('next');
       else if (e.code === 'KeyR') demoAction('replay');
       else if (e.code === 'KeyF') demoAction('switch');
+      else if (e.code === 'KeyL') demoAction('auto');
     }
     else if (game.training && !game.paused) {
       if (e.code === 'KeyT') trainingAction('dummy');
