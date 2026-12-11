@@ -457,29 +457,29 @@ function vKey(code, down) { window.dispatchEvent(new KeyboardEvent(down ? 'keydo
 const stageEl = document.querySelector('.stage');
 let safeProbe = null;
 function safeInsets() { // the notch and rounded corners (env(safe-area-inset-*)), read through a hidden probe
-  if (!safeProbe) { safeProbe = document.createElement('div'); safeProbe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)'; document.body.appendChild(safeProbe); }
-  const cs = getComputedStyle(safeProbe); return { l: parseFloat(cs.paddingLeft) || 0, r: parseFloat(cs.paddingRight) || 0 };
+  if (!safeProbe) { safeProbe = document.createElement('div'); safeProbe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)'; document.body.appendChild(safeProbe); }
+  const cs = getComputedStyle(safeProbe); return { l: parseFloat(cs.paddingLeft) || 0, r: parseFloat(cs.paddingRight) || 0, t: parseFloat(cs.paddingTop) || 0, b: parseFloat(cs.paddingBottom) || 0 };
 }
 function layoutTouch() {
   if (!IS_MOBILE) return;
   if (touchUI.parentNode !== document.body) document.body.appendChild(touchUI); // (out of the game panel, so it can sit beside it)
-  const vw = innerWidth, vh0 = innerHeight, ins = safeInsets(), usable = vw - ins.l - ins.r, vh = vh0 - (document.body.classList.contains('hasbar') ? 32 : 0); // (vh: the height the game screen can use — the training bar takes a strip at the top)
+  const ins = safeInsets(), vw = innerWidth, vh0 = innerHeight - ins.t - ins.b, usable = vw - ins.l - ins.r, vh = vh0 - (document.body.classList.contains('hasbar') ? 32 : 0); // (vh: the height the game screen can use — the training bar takes a strip at the top)
   const menuView = game.mode === 'menu' || game.mode === 'online' || game.mode === 'select'; // (the title screen and the online lobby have no touch controls: the game screen takes the whole phone)
   const side = !menuView && usable / vh >= 1.9 ? Math.min(usable * 0.21, Math.max((usable - vh * 16 / 9) / 2, usable * 0.17)) : 0; // width of each side panel: only on phones wider than the game (most are ~19.5:9); a 16:9 screen keeps the controls over the game
   stageEl.style.width = (side ? usable - side * 2 : Math.min(usable, vh * 16 / 9)) + 'px';
   const pad = document.getElementById('tpad'), btns = document.getElementById('tbtns'), pause = document.getElementById('tpause'), dpad = document.getElementById('tdpad'), tmode = document.getElementById('tmode');
   let size, padL, btnL, top, bw, btnT; // (the buttons: 2 × 3, U I / J K / O GRAB, a small label under each — taller than the pad)
   const dia = w => w * 0.44, lab = w => Math.max(8, Math.round(dia(w) * 0.22)), tall = w => 3 * dia(w) + 3 * (lab(w) + 6) + 2 * 4; // (button width, label size, the whole block's height)
-  if (side) { size = Math.min(side - 14, vh * 0.42); padL = ins.l + (side - size) / 2; top = (vh0 - vh) + vh * 0.62 - size / 2; bw = Math.min(side - 8, size * 1.15); while (tall(bw) > vh - 106 && bw > 60) bw -= 4; btnL = vw - ins.r - side + (side - bw) / 2; btnT = (vh0 - vh) + Math.min(vh - 40 - tall(bw), Math.max(66, vh * 0.62 - tall(bw) / 2)); } // (40 px clear at the bottom: the training bar)
+  if (side) { size = Math.min(side - 14, vh * 0.42); padL = ins.l + (side - size) / 2; top = ins.t + (vh0 - vh) + vh * 0.62 - size / 2; bw = Math.min(side - 8, size * 1.15); while (tall(bw) > vh - 106 && bw > 60) bw -= 4; btnL = vw - ins.r - side + (side - bw) / 2; btnT = ins.t + (vh0 - vh) + Math.min(vh - 40 - tall(bw), Math.max(66, vh * 0.62 - tall(bw) / 2)); } // (40 px clear at the bottom: the training bar)
   else { const r = stageEl.getBoundingClientRect(); size = Math.min(r.width * 0.19, r.height * 0.36); padL = r.left + r.width * 0.025; top = r.bottom - r.height * 0.05 - size; bw = size * 0.85; btnL = r.right - r.width * 0.025 - bw; btnT = r.bottom - r.height * 0.05 - tall(bw); }
   Object.assign(pad.style, { left: padL + 'px', top: top + 'px', width: size + 'px', height: size + 'px', right: 'auto', bottom: 'auto' });
   Object.assign(dpad.style, { left: padL + 'px', top: top + 'px', width: size + 'px', height: size + 'px' }); // (the arrow buttons take the stick's place)
-  const ms = Math.max(26, Math.min(36, size * 0.24)); Object.assign(tmode.style, { left: (padL + size / 2 - ms / 2) + 'px', top: Math.max((vh0 - vh) + 6, top - ms - 10) + 'px', width: ms + 'px', height: ms + 'px', fontSize: Math.round(ms * 0.5) + 'px' }); // (the switch: above the pad, small, far from the thumb)
+  const ms = Math.max(26, Math.min(36, size * 0.24)); Object.assign(tmode.style, { left: (padL + size / 2 - ms / 2) + 'px', top: Math.max(ins.t + (vh0 - vh) + 6, top - ms - 10) + 'px', width: ms + 'px', height: ms + 'px', fontSize: Math.round(ms * 0.5) + 'px' }); // (the switch: above the pad, small, far from the thumb)
   const d = dia(bw), lh = lab(bw);
   Object.assign(btns.style, { left: btnL + 'px', top: btnT + 'px', width: bw + 'px', height: 'auto', right: 'auto', bottom: 'auto', columnGap: (bw - 2 * d) + 'px', rowGap: (lh + 10) + 'px', paddingBottom: (lh + 6) + 'px', gridAutoRows: d + 'px' });
   btns.querySelectorAll('button').forEach(b => { b.style.fontSize = Math.round(d * (b.classList.contains('tgrab') ? 0.24 : 0.42)) + 'px'; const sm = b.querySelector('small'); if (sm) sm.style.fontSize = lh + 'px'; });
   const ps = Math.max(36, Math.min(48, size * 0.36));
-  Object.assign(pause.style, side ? { left: (vw - ins.r - side / 2 - ps / 2) + 'px', top: (vh0 - vh + 14) + 'px', width: ps + 'px', height: ps + 'px', right: 'auto', fontSize: Math.round(ps * 0.38) + 'px' }
+  Object.assign(pause.style, side ? { left: (vw - ins.r - side / 2 - ps / 2) + 'px', top: (ins.t + vh0 - vh + 14) + 'px', width: ps + 'px', height: ps + 'px', right: 'auto', fontSize: Math.round(ps * 0.38) + 'px' }
     : (() => { const r = stageEl.getBoundingClientRect(); return { left: (r.right - ps - 10) + 'px', top: (r.top + r.height * 0.2) + 'px', width: ps + 'px', height: ps + 'px', right: 'auto', fontSize: Math.round(ps * 0.38) + 'px' }; })());
   fitCanvas();
 }

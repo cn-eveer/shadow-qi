@@ -554,14 +554,14 @@ canvas{-webkit-user-select:none;user-select:none;outline:none}
   .selscr .selok{min-height:0;height:clamp(24px,8cqh,34px);font-size:clamp(11px,1.4cqw,14px)}
   .selscr .seltop .logo{font-size:clamp(13px,2.2cqw,24px)}
   .selscr .selask{font-size:clamp(10px,1.4cqw,14px);margin-top:0}
-  .selinfo{width:29.5cqw;bottom:1cqw;left:auto;padding:6px 8px;border-radius:7px;font:600 11px/1.32 var(--body);border-width:1px}
-  .selinfo.L{left:1cqw}.selinfo.R{right:1cqw}
-  .selinfo .sih{margin-bottom:2px}
-  .selinfo .sih b{font-size:13px}
-  .selinfo .sih small{display:inline;font-size:10px}
-  .selinfo p{margin:0 0 3px;display:block;-webkit-line-clamp:unset;overflow:visible}
-  .selinfo .spw{display:block;-webkit-line-clamp:unset;overflow:visible}
-  .selinfo .spw span{font-size:10px;padding:0 .5em}
+  .selinfo{width:21.5cqw;bottom:.8cqw;padding:3px 6px;border-radius:6px;font:600 8.5px/1.25 var(--body);border-width:1px;background:rgba(12,10,28,.78)}
+  .selinfo.L{left:.8cqw}.selinfo.R{right:.8cqw}
+  .selinfo .sih{margin-bottom:1px}
+  .selinfo .sih b{font-size:10.5px}
+  .selinfo .sih small{display:none}
+  .selinfo p{margin:0 0 2px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .selinfo .spw{-webkit-line-clamp:2}
+  .selinfo .spw span{font-size:8px;padding:0 .45em;margin-right:.3em}
 }
 .touch.tutprev .tpause{display:none}
 body.mobile .tutpanel{width:36%;padding:8px;gap:6px;font-size:11px}
@@ -576,3 +576,9 @@ body.mobile .tutpanel.compact .tutgoals{font-size:12px}
 .selcol .sw{width:clamp(18px,2.2cqw,26px);height:clamp(18px,2.2cqw,26px);border-radius:50%;border:2px solid rgba(255,255,255,.3);background:var(--c);padding:0;cursor:pointer}
 .selcol .sw.on{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 @media (max-height:520px),(max-width:760px){.selcol .sw{width:20px;height:20px}.selcol{gap:8px;font-size:11px}.selscr:not(.online) .selmid{top:9.4cqw}}
+
+/* Chrome on phones now draws edge to edge (the safe-area insets are real, top and bottom too): the page keeps clear of them and never taller than the screen */
+body.mobile main{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+body.mobile .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px), (100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 16 / 9)}
+body.mobile.hasbar .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px), (100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 16 / 9)}
+body.mobile .tbar{top:calc(env(safe-area-inset-top,0px) + 4px)}

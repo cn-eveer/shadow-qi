@@ -627,14 +627,14 @@ canvas{-webkit-user-select:none;user-select:none;outline:none}
   .selscr .selok{min-height:0;height:clamp(24px,8cqh,34px);font-size:clamp(11px,1.4cqw,14px)}
   .selscr .seltop .logo{font-size:clamp(13px,2.2cqw,24px)}
   .selscr .selask{font-size:clamp(10px,1.4cqw,14px);margin-top:0}
-  .selinfo{width:29.5cqw;bottom:1cqw;left:auto;padding:6px 8px;border-radius:7px;font:600 11px/1.32 var(--body);border-width:1px}
-  .selinfo.L{left:1cqw}.selinfo.R{right:1cqw}
-  .selinfo .sih{margin-bottom:2px}
-  .selinfo .sih b{font-size:13px}
-  .selinfo .sih small{display:inline;font-size:10px}
-  .selinfo p{margin:0 0 3px;display:block;-webkit-line-clamp:unset;overflow:visible}
-  .selinfo .spw{display:block;-webkit-line-clamp:unset;overflow:visible}
-  .selinfo .spw span{font-size:10px;padding:0 .5em}
+  .selinfo{width:21.5cqw;bottom:.8cqw;padding:3px 6px;border-radius:6px;font:600 8.5px/1.25 var(--body);border-width:1px;background:rgba(12,10,28,.78)}
+  .selinfo.L{left:.8cqw}.selinfo.R{right:.8cqw}
+  .selinfo .sih{margin-bottom:1px}
+  .selinfo .sih b{font-size:10.5px}
+  .selinfo .sih small{display:none}
+  .selinfo p{margin:0 0 2px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .selinfo .spw{-webkit-line-clamp:2}
+  .selinfo .spw span{font-size:8px;padding:0 .45em;margin-right:.3em}
 }
 .touch.tutprev .tpause{display:none}
 body.mobile .tutpanel{width:36%;padding:8px;gap:6px;font-size:11px}
@@ -649,6 +649,12 @@ body.mobile .tutpanel.compact .tutgoals{font-size:12px}
 .selcol .sw{width:clamp(18px,2.2cqw,26px);height:clamp(18px,2.2cqw,26px);border-radius:50%;border:2px solid rgba(255,255,255,.3);background:var(--c);padding:0;cursor:pointer}
 .selcol .sw.on{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 @media (max-height:520px),(max-width:760px){.selcol .sw{width:20px;height:20px}.selcol{gap:8px;font-size:11px}.selscr:not(.online) .selmid{top:9.4cqw}}
+
+/* Chrome on phones now draws edge to edge (the safe-area insets are real, top and bottom too): the page keeps clear of them and never taller than the screen */
+body.mobile main{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+body.mobile .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px), (100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 16 / 9)}
+body.mobile.hasbar .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px), (100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 16 / 9)}
+body.mobile .tbar{top:calc(env(safe-area-inset-top,0px) + 4px)}
 
 </style>
   </head>
@@ -24830,13 +24836,13 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'オンライン：同じ画面で、自分のキャラをOKで確定すると、右側にランダムマッチ・ルーム作成・ルーム一覧が出ます（確定前は灰色のまま）。',
       'メインメニューに「チュートリアル」を追加：番号付きの講座一覧（移動・ガード・通常技・必殺技・つかみ・コンボなど13講座、スクロール可）を左に、右の画面で「お手本」（自動再生）と「試す」（自分で操作、達成項目にチェック）を切り替えられます。ページは切り替わらず、全キャラ共通の基本を練習できます',
       'キャラ選択画面のキャラが、ゲーム本物の技（通常技・必殺技）をランダムに繰り出すように',
-      'キャラ選択の説明ボックスを小さな画面向けにコンパクト化',
+      'キャラ選択の説明ボックスを小さな画面（スマホ）向けに小さくコンパクト化',
       'スマホ：左の操作を「スティック」と「十字ボタン」で切り替えられるスイッチを追加（パッドの上の小さなボタン、押し間違えにくい位置）',
       '画面の文字や画像が青く選択されてしまう現象を防止',
       'すべてのメニュー（一時停止・リザルト・オンライン・設定・上部ボタン）のボタンと文字を、小さく平らなデザインに統一',
       'キャラ選択（CPU対戦・オンライン・トレーニング・CPU対CPU・コンボ見本）で、1キャラ2色から色を選べるように（これまでの2P色を選べる）。選んだ色は保存され、オンラインでは相手にも反映されます。チュートリアルは対象外',
       'キャラ選択でOKを押すと、そのキャラが技を2つ繰り出し、光の演出が出てから対戦が始まります',
-      'スマホ（iPhone 10〜15サイズ）：キャラ選択画面を整理し、説明の文字を読める大きさに。チュートリアルは「試す」で操作パネルと重ならないよう調整',
+      'スマホ（iPhone 10〜15サイズ）：キャラ選択画面を整理。チュートリアルは「試す」で操作パネルと重ならないよう調整。Chromeの全画面表示（上下の安全領域）でも画面が切れないように修正',
       '当たり判定をアニメーションに合わせ直しました：槍・ドンの牙と鼻・ガルの爪と牙・ソラの突進が、実際に描かれている攻撃部位の位置だけに判定を持ちます（スーパーを除く）。',
       'ウルのサンプルコンボを作り直し：全て途中で相手が立たない本物の連続技（打ち上げ・空中追撃・バウンド・ガルの飛びかかりで締め）に差し替え、最後まで通ることを確認しました。',
       'ウルが転がるとき、ドン・ガル・ソラまで一緒に回らないように修正しました。',
@@ -26203,29 +26209,29 @@ function vKey(code, down) { window.dispatchEvent(new KeyboardEvent(down ? 'keydo
 const stageEl = document.querySelector('.stage');
 let safeProbe = null;
 function safeInsets() { // the notch and rounded corners (env(safe-area-inset-*)), read through a hidden probe
-  if (!safeProbe) { safeProbe = document.createElement('div'); safeProbe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)'; document.body.appendChild(safeProbe); }
-  const cs = getComputedStyle(safeProbe); return { l: parseFloat(cs.paddingLeft) || 0, r: parseFloat(cs.paddingRight) || 0 };
+  if (!safeProbe) { safeProbe = document.createElement('div'); safeProbe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)'; document.body.appendChild(safeProbe); }
+  const cs = getComputedStyle(safeProbe); return { l: parseFloat(cs.paddingLeft) || 0, r: parseFloat(cs.paddingRight) || 0, t: parseFloat(cs.paddingTop) || 0, b: parseFloat(cs.paddingBottom) || 0 };
 }
 function layoutTouch() {
   if (!IS_MOBILE) return;
   if (touchUI.parentNode !== document.body) document.body.appendChild(touchUI); // (out of the game panel, so it can sit beside it)
-  const vw = innerWidth, vh0 = innerHeight, ins = safeInsets(), usable = vw - ins.l - ins.r, vh = vh0 - (document.body.classList.contains('hasbar') ? 32 : 0); // (vh: the height the game screen can use — the training bar takes a strip at the top)
+  const ins = safeInsets(), vw = innerWidth, vh0 = innerHeight - ins.t - ins.b, usable = vw - ins.l - ins.r, vh = vh0 - (document.body.classList.contains('hasbar') ? 32 : 0); // (vh: the height the game screen can use — the training bar takes a strip at the top)
   const menuView = game.mode === 'menu' || game.mode === 'online' || game.mode === 'select'; // (the title screen and the online lobby have no touch controls: the game screen takes the whole phone)
   const side = !menuView && usable / vh >= 1.9 ? Math.min(usable * 0.21, Math.max((usable - vh * 16 / 9) / 2, usable * 0.17)) : 0; // width of each side panel: only on phones wider than the game (most are ~19.5:9); a 16:9 screen keeps the controls over the game
   stageEl.style.width = (side ? usable - side * 2 : Math.min(usable, vh * 16 / 9)) + 'px';
   const pad = document.getElementById('tpad'), btns = document.getElementById('tbtns'), pause = document.getElementById('tpause'), dpad = document.getElementById('tdpad'), tmode = document.getElementById('tmode');
   let size, padL, btnL, top, bw, btnT; // (the buttons: 2 × 3, U I / J K / O GRAB, a small label under each — taller than the pad)
   const dia = w => w * 0.44, lab = w => Math.max(8, Math.round(dia(w) * 0.22)), tall = w => 3 * dia(w) + 3 * (lab(w) + 6) + 2 * 4; // (button width, label size, the whole block's height)
-  if (side) { size = Math.min(side - 14, vh * 0.42); padL = ins.l + (side - size) / 2; top = (vh0 - vh) + vh * 0.62 - size / 2; bw = Math.min(side - 8, size * 1.15); while (tall(bw) > vh - 106 && bw > 60) bw -= 4; btnL = vw - ins.r - side + (side - bw) / 2; btnT = (vh0 - vh) + Math.min(vh - 40 - tall(bw), Math.max(66, vh * 0.62 - tall(bw) / 2)); } // (40 px clear at the bottom: the training bar)
+  if (side) { size = Math.min(side - 14, vh * 0.42); padL = ins.l + (side - size) / 2; top = ins.t + (vh0 - vh) + vh * 0.62 - size / 2; bw = Math.min(side - 8, size * 1.15); while (tall(bw) > vh - 106 && bw > 60) bw -= 4; btnL = vw - ins.r - side + (side - bw) / 2; btnT = ins.t + (vh0 - vh) + Math.min(vh - 40 - tall(bw), Math.max(66, vh * 0.62 - tall(bw) / 2)); } // (40 px clear at the bottom: the training bar)
   else { const r = stageEl.getBoundingClientRect(); size = Math.min(r.width * 0.19, r.height * 0.36); padL = r.left + r.width * 0.025; top = r.bottom - r.height * 0.05 - size; bw = size * 0.85; btnL = r.right - r.width * 0.025 - bw; btnT = r.bottom - r.height * 0.05 - tall(bw); }
   Object.assign(pad.style, { left: padL + 'px', top: top + 'px', width: size + 'px', height: size + 'px', right: 'auto', bottom: 'auto' });
   Object.assign(dpad.style, { left: padL + 'px', top: top + 'px', width: size + 'px', height: size + 'px' }); // (the arrow buttons take the stick's place)
-  const ms = Math.max(26, Math.min(36, size * 0.24)); Object.assign(tmode.style, { left: (padL + size / 2 - ms / 2) + 'px', top: Math.max((vh0 - vh) + 6, top - ms - 10) + 'px', width: ms + 'px', height: ms + 'px', fontSize: Math.round(ms * 0.5) + 'px' }); // (the switch: above the pad, small, far from the thumb)
+  const ms = Math.max(26, Math.min(36, size * 0.24)); Object.assign(tmode.style, { left: (padL + size / 2 - ms / 2) + 'px', top: Math.max(ins.t + (vh0 - vh) + 6, top - ms - 10) + 'px', width: ms + 'px', height: ms + 'px', fontSize: Math.round(ms * 0.5) + 'px' }); // (the switch: above the pad, small, far from the thumb)
   const d = dia(bw), lh = lab(bw);
   Object.assign(btns.style, { left: btnL + 'px', top: btnT + 'px', width: bw + 'px', height: 'auto', right: 'auto', bottom: 'auto', columnGap: (bw - 2 * d) + 'px', rowGap: (lh + 10) + 'px', paddingBottom: (lh + 6) + 'px', gridAutoRows: d + 'px' });
   btns.querySelectorAll('button').forEach(b => { b.style.fontSize = Math.round(d * (b.classList.contains('tgrab') ? 0.24 : 0.42)) + 'px'; const sm = b.querySelector('small'); if (sm) sm.style.fontSize = lh + 'px'; });
   const ps = Math.max(36, Math.min(48, size * 0.36));
-  Object.assign(pause.style, side ? { left: (vw - ins.r - side / 2 - ps / 2) + 'px', top: (vh0 - vh + 14) + 'px', width: ps + 'px', height: ps + 'px', right: 'auto', fontSize: Math.round(ps * 0.38) + 'px' }
+  Object.assign(pause.style, side ? { left: (vw - ins.r - side / 2 - ps / 2) + 'px', top: (ins.t + vh0 - vh + 14) + 'px', width: ps + 'px', height: ps + 'px', right: 'auto', fontSize: Math.round(ps * 0.38) + 'px' }
     : (() => { const r = stageEl.getBoundingClientRect(); return { left: (r.right - ps - 10) + 'px', top: (r.top + r.height * 0.2) + 'px', width: ps + 'px', height: ps + 'px', right: 'auto', fontSize: Math.round(ps * 0.38) + 'px' }; })());
   fitCanvas();
 }
