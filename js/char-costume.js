@@ -21,11 +21,12 @@ Object.assign(CHARS.gunman.colors, { coat: '#8a4b2f', coatB: '#6a3822', vest: '#
 Object.assign(CHARS.salary.colors, { suit: '#6b7488', suitB: '#4f586b' });                                                                                 // Tanaka: a lighter steel-grey suit
 Object.assign(CHARS.kagu.colors, { kimono: '#2d3f86', hakama: '#5a1f24', obi: '#9d2430' });                                                                // Kagura: indigo jacket, wine hakama, crimson obi
 // the mirror (second palette): every fighter whose first palette moved gets a second one that is clearly another colour family
-Object.assign(CHARS.ninja.altColors, { cloth: '#5a2232', back: '#3b1521', dark: '#250c15', wrap: '#8c4456', glove: '#1d0a11', accent: '#f2c14e', metal: '#b9a58a' });  // Kuro: wine-black with a gold scarf
+Object.assign(CHARS.ninja.altColors, { cloth: '#dfe3ee', back: '#b4bacb', dark: '#8a91a8', wrap: '#f4f5fa', glove: '#9aa1b6', accent: '#2a6bd8', metal: '#d9b45a' });  // Kuro: a white-silver shinobi with a blue scarf
 Object.assign(CHARS.brawler.altColors, { vest: '#2f7d5c', vestB: '#235c44', pants: '#2b3652', pantsB: '#1c2439', band: '#2a5290', sash: '#e8e2d0', bead: '#2a3f6a' });  // Tetsu: a green vest, a cream sash
 Object.assign(CHARS.staff.altColors, { jacket: '#c8322d', jacketB: '#9a231f', trim: '#f2c14e', pants: '#2c2430', pantsB: '#1d171f', cap: '#f2c14e' });  // Mei: a red jacket, dark trousers
 Object.assign(CHARS.gunman.altColors, { coat: '#3a3a42', coatB: '#2a2a30', vest: '#5a1f1f', hat: '#2b2b2b', hatB: '#1a1a1a', scarf: '#2a6bb8' });  // Jesse: a black duster, a blue bandana
-Object.assign(CHARS.salary.altColors, { suit: '#7a5a3a', suitB: '#5c4229', shirt: '#e6eeff', tie: '#2a6bb8', bag: '#2b2b33' });  // Tanaka: a tan suit, a blue tie
+Object.assign(CHARS.salary.altColors, { suit: '#2f6a4a', suitB: '#204d36', shirt: '#f6efd8', tie: '#f0c040', bag: '#2b2b33' });  // Tanaka: a deep green suit, a gold tie
+Object.assign(CHARS.alchemist.altColors, { coat: '#2f3a68', coatB: '#1f2848', shirt: '#e8c27a', pants: '#6a4a2a', pantsB: '#4a3220', hair: '#4a3b2e' });  // Hohen: an indigo lab coat, brown trousers
 Object.assign(CHARS.kagu.altColors, { kimono: '#c9b690', hakama: '#2f3340', obi: '#1e1f27', trim: '#9ad0ff', flame: '#6ab8ff' });  // Kagura: a sand jacket, slate hakama, a black obi, blue flame
 function coPanel(x0, y0, w0, y1, w1, col, edge, sw) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x0 - w0, y0); ctx.lineTo(x0 + w0, y0); ctx.lineTo(x0 + w1 + sw, y1); ctx.lineTo(x0 - w1 + sw, y1); ctx.closePath(); ctx.fill(); if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x0 - w1 + sw, y1); ctx.lineTo(x0 + w1 + sw, y1); ctx.stroke(); } }
 const COSTUME = {
