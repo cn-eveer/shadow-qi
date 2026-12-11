@@ -510,7 +510,7 @@ const kuroTechDm = c => { const r = SPEC_DATA.ninja.find(x => x.c === c); return
   const r = base.apply(this, arguments);
   if (K) { const mv = a.state === 'attack' && a.move, left = mv && mv.startup < 900 ? Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf) : 0;
     if (r === 'hit' && d.state === 'hitstun' && K.hit != null) d.stun = Math.max(minHS(mv), left + K.hit) + (d.wasCounter ? counterStunOf(a) : 0);
-    if (r === 'block' && d.state === 'blockstun' && K.blk != null) d.stun = Math.max(1, left + K.blk); }
+    if (r === 'block' && d.state === 'blockstun' && K.blk != null) d.stun = Math.max(1, left + (mv && mv.f171x && typeof mv.blockAdv === 'number' ? mv.blockAdv : K.blk)); } // (1.7.9: a shot whose technique got the 1.7.1 "5F longer, 5F more minus" rule uses that number — its recovery had grown but the guard stun grew with it, so the minus never changed)
   return r;
 }; }
 // jump attacks, guarded: the guard-stun waits for him to land, then leaves him the page's number ahead
