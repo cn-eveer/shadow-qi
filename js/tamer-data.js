@@ -43,6 +43,15 @@ DEMO_VS.tamer = 'ninja';
     // guard, jump, landing, dash
     urGuard: P(-8, 70, 126, 46, 112, 22, 4, -26, -12), urCGuard: P(16, 62, 120, 42, 108, ...CL),
     urJump: P(10, 24, 62, -6, 38, 62, -44, 24, -76), urLand: P(28, 20, 58, 0, 36, 58, -30, -26, -66),
+
+    // riding poses: he sits on Don's back; the mammoth's and the tiger's moves are answered by what a rider does (lean on the neck, hold the fur, couch the spear)
+    urRLeanW: P(-6, 36, 70, 26, 60, 34, -14, -34, -30), urRLean: P(40, 84, 86, 78, 80, 50, -8, -40, -30),
+    urRRear: P(-22, 56, 104, 46, 98, 30, -10, -36, -20), urRSlam: P(46, 90, 90, 84, 86, 56, -6, -44, -30),
+    urRUpW: P(34, 70, 80, 60, 72, 44, -12, -38, -28), urRUp: P(-14, 130, 130, 120, 124, 30, -10, -34, -20),
+    urRKW: P(10, 100, 118, 60, 80, 34, -10, -34, -24), urRK: P(48, 34, 66, 24, 58, 58, -6, -44, -34),
+    urRdK: P(54, 30, 60, 18, 50, 62, -6, -46, -34),
+    urRChargeW: P(34, 60, 74, 54, 68, 52, -10, -40, -30), urRCharge: P(60, 86, 86, 82, 82, 60, -6, -46, -34),
+    urRGuard: P(-12, 84, 116, 70, 108, 28, 2, -30, -12), urRSweepW: P(26, 70, 90, 56, 80, 44, -10, -36, -26), urRSweep: P(-8, 110, 118, 96, 108, 34, -6, -34, -20),
     urDashP: P(40, -8, 40, -30, -6, 62, -12, -52, -34), urBDash: P(-12, 60, 118, 42, 108, -6, -30, -40, -6),
   }); }
 
@@ -77,38 +86,50 @@ DEMO_VS.tamer = 'ninja';
   T.push(sup('Punch + Kick', 'Herd Bond (power-up)', 'Bond Call', 'Bond Call'), sup('← ← + Punch + Kick', 'Lv2 Super: Glacier Hunt', 'Hunt Strike', 'Glacier Hunt'), sup('(in air) ← ← + Punch + Kick', 'Lv2 Super: Glacier Hunt (air)', 'Falling Hunt', 'Glacier Hunt (air)'),
     sup('→ → + Punch + Kick', 'Lv3 Super: Wrath of the Earth', 'Stampede', 'Wrath of the Earth'), sup('(in air) → → + Punch + Kick', 'Lv3 Super: Wrath of the Earth (air)', 'Sky Stampede', 'Wrath of the Earth (air)'), sup('↓ + Punch + Kick', 'Shoulder Charge', 'Shoulder Charge', 'Shoulder Charge'));
   for (const r of T) for (const h of r.hits) if (h.l && /Lantern|Blossom|Scarlet|Ten Thousand/.test(h.l)) h.l = h.l.replace(/Ten Thousand Blossoms|Scarlet Sky|Blossom Landing|Landing Lantern|Falling Lantern|Lantern Cut|Lantern/, 'Stampede');
+
+  // ---- the friends' blows: each blow's box is where its friend strikes (the mammoth's head and tusks, the tiger's pounce), his own spear's boxes sit at the seat (he is carried 45 px up) ----
+  const REN = (c, nm, labs) => { const r = R(c); r.nm = nm; r.hits.forEach((h, i) => { h.l = labs[Math.min(i, labs.length - 1)] + (labs.length === 1 && r.hits.length > 1 ? ' ' + (i + 1) : ''); }); };
+  const A = (c, a, i) => { const r = R(c); (i === undefined ? r.hits : [r.hits[i]]).forEach(h => { if (h) h.a = a; }); };
+  REN('I', 'Don: Tusk Thrust', ['Don: Tusk Thrust']); REN('K', 'Garu: Claw Swipe', ['Garu: Claw Swipe']); REN('↓ + I', 'Don: Tusk Uppercut', ['Don: Tusk Uppercut']); REN('↓ + K', 'Garu: Low Bite', ['Garu: Low Bite']);
+  REN('U, I', 'Thrust and Gore', ['Short Thrust', 'Don: Gore']); REN('J, K', 'Butt and Claw', ['Butt Jab', 'Garu: Claw Rake']); REN('I, I', 'Don: Double Gore', ['Don: Gore', 'Don: Return Gore']);
+  REN('→ → + U', 'Don: Mammoth Charge', ['Mammoth Charge']); REN('→ → + J', 'Garu: Low Dash Bite', ['Low Dash Bite']); REN('← ← + U', 'Don: Wall Counter', ['Counter Stance', 'Wall Counter']); REN('← ← + J', 'Don: Stomp', ['Stomp']);
+  REN('↓ + Punch + Kick', 'Don: Mammoth Tackle', ['Mammoth Tackle']);
+  A('U', [52, 112, 112, 136]); A('J', [44, 92, 92, 116]); A('I', [30, 150, 8, 112]); A('K', [48, 138, 0, 62]); A('↓ + U', [48, 104, 22, 56]); A('↓ + J', [44, 96, 14, 46]); A('↓ + I', [28, 112, 20, 150]); A('↓ + K', [50, 150, 0, 26]);
+  A('U, I', [46, 108, 108, 132], 0); A('U, I', [30, 150, 8, 120], 1); A('J, K', [44, 92, 92, 116], 0); A('J, K', [48, 140, 0, 64], 1); A('I, I', [30, 150, 8, 112], 0); A('I, I', [30, 152, 8, 120], 1);
+  A('→ → + U', [20, 152, 0, 118]); A('← ← + U', [30, 140, 0, 118]); A('← ← + I', [10, 150, 0, 118]); A('← ← + J', [20, 125, 0, 64]); A('↓ + Punch + Kick', [10, 135, 0, 118]); Object.assign(R('→ → + K').hits[0], { a: [20, 160, 0, 75] });
+  for (const r of T) if (/Super|power-up/.test(r.nm) && !/power-up/.test(r.nm)) for (const h of r.hits) if (h.a && h.a[2] >= 40) h.a = [Math.min(h.a[0], 20), h.a[1] + 6, 0, Math.max(h.a[3], 120)];
   SPEC_DATA.tamer = T; }
 
 /* ---- how each move is played: which pose winds up, which strikes ---- */
 SPEC_CFG.tamer = {
   idle: 'urIdle', crouch: 'urCrouch', aura: '120,200,240', power: ['HERD BOND', '群れの絆'],
-  normals: { U: { pose: 'urU', wind: 'urUW' }, J: { pose: 'urJ', wind: 'urJW' }, I: { pose: 'urI', wind: 'urIW' }, K: { pose: 'urK', wind: 'urKW' },
-    dU: { pose: 'urdU', wind: 'urCrouch' }, dJ: { pose: 'urdJ', wind: 'urCrouch' }, dI: { pose: 'urdI', wind: 'urdIW' }, dK: { pose: 'urdK', wind: 'urCrouch' } },
+  normals: { U: { pose: 'urU', wind: 'urUW' }, J: { pose: 'urJ', wind: 'urJW' }, I: { pose: 'urRLean', wind: 'urRLeanW' }, K: { pose: 'urRK', wind: 'urRKW' },
+    dU: { pose: 'urdU', wind: 'urCrouch' }, dJ: { pose: 'urdJ', wind: 'urCrouch' }, dI: { pose: 'urRUp', wind: 'urRUpW' }, dK: { pose: 'urRdK', wind: 'urRKW' } },
   air: { p0: { pose: 'urAirU', poseA: 'urAirU', wind: 'urAirIW' }, k0: { pose: 'urAirJ', poseA: 'urAirJ', wind: 'urAirIW' }, p1: { pose: 'urAirI', poseA: 'urAirI', wind: 'urAirIW' }, k1: { pose: 'urAirK', poseA: 'urAirK', wind: 'urAirIW' } },
   strings: { 'U, I': ['urS1'], 'J, K': ['urS2'], 'I, I': ['urS3'] },
-  stringPose: { urS1: ['urdIW', 'urdI'], urS2: ['urKW', 'urK'], urS3: ['urI', 'urBack'] },
+  stringPose: { urS1: ['urRLeanW', 'urRLean'], urS2: ['urRKW', 'urRK'], urS3: ['urRLeanW', 'urRSlam'] },
   tech: {
     '← → + U': { id: 'urThrow', slot: 'bf:lp', mode: 'shot' },
-    '→ → + U': { id: 'urCharge', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'urDashW', dsp: 14, poses: ['urDash2'], winds: ['urDashW'] },
+    '→ → + U': { id: 'urCharge', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'urRChargeW', dsp: 14, poses: ['urRCharge'], winds: ['urRChargeW'] },
     '→ → + I': { id: 'urEagle', slot: 'fPH', mode: 'seq', go: 'step', poses: ['urCall'], winds: ['urCallW'] },
-    '→ → + J': { id: 'urLow', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'urDashW', dsp: 14, poses: ['urdU'], winds: ['urDashW'] },
-    '→ → + K': { id: 'urSaber', slot: 'fKH', mode: 'seq', go: 'step', poses: ['urSaber'], winds: ['urSaberW'] },
-    '← ← + U': { id: 'urParry', slot: 'bP', mode: 'parry', counter: 'urCounter', base: 'pushParry', parryPose: 'urParry', poses: ['urParryCut'], winds: ['urParry'] },
-    '← ← + I': { id: 'urMammoth', slot: 'bPH', mode: 'seq', go: 'step', poses: ['urPlant'], winds: ['urPlantW'] },
-    '← ← + J': { id: 'urBackThrust', slot: 'bK', mode: 'seq', go: 'backstep', poses: ['urBack'], winds: ['urBackW'] },
+    '→ → + J': { id: 'urLow', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'urRKW', dsp: 14, poses: ['urRdK'], winds: ['urRKW'] },
+    '→ → + K': { id: 'urSaber', slot: 'fKH', mode: 'seq', go: 'step', poses: ['urRK'], winds: ['urRKW'] },
+    '← ← + U': { id: 'urParry', slot: 'bP', mode: 'parry', counter: 'urCounter', base: 'pushParry', parryPose: 'urRGuard', poses: ['urRLean'], winds: ['urRGuard'] },
+    '← ← + I': { id: 'urMammoth', slot: 'bPH', mode: 'seq', go: 'step', poses: ['urRSweep'], winds: ['urRSweepW'] },
+    '← ← + J': { id: 'urBackThrust', slot: 'bK', mode: 'seq', go: 'step', poses: ['urRSlam'], winds: ['urRRear'] },
     '← ← + K': { id: 'urDrop', slot: 'bKH', mode: 'seq', go: 'leap', goPose: 'urBackW', poses: ['urHowl', 'urHowl'], winds: ['urHowlW', 'urHowl'] },
     '(in air) → → + I': { id: 'urHawk', mode: 'seq', go: 'air', air: 'drop', poses: ['urDive', 'urDive'], winds: ['urAirIW', 'urDive'] },
     '(in air) ← ← + K': { id: 'urSpin', mode: 'seq', go: 'air', air: 'flip', travel: 110, poses: ['urFlip'], winds: ['urAirIW'] },
   },
   supers: {
     'Punch + Kick': { id: 'urLv1', go: 'step', poses: ['urSup'], winds: ['urPower'] },
-    '← ← + Punch + Kick': { id: 'urLv2', go: 'dash', goPose: 'urDashW', poses: ['urDash2', 'urSaber', 'urI', 'urCall', 'urSup'], winds: ['urDashW', 'urSaberW', 'urIW', 'urCallW', 'urSupW'] },
+    '← ← + Punch + Kick': { id: 'urLv2', go: 'dash', goPose: 'urDashW', poses: ['urRCharge', 'urRK', 'urCall', 'urRSlam', 'urSup'], winds: ['urRChargeW', 'urRKW', 'urCallW', 'urRRear', 'urSupW'] },
     '(in air) ← ← + Punch + Kick': { id: 'urLv2Air', go: 'air', air: 'dive', poses: ['urAirI', 'urDive', 'urDive', 'urSup'], winds: ['urAirIW', 'urDive', 'urDive', 'urSupW'] },
     '→ → + Punch + Kick': { id: 'urLv3', go: 'dash', goPose: 'urDashW',
-      poses: ['urDash2', 'urI', 'urK', 'urU', 'urSaber', 'urCall', 'urPlant', 'urJ', 'urdI', 'urBack', 'urHowl', 'urPower'], winds: ['urDashW', 'urIW', 'urKW', 'urUW', 'urSaberW', 'urCallW', 'urPlantW', 'urJW', 'urdIW', 'urBackW', 'urHowlW', 'urSupW'],
+      poses: ['urRCharge', 'urRLean', 'urRK', 'urU', 'urRK', 'urCall', 'urRSlam', 'urJ', 'urRUp', 'urCall', 'urRSweep', 'urPower'], winds: ['urRChargeW', 'urRLeanW', 'urRKW', 'urUW', 'urRKW', 'urCallW', 'urRRear', 'urJW', 'urRUpW', 'urCallW', 'urRSweepW', 'urSupW'],
       hitMoves: [{}, { adv: 14 }, { adv: -10 }, { adv: 16 }, { hop: 20 }, { adv: -14 }, { adv: 18 }, { adv: 10 }, { hop: 30 }, { adv: -12 }, { adv: 16 }, { adv: -20 }] },
     '(in air) → → + Punch + Kick': { id: 'urLv3Air', go: 'air', air: 'float', poses: ['urAirU', 'urAirJ', 'urAirI', 'urAirK', 'urAirU', 'urAirJ', 'urAirI', 'urAirK', 'urAirU', 'urAirJ', 'urAirI', 'urHowl'] },
-    '↓ + Punch + Kick': { id: 'urTackle', tackle: true, go: 'dash', goPose: 'urTkGo', noPage: true, poses: ['urTk'], winds: ['urTkGo'] },
+    '↓ + Punch + Kick': { id: 'urTackle', tackle: true, go: 'dash', goPose: 'urRChargeW', noPage: true, poses: ['urRCharge'], winds: ['urRChargeW'] },
   },
 };
 Object.assign(LABEL_JA, { // names
@@ -120,6 +141,11 @@ Object.assign(LABEL_JA, { // names
   'Herd Bond (power-up)': '群れの絆', 'Bond Call': '絆の呼び声', 'Lv2 Super: Glacier Hunt': 'Lv2超必殺技：氷河の狩り', 'Glacier Hunt': '氷河の狩り', 'Lv2 Super: Glacier Hunt (air)': 'Lv2超必殺技：氷河の狩り（空中）', 'Glacier Hunt (air)': '氷河の狩り（空中）',
   'Lv3 Super: Wrath of the Earth': 'Lv3超必殺技：大地の怒り', 'Wrath of the Earth': '大地の怒り', 'Lv3 Super: Wrath of the Earth (air)': 'Lv3超必殺技：大地の怒り（空中）', 'Wrath of the Earth (air)': '大地の怒り（空中）', 'Shoulder Charge': '肩当たり',
 });
+Object.assign(LABEL_JA, {
+  'Don: Tusk Thrust': 'ドン：牙の突き', 'Garu: Claw Swipe': 'ガル：爪の一撃', 'Don: Tusk Uppercut': 'ドン：牙の突き上げ', 'Garu: Low Bite': 'ガル：足元への噛みつき', 'Thrust and Gore': '突きと串刺し', 'Don: Gore': 'ドン：串刺し', 'Butt and Claw': '石突きと爪', 'Garu: Claw Rake': 'ガル：爪の引き裂き',
+  'Don: Double Gore': 'ドン：二連串刺し', 'Don: Return Gore': 'ドン：戻り串刺し', 'Don: Mammoth Charge': 'ドン：マンモスの突進', 'Mammoth Charge': 'マンモスの突進', 'Garu: Low Dash Bite': 'ガル：低い突進噛み', 'Low Dash Bite': '低い突進噛み', 'Don: Wall Counter': 'ドン：壁の返し', 'Wall Counter': '壁の返し',
+  'Don: Stomp': 'ドン：踏みつけ', 'Stomp': '踏みつけ', 'Don: Mammoth Tackle': 'ドン：マンモスの体当たり', 'Mammoth Tackle': 'マンモスの体当たり',
+}); for (const n of ['Mammoth Charge', 'Low Dash Bite', 'Stomp', 'Mammoth Tackle', 'Don: Tusk Thrust']) for (let i = 1; i <= 4; i++) LABEL_JA[n + ' ' + i] = (LABEL_JA[n] || n) + '・' + i;
 for (let i = 1; i <= 12; i++) { LABEL_JA['Hunt Strike ' + i] = '狩りの一撃・' + i; LABEL_JA['Falling Hunt ' + i] = '降る狩り・' + i; LABEL_JA['Stampede ' + i] = '暴走・' + i; LABEL_JA['Sky Stampede ' + i] = '空の暴走・' + i; }
 LABEL_JA['Stampede'] = '暴走'; LABEL_JA['Bond Call'] = '絆の呼び声';
 

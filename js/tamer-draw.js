@@ -6,7 +6,9 @@
 const URU_DEF = CHARS.tamer.colors;
 const urPal = (C, def) => new Proxy({}, { get: (_, k) => { const v = C[k]; return typeof v === 'string' ? v : def[k]; } });
 // which friend (and what stage) a move shows: id → [kind, startup-lead, how long it stays after the blow]
-const UR_FRIEND = { urEagle: 'eagle', urSaber: 'saber', urMammoth: 'mammoth', urDrop: 'eagle', urHawk: 'eagle', urLow: 'saberLow', urCharge: 'eagle', urParry: 'mammothGuard', urCounter: 'mammoth', urBackThrust: 'mammoth', urTackle: 'mammothTackle', urLv2: 'all', urLv2Air: 'all', urLv3: 'all', urLv3Air: 'all', urLv1: 'all' };
+const UR_FRIEND = { urEagle: 'eagle', urSaber: 'saber', urMammoth: 'mammoth', urDrop: 'eagle', urHawk: 'eagle', urSpin: 'eagleAir', urLow: 'saberLow', urCharge: 'mammoth', urParry: 'mammothGuard', urCounter: 'mammoth', urBackThrust: 'mammoth', urTackle: 'mammothTackle', urLv1: 'herd', urLv2: 'all', urLv3: 'all', urLv2Air: 'eagleSuper', urLv3Air: 'eagleSuper' };
+const UR_ANIM = { urCharge: 'charge', urTackle: 'charge', urParry: 'guard', urCounter: 'counter', urBackThrust: 'stomp', urMammoth: 'sweep' }; // (how the mammoth moves for each of his moves)
+const UR_POSE_FRIEND = { urRK: 'tiger', urRdK: 'tiger', urCall: 'eagle', urHowl: 'eagle', urRLean: 'mam:thrust', urRSlam: 'mam:stomp', urRSweep: 'mam:sweep', urRUp: 'mam:upper', urRCharge: 'mam:charge', urRRear: 'mam:stomp', urSup: 'herd', urPower: 'herd' }; // (in a super: which friend the pose being played belongs to)
 
 /* ---- the three friends, in the fighter's model space (x forward, y up from the hip; fl = the floor's y) ---- */
 function urTaper(pts, w0, w1, col) { // a tapering limb: round-capped segments from w0 to w1 along the points
@@ -35,8 +37,8 @@ function urEagle(c, x, y, k, wing, sc, perch, dirn) { // Sora, a sea eagle in fl
   wingAt(a1, 0, lite, mid);                                                                                             // near wing
   ctx.restore();
 }
-function urSaber(c, x, fl, k, air, sc) { // Garu, a sabre-toothed tiger (Smilodon): heavy shoulders, a sloping back, a stub tail, bear-thick forelegs and two long ivory fangs
-  const t = globalT, pn = Math.min(1, Math.max(0, k)), atk = k > 0 && k < 1.6, y = fl + air + Math.sin(Math.PI * pn) * 44, moving = atk || UR_WALK > 0.25, ph = t * 0.45, amp = atk ? 1 : moving ? 0.5 : 0.07;
+function urSaber(c, x, fl, k, air, sc, arc) { // Garu, a sabre-toothed tiger (Smilodon): heavy shoulders, a sloping back, a stub tail, bear-thick forelegs and two long ivory fangs
+  const t = globalT, pn = Math.min(1, Math.max(0, k)), atk = k > 0 && k < 1.6, y = fl + air + Math.sin(Math.PI * pn) * (arc === undefined ? 44 : arc), moving = atk || UR_WALK > 0.25, ph = t * 0.45, amp = atk ? 1 : moving ? 0.5 : 0.07;
   ctx.save(); ctx.translate(x, y); ctx.scale(sc || 1, sc || 1); ctx.rotate(atk && k > 0.55 ? 0.26 : -0.03);
   const fur = '#d99a45', furL = '#f0d6a0', furD = '#7b4a1c', stripe = '#3b2110', ivory = '#f8f1dc';
   const leg = (jx, jy, off, far, front) => { // a leg: a shoulder/hip joint, a knee that bends, a paw
@@ -71,12 +73,12 @@ function urSaber(c, x, fl, k, air, sc) { // Garu, a sabre-toothed tiger (Smilodo
   ctx.lineWidth = 2.2; for (const [a, b, c2, d] of [[-8, 4, -1, -2], [-9, 8, -2, 3], [-3, 12, 3, 7]]) { ctx.beginPath(); ctx.moveTo(a, b); ctx.quadraticCurveTo((a + c2) / 2, (b + d) / 2 - 2, c2, d); ctx.stroke(); }   // cheek stripes
   ctx.restore(); ctx.restore();
 }
-function urMammoth(c, x, fl, k, sweep, sc, walk) { // Don, a woolly mammoth: domed skull, shaggy skirt of hair, great curling tusks, a trunk, pillar legs; sweep (0..1) swings the tusks
+function urMammoth(c, x, fl, k, sweep, sc, walk, stomp) { // Don, a woolly mammoth: domed skull, shaggy skirt of hair, great curling tusks, a trunk, pillar legs; sweep (0..1) swings the tusks
   const t = globalT, s = sc || 1, wk = walk === undefined ? 1 : walk, bob = Math.sin(t * 0.3) * 1.6 * wk, sw = sweep || 0;
   const fur = '#6d4527', furD = '#43281a', furL = '#966239', furX = '#b3834f', ivory = '#f5edd8', ivD = '#cdbf9c', line = '#2a190d';
   ctx.save(); ctx.translate(x, fl); ctx.scale(s, s);
   ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(6, 3, 98, 11, 0, 0, Math.PI * 2); ctx.fill();                              // ground shadow
-  const legAt = (lx, off, col, front) => { const lift = Math.max(0, Math.sin(t * 0.3 + off)) * 7 * wk; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(lx - 15, 70); ctx.lineTo(lx - 13, 16 + lift); ctx.lineTo(lx + 13, 16 + lift); ctx.lineTo(lx + 15, 70); ctx.closePath(); ctx.fill();
+  const legAt = (lx, off, col, front) => { const lift = Math.max(0, Math.sin(t * 0.3 + off)) * 7 * wk + (front ? (stomp || 0) * 30 : 0); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(lx - 15, 70); ctx.lineTo(lx - 13, 16 + lift); ctx.lineTo(lx + 13, 16 + lift); ctx.lineTo(lx + 15, 70); ctx.closePath(); ctx.fill();
     ctx.fillStyle = furL; ctx.beginPath(); ctx.ellipse(lx, 17 + lift, 18, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = furD; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(lx + i * 7 - 3, 19 + lift); ctx.lineTo(lx + i * 7, 7 + lift - Math.abs(i)); ctx.lineTo(lx + i * 7 + 3, 19 + lift); ctx.fill(); }    // woolly cuff
     ctx.fillStyle = ivD; for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.ellipse(lx + i * 9 + 2, 4 + lift, 4.4, 3.2, 0, 0, Math.PI * 2); ctx.fill(); } };                                                  // toenails
   legAt(-46, 3.1, furD, false); legAt(48, 0.2, furD, true);
@@ -103,33 +105,60 @@ function urMammoth(c, x, fl, k, sweep, sc, walk) { // Don, a woolly mammoth: dom
 }
 
 /* ---- what is on stage: a friend's move, how far through it is ---- */
+let UR_PN = null; const urPoseName = p => { if (!UR_PN) UR_PN = new Map(Object.entries(POSES).map(([k, v]) => [v, k])); return UR_PN.get(p); };
 function urFriendStage(f) { // → { kind, k: 0..1+ (arriving → striking → leaving), d: frames after the blow, mv } or null
   if (f && f.state !== 'attack' && f.y > 6 && f.state !== 'hit' && f.state !== 'ko') return { kind: 'jump', id: '', k: 1, d: 0, mv: {}, su: 1 }; // jumping: Sora carries him
-  if (!f || f.state !== 'attack' || !f.move) return null; const mv = f.move, id = mv.id || '', kind = UR_FRIEND[id] || (mv.tackle || (mv.kSeq && mv.kSeq.tackle) ? 'mammothTackle' : mv.normal && (mv.air || f.y > 6) ? 'eagleAir' : mv.normal && mv.kind === 'k' ? 'saberLow' : mv.normal && mv.kind === 'i' ? 'mammoth' : null); if (!kind) return null; // (the herd by kind: air blows — Sora · tackles — Don · low blows — Garu)
-  const su = Math.max(1, mv.startup || 10), mf = f.mf || 0; return { kind, id, k: mf / su, d: mf - su, mv, su };
+  if (!f || f.state !== 'attack' || !f.move) return null; const mv = f.move, id = mv.id || '';
+  const kind = UR_FRIEND[id] || (mv.tackle || (mv.kSeq && mv.kSeq.tackle) ? 'mammothTackle' : mv.normal && (mv.air || f.y > 6) ? 'eagleAir' : mv.normal && mv.kind === 'k' ? 'saberLow' : mv.normal && mv.kind === 'i' ? 'mammoth' : null); // (U, J: the boy alone · I: Don · K: Garu · in the air: Sora)
+  if (!kind) return null;
+  const su = Math.max(1, mv.startup || 10), mf = f.mf || 0; return { kind, id, k: mf / su, d: mf - su, mv, su, crouch: !!mv.crouch };
 }
-let UR_SW = 0, UR_LIFT = 0, UR_WALK = 0, UR_EAGLE_BUSY = false, UR_TIGER_BUSY = false;
+let UR_SW = 0, UR_LIFT = 0, UR_WALK = 0, UR_STOMP = 0, UR_TILT = 0, UR_EAGLE_BUSY = false, UR_TIGER_BUSY = false, UR_TIGER_ROAR = false;
 const urEase = q => 1 - Math.pow(1 - Math.min(1, Math.max(0, q)), 3);
-function urLying(J) { return Math.abs(J.sh[0] - J.hip[0]) > Math.abs(J.sh[1] - J.hip[1]) * 1.2; }
+function urLying(J) { return Math.abs(J.sh[0] - J.hip[0]) > Math.abs(J.sh[1] - J.hip[1]) * 2.4; }
 const UR_HIP = 56; // the hip's height over the floor when he stands
-function urFriends(f, J, c) { // Garu on the ground, Sora on the mount's head (or carrying him in the air); they leap into a move when it calls them
-  const S = urFriendStage(f) || { kind: '', k: 1, d: 0, mv: {}, su: 1, id: '' }, fl = Math.min(J.f1[1], J.f2[1]) - 4, air = f.y > 6, gl = air ? -(UR_HIP + f.y / 0.84) : fl, k = S.k, ease = urEase;
-  const leave = Math.max(0, (S.d - 14) / 14), fade = 1 - Math.min(1, leave), kd = S.kind;
-  const tigerOn = kd === 'saber' || kd === 'saberLow' || kd === 'all', eagleOn = kd === 'eagle' || kd === 'eagleAir' || kd === 'all', mamOn = kd === 'mammoth' || kd === 'mammothTackle' || kd === 'mammothGuard' || kd === 'all';
-  const lying = urLying(J), mvx = Math.abs(f.vx || 0);
-  UR_WALK = Math.min(1, mvx / 2.2); UR_SW = 0; UR_LIFT = 0; UR_EAGLE_BUSY = eagleOn; UR_TIGER_BUSY = tigerOn;
-  if (mamOn) { const sw = S.d > 0 ? Math.min(1, S.d / 6) : ease(k) * 0.35; UR_SW = kd === 'mammothTackle' ? 0.7 : sw; UR_LIFT = kd === 'mammothGuard' ? 0 : Math.sin(Math.PI * Math.min(1, Math.max(0, k))) * 8; }
-  // Garu: padding along behind the mount; in a move he springs forward
-  if (tigerOn) { ctx.save(); ctx.globalAlpha = Math.max(0, fade); if (kd === 'saberLow') { const q = Math.min(1, k * 1.15); urSaber(c, -120 + ease(q) * 215 + (S.d > 0 ? Math.min(16, S.d * 3) : 0), gl, q, 0); } else { const q = Math.min(1, k), x = -150 + ease(q) * 240 + (S.d > 0 ? Math.min(30, S.d * 4) : 0); urSaber(c, x, gl, q, 0); } ctx.restore(); }
-  // Sora
-  if (eagleOn) { ctx.save(); ctx.globalAlpha = Math.max(0, fade); if (kd === 'eagleAir') { const q = ease(k * 1.2); urEagle(c, -30 + q * 130, 70 - q * 62, Math.min(1, q), 0); } else { const q = ease(k), x = -60 + q * 140, y = fl + 240 - q * 120 + (S.d > 0 ? -Math.min(20, S.d * 3) : 0); urEagle(c, x, y, Math.min(1, q), 0); } ctx.restore(); }
+// Don's body language, per move: the head dips and the tusks swing (thrust), the great head is thrown up (uppercut), he rears and slams his forefeet (stomp), runs head-down (charge), sweeps the tusks across the front (sweep), rears to guard (guard)
+function urMountAnim(an, k, d) {
+  const q = urEase(k), r = { tilt: 0, sw: 0, lift: 0, walk: undefined, stomp: 0 }, hit = d > 0, rel = Math.min(1, Math.max(0, d) / 14);
+  if (an === 'thrust') { r.tilt = hit ? 0.06 * (1 - rel) : -0.05 * q; r.sw = hit ? Math.min(1, d / 4) : 0.1 * q; }
+  else if (an === 'upper') { r.tilt = hit ? 0.17 * (1 - rel * 0.8) : -0.13 * q; r.sw = hit ? 1 : 0.2 * q; r.lift = hit ? 6 * (1 - rel) : 0; }
+  else if (an === 'charge') { r.tilt = -0.07; r.sw = 0.55; r.walk = 1; r.lift = Math.abs(Math.sin(globalT * 0.7)) * 3; }
+  else if (an === 'stomp') { r.tilt = hit ? 0.28 * Math.max(0, 1 - d / 3) - 0.05 * Math.min(1, d / 6) * (1 - rel) : 0.28 * q; r.stomp = hit ? 0 : q; r.sw = hit ? 0.5 : 0; }
+  else if (an === 'sweep') { r.tilt = hit ? 0.08 * (1 - rel) : -0.1 * q; r.sw = hit ? Math.min(1, d / 6) : 0.2 * q; }
+  else if (an === 'guard') { r.tilt = 0.18; r.stomp = 0.5; }
+  else if (an === 'counter') { r.tilt = -0.1 * Math.min(1, Math.max(0, d) / 3) + 0.14 * (1 - Math.min(1, k)); r.sw = Math.min(1, Math.max(0, d) / 4); }
+  else if (an === 'herd') { r.tilt = 0.22 * Math.sin(Math.PI * Math.min(1, k / 2)); r.stomp = 0.6 * Math.sin(Math.PI * Math.min(1, k / 2)); r.sw = 0.5; }
+  return r;
+}
+function urFriends(f, J, c) { // Garu in front of Don's forefeet, Sora circling over the pair (carrying him when he jumps); the friend a move calls leaps in, the others stay
+  const S = urFriendStage(f) || { kind: '', k: 1, d: 0, mv: {}, su: 1, id: '' }, fl = Math.min(J.f1[1], J.f2[1]) - 4, air = f.y > 6, gl = air ? -(UR_HIP + f.y / 0.84) : fl, ease = urEase;
+  let kd = S.kind, k = S.k, d = S.d, an = null;
+  if (kd === 'all') { // a super: whichever friend the pose being played belongs to
+    const pn = urPoseName(f.pose) || f._urPN; if (pn !== f._urPN || f._urPT === undefined || f.mf < f._urPT) { f._urPN = pn; f._urPT = f.mf; }
+    const pf = UR_POSE_FRIEND[pn] || 'mam:charge', ft = f.mf - f._urPT; k = ft / 8; d = ft - 8;
+    if (pf === 'tiger') kd = 'saber'; else if (pf === 'eagle') kd = 'eagle'; else if (pf === 'herd') { kd = 'herd'; } else { kd = 'mammoth'; an = pf.slice(4); }
+  }
+  const lying = urLying(f.pose ? J : J), mvx = Math.abs(f.vx || 0);
+  if (!an) an = kd === 'mammoth' || kd === 'mammothTackle' || kd === 'mammothGuard' ? (UR_ANIM[S.id] || (S.crouch ? 'upper' : 'thrust')) : kd === 'herd' ? 'herd' : null;
+  if (kd === 'mammothTackle') an = 'charge'; if (kd === 'mammothGuard') an = 'guard';
+  const leave = Math.max(0, (d - 14) / 14), fade = 1 - Math.min(1, leave);
+  const tigerOn = kd === 'saber' || kd === 'saberLow', eagleOn = kd === 'eagle' || kd === 'eagleAir' || kd === 'eagleSuper', mamOn = !!an && kd !== 'herd', herd = kd === 'herd';
+  UR_WALK = Math.min(1, mvx / 2.2); UR_SW = 0; UR_LIFT = 0; UR_STOMP = 0; UR_TILT = 0; UR_EAGLE_BUSY = eagleOn; UR_TIGER_BUSY = tigerOn; UR_TIGER_ROAR = herd;
+  if (an && !air) { const m = urMountAnim(an, k, d); UR_TILT = m.tilt; UR_SW = m.sw; UR_LIFT = m.lift; UR_STOMP = m.stomp; if (m.walk !== undefined) UR_WALK = m.walk; }
+  // Garu: in front of the forefeet; in a move he springs forward (a pounce: high arc; a bite at the floor: low)
+  if (tigerOn) { ctx.save(); ctx.globalAlpha = Math.max(0, fade); const low = kd === 'saberLow', arc = low ? (S.crouch || S.id === 'urLow' ? 4 : 16) : 44;
+    if (low) { const q = Math.min(1, k * 1.15); urSaber(c, -108 + ease(q) * 215 + (d > 0 ? Math.min(16, d * 3) : 0), gl, q, 0, 1.25, arc); } else { const q = Math.min(1, k), x = -150 + ease(q) * 250 + (d > 0 ? Math.min(30, d * 4) : 0); urSaber(c, x, gl, q, 0, 1.25, arc); } ctx.restore(); }
+  // Sora: circles; a call brings him down on the target; carries him when he jumps
+  if (eagleOn) { ctx.save(); ctx.globalAlpha = Math.max(0, kd === 'eagleSuper' ? 1 : fade);
+    if (kd === 'eagleAir') { const q = ease(k * 1.2); urEagle(c, -30 + q * 130, 70 - q * 62, Math.min(1, q), 0); }
+    else if (kd === 'eagleSuper') { const ph = (f.mf % 26) / 26, q = ease(ph); urEagle(c, -30 + q * 150, 92 - q * 64, Math.min(1, q), 0); }
+    else { const q = ease(k), x = -60 + q * 140, y = fl + 240 - q * 120 + (d > 0 ? -Math.min(20, d * 3) : 0); urEagle(c, x, y, Math.min(1, q), 0); } ctx.restore(); }
   else if (air || lying) { const hy = J.head ? J.head[1] : 90, ph = globalT * 0.5, by = hy + 44 + Math.sin(ph) * 4; seg([-2, by - 10], [J.sh[0] - 7, J.sh[1] + 6], 2.6, '#e8a82a'); seg([4, by - 10], [J.sh[0] + 7, J.sh[1] + 6], 2.6, '#e8a82a'); urEagle(c, 0, by, 0.3, ph, 1.5); }
-  else { const ot = globalT * 0.03, hy = (J.head ? J.head[1] : 90) + 54 + 52; urEagle(c, 30 + Math.sin(ot) * 100, hy + Math.sin(globalT * 0.07) * 12, 0, 0, 1.1, false, Math.cos(ot) >= 0 ? 1 : -1); }   // Sora circles over the pair, always on the wing
-  if (kd === 'all') { ctx.save(); ctx.globalAlpha = 1; ctx.restore(); }
+  else { const ot = globalT * (herd ? 0.07 : 0.03), hy = (J.head ? J.head[1] : 90) + 54 + 52; urEagle(c, 30 + Math.sin(ot) * 100, hy + Math.sin(globalT * 0.07) * 12 + (herd ? 14 : 0), herd ? 0.1 : 0, 0, herd ? 1.4 : 1.1, false, Math.cos(ot) >= 0 ? 1 : -1); }   // Sora circles over the pair, always on the wing
 }
 function urMount(f, J, c, ride) { // he rides the mammoth Don: it stands on the floor, he sits on its back (the body is drawn 'ride' higher); Sora perches on its brow
   if (urLying(J)) return; const air = f.y > 6, fl = Math.min(J.f1[1], J.f2[1]) - 4 - ride, gl = air ? -(UR_HIP + f.y / 0.84) : fl;
-  ctx.save(); ctx.translate(0, -ride); const g0 = air ? gl : fl + ride; urMammoth(c, 10, g0 + UR_LIFT, 1, UR_SW, 0.8, UR_WALK); if (!UR_TIGER_BUSY) urSaber(c, 66, g0 - 2, 0, 0, 0.8); ctx.restore();
+  ctx.save(); ctx.translate(0, -ride); const g0 = air ? gl : fl + ride; urMammoth(c, -26, g0 + UR_LIFT, 1, UR_SW, 0.8, UR_WALK, UR_STOMP); if (!UR_TIGER_BUSY) { ctx.save(); if (UR_TILT && !air) { const px = -63; ctx.translate(px, g0); ctx.rotate(-UR_TILT); ctx.translate(-px, -g0); } urSaber(c, 16, g0 - 2, UR_TIGER_ROAR ? 0.01 : 0, 0, 1.25, 0); ctx.restore(); } ctx.restore();
 }
 
 /* ---- his body and spear ---- */
@@ -148,7 +177,7 @@ function drawTamer(J, C0, o) {
     seg(up2(b, d, 8, 0), up2(b, d, 20, 5), 2.4, '#efe6cf'); seg(up2(b, d, 8, 0), up2(b, d, 22, -4), 2.4, '#d9a050'); };
   const up2 = (p, d, a, k) => [p[0] + d[0] * a - d[1] * k, p[1] + d[1] * a + d[0] * k];
   if (f && !o.flash && !o.ghost) urFriends(f, J, c); // (the friends stand behind him)
-  const ride = f && !urLying(J) ? Math.max(0, 1 - f.y / 30) * 54 : 0; ctx.save(); ctx.translate(0, ride);
+  const ride = f && !urLying(J) ? Math.max(0, 1 - f.y / 30) * 54 : 0; if (!f || o.flash || o.ghost) UR_TILT = 0; ctx.save(); if (UR_TILT && ride > 0) { const px = -63, py = Math.min(J.f1[1], J.f2[1]) - 4; ctx.translate(px, py); ctx.rotate(UR_TILT); ctx.translate(-px, -py); } ctx.translate(0, ride);
   // back leg, back arm
   bootF(J.k2, J.f2); seg(J.hip, J.k2, 13, sh(c.cloth, -22)); seg(J.sh, J.e2, 7.5, sk); seg(J.e2, J.h2, 6.8, sk); seg(mid(J.e2, J.h2, 0.55), J.h2, 11, c.furB); dot(J.h2, 4.6, sk);
   bootF(J.k1, J.f1); seg(J.hip, J.k1, 13, c.cloth); // front leg

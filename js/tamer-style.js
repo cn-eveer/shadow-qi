@@ -26,7 +26,7 @@ SPEC_POWER.tamer = { t: 600 }; SPEC_POWER_POSE.tamer = 'urPower';
   }; }
 
 /* ---- the spear throw (← → + U): the spear flies along the ground-level line; he stands empty-handed until it lands ---- */
-const UR_SHOT = { urThrow: { label: 'Spear Throw', pose: 'urThrow', wind: 'urThrowW', type: 'urspear', y: 84, vx: 12, r: 14, life: 40, hits: 1, kd: false, height: 'mid', sfx: 'shot' } };
+const UR_SHOT = { urThrow: { label: 'Spear Throw', pose: 'urThrow', wind: 'urThrowW', type: 'urspear', y: 128, vx: 12, r: 14, life: 40, hits: 1, kd: false, height: 'mid', sfx: 'shot' } };
 PJ.add('urspear');
 { const base = specialMoveBase; specialMoveBase = function (id) {
   const S = UR_SHOT[id]; if (!S) return base.apply(this, arguments);
@@ -57,6 +57,9 @@ function urCpu(f, o, dist, r) {
   if (idle && dist > 150 && dist < 330 && r < 0.16) return { btn: 'hp', ff: true };                                                                  // Sora strikes from above
   if (idle && dist > 90 && dist < 220 && r < 0.14) return { btn: 'hk', ff: true };                                                                   // Garu pounces
   if (idle && dist > 120 && dist < 300 && r < 0.2) return { btn: 'lp', ff: true };                                                                   // a charging thrust
+  if (idle && dist < 150 && r < 0.1) return { btn: 'hp', bb: true };                                                                              // Don sweeps his tusks across the front
+  if (threat && dist < 140 && r < 0.1) return { btn: 'lk', bb: true };                                                                               // a blow in close: Don stomps
+  if (idle && dist < 150 && r < 0.07) return { btn: 'lp', sup: true, down: true };                                                                   // the mammoth tackle
   return null;
 }
 { const o = SHOW; SHOW.tamer = { intro: [['urCallW', 50], ['urCall', 95], ['urIdle', 135]], introLine: ['Sora, Garu, Don... let’s go hunting.', 'ソラ、ガル、ドン…狩りに行こう。'], win: [['urSaber', 45], ['urWin', 999]], winLine: ['The herd always comes home.', '群れは、必ず帰ってくる。'] }; }
@@ -66,3 +69,21 @@ WIN.tamer = {
   c: { seq: [['vSlump', 60], ['urIdle', 999]], line: ['...We made it. Barely.', '…なんとか、勝てた。'] },
   final: { seq: [['urCall', 35], ['urPower', 85], ['urWin', 999]], line: ['The ice remembers the hunters!', '氷は、狩人を忘れない！'] },
 };
+
+/* ---- the mammoth is his body: Don's body and head are hurt boxes and collision boxes (nobody walks into the head), and the rider's own parts sit where he is drawn (carried 45 px up on Don's back) ---- */
+const UR_RIDE_PX = 54, UR_MOUNT = [[-85, 32, 118], [22, 74, 120]]; // (the mammoth's body and head/trunk: x range from his hip, height — in the fighter's own units)
+const urMounted = f => f && f.key === 'tamer' && f.y <= 6 && !['knock', 'down', 'getup', 'ko'].includes(f.state);
+{ const base = lbBody; lbBody = function (f) {
+  const out = base.apply(this, arguments); if (!urMounted(f)) return out;
+  const s = f.ch.scale || 1, dir = f.facing * (typeof tailSxOf === 'function' && tailSxOf(f) < 0 ? -1 : 1), cx = f.x + (f.animDX || 0);
+  for (const b of out) { b.y0 += UR_RIDE_PX * s; b.y1 += UR_RIDE_PX * s; }                                  // (he is seated up on the back)
+  for (const [x0, x1, h] of UR_MOUNT) { const a = cx + dir * s * x0, b = cx + dir * s * x1; out.push({ x0: Math.min(a, b), x1: Math.max(a, b), y0: f.y, y1: f.y + s * h, tag: 'mount' }); }
+  return out;
+}; }
+{ const base = hurtbox; hurtbox = function (d) { const hb = base.apply(this, arguments); if (!hb || !urMounted(d)) return hb;
+  const s = d.ch.scale || 1, dir = d.facing * (typeof tailSxOf === 'function' && tailSxOf(d) < 0 ? -1 : 1), cx = d.x + (d.animDX || 0), xs = UR_MOUNT.flatMap(m => [cx + dir * s * m[0], cx + dir * s * m[1]]);
+  return { ...hb, x0: Math.min(hb.x0, ...xs), x1: Math.max(hb.x1, ...xs), y0: Math.min(hb.y0, d.y), y1: Math.max(hb.y1, d.y + (UR_RIDE_PX + 100) * s) }; }; }
+
+/* ---- balance: the mammoth makes him a big target (hurt boxes cover Don's whole body), so what lands on him hurts a fifth less ---- */
+const UR_DEF = 0.8;
+for (const k of Object.keys(CHARS)) { if (k === 'tamer') continue; const base = CHARS[k].dmgFn; CHARS[k].dmgFn = function (a, d, h, dmg) { if (base) dmg = base.apply(this, arguments); return d && d.key === 'tamer' && h && !h.noDef ? Math.max(1, Math.round(dmg * UR_DEF)) : dmg; }; }
