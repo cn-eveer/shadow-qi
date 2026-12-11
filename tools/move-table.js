@@ -17,7 +17,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
       const idle = { read() { return { h: 0, down: false, up: false, btn: null }; } };
       const trial = (c, d, mode, oy) => { game.p1Char = key; game.p2Char = 'brawler'; startMatch(true); game.phase = 'fight'; game.training = true; const f = fighters[0], o = fighters[1]; f.ctrl = idle; o.ctrl = idle; for (let i = 0; i < 12; i++) step();
         f.x = 400; o.x = 400 + d; f.facing = 1; o.facing = -1; f.hp = o.hp = 2000; f.meter = o.meter = 999; if (f.ch.meterMax) f.meter = f.ch.meterMax; if (c.air) { f.y = 120; f.vy = 0; f.state = 'jump'; } if (oy) { o.y = oy; o.vy = 0; o.state = 'jump'; }
-        const low = mode === 'guard' ? c.low : false; o.ctrl = mode === 'guard' ? { read() { return { h: 1, down: !!c.low, up: false, btn: null }; } } : idle;
+        const low = mode === 'guard' ? c.low : false; o.ctrl = mode.startsWith('guard') ? { read() { return { h: 1, down: mode === 'guardC', up: false, btn: null }; } } : idle;
         let n = 0; f.ctrl = { read() { return n++ === 0 ? { h: 0, down: false, up: false, ...c.inp } : idle.read(); } };
         const r = { reach: null, ymin: null, ymax: null, armor: false, aa: false, inv: false, stun: 0, kd: false, res: null, id: null, label: null, h: null, low: false }; let ob = null, started = false, last = null;
         for (let i = 0; i < 170; i++) { step(); const mv = f.state === 'attack' && f.move;
@@ -30,7 +30,8 @@ const { chromium } = require('playwright'); const fs = require('fs');
         const fd = f.fd; if (fd) { r.su = fd.su; r.act = fd.act; r.rec = fd.rec; r.adv = fd.adv; r.res = fd.res; } r.dmg = 2000 - o.hp; r.proj = !!(r.id && !r.reach); return r; };
       const out = [];
       for (const c of cmds) { const row = { c: c.c, nm: c.nm, air: c.air };
-        for (const mode of ['hit', 'guard']) { let best = null; for (const oy of c.air ? [0, 90] : [0, 90]) { for (const d of [60, 90, 125, 165, 215, 270]) { let r; try { r = trial(c, d, mode, oy); } catch (e) { r = { err: e.message }; } if (r.err) { best = r; break; } if (r.res === (mode === 'hit' ? 'hit' : 'block')) { best = r; break; } if (!best || (r.res && !best.res)) best = r; } if (best && (best.res === (mode === 'hit' ? 'hit' : 'block') || best.err)) break; } row[mode] = best; if (mode === 'hit' && best) c.low = best.low || best.h === 'low'; }
+        for (const mode of ['hit', 'guardS', 'guardC']) { let best = null; const want = mode === 'hit' ? 'hit' : 'block'; for (const oy of [0, 90]) { for (const d of [60, 90, 125, 165, 215, 270]) { let r; try { r = trial(c, d, mode, oy); } catch (e) { r = { err: e.message }; } if (r.err) { best = r; break; } if (r.res === want) { best = r; break; } if (!best || (r.res && !best.res)) best = r; } if (best && (best.res === want || best.err)) break; } row[mode] = best; }
+        row.guard = row.guardS && row.guardS.res === 'block' ? row.guardS : row.guardC && row.guardC.res === 'block' ? row.guardC : row.guardS; row.gdir = (row.guardS && row.guardS.res === 'block' ? 'S' : '') + (row.guardC && row.guardC.res === 'block' ? 'C' : '');
         out.push(row); }
       return out;
     }, key); console.error(key, res[key].length); }

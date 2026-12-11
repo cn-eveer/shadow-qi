@@ -8,7 +8,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | U | Rat Jab | 7 | 2 | 5 | +2 | 9 | -5 | 4 | 17 | high |  | 17→65 / 67→115 |
 | I | Tiger Claw | 10 | 5 | 8 | +3 | 16 | -12 | 4 | 35 | high |  | 21→88 / 77→125 |
-| J | Boar Stomp | 6 | 4 | 7 | +2 | 13 | hit (unguarded) | — | 22 | high |  | -14→71 / 45→106 |
+| J | Boar Stomp | 6 | 4 | 7 | +2 | 13 | -6 | 5 | 22 | high |  | -14→71 / 45→106 |
 | K | Hoof Kick | 8 | 5 | 11 | +4 | 20 | -8 | 8 | 42 | high |  | -14→64 / 44→106 |
 | ↓ + U | Fang Jab | 8 | 2 | 8 | +3 | 13 | -10 | 4 | 19 | low |  | 36→85 / -3→47 |
 | ↓ + I | Horn Rise | 12 | 1 | 5 | launch | 60 | -16 | 4 | 68 | high |  | -22→49 / 89→144 |
@@ -43,7 +43,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | U | Qi Jab | 6 | 3 | 5 | +2 | 10 | -5 | 4 | 12 | high |  | 5→83 / 93→124 |
 | I | Qi Palm | 9 | 5 | 8 | +3 | 16 | -12 | 4 | 27 | high |  | 10→87 / 85→123 |
-| J | Quick Kick | 5 | 4 | 7 | +2 | 13 | hit (unguarded) | — | 13 | high |  | -15→75 / 53→106 |
+| J | Quick Kick | 5 | 4 | 7 | +2 | 13 | -6 | 5 | 13 | high |  | -15→75 / 53→106 |
 | K | Axe Kick | 7 | 5 | 11 | +4 | 20 | -8 | 8 | 34 | mid |  | -15→70 / 54→120 |
 | ↓ + U | Qi Poke | 7 | 2 | 8 | +3 | 13 | -10 | 4 | 14 | low |  | 35→101 / -5→55 |
 | ↓ + I | Heaven Fist | 11 | 1 | 5 | launch | 60 | -16 | 4 | 84 | high |  | -8→45 / 93→161 |
@@ -78,7 +78,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | U | Pole Tap | 8 | 3 | 5 | +2 | 10 | -5 | 4 | 17 | high |  | 36→220 / 94→112 |
 | I | Long Thrust | 11 | 5 | 8 | +3 | 16 | -12 | 4 | 47 | high |  | 58→218 / 94→118 |
-| J | Butt End | 7 | 4 | 7 | +2 | 13 | hit (unguarded) | — | 26 | high |  | 20→250 / 90→106 |
+| J | Butt End | 7 | 4 | 7 | +2 | 13 | -6 | 5 | 26 | high |  | 20→250 / 90→106 |
 | K | Windmill | 9 | 6 | 11 | +4 | 21 | -8 | 9 | 56 | high |  | 34→179 / 92→112 |
 | ↓ + U | Low Tap | 9 | 2 | 8 | +3 | 13 | -10 | 4 | 23 | low |  | 48→141 / 14→30 |
 | ↓ + I | Rising Pole | 13 | 1 | 5 | launch | 60 | -16 | 4 | 83 | high |  | 11→146 / 96→150 |
@@ -120,7 +120,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | J | Floor Glyph | 7 | 6 | 13 | +2 | 21 | -13 | 6 | 55 | low |  | 67→195 / 0→42 |
 | K | Gravity Well | 9 | 6 | 17 | launch | 59 | hit (unguarded) | — | 100 | mid |  | -230→114 / 0→200 |
 | ↓ + U |  | — | — | — | — | — | — | — | — | — |  | — |
-| ↓ + I | Ground Burst | 14 | 12 | 17 | +8 | 37 | hit (unguarded) | — | 122 | high |  | -30→105 / 0→240 |
+| ↓ + I | Ground Burst | 14 | 12 | 17 | +8 | 37 | -17 | 12 | 122 | high |  | -30→105 / 0→240 |
 | ↓ + J |  | 10 | 5 | 13 | +3 | 21 | -13 | 5 | 50 | low |  | -15→95 / 0→40 |
 | ↓ + K | Glyph Trip | 9 | 1 | 5 | launch | 55 | -20 | 5 | 115 | low |  | 7→83 / 0→40 |
 | (in air) U | Jump attack | — | — | — | — | — | — | — | — | — |  | — |
@@ -140,7 +140,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | Punch + Kick | Gravity Field | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
 | ↓ + Punch + Kick | Staff Ram | 15 | 1 | 5 | launch | 55 | 0 | 21 | 88 | mid | A | 25→190 / 55→115 |
 | ← ← + Punch + Kick | Prism Rain | 20 | 32 | 30 | launch | 51 | -24 | 38 | 250 | mid | inv | 2→130 / 36→142 |
-| → → + Punch + Kick | Crystal Storm | 18 | 51 | 0 | launch | 90 | hit (unguarded) | — | 391 | — | inv | shot / buff |
+| → → + Punch + Kick | Crystal Storm | 18 | 51 | 0 | launch | 90 | +4 | 54 | 391 | — | inv | shot / buff |
 
 ## Aldric
 
@@ -232,7 +232,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | → → + I | Quick Draw | 12 | 2 | 23 | +5 | 31 | -23 | 3 | 48 | high |  | shot / buff |
 | → → + J | Roll Shot | 17 | 2 | 19 | +2 | 21 | -19 | 1 | 73 | mid |  | shot / buff |
 | → → + K | Jump Shot | 15 | 18 | 15 | +2 | 30 | -12 | 17 | 71 | high |  | shot / buff |
-| ← ← + U | Dynamite | 16 | 2 | 21 | launch | 55 | hit (unguarded) | — | 71 | overhead |  | shot / buff |
+| ← ← + U | Dynamite | 16 | 2 | 21 | launch | 55 | -19 | 5 | 71 | overhead |  | shot / buff |
 | ← ← + I | Dance! | 18 | 2 | 21 | stun | 34 | -19 | 5 | 33 | low |  | shot / buff |
 | ← ← + J | Flip Shot | 17 | 11 | 19 | +2 | 31 | -19 | 10 | 42 | high | AA | shot / buff |
 | ← ← + K | Showdown | 4 | 22 | 8 | — | — | — | — | — | — |  | shot / buff |
@@ -300,11 +300,11 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ← ← + I | Elbow Drive | 15 | 3 | 21 | +8 | 33 | -14 | 13 | 71 | mid |  | shot / buff |
 | ← ← + U | Gem Shot | 14 | 2 | 21 | launch | 16 | -17 | 10 | 48 | mid |  | shot / buff |
 | ← → + K | Great Stone | 24 | 2 | 21 | launch | 18 | -19 | 10 | 58 | mid |  | shot / buff |
-| → → + J | Stone Lob | 11 | 2 | 19 | stun | 31 | hit (unguarded) | — | 22 | low |  | shot / buff |
+| → → + J | Stone Lob | 11 | 2 | 19 | stun | 31 | -19 | 10 | 22 | low |  | shot / buff |
 | → → + K | Trap Stone | 18 | 2 | 19 | launch | 18 | -17 | 14 | 54 | low |  | shot / buff |
 | → → + U | Golem Shield Bash | 16 | 24 | 27 | — | — | — | — | — | — |  | shot / buff |
 | → → + I | Golem Tackle | 16 | 24 | 21 | launch | 17 | -15 | 15 | 95 | — |  | shot / buff |
-| ← ← + K | Bedrock Stride | 23 | 4 | 21 | launch | 23 | hit (unguarded) | — | 81 | — | A | shot / buff |
+| ← ← + K | Bedrock Stride | 23 | 4 | 21 | launch | 23 | -14 | 17 | 81 | — | A | shot / buff |
 | U + J | Golem Armour | 44 | 2 | 11 | — | — | — | — | — | — | inv | shot / buff |
 
 ## Kagura
@@ -313,7 +313,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | U | Tip Thrust | 8 | 3 | 7 | 0 | 10 | -2 | 8 | 16 | high |  | 34→148 / 92→120 |
 | I | Kesa Cut | 11 | 5 | 16 | 0 | 21 | -10 | 11 | 44 | mid |  | -3→140 / 28→227 |
-| J | Shin Reap | 7 | 3 | 9 | 0 | 12 | hit (unguarded) | — | 22 | mid |  | -1→151 / 3→76 |
+| J | Shin Reap | 7 | 3 | 9 | 0 | 12 | -3 | 9 | 22 | mid |  | -1→151 / 3→76 |
 | K | Body Reap | 9 | 5 | 15 | +1 | 21 | -6 | 14 | 50 | mid |  | 6→154 / 50→121 |
 | ↓ + U | Low Thrust | 9 | 3 | 8 | +1 | 12 | -7 | 6 | 15 | low |  | 40→162 / 10→77 |
 | ↓ + I | Rising Wind | 13 | 3 | 5 | launch | 62 | -15 | 13 | 81 | high | AA | 5→123 / 82→168 |
@@ -347,7 +347,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | U | Clockwork Punch | 6 | 2 | 6 | +2 | 10 | 0 | 8 | 17 | high |  | 11→103 / 80→112 |
 | I | Laser Baton | 9 | 4 | 13 | +3 | 20 | -7 | 10 | 43 | mid |  | -2→127 / 81→120 |
-| J | Jet Heel | 5 | 3 | 6 | +2 | 11 | hit (unguarded) | — | 22 | mid |  | -13→91 / 25→76 |
+| J | Jet Heel | 5 | 3 | 6 | +2 | 11 | -1 | 8 | 22 | mid |  | -13→91 / 25→76 |
 | K | Roller Kick | 7 | 4 | 12 | +4 | 20 | -3 | 13 | 48 | mid |  | -13→91 / 46→100 |
 | ↓ + U | Mini Drone | 7 | 2 | 6 | +3 | 11 | -5 | 5 | 15 | low |  | 20→113 / 47→73 |
 | ↓ + I | Heart Balloon | 11 | 2 | 5 | launch | 61 | -11 | 11 | 66 | high |  | -19→53 / 42→111 |
