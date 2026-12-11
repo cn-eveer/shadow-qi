@@ -93,6 +93,8 @@ const UR_GREEN = 200;
 /* ---- Don stays where he was when Uru leaves him in the air: Sora carries Uru; after the landing Uru returns to the spot ---- */
 { const base = step; step = function () { const r = base.apply(this, arguments);
   try { for (const f of (typeof fighters !== 'undefined' ? fighters : [])) { if (!f || f.key !== 'tamer') continue;
+    if (f.state === 'attack' && f.move && typeof urTigerMode === 'function') { const mode = urTigerMode(f.move); if (mode) { const mv = f.move, su = Math.max(1, mv.startup || 10), tg = urTiger(f, mode, (f.mf + 1) / su, f.mf + 1 - su), b = tg.box;   // Garu strikes where Garu is
+      if (mv.kHits) mv.kHits.forEach((h, i) => { h.a = i && mode === 'pounce' ? [b[0], b[1], 0, 190] : b; }); else if (mv.hitbox) mv.hitbox = [b[0] - 14, b[1] - 14, b[2], b[3]]; } }
     const hurt = ['knock', 'down', 'getup', 'ko', 'hit', 'stun'].includes(f.state);
     if (f.y > 6) { if (hurt || f._urAnchor === undefined) { f._urAir = false; f._urAnchor = f.x; f._urRet = 0; } else f._urAir = true; }
     else if (hurt) { f._urAir = false; f._urAnchor = f.x; f._urRet = 0; }
