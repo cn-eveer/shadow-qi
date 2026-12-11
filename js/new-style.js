@@ -233,3 +233,16 @@ for (const mk of ['kagu', 'mirai']) { const base = CHARS[mk].dmgFn; if (base) CH
 // ---------- 頭上段 / 対空 for Kagura ----------
 // 頭上段: every blow thrown in the air (the game's own rule). 対空: armor against an air attack or an overhead (the same as the other fighters' anti-airs). Mirai has no anti-air armor of her own: her hearts guard her in the air.
 Object.assign(AA_LABELS, { kagu: ['Rising Wind', 'Fifth Form: Fire Pillar'] });
+
+// 1.7.9: the rushes that spring their fighter back up into the air when the blow is over (Mirai: Jet Knuckle, Rocket Kick, Gatling Nail, Propeller Kick; Mei: Staff Lunge, Cloud Rush) end early,
+// so the guard stun — counted from the move's old recovery — no longer matched the minus the move declares. At the spring the real numbers are known: she is locked for lockT frames, so the
+// guard stun left is set to lockT + blockAdv (and the lock is stretched when the minus is bigger than the lock): a guarded rush now leaves her exactly its declared minus.
+{ const base = update; update = function (f, o, inp) {
+    const key = f && (f.key === 'mirai' ? 'mrLockT' : f.key === 'staff' ? 'meLockT' : null);
+    if (!key) return base.apply(this, arguments);
+    const mv = f.state === 'attack' ? f.move : null, was = f[key] || 0, blk = mv && f.hitConnected && f.lastResult === 'block' && typeof mv.blockAdv === 'number' ? mv.blockAdv : null;
+    const r = base.apply(this, arguments);
+    if (blk != null && !was && f[key] > 0 && f.state === 'jump' && o && o.state === 'blockstun') {
+      const lock = Math.max(f[key], 1 - blk); f[key] = lock; o.stun = Math.max(1, (o.st || 0) + lock + blk + SPRING_FIX); }
+    return r; }; }
+const SPRING_FIX = 1;

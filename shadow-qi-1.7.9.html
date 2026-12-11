@@ -17717,7 +17717,7 @@ function urTiger(f, mode, k, d) { // where Garu is (and so where his blow lands)
 function urWho(label, mv) { const lb = label || ''; if (/Garu:|Claw|Bite|Pounce/.test(lb)) return 'tiger'; if (/Don:|Gore|Tusk|Uppercut|Charge|Stomp|Sweep|Tackle|Counter/.test(lb)) return 'don'; if (/Sora:|Eagle|Hawk|Spin|Drop|Plunge|Stoop/.test(lb)) return 'sora'; return 'boy'; }
 function urSpearBox(f, label) { const p = f.pose; if (!p) return null; const J = solve(p), s = f.ch.scale || 0.84, ride = f.y > 6 ? 0 : Math.max(0, 1 - f.y / 30) * 54, hu = f.hipUp != null ? f.hipUp : hipFor(p);
   let d = unit2(J.h2, J.h1); if (Math.hypot(J.h1[0] - J.h2[0], J.h1[1] - J.h2[1]) < 6) d = [1, 0]; if (typeof p.sp === 'number') { const a = p.sp * Math.PI / 180; d = [Math.cos(a), Math.sin(a)]; }
-  const ahead = 74 + (typeof p.sp === 'number' ? (p.sl || 0) : 0), tip = [J.h1[0] + d[0] * ahead, J.h1[1] + d[1] * ahead], tp = [tip[0] + d[0] * (f.kAwake > 0 ? 38 : 26), tip[1] + d[1] * (f.kAwake > 0 ? 38 : 26)], bk = [tip[0] - d[0] * 30, tip[1] - d[1] * 30], nn = [-d[1], d[0]], bd = [J.h2[0] - d[0] * (52 - (typeof p.sp === 'number' ? (p.sl || 0) : 0)), J.h2[1] - d[1] * (52 - (typeof p.sp === 'number' ? (p.sl || 0) : 0))], butt = /Butt/.test(label || '');   // (the stone leaf strikes; a butt jab strikes with the other end)
+  const ahead = 74 + (typeof p.sp === 'number' ? (p.sl || 0) : 0), tip = [J.h1[0] + d[0] * ahead, J.h1[1] + d[1] * ahead], tp = [tip[0] + d[0] * (f.kAwake > 0 ? 38 : 26), tip[1] + d[1] * (f.kAwake > 0 ? 38 : 26)], bk = [tip[0] - d[0] * 30, tip[1] - d[1] * 30], nn = [-d[1], d[0]], bd = [J.h2[0] - d[0] * (52 - (typeof p.sp === 'number' ? (p.sl || 0) : 0)), J.h2[1] - d[1] * (52 - (typeof p.sp === 'number' ? (p.sl || 0) : 0))], butt = /Butt|Shin/.test(label || '');   // (the stone leaf strikes; a butt jab strikes with the other end)
   const P = (butt ? [bd, [bd[0] + d[0] * 28, bd[1] + d[1] * 28], [bd[0] + nn[0] * 6, bd[1] + nn[1] * 6], [bd[0] - nn[0] * 6, bd[1] - nn[1] * 6]] : [bk, tp, [tip[0] + nn[0] * 7, tip[1] + nn[1] * 7], [tip[0] - nn[0] * 7, tip[1] - nn[1] * 7]]).map(q => [s * q[0], s * (hu + q[1] + ride)]);
   return [Math.round(Math.min(...P.map(q => q[0])) - 3), Math.round(Math.max(...P.map(q => q[0])) + 3), Math.max(0, Math.round(Math.min(...P.map(q => q[1])) - 4)), Math.round(Math.max(...P.map(q => q[1])) + 4)]; }
 function unit2(a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; }
@@ -24720,6 +24720,19 @@ for (const mk of ['kagu', 'mirai']) { const base = CHARS[mk].dmgFn; if (base) CH
 // 頭上段: every blow thrown in the air (the game's own rule). 対空: armor against an air attack or an overhead (the same as the other fighters' anti-airs). Mirai has no anti-air armor of her own: her hearts guard her in the air.
 Object.assign(AA_LABELS, { kagu: ['Rising Wind', 'Fifth Form: Fire Pillar'] });
 
+// 1.7.9: the rushes that spring their fighter back up into the air when the blow is over (Mirai: Jet Knuckle, Rocket Kick, Gatling Nail, Propeller Kick; Mei: Staff Lunge, Cloud Rush) end early,
+// so the guard stun — counted from the move's old recovery — no longer matched the minus the move declares. At the spring the real numbers are known: she is locked for lockT frames, so the
+// guard stun left is set to lockT + blockAdv (and the lock is stretched when the minus is bigger than the lock): a guarded rush now leaves her exactly its declared minus.
+{ const base = update; update = function (f, o, inp) {
+    const key = f && (f.key === 'mirai' ? 'mrLockT' : f.key === 'staff' ? 'meLockT' : null);
+    if (!key) return base.apply(this, arguments);
+    const mv = f.state === 'attack' ? f.move : null, was = f[key] || 0, blk = mv && f.hitConnected && f.lastResult === 'block' && typeof mv.blockAdv === 'number' ? mv.blockAdv : null;
+    const r = base.apply(this, arguments);
+    if (blk != null && !was && f[key] > 0 && f.state === 'jump' && o && o.state === 'blockstun') {
+      const lock = Math.max(f[key], 1 - blk); f[key] = lock; o.stun = Math.max(1, (o.st || 0) + lock + blk + SPRING_FIX); }
+    return r; }; }
+const SPRING_FIX = 1;
+
 </script>
     <script>
 'use strict';
@@ -24911,6 +24924,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'スマホ：左の操作（スティック・十字ボタン）を大きくし、十字ボタンはすき間なく寄せてゲーム画面に近づけました。下側にも余白を取り、Chromeの表示領域で下が切れないように修正。キャラ選択画面の上部に余白を追加',
       'スマホ：キャラ選択画面を画面の高さに合わせて配置し、下のOKボタンが切れないように修正（相手選択の難易度行つき）',
       '無限連打の修正：カグラ・ミライ・ウルの通常技（U/I/J/K と しゃがみ）に、他のキャラと同じ「当てるたびに相手が押し離される」設定が入っていませんでした。ガードされない連打でミライのU・Jが延々と当たり続けていたのを、他のキャラ同様に数発で届かなくなるよう直しました。',
+      'ガード時の不利フレームを修正：技のあとに空中へ跳ね上がる突進技（ミライのジェットナックル・ロケットキック・ガトリングネイル・プロペラキック、メイのロングスタッフランジ・クラウドラッシュ）は、ガードされても設定より不利が小さくなっていました。設定どおりの不利フレームになるよう直しました。',
+      'ウルの ↓J（すね突き）が当たらなかった不具合を修正：当たり判定が槍の穂先（後ろ上）に付いていたため、石突き（前に突き出す側）に付け直しました。',
       '当たり判定をアニメーションに合わせ直しました：槍・ドンの牙と鼻・ガルの爪と牙・ソラの突進が、実際に描かれている攻撃部位の位置だけに判定を持ちます（スーパーを除く）。',
       'ウルのサンプルコンボを作り直し：全て途中で相手が立たない本物の連続技（打ち上げ・空中追撃・バウンド・ガルの飛びかかりで締め）に差し替え、最後まで通ることを確認しました。',
       'ウルが転がるとき、ドン・ガル・ソラまで一緒に回らないように修正しました。',
