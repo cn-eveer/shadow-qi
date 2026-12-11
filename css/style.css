@@ -593,3 +593,22 @@ body.mobile .tbar{top:calc(env(safe-area-inset-top,0px) + 4px)}
   .selsteps{margin-top:5px}
   .selscr:not(.online) .selmid{top:max(104px,14.6cqw)}
 }
+
+body.mobile main{height:calc(var(--appH,100dvh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 8px)}
+body.mobile .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px), (var(--appH,100dvh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 8px) * 16 / 9)}
+body.mobile.hasbar .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px), (var(--appH,100dvh) - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 8px) * 16 / 9)}
+.tdpad{gap:2px}
+.tdpad button{border-radius:10px;font-size:clamp(20px,4.2cqw,34px)}
+.tdpad{grid-template:1fr .5fr 1fr/1fr .5fr 1fr;gap:0}
+.tdpad button{margin:1px}
+.tdpad .du{grid-area:1/2/2/3;margin:1px -26% 1px -26%}
+.tdpad .dd{grid-area:3/2/4/3;margin:1px -26% 1px -26%}
+.tdpad .dl{grid-area:2/1/3/2;margin:-26% 1px -26% 1px}
+.tdpad .dr{grid-area:2/3/3/4;margin:-26% 1px -26% 1px}
+.tdpad{display:block}
+.tdpad button{position:absolute;width:34%;height:34%;margin:0}
+.tdpad .du{left:33%;top:0;grid-area:auto;margin:0}
+.tdpad .dd{left:33%;top:66%;grid-area:auto;margin:0}
+.tdpad .dl{left:0;top:33%;grid-area:auto;margin:0}
+.tdpad .dr{left:66%;top:33%;grid-area:auto;margin:0}
+.tdpad[hidden]{display:none}
