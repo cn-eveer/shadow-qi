@@ -19,7 +19,7 @@ SPEC_POWER.tamer = { t: 600 }; SPEC_POWER_POSE.tamer = 'urPower';
     }
     return r;
   }; }
-{ const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (mv && urNew(f)) mv.drawFX = null; return mv; }; }
+{ const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (mv && urNew(f)) { mv.drawFX = null; mv.kRot = null; } return mv; }; }
 { const base = kuroSeqPose; kuroSeqPose = function (f, mf, mv) {
     if (urNew(f) && mv && mv.kSeq && mv.kSeq.tackle && mv.kHits) { const first = mv.kHits[0].su - 1; if (mf < first - 6) return mf <= 4 ? lerpPose(f.prevPose || POSES.urTkGo, POSES.urTkGo, ease(mf / 4)) : POSES.urTkGo; }
     return base.apply(this, arguments);
