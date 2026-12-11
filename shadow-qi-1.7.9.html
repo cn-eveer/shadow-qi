@@ -13412,7 +13412,6 @@ function drawSuperFX(front) {
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, cy, 260, 0, Math.PI * 2); ctx.fill();
     return;
   }
-  if (f.key === 'ninja' && typeof isSpec === 'function' && isSpec(f)) return; // (Kuro's supers: no name banner)
   const a = Math.min(1, t / 6, sf.t / 6);
   ctx.save(); ctx.globalAlpha = a;
   ctx.fillStyle = f.ch.bannerCol;
@@ -18225,7 +18224,7 @@ function kuroSeqFrame(f, o, mf, mv) {
     if (h.hop) f.y = Math.min(h.hop, f.y + 6);
     if (h.lunge && mf < h.su + 4 && Math.abs(o.x - f.x) > 44) f.x = clamp(f.x + dir * h.lunge / 5, WALL_L, WALL_R);
     if (f.hitCount > k) mv.hitbox = null;
-    else { const sx = d.go === 'step' ? Math.abs(f.x - f.kX0) : 0; mv.hitbox = h.floor ? [h.a[0] - sx, h.a[1] - sx, h.a[2] - f.y, h.a[3] - f.y] : [h.a[0] - sx, h.a[1] - sx, h.a[2], h.a[3]]; if (d.sup && o.y - f.y > 20 && (o.state === 'knock' || o.juggle)) { const dy = o.y - f.y; mv.hitbox[2] += dy; mv.hitbox[3] += dy; } /* (a super on someone in the air: each hit is struck up at them) */ mv.height = h.h; mv.dmg = h.dmg; mv.lastDmg = H[H.length - 1].dmg; mv.overhead = h.h === 'mid' && (d.go === 'leap' || d.go === 'air'); }
+    else { const sx = d.go === 'step' && f.key !== 'tamer' ? Math.abs(f.x - f.kX0) : 0; /* (Uru's step-back stomp: his box is already where Don's foot lands, from where he stands now) */ mv.hitbox = h.floor ? [h.a[0] - sx, h.a[1] - sx, h.a[2] - f.y, h.a[3] - f.y] : [h.a[0] - sx, h.a[1] - sx, h.a[2], h.a[3]]; if (d.sup && o.y - f.y > 20 && (o.state === 'knock' || o.juggle)) { const dy = o.y - f.y; mv.hitbox[2] += dy; mv.hitbox[3] += dy; } /* (a super on someone in the air: each hit is struck up at them) */ mv.height = h.h; mv.dmg = h.dmg; mv.lastDmg = H[H.length - 1].dmg; mv.overhead = h.h === 'mid' && (d.go === 'leap' || d.go === 'air'); }
     if (mf === h.su - 1) sfx(/slash|Reverse|sword|Cut|Thrust/.test(h.pose) ? 'slash' : 'swing');
   } else mv.hitbox = null;
   for (let i = 1; i < H.length; i++) { const h = H[i]; if (!h.adv) continue; const a0 = H[i - 1].su - 1, a1 = h.su - 1; if (mf >= a0 && mf < a1) f.x = clamp(f.x + dir * h.adv / Math.max(1, a1 - a0), WALL_L, WALL_R); } // (a super's step in before each hit)
@@ -24758,6 +24757,16 @@ const GUARD_DECL = { kappa: /^Shell Slam$/, alchemist: /^(Elbow Drive|Stone Swee
       const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf); d.stun = Math.max(1, left + mv.blockAdv + (GUARD_DECL_FIX[a.key] || 0)); }
     return r; }; }
 
+// A super used late in a combo: an opponent who is still in the air is kept in the air (before the first blow lands, and between the blows) so the whole super connects. Otherwise they could land and lie down mid-super, and the rest of the hits would miss.
+{ const baseHit = applyHit; applyHit = function (a, d, h) { const r = baseHit.apply(this, arguments); if (a && a.move && a.move.super && r === 'hit') a.sLastHit = game.frame; return r; };
+  const base = update; update = function (f, o, inp) {
+    const mv = f && f.state === 'attack' && f.move;
+    if (mv && mv.super && !mv.kTackle && o && o.state === 'knock') {
+      if (o.y > 4 && !f.hitConnected && f.mf <= (mv.startup || 0) + 8) { if (mv.sHoldY == null) mv.sHoldY = o.y; o.y = mv.sHoldY; o.vy = 0; } // (the first blow: they wait for it)
+      else if (f.sLastHit != null && game.frame - f.sLastHit <= 26 && o.vy <= 0 && o.y < 5) { o.y = 5; o.vy = 0; } // (between blows: they do not touch the ground)
+    }
+    return base.apply(this, arguments); }; }
+
 </script>
     <script>
 'use strict';
@@ -24947,6 +24956,9 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ミライ・カグラ・ウルの通常技を連打すると、当たり続ける不具合を直しました。',
       'ガードされたときの不利フレームを、表示どおりに直しました（ミライ・メイの突進技、飛び道具、連携、一部の空中技など）。ジェシーとライラは変更なし。',
       'ウルの ↓J が当たらなかった不具合を直しました。',
+      'クロの超必殺技が発動したとき、技名が表示されない不具合を直しました（全キャラの超必殺で表示を確認）。',
+      'コンボの終わりに超必殺を使うと、相手が先に着地して後半の攻撃が当たらないことがあった不具合を直しました。空中の相手は、超必殺が当たり終わるまで空中に留まります。',
+      'ウルの ←←+J（ドンの踏みつけ）が、ほとんどの距離で当たらなかった不具合を直しました。',
       '当たり判定を、実際に描かれている攻撃の位置に合わせました。',
       'ホーエンのゴーレムアーマーで、白衣が上に重なって見える不具合を直しました。',
       'ミライとウルのサンプルコンボを、最後までつながるものに作り直しました。',

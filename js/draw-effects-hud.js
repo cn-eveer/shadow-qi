@@ -556,7 +556,6 @@ function drawSuperFX(front) {
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, cy, 260, 0, Math.PI * 2); ctx.fill();
     return;
   }
-  if (f.key === 'ninja' && typeof isSpec === 'function' && isSpec(f)) return; // (Kuro's supers: no name banner)
   const a = Math.min(1, t / 6, sf.t / 6);
   ctx.save(); ctx.globalAlpha = a;
   ctx.fillStyle = f.ch.bannerCol;

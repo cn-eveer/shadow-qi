@@ -270,3 +270,13 @@ const GUARD_DECL = { kappa: /^Shell Slam$/, alchemist: /^(Elbow Drive|Stone Swee
     if (r === 'block' && re && re.test(mv.label || '') && d && d.state === 'blockstun' && typeof mv.blockAdv === 'number' && !(h && h.proj)) {
       const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf); d.stun = Math.max(1, left + mv.blockAdv + (GUARD_DECL_FIX[a.key] || 0)); }
     return r; }; }
+
+// A super used late in a combo: an opponent who is still in the air is kept in the air (before the first blow lands, and between the blows) so the whole super connects. Otherwise they could land and lie down mid-super, and the rest of the hits would miss.
+{ const baseHit = applyHit; applyHit = function (a, d, h) { const r = baseHit.apply(this, arguments); if (a && a.move && a.move.super && r === 'hit') a.sLastHit = game.frame; return r; };
+  const base = update; update = function (f, o, inp) {
+    const mv = f && f.state === 'attack' && f.move;
+    if (mv && mv.super && !mv.kTackle && o && o.state === 'knock') {
+      if (o.y > 4 && !f.hitConnected && f.mf <= (mv.startup || 0) + 8) { if (mv.sHoldY == null) mv.sHoldY = o.y; o.y = mv.sHoldY; o.vy = 0; } // (the first blow: they wait for it)
+      else if (f.sLastHit != null && game.frame - f.sLastHit <= 26 && o.vy <= 0 && o.y < 5) { o.y = 5; o.vy = 0; } // (between blows: they do not touch the ground)
+    }
+    return base.apply(this, arguments); }; }
