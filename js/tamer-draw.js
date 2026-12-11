@@ -6,9 +6,10 @@
 const URU_DEF = CHARS.tamer.colors;
 const urPal = (C, def) => new Proxy({}, { get: (_, k) => { const v = C[k]; return typeof v === 'string' ? v : def[k]; } });
 // which friend (and what stage) a move shows: id → [kind, startup-lead, how long it stays after the blow]
-const UR_FRIEND = { urEagle: 'eagle', urSaber: 'saber', urMammoth: 'mammoth', urDrop: 'eagle', urHawk: 'eagle', urSpin: 'eagleAir', urLow: 'saberLow', urCharge: 'mammoth', urParry: 'mammothGuard', urCounter: 'mammoth', urBackThrust: 'mammoth', urTackle: 'mammothTackle', urLv1: 'herd', urLv2: 'all', urLv3: 'all', urLv2Air: 'eagleSuper', urLv3Air: 'eagleSuper' };
+const UR_FRIEND = { urEagle: 'eagle', urSaber: 'saber', urMammoth: 'mammoth', urDrop: 'eagle', urHawk: 'eagleAir', urSpin: 'eagleAir', urLow: 'saberLow', urCharge: 'mammoth', urParry: 'mammothGuard', urCounter: 'mammoth', urBackThrust: 'mammoth', urTackle: 'mammothTackle', urLv1: 'herd', urLv2: 'all', urLv3: 'all', urLv2Air: 'eagleSuper', urLv3Air: 'eagleSuper' };
 const UR_ANIM = { urCharge: 'charge', urTackle: 'charge', urParry: 'guard', urCounter: 'counter', urBackThrust: 'stomp', urMammoth: 'sweep' }; // (how the mammoth moves for each of his moves)
-const UR_POSE_FRIEND = { urRK: 'tiger', urRdK: 'tiger', urCall: 'eagle', urHowl: 'eagle', urRLean: 'mam:thrust', urRSlam: 'mam:stomp', urRSweep: 'mam:sweep', urRUp: 'mam:upper', urRCharge: 'mam:charge', urRRear: 'mam:stomp', urSup: 'herd', urPower: 'herd' }; // (in a super: which friend the pose being played belongs to)
+const UR_POSE_FRIEND = { urRK: 'tiger', urRdK: 'tiger', urRKW: 'tiger', urCall: 'eagle', urHowl: 'eagle', urCallW: 'eagle', urHowlW: 'eagle', urRLean: 'mam:thrust', urRLeanW: 'mam:thrust', urRSlam: 'mam:stomp', urRRear: 'mam:stomp', urRSweep: 'mam:sweep', urRSweepW: 'mam:sweep', urRUp: 'mam:upper', urRUpW: 'mam:upper', urRCharge: 'mam:charge', urRChargeW: 'mam:charge', urSup: 'herd', urPower: 'herd', urSupW: 'herd' }; // (in a super: which friend the pose being played belongs to)
+const UR_WINDPOSE = n => /W$|Rear$/.test(n || ''); // (in a super: which friend the pose being played belongs to)
 
 /* ---- the three friends, in the fighter's model space (x forward, y up from the hip; fl = the floor's y) ---- */
 function urTaper(pts, w0, w1, col) { // a tapering limb: round-capped segments from w0 to w1 along the points
@@ -37,12 +38,27 @@ function urEagle(c, x, y, k, wing, sc, perch, dirn) { // Sora, a sea eagle in fl
   wingAt(a1, 0, lite, mid);                                                                                             // near wing
   ctx.restore();
 }
+let UR_SABM = '';   // how Garu strikes: swipe (rears up, paw cuts down) · rake (two quick cuts) · bite (low, jaws wide) · dash (full stride) · pounce (leap, nose down)
+function urSabFX(M, k) { // the marks his blow leaves
+  if (!M || k < 0.45 || k > 1.5) return; const a = Math.max(0, 1 - Math.abs(k - 0.8) * 1.6); ctx.save(); ctx.lineCap = 'round'; ctx.globalAlpha = a;
+  if (M === 'swipe' || M === 'rake') { ctx.strokeStyle = '#fff3c4'; for (let i = 0; i < 3; i++) { ctx.lineWidth = 3.4 - i * 0.7; ctx.beginPath(); ctx.arc(70, 46 - i * 9, 46 + i * 4, -0.1 - i * 0.12, 1.2 - i * 0.1); ctx.stroke(); } }
+  else if (M === 'bite') { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.4; for (let i = 0; i < 6; i++) { const an = i * 1.05, r0 = 10, r1 = 20 + (i % 2) * 8; ctx.beginPath(); ctx.moveTo(86 + Math.cos(an) * r0, 24 + Math.sin(an) * r0); ctx.lineTo(86 + Math.cos(an) * r1, 24 + Math.sin(an) * r1); ctx.stroke(); } }
+  else if (M === 'dash') { ctx.strokeStyle = '#f0e2c0'; ctx.lineWidth = 2.4; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-60 - i * 14, 12 + i * 10); ctx.lineTo(-100 - i * 14, 12 + i * 10); ctx.stroke(); } }
+  else if (M === 'pounce') { ctx.strokeStyle = '#ffe9a8'; ctx.lineWidth = 3; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(78 + i * 7, 52 - i * 4); ctx.lineTo(112 + i * 7, 22 - i * 4); ctx.stroke(); } }
+  ctx.restore(); }
 function urSaber(c, x, fl, k, air, sc, arc) { // Garu, a sabre-toothed tiger (Smilodon): heavy shoulders, a sloping back, a stub tail, bear-thick forelegs and two long ivory fangs
   const t = globalT, pn = Math.min(1, Math.max(0, k)), atk = k > 0 && k < 1.6, y = fl + air + Math.sin(Math.PI * pn) * (arc === undefined ? 44 : arc), moving = atk || UR_WALK > 0.25, ph = t * 0.45, amp = atk ? 1 : moving ? 0.5 : 0.07;
-  ctx.save(); ctx.translate(x, y); ctx.scale(sc || 1, sc || 1); ctx.rotate(atk && k > 0.55 ? 0.26 : -0.03);
+  const M = atk ? UR_SABM : '';
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc || 1, sc || 1);
+  if (M === 'swipe' || M === 'rake') ctx.rotate(-0.3 + 0.1 * pn); else if (M === 'bite') { ctx.translate(0, -9); ctx.rotate(-0.16 + (pn > 0.6 ? 0.1 : 0)); } else if (M === 'dash') { ctx.scale(1.1, 0.94); ctx.rotate(-0.05); } else if (M === 'pounce') ctx.rotate(0.38 - 0.74 * pn); else ctx.rotate(atk && k > 0.55 ? 0.26 : -0.03);
   const fur = '#d99a45', furL = '#f0d6a0', furD = '#7b4a1c', stripe = '#3b2110', ivory = '#f8f1dc';
   const leg = (jx, jy, off, far, front) => { // a leg: a shoulder/hip joint, a knee that bends, a paw
-    const sw = atk ? (front ? 1 : -1) * 0.9 : Math.sin(ph + off) * amp, fx = jx + sw * 15 + (front ? 2 : -3), lift = atk ? (front ? 16 : 4) : Math.max(0, Math.cos(ph + off)) * 5 * amp * 2, fy = lift + 2;
+    let sw = atk ? (front ? 1 : -1) * 0.9 : Math.sin(ph + off) * amp, fx = jx + sw * 15 + (front ? 2 : -3), lift = atk ? (front ? 16 : 4) : Math.max(0, Math.cos(ph + off)) * 5 * amp * 2;
+    if (M === 'swipe' || M === 'rake') { if (front) { const q2 = M === 'rake' ? Math.abs(Math.sin(pn * Math.PI * 2)) : Math.min(1, Math.max(0, (pn - 0.3) / 0.45)); fx = jx + 4 + 30 * q2 - (far ? 6 : 0); lift = 34 * (1 - q2) + 6 - (far ? 8 : 0); } else { fx = jx + (far ? -8 : 0); lift = 0; } }
+    else if (M === 'bite') { fx = jx + (front ? 12 : -10); lift = front ? 2 : 0; }
+    else if (M === 'dash') { sw = Math.sin(t * 1.15 + off) * 1.2; fx = jx + sw * 22 + (front ? 4 : -3); lift = Math.max(0, Math.cos(t * 1.15 + off)) * 15; }
+    else if (M === 'pounce') { fx = jx + (front ? 32 : -26) + (far ? -4 : 0); lift = front ? 22 : 12; }
+    const fy = lift + 2;
     const kx = (jx + fx) / 2 + (front ? 3 : -7), ky = (jy + fy) / 2 + (front ? 0 : 4), col = far ? furD : fur;
     urTaper([[jx, jy], [kx, ky], [fx, fy + 3]], front ? 14 : 13, front ? 10 : 8, col);
     ctx.fillStyle = far ? '#5a3414' : '#a8702f'; ctx.beginPath(); ctx.ellipse(fx + 3, fy, 8, 4.6, 0, 0, Math.PI * 2); ctx.fill();
@@ -62,7 +78,7 @@ function urSaber(c, x, fl, k, air, sc, arc) { // Garu, a sabre-toothed tiger (Sm
   ctx.fillStyle = fur; ctx.beginPath(); ctx.moveTo(-9, 11); ctx.quadraticCurveTo(-18, 6, -17, -2); ctx.lineTo(-7, 4); ctx.closePath(); ctx.fill();   // cheek ruff
   ctx.fillStyle = furL; ctx.beginPath(); ctx.ellipse(13, -4, 13, 9.4, -0.08, 0, Math.PI * 2); ctx.fill();                                           // muzzle
   ctx.fillStyle = '#4a2c1a'; ctx.beginPath(); ctx.moveTo(22, 1); ctx.quadraticCurveTo(26, 1, 25, -4); ctx.quadraticCurveTo(21, -5, 20, -1); ctx.closePath(); ctx.fill(); // nose
-  const jaw = atk ? 11 : 4; ctx.fillStyle = '#7a2e2a'; ctx.beginPath(); ctx.moveTo(4, -8); ctx.lineTo(22, -8 - jaw * 0.3); ctx.lineTo(18, -9 - jaw); ctx.quadraticCurveTo(8, -10 - jaw * 0.6, 2, -9); ctx.closePath(); ctx.fill(); // open mouth
+  const jaw = M === 'bite' ? (pn < 0.55 ? 17 : pn < 0.8 ? 3 : 8) : atk ? 11 : 4; ctx.fillStyle = '#7a2e2a'; ctx.beginPath(); ctx.moveTo(4, -8); ctx.lineTo(22, -8 - jaw * 0.3); ctx.lineTo(18, -9 - jaw); ctx.quadraticCurveTo(8, -10 - jaw * 0.6, 2, -9); ctx.closePath(); ctx.fill(); // open mouth
   ctx.fillStyle = furL; ctx.beginPath(); ctx.moveTo(2, -8); ctx.quadraticCurveTo(10, -9 - jaw, 19, -9 - jaw); ctx.lineTo(18, -11 - jaw); ctx.quadraticCurveTo(8, -12 - jaw * 0.6, 1, -11); ctx.closePath(); ctx.fill(); // lower jaw
   ctx.fillStyle = ivory; ctx.beginPath(); ctx.moveTo(15, -6); ctx.quadraticCurveTo(17, -17, 15.5, -26 - jaw * 0.2); ctx.quadraticCurveTo(21, -17, 21, -6); ctx.closePath(); ctx.fill();           // the great sabre fang
   ctx.beginPath(); ctx.moveTo(6, -6); ctx.quadraticCurveTo(7, -14, 5.6, -21 - jaw * 0.2); ctx.quadraticCurveTo(11, -14, 11, -6); ctx.closePath(); ctx.fill();                               // the far fang
@@ -71,7 +87,7 @@ function urSaber(c, x, fl, k, air, sc, arc) { // Garu, a sabre-toothed tiger (Sm
   ctx.fillStyle = '#ffd54a'; ctx.beginPath(); ctx.ellipse(8, 3.6, 3.8, 3, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#1a1008'; ctx.beginPath(); ctx.ellipse(9, 3.6, 1, 2.6, 0, 0, Math.PI * 2); ctx.fill(); // amber eye with a slit pupil
   ctx.strokeStyle = stripe; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(3, 8.6); ctx.lineTo(13, 6); ctx.stroke();                                // brow
   ctx.lineWidth = 2.2; for (const [a, b, c2, d] of [[-8, 4, -1, -2], [-9, 8, -2, 3], [-3, 12, 3, 7]]) { ctx.beginPath(); ctx.moveTo(a, b); ctx.quadraticCurveTo((a + c2) / 2, (b + d) / 2 - 2, c2, d); ctx.stroke(); }   // cheek stripes
-  ctx.restore(); ctx.restore();
+  ctx.restore(); urSabFX(M, k); ctx.restore();
 }
 function urMammoth(c, x, fl, k, sweep, sc, walk, stomp, lunge, hr, shock) { // Don, a woolly mammoth: domed skull, shaggy skirt of hair, great curling tusks, a trunk, pillar legs; sweep (0..1) swings the tusks
   const t = globalT, s = sc || 1, wk = walk === undefined ? 1 : walk, bob = Math.sin(t * 0.3) * 1.6 * wk, sw = sweep || 0;
@@ -129,6 +145,9 @@ function urMountAnim(an, k, d) {
   else if (an === 'charge') { r.tilt = -0.07; r.lunge = 0.5; r.hr = -0.18; r.sw = 0.6; r.walk = 1; r.lift = Math.abs(Math.sin(globalT * 0.7)) * 3; }
   else if (an === 'stomp') { r.tilt = hit ? 0.28 * Math.max(0, 1 - d / 3) - 0.05 * Math.min(1, d / 6) * (1 - rel) : 0.28 * q; r.stomp = hit ? 0 : q; r.hr = hit ? 0 : 0.15 * q; r.shock = hit && d < 12 ? d / 12 : 0; }
   else if (an === 'sweep') { r.lunge = hit ? 0.6 * (1 - rel * 0.8) : -0.3 * q; r.hr = hit ? 0.1 : -0.12 * q; r.tilt = hit ? 0.06 * (1 - rel) : -0.05 * q; r.sw = hit ? Math.min(1, d / 5) : 0.15 * q; }
+  else if (an === 'gore') { r.lunge = hit ? 0.9 * (1 - rel * 0.6) : -0.3 * q; r.hr = hit ? 0.8 * (1 - rel * 0.8) : -0.34 * q; r.tilt = hit ? 0.1 * (1 - rel) : -0.06 * q; r.sw = hit ? 0.7 : 0.15 * q; r.lift = hit ? 4 * (1 - rel) : 0; }   // the head dips, hooks up and across
+  else if (an === 'gore2') { r.lunge = hit ? 1 - rel * 0.7 : -0.1 * q; r.hr = hit ? -0.4 * (1 - rel * 0.5) : 0.46 * q; r.tilt = hit ? 0.14 * (1 - rel) : 0.1 * q; r.sw = hit ? 0.9 : 0.2; r.stomp = hit ? 0.35 * (1 - rel) : 0; }   // the head thrown high, then brought down
+  else if (an === 'ram') { r.tilt = -0.14; r.lunge = 0.9; r.hr = -0.34; r.sw = 0.8; r.walk = 1; r.lift = Math.abs(Math.sin(globalT * 0.8)) * 2; }
   else if (an === 'guard') { r.tilt = 0.18; r.stomp = 0.5; r.lunge = -0.3; r.hr = 0.1; }
   else if (an === 'counter') { r.tilt = -0.08 * Math.min(1, Math.max(0, d) / 3) + 0.14 * (1 - Math.min(1, k)); r.lunge = hit ? 1 - rel * 0.8 : -0.3; r.sw = hit ? Math.min(1, d / 4) : 0; }
   else if (an === 'herd') { r.tilt = 0.22 * Math.sin(Math.PI * Math.min(1, k / 2)); r.stomp = 0.6 * Math.sin(Math.PI * Math.min(1, k / 2)); r.hr = 0.2; r.sw = 0.5; }
@@ -138,31 +157,41 @@ function urFriends(f, J, c) { // Garu in front of Don's forefeet, Sora circling 
   const S = urFriendStage(f) || { kind: '', k: 1, d: 0, mv: {}, su: 1, id: '' }, fl = Math.min(J.f1[1], J.f2[1]) - 4, air = f.y > 6, gl = air ? -(UR_HIP + f.y / 0.84) : fl, ease = urEase;
   let kd = S.kind, k = S.k, d = S.d, an = null;
   if (kd === 'all') { // a super: whichever friend the pose being played belongs to
-    const pn = urPoseName(f.pose) || f._urPN; if (pn !== f._urPN || f._urPT === undefined || f.mf < f._urPT) { f._urPN = pn; f._urPT = f.mf; }
-    const pf = UR_POSE_FRIEND[pn] || 'mam:charge', ft = f.mf - f._urPT; k = ft / 8; d = ft - 8;
+    const H = f.move && f.move.kHits, hi = Math.min(f._urHi || 0, H ? H.length - 1 : 0), hh = H && H[hi], pn = hh ? hh.pose : 'urRCharge', pf = UR_POSE_FRIEND[pn] || 'mam:charge', hs = f._urHs || 0, su = hh ? hh.su : 8;
+    k = Math.min(1, Math.max(0, (f.mf - hs) / Math.max(4, su - hs))); d = f.mf - su; f._urPN = pn; f._urPF = pf; const ft = 0;
     if (pf === 'tiger') kd = 'saber'; else if (pf === 'eagle') kd = 'eagle'; else if (pf === 'herd') { kd = 'herd'; } else { kd = 'mammoth'; an = pf.slice(4); }
   }
   const lying = urLying(f.pose ? J : J), mvx = Math.abs(f.vx || 0);
-  if (!an) an = kd === 'mammoth' || kd === 'mammothTackle' || kd === 'mammothGuard' ? (UR_ANIM[S.id] || (S.crouch ? 'upper' : 'thrust')) : kd === 'herd' ? 'herd' : null;
-  if (kd === 'mammothTackle') an = 'charge'; if (kd === 'mammothGuard') an = 'guard';
+  if (!an) { const lb = (S.mv && S.mv.label) || ''; an = kd === 'mammoth' || kd === 'mammothTackle' || kd === 'mammothGuard' ? (UR_ANIM[S.id] || (/Return/.test(lb) ? 'gore2' : /Gore/.test(lb) ? 'gore' : S.crouch ? 'upper' : 'thrust')) : kd === 'herd' ? 'herd' : null; }
+  if (kd === 'mammothTackle') an = 'ram'; if (kd === 'mammothGuard') an = 'guard';
   const leave = Math.max(0, (d - 14) / 14), fade = 1 - Math.min(1, leave);
-  const tigerOn = kd === 'saber' || kd === 'saberLow', eagleOn = kd === 'eagle' || kd === 'eagleAir' || kd === 'eagleSuper', mamOn = !!an && kd !== 'herd', herd = kd === 'herd';
+  const tigerOn = kd === 'saber' || kd === 'saberLow', carryP = kd === 'eagleAir' && !S.id ? Math.sin(Math.PI * Math.min(1, Math.max(0, k))) : 0, eagleOn = kd === 'eagle' || (kd === 'eagleAir' && !!S.id) || kd === 'eagleSuper', mamOn = !!an && kd !== 'herd', herd = kd === 'herd';
   UR_WALK = Math.min(1, mvx / 2.2); UR_SW = 0; UR_LIFT = 0; UR_STOMP = 0; UR_TILT = 0; UR_LUNGE = 0; UR_HR = 0; UR_SHOCK = 0; UR_EAGLE_BUSY = eagleOn; UR_TIGER_BUSY = tigerOn; UR_TIGER_ROAR = herd;
   if (an && !air) { const m = urMountAnim(an, k, d); UR_TILT = m.tilt; UR_SW = m.sw; UR_LIFT = m.lift; UR_STOMP = m.stomp; UR_LUNGE = m.lunge; UR_HR = m.hr; UR_SHOCK = m.shock; if (m.walk !== undefined) UR_WALK = m.walk; }
   // Garu: in front of the forefeet; in a move he springs forward (a pounce: high arc; a bite at the floor: low)
-  if (tigerOn) { ctx.save(); ctx.globalAlpha = Math.max(0, fade); const low = kd === 'saberLow', arc = low ? (S.crouch || S.id === 'urLow' ? 4 : 16) : 44;
-    if (low) { const q = Math.min(1, k * 1.15); urSaber(c, -108 + ease(q) * 215 + (d > 0 ? Math.min(16, d * 3) : 0), gl, q, 0, 1.25, arc); } else { const q = Math.min(1, k), x = -150 + ease(q) * 250 + (d > 0 ? Math.min(30, d * 4) : 0); urSaber(c, x, gl, q, 0, 1.25, arc); } ctx.restore(); }
+  if (tigerOn) { ctx.save(); ctx.globalAlpha = Math.max(0, fade); const low = kd === 'saberLow', lab = (S.mv && S.mv.label) || '', all = S.kind === 'all';
+    UR_SABM = all ? ['swipe', 'pounce', 'rake', 'bite'][(f._urHi || 0) % 4] : S.id === 'urLow' ? 'dash' : S.id === 'urSaber' ? 'pounce' : /Rake/.test(lab) ? 'rake' : S.crouch ? 'bite' : 'swipe';
+    const arc = low ? (UR_SABM === 'bite' || UR_SABM === 'dash' ? 4 : 10) : UR_SABM === 'swipe' || UR_SABM === 'rake' || UR_SABM === 'bite' ? 12 : 44, sx0 = UR_SABM === 'dash' ? -108 : -34, sx1 = UR_SABM === 'dash' ? 107 : UR_SABM === 'bite' ? 78 : UR_SABM === 'pounce' ? 100 : 40;
+    if (UR_SABM !== 'pounce' && UR_SABM !== 'dash') { const q = Math.min(1, k * 1.15); urSaber(c, sx0 + ease(q) * (sx1 - sx0) + (d > 0 ? Math.min(10, d * 2) : 0), gl, q, 0, 1.25, arc); }
+    else if (low) { const q = Math.min(1, k * 1.15); urSaber(c, sx0 + ease(q) * (sx1 - sx0) + (d > 0 ? Math.min(16, d * 3) : 0), gl, q, 0, 1.25, arc); } else { const q = Math.min(1, k), x = -150 + ease(q) * 250 + (d > 0 ? Math.min(30, d * 4) : 0); urSaber(c, x, gl, q, 0, 1.25, arc); } ctx.restore(); }
   // Sora: circles; a call brings him down on the target; carries him when he jumps
   if (eagleOn) { ctx.save(); ctx.globalAlpha = Math.max(0, kd === 'eagleSuper' ? 1 : fade);
-    if (kd === 'eagleAir') { const q = ease(k * 1.2); urEagle(c, -30 + q * 130, 70 - q * 62, Math.min(1, q), 0); }
-    else if (kd === 'eagleSuper') { const ph = (f.mf % 26) / 26, q = ease(ph); urEagle(c, -30 + q * 150, 92 - q * 64, Math.min(1, q), 0); }
-    else { const q = ease(k), x = -60 + q * 140, y = fl + 240 - q * 120 + (d > 0 ? -Math.min(20, d * 3) : 0); urEagle(c, x, y, Math.min(1, q), 0); } ctx.restore(); }
-  else if (air || lying) { const hy = J.head ? J.head[1] : 90, ph = globalT * 0.5, by = hy + 44 + Math.sin(ph) * 4; seg([-2, by - 10], [J.sh[0] - 7, J.sh[1] + 6], 2.6, '#e8a82a'); seg([4, by - 10], [J.sh[0] + 7, J.sh[1] + 6], 2.6, '#e8a82a'); urEagle(c, 0, by, 0.3, ph, 1.5); }
+    if (kd === 'eagleAir') { const q = ease(k * 1.2), lab = (S.mv && S.mv.label) || '', ai = S.id;
+      if (ai === 'urSpin') { const a = k * 5.2; urEagle(c, Math.cos(a) * 70 + 30, 40 + Math.sin(a) * 34, 0.6, 0, 1.1, false, Math.sin(a) >= 0 ? 1 : -1); }                       // circles him as he spins
+      else if (ai === 'urHawk') urEagle(c, 50 + q * 70, 40 - q * 90, Math.min(1, q), 0);                                                                                   // leads the dive
+      else if (/Plunging/.test(lab)) urEagle(c, -8, 110 - q * 50, 0.8, 0, 1.1);                                                                                              // tucked, falling with him
+      else if (/Sweep/.test(lab)) urEagle(c, -70 + q * 190, 56 - q * 20, Math.min(1, q), 0);                                                                               // across the sweep
+      else if (/Butt/.test(lab)) urEagle(c, 56, 18 + q * 14, Math.min(1, q), 0, 1.1, false, 1);
+      else urEagle(c, -30 + q * 130, 70 - q * 62, Math.min(1, q), 0); }
+    else if (kd === 'eagleSuper') { const ph = (f.mf % 12) / 12, q = ease(ph); urEagle(c, -30 + q * 150, 92 - q * 64, Math.min(1, q), 0); }
+    else if (S.id === 'urDrop') { const q = ease(k), x = 40 + q * 55, y = fl + 430 - q * 380 + (d > 0 ? Math.min(40, d * 5) : 0); urEagle(c, x, y, Math.min(1, q), 0); }          // the stoop: straight down on the target
+    else { const q = ease(k), x = -120 + q * 215, y = fl + 300 - q * 245 + (d > 0 ? Math.min(50, d * 5) : 0); urEagle(c, x, y, Math.min(1, q), 0); } ctx.restore(); }  // the strike: a long diagonal dive from behind
+  else if (air || lying) { const hy = J.head ? J.head[1] : 90, ph = globalT * 0.5, by = hy + 44 + Math.sin(ph) * 4; seg([-2, by - 10], [J.sh[0] - 7, J.sh[1] + 6], 2.6, '#e8a82a'); seg([4, by - 10], [J.sh[0] + 7, J.sh[1] + 6], 2.6, '#e8a82a'); urEagle(c, 16 * carryP, by + 6 * carryP, 0.3 + 0.7 * carryP, ph, 1.5 + 0.25 * carryP); }
   else { const ot = globalT * (herd ? 0.07 : 0.03), hy = (J.head ? J.head[1] : 90) + 54 + 52; urEagle(c, 30 + Math.sin(ot) * 100, hy + Math.sin(globalT * 0.07) * 12 + (herd ? 14 : 0), herd ? 0.1 : 0, 0, herd ? 1.4 : 1.1, false, Math.cos(ot) >= 0 ? 1 : -1); }   // Sora circles over the pair, always on the wing
 }
 function urMount(f, J, c, ride) { // he rides the mammoth Don: it stands on the floor, he sits on its back (the body is drawn 'ride' higher); Sora perches on its brow
   if (urLying(J)) return; const air = f.y > 6, fl = Math.min(J.f1[1], J.f2[1]) - 4 - ride, gl = air ? -(UR_HIP + f.y / 0.84) : fl;
-  ctx.save(); ctx.translate(0, -ride); const g0 = air ? gl : fl + ride; urMammoth(c, -26, g0 + UR_LIFT, 1, UR_SW, 0.8, UR_WALK, UR_STOMP, UR_LUNGE, UR_HR, UR_SHOCK); if (!UR_TIGER_BUSY) { ctx.save(); if (UR_TILT && !air) { const px = -63; ctx.translate(px, g0); ctx.rotate(-UR_TILT); ctx.translate(-px, -g0); } urSaber(c, -34, g0 - 2, UR_TIGER_ROAR ? 0.01 : 0, 0, 1.25, 0); ctx.restore(); } ctx.restore();
+  ctx.save(); ctx.translate(0, -ride); const g0 = air ? gl : fl + ride; if (air && f._urAir && f._urAnchor !== undefined) { const dsg = f.facing * (typeof tailSxOf === 'function' && tailSxOf(f) < 0 ? -1 : 1); ctx.translate(Math.max(-320, Math.min(320, (f._urAnchor - f.x) * dsg / 0.84)), 0); } urMammoth(c, -26, g0 + UR_LIFT, 1, UR_SW, 0.8, UR_WALK, UR_STOMP, UR_LUNGE, UR_HR, UR_SHOCK); if (!UR_TIGER_BUSY) { ctx.save(); if (UR_TILT && !air) { const px = -63; ctx.translate(px, g0); ctx.rotate(-UR_TILT); ctx.translate(-px, -g0); } urSaber(c, -34, g0 - 2, UR_TIGER_ROAR ? 0.01 : 0, 0, 1.25, 0); ctx.restore(); } ctx.restore();
 }
 
 /* ---- his body and spear ---- */
@@ -173,7 +202,7 @@ function drawTamer(J, C0, o) {
   const thrown = f && f.state === 'attack' && f.move && f.move.id === 'urThrow' && (f.mf || 0) > (f.move.startup || 0);
   const bootF = (k, fo) => { seg(k, fo, 11, c.furB); seg(mid(k, fo, 0.55), fo, 14, c.fur); foot(k, fo, 9, 6, c.shoe); for (let i = 0; i < 3; i++) { const q = mid(k, fo, 0.5 + i * 0.12); seg([q[0] - 5, q[1]], [q[0] + 5, q[1] - 1.4], 2, sh(c.fur, 24)); } };
   const spear = () => { // the shaft runs through both hands; a leaf of stone lashed on with sinew at the front end
-    if (thrown || o.flash && false) return; let d = unit(J.h2, J.h1); if (Math.hypot(J.h1[0] - J.h2[0], J.h1[1] - J.h2[1]) < 6) d = [1, 0]; const ahead = 74, behind = 52, b = [J.h2[0] - d[0] * behind, J.h2[1] - d[1] * behind], tip0 = [J.h1[0] + d[0] * ahead, J.h1[1] + d[1] * ahead], nn = [-d[1], d[0]];
+    if (thrown || o.flash && false) return; let d = unit(J.h2, J.h1); if (Math.hypot(J.h1[0] - J.h2[0], J.h1[1] - J.h2[1]) < 6) d = [1, 0]; const pz = f && f.pose, hasSp = pz && typeof pz.sp === 'number'; if (hasSp) { const a = pz.sp * Math.PI / 180; d = [Math.cos(a), Math.sin(a)]; } const sl = hasSp ? (pz.sl || 0) : 0, ahead = 74 + sl, behind = 52 - sl, b = [J.h2[0] - d[0] * behind, J.h2[1] - d[1] * behind], tip0 = [J.h1[0] + d[0] * ahead, J.h1[1] + d[1] * ahead], nn = [-d[1], d[0]];
     seg(b, tip0, 5, c.shaft); seg(mid(b, tip0, 0.04), mid(b, tip0, 0.96), 1.5, sh(c.shaft, 36)); for (let i = 0; i < 3; i++) seg(up2(J.h1, d, 6 + i * 6, -3), up2(J.h1, d, 8 + i * 6, 3), 1.4, c.bone); // grip wraps
     dot(b, 3.2, c.bone); const bs = tip0, tp = [tip0[0] + d[0] * 26, tip0[1] + d[1] * 26]; ctx.fillStyle = c.stone; ctx.beginPath(); ctx.moveTo(bs[0] - nn[0] * 4.4, bs[1] - nn[1] * 4.4); ctx.lineTo(bs[0] + d[0] * 9 - nn[0] * 7, bs[1] + d[1] * 9 - nn[1] * 7); ctx.lineTo(tp[0], tp[1]); ctx.lineTo(bs[0] + d[0] * 9 + nn[0] * 7, bs[1] + d[1] * 9 + nn[1] * 7); ctx.lineTo(bs[0] + nn[0] * 4.4, bs[1] + nn[1] * 4.4); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = sh(c.stone, 50); ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(bs[0] + d[0] * 2, bs[1] + d[1] * 2); ctx.lineTo(tp[0] - d[0] * 2, tp[1] - d[1] * 2); ctx.stroke(); seg(up2(bs, d, -2, -4.4), up2(bs, d, -2, 4.4), 2.6, '#a8844a'); // lashing

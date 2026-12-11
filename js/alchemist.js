@@ -531,6 +531,7 @@ function gemGlow(p, col, r, t) { const g = ctx.createRadialGradient(p[0], p[1], 
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p[0], p[1], r * 2.6, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = `rgba(255,255,255,.9)`; ctx.beginPath(); ctx.arc(p[0], p[1], r * 0.55, 0, Math.PI * 2); ctx.fill(); }
 function drawAlchemist(J, C, o) {
   const t = globalT, td = J.td, n = [td[1], -td[0]], fx = !o.tint && !o.flash, A = o.tint ? 0 : o.armor || 0, pal = GOLEM_PALS[o.alt ? 1 : 0];
+  if (A && A !== 'skin' && A >= 4) C = { ...C, coat: pal.dark, coatB: pal.line, shirt: pal.dark }; // (with the golem armour on, the white coat turns to dark stone-grey cloth: it never shows over the stone)
   const add = (a, b, k) => [a[0] + b[0] * k, a[1] + b[1] * k], has = i => A === 'skin' ? (i === 5 || i === 7 || i === 8) : A > i; // (the stone skin: just the cuirass, vambraces and gauntlets)
   seg(J.hip, J.k2, 10, C.pantsB); seg(J.k2, J.f2, 9, C.pantsB); foot(J.k2, J.f2, 8.5, 6.5, C.shoe);
   seg(J.hip, J.k1, 10, C.pants); seg(J.k1, J.f1, 9, C.pants); foot(J.k1, J.f1, 9, 6.5, C.shoe);

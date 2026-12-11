@@ -19,7 +19,9 @@ SPEC_POWER.tamer = { t: 600 }; SPEC_POWER_POSE.tamer = 'urPower';
     }
     return r;
   }; }
-{ const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (mv && urNew(f)) { mv.drawFX = null; mv.kRot = null; } return mv; }; }
+{ const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (mv && urNew(f)) { mv.drawFX = null; mv.kRot = null;
+    if (mv.kHits && mv.kHits.length > 3) { const of = mv.onFrame; mv.onFrame = (f2, o2, mf) => { if (of) of(f2, o2, mf); const H = mv.kHits; let i = 0; while (i < H.length - 1 && mf > H[i].su + (H[i].act || 4)) i++; f2._urHi = i; f2._urHs = i ? H[i - 1].su + (H[i - 1].act || 4) : 0; }; } }   // (which blow of a super is being played: the friend that makes it follows)
+  return mv; }; }
 { const base = kuroSeqPose; kuroSeqPose = function (f, mf, mv) {
     if (urNew(f) && mv && mv.kSeq && mv.kSeq.tackle && mv.kHits) { const first = mv.kHits[0].su - 1; if (mf < first - 6) return mf <= 4 ? lerpPose(f.prevPose || POSES.urTkGo, POSES.urTkGo, ease(mf / 4)) : POSES.urTkGo; }
     return base.apply(this, arguments);
@@ -87,3 +89,15 @@ const urMounted = f => f && f.key === 'tamer' && f.y <= 6 && !['knock', 'down', 
 /* ---- balance: the mammoth makes him a big target (hurt boxes cover Don's whole body), so he starts each round with extra green health on top of the normal bar: it is taken first, and once it is gone he is the same as everyone ---- */
 const UR_GREEN = 200;
 { const base = resetFighter; resetFighter = function (f) { const r = base.apply(this, arguments); f.greenHp = f.key === 'tamer' ? UR_GREEN : 0; f.greenFlash = 0; return r; }; }
+
+/* ---- Don stays where he was when Uru leaves him in the air: Sora carries Uru; after the landing Uru returns to the spot ---- */
+{ const base = step; step = function () { const r = base.apply(this, arguments);
+  try { for (const f of (typeof fighters !== 'undefined' ? fighters : [])) { if (!f || f.key !== 'tamer') continue;
+    const hurt = ['knock', 'down', 'getup', 'ko', 'hit', 'stun'].includes(f.state);
+    if (f.y > 6) { if (hurt || f._urAnchor === undefined) { f._urAir = false; f._urAnchor = f.x; f._urRet = 0; } else f._urAir = true; }
+    else if (hurt) { f._urAir = false; f._urAnchor = f.x; f._urRet = 0; }
+    else if (f._urAir) { f._urAir = false; if (Math.abs(f.x - f._urAnchor) > 280) f._urAnchor = f.x; else f._urRet = 50; }   // landed: walk back to Don
+    else if (f._urRet > 0 && ['land', 'stand', 'idle', 'walk', 'crouch'].includes(f.state) && !f.move) { const dx = f._urAnchor - f.x; f.x += Math.sign(dx) * Math.min(Math.abs(dx), 18); f._urRet--; if (Math.abs(dx) <= 18) f._urRet = 0; }
+    else if (f._urRet > 0 && (f.state === 'attack' || f.state === 'land' || f.state === 'stand')) f._urRet--;   // still recovering: wait
+    else { f._urRet = 0; f._urAnchor = f.x; } } } catch (e) {}
+  return r; }; }

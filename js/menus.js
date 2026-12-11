@@ -162,8 +162,8 @@ function showMenu() {
       ${pick('salary', 'Salaryman. Briefcase, necktie and the morning train; an angel and a devil ride his shoulders and answer his calls.', 'サラリーマン。カバンとネクタイ、そして満員電車。両肩の天使と悪魔が呼びかけに応える。')}
       ${pick('alchemist', 'Golem Doctor. U and I: his stone golem’s blows. J and K: his own stone-knuckle and glowing stones. Strung together, they fight as one.', 'ゴーレム博士。U・Iは石のゴーレムの攻撃、J・Kは博士自身の石拳と光る石。つなげて二人で一つの戦い方。')}
       ${pick('kagu', 'Wandering Samurai. A plain, formal swordsman of the Hitō style: eleven forms of katana and fire, and a burning blade (P + K).', '流浪の侍。質素で礼儀正しい緋灯流の剣士：刀と炎の十一の型、P+Kで刃が燃える。')}
-      ${pick('tamer', 'Beast Tamer. An Ice Age boy with a spear: an eagle, a sabre-toothed cat and a mammoth answer his calls.', '獣使いの少年。氷河期の少年が槍で戦い、大鷲、剣歯虎、マンモスが呼びかけに応える。')}
       ${pick('mirai', 'Gadget Girl. Steers in the air with jet boots, wind and shots from her arm gadgets.', 'ガジェット少女。ジェットブーツで空中を操作し、腕のガジェットから風や弾を放つ。')}
+      ${pick('tamer', 'Beast Tamer. An Ice Age boy with a spear: an eagle, a sabre-toothed cat and a mammoth answer his calls.', '獣使いの少年。氷河期の少年が槍で戦い、大鷲、剣歯虎、マンモスが呼びかけに応える。')}
     </div>
     <div class="pickinfo"><span><b>${nm(CHARS[c])}</b> ${blurbs[c]}</span><button class="ghost sm" data-act="moves">${L('Move list', '技表')}</button></div>
     </div>

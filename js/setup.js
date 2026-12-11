@@ -26,7 +26,7 @@ const PK = ['t','a1u','a1l','a2u','a2l','l1u','l1l','l2u','l2l'];
 //   pt — the hips turn the same way (a kick's hip chamber)
 // the third axis (toward the camera): tw / pt / hy turn the shoulders / hips / head about the spine in the world (+ = turned away from the camera, − = toward it; 0 = side-on, facing his opponent);
 // za1 za2 zl1 zl2: a limb pointing toward (+) or away from (−) the camera, in degrees: it shortens (foreshortening) and, near the camera, is drawn a little larger
-const XK = ['c', 'hd', 'tw', 'pt', 'hy', 'za1', 'za2', 'zl1', 'zl2'];
+const XK = ['c', 'hd', 'tw', 'pt', 'hy', 'za1', 'za2', 'zl1', 'zl2', 'sp', 'sl']; // (sp, sl: Uru's spear — its angle and how far it slides through the hands)
 const P = (...v) => { const o = {}; PK.forEach((k, i) => { o[k] = v[i]; }); return o; };
 const CL = [85, -15, 20, -90]; // crouch legs
 const POSES = {
