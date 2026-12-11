@@ -99,7 +99,7 @@ const hStone = (label, chain) => beat(label, 'hoThrow', null, { noSmear: true, w
   L.jk1 = throwing('Air Stone Volley', (f, o) => alchemistVolley(f, o, 0, 1), { startup: 7 });
   L.sk1 = beat('Golem Backhand', 'gAim', 'lowk'); // K: the golem's heavy backhand at head height (K no longer charges a volley: the great stone is ← → + K)
 }
-const GOLEM_LIFE = 1800, GOLEM_REBUILD = 300, GOLEM_HP = 600; // frames the golem lasts before it crumbles (thirty seconds) and takes to rebuild (five); its own health (1.7.2: 600, it was 250)
+const GOLEM_LIFE = 1800, GOLEM_REBUILD = 300, GOLEM_HP = 900; // frames the golem lasts before it crumbles (thirty seconds) and takes to rebuild (five); its own health (1.7.2: 600, it was 250)
 const STONE_REGEN = 90; // frames for a stone to come back (a second and a half)
 const GRAB_CD = 150; // frames after a hold lets go before the golem can grab again (no grab loops)
 const GOLEM_ESCAPE = 20; // frames the one held has to break the golem's grab (J + K)
@@ -703,10 +703,11 @@ function drawGolem(f) { // a stone golem, drawn in the world where it stands
   ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(0, 0, 38, 8, 0, 0, Math.PI * 2); ctx.fill();
   const rock = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.strokeStyle = pal.line; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(x, y, w, h, 5); ctx.fill(); ctx.stroke(); };
   const bob = g.spd > 0 ? Math.abs(Math.sin(g.ph * 6)) * 3 : Math.sin(t * 0.05) * 1.2;
-  rock(-24, -34 + Math.max(0, wk) * 6, 18, 34 - Math.max(0, wk) * 6, pal.dark); // legs
-  rock(6, -34 + Math.max(0, -wk) * 6, 18, 34 - Math.max(0, -wk) * 6, pal.body);
+  rock(-29, -34 + Math.max(0, wk) * 6, 23, 34 - Math.max(0, wk) * 6, pal.dark); // legs: thick stone pillars on broad stone feet
+  rock(6, -34 + Math.max(0, -wk) * 6, 23, 34 - Math.max(0, -wk) * 6, pal.body);
+  rock(-33, -8, 31, 8, pal.line); rock(3, -8, 31, 8, pal.dark);
   ctx.save(); ctx.translate(0, -34); ctx.rotate(lean); ctx.scale(1, squat); ctx.translate(0, 34); // the whole upper body sinks, leans and rises
-  const arm = (sx, sy, fx, fy, c) => { ctx.strokeStyle = pal.line; ctx.lineWidth = 19; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(fx, fy); ctx.stroke(); ctx.strokeStyle = c; ctx.lineWidth = 13; ctx.stroke(); ctx.fillStyle = c; ctx.strokeStyle = pal.line; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(fx, fy, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); };
+  const arm = (sx, sy, fx, fy, c) => { ctx.strokeStyle = pal.line; ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(fx, fy); ctx.stroke(); ctx.strokeStyle = c; ctx.lineWidth = 20; ctx.stroke(); ctx.strokeStyle = pal.line; ctx.lineWidth = 2; for (const q of [0.35, 0.62]) { const bx = sx + (fx - sx) * q, by = sy + (fy - sy) * q; ctx.beginPath(); ctx.moveTo(bx - 5, by - 7); ctx.lineTo(bx + 5, by + 7); ctx.stroke(); } /* (rock bands along the arm) */ ctx.fillStyle = c; ctx.strokeStyle = pal.line; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.roundRect(fx - 14, fy - 14, 28, 28, 7); ctx.fill(); ctx.stroke(); ctx.strokeStyle = pal.line; ctx.lineWidth = 1.6; for (const d of [-4, 4]) { ctx.beginPath(); ctx.moveTo(fx + d, fy - 10); ctx.lineTo(fx + d, fy - 3); ctx.stroke(); } /* (knuckle ridges) */ };
   const hand = (rest, two) => { if (g.hold) { const D = Math.abs(other(f).x - g.x) / 1.4; return [clamp(D - 6, 40, 110), -98]; } // (holding them: both arms stretch out to where they stand)
     if (!a) return rest; const [pull, fw] = GOLEM_ARMS[a.kind] || GOLEM_ARMS.lp, k = a.t, su = A.su, end = su + A.ac;
     if (A.leap) { const up = g.y > 0 && g.vy > -2 && !a.hit; return up ? pull : fw; } // (leaping: both fists raised over its head, then brought down)
@@ -720,18 +721,23 @@ function drawGolem(f) { // a stone golem, drawn in the world where it stands
   const farRest = [-42, -46 - bob], nearRest = [34, -48 - bob], useFar = a && a.alt && !twoHanded;
   const farH = twoHanded ? hand([-30, -50], true) : useFar ? hand(farRest) : farRest, nearH = cheer ? [34, -136 - bob + Math.sin(t * 0.15) * 3] : (a && !useFar) ? hand(nearRest) : nearRest;
   if (!useFar) arm(-30, -86 - bob, farH[0] - (twoHanded ? 8 : 0), farH[1], pal.dark);                       // the far arm
-  ctx.fillStyle = pal.body; ctx.strokeStyle = pal.line; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-30, -34 - bob); ctx.lineTo(30, -34 - bob); ctx.lineTo(38, -90 - bob); ctx.lineTo(-38, -90 - bob); ctx.closePath(); ctx.fill(); ctx.stroke(); // the body
+  ctx.fillStyle = pal.body; ctx.strokeStyle = pal.line; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-34, -34 - bob); ctx.lineTo(34, -34 - bob); ctx.lineTo(48, -92 - bob); ctx.lineTo(-48, -92 - bob); ctx.closePath(); ctx.fill(); ctx.stroke(); // the body: a broad block
+  ctx.fillStyle = pal.dark; ctx.strokeStyle = pal.line; ctx.lineWidth = 2.4; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 10, -40 - bob); ctx.lineTo(sd * 36, -44 - bob); ctx.lineTo(sd * 40, -58 - bob); ctx.lineTo(sd * 12, -54 - bob); ctx.closePath(); ctx.fill(); ctx.stroke(); } // stone ribs
+  ctx.fillStyle = pal.light; ctx.beginPath(); ctx.moveTo(-34, -80 - bob); ctx.lineTo(34, -80 - bob); ctx.lineTo(40, -92 - bob); ctx.lineTo(-40, -92 - bob); ctx.closePath(); ctx.fill(); ctx.stroke(); // a heavy collar
+  for (const sd of [-1, 1]) { ctx.fillStyle = pal.light; ctx.strokeStyle = pal.line; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(sd * 42 - 14, -106 - bob, 28, 26, 9); ctx.fill(); ctx.stroke(); ctx.fillStyle = pal.body; ctx.beginPath(); ctx.roundRect(sd * 42 - 8, -102 - bob, 16, 12, 5); ctx.fill(); } // boulder shoulders
   ctx.strokeStyle = pal.crack; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-14, -90 - bob); ctx.lineTo(-6, -66 - bob); ctx.lineTo(-16, -48 - bob); ctx.moveTo(18, -76 - bob); ctx.lineTo(10, -58 - bob); ctx.stroke(); // cracks
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; const pu = (0.7 + 0.3 * Math.sin(t * 0.1)) * Math.min(1.4, glow), rr = 18 * Math.min(2.4, glow), gg = ctx.createRadialGradient(0, -62 - bob, 1, 0, -62 - bob, rr); gg.addColorStop(0, `rgba(${glow > 1.5 ? pal.hot : pal.core},${Math.min(1, 0.9 * pu)})`); gg.addColorStop(1, `rgba(${pal.core},0)`); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, -62 - bob, rr, 0, Math.PI * 2); ctx.fill(); ctx.restore(); // the stone that moves it
-  rock(-15, -122 - bob, 30, 30, pal.head);                                                                    // the head
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(${pal.eye},.95)`; ctx.fillRect(1, -112 - bob, 6, 4); ctx.fillRect(9, -112 - bob, 5, 4); ctx.restore();
+  rock(-18, -128 - bob, 36, 38, pal.head);                                                                    // the head: big and square
+  rock(-20, -119 - bob, 40, 7, pal.dark); rock(-13, -97 - bob, 26, 8, pal.dark); // brow ridge and heavy jaw
+  ctx.strokeStyle = pal.crack; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(-8, -128 - bob); ctx.lineTo(-4, -121 - bob); ctx.moveTo(10, -128 - bob); ctx.lineTo(8, -122 - bob); ctx.stroke();
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(${pal.eye},.95)`; ctx.fillRect(1, -112 - bob, 7, 5); ctx.fillRect(10, -112 - bob, 6, 5); ctx.restore();
   if (useFar) arm(-30, -86 - bob, farH[0], farH[1], pal.light);                                               // (the other fist throws the second punch of a string)
   else arm(30, -86 - bob, nearH[0], nearH[1], pal.light);
   if (a && a.kind === 'shield') { ctx.save(); ctx.translate(nearH[0] + 12, nearH[1]); ctx.fillStyle = pal.dark; ctx.strokeStyle = pal.line; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(-9, -52, 20, 108, 6); ctx.fill(); ctx.stroke(); ctx.strokeStyle = pal.crack; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-4, -30); ctx.lineTo(4, -8); ctx.lineTo(-3, 18); ctx.stroke(); ctx.restore(); } // the slab of stone
   ctx.restore();
   ctx.restore();
   if (f.bare) return; // (a figure in the opening: no bars)
-  const w = 60, x = g.x - w / 2, y = GROUND - g.y - 178 * (g.crouch ? 0.85 : 1); ctx.fillStyle = 'rgba(8,8,20,.7)'; ctx.fillRect(x - 2, y - 2, w + 4, 10); // its health, and under it the time it has left
+  const w = 60, x = g.x - w / 2, y = GROUND - g.y - 196 * (g.crouch ? 0.85 : 1); ctx.fillStyle = 'rgba(8,8,20,.7)'; ctx.fillRect(x - 2, y - 2, w + 4, 10); // its health, and under it the time it has left
   ctx.fillStyle = g.hp / g.max > 0.35 ? '#d9a65a' : '#e06a4a'; ctx.fillRect(x, y, w * g.hp / g.max, 4); ctx.fillStyle = `rgba(${pal.glow},.85)`; ctx.fillRect(x, y + 5, w * g.life / GOLEM_LIFE, 2);
   if (g.flash > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(255,255,255,${0.12 * g.flash})`; ctx.fillRect(g.x - 50, GROUND - g.y - 170, 100, 170); ctx.restore(); }
 }
