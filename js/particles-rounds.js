@@ -152,6 +152,7 @@ function startMatch(training, watch, demo) {
   const p2 = game.demo ? DEMO_VS[p1] : game.p2Char; // sample combos always play against the same partner
   fighters = [makeFighter(p1, 0, game.demo ? new DemoCtrl() : game.watch ? new CPU() : new Human(MAPS.p1)), makeFighter(p2, 1, game.training ? new Dummy() : new CPU())];
   if (p1 === p2) fighters[1].alt = true; // mirror match: the second fighter wears the second palette
+  applyVariants(fighters, game.p1Var, game.p2Var); // (the colours picked on the select screen; a mirror match never has the same two)
   game.mode = 'fight'; game.paused = false;
   if (game.training) game.dummyMode = game.demo ? 'stand' : 'guard'; // training starts with the dummy guarding automatically
   updateTbar();

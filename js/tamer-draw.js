@@ -242,7 +242,7 @@ function urMount(f, J, c, ride) { // he rides the mammoth Don: it stands on the 
 
 /* ---- his body and spear ---- */
 function drawTamer(J, C0, o) {
-  const f = NF.cur, c = urPal(C0, URU_DEF); const cN = o.flash ? urPal((f && f.alt && CHARS.tamer.altColors) || CHARS.tamer.colors, URU_DEF) : c; UR_ALT = cN.animal === 'alt'; UR_POW = !!(f && f.kAwake > 0 && !o.ghost);   // (a hit-flash whitens the boy only: his friends keep their colours and never blink away)
+  const f = NF.cur, c = urPal(C0, URU_DEF); const cN = o.flash ? urPal((f && f.variant >= 2 && huePal(CHARS.tamer, f.variant)) || (f && f.alt && CHARS.tamer.altColors) || CHARS.tamer.colors, URU_DEF) : c; UR_ALT = cN.animal === 'alt'; UR_POW = !!(f && f.kAwake > 0 && !o.ghost);   // (a hit-flash whitens the boy only: his friends keep their colours and never blink away)
   const t = globalT, td = J.td, n = [td[1], -td[0]], sk = c.skin, sh = NF.shade;
   const up = (p, d, k) => [p[0] + td[0] * d + n[0] * k, p[1] + td[1] * d + n[1] * k];
   const unit = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; };

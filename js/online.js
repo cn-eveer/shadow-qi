@@ -74,7 +74,7 @@ function netReceive(msg) {
   if ((msg.t === 'in' || msg.t === 'ck' || msg.t === 'fix') && msg.mid !== NET.mid) return; // left over from the previous match
   switch (msg.t) {
     case 'hello': if (msg.v !== NETV) { netEnd(L('Your opponent is on a different version. Reload the page (Ctrl/Cmd + Shift + R) and try again.', '相手のバージョンが違います。ページを再読み込みして（Ctrl/Cmd + Shift + R）もう一度。')); break; }
-      NET.oppName = String(msg.name || '?').slice(0, 12); NET.oppChar = CHARS[msg.char] ? msg.char : 'ninja';
+      NET.oppName = String(msg.name || '?').slice(0, 12); NET.oppChar = CHARS[msg.char] ? msg.char : 'ninja'; NET.oppVar = (msg.col | 0) & 3;
       if (NET.host && !NET.on) { if (NET.mode && game.mode === 'online') { NET.rtts = []; for (let i = 0; i < 5; i++) setTimeout(() => netSend({ t: 'ping', at: performance.now() }), i * 70); /* (measure the line first: the delay comes from the best of five round trips) */ clearTimeout(NET.startT); NET.startT = setTimeout(() => { if (NET.host && !NET.on && NET.conn && NET.mode) netStartAsHost(); }, 420); } else netEnd(); } break;
     case 'busy': if (NET.mode !== 'random') netStatus(L('That player is already in a match.', 'その相手はすでに対戦中です。'), 'idle'); break; // (a random search just moves on)
     case 'start': netBegin(msg); break;
@@ -91,7 +91,7 @@ function netReceive(msg) {
 }
 function netStartAsHost() { // the host decides the seed and the input delay, then both games start together
   const rtt = (NET.rtts && NET.rtts.length ? Math.min(...NET.rtts) : NET.rtt) || 120, delay = clamp(Math.round(rtt / 2 / STEP) + 1, 2, 9); // (a frame less padding than before: the controls answer sooner; a stall is caught up quickly)
-  const cfg = { t: 'start', mid: (NET.mid || 0) + 1, seed: (Math.random() * 4294967296) >>> 0, chars: [game.p1Char, NET.oppChar], names: [NET.name, NET.oppName], delay };
+  const cfg = { t: 'start', mid: (NET.mid || 0) + 1, seed: (Math.random() * 4294967296) >>> 0, chars: [game.p1Char, NET.oppChar], names: [NET.name, NET.oppName], vars: [game.p1Var | 0, NET.oppVar | 0], delay };
   netSend(cfg); netBegin(cfg);
 }
 function netBegin(cfg) {
@@ -105,6 +105,7 @@ function netBegin(cfg) {
   fighters = [makeFighter(cfg.chars[0], 0, new NetHuman(0)), makeFighter(cfg.chars[1], 1, new NetHuman(1))];
   fighters.forEach((f, i) => { f.netName = cfg.names[i]; });
   if (cfg.chars[0] === cfg.chars[1]) fighters[1].alt = true; // mirror match: the right-hand player wears the second palette
+  applyVariants(fighters, (cfg.vars || [])[0] | 0, (cfg.vars || [])[1] | 0);
   game.mode = 'fight'; game.paused = false; game.netMenu = false; game.frame = 0;
   updateTbar(); ov.hidden = true; ov.innerHTML = '';
   startRound(1);
@@ -143,7 +144,7 @@ function netWire(conn) { // a connected opponent: say hello, listen for messages
     if (!NET.on && NET.waitMsg && NET.peer && !NET.peer.destroyed) { NET.conn = null; netStatus(NET.waitMsg, NET.mode === 'room' ? 'room' : 'wait'); return; } // (it fell through before the match started: still waiting in our slot or room)
     netEnd(L('The connection was closed.', '接続が切れました。'));
   });
-  const hello = () => { netSend({ t: 'hello', name: NET.name, char: game.p1Char, v: NETV }); netSend({ t: 'ping', at: performance.now() }); };
+  const hello = () => { netSend({ t: 'hello', name: NET.name, char: game.p1Char, col: game.p1Var | 0, v: NETV }); netSend({ t: 'ping', at: performance.now() }); };
   if (conn.open) hello(); else conn.on('open', hello);
 }
 function hostAs(id) { // try to take this id and wait for someone to connect; resolves true (taken by us), false (somebody else has this id) or 'error' (the matchmaking server couldn't be reached — NOT the same as "taken")
@@ -324,17 +325,18 @@ function showOnline(msg) { // the online lobby: username and fighter on the left
   ov.innerHTML = `<div class="selscr online ${ok ? 'confirmed' : ''} ${busy ? 'busy' : ''}">
     <button class="ghost sm sback" data-net="back">${L('‹ Back', '‹ 戻る')}</button>
     <div class="seltop"><div class="logo sm">${L('ONLINE BATTLE', 'オンライン対戦')}</div><div class="selask">${ok ? (busy ? L('Fighter locked while you wait', '待機中はキャラを変更できません') : L('Ready — find a match', '準備OK — 対戦相手を探そう')) : L('Choose your fighter', 'あなたのキャラクターを選んでください')}</div></div>
-    <div class="selmid"><div class="selgrid">${selGridHTML(c, ok)}</div>${ok ? `<button class="go selok" data-net="change" ${busy ? 'disabled' : ''}>${L('Change fighter', 'キャラを変更')}</button>` : `<button class="go selok" data-net="ok">OK</button>`}</div>
+    <div class="selmid"><div class="selgrid">${selGridHTML(c, ok)}</div>${ok ? '' : colorRowHTML(c, game.p1Var)}${ok ? `<button class="go selok" data-net="change" ${busy ? 'disabled' : ''}>${L('Change fighter', 'キャラを変更')}</button>` : `<button class="go selok" data-net="ok">OK</button>`}</div>
     ${selInfoHTML(c, 'L', !ok)}
     <div class="selright ${ok ? '' : 'off'}">${rightHTML}</div>
   </div>`;
   const nameEl = document.getElementById('netName'), titleEl = document.getElementById('netTitle');
   if (nameEl) nameEl.addEventListener('input', () => { NET.name = nameEl.value.slice(0, 12); });
   if (titleEl) titleEl.addEventListener('input', () => { NET.draftTitle = titleEl.value; });
-  ov.querySelectorAll('[data-selc]').forEach(b => b.addEventListener('click', () => { initAudio(); if (NET.charOK || NET.phase !== 'idle') return; game.p1Char = b.dataset.selc; sfx('select'); showOnline(NET.status); }));
+  ov.querySelectorAll('[data-selc]').forEach(b => b.addEventListener('click', () => { initAudio(); if (NET.charOK || NET.phase !== 'idle') return; game.p1Char = b.dataset.selc; game.p1Var = varOf(game.p1Char); sfx('select'); showOnline(NET.status); }));
+  ov.querySelectorAll('[data-selcol]').forEach(b => b.addEventListener('click', () => { initAudio(); if (NET.charOK || NET.phase !== 'idle') return; game.p1Var = +b.dataset.selcol; varSet(game.p1Char, game.p1Var); sfx('select'); showOnline(NET.status); }));
   ov.querySelectorAll('[data-net]').forEach(b => b.addEventListener('click', () => {
     initAudio(); const a = b.dataset.net;
-    if (a === 'ok') { NET.charOK = true; sfx('select'); showOnline(NET.status); return; }
+    if (a === 'ok') { NET.charOK = true; sfx('select'); selCelebrate(0); showOnline(NET.status); return; }
     if (a === 'change') { if (NET.phase !== 'idle') return; NET.charOK = false; sfx('select'); showOnline(NET.status); return; }
     if (a === 'back') { netEnd(); NET.phase = 'idle'; NET.status = ''; showMenu(); return; }
     if (a === 'cancel') { netEnd(); NET.phase = 'idle'; NET.status = L('Cancelled.', 'キャンセルしました。'); showOnline(NET.status); return; }

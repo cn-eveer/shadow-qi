@@ -32,6 +32,7 @@ function selInfoHTML(key, side, act) {
 }
 const SEL_TITLE = { cpu: ['VS CPU', 'CPU対戦'], training: ['TRAINING', 'トレーニング'], watch: ['CPU VS CPU', 'CPU対CPU'], demo: ['COMBO SAMPLES', 'コンボ見本'], online: ['ONLINE BATTLE', 'オンライン対戦'] };
 function showSelect(kind, step) {
+  if (!game.varInit) { game.varInit = 1; game.p1Var = varOf(game.p1Char); game.p2Var = varOf(game.p2Char); }
   game.mode = 'select'; game.selKind = kind; const two = SEL_TWO[kind]; game.selStep = two && step === 'p2' ? 'p2' : 'p1'; selEnter();
   const st = game.selStep, cur = st === 'p1' ? game.p1Char : game.p2Char;
   const ask = st === 'p1' ? L('Choose your fighter', 'あなたのキャラクターを選んでください') : kind === 'training' ? L('Choose the training dummy', 'トレーニング相手を選んでください') : kind === 'watch' ? L('Choose the second CPU', '2人目のCPUを選んでください') : L('Choose your opponent', '対戦相手を選んでください');
@@ -42,7 +43,7 @@ function showSelect(kind, step) {
   ov.innerHTML = `<div class="selscr ${kind}">
     <button class="ghost sm sback" data-sel="back">${L('‹ Back', '‹ 戻る')}</button>
     <div class="seltop"><div class="logo sm">${L(...SEL_TITLE[kind])}</div><div class="selask">${ask}</div>${steps}</div>
-    <div class="selmid"><div class="selgrid">${selGridHTML(cur, false)}</div>${diff}<button class="go selok" data-sel="ok">${okTxt}</button></div>
+    <div class="selmid"><div class="selgrid">${selGridHTML(cur, false)}</div>${diff}${colorRowHTML(cur, st === 'p2' ? game.p2Var : game.p1Var)}<button class="go selok" data-sel="ok">${okTxt}</button></div>
     ${selInfoHTML(game.p1Char, 'L', st === 'p1')}${two ? selInfoHTML(game.p2Char, 'R', st === 'p2') : ''}
   </div>`;
   selBind(kind);
@@ -50,17 +51,22 @@ function showSelect(kind, step) {
 function selBind(kind) {
   ov.querySelectorAll('[data-selc]').forEach(b => b.addEventListener('click', () => { initAudio(); selPick(b.dataset.selc); }));
   ov.querySelectorAll('[data-seldiff]').forEach(b => b.addEventListener('click', () => { initAudio(); game.diff = b.dataset.seldiff; try { localStorage.setItem('sq-diff', game.diff); } catch (e) {} applyLang(); sfx('select'); showSelect(kind, game.selStep); }));
+  ov.querySelectorAll('[data-selcol]').forEach(b => b.addEventListener('click', () => { initAudio(); selColor(+b.dataset.selcol); }));
   ov.querySelectorAll('[data-sel]').forEach(b => b.addEventListener('click', () => { initAudio(); if (b.dataset.sel === 'ok') selOK(); else selBack(); }));
   const ok = ov.querySelector('.selok'); if (ok) ok.focus({ preventScroll: true });
 }
-function selPick(k) { if (game.selStep === 'p2') game.p2Char = k; else game.p1Char = k; sfx('select'); showSelect(game.selKind, game.selStep); }
+function selPick(k) { if (game.selStep === 'p2') { game.p2Char = k; game.p2Var = varOf(k); } else { game.p1Char = k; game.p1Var = varOf(k); } sfx('select'); showSelect(game.selKind, game.selStep); }
+function selColor(i) { const p2 = game.selStep === 'p2', k = p2 ? game.p2Char : game.p1Char; if (p2) game.p2Var = i; else game.p1Var = i; varSet(k, i); sfx('select'); showSelect(game.selKind, game.selStep); }
+function selCelebrate(side) { const P = SELPV[side]; if (P) { P.force = 2; P.flash = 36; P.wait = 0; } } // OK: the fighter answers with two real attacks and a flash
 function selOK() {
-  const kind = game.selKind; sfx('select');
+  const kind = game.selKind; sfx('select'); selCelebrate(game.selStep === 'p2' ? 1 : 0);
   if (SEL_TWO[kind] && game.selStep === 'p1') { showSelect(kind, 'p2'); return; }
-  if (kind === 'cpu') startMatch(false, false);
-  else if (kind === 'training') startMatch(true);
-  else if (kind === 'watch') startMatch(false, true);
-  else if (kind === 'demo') { game.demoSet = 'combos'; startMatch(true, false, true); }
+  if (game.selLock) return; game.selLock = true; // (a short beat: the fighter answers the OK before the match starts)
+  setTimeout(() => { game.selLock = false; if (game.mode !== 'select') return;
+    if (kind === 'cpu') startMatch(false, false);
+    else if (kind === 'training') startMatch(true);
+    else if (kind === 'watch') startMatch(false, true);
+    else if (kind === 'demo') { game.demoSet = 'combos'; startMatch(true, false, true); } }, 520);
 }
 function selBack() { sfx('select'); if (SEL_TWO[game.selKind] && game.selStep === 'p2') showSelect(game.selKind, 'p1'); else showMenu(); }
 function selStepChar(d) { // the arrow keys: left / right one fighter, up / down one row of the three-wide grid
@@ -97,8 +103,9 @@ function selpvPose(key, side, fc, now) {
   }
   const f = P.f; f.facing = 1; P.acc += Math.min(80, now - P.last); P.last = now;
   while (P.acc >= 1000 / 60) { P.acc -= 1000 / 60;
-    if (!P.mv) { if (--P.wait <= 0) { const mv = selpvPick(P); if (mv) { P.mv = mv; f.move = mv; f.mf = 0; f.pre = 0; f.state = 'attack'; f.prevPose = { ...(f.pose || POSES.idle) }; f.hitConnected = false; } else P.wait = 40; } }
-    else { f.mf++; const mv = P.mv; if (f.mf > (mv.startup || 0) + (mv.active || 0) + Math.min(30, mv.recovery || 0)) { P.from = { ...f.pose }; P.blend = 10; P.mv = null; f.move = null; f.state = 'stand'; f.animDX = 0; P.wait = 55 + Math.random() * 70; } }
+    if (P.flash > 0) P.flash--;
+    if (!P.mv) { if (--P.wait <= 0) { const mv = selpvPick(P); if (mv) { if (P.force > 0) P.force--; P.mv = mv; f.move = mv; f.mf = 0; f.pre = 0; f.state = 'attack'; f.prevPose = { ...(f.pose || POSES.idle) }; f.hitConnected = false; } else P.wait = 40; } }
+    else { f.mf++; const mv = P.mv; if (f.mf > (mv.startup || 0) + (mv.active || 0) + Math.min(30, mv.recovery || 0)) { P.from = { ...f.pose }; P.blend = 10; P.mv = null; f.move = null; f.state = 'stand'; f.animDX = 0; P.wait = P.force > 0 ? 6 : 55 + Math.random() * 70; } }
     if (P.mv) { try { updatePose(f); } catch (e) { P.mv = null; f.move = null; f.state = 'stand'; P.wait = 60; } } else if (P.blend > 0) P.blend--;
   }
   if (P.mv && f.pose) return { pose: f.pose, dx: (f.animDX || 0) * fc };
@@ -107,17 +114,19 @@ function selpvPose(key, side, fc, now) {
 }
 function drawSelectPreview() {
   const online = game.mode === 'online', two = !online && SEL_TWO[game.selKind], p1 = game.p1Char, p2 = game.p2Char, mirror = two && p2 === p1, GY = 352;
-  const one = (key, x0, x1, fc, on, alt) => {
+  const one = (key, x0, x1, fc, on, alt, vr) => {
     const E = SEL_EXT[key] || [50, 60, 170], sl = fc > 0 ? E[0] : E[1], sr = fc > 0 ? E[1] : E[0] , Z = Math.min(1.62, 318 / E[2], (x1 - x0) / (sl + sr + 16)), x = x0 + ((x1 - x0) - (sl + sr) * Z) / 2 + sl * Z;
     ctx.save(); ctx.beginPath(); ctx.rect(x0 - 4, 0, x1 - x0 + 8, H); ctx.clip(); // (nothing, not even a long weapon, crosses into the middle)
     ctx.translate(x, GY); ctx.scale(Z, Z); ctx.translate(-x, -GROUND);
     const g = ctx.createRadialGradient(x, GROUND, 4, x, GROUND, 120); g.addColorStop(0, `rgba(${CHARS[key].auraCol},${on ? 0.55 : 0.25})`); g.addColorStop(1, `rgba(${CHARS[key].auraCol},0)`);
     ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, GROUND, 120, 28, 0, 0, Math.PI * 2); ctx.fill();
     const pv = selpvPose(key, fc > 0 ? 0 : 1, fc, performance.now()); drawShadow(x, 0, CHARS[key].scale);
-    opPose(key, pv.pose, x + pv.dx, GROUND, fc, { aura: on, alpha: on ? 1 : 0.55, alt });
+    opPose(key, pv.pose, x + pv.dx, GROUND, fc, { aura: on, alpha: on ? 1 : 0.55, alt: alt || vr === 1, hue: vr >= 2 ? vr : 0 });
+    const Pf = SELPV[fc > 0 ? 0 : 1]; if (Pf && Pf.flash > 0) { const k = Pf.flash / 36, g2 = ctx.createRadialGradient(x, GROUND - 90, 6, x, GROUND - 90, 40 + (1 - k) * 150); g2.addColorStop(0, `rgba(255,255,255,${0.55 * k})`); g2.addColorStop(1, 'rgba(255,255,255,0)'); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(x, GROUND - 90, 40 + (1 - k) * 150, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
     ctx.restore();
   };
   const st = online ? 'p1' : game.selStep;
-  one(p1, 6, 264, 1, st === 'p1', false);
-  if (two) one(p2, W - 264, W - 6, -1, st === 'p2', mirror);
+  const v1 = online ? game.p1Var : game.p1Var, v2 = game.p2Var;
+  one(p1, 6, 264, 1, st === 'p1', false, v1);
+  if (two) one(p2, W - 264, W - 6, -1, st === 'p2', mirror && v1 === v2 ? true : false, v2);
 }

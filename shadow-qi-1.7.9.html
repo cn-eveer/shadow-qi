@@ -504,7 +504,7 @@ body.mobile .panel.mainmenu .logo{font-size:clamp(20px,9cqh,38px);margin-bottom:
 .selinfo .spw span{display:inline-block;font:700 clamp(8px,1cqw,12px) var(--body);padding:0 .6em;border-radius:999px;background:#ffd27a;color:#2a1b00;margin-right:.4em}
 .selscr.online .selmid{left:27cqw;transform:none;width:39cqw}
 .selscr.online .selmid .pick{min-height:5cqw}
-.selscr.online .selmid .go.selok{background:#ff7a96}
+.selscr.online .selmid .go.selok{background:#e8587a}
 .selscr.online.confirmed .selmid .go.selok{background:transparent;color:#f5f2ff;border:2px solid rgba(255,255,255,.4);box-shadow:none}
 .selscr .selright{position:absolute;right:1.5cqw;top:11.5cqw;bottom:1.4cqw;width:28cqw;box-sizing:border-box;padding:1.2cqw;border-radius:14px;background:rgba(12,10,28,.82);border:2px solid rgba(255,255,255,.22);display:flex;flex-direction:column;gap:.9cqw;text-align:left;overflow:hidden}
 .selscr .selright.off{opacity:.55;justify-content:center;align-items:center;text-align:center;border-style:dashed}
@@ -617,6 +617,38 @@ canvas{-webkit-user-select:none;user-select:none;outline:none}
 .pill[data-diff]{text-transform:none}
 .drawer .pill,.drawer button{border-radius:6px}
 .pmrow .ghost{padding:.7em .8em;font-size:clamp(10px,1.25cqw,13px);width:auto}
+/* phones (any width): a compact grid in the middle so the fighter notes at the sides can be bigger and readable */
+@media (max-height:520px),(max-width:760px){
+  .selscr:not(.online) .selmid{top:9.8cqw;width:35cqw;gap:.6cqw}
+  .selscr .selgrid{gap:.5cqw}
+  .selscr .pick{min-height:0;padding:.35cqw .6cqw;border-radius:7px}
+  .selscr .pick b{font-size:clamp(11px,1.5cqw,16px)}
+  .selscr .pick small{font-size:clamp(8px,.95cqw,11px)}
+  .selscr .selok{min-height:0;height:clamp(24px,8cqh,34px);font-size:clamp(11px,1.4cqw,14px)}
+  .selscr .seltop .logo{font-size:clamp(13px,2.2cqw,24px)}
+  .selscr .selask{font-size:clamp(10px,1.4cqw,14px);margin-top:0}
+  .selinfo{width:29.5cqw;bottom:1cqw;left:auto;padding:6px 8px;border-radius:7px;font:600 11px/1.32 var(--body);border-width:1px}
+  .selinfo.L{left:1cqw}.selinfo.R{right:1cqw}
+  .selinfo .sih{margin-bottom:2px}
+  .selinfo .sih b{font-size:13px}
+  .selinfo .sih small{display:inline;font-size:10px}
+  .selinfo p{margin:0 0 3px;display:block;-webkit-line-clamp:unset;overflow:visible}
+  .selinfo .spw{display:block;-webkit-line-clamp:unset;overflow:visible}
+  .selinfo .spw span{font-size:10px;padding:0 .5em}
+}
+.touch.tutprev .tpause{display:none}
+body.mobile .tutpanel{width:36%;padding:8px;gap:6px;font-size:11px}
+body.mobile .tutpanel .tutitem{padding:4px 8px}
+body.mobile .tutpanel.compact .tutlist{display:none}
+body.mobile .tutpanel.compact .tutdetail{border-top:0;padding-top:0}
+body.mobile .tutpanel.compact{width:30%}
+body.mobile .tutpanel.compact .tutsteps,body.mobile .tutpanel.compact .tutdh{display:none}
+body.mobile .tutpanel.compact .tutmode button{padding:3px 8px}
+body.mobile .tutpanel.compact .tutgoals{font-size:12px}
+.selcol{display:flex;align-items:center;justify-content:center;gap:.7cqw;font:700 clamp(10px,1.3cqw,14px) var(--body);opacity:.95}
+.selcol .sw{width:clamp(18px,2.2cqw,26px);height:clamp(18px,2.2cqw,26px);border-radius:50%;border:2px solid rgba(255,255,255,.3);background:var(--c);padding:0;cursor:pointer}
+.selcol .sw.on{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+@media (max-height:520px),(max-width:760px){.selcol .sw{width:20px;height:20px}.selcol{gap:8px;font-size:11px}.selscr:not(.online) .selmid{top:9.4cqw}}
 
 </style>
   </head>
@@ -9749,6 +9781,7 @@ function startMatch(training, watch, demo) {
   const p2 = game.demo ? DEMO_VS[p1] : game.p2Char; // sample combos always play against the same partner
   fighters = [makeFighter(p1, 0, game.demo ? new DemoCtrl() : game.watch ? new CPU() : new Human(MAPS.p1)), makeFighter(p2, 1, game.training ? new Dummy() : new CPU())];
   if (p1 === p2) fighters[1].alt = true; // mirror match: the second fighter wears the second palette
+  applyVariants(fighters, game.p1Var, game.p2Var); // (the colours picked on the select screen; a mirror match never has the same two)
   game.mode = 'fight'; game.paused = false;
   if (game.training) game.dummyMode = game.demo ? 'stand' : 'guard'; // training starts with the dummy guarding automatically
   updateTbar();
@@ -11063,7 +11096,7 @@ function drawSalary(J, C, o) {
 }
 function drawBody(key, pose, x, yS, facing, hipUp, o = {}) {
   const ch = CHARS[key], s = o.scale || ch.scale, J = solve(pose); // (o.scale: a form that changes his size — Tanaka's double possession)
-  const C = o.flash ? FLASH : (o.tint || (o.alt && ch.altColors) || ch.colors);
+  const C = o.flash ? FLASH : (o.tint || (o.hue && huePal(ch, o.hue)) || (o.alt && ch.altColors) || ch.colors);
   ctx.save();
   const sx = o.sx == null ? 1 : (o.sx >= 0 ? 1 : -1) * Math.max(0.18, Math.abs(o.sx));
   ctx.translate(x, yS); ctx.scale(facing * s * sx, -s); ctx.translate(0, hipUp);
@@ -11409,7 +11442,7 @@ function drawFighter(f) {
     ctx.strokeStyle = `rgba(220,240,255,${0.5 + 0.3 * Math.sin(globalT * 0.6)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(f.x, GROUND - 4, 40, 9, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); } // getting up: invincible — a pale glow and a blinking body
   if (f.state === 'win') { drawWinFX(f); const ws = winStaffSpin(f); if (ws != null) staffSpin = ws; } // victory.js
   if (f.golem) drawGolem(f);
-  drawBody(f.key, f.pose, f.x + (f.animDX || 0), GROUND - f.y - dance - (f.ch.hover ? hoverOf(f) : 0) - (typeof winCloudLift === 'function' ? winCloudLift(f) : 0), f.facing, f.hipUp, { scale: f.ch.scale, armor: f.golem ? armorOf(f) : 0, praying: !!(mv && mv.pose === 'saKneelPray'), caseFront: !!(mv && f.state === 'attack' && f.key === 'salary' && /Briefcase|Case/.test(mv.label || '')), hideMini: f.state === 'attack' && f.move ? (f.move.toDouble ? 'both' : f.move.id === 'smAngel' ? 'angel' : f.move.id === 'smDevil' ? 'devil' : null) : null, gunOut, rot, sx: (turn === null ? 1 : Math.cos(2 * Math.PI * turn)) * tailSx, flash: f.flash > 3 || (wakeInv && Math.floor(globalT / 3) % 2 === 0), aura, blade, sword, speed: Math.abs(f.vx), alpha: blink ? 0.6 : 1, staffExt, staffSpin, floorSpin: !!(mv && mv.floorSpin), alt: f.alt, shieldSpin: !!(mv && mv.shieldSpin), aegisRing: !!(mv && mv.aegisRing), bladeHalo: !!(mv && mv.bladeHalo), shieldOut: !!f.shieldOut, staffOut: !!f.staffOut, possess: f.ch.possess, plateOut: !!f.plateOut, face: f.state, edgeA: excalAura(f, mv), wrist: f.state === 'charge' ? 0 : mv ? (mv.wrist != null ? mv.wrist : 0.25) : 0.6 });
+  drawBody(f.key, f.pose, f.x + (f.animDX || 0), GROUND - f.y - dance - (f.ch.hover ? hoverOf(f) : 0) - (typeof winCloudLift === 'function' ? winCloudLift(f) : 0), f.facing, f.hipUp, { scale: f.ch.scale, armor: f.golem ? armorOf(f) : 0, praying: !!(mv && mv.pose === 'saKneelPray'), caseFront: !!(mv && f.state === 'attack' && f.key === 'salary' && /Briefcase|Case/.test(mv.label || '')), hideMini: f.state === 'attack' && f.move ? (f.move.toDouble ? 'both' : f.move.id === 'smAngel' ? 'angel' : f.move.id === 'smDevil' ? 'devil' : null) : null, gunOut, rot, sx: (turn === null ? 1 : Math.cos(2 * Math.PI * turn)) * tailSx, flash: f.flash > 3 || (wakeInv && Math.floor(globalT / 3) % 2 === 0), aura, blade, sword, speed: Math.abs(f.vx), alpha: blink ? 0.6 : 1, staffExt, staffSpin, floorSpin: !!(mv && mv.floorSpin), alt: f.alt, hue: f.variant >= 2 ? f.variant : 0, shieldSpin: !!(mv && mv.shieldSpin), aegisRing: !!(mv && mv.aegisRing), bladeHalo: !!(mv && mv.bladeHalo), shieldOut: !!f.shieldOut, staffOut: !!f.staffOut, possess: f.ch.possess, plateOut: !!f.plateOut, face: f.state, edgeA: excalAura(f, mv), wrist: f.state === 'charge' ? 0 : mv ? (mv.wrist != null ? mv.wrist : 0.25) : 0.6 });
   const fx = () => { // (mirror match: the second fighter's effects in another hue — the body keeps its own palette)
   const prevOwner = FX_OWNER; FX_OWNER = f;
   if (f.brands > 0) drawBrands(f);
@@ -14031,7 +14064,7 @@ function netReceive(msg) {
   if ((msg.t === 'in' || msg.t === 'ck' || msg.t === 'fix') && msg.mid !== NET.mid) return; // left over from the previous match
   switch (msg.t) {
     case 'hello': if (msg.v !== NETV) { netEnd(L('Your opponent is on a different version. Reload the page (Ctrl/Cmd + Shift + R) and try again.', '相手のバージョンが違います。ページを再読み込みして（Ctrl/Cmd + Shift + R）もう一度。')); break; }
-      NET.oppName = String(msg.name || '?').slice(0, 12); NET.oppChar = CHARS[msg.char] ? msg.char : 'ninja';
+      NET.oppName = String(msg.name || '?').slice(0, 12); NET.oppChar = CHARS[msg.char] ? msg.char : 'ninja'; NET.oppVar = (msg.col | 0) & 3;
       if (NET.host && !NET.on) { if (NET.mode && game.mode === 'online') { NET.rtts = []; for (let i = 0; i < 5; i++) setTimeout(() => netSend({ t: 'ping', at: performance.now() }), i * 70); /* (measure the line first: the delay comes from the best of five round trips) */ clearTimeout(NET.startT); NET.startT = setTimeout(() => { if (NET.host && !NET.on && NET.conn && NET.mode) netStartAsHost(); }, 420); } else netEnd(); } break;
     case 'busy': if (NET.mode !== 'random') netStatus(L('That player is already in a match.', 'その相手はすでに対戦中です。'), 'idle'); break; // (a random search just moves on)
     case 'start': netBegin(msg); break;
@@ -14048,7 +14081,7 @@ function netReceive(msg) {
 }
 function netStartAsHost() { // the host decides the seed and the input delay, then both games start together
   const rtt = (NET.rtts && NET.rtts.length ? Math.min(...NET.rtts) : NET.rtt) || 120, delay = clamp(Math.round(rtt / 2 / STEP) + 1, 2, 9); // (a frame less padding than before: the controls answer sooner; a stall is caught up quickly)
-  const cfg = { t: 'start', mid: (NET.mid || 0) + 1, seed: (Math.random() * 4294967296) >>> 0, chars: [game.p1Char, NET.oppChar], names: [NET.name, NET.oppName], delay };
+  const cfg = { t: 'start', mid: (NET.mid || 0) + 1, seed: (Math.random() * 4294967296) >>> 0, chars: [game.p1Char, NET.oppChar], names: [NET.name, NET.oppName], vars: [game.p1Var | 0, NET.oppVar | 0], delay };
   netSend(cfg); netBegin(cfg);
 }
 function netBegin(cfg) {
@@ -14062,6 +14095,7 @@ function netBegin(cfg) {
   fighters = [makeFighter(cfg.chars[0], 0, new NetHuman(0)), makeFighter(cfg.chars[1], 1, new NetHuman(1))];
   fighters.forEach((f, i) => { f.netName = cfg.names[i]; });
   if (cfg.chars[0] === cfg.chars[1]) fighters[1].alt = true; // mirror match: the right-hand player wears the second palette
+  applyVariants(fighters, (cfg.vars || [])[0] | 0, (cfg.vars || [])[1] | 0);
   game.mode = 'fight'; game.paused = false; game.netMenu = false; game.frame = 0;
   updateTbar(); ov.hidden = true; ov.innerHTML = '';
   startRound(1);
@@ -14100,7 +14134,7 @@ function netWire(conn) { // a connected opponent: say hello, listen for messages
     if (!NET.on && NET.waitMsg && NET.peer && !NET.peer.destroyed) { NET.conn = null; netStatus(NET.waitMsg, NET.mode === 'room' ? 'room' : 'wait'); return; } // (it fell through before the match started: still waiting in our slot or room)
     netEnd(L('The connection was closed.', '接続が切れました。'));
   });
-  const hello = () => { netSend({ t: 'hello', name: NET.name, char: game.p1Char, v: NETV }); netSend({ t: 'ping', at: performance.now() }); };
+  const hello = () => { netSend({ t: 'hello', name: NET.name, char: game.p1Char, col: game.p1Var | 0, v: NETV }); netSend({ t: 'ping', at: performance.now() }); };
   if (conn.open) hello(); else conn.on('open', hello);
 }
 function hostAs(id) { // try to take this id and wait for someone to connect; resolves true (taken by us), false (somebody else has this id) or 'error' (the matchmaking server couldn't be reached — NOT the same as "taken")
@@ -14281,17 +14315,18 @@ function showOnline(msg) { // the online lobby: username and fighter on the left
   ov.innerHTML = `<div class="selscr online ${ok ? 'confirmed' : ''} ${busy ? 'busy' : ''}">
     <button class="ghost sm sback" data-net="back">${L('‹ Back', '‹ 戻る')}</button>
     <div class="seltop"><div class="logo sm">${L('ONLINE BATTLE', 'オンライン対戦')}</div><div class="selask">${ok ? (busy ? L('Fighter locked while you wait', '待機中はキャラを変更できません') : L('Ready — find a match', '準備OK — 対戦相手を探そう')) : L('Choose your fighter', 'あなたのキャラクターを選んでください')}</div></div>
-    <div class="selmid"><div class="selgrid">${selGridHTML(c, ok)}</div>${ok ? `<button class="go selok" data-net="change" ${busy ? 'disabled' : ''}>${L('Change fighter', 'キャラを変更')}</button>` : `<button class="go selok" data-net="ok">OK</button>`}</div>
+    <div class="selmid"><div class="selgrid">${selGridHTML(c, ok)}</div>${ok ? '' : colorRowHTML(c, game.p1Var)}${ok ? `<button class="go selok" data-net="change" ${busy ? 'disabled' : ''}>${L('Change fighter', 'キャラを変更')}</button>` : `<button class="go selok" data-net="ok">OK</button>`}</div>
     ${selInfoHTML(c, 'L', !ok)}
     <div class="selright ${ok ? '' : 'off'}">${rightHTML}</div>
   </div>`;
   const nameEl = document.getElementById('netName'), titleEl = document.getElementById('netTitle');
   if (nameEl) nameEl.addEventListener('input', () => { NET.name = nameEl.value.slice(0, 12); });
   if (titleEl) titleEl.addEventListener('input', () => { NET.draftTitle = titleEl.value; });
-  ov.querySelectorAll('[data-selc]').forEach(b => b.addEventListener('click', () => { initAudio(); if (NET.charOK || NET.phase !== 'idle') return; game.p1Char = b.dataset.selc; sfx('select'); showOnline(NET.status); }));
+  ov.querySelectorAll('[data-selc]').forEach(b => b.addEventListener('click', () => { initAudio(); if (NET.charOK || NET.phase !== 'idle') return; game.p1Char = b.dataset.selc; game.p1Var = varOf(game.p1Char); sfx('select'); showOnline(NET.status); }));
+  ov.querySelectorAll('[data-selcol]').forEach(b => b.addEventListener('click', () => { initAudio(); if (NET.charOK || NET.phase !== 'idle') return; game.p1Var = +b.dataset.selcol; varSet(game.p1Char, game.p1Var); sfx('select'); showOnline(NET.status); }));
   ov.querySelectorAll('[data-net]').forEach(b => b.addEventListener('click', () => {
     initAudio(); const a = b.dataset.net;
-    if (a === 'ok') { NET.charOK = true; sfx('select'); showOnline(NET.status); return; }
+    if (a === 'ok') { NET.charOK = true; sfx('select'); selCelebrate(0); showOnline(NET.status); return; }
     if (a === 'change') { if (NET.phase !== 'idle') return; NET.charOK = false; sfx('select'); showOnline(NET.status); return; }
     if (a === 'back') { netEnd(); NET.phase = 'idle'; NET.status = ''; showMenu(); return; }
     if (a === 'cancel') { netEnd(); NET.phase = 'idle'; NET.status = L('Cancelled.', 'キャンセルしました。'); showOnline(NET.status); return; }
@@ -17800,7 +17835,7 @@ function urMount(f, J, c, ride) { // he rides the mammoth Don: it stands on the 
 
 /* ---- his body and spear ---- */
 function drawTamer(J, C0, o) {
-  const f = NF.cur, c = urPal(C0, URU_DEF); const cN = o.flash ? urPal((f && f.alt && CHARS.tamer.altColors) || CHARS.tamer.colors, URU_DEF) : c; UR_ALT = cN.animal === 'alt'; UR_POW = !!(f && f.kAwake > 0 && !o.ghost);   // (a hit-flash whitens the boy only: his friends keep their colours and never blink away)
+  const f = NF.cur, c = urPal(C0, URU_DEF); const cN = o.flash ? urPal((f && f.variant >= 2 && huePal(CHARS.tamer, f.variant)) || (f && f.alt && CHARS.tamer.altColors) || CHARS.tamer.colors, URU_DEF) : c; UR_ALT = cN.animal === 'alt'; UR_POW = !!(f && f.kAwake > 0 && !o.ghost);   // (a hit-flash whitens the boy only: his friends keep their colours and never blink away)
   const t = globalT, td = J.td, n = [td[1], -td[0]], sk = c.skin, sh = NF.shade;
   const up = (p, d, k) => [p[0] + td[0] * d + n[0] * k, p[1] + td[1] * d + n[1] * k];
   const unit = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; };
@@ -24799,6 +24834,9 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'スマホ：左の操作を「スティック」と「十字ボタン」で切り替えられるスイッチを追加（パッドの上の小さなボタン、押し間違えにくい位置）',
       '画面の文字や画像が青く選択されてしまう現象を防止',
       'すべてのメニュー（一時停止・リザルト・オンライン・設定・上部ボタン）のボタンと文字を、小さく平らなデザインに統一',
+      'キャラ選択（CPU対戦・オンライン・トレーニング・CPU対CPU・コンボ見本）で、1キャラ4色から色を選べるように（1はこれまでの2P色、2・3は新色）。選んだ色は保存され、オンラインでは相手にも反映されます。チュートリアルは対象外',
+      'キャラ選択でOKを押すと、そのキャラが技を2つ繰り出し、光の演出が出てから対戦が始まります',
+      'スマホ（iPhone 10〜15サイズ）：キャラ選択画面を整理し、説明の文字を読める大きさに。チュートリアルは「試す」で操作パネルと重ならないよう調整',
       '当たり判定をアニメーションに合わせ直しました：槍・ドンの牙と鼻・ガルの爪と牙・ソラの突進が、実際に描かれている攻撃部位の位置だけに判定を持ちます（スーパーを除く）。',
       'ウルのサンプルコンボを作り直し：全て途中で相手が立たない本物の連続技（打ち上げ・空中追撃・バウンド・ガルの飛びかかりで締め）に差し替え、最後まで通ることを確認しました。',
       'ウルが転がるとき、ドン・ガル・ソラまで一緒に回らないように修正しました。',
@@ -26207,7 +26245,8 @@ const TOUCH_LABELS = { lp: ['Light P', '弱P'], hp: ['Heavy P', '強P'], sp: ['P
 let touchLang = '';
 let lastMenuView = null;
 function updateTouchUI() { // shown only on a phone or tablet, during play (not in menus or pauses); watching samples or CPU vs CPU, only the pause button (the way back to the menu)
-  const show = IS_MOBILE && game.mode === 'fight' && !game.paused && !game.netMenu && drawer.hidden, viewOnly = !!(game.demo || game.watch);
+  const show = IS_MOBILE && game.mode === 'fight' && !game.paused && !game.netMenu && drawer.hidden, viewOnly = !!(game.demo || game.watch || (game.tutorial && TUT.mode === 'preview'));
+  touchUI.classList.toggle('tutprev', !!game.tutorial);
   if (touchUI.classList.contains('viewonly') !== viewOnly) { touchUI.classList.toggle('viewonly', viewOnly); if (viewOnly) for (const k of TOUCH_KEYS) keys.delete(MAPS.p1[k]); }
   if (touchUI.hidden === show) { touchUI.hidden = !show; if (!show) for (const k of TOUCH_KEYS) keys.delete(MAPS.p1[k]); }
   if (show && touchLang !== game.lang) { touchLang = game.lang; for (const b of document.querySelectorAll('#tbtns button')) { const t = TOUCH_LABELS[b.dataset.k], sm = b.querySelector('small'); if (t && sm) sm.textContent = L(t[0], t[1]); } }
@@ -26273,6 +26312,47 @@ requestAnimationFrame(loop);
 </script>
     <script>
 'use strict';
+/* ================= colour choices (1.7.9): four colourways per fighter =================
+   0: the original · 1: the second palette (hand made) · 2 and 3: the original palette turned round the colour wheel (skin and greys stay as they are). Picked on the select screen. */
+const COLOR_N = 4, COLOR_DEG = [0, 0, 130, 250];
+game.p1Var = 0; game.p2Var = 0;
+try { const sv = JSON.parse(localStorage.getItem('sq-colors') || '{}'); game.varPref = sv && typeof sv === 'object' ? sv : {}; } catch (e) { game.varPref = {}; }
+function varOf(key) { return (game.varPref[key] | 0) & 3; }
+function varSet(key, v) { game.varPref[key] = v; try { localStorage.setItem('sq-colors', JSON.stringify(game.varPref)); } catch (e) {} }
+function rgb2hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0; const d = mx - mn;
+  if (d) { s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [h, s, l]; }
+function hsl2rgb(h, s, l) { const f = n => { const k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }; return [f(0), f(8), f(4)].map(v => Math.round(v * 255)); }
+function hueStr(c, deg) { // one colour string turned round the wheel (skin tones, greys, near-black and near-white stay)
+  let m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c), rgb = null, a = null;
+  if (m) { const h = m[1].length === 3 ? m[1].replace(/./g, x => x + x) : m[1]; rgb = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); }
+  else if ((m = /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/.exec(c))) { rgb = [+m[1], +m[2], +m[3]]; a = m[4]; }
+  if (!rgb) return c;
+  const [h, s, l] = rgb2hsl(...rgb), skin = h >= 8 && h <= 48 && s < 0.78 && l > 0.28 && l < 0.86;
+  if (s < 0.14 || l < 0.08 || l > 0.94 || skin) return c;
+  const o = hsl2rgb((h + deg) % 360, s, l);
+  return a != null ? `rgba(${o.join(',')},${a})` : '#' + o.map(v => v.toString(16).padStart(2, '0')).join('');
+}
+const HUEPAL = new WeakMap();
+function huePal(ch, v) { // the fighter's colours in colourway v (2 or 3)
+  let tab = HUEPAL.get(ch); if (!tab) HUEPAL.set(ch, tab = {}); let m = tab[v]; if (m) return m;
+  m = {}; for (const [n, c] of Object.entries(ch.colors || {})) m[n] = typeof c === 'string' ? hueStr(c, COLOR_DEG[v]) : c;
+  tab[v] = m; return m;
+}
+function applyVariants(fs, v0, v1) { // set when a match starts: a mirror match never has the same colours on both sides
+  v0 = v0 | 0; v1 = v1 | 0; if (fs[0].key === fs[1].key && v0 === v1) v1 = (v1 + 1) % COLOR_N;
+  [[fs[0], v0], [fs[1], v1]].forEach(([f, v]) => { f.variant = v; f.alt = v === 1; });
+  if (fs[0].key === fs[1].key && fs[0].variant === 0 && fs[1].variant === 0) fs[1].alt = true;
+}
+// the swatch for colourway v of a fighter (the aura colour, turned round the wheel for 1–3)
+function swatchCol(key, v) { const base = CHARS[key].auraCol || '200,200,220', [r, g, b] = base.split(',').map(Number); if (v === 0) return `rgb(${base})`;
+  const [h, s, l] = rgb2hsl(r, g, b), o = hsl2rgb((h + (v === 1 ? 165 : COLOR_DEG[v])) % 360, Math.max(s, 0.5), Math.min(Math.max(l, 0.45), 0.65)); return `rgb(${o.join(',')})`; }
+function colorRowHTML(key, v) {
+  return `<div class="selcol"><span>${L('Color', 'カラー')}</span>${Array.from({ length: COLOR_N }, (_, i) => `<button class="sw ${v === i ? 'on' : ''}" data-selcol="${i}" aria-label="${L('Color', 'カラー')} ${i + 1}" aria-pressed="${v === i}" style="--c:${swatchCol(key, i)}"></button>`).join('')}</div>`;
+}
+
+</script>
+<script>
+'use strict';
 /* ================= the new menus (1.7.9): a centred main menu, and one character-select screen shared by VS CPU, Training, CPU vs CPU, Combo samples and Online =================
    Back sits top left, the grid of fighters in the middle, the chosen fighters zoomed in on the left and right of the stage, and a short note on each (style + power-up) bottom left / right.
    Pick a fighter, press OK; for the modes with an opponent the second pick follows. Quitting a match from the pause menu comes back here, not to the title. */
@@ -26306,6 +26386,7 @@ function selInfoHTML(key, side, act) {
 }
 const SEL_TITLE = { cpu: ['VS CPU', 'CPU対戦'], training: ['TRAINING', 'トレーニング'], watch: ['CPU VS CPU', 'CPU対CPU'], demo: ['COMBO SAMPLES', 'コンボ見本'], online: ['ONLINE BATTLE', 'オンライン対戦'] };
 function showSelect(kind, step) {
+  if (!game.varInit) { game.varInit = 1; game.p1Var = varOf(game.p1Char); game.p2Var = varOf(game.p2Char); }
   game.mode = 'select'; game.selKind = kind; const two = SEL_TWO[kind]; game.selStep = two && step === 'p2' ? 'p2' : 'p1'; selEnter();
   const st = game.selStep, cur = st === 'p1' ? game.p1Char : game.p2Char;
   const ask = st === 'p1' ? L('Choose your fighter', 'あなたのキャラクターを選んでください') : kind === 'training' ? L('Choose the training dummy', 'トレーニング相手を選んでください') : kind === 'watch' ? L('Choose the second CPU', '2人目のCPUを選んでください') : L('Choose your opponent', '対戦相手を選んでください');
@@ -26316,7 +26397,7 @@ function showSelect(kind, step) {
   ov.innerHTML = `<div class="selscr ${kind}">
     <button class="ghost sm sback" data-sel="back">${L('‹ Back', '‹ 戻る')}</button>
     <div class="seltop"><div class="logo sm">${L(...SEL_TITLE[kind])}</div><div class="selask">${ask}</div>${steps}</div>
-    <div class="selmid"><div class="selgrid">${selGridHTML(cur, false)}</div>${diff}<button class="go selok" data-sel="ok">${okTxt}</button></div>
+    <div class="selmid"><div class="selgrid">${selGridHTML(cur, false)}</div>${diff}${colorRowHTML(cur, st === 'p2' ? game.p2Var : game.p1Var)}<button class="go selok" data-sel="ok">${okTxt}</button></div>
     ${selInfoHTML(game.p1Char, 'L', st === 'p1')}${two ? selInfoHTML(game.p2Char, 'R', st === 'p2') : ''}
   </div>`;
   selBind(kind);
@@ -26324,17 +26405,22 @@ function showSelect(kind, step) {
 function selBind(kind) {
   ov.querySelectorAll('[data-selc]').forEach(b => b.addEventListener('click', () => { initAudio(); selPick(b.dataset.selc); }));
   ov.querySelectorAll('[data-seldiff]').forEach(b => b.addEventListener('click', () => { initAudio(); game.diff = b.dataset.seldiff; try { localStorage.setItem('sq-diff', game.diff); } catch (e) {} applyLang(); sfx('select'); showSelect(kind, game.selStep); }));
+  ov.querySelectorAll('[data-selcol]').forEach(b => b.addEventListener('click', () => { initAudio(); selColor(+b.dataset.selcol); }));
   ov.querySelectorAll('[data-sel]').forEach(b => b.addEventListener('click', () => { initAudio(); if (b.dataset.sel === 'ok') selOK(); else selBack(); }));
   const ok = ov.querySelector('.selok'); if (ok) ok.focus({ preventScroll: true });
 }
-function selPick(k) { if (game.selStep === 'p2') game.p2Char = k; else game.p1Char = k; sfx('select'); showSelect(game.selKind, game.selStep); }
+function selPick(k) { if (game.selStep === 'p2') { game.p2Char = k; game.p2Var = varOf(k); } else { game.p1Char = k; game.p1Var = varOf(k); } sfx('select'); showSelect(game.selKind, game.selStep); }
+function selColor(i) { const p2 = game.selStep === 'p2', k = p2 ? game.p2Char : game.p1Char; if (p2) game.p2Var = i; else game.p1Var = i; varSet(k, i); sfx('select'); showSelect(game.selKind, game.selStep); }
+function selCelebrate(side) { const P = SELPV[side]; if (P) { P.force = 2; P.flash = 36; P.wait = 0; } } // OK: the fighter answers with two real attacks and a flash
 function selOK() {
-  const kind = game.selKind; sfx('select');
+  const kind = game.selKind; sfx('select'); selCelebrate(game.selStep === 'p2' ? 1 : 0);
   if (SEL_TWO[kind] && game.selStep === 'p1') { showSelect(kind, 'p2'); return; }
-  if (kind === 'cpu') startMatch(false, false);
-  else if (kind === 'training') startMatch(true);
-  else if (kind === 'watch') startMatch(false, true);
-  else if (kind === 'demo') { game.demoSet = 'combos'; startMatch(true, false, true); }
+  if (game.selLock) return; game.selLock = true; // (a short beat: the fighter answers the OK before the match starts)
+  setTimeout(() => { game.selLock = false; if (game.mode !== 'select') return;
+    if (kind === 'cpu') startMatch(false, false);
+    else if (kind === 'training') startMatch(true);
+    else if (kind === 'watch') startMatch(false, true);
+    else if (kind === 'demo') { game.demoSet = 'combos'; startMatch(true, false, true); } }, 520);
 }
 function selBack() { sfx('select'); if (SEL_TWO[game.selKind] && game.selStep === 'p2') showSelect(game.selKind, 'p1'); else showMenu(); }
 function selStepChar(d) { // the arrow keys: left / right one fighter, up / down one row of the three-wide grid
@@ -26371,8 +26457,9 @@ function selpvPose(key, side, fc, now) {
   }
   const f = P.f; f.facing = 1; P.acc += Math.min(80, now - P.last); P.last = now;
   while (P.acc >= 1000 / 60) { P.acc -= 1000 / 60;
-    if (!P.mv) { if (--P.wait <= 0) { const mv = selpvPick(P); if (mv) { P.mv = mv; f.move = mv; f.mf = 0; f.pre = 0; f.state = 'attack'; f.prevPose = { ...(f.pose || POSES.idle) }; f.hitConnected = false; } else P.wait = 40; } }
-    else { f.mf++; const mv = P.mv; if (f.mf > (mv.startup || 0) + (mv.active || 0) + Math.min(30, mv.recovery || 0)) { P.from = { ...f.pose }; P.blend = 10; P.mv = null; f.move = null; f.state = 'stand'; f.animDX = 0; P.wait = 55 + Math.random() * 70; } }
+    if (P.flash > 0) P.flash--;
+    if (!P.mv) { if (--P.wait <= 0) { const mv = selpvPick(P); if (mv) { if (P.force > 0) P.force--; P.mv = mv; f.move = mv; f.mf = 0; f.pre = 0; f.state = 'attack'; f.prevPose = { ...(f.pose || POSES.idle) }; f.hitConnected = false; } else P.wait = 40; } }
+    else { f.mf++; const mv = P.mv; if (f.mf > (mv.startup || 0) + (mv.active || 0) + Math.min(30, mv.recovery || 0)) { P.from = { ...f.pose }; P.blend = 10; P.mv = null; f.move = null; f.state = 'stand'; f.animDX = 0; P.wait = P.force > 0 ? 6 : 55 + Math.random() * 70; } }
     if (P.mv) { try { updatePose(f); } catch (e) { P.mv = null; f.move = null; f.state = 'stand'; P.wait = 60; } } else if (P.blend > 0) P.blend--;
   }
   if (P.mv && f.pose) return { pose: f.pose, dx: (f.animDX || 0) * fc };
@@ -26381,19 +26468,21 @@ function selpvPose(key, side, fc, now) {
 }
 function drawSelectPreview() {
   const online = game.mode === 'online', two = !online && SEL_TWO[game.selKind], p1 = game.p1Char, p2 = game.p2Char, mirror = two && p2 === p1, GY = 352;
-  const one = (key, x0, x1, fc, on, alt) => {
+  const one = (key, x0, x1, fc, on, alt, vr) => {
     const E = SEL_EXT[key] || [50, 60, 170], sl = fc > 0 ? E[0] : E[1], sr = fc > 0 ? E[1] : E[0] , Z = Math.min(1.62, 318 / E[2], (x1 - x0) / (sl + sr + 16)), x = x0 + ((x1 - x0) - (sl + sr) * Z) / 2 + sl * Z;
     ctx.save(); ctx.beginPath(); ctx.rect(x0 - 4, 0, x1 - x0 + 8, H); ctx.clip(); // (nothing, not even a long weapon, crosses into the middle)
     ctx.translate(x, GY); ctx.scale(Z, Z); ctx.translate(-x, -GROUND);
     const g = ctx.createRadialGradient(x, GROUND, 4, x, GROUND, 120); g.addColorStop(0, `rgba(${CHARS[key].auraCol},${on ? 0.55 : 0.25})`); g.addColorStop(1, `rgba(${CHARS[key].auraCol},0)`);
     ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, GROUND, 120, 28, 0, 0, Math.PI * 2); ctx.fill();
     const pv = selpvPose(key, fc > 0 ? 0 : 1, fc, performance.now()); drawShadow(x, 0, CHARS[key].scale);
-    opPose(key, pv.pose, x + pv.dx, GROUND, fc, { aura: on, alpha: on ? 1 : 0.55, alt });
+    opPose(key, pv.pose, x + pv.dx, GROUND, fc, { aura: on, alpha: on ? 1 : 0.55, alt: alt || vr === 1, hue: vr >= 2 ? vr : 0 });
+    const Pf = SELPV[fc > 0 ? 0 : 1]; if (Pf && Pf.flash > 0) { const k = Pf.flash / 36, g2 = ctx.createRadialGradient(x, GROUND - 90, 6, x, GROUND - 90, 40 + (1 - k) * 150); g2.addColorStop(0, `rgba(255,255,255,${0.55 * k})`); g2.addColorStop(1, 'rgba(255,255,255,0)'); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(x, GROUND - 90, 40 + (1 - k) * 150, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
     ctx.restore();
   };
   const st = online ? 'p1' : game.selStep;
-  one(p1, 6, 264, 1, st === 'p1', false);
-  if (two) one(p2, W - 264, W - 6, -1, st === 'p2', mirror);
+  const v1 = online ? game.p1Var : game.p1Var, v2 = game.p2Var;
+  one(p1, 6, 264, 1, st === 'p1', false, v1);
+  if (two) one(p2, W - 264, W - 6, -1, st === 'p2', mirror && v1 === v2 ? true : false, v2);
 }
 
 </script>
@@ -26460,7 +26549,7 @@ function tutPlace() { // positions, health, MP for the start of a course (or a l
   TUT.t = 0; TUT.x0 = a.x; if (a.ctrl.reset) a.ctrl.reset(); game.combo = null; game.camSnap = true;
 }
 function tutLoad(i, mode) { // (the page stays: the same screen, a new course or the other mode)
-  initAudio(); TUT.c = i; TUT.mode = mode || TUT.mode; TUT.cs = null; TUT.k = new Set(); TUT.crouchAtk = false; TUT.sup = false; TUT.ok = {};
+  initAudio(); TUT.c = i; TUT.mode = mode || TUT.mode; if (TUT.mode === 'preview' || i !== TUT.c0) TUT.open = false; TUT.c0 = i; TUT.cs = null; TUT.k = new Set(); TUT.crouchAtk = false; TUT.sup = false; TUT.ok = {};
   const p1 = 'brawler', p2 = 'ninja', c = TUT_COURSES[i]; // (the basics are the same for everyone: one practice fighter, not per character)
   game.liteM = p1 === p2; game.demo = false; game.training = true; game.watch = false; game.tutorial = true; game.demoUpto = null;
   fighters = [makeFighter(p1, 0, TUT.mode === 'preview' ? new TutCtrl() : new Human(MAPS.p1)), makeFighter(p2, 1, new TutDummy())];
@@ -26503,7 +26592,7 @@ function tutRender() {
   let p = document.getElementById('tutPanel');
   if (!p) { p = document.createElement('div'); p.id = 'tutPanel'; p.className = 'tutpanel'; (ov.parentNode || document.body).appendChild(p); }
   const c = TUT_COURSES[TUT.c], prev = p.querySelector('.tutlist'), sc = prev ? prev.scrollTop : 0;
-  p.innerHTML = `<div class="tuthead"><button class="ghost sm" data-tut="back">${L('‹ Back', '‹ 戻る')}</button><div class="tuttitle">${L('TUTORIAL', 'チュートリアル')}</div><div class="tutchar">${L('Basics for everyone', '全キャラ共通の基本')}</div></div>
+  p.classList.toggle('compact', IS_MOBILE && TUT.mode === 'try' && !TUT.open); p.innerHTML = `<div class="tuthead"><button class="ghost sm" data-tut="back">${L('‹ Back', '‹ 戻る')}</button>${IS_MOBILE ? `<button class="ghost sm" data-tut="list">${L('☰ Courses', '☰ 講座')}</button>` : ''}<div class="tuttitle">${L('TUTORIAL', 'チュートリアル')}</div><div class="tutchar">${L('Basics for everyone', '全キャラ共通の基本')}</div></div>
     <div class="tutlist" role="list">${TUT_COURSES.map((x, i) => `<button class="tutitem ${i === TUT.c ? 'on' : ''} ${TUT.done[i] ? 'done' : ''}" data-tutc="${i}"><span class="tn">${i + 1}</span><b>${L(x.t[0], x.t[1])}</b><i>${TUT.done[i] ? '✓' : ''}</i></button>`).join('')}</div>
     <div class="tutdetail"><div class="tutdh"><span class="tn">${TUT.c + 1}</span><b>${L(c.t[0], c.t[1])}</b></div>
       <ul class="tutsteps">${c.steps.map(s => `<li>${s[0] ? `<span class="tk">${tutKbd(s[0])}</span>` : ''}<span>${L(s[1], s[2])}</span></li>`).join('')}</ul>
@@ -26513,7 +26602,7 @@ function tutRender() {
   p.querySelector('.tutlist').scrollTop = sc;
   p.querySelectorAll('[data-tutc]').forEach(b => b.addEventListener('click', () => { initAudio(); sfx('select'); tutLoad(+b.dataset.tutc, TUT.mode); b.blur(); }));
   p.querySelectorAll('[data-tut]').forEach(b => b.addEventListener('click', () => { initAudio(); sfx('select'); const a = b.dataset.tut;
-    if (a === 'back') tutExit(); else if (a === 'preview' || a === 'try') tutLoad(TUT.c, a); else if (a === 'restart') tutLoad(TUT.c, TUT.mode);
+    if (a === 'back') tutExit(); else if (a === 'list') { TUT.open = !TUT.open; tutRender(); } else if (a === 'preview' || a === 'try') tutLoad(TUT.c, a); else if (a === 'restart') tutLoad(TUT.c, TUT.mode);
     b.blur(); }));
   if (TUT.mode === 'try') tutRefreshGoals();
   const on = p.querySelector('.tutitem.on'); if (on && !prev) on.scrollIntoView({ block: 'nearest' });

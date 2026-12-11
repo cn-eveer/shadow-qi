@@ -431,7 +431,7 @@ body.mobile .panel.mainmenu .logo{font-size:clamp(20px,9cqh,38px);margin-bottom:
 .selinfo .spw span{display:inline-block;font:700 clamp(8px,1cqw,12px) var(--body);padding:0 .6em;border-radius:999px;background:#ffd27a;color:#2a1b00;margin-right:.4em}
 .selscr.online .selmid{left:27cqw;transform:none;width:39cqw}
 .selscr.online .selmid .pick{min-height:5cqw}
-.selscr.online .selmid .go.selok{background:#ff7a96}
+.selscr.online .selmid .go.selok{background:#e8587a}
 .selscr.online.confirmed .selmid .go.selok{background:transparent;color:#f5f2ff;border:2px solid rgba(255,255,255,.4);box-shadow:none}
 .selscr .selright{position:absolute;right:1.5cqw;top:11.5cqw;bottom:1.4cqw;width:28cqw;box-sizing:border-box;padding:1.2cqw;border-radius:14px;background:rgba(12,10,28,.82);border:2px solid rgba(255,255,255,.22);display:flex;flex-direction:column;gap:.9cqw;text-align:left;overflow:hidden}
 .selscr .selright.off{opacity:.55;justify-content:center;align-items:center;text-align:center;border-style:dashed}
@@ -572,3 +572,7 @@ body.mobile .tutpanel.compact{width:30%}
 body.mobile .tutpanel.compact .tutsteps,body.mobile .tutpanel.compact .tutdh{display:none}
 body.mobile .tutpanel.compact .tutmode button{padding:3px 8px}
 body.mobile .tutpanel.compact .tutgoals{font-size:12px}
+.selcol{display:flex;align-items:center;justify-content:center;gap:.7cqw;font:700 clamp(10px,1.3cqw,14px) var(--body);opacity:.95}
+.selcol .sw{width:clamp(18px,2.2cqw,26px);height:clamp(18px,2.2cqw,26px);border-radius:50%;border:2px solid rgba(255,255,255,.3);background:var(--c);padding:0;cursor:pointer}
+.selcol .sw.on{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+@media (max-height:520px),(max-width:760px){.selcol .sw{width:20px;height:20px}.selcol{gap:8px;font-size:11px}.selscr:not(.online) .selmid{top:9.4cqw}}
