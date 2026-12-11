@@ -73,6 +73,9 @@ const WIN = {
   },
 };
 
+// Mei on her cloud: from the moment the cloud appears she rises onto it and sits on it, a little above the floor (the cloud is under her, not around her waist)
+const winCloudOn = f => f.key === 'staff' && f.state === 'win' && ((game.finalWin === f && f.st > 85) || (f.winTier === 'a' && game.finalWin !== f && f.st > 70));
+const winCloudLift = f => winCloudOn(f) ? Math.min(44, (f.st - (game.finalWin === f ? 85 : 70)) * 1.6) + Math.sin(globalT * 0.08) * 2.5 : 0;
 function winTierOf(f) { const k = f.hp / 1000; return k >= 0.7 ? 'a' : k >= 0.3 ? 'b' : 'c'; }
 function winSet(f) { const w = WIN[f.key]; if (!w) return null; return game.finalWin === f ? w.final : w[f.winTier || 'b']; }
 function winPose(f) { // walk through the key poses, blending into each, with a little life in the held pose
@@ -168,6 +171,6 @@ function drawWinFX(f) {
   if (f.key === 'paladin' && ((fin && t > 70) || (f.winTier === 'a' && !fin && t > 10 && t < 90))) drawWingsAt(x - f.facing * 6, y - 160 * s, clamp((t - (fin ? 70 : 10)) / 20, 0, 1));
   if (f.key === 'brawler' && fin && t > 80) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const r = 70 + 6 * Math.sin(globalT * 0.2); ctx.strokeStyle = `rgba(125,235,255,${0.35 + 0.15 * Math.sin(globalT * 0.3)})`; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.ellipse(x, y - 100 * s, r, r * 1.5, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
-  if (f.key === 'staff' && ((fin && t > 85) || (f.winTier === 'a' && !fin && t > 70))) { // her cloud
-    ctx.save(); ctx.globalAlpha = 0.9; for (let i = 0; i < 6; i++) { const cx = x - 50 + i * 20, cy = y - 60 * s + Math.sin(globalT * 0.08 + i) * 3; ctx.fillStyle = i % 2 ? '#fff6e6' : '#ffe9c4'; ctx.beginPath(); ctx.arc(cx, cy, 18 - Math.abs(i - 2.5) * 2, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
+  if (f.key === 'staff' && ((fin && t > 85) || (f.winTier === 'a' && !fin && t > 70))) { // her cloud: under her seat, rising with her
+    const lift = winCloudLift(f); ctx.save(); ctx.globalAlpha = 0.95; for (let i = 0; i < 7; i++) { const cx = x - 48 + i * 16, cy = y - lift + 6 + Math.sin(globalT * 0.08 + i) * 2 - (3 - Math.abs(i - 3)) * 2, r = 17 - Math.abs(i - 3) * 2; ctx.fillStyle = i % 2 ? '#fff6e6' : '#ffe9c4'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
 }
