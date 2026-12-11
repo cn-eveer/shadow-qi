@@ -280,3 +280,15 @@ const GUARD_DECL = { kappa: /^Shell Slam$/, alchemist: /^(Elbow Drive|Stone Swee
       else if (f.sLastHit != null && game.frame - f.sLastHit <= 26 && o.vy <= 0 && o.y < 5) { o.y = 5; o.vy = 0; } // (between blows: they do not touch the ground)
     }
     return base.apply(this, arguments); }; }
+
+// Trades (1.7.10): two blows whose boxes meet on the same frame hit each other, unless one has priority (the clash rule for techniques: the one started first wins).
+// Before, whoever was checked first won every time. Here the first blow to land first lets the other one land too, then goes on as usual.
+{ const base = applyHit; let busy = false;
+  applyHit = function (a, d, h) {
+    const ma = a && a.state === 'attack' && a.move, md = d && d.state === 'attack' && d.move;
+    if (!busy && ma && md && a !== d && !game.noTrade && !(h && (h.grab || h.proj || h.superHit)) && !md.parry && !md.aegis && !md.kGrab && !ma.kGrab && !md.noTrade && !ma.noTrade
+        && md.startup < 900 && typeof fdLive === 'function' && fdLive(d, md) && (d.hitCount || 0) < (md.multi || 1) && !d.hitConnected) {
+      busy = true; try { checkHits(d, a); } finally { busy = false; } // (d's own blow lands now, if it reaches)
+      if (a.state !== 'attack') { const keep = a.move; a.move = keep || a.move; const r = base.apply(this, arguments); return r; }
+    }
+    return base.apply(this, arguments); }; }
