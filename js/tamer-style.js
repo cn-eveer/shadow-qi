@@ -84,6 +84,6 @@ const urMounted = f => f && f.key === 'tamer' && f.y <= 6 && !['knock', 'down', 
   const s = d.ch.scale || 1, dir = d.facing * (typeof tailSxOf === 'function' && tailSxOf(d) < 0 ? -1 : 1), cx = d.x + (d.animDX || 0), xs = UR_MOUNT.flatMap(m => [cx + dir * s * m[0], cx + dir * s * m[1]]);
   return { ...hb, x0: Math.min(hb.x0, ...xs), x1: Math.max(hb.x1, ...xs), y0: Math.min(hb.y0, d.y), y1: Math.max(hb.y1, d.y + (UR_RIDE_PX + 100) * s) }; }; }
 
-/* ---- balance: the mammoth makes him a big target (hurt boxes cover Don's whole body), so what lands on him hurts a fifth less ---- */
-const UR_DEF = 0.8;
+/* ---- balance: the mammoth makes him a big target (hurt boxes cover Don's whole body), so what lands on him hurts less (see UR_DEF) ---- */
+const UR_DEF = 0.8 / 1.2; // (a fifth less for the big target, and his health raised by another 0.2: damage taken = 0.8 / 1.2 ≈ 0.667)
 for (const k of Object.keys(CHARS)) { if (k === 'tamer') continue; const base = CHARS[k].dmgFn; CHARS[k].dmgFn = function (a, d, h, dmg) { if (base) dmg = base.apply(this, arguments); return d && d.key === 'tamer' && h && !h.noDef ? Math.max(1, Math.round(dmg * UR_DEF)) : dmg; }; }

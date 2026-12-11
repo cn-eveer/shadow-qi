@@ -2198,7 +2198,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card tamer" data-tab="tamer" data-lang="en">
       <h2>URU<span>Beast Tamer</span></h2>
-      <p class="blurb">An Ice Age boy who rides Don the mammoth, with a stone-tipped spear. U and J are the boy's own thrusts; I is Don (tusks), K is Garu the sabre-toothed tiger (claws); every blow in the air is helped by Sora the eagle. The technique commands call the friends: Don answers ← ← + U / I / J and → → + U, Garu → → + J / K, Sora → → + I, ← ← + K and the air dives. Don's body is his hurt box, so he takes a fifth less damage. Herd Bond (P + K) makes his blows hit harder for 10 seconds.</p>
+      <p class="blurb">An Ice Age boy who rides Don the mammoth, with a stone-tipped spear. U and J are the boy's own thrusts; I is Don (tusks), K is Garu the sabre-toothed tiger (claws); every blow in the air is helped by Sora the eagle. The technique commands call the friends: Don answers ← ← + U / I / J and → → + U, Garu → → + J / K, Sora → → + I, ← ← + K and the air dives. Don's body is his hurt box, so his health counts for 1.5 times as much. Herd Bond (P + K) makes his blows hit harder for 10 seconds.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
@@ -2240,7 +2240,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     </article>
     <article class="card tamer" data-tab="tamer" data-lang="ja">
       <h2>ウル<span>獣使いの少年</span></h2>
-      <p class="blurb">マンモスのドンに乗り、石の穂先の槍を持つ氷河期の少年。UとJは少年自身の突き、Iはドン（牙）、Kは剣歯虎ガル（爪）、空中の攻撃はすべて大鷲ソラが手伝う。技のコマンドで友だちを呼ぶ：ドンは←←＋U／I／Jと→→＋U、ガルは→→＋J／K、ソラは→→＋I、←←＋Kと空中の急降下。ドンの体が食らい判定になるぶん、受けるダメージは2割減る。群れの絆（P＋K）で10秒間、攻撃が強くなる。</p>
+      <p class="blurb">マンモスのドンに乗り、石の穂先の槍を持つ氷河期の少年。UとJは少年自身の突き、Iはドン（牙）、Kは剣歯虎ガル（爪）、空中の攻撃はすべて大鷲ソラが手伝う。技のコマンドで友だちを呼ぶ：ドンは←←＋U／I／Jと→→＋U、ガルは→→＋J／K、ソラは→→＋I、←←＋Kと空中の急降下。ドンの体が食らい判定になるぶん、体力は実質1.5倍。群れの絆（P＋K）で10秒間、攻撃が強くなる。</p>
       <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。</p>
       <div class="scroll"><table>
         <tbody>
@@ -24386,8 +24386,8 @@ const urMounted = f => f && f.key === 'tamer' && f.y <= 6 && !['knock', 'down', 
   const s = d.ch.scale || 1, dir = d.facing * (typeof tailSxOf === 'function' && tailSxOf(d) < 0 ? -1 : 1), cx = d.x + (d.animDX || 0), xs = UR_MOUNT.flatMap(m => [cx + dir * s * m[0], cx + dir * s * m[1]]);
   return { ...hb, x0: Math.min(hb.x0, ...xs), x1: Math.max(hb.x1, ...xs), y0: Math.min(hb.y0, d.y), y1: Math.max(hb.y1, d.y + (UR_RIDE_PX + 100) * s) }; }; }
 
-/* ---- balance: the mammoth makes him a big target (hurt boxes cover Don's whole body), so what lands on him hurts a fifth less ---- */
-const UR_DEF = 0.8;
+/* ---- balance: the mammoth makes him a big target (hurt boxes cover Don's whole body), so what lands on him hurts less (see UR_DEF) ---- */
+const UR_DEF = 0.8 / 1.2; // (a fifth less for the big target, and his health raised by another 0.2: damage taken = 0.8 / 1.2 ≈ 0.667)
 for (const k of Object.keys(CHARS)) { if (k === 'tamer') continue; const base = CHARS[k].dmgFn; CHARS[k].dmgFn = function (a, d, h, dmg) { if (base) dmg = base.apply(this, arguments); return d && d.key === 'tamer' && h && !h.noDef ? Math.max(1, Math.round(dmg * UR_DEF)) : dmg; }; }
 
 </script>
@@ -24421,7 +24421,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ウルはマンモスの背に乗る形に描き直しました（地面に立たず、背の上に座る）。鷲ソラはマンモスの額に止まり、剣歯虎ガルはマンモスの前足の足元にいます。空中宙返りでも仲間が一緒に回らないようにしました。見た目が約40px高くなりますが、当たり判定は変わりません。',
       '仲間の絵を描き直しました：鷲ソラは羽ばたいて二人の上を旋回し続けます（白頭・尾羽・鉤くちばし）。トラのガルは剣歯虎らしく、縞模様・太い前脚・長い牙に。マンモスのドンは毛むくじゃらの体・ドーム型の頭・鼻・長い牙・足の爪まで描き込みました。',
       'ウルの技を作り直し：マンモス（ドン）の技を増やしました（I・↓I・U,I・I,I・→→U突進・←←U壁の返し・←←I牙の薙ぎ払い・←←J踏みつけ・↓+Oの体当たり）。トラ（ガル）はK・↓K・J,K・→→J・→→K、鷲（ソラ）は空中の技すべてと→→I・←←K。技ごとに専用のポーズを付け、ドンは技ごとに頭を下げる・牙を振る・立ち上がって踏みつける・突進するなどの動きをします。',
-      'ドンの体が食らい判定・押し合いの判定になりました（頭が相手の体に食い込みません）。ウルの槍は座っている高さに合わせ、ドンの技の攻撃判定は頭と牙の先から出ます。判定の大きさに合わせ、受けるダメージを2割減らしました。',
+      'ドンの体が食らい判定・押し合いの判定になりました（頭が相手の体に食い込みません）。ウルの槍は座っている高さに合わせ、ドンの技の攻撃判定は頭と牙の先から出ます。判定の大きさに合わせ、ウルの体力を実質1.5倍（受けるダメージ約2/3）にしました。',
       '必殺技・超必殺技：Lv2「氷河の狩り」はガル→ソラ→ドンの順に仲間が登場し、Lv3「大地の怒り」はドンの暴走を軸に、パワーアップ「群れの絆」では3匹がそろって呼応します。',
       '通常技の担当：U・Jは少年自身の攻撃、Iはマンモス、Kは剣歯虎。空中の通常技はすべて鷲ソラが手伝います。ドンを大きくし、ウルはその背に座ります。',
       '仲間が来るときは「ソラ！／ガル！／ドン！」の呼び声が出て、来たことが分かりやすくなりました。',
