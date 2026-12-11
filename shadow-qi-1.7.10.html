@@ -5134,7 +5134,7 @@ const DIFF_ORDER = ['easy', 'medium', 'hard', 'hell'], DIFF_NAMES = { easy: ['Ea
 const dif = () => DIFFS[game.diff] || DIFFS.medium;
 const cpuP = (p, watchP) => game.watch ? watchP : Math.min(0.95, p * dif().combo); // chance of going for a combo route
 // how many frames late it may be and still go for a punish (a slower CPU only punishes the big openings)
-const PUNISH_SLACK = { easy: 9, medium: 5, hard: 3, hell: 1 };
+const PUNISH_SLACK = { easy: 9, medium: 5, hard: 4, hell: 2 };
 const punishSlack = () => game.watch ? 1 : (PUNISH_SLACK[game.diff] ?? 2);
 
 /* ---- frame data, read live from the fight ---- */
@@ -5226,7 +5226,7 @@ function nextHitBlk(f, mv, tok) {
   return nm ? { blk: nm.blockAdv ?? nm.advBlock ?? -10, gap: !!nm.guardGap } : null;
 }
 // how well it reads the frames (stops an unsafe string when guarded, guards when it's behind): Easy often doesn't
-const SMART = { easy: 0.25, medium: 0.55, hard: 0.7, hell: 0.85 };
+const SMART = { easy: 0.25, medium: 0.55, hard: 0.65, hell: 0.75 };
 const smart = () => game.watch ? 0.85 : (SMART[game.diff] ?? 0.75);
 // Kuro's sample combos were made for his old multi-hit techniques: he combos from what lands instead
 const useRoutes = f => true; // (every fighter plays the sample combos now, Kuro too)
@@ -22355,7 +22355,7 @@ for (const key of Object.keys(COMBO_PICK)) { const all = COMBO_SET[key] || []; i
 /* The CPU knows the whole game now: it uses its specials, its dash attacks, the grab (and the tackle after it), its anti-air against jumpers, its air attacks and air techniques, the mix-up
    (an overhead against a crouching guard, a low against a standing one), the super inside a juggle — and it plays the strong sample combos, not only the weak ones.
    How often depends on the difficulty (CPU_UP.p). Loaded after input-cpu.js and every fighter's file. */
-const CPU_UP = { p: () => game.watch ? 0.65 : ({ easy: 0.08, medium: 0.25, hard: 0.5, hell: 0.75 }[game.diff] ?? 0.4) };
+const CPU_UP = { p: () => game.watch ? 0.65 : ({ easy: 0.08, medium: 0.25, hard: 0.45, hell: 0.6 }[game.diff] ?? 0.4) };
 const AA_MOVES = { // ← ← / → → techniques and normals that beat a jump-in (with the distance they work at)
   ninja: [{ btn: 'hk', bb: true, lo: 70, hi: 250 }], brawler: [{ btn: 'hk', bb: true, lo: 30, hi: 180 }],
   staff: [{ btn: 'hk', bb: true, lo: 60, hi: 260 }, { btn: 'lk', bb: true, lo: 40, hi: 200 }],
@@ -22422,7 +22422,7 @@ const routeBonus = (f, r) => (typeof tanakaRouteBonus === 'function' ? tanakaRou
 { const base = pickRoute; pickRoute = function (f, kind, dist) {
     if (kind === 'neutral') { const o = other(f); if (o && o.state === 'attack' && o.move && dist < 280 && o.mf <= o.move.startup + (o.move.active || 0) && !o.hitConnected) return null; // (never start a combo into their blow: wait until it has been guarded or has missed)
       if (o && (o.state === 'dash' || (o.state === 'jump' && o.y > 40)) && dist < 220) return null; }
-    const tries = game.watch ? 9 : ({ easy: 1, medium: 2, hard: 4, hell: 6 }[game.diff] ?? 3), cands = new Map();
+    const tries = game.watch ? 9 : ({ easy: 1, medium: 2, hard: 3, hell: 4 }[game.diff] ?? 3), cands = new Map();
     for (let i = 0; i < tries; i++) { const r = base.call(this, f, kind, dist); if (r) { const k = r.demo || r.name; if (!cands.has(k)) cands.set(k, r); } }
     if (!cands.size) return null;
     const ctl = f.ctrl, hist = ctl ? (ctl.routeHist = ctl.routeHist || []) : null, temp = game.watch ? 16 : 9; // (watching: flatter, so more of them show up)
@@ -24265,9 +24265,9 @@ Object.assign(DIFFS.hell, { react: [10, 15], block: 0.97, think: [18, 34], combo
 DIFFS.watch = { ...DIFFS.hell }; // (CPU vs CPU keeps the sharp 地獄 settings above, whatever the player-facing levels below are)
 // 1.7.9: every player-facing level is toned down (no damage scaling any more: the CPU hits for what the move does) — it reacts later, guards, punishes and goes for combos less
 Object.assign(DIFFS.easy, { react: [30, 50], block: 0.35, think: [70, 110], combo: 0.2, punish: 0.08 });
-Object.assign(DIFFS.medium, { react: [22, 34], block: 0.7, think: [40, 80], combo: 0.6, punish: 0.25 });
-Object.assign(DIFFS.hard, { react: [17, 26], block: 0.82, think: [30, 60], combo: 1.1, punish: 0.45 });
-Object.assign(DIFFS.hell, { react: [13, 19], block: 0.9, think: [22, 44], combo: 1.6, punish: 0.65 });
+Object.assign(DIFFS.medium, { react: [24, 36], block: 0.7, think: [42, 82], combo: 0.6, punish: 0.25 });
+Object.assign(DIFFS.hard, { react: [20, 30], block: 0.8, think: [34, 64], combo: 1, punish: 0.4 });
+Object.assign(DIFFS.hell, { react: [17, 25], block: 0.85, think: [28, 54], combo: 1.3, punish: 0.55 });
 CHARS.salary.cpuBlock = Math.max(CHARS.salary.cpuBlock || 0, 0.95); // (Tanaka guards: he is the one who answers first)
 
 // --- variety: the same technique is not chosen again and again (a CPU vs CPU fight shows what each fighter can do) ---
@@ -24458,7 +24458,7 @@ function tanakaPunishRoute(f, o, dist, gap) {
 const kVuln = o => { const s = o.state; if (['hitstun', 'blockstun', 'knock', 'down', 'stunned', 'gbreak', 'recover', 'land'].includes(s)) return true; return s === 'attack' && !!o.move && o.move.startup < 900 && o.mf > o.move.startup + (o.move.active || 0) && busyLeft(o) >= 8; };
 const KURO_PASSIVE = true, KURO_TRADE = true;
 const KURO_SAFE_P = 0.85, KURO_UNSAFE_P = 0.35;
-const KURO_TRADE_P = { easy: 0.1, medium: 0.25, hard: 0.4, hell: 0.55 }, KURO_POKE_P = 0.1;
+const KURO_TRADE_P = { easy: 0.1, medium: 0.25, hard: 0.35, hell: 0.45 }, KURO_POKE_P = 0.1;
 { const base = CPU.prototype.read; CPU.prototype.read = function (f, frame, o) {
     if (KURO_TRADE && f.key === 'ninja' && isSpec(f) && o && o !== f && f.y <= 0 && o.y <= 0 && f.atkCD <= 0 && !this.route
         && (f.state === 'stand' || f.state === 'crouch' || f.state === 'guard' || f.state === 'walk') && f.guard >= TACKLE_GUARD + 15
@@ -24939,6 +24939,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'CPUの与ダメージ補正（地獄は+30%など）をやめました。CPUは技そのままのダメージで攻撃します。',
       '全難易度を弱めました：反応が遅く、ガード・反撃・コンボの頻度が下がります（地獄は、前のむずかしいより少し弱いくらい）。',
       'CPU対CPUの観戦は、これまでどおりの強さのままです。',
+      '地獄はさらに遅く：反応までの時間を延ばし、ガード・反撃・コンボも控えめにしました（むずかしい以下も少し遅く）。',
       'こちらの攻撃のダメージは、難易度で変わることはありません（確認済み）。',
     ] },
   ] },
