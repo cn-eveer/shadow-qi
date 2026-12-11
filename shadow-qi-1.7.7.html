@@ -21298,8 +21298,7 @@ function specDemo(key, c, i) {
 // The longest sample of each fighter (the ninth): two lifts and two bounces, the most a combo allows. Built from the steps of the fighter's own samples, so the timing is theirs.
 const LONGEST = {
   ninja: [["→ → + K", 'start', { btn: "hk", ff: true }], ["U", 'air', { btn: "lp" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["K", 'air', { btn: "hk" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["W", 'jump', { up: true }], ["I", 'airChain', { btn: "hp" }], ["← ← + K", 'cancel', { btn: "hk", bb: true }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
-  brawler: [["↓ + I", 'start', { btn: "hp", down: true }], ["← ← + K", 'cancel', { btn: "hk", bb: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["I", 'air', { btn: "hp" }], ["J", 'chain', { btn: "lk" }], ["← ← + Punch + Kick", 'cancel', { btn: "hp", sup: true, bb: true }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
-  staff: [["↓ + I", 'start', { btn: "hp", down: true }], ["← ← + K", 'air', { btn: "hk", bb: true }], ["U", 'air', { btn: "lp" }], ["I", 'air', { btn: "hp" }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
+  brawler: [["↓ + I", "start", {"btn": "hp", "down": true}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["↓ + I", "air", {"btn": "hp", "down": true}], ["W", "jump", {"up": true}], ["U", "airHit", {"btn": "lp"}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["↓ + I", "air", {"btn": "hp", "down": true}]],
   psychic: [['↓ + K', 'start'], ['→ → + I', 'cancel'], ['U', 'air'], ['→ → + I', 'cancel'], ['U', 'air'], ['I', 'chain']],
   paladin: [['→ → + J', 'start'], ['U', 'air'], ['I', 'chain'], ['↓ + I', 'chain'], ['→ → + K', 'cancel'], ['U', 'air'], ['U', 'chain']],
   kappa: [['→ → + K', 'start'], ['U', 'air'], ['I', 'chain'], ['← ← + K', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
@@ -21307,8 +21306,7 @@ const LONGEST = {
 };
 const LONGEST_TXT = { // [EN note, JA note] — the order of the keys is on the card; the name and the numbers are set below
   ninja: ['Dragon Drop Kick bounces them, a juggle hit, an uppercut lift, another juggle hit, a second uppercut lift, and the Rabbit Back-flip bounces them again.', '龍落としでバウンド、追撃、アッパーで打ち上げ、追撃、もう一度打ち上げ、最後に兎宙返りでもう一度バウンド。'],
-  brawler: ['Rising Fist lifts, Cyclone Lariat bounces, Rising Fist lifts again, a juggle (I, J) and the Lv2 ends it.', '浮上拳で打ち上げ、旋風ラリアットでバウンド、もう一度打ち上げ、追撃（I、J）、最後にLv2で締める。'],
-  staff: ['↓ + I lifts them, ← ← + K in the air bounces them, then the juggle carries on: U, I.', '↓＋Iで打ち上げ、空中で←←＋Kでバウンド、さらに追撃のU、I。'],
+  brawler: ['Rising Fist lifts, Cyclone Lariat bounces, a jump-in hit and a second Cyclone Lariat bounce, another Rising Fist lift and the Lariat ends it.', '浮上拳で打ち上げ、旋風ラリアットでバウンド、ジャンプ追撃から二度目のバウンド、もう一度打ち上げて締める。'],
   psychic: ['Glyph Trip lifts, Falling Star bounces, a juggle, a second Falling Star bounces, another lift, and the string ends it.', '躓きの紋で打ち上げ、落ちる星でバウンド、追撃、二つ目の落ちる星でバウンド、もう一度打ち上げて連携で締める。'],
   paladin: ['Crouching Slash lifts, Heaven’s Rise and Low Cleave lift again, the Crusader Leap bounces, a juggle, and the low string ends it.', 'しゃがみ斬りで打ち上げ、昇天と下段大斬りで打ち上げ、聖戦の跳躍でバウンド、追撃、下段連携で締める。'],
   kappa: ['Pounce bounces, the Geyser Hop lifts, the Geyser bounces them again, a juggle, another lift and the beak ends it.', '飛びかかりでバウンド、間欠泉跳びで打ち上げ、間欠泉でもう一度バウンド、追撃、打ち上げてくちばしで締める。'],
@@ -21321,6 +21319,25 @@ for (const key of Object.keys(LONGEST)) { const all = (DEMOS[key] || []).filter(
   const d = { ...ref, name: nm, steps, note: t[0], tail: LONGEST[key].map(q => q[0]).filter((q, i, a) => a.indexOf(q) === i && q !== 'W').join(', ') };
   d.ja = { n: '最長コンボ：打ち上げ2回＋バウンド2回', tail: d.tail, note: t[1] }; // (per fighter: the name is shared, so the Japanese text rides on the sample itself)
   COMBO_SET[key].push(d); }
+
+// 1.7.7: 'Max damage' sample of each fighter, found by a search over the fighter's own steps (every step lands; plays with a full bar, so supers are allowed). Steps are 'command|when' of the fighter's own samples.
+const MAXDMG = {
+  ninja: [{"key": "→ → + K", "when": "start", "inp": {"btn": "hk", "ff": true}}, {"key": "U", "when": "air", "inp": {"btn": "lp"}}, {"key": "↓ + I", "when": "linkBuf", "inp": {"btn": "hp", "down": true}}, {"key": "K", "when": "air", "inp": {"btn": "hk"}}, {"key": "↓ + I", "when": "linkBuf", "inp": {"btn": "hp", "down": true}}, {"key": "K", "when": "air", "inp": {"btn": "hk"}}, {"key": "→ → + Punch + Kick", "when": "cancel", "inp": {"btn": "hp", "sup": true, "ff": true}}],
+  brawler: [{"key": "↓ + Punch + Kick", "when": "start", "inp": {"btn": "hp", "sup": true, "down": true}}, {"key": "W", "when": "jump", "inp": {"up": true}}, {"key": "J", "when": "airHit", "inp": {"btn": "lk"}}, {"key": "← ← + K", "when": "cancel", "inp": {"btn": "hk", "bb": true}}, {"key": "↓ + I", "when": "air", "inp": {"btn": "hp", "down": true}}, {"key": "I", "when": "air", "inp": {"btn": "hp"}}, {"key": "J", "when": "chain", "inp": {"btn": "lk"}}, {"key": "→ → + U", "when": "cancel", "inp": {"btn": "lp", "ff": true}}, {"key": "→ → + Punch + Kick", "when": "cancel", "inp": {"btn": "hp", "sup": true, "ff": true}}],
+  staff: [{"key": "U", "when": "start", "inp": {"btn": "lp"}}, {"key": "U", "when": "linkBuf", "inp": {"btn": "lp"}}, {"key": "I", "when": "chain", "inp": {"btn": "hp"}}, {"key": "→ → + Punch + Kick", "when": "cancel", "inp": {"btn": "hp", "sup": true, "ff": true}}],
+  psychic: [{"key": "→ → + P + K", "when": "start", "inp": {"btn": "hp", "sup": true, "ff": true}}],
+  paladin: [{"key": "→ → + I", "when": "start", "inp": {"btn": "hp", "ff": true}}, {"key": "U", "when": "air", "inp": {"btn": "lp"}}, {"key": "I", "when": "chain", "inp": {"btn": "hp"}}, {"key": "↓ + I", "when": "chain", "inp": {"btn": "hp", "down": true}}, {"key": "→ → + P + K", "when": "cancel", "inp": {"btn": "hp", "sup": true, "ff": true}}],
+  kappa: [{"key": "I", "when": "start", "inp": {"btn": "hp"}}, {"key": "→ → + P + K", "when": "cancel", "inp": {"btn": "hp", "sup": true, "ff": true}}],
+  gunman: [{"key": "→ → + P + K", "when": "start", "inp": {"btn": "hp", "sup": true, "ff": true}}],
+  salary: [{"key": "W", "when": "start", "inp": {"btn": "hp", "bb": true}}, {"key": "↓ + K", "when": "start", "inp": {"btn": "hk", "down": true}}, {"key": "→ → + J", "when": "cancel", "inp": {"btn": "lk", "ff": true}}, {"key": "← ← + K", "when": "cancel", "inp": {"btn": "hk", "bb": true}}, {"key": "I", "when": "air", "inp": {"btn": "hp"}}, {"key": "→ → + I", "when": "cancel", "inp": {"btn": "hp", "ff": true}}, {"key": "→ → + P + K", "when": "cancel", "inp": {"btn": "hp", "sup": true, "ff": true}}],
+  alchemist: [{"key": "U", "when": "start", "inp": {"btn": "lp"}}, {"key": "U", "when": "chain", "inp": {"btn": "lp"}}, {"key": "I", "when": "chain", "inp": {"btn": "hp"}}, {"key": "U", "when": "air", "inp": {"btn": "lp"}}, {"key": "I", "when": "chain", "inp": {"btn": "hp"}}, {"key": "→ → + I", "when": "start", "inp": {"btn": "hp", "ff": true}}, {"key": "K", "when": "air", "inp": {"btn": "hk"}}],
+};
+const MAXDMG_TXT = { ninja: ['Dragon Drop Kick, a launcher, two kick juggles, then the Lv3 finish — the highest total.', '龍落とし、打ち上げ、キックの追撃を重ねてLv3で締める。最大ダメージ。'], brawler: ['Super opener, jump-in, bounce, lift, juggle, special cancel and the Lv3 — the highest total.', '超必殺から始め、ジャンプ追撃、バウンド、打ち上げ、追撃、技キャンセル、Lv3で締める。最大ダメージ。'], staff: ['String into a launcher then the Lv3 — the highest total.', '連携から打ち上げ、Lv3で締める。最大ダメージ。'], psychic: ['The Lv3 alone — the highest total.', 'Lv3の一撃。最大ダメージ。'], paladin: ['Leap, juggle, low string and the Lv3 — the highest total.', '跳躍、追撃、下段連携、Lv3で締める。最大ダメージ。'], kappa: ['Heavy hit into the Lv3 — the highest total.', '強攻撃からLv3へ。最大ダメージ。'], gunman: ['The Lv3 alone — the highest total.', 'Lv3の一撃。最大ダメージ。'], salary: ['Low start, specials, a lift and bounce, juggle, then the Lv3 — the highest total.', '下段始動、技の連続、打ち上げとバウンド、追撃、Lv3で締める。最大ダメージ。'], alchemist: ['String, golem toss, juggle — the highest total without a super.', '連携、ゴーレム投げ、追撃。超必殺なしの最大ダメージ。'] };
+for (const key of Object.keys(MAXDMG)) { const all = (DEMOS[key] || []).filter(d => d.vs !== 'self'), bad = w => ['counter', 'stun', 'punish', 'guard', 'counterTell'].includes(w);
+    const steps = MAXDMG[key].map(q => ({ ...q, inp: q.inp && { ...q.inp } }));
+  const ref = all.find(d => d.steps.length > 2 && !d.steps.some(s => bad(s.when))) || all[0], t = MAXDMG_TXT[key];
+  const d = { ...ref, name: 'Max damage: the most a combo can do', steps, aMeter: 300, note: t[0], tail: steps.map(s => s.key).filter((q, i, a) => a.indexOf(q) === i && q !== 'W').join(', ') }; delete d.cpu;
+  d.ja = { n: '最大ダメージコンボ', tail: d.tail, note: t[1] }; COMBO_SET[key].push(d); }
 
 const COMBO_PICK = {
   alchemist: [],
@@ -21337,6 +21354,7 @@ const COMBO_PICK = {
 // over every sample the fighter has; if the fighter ends nearly everything with one move, the last two (then three) commands are compared instead), spread from short to long, the longest last.
 const COMBO_WHIFF = ['brawler|Jab links into the tackle', 'staff|Cloud Launcher confirm', 'psychic|Psychic Lift: two juggles', 'psychic|Triple Ray: two juggles', 'psychic|Counter Gravity Well', 'psychic|Air trap: two juggles', 'psychic|Lyra mid-air: juggle', 'gunman|Quick Draw into the string', 'gunman|Jesse string: five hits', 'gunman|Jesse string: launcher', 'salary|Five-hit paperwork string', 'salary|Rush Shove into Dogeza Uppercut', 'salary|Devil:', 'salary|Counter Launch:', 'alchemist|Golem in front (quick)', 'alchemist|Hohen far back', 'alchemist|Pincer', 'alchemist|Golem behind them (quick)', 'alchemist|Bedrock Stride', 'alchemist|Armour, close (quick)', 'alchemist|Armour, mid range (quick)', 'alchemist|Armour, far (long)']; // (1.7.7: tested one by one — the last blow doesn't land; never picked)
 function pickDistinctCombos(all, n, key) {
+  const mxd = all.filter(d => /^(Longest|Max damage)/.test(d.name)).sort((x, y) => (/^Max/.test(x.name) ? 1 : 0) - (/^Max/.test(y.name) ? 1 : 0)); all = all.filter(d => !/^(Longest|Max damage)/.test(d.name));
   all = all.filter(d => !COMBO_WHIFF.some(w => (key + '|' + d.name.replace(/^\d+\.\s/, '')).startsWith(w)));
   const startOf = d => d.steps[0].key, finOf = (d, k) => d.steps.slice(-k).map(s => s.key).join('>');
   let best = [];
@@ -21354,7 +21372,7 @@ function pickDistinctCombos(all, n, key) {
   best.sort((x, y) => x.steps.length - y.steps.length);
   if (best.length > n) { const out = []; for (let i = 0; i < n; i++) out.push(best[Math.round(i * (best.length - 1) / (n - 1))]); best = [...new Set(out)]; }
   const li = best.findIndex(d => /^Longest/.test(d.name)); if (li >= 0 && li !== best.length - 1) best.push(best.splice(li, 1)[0]);
-  return best;
+  return best.concat(mxd);
 }
 for (const key of Object.keys(COMBO_PICK)) { const all = COMBO_SET[key] || []; if (all.length) COMBO_PICK[key] = pickDistinctCombos(all, 10, key).map(d => d.name); }
 { const renumber = (nm, i) => /^\d+\.\s/.test(nm) ? nm.replace(/^\d+\.\s/, (i + 1) + '. ') : (i + 1) + '. ' + nm, renamed = {};
@@ -23600,6 +23618,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     { g: 'カグラ・ミライ：コンボ見本の作り直し', items: [
       '見本のコンボを全部作り直した：打ち上げ2回＋バウンド2回までを使い切り、バウンドや打ち上げのあとに必ず別の締め技（袈裟返し・抜き火・地這い火・篝月・焔重ね・飛び火・残り火・灯返し・かかととブースター・三連ゼンマイ・ロケットキック・メテオパンチなど）が入るよ。同じ内容のコンボは削除。さらに、開始技・締め技もコンボごとに全部違う（カグラ：↓U／J／↓K／K／I／↓I／←→U／U,I、ミライ：K／↓I／U,I／←→U／↓J／↓U／J／I／↓K）。',
       'カグラ専用：「刃が燃える」コンボ（3個、ダメージ409〜452）。最初の7ヒットで刃に火がつき、次の技が +7硬直・ダメージ1.25倍になる。その硬直のおかげで、軽い技を重ねて草薙ぎ・胴薙ぎ・逆風へつなげ、そのまま打ち上げ2回＋バウンド2回まで入る。',
+      '他の9人に「最大ダメージコンボ」の見本を追加（探索で見つけた最大ダメージ。ゲージ満タンで超必殺も使う：クロ542、サラリーマン652、テツ512、メイ469、ホーエン368 ほか）。「最長コンボ（打ち上げ2回＋バウンド2回）」はクロ・テツ・ライラ・アルドリック・カッパ・ジェシーにある。メイ・田中・ホーエンはバウンド技が足りず2回にできないため、最長見本は載せていない。',
       '他の9人のコンボ見本も作り直し：開始技・締め技がかぶらないものを自動で選ぶ（見本の数は6〜9個）。最後の技が当たらない見本は外し、カグラ・ミライの締め技も全部ヒットするものに差し替え、ミライは相手が宙にいるうちに当たる空中の締め技（エアバトン・ジェットダイブ・メテオパンチ・エアヒール・スカイフレア・ジェットヒールダイブ）に変えた。',
       'コンボ見本モード：「自動リプレイ（L）」を追加（オンだと同じコンボをくり返す）。トレーニングと同じ「ダメージ履歴」（1発ごとの技名とダメージ）も表示。コマンド表示は枠の大きさを固定し、長いときは最大2行に折り返す。',
       'ミライ：打ち上げ（ハートバルーン・スカイリフト・アップドラフト）→ループブースト→もう一度打ち上げ→ループブースト→別の締め技、の2周コンボを多数追加。2回目の打ち上げは ↓+I か U,I から（スカイリフトの2連続は不可）。',
