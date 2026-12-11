@@ -61,6 +61,7 @@ function sigVec(S, mv) { // the added shape for this move: 'all' plus its own ki
   const v = new Array(14).fill(0), add = o => { if (o) for (const k in o) v[SIG_CH[k]] += o[k]; };
   add(S.atk.all); add(mv.air ? S.atk.air : mv.crouch ? S.atk.low : !mv.normal ? S.atk.tech : mv.kind === 'k' ? S.atk.k : S.atk.p); return v;
 }
+const SIG_GROUND = { stand: 1, crouch: 1, guard: 1, blockstun: 1, dash: 1, bdash: 1, attack: 1, land: 1 };
 const SIG_STATE = { stand: 'idle', crouch: 'crouch', guard: 'guard', blockstun: 'guard', jump: 'jump', dash: 'dash', bdash: 'dash' };
 function sigDisplayPose(f) {
   const S = SIG[f.key]; const p = f.pose; if (!S || !p) return p;
@@ -71,5 +72,7 @@ function sigDisplayPose(f) {
 { const base = drawFighter; drawFighter = function (f) {
     if (!f || !SIG[f.key] || !f.pose || (typeof showOn === 'function' && showOn()) || f.state === 'win') return base.apply(this, arguments);
     const keep = f.pose, hu = f.hipUp, o = SIG[f.key][f.state === 'stand' && Math.abs(f.vx) > 0.1 ? 'walk' : SIG_STATE[f.state]];
-    f.pose = sigDisplayPose(f); if (o && o.hover && f.y <= 0 && hu != null) f.hipUp = hu + o.hover;
+    f.pose = sigDisplayPose(f);
+    if (f.y <= 0 && SIG_GROUND[f.state] && typeof hipFor === 'function' && hu != null) f.hipUp = hipFor(typeof msDisplayPose === 'function' ? msDisplayPose(f) : f.pose) + (o && o.hover ? o.hover : 0); // (the feet stand on the floor in the drawn stance, not in the game's: a wide, low stance must not float)
+    else if (o && o.hover && f.y <= 0 && hu != null) f.hipUp = hu + o.hover;
     try { return base.apply(this, arguments); } finally { f.pose = keep; f.hipUp = hu; } }; }
