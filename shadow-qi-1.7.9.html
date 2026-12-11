@@ -17302,7 +17302,7 @@ DRAWERS.kagu = drawKagu; DRAWERS.mirai = drawMirai;
 const URU_DEF = CHARS.tamer.colors;
 const urPal = (C, def) => new Proxy({}, { get: (_, k) => { const v = C[k]; return typeof v === 'string' ? v : def[k]; } });
 // which friend (and what stage) a move shows: id → [kind, startup-lead, how long it stays after the blow]
-const UR_FRIEND = { urEagle: 'eagle', urSaber: 'saber', urMammoth: 'mammoth', urDrop: 'eagle', urHawk: 'eagle', urLow: 'saberLow', urTackle: 'mammothTackle', urLv2: 'all', urLv2Air: 'all', urLv3: 'all', urLv3Air: 'all', urLv1: 'all' };
+const UR_FRIEND = { urEagle: 'eagle', urSaber: 'saber', urMammoth: 'mammoth', urDrop: 'eagle', urHawk: 'eagle', urLow: 'saberLow', urCharge: 'eagle', urParry: 'mammothGuard', urCounter: 'mammoth', urBackThrust: 'mammoth', urTackle: 'mammothTackle', urLv2: 'all', urLv2Air: 'all', urLv3: 'all', urLv3Air: 'all', urLv1: 'all' };
 
 /* ---- the three friends, in the fighter's model space (x forward, y up from the hip; fl = the floor's y) ---- */
 function urEagle(c, x, y, k, wing) { // seen from the side, wings beating; k: 0 (up) .. 1 (stooping): the body tilts down
@@ -17349,7 +17349,8 @@ function urMammoth(c, x, fl, k, sweep) { // a huge shaggy elephant with a high s
 
 /* ---- what is on stage: a friend's move, how far through it is ---- */
 function urFriendStage(f) { // → { kind, k: 0..1+ (arriving → striking → leaving), d: frames after the blow, mv } or null
-  if (!f || f.state !== 'attack' || !f.move) return null; const mv = f.move, id = mv.id || '', kind = UR_FRIEND[id] || (mv.tackle || (mv.kSeq && mv.kSeq.tackle) ? 'mammothTackle' : mv.normal && mv.air ? 'eagleAir' : mv.normal && (mv.crouch || mv.height === 'low') ? 'saberLow' : null); if (!kind) return null; // (the herd by kind: air blows — Sora · tackles — Don · low blows — Garu)
+  if (f && f.state !== 'attack' && f.y > 6 && f.state !== 'hit' && f.state !== 'ko') return { kind: 'jump', id: '', k: 1, d: 0, mv: {}, su: 1 }; // jumping: Sora carries him
+  if (!f || f.state !== 'attack' || !f.move) return null; const mv = f.move, id = mv.id || '', kind = UR_FRIEND[id] || (mv.tackle || (mv.kSeq && mv.kSeq.tackle) ? 'mammothTackle' : mv.normal && mv.air ? 'eagleAir' : mv.normal && mv.kind === 'k' && mv.crouch ? 'saberLow' : null); if (!kind) return null; // (the herd by kind: air blows — Sora · tackles — Don · low blows — Garu)
   const su = Math.max(1, mv.startup || 10), mf = f.mf || 0; return { kind, id, k: mf / su, d: mf - su, mv, su };
 }
 function urFriends(f, J, c) {
@@ -17361,10 +17362,14 @@ function urFriends(f, J, c) {
     else if (kind === 'eagleAir') { const q = ease(k * 1.2); urEagle(c, -30 + q * 130, 70 - q * 62, Math.min(1, q), ph); }
     else if (kind === 'saberLow') { const q = Math.min(1, k * 1.15); urSaber(c, -120 + ease(q) * 215 + (S.d > 0 ? Math.min(16, S.d * 3) : 0), fl, q, 0); }
     else if (kind === 'mammothTackle') { const q = ease(k); urMammoth(c, -170 + q * 70, fl, q, 0.7); }
+    else if (kind === 'jump') { const hy = J.head ? J.head[1] : 90, fl2 = Math.sin(globalT * 0.5); urEagle(c, -6, hy + 40 + fl2 * 4, 1, globalT * 0.5); }
+    else if (kind === 'mammothGuard') { const q = ease(k * 1.4); urMammoth(c, -150 + q * 40, fl, q, 0); }
     else if (kind === 'mammoth') { const q = ease(k), x = -190 + q * 220, sw = S.d > 0 ? Math.min(1, S.d / 6) : 0; urMammoth(c, x, fl, q, sw); }
   };
-  if (S.kind === 'all') { const n = Math.max(1, S.mv.kHits ? S.mv.kHits.length : 3), i = S.mv.kIdx || Math.floor(((f.mf || 0) / 12) % 3); pick(['eagle', 'saber', 'mammoth'][i % 3], 0); if (S.id === 'urLv3' || S.id === 'urLv3Air') { pick('eagle', 1.4); pick('saber', 0); } }
+  if (S.kind === 'all') { const q = Math.min(1, (f.mf || 0) / 24), e = ease(q), sw = Math.max(0, Math.sin((f.mf || 0) * 0.35)); urMammoth(c, -230 + e * 90, fl, 1, sw); urSaber(c, -90 + e * 150 + sw * 24, fl, 1, 0); urEagle(c, -40 + e * 120, fl + 190 - e * 60 + sw * 18, 1, (f.mf || 0) * 0.4); }
   else pick(S.kind, 0);
+  const NAME = { eagle: 'ソラ', eagleAir: 'ソラ', jump: 'ソラ', saber: 'ガル', saberLow: 'ガル', mammoth: 'ドン', mammothTackle: 'ドン', mammothGuard: 'ドン', all: 'ガル・ソラ・ドン' }[S.kind];
+  if (NAME && S.kind !== 'jump' && k < 1.6) { ctx.globalAlpha = Math.max(0, 1 - Math.max(0, k - 0.9) * 1.6); ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#1c1410'; ctx.fillStyle = '#ffd98a'; const nx = 40, ny = fl + 120; ctx.save(); ctx.scale(1, -1); ctx.strokeText(NAME + '！', nx, -ny); ctx.fillText(NAME + '！', nx, -ny); ctx.restore(); }
   ctx.restore();
 }
 
@@ -24278,6 +24283,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '仲間：剣歯虎ガル／鷲ソラ／マンモスのドン。仲間は攻撃を受けるとその場で消えます。',
       '空中の攻撃は鷲ソラ、↓+Oのタックルはマンモスのドン、しゃがみ・下段の攻撃は剣歯虎ガルが連携します。',
       'パワーアップ「群れの絆」（O）中は与ダメージ＋15%。Lv2・Lv3の超必殺も通常ゲージで使えます。',
+      '仲間の出番を整理：下段の連携は↓Kだけ（剣歯虎ガル）。ジャンプ中は鷲ソラが上で手伝い、→→U・→→I・空中技も鷲。←←U・←←I・←←Jとタックルはマンモスのドン。超必殺は3匹そろって登場。',
+      '仲間が来るときは「ソラ！／ガル！／ドン！」の呼び声が出て、来たことが分かりやすくなりました。',
       '少年らしく小柄で幼い見た目（体格0.84）。2P用の別配色、入場・勝利セリフ、技表、CPUに対応。'
     ] },
   ] },
