@@ -44,7 +44,7 @@ function urEagle(c, x, y, k, wing, sc, perch, dirn) { // Sora, a sea eagle in fl
   wingAt(a1, 0, lite, mid);                                                                                             // near wing
   ctx.restore();
 }
-const urEagleX = f => { const o = typeof fighters !== 'undefined' ? fighters.find(x => x !== f) : null; return o ? Math.max(70, Math.min(300, Math.abs(o.x - f.x) / 0.84)) : 160; };   // (Sora stoops onto where the opponent stands, up to his long reach)
+const urEagleX = f => { const o = typeof fighters !== 'undefined' ? fighters.find(x => x !== f) : null; return o ? Math.max(70, Math.min(380, Math.abs(o.x - f.x) / 0.84)) : 160; };   // (Sora stoops onto where the opponent stands, up to his long reach)
 let UR_TIGER_THUNK = null;   // (Garu's blow is drawn after Don, so he is never hidden behind the mammoth)
 const UR_TG = { swipe: { x0: -34, x1: 106, w: 70, y: [0, 74] }, rake: { x0: -34, x1: 106, w: 70, y: [0, 74] }, bite: { x0: -34, x1: 124, w: 70, y: [0, 36] }, dash: { x0: -108, x1: 154, w: 90, y: [0, 44] }, pounce: { x0: -150, x1: 148, w: 90, y: [0, 66] } };
 function urTigerMode(mv) { if (!mv) return null; const lab = mv.label || '', id = mv.id || ''; if (id === 'urLow') return 'dash'; if (id === 'urSaber') return 'pounce'; if (!(/Garu:|Claw/.test(lab) && (mv.normal || mv.inString))) return null; return /Rake/.test(lab) ? 'rake' : mv.crouch ? 'bite' : 'swipe'; }
@@ -52,6 +52,30 @@ function urTiger(f, mode, k, d) { // where Garu is (and so where his blow lands)
   const T = UR_TG[mode], opp = typeof fighters !== 'undefined' ? fighters.find(o => o !== f) : null, q = Math.min(1, k * 1.15); let x = T.x0 + urEase(q) * (T.x1 - T.x0) + (d > 0 ? Math.min(mode === 'pounce' ? 30 : 12, d * 3) : 0);
   if (opp) { const mx = (Math.abs(opp.x - f.x) - 24 + 14) / 0.84 - 102; x = Math.min(x, Math.max(T.x0, mx)); }
   const front = (x + 102) * 0.84; return { x, q, box: [Math.round(front - T.w), Math.round(front + 4), T.y[0], T.y[1]] }; }
+/* ---- hit boxes that follow what is drawn: each blow's box covers only the part that strikes — the spear's leaf, Don's tusks/trunk/brow, Sora's body, Garu's body (x: forward px from the fighter, y: px over his feet) ---- */
+function urWho(label, mv) { const lb = label || ''; if (/Garu:|Claw|Bite|Pounce/.test(lb)) return 'tiger'; if (/Don:|Gore|Tusk|Uppercut|Charge|Stomp|Sweep|Tackle|Counter/.test(lb)) return 'don'; if (/Sora:|Eagle|Hawk|Spin|Drop|Plunge|Stoop/.test(lb)) return 'sora'; return 'boy'; }
+function urSpearBox(f, label) { const p = f.pose; if (!p) return null; const J = solve(p), s = f.ch.scale || 0.84, ride = f.y > 6 ? 0 : Math.max(0, 1 - f.y / 30) * 54, hu = f.hipUp != null ? f.hipUp : hipFor(p);
+  let d = unit2(J.h2, J.h1); if (Math.hypot(J.h1[0] - J.h2[0], J.h1[1] - J.h2[1]) < 6) d = [1, 0]; if (typeof p.sp === 'number') { const a = p.sp * Math.PI / 180; d = [Math.cos(a), Math.sin(a)]; }
+  const ahead = 74 + (typeof p.sp === 'number' ? (p.sl || 0) : 0), tip = [J.h1[0] + d[0] * ahead, J.h1[1] + d[1] * ahead], tp = [tip[0] + d[0] * (f.kAwake > 0 ? 38 : 26), tip[1] + d[1] * (f.kAwake > 0 ? 38 : 26)], bk = [tip[0] - d[0] * 30, tip[1] - d[1] * 30], nn = [-d[1], d[0]], bd = [J.h2[0] - d[0] * (52 - (typeof p.sp === 'number' ? (p.sl || 0) : 0)), J.h2[1] - d[1] * (52 - (typeof p.sp === 'number' ? (p.sl || 0) : 0))], butt = /Butt/.test(label || '');   // (the stone leaf strikes; a butt jab strikes with the other end)
+  const P = (butt ? [bd, [bd[0] + d[0] * 28, bd[1] + d[1] * 28], [bd[0] + nn[0] * 6, bd[1] + nn[1] * 6], [bd[0] - nn[0] * 6, bd[1] - nn[1] * 6]] : [bk, tp, [tip[0] + nn[0] * 7, tip[1] + nn[1] * 7], [tip[0] - nn[0] * 7, tip[1] - nn[1] * 7]]).map(q => [s * q[0], s * (hu + q[1] + ride)]);
+  return [Math.round(Math.min(...P.map(q => q[0])) - 3), Math.round(Math.max(...P.map(q => q[0])) + 3), Math.max(0, Math.round(Math.min(...P.map(q => q[1])) - 4)), Math.round(Math.max(...P.map(q => q[1])) + 4)]; }
+function unit2(a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; }
+function urDonBox(f, S, label) { const s = f.ch.scale || 0.84, lb = label || '', id = S ? S.id : '';
+  let an = S && S.kind === 'mammothTackle' ? 'ram' : UR_ANIM[id] || (/Return/.test(lb) ? 'gore2' : /Gore/.test(lb) ? 'gore' : S && S.crouch ? 'upper' : 'thrust'); const k = S ? S.k : 1, d = S ? S.d : 1, m = urMountAnim(an, Math.min(1, k), d);
+  const W = (x, y) => [s * (-26 + 0.8 * x), s * ((m.lift || 0) + 0.8 * y)];
+  if (an === 'stomp') { const a = W(34, 0), b = W(52 + 24 + 80 * Math.min(1, m.shock || 0.3), 34); return [Math.round(a[0]), Math.round(b[0]), 0, Math.round(b[1])]; }
+  const hl = m.lunge || 0, hr = m.hr || 0, sw = m.sw || 0, c = Math.cos(hr), sn = Math.sin(hr), T = (X, Y) => { const dx = X - 60, dy = Y - 100; return [60 + dx * c - dy * sn + 60 * hl, 100 + dx * sn + dy * c - 9 * Math.abs(hl)]; };
+  const pts = [...urBez([106, 82], [138 + sw * 22, 40], [180 + sw * 34, 46], [186 + sw * 34, 98 - sw * 8], 10), ...urBez([112, 96], [134, 74], [126 + sw * 10, 36], [138 + sw * 14, 14], 6), [128, 70], [124, 118], [112, 150]].map(q => { const t = T(q[0], q[1]); return W(t[0], t[1]); });
+  return [Math.round(Math.min(...pts.map(q => q[0])) - 4), Math.round(Math.max(...pts.map(q => q[0])) + 6), Math.max(0, Math.round(Math.min(...pts.map(q => q[1])) - 4)), Math.round(Math.max(...pts.map(q => q[1])) + 4)]; }
+function urSoraBox(f, S) { const s = f.ch.scale || 0.84, id = S ? S.id : '', lb = S && S.mv ? S.mv.label || '' : '', k = S ? Math.min(1, S.k) : 1, d = S ? S.d : 1, q = urEase(k), EX = urEagleX(f), hu = f.hipUp != null ? f.hipUp : 56; let x, y; // (x, y: where Sora is: forward px, px over the feet)
+  if (id === 'urDrop') { x = 40 + q * (EX - 40); y = 430 - q * 380 + (d > 0 ? Math.min(40, d * 5) : 0); y *= s; x *= s; }
+  else if (id === 'urHawk') { x = (50 + q * (EX - 50)) * s; y = s * (hu + 40 - q * 90); }
+  else if (id === 'urSpin') { const a = k * 5.2; x = (Math.cos(a) * 70 + 30) * s; y = s * (hu + 40 + Math.sin(a) * 34); }
+  else { x = (-120 + q * (EX + 120)) * s; y = (300 - q * 245 + (d > 0 ? Math.min(50, d * 5) : 0)) * s; }
+  return [Math.round(x - 44), Math.round(x + 56), Math.max(0, Math.round(y - 38)), Math.round(y + 38)]; }   // (wings spread: wider than he looks folded)
+function urBoxOf(f, label, hitIdx) { // the box of the blow being struck now, by who strikes
+  const S = urFriendStage(f), who = urWho(label, f.move); if (who === 'tiger') return null;
+  if (who === 'don') return urDonBox(f, S, label); if (who === 'sora' && S && /^eagle/.test(S.kind) && S.id) return urSoraBox(f, S); return urSpearBox(f, label); }
 let UR_SABM = '';   // how Garu strikes: swipe (rears up, paw cuts down) · rake (two quick cuts) · bite (low, jaws wide) · dash (full stride) · pounce (leap, nose down)
 function urSabFX(M, k) { // the marks his blow leaves
   if (!M || k < 0.45 || k > 1.5) return; const a = Math.max(0, 1 - Math.abs(k - 0.8) * 1.6); ctx.save(); ctx.lineCap = 'round'; ctx.globalAlpha = a;
@@ -231,12 +255,12 @@ function drawTamer(J, C0, o) {
     // feathers at the back, bone charms near the tip: a hunter's spear
     seg(up2(b, d, 8, 0), up2(b, d, 20, 5), 2.4, '#efe6cf'); seg(up2(b, d, 8, 0), up2(b, d, 22, -4), 2.4, '#d9a050'); };
   const up2 = (p, d, a, k) => [p[0] + d[0] * a - d[1] * k, p[1] + d[1] * a + d[0] * k];
-  if (f && !o.ghost) urFriends(f, J, cN); // (the friends stand behind him)
+  if (f && !o.ghost) { if (o.rot) { ctx.save(); ctx.rotate(-o.rot); } urFriends(f, J, cN); if (o.rot) ctx.restore(); }   // (a roll turns the boy only: Don, Garu and Sora never tumble with him) // (the friends stand behind him)
   const dis = urDis(f, J), ride = f && !dis ? Math.max(0, 1 - f.y / 30) * 54 : 0; if (!f || o.ghost) UR_TILT = o.ghost || !f ? 0 : UR_TILT; ctx.save(); if (UR_TILT && ride > 0) { const px = -63, py = Math.min(J.f1[1], J.f2[1]) - 4; ctx.translate(px, py); ctx.rotate(UR_TILT); ctx.translate(-px, -py); } ctx.translate(UR_LUNGE > 0 && ride > 0 ? UR_LUNGE * 16 : 0, ride);
   // back leg, back arm
   bootF(J.k2, J.f2); seg(J.hip, J.k2, 13, sh(c.cloth, -22)); seg(J.sh, J.e2, 7.5, sk); seg(J.e2, J.h2, 6.8, sk); seg(mid(J.e2, J.h2, 0.55), J.h2, 11, c.furB); dot(J.h2, 4.6, sk);
   bootF(J.k1, J.f1); seg(J.hip, J.k1, 13, c.cloth); // front leg
-  if (f && !o.ghost) urMount(f, J, cN, ride);  // the mammoth under him
+  if (f && !o.ghost) { if (o.rot) { ctx.save(); ctx.rotate(-o.rot); } urMount(f, J, cN, ride); if (o.rot) ctx.restore(); }  // the mammoth under him  // the mammoth under him
   // the loincloth of fur
   { ctx.fillStyle = c.fur; ctx.beginPath(); const a1 = up(J.hip, 4, 11), a2 = up(J.hip, 4, -11), b1 = up(J.hip, -14, 14), b2 = up(J.hip, -14, -12); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); ctx.lineTo(b2[0], b2[1]); ctx.lineTo(mid(b1, b2, 0.5)[0], mid(b1, b2, 0.5)[1] - 4); ctx.lineTo(b1[0], b1[1]); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = c.furB; ctx.lineWidth = 1.6; for (let i = -2; i <= 2; i++) { const q = up(J.hip, -2, i * 5), r = up(J.hip, -14, i * 5 + 1); ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(r[0], r[1]); ctx.stroke(); } }

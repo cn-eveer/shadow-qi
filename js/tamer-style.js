@@ -50,18 +50,21 @@ PJ.add('urspear');
 { const base = CHARS.tamer.dmgFn; CHARS.tamer.dmgFn = function (a, d, h, dmg) { if (base) dmg = base.apply(this, arguments); return a && a.kAwake > 0 ? Math.round(dmg * 1.15) : dmg; }; }
 
 /* ---- the CPU (called from CPU.decide in input-cpu.js): the spear from afar, the friends in close, a parry against a start-up ---- */
+for (const d of DEMOS.tamer || []) { if (d.cpu) continue; const k = d.steps[0].key;   // (his sample combos are the CPU's routes: the close starters, and the spear throw from afar into Glacier Hunt)
+  d.cpu = { ...(/^(↓ \+ )?[UIJK]$/.test(k) ? { min: 0, max: 150 } : { min: 120, max: 300 }), meter: !!d.aMeter || /Punch \+ Kick/.test(d.steps.map(s => s.key).join(' ')) }; }
 function urCpu(f, o, dist, r) {
   const idle = !['attack', 'hitstun', 'knock', 'blockstun', 'down', 'getup'].includes(o.state), proj = projs.some(q => q.owner === o && !q.dead), threat = o.state === 'attack' && o.move && o.y <= 0;
   if (threat && dist < 150 && o.move.startup >= 10 && o.mf <= Math.max(2, o.move.startup - 6) && r < 0.28) return { btn: 'lp', bb: true };      // a blow is starting: the spear counter
   if (o.y > 40 && o.state !== 'knock' && dist < 150 && r < 0.4) return { btn: 'hp', down: true };                                                   // they are coming down: the rising thrust
   if (proj && dist < 340 && r < 0.3) return { btn: 'hp', bb: true };                                                                                 // a shot: Don steps in front
   if (dist > 300 && idle && !proj && r < 0.22) return { btn: 'lp', bf: true };                                                                       // far: throw the spear
-  if (idle && dist > 150 && dist < 330 && r < 0.16) return { btn: 'hp', ff: true };                                                                  // Sora strikes from above
-  if (idle && dist > 90 && dist < 220 && r < 0.14) return { btn: 'hk', ff: true };                                                                   // Garu pounces
-  if (idle && dist > 120 && dist < 300 && r < 0.2) return { btn: 'lp', ff: true };                                                                   // a charging thrust
-  if (idle && dist < 150 && r < 0.1) return { btn: 'hp', bb: true };                                                                              // Don sweeps his tusks across the front
+  if (idle && dist > 160 && dist < 340 && r < 0.3) return { btn: 'hp', ff: true };                                                                  // Sora strikes from above
+  if (idle && dist > 80 && dist < 240 && r < 0.3) return { btn: 'hk', ff: true };                                                                   // Garu pounces
+  if (idle && dist > 120 && dist < 300 && r < 0.3) return { btn: 'lp', ff: true };                                                                   // a charging thrust
+  if (idle && dist < 150 && r < 0.14) return { btn: 'hp', bb: true };                                                                              // Don sweeps his tusks across the front
   if (threat && dist < 140 && r < 0.1) return { btn: 'lk', bb: true };                                                                               // a blow in close: Don stomps
   if (idle && dist < 150 && r < 0.07) return { btn: 'lp', sup: true, down: true };                                                                   // the mammoth tackle
+  if (idle && dist < 205 && r < 0.62) { const q = (r * 977) % 1, k = q < 0.28 ? { btn: 'lp' } : q < 0.5 ? { btn: 'hp' } : q < 0.68 ? { btn: 'hk' } : q < 0.82 ? { btn: 'lk' } : q < 0.92 ? { btn: 'lp', down: true } : { btn: 'hk', down: true }; return k; }   // up close: keep the pressure on with the spear and the friends
   return null;
 }
 { const o = SHOW; SHOW.tamer = { intro: [['urCallW', 50], ['urCall', 95], ['urIdle', 135]], introLine: ['Sora, Garu, Don... let’s go hunting.', 'ソラ、ガル、ドン…狩りに行こう。'], win: [['urSaber', 45], ['urWin', 999]], winLine: ['The herd always comes home.', '群れは、必ず帰ってくる。'] }; }
@@ -93,8 +96,11 @@ const UR_GREEN = 200;
 /* ---- Don stays where he was when Uru leaves him in the air: Sora carries Uru; after the landing Uru returns to the spot ---- */
 { const base = step; step = function () { const r = base.apply(this, arguments);
   try { for (const f of (typeof fighters !== 'undefined' ? fighters : [])) { if (!f || f.key !== 'tamer') continue;
-    if (f.state === 'attack' && f.move && typeof urTigerMode === 'function') { const mode = urTigerMode(f.move); if (mode) { const mv = f.move, su = Math.max(1, mv.startup || 10), tg = urTiger(f, mode, (f.mf + 1) / su, f.mf + 1 - su), b = tg.box;   // Garu strikes where Garu is
-      if (mv.kHits) mv.kHits.forEach((h, i) => { h.a = i && mode === 'pounce' ? [b[0], b[1], 0, 190] : b; }); else if (mv.hitbox) mv.hitbox = [b[0] - 14, b[1] - 14, b[2], b[3]]; } }
+    if (f.state === 'attack' && f.move && !f.move.super && typeof urBoxOf === 'function') { const mv = f.move, su = Math.max(1, mv.startup || 10);   // each blow's box follows who strikes (the spear's leaf, Don's tusks, Sora, Garu): see urBoxOf in tamer-draw.js
+      const tigerBox = (mode, i) => { const tg = urTiger(f, mode, (f.mf + 1) / su, f.mf + 1 - su), b = tg.box; return i && mode === 'pounce' ? [b[0], b[1], 0, 190] : b; };
+      const modeOf = lb => { const m0 = urTigerMode(mv); if (m0) return m0; return /Pounce/.test(lb) ? 'pounce' : /Rake/.test(lb) ? 'rake' : /Bite/.test(lb) || mv.crouch ? 'bite' : 'swipe'; };
+      if (mv.kHits) mv.kHits.forEach((h, i) => { const lb = h.l || mv.label || '', b = urWho(lb, mv) === 'tiger' ? tigerBox(modeOf(lb), i) : urBoxOf(f, lb, i); if (b) h.a = b; });
+      else if (mv.hitbox) { const lb = mv.label || '', b = urWho(lb, mv) === 'tiger' ? tigerBox(modeOf(lb), 0) : urBoxOf(f, lb, 0); if (b) mv.hitbox = [b[0] - 14, b[1] - 14, b[2], b[3]]; } }
     const hurt = ['knock', 'down', 'getup', 'ko', 'hit', 'hitstun', 'stun', 'stunned', 'slashed', 'gbreak', 'recover', 'roll', 'broll'].includes(f.state);
     if (f._urAnchor === undefined) { f._urAnchor = f.x; f._urAir = false; f._urRet = 0; }
     else if (hurt || f.y > 6) { f._urAir = true; f._urRet = 0; }   // (Don stays where he stood: hit, juggled, rolling or in the air, Uru is alone and climbs back on afterwards)

@@ -13191,7 +13191,7 @@ const OP_ROSTER = [
 const OP_PRO = 56, OP_GRID = 190, OP_NEW = 170, OP_CUT = 150; // OP_GRID: the nine fighters' moments, all at once, 3×3 · OP_NEW: a new fighter's spotlight · OP_CUT: one fighter's moment (opCut)
 // the two newest fighters get a spotlight of their own, then a real CPU-vs-CPU fight filmed (the actual game; each fight has a fixed random seed, so it is the same fight every time:
 // the seeds were picked by sweeping many matches for the ones with the most going on, see tools/op-seeds.js). from: steps to fast-forward before the camera starts; len: frames filmed
-const OP_DEMO = { mirai: [{ i: 5, upto: 3 }, { i: 6 }, { i: 1 }], tamer: [{ i: 6 }, { i: 3 }, { i: 2 }] }; // (no supers in the showcases: a combo, a bounce and a juggle, picked from the sample combos)
+const OP_DEMO = { mirai: [{ i: 5, upto: 3 }, { i: 6 }, { i: 1 }], tamer: [{ i: 5 }, { i: 2 }, { i: 0 }] }; // (no supers in the showcases: a combo, a bounce and a juggle, picked from the sample combos)
 const OP_MATCHES = [
   { a: 'kagu', b: 'alchemist', seed: 17, from: 184, len: 290, intro: 'kagu', pas: true }, { a: 'mirai', b: (DEMO_VS.mirai || 'ninja'), seed: 14, from: 0, len: 760, intro: 'mirai', pas: true, demo: OP_DEMO.mirai }, { a: 'tamer', b: (DEMO_VS.tamer || 'ninja'), seed: 21, from: 0, len: 870, intro: 'tamer', pas: true, demo: OP_DEMO.tamer }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
 const OP_NTH = { kagu: ['THE TENTH WARRIOR', '十人目の戦士'], mirai: ['THE ELEVENTH WARRIOR', '十一人目の戦士'], tamer: ['THE TWELFTH WARRIOR', '十二人目の戦士'] };
@@ -17038,13 +17038,16 @@ for (let i = 1; i <= 20; i++) { LABEL_JA['Hunt Strike ' + i] = '狩りの一撃�
 LABEL_JA['Stampede'] = '暴走'; LABEL_JA['Bond Call'] = '絆の呼び声';
 
 /* ---- sample combos: the engine's measured routes for a long-reach fighter (Kagura's), under his own move names; ones that do not complete are dropped by combo-set.js's check ---- */
-NF_COMBOS.tamer = NF_COMBOS.kagu.filter((d, i) => i !== 1 && i !== 4).map((d, i) => ({ ...JSON.parse(JSON.stringify(d)), type: d.type === 'Blade Ablaze' ? 'Juggles' : d.type, n: 'Hunt Chain ' + (i + 1) + (d.type === 'Supers' ? ' (super)' : '') }));
-NF_COMBOS.tamer.push(
-  { type: 'Juggles', n: 'X1', tier: 'Long · strong', bars: '0', steps: [{ r: 'J' }, { r: 'U', k: 'link' }, { r: 'U', k: 'link' }, { r: 'K', k: 'link' }, { r: '→ → + K', k: 'tcancel' }] },
-  { type: 'Juggles', n: 'X2', tier: 'Long · strong', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '→ → + K', k: 'tcancel' }] },
-  { type: 'Juggles', n: 'X4', tier: 'Long · strong', bars: '0', steps: [{ r: 'I, I', h: 0 }, { r: 'I, I', h: 1, k: 'string' }, { r: '→ → + K', k: 'tcancel' }] },
-  { type: 'Juggles', n: 'X5', tier: 'Long · strong', bars: '0', steps: [{ r: '↓ + U' }, { r: 'U', k: 'link' }, { r: 'I', k: 'link' }, { r: '→ → + K', k: 'tcancel' }] },
-  { type: 'Supers', n: 'X6', tier: 'Long · strong', bars: '3', steps: [{ r: 'J, K', h: 0 }, { r: 'J, K', h: 1, k: 'string' }, { r: '→ → + Punch + Kick', k: 'scancel' }] });
+NF_COMBOS.tamer = [
+  { type: 'Juggles', n: 'X0', tier: 'Long · strong', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) K", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + K", "k": "juggle", "land": true}] },
+  { type: 'Juggles', n: 'X1', tier: 'Long · strong', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) J", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + K", "k": "juggle", "land": true}] },
+  { type: 'Juggles', n: 'X2', tier: 'Long · strong', bars: '0', steps: [{"r": "U, I", "h": 0}, {"r": "U, I", "h": 1, "k": "string"}, {"r": "(in air) K", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + K", "k": "juggle", "land": true}] },
+  { type: 'Juggles', n: 'X3', tier: 'Long · strong', bars: '0', steps: [{"r": "U, I", "h": 0}, {"r": "U, I", "h": 1, "k": "string"}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) J", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + K", "k": "juggle", "land": true}] },
+  { type: 'Juggles', n: 'X4', tier: 'Medium', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}] },
+  { type: 'Juggles', n: 'X5', tier: 'Short', bars: '0', steps: [{"r": "K"}, {"r": "→ → + U", "k": "tcancel"}] },
+  { type: 'Juggles', n: 'X6', tier: 'Short', bars: '0', steps: [{"r": "I"}, {"r": "→ → + J", "k": "tcancel"}] },
+  { type: 'Juggles', n: 'X7', tier: 'Short', bars: '0', steps: [{"r": "I, I", "h": 0}, {"r": "I, I", "h": 1, "k": "string"}] }
+];
 { const EN = { '↓ + U': 'Low Thrust', U: 'Short Thrust', J: 'Butt Jab', I: 'Don: Tusk Thrust', K: 'Garu: Claw Swipe', '↓ + I': 'Don: Uppercut', '↓ + K': 'Garu: Low Bite', '→ → + U': 'Don: Charge', '→ → + K': 'Garu: Pounce', '(in air) U': 'Sora: Air Thrust', '(in air) J': 'Sora: Air Butt', '(in air) I': 'Sora: Plunge', '(in air) K': 'Sora: Air Sweep', '(in air) ← ← + K': 'Sora: Spin', 'U, I': 'Thrust and Gore', 'J, K': 'Butt and Claw', 'I, I': 'Double Gore', '← → + U': 'Spear Throw', '← ← + Punch + Kick': 'Glacier Hunt', '→ → + Punch + Kick': 'Wrath of the Earth' },
     JA = { '↓ + U': '下段突き', U: '短突き', J: '石突き打ち', I: 'ドン：牙の突き', K: 'ガル：爪の一撃', '↓ + I': 'ドン：牙の突き上げ', '↓ + K': 'ガル：低い噛みつき', '→ → + U': 'ドン：突進', '→ → + K': 'ガル：飛びかかり', '(in air) U': 'ソラ：空中突き', '(in air) J': 'ソラ：空中石突き', '(in air) I': 'ソラ：落とし突き', '(in air) K': 'ソラ：空中払い', '(in air) ← ← + K': 'ソラ：旋回', 'U, I': '突きと牙', 'J, K': '石突きと爪', 'I, I': 'ドン：二連の牙', '← → + U': '投げ槍', '← ← + Punch + Kick': '氷河の狩り', '→ → + Punch + Kick': '大地の怒り' };
   const names = (d, M) => { const o = []; for (const st of d.steps) { const nm = M[st.r] || st.r; if (st.k === 'string' || nm === o[o.length - 1]) continue; o.push(nm); } return o.join(M === EN ? ', ' : '、'); };
@@ -17416,7 +17419,7 @@ function urEagle(c, x, y, k, wing, sc, perch, dirn) { // Sora, a sea eagle in fl
   wingAt(a1, 0, lite, mid);                                                                                             // near wing
   ctx.restore();
 }
-const urEagleX = f => { const o = typeof fighters !== 'undefined' ? fighters.find(x => x !== f) : null; return o ? Math.max(70, Math.min(300, Math.abs(o.x - f.x) / 0.84)) : 160; };   // (Sora stoops onto where the opponent stands, up to his long reach)
+const urEagleX = f => { const o = typeof fighters !== 'undefined' ? fighters.find(x => x !== f) : null; return o ? Math.max(70, Math.min(380, Math.abs(o.x - f.x) / 0.84)) : 160; };   // (Sora stoops onto where the opponent stands, up to his long reach)
 let UR_TIGER_THUNK = null;   // (Garu's blow is drawn after Don, so he is never hidden behind the mammoth)
 const UR_TG = { swipe: { x0: -34, x1: 106, w: 70, y: [0, 74] }, rake: { x0: -34, x1: 106, w: 70, y: [0, 74] }, bite: { x0: -34, x1: 124, w: 70, y: [0, 36] }, dash: { x0: -108, x1: 154, w: 90, y: [0, 44] }, pounce: { x0: -150, x1: 148, w: 90, y: [0, 66] } };
 function urTigerMode(mv) { if (!mv) return null; const lab = mv.label || '', id = mv.id || ''; if (id === 'urLow') return 'dash'; if (id === 'urSaber') return 'pounce'; if (!(/Garu:|Claw/.test(lab) && (mv.normal || mv.inString))) return null; return /Rake/.test(lab) ? 'rake' : mv.crouch ? 'bite' : 'swipe'; }
@@ -17424,6 +17427,30 @@ function urTiger(f, mode, k, d) { // where Garu is (and so where his blow lands)
   const T = UR_TG[mode], opp = typeof fighters !== 'undefined' ? fighters.find(o => o !== f) : null, q = Math.min(1, k * 1.15); let x = T.x0 + urEase(q) * (T.x1 - T.x0) + (d > 0 ? Math.min(mode === 'pounce' ? 30 : 12, d * 3) : 0);
   if (opp) { const mx = (Math.abs(opp.x - f.x) - 24 + 14) / 0.84 - 102; x = Math.min(x, Math.max(T.x0, mx)); }
   const front = (x + 102) * 0.84; return { x, q, box: [Math.round(front - T.w), Math.round(front + 4), T.y[0], T.y[1]] }; }
+/* ---- hit boxes that follow what is drawn: each blow's box covers only the part that strikes — the spear's leaf, Don's tusks/trunk/brow, Sora's body, Garu's body (x: forward px from the fighter, y: px over his feet) ---- */
+function urWho(label, mv) { const lb = label || ''; if (/Garu:|Claw|Bite|Pounce/.test(lb)) return 'tiger'; if (/Don:|Gore|Tusk|Uppercut|Charge|Stomp|Sweep|Tackle|Counter/.test(lb)) return 'don'; if (/Sora:|Eagle|Hawk|Spin|Drop|Plunge|Stoop/.test(lb)) return 'sora'; return 'boy'; }
+function urSpearBox(f, label) { const p = f.pose; if (!p) return null; const J = solve(p), s = f.ch.scale || 0.84, ride = f.y > 6 ? 0 : Math.max(0, 1 - f.y / 30) * 54, hu = f.hipUp != null ? f.hipUp : hipFor(p);
+  let d = unit2(J.h2, J.h1); if (Math.hypot(J.h1[0] - J.h2[0], J.h1[1] - J.h2[1]) < 6) d = [1, 0]; if (typeof p.sp === 'number') { const a = p.sp * Math.PI / 180; d = [Math.cos(a), Math.sin(a)]; }
+  const ahead = 74 + (typeof p.sp === 'number' ? (p.sl || 0) : 0), tip = [J.h1[0] + d[0] * ahead, J.h1[1] + d[1] * ahead], tp = [tip[0] + d[0] * (f.kAwake > 0 ? 38 : 26), tip[1] + d[1] * (f.kAwake > 0 ? 38 : 26)], bk = [tip[0] - d[0] * 30, tip[1] - d[1] * 30], nn = [-d[1], d[0]], bd = [J.h2[0] - d[0] * (52 - (typeof p.sp === 'number' ? (p.sl || 0) : 0)), J.h2[1] - d[1] * (52 - (typeof p.sp === 'number' ? (p.sl || 0) : 0))], butt = /Butt/.test(label || '');   // (the stone leaf strikes; a butt jab strikes with the other end)
+  const P = (butt ? [bd, [bd[0] + d[0] * 28, bd[1] + d[1] * 28], [bd[0] + nn[0] * 6, bd[1] + nn[1] * 6], [bd[0] - nn[0] * 6, bd[1] - nn[1] * 6]] : [bk, tp, [tip[0] + nn[0] * 7, tip[1] + nn[1] * 7], [tip[0] - nn[0] * 7, tip[1] - nn[1] * 7]]).map(q => [s * q[0], s * (hu + q[1] + ride)]);
+  return [Math.round(Math.min(...P.map(q => q[0])) - 3), Math.round(Math.max(...P.map(q => q[0])) + 3), Math.max(0, Math.round(Math.min(...P.map(q => q[1])) - 4)), Math.round(Math.max(...P.map(q => q[1])) + 4)]; }
+function unit2(a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; }
+function urDonBox(f, S, label) { const s = f.ch.scale || 0.84, lb = label || '', id = S ? S.id : '';
+  let an = S && S.kind === 'mammothTackle' ? 'ram' : UR_ANIM[id] || (/Return/.test(lb) ? 'gore2' : /Gore/.test(lb) ? 'gore' : S && S.crouch ? 'upper' : 'thrust'); const k = S ? S.k : 1, d = S ? S.d : 1, m = urMountAnim(an, Math.min(1, k), d);
+  const W = (x, y) => [s * (-26 + 0.8 * x), s * ((m.lift || 0) + 0.8 * y)];
+  if (an === 'stomp') { const a = W(34, 0), b = W(52 + 24 + 80 * Math.min(1, m.shock || 0.3), 34); return [Math.round(a[0]), Math.round(b[0]), 0, Math.round(b[1])]; }
+  const hl = m.lunge || 0, hr = m.hr || 0, sw = m.sw || 0, c = Math.cos(hr), sn = Math.sin(hr), T = (X, Y) => { const dx = X - 60, dy = Y - 100; return [60 + dx * c - dy * sn + 60 * hl, 100 + dx * sn + dy * c - 9 * Math.abs(hl)]; };
+  const pts = [...urBez([106, 82], [138 + sw * 22, 40], [180 + sw * 34, 46], [186 + sw * 34, 98 - sw * 8], 10), ...urBez([112, 96], [134, 74], [126 + sw * 10, 36], [138 + sw * 14, 14], 6), [128, 70], [124, 118], [112, 150]].map(q => { const t = T(q[0], q[1]); return W(t[0], t[1]); });
+  return [Math.round(Math.min(...pts.map(q => q[0])) - 4), Math.round(Math.max(...pts.map(q => q[0])) + 6), Math.max(0, Math.round(Math.min(...pts.map(q => q[1])) - 4)), Math.round(Math.max(...pts.map(q => q[1])) + 4)]; }
+function urSoraBox(f, S) { const s = f.ch.scale || 0.84, id = S ? S.id : '', lb = S && S.mv ? S.mv.label || '' : '', k = S ? Math.min(1, S.k) : 1, d = S ? S.d : 1, q = urEase(k), EX = urEagleX(f), hu = f.hipUp != null ? f.hipUp : 56; let x, y; // (x, y: where Sora is: forward px, px over the feet)
+  if (id === 'urDrop') { x = 40 + q * (EX - 40); y = 430 - q * 380 + (d > 0 ? Math.min(40, d * 5) : 0); y *= s; x *= s; }
+  else if (id === 'urHawk') { x = (50 + q * (EX - 50)) * s; y = s * (hu + 40 - q * 90); }
+  else if (id === 'urSpin') { const a = k * 5.2; x = (Math.cos(a) * 70 + 30) * s; y = s * (hu + 40 + Math.sin(a) * 34); }
+  else { x = (-120 + q * (EX + 120)) * s; y = (300 - q * 245 + (d > 0 ? Math.min(50, d * 5) : 0)) * s; }
+  return [Math.round(x - 44), Math.round(x + 56), Math.max(0, Math.round(y - 38)), Math.round(y + 38)]; }   // (wings spread: wider than he looks folded)
+function urBoxOf(f, label, hitIdx) { // the box of the blow being struck now, by who strikes
+  const S = urFriendStage(f), who = urWho(label, f.move); if (who === 'tiger') return null;
+  if (who === 'don') return urDonBox(f, S, label); if (who === 'sora' && S && /^eagle/.test(S.kind) && S.id) return urSoraBox(f, S); return urSpearBox(f, label); }
 let UR_SABM = '';   // how Garu strikes: swipe (rears up, paw cuts down) · rake (two quick cuts) · bite (low, jaws wide) · dash (full stride) · pounce (leap, nose down)
 function urSabFX(M, k) { // the marks his blow leaves
   if (!M || k < 0.45 || k > 1.5) return; const a = Math.max(0, 1 - Math.abs(k - 0.8) * 1.6); ctx.save(); ctx.lineCap = 'round'; ctx.globalAlpha = a;
@@ -17603,12 +17630,12 @@ function drawTamer(J, C0, o) {
     // feathers at the back, bone charms near the tip: a hunter's spear
     seg(up2(b, d, 8, 0), up2(b, d, 20, 5), 2.4, '#efe6cf'); seg(up2(b, d, 8, 0), up2(b, d, 22, -4), 2.4, '#d9a050'); };
   const up2 = (p, d, a, k) => [p[0] + d[0] * a - d[1] * k, p[1] + d[1] * a + d[0] * k];
-  if (f && !o.ghost) urFriends(f, J, cN); // (the friends stand behind him)
+  if (f && !o.ghost) { if (o.rot) { ctx.save(); ctx.rotate(-o.rot); } urFriends(f, J, cN); if (o.rot) ctx.restore(); }   // (a roll turns the boy only: Don, Garu and Sora never tumble with him) // (the friends stand behind him)
   const dis = urDis(f, J), ride = f && !dis ? Math.max(0, 1 - f.y / 30) * 54 : 0; if (!f || o.ghost) UR_TILT = o.ghost || !f ? 0 : UR_TILT; ctx.save(); if (UR_TILT && ride > 0) { const px = -63, py = Math.min(J.f1[1], J.f2[1]) - 4; ctx.translate(px, py); ctx.rotate(UR_TILT); ctx.translate(-px, -py); } ctx.translate(UR_LUNGE > 0 && ride > 0 ? UR_LUNGE * 16 : 0, ride);
   // back leg, back arm
   bootF(J.k2, J.f2); seg(J.hip, J.k2, 13, sh(c.cloth, -22)); seg(J.sh, J.e2, 7.5, sk); seg(J.e2, J.h2, 6.8, sk); seg(mid(J.e2, J.h2, 0.55), J.h2, 11, c.furB); dot(J.h2, 4.6, sk);
   bootF(J.k1, J.f1); seg(J.hip, J.k1, 13, c.cloth); // front leg
-  if (f && !o.ghost) urMount(f, J, cN, ride);  // the mammoth under him
+  if (f && !o.ghost) { if (o.rot) { ctx.save(); ctx.rotate(-o.rot); } urMount(f, J, cN, ride); if (o.rot) ctx.restore(); }  // the mammoth under him  // the mammoth under him
   // the loincloth of fur
   { ctx.fillStyle = c.fur; ctx.beginPath(); const a1 = up(J.hip, 4, 11), a2 = up(J.hip, 4, -11), b1 = up(J.hip, -14, 14), b2 = up(J.hip, -14, -12); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); ctx.lineTo(b2[0], b2[1]); ctx.lineTo(mid(b1, b2, 0.5)[0], mid(b1, b2, 0.5)[1] - 4); ctx.lineTo(b1[0], b1[1]); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = c.furB; ctx.lineWidth = 1.6; for (let i = -2; i <= 2; i++) { const q = up(J.hip, -2, i * 5), r = up(J.hip, -14, i * 5 + 1); ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(r[0], r[1]); ctx.stroke(); } }
@@ -24457,18 +24484,21 @@ PJ.add('urspear');
 { const base = CHARS.tamer.dmgFn; CHARS.tamer.dmgFn = function (a, d, h, dmg) { if (base) dmg = base.apply(this, arguments); return a && a.kAwake > 0 ? Math.round(dmg * 1.15) : dmg; }; }
 
 /* ---- the CPU (called from CPU.decide in input-cpu.js): the spear from afar, the friends in close, a parry against a start-up ---- */
+for (const d of DEMOS.tamer || []) { if (d.cpu) continue; const k = d.steps[0].key;   // (his sample combos are the CPU's routes: the close starters, and the spear throw from afar into Glacier Hunt)
+  d.cpu = { ...(/^(↓ \+ )?[UIJK]$/.test(k) ? { min: 0, max: 150 } : { min: 120, max: 300 }), meter: !!d.aMeter || /Punch \+ Kick/.test(d.steps.map(s => s.key).join(' ')) }; }
 function urCpu(f, o, dist, r) {
   const idle = !['attack', 'hitstun', 'knock', 'blockstun', 'down', 'getup'].includes(o.state), proj = projs.some(q => q.owner === o && !q.dead), threat = o.state === 'attack' && o.move && o.y <= 0;
   if (threat && dist < 150 && o.move.startup >= 10 && o.mf <= Math.max(2, o.move.startup - 6) && r < 0.28) return { btn: 'lp', bb: true };      // a blow is starting: the spear counter
   if (o.y > 40 && o.state !== 'knock' && dist < 150 && r < 0.4) return { btn: 'hp', down: true };                                                   // they are coming down: the rising thrust
   if (proj && dist < 340 && r < 0.3) return { btn: 'hp', bb: true };                                                                                 // a shot: Don steps in front
   if (dist > 300 && idle && !proj && r < 0.22) return { btn: 'lp', bf: true };                                                                       // far: throw the spear
-  if (idle && dist > 150 && dist < 330 && r < 0.16) return { btn: 'hp', ff: true };                                                                  // Sora strikes from above
-  if (idle && dist > 90 && dist < 220 && r < 0.14) return { btn: 'hk', ff: true };                                                                   // Garu pounces
-  if (idle && dist > 120 && dist < 300 && r < 0.2) return { btn: 'lp', ff: true };                                                                   // a charging thrust
-  if (idle && dist < 150 && r < 0.1) return { btn: 'hp', bb: true };                                                                              // Don sweeps his tusks across the front
+  if (idle && dist > 160 && dist < 340 && r < 0.3) return { btn: 'hp', ff: true };                                                                  // Sora strikes from above
+  if (idle && dist > 80 && dist < 240 && r < 0.3) return { btn: 'hk', ff: true };                                                                   // Garu pounces
+  if (idle && dist > 120 && dist < 300 && r < 0.3) return { btn: 'lp', ff: true };                                                                   // a charging thrust
+  if (idle && dist < 150 && r < 0.14) return { btn: 'hp', bb: true };                                                                              // Don sweeps his tusks across the front
   if (threat && dist < 140 && r < 0.1) return { btn: 'lk', bb: true };                                                                               // a blow in close: Don stomps
   if (idle && dist < 150 && r < 0.07) return { btn: 'lp', sup: true, down: true };                                                                   // the mammoth tackle
+  if (idle && dist < 205 && r < 0.62) { const q = (r * 977) % 1, k = q < 0.28 ? { btn: 'lp' } : q < 0.5 ? { btn: 'hp' } : q < 0.68 ? { btn: 'hk' } : q < 0.82 ? { btn: 'lk' } : q < 0.92 ? { btn: 'lp', down: true } : { btn: 'hk', down: true }; return k; }   // up close: keep the pressure on with the spear and the friends
   return null;
 }
 { const o = SHOW; SHOW.tamer = { intro: [['urCallW', 50], ['urCall', 95], ['urIdle', 135]], introLine: ['Sora, Garu, Don... let’s go hunting.', 'ソラ、ガル、ドン…狩りに行こう。'], win: [['urSaber', 45], ['urWin', 999]], winLine: ['The herd always comes home.', '群れは、必ず帰ってくる。'] }; }
@@ -24500,8 +24530,11 @@ const UR_GREEN = 200;
 /* ---- Don stays where he was when Uru leaves him in the air: Sora carries Uru; after the landing Uru returns to the spot ---- */
 { const base = step; step = function () { const r = base.apply(this, arguments);
   try { for (const f of (typeof fighters !== 'undefined' ? fighters : [])) { if (!f || f.key !== 'tamer') continue;
-    if (f.state === 'attack' && f.move && typeof urTigerMode === 'function') { const mode = urTigerMode(f.move); if (mode) { const mv = f.move, su = Math.max(1, mv.startup || 10), tg = urTiger(f, mode, (f.mf + 1) / su, f.mf + 1 - su), b = tg.box;   // Garu strikes where Garu is
-      if (mv.kHits) mv.kHits.forEach((h, i) => { h.a = i && mode === 'pounce' ? [b[0], b[1], 0, 190] : b; }); else if (mv.hitbox) mv.hitbox = [b[0] - 14, b[1] - 14, b[2], b[3]]; } }
+    if (f.state === 'attack' && f.move && !f.move.super && typeof urBoxOf === 'function') { const mv = f.move, su = Math.max(1, mv.startup || 10);   // each blow's box follows who strikes (the spear's leaf, Don's tusks, Sora, Garu): see urBoxOf in tamer-draw.js
+      const tigerBox = (mode, i) => { const tg = urTiger(f, mode, (f.mf + 1) / su, f.mf + 1 - su), b = tg.box; return i && mode === 'pounce' ? [b[0], b[1], 0, 190] : b; };
+      const modeOf = lb => { const m0 = urTigerMode(mv); if (m0) return m0; return /Pounce/.test(lb) ? 'pounce' : /Rake/.test(lb) ? 'rake' : /Bite/.test(lb) || mv.crouch ? 'bite' : 'swipe'; };
+      if (mv.kHits) mv.kHits.forEach((h, i) => { const lb = h.l || mv.label || '', b = urWho(lb, mv) === 'tiger' ? tigerBox(modeOf(lb), i) : urBoxOf(f, lb, i); if (b) h.a = b; });
+      else if (mv.hitbox) { const lb = mv.label || '', b = urWho(lb, mv) === 'tiger' ? tigerBox(modeOf(lb), 0) : urBoxOf(f, lb, 0); if (b) mv.hitbox = [b[0] - 14, b[1] - 14, b[2], b[3]]; } }
     const hurt = ['knock', 'down', 'getup', 'ko', 'hit', 'hitstun', 'stun', 'stunned', 'slashed', 'gbreak', 'recover', 'roll', 'broll'].includes(f.state);
     if (f._urAnchor === undefined) { f._urAnchor = f.x; f._urAir = false; f._urRet = 0; }
     else if (hurt || f.y > 6) { f._urAir = true; f._urRet = 0; }   // (Don stays where he stood: hit, juggled, rolling or in the air, Uru is alone and climbs back on afterwards)
@@ -24567,6 +24600,9 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '空中でソラがウルを運ぶ位置を上げ、ウルの頭との間隔を広げました。',
       'オープニングにウルを12人目として追加（「十二人目の戦士」の紹介→実戦映像）。ミライとウルの映像は超必殺を使わず、コンボ・バウンド・空中コンボの見本を順に見せます。集合シーンも12人になりました。',
       'リーチ：ウルとドンは同じ長さ、虎ガルはそれより長く、鷲ソラが最長（ソラの攻撃は画面の端近くまで届きます）。',
+      '当たり判定をアニメーションに合わせ直しました：槍・ドンの牙と鼻・ガルの爪と牙・ソラの突進が、実際に描かれている攻撃部位の位置だけに判定を持ちます（スーパーを除く）。',
+      'ウルのサンプルコンボを作り直し：全て途中で相手が立たない本物の連続技（打ち上げ・空中追撃・バウンド・ガルの飛びかかりで締め）に差し替え、最後まで通ることを確認しました。',
+      'ウルが転がるとき、ドン・ガル・ソラまで一緒に回らないように修正しました。',
       '同キャラ対戦の2P側：ドンは灰色の象、ガルは橙の虎、ソラは隼に変わります（ウル本人も銀毛の別色）。',
       '仲間：剣歯虎ガル／鷲ソラ／マンモスのドン。仲間は攻撃を受けるとその場で消えます。',
       '空中の攻撃は鷲ソラ、↓+Oのタックルはマンモスのドン、しゃがみ・下段の攻撃は剣歯虎ガルが連携します。',
@@ -25811,7 +25847,7 @@ function applyLang() { // header, drawer, tabs and which language of the command
   drawer.querySelectorAll('[data-l]').forEach(el => { const [en, ja] = el.dataset.l.split('|'); el.textContent = L(en, ja); });
   drawer.querySelectorAll('[data-diff]').forEach(b => { b.textContent = L(...DIFF_NAMES[b.dataset.diff]); b.classList.toggle('on', b.dataset.diff === game.diff); b.setAttribute('aria-pressed', String(b.dataset.diff === game.diff)); });
   const tagEl = document.getElementById('tagline');
-  tagEl.textContent = IS_MOBILE ? L('Eleven fighters. Touch controls: the pad on the left, U I J K on the right.', '11人のファイター。タッチ操作：左のパッドで移動、右のU・I・J・Kで攻撃。') : L('Eleven fighters. CPU battles on four difficulties, training, sample combos and online battles. Keyboard required.', '11人のファイター。4段階の難易度のCPU戦、トレーニング、コンボ見本、オンライン対戦。キーボードで操作します。');
+  tagEl.textContent = IS_MOBILE ? L('Twelve fighters. Touch controls: the pad on the left, U I J K on the right.', '12人のファイター。タッチ操作：左のパッドで移動、右のU・I・J・Kで攻撃。') : L('Twelve fighters. CPU battles on four difficulties, training, sample combos and online battles. Keyboard required.', '12人のファイター。4段階の難易度のCPU戦、トレーニング、コンボ見本、オンライン対戦。キーボードで操作します。');
   tagEl.title = tagEl.textContent; // (the whole line on hover, when it's shortened)
   const tabNames = { ctl: ['Controls', '操作'], ninja: ['Kuro', 'クロ'], brawler: ['Tetsu', 'テツ'], staff: ['Mei', 'メイ'], psychic: ['Lyra', 'ライラ'], paladin: ['Aldric', 'アルドリック'], kappa: ['Kappa', 'カッパ'], alchemist: ['Hohen', 'ホーエン'], gunman: ['Jesse', 'ジェシー'], salary: ['Tanaka', '田中'], kagu: ['Kagura', 'カグラ'], mirai: ['Mirai', 'ミライ'], tamer: ['Uru', 'ウル'] };
   drawer.querySelectorAll('.tabs button').forEach(b => { b.textContent = L(...tabNames[b.dataset.tab]); b.classList.toggle('on', b.dataset.tab === drawerTab); b.setAttribute('aria-selected', String(b.dataset.tab === drawerTab)); });
