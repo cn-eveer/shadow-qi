@@ -63,7 +63,7 @@ Object.assign(POSES, {
   mrGunW: P(-6, -20,70, -10,60, 18,-2, -28,-10), mrGunA: P(-6, 94,94, -10,100, 20,6, -30,-6), mrGunB: P(4, 10,110, 96,92, 26,0, -28,-14), mrGunC: P(-8, 92,92, 84,84, 22,10, -34,-8), // Rapid Blaster: one arm, the other, both
   mrJetW: P(20, 20,100, 0,80, 50,-30, -30,-60), mrJet: P(-62, -140,-150, -120,-140, 102,100, 60,20),  // Rocket Kick (old)
   mrJetLow: P(-84, -52,-60, -30,-40, 100,98, 70,40),  // Rocket Kick: flat out, the legs thrusting ahead
-  mrUpperW: P(44, 30,70, 20,60, 70,-20, -20,-50), mrUpper: P(-10, 176,178, -20,40, 60,-30, -6,-4),    // Cyclone Lift
+  mrUpperW: P(44, 30,70, 20,60, 70,-20, -20,-50), mrUpper: P(-24, 120,150, 40,20, 84,60, -24,-34),    // Sky Lift: a rising jet uppercut — the fist driven up, the knee up with it, the back leg trailing
   mrParry: P(-2, 84,100, 60,130, 14,-2, -22,-12), mrParryShot: P(6, 100,96, -50,-80, 30,10, -40,-10),    // Holo Shield
   mrTyW: P(4, 70,110, 60,100, 16,-2, -22,-12), mrTy: P(30, 66,76, 56,66, 56,-10, -46,-36),              // Typhoon Core: wound up between the hands
   mrBackW: P(-14, 60,150, 40,140, 40,20, 10,-10), mrBack: P(40, -10,60, 20,120, 50,0, -44,-30),       // Reverse Thruster: the shoulder
