@@ -75,7 +75,7 @@ Object.assign(POSES, {
   mrDiveW: P(168, 150,170, 140,160, 130,150, 120,150), mrDive: P(-4, 110,90, 70,60, 4,-2, -26,70),     // Jet Heel Dive: a somersault, then the heel stamps straight down
   mrLiftW: P(14, 40,110, 30,100, 30,-20, -20,-40), mrLift: P(-8, 150,168, 120,150, 64,-70, 36,-60),     // Air Sky Lift: both palms thrown up, the knees tucked — she rides the updraft straight up
   mrSup1: P(12, 90,90, 60,100, 44,-8, -44,-28), mrSup2: P(24, 86,88, 58,98, 56,-14, -52,-34), mrSup3: P(-16, 100,96, 70,104, 24,6, -40,-10), // the cannon: braced, leaning in, the recoil
-  mrPower: P(-4, 60,170, 50,160, 70,-30, -8,-4), mrWin: P(-8, 150,176, -30,60, 10,4, -40,-90),
+  mrPower: P(-4, 60,170, 50,160, 70,-30, -8,-4), mrWin: P(-8, 118,150, -30,60, 10,4, -40,-90),
   mrSky: P(30, 60,62, 56,58, 30,-30, -20,-60),                                                         // the cannon from the air: both arms down at them
   mrTkSet: P(40, -10,40, -20,30, 44,-16, -38,-42), mrTkGo: P(50, -30,40, -40,30, 60,-10, -50,-30), mrTk: P(46, 20,110, -40,20, 64,0, -52,-34), // Boost Tackle: the shoulder, the pack roaring
 });

@@ -10047,7 +10047,8 @@ function updatePose(f) {
 Object.assign(POSES, {
   vTired: P(52, -18,-28, -28,-36, 48,-8, -16,-34),      // bent over, hands on the knees, catching his breath
   vKneel: P(10, 58,100, -12,4, 90,0, 4,-90),             // down on one knee, a hand resting on it
-  vSalute: P(0, 34,172, -8,12, 22,3, -22,-8),            // the blade held upright before the face
+  vSalute: P(0, 58,146, -8,12, 22,3, -22,-8),            // the blade held upright beside the face (not across it)
+  vStaffUp: P(4, 114,136, 92,118, 38,2, -34,-14), vStaffRise: P(-8, 126,148, 102,130, 42,10, -28,-44), vCloudSit: P(20, 116,138, 98,124, 120,-20, 110,-30), // Mei's staff overhead, the hands out in front of her face
   vHandChest: P(2, 22,150, 8,18, 14,2, -14,-6),          // a hand laid on the chest
   vFlex: P(-4, 96,178, -96,180, 34,2, -34,-10),          // both arms bent up, showing off
   vFistBow: P(26, 22,112, 40,140, 18,2, -18,-6),         // fist pressed into the palm, bowing
@@ -10076,10 +10077,10 @@ const WIN = {
     final: { seq: [['chargeB', 45], ['twinPalm', 80], ['vFlex', 999]], line: ['Train harder. Come back stronger.', 'もっと鍛えて出直してこい。'] },
   },
   staff: {
-    a: { seq: [['staffWhirl', 40], ['staffUp', 70], ['cloudSit', 999]], spin: 40, line: ['Too slow~!', 'おっそーい！'] },
+    a: { seq: [['staffWhirl', 40], ['vStaffUp', 70], ['vCloudSit', 999]], spin: 40, line: ['Too slow~!', 'おっそーい！'] },
     b: { seq: [['staffWhirl', 35], ['vStaffShoulder', 999]], spin: 35, line: ['Hehe, not bad!', 'へへっ、なかなかやるね！'] },
     c: { seq: [['vLean', 75], ['idleB', 999]], line: ['Phew... I made it!', 'ふぅ…なんとか勝った！'] },
-    final: { seq: [['staffWhirl', 50], ['staffRise', 85], ['cloudSit', 999]], spin: 50, line: ['Too slow~! Catch me if you can!', 'おっそーい！捕まえてごらん！'] },
+    final: { seq: [['staffWhirl', 50], ['vStaffRise', 85], ['vCloudSit', 999]], spin: 50, line: ['Too slow~! Catch me if you can!', 'おっそーい！捕まえてごらん！'] },
   },
   psychic: {
     a: { seq: [['psyRaise', 45], ['winL', 999]], line: ['Just as foretold.', '予言どおりね。'] },
@@ -10134,12 +10135,13 @@ function winStaffSpin(f) { const set = winSet(f); return set && set.spin && f.st
 function winFX(f, t) {
   const x = f.x, y = GROUND - f.y, s = f.ch.scale, d = f.facing, fin = game.finalWin === f, tier = fin ? 'final' : f.winTier, k = f.key;
   const P = o => parts.push(o);
-  const smoke = (n, r, col) => { for (let i = 0; i < n; i++) P({ type: 'smoke', x: x + vrnd(-36, 36), y: y - vrnd(10, 160) * s, vx: vrnd(-1.6, 1.6), vy: -vrnd(0.3, 1.1), r, vr: 0.6, life: 36, max: 36, col }); };
+  const smoke = (n, r, col) => { for (let i = 0; i < n; i++) P({ type: 'smoke', x: x + side(56, 90), y: y - vrnd(10, 160) * s, vx: vrnd(-1.6, 1.6), vy: -vrnd(0.3, 1.1), r, vr: 0.6, life: 36, max: 36, col }); };
   const sweat = () => P({ type: 'aura', x: x + d * 14, y: y - 168 * s, vx: d * vrnd(0.3, 0.9), vy: 0.8, life: 18, max: 18, r: 3, col: '150,200,255' });
-  const sparkle = (col, r = 80) => { const an = vrnd(0, Math.PI * 2), q = vrnd(20, r); P({ type: 'spark', x: x + Math.cos(an) * q, y: y - 100 * s + Math.sin(an) * q, vx: vrnd(-1, 1), vy: -vrnd(0.5, 2), life: 14, max: 14, col }); };
+  const side = (a, b) => (vrnd(0, 1) < 0.5 ? -1 : 1) * vrnd(a, b); // (1.7.7: the victory particles keep to the sides of the winner — they never cross the face or the body)
+  const sparkle = (col, r = 80) => { const an = vrnd(0, Math.PI * 2), q = vrnd(46, Math.max(60, r)); P({ type: 'spark', x: x + Math.cos(an) * q, y: y - 100 * s + Math.sin(an) * q, vx: vrnd(-1, 1), vy: -vrnd(0.5, 2), life: 14, max: 14, col }); };
   const ring = (col, r, n = 1) => { for (let i = 0; i < n; i++) P({ type: 'ering', x, y: y - 4, r: r + i * 14, vr: 2.4, life: 26, max: 26, col }); };
-  const rise = (col, n = 1) => { for (let i = 0; i < n; i++) P({ type: 'aura', x: x + vrnd(-40, 40), y: y - vrnd(0, 40), vx: 0, vy: -vrnd(1, 2.5), life: 30, max: 30, r: vrnd(2, 4), col }); };
-  const fall = (col, w = 60) => P({ type: 'aura', x: x + vrnd(-w, w), y: y - vrnd(180, 260), vx: 0, vy: vrnd(1, 2), life: 40, max: 40, r: 3, col });
+  const rise = (col, n = 1) => { for (let i = 0; i < n; i++) P({ type: 'aura', x: x + side(58, 96), y: y - vrnd(0, 40), vx: 0, vy: -vrnd(1, 2.5), life: 30, max: 30, r: vrnd(2, 4), col }); };
+  const fall = (col, w = 60) => P({ type: 'aura', x: x + side(58, Math.max(90, w)), y: y - vrnd(180, 260), vx: 0, vy: vrnd(1, 2), life: 40, max: 40, r: 3, col });
   if (k === 'ninja') {
     if (tier === 'a' && t === 30) smoke(14, 12, '120,90,170');
     if (tier === 'b' && t === 40) for (let i = 0; i < 8; i++) P({ type: 'spark', x: x + d * 40, y: y - 120 * s, vx: d * vrnd(1, 5), vy: vrnd(-3, 3), life: 12, max: 12, col: '230,230,255' }); // the blade glints as it's sheathed
@@ -10173,8 +10175,8 @@ function winFX(f, t) {
     if (fin && t === 70) { P({ type: 'lbeam', x, w: 60, life: 90, max: 90 }); ring('255,240,190', 40, 3); }
   }
   if (k === 'kappa') {
-    if ((tier === 'a' || fin) && t > 40 && t < 100 && t % 5 === 0) P({ type: 'aura', x: x + vrnd(-10, 10), y: y - 150 * s, vx: vrnd(-2, 2), vy: -2.5, life: 18, max: 18, r: 3, col: '150,215,255' });
-    if (tier === 'c' && t % 9 === 0) P({ type: 'aura', x: x + vrnd(-14, 14), y: y - 120 * s, vx: 0, vy: 1.5, life: 20, max: 20, r: 2.5, col: '150,215,255' }); // the dish drips
+    if ((tier === 'a' || fin) && t > 40 && t < 100 && t % 5 === 0) P({ type: 'aura', x: x + side(56, 80), y: y - 150 * s, vx: vrnd(-2, 2), vy: -2.5, life: 18, max: 18, r: 3, col: '150,215,255' });
+    if (tier === 'c' && t % 9 === 0) P({ type: 'aura', x: x + side(50, 70), y: y - 120 * s, vx: 0, vy: 1.5, life: 20, max: 20, r: 2.5, col: '150,215,255' }); // the dish drips
     if (fin && t === 100) { P({ type: 'wcol', x: x - 90, w: 30, life: 36, max: 36, col: '150,215,255' }); P({ type: 'wcol', x: x + 90, w: 30, life: 36, max: 36, col: '150,215,255' }); }
     if (fin && t > 100 && t % 6 === 0) P({ type: 'ring', x: x + vrnd(-120, 120), y: y - vrnd(40, 200), r: vrnd(4, 9), vr: 0.15, life: 30, max: 30, col: '190,235,255' }); // bubbles
   }
@@ -16255,7 +16257,7 @@ Object.assign(POSES, {
   mrDiveW: P(168, 150,170, 140,160, 130,150, 120,150), mrDive: P(-4, 110,90, 70,60, 4,-2, -26,70),     // Jet Heel Dive: a somersault, then the heel stamps straight down
   mrLiftW: P(14, 40,110, 30,100, 30,-20, -20,-40), mrLift: P(-8, 150,168, 120,150, 64,-70, 36,-60),     // Air Sky Lift: both palms thrown up, the knees tucked — she rides the updraft straight up
   mrSup1: P(12, 90,90, 60,100, 44,-8, -44,-28), mrSup2: P(24, 86,88, 58,98, 56,-14, -52,-34), mrSup3: P(-16, 100,96, 70,104, 24,6, -40,-10), // the cannon: braced, leaning in, the recoil
-  mrPower: P(-4, 60,170, 50,160, 70,-30, -8,-4), mrWin: P(-8, 150,176, -30,60, 10,4, -40,-90),
+  mrPower: P(-4, 60,170, 50,160, 70,-30, -8,-4), mrWin: P(-8, 118,150, -30,60, 10,4, -40,-90),
   mrSky: P(30, 60,62, 56,58, 30,-30, -20,-60),                                                         // the cannon from the air: both arms down at them
   mrTkSet: P(40, -10,40, -20,30, 44,-16, -38,-42), mrTkGo: P(50, -30,40, -40,30, 60,-10, -50,-30), mrTk: P(46, 20,110, -40,20, 64,0, -52,-34), // Boost Tackle: the shoulder, the pack roaring
 });
@@ -23634,6 +23636,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '全キャラ・全形態に「打ち上げ・バウンド・頭上・対空」がそろうように、足りなかった技に属性を追加（技の動きは変えない）：田中・天使「天の眼差し」を頭上段に、田中・悪魔「地獄の間欠泉」に対空アーマー、アルドリック「天への昇り」に対空アーマー、ホーエン（鎧）の「ピラースパイク」に対空アーマー、ミライ「ジェットダイブ」を頭上段・「スカイリフト」に対空アーマー、カグラ「十ノ型 滴る火」を頭上段に。',
       'ミライ「スカイリフト」（→→＋K）：棒立ちで両手を上げる姿勢をやめ、のけぞって拳を突き上げる昇りアッパーに（らせんの渦の演出はそのまま）。空中→→＋Kの「エアスカイリフト」も、体が横倒しで足だけ上がる不自然な姿勢をやめ、両手を突き上げ膝をたたんでまっすぐ上昇する姿勢に（判定とフレームは変更なし）。',
       'メイの勝利ポーズ：雲に乗れていなかった（腰のまわりに雲があるだけで足は床についていた）のを直し、勝利すると雲の上に座ったまま少し浮き上がり、雲は座っている位置の真下に出るように。',
+      '勝利ポーズで顔が隠れないように修正：勝利時の粒の演出を体の左右に寄せて顔や体の上を通らないようにし、メイは杖を持つ手を顔の前から外し、ミライは腕を顔の横に、アルドリックは剣を顔の横に構えるようにした。',
       '他の9人に「最大ダメージコンボ」の見本を追加（探索で見つけた最大ダメージ。ゲージ満タンで超必殺も使う：クロ542、田中652、テツ512、メイ469、ホーエン368 ほか）。「最長コンボ（打ち上げ2回＋バウンド2回）」はクロ・テツ・ライラ・アルドリック・カッパ・ジェシーにある。メイは今の技のまま、空中←←＋Kを2回使う形で最長見本（LBLB、ダメージ462）を追加。田中は憑依で形態を替えるたびに上限がリセットされるのを使い、打ち上げ3回＋バウンド3回の最長見本（ダメージ406）を追加。ホーエンもゴーレムメテオを2回使う最長見本（LBLB、ダメージ328）を追加。ルールの変更はなし。',
       '他の9人のコンボ見本も作り直し：開始技・締め技がかぶらないものを自動で選ぶ（見本の数は6〜9個）。最後の技が当たらない見本は外し、カグラ・ミライの締め技も全部ヒットするものに差し替え、ミライは相手が宙にいるうちに当たる空中の締め技（エアバトン・ジェットダイブ・メテオパンチ・エアヒール・スカイフレア・ジェットヒールダイブ）に変えた。',
       'コンボ見本モード：「自動リプレイ（L）」を追加（オンだと同じコンボをくり返す）。トレーニングと同じ「ダメージ履歴」（1発ごとの技名とダメージ）も表示。コマンド表示は枠の大きさを固定し、長いときは最大2行に折り返す。',

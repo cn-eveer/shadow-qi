@@ -7,7 +7,8 @@
 Object.assign(POSES, {
   vTired: P(52, -18,-28, -28,-36, 48,-8, -16,-34),      // bent over, hands on the knees, catching his breath
   vKneel: P(10, 58,100, -12,4, 90,0, 4,-90),             // down on one knee, a hand resting on it
-  vSalute: P(0, 34,172, -8,12, 22,3, -22,-8),            // the blade held upright before the face
+  vSalute: P(0, 58,146, -8,12, 22,3, -22,-8),            // the blade held upright beside the face (not across it)
+  vStaffUp: P(4, 114,136, 92,118, 38,2, -34,-14), vStaffRise: P(-8, 126,148, 102,130, 42,10, -28,-44), vCloudSit: P(20, 116,138, 98,124, 120,-20, 110,-30), // Mei's staff overhead, the hands out in front of her face
   vHandChest: P(2, 22,150, 8,18, 14,2, -14,-6),          // a hand laid on the chest
   vFlex: P(-4, 96,178, -96,180, 34,2, -34,-10),          // both arms bent up, showing off
   vFistBow: P(26, 22,112, 40,140, 18,2, -18,-6),         // fist pressed into the palm, bowing
@@ -36,10 +37,10 @@ const WIN = {
     final: { seq: [['chargeB', 45], ['twinPalm', 80], ['vFlex', 999]], line: ['Train harder. Come back stronger.', 'もっと鍛えて出直してこい。'] },
   },
   staff: {
-    a: { seq: [['staffWhirl', 40], ['staffUp', 70], ['cloudSit', 999]], spin: 40, line: ['Too slow~!', 'おっそーい！'] },
+    a: { seq: [['staffWhirl', 40], ['vStaffUp', 70], ['vCloudSit', 999]], spin: 40, line: ['Too slow~!', 'おっそーい！'] },
     b: { seq: [['staffWhirl', 35], ['vStaffShoulder', 999]], spin: 35, line: ['Hehe, not bad!', 'へへっ、なかなかやるね！'] },
     c: { seq: [['vLean', 75], ['idleB', 999]], line: ['Phew... I made it!', 'ふぅ…なんとか勝った！'] },
-    final: { seq: [['staffWhirl', 50], ['staffRise', 85], ['cloudSit', 999]], spin: 50, line: ['Too slow~! Catch me if you can!', 'おっそーい！捕まえてごらん！'] },
+    final: { seq: [['staffWhirl', 50], ['vStaffRise', 85], ['vCloudSit', 999]], spin: 50, line: ['Too slow~! Catch me if you can!', 'おっそーい！捕まえてごらん！'] },
   },
   psychic: {
     a: { seq: [['psyRaise', 45], ['winL', 999]], line: ['Just as foretold.', '予言どおりね。'] },
@@ -94,12 +95,13 @@ function winStaffSpin(f) { const set = winSet(f); return set && set.spin && f.st
 function winFX(f, t) {
   const x = f.x, y = GROUND - f.y, s = f.ch.scale, d = f.facing, fin = game.finalWin === f, tier = fin ? 'final' : f.winTier, k = f.key;
   const P = o => parts.push(o);
-  const smoke = (n, r, col) => { for (let i = 0; i < n; i++) P({ type: 'smoke', x: x + vrnd(-36, 36), y: y - vrnd(10, 160) * s, vx: vrnd(-1.6, 1.6), vy: -vrnd(0.3, 1.1), r, vr: 0.6, life: 36, max: 36, col }); };
+  const smoke = (n, r, col) => { for (let i = 0; i < n; i++) P({ type: 'smoke', x: x + side(56, 90), y: y - vrnd(10, 160) * s, vx: vrnd(-1.6, 1.6), vy: -vrnd(0.3, 1.1), r, vr: 0.6, life: 36, max: 36, col }); };
   const sweat = () => P({ type: 'aura', x: x + d * 14, y: y - 168 * s, vx: d * vrnd(0.3, 0.9), vy: 0.8, life: 18, max: 18, r: 3, col: '150,200,255' });
-  const sparkle = (col, r = 80) => { const an = vrnd(0, Math.PI * 2), q = vrnd(20, r); P({ type: 'spark', x: x + Math.cos(an) * q, y: y - 100 * s + Math.sin(an) * q, vx: vrnd(-1, 1), vy: -vrnd(0.5, 2), life: 14, max: 14, col }); };
+  const side = (a, b) => (vrnd(0, 1) < 0.5 ? -1 : 1) * vrnd(a, b); // (1.7.7: the victory particles keep to the sides of the winner — they never cross the face or the body)
+  const sparkle = (col, r = 80) => { const an = vrnd(0, Math.PI * 2), q = vrnd(46, Math.max(60, r)); P({ type: 'spark', x: x + Math.cos(an) * q, y: y - 100 * s + Math.sin(an) * q, vx: vrnd(-1, 1), vy: -vrnd(0.5, 2), life: 14, max: 14, col }); };
   const ring = (col, r, n = 1) => { for (let i = 0; i < n; i++) P({ type: 'ering', x, y: y - 4, r: r + i * 14, vr: 2.4, life: 26, max: 26, col }); };
-  const rise = (col, n = 1) => { for (let i = 0; i < n; i++) P({ type: 'aura', x: x + vrnd(-40, 40), y: y - vrnd(0, 40), vx: 0, vy: -vrnd(1, 2.5), life: 30, max: 30, r: vrnd(2, 4), col }); };
-  const fall = (col, w = 60) => P({ type: 'aura', x: x + vrnd(-w, w), y: y - vrnd(180, 260), vx: 0, vy: vrnd(1, 2), life: 40, max: 40, r: 3, col });
+  const rise = (col, n = 1) => { for (let i = 0; i < n; i++) P({ type: 'aura', x: x + side(58, 96), y: y - vrnd(0, 40), vx: 0, vy: -vrnd(1, 2.5), life: 30, max: 30, r: vrnd(2, 4), col }); };
+  const fall = (col, w = 60) => P({ type: 'aura', x: x + side(58, Math.max(90, w)), y: y - vrnd(180, 260), vx: 0, vy: vrnd(1, 2), life: 40, max: 40, r: 3, col });
   if (k === 'ninja') {
     if (tier === 'a' && t === 30) smoke(14, 12, '120,90,170');
     if (tier === 'b' && t === 40) for (let i = 0; i < 8; i++) P({ type: 'spark', x: x + d * 40, y: y - 120 * s, vx: d * vrnd(1, 5), vy: vrnd(-3, 3), life: 12, max: 12, col: '230,230,255' }); // the blade glints as it's sheathed
@@ -133,8 +135,8 @@ function winFX(f, t) {
     if (fin && t === 70) { P({ type: 'lbeam', x, w: 60, life: 90, max: 90 }); ring('255,240,190', 40, 3); }
   }
   if (k === 'kappa') {
-    if ((tier === 'a' || fin) && t > 40 && t < 100 && t % 5 === 0) P({ type: 'aura', x: x + vrnd(-10, 10), y: y - 150 * s, vx: vrnd(-2, 2), vy: -2.5, life: 18, max: 18, r: 3, col: '150,215,255' });
-    if (tier === 'c' && t % 9 === 0) P({ type: 'aura', x: x + vrnd(-14, 14), y: y - 120 * s, vx: 0, vy: 1.5, life: 20, max: 20, r: 2.5, col: '150,215,255' }); // the dish drips
+    if ((tier === 'a' || fin) && t > 40 && t < 100 && t % 5 === 0) P({ type: 'aura', x: x + side(56, 80), y: y - 150 * s, vx: vrnd(-2, 2), vy: -2.5, life: 18, max: 18, r: 3, col: '150,215,255' });
+    if (tier === 'c' && t % 9 === 0) P({ type: 'aura', x: x + side(50, 70), y: y - 120 * s, vx: 0, vy: 1.5, life: 20, max: 20, r: 2.5, col: '150,215,255' }); // the dish drips
     if (fin && t === 100) { P({ type: 'wcol', x: x - 90, w: 30, life: 36, max: 36, col: '150,215,255' }); P({ type: 'wcol', x: x + 90, w: 30, life: 36, max: 36, col: '150,215,255' }); }
     if (fin && t > 100 && t % 6 === 0) P({ type: 'ring', x: x + vrnd(-120, 120), y: y - vrnd(40, 200), r: vrnd(4, 9), vr: 0.15, life: 30, max: 30, col: '190,235,255' }); // bubbles
   }
