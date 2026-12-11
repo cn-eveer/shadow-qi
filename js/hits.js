@@ -485,7 +485,6 @@ function applyHit(a, d, h, side, hb, hu) {
   if (d.jugSpent && d.state === 'knock' && !(a.move && a.move.super && !a.move.kTackle)) return null; // (a Lv2 or Lv3 super still lands on someone whose juggle ran out) the juggle limit was reached: nothing can pick them up again before they land (no infinite juggles)
   if (a.ch.dmgMul && h.dmg) h = { ...h, dmg: Math.round(h.dmg * a.ch.dmgMul) }; // a fighter-wide power boost (Mei, Lyra)
   { const sk = a.move && a.move.super ? a.move.id + (a.ch.possess || '') : null; if (sk && SUPER_EQ[sk] && h.dmg) h = { ...h, dmg: Math.max(1, Math.round(h.dmg * SUPER_EQ[sk] * (SUPER_REF[a.key] && !a.ch.possess ? SUPER_REF[a.key] / (a.ch.dmgMul || 1) : 1))) }; } // (supers stay even whatever a fighter's overall damage is set to) // every super lands about the same total damage (not the kappa's flood or Aldric's sanctuary)
-  if (h.dmg && a.ctrl instanceof CPU && !game.watch && !game.training && !game.online) h = { ...h, dmg: Math.round(h.dmg * dif().dmg) }; // the CPU hits softer on Easy, harder on Hard and Hell
   if (d.ch.possess === 'double') h = { ...h, dmg: Math.round((h.dmg || 0) * 0.5) }; // double possession: he can't guard, so he takes half damage (his only protection: no armor, and he can be launched like anyone)
   if (a.ch.jugHitMul && h.dmg && d.state === 'knock' && d.juggle) h = { ...h, dmg: Math.round(h.dmg * a.ch.jugHitMul) }; // Lyra: everything she lands on a juggled opponent (crystals, orbs, rays too) hits harder
   const cx = (Math.max(hb.x0, hu.x0) + Math.min(hb.x1, hu.x1)) / 2;

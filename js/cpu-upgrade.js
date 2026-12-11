@@ -2,7 +2,7 @@
 /* The CPU knows the whole game now: it uses its specials, its dash attacks, the grab (and the tackle after it), its anti-air against jumpers, its air attacks and air techniques, the mix-up
    (an overhead against a crouching guard, a low against a standing one), the super inside a juggle — and it plays the strong sample combos, not only the weak ones.
    How often depends on the difficulty (CPU_UP.p). Loaded after input-cpu.js and every fighter's file. */
-const CPU_UP = { p: () => game.watch ? 0.65 : ({ easy: 0.12, medium: 0.4, hard: 0.75, hell: 1 }[game.diff] ?? 0.4) };
+const CPU_UP = { p: () => game.watch ? 0.65 : ({ easy: 0.08, medium: 0.25, hard: 0.5, hell: 0.75 }[game.diff] ?? 0.4) };
 const AA_MOVES = { // ← ← / → → techniques and normals that beat a jump-in (with the distance they work at)
   ninja: [{ btn: 'hk', bb: true, lo: 70, hi: 250 }], brawler: [{ btn: 'hk', bb: true, lo: 30, hi: 180 }],
   staff: [{ btn: 'hk', bb: true, lo: 60, hi: 260 }, { btn: 'lk', bb: true, lo: 40, hi: 200 }],
@@ -69,7 +69,7 @@ const routeBonus = (f, r) => (typeof tanakaRouteBonus === 'function' ? tanakaRou
 { const base = pickRoute; pickRoute = function (f, kind, dist) {
     if (kind === 'neutral') { const o = other(f); if (o && o.state === 'attack' && o.move && dist < 280 && o.mf <= o.move.startup + (o.move.active || 0) && !o.hitConnected) return null; // (never start a combo into their blow: wait until it has been guarded or has missed)
       if (o && (o.state === 'dash' || (o.state === 'jump' && o.y > 40)) && dist < 220) return null; }
-    const tries = game.watch ? 9 : ({ easy: 1, medium: 4, hard: 6, hell: 8 }[game.diff] ?? 3), cands = new Map();
+    const tries = game.watch ? 9 : ({ easy: 1, medium: 2, hard: 4, hell: 6 }[game.diff] ?? 3), cands = new Map();
     for (let i = 0; i < tries; i++) { const r = base.call(this, f, kind, dist); if (r) { const k = r.demo || r.name; if (!cands.has(k)) cands.set(k, r); } }
     if (!cands.size) return null;
     const ctl = f.ctrl, hist = ctl ? (ctl.routeHist = ctl.routeHist || []) : null, temp = game.watch ? 16 : 9; // (watching: flatter, so more of them show up)

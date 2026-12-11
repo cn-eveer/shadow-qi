@@ -5,6 +5,12 @@
 Object.assign(DIFFS.medium, { react: [17, 26], block: 0.88, think: [30, 62], combo: 1.2, punish: 0.45 });
 Object.assign(DIFFS.hard, { react: [13, 19], block: 0.94, think: [22, 44], combo: 2.1, punish: 0.75 });
 Object.assign(DIFFS.hell, { react: [10, 15], block: 0.97, think: [18, 34], combo: 2.8, punish: 0.92 });
+DIFFS.watch = { ...DIFFS.hell }; // (CPU vs CPU keeps the sharp 地獄 settings above, whatever the player-facing levels below are)
+// 1.7.9: every player-facing level is toned down (no damage scaling any more: the CPU hits for what the move does) — it reacts later, guards, punishes and goes for combos less
+Object.assign(DIFFS.easy, { react: [30, 50], block: 0.35, think: [70, 110], combo: 0.2, punish: 0.08 });
+Object.assign(DIFFS.medium, { react: [22, 34], block: 0.7, think: [40, 80], combo: 0.6, punish: 0.25 });
+Object.assign(DIFFS.hard, { react: [17, 26], block: 0.82, think: [30, 60], combo: 1.1, punish: 0.45 });
+Object.assign(DIFFS.hell, { react: [13, 19], block: 0.9, think: [22, 44], combo: 1.6, punish: 0.65 });
 CHARS.salary.cpuBlock = Math.max(CHARS.salary.cpuBlock || 0, 0.95); // (Tanaka guards: he is the one who answers first)
 
 // --- variety: the same technique is not chosen again and again (a CPU vs CPU fight shows what each fighter can do) ---
@@ -195,7 +201,7 @@ function tanakaPunishRoute(f, o, dist, gap) {
 const kVuln = o => { const s = o.state; if (['hitstun', 'blockstun', 'knock', 'down', 'stunned', 'gbreak', 'recover', 'land'].includes(s)) return true; return s === 'attack' && !!o.move && o.move.startup < 900 && o.mf > o.move.startup + (o.move.active || 0) && busyLeft(o) >= 8; };
 const KURO_PASSIVE = true, KURO_TRADE = true;
 const KURO_SAFE_P = 0.85, KURO_UNSAFE_P = 0.35;
-const KURO_TRADE_P = { easy: 0.15, medium: 0.4, hard: 0.6, hell: 0.75 }, KURO_POKE_P = 0.1;
+const KURO_TRADE_P = { easy: 0.1, medium: 0.25, hard: 0.4, hell: 0.55 }, KURO_POKE_P = 0.1;
 { const base = CPU.prototype.read; CPU.prototype.read = function (f, frame, o) {
     if (KURO_TRADE && f.key === 'ninja' && isSpec(f) && o && o !== f && f.y <= 0 && o.y <= 0 && f.atkCD <= 0 && !this.route
         && (f.state === 'stand' || f.state === 'crouch' || f.state === 'guard' || f.state === 'walk') && f.guard >= TACKLE_GUARD + 15
@@ -222,4 +228,4 @@ const KURO_TRADE_P = { easy: 0.15, medium: 0.4, hard: 0.6, hell: 0.75 }, KURO_PO
   }; }
 
 // ---------- CPU vs CPU always plays at 地獄 (hell): while a watch match is on, the difficulty reads as hell; the player's own choice (menu, saved setting) is untouched ----------
-{ let saved = game.diff; Object.defineProperty(game, 'diff', { configurable: true, enumerable: true, get() { return game.watch && game.mode !== 'menu' ? 'hell' : saved; }, set(v) { saved = v; } }); }
+{ let saved = game.diff; Object.defineProperty(game, 'diff', { configurable: true, enumerable: true, get() { return game.watch && game.mode !== 'menu' ? 'watch' : saved; }, set(v) { saved = v; } }); }

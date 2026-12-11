@@ -4,6 +4,14 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.10', date: '2026-12-12', notes: [
+    { g: 'CPU対戦', items: [
+      'CPUの与ダメージ補正（地獄は+30%など）をやめました。CPUは技そのままのダメージで攻撃します。',
+      '全難易度を弱めました：反応が遅く、ガード・反撃・コンボの頻度が下がります（地獄は、前のむずかしいより少し弱いくらい）。',
+      'CPU対CPUの観戦は、これまでどおりの強さのままです。',
+      'こちらの攻撃のダメージは、難易度で変わることはありません（確認済み）。',
+    ] },
+  ] },
   { v: '1.7.9', date: '2026-12-11', notes: [
     { g: '新キャラクター「ウル」', items: [
       '12人目の戦士。氷河期の少年ウルがマンモスのドンに乗って戦います。',

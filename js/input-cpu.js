@@ -90,7 +90,7 @@ const DIFF_ORDER = ['easy', 'medium', 'hard', 'hell'], DIFF_NAMES = { easy: ['Ea
 const dif = () => DIFFS[game.diff] || DIFFS.medium;
 const cpuP = (p, watchP) => game.watch ? watchP : Math.min(0.95, p * dif().combo); // chance of going for a combo route
 // how many frames late it may be and still go for a punish (a slower CPU only punishes the big openings)
-const PUNISH_SLACK = { easy: 7, medium: 2, hard: 1, hell: 0 };
+const PUNISH_SLACK = { easy: 9, medium: 5, hard: 3, hell: 1 };
 const punishSlack = () => game.watch ? 1 : (PUNISH_SLACK[game.diff] ?? 2);
 
 /* ---- frame data, read live from the fight ---- */
@@ -182,7 +182,7 @@ function nextHitBlk(f, mv, tok) {
   return nm ? { blk: nm.blockAdv ?? nm.advBlock ?? -10, gap: !!nm.guardGap } : null;
 }
 // how well it reads the frames (stops an unsafe string when guarded, guards when it's behind): Easy often doesn't
-const SMART = { easy: 0.3, medium: 0.75, hard: 0.9, hell: 1 };
+const SMART = { easy: 0.25, medium: 0.55, hard: 0.7, hell: 0.85 };
 const smart = () => game.watch ? 0.85 : (SMART[game.diff] ?? 0.75);
 // Kuro's sample combos were made for his old multi-hit techniques: he combos from what lands instead
 const useRoutes = f => true; // (every fighter plays the sample combos now, Kuro too)
