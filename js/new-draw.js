@@ -263,7 +263,7 @@ function drawMirai(J, C0, o) {
   seg(J.sh, J.head, 8, sk);
   ctx.save(); ctx.translate(J.head[0], J.head[1]); ctx.rotate(-Math.atan2(td[0], td[1])); ctx.scale(big, big);
   const tail = (ax, ay, len, w, col, dir) => { let pv = [ax, ay]; for (let i = 1; i <= len; i++) { const q = [ax - i * 3.4 * dir[0] - sp * i * 0.5, ay + (-i * 4.4) * dir[1] + Math.sin(t * 0.18 + i * 0.8) * i * 0.8]; seg(pv, q, Math.max(2, w - i * 0.9), col); pv = q; } };
-  ctx.fillStyle = sh(c.top, -10); ctx.beginPath(); ctx.moveTo(-12, 4); ctx.lineTo(-13, 20); ctx.lineTo(-3, 13); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(3, 13); ctx.lineTo(9, 20); ctx.lineTo(12, 5); ctx.closePath(); ctx.fill(); // the ears
+  // (the cat ears on the hood are gone: no horns on top of her head)
   tail(-8, 6, 5, 7.5, c.hair, [1.2, 1]); tail(-5, 8, 5, 6.5, sh(c.hair, -10), [0.8, 1.2]);
   dot([0, 0], 12, sk);
   ctx.fillStyle = c.hair; ctx.beginPath(); ctx.arc(0, 0.8, 12.9, Math.PI * 0.04, Math.PI * 1.2); ctx.closePath(); ctx.fill();
