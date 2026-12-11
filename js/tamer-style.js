@@ -1,0 +1,68 @@
+'use strict';
+/* ================= Uru (1.7.9): his stance, the spear throw, the herd's bond, the CPU and his lines ================= */
+const urNew = f => f && f.key === 'tamer';
+SPEC_POWER.tamer = { t: 600 }; SPEC_POWER_POSE.tamer = 'urPower';
+{ const base = targetPose; targetPose = function (f) {
+    const r = base.apply(this, arguments);
+    if (!urNew(f) || f.grabLock > 0 || !isSpec(f)) return r;
+    switch (f.state) {
+      case 'crouch': return f.backHeld ? POSES.urCGuard : r;
+      case 'guard': return POSES.urGuard;
+      case 'blockstun': return f.cguard ? POSES.urCGuard : POSES.urGuard;
+      case 'recover': return f.backHeld ? POSES.urGuard : r;
+      case 'jump': { const p = { ...POSES.urJump }, v = clamp((f.vy || 0) / 14, -1, 1); p.l1l += v * 12; p.l2l += v * 10; p.t -= v * 4; return p; }
+      case 'land': return POSES.urLand;
+      case 'dash': return POSES.urDashP;
+      case 'bdash': return f.st < 7 ? POSES.urBDash : lerpPose(POSES.urBDash, POSES[f.ch.idle], (f.st - 7) / 5);
+      case 'stand': if (Math.abs(f.vx) > 0.1 && !(typeof showOn === 'function' && showOn())) { const p = { ...POSES[f.ch.idle] }, s = Math.sin(f.walkPh), c = Math.cos(f.walkPh); // a hunter's stalk: low, the spear level, the feet placed
+          p.l1u = 30 + s * 14; p.l2u = -22 - s * 14; p.l1l = p.l1u - 24 - Math.max(0, c) * 8; p.l2l = p.l2u - 14 - Math.max(0, -c) * 8; p.t += 4; return p; }
+    }
+    return r;
+  }; }
+{ const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (mv && urNew(f)) mv.drawFX = null; return mv; }; }
+{ const base = kuroSeqPose; kuroSeqPose = function (f, mf, mv) {
+    if (urNew(f) && mv && mv.kSeq && mv.kSeq.tackle && mv.kHits) { const first = mv.kHits[0].su - 1; if (mf < first - 6) return mf <= 4 ? lerpPose(f.prevPose || POSES.urTkGo, POSES.urTkGo, ease(mf / 4)) : POSES.urTkGo; }
+    return base.apply(this, arguments);
+  }; }
+
+/* ---- the spear throw (← → + U): the spear flies along the ground-level line; he stands empty-handed until it lands ---- */
+const UR_SHOT = { urThrow: { label: 'Spear Throw', pose: 'urThrow', wind: 'urThrowW', type: 'urspear', y: 84, vx: 12, r: 14, life: 40, hits: 1, kd: false, height: 'mid', sfx: 'shot' } };
+PJ.add('urspear');
+{ const base = specialMoveBase; specialMoveBase = function (id) {
+  const S = UR_SHOT[id]; if (!S) return base.apply(this, arguments);
+  return { id, label: S.label, height: S.height, startup: 14, active: 2, recovery: 10, fixedFrames: true, wind: S.wind, pose: S.pose, hitbox: null, aura: false,
+    onFrame(f, o, mf) { f.vx *= 0.6; if (mf !== f.move.startup) return; const e = KT[id] || {}; sfx(S.sfx);
+      spawnPJ(f, S.type, { x: f.x + f.facing * 64 * f.ch.scale, y: S.y, vx: f.facing * S.vx, life: S.life, r: S.r, hits: 1, interval: 3,
+        h: { dmg: Math.round(e.dmg || 40), stun: 18, bstun: 8, push: 2, gdrain: 8, kd: false, height: S.height, label: e.label || S.label } });
+      for (let i = 0; i < 5; i++) parts.push({ type: 'spark', x: f.x + f.facing * 60, y: GROUND - S.y + rnd(-8, 8), vx: f.facing * rnd(1, 4), vy: rnd(-2, 1), life: 10, max: 10, col: '200,230,255' }); } };
+}; }
+{ const base = pjDraw; pjDraw = function (p) {
+  if (p.type !== 'urspear') return base.apply(this, arguments);
+  const x = p.x, y = GROUND - p.y, d = Math.sign(p.vx) || 1; ctx.save(); ctx.translate(x, y); ctx.scale(d, 1);
+  ctx.strokeStyle = 'rgba(190,225,250,.35)'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-70, 0); ctx.lineTo(-20, 0); ctx.stroke();
+  seg([-46, 0], [30, 0], 4.6, '#6a4a2a'); dot([-47, 0], 3, '#efe6cf'); seg([-40, 0], [-30, 5], 2.4, '#efe6cf'); seg([-40, 0], [-28, -4], 2.4, '#d9a050');
+  ctx.fillStyle = '#8d8a82'; ctx.beginPath(); ctx.moveTo(30, -5.4); ctx.lineTo(40, -7.6); ctx.lineTo(62, 0); ctx.lineTo(40, 7.6); ctx.lineTo(30, 5.4); ctx.closePath(); ctx.fill();
+  ctx.restore(); }; }
+
+/* ---- the herd's bond (P + K): while it lasts, his blows hit harder; the friends show beside him after each ---- */
+{ const base = CHARS.tamer.dmgFn; CHARS.tamer.dmgFn = function (a, d, h, dmg) { if (base) dmg = base.apply(this, arguments); return a && a.kAwake > 0 ? Math.round(dmg * 1.15) : dmg; }; }
+
+/* ---- the CPU (called from CPU.decide in input-cpu.js): the spear from afar, the friends in close, a parry against a start-up ---- */
+function urCpu(f, o, dist, r) {
+  const idle = !['attack', 'hitstun', 'knock', 'blockstun', 'down', 'getup'].includes(o.state), proj = projs.some(q => q.owner === o && !q.dead), threat = o.state === 'attack' && o.move && o.y <= 0;
+  if (threat && dist < 150 && o.move.startup >= 10 && o.mf <= Math.max(2, o.move.startup - 6) && r < 0.28) return { btn: 'lp', bb: true };      // a blow is starting: the spear counter
+  if (o.y > 40 && o.state !== 'knock' && dist < 150 && r < 0.4) return { btn: 'hp', down: true };                                                   // they are coming down: the rising thrust
+  if (proj && dist < 340 && r < 0.3) return { btn: 'hp', bb: true };                                                                                 // a shot: Don steps in front
+  if (dist > 300 && idle && !proj && r < 0.22) return { btn: 'lp', bf: true };                                                                       // far: throw the spear
+  if (idle && dist > 150 && dist < 330 && r < 0.16) return { btn: 'hp', ff: true };                                                                  // Sora strikes from above
+  if (idle && dist > 90 && dist < 220 && r < 0.14) return { btn: 'hk', ff: true };                                                                   // Garu pounces
+  if (idle && dist > 120 && dist < 300 && r < 0.2) return { btn: 'lp', ff: true };                                                                   // a charging thrust
+  return null;
+}
+{ const o = SHOW; SHOW.tamer = { intro: [['urCallW', 50], ['urCall', 95], ['urIdle', 135]], introLine: ['Sora, Garu, Don... let’s go hunting.', 'ソラ、ガル、ドン…狩りに行こう。'], win: [['urSaber', 45], ['urWin', 999]], winLine: ['The herd always comes home.', '群れは、必ず帰ってくる。'] }; }
+WIN.tamer = {
+  a: { seq: [['urSaber', 30], ['urWin', 999]], line: ['Not one of us was scratched!', '誰ひとり傷ついてないよ！'] },
+  b: { seq: [['urCall', 45], ['urIdle', 999]], line: ['Good hunt, everyone.', 'いい狩りだったね、みんな。'] },
+  c: { seq: [['vSlump', 60], ['urIdle', 999]], line: ['...We made it. Barely.', '…なんとか、勝てた。'] },
+  final: { seq: [['urCall', 35], ['urPower', 85], ['urWin', 999]], line: ['The ice remembers the hunters!', '氷は、狩人を忘れない！'] },
+};

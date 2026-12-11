@@ -4,6 +4,15 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.9', date: '2026-12-11', notes: [
+    { g: '新キャラクター「ウル」（獣使いの少年）', items: [
+      '氷河期の少年ウルが参戦（12人目）。石の槍で突くだけの戦い方で、ボタンは増えず、いつものコマンドで仲間が来て一撃して去ります。',
+      '仲間：剣歯虎ガル／鷲ソラ／マンモスのドン。仲間は攻撃を受けるとその場で消えます。',
+      '空中の攻撃は鷲ソラ、↓+Oのタックルはマンモスのドン、しゃがみ・下段の攻撃は剣歯虎ガルが連携します。',
+      'パワーアップ「群れの絆」（O）中は与ダメージ＋15%。Lv2・Lv3の超必殺も通常ゲージで使えます。',
+      '少年らしく小柄で幼い見た目（体格0.84）。2P用の別配色、入場・勝利セリフ、技表、CPUに対応。'
+    ] },
+  ] },
   { v: '1.7.8', date: '2026-12-11', notes: [
     { g: 'カグラ・ミライ：セリフを追加', items: [
       '登場のセリフと、ラウンド勝利・試合勝利のセリフを追加した（勝ち方の余裕で3種類）。カグラ：「刃は、もう抜いてある。」／ミライ：「ブースター全開！いくよ、いくよ！」など。登場と勝利のポーズも付けた。',

@@ -660,7 +660,8 @@ body.mobile.hasbar .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(
           ><button data-tab="kappa">Kappa</button
           ><button data-tab="salary">Tanaka</button
           ><button data-tab="kagu">Kagura</button
-          ><button data-tab="mirai">Mirai</button>
+          ><button data-tab="mirai">Mirai</button
+          ><button data-tab="tamer">Uru</button>
         </div>
         <div class="dbody">
           <section class="info" id="info"></section>
@@ -2187,6 +2188,97 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技は本数分を消費。</p>
       <p class="note"><b>キャンセル。</b> U・J・I・K・↓+U・↓+Jは必殺技（ヒット・ガード）か超必殺技（ヒット）へキャンセルできる。ジャンプ攻撃は空中必殺技へ。</p>
       <p class="note"><b>上段としゃがみ。</b> 上段の通常技と連続技はしゃがんだ相手の上を空振りする。必殺技と超必殺技はしゃがんでもかわせない。</p>
+    </article>
+`);
+
+</script>
+    <script>
+'use strict';
+// Move list: Uru, in English and then Japanese (generated from the move table in js/tamer-data.js).
+document.getElementById('info').insertAdjacentHTML('beforeend', `
+    <article class="card tamer" data-tab="tamer" data-lang="en">
+      <h2>URU<span>Beast Tamer</span></h2>
+      <p class="blurb">An Ice Age boy with a stone-tipped spear. Every blow of his own is a thrust; three friends answer his calls with the technique commands: Sora the eagle (→ → + I, ← ← + K, and a dive in the air), Garu the sabre-toothed cat (→ → + K) and Don the mammoth (← ← + I). A friend that is hit is sent away, and Uru takes the blow. Herd Bond (P + K) makes his blows hit harder for 10 seconds.</p>
+      <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>Short Thrust<small>High. 1 hit. 8F · -2 guarded · 0 on hit.</small></td><td class="cmd">U</td></tr>
+          <tr><td>Butt Jab<small>Mid. 1 hit. 7F · -3 guarded · 0 on hit.</small></td><td class="cmd">J</td></tr>
+          <tr><td>Long Thrust<small>Mid. 1 hit. 11F · -10 guarded · 0 on hit.</small></td><td class="cmd">I</td></tr>
+          <tr><td>Butt Sweep<small>Mid. 1 hit. 9F · -6 guarded · +1 on hit.</small></td><td class="cmd">K</td></tr>
+          <tr><td>Low Thrust<small>Low. 1 hit. 9F · -7 guarded · +1 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Shin Jab<small>Low. 1 hit. 10F · -9 guarded · +1 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Rising Thrust<small>High. 1 hit. 13F · -15 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Haft Sweep<small>Low. 1 hit. 9F · -15 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Air Thrust<small>Mid. 1 hit. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">(air) U</td></tr>
+          <tr><td>Air Butt<small>Mid. 1 hit. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">(air) J</td></tr>
+          <tr><td>Plunging Thrust<small>Mid. 1 hit. 11F · +5 guarded · +12 on hit.</small></td><td class="cmd">(air) I</td></tr>
+          <tr><td>Air Sweep<small>Mid. 1 hit. 12F · +6 guarded · +14 on hit.</small></td><td class="cmd">(air) K</td></tr>
+          <tr><td>Thrust and Lift<small>High. 2 hits. 8F · -10 guarded · launches.</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Butt and Sweep<small>Mid. 2 hits. 7F · -12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>Double Thrust<small>Mid. 2 hits. 11F · -12 guarded · knockdown.</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>Spear Throw<small>Mid. 1 hit. 22F · -2 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Charging Thrust<small>Mid. 3 hits. 20F · -10 guarded · 0 on hit.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Sora: Eagle Strike<small>High. 5 hits. 22F · -16 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Low Charge<small>Low. 4 hits. 16F · -6 guarded · +1 on hit.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Garu: Sabre Pounce<small>Mid. 5 hits. 26F · -28 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Spear Counter<small>4 hits. 6F.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Don: Tusk Sweep<small>Mid. 6 hits. 26F · -18 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Back Thrust<small>Mid. 3 hits. 16F · -14 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Sora: Eagle Drop<small>Mid. 5 hits. 22F · -22 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Hawk Dive<small>Mid. 2 hits. 11F · -12 guarded · knockdown.</small></td><td class="cmd">(air) → → + I</td></tr>
+          <tr><td>Spin Thrust<small>Mid. 2 hits. 15F · -9 guarded · bounce.</small></td><td class="cmd">(air) ← ← + K</td></tr>
+          <tr class="super"><td>Herd Bond (power-up)<small>1 hit. 10F · -24 guarded · knockdown.</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr class="super"><td>Lv2 Super: Glacier Hunt<small>9 hits. 7F · -20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv2 Super: Glacier Hunt (air)<small>4 hits. 7F · -18 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
+          <tr class="super"><td>Lv3 Super: Wrath of the Earth<small>12 hits. 9F · -40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3 Super: Wrath of the Earth (air)<small>12 hits. 9F · -40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
+          <tr><td>Shoulder Charge<small>Mid. 1 hit. 16F · -14 guarded · launches.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note"><b>Meter.</b> Three bars (300 MP). Supers cost whole bars.</p>
+    </article>
+    <article class="card tamer" data-tab="tamer" data-lang="ja">
+      <h2>ウル<span>獣使いの少年</span></h2>
+      <p class="blurb">石の穂先の槍を持つ氷河期の少年。自分の攻撃はすべて突き。三匹の友だちが技のコマンドで応える：大鷲のソラ（→→＋I、←←＋K、空中の急降下）、剣歯虎のガル（→→＋K）、マンモスのドン（←←＋I）。友だちが攻撃を受けるとウルがダメージを受ける。群れの絆（P+K）で10秒間、攻撃が強くなる。</p>
+      <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。</p>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>短突き<small>上段。1ヒット。発生8F · ガード時-2 · 0（ヒット時）。</small></td><td class="cmd">U</td></tr>
+          <tr><td>石突き打ち<small>中段。1ヒット。発生7F · ガード時-3 · 0（ヒット時）。</small></td><td class="cmd">J</td></tr>
+          <tr><td>長突き<small>中段。1ヒット。発生11F · ガード時-10 · 0（ヒット時）。</small></td><td class="cmd">I</td></tr>
+          <tr><td>石突き払い<small>中段。1ヒット。発生9F · ガード時-6 · +1（ヒット時）。</small></td><td class="cmd">K</td></tr>
+          <tr><td>下段突き<small>下段。1ヒット。発生9F · ガード時-7 · +1（ヒット時）。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>すね突き<small>下段。1ヒット。発生10F · ガード時-9 · +1（ヒット時）。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>突き上げ<small>上段。1ヒット。発生13F · ガード時-15 · 打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>柄払い<small>下段。1ヒット。発生9F · ガード時-15 · +1（ヒット時）。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>空中突き<small>中段。1ヒット。発生8F · ガード時+2 · +10（ヒット時）。</small></td><td class="cmd">U（空中）</td></tr>
+          <tr><td>空中石突き<small>中段。1ヒット。発生8F · ガード時+2 · +10（ヒット時）。</small></td><td class="cmd">J（空中）</td></tr>
+          <tr><td>落とし突き<small>中段。1ヒット。発生11F · ガード時+5 · +12（ヒット時）。</small></td><td class="cmd">I（空中）</td></tr>
+          <tr><td>空中払い<small>中段。1ヒット。発生12F · ガード時+6 · +14（ヒット時）。</small></td><td class="cmd">K（空中）</td></tr>
+          <tr><td>突きと突き上げ<small>上段。2ヒット。発生8F · ガード時-10 · 打ち上げ。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>石突きと払い<small>中段。2ヒット。発生7F · ガード時-12 · ダウン。</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>二連突き<small>中段。2ヒット。発生11F · ガード時-12 · ダウン。</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>投げ槍<small>中段。1ヒット。発生22F · ガード時-2 · +2（ヒット時）。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>突進突き<small>中段。3ヒット。発生20F · ガード時-10 · 0（ヒット時）。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ソラ：大鷲の襲撃<small>上段。5ヒット。発生22F · ガード時-16 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>低い突進<small>下段。4ヒット。発生16F · ガード時-6 · +1（ヒット時）。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>ガル：剣歯虎の飛びかかり<small>中段。5ヒット。発生26F · ガード時-28 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>槍の返し<small>4ヒット。発生6F。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>ドン：牙の薙ぎ払い<small>中段。6ヒット。発生26F · ガード時-18 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>後ろ突き<small>中段。3ヒット。発生16F · ガード時-14 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>ソラ：大鷲の急落下<small>中段。5ヒット。発生22F · ガード時-22 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>鷲の急降下<small>中段。2ヒット。発生11F · ガード時-12 · ダウン。</small></td><td class="cmd">→ → + I（空中）</td></tr>
+          <tr><td>回転突き<small>中段。2ヒット。発生15F · ガード時-9 · バウンド。</small></td><td class="cmd">← ← + K（空中）</td></tr>
+          <tr class="super"><td>群れの絆<small>1ヒット。発生10F · ガード時-24 · ダウン。</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr class="super"><td>Lv2超必殺技：氷河の狩り<small>9ヒット。発生7F · ガード時-20 · ダウン。</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv2超必殺技：氷河の狩り（空中）<small>4ヒット。発生7F · ガード時-18 · ダウン。</small></td><td class="cmd">← ← + Punch + Kick（空中）</td></tr>
+          <tr class="super"><td>Lv3超必殺技：大地の怒り<small>12ヒット。発生9F · ガード時-40 · 打ち上げ。</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3超必殺技：大地の怒り（空中）<small>12ヒット。発生9F · ガード時-40 · 打ち上げ。</small></td><td class="cmd">→ → + Punch + Kick（空中）</td></tr>
+          <tr><td>肩当たり<small>中段。1ヒット。発生16F · ガード時-14 · 打ち上げ。</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note"><b>ゲージ。</b>3本（300MP）。超必殺は1本単位で消費する。</p>
     </article>
 `);
 
@@ -5216,6 +5308,7 @@ class CPU {
     if (f.key === 'salary') { const tp = isSpec(f) && typeof tanakaCpu === 'function' ? tanakaCpu(f, o, dist, r) : tanakaPlan(f, o, dist, r); if (tp) return tp; } // (Tanaka: tanakaCpu in tanaka-style.js — parries, the card and the stapler from range, the rushes to close in; tanakaPlan is the old possession plan)
     if (f.key === 'kappa' && isSpec(f) && typeof kappaCpu === 'function') { const kp = kappaCpu(f, o, dist, r); if (kp) return kp; } // (Kappa: parries, the shell guard, the dish, bubble and cannon from range, the frenzy, slide, pounce and geyser to close in: kappa-style.js)
     if (f.key === 'paladin' && isSpec(f) && typeof aldricCpu === 'function') { const ap = aldricCpu(f, o, dist, r); if (ap) return ap; } // (Aldric: parries, the Aegis, the wave and the shield throw from range, the charge and the leap to close in: aldric-style.js)
+    if (f.key === 'tamer' && isSpec(f) && typeof urCpu === 'function') { const np = urCpu(f, o, dist, r); if (np) return np; } // (Uru: tamer-style.js)
     if ((f.key === 'kagu' || f.key === 'mirai') && isSpec(f) && typeof nfCpu === 'function') { const np = nfCpu(f, o, dist, r); if (np) return np; } // (Kagura and Mirai: new-fighters.js)
     if (dist < 330 && Math.random() < 0.07) { // rising versions used on their own
       const opts = N ? (dist < 110 ? [{ btn: 'lp', bb: true, down: true }, { btn: 'hk', bb: true, down: true }] : [{ btn: 'hp', bb: true, down: true }, { btn: 'lk', ff: true, down: true }, { btn: 'hp', ff: true, down: true }])
@@ -6122,7 +6215,7 @@ function drawDemo() {
     <script>
 'use strict';
 /* ================= game state ================= */
-const ALL_CHARS = ['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist', 'kagu', 'mirai'];
+const ALL_CHARS = ['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist', 'kagu', 'mirai', 'tamer'];
 // the fighters after Lyra are hidden for now (not yet reworked): not in the pickers, the move-list tabs, the online picker or the opening. Their code stays; delete one from this set to bring them back.
 const HIDDEN_CHARS = new Set([]); // (Hohen is selectable on the 1.6.10 branch so he can be checked)
 const CHAR_ORDER = ALL_CHARS.filter(k => !HIDDEN_CHARS.has(k));
@@ -16753,6 +16846,137 @@ function nfAir(f, o, dist, fwd, out) {
 </script>
     <script>
 'use strict';
+/* ================= Uru, the Beast Tamer (1.7.9): the fighter, her poses, her move table ================= */
+// An Ice Age boy with a stone-tipped spear. Three friends answer his calls: an eagle (Sora), a sabre-toothed cat (Garu) and a mammoth (Don).
+// His body is a normal fighter's body: every blow is the SPEAR (a thrust, never a swing); a friend's blow is one of his own moves that shows the friend arriving and
+// striking where the move's box is. Friends are drawn (tamer-draw.js); nothing here touches another fighter.
+CHARS.tamer = {
+  name: 'URU', title: 'Beast Tamer', nameJa: 'ウル', titleJa: '獣使いの少年', dmgMul: 1, scale: 0.84, walk: 3.0, back: 2.4, jumpX: 3.8, jumpV: 18, jugDmg: 1,
+  pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.66, auraCol: '120,200,240', fxCol: '150,215,245',
+  sp: {}, spBF: {}, sup: null,
+  colors: { fur: '#6b4a32', furB: '#4a3222', cloth: '#d9c8a0', skin: '#c98b5e', hair: '#1c1410', paint: '#d9533a', ice: '#8fc8e8', bone: '#efe6cf', stone: '#8d8a82', shaft: '#6a4a2a', shoe: '#3a281a' },
+  meterCol: ['#3aa0d8', '#cfeeff'], bannerCol: 'rgba(40,130,190,.9)', idle: 'urIdle', chargePose: 'urPower', winPose: 'urWin', atkCD: 8, recoverT: 9, hitFx: 'star',
+};
+Object.assign(CHARS.tamer, { altColors: { ...CHARS.tamer.colors, fur: '#e6e8ee', furB: '#b4b9c6', cloth: '#3a3a46', paint: '#2a6bd8', bone: '#cfd6e6', ice: '#f2d36b', shaft: '#4a4a56', stone: '#3a3a44' } });
+CHARS.tamer.key = 'tamer';
+GHOST_TINT.tamer = new Proxy({}, { get: () => '#a8d8f0' });
+DEMO_VS.tamer = 'ninja';
+
+/* ---- poses: a hunter's crouch, both hands on the shaft; every thrust is the hands driven out along the spear ---- */
+{ const P = (t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l) => ({ t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l }), CL = [85, -15, 20, -90];
+  Object.assign(POSES, {
+    urIdle: P(22, 50, 85, 20, 70, 34, -22, -28, -36), urCrouch: P(40, 52, 88, 30, 80, ...CL),
+    // normals: the spear's four lengths (short jab, long thrust, butt jab, butt sweep)
+    urUW: P(12, 30, 70, 16, 62, 36, -20, -28, -34), urU: P(26, 92, 92, 76, 80, 44, -14, -34, -30),
+    urIW: P(8, 36, 104, 28, 94, 32, -10, -34, -22), urI: P(42, 98, 94, 92, 90, 64, -4, -48, -34),
+    urJW: P(8, 40, 76, 26, 64, 30, -16, -26, -26), urJ: P(18, 66, 78, 56, 72, 30, -2, -30, -26),
+    urKW: P(-6, -16, 40, -36, 30, 22, -4, -30, -10), urK: P(34, 62, 84, 44, 64, 70, -4, -46, -30),
+    urdU: P(44, 84, 90, 72, 84, ...CL), urdJ: P(48, 70, 88, 60, 80, ...CL), urdIW: P(14, 130, 140, 120, 130, 34, -16, -14, -30), urdI: P(-12, 164, 170, 150, 160, 34, -16, -14, -30), urdK: P(52, 40, 64, 30, 52, ...CL),
+    urAirU: P(18, 90, 90, 70, 76, 28, -24, -8, -56), urAirJ: P(14, 68, 78, 56, 70, 30, -30, -10, -60), urAirI: P(40, 62, 64, 54, 58, 50, 0, -20, -60), urAirK: P(26, 44, 70, 38, 60, 40, -20, -10, -50), urAirIW: P(24, 60, 100, 50, 90, 40, -20, -10, -50),
+    // techniques
+    urDashW: P(40, 8, 56, 2, 40, 58, -10, -46, -30), urDash2: P(40, 100, 98, 92, 94, 66, -4, -52, -36),
+    urThrowW: P(-14, 176, 140, 80, 100, 24, 0, -34, -22), urThrow: P(30, 102, 96, 40, 60, 42, 0, -38, -22),
+    urCallW: P(-4, 168, 160, 20, 60, 22, 0, -28, -10), urCall: P(12, 124, 120, 86, 88, 24, 0, -30, -14),
+    urSaberW: P(10, 100, 112, 24, 52, 30, -4, -30, -14), urSaber: P(34, 96, 94, 88, 90, 54, -6, -44, -30),
+    urPlantW: P(-6, 90, 150, 70, 130, 30, -4, -30, -10), urPlant: P(18, 72, 100, 60, 90, 48, -6, -40, -26),
+    urBackW: P(-10, 40, 70, 20, 60, 26, 4, -34, -10), urBack: P(16, 96, 92, 76, 82, 30, -2, -34, -24),
+    urHowlW: P(-12, 172, 168, 168, 160, 24, 0, -30, -8), urHowl: P(30, 110, 112, 100, 100, 50, -20, -10, -70),
+    urParry: P(-10, 100, 140, 80, 120, 26, 6, -34, -4), urParryCut: P(36, 86, 88, 70, 80, 40, -12, -44, -36),
+    urDive: P(50, 60, 62, 50, 56, 30, -50, -30, -80), urFlip: P(40, 70, 90, 56, 76, 60, -40, 20, -90),
+    // supers, tackle, power-up, win
+    urSup: P(46, 52, 58, 44, 50, 74, -30, -24, -84), urSupW: P(-20, 176, 150, 168, 140, 30, 10, -40, 0),
+    urTkGo: P(44, 10, 60, 0, 40, 56, -10, -46, -30), urTk: P(34, 70, 100, 10, 40, 60, 0, -50, -34),
+    urPower: P(-4, 120, 170, 104, 160, 14, 0, -20, -10), urWin: P(4, 150, 150, 40, 60, 12, 0, -16, -8),
+    // guard, jump, landing, dash
+    urGuard: P(-8, 70, 126, 46, 112, 22, 4, -26, -12), urCGuard: P(16, 62, 120, 42, 108, ...CL),
+    urJump: P(10, 24, 62, -6, 38, 62, -44, 24, -76), urLand: P(28, 20, 58, 0, 36, 58, -30, -26, -66),
+    urDashP: P(40, -8, 40, -30, -6, 62, -12, -52, -34), urBDash: P(-12, 60, 118, 42, 108, -6, -30, -40, -6),
+  }); }
+
+/* ---- the move table: Kagura's measured numbers (the engine's norm for a long-reach fighter), with a spear's boxes and the friends' moves ---- */
+{ const K = SPEC_DATA.kagu, row = c => JSON.parse(JSON.stringify(K.find(r => r.c === c)));
+  const NMS = {}, set = (c, nm, labels) => { const r = row(c); r.nm = nm; r.hits.forEach((h, i) => { h.l = labels[Math.min(i, labels.length - 1)] + (labels.length === 1 && r.hits.length > 1 ? ' ' + (i + 1) : ''); }); return r; };
+  const T = [];
+  // normals and jump attacks
+  const norm = [['U', 'Short Thrust'], ['J', 'Butt Jab'], ['I', 'Long Thrust'], ['K', 'Butt Sweep'], ['↓ + U', 'Low Thrust'], ['↓ + J', 'Shin Jab'], ['↓ + I', 'Rising Thrust'], ['↓ + K', 'Haft Sweep'],
+    ['(in air) U', 'Air Thrust'], ['(in air) J', 'Air Butt'], ['(in air) I', 'Plunging Thrust'], ['(in air) K', 'Air Sweep']];
+  for (const [c, n] of norm) T.push(set(c, n, [n]));
+  // spear reach: the thrusts are longer and narrower than a katana's cut
+  const box = (c, a) => { const r = T.find(x => x.c === c); r.hits[0].a = a; };
+  box('U', [50, 104, 76, 98]); box('I', [56, 142, 78, 100]); box('J', [42, 88, 44, 72]); box('K', [46, 104, 4, 28]);
+  box('↓ + U', [52, 100, 10, 30]); box('↓ + J', [46, 92, 6, 26]); box('↓ + K', [52, 114, 0, 22]);
+  // strings
+  T.push(set('U, I', 'Thrust and Lift', ['Short Thrust', 'Lifting Thrust']), set('J, K', 'Butt and Sweep', ['Butt Jab', 'Wide Sweep']), set('I, I', 'Double Thrust', ['Long Thrust', 'Return Thrust']));
+  // techniques: his own spear (→ → + U, J, ← ← + J), the throw (← → + U), the parry (← ← + U), and the friends' calls (→ → + I, → → + K, ← ← + I, ← ← + K)
+  T.push(set('← → + U', 'Spear Throw', ['Spear Throw']), set('→ → + U', 'Charging Thrust', ['Charging Thrust']), set('→ → + I', 'Sora: Eagle Strike', ['Eagle Strike']), set('→ → + J', 'Low Charge', ['Low Charge']),
+    set('→ → + K', 'Garu: Sabre Pounce', ['Sabre Pounce']), set('← ← + U', 'Spear Counter', ['Counter Stance', 'Spear Counter']), set('← ← + I', 'Don: Tusk Sweep', ['Tusk Sweep']), set('← ← + J', 'Back Thrust', ['Back Thrust']),
+    set('← ← + K', 'Sora: Eagle Drop', ['Eagle Drop']), set('(in air) → → + I', 'Hawk Dive', ['Hawk Dive (dive)', 'Hawk Dive']), set('(in air) ← ← + K', 'Spin Thrust', ['Spin Thrust (wheel)', 'Spin Thrust']));
+  const R = c => T.find(x => x.c === c);
+  Object.assign(R('→ → + U').hits[0], { a: [40, 140, 70, 100], dm: 70 }); Object.assign(R('→ → + J').hits[0], { a: [40, 128, 0, 26] });
+  // Sora, the eagle: stoops from above and behind, its claws reach high and far (a high blow, a launch)
+  Object.assign(R('→ → + I').hits[0], { h: 'high', a: [50, 150, 40, 175], ht: 'hit:launch', su: 22 });
+  // Garu: the pounce is slow to start and heavy: a launch
+  Object.assign(R('→ → + K').hits[0], { h: 'mid', su: 26, ac: 6, a: [20, 156, 6, 112], ht: 'hit:launch', dm: 88 });
+  // Don: a tusk sweep that covers the whole front, knocks down (and it takes the first blow of the round's projectiles: the box is big)
+  Object.assign(R('← ← + I').hits[0], { h: 'mid', su: 26, ac: 8, a: [10, 170, 0, 160], ht: 'hit:kd', dm: 80, tr: 30 });
+  // supers: Kagura's measured chains under his names
+  const sup = (c, nm, base, labels) => { const r = row(c); r.nm = nm; r.hits.forEach((h, i) => { h.l = i === r.hits.length - 1 ? labels : base + ' ' + (i + 1); }); return r; };
+  T.push(sup('Punch + Kick', 'Herd Bond (power-up)', 'Bond Call', 'Bond Call'), sup('← ← + Punch + Kick', 'Lv2 Super: Glacier Hunt', 'Hunt Strike', 'Glacier Hunt'), sup('(in air) ← ← + Punch + Kick', 'Lv2 Super: Glacier Hunt (air)', 'Falling Hunt', 'Glacier Hunt (air)'),
+    sup('→ → + Punch + Kick', 'Lv3 Super: Wrath of the Earth', 'Stampede', 'Wrath of the Earth'), sup('(in air) → → + Punch + Kick', 'Lv3 Super: Wrath of the Earth (air)', 'Sky Stampede', 'Wrath of the Earth (air)'), sup('↓ + Punch + Kick', 'Shoulder Charge', 'Shoulder Charge', 'Shoulder Charge'));
+  for (const r of T) for (const h of r.hits) if (h.l && /Lantern|Blossom|Scarlet|Ten Thousand/.test(h.l)) h.l = h.l.replace(/Ten Thousand Blossoms|Scarlet Sky|Blossom Landing|Landing Lantern|Falling Lantern|Lantern Cut|Lantern/, 'Stampede');
+  SPEC_DATA.tamer = T; }
+
+/* ---- how each move is played: which pose winds up, which strikes ---- */
+SPEC_CFG.tamer = {
+  idle: 'urIdle', crouch: 'urCrouch', aura: '120,200,240', power: ['HERD BOND', '群れの絆'],
+  normals: { U: { pose: 'urU', wind: 'urUW' }, J: { pose: 'urJ', wind: 'urJW' }, I: { pose: 'urI', wind: 'urIW' }, K: { pose: 'urK', wind: 'urKW' },
+    dU: { pose: 'urdU', wind: 'urCrouch' }, dJ: { pose: 'urdJ', wind: 'urCrouch' }, dI: { pose: 'urdI', wind: 'urdIW' }, dK: { pose: 'urdK', wind: 'urCrouch' } },
+  air: { p0: { pose: 'urAirU', poseA: 'urAirU', wind: 'urAirIW' }, k0: { pose: 'urAirJ', poseA: 'urAirJ', wind: 'urAirIW' }, p1: { pose: 'urAirI', poseA: 'urAirI', wind: 'urAirIW' }, k1: { pose: 'urAirK', poseA: 'urAirK', wind: 'urAirIW' } },
+  strings: { 'U, I': ['urS1'], 'J, K': ['urS2'], 'I, I': ['urS3'] },
+  stringPose: { urS1: ['urdIW', 'urdI'], urS2: ['urKW', 'urK'], urS3: ['urI', 'urBack'] },
+  tech: {
+    '← → + U': { id: 'urThrow', slot: 'bf:lp', mode: 'shot' },
+    '→ → + U': { id: 'urCharge', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'urDashW', dsp: 14, poses: ['urDash2'], winds: ['urDashW'] },
+    '→ → + I': { id: 'urEagle', slot: 'fPH', mode: 'seq', go: 'step', poses: ['urCall'], winds: ['urCallW'] },
+    '→ → + J': { id: 'urLow', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'urDashW', dsp: 14, poses: ['urdU'], winds: ['urDashW'] },
+    '→ → + K': { id: 'urSaber', slot: 'fKH', mode: 'seq', go: 'step', poses: ['urSaber'], winds: ['urSaberW'] },
+    '← ← + U': { id: 'urParry', slot: 'bP', mode: 'parry', counter: 'urCounter', base: 'pushParry', parryPose: 'urParry', poses: ['urParryCut'], winds: ['urParry'] },
+    '← ← + I': { id: 'urMammoth', slot: 'bPH', mode: 'seq', go: 'step', poses: ['urPlant'], winds: ['urPlantW'] },
+    '← ← + J': { id: 'urBackThrust', slot: 'bK', mode: 'seq', go: 'backstep', poses: ['urBack'], winds: ['urBackW'] },
+    '← ← + K': { id: 'urDrop', slot: 'bKH', mode: 'seq', go: 'leap', goPose: 'urBackW', poses: ['urHowl', 'urHowl'], winds: ['urHowlW', 'urHowl'] },
+    '(in air) → → + I': { id: 'urHawk', mode: 'seq', go: 'air', air: 'drop', poses: ['urDive', 'urDive'], winds: ['urAirIW', 'urDive'] },
+    '(in air) ← ← + K': { id: 'urSpin', mode: 'seq', go: 'air', air: 'flip', travel: 110, poses: ['urFlip'], winds: ['urAirIW'] },
+  },
+  supers: {
+    'Punch + Kick': { id: 'urLv1', go: 'step', poses: ['urSup'], winds: ['urPower'] },
+    '← ← + Punch + Kick': { id: 'urLv2', go: 'dash', goPose: 'urDashW', poses: ['urDash2', 'urSaber', 'urI', 'urCall', 'urSup'], winds: ['urDashW', 'urSaberW', 'urIW', 'urCallW', 'urSupW'] },
+    '(in air) ← ← + Punch + Kick': { id: 'urLv2Air', go: 'air', air: 'dive', poses: ['urAirI', 'urDive', 'urDive', 'urSup'], winds: ['urAirIW', 'urDive', 'urDive', 'urSupW'] },
+    '→ → + Punch + Kick': { id: 'urLv3', go: 'dash', goPose: 'urDashW',
+      poses: ['urDash2', 'urI', 'urK', 'urU', 'urSaber', 'urCall', 'urPlant', 'urJ', 'urdI', 'urBack', 'urHowl', 'urPower'], winds: ['urDashW', 'urIW', 'urKW', 'urUW', 'urSaberW', 'urCallW', 'urPlantW', 'urJW', 'urdIW', 'urBackW', 'urHowlW', 'urSupW'],
+      hitMoves: [{}, { adv: 14 }, { adv: -10 }, { adv: 16 }, { hop: 20 }, { adv: -14 }, { adv: 18 }, { adv: 10 }, { hop: 30 }, { adv: -12 }, { adv: 16 }, { adv: -20 }] },
+    '(in air) → → + Punch + Kick': { id: 'urLv3Air', go: 'air', air: 'float', poses: ['urAirU', 'urAirJ', 'urAirI', 'urAirK', 'urAirU', 'urAirJ', 'urAirI', 'urAirK', 'urAirU', 'urAirJ', 'urAirI', 'urHowl'] },
+    '↓ + Punch + Kick': { id: 'urTackle', tackle: true, go: 'dash', goPose: 'urTkGo', noPage: true, poses: ['urTk'], winds: ['urTkGo'] },
+  },
+};
+Object.assign(LABEL_JA, { // names
+  'Short Thrust': '短突き', 'Butt Jab': '石突き打ち', 'Long Thrust': '長突き', 'Butt Sweep': '石突き払い', 'Low Thrust': '下段突き', 'Shin Jab': 'すね突き', 'Rising Thrust': '突き上げ', 'Haft Sweep': '柄払い',
+  'Air Thrust': '空中突き', 'Air Butt': '空中石突き', 'Plunging Thrust': '落とし突き', 'Air Sweep': '空中払い', 'Thrust and Lift': '突きと突き上げ', 'Lifting Thrust': '突き上げ', 'Butt and Sweep': '石突きと払い', 'Wide Sweep': '大払い', 'Double Thrust': '二連突き', 'Return Thrust': '返し突き',
+  'Spear Throw': '投げ槍', 'Charging Thrust': '突進突き', 'Sora: Eagle Strike': 'ソラ：大鷲の襲撃', 'Eagle Strike': '大鷲の襲撃', 'Low Charge': '低い突進', 'Garu: Sabre Pounce': 'ガル：剣歯虎の飛びかかり', 'Sabre Pounce': '剣歯虎の飛びかかり',
+  'Spear Counter': '槍の返し', 'Counter Stance': '受けの構え', 'Don: Tusk Sweep': 'ドン：牙の薙ぎ払い', 'Tusk Sweep': '牙の薙ぎ払い', 'Back Thrust': '後ろ突き', 'Sora: Eagle Drop': 'ソラ：大鷲の急落下', 'Eagle Drop': '大鷲の急落下', 'Eagle Drop 1': '大鷲の急落下・一', 'Eagle Drop 2': '大鷲の急落下・二',
+  'Hawk Dive': '鷲の急降下', 'Hawk Dive (dive)': '鷲の急降下（降下）', 'Spin Thrust': '回転突き', 'Spin Thrust (wheel)': '回転突き（宙返り）',
+  'Herd Bond (power-up)': '群れの絆', 'Bond Call': '絆の呼び声', 'Lv2 Super: Glacier Hunt': 'Lv2超必殺技：氷河の狩り', 'Glacier Hunt': '氷河の狩り', 'Lv2 Super: Glacier Hunt (air)': 'Lv2超必殺技：氷河の狩り（空中）', 'Glacier Hunt (air)': '氷河の狩り（空中）',
+  'Lv3 Super: Wrath of the Earth': 'Lv3超必殺技：大地の怒り', 'Wrath of the Earth': '大地の怒り', 'Lv3 Super: Wrath of the Earth (air)': 'Lv3超必殺技：大地の怒り（空中）', 'Wrath of the Earth (air)': '大地の怒り（空中）', 'Shoulder Charge': '肩当たり',
+});
+for (let i = 1; i <= 12; i++) { LABEL_JA['Hunt Strike ' + i] = '狩りの一撃・' + i; LABEL_JA['Falling Hunt ' + i] = '降る狩り・' + i; LABEL_JA['Stampede ' + i] = '暴走・' + i; LABEL_JA['Sky Stampede ' + i] = '空の暴走・' + i; }
+LABEL_JA['Stampede'] = '暴走'; LABEL_JA['Bond Call'] = '絆の呼び声';
+
+/* ---- sample combos: the engine's measured routes for a long-reach fighter (Kagura's), under his own move names; ones that do not complete are dropped by combo-set.js's check ---- */
+NF_COMBOS.tamer = NF_COMBOS.kagu.filter((d, i) => i !== 1 && i !== 4).map((d, i) => ({ ...JSON.parse(JSON.stringify(d)), type: d.type === 'Blade Ablaze' ? 'Juggles' : d.type, n: 'Hunt Chain ' + (i + 1) + (d.type === 'Supers' ? ' (super)' : '') }));
+NF_COMBOS.tamer.forEach((d, i) => { NF_COMBO_JA[d.n] = '狩りの連携' + (i + 1) + (d.type === 'Supers' ? '（超必殺）' : ''); });
+
+</script>
+    <script>
+'use strict';
 /* ================= Kagura and Mirai: how they are drawn (the design they were given: A — the wandering swordsman, the hoodie girl) =================
    Both draw on the game's skeleton (solve → J) with the brush helpers (seg, dot, foot, mid). What a move shows besides the pose — the sword drawn or sheathed, the flame on
    the blade, the jets on the boots, the glow of the gauntlet — is read from the fighter being drawn (NF.cur, set by drawFighter below). */
@@ -17067,6 +17291,128 @@ function drawMirai(J, C0, o) {
     if (X.heart) lit(() => { for (let i = 1; i <= 5; i++) { const q = (i * 0.17 + t * 0.012) % 1, p = [m[0] + ux * L * q, m[1] + uy * L * q + Math.sin(t * 0.3 + i * 2) * 8]; nsHeart(p[0], p[1], 6 + 6 * (1 - q), -1); ctx.fillStyle = `rgba(255,170,225,${0.85 * pw * (1 - q * 0.5)})`; ctx.fill(); } }); }
 }
 DRAWERS.kagu = drawKagu; DRAWERS.mirai = drawMirai;
+
+</script>
+    <script>
+'use strict';
+/* ================= Uru: how he is drawn (1.7.9) =================
+   A small, hard Ice Age boy: a fur mantle over a bone-coloured tunic, fur boots, a topknot and a painted face, a stone-tipped spear in both hands (the shaft runs through
+   his two hands, whatever the pose). His three friends — Sora the eagle, Garu the sabre-toothed cat, Don the mammoth — are drawn beside him when a move of theirs is on:
+   they arrive during the start-up and strike where the move's box is, then leave. Drawing only. */
+const URU_DEF = CHARS.tamer.colors;
+const urPal = (C, def) => new Proxy({}, { get: (_, k) => { const v = C[k]; return typeof v === 'string' ? v : def[k]; } });
+// which friend (and what stage) a move shows: id → [kind, startup-lead, how long it stays after the blow]
+const UR_FRIEND = { urEagle: 'eagle', urSaber: 'saber', urMammoth: 'mammoth', urDrop: 'eagle', urHawk: 'eagle', urLow: 'saberLow', urTackle: 'mammothTackle', urLv2: 'all', urLv2Air: 'all', urLv3: 'all', urLv3Air: 'all', urLv1: 'all' };
+
+/* ---- the three friends, in the fighter's model space (x forward, y up from the hip; fl = the floor's y) ---- */
+function urEagle(c, x, y, k, wing) { // seen from the side, wings beating; k: 0 (up) .. 1 (stooping): the body tilts down
+  const t = globalT, fl = Math.sin(t * 0.7 + wing) * 0.5 + 0.5, tilt = -0.2 - k * 0.9; ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+  const wy = 4 + fl * 22 * (1 - k * 0.6); // wing height
+  ctx.fillStyle = '#6a4a30'; ctx.beginPath(); ctx.moveTo(-6, 2); ctx.quadraticCurveTo(-30, wy + 14, -52, wy - 4); ctx.quadraticCurveTo(-34, 6, -12, -2); ctx.closePath(); ctx.fill();   // far wing
+  ctx.fillStyle = '#7a5538'; ctx.beginPath(); ctx.ellipse(0, 0, 20, 8, 0, 0, Math.PI * 2); ctx.fill();                                                                   // body
+  ctx.fillStyle = '#4a3220'; ctx.beginPath(); ctx.moveTo(-18, 2); ctx.lineTo(-34, 8); ctx.lineTo(-32, -4); ctx.closePath(); ctx.fill();                                    // tail
+  ctx.fillStyle = '#f2ede2'; ctx.beginPath(); ctx.arc(20, -3, 6.4, 0, Math.PI * 2); ctx.fill();                                                                            // white head
+  ctx.fillStyle = '#e8a82a'; ctx.beginPath(); ctx.moveTo(25, -4); ctx.lineTo(33, 0); ctx.lineTo(25, 0.6); ctx.closePath(); ctx.fill(); dot([22, -4.4], 1.4, '#1a1410');       // beak, eye
+  ctx.fillStyle = '#8a6240'; ctx.beginPath(); ctx.moveTo(-2, 4); ctx.quadraticCurveTo(-24, -wy - 22, -50, -wy - 6); ctx.quadraticCurveTo(-26, -wy + 6, 8, 2); ctx.closePath(); ctx.fill(); // near wing
+  ctx.strokeStyle = '#e8a82a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(8, 7); ctx.lineTo(16 + k * 6, 14 + k * 4); ctx.moveTo(2, 7); ctx.lineTo(8 + k * 6, 14 + k * 4); ctx.stroke(); // talons
+  ctx.restore();
+}
+function urSaber(c, x, fl, k, air) { // a big, low, striped cat in a pounce: k 0..1 along the leap
+  const t = globalT, y = fl + air + Math.sin(Math.PI * Math.min(1, k)) * 44, run = Math.sin(t * 0.8) * 5, up = k > 0.6 ? 0.3 : -0.1; ctx.save(); ctx.translate(x, y); ctx.rotate(-up);
+  const body = '#c8924a', dark = '#7a4a22';
+  for (const [dx, ph, col] of [[-22, 0, dark], [20, 2, dark]]) { seg([dx, 8], [dx - 4 + Math.sin(t * 0.8 + ph) * 8, -8], 7, col); seg([dx - 4 + Math.sin(t * 0.8 + ph) * 8, -8], [dx + Math.sin(t * 0.8 + ph) * 8, -14 - run * 0.3], 6, col); }
+  ctx.fillStyle = body; ctx.beginPath(); ctx.ellipse(0, 14, 34, 15, 0, 0, Math.PI * 2); ctx.fill();                       // body
+  ctx.strokeStyle = dark; ctx.lineWidth = 2.4; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(i * 8, 4); ctx.lineTo(i * 8 + 3, 18); ctx.stroke(); }  // stripes
+  seg([-30, 16], [-52, 20 + run], 6, body); dot([-54, 20 + run], 3.4, dark);                                              // stump tail
+  ctx.fillStyle = body; ctx.beginPath(); ctx.ellipse(34, 20, 15, 12, 0, 0, Math.PI * 2); ctx.fill();                     // head
+  ctx.fillStyle = body; ctx.beginPath(); ctx.moveTo(28, 29); ctx.lineTo(26, 36); ctx.lineTo(34, 31); ctx.closePath(); ctx.fill(); // ear
+  ctx.fillStyle = '#f6f0e0'; ctx.beginPath(); ctx.moveTo(40, 12); ctx.lineTo(43, -8); ctx.lineTo(36, 10); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(34, 12); ctx.lineTo(35, -4); ctx.lineTo(30, 10); ctx.closePath(); ctx.fill(); // sabre fangs
+  dot([40, 24], 2, '#1a1410'); seg([44, 18], [52, 16], 2.6, '#3a2418');                                                  // eye, nose
+  ctx.restore();
+}
+function urMammoth(c, x, fl, k, sweep) { // a huge shaggy elephant with a high skull, curling tusks and a trunk; k: how far it has come in; sweep: the tusks' swing (0..1)
+  const t = globalT, s = 1.0, step = Math.sin(t * 0.3) * 3; ctx.save(); ctx.translate(x, fl); ctx.scale(s, s);
+  const fur = '#6a4428', furD = '#4a2e1a', furL = '#8a5c36';
+  for (const [dx, ph] of [[-44, 0], [-20, 1.6], [24, 3.2], [50, 4.8]]) { const lift = Math.max(0, Math.sin(t * 0.3 + ph)) * 6; seg([dx, 58], [dx, 8 + lift], 17, furD); seg([dx, 12 + lift], [dx, 4 + lift], 20, furL); }          // four pillar legs, shaggy feet
+  ctx.fillStyle = fur; ctx.beginPath(); ctx.moveTo(-66, 66); ctx.quadraticCurveTo(-70, 120, -30, 134); ctx.quadraticCurveTo(10, 140, 40, 130); ctx.quadraticCurveTo(72, 124, 76, 90); ctx.quadraticCurveTo(80, 56, 60, 52); ctx.lineTo(-50, 50); ctx.closePath(); ctx.fill(); // great body
+  ctx.fillStyle = furD; for (let i = 0; i < 9; i++) { const fx = -56 + i * 14; ctx.beginPath(); ctx.moveTo(fx, 62); ctx.lineTo(fx + 4, 38 + (i % 3) * 5 + step * 0.3); ctx.lineTo(fx + 9, 62); ctx.closePath(); ctx.fill(); } // hanging hair
+  ctx.fillStyle = furL; ctx.beginPath(); ctx.ellipse(-10, 128, 40, 14, -0.1, 0, Math.PI * 2); ctx.fill();                       // the hump
+  ctx.fillStyle = fur; ctx.beginPath(); ctx.ellipse(86, 98, 30, 36, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = furL; ctx.beginPath(); ctx.ellipse(84, 118, 22, 20, 0, 0, Math.PI * 2); ctx.fill(); // head, skull dome
+  ctx.fillStyle = furD; ctx.beginPath(); ctx.ellipse(64, 100, 12, 18, 0.3, 0, Math.PI * 2); ctx.fill();                          // ear
+  const tr = t * 0.12; ctx.strokeStyle = fur; ctx.lineWidth = 15; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(104, 88); ctx.quadraticCurveTo(122 + Math.sin(tr) * 6, 56, 114 + Math.sin(tr) * 8, 22 + Math.cos(tr) * 4); ctx.stroke(); // trunk
+  ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(114 + Math.sin(tr) * 8, 24); ctx.quadraticCurveTo(108 + Math.sin(tr) * 8, 8, 120, 10); ctx.stroke();
+  const sw = sweep || 0; ctx.strokeStyle = '#f3ecd8'; ctx.lineWidth = 9; ctx.lineCap = 'round';                                                 // long curling tusks: they sweep forward
+  for (const dy of [0, 6]) { ctx.beginPath(); ctx.moveTo(98, 80 + dy); ctx.quadraticCurveTo(128 + sw * 30, 54 + sw * 10 + dy, 150 + sw * 40, 74 - sw * 10 + dy); ctx.quadraticCurveTo(160 + sw * 36, 90 - sw * 8, 152 + sw * 30, 104 + dy); ctx.stroke(); }
+  dot([98, 100], 3.4, '#1a1410'); dot([99, 100.6], 1.2, '#fff');                                                                  // eye
+  ctx.restore();
+}
+
+/* ---- what is on stage: a friend's move, how far through it is ---- */
+function urFriendStage(f) { // → { kind, k: 0..1+ (arriving → striking → leaving), d: frames after the blow, mv } or null
+  if (!f || f.state !== 'attack' || !f.move) return null; const mv = f.move, id = mv.id || '', kind = UR_FRIEND[id] || (mv.tackle || (mv.kSeq && mv.kSeq.tackle) ? 'mammothTackle' : mv.normal && mv.air ? 'eagleAir' : mv.normal && (mv.crouch || mv.height === 'low') ? 'saberLow' : null); if (!kind) return null; // (the herd by kind: air blows — Sora · tackles — Don · low blows — Garu)
+  const su = Math.max(1, mv.startup || 10), mf = f.mf || 0; return { kind, id, k: mf / su, d: mf - su, mv, su };
+}
+function urFriends(f, J, c) {
+  const S = urFriendStage(f); if (!S) return; const fl = Math.min(J.f1[1], J.f2[1]) - 4, k = S.k, ease = q => 1 - Math.pow(1 - Math.min(1, Math.max(0, q)), 3), leave = Math.max(0, (S.d - 14) / 14), fade = 1 - Math.min(1, leave);
+  ctx.save(); ctx.globalAlpha = Math.max(0, fade);
+  const pick = (kind, ph) => {
+    if (kind === 'eagle') { const q = ease(k), x = -60 + q * 140, y = fl + 240 - q * 120 + (S.d > 0 ? -Math.min(20, S.d * 3) : 0); urEagle(c, x, y, Math.min(1, q), ph); }
+    else if (kind === 'saber') { const q = Math.min(1, k), x = -150 + ease(q) * 240 + (S.d > 0 ? Math.min(30, S.d * 4) : 0); urSaber(c, x, fl, q, 0); }
+    else if (kind === 'eagleAir') { const q = ease(k * 1.2); urEagle(c, -30 + q * 130, 70 - q * 62, Math.min(1, q), ph); }
+    else if (kind === 'saberLow') { const q = Math.min(1, k * 1.15); urSaber(c, -120 + ease(q) * 215 + (S.d > 0 ? Math.min(16, S.d * 3) : 0), fl, q, 0); }
+    else if (kind === 'mammothTackle') { const q = ease(k); urMammoth(c, -170 + q * 70, fl, q, 0.7); }
+    else if (kind === 'mammoth') { const q = ease(k), x = -190 + q * 220, sw = S.d > 0 ? Math.min(1, S.d / 6) : 0; urMammoth(c, x, fl, q, sw); }
+  };
+  if (S.kind === 'all') { const n = Math.max(1, S.mv.kHits ? S.mv.kHits.length : 3), i = S.mv.kIdx || Math.floor(((f.mf || 0) / 12) % 3); pick(['eagle', 'saber', 'mammoth'][i % 3], 0); if (S.id === 'urLv3' || S.id === 'urLv3Air') { pick('eagle', 1.4); pick('saber', 0); } }
+  else pick(S.kind, 0);
+  ctx.restore();
+}
+
+/* ---- his body and spear ---- */
+function drawTamer(J, C0, o) {
+  const f = NF.cur, c = urPal(C0, URU_DEF), t = globalT, td = J.td, n = [td[1], -td[0]], sk = c.skin, sh = NF.shade;
+  const up = (p, d, k) => [p[0] + td[0] * d + n[0] * k, p[1] + td[1] * d + n[1] * k];
+  const unit = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; };
+  const thrown = f && f.state === 'attack' && f.move && f.move.id === 'urThrow' && (f.mf || 0) > (f.move.startup || 0);
+  const bootF = (k, fo) => { seg(k, fo, 11, c.furB); seg(mid(k, fo, 0.55), fo, 14, c.fur); foot(k, fo, 9, 6, c.shoe); for (let i = 0; i < 3; i++) { const q = mid(k, fo, 0.5 + i * 0.12); seg([q[0] - 5, q[1]], [q[0] + 5, q[1] - 1.4], 2, sh(c.fur, 24)); } };
+  const spear = () => { // the shaft runs through both hands; a leaf of stone lashed on with sinew at the front end
+    if (thrown || o.flash && false) return; let d = unit(J.h2, J.h1); if (Math.hypot(J.h1[0] - J.h2[0], J.h1[1] - J.h2[1]) < 6) d = [1, 0]; const ahead = 74, behind = 52, b = [J.h2[0] - d[0] * behind, J.h2[1] - d[1] * behind], tip0 = [J.h1[0] + d[0] * ahead, J.h1[1] + d[1] * ahead], nn = [-d[1], d[0]];
+    seg(b, tip0, 5, c.shaft); seg(mid(b, tip0, 0.04), mid(b, tip0, 0.96), 1.5, sh(c.shaft, 36)); for (let i = 0; i < 3; i++) seg(up2(J.h1, d, 6 + i * 6, -3), up2(J.h1, d, 8 + i * 6, 3), 1.4, c.bone); // grip wraps
+    dot(b, 3.2, c.bone); const bs = tip0, tp = [tip0[0] + d[0] * 26, tip0[1] + d[1] * 26]; ctx.fillStyle = c.stone; ctx.beginPath(); ctx.moveTo(bs[0] - nn[0] * 4.4, bs[1] - nn[1] * 4.4); ctx.lineTo(bs[0] + d[0] * 9 - nn[0] * 7, bs[1] + d[1] * 9 - nn[1] * 7); ctx.lineTo(tp[0], tp[1]); ctx.lineTo(bs[0] + d[0] * 9 + nn[0] * 7, bs[1] + d[1] * 9 + nn[1] * 7); ctx.lineTo(bs[0] + nn[0] * 4.4, bs[1] + nn[1] * 4.4); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = sh(c.stone, 50); ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(bs[0] + d[0] * 2, bs[1] + d[1] * 2); ctx.lineTo(tp[0] - d[0] * 2, tp[1] - d[1] * 2); ctx.stroke(); seg(up2(bs, d, -2, -4.4), up2(bs, d, -2, 4.4), 2.6, '#a8844a'); // lashing
+    // feathers at the back, bone charms near the tip: a hunter's spear
+    seg(up2(b, d, 8, 0), up2(b, d, 20, 5), 2.4, '#efe6cf'); seg(up2(b, d, 8, 0), up2(b, d, 22, -4), 2.4, '#d9a050'); };
+  const up2 = (p, d, a, k) => [p[0] + d[0] * a - d[1] * k, p[1] + d[1] * a + d[0] * k];
+  if (f && !o.flash && !o.ghost) urFriends(f, J, c); // (the friends stand behind him)
+  // back leg, back arm
+  bootF(J.k2, J.f2); seg(J.hip, J.k2, 13, sh(c.cloth, -22)); seg(J.sh, J.e2, 7.5, sk); seg(J.e2, J.h2, 6.8, sk); seg(mid(J.e2, J.h2, 0.55), J.h2, 11, c.furB); dot(J.h2, 4.6, sk);
+  // the loincloth of fur
+  { ctx.fillStyle = c.fur; ctx.beginPath(); const a1 = up(J.hip, 4, 11), a2 = up(J.hip, 4, -11), b1 = up(J.hip, -14, 14), b2 = up(J.hip, -14, -12); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); ctx.lineTo(b2[0], b2[1]); ctx.lineTo(mid(b1, b2, 0.5)[0], mid(b1, b2, 0.5)[1] - 4); ctx.lineTo(b1[0], b1[1]); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = c.furB; ctx.lineWidth = 1.6; for (let i = -2; i <= 2; i++) { const q = up(J.hip, -2, i * 5), r = up(J.hip, -14, i * 5 + 1); ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(r[0], r[1]); ctx.stroke(); } }
+  // torso: a tunic of bone-coloured hide, a fur mantle over the shoulders, a cord belt, a tooth necklace
+  seg(J.hip, J.sh, 20, c.cloth); seg(up(J.hip, 4, -5), up(J.sh, -1, -4), 3, sh(c.cloth, -26));
+  { const bp = up(J.hip, 5, 0); seg([bp[0] - n[0] * 12, bp[1] - n[1] * 12], [bp[0] + n[0] * 12, bp[1] + n[1] * 12], 5, '#7a5a38'); dot(up(bp, 0, 8), 3, c.bone); }
+  { ctx.fillStyle = c.fur; const s0 = up(J.sh, -10, 15), s1 = up(J.sh, -10, -15), s2 = up(J.sh, -26, -17), s3 = up(J.sh, -28, 11); ctx.beginPath(); ctx.moveTo(s0[0], s0[1]); ctx.lineTo(s1[0], s1[1]); ctx.lineTo(s2[0], s2[1]); ctx.lineTo(mid(s2, s3, 0.5)[0], mid(s2, s3, 0.5)[1] - 5); ctx.lineTo(s3[0], s3[1]); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = c.furB; ctx.lineWidth = 1.5; for (let i = 0; i < 6; i++) { const q = mid(s0, s1, i / 5), r = mid(s3, s2, i / 5); ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(r[0], r[1]); ctx.stroke(); } }
+  for (let i = -2; i <= 2; i++) { const p = up(J.sh, -9 - Math.abs(i) * 1.2, i * 4.2); dot(p, 2.2, c.bone); }
+  // neck and head: a topknot with a bone pin, a painted stripe across the face, a headband of fur
+  seg(J.sh, J.head, 7.5, sk);
+  ctx.save(); ctx.translate(J.head[0], J.head[1]); ctx.rotate(-Math.atan2(td[0], td[1]));
+  { const sw = f && f.vx ? Math.max(-3, Math.min(3, f.vx * f.facing * 0.4)) : 0; seg([-6, 8], [-17 - sw, 6 + Math.sin(t * 0.2) * 1.2], 7, c.hair); seg([-15 - sw, 8], [-22 - sw, 2], 5, c.hair); }
+  dot([0, 1], 14.6, sk); ctx.fillStyle = c.hair; ctx.beginPath(); ctx.arc(0, 1.6, 15.4, Math.PI * 0.08, Math.PI * 1.2); ctx.closePath(); ctx.fill();
+  dot([-2, 15], 5.6, c.hair); seg([-5, 14], [3, 18], 1.8, c.bone);                                                                    // the topknot and its pin
+  seg([-13, 7], [13, 8.5], 4, c.furB); for (let i = 0; i < 6; i++) seg([-11 + i * 4.4, 8], [-11 + i * 4.4 + 1, 11], 1.6, c.fur);       // fur headband
+  seg([4, 0.6], [13, 0.2], 1.7, c.paint); dot([9, -4], 2.2, 'rgba(255,120,110,.5)');                                                                                       // war-paint across the cheeks
+  { const hurt = f && (f.state === 'hitstun' || f.state === 'knock' || f.state === 'stunned'); dot([8.4, 3], 3.2, '#fffaf2'); dot([9.4, 3], 2, '#1a1418'); dot([10, 3.8], 0.8, '#fff'); seg([5.4, hurt ? 7.2 : 7.6], [12, hurt ? 8 : 6.8], 1.4, '#1c1410');
+    if (hurt) { ctx.fillStyle = '#5a2a2a'; ctx.beginPath(); ctx.ellipse(8.2, -6.6, 2.4, 2.6, 0, 0, Math.PI * 2); ctx.fill(); } else seg([6.4, -6.4], [10.2, -6.6], 1.2, '#8a4a3a'); }
+  ctx.restore();
+  // front leg
+  bootF(J.k1, J.f1); seg(J.hip, J.k1, 13, c.cloth);
+  // front arm, the spear over it
+  seg(J.sh, J.e1, 8, sk); seg(J.e1, J.h1, 7.2, sk); seg(mid(J.e1, J.h1, 0.5), J.h1, 11.6, c.furB);
+  spear(); dot(J.h1, 5, sk);
+}
+DRAWERS.tamer = drawTamer;
 
 </script>
     <script>
@@ -20925,7 +21271,7 @@ Object.assign(TAA_F.devil.p0, { pose: 'taDvP0' }); Object.assign(TAA_F.devil.k0,
 /* The Desperation Tackle (↓ + P + K, or ↓ + O), the same for every fighter: it runs a short way (280 px) at one steady speed (18 px a frame) whatever the distance — the further they are,
    the later the blow comes out (the engine stretches the start-up to the arrival) — and it is not punished on guard (0, not minus) and has little recovery (16 frames).
    Loaded after the style files, before the demos. */
-for (const key of ['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'gunman', 'kappa', 'salary', 'kagu', 'mirai']) { const S = SPEC[key], q = S && S.tackle && KSEQ[S.tackle]; if (!q) continue;
+for (const key of ['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'gunman', 'kappa', 'salary', 'kagu', 'mirai', 'tamer']) { const S = SPEC[key], q = S && S.tackle && KSEQ[S.tackle]; if (!q) continue;
   q.travel = 280; q.dsp = 18; q.blk = 0; q.rec = 16; if (q.hits && q.hits[0]) q.hits[0].tr = 280; }
 
 </script>
@@ -21344,7 +21690,7 @@ function specDemo(key, c, i) {
   if (first === '← → + U') { d.bx = 455; steps[1] = S(steps[1].key, 'punish', { ...steps[1].inp, reach: 70 }); } // (the blast pushes them out of reach: dash in, then the jab)
   return d;
 }
-{ Object.assign(SPEC_COMBOS, NF_COMBOS); Object.assign(SPEC_COMBO_JA, NF_COMBO_JA); const LIST = { ninja: KURO_DEMOS, brawler: TETSU_DEMOS, staff: BAO_DEMOS, kagu: [], mirai: [] }, BY = {};
+{ Object.assign(SPEC_COMBOS, NF_COMBOS); Object.assign(SPEC_COMBO_JA, NF_COMBO_JA); const LIST = { ninja: KURO_DEMOS, brawler: TETSU_DEMOS, staff: BAO_DEMOS, kagu: [], mirai: [], tamer: [] }, BY = {};
   for (const key in SPEC_COMBOS) {
     const list = SPEC_COMBOS[key].map((c, i) => specDemo(key, c, i)); BY[key] = {};
     LIST[key].length = 0; LIST[key].push(...list); DEMOS[key] = LIST[key];
@@ -21597,7 +21943,7 @@ const bodiesClearY = (a, b) => { if ((a.y > 8) !== (b.y > 8)) return true; /* (1
    - the COLLISION box: the same parts, so two bodies push each other apart where they really touch (height by height), in the air as on the ground.
    Whatever a blow's picture adds around the limb — an animal, a pillar of light, slash marks — is not part of it. Blows thrown from afar, with a weapon, or by throwing something, keep their own boxes.
    Loaded after body-box.js. */
-const LB_FIT = new Set(['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist', 'kagu', 'mirai']); // (the hurt box and the collision box: everyone's body — never a weapon, a shield or a staff)
+const LB_FIT = new Set(['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist', 'kagu', 'tamer', 'mirai']); // (the hurt box and the collision box: everyone's body — never a weapon, a shield or a staff)
 const LB_HIT = new Set(['ninja', 'brawler', 'kappa', 'salary', 'mirai']); // (the hit box of a fist or foot blow: Mei's staff, Aldric's sword and shield keep their own, and Jesse's and Lyra's blows are projectiles and keep theirs)
 const LB_R = { torso: 21, head: 18, arm: 10, leg: 12, hand: 11, foot: 12 }; // (hurt boxes: a little generous round each bone)
 const LB_RP = { torso: 12, head: 12, arm: 5, leg: 7, hand: 6, foot: 7 }; // (collision boxes: the bones' own thickness)
@@ -23838,6 +24184,77 @@ Object.assign(AA_LABELS, { kagu: ['Rising Wind', 'Fifth Form: Fire Pillar'] });
 </script>
     <script>
 'use strict';
+/* ================= Uru (1.7.9): his stance, the spear throw, the herd's bond, the CPU and his lines ================= */
+const urNew = f => f && f.key === 'tamer';
+SPEC_POWER.tamer = { t: 600 }; SPEC_POWER_POSE.tamer = 'urPower';
+{ const base = targetPose; targetPose = function (f) {
+    const r = base.apply(this, arguments);
+    if (!urNew(f) || f.grabLock > 0 || !isSpec(f)) return r;
+    switch (f.state) {
+      case 'crouch': return f.backHeld ? POSES.urCGuard : r;
+      case 'guard': return POSES.urGuard;
+      case 'blockstun': return f.cguard ? POSES.urCGuard : POSES.urGuard;
+      case 'recover': return f.backHeld ? POSES.urGuard : r;
+      case 'jump': { const p = { ...POSES.urJump }, v = clamp((f.vy || 0) / 14, -1, 1); p.l1l += v * 12; p.l2l += v * 10; p.t -= v * 4; return p; }
+      case 'land': return POSES.urLand;
+      case 'dash': return POSES.urDashP;
+      case 'bdash': return f.st < 7 ? POSES.urBDash : lerpPose(POSES.urBDash, POSES[f.ch.idle], (f.st - 7) / 5);
+      case 'stand': if (Math.abs(f.vx) > 0.1 && !(typeof showOn === 'function' && showOn())) { const p = { ...POSES[f.ch.idle] }, s = Math.sin(f.walkPh), c = Math.cos(f.walkPh); // a hunter's stalk: low, the spear level, the feet placed
+          p.l1u = 30 + s * 14; p.l2u = -22 - s * 14; p.l1l = p.l1u - 24 - Math.max(0, c) * 8; p.l2l = p.l2u - 14 - Math.max(0, -c) * 8; p.t += 4; return p; }
+    }
+    return r;
+  }; }
+{ const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (mv && urNew(f)) mv.drawFX = null; return mv; }; }
+{ const base = kuroSeqPose; kuroSeqPose = function (f, mf, mv) {
+    if (urNew(f) && mv && mv.kSeq && mv.kSeq.tackle && mv.kHits) { const first = mv.kHits[0].su - 1; if (mf < first - 6) return mf <= 4 ? lerpPose(f.prevPose || POSES.urTkGo, POSES.urTkGo, ease(mf / 4)) : POSES.urTkGo; }
+    return base.apply(this, arguments);
+  }; }
+
+/* ---- the spear throw (← → + U): the spear flies along the ground-level line; he stands empty-handed until it lands ---- */
+const UR_SHOT = { urThrow: { label: 'Spear Throw', pose: 'urThrow', wind: 'urThrowW', type: 'urspear', y: 84, vx: 12, r: 14, life: 40, hits: 1, kd: false, height: 'mid', sfx: 'shot' } };
+PJ.add('urspear');
+{ const base = specialMoveBase; specialMoveBase = function (id) {
+  const S = UR_SHOT[id]; if (!S) return base.apply(this, arguments);
+  return { id, label: S.label, height: S.height, startup: 14, active: 2, recovery: 10, fixedFrames: true, wind: S.wind, pose: S.pose, hitbox: null, aura: false,
+    onFrame(f, o, mf) { f.vx *= 0.6; if (mf !== f.move.startup) return; const e = KT[id] || {}; sfx(S.sfx);
+      spawnPJ(f, S.type, { x: f.x + f.facing * 64 * f.ch.scale, y: S.y, vx: f.facing * S.vx, life: S.life, r: S.r, hits: 1, interval: 3,
+        h: { dmg: Math.round(e.dmg || 40), stun: 18, bstun: 8, push: 2, gdrain: 8, kd: false, height: S.height, label: e.label || S.label } });
+      for (let i = 0; i < 5; i++) parts.push({ type: 'spark', x: f.x + f.facing * 60, y: GROUND - S.y + rnd(-8, 8), vx: f.facing * rnd(1, 4), vy: rnd(-2, 1), life: 10, max: 10, col: '200,230,255' }); } };
+}; }
+{ const base = pjDraw; pjDraw = function (p) {
+  if (p.type !== 'urspear') return base.apply(this, arguments);
+  const x = p.x, y = GROUND - p.y, d = Math.sign(p.vx) || 1; ctx.save(); ctx.translate(x, y); ctx.scale(d, 1);
+  ctx.strokeStyle = 'rgba(190,225,250,.35)'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-70, 0); ctx.lineTo(-20, 0); ctx.stroke();
+  seg([-46, 0], [30, 0], 4.6, '#6a4a2a'); dot([-47, 0], 3, '#efe6cf'); seg([-40, 0], [-30, 5], 2.4, '#efe6cf'); seg([-40, 0], [-28, -4], 2.4, '#d9a050');
+  ctx.fillStyle = '#8d8a82'; ctx.beginPath(); ctx.moveTo(30, -5.4); ctx.lineTo(40, -7.6); ctx.lineTo(62, 0); ctx.lineTo(40, 7.6); ctx.lineTo(30, 5.4); ctx.closePath(); ctx.fill();
+  ctx.restore(); }; }
+
+/* ---- the herd's bond (P + K): while it lasts, his blows hit harder; the friends show beside him after each ---- */
+{ const base = CHARS.tamer.dmgFn; CHARS.tamer.dmgFn = function (a, d, h, dmg) { if (base) dmg = base.apply(this, arguments); return a && a.kAwake > 0 ? Math.round(dmg * 1.15) : dmg; }; }
+
+/* ---- the CPU (called from CPU.decide in input-cpu.js): the spear from afar, the friends in close, a parry against a start-up ---- */
+function urCpu(f, o, dist, r) {
+  const idle = !['attack', 'hitstun', 'knock', 'blockstun', 'down', 'getup'].includes(o.state), proj = projs.some(q => q.owner === o && !q.dead), threat = o.state === 'attack' && o.move && o.y <= 0;
+  if (threat && dist < 150 && o.move.startup >= 10 && o.mf <= Math.max(2, o.move.startup - 6) && r < 0.28) return { btn: 'lp', bb: true };      // a blow is starting: the spear counter
+  if (o.y > 40 && o.state !== 'knock' && dist < 150 && r < 0.4) return { btn: 'hp', down: true };                                                   // they are coming down: the rising thrust
+  if (proj && dist < 340 && r < 0.3) return { btn: 'hp', bb: true };                                                                                 // a shot: Don steps in front
+  if (dist > 300 && idle && !proj && r < 0.22) return { btn: 'lp', bf: true };                                                                       // far: throw the spear
+  if (idle && dist > 150 && dist < 330 && r < 0.16) return { btn: 'hp', ff: true };                                                                  // Sora strikes from above
+  if (idle && dist > 90 && dist < 220 && r < 0.14) return { btn: 'hk', ff: true };                                                                   // Garu pounces
+  if (idle && dist > 120 && dist < 300 && r < 0.2) return { btn: 'lp', ff: true };                                                                   // a charging thrust
+  return null;
+}
+{ const o = SHOW; SHOW.tamer = { intro: [['urCallW', 50], ['urCall', 95], ['urIdle', 135]], introLine: ['Sora, Garu, Don... let’s go hunting.', 'ソラ、ガル、ドン…狩りに行こう。'], win: [['urSaber', 45], ['urWin', 999]], winLine: ['The herd always comes home.', '群れは、必ず帰ってくる。'] }; }
+WIN.tamer = {
+  a: { seq: [['urSaber', 30], ['urWin', 999]], line: ['Not one of us was scratched!', '誰ひとり傷ついてないよ！'] },
+  b: { seq: [['urCall', 45], ['urIdle', 999]], line: ['Good hunt, everyone.', 'いい狩りだったね、みんな。'] },
+  c: { seq: [['vSlump', 60], ['urIdle', 999]], line: ['...We made it. Barely.', '…なんとか、勝てた。'] },
+  final: { seq: [['urCall', 35], ['urPower', 85], ['urWin', 999]], line: ['The ice remembers the hunters!', '氷は、狩人を忘れない！'] },
+};
+
+</script>
+    <script>
+'use strict';
 /* The opening films real CPU-vs-CPU fights. While one of its game steps runs (OP.sim), the fighters' choices come from the movie's own seeded
    stream (opRand), so a fight is the same wherever and whenever it plays. Only the fighters' choices use it: sounds and particles keep the browser's. */
 { const base = CPU.prototype.read;
@@ -23855,6 +24272,15 @@ Object.assign(AA_LABELS, { kagu: ['Rising Wind', 'Fifth Form: Fire Pillar'] });
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.9', date: '2026-12-11', notes: [
+    { g: '新キャラクター「ウル」（獣使いの少年）', items: [
+      '氷河期の少年ウルが参戦（12人目）。石の槍で突くだけの戦い方で、ボタンは増えず、いつものコマンドで仲間が来て一撃して去ります。',
+      '仲間：剣歯虎ガル／鷲ソラ／マンモスのドン。仲間は攻撃を受けるとその場で消えます。',
+      '空中の攻撃は鷲ソラ、↓+Oのタックルはマンモスのドン、しゃがみ・下段の攻撃は剣歯虎ガルが連携します。',
+      'パワーアップ「群れの絆」（O）中は与ダメージ＋15%。Lv2・Lv3の超必殺も通常ゲージで使えます。',
+      '少年らしく小柄で幼い見た目（体格0.84）。2P用の別配色、入場・勝利セリフ、技表、CPUに対応。'
+    ] },
+  ] },
   { v: '1.7.8', date: '2026-12-11', notes: [
     { g: 'カグラ・ミライ：セリフを追加', items: [
       '登場のセリフと、ラウンド勝利・試合勝利のセリフを追加した（勝ち方の余裕で3種類）。カグラ：「刃は、もう抜いてある。」／ミライ：「ブースター全開！いくよ、いくよ！」など。登場と勝利のポーズも付けた。',
@@ -24900,6 +25326,7 @@ function showMenu() {
       ${pick('salary', 'Salaryman. Briefcase, necktie and the morning train; an angel and a devil ride his shoulders and answer his calls.', 'サラリーマン。カバンとネクタイ、そして満員電車。両肩の天使と悪魔が呼びかけに応える。')}
       ${pick('alchemist', 'Golem Doctor. U and I: his stone golem’s blows. J and K: his own stone-knuckle and glowing stones. Strung together, they fight as one.', 'ゴーレム博士。U・Iは石のゴーレムの攻撃、J・Kは博士自身の石拳と光る石。つなげて二人で一つの戦い方。')}
       ${pick('kagu', 'Wandering Samurai. A plain, formal swordsman of the Hitō style: eleven forms of katana and fire, and a burning blade (P + K).', '流浪の侍。質素で礼儀正しい緋灯流の剣士：刀と炎の十一の型、P+Kで刃が燃える。')}
+      ${pick('tamer', 'Beast Tamer. An Ice Age boy with a spear: an eagle, a sabre-toothed cat and a mammoth answer his calls.', '獣使いの少年。氷河期の少年が槍で戦い、大鷲、剣歯虎、マンモスが呼びかけに応える。')}
       ${pick('mirai', 'Gadget Girl. Steers in the air with jet boots, wind and shots from her arm gadgets.', 'ガジェット少女。ジェットブーツで空中を操作し、腕のガジェットから風や弾を放つ。')}
     </div>
     <div class="pickinfo"><span><b>${nm(CHARS[c])}</b> ${blurbs[c]}</span><button class="ghost sm" data-act="moves">${L('Move list', '技表')}</button></div>
@@ -25077,7 +25504,7 @@ function applyLang() { // header, drawer, tabs and which language of the command
   const tagEl = document.getElementById('tagline');
   tagEl.textContent = IS_MOBILE ? L('Eleven fighters. Touch controls: the pad on the left, U I J K on the right.', '11人のファイター。タッチ操作：左のパッドで移動、右のU・I・J・Kで攻撃。') : L('Eleven fighters. CPU battles on four difficulties, training, sample combos and online battles. Keyboard required.', '11人のファイター。4段階の難易度のCPU戦、トレーニング、コンボ見本、オンライン対戦。キーボードで操作します。');
   tagEl.title = tagEl.textContent; // (the whole line on hover, when it's shortened)
-  const tabNames = { ctl: ['Controls', '操作'], ninja: ['Kuro', 'クロ'], brawler: ['Tetsu', 'テツ'], staff: ['Mei', 'メイ'], psychic: ['Lyra', 'ライラ'], paladin: ['Aldric', 'アルドリック'], kappa: ['Kappa', 'カッパ'], alchemist: ['Hohen', 'ホーエン'], gunman: ['Jesse', 'ジェシー'], salary: ['Tanaka', '田中'], kagu: ['Kagura', 'カグラ'], mirai: ['Mirai', 'ミライ'] };
+  const tabNames = { ctl: ['Controls', '操作'], ninja: ['Kuro', 'クロ'], brawler: ['Tetsu', 'テツ'], staff: ['Mei', 'メイ'], psychic: ['Lyra', 'ライラ'], paladin: ['Aldric', 'アルドリック'], kappa: ['Kappa', 'カッパ'], alchemist: ['Hohen', 'ホーエン'], gunman: ['Jesse', 'ジェシー'], salary: ['Tanaka', '田中'], kagu: ['Kagura', 'カグラ'], mirai: ['Mirai', 'ミライ'], tamer: ['Uru', 'ウル'] };
   drawer.querySelectorAll('.tabs button').forEach(b => { b.textContent = L(...tabNames[b.dataset.tab]); b.classList.toggle('on', b.dataset.tab === drawerTab); b.setAttribute('aria-selected', String(b.dataset.tab === drawerTab)); });
   drawer.querySelectorAll('article.card').forEach(a => { a.hidden = !(a.dataset.tab === drawerTab && a.dataset.lang === game.lang); });
 }
