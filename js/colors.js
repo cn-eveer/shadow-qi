@@ -1,10 +1,10 @@
 'use strict';
-/* ================= colour choices (1.7.9): four colourways per fighter =================
+/* ================= colour choices (1.7.9): two colourways per fighter for now (the code for a third and fourth is kept) =================
    0: the original · 1: the second palette (hand made) · 2 and 3: the original palette turned round the colour wheel (skin and greys stay as they are). Picked on the select screen. */
-const COLOR_N = 4, COLOR_DEG = [0, 0, 130, 250];
+const COLOR_N = 2, COLOR_DEG = [0, 0, 130, 250];
 game.p1Var = 0; game.p2Var = 0;
 try { const sv = JSON.parse(localStorage.getItem('sq-colors') || '{}'); game.varPref = sv && typeof sv === 'object' ? sv : {}; } catch (e) { game.varPref = {}; }
-function varOf(key) { return (game.varPref[key] | 0) & 3; }
+function varOf(key) { const v = game.varPref[key] | 0; return v >= 0 && v < COLOR_N ? v : 0; }
 function varSet(key, v) { game.varPref[key] = v; try { localStorage.setItem('sq-colors', JSON.stringify(game.varPref)); } catch (e) {} }
 function rgb2hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0; const d = mx - mn;
   if (d) { s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [h, s, l]; }

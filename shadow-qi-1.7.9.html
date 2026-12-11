@@ -14064,7 +14064,7 @@ function netReceive(msg) {
   if ((msg.t === 'in' || msg.t === 'ck' || msg.t === 'fix') && msg.mid !== NET.mid) return; // left over from the previous match
   switch (msg.t) {
     case 'hello': if (msg.v !== NETV) { netEnd(L('Your opponent is on a different version. Reload the page (Ctrl/Cmd + Shift + R) and try again.', '相手のバージョンが違います。ページを再読み込みして（Ctrl/Cmd + Shift + R）もう一度。')); break; }
-      NET.oppName = String(msg.name || '?').slice(0, 12); NET.oppChar = CHARS[msg.char] ? msg.char : 'ninja'; NET.oppVar = (msg.col | 0) & 3;
+      NET.oppName = String(msg.name || '?').slice(0, 12); NET.oppChar = CHARS[msg.char] ? msg.char : 'ninja'; NET.oppVar = ((msg.col | 0) >= 0 && (msg.col | 0) < COLOR_N) ? msg.col | 0 : 0;
       if (NET.host && !NET.on) { if (NET.mode && game.mode === 'online') { NET.rtts = []; for (let i = 0; i < 5; i++) setTimeout(() => netSend({ t: 'ping', at: performance.now() }), i * 70); /* (measure the line first: the delay comes from the best of five round trips) */ clearTimeout(NET.startT); NET.startT = setTimeout(() => { if (NET.host && !NET.on && NET.conn && NET.mode) netStartAsHost(); }, 420); } else netEnd(); } break;
     case 'busy': if (NET.mode !== 'random') netStatus(L('That player is already in a match.', 'その相手はすでに対戦中です。'), 'idle'); break; // (a random search just moves on)
     case 'start': netBegin(msg); break;
@@ -24834,7 +24834,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'スマホ：左の操作を「スティック」と「十字ボタン」で切り替えられるスイッチを追加（パッドの上の小さなボタン、押し間違えにくい位置）',
       '画面の文字や画像が青く選択されてしまう現象を防止',
       'すべてのメニュー（一時停止・リザルト・オンライン・設定・上部ボタン）のボタンと文字を、小さく平らなデザインに統一',
-      'キャラ選択（CPU対戦・オンライン・トレーニング・CPU対CPU・コンボ見本）で、1キャラ4色から色を選べるように（1はこれまでの2P色、2・3は新色）。選んだ色は保存され、オンラインでは相手にも反映されます。チュートリアルは対象外',
+      'キャラ選択（CPU対戦・オンライン・トレーニング・CPU対CPU・コンボ見本）で、1キャラ2色から色を選べるように（これまでの2P色を選べる）。選んだ色は保存され、オンラインでは相手にも反映されます。チュートリアルは対象外',
       'キャラ選択でOKを押すと、そのキャラが技を2つ繰り出し、光の演出が出てから対戦が始まります',
       'スマホ（iPhone 10〜15サイズ）：キャラ選択画面を整理し、説明の文字を読める大きさに。チュートリアルは「試す」で操作パネルと重ならないよう調整',
       '当たり判定をアニメーションに合わせ直しました：槍・ドンの牙と鼻・ガルの爪と牙・ソラの突進が、実際に描かれている攻撃部位の位置だけに判定を持ちます（スーパーを除く）。',
@@ -26312,12 +26312,12 @@ requestAnimationFrame(loop);
 </script>
     <script>
 'use strict';
-/* ================= colour choices (1.7.9): four colourways per fighter =================
+/* ================= colour choices (1.7.9): two colourways per fighter for now (the code for a third and fourth is kept) =================
    0: the original · 1: the second palette (hand made) · 2 and 3: the original palette turned round the colour wheel (skin and greys stay as they are). Picked on the select screen. */
-const COLOR_N = 4, COLOR_DEG = [0, 0, 130, 250];
+const COLOR_N = 2, COLOR_DEG = [0, 0, 130, 250];
 game.p1Var = 0; game.p2Var = 0;
 try { const sv = JSON.parse(localStorage.getItem('sq-colors') || '{}'); game.varPref = sv && typeof sv === 'object' ? sv : {}; } catch (e) { game.varPref = {}; }
-function varOf(key) { return (game.varPref[key] | 0) & 3; }
+function varOf(key) { const v = game.varPref[key] | 0; return v >= 0 && v < COLOR_N ? v : 0; }
 function varSet(key, v) { game.varPref[key] = v; try { localStorage.setItem('sq-colors', JSON.stringify(game.varPref)); } catch (e) {} }
 function rgb2hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0; const d = mx - mn;
   if (d) { s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [h, s, l]; }
