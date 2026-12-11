@@ -412,7 +412,7 @@ CHARS.mirai.takeMul = 1000 / 850;
 // 6.5 s each (3.5 s in Full Boost), and only while she is not being attacked: a hit or a guard stops the clock for a second.
 // In the air she steers with ← → at all times (no battery, no air dash). Full Boost (20 s): her jump runs ×1.35 as far and ×1.15 as high, and the hearts come back twice as fast.
 // An air technique leaves her in the air: up to three in one jump (four in Full Boost), each one cancelling on hit into the next (→ → + I, → → + U, ← ← + J …).
-const MR = { dmg: 1.1, heal: 720, healBoost: 390, hurtHold: 60, barT: 12, chain: 6, chainBoost: 8, jx: 1.35, jv: 1.15, jx0: CHARS.mirai.jumpX, jv0: CHARS.mirai.jumpV };
+const MR = { dmg: 1.1, heal: 720, healBoost: 390, hurtHold: 60, barT: 12, chain: 6, chainBoost: 8, lockF: 15, fall: 0.8, jx: 1.35, jv: 1.15, jx0: CHARS.mirai.jumpX, jv0: CHARS.mirai.jumpV };
 const MR_UP = new Set(['mrJetKnuckle', 'mrJetKick', 'mrBarrage', 'mrMill']);
 const mrChainMax = f => f.kAwake > 0 ? MR.chainBoost : MR.chain;
 { const base = applyHit; applyHit = function (a, d, h) {
@@ -442,7 +442,7 @@ const mrChainMax = f => f.kAwake > 0 ? MR.chainBoost : MR.chain;
   if (mv && mv.kAirTech && f.mrSer !== f.serial) { f.mrSer = f.serial; f.mrChain = (f.mrChain || 0) + 1; } // (counted once per move started)
   // Air Typhoon Core: she hangs still in the air, and when the blow comes out one whirlwind flies down at an angle
   // the small anti-gravity jet in her boots: every jump (forward, up, back) and the Reverse Jet hang a little longer
-  if (f.key === 'mirai' && f.y > 4 && f.vy < 0 && (f.state === 'jump' || (mv && mv.id === 'mrBackJet'))) { f.vy += G * 0.24; if (f.mrJetT = ((f.mrJetT || 0) + 1) % 3, f.mrJetT === 0) parts.push({ type: 'spark', x: f.x - f.facing * 6, y: GROUND - f.y - 4, vx: rnd(-0.6, 0.6), vy: rnd(1, 2.5), life: 12, max: 12, col: '255,170,70' }); }
+  if (f.key === 'mirai' && f.y > 4 && f.vy < 0 && !(inp && inp.down && !inp.btn) && (f.state === 'jump' || (mv && mv.id === 'mrBackJet'))) { f.vy += G * 0.24; if (f.mrJetT = ((f.mrJetT || 0) + 1) % 3, f.mrJetT === 0) parts.push({ type: 'spark', x: f.x - f.facing * 6, y: GROUND - f.y - 4, vx: rnd(-0.6, 0.6), vy: rnd(1, 2.5), life: 12, max: 12, col: '255,170,70' }); }
   if (mv && mv.id === 'mrAirTy') { f.vy = 0; f.vx = 0; if (!mv.mrFired && f.mf >= mv.startup + 1) { mv.mrFired = true; sfx('orb');
     for (const ang of [38]) { const r = ang * Math.PI / 180; spawnPJ(f, 'mrtyphoon', { x: f.x + f.facing * 46, y: f.y + 84, vx: f.facing * 7 * Math.cos(r), vy: -7 * Math.sin(r), g: 0.001, life: 60, r: 20, hits: 1, interval: 3,
       h: { dmg: Math.round(26 * (MR.dmg || 1)), stun: 34, bstun: 8, push: 2, gdrain: 8, kd: false, height: 'mid', label: 'Air Typhoon Core' } }); }
@@ -450,10 +450,15 @@ const mrChainMax = f => f.kAwake > 0 ? MR.chainBoost : MR.chain;
   // the dives (Meteor Punch, Jet Heel Dive): on a hit, a guard or even a miss she springs back up into the air (and can go on), as long as the chain has room
   if (mv && (mv.id === 'mrAirDash' || mv.id === 'mrHeelDive') && !mv.mrReb && f.y < 90 && (f.mrChain || 0) < mrChainMax(f)
     && (f.hitConnected ? f.mf - (f.lastHitMf || 0) >= 3 && (f.lastResult === 'hit' || f.lastResult === 'block') : f.y < 30 && f.mf > mv.startup + 2)) {
-    mv.mrReb = true; f.y = Math.max(f.y, 10); endMove(f); f.vy = 18; f.vx = -f.facing * 2.2; f.airAttacked = false; }
+    mv.mrReb = true; f.y = Math.max(f.y, 10); endMove(f); f.vy = 18; f.vx = -f.facing * 2.2; f.airAttacked = false; f.mrLockT = MR.lockF; }
   // the ground rushes (Jet Knuckle, Rocket Kick, Gatling Nail, Propeller Kick): when the blow is over, hit, guarded or missed, she springs back up into the air, ready for an air technique
   if (mv && MR_UP.has(mv.id) && f.y <= 0 && !mv.mrReb && f.mf >= (mv.startup + mv.active) && (!f.hitConnected || f.mf - (f.lastHitMf || 0) >= 3)) {
-    mv.mrReb = true; f.y = 10; endMove(f); f.vy = 18; f.vx = -f.facing * 1.8; f.airAttacked = false; f.mrChain = 0; }
+    mv.mrReb = true; f.y = 10; endMove(f); f.vy = 18; f.vx = -f.facing * 1.8; f.airAttacked = false; f.mrChain = 0; f.mrLockT = MR.lockF; }
+  // 15 frames of recovery after any spring into the air (hit, guard or miss): she cannot act, so a guarded blow leaves her at a minus and a hit leaves them some stun
+  // ↓ in the air drops her faster than gravity (about 1.8x), also out of an air recovery (it never snaps her down)
+  if (f.mrLockT > 0) { f.mrLockT--; if (f.y <= 0 || f.state !== 'jump') f.mrLockT = 0; }
+  if (f.y > 4 && f.state === 'jump' && inp && inp.down && !inp.btn) f.vy -= G * MR.fall;
+  if (f.mrLockT > 0 && inp && inp.btn) arguments[2] = inp = { ...inp, btn: null, ff: false, bb: false, sup: false, fuse: false };
   return base.apply(this, arguments);
 }; }
 // an air technique ends with her still in the air: a short hover, and she may attack again until the chain's limit

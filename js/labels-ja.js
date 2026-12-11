@@ -706,7 +706,7 @@ Object.assign(LABEL_JA, {
   "Low Tap": "下段突き", "Low Butt Strike": "下段石突き", "Low Sweep": "足払い",
   "Air Tap": "空中突き", "Air Butt Strike": "空中石突き", "Air Long Thrust": "空中長棍", "Air Staff Drop": "空中叩き落とし", "Cloud Dive": "雲急降下",
   "Staff Vault Smash": "棒高跳び叩き", "Vault Smash (drop)": "棒高跳び叩き（落下）", "Vault Rising Tap (crouching)": "昇り突き（しゃがみ）",
-  "Cloud Hop Strike": "雲跳び打ち", "Cloud Hop (rising arc)": "雲跳び（上昇）", "Cloud Hop strike (overhead)": "雲跳び打ち（中段）",
+  "Cloud Hop Strike": "雲跳び打ち", "Cloud Kick Dive": "雲蹴り急降下", "Cloud Spin Sweep": "雲回し払い", "Cloud Rising Thrust": "雲昇り突き", "Cloud Hop (rising arc)": "雲跳び（上昇）", "Cloud Hop strike (overhead)": "雲跳び打ち（中段）",
   "Cloud Rush": "雲走り", "Cloud Rush 1": "雲走り1", "Cloud Rush 3": "雲走り2", "Long Staff Lunge": "長棍突進",
   "Cloud Dive Strike": "雲落とし", "Cloud Dive (descent)": "雲落とし（降下）", "Cloud Landing Smash": "雲の着地叩き",
   "Whirling Guard": "旋棍受け", "Whirling Guard stance": "旋棍受けの構え", "Staff Counter": "棍返し", "Butt Counter": "石突き返し",

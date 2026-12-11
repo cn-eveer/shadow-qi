@@ -195,5 +195,25 @@ Object.assign(POSES, {
   for (const [c, set] of [['(in air) → → + I', { su: 9, ac: 18, rc: 10 }], ['(in air) ← ← + K', { su: 10, ac: 18 }]]) { const r = SPEC_DATA.staff.find(x => x.c === c); if (r && r.hits.length > 1) { const H = r.hits, last = H[H.length - 1];
     r.hits = [{ ...H[0], l: r.nm, rc: last.rc, g: last.g, ht: last.ht, cx: last.cx, dm: Math.round(H.reduce((t, h) => t + (h.dm || 0), 0) * 0.75 / 5) * 5, ...set }]; } }
 }
+// Mei's three new air commands: ← ← + I (Cloud Kick Dive, a diagonal dive), ← → + U (Cloud Spin Sweep, head-high, catches jumpers), → → + K (Cloud Rising Thrust, a rising launcher)
+{ const C = SPEC_CFG.staff, add = (c, nm, hit, cfg) => { if (!SPEC_DATA.staff.some(r => r.c === c)) SPEC_DATA.staff.push({ c, nm, hits: [hit] }); C.tech[c] = cfg; };
+  add('(in air) ← ← + I', 'Cloud Kick Dive', { l: 'Cloud Kick Dive', h: 'mid', su: 12, ac: 14, rc: 10, g: -10, ht: 'hit:down', a: [20, 95, 20, 100], dm: 55, cx: 'air' },
+    { id: 'mCloudKick', mode: 'seq', go: 'air', air: 'swoop', noPage: true, boxes: [[0, 120, -40, 80]], poses: ['meDrop'], winds: ['meDropW'] });
+  add('(in air) ← → + U', 'Cloud Spin Sweep', { l: 'Cloud Spin Sweep', h: 'high', su: 9, ac: 8, rc: 8, g: -6, ht: 'hit:launch', a: [10, 115, 40, 175], dm: 40, cx: 'air' },
+    { id: 'mCloudSpin', mode: 'seq', go: 'air', air: 'stay', noPage: true, poses: ['airStaffWhirl'], winds: ['staffWhirl'] });
+  add('(in air) → → + K', 'Cloud Rising Thrust', { l: 'Cloud Rising Thrust', h: 'high', su: 11, ac: 10, rc: 10, g: -14, ht: 'hit:launch', a: [10, 100, 50, 210], dm: 50, cx: 'air' },
+    { id: 'mCloudRise', mode: 'seq', go: 'air', air: 'stay', climb: 7, climbFrom: 6, climbN: 12, noPage: true, poses: ['staffUp'], winds: ['staffSwingUp'] });
+}
+// Mei's rushes spring her up into the air after the blow: Staff Lunge on a hit or a guard, Cloud Rush on a guard only (so a hit can still cancel into the combo), Cloud Dive on a hit only. 15 frames of recovery after it (hit or guarded) —
+// she cannot act, so a guarded blow leaves her at a minus and a hit still leaves them some stun
+const MEI_SPRING = { mLunge: 'both', mCloudRush: 'block', mCloudDive: 'hit' }, MEI_SPRING_F = 15;
+{ const base = update; update = function (f, o, inp) {
+  if (!(f && f.key === 'staff' && f.ch === CHARS.staff)) return base.apply(this, arguments);
+  const mv = f.state === 'attack' && f.move, mode = mv && MEI_SPRING[mv.id];
+  if (mode && f.y <= 0 && !mv.meHop && f.hitConnected && f.mf >= (mv.startup + mv.active) && f.mf - (f.lastHitMf || 0) >= 3 && ((mode !== 'block' && f.lastResult === 'hit') || (mode !== 'hit' && f.lastResult === 'block'))) {
+    mv.meHop = true; f.y = 10; endMove(f); f.state = 'jump'; f.vy = 15; f.vx = -f.facing * 1.8; f.airAttacked = false; f.meLockT = MEI_SPRING_F; }
+  if (f.meLockT > 0) { f.meLockT--; if (f.y <= 0 || f.state !== 'jump') f.meLockT = 0; else if (inp && inp.btn) arguments[2] = inp = { ...inp, btn: null, ff: false, bb: false, sup: false, fuse: false }; }
+  return base.apply(this, arguments);
+}; }
 // in-air → → + I and ← ← + K hit harder (on request): 1.5× the damage, for Kuro, Tetsu and Mei
 for (const k of ['ninja', 'brawler', 'staff']) for (const c of ['(in air) → → + I', '(in air) ← ← + K']) { const r = SPEC_DATA[k].find(x => x.c === c); if (r) for (const h of r.hits) if (h.dm) h.dm = Math.round(h.dm * 1.5 / 5) * 5; }
