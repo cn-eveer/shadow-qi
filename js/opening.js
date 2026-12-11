@@ -385,19 +385,19 @@ Object.assign(POSES, {
   opAlchemist: P(-4, 128,162, -66,-40, 26,3, -24,-8), // a glowing stone held up to the light, the other hand open toward his golem
 });
 // the closing shot: everyone arrives in their own way and holds their own pose, at different depths around the logo
-const OP_TEAM = [ // back row first (drawn behind, a little higher up the ridge), then the front row; evenly spaced so nobody hides anybody
-  { key: 'psychic', pose: 'opPsychic', x: 100, y: -34, sc: 0.88, f: 1, enter: 'fade', fx: 'orbs' },
-  { key: 'paladin', pose: 'opPaladin', x: 268, y: -44, sc: 0.88, f: 1, enter: 'drop', fx: 'wings' },
-  { key: 'staff', pose: 'opStaff', x: 790, y: -40, sc: 0.88, f: -1, enter: 'drop', fx: 'spin' },
-  { key: 'salary', pose: 'opSalary', x: 910, y: -30, sc: 0.88, f: -1, enter: 'slide', fx: 'papers' },
-  { key: 'alchemist', pose: 'opAlchemist', x: 640, y: -46, sc: 0.84, f: 1, enter: 'fade', fx: 'golem' }, // (back row, centre: his golem looms behind him)
-  { key: 'kappa', pose: 'opKappa', x: 60, y: 0, sc: 1, f: 1, enter: 'jump', fx: 'water' },
-  { key: 'ninja', pose: 'opNinja', x: 242, y: -10, sc: 1, f: 1, enter: 'smoke', fx: 'shadow' },
-  { key: 'brawler', pose: 'opBrawler', x: 630, y: -10, sc: 1, f: -1, enter: 'drop', fx: 'qi' },
-  { key: 'gunman', pose: 'opGunman', x: 797, y: 0, sc: 1, f: -1, enter: 'slide', fx: 'dust' },
-  { key: 'kagu', pose: 'opKagu', x: 385, y: 0, sc: 1, f: 1, enter: 'fade', fx: 'embers' }, // (front row, between Kuro and Tetsu: the blade drawn, embers drifting up)
-  { key: 'mirai', pose: 'opMirai', x: 110, y: -250, sc: 0.7, f: 1, enter: 'fade', fx: 'wind' }, // (top left, up in the air, level with Uru on the right: one arm up, wind swirling round her boots)
-  { key: 'tamer', pose: 'urCall', x: 850, y: -250, sc: 0.7, f: -1, enter: 'fade', fx: 'frost' }, // (top right, up in the air: Uru calls his friends, riding Don)
+const OP_TEAM = [ // back row first (drawn behind, a little higher up the ridge), then the front row, then the two up in the sky; evenly spaced so nobody hides anybody
+  { key: 'psychic', pose: 'opPsychic', x: 138, y: -36, sc: 0.88, f: 1, enter: 'fade', fx: 'orbs' },
+  { key: 'paladin', pose: 'opPaladin', x: 306, y: -44, sc: 0.88, f: 1, enter: 'drop', fx: 'wings' },
+  { key: 'alchemist', pose: 'opAlchemist', x: 508, y: -46, sc: 0.84, f: 1, enter: 'fade', fx: 'golem' }, // (back row, centre: his golem looms behind him)
+  { key: 'salary', pose: 'opSalary', x: 656, y: -36, sc: 0.88, f: -1, enter: 'slide', fx: 'papers' },
+  { key: 'kappa', pose: 'opKappa', x: 56, y: 0, sc: 1, f: 1, enter: 'jump', fx: 'water' },
+  { key: 'ninja', pose: 'opNinja', x: 212, y: -8, sc: 1, f: 1, enter: 'smoke', fx: 'shadow' },
+  { key: 'kagu', pose: 'opKagu', x: 396, y: 0, sc: 1, f: 1, enter: 'fade', fx: 'embers' }, // (front row: the blade drawn, embers drifting up)
+  { key: 'brawler', pose: 'opBrawler', x: 588, y: 0, sc: 1, f: -1, enter: 'drop', fx: 'qi' },
+  { key: 'gunman', pose: 'opGunman', x: 722, y: -8, sc: 1, f: -1, enter: 'slide', fx: 'dust' },
+  { key: 'tamer', pose: 'urCall', x: 858, y: 0, sc: 1, f: -1, enter: 'slide', fx: 'frost' }, // (front row, right end: Uru calls his friends, riding Don)
+  { key: 'mirai', pose: 'opMirai', x: 112, y: -250, sc: 0.95, f: 1, enter: 'fade', fx: 'wind' }, // (top left, up in the air: one arm up, wind swirling round her boots)
+  { key: 'staff', pose: 'cloudSit', x: 834, y: -250, sc: 0.95, f: -1, enter: 'fade', fx: 'cloud' }, // (top right, level with Mirai: Mei sitting on her cloud)
 ].filter(m => !HIDDEN_CHARS.has(m.key));
 if (HIDDEN_CHARS.size) { const X = { psychic: 190, paladin: 480, staff: 770, ninja: 335, brawler: 625, gunman: 850 }; for (const m of OP_TEAM) if (X[m.key] != null) m.x = X[m.key]; } // (only when someone is hidden — with all nine the layout above is already evenly spaced; the hidden fighters left the group: the rest stand evenly spaced)
 
@@ -433,6 +433,7 @@ function opGroup(k) { // everyone together, then the logo
     const life = k - t0, bob = m.key === 'psychic' ? Math.sin(globalT * 0.06 + i) * 6 : 0;
     const p = { ...POSES[m.pose] }; p.t += Math.sin(globalT * 0.07 + i) * 1.2; // breathing
     ctx.save(); ctx.translate(x, y + bob); ctx.scale(m.sc, m.sc); ctx.translate(-x, -(y + bob));
+    if (m.fx === 'cloud') { ctx.save(); ctx.globalAlpha = 0.95 * a; for (let c = 0; c < 7; c++) { const cx = x - 48 + c * 16, cy = y + 6 + Math.sin(globalT * 0.08 + c) * 2 - (3 - Math.abs(c - 3)) * 2, r = 17 - Math.abs(c - 3) * 2; ctx.fillStyle = c % 2 ? '#fff6e6' : '#ffe9c4'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); } // (Mei's cloud, under her seat — the same one as in her win pose)
     if (m.fx === 'golem' && life > 6) drawGolemFigure(x - m.f * 82, y, m.f, clamp((life - 6) / 18, 0, 1)); // (Hohen's golem, rising behind him)
     if (m.fx === 'wings' && life > 16) drawWingsAt(x - m.f * 6, y - 160 * ch.scale, clamp((life - 16) / 20, 0, 1));
     if (m.fx === 'qi' && life > 16) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const r = 80 + 6 * Math.sin(globalT * 0.25); const qg = ctx.createRadialGradient(x, y - 110, 4, x, y - 110, r); qg.addColorStop(0, 'rgba(220,250,255,.8)'); qg.addColorStop(1, 'rgba(125,235,255,0)'); ctx.fillStyle = qg; ctx.beginPath(); ctx.arc(x, y - 110, r, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
