@@ -6490,7 +6490,7 @@ function runMove(f, o, inp) {
     }
   }
   if (mv.onFrame) mv.onFrame(f, typeof dashFrozen === 'function' ? dashFrozen(f, o, mv) : o, f.mf);
-  if (f.key === 'psychic' && (mv.air || mv.jug || (o.state === 'knock' && o.juggle)) && f.mf <= mv.startup + (mv.active || 0)) lyraAim(f, o, mv); // (her air and juggle spells form on them)
+  if (f.key === 'psychic' && (o.state === 'knock' && o.juggle) && f.mf <= mv.startup + (mv.active || 0)) lyraAim(f, o, mv); // (her air and juggle spells form on them)
   if (mv.claw && f.mf === mv.startup + 1) clawSwipe(f, mv.claw, o); // the kappa's claws leave three slashes in the air
   if (f.move !== mv) return;
   if (f.mf >= mv.startup + mv.active + mv.recovery && !(f.guardLagUntil > game.frame && (!mv.normal || mv.fiveEnder) && f.y <= 0)) endMove(f); // (a guarded technique: still stuck until its opening is over)
@@ -7770,14 +7770,14 @@ function drawMeteor(p) { // Falling Star in a combo: a blazing meteor with a fie
     ctx.restore();
 }
 function spawnCrush(f, o, juggle) { // a giant fist forms above them, then comes down
-  const tx = juggle ? o.x : clamp(f.x + clamp(o.x - f.x, -400, 400), WALL_L, WALL_R);
+  const tx = juggle ? o.x : clamp(f.x + f.facing * 260, WALL_L, WALL_R); // (no homing: out of a juggle the fist drops at a fixed spot)
   const y = juggle ? Math.min(290, o.y + 160) : 280, x = juggle ? clamp(tx - f.facing * 150, 20, W - 20) : tx;
   if (juggle) parts.push({ type: 'skycircle', x, y: GROUND - y, r: 70, life: 14, max: 14 }); // in a combo: the meteor comes out of a magic circle
   projs.push({ id: ++serial, type: 'crush', owner: f, x, tx, y, vx: 0, vy: 0, r: 34, t: 0, hold: juggle ? 4 : 10, /* (on its own: it hangs a moment, then drops) */ juggle, life: 60, dir: f.facing, trail: [],
     dmg: juggle ? 36 : 50, stun: 20, bstun: 14, push: 2, hitstop: 11, chip: true });
 }
 function spawnLift(f, o, juggle) { // a glowing ring on the floor (or around them), then a column that lifts them
-  const x = juggle ? o.x : clamp(f.x + clamp(o.x - f.x, -420, 420), WALL_L, WALL_R);
+  const x = juggle ? o.x : clamp(f.x + f.facing * 150, WALL_L, WALL_R); // (no homing: out of a juggle the column rises at a fixed spot in front of her)
   projs.push({ id: ++serial, type: 'lift', owner: f, x, y: 0, vx: 0, vy: 0, r: 40, t: 0, erupt: juggle ? 3 : 16, juggle, life: juggle ? 16 : 26, done: false, dir: f.facing });
 }
 function burstRay(f, o, i, n) { // Orb Burst: a ray from an orb (or her hand) straight at them
@@ -7863,7 +7863,7 @@ function shoot(f, o) { // bullets fly 40% faster than before; o.range (in pixels
 }
 // Lyra's crystals: they form above the opponent and fall on them, wherever they are (up to half the stage away); she never has to move
 const lyNear = (f, o) => Math.abs(o.x - f.x) <= (o.state === 'knock' ? 760 : 400); // (in a juggle her spells reach across the stage: a far rune seal throws them out there)
-const LYRA_RANGE = 400, LYRA_FAR = 900; // (her heavy spells — I, K, ↓ + I, ↓ + K — reach from one end of the stage to the other)
+const LYRA_RANGE = 400, LYRA_FAR = 438; // (her heavy spells reach half the stage at most; only a juggle is followed further)
 function drawCrystal(x, y, r, a, rot) { // a long crystal of light, pale blue to pink
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0); ctx.globalAlpha = a;
   const g = ctx.createLinearGradient(0, -r * 1.6, 0, r * 1.6); g.addColorStop(0, '#f6f0ff'); g.addColorStop(0.5, '#b9dcff'); g.addColorStop(1, '#ff9be8');
@@ -7932,6 +7932,7 @@ function lyraAim(f, o, mv) {
     const [x0, y0] = mv.aim0[key]; mv[key] = [clamp(dx, 30, Math.max(170, x0)), clamp(dy, y0 - 90, y0 + 90), ...p.slice(2)]; }
 }
 function lyraReach(f, o, maxD, minD) {
+  if (!(o.state === 'knock' && o.juggle)) return; // (no homing: her spells land at the spot they were made for, wherever the opponent is, even in the air — only someone caught in a juggle is found, at any distance)
   if (o.state === 'knock') maxD = Math.max(maxD, 720); // (a juggle can be followed up at any distance: a rune seal far across the stage launches them out there, and her spells still reach)
   const airTarget = o.y > 12 && o.state !== 'down'; // (someone in the air — a jump attack, a dive, an overhead — is aimed at too: her normals work as anti-airs)
   if (f.move && f.move.lyFix && o.state !== 'knock' && !airTarget) return; // (U, J, I, K and the jabs of her strings don't home: only on someone in a juggle or bounce, or in the air)
@@ -9094,13 +9095,13 @@ function pjDraw(p) {
   ctx.restore();
 }
 // no shot travels further than this from where it was thrown (supers, and the shield that comes back, aside): it fades out
-const PROJ_RANGE = 520, PROJ_FREE = new Set(['beam', 'aegis', 'staffBoom', 'decoy', 'guardShadow', 'trap']);
+const PROJ_RANGE = Math.round((WALL_R - WALL_L) / 2) /* (half the stage: no shot flies further, except at someone caught in a juggle) */, PROJ_FREE = new Set(['beam', 'aegis', 'staffBoom', 'decoy', 'guardShadow', 'trap']);
 function updateProjs() {
   for (const p of projs) {
     FX_OWNER = p.owner; // (sparks from a projectile are its owner's)
     if (p.dead) continue;
     p.t = (p.t || 0) + 1;
-    if (p.vx && !p.sup && !p.boomerang && p.x0 != null && !PROJ_FREE.has(p.type) && Math.abs(p.x - p.x0) > PROJ_RANGE) {
+    if (p.vx && !p.sup && !p.boomerang && p.x0 != null && !PROJ_FREE.has(p.type) && Math.abs(p.x - p.x0) > PROJ_RANGE && !(other(p.owner) && other(p.owner).state === 'knock' && other(p.owner).juggle)) {
       p.dead = true; for (let i = 0; i < 5; i++) parts.push({ type: 'aura', x: p.x, y: GROUND - p.y, vx: rnd(-1, 1), vy: rnd(-1, 1), life: 12, max: 12, r: 3, col: '220,220,235' }); continue; }
     if (PJ.has(p.type)) { pjUpdate(p); continue; }
     if (p.type === 'beam') {
@@ -9185,7 +9186,7 @@ function updateProjs() {
         if (hu && overlap(hb, hu) && !jumpedOver(tgt)) { // (jump clear of the ring and the column misses)
           p.done = true;
           const h = p.juggle ? { dmg: 30, stun: 18, bstun: 10, push: 0.4, jugVy: 10.5, fixedLift: true, type: 'mid', chip: true, hitstop: 8, proj: true, str: 1, gdrain: 6, juggle: true, label: 'Levitate' }
-            : { dmg: 46, stun: 20, bstun: 12, push: 1, launch: true, launchVy: 13, type: 'mid', chip: true, hitstop: 9, proj: true, str: 1, gdrain: 10, label: 'Psychic Lift' };
+            : { dmg: 46, stun: 20, bstun: 12, push: 1, type: 'mid', chip: true, hitstop: 9, proj: true, str: 1, gdrain: 10, label: 'Psychic Lift' }; // (1.7.8: a plain hit, no launch)
           applyHit(p.owner, tgt, h, Math.sign(tgt.x - p.owner.x) || p.dir, hb, hu);
           if (tgt.juggle) tgt.vx = pullV(p.owner, tgt); // drawn back toward her
         }
@@ -14376,7 +14377,7 @@ function alchemistStone(f, o, y, ex) { // one glowing stone, thrown flat (aimed 
   const h = { dmg: Math.round(26 * (ex.k || 1) * holdMul(f)), stun: 22, bstun: 10, push: 1.4, gdrain: 6, hitstop: 5, low: !air && y < 40, label: ex.label || 'Stone Throw', ...(ex.h || {}) };
   const reeling = o.state === 'hitstun' || o.state === 'stunned', far = Math.abs(o.x - x0); // (thrown into a combo, a stone flies to meet them while they're still reeling; in the open it keeps its own pace)
   let vx = d * Math.max(ex.sp || 10, reeling ? Math.min(34, far / 9) : 0), vy = 0;
-  if (air) { const sp = ex.sp ? ex.sp + 2 : 13, t = Math.min(30, Math.abs(o.x - x0) / sp), fall = o.state === 'knock' ? (o.vy || 0) * t - 0.31 * G * t * t : 0; // (aimed where they'll be when it gets there: a falling opponent is met, not missed)
+  if (air && o.state === 'knock' && o.juggle) { const sp = ex.sp ? ex.sp + 2 : 13, t = Math.min(30, Math.abs(o.x - x0) / sp), fall = o.state === 'knock' ? (o.vy || 0) * t - 0.31 * G * t * t : 0; // (aimed where they'll be when it gets there: a falling opponent is met, not missed)
     const an = Math.atan2(Math.max(30, o.y + 60 + fall) - y0, o.x + (o.vx || 0) * t - x0) + (ex.fan || 0) * 0.12; vx = Math.cos(an) * sp; vy = Math.sin(an) * sp; }
   spawnPJ(f, 'stone', { dir: Math.sign(vx) || d, x: x0, y: y0, vx, vy, life: 64, r: ex.big ? 14 : 11, glow: cols[(ex.fan || 0) % 3], h, delay: 2 }); sfx('throw'); // (delay: seen leaving his hand even point-blank)
 }
@@ -16329,9 +16330,9 @@ SPEC_DATA.kagu = [
   { c: 'I, I', nm: 'Kesa and Return', hits: [NH('Kesa Cut', 'mid', 11, 4, null, null, null, [55, 135, 86, 122], 22, { st: 10, cx: 'tech' }), NH('Reverse Kesa', 'mid', 15, 5, 20, -12, 'hit:kd', [55, 140, 70, 122], 48, { st: 6 })] },
   // the forms
   { c: '← → + U', nm: 'First Form: Running Bonfire', hits: [NH('First Form: Running Bonfire', 'mid', 22, 3, 25, -2, 2, null, 43, { p: 380 })] },
-  { c: '→ → + U', nm: 'Second Form: Drawn Fire', hits: [NH('Second Form: Drawn Fire', 'mid', 22, 6, 32, -20, 'hit:kd', [20, 130, 70, 120], 82, { tr: 260 })] },
+  { c: '→ → + U', nm: 'Second Form: Drawn Fire', hits: [NH('Second Form: Drawn Fire', 'mid', 20, 6, 32, -10, 0, [20, 130, 70, 120], 82, { tr: 260, st: 10 })] },
   { c: '→ → + I', nm: 'Third Form: Layered Flames', hits: [NS('Layered Flames 1', 'mid', 16, 3, [40, 120, 80, 120], 29, { tr: 120 }), NH('Layered Flames 2', 'mid', 10, 4, 26, -16, 'hit:kd', [40, 125, 60, 125], 49)] },
-  { c: '→ → + J', nm: 'Fourth Form: Creeping Fire', hits: [NH('Fourth Form: Creeping Fire', 'low', 18, 8, 28, -20, 'hit:kd', [20, 110, 0, 30], 72, { tr: 220 })] },
+  { c: '→ → + J', nm: 'Fourth Form: Creeping Fire', hits: [NH('Fourth Form: Creeping Fire', 'low', 16, 8, 28, -6, 1, [20, 110, 0, 30], 72, { tr: 220, st: 14 })] },
   { c: '→ → + K', nm: 'Fifth Form: Fire Pillar', hits: [NH('Fifth Form: Fire Pillar', 'high', 14, 9, 34, -28, 'hit:launch', [25, 95, 60, 190], 87, { tr: 60 })] },
   { c: '← ← + U', nm: 'Sixth Form: Lantern Return', hits: [NH('Lantern Stance', null, 6, 24, 30, null, null, null, 0), NS('Sixth Form: Lantern Return', 'mid', 5, 5, [30, 110, 70, 125], 46, { })] },
   { c: '← ← + I', nm: 'Seventh Form: Bonfire Moon', hits: [NS('Bonfire Moon 1', 'mid', 14, 4, [10, 120, 70, 125], 32, { tr: 40 }), NH('Bonfire Moon 2', 'mid', 8, 5, 28, -18, 'hit:kd', [10, 125, 70, 125], 51)] },
@@ -16367,9 +16368,9 @@ SPEC_DATA.mirai = [
   { c: 'J, K', nm: 'Heel and Booster', hits: [NH('Jet Heel', 'mid', 5, 3, null, null, null, [42, 82, 40, 76], 12, { st: 8, cx: 'tech' }), NH('Booster Finish', 'mid', 12, 4, 20, -12, 'hit:kd', [44, 100, 50, 100], 48, { st: 12 })] },
   { c: 'U, U, U', nm: 'Triple Clockwork', hits: [NH('Clockwork Punch', 'high', 6, 2, null, null, null, [46, 80, 92, 112], 10, { st: 12, cx: 'tech' }), NH('Clockwork Punch 2', 'high', 8, 2, null, null, null, [46, 80, 92, 112], 10, { st: 8 }), NH('Twin Blaster', 'high', 10, 3, 22, -9, 'hit:kd', [46, 110, 90, 118], 38, { st: 8 })] },
   { c: '← → + U', nm: 'Pocket Rocket', hits: [NH('Pocket Rocket', 'mid', 18, 3, 19, 2, 6, null, 33, { p: 400 })] },
-  { c: '→ → + U', nm: 'Jet Knuckle', hits: [NH('Jet Knuckle', 'mid', 14, 3, 18, -6, 'hit:kd', [40, 105, 70, 125], 48, { tr: 200 })] },
+  { c: '→ → + U', nm: 'Jet Knuckle', hits: [NH('Jet Knuckle', 'mid', 12, 3, 18, -7, 3, [40, 105, 70, 125], 48, { tr: 200, st: 8 })] },
   { c: '→ → + I', nm: 'Gatling Nail', hits: [NS('Gatling Nail 1', 'mid', 12, 2, [40, 125, 80, 120], 12, { tr: 60 }), NS('Gatling Nail 2', 'mid', 5, 2, [40, 125, 80, 120], 12), NS('Gatling Nail 3', 'mid', 5, 2, [40, 125, 80, 120], 12), NS('Gatling Nail 4', 'mid', 5, 2, [40, 125, 80, 120], 12), NH('Gatling Nail 5', 'mid', 5, 4, 22, -12, 'hit:kd', [40, 130, 80, 120], 26)] },
-  { c: '→ → + J', nm: 'Rocket Kick', hits: [NH('Rocket Kick', 'mid', 14, 6, 22, -12, 'hit:kd', [10, 120, 20, 100], 58, { tr: 340 })] },
+  { c: '→ → + J', nm: 'Rocket Kick', hits: [NH('Rocket Kick', 'mid', 12, 6, 22, -3, 4, [10, 120, 20, 100], 58, { tr: 340, st: 14 })] },
   { c: '→ → + K', nm: 'Sky Lift', hits: [NH('Sky Lift', 'high', 12, 9, 28, -22, 'hit:launch', [25, 95, 60, 190], 66, { tr: 60 })] },
   { c: '← ← + U', nm: 'Holo Shield', hits: [NH('Holo Shield (stance)', null, 6, 24, 26, null, null, null, 0), NS('Holo Shield', 'mid', 5, 5, [20, 110, 50, 140], 38, { })] },
   { c: '← ← + I', nm: 'Typhoon Core', hits: [NH('Typhoon Core', 'mid', 26, 8, 22, 6, 'hit:stun', null, 70, { p: 350 })] },
@@ -16470,7 +16471,7 @@ SPEC_CFG.mirai = {
     '(in air) → → + I': { id: 'mrAirDash', mode: 'seq', go: 'air', air: 'drop', dropX: 0, dropV: 20, poses: ['mrMeteor', 'mrMeteor'], winds: ['mrMeteorW', 'mrMeteor'] },
     '(in air) ← ← + K': { id: 'mrFlip', mode: 'seq', go: 'air', air: 'stay', glide: 11, glideFrom: 3, glideN: 18, cross: true, settle: 60, poses: ['mrLoopM', 'mrLoop'], winds: ['mrLoopW', 'mrLoopM'] }, // (a somersault OVER them: first the heel from above, then she lands behind them and kicks back)
     '(in air) → → + U': { id: 'mrJetRush', mode: 'seq', go: 'air', air: 'stay', glide: 12, glideFrom: 0, glideN: 18, settle: 40, poses: ['mrRush', 'mrRush'], winds: ['mrRushW', 'mrRush'] }, // (a long flat rush on the arm jets that comes down to their height on the way)
-    '(in air) → → + J': { id: 'mrHeelDive', mode: 'seq', go: 'air', air: 'drop', dropHome: 9, dropV: 16, poses: ['mrDive', 'mrDive'], winds: ['mrDiveW', 'mrDive'] }, // (a somersault, then straight down on the heel jet)
+    '(in air) → → + J': { id: 'mrHeelDive', mode: 'seq', go: 'air', air: 'drop', dropX: 5, dropV: 16, poses: ['mrDive', 'mrDive'], winds: ['mrDiveW', 'mrDive'] }, // (a somersault, then straight down on the heel jet)
     '(in air) → → + K': { id: 'mrAirLift', mode: 'seq', go: 'air', air: 'stay', climb: 7, climbFrom: 8, climbN: 14, poses: ['mrLift'], winds: ['mrLiftW'] }, // (a kick thrown up while she climbs straight up on the jets)
     '(in air) ← ← + I': { id: 'mrAirTy', mode: 'seq', go: 'air', air: 'stay', poses: ['mrTy'], winds: ['mrTyW'] }, // (she stops in the air and fires ONE whirlwind down at an angle: see the update below)
     '(in air) ← ← + J': { id: 'mrBackJet', mode: 'seq', go: 'air', air: 'stay', glide: -12, glideFrom: 8, glideN: 20, poses: ['mrBack'], winds: ['mrBackW'] }, // (the heel first, then the jets throw her far back)
@@ -18492,8 +18493,8 @@ const lyTrapOf = (L, k) => L && L.key === 'psychic' && isSpec(L) && L.lyTrap && 
       if (b0 > lo && a0 < hi) { f.x = x0 <= lo ? lo : x0 >= hi ? hi : x0; f.vx = 0; if (!(f.invul > 0 || f.hidden)) lyTrigger(L, q.k, f); break; } } } // (an invincible or vanished one is held at the edge, and the seal waits until it can be hit)
   return r; }; }
 // the trap goes off: crystals out of the ground under them (J) or falling on them from above (K)
-const LY_TRAP_HIT = { f: null, g: { dmg: 60, stun: 34, bstun: 20, push: 2, type: 'mid', hitstop: 8, proj: true, str: 1, gdrain: 6, launch: true, launchVy: 10, unblockable: true, juggle: true, jugVy: 4, label: 'Rune Eruption', height: 'low' },
-  a: { dmg: 60, stun: 34, bstun: 20, push: 2, type: 'mid', hitstop: 8, proj: true, str: 1, gdrain: 6, kd: true, kdVx: 2, kdVy: 6, unblockable: true, label: 'Crystal Fall', height: 'mid' } };
+const LY_TRAP_HIT = { f: null, g: { dmg: 60, stun: 34, bstun: 20, push: 2, type: 'mid', hitstop: 8, proj: true, str: 1, gdrain: 6, launch: true, launchVy: 10, juggle: true, jugVy: 4, label: 'Rune Eruption', height: 'low' },
+  a: { dmg: 60, stun: 34, bstun: 20, push: 2, type: 'mid', hitstop: 8, proj: true, str: 1, gdrain: 6, kd: true, kdVx: 2, kdVy: 6, label: 'Crystal Fall', height: 'mid' } };
 LY_TRAP_HIT.f = LY_TRAP_HIT.g;
 function lyTrigger(L, k, v) { if (!L.lyTrap || !L.lyTrap[k]) return; delete L.lyTrap[k]; L.lyFX = L.lyFX || []; L.lyFX.push({ k, x: v.x, y: v.y, t: 0 }); sfx('hitH'); game.shake = Math.max(game.shake, 6);
   const hu = hurtbox(v, true); if (hu) applyHit(L, v, { ...LY_TRAP_HIT[k] }, Math.sign(v.x - L.x) || L.facing, hu, hu); }
@@ -19237,11 +19238,11 @@ delete SPEC_SHOT.Dynamite; delete SPEC_SHOT["Make 'em Dance"]; // (the explosion
 const jeEase = k => k * k * (3 - 2 * k);
 // ← ← + J and → → + K leap high (Backflip Shot 190, Jump Shot 230 — a jump is about 240) and fire down on them from the top of the arc; either can be followed by an air attack (see the cancel at the end)
 const JE_FLIP_A = 190, JE_JUMP_A = 230;
-function jeAimDown(f, o, y0, extra) { const gap = Math.abs(o.x - f.x), vx0 = clamp(gap / 6, 10, 22), need = Math.max(3, Math.ceil(f.y / 36), Math.round((gap - 36) / vx0)), vx = clamp((gap - 36) / need, 6, 22); jeFire(f, { x: 36, y: y0, yAdd: 1, vx, vy: -f.y / need, life: need + 14, ...extra }); } // (aimed: it comes down on them from where he is in the air, at any range)
+function jeAimDown(f, o, y0, extra) { const gap = (o.state === 'knock' && o.juggle) ? Math.abs(o.x - f.x) : 200, /* (no homing: a free opponent does not change where the shot comes down — only someone in a juggle is aimed at) */ vx0 = clamp(gap / 6, 10, 22), need = Math.max(3, Math.ceil(f.y / 36), Math.round((gap - 36) / vx0)), vx = clamp((gap - 36) / need, 6, 22); jeFire(f, { x: 36, y: y0, yAdd: 1, vx, vy: -f.y / need, life: need + 14, ...extra }); } // (aimed: it comes down on them from where he is in the air, at any range)
 function jeFire(f, s) { // one of the move's bullets
   const mv = f.move, o2 = { y: s.y, vx: s.vx || 22, vy: s.vy, range: s.rg, life: s.life, dmg: s.dm, stun: s.st, bstun: s.bs, push: s.ps, gdrain: s.gd, low: !!s.low, kd: !!s.kd, launch: !!s.launch, launchVy: s.lv, jugVy: s.jv, big: !!s.big, lvl: s.lvl, bounce: s.bn, stunT: s.stT, stunKind: s.stK };
   if (s.x != null) o2.x = f.x + f.facing * s.x; if (s.yAdd) o2.y += f.y;
-  { const tg = other(f); if (mv && (mv.normal || mv.inString) && f.y <= 0 && !mv.air && tg && tg.y > 12 && tg.state !== 'down' && !s.low && s.vy == null) { let gap = Math.abs(tg.x - f.x), fr = 6; for (let k = 0; k < 3; k++) { fr = Math.max(6, Math.round((gap - 36) / (s.vx || 22))); gap = Math.abs(tg.x + (tg.vx || 0) * fr - f.x); } const ty = tg.y + tg.vy * fr - 0.5 * G * 0.62 * fr * fr; o2.vx = clamp((gap - 36) / fr, 7, s.vx || 22); o2.vy = clamp((ty + 70 - o2.y) / fr, -3, 11); o2.life = Math.max(o2.life || 0, fr + 10); } } // (against someone in the air — a jump attack, a dive: the shot is aimed at where they will be, slower when they are close, so her normals work as anti-airs)
+  { const tg = other(f); if (mv && (mv.normal || mv.inString) && f.y <= 0 && !mv.air && tg && tg.y > 12 && tg.state === 'knock' && tg.juggle && !s.low && s.vy == null) { let gap = Math.abs(tg.x - f.x), fr = 6; for (let k = 0; k < 3; k++) { fr = Math.max(6, Math.round((gap - 36) / (s.vx || 22))); gap = Math.abs(tg.x + (tg.vx || 0) * fr - f.x); } const ty = tg.y + tg.vy * fr - 0.5 * G * 0.62 * fr * fr; o2.vx = clamp((gap - 36) / fr, 7, s.vx || 22); o2.vy = clamp((ty + 70 - o2.y) / fr, -3, 11); o2.life = Math.max(o2.life || 0, fr + 10); } } // (against someone in the air — a jump attack, a dive: the shot is aimed at where they will be, slower when they are close, so her normals work as anti-airs)
   shoot(f, o2); const p = projs[projs.length - 1]; if (p && p.owner === f) { if (s.r) p.r = s.r; if (s.hh) Object.assign(p.h, s.hh); }
   if (mv && mv.jFx) jeFx(f, mv.jFx);
 }
@@ -21404,9 +21405,9 @@ const COMBO_PICK = {
 };
 // 1.7.7: the ten samples are chosen by rule, not by hand: no two start with the same command and no two end with the same one (a maximum matching of starts to finishers
 // over every sample the fighter has; if the fighter ends nearly everything with one move, the last two (then three) commands are compared instead), spread from short to long, the longest last.
-const COMBO_WHIFF = ['brawler|Jab links into the tackle', 'staff|Cloud Launcher confirm', 'psychic|Psychic Lift: two juggles', 'psychic|Triple Ray: two juggles', 'psychic|Counter Gravity Well', 'psychic|Air trap: two juggles', 'psychic|Lyra mid-air: juggle', 'gunman|Quick Draw into the string', 'gunman|Jesse string: five hits', 'gunman|Jesse string: launcher', 'salary|Five-hit paperwork string', 'salary|Rush Shove into Dogeza Uppercut', 'salary|Devil:', 'salary|Counter Launch:', 'alchemist|Golem in front (quick)', 'alchemist|Hohen far back', 'alchemist|Pincer', 'alchemist|Golem behind them (quick)', 'alchemist|Bedrock Stride', 'alchemist|Armour, close (quick)', 'alchemist|Armour, mid range (quick)', 'alchemist|Armour, far (long)']; // (1.7.7: tested one by one — the last blow doesn't land; never picked)
+const COMBO_WHIFF = ['brawler|Jab links into the tackle', 'staff|Cloud Launcher confirm', 'psychic|Psychic Lift: two juggles', 'psychic|Triple Ray: two juggles', 'psychic|Counter Gravity Well', 'psychic|Air trap: two juggles', 'psychic|Lyra mid-air: juggle', 'gunman|Quick Draw into the string', 'gunman|Jesse string: five hits', 'gunman|Jesse string: launcher', 'salary|Five-hit paperwork string', 'salary|Rush Shove into Dogeza Uppercut', 'salary|Devil:', 'salary|Counter Launch:', 'alchemist|Golem in front (quick)', 'alchemist|Hohen far back', 'alchemist|Pincer', 'alchemist|Golem behind them (quick)', 'alchemist|Bedrock Stride', 'alchemist|Armour, close (quick)', 'alchemist|Armour, mid range (quick)', 'alchemist|Armour, far (long)', 'psychic|Max combo: lift, lift, bounce', 'paladin|Max combo: lift, lift, bounce', 'salary|Wet Floor Slide', 'salary|Briefcase Swing', 'salary|Mid-combo: Normal → Devil', 'salary|Mid-combo: Normal → Angel', 'staff|Longest: two lifts', 'paladin|Longest: two lifts', 'salary|Longest: three lifts']; // (1.7.7: tested one by one — the last blow doesn't land; never picked)
 function pickDistinctCombos(all, n, key) {
-  const mxd = all.filter(d => /^(Longest|Max damage|Cloud .* re-launch)/.test(d.name)).sort((x, y) => ((/^Max/.test(x.name) ? 2 : /^Longest/.test(x.name) ? 1 : 0) - (/^Max/.test(y.name) ? 2 : /^Longest/.test(y.name) ? 1 : 0))); all = all.filter(d => !/^(Longest|Max damage|Cloud .* re-launch)/.test(d.name));
+  const mxd = all.filter(d => /^(Longest|Max damage|Cloud .* re-launch)/.test(d.name)).filter(d => !COMBO_WHIFF.some(w => (key + '|' + d.name.replace(/^\d+\.\s/, '')).startsWith(w))).sort((x, y) => ((/^Max/.test(x.name) ? 2 : /^Longest/.test(x.name) ? 1 : 0) - (/^Max/.test(y.name) ? 2 : /^Longest/.test(y.name) ? 1 : 0))); all = all.filter(d => !/^(Longest|Max damage|Cloud .* re-launch)/.test(d.name));
   all = all.filter(d => !COMBO_WHIFF.some(w => (key + '|' + d.name.replace(/^\d+\.\s/, '')).startsWith(w)));
   const startOf = d => d.steps[0].key, finOf = (d, k) => d.steps.slice(-k).map(s => s.key).join('>');
   let best = [];
@@ -22933,6 +22934,12 @@ const F171 = (() => {
   // 1.7.1: every parry (← ← + U for Kuro, Tetsu, Mei, Aldric, Kappa, Tanaka; Aldric's ← ← + I and prayer, Jesse's Showdown, Tanaka's Devil's Trap): ready on the 4th frame, 8F to recover
   for (const k of ['brawler', 'kappa', 'ninja', 'salary', 'staff', 'paladin']) T[k]['sp.bP'] = { su: 4, rec: 8, parry: true };
   T.paladin['sp.bPH'] = { su: 4, rec: 8, parry: true }; T.paladin['sp.bKH'] = { su: 4, rec: 8, parry: true }; T.gunman['sp.bKH'] = { su: 4, rec: 8, parry: true }; T.salary['sp.bK'] = { su: 4, rec: 8, parry: true };
+  // 1.7.8: → → + U and → → + J of everyone: no launch, bounce or knockdown (a plain hit), 2F faster, and the hit and the guard of the I (→ → + U) and the K (→ → + J):
+  // +3F / −12F and +4F / −8F (the −5 below is the general guard plus; the guard minus bigger than the recovery holds the attacker on guard only)
+  { const SU0 = { ninja: [20, 12], brawler: [16, 16], staff: [20, 18], psychic: [15, 20], paladin: [16, 24], kappa: [14, 20], gunman: [17, 17], salary: [10, 24], alchemist: [null, 11] };
+    for (const k of ORD) { const t = T[k] = T[k] || {}, su = SU0[k]; if (!su) continue;
+      if (su[0] != null) t['sp.fP'] = { ...(t['sp.fP'] || {}), su: su[0] - 2, hit: 3, blk: -7, plain: true };
+      t['sp.fK'] = { ...(t['sp.fK'] || {}), su: su[1] - 2, ...(k === 'alchemist' ? {} : { hit: 4 }), blk: -3, plain: true }; } }
   // 1.7.1 (later request): every normal and every technique recovers 5F longer and is 5F more minus on guard (hit / counter advantage stay as they were; parries and the strings' own rule are not touched)
   const REC_PLUS = 5, BLK_PLUS = 5, N0 = JSON.parse(JSON.stringify(N)); // (N0: the normals as they were — the steps of a string keep their own rule)
   for (const c of Object.keys(N)) for (const k of ORD) { if (typeof N[c].rec[k] === 'number') N[c].rec[k] += REC_PLUS; if (typeof N[c].blk[k] === 'number') N[c].blk[k] -= BLK_PLUS; }
@@ -23667,6 +23674,19 @@ Object.assign(AA_LABELS, { kagu: ['Rising Wind', 'Fifth Form: Fire Pillar'] });
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.7', date: '2026-12-10', notes: [
+    { g: '→→＋U／→→＋J：全キャラ共通の調整', items: [
+      '→→＋U・→→＋Jは相手を浮かせない・バウンドさせない・ダウンさせない通常のヒット技に変更（ヒット後はそのまま立ち状態）。',
+      '発生を2F速く。ヒット時は→→＋Uが+3F・→→＋Jが+4F、ガードされた時は→→＋Uが−12F・→→＋Jが−8F（I・Kと同じ考え方で、それぞれ少し短い硬直）。',
+      '例外：飛び道具の発生は据え置き／ホーヘンのシールドバッシュは変更なし／ミライ・メイの跳ぶ技は着地後15F硬直のまま／カグラ・ミライはそれぞれのI・Kの値に合わせた。',
+      'ライラ：サイコリフトは浮かせない通常技に。リフト・クラッシュの出現位置を固定（相手に合わせて動かない）。',
+      'これにより浮かせ起点が足りなくなったコンボ見本（ミッドコンボ等）は見本から外した。残りの見本は全て最後まで入ることを確認済み。',
+    ] },
+    { g: 'ホーミング廃止・射程の上限', items: [
+      'ライラ：術が相手に合わせて位置を変える自動補正（ホーミング）をやめた。相手がどこにいても、ジャンプ中や空中でも、術は技ごとに決まった位置に出る。コンボで浮かされている相手（連続技の最中）だけは、今までどおり距離を問わず追いかける。',
+      'ライラ：I・K・↓＋I・↓＋Kなどの最大射程を画面の半分（約438px）までに短縮（以前は最大900px）。魔紋の突き上げ（←←＋J／←←＋K）はガードできるようになった。',
+      '全キャラ：飛び道具の最大飛距離を画面の半分（約438px）までに統一（以前は520px）。ただしコンボで浮かされている相手に向けた分は除く。',
+      'ジェシー：ジャンプ中の相手を狙って弾の軌道を変える補正をやめた（浮かされている相手にだけ狙う）。ホーエン：石投げが空中の相手を追って狙う補正をやめた（浮かされている相手にだけ狙う）。ミライ：ジェットヒールダイブの相手に合わせた横移動の補正をやめた。',
+    ] },
     { g: 'メイ・ミライ：空中に跳ぶ技・空中コマンド', items: [
       'メイ：技のあとで空中に跳び上がる技を追加（ミライと同じ）：棒突き（→→＋I）はヒットでもガードでも、雲落とし（→→＋K）はヒット時だけ、雲突進（→→＋U）はガード時だけ跳ぶ。コンボ中の雲突進はそのままつながる。',
       'メイの空中コマンドを3つ追加：空中←←＋I「雲蹴り急降下」（斜めに急降下する中段）、空中←→＋U「雲回し払い」（頭の高さの横払い・対空）、空中→→＋K「雲昇り突き」（真上に突き上げる打ち上げ技）。',
