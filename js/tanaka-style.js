@@ -679,6 +679,7 @@ function taCallMove(id) { const angel = id === 'taAngelCall', kind = angel ? 'an
   return base.apply(this, arguments); }; }
 
 // ---------- heights and anti-airs (the same rules as the other fighters: 上段 is ducked, 頭上段 beats a crouch guard, 対空 has armour against a jump-in) ----------
+Object.assign(SPEC.salary.HT, { 'Heaven’s Gaze': 'ovh' }); // (1.7.7: the angel's overhead)
 Object.assign(SPEC.salary.HT, { 'Overtime Uppercut': 'high', 'Necktie Flick': 'high', 'Business Card Jab': 'high', 'Briefcase Smash': 'ovh', 'Savage Maul': 'ovh', 'Hellfire Geyser': 'mid', 'Tail Whip': 'high' });
 
 // a new demo or round starts with no cooldown (the fighters are reused between demos)
