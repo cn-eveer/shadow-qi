@@ -13839,7 +13839,7 @@ const OP_TEAM = [ // back row first (drawn behind, a little higher up the ridge)
   { key: 'brawler', pose: 'opBrawler', x: 630, y: -10, sc: 1, f: -1, enter: 'drop', fx: 'qi' },
   { key: 'gunman', pose: 'opGunman', x: 797, y: 0, sc: 1, f: -1, enter: 'slide', fx: 'dust' },
   { key: 'kagu', pose: 'opKagu', x: 385, y: 0, sc: 1, f: 1, enter: 'fade', fx: 'embers' }, // (front row, between Kuro and Tetsu: the blade drawn, embers drifting up)
-  { key: 'mirai', pose: 'opMirai', x: 505, y: 0, sc: 1, f: -1, enter: 'jump', fx: 'wind' }, // (she hops in, one arm up, wind swirling round her boots)
+  { key: 'mirai', pose: 'opMirai', x: 110, y: -250, sc: 0.7, f: 1, enter: 'fade', fx: 'wind' }, // (top left, up in the air, level with Uru on the right: one arm up, wind swirling round her boots)
   { key: 'tamer', pose: 'urCall', x: 850, y: -250, sc: 0.7, f: -1, enter: 'fade', fx: 'frost' }, // (top right, up in the air: Uru calls his friends, riding Don)
 ].filter(m => !HIDDEN_CHARS.has(m.key));
 if (HIDDEN_CHARS.size) { const X = { psychic: 190, paladin: 480, staff: 770, ninja: 335, brawler: 625, gunman: 850 }; for (const m of OP_TEAM) if (X[m.key] != null) m.x = X[m.key]; } // (only when someone is hidden — with all nine the layout above is already evenly spaced; the hidden fighters left the group: the rest stand evenly spaced)
@@ -24952,6 +24952,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ウルの ↓J（すね突き）が当たらなかった不具合を修正：当たり判定が槍の穂先（後ろ上）に付いていたため、石突き（前に突き出す側）に付け直しました。',
       '飛び道具のガード時不利を修正：カグラ・ミライ・ウルの飛び道具（走り篝火・ポケットロケット・ドローン・タイフーンコア・槍投げ）は、硬直を5F伸ばしたぶんガード硬直も伸びていて、不利が設定より5F小さいままでした。設定どおりになるよう直しました。',
       'フレームを設定値どおりに統一：全12キャラの全コマンド（通常技・空中技・連携・必殺技・飛び道具）を実機で計測し、設定とずれていたものを直しました。連携の2発目以降と一部キャラの空中通常技のヒット時有利、ミライのジェットナックル／ロケットキックのヒット時有利、カッパのシェルスラムとホーエンのエルボードライブ・ストーンスイープ・石の連携のガード時不利が、設定値どおりになります。ジェシーとライラのガード時不利は変更していません。',
+      'オープニングの集合シーン：ミライを左上（右上のウルと同じ高さ）に配置しました。',
       '当たり判定をアニメーションに合わせ直しました：槍・ドンの牙と鼻・ガルの爪と牙・ソラの突進が、実際に描かれている攻撃部位の位置だけに判定を持ちます（スーパーを除く）。',
       'ウルのサンプルコンボを作り直し：全て途中で相手が立たない本物の連続技（打ち上げ・空中追撃・バウンド・ガルの飛びかかりで締め）に差し替え、最後まで通ることを確認しました。',
       'ウルが転がるとき、ドン・ガル・ソラまで一緒に回らないように修正しました。',
