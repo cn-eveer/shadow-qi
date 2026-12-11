@@ -5,6 +5,9 @@
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.10', date: '2026-12-12', notes: [
+    { g: '操作', items: [
+      'バックダッシュの後半（8フレーム目から）はガードできるようになりました。最初の素早い跳び出しは、これまでどおりガードできません。',
+    ] },
     { g: 'CPU対戦', items: [
       'CPUの与ダメージ補正（地獄は+30%など）をやめました。CPUは技そのままのダメージで攻撃します。',
       '全難易度を弱めました：反応が遅く、ガード・反撃・コンボの頻度が下がります（地獄は、前のむずかしいより少し弱いくらい）。',

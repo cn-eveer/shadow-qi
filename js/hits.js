@@ -558,7 +558,7 @@ function applyHit(a, d, h, side, hb, hu) {
   const trainCH = game.training && !game.demo && game.trainCounter && d.ctrl instanceof Dummy && d !== a && !h.grab
     && game.frame - (d.contactT ?? -999) > TRAIN_CH_GAP && ['stand', 'crouch', 'guard', 'walk', 'bdash', 'dash', 'jump', 'land'].includes(d.state);
   const midCombo = false; // (no guarding during hit-stun: the moment it's over they can guard — nothing earlier)
-  const canGuard = !trainCH && !h.unblockable && !(a.move && a.move.unblockable && a.state === 'attack') && (!d.ch.noGuard && ((d.state === 'stand' || d.state === 'crouch' || d.state === 'guard' || d.state === 'blockstun' || d.state === 'recover' || midCombo) && d.y <= 0 && !h.grab) || airGuard); // a throw can't be guarded; 1.7.1: walking back guards, a back-step (back dash) does not; walking or stepping forward gets hit
+  const canGuard = !trainCH && !h.unblockable && !(a.move && a.move.unblockable && a.state === 'attack') && (!d.ch.noGuard && ((d.state === 'stand' || d.state === 'crouch' || d.state === 'guard' || d.state === 'blockstun' || d.state === 'recover' || (d.state === 'bdash' && d.st >= 8) || midCombo) && d.y <= 0 && !h.grab) || airGuard); // a throw can't be guarded; 1.7.1: walking back guards, a back-step (back dash) guards only from its 8th frame; walking or stepping forward gets hit
   const autoAll = !airGuard && autoGuardFor(d, -side), hc = heightClass(h, hb);
   const low = !!d.inp.down || d.state === 'crouch'; // (crouching: the guard is a crouching one — lows only)
   // an overhead (頭上段): a jump attack or a blow from above (a meteor, a drop, an overhead) — a crouching guard doesn't stop it and it passes no high-duck: only a standing guard does, and it combos (bounces)
@@ -622,6 +622,7 @@ function applyHit(a, d, h, side, hb, hu) {
       : d.guardOutT > 0 && d.guard <= 0 && canGuard && (holding || autoAll) ? L('Guard meter is empty', 'ガードゲージが0')
       : d.state === 'attack' ? L('You were attacking: no guard while attacking', '攻撃中はガードできない')
       : d.state === 'dash' || d.state === 'walk' ? L('Dashing forward: no guard', '前ダッシュ中はガードできない')
+      : d.state === 'bdash' ? L('Back dash: guard only after its first 7 frames', 'バックダッシュ前半はガードできない')
       : (d.state === 'jump' || d.y > 0) && !airGuard ? L('In the air: no guard', '空中ではガードできない')
       : !canGuard ? L(`Can’t guard in this state (${d.state})`, `この状態ではガードできない（${d.state}）`)
       : !(holding || autoBlock || autoAll) ? L('Not holding back: hold ← (away from them) to guard', '後ろに入れていない：相手と反対方向を押す')
