@@ -8,12 +8,14 @@ const LONGEST = {
   ninja: [["→ → + K", 'start', { btn: "hk", ff: true }], ["U", 'air', { btn: "lp" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["K", 'air', { btn: "hk" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["W", 'jump', { up: true }], ["I", 'airChain', { btn: "hp" }], ["← ← + K", 'cancel', { btn: "hk", bb: true }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
   brawler: [["↓ + I", "start", {"btn": "hp", "down": true}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["↓ + I", "air", {"btn": "hp", "down": true}], ["W", "jump", {"up": true}], ["U", "airHit", {"btn": "lp"}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["↓ + I", "air", {"btn": "hp", "down": true}]],
   staff: [["K", "start", {"btn": "hk"}], ["I", "chain", {"btn": "hp"}], ["→ → + U", "cancel", {"btn": "lp", "ff": true}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["→ → + U", "cancel", {"btn": "lp", "ff": true}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["W", "jump", {"up": true}], ["J", "airChain", {"btn": "lk"}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["→ → + U", "cancel", {"btn": "lp", "ff": true}], ["U", "air", {"btn": "lp"}], ["K", "chain", {"btn": "hk"}], ["K", "chain", {"btn": "hk"}], ["U", "linkBuf", {"btn": "lp"}]],
+  salary: [["← → + K", "start", {"btn": "hk", "bf": true}], ["↓ + I", "linkBuf", {"btn": "hp", "down": true}], ["→ → + J", "cancel", {"btn": "lk", "ff": true}], ["← ← + I", "cancel", {"btn": "hp", "bb": true}], ["I", "air", {"btn": "hp"}], ["→ → + J", "cancel", {"btn": "lk", "ff": true}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["I", "air", {"btn": "hp"}], ["→ → + I", "cancel", {"btn": "hp", "ff": true}], ["↓ + I", "air", {"btn": "hp", "down": true}]],
   psychic: [['↓ + K', 'start'], ['→ → + I', 'cancel'], ['U', 'air'], ['→ → + I', 'cancel'], ['U', 'air'], ['I', 'chain']],
   paladin: [['→ → + J', 'start'], ['U', 'air'], ['I', 'chain'], ['↓ + I', 'chain'], ['→ → + K', 'cancel'], ['U', 'air'], ['U', 'chain']],
   kappa: [['→ → + K', 'start'], ['U', 'air'], ['I', 'chain'], ['← ← + K', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
   gunman: [['↓ + I', 'start'], ['W', 'jump'], ['U', 'airHit'], ['← ← + K', 'cancel'], ['↓ + I', 'start'], ['W', 'jump'], ['U', 'airHit'], ['← ← + K', 'cancel']],
 };
 const LONGEST_TXT = { // [EN note, JA note] — the order of the keys is on the card; the name and the numbers are set below
+  salary: ['Three forms, one lift and one bounce in each: normal, then the angel (← ← + I), then the devil (← ← + K) — each change of form starts the count again, so this makes three lifts and three bounces.', '通常・天使（←←＋I）・悪魔（←←＋K）と形態を替えるたびに上限がリセットされ、各形態で打ち上げ1回＋バウンド1回。合計で打ち上げ3回＋バウンド3回。'],
   staff: ['Cloud Rush launches, Cloud Rush again and the air Falling Staff bounces them, another Cloud Rush lift, a second Falling Staff bounce, and the string carries on — the same moves, used twice.', '雲駆けで打ち上げ、空中の落下杖でバウンド、もう一度打ち上げて二度目の落下杖でバウンド。技は今のままで、同じ技を2回使う。'],
   ninja: ['Dragon Drop Kick bounces them, a juggle hit, an uppercut lift, another juggle hit, a second uppercut lift, and the Rabbit Back-flip bounces them again.', '龍落としでバウンド、追撃、アッパーで打ち上げ、追撃、もう一度打ち上げ、最後に兎宙返りでもう一度バウンド。'],
   brawler: ['Rising Fist lifts, Cyclone Lariat bounces, a jump-in hit and a second Cyclone Lariat bounce, another Rising Fist lift and the Lariat ends it.', '浮上拳で打ち上げ、旋風ラリアットでバウンド、ジャンプ追撃から二度目のバウンド、もう一度打ち上げて締める。'],
@@ -25,9 +27,9 @@ const LONGEST_TXT = { // [EN note, JA note] — the order of the keys is on the 
 for (const key of Object.keys(LONGEST)) { const all = (DEMOS[key] || []).filter(d => d.vs !== 'self'), steps = [];
   for (const [k, w, inp] of LONGEST[key]) { let st = inp ? S(k, w, inp) : null; if (!st) for (const d of all) { st = d.steps.find(x => x.key === k && x.when === w); if (st) break; } if (!st) { console.warn('longest step missing', key, k, w); steps.length = 0; break; } steps.push(st); }
   if (!steps.length) continue;
-  const ref = all.find(d => d.steps[0].key === steps[0].key && d.steps[0].when === steps[0].when), nm = 'Longest: two lifts and two bounces', t = LONGEST_TXT[key];
+  const ref = all.find(d => d.steps[0].key === steps[0].key && d.steps[0].when === steps[0].when), nm = key === 'salary' ? 'Longest: three lifts and three bounces' : 'Longest: two lifts and two bounces', t = LONGEST_TXT[key];
   const d = { ...ref, name: nm, steps, note: t[0], tail: LONGEST[key].map(q => q[0]).filter((q, i, a) => a.indexOf(q) === i && q !== 'W').join(', ') };
-  d.ja = { n: '最長コンボ：打ち上げ2回＋バウンド2回', tail: d.tail, note: t[1] }; // (per fighter: the name is shared, so the Japanese text rides on the sample itself)
+  d.ja = { n: key === 'salary' ? '最長コンボ：打ち上げ3回＋バウンド3回' : '最長コンボ：打ち上げ2回＋バウンド2回', tail: d.tail, note: t[1] }; // (per fighter: the name is shared, so the Japanese text rides on the sample itself)
   COMBO_SET[key].push(d); }
 
 // 1.7.7: 'Max damage' sample of each fighter, found by a search over the fighter's own steps (every step lands; plays with a full bar, so supers are allowed). Steps are 'command|when' of the fighter's own samples.
