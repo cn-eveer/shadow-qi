@@ -24184,6 +24184,9 @@ const NORMAL_PUSH = {
   kappa: {p0s: 13, p1s: 90, k0s: 20, k1s: 11, p0c: 24, k0c: 32, k1c: 17},
   gunman: {p0s: 48, p1s: 90, k0s: 48, k1s: 80, p0c: 67, k0c: 80, k1c: 80},
   salary: {p0s: 46, p1s: 90, k0s: 28, k1s: 42, p0c: 31, k0c: 20, k1c: 19},
+  kagu: {p0s: 40, p1s: 90, k0s: 48, k1s: 60, p0c: 42, k0c: 57, k1c: 70}, // (1.7.9: Kagura, Mirai and Uru were missing here, so their normals pushed almost nothing and could be mashed for ever)
+  mirai: {p0s: 42, p1s: 90, k0s: 48, k1s: 60, p0c: 44, k0c: 54, k1c: 70},
+  tamer: {p0s: 48, p1s: 90, k0s: 48, k1s: 80, p0c: 80, k0c: 74, k1c: 80},
 };
 const K_KD = new Set(['paladin', 'kappa', 'salary']);
 const K_STRING = new Set(['ninja', 'brawler', 'staff']); // (fighters whose single standing K knocks down; Kuro, Tetsu and the Staff fighter keep K as the string starter — K, K — whose second hit is the knockdown, flung just as far: K_STRING)
@@ -24907,6 +24910,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'スマホ（iPhone 10〜15サイズ）：キャラ選択画面を整理。チュートリアルは「試す」で操作パネルと重ならないよう調整。Chromeの全画面表示（上下の安全領域）でも画面が切れないように修正',
       'スマホ：左の操作（スティック・十字ボタン）を大きくし、十字ボタンはすき間なく寄せてゲーム画面に近づけました。下側にも余白を取り、Chromeの表示領域で下が切れないように修正。キャラ選択画面の上部に余白を追加',
       'スマホ：キャラ選択画面を画面の高さに合わせて配置し、下のOKボタンが切れないように修正（相手選択の難易度行つき）',
+      '無限連打の修正：カグラ・ミライ・ウルの通常技（U/I/J/K と しゃがみ）に、他のキャラと同じ「当てるたびに相手が押し離される」設定が入っていませんでした。ガードされない連打でミライのU・Jが延々と当たり続けていたのを、他のキャラ同様に数発で届かなくなるよう直しました。',
       '当たり判定をアニメーションに合わせ直しました：槍・ドンの牙と鼻・ガルの爪と牙・ソラの突進が、実際に描かれている攻撃部位の位置だけに判定を持ちます（スーパーを除く）。',
       'ウルのサンプルコンボを作り直し：全て途中で相手が立たない本物の連続技（打ち上げ・空中追撃・バウンド・ガルの飛びかかりで締め）に差し替え、最後まで通ることを確認しました。',
       'ウルが転がるとき、ドン・ガル・ソラまで一緒に回らないように修正しました。',
