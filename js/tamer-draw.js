@@ -54,7 +54,7 @@ function urMammoth(c, x, fl, k, sweep, sc, walk) { // a huge shaggy elephant wit
 /* ---- what is on stage: a friend's move, how far through it is ---- */
 function urFriendStage(f) { // → { kind, k: 0..1+ (arriving → striking → leaving), d: frames after the blow, mv } or null
   if (f && f.state !== 'attack' && f.y > 6 && f.state !== 'hit' && f.state !== 'ko') return { kind: 'jump', id: '', k: 1, d: 0, mv: {}, su: 1 }; // jumping: Sora carries him
-  if (!f || f.state !== 'attack' || !f.move) return null; const mv = f.move, id = mv.id || '', kind = UR_FRIEND[id] || (mv.tackle || (mv.kSeq && mv.kSeq.tackle) ? 'mammothTackle' : mv.normal && mv.air ? 'eagleAir' : mv.normal && mv.kind === 'k' && mv.crouch ? 'saberLow' : null); if (!kind) return null; // (the herd by kind: air blows — Sora · tackles — Don · low blows — Garu)
+  if (!f || f.state !== 'attack' || !f.move) return null; const mv = f.move, id = mv.id || '', kind = UR_FRIEND[id] || (mv.tackle || (mv.kSeq && mv.kSeq.tackle) ? 'mammothTackle' : mv.normal && (mv.air || f.y > 6) ? 'eagleAir' : mv.normal && mv.kind === 'k' ? 'saberLow' : mv.normal && mv.kind === 'i' ? 'mammoth' : null); if (!kind) return null; // (the herd by kind: air blows — Sora · tackles — Don · low blows — Garu)
   const su = Math.max(1, mv.startup || 10), mf = f.mf || 0; return { kind, id, k: mf / su, d: mf - su, mv, su };
 }
 let UR_SW = 0, UR_LIFT = 0, UR_WALK = 0;
@@ -70,16 +70,16 @@ function urFriends(f, J, c) { // Garu on the ground, Sora on the mount's head (o
   if (mamOn) { const sw = S.d > 0 ? Math.min(1, S.d / 6) : ease(k) * 0.35; UR_SW = kd === 'mammothTackle' ? 0.7 : sw; UR_LIFT = kd === 'mammothGuard' ? 0 : Math.sin(Math.PI * Math.min(1, Math.max(0, k))) * 8; }
   // Garu: padding along behind the mount; in a move he springs forward
   if (tigerOn) { ctx.save(); ctx.globalAlpha = Math.max(0, fade); if (kd === 'saberLow') { const q = Math.min(1, k * 1.15); urSaber(c, -120 + ease(q) * 215 + (S.d > 0 ? Math.min(16, S.d * 3) : 0), gl, q, 0); } else { const q = Math.min(1, k), x = -150 + ease(q) * 240 + (S.d > 0 ? Math.min(30, S.d * 4) : 0); urSaber(c, x, gl, q, 0); } ctx.restore(); }
-  else urSaber(c, -104, gl, 0, 0, 0.95);
+  else urSaber(c, -125, gl, 0, 0, 1);
   // Sora
   if (eagleOn) { ctx.save(); ctx.globalAlpha = Math.max(0, fade); if (kd === 'eagleAir') { const q = ease(k * 1.2); urEagle(c, -30 + q * 130, 70 - q * 62, Math.min(1, q), 0); } else { const q = ease(k), x = -60 + q * 140, y = fl + 240 - q * 120 + (S.d > 0 ? -Math.min(20, S.d * 3) : 0); urEagle(c, x, y, Math.min(1, q), 0); } ctx.restore(); }
   else if (air || lying) { const hy = J.head ? J.head[1] : 90, ph = globalT * 0.5, by = hy + 44 + Math.sin(ph) * 4; seg([-2, by - 10], [J.sh[0] - 7, J.sh[1] + 6], 2.6, '#e8a82a'); seg([4, by - 10], [J.sh[0] + 7, J.sh[1] + 6], 2.6, '#e8a82a'); urEagle(c, 0, by, 0.4, ph, 1.5); }
-  else urEagle(c, 62, fl + 100, 0, 0, 0.9, true);
+  else urEagle(c, 78, fl + 112, 0, 0, 1, true);
   if (kd === 'all') { ctx.save(); ctx.globalAlpha = 1; ctx.restore(); }
 }
 function urMount(f, J, c) { // he rides the mammoth Don; the mammoth hides his legs, he sits on its back
   if (urLying(J)) return; const air = f.y > 6, fl = Math.min(J.f1[1], J.f2[1]) - 4, gl = air ? -(UR_HIP + f.y / 0.84) : fl;
-  urMammoth(c, 8, gl + UR_LIFT, 1, UR_SW, 0.62, UR_WALK);
+  ctx.save(); ctx.beginPath(); ctx.rect(-500, gl, 1000, 700); ctx.clip(); urMammoth(c, 10, gl - 26 + UR_LIFT, 1, UR_SW, 0.84, UR_WALK); ctx.restore(); // sunk into the snow-dust so his seat is on its back
 }
 
 /* ---- his body and spear ---- */
