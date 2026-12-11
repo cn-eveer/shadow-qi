@@ -14,15 +14,17 @@ const OP_ROSTER = [
   { key: 'alchemist', pose: ['alIdle', 'hoThrowW', 'hoThrow'], col: '255,200,120' },
   { key: 'kagu', pose: ['kgIdle', 'kgIai', 'kgIaiCut'], col: '255,140,60' },
   { key: 'mirai', pose: ['mrIdle', 'mrVxW', 'mrVx'], col: '110,225,255' },
+  { key: 'tamer', pose: ['urIdle', 'urCallW', 'urCall'], col: '140,210,245' },
 ].filter(c => !HIDDEN_CHARS.has(c.key));
 const OP_PRO = 56, OP_GRID = 190, OP_NEW = 170, OP_CUT = 150; // OP_GRID: the nine fighters' moments, all at once, 3×3 · OP_NEW: a new fighter's spotlight · OP_CUT: one fighter's moment (opCut)
 // the two newest fighters get a spotlight of their own, then a real CPU-vs-CPU fight filmed (the actual game; each fight has a fixed random seed, so it is the same fight every time:
 // the seeds were picked by sweeping many matches for the ones with the most going on, see tools/op-seeds.js). from: steps to fast-forward before the camera starts; len: frames filmed
+const OP_DEMO = { mirai: [{ i: 5, upto: 3 }, { i: 6 }, { i: 1 }], tamer: [{ i: 6 }, { i: 3 }, { i: 2 }] }; // (no supers in the showcases: a combo, a bounce and a juggle, picked from the sample combos)
 const OP_MATCHES = [
-  { a: 'kagu', b: 'alchemist', seed: 17, from: 184, len: 290, intro: 'kagu', pas: true }, { a: 'mirai', b: 'ninja', seed: 14, from: 92, len: 290, intro: 'mirai', pas: true }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
-const OP_NTH = { kagu: ['THE TENTH WARRIOR', '十人目の戦士'], mirai: ['THE ELEVENTH WARRIOR', '十一人目の戦士'] };
+  { a: 'kagu', b: 'alchemist', seed: 17, from: 184, len: 290, intro: 'kagu', pas: true }, { a: 'mirai', b: (DEMO_VS.mirai || 'ninja'), seed: 14, from: 0, len: 760, intro: 'mirai', pas: true, demo: OP_DEMO.mirai }, { a: 'tamer', b: (DEMO_VS.tamer || 'ninja'), seed: 21, from: 0, len: 870, intro: 'tamer', pas: true, demo: OP_DEMO.tamer }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
+const OP_NTH = { kagu: ['THE TENTH WARRIOR', '十人目の戦士'], mirai: ['THE ELEVENTH WARRIOR', '十一人目の戦士'], tamer: ['THE TWELFTH WARRIOR', '十二人目の戦士'] };
 const OP_NEWS = { head: () => L('A NEW CHALLENGER!', '新たな挑戦者、参戦！'), sub: key => L(...(OP_NTH[key] || ['A NEW WARRIOR', '新たな戦士'])), badge: () => L('NEW!', '新登場') };
-const OP_OLD = OP_ROSTER.filter(r => r.key !== 'kagu' && r.key !== 'mirai'); // the nine who were here before
+const OP_OLD = OP_ROSTER.filter(r => r.key !== 'kagu' && r.key !== 'mirai' && r.key !== 'tamer'); // the nine who were here before
 const OP_SEG = []; { let s0 = OP_PRO; const add = (t, len, o) => { OP_SEG.push({ t, s0, len, ...o }); s0 += len; };
   add('grid', OP_GRID); OP_MATCHES.forEach((m, mi) => { if (m.intro) add('intro', OP_NEW, { key: m.intro, mi }); add('match', m.len, { mi }); }); OP_SEG.end = s0; }
 const OP_GROUP = OP_SEG.end, OP_END = OP_GROUP + 260;
@@ -30,12 +32,16 @@ function opSegAt(t) { for (const g of OP_SEG) if (t >= g.s0 && t < g.s0 + g.len)
 function opRand() { let t = (OP.rs = (OP.rs + 0x6D2B79F5) >>> 0); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; } // (the fighters' choices come from this: see opening-seed.js)
 function opSim() { // one game step of a filmed fight, on its own clock and its own random stream, so the fight is the same wherever it runs
   game.freeze = Math.min(game.freeze, 2); const g0 = globalT, l0 = game.lite, m0 = game.liteM; globalT = OP.gt++; game.lite = game.liteM = false; game.mode = 'fight'; OP.sim = true; // (a slow screen's lighter drawing must not change the fight: the particle cap is part of it) // (short hit-stops only: in a movie a long one reads as a stutter)
+  if (OP.dc) OP.dc.pre();
   try { fightTick(); } finally { OP.sim = false; game.mode = 'opening'; globalT = g0; game.lite = l0; game.liteM = m0; }
+  if (OP.dc && OP.dc.cut && OP.m >= 0 && !OP.prep) { OP.dc.cut = false; OP.z = null; OP.cx = null; OP.cy = null; OP.cam = null; OP.pcam = null; OP.punch = 0; for (const f of fighters) f.tw = null; opCamUpdate(); }
 }
+let OP_URU = null; // (the group shot and the spotlight have no fighter to read: a stand-in, so Uru sits on Don with his friends)
 function opPrepMatch(m) { // set up the real game behind the scenes for a match (the fast-forward to its best part comes after: opRunUp)
   OP.prep = { m, n: 0 }; OP.muted = true; OP.rs = m.seed >>> 0; OP.gt = 0;
   game.p1Char = m.a; game.p2Char = m.b; startMatch(false, true);
   if (m.pas) { fighters[1].ctrl = new Dummy(); game.dummyMode = 'stand'; } // (the newcomer's showcase: the other one just stands there, so every hit lands)
+  OP.dc = null; if (m.demo) { OP.dc = new OpDemoCtrl(m.demo); fighters[0].ctrl = OP.dc; fighters[1].ctrl = new Dummy(); game.dummyMode = 'stand'; }
   game.mode = 'opening'; updateTbar(); ov.hidden = true;
   for (const f of fighters) { f.meter = f.ch.meterMax || 100; if (m.hp) f.hp = f.dispHp = m.hp; } // (full gauges, so supers show up; the finale starts worn down so it ends in a K.O.)
   game.phase = 'fight'; game.phaseT = 0; game.frame = 0; rngState = (Math.imul(m.seed, 2654435761) ^ 0x9E3779B9) >>> 0; // (skip the round intro nobody sees)
@@ -96,7 +102,7 @@ function opRenderMatch(i, k) { // the live game, filmed: zoomed in on the fight,
     ctx.save(); ctx.translate((left ? -1 : 1) * 300 * (1 - tk), 0); ctx.fillStyle = `rgba(${r.col},0.88)`; ctx.beginPath();
     if (left) { ctx.moveTo(0, H - 96); ctx.lineTo(300, H - 96); ctx.lineTo(272, H - 48); ctx.lineTo(0, H - 48); } else { ctx.moveTo(W, H - 96); ctx.lineTo(W - 300, H - 96); ctx.lineTo(W - 272, H - 48); ctx.lineTo(W, H - 48); }
     ctx.closePath(); ctx.fill(); opBigText(nm(CHARS[key]).toUpperCase(), left ? 22 : W - 22, H - 62, 28, '#ffffff', 1, left ? 'left' : 'right', true);
-    if (key === 'kagu' || key === 'mirai') opNewBadge(left ? 290 : W - 290, H - 104, 0.9, 1, left ? 0.22 : -0.22);
+    if (key === 'kagu' || key === 'mirai' || key === 'tamer') opNewBadge(left ? 290 : W - 290, H - 104, 0.9, 1, left ? 0.22 : -0.22);
     ctx.restore(); };
   plate(ra, m.a, true); plate(rb, m.b, false);
   if (game.superFlash && game.superFlash.f) { const r = OP_ROSTER.find(q => q.key === game.superFlash.f.key); if (r) { opSpeedLines(r.col, 0.5, game.superFlash.f.facing > 0 ? 1 : -1, 18); opBigText(L('SUPER!', '超必殺！'), W / 2, H - 80, 46, '#ffd23f', 1, 'center', true); } }
@@ -114,12 +120,12 @@ const OP = { t: 0, m: -1, muted: false, rs: 1, gt: 0, sim: false };
 function warmOpening() { // prepare the opening's titles ahead of time, a few per frame, so none is drawn for the first time mid-movie
   if (OP.warm) return; OP.warm = true;
   let jobs; try { // (if the titles can't be listed, the movie still starts: the warm-up only saves a stutter)
-  const line = L('ELEVEN WARRIORS. ONE STAGE.', '十一人の戦士、ひとつの舞台。'), tag = L('ELEVEN WARRIORS. ONE STAGE.', '十一人の戦士。ひとつの舞台。');
+  const line = L('TWELVE WARRIORS. ONE STAGE.', '十二人の戦士、ひとつの舞台。'), tag = L('TWELVE WARRIORS. ONE STAGE.', '十二人の戦士。ひとつの舞台。');
   jobs = [['SHADOW', 84, '#ffffff', false], ['✕', 72, '#ff6b8a', false], ['QI', 84, '#ffffff', false],
     [tag, 24, '#ffd27a', false], [L('SUPER!', '超必殺！'), 48, '#ffd23f', true], [L('PRESS ENTER', 'Enterキーで開始'), 20, '#ffffff', false], [L('TAP TO START', 'タップで開始'), 20, '#ffffff', false],
     ...OP_ROSTER.map(r => [nm(CHARS[r.key]).toUpperCase(), 28, '#ffffff', true]),
     ...OP_ROSTER.flatMap(r => [[nm(CHARS[r.key]), L(86, 72), '#ffffff', true], [L(CHARS[r.key].title, CHARS[r.key].titleJa).toUpperCase(), 24, `rgb(${r.col})`, false]]),
-    [OP_NEWS.head(), L(56, 48), '#ffffff', true], ...['kagu', 'mirai'].map(k => [OP_NEWS.sub(k), 24, '#ffd27a', false]), [OP_NEWS.badge(), L(20, 15), '#ffffff', true]];
+    [OP_NEWS.head(), L(56, 48), '#ffffff', true], ...['kagu', 'mirai', 'tamer'].map(k => [OP_NEWS.sub(k), 24, '#ffd27a', false]), [OP_NEWS.badge(), L(20, 15), '#ffffff', true]];
   for (let n = 2; n <= 24; n++) jobs.push([L(`${n} HITS`, `${n} ヒット`), 40, '#ffd23f', true]);
   jobs.push([L('COMBO', 'コンボ'), 16, '#ffffff', false]);
   jobs.push(() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); x.font = `18px ${HUD}`; x.fillText('ᚠᚢᚦᚨᚱᚲᚷᚹᚺ', 0, 20); }); // the prologue's runes (the browser has to find a font for them)
@@ -168,7 +174,7 @@ function openingTick() { // the sound cues of the movie, and the step of the fig
   if (t >= OP_END + 420) endOpening(); // nobody pressed anything: go on to the title screen
 }
 const ease = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3), easeIn = x => Math.pow(clamp(x, 0, 1), 3);
-function opPose(key, pose, x, y, facing, o = {}) { const p = typeof pose === 'string' ? POSES[pose] : pose; drawBody(key, p, x, y, facing, hipFor(p), o); }
+function opPose(key, pose, x, y, facing, o = {}) { const p = typeof pose === 'string' ? POSES[pose] : pose; const keep = NF.cur; if (key === 'tamer' && !keep) NF.cur = OP_URU || (OP_URU = { key: 'tamer', x: 0, y: 0, vx: 0, vy: 0, facing: 1, state: 'stand', mf: 0, kAwake: 0, alt: false, hipUp: 56, move: null }); try { drawBody(key, p, x, y, facing, hipFor(p), o); } finally { NF.cur = keep; } }
 function opSpeedLines(col, a, dir = -1, n = 26) { // streaks racing across the screen
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   for (let i = 0; i < n; i++) {
@@ -303,6 +309,11 @@ function opNewcomer(key, k) { // a new fighter's spotlight, before their clips: 
     const pose = q < 20 ? POSES.kgIdle : cut < 0 ? lerpPose(POSES.kgIdle, POSES.kgIai, ease((q - 20) / 12)) : cut < 14 ? lerpPose(POSES.kgIai, POSES.kgIaiCut, ease(cut / 3)) : lerpPose(POSES.kgIaiCut, POSES.opKagu, ease((cut - 14) / 12));
     opPose(r.key, pose, x + (cut >= 0 ? Math.min(1, cut / 4) * 26 : 0), gy, 1, { aura: cut >= 0, alpha: ease(q / 14), armed: cut >= -1 });
     if (cut >= 0 && cut < 5) opFlash(0.55 - cut * 0.11);
+  } else if (r.key === 'tamer') { // Uru: he rides in on Don, Sora swoops over, the spear is raised and the cold light gathers
+    const u = ease(Math.min(1, q / 30)), ux = lerp(-150, x, u), pose = q < 30 ? POSES.urIdle : lerpPose(POSES.urIdle, POSES.urCall, ease((q - 30) / 14)), sq = ease(clamp((q - 14) / 44, 0, 1));
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 10; i++) { const a = clamp((q - 40 - i * 2) / 10, 0, 1); if (a <= 0) continue; const an = Math.PI * (1.1 + i * 0.09), px = ux + 20 + Math.cos(an) * 190, py = gy - 100 + Math.sin(an) * 150; ctx.fillStyle = `rgba(150,215,245,${0.35 * a})`; ctx.beginPath(); ctx.arc(px, py, 6 + 5 * a, 0, Math.PI * 2); ctx.fill(); } ctx.restore();
+    opPose(r.key, pose, ux, gy, 1, { aura: q > 40, alpha: ease(q / 8) });
+    if (q >= 28 && q < 56) opShock(ux, gy, 40 + (q - 28) * 9, '150,215,245', 1 - (q - 28) / 28);
   } else { // Mirai: in on the jets from the top of the screen, a landing that kicks up a ring of wind, then the gauntlet raised: wings of light, the blaster's star
     const land = 28, u = ease(Math.min(1, q / land)), px = lerp(-40, x, u), py = gy - 300 * Math.pow(1 - u, 1.4), fly = q < land;
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
@@ -375,17 +386,18 @@ Object.assign(POSES, {
 });
 // the closing shot: everyone arrives in their own way and holds their own pose, at different depths around the logo
 const OP_TEAM = [ // back row first (drawn behind, a little higher up the ridge), then the front row; evenly spaced so nobody hides anybody
-  { key: 'psychic', pose: 'opPsychic', x: 150, y: -34, sc: 0.88, f: 1, enter: 'fade', fx: 'orbs' },
-  { key: 'paladin', pose: 'opPaladin', x: 335, y: -44, sc: 0.88, f: 1, enter: 'drop', fx: 'wings' },
-  { key: 'staff', pose: 'opStaff', x: 705, y: -40, sc: 0.88, f: -1, enter: 'drop', fx: 'spin' },
-  { key: 'salary', pose: 'opSalary', x: 890, y: -30, sc: 0.88, f: -1, enter: 'slide', fx: 'papers' },
-  { key: 'alchemist', pose: 'opAlchemist', x: 545, y: -46, sc: 0.84, f: 1, enter: 'fade', fx: 'golem' }, // (back row, centre: his golem looms behind him)
+  { key: 'psychic', pose: 'opPsychic', x: 100, y: -34, sc: 0.88, f: 1, enter: 'fade', fx: 'orbs' },
+  { key: 'paladin', pose: 'opPaladin', x: 268, y: -44, sc: 0.88, f: 1, enter: 'drop', fx: 'wings' },
+  { key: 'staff', pose: 'opStaff', x: 790, y: -40, sc: 0.88, f: -1, enter: 'drop', fx: 'spin' },
+  { key: 'salary', pose: 'opSalary', x: 910, y: -30, sc: 0.88, f: -1, enter: 'slide', fx: 'papers' },
+  { key: 'alchemist', pose: 'opAlchemist', x: 640, y: -46, sc: 0.84, f: 1, enter: 'fade', fx: 'golem' }, // (back row, centre: his golem looms behind him)
   { key: 'kappa', pose: 'opKappa', x: 60, y: 0, sc: 1, f: 1, enter: 'jump', fx: 'water' },
   { key: 'ninja', pose: 'opNinja', x: 242, y: -10, sc: 1, f: 1, enter: 'smoke', fx: 'shadow' },
   { key: 'brawler', pose: 'opBrawler', x: 630, y: -10, sc: 1, f: -1, enter: 'drop', fx: 'qi' },
   { key: 'gunman', pose: 'opGunman', x: 797, y: 0, sc: 1, f: -1, enter: 'slide', fx: 'dust' },
   { key: 'kagu', pose: 'opKagu', x: 385, y: 0, sc: 1, f: 1, enter: 'fade', fx: 'embers' }, // (front row, between Kuro and Tetsu: the blade drawn, embers drifting up)
   { key: 'mirai', pose: 'opMirai', x: 505, y: 0, sc: 1, f: -1, enter: 'jump', fx: 'wind' }, // (she hops in, one arm up, wind swirling round her boots)
+  { key: 'tamer', pose: 'urCall', x: 455, y: -46, sc: 0.7, f: 1, enter: 'fade', fx: 'frost' }, // (back row, centre: Uru calls his friends, riding Don)
 ].filter(m => !HIDDEN_CHARS.has(m.key));
 if (HIDDEN_CHARS.size) { const X = { psychic: 190, paladin: 480, staff: 770, ninja: 335, brawler: 625, gunman: 850 }; for (const m of OP_TEAM) if (X[m.key] != null) m.x = X[m.key]; } // (only when someone is hidden — with all nine the layout above is already evenly spaced; the hidden fighters left the group: the rest stand evenly spaced)
 
@@ -446,7 +458,7 @@ function opGroup(k) { // everyone together, then the logo
     opBigText('SHADOW', -tot / 2 + w1 / 2, 0, 84, '#ffffff', lk); opBigText('✕', -tot / 2 + w1 + gap + w2 / 2, 0, 72, '#ff6b8a', lk); opBigText('QI', tot / 2 - w3 / 2, 0, 84, '#ffffff', lk);
     if (k > L0 + 14) { const sx = ((k - L0 - 14) * 14) % 900 - 450; ctx.save(); ctx.globalCompositeOperation = 'lighter'; const sg = ctx.createLinearGradient(sx - 60, 0, sx + 60, 0); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(255,255,255,.35)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sg; ctx.fillRect(-tot / 2 - 20, -50, tot + 40, 100); ctx.restore(); } // a gleam runs across the title
     ctx.restore();
-    opBigText(L('ELEVEN WARRIORS. ONE STAGE.', '十一人の戦士。ひとつの舞台。'), W / 2, 178, 22, '#ffd27a', clamp((k - L0 - 18) / 15, 0, 1));
+    opBigText(L('TWELVE WARRIORS. ONE STAGE.', '十二人の戦士。ひとつの舞台。'), W / 2, 178, 22, '#ffd27a', clamp((k - L0 - 18) / 15, 0, 1));
     if (k > L0 + 20) opShock(W / 2, 112, 300 + Math.sin(globalT * 0.05) * 8, '255,210,140', 0.22);
   }
   if (k > L0 + 40 && globalT % 50 < 32) opBigText(IS_MOBILE ? L('TAP TO START', 'タップで開始') : L('PRESS ENTER', 'Enterキーで開始'), W / 2, H - 22, 20, '#ffffff', 1);
