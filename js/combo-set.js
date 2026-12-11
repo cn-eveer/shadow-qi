@@ -53,11 +53,20 @@ for (const key of Object.keys(MAXDMG)) { const all = (DEMOS[key] || []).filter(d
   const d = { ...ref, name: 'Max damage: the most a combo can do', steps, aMeter: 300, note: t[0], tail: steps.map(s => s.key).filter((q, i, a) => a.indexOf(q) === i && q !== 'W').join(', ') }; delete d.cpu;
   d.ja = { n: '最大ダメージコンボ', tail: d.tail, note: t[1] }; COMBO_SET[key].push(d); }
 
+// Mei's new air commands as sample combos: Cloud Upper launches, the jump-in Butt Strike, then Cloud Rising Thrust (or Cloud Spin Sweep) lifts again, a second jump, Butt Strike and Cloud Kick Dive knocks down
+{ const MB = [['K', 'start', { btn: 'hk' }], ['I', 'chain', { btn: 'hp' }], ['← ← + K', 'cancel', { btn: 'hk', bb: true }], ['W', 'jump', { up: true }], ['J', 'airChain', { btn: 'lk' }]], FIN = [['W', 'jump', { up: true }], ['J', 'airChain', { btn: 'lk' }], ['← ← + I', 'air', { btn: 'hp', bb: true }]];
+  const ref = (DEMOS.staff || []).filter(d => d.vs !== 'self')[0];
+  for (const [nm, ja, mid, note, jnote] of [
+    ['Cloud Rising Thrust re-launch → Cloud Kick Dive', '雲昇り突きで再び打ち上げ → 雲蹴り急降下', ['→ → + K', 'air', { btn: 'hk', ff: true }], 'Cloud Upper, jump-in, Cloud Rising Thrust lifts again, then a second jump and the Cloud Kick Dive.', '雲昇りで打ち上げ、ジャンプ追撃、雲昇り突きで再び打ち上げ、もう一度跳んで雲蹴り急降下。'],
+    ['Cloud Spin Sweep re-launch → Cloud Kick Dive', '雲回し払いで再び打ち上げ → 雲蹴り急降下', ['← → + U', 'air', { btn: 'lp', bf: true }], 'Cloud Upper, jump-in, Cloud Spin Sweep catches them in the air, then a second jump and the Cloud Kick Dive.', '雲昇りで打ち上げ、ジャンプ追撃、雲回し払いで空中の相手をとらえ、もう一度跳んで雲蹴り急降下。']]) {
+    const steps = [...MB, mid, ...FIN].map(([key, when, inp]) => ({ key, when, inp: { ...inp } }));
+    const d = { ...ref, name: nm, steps, aMeter: 0, note, tail: steps.map(s => s.key).filter((q, i, a) => a.indexOf(q) === i && q !== 'W').join(', ') }; delete d.cpu; d.ja = { n: ja, tail: d.tail, note: jnote }; COMBO_SET.staff.push(d); } }
+
 const COMBO_PICK = {
   alchemist: [],
   ninja: ["1. Jab confirm", "3. Ox charge → Snake Strike", "5. Dragon bounce → Rat Dash Kick → flurry", "10. Thunder stun → heavy confirm", "12. String launcher → bound", "13. Uppercut launcher → air slash", "18. Counter-hit Horse Hoof Kick link", "19. Low launcher → uppercut juggle", "Longest: two lifts and two bounces", "14. DP into Lv3"],
   brawler: ["1. Counter-hit Palm into jab", "3. Jump-in links into launcher", "4. Tackle into air juggle", "5. Bread and butter", "6. Palm into Qi Wave", "8. Rising Fist juggle", "12. Counter-hit Axe Kick link", "13. Low launcher → Rising Fist", "Longest: two lifts and two bounces", "10. Meteor Fist into Lv3"],
-  staff: ["1. Tap confirm into Cloud Launcher", "2. Staff ram into air juggle", "4. Staff ram into air strike", "5. Cloud Rush launcher", "8. Rising Staff juggle", "14. Counter-hit Long Thrust link", "15. Low launcher → Rising Staff", "9. Rising Staff air chain", "Longest: two lifts and two bounces", "12. Cloud Rush launcher into Lv3"],
+  staff: ["1. Tap confirm into Cloud Launcher", "2. Staff ram into air juggle", "4. Staff ram into air strike", "5. Cloud Rush launcher", "8. Rising Staff juggle", "14. Counter-hit Long Thrust link", "15. Low launcher → Rising Staff", "9. Rising Staff air chain", "Cloud Rising Thrust re-launch → Cloud Kick Dive", "Cloud Spin Sweep re-launch → Cloud Kick Dive", "Longest: two lifts and two bounces", "12. Cloud Rush launcher into Lv3"],
   psychic: ["Lyra string: launcher", "1. Glyph Trip: two juggles", "2. Psychic Lift: two juggles", "3. Falling Star: two juggles", "4. Triple Ray: two juggles", "5. Counter Gravity Well: stun, then a juggle", "6. Ground trap: one juggle", "8. Staff Ram: launch", "Longest: two lifts and two bounces", "11. Crystal Storm: Lv3"],
   paladin: ["1. Five-hit string", "2. Heaven’s Rise launcher", "3. Low Cleave launcher", "7. Judgement Thrust", "9. Crusader Leap", "11. Counter-hit Cleave into Judgement Thrust", "15. Rising Parry", "17. Bulwark Parry", "Longest: two lifts and two bounces", "23. Heavy Cleave into Sanctuary"],
   kappa: ["1. Whirlpool string: five hits", "2. Rising Geyser launcher", "5. Low string: Belly Trip", "8. Pounce bounces", "15. Water Bubble stun", "17. Shell Spin Dash", "28. Shell Drop bounces", "Longest: two lifts and two bounces", "23. Belly Slide into Torrent Fury"],
@@ -68,7 +77,7 @@ const COMBO_PICK = {
 // over every sample the fighter has; if the fighter ends nearly everything with one move, the last two (then three) commands are compared instead), spread from short to long, the longest last.
 const COMBO_WHIFF = ['brawler|Jab links into the tackle', 'staff|Cloud Launcher confirm', 'psychic|Psychic Lift: two juggles', 'psychic|Triple Ray: two juggles', 'psychic|Counter Gravity Well', 'psychic|Air trap: two juggles', 'psychic|Lyra mid-air: juggle', 'gunman|Quick Draw into the string', 'gunman|Jesse string: five hits', 'gunman|Jesse string: launcher', 'salary|Five-hit paperwork string', 'salary|Rush Shove into Dogeza Uppercut', 'salary|Devil:', 'salary|Counter Launch:', 'alchemist|Golem in front (quick)', 'alchemist|Hohen far back', 'alchemist|Pincer', 'alchemist|Golem behind them (quick)', 'alchemist|Bedrock Stride', 'alchemist|Armour, close (quick)', 'alchemist|Armour, mid range (quick)', 'alchemist|Armour, far (long)']; // (1.7.7: tested one by one — the last blow doesn't land; never picked)
 function pickDistinctCombos(all, n, key) {
-  const mxd = all.filter(d => /^(Longest|Max damage)/.test(d.name)).sort((x, y) => (/^Max/.test(x.name) ? 1 : 0) - (/^Max/.test(y.name) ? 1 : 0)); all = all.filter(d => !/^(Longest|Max damage)/.test(d.name));
+  const mxd = all.filter(d => /^(Longest|Max damage|Cloud .* re-launch)/.test(d.name)).sort((x, y) => ((/^Max/.test(x.name) ? 2 : /^Longest/.test(x.name) ? 1 : 0) - (/^Max/.test(y.name) ? 2 : /^Longest/.test(y.name) ? 1 : 0))); all = all.filter(d => !/^(Longest|Max damage|Cloud .* re-launch)/.test(d.name));
   all = all.filter(d => !COMBO_WHIFF.some(w => (key + '|' + d.name.replace(/^\d+\.\s/, '')).startsWith(w)));
   const startOf = d => d.steps[0].key, finOf = (d, k) => d.steps.slice(-k).map(s => s.key).join('>');
   let best = [];

@@ -153,7 +153,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ↓ + U | Crouch Jab | 9 | 3 | 8 | +3 | 14 | -10 | 4 | 24 | low |  | 51→114 / 0→35 |
 | ↓ + I | Blade Rise | 13 | 1 | 5 | launch | 60 | -16 | 4 | 66 | high |  | 27→194 / 93→133 |
 | ↓ + J | Poke | 10 | 4 | 9 | +3 | 16 | -12 | 4 | 29 | low |  | 58→212 / 0→66 |
-| ↓ + K | Trip | 9 | 4 | 14 | +5 | 23 | -16 | 4 | 64 | low |  | 49→194 / 0→53 |
+| ↓ + K | Trip | 9 | 4 | 14 | +5 | 23 | -16 | 4 | 64 | low |  | 49→193 / 0→53 |
 | (in air) U | Jump attack | 4 | 7 | 5 | +7 | 18 | -2 | 10 | 9 | — |  | 28→192 / 46→116 |
 | (in air) I | Jump attack | 5 | 7 | 5 | launch | 37 | hit (unguarded) | — | 15 | high |  | 10→201 / 0→148 |
 | (in air) J | Jump attack | 4 | 7 | 5 | +7 | 22 | -7 | 10 | 11 | — |  | 10→165 / 10→116 |
@@ -204,7 +204,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ← ← + U | Shell Block | 4 | 14 | 8 | — | — | — | — | — | mid |  | shot / buff |
 | ← ← + I | Spin Dash | 18 | 7 | 21 | launch | 16 | -17 | 11 | 81 | low | A | 31→93 / 28→56 |
 | ← ← + J | Shell Guard | 5 | 30 | 18 | — | — | — | — | — | mid |  | shot / buff |
-| ← ← + K | Geyser | 18 | 1 | 5 | launch | 55 | -19 | 6 | 85 | low |  | 35→95 / 0→110 |
+| ← ← + K | Geyser | 18 | 1 | 5 | launch | 55 | -19 | 6 | 85 | low |  | 37→97 / 0→110 |
 | Punch + Kick | High Tide | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
 | ↓ + Punch + Kick | Shell Charge | 15 | 1 | 5 | launch | 55 | 0 | 21 | 58 | mid | A | 28→69 / 16→57 |
 | ← ← + Punch + Kick | Rapids Rake | 22 | 37 | 30 | launch | 56 | -24 | 43 | 245 | mid | inv | -30→170 / 0→200 |
