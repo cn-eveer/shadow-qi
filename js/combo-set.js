@@ -7,12 +7,14 @@
 const LONGEST = {
   ninja: [["→ → + K", 'start', { btn: "hk", ff: true }], ["U", 'air', { btn: "lp" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["K", 'air', { btn: "hk" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["W", 'jump', { up: true }], ["I", 'airChain', { btn: "hp" }], ["← ← + K", 'cancel', { btn: "hk", bb: true }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
   brawler: [["↓ + I", "start", {"btn": "hp", "down": true}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["↓ + I", "air", {"btn": "hp", "down": true}], ["W", "jump", {"up": true}], ["U", "airHit", {"btn": "lp"}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["↓ + I", "air", {"btn": "hp", "down": true}]],
+  staff: [["K", "start", {"btn": "hk"}], ["I", "chain", {"btn": "hp"}], ["→ → + U", "cancel", {"btn": "lp", "ff": true}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["→ → + U", "cancel", {"btn": "lp", "ff": true}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["W", "jump", {"up": true}], ["J", "airChain", {"btn": "lk"}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["→ → + U", "cancel", {"btn": "lp", "ff": true}], ["U", "air", {"btn": "lp"}], ["K", "chain", {"btn": "hk"}], ["K", "chain", {"btn": "hk"}], ["U", "linkBuf", {"btn": "lp"}]],
   psychic: [['↓ + K', 'start'], ['→ → + I', 'cancel'], ['U', 'air'], ['→ → + I', 'cancel'], ['U', 'air'], ['I', 'chain']],
   paladin: [['→ → + J', 'start'], ['U', 'air'], ['I', 'chain'], ['↓ + I', 'chain'], ['→ → + K', 'cancel'], ['U', 'air'], ['U', 'chain']],
   kappa: [['→ → + K', 'start'], ['U', 'air'], ['I', 'chain'], ['← ← + K', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
   gunman: [['↓ + I', 'start'], ['W', 'jump'], ['U', 'airHit'], ['← ← + K', 'cancel'], ['↓ + I', 'start'], ['W', 'jump'], ['U', 'airHit'], ['← ← + K', 'cancel']],
 };
 const LONGEST_TXT = { // [EN note, JA note] — the order of the keys is on the card; the name and the numbers are set below
+  staff: ['Cloud Rush launches, Cloud Rush again and the air Falling Staff bounces them, another Cloud Rush lift, a second Falling Staff bounce, and the string carries on — the same moves, used twice.', '雲駆けで打ち上げ、空中の落下杖でバウンド、もう一度打ち上げて二度目の落下杖でバウンド。技は今のままで、同じ技を2回使う。'],
   ninja: ['Dragon Drop Kick bounces them, a juggle hit, an uppercut lift, another juggle hit, a second uppercut lift, and the Rabbit Back-flip bounces them again.', '龍落としでバウンド、追撃、アッパーで打ち上げ、追撃、もう一度打ち上げ、最後に兎宙返りでもう一度バウンド。'],
   brawler: ['Rising Fist lifts, Cyclone Lariat bounces, a jump-in hit and a second Cyclone Lariat bounce, another Rising Fist lift and the Lariat ends it.', '浮上拳で打ち上げ、旋風ラリアットでバウンド、ジャンプ追撃から二度目のバウンド、もう一度打ち上げて締める。'],
   psychic: ['Glyph Trip lifts, Falling Star bounces, a juggle, a second Falling Star bounces, another lift, and the string ends it.', '躓きの紋で打ち上げ、落ちる星でバウンド、追撃、二つ目の落ちる星でバウンド、もう一度打ち上げて連携で締める。'],

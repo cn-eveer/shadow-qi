@@ -21299,12 +21299,14 @@ function specDemo(key, c, i) {
 const LONGEST = {
   ninja: [["→ → + K", 'start', { btn: "hk", ff: true }], ["U", 'air', { btn: "lp" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["K", 'air', { btn: "hk" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["W", 'jump', { up: true }], ["I", 'airChain', { btn: "hp" }], ["← ← + K", 'cancel', { btn: "hk", bb: true }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
   brawler: [["↓ + I", "start", {"btn": "hp", "down": true}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["↓ + I", "air", {"btn": "hp", "down": true}], ["W", "jump", {"up": true}], ["U", "airHit", {"btn": "lp"}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["↓ + I", "air", {"btn": "hp", "down": true}]],
+  staff: [["K", "start", {"btn": "hk"}], ["I", "chain", {"btn": "hp"}], ["→ → + U", "cancel", {"btn": "lp", "ff": true}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["→ → + U", "cancel", {"btn": "lp", "ff": true}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["W", "jump", {"up": true}], ["J", "airChain", {"btn": "lk"}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["→ → + U", "cancel", {"btn": "lp", "ff": true}], ["U", "air", {"btn": "lp"}], ["K", "chain", {"btn": "hk"}], ["K", "chain", {"btn": "hk"}], ["U", "linkBuf", {"btn": "lp"}]],
   psychic: [['↓ + K', 'start'], ['→ → + I', 'cancel'], ['U', 'air'], ['→ → + I', 'cancel'], ['U', 'air'], ['I', 'chain']],
   paladin: [['→ → + J', 'start'], ['U', 'air'], ['I', 'chain'], ['↓ + I', 'chain'], ['→ → + K', 'cancel'], ['U', 'air'], ['U', 'chain']],
   kappa: [['→ → + K', 'start'], ['U', 'air'], ['I', 'chain'], ['← ← + K', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
   gunman: [['↓ + I', 'start'], ['W', 'jump'], ['U', 'airHit'], ['← ← + K', 'cancel'], ['↓ + I', 'start'], ['W', 'jump'], ['U', 'airHit'], ['← ← + K', 'cancel']],
 };
 const LONGEST_TXT = { // [EN note, JA note] — the order of the keys is on the card; the name and the numbers are set below
+  staff: ['Cloud Rush launches, Cloud Rush again and the air Falling Staff bounces them, another Cloud Rush lift, a second Falling Staff bounce, and the string carries on — the same moves, used twice.', '雲駆けで打ち上げ、空中の落下杖でバウンド、もう一度打ち上げて二度目の落下杖でバウンド。技は今のままで、同じ技を2回使う。'],
   ninja: ['Dragon Drop Kick bounces them, a juggle hit, an uppercut lift, another juggle hit, a second uppercut lift, and the Rabbit Back-flip bounces them again.', '龍落としでバウンド、追撃、アッパーで打ち上げ、追撃、もう一度打ち上げ、最後に兎宙返りでもう一度バウンド。'],
   brawler: ['Rising Fist lifts, Cyclone Lariat bounces, a jump-in hit and a second Cyclone Lariat bounce, another Rising Fist lift and the Lariat ends it.', '浮上拳で打ち上げ、旋風ラリアットでバウンド、ジャンプ追撃から二度目のバウンド、もう一度打ち上げて締める。'],
   psychic: ['Glyph Trip lifts, Falling Star bounces, a juggle, a second Falling Star bounces, another lift, and the string ends it.', '躓きの紋で打ち上げ、落ちる星でバウンド、追撃、二つ目の落ちる星でバウンド、もう一度打ち上げて連携で締める。'],
@@ -23618,7 +23620,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     { g: 'カグラ・ミライ：コンボ見本の作り直し', items: [
       '見本のコンボを全部作り直した：打ち上げ2回＋バウンド2回までを使い切り、バウンドや打ち上げのあとに必ず別の締め技（袈裟返し・抜き火・地這い火・篝月・焔重ね・飛び火・残り火・灯返し・かかととブースター・三連ゼンマイ・ロケットキック・メテオパンチなど）が入るよ。同じ内容のコンボは削除。さらに、開始技・締め技もコンボごとに全部違う（カグラ：↓U／J／↓K／K／I／↓I／←→U／U,I、ミライ：K／↓I／U,I／←→U／↓J／↓U／J／I／↓K）。',
       'カグラ専用：「刃が燃える」コンボ（3個、ダメージ409〜452）。最初の7ヒットで刃に火がつき、次の技が +7硬直・ダメージ1.25倍になる。その硬直のおかげで、軽い技を重ねて草薙ぎ・胴薙ぎ・逆風へつなげ、そのまま打ち上げ2回＋バウンド2回まで入る。',
-      '他の9人に「最大ダメージコンボ」の見本を追加（探索で見つけた最大ダメージ。ゲージ満タンで超必殺も使う：クロ542、田中652、テツ512、メイ469、ホーエン368 ほか）。「最長コンボ（打ち上げ2回＋バウンド2回）」はクロ・テツ・ライラ・アルドリック・カッパ・ジェシーにある。メイ・田中・ホーエンはバウンド技が足りず2回にできないため、最長見本は載せていない。',
+      '他の9人に「最大ダメージコンボ」の見本を追加（探索で見つけた最大ダメージ。ゲージ満タンで超必殺も使う：クロ542、田中652、テツ512、メイ469、ホーエン368 ほか）。「最長コンボ（打ち上げ2回＋バウンド2回）」はクロ・テツ・ライラ・アルドリック・カッパ・ジェシーにある。メイは今の技のまま、空中←←＋Kを2回使う形で最長見本（LBLB、ダメージ462）を追加。田中・ホーエンはバウンド技が足りず、最長見本は載せていない。',
       '他の9人のコンボ見本も作り直し：開始技・締め技がかぶらないものを自動で選ぶ（見本の数は6〜9個）。最後の技が当たらない見本は外し、カグラ・ミライの締め技も全部ヒットするものに差し替え、ミライは相手が宙にいるうちに当たる空中の締め技（エアバトン・ジェットダイブ・メテオパンチ・エアヒール・スカイフレア・ジェットヒールダイブ）に変えた。',
       'コンボ見本モード：「自動リプレイ（L）」を追加（オンだと同じコンボをくり返す）。トレーニングと同じ「ダメージ履歴」（1発ごとの技名とダメージ）も表示。コマンド表示は枠の大きさを固定し、長いときは最大2行に折り返す。',
       'ミライ：打ち上げ（ハートバルーン・スカイリフト・アップドラフト）→ループブースト→もう一度打ち上げ→ループブースト→別の締め技、の2周コンボを多数追加。2回目の打ち上げは ↓+I か U,I から（スカイリフトの2連続は不可）。',
