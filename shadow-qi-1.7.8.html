@@ -9561,6 +9561,8 @@ const SHOW = {
   gunman: { intro: [['gUp', 50], ['gAim', 90], ['gHolster', 130]], introLine: ['Draw, partner.', '抜きな、相棒。'], win: [['gAim', 60], ['gWin', 999]], winLine: ['Too slow on the draw.', '抜くのが遅かったな。'] },
   salary: { intro: [['sBow', 60], ['sTie', 115]], introLine: ['Pleased to meet you... please go easy on me.', 'よろしくお願いします…お手柔らかに。'], win: [['sBow', 70], ['sDogeza', 110], ['sIdle', 999]], winLine: ['Thank you for your hard work!', 'お疲れ様でした！'] },
 };
+SHOW.kagu = { intro: [['kgNoto', 50], ['kgIaiCut', 95], ['kgNoto', 135]], introLine: ['The blade is already drawn.', '刃は、もう抜いてある。'], win: [['kgIaiCut', 45], ['kgWin', 999]], winLine: ['Sleep now. The fire will keep watch.', '眠れ。炎が見守っていよう。'] };
+SHOW.mirai = { intro: [['mrPower', 55], ['mrGunA', 100], ['mrWin', 140]], introLine: ['Boosters on! Let’s go, let’s go!', 'ブースター全開！いくよ、いくよ！'], win: [['mrGunC', 45], ['mrWin', 999]], winLine: ['Full boost, full victory!', 'フルブーストで、完全勝利！'] };
 const DOUBLE_RING = 1;
 const showOn = () => !game.training && !game.demo && game.phase === 'intro'; // every round opens with the fighters' entrance poses
 function showPose(f, seq, t) { // walk through the key poses, blending into each
@@ -9617,11 +9619,12 @@ function step() {
   }
   else if (game.phase === 'fight') {
     const dead = fighters.filter(f => f.hp <= 0);
-    if (dead.length) { game.phase = 'ko'; game.phaseT = 0; game.slow = 50; game.roundWinner = dead.length === 2 ? null : (dead[0] === a ? b : a); sfx('ko'); if (!game.training) announce('K.O.!', 'ケーオー！'); }
-    else if (!game.training && --game.timer <= 0) { game.timer = 0; game.phase = 'time'; game.phaseT = 0; game.roundWinner = a.hp === b.hp ? null : (a.hp > b.hp ? a : b); announce('Time!', 'タイムアップ！'); }
+    if (dead.length) { game.phase = 'ko'; game.phaseT = 0; game.roundRank = null; game.slow = 50; game.roundWinner = dead.length === 2 ? null : (dead[0] === a ? b : a); sfx('ko'); if (!game.training) announce('K.O.!', 'ケーオー！'); }
+    else if (!game.training && --game.timer <= 0) { game.timer = 0; game.phase = 'time'; game.phaseT = 0; game.roundRank = null; game.roundWinner = a.hp === b.hp ? null : (a.hp > b.hp ? a : b); announce('Time!', 'タイムアップ！'); }
   } else {
     const w = game.roundWinner;
     if (game.phaseT === 100 && !game.training) { // with the WINS banner
+      game.roundRank = w && w.hp >= 1000 ? 'perfect' : w && w.hp > 0 && w.hp <= 100 ? 'great' : null; // (won without a scratch: PERFECT; won with 10% or less left: GREAT)
       const cpu = w && w.side === 1 && !game.watch && !game.online;
       if (!w) announce('Draw!', '引き分け！'); else if (cpu) announce('CPU wins!', 'CPUの勝ち！'); else announce(`Player ${w.side + 1} wins!`, `プレイヤー${w.side + 1}の勝ち！`);
     }
@@ -10115,6 +10118,19 @@ const WIN = {
     c: { seq: [['vSlump', 60], ['sBow', 999]], line: ['I-I still have my job...', 'ク、クビは免れた…'] },
     final: { seq: [['sBow', 50], ['sTie', 90], ['vThumbsUp', 999]], line: ['Promotion, here I come!', '昇進、いただきます！'] },
   },
+};
+
+WIN.kagu = {
+  a: { seq: [['kgIaiCut', 30], ['kgNoto', 70], ['kgWin', 999]], line: ['Not even a flicker.', '炎が揺れることすらなかった。'] },
+  b: { seq: [['kgNoto', 45], ['kgIdle', 999]], line: ['The blade returns to its sheath.', '刃は、鞘へ還る。'] },
+  c: { seq: [['vKneel', 70], ['kgNoto', 999]], line: ['...My flame nearly went out.', '…炎が、消えかけた。'] },
+  final: { seq: [['kgIaiCut', 35], ['kgPower', 85], ['kgWin', 999]], line: ['This is the end of the road.', 'ここが、お前の行き止まりだ。'] },
+};
+WIN.mirai = {
+  a: { seq: [['mrGunC', 30], ['mrWin', 999]], line: ['Too easy! Next!', 'かんたんすぎ！つぎ！'] },
+  b: { seq: [['mrGunA', 35], ['mrIdle', 999]], line: ['Gotcha!', 'つかまえた！'] },
+  c: { seq: [['vSlump', 60], ['mrIdle', 999]], line: ['Whew... battery almost dead...', 'ふぅ…バッテリー、ギリギリ…'] },
+  final: { seq: [['mrPower', 40], ['mrGunC', 85], ['mrWin', 999]], line: ['Full boost, full victory!', 'フルブーストで、完全勝利！'] },
 };
 
 // Mei on her cloud: from the moment the cloud appears she rises onto it and sits on it, a little above the floor (the cloud is under her, not around her waist)
@@ -13006,6 +13022,14 @@ function drawAnnounce() {
   if (txt === 'K.O.') { g.addColorStop(0, '#ffe39a'); g.addColorStop(1, '#ff3d5a'); } else { g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#ffc65a'); }
   ctx.fillStyle = g; ctx.fillText(txt, 0, 0);
   ctx.restore();
+  if (winBanner && game.roundRank) { // PERFECT (no damage taken) / GREAT (won with 10% or less left), under the WINS banner
+    const pf = game.roundRank === 'perfect', k = clamp((t - 100) / 12, 0, 1), pulse = 1 + Math.sin(t * 0.12) * 0.03;
+    ctx.save(); ctx.translate(W / 2, H * 0.36); ctx.scale((1 + (1 - k) * 0.8) * pulse, (1 + (1 - k) * 0.8) * pulse); ctx.globalAlpha = k;
+    ctx.font = `54px ${HUD}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 11; ctx.strokeStyle = '#1a0710';
+    const s2 = pf ? L('PERFECT!', 'パーフェクト！') : L('GREAT!', 'グレート！'); ctx.strokeText(s2, 0, 0);
+    const g2 = ctx.createLinearGradient(0, -26, 0, 26); if (pf) { g2.addColorStop(0, '#fff7c2'); g2.addColorStop(0.5, '#ffd23f'); g2.addColorStop(1, '#ff9a1f'); } else { g2.addColorStop(0, '#ffffff'); g2.addColorStop(1, '#6fd8ff'); }
+    ctx.fillStyle = g2; ctx.fillText(s2, 0, 0); ctx.restore();
+  }
 }
 let SUPER_JA_UP = null;
 function superJa(name) { // a super's banner in Japanese: the hand-written table first, then the move's own Japanese name (the banner's English is the move name in capitals)
@@ -13601,6 +13625,7 @@ function render() {
   if (game.mode !== 'menu' && fighters.length >= 2) drawWalls(); // (past either end of the stage the camera shows a stone wall, so it is plain where the stage stops)
   if (game.mode === 'menu' || !fighters.length) { drawPreview(); ctx.restore(); return; }
   if (game.superFlash) drawSuperFX(false);
+  { ctx.save(); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); drawHUD(); ctx.restore(); } // (the bars are drawn behind the fighters: one who jumps up passes in front of them)
   const held = tweenFighters(RENDER_ALPHA); // (drawn in between the last two game steps: smooth on any screen)
   const behind = t => t === 'clone' || t === 'decoy' || t === 'guardShadow';
   try {
@@ -13616,7 +13641,6 @@ function render() {
   drawParts();
   if (game.training && game.showHitboxes) drawHitboxDebug();
   ctx.restore();
-  drawHUD();
   if (!game.paused) drawAnnounce(); // keep round banners from showing through the pause menu
   if (game.superFlash) drawSuperFX(true);
 }
@@ -23831,6 +23855,17 @@ Object.assign(AA_LABELS, { kagu: ['Rising Wind', 'Fifth Form: Fire Pillar'] });
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.8', date: '2026-12-11', notes: [
+    { g: 'カグラ・ミライ：セリフを追加', items: [
+      '登場のセリフと、ラウンド勝利・試合勝利のセリフを追加した（勝ち方の余裕で3種類）。カグラ：「刃は、もう抜いてある。」／ミライ：「ブースター全開！いくよ、いくよ！」など。登場と勝利のポーズも付けた。',
+    ] },
+    { g: 'パーフェクト／グレートの表示', items: [
+      'ダメージを1回も受けずにラウンドに勝つと「パーフェクト！」、体力が10%以下で勝つと「グレート！」が、勝利の表示の下に出る（タイムアップの勝ちも同じ）。',
+    ] },
+    { g: '表示の前後', items: [
+      '体力ゲージやタイマーなど上の表示を、キャラクターの後ろに描くようにした。高く跳んだキャラは、ゲージの手前を通る。',
+    ] },
+  ] },
   { v: '1.7.7', date: '2026-12-10', notes: [
     { g: 'ホーヘン：ゴーレムをより頑丈に', items: [
       'ゴーレムの体力を600から900に増やした。見た目も、太い脚と大きな石の足、広い胴と肩の岩、四角い頭と眉・あごの岩、太い腕と拳に作り直した。体力ゲージは頭から離して上に置いた。',

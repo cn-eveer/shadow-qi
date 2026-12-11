@@ -4,6 +4,17 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.8', date: '2026-12-11', notes: [
+    { g: 'カグラ・ミライ：セリフを追加', items: [
+      '登場のセリフと、ラウンド勝利・試合勝利のセリフを追加した（勝ち方の余裕で3種類）。カグラ：「刃は、もう抜いてある。」／ミライ：「ブースター全開！いくよ、いくよ！」など。登場と勝利のポーズも付けた。',
+    ] },
+    { g: 'パーフェクト／グレートの表示', items: [
+      'ダメージを1回も受けずにラウンドに勝つと「パーフェクト！」、体力が10%以下で勝つと「グレート！」が、勝利の表示の下に出る（タイムアップの勝ちも同じ）。',
+    ] },
+    { g: '表示の前後', items: [
+      '体力ゲージやタイマーなど上の表示を、キャラクターの後ろに描くようにした。高く跳んだキャラは、ゲージの手前を通る。',
+    ] },
+  ] },
   { v: '1.7.7', date: '2026-12-10', notes: [
     { g: 'ホーヘン：ゴーレムをより頑丈に', items: [
       'ゴーレムの体力を600から900に増やした。見た目も、太い脚と大きな石の足、広い胴と肩の岩、四角い頭と眉・あごの岩、太い腕と拳に作り直した。体力ゲージは頭から離して上に置いた。',

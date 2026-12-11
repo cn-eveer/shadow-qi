@@ -549,6 +549,7 @@ function render() {
   if (game.mode !== 'menu' && fighters.length >= 2) drawWalls(); // (past either end of the stage the camera shows a stone wall, so it is plain where the stage stops)
   if (game.mode === 'menu' || !fighters.length) { drawPreview(); ctx.restore(); return; }
   if (game.superFlash) drawSuperFX(false);
+  { ctx.save(); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); drawHUD(); ctx.restore(); } // (the bars are drawn behind the fighters: one who jumps up passes in front of them)
   const held = tweenFighters(RENDER_ALPHA); // (drawn in between the last two game steps: smooth on any screen)
   const behind = t => t === 'clone' || t === 'decoy' || t === 'guardShadow';
   try {
@@ -564,7 +565,6 @@ function render() {
   drawParts();
   if (game.training && game.showHitboxes) drawHitboxDebug();
   ctx.restore();
-  drawHUD();
   if (!game.paused) drawAnnounce(); // keep round banners from showing through the pause menu
   if (game.superFlash) drawSuperFX(true);
 }

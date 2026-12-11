@@ -74,6 +74,19 @@ const WIN = {
   },
 };
 
+WIN.kagu = {
+  a: { seq: [['kgIaiCut', 30], ['kgNoto', 70], ['kgWin', 999]], line: ['Not even a flicker.', '炎が揺れることすらなかった。'] },
+  b: { seq: [['kgNoto', 45], ['kgIdle', 999]], line: ['The blade returns to its sheath.', '刃は、鞘へ還る。'] },
+  c: { seq: [['vKneel', 70], ['kgNoto', 999]], line: ['...My flame nearly went out.', '…炎が、消えかけた。'] },
+  final: { seq: [['kgIaiCut', 35], ['kgPower', 85], ['kgWin', 999]], line: ['This is the end of the road.', 'ここが、お前の行き止まりだ。'] },
+};
+WIN.mirai = {
+  a: { seq: [['mrGunC', 30], ['mrWin', 999]], line: ['Too easy! Next!', 'かんたんすぎ！つぎ！'] },
+  b: { seq: [['mrGunA', 35], ['mrIdle', 999]], line: ['Gotcha!', 'つかまえた！'] },
+  c: { seq: [['vSlump', 60], ['mrIdle', 999]], line: ['Whew... battery almost dead...', 'ふぅ…バッテリー、ギリギリ…'] },
+  final: { seq: [['mrPower', 40], ['mrGunC', 85], ['mrWin', 999]], line: ['Full boost, full victory!', 'フルブーストで、完全勝利！'] },
+};
+
 // Mei on her cloud: from the moment the cloud appears she rises onto it and sits on it, a little above the floor (the cloud is under her, not around her waist)
 const winCloudOn = f => f.key === 'staff' && f.state === 'win' && ((game.finalWin === f && f.st > 85) || (f.winTier === 'a' && game.finalWin !== f && f.st > 70));
 const winCloudLift = f => winCloudOn(f) ? Math.min(44, (f.st - (game.finalWin === f ? 85 : 70)) * 1.6) + Math.sin(globalT * 0.08) * 2.5 : 0;

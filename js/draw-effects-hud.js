@@ -529,6 +529,14 @@ function drawAnnounce() {
   if (txt === 'K.O.') { g.addColorStop(0, '#ffe39a'); g.addColorStop(1, '#ff3d5a'); } else { g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#ffc65a'); }
   ctx.fillStyle = g; ctx.fillText(txt, 0, 0);
   ctx.restore();
+  if (winBanner && game.roundRank) { // PERFECT (no damage taken) / GREAT (won with 10% or less left), under the WINS banner
+    const pf = game.roundRank === 'perfect', k = clamp((t - 100) / 12, 0, 1), pulse = 1 + Math.sin(t * 0.12) * 0.03;
+    ctx.save(); ctx.translate(W / 2, H * 0.36); ctx.scale((1 + (1 - k) * 0.8) * pulse, (1 + (1 - k) * 0.8) * pulse); ctx.globalAlpha = k;
+    ctx.font = `54px ${HUD}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 11; ctx.strokeStyle = '#1a0710';
+    const s2 = pf ? L('PERFECT!', 'パーフェクト！') : L('GREAT!', 'グレート！'); ctx.strokeText(s2, 0, 0);
+    const g2 = ctx.createLinearGradient(0, -26, 0, 26); if (pf) { g2.addColorStop(0, '#fff7c2'); g2.addColorStop(0.5, '#ffd23f'); g2.addColorStop(1, '#ff9a1f'); } else { g2.addColorStop(0, '#ffffff'); g2.addColorStop(1, '#6fd8ff'); }
+    ctx.fillStyle = g2; ctx.fillText(s2, 0, 0); ctx.restore();
+  }
 }
 let SUPER_JA_UP = null;
 function superJa(name) { // a super's banner in Japanese: the hand-written table first, then the move's own Japanese name (the banner's English is the move name in capitals)

@@ -226,6 +226,8 @@ const SHOW = {
   gunman: { intro: [['gUp', 50], ['gAim', 90], ['gHolster', 130]], introLine: ['Draw, partner.', '抜きな、相棒。'], win: [['gAim', 60], ['gWin', 999]], winLine: ['Too slow on the draw.', '抜くのが遅かったな。'] },
   salary: { intro: [['sBow', 60], ['sTie', 115]], introLine: ['Pleased to meet you... please go easy on me.', 'よろしくお願いします…お手柔らかに。'], win: [['sBow', 70], ['sDogeza', 110], ['sIdle', 999]], winLine: ['Thank you for your hard work!', 'お疲れ様でした！'] },
 };
+SHOW.kagu = { intro: [['kgNoto', 50], ['kgIaiCut', 95], ['kgNoto', 135]], introLine: ['The blade is already drawn.', '刃は、もう抜いてある。'], win: [['kgIaiCut', 45], ['kgWin', 999]], winLine: ['Sleep now. The fire will keep watch.', '眠れ。炎が見守っていよう。'] };
+SHOW.mirai = { intro: [['mrPower', 55], ['mrGunA', 100], ['mrWin', 140]], introLine: ['Boosters on! Let’s go, let’s go!', 'ブースター全開！いくよ、いくよ！'], win: [['mrGunC', 45], ['mrWin', 999]], winLine: ['Full boost, full victory!', 'フルブーストで、完全勝利！'] };
 const DOUBLE_RING = 1;
 const showOn = () => !game.training && !game.demo && game.phase === 'intro'; // every round opens with the fighters' entrance poses
 function showPose(f, seq, t) { // walk through the key poses, blending into each
@@ -282,11 +284,12 @@ function step() {
   }
   else if (game.phase === 'fight') {
     const dead = fighters.filter(f => f.hp <= 0);
-    if (dead.length) { game.phase = 'ko'; game.phaseT = 0; game.slow = 50; game.roundWinner = dead.length === 2 ? null : (dead[0] === a ? b : a); sfx('ko'); if (!game.training) announce('K.O.!', 'ケーオー！'); }
-    else if (!game.training && --game.timer <= 0) { game.timer = 0; game.phase = 'time'; game.phaseT = 0; game.roundWinner = a.hp === b.hp ? null : (a.hp > b.hp ? a : b); announce('Time!', 'タイムアップ！'); }
+    if (dead.length) { game.phase = 'ko'; game.phaseT = 0; game.roundRank = null; game.slow = 50; game.roundWinner = dead.length === 2 ? null : (dead[0] === a ? b : a); sfx('ko'); if (!game.training) announce('K.O.!', 'ケーオー！'); }
+    else if (!game.training && --game.timer <= 0) { game.timer = 0; game.phase = 'time'; game.phaseT = 0; game.roundRank = null; game.roundWinner = a.hp === b.hp ? null : (a.hp > b.hp ? a : b); announce('Time!', 'タイムアップ！'); }
   } else {
     const w = game.roundWinner;
     if (game.phaseT === 100 && !game.training) { // with the WINS banner
+      game.roundRank = w && w.hp >= 1000 ? 'perfect' : w && w.hp > 0 && w.hp <= 100 ? 'great' : null; // (won without a scratch: PERFECT; won with 10% or less left: GREAT)
       const cpu = w && w.side === 1 && !game.watch && !game.online;
       if (!w) announce('Draw!', '引き分け！'); else if (cpu) announce('CPU wins!', 'CPUの勝ち！'); else announce(`Player ${w.side + 1} wins!`, `プレイヤー${w.side + 1}の勝ち！`);
     }
