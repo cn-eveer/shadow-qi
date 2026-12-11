@@ -73,7 +73,7 @@ Object.assign(POSES, {
   mrLoopW: P(70, 60,120, 50,110, 110,-10, 90,-30), mrLoop: P(-20, 40,130, 20,120, 100,96, 40,-40),    // Loop Boost
   mrLoopM: P(176, 40,60, 30,50, 150,170, 130,160),                                                     // Loop Boost: upside down at the top of the loop
   mrDiveW: P(168, 150,170, 140,160, 130,150, 120,150), mrDive: P(-4, 110,90, 70,60, 4,-2, -26,70),     // Jet Heel Dive: a somersault, then the heel stamps straight down
-  mrLiftW: P(30, 50,140, 40,130, 40,-30, -30,-60), mrLift: P(-30, 60,100, 30,70, 172,178, 16,8),     // Air Sky Lift: the leg thrown up on its jet
+  mrLiftW: P(14, 40,110, 30,100, 30,-20, -20,-40), mrLift: P(-8, 150,168, 120,150, 64,-70, 36,-60),     // Air Sky Lift: both palms thrown up, the knees tucked — she rides the updraft straight up
   mrSup1: P(12, 90,90, 60,100, 44,-8, -44,-28), mrSup2: P(24, 86,88, 58,98, 56,-14, -52,-34), mrSup3: P(-16, 100,96, 70,104, 24,6, -40,-10), // the cannon: braced, leaning in, the recoil
   mrPower: P(-4, 60,170, 50,160, 70,-30, -8,-4), mrWin: P(-8, 150,176, -30,60, 10,4, -40,-90),
   mrSky: P(30, 60,62, 56,58, 30,-30, -20,-60),                                                         // the cannon from the air: both arms down at them
