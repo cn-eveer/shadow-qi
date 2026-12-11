@@ -499,7 +499,8 @@ const TOUCH_LABELS = { lp: ['Light P', '弱P'], hp: ['Heavy P', '強P'], sp: ['P
 let touchLang = '';
 let lastMenuView = null;
 function updateTouchUI() { // shown only on a phone or tablet, during play (not in menus or pauses); watching samples or CPU vs CPU, only the pause button (the way back to the menu)
-  const show = IS_MOBILE && game.mode === 'fight' && !game.paused && !game.netMenu && drawer.hidden, viewOnly = !!(game.demo || game.watch);
+  const show = IS_MOBILE && game.mode === 'fight' && !game.paused && !game.netMenu && drawer.hidden, viewOnly = !!(game.demo || game.watch || (game.tutorial && TUT.mode === 'preview'));
+  touchUI.classList.toggle('tutprev', !!game.tutorial);
   if (touchUI.classList.contains('viewonly') !== viewOnly) { touchUI.classList.toggle('viewonly', viewOnly); if (viewOnly) for (const k of TOUCH_KEYS) keys.delete(MAPS.p1[k]); }
   if (touchUI.hidden === show) { touchUI.hidden = !show; if (!show) for (const k of TOUCH_KEYS) keys.delete(MAPS.p1[k]); }
   if (show && touchLang !== game.lang) { touchLang = game.lang; for (const b of document.querySelectorAll('#tbtns button')) { const t = TOUCH_LABELS[b.dataset.k], sm = b.querySelector('small'); if (t && sm) sm.textContent = L(t[0], t[1]); } }

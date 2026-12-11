@@ -544,3 +544,31 @@ canvas{-webkit-user-select:none;user-select:none;outline:none}
 .pill[data-diff]{text-transform:none}
 .drawer .pill,.drawer button{border-radius:6px}
 .pmrow .ghost{padding:.7em .8em;font-size:clamp(10px,1.25cqw,13px);width:auto}
+/* phones (any width): a compact grid in the middle so the fighter notes at the sides can be bigger and readable */
+@media (max-height:520px),(max-width:760px){
+  .selscr:not(.online) .selmid{top:9.8cqw;width:35cqw;gap:.6cqw}
+  .selscr .selgrid{gap:.5cqw}
+  .selscr .pick{min-height:0;padding:.35cqw .6cqw;border-radius:7px}
+  .selscr .pick b{font-size:clamp(11px,1.5cqw,16px)}
+  .selscr .pick small{font-size:clamp(8px,.95cqw,11px)}
+  .selscr .selok{min-height:0;height:clamp(24px,8cqh,34px);font-size:clamp(11px,1.4cqw,14px)}
+  .selscr .seltop .logo{font-size:clamp(13px,2.2cqw,24px)}
+  .selscr .selask{font-size:clamp(10px,1.4cqw,14px);margin-top:0}
+  .selinfo{width:29.5cqw;bottom:1cqw;left:auto;padding:6px 8px;border-radius:7px;font:600 11px/1.32 var(--body);border-width:1px}
+  .selinfo.L{left:1cqw}.selinfo.R{right:1cqw}
+  .selinfo .sih{margin-bottom:2px}
+  .selinfo .sih b{font-size:13px}
+  .selinfo .sih small{display:inline;font-size:10px}
+  .selinfo p{margin:0 0 3px;display:block;-webkit-line-clamp:unset;overflow:visible}
+  .selinfo .spw{display:block;-webkit-line-clamp:unset;overflow:visible}
+  .selinfo .spw span{font-size:10px;padding:0 .5em}
+}
+.touch.tutprev .tpause{display:none}
+body.mobile .tutpanel{width:36%;padding:8px;gap:6px;font-size:11px}
+body.mobile .tutpanel .tutitem{padding:4px 8px}
+body.mobile .tutpanel.compact .tutlist{display:none}
+body.mobile .tutpanel.compact .tutdetail{border-top:0;padding-top:0}
+body.mobile .tutpanel.compact{width:30%}
+body.mobile .tutpanel.compact .tutsteps,body.mobile .tutpanel.compact .tutdh{display:none}
+body.mobile .tutpanel.compact .tutmode button{padding:3px 8px}
+body.mobile .tutpanel.compact .tutgoals{font-size:12px}

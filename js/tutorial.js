@@ -60,7 +60,7 @@ function tutPlace() { // positions, health, MP for the start of a course (or a l
   TUT.t = 0; TUT.x0 = a.x; if (a.ctrl.reset) a.ctrl.reset(); game.combo = null; game.camSnap = true;
 }
 function tutLoad(i, mode) { // (the page stays: the same screen, a new course or the other mode)
-  initAudio(); TUT.c = i; TUT.mode = mode || TUT.mode; TUT.cs = null; TUT.k = new Set(); TUT.crouchAtk = false; TUT.sup = false; TUT.ok = {};
+  initAudio(); TUT.c = i; TUT.mode = mode || TUT.mode; if (TUT.mode === 'preview' || i !== TUT.c0) TUT.open = false; TUT.c0 = i; TUT.cs = null; TUT.k = new Set(); TUT.crouchAtk = false; TUT.sup = false; TUT.ok = {};
   const p1 = 'brawler', p2 = 'ninja', c = TUT_COURSES[i]; // (the basics are the same for everyone: one practice fighter, not per character)
   game.liteM = p1 === p2; game.demo = false; game.training = true; game.watch = false; game.tutorial = true; game.demoUpto = null;
   fighters = [makeFighter(p1, 0, TUT.mode === 'preview' ? new TutCtrl() : new Human(MAPS.p1)), makeFighter(p2, 1, new TutDummy())];
@@ -103,7 +103,7 @@ function tutRender() {
   let p = document.getElementById('tutPanel');
   if (!p) { p = document.createElement('div'); p.id = 'tutPanel'; p.className = 'tutpanel'; (ov.parentNode || document.body).appendChild(p); }
   const c = TUT_COURSES[TUT.c], prev = p.querySelector('.tutlist'), sc = prev ? prev.scrollTop : 0;
-  p.innerHTML = `<div class="tuthead"><button class="ghost sm" data-tut="back">${L('‹ Back', '‹ 戻る')}</button><div class="tuttitle">${L('TUTORIAL', 'チュートリアル')}</div><div class="tutchar">${L('Basics for everyone', '全キャラ共通の基本')}</div></div>
+  p.classList.toggle('compact', IS_MOBILE && TUT.mode === 'try' && !TUT.open); p.innerHTML = `<div class="tuthead"><button class="ghost sm" data-tut="back">${L('‹ Back', '‹ 戻る')}</button>${IS_MOBILE ? `<button class="ghost sm" data-tut="list">${L('☰ Courses', '☰ 講座')}</button>` : ''}<div class="tuttitle">${L('TUTORIAL', 'チュートリアル')}</div><div class="tutchar">${L('Basics for everyone', '全キャラ共通の基本')}</div></div>
     <div class="tutlist" role="list">${TUT_COURSES.map((x, i) => `<button class="tutitem ${i === TUT.c ? 'on' : ''} ${TUT.done[i] ? 'done' : ''}" data-tutc="${i}"><span class="tn">${i + 1}</span><b>${L(x.t[0], x.t[1])}</b><i>${TUT.done[i] ? '✓' : ''}</i></button>`).join('')}</div>
     <div class="tutdetail"><div class="tutdh"><span class="tn">${TUT.c + 1}</span><b>${L(c.t[0], c.t[1])}</b></div>
       <ul class="tutsteps">${c.steps.map(s => `<li>${s[0] ? `<span class="tk">${tutKbd(s[0])}</span>` : ''}<span>${L(s[1], s[2])}</span></li>`).join('')}</ul>
@@ -113,7 +113,7 @@ function tutRender() {
   p.querySelector('.tutlist').scrollTop = sc;
   p.querySelectorAll('[data-tutc]').forEach(b => b.addEventListener('click', () => { initAudio(); sfx('select'); tutLoad(+b.dataset.tutc, TUT.mode); b.blur(); }));
   p.querySelectorAll('[data-tut]').forEach(b => b.addEventListener('click', () => { initAudio(); sfx('select'); const a = b.dataset.tut;
-    if (a === 'back') tutExit(); else if (a === 'preview' || a === 'try') tutLoad(TUT.c, a); else if (a === 'restart') tutLoad(TUT.c, TUT.mode);
+    if (a === 'back') tutExit(); else if (a === 'list') { TUT.open = !TUT.open; tutRender(); } else if (a === 'preview' || a === 'try') tutLoad(TUT.c, a); else if (a === 'restart') tutLoad(TUT.c, TUT.mode);
     b.blur(); }));
   if (TUT.mode === 'try') tutRefreshGoals();
   const on = p.querySelector('.tutitem.on'); if (on && !prev) on.scrollIntoView({ block: 'nearest' });
