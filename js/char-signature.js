@@ -49,9 +49,9 @@ const SIG = {
     idle: { t: 14, c: 0, hd: -4, tw: 24, pt: -22, a1u: 30, a1l: 55, a2u: 8, a2l: 40, l1u: 55, l1l: 28, l2u: -48, l2l: -35 }, walk: { t: 16, hd: -4, tw: 22, a1u: 30, a1l: 55, a2u: 8, a2l: 40 },
     crouch: { t: 16, tw: 22, l1u: 70, l2u: -60 }, guard: { t: 6, tw: 18, a1u: 90, a1l: 130, a2u: 20, a2l: 80, l1u: 48, l2u: -44 }, jump: { t: 6, tw: 18, a1u: 60, a1l: 110, a2u: 20, a2l: 75 }, dash: { t: 18, tw: 22 },
     atk: { all: { t: 10, tw: 30, pt: -30, hd: -6, l1u: 18, l2u: -18 } } },
-  mirai: { // leaning into her thrusters: tilted forward, arms swept back, the legs trailing, always a little off the ground
-    idle: { t: 24, c: 6, hd: -10, tw: 0, pt: 0, a1u: -25, a1l: -35, a2u: -35, a2l: -45, l1u: -15, l1l: -30, l2u: -25, l2l: -40, hover: 12 }, walk: { t: 26, c: 6, hd: -10, a1u: -25, a1l: -35, a2u: -35, a2l: -45, hover: 12 },
-    crouch: { t: 34, c: 6, hd: -10 }, guard: { t: 12, c: 4, hd: -6, a1u: 95, a1l: 110, a2u: 90, a2l: 105 }, jump: { t: 30, c: 6, hd: -12, a1u: -30, a1l: -40, a2u: -40, a2l: -50, l1u: -20, l1l: -34, l2u: -30, l2l: -44 }, dash: { t: 44, c: 6 },
+  mirai: { // standing tall on her thrusters: a slight lean, arms loose, a hand's width off the ground
+    idle: { t: 4, c: 2, hd: 0, tw: 0, pt: 0, hover: 8 }, walk: { t: 10, c: 3, hd: -3, hover: 8 },
+    crouch: { t: 34, c: 6, hd: -10 }, guard: { t: 12, c: 4, hd: -6, a1u: 95, a1l: 110, a2u: 90, a2l: 105 }, jump: { t: 14, c: 4, hd: -4, a1u: -20, a1l: -30, a2u: -25, a2l: -35 }, dash: { t: 44, c: 6 },
     atk: { all: { t: 20, c: -6, hd: -8, pt: 8, l1u: -22, l2u: -28 }, air: { t: 24 } } },
 };
 SIG.ninja.walkKeep = true;
