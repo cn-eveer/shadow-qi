@@ -612,3 +612,35 @@ body.mobile.hasbar .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(
 .tdpad .dl{left:0;top:33%;grid-area:auto;margin:0}
 .tdpad .dr{left:66%;top:33%;grid-area:auto;margin:0}
 .tdpad[hidden]{display:none}
+/* phones: the select screen is laid out by the screen's HEIGHT, so the OK button is never cut off (the artifact viewer and Chrome leave a short stage) */
+@media (max-height:520px),(max-width:760px){
+  .selscr:not(.online) .selmid{top:24cqh;width:35cqw;gap:1cqh}
+  .selscr .selgrid{gap:1cqh .6cqw}
+  .selscr .pick{height:12.2cqh;min-height:0;padding:0 .8cqw;border-radius:6px}
+  .selscr .pick b{font-size:clamp(10px,4.1cqh,15px);line-height:1.15}
+  .selscr .pick small{font-size:clamp(7px,2.6cqh,10px);line-height:1.1}
+  .selscr .selok{height:9cqh;min-height:0;font-size:clamp(10px,3.6cqh,14px)}
+  .selcol{height:6.5cqh}
+  .selcol .sw{width:5.2cqh;height:5.2cqh;min-width:16px;min-height:16px}
+  .selscr .sback{top:2.5cqh}
+  .selscr .seltop{top:2.2cqh}
+  .selscr .seltop .logo{font-size:clamp(12px,4.6cqh,22px)}
+  .selscr .selask{font-size:clamp(9px,3.4cqh,13px);margin-top:.6cqh}
+  .selsteps{margin-top:1cqh}
+  .selsteps .chip{font-size:clamp(9px,3cqh,12px)}
+}
+@media (max-height:520px),(max-width:760px){
+  .selscr .seldiff{height:6cqh;gap:.8cqw}
+  .selscr .seldiff,.selscr .seldiff button{font-size:clamp(9px,3.2cqh,12px)}
+  .selscr .seldiff button{padding:0 .9em;height:100%}
+  .selscr:has(.seldiff):not(.online) .selmid{top:23cqh;gap:.8cqh}
+  .selscr:has(.seldiff) .pick{height:10.4cqh}
+  .selscr:has(.seldiff) .pick small{display:none}
+  .selscr:has(.seldiff) .selcol{height:5.5cqh}
+}
+@media (max-height:520px),(max-width:760px){
+  .selscr .seldiff{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+  .selscr .seldiff span{display:none}
+  .selscr .seldiff button{flex:1;padding:0 .4em;white-space:nowrap}
+}
+@media (max-height:520px),(max-width:760px){.selscr .seldiff{overflow:visible;gap:.5cqw}.selscr .seldiff button{font-size:clamp(8px,2.7cqh,11px);padding:0 .2em}}
