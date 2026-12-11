@@ -13840,7 +13840,7 @@ const OP_TEAM = [ // back row first (drawn behind, a little higher up the ridge)
   { key: 'gunman', pose: 'opGunman', x: 722, y: -8, sc: 1, f: -1, enter: 'slide', fx: 'dust' },
   { key: 'tamer', pose: 'urCall', x: 858, y: 0, sc: 1, f: -1, enter: 'slide', fx: 'frost' }, // (front row, right end: Uru calls his friends, riding Don)
   { key: 'mirai', pose: 'opMirai', x: 112, y: -250, sc: 0.95, f: 1, enter: 'fade', fx: 'wind' }, // (top left, up in the air: one arm up, wind swirling round her boots)
-  { key: 'staff', pose: 'cloudSit', x: 834, y: -250, sc: 0.95, f: -1, enter: 'fade', fx: 'cloud' }, // (top right, level with Mirai: Mei sitting on her cloud)
+  { key: 'staff', pose: 'opStaff', x: 834, y: -250, sc: 0.95, f: -1, enter: 'fade', fx: 'cloud' }, // (top right, level with Mirai: Mei sitting on her cloud)
 ].filter(m => !HIDDEN_CHARS.has(m.key));
 if (HIDDEN_CHARS.size) { const X = { psychic: 190, paladin: 480, staff: 770, ninja: 335, brawler: 625, gunman: 850 }; for (const m of OP_TEAM) if (X[m.key] != null) m.x = X[m.key]; } // (only when someone is hidden — with all nine the layout above is already evenly spaced; the hidden fighters left the group: the rest stand evenly spaced)
 
@@ -24953,8 +24953,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ウルの ↓J（すね突き）が当たらなかった不具合を修正：当たり判定が槍の穂先（後ろ上）に付いていたため、石突き（前に突き出す側）に付け直しました。',
       '飛び道具のガード時不利を修正：カグラ・ミライ・ウルの飛び道具（走り篝火・ポケットロケット・ドローン・タイフーンコア・槍投げ）は、硬直を5F伸ばしたぶんガード硬直も伸びていて、不利が設定より5F小さいままでした。設定どおりになるよう直しました。',
       'フレームを設定値どおりに統一：全12キャラの全コマンド（通常技・空中技・連携・必殺技・飛び道具）を実機で計測し、設定とずれていたものを直しました。連携の2発目以降と一部キャラの空中通常技のヒット時有利、ミライのジェットナックル／ロケットキックのヒット時有利、カッパのシェルスラムとホーエンのエルボードライブ・ストーンスイープ・石の連携のガード時不利が、設定値どおりになります。ジェシーとライラのガード時不利は変更していません。',
-      'オープニングの集合シーン：左上にミライ、右上に雲に乗ったメイ（どちらも大きく）。ウルは地上の右端に大きく立ち、地上の並びを整え直しました。',
-      'スマホの攻撃ボタン：U・I・J・K を大きくしました（O と つかみ は一回り小さく）。日本語設定では GRAB ボタンが「つかみ」と表示されます。',
+      'オープニングの集合シーン：左上にミライ、右上に雲に乗ったメイ（顔が見えるポーズ）。ウルは地上の右端に大きく立ち、地上の並びを整え直しました。',
+      'スマホの攻撃ボタン：6つすべてを大きく、同じ大きさにしました（小さい文字はボタンの中に収めました）。日本語設定では GRAB ボタンが「つかみ」と表示されます。',
       '当たり判定をアニメーションに合わせ直しました：槍・ドンの牙と鼻・ガルの爪と牙・ソラの突進が、実際に描かれている攻撃部位の位置だけに判定を持ちます（スーパーを除く）。',
       'ウルのサンプルコンボを作り直し：全て途中で相手が立たない本物の連続技（打ち上げ・空中追撃・バウンド・ガルの飛びかかりで締め）に差し替え、最後まで通ることを確認しました。',
       'ウルが転がるとき、ドン・ガル・ソラまで一緒に回らないように修正しました。',
@@ -26334,15 +26334,15 @@ function layoutTouch() {
   stageEl.style.width = (side ? usable - side * 2 : Math.min(usable, vh * 16 / 9)) + 'px';
   const pad = document.getElementById('tpad'), btns = document.getElementById('tbtns'), pause = document.getElementById('tpause'), dpad = document.getElementById('tdpad'), tmode = document.getElementById('tmode');
   let size, padL, btnL, top, bw, btnT; // (the buttons: 2 × 3, U I / J K / O GRAB, a small label under each — taller than the pad)
-  const dia = w => w * 0.47, lab = w => Math.max(8, Math.round(dia(w) * 0.22)), SMALL = 0.72, tall = w => (2 + SMALL) * dia(w) + 3 * (lab(w) + 4) + 2 * 3; // (button width, label size, the whole block's height)
-  if (side) { size = Math.min(side + 28, vh * 0.58); padL = Math.max(ins.l + 4, ins.l + side - size + 24); top = ins.t + (vh0 - vh) + vh * 0.62 - size / 2; bw = Math.min(side + 34, size * 1.4); while (tall(bw) > vh - 100 && bw > 60) bw -= 2; btnL = vw - ins.r - bw - 4; btnT = ins.t + (vh0 - vh) + Math.min(vh - 40 - tall(bw), Math.max(66, vh * 0.62 - tall(bw) / 2)); } // (40 px clear at the bottom: the training bar)
+  const dia = w => w * 0.47, lab = w => Math.max(8, Math.round(dia(w) * 0.17)), SMALL = 1, GAP = 8, tall = w => (2 + SMALL) * dia(w) + 2 * GAP; // (the small label sits inside its button, so the three rows can be as tall as the screen allows) // (button width, label size, the whole block's height)
+  if (side) { size = Math.min(side + 28, vh * 0.58); padL = Math.max(ins.l + 4, ins.l + side - size + 24); top = ins.t + (vh0 - vh) + vh * 0.62 - size / 2; bw = Math.min(side + 34, size * 1.4); while (tall(bw) > vh - 96 && bw > 60) bw -= 2; btnL = vw - ins.r - bw - 4; btnT = ins.t + (vh0 - vh) + Math.min(vh - 40 - tall(bw), Math.max(66, vh * 0.62 - tall(bw) / 2)); } // (40 px clear at the bottom: the training bar)
   else { const r = stageEl.getBoundingClientRect(); size = Math.min(r.width * 0.23, r.height * 0.44); padL = r.left + r.width * 0.015; top = r.bottom - r.height * 0.05 - size; bw = size * 1.08; btnL = r.right - r.width * 0.025 - bw; btnT = r.bottom - r.height * 0.05 - tall(bw); }
   Object.assign(pad.style, { left: padL + 'px', top: top + 'px', width: size + 'px', height: size + 'px', right: 'auto', bottom: 'auto' });
   Object.assign(dpad.style, { left: padL + 'px', top: top + 'px', width: size + 'px', height: size + 'px' }); // (the arrow buttons take the stick's place)
   const ms = Math.max(26, Math.min(36, size * 0.24)); Object.assign(tmode.style, { left: (padL + size / 2 - ms / 2) + 'px', top: Math.max(ins.t + (vh0 - vh) + 6, top - ms - 18) + 'px', width: ms + 'px', height: ms + 'px', fontSize: Math.round(ms * 0.5) + 'px' }); // (the switch: above the pad, small, far from the thumb)
   const d = dia(bw), lh = lab(bw);
-  Object.assign(btns.style, { left: btnL + 'px', top: btnT + 'px', width: bw + 'px', height: 'auto', right: 'auto', bottom: 'auto', columnGap: (bw - 2 * d) + 'px', rowGap: (lh + 7) + 'px', paddingBottom: (lh + 4) + 'px', gridAutoRows: 'auto', gridTemplateRows: `${d}px ${d}px ${d * SMALL}px` }); // (U I J K big; O and GRAB, used less, a size smaller so the four fit larger)
-  btns.querySelectorAll('button').forEach(b => { const sml = b.dataset.k === 'sp' || b.classList.contains('tgrab'), bd = sml ? d * SMALL : d; Object.assign(b.style, { width: bd + 'px', height: bd + 'px', justifySelf: 'center' }); b.style.fontSize = Math.round(bd * (b.classList.contains('tgrab') ? (game.lang === 'ja' ? 0.28 : 0.26) : 0.42)) + 'px'; const sm = b.querySelector('small'); if (sm) sm.style.fontSize = lh + 'px'; });
+  Object.assign(btns.style, { left: btnL + 'px', top: btnT + 'px', width: bw + 'px', height: 'auto', right: 'auto', bottom: 'auto', columnGap: (bw - 2 * d) + 'px', rowGap: GAP + 'px', paddingBottom: '0px', gridAutoRows: 'auto', gridTemplateRows: `${d}px ${d}px ${d * SMALL}px` }); // (U I J K big; O and GRAB, used less, a size smaller so the four fit larger)
+  btns.querySelectorAll('button').forEach(b => { const sml = b.dataset.k === 'sp' || b.classList.contains('tgrab'), bd = sml ? d * SMALL : d; Object.assign(b.style, { width: bd + 'px', height: bd + 'px', justifySelf: 'center', paddingBottom: Math.round(bd * 0.2) + 'px' }); b.style.fontSize = Math.round(bd * (b.classList.contains('tgrab') ? (game.lang === 'ja' ? 0.28 : 0.26) : 0.42)) + 'px'; const sm = b.querySelector('small'); if (sm) Object.assign(sm.style, { fontSize: lh + 'px', top: 'auto', bottom: Math.round(bd * 0.14) + 'px', marginTop: '0' }); });
   const ps = Math.max(36, Math.min(48, size * 0.36));
   Object.assign(pause.style, side ? { left: (vw - ins.r - side / 2 - ps / 2) + 'px', top: (ins.t + vh0 - vh + 14) + 'px', width: ps + 'px', height: ps + 'px', right: 'auto', fontSize: Math.round(ps * 0.38) + 'px' }
     : (() => { const r = stageEl.getBoundingClientRect(); return { left: (r.right - ps - 10) + 'px', top: (r.top + r.height * 0.2) + 'px', width: ps + 'px', height: ps + 'px', right: 'auto', fontSize: Math.round(ps * 0.38) + 'px' }; })());
