@@ -308,7 +308,7 @@ ul.sents li::marker{color:var(--cc)}
 td small .ln{display:block;margin-top:3px}/* touch controls for phones and tablets: see-through, out of the way of the action */
 .touch{position:absolute;inset:0;pointer-events:none;z-index:6;user-select:none;-webkit-user-select:none}
 .touch[hidden]{display:none}
-.touch.viewonly .tpad,.touch.viewonly .tbtns{display:none} /* (watching samples or CPU vs CPU: only the pause button) */
+.touch.viewonly .tpad,.touch.viewonly .tbtns,.touch.viewonly .tdpad,.touch.viewonly .tmode{display:none} /* (watching samples or CPU vs CPU: only the pause button) */
 body.mobile .touch{position:fixed;inset:0;z-index:20} /* (moved beside the game panel on phones: see layoutTouch) */
 .tpad{pointer-events:auto;position:absolute;left:2.5%;bottom:5%;width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.06),rgba(255,255,255,.14));border:2px solid rgba(255,255,255,.32);touch-action:none;box-shadow:0 0 18px rgba(0,0,0,.25) inset}
 .tknob{position:absolute;left:50%;top:50%;width:38%;height:38%;margin:-19% 0 0 -19%;border-radius:50%;background:rgba(255,255,255,.32);border:2px solid rgba(255,255,255,.55);box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .05s}
@@ -554,6 +554,70 @@ body.mobile .selscr .selok,body.mobile .selscr .selright .go.big{min-height:0;he
 .selright .go.big{background:#2f6fe0;box-shadow:none;border-radius:6px;font-size:1.5cqw}
 .selright .go.big.waiting{box-shadow:none}
 
+/* 1.7.9: no blue text highlight on the game; the stick/arrows switch; compact fighter info on small screens */
+.stage,.stage *,.touch,.tutpanel,.tutpanel *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.stage input,.stage textarea,.tutpanel input{-webkit-user-select:text;user-select:text}
+canvas{-webkit-user-select:none;user-select:none;outline:none}
+.tdpad{pointer-events:auto;position:absolute;display:grid;grid-template:1fr 1fr 1fr/1fr 1fr 1fr;gap:4%;touch-action:none}
+.tdpad[hidden]{display:none}
+.tdpad button{border-radius:14px;background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.4);color:rgba(255,255,255,.9);font-size:clamp(12px,2.4cqw,22px);padding:0;touch-action:none}
+.tdpad button.on{background:rgba(255,255,255,.42);transform:scale(.94)}
+.tdpad .du{grid-area:1/2}.tdpad .dl{grid-area:2/1}.tdpad .dr{grid-area:2/3}.tdpad .dd{grid-area:3/2}
+.tmode{pointer-events:auto;position:absolute;border-radius:8px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.75);padding:0;touch-action:none}
+.tmode.btn{background:rgba(120,170,255,.35)}
+.tpad[hidden]{display:none}
+@media (max-height:520px),(max-width:760px){
+  .selinfo{width:24cqw;padding:.6cqw .9cqw;border-radius:8px;font-size:clamp(7px,1.05cqw,10px);line-height:1.25}
+  .selinfo .sih b{font-size:clamp(9px,1.5cqw,14px)}
+  .selinfo .sih small{display:none}
+  .selinfo p{margin:0 0 .2cqw;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .selinfo .spw{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+
+/* tutorial: course list on the left, the live stage on the right */
+.tutpanel{position:absolute;left:0;top:0;bottom:0;width:37.5%;z-index:8;display:flex;flex-direction:column;gap:.8cqw;padding:1.2cqw;background:#0e0c22;border-right:1px solid rgba(255,255,255,.14);color:#fff;font:600 clamp(9px,1.35cqw,15px)/1.35 var(--body);box-sizing:border-box;min-height:0}
+.tuthead{display:flex;align-items:center;gap:.8cqw}
+.tuttitle{font:400 clamp(10px,1.5cqw,16px) var(--hud);letter-spacing:.14em;flex:1;text-align:center;opacity:.9}
+.tutchar{display:flex;align-items:center;gap:.4cqw;font-weight:700}
+.tutpanel .ghost.sm{padding:.3em .7em;font-size:inherit;min-height:0}
+.tutlist{flex:1 1 40%;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:3px;padding-right:3px;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
+.tutitem{display:flex;align-items:center;gap:.8cqw;text-align:left;background:transparent;border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:6px;padding:.45cqw .8cqw;font:inherit;cursor:pointer;flex:none}
+.tutitem:hover{background:rgba(255,255,255,.07)}
+.tutitem.on{background:rgba(232,88,122,.22);border-color:#e8587a}
+.tutitem b{flex:1;font-weight:700}
+.tutitem i{font-style:normal;color:#7ff0a8;min-width:1em}
+.tn{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:50%;background:rgba(255,255,255,.14);font:700 .9em var(--body)}
+.tutitem.on .tn{background:#e8587a}
+.tutdetail{flex:1 1 52%;min-height:0;overflow-y:auto;border-top:1px solid rgba(255,255,255,.14);padding-top:.8cqw;display:flex;flex-direction:column;gap:.6cqw;touch-action:pan-y;scrollbar-width:thin}
+.tutdh{display:flex;align-items:center;gap:.8cqw;font-size:1.15em}
+.tutsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4cqw}
+.tutsteps li{display:flex;gap:.8cqw;align-items:baseline}
+.tutsteps .tk{flex:none;min-width:5.5em;color:#ffd27a;font-weight:700}
+.tutpanel kbd{display:inline-block;min-width:1.5em;text-align:center;padding:0 .35em;border:1px solid rgba(255,255,255,.4);border-bottom-width:2px;border-radius:4px;background:rgba(255,255,255,.08);font:700 .95em var(--body);color:#fff}
+.tutmode{display:flex;gap:.5cqw;flex-wrap:wrap}
+.tutmode button{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:6px;padding:.35cqw .9cqw;font:700 inherit/1.2 var(--body);cursor:pointer}
+.tutmode button.on{background:#2f6fe0;border-color:#2f6fe0}
+.tutgoals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3cqw}
+.tutgoals li{display:flex;gap:.6cqw;opacity:.75}
+.tutgoals li.ok{opacity:1;color:#7ff0a8}
+.tutgoals li span{width:1.2em;flex:none}
+.tuthint{opacity:.7;font-size:.95em}
+@media (max-height:520px){.tutchar{display:none}.tuttitle{white-space:nowrap;text-align:left}}
+/* 1.7.9: one flat, small, letter-spaced button style on every menu (pause, result, online, news, settings, header) and one heading style */
+.overlay .go,.overlay .ghost,.pill{font-family:var(--body);font-weight:700;letter-spacing:.1em;border-radius:6px;text-transform:uppercase}
+.overlay .go{font-size:clamp(11px,1.5cqw,15px);padding:.75em 1.8em;background:#e8587a;color:#fff;box-shadow:none;border:1px solid #e8587a;text-shadow:none}
+.overlay .go:active{transform:none;filter:brightness(.92);box-shadow:none}
+.overlay .ghost{font-size:clamp(11px,1.45cqw,14px);border-width:1px;border-color:rgba(255,255,255,.34);padding:.7em 1.4em}
+.overlay .ghost:hover,.overlay .ghost:focus-visible{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.75)}
+.overlay .go.big{border-radius:6px}
+.panel .logo.sm{font-size:clamp(14px,2.2cqw,24px);letter-spacing:.24em;text-shadow:none;margin-bottom:clamp(6px,1.2cqw,14px);opacity:.92}
+.pmenu{gap:clamp(5px,.9cqw,9px)}
+.pmenu .go,.pmenu .ghost{width:min(300px,70%);margin-inline:auto}
+.pill{font-size:12px;padding:6px 12px;letter-spacing:.06em}
+.pill[data-diff]{text-transform:none}
+.drawer .pill,.drawer button{border-radius:6px}
+.pmrow .ghost{padding:.7em .8em;font-size:clamp(10px,1.25cqw,13px);width:auto}
+
 </style>
   </head>
   <body>
@@ -616,6 +680,10 @@ body.mobile .selscr .selok,body.mobile .selscr .selright .go.big{min-height:0;he
             ><span class="ar al">◀</span><span class="ar arr">▶</span>
             <div class="tknob" id="tknob"></div>
           </div>
+          <div class="tdpad" id="tdpad" hidden>
+            <button data-d="up" class="du">▲</button><button data-d="left" class="dl">◀</button><button data-d="right" class="dr">▶</button><button data-d="down" class="dd">▼</button>
+          </div>
+          <button class="tmode" id="tmode" aria-label="Switch stick / buttons">⇄</button>
           <div class="tbtns" id="tbtns">
             <button data-k="lp">U<small>Light P</small></button
             ><button data-k="hp">I<small>Heavy P</small></button
@@ -13823,8 +13891,20 @@ function battleCam() {
   CAM.mx = clamp(CAM.mx, W / 2 / z - PAD, W - W / 2 / z + PAD); CAM.my = clamp(CAM.my, H / 2 / z, H - H / 2 / z);
   return CAM;
 }
+let TUTON = false; // the tutorial draws the stage into the right part of the screen (the course list takes the left)
+const TUT_S = 0.62;
+function baseT() { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); if (TUTON) { ctx.translate(W * (1 - TUT_S), H * (1 - TUT_S) / 2); ctx.scale(TUT_S, TUT_S); } }
 function render() {
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (game.tutorial && game.mode === 'fight') {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#0a0918'; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.beginPath(); ctx.rect(W * (1 - TUT_S), H * (1 - TUT_S) / 2, W * TUT_S, H * TUT_S); ctx.clip(); TUTON = true;
+    try { renderCore(); } finally { TUTON = false; ctx.restore(); }
+    return;
+  }
+  renderCore();
+}
+function renderCore() {
+  baseT();
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   ctx.clearRect(0, 0, W, H);
   if (game.mode === 'opening') { renderOpening(); return; }
@@ -13835,7 +13915,7 @@ function render() {
   if (!MENU_MODE() && fighters.length >= 2) drawWalls(); // (past either end of the stage the camera shows a stone wall, so it is plain where the stage stops)
   if (MENU_MODE() || !fighters.length) { drawPreview(); ctx.restore(); return; }
   if (game.superFlash) drawSuperFX(false);
-  { ctx.save(); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); drawHUD(); ctx.restore(); } // (the bars are drawn behind the fighters: one who jumps up passes in front of them)
+  { ctx.save(); baseT(); drawHUD(); ctx.restore(); } // (the bars are drawn behind the fighters: one who jumps up passes in front of them)
   const held = tweenFighters(RENDER_ALPHA); // (drawn in between the last two game steps: smooth on any screen)
   const behind = t => t === 'clone' || t === 'decoy' || t === 'guardShadow';
   try {
@@ -24713,6 +24793,12 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '新しいキャラ選択画面（CPU対戦・トレーニング・CPU対CPU・コンボ見本・オンライン共通）：左上に「戻る」、中央にキャラのボタン、左右に拡大したキャラ、左下・右下にキャラの説明（戦い方2文＋パワーアップ）。自分→相手の順に選んでOKを押します。キャラは左右の枠からはみ出さず、ボタンに重なりません。',
       '試合中のポーズから「メニューへ」「キャラ変更」を選ぶと、タイトルではなくキャラ選択画面に戻ります。',
       'オンライン：同じ画面で、自分のキャラをOKで確定すると、右側にランダムマッチ・ルーム作成・ルーム一覧が出ます（確定前は灰色のまま）。',
+      'メインメニューに「チュートリアル」を追加：番号付きの講座一覧（移動・ガード・通常技・必殺技・つかみ・コンボなど13講座、スクロール可）を左に、右の画面で「お手本」（自動再生）と「試す」（自分で操作、達成項目にチェック）を切り替えられます。ページは切り替わらず、全キャラ共通の基本を練習できます',
+      'キャラ選択画面のキャラが、ゲーム本物の技（通常技・必殺技）をランダムに繰り出すように',
+      'キャラ選択の説明ボックスを小さな画面向けにコンパクト化',
+      'スマホ：左の操作を「スティック」と「十字ボタン」で切り替えられるスイッチを追加（パッドの上の小さなボタン、押し間違えにくい位置）',
+      '画面の文字や画像が青く選択されてしまう現象を防止',
+      'すべてのメニュー（一時停止・リザルト・オンライン・設定・上部ボタン）のボタンと文字を、小さく平らなデザインに統一',
       '当たり判定をアニメーションに合わせ直しました：槍・ドンの牙と鼻・ガルの爪と牙・ソラの突進が、実際に描かれている攻撃部位の位置だけに判定を持ちます（スーパーを除く）。',
       'ウルのサンプルコンボを作り直し：全て途中で相手が立たない本物の連続技（打ち上げ・空中追撃・バウンド・ガルの飛びかかりで締め）に差し替え、最後まで通ることを確認しました。',
       'ウルが転がるとき、ドン・ガル・ソラまで一緒に回らないように修正しました。',
@@ -25635,6 +25721,7 @@ function bindOverlay() {
     else if (d.act === 'moves') { drawerTab = game.p1Char; openDrawer(true, 'moves'); } // the selected fighter's full move list
     else if (d.act === 'skipop') { initAudio(); try { localStorage.setItem('sq-opening', '1'); } catch (x) {} showMenu(); }
     else if (d.act === 'rematch') startMatch(false, game.watch);
+    else if (d.act === 'tutorial') tutStart();
     else if (d.act === 'watch') showSelect('watch');
     else if (d.act === 'demo') showSelect('demo');
     else if (d.act === 'punish') { if (d.who) game.p1Char = d.who; game.demoSet = 'punish'; startMatch(true, false, true); }
@@ -25667,7 +25754,7 @@ function syncBar() { // on a phone the training / sample bar sits ABOVE the game
 }
 function updateTbar() {
   dbar.hidden = !(game.mode === 'fight' && game.demo);
-  tbar.hidden = !(game.mode === 'fight' && game.training && !game.demo);
+  tbar.hidden = !(game.mode === 'fight' && game.training && !game.demo && !game.tutorial);
   syncBar();
   tbar.querySelector('[data-t="dummy"]').textContent = L(`Dummy: ${DUMMY_LABEL[game.dummyMode]} (T)`, `ダミー：${DUMMY_LABEL[game.dummyMode]} (T)`);
   tbar.querySelector('[data-t="mp"]').textContent = L(`MP refill: ${game.mpFull ? 'on' : 'off'} (M)`, `MP回復：${game.mpFull ? 'オン' : 'オフ'} (M)`);
@@ -25771,6 +25858,7 @@ function showMenu() { // the title screen: the modes in one centred column, ever
       ${B('start', 'VS CPU', 'CPU対戦', 'p1')}
       ${B('online', 'ONLINE', 'オンライン対戦', 'p2')}
       ${B('training', 'TRAINING', 'トレーニング')}
+      ${B('tutorial', 'TUTORIAL', 'チュートリアル')}
       ${B('demo', 'COMBO SAMPLES', 'コンボ見本')}
       ${B('watch', 'CPU VS CPU', 'CPU対CPU')}
       ${B('settings', 'SETTINGS', '設定')}
@@ -25887,6 +25975,7 @@ window.addEventListener('keydown', e => {
     else if (e.code === 'Escape') backToSelect();
   } else if (game.mode === 'fight') {
     const menuOpen = game.paused || game.netMenu;
+    if (game.tutorial) { if (e.code === 'Escape') { e.preventDefault(); tutExit(); return; } if (e.code === 'KeyR') { e.preventDefault(); tutLoad(TUT.c, TUT.mode); return; } if (e.code === 'Tab') { e.preventDefault(); return; } }
     if (e.code === 'Escape') { e.preventDefault(); if (!drawer.hidden) openDrawer(false); else if (NET.on) netMenu(!game.netMenu); else togglePause(); }
     else if (menuOpen && ['ArrowUp', 'ArrowDown', 'KeyW', 'KeyS', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) { e.preventDefault(); menuMove(e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'ArrowLeft' || (e.code === 'Tab' && e.shiftKey) ? -1 : 1); }
     else if (e.code === 'Enter') { e.preventDefault(); if (menuOpen) { const b = ov.contains(document.activeElement) && document.activeElement.tagName === 'BUTTON' ? document.activeElement : ov.querySelector('.go'); if (b) b.click(); } else if (!NET.on) togglePause(); }
@@ -26047,6 +26136,16 @@ function vKey(code, down) { window.dispatchEvent(new KeyboardEvent(down ? 'keydo
     knob.style.transform = `translate(${(d ? dx / d : 0) * k * R * 0.62}px,${(d ? dy / d : 0) * k * R * 0.62}px)`;
     const nx = d ? dx / d : 0, ny = d ? dy / d : 0, on = k > dz;
     setDir('left', on && nx < -0.38); setDir('right', on && nx > 0.38); setDir('up', on && ny < -0.45); setDir('down', on && ny > 0.45); }; // 8 directions, with a dead zone in the middle
+  // stick or arrow buttons (the small switch sits above the pad, away from where the thumb plays)
+  const dpad = document.getElementById('tdpad'), tmode = document.getElementById('tmode');
+  let dmode = false; try { dmode = localStorage.getItem('sq-pad') === 'btn'; } catch (e) {}
+  const applyPad = () => { pad.hidden = dmode; dpad.hidden = !dmode; tmode.classList.toggle('btn', dmode); tmode.title = dmode ? 'Stick' : 'Buttons'; };
+  window.padRefresh = applyPad;
+  tmode.addEventListener('pointerdown', e => { e.preventDefault(); end(); for (const d in held) setDir(d, false); dmode = !dmode; try { localStorage.setItem('sq-pad', dmode ? 'btn' : 'stick'); } catch (er) {} applyPad(); layoutTouch(); });
+  for (const b of dpad.querySelectorAll('button')) { const d = b.dataset.d;
+    b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('on'); setDir(d, true); });
+    for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, () => { if (b.classList.contains('on')) { b.classList.remove('on'); setDir(d, false); } });
+    b.addEventListener('contextmenu', e => e.preventDefault()); }
   const end = () => { pid = null; knob.style.transform = ''; for (const d in held) setDir(d, false); };
   pad.addEventListener('pointerdown', e => { e.preventDefault(); pid = e.pointerId; pad.setPointerCapture(pid); move(e); });
   pad.addEventListener('pointermove', e => { if (e.pointerId === pid) move(e); });
@@ -26057,6 +26156,7 @@ function vKey(code, down) { window.dispatchEvent(new KeyboardEvent(down ? 'keydo
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, () => { if (b.classList.contains('on')) { b.classList.remove('on'); for (const c of codes()) vKey(c, false); } });
     b.addEventListener('contextmenu', e => e.preventDefault()); }
   document.getElementById('tpause').addEventListener('pointerdown', e => { e.preventDefault(); vKey('Escape', true); vKey('Escape', false); });
+  applyPad();
   touchUI.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); // no scrolling or zooming while playing
 })();
 // phones held sideways: the pad and the buttons sit in panels beside the game (not over it), big, in the lower middle of
@@ -26075,12 +26175,14 @@ function layoutTouch() {
   const menuView = game.mode === 'menu' || game.mode === 'online' || game.mode === 'select'; // (the title screen and the online lobby have no touch controls: the game screen takes the whole phone)
   const side = !menuView && usable / vh >= 1.9 ? Math.min(usable * 0.21, Math.max((usable - vh * 16 / 9) / 2, usable * 0.17)) : 0; // width of each side panel: only on phones wider than the game (most are ~19.5:9); a 16:9 screen keeps the controls over the game
   stageEl.style.width = (side ? usable - side * 2 : Math.min(usable, vh * 16 / 9)) + 'px';
-  const pad = document.getElementById('tpad'), btns = document.getElementById('tbtns'), pause = document.getElementById('tpause');
+  const pad = document.getElementById('tpad'), btns = document.getElementById('tbtns'), pause = document.getElementById('tpause'), dpad = document.getElementById('tdpad'), tmode = document.getElementById('tmode');
   let size, padL, btnL, top, bw, btnT; // (the buttons: 2 × 3, U I / J K / O GRAB, a small label under each — taller than the pad)
   const dia = w => w * 0.44, lab = w => Math.max(8, Math.round(dia(w) * 0.22)), tall = w => 3 * dia(w) + 3 * (lab(w) + 6) + 2 * 4; // (button width, label size, the whole block's height)
   if (side) { size = Math.min(side - 14, vh * 0.42); padL = ins.l + (side - size) / 2; top = (vh0 - vh) + vh * 0.62 - size / 2; bw = Math.min(side - 8, size * 1.15); while (tall(bw) > vh - 106 && bw > 60) bw -= 4; btnL = vw - ins.r - side + (side - bw) / 2; btnT = (vh0 - vh) + Math.min(vh - 40 - tall(bw), Math.max(66, vh * 0.62 - tall(bw) / 2)); } // (40 px clear at the bottom: the training bar)
   else { const r = stageEl.getBoundingClientRect(); size = Math.min(r.width * 0.19, r.height * 0.36); padL = r.left + r.width * 0.025; top = r.bottom - r.height * 0.05 - size; bw = size * 0.85; btnL = r.right - r.width * 0.025 - bw; btnT = r.bottom - r.height * 0.05 - tall(bw); }
   Object.assign(pad.style, { left: padL + 'px', top: top + 'px', width: size + 'px', height: size + 'px', right: 'auto', bottom: 'auto' });
+  Object.assign(dpad.style, { left: padL + 'px', top: top + 'px', width: size + 'px', height: size + 'px' }); // (the arrow buttons take the stick's place)
+  const ms = Math.max(26, Math.min(36, size * 0.24)); Object.assign(tmode.style, { left: (padL + size / 2 - ms / 2) + 'px', top: Math.max((vh0 - vh) + 6, top - ms - 10) + 'px', width: ms + 'px', height: ms + 'px', fontSize: Math.round(ms * 0.5) + 'px' }); // (the switch: above the pad, small, far from the thumb)
   const d = dia(bw), lh = lab(bw);
   Object.assign(btns.style, { left: btnL + 'px', top: btnT + 'px', width: bw + 'px', height: 'auto', right: 'auto', bottom: 'auto', columnGap: (bw - 2 * d) + 'px', rowGap: (lh + 10) + 'px', paddingBottom: (lh + 6) + 'px', gridAutoRows: d + 'px' });
   btns.querySelectorAll('button').forEach(b => { b.style.fontSize = Math.round(d * (b.classList.contains('tgrab') ? 0.24 : 0.42)) + 'px'; const sm = b.querySelector('small'); if (sm) sm.style.fontSize = lh + 'px'; });
@@ -26243,6 +26345,40 @@ function selStepChar(d) { // the arrow keys: left / right one fighter, up / down
 function backToSelect() { const k = game.demo ? 'demo' : game.training ? 'training' : game.watch ? 'watch' : 'cpu'; showSelect(k, 'p1'); }
 // the zoomed fighters on both sides of the stage. Each is fitted into its own side column (never over the buttons in the middle): the zoom comes from his drawn width and height
 const SEL_EXT = { ninja: [43, 61, 128], brawler: [43, 69, 149], staff: [34, 166, 165], psychic: [37, 46, 242], paladin: [54, 117, 211], kappa: [32, 73, 99], gunman: [35, 34, 163], salary: [36, 42, 144], alchemist: [60, 60, 146], kagu: [45, 38, 144], mirai: [32, 43, 134], tamer: [85, 114, 199] }; // [left, right, height] at 1× facing right (measured)
+// the fighters on the select screen throw real attacks at random (the game's own moves and animation, not a loop of poses)
+const SELPV = {};
+const SELPV_INP = [{ btn: 'lp' }, { btn: 'hp' }, { btn: 'lk' }, { btn: 'hk' }, { btn: 'lp', down: true }, { btn: 'hp', down: true }, { btn: 'lk', down: true }, { btn: 'hk', down: true },
+  ...['lp', 'hp', 'lk', 'hk'].flatMap(b => [{ btn: b, ff: true }, { btn: b, bb: true }, { btn: b, bf: true }])];
+function selpvPick(P) { // a random normal or technique of this fighter, as the game would start it
+  const f = P.f, o = P.o, nine = SELPV_INP.slice();
+  for (let n = 0; n < 12; n++) {
+    const inp = nine[Math.floor(Math.random() * nine.length)];
+    try {
+      let mv = null;
+      if (inp.ff || inp.bb || inp.bf) { const sid = resolveSpecial(f, o, { ...EMPTY, ...inp, tap: 0 }); mv = sid && specialMove(sid); }
+      else mv = normalMove(f.ch, inp.btn[1] === 'p' ? 'p' : 'k', STR[inp.btn[0]], inp.down ? 'c' : 's');
+      if (mv && !mv.super && mv.startup < 90 && !mv.air && !mv.grab && (mv.startup + (mv.active || 0) + (mv.recovery || 0)) < 150) return mv;
+    } catch (e) {}
+  }
+  return null;
+}
+function selpvPose(key, side, fc, now) {
+  let P = SELPV[side];
+  if (!P || P.key !== key) {
+    const f = makeFighter(key, 0, { read: () => EMPTY, consume() {} }), o = makeFighter(key === 'brawler' ? 'ninja' : 'brawler', 1, { read: () => EMPTY, consume() {} });
+    try { resetFighter(f); resetFighter(o); f.x = 300; o.x = 450; f.facing = 1; o.facing = -1; } catch (e) {}
+    P = SELPV[side] = { key, f, o, mv: null, wait: 50 + Math.random() * 40, last: now, acc: 0, blend: 0, from: null };
+  }
+  const f = P.f; f.facing = 1; P.acc += Math.min(80, now - P.last); P.last = now;
+  while (P.acc >= 1000 / 60) { P.acc -= 1000 / 60;
+    if (!P.mv) { if (--P.wait <= 0) { const mv = selpvPick(P); if (mv) { P.mv = mv; f.move = mv; f.mf = 0; f.pre = 0; f.state = 'attack'; f.prevPose = { ...(f.pose || POSES.idle) }; f.hitConnected = false; } else P.wait = 40; } }
+    else { f.mf++; const mv = P.mv; if (f.mf > (mv.startup || 0) + (mv.active || 0) + Math.min(30, mv.recovery || 0)) { P.from = { ...f.pose }; P.blend = 10; P.mv = null; f.move = null; f.state = 'stand'; f.animDX = 0; P.wait = 55 + Math.random() * 70; } }
+    if (P.mv) { try { updatePose(f); } catch (e) { P.mv = null; f.move = null; f.state = 'stand'; P.wait = 60; } } else if (P.blend > 0) P.blend--;
+  }
+  if (P.mv && f.pose) return { pose: f.pose, dx: (f.animDX || 0) * fc };
+  const idle = idlePose(globalT * 0.04 + (fc < 0 ? 1.7 : 0), key);
+  return { pose: P.blend > 0 && P.from ? lerpPose(idle, P.from, P.blend / 10) : idle, dx: 0 };
+}
 function drawSelectPreview() {
   const online = game.mode === 'online', two = !online && SEL_TWO[game.selKind], p1 = game.p1Char, p2 = game.p2Char, mirror = two && p2 === p1, GY = 352;
   const one = (key, x0, x1, fc, on, alt) => {
@@ -26251,13 +26387,136 @@ function drawSelectPreview() {
     ctx.translate(x, GY); ctx.scale(Z, Z); ctx.translate(-x, -GROUND);
     const g = ctx.createRadialGradient(x, GROUND, 4, x, GROUND, 120); g.addColorStop(0, `rgba(${CHARS[key].auraCol},${on ? 0.55 : 0.25})`); g.addColorStop(1, `rgba(${CHARS[key].auraCol},0)`);
     ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, GROUND, 120, 28, 0, 0, Math.PI * 2); ctx.fill();
-    const p = idlePose(globalT * 0.04 + (fc < 0 ? 1.7 : 0), key); drawShadow(x, 0, CHARS[key].scale);
-    opPose(key, p, x, GROUND, fc, { aura: on, alpha: on ? 1 : 0.55, alt });
+    const pv = selpvPose(key, fc > 0 ? 0 : 1, fc, performance.now()); drawShadow(x, 0, CHARS[key].scale);
+    opPose(key, pv.pose, x + pv.dx, GROUND, fc, { aura: on, alpha: on ? 1 : 0.55, alt });
     ctx.restore();
   };
   const st = online ? 'p1' : game.selStep;
   one(p1, 6, 264, 1, st === 'p1', false);
   if (two) one(p2, W - 264, W - 6, -1, st === 'p2', mirror);
+}
+
+</script>
+<script>
+'use strict';
+/* ================= Tutorial (1.7.9) =================
+   A list of numbered courses on the left; the right side of the screen is the live stage. Preview plays the course by itself (a scripted fighter, looping),
+   Try gives you the controls on the same stage, with the goals of the course ticking off as you do them. Nothing changes page: pick another course any time. */
+const TUT_KEYS = { A: 'KeyA', D: 'KeyD', W: 'KeyW', S: 'KeyS', U: 'KeyU', I: 'KeyI', J: 'KeyJ', K: 'KeyK', O: 'KeyO', L: 'KeyL' };
+const tcomboSteps = (key, pick) => { const L2 = (typeof DEMOS !== 'undefined' && DEMOS[key]) || []; const d = pick(L2) || L2[0]; return d ? { steps: d.steps, ax: d.ax, bx: d.bx, meter: d.aMeter } : null; };
+const TUT_COURSES = [
+  { t: ['Move and jump', '移動とジャンプ'], steps: [['A D', 'Walk left and right.', '左右に歩く。'], ['W', 'Jump. Hold A or D with it to jump sideways.', 'ジャンプ。A・Dと同時に押すと横へ跳ぶ。']], script: [[10, 50, { h: 1 }], [70, 50, { h: -1 }], [140, 1, { up: true }], [215, 1, { up: true, h: 1 }]], len: 290, gap: 300,
+    goals: [['walk', ['Walk about 100 px', '歩いて移動する'], (f, o, T) => Math.abs(f.x - T.x0) > 100], ['jump', ['Jump', 'ジャンプする'], (f) => f.y > 30]] },
+  { t: ['Dash and back-step', 'ダッシュとバックステップ'], steps: [['D D', 'Tap forward twice: a quick dash toward them.', '前を2回素早く押す：相手へのダッシュ。'], ['A A', 'Tap back twice: a back-step away from them.', '後ろを2回素早く押す：後ろへ下がる。']], script: [[10, 1, { dashTap: 1 }], [70, 1, { dashTap: -1 }], [130, 1, { dashTap: 1 }], [190, 1, { dashTap: -1 }]], len: 260, gap: 220,
+    goals: [['dash', ['Dash forward', 'ダッシュする'], (f) => f.state === 'dash'], ['bdash', ['Back-step', 'バックステップする'], (f) => f.state === 'bdash']] },
+  { t: ['Guarding', 'ガード'], steps: [['A', 'Hold back (away from them) to guard a standing attack.', '相手と反対（後ろ）を押し続けると、立ち攻撃をガード。'], ['S + A', 'Hold down and back to guard low attacks.', '下＋後ろで、下段攻撃をガード。']], script: [[30, 85, { h: -1 }], [135, 85, { h: -1, down: true }]], dsc: [[45, { btn: 'hp' }], [150, { btn: 'lk', down: true }]], dper: 280, len: 280, gap: 100,
+    goals: [['guard', ['Guard an attack', '攻撃をガードする'], (f) => f.state === 'blockstun']] },
+  { t: ['Standing attacks', '立ち攻撃'], steps: [['U', 'Light punch: quick and safe.', '弱パンチ：速くて安全。'], ['I', 'Heavy punch: slower, stronger, pushes them away.', '強パンチ：遅いが強く、相手を押し返す。'], ['J', 'Low kick: the fastest button.', '下段キック：最速のボタン。'], ['K', 'Mid kick: long reach.', '中段キック：リーチが長い。']], script: [[20, 1, { btn: 'lp' }], [80, 1, { btn: 'hp' }], [150, 1, { btn: 'lk' }], [220, 1, { btn: 'hk' }]], len: 300, gap: 90,
+    goals: [['U', ['Press U', 'Uを押す'], (f, o, T) => T.k.has('KeyU')], ['I', ['Press I', 'Iを押す'], (f, o, T) => T.k.has('KeyI')], ['J', ['Press J', 'Jを押す'], (f, o, T) => T.k.has('KeyJ')], ['K', ['Press K', 'Kを押す'], (f, o, T) => T.k.has('KeyK')]] },
+  { t: ['Crouching attacks', 'しゃがみ攻撃'], steps: [['S + U I J K', 'Hold down and press an attack. Crouching attacks have their own moves, and ↓ + I launches them.', '下を押しながら攻撃。しゃがみ攻撃は別の技で、↓＋Iは相手を打ち上げる。']], script: [[20, 1, { btn: 'lp', down: true }], [80, 1, { btn: 'lk', down: true }], [150, 1, { btn: 'hk', down: true }], [220, 1, { btn: 'hp', down: true }]], len: 310, gap: 90,
+    goals: [['dn', ['Attack while holding S', 'Sを押しながら攻撃する'], (f, o, T) => T.crouchAtk], ['launch', ['Launch them with S + I', 'S＋Iで打ち上げる'], (f, o) => o.state === 'knock']] },
+  { t: ['Air attacks', '空中攻撃'], steps: [['W', 'Jump, then press an attack button in the air.', 'ジャンプして、空中で攻撃ボタン。'], ['U I J K', 'Each air attack is different: some hit down, some far in front.', '空中攻撃は技ごとに違い、下や遠くに強いものがある。']], script: [[10, 1, { up: true, h: 1 }], [26, 1, { btn: 'lp' }], [100, 1, { up: true, h: 1 }], [116, 1, { btn: 'hk' }]], len: 220, gap: 130,
+    goals: [['air', ['Attack in the air', '空中で攻撃する'], (f) => f.state === 'attack' && f.y > 10]] },
+  { t: ['Strings', '連続攻撃（連携）'], steps: [['U → I', 'Press the next button right after the first one hits: the moves chain into each other.', '最初の技が当たったらすぐ次のボタン：技がつながる。']], steps2: () => [{ key: 'U', when: 'start', inp: { btn: 'lp' } }, { key: 'I', when: 'chain', inp: { btn: 'hp' } }], len: 200, gap: 90,
+    goals: [['chain', ['Land a 2-hit string', '2発の連携を当てる'], () => game.combo && game.combo.n >= 2]] },
+  { t: ['Special moves', '必殺技（コマンド技）'], steps: [['D D + U/I/J/K', 'Forward, forward + a button.', '前・前＋ボタン。'], ['A A + U/I/J/K', 'Back, back + a button.', '後ろ・後ろ＋ボタン。'], ['A D + U/I/J/K', 'Back, then forward + a button.', '後ろ→前＋ボタン。']], steps2: () => [{ key: '→→', when: 'start', inp: { btn: 'hp', ff: true } }, { key: '←←', when: 'start', inp: { btn: 'lp', bb: true } }, { key: '←→', when: 'start', inp: { btn: 'lp', bf: true } }, { key: '→→K', when: 'start', inp: { btn: 'hk', ff: true } }], len: 330, gap: 200,
+    goals: [['sp', ['Do a special move', '必殺技を出す'], (f) => f.state === 'attack' && f.move && !f.move.normal]] },
+  { t: ['Grab', 'つかみ'], steps: [['U + I  (or L)', 'Press both punches together up close: a grab. Guarding does not stop it.', 'パンチ2つ同時押し（またはL）：つかみ。ガードされない。']], steps2: () => [{ key: 'U+I', when: 'start', inp: { btn: 'lp', grab: true } }], len: 140, gap: 60,
+    goals: [['grab', ['Try a grab (U + I or L) up close', '近づいてつかむ（U＋IかL）'], (f, o, T) => T.k.has('KeyL') || (T.k.has('KeyU') && T.k.has('KeyI'))]] },
+  { t: ['Launch and juggle', '打ち上げと空中コンボ'], steps: [['S + I', 'Launch them with the crouching heavy punch.', 'しゃがみ強パンチで打ち上げる。'], ['W + attack', 'Jump and keep hitting them while they are in the air.', 'ジャンプして、空中の相手に追撃。']], combo: l => l[7], len: 400,
+    goals: [['j3', ['Launch them and land a 3-hit combo', '打ち上げて3ヒットのコンボを当てる'], () => game.combo && game.combo.n >= 3]] },
+  { t: ['Bounce', 'バウンド'], steps: [['(air) A A + K', 'In the air, back + back + K slams them down: a bounce in a combo.', '空中で 後ろ・後ろ＋K：地面に叩きつけてバウンドさせる（コンボ中）。']], combo: l => l[8], len: 460,
+    goals: [['j4', ['Land a combo of 4 or more hits ending in the slam', '空中でたたきつけて4ヒット以上のコンボを当てる'], () => game.combo && game.combo.n >= 4]] },
+  { t: ['Power-up', 'パワーアップ'], steps: [['O  (P + K)', 'Spend 1 bar of MP to power up for a while: your moves get stronger and change (what changes depends on the fighter).', 'MPを1本使って一定時間パワーアップ。技が強くなり、変化する。キャラごとに違う。']], script: [[20, 1, { btn: 'hp', sup: true }]], len: 320, gap: 200, meter: 300,
+    goals: [['pw', ['Power up (O)', 'パワーアップする（O）'], (f, o, T) => T.k.has('KeyO')]] },
+  { t: ['Super moves', '超必殺技'], steps: [['A A + O', 'Lv2 super: 2 bars of MP.', 'Lv2超必殺：MP2本。'], ['D D + O', 'Lv3 super: 3 bars of MP.', 'Lv3超必殺：MP3本。'], ['', 'Use them to finish a combo for big damage.', 'コンボの締めに使うと大ダメージ。']], steps2: () => [{ key: '←←+O', when: 'start', inp: { btn: 'hp', sup: true, bb: true } }], len: 320, gap: 110, meter: 300,
+    goals: [['sup', ['Do a super (A A + O or D D + O)', '超必殺技を出す（A A+O か D D+O）'], (f, o, T) => T.sup]] },
+];
+const TUT = { c: 0, mode: 'preview', t: 0, k: new Set(), done: {}, x0: 0, crouchAtk: false, sup: false, ok: {} };
+try { TUT.done = JSON.parse(localStorage.getItem('sq-tut') || '{}') || {}; } catch (e) { TUT.done = {}; }
+class TutCtrl { // the scripted fighter of the preview
+  constructor() { this.st = null; }
+  reset() { this.st = null; }
+  read(f, frame, o) {
+    const c = TUT_COURSES[TUT.c], out = { h: 0, down: false, up: false, btn: null, sup: false, ff: false, bb: false, tap: 0, charge: false };
+    const st2 = c.steps2 ? c.steps2() : c.combo ? (TUT.cs || (TUT.cs = tcomboSteps(f.key, c.combo))) : null;
+    if (st2) { const steps = Array.isArray(st2) ? st2 : st2.steps; this.st = this.st || { i: 0, t: 0 }; return comboStep(f, o, steps, this.st, out); }
+    for (const [s, d, inp] of c.script) if (TUT.t >= s && TUT.t < s + d) { Object.assign(out, inp); if (inp.btn && TUT.t !== s) out.btn = null; if (inp.dashTap && TUT.t !== s) out.dashTap = 0; if (inp.up && TUT.t !== s) out.up = false; }
+    return out;
+  }
+}
+class TutDummy extends Dummy { // the partner: still, guarding or attacking on a loop, as the course needs
+  read(f, frame, o) {
+    const c = TUT_COURSES[TUT.c];
+    if (c.dsc) { const t = TUT.t % (c.dper || 200); for (const [s, inp] of c.dsc) if (t === s) return { h: 0, down: false, up: false, btn: null, sup: false, ff: false, bb: false, charge: false, ...inp }; }
+    return super.read(f, frame, o);
+  }
+}
+function tutPlace() { // positions, health, MP for the start of a course (or a loop of the preview)
+  const c = TUT_COURSES[TUT.c], [a, b] = fighters; resetPositions();
+  let ax = 330, bx = 330 + (c.gap || 120);
+  if (c.combo || c.steps2 && !c.gap) { const cs = TUT.cs || (TUT.cs = c.combo ? tcomboSteps(a.key, c.combo) : null); if (cs) { ax = cs.ax; bx = cs.bx; } }
+  a.x = ax; b.x = bx; a.facing = 1; b.facing = -1; a.hp = b.hp = 1000; a.meter = c.meter || 300; b.meter = 0; a.kAwake = 0; projs.length = 0; fighters.forEach(updatePose);
+  TUT.t = 0; TUT.x0 = a.x; if (a.ctrl.reset) a.ctrl.reset(); game.combo = null; game.camSnap = true;
+}
+function tutLoad(i, mode) { // (the page stays: the same screen, a new course or the other mode)
+  initAudio(); TUT.c = i; TUT.mode = mode || TUT.mode; TUT.cs = null; TUT.k = new Set(); TUT.crouchAtk = false; TUT.sup = false; TUT.ok = {};
+  const p1 = 'brawler', p2 = 'ninja', c = TUT_COURSES[i]; // (the basics are the same for everyone: one practice fighter, not per character)
+  game.liteM = p1 === p2; game.demo = false; game.training = true; game.watch = false; game.tutorial = true; game.demoUpto = null;
+  fighters = [makeFighter(p1, 0, TUT.mode === 'preview' ? new TutCtrl() : new Human(MAPS.p1)), makeFighter(p2, 1, new TutDummy())];
+  game.mode = 'fight'; game.paused = false; game.dummyMode = 'stand'; game.mpFull = true; game.showHitboxes = false;
+  updateTbar(); ov.hidden = true; ov.innerHTML = '';
+  startRound(1); game.phase = 'fight'; game.phaseT = 0; game.timer = 99 * 60; tutPlace(); pressed.clear(); keys.clear();
+  tutRender();
+}
+function tutPre() { // before each game step: the preview's clock and loop, the Try goals
+  const [a, b] = fighters; if (game.phase !== 'fight') { game.phase = 'fight'; } game.timer = 99 * 60; a.hp = Math.max(a.hp, 200); b.hp = Math.max(b.hp, 200);
+  TUT.t++; const c = TUT_COURSES[TUT.c];
+  if (TUT.mode === 'preview') {
+    const steps = a.ctrl && a.ctrl.st, n = c.steps2 ? c.steps2().length : (TUT.cs ? TUT.cs.steps.length : 0);
+    const settled = a.state !== 'attack' && !projs.length && ['stand', 'crouch', 'guard', 'down', 'getup', 'recover'].includes(b.state);
+    if (steps) { TUT.idle = (steps.i >= n && settled) ? (TUT.idle || 0) + 1 : 0; if (TUT.idle > 50 || TUT.t > 520) { TUT.idle = 0; tutPlace(); } }
+    else if (TUT.t > c.len) tutPlace();
+    return;
+  }
+  if (!TUT.ok) TUT.ok = {};
+  for (const code of pressed) TUT.k.add(code);
+  if (keys.has('KeyS') && ['KeyU', 'KeyI', 'KeyJ', 'KeyK'].some(k => pressed.has(k))) TUT.crouchAtk = true;
+  if (game.superFlash) TUT.sup = true;
+  let changed = false;
+  for (const [id, , test] of c.goals) if (!TUT.ok[id]) { let r = false; try { r = !!test(a, b, TUT); } catch (e) {} if (r) { TUT.ok[id] = true; changed = true; } }
+  if (changed) { tutRefreshGoals(); if (c.goals.every(g => TUT.ok[g[0]]) && !TUT.done[TUT.c]) { TUT.done[TUT.c] = 1; try { localStorage.setItem('sq-tut', JSON.stringify(TUT.done)); } catch (e) {} sfx('select'); tutRender(); } }
+  if (c.dsc && TUT.t > 4000) TUT.t = 0;
+}
+{ const base = tick; tick = function () { if (game.tutorial && game.mode === 'fight' && !game.paused) { if (!(game.freeze > 0) || TUT.mode === 'try') tutPre(); } return base.apply(this, arguments); }; }
+{ const bs = startMatch; startMatch = function () { tutHide(); game.tutorial = false; return bs.apply(this, arguments); }; }
+{ const sl = setLang; setLang = function () { const r = sl.apply(this, arguments); if (game.tutorial) tutRender(); return r; }; }
+function tutHide() { const p = document.getElementById('tutPanel'); if (p) p.remove(); }
+function tutStart() { game.tutorial = true; tutLoad(TUT.c || 0, 'preview'); }
+function tutExit() { tutHide(); game.tutorial = false; fighters.length = 0; showMenu(); }
+function tutRefreshGoals() {
+  const c = TUT_COURSES[TUT.c], el = document.getElementById('tutGoals'); if (!el) return;
+  el.innerHTML = c.goals.map(g => `<li class="${TUT.ok[g[0]] ? 'ok' : ''}"><span>${TUT.ok[g[0]] ? '✓' : '○'}</span>${L(g[1][0], g[1][1])}</li>`).join('');
+}
+const tutKbd = s => s.split(' ').map(x => /^[+/→←()]|^or$/.test(x) ? x : x ? `<kbd>${x}</kbd>` : '').join(' ');
+function tutRender() {
+  let p = document.getElementById('tutPanel');
+  if (!p) { p = document.createElement('div'); p.id = 'tutPanel'; p.className = 'tutpanel'; (ov.parentNode || document.body).appendChild(p); }
+  const c = TUT_COURSES[TUT.c], prev = p.querySelector('.tutlist'), sc = prev ? prev.scrollTop : 0;
+  p.innerHTML = `<div class="tuthead"><button class="ghost sm" data-tut="back">${L('‹ Back', '‹ 戻る')}</button><div class="tuttitle">${L('TUTORIAL', 'チュートリアル')}</div><div class="tutchar">${L('Basics for everyone', '全キャラ共通の基本')}</div></div>
+    <div class="tutlist" role="list">${TUT_COURSES.map((x, i) => `<button class="tutitem ${i === TUT.c ? 'on' : ''} ${TUT.done[i] ? 'done' : ''}" data-tutc="${i}"><span class="tn">${i + 1}</span><b>${L(x.t[0], x.t[1])}</b><i>${TUT.done[i] ? '✓' : ''}</i></button>`).join('')}</div>
+    <div class="tutdetail"><div class="tutdh"><span class="tn">${TUT.c + 1}</span><b>${L(c.t[0], c.t[1])}</b></div>
+      <ul class="tutsteps">${c.steps.map(s => `<li>${s[0] ? `<span class="tk">${tutKbd(s[0])}</span>` : ''}<span>${L(s[1], s[2])}</span></li>`).join('')}</ul>
+      <div class="tutmode"><button class="${TUT.mode === 'preview' ? 'on' : ''}" data-tut="preview">${L('▶ Preview', '▶ お手本')}</button><button class="${TUT.mode === 'try' ? 'on' : ''}" data-tut="try">${L('✋ Try it', '✋ 試す')}</button><button data-tut="restart">${L('↺ Restart (R)', '↺ やり直し (R)')}</button></div>
+      ${TUT.mode === 'try' ? `<ul class="tutgoals" id="tutGoals"></ul>` : `<div class="tuthint">${L('Watching the demo. Press “Try it” to play it yourself on the right.', 'お手本を再生中。「試す」で右の画面で自分で操作できます。')}</div>`}
+    </div>`;
+  p.querySelector('.tutlist').scrollTop = sc;
+  p.querySelectorAll('[data-tutc]').forEach(b => b.addEventListener('click', () => { initAudio(); sfx('select'); tutLoad(+b.dataset.tutc, TUT.mode); b.blur(); }));
+  p.querySelectorAll('[data-tut]').forEach(b => b.addEventListener('click', () => { initAudio(); sfx('select'); const a = b.dataset.tut;
+    if (a === 'back') tutExit(); else if (a === 'preview' || a === 'try') tutLoad(TUT.c, a); else if (a === 'restart') tutLoad(TUT.c, TUT.mode);
+    b.blur(); }));
+  if (TUT.mode === 'try') tutRefreshGoals();
+  const on = p.querySelector('.tutitem.on'); if (on && !prev) on.scrollIntoView({ block: 'nearest' });
 }
 
 </script>

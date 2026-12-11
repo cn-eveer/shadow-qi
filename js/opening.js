@@ -549,8 +549,20 @@ function battleCam() {
   CAM.mx = clamp(CAM.mx, W / 2 / z - PAD, W - W / 2 / z + PAD); CAM.my = clamp(CAM.my, H / 2 / z, H - H / 2 / z);
   return CAM;
 }
+let TUTON = false; // the tutorial draws the stage into the right part of the screen (the course list takes the left)
+const TUT_S = 0.62;
+function baseT() { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); if (TUTON) { ctx.translate(W * (1 - TUT_S), H * (1 - TUT_S) / 2); ctx.scale(TUT_S, TUT_S); } }
 function render() {
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (game.tutorial && game.mode === 'fight') {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#0a0918'; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.beginPath(); ctx.rect(W * (1 - TUT_S), H * (1 - TUT_S) / 2, W * TUT_S, H * TUT_S); ctx.clip(); TUTON = true;
+    try { renderCore(); } finally { TUTON = false; ctx.restore(); }
+    return;
+  }
+  renderCore();
+}
+function renderCore() {
+  baseT();
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   ctx.clearRect(0, 0, W, H);
   if (game.mode === 'opening') { renderOpening(); return; }
@@ -561,7 +573,7 @@ function render() {
   if (!MENU_MODE() && fighters.length >= 2) drawWalls(); // (past either end of the stage the camera shows a stone wall, so it is plain where the stage stops)
   if (MENU_MODE() || !fighters.length) { drawPreview(); ctx.restore(); return; }
   if (game.superFlash) drawSuperFX(false);
-  { ctx.save(); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); drawHUD(); ctx.restore(); } // (the bars are drawn behind the fighters: one who jumps up passes in front of them)
+  { ctx.save(); baseT(); drawHUD(); ctx.restore(); } // (the bars are drawn behind the fighters: one who jumps up passes in front of them)
   const held = tweenFighters(RENDER_ALPHA); // (drawn in between the last two game steps: smooth on any screen)
   const behind = t => t === 'clone' || t === 'decoy' || t === 'guardShadow';
   try {

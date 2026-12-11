@@ -71,6 +71,40 @@ function selStepChar(d) { // the arrow keys: left / right one fighter, up / down
 function backToSelect() { const k = game.demo ? 'demo' : game.training ? 'training' : game.watch ? 'watch' : 'cpu'; showSelect(k, 'p1'); }
 // the zoomed fighters on both sides of the stage. Each is fitted into its own side column (never over the buttons in the middle): the zoom comes from his drawn width and height
 const SEL_EXT = { ninja: [43, 61, 128], brawler: [43, 69, 149], staff: [34, 166, 165], psychic: [37, 46, 242], paladin: [54, 117, 211], kappa: [32, 73, 99], gunman: [35, 34, 163], salary: [36, 42, 144], alchemist: [60, 60, 146], kagu: [45, 38, 144], mirai: [32, 43, 134], tamer: [85, 114, 199] }; // [left, right, height] at 1× facing right (measured)
+// the fighters on the select screen throw real attacks at random (the game's own moves and animation, not a loop of poses)
+const SELPV = {};
+const SELPV_INP = [{ btn: 'lp' }, { btn: 'hp' }, { btn: 'lk' }, { btn: 'hk' }, { btn: 'lp', down: true }, { btn: 'hp', down: true }, { btn: 'lk', down: true }, { btn: 'hk', down: true },
+  ...['lp', 'hp', 'lk', 'hk'].flatMap(b => [{ btn: b, ff: true }, { btn: b, bb: true }, { btn: b, bf: true }])];
+function selpvPick(P) { // a random normal or technique of this fighter, as the game would start it
+  const f = P.f, o = P.o, nine = SELPV_INP.slice();
+  for (let n = 0; n < 12; n++) {
+    const inp = nine[Math.floor(Math.random() * nine.length)];
+    try {
+      let mv = null;
+      if (inp.ff || inp.bb || inp.bf) { const sid = resolveSpecial(f, o, { ...EMPTY, ...inp, tap: 0 }); mv = sid && specialMove(sid); }
+      else mv = normalMove(f.ch, inp.btn[1] === 'p' ? 'p' : 'k', STR[inp.btn[0]], inp.down ? 'c' : 's');
+      if (mv && !mv.super && mv.startup < 90 && !mv.air && !mv.grab && (mv.startup + (mv.active || 0) + (mv.recovery || 0)) < 150) return mv;
+    } catch (e) {}
+  }
+  return null;
+}
+function selpvPose(key, side, fc, now) {
+  let P = SELPV[side];
+  if (!P || P.key !== key) {
+    const f = makeFighter(key, 0, { read: () => EMPTY, consume() {} }), o = makeFighter(key === 'brawler' ? 'ninja' : 'brawler', 1, { read: () => EMPTY, consume() {} });
+    try { resetFighter(f); resetFighter(o); f.x = 300; o.x = 450; f.facing = 1; o.facing = -1; } catch (e) {}
+    P = SELPV[side] = { key, f, o, mv: null, wait: 50 + Math.random() * 40, last: now, acc: 0, blend: 0, from: null };
+  }
+  const f = P.f; f.facing = 1; P.acc += Math.min(80, now - P.last); P.last = now;
+  while (P.acc >= 1000 / 60) { P.acc -= 1000 / 60;
+    if (!P.mv) { if (--P.wait <= 0) { const mv = selpvPick(P); if (mv) { P.mv = mv; f.move = mv; f.mf = 0; f.pre = 0; f.state = 'attack'; f.prevPose = { ...(f.pose || POSES.idle) }; f.hitConnected = false; } else P.wait = 40; } }
+    else { f.mf++; const mv = P.mv; if (f.mf > (mv.startup || 0) + (mv.active || 0) + Math.min(30, mv.recovery || 0)) { P.from = { ...f.pose }; P.blend = 10; P.mv = null; f.move = null; f.state = 'stand'; f.animDX = 0; P.wait = 55 + Math.random() * 70; } }
+    if (P.mv) { try { updatePose(f); } catch (e) { P.mv = null; f.move = null; f.state = 'stand'; P.wait = 60; } } else if (P.blend > 0) P.blend--;
+  }
+  if (P.mv && f.pose) return { pose: f.pose, dx: (f.animDX || 0) * fc };
+  const idle = idlePose(globalT * 0.04 + (fc < 0 ? 1.7 : 0), key);
+  return { pose: P.blend > 0 && P.from ? lerpPose(idle, P.from, P.blend / 10) : idle, dx: 0 };
+}
 function drawSelectPreview() {
   const online = game.mode === 'online', two = !online && SEL_TWO[game.selKind], p1 = game.p1Char, p2 = game.p2Char, mirror = two && p2 === p1, GY = 352;
   const one = (key, x0, x1, fc, on, alt) => {
@@ -79,8 +113,8 @@ function drawSelectPreview() {
     ctx.translate(x, GY); ctx.scale(Z, Z); ctx.translate(-x, -GROUND);
     const g = ctx.createRadialGradient(x, GROUND, 4, x, GROUND, 120); g.addColorStop(0, `rgba(${CHARS[key].auraCol},${on ? 0.55 : 0.25})`); g.addColorStop(1, `rgba(${CHARS[key].auraCol},0)`);
     ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, GROUND, 120, 28, 0, 0, Math.PI * 2); ctx.fill();
-    const p = idlePose(globalT * 0.04 + (fc < 0 ? 1.7 : 0), key); drawShadow(x, 0, CHARS[key].scale);
-    opPose(key, p, x, GROUND, fc, { aura: on, alpha: on ? 1 : 0.55, alt });
+    const pv = selpvPose(key, fc > 0 ? 0 : 1, fc, performance.now()); drawShadow(x, 0, CHARS[key].scale);
+    opPose(key, pv.pose, x + pv.dx, GROUND, fc, { aura: on, alpha: on ? 1 : 0.55, alt });
     ctx.restore();
   };
   const st = online ? 'p1' : game.selStep;

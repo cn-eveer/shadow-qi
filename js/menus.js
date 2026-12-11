@@ -13,6 +13,7 @@ function bindOverlay() {
     else if (d.act === 'moves') { drawerTab = game.p1Char; openDrawer(true, 'moves'); } // the selected fighter's full move list
     else if (d.act === 'skipop') { initAudio(); try { localStorage.setItem('sq-opening', '1'); } catch (x) {} showMenu(); }
     else if (d.act === 'rematch') startMatch(false, game.watch);
+    else if (d.act === 'tutorial') tutStart();
     else if (d.act === 'watch') showSelect('watch');
     else if (d.act === 'demo') showSelect('demo');
     else if (d.act === 'punish') { if (d.who) game.p1Char = d.who; game.demoSet = 'punish'; startMatch(true, false, true); }
@@ -45,7 +46,7 @@ function syncBar() { // on a phone the training / sample bar sits ABOVE the game
 }
 function updateTbar() {
   dbar.hidden = !(game.mode === 'fight' && game.demo);
-  tbar.hidden = !(game.mode === 'fight' && game.training && !game.demo);
+  tbar.hidden = !(game.mode === 'fight' && game.training && !game.demo && !game.tutorial);
   syncBar();
   tbar.querySelector('[data-t="dummy"]').textContent = L(`Dummy: ${DUMMY_LABEL[game.dummyMode]} (T)`, `ダミー：${DUMMY_LABEL[game.dummyMode]} (T)`);
   tbar.querySelector('[data-t="mp"]').textContent = L(`MP refill: ${game.mpFull ? 'on' : 'off'} (M)`, `MP回復：${game.mpFull ? 'オン' : 'オフ'} (M)`);
@@ -149,6 +150,7 @@ function showMenu() { // the title screen: the modes in one centred column, ever
       ${B('start', 'VS CPU', 'CPU対戦', 'p1')}
       ${B('online', 'ONLINE', 'オンライン対戦', 'p2')}
       ${B('training', 'TRAINING', 'トレーニング')}
+      ${B('tutorial', 'TUTORIAL', 'チュートリアル')}
       ${B('demo', 'COMBO SAMPLES', 'コンボ見本')}
       ${B('watch', 'CPU VS CPU', 'CPU対CPU')}
       ${B('settings', 'SETTINGS', '設定')}
@@ -265,6 +267,7 @@ window.addEventListener('keydown', e => {
     else if (e.code === 'Escape') backToSelect();
   } else if (game.mode === 'fight') {
     const menuOpen = game.paused || game.netMenu;
+    if (game.tutorial) { if (e.code === 'Escape') { e.preventDefault(); tutExit(); return; } if (e.code === 'KeyR') { e.preventDefault(); tutLoad(TUT.c, TUT.mode); return; } if (e.code === 'Tab') { e.preventDefault(); return; } }
     if (e.code === 'Escape') { e.preventDefault(); if (!drawer.hidden) openDrawer(false); else if (NET.on) netMenu(!game.netMenu); else togglePause(); }
     else if (menuOpen && ['ArrowUp', 'ArrowDown', 'KeyW', 'KeyS', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) { e.preventDefault(); menuMove(e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'ArrowLeft' || (e.code === 'Tab' && e.shiftKey) ? -1 : 1); }
     else if (e.code === 'Enter') { e.preventDefault(); if (menuOpen) { const b = ov.contains(document.activeElement) && document.activeElement.tagName === 'BUTTON' ? document.activeElement : ov.querySelector('.go'); if (b) b.click(); } else if (!NET.on) togglePause(); }
@@ -425,6 +428,16 @@ function vKey(code, down) { window.dispatchEvent(new KeyboardEvent(down ? 'keydo
     knob.style.transform = `translate(${(d ? dx / d : 0) * k * R * 0.62}px,${(d ? dy / d : 0) * k * R * 0.62}px)`;
     const nx = d ? dx / d : 0, ny = d ? dy / d : 0, on = k > dz;
     setDir('left', on && nx < -0.38); setDir('right', on && nx > 0.38); setDir('up', on && ny < -0.45); setDir('down', on && ny > 0.45); }; // 8 directions, with a dead zone in the middle
+  // stick or arrow buttons (the small switch sits above the pad, away from where the thumb plays)
+  const dpad = document.getElementById('tdpad'), tmode = document.getElementById('tmode');
+  let dmode = false; try { dmode = localStorage.getItem('sq-pad') === 'btn'; } catch (e) {}
+  const applyPad = () => { pad.hidden = dmode; dpad.hidden = !dmode; tmode.classList.toggle('btn', dmode); tmode.title = dmode ? 'Stick' : 'Buttons'; };
+  window.padRefresh = applyPad;
+  tmode.addEventListener('pointerdown', e => { e.preventDefault(); end(); for (const d in held) setDir(d, false); dmode = !dmode; try { localStorage.setItem('sq-pad', dmode ? 'btn' : 'stick'); } catch (er) {} applyPad(); layoutTouch(); });
+  for (const b of dpad.querySelectorAll('button')) { const d = b.dataset.d;
+    b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('on'); setDir(d, true); });
+    for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, () => { if (b.classList.contains('on')) { b.classList.remove('on'); setDir(d, false); } });
+    b.addEventListener('contextmenu', e => e.preventDefault()); }
   const end = () => { pid = null; knob.style.transform = ''; for (const d in held) setDir(d, false); };
   pad.addEventListener('pointerdown', e => { e.preventDefault(); pid = e.pointerId; pad.setPointerCapture(pid); move(e); });
   pad.addEventListener('pointermove', e => { if (e.pointerId === pid) move(e); });
@@ -435,6 +448,7 @@ function vKey(code, down) { window.dispatchEvent(new KeyboardEvent(down ? 'keydo
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, () => { if (b.classList.contains('on')) { b.classList.remove('on'); for (const c of codes()) vKey(c, false); } });
     b.addEventListener('contextmenu', e => e.preventDefault()); }
   document.getElementById('tpause').addEventListener('pointerdown', e => { e.preventDefault(); vKey('Escape', true); vKey('Escape', false); });
+  applyPad();
   touchUI.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); // no scrolling or zooming while playing
 })();
 // phones held sideways: the pad and the buttons sit in panels beside the game (not over it), big, in the lower middle of
@@ -453,12 +467,14 @@ function layoutTouch() {
   const menuView = game.mode === 'menu' || game.mode === 'online' || game.mode === 'select'; // (the title screen and the online lobby have no touch controls: the game screen takes the whole phone)
   const side = !menuView && usable / vh >= 1.9 ? Math.min(usable * 0.21, Math.max((usable - vh * 16 / 9) / 2, usable * 0.17)) : 0; // width of each side panel: only on phones wider than the game (most are ~19.5:9); a 16:9 screen keeps the controls over the game
   stageEl.style.width = (side ? usable - side * 2 : Math.min(usable, vh * 16 / 9)) + 'px';
-  const pad = document.getElementById('tpad'), btns = document.getElementById('tbtns'), pause = document.getElementById('tpause');
+  const pad = document.getElementById('tpad'), btns = document.getElementById('tbtns'), pause = document.getElementById('tpause'), dpad = document.getElementById('tdpad'), tmode = document.getElementById('tmode');
   let size, padL, btnL, top, bw, btnT; // (the buttons: 2 × 3, U I / J K / O GRAB, a small label under each — taller than the pad)
   const dia = w => w * 0.44, lab = w => Math.max(8, Math.round(dia(w) * 0.22)), tall = w => 3 * dia(w) + 3 * (lab(w) + 6) + 2 * 4; // (button width, label size, the whole block's height)
   if (side) { size = Math.min(side - 14, vh * 0.42); padL = ins.l + (side - size) / 2; top = (vh0 - vh) + vh * 0.62 - size / 2; bw = Math.min(side - 8, size * 1.15); while (tall(bw) > vh - 106 && bw > 60) bw -= 4; btnL = vw - ins.r - side + (side - bw) / 2; btnT = (vh0 - vh) + Math.min(vh - 40 - tall(bw), Math.max(66, vh * 0.62 - tall(bw) / 2)); } // (40 px clear at the bottom: the training bar)
   else { const r = stageEl.getBoundingClientRect(); size = Math.min(r.width * 0.19, r.height * 0.36); padL = r.left + r.width * 0.025; top = r.bottom - r.height * 0.05 - size; bw = size * 0.85; btnL = r.right - r.width * 0.025 - bw; btnT = r.bottom - r.height * 0.05 - tall(bw); }
   Object.assign(pad.style, { left: padL + 'px', top: top + 'px', width: size + 'px', height: size + 'px', right: 'auto', bottom: 'auto' });
+  Object.assign(dpad.style, { left: padL + 'px', top: top + 'px', width: size + 'px', height: size + 'px' }); // (the arrow buttons take the stick's place)
+  const ms = Math.max(26, Math.min(36, size * 0.24)); Object.assign(tmode.style, { left: (padL + size / 2 - ms / 2) + 'px', top: Math.max((vh0 - vh) + 6, top - ms - 10) + 'px', width: ms + 'px', height: ms + 'px', fontSize: Math.round(ms * 0.5) + 'px' }); // (the switch: above the pad, small, far from the thumb)
   const d = dia(bw), lh = lab(bw);
   Object.assign(btns.style, { left: btnL + 'px', top: btnT + 'px', width: bw + 'px', height: 'auto', right: 'auto', bottom: 'auto', columnGap: (bw - 2 * d) + 'px', rowGap: (lh + 10) + 'px', paddingBottom: (lh + 6) + 'px', gridAutoRows: d + 'px' });
   btns.querySelectorAll('button').forEach(b => { b.style.fontSize = Math.round(d * (b.classList.contains('tgrab') ? 0.24 : 0.42)) + 'px'; const sm = b.querySelector('small'); if (sm) sm.style.fontSize = lh + 'px'; });
