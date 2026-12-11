@@ -429,7 +429,8 @@ const JUG_ATTACKS_MAX = 7; // attacks a juggle can take before a new lift or bou
 const JUG_HOLD = 2, JUG_FLOAT = 22; // an ordinary juggle hit doesn't raise them: it barely pushes them up, and they hang (light gravity) for a moment
 const STUN_DECAY_AFTER = 6; // hits in a combo before ground hit-stun starts to shrink
 const COMBO_DECAY = 0.08, COMBO_DECAY_TECH = 0.1, COMBO_FLOOR = 0.25, COMBO_FLOOR_TECH = 0.2; // each hit after the second in a combo does 8% less (10% for techniques), down to a quarter (a fifth for techniques)
-const AFTER_TWO_RISES = 1.0; // hits after the second lift or bounce do their normal damage
+const AFTER_TWO_RISES = 1.0; // (kept for old references)
+const RISE_MULT = [1, 0.94, 0.86, 0.78, 0.7]; // 1.7.7: every lift or bounce the combo has used so far cuts the damage of what follows (none 100%, one 94%, two 86%, three 78%, four 70%)
 // 1.7.2: damage follows the move's recovery — the longer he is stuck after it, the harder it hits (0F: x0.55 ... 20F: x1.05 ... 24F and more: x1.15 of the move's own damage), then +25% (Lyra +40%); the supers keep theirs
 const CMD_DMG = { base: 0.55, per: 0.025, max: 1.15, all: 1.25, psychic: 1.4, kappa: 1.25 * 0.9 * 0.9, gunman: 1.25 * 0.9 * 0.9, brawler: 1.25 * 0.9 }; // (all: +25% for everyone, Lyra +40% instead; Tetsu -10% of that, Kappa and Jesse -10% twice)
 const cmdMul = (a, h) => { if ((h && h.superHit) || (a && a.move && a.move.super)) return 1; const m = a && a.move, rec = m && m.recovery != null ? Math.max(0, Math.min(60, m.recovery - 1)) : 10; return Math.min(CMD_DMG.max, CMD_DMG.base + CMD_DMG.per * rec) * (a && CMD_DMG[a.key] || CMD_DMG.all); };
@@ -656,6 +657,7 @@ function applyHit(a, d, h, side, hb, hu) {
   const comboScale = d.combo > 1 && a.serial !== d.comboSerial && !h.fullDmg ? clamp(0.6 + frames / 120, 0.65, 0.95) : 1; // (a few big, separate heavy techniques keep it all)
   let dmg = Math.max(1, Math.round(h.dmg * scale * riseScale * comboScale * (tech ? (airTech ? AIR_TECH : TECH_DMG) : 1) * (h.bounce && h.launch ? BOUNCE_DMG : 1) * (d.ch.takeMul || 1) * (d.state === 'gbreak' ? GBREAK_DMG : 1))); // (takeMul: a form that's harder to hurt — Hohen fused with his golem)
   if (a.ch.dmgFn) dmg = a.ch.dmgFn(a, d, h, dmg); // (a fighter's own damage rule: Kuro's frame data page)
+  { const rm = RISE_MULT[Math.min((d.rises || '').length, RISE_MULT.length - 1)]; if (rm < 1 && dmg > 0) dmg = Math.max(1, Math.round(dmg * rm)); } // (1.7.7: the more lifts and bounces the combo has used, the less every following blow does)
   dmg = Math.max(1, Math.round(dmg * cmdMul(a, h)));
   if (h.noDmg) dmg = 0; // (a blow that only catches them — the devil's Hell Chain drags them in, it doesn't hurt)
   if (d.extendBonus && !isSup) { dmg += d.extendBonus; d.extendBonus = 0; popText(d.x, GROUND - d.y - 175, L('EXTENDED +', '追撃ボーナス +') + EXTEND_BONUS, '255,225,140'); } // (the second lift or bounce extends the combo: a one-time bonus)
