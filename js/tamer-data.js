@@ -45,13 +45,14 @@ DEMO_VS.tamer = 'ninja';
     urJump: P(10, 24, 62, -6, 38, 62, -44, 24, -76), urLand: P(28, 20, 58, 0, 36, 58, -30, -26, -66),
 
     // riding poses: he sits on Don's back; the mammoth's and the tiger's moves are answered by what a rider does (lean on the neck, hold the fur, couch the spear)
-    urRLeanW: P(-6, 36, 70, 26, 60, 34, -14, -34, -30), urRLean: P(40, 84, 86, 78, 80, 50, -8, -40, -30),
-    urRRear: P(-22, 56, 104, 46, 98, 30, -10, -36, -20), urRSlam: P(46, 90, 90, 84, 86, 56, -6, -44, -30),
-    urRUpW: P(34, 70, 80, 60, 72, 44, -12, -38, -28), urRUp: P(-14, 130, 130, 120, 124, 30, -10, -34, -20),
-    urRKW: P(10, 100, 118, 60, 80, 34, -10, -34, -24), urRK: P(48, 34, 66, 24, 58, 58, -6, -44, -34),
-    urRdK: P(54, 30, 60, 18, 50, 62, -6, -46, -34),
-    urRChargeW: P(34, 60, 74, 54, 68, 52, -10, -40, -30), urRCharge: P(60, 86, 86, 82, 82, 60, -6, -46, -34),
-    urRGuard: P(-12, 84, 116, 70, 108, 28, 2, -30, -12), urRSweepW: P(26, 70, 90, 56, 80, 44, -10, -36, -26), urRSweep: P(-8, 110, 118, 96, 108, 34, -6, -34, -20),
+    // while Don attacks the rider does nothing: he holds the spear upright in one hand, the other on the fur, and only leans with the motion
+    urRLeanW: P(-8, 118, 150, 46, 86, 34, -14, -34, -30), urRLean: P(26, 118, 150, 46, 86, 50, -8, -40, -30),
+    urRRear: P(-24, 118, 150, 46, 86, 30, -10, -36, -20), urRSlam: P(36, 118, 150, 46, 86, 56, -6, -44, -30),
+    urRUpW: P(30, 118, 150, 46, 86, 44, -12, -38, -28), urRUp: P(-18, 118, 150, 46, 86, 30, -10, -34, -20),
+    urRChargeW: P(36, 118, 150, 46, 86, 52, -10, -40, -30), urRCharge: P(46, 118, 150, 46, 86, 60, -6, -46, -34),
+    urRGuard: P(-6, 118, 150, 46, 86, 28, 2, -30, -12), urRSweepW: P(18, 118, 150, 46, 86, 44, -10, -36, -26), urRSweep: P(-6, 118, 150, 46, 86, 34, -6, -34, -20),
+    // the tiger's blows: he leans over the side and points down at the target
+    urRKW: P(10, 100, 118, 60, 80, 34, -10, -34, -24), urRK: P(48, 34, 66, 24, 58, 58, -6, -44, -34), urRdK: P(54, 30, 60, 18, 50, 62, -6, -46, -34),
     urDashP: P(40, -8, 40, -30, -6, 62, -12, -52, -34), urBDash: P(-12, 60, 118, 42, 108, -6, -30, -40, -6),
   }); }
 
@@ -94,9 +95,9 @@ DEMO_VS.tamer = 'ninja';
   REN('U, I', 'Thrust and Gore', ['Short Thrust', 'Don: Gore']); REN('J, K', 'Butt and Claw', ['Butt Jab', 'Garu: Claw Rake']); REN('I, I', 'Don: Double Gore', ['Don: Gore', 'Don: Return Gore']);
   REN('→ → + U', 'Don: Mammoth Charge', ['Mammoth Charge']); REN('→ → + J', 'Garu: Low Dash Bite', ['Low Dash Bite']); REN('← ← + U', 'Don: Wall Counter', ['Counter Stance', 'Wall Counter']); REN('← ← + J', 'Don: Stomp', ['Stomp']);
   REN('↓ + Punch + Kick', 'Don: Mammoth Tackle', ['Mammoth Tackle']);
-  A('U', [52, 112, 112, 136]); A('J', [44, 92, 92, 116]); A('I', [30, 150, 8, 112]); A('K', [48, 138, 0, 62]); A('↓ + U', [48, 104, 22, 56]); A('↓ + J', [44, 96, 14, 46]); A('↓ + I', [28, 112, 20, 150]); A('↓ + K', [50, 150, 0, 26]);
-  A('U, I', [46, 108, 108, 132], 0); A('U, I', [30, 150, 8, 120], 1); A('J, K', [44, 92, 92, 116], 0); A('J, K', [48, 140, 0, 64], 1); A('I, I', [30, 150, 8, 112], 0); A('I, I', [30, 152, 8, 120], 1);
-  A('→ → + U', [20, 152, 0, 118]); A('← ← + U', [30, 140, 0, 118]); A('← ← + I', [10, 150, 0, 118]); A('← ← + J', [20, 125, 0, 64]); A('↓ + Punch + Kick', [10, 135, 0, 118]); Object.assign(R('→ → + K').hits[0], { a: [20, 160, 0, 75] });
+  A('U', [52, 112, 112, 136]); A('J', [44, 92, 92, 116]); A('I', [40, 160, 8, 112]); A('K', [48, 138, 0, 62]); A('↓ + U', [48, 104, 22, 56]); A('↓ + J', [44, 96, 14, 46]); A('↓ + I', [28, 130, 20, 150]); A('↓ + K', [50, 150, 0, 26]);
+  A('U, I', [46, 108, 108, 132], 0); A('U, I', [40, 160, 8, 120], 1); A('J, K', [44, 92, 92, 116], 0); A('J, K', [48, 140, 0, 64], 1); A('I, I', [40, 160, 8, 112], 0); A('I, I', [40, 162, 8, 120], 1);
+  A('→ → + U', [20, 160, 0, 118]); A('← ← + U', [30, 155, 0, 118]); A('← ← + I', [10, 160, 0, 118]); A('← ← + J', [20, 125, 0, 64]); A('↓ + Punch + Kick', [10, 150, 0, 118]); Object.assign(R('→ → + K').hits[0], { a: [20, 160, 0, 75] });
   for (const r of T) if (/Super|power-up/.test(r.nm) && !/power-up/.test(r.nm)) for (const h of r.hits) if (h.a && h.a[2] >= 40) h.a = [Math.min(h.a[0], 20), h.a[1] + 6, 0, Math.max(h.a[3], 120)];
   SPEC_DATA.tamer = T; }
 
@@ -126,7 +127,7 @@ SPEC_CFG.tamer = {
     '← ← + Punch + Kick': { id: 'urLv2', go: 'dash', goPose: 'urDashW', poses: ['urRCharge', 'urRK', 'urCall', 'urRSlam', 'urSup'], winds: ['urRChargeW', 'urRKW', 'urCallW', 'urRRear', 'urSupW'] },
     '(in air) ← ← + Punch + Kick': { id: 'urLv2Air', go: 'air', air: 'dive', poses: ['urAirI', 'urDive', 'urDive', 'urSup'], winds: ['urAirIW', 'urDive', 'urDive', 'urSupW'] },
     '→ → + Punch + Kick': { id: 'urLv3', go: 'dash', goPose: 'urDashW',
-      poses: ['urRCharge', 'urRLean', 'urRK', 'urU', 'urRK', 'urCall', 'urRSlam', 'urJ', 'urRUp', 'urCall', 'urRSweep', 'urPower'], winds: ['urRChargeW', 'urRLeanW', 'urRKW', 'urUW', 'urRKW', 'urCallW', 'urRRear', 'urJW', 'urRUpW', 'urCallW', 'urRSweepW', 'urSupW'],
+      poses: ['urRCharge', 'urRLean', 'urRK', 'urCall', 'urRK', 'urCall', 'urRSlam', 'urRLean', 'urRUp', 'urCall', 'urRSweep', 'urPower'], winds: ['urRChargeW', 'urRLeanW', 'urRKW', 'urCallW', 'urRKW', 'urCallW', 'urRRear', 'urRLeanW', 'urRUpW', 'urCallW', 'urRSweepW', 'urSupW'],
       hitMoves: [{}, { adv: 14 }, { adv: -10 }, { adv: 16 }, { hop: 20 }, { adv: -14 }, { adv: 18 }, { adv: 10 }, { hop: 30 }, { adv: -12 }, { adv: 16 }, { adv: -20 }] },
     '(in air) → → + Punch + Kick': { id: 'urLv3Air', go: 'air', air: 'float', poses: ['urAirU', 'urAirJ', 'urAirI', 'urAirK', 'urAirU', 'urAirJ', 'urAirI', 'urAirK', 'urAirU', 'urAirJ', 'urAirI', 'urHowl'] },
     '↓ + Punch + Kick': { id: 'urTackle', tackle: true, go: 'dash', goPose: 'urRChargeW', noPage: true, poses: ['urRCharge'], winds: ['urRChargeW'] },

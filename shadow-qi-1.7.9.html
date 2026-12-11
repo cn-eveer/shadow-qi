@@ -16892,13 +16892,14 @@ DEMO_VS.tamer = 'ninja';
     urJump: P(10, 24, 62, -6, 38, 62, -44, 24, -76), urLand: P(28, 20, 58, 0, 36, 58, -30, -26, -66),
 
     // riding poses: he sits on Don's back; the mammoth's and the tiger's moves are answered by what a rider does (lean on the neck, hold the fur, couch the spear)
-    urRLeanW: P(-6, 36, 70, 26, 60, 34, -14, -34, -30), urRLean: P(40, 84, 86, 78, 80, 50, -8, -40, -30),
-    urRRear: P(-22, 56, 104, 46, 98, 30, -10, -36, -20), urRSlam: P(46, 90, 90, 84, 86, 56, -6, -44, -30),
-    urRUpW: P(34, 70, 80, 60, 72, 44, -12, -38, -28), urRUp: P(-14, 130, 130, 120, 124, 30, -10, -34, -20),
-    urRKW: P(10, 100, 118, 60, 80, 34, -10, -34, -24), urRK: P(48, 34, 66, 24, 58, 58, -6, -44, -34),
-    urRdK: P(54, 30, 60, 18, 50, 62, -6, -46, -34),
-    urRChargeW: P(34, 60, 74, 54, 68, 52, -10, -40, -30), urRCharge: P(60, 86, 86, 82, 82, 60, -6, -46, -34),
-    urRGuard: P(-12, 84, 116, 70, 108, 28, 2, -30, -12), urRSweepW: P(26, 70, 90, 56, 80, 44, -10, -36, -26), urRSweep: P(-8, 110, 118, 96, 108, 34, -6, -34, -20),
+    // while Don attacks the rider does nothing: he holds the spear upright in one hand, the other on the fur, and only leans with the motion
+    urRLeanW: P(-8, 118, 150, 46, 86, 34, -14, -34, -30), urRLean: P(26, 118, 150, 46, 86, 50, -8, -40, -30),
+    urRRear: P(-24, 118, 150, 46, 86, 30, -10, -36, -20), urRSlam: P(36, 118, 150, 46, 86, 56, -6, -44, -30),
+    urRUpW: P(30, 118, 150, 46, 86, 44, -12, -38, -28), urRUp: P(-18, 118, 150, 46, 86, 30, -10, -34, -20),
+    urRChargeW: P(36, 118, 150, 46, 86, 52, -10, -40, -30), urRCharge: P(46, 118, 150, 46, 86, 60, -6, -46, -34),
+    urRGuard: P(-6, 118, 150, 46, 86, 28, 2, -30, -12), urRSweepW: P(18, 118, 150, 46, 86, 44, -10, -36, -26), urRSweep: P(-6, 118, 150, 46, 86, 34, -6, -34, -20),
+    // the tiger's blows: he leans over the side and points down at the target
+    urRKW: P(10, 100, 118, 60, 80, 34, -10, -34, -24), urRK: P(48, 34, 66, 24, 58, 58, -6, -44, -34), urRdK: P(54, 30, 60, 18, 50, 62, -6, -46, -34),
     urDashP: P(40, -8, 40, -30, -6, 62, -12, -52, -34), urBDash: P(-12, 60, 118, 42, 108, -6, -30, -40, -6),
   }); }
 
@@ -16941,9 +16942,9 @@ DEMO_VS.tamer = 'ninja';
   REN('U, I', 'Thrust and Gore', ['Short Thrust', 'Don: Gore']); REN('J, K', 'Butt and Claw', ['Butt Jab', 'Garu: Claw Rake']); REN('I, I', 'Don: Double Gore', ['Don: Gore', 'Don: Return Gore']);
   REN('→ → + U', 'Don: Mammoth Charge', ['Mammoth Charge']); REN('→ → + J', 'Garu: Low Dash Bite', ['Low Dash Bite']); REN('← ← + U', 'Don: Wall Counter', ['Counter Stance', 'Wall Counter']); REN('← ← + J', 'Don: Stomp', ['Stomp']);
   REN('↓ + Punch + Kick', 'Don: Mammoth Tackle', ['Mammoth Tackle']);
-  A('U', [52, 112, 112, 136]); A('J', [44, 92, 92, 116]); A('I', [30, 150, 8, 112]); A('K', [48, 138, 0, 62]); A('↓ + U', [48, 104, 22, 56]); A('↓ + J', [44, 96, 14, 46]); A('↓ + I', [28, 112, 20, 150]); A('↓ + K', [50, 150, 0, 26]);
-  A('U, I', [46, 108, 108, 132], 0); A('U, I', [30, 150, 8, 120], 1); A('J, K', [44, 92, 92, 116], 0); A('J, K', [48, 140, 0, 64], 1); A('I, I', [30, 150, 8, 112], 0); A('I, I', [30, 152, 8, 120], 1);
-  A('→ → + U', [20, 152, 0, 118]); A('← ← + U', [30, 140, 0, 118]); A('← ← + I', [10, 150, 0, 118]); A('← ← + J', [20, 125, 0, 64]); A('↓ + Punch + Kick', [10, 135, 0, 118]); Object.assign(R('→ → + K').hits[0], { a: [20, 160, 0, 75] });
+  A('U', [52, 112, 112, 136]); A('J', [44, 92, 92, 116]); A('I', [40, 160, 8, 112]); A('K', [48, 138, 0, 62]); A('↓ + U', [48, 104, 22, 56]); A('↓ + J', [44, 96, 14, 46]); A('↓ + I', [28, 130, 20, 150]); A('↓ + K', [50, 150, 0, 26]);
+  A('U, I', [46, 108, 108, 132], 0); A('U, I', [40, 160, 8, 120], 1); A('J, K', [44, 92, 92, 116], 0); A('J, K', [48, 140, 0, 64], 1); A('I, I', [40, 160, 8, 112], 0); A('I, I', [40, 162, 8, 120], 1);
+  A('→ → + U', [20, 160, 0, 118]); A('← ← + U', [30, 155, 0, 118]); A('← ← + I', [10, 160, 0, 118]); A('← ← + J', [20, 125, 0, 64]); A('↓ + Punch + Kick', [10, 150, 0, 118]); Object.assign(R('→ → + K').hits[0], { a: [20, 160, 0, 75] });
   for (const r of T) if (/Super|power-up/.test(r.nm) && !/power-up/.test(r.nm)) for (const h of r.hits) if (h.a && h.a[2] >= 40) h.a = [Math.min(h.a[0], 20), h.a[1] + 6, 0, Math.max(h.a[3], 120)];
   SPEC_DATA.tamer = T; }
 
@@ -16973,7 +16974,7 @@ SPEC_CFG.tamer = {
     '← ← + Punch + Kick': { id: 'urLv2', go: 'dash', goPose: 'urDashW', poses: ['urRCharge', 'urRK', 'urCall', 'urRSlam', 'urSup'], winds: ['urRChargeW', 'urRKW', 'urCallW', 'urRRear', 'urSupW'] },
     '(in air) ← ← + Punch + Kick': { id: 'urLv2Air', go: 'air', air: 'dive', poses: ['urAirI', 'urDive', 'urDive', 'urSup'], winds: ['urAirIW', 'urDive', 'urDive', 'urSupW'] },
     '→ → + Punch + Kick': { id: 'urLv3', go: 'dash', goPose: 'urDashW',
-      poses: ['urRCharge', 'urRLean', 'urRK', 'urU', 'urRK', 'urCall', 'urRSlam', 'urJ', 'urRUp', 'urCall', 'urRSweep', 'urPower'], winds: ['urRChargeW', 'urRLeanW', 'urRKW', 'urUW', 'urRKW', 'urCallW', 'urRRear', 'urJW', 'urRUpW', 'urCallW', 'urRSweepW', 'urSupW'],
+      poses: ['urRCharge', 'urRLean', 'urRK', 'urCall', 'urRK', 'urCall', 'urRSlam', 'urRLean', 'urRUp', 'urCall', 'urRSweep', 'urPower'], winds: ['urRChargeW', 'urRLeanW', 'urRKW', 'urCallW', 'urRKW', 'urCallW', 'urRRear', 'urRLeanW', 'urRUpW', 'urCallW', 'urRSweepW', 'urSupW'],
       hitMoves: [{}, { adv: 14 }, { adv: -10 }, { adv: 16 }, { hop: 20 }, { adv: -14 }, { adv: 18 }, { adv: 10 }, { hop: 30 }, { adv: -12 }, { adv: 16 }, { adv: -20 }] },
     '(in air) → → + Punch + Kick': { id: 'urLv3Air', go: 'air', air: 'float', poses: ['urAirU', 'urAirJ', 'urAirI', 'urAirK', 'urAirU', 'urAirJ', 'urAirI', 'urAirK', 'urAirU', 'urAirJ', 'urAirI', 'urHowl'] },
     '↓ + Punch + Kick': { id: 'urTackle', tackle: true, go: 'dash', goPose: 'urRChargeW', noPage: true, poses: ['urRCharge'], winds: ['urRChargeW'] },
@@ -17395,7 +17396,7 @@ function urSaber(c, x, fl, k, air, sc, arc) { // Garu, a sabre-toothed tiger (Sm
   ctx.lineWidth = 2.2; for (const [a, b, c2, d] of [[-8, 4, -1, -2], [-9, 8, -2, 3], [-3, 12, 3, 7]]) { ctx.beginPath(); ctx.moveTo(a, b); ctx.quadraticCurveTo((a + c2) / 2, (b + d) / 2 - 2, c2, d); ctx.stroke(); }   // cheek stripes
   ctx.restore(); ctx.restore();
 }
-function urMammoth(c, x, fl, k, sweep, sc, walk, stomp) { // Don, a woolly mammoth: domed skull, shaggy skirt of hair, great curling tusks, a trunk, pillar legs; sweep (0..1) swings the tusks
+function urMammoth(c, x, fl, k, sweep, sc, walk, stomp, lunge, hr, shock) { // Don, a woolly mammoth: domed skull, shaggy skirt of hair, great curling tusks, a trunk, pillar legs; sweep (0..1) swings the tusks
   const t = globalT, s = sc || 1, wk = walk === undefined ? 1 : walk, bob = Math.sin(t * 0.3) * 1.6 * wk, sw = sweep || 0;
   const fur = '#6d4527', furD = '#43281a', furL = '#966239', furX = '#b3834f', ivory = '#f5edd8', ivD = '#cdbf9c', line = '#2a190d';
   ctx.save(); ctx.translate(x, fl); ctx.scale(s, s);
@@ -17412,7 +17413,8 @@ function urMammoth(c, x, fl, k, sweep, sc, walk, stomp) { // Don, a woolly mammo
   ctx.fillStyle = furD; for (let i = 0; i < 14; i++) { const fx = -70 + i * 10.5, h = 14 + ((i * 7) % 5) * 5; ctx.beginPath(); ctx.moveTo(fx, 66); ctx.quadraticCurveTo(fx + 2, 66 - h * 0.6, fx + 3 + (i % 2), 66 - h); ctx.lineTo(fx + 9, 66); ctx.closePath(); ctx.fill(); } // the long hair skirt
   legAt(-22, 1.6, fur, false); legAt(70, 4.7, fur, true);
   ctx.fillStyle = furL; ctx.beginPath(); ctx.ellipse(-16, 140 + bob, 38, 12, -0.08, 0, Math.PI * 2); ctx.fill();                                // the hump
-  // the head and trunk
+  // the head and trunk: the whole head group lunges forward and dips or tosses up (lunge, hr) — Don's attacks are his head and tusks
+  ctx.save(); { const hl = lunge || 0; ctx.translate(60 * hl, -9 * Math.abs(hl)); ctx.translate(60, 100); ctx.rotate(hr || 0); ctx.translate(-60, -100); }
   ctx.fillStyle = fur; ctx.beginPath(); ctx.moveTo(60, 70); ctx.quadraticCurveTo(52, 128, 80, 146 + bob); ctx.quadraticCurveTo(112, 150, 122, 118); ctx.quadraticCurveTo(128, 84, 112, 64); ctx.closePath(); ctx.fill(); ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = furL; ctx.beginPath(); ctx.ellipse(86, 134 + bob, 26, 15, 0.1, 0, Math.PI * 2); ctx.fill();                                    // domed skull
   ctx.fillStyle = furD; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(66 + i * 9, 146 + bob); ctx.lineTo(70 + i * 9, 158 + bob + (i % 2) * 5); ctx.lineTo(74 + i * 9, 145 + bob); ctx.fill(); }    // forelock
@@ -17423,6 +17425,9 @@ function urMammoth(c, x, fl, k, sweep, sc, walk, stomp) { // Don, a woolly mammo
   ctx.strokeStyle = furL; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(66, 118); ctx.quadraticCurveTo(62, 100, 68, 86); ctx.stroke();
   dot([104, 112], 3.8, '#120a06'); dot([105.2, 113.2], 1.3, '#fff'); ctx.strokeStyle = furD; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(98, 120); ctx.quadraticCurveTo(106, 124, 114, 119); ctx.stroke(); // eye and brow
   for (const [dy, w, col] of [[0, 12, ivD], [-1, 9, ivory]]) { const tu = urBez([106, 82 + dy], [138 + sw * 22, 40 + dy], [180 + sw * 34, 46 + dy], [186 + sw * 34, 98 + dy - sw * 8], 16); urTaper(tu, w, 3.2, col); } // the great curling tusk
+  if ((lunge || 0) > 0.3) { const g = lunge; ctx.fillStyle = 'rgba(255,250,235,' + (0.34 * g) + ')'; ctx.beginPath(); ctx.moveTo(100, 112); ctx.lineTo(-10, 96); ctx.lineTo(-10, 58); ctx.lineTo(120, 70); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,' + (0.6 * g) + ')'; ctx.lineWidth = 3; ctx.lineCap = 'round'; for (const [y0, l] of [[120, 70], [96, 90], [74, 80], [52, 60]]) { ctx.beginPath(); ctx.moveTo(40 - l, y0); ctx.lineTo(40, y0); ctx.stroke(); } }   // the speed of the blow
+  ctx.restore();
+  if (shock > 0 && shock < 1) { ctx.strokeStyle = 'rgba(255,240,210,' + (0.55 * (1 - shock)) + ')'; ctx.lineWidth = 5 * (1 - shock) + 1; ctx.beginPath(); ctx.ellipse(52, 4, 24 + shock * 80, 6 + shock * 12, 0, 0, Math.PI * 2); ctx.stroke(); }  // the ground-shock of a stomp
   ctx.restore();
 }
 
@@ -17431,25 +17436,25 @@ let UR_PN = null; const urPoseName = p => { if (!UR_PN) UR_PN = new Map(Object.e
 function urFriendStage(f) { // → { kind, k: 0..1+ (arriving → striking → leaving), d: frames after the blow, mv } or null
   if (f && f.state !== 'attack' && f.y > 6 && f.state !== 'hit' && f.state !== 'ko') return { kind: 'jump', id: '', k: 1, d: 0, mv: {}, su: 1 }; // jumping: Sora carries him
   if (!f || f.state !== 'attack' || !f.move) return null; const mv = f.move, id = mv.id || '';
-  const kind = UR_FRIEND[id] || (mv.tackle || (mv.kSeq && mv.kSeq.tackle) ? 'mammothTackle' : mv.normal && (mv.air || f.y > 6) ? 'eagleAir' : mv.normal && mv.kind === 'k' ? 'saberLow' : mv.normal && mv.kind === 'i' ? 'mammoth' : null); // (U, J: the boy alone · I: Don · K: Garu · in the air: Sora)
+  const kind = UR_FRIEND[id] || (mv.tackle || (mv.kSeq && mv.kSeq.tackle) ? 'mammothTackle' : mv.normal && (mv.air || f.y > 6) ? 'eagleAir' : /Garu:|Claw/.test(mv.label || '') && (mv.normal || mv.inString) ? 'saberLow' : /Don:|Gore/.test(mv.label || '') && (mv.normal || mv.inString) ? 'mammoth' : null); // (U, J: the boy alone · I: Don · K: Garu · in the air: Sora)
   if (!kind) return null;
   const su = Math.max(1, mv.startup || 10), mf = f.mf || 0; return { kind, id, k: mf / su, d: mf - su, mv, su, crouch: !!mv.crouch };
 }
-let UR_SW = 0, UR_LIFT = 0, UR_WALK = 0, UR_STOMP = 0, UR_TILT = 0, UR_EAGLE_BUSY = false, UR_TIGER_BUSY = false, UR_TIGER_ROAR = false;
+let UR_SW = 0, UR_LIFT = 0, UR_WALK = 0, UR_STOMP = 0, UR_TILT = 0, UR_LUNGE = 0, UR_HR = 0, UR_SHOCK = 0, UR_EAGLE_BUSY = false, UR_TIGER_BUSY = false, UR_TIGER_ROAR = false;
 const urEase = q => 1 - Math.pow(1 - Math.min(1, Math.max(0, q)), 3);
 function urLying(J) { return Math.abs(J.sh[0] - J.hip[0]) > Math.abs(J.sh[1] - J.hip[1]) * 2.4; }
 const UR_HIP = 56; // the hip's height over the floor when he stands
 // Don's body language, per move: the head dips and the tusks swing (thrust), the great head is thrown up (uppercut), he rears and slams his forefeet (stomp), runs head-down (charge), sweeps the tusks across the front (sweep), rears to guard (guard)
 function urMountAnim(an, k, d) {
-  const q = urEase(k), r = { tilt: 0, sw: 0, lift: 0, walk: undefined, stomp: 0 }, hit = d > 0, rel = Math.min(1, Math.max(0, d) / 14);
-  if (an === 'thrust') { r.tilt = hit ? 0.06 * (1 - rel) : -0.05 * q; r.sw = hit ? Math.min(1, d / 4) : 0.1 * q; }
-  else if (an === 'upper') { r.tilt = hit ? 0.17 * (1 - rel * 0.8) : -0.13 * q; r.sw = hit ? 1 : 0.2 * q; r.lift = hit ? 6 * (1 - rel) : 0; }
-  else if (an === 'charge') { r.tilt = -0.07; r.sw = 0.55; r.walk = 1; r.lift = Math.abs(Math.sin(globalT * 0.7)) * 3; }
-  else if (an === 'stomp') { r.tilt = hit ? 0.28 * Math.max(0, 1 - d / 3) - 0.05 * Math.min(1, d / 6) * (1 - rel) : 0.28 * q; r.stomp = hit ? 0 : q; r.sw = hit ? 0.5 : 0; }
-  else if (an === 'sweep') { r.tilt = hit ? 0.08 * (1 - rel) : -0.1 * q; r.sw = hit ? Math.min(1, d / 6) : 0.2 * q; }
-  else if (an === 'guard') { r.tilt = 0.18; r.stomp = 0.5; }
-  else if (an === 'counter') { r.tilt = -0.1 * Math.min(1, Math.max(0, d) / 3) + 0.14 * (1 - Math.min(1, k)); r.sw = Math.min(1, Math.max(0, d) / 4); }
-  else if (an === 'herd') { r.tilt = 0.22 * Math.sin(Math.PI * Math.min(1, k / 2)); r.stomp = 0.6 * Math.sin(Math.PI * Math.min(1, k / 2)); r.sw = 0.5; }
+  const q = urEase(k), r = { tilt: 0, sw: 0, lift: 0, walk: undefined, stomp: 0, lunge: 0, hr: 0, shock: 0 }, hit = d > 0, rel = Math.min(1, Math.max(0, d) / 14);
+  if (an === 'thrust') { r.lunge = hit ? 1 - rel * 0.9 : -0.45 * q; r.hr = hit ? 0 : -0.1 * q; r.tilt = hit ? 0.04 * (1 - rel) : -0.04 * q; r.sw = hit ? 0.3 : 0; }
+  else if (an === 'upper') { r.hr = hit ? 0.45 * (1 - rel * 0.7) : -0.35 * q; r.lunge = hit ? 0.5 * (1 - rel * 0.6) : -0.2 * q; r.tilt = hit ? 0.1 * (1 - rel) : -0.08 * q; r.sw = hit ? 1 : 0.2 * q; r.lift = hit ? 6 * (1 - rel) : 0; }
+  else if (an === 'charge') { r.tilt = -0.07; r.lunge = 0.5; r.hr = -0.18; r.sw = 0.6; r.walk = 1; r.lift = Math.abs(Math.sin(globalT * 0.7)) * 3; }
+  else if (an === 'stomp') { r.tilt = hit ? 0.28 * Math.max(0, 1 - d / 3) - 0.05 * Math.min(1, d / 6) * (1 - rel) : 0.28 * q; r.stomp = hit ? 0 : q; r.hr = hit ? 0 : 0.15 * q; r.shock = hit && d < 12 ? d / 12 : 0; }
+  else if (an === 'sweep') { r.lunge = hit ? 0.6 * (1 - rel * 0.8) : -0.3 * q; r.hr = hit ? 0.1 : -0.12 * q; r.tilt = hit ? 0.06 * (1 - rel) : -0.05 * q; r.sw = hit ? Math.min(1, d / 5) : 0.15 * q; }
+  else if (an === 'guard') { r.tilt = 0.18; r.stomp = 0.5; r.lunge = -0.3; r.hr = 0.1; }
+  else if (an === 'counter') { r.tilt = -0.08 * Math.min(1, Math.max(0, d) / 3) + 0.14 * (1 - Math.min(1, k)); r.lunge = hit ? 1 - rel * 0.8 : -0.3; r.sw = hit ? Math.min(1, d / 4) : 0; }
+  else if (an === 'herd') { r.tilt = 0.22 * Math.sin(Math.PI * Math.min(1, k / 2)); r.stomp = 0.6 * Math.sin(Math.PI * Math.min(1, k / 2)); r.hr = 0.2; r.sw = 0.5; }
   return r;
 }
 function urFriends(f, J, c) { // Garu in front of Don's forefeet, Sora circling over the pair (carrying him when he jumps); the friend a move calls leaps in, the others stay
@@ -17465,8 +17470,8 @@ function urFriends(f, J, c) { // Garu in front of Don's forefeet, Sora circling 
   if (kd === 'mammothTackle') an = 'charge'; if (kd === 'mammothGuard') an = 'guard';
   const leave = Math.max(0, (d - 14) / 14), fade = 1 - Math.min(1, leave);
   const tigerOn = kd === 'saber' || kd === 'saberLow', eagleOn = kd === 'eagle' || kd === 'eagleAir' || kd === 'eagleSuper', mamOn = !!an && kd !== 'herd', herd = kd === 'herd';
-  UR_WALK = Math.min(1, mvx / 2.2); UR_SW = 0; UR_LIFT = 0; UR_STOMP = 0; UR_TILT = 0; UR_EAGLE_BUSY = eagleOn; UR_TIGER_BUSY = tigerOn; UR_TIGER_ROAR = herd;
-  if (an && !air) { const m = urMountAnim(an, k, d); UR_TILT = m.tilt; UR_SW = m.sw; UR_LIFT = m.lift; UR_STOMP = m.stomp; if (m.walk !== undefined) UR_WALK = m.walk; }
+  UR_WALK = Math.min(1, mvx / 2.2); UR_SW = 0; UR_LIFT = 0; UR_STOMP = 0; UR_TILT = 0; UR_LUNGE = 0; UR_HR = 0; UR_SHOCK = 0; UR_EAGLE_BUSY = eagleOn; UR_TIGER_BUSY = tigerOn; UR_TIGER_ROAR = herd;
+  if (an && !air) { const m = urMountAnim(an, k, d); UR_TILT = m.tilt; UR_SW = m.sw; UR_LIFT = m.lift; UR_STOMP = m.stomp; UR_LUNGE = m.lunge; UR_HR = m.hr; UR_SHOCK = m.shock; if (m.walk !== undefined) UR_WALK = m.walk; }
   // Garu: in front of the forefeet; in a move he springs forward (a pounce: high arc; a bite at the floor: low)
   if (tigerOn) { ctx.save(); ctx.globalAlpha = Math.max(0, fade); const low = kd === 'saberLow', arc = low ? (S.crouch || S.id === 'urLow' ? 4 : 16) : 44;
     if (low) { const q = Math.min(1, k * 1.15); urSaber(c, -108 + ease(q) * 215 + (d > 0 ? Math.min(16, d * 3) : 0), gl, q, 0, 1.25, arc); } else { const q = Math.min(1, k), x = -150 + ease(q) * 250 + (d > 0 ? Math.min(30, d * 4) : 0); urSaber(c, x, gl, q, 0, 1.25, arc); } ctx.restore(); }
@@ -17480,7 +17485,7 @@ function urFriends(f, J, c) { // Garu in front of Don's forefeet, Sora circling 
 }
 function urMount(f, J, c, ride) { // he rides the mammoth Don: it stands on the floor, he sits on its back (the body is drawn 'ride' higher); Sora perches on its brow
   if (urLying(J)) return; const air = f.y > 6, fl = Math.min(J.f1[1], J.f2[1]) - 4 - ride, gl = air ? -(UR_HIP + f.y / 0.84) : fl;
-  ctx.save(); ctx.translate(0, -ride); const g0 = air ? gl : fl + ride; urMammoth(c, -26, g0 + UR_LIFT, 1, UR_SW, 0.8, UR_WALK, UR_STOMP); if (!UR_TIGER_BUSY) { ctx.save(); if (UR_TILT && !air) { const px = -63; ctx.translate(px, g0); ctx.rotate(-UR_TILT); ctx.translate(-px, -g0); } urSaber(c, 16, g0 - 2, UR_TIGER_ROAR ? 0.01 : 0, 0, 1.25, 0); ctx.restore(); } ctx.restore();
+  ctx.save(); ctx.translate(0, -ride); const g0 = air ? gl : fl + ride; urMammoth(c, -26, g0 + UR_LIFT, 1, UR_SW, 0.8, UR_WALK, UR_STOMP, UR_LUNGE, UR_HR, UR_SHOCK); if (!UR_TIGER_BUSY) { ctx.save(); if (UR_TILT && !air) { const px = -63; ctx.translate(px, g0); ctx.rotate(-UR_TILT); ctx.translate(-px, -g0); } urSaber(c, 16, g0 - 2, UR_TIGER_ROAR ? 0.01 : 0, 0, 1.25, 0); ctx.restore(); } ctx.restore();
 }
 
 /* ---- his body and spear ---- */
@@ -17499,7 +17504,7 @@ function drawTamer(J, C0, o) {
     seg(up2(b, d, 8, 0), up2(b, d, 20, 5), 2.4, '#efe6cf'); seg(up2(b, d, 8, 0), up2(b, d, 22, -4), 2.4, '#d9a050'); };
   const up2 = (p, d, a, k) => [p[0] + d[0] * a - d[1] * k, p[1] + d[1] * a + d[0] * k];
   if (f && !o.flash && !o.ghost) urFriends(f, J, c); // (the friends stand behind him)
-  const ride = f && !urLying(J) ? Math.max(0, 1 - f.y / 30) * 54 : 0; if (!f || o.flash || o.ghost) UR_TILT = 0; ctx.save(); if (UR_TILT && ride > 0) { const px = -63, py = Math.min(J.f1[1], J.f2[1]) - 4; ctx.translate(px, py); ctx.rotate(UR_TILT); ctx.translate(-px, -py); } ctx.translate(0, ride);
+  const ride = f && !urLying(J) ? Math.max(0, 1 - f.y / 30) * 54 : 0; if (!f || o.flash || o.ghost) UR_TILT = 0; ctx.save(); if (UR_TILT && ride > 0) { const px = -63, py = Math.min(J.f1[1], J.f2[1]) - 4; ctx.translate(px, py); ctx.rotate(UR_TILT); ctx.translate(-px, -py); } ctx.translate(UR_LUNGE > 0 && ride > 0 ? UR_LUNGE * 16 : 0, ride);
   // back leg, back arm
   bootF(J.k2, J.f2); seg(J.hip, J.k2, 13, sh(c.cloth, -22)); seg(J.sh, J.e2, 7.5, sk); seg(J.e2, J.h2, 6.8, sk); seg(mid(J.e2, J.h2, 0.55), J.h2, 11, c.furB); dot(J.h2, 4.6, sk);
   bootF(J.k1, J.f1); seg(J.hip, J.k1, 13, c.cloth); // front leg
@@ -24422,6 +24427,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '仲間の絵を描き直しました：鷲ソラは羽ばたいて二人の上を旋回し続けます（白頭・尾羽・鉤くちばし）。トラのガルは剣歯虎らしく、縞模様・太い前脚・長い牙に。マンモスのドンは毛むくじゃらの体・ドーム型の頭・鼻・長い牙・足の爪まで描き込みました。',
       'ウルの技を作り直し：マンモス（ドン）の技を増やしました（I・↓I・U,I・I,I・→→U突進・←←U壁の返し・←←I牙の薙ぎ払い・←←J踏みつけ・↓+Oの体当たり）。トラ（ガル）はK・↓K・J,K・→→J・→→K、鷲（ソラ）は空中の技すべてと→→I・←←K。技ごとに専用のポーズを付け、ドンは技ごとに頭を下げる・牙を振る・立ち上がって踏みつける・突進するなどの動きをします。',
       'ドンの体が食らい判定・押し合いの判定になりました（頭が相手の体に食い込みません）。ウルの槍は座っている高さに合わせ、ドンの技の攻撃判定は頭と牙の先から出ます。判定の大きさに合わせ、ウルの体力を実質1.5倍（受けるダメージ約2/3）にしました。',
+      'ドンが攻撃するときは、ドンの頭が前へ突き出て牙を振る（突き上げでは頭を持ち上げる、踏みつけでは地面に衝撃）のがはっきり見えるようにし、ウルは槍を立ててつかまっているだけで攻撃しません。ドンの攻撃判定は頭と牙の先の動きに合わせました。',
       '必殺技・超必殺技：Lv2「氷河の狩り」はガル→ソラ→ドンの順に仲間が登場し、Lv3「大地の怒り」はドンの暴走を軸に、パワーアップ「群れの絆」では3匹がそろって呼応します。',
       '通常技の担当：U・Jは少年自身の攻撃、Iはマンモス、Kは剣歯虎。空中の通常技はすべて鷲ソラが手伝います。ドンを大きくし、ウルはその背に座ります。',
       '仲間が来るときは「ソラ！／ガル！／ドン！」の呼び声が出て、来たことが分かりやすくなりました。',
