@@ -43,23 +43,28 @@ const COMBO_PICK = {
 };
 // 1.7.7: the ten samples are chosen by rule, not by hand: no two start with the same command and no two end with the same one (a maximum matching of starts to finishers
 // over every sample the fighter has; if the fighter ends nearly everything with one move, the last two (then three) commands are compared instead), spread from short to long, the longest last.
-function pickDistinctCombos(all, n) {
+const COMBO_WHIFF = ['brawler|Jab links into the tackle', 'alchemist|Hohen far back (long): uppercut, pill']; // (1.7.7: tested — the last blow misses; never picked)
+function pickDistinctCombos(all, n, key) {
+  all = all.filter(d => !COMBO_WHIFF.some(w => (key + '|' + d.name.replace(/^\d+\.\s/, '')).startsWith(w)));
   const startOf = d => d.steps[0].key, finOf = (d, k) => d.steps.slice(-k).map(s => s.key).join('>');
   let best = [];
-  for (let k = 1; k <= 3; k++) {
-    const edges = new Map(); for (const d of all) { const e = startOf(d) + '\u0001' + finOf(d, k), c = edges.get(e); if (!c || d.steps.length > c.steps.length) edges.set(e, d); }
-    const adj = new Map(); for (const [e, d] of edges) { const [s] = e.split('\u0001'); if (!adj.has(s)) adj.set(s, []); adj.get(s).push([e.split('\u0001')[1], d]); }
+  { const k = 1, edges = new Map(); for (const d of all) { if (d.steps.length < 2) continue; const e = startOf(d) + '\u0001' + finOf(d, k), c = edges.get(e); if (!c || d.steps.length > c.steps.length) edges.set(e, d); }
+    const adj = new Map(); for (const [e, d] of edges) { const [s, f] = e.split('\u0001'); if (!adj.has(s)) adj.set(s, []); adj.get(s).push([f, d]); }
     const owner = new Map(); // finisher → [start, sample]
     const tryS = (s, seen) => { for (const [f, d] of adj.get(s)) { if (seen.has(f)) continue; seen.add(f); if (!owner.has(f) || tryS(owner.get(f)[0], seen)) { owner.set(f, [s, d]); return true; } } return false; };
     for (const s of adj.keys()) tryS(s, new Set());
-    const m = [...owner.values()].map(v => v[1]); if (m.length > best.length) best = m; if (best.length >= Math.min(n, 6)) break;
+    best = [...owner.values()].map(v => v[1]); }
+  // too few: add samples with a new start whose last two commands (then three) are new, longest first
+  for (let k = 2; k <= 3 && best.length < 7; k++) {
+    const used = new Set(best.map(startOf)), fin = new Set(best.map(d => finOf(d, k)));
+    for (const d of all.filter(d => d.steps.length >= 3).sort((x, y) => y.steps.length - x.steps.length)) { if (best.length >= 7) break; if (used.has(startOf(d)) || fin.has(finOf(d, k))) continue; best.push(d); used.add(startOf(d)); fin.add(finOf(d, k)); }
   }
   best.sort((x, y) => x.steps.length - y.steps.length);
   if (best.length > n) { const out = []; for (let i = 0; i < n; i++) out.push(best[Math.round(i * (best.length - 1) / (n - 1))]); best = [...new Set(out)]; }
   const li = best.findIndex(d => /^Longest/.test(d.name)); if (li >= 0 && li !== best.length - 1) best.push(best.splice(li, 1)[0]);
   return best;
 }
-for (const key of Object.keys(COMBO_PICK)) { const all = COMBO_SET[key] || []; if (all.length) COMBO_PICK[key] = pickDistinctCombos(all, 10).map(d => d.name); }
+for (const key of Object.keys(COMBO_PICK)) { const all = COMBO_SET[key] || []; if (all.length) COMBO_PICK[key] = pickDistinctCombos(all, 10, key).map(d => d.name); }
 { const renumber = (nm, i) => /^\d+\.\s/.test(nm) ? nm.replace(/^\d+\.\s/, (i + 1) + '. ') : (i + 1) + '. ' + nm, renamed = {};
   for (const key of Object.keys(COMBO_PICK)) { const all = COMBO_SET[key] || [], list = [];
     COMBO_PICK[key].forEach((old, i) => { const d = all.find(x => x.name === old); if (!d) { console.warn('combo sample missing', key, old); return; }
