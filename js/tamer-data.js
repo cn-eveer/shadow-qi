@@ -10,7 +10,7 @@ CHARS.tamer = {
   colors: { fur: '#6b4a32', furB: '#4a3222', cloth: '#d9c8a0', skin: '#c98b5e', hair: '#1c1410', paint: '#d9533a', ice: '#8fc8e8', bone: '#efe6cf', stone: '#8d8a82', shaft: '#6a4a2a', shoe: '#3a281a' },
   meterCol: ['#3aa0d8', '#cfeeff'], bannerCol: 'rgba(40,130,190,.9)', idle: 'urIdle', chargePose: 'urPower', winPose: 'urWin', atkCD: 8, recoverT: 9, hitFx: 'star',
 };
-Object.assign(CHARS.tamer, { altColors: { ...CHARS.tamer.colors, fur: '#e6e8ee', furB: '#b4b9c6', cloth: '#3a3a46', paint: '#2a6bd8', bone: '#cfd6e6', ice: '#f2d36b', shaft: '#4a4a56', stone: '#3a3a44' } });
+Object.assign(CHARS.tamer, { altColors: { ...CHARS.tamer.colors, fur: '#e6e8ee', furB: '#b4b9c6', cloth: '#3a3a46', paint: '#2a6bd8', bone: '#cfd6e6', ice: '#f2d36b', shaft: '#4a4a56', stone: '#3a3a44', animal: 'alt' } });   // the mirror: a silver-furred boy; Don is a grey elephant, Garu an orange tiger, Sora a falcon (tamer-draw.js reads `animal`)
 CHARS.tamer.key = 'tamer';
 GHOST_TINT.tamer = new Proxy({}, { get: () => '#a8d8f0' });
 DEMO_VS.tamer = 'ninja';
@@ -106,9 +106,12 @@ DEMO_VS.tamer = 'ninja';
   REN('U, I', 'Thrust and Gore', ['Short Thrust', 'Don: Gore']); REN('J, K', 'Butt and Claw', ['Butt Jab', 'Garu: Claw Rake']); REN('I, I', 'Don: Double Gore', ['Don: Gore', 'Don: Return Gore']);
   REN('→ → + U', 'Don: Mammoth Charge', ['Mammoth Charge']); REN('→ → + J', 'Garu: Low Dash Bite', ['Low Dash Bite']); REN('← ← + U', 'Don: Wall Counter', ['Counter Stance', 'Wall Counter']); REN('← ← + J', 'Don: Stomp', ['Stomp']);
   REN('↓ + Punch + Kick', 'Don: Mammoth Tackle', ['Mammoth Tackle']);
-  A('U', [52, 112, 112, 136]); A('J', [44, 92, 92, 116]); A('I', [40, 160, 8, 112]); A('K', [48, 138, 0, 62]); A('↓ + U', [48, 104, 22, 56]); A('↓ + J', [44, 96, 14, 46]); A('↓ + I', [28, 130, 20, 150]); A('↓ + K', [50, 150, 0, 26]);
-  A('U, I', [46, 108, 108, 132], 0); A('U, I', [40, 160, 8, 120], 1); A('J, K', [44, 92, 92, 116], 0); A('J, K', [48, 140, 0, 64], 1); A('I, I', [40, 160, 8, 112], 0); A('I, I', [40, 162, 8, 120], 1);
-  A('→ → + U', [20, 160, 0, 118]); A('← ← + U', [30, 155, 0, 118]); A('← ← + I', [10, 160, 0, 118]); A('← ← + J', [20, 125, 0, 64]); A('↓ + Punch + Kick', [10, 150, 0, 118]); Object.assign(R('→ → + K').hits[0], { a: [20, 160, 0, 75] });
+  // reach: Uru and Don the same (x to 132), Garu longer (to ~175–215, set where he stands: tamer-draw.js UR_TG), Sora the longest (to ~270)
+  A('U', [52, 132, 112, 136]); A('J', [44, 112, 92, 116]); A('I', [40, 132, 8, 112]); A('K', [48, 175, 0, 62]); A('↓ + U', [48, 130, 22, 56]); A('↓ + J', [44, 112, 14, 46]); A('↓ + I', [28, 128, 20, 150]); A('↓ + K', [50, 190, 0, 26]);
+  A('U, I', [46, 132, 108, 132], 0); A('U, I', [40, 132, 8, 120], 1); A('J, K', [44, 112, 92, 116], 0); A('J, K', [48, 175, 0, 64], 1); A('I, I', [40, 132, 8, 112], 0); A('I, I', [40, 134, 8, 120], 1);
+  A('→ → + U', [20, 136, 0, 118]); A('← ← + U', [30, 132, 0, 118]); A('← ← + I', [10, 134, 0, 118]); A('← ← + J', [20, 124, 0, 64]); A('↓ + Punch + Kick', [10, 136, 0, 118]); Object.assign(R('→ → + K').hits[0], { a: [20, 210, 0, 75] });
+  A('→ → + J', [40, 215, 0, 40]); A('→ → + I', [60, 270, 40, 175]); A('← ← + K', [60, 265, 40, 150]); A('(in air) → → + I', [30, 260, 20, 100]); A('(in air) ← ← + K', [20, 200, 30, 110]);
+  A('(in air) U', [40, 150, 59, 75]); A('(in air) J', [30, 130, 56, 72]); A('(in air) I', [33, 140, 10, 72]); A('(in air) K', [28, 150, 54, 70]);
   for (const r of T) if (/Super|power-up/.test(r.nm) && !/power-up/.test(r.nm)) for (const h of r.hits) if (h.a && h.a[2] >= 40) h.a = [Math.min(h.a[0], 20), h.a[1] + 6, 0, Math.max(h.a[3], 120)];
   // ---- the supers: many more, smaller blows (each friend strikes properly, again and again); the total damage stays exactly as it was ----
   const EXP = (c, n, su, ac, su0) => { const r = R(c), last = r.hits[r.hits.length - 1], tm = r.hits[Math.min(1, r.hits.length - 2)] || r.hits[0], tot = r.hits.reduce((a, h) => a + (h.dm || 0), 0), rest = tot - last.dm, m = n - 1, b = Math.floor(rest / m);

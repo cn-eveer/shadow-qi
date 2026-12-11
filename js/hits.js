@@ -760,7 +760,7 @@ const HB_ADJ = { "paladin|Air Knee": 79, "paladin|Air Shield Drop": 21, "paladin
 // Body fit: a blow thrown with the fighter's own fist, foot, claw or tail has a box that reaches exactly as far as that limb (its tip plus a hand's width) and covers the height the
 // limb is at — whatever the blow's picture adds around it (a summoned animal, a pillar of light, slash marks, sparks) is not part of the box. Blows that are thrown from afar
 // (geysers, cannons, rays, chains, glyphs) and the weapon fighters keep their own boxes.
-const BODY_FIT = { pad: 12, floor: 82, skipKeys: new Set(['staff', 'paladin', 'psychic', 'gunman', 'kagu']), skip: /Back-flip|Geyser|Cannon|Gaze|Chain|Surfacing|Bubble|Wave|Spark|Burst|Ripple|Glyph|Crystal|Storm|Beam|Ray|Rain|Shot|Whip|Beckon|Bless|Parry|Ward|Trap/ };
+const BODY_FIT = { pad: 12, floor: 82, skipKeys: new Set(['staff', 'paladin', 'psychic', 'gunman', 'kagu', 'tamer']), skip: /Back-flip|Geyser|Cannon|Gaze|Chain|Surfacing|Bubble|Wave|Spark|Burst|Ripple|Glyph|Crystal|Storm|Beam|Ray|Rain|Shot|Whip|Beckon|Bless|Parry|Ward|Trap/ };
 function bodyFit(a, mv, hb) {
   if (BODY_FIT.skipKeys.has(a.key) || !a.pose || mv.proj || mv.grab || mv.super || BODY_FIT.skip.test(mv.label || '')) return hb;
   const J = solve(a.pose), s = a.ch.scale || 1, hu = a.hipUp || 0, d = a.facing > 0 ? 1 : -1; let bt = null;

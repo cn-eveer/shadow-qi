@@ -4,6 +4,7 @@
    his two hands, whatever the pose). His three friends — Sora the eagle, Garu the sabre-toothed cat, Don the mammoth — are drawn beside him when a move of theirs is on:
    they arrive during the start-up and strike where the move's box is, then leave. Drawing only. */
 const URU_DEF = CHARS.tamer.colors;
+let UR_ALT = false;   // (the mirror palette: Don is a grey elephant, Garu an orange tiger, Sora a falcon)
 const urPal = (C, def) => new Proxy({}, { get: (_, k) => { const v = C[k]; return typeof v === 'string' ? v : def[k]; } });
 // which friend (and what stage) a move shows: id → [kind, startup-lead, how long it stays after the blow]
 const UR_FRIEND = { urEagle: 'eagle', urSaber: 'saber', urMammoth: 'mammoth', urDrop: 'eagle', urHawk: 'eagleAir', urSpin: 'eagleAir', urLow: 'saberLow', urCharge: 'mammoth', urParry: 'mammothGuard', urCounter: 'mammoth', urBackThrust: 'mammoth', urTackle: 'mammothTackle', urLv1: 'herd', urLv2: 'all', urLv3: 'all', urLv2Air: 'eagleSuper', urLv3Air: 'eagleSuper' };
@@ -20,26 +21,29 @@ function urBez(p0, p1, p2, p3, n) { const o = []; for (let i = 0; i <= n; i++) {
 function urEagle(c, x, y, k, wing, sc, perch, dirn) { // Sora, a sea eagle in flight, seen from the side: broad feathered wings beating, white head and tail, hooked beak. k: 0 cruising .. 1 stooping
   const t = globalT, ph = t * 0.4 + (wing || 0), a1 = Math.sin(ph) * (1 - k * 0.55), a2 = Math.sin(ph - 0.75) * (1 - k * 0.55), tilt = -0.1 - k * 0.95 + Math.cos(ph) * 0.05;
   ctx.save(); ctx.translate(x, y); ctx.scale((sc || 1) * (dirn || 1), sc || 1); ctx.rotate(tilt);
-  const dark = '#3f2b1c', mid = '#5e4129', lite = '#7d5b3a', white = '#f6f1e6', gold = '#f0b32a';
+  const E = UR_ALT, dark = E ? '#25313f' : '#3f2b1c', mid = E ? '#43566c' : '#5e4129', lite = E ? '#6b819a' : '#7d5b3a', white = '#f6f1e6', gold = '#f0b32a', hood = E ? '#1f2a36' : white, tailC = E ? '#4d6078' : white;
   const wingAt = (a, off, col, edge) => { // the wing: root at the shoulder, tip up on the upstroke and down on the downstroke, five splayed primaries
     const rx = 6 + off, ry = 3, tx = -16 + off - Math.abs(a) * 6, ty = 3 + a * 46;
     ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(rx + 4, ry + 1); ctx.quadraticCurveTo(rx - 2, ry + a * 30, tx, ty); ctx.quadraticCurveTo(tx - 22, ty - a * 18, -28 + off, ry + a * 10); ctx.quadraticCurveTo(-24 + off, ry - 3, rx - 16, ry - 2); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = edge; ctx.lineCap = 'round'; for (let i = 0; i < 5; i++) { const q = i / 4, bx = tx - 4 - q * 16, by = ty - a * (3 + q * 11); ctx.lineWidth = 4.4 - q * 0.8; ctx.beginPath(); ctx.moveTo(bx + 5, by + a * 3); ctx.lineTo(bx - 7 - q * 3, by + a * (9 + q * 3)); ctx.stroke(); } // finger feathers
     ctx.lineWidth = 1.1; ctx.strokeStyle = 'rgba(30,18,10,.5)'; for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(rx - 4 - i * 3, ry + a * i * 2); ctx.lineTo(tx - 5 - i * 4, ty - a * (4 + i * 2)); ctx.stroke(); } };
   wingAt(a2, -3, mid, dark);                                                                                           // far wing
-  ctx.fillStyle = white; ctx.beginPath(); ctx.moveTo(-14, 2); ctx.lineTo(-37, 7); ctx.lineTo(-35, 0); ctx.lineTo(-38, -5); ctx.lineTo(-14, -3); ctx.closePath(); ctx.fill(); // fan tail
+  ctx.fillStyle = tailC; ctx.beginPath(); ctx.moveTo(-14, 2); ctx.lineTo(-37, 7); ctx.lineTo(-35, 0); ctx.lineTo(-38, -5); ctx.lineTo(-14, -3); ctx.closePath(); ctx.fill(); // fan tail
   ctx.strokeStyle = 'rgba(120,100,80,.55)'; ctx.lineWidth = 0.9; for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(-15, i); ctx.lineTo(-36, i * 3 + 2); ctx.stroke(); }
   const g = ctx.createLinearGradient(0, 8, 0, -8); g.addColorStop(0, lite); g.addColorStop(1, mid); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-16, 1); ctx.quadraticCurveTo(-2, 11, 18, 4); ctx.quadraticCurveTo(14, -8, -2, -8); ctx.quadraticCurveTo(-14, -6, -16, 1); ctx.closePath(); ctx.fill(); // body
+  if (E) { ctx.fillStyle = '#efe3c8'; ctx.beginPath(); ctx.ellipse(5, 3.6, 13, 4.4, 0.05, 0, Math.PI); ctx.fill(); ctx.strokeStyle = '#6b5a45'; ctx.lineWidth = 1; for (let i = -2; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(5 + i * 4, 3); ctx.lineTo(5 + i * 4 - 1, 6.4); ctx.stroke(); } }   // falcon: a cream, barred breast
   ctx.strokeStyle = gold; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(4, -6); ctx.lineTo(9 + k * 5, -14 - k * 4); ctx.moveTo(-1, -6); ctx.lineTo(3 + k * 5, -13 - k * 4); ctx.stroke(); // talons, drawn up under the body
-  ctx.fillStyle = white; ctx.beginPath(); ctx.ellipse(21, 1, 8.4, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.moveTo(14, -1); ctx.quadraticCurveTo(16, -8, 20, -8); ctx.lineTo(18, 0); ctx.closePath(); ctx.fill(); // white head
-  ctx.fillStyle = gold; ctx.beginPath(); ctx.moveTo(26, 4); ctx.quadraticCurveTo(36, 5, 36, -3); ctx.quadraticCurveTo(33, 0, 26, -2); ctx.closePath(); ctx.fill();   // hooked beak
+  ctx.fillStyle = hood; ctx.beginPath(); ctx.ellipse(21, 1, 8.4, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.moveTo(14, -1); ctx.quadraticCurveTo(16, -8, 20, -8); ctx.lineTo(18, 0); ctx.closePath(); ctx.fill(); // white head
+  if (E) { ctx.fillStyle = '#f3ead8'; ctx.beginPath(); ctx.ellipse(23, 5.4, 4.6, 3.2, 0, 0, Math.PI * 2); ctx.fill(); }   // falcon: a pale cheek under the dark hood
+  ctx.fillStyle = E ? '#8e9bab' : gold; ctx.beginPath(); ctx.moveTo(26, 4); ctx.quadraticCurveTo(36, 5, 36, -3); ctx.quadraticCurveTo(33, 0, 26, -2); ctx.closePath(); ctx.fill();   // hooked beak
   ctx.strokeStyle = '#c98a1a'; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(26, 1); ctx.quadraticCurveTo(31, 2, 34, -1); ctx.stroke();
-  dot([24, 3.6], 1.6, '#1a1410'); ctx.strokeStyle = '#6a5a40'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(21, 6.4); ctx.lineTo(28, 4.6); ctx.stroke(); // eye with the stern brow
+  dot([24, 3.6], 1.6, '#1a1410'); ctx.strokeStyle = E ? '#0f1822' : '#6a5a40'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(21, 6.4); ctx.lineTo(28, 4.6); ctx.stroke(); if (E) { ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(24, 5); ctx.lineTo(23, 10); ctx.stroke(); dot([26.4, 2.2], 1.6, gold); } // eye with the stern brow (the falcon: a dark 'moustache' below it and a yellow cere)
   wingAt(a1, 0, lite, mid);                                                                                             // near wing
   ctx.restore();
 }
+const urEagleX = f => { const o = typeof fighters !== 'undefined' ? fighters.find(x => x !== f) : null; return o ? Math.max(70, Math.min(300, Math.abs(o.x - f.x) / 0.84)) : 160; };   // (Sora stoops onto where the opponent stands, up to his long reach)
 let UR_TIGER_THUNK = null;   // (Garu's blow is drawn after Don, so he is never hidden behind the mammoth)
-const UR_TG = { swipe: { x0: -34, x1: 30, w: 52, y: [0, 74] }, rake: { x0: -34, x1: 30, w: 52, y: [0, 74] }, bite: { x0: -34, x1: 70, w: 50, y: [0, 36] }, dash: { x0: -108, x1: 107, w: 80, y: [0, 44] }, pounce: { x0: -150, x1: 100, w: 78, y: [0, 66] } };
+const UR_TG = { swipe: { x0: -34, x1: 106, w: 70, y: [0, 74] }, rake: { x0: -34, x1: 106, w: 70, y: [0, 74] }, bite: { x0: -34, x1: 124, w: 70, y: [0, 36] }, dash: { x0: -108, x1: 154, w: 90, y: [0, 44] }, pounce: { x0: -150, x1: 148, w: 90, y: [0, 66] } };
 function urTigerMode(mv) { if (!mv) return null; const lab = mv.label || '', id = mv.id || ''; if (id === 'urLow') return 'dash'; if (id === 'urSaber') return 'pounce'; if (!(/Garu:|Claw/.test(lab) && (mv.normal || mv.inString))) return null; return /Rake/.test(lab) ? 'rake' : mv.crouch ? 'bite' : 'swipe'; }
 function urTiger(f, mode, k, d) { // where Garu is (and so where his blow lands): one place for the drawing and the hit box. He stops at the opponent's edge instead of running through them
   const T = UR_TG[mode], opp = typeof fighters !== 'undefined' ? fighters.find(o => o !== f) : null, q = Math.min(1, k * 1.15); let x = T.x0 + urEase(q) * (T.x1 - T.x0) + (d > 0 ? Math.min(mode === 'pounce' ? 30 : 12, d * 3) : 0);
@@ -58,7 +62,7 @@ function urSaber(c, x, fl, k, air, sc, arc) { // Garu, a sabre-toothed tiger (Sm
   const M = atk ? UR_SABM : '';
   ctx.save(); ctx.translate(x, y); ctx.scale(sc || 1, sc || 1);
   if (M === 'swipe' || M === 'rake') ctx.rotate(-0.3 + 0.1 * pn); else if (M === 'bite') { ctx.translate(0, -9); ctx.rotate(-0.16 + (pn > 0.6 ? 0.1 : 0)); } else if (M === 'dash') { ctx.scale(1.1, 0.94); ctx.rotate(-0.05); } else if (M === 'pounce') ctx.rotate(0.38 - 0.74 * pn); else ctx.rotate(atk && k > 0.55 ? 0.26 : -0.03);
-  const fur = '#d99a45', furL = '#f0d6a0', furD = '#7b4a1c', stripe = '#3b2110', ivory = '#f8f1dc';
+  const E = UR_ALT, fur = E ? '#f08a1c' : '#d99a45', furL = E ? '#fff0d8' : '#f0d6a0', furD = E ? '#a85410' : '#7b4a1c', stripe = E ? '#150c06' : '#3b2110', ivory = '#f8f1dc';
   const leg = (jx, jy, off, far, front) => { // a leg: a shoulder/hip joint, a knee that bends, a paw
     let sw = atk ? (front ? 1 : -1) * 0.9 : Math.sin(ph + off) * amp, fx = jx + sw * 15 + (front ? 2 : -3), lift = atk ? (front ? 16 : 4) : Math.max(0, Math.cos(ph + off)) * 5 * amp * 2;
     if (M === 'swipe' || M === 'rake') { if (front) { const q2 = M === 'rake' ? Math.abs(Math.sin(pn * Math.PI * 2)) : Math.min(1, Math.max(0, (pn - 0.3) / 0.45)); fx = jx + 4 + 30 * q2 - (far ? 6 : 0); lift = 34 * (1 - q2) + 6 - (far ? 8 : 0); } else { fx = jx + (far ? -8 : 0); lift = 0; } }
@@ -73,7 +77,7 @@ function urSaber(c, x, fl, k, air, sc, arc) { // Garu, a sabre-toothed tiger (Sm
   leg(-24, 24, 3.2, true, false); leg(26, 26, 0, true, true);
   const bg = ctx.createLinearGradient(0, 44, 0, 8); bg.addColorStop(0, fur); bg.addColorStop(0.7, fur); bg.addColorStop(1, furL);
   ctx.fillStyle = bg; ctx.beginPath(); ctx.moveTo(-40, 22); ctx.quadraticCurveTo(-40, 38, -18, 38); ctx.quadraticCurveTo(8, 42, 26, 47); ctx.quadraticCurveTo(44, 46, 50, 32); ctx.lineTo(46, 14); ctx.quadraticCurveTo(26, 8, 8, 12); ctx.quadraticCurveTo(-18, 10, -34, 12); ctx.closePath(); ctx.fill(); // body: high shoulders, lean loins
-  ctx.strokeStyle = stripe; ctx.lineCap = 'round'; for (let i = 0; i < 8; i++) { const sx = -30 + i * 9, top = 38 + (i > 4 ? 5 : 0) - Math.abs(i - 4) * 0.4; ctx.lineWidth = 3.6 - (i % 2) * 1; ctx.beginPath(); ctx.moveTo(sx, top); ctx.quadraticCurveTo(sx + 3, top - 9, sx + 1, top - 17 + (i % 2) * 3); ctx.stroke(); } // tiger stripes down the flank
+  ctx.strokeStyle = stripe; ctx.lineCap = 'round'; for (let i = 0; i < 8; i++) { const sx = -30 + i * 9, top = 38 + (i > 4 ? 5 : 0) - Math.abs(i - 4) * 0.4; ctx.lineWidth = 3.6 - (i % 2) * 1 + (E ? 1.4 : 0); ctx.beginPath(); ctx.moveTo(sx, top); ctx.quadraticCurveTo(sx + 3, top - 9, sx + 1, top - 17 + (i % 2) * 3); ctx.stroke(); } // tiger stripes down the flank
   ctx.fillStyle = furD; ctx.beginPath(); ctx.ellipse(-30, 26, 13, 12, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 0.5; ctx.fillStyle = fur; ctx.beginPath(); ctx.ellipse(-30, 27, 10, 9, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; // the haunch
   ctx.strokeStyle = stripe; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-36, 33); ctx.quadraticCurveTo(-28, 28, -34, 20); ctx.moveTo(-30, 36); ctx.quadraticCurveTo(-22, 30, -27, 22); ctx.stroke();
   urTaper([[-40, 26], [-46, 22], [-50, 15 + (moving ? Math.sin(ph * 1.3) * 3 : 0)]], 8, 6, fur); dot([-50.5, 14.5], 3.6, stripe);   // the short stub tail, black-tipped
@@ -87,8 +91,8 @@ function urSaber(c, x, fl, k, air, sc, arc) { // Garu, a sabre-toothed tiger (Sm
   ctx.fillStyle = '#4a2c1a'; ctx.beginPath(); ctx.moveTo(22, 1); ctx.quadraticCurveTo(26, 1, 25, -4); ctx.quadraticCurveTo(21, -5, 20, -1); ctx.closePath(); ctx.fill(); // nose
   const jaw = M === 'bite' ? (pn < 0.55 ? 17 : pn < 0.8 ? 3 : 8) : atk ? 11 : 4; ctx.fillStyle = '#7a2e2a'; ctx.beginPath(); ctx.moveTo(4, -8); ctx.lineTo(22, -8 - jaw * 0.3); ctx.lineTo(18, -9 - jaw); ctx.quadraticCurveTo(8, -10 - jaw * 0.6, 2, -9); ctx.closePath(); ctx.fill(); // open mouth
   ctx.fillStyle = furL; ctx.beginPath(); ctx.moveTo(2, -8); ctx.quadraticCurveTo(10, -9 - jaw, 19, -9 - jaw); ctx.lineTo(18, -11 - jaw); ctx.quadraticCurveTo(8, -12 - jaw * 0.6, 1, -11); ctx.closePath(); ctx.fill(); // lower jaw
-  ctx.fillStyle = ivory; ctx.beginPath(); ctx.moveTo(15, -6); ctx.quadraticCurveTo(17, -17, 15.5, -26 - jaw * 0.2); ctx.quadraticCurveTo(21, -17, 21, -6); ctx.closePath(); ctx.fill();           // the great sabre fang
-  ctx.beginPath(); ctx.moveTo(6, -6); ctx.quadraticCurveTo(7, -14, 5.6, -21 - jaw * 0.2); ctx.quadraticCurveTo(11, -14, 11, -6); ctx.closePath(); ctx.fill();                               // the far fang
+  ctx.fillStyle = ivory; ctx.beginPath(); ctx.moveTo(15, -6); ctx.quadraticCurveTo(17, -17, 15.5, (E ? -14 : -26) - jaw * 0.2); ctx.quadraticCurveTo(21, -17, 21, -6); ctx.closePath(); ctx.fill();           // the great sabre fang
+  ctx.beginPath(); ctx.moveTo(6, -6); ctx.quadraticCurveTo(7, -14, 5.6, (E ? -12 : -21) - jaw * 0.2); ctx.quadraticCurveTo(11, -14, 11, -6); ctx.closePath(); ctx.fill();                               // the far fang
   ctx.fillStyle = furD; ctx.beginPath(); ctx.moveTo(-5, 12); ctx.lineTo(-8, 24); ctx.lineTo(2, 15); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(-10, 8); ctx.lineTo(-17, 20); ctx.lineTo(-4, 13); ctx.closePath(); ctx.fill(); // ears
   ctx.fillStyle = fur; ctx.beginPath(); ctx.arc(-4, 12, 7, Math.PI, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#ffd54a'; ctx.beginPath(); ctx.ellipse(8, 3.6, 3.8, 3, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#1a1008'; ctx.beginPath(); ctx.ellipse(9, 3.6, 1, 2.6, 0, 0, Math.PI * 2); ctx.fill(); // amber eye with a slit pupil
@@ -98,30 +102,31 @@ function urSaber(c, x, fl, k, air, sc, arc) { // Garu, a sabre-toothed tiger (Sm
 }
 function urMammoth(c, x, fl, k, sweep, sc, walk, stomp, lunge, hr, shock) { // Don, a woolly mammoth: domed skull, shaggy skirt of hair, great curling tusks, a trunk, pillar legs; sweep (0..1) swings the tusks
   const t = globalT, s = sc || 1, wk = walk === undefined ? 1 : walk, bob = Math.sin(t * 0.3) * 1.6 * wk, sw = sweep || 0;
-  const fur = '#6d4527', furD = '#43281a', furL = '#966239', furX = '#b3834f', ivory = '#f5edd8', ivD = '#cdbf9c', line = '#2a190d';
+  const E = UR_ALT, fur = E ? '#8b9097' : '#6d4527', furD = E ? '#5c6269' : '#43281a', furL = E ? '#a9aeb5' : '#966239', furX = E ? '#c0c4ca' : '#b3834f', ivory = '#f5edd8', ivD = '#cdbf9c', line = E ? '#2a2e33' : '#2a190d';
   ctx.save(); ctx.translate(x, fl); ctx.scale(s, s);
   ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(6, 3, 98, 11, 0, 0, Math.PI * 2); ctx.fill();                              // ground shadow
   const legAt = (lx, off, col, front) => { const lift = Math.max(0, Math.sin(t * 0.3 + off)) * 7 * wk + (front ? (stomp || 0) * 30 : 0); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(lx - 15, 70); ctx.lineTo(lx - 13, 16 + lift); ctx.lineTo(lx + 13, 16 + lift); ctx.lineTo(lx + 15, 70); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = furL; ctx.beginPath(); ctx.ellipse(lx, 17 + lift, 18, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = furD; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(lx + i * 7 - 3, 19 + lift); ctx.lineTo(lx + i * 7, 7 + lift - Math.abs(i)); ctx.lineTo(lx + i * 7 + 3, 19 + lift); ctx.fill(); }    // woolly cuff
+    ctx.fillStyle = furL; ctx.beginPath(); ctx.ellipse(lx, 17 + lift, 18, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = furD; if (!E) for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(lx + i * 7 - 3, 19 + lift); ctx.lineTo(lx + i * 7, 7 + lift - Math.abs(i)); ctx.lineTo(lx + i * 7 + 3, 19 + lift); ctx.fill(); }    // woolly cuff
     ctx.fillStyle = ivD; for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.ellipse(lx + i * 9 + 2, 4 + lift, 4.4, 3.2, 0, 0, Math.PI * 2); ctx.fill(); } };                                                  // toenails
   legAt(-46, 3.1, furD, false); legAt(48, 0.2, furD, true);
   const bg = ctx.createLinearGradient(0, 150, 0, 40); bg.addColorStop(0, furX); bg.addColorStop(0.35, fur); bg.addColorStop(1, furD);
   ctx.fillStyle = bg; ctx.beginPath(); ctx.moveTo(-74, 60); ctx.quadraticCurveTo(-84, 118, -50, 136 + bob); ctx.quadraticCurveTo(-18, 152 + bob, 20, 142 + bob); ctx.quadraticCurveTo(52, 136, 66, 112); ctx.lineTo(72, 58); ctx.quadraticCurveTo(0, 44, -74, 60); ctx.closePath(); ctx.fill();
   ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.stroke();                                                                                      // body
-  ctx.strokeStyle = furD; ctx.lineWidth = 3; ctx.lineCap = 'round'; for (let i = 0; i < 12; i++) { const fx = -64 + i * 11, fy = 128 - Math.abs(i - 5) * 3.5; ctx.beginPath(); ctx.moveTo(fx, fy); ctx.quadraticCurveTo(fx + 6, fy - 24, fx + 3, fy - 52 + (i % 3) * 4); ctx.stroke(); }  // shaggy flank hair
-  ctx.strokeStyle = furL; ctx.lineWidth = 2.2; for (let i = 0; i < 9; i++) { const fx = -56 + i * 13; ctx.beginPath(); ctx.moveTo(fx, 140 - Math.abs(i - 4) * 2); ctx.quadraticCurveTo(fx + 5, 124, fx + 2, 108); ctx.stroke(); }
-  ctx.fillStyle = furD; for (let i = 0; i < 14; i++) { const fx = -70 + i * 10.5, h = 14 + ((i * 7) % 5) * 5; ctx.beginPath(); ctx.moveTo(fx, 66); ctx.quadraticCurveTo(fx + 2, 66 - h * 0.6, fx + 3 + (i % 2), 66 - h); ctx.lineTo(fx + 9, 66); ctx.closePath(); ctx.fill(); } // the long hair skirt
+  ctx.strokeStyle = furD; ctx.lineWidth = 3; ctx.lineCap = 'round'; if (!E) for (let i = 0; i < 12; i++) { const fx = -64 + i * 11, fy = 128 - Math.abs(i - 5) * 3.5; ctx.beginPath(); ctx.moveTo(fx, fy); ctx.quadraticCurveTo(fx + 6, fy - 24, fx + 3, fy - 52 + (i % 3) * 4); ctx.stroke(); }  // shaggy flank hair
+  ctx.strokeStyle = furL; ctx.lineWidth = 2.2; if (!E) for (let i = 0; i < 9; i++) { const fx = -56 + i * 13; ctx.beginPath(); ctx.moveTo(fx, 140 - Math.abs(i - 4) * 2); ctx.quadraticCurveTo(fx + 5, 124, fx + 2, 108); ctx.stroke(); }
+  ctx.fillStyle = furD; if (!E) for (let i = 0; i < 14; i++) { const fx = -70 + i * 10.5, h = 14 + ((i * 7) % 5) * 5; ctx.beginPath(); ctx.moveTo(fx, 66); ctx.quadraticCurveTo(fx + 2, 66 - h * 0.6, fx + 3 + (i % 2), 66 - h); ctx.lineTo(fx + 9, 66); ctx.closePath(); ctx.fill(); } // the long hair skirt
   legAt(-22, 1.6, fur, false); legAt(70, 4.7, fur, true);
   ctx.fillStyle = furL; ctx.beginPath(); ctx.ellipse(-16, 140 + bob, 38, 12, -0.08, 0, Math.PI * 2); ctx.fill();                                // the hump
   // the head and trunk: the whole head group lunges forward and dips or tosses up (lunge, hr) — Don's attacks are his head and tusks
   ctx.save(); { const hl = lunge || 0; ctx.translate(60 * hl, -9 * Math.abs(hl)); ctx.translate(60, 100); ctx.rotate(hr || 0); ctx.translate(-60, -100); }
   ctx.fillStyle = fur; ctx.beginPath(); ctx.moveTo(60, 70); ctx.quadraticCurveTo(52, 128, 80, 146 + bob); ctx.quadraticCurveTo(112, 150, 122, 118); ctx.quadraticCurveTo(128, 84, 112, 64); ctx.closePath(); ctx.fill(); ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = furL; ctx.beginPath(); ctx.ellipse(86, 134 + bob, 26, 15, 0.1, 0, Math.PI * 2); ctx.fill();                                    // domed skull
-  ctx.fillStyle = furD; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(66 + i * 9, 146 + bob); ctx.lineTo(70 + i * 9, 158 + bob + (i % 2) * 5); ctx.lineTo(74 + i * 9, 145 + bob); ctx.fill(); }    // forelock
+  ctx.fillStyle = furD; if (!E) for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(66 + i * 9, 146 + bob); ctx.lineTo(70 + i * 9, 158 + bob + (i % 2) * 5); ctx.lineTo(74 + i * 9, 145 + bob); ctx.fill(); }    // forelock
   const tr = urBez([112, 96], [134 + Math.sin(t * 0.1) * 3, 74], [126 + sw * 10, 36], [138 + sw * 14, 14 + Math.sin(t * 0.1) * 2], 14); urTaper(tr, 30, 15, fur);
   ctx.strokeStyle = furD; ctx.lineWidth = 1.6; for (let i = 2; i < 13; i += 2) { const p = tr[i], w = 30 - 15 * (i / 14); ctx.beginPath(); ctx.moveTo(p[0] - w * 0.4, p[1] + 1); ctx.lineTo(p[0] + w * 0.4, p[1] - 1); ctx.stroke(); }    // trunk rings
   ctx.fillStyle = furD; ctx.beginPath(); ctx.ellipse(tr[14][0] + 3, tr[14][1] - 1, 7, 4.5, -0.4, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#8a4a36'; ctx.beginPath(); ctx.ellipse(66, 100, 15, 22, 0.28, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = furD; ctx.beginPath(); ctx.ellipse(70, 106, 15, 22, 0.28, 0, Math.PI * 2); ctx.fill(); // ear
+  ctx.fillStyle = E ? '#b98f90' : '#8a4a36'; ctx.beginPath(); ctx.ellipse(66, 100, E ? 20 : 15, E ? 28 : 22, 0.28, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = furD; ctx.beginPath(); ctx.ellipse(70, 106, E ? 20 : 15, E ? 28 : 22, 0.28, 0, Math.PI * 2); ctx.fill(); // ear (the elephant's are broad fans)
+  if (E) { ctx.strokeStyle = furD; ctx.lineWidth = 1.2; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(52 + i * 3, 70 + i * 7); ctx.quadraticCurveTo(80, 82 + i * 8, 100, 104 + i * 6); ctx.stroke(); } ctx.strokeStyle = furL; ctx.lineWidth = 1; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(-60 + i * 14, 120); ctx.quadraticCurveTo(-56 + i * 14, 98, -62 + i * 14, 80); ctx.stroke(); } }   // skin folds
   ctx.strokeStyle = furL; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(66, 118); ctx.quadraticCurveTo(62, 100, 68, 86); ctx.stroke();
   dot([104, 112], 3.8, '#120a06'); dot([105.2, 113.2], 1.3, '#fff'); ctx.strokeStyle = furD; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(98, 120); ctx.quadraticCurveTo(106, 124, 114, 119); ctx.stroke(); // eye and brow
   for (const [dy, w, col] of [[0, 12, ivD], [-1, 9, ivory]]) { const tu = urBez([106, 82 + dy], [138 + sw * 22, 40 + dy], [180 + sw * 34, 46 + dy], [186 + sw * 34, 98 + dy - sw * 8], 16); urTaper(tu, w, 3.2, col); } // the great curling tusk
@@ -184,14 +189,14 @@ function urFriends(f, J, c) { // Garu in front of Don's forefeet, Sora circling 
   if (eagleOn) { ctx.save(); ctx.globalAlpha = Math.max(0, kd === 'eagleSuper' ? 1 : fade);
     if (kd === 'eagleAir') { const q = ease(k * 1.2), lab = (S.mv && S.mv.label) || '', ai = S.id;
       if (ai === 'urSpin') { const a = k * 5.2; urEagle(c, Math.cos(a) * 70 + 30, 40 + Math.sin(a) * 34, 0.6, 0, 1.1, false, Math.sin(a) >= 0 ? 1 : -1); }                       // circles him as he spins
-      else if (ai === 'urHawk') urEagle(c, 50 + q * 70, 40 - q * 90, Math.min(1, q), 0);                                                                                   // leads the dive
+      else if (ai === 'urHawk') urEagle(c, 50 + q * (urEagleX(f) - 50), 40 - q * 90, Math.min(1, q), 0);                                                                                   // leads the dive
       else if (/Plunging/.test(lab)) urEagle(c, -8, 110 - q * 50, 0.8, 0, 1.1);                                                                                              // tucked, falling with him
       else if (/Sweep/.test(lab)) urEagle(c, -70 + q * 190, 56 - q * 20, Math.min(1, q), 0);                                                                               // across the sweep
       else if (/Butt/.test(lab)) urEagle(c, 56, 18 + q * 14, Math.min(1, q), 0, 1.1, false, 1);
       else urEagle(c, -30 + q * 130, 70 - q * 62, Math.min(1, q), 0); }
     else if (kd === 'eagleSuper') { const ph = (f.mf % 12) / 12, q = ease(ph); urEagle(c, -30 + q * 150, 92 - q * 64, Math.min(1, q), 0); }
-    else if (S.id === 'urDrop') { const q = ease(k), x = 40 + q * 55, y = fl + 430 - q * 380 + (d > 0 ? Math.min(40, d * 5) : 0); urEagle(c, x, y, Math.min(1, q), 0); }          // the stoop: straight down on the target
-    else { const q = ease(k), x = -120 + q * 215, y = fl + 300 - q * 245 + (d > 0 ? Math.min(50, d * 5) : 0); urEagle(c, x, y, Math.min(1, q), 0); } ctx.restore(); }  // the strike: a long diagonal dive from behind
+    else if (S.id === 'urDrop') { const q = ease(k), x = 40 + q * (urEagleX(f) - 40), y = fl + 430 - q * 380 + (d > 0 ? Math.min(40, d * 5) : 0); urEagle(c, x, y, Math.min(1, q), 0); }          // the stoop: straight down on the target
+    else { const q = ease(k), x = -120 + q * (urEagleX(f) + 120), y = fl + 300 - q * 245 + (d > 0 ? Math.min(50, d * 5) : 0); urEagle(c, x, y, Math.min(1, q), 0); } ctx.restore(); }  // the strike: a long diagonal dive from behind
   else if (air || lying) { const hy = J.head ? J.head[1] : 90, ph = globalT * 0.5, by = Math.max(hy + 14, Math.min(hy + 44 + Math.sin(ph) * 4, (GROUND - 56 - f.y - 47) / 0.84)); seg([-2, by - 10], [J.sh[0] - 7, J.sh[1] + 6], 2.6, '#e8a82a'); seg([4, by - 10], [J.sh[0] + 7, J.sh[1] + 6], 2.6, '#e8a82a'); urEagle(c, 16 * carryP, by + 6 * carryP, 0.3 + 0.7 * carryP, ph, 1.5 + 0.25 * carryP); }
   else { const ot = globalT * (herd ? 0.07 : 0.03), hy = (J.head ? J.head[1] : 90) + 54 + 52; urEagle(c, 30 + Math.sin(ot) * 100, hy + Math.sin(globalT * 0.07) * 12 + (herd ? 14 : 0), herd ? 0.1 : 0, 0, herd ? 1.4 : 1.1, false, Math.cos(ot) >= 0 ? 1 : -1); }   // Sora circles over the pair, always on the wing
 }
@@ -203,7 +208,7 @@ function urMount(f, J, c, ride) { // he rides the mammoth Don: it stands on the 
 
 /* ---- his body and spear ---- */
 function drawTamer(J, C0, o) {
-  const f = NF.cur, c = urPal(C0, URU_DEF), t = globalT, td = J.td, n = [td[1], -td[0]], sk = c.skin, sh = NF.shade;
+  const f = NF.cur, c = urPal(C0, URU_DEF); UR_ALT = c.animal === 'alt'; const t = globalT, td = J.td, n = [td[1], -td[0]], sk = c.skin, sh = NF.shade;
   const up = (p, d, k) => [p[0] + td[0] * d + n[0] * k, p[1] + td[1] * d + n[1] * k];
   const unit = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; };
   const thrown = f && f.state === 'attack' && f.move && f.move.id === 'urThrow' && (f.mf || 0) > (f.move.startup || 0);
