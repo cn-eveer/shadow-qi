@@ -45,7 +45,7 @@ function urEagle(c, x, y, k, wing, sc, perch, dirn) { // Sora, a sea eagle in fl
   ctx.restore();
 }
 const urEagleX = f => { const o = typeof fighters !== 'undefined' ? fighters.find(x => x !== f) : null; return o ? Math.max(70, Math.min(380, Math.abs(o.x - f.x) / 0.84)) : 160; };   // (Sora stoops onto where the opponent stands, up to his long reach)
-let UR_TIGER_THUNK = null;   // (Garu's blow is drawn after Don, so he is never hidden behind the mammoth)
+let UR_TIGER_THUNK = null, UR_MOUNT_M = null;   // (Garu's blow is drawn after Don, so he is never hidden behind the mammoth)
 const UR_TG = { swipe: { x0: -34, x1: 106, w: 70, y: [0, 74] }, rake: { x0: -34, x1: 106, w: 70, y: [0, 74] }, bite: { x0: -34, x1: 124, w: 70, y: [0, 36] }, dash: { x0: -108, x1: 154, w: 90, y: [0, 44] }, pounce: { x0: -150, x1: 148, w: 90, y: [0, 66] } };
 function urTigerMode(mv) { if (!mv) return null; const lab = mv.label || '', id = mv.id || ''; if (id === 'urLow') return 'dash'; if (id === 'urSaber') return 'pounce'; if (!(/Garu:|Claw/.test(lab) && (mv.normal || mv.inString))) return null; return /Rake/.test(lab) ? 'rake' : mv.crouch ? 'bite' : 'swipe'; }
 function urTiger(f, mode, k, d) { // where Garu is (and so where his blow lands): one place for the drawing and the hit box. He stops at the opponent's edge instead of running through them
@@ -146,6 +146,7 @@ function urMammoth(c, x, fl, k, sweep, sc, walk, stomp, lunge, hr, shock) { // D
   legAt(-22, 1.6, fur, false); legAt(70, 4.7, fur, true);
   ctx.fillStyle = furL; ctx.beginPath(); ctx.ellipse(-16, 140 + bob, 38, 12, -0.08, 0, Math.PI * 2); ctx.fill();                                // the hump
   // the head and trunk: the whole head group lunges forward and dips or tosses up (lunge, hr) — Don's attacks are his head and tusks
+  if (UR_TIGER_THUNK && UR_MOUNT_M) { const th = UR_TIGER_THUNK; UR_TIGER_THUNK = null; ctx.save(); ctx.setTransform(UR_MOUNT_M); th(); ctx.restore(); }   // (Garu's blow goes between Don's body and his head, so the great head is never buried under the tiger)
   ctx.save(); { const hl = lunge || 0; ctx.translate(60 * hl, -9 * Math.abs(hl)); ctx.translate(60, 100); ctx.rotate(hr || 0); ctx.translate(-60, -100); }
   ctx.fillStyle = fur; ctx.beginPath(); ctx.moveTo(60, 70); ctx.quadraticCurveTo(52, 128, 80, 146 + bob); ctx.quadraticCurveTo(112, 150, 122, 118); ctx.quadraticCurveTo(128, 84, 112, 64); ctx.closePath(); ctx.fill(); ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = furL; ctx.beginPath(); ctx.ellipse(86, 134 + bob, 26, 15, 0.1, 0, Math.PI * 2); ctx.fill();                                    // domed skull
@@ -215,9 +216,9 @@ function urFriends(f, J, c) { // Garu in front of Don's forefeet, Sora circling 
   if (an && !air) { const m = urMountAnim(an, k, d); UR_TILT = m.tilt; UR_SW = m.sw; UR_LIFT = m.lift; UR_STOMP = m.stomp; UR_LUNGE = m.lunge; UR_HR = m.hr; UR_SHOCK = m.shock; if (m.walk !== undefined) UR_WALK = m.walk; }
   // Garu: in front of the forefeet; in a move he springs forward (a pounce: high arc; a bite at the floor: low)
   UR_TIGER_THUNK = null;
-  if (tigerOn) { UR_TIGER_THUNK = () => { ctx.save(); ctx.globalAlpha = Math.max(0, fade); const all = S.kind === 'all';
+  if (tigerOn) { UR_TIGER_THUNK = () => { ctx.save(); const all = S.kind === 'all';
     UR_SABM = all ? ['swipe', 'pounce', 'rake', 'bite'][(f._urHi || 0) % 4] : urTigerMode(S.mv) || (S.id === 'urLow' ? 'dash' : S.id === 'urSaber' ? 'pounce' : S.crouch ? 'bite' : 'swipe');
-    const tg = urTiger(f, UR_SABM, k, d); urSaber(c, tg.x, gl, tg.q, 0, 1.25, UR_SABM === 'pounce' ? 44 : UR_SABM === 'swipe' || UR_SABM === 'rake' ? 12 : 4); ctx.restore(); }; }
+    const tg = urTiger(f, UR_SABM, k, d); if (!all && leave > 0) { const lv = Math.min(1, leave); tg.x = tg.x * (1 - lv) + UR_TG[UR_SABM].x0 * lv; } urSaber(c, tg.x, gl, tg.q, 0, 1.25, UR_SABM === 'pounce' ? 44 : UR_SABM === 'swipe' || UR_SABM === 'rake' ? 12 : 4); ctx.restore(); }; }
   // Sora: circles; a call brings him down on the target; carries him when he jumps
   if (eagleOn) { ctx.save(); ctx.globalAlpha = Math.max(0, kd === 'eagleSuper' ? 1 : fade);
     if (kd === 'eagleAir') { const q = ease(k * 1.2), lab = (S.mv && S.mv.label) || '', ai = S.id;
@@ -235,8 +236,8 @@ function urFriends(f, J, c) { // Garu in front of Don's forefeet, Sora circling 
 }
 function urMount(f, J, c, ride) { // he rides the mammoth Don: it stands on the floor, he sits on its back (the body is drawn 'ride' higher); Sora perches on its brow
   const dis = urDis(f, J), air = f.y > 6, fl = Math.min(J.f1[1], J.f2[1]) - 4 - ride, gl = air ? -(UR_HIP + f.y / 0.84) : dis ? -((f.hipUp || UR_HIP) + f.y / 0.84) : fl;
-  ctx.save(); ctx.translate(0, -ride); const g0 = air || dis ? gl : fl + ride; if (air || dis) ctx.translate(urMountOff(f), 0); urMammoth(c, -26, g0 + UR_LIFT, 1, UR_SW, 0.8, UR_WALK, UR_STOMP, UR_LUNGE, UR_HR, UR_SHOCK); if (!UR_TIGER_BUSY) { ctx.save(); if (UR_TILT && !air && !dis) { const px = -63; ctx.translate(px, g0); ctx.rotate(-UR_TILT); ctx.translate(-px, -g0); } urSaber(c, -34, g0 - 2, UR_TIGER_ROAR ? 0.01 : 0, 0, 1.25, 0); ctx.restore(); } ctx.restore();
-  if (UR_TIGER_THUNK) { const th = UR_TIGER_THUNK; UR_TIGER_THUNK = null; th(); }
+  ctx.save(); ctx.translate(0, -ride); const g0 = air || dis ? gl : fl + ride; if (air || dis) ctx.translate(urMountOff(f), 0); UR_MOUNT_M = ctx.getTransform(); urMammoth(c, -26, g0 + UR_LIFT, 1, UR_SW, 0.8, UR_WALK, UR_STOMP, UR_LUNGE, UR_HR, UR_SHOCK); if (!UR_TIGER_BUSY) { ctx.save(); if (UR_TILT && !air && !dis) { const px = -63; ctx.translate(px, g0); ctx.rotate(-UR_TILT); ctx.translate(-px, -g0); } urSaber(c, -34, g0 - 2, UR_TIGER_ROAR ? 0.01 : 0, 0, 1.25, 0); ctx.restore(); } ctx.restore();
+  UR_MOUNT_M = null; if (UR_TIGER_THUNK) { const th = UR_TIGER_THUNK; UR_TIGER_THUNK = null; th(); }
 }
 
 /* ---- his body and spear ---- */
