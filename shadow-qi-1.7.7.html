@@ -21300,7 +21300,7 @@ const LONGEST = {
   ninja: [["→ → + K", 'start', { btn: "hk", ff: true }], ["U", 'air', { btn: "lp" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["K", 'air', { btn: "hk" }], ["↓ + I", 'linkBuf', { btn: "hp", down: true }], ["W", 'jump', { up: true }], ["I", 'airChain', { btn: "hp" }], ["← ← + K", 'cancel', { btn: "hk", bb: true }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
   brawler: [["↓ + I", 'start', { btn: "hp", down: true }], ["← ← + K", 'cancel', { btn: "hk", bb: true }], ["↓ + I", 'air', { btn: "hp", down: true }], ["I", 'air', { btn: "hp" }], ["J", 'chain', { btn: "lk" }], ["← ← + Punch + Kick", 'cancel', { btn: "hp", sup: true, bb: true }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
   staff: [["↓ + I", 'start', { btn: "hp", down: true }], ["← ← + K", 'air', { btn: "hk", bb: true }], ["U", 'air', { btn: "lp" }], ["I", 'air', { btn: "hp" }]], // (1.7.1: checked against the new frame data — every step lands; each step carries its own input)
-  psychic: [['↓ + K', 'start'], ['→ → + I', 'cancel'], ['U', 'air'], ['→ → + I', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
+  psychic: [['↓ + K', 'start'], ['→ → + I', 'cancel'], ['U', 'air'], ['→ → + I', 'cancel'], ['U', 'air'], ['I', 'chain']],
   paladin: [['→ → + J', 'start'], ['U', 'air'], ['I', 'chain'], ['↓ + I', 'chain'], ['→ → + K', 'cancel'], ['U', 'air'], ['U', 'chain']],
   kappa: [['→ → + K', 'start'], ['U', 'air'], ['I', 'chain'], ['← ← + K', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
   gunman: [['↓ + I', 'start'], ['W', 'jump'], ['U', 'airHit'], ['← ← + K', 'cancel'], ['↓ + I', 'start'], ['W', 'jump'], ['U', 'airHit'], ['← ← + K', 'cancel']],
@@ -21335,7 +21335,7 @@ const COMBO_PICK = {
 };
 // 1.7.7: the ten samples are chosen by rule, not by hand: no two start with the same command and no two end with the same one (a maximum matching of starts to finishers
 // over every sample the fighter has; if the fighter ends nearly everything with one move, the last two (then three) commands are compared instead), spread from short to long, the longest last.
-const COMBO_WHIFF = ['brawler|Jab links into the tackle', 'alchemist|Hohen far back (long): uppercut, pill']; // (1.7.7: tested — the last blow misses; never picked)
+const COMBO_WHIFF = ['brawler|Jab links into the tackle', 'staff|Cloud Launcher confirm', 'psychic|Psychic Lift: two juggles', 'psychic|Triple Ray: two juggles', 'psychic|Counter Gravity Well', 'psychic|Air trap: two juggles', 'psychic|Lyra mid-air: juggle', 'gunman|Quick Draw into the string', 'gunman|Jesse string: five hits', 'gunman|Jesse string: launcher', 'salary|Five-hit paperwork string', 'salary|Rush Shove into Dogeza Uppercut', 'salary|Devil:', 'salary|Counter Launch:', 'alchemist|Golem in front (quick)', 'alchemist|Hohen far back', 'alchemist|Pincer', 'alchemist|Golem behind them (quick)', 'alchemist|Bedrock Stride', 'alchemist|Armour, close (quick)', 'alchemist|Armour, mid range (quick)', 'alchemist|Armour, far (long)']; // (1.7.7: tested one by one — the last blow doesn't land; never picked)
 function pickDistinctCombos(all, n, key) {
   all = all.filter(d => !COMBO_WHIFF.some(w => (key + '|' + d.name.replace(/^\d+\.\s/, '')).startsWith(w)));
   const startOf = d => d.steps[0].key, finOf = (d, k) => d.steps.slice(-k).map(s => s.key).join('>');
