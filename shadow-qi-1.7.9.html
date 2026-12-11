@@ -656,6 +656,17 @@ body.mobile .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(safe-ar
 body.mobile.hasbar .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px), (100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 16 / 9)}
 body.mobile .tbar{top:calc(env(safe-area-inset-top,0px) + 4px)}
 
+.tdpad{gap:1.5%}
+.tdpad button{font-size:clamp(16px,3.2cqw,28px);border-radius:12px}
+@media (max-height:520px),(max-width:760px){
+  .selscr .sback{top:max(8px,3cqw);left:max(8px,2cqw)}
+  .selscr .seltop{top:max(8px,2.6cqw)}
+  .selscr .seltop .logo{margin-bottom:2px}
+  .selscr .selask{margin-top:3px}
+  .selsteps{margin-top:5px}
+  .selscr:not(.online) .selmid{top:max(104px,14.6cqw)}
+}
+
 </style>
   </head>
   <body>
@@ -24843,6 +24854,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'キャラ選択（CPU対戦・オンライン・トレーニング・CPU対CPU・コンボ見本）で、1キャラ2色から色を選べるように（これまでの2P色を選べる）。選んだ色は保存され、オンラインでは相手にも反映されます。チュートリアルは対象外',
       'キャラ選択でOKを押すと、そのキャラが技を2つ繰り出し、光の演出が出てから対戦が始まります',
       'スマホ（iPhone 10〜15サイズ）：キャラ選択画面を整理。チュートリアルは「試す」で操作パネルと重ならないよう調整。Chromeの全画面表示（上下の安全領域）でも画面が切れないように修正',
+      'スマホ：左の操作（スティック・十字ボタン）を大きくし、ゲーム画面に近づけました。キャラ選択画面の上部に余白を追加',
       '当たり判定をアニメーションに合わせ直しました：槍・ドンの牙と鼻・ガルの爪と牙・ソラの突進が、実際に描かれている攻撃部位の位置だけに判定を持ちます（スーパーを除く）。',
       'ウルのサンプルコンボを作り直し：全て途中で相手が立たない本物の連続技（打ち上げ・空中追撃・バウンド・ガルの飛びかかりで締め）に差し替え、最後まで通ることを確認しました。',
       'ウルが転がるとき、ドン・ガル・ソラまで一緒に回らないように修正しました。',
@@ -26222,11 +26234,11 @@ function layoutTouch() {
   const pad = document.getElementById('tpad'), btns = document.getElementById('tbtns'), pause = document.getElementById('tpause'), dpad = document.getElementById('tdpad'), tmode = document.getElementById('tmode');
   let size, padL, btnL, top, bw, btnT; // (the buttons: 2 × 3, U I / J K / O GRAB, a small label under each — taller than the pad)
   const dia = w => w * 0.44, lab = w => Math.max(8, Math.round(dia(w) * 0.22)), tall = w => 3 * dia(w) + 3 * (lab(w) + 6) + 2 * 4; // (button width, label size, the whole block's height)
-  if (side) { size = Math.min(side - 14, vh * 0.42); padL = ins.l + (side - size) / 2; top = ins.t + (vh0 - vh) + vh * 0.62 - size / 2; bw = Math.min(side - 8, size * 1.15); while (tall(bw) > vh - 106 && bw > 60) bw -= 4; btnL = vw - ins.r - side + (side - bw) / 2; btnT = ins.t + (vh0 - vh) + Math.min(vh - 40 - tall(bw), Math.max(66, vh * 0.62 - tall(bw) / 2)); } // (40 px clear at the bottom: the training bar)
-  else { const r = stageEl.getBoundingClientRect(); size = Math.min(r.width * 0.19, r.height * 0.36); padL = r.left + r.width * 0.025; top = r.bottom - r.height * 0.05 - size; bw = size * 0.85; btnL = r.right - r.width * 0.025 - bw; btnT = r.bottom - r.height * 0.05 - tall(bw); }
+  if (side) { size = Math.min(side + 20, vh * 0.5); padL = ins.l + side - size + 24; top = ins.t + (vh0 - vh) + vh * 0.62 - size / 2; bw = Math.min(side - 8, size * 1.15); while (tall(bw) > vh - 106 && bw > 60) bw -= 4; btnL = vw - ins.r - side + 3; btnT = ins.t + (vh0 - vh) + Math.min(vh - 40 - tall(bw), Math.max(66, vh * 0.62 - tall(bw) / 2)); } // (40 px clear at the bottom: the training bar)
+  else { const r = stageEl.getBoundingClientRect(); size = Math.min(r.width * 0.23, r.height * 0.44); padL = r.left + r.width * 0.015; top = r.bottom - r.height * 0.05 - size; bw = size * 0.85; btnL = r.right - r.width * 0.025 - bw; btnT = r.bottom - r.height * 0.05 - tall(bw); }
   Object.assign(pad.style, { left: padL + 'px', top: top + 'px', width: size + 'px', height: size + 'px', right: 'auto', bottom: 'auto' });
   Object.assign(dpad.style, { left: padL + 'px', top: top + 'px', width: size + 'px', height: size + 'px' }); // (the arrow buttons take the stick's place)
-  const ms = Math.max(26, Math.min(36, size * 0.24)); Object.assign(tmode.style, { left: (padL + size / 2 - ms / 2) + 'px', top: Math.max(ins.t + (vh0 - vh) + 6, top - ms - 10) + 'px', width: ms + 'px', height: ms + 'px', fontSize: Math.round(ms * 0.5) + 'px' }); // (the switch: above the pad, small, far from the thumb)
+  const ms = Math.max(26, Math.min(36, size * 0.24)); Object.assign(tmode.style, { left: (padL + size / 2 - ms / 2) + 'px', top: Math.max(ins.t + (vh0 - vh) + 6, top - ms - 18) + 'px', width: ms + 'px', height: ms + 'px', fontSize: Math.round(ms * 0.5) + 'px' }); // (the switch: above the pad, small, far from the thumb)
   const d = dia(bw), lh = lab(bw);
   Object.assign(btns.style, { left: btnL + 'px', top: btnT + 'px', width: bw + 'px', height: 'auto', right: 'auto', bottom: 'auto', columnGap: (bw - 2 * d) + 'px', rowGap: (lh + 10) + 'px', paddingBottom: (lh + 6) + 'px', gridAutoRows: d + 'px' });
   btns.querySelectorAll('button').forEach(b => { b.style.fontSize = Math.round(d * (b.classList.contains('tgrab') ? 0.24 : 0.42)) + 'px'; const sm = b.querySelector('small'); if (sm) sm.style.fontSize = lh + 'px'; });

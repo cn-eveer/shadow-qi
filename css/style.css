@@ -582,3 +582,14 @@ body.mobile main{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-ar
 body.mobile .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px), (100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 16 / 9)}
 body.mobile.hasbar .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px), (100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 16 / 9)}
 body.mobile .tbar{top:calc(env(safe-area-inset-top,0px) + 4px)}
+
+.tdpad{gap:1.5%}
+.tdpad button{font-size:clamp(16px,3.2cqw,28px);border-radius:12px}
+@media (max-height:520px),(max-width:760px){
+  .selscr .sback{top:max(8px,3cqw);left:max(8px,2cqw)}
+  .selscr .seltop{top:max(8px,2.6cqw)}
+  .selscr .seltop .logo{margin-bottom:2px}
+  .selscr .selask{margin-top:3px}
+  .selsteps{margin-top:5px}
+  .selscr:not(.online) .selmid{top:max(104px,14.6cqw)}
+}
