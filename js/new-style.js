@@ -299,8 +299,11 @@ const GUARD_DECL = { kappa: /^Shell Slam$/, alchemist: /^(Elbow Drive|Stone Swee
     if (m && !m.minActDone && f.mf >= 2 && f.mf <= 3) { m.minActDone = 1;
       if (m.startup < 900 && m.active > 0 && m.active < MINACT && !m.super && !m.parry && !m.grab && !m.kGrab && !m.heal && !m.held && !/Aegis|Call|Trap|Heal|Parry/i.test(m.id || '')) { const x = MINACT - m.active, take = Math.min(x, Math.max(0, (m.recovery || 0) - 4)); m.active += x; m.recovery -= take; m.activeExt = (m.activeExt || 0) + take; m.activeAdd = (m.activeAdd || 0) + (x - take); } }
     return base.apply(this, arguments); }; }
+// the training readout shows the whole window the blow was out for, even when a contact gave the added frames back
+{ const base = fdMeasure; fdMeasure = function (f, d) { if (d.act0 === undefined) d.act0 = d.act; const was = d.done; base.apply(this, arguments);
+    const m = d.mv, full = d.act0 == null ? null : Math.max(d.act0, m && m.actFull || 0, m && m.active < 900 ? m.active : 0, d.act0 + (m && m.activeAdd || 0) + (m && m.activeExt || 0)); if (!was && d.done && m && (d.live || d.res) && full != null && full < 900 && d.liveN < full) { const x = full - d.liveN; d.act = full; if (m.actFull && d.rec > 0) d.rec = Math.max(m.recovery || 0, d.rec - x); } }; }
 { const base = applyHit; applyHit = function (a, d, h) { const m = a && a.state === 'attack' && a.move;
-    if (m && m.activeAdd && !m.addCut && !(h && h.proj) && (a.hitCount || 0) + 1 >= (m.kHits ? m.kHits.length : (m.multi || 1))) { m.addCut = 1; m.active = Math.max(a.mf - m.startup, m.active - m.activeAdd); }
+    if (m && m.activeAdd && !m.addCut && !(h && h.proj) && (a.hitCount || 0) + 1 >= (m.kHits ? m.kHits.length : (m.multi || 1))) { m.addCut = 1; m.actFull = m.active; m.active = Math.max(a.mf - m.startup, m.active - m.activeAdd); }
     return base.apply(this, arguments); }; }
 // Longer active frames (1.7.10+): every blow stays out a little longer (and holds its hitting pose) before the recovery pulls it back.
 // Start-up and recovery are untouched. (Techniques built by the hit-sequence engine get theirs there, on their last hit.)
