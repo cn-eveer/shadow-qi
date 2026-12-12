@@ -108,6 +108,7 @@ function specDemo(key, c, i) {
     let when = 'start', cE = '', cJ = '';
     if (j === 0) { if (s.jumpIn) { steps.push(S('W', 'jump', { up: true })); when = 'jumpIn'; inp.tLand = 17; cE = 'jump, '; cJ = 'ジャンプ・'; } else if (c.ch) when = 'counter'; }
     else switch (s.k) {
+      case 'free': when = 'start'; cE = ' ▸ '; cJ = '▸'; break; // (the next move as soon as he is free: after a movement technique that has no hit to wait for)
       case 'link': when = 'linkBuf'; cE = ' ▸ '; cJ = '▸'; break;
       case 'string': when = 'chain'; cE = ', '; cJ = '、'; break;
       case 'airchain': when = 'airChain'; cE = ' ▸ '; cJ = '▸'; break;

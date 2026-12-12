@@ -17558,7 +17558,7 @@ NF_COMBOS.miles = [
   { type: 'Juggles', n: 'X8', tier: 'Long · strong', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + J', k: 'juggle', land: true }] },
   { type: 'Juggles', n: 'X7', tier: 'Long · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
   { type: 'Juggles', n: 'X9', tier: 'Long · strong', bars: '0', steps: [{ r: '→ → + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
-  { type: 'Juggles', n: 'BS', tier: 'Short · strong', bars: '0', steps: [{ r: '→ → + K' }, { r: '↓ + → → + K', k: 'link' }] },
+  { type: 'Juggles', n: 'BS', tier: 'Short · strong', bars: '0', steps: [{ r: '→ → + U' }, { r: '↓ + → → + K', k: 'free' }] },
   { type: 'Juggles', n: 'C1', tier: 'Long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + K', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
   { type: 'Juggles', n: 'F1', tier: 'Long', bars: '0', steps: [{ r: '→ → + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }, { r: '→ → + U', k: 'juggle', land: true }, { r: '↓ + I', k: 'juggle' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
   { type: 'Juggles', n: 'B1', tier: 'Long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + J', k: 'juggle', land: true }] },
@@ -22487,6 +22487,7 @@ function specDemo(key, c, i) {
     let when = 'start', cE = '', cJ = '';
     if (j === 0) { if (s.jumpIn) { steps.push(S('W', 'jump', { up: true })); when = 'jumpIn'; inp.tLand = 17; cE = 'jump, '; cJ = 'ジャンプ・'; } else if (c.ch) when = 'counter'; }
     else switch (s.k) {
+      case 'free': when = 'start'; cE = ' ▸ '; cJ = '▸'; break; // (the next move as soon as he is free: after a movement technique that has no hit to wait for)
       case 'link': when = 'linkBuf'; cE = ' ▸ '; cJ = '▸'; break;
       case 'string': when = 'chain'; cE = ', '; cJ = '、'; break;
       case 'airchain': when = 'airChain'; cE = ' ▸ '; cJ = '▸'; break;
@@ -25497,13 +25498,13 @@ function mlSuperFX(f) {
     d.stun = Math.max(1, n + (a.move.landT || 0) + ML_DIVE_GAP + ML_DIVE_FIX); }
   return r; }; }
 
-/* ---- turn-around lag: someone Miles has just run through keeps looking the old way for a long, deliberate while (so the Back Heel Strike and the back-hit bonus are usable right after every pass).
+/* ---- turn-around lag: someone Miles has just switched sides with (his movement techniques only, no attack) keeps looking the old way for a long, deliberate while (so the Back Heel Strike and the back-hit bonus are usable right after every pass).
         It lasts until 20 frames after the swap AND until his move has finished its active frames and 8 more; a hit, a knock-down, hit-stun or an attack of their own ends it at once.
         Only after a Miles run that really swapped the sides; nothing else about facing changes ---- */
 const ML_TURN_HOLD = 20, ML_TURN_REC = 8;
 { const base = update; update = function (f, o, inp) {
     if (!f || !o || o.key !== 'miles' || f.key === 'miles') return base.apply(this, arguments);
-    const side = Math.sign(o.x - f.x), pf = f.facing, mm = o.state === 'attack' && o.move && (o.move.mlPlan || o.move.mlZig) ? o.move : null;
+    const side = Math.sign(o.x - f.x), pf = f.facing, mm = o.state === 'attack' && o.move && o.move.mlPlan && o.move.mlMove ? o.move : null; // (only his movement techniques — Flicker Step, Wall Kick Dash, Sky Run, the air ones — not the attack passes)
     if (f.mlSide && side && side !== f.mlSide && mm) { f.mlHold = { face: pf, t0: game.frame }; }
     if (side) f.mlSide = side;
     const r = base.apply(this, arguments), H = f.mlHold;
@@ -25545,7 +25546,7 @@ const ML_BACK_MUL = 1.3;
     const X = { 'Charge Dash': ja ? '6〜36Fアーマー（1発だけ耐える。2発目で止まる）。光って見える間がアーマー。340px固定で相手をすり抜ける。' : 'Armor 6–36F: absorbs exactly ONE hit (the second stops it); it glows while the armor is up. Fixed 340 px, runs through them.',
       'Vertical Liner': ja ? '真上に240px蹴り上げ（打ち上げ・対空：空中攻撃と頭上段にアーマー）、その場でかかとを落とす（頭上段・ダウン）。' : 'Straight up 240 px on a rising kick (launcher, anti-air: armor against jump attacks and overheads), then the heel drops in the same place (overhead, knockdown).',
       'Heel Counter': ja ? 'かかと受け：4F目から構え、戻り8F。構え中に攻撃を受けると反撃の3連蹴り（ダウン）。他のキャラの← ← + Uと同じ役目（マイルの← ← + Uは壁蹴りダッシュなので、↓を押しながら← ← + U）。' : 'A parry (ready on the 4th frame, 8F to recover). If hit while it is up he answers with a 3-kick counter (knockdown). It is what ← ← + U is for the others; Miles\'s ← ← + U is the Wall Kick Dash, so it is ↓ held + ← ← + U.',
-      'Back Heel Strike': ja ? '背面専用：相手が自分に背を向けているときだけ出る（発生4F・ダウン）。→ →での走り抜けの直後が狙い目。相手がこちらを向いているときは、同じ入力が↓ + K（スライド足払い）になる。ガードは可能。' : 'Back attack: only comes out when the opponent is looking AWAY from him (4F start-up, knockdown) — aim for right after a → → pass. If they face him, the same keys are just ↓ + K (Slide Sweep). Guardable.',
+      'Back Heel Strike': ja ? '背面専用：相手が自分に背を向けているときだけ出る（発生4F・ダウン）。→ → + U（瞬身）で背後に回った直後が狙い目。相手がこちらを向いているときは、同じ入力が↓ + K（スライド足払い）になる。ガードは可能。' : 'Back attack: only comes out when the opponent is looking AWAY from him (4F start-up, knockdown) — aim for right after a → → + U Flicker Step puts you behind them. If they face him, the same keys are just ↓ + K (Slide Sweep). Guardable.',
       'Rising Heel': ja ? '対空：空中攻撃と頭上段にアーマー。打ち上げ。' : 'Anti-air: armor against jump attacks and overheads. Launches.',
       'Sprint Axe Heel': ja ? '頭上段：立ちガードで防ぐ、しゃがみガードでは防げない。' : 'Overhead: block it standing; crouching guard does not stop it.' }[r.nm];
     if (X) info += ' ' + X;
@@ -25626,7 +25627,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'コンボ見本は11本。キャラ選択画面とオープニングも13人に対応しました。',
       '空中ダッシュ技と空中ダイブのガード時の硬直差を設計値（−14〜−22）に合わせました。',
       'マイルの新技「背面蹴り」（↓ + → → + K）。相手が背を向けているときだけ出る（発生4F・ダウン）。向かい合っていると↓ + K（足払い）になります。',
-      'マイルが走り抜けた相手は約20F背を向けたままになり、背中に当たる技は全部ダメージ+30%（「背面ヒット」）。コンボ見本に背面蹴りを追加しました。',
+      '瞬身など位置を入れ替える移動技の後、相手は約20F背を向けたままになります（攻撃の走り抜けは従来どおり）。背中に当たる技は全部ダメージ+30%（「背面ヒット」）。コンボ見本は瞬身→背面蹴りです。',
     ] },
     { g: '操作', items: [
       'スマホのChromeで、画面の右側がブラウザの帯でかくれているとき、ゲーム画面とボタンを見えている範囲の中央にそろえました。',
