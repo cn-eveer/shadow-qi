@@ -137,12 +137,12 @@ SPEC_CFG.tamer = {
   tech: {
     '← → + U': { id: 'urThrow', slot: 'bf:lp', mode: 'shot' },
     '→ → + U': { id: 'urCharge', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'urRChargeW', dsp: 14, poses: ['urRCharge'], winds: ['urRChargeW'] },
-    '→ → + I': { id: 'urEagle', slot: 'fPH', mode: 'seq', go: 'step', poses: ['urCall'], winds: ['urCallW'] },
+    '→ → + I': { id: 'urEagle', slot: 'fPH', mode: 'seq', go: 'step', dsp: 14, poses: ['urCall'], winds: ['urCallW'] },
     '→ → + J': { id: 'urLow', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'urRKW', dsp: 14, poses: ['urRdK'], winds: ['urRKW'] },
-    '→ → + K': { id: 'urSaber', slot: 'fKH', mode: 'seq', go: 'step', poses: ['urRK'], winds: ['urRKW'] },
+    '→ → + K': { id: 'urSaber', slot: 'fKH', mode: 'seq', go: 'step', dsp: 14, poses: ['urRK'], winds: ['urRKW'] },
     '← ← + U': { id: 'urParry', slot: 'bP', mode: 'parry', counter: 'urCounter', base: 'pushParry', parryPose: 'urRGuard', poses: ['urRLean'], winds: ['urRGuard'] },
-    '← ← + I': { id: 'urMammoth', slot: 'bPH', mode: 'seq', go: 'step', poses: ['urRSweep'], winds: ['urRSweepW'] },
-    '← ← + J': { id: 'urBackThrust', slot: 'bK', mode: 'seq', go: 'step', poses: ['urRSlam'], winds: ['urRRear'] },
+    '← ← + I': { id: 'urMammoth', slot: 'bPH', mode: 'seq', go: 'step', dsp: 14, poses: ['urRSweep'], winds: ['urRSweepW'] },
+    '← ← + J': { id: 'urBackThrust', slot: 'bK', mode: 'seq', go: 'step', dsp: 14, poses: ['urRSlam'], winds: ['urRRear'] },
     '← ← + K': { id: 'urDrop', slot: 'bKH', mode: 'seq', go: 'leap', goPose: 'urBackW', poses: ['urHowl', 'urHowl'], winds: ['urHowlW', 'urHowl'] },
     '(in air) → → + I': { id: 'urHawk', mode: 'seq', go: 'air', air: 'drop', poses: ['urDive', 'urDive'], winds: ['urAirIW', 'urDive'] },
     '(in air) ← ← + K': { id: 'urSpin', mode: 'seq', go: 'air', air: 'flip', travel: 110, poses: ['urFlip'], winds: ['urAirIW'] },
@@ -176,10 +176,10 @@ LABEL_JA['Stampede'] = '暴走'; LABEL_JA['Bond Call'] = '絆の呼び声';
 
 /* ---- sample combos: the engine's measured routes for a long-reach fighter (Kagura's), under his own move names; ones that do not complete are dropped by combo-set.js's check ---- */
 NF_COMBOS.tamer = [
-  { type: 'Juggles', n: 'X0', tier: 'Long · strong', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) K", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + K", "k": "juggle", "land": true}] },
-  { type: 'Juggles', n: 'X1', tier: 'Long · strong', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) J", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + K", "k": "juggle", "land": true}] },
-  { type: 'Juggles', n: 'X2', tier: 'Long · strong', bars: '0', steps: [{"r": "U, I", "h": 0}, {"r": "U, I", "h": 1, "k": "string"}, {"r": "(in air) K", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + K", "k": "juggle", "land": true}] },
-  { type: 'Juggles', n: 'X3', tier: 'Long · strong', bars: '0', steps: [{"r": "U, I", "h": 0}, {"r": "U, I", "h": 1, "k": "string"}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) J", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + K", "k": "juggle", "land": true}] },
+  { type: 'Juggles', n: 'X0', tier: 'Long · strong', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) K", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + U", "k": "juggle", "land": true}] },
+  { type: 'Juggles', n: 'X1', tier: 'Long · strong', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) J", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + U", "k": "juggle", "land": true}] },
+  { type: 'Juggles', n: 'X2', tier: 'Long · strong', bars: '0', steps: [{"r": "U, I", "h": 0}, {"r": "U, I", "h": 1, "k": "string"}, {"r": "(in air) K", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + U", "k": "juggle", "land": true}] },
+  { type: 'Juggles', n: 'X3', tier: 'Long · strong', bars: '0', steps: [{"r": "U, I", "h": 0}, {"r": "U, I", "h": 1, "k": "string"}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) J", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + U", "k": "juggle", "land": true}] },
   { type: 'Juggles', n: 'X4', tier: 'Medium', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}] },
   { type: 'Juggles', n: 'X5', tier: 'Short', bars: '0', steps: [{"r": "K"}, {"r": "→ → + U", "k": "tcancel"}] },
   { type: 'Juggles', n: 'X6', tier: 'Short', bars: '0', steps: [{"r": "I"}, {"r": "→ → + U", "k": "tcancel"}] },

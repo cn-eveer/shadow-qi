@@ -92,7 +92,7 @@ function msStyled(P, v, env, ak, live) {
 // pose that is drawn is tidied and given its shape, so no blow, no guard and no frame can change.
 function msDisplayPose(f) {
   const p = f.pose; if (!MS.on || !p || f.key === 'ninja') return p;
-  const mv = f.state === 'attack' && f.move, D = mv && MS.style && MS.D[f.key], v0 = D && D[msKey(mv)], v = mv && MS.style && MS_H[f.key] ? msVec(f, mv, v0) : v0;
+  const mv = f.state === 'attack' && f.move, D = mv && MS.style && MS.D[f.key], v0 = D && D[msKey(mv)], v = typeof sigWindV === 'function' ? sigWindV(f, mv, mv && MS.style && MS_H[f.key] ? msVec(f, mv, v0) : v0) : (mv && MS.style && MS_H[f.key] ? msVec(f, mv, v0) : v0);
   if (!v) return MS.real ? msRealize(p, !!(mv && msLive(f, mv))) : p;
   return msStyled(p, v, msEnv(f, mv), MS_ARM[f.key] != null ? MS_ARM[f.key] : 1, msLive(f, mv));
 }

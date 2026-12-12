@@ -58,7 +58,7 @@ const conductIn = (f, mv, mf) => { // the doctor keeps conducting until the gole
   else if (committed) mv.recovery = Math.max(mv.recovery, mf - mv.startup - mv.active + 2); // (it's been thrown and missed or been guarded: he's open)
 };
 const holdMul = f => (f.golem && f.golem.hold ? 1.6 : 1); // (the golem is holding them: his blows hit harder)
-const nearO = (f, o) => Math.abs(o.x - f.x) <= 120 && o.y < 70; // close enough for the stone-knuckle
+const nearO = (f, o) => Math.abs(o.x - f.x) <= 120 && o.y < 100; // close enough for the stone-knuckle
 function selfPunch(f, o, p) { // his own blow (the stone-knuckle)
   const hb = boxOf(f, p.box), hu = hurtbox(o, false, !!p.low); (game.dbgRays = game.dbgRays || []).push({ boxes: [hb], t: game.frame }); /* (training's hitbox view shows it) */ if (!hu || !overlap(hb, hu)) return;
   const res = applyHit(f, o, { type: 'mid', chip: false, proj: false, str: 0, gdrain: 2, label: 'Stone Knuckle', ...p }, Math.sign(o.x - f.x) || f.facing, hb, hu);

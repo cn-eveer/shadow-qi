@@ -57,6 +57,14 @@ const SIG = {
 SIG.ninja.walkKeep = true;
 const SIG_OVR = ['t', 'c', 'hd', 'tw', 'pt', 'hy', 'a1u', 'a1l', 'a2u', 'a2l', 'l1u', 'l1l', 'l2u', 'l2l'];
 const sigApply = (p, o) => { if (!o) return p; const q = { ...p }; for (const k of SIG_OVR) if (o[k] != null) q[k] = o[k]; return q; };
+// 1.7.11: the stance of the start-up frames (the pose before the blow comes out) is told apart: each fighter leans, turns and sets arms and legs differently from the others, on every command (DRAWING ONLY).
+// Values are degrees on top of the move's own shape (SIG_CH order); the body part stays a little into the blow, the limbs are let go before the first frame that can hit.
+const SIG_WIND = {kagu: { t: 4, pt: -9, a1f: -18, l1u: 8, l1k: 2, l2u: -18, l2k: -8 }, mirai: { t: 7, c: -1, hd: -9, a1u: 1, a2f: 1, l1k: -16, l2k: -1 }, tamer: { t: 7, a1u: 18, a1f: -3, a2u: -5, l1k: -15, l2k: 17 }, staff: { t: -8, tw: 9, pt: -9, a1u: -6, a2f: -7, l1k: -1, l2u: 14 }, psychic: { a1u: -1, a1f: 7, a2u: 2, a2f: 7, l1u: -1, l2k: 14 }, paladin: { t: -4, tw: -4, pt: 6, a1u: -12, a1f: 2, a2u: 4, a2f: 2, l1k: 4, l2u: -4 }, kappa: { t: 9, c: 3, a1f: 11, a2u: 5, a2f: 8, l1u: -14, l1k: -2, l2k: -4 }, gunman: { t: -5, c: -9, tw: 3, pt: 9, a1u: -8, a1f: -3, a2f: -6, l1u: 6, l1k: -4, l2k: -1 }, salary: { t: -9, tw: -9, a1u: -2, a2u: 1, a2f: -13, l1u: -13, l1k: 1, l2u: 10, l2k: 2 }, alchemist: { a1u: -1, a2u: -1, l1k: 10 } };
+function sigWindV(f, mv, v) {
+  const W = SIG_WIND[f.key]; if (!W || !mv || f.state !== 'attack') return v;
+  const S = mv.hitFrom != null ? Math.min(mv.startup, mv.hitFrom) : mv.startup, k = f.pre > 0 || f.mf < S ? 1 : Math.max(0, 1 - (f.mf - S) / 6); if (k <= 0) return v;
+  const q = v ? v.slice() : new Array(14).fill(0); for (const c in W) q[SIG_CH[c]] += W[c] * k; return q;
+}
 function sigVec(S, mv) { // the added shape for this move: 'all' plus its own kind
   const v = new Array(14).fill(0), add = o => { if (o) for (const k in o) v[SIG_CH[k]] += o[k]; };
   add(S.atk.all); add(mv.air ? S.atk.air : mv.crouch ? S.atk.low : !mv.normal ? S.atk.tech : mv.kind === 'k' ? S.atk.k : S.atk.p); return v;
@@ -65,7 +73,7 @@ const SIG_GROUND = { stand: 1, crouch: 1, guard: 1, blockstun: 1, dash: 1, bdash
 const SIG_STATE = { stand: 'idle', crouch: 'crouch', guard: 'guard', blockstun: 'guard', jump: 'jump', dash: 'dash', bdash: 'dash' };
 function sigDisplayPose(f) {
   const S = SIG[f.key]; const p = f.pose; if (!S || !p) return p;
-  if (f.state === 'attack' && f.move) { const mv = f.move, v = sigVec(S, mv); if (typeof msStyled !== 'function' || typeof msEnv !== 'function') return p; return msStyled(p, v, msEnv(f, mv), MS_ARM[f.key] != null ? MS_ARM[f.key] : 1, msLive(f, mv)); }
+  if (f.state === 'attack' && f.move) { const mv = f.move, v = sigWindV(f, mv, sigVec(S, mv)); if (typeof msStyled !== 'function' || typeof msEnv !== 'function') return p; return msStyled(p, v, msEnv(f, mv), MS_ARM[f.key] != null ? MS_ARM[f.key] : 1, msLive(f, mv)); }
   let st = SIG_STATE[f.state]; if (!st) return p; if (f.state === 'stand' && Math.abs(f.vx) > 0.1) st = 'walk'; if (f.y > 0 && f.state !== 'knock') st = 'jump'; if ((f.state === 'blockstun' && f.cguard) || (f.state === 'guard' && f.crouchHeld)) st = 'crouch';
   const o = S[st]; if (!o) return p; const q = sigApply(p, o); return typeof msRealize === 'function' ? msRealize(q, false) : q;
 }

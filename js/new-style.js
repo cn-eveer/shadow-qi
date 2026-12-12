@@ -292,3 +292,22 @@ const GUARD_DECL = { kappa: /^Shell Slam$/, alchemist: /^(Elbow Drive|Stone Swee
       if (a.state !== 'attack') { const keep = a.move; a.move = keep || a.move; const r = base.apply(this, arguments); return r; }
     }
     return base.apply(this, arguments); }; }
+
+// 1.7.11: the extra active frames are for a blow that finds nothing: once it connects (hit or guard), the added frames are given back, so combos, links and advantages keep the timing they had
+// 1.7.11: shot, ray and gesture techniques (a bullet, a beam, a thrown stone) used to hold their pose for only 1 to 4 frames: every blow that can hit is out for at least 8, the frames taken from its recovery (it ends when it did)
+{ const MINACT = 8, base = update; update = function (f, o, inp) { const m = f && f.state === 'attack' && f.move;
+    if (m && !m.minActDone && f.mf >= 2 && f.mf <= 3) { m.minActDone = 1;
+      if (m.startup < 900 && m.active > 0 && m.active < MINACT && !m.super && !m.parry && !m.grab && !m.kGrab && !m.heal && !m.held && !/Aegis|Call|Trap|Heal|Parry/i.test(m.id || '')) { const x = MINACT - m.active, take = Math.min(x, Math.max(0, (m.recovery || 0) - 4)); m.active += x; m.recovery -= take; m.activeExt = (m.activeExt || 0) + take; m.activeAdd = (m.activeAdd || 0) + (x - take); } }
+    return base.apply(this, arguments); }; }
+// the training readout shows the whole window the blow was out for, even when a contact gave the added frames back
+{ const base = fdMeasure; fdMeasure = function (f, d) { { const m0 = d.mv; if (m0 && !d.live && !d.done && !d.held && m0.active < 900 && f.state === 'attack' && f.move === m0) { d.act = Math.max(d.act0 || 0, m0.active + (m0.hitbox && m0.hitFrom != null ? m0.startup - m0.hitFrom : 0)); d.rec = m0.recovery; d.act0 = d.act; } } if (d.act0 === undefined) d.act0 = d.act; const was = d.done; base.apply(this, arguments);
+    const m = d.mv, full = d.act0 == null ? null : Math.max(d.act0, m && m.actFull || 0, m && m.active < 900 ? m.active : 0); if (!was && d.done && m && (d.live || d.res) && full != null && full < 900 && d.liveN < full) { const x = full - d.liveN; d.act = full; if (m.actFull && d.rec > 0) d.rec = Math.max(m.recovery || 0, d.rec - x); } }; }
+{ const base = applyHit; applyHit = function (a, d, h) { const m = a && a.state === 'attack' && a.move;
+    if (m && m.activeAdd && !m.addCut && !(h && h.proj) && (a.hitCount || 0) + 1 >= (m.kHits ? m.kHits.length : (m.multi || 1))) { m.addCut = 1; m.actFull = m.active; m.active = Math.max(a.mf - m.startup, m.active - m.activeAdd); }
+    return base.apply(this, arguments); }; }
+// Longer active frames (1.7.10+): every blow stays out a little longer (and holds its hitting pose) before the recovery pulls it back.
+// Start-up and recovery are untouched. (Techniques built by the hit-sequence engine get theirs there, on their last hit.)
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' && f.move;
+    if (m && !m.activeExt && !m.kSeq && !m.super && !m.proj && !m.parry && !m.grab && !m.kGrab && !m.heal && m.startup < 900 && (m.active || 0) > 0 && m.dmg > 0) { m.activeExt = Math.min(m.normal ? 2 : 3, Math.max(0, (m.recovery || 0) - 4)); m.active += m.activeExt; m.recovery -= m.activeExt; m.activeAdd = m.normal ? 7 : 8; m.active += m.activeAdd; /* (1.7.11: on top of that, 7 more frames for a normal and 8 for a technique: the blow stays out longer, the recovery is not touched) */ /* (the move ends on the same frame as before: its guard and hit advantages, and every combo timing, stay as they were) */ }
+    if (m && m.kActExt && !m.kActCut) { m.kActCut = 1; m.recovery = Math.max(2, m.recovery - m.kActExt); } // (the technique built by the hit-sequence engine: its last hit holds longer, and its recovery gives those frames up, after the frame data has set it)
+    return r; }; }
