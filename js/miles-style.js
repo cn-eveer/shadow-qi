@@ -80,6 +80,8 @@ function mlPlan(f, o, id, S0, hits) {
   return { c, id, dir, X, Y, A, PH, n: N, su, rs, re, x0, y0, end: endX, bx, back, touchW, kickF, wall };
 }
 
+const ML_DIVE_GAP = -14, ML_DIVE_FIX = 0;
+const ML_AIR_ADJ = { mlAirSlash: 16, mlAirSide: 16, mlAirLineK: 0, mlAirRebSlash: 16, mlAirFlip: 16, mlAirBackK: 16 };
 /* ---- starting a planned move: the start-up is as long as the way takes ---- */
 { const base = kuroSeq; kuroSeq = function (id, f) {
     const d = KSEQ[id], c = ML[id];
@@ -90,6 +92,7 @@ function mlPlan(f, o, id, S0, hits) {
     mv.kSeq = Object.assign({}, d, { go: c.air ? 'air' : 'none', hits: d.hits }); mv.mlPlan = pl; mv.noPush = true; mv.selfMove = true; mv.manualY = true; mv.airFollow = true; mv.drawFX = null; mv.kRot = null;
     if (c.charge) mv.mlArmor = true;
     if (!c.air && !c.nohit && mv.blockAdv != null) mv.blockAdv = mv.advBlock = mv.blockAdv + 5; // (measured: a guarded run costs the attacker 5 frames more than the table value, so the table's number is what is really felt)
+    if (c.air && !c.nohit && mv.blockAdv != null && ML_AIR_ADJ[id]) mv.blockAdv = mv.advBlock = mv.blockAdv + ML_AIR_ADJ[id]; // (the same for the air passes: the landing after the run is counted in the guarded gap; measured, so the table's number is what is felt)
     if (c.nohit) { mv.mlMove = true; mv.dmg = 0; mv.lastDmg = 0; mv.unblockable = false; }
     if (c.flip) mv.kRot = (f2, mf) => { const a = pl.rs - 2; return mf < a ? f2.facing * Math.PI * 2 * ease(clamp((mf - 3) / Math.max(1, a - 3), 0, 1)) * -1 : 0; };
     f.mlTrail = []; f.mlGhost = { x: f.x, y: f.y, face: f.facing, pose: f.pose ? { ...f.pose } : null, t: game.frame, on: false };
@@ -125,6 +128,7 @@ function mlPlan(f, o, id, S0, hits) {
   }; }
 { const base = update; // (a move that has ended must not leave him faded or turned)
   update = function (f, o, inp) {
+    /* (Air Dive: guarded gap set in the applyHit wrapper below) */
     if (f && f.key === 'miles' && isSpec(f)) { // Air J, J: a second J straight after the air J is a quick side hop (twice per jump at most; no hit, no meter)
       if (f.y <= 0) f.mlHops = 0;
       else if (inp && inp.btn === 'lk' && !inp.sup && !inp.ff && !inp.bb && !inp.bf && f.state === 'attack' && f.move && f.move.label === 'Air Flick' && f.mf >= 1 && f.mf <= 14 && !f.hitConnected && (f.mlHops || 0) < 2) {
@@ -251,3 +255,10 @@ function mlSuperFX(f) {
     ctx.strokeStyle = '#ffe08a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 166); ctx.lineTo(W, 148); ctx.moveTo(0, 226); ctx.lineTo(W, 208); ctx.stroke();
     ctx.font = `38px ${HUD}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const slide = (1 - Math.min(1, t / 10)) * 260 * (f.side === 0 ? -1 : 1), txt = L(sf.name, superJa(sf.name));
     ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(20,90,140,.9)'; ctx.strokeText(txt, W / 2 + slide, 188); ctx.fillStyle = '#fff6d0'; ctx.fillText(txt, W / 2 + slide, 188); ctx.restore(); }; }
+
+// Air Dive guarded: the guard stun is set so the gap after he lands equals the table value (measured: the landing recovery is counted)
+{ const core = applyHit; applyHit = function (a, d, h, side, hb, hu) { const r = core.apply(this, arguments);
+  if (r === 'block' && a && a.key === 'miles' && a.state === 'attack' && a.move && a.move.label === 'Air Dive' && d.state === 'blockstun') {
+    let y = a.y, vy = a.vy, n = 0; while (y > 0 && n < 200) { vy -= G; y += vy; n++; }
+    d.stun = Math.max(1, n + (a.move.landT || 0) + ML_DIVE_GAP + ML_DIVE_FIX); }
+  return r; }; }
