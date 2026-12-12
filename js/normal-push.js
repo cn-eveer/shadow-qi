@@ -16,6 +16,7 @@ const NORMAL_PUSH = {
   salary: {p0s: 46, p1s: 90, k0s: 28, k1s: 42, p0c: 31, k0c: 20, k1c: 19},
   kagu: {p0s: 40, p1s: 90, k0s: 48, k1s: 60, p0c: 42, k0c: 57, k1c: 70}, // (1.7.9: Kagura, Mirai and Uru were missing here, so their normals pushed almost nothing and could be mashed for ever)
   mirai: {p0s: 42, p1s: 90, k0s: 48, k1s: 60, p0c: 44, k0c: 54, k1c: 70},
+  miles: {p0s: 42, p1s: 90, k0s: 48, k1s: 60, p0c: 44, k0c: 54, k1c: 70},
   tamer: {p0s: 48, p1s: 90, k0s: 48, k1s: 80, p0c: 80, k0c: 74, k1c: 80},
 };
 const K_KD = new Set(['paladin', 'kappa', 'salary']);

@@ -1,0 +1,37 @@
+'use strict';
+/* ================= Miles: how he is drawn (1.7.13) =================
+   A lean runner in a light track jacket, a headband and a long scarf that streams behind him. While he runs a line his body fades to a thin streak (f.mlAlpha, set in miles-style.js);
+   the streak itself and the ghost at the start of the run are drawn in the world, by miles-style.js. */
+const ML_DEF = CHARS.miles.colors;
+function drawMiles(J, C0, o) {
+  const f = NF.cur, c = nfPal(C0, ML_DEF), t = globalT, td = J.td, n = [td[1], -td[0]], sk = c.skin, sh = NF.shade, hexA = NF.hexA;
+  const live = f && f.key === 'miles' && !o.flash && !o.ghost, run = live ? Math.min(1, Math.abs(f.vx || 0) / 4) : 0;
+  if (live && f.mlAlpha != null) ctx.globalAlpha *= f.mlAlpha; // (the body fades while he runs a line)
+  const up = (p, dd, k) => [p[0] + td[0] * dd + n[0] * k, p[1] + td[1] * dd + n[1] * k];
+  const shoe = (k, fo, col) => { seg(mid(k, fo, 0.3), fo, 12, col); foot(k, fo, 11, 8, col); seg(mid(k, fo, 0.2), mid(k, fo, 0.36), 13, c.accent); };
+  const leg = (hip, k, fo, col) => { seg(hip, k, 10.5, col); seg(k, fo, 9, col); };
+  const arm = (e, h, col) => { seg(mid(J.sh, e, 0.05), e, 10, col); seg(e, h, 9, col); seg(mid(e, h, 0.6), h, 11, c.glove); dot(h, 5, c.glove); };
+  // the scarf: a long ribbon that streams out behind, longer and flatter the faster he goes
+  const scarf = () => { const base = up(J.sh, -2, -2), spd = live ? Math.min(1.6, Math.abs(f.vx || 0) / 3 + (f.mlRun ? 1 : 0)) : 0.25; let pv = base;
+    for (let i = 1; i <= 7; i++) { const q = [base[0] - i * (6 + spd * 7), base[1] + 4 + i * 1.6 - spd * i * 1.7 + Math.sin(t * 0.3 + i * 0.7) * (1.5 + i * 0.5)]; seg(pv, q, Math.max(2.2, 9 - i * 0.95), i % 2 ? c.scarf : sh(c.scarf, -14)); pv = q; } };
+  leg(J.hip, J.k2, J.f2, sh(c.bottom, -18)); shoe(J.k2, J.f2, sh(c.shoe, -22));
+  arm(J.e2, J.h2, sh(c.top, -20));
+  scarf();
+  seg(J.hip, J.sh, 24, c.top);
+  seg(up(J.hip, 2, 0), up(J.sh, -4, 0), 3, c.accent); // the jacket's stripe
+  seg(up(J.hip, 3, 9), up(J.hip, 3, -9), 8, c.bottom);
+  seg(J.sh, J.head, 8, sk);
+  ctx.save(); ctx.translate(J.head[0], J.head[1]); ctx.rotate(-Math.atan2(td[0], td[1])); ctx.scale(1.12, 1.12);
+  dot([0, 0], 11.5, sk);
+  ctx.fillStyle = c.hair; ctx.beginPath(); ctx.arc(0, 1, 12.2, Math.PI * 0.05, Math.PI * 1.15); ctx.closePath(); ctx.fill();
+  seg([-5, 9], [-11, 12 + run * 3], 3, c.hair); seg([-1, 10], [-7, 15 + run * 3], 3, c.hair); // (the hair swept back)
+  seg([-11, 3], [11, 3.4], 3.2, c.band); seg([-11, 3], [-17 - run * 6, 1 + Math.sin(t * 0.4) * 2], 2.2, c.band); // headband and its tail
+  { const hurt = f && (f.state === 'hitstun' || f.state === 'knock' || f.state === 'stunned'), shout = f && f.state === 'attack';
+    dot([6.6, -0.2], 3.4, '#ffffff'); dot([7.4, -0.3], 2.1, '#2a5a9a'); dot([7.8, -0.3], 1.1, '#101820'); seg([3.4, hurt ? 2.6 : 3.8], [9.6, hurt ? 4 : 3.4], 1.2, c.hair);
+    if (hurt || shout) { ctx.fillStyle = '#a0505a'; ctx.beginPath(); ctx.ellipse(7, -5, 2.1, shout ? 1.7 : 2.3, 0, 0, Math.PI * 2); ctx.fill(); } else seg([5.6, -5], [8.6, -4.6], 1, '#a0505a'); }
+  ctx.restore();
+  leg(J.hip, J.k1, J.f1, c.bottom); shoe(J.k1, J.f1, c.shoe);
+  arm(J.e1, J.h1, c.top);
+}
+DRAWERS.miles = drawMiles;
+NF_DEF.miles = CHARS.miles.colors;

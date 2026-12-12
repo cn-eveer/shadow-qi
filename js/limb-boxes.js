@@ -7,7 +7,7 @@
    - the COLLISION box: the same parts, so two bodies push each other apart where they really touch (height by height), in the air as on the ground.
    Whatever a blow's picture adds around the limb — an animal, a pillar of light, slash marks — is not part of it. Blows thrown from afar, with a weapon, or by throwing something, keep their own boxes.
    Loaded after body-box.js. */
-const LB_FIT = new Set(['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist', 'kagu', 'tamer', 'mirai']); // (the hurt box and the collision box: everyone's body — never a weapon, a shield or a staff)
+const LB_FIT = new Set(['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist', 'kagu', 'tamer', 'mirai', 'miles']); // (the hurt box and the collision box: everyone's body — never a weapon, a shield or a staff)
 const LB_HIT = new Set(['ninja', 'brawler', 'kappa', 'salary', 'mirai']); // (the hit box of a fist or foot blow: Mei's staff, Aldric's sword and shield keep their own, and Jesse's and Lyra's blows are projectiles and keep theirs)
 const LB_R = { torso: 21, head: 18, arm: 10, leg: 12, hand: 11, foot: 12 }; // (hurt boxes: a little generous round each bone)
 const LB_RP = { torso: 12, head: 12, arm: 5, leg: 7, hand: 6, foot: 7 }; // (collision boxes: the bones' own thickness)
@@ -95,7 +95,7 @@ if (KSEQ.shadowCharge && KSEQ.shadowCharge.label === 'Snake Rising Fang') { for 
 // through (a cut from behind, a vanish) are left alone, and so is a jump (1.7.1: a jumper, with or without a jump attack, goes over the other's head at any height).
 { const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
     if (f && o && lbOn(f) && f.y < 100 && o.y <= 12 && !o.hidden && (f.state === 'attack' || f.state === 'dash') && !(f.y > 8 && f.state === 'attack' && f.move && f.move.air) && !['knock', 'down', 'getup', 'roll', 'ko'].includes(o.state)) { const mv = f.state === 'attack' && f.move;
-      if (mv && (/Pass|Behind|Vanish|Tele|Back-flip|Cross Cut/.test(mv.label || '') || (mv.kSeq && (mv.kSeq.go === 'vanish' || mv.kSeq.go === 'bat')))) return r;
+      if (mv && (/Pass|Behind|Vanish|Tele|Back-flip|Cross Cut/.test(mv.label || '') || (mv.kSeq && (mv.kSeq.go === 'vanish' || mv.kSeq.go === 'bat')) || mv.mlPlan)) return r;
       const d = Math.sign(o.x - f.x) || f.facing, gap = (o.x - f.x) * d, limit = lbPairMin(f, o, d) - 6;
       if (gap < limit && gap > -60) { f.x = clamp(o.x - d * limit, WALL_L, WALL_R); } }
     return r; }; }

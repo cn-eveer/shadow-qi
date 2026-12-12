@@ -4,6 +4,14 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.13', date: '2026-12-13', notes: [
+    { g: '新キャラ', items: [
+      'マイル（直線の疾走者）が加わりました。HPは少なめ、足と技の出が速く、そのかわり硬直は長めです。',
+      '走る技は相手をすり抜けて反対側に出ます。走っている間は姿がほぼ消え、止まると現れます。→→系は前へ、←←系は壁を蹴って戻る走りです。',
+      '「移動だけの技」（→→U・←←U・←←J と空中版）は無敵つきで当たり判定なし。続けて出すとゲージを少し使います。',
+      'Lv2「クロッシングライン」、Lv3「ハンドレッドライン」、つかみ、パワーアップ（トップペース）もあります。',
+    ] },
+  ] },
   { v: '1.7.12', date: '2026-12-13', notes: [
     { g: '操作', items: [
       'ガードゲージが0のあいだは10秒間そのままになり、戻るときも50%までになりました。',
