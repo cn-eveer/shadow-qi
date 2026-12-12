@@ -1,5 +1,5 @@
 'use strict';
-/* ================= Miles (マイル, key: miles, 1.7.13): the fighter, his poses, his move table ================= */
+/* ================= Miles (マイル, key: miles, 1.7.12): the fighter, his poses, his move table ================= */
 // A runner. Quick to start, slow to finish: every attack comes out sooner than the others' and takes longer to recover from.
 // His dashes are straight lines: he cannot steer, he runs THROUGH the opponent and stops behind them, and for most of the run the body is only a streak of light.
 // → → moves run forward through them; ← ← moves run away, kick the wall (or the air) and come back. U-moves of both are plain movement with a short invincible window.
@@ -53,7 +53,7 @@ DEMO_VS.miles = 'ninja';
 
 /* ---- the move table ---- */
 
-// 1.7.13: every run has a FIXED length (px), whatever the gap to the opponent: from too far away it simply falls short. out = the run away (to the wall, or at most this far), run = the pass, max/behind = the Flicker (lands `behind` px past them if they are within `max`, else stops at `max`)
+// 1.7.12: every run has a FIXED length (px), whatever the gap to the opponent: from too far away it simply falls short. out = the run away (to the wall, or at most this far), run = the pass, max/behind = the Flicker (lands `behind` px past them if they are within `max`, else stops at `max`)
 const ML_D = { mlCutting: { run: 320 }, mlLowPass: { run: 300 }, mlStraight: { run: 360 }, mlFlicker: { max: 300, behind: 70 }, mlWallDash: { out: 240, run: 360 }, mlCharge: { run: 340 },
   mlAirFlick: { max: 300, behind: 70, drop: 30 }, mlAirSlash: { run: 300 }, mlAirSide: { run: 300 }, mlAirLineK: { run: 300, drop: 220 }, mlAirKickoff: { out: 200, run: 300 }, mlAirRebSlash: { out: 200, run: 320 }, mlAirFlip: { out: 90, run: 300 }, mlAirBackK: { out: 120, run: 300 } };
 { const mv = (nm, h, su, ac, rc, g, ht, a, dm, x) => NH(nm, h, su, ac, rc, g, ht, a, dm, x);

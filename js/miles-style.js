@@ -1,5 +1,5 @@
 'use strict';
-/* ================= Miles (1.7.13): his stance, the runs, the streak, the CPU and his lines =================
+/* ================= Miles (1.7.12): his stance, the runs, the streak, the CPU and his lines =================
    A run is PLANNED when the move starts (nothing homes, nothing curves): where he stands on every frame, how much of him shows, and where he faces.
      pass  — a straight run at them, timed so the blow touches them on its first frame, on through them and a little way beyond: he stops behind them
      wall  — a run away (to the wall, or at most 240 px), a kick off it, and the same pass back through them; ← ← moves
@@ -140,7 +140,7 @@ function mlPlan(f, o, id, S0, hits) {
 function mlSpark(x, y, dir) { for (let i = 0; i < 14; i++) parts.push({ type: 'spark', x, y: GROUND - y + rnd(-26, 26), vx: -dir * rnd(1, 6), vy: rnd(-3, 2), life: 14, max: 14, col: i % 3 ? '190,236,255' : '255,255,255' }); }
 function mlSkid(f, dir) { for (let i = 0; i < 10; i++) parts.push({ type: 'spark', x: f.x - dir * rnd(0, 30), y: GROUND - f.y - rnd(0, 8), vx: dir * rnd(-1, 4), vy: rnd(-2, 0), life: 12, max: 12, col: '230,240,250' }); }
 
-/* ---- the supers (1.7.13): a zigzag from wall to wall — he crosses them on every blow, runs on to the wall, ricochets and crosses them again; the body is nearly invisible, only the streak shows ---- */
+/* ---- the supers (1.7.12): a zigzag from wall to wall — he crosses them on every blow, runs on to the wall, ricochets and crosses them again; the body is nearly invisible, only the streak shows ---- */
 function mlZig(f, o, mf, mv) {
   const H = mv.kHits, n = H.length; mv.mlZig = true; mv.noPush = true;
   if (mv.zz === undefined) mv.zz = Math.abs(o.x - f.x) <= 300 && o.state !== 'ko' ? { d0: Math.sign(o.x - f.x) || f.facing, x0: f.x, hy: Math.min(140, Math.max(70, f.y)), cx: [] } : null; // (the zigzag only starts when they are within 300 px)

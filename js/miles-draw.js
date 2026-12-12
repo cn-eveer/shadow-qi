@@ -1,5 +1,5 @@
 'use strict';
-/* ================= Miles: how he is drawn (1.7.13) =================
+/* ================= Miles: how he is drawn (1.7.12) =================
    A tall lean sprinter: a white and sky-blue track jacket with a bright orange racing stripe, short golden spiky hair with goggles pushed up on the forehead (no scarf, no mask, no headband),
    and winged running shoes whose soles glow. A runner's arms, not a fighter's guard. While he runs a line his body fades to a thin streak (f.mlAlpha, set in miles-style.js);
    the streak itself and the ghost at the start of the run are drawn in the world, by miles-style.js. */
