@@ -10,11 +10,11 @@ const mlNew = f => f && f.key === 'miles';
 SPEC_POWER.miles = { t: 600 }; SPEC_POWER_POSE.miles = 'mlPower';
 const ML = {
   mlFlicker: { k: 'flick', nohit: true }, mlCutting: { k: 'pass' }, mlLowPass: { k: 'pass' }, mlStraight: { k: 'pass' },
-  mlWallDash: { k: 'wall', nohit: true }, mlRebSlash: { k: 'wall' }, mlRebound: { k: 'wall' }, mlSkyRun: { k: 'sky', nohit: true },
+  mlWallDash: { k: 'wall', nohit: true }, mlCharge: { k: 'pass', charge: true }, mlVert: { k: 'vert' }, mlSkyRun: { k: 'sky', nohit: true },
   mlAirFlick: { k: 'flick', nohit: true, air: true }, mlAirSlash: { k: 'pass', air: true }, mlAirSide: { k: 'pass', air: true }, mlAirLineK: { k: 'pass', air: true, down: true },
   mlAirKickoff: { k: 'wall', nohit: true, air: true }, mlAirRebSlash: { k: 'wall', air: true }, mlAirFlip: { k: 'wall', air: true, flip: true }, mlAirBackK: { k: 'wall', air: true },
 };
-const ML_MS = 2, ML_V = 46;
+const ML_MS = 2, ML_V = 46, ML_CHAIN_MP = 10;
 
 /* ---- stance: runner's walk, guard, jump ---- */
 { const base = targetPose; targetPose = function (f) {
@@ -46,6 +46,15 @@ function mlPlan(f, o, id, S0, hits) {
     const n = 6; su = Math.max(S0, ML_MS + n); rs = ML_MS; re = rs + n - 1;
     for (let i = 0; i < N; i++) { const q = i < rs ? 0 : Math.min(1, (i - rs + 1) / n), e = 1 - (1 - q) * (1 - q); X[i] = cx(x0 - dir * 70 * e); Y[i] = y0 + 190 * e; A[i] = i >= rs && i < re ? 0.18 : 1; PH[i] = i < rs ? 'pre' : i <= re ? 'run' : 'brake'; }
     return { c, id, dir, X, Y, A, PH, n: N, su, rs, re, x0, y0, end: X[N - 1] };
+  }
+  if (c.k === 'vert') { // straight up (a rising kick that is a launcher and anti-air), a pause at the top, then straight down on the heel, in the same place
+    const H = KSEQ[id].hits, s1 = H[0].su, s2 = H[1].su, D0 = s2 - 7, TOP = 240;
+    for (let i = 0; i < N; i++) { let y = 0, ph = 'pre';
+      if (i >= D0) { y = TOP * (1 - clamp((i - D0) / 7, 0, 1)); ph = i < s2 ? 'drop' : 'land'; }
+      else if (i >= 10) { y = TOP * clamp((i - 10) / 10, 0, 1); ph = i <= s1 + 6 ? 'rise' : 'top'; }
+      else if (i >= 7) ph = 'crouch';
+      Y[i] = y; PH[i] = ph; A[i] = (i >= 10 && i < s2) ? 0.3 : 1; }
+    return { c, id, dir, X, Y, A, PH, n: N, su: S0, rs: 10, re: s2, x0, y0, end: x0, D0, s2 };
   }
   // the way in: a run away first (wall), then a run of a FIXED length (it does not look at where they stand; from too far away it falls short)
   const Dm = ML_D[id] || { run: 300 };
@@ -79,30 +88,34 @@ function mlPlan(f, o, id, S0, hits) {
     if (delta > 0) d.hits = saved.map(h => ({ ...h, su: h.su + delta }));
     let mv; try { mv = base.apply(this, arguments); } finally { d.hits = saved; }
     mv.kSeq = Object.assign({}, d, { go: c.air ? 'air' : 'none', hits: d.hits }); mv.mlPlan = pl; mv.noPush = true; mv.selfMove = true; mv.manualY = true; mv.airFollow = true; mv.drawFX = null; mv.kRot = null;
+    if (c.charge) mv.mlArmor = true;
     if (c.nohit) { mv.mlMove = true; mv.dmg = 0; mv.lastDmg = 0; mv.unblockable = false; }
     if (c.flip) mv.kRot = (f2, mf) => { const a = pl.rs - 2; return mf < a ? f2.facing * Math.PI * 2 * ease(clamp((mf - 3) / Math.max(1, a - 3), 0, 1)) * -1 : 0; };
-    if (c.nohit) { if (f.mlMoveAt != null && game.frame - f.mlMoveAt < 50 && f.meter != null) f.meter = Math.max(0, f.meter - 25); f.mlMoveAt = game.frame; } // (two movement moves close together cost some MP)
     f.mlTrail = []; f.mlGhost = { x: f.x, y: f.y, face: f.facing, pose: f.pose ? { ...f.pose } : null, t: game.frame, on: false };
     return mv; }; }
 
 { const base = kuroSeqFrame; kuroSeqFrame = function (f, o, mf, mv) {
     const pl = mlNew(f) && mv && mv.mlPlan;
-    if (!pl) { if (mlNew(f) && mv && mv.kSeq && mv.kSeq.sup && mv.kSeq.go !== 'air') mlCross(f, o, mf, mv); return base.apply(this, arguments); }
+    if (!pl) { if (mlNew(f) && mv && mv.kSeq && mv.kSeq.sup && mv.kHits && mv.kHits.length >= 4) { base.apply(this, arguments); mlZig(f, o, mf, mv); return; } return base.apply(this, arguments); }
     base.apply(this, arguments);
     const i = Math.min(mf, pl.n - 1), px = f.x;
     f.x = clamp(pl.X[i], WALL_L, WALL_R); f.y = pl.Y[i]; f.vx = 0; f.mlV = f.x - px; f.mlAlpha = pl.A[i];
     if (pl.c.nohit) mv.hitbox = null;
+    if (pl.c.nohit && !mv.mlPaid && mf >= 1) { mv.mlPaid = true; if (f.mlMoveAt != null && game.frame - f.mlMoveAt < 50 && f.meter != null) { f.meter = Math.max(0, f.meter - ML_CHAIN_MP); popText(f.x, GROUND - f.y - 150, '-' + ML_CHAIN_MP + ' MP', '125,235,255'); } f.mlMoveAt = game.frame; } // (a movement move on its own is free; a second one within 50 frames of the last costs a little MP)
     if (mf === pl.rs && pl.c.k !== 'sky') { sfx('vanish'); if (f.mlGhost) f.mlGhost.on = true; }
     if (pl.c.k === 'wall' && mf === pl.kickF) { const wx = pl.touchW ? pl.wall : pl.bx - pl.dir * 26; sfx('hit'); mlSpark(wx, f.y + 70, pl.dir); }
     if (pl.A[i] < 0.3 && f.mlTrail) f.mlTrail.push([f.x, f.y + 66, game.frame]);
     if (mf === pl.re) { puff(f.x, f.y + 12); mlSkid(f, pl.dir); }
-    if (mf > mv.startup + mv.active + 1 && !(f.mlTurned)) { f.mlTurned = true; f.facing = -pl.dir; f.kDir = f.facing; } // (he turns round only once the blow is over: it can not hit twice)
+    if (mf > mv.startup + mv.active + 1 && !(f.mlTurned)) { f.mlTurned = true; const sd = Math.sign(o.x - f.x) || f.facing; f.facing = sd; f.kDir = sd; } // (once the blow is over he faces them: round only if he really ended up on the other side — it can not hit twice)
+    if (pl.c.k === 'vert') { if (pl.PH[i] === 'rise' || pl.PH[i] === 'top' || pl.PH[i] === 'drop') f.mlTrail && f.mlTrail.push([f.x, f.y + 66, game.frame]); if (mf === pl.s2) { puff(f.x, 12); sfx('hit'); } }
     if (pl.c.k === 'sky' && mf >= pl.re) { f.vy = 0; }
   }; }
 { const base = kuroSeqPose; kuroSeqPose = function (f, mf, mv) {
     const pl = mlNew(f) && mv && mv.mlPlan; if (!pl) return base.apply(this, arguments);
     const ph = pl.PH[Math.min(mf, pl.n - 1)], hp = mv.kHits && mv.kHits[0] && mv.kHits[0].pose;
     if (pl.c.k === 'sky') return ph === 'pre' ? POSES.mlSkyW : ph === 'run' ? POSES.mlSky : POSES.mlSky;
+    if (pl.c.k === 'vert') return ph === 'pre' || ph === 'crouch' ? POSES.mlCharge : ph === 'rise' ? POSES.mlRise : ph === 'top' ? POSES.mlRise : ph === 'drop' ? POSES.mlDrop : POSES.mlLand;
+    if (ph === 'pre' && pl.c.charge) return POSES.mlCharge;
     if (ph === 'pre') return POSES[pl.c.k === 'wall' ? 'mlBack' : (pl.c.air ? 'mlAirFlickW' : 'mlSet')];
     if (ph === 'back') return POSES.mlBack;
     if (ph === 'kick') return POSES.mlWallKick;
@@ -111,28 +124,48 @@ function mlPlan(f, o, id, S0, hits) {
   }; }
 { const base = update; // (a move that has ended must not leave him faded or turned)
   update = function (f, o, inp) { const r = base.apply(this, arguments);
-    if (f && f.key === 'miles' && !(f.state === 'attack' && f.move && f.move.mlPlan)) { f.mlAlpha = null; f.mlTurned = false; f.mlV = 0; }
+    if (f && f.key === 'miles' && !(f.state === 'attack' && f.move && (f.move.mlPlan || f.move.mlZig))) { f.mlAlpha = null; f.mlTurned = false; f.mlV = 0; }
+    if (f && f.key === 'miles') { const mvA = f.state === 'attack' && f.move; // after any move he faces them again, unless he really ended up on the other side
+      if (mvA) f.mlWas = 12; else if (f.mlWas > 0) { f.mlWas--; if (o && f.state !== 'knock' && f.state !== 'hitstun' && f.state !== 'stunned' && f.state !== 'guard' && f.state !== 'blockstun' && !f.hidden && !f.move) { const sd = Math.sign(o.x - f.x) || f.facing; f.facing = sd; f.kDir = sd; } } }
     return r; }; }
 function mlSpark(x, y, dir) { for (let i = 0; i < 14; i++) parts.push({ type: 'spark', x, y: GROUND - y + rnd(-26, 26), vx: -dir * rnd(1, 6), vy: rnd(-3, 2), life: 14, max: 14, col: i % 3 ? '190,236,255' : '255,255,255' }); }
 function mlSkid(f, dir) { for (let i = 0; i < 10; i++) parts.push({ type: 'spark', x: f.x - dir * rnd(0, 30), y: GROUND - f.y - rnd(0, 8), vx: dir * rnd(-1, 4), vy: rnd(-2, 0), life: 12, max: 12, col: '230,240,250' }); }
 
-/* ---- the supers cross over: each blow comes from the other side of them ---- */
-function mlCross(f, o, mf, mv) {
-  const H = mv.kHits; if (!H || H.length < 4 || f.y > 0 || mv.kSeq.go === 'air' || Math.abs(o.x - f.x) > 300) return; // (the crossing happens only within 300 px of them)
-  let k = -1; for (let i = 0; i < H.length; i++) if (mf >= H[i].su - 4) k = i;
-  if (mv.mlK == null) { mv.mlK = 0; mv.mlDir0 = Math.sign(o.x - f.x) || f.facing; }
-  if (k > 0 && k !== mv.mlK && o.state !== 'ko') { mv.mlK = k; const side = (k % 2 ? 1 : -1) * mv.mlDir0, nx = clamp(o.x + side * 74, WALL_L, WALL_R); // (the other side, 74 px from them)
-    if (Math.abs(nx - o.x) >= 40) { f.mlTrail = f.mlTrail || []; f.mlTrail.push([f.x, f.y + 66, game.frame], [nx, f.y + 66, game.frame]); puff(f.x, 60); f.x = nx; f.facing = -side > 0 ? 1 : -1; f.kDir = f.facing; puff(f.x, 60); sfx('vanish'); } }
+/* ---- the supers (1.7.13): a zigzag from wall to wall — he crosses them on every blow, runs on to the wall, ricochets and crosses them again; the body is nearly invisible, only the streak shows ---- */
+function mlZig(f, o, mf, mv) {
+  const H = mv.kHits, n = H.length; mv.mlZig = true; mv.noPush = true;
+  if (mv.zz === undefined) mv.zz = Math.abs(o.x - f.x) <= 300 && o.state !== 'ko' ? { d0: Math.sign(o.x - f.x) || f.facing, x0: f.x, hy: Math.min(f.y, Math.max(0, o.y + 20)), cx: [] } : null; // (the zigzag only starts when they are within 300 px)
+  const z = mv.zz; if (!z) return;
+  const air = mv.kSeq.go === 'air', T = k => H[k].su - 1, tEnd = T(n - 1) + 1;
+  let k = 0; while (k < n && mf > T(k)) k++;
+  let x, dr, a = 0.12;
+  if (k >= n) { const dl = z.d0 * ((n - 1) % 2 ? -1 : 1), q = clamp((mf - tEnd) / 8, 0, 1); x = clamp(o.x + dl * (20 + 110 * q), WALL_L, WALL_R); dr = dl; a = 0.5 * (1 - q) + 0.12; }
+  else if (k === 0) { const q = clamp(mf / Math.max(1, T(0)), 0, 1); x = z.x0 + (o.x - z.x0) * q; dr = z.d0; if (mf === T(0)) a = 0.8; }
+  else { const dk = z.d0 * ((k - 1) % 2 ? -1 : 1), Tp = T(k - 1), cxp = z.cx[k - 1] != null ? z.cx[k - 1] : o.x; let W = dk > 0 ? WALL_R : WALL_L; if (Math.abs(W - cxp) < 140) W = clamp(cxp + dk * 140, WALL_L, WALL_R);
+    const u = (mf - Tp) / Math.max(1, T(k) - Tp); if (u < 0.5) { x = cxp + (W - cxp) * (u * 2); dr = dk; } else { x = W + (o.x - W) * ((u - 0.5) * 2); dr = -dk; }
+    if (mf === Tp + Math.round((T(k) - Tp) / 2)) { sfx('hit'); mlSpark(W, (air ? z.hy : 0) + 70, -dk); }
+    if (mf === T(k)) { x = o.x; a = 0.8; } if (mf - Tp <= 1) a = 0.8; }
+  if (k < n && mf === T(k)) z.cx[k] = o.x;
+  f.x = clamp(x, WALL_L, WALL_R); f.vx = 0; if (air) { f.y = z.hy; f.vy = 0; } f.facing = dr || f.facing; f.kDir = f.facing; f.mlAlpha = a;
+  f.mlTrail = f.mlTrail || []; f.mlTrail.push([f.x, f.y + 66, game.frame]);
 }
+
+/* ---- Charge Dash: armor for exactly ONE hit (frame 6 to the end of the blow); a glow shows it ---- */
+{ const base = hasArmor; hasArmor = function (f) { const mv = f && f.key === 'miles' && f.state === 'attack' && f.move; if (mv && mv.mlArmor && f.mf >= 6 && (f.armorHits || 0) < 1) return true; return base.apply(this, arguments); }; }
+{ const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments); if (r === 'armor' && d && d.key === 'miles' && d.move && d.move.mlArmor) d.armorHits = (d.armorHits || 0) + 1; return r; }; }
+const mlArmored = f => f.state === 'attack' && f.move && f.move.mlArmor && f.mf >= 6 && (f.armorHits || 0) < 1 && f.mf <= f.move.startup + f.move.active;
 
 /* ---- the streak and the ghost: drawn in the world, behind him ---- */
 { const base = drawFighter; drawFighter = function (f) {
     if (mlNew(f) && !f.hidden) {
       const tr = f.mlTrail; if (tr && tr.length) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
         while (tr.length && game.frame - tr[0][2] > 16) tr.shift();
-        for (let i = 1; i < tr.length; i++) { const a = tr[i - 1], b = tr[i]; if (Math.abs(b[0] - a[0]) > 140) continue; const age = 1 - (game.frame - b[2]) / 16; if (age <= 0) continue;
+        for (let i = 1; i < tr.length; i++) { const a = tr[i - 1], b = tr[i]; if (Math.abs(b[0] - a[0]) > 700) continue; const age = 1 - (game.frame - b[2]) / 16; if (age <= 0) continue;
           for (const [w, c2] of [[14, `rgba(90,200,255,${0.22 * age})`], [6, `rgba(190,236,255,${0.6 * age})`], [2, `rgba(255,255,255,${0.95 * age})`]]) { ctx.strokeStyle = c2; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a[0], GROUND - a[1]); ctx.lineTo(b[0], GROUND - b[1]); ctx.stroke(); } }
         ctx.restore(); }
+      if (mlArmored(f)) { const t = game.frame, pul = 0.5 + 0.5 * Math.sin(t * 0.9), cy = GROUND - f.y - 68; ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        const gr = ctx.createRadialGradient(f.x, cy, 8, f.x, cy, 78); gr.addColorStop(0, `rgba(160,245,255,${0.35 + 0.25 * pul})`); gr.addColorStop(1, 'rgba(60,200,255,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(f.x, cy, 78, 0, 7); ctx.fill();
+        ctx.strokeStyle = `rgba(190,250,255,${0.55 + 0.35 * pul})`; ctx.lineWidth = 3; ctx.beginPath(); for (let i = 0; i < 6; i++) { const an = Math.PI / 3 * i + t * 0.05, px = f.x + Math.cos(an) * 56, py = cy + Math.sin(an) * 70; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); ctx.stroke(); ctx.restore(); }
       const g = f.mlGhost; if (g && g.on && g.pose) { const age = (game.frame - g.t) / 18; if (age < 1) drawBody(f.key, g.pose, g.x, GROUND - g.y, g.face, f.hipUp, { scale: f.ch.scale, alpha: 0.32 * (1 - age), tint: { top: '#9fdcff', bottom: '#9fdcff', hair: '#9fdcff', shoe: '#9fdcff', accent: '#ffffff', scarf: '#9fdcff', skin: '#9fdcff', band: '#9fdcff', glove: '#9fdcff' } }); }
     }
     return base.apply(this, arguments); }; }
@@ -144,9 +177,9 @@ function mlCross(f, o, mf, mv) {
 if (typeof specGrabAdd === 'function') { specGrabAdd('miles', { reach: 'mlGrabReach', throw: 'mlGrabThrow' }); if (SPEC.miles && SPEC.miles.HT) SPEC.miles.HT.Grab = 'high'; }
 
 /* ---- the CPU's habits ---- */
-AA_MOVES.miles = [{ btn: 'hp', down: true, lo: 30, hi: 130 }, { btn: 'hk', ff: true, lo: 60, hi: 240 }]; OVH_MOVES.miles = [];
+AA_MOVES.miles = [{ btn: 'hp', down: true, lo: 30, hi: 130 }, { btn: 'hp', bb: true, lo: 0, hi: 120 }]; OVH_MOVES.miles = [{ btn: 'hp', lo: 20, hi: 110 }, { btn: 'hp', bb: true, lo: 20, hi: 100 }];
 LOW_MOVES.miles = [{ btn: 'lk', ff: true, lo: 90, hi: 300 }, { btn: 'hk', down: true, lo: 40, hi: 110 }, { btn: 'lk', down: true, lo: 40, hi: 95 }];
-DASH_MOVES.miles = [{ btn: 'hk', ff: true }, { btn: 'lp', ff: true }, { btn: 'hp', ff: true }]; CPU_AIR_TECH.miles = [{ btn: 'hk', ff: true }, { btn: 'hp', ff: true }];
+DASH_MOVES.miles = [{ btn: 'hk', ff: true }, { btn: 'lp', ff: true }, { btn: 'hp', ff: true }, { btn: 'hk', bb: true }, { btn: 'hk', bb: true }]; CPU_AIR_TECH.miles = [{ btn: 'hk', ff: true }, { btn: 'hp', ff: true }];
 
 /* ---- his lines ---- */
 SHOW.miles = { intro: [['mlSet', 40], ['mlRun', 70], ['mlIdle', 130]], introLine: ['Blink and you’ll miss me.', '瞬きしたら、見失うよ。'], win: [['mlChop', 40], ['mlWin', 999]], winLine: ['Already at the finish line.', 'もうゴールにいるよ。'] };
@@ -156,3 +189,9 @@ WIN.miles = {
   c: { seq: [['vSlump', 60], ['mlIdle', 999]], line: ['Phew... that was close.', 'ふぅ…ギリギリだった。'] },
   final: { seq: [['mlSet', 40], ['mlPower', 85], ['mlWin', 999]], line: ['Nobody catches me!', '誰にも追いつけない！'] },
 };
+
+/* ---- the CPU's Charge Dash: from mid range, when the opponent is not attacking (its armor takes one hit) ---- */
+{ const base = cpuUpgrade; cpuUpgrade = function (c, f, frame, o) { const r = base.apply(this, arguments);
+    if (!r && f && f.key === 'miles' && o && f.state === 'stand' && !(c.route) && frame >= (c.upT || 0)) { const dist = Math.abs(o.x - f.x);
+      if (dist > 160 && dist < 330 && !['attack', 'jump', 'knock', 'down'].includes(o.state) && Math.random() < 0.006) { c.upT = frame + 10; return upOut({ btn: 'hk', bb: true }); } }
+    return r; }; }
