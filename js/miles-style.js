@@ -89,6 +89,7 @@ function mlPlan(f, o, id, S0, hits) {
     let mv; try { mv = base.apply(this, arguments); } finally { d.hits = saved; }
     mv.kSeq = Object.assign({}, d, { go: c.air ? 'air' : 'none', hits: d.hits }); mv.mlPlan = pl; mv.noPush = true; mv.selfMove = true; mv.manualY = true; mv.airFollow = true; mv.drawFX = null; mv.kRot = null;
     if (c.charge) mv.mlArmor = true;
+    if (!c.air && !c.nohit && mv.blockAdv != null) mv.blockAdv = mv.advBlock = mv.blockAdv + 5; // (measured: a guarded run costs the attacker 5 frames more than the table value, so the table's number is what is really felt)
     if (c.nohit) { mv.mlMove = true; mv.dmg = 0; mv.lastDmg = 0; mv.unblockable = false; }
     if (c.flip) mv.kRot = (f2, mf) => { const a = pl.rs - 2; return mf < a ? f2.facing * Math.PI * 2 * ease(clamp((mf - 3) / Math.max(1, a - 3), 0, 1)) * -1 : 0; };
     f.mlTrail = []; f.mlGhost = { x: f.x, y: f.y, face: f.facing, pose: f.pose ? { ...f.pose } : null, t: game.frame, on: false };
@@ -123,7 +124,15 @@ function mlPlan(f, o, id, S0, hits) {
     return POSES[pl.c.air ? 'mlAirDive' : 'mlBrake'];
   }; }
 { const base = update; // (a move that has ended must not leave him faded or turned)
-  update = function (f, o, inp) { const r = base.apply(this, arguments);
+  update = function (f, o, inp) {
+    if (f && f.key === 'miles' && isSpec(f)) { // Air J, J: a second J straight after the air J is a quick side hop (twice per jump at most; no hit, no meter)
+      if (f.y <= 0) f.mlHops = 0;
+      else if (inp && inp.btn === 'lk' && !inp.sup && !inp.ff && !inp.bb && !inp.bf && f.state === 'attack' && f.move && f.move.label === 'Air Flick' && f.mf >= 1 && f.mf <= 14 && !f.hitConnected && (f.mlHops || 0) < 2) {
+        f.mlHops = (f.mlHops || 0) + 1; const dir = Math.sign(inp.h || 0) || -(Math.sign(o.x - f.x) || f.facing);
+        f.state = 'jump'; f.move = null; f.mf = 0; f.vx = dir * 7; f.vy = Math.max(f.vy || 0, 3); f.mlHopT = 10; f.mlHopDir = dir; arguments[2] = inp = { ...inp, btn: null };
+        for (let i = 0; i < 8; i++) parts.push({ type: 'spark', x: f.x - dir * rnd(0, 20), y: GROUND - f.y - rnd(0, 60), vx: -dir * rnd(1, 4), vy: rnd(-2, 1), life: 12, max: 12, col: '190,236,255' }); }
+    }
+    const r = base.apply(this, arguments);
     if (f && f.key === 'miles' && !(f.state === 'attack' && f.move && (f.move.mlPlan || f.move.mlZig))) { f.mlAlpha = null; f.mlTurned = false; f.mlV = 0; }
     if (f && f.key === 'miles') { const mvA = f.state === 'attack' && f.move; // after any move he faces them again, unless he really ended up on the other side
       if (mvA) f.mlWas = 12; else if (f.mlWas > 0) { f.mlWas--; if (o && f.state !== 'knock' && f.state !== 'hitstun' && f.state !== 'stunned' && f.state !== 'guard' && f.state !== 'blockstun' && !f.hidden && !f.move) { const sd = Math.sign(o.x - f.x) || f.facing; f.facing = sd; f.kDir = sd; } } }
@@ -134,7 +143,7 @@ function mlSkid(f, dir) { for (let i = 0; i < 10; i++) parts.push({ type: 'spark
 /* ---- the supers (1.7.13): a zigzag from wall to wall — he crosses them on every blow, runs on to the wall, ricochets and crosses them again; the body is nearly invisible, only the streak shows ---- */
 function mlZig(f, o, mf, mv) {
   const H = mv.kHits, n = H.length; mv.mlZig = true; mv.noPush = true;
-  if (mv.zz === undefined) mv.zz = Math.abs(o.x - f.x) <= 300 && o.state !== 'ko' ? { d0: Math.sign(o.x - f.x) || f.facing, x0: f.x, hy: Math.min(f.y, Math.max(0, o.y + 20)), cx: [] } : null; // (the zigzag only starts when they are within 300 px)
+  if (mv.zz === undefined) mv.zz = Math.abs(o.x - f.x) <= 300 && o.state !== 'ko' ? { d0: Math.sign(o.x - f.x) || f.facing, x0: f.x, hy: Math.min(140, Math.max(70, f.y)), cx: [] } : null; // (the zigzag only starts when they are within 300 px)
   const z = mv.zz; if (!z) return;
   const air = mv.kSeq.go === 'air', T = k => H[k].su - 1, tEnd = T(n - 1) + 1;
   let k = 0; while (k < n && mf > T(k)) k++;
@@ -143,10 +152,13 @@ function mlZig(f, o, mf, mv) {
   else if (k === 0) { const q = clamp(mf / Math.max(1, T(0)), 0, 1); x = z.x0 + (o.x - z.x0) * q; dr = z.d0; if (mf === T(0)) a = 0.8; }
   else { const dk = z.d0 * ((k - 1) % 2 ? -1 : 1), Tp = T(k - 1), cxp = z.cx[k - 1] != null ? z.cx[k - 1] : o.x; let W = dk > 0 ? WALL_R : WALL_L; if (Math.abs(W - cxp) < 140) W = clamp(cxp + dk * 140, WALL_L, WALL_R);
     const u = (mf - Tp) / Math.max(1, T(k) - Tp); if (u < 0.5) { x = cxp + (W - cxp) * (u * 2); dr = dk; } else { x = W + (o.x - W) * ((u - 0.5) * 2); dr = -dk; }
-    if (mf === Tp + Math.round((T(k) - Tp) / 2)) { sfx('hit'); mlSpark(W, (air ? z.hy : 0) + 70, -dk); }
+    if (mf === Tp + Math.round((T(k) - Tp) / 2)) { sfx('hit'); mlSpark(W, (air ? f.y : 0) + 70, -dk); }
     if (mf === T(k)) { x = o.x; a = 0.8; } if (mf - Tp <= 1) a = 0.8; }
   if (k < n && mf === T(k)) z.cx[k] = o.x;
-  f.x = clamp(x, WALL_L, WALL_R); f.vx = 0; if (air) { f.y = z.hy; f.vy = 0; } f.facing = dr || f.facing; f.kDir = f.facing; f.mlAlpha = a;
+  if (air) { // the air zigzag: a fixed height (where he started), a little higher on every pass, and the last pass comes down to where they stand
+    const kk = Math.min(k, n - 1), yk = q => q >= n - 1 ? Math.max(0, o.y) : z.hy + Math.min(60, 8 * q), Tp2 = kk > 0 ? T(kk - 1) : 0, u2 = clamp((mf - Tp2) / Math.max(1, T(kk) - Tp2), 0, 1);
+    f.y = k >= n ? yk(n - 1) : (kk > 0 ? yk(kk - 1) : z.hy) + (yk(kk) - (kk > 0 ? yk(kk - 1) : z.hy)) * u2; f.vy = 0; mv.mlAirZig = true; }
+  f.x = clamp(x, WALL_L, WALL_R); f.vx = 0; f.facing = dr || f.facing; f.kDir = f.facing; f.mlAlpha = a;
   f.mlTrail = f.mlTrail || []; f.mlTrail.push([f.x, f.y + 66, game.frame]);
 }
 
@@ -161,7 +173,7 @@ const mlArmored = f => f.state === 'attack' && f.move && f.move.mlArmor && f.mf 
       const tr = f.mlTrail; if (tr && tr.length) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
         while (tr.length && game.frame - tr[0][2] > 16) tr.shift();
         for (let i = 1; i < tr.length; i++) { const a = tr[i - 1], b = tr[i]; if (Math.abs(b[0] - a[0]) > 700) continue; const age = 1 - (game.frame - b[2]) / 16; if (age <= 0) continue;
-          for (const [w, c2] of [[14, `rgba(90,200,255,${0.22 * age})`], [6, `rgba(190,236,255,${0.6 * age})`], [2, `rgba(255,255,255,${0.95 * age})`]]) { ctx.strokeStyle = c2; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a[0], GROUND - a[1]); ctx.lineTo(b[0], GROUND - b[1]); ctx.stroke(); } }
+          for (const [w, c2] of (f.move && f.move.mlAirZig ? [[16, `rgba(255,170,60,${0.24 * age})`], [7, `rgba(255,225,150,${0.62 * age})`], [2, `rgba(255,255,255,${0.95 * age})`]] : [[14, `rgba(90,200,255,${0.22 * age})`], [6, `rgba(190,236,255,${0.6 * age})`], [2, `rgba(255,255,255,${0.95 * age})`]])) { ctx.strokeStyle = c2; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a[0], GROUND - a[1]); ctx.lineTo(b[0], GROUND - b[1]); ctx.stroke(); } }
         ctx.restore(); }
       if (mlArmored(f)) { const t = game.frame, pul = 0.5 + 0.5 * Math.sin(t * 0.9), cy = GROUND - f.y - 68; ctx.save(); ctx.globalCompositeOperation = 'lighter';
         const gr = ctx.createRadialGradient(f.x, cy, 8, f.x, cy, 78); gr.addColorStop(0, `rgba(160,245,255,${0.35 + 0.25 * pul})`); gr.addColorStop(1, 'rgba(60,200,255,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(f.x, cy, 78, 0, 7); ctx.fill();
@@ -195,3 +207,11 @@ WIN.miles = {
     if (!r && f && f.key === 'miles' && o && f.state === 'stand' && !(c.route) && frame >= (c.upT || 0)) { const dist = Math.abs(o.x - f.x);
       if (dist > 160 && dist < 330 && !['attack', 'jump', 'knock', 'down'].includes(o.state) && Math.random() < 0.006) { c.upT = frame + 10; return upOut({ btn: 'hk', bb: true }); } }
     return r; }; }
+
+/* ---- Vertical Liner's heel drop: the box is not cut back to the drawn foot (a guard that was pushed back by the rising kick is still reached) ---- */
+BODY_FIT.skip = new RegExp(BODY_FIT.skip.source + '|^Vertical Liner$');
+
+/* ---- ↓ + ← ← + U: the counter (a parry, as the others have on ← ← + U; Miles's ← ← + U is the Wall Kick Dash, so it sits one input over) ---- */
+{ const base = resolveSpecial; resolveSpecial = function (f, o, inp) {
+  if (f.key === 'miles' && isSpec(f) && inp && inp.btn === 'lp' && inp.bb && inp.down && !inp.sup && f.y <= 0) return 'mlParry';
+  return base.apply(this, arguments); }; }
