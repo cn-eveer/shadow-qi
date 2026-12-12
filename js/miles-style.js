@@ -155,6 +155,13 @@ function mlZig(f, o, mf, mv) {
     if (mf === Tp + Math.round((T(k) - Tp) / 2)) { sfx('hit'); mlSpark(W, (air ? f.y : 0) + 70, -dk); }
     if (mf === T(k)) { x = o.x; a = 0.8; } if (mf - Tp <= 1) a = 0.8; }
   if (k < n && mf === T(k)) z.cx[k] = o.x;
+  const vert = !air && n >= 12, V = n - 3; // Lv3 on the ground: the zigzag first, then straight up through them (the liner) and straight down (the drop dive)
+  if (vert && k >= V && k < n) { const Tq = j => T(j), u = j => clamp((mf - Tq(j - 1)) / Math.max(1, Tq(j) - Tq(j - 1)), 0, 1);
+    if (k > V) x = o.x - dr * 0 + (o.x > f.x ? -6 : 6); f.y = k === V ? 60 * u(V) : k === V + 1 ? 60 + 130 * u(V + 1) : 190 * (1 - u(V + 2)); f.vy = 0; mv.mlRise = true; if (k > V) dr = z.d0; }
+  else if (vert && k >= n) f.y = 0;
+  if (mf === 2) f.mlRing = { x: f.x, y: f.y, t: game.frame };
+  if (mf % 3 === 0 && mf > 2 && k < n) { f.mlChain = f.mlChain || []; f.mlChain.push({ x: f.x, y: f.y, face: f.facing, pose: f.pose ? { ...f.pose } : null, t: game.frame, k }); if (f.mlChain.length > 12) f.mlChain.shift(); }
+  if (k < n && mf === T(n - 1)) { f.mlImpact = { x: o.x, y: Math.max(0, o.y) + 70, t: game.frame, big: n >= 12 }; game.freeze = Math.max(game.freeze || 0, n >= 12 ? 20 : 14); sfx(n >= 12 ? 'super' : 'hitH'); }
   if (air) { // the air zigzag: a fixed height (where he started), a little higher on every pass, and the last pass comes down to where they stand
     const kk = Math.min(k, n - 1), yk = q => q >= n - 1 ? Math.max(0, o.y) : z.hy + Math.min(60, 8 * q), Tp2 = kk > 0 ? T(kk - 1) : 0, u2 = clamp((mf - Tp2) / Math.max(1, T(kk) - Tp2), 0, 1);
     f.y = k >= n ? yk(n - 1) : (kk > 0 ? yk(kk - 1) : z.hy) + (yk(kk) - (kk > 0 ? yk(kk - 1) : z.hy)) * u2; f.vy = 0; mv.mlAirZig = true; }
@@ -173,11 +180,12 @@ const mlArmored = f => f.state === 'attack' && f.move && f.move.mlArmor && f.mf 
       const tr = f.mlTrail; if (tr && tr.length) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
         while (tr.length && game.frame - tr[0][2] > 16) tr.shift();
         for (let i = 1; i < tr.length; i++) { const a = tr[i - 1], b = tr[i]; if (Math.abs(b[0] - a[0]) > 700) continue; const age = 1 - (game.frame - b[2]) / 16; if (age <= 0) continue;
-          for (const [w, c2] of (f.move && f.move.mlAirZig ? [[16, `rgba(255,170,60,${0.24 * age})`], [7, `rgba(255,225,150,${0.62 * age})`], [2, `rgba(255,255,255,${0.95 * age})`]] : [[14, `rgba(90,200,255,${0.22 * age})`], [6, `rgba(190,236,255,${0.6 * age})`], [2, `rgba(255,255,255,${0.95 * age})`]])) { ctx.strokeStyle = c2; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a[0], GROUND - a[1]); ctx.lineTo(b[0], GROUND - b[1]); ctx.stroke(); } }
+          for (const [w, c2] of (f.move && f.move.mlAirZig ? [[16, `rgba(255,170,60,${0.24 * age})`], [7, `rgba(255,225,150,${0.62 * age})`], [2, `rgba(255,255,255,${0.95 * age})`]] : f.move && f.move.mlZig ? [[16, `rgba(${Math.round(90 + 165 * age)},${Math.round(200 - 10 * age)},${Math.round(255 - 185 * age)},${0.26 * age})`], [7, `rgba(${Math.round(190 + 65 * age)},${Math.round(236 - 20 * age)},${Math.round(255 - 125 * age)},${0.64 * age})`], [2, `rgba(255,255,255,${0.95 * age})`]] : [[14, `rgba(90,200,255,${0.22 * age})`], [6, `rgba(190,236,255,${0.6 * age})`], [2, `rgba(255,255,255,${0.95 * age})`]])) { ctx.strokeStyle = c2; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a[0], GROUND - a[1]); ctx.lineTo(b[0], GROUND - b[1]); ctx.stroke(); } }
         ctx.restore(); }
       if (mlArmored(f)) { const t = game.frame, pul = 0.5 + 0.5 * Math.sin(t * 0.9), cy = GROUND - f.y - 68; ctx.save(); ctx.globalCompositeOperation = 'lighter';
         const gr = ctx.createRadialGradient(f.x, cy, 8, f.x, cy, 78); gr.addColorStop(0, `rgba(160,245,255,${0.35 + 0.25 * pul})`); gr.addColorStop(1, 'rgba(60,200,255,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(f.x, cy, 78, 0, 7); ctx.fill();
         ctx.strokeStyle = `rgba(190,250,255,${0.55 + 0.35 * pul})`; ctx.lineWidth = 3; ctx.beginPath(); for (let i = 0; i < 6; i++) { const an = Math.PI / 3 * i + t * 0.05, px = f.x + Math.cos(an) * 56, py = cy + Math.sin(an) * 70; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); ctx.stroke(); ctx.restore(); }
+      mlSuperFX(f);
       const g = f.mlGhost; if (g && g.on && g.pose) { const age = (game.frame - g.t) / 18; if (age < 1) drawBody(f.key, g.pose, g.x, GROUND - g.y, g.face, f.hipUp, { scale: f.ch.scale, alpha: 0.32 * (1 - age), tint: { top: '#9fdcff', bottom: '#9fdcff', hair: '#9fdcff', shoe: '#9fdcff', accent: '#ffffff', scarf: '#9fdcff', skin: '#9fdcff', band: '#9fdcff', glove: '#9fdcff' } }); }
     }
     return base.apply(this, arguments); }; }
@@ -215,3 +223,31 @@ BODY_FIT.skip = new RegExp(BODY_FIT.skip.source + '|^Vertical Liner$');
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) {
   if (f.key === 'miles' && isSpec(f) && inp && inp.btn === 'lp' && inp.bb && inp.down && !inp.sup && f.y <= 0) return 'mlParry';
   return base.apply(this, arguments); }; }
+
+/* ---- the supers' show (drawing only): a ring at the burst start, speed lines across the stage, a chain of afterimages (cyan to gold), and the last blow's flash ---- */
+function mlSuperFX(f) {
+  const now = game.frame, TINT = (c, a) => ({ top: c, bottom: c, hair: c, shoe: c, accent: '#ffffff', scarf: c, skin: c, band: c, glove: c });
+  if (f.mlRing) { const a = (now - f.mlRing.t) / 20; if (a < 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 2; i++) { const r = 20 + a * (150 + i * 70); ctx.strokeStyle = i ? `rgba(255,215,110,${0.6 * (1 - a)})` : `rgba(150,235,255,${0.9 * (1 - a)})`; ctx.lineWidth = 7 * (1 - a) + 1; ctx.beginPath(); ctx.ellipse(f.mlRing.x, GROUND - f.mlRing.y - 4, r, r * 0.28, 0, 0, 7); ctx.stroke(); } ctx.restore(); } else f.mlRing = null; }
+  if (f.mlChain) { while (f.mlChain.length && now - f.mlChain[0].t > 22) f.mlChain.shift();
+    for (const g of f.mlChain) { const age = (now - g.t) / 22; if (age >= 1 || !g.pose) continue; const col = age < 0.5 ? '#ffe08a' : '#8fdcff'; drawBody(f.key, g.pose, g.x, GROUND - g.y, g.face, f.hipUp, { scale: f.ch.scale, alpha: 0.38 * (1 - age), ghost: true, tint: TINT(col) }); } }
+  const mv = f.state === 'attack' && f.move; if (mv && mv.mlZig && mv.zz) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    for (let i = 0; i < 12; i++) { const sd = Math.sin(now * 12.9898 + i * 78.233) * 43758.5453, r1 = sd - Math.floor(sd), y = 50 + ((i * 53 + now * 37) % 360), x0 = ((r1 * 977 + now * (24 + i)) % (W + 400)) - 300; ctx.strokeStyle = i % 3 ? `rgba(190,240,255,.34)` : `rgba(255,220,130,.4)`; ctx.lineWidth = 1.5 + (i % 3); ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + 140 + r1 * 260, y); ctx.stroke(); }
+    ctx.restore(); }
+  if (f.mlImpact) { const I = f.mlImpact, a = (now - I.t) / (I.big ? 40 : 28); if (a >= 1) f.mlImpact = null; else { const cx = I.x, cy = GROUND - I.y; ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const R = (I.big ? 360 : 220) * (0.25 + 0.75 * Math.sqrt(a)), gr = ctx.createRadialGradient(cx, cy, 4, cx, cy, R); gr.addColorStop(0, `rgba(255,255,255,${0.95 * (1 - a)})`); gr.addColorStop(0.35, `rgba(255,225,140,${0.55 * (1 - a)})`); gr.addColorStop(1, 'rgba(90,200,255,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+      ctx.strokeStyle = `rgba(190,240,255,${0.9 * (1 - a)})`; ctx.lineWidth = 8 * (1 - a) + 1; ctx.beginPath(); ctx.arc(cx, cy, R * 0.7, 0, 7); ctx.stroke();
+      const nr = I.big ? 26 : 14; for (let i = 0; i < nr; i++) { const an = i / nr * Math.PI * 2 + 0.2, r0 = R * 0.25, r1 = R * (0.9 + 0.5 * ((i * 7) % 5) / 5); ctx.strokeStyle = i % 2 ? `rgba(255,225,140,${0.8 * (1 - a)})` : `rgba(255,255,255,${0.8 * (1 - a)})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(cx + Math.cos(an) * r0, cy + Math.sin(an) * r0); ctx.lineTo(cx + Math.cos(an) * r1, cy + Math.sin(an) * r1); ctx.stroke(); }
+      if (I.big) for (let i = 0; i < 16; i++) { const y = 30 + ((i * 97) % 380), w2 = W * (0.5 + ((i * 31) % 10) / 20), x0 = ((i * 211) % 400) - 200 + a * 300 * (i % 2 ? 1 : -1); ctx.strokeStyle = `rgba(255,${200 + (i % 3) * 20},90,${0.55 * (1 - a)})`; ctx.lineWidth = 2 + (i % 4); ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + w2, y); ctx.stroke(); }
+      ctx.restore(); } }
+}
+/* ---- his super's banner: a cyan band with gold edges and speed lines ---- */
+{ const base = drawSuperFX; drawSuperFX = function (front) { const sf = game.superFlash, f = sf && sf.f;
+    if (!f || f.key !== 'miles') return base.apply(this, arguments);
+    if (!front) { ctx.fillStyle = 'rgba(4,10,28,.66)'; ctx.fillRect(-20, -20, W + 40, H + 40); const cy = GROUND - f.y - 70, g = ctx.createRadialGradient(f.x, cy, 10, f.x, cy, 300); g.addColorStop(0, 'rgba(255,225,140,.5)'); g.addColorStop(0.5, 'rgba(120,225,255,.32)'); g.addColorStop(1, 'rgba(90,200,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, cy, 300, 0, 7); ctx.fill();
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 14; i++) { const y = 20 + (i * 47) % 420, x0 = ((game.frame * (18 + i * 2) + i * 130) % (W + 500)) - 400; ctx.strokeStyle = i % 2 ? 'rgba(190,240,255,.35)' : 'rgba(255,220,130,.4)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + 260, y); ctx.stroke(); } ctx.restore(); return; }
+    const t = (sf.max || 45) - sf.t, a = Math.min(1, t / 6, sf.t / 6); ctx.save(); ctx.globalAlpha = a;
+    const gr = ctx.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, 'rgba(30,150,220,.92)'); gr.addColorStop(0.7, 'rgba(60,200,240,.92)'); gr.addColorStop(1, 'rgba(255,205,90,.95)'); ctx.fillStyle = gr;
+    ctx.beginPath(); ctx.moveTo(0, 168); ctx.lineTo(W, 150); ctx.lineTo(W, 206); ctx.lineTo(0, 224); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#ffe08a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 166); ctx.lineTo(W, 148); ctx.moveTo(0, 226); ctx.lineTo(W, 208); ctx.stroke();
+    ctx.font = `38px ${HUD}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const slide = (1 - Math.min(1, t / 10)) * 260 * (f.side === 0 ? -1 : 1), txt = L(sf.name, superJa(sf.name));
+    ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(20,90,140,.9)'; ctx.strokeText(txt, W / 2 + slide, 188); ctx.fillStyle = '#fff6d0'; ctx.fillText(txt, W / 2 + slide, 188); ctx.restore(); }; }

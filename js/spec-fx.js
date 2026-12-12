@@ -162,7 +162,7 @@ function drawRabbit(x, y, k, t, d, fg, eye) {
       if (rab !== !!f.kRabbit) { puff(f.x, f.y + 40); f.kRabbit = rab; }
     }
     const sup = mv && mv.kSeq && mv.kSeq.sup; f.kSupT = sup ? Math.min(10, (f.kSupT || 0) + 1) : Math.max(0, (f.kSupT || 0) - 2); // (in over 10 frames, out over 5)
-    if ((sup || f.kAwake > 0) && game.frame % (sup ? 2 : 5) === 0) { const C = SPEC_CFG[f.key] || {}, s = f.ch.scale; // light rising off the body
+    if ((sup || (f.kAwake > 0 && f.key !== 'miles')) && game.frame % (sup ? 2 : 5) === 0) { const C = SPEC_CFG[f.key] || {}, s = f.ch.scale; // light rising off the body
       parts.push({ type: 'aura', x: f.x + rnd(-26, 26) * s, y: GROUND - f.y - rnd(10, 140) * s, vx: rnd(-0.3, 0.3), vy: -rnd(1, 2.4), life: 18, max: 18, r: rnd(2, 4), col: C.aura || '255,255,255' }); }
   }
   return r;
@@ -210,7 +210,7 @@ const SPEC_GLOW = {}; const glowTint = rgb => SPEC_GLOW[rgb] || (SPEC_GLOW[rgb] 
     drawRabbit(X, Y - 18, 1.6 * s, globalT, f.facing, '#2b1f45', '#ff4a4a');
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(255,170,205,.18)'; ctx.beginPath(); ctx.arc(X, Y - 18, 34 * s, 0, Math.PI * 2); ctx.fill(); ctx.restore(); return; }
   const zn = isKuro(f) && mv && kuroZNow(f), on = zn && kuroActive(f, mv);
-  const supK = Math.min(1, (f.kSupT || 0) / 10), awake = f.kAwake > 0 ? 0.45 + 0.15 * Math.sin(globalT * 0.2) : 0, glow = Math.max(supK, awake * 0.6);
+  const supK = Math.min(1, (f.kSupT || 0) / 10), awake = f.kAwake > 0 && f.key !== 'miles' ? 0.45 + 0.15 * Math.sin(globalT * 0.2) : 0, glow = Math.max(supK, awake * 0.6);
   { const auraK = Math.max(supK, awake * 0.7, zn ? (on ? 0.55 : 0.32) : 0); // his aura: flames in the animal's colour round his body (a super burns hardest)
     if (auraK > 0.02) drawFlameAura(X, Y, s, (zn && ZOD[zn.z].rgb) || C.aura || '255,255,255', auraK, supK > 0.5); }
   if (glow > 0.02 && f.pose) { const rgb = (zn && ZOD[zn.z] && supK > 0 ? ZOD[zn.z].rgb : C.aura) || '255,255,255', T = glowTint(rgb); // outlined in light: the super (or the power-up) is on

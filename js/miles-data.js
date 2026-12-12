@@ -41,6 +41,8 @@ DEMO_VS.miles = 'ninja';
     mlAirBackK: P(-20, 80, 110, 20, 100, 20, -30, -102, -98), mlAirFlip: P(-50, 70, 110, 50, 100, 62, -40, 110, 100), mlAirDive: P(52, 60, 62, 50, 56, 30, -50, -30, -80),
     mlAirFlickW: P(30, 50, 100, 30, 90, 40, -30, -20, -60),
     // supers, tackle, grab, power-up, win, guard, jump
+    // the supers' kicks, one after another a different shape: flying side kick, spinning heel, drill, knee, split, rising heel
+    mlSideK: P(62, -30, 40, 40, 90, 100, 102, -60, -50), mlSpinH: P(-34, 60, 100, 30, 90, 128, 118, 14, 4), mlDrillK: P(100, -50, 0, -40, 20, 98, 96, 92, 90), mlKneeK: P(28, 60, 100, 30, 90, 122, 24, 6, 0), mlHeelUp: P(-26, 80, 120, 20, 100, 168, 160, 10, 0), mlSplitK: P(10, 50, 100, 30, 90, 100, 100, -100, -100),
     mlSup: P(50, 54, 58, 40, 46, 74, -30, -24, -84), mlSupW: P(-18, 70, 100, 30, 80, 30, 10, -40, 0),
     mlTkGo: P(50, 14, 62, -6, 42, 58, -10, -46, -30), mlTk: P(36, 76, 100, 14, 44, 62, 0, -50, -34),
     mlGrabReach: P(48, 30, 80, -30, 60, 100, 70, -34, -22), mlGrabThrow: P(-30, 40, 70, 30, 80, 150, 150, -12, 0),
@@ -104,13 +106,14 @@ const ML_D = { mlCutting: { run: 320 }, mlLowPass: { run: 300 }, mlStraight: { r
     { c: 'Punch + Kick', nm: 'Top Pace (power-up)', hits: [NH('Pace Burst', null, 10, 8, 31, -24, 'hit:down · power-up', [50, 110, 80, 120], 40)] },
   ];
   for (const r of SPEC_DATA.miles) if (/in air.*Punch \+ Kick/.test(r.c)) for (const h of r.hits) h.a = [h.a[0], h.a[1], -170, 90]; // (the air zigzag reaches down to the ground: it hits a grounded opponent from its height)
-  const MLN = { 'Flicker Step': 'mlFlicker', 'Cutting Line': 'mlCutting', 'Low Pass': 'mlLowPass', 'Straight Line': 'mlStraight', 'Wall Kick Dash': 'mlWallDash', 'Vertical Liner': 'mlVert', 'Charge Dash': 'mlCharge', 'Air Flicker': 'mlAirFlick', 'Air Cut Kick': 'mlAirSlash', 'Air Side Pass': 'mlAirSide', 'Air Line Kick': 'mlAirLineK', 'Air Kick-off': 'mlAirKickoff', 'Air Rebound Slash': 'mlAirRebSlash', 'Air Back-flip Kick': 'mlAirFlip', 'Air Back Kick': 'mlAirBackK' };
+  for (const r of SPEC_DATA.miles) if (r.c === '→ → + Punch + Kick') for (const h of r.hits.slice(-3)) h.a = [0, 120, -200, 260]; // (the vertical finish: the rise and the drop reach from the floor to well above)
+const MLN = { 'Flicker Step': 'mlFlicker', 'Cutting Line': 'mlCutting', 'Low Pass': 'mlLowPass', 'Straight Line': 'mlStraight', 'Wall Kick Dash': 'mlWallDash', 'Vertical Liner': 'mlVert', 'Charge Dash': 'mlCharge', 'Air Flicker': 'mlAirFlick', 'Air Cut Kick': 'mlAirSlash', 'Air Side Pass': 'mlAirSide', 'Air Line Kick': 'mlAirLineK', 'Air Kick-off': 'mlAirKickoff', 'Air Rebound Slash': 'mlAirRebSlash', 'Air Back-flip Kick': 'mlAirFlip', 'Air Back Kick': 'mlAirBackK' };
   for (const r of SPEC_DATA.miles) { const D = ML_D[MLN[r.nm]]; if (D) r.hits[0].tr = D.run || D.max; } // (the reach shown is the fixed one)
 }
 
 /* ---- how each move is played ---- */
-const ML_L3 = ['mlChop', 'mlKickPass', 'mlChop', 'mlLow', 'mlKickPass', 'mlChop', 'mlLine', 'mlKickPass', 'mlChop', 'mlLow', 'mlKickPass', 'mlSup'];
-const ML_L2 = ['mlChop', 'mlKickPass', 'mlLine', 'mlChop', 'mlSup'];
+const ML_L3 = ['mlChop', 'mlSideK', 'mlSpinH', 'mlDrillK', 'mlLow', 'mlKneeK', 'mlSplitK', 'mlLine', 'mlKickPass', 'mlRise', 'mlHeelUp', 'mlDrop'];
+const ML_L2 = ['mlSideK', 'mlSpinH', 'mlDrillK', 'mlLow', 'mlHeelUp'];
 SPEC_CFG.miles = {
   idle: 'mlIdle', crouch: 'mlCrouch', aura: '170,230,255', power: ['TOP PACE', 'トップペース'],
   normals: { U: { pose: 'mlU', wind: 'mlUW' }, J: { pose: 'mlJ', wind: 'mlJW' }, I: { pose: 'mlI', wind: 'mlIW' }, K: { pose: 'mlK', wind: 'mlKW' },
@@ -140,9 +143,9 @@ SPEC_CFG.miles = {
   supers: {
     'Punch + Kick': { id: 'mlLv1', go: 'step', poses: ['mlSup'], winds: ['mlPower'] },
     '← ← + Punch + Kick': { id: 'mlLv2', go: 'dash', goPose: 'mlSet', poses: ML_L2, winds: ML_L2.map(() => 'mlSet') },
-    '(in air) ← ← + Punch + Kick': { id: 'mlLv2Air', go: 'air', air: 'dive', poses: ['mlAirDive', 'mlAirDive', 'mlAirDive', 'mlSup'], winds: ['mlAirFlickW', 'mlAirDive', 'mlAirDive', 'mlSupW'] },
+    '(in air) ← ← + Punch + Kick': { id: 'mlLv2Air', go: 'air', air: 'dive', poses: ['mlAirSide', 'mlAirBackK', 'mlAirLineK', 'mlAirDive'], winds: ['mlAirFlickW', 'mlAirFlickW', 'mlAirFlickW', 'mlSupW'] },
     '→ → + Punch + Kick': { id: 'mlLv3', go: 'dash', goPose: 'mlSet', poses: ML_L3, winds: ML_L3.map(() => 'mlSet'), hitMoves: ML_L3.map((x, i) => i ? { adv: i === ML_L3.length - 1 ? 8 : 0 } : {}) },
-    '(in air) → → + Punch + Kick': { id: 'mlLv3Air', go: 'air', air: 'float', poses: ['mlAirU', 'mlAirI', 'mlAirJ', 'mlAirK', 'mlAirU', 'mlAirI', 'mlAirJ', 'mlAirK', 'mlAirU', 'mlAirI', 'mlAirJ', 'mlAirLineK'] },
+    '(in air) → → + Punch + Kick': { id: 'mlLv3Air', go: 'air', air: 'float', poses: ['mlAirU', 'mlAirSide', 'mlAirI', 'mlAirLineK', 'mlAirJ', 'mlAirBackK', 'mlAirK', 'mlAirRun', 'mlAirFlip', 'mlAirI', 'mlAirSide', 'mlAirLineK'] },
     '↓ + Punch + Kick': { id: 'mlTackle', tackle: true, go: 'dash', goPose: 'mlTkGo', noPage: true, poses: ['mlTk'], winds: ['mlTkGo'] },
   },
 };
@@ -159,30 +162,16 @@ Object.assign(LABEL_JA, {
 for (let i = 1; i <= 12; i++) { LABEL_JA['Crossing Line ' + i] = '交差する直線・' + i; LABEL_JA['Sky Line ' + i] = '空の直線・' + i; LABEL_JA['Hundred Lines ' + i] = '百の直線・' + i; LABEL_JA['Air Hundred Lines ' + i] = '空の百の直線・' + i; }
 
 NF_COMBOS.miles = [
-  { type: 'Juggles', n: 'X0', tier: 'Short', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
-  { type: 'Juggles', n: 'X1', tier: 'Short', bars: '0', steps: [{ r: 'K' }, { r: '→ → + K', k: 'tcancel' }] },
-  { type: 'Juggles', n: 'X2', tier: 'Short', bars: '0', steps: [{ r: 'I' }, { r: '← ← + I', k: 'tcancel' }] },
-  { type: 'Juggles', n: 'X3', tier: 'Short', bars: '0', steps: [{ r: 'J' }, { r: '→ → + J', k: 'tcancel' }] },
-  { type: 'Juggles', n: 'X4', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
-  { type: 'Juggles', n: 'X5', tier: 'Medium', bars: '0', steps: [{ r: '→ → + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }] },
-  { type: 'Juggles', n: 'X6', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }] },
-  { type: 'Juggles', n: 'X7', tier: 'Long · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
   { type: 'Juggles', n: 'X8', tier: 'Long · strong', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + J', k: 'juggle', land: true }] },
+  { type: 'Juggles', n: 'X7', tier: 'Long · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
   { type: 'Juggles', n: 'X9', tier: 'Long · strong', bars: '0', steps: [{ r: '→ → + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
-  { type: 'Juggles', n: 'X10', tier: 'Medium', bars: '0', awk: true, ax: 380, bx: 470, steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
-  { type: 'Juggles', n: 'X11', tier: 'Medium', bars: '0', awk: true, ax: 380, bx: 470, steps: [{ r: '→ → + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }] },
+  { type: 'Juggles', n: 'V2', tier: 'Long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + I', k: 'juggle', land: true }] },
+  { type: 'Juggles', n: 'C1', tier: 'Long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + K', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
+  { type: 'Juggles', n: 'F1', tier: 'Long', bars: '0', steps: [{ r: '→ → + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }, { r: '→ → + U', k: 'juggle', land: true }, { r: '↓ + I', k: 'juggle' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
+  { type: 'Juggles', n: 'B1', tier: 'Long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + J', k: 'juggle', land: true }] },
   { type: 'Juggles', n: 'X12', tier: 'Long · strong', bars: '0', awk: true, ax: 380, bx: 470, steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
-  { type: 'Juggles', n: 'T1', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + K', k: 'juggle', land: true }] },
-  { type: 'Juggles', n: 'T2', tier: 'Medium', bars: '0', steps: [{ r: '→ → + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }, { r: '← ← + K', k: 'juggle', land: true }] },
-  { type: 'Juggles', n: 'T3', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + K', k: 'juggle', land: true }] },
-  { type: 'Juggles', n: 'F3', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '← ← + J', k: 'juggle', jump: true }, { r: '(in air) K', k: 'juggle' }] },
-  { type: 'Juggles', n: 'H1', tier: 'Long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + U', k: 'juggle', land: true }, { r: '↓ + I', k: 'juggle' }] },
-  { type: 'Juggles', n: 'H2', tier: 'Long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + U', k: 'juggle', land: true }, { r: 'K', k: 'juggle' }] },
-  { type: 'Juggles', n: 'H3', tier: 'Long', bars: '0', steps: [{ r: '→ → + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }, { r: '→ → + U', k: 'juggle', land: true }, { r: '↓ + I', k: 'juggle' }] },
   { type: 'Supers', n: 'X13', tier: 'Long', bars: '2', steps: [{ r: 'K' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
   { type: 'Supers', n: 'X14', tier: 'Long', bars: '2', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + Punch + Kick', k: 'scancel' }] },
-  { type: 'Supers', n: 'X15', tier: 'Long · strongest', bars: '2', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
-  { type: 'Supers', n: 'X16', tier: 'Long', bars: '3', steps: [{ r: 'K' }, { r: '→ → + Punch + Kick', k: 'scancel' }] },
   { type: 'Supers', n: 'X17', tier: 'Long · strongest', bars: '3', steps: [{ r: '↓ + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) → → + Punch + Kick', k: 'scancel' }] },
 ];
 { const rowOf = r => SPEC_DATA.miles.find(x => x.c === r), nm = (st, M) => { const air = st.r.startsWith('(in air) '), r = air ? st.r.slice(9) : st.r, row = rowOf(st.r) || rowOf(r) || SPEC_DATA.miles.find(x => x.c === st.r); if (!row) return r; const n = row.c.includes(',') ? row.hits[st.h || 0].l : row.nm.replace(/^Lv\d Super: /, ''); return M ? (LABEL_JA[n] || n) : n; };

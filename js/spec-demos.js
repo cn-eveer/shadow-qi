@@ -112,6 +112,7 @@ function specDemo(key, c, i) {
       case 'string': when = 'chain'; cE = ', '; cJ = '、'; break;
       case 'airchain': when = 'airChain'; cE = ' ▸ '; cJ = '▸'; break;
       case 'scancel': case 'tcancel': case 'aircancel': when = 'cancel'; cE = ' xx '; cJ = '→'; break;
+      case 'otg': when = 'otg'; cE = ', then (on the floor) '; cJ = '、倒れた相手に'; break;
       case 'followup': when = 'air'; cE = ', then '; cJ = '、'; break;
       case 'juggle':
         if (s.jump) { steps.push(S('W', 'jump', { up: true })); when = 'airHit'; cE = ', jump, '; cJ = '、ジャンプ・'; }

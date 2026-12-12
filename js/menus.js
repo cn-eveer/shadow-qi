@@ -255,8 +255,8 @@ window.addEventListener('keydown', e => {
     if (e.code === 'Escape') { e.preventDefault(); selBack(); }
     else if (['ArrowLeft', 'KeyA'].includes(e.code)) { e.preventDefault(); selStepChar(-1); }
     else if (['ArrowRight', 'KeyD'].includes(e.code)) { e.preventDefault(); selStepChar(1); }
-    else if (['ArrowUp', 'KeyW'].includes(e.code)) { e.preventDefault(); selStepChar(-3); }
-    else if (['ArrowDown', 'KeyS'].includes(e.code)) { e.preventDefault(); selStepChar(3); }
+    else if (['ArrowUp', 'KeyW'].includes(e.code)) { e.preventDefault(); selStepChar(-4); }
+    else if (['ArrowDown', 'KeyS'].includes(e.code)) { e.preventDefault(); selStepChar(4); }
     else if (e.code === 'Enter') { e.preventDefault(); selOK(); }
   } else if (game.mode === 'result') {
     if (game.online) { // online: Enter asks for a rematch, Esc leaves

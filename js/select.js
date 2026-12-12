@@ -70,7 +70,7 @@ function selOK() {
     else if (kind === 'demo') { game.demoSet = 'combos'; startMatch(true, false, true); } }, 520);
 }
 function selBack() { sfx('select'); if (SEL_TWO[game.selKind] && game.selStep === 'p2') showSelect(game.selKind, 'p1'); else showMenu(); }
-function selStepChar(d) { // the arrow keys: left / right one fighter, up / down one row of the three-wide grid
+function selStepChar(d) { // the arrow keys: left / right one fighter, up / down one row of the four-wide grid
   const L2 = CHAR_ORDER.filter(k => !HIDDEN_CHARS.has(k)), cur = game.selStep === 'p2' ? game.p2Char : game.p1Char, i = L2.indexOf(cur);
   selPick(L2[(i + d + L2.length) % L2.length]);
 }
