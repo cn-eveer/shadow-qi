@@ -699,7 +699,7 @@ function meiStaffTarget(f, mv) { // the box this frame (or the one about to come
 }; }
 function meiStaffNow(f, pose) { // the pose with her arms turned onto the box, and the staff's reach
   const S = f.kStaff; if (!S || !(S.w > 0) || !pose) return null;
-  const mv = f.state === 'attack' && f.move, hb0 = (mv && mv === S.mv && mv.hitbox) || S.hb, R = meiPowerReach(f), hb = R && hb0[1] > 40 ? [hb0[0], hb0[1] + R, hb0[2], hb0[3]] : hb0, sc = f.ch.scale || 1, T = [(hb[1] - 6) / sc, (hb[2] + hb[3]) / 2 / sc - (f.hipUp || 0)], T2 = [(hb[0] + hb[1]) / 2 / sc, T[1]]; // (the box is in page pixels; her body is drawn at her scale)
+  const mv = f.state === 'attack' && f.move, hb0 = meleeBox(f, (mv && mv === S.mv && mv.hitbox) || S.hb), R = meiPowerReach(f), /* (the staff is drawn out to the reach the blow really has: the box is capped at melee reach) */ hb = R && hb0[1] > 40 ? [hb0[0], hb0[1] + R, hb0[2], hb0[3]] : hb0, sc = f.ch.scale || 1, T = [(hb[1] - 6) / sc, (hb[2] + hb[3]) / 2 / sc - (f.hipUp || 0)], T2 = [(hb[0] + hb[1]) / 2 / sc, T[1]]; // (the box is in page pixels; her body is drawn at her scale)
   const delta = meiStaffFit(pose, T, S.warm, T2); S.warm = delta;
   return { pose: meiPlus(pose, delta, S.w), ext: meiStaffExt(meiPlus(pose, delta, 1), T) * S.w };
 }
@@ -709,7 +709,7 @@ function meiStaffNow(f, pose) { // the pose with her arms turned onto the box, a
 const MEI_STAFF_LEN = 190; let MEI_SHORT = false;
 { const base = staffLine; staffLine = function (J, ext) { const r = base.apply(this, arguments); if (!MEI_SHORT || ext == null) return r;
   const [, b, ux, uy] = r, h = J.h1, front = (b[0] - h[0]) * ux + (b[1] - h[1]) * uy, back = Math.max(30, MEI_STAFF_LEN - front);
-  if (MEI_BUTT) return [b, [h[0] - ux * Math.max(70, back), h[1] - uy * Math.max(70, back)], -ux, -uy]; // (J and K: the butt end strikes — the staff runs back behind her, its tip trailing)
+  if (MEI_BUTT) return [b, [h[0] - ux * Math.max(30, back), h[1] - uy * Math.max(30, back)], -ux, -uy]; // (J and K: the butt end strikes — the staff runs back behind her, its tip trailing)
   return [[h[0] - ux * back, h[1] - uy * back], b, ux, uy]; }; }
 // her kick buttons strike with the staff's butt end, the staff running back past her (her punch buttons lead with the tip)
 const MEI_BUTT_L = new Set(['Butt Strike', 'Windmill Swing', 'Low Butt Strike']); let MEI_BUTT = false;
