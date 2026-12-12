@@ -590,7 +590,7 @@ function specialMoveBase(id) {
     // → → + J: Belly Slide. Slides along on his belly; it hits low and pops them up
     case 'kpSlide': return { id, label: 'Belly Slide', startup: 8, active: 16, recovery: 16, wind: 'crouch', pose: 'kBelly', selfMove: true, speedFx: true,
       hitbox: [0,120,0,45], low: true, dmg: 44, stun: 22, bstun: 14, push: 2, launch: true, launchVy: 11.5, type: 'mid', hitstop: 9, gdrain: 10,
-      onFrame(f, o, mf) { if (mf > 4 && mf <= 22 && !f.hitConnected && Math.abs(o.x - f.x) > 50) { f.vx = f.facing * 11; if (mf % 2 === 0) parts.push({ type: 'aura', x: f.x - f.facing * 20, y: GROUND - 4, vx: -f.facing, vy: -1.5, life: 12, max: 12, r: 3, col: '150,215,255' }); } else f.vx *= 0.7; } };
+      onFrame(f, o, mf) { if (!game.demo && !f.hitConnected) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && (f.move.fl || 0) < 30 && Math.abs(o.x - f.x) > 50) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * 9; if (mf % 2 === 0) dustAt(f.x, false); f.mf = mf - 1; return; } f.vx *= 0.6; return; } if (mf > 4 && mf <= 22 && !f.hitConnected && Math.abs(o.x - f.x) > 50) { f.vx = f.facing * 11; if (mf % 2 === 0) parts.push({ type: 'aura', x: f.x - f.facing * 20, y: GROUND - 4, vx: -f.facing, vy: -1.5, life: 12, max: 12, r: 3, col: '150,215,255' }); } else f.vx *= 0.7; } };
     // → → + J: Pounce. Leaps on them like a wild animal, latches on and rakes three times, then kicks off them into the air
     case 'kpPounce': return { id, label: 'Pounce', startup: 8, active: 22, recovery: 18, wind: 'kIdle', pose: 'kPounce', manualY: true, noPush: true, selfMove: true, speedFx: true,
       hitbox: [0,120,20,150], dmg: 14, stun: 30, bstun: 14, push: 0.3, type: 'mid', hitstop: 6, gdrain: 10,
@@ -1129,6 +1129,16 @@ function specialMoveBase(id) {
       onFrame(f, o, mf) { // leap in and slam both fists down
         f.vx = 0;
         const L = f.key === 'brawler' ? f.move.startup + 9 : 32, peak = clamp((f.mfOrigDist || 250) * 0.85, 60, 140); // (Tetsu: landing comes well after active starts, not 2 frames after — so the leap itself, not just the slam, is a real hit window)
+        if (!game.demo && f.leap) { // 1.7.11: the start-up is the stance; the leap itself runs in the active frames (the clock waits), and it hits when it reaches them
+          const P = f.move.startup;
+          if (mf < P) { f.y = 0; f.x = f.leap.x0; return; }
+          if (mf === P && !f.hitConnected) {
+            const N = f.leap.n != null ? f.leap.n : (f.leap.n = clamp(Math.ceil(Math.abs(f.leap.tx - f.leap.x0) / 10), 12, 30)), t = f.leap.t = (f.leap.t || 0) + 1;
+            if (t <= N) { f.x = lerpV(f.leap.x0, f.leap.tx, t, 10); f.y = peak * Math.sin(Math.PI * t / N); f.mf = mf - 1; if (t === N) { f.y = 0; dustAt(f.x + f.facing * 30, true); cracks(f.x + f.facing * 40); parts.push({ type: 'ering', x: f.x + f.facing * 40, y: GROUND, r: 8, vr: 7, life: 14, max: 14, col: '125,235,255' }); game.shake = Math.max(game.shake, 5); sfx('land'); } return; }
+          }
+          if (f.y > 0) { f.y = Math.max(0, f.y - 25); if (f.y === 0) { dustAt(f.x + f.facing * 30, true); game.shake = Math.max(game.shake, 4); sfx('land'); } }
+          return;
+        }
         if (mf <= L) { const e = mf / L; f.x = lerpV(f.leap.x0, f.leap.tx, mf, 10); f.y = peak * Math.sin(Math.PI * e); }
         if (mf === L) { f.y = 0; dustAt(f.x + f.facing * 30, true); cracks(f.x + f.facing * 40); parts.push({ type: 'ering', x: f.x + f.facing * 40, y: GROUND, r: 8, vr: 7, life: 14, max: 14, col: '125,235,255' }); game.shake = Math.max(game.shake, 5); sfx('land'); }
       } };
@@ -1146,7 +1156,7 @@ function specialMoveBase(id) {
     case 'shoulder': return { id, label: 'Shoulder Charge', pre: 6, startup: 12, active: 8, recovery: 22, wind: 'crouch', pose: 'shoulder', selfMove: true, speedFx: true, bodyHurt: true,
       hitFrom: 3, // (the shoulder is dangerous from the moment he starts charging, not only at the end of it)
       hitbox: [10,105,40,120], dmg: 70, stun: 20, bstun: 12, push: 3, kd: true, kdVx: 10, kdVy: 6, type: 'mid', hitstop: 12, gdrain: 14, // (reach extended well past his own hurtbox's leading edge during the charge — it shouldn't be possible for him to be more exposed than his own shoulder is threatening)
-      onFrame(f, o, mf) { if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (charges in from about a third of the screen)
+      onFrame(f, o, mf) { if (!game.demo) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * 10; f.mf = mf - 1; return; } f.vx *= 0.6; return; } if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (1.7.11: stance first, then the charge runs in the active frames — the clock waits until it reaches them) // (charges in from about a third of the screen)
     case 'qiOrb': return { id, label: 'Qi Orb', pre: 12, startup: 14, active: 2, recovery: 18, wind: 'blastW', pose: 'blast', proj: 'orb', limit: 1, aura: true,
       onFrame(f, o, mf) { if (mf === 14) spawnQiOrb(f); } };
     case 'qiParry': return { id, label: 'Qi Parry', startup: 7, active: 22, recovery: 20, wind: 'charge', pose: 'parryStance', parry: true, aura: true, fx: 'ward',

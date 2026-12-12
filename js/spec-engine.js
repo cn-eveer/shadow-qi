@@ -243,6 +243,7 @@ function kuroSeqFrame(f, o, mf, mv) {
   if (mv.kDashD == null && d.go !== 'backstep') initD(); // (decided on the first frame: whatever the bodies do afterwards, the dash does not grow)
   const toGo = mv.kDashD != null ? remD() : (Math.sign(o.x - f.x) === dir && gap > touchGap ? Math.max(0, gap - want) + 2 : 0);
   const step = (sp) => { const v = Math.min(sp, remD()); f.x = clamp(f.x + dir * v, WALL_L, WALL_R); };
+  const holdLeap = !game.demo && !d.sup && !d.tackle && d.go === 'leap', leapSp = TECH_DASH((d.travel || 280) / Math.max(1, S0 - 10));
   const holdDash = !game.demo && !d.sup && !d.tackle && !mv.kTackle && (d.go === 'dash' || d.go === 'step');
   // a dash goes at one speed whatever the distance (its travel over its start-up): from far away it runs the whole way, from close it covers the short way in a few frames at that same speed and stands ready for the hit
   const tideK = f.key === 'kappa' && f.kAwake > 0 && game.flood && game.flood.tide && game.flood.owner === f ? 2 : 1, /* (High Tide: his dashes run twice as fast) */ dashSp = tideK * (d.sup ? (d.dsp || SUP_DASH) : TECH_DASH(d.dsp || Math.max(6, (d.travel || 280) / Math.max(1, S0 - 1)))), dashStep = () => { if (toGo > 0) step(dashSp); };
@@ -250,13 +251,18 @@ function kuroSeqFrame(f, o, mf, mv) {
     if (holdDash) { /* (1.7.10+: the start-up is the stance only; the dash itself runs in the active frames, see below) */ } else if (d.go === 'dash' || d.go === 'vanish' || d.go === 'step') dashStep();
     if (d.go === 'backstep') { const back = Math.floor((S0 - 1) * (d.backFrac || 0.4)); if (mf <= back) f.x = clamp(f.x - dir * (d.backSpd || 3), WALL_L, WALL_R); else dashStep(); } // (a hop back, then in)
     if (d.go === 'vanish') { f.hidden = mf >= 3 && mf < S0 - 3; if (mf === S0 - 3) puff(f.x, 40); }
-    if (d.go === 'leap') { const up = S0 - 10; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.min(toGo, TECH_DASH((d.travel || 280) / Math.max(1, up)))); } else if (mf > S0 - 6) f.y = Math.max(0, f.y - 30); }
+    if (d.go === 'leap' && !holdLeap) { const up = S0 - 10; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.min(toGo, TECH_DASH((d.travel || 280) / Math.max(1, up)))); } else if (mf > S0 - 6) f.y = Math.max(0, f.y - 30); }
     if (d.go === 'bat') { const up = S0 - 8; f.hidden = mf >= 3 && mf < S0 - 5; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.min(toGo, TECH_DASH((d.travel || 280) / Math.max(1, up)))); } else if (mf === S0 - 5) puff(f.x, 140); else if (mf > S0 - 4) f.y = Math.max(0, f.y - 30); }
     if (d.go === 'air') { const comes = (d.air === 'swoop' || d.air === 'dive' || d.air === 'flip' || d.air === 'whirl') && o.y <= 12 && o.state !== 'knock' && !(d.stayHigh && f.y > d.stayHigh); /* (down on someone on the floor; after one in the air the blow stays up with them) */ // (a dive comes down steadily from its first frames to the end of the blow — never hangs and then drops through the floor in two frames)
       if (comes && mf >= 2) f.y = Math.max(0, f.y - f.y / Math.max(1, S0 + H[0].act - 1 - mf));
       if (d.air === 'flip' || d.air === 'whirl') step(2);
       if (!comes) { if (d.air === 'drop' || d.air === 'swoop') f.y = Math.max(0, f.y + 0.5); else if (d.air === 'flip' || d.air === 'whirl') { f.y += 1.2; } else if (d.air !== 'float' && d.air !== 'stay') f.y = Math.max(0, f.y - 1); } }
   } else { // the hits
+    if (holdLeap && !f.hitConnected && mf === S0 - 1) { // the stance is over: the leap runs now (the clock waits), and it hits when it reaches them
+      const N = mv.kLeapN != null ? mv.kLeapN : (mv.kLeapN = clamp(Math.ceil(remD() / leapSp), 12, 40)), t = mv.kLeapT = (mv.kLeapT || 0) + 1;
+      if (t === 1) sfx('rise');
+      if (t <= N) { step(Math.min(remD(), leapSp)); f.y = 150 * Math.sin(Math.PI * t / N); f.mf = mf - 1; } else f.y = 0;
+    }
     if (holdDash && !f.hitConnected && mf === S0 - 1 && (mv.kHold || 0) < 50 && remD() > 0.5) { mv.kHold = (mv.kHold || 0) + 1; dashStep(); f.mf = mf - 1; } // the stance is over: the dash runs now, the move's clock waits (it hits the moment it reaches them)
     if (d.go === 'leap' || d.go === 'bat') f.y = Math.max(0, f.y - 30);
     if (d.go === 'vanish' && H[1] && mf < H[1].su - 1) step(4); // (the slide keeps going)

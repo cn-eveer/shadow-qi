@@ -4348,7 +4348,7 @@ function specialMoveBase(id) {
     // → → + J: Belly Slide. Slides along on his belly; it hits low and pops them up
     case 'kpSlide': return { id, label: 'Belly Slide', startup: 8, active: 16, recovery: 16, wind: 'crouch', pose: 'kBelly', selfMove: true, speedFx: true,
       hitbox: [0,120,0,45], low: true, dmg: 44, stun: 22, bstun: 14, push: 2, launch: true, launchVy: 11.5, type: 'mid', hitstop: 9, gdrain: 10,
-      onFrame(f, o, mf) { if (mf > 4 && mf <= 22 && !f.hitConnected && Math.abs(o.x - f.x) > 50) { f.vx = f.facing * 11; if (mf % 2 === 0) parts.push({ type: 'aura', x: f.x - f.facing * 20, y: GROUND - 4, vx: -f.facing, vy: -1.5, life: 12, max: 12, r: 3, col: '150,215,255' }); } else f.vx *= 0.7; } };
+      onFrame(f, o, mf) { if (!game.demo && !f.hitConnected) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && (f.move.fl || 0) < 30 && Math.abs(o.x - f.x) > 50) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * 9; if (mf % 2 === 0) dustAt(f.x, false); f.mf = mf - 1; return; } f.vx *= 0.6; return; } if (mf > 4 && mf <= 22 && !f.hitConnected && Math.abs(o.x - f.x) > 50) { f.vx = f.facing * 11; if (mf % 2 === 0) parts.push({ type: 'aura', x: f.x - f.facing * 20, y: GROUND - 4, vx: -f.facing, vy: -1.5, life: 12, max: 12, r: 3, col: '150,215,255' }); } else f.vx *= 0.7; } };
     // → → + J: Pounce. Leaps on them like a wild animal, latches on and rakes three times, then kicks off them into the air
     case 'kpPounce': return { id, label: 'Pounce', startup: 8, active: 22, recovery: 18, wind: 'kIdle', pose: 'kPounce', manualY: true, noPush: true, selfMove: true, speedFx: true,
       hitbox: [0,120,20,150], dmg: 14, stun: 30, bstun: 14, push: 0.3, type: 'mid', hitstop: 6, gdrain: 10,
@@ -4887,6 +4887,16 @@ function specialMoveBase(id) {
       onFrame(f, o, mf) { // leap in and slam both fists down
         f.vx = 0;
         const L = f.key === 'brawler' ? f.move.startup + 9 : 32, peak = clamp((f.mfOrigDist || 250) * 0.85, 60, 140); // (Tetsu: landing comes well after active starts, not 2 frames after — so the leap itself, not just the slam, is a real hit window)
+        if (!game.demo && f.leap) { // 1.7.11: the start-up is the stance; the leap itself runs in the active frames (the clock waits), and it hits when it reaches them
+          const P = f.move.startup;
+          if (mf < P) { f.y = 0; f.x = f.leap.x0; return; }
+          if (mf === P && !f.hitConnected) {
+            const N = f.leap.n != null ? f.leap.n : (f.leap.n = clamp(Math.ceil(Math.abs(f.leap.tx - f.leap.x0) / 10), 12, 30)), t = f.leap.t = (f.leap.t || 0) + 1;
+            if (t <= N) { f.x = lerpV(f.leap.x0, f.leap.tx, t, 10); f.y = peak * Math.sin(Math.PI * t / N); f.mf = mf - 1; if (t === N) { f.y = 0; dustAt(f.x + f.facing * 30, true); cracks(f.x + f.facing * 40); parts.push({ type: 'ering', x: f.x + f.facing * 40, y: GROUND, r: 8, vr: 7, life: 14, max: 14, col: '125,235,255' }); game.shake = Math.max(game.shake, 5); sfx('land'); } return; }
+          }
+          if (f.y > 0) { f.y = Math.max(0, f.y - 25); if (f.y === 0) { dustAt(f.x + f.facing * 30, true); game.shake = Math.max(game.shake, 4); sfx('land'); } }
+          return;
+        }
         if (mf <= L) { const e = mf / L; f.x = lerpV(f.leap.x0, f.leap.tx, mf, 10); f.y = peak * Math.sin(Math.PI * e); }
         if (mf === L) { f.y = 0; dustAt(f.x + f.facing * 30, true); cracks(f.x + f.facing * 40); parts.push({ type: 'ering', x: f.x + f.facing * 40, y: GROUND, r: 8, vr: 7, life: 14, max: 14, col: '125,235,255' }); game.shake = Math.max(game.shake, 5); sfx('land'); }
       } };
@@ -4904,7 +4914,7 @@ function specialMoveBase(id) {
     case 'shoulder': return { id, label: 'Shoulder Charge', pre: 6, startup: 12, active: 8, recovery: 22, wind: 'crouch', pose: 'shoulder', selfMove: true, speedFx: true, bodyHurt: true,
       hitFrom: 3, // (the shoulder is dangerous from the moment he starts charging, not only at the end of it)
       hitbox: [10,105,40,120], dmg: 70, stun: 20, bstun: 12, push: 3, kd: true, kdVx: 10, kdVy: 6, type: 'mid', hitstop: 12, gdrain: 14, // (reach extended well past his own hurtbox's leading edge during the charge — it shouldn't be possible for him to be more exposed than his own shoulder is threatening)
-      onFrame(f, o, mf) { if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (charges in from about a third of the screen)
+      onFrame(f, o, mf) { if (!game.demo) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * 10; f.mf = mf - 1; return; } f.vx *= 0.6; return; } if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (1.7.11: stance first, then the charge runs in the active frames — the clock waits until it reaches them) // (charges in from about a third of the screen)
     case 'qiOrb': return { id, label: 'Qi Orb', pre: 12, startup: 14, active: 2, recovery: 18, wind: 'blastW', pose: 'blast', proj: 'orb', limit: 1, aura: true,
       onFrame(f, o, mf) { if (mf === 14) spawnQiOrb(f); } };
     case 'qiParry': return { id, label: 'Qi Parry', startup: 7, active: 22, recovery: 20, wind: 'charge', pose: 'parryStance', parry: true, aura: true, fx: 'ward',
@@ -18199,6 +18209,7 @@ function kuroSeqFrame(f, o, mf, mv) {
   if (mv.kDashD == null && d.go !== 'backstep') initD(); // (decided on the first frame: whatever the bodies do afterwards, the dash does not grow)
   const toGo = mv.kDashD != null ? remD() : (Math.sign(o.x - f.x) === dir && gap > touchGap ? Math.max(0, gap - want) + 2 : 0);
   const step = (sp) => { const v = Math.min(sp, remD()); f.x = clamp(f.x + dir * v, WALL_L, WALL_R); };
+  const holdLeap = !game.demo && !d.sup && !d.tackle && d.go === 'leap', leapSp = TECH_DASH((d.travel || 280) / Math.max(1, S0 - 10));
   const holdDash = !game.demo && !d.sup && !d.tackle && !mv.kTackle && (d.go === 'dash' || d.go === 'step');
   // a dash goes at one speed whatever the distance (its travel over its start-up): from far away it runs the whole way, from close it covers the short way in a few frames at that same speed and stands ready for the hit
   const tideK = f.key === 'kappa' && f.kAwake > 0 && game.flood && game.flood.tide && game.flood.owner === f ? 2 : 1, /* (High Tide: his dashes run twice as fast) */ dashSp = tideK * (d.sup ? (d.dsp || SUP_DASH) : TECH_DASH(d.dsp || Math.max(6, (d.travel || 280) / Math.max(1, S0 - 1)))), dashStep = () => { if (toGo > 0) step(dashSp); };
@@ -18206,13 +18217,18 @@ function kuroSeqFrame(f, o, mf, mv) {
     if (holdDash) { /* (1.7.10+: the start-up is the stance only; the dash itself runs in the active frames, see below) */ } else if (d.go === 'dash' || d.go === 'vanish' || d.go === 'step') dashStep();
     if (d.go === 'backstep') { const back = Math.floor((S0 - 1) * (d.backFrac || 0.4)); if (mf <= back) f.x = clamp(f.x - dir * (d.backSpd || 3), WALL_L, WALL_R); else dashStep(); } // (a hop back, then in)
     if (d.go === 'vanish') { f.hidden = mf >= 3 && mf < S0 - 3; if (mf === S0 - 3) puff(f.x, 40); }
-    if (d.go === 'leap') { const up = S0 - 10; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.min(toGo, TECH_DASH((d.travel || 280) / Math.max(1, up)))); } else if (mf > S0 - 6) f.y = Math.max(0, f.y - 30); }
+    if (d.go === 'leap' && !holdLeap) { const up = S0 - 10; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.min(toGo, TECH_DASH((d.travel || 280) / Math.max(1, up)))); } else if (mf > S0 - 6) f.y = Math.max(0, f.y - 30); }
     if (d.go === 'bat') { const up = S0 - 8; f.hidden = mf >= 3 && mf < S0 - 5; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.min(toGo, TECH_DASH((d.travel || 280) / Math.max(1, up)))); } else if (mf === S0 - 5) puff(f.x, 140); else if (mf > S0 - 4) f.y = Math.max(0, f.y - 30); }
     if (d.go === 'air') { const comes = (d.air === 'swoop' || d.air === 'dive' || d.air === 'flip' || d.air === 'whirl') && o.y <= 12 && o.state !== 'knock' && !(d.stayHigh && f.y > d.stayHigh); /* (down on someone on the floor; after one in the air the blow stays up with them) */ // (a dive comes down steadily from its first frames to the end of the blow — never hangs and then drops through the floor in two frames)
       if (comes && mf >= 2) f.y = Math.max(0, f.y - f.y / Math.max(1, S0 + H[0].act - 1 - mf));
       if (d.air === 'flip' || d.air === 'whirl') step(2);
       if (!comes) { if (d.air === 'drop' || d.air === 'swoop') f.y = Math.max(0, f.y + 0.5); else if (d.air === 'flip' || d.air === 'whirl') { f.y += 1.2; } else if (d.air !== 'float' && d.air !== 'stay') f.y = Math.max(0, f.y - 1); } }
   } else { // the hits
+    if (holdLeap && !f.hitConnected && mf === S0 - 1) { // the stance is over: the leap runs now (the clock waits), and it hits when it reaches them
+      const N = mv.kLeapN != null ? mv.kLeapN : (mv.kLeapN = clamp(Math.ceil(remD() / leapSp), 12, 40)), t = mv.kLeapT = (mv.kLeapT || 0) + 1;
+      if (t === 1) sfx('rise');
+      if (t <= N) { step(Math.min(remD(), leapSp)); f.y = 150 * Math.sin(Math.PI * t / N); f.mf = mf - 1; } else f.y = 0;
+    }
     if (holdDash && !f.hitConnected && mf === S0 - 1 && (mv.kHold || 0) < 50 && remD() > 0.5) { mv.kHold = (mv.kHold || 0) + 1; dashStep(); f.mf = mf - 1; } // the stance is over: the dash runs now, the move's clock waits (it hits the moment it reaches them)
     if (d.go === 'leap' || d.go === 'bat') f.y = Math.max(0, f.y - 30);
     if (d.go === 'vanish' && H[1] && mf < H[1].su - 1) step(4); // (the slide keeps going)
@@ -24965,7 +24981,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
   { v: '1.7.11', date: '2026-12-13', notes: [
     { g: '操作', items: [
       '空中の技（空中で →→+I／←←+K）の発生を1〜3フレーム早くしました。',
-      'ダッシュ技は、準備のポーズ（発生）のあとにダッシュを始め、相手に届いた瞬間にヒットします。これまでは準備のあいだに走り終えていました。',
+      'ダッシュ技・ジャンプ突進の技（流星拳・体当たり・気功スイープ・ジャンプ系の技）は、準備のポーズ（発生）のあとに動き始め、相手に届いた瞬間にヒットします。これまでは準備のあいだに走り終えていました。',
       '技の攻撃が出ている時間（持続）を2〜3フレーム長くしました。そのぶん硬直を短くしているので、全体の長さと有利・不利は変わりません。',
       '技のダッシュ・ジャンプ突進を、相手との距離に関係なくいつも同じ速さにしました（これまでは、遠い・近いで速さが変わる技がありました）。全体にこれまでより約2割遅くなり、とどく距離も少し短くなります。',
     ] },
