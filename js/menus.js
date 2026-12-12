@@ -464,7 +464,7 @@ function layoutTouch() {
   if (!IS_MOBILE) return;
   if (touchUI.parentNode !== document.body) document.body.appendChild(touchUI); // (out of the game panel, so it can sit beside it)
   const ins = safeInsets(), vp = window.visualViewport, covR = vp && Math.abs((vp.scale || 1) - 1) < 0.01 ? Math.max(0, Math.round(innerWidth - vp.width - (vp.offsetLeft || 0))) : 0; // (a strip at the right that Chrome's own side bar or an edge panel covers: the page is wider than what is shown, so it counts as an inset, and the game screen and the buttons are centred in what is really visible)
-  if (covR > 2) ins.r = Math.max(ins.r, covR); ins.l = ins.r = Math.min(60, Math.max(ins.l, ins.r)); /* (the left and right margins are the same, and never more than 60 px, so the game screen is centred in the window even when the phone reports a big margin on one side only) */ document.documentElement.style.setProperty('--insR', ins.r + 'px'); document.documentElement.style.setProperty('--insL', ins.l + 'px');
+  if (covR > 2) ins.r = Math.max(ins.r, covR); document.documentElement.style.setProperty('--insR', (ins.r) + 'px');
   const appH = Math.min(innerHeight, vp && vp.height ? Math.round(vp.height) : innerHeight), vw = innerWidth, vh0 = appH - ins.t - ins.b - 8, // (what the screen really shows: the browser's bars are taken off, and 8 px is kept clear at the bottom)
      usable = vw - ins.l - ins.r, vh = vh0 - (document.body.classList.contains('hasbar') ? 32 : 0); // (vh: the height the game screen can use — the training bar takes a strip at the top)
   const menuView = game.mode === 'menu' || game.mode === 'online' || game.mode === 'select'; // (the title screen and the online lobby have no touch controls: the game screen takes the whole phone)
