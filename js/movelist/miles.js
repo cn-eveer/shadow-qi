@@ -19,14 +19,14 @@
   document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card miles" data-tab="miles" data-lang="en">
       <h2>MILES<span>Line Runner</span></h2>
-      <p class="blurb">A runner who moves in straight lines. Everything starts sooner than the others' and recovers later. → → runs forward THROUGH you and stops behind you; ← ← runs away, kicks off the wall (or the air) and runs back through you. The U moves of both are plain movement with a short invincible window (two close together cost 25 MP). He can't steer a run: it is planned when it starts. His body is only a streak while he runs. He has about 85% of the HP (he takes about 18% more damage). P + K is Top Pace for ten seconds: faster runs and +10% damage.</p>
-      <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Runs from further away start up later (the way takes longer).</p>
+      <p class="blurb">A runner who moves in straight lines. Everything starts sooner than the others' and recovers later. → → runs forward THROUGH you and stops behind you; ← ← runs away, kicks off the wall (or the air) and runs back through you. The U moves of both are plain movement with a short invincible window (two close together cost 25 MP). He can't steer a run: its length is fixed when it starts. His body is only a streak while he runs. He has about 85% of the HP (he takes about 18% more damage). P + K is Top Pace for ten seconds: faster runs and +10% damage.</p>
+      <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every run has a fixed length that does not depend on where you stand: Straight Line 360 px, Cutting Line 320, Low Pass 300, Flicker Step lands 140 px behind them if they are within 300 px (else it stops at 300), the ← ← runs go out at most 240 px (or to the wall) and come back 360 px, air passes about 300 px. From too far away a run simply falls short.</p>
       ${table(false)}
     </article>
     <article class="card miles" data-tab="miles" data-lang="ja" hidden>
       <h2>マイル<span>直線の疾走者</span></h2>
       <p class="blurb">直線だけで動く疾走者。どの技も他より出が速く、戻りが遅い。→ →は相手をすり抜けて背後で止まり、← ←は後ろへ走って壁（や空中）を蹴り、相手をすり抜けて戻ってくる。それぞれのUは攻撃のない移動技で、短い無敵つき（近くで続けると気力25を消費）。走り出したら曲がれない。走っている間、体は光の筋だけになる。体力は約85%（受けるダメージが約18%増）。P + Kは10秒間のトップペース：走りが速くなり、ダメージ+10%。</p>
-      <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。遠くから走ると、道のりの分だけ発生が遅くなります。</p>
+      <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。走る距離は決まっています（一直線360px・切り裂く直線320px・低い疾走300px、瞬身は相手の140px後ろ（300px以内）、←←は最大240px行って360px戻る、空中は約300px）。遠すぎると届きません。</p>
       ${table(true)}
     </article>`);
 })();

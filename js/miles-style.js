@@ -12,9 +12,9 @@ const ML = {
   mlFlicker: { k: 'flick', nohit: true }, mlCutting: { k: 'pass' }, mlLowPass: { k: 'pass' }, mlStraight: { k: 'pass' },
   mlWallDash: { k: 'wall', nohit: true }, mlRebSlash: { k: 'wall' }, mlRebound: { k: 'wall' }, mlSkyRun: { k: 'sky', nohit: true },
   mlAirFlick: { k: 'flick', nohit: true, air: true }, mlAirSlash: { k: 'pass', air: true }, mlAirSide: { k: 'pass', air: true }, mlAirLineK: { k: 'pass', air: true, down: true },
-  mlAirKickoff: { k: 'wall', nohit: true, air: true }, mlAirRebSlash: { k: 'wall', air: true }, mlAirFlip: { k: 'wall', air: true, back: 90, flip: true }, mlAirBackK: { k: 'wall', air: true, back: 120 },
+  mlAirKickoff: { k: 'wall', nohit: true, air: true }, mlAirRebSlash: { k: 'wall', air: true }, mlAirFlip: { k: 'wall', air: true, flip: true }, mlAirBackK: { k: 'wall', air: true },
 };
-const ML_MS = 2, ML_REACH = 90, ML_V = 46, ML_VMIN = 24;
+const ML_MS = 2, ML_V = 46;
 
 /* ---- stance: runner's walk, guard, jump ---- */
 { const base = targetPose; targetPose = function (f) {
@@ -27,9 +27,11 @@ const ML_MS = 2, ML_REACH = 90, ML_V = 46, ML_VMIN = 24;
       case 'recover': return f.backHeld ? POSES.mlGuard : r;
       case 'jump': { const p = { ...POSES.mlJump }, v = clamp((f.vy || 0) / 14, -1, 1); p.l1l += v * 12; p.l2l += v * 10; p.t -= v * 4; return p; }
       case 'land': return POSES.mlLand;
+      case 'hitstun': case 'stunned': return POSES.mlHit;
       case 'dash': return POSES.mlRun;
       case 'stand': if (Math.abs(f.vx) > 0.1 && !(typeof showOn === 'function' && showOn())) { const p = { ...POSES[f.ch.idle] }, s = Math.sin(f.walkPh), c = Math.cos(f.walkPh); // a jog: long strides, leaning in
           p.l1u = 34 + s * 24; p.l2u = -30 - s * 24; p.l1l = p.l1u - 40 - Math.max(0, c) * 10; p.l2l = p.l2u - 26 - Math.max(0, -c) * 10; p.t += 8; p.a1u = 40 - s * 40; p.a2u = 40 + s * 40; return p; }
+          else if (f.state === 'stand' && !f.move) { const b = Math.sin(game.frame * 0.22), p = { ...POSES.mlIdle }; p.t += b * 2.5; p.l1u += b * 5; p.l1l -= b * 4; p.l2l += b * 7; p.a1u += b * 4; p.a2u -= b * 4; return p; } // (a sprinter's bounce on the toes)
     }
     return r;
   }; }
@@ -45,15 +47,14 @@ function mlPlan(f, o, id, S0, hits) {
     for (let i = 0; i < N; i++) { const q = i < rs ? 0 : Math.min(1, (i - rs + 1) / n), e = 1 - (1 - q) * (1 - q); X[i] = cx(x0 - dir * 70 * e); Y[i] = y0 + 190 * e; A[i] = i >= rs && i < re ? 0.18 : 1; PH[i] = i < rs ? 'pre' : i <= re ? 'run' : 'brake'; }
     return { c, id, dir, X, Y, A, PH, n: N, su, rs, re, x0, y0, end: X[N - 1] };
   }
-  // the way in: a pass from here, or a run away first (wall)
+  // the way in: a run away first (wall), then a run of a FIXED length (it does not look at where they stand; from too far away it falls short)
+  const Dm = ML_D[id] || { run: 300 };
   let fx0 = x0, rsB = -1, tB = 0;
-  if (c.k === 'wall') { const dW = Math.abs(x0 - wall); back = c.back != null ? Math.min(c.back, dW) : Math.min(240, dW); touchW = c.back == null && dW <= 240; bx = cx(x0 - dir * back); fx0 = bx; tB = Math.max(2, Math.ceil(back / 44)); }
-  const gap = Math.max(0, (o.x - fx0) * dir), tc = c.k === 'flick' ? 0 : Math.max(0, gap - ML_REACH), total = gap + B;
+  if (c.k === 'wall') { const dW = Math.abs(x0 - wall); back = Math.min(Dm.out, dW); touchW = dW <= Dm.out; bx = cx(x0 - dir * back); fx0 = bx; tB = Math.max(2, Math.ceil(back / 44)); }
   const lead = c.k === 'wall' ? ML_MS + tB + 2 : ML_MS;
-  if (c.k !== 'flick') su = Math.max(S0, lead + Math.ceil(tc / vmax) + (tc > 0 ? 0 : 1));
-  let v, tcN;
-  if (c.k === 'flick') { v = clamp(total / Math.max(1, S0 - ML_MS - 1), 30 * V, vmax); tcN = 0; rs = lead; }
-  else { v = clamp(tc / Math.max(1, su - lead - 1), ML_VMIN, vmax); tcN = tc > 0 ? Math.ceil(tc / v) : 1; rs = Math.max(lead, su - tcN); }
+  let total, v;
+  if (c.k === 'flick') { const g0 = Math.max(0, (o.x - x0) * dir); total = g0 <= Dm.max ? g0 + Dm.behind : Dm.max; su = Math.max(S0, lead + 1); rs = lead; v = clamp(total / Math.max(1, su - lead - 1), 30 * V, 80); }
+  else { total = Dm.run; su = Math.max(S0, lead + 1); rs = su; v = vmax; } // (the run covers the first frames the blow is out)
   const NR = Math.max(1, Math.ceil(total / v)); re = rs + NR - 1;
   if (c.k === 'wall') { rsB = Math.max(ML_MS, rs - 2 - tB); kickF = rsB + tB; }
   const endX = cx(fx0 + dir * total);
@@ -64,8 +65,8 @@ function mlPlan(f, o, id, S0, hits) {
     else if (i <= re) { X[i] = cx(fx0 + dir * Math.min(total, v * (i - rs + 1))); A[i] = i === rs ? 0.35 : i >= re - 1 ? 0.55 : 0.07; PH[i] = 'run'; if (i === re) A[i] = 1; }
     else { X[i] = endX; A[i] = 1; PH[i] = 'brake'; }
   }
-  if (c.air) { const yEnd = c.down ? 0 : Math.max(30, Math.min(y0, o.y + 40));
-    for (let i = 0; i < N; i++) { const q = clamp((i - (rs - 1)) / Math.max(1, (c.down ? re : su - 1) - (rs - 1)), 0, 1); Y[i] = y0 + (yEnd - y0) * q; } }
+  if (c.air) { const yEnd = Math.max(0, y0 - (Dm.drop || 0)); // (level, or a fixed drop: it does not follow their height)
+    for (let i = 0; i < N; i++) { const q = clamp((i - (rs - 1)) / Math.max(1, re - (rs - 1)), 0, 1); Y[i] = y0 + (yEnd - y0) * q; } }
   else for (let i = 0; i < N; i++) Y[i] = 0;
   return { c, id, dir, X, Y, A, PH, n: N, su, rs, re, x0, y0, end: endX, bx, back, touchW, kickF, wall };
 }
@@ -117,7 +118,7 @@ function mlSkid(f, dir) { for (let i = 0; i < 10; i++) parts.push({ type: 'spark
 
 /* ---- the supers cross over: each blow comes from the other side of them ---- */
 function mlCross(f, o, mf, mv) {
-  const H = mv.kHits; if (!H || H.length < 4 || f.y > 0 || mv.kSeq.go === 'air') return;
+  const H = mv.kHits; if (!H || H.length < 4 || f.y > 0 || mv.kSeq.go === 'air' || Math.abs(o.x - f.x) > 300) return; // (the crossing happens only within 300 px of them)
   let k = -1; for (let i = 0; i < H.length; i++) if (mf >= H[i].su - 4) k = i;
   if (mv.mlK == null) { mv.mlK = 0; mv.mlDir0 = Math.sign(o.x - f.x) || f.facing; }
   if (k > 0 && k !== mv.mlK && o.state !== 'ko') { mv.mlK = k; const side = (k % 2 ? 1 : -1) * mv.mlDir0, nx = clamp(o.x + side * 74, WALL_L, WALL_R); // (the other side, 74 px from them)

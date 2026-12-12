@@ -6,12 +6,12 @@
 // Everything here is data; what the runs do (the path, the fade, the streak) is in miles-style.js, how he is drawn in miles-draw.js.
 CHARS.miles = {
   name: 'MILES', title: 'Line Runner', nameJa: 'マイル', titleJa: '直線の疾走者', dmgMul: 1, scale: 0.95, walk: 4.6, back: 3.8, jumpX: 5.0, jumpV: 19, jugDmg: 1,
-  pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.7, auraCol: '170,230,255', fxCol: '190,236,255',
+  pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.7, auraCol: '120,225,255', fxCol: '170,238,255',
   sp: {}, spBF: {}, sup: null,
-  colors: { top: '#eaf3ff', bottom: '#33507f', hair: '#2b3240', shoe: '#f4f8ff', accent: '#38d2ff', scarf: '#ffffff', skin: '#f0c9a4', band: '#ff6a5a', glove: '#c9dcf2' },
+  colors: { top: '#f4fbff', bottom: '#38b4ff', hair: '#ffcf4a', shoe: '#ffffff', accent: '#2fe6ff', stripe: '#ff8a2a', skin: '#f0c9a4', glove: '#ffffff' },
   meterCol: ['#2fb7e8', '#e4f8ff'], bannerCol: 'rgba(40,150,210,.9)', idle: 'mlIdle', chargePose: 'mlPower', winPose: 'mlWin', atkCD: 7, recoverT: 8, hitFx: 'star',
 };
-Object.assign(CHARS.miles, { altColors: { ...CHARS.miles.colors, top: '#2a3550', bottom: '#d9e4f5', hair: '#f2d27a', accent: '#ff8a4a', scarf: '#ff8a4a', band: '#38d2ff', glove: '#9aa8c0' } });
+Object.assign(CHARS.miles, { altColors: { ...CHARS.miles.colors, top: '#26304d', bottom: '#ff7a3a', hair: '#3a2a24', accent: '#ffd84a', stripe: '#ffffff', glove: '#26304d', shoe: '#e8eefc' } });
 CHARS.miles.key = 'miles';
 CHARS.miles.takeMul = 1000 / 850; // (about 85% HP: he takes about 18% more damage)
 GHOST_TINT.miles = new Proxy({}, { get: () => '#bfeaff' });
@@ -20,7 +20,7 @@ DEMO_VS.miles = 'ninja';
 /* ---- poses: a sprinter's body, long strides, everything leaning forward ---- */
 { const P = (t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l) => ({ t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l }), CL = [85, -15, 20, -90];
   Object.assign(POSES, {
-    mlIdle: P(16, 56, 128, 34, 116, 24, -8, -28, -16), mlCrouch: P(42, 70, 138, 40, 120, ...CL),
+    mlIdle: P(22, 62, 150, -48, 10, 32, -8, -40, -80), mlHit: P(-28, -34, 30, -60, 10, 16, 14, -26, -50), mlCrouch: P(42, 70, 138, 40, 120, ...CL),
     // normals: quick and light — a jab, a front kick, a palm strike, a high roundhouse
     mlUW: P(12, -10, 60, 40, 108, 24, -8, -28, -16), mlU: P(26, 94, 94, -24, 40, 36, -6, -32, -22),
     mlJW: P(8, 50, 118, 30, 108, 46, -34, -28, -16), mlJ: P(16, 62, 112, 30, 100, 88, 72, -30, -20),
@@ -44,12 +44,16 @@ DEMO_VS.miles = 'ninja';
     mlSup: P(50, 54, 58, 40, 46, 74, -30, -24, -84), mlSupW: P(-18, 168, 140, 160, 130, 30, 10, -40, 0),
     mlTkGo: P(50, 14, 62, -6, 42, 58, -10, -46, -30), mlTk: P(36, 76, 100, 14, 44, 62, 0, -50, -34),
     mlGrabReach: P(48, 98, 106, 86, 100, 62, 10, -34, -22), mlGrabThrow: P(-16, 164, 174, 154, 168, 14, 4, -12, 0),
-    mlPower: P(8, 152, 100, 40, 94, 20, -8, -28, -16), mlWin: P(2, 162, 112, 28, 102, 14, -4, -20, -10),
+    mlPower: P(8, 152, 100, 40, 94, 20, -8, -28, -16), mlWin: P(-8, 142, 172, 128, 176, 14, -4, -26, -40),
     mlGuard: P(-4, 76, 128, 52, 116, 26, 4, -28, -14), mlCGuard: P(18, 66, 122, 44, 110, ...CL),
     mlJump: P(12, 30, 66, -8, 40, 64, -44, 24, -76), mlLand: P(30, 24, 62, 0, 38, 60, -30, -26, -66),
   }); }
 
 /* ---- the move table ---- */
+
+// 1.7.13: every run has a FIXED length (px), whatever the gap to the opponent: from too far away it simply falls short. out = the run away (to the wall, or at most this far), run = the pass, max/behind = the Flicker (lands `behind` px past them if they are within `max`, else stops at `max`)
+const ML_D = { mlCutting: { run: 320 }, mlLowPass: { run: 300 }, mlStraight: { run: 360 }, mlFlicker: { max: 300, behind: 140 }, mlWallDash: { out: 240, run: 360 }, mlRebSlash: { out: 240, run: 360 }, mlRebound: { out: 240, run: 360 },
+  mlAirFlick: { max: 300, behind: 140 }, mlAirSlash: { run: 300 }, mlAirSide: { run: 300 }, mlAirLineK: { run: 300, drop: 220 }, mlAirKickoff: { out: 200, run: 300 }, mlAirRebSlash: { out: 200, run: 320 }, mlAirFlip: { out: 90, run: 300 }, mlAirBackK: { out: 120, run: 300 } };
 { const mv = (nm, h, su, ac, rc, g, ht, a, dm, x) => NH(nm, h, su, ac, rc, g, ht, a, dm, x);
   const move = (nm, su, ac, rc) => NH(nm, null, su, ac, rc, null, null, [0, 1, 0, 1], 0, { mlMove: true }); // (movement only: no hit, no guard numbers)
   SPEC_DATA.miles = [
@@ -98,6 +102,8 @@ DEMO_VS.miles = 'ninja';
     { c: '↓ + Punch + Kick', nm: 'Shoulder Rush', hits: [NH('Shoulder Rush', 'mid', 16, 6, 26, -14, 'hit:launch', [30, 115, 60, 110], 60, { tr: 150, cx: null })] },
     { c: 'Punch + Kick', nm: 'Top Pace (power-up)', hits: [NH('Pace Burst', null, 10, 8, 31, -24, 'hit:down · power-up', [50, 110, 80, 120], 40)] },
   ];
+  const MLN = { 'Flicker Step': 'mlFlicker', 'Cutting Line': 'mlCutting', 'Low Pass': 'mlLowPass', 'Straight Line': 'mlStraight', 'Wall Kick Dash': 'mlWallDash', 'Rebound Slash': 'mlRebSlash', 'Wall Rebound': 'mlRebound', 'Air Flicker': 'mlAirFlick', 'Air Line Slash': 'mlAirSlash', 'Air Side Pass': 'mlAirSide', 'Air Line Kick': 'mlAirLineK', 'Air Kick-off': 'mlAirKickoff', 'Air Rebound Slash': 'mlAirRebSlash', 'Air Back-flip Kick': 'mlAirFlip', 'Air Back Kick': 'mlAirBackK' };
+  for (const r of SPEC_DATA.miles) { const D = ML_D[MLN[r.nm]]; if (D) r.hits[0].tr = D.run || D.max; } // (the reach shown is the fixed one)
 }
 
 /* ---- how each move is played ---- */

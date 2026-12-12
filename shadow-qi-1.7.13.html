@@ -17384,12 +17384,12 @@ NF_COMBOS.tamer = [
 // Everything here is data; what the runs do (the path, the fade, the streak) is in miles-style.js, how he is drawn in miles-draw.js.
 CHARS.miles = {
   name: 'MILES', title: 'Line Runner', nameJa: 'マイル', titleJa: '直線の疾走者', dmgMul: 1, scale: 0.95, walk: 4.6, back: 3.8, jumpX: 5.0, jumpV: 19, jugDmg: 1,
-  pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.7, auraCol: '170,230,255', fxCol: '190,236,255',
+  pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.7, auraCol: '120,225,255', fxCol: '170,238,255',
   sp: {}, spBF: {}, sup: null,
-  colors: { top: '#eaf3ff', bottom: '#33507f', hair: '#2b3240', shoe: '#f4f8ff', accent: '#38d2ff', scarf: '#ffffff', skin: '#f0c9a4', band: '#ff6a5a', glove: '#c9dcf2' },
+  colors: { top: '#f4fbff', bottom: '#38b4ff', hair: '#ffcf4a', shoe: '#ffffff', accent: '#2fe6ff', stripe: '#ff8a2a', skin: '#f0c9a4', glove: '#ffffff' },
   meterCol: ['#2fb7e8', '#e4f8ff'], bannerCol: 'rgba(40,150,210,.9)', idle: 'mlIdle', chargePose: 'mlPower', winPose: 'mlWin', atkCD: 7, recoverT: 8, hitFx: 'star',
 };
-Object.assign(CHARS.miles, { altColors: { ...CHARS.miles.colors, top: '#2a3550', bottom: '#d9e4f5', hair: '#f2d27a', accent: '#ff8a4a', scarf: '#ff8a4a', band: '#38d2ff', glove: '#9aa8c0' } });
+Object.assign(CHARS.miles, { altColors: { ...CHARS.miles.colors, top: '#26304d', bottom: '#ff7a3a', hair: '#3a2a24', accent: '#ffd84a', stripe: '#ffffff', glove: '#26304d', shoe: '#e8eefc' } });
 CHARS.miles.key = 'miles';
 CHARS.miles.takeMul = 1000 / 850; // (about 85% HP: he takes about 18% more damage)
 GHOST_TINT.miles = new Proxy({}, { get: () => '#bfeaff' });
@@ -17398,7 +17398,7 @@ DEMO_VS.miles = 'ninja';
 /* ---- poses: a sprinter's body, long strides, everything leaning forward ---- */
 { const P = (t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l) => ({ t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l }), CL = [85, -15, 20, -90];
   Object.assign(POSES, {
-    mlIdle: P(16, 56, 128, 34, 116, 24, -8, -28, -16), mlCrouch: P(42, 70, 138, 40, 120, ...CL),
+    mlIdle: P(22, 62, 150, -48, 10, 32, -8, -40, -80), mlHit: P(-28, -34, 30, -60, 10, 16, 14, -26, -50), mlCrouch: P(42, 70, 138, 40, 120, ...CL),
     // normals: quick and light — a jab, a front kick, a palm strike, a high roundhouse
     mlUW: P(12, -10, 60, 40, 108, 24, -8, -28, -16), mlU: P(26, 94, 94, -24, 40, 36, -6, -32, -22),
     mlJW: P(8, 50, 118, 30, 108, 46, -34, -28, -16), mlJ: P(16, 62, 112, 30, 100, 88, 72, -30, -20),
@@ -17422,12 +17422,16 @@ DEMO_VS.miles = 'ninja';
     mlSup: P(50, 54, 58, 40, 46, 74, -30, -24, -84), mlSupW: P(-18, 168, 140, 160, 130, 30, 10, -40, 0),
     mlTkGo: P(50, 14, 62, -6, 42, 58, -10, -46, -30), mlTk: P(36, 76, 100, 14, 44, 62, 0, -50, -34),
     mlGrabReach: P(48, 98, 106, 86, 100, 62, 10, -34, -22), mlGrabThrow: P(-16, 164, 174, 154, 168, 14, 4, -12, 0),
-    mlPower: P(8, 152, 100, 40, 94, 20, -8, -28, -16), mlWin: P(2, 162, 112, 28, 102, 14, -4, -20, -10),
+    mlPower: P(8, 152, 100, 40, 94, 20, -8, -28, -16), mlWin: P(-8, 142, 172, 128, 176, 14, -4, -26, -40),
     mlGuard: P(-4, 76, 128, 52, 116, 26, 4, -28, -14), mlCGuard: P(18, 66, 122, 44, 110, ...CL),
     mlJump: P(12, 30, 66, -8, 40, 64, -44, 24, -76), mlLand: P(30, 24, 62, 0, 38, 60, -30, -26, -66),
   }); }
 
 /* ---- the move table ---- */
+
+// 1.7.13: every run has a FIXED length (px), whatever the gap to the opponent: from too far away it simply falls short. out = the run away (to the wall, or at most this far), run = the pass, max/behind = the Flicker (lands `behind` px past them if they are within `max`, else stops at `max`)
+const ML_D = { mlCutting: { run: 320 }, mlLowPass: { run: 300 }, mlStraight: { run: 360 }, mlFlicker: { max: 300, behind: 140 }, mlWallDash: { out: 240, run: 360 }, mlRebSlash: { out: 240, run: 360 }, mlRebound: { out: 240, run: 360 },
+  mlAirFlick: { max: 300, behind: 140 }, mlAirSlash: { run: 300 }, mlAirSide: { run: 300 }, mlAirLineK: { run: 300, drop: 220 }, mlAirKickoff: { out: 200, run: 300 }, mlAirRebSlash: { out: 200, run: 320 }, mlAirFlip: { out: 90, run: 300 }, mlAirBackK: { out: 120, run: 300 } };
 { const mv = (nm, h, su, ac, rc, g, ht, a, dm, x) => NH(nm, h, su, ac, rc, g, ht, a, dm, x);
   const move = (nm, su, ac, rc) => NH(nm, null, su, ac, rc, null, null, [0, 1, 0, 1], 0, { mlMove: true }); // (movement only: no hit, no guard numbers)
   SPEC_DATA.miles = [
@@ -17435,7 +17439,7 @@ DEMO_VS.miles = 'ninja';
     { c: 'U', nm: 'Rush Jab', hits: [mv('Rush Jab', 'high', 4, 2, 9, -3, 2, [46, 80, 92, 112], 16, { st: 12, cx: 'tech' })] },
     { c: 'J', nm: 'Quick Kick', hits: [mv('Quick Kick', 'mid', 3, 3, 9, -4, 2, [42, 82, 40, 76], 20, { st: 8, cx: 'tech' })] },
     { c: 'I', nm: 'Sprint Palm', hits: [mv('Sprint Palm', 'mid', 7, 4, 16, -10, 3, [50, 135, 84, 120], 34, { st: 8, cx: 'tech' })] },
-    { c: 'K', nm: 'Flash Roundhouse', hits: [mv('Flash Roundhouse', 'mid', 5, 4, 15, -6, 4, [44, 100, 50, 100], 40, { st: 14, cx: 'tech' })] },
+    { c: 'K', nm: 'Flash Roundhouse', hits: [mv('Flash Roundhouse', 'mid', 5, 4, 15, -6, 4, [44, 100, 50, 100], 40, { st: 12, cx: 'tech' })] },
     { c: '↓ + U', nm: 'Low Jab', hits: [mv('Low Jab', 'low', 5, 2, 9, -8, 3, [50, 80, 10, 28], 14, { st: 10, cx: 'tech' })] },
     { c: '↓ + J', nm: 'Ankle Flick', hits: [mv('Ankle Flick', 'low', 6, 3, 11, -10, 3, [45, 92, 6, 24], 19, { st: 12, cx: 'tech' })] },
     { c: '↓ + I', nm: 'Rising Heel', hits: [mv('Rising Heel', 'high', 9, 6, 19, -14, 'hit:launch', [26, 66, 90, 165], 48, { st: 10, cx: 'super' })] },
@@ -17447,7 +17451,7 @@ DEMO_VS.miles = 'ninja';
     { c: '(in air) K', nm: 'Air Heel', hits: [mv('Air Heel', 'mid', 8, 8, 6, 6, 14, [28, 85, 54, 70], 30, { aa: [28, 85, 42, 58], st: 0, cx: 'air', air: 30, ar: 12 })] },
     { c: '(in air) ↓ + K', nm: 'Air Dive', hits: [mv('Air Dive', 'mid', 9, 6, 20, -14, 'hit:down', [20, 80, -40, 70], 36, { cx: 'air' })] },
     // strings
-    { c: 'U, I', nm: 'Jab and Palm', hits: [mv('Rush Jab', 'high', 4, 2, null, null, null, [46, 80, 92, 112], 11, { st: 12, cx: 'tech' }), mv('Rising Palm', 'high', 11, 5, 22, -12, 'hit:launch', [30, 70, 95, 150], 44, { st: 8 })] },
+    { c: 'U, I', nm: 'Jab and Palm', hits: [mv('Rush Jab', 'high', 4, 2, null, null, null, [46, 80, 92, 112], 11, { st: 12, cx: 'tech' }), mv('Rising Palm', 'high', 11, 5, 22, -12, 'hit:launch', [30, 70, 95, 150], 44, { st: 32 })] },
     { c: 'J, K', nm: 'Kick and Roundhouse', hits: [mv('Quick Kick', 'mid', 3, 3, null, null, null, [42, 82, 40, 76], 12, { st: 8, cx: 'tech' }), mv('Finishing Roundhouse', 'mid', 10, 4, 19, -12, 'hit:kd', [44, 100, 50, 100], 46, { st: 12 })] },
     // → →: the runs forward, THROUGH them (they end behind the opponent)
     { c: '→ → + U', nm: 'Flicker Step', hits: [move('Flicker Step', 8, 6, 10)] },
@@ -17463,11 +17467,11 @@ DEMO_VS.miles = 'ninja';
     { c: '(in air) → → + U', nm: 'Air Flicker', hits: [move('Air Flicker', 8, 4, 10)] },
     { c: '(in air) → → + I', nm: 'Air Line Slash', hits: [mv('Air Line Slash', 'mid', 9, 8, 22, -16, 6, [-20, 100, -20, 90], 34, { cx: 'air' })] },
     { c: '(in air) → → + J', nm: 'Air Side Pass', hits: [mv('Air Side Pass', 'mid', 9, 8, 22, -16, 6, [-20, 100, -20, 90], 30, { cx: 'air' })] },
-    { c: '(in air) → → + K', nm: 'Air Line Kick', hits: [mv('Air Line Kick', 'mid', 9, 8, 22, -20, 'hit:kd', [-20, 100, -40, 80], 42, { cx: 'air' })] },
+    { c: '(in air) → → + K', nm: 'Air Line Kick', hits: [mv('Air Line Kick', 'mid', 9, 8, 22, -20, 'hit:bounce', [-20, 100, -40, 80], 42, { cx: 'air' })] },
     { c: '(in air) ← ← + U', nm: 'Air Kick-off', hits: [move('Air Kick-off', 9, 6, 12)] },
     { c: '(in air) ← ← + I', nm: 'Air Rebound Slash', hits: [mv('Air Rebound Slash', 'mid', 10, 8, 24, -20, 6, [-20, 100, -20, 90], 36, { cx: 'air' })] },
     { c: '(in air) ← ← + J', nm: 'Air Back-flip Kick', hits: [mv('Air Back-flip Kick', 'mid', 10, 8, 22, -18, 'hit:launch', [-30, 100, -30, 110], 32, { cx: 'air' })] },
-    { c: '(in air) ← ← + K', nm: 'Air Back Kick', hits: [mv('Air Back Kick', 'mid', 10, 8, 26, -22, 'hit:kd', [-20, 100, -30, 90], 40, { cx: 'air' })] },
+    { c: '(in air) ← ← + K', nm: 'Air Back Kick', hits: [mv('Air Back Kick', 'mid', 10, 8, 26, -22, 'hit:bounce', [-20, 100, -30, 90], 40, { cx: 'air' })] },
     // supers
     { c: '← ← + Punch + Kick', nm: 'Lv2 Super: Crossing Lines', hits: [NS('Crossing Line 1', null, 7, 7, [-20, 95, 40, 125], 34, { tr: 160 }), NS('Crossing Line 2', null, 12, 7, [-20, 95, 40, 125], 34), NS('Crossing Line 3', null, 12, 7, [-20, 95, 40, 125], 34), NS('Crossing Line 4', null, 12, 7, [-20, 95, 40, 125], 34), NH('Crossing Lines', null, 12, 7, 30, -20, 'hit:down', [-20, 100, 30, 130], 72)] },
     { c: '(in air) ← ← + Punch + Kick', nm: 'Lv2 Super: Crossing Lines (air)', hits: [NS('Sky Line 1', null, 7, 11, [20, 130, 40, 90], 44, { air: 60 }), NS('Sky Line 2', null, 12, 9, [20, 130, 40, 90], 44, { air: 60 }), NS('Sky Line 3', null, 12, 6, [20, 130, 40, 90], 44), NH('Sky Line Finish', null, 12, 'until landing', 22, -18, 'hit:down', [20, 130, 40, 90], 90)] },
@@ -17476,6 +17480,8 @@ DEMO_VS.miles = 'ninja';
     { c: '↓ + Punch + Kick', nm: 'Shoulder Rush', hits: [NH('Shoulder Rush', 'mid', 16, 6, 26, -14, 'hit:launch', [30, 115, 60, 110], 60, { tr: 150, cx: null })] },
     { c: 'Punch + Kick', nm: 'Top Pace (power-up)', hits: [NH('Pace Burst', null, 10, 8, 31, -24, 'hit:down · power-up', [50, 110, 80, 120], 40)] },
   ];
+  const MLN = { 'Flicker Step': 'mlFlicker', 'Cutting Line': 'mlCutting', 'Low Pass': 'mlLowPass', 'Straight Line': 'mlStraight', 'Wall Kick Dash': 'mlWallDash', 'Rebound Slash': 'mlRebSlash', 'Wall Rebound': 'mlRebound', 'Air Flicker': 'mlAirFlick', 'Air Line Slash': 'mlAirSlash', 'Air Side Pass': 'mlAirSide', 'Air Line Kick': 'mlAirLineK', 'Air Kick-off': 'mlAirKickoff', 'Air Rebound Slash': 'mlAirRebSlash', 'Air Back-flip Kick': 'mlAirFlip', 'Air Back Kick': 'mlAirBackK' };
+  for (const r of SPEC_DATA.miles) { const D = ML_D[MLN[r.nm]]; if (D) r.hits[0].tr = D.run || D.max; } // (the reach shown is the fixed one)
 }
 
 /* ---- how each move is played ---- */
@@ -17529,11 +17535,27 @@ for (let i = 1; i <= 12; i++) { LABEL_JA['Crossing Line ' + i] = '交差する�
 
 NF_COMBOS.miles = [
   { type: 'Juggles', n: 'X0', tier: 'Short', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
-  { type: 'Juggles', n: 'X1', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
-  { type: 'Juggles', n: 'X2', tier: 'Medium', bars: '0', steps: [{ r: '→ → + I' }, { r: '(in air) K', k: 'juggle', jump: true }] },
-  { type: 'Juggles', n: 'X3', tier: 'Short', bars: '0', steps: [{ r: 'K' }, { r: '→ → + K', k: 'tcancel' }] }
+  { type: 'Juggles', n: 'X1', tier: 'Short', bars: '0', steps: [{ r: 'K' }, { r: '→ → + K', k: 'tcancel' }] },
+  { type: 'Juggles', n: 'X2', tier: 'Short', bars: '0', steps: [{ r: 'I' }, { r: '← ← + K', k: 'tcancel' }] },
+  { type: 'Juggles', n: 'X3', tier: 'Short', bars: '0', steps: [{ r: 'J' }, { r: '→ → + J', k: 'tcancel' }] },
+  { type: 'Juggles', n: 'X4', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
+  { type: 'Juggles', n: 'X5', tier: 'Medium', bars: '0', steps: [{ r: '→ → + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }] },
+  { type: 'Juggles', n: 'X6', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }] },
+  { type: 'Juggles', n: 'X7', tier: 'Long · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
+  { type: 'Juggles', n: 'X8', tier: 'Long · strong', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + J', k: 'juggle', land: true }] },
+  { type: 'Juggles', n: 'X9', tier: 'Long · strong', bars: '0', steps: [{ r: '→ → + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
+  { type: 'Juggles', n: 'X10', tier: 'Medium', bars: '0', awk: true, steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
+  { type: 'Juggles', n: 'X11', tier: 'Medium', bars: '0', awk: true, steps: [{ r: '→ → + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }] },
+  { type: 'Juggles', n: 'X12', tier: 'Long · strong', bars: '0', awk: true, steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
+  { type: 'Supers', n: 'X13', tier: 'Long', bars: '2', steps: [{ r: 'K' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
+  { type: 'Supers', n: 'X14', tier: 'Long', bars: '2', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + Punch + Kick', k: 'scancel' }] },
+  { type: 'Supers', n: 'X15', tier: 'Long · strongest', bars: '2', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
+  { type: 'Supers', n: 'X16', tier: 'Long', bars: '3', steps: [{ r: 'K' }, { r: '→ → + Punch + Kick', k: 'scancel' }] },
+  { type: 'Supers', n: 'X17', tier: 'Long · strongest', bars: '3', steps: [{ r: '↓ + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) → → + Punch + Kick', k: 'scancel' }] },
 ];
-NF_COMBOS.miles.forEach((d, i) => { d.n = 'Speed Chain ' + (i + 1); NF_COMBO_JA[d.n] = '疾走の連携' + (i + 1); });
+{ const rowOf = r => SPEC_DATA.miles.find(x => x.c === r), nm = (st, M) => { const air = st.r.startsWith('(in air) '), r = air ? st.r.slice(9) : st.r, row = rowOf(st.r) || rowOf(r) || SPEC_DATA.miles.find(x => x.c === st.r); if (!row) return r; const n = row.c.includes(',') ? row.hits[st.h || 0].l : row.nm.replace(/^Lv\d Super: /, ''); return M ? (LABEL_JA[n] || n) : n; };
+  const names = (d, ja) => { const o = []; for (const st of d.steps) { const n = nm(st, ja); if (st.k === 'string' || n === o[o.length - 1]) continue; o.push(n); } return o.join(ja ? '、' : ', '); };
+  NF_COMBOS.miles.forEach((d, i) => { const pre = d.awk ? 'Top Pace: ' : ''; d.n = 'Speed Chain ' + (i + 1) + ': ' + pre + names(d, false); NF_COMBO_JA[d.n] = '疾走の連携' + (i + 1) + '：' + (d.awk ? 'トップペース中・' : '') + names(d, true); }); }
 
 </script>
     <script>
@@ -18150,7 +18172,8 @@ DRAWERS.tamer = drawTamer;
     <script>
 'use strict';
 /* ================= Miles: how he is drawn (1.7.13) =================
-   A lean runner in a light track jacket, a headband and a long scarf that streams behind him. While he runs a line his body fades to a thin streak (f.mlAlpha, set in miles-style.js);
+   A tall lean sprinter: a white and sky-blue track jacket with a bright orange racing stripe, short golden spiky hair with goggles pushed up on the forehead (no scarf, no mask, no headband),
+   and winged running shoes whose soles glow. A runner's arms, not a fighter's guard. While he runs a line his body fades to a thin streak (f.mlAlpha, set in miles-style.js);
    the streak itself and the ghost at the start of the run are drawn in the world, by miles-style.js. */
 const ML_DEF = CHARS.miles.colors;
 function drawMiles(J, C0, o) {
@@ -18158,24 +18181,23 @@ function drawMiles(J, C0, o) {
   const live = f && f.key === 'miles' && !o.flash && !o.ghost, run = live ? Math.min(1, Math.abs(f.vx || 0) / 4) : 0;
   if (live && f.mlAlpha != null) ctx.globalAlpha *= f.mlAlpha; // (the body fades while he runs a line)
   const up = (p, dd, k) => [p[0] + td[0] * dd + n[0] * k, p[1] + td[1] * dd + n[1] * k];
-  const shoe = (k, fo, col) => { seg(mid(k, fo, 0.3), fo, 12, col); foot(k, fo, 11, 8, col); seg(mid(k, fo, 0.2), mid(k, fo, 0.36), 13, c.accent); };
-  const leg = (hip, k, fo, col) => { seg(hip, k, 10.5, col); seg(k, fo, 9, col); };
-  const arm = (e, h, col) => { seg(mid(J.sh, e, 0.05), e, 10, col); seg(e, h, 9, col); seg(mid(e, h, 0.6), h, 11, c.glove); dot(h, 5, c.glove); };
-  // the scarf: a long ribbon that streams out behind, longer and flatter the faster he goes
-  const scarf = () => { const base = up(J.sh, -2, -2), spd = live ? Math.min(1.6, Math.abs(f.vx || 0) / 3 + (f.mlRun ? 1 : 0)) : 0.25; let pv = base;
-    for (let i = 1; i <= 7; i++) { const q = [base[0] - i * (6 + spd * 7), base[1] + 4 + i * 1.6 - spd * i * 1.7 + Math.sin(t * 0.3 + i * 0.7) * (1.5 + i * 0.5)]; seg(pv, q, Math.max(2.2, 9 - i * 0.95), i % 2 ? c.scarf : sh(c.scarf, -14)); pv = q; } };
+  const shoe = (k, fo, col) => { seg(mid(k, fo, 0.3), fo, 12, col); foot(k, fo, 11, 8, col); seg(mid(k, fo, 0.2), mid(k, fo, 0.36), 13, c.stripe);
+    const a = mid(k, fo, 0.74), w = 1 + (live ? Math.min(1, Math.abs(f.vx || 0) / 4) : 0) * 0.6; // (the wings: three feathers swept back from the ankle, longer when he runs)
+    for (let i = 0; i < 3; i++) seg(a, [a[0] - (13 + i * 6) * w, a[1] - 6 - i * 5.5], 4 - i * 0.7, i === 1 ? c.accent : '#ffffff');
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; seg([fo[0] - 9, fo[1] + 6.5], [fo[0] + 13, fo[1] + 6.5], 4.5, hexA(c.accent, 0.85)); ctx.restore(); };
+  const leg = (hip, k, fo, col) => { seg(hip, k, 10.5, col); seg(k, fo, 9, col); seg(mid(hip, k, 0.18), mid(hip, k, 0.9), 3.4, c.stripe); };
+  const arm = (e, h, col) => { seg(mid(J.sh, e, 0.05), e, 10, col); seg(mid(J.sh, e, 0.2), mid(J.sh, e, 0.9), 3.4, c.stripe); seg(e, h, 9, col); seg(mid(e, h, 0.6), h, 11, c.glove); dot(h, 5, c.glove); };
   leg(J.hip, J.k2, J.f2, sh(c.bottom, -18)); shoe(J.k2, J.f2, sh(c.shoe, -22));
   arm(J.e2, J.h2, sh(c.top, -20));
-  scarf();
   seg(J.hip, J.sh, 24, c.top);
-  seg(up(J.hip, 2, 0), up(J.sh, -4, 0), 3, c.accent); // the jacket's stripe
+  seg(up(J.hip, 2, 0), up(J.sh, -4, 0), 5.5, c.stripe); seg(up(J.sh, -2, 10), up(J.sh, -2, -10), 9, c.bottom); // (the racing stripe down the jacket, a sky-blue yoke over the shoulders)
   seg(up(J.hip, 3, 9), up(J.hip, 3, -9), 8, c.bottom);
   seg(J.sh, J.head, 8, sk);
   ctx.save(); ctx.translate(J.head[0], J.head[1]); ctx.rotate(-Math.atan2(td[0], td[1])); ctx.scale(1.12, 1.12);
   dot([0, 0], 11.5, sk);
   ctx.fillStyle = c.hair; ctx.beginPath(); ctx.arc(0, 1, 12.2, Math.PI * 0.05, Math.PI * 1.15); ctx.closePath(); ctx.fill();
-  seg([-5, 9], [-11, 12 + run * 3], 3, c.hair); seg([-1, 10], [-7, 15 + run * 3], 3, c.hair); // (the hair swept back)
-  seg([-11, 3], [11, 3.4], 3.2, c.band); seg([-11, 3], [-17 - run * 6, 1 + Math.sin(t * 0.4) * 2], 2.2, c.band); // headband and its tail
+  for (let k = 0; k < 5; k++) { const bx = 8 - k * 4.4, lift = 9 + (k % 2) * 4 + (live ? run * 2 : 0); ctx.beginPath(); ctx.moveTo(bx + 3.4, 9.5); ctx.lineTo(bx - 5 - run * 3, 9.5 + lift); ctx.lineTo(bx - 2.6, 8.4); ctx.closePath(); ctx.fill(); } // (short spiky hair, swept back)
+  seg([-11.5, 5.2], [11.5, 5.6], 3, '#2c3a4a'); dot([5.4, 9.2], 5.6, '#2c3a4a'); dot([5.4, 9.2], 4, '#7fe3ff'); dot([4, 10.4], 1.3, '#ffffff'); // (goggles pushed up on the forehead: strap, rim, lens, a glint)
   { const hurt = f && (f.state === 'hitstun' || f.state === 'knock' || f.state === 'stunned'), shout = f && f.state === 'attack';
     dot([6.6, -0.2], 3.4, '#ffffff'); dot([7.4, -0.3], 2.1, '#2a5a9a'); dot([7.8, -0.3], 1.1, '#101820'); seg([3.4, hurt ? 2.6 : 3.8], [9.6, hurt ? 4 : 3.4], 1.2, c.hair);
     if (hurt || shout) { ctx.fillStyle = '#a0505a'; ctx.beginPath(); ctx.ellipse(7, -5, 2.1, shout ? 1.7 : 2.3, 0, 0, Math.PI * 2); ctx.fill(); } else seg([5.6, -5], [8.6, -4.6], 1, '#a0505a'); }
@@ -25192,9 +25214,9 @@ const ML = {
   mlFlicker: { k: 'flick', nohit: true }, mlCutting: { k: 'pass' }, mlLowPass: { k: 'pass' }, mlStraight: { k: 'pass' },
   mlWallDash: { k: 'wall', nohit: true }, mlRebSlash: { k: 'wall' }, mlRebound: { k: 'wall' }, mlSkyRun: { k: 'sky', nohit: true },
   mlAirFlick: { k: 'flick', nohit: true, air: true }, mlAirSlash: { k: 'pass', air: true }, mlAirSide: { k: 'pass', air: true }, mlAirLineK: { k: 'pass', air: true, down: true },
-  mlAirKickoff: { k: 'wall', nohit: true, air: true }, mlAirRebSlash: { k: 'wall', air: true }, mlAirFlip: { k: 'wall', air: true, back: 90, flip: true }, mlAirBackK: { k: 'wall', air: true, back: 120 },
+  mlAirKickoff: { k: 'wall', nohit: true, air: true }, mlAirRebSlash: { k: 'wall', air: true }, mlAirFlip: { k: 'wall', air: true, flip: true }, mlAirBackK: { k: 'wall', air: true },
 };
-const ML_MS = 2, ML_REACH = 90, ML_V = 46, ML_VMIN = 24;
+const ML_MS = 2, ML_V = 46;
 
 /* ---- stance: runner's walk, guard, jump ---- */
 { const base = targetPose; targetPose = function (f) {
@@ -25207,9 +25229,11 @@ const ML_MS = 2, ML_REACH = 90, ML_V = 46, ML_VMIN = 24;
       case 'recover': return f.backHeld ? POSES.mlGuard : r;
       case 'jump': { const p = { ...POSES.mlJump }, v = clamp((f.vy || 0) / 14, -1, 1); p.l1l += v * 12; p.l2l += v * 10; p.t -= v * 4; return p; }
       case 'land': return POSES.mlLand;
+      case 'hitstun': case 'stunned': return POSES.mlHit;
       case 'dash': return POSES.mlRun;
       case 'stand': if (Math.abs(f.vx) > 0.1 && !(typeof showOn === 'function' && showOn())) { const p = { ...POSES[f.ch.idle] }, s = Math.sin(f.walkPh), c = Math.cos(f.walkPh); // a jog: long strides, leaning in
           p.l1u = 34 + s * 24; p.l2u = -30 - s * 24; p.l1l = p.l1u - 40 - Math.max(0, c) * 10; p.l2l = p.l2u - 26 - Math.max(0, -c) * 10; p.t += 8; p.a1u = 40 - s * 40; p.a2u = 40 + s * 40; return p; }
+          else if (f.state === 'stand' && !f.move) { const b = Math.sin(game.frame * 0.22), p = { ...POSES.mlIdle }; p.t += b * 2.5; p.l1u += b * 5; p.l1l -= b * 4; p.l2l += b * 7; p.a1u += b * 4; p.a2u -= b * 4; return p; } // (a sprinter's bounce on the toes)
     }
     return r;
   }; }
@@ -25225,15 +25249,14 @@ function mlPlan(f, o, id, S0, hits) {
     for (let i = 0; i < N; i++) { const q = i < rs ? 0 : Math.min(1, (i - rs + 1) / n), e = 1 - (1 - q) * (1 - q); X[i] = cx(x0 - dir * 70 * e); Y[i] = y0 + 190 * e; A[i] = i >= rs && i < re ? 0.18 : 1; PH[i] = i < rs ? 'pre' : i <= re ? 'run' : 'brake'; }
     return { c, id, dir, X, Y, A, PH, n: N, su, rs, re, x0, y0, end: X[N - 1] };
   }
-  // the way in: a pass from here, or a run away first (wall)
+  // the way in: a run away first (wall), then a run of a FIXED length (it does not look at where they stand; from too far away it falls short)
+  const Dm = ML_D[id] || { run: 300 };
   let fx0 = x0, rsB = -1, tB = 0;
-  if (c.k === 'wall') { const dW = Math.abs(x0 - wall); back = c.back != null ? Math.min(c.back, dW) : Math.min(240, dW); touchW = c.back == null && dW <= 240; bx = cx(x0 - dir * back); fx0 = bx; tB = Math.max(2, Math.ceil(back / 44)); }
-  const gap = Math.max(0, (o.x - fx0) * dir), tc = c.k === 'flick' ? 0 : Math.max(0, gap - ML_REACH), total = gap + B;
+  if (c.k === 'wall') { const dW = Math.abs(x0 - wall); back = Math.min(Dm.out, dW); touchW = dW <= Dm.out; bx = cx(x0 - dir * back); fx0 = bx; tB = Math.max(2, Math.ceil(back / 44)); }
   const lead = c.k === 'wall' ? ML_MS + tB + 2 : ML_MS;
-  if (c.k !== 'flick') su = Math.max(S0, lead + Math.ceil(tc / vmax) + (tc > 0 ? 0 : 1));
-  let v, tcN;
-  if (c.k === 'flick') { v = clamp(total / Math.max(1, S0 - ML_MS - 1), 30 * V, vmax); tcN = 0; rs = lead; }
-  else { v = clamp(tc / Math.max(1, su - lead - 1), ML_VMIN, vmax); tcN = tc > 0 ? Math.ceil(tc / v) : 1; rs = Math.max(lead, su - tcN); }
+  let total, v;
+  if (c.k === 'flick') { const g0 = Math.max(0, (o.x - x0) * dir); total = g0 <= Dm.max ? g0 + Dm.behind : Dm.max; su = Math.max(S0, lead + 1); rs = lead; v = clamp(total / Math.max(1, su - lead - 1), 30 * V, 80); }
+  else { total = Dm.run; su = Math.max(S0, lead + 1); rs = su; v = vmax; } // (the run covers the first frames the blow is out)
   const NR = Math.max(1, Math.ceil(total / v)); re = rs + NR - 1;
   if (c.k === 'wall') { rsB = Math.max(ML_MS, rs - 2 - tB); kickF = rsB + tB; }
   const endX = cx(fx0 + dir * total);
@@ -25244,8 +25267,8 @@ function mlPlan(f, o, id, S0, hits) {
     else if (i <= re) { X[i] = cx(fx0 + dir * Math.min(total, v * (i - rs + 1))); A[i] = i === rs ? 0.35 : i >= re - 1 ? 0.55 : 0.07; PH[i] = 'run'; if (i === re) A[i] = 1; }
     else { X[i] = endX; A[i] = 1; PH[i] = 'brake'; }
   }
-  if (c.air) { const yEnd = c.down ? 0 : Math.max(30, Math.min(y0, o.y + 40));
-    for (let i = 0; i < N; i++) { const q = clamp((i - (rs - 1)) / Math.max(1, (c.down ? re : su - 1) - (rs - 1)), 0, 1); Y[i] = y0 + (yEnd - y0) * q; } }
+  if (c.air) { const yEnd = Math.max(0, y0 - (Dm.drop || 0)); // (level, or a fixed drop: it does not follow their height)
+    for (let i = 0; i < N; i++) { const q = clamp((i - (rs - 1)) / Math.max(1, re - (rs - 1)), 0, 1); Y[i] = y0 + (yEnd - y0) * q; } }
   else for (let i = 0; i < N; i++) Y[i] = 0;
   return { c, id, dir, X, Y, A, PH, n: N, su, rs, re, x0, y0, end: endX, bx, back, touchW, kickF, wall };
 }
@@ -25297,7 +25320,7 @@ function mlSkid(f, dir) { for (let i = 0; i < 10; i++) parts.push({ type: 'spark
 
 /* ---- the supers cross over: each blow comes from the other side of them ---- */
 function mlCross(f, o, mf, mv) {
-  const H = mv.kHits; if (!H || H.length < 4 || f.y > 0 || mv.kSeq.go === 'air') return;
+  const H = mv.kHits; if (!H || H.length < 4 || f.y > 0 || mv.kSeq.go === 'air' || Math.abs(o.x - f.x) > 300) return; // (the crossing happens only within 300 px of them)
   let k = -1; for (let i = 0; i < H.length; i++) if (mf >= H[i].su - 4) k = i;
   if (mv.mlK == null) { mv.mlK = 0; mv.mlDir0 = Math.sign(o.x - f.x) || f.facing; }
   if (k > 0 && k !== mv.mlK && o.state !== 'ko') { mv.mlK = k; const side = (k % 2 ? 1 : -1) * mv.mlDir0, nx = clamp(o.x + side * 74, WALL_L, WALL_R); // (the other side, 74 px from them)
@@ -25359,14 +25382,14 @@ WIN.miles = {
   document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card miles" data-tab="miles" data-lang="en">
       <h2>MILES<span>Line Runner</span></h2>
-      <p class="blurb">A runner who moves in straight lines. Everything starts sooner than the others' and recovers later. → → runs forward THROUGH you and stops behind you; ← ← runs away, kicks off the wall (or the air) and runs back through you. The U moves of both are plain movement with a short invincible window (two close together cost 25 MP). He can't steer a run: it is planned when it starts. His body is only a streak while he runs. He has about 85% of the HP (he takes about 18% more damage). P + K is Top Pace for ten seconds: faster runs and +10% damage.</p>
-      <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Runs from further away start up later (the way takes longer).</p>
+      <p class="blurb">A runner who moves in straight lines. Everything starts sooner than the others' and recovers later. → → runs forward THROUGH you and stops behind you; ← ← runs away, kicks off the wall (or the air) and runs back through you. The U moves of both are plain movement with a short invincible window (two close together cost 25 MP). He can't steer a run: its length is fixed when it starts. His body is only a streak while he runs. He has about 85% of the HP (he takes about 18% more damage). P + K is Top Pace for ten seconds: faster runs and +10% damage.</p>
+      <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every run has a fixed length that does not depend on where you stand: Straight Line 360 px, Cutting Line 320, Low Pass 300, Flicker Step lands 140 px behind them if they are within 300 px (else it stops at 300), the ← ← runs go out at most 240 px (or to the wall) and come back 360 px, air passes about 300 px. From too far away a run simply falls short.</p>
       ${table(false)}
     </article>
     <article class="card miles" data-tab="miles" data-lang="ja" hidden>
       <h2>マイル<span>直線の疾走者</span></h2>
       <p class="blurb">直線だけで動く疾走者。どの技も他より出が速く、戻りが遅い。→ →は相手をすり抜けて背後で止まり、← ←は後ろへ走って壁（や空中）を蹴り、相手をすり抜けて戻ってくる。それぞれのUは攻撃のない移動技で、短い無敵つき（近くで続けると気力25を消費）。走り出したら曲がれない。走っている間、体は光の筋だけになる。体力は約85%（受けるダメージが約18%増）。P + Kは10秒間のトップペース：走りが速くなり、ダメージ+10%。</p>
-      <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。遠くから走ると、道のりの分だけ発生が遅くなります。</p>
+      <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。走る距離は決まっています（一直線360px・切り裂く直線320px・低い疾走300px、瞬身は相手の140px後ろ（300px以内）、←←は最大240px行って360px戻る、空中は約300px）。遠すぎると届きません。</p>
       ${table(true)}
     </article>`);
 })();
@@ -25425,6 +25448,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '走る技は相手をすり抜けて反対側に出ます。走っている間は姿がほぼ消え、止まると現れます。→→系は前へ、←←系は壁を蹴って戻る走りです。',
       '「移動だけの技」（→→U・←←U・←←J と空中版）は無敵つきで当たり判定なし。続けて出すとゲージを少し使います。',
       'Lv2「クロッシングライン」、Lv3「ハンドレッドライン」、つかみ、パワーアップ（トップペース）もあります。',
+      '走る技の距離は決まっています（一直線360px・切り裂く直線320px・低い疾走300px など）。遠すぎると届きません。見た目も、ゴーグルとツンツン髪の陸上選手スタイルになりました。',
     ] },
   ] },
   { v: '1.7.12', date: '2026-12-13', notes: [
