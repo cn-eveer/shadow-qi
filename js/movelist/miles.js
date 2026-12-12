@@ -18,9 +18,11 @@
     const X = { 'Charge Dash': ja ? '6〜36Fアーマー（1発だけ耐える。2発目で止まる）。光って見える間がアーマー。340px固定で相手をすり抜ける。' : 'Armor 6–36F: absorbs exactly ONE hit (the second stops it); it glows while the armor is up. Fixed 340 px, runs through them.',
       'Vertical Liner': ja ? '真上に240px蹴り上げ（打ち上げ・対空：空中攻撃と頭上段にアーマー）、その場でかかとを落とす（頭上段・ダウン）。' : 'Straight up 240 px on a rising kick (launcher, anti-air: armor against jump attacks and overheads), then the heel drops in the same place (overhead, knockdown).',
       'Heel Counter': ja ? 'かかと受け：4F目から構え、戻り8F。構え中に攻撃を受けると反撃の3連蹴り（ダウン）。他のキャラの← ← + Uと同じ役目（マイルの← ← + Uは壁蹴りダッシュなので、↓を押しながら← ← + U）。' : 'A parry (ready on the 4th frame, 8F to recover). If hit while it is up he answers with a 3-kick counter (knockdown). It is what ← ← + U is for the others; Miles\'s ← ← + U is the Wall Kick Dash, so it is ↓ held + ← ← + U.',
+      'Back Heel Strike': ja ? '背面専用：相手が自分に背を向けているときだけ出る（発生4F・ダウン）。→ → + U（瞬身）で背後に回った直後が狙い目。相手がこちらを向いているときは、同じ入力が↓ + K（スライド足払い）になる。ガードは可能。' : 'Back attack: only comes out when the opponent is looking AWAY from him (4F start-up, knockdown) — aim for right after a → → + U Flicker Step puts you behind them. If they face him, the same keys are just ↓ + K (Slide Sweep). Guardable.',
       'Rising Heel': ja ? '対空：空中攻撃と頭上段にアーマー。打ち上げ。' : 'Anti-air: armor against jump attacks and overheads. Launches.',
       'Sprint Axe Heel': ja ? '頭上段：立ちガードで防ぐ、しゃがみガードでは防げない。' : 'Overhead: block it standing; crouching guard does not stop it.' }[r.nm];
     if (X) info += ' ' + X;
+    if (!mvOnly && !/Heel Counter|Heel Parry/.test(r.nm) && !f.mlMove) info += ja ? ' 背面ヒット時ダメージ+30%。' : ' +30% damage on a back hit.';
     if (/Crossing Lines|Hundred Lines/.test(r.nm)) info += ja ? ' 壁から壁へジグザグに蹴り抜ける（相手が300px以内のときだけ）。' : ' A zigzag kick from wall to wall (only starts if they are within 300 px).';
     return `<tr><td>${nm}${tg}<small>${info}</small></td>${ja ? keyCellJa(r.c) : keyCell(r.c)}</tr>`; };
   const table = ja => `<div class="scroll"><table><tbody>${rows.map(r => `          ${line(r, ja)}`).join('\n')}</tbody></table></div>`;
