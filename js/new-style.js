@@ -294,6 +294,11 @@ const GUARD_DECL = { kappa: /^Shell Slam$/, alchemist: /^(Elbow Drive|Stone Swee
     return base.apply(this, arguments); }; }
 
 // 1.7.11: the extra active frames are for a blow that finds nothing: once it connects (hit or guard), the added frames are given back, so combos, links and advantages keep the timing they had
+// 1.7.11: shot, ray and gesture techniques (a bullet, a beam, a thrown stone) used to hold their pose for only 1 to 4 frames: every blow that can hit is out for at least 8, the frames taken from its recovery (it ends when it did)
+{ const MINACT = 8, base = update; update = function (f, o, inp) { const m = f && f.state === 'attack' && f.move;
+    if (m && !m.minActDone && f.mf >= 2 && f.mf <= 3) { m.minActDone = 1;
+      if (m.startup < 900 && m.active > 0 && m.active < MINACT && !m.super && !m.parry && !m.grab && !m.kGrab && !m.heal && !m.held && !/Aegis|Call|Trap|Heal|Parry/i.test(m.id || '')) { const x = MINACT - m.active, take = Math.min(x, Math.max(0, (m.recovery || 0) - 4)); m.active += x; m.recovery -= take; m.activeExt = (m.activeExt || 0) + take; m.activeAdd = (m.activeAdd || 0) + (x - take); } }
+    return base.apply(this, arguments); }; }
 { const base = applyHit; applyHit = function (a, d, h) { const m = a && a.state === 'attack' && a.move;
     if (m && m.activeAdd && !m.addCut && !(h && h.proj) && (a.hitCount || 0) + 1 >= (m.kHits ? m.kHits.length : (m.multi || 1))) { m.addCut = 1; m.active = Math.max(a.mf - m.startup, m.active - m.activeAdd); }
     return base.apply(this, arguments); }; }

@@ -14772,7 +14772,7 @@ const conductIn = (f, mv, mf) => { // the doctor keeps conducting until the gole
   else if (committed) mv.recovery = Math.max(mv.recovery, mf - mv.startup - mv.active + 2); // (it's been thrown and missed or been guarded: he's open)
 };
 const holdMul = f => (f.golem && f.golem.hold ? 1.6 : 1); // (the golem is holding them: his blows hit harder)
-const nearO = (f, o) => Math.abs(o.x - f.x) <= 120 && o.y < 70; // close enough for the stone-knuckle
+const nearO = (f, o) => Math.abs(o.x - f.x) <= 120 && o.y < 100; // close enough for the stone-knuckle
 function selfPunch(f, o, p) { // his own blow (the stone-knuckle)
   const hb = boxOf(f, p.box), hu = hurtbox(o, false, !!p.low); (game.dbgRays = game.dbgRays || []).push({ boxes: [hb], t: game.frame }); /* (training's hitbox view shows it) */ if (!hu || !overlap(hb, hu)) return;
   const res = applyHit(f, o, { type: 'mid', chip: false, proj: false, str: 0, gdrain: 2, label: 'Stone Knuckle', ...p }, Math.sign(o.x - f.x) || f.facing, hb, hu);
@@ -24840,6 +24840,11 @@ const GUARD_DECL = { kappa: /^Shell Slam$/, alchemist: /^(Elbow Drive|Stone Swee
     return base.apply(this, arguments); }; }
 
 // 1.7.11: the extra active frames are for a blow that finds nothing: once it connects (hit or guard), the added frames are given back, so combos, links and advantages keep the timing they had
+// 1.7.11: shot, ray and gesture techniques (a bullet, a beam, a thrown stone) used to hold their pose for only 1 to 4 frames: every blow that can hit is out for at least 8, the frames taken from its recovery (it ends when it did)
+{ const MINACT = 8, base = update; update = function (f, o, inp) { const m = f && f.state === 'attack' && f.move;
+    if (m && !m.minActDone && f.mf >= 2 && f.mf <= 3) { m.minActDone = 1;
+      if (m.startup < 900 && m.active > 0 && m.active < MINACT && !m.super && !m.parry && !m.grab && !m.kGrab && !m.heal && !m.held && !/Aegis|Call|Trap|Heal|Parry/i.test(m.id || '')) { const x = MINACT - m.active, take = Math.min(x, Math.max(0, (m.recovery || 0) - 4)); m.active += x; m.recovery -= take; m.activeExt = (m.activeExt || 0) + take; m.activeAdd = (m.activeAdd || 0) + (x - take); } }
+    return base.apply(this, arguments); }; }
 { const base = applyHit; applyHit = function (a, d, h) { const m = a && a.state === 'attack' && a.move;
     if (m && m.activeAdd && !m.addCut && !(h && h.proj) && (a.hitCount || 0) + 1 >= (m.kHits ? m.kHits.length : (m.multi || 1))) { m.addCut = 1; m.active = Math.max(a.mf - m.startup, m.active - m.activeAdd); }
     return base.apply(this, arguments); }; }
@@ -25018,6 +25023,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'メイの古い技（雲跳び・後ろ跳び）も、準備のポーズのあとに動き始めるようにしました。',
       '連携（2発目以降）の発生を2フレーム早くしました。当てた連携は、すき間なく次の攻撃につながります。',
       '攻撃が出ている時間を、通常技は7フレーム、技は8フレーム、さらに長くしました（ダッシュする技は除く）。当たった時・ガードされた時は、これまでと同じタイミングで終わります。',
+      '弾・光線・投げ石などの技で、攻撃が出ている時間がまだ短かったもの（1〜4フレーム）を、すべて8フレーム以上にしました。当たった時のタイミングは変わりません。',
       '発生中の構え（攻撃前のポーズ）を、キャラごとに違う形にして見分けやすくしました。',
       'デモのコンボ見本を、新しい技のタイミングで最後まで決まるように調整しました。',
       'ダッシュ技・ジャンプ突進の技（流星拳・体当たり・気功スイープ・ジャンプ系の技）は、準備のポーズ（発生）のあとに動き始め、相手に届いた瞬間にヒットします。これまでは準備のあいだに走り終えていました。',
