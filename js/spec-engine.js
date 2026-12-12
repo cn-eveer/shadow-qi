@@ -209,8 +209,9 @@ function kuroSeq(id, f) {
   if (d.suFar) { const dist = Math.abs(o.x - f.x); hits[0].su = clamp(Math.round((18 + Math.round(dist / 40 / 1.25)) * 1.25), d.suFar[0], d.suFar[1]); for (let i = 1; i < hits.length; i++) hits[i].su = hits[0].su + (d.hits[i].su - d.hits[0].su); } // (the further away, the longer)
   if ((d.sup || d.tackle || id === 'tDrivePalm') && d.go === 'dash') { const want = f && f.key === 'staff' ? 96 : 44, reach = Math.min(Math.max(0, Math.abs(o.x - f.x) - want), d.travel || 200), delta = Math.ceil(reach / (d.dsp || SUP_DASH)) + 2 - hits[0].su; if (delta > 0) hits.forEach(h => { h.su += delta; }); } // (a super that dashes runs at the speed of the other dashing techniques; the further away they are, the longer it takes to get there — its first blow comes out on arrival)
   if (awake) { const cut = hits[0].su - Math.max(1, Math.round(hits[0].su * 0.75)); hits.forEach(h => { h.su -= cut; h.act += 2; }); } // (the power-up: 25% quicker, 2 frames longer)
+  const seqCut = !game.demo && !d.sup && !d.grab && !d.unblockable ? Math.min(3, Math.max(0, d.rec - 4)) : 0; if (seqCut) hits[hits.length - 1].act += seqCut; // 1.7.10+: every technique stays out (and holds its hitting pose) a little longer; it ends on the same frame as before, so the recovery gives those frames up
   const n = hits.length, S0 = hits[0].su, last = hits[n - 1], P = KUP[d.p] || {};
-  const mv = { id, label: d.label, kSeq: d, kHits: hits, kSpec: true, startup: S0 - 2, active: (last.su - 2 + last.act) - (S0 - 2), recovery: d.rec + 1,
+  const mv = { id, label: d.label, kSeq: d, kHits: hits, kSpec: true, startup: S0 - 2, active: (last.su - 2 + last.act) - (S0 - 2), recovery: d.rec + 1 - seqCut,
     multi: n, interval: 1, hitbox: null, dmg: hits[0].dmg, lastDmg: last.dmg, height: hits[0].h, push: n > 1 ? 0.15 : P.push, lastPush: P.push, bpush: P.bpush, guardPush: P.bpush, hitstop: 8, gdrain: 6, type: 'mid',
     blockAdv: awake && d.awkBlk != null ? d.awkBlk : d.blk, advBlock: awake && d.awkBlk != null ? d.awkBlk : d.blk, specHit: d.hit != null ? d.hit : null, noGuardLag: true,
     kd: d.eff === 'kd', launch: d.eff === 'launch' || d.eff === 'bounce', bounce: d.eff === 'bounce', launchVy: 11, kdVx: 4, kdVy: 6, jugVy: 3,
@@ -241,10 +242,11 @@ function kuroSeqFrame(f, o, mf, mv) {
   if (mv.kDashD == null && d.go !== 'backstep') initD(); // (decided on the first frame: whatever the bodies do afterwards, the dash does not grow)
   const toGo = mv.kDashD != null ? remD() : (Math.sign(o.x - f.x) === dir && gap > touchGap ? Math.max(0, gap - want) + 2 : 0);
   const step = (sp) => { const v = Math.min(sp, remD()); f.x = clamp(f.x + dir * v, WALL_L, WALL_R); };
+  const holdDash = !game.demo && !d.sup && !d.tackle && !mv.kTackle && (d.go === 'dash' || d.go === 'step');
   // a dash goes at one speed whatever the distance (its travel over its start-up): from far away it runs the whole way, from close it covers the short way in a few frames at that same speed and stands ready for the hit
   const tideK = f.key === 'kappa' && f.kAwake > 0 && game.flood && game.flood.tide && game.flood.owner === f ? 2 : 1, /* (High Tide: his dashes run twice as fast) */ dashSp = tideK * (d.sup ? (d.dsp || SUP_DASH) : TECH_DASH(d.dsp || Math.max(6, (d.travel || 280) / Math.max(1, S0 - 1)))), dashStep = () => { if (toGo > 0) step(dashSp); };
   if (mf < S0 - 1) { // the approach
-    if (d.go === 'dash' || d.go === 'vanish' || d.go === 'step') dashStep();
+    if (holdDash) { /* (1.7.10+: the start-up is the stance only; the dash itself runs in the active frames, see below) */ } else if (d.go === 'dash' || d.go === 'vanish' || d.go === 'step') dashStep();
     if (d.go === 'backstep') { const back = Math.floor((S0 - 1) * (d.backFrac || 0.4)); if (mf <= back) f.x = clamp(f.x - dir * (d.backSpd || 3), WALL_L, WALL_R); else dashStep(); } // (a hop back, then in)
     if (d.go === 'vanish') { f.hidden = mf >= 3 && mf < S0 - 3; if (mf === S0 - 3) puff(f.x, 40); }
     if (d.go === 'leap') { const up = S0 - 10; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.min(toGo, TECH_DASH((d.travel || 280) / Math.max(1, up)))); } else if (mf > S0 - 6) f.y = Math.max(0, f.y - 30); }
@@ -254,6 +256,7 @@ function kuroSeqFrame(f, o, mf, mv) {
       if (d.air === 'flip' || d.air === 'whirl') step(2);
       if (!comes) { if (d.air === 'drop' || d.air === 'swoop') f.y = Math.max(0, f.y + 0.5); else if (d.air === 'flip' || d.air === 'whirl') { f.y += 1.2; } else if (d.air !== 'float' && d.air !== 'stay') f.y = Math.max(0, f.y - 1); } }
   } else { // the hits
+    if (holdDash && !f.hitConnected && mf === S0 - 1 && (mv.kHold || 0) < 50 && remD() > 0.5) { mv.kHold = (mv.kHold || 0) + 1; dashStep(); f.mf = mf - 1; } // the stance is over: the dash runs now, the move's clock waits (it hits the moment it reaches them)
     if (d.go === 'leap' || d.go === 'bat') f.y = Math.max(0, f.y - 30);
     if (d.go === 'vanish' && H[1] && mf < H[1].su - 1) step(4); // (the slide keeps going)
     if (d.go === 'air' && d.air === 'drop' && f.y > 0) { f.y = Math.max(0, f.y - (d.dropV || 12)); f.x = clamp(f.x + (d.dropHome ? Math.sign(o.x - f.x) * Math.min(d.dropHome, Math.max(0, Math.abs(o.x - f.x) - 24)) : dir * (d.dropX != null ? d.dropX : 5)), WALL_L, WALL_R); } // (dropHome: the dive steers over them, then comes straight down)

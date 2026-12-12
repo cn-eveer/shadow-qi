@@ -292,3 +292,9 @@ const GUARD_DECL = { kappa: /^Shell Slam$/, alchemist: /^(Elbow Drive|Stone Swee
       if (a.state !== 'attack') { const keep = a.move; a.move = keep || a.move; const r = base.apply(this, arguments); return r; }
     }
     return base.apply(this, arguments); }; }
+
+// Longer active frames (1.7.10+): every blow stays out a little longer (and holds its hitting pose) before the recovery pulls it back.
+// Start-up and recovery are untouched. (Techniques built by the hit-sequence engine get theirs there, on their last hit.)
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' && f.move;
+    if (m && !game.demo && !m.activeExt && !m.kSeq && !m.super && !m.proj && !m.parry && !m.grab && !m.kGrab && !m.heal && m.startup < 900 && (m.active || 0) > 0 && m.dmg > 0) { m.activeExt = Math.min(m.normal ? 2 : 3, Math.max(0, (m.recovery || 0) - 4)); m.active += m.activeExt; m.recovery -= m.activeExt; /* (the move ends on the same frame as before: its guard and hit advantages, and every combo timing, stay as they were) */ }
+    return r; }; }
