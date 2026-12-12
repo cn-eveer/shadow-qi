@@ -17319,12 +17319,12 @@ SPEC_CFG.tamer = {
   tech: {
     '← → + U': { id: 'urThrow', slot: 'bf:lp', mode: 'shot' },
     '→ → + U': { id: 'urCharge', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'urRChargeW', dsp: 14, poses: ['urRCharge'], winds: ['urRChargeW'] },
-    '→ → + I': { id: 'urEagle', slot: 'fPH', mode: 'seq', go: 'step', poses: ['urCall'], winds: ['urCallW'] },
+    '→ → + I': { id: 'urEagle', slot: 'fPH', mode: 'seq', go: 'step', dsp: 14, poses: ['urCall'], winds: ['urCallW'] },
     '→ → + J': { id: 'urLow', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'urRKW', dsp: 14, poses: ['urRdK'], winds: ['urRKW'] },
-    '→ → + K': { id: 'urSaber', slot: 'fKH', mode: 'seq', go: 'step', poses: ['urRK'], winds: ['urRKW'] },
+    '→ → + K': { id: 'urSaber', slot: 'fKH', mode: 'seq', go: 'step', dsp: 14, poses: ['urRK'], winds: ['urRKW'] },
     '← ← + U': { id: 'urParry', slot: 'bP', mode: 'parry', counter: 'urCounter', base: 'pushParry', parryPose: 'urRGuard', poses: ['urRLean'], winds: ['urRGuard'] },
-    '← ← + I': { id: 'urMammoth', slot: 'bPH', mode: 'seq', go: 'step', poses: ['urRSweep'], winds: ['urRSweepW'] },
-    '← ← + J': { id: 'urBackThrust', slot: 'bK', mode: 'seq', go: 'step', poses: ['urRSlam'], winds: ['urRRear'] },
+    '← ← + I': { id: 'urMammoth', slot: 'bPH', mode: 'seq', go: 'step', dsp: 14, poses: ['urRSweep'], winds: ['urRSweepW'] },
+    '← ← + J': { id: 'urBackThrust', slot: 'bK', mode: 'seq', go: 'step', dsp: 14, poses: ['urRSlam'], winds: ['urRRear'] },
     '← ← + K': { id: 'urDrop', slot: 'bKH', mode: 'seq', go: 'leap', goPose: 'urBackW', poses: ['urHowl', 'urHowl'], winds: ['urHowlW', 'urHowl'] },
     '(in air) → → + I': { id: 'urHawk', mode: 'seq', go: 'air', air: 'drop', poses: ['urDive', 'urDive'], winds: ['urAirIW', 'urDive'] },
     '(in air) ← ← + K': { id: 'urSpin', mode: 'seq', go: 'air', air: 'flip', travel: 110, poses: ['urFlip'], winds: ['urAirIW'] },
@@ -18250,7 +18250,7 @@ function kuroSeqFrame(f, o, mf, mv) {
       if (t === 1) sfx('rise');
       if (t <= N) { step(Math.min(remD(), leapSp)); f.y = 150 * Math.sin(Math.PI * t / N); f.mf = mf - 1; } else f.y = 0;
     }
-    if (holdDash && !f.hitConnected && mf === S0 - 1 && (mv.kHold || 0) < 50 && remD() > 0.5) { mv.kHold = (mv.kHold || 0) + 1; dashStep(); f.mf = mf - 1; } // the stance is over: the dash runs now, the move's clock waits (it hits the moment it reaches them)
+    if (holdDash && !f.hitConnected && mf === S0 - 1 && (mv.kHold || 0) < 50 && remD() > 0.5) { if (f.key === 'tamer' && mv.kPrevX != null && Math.abs(f.x - mv.kPrevX) < 0.01) mv.kStall = (mv.kStall || 0) + 1; else mv.kStall = 0; /* (1.7.11: carried no further than the other body lets him: the blow comes out, it does not wait out the whole hold) */ if (mv.kStall < 2) { mv.kHold = (mv.kHold || 0) + 1; mv.kPrevX = f.x; dashStep(); f.mf = mf - 1; } } // the stance is over: the dash runs now, the move's clock waits (it hits the moment it reaches them)
     if (d.go === 'leap' || d.go === 'bat') f.y = Math.max(0, f.y - 30);
     if (d.go === 'vanish' && H[1] && mf < H[1].su - 1) step(4); // (the slide keeps going)
     if (d.go === 'air' && d.air === 'drop' && f.y > 0) { f.y = Math.max(0, f.y - (d.dropV || 12)); f.x = clamp(f.x + (d.dropHome ? Math.sign(o.x - f.x) * Math.min(d.dropHome, Math.max(0, Math.abs(o.x - f.x) - 24)) : dir * (d.dropX != null ? d.dropX : 5)), WALL_L, WALL_R); } // (dropHome: the dive steers over them, then comes straight down)
@@ -25029,6 +25029,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '弾・光線・投げ石などの技で、攻撃が出ている時間がまだ短かったもの（1〜4フレーム）を、すべて8フレーム以上にしました。当たった時のタイミングは変わりません。',
       '練習モードの「持続」表示が、技が当たった時に1〜4Fと短く出ていたのを直しました。当たっても、技が出ている本来のフレーム数を表示します。',
       'メイの棍が、当たり判定より長く伸びすぎていたのを直しました。棍の先は判定の端に合い、長さも元の長さに収まります。',
+      'ウルの技（→→＋I・K、←←＋I・J など）の出が遅すぎたのを直しました。踏み込みが速くなり、相手が近くても待たされません。',
       '発生中の構え（攻撃前のポーズ）を、キャラごとに違う形にして見分けやすくしました。',
       'デモのコンボ見本を、新しい技のタイミングで最後まで決まるように調整しました。',
       'ダッシュ技・ジャンプ突進の技（流星拳・体当たり・気功スイープ・ジャンプ系の技）は、準備のポーズ（発生）のあとに動き始め、相手に届いた瞬間にヒットします。これまでは準備のあいだに走り終えていました。',

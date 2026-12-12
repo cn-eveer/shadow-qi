@@ -263,7 +263,7 @@ function kuroSeqFrame(f, o, mf, mv) {
       if (t === 1) sfx('rise');
       if (t <= N) { step(Math.min(remD(), leapSp)); f.y = 150 * Math.sin(Math.PI * t / N); f.mf = mf - 1; } else f.y = 0;
     }
-    if (holdDash && !f.hitConnected && mf === S0 - 1 && (mv.kHold || 0) < 50 && remD() > 0.5) { mv.kHold = (mv.kHold || 0) + 1; dashStep(); f.mf = mf - 1; } // the stance is over: the dash runs now, the move's clock waits (it hits the moment it reaches them)
+    if (holdDash && !f.hitConnected && mf === S0 - 1 && (mv.kHold || 0) < 50 && remD() > 0.5) { if (f.key === 'tamer' && mv.kPrevX != null && Math.abs(f.x - mv.kPrevX) < 0.01) mv.kStall = (mv.kStall || 0) + 1; else mv.kStall = 0; /* (1.7.11: carried no further than the other body lets him: the blow comes out, it does not wait out the whole hold) */ if (mv.kStall < 2) { mv.kHold = (mv.kHold || 0) + 1; mv.kPrevX = f.x; dashStep(); f.mf = mf - 1; } } // the stance is over: the dash runs now, the move's clock waits (it hits the moment it reaches them)
     if (d.go === 'leap' || d.go === 'bat') f.y = Math.max(0, f.y - 30);
     if (d.go === 'vanish' && H[1] && mf < H[1].su - 1) step(4); // (the slide keeps going)
     if (d.go === 'air' && d.air === 'drop' && f.y > 0) { f.y = Math.max(0, f.y - (d.dropV || 12)); f.x = clamp(f.x + (d.dropHome ? Math.sign(o.x - f.x) * Math.min(d.dropHome, Math.max(0, Math.abs(o.x - f.x) - 24)) : dir * (d.dropX != null ? d.dropX : 5)), WALL_L, WALL_R); } // (dropHome: the dive steers over them, then comes straight down)
