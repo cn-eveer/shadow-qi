@@ -60,8 +60,8 @@ const F171 = (() => {
   };
   for (const k of Object.keys(T2)) { const t = T[k] = T[k] || {}; for (const [inp, e] of Object.entries(T2[k])) t[inp] = Object.assign({}, t[inp] || {}, e); }
   // the air techniques (→ → + I and ← ← + K in the air): everyone, then Jesse and Lyra
-  const AIR = { ffhp: { all: { su: 9, rec: 12, blk: -10 }, gunman: { su: 12, rec: 14, blk: -10 }, psychic: { su: 14, rec: 16, blk: -12 } },
-                bbhk: { all: { su: 12, rec: 18, blk: -18 }, gunman: { su: 14, rec: 20, blk: -20 }, psychic: { su: 16, rec: 22, blk: -22 } } };
+  const AIR = { ffhp: { all: { su: 8, rec: 12, blk: -10 }, gunman: { su: 10, rec: 14, blk: -10 }, psychic: { su: 11, rec: 16, blk: -12 } }, // (1.7.11: 1 to 3 frames quicker)
+                bbhk: { all: { su: 10, rec: 18, blk: -18 }, gunman: { su: 11, rec: 20, blk: -20 }, psychic: { su: 13, rec: 22, blk: -22 } } };
   for (const k of ORD) { const t = T[k] = T[k] || {}; t['air.ffhp'] = AIR.ffhp[k] || AIR.ffhp.all; t['air.bbhk'] = AIR.bbhk[k] || AIR.bbhk.all; }
   // 1.7.1: every parry (← ← + U for Kuro, Tetsu, Mei, Aldric, Kappa, Tanaka; Aldric's ← ← + I and prayer, Jesse's Showdown, Tanaka's Devil's Trap): ready on the 4th frame, 8F to recover
   for (const k of ['brawler', 'kappa', 'ninja', 'salary', 'staff', 'paladin']) T[k]['sp.bP'] = { su: 4, rec: 8, parry: true };
