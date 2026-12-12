@@ -293,9 +293,13 @@ const GUARD_DECL = { kappa: /^Shell Slam$/, alchemist: /^(Elbow Drive|Stone Swee
     }
     return base.apply(this, arguments); }; }
 
+// 1.7.11: the extra active frames are for a blow that finds nothing: once it connects (hit or guard), the added frames are given back, so combos, links and advantages keep the timing they had
+{ const base = applyHit; applyHit = function (a, d, h) { const m = a && a.state === 'attack' && a.move;
+    if (m && m.activeAdd && !m.addCut && !(h && h.proj) && (a.hitCount || 0) + 1 >= (m.kHits ? m.kHits.length : (m.multi || 1))) { m.addCut = 1; m.active = Math.max(a.mf - m.startup, m.active - m.activeAdd); }
+    return base.apply(this, arguments); }; }
 // Longer active frames (1.7.10+): every blow stays out a little longer (and holds its hitting pose) before the recovery pulls it back.
 // Start-up and recovery are untouched. (Techniques built by the hit-sequence engine get theirs there, on their last hit.)
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' && f.move;
-    if (m && !m.activeExt && !m.kSeq && !m.super && !m.proj && !m.parry && !m.grab && !m.kGrab && !m.heal && m.startup < 900 && (m.active || 0) > 0 && m.dmg > 0) { m.activeExt = Math.min(m.normal ? 2 : 3, Math.max(0, (m.recovery || 0) - 4)); m.active += m.activeExt; m.recovery -= m.activeExt; /* (the move ends on the same frame as before: its guard and hit advantages, and every combo timing, stay as they were) */ }
+    if (m && !m.activeExt && !m.kSeq && !m.super && !m.proj && !m.parry && !m.grab && !m.kGrab && !m.heal && m.startup < 900 && (m.active || 0) > 0 && m.dmg > 0) { m.activeExt = Math.min(m.normal ? 2 : 3, Math.max(0, (m.recovery || 0) - 4)); m.active += m.activeExt; m.recovery -= m.activeExt; m.activeAdd = m.normal ? 3 : 4; m.active += m.activeAdd; /* (1.7.11: on top of that, 3 more frames for a normal and 4 for a technique: the blow stays out longer, the recovery is not touched) */ /* (the move ends on the same frame as before: its guard and hit advantages, and every combo timing, stay as they were) */ }
     if (m && m.kActExt && !m.kActCut) { m.kActCut = 1; m.recovery = Math.max(2, m.recovery - m.kActExt); } // (the technique built by the hit-sequence engine: its last hit holds longer, and its recovery gives those frames up, after the frame data has set it)
     return r; }; }

@@ -98,14 +98,15 @@ const F171 = (() => {
   // an I or K step is at least −10 (I) / −12 (K) and 2 more for every hit it comes later. Recovery grows by the same amount, so a miss is punished the same way
   const lightMinus = n => n <= 2 ? -6 : n === 3 ? -8 : n === 4 ? -10 : -12, heavyMinus = (n, kind) => Math.max(-20, (kind === 'p' ? -10 : -12) - 2 * Math.max(0, n - 2));
   const HO_STR = { aU2: ['p', 0], aJ2: ['k', 0], aHam: ['p', 1], aGrab: ['p', 1], aUp: ['p', 1], aVol: ['k', 1], aJF: ['k', 1] }; // (Hohen's steps carry no button of their own: the golem's blows count as I, the stones as K)
+  const STR_QUICK = 2;
   const stringTarget = (f, mv0, k) => {
     const ho = k === 'alchemist' && HO_STR[mv0.strKey || mv0.id]; const mv = ho ? Object.assign(Object.create(mv0), { kind: ho[0], str: ho[1] }) : mv0;
     const cmd = (mv.low || mv.stance === 'c' || (typeof heightOfLabel === 'function' && heightOfLabel(k, mv.label) === 'low' || /Sweep|Trip/.test(mv.label || '')) ? 'd' : '') + NK[mv.kind + mv.str], r = N0[cmd]; if (!r || r.su[k] == null) return null;
     const n = (mv.chainDepth || 1) + 1, adj = STR_ADJ[k + '.' + mv.strKey] || {}, rowBlk = r.blk[k], rowRec = r.rec[k];
     const blk = Math.min(rowBlk, mv.str === 0 ? lightMinus(n) : heavyMinus(n, mv.kind)) + (adj.blk || 0), rec = rowRec + Math.max(0, Math.abs(blk) - Math.abs(rowBlk)); // (a step that is already more minus than this keeps its row)
-    if (mv.str === 0 && !mv.launch && !mv.kd && !mv.bounce) return { cmd, su: r.su[k], rec, hit: r.hit[k], ctr: r.ctr[k], blk, plain: false, nopush: !!NOPUSH[cmd], str: true };
+    if (mv.str === 0 && !mv.launch && !mv.kd && !mv.bounce) return { cmd, su: Math.max(4, r.su[k] - STR_QUICK), rec, hit: r.hit[k], ctr: r.ctr[k], blk, plain: false, nopush: !!NOPUSH[cmd], str: true };
     const cur = (f.pre || 0) + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, o = { cmd, str: true, rec, blk };
-    if (cur > 18) o.su = 18; return o; };
+    o.su = Math.max(8, Math.min(cur, 18) - STR_QUICK); return o; }; // (1.7.11: the next step of a string starts 2 frames sooner)
   const targetOf = (f, mv) => {
     const k = keyOf(f); if (mv && mv.inString && !mv.jug && !mv.held && !mv.super && !mv.air && mv.startup < 900 && mv.kind && k !== 'alchemist' && f.y <= 0) return stringTarget(f, mv, k); // (the steps of a string: see stringTarget)
     if (!mv || mv.startup >= 900 || mv.held || mv.inString || mv.chainDepth || mv.jug || mv.super || (mv.parry && !(IDS[k] || (build(), IDS[k]) || {})[mv.id])) return null;

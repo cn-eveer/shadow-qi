@@ -6841,12 +6841,12 @@ function runMove(f, o, inp) {
   // combos: the next button pressed while this hit is still going queues the next hit of the chain
   const ckey = inp.btn && mv.chain ? ((inp.down && mv.chain['d' + inp.btn]) ? 'd' + inp.btn : inp.btn) : null; // ↓ + button can pick a different next hit
   if (ckey && !f.chainQ && !mv.lagLock && mv.chain[ckey] && !inp.ff && !inp.bb && !inp.sup && !inp.fuse && f.mf <= mv.startup + mv.active + (f.ch.chainRec && f.ch.chainRec.has(mv.chain[ckey]) && !mv.jug && !mv.air ? mv.recovery : (mv.chainLate || 0))) { f.chainQ = mv.chain[ckey]; f.chainBt = inp.bt; } // (a string only if the next button comes before this hit's recovery: pressed later, it's a separate attack once the recovery is over)
-  if (inp.btn && !f.chainQ && f.mf > mv.startup + mv.active - (mv.activeExt || 0) && f.y <= 0) f.recBuf = { inp: { ...inp }, t: game.frame }; // (pressed during the recovery: kept, and done as a separate attack the moment it's over)
+  if (inp.btn && !f.chainQ && f.mf > mv.startup + mv.active - (mv.activeExt || 0) - (mv.activeAdd || 0) && f.y <= 0) f.recBuf = { inp: { ...inp }, t: game.frame }; // (pressed during the recovery: kept, and done as a separate attack the moment it's over)
   if (f.chainQ && (f.ch.chainRec && f.ch.chainRec.has(f.chainQ) && !mv.jug && !mv.air && f.y <= 0 ? f.mf >= mv.startup + mv.active + mv.recovery /* (Lyra and Jesse: the next jab of a string comes only once this one has recovered) */ : (f.mf >= mv.startup + mv.active || (f.hitConnected && f.mf > mv.startup && !mv.jug && !mv.air && f.y <= 0)))) { // (a ground string: once this hit has connected the next one comes straight away; on a whiff, and in juggles and the air, after its active frames)
     const id = f.chainQ; f.chainQ = null;
     const nm = chainMove(id, f);
     // only the press that queued this hit is used up, so a quick next press still counts for the following hit
-    if (nm) { const gap = nm.guardGap && f.lastResult === 'block' ? nm.guardGap : 0; nm.chainDepth = (mv.chainDepth || 0) + 1; nm.fiveEnder = nm.chainDepth >= 4 && !nm.air && !nm.jug; startMove(f, nm, nm.str, true); if (gap) { f.pre += gap; nm.preTotal = f.pre; } // (guardGap: when the last hit was guarded, this one comes later — a hole to hit into; on a hit the string stays a combo)
+    if (nm) { const gap = nm.guardGap && f.lastResult === 'block' ? nm.guardGap : 0; nm.chainDepth = (mv.chainDepth || 0) + 1; nm.fiveEnder = nm.chainDepth >= 4 && !nm.air && !nm.jug; const lr0 = f.lastResult; startMove(f, nm, nm.str, true); if (gap) { f.pre += gap; nm.preTotal = f.pre; } { const dd = lr0 === 'hit' && !nm.air && !nm.jug ? other(f) : null; if (dd && dd.state === 'hitstun') dd.stun = Math.max(dd.stun || 0, (dd.st || 0) + (f.pre || 0) + nm.startup + 3); } // (1.7.11: a string stays a combo on a hit — they are held until its next blow lands) // (guardGap: when the last hit was guarded, this one comes later — a hole to hit into; on a hit the string stays a combo)
       if (f.ctrl.consumeIf) f.ctrl.consumeIf(f.chainBt); return; } // (the fifth hit of a string: punishable when guarded)
   }
   // natural combos (Tekken style): a light attack that hit or was guarded can go straight into any other attack —
@@ -18197,9 +18197,9 @@ function kuroSeq(id, f) {
   if ((d.sup || d.tackle || id === 'tDrivePalm') && d.go === 'dash') { const want = f && f.key === 'staff' ? 96 : 44, reach = Math.min(Math.max(0, Math.abs(o.x - f.x) - want), d.travel || 200), delta = Math.ceil(reach / (d.dsp || SUP_DASH)) + 2 - hits[0].su; if (delta > 0) hits.forEach(h => { h.su += delta; }); } // (a super that dashes runs at the speed of the other dashing techniques; the further away they are, the longer it takes to get there — its first blow comes out on arrival)
   if (awake) { const cut = hits[0].su - Math.max(1, Math.round(hits[0].su * 0.75)); hits.forEach(h => { h.su -= cut; h.act += 2; }); } // (the power-up: 25% quicker, 2 frames longer)
   if (d.go === 'air' && !d.sup && f && (f.key === 'kagu' || f.key === 'mirai' || f.key === 'tamer')) { const q = hits[0].su <= 8 ? 1 : hits[0].su <= 12 ? 2 : 3; hits.forEach(h => { h.su = Math.max(3, h.su - q); }); } // 1.7.11: air techniques start 1 to 3 frames sooner (the older fighters' come from the frame data table)
-  const seqCut = !d.sup && !d.grab && !d.unblockable ? Math.min(3, Math.max(0, d.rec - 4)) : 0; if (seqCut) hits[hits.length - 1].act += seqCut; // 1.7.10+: every technique stays out (and holds its hitting pose) a little longer; it ends on the same frame as before, so the recovery gives those frames up
+  const seqCut = !d.sup && !d.grab && !d.unblockable ? Math.min(3, Math.max(0, d.rec - 4)) : 0; const seqAdd = seqCut && (d.go === 'none' || d.go === 'air' || !d.go) ? 4 : 0; if (seqCut) hits[hits.length - 1].act += seqCut + seqAdd; /* (1.7.11: the ones that do not dash hold their pose 4 frames more, with the recovery untouched) */  // 1.7.10+: every technique stays out (and holds its hitting pose) a little longer; it ends on the same frame as before, so the recovery gives those frames up
   const n = hits.length, S0 = hits[0].su, last = hits[n - 1], P = KUP[d.p] || {};
-  const mv = { id, label: d.label, kSeq: d, kHits: hits, kSpec: true, startup: S0 - 2, active: (last.su - 2 + last.act) - (S0 - 2), recovery: d.rec + 1, kActExt: seqCut,
+  const mv = { id, label: d.label, kSeq: d, kHits: hits, kSpec: true, startup: S0 - 2, active: (last.su - 2 + last.act) - (S0 - 2), recovery: d.rec + 1, kActExt: seqCut, activeAdd: seqAdd,
     multi: n, interval: 1, hitbox: null, dmg: hits[0].dmg, lastDmg: last.dmg, height: hits[0].h, push: n > 1 ? 0.15 : P.push, lastPush: P.push, bpush: P.bpush, guardPush: P.bpush, hitstop: 8, gdrain: 6, type: 'mid',
     blockAdv: awake && d.awkBlk != null ? d.awkBlk : d.blk, advBlock: awake && d.awkBlk != null ? d.awkBlk : d.blk, specHit: d.hit != null ? d.hit : null, noGuardLag: true,
     kd: d.eff === 'kd', launch: d.eff === 'launch' || d.eff === 'bounce', bounce: d.eff === 'bounce', launchVy: 11, kdVx: 4, kdVy: 6, jugVy: 3,
@@ -23673,7 +23673,7 @@ function msStyled(P, v, env, ak, live) {
 // pose that is drawn is tidied and given its shape, so no blow, no guard and no frame can change.
 function msDisplayPose(f) {
   const p = f.pose; if (!MS.on || !p || f.key === 'ninja') return p;
-  const mv = f.state === 'attack' && f.move, D = mv && MS.style && MS.D[f.key], v0 = D && D[msKey(mv)], v = mv && MS.style && MS_H[f.key] ? msVec(f, mv, v0) : v0;
+  const mv = f.state === 'attack' && f.move, D = mv && MS.style && MS.D[f.key], v0 = D && D[msKey(mv)], v = typeof sigWindV === 'function' ? sigWindV(f, mv, mv && MS.style && MS_H[f.key] ? msVec(f, mv, v0) : v0) : (mv && MS.style && MS_H[f.key] ? msVec(f, mv, v0) : v0);
   if (!v) return MS.real ? msRealize(p, !!(mv && msLive(f, mv))) : p;
   return msStyled(p, v, msEnv(f, mv), MS_ARM[f.key] != null ? MS_ARM[f.key] : 1, msLive(f, mv));
 }
@@ -23884,6 +23884,14 @@ const SIG = {
 SIG.ninja.walkKeep = true;
 const SIG_OVR = ['t', 'c', 'hd', 'tw', 'pt', 'hy', 'a1u', 'a1l', 'a2u', 'a2l', 'l1u', 'l1l', 'l2u', 'l2l'];
 const sigApply = (p, o) => { if (!o) return p; const q = { ...p }; for (const k of SIG_OVR) if (o[k] != null) q[k] = o[k]; return q; };
+// 1.7.11: the stance of the start-up frames (the pose before the blow comes out) is told apart: each fighter leans, turns and sets arms and legs differently from the others, on every command (DRAWING ONLY).
+// Values are degrees on top of the move's own shape (SIG_CH order); the body part stays a little into the blow, the limbs are let go before the first frame that can hit.
+const SIG_WIND = {kagu: { t: 4, pt: -9, a1f: -18, l1u: 8, l1k: 2, l2u: -18, l2k: -8 }, mirai: { t: 7, c: -1, hd: -9, a1u: 1, a2f: 1, l1k: -16, l2k: -1 }, tamer: { t: 7, a1u: 18, a1f: -3, a2u: -5, l1k: -15, l2k: 17 }, staff: { t: -8, tw: 9, pt: -9, a1u: -6, a2f: -7, l1k: -1, l2u: 14 }, psychic: { a1u: -1, a1f: 7, a2u: 2, a2f: 7, l1u: -1, l2k: 14 }, paladin: { t: -4, tw: -4, pt: 6, a1u: -12, a1f: 2, a2u: 4, a2f: 2, l1k: 4, l2u: -4 }, kappa: { t: 9, c: 3, a1f: 11, a2u: 5, a2f: 8, l1u: -14, l1k: -2, l2k: -4 }, gunman: { t: -5, c: -9, tw: 3, pt: 9, a1u: -8, a1f: -3, a2f: -6, l1u: 6, l1k: -4, l2k: -1 }, salary: { t: -9, tw: -9, a1u: -2, a2u: 1, a2f: -13, l1u: -13, l1k: 1, l2u: 10, l2k: 2 }, alchemist: { a1u: -1, a2u: -1, l1k: 10 } };
+function sigWindV(f, mv, v) {
+  const W = SIG_WIND[f.key]; if (!W || !mv || f.state !== 'attack') return v;
+  const S = mv.hitFrom != null ? Math.min(mv.startup, mv.hitFrom) : mv.startup, k = f.pre > 0 || f.mf < S ? 1 : Math.max(0, 1 - (f.mf - S) / 6); if (k <= 0) return v;
+  const q = v ? v.slice() : new Array(14).fill(0); for (const c in W) q[SIG_CH[c]] += W[c] * k; return q;
+}
 function sigVec(S, mv) { // the added shape for this move: 'all' plus its own kind
   const v = new Array(14).fill(0), add = o => { if (o) for (const k in o) v[SIG_CH[k]] += o[k]; };
   add(S.atk.all); add(mv.air ? S.atk.air : mv.crouch ? S.atk.low : !mv.normal ? S.atk.tech : mv.kind === 'k' ? S.atk.k : S.atk.p); return v;
@@ -23892,7 +23900,7 @@ const SIG_GROUND = { stand: 1, crouch: 1, guard: 1, blockstun: 1, dash: 1, bdash
 const SIG_STATE = { stand: 'idle', crouch: 'crouch', guard: 'guard', blockstun: 'guard', jump: 'jump', dash: 'dash', bdash: 'dash' };
 function sigDisplayPose(f) {
   const S = SIG[f.key]; const p = f.pose; if (!S || !p) return p;
-  if (f.state === 'attack' && f.move) { const mv = f.move, v = sigVec(S, mv); if (typeof msStyled !== 'function' || typeof msEnv !== 'function') return p; return msStyled(p, v, msEnv(f, mv), MS_ARM[f.key] != null ? MS_ARM[f.key] : 1, msLive(f, mv)); }
+  if (f.state === 'attack' && f.move) { const mv = f.move, v = sigWindV(f, mv, sigVec(S, mv)); if (typeof msStyled !== 'function' || typeof msEnv !== 'function') return p; return msStyled(p, v, msEnv(f, mv), MS_ARM[f.key] != null ? MS_ARM[f.key] : 1, msLive(f, mv)); }
   let st = SIG_STATE[f.state]; if (!st) return p; if (f.state === 'stand' && Math.abs(f.vx) > 0.1) st = 'walk'; if (f.y > 0 && f.state !== 'knock') st = 'jump'; if ((f.state === 'blockstun' && f.cguard) || (f.state === 'guard' && f.crouchHeld)) st = 'crouch';
   const o = S[st]; if (!o) return p; const q = sigApply(p, o); return typeof msRealize === 'function' ? msRealize(q, false) : q;
 }
@@ -24075,14 +24083,15 @@ const F171 = (() => {
   // an I or K step is at least −10 (I) / −12 (K) and 2 more for every hit it comes later. Recovery grows by the same amount, so a miss is punished the same way
   const lightMinus = n => n <= 2 ? -6 : n === 3 ? -8 : n === 4 ? -10 : -12, heavyMinus = (n, kind) => Math.max(-20, (kind === 'p' ? -10 : -12) - 2 * Math.max(0, n - 2));
   const HO_STR = { aU2: ['p', 0], aJ2: ['k', 0], aHam: ['p', 1], aGrab: ['p', 1], aUp: ['p', 1], aVol: ['k', 1], aJF: ['k', 1] }; // (Hohen's steps carry no button of their own: the golem's blows count as I, the stones as K)
+  const STR_QUICK = 2;
   const stringTarget = (f, mv0, k) => {
     const ho = k === 'alchemist' && HO_STR[mv0.strKey || mv0.id]; const mv = ho ? Object.assign(Object.create(mv0), { kind: ho[0], str: ho[1] }) : mv0;
     const cmd = (mv.low || mv.stance === 'c' || (typeof heightOfLabel === 'function' && heightOfLabel(k, mv.label) === 'low' || /Sweep|Trip/.test(mv.label || '')) ? 'd' : '') + NK[mv.kind + mv.str], r = N0[cmd]; if (!r || r.su[k] == null) return null;
     const n = (mv.chainDepth || 1) + 1, adj = STR_ADJ[k + '.' + mv.strKey] || {}, rowBlk = r.blk[k], rowRec = r.rec[k];
     const blk = Math.min(rowBlk, mv.str === 0 ? lightMinus(n) : heavyMinus(n, mv.kind)) + (adj.blk || 0), rec = rowRec + Math.max(0, Math.abs(blk) - Math.abs(rowBlk)); // (a step that is already more minus than this keeps its row)
-    if (mv.str === 0 && !mv.launch && !mv.kd && !mv.bounce) return { cmd, su: r.su[k], rec, hit: r.hit[k], ctr: r.ctr[k], blk, plain: false, nopush: !!NOPUSH[cmd], str: true };
+    if (mv.str === 0 && !mv.launch && !mv.kd && !mv.bounce) return { cmd, su: Math.max(4, r.su[k] - STR_QUICK), rec, hit: r.hit[k], ctr: r.ctr[k], blk, plain: false, nopush: !!NOPUSH[cmd], str: true };
     const cur = (f.pre || 0) + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, o = { cmd, str: true, rec, blk };
-    if (cur > 18) o.su = 18; return o; };
+    o.su = Math.max(8, Math.min(cur, 18) - STR_QUICK); return o; }; // (1.7.11: the next step of a string starts 2 frames sooner)
   const targetOf = (f, mv) => {
     const k = keyOf(f); if (mv && mv.inString && !mv.jug && !mv.held && !mv.super && !mv.air && mv.startup < 900 && mv.kind && k !== 'alchemist' && f.y <= 0) return stringTarget(f, mv, k); // (the steps of a string: see stringTarget)
     if (!mv || mv.startup >= 900 || mv.held || mv.inString || mv.chainDepth || mv.jug || mv.super || (mv.parry && !(IDS[k] || (build(), IDS[k]) || {})[mv.id])) return null;
@@ -24830,10 +24839,14 @@ const GUARD_DECL = { kappa: /^Shell Slam$/, alchemist: /^(Elbow Drive|Stone Swee
     }
     return base.apply(this, arguments); }; }
 
+// 1.7.11: the extra active frames are for a blow that finds nothing: once it connects (hit or guard), the added frames are given back, so combos, links and advantages keep the timing they had
+{ const base = applyHit; applyHit = function (a, d, h) { const m = a && a.state === 'attack' && a.move;
+    if (m && m.activeAdd && !m.addCut && !(h && h.proj) && (a.hitCount || 0) + 1 >= (m.kHits ? m.kHits.length : (m.multi || 1))) { m.addCut = 1; m.active = Math.max(a.mf - m.startup, m.active - m.activeAdd); }
+    return base.apply(this, arguments); }; }
 // Longer active frames (1.7.10+): every blow stays out a little longer (and holds its hitting pose) before the recovery pulls it back.
 // Start-up and recovery are untouched. (Techniques built by the hit-sequence engine get theirs there, on their last hit.)
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' && f.move;
-    if (m && !m.activeExt && !m.kSeq && !m.super && !m.proj && !m.parry && !m.grab && !m.kGrab && !m.heal && m.startup < 900 && (m.active || 0) > 0 && m.dmg > 0) { m.activeExt = Math.min(m.normal ? 2 : 3, Math.max(0, (m.recovery || 0) - 4)); m.active += m.activeExt; m.recovery -= m.activeExt; /* (the move ends on the same frame as before: its guard and hit advantages, and every combo timing, stay as they were) */ }
+    if (m && !m.activeExt && !m.kSeq && !m.super && !m.proj && !m.parry && !m.grab && !m.kGrab && !m.heal && m.startup < 900 && (m.active || 0) > 0 && m.dmg > 0) { m.activeExt = Math.min(m.normal ? 2 : 3, Math.max(0, (m.recovery || 0) - 4)); m.active += m.activeExt; m.recovery -= m.activeExt; m.activeAdd = m.normal ? 3 : 4; m.active += m.activeAdd; /* (1.7.11: on top of that, 3 more frames for a normal and 4 for a technique: the blow stays out longer, the recovery is not touched) */ /* (the move ends on the same frame as before: its guard and hit advantages, and every combo timing, stay as they were) */ }
     if (m && m.kActExt && !m.kActCut) { m.kActCut = 1; m.recovery = Math.max(2, m.recovery - m.kActExt); } // (the technique built by the hit-sequence engine: its last hit holds longer, and its recovery gives those frames up, after the frame data has set it)
     return r; }; }
 
@@ -25003,6 +25016,9 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     { g: '操作', items: [
       '空中の技（空中で →→+I／←←+K）の発生を1〜3フレーム早くしました。',
       'メイの古い技（雲跳び・後ろ跳び）も、準備のポーズのあとに動き始めるようにしました。',
+      '連携（2発目以降）の発生を2フレーム早くしました。当てた連携は、すき間なく次の攻撃につながります。',
+      '攻撃が出ている時間を、通常技は3フレーム、技は4フレーム、さらに長くしました（ダッシュする技は除く）。当たった時・ガードされた時は、これまでと同じタイミングで終わります。',
+      '発生中の構え（攻撃前のポーズ）を、キャラごとに違う形にして見分けやすくしました。',
       'デモのコンボ見本を、新しい技のタイミングで最後まで決まるように調整しました。',
       'ダッシュ技・ジャンプ突進の技（流星拳・体当たり・気功スイープ・ジャンプ系の技）は、準備のポーズ（発生）のあとに動き始め、相手に届いた瞬間にヒットします。これまでは準備のあいだに走り終えていました。',
       '技の攻撃が出ている時間（持続）を2〜3フレーム長くしました。そのぶん硬直を短くしているので、全体の長さと有利・不利は変わりません。',
