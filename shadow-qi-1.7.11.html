@@ -17358,8 +17358,8 @@ LABEL_JA['Stampede'] = '暴走'; LABEL_JA['Bond Call'] = '絆の呼び声';
 
 /* ---- sample combos: the engine's measured routes for a long-reach fighter (Kagura's), under his own move names; ones that do not complete are dropped by combo-set.js's check ---- */
 NF_COMBOS.tamer = [
-  { type: 'Juggles', n: 'X0', tier: 'Long · strong', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) K", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + K", "k": "juggle", "land": true}] },
-  { type: 'Juggles', n: 'X1', tier: 'Long · strong', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) J", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + K", "k": "juggle", "land": true}] },
+  { type: 'Juggles', n: 'X0', tier: 'Long · strong', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) K", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + U", "k": "juggle", "land": true}] },
+  { type: 'Juggles', n: 'X1', tier: 'Long · strong', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) J", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + U", "k": "juggle", "land": true}] },
   { type: 'Juggles', n: 'X2', tier: 'Long · strong', bars: '0', steps: [{"r": "U, I", "h": 0}, {"r": "U, I", "h": 1, "k": "string"}, {"r": "(in air) K", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + U", "k": "juggle", "land": true}] },
   { type: 'Juggles', n: 'X3', tier: 'Long · strong', bars: '0', steps: [{"r": "U, I", "h": 0}, {"r": "U, I", "h": 1, "k": "string"}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) J", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + U", "k": "juggle", "land": true}] },
   { type: 'Juggles', n: 'X4', tier: 'Medium', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}] },
@@ -17762,10 +17762,10 @@ function urDonBox(f, S, label) { const s = f.ch.scale || 0.84, lb = label || '',
   const pts = [...urBez([106, 82], [138 + sw * 22, 40], [180 + sw * 34, 46], [186 + sw * 34, 98 - sw * 8], 10), ...urBez([112, 96], [134, 74], [126 + sw * 10, 36], [138 + sw * 14, 14], 6), [128, 70], [124, 118], [112, 150]].map(q => { const t = T(q[0], q[1]); return W(t[0], t[1]); });
   return [Math.round(Math.min(...pts.map(q => q[0])) - 4), Math.round(Math.max(...pts.map(q => q[0])) + 6), Math.max(0, Math.round(Math.min(...pts.map(q => q[1])) - 4)), Math.round(Math.max(...pts.map(q => q[1])) + 4)]; }
 function urSoraBox(f, S) { const s = f.ch.scale || 0.84, id = S ? S.id : '', lb = S && S.mv ? S.mv.label || '' : '', k = S ? Math.min(1, S.k) : 1, d = S ? S.d : 1, q = urEase(k), EX = urEagleX(f), hu = f.hipUp != null ? f.hipUp : 56; let x, y; // (x, y: where Sora is: forward px, px over the feet)
-  if (id === 'urDrop') { x = 40 + q * (EX - 40); y = 430 - q * 380 + (d > 0 ? Math.min(40, d * 5) : 0); y *= s; x *= s; }
+  if (id === 'urDrop') { x = 40 + q * (EX - 40); y = 430 - q * 300 + (d > 0 ? Math.min(40, d * 5) : 0); y *= s; x *= s; }
   else if (id === 'urHawk') { x = (50 + q * (EX - 50)) * s; y = s * (hu + 40 - q * 90); }
   else if (id === 'urSpin') { const a = k * 5.2; x = (Math.cos(a) * 70 + 30) * s; y = s * (hu + 40 + Math.sin(a) * 34); }
-  else { x = (-120 + q * (EX + 120)) * s; y = (300 - q * 245 + (d > 0 ? Math.min(50, d * 5) : 0)) * s; }
+  else { x = (-120 + q * (EX + 120)) * s; y = (300 - q * 190 + (d > 0 ? Math.min(50, d * 5) : 0)) * s; }
   return [Math.round(x - 44), Math.round(x + 56), Math.max(0, Math.round(y - 38)), Math.round(y + 38)]; }   // (wings spread: wider than he looks folded)
 function urBoxOf(f, label, hitIdx) { // the box of the blow being struck now, by who strikes
   const S = urFriendStage(f), who = urWho(label, f.move); if (who === 'tiger') return null;
@@ -17923,8 +17923,8 @@ function urFriends(f, J, c) { // Garu in front of Don's forefeet, Sora circling 
       else if (/Butt/.test(lab)) urEagle(c, 56, 18 + q * 14, Math.min(1, q), 0, 1.1, false, 1);
       else urEagle(c, -30 + q * 130, 70 - q * 62, Math.min(1, q), 0); }
     else if (kd === 'eagleSuper') { const ph = (f.mf % 12) / 12, q = ease(ph); urEagle(c, -30 + q * 150, 92 - q * 64, Math.min(1, q), 0); }
-    else if (S.id === 'urDrop') { const q = ease(k), x = 40 + q * (urEagleX(f) - 40), y = fl + 430 - q * 380 + (d > 0 ? Math.min(40, d * 5) : 0); urEagle(c, x, y, Math.min(1, q), 0); }          // the stoop: straight down on the target
-    else { const q = ease(k), x = -120 + q * (urEagleX(f) + 120), y = fl + 300 - q * 245 + (d > 0 ? Math.min(50, d * 5) : 0); urEagle(c, x, y, Math.min(1, q), 0); } ctx.restore(); }  // the strike: a long diagonal dive from behind
+    else if (S.id === 'urDrop') { const q = ease(k), x = 40 + q * (urEagleX(f) - 40), y = fl + 430 - q * 300 + (d > 0 ? Math.min(40, d * 5) : 0); urEagle(c, x, y, Math.min(1, q), 0); }          // the stoop: straight down on the target
+    else { const q = ease(k), x = -120 + q * (urEagleX(f) + 120), y = fl + 300 - q * 190 + (d > 0 ? Math.min(50, d * 5) : 0); urEagle(c, x, y, Math.min(1, q), 0); } ctx.restore(); }  // the strike: a long diagonal dive from behind
   else if ((air || lying) && !urDis(f, J)) { const hy = J.head ? J.head[1] : 90, ph = globalT * 0.5, by = Math.max(hy + 40, Math.min(hy + 82 + Math.sin(ph) * 4, (GROUND - 56 - f.y - 47) / 0.84 + 30)); seg([-2, by - 10], [J.sh[0] - 7, J.sh[1] + 6], 2.6, '#e8a82a'); seg([4, by - 10], [J.sh[0] + 7, J.sh[1] + 6], 2.6, '#e8a82a'); urEagle(c, 16 * carryP, by + 6 * carryP, 0.3 + 0.7 * carryP, ph, 1.5 + 0.25 * carryP); }
   else { const dd = urDis(f, J), mo = dd ? urMountOff(f) : 0, ot = globalT * (herd ? 0.07 : 0.03), hy = dd ? -((f.hipUp || UR_HIP) + f.y / 0.84) + 190 : (J.head ? J.head[1] : 90) + 54 + 52; urEagle(c, mo + 30 + Math.sin(ot) * 100, hy + Math.sin(globalT * 0.07) * 12 + (herd ? 14 : 0), herd ? 0.1 : 0, 0, herd ? 1.4 : 1.1, false, Math.cos(ot) >= 0 ? 1 : -1); }   // Sora circles over the pair, always on the wing
 }
@@ -18231,7 +18231,7 @@ function kuroSeqFrame(f, o, mf, mv) {
   const toGo = mv.kDashD != null ? remD() : (Math.sign(o.x - f.x) === dir && gap > touchGap ? Math.max(0, gap - want) + 2 : 0);
   const step = (sp) => { const v = Math.min(sp, remD()); f.x = clamp(f.x + dir * v, WALL_L, WALL_R); };
   const holdLeap = !d.sup && !d.tackle && d.go === 'leap' && f.key !== 'tamer', /* (Uru's leap comes down within its start-up: Sora's stoop) */ leapSp = TECH_DASH((d.travel || 280) / Math.max(1, S0 - 10));
-  const holdDash = !d.sup && !d.tackle && !mv.kTackle && (d.go === 'dash' || d.go === 'step');
+  const holdDash = !d.sup && !d.tackle && !mv.kTackle && (d.go === 'dash' || d.go === 'step') && f.key !== 'tamer'; /* (Uru: his friends' blows are timed to the start-up, so he closes in within it) */
   // a dash goes at one speed whatever the distance (its travel over its start-up): from far away it runs the whole way, from close it covers the short way in a few frames at that same speed and stands ready for the hit
   const tideK = f.key === 'kappa' && f.kAwake > 0 && game.flood && game.flood.tide && game.flood.owner === f ? 2 : 1, /* (High Tide: his dashes run twice as fast) */ dashSp = tideK * (d.sup ? (d.dsp || SUP_DASH) : TECH_DASH(d.dsp || Math.max(6, (d.travel || 280) / Math.max(1, S0 - 1)))), dashStep = () => { if (toGo > 0) step(dashSp); };
   if (mf < S0 - 1) { // the approach
@@ -18246,11 +18246,11 @@ function kuroSeqFrame(f, o, mf, mv) {
       if (!comes) { if (d.air === 'drop' || d.air === 'swoop') f.y = Math.max(0, f.y + 0.5); else if (d.air === 'flip' || d.air === 'whirl') { f.y += 1.2; } else if (d.air !== 'float' && d.air !== 'stay') f.y = Math.max(0, f.y - 1); } }
   } else { // the hits
     if (holdLeap && !f.hitConnected && mf === S0 - 1) { // the stance is over: the leap runs now (the clock waits), and it hits when it reaches them
-      const N = mv.kLeapN != null ? mv.kLeapN : (mv.kLeapN = clamp(Math.ceil(remD() / leapSp), 12, 40)), t = mv.kLeapT = (mv.kLeapT || 0) + 1;
+      const N = mv.kLeapN != null ? mv.kLeapN : (mv.kLeapN = Math.min(clamp(Math.ceil(remD() / leapSp), 12, 40), S0 < 25 ? Math.max(8, 25 - (S0 - 1)) : 40)), t = mv.kLeapT = (mv.kLeapT || 0) + 1;
       if (t === 1) sfx('rise');
-      if (t <= N) { step(Math.min(remD(), leapSp)); f.y = 150 * Math.sin(Math.PI * t / N); f.mf = mf - 1; } else f.y = 0;
+      if (t <= N) { step(Math.min(remD(), Math.max(leapSp, remD() / Math.max(1, N - t + 1)))); f.y = 150 * Math.sin(Math.PI * t / N); f.mf = mf - 1; } else f.y = 0;
     }
-    if (holdDash && !f.hitConnected && mf === S0 - 1 && (mv.kHold || 0) < 50 && remD() > 0.5) { if (f.key === 'tamer' && mv.kPrevX != null && Math.abs(f.x - mv.kPrevX) < 0.01) mv.kStall = (mv.kStall || 0) + 1; else mv.kStall = 0; /* (1.7.11: carried no further than the other body lets him: the blow comes out, it does not wait out the whole hold) */ if (mv.kStall < 2) { mv.kHold = (mv.kHold || 0) + 1; mv.kPrevX = f.x; dashStep(); f.mf = mf - 1; } } // the stance is over: the dash runs now, the move's clock waits (it hits the moment it reaches them)
+    if (holdDash && !f.hitConnected && mf === S0 - 1 && (mv.kHold || 0) < 50 && remD() > 0.5) { if (f.key === 'tamer' && mv.kPrevX != null && Math.abs(f.x - mv.kPrevX) < 0.01) mv.kStall = (mv.kStall || 0) + 1; else mv.kStall = 0; /* (1.7.11: carried no further than the other body lets him: the blow comes out, it does not wait out the whole hold) */ if (mv.kStall < 2) { mv.kHold = (mv.kHold || 0) + 1; mv.kPrevX = f.x; if (toGo > 0) step(Math.min(48, Math.max(dashSp, remD() / Math.max(1, 25 - (S0 - 1) - (mv.kHold - 1))))); /* (1.7.11: from any distance the blow lands by frame 26 where its own start-up allows) */ f.mf = mf - 1; } } // the stance is over: the dash runs now, the move's clock waits (it hits the moment it reaches them)
     if (d.go === 'leap' || d.go === 'bat') f.y = Math.max(0, f.y - 30);
     if (d.go === 'vanish' && H[1] && mf < H[1].su - 1) step(4); // (the slide keeps going)
     if (d.go === 'air' && d.air === 'drop' && f.y > 0) { f.y = Math.max(0, f.y - (d.dropV || 12)); f.x = clamp(f.x + (d.dropHome ? Math.sign(o.x - f.x) * Math.min(d.dropHome, Math.max(0, Math.abs(o.x - f.x) - 24)) : dir * (d.dropX != null ? d.dropX : 5)), WALL_L, WALL_R); } // (dropHome: the dive steers over them, then comes straight down)
@@ -25030,6 +25030,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '練習モードの「持続」表示が、技が当たった時に1〜4Fと短く出ていたのを直しました。当たっても、技が出ている本来のフレーム数を表示します。',
       'メイの棍が、当たり判定より長く伸びすぎていたのを直しました。棍の先は判定の端に合い、長さも元の長さに収まります。',
       'ウルの技（→→＋I・K、←←＋I・J・K など）の出が遅すぎたのを直しました。踏み込みが速くなり、相手が近くても待たされません。←←＋Kの跳びも、決められた発生フレームで出ます。',
+      'ウルの友だち（鳥と虎）の動きを、当たり判定と発生フレームに合わせました。鳥は床まで降りず相手の頭の高さで当たり、虎も当たる瞬間に相手へ届きます。ダッシュ・突進技は、遠くからでも26フレーム前後で当たるようにしました（練習モードの表示も同じです）。',
       '発生中の構え（攻撃前のポーズ）を、キャラごとに違う形にして見分けやすくしました。',
       'デモのコンボ見本を、新しい技のタイミングで最後まで決まるように調整しました。',
       'ダッシュ技・ジャンプ突進の技（流星拳・体当たり・気功スイープ・ジャンプ系の技）は、準備のポーズ（発生）のあとに動き始め、相手に届いた瞬間にヒットします。これまでは準備のあいだに走り終えていました。',
