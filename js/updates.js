@@ -4,6 +4,12 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.12', date: '2026-12-13', notes: [
+    { g: '操作', items: [
+      'ガードゲージが0のあいだは10秒間そのままになり、戻るときも50%までになりました。',
+      '0のあいだにガードし続けると、10発目でガードブレイク（5秒気絶）になります。以前は6発目でした。',
+    ] },
+  ] },
   { v: '1.7.11', date: '2026-12-13', notes: [
     { g: '操作', items: [
       '攻撃が出ている時間（持続）を、通常技は+7F、技は+8Fに延ばしました。弾・光線なども、すべて8F以上になります。当たった時は、これまでと同じタイミングで終わります。',

@@ -476,9 +476,9 @@ function showHeight(d, side, hb, h, miss) {
 // MP: landing a blow fills it most per hit, taking one a little less, getting one guarded only a little; guarding fills it steadily;
 // an attack that misses fills nothing
 const MP_K = 0.2, MP_HIT = 0.07 * MP_K, MP_TAKEN = 0.045 * MP_K, MP_GUARDED = 0.025 * MP_K, MP_GUARD = 5 * MP_K; // (MP fills 80% slower than the original: every gain × 0.2)
-// Guard meter at zero: it stays empty for 5 s (GUARD_OUT) before coming back at 70% (GUARD_REFILL); reaching zero is not a stun; the 6th guarded hit in that time (GUARD_OUT_HITS 5) stuns them for 5 s, and the moment it ends the meter is back at 70%.
+// Guard meter at zero: it stays empty for 10 s (GUARD_OUT) before coming back at 50% (GUARD_REFILL); reaching zero is not a stun; the 10th guarded hit in that time (GUARD_OUT_HITS 9) stuns them for 5 s (GBREAK_STUN), and the moment it ends the meter is back at 50%.
 // While the meter is high, guarding is cheap; low, dear: above 70% the guard damage is halved, from 35% to 70% it is as it is, below 35% it is 10% more.
-const GUARD_OUT = 300, GUARD_OUT_HITS = 5, GUARD_REFILL = 70, guardTier = g => g > 70 ? 0.5 : g >= 35 ? 1 : 1.1;
+const GUARD_OUT = 600, GUARD_OUT_HITS = 9, GUARD_REFILL = 50, GBREAK_STUN = 300, guardTier = g => g > 70 ? 0.5 : g >= 35 ? 1 : 1.1;
 const GBREAK_EXTRA = 60, GBREAK_DMG = 1.3; // a guard break: stunned a second longer than the blow's own guard-break time, and everything that lands on them meanwhile hurts 30% more
 function applyHit(a, d, h, side, hb, hu) {
   { let ht = fixedHeight(a, h, hb, d); if (ht === 'ovh') { ht = 'mid'; if (!h.ovh) h = { ...h, ovh: true }; } if (ht !== h.height) h = { ...h, height: ht }; } // (a technique's height never changes: not with the frame it lands on, nor with who it lands on — see heights.js)
@@ -588,7 +588,7 @@ function applyHit(a, d, h, side, hb, hu) {
     const longBreak = empty && ++d.guardOutHits > GUARD_OUT_HITS;
     if (!empty && d.guard <= 0) { d.guard = 0; d.guardOutT = GUARD_OUT; d.guardOutHits = 0; d.guardOutLong = false; popText(d.x, GROUND - d.y - 175, L('GUARD EMPTY', 'ガードゲージ0'), '255,150,150'); } // (an empty meter is not a stun: it stays at zero for 5 s, and the blow is still guarded)
     if (longBreak) {
-      d.guard = 0; setState(d, 'gbreak'); d.stun = GUARD_OUT; d.vx = side * 3; d.move = null; d.guardOutLong = true; d.guardOutT = GUARD_OUT;
+      d.guard = 0; setState(d, 'gbreak'); d.stun = GBREAK_STUN; d.vx = side * 3; d.move = null; d.guardOutLong = true; d.guardOutT = GUARD_OUT;
       if (h.dmg) { d.hp = Math.max(1, d.hp - Math.round(h.dmg * 0.5)); d.flash = 7; } // (the blow that breaks the guard goes half through)
       popText(d.x, GROUND - d.y - 165, 'GUARD BREAK!', '255,120,130');
       sparks(cx, cy, 'big'); sfx('break');
@@ -893,7 +893,7 @@ function fixAdv(a, d, h, r) {
       && d.mf > md.startup && d.mf <= md.startup + (md.active || 0) + 2 && !game.noClashRule && (d.moveT != null && a.moveT != null) && d.moveT < a.moveT && (d.hitConnected || (md.dbgBox && md.dbgBoxMf >= d.mf - 1 && (() => { const hu = hurtbox(a, true); return !!hu && overlap(md.dbgBox, hu); })()))) return null; // (they started first and are hitting now: the later one doesn't land)
   return base.apply(this, arguments); }; }
 
-// the 6th blow on an empty guard meter, guarded or not, is a guard break: if it leaves them standing in hit-stun on the ground they are stunned for 5 s (launched or knocked down, the meter is simply back at 70% when they get up)
+// the 10th blow on an empty guard meter, guarded or not, is a guard break: if it leaves them standing in hit-stun on the ground they are stunned for 5 s (launched or knocked down, the meter is simply back at 70% when they get up)
 { const base = applyHit; applyHit = function (a, d) { const r = base.apply(this, arguments);
-  if (d && d.guardOutTrip) { d.guardOutTrip = false; popText(d.x, GROUND - d.y - 165, 'GUARD BREAK!', '255,120,130'); if (r === 'hit' && d.y <= 0 && d.state === 'hitstun' && d.hp > 0) { setState(d, 'gbreak'); d.stun = GUARD_OUT; d.vx = 0; d.move = null; } }
+  if (d && d.guardOutTrip) { d.guardOutTrip = false; popText(d.x, GROUND - d.y - 165, 'GUARD BREAK!', '255,120,130'); if (r === 'hit' && d.y <= 0 && d.state === 'hitstun' && d.hp > 0) { setState(d, 'gbreak'); d.stun = GBREAK_STUN; d.vx = 0; d.move = null; } }
   return r; }; }
