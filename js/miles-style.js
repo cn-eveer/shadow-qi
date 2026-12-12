@@ -273,9 +273,9 @@ function mlSuperFX(f) {
   return r; }; }
 
 /* ---- turn-around lag: someone Miles has just switched sides with (his movement techniques only, no attack) keeps looking the old way for a long, deliberate while (so the Back Heel Strike and the back-hit bonus are usable right after every pass).
-        It lasts until 20 frames after the swap AND until his move has finished its active frames and 8 more; a hit, a knock-down, hit-stun or an attack of their own ends it at once.
+        It lasts 12 frames after the swap; a hit, a knock-down, hit-stun or an attack of their own ends it at once.
         Only after a Miles run that really swapped the sides; nothing else about facing changes ---- */
-const ML_TURN_HOLD = 20, ML_TURN_REC = 8;
+const ML_TURN_HOLD = 14;
 { const base = update; update = function (f, o, inp) {
     if (!f || !o || o.key !== 'miles' || f.key === 'miles') return base.apply(this, arguments);
     const side = Math.sign(o.x - f.x), pf = f.facing, mm = o.state === 'attack' && o.move && o.move.mlPlan && o.move.mlMove ? o.move : null; // (only his movement techniques — Flicker Step, Wall Kick Dash, Sky Run, the air ones — not the attack passes)
@@ -284,7 +284,7 @@ const ML_TURN_HOLD = 20, ML_TURN_REC = 8;
     const r = base.apply(this, arguments), H = f.mlHold;
     if (H) {
       const cancel = ['hitstun', 'knock', 'down', 'stunned', 'gbreak', 'ko', 'attack', 'jump'].includes(f.state) || f.hp <= 0 || game.frame - H.t0 > 120;
-      const over = game.frame - H.t0 >= ML_TURN_HOLD && !(mm && o.mf < mm.startup + (mm.active || 0) + ML_TURN_REC);
+      const over = game.frame - H.t0 >= ML_TURN_HOLD && !(o.state === 'attack' && o.move && o.move.label === 'Back Heel Strike' && o.mf <= o.move.startup + (o.move.active || 0)); // (a Back Heel Strike started inside the window keeps them looking away until it lands)
       if (cancel || over) f.mlHold = null; else if (f.facing !== H.face) f.facing = H.face;
     }
     return r; }; }
