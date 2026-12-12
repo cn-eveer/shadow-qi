@@ -463,7 +463,9 @@ function safeInsets() { // the notch and rounded corners (env(safe-area-inset-*)
 function layoutTouch() {
   if (!IS_MOBILE) return;
   if (touchUI.parentNode !== document.body) document.body.appendChild(touchUI); // (out of the game panel, so it can sit beside it)
-  const ins = safeInsets(), vp = window.visualViewport, appH = Math.min(innerHeight, vp && vp.height ? Math.round(vp.height) : innerHeight), vw = innerWidth, vh0 = appH - ins.t - ins.b - 8, // (what the screen really shows: the browser's bars are taken off, and 8 px is kept clear at the bottom)
+  const ins = safeInsets(), vp = window.visualViewport, covR = vp && Math.abs((vp.scale || 1) - 1) < 0.01 ? Math.max(0, Math.round(innerWidth - vp.width - (vp.offsetLeft || 0))) : 0; // (a strip at the right that Chrome's own side bar or an edge panel covers: the page is wider than what is shown, so it counts as an inset, and the game screen and the buttons are centred in what is really visible)
+  if (covR > 2) ins.r = Math.max(ins.r, covR); document.documentElement.style.setProperty('--insR', (ins.r) + 'px');
+  const appH = Math.min(innerHeight, vp && vp.height ? Math.round(vp.height) : innerHeight), vw = innerWidth, vh0 = appH - ins.t - ins.b - 8, // (what the screen really shows: the browser's bars are taken off, and 8 px is kept clear at the bottom)
      usable = vw - ins.l - ins.r, vh = vh0 - (document.body.classList.contains('hasbar') ? 32 : 0); // (vh: the height the game screen can use — the training bar takes a strip at the top)
   const menuView = game.mode === 'menu' || game.mode === 'online' || game.mode === 'select'; // (the title screen and the online lobby have no touch controls: the game screen takes the whole phone)
   const side = !menuView && usable / vh >= 1.9 ? Math.min(usable * 0.21, Math.max((usable - vh * 16 / 9) / 2, usable * 0.17)) : 0; // width of each side panel: only on phones wider than the game (most are ~19.5:9); a 16:9 screen keeps the controls over the game
@@ -485,7 +487,7 @@ function layoutTouch() {
   document.documentElement.style.setProperty('--appH', appH + 'px');
   fitCanvas();
 }
-if (IS_MOBILE) { layoutTouch(); addEventListener('resize', layoutTouch); if (window.visualViewport) visualViewport.addEventListener('resize', layoutTouch); addEventListener('orientationchange', () => setTimeout(layoutTouch, 200)); }
+if (IS_MOBILE) { layoutTouch(); addEventListener('resize', layoutTouch); if (window.visualViewport) { visualViewport.addEventListener('resize', layoutTouch); visualViewport.addEventListener('scroll', layoutTouch); } addEventListener('orientationchange', () => setTimeout(layoutTouch, 200)); }
 // a menu taller (or wider) than the game screen is scaled down to fit, so nothing is ever cut off
 function fitOverlay() {
   const panel = ov.querySelector(':scope > .panel'); if (!panel || ov.hidden) return;
