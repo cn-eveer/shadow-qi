@@ -439,6 +439,20 @@ function specialMoveBase(id) {
       onStart(f, o) { f.cl = { x0: f.x, tx: clamp(f.x + (Math.sign(o.x - f.x) || f.facing) * Math.min(130, Math.abs(o.x - f.x) * 0.5), WALL_L, WALL_R) }; f.flipT = 18; f.flipMax = 18; sfx('rise'); cloudPuff(f.x, GROUND); },
       onFrame(f, o, mf) { // up onto a cloud, a moment's pause, then a staff dive at where they are
         f.vx = 0;
+        if (f.cl) { // 1.7.11: the start-up is the stance (sitting); the climb onto the cloud and the dive run in the active frames — the clock waits during the climb, and the dive hits as it arrives
+          const P = f.move.startup, mvv = f.move;
+          if (mf < P) { f.y = 0; f.x = f.cl.x0; return; }
+          if (mf === P && !f.hitConnected && (mvv.cu || 0) < 22) {
+            const t = mvv.cu = (mvv.cu || 0) + 1, e = Math.min(1, t / 16);
+            f.x = lerp(f.cl.x0, f.cl.tx, e); f.y = 220 * Math.sin(e * Math.PI / 2) + (t > 16 ? Math.sin(t * 0.4) * 3 : 0); if (t % 4 === 0) cloudPuff(f.x, GROUND - f.y + 8);
+            if (t === 22) { f.facing = Math.sign(o.x - f.x) || f.facing; f.dive = { x0: f.x, tx: clamp(f.x + f.facing * Math.min(180, Math.max(0, f.facing * (o.x - f.x) - 30)), WALL_L, WALL_R) }; sfx('slash'); }
+            f.mf = mf - 1; return;
+          }
+          if (!f.dive) f.dive = { x0: f.x, tx: clamp(f.x + f.facing * Math.min(180, Math.max(0, f.facing * (o.x - f.x) - 30)), WALL_L, WALL_R) };
+          const d = mf - P, ND = 14; f.x = f.dive.x0 + Math.sign(f.dive.tx - f.dive.x0) * Math.min(Math.abs(f.dive.tx - f.dive.x0), 12 * d); f.y = Math.max(0, 220 * (1 - d / ND));
+          if (d === ND) { f.y = 0; dustAt(f.x, true); game.shake = Math.max(game.shake, 4); } else if (d > ND) f.y = 0;
+          return;
+        }
         if (mf <= 16) { const e = mf / 16; f.x = lerp(f.cl.x0, f.cl.tx, e); f.y = 220 * Math.sin(e * Math.PI / 2); }
         else if (mf <= 30) { f.y = 220 + Math.sin(mf * 0.4) * 3; if (mf % 4 === 0) cloudPuff(f.x, GROUND - f.y + 8); if (mf === 30) { f.facing = Math.sign(o.x - f.x) || f.facing; f.dive = { x0: f.x, tx: clamp(f.x + f.facing * Math.min(180, Math.max(0, f.facing * (o.x - f.x) - 30)), WALL_L, WALL_R) }; sfx('slash'); } }
         else if (mf <= 44) { const e = (mf - 30) / 14; f.x = lerp(f.dive.x0, f.dive.tx, e); f.y = Math.max(0, 220 * (1 - e)); }
@@ -450,6 +464,7 @@ function specialMoveBase(id) {
       trail: { cx: 20, cy: 30, r: 130, a0: -10, a1: -80, col: '255,205,110' },
       poseFn(f, mf) { // the staff planted upright for the vault, then down low along the floor for the sweep
         const mv = f.move, su = mv.startup, V = 14; if (mf > su + mv.active + 2) return null;
+        if (f.leap) { if (mf < su || mv.vfly) return mf <= 4 ? lerpPose(f.prevPose, POSES.vault, easeOutQ(mf / 4)) : POSES.vault; return lerpPose(POSES.vault, POSES.staffFloorPoke, easeOutQ(clamp((mf - su) / 4, 0, 1))); } // (1.7.11: planted for the whole start-up and the vault, the sweep after)
         if (mf <= 4) return lerpPose(f.prevPose, POSES.vault, easeOutQ(mf / 4));
         if (mf <= V) return POSES.vault;
         return lerpPose(POSES.vault, POSES.staffFloorPoke, easeOutQ(clamp((mf - V) / Math.max(1, su - V - 2), 0, 1)));
@@ -461,6 +476,12 @@ function specialMoveBase(id) {
       onFrame(f, o, mf) { // vaults back off the planted staff, lands, then sweeps it low across the floor
         if (f.hitConnected && o.juggle && Math.abs(o.x - f.x) > 80) o.vx = Math.sign(f.x - o.x) * clamp((Math.abs(o.x - f.x) - 80) / 12, 1, 9); // (the staff drags them along after her, so the juggle can follow)
         f.vx = 0; const V = 14;
+        if (f.leap) { // 1.7.11: stance first (planted staff), then the vault back runs in the active frames (the clock waits), then the sweep
+          const P = f.move.startup, mvv = f.move; f.move.vfly = false; if (!mvv.hfSet) { mvv.hfSet = true; mvv.hitFrom = P; } // (the sweep only counts once the vault is over)
+          if (mf < P) { f.y = 0; f.x = f.leap.x0; return; }
+          if (mf === P && !f.hitConnected && (mvv.vt || 0) < V) { const t = mvv.vt = (mvv.vt || 0) + 1, e = t / V; mvv.vfly = true; f.x = lerp(f.leap.x0, f.leap.tx, e); f.y = 120 * Math.sin(Math.PI * e); if (t === V) { f.y = 0; dustAt(f.x, true); sfx('land'); } f.mf = mf - 1; return; }
+          f.y = 0; return;
+        }
         if (mf <= V) { const e = mf / V; f.x = lerp(f.leap.x0, f.leap.tx, e); f.y = 120 * Math.sin(Math.PI * e); } // (the vault)
         if (mf === V) { f.y = 0; dustAt(f.x, true); sfx('land'); }
         if (mf > V && mf < f.move.startup) f.y = 0;
@@ -590,7 +611,7 @@ function specialMoveBase(id) {
     // → → + J: Belly Slide. Slides along on his belly; it hits low and pops them up
     case 'kpSlide': return { id, label: 'Belly Slide', startup: 8, active: 16, recovery: 16, wind: 'crouch', pose: 'kBelly', selfMove: true, speedFx: true,
       hitbox: [0,120,0,45], low: true, dmg: 44, stun: 22, bstun: 14, push: 2, launch: true, launchVy: 11.5, type: 'mid', hitstop: 9, gdrain: 10,
-      onFrame(f, o, mf) { if (!game.demo && !f.hitConnected) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && (f.move.fl || 0) < 30 && Math.abs(o.x - f.x) > 50) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * 9; if (mf % 2 === 0) dustAt(f.x, false); f.mf = mf - 1; return; } f.vx *= 0.6; return; } if (mf > 4 && mf <= 22 && !f.hitConnected && Math.abs(o.x - f.x) > 50) { f.vx = f.facing * 11; if (mf % 2 === 0) parts.push({ type: 'aura', x: f.x - f.facing * 20, y: GROUND - 4, vx: -f.facing, vy: -1.5, life: 12, max: 12, r: 3, col: '150,215,255' }); } else f.vx *= 0.7; } };
+      onFrame(f, o, mf) { if (!f.hitConnected) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && (f.move.fl || 0) < 30 && Math.abs(o.x - f.x) > 50) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * 9; if (mf % 2 === 0) dustAt(f.x, false); f.mf = mf - 1; return; } f.vx *= 0.6; return; } if (mf > 4 && mf <= 22 && !f.hitConnected && Math.abs(o.x - f.x) > 50) { f.vx = f.facing * 11; if (mf % 2 === 0) parts.push({ type: 'aura', x: f.x - f.facing * 20, y: GROUND - 4, vx: -f.facing, vy: -1.5, life: 12, max: 12, r: 3, col: '150,215,255' }); } else f.vx *= 0.7; } };
     // → → + J: Pounce. Leaps on them like a wild animal, latches on and rakes three times, then kicks off them into the air
     case 'kpPounce': return { id, label: 'Pounce', startup: 8, active: 22, recovery: 18, wind: 'kIdle', pose: 'kPounce', manualY: true, noPush: true, selfMove: true, speedFx: true,
       hitbox: [0,120,20,150], dmg: 14, stun: 30, bstun: 14, push: 0.3, type: 'mid', hitstop: 6, gdrain: 10,
@@ -1129,7 +1150,7 @@ function specialMoveBase(id) {
       onFrame(f, o, mf) { // leap in and slam both fists down
         f.vx = 0;
         const L = f.key === 'brawler' ? f.move.startup + 9 : 32, peak = clamp((f.mfOrigDist || 250) * 0.85, 60, 140); // (Tetsu: landing comes well after active starts, not 2 frames after — so the leap itself, not just the slam, is a real hit window)
-        if (!game.demo && f.leap) { // 1.7.11: the start-up is the stance; the leap itself runs in the active frames (the clock waits), and it hits when it reaches them
+        if (f.leap) { // 1.7.11: the start-up is the stance; the leap itself runs in the active frames (the clock waits), and it hits when it reaches them
           const P = f.move.startup;
           if (mf < P) { f.y = 0; f.x = f.leap.x0; return; }
           if (mf === P && !f.hitConnected) {
@@ -1156,7 +1177,7 @@ function specialMoveBase(id) {
     case 'shoulder': return { id, label: 'Shoulder Charge', pre: 6, startup: 12, active: 8, recovery: 22, wind: 'crouch', pose: 'shoulder', selfMove: true, speedFx: true, bodyHurt: true,
       hitFrom: 3, // (the shoulder is dangerous from the moment he starts charging, not only at the end of it)
       hitbox: [10,105,40,120], dmg: 70, stun: 20, bstun: 12, push: 3, kd: true, kdVx: 10, kdVy: 6, type: 'mid', hitstop: 12, gdrain: 14, // (reach extended well past his own hurtbox's leading edge during the charge — it shouldn't be possible for him to be more exposed than his own shoulder is threatening)
-      onFrame(f, o, mf) { if (!game.demo) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * 10; f.mf = mf - 1; return; } f.vx *= 0.6; return; } if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (1.7.11: stance first, then the charge runs in the active frames — the clock waits until it reaches them) // (charges in from about a third of the screen)
+      onFrame(f, o, mf) { if (true) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * 10; f.mf = mf - 1; return; } f.vx *= 0.6; return; } if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (1.7.11: stance first, then the charge runs in the active frames — the clock waits until it reaches them) // (charges in from about a third of the screen)
     case 'qiOrb': return { id, label: 'Qi Orb', pre: 12, startup: 14, active: 2, recovery: 18, wind: 'blastW', pose: 'blast', proj: 'orb', limit: 1, aura: true,
       onFrame(f, o, mf) { if (mf === 14) spawnQiOrb(f); } };
     case 'qiParry': return { id, label: 'Qi Parry', startup: 7, active: 22, recovery: 20, wind: 'charge', pose: 'parryStance', parry: true, aura: true, fx: 'ward',

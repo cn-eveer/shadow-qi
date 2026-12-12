@@ -209,8 +209,8 @@ function kuroSeq(id, f) {
   if (d.suFar) { const dist = Math.abs(o.x - f.x); hits[0].su = clamp(Math.round((18 + Math.round(dist / 40 / 1.25)) * 1.25), d.suFar[0], d.suFar[1]); for (let i = 1; i < hits.length; i++) hits[i].su = hits[0].su + (d.hits[i].su - d.hits[0].su); } // (the further away, the longer)
   if ((d.sup || d.tackle || id === 'tDrivePalm') && d.go === 'dash') { const want = f && f.key === 'staff' ? 96 : 44, reach = Math.min(Math.max(0, Math.abs(o.x - f.x) - want), d.travel || 200), delta = Math.ceil(reach / (d.dsp || SUP_DASH)) + 2 - hits[0].su; if (delta > 0) hits.forEach(h => { h.su += delta; }); } // (a super that dashes runs at the speed of the other dashing techniques; the further away they are, the longer it takes to get there — its first blow comes out on arrival)
   if (awake) { const cut = hits[0].su - Math.max(1, Math.round(hits[0].su * 0.75)); hits.forEach(h => { h.su -= cut; h.act += 2; }); } // (the power-up: 25% quicker, 2 frames longer)
-  if (!game.demo && d.go === 'air' && !d.sup && f && (f.key === 'kagu' || f.key === 'mirai' || f.key === 'tamer')) { const q = hits[0].su <= 8 ? 1 : hits[0].su <= 12 ? 2 : 3; hits.forEach(h => { h.su = Math.max(3, h.su - q); }); } // 1.7.11: air techniques start 1 to 3 frames sooner (the older fighters' come from the frame data table)
-  const seqCut = !game.demo && !d.sup && !d.grab && !d.unblockable ? Math.min(3, Math.max(0, d.rec - 4)) : 0; if (seqCut) hits[hits.length - 1].act += seqCut; // 1.7.10+: every technique stays out (and holds its hitting pose) a little longer; it ends on the same frame as before, so the recovery gives those frames up
+  if (d.go === 'air' && !d.sup && f && (f.key === 'kagu' || f.key === 'mirai' || f.key === 'tamer')) { const q = hits[0].su <= 8 ? 1 : hits[0].su <= 12 ? 2 : 3; hits.forEach(h => { h.su = Math.max(3, h.su - q); }); } // 1.7.11: air techniques start 1 to 3 frames sooner (the older fighters' come from the frame data table)
+  const seqCut = !d.sup && !d.grab && !d.unblockable ? Math.min(3, Math.max(0, d.rec - 4)) : 0; if (seqCut) hits[hits.length - 1].act += seqCut; // 1.7.10+: every technique stays out (and holds its hitting pose) a little longer; it ends on the same frame as before, so the recovery gives those frames up
   const n = hits.length, S0 = hits[0].su, last = hits[n - 1], P = KUP[d.p] || {};
   const mv = { id, label: d.label, kSeq: d, kHits: hits, kSpec: true, startup: S0 - 2, active: (last.su - 2 + last.act) - (S0 - 2), recovery: d.rec + 1, kActExt: seqCut,
     multi: n, interval: 1, hitbox: null, dmg: hits[0].dmg, lastDmg: last.dmg, height: hits[0].h, push: n > 1 ? 0.15 : P.push, lastPush: P.push, bpush: P.bpush, guardPush: P.bpush, hitstop: 8, gdrain: 6, type: 'mid',
@@ -243,8 +243,8 @@ function kuroSeqFrame(f, o, mf, mv) {
   if (mv.kDashD == null && d.go !== 'backstep') initD(); // (decided on the first frame: whatever the bodies do afterwards, the dash does not grow)
   const toGo = mv.kDashD != null ? remD() : (Math.sign(o.x - f.x) === dir && gap > touchGap ? Math.max(0, gap - want) + 2 : 0);
   const step = (sp) => { const v = Math.min(sp, remD()); f.x = clamp(f.x + dir * v, WALL_L, WALL_R); };
-  const holdLeap = !game.demo && !d.sup && !d.tackle && d.go === 'leap', leapSp = TECH_DASH((d.travel || 280) / Math.max(1, S0 - 10));
-  const holdDash = !game.demo && !d.sup && !d.tackle && !mv.kTackle && (d.go === 'dash' || d.go === 'step');
+  const holdLeap = !d.sup && !d.tackle && d.go === 'leap', leapSp = TECH_DASH((d.travel || 280) / Math.max(1, S0 - 10));
+  const holdDash = !d.sup && !d.tackle && !mv.kTackle && (d.go === 'dash' || d.go === 'step');
   // a dash goes at one speed whatever the distance (its travel over its start-up): from far away it runs the whole way, from close it covers the short way in a few frames at that same speed and stands ready for the hit
   const tideK = f.key === 'kappa' && f.kAwake > 0 && game.flood && game.flood.tide && game.flood.owner === f ? 2 : 1, /* (High Tide: his dashes run twice as fast) */ dashSp = tideK * (d.sup ? (d.dsp || SUP_DASH) : TECH_DASH(d.dsp || Math.max(6, (d.travel || 280) / Math.max(1, S0 - 1)))), dashStep = () => { if (toGo > 0) step(dashSp); };
   if (mf < S0 - 1) { // the approach

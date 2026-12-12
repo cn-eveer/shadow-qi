@@ -4197,6 +4197,20 @@ function specialMoveBase(id) {
       onStart(f, o) { f.cl = { x0: f.x, tx: clamp(f.x + (Math.sign(o.x - f.x) || f.facing) * Math.min(130, Math.abs(o.x - f.x) * 0.5), WALL_L, WALL_R) }; f.flipT = 18; f.flipMax = 18; sfx('rise'); cloudPuff(f.x, GROUND); },
       onFrame(f, o, mf) { // up onto a cloud, a moment's pause, then a staff dive at where they are
         f.vx = 0;
+        if (f.cl) { // 1.7.11: the start-up is the stance (sitting); the climb onto the cloud and the dive run in the active frames — the clock waits during the climb, and the dive hits as it arrives
+          const P = f.move.startup, mvv = f.move;
+          if (mf < P) { f.y = 0; f.x = f.cl.x0; return; }
+          if (mf === P && !f.hitConnected && (mvv.cu || 0) < 22) {
+            const t = mvv.cu = (mvv.cu || 0) + 1, e = Math.min(1, t / 16);
+            f.x = lerp(f.cl.x0, f.cl.tx, e); f.y = 220 * Math.sin(e * Math.PI / 2) + (t > 16 ? Math.sin(t * 0.4) * 3 : 0); if (t % 4 === 0) cloudPuff(f.x, GROUND - f.y + 8);
+            if (t === 22) { f.facing = Math.sign(o.x - f.x) || f.facing; f.dive = { x0: f.x, tx: clamp(f.x + f.facing * Math.min(180, Math.max(0, f.facing * (o.x - f.x) - 30)), WALL_L, WALL_R) }; sfx('slash'); }
+            f.mf = mf - 1; return;
+          }
+          if (!f.dive) f.dive = { x0: f.x, tx: clamp(f.x + f.facing * Math.min(180, Math.max(0, f.facing * (o.x - f.x) - 30)), WALL_L, WALL_R) };
+          const d = mf - P, ND = 14; f.x = f.dive.x0 + Math.sign(f.dive.tx - f.dive.x0) * Math.min(Math.abs(f.dive.tx - f.dive.x0), 12 * d); f.y = Math.max(0, 220 * (1 - d / ND));
+          if (d === ND) { f.y = 0; dustAt(f.x, true); game.shake = Math.max(game.shake, 4); } else if (d > ND) f.y = 0;
+          return;
+        }
         if (mf <= 16) { const e = mf / 16; f.x = lerp(f.cl.x0, f.cl.tx, e); f.y = 220 * Math.sin(e * Math.PI / 2); }
         else if (mf <= 30) { f.y = 220 + Math.sin(mf * 0.4) * 3; if (mf % 4 === 0) cloudPuff(f.x, GROUND - f.y + 8); if (mf === 30) { f.facing = Math.sign(o.x - f.x) || f.facing; f.dive = { x0: f.x, tx: clamp(f.x + f.facing * Math.min(180, Math.max(0, f.facing * (o.x - f.x) - 30)), WALL_L, WALL_R) }; sfx('slash'); } }
         else if (mf <= 44) { const e = (mf - 30) / 14; f.x = lerp(f.dive.x0, f.dive.tx, e); f.y = Math.max(0, 220 * (1 - e)); }
@@ -4208,6 +4222,7 @@ function specialMoveBase(id) {
       trail: { cx: 20, cy: 30, r: 130, a0: -10, a1: -80, col: '255,205,110' },
       poseFn(f, mf) { // the staff planted upright for the vault, then down low along the floor for the sweep
         const mv = f.move, su = mv.startup, V = 14; if (mf > su + mv.active + 2) return null;
+        if (f.leap) { if (mf < su || mv.vfly) return mf <= 4 ? lerpPose(f.prevPose, POSES.vault, easeOutQ(mf / 4)) : POSES.vault; return lerpPose(POSES.vault, POSES.staffFloorPoke, easeOutQ(clamp((mf - su) / 4, 0, 1))); } // (1.7.11: planted for the whole start-up and the vault, the sweep after)
         if (mf <= 4) return lerpPose(f.prevPose, POSES.vault, easeOutQ(mf / 4));
         if (mf <= V) return POSES.vault;
         return lerpPose(POSES.vault, POSES.staffFloorPoke, easeOutQ(clamp((mf - V) / Math.max(1, su - V - 2), 0, 1)));
@@ -4219,6 +4234,12 @@ function specialMoveBase(id) {
       onFrame(f, o, mf) { // vaults back off the planted staff, lands, then sweeps it low across the floor
         if (f.hitConnected && o.juggle && Math.abs(o.x - f.x) > 80) o.vx = Math.sign(f.x - o.x) * clamp((Math.abs(o.x - f.x) - 80) / 12, 1, 9); // (the staff drags them along after her, so the juggle can follow)
         f.vx = 0; const V = 14;
+        if (f.leap) { // 1.7.11: stance first (planted staff), then the vault back runs in the active frames (the clock waits), then the sweep
+          const P = f.move.startup, mvv = f.move; f.move.vfly = false; if (!mvv.hfSet) { mvv.hfSet = true; mvv.hitFrom = P; } // (the sweep only counts once the vault is over)
+          if (mf < P) { f.y = 0; f.x = f.leap.x0; return; }
+          if (mf === P && !f.hitConnected && (mvv.vt || 0) < V) { const t = mvv.vt = (mvv.vt || 0) + 1, e = t / V; mvv.vfly = true; f.x = lerp(f.leap.x0, f.leap.tx, e); f.y = 120 * Math.sin(Math.PI * e); if (t === V) { f.y = 0; dustAt(f.x, true); sfx('land'); } f.mf = mf - 1; return; }
+          f.y = 0; return;
+        }
         if (mf <= V) { const e = mf / V; f.x = lerp(f.leap.x0, f.leap.tx, e); f.y = 120 * Math.sin(Math.PI * e); } // (the vault)
         if (mf === V) { f.y = 0; dustAt(f.x, true); sfx('land'); }
         if (mf > V && mf < f.move.startup) f.y = 0;
@@ -4348,7 +4369,7 @@ function specialMoveBase(id) {
     // → → + J: Belly Slide. Slides along on his belly; it hits low and pops them up
     case 'kpSlide': return { id, label: 'Belly Slide', startup: 8, active: 16, recovery: 16, wind: 'crouch', pose: 'kBelly', selfMove: true, speedFx: true,
       hitbox: [0,120,0,45], low: true, dmg: 44, stun: 22, bstun: 14, push: 2, launch: true, launchVy: 11.5, type: 'mid', hitstop: 9, gdrain: 10,
-      onFrame(f, o, mf) { if (!game.demo && !f.hitConnected) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && (f.move.fl || 0) < 30 && Math.abs(o.x - f.x) > 50) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * 9; if (mf % 2 === 0) dustAt(f.x, false); f.mf = mf - 1; return; } f.vx *= 0.6; return; } if (mf > 4 && mf <= 22 && !f.hitConnected && Math.abs(o.x - f.x) > 50) { f.vx = f.facing * 11; if (mf % 2 === 0) parts.push({ type: 'aura', x: f.x - f.facing * 20, y: GROUND - 4, vx: -f.facing, vy: -1.5, life: 12, max: 12, r: 3, col: '150,215,255' }); } else f.vx *= 0.7; } };
+      onFrame(f, o, mf) { if (!f.hitConnected) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && (f.move.fl || 0) < 30 && Math.abs(o.x - f.x) > 50) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * 9; if (mf % 2 === 0) dustAt(f.x, false); f.mf = mf - 1; return; } f.vx *= 0.6; return; } if (mf > 4 && mf <= 22 && !f.hitConnected && Math.abs(o.x - f.x) > 50) { f.vx = f.facing * 11; if (mf % 2 === 0) parts.push({ type: 'aura', x: f.x - f.facing * 20, y: GROUND - 4, vx: -f.facing, vy: -1.5, life: 12, max: 12, r: 3, col: '150,215,255' }); } else f.vx *= 0.7; } };
     // → → + J: Pounce. Leaps on them like a wild animal, latches on and rakes three times, then kicks off them into the air
     case 'kpPounce': return { id, label: 'Pounce', startup: 8, active: 22, recovery: 18, wind: 'kIdle', pose: 'kPounce', manualY: true, noPush: true, selfMove: true, speedFx: true,
       hitbox: [0,120,20,150], dmg: 14, stun: 30, bstun: 14, push: 0.3, type: 'mid', hitstop: 6, gdrain: 10,
@@ -4887,7 +4908,7 @@ function specialMoveBase(id) {
       onFrame(f, o, mf) { // leap in and slam both fists down
         f.vx = 0;
         const L = f.key === 'brawler' ? f.move.startup + 9 : 32, peak = clamp((f.mfOrigDist || 250) * 0.85, 60, 140); // (Tetsu: landing comes well after active starts, not 2 frames after — so the leap itself, not just the slam, is a real hit window)
-        if (!game.demo && f.leap) { // 1.7.11: the start-up is the stance; the leap itself runs in the active frames (the clock waits), and it hits when it reaches them
+        if (f.leap) { // 1.7.11: the start-up is the stance; the leap itself runs in the active frames (the clock waits), and it hits when it reaches them
           const P = f.move.startup;
           if (mf < P) { f.y = 0; f.x = f.leap.x0; return; }
           if (mf === P && !f.hitConnected) {
@@ -4914,7 +4935,7 @@ function specialMoveBase(id) {
     case 'shoulder': return { id, label: 'Shoulder Charge', pre: 6, startup: 12, active: 8, recovery: 22, wind: 'crouch', pose: 'shoulder', selfMove: true, speedFx: true, bodyHurt: true,
       hitFrom: 3, // (the shoulder is dangerous from the moment he starts charging, not only at the end of it)
       hitbox: [10,105,40,120], dmg: 70, stun: 20, bstun: 12, push: 3, kd: true, kdVx: 10, kdVy: 6, type: 'mid', hitstop: 12, gdrain: 14, // (reach extended well past his own hurtbox's leading edge during the charge — it shouldn't be possible for him to be more exposed than his own shoulder is threatening)
-      onFrame(f, o, mf) { if (!game.demo) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * 10; f.mf = mf - 1; return; } f.vx *= 0.6; return; } if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (1.7.11: stance first, then the charge runs in the active frames — the clock waits until it reaches them) // (charges in from about a third of the screen)
+      onFrame(f, o, mf) { if (true) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * 10; f.mf = mf - 1; return; } f.vx *= 0.6; return; } if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (1.7.11: stance first, then the charge runs in the active frames — the clock waits until it reaches them) // (charges in from about a third of the screen)
     case 'qiOrb': return { id, label: 'Qi Orb', pre: 12, startup: 14, active: 2, recovery: 18, wind: 'blastW', pose: 'blast', proj: 'orb', limit: 1, aura: true,
       onFrame(f, o, mf) { if (mf === 14) spawnQiOrb(f); } };
     case 'qiParry': return { id, label: 'Qi Parry', startup: 7, active: 22, recovery: 20, wind: 'charge', pose: 'parryStance', parry: true, aura: true, fx: 'ward',
@@ -6820,7 +6841,7 @@ function runMove(f, o, inp) {
   // combos: the next button pressed while this hit is still going queues the next hit of the chain
   const ckey = inp.btn && mv.chain ? ((inp.down && mv.chain['d' + inp.btn]) ? 'd' + inp.btn : inp.btn) : null; // ↓ + button can pick a different next hit
   if (ckey && !f.chainQ && !mv.lagLock && mv.chain[ckey] && !inp.ff && !inp.bb && !inp.sup && !inp.fuse && f.mf <= mv.startup + mv.active + (f.ch.chainRec && f.ch.chainRec.has(mv.chain[ckey]) && !mv.jug && !mv.air ? mv.recovery : (mv.chainLate || 0))) { f.chainQ = mv.chain[ckey]; f.chainBt = inp.bt; } // (a string only if the next button comes before this hit's recovery: pressed later, it's a separate attack once the recovery is over)
-  if (inp.btn && !f.chainQ && f.mf > mv.startup + mv.active && f.y <= 0) f.recBuf = { inp: { ...inp }, t: game.frame }; // (pressed during the recovery: kept, and done as a separate attack the moment it's over)
+  if (inp.btn && !f.chainQ && f.mf > mv.startup + mv.active - (mv.activeExt || 0) && f.y <= 0) f.recBuf = { inp: { ...inp }, t: game.frame }; // (pressed during the recovery: kept, and done as a separate attack the moment it's over)
   if (f.chainQ && (f.ch.chainRec && f.ch.chainRec.has(f.chainQ) && !mv.jug && !mv.air && f.y <= 0 ? f.mf >= mv.startup + mv.active + mv.recovery /* (Lyra and Jesse: the next jab of a string comes only once this one has recovered) */ : (f.mf >= mv.startup + mv.active || (f.hitConnected && f.mf > mv.startup && !mv.jug && !mv.air && f.y <= 0)))) { // (a ground string: once this hit has connected the next one comes straight away; on a whiff, and in juggles and the air, after its active frames)
     const id = f.chainQ; f.chainQ = null;
     const nm = chainMove(id, f);
@@ -17339,8 +17360,8 @@ LABEL_JA['Stampede'] = '暴走'; LABEL_JA['Bond Call'] = '絆の呼び声';
 NF_COMBOS.tamer = [
   { type: 'Juggles', n: 'X0', tier: 'Long · strong', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) K", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + K", "k": "juggle", "land": true}] },
   { type: 'Juggles', n: 'X1', tier: 'Long · strong', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) J", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + K", "k": "juggle", "land": true}] },
-  { type: 'Juggles', n: 'X2', tier: 'Long · strong', bars: '0', steps: [{"r": "U, I", "h": 0}, {"r": "U, I", "h": 1, "k": "string"}, {"r": "(in air) K", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + K", "k": "juggle", "land": true}] },
-  { type: 'Juggles', n: 'X3', tier: 'Long · strong', bars: '0', steps: [{"r": "U, I", "h": 0}, {"r": "U, I", "h": 1, "k": "string"}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) J", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + K", "k": "juggle", "land": true}] },
+  { type: 'Juggles', n: 'X2', tier: 'Long · strong', bars: '0', steps: [{"r": "U, I", "h": 0}, {"r": "U, I", "h": 1, "k": "string"}, {"r": "(in air) K", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + U", "k": "juggle", "land": true}] },
+  { type: 'Juggles', n: 'X3', tier: 'Long · strong', bars: '0', steps: [{"r": "U, I", "h": 0}, {"r": "U, I", "h": 1, "k": "string"}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) J", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "→ → + U", "k": "juggle", "land": true}] },
   { type: 'Juggles', n: 'X4', tier: 'Medium', bars: '0', steps: [{"r": "↓ + I"}, {"r": "(in air) U", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}, {"r": "(in air) I", "k": "juggle", "jump": true}, {"r": "(in air) ← ← + K", "k": "aircancel"}, {"r": "↓ + I", "k": "juggle", "land": true}] },
   { type: 'Juggles', n: 'X5', tier: 'Short', bars: '0', steps: [{"r": "K"}, {"r": "→ → + U", "k": "tcancel"}] },
   { type: 'Juggles', n: 'X6', tier: 'Short', bars: '0', steps: [{"r": "I"}, {"r": "→ → + U", "k": "tcancel"}] },
@@ -18175,8 +18196,8 @@ function kuroSeq(id, f) {
   if (d.suFar) { const dist = Math.abs(o.x - f.x); hits[0].su = clamp(Math.round((18 + Math.round(dist / 40 / 1.25)) * 1.25), d.suFar[0], d.suFar[1]); for (let i = 1; i < hits.length; i++) hits[i].su = hits[0].su + (d.hits[i].su - d.hits[0].su); } // (the further away, the longer)
   if ((d.sup || d.tackle || id === 'tDrivePalm') && d.go === 'dash') { const want = f && f.key === 'staff' ? 96 : 44, reach = Math.min(Math.max(0, Math.abs(o.x - f.x) - want), d.travel || 200), delta = Math.ceil(reach / (d.dsp || SUP_DASH)) + 2 - hits[0].su; if (delta > 0) hits.forEach(h => { h.su += delta; }); } // (a super that dashes runs at the speed of the other dashing techniques; the further away they are, the longer it takes to get there — its first blow comes out on arrival)
   if (awake) { const cut = hits[0].su - Math.max(1, Math.round(hits[0].su * 0.75)); hits.forEach(h => { h.su -= cut; h.act += 2; }); } // (the power-up: 25% quicker, 2 frames longer)
-  if (!game.demo && d.go === 'air' && !d.sup && f && (f.key === 'kagu' || f.key === 'mirai' || f.key === 'tamer')) { const q = hits[0].su <= 8 ? 1 : hits[0].su <= 12 ? 2 : 3; hits.forEach(h => { h.su = Math.max(3, h.su - q); }); } // 1.7.11: air techniques start 1 to 3 frames sooner (the older fighters' come from the frame data table)
-  const seqCut = !game.demo && !d.sup && !d.grab && !d.unblockable ? Math.min(3, Math.max(0, d.rec - 4)) : 0; if (seqCut) hits[hits.length - 1].act += seqCut; // 1.7.10+: every technique stays out (and holds its hitting pose) a little longer; it ends on the same frame as before, so the recovery gives those frames up
+  if (d.go === 'air' && !d.sup && f && (f.key === 'kagu' || f.key === 'mirai' || f.key === 'tamer')) { const q = hits[0].su <= 8 ? 1 : hits[0].su <= 12 ? 2 : 3; hits.forEach(h => { h.su = Math.max(3, h.su - q); }); } // 1.7.11: air techniques start 1 to 3 frames sooner (the older fighters' come from the frame data table)
+  const seqCut = !d.sup && !d.grab && !d.unblockable ? Math.min(3, Math.max(0, d.rec - 4)) : 0; if (seqCut) hits[hits.length - 1].act += seqCut; // 1.7.10+: every technique stays out (and holds its hitting pose) a little longer; it ends on the same frame as before, so the recovery gives those frames up
   const n = hits.length, S0 = hits[0].su, last = hits[n - 1], P = KUP[d.p] || {};
   const mv = { id, label: d.label, kSeq: d, kHits: hits, kSpec: true, startup: S0 - 2, active: (last.su - 2 + last.act) - (S0 - 2), recovery: d.rec + 1, kActExt: seqCut,
     multi: n, interval: 1, hitbox: null, dmg: hits[0].dmg, lastDmg: last.dmg, height: hits[0].h, push: n > 1 ? 0.15 : P.push, lastPush: P.push, bpush: P.bpush, guardPush: P.bpush, hitstop: 8, gdrain: 6, type: 'mid',
@@ -18209,8 +18230,8 @@ function kuroSeqFrame(f, o, mf, mv) {
   if (mv.kDashD == null && d.go !== 'backstep') initD(); // (decided on the first frame: whatever the bodies do afterwards, the dash does not grow)
   const toGo = mv.kDashD != null ? remD() : (Math.sign(o.x - f.x) === dir && gap > touchGap ? Math.max(0, gap - want) + 2 : 0);
   const step = (sp) => { const v = Math.min(sp, remD()); f.x = clamp(f.x + dir * v, WALL_L, WALL_R); };
-  const holdLeap = !game.demo && !d.sup && !d.tackle && d.go === 'leap', leapSp = TECH_DASH((d.travel || 280) / Math.max(1, S0 - 10));
-  const holdDash = !game.demo && !d.sup && !d.tackle && !mv.kTackle && (d.go === 'dash' || d.go === 'step');
+  const holdLeap = !d.sup && !d.tackle && d.go === 'leap', leapSp = TECH_DASH((d.travel || 280) / Math.max(1, S0 - 10));
+  const holdDash = !d.sup && !d.tackle && !mv.kTackle && (d.go === 'dash' || d.go === 'step');
   // a dash goes at one speed whatever the distance (its travel over its start-up): from far away it runs the whole way, from close it covers the short way in a few frames at that same speed and stands ready for the hit
   const tideK = f.key === 'kappa' && f.kAwake > 0 && game.flood && game.flood.tide && game.flood.owner === f ? 2 : 1, /* (High Tide: his dashes run twice as fast) */ dashSp = tideK * (d.sup ? (d.dsp || SUP_DASH) : TECH_DASH(d.dsp || Math.max(6, (d.travel || 280) / Math.max(1, S0 - 1)))), dashStep = () => { if (toGo > 0) step(dashSp); };
   if (mf < S0 - 1) { // the approach
@@ -22305,7 +22326,7 @@ for (const key of Object.keys(LONGEST)) { const all = (DEMOS[key] || []).filter(
 // 1.7.7: 'Max damage' sample of each fighter, found by a search over the fighter's own steps (every step lands; plays with a full bar, so supers are allowed). Steps are 'command|when' of the fighter's own samples.
 const MAXDMG = {
   ninja: [{"key": "→ → + K", "when": "start", "inp": {"btn": "hk", "ff": true}}, {"key": "U", "when": "air", "inp": {"btn": "lp"}}, {"key": "↓ + I", "when": "linkBuf", "inp": {"btn": "hp", "down": true}}, {"key": "K", "when": "air", "inp": {"btn": "hk"}}, {"key": "↓ + I", "when": "linkBuf", "inp": {"btn": "hp", "down": true}}, {"key": "K", "when": "air", "inp": {"btn": "hk"}}, {"key": "→ → + Punch + Kick", "when": "cancel", "inp": {"btn": "hp", "sup": true, "ff": true}}],
-  brawler: [{"key": "↓ + Punch + Kick", "when": "start", "inp": {"btn": "hp", "sup": true, "down": true}}, {"key": "W", "when": "jump", "inp": {"up": true}}, {"key": "J", "when": "airHit", "inp": {"btn": "lk"}}, {"key": "← ← + K", "when": "cancel", "inp": {"btn": "hk", "bb": true}}, {"key": "↓ + I", "when": "air", "inp": {"btn": "hp", "down": true}}, {"key": "I", "when": "air", "inp": {"btn": "hp"}}, {"key": "J", "when": "chain", "inp": {"btn": "lk"}}, {"key": "→ → + U", "when": "cancel", "inp": {"btn": "lp", "ff": true}}, {"key": "→ → + Punch + Kick", "when": "cancel", "inp": {"btn": "hp", "sup": true, "ff": true}}],
+  brawler: [{"key": "↓ + Punch + Kick", "when": "start", "inp": {"btn": "hp", "sup": true, "down": true}}, {"key": "W", "when": "jump", "inp": {"up": true}}, {"key": "J", "when": "airHit", "inp": {"btn": "lk"}}, {"key": "← ← + K", "when": "cancel", "inp": {"btn": "hk", "bb": true}}, {"key": "↓ + I", "when": "air", "inp": {"btn": "hp", "down": true}}, {"key": "I", "when": "air", "inp": {"btn": "hp"}}, {"key": "J", "when": "chain", "inp": {"btn": "lk"}}, {"key": "→ → + Punch + Kick", "when": "cancel", "inp": {"btn": "hp", "sup": true, "ff": true}}],
   staff: [{"key": "U", "when": "start", "inp": {"btn": "lp"}}, {"key": "U", "when": "linkBuf", "inp": {"btn": "lp"}}, {"key": "I", "when": "chain", "inp": {"btn": "hp"}}, {"key": "→ → + Punch + Kick", "when": "cancel", "inp": {"btn": "hp", "sup": true, "ff": true}}],
   psychic: [{"key": "→ → + P + K", "when": "start", "inp": {"btn": "hp", "sup": true, "ff": true}}],
   paladin: [{"key": "→ → + I", "when": "start", "inp": {"btn": "hp", "ff": true}}, {"key": "U", "when": "air", "inp": {"btn": "lp"}}, {"key": "I", "when": "chain", "inp": {"btn": "hp"}}, {"key": "↓ + I", "when": "chain", "inp": {"btn": "hp", "down": true}}, {"key": "→ → + P + K", "when": "cancel", "inp": {"btn": "hp", "sup": true, "ff": true}}],
@@ -22314,7 +22335,7 @@ const MAXDMG = {
   salary: [{"key": "W", "when": "start", "inp": {"btn": "hp", "bb": true}}, {"key": "↓ + K", "when": "start", "inp": {"btn": "hk", "down": true}}, {"key": "→ → + J", "when": "cancel", "inp": {"btn": "lk", "ff": true}}, {"key": "← ← + K", "when": "cancel", "inp": {"btn": "hk", "bb": true}}, {"key": "I", "when": "air", "inp": {"btn": "hp"}}, {"key": "→ → + I", "when": "cancel", "inp": {"btn": "hp", "ff": true}}, {"key": "→ → + P + K", "when": "cancel", "inp": {"btn": "hp", "sup": true, "ff": true}}],
   alchemist: [{"key": "U", "when": "start", "inp": {"btn": "lp"}}, {"key": "U", "when": "chain", "inp": {"btn": "lp"}}, {"key": "I", "when": "chain", "inp": {"btn": "hp"}}, {"key": "U", "when": "air", "inp": {"btn": "lp"}}, {"key": "I", "when": "chain", "inp": {"btn": "hp"}}, {"key": "→ → + I", "when": "start", "inp": {"btn": "hp", "ff": true}}, {"key": "K", "when": "air", "inp": {"btn": "hk"}}],
 };
-const MAXDMG_TXT = { ninja: ['Dragon Drop Kick, a launcher, two kick juggles, then the Lv3 finish — the highest total.', '龍落とし、打ち上げ、キックの追撃を重ねてLv3で締める。最大ダメージ。'], brawler: ['Super opener, jump-in, bounce, lift, juggle, special cancel and the Lv3 — the highest total.', '超必殺から始め、ジャンプ追撃、バウンド、打ち上げ、追撃、技キャンセル、Lv3で締める。最大ダメージ。'], staff: ['String into a launcher then the Lv3 — the highest total.', '連携から打ち上げ、Lv3で締める。最大ダメージ。'], psychic: ['The Lv3 alone — the highest total.', 'Lv3の一撃。最大ダメージ。'], paladin: ['Leap, juggle, low string and the Lv3 — the highest total.', '跳躍、追撃、下段連携、Lv3で締める。最大ダメージ。'], kappa: ['Heavy hit into the Lv3 — the highest total.', '強攻撃からLv3へ。最大ダメージ。'], gunman: ['The Lv3 alone — the highest total.', 'Lv3の一撃。最大ダメージ。'], salary: ['Low start, specials, a lift and bounce, juggle, then the Lv3 — the highest total.', '下段始動、技の連続、打ち上げとバウンド、追撃、Lv3で締める。最大ダメージ。'], alchemist: ['String, golem toss, juggle — the highest total without a super.', '連携、ゴーレム投げ、追撃。超必殺なしの最大ダメージ。'] };
+const MAXDMG_TXT = { ninja: ['Dragon Drop Kick, a launcher, two kick juggles, then the Lv3 finish — the highest total.', '龍落とし、打ち上げ、キックの追撃を重ねてLv3で締める。最大ダメージ。'], brawler: ['Super opener, jump-in, bounce, lift, juggle and the Lv3 — the highest total.', '超必殺から始め、ジャンプ追撃、バウンド、打ち上げ、追撃、Lv3で締める。最大ダメージ。'], staff: ['String into a launcher then the Lv3 — the highest total.', '連携から打ち上げ、Lv3で締める。最大ダメージ。'], psychic: ['The Lv3 alone — the highest total.', 'Lv3の一撃。最大ダメージ。'], paladin: ['Leap, juggle, low string and the Lv3 — the highest total.', '跳躍、追撃、下段連携、Lv3で締める。最大ダメージ。'], kappa: ['Heavy hit into the Lv3 — the highest total.', '強攻撃からLv3へ。最大ダメージ。'], gunman: ['The Lv3 alone — the highest total.', 'Lv3の一撃。最大ダメージ。'], salary: ['Low start, specials, a lift and bounce, juggle, then the Lv3 — the highest total.', '下段始動、技の連続、打ち上げとバウンド、追撃、Lv3で締める。最大ダメージ。'], alchemist: ['String, golem toss, juggle — the highest total without a super.', '連携、ゴーレム投げ、追撃。超必殺なしの最大ダメージ。'] };
 for (const key of Object.keys(MAXDMG)) { const all = (DEMOS[key] || []).filter(d => d.vs !== 'self'), bad = w => ['counter', 'stun', 'punish', 'guard', 'counterTell'].includes(w);
     const steps = MAXDMG[key].map(q => ({ ...q, inp: q.inp && { ...q.inp } }));
   const ref = all.find(d => d.steps.length > 2 && !d.steps.some(s => bad(s.when))) || all[0], t = MAXDMG_TXT[key];
@@ -24812,7 +24833,7 @@ const GUARD_DECL = { kappa: /^Shell Slam$/, alchemist: /^(Elbow Drive|Stone Swee
 // Longer active frames (1.7.10+): every blow stays out a little longer (and holds its hitting pose) before the recovery pulls it back.
 // Start-up and recovery are untouched. (Techniques built by the hit-sequence engine get theirs there, on their last hit.)
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.state === 'attack' && f.move;
-    if (m && !game.demo && !m.activeExt && !m.kSeq && !m.super && !m.proj && !m.parry && !m.grab && !m.kGrab && !m.heal && m.startup < 900 && (m.active || 0) > 0 && m.dmg > 0) { m.activeExt = Math.min(m.normal ? 2 : 3, Math.max(0, (m.recovery || 0) - 4)); m.active += m.activeExt; m.recovery -= m.activeExt; /* (the move ends on the same frame as before: its guard and hit advantages, and every combo timing, stay as they were) */ }
+    if (m && !m.activeExt && !m.kSeq && !m.super && !m.proj && !m.parry && !m.grab && !m.kGrab && !m.heal && m.startup < 900 && (m.active || 0) > 0 && m.dmg > 0) { m.activeExt = Math.min(m.normal ? 2 : 3, Math.max(0, (m.recovery || 0) - 4)); m.active += m.activeExt; m.recovery -= m.activeExt; /* (the move ends on the same frame as before: its guard and hit advantages, and every combo timing, stay as they were) */ }
     if (m && m.kActExt && !m.kActCut) { m.kActCut = 1; m.recovery = Math.max(2, m.recovery - m.kActExt); } // (the technique built by the hit-sequence engine: its last hit holds longer, and its recovery gives those frames up, after the frame data has set it)
     return r; }; }
 
@@ -24981,6 +25002,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
   { v: '1.7.11', date: '2026-12-13', notes: [
     { g: '操作', items: [
       '空中の技（空中で →→+I／←←+K）の発生を1〜3フレーム早くしました。',
+      'メイの古い技（雲跳び・後ろ跳び）も、準備のポーズのあとに動き始めるようにしました。',
+      'デモのコンボ見本を、新しい技のタイミングで最後まで決まるように調整しました。',
       'ダッシュ技・ジャンプ突進の技（流星拳・体当たり・気功スイープ・ジャンプ系の技）は、準備のポーズ（発生）のあとに動き始め、相手に届いた瞬間にヒットします。これまでは準備のあいだに走り終えていました。',
       '技の攻撃が出ている時間（持続）を2〜3フレーム長くしました。そのぶん硬直を短くしているので、全体の長さと有利・不利は変わりません。',
       '技のダッシュ・ジャンプ突進を、相手との距離に関係なくいつも同じ速さにしました（これまでは、遠い・近いで速さが変わる技がありました）。全体にこれまでより約2割遅くなり、とどく距離も少し短くなります。',
