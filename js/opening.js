@@ -20,9 +20,9 @@ const OP_ROSTER = [
 const OP_PRO = 56, OP_GRID = 190, OP_NEW = 170, OP_CUT = 150; // OP_GRID: the nine fighters' moments, all at once, 3×3 · OP_NEW: a new fighter's spotlight · OP_CUT: one fighter's moment (opCut)
 // the two newest fighters get a spotlight of their own, then a real CPU-vs-CPU fight filmed (the actual game; each fight has a fixed random seed, so it is the same fight every time:
 // the seeds were picked by sweeping many matches for the ones with the most going on, see tools/op-seeds.js). from: steps to fast-forward before the camera starts; len: frames filmed
-const OP_DEMO = { mirai: [{ i: 7 }], tamer: [{ i: 0 }], miles: [{ i: 13 }] }; // (no supers in the showcases: a combo, a bounce and a juggle, picked from the sample combos)
+const OP_DEMO = { mirai: [{ i: 7 }], tamer: [{ i: 0 }], miles: [{ i: 3 }, { i: 4 }], kagu: [{ i: 5 }] }; // (no supers in the showcases: a combo, a bounce and a juggle, picked from the sample combos)
 const OP_MATCHES = [
-  { a: 'kagu', b: 'alchemist', seed: 17, from: 184, len: 290, intro: 'kagu', pas: true }, { a: 'mirai', b: (DEMO_VS.mirai || 'ninja'), seed: 14, from: 0, len: 290, intro: 'mirai', pas: true, demo: OP_DEMO.mirai }, { a: 'tamer', b: (DEMO_VS.tamer || 'ninja'), seed: 21, from: 0, len: 330, intro: 'tamer', pas: true, demo: OP_DEMO.tamer }, { a: 'miles', b: 'ninja', seed: 33, from: 0, len: 330, intro: 'miles', pas: true, demo: OP_DEMO.miles }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
+  { a: 'kagu', b: 'alchemist', seed: 17, from: 0, len: 310, intro: 'kagu', pas: true, demo: OP_DEMO.kagu }, { a: 'mirai', b: (DEMO_VS.mirai || 'ninja'), seed: 14, from: 0, len: 290, intro: 'mirai', pas: true, demo: OP_DEMO.mirai }, { a: 'tamer', b: (DEMO_VS.tamer || 'ninja'), seed: 21, from: 0, len: 330, intro: 'tamer', pas: true, demo: OP_DEMO.tamer }, { a: 'miles', b: 'ninja', seed: 33, from: 0, len: 560, intro: 'miles', pas: true, demo: OP_DEMO.miles }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
 const OP_NTH = { kagu: ['THE TENTH WARRIOR', '十人目の戦士'], mirai: ['THE ELEVENTH WARRIOR', '十一人目の戦士'], tamer: ['THE TWELFTH WARRIOR', '十二人目の戦士'], miles: ['THE THIRTEENTH WARRIOR', '十三人目の戦士'] };
 const OP_NEWS = { head: () => L('A NEW CHALLENGER!', '新たな挑戦者、参戦！'), sub: key => L(...(OP_NTH[key] || ['A NEW WARRIOR', '新たな戦士'])), badge: () => L('NEW!', '新登場') };
 const OP_OLD = OP_ROSTER.filter(r => r.key !== 'kagu' && r.key !== 'mirai' && r.key !== 'tamer' && r.key !== 'miles'); // the nine who were here before
@@ -175,7 +175,8 @@ function openingTick() { // the sound cues of the movie, and the step of the fig
   if (t >= OP_END + 420) endOpening(); // nobody pressed anything: go on to the title screen
 }
 const ease = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3), easeIn = x => Math.pow(clamp(x, 0, 1), 3);
-function opPose(key, pose, x, y, facing, o = {}) { const p = typeof pose === 'string' ? POSES[pose] : pose; const keep = NF.cur; if (key === 'tamer' && !keep) NF.cur = OP_URU || (OP_URU = { key: 'tamer', x: 0, y: 0, vx: 0, vy: 0, facing: 1, state: 'stand', mf: 0, kAwake: 0, alt: false, hipUp: 56, move: null }); try { drawBody(key, p, x, y, facing, hipFor(p), o); } finally { NF.cur = keep; } }
+let OP_MILES = null;
+function opPose(key, pose, x, y, facing, o = {}) { const p = typeof pose === 'string' ? POSES[pose] : pose; const keep = NF.cur; if (key === 'miles' && !keep) NF.cur = OP_MILES || (OP_MILES = { key: 'miles', x: 0, y: 0, vx: 0, vy: 0, facing: 1, state: 'stand', mf: 0, kAwake: 400, alt: false, hipUp: 56, move: null }); /* (his boots glow, as in Top Pace) */ if (key === 'tamer' && !keep) NF.cur = OP_URU || (OP_URU = { key: 'tamer', x: 0, y: 0, vx: 0, vy: 0, facing: 1, state: 'stand', mf: 0, kAwake: 0, alt: false, hipUp: 56, move: null }); try { drawBody(key, p, x, y, facing, hipFor(p), o); } finally { NF.cur = keep; } }
 function opSpeedLines(col, a, dir = -1, n = 26) { // streaks racing across the screen
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   for (let i = 0; i < n; i++) {
@@ -319,7 +320,7 @@ function opNewcomer(key, k) { // a new fighter's spotlight, before their clips: 
     const run = 22, u = ease(Math.min(1, q / run)), mx = lerp(-120, x, u), sk = q >= run && q < run + 14;
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; if (q < run + 4) for (let i = 0; i < 6; i++) { ctx.strokeStyle = `rgba(190,236,255,${0.5 - i * 0.07})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(mx - 40 - i * 24, gy - 24 - i * 14); ctx.lineTo(mx - 150 - i * 60, gy - 24 - i * 14); ctx.stroke(); } ctx.restore();
     const pose = q < run ? POSES.mlRun || POSES.mlIdle : q < run + 12 ? lerpPose(POSES.mlBrake || POSES.mlIdle, POSES.mlSet, ease((q - run) / 12)) : lerpPose(POSES.mlSet, POSES.mlChop, ease((q - run - 22) / 10));
-    opPose(r.key, pose, mx, gy, 1, { aura: q > run + 8, alpha: ease(q / 6) });
+    if (OP_MILES) OP_MILES.vx = q < run ? 6 : 0; opPose(r.key, pose, mx, gy, 1, { aura: false, alpha: q < run ? 0.4 : lerp(0.4, 1, ease((q - run) / 8)) }); // (a thin streak on the run, then solid: legs only, boots blazing)
     if (sk) { opShock(x - 20, gy, 30 + (q - run) * 8, '190,236,255', 1 - (q - run) / 14); for (let i = 0; i < 3; i++) parts.push({ type: 'spark', x: x - 30 - i * 8, y: gy - 4, vx: -rnd(1, 4), vy: -rnd(0, 2), life: 10, max: 10, col: '230,240,250' }); }
   } else { // Mirai: in on the jets from the top of the screen, a landing that kicks up a ring of wind, then the gauntlet raised: wings of light, the blaster's star
     const land = 28, u = ease(Math.min(1, q / land)), px = lerp(-40, x, u), py = gy - 300 * Math.pow(1 - u, 1.4), fly = q < land;
