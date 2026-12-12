@@ -43,6 +43,7 @@ DEMO_VS.miles = 'ninja';
     // supers, tackle, grab, power-up, win, guard, jump
     // the supers' kicks, one after another a different shape: flying side kick, spinning heel, drill, knee, split, rising heel
     mlSideK: P(62, -30, 40, 40, 90, 100, 102, -60, -50), mlSpinH: P(-34, 60, 100, 30, 90, 128, 118, 14, 4), mlDrillK: P(100, -50, 0, -40, 20, 98, 96, 92, 90), mlKneeK: P(28, 60, 100, 30, 90, 122, 24, 6, 0), mlHeelUp: P(-26, 80, 120, 20, 100, 168, 160, 10, 0), mlSplitK: P(10, 50, 100, 30, 90, 100, 100, -100, -100),
+    mlBsW: P(62, 40, 100, -30, 60, 82, -76, -40, -84), mlBs: P(-40, 70, 100, 40, 90, 102, 100, 20, 10),
     mlSup: P(50, 54, 58, 40, 46, 74, -30, -24, -84), mlSupW: P(-18, 70, 100, 30, 80, 30, 10, -40, 0),
     mlTkGo: P(50, 14, 62, -6, 42, 58, -10, -46, -30), mlTk: P(36, 76, 100, 14, 44, 62, 0, -50, -34),
     mlGrabReach: P(48, 30, 80, -30, 60, 100, 70, -34, -22), mlGrabThrow: P(-30, 40, 70, 30, 80, 150, 150, -12, 0),
@@ -101,6 +102,8 @@ const ML_D = { mlCutting: { run: 320 }, mlLowPass: { run: 300 }, mlStraight: { r
     { c: '(in air) ← ← + Punch + Kick', nm: 'Lv2 Super: Crossing Lines (air)', hits: [NS('Sky Line 1', null, 7, 11, [20, 130, 40, 90], 44, { air: 60 }), NS('Sky Line 2', null, 12, 9, [20, 130, 40, 90], 44, { air: 60 }), NS('Sky Line 3', null, 12, 6, [20, 130, 40, 90], 44), NH('Sky Line Finish', null, 12, 'until landing', 22, -18, 'hit:down', [20, 130, 40, 90], 90)] },
     { c: '→ → + Punch + Kick', nm: 'Lv3 Super: Hundred Lines', hits: [NS('Hundred Lines 1', null, 8, 6, [-20, 100, 40, 125], 26, { tr: 220 }), ...Array.from({ length: 10 }, (_, i) => NS('Hundred Lines ' + (i + 2), null, 11, 6, [-20, 100, 40, 125], 26)), NH('Hundred Lines', null, 11, 6, 40, -40, 'hit:launch', [-20, 105, 40, 130], 60)] },
     { c: '(in air) → → + Punch + Kick', nm: 'Lv3 Super: Hundred Lines (air)', hits: [NS('Air Hundred Lines 1', null, 8, 6, [30, 135, 50, 125], 26, { air: 60 }), ...Array.from({ length: 10 }, (_, i) => NS('Air Hundred Lines ' + (i + 2), null, 11, 6, [30, 135, 50, 125], 26)), NH('Air Hundred Lines', null, 11, 6, 40, -40, 'hit:launch', [30, 135, 50, 125], 60)] },
+    // back attack: only when the opponent is looking AWAY from him (see resolveSpecial in miles-style.js); otherwise the same keys are just ↓ + K
+    { c: '↓ + → → + K', nm: 'Back Heel Strike', hits: [mv('Back Heel Strike', 'mid', 5, 4, 26, -18, 'hit:kd', [10, 105, 30, 110], 57, { cx: null })] },
     { c: '↓ + ← ← + U', nm: 'Heel Counter', hits: [NH('Heel Parry stance', 'mid', 5, 29, 8, null, null, null, 0, { cx: null }), NH('Heel Counter', 'mid', 6, 4, null, null, null, [20, 110, 40, 100], 45, { cx: null }), NH('Back Heel Counter', 'mid', 5, 4, null, null, null, [20, 110, 40, 100], 35, { cx: null }), NH('Heel Toss', 'mid', 5, 4, 22, null, 'hit:kd', [20, 110, 40, 100], 45, { cx: null })] },
     { c: '↓ + Punch + Kick', nm: 'Shoulder Rush', hits: [NH('Shoulder Rush', 'mid', 16, 6, 26, -14, 'hit:launch', [30, 115, 60, 110], 60, { tr: 150, cx: null })] },
     { c: 'Punch + Kick', nm: 'Top Pace (power-up)', hits: [NH('Pace Burst', null, 10, 8, 31, -24, 'hit:down · power-up', [50, 110, 80, 120], 40)] },
@@ -130,6 +133,7 @@ SPEC_CFG.miles = {
     '← ← + I': { id: 'mlVert', slot: 'bPH', mode: 'seq', go: 'none', goPose: 'mlCharge', poses: ['mlRise', 'mlDrop'], winds: ['mlCharge', 'mlRise'] },
     '← ← + J': { id: 'mlSkyRun', slot: 'bK', mode: 'seq', go: 'dash', goPose: 'mlSkyW', inv: [1, 12], poses: ['mlSky'], winds: ['mlSkyW'] },
     '← ← + K': { id: 'mlCharge', slot: 'bKH', mode: 'seq', go: 'dash', goPose: 'mlCharge', poses: ['mlKickPass'], winds: ['mlCharge'] },
+    '↓ + → → + K': { id: 'mlBackStrike', mode: 'seq', go: 'none', goPose: 'mlBsW', poses: ['mlBs'], winds: ['mlBsW'] },
     '↓ + ← ← + U': { id: 'mlParry', mode: 'parry', counter: 'mlCounter', base: 'pushParry', parryPose: 'mlGuard', poses: ['mlK', 'mlU', 'mldI'], winds: ['mlKW', 'mlUW', 'mldIW'] },
     '(in air) → → + U': { id: 'mlAirFlick', mode: 'seq', go: 'air', air: 'stay', inv: [1, 12], poses: ['mlAirRun'], winds: ['mlAirFlickW'] },
     '(in air) → → + I': { id: 'mlAirSlash', mode: 'seq', go: 'air', air: 'stay', poses: ['mlAirRun'], winds: ['mlAirFlickW'] },
@@ -157,7 +161,7 @@ Object.assign(LABEL_JA, {
   'Air Flicker': '空中瞬身', 'Air Cut Kick': '空中切り裂き蹴り', 'Air Side Pass': '空中すれ違い', 'Air Line Kick': '空中直線蹴り', 'Air Kick-off': '空中蹴り出し', 'Air Rebound Kick': '空中跳ね返り蹴り', 'Air Back-flip Kick': '空中バク転蹴り', 'Air Back Kick': '空中後ろ蹴り',
   'Lv2 Super: Crossing Lines': 'Lv2超必殺技：交差する直線', 'Crossing Lines': '交差する直線', 'Lv2 Super: Crossing Lines (air)': 'Lv2超必殺技：交差する直線（空中）', 'Crossing Lines (air)': '交差する直線（空中）', 'Sky Line Finish': '空の直線・フィニッシュ',
   'Lv3 Super: Hundred Lines': 'Lv3超必殺技：百の直線', 'Hundred Lines': '百の直線', 'Lv3 Super: Hundred Lines (air)': 'Lv3超必殺技：百の直線（空中）', 'Air Hundred Lines': '空の百の直線',
-  'Shoulder Rush': '肩当てダッシュ', 'Heel Counter': 'かかと返し', 'Heel Parry stance': 'かかと受け', 'Back Heel Counter': '後ろかかと返し', 'Heel Toss': 'かかと投げ', 'Top Pace (power-up)': 'トップペース', 'Pace Burst': 'ペースバースト',
+  'Shoulder Rush': '肩当てダッシュ', 'Back Heel Strike': '背面蹴り', 'Heel Counter': 'かかと返し', 'Heel Parry stance': 'かかと受け', 'Back Heel Counter': '後ろかかと返し', 'Heel Toss': 'かかと投げ', 'Top Pace (power-up)': 'トップペース', 'Pace Burst': 'ペースバースト',
 });
 for (let i = 1; i <= 12; i++) { LABEL_JA['Crossing Line ' + i] = '交差する直線・' + i; LABEL_JA['Sky Line ' + i] = '空の直線・' + i; LABEL_JA['Hundred Lines ' + i] = '百の直線・' + i; LABEL_JA['Air Hundred Lines ' + i] = '空の百の直線・' + i; }
 
@@ -165,7 +169,7 @@ NF_COMBOS.miles = [
   { type: 'Juggles', n: 'X8', tier: 'Long · strong', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + J', k: 'juggle', land: true }] },
   { type: 'Juggles', n: 'X7', tier: 'Long · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
   { type: 'Juggles', n: 'X9', tier: 'Long · strong', bars: '0', steps: [{ r: '→ → + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
-  { type: 'Juggles', n: 'V2', tier: 'Long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + I', k: 'juggle', land: true }] },
+  { type: 'Juggles', n: 'BS', tier: 'Short · strong', bars: '0', steps: [{ r: '→ → + K' }, { r: '↓ + → → + K', k: 'link' }] },
   { type: 'Juggles', n: 'C1', tier: 'Long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + K', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
   { type: 'Juggles', n: 'F1', tier: 'Long', bars: '0', steps: [{ r: '→ → + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }, { r: '→ → + U', k: 'juggle', land: true }, { r: '↓ + I', k: 'juggle' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
   { type: 'Juggles', n: 'B1', tier: 'Long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + J', k: 'juggle', land: true }] },

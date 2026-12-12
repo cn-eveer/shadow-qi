@@ -102,7 +102,7 @@ function specDemo(key, c, i) {
   c.steps.forEach((s, j) => {
     const air = s.r.startsWith('(in air) '), r = air ? s.r.slice(9) : s.r, toks = r.split(', '), tok = toks.length > 1 ? toks[s.h || 0] : r;
     const inp = /Punch \+ Kick$/.test(tok) ? { btn: 'hp', sup: true } : { btn: BTN[tok.slice(-1)] };
-    if (/^→ →/.test(tok)) inp.ff = true; else if (/^← ←/.test(tok)) inp.bb = true; else if (/^← →/.test(tok)) inp.bf = true;
+    if (/^(↓ \+ )?→ →/.test(tok)) inp.ff = true; else if (/^← ←/.test(tok)) inp.bb = true; else if (/^← →/.test(tok)) inp.bf = true;
     if (/^↓/.test(tok)) inp.down = true;
     const prev = j ? rowOf(c.steps[j - 1].r) : null, prevStun = prev && prev.hits[prev.hits.length - 1].ht === 'hit:stun', special = inp.sup || inp.ff || inp.bb || inp.bf;
     let when = 'start', cE = '', cJ = '';

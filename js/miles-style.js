@@ -129,6 +129,9 @@ const ML_AIR_ADJ = { mlAirSlash: 16, mlAirSide: 16, mlAirLineK: 0, mlAirRebSlash
 { const base = update; // (a move that has ended must not leave him faded or turned)
   update = function (f, o, inp) {
     /* (Air Dive: guarded gap set in the applyHit wrapper below) */
+    if (f && f.key === 'miles' && f.state === 'attack' && f.move && f.move.label === 'Back Heel Strike' && o) { // Back Heel Strike: a streak of a step to just behind them inside the start-up (fixed: at most 260 px), then the spinning heel
+      const mv = f.move; if (!mv.mlBs) { const dir = Math.sign(o.x - f.x) || f.facing; mv.mlBs = { dir, left: clamp(Math.abs(o.x - f.x) - 62, 0, 260) }; mv.mlBs.per = Math.ceil(mv.mlBs.left / 2); f.facing = f.kDir = dir; }
+      if (mv.mlBs.left > 0) { const st = Math.min(mv.mlBs.left, mv.mlBs.per); mv.mlBs.left -= st; f.x = clamp(f.x + mv.mlBs.dir * st, WALL_L, WALL_R); mlSkid(f, mv.mlBs.dir); } }
     if (f && f.key === 'miles' && isSpec(f)) { // Air J, J: a second J straight after the air J is a quick side hop (twice per jump at most; no hit, no meter)
       if (f.y <= 0) f.mlHops = 0;
       else if (inp && inp.btn === 'lk' && !inp.sup && !inp.ff && !inp.bb && !inp.bf && f.state === 'attack' && f.move && f.move.label === 'Air Flick' && f.mf >= 1 && f.mf <= 14 && !f.hitConnected && (f.mlHops || 0) < 2) {
@@ -216,6 +219,7 @@ WIN.miles = {
 
 /* ---- the CPU's Charge Dash: from mid range, when the opponent is not attacking (its armor takes one hit) ---- */
 { const base = cpuUpgrade; cpuUpgrade = function (c, f, frame, o) { const r = base.apply(this, arguments);
+    if (!r && f && f.key === 'miles' && o && (f.state === 'stand' || f.state === 'crouch') && !f.move && frame >= (c.upT || 0) && mlBackOK(f, o) && Math.abs(o.x - f.x) < 300 && o.state !== 'knock') { c.upT = frame + 10; return upOut({ btn: 'hk', ff: true, down: true }); } // (the opponent has turned his back: the Back Heel Strike)
     if (!r && f && f.key === 'miles' && o && f.state === 'stand' && !(c.route) && frame >= (c.upT || 0)) { const dist = Math.abs(o.x - f.x);
       if (dist > 160 && dist < 330 && !['attack', 'jump', 'knock', 'down'].includes(o.state) && Math.random() < 0.006) { c.upT = frame + 10; return upOut({ btn: 'hk', bb: true }); } }
     return r; }; }
@@ -223,8 +227,13 @@ WIN.miles = {
 /* ---- Vertical Liner's heel drop: the box is not cut back to the drawn foot (a guard that was pushed back by the rising kick is still reached) ---- */
 BODY_FIT.skip = new RegExp(BODY_FIT.skip.source + '|^Vertical Liner$');
 
+/* the opponent has his back to Miles: he faces away from where Miles stands */
+function mlBackOK(f, o) { const dir = Math.sign(f.x - o.x); return !!dir && o.facing === -dir && o.state !== 'ko' && o.y <= 60 && Math.abs(o.x - f.x) < 330; }
 /* ---- ↓ + ← ← + U: the counter (a parry, as the others have on ← ← + U; Miles's ← ← + U is the Wall Kick Dash, so it sits one input over) ---- */
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) {
+  if (f.key === 'miles' && isSpec(f) && inp && inp.btn === 'hk' && inp.ff && inp.down && !inp.sup && f.y <= 0) { // ↓ + → → + K: the Back Heel Strike, only against someone looking AWAY from him; otherwise it is simply ↓ + K (the Slide Sweep)
+    if (o && mlBackOK(f, o)) return 'mlBackStrike';
+    arguments[2] = inp = { ...inp, ff: false }; }
   if (f.key === 'miles' && isSpec(f) && inp && inp.btn === 'lp' && inp.bb && inp.down && !inp.sup && f.y <= 0) return 'mlParry';
   return base.apply(this, arguments); }; }
 
@@ -262,3 +271,29 @@ function mlSuperFX(f) {
     let y = a.y, vy = a.vy, n = 0; while (y > 0 && n < 200) { vy -= G; y += vy; n++; }
     d.stun = Math.max(1, n + (a.move.landT || 0) + ML_DIVE_GAP + ML_DIVE_FIX); }
   return r; }; }
+
+/* ---- turn-around lag: someone Miles has just run through keeps looking the old way for a long, deliberate while (so the Back Heel Strike and the back-hit bonus are usable right after every pass).
+        It lasts until 20 frames after the swap AND until his move has finished its active frames and 8 more; a hit, a knock-down, hit-stun or an attack of their own ends it at once.
+        Only after a Miles run that really swapped the sides; nothing else about facing changes ---- */
+const ML_TURN_HOLD = 20, ML_TURN_REC = 8;
+{ const base = update; update = function (f, o, inp) {
+    if (!f || !o || o.key !== 'miles' || f.key === 'miles') return base.apply(this, arguments);
+    const side = Math.sign(o.x - f.x), pf = f.facing, mm = o.state === 'attack' && o.move && (o.move.mlPlan || o.move.mlZig) ? o.move : null;
+    if (f.mlSide && side && side !== f.mlSide && mm) { f.mlHold = { face: pf, t0: game.frame }; }
+    if (side) f.mlSide = side;
+    const r = base.apply(this, arguments), H = f.mlHold;
+    if (H) {
+      const cancel = ['hitstun', 'knock', 'down', 'stunned', 'gbreak', 'ko', 'attack', 'jump'].includes(f.state) || f.hp <= 0 || game.frame - H.t0 > 120;
+      const over = game.frame - H.t0 >= ML_TURN_HOLD && !(mm && o.mf < mm.startup + (mm.active || 0) + ML_TURN_REC);
+      if (cancel || over) f.mlHold = null; else if (f.facing !== H.face) f.facing = H.face;
+    }
+    return r; }; }
+
+/* ---- a back hit: any blow of his that lands on someone looking AWAY from him does 30% more (they face the wrong way at that moment) ---- */
+const ML_BACK_MUL = 1.3;
+{ const baseDmg = CHARS.miles.dmgFn; CHARS.miles.dmgFn = function (a, d, h, dmg0) {
+  const dmg = baseDmg ? baseDmg.apply(this, arguments) : dmg0;
+  const dir = Math.sign(a.x - d.x); if (!dir || d.facing === dir || dmg <= 0) return dmg;
+  if (game.frame - (d.mlBackPop || -99) > 24) { d.mlBackPop = game.frame; popText(d.x, GROUND - d.y - 205, L('BACK HIT!', '背面ヒット'), '255,214,90'); sfx('hitH'); }
+  sparks(d.x, GROUND - d.y - 90, 'hit'); sparks(d.x, GROUND - d.y - 90, 'hit'); d.flash = Math.max(d.flash || 0, 8);
+  return Math.round(dmg * ML_BACK_MUL); }; }
