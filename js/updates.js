@@ -4,6 +4,11 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.11', date: '2026-12-13', notes: [
+    { g: '操作', items: [
+      '技のダッシュ・ジャンプ突進を、相手との距離に関係なくいつも同じ速さにしました（これまでは、遠い・近いで速さが変わる技がありました）。全体にこれまでより約2割遅くなり、とどく距離も少し短くなります。',
+    ] },
+  ] },
   { v: '1.7.10', date: '2026-12-12', notes: [
     { g: '操作', items: [
       '技と技がぶつかったとき、優先される技がなければ、おたがいにヒットするようになりました（これまでは、先に判定された側だけが当たっていました）。技どうしでは、先に出したほうが勝つルールはそのままです。',

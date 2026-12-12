@@ -242,13 +242,13 @@ function kuroSeqFrame(f, o, mf, mv) {
   const toGo = mv.kDashD != null ? remD() : (Math.sign(o.x - f.x) === dir && gap > touchGap ? Math.max(0, gap - want) + 2 : 0);
   const step = (sp) => { const v = Math.min(sp, remD()); f.x = clamp(f.x + dir * v, WALL_L, WALL_R); };
   // a dash goes at one speed whatever the distance (its travel over its start-up): from far away it runs the whole way, from close it covers the short way in a few frames at that same speed and stands ready for the hit
-  const tideK = f.key === 'kappa' && f.kAwake > 0 && game.flood && game.flood.tide && game.flood.owner === f ? 2 : 1, /* (High Tide: his dashes run twice as fast) */ dashSp = tideK * (d.dsp || (d.sup ? SUP_DASH : Math.max(6, (d.travel || 280) / Math.max(1, S0 - 1)))), dashStep = () => { if (toGo > 0) step(dashSp); };
+  const tideK = f.key === 'kappa' && f.kAwake > 0 && game.flood && game.flood.tide && game.flood.owner === f ? 2 : 1, /* (High Tide: his dashes run twice as fast) */ dashSp = tideK * (d.sup ? (d.dsp || SUP_DASH) : TECH_DASH(d.dsp || Math.max(6, (d.travel || 280) / Math.max(1, S0 - 1)))), dashStep = () => { if (toGo > 0) step(dashSp); };
   if (mf < S0 - 1) { // the approach
     if (d.go === 'dash' || d.go === 'vanish' || d.go === 'step') dashStep();
     if (d.go === 'backstep') { const back = Math.floor((S0 - 1) * (d.backFrac || 0.4)); if (mf <= back) f.x = clamp(f.x - dir * (d.backSpd || 3), WALL_L, WALL_R); else dashStep(); } // (a hop back, then in)
     if (d.go === 'vanish') { f.hidden = mf >= 3 && mf < S0 - 3; if (mf === S0 - 3) puff(f.x, 40); }
-    if (d.go === 'leap') { const up = S0 - 10; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(toGo / Math.max(1, up - mf + 1)); } else if (mf > S0 - 6) f.y = Math.max(0, f.y - 30); }
-    if (d.go === 'bat') { const up = S0 - 8; f.hidden = mf >= 3 && mf < S0 - 5; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(toGo / Math.max(1, up - mf + 1)); } else if (mf === S0 - 5) puff(f.x, 140); else if (mf > S0 - 4) f.y = Math.max(0, f.y - 30); }
+    if (d.go === 'leap') { const up = S0 - 10; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.min(toGo, TECH_DASH((d.travel || 280) / Math.max(1, up)))); } else if (mf > S0 - 6) f.y = Math.max(0, f.y - 30); }
+    if (d.go === 'bat') { const up = S0 - 8; f.hidden = mf >= 3 && mf < S0 - 5; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.min(toGo, TECH_DASH((d.travel || 280) / Math.max(1, up)))); } else if (mf === S0 - 5) puff(f.x, 140); else if (mf > S0 - 4) f.y = Math.max(0, f.y - 30); }
     if (d.go === 'air') { const comes = (d.air === 'swoop' || d.air === 'dive' || d.air === 'flip' || d.air === 'whirl') && o.y <= 12 && o.state !== 'knock' && !(d.stayHigh && f.y > d.stayHigh); /* (down on someone on the floor; after one in the air the blow stays up with them) */ // (a dive comes down steadily from its first frames to the end of the blow — never hangs and then drops through the floor in two frames)
       if (comes && mf >= 2) f.y = Math.max(0, f.y - f.y / Math.max(1, S0 + H[0].act - 1 - mf));
       if (d.air === 'flip' || d.air === 'whirl') step(2);
@@ -582,6 +582,8 @@ const KJ_LAUNCH = 13, KJ_HOLD = 3, KJ_LIMIT = 8, KLAUNCH_REC = 6;
 // the page's Chip, Meter and Starter columns
 // combo scaling by the hit's place in the combo: normals and strings 100% → 25%; a TECHNIQUE (anything that isn't a normal, a string or a super) used inside a combo 0.5× → 0.2×;
 // supers do their own total (spec-balance.js) and take SUPER_COMBO_K inside a combo; the power-up raises every non-super attack's HP damage 1.25× (the guard meter is not touched)
+// 1.7.10: technique dashes and leaps run at one steady speed, whatever the gap (before, a leap's speed was its distance over the time left, so far and near ran at different speeds): a fifth slower than before, and never faster than 14 px/frame
+const TECH_DASH = v => Math.min(14, v * 0.8);
 const SUP_DASH = 14; // (px per frame: the dash of a super, like the dashing techniques' 11–14)
 const KSCALE = [1, 1, 0.85, 0.75, 0.65, 0.55, 0.45, 0.38, 0.3, 0.25], POWER_DMG = 1.25, POWER_DMG_TETSU = 1.5, powerDmgOf = a => a.key === 'brawler' ? POWER_DMG_TETSU : a.key === 'ninja' ? 1 : POWER_DMG; /* (Kuro's power-up adds no damage: its shadow echoes are the extra) */ // (Tetsu's power-up hits harder than the others': ×1.5)
 const kLight = mv => !!mv && mv.normal && mv.str === 0 && !mv.inString;
