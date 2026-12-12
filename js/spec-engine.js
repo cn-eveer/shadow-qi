@@ -243,7 +243,7 @@ function kuroSeqFrame(f, o, mf, mv) {
   if (mv.kDashD == null && d.go !== 'backstep') initD(); // (decided on the first frame: whatever the bodies do afterwards, the dash does not grow)
   const toGo = mv.kDashD != null ? remD() : (Math.sign(o.x - f.x) === dir && gap > touchGap ? Math.max(0, gap - want) + 2 : 0);
   const step = (sp) => { const v = Math.min(sp, remD()); f.x = clamp(f.x + dir * v, WALL_L, WALL_R); };
-  const holdLeap = !d.sup && !d.tackle && d.go === 'leap', leapSp = TECH_DASH((d.travel || 280) / Math.max(1, S0 - 10));
+  const holdLeap = !d.sup && !d.tackle && d.go === 'leap' && f.key !== 'tamer', /* (Uru's leap comes down within its start-up: Sora's stoop) */ leapSp = TECH_DASH((d.travel || 280) / Math.max(1, S0 - 10));
   const holdDash = !d.sup && !d.tackle && !mv.kTackle && (d.go === 'dash' || d.go === 'step');
   // a dash goes at one speed whatever the distance (its travel over its start-up): from far away it runs the whole way, from close it covers the short way in a few frames at that same speed and stands ready for the hit
   const tideK = f.key === 'kappa' && f.kAwake > 0 && game.flood && game.flood.tide && game.flood.owner === f ? 2 : 1, /* (High Tide: his dashes run twice as fast) */ dashSp = tideK * (d.sup ? (d.dsp || SUP_DASH) : TECH_DASH(d.dsp || Math.max(6, (d.travel || 280) / Math.max(1, S0 - 1)))), dashStep = () => { if (toGo > 0) step(dashSp); };
