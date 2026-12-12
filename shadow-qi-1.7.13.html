@@ -13492,16 +13492,17 @@ const OP_ROSTER = [
   { key: 'kagu', pose: ['kgIdle', 'kgIai', 'kgIaiCut'], col: '255,140,60' },
   { key: 'mirai', pose: ['mrIdle', 'mrVxW', 'mrVx'], col: '110,225,255' },
   { key: 'tamer', pose: ['urIdle', 'urCallW', 'urCall'], col: '140,210,245' },
+  { key: 'miles', pose: ['mlIdle', 'mlSet', 'mlChop'], col: '170,230,255' },
 ].filter(c => !HIDDEN_CHARS.has(c.key));
 const OP_PRO = 56, OP_GRID = 190, OP_NEW = 170, OP_CUT = 150; // OP_GRID: the nine fighters' moments, all at once, 3×3 · OP_NEW: a new fighter's spotlight · OP_CUT: one fighter's moment (opCut)
 // the two newest fighters get a spotlight of their own, then a real CPU-vs-CPU fight filmed (the actual game; each fight has a fixed random seed, so it is the same fight every time:
 // the seeds were picked by sweeping many matches for the ones with the most going on, see tools/op-seeds.js). from: steps to fast-forward before the camera starts; len: frames filmed
-const OP_DEMO = { mirai: [{ i: 7 }], tamer: [{ i: 0 }] }; // (no supers in the showcases: a combo, a bounce and a juggle, picked from the sample combos)
+const OP_DEMO = { mirai: [{ i: 7 }], tamer: [{ i: 0 }], miles: [{ i: 13 }] }; // (no supers in the showcases: a combo, a bounce and a juggle, picked from the sample combos)
 const OP_MATCHES = [
-  { a: 'kagu', b: 'alchemist', seed: 17, from: 184, len: 290, intro: 'kagu', pas: true }, { a: 'mirai', b: (DEMO_VS.mirai || 'ninja'), seed: 14, from: 0, len: 290, intro: 'mirai', pas: true, demo: OP_DEMO.mirai }, { a: 'tamer', b: (DEMO_VS.tamer || 'ninja'), seed: 21, from: 0, len: 330, intro: 'tamer', pas: true, demo: OP_DEMO.tamer }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
-const OP_NTH = { kagu: ['THE TENTH WARRIOR', '十人目の戦士'], mirai: ['THE ELEVENTH WARRIOR', '十一人目の戦士'], tamer: ['THE TWELFTH WARRIOR', '十二人目の戦士'] };
+  { a: 'kagu', b: 'alchemist', seed: 17, from: 184, len: 290, intro: 'kagu', pas: true }, { a: 'mirai', b: (DEMO_VS.mirai || 'ninja'), seed: 14, from: 0, len: 290, intro: 'mirai', pas: true, demo: OP_DEMO.mirai }, { a: 'tamer', b: (DEMO_VS.tamer || 'ninja'), seed: 21, from: 0, len: 330, intro: 'tamer', pas: true, demo: OP_DEMO.tamer }, { a: 'miles', b: 'ninja', seed: 33, from: 0, len: 330, intro: 'miles', pas: true, demo: OP_DEMO.miles }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
+const OP_NTH = { kagu: ['THE TENTH WARRIOR', '十人目の戦士'], mirai: ['THE ELEVENTH WARRIOR', '十一人目の戦士'], tamer: ['THE TWELFTH WARRIOR', '十二人目の戦士'], miles: ['THE THIRTEENTH WARRIOR', '十三人目の戦士'] };
 const OP_NEWS = { head: () => L('A NEW CHALLENGER!', '新たな挑戦者、参戦！'), sub: key => L(...(OP_NTH[key] || ['A NEW WARRIOR', '新たな戦士'])), badge: () => L('NEW!', '新登場') };
-const OP_OLD = OP_ROSTER.filter(r => r.key !== 'kagu' && r.key !== 'mirai' && r.key !== 'tamer'); // the nine who were here before
+const OP_OLD = OP_ROSTER.filter(r => r.key !== 'kagu' && r.key !== 'mirai' && r.key !== 'tamer' && r.key !== 'miles'); // the nine who were here before
 const OP_SEG = []; { let s0 = OP_PRO; const add = (t, len, o) => { OP_SEG.push({ t, s0, len, ...o }); s0 += len; };
   add('grid', OP_GRID); OP_MATCHES.forEach((m, mi) => { if (m.intro) add('intro', OP_NEW, { key: m.intro, mi }); add('match', m.len, { mi }); }); OP_SEG.end = s0; }
 const OP_GROUP = OP_SEG.end, OP_END = OP_GROUP + 260;
@@ -13579,7 +13580,7 @@ function opRenderMatch(i, k) { // the live game, filmed: zoomed in on the fight,
     ctx.save(); ctx.translate((left ? -1 : 1) * 300 * (1 - tk), 0); ctx.fillStyle = `rgba(${r.col},0.88)`; ctx.beginPath();
     if (left) { ctx.moveTo(0, H - 96); ctx.lineTo(300, H - 96); ctx.lineTo(272, H - 48); ctx.lineTo(0, H - 48); } else { ctx.moveTo(W, H - 96); ctx.lineTo(W - 300, H - 96); ctx.lineTo(W - 272, H - 48); ctx.lineTo(W, H - 48); }
     ctx.closePath(); ctx.fill(); opBigText(nm(CHARS[key]).toUpperCase(), left ? 22 : W - 22, H - 62, 28, '#ffffff', 1, left ? 'left' : 'right', true);
-    if (key === 'kagu' || key === 'mirai' || key === 'tamer') opNewBadge(left ? 290 : W - 290, H - 104, 0.9, 1, left ? 0.22 : -0.22);
+    if (key === 'kagu' || key === 'mirai' || key === 'tamer' || key === 'miles') opNewBadge(left ? 290 : W - 290, H - 104, 0.9, 1, left ? 0.22 : -0.22);
     ctx.restore(); };
   plate(ra, m.a, true); plate(rb, m.b, false);
   if (game.superFlash && game.superFlash.f) { const r = OP_ROSTER.find(q => q.key === game.superFlash.f.key); if (r) { opSpeedLines(r.col, 0.5, game.superFlash.f.facing > 0 ? 1 : -1, 18); opBigText(L('SUPER!', '超必殺！'), W / 2, H - 80, 46, '#ffd23f', 1, 'center', true); } }
@@ -13597,12 +13598,12 @@ const OP = { t: 0, m: -1, muted: false, rs: 1, gt: 0, sim: false };
 function warmOpening() { // prepare the opening's titles ahead of time, a few per frame, so none is drawn for the first time mid-movie
   if (OP.warm) return; OP.warm = true;
   let jobs; try { // (if the titles can't be listed, the movie still starts: the warm-up only saves a stutter)
-  const line = L('TWELVE WARRIORS. ONE STAGE.', '十二人の戦士、ひとつの舞台。'), tag = L('TWELVE WARRIORS. ONE STAGE.', '十二人の戦士。ひとつの舞台。');
+  const line = L('THIRTEEN WARRIORS. ONE STAGE.', '十三人の戦士、ひとつの舞台。'), tag = L('THIRTEEN WARRIORS. ONE STAGE.', '十三人の戦士。ひとつの舞台。');
   jobs = [['SHADOW', 84, '#ffffff', false], ['✕', 72, '#ff6b8a', false], ['QI', 84, '#ffffff', false],
     [tag, 24, '#ffd27a', false], [L('SUPER!', '超必殺！'), 48, '#ffd23f', true], [L('PRESS ENTER', 'Enterキーで開始'), 20, '#ffffff', false], [L('TAP TO START', 'タップで開始'), 20, '#ffffff', false],
     ...OP_ROSTER.map(r => [nm(CHARS[r.key]).toUpperCase(), 28, '#ffffff', true]),
     ...OP_ROSTER.flatMap(r => [[nm(CHARS[r.key]), L(86, 72), '#ffffff', true], [L(CHARS[r.key].title, CHARS[r.key].titleJa).toUpperCase(), 24, `rgb(${r.col})`, false]]),
-    [OP_NEWS.head(), L(56, 48), '#ffffff', true], ...['kagu', 'mirai', 'tamer'].map(k => [OP_NEWS.sub(k), 24, '#ffd27a', false]), [OP_NEWS.badge(), L(20, 15), '#ffffff', true]];
+    [OP_NEWS.head(), L(56, 48), '#ffffff', true], ...['kagu', 'mirai', 'tamer', 'miles'].map(k => [OP_NEWS.sub(k), 24, '#ffd27a', false]), [OP_NEWS.badge(), L(20, 15), '#ffffff', true]];
   for (let n = 2; n <= 24; n++) jobs.push([L(`${n} HITS`, `${n} ヒット`), 40, '#ffd23f', true]);
   jobs.push([L('COMBO', 'コンボ'), 16, '#ffffff', false]);
   jobs.push(() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); x.font = `18px ${HUD}`; x.fillText('ᚠᚢᚦᚨᚱᚲᚷᚹᚺ', 0, 20); }); // the prologue's runes (the browser has to find a font for them)
@@ -13791,6 +13792,12 @@ function opNewcomer(key, k) { // a new fighter's spotlight, before their clips: 
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 10; i++) { const a = clamp((q - 40 - i * 2) / 10, 0, 1); if (a <= 0) continue; const an = Math.PI * (1.1 + i * 0.09), px = ux + 20 + Math.cos(an) * 190, py = gy - 100 + Math.sin(an) * 150; ctx.fillStyle = `rgba(150,215,245,${0.35 * a})`; ctx.beginPath(); ctx.arc(px, py, 6 + 5 * a, 0, Math.PI * 2); ctx.fill(); } ctx.restore();
     opPose(r.key, pose, ux, gy, 1, { aura: q > 40, alpha: ease(q / 8) });
     if (q >= 28 && q < 56) opShock(ux, gy, 40 + (q - 28) * 9, '150,215,245', 1 - (q - 28) / 28);
+  } else if (r.key === 'miles') { // Miles: a streak runs in along the ground, a skid that kicks up dust, then the stance: one heel forward, ready to run
+    const run = 22, u = ease(Math.min(1, q / run)), mx = lerp(-120, x, u), sk = q >= run && q < run + 14;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; if (q < run + 4) for (let i = 0; i < 6; i++) { ctx.strokeStyle = `rgba(190,236,255,${0.5 - i * 0.07})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(mx - 40 - i * 24, gy - 24 - i * 14); ctx.lineTo(mx - 150 - i * 60, gy - 24 - i * 14); ctx.stroke(); } ctx.restore();
+    const pose = q < run ? POSES.mlRun || POSES.mlIdle : q < run + 12 ? lerpPose(POSES.mlBrake || POSES.mlIdle, POSES.mlSet, ease((q - run) / 12)) : lerpPose(POSES.mlSet, POSES.mlChop, ease((q - run - 22) / 10));
+    opPose(r.key, pose, mx, gy, 1, { aura: q > run + 8, alpha: ease(q / 6) });
+    if (sk) { opShock(x - 20, gy, 30 + (q - run) * 8, '190,236,255', 1 - (q - run) / 14); for (let i = 0; i < 3; i++) parts.push({ type: 'spark', x: x - 30 - i * 8, y: gy - 4, vx: -rnd(1, 4), vy: -rnd(0, 2), life: 10, max: 10, col: '230,240,250' }); }
   } else { // Mirai: in on the jets from the top of the screen, a landing that kicks up a ring of wind, then the gauntlet raised: wings of light, the blaster's star
     const land = 28, u = ease(Math.min(1, q / land)), px = lerp(-40, x, u), py = gy - 300 * Math.pow(1 - u, 1.4), fly = q < land;
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
@@ -13873,6 +13880,7 @@ const OP_TEAM = [ // back row first (drawn behind, a little higher up the ridge)
   { key: 'brawler', pose: 'opBrawler', x: 588, y: 0, sc: 1, f: -1, enter: 'drop', fx: 'qi' },
   { key: 'gunman', pose: 'opGunman', x: 722, y: -8, sc: 1, f: -1, enter: 'slide', fx: 'dust' },
   { key: 'tamer', pose: 'urCall', x: 858, y: 0, sc: 1, f: -1, enter: 'slide', fx: 'frost' }, // (front row, right end: Uru calls his friends, riding Don)
+  { key: 'miles', pose: 'mlChop', x: 796, y: -44, sc: 0.9, f: -1, enter: 'slide', fx: 'dust' }, // (back row, right: a streak in, the heel forward)
   { key: 'mirai', pose: 'opMirai', x: 112, y: -250, sc: 0.95, f: 1, enter: 'fade', fx: 'wind' }, // (top left, up in the air: one arm up, wind swirling round her boots)
   { key: 'staff', pose: 'opStaff', x: 834, y: -250, sc: 0.95, f: -1, enter: 'fade', fx: 'cloud' }, // (top right, level with Mirai: Mei sitting on her cloud)
 ].filter(m => !HIDDEN_CHARS.has(m.key));
@@ -13936,7 +13944,7 @@ function opGroup(k) { // everyone together, then the logo
     opBigText('SHADOW', -tot / 2 + w1 / 2, 0, 84, '#ffffff', lk); opBigText('✕', -tot / 2 + w1 + gap + w2 / 2, 0, 72, '#ff6b8a', lk); opBigText('QI', tot / 2 - w3 / 2, 0, 84, '#ffffff', lk);
     if (k > L0 + 14) { const sx = ((k - L0 - 14) * 14) % 900 - 450; ctx.save(); ctx.globalCompositeOperation = 'lighter'; const sg = ctx.createLinearGradient(sx - 60, 0, sx + 60, 0); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(255,255,255,.35)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sg; ctx.fillRect(-tot / 2 - 20, -50, tot + 40, 100); ctx.restore(); } // a gleam runs across the title
     ctx.restore();
-    opBigText(L('TWELVE WARRIORS. ONE STAGE.', '十二人の戦士。ひとつの舞台。'), W / 2, 178, 22, '#ffd27a', clamp((k - L0 - 18) / 15, 0, 1));
+    opBigText(L('THIRTEEN WARRIORS. ONE STAGE.', '十三人の戦士。ひとつの舞台。'), W / 2, 178, 22, '#ffd27a', clamp((k - L0 - 18) / 15, 0, 1));
     if (k > L0 + 20) opShock(W / 2, 112, 300 + Math.sin(globalT * 0.05) * 8, '255,210,140', 0.22);
   }
   if (k > L0 + 40 && globalT % 50 < 32) opBigText(IS_MOBILE ? L('TAP TO START', 'タップで開始') : L('PRESS ENTER', 'Enterキーで開始'), W / 2, H - 22, 20, '#ffffff', 1);
@@ -17430,8 +17438,8 @@ DEMO_VS.miles = 'ninja';
 /* ---- the move table ---- */
 
 // 1.7.13: every run has a FIXED length (px), whatever the gap to the opponent: from too far away it simply falls short. out = the run away (to the wall, or at most this far), run = the pass, max/behind = the Flicker (lands `behind` px past them if they are within `max`, else stops at `max`)
-const ML_D = { mlCutting: { run: 320 }, mlLowPass: { run: 300 }, mlStraight: { run: 360 }, mlFlicker: { max: 300, behind: 140 }, mlWallDash: { out: 240, run: 360 }, mlCharge: { run: 340 },
-  mlAirFlick: { max: 300, behind: 140 }, mlAirSlash: { run: 300 }, mlAirSide: { run: 300 }, mlAirLineK: { run: 300, drop: 220 }, mlAirKickoff: { out: 200, run: 300 }, mlAirRebSlash: { out: 200, run: 320 }, mlAirFlip: { out: 90, run: 300 }, mlAirBackK: { out: 120, run: 300 } };
+const ML_D = { mlCutting: { run: 320 }, mlLowPass: { run: 300 }, mlStraight: { run: 360 }, mlFlicker: { max: 300, behind: 70 }, mlWallDash: { out: 240, run: 360 }, mlCharge: { run: 340 },
+  mlAirFlick: { max: 300, behind: 70, drop: 30 }, mlAirSlash: { run: 300 }, mlAirSide: { run: 300 }, mlAirLineK: { run: 300, drop: 220 }, mlAirKickoff: { out: 200, run: 300 }, mlAirRebSlash: { out: 200, run: 320 }, mlAirFlip: { out: 90, run: 300 }, mlAirBackK: { out: 120, run: 300 } };
 { const mv = (nm, h, su, ac, rc, g, ht, a, dm, x) => NH(nm, h, su, ac, rc, g, ht, a, dm, x);
   const move = (nm, su, ac, rc) => NH(nm, null, su, ac, rc, null, null, [0, 1, 0, 1], 0, { mlMove: true }); // (movement only: no hit, no guard numbers)
   SPEC_DATA.miles = [
@@ -17454,17 +17462,17 @@ const ML_D = { mlCutting: { run: 320 }, mlLowPass: { run: 300 }, mlStraight: { r
     { c: 'U, I', nm: 'Snap and Rising Kick', hits: [mv('Rush Snap Kick', 'high', 4, 2, null, null, null, [46, 80, 92, 112], 11, { st: 12, cx: 'tech' }), mv('Rising Kick', 'high', 11, 5, 22, -12, 'hit:launch', [30, 70, 95, 150], 44, { st: 32 })] },
     { c: 'J, K', nm: 'Kick and Roundhouse', hits: [mv('Quick Kick', 'mid', 3, 3, null, null, null, [42, 82, 40, 76], 12, { st: 8, cx: 'tech' }), mv('Finishing Roundhouse', 'mid', 10, 4, 19, -12, 'hit:kd', [44, 100, 50, 100], 46, { st: 12 })] },
     // → →: the runs forward, THROUGH them (they end behind the opponent)
-    { c: '→ → + U', nm: 'Flicker Step', hits: [move('Flicker Step', 8, 6, 10)] },
+    { c: '→ → + U', nm: 'Flicker Step', hits: [move('Flicker Step', 6, 2, 4)] },
     { c: '→ → + I', nm: 'Cutting Line', hits: [mv('Cutting Line', 'mid', 12, 8, 30, -24, 'hit:launch', [-20, 95, 70, 130], 62)] },
     { c: '→ → + J', nm: 'Low Pass', hits: [mv('Low Pass', 'low', 12, 8, 24, -18, 8, [-20, 95, 0, 24], 46)] },
     { c: '→ → + K', nm: 'Straight Line', hits: [mv('Straight Line', 'mid', 10, 8, 24, -18, 8, [-20, 95, 50, 125], 54)] },
     // ← ←: the runs away, the kick off the wall, and back through them
     { c: '← ← + U', nm: 'Wall Kick Dash', hits: [move('Wall Kick Dash', 10, 6, 12)] },
-    { c: '← ← + I', nm: 'Vertical Liner', hits: [NH('Rising Liner', 'mid', 12, 6, null, null, null, [20, 85, -10, 125], 30, { cx: null }), NH('Vertical Liner', 'ovh', 19, 6, 28, -24, 'hit:kd', [10, 78, -10, 110], 54, { cx: null })] },
+    { c: '← ← + I', nm: 'Vertical Liner', hits: [NH('Rising Liner', 'mid', 12, 6, null, null, null, [20, 85, -10, 125], 30, { cx: null }), NH('Vertical Liner', 'ovh', 19, 6, 28, -24, 'hit:kd', [0, 150, -10, 110], 54, { cx: null })] },
     { c: '← ← + J', nm: 'Sky Run', hits: [move('Sky Run', 8, 4, 10)] },
     { c: '← ← + K', nm: 'Charge Dash', hits: [mv('Charge Dash', 'mid', 26, 11, 30, -22, 'hit:launch', [-20, 100, 40, 125], 66)] },
     // air techniques
-    { c: '(in air) → → + U', nm: 'Air Flicker', hits: [move('Air Flicker', 8, 4, 10)] },
+    { c: '(in air) → → + U', nm: 'Air Flicker', hits: [move('Air Flicker', 6, 2, 4)] },
     { c: '(in air) → → + I', nm: 'Air Cut Kick', hits: [mv('Air Cut Kick', 'mid', 9, 8, 22, -16, 6, [-20, 100, -20, 90], 34, { cx: 'air' })] },
     { c: '(in air) → → + J', nm: 'Air Side Pass', hits: [mv('Air Side Pass', 'mid', 9, 8, 22, -16, 6, [-20, 100, -20, 90], 30, { cx: 'air' })] },
     { c: '(in air) → → + K', nm: 'Air Line Kick', hits: [mv('Air Line Kick', 'mid', 9, 8, 22, -20, 'hit:bounce', [-20, 100, -40, 80], 42, { cx: 'air' })] },
@@ -17477,9 +17485,11 @@ const ML_D = { mlCutting: { run: 320 }, mlLowPass: { run: 300 }, mlStraight: { r
     { c: '(in air) ← ← + Punch + Kick', nm: 'Lv2 Super: Crossing Lines (air)', hits: [NS('Sky Line 1', null, 7, 11, [20, 130, 40, 90], 44, { air: 60 }), NS('Sky Line 2', null, 12, 9, [20, 130, 40, 90], 44, { air: 60 }), NS('Sky Line 3', null, 12, 6, [20, 130, 40, 90], 44), NH('Sky Line Finish', null, 12, 'until landing', 22, -18, 'hit:down', [20, 130, 40, 90], 90)] },
     { c: '→ → + Punch + Kick', nm: 'Lv3 Super: Hundred Lines', hits: [NS('Hundred Lines 1', null, 8, 6, [-20, 100, 40, 125], 26, { tr: 220 }), ...Array.from({ length: 10 }, (_, i) => NS('Hundred Lines ' + (i + 2), null, 11, 6, [-20, 100, 40, 125], 26)), NH('Hundred Lines', null, 11, 6, 40, -40, 'hit:launch', [-20, 105, 40, 130], 60)] },
     { c: '(in air) → → + Punch + Kick', nm: 'Lv3 Super: Hundred Lines (air)', hits: [NS('Air Hundred Lines 1', null, 8, 6, [30, 135, 50, 125], 26, { air: 60 }), ...Array.from({ length: 10 }, (_, i) => NS('Air Hundred Lines ' + (i + 2), null, 11, 6, [30, 135, 50, 125], 26)), NH('Air Hundred Lines', null, 11, 6, 40, -40, 'hit:launch', [30, 135, 50, 125], 60)] },
+    { c: '↓ + ← ← + U', nm: 'Heel Counter', hits: [NH('Heel Parry stance', 'mid', 5, 29, 8, null, null, null, 0, { cx: null }), NH('Heel Counter', 'mid', 6, 4, null, null, null, [20, 110, 40, 100], 45, { cx: null }), NH('Back Heel Counter', 'mid', 5, 4, null, null, null, [20, 110, 40, 100], 35, { cx: null }), NH('Heel Toss', 'mid', 5, 4, 22, null, 'hit:kd', [20, 110, 40, 100], 45, { cx: null })] },
     { c: '↓ + Punch + Kick', nm: 'Shoulder Rush', hits: [NH('Shoulder Rush', 'mid', 16, 6, 26, -14, 'hit:launch', [30, 115, 60, 110], 60, { tr: 150, cx: null })] },
     { c: 'Punch + Kick', nm: 'Top Pace (power-up)', hits: [NH('Pace Burst', null, 10, 8, 31, -24, 'hit:down · power-up', [50, 110, 80, 120], 40)] },
   ];
+  for (const r of SPEC_DATA.miles) if (/in air.*Punch \+ Kick/.test(r.c)) for (const h of r.hits) h.a = [h.a[0], h.a[1], -170, 90]; // (the air zigzag reaches down to the ground: it hits a grounded opponent from its height)
   const MLN = { 'Flicker Step': 'mlFlicker', 'Cutting Line': 'mlCutting', 'Low Pass': 'mlLowPass', 'Straight Line': 'mlStraight', 'Wall Kick Dash': 'mlWallDash', 'Vertical Liner': 'mlVert', 'Charge Dash': 'mlCharge', 'Air Flicker': 'mlAirFlick', 'Air Cut Kick': 'mlAirSlash', 'Air Side Pass': 'mlAirSide', 'Air Line Kick': 'mlAirLineK', 'Air Kick-off': 'mlAirKickoff', 'Air Rebound Slash': 'mlAirRebSlash', 'Air Back-flip Kick': 'mlAirFlip', 'Air Back Kick': 'mlAirBackK' };
   for (const r of SPEC_DATA.miles) { const D = ML_D[MLN[r.nm]]; if (D) r.hits[0].tr = D.run || D.max; } // (the reach shown is the fixed one)
 }
@@ -17503,6 +17513,7 @@ SPEC_CFG.miles = {
     '← ← + I': { id: 'mlVert', slot: 'bPH', mode: 'seq', go: 'none', goPose: 'mlCharge', poses: ['mlRise', 'mlDrop'], winds: ['mlCharge', 'mlRise'] },
     '← ← + J': { id: 'mlSkyRun', slot: 'bK', mode: 'seq', go: 'dash', goPose: 'mlSkyW', inv: [1, 12], poses: ['mlSky'], winds: ['mlSkyW'] },
     '← ← + K': { id: 'mlCharge', slot: 'bKH', mode: 'seq', go: 'dash', goPose: 'mlCharge', poses: ['mlKickPass'], winds: ['mlCharge'] },
+    '↓ + ← ← + U': { id: 'mlParry', mode: 'parry', counter: 'mlCounter', base: 'pushParry', parryPose: 'mlGuard', poses: ['mlK', 'mlU', 'mldI'], winds: ['mlKW', 'mlUW', 'mldIW'] },
     '(in air) → → + U': { id: 'mlAirFlick', mode: 'seq', go: 'air', air: 'stay', inv: [1, 12], poses: ['mlAirRun'], winds: ['mlAirFlickW'] },
     '(in air) → → + I': { id: 'mlAirSlash', mode: 'seq', go: 'air', air: 'stay', poses: ['mlAirRun'], winds: ['mlAirFlickW'] },
     '(in air) → → + J': { id: 'mlAirSide', mode: 'seq', go: 'air', air: 'stay', poses: ['mlAirSide'], winds: ['mlAirFlickW'] },
@@ -17529,7 +17540,7 @@ Object.assign(LABEL_JA, {
   'Air Flicker': '空中瞬身', 'Air Cut Kick': '空中切り裂き蹴り', 'Air Side Pass': '空中すれ違い', 'Air Line Kick': '空中直線蹴り', 'Air Kick-off': '空中蹴り出し', 'Air Rebound Kick': '空中跳ね返り蹴り', 'Air Back-flip Kick': '空中バク転蹴り', 'Air Back Kick': '空中後ろ蹴り',
   'Lv2 Super: Crossing Lines': 'Lv2超必殺技：交差する直線', 'Crossing Lines': '交差する直線', 'Lv2 Super: Crossing Lines (air)': 'Lv2超必殺技：交差する直線（空中）', 'Crossing Lines (air)': '交差する直線（空中）', 'Sky Line Finish': '空の直線・フィニッシュ',
   'Lv3 Super: Hundred Lines': 'Lv3超必殺技：百の直線', 'Hundred Lines': '百の直線', 'Lv3 Super: Hundred Lines (air)': 'Lv3超必殺技：百の直線（空中）', 'Air Hundred Lines': '空の百の直線',
-  'Shoulder Rush': '肩当てダッシュ', 'Top Pace (power-up)': 'トップペース', 'Pace Burst': 'ペースバースト',
+  'Shoulder Rush': '肩当てダッシュ', 'Heel Counter': 'かかと返し', 'Heel Parry stance': 'かかと受け', 'Back Heel Counter': '後ろかかと返し', 'Heel Toss': 'かかと投げ', 'Top Pace (power-up)': 'トップペース', 'Pace Burst': 'ペースバースト',
 });
 for (let i = 1; i <= 12; i++) { LABEL_JA['Crossing Line ' + i] = '交差する直線・' + i; LABEL_JA['Sky Line ' + i] = '空の直線・' + i; LABEL_JA['Hundred Lines ' + i] = '百の直線・' + i; LABEL_JA['Air Hundred Lines ' + i] = '空の百の直線・' + i; }
 
@@ -17547,6 +17558,13 @@ NF_COMBOS.miles = [
   { type: 'Juggles', n: 'X10', tier: 'Medium', bars: '0', awk: true, ax: 380, bx: 470, steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Juggles', n: 'X11', tier: 'Medium', bars: '0', awk: true, ax: 380, bx: 470, steps: [{ r: '→ → + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }] },
   { type: 'Juggles', n: 'X12', tier: 'Long · strong', bars: '0', awk: true, ax: 380, bx: 470, steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + K', k: 'juggle', land: true }] },
+  { type: 'Juggles', n: 'T1', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + K', k: 'juggle', land: true }] },
+  { type: 'Juggles', n: 'T2', tier: 'Medium', bars: '0', steps: [{ r: '→ → + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }, { r: '← ← + K', k: 'juggle', land: true }] },
+  { type: 'Juggles', n: 'T3', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '← ← + K', k: 'juggle', land: true }] },
+  { type: 'Juggles', n: 'F3', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '← ← + J', k: 'juggle', jump: true }, { r: '(in air) K', k: 'juggle' }] },
+  { type: 'Juggles', n: 'H1', tier: 'Long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + U', k: 'juggle', land: true }, { r: '↓ + I', k: 'juggle' }] },
+  { type: 'Juggles', n: 'H2', tier: 'Long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + U', k: 'juggle', land: true }, { r: 'K', k: 'juggle' }] },
+  { type: 'Juggles', n: 'H3', tier: 'Long', bars: '0', steps: [{ r: '→ → + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }, { r: '→ → + U', k: 'juggle', land: true }, { r: '↓ + I', k: 'juggle' }] },
   { type: 'Supers', n: 'X13', tier: 'Long', bars: '2', steps: [{ r: 'K' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
   { type: 'Supers', n: 'X14', tier: 'Long', bars: '2', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + Punch + Kick', k: 'scancel' }] },
   { type: 'Supers', n: 'X15', tier: 'Long · strongest', bars: '2', steps: [{ r: '↓ + I' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
@@ -25291,6 +25309,7 @@ function mlPlan(f, o, id, S0, hits) {
     let mv; try { mv = base.apply(this, arguments); } finally { d.hits = saved; }
     mv.kSeq = Object.assign({}, d, { go: c.air ? 'air' : 'none', hits: d.hits }); mv.mlPlan = pl; mv.noPush = true; mv.selfMove = true; mv.manualY = true; mv.airFollow = true; mv.drawFX = null; mv.kRot = null;
     if (c.charge) mv.mlArmor = true;
+    if (!c.air && !c.nohit && mv.blockAdv != null) mv.blockAdv = mv.advBlock = mv.blockAdv + 5; // (measured: a guarded run costs the attacker 5 frames more than the table value, so the table's number is what is really felt)
     if (c.nohit) { mv.mlMove = true; mv.dmg = 0; mv.lastDmg = 0; mv.unblockable = false; }
     if (c.flip) mv.kRot = (f2, mf) => { const a = pl.rs - 2; return mf < a ? f2.facing * Math.PI * 2 * ease(clamp((mf - 3) / Math.max(1, a - 3), 0, 1)) * -1 : 0; };
     f.mlTrail = []; f.mlGhost = { x: f.x, y: f.y, face: f.facing, pose: f.pose ? { ...f.pose } : null, t: game.frame, on: false };
@@ -25325,7 +25344,15 @@ function mlPlan(f, o, id, S0, hits) {
     return POSES[pl.c.air ? 'mlAirDive' : 'mlBrake'];
   }; }
 { const base = update; // (a move that has ended must not leave him faded or turned)
-  update = function (f, o, inp) { const r = base.apply(this, arguments);
+  update = function (f, o, inp) {
+    if (f && f.key === 'miles' && isSpec(f)) { // Air J, J: a second J straight after the air J is a quick side hop (twice per jump at most; no hit, no meter)
+      if (f.y <= 0) f.mlHops = 0;
+      else if (inp && inp.btn === 'lk' && !inp.sup && !inp.ff && !inp.bb && !inp.bf && f.state === 'attack' && f.move && f.move.label === 'Air Flick' && f.mf >= 1 && f.mf <= 14 && !f.hitConnected && (f.mlHops || 0) < 2) {
+        f.mlHops = (f.mlHops || 0) + 1; const dir = Math.sign(inp.h || 0) || -(Math.sign(o.x - f.x) || f.facing);
+        f.state = 'jump'; f.move = null; f.mf = 0; f.vx = dir * 7; f.vy = Math.max(f.vy || 0, 3); f.mlHopT = 10; f.mlHopDir = dir; arguments[2] = inp = { ...inp, btn: null };
+        for (let i = 0; i < 8; i++) parts.push({ type: 'spark', x: f.x - dir * rnd(0, 20), y: GROUND - f.y - rnd(0, 60), vx: -dir * rnd(1, 4), vy: rnd(-2, 1), life: 12, max: 12, col: '190,236,255' }); }
+    }
+    const r = base.apply(this, arguments);
     if (f && f.key === 'miles' && !(f.state === 'attack' && f.move && (f.move.mlPlan || f.move.mlZig))) { f.mlAlpha = null; f.mlTurned = false; f.mlV = 0; }
     if (f && f.key === 'miles') { const mvA = f.state === 'attack' && f.move; // after any move he faces them again, unless he really ended up on the other side
       if (mvA) f.mlWas = 12; else if (f.mlWas > 0) { f.mlWas--; if (o && f.state !== 'knock' && f.state !== 'hitstun' && f.state !== 'stunned' && f.state !== 'guard' && f.state !== 'blockstun' && !f.hidden && !f.move) { const sd = Math.sign(o.x - f.x) || f.facing; f.facing = sd; f.kDir = sd; } } }
@@ -25336,7 +25363,7 @@ function mlSkid(f, dir) { for (let i = 0; i < 10; i++) parts.push({ type: 'spark
 /* ---- the supers (1.7.13): a zigzag from wall to wall — he crosses them on every blow, runs on to the wall, ricochets and crosses them again; the body is nearly invisible, only the streak shows ---- */
 function mlZig(f, o, mf, mv) {
   const H = mv.kHits, n = H.length; mv.mlZig = true; mv.noPush = true;
-  if (mv.zz === undefined) mv.zz = Math.abs(o.x - f.x) <= 300 && o.state !== 'ko' ? { d0: Math.sign(o.x - f.x) || f.facing, x0: f.x, hy: Math.min(f.y, Math.max(0, o.y + 20)), cx: [] } : null; // (the zigzag only starts when they are within 300 px)
+  if (mv.zz === undefined) mv.zz = Math.abs(o.x - f.x) <= 300 && o.state !== 'ko' ? { d0: Math.sign(o.x - f.x) || f.facing, x0: f.x, hy: Math.min(140, Math.max(70, f.y)), cx: [] } : null; // (the zigzag only starts when they are within 300 px)
   const z = mv.zz; if (!z) return;
   const air = mv.kSeq.go === 'air', T = k => H[k].su - 1, tEnd = T(n - 1) + 1;
   let k = 0; while (k < n && mf > T(k)) k++;
@@ -25345,10 +25372,13 @@ function mlZig(f, o, mf, mv) {
   else if (k === 0) { const q = clamp(mf / Math.max(1, T(0)), 0, 1); x = z.x0 + (o.x - z.x0) * q; dr = z.d0; if (mf === T(0)) a = 0.8; }
   else { const dk = z.d0 * ((k - 1) % 2 ? -1 : 1), Tp = T(k - 1), cxp = z.cx[k - 1] != null ? z.cx[k - 1] : o.x; let W = dk > 0 ? WALL_R : WALL_L; if (Math.abs(W - cxp) < 140) W = clamp(cxp + dk * 140, WALL_L, WALL_R);
     const u = (mf - Tp) / Math.max(1, T(k) - Tp); if (u < 0.5) { x = cxp + (W - cxp) * (u * 2); dr = dk; } else { x = W + (o.x - W) * ((u - 0.5) * 2); dr = -dk; }
-    if (mf === Tp + Math.round((T(k) - Tp) / 2)) { sfx('hit'); mlSpark(W, (air ? z.hy : 0) + 70, -dk); }
+    if (mf === Tp + Math.round((T(k) - Tp) / 2)) { sfx('hit'); mlSpark(W, (air ? f.y : 0) + 70, -dk); }
     if (mf === T(k)) { x = o.x; a = 0.8; } if (mf - Tp <= 1) a = 0.8; }
   if (k < n && mf === T(k)) z.cx[k] = o.x;
-  f.x = clamp(x, WALL_L, WALL_R); f.vx = 0; if (air) { f.y = z.hy; f.vy = 0; } f.facing = dr || f.facing; f.kDir = f.facing; f.mlAlpha = a;
+  if (air) { // the air zigzag: a fixed height (where he started), a little higher on every pass, and the last pass comes down to where they stand
+    const kk = Math.min(k, n - 1), yk = q => q >= n - 1 ? Math.max(0, o.y) : z.hy + Math.min(60, 8 * q), Tp2 = kk > 0 ? T(kk - 1) : 0, u2 = clamp((mf - Tp2) / Math.max(1, T(kk) - Tp2), 0, 1);
+    f.y = k >= n ? yk(n - 1) : (kk > 0 ? yk(kk - 1) : z.hy) + (yk(kk) - (kk > 0 ? yk(kk - 1) : z.hy)) * u2; f.vy = 0; mv.mlAirZig = true; }
+  f.x = clamp(x, WALL_L, WALL_R); f.vx = 0; f.facing = dr || f.facing; f.kDir = f.facing; f.mlAlpha = a;
   f.mlTrail = f.mlTrail || []; f.mlTrail.push([f.x, f.y + 66, game.frame]);
 }
 
@@ -25363,7 +25393,7 @@ const mlArmored = f => f.state === 'attack' && f.move && f.move.mlArmor && f.mf 
       const tr = f.mlTrail; if (tr && tr.length) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
         while (tr.length && game.frame - tr[0][2] > 16) tr.shift();
         for (let i = 1; i < tr.length; i++) { const a = tr[i - 1], b = tr[i]; if (Math.abs(b[0] - a[0]) > 700) continue; const age = 1 - (game.frame - b[2]) / 16; if (age <= 0) continue;
-          for (const [w, c2] of [[14, `rgba(90,200,255,${0.22 * age})`], [6, `rgba(190,236,255,${0.6 * age})`], [2, `rgba(255,255,255,${0.95 * age})`]]) { ctx.strokeStyle = c2; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a[0], GROUND - a[1]); ctx.lineTo(b[0], GROUND - b[1]); ctx.stroke(); } }
+          for (const [w, c2] of (f.move && f.move.mlAirZig ? [[16, `rgba(255,170,60,${0.24 * age})`], [7, `rgba(255,225,150,${0.62 * age})`], [2, `rgba(255,255,255,${0.95 * age})`]] : [[14, `rgba(90,200,255,${0.22 * age})`], [6, `rgba(190,236,255,${0.6 * age})`], [2, `rgba(255,255,255,${0.95 * age})`]])) { ctx.strokeStyle = c2; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a[0], GROUND - a[1]); ctx.lineTo(b[0], GROUND - b[1]); ctx.stroke(); } }
         ctx.restore(); }
       if (mlArmored(f)) { const t = game.frame, pul = 0.5 + 0.5 * Math.sin(t * 0.9), cy = GROUND - f.y - 68; ctx.save(); ctx.globalCompositeOperation = 'lighter';
         const gr = ctx.createRadialGradient(f.x, cy, 8, f.x, cy, 78); gr.addColorStop(0, `rgba(160,245,255,${0.35 + 0.25 * pul})`); gr.addColorStop(1, 'rgba(60,200,255,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(f.x, cy, 78, 0, 7); ctx.fill();
@@ -25398,6 +25428,14 @@ WIN.miles = {
       if (dist > 160 && dist < 330 && !['attack', 'jump', 'knock', 'down'].includes(o.state) && Math.random() < 0.006) { c.upT = frame + 10; return upOut({ btn: 'hk', bb: true }); } }
     return r; }; }
 
+/* ---- Vertical Liner's heel drop: the box is not cut back to the drawn foot (a guard that was pushed back by the rising kick is still reached) ---- */
+BODY_FIT.skip = new RegExp(BODY_FIT.skip.source + '|^Vertical Liner$');
+
+/* ---- ↓ + ← ← + U: the counter (a parry, as the others have on ← ← + U; Miles's ← ← + U is the Wall Kick Dash, so it sits one input over) ---- */
+{ const base = resolveSpecial; resolveSpecial = function (f, o, inp) {
+  if (f.key === 'miles' && isSpec(f) && inp && inp.btn === 'lp' && inp.bb && inp.down && !inp.sup && f.y <= 0) return 'mlParry';
+  return base.apply(this, arguments); }; }
+
 </script>
     <script>
 'use strict';
@@ -25419,6 +25457,7 @@ WIN.miles = {
     const AAL = ['Rising Heel', 'Vertical Liner'], tg = (h.h === 'ovh' ? `<span class="tg ovh">${ja ? '頭上段' : 'Overhead'}</span>` : '') + (AAL.includes(r.nm) ? `<span class="tg aa">${ja ? '対空' : 'Anti-air'}</span>` : '');
     const X = { 'Charge Dash': ja ? '6〜36Fアーマー（1発だけ耐える。2発目で止まる）。光って見える間がアーマー。340px固定で相手をすり抜ける。' : 'Armor 6–36F: absorbs exactly ONE hit (the second stops it); it glows while the armor is up. Fixed 340 px, runs through them.',
       'Vertical Liner': ja ? '真上に240px蹴り上げ（打ち上げ・対空：空中攻撃と頭上段にアーマー）、その場でかかとを落とす（頭上段・ダウン）。' : 'Straight up 240 px on a rising kick (launcher, anti-air: armor against jump attacks and overheads), then the heel drops in the same place (overhead, knockdown).',
+      'Heel Counter': ja ? 'かかと受け：4F目から構え、戻り8F。構え中に攻撃を受けると反撃の3連蹴り（ダウン）。他のキャラの← ← + Uと同じ役目（マイルの← ← + Uは壁蹴りダッシュなので、↓を押しながら← ← + U）。' : 'A parry (ready on the 4th frame, 8F to recover). If hit while it is up he answers with a 3-kick counter (knockdown). It is what ← ← + U is for the others; Miles\'s ← ← + U is the Wall Kick Dash, so it is ↓ held + ← ← + U.',
       'Rising Heel': ja ? '対空：空中攻撃と頭上段にアーマー。打ち上げ。' : 'Anti-air: armor against jump attacks and overheads. Launches.',
       'Sprint Axe Heel': ja ? '頭上段：立ちガードで防ぐ、しゃがみガードでは防げない。' : 'Overhead: block it standing; crouching guard does not stop it.' }[r.nm];
     if (X) info += ' ' + X;
@@ -25429,13 +25468,13 @@ WIN.miles = {
     <article class="card miles" data-tab="miles" data-lang="en">
       <h2>MILES<span>Line Runner</span></h2>
       <p class="blurb">A runner who moves in straight lines. Everything starts sooner than the others' and recovers later. → → runs forward THROUGH you and stops behind you; ← ← + I is a straight vertical kick up and down, ← ← + K a crouch-charged armored run. His blows are all with the legs (the arms only swing for balance). The U moves of both are plain movement with a short invincible window and cost nothing (a second one within 50 frames costs 10 MP). He can't steer a run: its length is fixed when it starts. His body is only a streak while he runs. He has about 85% of the HP (he takes about 18% more damage). P + K is Top Pace for ten seconds: faster runs and +10% damage.</p>
-      <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every run has a fixed length that does not depend on where you stand: Straight Line 360 px, Cutting Line 320, Low Pass 300, Flicker Step lands 140 px behind them if they are within 300 px (else it stops at 300), Charge Dash 340 px, Wall Kick Dash 240 px out, air passes about 300 px. From too far away a run simply falls short.</p>
+      <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every run has a fixed length that does not depend on where you stand: Straight Line 360 px, Cutting Line 320, Low Pass 300, Flicker Step lands 70 px behind them if they are within 300 px (else it stops at 300), Charge Dash 340 px, Wall Kick Dash 240 px out, air passes about 300 px. From too far away a run simply falls short. In the air, a second J right after the air J (J, J) is a quick side hop (hold a direction; otherwise away from them): twice per jump at most, no attack.</p>
       ${table(false)}
     </article>
     <article class="card miles" data-tab="miles" data-lang="ja" hidden>
       <h2>マイル<span>直線の疾走者</span></h2>
       <p class="blurb">直線だけで動く疾走者。どの技も他より出が速く、戻りが遅い。→ →は相手をすり抜けて背後で止まり、← ← + Iは真上へ蹴り上げて真下へ落とす垂直の蹴り、← ← + Kはためてからのアーマー付きダッシュ。攻撃はすべて脚（腕はバランスを取るだけ）。それぞれのUは攻撃のない移動技で、短い無敵つき、気力は消費しない（50F以内に2つ目を出すと気力10）。走り出したら曲がれない。走っている間、体は光の筋だけになる。体力は約85%（受けるダメージが約18%増）。P + Kは10秒間のトップペース：走りが速くなり、ダメージ+10%。</p>
-      <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。走る距離は決まっています（一直線360px・切り裂く直線320px・低い疾走300px、瞬身は相手の140px後ろ（300px以内）、チャージダッシュ340px、壁蹴りダッシュは最大240px、空中は約300px）。遠すぎると届きません。</p>
+      <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。走る距離は決まっています（一直線360px・切り裂く直線320px・低い疾走300px、瞬身は相手の70px後ろ（300px以内）、チャージダッシュ340px、壁蹴りダッシュは最大240px、空中は約300px）。遠すぎると届きません。 空中でJのすぐ後にもう一度J（J, J）で素早い横ステップ（方向キーの向き、無入力なら相手と反対）。1回のジャンプで最大2回、攻撃判定なし。</p>
       ${table(true)}
     </article>`);
 })();
@@ -25492,6 +25531,11 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     { g: '新キャラ', items: [
       'マイル（直線の疾走者）が加わりました。HPは少なめ、足と技の出が速く、そのかわり硬直は長めです。',
       'マイルの技はすべて脚だけ（パンチなし）。走る技は相手をすり抜けて反対側に出て、走っている間は姿がほぼ消えます。',
+      'マイル：反撃技「かかと返し」（↓を押しながら←←+U）を追加。構え4F、戻り8F、受けると3連の蹴りで反撃します。他のキャラの←←+Uと同じ役目です。',
+      'マイル：空中でJの直後にもう一度J（J, J）で横ステップ。1回のジャンプで最大2回、攻撃判定はありません。',
+      'マイル：走る技のガード時の不利フレームを、表の数値（−18〜−24）どおりに直しました。瞬身は短くなり、後ろ70pxに出ます。',
+      'マイル：垂直の直線の2段目がガード中の相手にも届くようになりました。空中ジグザグ超必殺技は高さを保ちながら少しずつ上がり、最後は地面へ降ります。',
+      'オープニングに十三人目の戦士としてマイルを追加。選択画面の説明も13人に合わせました。',
       '←←K「チャージダッシュ」は、ためてから一直線に走るアーマー付きの蹴り（1発だけ耐える）。←←I「バーティカルライナー」は真上に蹴り上げて真下に落とす対空技。Iは頭上段のかかと落とし、↓Iは対空の蹴り上げになりました。',
       '「移動だけの技」（→→U・←←U・←←J と空中版）は無敵つきで当たり判定なし。1回だけならゲージを使わず、50F以内に続けて出すと10だけ使います。技のあとは、反対側に抜けたときだけ向きが変わるようになりました。',
       'Lv2「クロッシングライン」とLv3「ハンドレッドライン」は、壁から壁へ跳ね返りながら蹴り抜けるジグザグになりました（相手が300px以内のとき）。つかみ、パワーアップ（トップペース）もあります。',
@@ -26665,7 +26709,7 @@ function applyLang() { // header, drawer, tabs and which language of the command
   drawer.querySelectorAll('[data-l]').forEach(el => { const [en, ja] = el.dataset.l.split('|'); el.textContent = L(en, ja); });
   drawer.querySelectorAll('[data-diff]').forEach(b => { b.textContent = L(...DIFF_NAMES[b.dataset.diff]); b.classList.toggle('on', b.dataset.diff === game.diff); b.setAttribute('aria-pressed', String(b.dataset.diff === game.diff)); });
   const tagEl = document.getElementById('tagline');
-  tagEl.textContent = IS_MOBILE ? L('Twelve fighters. Touch controls: the pad on the left, U I J K on the right.', '12人のファイター。タッチ操作：左のパッドで移動、右のU・I・J・Kで攻撃。') : L('Twelve fighters. CPU battles on four difficulties, training, sample combos and online battles. Keyboard required.', '12人のファイター。4段階の難易度のCPU戦、トレーニング、コンボ見本、オンライン対戦。キーボードで操作します。');
+  tagEl.textContent = IS_MOBILE ? L('Thirteen fighters. Touch controls: the pad on the left, U I J K on the right.', '13人のファイター。タッチ操作：左のパッドで移動、右のU・I・J・Kで攻撃。') : L('Thirteen fighters. CPU battles on four difficulties, training, sample combos and online battles. Keyboard required.', '13人のファイター。4段階の難易度のCPU戦、トレーニング、コンボ見本、オンライン対戦。キーボードで操作します。');
   tagEl.title = tagEl.textContent; // (the whole line on hover, when it's shortened)
   const tabNames = { ctl: ['Controls', '操作'], ninja: ['Kuro', 'クロ'], brawler: ['Tetsu', 'テツ'], staff: ['Mei', 'メイ'], psychic: ['Lyra', 'ライラ'], paladin: ['Aldric', 'アルドリック'], kappa: ['Kappa', 'カッパ'], alchemist: ['Hohen', 'ホーエン'], gunman: ['Jesse', 'ジェシー'], salary: ['Tanaka', '田中'], kagu: ['Kagura', 'カグラ'], mirai: ['Mirai', 'ミライ'], tamer: ['Uru', 'ウル'], miles: ['Miles', 'マイル'] };
   drawer.querySelectorAll('.tabs button').forEach(b => { b.textContent = L(...tabNames[b.dataset.tab]); b.classList.toggle('on', b.dataset.tab === drawerTab); b.setAttribute('aria-selected', String(b.dataset.tab === drawerTab)); });
