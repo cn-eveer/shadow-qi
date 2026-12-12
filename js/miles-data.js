@@ -90,7 +90,7 @@ const ML_D = { mlCutting: { run: 320 }, mlLowPass: { run: 300 }, mlStraight: { r
     // air techniques
     { c: '(in air) → → + U', nm: 'Air Flicker', hits: [move('Air Flicker', 6, 2, 4)] },
     { c: '(in air) → → + I', nm: 'Air Cut Kick', hits: [mv('Air Cut Kick', 'mid', 9, 8, 22, -16, 6, [-20, 100, -20, 90], 34, { cx: 'air' })] },
-    { c: '(in air) → → + J', nm: 'Air Side Pass', hits: [mv('Air Side Pass', 'mid', 9, 8, 22, -16, 6, [-20, 100, -20, 90], 30, { cx: 'air' })] },
+    { c: '(in air) → → + J', nm: 'Air Side Pass', hits: [mv('Air Side Pass', 'mid', 9, 8, 22, -18, 6, [-20, 100, -20, 90], 30, { cx: 'air' })] },
     { c: '(in air) → → + K', nm: 'Air Line Kick', hits: [mv('Air Line Kick', 'mid', 9, 8, 22, -20, 'hit:bounce', [-20, 100, -40, 80], 42, { cx: 'air' })] },
     { c: '(in air) ← ← + U', nm: 'Air Kick-off', hits: [move('Air Kick-off', 9, 6, 12)] },
     { c: '(in air) ← ← + I', nm: 'Air Rebound Kick', hits: [mv('Air Rebound Kick', 'mid', 10, 8, 24, -20, 6, [-20, 100, -20, 90], 36, { cx: 'air' })] },
