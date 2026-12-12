@@ -4,6 +4,11 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.13', date: '2026-12-13', notes: [
+    { g: '操作', items: [
+      'スマホのChromeで、画面の右側がブラウザの帯でかくれているとき、ゲーム画面とボタンを見えている範囲の中央にそろえました。',
+    ] },
+  ] },
   { v: '1.7.12', date: '2026-12-13', notes: [
     { g: '新キャラ：マイル', items: [
       '十三人目の戦士マイルが参戦。蹴りだけで戦う疾走型で、技の出は速く硬直は長め。走る技は相手をすり抜け、走っている間は姿がほぼ消えます。',
