@@ -112,6 +112,7 @@ function specDemo(key, c, i) {
       case 'string': when = 'chain'; cE = ', '; cJ = '、'; break;
       case 'airchain': when = 'airChain'; cE = ' ▸ '; cJ = '▸'; break;
       case 'scancel': case 'tcancel': case 'aircancel': when = 'cancel'; cE = ' xx '; cJ = '→'; break;
+      case 'otg': when = 'otg'; cE = ', then (on the floor) '; cJ = '、倒れた相手に'; break;
       case 'followup': when = 'air'; cE = ', then '; cJ = '、'; break;
       case 'juggle':
         if (s.jump) { steps.push(S('W', 'jump', { up: true })); when = 'airHit'; cE = ', jump, '; cJ = '、ジャンプ・'; }
@@ -139,7 +140,7 @@ function specDemo(key, c, i) {
   if (first === '← → + U') { d.bx = 455; steps[1] = S(steps[1].key, 'punish', { ...steps[1].inp, reach: 70 }); } // (the blast pushes them out of reach: dash in, then the jab)
   return d;
 }
-{ Object.assign(SPEC_COMBOS, NF_COMBOS); Object.assign(SPEC_COMBO_JA, NF_COMBO_JA); const LIST = { ninja: KURO_DEMOS, brawler: TETSU_DEMOS, staff: BAO_DEMOS, kagu: [], mirai: [], tamer: [] }, BY = {};
+{ Object.assign(SPEC_COMBOS, NF_COMBOS); Object.assign(SPEC_COMBO_JA, NF_COMBO_JA); const LIST = { ninja: KURO_DEMOS, brawler: TETSU_DEMOS, staff: BAO_DEMOS, kagu: [], mirai: [], tamer: [], miles: [] }, BY = {};
   for (const key in SPEC_COMBOS) {
     const list = SPEC_COMBOS[key].map((c, i) => specDemo(key, c, i)); BY[key] = {};
     LIST[key].length = 0; LIST[key].push(...list); DEMOS[key] = LIST[key];

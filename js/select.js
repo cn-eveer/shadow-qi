@@ -14,6 +14,7 @@ const SEL_INFO = { // style: two short sentences · power: one
   alchemist: { style: ['A doctor who fights beside his stone golem. U and I are the golem, J and K are his own stones, and strung together they work as one.', 'ゴーレムとともに戦う博士。U・Iはゴーレム、J・Kは博士自身の攻撃で、つなげて二人で一つの戦い方です。'], power: ['Golem Armour: he wears the golem like armour for 10 seconds.', 'ゴーレムアーマー：10秒間、ゴーレムを鎧としてまといます。'] },
   kagu: { style: ['A plain, formal wandering samurai of the Hitō style. Eleven forms of katana and fire.', '質素で礼儀正しい流浪の侍。刀と炎の十一の型で戦います。'], power: ['Flame Mantle: his blade burns for 10 seconds.', '炎の外套：10秒間、刃が燃え上がります。'] },
   mirai: { style: ['A gadget girl who steers in the air with jet boots. She fights with wind and shots from her arm gadgets.', 'ジェットブーツで空中を自在に動くガジェット少女。風と腕のガジェットの弾で戦います。'], power: ['Full Boost: for 20 seconds she jumps farther and higher and deals 10% more damage.', 'フルブースト：20秒間、ジャンプが遠く高くなり、ダメージが10%増えます。'] },
+  miles: { style: ['A runner who dashes in straight lines straight through you and kicks off the wall to come back. Quick to start, slow to recover.', '直線で相手をすり抜け、壁を蹴って戻ってくる疾走者。出は速いが、硬直は長めです。'], power: ['Top Pace: for 10 seconds his runs are quicker and he deals 10% more damage.', 'トップペース：10秒間、走りが速くなり、ダメージが10%増えます。'] },
   tamer: { style: ['An Ice Age boy who fights with a spear from the back of a mammoth. A sabre-toothed cat and an eagle join in when he calls.', 'マンモスに乗って槍で戦う氷河期の少年。呼びかけに剣歯虎と大鷲が加勢します。'], power: ['Herd Bond: for 10 seconds his friends glow with ice and he deals 15% more damage.', '群れの絆：10秒間、仲間が氷をまとい、ダメージが15%増えます。'] },
 };
 const MENU_MODE = () => game.mode === 'menu' || game.mode === 'select' || game.mode === 'online';
@@ -69,14 +70,14 @@ function selOK() {
     else if (kind === 'demo') { game.demoSet = 'combos'; startMatch(true, false, true); } }, 520);
 }
 function selBack() { sfx('select'); if (SEL_TWO[game.selKind] && game.selStep === 'p2') showSelect(game.selKind, 'p1'); else showMenu(); }
-function selStepChar(d) { // the arrow keys: left / right one fighter, up / down one row of the three-wide grid
+function selStepChar(d) { // the arrow keys: left / right one fighter, up / down one row of the four-wide grid
   const L2 = CHAR_ORDER.filter(k => !HIDDEN_CHARS.has(k)), cur = game.selStep === 'p2' ? game.p2Char : game.p1Char, i = L2.indexOf(cur);
   selPick(L2[(i + d + L2.length) % L2.length]);
 }
 // where a quit-to-menu goes: back to the fighter pick of the mode you were in
 function backToSelect() { const k = game.demo ? 'demo' : game.training ? 'training' : game.watch ? 'watch' : 'cpu'; showSelect(k, 'p1'); }
 // the zoomed fighters on both sides of the stage. Each is fitted into its own side column (never over the buttons in the middle): the zoom comes from his drawn width and height
-const SEL_EXT = { ninja: [43, 61, 128], brawler: [43, 69, 149], staff: [34, 166, 165], psychic: [37, 46, 242], paladin: [54, 117, 211], kappa: [32, 73, 99], gunman: [35, 34, 163], salary: [36, 42, 144], alchemist: [60, 60, 146], kagu: [45, 38, 144], mirai: [32, 43, 134], tamer: [85, 114, 199] }; // [left, right, height] at 1× facing right (measured)
+const SEL_EXT = { ninja: [43, 61, 128], brawler: [43, 69, 149], staff: [34, 166, 165], psychic: [37, 46, 242], paladin: [54, 117, 211], kappa: [32, 73, 99], gunman: [35, 34, 163], salary: [36, 42, 144], alchemist: [60, 60, 146], kagu: [45, 38, 144], mirai: [32, 43, 134], tamer: [85, 114, 199], miles: [40, 50, 140] }; // [left, right, height] at 1× facing right (measured)
 // the fighters on the select screen throw real attacks at random (the game's own moves and animation, not a loop of poses)
 const SELPV = {};
 const SELPV_INP = [{ btn: 'lp' }, { btn: 'hp' }, { btn: 'lk' }, { btn: 'hk' }, { btn: 'lp', down: true }, { btn: 'hp', down: true }, { btn: 'lk', down: true }, { btn: 'hk', down: true },
