@@ -5,7 +5,7 @@
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card brawler" data-tab="brawler" data-lang="en">
       <h2>TETSU<span>Qi Brawler</span></h2>
-      <p class="blurb">A Bajiquan qi master: every strike stamps down into a wide horse stance. Strong, plus-on-guard normals, armored charges (Qi Drive Palm, Shoulder Charge, Cyclone Lariat), qi blasts from afar and an invincible Rising Fist against jump-ins.</p>
+      <p class="blurb">A Bajiquan qi master: every strike stamps down into a wide horse stance. Strong, plus-on-guard normals, armored charges (Qi Drive Palm, Shoulder Charge, Cyclone Lariat), qi blasts from afar and an armored Rising Fist against jump-ins.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
         <tbody>
@@ -15,7 +15,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Axe Kick<small>Mid. 22F · −4 guarded · +20 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Low Jab<small>Low. 7F · ±0 guarded · +8 on hit.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Low Kick<small>Low. 8F · ±0 guarded · +7 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Fist<small>High. 10F · −22 guarded · launches. Invincible 1–12F.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Rising Fist<small>High. 10F · −22 guarded · launches. Armor from the first frame through the hit (not against strong blows, except air attacks and overheads).</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Qi Sweep<small>Low. 14F · −10 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Jab<small>Overhead. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Kick<small>Overhead. 9F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
@@ -66,7 +66,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     </article>
     <article class="card brawler" data-tab="brawler" data-lang="ja" hidden>
       <h2>テツ<span>気の拳士</span></h2>
-      <p class="blurb">八極拳の気功使い。震脚で踏み込んで打つ。ガードされても有利な通常技、アーマー付きの突進（気功ドライブ掌・鉄山靠・旋風ラリアット）、遠くからの気弾、飛び込みには無敵の昇拳。</p>
+      <p class="blurb">八極拳の気功使い。震脚で踏み込んで打つ。ガードされても有利な通常技、アーマー付きの突進（気功ドライブ掌・鉄山靠・旋風ラリアット）、遠くからの気弾、飛び込みにはアーマー付きの昇拳。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
         <tbody>
@@ -76,7 +76,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>踵落とし<small>中段。22F・ガード−4・ヒット+20。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>下段突き<small>下段。7F・ガード±0・ヒット+8。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>下段蹴り<small>下段。8F・ガード±0・ヒット+7。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>昇拳<small>上段。10F・ガード−22・ヒット：打ち上げ。 1〜12F無敵。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>昇拳<small>上段。10F・ガード−22・ヒット：打ち上げ。 1フレ目から当たるまでアーマー（強い攻撃では止まるが、空中攻撃と頭上段では止まらない）。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>気払い<small>下段。14F・ガード−10・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中弱パンチ<small>頭上段。8F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で U</td></tr>
           <tr><td>空中弱キック<small>頭上段。9F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>

@@ -45,7 +45,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | J | Quick Kick | 5 | 4 | 7 | +2 | 13 | -6 | 5 | 13 | high |  | -15→75 / 53→106 |
 | K | Axe Kick | 7 | 5 | 11 | +4 | 20 | -8 | 8 | 34 | mid |  | -15→70 / 54→120 |
 | ↓ + U | Qi Poke | 7 | 2 | 8 | +3 | 13 | -10 | 4 | 14 | low |  | 35→101 / -5→55 |
-| ↓ + I | Heaven Fist | 11 | 1 | 5 | launch | 60 | -16 | 4 | 84 | high |  | -8→45 / 93→161 |
+| ↓ + I | Heaven Fist | 11 | 1 | 5 | launch | 60 | -16 | 4 | 84 | high | A AA | -8→45 / 93→161 |
 | ↓ + J | Shin Stamp | 8 | 2 | 9 | +3 | 14 | -12 | 4 | 14 | low |  | -19→69 / 1→52 |
 | ↓ + K | Qi Sweep | 7 | 4 | 14 | +5 | 23 | -16 | 4 | 66 | low |  | -15→73 / -3→51 |
 | ← → + U | Qi Blast | 14 | 6 | 5 | +4 | 15 | -5 | 6 | 57 | high |  | shot / buff |

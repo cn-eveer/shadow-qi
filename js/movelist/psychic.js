@@ -4,7 +4,7 @@
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card psychic" data-tab="psychic" data-lang="en">
       <h2>LYRA<span>Psychic Sage</span></h2>
-      <p class="blurb">A calm sage in a long robe who floats just above the ground. She never throws a punch: her power takes the shape of turning rune circles, crystals of light and orbs that fight beside her. She carries a tall staff topped with a glowing crystal and casts every spell through it.</p>
+      <p class="blurb">A calm sage in a long robe who floats just above the ground. She never throws a punch: her power takes the shape of turning rune circles, crystals of light and orbs that fight beside her. She carries a tall staff topped with a glowing crystal and casts every spell through it. Her light spells (U, J) cancel out against an opponent's light normal, and her heavy spells (I, K) against a heavy normal, when the timing is exact (clash: the slower one recovers 3F sooner).</p>
       <p class="note"><b>v1.3.9: her staff.</b> She holds it low down — a short end below her hand, the long end with the crystal out in front — and her rays and Crystal Shard come out of the crystal at its tip.</p>
       <p class="note"><b>Her staff is her weapon.</b> Every blow is a staff action — a flick, an overhead slam, a low sweep along the floor, a scoop, a lance-like thrust — and the staff points at the glyph or crystal it casts: that magic is the hit box. Every move has its own pose and its own footwork (a hover-glide in, a float back before the cast, a hop, a blink to a new spot) and leaves a faint trail.</p>
       <p class="note"><b>Slow magic, quick feet.</b> Her attacks are the slowest in the game to come out — every magic circle holds for a moment before its crystal falls — but she walks, backs off and jumps faster than anyone.</p>
@@ -53,7 +53,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     </article>
     <article class="card psychic" data-tab="psychic" data-lang="ja" hidden>
       <h2>ライラ<span>超能力の賢者</span></h2>
-      <p class="blurb">長いローブをまとい、地面から少し浮いた静かな賢者。拳は振るわず、回る魔法陣と光の水晶、そばで戦うオーブで戦う。どの攻撃も一瞬力を溜めてから放つ。光る水晶のついた長い杖を持ち、すべての術を杖から放つ。</p>
+      <p class="blurb">長いローブをまとい、地面から少し浮いた静かな賢者。拳は振るわず、回る魔法陣と光の水晶、そばで戦うオーブで戦う。どの攻撃も一瞬力を溜めてから放つ。光る水晶のついた長い杖を持ち、すべての術を杖から放つ。（相殺）弱の術（U・J）は相手の弱攻撃と、強の術（I・K）は相手の強攻撃と、ぴったり重なると打ち消し合う。遅いほうは3F早く動ける。</p>
       <p class="note"><b>v1.3.9：杖。</b>杖の下の方を握るように（手の下は短く、水晶のついた長い方が前に）。光線と水晶の欠片は、杖の先の水晶から放たれる。</p>
       <p class="note"><b>杖が武器。</b>すべての攻撃は杖の動き（払い、頭上からの叩きつけ、床すれすれの薙ぎ、すくい上げ、槍のような突き）で、杖の先が魔法の紋や水晶を指し、その魔法が当たり判定になる。技ごとに専用のポーズと足運び（滑り込む、後ろに浮いてから放つ、跳ねる、瞬間移動）があり、うっすら残像が出る。</p>
       <p class="note"><b>遅い魔法、速い足。</b>攻撃の発生は全キャラで一番遅い（魔法陣が少し留まってから水晶が落ちる）が、歩き・後退・ジャンプは誰よりも速い。</p>

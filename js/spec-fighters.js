@@ -39,7 +39,7 @@ const SPEC_CFG = {
   brawler: {
     idle: 'teIdle', crouch: 'teCrouch', aura: '255,215,90', power: ['SUPER SAIYAN', 'スーパーサイヤ'],
     normals: { U: { pose: 'teU', wind: 'teUW' }, J: { pose: 'teJ', wind: 'teGathL' }, I: { pose: 'teI', wind: 'teGath' }, K: { pose: 'teK', wind: 'teGath' },
-      dU: { pose: 'ted_U', wind: 'teCpG' }, dJ: { pose: 'ted_J', wind: 'teCpG' }, dI: { pose: 'ted_I', wind: 'teDPW', inv: [0, 12] }, dK: { pose: 'ted_K', wind: 'teSwpC' } },
+      dU: { pose: 'ted_U', wind: 'teCpG' }, dJ: { pose: 'ted_J', wind: 'teCpG' }, dI: { pose: 'ted_I', wind: 'teDPW', armor: [1, 99] }, dK: { pose: 'ted_K', wind: 'teSwpC' } },
     air: { p0: { pose: 'teap0G', poseA: 'teap0A', wind: 'teAjC' }, k0: { pose: 'teak0G', poseA: 'teak0A', wind: 'teAkC' }, p1: { pose: 'teap1G', poseA: 'teap1A', wind: 'teAhW' }, k1: { pose: 'teak1G', poseA: 'teak1A', wind: 'kuAeW' } }, meteor: ['kuMeteorC', 'kuMeteor'],
     strings: { 'U, I': ['tUp'], 'K, K': ['tAxe2'] },
     stringPose: { tUp: ['teDPW', 'teUp'], tAxe2: ['teGath', 'teAxe2'] },

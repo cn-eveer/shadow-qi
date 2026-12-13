@@ -50,7 +50,7 @@ function specBuild(key) {
   // normals
   for (const [c, k] of Object.entries(NKEY)) { const r = by[c]; if (!r) continue; const h = r.hits[0], e = specEff(h.ht), pp = PP[c], nc = { ...((cfg.normals || {})[k] || {}), ...(pp ? { wind: pp[0][0], pose: pp[0][1] } : {}) };
     S.KN[k] = { label: h.l, su: h.su, act: h.ac, rec: h.rc, blk: NUM(h.g), hit: e.hit, launch: e.launch, kd: e.kd, a: h.a, st: h.st || 0, dmg: h.dm, p: /^d?[UJ]$/.test(k) ? 'light' : 'heavy',
-      cx: h.cx || null, pose: nc.pose, wind: nc.wind, inv: nc.inv }; }
+      cx: h.cx || null, pose: nc.pose, wind: nc.wind, inv: nc.inv, armor: nc.armor }; }
   // jump attacks: a box on a grounded opponent (the page's floor box, from the feet at contact height) and on an airborne one (aa)
   for (const [c, k] of Object.entries(AKEY)) { const r = by[c]; if (!r) continue; const h = r.hits[0], e = specEff(h.ht), ac = (cfg.air || {})[k] || {}, ft = h.air || 0, aG = [h.a[0], h.a[1], h.a[2] - ft, h.a[3] - ft];
     S.KA[k] = { label: h.l, su: h.su, act: h.ac, landT: NUM(h.rc) != null ? h.rc : 4, ar: h.ar, blk: NUM(h.g), hit: e.hit, aG, aA: h.aa || aG, dmg: h.dm, p: k[1] === '0' ? 'airL' : 'airH', cx: 'air', pose: ac.pose, poseA: ac.poseA, wind: ac.wind }; }

@@ -4,6 +4,20 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.15', date: '2026-12-13', notes: [
+    { g: 'テツ', items: [
+      '昇拳は無敵をやめて、アーマーに変更。強い技には潰される（空中技と上段は除く）。',
+    ] },
+    { g: 'アルドリック', items: [
+      'パリィは1回ごとにガードゲージを15%使う。',
+      'ガードゲージが空の間はパリィもイージスも出せない。',
+      'ガードゲージが空になったあと、戻るまで15秒かかる。',
+    ] },
+    { g: 'ジェシー・ライラ', items: [
+      '通常技が、ぴったり重なると相手の通常技と相殺する（弱は弱と、強は強と）。',
+      '相殺のあと、遅いほうは3F早く動ける。',
+    ] },
+  ] },
   { v: '1.7.14', date: '2026-12-13', notes: [
     { g: 'クロの超必殺技', items: [
       'コンボ中（相手が空中かのけぞり中）に出すLv2・Lv3は、速い出（Lv2は13F、Lv3は8F）に戻る。立っている相手には20F・26Fのまま。',

@@ -212,6 +212,16 @@ const ALQ = { // (the shots and the parries are listed too, for the move list an
   if (typeof specGrabAdd === 'function') specGrabAdd('paladin', { reach: 'alGrabReach', hold: 'alGrabHold', throw: 'alGrabThrow' });
 }
 
+// ---------- the shield has a price: the parries cost guard meter, and with the meter empty there are no parries and no Aegis ----------
+// (the Bulwark, Riposte and Rising Parries take 15% of the guard meter each; while it is empty — 15 s for him — neither they nor the Aegis can be used)
+const AL_PARRY_COST = 15, AL_PARRY_IDS = new Set(['plParryRise', 'plParryStun', 'plPray']);
+{ const base = resolveSpecial; resolveSpecial = function (f, o, inp) { const r = base.apply(this, arguments);
+  if (f && f.key === 'paladin' && r) { if (r === 'plAegis' && f.guardOutT > 0) return null; if (AL_PARRY_IDS.has(r) && (f.guardOutT > 0 || f.guard < AL_PARRY_COST)) return null; }
+  return r; }; }
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
+  if (f && f.key === 'paladin' && f.state === 'attack' && f.move && AL_PARRY_IDS.has(f.move.id) && !f.move.alPaid) { f.move.alPaid = true; f.guard = Math.max(0, f.guard - AL_PARRY_COST); f.guardIdle = 0; popText(f.x, GROUND - f.y - 150, '-15%', '190,225,255'); }
+  return r; }; }
+
 // ---------- P + K and its relatives ----------
 { const base = kuroSuperId; kuroSuperId = function (f, inp) { if (f.key !== 'paladin') return base.apply(this, arguments);
   if (f.y > 0) return null; // (no air supers)
@@ -415,7 +425,7 @@ DEMOS.paladin = ALDRIC_DEMOS; COMBO_SET.paladin = ALDRIC_DEMOS.filter(d => d.vs 
 // (the rest — strings by frame advantage, cancels, the power-up, the tackle, the grab and the supers — is the shared plan for Kuro, Tetsu, Mei and Lyra)
 function aldricCpu(f, o, dist, r) {
   const idle = !['attack', 'hitstun', 'knock', 'blockstun', 'down', 'getup'].includes(o.state), proj = projs.some(q => q.owner === o && !q.dead), threat = o.state === 'attack' && o.move && o.y <= 0;
-  if (threat && dist < 150 && o.move.startup >= 10 && o.mf <= Math.max(2, o.move.startup - 6) && r < 0.3) return isLowAtk(o) ? { btn: 'hk', bb: true } : { btn: r < 0.14 ? 'hp' : 'lp', bb: true }; // (a blow is starting: parry it)
+  if (threat && dist < 150 && o.move.startup >= 10 && o.mf <= Math.max(2, o.move.startup - 6) && r < 0.3 && f.guard >= AL_PARRY_COST + 5 && !(f.guardOutT > 0)) return isLowAtk(o) ? { btn: 'hk', bb: true } : { btn: r < 0.14 ? 'hp' : 'lp', bb: true }; // (a blow is starting: parry it)
   if (!(f.aegisT > 0) && f.guard >= 75 && (proj || (threat && dist < 260)) && r < 0.2) return { btn: 'lk', bb: true }; // (the Aegis against a barrage or a rush)
   if (idle && o.y <= 0 && dist > 230 && dist < 520 && r < 0.3) return r < 0.14 ? { btn: 'lp', bf: true } : r < 0.22 ? { btn: 'hp', bf: true } : { btn: 'lp', ff: true }; // (the wave, the shield, the charge from range)
   if (idle && dist > 150 && dist < 420 && r < 0.5) return r < 0.14 ? { btn: 'lp', ff: true } : r < 0.28 ? { btn: 'hp', ff: true } : r < 0.38 ? { btn: 'lk', ff: true } : { btn: 'hk', ff: true }; // (closing in: the charge, the thrust, the slash, the leap)

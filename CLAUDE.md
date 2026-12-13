@@ -47,7 +47,10 @@ Frames/hits (engine: `js/particles-rounds.js` `step()`, `js/state.js`, `js/hits.
 - Counter hit = the opponent is attacking and still in its start-up frames only.
 - Only Mei steers in the air. U/J never link into ↓+I. Walking back guards; back-step does not. Air ← ← + K: knockdown only (bounces in a juggle or on a counter).
 - Normals push the opponent away (`js/normal-push.js`).
-- **Guard meter** (`js/hits.js` constants): at zero it stays empty 10 s (`GUARD_OUT 600`), comes back at 50 % (`GUARD_REFILL`); while empty the **3rd** hit (`GUARD_OUT_HITS 2`) is a guard break: 10 s stun (`GBREAK_STUN 600`); **any one hit ends the stun** (the hit lands normally, then the meter is back at 50 %).
+- **Clash (相殺)** (`js/clash.js`): Jesse's and Lyra's normals cancel out against an opponent's normal of the same weight (light U/J with light, heavy I/K with heavy) when both are active (or on the last start-up frame). Both stop; the slower blow (longer start-up) recovers 3F sooner (`CLASH_LAG 10`, `CLASH_BONUS 3`). Other projectiles and other fighters' normals are not covered yet.
+- **Aldric**: each parry costs 15 % guard meter; no parry and no Aegis while the guard meter is empty.
+- **Tetsu's Rising Fist** has armor (not invincibility); strong blows break it except air attacks and overheads.
+- **Guard meter** (`js/hits.js` constants): at zero it stays empty 10 s (`GUARD_OUT 600`; Aldric 15 s, `GUARD_OUT_PALADIN 900`), comes back at 50 % (`GUARD_REFILL`); while empty the **3rd** hit (`GUARD_OUT_HITS 2`) is a guard break: 10 s stun (`GBREAK_STUN 600`); **any one hit ends the stun** (the hit lands normally, then the meter is back at 50 %).
 - Training readout (`fdMeasure` wrapper in `js/new-style.js`) must show the real full active window and the real planned numbers at input time.
 - Phone layout lives in `js/menus.js` `layoutTouch`. Do not make horizontal-centring changes without a real-device measurement (one attempt was dropped); the covered-strip inset (`--insR`) is already in.
 

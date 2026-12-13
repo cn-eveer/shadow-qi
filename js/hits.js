@@ -479,6 +479,7 @@ const MP_K = 0.2, MP_HIT = 0.07 * MP_K, MP_TAKEN = 0.045 * MP_K, MP_GUARDED = 0.
 // Guard meter at zero: it stays empty for 10 s (GUARD_OUT) before coming back at 50% (GUARD_REFILL); reaching zero is not a stun; the 3rd guarded hit in that time (GUARD_OUT_HITS 2) stuns them for 10 s (GBREAK_STUN), a hit ends the stun, and the moment it ends the meter is back at 50%.
 // While the meter is high, guarding is cheap; low, dear: above 70% the guard damage is halved, from 35% to 70% it is as it is, below 35% it is 10% more.
 const GUARD_OUT = 600, GUARD_OUT_HITS = 2, GUARD_REFILL = 50, GBREAK_STUN = 600, guardTier = g => g > 70 ? 0.5 : g >= 35 ? 1 : 1.1;
+const GUARD_OUT_PALADIN = 900, guardOutFor = f => f && f.key === 'paladin' ? GUARD_OUT_PALADIN : GUARD_OUT; // (Aldric: his guard meter stays empty for 15 s — the price of the biggest meter in the game)
 const GBREAK_EXTRA = 60, GBREAK_DMG = 1.3; // a guard break: stunned a second longer than the blow's own guard-break time, and everything that lands on them meanwhile hurts 30% more
 function applyHit(a, d, h, side, hb, hu) {
   { let ht = fixedHeight(a, h, hb, d); if (ht === 'ovh') { ht = 'mid'; if (!h.ovh) h = { ...h, ovh: true }; } if (ht !== h.height) h = { ...h, height: ht }; } // (a technique's height never changes: not with the frame it lands on, nor with who it lands on — see heights.js)
@@ -526,7 +527,7 @@ function applyHit(a, d, h, side, hb, hu) {
   if (d.aegisT > 0 && !(h.grab || (a.move && a.move.kGrab)) && !['hitstun', 'knock', 'down', 'getup', 'gbreak', 'stunned', 'slashed'].includes(d.state)) { // Aegis: from any side, at the cost of guard meter
     d.guard -= ((h.gdrain || 6) * 2.4 + (h.dmg || 0) * 0.35 + 6) / 6; d.guardIdle = 0; d.aegisHitT = game.frame; d.aegisN = (d.aegisN || 0) + 1; /* (the light holds three hits, then breaks) */ // (each hit wears the light down: about three heavy blows use up its 40% of the meter)
     d.hp = Math.max(1, d.hp - Math.ceil((h.dmg || 0) * 0.25)); // a quarter of the damage still gets through the light
-    if (d.guard <= 0) { d.guard = 0; d.guardSlowT = 600; d.aegisT = 0; d.guardOutT = GUARD_OUT; d.guardOutHits = 0; d.guardOutLong = false; popText(d.x, GROUND - d.y - 175, L('GUARD EMPTY', 'ガードゲージ0'), '255,150,150'); sparks(cx, cy, 'big'); sfx('break'); game.freeze = Math.max(game.freeze, 6); return 'block'; } // (the light is gone, the meter empty: no stun)
+    if (d.guard <= 0) { d.guard = 0; d.guardSlowT = 600; d.aegisT = 0; d.guardOutT = guardOutFor(d); d.guardOutHits = 0; d.guardOutLong = false; popText(d.x, GROUND - d.y - 175, L('GUARD EMPTY', 'ガードゲージ0'), '255,150,150'); sparks(cx, cy, 'big'); sfx('break'); game.freeze = Math.max(game.freeze, 6); return 'block'; } // (the light is gone, the meter empty: no stun)
     if (d.guard <= (d.aegisFloor || 0) || d.aegisN >= 3) { d.aegisT = 0; aegisSpent(d); sparks(cx, cy, 'big'); sfx('break'); popText(d.x, GROUND - d.y - 190, 'AEGIS BROKEN', '190,225,255'); game.freeze = Math.max(game.freeze, 6); return 'block'; } // (its quarter of the meter is used up: the light shatters, but his own guard holds)
     sparks(cx, cy, 'block'); sfx('block'); if (!d.passT || game.frame - d.passT > 12) { d.passT = game.frame; popText(d.x, GROUND - d.y - 190, 'AEGIS', '190,225,255'); }
     game.freeze = Math.max(game.freeze, 3); return 'block';
@@ -586,9 +587,9 @@ function applyHit(a, d, h, side, hb, hu) {
     const pushB = (h.bpush != null ? h.bpush : (h.push || 1) * 0.9) * (h.rushTag ? 1 : a.ch.pushMul || 1); // (rush strings keep their own spacing)
     const big = guardBig(a, h), empty = d.guardOutT > 0; if (!empty) d.guard -= guardCost(a, d, h, big); d.guardIdle = 0; // (an empty guard meter has nothing left to lose: the hits are counted instead)
     const longBreak = empty && ++d.guardOutHits > GUARD_OUT_HITS;
-    if (!empty && d.guard <= 0) { d.guard = 0; d.guardOutT = GUARD_OUT; d.guardOutHits = 0; d.guardOutLong = false; popText(d.x, GROUND - d.y - 175, L('GUARD EMPTY', 'ガードゲージ0'), '255,150,150'); } // (an empty meter is not a stun: it stays at zero for 5 s, and the blow is still guarded)
+    if (!empty && d.guard <= 0) { d.guard = 0; d.guardOutT = guardOutFor(d); d.guardOutHits = 0; d.guardOutLong = false; popText(d.x, GROUND - d.y - 175, L('GUARD EMPTY', 'ガードゲージ0'), '255,150,150'); } // (an empty meter is not a stun: it stays at zero for 5 s, and the blow is still guarded)
     if (longBreak) {
-      d.guard = 0; setState(d, 'gbreak'); d.stun = GBREAK_STUN; d.vx = side * 3; d.move = null; d.guardOutLong = true; d.guardOutT = GUARD_OUT;
+      d.guard = 0; setState(d, 'gbreak'); d.stun = GBREAK_STUN; d.vx = side * 3; d.move = null; d.guardOutLong = true; d.guardOutT = guardOutFor(d);
       if (h.dmg) { d.hp = Math.max(1, d.hp - Math.round(h.dmg * 0.5)); d.flash = 7; } // (the blow that breaks the guard goes half through)
       popText(d.x, GROUND - d.y - 165, 'GUARD BREAK!', '255,120,130');
       sparks(cx, cy, 'big'); sfx('break');
@@ -641,7 +642,7 @@ function applyHit(a, d, h, side, hb, hu) {
   const meteorBounce = h.meteor && !d.mBounced && (d.y > 0 || d.juggle); // the meteor bounces someone in the air once per combo; otherwise it knocks down
   const nl = h.neutralLaunch && !juggling; // Fire Spout / Qi Geyser launch someone who isn't juggled yet
   if (d.state === 'gbreak' && !(d.guardOutT > 0)) d.guard = 50;
-  if (d.guardOutT > 0 && !d.guardOutLong && d.state !== 'gbreak' && ++d.guardOutHits > GUARD_OUT_HITS) { d.guardOutLong = true; d.guardOutT = GUARD_OUT; d.guardOutTrip = true; } // (a blow that lands on an empty guard meter counts like a guarded one: the 6th stuns for 5 s — see below)
+  if (d.guardOutT > 0 && !d.guardOutLong && d.state !== 'gbreak' && ++d.guardOutHits > GUARD_OUT_HITS) { d.guardOutLong = true; d.guardOutT = guardOutFor(d); d.guardOutTrip = true; } // (a blow that lands on an empty guard meter counts like a guarded one: the 6th stuns for 5 s — see below)
   d.combo = inCombo ? d.combo + 1 : 1;
   if (d.combo === 1) d.comboSerial = a.serial; // the move that started the combo
   const tech = h.tech || (h.proj && !h.juggle && !h.superHit), airTech = tech && juggling;

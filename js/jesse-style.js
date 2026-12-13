@@ -115,7 +115,7 @@ function jeFire(f, s) { // one of the move's bullets
   const mv = f.move, o2 = { y: s.y, vx: s.vx || 22, vy: s.vy, range: s.rg, life: s.life, dmg: s.dm, stun: s.st, bstun: s.bs, push: s.ps, gdrain: s.gd, low: !!s.low, kd: !!s.kd, launch: !!s.launch, launchVy: s.lv, jugVy: s.jv, big: !!s.big, lvl: s.lvl, bounce: s.bn, stunT: s.stT, stunKind: s.stK };
   if (s.x != null) o2.x = f.x + f.facing * s.x; if (s.yAdd) o2.y += f.y;
   { const tg = other(f); if (mv && (mv.normal || mv.inString) && f.y <= 0 && !mv.air && tg && tg.y > 12 && tg.state === 'knock' && tg.juggle && !s.low && s.vy == null) { let gap = Math.abs(tg.x - f.x), fr = 6; for (let k = 0; k < 3; k++) { fr = Math.max(6, Math.round((gap - 36) / (s.vx || 22))); gap = Math.abs(tg.x + (tg.vx || 0) * fr - f.x); } const ty = tg.y + tg.vy * fr - 0.5 * G * 0.62 * fr * fr; o2.vx = clamp((gap - 36) / fr, 7, s.vx || 22); o2.vy = clamp((ty + 70 - o2.y) / fr, -3, 11); o2.life = Math.max(o2.life || 0, fr + 10); } } // (against someone in the air — a jump attack, a dive: the shot is aimed at where they will be, slower when they are close, so her normals work as anti-airs)
-  shoot(f, o2); const p = projs[projs.length - 1]; if (p && p.owner === f) { if (s.r) p.r = s.r; if (s.hh) Object.assign(p.h, s.hh); }
+  shoot(f, o2); const p = projs[projs.length - 1]; if (p && p.owner === f) { { const ci = clashInfo(mv); if (ci && p.h) { p.cl = ci; p.h.clW = ci.w; p.h.clSu = ci.su; } } /* (a normal's shot can be negated by a normal: clash.js) */ if (s.r) p.r = s.r; if (s.hh) Object.assign(p.h, s.hh); }
   if (mv && mv.jFx) jeFx(f, mv.jFx);
 }
 function jeFx(f, kind) { // each blow its own effect on top of the muzzle flash
