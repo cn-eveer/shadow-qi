@@ -4,6 +4,14 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.16', date: '2026-12-13', notes: [
+    { g: '全員', items: [
+      '捨て身タックルをやめて、ガードダッシュに変更（↓+P+K）。',
+      '走っている間は無敵。攻撃判定はなく、ダメージもない。',
+      'ガードゲージの1/3を使う（MPは使わない）。',
+      'タックルから始まるコンボ見本を外した。',
+    ] },
+  ] },
   { v: '1.7.15', date: '2026-12-13', notes: [
     { g: 'テツ', items: [
       '昇拳は無敵をやめて、アーマーに変更。強い技には潰される（空中技と上段は除く）。',

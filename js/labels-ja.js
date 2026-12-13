@@ -670,7 +670,7 @@ Object.assign(LABEL_JA, {
   "Sheep Wool Counter": "羊毛返し", "Wool Parry stance": "羊毛受けの構え", "Ram Headbutt": "羊の頭突き", "Hoof Kick": "蹄蹴り", "Ram Toss": "羊投げ",
   "Tiger Thunder Ball": "虎雷球", "Tiger Thunder Ball hit 1": "虎雷球1", "Tiger Thunder Ball hit 2": "虎雷球2", "Tiger Thunder Ball hit 3": "虎雷球3",
   "Mouse Slide": "鼠滑り", "Rising Mouse Heel": "鼠昇り踵",
-  "Desperation Tackle": "捨て身タックル",
+  "Desperation Tackle": "捨て身タックル", "Guard Dash": "ガードダッシュ",
   "Rune Seal": "魔紋の封印", "Crystal Circle": "水晶の円環", "Far Rune Seal": "遠隔の魔紋封印", "Rune Eruption": "魔紋の突き上げ", "Crystal Fall": "水晶落とし", "Grab": "つかみ", "Crystal Smash": "クリスタルスマッシュ", "Shard Smash": "シャードスマッシュ",
   "Air Tap": "空中の一突き", "Prism Barrage": "プリズムバラージ", "Prism Shard": "プリズムの破片", "Prism Burst": "プリズムの爆発", "Desperate Staff Ram": "捨て身杖突き", "Staff Ram": "杖突き", "Gravity Field": "重力領域", "Power-up": "パワーアップ",
   "Sliding Staff Sweep": "滑り棍払い",

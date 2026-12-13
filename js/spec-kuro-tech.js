@@ -47,7 +47,7 @@
     jj('staff', { nm: 'Twin Butt Strike', h: { l: 'Butt Strike 2', h: 'high', su: 8, ac: 3, a: [46, 70, 90, 106], st: 8, dm: 26, cx: 'super' } }, { nm: 'Butt Smash', h: { l: 'Butt Smash', h: 'mid', su: 13, ac: 4, rc: 24, g: -12, ht: 'hit:kd', a: [50, 100, 60, 104], st: 12, dm: 60, cx: 'super' } }); }
 }
 // has armor from its first frame to the end of its hit, and launches on a hit
-const TACKLE_GUARD = 35; // (of the 100 guard meter)
+const TACKLE_GUARD = 100 / 3; // (of the 100 guard meter: a third) 1.7.16: the tackle is a dash only
 for (const k of ['ninja', 'brawler', 'staff']) { const r = SPEC_DATA[k].find(x => x.c === 'Punch + Kick'); if (!r) continue;
   r.nm = 'Desperation Tackle'; r.c = '↓ + Punch + Kick'; /* (↓ + P + K: P + K is the 1-bar power-up) */ delete r.z; r.hits = [{ l: 'Desperation Tackle', h: 'mid', su: 16, ac: 6, rc: 26, g: -14, ht: 'hit:launch', a: [20, 75, 40, 130], dm: 70, tr: 150, cx: null }]; }
 // the follow-ups: string hits out of a technique (pressed during it, or in the first frames of its recovery)

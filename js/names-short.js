@@ -225,6 +225,7 @@ const SHORT_NAMES = {
   "Back Swing (overhead)": ["Back Swing", "返し打ち"],
   "Desperation Tackle (35% guard meter)": ["Last Tackle", "窮地のタックル"],
   "Desperation Tackle": ["Tackle", "捨て身タックル"],
+  "Guard Dash": ["Guard Dash", "ガードダッシュ"],
   "Cloud Thrust": ["Gold Thrust", "金雲突き"],
   "Cloud Spin": ["Gold Spin", "金雲の旋回"],
   "Cloud Burst (power-up)": ["Cloud Aura", "金雲の気"],

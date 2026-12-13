@@ -196,7 +196,7 @@ function tanakaPunishRoute(f, o, dist, gap) {
   for (const d of DEMOS.salary || []) { if (!d.steps || !calls(d) || /^19\. Overtime|Avalanche|Express/.test(d.name) || d.taGated) continue;
     d.taGated = true; const ok = d.cpuOK; d.cpuNeed = 0; d.cpuOK = (f, k, dist) => (!!f.taMode || !(f.taCD > 0)) && !(f.kAwake > 0) && (!ok || ok(f, k, dist)); } }
 
-// ---------- Kuro's CPU: patient and defensive — he waits for a real opening instead of throwing blows, and answers a committed blow with the armored Desperation Tackle (a winning trade) ----------
+// ---------- Kuro's CPU: patient and defensive — he waits for a real opening instead of throwing blows, and answers a committed blow with the invincible Guard Dash (it slips the blow) ----------
 // (a real opening: they are reeling, down, recovering or landing, or still stuck in the recovery of a blow that missed / was guarded; anything else, he holds his ground)
 const kVuln = o => { const s = o.state; if (['hitstun', 'blockstun', 'knock', 'down', 'stunned', 'gbreak', 'recover', 'land'].includes(s)) return true; return s === 'attack' && !!o.move && o.move.startup < 900 && o.mf > o.move.startup + (o.move.active || 0) && busyLeft(o) >= 8; };
 const KURO_PASSIVE = true, KURO_TRADE = true;
