@@ -25,8 +25,8 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ← ← + K | Hare Spin | 18 | 1 | 5 | launch | 41 | -19 | 3 | 90 | high | AA inv | 8→70 / -15→25 |
 | Punch + Kick | Shadow Clone | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
 | ↓ + Punch + Kick | Last Tackle | 16 | 1 | 5 | launch | 55 | 0 | 22 | 71 | mid | A | -11→58 / 83→118 |
-| ← ← + Punch + Kick | Lv2 Horn Rush | 13 | 55 | 30 | launch | 71 | -20 | 65 | 246 | — | inv | 40→90 / 40→120 |
-| → → + Punch + Kick | Lv3 Beasts | 8 | 124 | 5 | launch | 141 | — | 125 | 391 | — | inv | 15→90 / 50→140 |
+| ← ← + Punch + Kick | Lv2 Horn Rush | 20 | 55 | 30 | launch | 71 | -20 | 65 | 246 | — | inv | 40→90 / 40→120 |
+| → → + Punch + Kick | Lv3 Beasts | 26 | 124 | 5 | launch | 141 | — | 125 | 391 | — | inv | 15→90 / 50→140 |
 | (in air) U | Monkey Fist | 4 | 10 | 4 | +10 | 27 | +2 | 20 | 29 | mid |  | 26→75 / 23→89 |
 | (in air) J | Rabbit Flying Kick | 4 | 12 | 4 | +10 | 28 | +2 | 20 | 29 | mid |  | -14→64 / 1→69 |
 | (in air) I | Bird Talon Slash | 5 | 8 | 4 | +12 | 24 | +5 | 18 | 50 | mid |  | 21→82 / 18→108 |
@@ -34,8 +34,8 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | (in air) ↓ + K | Bull Dive | 5 | 17 | 8 | launch | 1 | -18 | 1 | 50 | mid |  | -15→90 / -40→153 |
 | (in air) → → + I | Monkey Stoop Slash | 9 | 1 | 5 | launch | 16 | -15 | 20 | 85 | mid |  | -29→27 / 3→69 |
 | (in air) ← ← + K | Bird Wheel Kick | 12 | 18 | 23 | launch | 22 | -23 | 18 | 98 | mid |  | -14→41 / 36→94 |
-| (in air) ← ← + Punch + Kick | Lv2 Super: Rabbit-Snake-Mouse Dive (air) | 12 | 56 | 22 | launch | 59 | -18 | 60 | 245 | — | inv | 20→80 / 40→90 |
-| (in air) → → + Punch + Kick | Lv3 Super: Twelve Beasts Barrage (air) | 7 | 131 | 41 | launch | 164 | hit (unguarded) | — | 330 | low | inv | 15→90 / 50→140 |
+| (in air) ← ← + Punch + Kick | Lv2 Super: Rabbit-Snake-Mouse Dive (air) | 20 | 56 | 22 | launch | 59 | -18 | 60 | 245 | — | inv | 20→80 / 40→90 |
+| (in air) → → + Punch + Kick | Lv3 Super: Twelve Beasts Barrage (air) | 26 | 131 | 41 | launch | 164 | hit (unguarded) | — | 330 | low | inv | 15→90 / 50→140 |
 
 ## Tetsu
 
