@@ -11,7 +11,7 @@ const SPEC_COMBOS = {
   { type: 'Juggles', n: 'Dragon bounce → Rat Dash Kick → flurry', tier: 'Medium · strong', bars: '0', steps: [{ r: '→ → + K, J', h: 0 }, { r: '→ → + K, J', h: 1, k: 'string' }, { r: 'U, U, U', h: 0, k: 'juggle' }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Cancels', n: 'Dragon bounce → Bull Push', tier: 'Short · strong', bars: '0', steps: [{ r: '→ → + K, K', h: 0 }, { r: '→ → + K, K', h: 1, k: 'string' }] },
   { type: 'Cancels', n: 'Hound cross-through', tier: 'Short · strong', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I, I', h: 0, k: 'tcancel' }, { r: '→ → + I, I', h: 1, k: 'string' }] },
-  { type: 'Cancels', n: 'Bread and butter', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I', k: 'tcancel' }] },
+  { type: 'Cancels', n: 'Bread and butter', tier: 'Short · medium', bars: '0', ch: 'CH', dt: 3, steps: [{ r: 'I' }, { r: '→ → + I', k: 'tcancel' }] },
   { type: 'Cancels', n: 'Poke into slide', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '← ← + J', k: 'tcancel' }] },
   { type: 'Links', n: 'Thunder stun → heavy confirm', tier: 'Medium', bars: '0', steps: [{ r: '← ← + I' }, { r: 'I', k: 'juggle' }] },
   { type: 'Juggles', n: 'DP launcher (Tekken juggle)', tier: 'Medium', bars: '0', steps: [{ r: 'K' }, { r: '→ → + U', k: 'tcancel' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
@@ -21,7 +21,7 @@ const SPEC_COMBOS = {
   { type: 'Cancels', n: 'Cross-up punish', tier: 'Short · strong', bars: '2', steps: [{ r: 'I, I', h: 0 }, { r: 'I, I', h: 1, k: 'string' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
   { type: 'Juggles', n: 'Air chain: lights recover in the air', tier: 'Medium · long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) J', k: 'airchain' }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Juggles', n: 'Heavy air normal ends the chain (lands first)', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) I', k: 'airchain' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
-  { type: 'Counter', n: 'Counter-hit Horse Hoof Kick link', tier: 'Medium · strong', bars: '0', ch: 'CH', steps: [{ r: 'K' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
+  { type: 'Counter', n: 'Counter-hit Horse Hoof Kick link', tier: 'Medium · strong', bars: '0', ch: 'CH', dt: 3, steps: [{ r: 'K' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Juggles', n: 'Low launcher → uppercut juggle', tier: 'Long · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Counter', n: 'Sheep Wool Counter (parry) → Lv2', tier: 'Short · strong', bars: '2', steps: [{ r: '← ← + U' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
   { type: 'Juggles', n: 'Tackle launch → flurry', tier: 'Medium', bars: '0', steps: [{ r: '↓ + Punch + Kick' }, { r: 'U, U, U', h: 0, k: 'juggle' }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
@@ -135,7 +135,7 @@ function specDemo(key, c, i) {
   if (c.awk) { d.awake = true; d.ax = c.ax || 330; d.bx = c.bx || 520; }
   if (c.wall) { d.ax = 760; d.bx = 840; }
   if (c.ch) { d.vs = 'kappa'; d.dummy = { inp: { btn: 'hp', bf: true } }; /* (Kappa's Water Bubble: a slow throw to counter) */ if (c.ch === 'PC') d.ax = 425;
-    const r0 = rowOf(first), su = r0 && r0.hits[0].su; if (su > 16) { steps[0].when = 'start'; d.dummy = { seq: [[su - (key === 'staff' ? 3 : 7), { btn: 'hp' }]] }; } } // (Mei moves through her startup: they start a little later) // (a slow starter: it's out first and they attack into it)
+    const r0 = rowOf(first), su = r0 && r0.hits[0].su; if (su > 16) { steps[0].when = 'start'; d.dummy = { seq: [[c.dt != null ? c.dt : su - (key === 'staff' ? 3 : 7), { btn: 'hp' }]] }; } } // (Mei moves through her startup: they start a little later) // (a slow starter: it's out first and they attack into it)
   if (c.steps[0].jumpIn) { d.ax = 280; d.bx = 470; } // (1.7.1: the lower jump carries him less far across the floor)
   if (first === '← ← + U') { d.bx = 470; d.dummy = { seq: [10, 11, 12, 13, 14, 15, 16].map(t => [t, { btn: 'lp' }]) }; } // (the jab, pressed over a few frames: a single-frame press can land on a frame they can't act)
   if (first === '← → + U') { d.bx = 455; steps[1] = S(steps[1].key, 'punish', { ...steps[1].inp, reach: 70 }); } // (the blast pushes them out of reach: dash in, then the jab)

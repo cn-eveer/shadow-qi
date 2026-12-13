@@ -4,6 +4,13 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.14', date: '2026-12-13', notes: [
+    { g: 'クロの超必殺技', items: [
+      'コンボ中（相手が空中かのけぞり中）に出すLv2・Lv3は、速い出（Lv2は13F、Lv3は8F）に戻る。立っている相手には20F・26Fのまま。',
+      'Lv3の空中版をなくした。',
+      'クロのコンボ見本「基本コンボ」「カウンター馬蹄蹴りからつなぎ」が途中で切れる問題を直した（どちらもカウンターから始まる）。',
+    ] },
+  ] },
   { v: '1.7.13', date: '2026-12-13', notes: [
     { g: 'クロの超必殺技', items: [
       'Lv2・Lv3（空中も）の最初の一撃が出るまでを遅くした。Lv2は13F→20F、Lv3は8F→26F。',

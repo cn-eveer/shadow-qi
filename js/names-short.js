@@ -37,7 +37,6 @@ const SHORT_NAMES = {
   "Lv2 Super: Rabbit-Snake-Mouse Dive (air)": ["Lv2 Hare Dive", "兎蛇鼠落とし"],
   "Lv3: Twelve Beasts Barrage (3 bars)": ["Lv3 Beasts", "十二獣乱舞"],
   "Lv3 Super: Twelve Beasts Barrage": ["Lv3 Beasts", "十二獣乱舞"],
-  "Lv3 Super: Twelve Beasts Barrage (air)": ["Lv3 Beasts Air", "空中十二獣乱舞"],
   "Lv1 Super: Tiger-Dragon Fury": ["Dragon Fury", "虎龍乱舞"],
   "Rat Flurry": ["Rat Flurry", "鼠の連撃"],
   "Boar Rising Tusk": ["Tusk Combo", "猪の牙昇り"],

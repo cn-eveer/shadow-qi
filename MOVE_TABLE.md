@@ -35,7 +35,6 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | (in air) → → + I | Monkey Stoop Slash | 9 | 1 | 5 | launch | 16 | -15 | 20 | 85 | mid |  | -29→27 / 3→69 |
 | (in air) ← ← + K | Bird Wheel Kick | 12 | 18 | 23 | launch | 22 | -23 | 18 | 98 | mid |  | -14→41 / 36→94 |
 | (in air) ← ← + Punch + Kick | Lv2 Super: Rabbit-Snake-Mouse Dive (air) | 20 | 56 | 22 | launch | 59 | -18 | 60 | 245 | — | inv | 20→80 / 40→90 |
-| (in air) → → + Punch + Kick | Lv3 Super: Twelve Beasts Barrage (air) | 26 | 131 | 41 | launch | 164 | hit (unguarded) | — | 330 | low | inv | 15→90 / 50→140 |
 
 ## Tetsu
 
