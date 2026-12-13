@@ -1,0 +1,74 @@
+# Shadow ✕ Qi — rules for agents
+
+A 2D canvas fighting game that runs in the browser (`index.html`, `js/`, `css/style.css`, `tools/build-single.js`). Read this first, then `docs/TESTING.md` (readiness checks) and `docs/NEW-CHARACTER.md` (adding a fighter). The older design notes are `README.md`, `MOVE_TABLE.md` and `POSE_CONCEPT.md`.
+
+## 1. Working agreement with the owner
+
+- **Reply style:** short and concrete. Tables where they help. English in chat. Say what changed, what was measured, and what is NOT done. Never claim something is fixed without a measurement (see `docs/TESTING.md`).
+- **Think first, then act.** For a design request (a new move, a new fighter) first propose the table of numbers/commands and get a yes. For a bug, find the cause before editing. When the request is ambiguous, pick the safest default, say which one you chose, and carry on instead of blocking.
+- **Never merge into `main` until the owner explicitly says so.** `main` is the live game (GitHub Pages). Merge with `git merge --no-ff <branch>`. No pull request unless asked.
+- **After every finished deliverable, ask for the merge decision** as a question in its own final paragraph ("Do you want me to merge … into main?").
+- **Work on the branch the session names** (currently `claude/tamer`). Push with `git push -u origin <branch>`. Never force-push, never amend or rewrite a commit that is already pushed; to undo a pushed commit use `git revert`. A Stop hook expects everything to be committed and pushed.
+- **Commit trailers:** end every commit with the attribution lines the session's system reminder gives (`Co-Authored-By: …` and `Claude-Session: …`). Never write a model name or ID anywhere else (code, comments, release notes, PR text).
+- **Privacy:** never put the owner's name, e-mail or project details in anything sent to an outside service.
+- **Original content only:** characters, moves and names are original. Use other games only as a "feel" reference, never copy their names, moves or looks.
+- **Temp files** go in the session scratchpad, not in the repo or `/tmp`. Stop only processes you started. Long checks: run in the background and wait for the notification (no sleep loops).
+- **Delegating:** big self-contained builds can go to a sub-agent, but give it the full brief (this file + the request + the checks to pass) and verify its report; agents tend to confirm what they were told.
+
+## 2. Versions, release notes, build
+
+- The version lives in `index.html` (all `?v=x.y.z` strings) and `version.json`. Bump both with `sed`. **If the owner says "keep it the same version", do not bump** (players who already loaded it need a cache-bypassing reload to see the change; say so).
+- **Release notes** go in `js/updates.js`, constant `RELEASES`, newest first. Written in **Japanese**, plain player language, **concise** (the owner asked twice to shorten them): one short line per change, no technical terms, no frame-data essays. Strings end with commas. Verify: `node -e "new Function(require('fs').readFileSync('js/updates.js','utf8'))"`.
+- **Build the single-file test page:** `node tools/build-single.js` writes `shadow-qi-<version>.html` in the repo root (all js/css inlined). It must finish, and be committed, before publishing.
+- **Test artifact:** https://claude.ai/artifact/GbRUidBdaYmTupnryb4yCy . Republish with the Artifact tool using the new html as `file_path` and that `url`. If the tool refuses because "a newer version is live", read the diff: if the live page only lacks your newest edits, publish the same file again; otherwise merge the live changes in first.
+
+## 3. Roster and keys
+
+| key | name | key | name |
+|---|---|---|---|
+| ninja | Kuro | gunman | Jesse |
+| brawler | Tetsu | salary | Tanaka |
+| staff | Mei | alchemist | Hohen |
+| psychic | Lyra | kagu | Kagura |
+| paladin | Aldric | mirai | Mirai |
+| kappa | Kappa | tamer | Uru |
+| miles | Miles (マイル) | | |
+
+Buttons: U = light punch (`lp`), I = heavy punch (`hp`), J = low kick (`lk`), K = mid kick (`hk`), O = P+K (power-up), grab = U+I. Commands are written `→ → + I` (forward double-tap), `← ← + K`, `← → + U`, `↓ + I`, `(in air) …`. **New moves use only `→ →` and `← ←` (and `↓ +` variants), never `← →`** (owner preference, awkward to input).
+
+## 4. Game rules that are already decided (do not undo)
+
+Frames/hits (engine: `js/particles-rounds.js` `step()`, `js/state.js`, `js/hits.js`, `js/spec-engine.js`, `js/frame-171.js`):
+- Hit window: `f.mf > (mv.hitFrom ?? mv.startup)` and `f.mf <= startup + active`.
+- **Every damaging move is active ≥ 8F** (normals +7F, techniques +8F extension that is cut on contact; `MINACT = 8`). Only utility moves (traps, heals, parries, aegis/call) are exempt.
+- **Strings:** the 2nd+ hit comes `STR_QUICK = 2`F earlier; air techniques 1–3F earlier; a connected string has no gap.
+- **Dash/charge moves must land by about frame 26** even from 300 px (hold-dash / hold-leap in `spec-engine.js`); moves with their own longer start-up are the exception (heavy charge moves).
+- Advantage on guard is the TOTAL gap; where the guard minus is bigger than the recovery the attacker gets block-only lag (`techGuardLag` / `launcherGuardLag`); a whiff gets none.
+- Counter hit = the opponent is attacking and still in its start-up frames only.
+- Only Mei steers in the air. U/J never link into ↓+I. Walking back guards; back-step does not. Air ← ← + K: knockdown only (bounces in a juggle or on a counter).
+- Normals push the opponent away (`js/normal-push.js`).
+- **Guard meter** (`js/hits.js` constants): at zero it stays empty 10 s (`GUARD_OUT 600`), comes back at 50 % (`GUARD_REFILL`); while empty the **3rd** hit (`GUARD_OUT_HITS 2`) is a guard break: 10 s stun (`GBREAK_STUN 600`); **any one hit ends the stun** (the hit lands normally, then the meter is back at 50 %).
+- Training readout (`fdMeasure` wrapper in `js/new-style.js`) must show the real full active window and the real planned numbers at input time.
+- Phone layout lives in `js/menus.js` `layoutTouch`. Do not make horizontal-centring changes without a real-device measurement (one attempt was dropped); the covered-strip inset (`--insR`) is already in.
+
+## 5. Engineering rules (lessons learned)
+
+1. **Data first.** Moves are rows in `SPEC_DATA` (`NH`/`NS` helpers) with animation in `SPEC_CFG`/`POSES`. Change numbers in data, not with ad-hoc code, wherever possible.
+2. **A global engine change must be proven not to move other fighters.** Past breakages: a global "stall release" for dashes broke other fighters' combo samples (restricted to Uru by key); the min-active floor changed Hohen's close-range variant (fixed with `nearO`). Prefer per-character keys and wrappers; run the full comparison (`docs/TESTING.md`) after any shared change.
+3. **A fix is not a fix until measured** (frames, positions, damage, facing, meter). Screenshots prove visuals, numbers prove logic.
+4. **Visual = logical.** Drawn weapons/limbs must match the hit box (Mei's staff was drawn longer than its real reach; Uru's bird flew below its hitbox). When changing a hit box, change the drawing, and vice versa.
+5. **Fixed ranges.** No move may reach "infinitely": every dash/pass/rebound has a fixed travel distance, falls short when started too far away, and is capped at the stage edge. The drawn path must equal the hit path.
+6. **Facing:** after any move the fighter must face the opponent unless a real side switch happened. Test this for every move and for the CPU.
+7. **Resource cost:** a movement-only move must not cost meter unless that is the stated rule; check the meter before/after.
+8. **Do not trust one run of a flaky check.** Known non-deterministic items in `cstrict2`: Lyra "Max damage" (14 vs 15 hits), Kuro "Counter-hit Horse Hoof Kick link"; psychic/salary/mirai counts can shift between identical runs. Re-run before calling a regression.
+9. **Edit the real text.** Re-read the file before a scripted replace; assert the old string exists. Do not amend pushed commits (an accidental amend once forced a reset to the remote state).
+10. **Keep release notes and the in-game move list (EN + JA) in sync** with the data. Wrong numbers in the move list count as a bug.
+
+## 6. Before you start any task (checklist)
+
+1. `git status -sb`, confirm the branch and that it contains `main` (`git merge main` if behind).
+2. Read this file, then the files you will touch. Check how a similar existing fighter does it (Mirai/Kagura for data-driven, Uru for friends, Miles for movement/pass-through).
+3. Decide the measurements that will prove it works before writing code.
+4. Make the change small, isolated (new file or per-key wrapper), and load it the same way as its neighbours in `index.html`.
+5. Run the checks in `docs/TESTING.md`; fix; re-run.
+6. Release note line (Japanese, short), build, commit with trailers, push, republish the artifact, report with the measured numbers and anything not done, then ask about merging.
