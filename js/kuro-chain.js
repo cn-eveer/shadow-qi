@@ -46,3 +46,12 @@ const DECOY_COST = 20;
   const r = base.apply(this, arguments);
   if (tusk && mv.tuskDash === 1 && f.move === mv && f.state === 'attack') { if (mv.tuskN < 8 && Math.abs(o.x - f.x) > 70) { f.vx = f.facing * Math.min(14, Math.abs(o.x - f.x) - 70); mv.tuskN++; } else { mv.tuskDash = 2; f.vx = 0; } }
   return r; }; }
+
+/* ---- Supers end behind the opponent (1.7.22): when Lv3 (Twelve Beasts) or Lv2 (Vanish Barrage) has landed, Kuro finishes on the far side of the downed opponent and turns to face them (a mobility ending). ---- */
+const KURO_END_BEHIND = { kLv3: true, kLv2: true };
+{ const base = update; update = function (f, o, inp) { const mv = f && f.key === 'ninja' && f.state === 'attack' && f.move && KURO_END_BEHIND[f.move.id] ? f.move : null, hit = mv && f.hitConnected;
+  const r = base.apply(this, arguments);
+  if (mv && o && (f.move !== mv || f.state !== 'attack') && mv.endBehindDone !== true && f.hitConnected !== undefined && mv.hitSeen) { mv.endBehindDone = true;
+    if (['knock', 'down', 'hitstun', 'stunned'].includes(o.state) && Math.abs(o.x - f.x) < 260) { const dir = Math.sign(o.x - f.x) || f.facing; puff(f.x, 60); f.x = clamp(o.x + dir * 80, WALL_L, WALL_R); f.facing = Math.sign(o.x - f.x) || -dir; f.kDir = f.facing; f.vx = 0; puff(f.x, 60); } }
+  if (mv && hit) mv.hitSeen = true;
+  return r; }; }

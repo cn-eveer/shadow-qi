@@ -681,7 +681,7 @@ Object.assign(LABEL_JA, {
   "Horse Gallop Pass": "馬駆け抜け", "Horse Gallop Slash": "馬駆け斬り", "Horse Pass (cut lands from behind)": "馬抜け（背後から斬る）",
   "Sheep Somersault": "羊返し", "Sheep Somersault Heel (somersault)": "羊返しの踵（宙返り）",
   "Lv1 Super: Tiger-Dragon Fury": "Lv1超必殺技：虎龍乱舞", "Tiger-Dragon Fury": "虎龍乱舞", "Tiger Claw Palm": "虎爪掌", "Dragon Knee": "龍膝", "Tiger-Dragon Roar (power-up)": "虎龍咆哮（パワーアップ）",
-  "Lv2 Super: Ox-Bull-Dog Barrage": "Lv2超必殺技：牛牛犬連撃", "Ox-Bull-Dog Barrage": "牛牛犬連撃", "Ox Horn Thrust": "牛角突き", "Bull Charge": "牛突進撃", "Dog Fang 1": "犬牙1", "Dog Fang 2": "犬牙2", "Dog Howl finisher": "犬の遠吠え（締め）",
+  "Lv2 Super: Monkey-Rabbit-Tiger Vanish Barrage": "Lv2超必殺技：猿兎虎消影連撃", "Monkey-Rabbit-Tiger Vanish Barrage": "猿兎虎消影連撃", "Monkey Vanish Strike": "猿の消影打ち", "Monkey Chain Kick": "猿の連蹴り", "Rabbit Moon Kick": "兎の月蹴り", "Rabbit Moon Heel": "兎の月踵", "Tiger Roar finisher": "虎の咆哮（締め）",
   "Lv2 Super: Rabbit-Snake-Mouse Dive (air)": "Lv2超必殺技：兎蛇鼠落とし（空中）", "Rabbit-Snake-Mouse Dive (air)": "兎蛇鼠落とし（空中）", "Rabbit Dive Kick": "兎急降下蹴り", "Snake Coil Strike": "蛇巻き打ち", "Mouse Scurry Cut": "鼠走り斬り", "Mouse Gnaw finisher": "鼠かじり（締め）",
   "Lv3 Super: Twelve Beasts Barrage": "Lv3超必殺技：十二支乱舞", "Twelve Beasts Barrage": "十二支乱舞", "Lv3 Super: Twelve Beasts Barrage (air)": "Lv3超必殺技：十二支乱舞（空中）", "Twelve Beasts Barrage (air)": "十二支乱舞（空中）",
   "Ox Horn": "牛角", "Tiger Claw": "虎爪", "Rabbit Kick": "兎蹴り", "Dragon Fist": "龍拳", "Snake Fang": "蛇牙", "Horse Kick": "馬蹴り", "Monkey Strike": "猿打ち", "Bird Talon": "鳥爪", "Dog Bite": "犬噛み", "Boar Tusk finisher": "猪牙（締め）",

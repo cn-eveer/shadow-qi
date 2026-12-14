@@ -4,6 +4,12 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.23', date: '2026-12-14', notes: [
+    { g: 'クロ', items: [
+      'Lv2を「猿兎虎消影連撃」に変更。',
+      'Lv2・Lv3は当たると相手の背後に出る。そのぶんダメージは少し下がった。',
+    ] },
+  ] },
   { v: '1.7.22', date: '2026-12-14', notes: [
     { g: 'クロ', items: [
       '猪牙嵐：当たった／ガードされた後に前へ2回入力で踏み込める。',
