@@ -29,11 +29,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Dog Kunai Slash<small>High. 22F · −8 guarded · +4 on hit.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Ox Stampede Kick<small>Mid. 24F · −4 guarded · +6 on hit.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Dragon Drop Kick<small>Overhead. 22–40F · −12 guarded · knocks them down.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Sheep Wool Counter<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with an unblockable blow (ram toss) that knocks down.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Sheep Wool Decoy<small>Costs 20% guard (not usable below that or while the guard is empty). A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike (not a projectile) swaps Kuro to behind the attacker, who is answered with an unblockable blow (ram toss, 30) that knocks down.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Tiger Thunder Ball<small>Mid. 19F · travels 350 px · +2 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Mouse Slide<small>Low. 22F · −20 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Rabbit Back-flip Kick<span class="tg aa">Anti-air</span><small>High. 25F · −10 guarded · knocks them down. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr class="super"><td>Lv1: Shadow Clone (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. His next 5 techniques are each followed by his shadow, which repeats the attack a moment later for a second hit (half damage).</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr class="super"><td>Lv1: Beast Chain (1 bar)<small>Power-up. The gathering is unguarded (36F): a hit stops it. For 8 s, a technique that hits or is guarded can be cancelled into a technique of a different animal (never on a whiff, never the same animal twice, at most 4 links). Each link costs 8% guard and takes 10% more off the damage.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Ox-Bull-Dog Barrage (2 bars)<small>5 hits. 20F (13F in a combo) · −20 guarded · knockdown (a wall splat near a wall). Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
@@ -95,11 +95,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>犬クナイ斬り<small>上段。22F・ガード−8・ヒット+4。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>牛突蹴り<small>中段。24F・ガード−4・ヒット+6。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>龍落とし<small>頭上段。22–40F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>羊毛返し<small>4F目から29F間の当て身。上段・中段・下段を取り、取るとガード不能の一撃（羊投げ）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>羊毛の身代わり<small>ガードゲージ20%を使う（それ未満・ガード切れ中は出せない）。4F目から29F間の当て身。上段・中段・下段を取る。飛び道具以外を取ると相手の背後へ入れ替わり、ガード不能の一撃（羊投げ・30）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>虎雷球<small>中段。19F・飛距離350px・ガード+2・ヒット：気絶。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>鼠滑り<small>下段。22F・ガード−20・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>兎宙返り蹴り<span class="tg aa">対空</span><small>上段。25F・ガード−10・ヒット：ダウン。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr class="super"><td>Lv1：影分身の術（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。次の必殺技5回に影が付き、少し遅れて同じ攻撃でもう一度当たる（半分の威力）。</small></td><td class="cmd">パンチ + キック</td></tr>
+          <tr class="super"><td>Lv1：十二獣連（1ゲージ）<small>パワーアップ。気を溜める間は無防備（36F）で、攻撃を受けると止まる。8秒間、必殺技が当たった／ガードされた時に、別の獣の必殺技へキャンセルできる（空振りは不可・同じ獣の連続は不可・最大4回）。1回ごとにガード8%を使い、ダメージが10%ずつ下がる。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2：牛牛犬連撃（2ゲージ）<small>5ヒット。20F（コンボ中は13F）・ガード−20・ヒット：ダウン（壁際なら壁張り付き）。 発生から持続まで無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>

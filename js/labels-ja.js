@@ -667,7 +667,7 @@ Object.assign(LABEL_JA, {
   "Dog Kunai Slash": "犬クナイ斬り", "Hound Draw Cut": "犬の抜き斬り", "Hound Return Cut": "犬の返し斬り",
   "Ox Stampede Kick": "牛突蹴り", "Ox Stampede 1": "牛突蹴り1", "Ox Stampede 2": "牛突蹴り2",
   "Dragon Drop Kick": "龍落とし", "Dragon Drop Kick (dive)": "龍落とし（急降下）", "Dragon Landing Stomp": "龍の着地踏み",
-  "Sheep Wool Counter": "羊毛返し", "Wool Parry stance": "羊毛受けの構え", "Ram Headbutt": "羊の頭突き", "Hoof Kick": "蹄蹴り", "Ram Toss": "羊投げ",
+  "Sheep Wool Decoy": "羊毛の身代わり", "Sheep Wool Counter": "羊毛返し", "Wool Parry stance": "羊毛受けの構え", "Ram Headbutt": "羊の頭突き", "Hoof Kick": "蹄蹴り", "Ram Toss": "羊投げ",
   "Tiger Thunder Ball": "虎雷球", "Tiger Thunder Ball hit 1": "虎雷球1", "Tiger Thunder Ball hit 2": "虎雷球2", "Tiger Thunder Ball hit 3": "虎雷球3",
   "Mouse Slide": "鼠滑り", "Rising Mouse Heel": "鼠昇り踵",
   "Desperation Tackle": "捨て身タックル", "Guard Dash": "ガードダッシュ",

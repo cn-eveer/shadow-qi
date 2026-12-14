@@ -20,7 +20,7 @@
   one('→ → + I', 0, { ht: 4 }); // (leaves them standing: I goes on through them)
   one('→ → + K', 0, { ht: 'hit:bounce' });
   one('← ← + I'); one('← ← + J'); one('← ← + K');
-  { const r = by('← ← + U'); if (r && r.hits.length > 2) { const H = r.hits, last = H[H.length - 1]; r.hits = [H[0], { ...last, su: H[1].su, l: 'Ram Toss', dm: 70 }]; } } // (the parry, then one counter: the Ram Toss)
+  { const r = by('← ← + U'); if (r && r.hits.length > 2) { const H = r.hits, last = H[H.length - 1]; r.hits = [H[0], { ...last, su: H[1].su, l: 'Ram Toss', dm: 40 }]; } } // (the parry, then one counter: the Ram Toss)
   { const r = by('→ → + J'); if (r) r.hits = [{ l: 'Ox Stampede Kick', h: 'mid', su: 24, ac: 6, rc: 16, g: -4, ht: 6, a: [40, 88, 60, 118], dm: 55, tr: 300 }]; }
 }
 // Tetsu's strings (on request: the page gives him only U, I and K, K): three more, built like the page's strings (the first hit is the normal itself)

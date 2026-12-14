@@ -22,7 +22,7 @@ const SPEC_COMBOS = {
   { type: 'Juggles', n: 'Heavy air normal ends the chain (lands first)', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) I', k: 'airchain' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Counter', n: 'Counter-hit Horse Hoof Kick link', tier: 'Medium · strong', bars: '0', ch: 'CH', dt: 3, steps: [{ r: 'K' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Juggles', n: 'Low launcher → uppercut juggle', tier: 'Long · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
-  { type: 'Counter', n: 'Sheep Wool Counter (parry) → Lv2', tier: 'Short · strong', bars: '2', steps: [{ r: '← ← + U' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
+  { type: 'Counter', n: 'Sheep Wool Decoy (parry) → Lv2', tier: 'Short · strong', bars: '2', steps: [{ r: '← ← + U' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
 ],
   brawler: [ // Tetsu: strong normals and strings, armor approaches, the tackle, Rising Fist juggles
   { type: 'Links', n: 'Counter-hit Palm into jab', tier: 'Short · medium', bars: '0', ch: 'CH', steps: [{ r: 'I' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }] },
@@ -75,7 +75,7 @@ const SPEC_COMBO_JA = {
   'Uppercut launcher → air slash': 'アッパー打ち上げ→空中斬り', 'Dragon follow-up (Tiger-Dragon Fury on)': '龍落としの追撃（虎龍乱舞中）', 'DP into Lv3': '昇り技からLv3',
   'Long 2-bar finisher': '2ゲージの長いコンボ', 'Wall carry (near the wall)': '壁際運び', 'Air chain: lights recover in the air': '空中連携：弱攻撃は空中で戻る',
   'Heavy air normal ends the chain (lands first)': '空中強攻撃で連携終了（先に着地）', 'Counter-hit Horse Hoof Kick link': 'カウンター馬蹄蹴りからつなぎ',
-  'Low launcher → uppercut juggle': '下段打ち上げ→アッパーコンボ', 'Sheep Wool Counter (parry) → Lv2': '羊毛返し（当て身）→Lv2',
+  'Low launcher → uppercut juggle': '下段打ち上げ→アッパーコンボ', 'Sheep Wool Decoy (parry) → Lv2': '羊毛の身代わり（当て身）→Lv2',
   'Palm into Qi Wave': '気掌から気功波', 'Axe Combo punish': '踵落とし連撃で反撃', 'Rising Fist juggle': '昇拳コンボ', 'Rising Fist air chain': '昇拳から空中連携',
   'Meteor Fist into Lv3': '流星拳からLv3', 'Super Saiyan follow-up (Qi Burst on)': '鉄山靠の追撃（超気中）', 'Counter-hit Axe Kick link': 'カウンター踵落としからつなぎ',
   'Low launcher → Rising Fist': '下段打ち上げ→昇拳', 'Push Parry → Lv2': '押し受け→Lv2', 'Axe Kick into Drive Palm': '踵落としから気功ドライブ掌',

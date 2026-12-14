@@ -8,7 +8,7 @@
 const SPEC_CFG = {
   // ---------------- Kuro (ninja): the zodiac ninja, ninjutsu kamae ----------------
   ninja: {
-    idle: 'kuIdle', crouch: 'kuCrouch', aura: '170,110,255', power: ['SHADOW CLONE', '影分身の術'],
+    idle: 'kuIdle', crouch: 'kuCrouch', aura: '170,110,255', power: ['BEAST CHAIN', '十二獣連'],
     normals: { U: { pose: 'kU', wind: 'kuCoil' }, J: { pose: 'kJ', wind: 'kuCoilK' }, I: { pose: 'kI', wind: 'kuCoil' }, K: { pose: 'kK', wind: 'kuCoilK' },
       dU: { pose: 'kdU', wind: 'kuCoilLow' }, dJ: { pose: 'kdJ', wind: 'kuCoilLow' }, dI: { pose: 'kdI', wind: 'kuCoilLow' }, dK: { pose: 'kdK', wind: 'kuCoilLow' } },
     air: { p0: { pose: 'kap0G', poseA: 'kap0A', wind: 'kuAjC' }, k0: { pose: 'kak0G', poseA: 'kak0A', wind: 'kuAkC' }, p1: { pose: 'kap1G', poseA: 'kap1A', wind: 'kuAhW' }, k1: { pose: 'kak1G', poseA: 'kak1A', wind: 'kuAeW' } },

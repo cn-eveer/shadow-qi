@@ -348,22 +348,22 @@ function kuroOld(mv, id) {
 // P + K: the 1-bar power-up (Kuro: Shadow Clone, Tetsu: Super Saiyan, Mei: Golden Cloud) — a long, unguarded gathering of qi, then 10 s of
 // techniques starting 25% faster and staying out 2 frames longer
 const SPEC_POWER_POSE = { ninja: 'kuCoil', brawler: 'tsGath', staff: 'staffWhirl' };
-function specPowerMove() {
-  return { id: 'specPower', label: 'Power-up', kPower: true, kSpec: true, startup: 56, active: 0, recovery: 14, hitbox: null, dmg: 0, selfMove: true, noPush: false, antiDone: true, fmDone: true, framesDone: true,
-    poseFn(f, mf) { const P = POSES[SPEC_POWER_POSE[f.key]] || POSES.idle, R = POSES[(SPEC_CFG[f.key] || {}).idle] || POSES.idle; const C = POSES[(SPEC_CFG[f.key] || {}).crouch] || POSES.crouch || P; return mf <= 18 ? lerpPose(f.prevPose || R, C, ease(Math.min(1, mf / 10))) : mf <= 48 ? lerpPose(C, P, ease(Math.min(1, (mf - 18) / 12))) : lerpPose(P, R, ease(Math.min(1, (mf - 48) / 18))); },
+function specPowerMove(S = 56, B = 48) { const k = B / 48; // (S: the start-up, B: the frame the power bursts out; Kuro's is shorter)
+  return { id: 'specPower', label: 'Power-up', kPower: true, kSpec: true, startup: S, active: 0, recovery: 14, hitbox: null, dmg: 0, selfMove: true, noPush: false, antiDone: true, fmDone: true, framesDone: true,
+    poseFn(f, mf) { const P = POSES[SPEC_POWER_POSE[f.key]] || POSES.idle, R = POSES[(SPEC_CFG[f.key] || {}).idle] || POSES.idle; const C = POSES[(SPEC_CFG[f.key] || {}).crouch] || POSES.crouch || P; return mf <= 18 * k ? lerpPose(f.prevPose || R, C, ease(Math.min(1, mf / (10 * k)))) : mf <= B ? lerpPose(C, P, ease(Math.min(1, (mf - 18 * k) / (12 * k)))) : lerpPose(P, R, ease(Math.min(1, (mf - B) / 18))); },
     onFrame(f, o, mf) { f.vx = 0; // (no invincibility: the gathering is long, and a hit stops it)
       if (mf === 1) { sfx('charge'); game.shake = Math.max(game.shake, 3); }
-      if (mf > 1 && mf < 48 && mf % 2 === 0) gatherFX(f);
-      if (mf === 48) { const C = SPEC_CFG[f.key] || {}; specPowerOn(f); specPowerBurst(f); popText(f.x, GROUND - 200, L(...(C.power || ['POWER-UP', 'パワーアップ'])), C.aura || '200,150,255'); sfx('super'); game.shake = Math.max(game.shake, 8);
+      if (mf > 1 && mf < B && mf % 2 === 0) gatherFX(f);
+      if (mf === B) { const C = SPEC_CFG[f.key] || {}; specPowerOn(f); specPowerBurst(f); popText(f.x, GROUND - 200, L(...(C.power || ['POWER-UP', 'パワーアップ'])), C.aura || '200,150,255'); sfx('super'); game.shake = Math.max(game.shake, 8);
         for (let i = 0; i < 18; i++) { const an = i / 18 * Math.PI * 2; parts.push({ type: 'aura', x: f.x + Math.cos(an) * 20, y: GROUND - f.y - 70 + Math.sin(an) * 40, vx: Math.cos(an) * 3, vy: Math.sin(an) * 3 - 1, life: 22, max: 22, r: rnd(4, 7), col: C.aura || '200,150,255' }); }
         parts.push({ type: 'ering', x: f.x, y: GROUND - f.y - 70, r: 10, vr: 12, life: 18, max: 18, col: C.aura || '200,150,255' }); } } };
 }
 // each fighter's own power-up (on request): Kuro — his next 5 techniques are each followed by his shadow, which strikes again a moment later;
 // Tetsu — armor on every attack for 5 s; Mei — her staff reaches further for 10 s
-const SPEC_POWER = { ninja: { t: 600 }, brawler: { t: 600 }, staff: { t: 600, reach: 50 } }, KSHADOW_DELAY = 5;
+const SPEC_POWER = { ninja: { t: 480 }, brawler: { t: 600 }, staff: { t: 600, reach: 50 } }, KSHADOW_DELAY = 5;
 function specPowerBurst(f) { // each one's own burst: Kuro's shadow steps out of him, Tetsu stamps a shockwave through the floor, Mei's golden cloud swirls round her
   const X = f.x, Y = GROUND - f.y;
-  if (f.key === 'ninja') { puff(X, 60); puff(X - f.facing * 30, 60); f.kShadowTrail = Array.from({ length: KSHADOW_DELAY + 1 }, () => ({ x: X - f.facing * 8, y: f.y, pose: { ...f.pose }, hu: f.hipUp })); sfx('clone'); }
+  if (f.key === 'ninja') { puff(X, 60); puff(X - f.facing * 30, 60); if (KURO_ECHO) f.kShadowTrail = Array.from({ length: KSHADOW_DELAY + 1 }, () => ({ x: X - f.facing * 8, y: f.y, pose: { ...f.pose }, hu: f.hipUp })); sfx('clone'); }
   if (f.key === 'brawler') { dustAt(X, true); dustAt(X + 40, true); dustAt(X - 40, true); for (const r of [8, 4]) parts.push({ type: 'ering', x: X, y: GROUND, r, vr: r + 6, life: 22, max: 22, col: '255,215,90' }); game.shake = Math.max(game.shake, 12); sfx('hitH'); }
   if (f.key === 'staff') for (let i = 0; i < 16; i++) { const an = i / 16 * Math.PI * 2; parts.push({ type: 'smoke', x: X + Math.cos(an) * 50, y: Y - 20 + Math.sin(an) * 14, vx: -Math.sin(an) * 2, vy: -0.6, r: rnd(8, 13), vr: 0.3, life: 28, max: 28, col: '255,236,180' }); }
 }
@@ -372,9 +372,10 @@ function specPowerOn(f) { const P = SPEC_POWER[f.key] || { t: KAWAKE }; f.kAwake
 // repeats his every move and has a hit box of its own: the box of that frame of the technique, put where the double is. It lands (or is guarded, or misses) on its own — whether or not
 // the real blow did — at half damage. When the real blow has already landed or been guarded, the double's is just an extra hit: it never launches, bounces, lifts or knocks down and it
 // leaves the juggle as the real hit left it; when the real blow missed and the double's connects, it is a real hit.
+const KURO_ECHO = false; // 1.7.17: the double's echo is retired — Kuro's power-up is now the Beast Chain (js/kuro-chain.js)
 const KCLONE_DX = 46; // (how far in front of his own position the double stands)
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
-  if (f.key === 'ninja' && isSpec(f) && f.kAwake > 0 && f.move && f.state === 'attack' && !f.move.super && !f.move.kPower && !f.move.grab && !f.move.kGrab && !f.move.kuroParry && f.move.id !== 'kuroParry') { f.move.kShadow = true; (f.kcs = f.kcs || []).push({ mv: f.move, snaps: [], hitCount: 0, lastHitMf: -99, hc: false }); } // (each attack has its own double: they overlap when the next one starts before the last one's double is through)
+  if (KURO_ECHO && f.key === 'ninja' && isSpec(f) && f.kAwake > 0 && f.move && f.state === 'attack' && !f.move.super && !f.move.kPower && !f.move.grab && !f.move.kGrab && !f.move.kuroParry && f.move.id !== 'kuroParry') { f.move.kShadow = true; (f.kcs = f.kcs || []).push({ mv: f.move, snaps: [], hitCount: 0, lastHitMf: -99, hc: false }); } // (each attack has its own double: they overlap when the next one starts before the last one's double is through)
   return r; }; }
 function kuroCloneStrike(f, o, s, kc) { // the double's blow this frame: f's own attack fields are swapped for the double's, the real hit test runs, and everything is put back
   const keep = { x: f.x, y: f.y, animDX: f.animDX, facing: f.facing, pose: f.pose, hipUp: f.hipUp, mf: f.mf, move: f.move, state: f.state, hitCount: f.hitCount, lastHitMf: f.lastHitMf, hitConnected: f.hitConnected, lastResult: f.lastResult, vx: f.vx, vy: f.vy, hidden: f.hidden };
@@ -406,7 +407,7 @@ function kuroCloneStrike(f, o, s, kc) { // the double's blow this frame: f's own
       const s = kc.snaps.length > KSHADOW_DELAY ? kc.snaps[0] : null;
       if (s && s.mf != null && o && !o.ko && o.state !== 'down' && o.state !== 'getup' && o.state !== 'ko') kuroCloneStrike(f, o, s, kc);
       return att || kc.snaps.some(q => q.mf != null); });
-    const on = f.kAwake > 0 || (f.kcs && f.kcs.length);
+    const on = KURO_ECHO && (f.kAwake > 0 || (f.kcs && f.kcs.length));
     if (on) { (f.kShadowTrail = f.kShadowTrail || []).push({ x: f.x + (f.animDX || 0) - f.facing * 8, y: f.y, pose: { ...f.pose }, hu: f.hipUp }); if (f.kShadowTrail.length > KSHADOW_DELAY + 1) f.kShadowTrail.shift(); }
     else if (f.kShadowTrail && f.kShadowTrail.length) { f.kShadowTrail.shift(); if (!f.kShadowTrail.length) f.kShadowTrail = null; }
     } // (the power-up simply runs out after its 10 s)
@@ -426,6 +427,7 @@ const kuroDoubleReach = f => 0;
 // (a sequence built for the fighter who does it: specialMove doesn't know who, so startMove rebuilds it for him)
 { const base = startMove; startMove = function (f, mv) {
   if (isSpec(f) && mv && mv.kSeq && !mv.kFor) { const m2 = kuroSeq(mv.id, f); m2.kFor = true; arguments[1] = mv = m2; }
+  if (isSpec(f) && f.key === 'ninja' && mv && mv.kPower && !mv.kFor) { const m2 = specPowerMove(36, 30); m2.kFor = true; arguments[1] = mv = m2; } // (Kuro's gathering: 36F, not 56F)
   const meter0 = f.meter, r = base.apply(this, arguments), pre0 = f.pre;
   if (isSpec(f) && mv && f.move === mv) {
     if (f.key === 'ninja' && KURO_FOLLOW[mv.id]) { mv.chain = { ...KURO_FOLLOW[mv.id] }; mv.chainLate = 10; } // (a technique's follow-ups: pressed through it or early in its recovery)

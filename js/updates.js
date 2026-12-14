@@ -4,6 +4,14 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.17', date: '2026-12-14', notes: [
+    { g: 'クロ', items: [
+      'パワーアップを「十二獣連」に変更（影分身はなくなった）。',
+      '8秒間、必殺技が当たる／ガードされると、別の獣の必殺技へつなげられる（最大4回）。',
+      'つなぐたびにガード8%を使い、ダメージが少しずつ下がる。',
+      '羊毛返しを「羊毛の身代わり」に変更。ガード20%を使い、取ると相手の背後へ入れ替わる。羊投げは30ダメージ。',
+    ] },
+  ] },
   { v: '1.7.16', date: '2026-12-13', notes: [
     { g: '全員', items: [
       '捨て身タックルをやめて、ガードダッシュに変更（↓+P+K）。',
