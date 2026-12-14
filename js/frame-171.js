@@ -148,9 +148,10 @@ const F171 = (() => {
   if (m && m.id === 'teleKick' && f.key === 'ninja' && !m.f171hi) { m.f171hi = true; // 1.7.1: Kuro's → → + K Dragon Drop Kick (Sky Drop Kick): he appears much higher and comes down slower, the kick active as he passes their head
     const T1 = Math.max(24, (m.startup || 22) + (m.active || 11) + 6); // (fixed at the start: a hit shortens the active frames, not the fall)
     m.onFrame = function (f, o, mf) { f.vx = 0;
+      if (mf === 1) m.farStart = Math.abs(o.x - f.x) >= 302.4; // (1.7.27: the −12 is decided by the gap at the input: 300 px; the first frame steps him back 5 px, hence 302.4)
       if (mf === 6) { f.hidden = true; f.invul = 10; puff(f.x, 60); sfx('vanish'); }
       if (mf === 10) { const side = Math.sign(o.x - f.x) || f.facing, up = o.y > 30 || (o.state === 'knock' && o.juggle); f.move.limbUp = up ? 18 : 6;
-        if (f.key === 'ninja' && f.move.f171t && f.move.f171t.blk != null) f.move.blockAdv = f.move.advBlock = Math.abs(o.x - f.x) >= 300 ? -12 : f.move.f171t.blk; // (1.7.21: a long-range read is paid better: −12 on guard from 300 px or more, −19 closer)
+        if (f.key === 'ninja' && f.move.f171t && f.move.f171t.blk != null) f.move.blockAdv = f.move.advBlock = f.move.farStart ? -12 : f.move.f171t.blk; // (1.7.21: a long-range read is paid better: −12 on guard from 300 px or more, −19 closer)
         f.tele = up ? { x1: clamp(o.x - side * 30, WALL_L, WALL_R), x2: clamp(o.x + side * 55, WALL_L, WALL_R), h: CEILING - 20 } : { x1: clamp(o.x - side * 105, WALL_L, WALL_R), x2: clamp(o.x - side * 25, WALL_L, WALL_R), h: 235 };
         f.x = f.tele.x1; f.y = f.tele.h; f.facing = side; f.hidden = false; f.invul = 0; puff(f.x, f.y + 60); }
       if (f.tele && mf > 10 && mf < T1) { const e = Math.max(0, (mf - 13) / (T1 - 13)); f.x = lerp(f.tele.x1, f.tele.x2, e); f.y = f.tele.h * (1 - e) + Math.sin((mf - 10) * 0.5) * (e < 0.01 ? 3 : 0); }

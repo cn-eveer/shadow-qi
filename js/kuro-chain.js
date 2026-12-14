@@ -55,3 +55,11 @@ const KURO_END_BEHIND = { kLv3: true, kLv2: true };
     if (['knock', 'down', 'hitstun', 'stunned'].includes(o.state) && Math.abs(o.x - f.x) < 260) { const dir = Math.sign(o.x - f.x) || f.facing; puff(f.x, 60); f.x = clamp(o.x + dir * 80, WALL_L, WALL_R); f.facing = Math.sign(o.x - f.x) || -dir; f.kDir = f.facing; f.vx = 0; puff(f.x, 60); } }
   if (mv && hit) mv.hitSeen = true;
   return r; }; }
+
+/* ---- Lv2 Vanish Barrage (1.7.27): he strikes from three sides. After the 2nd hit (monkey) he vanishes to the far side for the rabbit pair; after the 4th he is back in front for the tiger finisher. Only on a hit: against a guard he stays in front (no free cross-up on a block). ---- */
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments), m = f && f.key === 'ninja' && f.state === 'attack' ? f.move : null;
+  if (m && m.id === 'kLv2' && !m.sidesSet) { m.sidesSet = true; const of0 = m.onFrame;
+    m.onFrame = function (fr, o, mf) { if (of0) of0.apply(this, arguments); const c = fr.hitCount;
+      if (o && fr.hitConnected && c !== m.sideC) { m.sideC = c;
+        if ((c === 2 || c === 4) && o.state !== 'blockstun' && o.state !== 'guard') { const dir = Math.sign(o.x - fr.x) || fr.facing; puff(fr.x, 60); fr.x = clamp(o.x + dir * 70, WALL_L, WALL_R); fr.facing = Math.sign(o.x - fr.x) || -dir; fr.kDir = fr.facing; m.kDir = fr.facing; puff(fr.x, 60); sfx('vanish'); } } }; }
+  return r; }; }
