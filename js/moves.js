@@ -148,24 +148,25 @@ function specialMoveBase(id) {
     case 'counterVanish': return { id, label: 'Counter Vanish', startup: 4, active: 1, recovery: 8, wind: 'crouch', pose: 'crouch', noGrace: true, antiDone: true,
       hitbox: null, dmg: 0, // no strike and no stun: he only reappears behind them, and is free to act a moment later
       poseFn(f, mf) { return lerpPose(POSES.crouch, POSES.idle, Math.min(1, mf / 8)); } };
-    case 'swordSlash': return { id, label: 'Iai Slash', startup: 16, active: 12, recovery: 26, blockAdv: -20, /* (−18 measured: it cuts through) */ cpLaunch: true, launchVy: 13, wind: 'iaiStance', pose: 'iaiDash', sword: true, iai: true, slow: true, selfMove: true, noPush: true,
+    case 'swordSlash': return { id, label: 'Dog Cross Fang', startup: 18, hitFrom: 18, active: 12, recovery: 24, blockAdv: -20, /* (−18 measured: it cuts through) */ cpLaunch: true, launchVy: 13, wind: 'iaiStance', pose: 'iaiDash', sword: true, iai: true, slow: true, selfMove: true, noPush: true,
       bodyHurt: true, // (fitted to his actual silhouette through the dash)
-      hitbox: [-5,80,35,115], dmg: 80, stun: 20, bstun: 12, push: 0, slash: true, type: 'mid', hitstop: 12, gdrain: 20, // (the blade's own reach, longer and thinner — iaiSweepBox covers the 32 px/frame dash so it still can't pass through someone)
+      hitbox: [-5,80,35,115], dmg: 60, stun: 20, bstun: 12, push: 0, slash: true, type: 'mid', hitstop: 12, gdrain: 20, // (the blade's own reach, longer and thinner — iaiSweepBox covers the 32 px/frame dash so it still can't pass through someone)
       limbJoint: 'h1', limbReach: 65, limbBack: 10, limbUp: 22, limbDown: 22, // (the box travels with the sword hand; iaiSweepBox still unions it with last frame's)
       poseFn(f, mf) {
-        if (mf <= 16) return lerpPose(f.prevPose, POSES.iaiStance, Math.min(1, mf / 6));
-        if (mf <= 24) return POSES.iaiDash;
-        return mf <= 40 ? POSES.iaiEnd : lerpPose(POSES.iaiEnd, POSES.idle, Math.min(1, (mf - 40) / 10));
+        if (mf <= 18) return lerpPose(f.prevPose, POSES.iaiStance, Math.min(1, mf / 6));
+        if (mf <= 26) return POSES.iaiDash;
+        return mf <= 42 ? POSES.iaiEnd : lerpPose(POSES.iaiEnd, POSES.idle, Math.min(1, (mf - 42) / 10));
       },
       onFrame(f, o, mf) {
-        if (mf === 16) { f.iaiX0 = f.x; f.iaiDir = Math.sign(o.x - f.x) || f.facing; sfx('slash'); }
-        if (mf > 16 && mf <= 24) {
-          f.vx = f.iaiDir * 22;
+        if (mf === 18) { f.iaiX0 = f.x; f.iaiDir = Math.sign(o.x - f.x) || f.facing; sfx('slash'); }
+        if (mf > 18 && mf <= 26) {
+          f.vx = 0; f.x = clamp(f.x + f.iaiDir * 22, WALL_L, WALL_R); // (moved directly: the run goes THROUGH them, hit or not — a hit's push-back no longer eats it)
           const past = Math.sign(f.x - o.x) === f.iaiDir && Math.abs(f.x - o.x) > 70;
           parts.push({ type: 'streak', x: 0, x0: f.iaiX0, x1: f.x + f.vx, y: GROUND - 100 * f.ch.scale, life: 18, max: 18 });
-          if (past || f.x <= WALL_L + 1 || f.x >= WALL_R - 1) { f.vx = 0; f.mf = 24; }
-        } else if (mf > 24) f.vx = 0;
-        if (mf === 45) sfx('sheath');
+          if (past || f.x <= WALL_L + 1 || f.x >= WALL_R - 1) { f.vx = 0; f.mf = 26; }
+        } else if (mf > 26) f.vx = 0;
+        if (mf === 27) f.facing = Math.sign(o.x - f.x) || f.facing; // (the dash carries him through them: he turns back to face them once it ends — the cross-up)
+        if (mf === 47) sfx('sheath');
       } };
     case 'ambushBehind': return { id, label: 'Shadow Strike', startup: 14, active: 3, recovery: 14, blockAdv: -10, wind: 'crouch', pose: 'slash', blade: true, noGrace: true,
       hitbox: [10,82,60,130], dmg: 58, stun: 18, bstun: 12, push: 2, stunT: 44, stunKind: 'shadow', type: 'mid', hitstop: 8, gdrain: 8, // a slash from behind leaves them stunned (slow enough to see coming)
@@ -256,7 +257,7 @@ function specialMoveBase(id) {
         if (mf === 46) launchOrb(f, 1);                                           // then flies at the opponent
         if (mf <= 44 && mf % 2 === 0) crackle(f);
       } };
-    case 'vanishDrop': return { id, label: 'Vanish Drop Kick', height: 'high', startup: 36, active: 22, recovery: 15, blockAdv: -16, /* (a longer fall: out longer in the air, where it can be punished) */ wind: 'crouch', pose: 'axe', manualY: true,
+    case 'vanishDrop': return { id, label: 'Rabbit Moon Leap', height: 'high', startup: 36, active: 22, recovery: 15, blockAdv: -16, /* (a longer fall: out longer in the air, where it can be punished) */ wind: 'crouch', pose: 'axe', manualY: true,
       bodyHurt: true, // (fitted to his actual silhouette through the leap)
       trail: { cx: 5, cy: 62, r: 72, a0: 110, a1: -20, col: '190,150,255' }, noPush: true, selfMove: true,
       hitbox: [-30,55,0,40], dmg: 60, stun: 20, bstun: 14, push: 4, launch: true, launchVy: 10, bounce: true, type: 'mid', hitstop: 10, gdrain: 12, // (hitbox: the fallback for other systems; the real one below is the kicking leg)
@@ -276,28 +277,44 @@ function specialMoveBase(id) {
           f.shadow = false; f.vx = 0; f.facing = side; f.invul = 2; puff(f.x, 30);
           const want = o.x + side * 65; // over the opponent, but never more than about a third of the stage
           f.leap = { x0: f.x, tx: clamp(f.x + side * Math.min(Math.abs(want - f.x), 230), WALL_L, WALL_R) };
+          // Rabbit Moon Leap: against a jumper he does not leap over — he vanishes and comes back out ABOVE them (50 px in front of where they are), then drops on them
+          f.vdAbove = o.y > 30 && Math.abs(o.x - f.x) <= 330 ? { y0: clamp(o.y + 95, 120, 230), x1: clamp(o.x - side * 45, WALL_L, WALL_R) } : null;
+          if (f.vdAbove) { f.x = f.vdAbove.x1; f.y = f.vdAbove.y0; puff(f.x, f.y + 40); f.leap = { x0: f.x, tx: clamp(f.x + side * 40, WALL_L, WALL_R) }; }
         }
         // a high arc (well above projectiles and beams) that passes over the opponent's head and lands behind them —
         // shorter when he started close, the same way a real jump would be, so the foot still actually passes near
         // someone close instead of sailing high over them on the same tall arc a longer leap needs
-        if (mf > 21 && mf <= 57) { const e = (mf - 21) / 36, peak = clamp((f.vdOrigDist || 230) * 1.3, 90, 215); f.vx = 0; f.x = lerpV(f.leap.x0, f.leap.tx, mf - 21, 8); f.y = peak * Math.sin(Math.PI * e); }
+        if (mf > 21 && mf <= 57) { const e = (mf - 21) / 36, peak = clamp((f.vdOrigDist || 230) * 1.3, 90, 215); f.vx = 0; f.x = lerpV(f.leap.x0, f.leap.tx, mf - 21, 8); f.y = f.vdAbove ? f.vdAbove.y0 * Math.pow(1 - e, 1.6) : peak * Math.sin(Math.PI * e); }
         if (mf === 57) { f.y = 0; dustAt(f.x, true); game.shake = Math.max(game.shake, 3); sfx('land'); }
       } };
-    case 'vanishSlide': return { id, label: 'Vanish Slide', startup: 20, active: 42, recovery: 8, blockAdv: -16, cpLaunch: true, crouch: true, wind: 'crouch', pose: 'slideKick', selfMove: true, noPush: true, // (crouch: his hurtbox stays low the whole slide, not a standing-height one — he's flat on the ground)
-      bodyHurt: true, // (fitted to his actual silhouette through the slide — low and stretched out, not a fixed box)
-      maxTravel: 420, // (the 42 active frames at 10 px/frame can cover this much ground on their own — the default dash cap would otherwise freeze him mid-slide, well short of a far opponent, for the rest of his active frames)
-      hitbox: [0,78,0,22], dmg: 52, stun: 30, bstun: 10, push: 0, kd: true, kdVx: 4, kdVy: 6, launchVy: 13, low: true, type: 'mid', hitstop: 6, gdrain: 6, // (reach shortened from 112: the slide has to arrive before it hits — the hurtbox already covers that whole span)
-      poseFn(f, mf) { return mf <= 20 ? POSES.crouch : null; },
+    case 'vanishSlide': return { id, label: 'Rat Feint Sweep', startup: 30, active: 0, recovery: 16, blockAdv: -14, wind: 'crouch', pose: 'slideKick', selfMove: true, noPush: true, bodyHurt: true, crouch: true, manualY: true,
+      // Rat Feint Sweep: he vanishes into a short dash that looks like Rising Fang (about 120 px, always stopping short of them), then STOPS — and decides. Nothing pressed: a pure feint (the dash does no damage).
+      // J (within 10 frames of the stop): a low sweep, 8F later. K: a hop and an overhead heel, 14F later. Each is a medium blow; the dash itself is the tell.
+      hitbox: null, dmg: 0, stun: 30, bstun: 10, push: 0, kd: true, kdVx: 4, kdVy: 6, launchVy: 13, type: 'mid', hitstop: 6, gdrain: 6,
+      poseFn(f, mf) { const mv = f.move; if (mv.ratBranch === 'ovh') return mf < mv.hitFrom - 4 ? POSES.crouch : mf <= mv.hitFrom + 2 ? POSES.axeW : mf <= mv.startup + mv.active ? POSES.axe : null; if (mv.ratBranch === 'low') return mf <= mv.startup + mv.active ? POSES.slideKick : null; return mf <= 8 ? POSES.crouch : null; },
       onFrame(f, o, mf) {
-        if (mf <= 20) { shadowRetreat(f, mf); return; }
-        if (mf === 21) { f.shadow = false; f.slideDir = Math.sign(o.x - f.x) || f.facing; f.facing = f.slideDir; puff(f.x, 20); }
-        if (mf <= 56) {
-          if (f.hitConnected && f.lastResult === 'block') { f.vx = 0; return; } // (guarded: he stops where he is — the frames left are his opening: blockAdv)
-          if (f.hitConnected && f.lastResult === 'hit') { f.vx = 0; f.mf = Math.max(f.mf, f.move.startup + f.move.active); hitRecover(f, 4); return; } // (a hit: he stops right there and recovers at once — after a counter launch he's free to juggle)
-          f.vx = f.slideDir * 10;
-          if (Math.sign(f.x - o.x) === f.slideDir && Math.abs(f.x - o.x) > (f.lastResult === 'hit' ? 40 : 85)) { f.vx = 0; f.mf = 56; } // past the opponent (stop sooner on a hit so you can juggle)
+        const mv = f.move;
+        if (mf === 1) { mv.ratT0 = null; mv.ratBranch = null; mv.ratX0 = f.x; mv.startup = 30; mv.active = 0; mv.hitFrom = null; mv.hitbox = null; mv.recovery = 16; } // (the table's numbers are for the sweep: until J or K is pressed there is no blow at all)
+        if (mf <= 8) { f.vx = 0; return; } // (the wind-up: a crouch — the same silhouette as Rising Fang's)
+        if (mf === 9) { f.shadowRun = true; f.ratDir = Math.sign(o.x - f.x) || f.facing; f.facing = f.ratDir; puff(f.x, 20); sfx('vanish'); mv.ratT0 = game.frame; }
+        if (mf >= 9 && mf <= 20 && !mv.ratBranch) { // the feint dash: 10 px/frame for up to 12 frames (120 px), never closer than 80 px to them
+          const gap = Math.abs(o.x - f.x), step = Math.max(0, Math.min(10, gap - 80));
+          f.vx = 0; f.x = clamp(f.x + f.ratDir * step, WALL_L, WALL_R); f.invul = Math.max(f.invul || 0, 0);
           if (mf % 2 === 0) dustAt(f.x, false);
-        } else f.vx *= 0.7;
+        }
+        if (mf === 21) { f.shadowRun = false; f.vx = 0; }
+        if (mf >= 21 && !mv.ratBranch) { // the stop: J or K pressed from here on picks the blow (a button already held from the start doesn't count)
+          const eJ = f.btnEdge && f.btnEdge.lk > mv.ratT0, eK = f.btnEdge && f.btnEdge.hk > mv.ratT0;
+          if (mf <= 30 && (eJ || eK)) {
+            if (eJ) { mv.ratBranch = 'low'; mv.hitFrom = mf + 8; mv.startup = mf + 8; mv.active = 10; mv.low = true; mv.high = false; mv.overhead = false; mv.height = 'low'; mv.hitbox = [0, 78, 0, 22]; mv.dmg = 40; mv.lastDmg = 40; mv.recovery = 18; }
+            else { mv.ratBranch = 'ovh'; mv.hitFrom = mf + 14; mv.startup = mf + 14; mv.active = 10; mv.low = false; mv.high = false; mv.overhead = true; mv.height = 'high'; mv.hitbox = [10, 70, 40, 110]; mv.dmg = 40; mv.lastDmg = 40; mv.recovery = 20; mv.ratHop = mf; }
+            mv.crouch = mv.ratBranch === 'low'; mv.ratP = mf; sfx('slash');
+          } else if (mf > 30) { mv.ratBranch = 'none'; mv.startup = 30; mv.active = 0; mv.hitbox = null; f.mf = Math.max(f.mf, 30); }
+        }
+        if (mv.ratBranch === 'ovh') { const e = (mf - mv.ratHop) / 14; f.y = e >= 0 && e <= 1 ? 34 * Math.sin(Math.PI * e) : 0; f.x = clamp(f.x + f.ratDir * (e > 0 && e < 1 ? 2.5 : 0), WALL_L, WALL_R); if (e > 1) f.y = 0; }
+        if (mv.ratBranch === 'low' && mf >= mv.ratP + 4 && mf <= mv.startup + mv.active) { f.x = clamp(f.x + f.ratDir * 3, WALL_L, WALL_R); }
+        if ((mv.ratBranch === 'low' || mv.ratBranch === 'ovh') && f.hitConnected) { f.vx = 0; if (mv.ratBranch === 'ovh') f.y = 0; }
+        if (mf > mv.startup + mv.active) f.y = 0;
       } };
     // juggle versions of Kuro's techniques (used automatically while the opponent is launched)
     case 'jFire': return { id, label: 'Fire Spout', startup: 5, active: 16, recovery: 16, wind: 'seal', pose: 'palmUp', fireCol: true,

@@ -16,13 +16,13 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ↓ + K | Tail Sweep | 8 | 4 | 14 | +5 | 23 | -16 | 4 | 65 | low |  | -14→74 / 6→55 |
 | ← → + U | Tusk Storm | 13 | 6 | 5 | +4 | 16 | -5 | 7 | 21 | high |  | shot / buff |
 | → → + U | Rising Fang | 20 | 1 | 5 | launch | 55 | -25 | 3 | 109 | low |  | 29→84 / 11→75 |
-| → → + I | Kunai Slash | 18 | 10 | 21 | +4 | 35 | -19 | 12 | 77 | high |  | -8→70 / 85→132 |
+| → → + I | Dog Cross Fang | 18 | 10 | 21 | +4 | 35 | -19 | 12 | 77 | high |  | -8→70 / 85→132 |
 | → → + J | Ox Charge | 12 | 6 | 13 | +4 | 23 | -13 | 6 | 49 | mid |  | -14→68 / 24→76 |
 | → → + K | Dragon Drop | 24 | 11 | 5 | launch | 41 | -19 | 4 | 93 | overhead | inv | -14→62 / 41→96 |
 | ← ← + U | Wool Counter | 4 | 29 | 8 | — | — | — | — | — | — |  | shot / buff |
 | ← ← + I | Thunder Ball | 17 | 10 | 5 | stun | 1 | -5 | 11 | 28 | high |  | shot / buff |
-| ← ← + J | Mouse Slide | 18 | 21 | 25 | launch | 16 | -19 | 26 | 122 | low | inv | -14→70 / 5→52 |
-| ← ← + K | Hare Spin | 18 | 1 | 5 | launch | 41 | -19 | 3 | 90 | high | AA inv | 8→70 / -15→25 |
+| ← ← + J | Rat Feint Sweep | 18 | 21 | 25 | launch | 16 | -19 | 26 | 122 | low | inv | -14→70 / 5→52 |
+| ← ← + K | Rabbit Moon Leap | 18 | 1 | 5 | launch | 41 | -19 | 3 | 90 | high | AA inv | 8→70 / -15→25 |
 | Punch + Kick | Shadow Clone | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
 | ↓ + Punch + Kick | Guard Dash | — | — | — | — | 0 | 0 | — | 0 | — | — | invincible dash only, 1/3 guard meter |
 | ← ← + Punch + Kick | Lv2 Horn Rush | 20 | 55 | 30 | launch | 71 | -20 | 65 | 246 | — | inv | 40→90 / 40→120 |
@@ -31,7 +31,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | (in air) J | Rabbit Flying Kick | 4 | 12 | 4 | +10 | 28 | +2 | 20 | 29 | mid |  | -14→64 / 1→69 |
 | (in air) I | Bird Talon Slash | 5 | 8 | 4 | +12 | 24 | +5 | 18 | 50 | mid |  | 21→82 / 18→108 |
 | (in air) K | Horse Hoof Drop | 5 | 8 | 4 | +14 | 31 | +6 | 23 | 55 | mid |  | -14→63 / 15→71 |
-| (in air) ↓ + K | Bull Dive | 5 | 17 | 8 | launch | 1 | -18 | 1 | 50 | mid |  | -15→90 / -40→153 |
+| (in air) ↓ + K | Horse Hoof Dive | 5 | 17 | 8 | launch | 1 | -18 | 1 | 50 | mid |  | -15→90 / -40→153 |
 | (in air) → → + I | Monkey Stoop Slash | 9 | 1 | 5 | launch | 16 | -15 | 20 | 85 | mid |  | -29→27 / 3→69 |
 | (in air) ← ← + K | Bird Wheel Kick | 12 | 18 | 23 | launch | 22 | -23 | 18 | 98 | mid |  | -14→41 / 36→94 |
 | (in air) ← ← + Punch + Kick | Lv2 Super: Rabbit-Snake-Mouse Dive (air) | 20 | 56 | 22 | launch | 59 | -18 | 60 | 245 | — | inv | 20→80 / 40→90 |

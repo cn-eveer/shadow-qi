@@ -256,7 +256,7 @@ kmDef('km_coF',   { t: 52, c: 4, hd: -46, tw: 62, pt: 64, a: [32, 28, -84, -80],
 kmDef('km_psW',   { t: 28, c: 10, hd: -30, tw: -40, pt: -30, a: [10, 20, 60, 70], l: [62, -6, -26, -70] });
 kmDef('km_ps',    { t: 16, c: -14, hd: -22, tw: 44, pt: 30, a: [76, 80, 160, 150], l: [44, 10, -72, -60] });
 kmDef('km_psF',   { t: 18, c: -14, hd: -26, tw: 50, pt: 34, a: [64, 70, 166, 156], l: [46, 12, -76, -58] });
-// string — Goat Somersault Heel: head over heels, the heel comes down last
+// string — Sheep Somersault Heel: head over heels, the heel comes down last
 kmDef('km_gtW',   { t: -40, c: -26, hd: 20, pt: 20, a: [140, 150, 100, 120], l: [60, -30, -40, -70] });
 kmDef('km_gt',    { t: -8, c: -8, hd: 4, pt: 22, a: [120, 100, -40, -30], l: [150, 120, -20, -40] });
 kmDef('km_gtF',   { t: 6, c: 4, hd: -6, pt: 20, a: [100, 90, -40, -30], l: [120, 100, -10, -36] });

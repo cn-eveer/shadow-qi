@@ -188,18 +188,18 @@ STRINGS.ninja.kPass = { kind: 'p', str: 1, label: 'Horse Pass (cut lands from be
     if (mf === n + 1) { f.shadow = false; f.facing = Math.sign(o.x - f.x) || -f.kPass.dir; }
     if (mf === mv.startup + 1) sfx('slash'); },
   drawFX(f) { if (!f.kPass || f.mf > Math.max(2, f.move.startup - 3)) return; for (let k = 3; k >= 1; k--) drawBody('ninja', f.pose, f.x - f.kPass.dir * k * 18, GROUND - f.y, f.facing, f.hipUp, { tint: '#6a4ac0', alpha: 0.4 - k * 0.1 }); } };
-STRINGS.ninja.kFlip = { ...(STRINGS.ninja.nE || {}), label: 'Goat Somersault Heel (somersault)', chain: null, raw: true };
+STRINGS.ninja.kFlip = { ...(STRINGS.ninja.nE || {}), label: 'Sheep Somersault Heel (somersault)', chain: null, raw: true };
 // the techniques' follow-ups (spec-kuro-tech.js: KURO_FOLLOW says which technique and button)
 Object.assign(STRINGS.ninja, {
   kfBoar: { kind: 'k', str: 0, label: 'Boar Stomp Kick', wind: 'kuCoilK', pose: 'kJ', startup: 8, active: 4, recovery: 12, dmg: 18, hitbox: [40, 82, 80, 112], raw: true, chain: null },
   kfSnake: { kind: 'p', str: 0, label: 'Snake Strike', wind: 'kuCoil', pose: 'kJab2', startup: 8, active: 3, recovery: 14, dmg: 22, hitbox: [42, 88, 90, 118], raw: true, chain: null },
-  kfDog: { kind: 'p', str: 1, label: 'Hound Bite Cut', wind: 'slashW', pose: 'kI', blade: true, startup: 12, active: 4, recovery: 20, dmg: 30, kd: true, kdVx: 6, hitbox: [45, 95, 80, 125], raw: true, chain: null,
+  kfDog: { kind: 'p', str: 1, label: 'Dog Bite Cut', wind: 'slashW', pose: 'kI', blade: true, startup: 12, active: 4, recovery: 20, dmg: 30, kd: true, kdVx: 6, hitbox: [45, 95, 80, 125], raw: true, chain: null,
     trail: { cx: 15, cy: 105, r: 80, a0: 80, a1: -35, col: '190,150,110' } },
   kfRat: { kind: 'k', str: 0, label: 'Rat Dash Kick', wind: 'kuCoilLow', pose: 'kdJ', startup: 8, active: 4, recovery: 14, dmg: 22, hitbox: [35, 88, 0, 70], raw: true, chain: null },
-  kfBull: { kind: 'k', str: 1, label: 'Bull Push', wind: 'palmW', pose: 'kPalm', startup: 12, active: 5, recovery: 22, dmg: 38, kd: true, kdVx: 10, kdVy: 5, hitbox: [35, 92, 40, 130], raw: true, chain: null },
-  kfCross: { ...STRINGS.ninja.kPass, label: 'Hound Cross Cut', dmg: 38, kd: true, chain: null, trail: { ...STRINGS.ninja.kPass.trail, col: '190,150,110' } },
+  kfBull: { kind: 'k', str: 1, label: 'Ox Push', wind: 'palmW', pose: 'kPalm', startup: 12, active: 5, recovery: 22, dmg: 38, kd: true, kdVx: 10, kdVy: 5, hitbox: [35, 92, 40, 130], raw: true, chain: null },
+  kfCross: { ...STRINGS.ninja.kPass, label: 'Dog Cross Cut', dmg: 38, kd: true, chain: null, trail: { ...STRINGS.ninja.kPass.trail, col: '190,150,110' } },
 });
-{ const H = { 'Snake Strike': 'high', 'Hound Bite Cut': 'high', 'Rat Dash Kick': 'mid', 'Bull Push': 'mid', 'Hound Cross Cut': 'high' }; // (their heights; built after specBuild below)
+{ const H = { 'Snake Strike': 'high', 'Dog Bite Cut': 'high', 'Rat Dash Kick': 'mid', 'Ox Push': 'mid', 'Dog Cross Cut': 'high' }; // (their heights; built after specBuild below)
   const add = () => { if (SPEC.ninja) Object.assign(SPEC.ninja.HT, H); }; KURO_FOLLOW.addHeights = add; }
 
 // ---------- hit sequences (techniques and supers) ----------
@@ -323,8 +323,9 @@ function kuroOld(mv, id) {
       return ownPose ? ownPose.apply(this, arguments) : null; }; }
   const own = mv.onFrame;
   mv.onFrame = function (f, o, mf) {
-    if (id === 'vanishSlide' && f.hitConnected) f.vx = 0; else if (own) own.apply(this, arguments);
-    if (f.hitConnected && f.y <= 0 && d.go !== 'leap' && id !== 'teleKick' && id !== 'vanishDrop') { const g = Math.abs(o.x - f.x); if (g > 56) f.x = clamp(f.x + Math.sign(o.x - f.x) * Math.min(3, g - 56), WALL_L, WALL_R); } // (between hits he keeps up with them, a little)
+    if (id === 'vanishSlide') { if (own) own.apply(this, arguments); return; } // (Rat Feint Sweep decides its own boxes, damage and branches)
+    if (own) own.apply(this, arguments);
+    if (f.hitConnected && f.y <= 0 && d.go !== 'leap' && id !== 'teleKick' && id !== 'vanishDrop' && id !== 'swordSlash') { const g = Math.abs(o.x - f.x); if (g > 56) f.x = clamp(f.x + Math.sign(o.x - f.x) * Math.min(3, g - 56), WALL_L, WALL_R); } // (between hits he keeps up with them, a little)
     const rel = mf - mv.startup; let k = -1; for (let i = 0; i < H.length; i++) if (rel >= H[i].su - s0 + 1 && rel <= H[i].su - s0 + H[i].act) k = i;
     if (k < 0) return; const h = H[k]; if (f.hitCount < k) f.hitCount = k;
     if (Math.sign(o.x - f.x) === -f.facing && Math.abs(o.x - f.x) > 10) { f.facing = -f.facing; mv.kPassed = true; } // (it carried him past them: the next hit is toward them)

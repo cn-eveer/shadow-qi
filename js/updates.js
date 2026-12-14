@@ -4,6 +4,14 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.18', date: '2026-12-14', notes: [
+    { g: 'クロ', items: [
+      '犬の十字牙（→→+I）：相手を駆け抜けて背後に出る。出るとき相手のほうを向く。',
+      '鼠の見せ足払い（←←+J）：消えて短く走る。止まった後に J で下段、K で頭上段。ボタンなしならフェイント。',
+      '兎の月跳び（←←+K）：ジャンプ中の相手には、頭上に現れて落ちてくる。',
+      '技名を十二支に統一（牛押し・犬噛み斬り・羊返し・馬蹄急降下など）。',
+    ] },
+  ] },
   { v: '1.7.17', date: '2026-12-14', notes: [
     { g: 'クロ', items: [
       'パワーアップを「十二獣連」に変更（影分身はなくなった）。',

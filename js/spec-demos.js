@@ -6,10 +6,10 @@ const SPEC_COMBOS = {
   ninja: [ // Kuro: strings, his techniques' follow-ups, launches and bounces into juggles, the tackle, supers
   { type: 'Links', n: 'Jab confirm', tier: 'Short · weak', bars: '0', steps: [{ r: 'U, U, K', h: 0 }, { r: 'U, U, K', h: 1, k: 'string' }, { r: 'U, U, K', h: 2, k: 'string' }] },
   { type: 'Cancels', n: 'Ox charge → Snake Strike', tier: 'Short · medium', bars: '0', steps: [{ r: '→ → + J, U', h: 0 }, { r: '→ → + J, U', h: 1, k: 'string' }] },
-  { type: 'Cancels', n: 'Ox charge → Hound Bite Cut', tier: 'Short · medium', bars: '0', steps: [{ r: '→ → + J, I', h: 0 }, { r: '→ → + J, I', h: 1, k: 'string' }] },
+  { type: 'Cancels', n: 'Ox charge → Dog Bite Cut', tier: 'Short · medium', bars: '0', steps: [{ r: '→ → + J, I', h: 0 }, { r: '→ → + J, I', h: 1, k: 'string' }] },
   { type: 'Juggles', n: 'Dragon bounce → Rat Dash Kick → flurry', tier: 'Medium · strong', bars: '0', steps: [{ r: '→ → + K, J', h: 0 }, { r: '→ → + K, J', h: 1, k: 'string' }, { r: 'U, U, U', h: 0, k: 'juggle' }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
-  { type: 'Cancels', n: 'Dragon bounce → Bull Push', tier: 'Short · strong', bars: '0', steps: [{ r: '→ → + K, K', h: 0 }, { r: '→ → + K, K', h: 1, k: 'string' }] },
-  { type: 'Cancels', n: 'Hound cross-through', tier: 'Short · strong', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I, I', h: 0, k: 'tcancel' }, { r: '→ → + I, I', h: 1, k: 'string' }] },
+  { type: 'Cancels', n: 'Dragon bounce → Ox Push', tier: 'Short · strong', bars: '0', steps: [{ r: '→ → + K, K', h: 0 }, { r: '→ → + K, K', h: 1, k: 'string' }] },
+  { type: 'Cancels', n: 'Dog cross-through', tier: 'Short · strong', bars: '0', steps: [{ r: 'I' }, { r: '→ → + I, I', h: 0, k: 'tcancel' }, { r: '→ → + I, I', h: 1, k: 'string' }] },
   { type: 'Cancels', n: 'Bread and butter', tier: 'Short · medium', bars: '0', ch: 'CH', dt: 3, steps: [{ r: 'I' }, { r: '→ → + I', k: 'tcancel' }] },
   { type: 'Cancels', n: 'Poke into slide', tier: 'Short · medium', bars: '0', steps: [{ r: 'I' }, { r: '← ← + J', k: 'tcancel' }] },
   { type: 'Links', n: 'Thunder stun → heavy confirm', tier: 'Medium', bars: '0', steps: [{ r: '← ← + I' }, { r: 'I', k: 'juggle' }] },
@@ -65,8 +65,8 @@ const SPEC_COMBOS = {
 };
 const SPEC_COMBO_JA = {
   'Counter-hit Long Thrust link': 'カウンター長棍突きからつなぎ',
-  'Jab links into the tackle': 'つなぎから捨て身タックル', 'Ox charge → Snake Strike': '牛突蹴り→蛇の一撃', 'Ox charge → Hound Bite Cut': '牛突蹴り→犬噛み斬り', 'Dragon bounce → Rat Dash Kick → flurry': '龍落とし→鼠走り蹴り→連撃',
-  'Dragon bounce → Bull Push': '龍落とし→牛押し', 'Hound cross-through': '犬抜け斬り', 'Tackle launch → flurry': 'タックルで打ち上げ→連撃', 'Tackle into air juggle': '捨て身タックルから空中コンボ',
+  'Jab links into the tackle': 'つなぎから捨て身タックル', 'Ox charge → Snake Strike': '牛突蹴り→蛇の一撃', 'Ox charge → Dog Bite Cut': '牛突蹴り→犬噛み斬り', 'Dragon bounce → Rat Dash Kick → flurry': '龍落とし→鼠走り蹴り→連撃',
+  'Dragon bounce → Ox Push': '龍落とし→牛押し', 'Dog cross-through': '犬抜け斬り', 'Tackle launch → flurry': 'タックルで打ち上げ→連撃', 'Tackle into air juggle': '捨て身タックルから空中コンボ',
   'Twin Jab Stamp': '連拳踏み蹴り', 'Kick-Palm Burst': '蹴り掌打', 'Iron Elbow punish': '鉄肘で反撃', 'Tackle launch → Rising Fist': 'タックルで打ち上げ→昇拳',
   'Staff ram into air juggle': '棍の体当たりから空中コンボ', 'Staff ram into air strike': '棍の体当たりから空中攻撃', 'Long Thrust into the sliding sweep': '長棍突きから滑り棍払い', 'Staff ram launch → Cloud Launcher': '棍の体当たりで打ち上げ→雲昇り打ち',
   'Jab confirm': 'ジャブ確認', 'Counter-hit Palm into jab': 'カウンター掌からジャブ', 'Link chain into Lv1': 'つなぎからLv1', 'Jump-in links into launcher': '飛び込みから打ち上げ',
