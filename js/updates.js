@@ -4,6 +4,13 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.28', date: '2026-12-14', notes: [
+    { g: 'クロ', items: [
+      '技の後の追撃（子・牛・蛇・犬など）：発生6〜7F。前の技の硬直中に押しても出る。',
+      '蛇の一撃：しゃがんだ下段の構えに変更（見た目も下段）。',
+      '鼠の見せ足払い：下段・踵落としに分かれた時、練習モードの技名も切り替わる。',
+    ] },
+  ] },
   { v: '1.7.27', date: '2026-12-14', notes: [
     { g: 'クロ', items: [
       'Lv2：当たった時、2発目のあと相手の反対側から攻める。ガードされた時は変わらない。',

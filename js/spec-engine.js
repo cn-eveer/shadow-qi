@@ -191,12 +191,12 @@ STRINGS.ninja.kPass = { kind: 'p', str: 1, label: 'Horse Pass (cut lands from be
 STRINGS.ninja.kFlip = { ...(STRINGS.ninja.nE || {}), label: 'Sheep Somersault Heel (somersault)', chain: null, raw: true };
 // the techniques' follow-ups (spec-kuro-tech.js: KURO_FOLLOW says which technique and button)
 Object.assign(STRINGS.ninja, {
-  kfBoar: { kind: 'k', str: 0, label: 'Boar Stomp Kick', wind: 'kuCoilK', pose: 'kJ', startup: 8, active: 4, recovery: 12, dmg: 18, hitbox: [40, 82, 80, 112], raw: true, chain: null },
-  kfSnake: { kind: 'p', str: 0, label: 'Snake Strike', wind: 'kuCoil', pose: 'kJab2', startup: 8, active: 3, recovery: 14, dmg: 36, hitbox: [42, 88, 0, 60], low: true, height: 'low', raw: true, chain: null },
-  kfDog: { kind: 'p', str: 1, label: 'Dog Bite Cut', wind: 'slashW', pose: 'kI', blade: true, startup: 12, active: 4, recovery: 20, dmg: 46, kd: true, kdVx: 6, hitbox: [45, 95, 80, 125], raw: true, chain: null,
+  kfBoar: { kind: 'k', str: 0, label: 'Boar Stomp Kick', wind: 'kuCoilK', pose: 'kJ', startup: 6, active: 4, recovery: 12, dmg: 18, hitbox: [40, 82, 80, 112], raw: true, chain: null },
+  kfSnake: { kind: 'p', str: 0, label: 'Snake Strike', wind: 'kuCoilLow', pose: 'kSnakeLow', startup: 6, active: 3, recovery: 14, dmg: 36, hitbox: [42, 88, 0, 40], low: true, height: 'low', crouch: true, raw: true, chain: null },
+  kfDog: { kind: 'p', str: 1, label: 'Dog Bite Cut', wind: 'slashW', pose: 'kI', blade: true, startup: 7, active: 4, recovery: 20, dmg: 46, kd: true, kdVx: 6, hitbox: [45, 95, 80, 125], raw: true, chain: null,
     trail: { cx: 15, cy: 105, r: 80, a0: 80, a1: -35, col: '190,150,110' } },
-  kfRat: { kind: 'k', str: 0, label: 'Rat Dash Kick', wind: 'kuCoilLow', pose: 'kdJ', startup: 8, active: 4, recovery: 14, dmg: 22, hitbox: [35, 88, 0, 70], raw: true, chain: null },
-  kfBull: { kind: 'k', str: 1, label: 'Ox Push', wind: 'palmW', pose: 'kPalm', startup: 12, active: 5, recovery: 22, dmg: 38, kd: true, kdVx: 10, kdVy: 5, hitbox: [35, 92, 40, 130], raw: true, chain: null },
+  kfRat: { kind: 'k', str: 0, label: 'Rat Dash Kick', wind: 'kuCoilLow', pose: 'kdJ', startup: 6, active: 4, recovery: 14, dmg: 22, hitbox: [35, 88, 0, 70], raw: true, chain: null },
+  kfBull: { kind: 'k', str: 1, label: 'Ox Push', wind: 'palmW', pose: 'kPalm', startup: 6, active: 5, recovery: 22, dmg: 38, kd: true, kdVx: 10, kdVy: 5, hitbox: [35, 92, 40, 130], raw: true, chain: null },
   kfCross: { ...STRINGS.ninja.kPass, label: 'Dog Cross Cut', dmg: 38, kd: true, chain: null, trail: { ...STRINGS.ninja.kPass.trail, col: '190,150,110' } },
 });
 { const H = { 'Snake Strike': 'low', 'Dog Bite Cut': 'high', 'Rat Dash Kick': 'mid', 'Ox Push': 'mid', 'Dog Cross Cut': 'high' }; // (their heights; built after specBuild below)
@@ -431,7 +431,7 @@ const kuroDoubleReach = f => 0;
   if (isSpec(f) && f.key === 'ninja' && mv && mv.kPower && !mv.kFor) { const m2 = specPowerMove(36, 30); m2.kFor = true; arguments[1] = mv = m2; } // (Kuro's gathering: 36F, not 56F)
   const meter0 = f.meter, r = base.apply(this, arguments), pre0 = f.pre;
   if (isSpec(f) && mv && f.move === mv) {
-    if (f.key === 'ninja' && KURO_FOLLOW[mv.id]) { mv.chain = { ...KURO_FOLLOW[mv.id] }; mv.chainLate = 10; } // (a technique's follow-ups: pressed through it or early in its recovery)
+    if (f.key === 'ninja' && KURO_FOLLOW[mv.id]) { mv.chain = { ...KURO_FOLLOW[mv.id] }; mv.chainLate = mv.recovery + 6; } // (a technique's follow-ups: pressed through it or early in its recovery)
     if (mv.kTackle) { f.guard = Math.max(0, f.guard - TACKLE_GUARD); f.guardIdle = 0; } // (the tackle: paid from the guard meter)
     if (mv.kPower) f.meter = Math.max(0, meter0 - 100); // (the power-up: one bar)
     if (mv.kSuperCost) { f.meter = Math.max(0, meter0 - mv.kSuperCost * 100); f.invul = Math.max(f.invul || 0, mv.kInvAll || 0); } // (supers: invincible through startup and active)

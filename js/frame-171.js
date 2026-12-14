@@ -101,7 +101,9 @@ const F171 = (() => {
   const lightMinus = n => n <= 2 ? -6 : n === 3 ? -8 : n === 4 ? -10 : -12, heavyMinus = (n, kind) => Math.max(-20, (kind === 'p' ? -10 : -12) - 2 * Math.max(0, n - 2));
   const HO_STR = { aU2: ['p', 0], aJ2: ['k', 0], aHam: ['p', 1], aGrab: ['p', 1], aUp: ['p', 1], aVol: ['k', 1], aJF: ['k', 1] }; // (Hohen's steps carry no button of their own: the golem's blows count as I, the stones as K)
   const STR_QUICK = 2;
-  const stringTarget = (f, mv0, k) => {
+  const KF_SU = { kfBoar: 6, kfSnake: 6, kfRat: 6, kfDog: 7, kfBull: 6 }; // (Kuro's technique follow-ups: 6-7F start-up, whenever they are pressed)
+  const stringTarget = (f, mv0, k) => { const o = stringTarget0(f, mv0, k), id = mv0.strKey || mv0.id; if (o && k === 'ninja' && KF_SU[id]) o.su = KF_SU[id]; return o; };
+  const stringTarget0 = (f, mv0, k) => {
     const ho = k === 'alchemist' && HO_STR[mv0.strKey || mv0.id]; const mv = ho ? Object.assign(Object.create(mv0), { kind: ho[0], str: ho[1] }) : mv0;
     const cmd = (mv.low || mv.stance === 'c' || (typeof heightOfLabel === 'function' && heightOfLabel(k, mv.label) === 'low' || /Sweep|Trip/.test(mv.label || '')) ? 'd' : '') + NK[mv.kind + mv.str], r = N0[cmd]; if (!r || r.su[k] == null) return null;
     const n = (mv.chainDepth || 1) + 1, adj = STR_ADJ[k + '.' + mv.strKey] || {}, rowBlk = r.blk[k], rowRec = r.rec[k];
@@ -203,8 +205,8 @@ const chainLate = (f, inp, lc) => { // the next step of the string just ended (l
   if (f.ctrl && f.ctrl.consumeIf) f.ctrl.consumeIf(inp.bt); return true;
 };
 { const base = endMove; endMove = function (f) {
-    const mv = f.move, ground = mv && mv.chain && (mv.normal || mv.chainDepth) && !mv.air && !mv.jug && !mv.super && f.y <= 0 && mv.startup < 900;
-    const lc = ground ? { mv, t: game.frame, depth: mv.chainDepth || 0 } : null, rb = f.recBuf;
+    const mv = f.move, ground = mv && mv.chain && (mv.normal || mv.chainDepth || (mv.chainLate && f.key === 'ninja' && mv.id && KURO_FOLLOW[mv.id])) && !mv.air && !mv.jug && !mv.super && (f.y <= 0 || (f.key === 'ninja' && mv.chainLate)) && mv.startup < 900;
+    const lc = ground ? { mv, t: game.frame, depth: mv.chainDepth || 0, late: mv.normal || mv.chainDepth ? LATE_CHAIN : 24 } : null, rb = f.recBuf;
     if (lc && rb && game.frame - rb.t <= 20) { // (pressed during the recovery: that is the next step of the string)
       const key = (rb.inp.down && mv.chain['d' + rb.inp.btn]) ? 'd' + rb.inp.btn : rb.inp.btn;
       if (mv.chain[key] && !(rb.inp.down && rb.inp.btn === 'hp' && mv.str === 0)) { f.recBuf = null; const r = base.apply(this, arguments); if (!chainLate(f, rb.inp, lc)) f.lastChain = lc; return r; } }
@@ -212,8 +214,13 @@ const chainLate = (f, inp, lc) => { // the next step of the string just ended (l
 { const base = update; update = function (f, o, inp) {
     const lc = f && f.lastChain;
     if (lc) {
-      if (game.frame - lc.t > LATE_CHAIN || (f.state !== 'stand' && f.state !== 'crouch' && f.state !== 'walk')) f.lastChain = null;
-      else if (inp && inp.btn && !f.pre && !(inp.down && inp.btn === 'hp' && lc.mv.str === 0) && chainLate(f, inp, lc)) arguments[2] = { ...inp, btn: null }; }
+      if (game.frame - lc.t > (lc.late || LATE_CHAIN) || (f.state !== 'stand' && f.state !== 'crouch' && f.state !== 'walk' && !(lc.late > LATE_CHAIN && (f.state === 'land' || f.state === 'jump')))) f.lastChain = null;
+      else {
+        if (inp && inp.btn && f.y > 0 && lc.late > LATE_CHAIN) lc.pend = { ...inp, t: game.frame }; // (Kuro's technique follow-up pressed while he is still coming down: kept, done on landing)
+        const pin = f.y <= 0 && lc.pend && game.frame - lc.pend.t <= 10 ? lc.pend : null;
+        if (pin) lc.pend = null;
+        const use = pin || inp;
+        if (use && use.btn && !f.pre && !(use.down && use.btn === 'hp' && lc.mv.str === 0) && chainLate(f, use, lc)) arguments[2] = { ...inp, btn: null }; } }
     return base.apply(this, arguments); }; }
 
 // 1.7.1 (later request): the techniques the table above does not list recover 5F longer and are 5F more minus on guard as well (the listed ones got it in the table)
