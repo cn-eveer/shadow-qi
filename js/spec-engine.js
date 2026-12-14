@@ -348,7 +348,7 @@ function kuroOld(mv, id) {
 }; }
 // P + K: the 1-bar power-up (Kuro: Shadow Clone, Tetsu: Super Saiyan, Mei: Golden Cloud) — a long, unguarded gathering of qi, then 10 s of
 // techniques starting 25% faster and staying out 2 frames longer
-const SPEC_POWER_POSE = { ninja: 'kuCoil', brawler: 'tsGath', staff: 'staffWhirl' };
+const SPEC_POWER_POSE = { ninja: 'km_pwG', brawler: 'tsGath', staff: 'staffWhirl' };
 function specPowerMove(S = 56, B = 48) { const k = B / 48; // (S: the start-up, B: the frame the power bursts out; Kuro's is shorter)
   return { id: 'specPower', label: 'Power-up', kPower: true, kSpec: true, startup: S, active: 0, recovery: 14, hitbox: null, dmg: 0, selfMove: true, noPush: false, antiDone: true, fmDone: true, framesDone: true,
     poseFn(f, mf) { const P = POSES[SPEC_POWER_POSE[f.key]] || POSES.idle, R = POSES[(SPEC_CFG[f.key] || {}).idle] || POSES.idle; const C = POSES[(SPEC_CFG[f.key] || {}).crouch] || POSES.crouch || P; return mf <= 18 * k ? lerpPose(f.prevPose || R, C, ease(Math.min(1, mf / (10 * k)))) : mf <= B ? lerpPose(C, P, ease(Math.min(1, (mf - 18 * k) / (12 * k)))) : lerpPose(P, R, ease(Math.min(1, (mf - B) / 18))); },

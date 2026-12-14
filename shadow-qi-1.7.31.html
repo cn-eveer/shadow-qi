@@ -18600,7 +18600,7 @@ function kuroOld(mv, id) {
 }; }
 // P + K: the 1-bar power-up (Kuro: Shadow Clone, Tetsu: Super Saiyan, Mei: Golden Cloud) — a long, unguarded gathering of qi, then 10 s of
 // techniques starting 25% faster and staying out 2 frames longer
-const SPEC_POWER_POSE = { ninja: 'kuCoil', brawler: 'tsGath', staff: 'staffWhirl' };
+const SPEC_POWER_POSE = { ninja: 'km_pwG', brawler: 'tsGath', staff: 'staffWhirl' };
 function specPowerMove(S = 56, B = 48) { const k = B / 48; // (S: the start-up, B: the frame the power bursts out; Kuro's is shorter)
   return { id: 'specPower', label: 'Power-up', kPower: true, kSpec: true, startup: S, active: 0, recovery: 14, hitbox: null, dmg: 0, selfMove: true, noPush: false, antiDone: true, fmDone: true, framesDone: true,
     poseFn(f, mf) { const P = POSES[SPEC_POWER_POSE[f.key]] || POSES.idle, R = POSES[(SPEC_CFG[f.key] || {}).idle] || POSES.idle; const C = POSES[(SPEC_CFG[f.key] || {}).crouch] || POSES.crouch || P; return mf <= 18 * k ? lerpPose(f.prevPose || R, C, ease(Math.min(1, mf / (10 * k)))) : mf <= B ? lerpPose(C, P, ease(Math.min(1, (mf - 18 * k) / (12 * k)))) : lerpPose(P, R, ease(Math.min(1, (mf - B) / 18))); },
@@ -23142,10 +23142,10 @@ kmDef('km_horW',  { t: 16, c: 8, hd: -26, tw: -8, pt: -12, a: [104, 66, -58, -34
 kmDef('km_hor',   { t: -30, c: -8, hd: 14, pt: 20, a: [150, 112, -74, -24], l: [92, 84, 6, -10] });
 kmDef('km_horF',  { t: -34, c: -6, hd: 16, pt: 22, a: [158, 120, -80, -26], l: [70, 40, 6, -10] });
 // ↓ + U — Snake Fang Jab (巳): the body slid low and long, the chest up and the head lifted like a striking snake
-kmDef('km_snW',   { t: 52, c: -22, hd: -46, tw: -18, a: [20, 40, 14, 20], l: [86, -6, 70, -44] });
-kmDef('km_sn',    { t: 74, c: 4, hd: -72, tw: 30, a: [74, 74, 20, 30], l: [88, 2, 74, -40] });
-kmDef('km_snF',   { t: 76, c: 6, hd: -74, tw: 34, a: [78, 76, 22, 34], l: [90, 4, 76, -38] });
-kmDef('km_snV',   { t: 46, c: 6, hd: -50, tw: 4, a: [36, 70, 24, 56], l: [86, 0, 68, -40] });
+kmDef('km_snW',   { t: 40, c: -22, hd: -34, tw: -18, a: [20, 40, 14, 20], l: [86, -6, 70, -44] });
+kmDef('km_sn',    { t: 52, c: 4, hd: -46, tw: 30, a: [74, 74, 20, 30], l: [88, 2, 74, -40] });
+kmDef('km_snF',   { t: 54, c: 6, hd: -48, tw: 34, a: [78, 76, 22, 34], l: [90, 4, 76, -38] });
+kmDef('km_snV',   { t: 38, c: 6, hd: -38, tw: 4, a: [36, 70, 24, 56], l: [86, 0, 68, -40] });
 // ↓ + I — Ox Horn Uppercut (丑): head lowered like horns, then the whole body uncoils upward
 kmDef('km_oxW',   { t: 46, c: 22, hd: 22, tw: -10, a: [8, 40, 20, 60], l: [84, -4, 62, -40] });
 kmDef('km_ox',    { t: 6, c: -16, hd: -18, tw: 16, a: [40, 148, -34, 22], l: [26, 8, -14, -22] });
@@ -23270,10 +23270,10 @@ POSES.km_dash   = kmFrom('dash',   { c: 12, hd: -34, tw: -24, pt: 14, a: [-58, -
 /* ================= techniques: the zodiac animals again, each with its own body =================
    Same rules as the normals (frames, boxes, travel and effects stay as they are; the striking limb sits on the original contact point). */
 // → → + I ... Snake Rising Fang (巳): flat and low on the approach like a snake over the floor, the weight drawn back, then the whole body uncoils at the opponent's feet
-kmDef('km_fangRun', { t: 66, c: 12, hd: -66, tw: 10, pt: 6, a: [-30, -20, -46, -30], l: [60, 4, -50, -70] });
-kmDef('km_fangW',   { t: 58, c: 30, hd: -52, tw: -34, pt: -20, a: [-20, 20, 40, 30], l: [86, -4, -34, -66] });
-kmDef('km_fang',    { t: 72, c: 0, hd: -40, tw: 40, pt: 24, a: [42, 30, -60, -40], l: [105, 20, -54, -60] });
-kmDef('km_fangF',   { t: 70, c: -2, hd: -42, tw: 44, pt: 28, a: [44, 32, -64, -42], l: [106, 22, -56, -58] });
+kmDef('km_fangRun', { t: 48, c: 12, hd: -46, tw: 10, pt: 6, a: [-30, -20, -46, -30], l: [60, 4, -50, -70] });
+kmDef('km_fangW',   { t: 46, c: 30, hd: -40, tw: -34, pt: -20, a: [-20, 20, 40, 30], l: [86, -4, -34, -66] });
+kmDef('km_fang',    { t: 56, c: 0, hd: -30, tw: 40, pt: 24, a: [42, 30, -60, -40], l: [105, 20, -54, -60] });
+kmDef('km_fangF',   { t: 54, c: -2, hd: -32, tw: 44, pt: 28, a: [44, 32, -64, -42], l: [106, 22, -56, -58] });
 kmDef('km_fangV',   { t: 50, c: 10, hd: -50, tw: 8, pt: 0, a: [50, 90, 20, 70], l: [76, -6, -24, -66] });
 // → → + U (held) ... Dog Kunai Slash (戌): the iai draw — a deep wide stance, the blade hand on the hip, and one cut from the hips with the whole body turning into it
 kmDef('km_iaiRun',  { t: 24, c: 14, hd: -26, tw: -34, pt: -22, a: [-14, 44, 70, 120], l: [56, -6, -34, -66] });
@@ -23338,8 +23338,8 @@ KM.T.kMoonWheel = { limb: 'l1', keys: [[0, 0.5, 'km_bwW', 'out'], [0, 1, 'km_bw'
 KM.T.kuroCounter = { limb: 'a1', keys: [[0, 0.5, 'km_swW', 'out'], [0, 1, 'km_sw', 'whip'], [1, 1, 'km_swF', 'out'], [2, 0.5, 'km_swF', 'io'], [2, 1, 'idle', 'io']] };
 KM.T.kTackle = { limb: 'a1', keys: [[0, 0.1, 'km_tkW', 'out'], [0, 0.7, 'km_tkW', 'lin'], [0, 1, 'km_tk', 'whip'], [1, 1, 'km_tkF', 'out'], [2, 0.5, 'km_tkF', 'io'], [2, 1, 'idle', 'io']] };
 // Snake Strike (the low follow-up of Ox Stampede): the low jab's motion, but the chest stays higher (the jab itself dives almost flat), so it reads as a low strike and not a lie-down
-kmDef('km_skS',   { t: 60, c: 4, hd: -52, tw: 30, a: [74, 74, 20, 30], l: [80, 2, 60, -40] });
-kmDef('km_skSF',  { t: 62, c: 6, hd: -54, tw: 34, a: [78, 76, 22, 34], l: [82, 4, 62, -38] });
+kmDef('km_skS',   { t: 46, c: 4, hd: -42, tw: 30, a: [74, 74, 20, 30], l: [80, 2, 60, -40] });
+kmDef('km_skSF',  { t: 48, c: 6, hd: -44, tw: 34, a: [78, 76, 22, 34], l: [82, 4, 62, -38] });
 KM.T.kfSnake = { limb: 'a1', keys: [[0, 0.6, 'km_snW', 'out'], [0, 1, 'km_skS', 'whip'], [1, 1, 'km_skSF', 'out'], [2, 0.5, 'km_snV', 'io'], [2, 1, 'idle', 'io']] };
 
 /* ================= the third axis =================
@@ -23428,11 +23428,11 @@ const KMT = {
   km_dogW: { c: 13.5, hd: -44.6, tw: -23, pt: -54.3, hy: -44.2, za1: 5.7, za2: -4.4, zl2: 30.3, t: 43.3, a1u: 18.7, a1l: 15.2, a2u: 160.6, a2l: 160.8, l2u: 56.8, l2l: -35.8 },
   km_dr: { c: -25.6, hd: 28, tw: 22, pt: -35.6, hy: -0.2, za1: -6.2, za2: -26.1, zl2: -19.9, a1u: 151.5, a1l: 132.3, a2u: -98.3, a2l: -78, l2u: 46.8, l2l: 47.8, t: -35.7 },
   km_drF: { c: -24.3, hd: 28.7, tw: 28, pt: -11.1, hy: 1.7, za1: -14.1, za2: -37.9, zl2: -19.3, a1u: 161.6, a1l: 138.1, a2u: -104.9, a2l: -86.7, l2u: 65.2, l2l: 38.2, t: -38.9 },
-  km_fang: { c: -5.2, hd: -38.8, tw: 42.8, za2: -39.8, zl1: 0.5, t: 65.9, a2u: -60, a2l: -41.6, l1u: 108.3, l1l: 20.2, l2u: -54.4, l2l: -75.9, zl2: 1.3 },
-  km_fangF: { c: -8.1, hd: -17.7, tw: 44.6, pt: 28.4, hy: -0.3, za2: -47.8, zl1: -18.5, zl2: -21.5, t: 87.4, a2u: -65, a2l: -39.9, l1u: 123.7, l1l: 16.1, l2u: -70.7, l2l: -68.4 },
-  km_fangRun: { pt: 4.8, t: 54.6, a2u: -48.5, l1u: 53.7, l1l: 4.9, l2l: -71.9, tw: 10.6, za2: -30.8 },
+  km_fang: { c: -5.2, hd: -38.8, tw: 42.8, za2: -39.8, zl1: 0.5, t: 58, a2u: -60, a2l: -41.6, l1u: 108.3, l1l: 20.2, l2u: -54.4, l2l: -75.9, zl2: 1.3 },
+  km_fangF: { c: -8.1, hd: -17.7, tw: 44.6, pt: 28.4, hy: -0.3, za2: -47.8, zl1: -18.5, zl2: -21.5, t: 56, a2u: -65, a2l: -39.9, l1u: 123.7, l1l: 16.1, l2u: -70.7, l2l: -68.4 },
+  km_fangRun: { pt: 4.8, t: 48, a2u: -48.5, l1u: 53.7, l1l: 4.9, l2l: -71.9, tw: 10.6, za2: -30.8 },
   km_fangV: { c: 35, hd: -28.6, tw: -20.2, pt: -5.6, hy: -18.5, za2: 13.2, zl1: -70, zl2: -51.2, t: 74.6, a2u: 38.2, a2l: 71.4, l1u: 92, l1l: -14, l2u: -46.3, l2l: -72.6 },
-  km_fangW: { c: 30.6, tw: -37.2, pt: -22.3, za2: 30.5, zl1: 1.6, t: 57.7, a2u: 39.3, a2l: 30.4, l1u: 85.9, l2l: -67.5, l2u: -33.6 },
+  km_fangW: { c: 30.6, tw: -37.2, pt: -22.3, za2: 30.5, zl1: 1.6, t: 48, a2u: 39.3, a2l: 30.4, l1u: 85.9, l2l: -67.5, l2u: -33.6 },
   km_gt: { c: -14.9, hd: 1.3, tw: 8, pt: 41.5, hy: 0.2, za1: 6.8, za2: -29.5, zl2: 27.1, t: -18.2, a1u: 123.6, a1l: 101.4, a2u: -38.6, l2u: -38.2, l2l: -54.7, a2l: -29.6 },
   km_gtF: { c: 9.8, hd: -1.5, tw: -2.5, pt: 41.3, hy: 0, za1: 70, za2: -70, zl2: 1.3, t: 10.1, a1u: 128.7, a1l: 105.7, a2u: -35.7, a2l: -27.8, l2u: 2.9, l2l: -4.2 },
   km_gtW: { hd: 20.3, t: -40.8, a2u: 99.9, l2u: -39.1, c: -25.1, tw: -18, pt: 24.4, za2: 30.5, a1l: 150, a2l: 120.3 },
@@ -23479,10 +23479,10 @@ const KMT = {
   km_rb: { c: 14.3, hd: 14.2, tw: 17.5, pt: 19.2, za1: 1.5, za2: -37.1, zl2: 28.7, t: -4.2, a1u: 95.9, a1l: 58.9, a2u: -84.1, a2l: -60.7, l2u: -14.5, l2l: -25.8 },
   km_rbF: { c: -22.3, hd: 9.3, tw: 23.3, pt: 24.3, hy: 0.5, za1: -32.1, za2: -61.5, t: -34.6, a1u: 70.9, a1l: 52.3, a2u: -95.9, a2l: -67.5, l2u: -22.4, l2l: -40.1, zl2: 28.5 },
   km_rbW: { c: 30.6, hd: -24.5, tw: -0.3, pt: -20.3, hy: -10.2, za1: -36.8, za2: -11.3, zl2: 39.3, t: 25, a1u: 27.1, a1l: 60.8, a2u: 8.7, a2l: 55.9, l2u: 75.4, l2l: -68.8 },
-  km_sn: { c: 14.5, hd: -59.6, tw: 24.2, pt: 19.4, za2: -52.6, zl1: -2.2, zl2: 0.2, t: 82.5, a2u: 25.8, a2l: 31.9, l1u: 86.3, l1l: 0.4, l2u: 75.9, l2l: -37.1 },
-  km_snF: { c: 13.4, hd: -59.9, tw: 23.5, pt: 24.4, hy: -0.7, za2: -35.8, zl1: -1.4, zl2: -25.1, t: 76.4, a2u: 36.2, a2l: 41.2, l1u: 94.8, l1l: 3.9, l2u: 78.6, l2l: -44.9 },
-  km_snV: { c: 20.7, hd: -44.1, tw: -13, pt: -14.5, hy: -19, za2: -13.4, zl1: 32.3, zl2: -7.4, t: 77.8, a2u: 49.4, a2l: 57.8, l1u: 89.9, l1l: -4.4, l2u: 88.1, l2l: -38.3 },
-  km_snW: { c: -10, hd: -41.3, tw: -43.7, pt: -36.8, hy: -32.3, za2: 68.3, zl1: -28, zl2: -8.1, t: 63.1, a2u: 13.9, a2l: 18.9, l1u: 95.7, l1l: -0.3, l2u: 76.5, l2l: -50.6 },
+  km_sn: { c: 14.5, hd: -59.6, tw: 24.2, pt: 19.4, za2: -52.6, zl1: -2.2, zl2: 0.2, t: 52, a2u: 25.8, a2l: 31.9, l1u: 86.3, l1l: 0.4, l2u: 75.9, l2l: -37.1 },
+  km_snF: { c: 13.4, hd: -59.9, tw: 23.5, pt: 24.4, hy: -0.7, za2: -35.8, zl1: -1.4, zl2: -25.1, t: 54, a2u: 36.2, a2l: 41.2, l1u: 94.8, l1l: 3.9, l2u: 78.6, l2l: -44.9 },
+  km_snV: { c: 20.7, hd: -44.1, tw: -13, pt: -14.5, hy: -19, za2: -13.4, zl1: 32.3, zl2: -7.4, t: 40, a2u: 49.4, a2l: 57.8, l1u: 89.9, l1l: -4.4, l2u: 88.1, l2l: -38.3 },
+  km_snW: { c: -10, hd: -41.3, tw: -43.7, pt: -36.8, hy: -32.3, za2: 68.3, zl1: -28, zl2: -8.1, t: 42, a2u: 13.9, a2l: 18.9, l1u: 95.7, l1l: -0.3, l2u: 76.5, l2l: -50.6 },
   km_st: { c: -23.6, hd: 5.8, tw: 13.2, pt: 30.7, hy: 2.2, za1: 2.4, za2: -40.3, zl2: 22.5, t: -17.2, a1u: 120.9, a1l: 75.9, a2u: -121.7, a2l: -67, l2u: -4.6, l2l: -7.7 },
   km_stF: { c: -11.8, hd: 1.4, tw: 14.2, pt: 34.1, hy: 1.8, za1: -10.5, za2: -54.6, zl2: 26.8, t: -24.1, a1u: 124.6, a1l: 80.8, a2u: -135.7, a2l: -75.8, l2u: -7.5, l2l: -4.5 },
   km_stV: { c: 30.9, hd: 25.9, tw: -34.1, pt: -14.4, hy: -16, za1: 22.9, za2: -10, zl2: 21.4, t: 52, a1u: 95.5, a1l: 88.9, a2u: 85, a2l: 96.8, l2u: 7.6, l2l: -57.2 },
@@ -23542,6 +23542,8 @@ for (const n of Object.keys(POSES)) if (/^km_/.test(n)) Object.assign(POSES[n], 
 { const bm = movePose; movePose = function (f) { const r = bm.apply(this, arguments); return f && f.key === 'ninja' ? kmLimit(r) : r; };
   const bw = walkPose; walkPose = function (f) { const r = bw.apply(this, arguments); return f && f.key === 'ninja' ? kmLimit(r) : r; };
   const bt = targetPose; targetPose = function (f) { const r = bt.apply(this, arguments); return f && f.key === 'ninja' ? kmLimit(r) : r; }; }
+// the power-up gathering: upright, feet planted, the two-hand Tiger seal at the chin (the old coil looked like a sprint)
+kmDef('km_pwG', { t: 4, c: 2, hd: -6, tw: 0, pt: 0, a: [56, 170, 48, 172], l: [8, -6, -6, -4], z: [0, 0, 0, 0] });
 
 </script>
     <script>
@@ -25763,6 +25765,12 @@ class OpDemoCtrl {
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.31', date: '2026-12-14', notes: [
+    { g: 'クロ', items: [
+      '蛇の牙突き・蛇の一撃・蛇の昇り牙：地面に伏せるほど低かった姿勢を、低い構えに直した。',
+      'パワーアップの溜め：走っているような姿勢をやめ、立って印を結ぶ姿勢にした。',
+    ] },
+  ] },
   { v: '1.7.30', date: '2026-12-14', notes: [
     { g: 'クロ', items: [
       '蛇の一撃：上体の倒れすぎを直した（ほぼ地面に伏せていた）。',
