@@ -192,14 +192,14 @@ STRINGS.ninja.kFlip = { ...(STRINGS.ninja.nE || {}), label: 'Sheep Somersault He
 // the techniques' follow-ups (spec-kuro-tech.js: KURO_FOLLOW says which technique and button)
 Object.assign(STRINGS.ninja, {
   kfBoar: { kind: 'k', str: 0, label: 'Boar Stomp Kick', wind: 'kuCoilK', pose: 'kJ', startup: 8, active: 4, recovery: 12, dmg: 18, hitbox: [40, 82, 80, 112], raw: true, chain: null },
-  kfSnake: { kind: 'p', str: 0, label: 'Snake Strike', wind: 'kuCoil', pose: 'kJab2', startup: 8, active: 3, recovery: 14, dmg: 22, hitbox: [42, 88, 90, 118], raw: true, chain: null },
+  kfSnake: { kind: 'p', str: 0, label: 'Snake Strike', wind: 'kuCoil', pose: 'kJab2', startup: 8, active: 3, recovery: 14, dmg: 22, hitbox: [42, 88, 0, 60], low: true, height: 'low', raw: true, chain: null },
   kfDog: { kind: 'p', str: 1, label: 'Dog Bite Cut', wind: 'slashW', pose: 'kI', blade: true, startup: 12, active: 4, recovery: 20, dmg: 30, kd: true, kdVx: 6, hitbox: [45, 95, 80, 125], raw: true, chain: null,
     trail: { cx: 15, cy: 105, r: 80, a0: 80, a1: -35, col: '190,150,110' } },
   kfRat: { kind: 'k', str: 0, label: 'Rat Dash Kick', wind: 'kuCoilLow', pose: 'kdJ', startup: 8, active: 4, recovery: 14, dmg: 22, hitbox: [35, 88, 0, 70], raw: true, chain: null },
   kfBull: { kind: 'k', str: 1, label: 'Ox Push', wind: 'palmW', pose: 'kPalm', startup: 12, active: 5, recovery: 22, dmg: 38, kd: true, kdVx: 10, kdVy: 5, hitbox: [35, 92, 40, 130], raw: true, chain: null },
   kfCross: { ...STRINGS.ninja.kPass, label: 'Dog Cross Cut', dmg: 38, kd: true, chain: null, trail: { ...STRINGS.ninja.kPass.trail, col: '190,150,110' } },
 });
-{ const H = { 'Snake Strike': 'high', 'Dog Bite Cut': 'high', 'Rat Dash Kick': 'mid', 'Ox Push': 'mid', 'Dog Cross Cut': 'high' }; // (their heights; built after specBuild below)
+{ const H = { 'Snake Strike': 'low', 'Dog Bite Cut': 'high', 'Rat Dash Kick': 'mid', 'Ox Push': 'mid', 'Dog Cross Cut': 'high' }; // (their heights; built after specBuild below)
   const add = () => { if (SPEC.ninja) Object.assign(SPEC.ninja.HT, H); }; KURO_FOLLOW.addHeights = add; }
 
 // ---------- hit sequences (techniques and supers) ----------

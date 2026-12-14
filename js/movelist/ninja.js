@@ -55,7 +55,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Horse Gallop Pass<small>Horse Gallop Slash, Horse Pass (cut lands from behind). High. 10F · −28 guarded · +3 on hit. Crosses up: guard the other way.</small></td><td class="cmd">I, I</td></tr>
           <tr><td>Sheep Somersault<small>Horse Hoof Kick, Sheep Somersault Heel (somersault). High, Mid. 8F · −28 guarded · knocks them down. Ends with an overhead: guard standing.</small></td><td class="cmd">K, K</td></tr>
           <tr><td>Boar Stomp Kick<small>Ox Stampede Kick, Boar Stomp Kick. Mid, High. 10F · −6 guarded · +2 on hit.</small></td><td class="cmd">→ → + J, J</td></tr>
-          <tr><td>Snake Strike<small>Ox Stampede Kick, Snake Strike. Mid, High. 10F · −6 guarded · +2 on hit.</small></td><td class="cmd">→ → + J, U</td></tr>
+          <tr><td>Snake Strike<small>Ox Stampede Kick, Snake Strike. Mid, Low. 10F · −6 guarded · +2 on hit. The follow-up is a low: after guarding the kick standing, crouch for it.</small></td><td class="cmd">→ → + J, U</td></tr>
           <tr><td>Dog Bite Cut<small>Ox Stampede Kick, Dog Bite Cut. Mid, High. 10F · −21 guarded · +3 on hit.</small></td><td class="cmd">→ → + J, I</td></tr>
           <tr><td>Rat Dash Kick<small>Dragon Drop Kick, Rat Dash Kick. Mid. 24F · −30 guarded · knockdown.</small></td><td class="cmd">→ → + K, J</td></tr>
           <tr><td>Ox Push<small>Dragon Drop Kick, Ox Push. Mid. 24F · −38 guarded · knockdown.</small></td><td class="cmd">→ → + K, K</td></tr>
@@ -121,7 +121,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>馬駆け抜け<small>馬駆け斬り→馬抜け（背後から斬る）。上段。10F・ガード−28・ヒット+3。 めくり：逆にガード。</small></td><td class="cmd">I, I</td></tr>
           <tr><td>羊返し<small>馬蹄蹴り→山羊返しの踵（宙返り）。上段・中段。8F・ガード−28・ヒット：ダウン。 中段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
           <tr><td>猪踏み蹴り<small>牛突蹴り→猪踏み蹴り。中段・上段。10F・ガード−6・ヒット+2。</small></td><td class="cmd">→ → + J, J</td></tr>
-          <tr><td>蛇の一撃<small>牛突蹴り→蛇の一撃。中段・上段。10F・ガード−6・ヒット+2。</small></td><td class="cmd">→ → + J, U</td></tr>
+          <tr><td>蛇の一撃<small>牛突蹴り→蛇の一撃。中段・下段。10F・ガード−6・ヒット+2。2発目は下段：牛突蹴りを立ってガードしたら、しゃがんで受ける。</small></td><td class="cmd">→ → + J, U</td></tr>
           <tr><td>犬噛み斬り<small>牛突蹴り→犬噛み斬り。中段・上段。10F・ガード−21・ヒット+3。</small></td><td class="cmd">→ → + J, I</td></tr>
           <tr><td>鼠走り蹴り<small>龍落とし→鼠走り蹴り。中段。24F・ガード−30・ヒット：ダウン。</small></td><td class="cmd">→ → + K, J</td></tr>
           <tr><td>牛押し<small>龍落とし→牛押し。中段。24F・ガード−38・ヒット：ダウン。</small></td><td class="cmd">→ → + K, K</td></tr>

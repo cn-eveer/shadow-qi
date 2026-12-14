@@ -55,6 +55,6 @@ for (const k of ['ninja', 'brawler', 'staff']) { const r = SPEC_DATA[k].find(x =
 const KURO_FOLLOW = { cloneStrike: { lk: 'kfBoar', lp: 'kfSnake', hp: 'kfDog' }, teleKick: { lk: 'kfRat', hk: 'kfBull' }, swordSlash: { hp: 'kfCross' } };
 const KURO_FOLLOW_Z = { 'Snake Strike': '巳', 'Dog Bite Cut': '戌', 'Rat Dash Kick': '子', 'Ox Push': 'B', 'Horse Hoof Dive': 'B', 'Dog Cross Cut': '戌', 'Rat Low Sweep': '子', 'Rat Heel Drop': '子' }; // (the animal each one shows: B is the bull, drawn apart from the ox; in-air ↓ + K, Horse Hoof Dive, shows it too)
 // (display rows for the follow-ups: the sample combos and labels name them — the moves themselves are built in spec-engine.js)
-{ const D = SPEC_DATA.ninja, by = c => D.find(r => r.c === c), FU = [['→ → + J', 'J', 'Boar Stomp Kick', 'high'], ['→ → + J', 'U', 'Snake Strike', 'high'], ['→ → + J', 'I', 'Dog Bite Cut', 'high'],
+{ const D = SPEC_DATA.ninja, by = c => D.find(r => r.c === c), FU = [['→ → + J', 'J', 'Boar Stomp Kick', 'high'], ['→ → + J', 'U', 'Snake Strike', 'low'], ['→ → + J', 'I', 'Dog Bite Cut', 'high'],
   ['→ → + K', 'J', 'Rat Dash Kick', 'mid'], ['→ → + K', 'K', 'Ox Push', 'mid'], ['→ → + I', 'I', 'Dog Cross Cut', 'high'], ['← ← + J', 'J', 'Rat Low Sweep', 'low'], ['← ← + J', 'K', 'Rat Heel Drop', 'high']];
   for (const [t, b, l, h] of FU) { const r = by(t); if (r && !by(t + ', ' + b)) D.push({ c: t + ', ' + b, nm: l, hits: [r.hits[0], { l, h, su: 8, ac: 4, dm: 0 }] }); } }
