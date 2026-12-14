@@ -24,12 +24,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Horse Hoof Dive<small>Mid. 10F · about −18 guarded (it depends on how high you are) · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
           <tr><td>Monkey Stoop Slash<small>Mid. 11F · about −15 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Bird Wheel Kick<small>Mid. 15F · about −23 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Boar Tusk Tempest<small>Mid. 14F · travels 403 px · 0 guarded · +4 on hit.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Boar Tusk Tempest<small>Mid. 14F · travels 403 px · 0 guarded · +4 on hit. Once the crescent has hit or been guarded, a forward double-tap runs him in about 110 px (once per use, never on a whiff).</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Snake Rising Fang<small>Low. 24F up close (down to 18F from 260 px away) · −12 guarded · +3 on hit (a plain hit: no launch).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Dog Cross Fang<small>Mid. 18F · −17 to −19 guarded · +6 on hit. A sword dash that runs THROUGH them: he ends behind them and turns round, so the follow-up (I) cuts from the other side. The dash is fixed at about 176 px and stops once he is past them.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Ox Stampede Kick<small>Mid. 10F · −8 guarded · +4 on hit.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Dragon Drop Kick<small>Overhead. 24F · −19 guarded (−12 when used from about 300 px or more) · knocks them down.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Sheep Wool Decoy<small>Costs 20% guard (not usable below that or while the guard is empty). A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike (not a projectile) swaps Kuro to behind the attacker, who is answered with an unblockable blow (ram toss, 30) that knocks down.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Sheep Wool Decoy<small>Costs 20% guard (not usable below that or while the guard is empty). A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike (not a projectile) swaps Kuro to behind the attacker, who is answered with an unblockable blow (ram toss, 30) that knocks down. He then dashes in after the downed attacker (stops about 80 px away).</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Tiger Thunder Ball<small>Mid. 18F · travels 350 px · −5 guarded · stuns. After the throw he runs about 120 px after them (stops 150 px away; cannot be cancelled).</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Rat Feint Sweep<small>A short vanishing dash (about 120 px, stops 80 px short of them) that looks like Rising Fang and does nothing by itself (46F). Press J after the stop for a low sweep (hits 8F later, −18 guarded, knockdown) or K for an overhead heel (14F later, −19 guarded, knockdown): guard low against J, high against K. No button: a pure feint.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Rabbit Moon Leap<span class="tg aa">Anti-air</span><small>High. 18F · −19 guarded · knocks them down · 55F if it misses. Against a grounded opponent he vanishes and leaps over them; against a jumper he vanishes and comes back out ABOVE them, then drops on them. Armor against jump attacks and overheads.</small></td><td class="cmd">← ← + K</td></tr>
@@ -90,12 +90,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>馬蹄急降下<small>中段。10F・ガード約−18（高さで変わる）・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
           <tr><td>猿落斬<small>中段。11F・ガード約−15・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
           <tr><td>鳥輪蹴り<small>中段。15F・ガード約−23・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
-          <tr><td>猪牙嵐<small>中段。14F・飛距離403px・ガード0・ヒット+4。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>猪牙嵐<small>中段。14F・飛距離403px・ガード0・ヒット+4。三日月が当たる／ガードされた後、前へ2回入力で約110px踏み込める（1回だけ・空振りでは不可）。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>蛇昇牙<small>下段。近くでは24F（260px以上離れると18F）・ガード−12・ヒット+3（ただの一撃：打ち上げなし）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>犬の十字牙<small>中段。18F・ガード−17〜−19・ヒット+6。刀で相手を駆け抜けて背後に出る（振り向く）ので、続けて I で反対側から斬れる。走る距離は約176px。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>牛突蹴り<small>中段。10F・ガード−8・ヒット+4。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>龍落とし<small>頭上段。24F・ガード−19（約300px以上離れて出すと−12）・ヒット：ダウン。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>羊毛の身代わり<small>ガードゲージ20%を使う（それ未満・ガード切れ中は出せない）。4F目から29F間の当て身。上段・中段・下段を取る。飛び道具以外を取ると相手の背後へ入れ替わり、ガード不能の一撃（羊投げ・30）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>羊毛の身代わり<small>ガードゲージ20%を使う（それ未満・ガード切れ中は出せない）。4F目から29F間の当て身。上段・中段・下段を取る。飛び道具以外を取ると相手の背後へ入れ替わり、ガード不能の一撃（羊投げ・30）でダウン。その後、倒れた相手へ約80px手前まで踏み込む。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>虎雷球<small>中段。18F・飛距離350px・ガード−5・ヒット：気絶。投げた後、相手を約120px追って走る（150px手前で止まる・キャンセル不可）。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>鼠の見せ足払い<small>消えて短く走る（約120px・相手の80px手前で止まる）。昇り牙に似た動きで、それだけでは当たらない（46F）。止まった後に J で下段の足払い（8F後・ガード−18・ダウン）、K で頭上段の踵（14F後・ガード−19・ダウン）。J にはしゃがみ、K には立ちガード。ボタンなしなら見せかけのみ。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>兎の月跳び<span class="tg aa">対空</span><small>上段。18F・ガード−19・ヒット：ダウン・空振り55F。地上の相手には消えて飛び越え、ジャンプ中の相手には消えて頭上に現れて落ちてくる。空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">← ← + K</td></tr>

@@ -36,5 +36,13 @@ const DECOY_COST = 20;
   if (f && f.key === 'ninja' && isSpec(f) && f.state === 'attack' && f.move && f.move.id === 'kuroParry' && !f.move.decoyPaid) { f.move.decoyPaid = true; f.guard = Math.max(0, f.guard - DECOY_COST); f.guardIdle = 0; popText(f.x, GROUND - 150, '-20%', '190,225,255'); }
   return r; }; }
 { const base = parryCounter; parryCounter = function (d, a, h) { const was = d && d.key === 'ninja' && d.move && d.move.id === 'kuroParry', x0 = d && d.x, r = base.apply(this, arguments);
-  if (was && a && !h.proj && d.state === 'attack') { const dir = Math.sign(a.x - x0) || d.facing; puff(x0, 60); d.x = clamp(a.x + dir * 48, WALL_L, WALL_R); d.facing = Math.sign(a.x - d.x) || -dir; d.kDir = d.facing; if (d.move) d.move.kDir = d.facing; puff(d.x, 60); popText(d.x, GROUND - 190, L('DECOY!', '身代わり！'), '240,236,220'); }
+  if (was && a && !h.proj && d.state === 'attack') { const dir = Math.sign(a.x - x0) || d.facing; puff(x0, 60); d.x = clamp(a.x + dir * 48, WALL_L, WALL_R); d.facing = Math.sign(a.x - d.x) || -dir; d.kDir = d.facing; if (d.move) { d.move.kDir = d.facing; d.move.maxTravel = 120; d.move.freeStep = true; /* (1.7.21: the counter's closing dash is allowed to move in its recovery) */ const of0 = d.move.onFrame; d.move.onFrame = function (f, o2, mf) { if (of0) of0.apply(this, arguments); if (mf >= 22 && mf <= 31 && o2) { const gap = Math.abs(o2.x - f.x); f.vx = gap > 80 ? (Math.sign(o2.x - f.x) || f.facing) * Math.min(10, gap - 80) : 0; } else if (mf > 31) f.vx = 0; } } puff(d.x, 60); popText(d.x, GROUND - 190, L('DECOY!', '身代わり！'), '240,236,220'); }
+  return r; }; }
+
+/* ---- Boar Tusk Tempest dash cancel (1.7.21): once the crescent has hit or been guarded, a forward double-tap in the recovery runs him in about 110 px (14 px a frame for 8 frames, stopping 70 px from them).
+   Only on a hit or a guard (never on a whiff), once per use. The dash may move in the recovery (freeStep, see air-rules.js). ---- */
+{ const base = runMove; runMove = function (f, o, inp) { const mv = f && f.state === 'attack' && f.move, tusk = mv && f.key === 'ninja' && mv.id === 'moonTempest' && o;
+  if (tusk && !mv.tuskDash && f.mf > mv.startup + 1 && (o.state === 'blockstun' || o.state === 'hitstun') && inp && inp.ffNow) { mv.tuskDash = 1; mv.tuskN = 0; mv.freeStep = true; mv.maxTravel = (mv.maxTravel || MOVE_TRAVEL) + 120; popText(f.x, GROUND - 150, L('DASH!', 'ダッシュ！'), '210,230,255'); }
+  const r = base.apply(this, arguments);
+  if (tusk && mv.tuskDash === 1 && f.move === mv && f.state === 'attack') { if (mv.tuskN < 8 && Math.abs(o.x - f.x) > 70) { f.vx = f.facing * Math.min(14, Math.abs(o.x - f.x) - 70); mv.tuskN++; } else { mv.tuskDash = 2; f.vx = 0; } }
   return r; }; }
