@@ -508,6 +508,7 @@ const kuroTechDm = c => { const r = SPEC_DATA.ninja.find(x => x.c === c); return
   const mv = base.apply(this, arguments); if (!mv) return mv;
   if (id === 'fireballs') Object.assign(mv, { kd: false, poseFn(f, mf) { return mf <= f.move.startup ? handSign(mf) : null; },
     onFrame(f, o, mf) { const S0 = f.move.startup; if (mf <= S0 && mf % 2 === 0) crackle(f);
+      if (f.key === 'ninja' && mf > S0 && mf <= S0 + 8) { f.vx = Math.abs(o.x - f.x) > 150 ? f.facing * 15 : 0; } else if (f.key === 'ninja' && mf === S0 + 9) f.vx = 0; // (1.7.21: after the throw he chases about 120 px, 15 px a frame, stopping 150 px from them; it cannot be cancelled)
       for (let i = 2; i < 3; i++) if (mf === S0) { // (one ball: it stuns)
         const x = f.x + f.facing * 40; spawnPJ(f, 'homing', { idx: i, x, y: 100, vx: f.facing * 8, vy: 0, r: 13, life: 60, dir: f.facing, startX: x + f.facing * 50, startY: 100,
         dmg: kuroTechDm('← ← + I'), stun: 14, bstun: 10, push: 1, hitstop: i < 2 ? 5 : 9, chip: true, height: 'high', stunT: i === 2 ? 55 : 0, stunKind: i === 2 ? 'shock' : null }); sfx('zap'); } } });

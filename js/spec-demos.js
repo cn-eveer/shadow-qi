@@ -16,7 +16,7 @@ const SPEC_COMBOS = {
   { type: 'Juggles', n: 'Rabbit Moon Leap: anti-air bounce', tier: 'Medium · strong', bars: '0', dummy: { seq: [[2, { up: true }]] }, steps: [{ r: '← ← + K' }, { r: 'U, U, U', h: 0, k: 'juggle' }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Cancels', n: 'Beast Chain: Snake → Dragon → flurry', tier: 'Medium · strongest', bars: '1', awk: true, ch: 'CH', ax: 400, bx: 490, steps: [{ r: '→ → + U' }, { r: '→ → + K', k: 'tcancel' }, { r: 'U, U, U', h: 0, k: 'juggle' }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Links', n: 'Thunder stun → heavy confirm', tier: 'Medium', bars: '0', steps: [{ r: '← ← + I' }, { r: 'I', k: 'juggle' }] },
-  { type: 'Cancels', n: 'Horse Hoof Kick into Rising Fang', tier: 'Short · medium', bars: '0', steps: [{ r: 'K' }, { r: '→ → + U', k: 'tcancel' }] },
+  { type: 'Cancels', n: 'Horse Hoof Kick into Rising Fang', tier: 'Short · medium', bars: '0', ch: 'CH', dt: 3, steps: [{ r: 'K' }, { r: '→ → + U', k: 'tcancel' }] },
   { type: 'Juggles', n: 'String launcher → bound', tier: 'Medium · long', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Juggles', n: 'Uppercut launcher → air slash', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] },
   { type: 'Juggles', n: 'DP into Lv3', tier: 'Medium · strongest', bars: '3', steps: [{ r: '→ → + U' }, { r: '→ → + Punch + Kick', k: 'juggle' }] },

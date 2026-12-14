@@ -77,6 +77,8 @@ const F171 = (() => {
   for (const c of Object.keys(N)) for (const k of ORD) { if (typeof N[c].rec[k] === 'number') N[c].rec[k] += REC_PLUS; if (typeof N[c].blk[k] === 'number') N[c].blk[k] -= BLK_PLUS; }
   for (const k of Object.keys(T)) for (const inp of Object.keys(T[k])) { const e = T[k][inp]; if (!e || e.parry) continue; // (the parries keep their own numbers: 4F / 8F)
     T[k][inp] = { ...e, ...(e.rec != null ? { rec: e.rec + REC_PLUS } : e.blk != null ? { recAdd: REC_PLUS } : {}), ...(e.blk != null ? { blk: e.blk - BLK_PLUS } : {}) }; }
+  // 1.7.21 Kuro tuning (his own keys only): Tusk Tempest back to 0 on guard; Rising Fang up to +6F start-up at close range (see FANG_TELL; from 260 px on it is unchanged, so the far dash still lands by about frame 26); Rabbit Moon Leap 2F shorter whiff recovery
+  { const k = T.ninja; k['bf.lp'] = { ...k['bf.lp'], blk: 0 };  k['sp.bKH'] = { ...k['sp.bKH'], rec: k['sp.bKH'].rec - 2 }; }
   // ---- id lookup: which move id each input resolves to, per fighter (built once the characters exist) ----
   const IDS = {}; // fighter key → move id → entry
   const build = () => {
@@ -117,7 +119,8 @@ const F171 = (() => {
   const apply = (f, mv, t) => {
     mv.speedUp = 0; f.spdAcc = 0; mv.f171 = true; mv.f171t = t;
     if (t.su != null) {
-      const now = f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, d = t.su + (t.cmd !== 'dI' && !t.parry && SU_ADJ[keyOf(f)] || 0) + (f.y > 0 && !SU_ADJ[keyOf(f)] ? 1 : 0) - now; // (an air technique counts one frame less than the formula, for everyone but Jesse, whose bullets already carry the +1) // (the training counter reads one more than pre + startup + 1)
+      const FANG_TELL = keyOf(f) === 'ninja' && mv.id === 'shadowCharge' ? Math.round(6 * Math.max(0, Math.min(1, (260 - Math.abs(other(f).x - f.x)) / 160))) : 0; // (Kuro Rising Fang: +6F at 100 px or less, fading to 0 at 260 px)
+      const now = f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, d = t.su + FANG_TELL + (t.cmd !== 'dI' && !t.parry && SU_ADJ[keyOf(f)] || 0) + (f.y > 0 && !SU_ADJ[keyOf(f)] ? 1 : 0) - now; // (an air technique counts one frame less than the formula, for everyone but Jesse, whose bullets already carry the +1) // (the training counter reads one more than pre + startup + 1)
       if (d > 0) f.pre += d;
       else if (d < 0) { const cut = Math.min(f.pre, -d); f.pre -= cut; const rem = -d - cut; if (rem > 0) { mv.startup = Math.max(1, mv.startup - rem); if (mv.hitFrom != null) mv.hitFrom = Math.max(1, mv.hitFrom - rem);
         if (mv.kSeq && mv.kSeq.hits) { const same = mv.kHits === mv.kSeq.hits, hs = mv.kSeq.hits.map(h => ({ ...h, su: Math.max(1, h.su - rem) })); // (a sequence technique hits on its own clock: its hits move up with the start-up, or the active frames would be over before the blow lands)
@@ -147,6 +150,7 @@ const F171 = (() => {
     m.onFrame = function (f, o, mf) { f.vx = 0;
       if (mf === 6) { f.hidden = true; f.invul = 10; puff(f.x, 60); sfx('vanish'); }
       if (mf === 10) { const side = Math.sign(o.x - f.x) || f.facing, up = o.y > 30 || (o.state === 'knock' && o.juggle); f.move.limbUp = up ? 18 : 6;
+        if (f.key === 'ninja' && f.move.f171t && f.move.f171t.blk != null) f.move.blockAdv = f.move.advBlock = Math.abs(o.x - f.x) >= 300 ? -12 : f.move.f171t.blk; // (1.7.21: a long-range read is paid better: −12 on guard from 300 px or more, −19 closer)
         f.tele = up ? { x1: clamp(o.x - side * 30, WALL_L, WALL_R), x2: clamp(o.x + side * 55, WALL_L, WALL_R), h: CEILING - 20 } : { x1: clamp(o.x - side * 105, WALL_L, WALL_R), x2: clamp(o.x - side * 25, WALL_L, WALL_R), h: 235 };
         f.x = f.tele.x1; f.y = f.tele.h; f.facing = side; f.hidden = false; f.invul = 0; puff(f.x, f.y + 60); }
       if (f.tele && mf > 10 && mf < T1) { const e = Math.max(0, (mf - 13) / (T1 - 13)); f.x = lerp(f.tele.x1, f.tele.x2, e); f.y = f.tele.h * (1 - e) + Math.sin((mf - 10) * 0.5) * (e < 0.01 ? 3 : 0); }

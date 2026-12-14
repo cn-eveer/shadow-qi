@@ -4,6 +4,15 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.21', date: '2026-12-14', notes: [
+    { g: 'クロ', items: [
+      '猪牙嵐：ガードされても五分（0）に。',
+      '蛇昇牙：近距離だけ出が6F遅くなった（遠くは今まで通り）。',
+      '龍落とし：約300px以上離れて当てるとガード−12に。',
+      '兎の月跳び：空振りの隙が2F短くなった（55F）。',
+      '虎雷球：投げた後、相手を約120px追って走る。',
+    ] },
+  ] },
   { v: '1.7.20', date: '2026-12-14', notes: [
     { g: 'クロ', items: [
       '技表の数値を実際の動きに合わせて直した（発生・ガード時・ヒット時）。',
