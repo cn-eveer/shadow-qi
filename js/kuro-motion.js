@@ -382,7 +382,10 @@ KM.T.kFallMoon = { limb: 'a1', keys: [[0, 0.5, 'km_mkW', 'out'], [0, 1, 'km_mk',
 KM.T.kMoonWheel = { limb: 'l1', keys: [[0, 0.5, 'km_bwW', 'out'], [0, 1, 'km_bw', 'whip'], [1, 1, 'km_bwF', 'out'], [2, 0.5, 'km_bwF', 'io'], [2, 1, 'idle', 'io']] };
 KM.T.kuroCounter = { limb: 'a1', keys: [[0, 0.5, 'km_swW', 'out'], [0, 1, 'km_sw', 'whip'], [1, 1, 'km_swF', 'out'], [2, 0.5, 'km_swF', 'io'], [2, 1, 'idle', 'io']] };
 KM.T.kTackle = { limb: 'a1', keys: [[0, 0.1, 'km_tkW', 'out'], [0, 0.7, 'km_tkW', 'lin'], [0, 1, 'km_tk', 'whip'], [1, 1, 'km_tkF', 'out'], [2, 0.5, 'km_tkF', 'io'], [2, 1, 'idle', 'io']] };
-KM.T.kfSnake = KM.T.cp0; // Snake Strike (the low follow-up of Ox Stampede): the crouching low jab's motion, so the low blow is drawn low
+// Snake Strike (the low follow-up of Ox Stampede): the low jab's motion, but the chest stays higher (the jab itself dives almost flat), so it reads as a low strike and not a lie-down
+kmDef('km_skS',   { t: 60, c: 4, hd: -52, tw: 30, a: [74, 74, 20, 30], l: [80, 2, 60, -40] });
+kmDef('km_skSF',  { t: 62, c: 6, hd: -54, tw: 34, a: [78, 76, 22, 34], l: [82, 4, 62, -38] });
+KM.T.kfSnake = { limb: 'a1', keys: [[0, 0.6, 'km_snW', 'out'], [0, 1, 'km_skS', 'whip'], [1, 1, 'km_skSF', 'out'], [2, 0.5, 'km_snV', 'io'], [2, 1, 'idle', 'io']] };
 
 /* ================= the third axis =================
    He is a body in space, not a flat cut-out: side-on to his opponent the camera sees him from the side, and every move turns him through that view —
