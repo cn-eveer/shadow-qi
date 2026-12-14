@@ -4,6 +4,11 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.20', date: '2026-12-14', notes: [
+    { g: 'クロ', items: [
+      '技表の数値を実際の動きに合わせて直した（発生・ガード時・ヒット時）。',
+    ] },
+  ] },
   { v: '1.7.19', date: '2026-12-14', notes: [
     { g: 'クロ', items: [
       'サンプルコンボを新技に合わせて更新（犬の十字牙・鼠の下段／頭上段・兎の月跳び・十二獣連）。',
