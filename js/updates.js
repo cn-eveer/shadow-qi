@@ -4,6 +4,11 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.26', date: '2026-12-14', notes: [
+    { g: 'クロ', items: [
+      'Lv2：左右に分身が現れて連撃する演出を追加。',
+    ] },
+  ] },
   { v: '1.7.25', date: '2026-12-14', notes: [
     { g: 'クロ', items: [
       '牛突蹴りの追撃：蛇の一撃と犬噛み斬りのダメージが上がった。',

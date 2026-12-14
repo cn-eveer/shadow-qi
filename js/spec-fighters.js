@@ -29,7 +29,7 @@ const SPEC_CFG = {
     },
     supers: {
       'Punch + Kick': { id: 'kLv1', go: 'step', poses: ['kPalm', 'kKnee', 'kBurst'], winds: ['palmW', 'kneeW', 'blastW'], knee: 1 },
-      '← ← + Punch + Kick': { id: 'kLv2', jugSu: 13, go: 'dash', goPose: 'dash', poses: ['kRush', 'kElbow', 'kU', 'kJab2', 'kFin'], winds: ['jabW', 'kPalm', 'kuCoil', 'kuCoil', 'uppercutW'] },
+      '← ← + Punch + Kick': { id: 'kLv2', jugSu: 13, go: 'dash', goPose: 'dash', clones: [1, 3], poses: ['kRush', 'kElbow', 'kU', 'kJab2', 'kFin'], winds: ['jabW', 'kPalm', 'kuCoil', 'kuCoil', 'uppercutW'] },
       '(in air) ← ← + Punch + Kick': { id: 'kLv2Air', jugSu: 13, go: 'air', air: 'dive', poses: ['kaJ', 'kaI', 'kThrust', 'kFin'], winds: ['jump', 'jump', 'slashW', 'uppercutW'] },
       '→ → + Punch + Kick': { id: 'kLv3', jugSu: 8, go: 'dash', goPose: 'dash', clones: [2, 5, 8],
         poses: ['kRush', 'kdI', 'kI', 'kJ', 'kFlipHeel', 'kSweep2', 'kK', 'kPalm', 'kRise', 'kaK', 'kdU', 'kFin'], winds: ['jabW', 'kuCoilLow', 'slashW', 'kuCoilK', 'tuck', 'kuCoilLow', 'kuCoilK', 'palmW', 'kuCoilLow', 'jump', 'kuCoilLow', 'uppercutW'] },
