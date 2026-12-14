@@ -4,6 +4,13 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.19', date: '2026-12-14', notes: [
+    { g: 'クロ', items: [
+      'サンプルコンボを新技に合わせて更新（犬の十字牙・鼠の下段／頭上段・兎の月跳び・十二獣連）。',
+      '壊れていたサンプル2つを差し替え（突き上げ牙は打ち上げない技のため）。',
+      'CPUも鼠の見せ足払いで下段・頭上段を使う。',
+    ] },
+  ] },
   { v: '1.7.18', date: '2026-12-14', notes: [
     { g: 'クロ', items: [
       '犬の十字牙（→→+I）：相手を駆け抜けて背後に出る。出るとき相手のほうを向く。',

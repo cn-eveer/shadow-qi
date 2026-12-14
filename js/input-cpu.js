@@ -330,6 +330,8 @@ class CPU {
         }
         if (!mv.chain) this.chainSeq = null;
       }
+      // Kuro's Rat Feint Sweep: after the dash has stopped, the CPU picks the low sweep, the overhead heel or (now and then) nothing at all
+      if (f.key === 'ninja' && mv.id === 'vanishSlide' && !mv.ratBranch && f.mf >= 22 && f.mf <= 24 && this.ratFor !== f.serial) { this.ratFor = f.serial; const r = Math.random(); if (r < 0.8) { out.btn = r < 0.4 ? 'lk' : 'hk'; return out; } }
       // Kuro's technique follow-ups (→ → + J: J / U / I, → → + K: J / K, → → + I: I), once the technique has landed
       if (!mv.normal && mv.chain && f.key === 'ninja' && typeof KURO_FOLLOW !== 'undefined' && KURO_FOLLOW[mv.id] && hit && !f.chainQ && this.folFor !== f.serial && f.mf <= end + 8) {
         this.folFor = f.serial;

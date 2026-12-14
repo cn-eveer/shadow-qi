@@ -614,7 +614,7 @@ function comboStep(f, o, steps, st, out) {
   if (st.i >= steps.length) return out;
   const s = steps[st.i], dist = Math.abs(o.x - f.x), fwd = Math.sign(o.x - f.x) || f.facing;
   if (st.wait) { // only move to the next key once this press actually started (or queued) a move
-    if (f.serial !== st.wait.serial || (s.when === 'chain' && f.chainQ) || (s.when === 'follow' && f.followQ) || (s.when === 'jump' && f.state === 'jump') || (s.when === 'djCancel' && f.dj)) { st.i++; st.wait = null; }
+    if (f.serial !== st.wait.serial || (s.when === 'chain' && f.chainQ) || (s.when === 'follow' && f.followQ) || (s.when === 'jump' && f.state === 'jump') || (s.when === 'djCancel' && f.dj) || (s.when === 'ratStop' && f.move && f.move.ratBranch)) { st.i++; st.wait = null; }
     else if (++st.wait.t > 8) st.wait = null; // it didn't take: press it again
     return out;
   }
@@ -639,6 +639,7 @@ function comboStep(f, o, steps, st, out) {
   else if (s.when === 'airAny') go = f.state === 'jump' && !f.airAttacked && f.vy < 3; // any attack in the air, near the top of the jump
   else if (s.when === 'counterTell') go = free && o.state === 'attack' && o.move && ((o.pre > 0 && (o.move.preTotal - o.pre) >= 2) || (o.move.held && !o.move.fired && o.mf >= 2) || (o.move.aegis && o.mf >= 2 && o.mf < 14)); // they're doing their tell (or charging): hit them first
   else if (s.when === 'chain') go = f.state === 'attack' && f.move && f.move.chain && !f.chainQ && f.mf >= 2;
+  else if (s.when === 'ratStop') go = f.state === 'attack' && f.move && f.move.id === 'vanishSlide' && !f.move.ratBranch && f.mf >= 22 && f.mf <= 28; // (Kuro's Rat Feint Sweep: after the dash has stopped, the J or K that picks the blow)
   else if (s.when === 'follow') go = f.state === 'attack' && f.move && f.move.follow && !f.followQ && f.mf >= f.move.follow.from;
   else if (s.when === 'stun' && o.state === 'stunned') { // dash in on a stunned opponent, then launch
     if (dist > demoClose(f, o, 85) && free) { if (dist > 160) out.dashTap = 1; else out.h = fwd; return out; }

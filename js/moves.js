@@ -304,7 +304,7 @@ function specialMoveBase(id) {
         }
         if (mf === 21) { f.shadowRun = false; f.vx = 0; }
         if (mf >= 21 && !mv.ratBranch) { // the stop: J or K pressed from here on picks the blow (a button already held from the start doesn't count)
-          const eJ = f.btnEdge && f.btnEdge.lk > mv.ratT0, eK = f.btnEdge && f.btnEdge.hk > mv.ratT0;
+          const pr = b => (f.btnEdge && f.btnEdge[b] > mv.ratT0) || (f.inp && f.inp.btn === b && game.frame > mv.ratT0), eJ = pr('lk'), eK = pr('hk'); // (a held-button edge, or the button an input source such as a sample or the CPU presses)
           if (mf <= 30 && (eJ || eK)) {
             if (eJ) { mv.ratBranch = 'low'; mv.hitFrom = mf + 8; mv.startup = mf + 8; mv.active = 10; mv.low = true; mv.high = false; mv.overhead = false; mv.height = 'low'; mv.hitbox = [0, 78, 0, 22]; mv.dmg = 40; mv.lastDmg = 40; mv.recovery = 18; }
             else { mv.ratBranch = 'ovh'; mv.hitFrom = mf + 14; mv.startup = mf + 14; mv.active = 10; mv.low = false; mv.high = false; mv.overhead = true; mv.height = 'high'; mv.hitbox = [10, 70, 40, 110]; mv.dmg = 40; mv.lastDmg = 40; mv.recovery = 20; mv.ratHop = mf; }
