@@ -4,6 +4,12 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.32', date: '2026-12-14', notes: [
+    { g: 'クロ', items: [
+      '蛇の牙突き・蛇の一撃：後ろ足を引いた低い踏み込みの構えに変更。',
+      '鼠の見せ足払い（下段）：寝そべるほど倒れていた上体を起こした。',
+    ] },
+  ] },
   { v: '1.7.31', date: '2026-12-14', notes: [
     { g: 'クロ', items: [
       '蛇の牙突き・蛇の一撃・蛇の昇り牙：地面に伏せるほど低かった姿勢を、低い構えに直した。',
