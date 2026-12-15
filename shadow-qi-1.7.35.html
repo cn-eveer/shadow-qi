@@ -3922,7 +3922,7 @@ function specialMoveBase(id) {
       },
       onFrame(f, o, mf) {
         const mv = f.move;
-        if (mf === 5) { f.iaiX0 = f.x; f.iaiDir = Math.sign(o.x - f.x) || f.facing; mv.dogD = Math.max(0, Math.min(KURO_CAP_T, Math.abs(o.x - f.x) - 48)); mv.dogDone = 0; mv.dogHold = 0; } // (the run is fixed when it starts: up to a third of the stage, short if they are further)
+        if (mf === 5) { f.iaiX0 = f.x; f.iaiDir = Math.sign(o.x - f.x) || f.facing; mv.dogD = Math.max(0, Math.min(KURO_CAP_T, Math.abs(o.x - f.x) - 48)); mv.dogDone = 0; mv.dogHold = 0; mv.dogReach = Math.abs(o.x - f.x) - 48 <= KURO_CAP_T + 0.5; } // (the run is fixed when it starts: up to a third of the stage, short if they are further)
         mv.runNow = false; if (mv.dogD != null && mf <= 18) mv.dogDone = Math.max(0, (f.x - f.iaiX0) * f.iaiDir); // (measured, so nothing else can lengthen the run)
         if (mf >= 5 && mf <= 18 && mv.dogD != null && mv.dogDone < mv.dogD - 0.5 && !f.hitConnected && mv.dogHold < 40) { mv.runNow = true; // the approach: 14 px/F, and the clock waits at the last start-up frame until he is there
           const v = Math.min(KURO_DASH_V, mv.dogD - mv.dogDone); f.vx = 0; f.x = clamp(f.x + f.iaiDir * v, WALL_L, WALL_R); mv.dogDone += v;
@@ -3932,7 +3932,8 @@ function specialMoveBase(id) {
         if (mf === 18) sfx('slash');
         if (mf > 18 && mf <= 30) {
           f.vx = 0; const past = Math.sign(f.x - o.x) === f.iaiDir && Math.abs(f.x - o.x) > 70;
-          if (past || f.x <= WALL_L + 1 || f.x >= WALL_R - 1) f.mf = Math.max(f.mf, 30); else { f.x = clamp(f.x + f.iaiDir * KURO_DASH_V, WALL_L, WALL_R); parts.push({ type: 'streak', x: 0, x0: f.iaiX0, x1: f.x, y: GROUND - 100 * f.ch.scale, life: 18, max: 18 }); } // (moved directly: the run goes THROUGH them, hit or not — a hit's push-back no longer eats it)
+          // (started too far away: the run ends where its two front dashes end — it does not go on through)
+          if (past || !mv.dogReach || f.x <= WALL_L + 1 || f.x >= WALL_R - 1) f.mf = Math.max(f.mf, 30); else { f.x = clamp(f.x + f.iaiDir * KURO_DASH_V, WALL_L, WALL_R); parts.push({ type: 'streak', x: 0, x0: f.iaiX0, x1: f.x, y: GROUND - 100 * f.ch.scale, life: 18, max: 18 }); } // (moved directly: the run goes THROUGH them, hit or not — a hit's push-back no longer eats it)
         } else if (mf > 30) f.vx = 0;
         if (mf === 31) f.facing = Math.sign(o.x - f.x) || f.facing; // (the dash carries him through them: he turns back to face them once it ends — the cross-up)
         if (mf === 47) sfx('sheath');
@@ -22882,7 +22883,7 @@ const LB_REACHED = {};
 // how far a blow reaches: what it did the last time (the boxes' own forward edge), or — the first time — the forward-most hand or foot of the pose it is struck in, and a hand's width
 function lbReachOf(f, mv, poseName, raw) { const k = f.key + '|' + (mv.label || ''); if (LB_REACHED[k]) return LB_REACHED[k]; const P = poseName && POSES[poseName], r0 = 0.55 * (raw || 0); if (!P) return Math.max(24, r0); const J = solve(P), s = f.ch.scale || 1; return Math.max(24, r0, s * Math.max(J.h1[0], J.h2[0], J.f1[0], J.f2[0]) + 8); } // (the pose alone under-reads a blow that comes down from above: at least over half of the box it was given)
 { const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
-    if (f && o && lbOn(f) && f.state === 'attack' && f.move && f.move.hitbox && ((LB_HIT.has(f.key) && lbHitEligible(f, f.move)) || ((f.key === 'staff' || f.key === 'paladin' || f.key === 'mirai') && !f.move.proj && !f.move.grab && !f.move.super)) && !f.move.air && f.y <= 0 && !f.hitConnected && !(f.move.kSeq && ['dash', 'leap', 'backstep', 'vanish', 'bat', 'step'].includes(f.move.kSeq.go))) { /* (not a dash: a dash's reach is fixed when it starts) */ const mv = f.move, S = mv.startup || 0, A = mv.active || 1, d = f.facing > 0 ? 1 : -1, key = f.key + '|' + (mv.label || '');
+    if (f && o && lbOn(f) && f.state === 'attack' && f.move && f.move.hitbox && !(f.key === 'ninja' && /^(swordSlash|teleKick|vanishSlide)$/.test(f.move.id)) /* (1.7.35: Kuro's runs have their own fixed length: no extra step-in) */ && ((LB_HIT.has(f.key) && lbHitEligible(f, f.move)) || ((f.key === 'staff' || f.key === 'paladin' || f.key === 'mirai') && !f.move.proj && !f.move.grab && !f.move.super)) && !f.move.air && f.y <= 0 && !f.hitConnected && !(f.move.kSeq && ['dash', 'leap', 'backstep', 'vanish', 'bat', 'step'].includes(f.move.kSeq.go))) { /* (not a dash: a dash's reach is fixed when it starts) */ const mv = f.move, S = mv.startup || 0, A = mv.active || 1, d = f.facing > 0 ? 1 : -1, key = f.key + '|' + (mv.label || '');
       const fresh = mv.dbgBox && mv.dbgBoxMf === f.mf; if (fresh) { const reach = d > 0 ? mv.dbgBox.x1 - f.x : f.x - mv.dbgBox.x0; LB_REACHED[key] = Math.max(LB_REACHED[key] || 0, reach); }
       if (f.mf >= 2 && f.mf <= S + A && (mv.lbSteppedPx || 0) < 64) { const parts = lbHurtParts(o), reach = fresh ? (d > 0 ? mv.dbgBox.x1 - f.x : f.x - mv.dbgBox.x0) : (LB_REACHED[key] || 18); let need = 1e9;
         if (parts && fresh && mv.dbgParts) { for (const b of mv.dbgParts) for (const p of parts) { if (p.y1 < b.y0 || p.y0 > b.y1) continue; need = Math.min(need, d > 0 ? p.x0 - b.x1 : b.x0 - p.x1); } } // (the least gap, along the floor, between a box of the blow and a part of the body at the same height)
@@ -25778,6 +25779,12 @@ class OpDemoCtrl {
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.35', date: '2026-12-15', notes: [
+    { g: 'クロ', items: [
+      '犬の十字牙・龍落としの走る距離が、前ダッシュ2回分を超えないように修正。',
+      '犬の十字牙：遠くから出した時は、走り抜けずに途中で止まる。',
+    ] },
+  ] },
   { v: '1.7.34', date: '2026-12-15', notes: [
     { g: 'クロ', items: [
       '→ → 系のダッシュが実際に走って見えるように修正。すべて同じ速さ（毎フレーム14px）で、距離は前ダッシュ2回分（約176px）まで。',

@@ -161,7 +161,7 @@ function specialMoveBase(id) {
       },
       onFrame(f, o, mf) {
         const mv = f.move;
-        if (mf === 5) { f.iaiX0 = f.x; f.iaiDir = Math.sign(o.x - f.x) || f.facing; mv.dogD = Math.max(0, Math.min(KURO_CAP_T, Math.abs(o.x - f.x) - 48)); mv.dogDone = 0; mv.dogHold = 0; } // (the run is fixed when it starts: up to a third of the stage, short if they are further)
+        if (mf === 5) { f.iaiX0 = f.x; f.iaiDir = Math.sign(o.x - f.x) || f.facing; mv.dogD = Math.max(0, Math.min(KURO_CAP_T, Math.abs(o.x - f.x) - 48)); mv.dogDone = 0; mv.dogHold = 0; mv.dogReach = Math.abs(o.x - f.x) - 48 <= KURO_CAP_T + 0.5; } // (the run is fixed when it starts: up to a third of the stage, short if they are further)
         mv.runNow = false; if (mv.dogD != null && mf <= 18) mv.dogDone = Math.max(0, (f.x - f.iaiX0) * f.iaiDir); // (measured, so nothing else can lengthen the run)
         if (mf >= 5 && mf <= 18 && mv.dogD != null && mv.dogDone < mv.dogD - 0.5 && !f.hitConnected && mv.dogHold < 40) { mv.runNow = true; // the approach: 14 px/F, and the clock waits at the last start-up frame until he is there
           const v = Math.min(KURO_DASH_V, mv.dogD - mv.dogDone); f.vx = 0; f.x = clamp(f.x + f.iaiDir * v, WALL_L, WALL_R); mv.dogDone += v;
@@ -171,7 +171,8 @@ function specialMoveBase(id) {
         if (mf === 18) sfx('slash');
         if (mf > 18 && mf <= 30) {
           f.vx = 0; const past = Math.sign(f.x - o.x) === f.iaiDir && Math.abs(f.x - o.x) > 70;
-          if (past || f.x <= WALL_L + 1 || f.x >= WALL_R - 1) f.mf = Math.max(f.mf, 30); else { f.x = clamp(f.x + f.iaiDir * KURO_DASH_V, WALL_L, WALL_R); parts.push({ type: 'streak', x: 0, x0: f.iaiX0, x1: f.x, y: GROUND - 100 * f.ch.scale, life: 18, max: 18 }); } // (moved directly: the run goes THROUGH them, hit or not — a hit's push-back no longer eats it)
+          // (started too far away: the run ends where its two front dashes end — it does not go on through)
+          if (past || !mv.dogReach || f.x <= WALL_L + 1 || f.x >= WALL_R - 1) f.mf = Math.max(f.mf, 30); else { f.x = clamp(f.x + f.iaiDir * KURO_DASH_V, WALL_L, WALL_R); parts.push({ type: 'streak', x: 0, x0: f.iaiX0, x1: f.x, y: GROUND - 100 * f.ch.scale, life: 18, max: 18 }); } // (moved directly: the run goes THROUGH them, hit or not — a hit's push-back no longer eats it)
         } else if (mf > 30) f.vx = 0;
         if (mf === 31) f.facing = Math.sign(o.x - f.x) || f.facing; // (the dash carries him through them: he turns back to face them once it ends — the cross-up)
         if (mf === 47) sfx('sheath');

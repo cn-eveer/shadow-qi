@@ -4,6 +4,12 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.35', date: '2026-12-15', notes: [
+    { g: 'クロ', items: [
+      '犬の十字牙・龍落としの走る距離が、前ダッシュ2回分を超えないように修正。',
+      '犬の十字牙：遠くから出した時は、走り抜けずに途中で止まる。',
+    ] },
+  ] },
   { v: '1.7.34', date: '2026-12-15', notes: [
     { g: 'クロ', items: [
       '→ → 系のダッシュが実際に走って見えるように修正。すべて同じ速さ（毎フレーム14px）で、距離は前ダッシュ2回分（約176px）まで。',
