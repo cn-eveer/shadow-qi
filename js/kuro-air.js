@@ -33,10 +33,10 @@ function kairFrame(f, o, mf, mv, id, H) {
   if (id === 'kKunaiRain') {
     if (mf < S0 - 1) ease0(Math.min(f.y, Math.max(yT, 40)), 0.3);
     f.x = mv.kX00; f.vx = 0; // (he hangs where he threw from)
-    // the kunai pin them in the air: from the first hit to the burst they hang about 60 px up (the burst then bounces them)
+    // the kunai pin them in the air: from the first hit to the burst they hang (lifted to 60 px from the floor, held where they are above it) until the burst bounces them
     if (f.hitCount >= 1 && f.lastResult === 'hit' && f.hitCount < H.length && (o.state === 'hitstun' || o.state === 'knock')) {
       if (o.state === 'hitstun') { setState(o, 'knock'); o.stun = Math.max(o.stun || 0, 40); }
-      o.juggle = true; o.vy = 0; o.vx = 0; o.y += (60 - o.y) * 0.35; }
+      o.juggle = true; o.vy = 0; o.vx = 0; if (o.y < 60) o.y += (60 - o.y) * 0.35; } // (held where they are; from the floor they are lifted to 60 px, never pulled down)
     if (mv.hitbox) { const dy = o.y - f.y; mv.hitbox = [30, 260, dy + 10, dy + 100]; }
   } else if (id === 'kTriKick') {
     const S1 = H[1].su;
@@ -99,8 +99,9 @@ const KAIR_LINK = new Set(['kFallMoon', 'kMoonWheel']), KAIR_MAXCHAIN = 3;
     const sid = kuroAirTechId(f, inp); if (!sid) return base.apply(this, arguments);
     const used = f.kAirUsed || (f.kAirUsed = new Set([mv.id]));
     if (used.has(sid) || used.size >= KAIR_MAXCHAIN) return false;
-    const cx0 = mv.kCx; if (!cx0 || cx0 === 'airsuper') mv.kCx = 'air';
-    let r; try { r = base.apply(this, arguments); } finally { mv.kCx = cx0; }
+    const cx0 = mv.kCx, act0 = mv.active; if (!cx0 || cx0 === 'airsuper') mv.kCx = 'air';
+    mv.active = act0 + Math.max(0, (mv.recovery || 0) - 6); // (the cancel is open through the whole recovery, not only 6F after the last blow: a bounce finisher shortens `active` to the blow)
+    let r; try { r = base.apply(this, arguments); } finally { mv.kCx = cx0; mv.active = act0; }
     if (r) used.add(sid);
     return r; }; }
 { const base = update; update = function (f, o, inp) { if (f && f.key === 'ninja' && f.y <= 0 && f.kAirUsed) f.kAirUsed = null; return base.apply(this, arguments); }; }
