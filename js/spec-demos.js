@@ -5,17 +5,9 @@
 const SPEC_COMBOS = {
   ninja: [ // Kuro: strings, his techniques' follow-ups, launches and bounces into juggles, the tackle, supers
   { type: 'Links', n: 'Jab confirm', tier: 'Short · weak', bars: '0', steps: [{ r: 'U, U, K', h: 0 }, { r: 'U, U, K', h: 1, k: 'string' }, { r: 'U, U, K', h: 2, k: 'string' }] },
-  { type: 'Cancels', n: 'Ox charge → Snake Strike', tier: 'Short · medium', bars: '0', steps: [{ r: '→ → + J, U', h: 0 }, { r: '→ → + J, U', h: 1, k: 'string' }] },
-  { type: 'Cancels', n: 'Ox charge → Dog Bite Cut', tier: 'Short · medium', bars: '0', steps: [{ r: '→ → + J, I', h: 0 }, { r: '→ → + J, I', h: 1, k: 'string' }] },
   { type: 'Juggles', n: 'Dragon bounce → Rat Dash Kick → flurry', tier: 'Medium · strong', bars: '0', steps: [{ r: '→ → + K, J', h: 0 }, { r: '→ → + K, J', h: 1, k: 'string' }, { r: 'U, U, U', h: 0, k: 'juggle' }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Cancels', n: 'Dragon bounce → Ox Push', tier: 'Short · strong', bars: '0', steps: [{ r: '→ → + K, K', h: 0 }, { r: '→ → + K, K', h: 1, k: 'string' }] },
-  { type: 'Cancels', n: 'Dog cross-through', tier: 'Short · strong', bars: '0', ch: 'CH', dt: 3, steps: [{ r: 'I' }, { r: '→ → + I, I', h: 0, k: 'tcancel' }, { r: '→ → + I, I', h: 1, k: 'string' }] },
-  { type: 'Cancels', n: 'Bread and butter', tier: 'Short · medium', bars: '0', ch: 'CH', dt: 3, steps: [{ r: 'I' }, { r: '→ → + I', k: 'tcancel' }] },
-  { type: 'Cancels', n: 'Rat feint → low sweep', tier: 'Short · medium', bars: '0', ax: 400, bx: 560, steps: [{ r: '← ← + J, J', h: 0 }, { r: '← ← + J, J', h: 1, k: 'ratStop' }] },
-  { type: 'Cancels', n: 'Rat feint → overhead heel', tier: 'Short · medium', bars: '0', ax: 400, bx: 560, steps: [{ r: '← ← + J, K', h: 0 }, { r: '← ← + J, K', h: 1, k: 'ratStop' }] },
   { type: 'Juggles', n: 'Rabbit Moon Leap: anti-air bounce', tier: 'Medium · strong', bars: '0', dummy: { seq: [[2, { up: true }]] }, steps: [{ r: '← ← + K' }, { r: 'U, U, U', h: 0, k: 'juggle' }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
-  { type: 'Links', n: 'Thunder stun → heavy confirm', tier: 'Medium', bars: '0', steps: [{ r: '← ← + I' }, { r: 'I', k: 'juggle' }] },
-  { type: 'Cancels', n: 'Horse Hoof Kick into Rising Fang', tier: 'Short · medium', bars: '0', ch: 'CH', dt: 3, steps: [{ r: 'K' }, { r: '→ → + U', k: 'tcancel' }] },
   { type: 'Juggles', n: 'String launcher → Triangle Kick → Clone → Back Kick', tier: 'Medium · long', bars: '0', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) → → + J', k: 'aircancel' }, { r: '(in air) ← ← + U', k: 'aircancel' }, { r: '(in air) → → + K', k: 'aircancel' }] },
   { type: 'Juggles', n: 'Uppercut launcher → Kunai Rain → Clone → Claw', tier: 'Medium · long', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) → → + U', k: 'aircancel' }, { r: '(in air) ← ← + U', k: 'aircancel' }, { r: '(in air) ← ← + I', k: 'aircancel' }] },
   { type: 'Juggles', n: 'DP into Lv3', tier: 'Medium · strongest', bars: '3', steps: [{ r: '→ → + U' }, { r: '→ → + Punch + Kick', k: 'juggle' }] },
@@ -24,7 +16,6 @@ const SPEC_COMBOS = {
   { type: 'Juggles', n: 'Heavy air normal ends the chain (lands first)', tier: 'Medium', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) I', k: 'airchain' }, { r: 'U, U, U', h: 0, k: 'juggle', land: true }, { r: 'U, U, U', h: 1, k: 'string' }, { r: 'U, U, U', h: 2, k: 'string' }] },
   { type: 'Counter', n: 'Counter-hit Horse Hoof Kick link', tier: 'Medium · strong', bars: '0', ch: 'CH', dt: 3, steps: [{ r: 'K' }, { r: 'U, I', h: 0, k: 'link' }, { r: 'U, I', h: 1, k: 'string' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + U', k: 'aircancel' }, { r: '(in air) → → + I', k: 'aircancel' }] },
   { type: 'Juggles', n: 'Low launcher → Clone Assault → Claw Descent', tier: 'Long · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + U', k: 'aircancel' }, { r: '(in air) ← ← + I', k: 'aircancel' }] },
-  { type: 'Counter', n: 'Wool Decoy → Rat Barrage', tier: 'Short · strong', bars: '0', steps: [{ r: '← ← + U' }, { r: '← ← + U, U', h: 1, k: 'ratPress' }] },
   { type: 'Counter', n: 'Sheep Wool Decoy (parry) → Lv2', tier: 'Short · strong', bars: '2', steps: [{ r: '← ← + U' }, { r: '← ← + Punch + Kick', k: 'scancel' }] },
 ],
   brawler: [ // Tetsu: strong normals and strings, armor approaches, the tackle, Rising Fist juggles
