@@ -131,7 +131,6 @@ const F171 = (() => {
     }
     if (t.rec == null && t.recAdd) mv.recovery += t.recAdd;
     if (t.rec != null) { mv.recovery = t.rec + 1;  /* (the counter reads one less than the recovery) */ mv.recPlusAmt = 0; mv.fmRec = 0; }
-    if (f.key === 'ninja' && typeof KURO_FOLLOW !== 'undefined' && KURO_FOLLOW[mv.id] && !mv.kRec8) { mv.kRec8 = true; mv.recovery += 8; } // (1.7.34: Kuro's techniques that have follow-ups recover 8F longer)
     if (typeof t.hit === 'number') { mv.minHS = 1; mv.specHit = mv.advHit = mv.hitAdv = t.hit; if (typeof t.ctr === 'number') mv.counterStun = t.ctr - t.hit; }
     if (t.blk != null) { mv.blockAdv = mv.advBlock = t.blk; mv.noGuardLag = true; f.lastMoveTech = false; }
     if (t.plain) { mv.launch = false; mv.kd = false; mv.bounce = false; mv.cpLaunch = false; if (mv.shots) mv.shots = mv.shots.map(q => ({ ...q, launch: false, kd: false })); } // (Jesse's bullets carry the launch / knockdown themselves)
