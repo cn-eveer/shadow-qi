@@ -33,6 +33,10 @@ function kairFrame(f, o, mf, mv, id, H) {
   if (id === 'kKunaiRain') {
     if (mf < S0 - 1) ease0(Math.min(f.y, Math.max(yT, 40)), 0.3);
     f.x = mv.kX00; f.vx = 0; // (he hangs where he threw from)
+    // the kunai pin them in the air: from the first hit to the burst they hang about 60 px up (the burst then bounces them)
+    if (f.hitCount >= 1 && f.lastResult === 'hit' && f.hitCount < H.length && (o.state === 'hitstun' || o.state === 'knock')) {
+      if (o.state === 'hitstun') { setState(o, 'knock'); o.stun = Math.max(o.stun || 0, 40); }
+      o.juggle = true; o.vy = 0; o.vx = 0; o.y += (60 - o.y) * 0.35; }
     if (mv.hitbox) { const dy = o.y - f.y; mv.hitbox = [30, 260, dy + 10, dy + 100]; }
   } else if (id === 'kTriKick') {
     const S1 = H[1].su;

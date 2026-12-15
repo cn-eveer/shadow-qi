@@ -24,7 +24,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Horse Hoof Dive<small>Mid. 10F · about −18 guarded (it depends on how high you are) · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
           <tr><td>Monkey Stoop Slash<small>Vanishes, then reappears 60 px in front of them (never more than 176 px from where he jumped) and slashes down. Mid. 9F · about −15 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Bird Wheel Kick<small>Mid. 15F · about −23 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Rat Kunai Rain<small>Five kunai thrown 4F apart (reach 260 px; he hangs where he threw from). High: guarded standing or crouching. 12F · −12 guarded · the fifth bursts and bounces them. 10 per kunai, 30 for the burst.</small></td><td class="cmd">→ → + U in the air</td></tr>
+          <tr><td>Rat Kunai Rain<small>Five kunai thrown 4F apart (reach 260 px; he hangs where he threw from). High: guarded standing or crouching. 12F · −12 guarded · the kunai pin them in the air (about 60 px up) until the fifth bursts and bounces them. 10 per kunai, 30 for the burst.</small></td><td class="cmd">→ → + U in the air</td></tr>
           <tr><td>Rabbit Triangle Kick<small>A rebound kick (High, 10F), then a back-flip dive (Mid, 13F later). −18 guarded · the dive bounces them. If the kick misses nothing follows and he lands with lag (18F).</small></td><td class="cmd">→ → + J in the air</td></tr>
           <tr><td>Horse Back Kick<small>High. 14F · −16 guarded · hard knockdown, they slide far. 60 damage; 20F recovery.</small></td><td class="cmd">→ → + K in the air</td></tr>
           <tr><td>Sheep Clone Assault<small>Three blows from clones: front (High, 12F), behind (High, 10F later), above (Mid, 10F later). The guard direction switches by itself. −20 guarded · the last blow bounces them. Clones only reach within 120 px.</small></td><td class="cmd">← ← + U in the air</td></tr>
@@ -95,7 +95,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>馬蹄急降下<small>中段。10F・ガード約−18（高さで変わる）・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
           <tr><td>猿落斬<small>消えて、相手の60px手前に現れて斬り下ろす（跳んだ場所から最大176px）。中段。9F・ガード約−15・ヒット：ダウン。</small></td><td class="cmd">空中で → → + I</td></tr>
           <tr><td>鳥輪蹴り<small>中段。15F・ガード約−23・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
-          <tr><td>鼠・苦無乱れ撃ち<small>苦無を4F間隔で5本（射程260px、跳んだ場所で止まったまま投げる）。上段（胴）：立ちでもしゃがみでもガード可。12F・ガード−12・5本目が爆ぜてバウンド。1本10、爆発30。</small></td><td class="cmd">空中で → → + U</td></tr>
+          <tr><td>鼠・苦無乱れ撃ち<small>苦無を4F間隔で5本（射程260px、跳んだ場所で止まったまま投げる）。上段（胴）：立ちでもしゃがみでもガード可。12F・ガード−12・当たった相手は空中に固定され、5本目が爆ぜてバウンド。1本10、爆発30。</small></td><td class="cmd">空中で → → + U</td></tr>
           <tr><td>兎・三角蹴り<small>壁蹴りの一撃目（上段（胴）・10F）→ 後方宙返りの急降下（中段・13F後）。ガード−18・急降下でバウンド。一撃目が外れたら続かず、着地で18F隙。</small></td><td class="cmd">空中で → → + J</td></tr>
           <tr><td>馬・後ろ蹴り<small>上段（胴）。14F・ガード−16・ヒット：ダウン（大きく滑る）。ダメージ60・硬直20F。</small></td><td class="cmd">空中で → → + K</td></tr>
           <tr><td>羊・影分身連携<small>分身の3連撃：正面（上段（胴）・12F）→ 背後（上段（胴）・10F後）→ 頭上（中段・10F後）。ガードの向きは自動で切り替わる。ガード−20・最後の一撃でバウンド。分身は120px以内まで。</small></td><td class="cmd">空中で ← ← + U</td></tr>
