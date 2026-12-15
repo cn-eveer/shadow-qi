@@ -11,18 +11,18 @@
    Every hit is active for 8 frames. The last hit of each air technique can be cancelled into another air technique on a hit (cx 'air'): that is how the routes chain. */
 {
   const D = SPEC_DATA.ninja, add = r => { if (!D.some(x => x.c === r.c)) D.push(r); };
-  const kunai = (i) => ({ l: 'Kunai Rain ' + (i + 1), h: 'mid', su: i ? 4 : 12, ac: 8, a: [30, 260, 15, 105], dm: 10 });
+  const kunai = (i) => ({ l: 'Kunai Rain ' + (i + 1), h: 'mid', su: i ? 4 : 12, ac: 8, a: [30, 260, -75, 90], dm: 10 });
   add({ c: '(in air) → → + U', nm: 'Rat Kunai Rain', z: '子', hits: [kunai(0), kunai(1), kunai(2), kunai(3),
-    { l: 'Kunai Rain Burst', h: 'mid', su: 4, ac: 8, rc: 24, g: -12, ht: 'hit:bounce', a: [30, 260, 15, 105], dm: 30, cx: 'air' }] });
+    { l: 'Kunai Rain Burst', h: 'mid', su: 4, ac: 8, rc: 24, g: -12, ht: 'hit:bounce', a: [30, 260, -75, 90], dm: 30, cx: 'air' }] });
   add({ c: '(in air) → → + J', nm: 'Rabbit Triangle Kick', z: '卯', hits: [
-    { l: 'Rebound Kick', h: 'mid', su: 10, ac: 8, a: [28, 100, 10, 90], dm: 30 },
-    { l: 'Back-flip Dive', h: 'mid', su: 13, ac: 8, rc: 14, g: -18, ht: 'hit:bounce', a: [20, 80, -45, 70], dm: 40, cx: 'air' }] });
+    { l: 'Rebound Kick', h: 'mid', su: 10, ac: 8, a: [28, 100, -35, 90], dm: 30 },
+    { l: 'Back-flip Dive', h: 'mid', su: 13, ac: 8, rc: 14, g: -18, ht: 'hit:bounce', a: [20, 80, -50, 105], dm: 40, cx: 'air' }] });
   add({ c: '(in air) → → + K', nm: 'Horse Back Kick', z: '午', hits: [
     { l: 'Horse Back Kick', h: 'mid', su: 14, ac: 8, rc: 20, g: -16, ht: 'hit:kd', a: [30, 110, 0, 85], dm: 60, cx: 'air' }] });
   add({ c: '(in air) ← ← + U', nm: 'Sheep Clone Assault', z: '未', hits: [
-    { l: 'Clone Strike (front)', h: 'mid', su: 12, ac: 8, a: [28, 100, 10, 100], dm: 20 },
-    { l: 'Clone Strike (behind)', h: 'mid', su: 10, ac: 8, a: [20, 130, 10, 100], dm: 20 },
-    { l: 'Clone Strike (above)', h: 'mid', su: 10, ac: 8, rc: 16, g: -20, ht: 'hit:bounce', a: [20, 120, -45, 100], dm: 40, cx: 'air' }] });
+    { l: 'Clone Strike (front)', h: 'mid', su: 12, ac: 8, a: [20, 100, -10, 100], dm: 20 },
+    { l: 'Clone Strike (behind)', h: 'mid', su: 10, ac: 8, a: [40, 150, -10, 100], dm: 20 },
+    { l: 'Clone Strike (above)', h: 'mid', su: 10, ac: 8, rc: 16, g: -20, ht: 'hit:bounce', a: [50, 140, -50, 100], dm: 40, cx: 'air' }] });
   add({ c: '(in air) ← ← + I', nm: 'Tiger Claw Descent', z: '寅', hits: [
     { l: 'Claw Descent 1', h: 'mid', su: 11, ac: 8, a: [20, 95, -45, 95], dm: 25 },
     { l: 'Claw Descent 2', h: 'mid', su: 10, ac: 8, a: [20, 95, -45, 95], dm: 25 },

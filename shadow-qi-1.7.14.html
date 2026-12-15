@@ -1127,11 +1127,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Horse Hoof Dive<small>Mid. 10F · about −18 guarded (it depends on how high you are) · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
           <tr><td>Monkey Stoop Slash<small>Vanishes, then reappears 60 px in front of them (never more than 176 px from where he jumped) and slashes down. Mid. 9F · about −15 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Bird Wheel Kick<small>Mid. 15F · about −23 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Rat Kunai Rain<small>Five kunai thrown 4F apart (reach 260 px; he hangs where he threw from). High: guarded standing or crouching. 12F · −12 guarded · the kunai pin them in the air (about 60 px up) until the fifth bursts and bounces them. 10 per kunai, 30 for the burst.</small></td><td class="cmd">→ → + U in the air</td></tr>
-          <tr><td>Rabbit Triangle Kick<small>A rebound kick (High, 10F), then a back-flip dive (Mid, 13F later). −18 guarded · the dive bounces them. If the kick misses nothing follows and he lands with lag (18F).</small></td><td class="cmd">→ → + J in the air</td></tr>
-          <tr><td>Horse Back Kick<small>High. 14F · −16 guarded · hard knockdown, they slide far. 60 damage; 20F recovery.</small></td><td class="cmd">→ → + K in the air</td></tr>
-          <tr><td>Sheep Clone Assault<small>Three blows from clones: front (High, 12F), behind (High, 10F later), above (Mid, 10F later). The guard direction switches by itself. −20 guarded · the last blow bounces them. Clones only reach within 120 px.</small></td><td class="cmd">← ← + U in the air</td></tr>
-          <tr><td>Tiger Claw Descent<small>Three Mid claws coming down: 11F, then 10F and 10F later. −22 guarded · knockdown. If the first claw misses nothing follows (24F landing lag).</small></td><td class="cmd">← ← + I in the air</td></tr>
+          <tr><td>Rat Kunai Rain<small>Five kunai thrown 4F apart (a fixed lane: 260 px forward, 110 px down; he hangs where he threw from). High: guarded standing or crouching. 12F · −12 guarded · the kunai pin them in the air (about 60 px up) until the fifth bursts and bounces them. 10 per kunai, 30 for the burst.</small></td><td class="cmd">→ → + U in the air</td></tr>
+          <tr><td>Rabbit Triangle Kick<small>A rebound kick (High, 10F, reach 28–100 px after a fixed 50 px lunge), then, only if it hit, a fixed back-flip (100 px back) and dive (Mid, 13F later, 80 px past the kick's spot). −18 guarded · the dive bounces them. If the kick misses nothing follows and he lands with lag (18F).</small></td><td class="cmd">→ → + J in the air</td></tr>
+          <tr><td>Horse Back Kick<small>High. 14F · fixed lunge ~40 px, reach 30–110 px · −16 guarded · hard knockdown, they slide far. 60 damage; 20F recovery.</small></td><td class="cmd">→ → + K in the air</td></tr>
+          <tr><td>Sheep Clone Assault<small>Three blows from clones: front (High, 12F), behind (High, 10F later), above (Mid, 10F later). The guard direction switches by itself. −20 guarded · the last blow bounces them. The clones stand at fixed spots ahead of him (20–100 px, 40–150 px, 50–140 px), wherever the opponent is.</small></td><td class="cmd">← ← + U in the air</td></tr>
+          <tr><td>Tiger Claw Descent<small>Three Mid claws coming down a fixed dive (105 px forward, 90 px down, reach 20–95 px): 11F, then 10F and 10F later. −22 guarded · knockdown. If the first claw misses nothing follows (24F landing lag).</small></td><td class="cmd">← ← + I in the air</td></tr>
           <tr><td>Boar Tusk Tempest<small>High. 14F up close (28F from 300 px away) · travels 403 px · 0 guarded · +4 on hit. Once the crescent has hit or been guarded, a forward double-tap runs him in about 110 px (once per use, never on a whiff).</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Snake Rising Fang<small>Low. 24F up close (down to 18F from 260 px away) · −12 guarded · +3 on hit (a plain hit: no launch). The dash runs at 14 px/F, up to two front dashes (176 px).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Dog Cross Fang<small>High. 18F · −17 to −19 guarded · +6 on hit. A sword dash that runs THROUGH them: he ends behind them and turns round, so the follow-up (I) cuts from the other side. The dash runs at 14 px/F up to two front dashes (176 px) and stops once he is past them.</small></td><td class="cmd">→ → + I</td></tr>
@@ -1198,11 +1198,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>馬蹄急降下<small>中段。10F・ガード約−18（高さで変わる）・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
           <tr><td>猿落斬<small>消えて、相手の60px手前に現れて斬り下ろす（跳んだ場所から最大176px）。中段。9F・ガード約−15・ヒット：ダウン。</small></td><td class="cmd">空中で → → + I</td></tr>
           <tr><td>鳥輪蹴り<small>中段。15F・ガード約−23・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
-          <tr><td>鼠・苦無乱れ撃ち<small>苦無を4F間隔で5本（射程260px、跳んだ場所で止まったまま投げる）。上段（胴）：立ちでもしゃがみでもガード可。12F・ガード−12・当たった相手は空中に固定され、5本目が爆ぜてバウンド。1本10、爆発30。</small></td><td class="cmd">空中で → → + U</td></tr>
-          <tr><td>兎・三角蹴り<small>壁蹴りの一撃目（上段（胴）・10F）→ 後方宙返りの急降下（中段・13F後）。ガード−18・急降下でバウンド。一撃目が外れたら続かず、着地で18F隙。</small></td><td class="cmd">空中で → → + J</td></tr>
-          <tr><td>馬・後ろ蹴り<small>上段（胴）。14F・ガード−16・ヒット：ダウン（大きく滑る）。ダメージ60・硬直20F。</small></td><td class="cmd">空中で → → + K</td></tr>
-          <tr><td>羊・影分身連携<small>分身の3連撃：正面（上段（胴）・12F）→ 背後（上段（胴）・10F後）→ 頭上（中段・10F後）。ガードの向きは自動で切り替わる。ガード−20・最後の一撃でバウンド。分身は120px以内まで。</small></td><td class="cmd">空中で ← ← + U</td></tr>
-          <tr><td>虎・爪降ろし<small>中段の爪3連：11F、さらに10F、10F。ガード−22・ヒット：ダウン。一撃目が外れたら続かず、着地で24F隙。</small></td><td class="cmd">空中で ← ← + I</td></tr>
+          <tr><td>鼠・苦無乱れ撃ち<small>苦無を4F間隔で5本（決まった軌道：前へ260px・下へ110px、跳んだ場所で止まったまま投げる）。上段（胴）：立ちでもしゃがみでもガード可。12F・ガード−12・当たった相手は空中に固定され、5本目が爆ぜてバウンド。1本10、爆発30。</small></td><td class="cmd">空中で → → + U</td></tr>
+          <tr><td>兎・三角蹴り<small>壁蹴りの一撃目（上段（胴）・10F・固定50pxの踏み込み、射程28〜100px）→ 当たった時だけ後方宙返り（100px後ろ）から急降下（中段・13F後・蹴った場所の80px先）。ガード−18・急降下でバウンド。一撃目が外れたら続かず、着地で18F隙。</small></td><td class="cmd">空中で → → + J</td></tr>
+          <tr><td>馬・後ろ蹴り<small>上段（胴）。14F・固定40pxの踏み込み、射程30〜110px・ガード−16・ヒット：ダウン（大きく滑る）。ダメージ60・硬直20F。</small></td><td class="cmd">空中で → → + K</td></tr>
+          <tr><td>羊・影分身連携<small>分身の3連撃：正面（上段（胴）・12F）→ 背後（上段（胴）・10F後）→ 頭上（中段・10F後）。ガードの向きは自動で切り替わる。ガード−20・最後の一撃でバウンド。分身は相手の位置に関係なく、彼の前方の決まった位置（20〜100px・40〜150px・50〜140px）に出る。</small></td><td class="cmd">空中で ← ← + U</td></tr>
+          <tr><td>虎・爪降ろし<small>中段の爪3連（前へ105px・下へ90pxの決まった降下、射程20〜95px）：11F、さらに10F、10F。ガード−22・ヒット：ダウン。一撃目が外れたら続かず、着地で24F隙。</small></td><td class="cmd">空中で ← ← + I</td></tr>
           <tr><td>猪牙嵐<small>上段。近くで14F（300px離れると28F）・飛距離403px・ガード0・ヒット+4。三日月が当たる／ガードされた後、前へ2回入力で約110px踏み込める（1回だけ・空振りでは不可）。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>蛇昇牙<small>下段。近くでは24F（260px以上離れると18F）・ガード−12・ヒット+3（ただの一撃：打ち上げなし）。ダッシュは毎フレーム14px、最大約176px（前ダッシュ2回分）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>犬の十字牙<small>上段。18F・ガード−17〜−19・ヒット+6。刀で相手を駆け抜けて背後に出る（振り向く）ので、続けて I で反対側から斬れる。毎フレーム14pxで最大約176px（前ダッシュ2回分）走る。</small></td><td class="cmd">→ → + I</td></tr>
@@ -16748,18 +16748,18 @@ if (!SPEC_DATA.staff.some(r => r.c === '← → + I')) SPEC_DATA.staff.push({ c:
    Every hit is active for 8 frames. The last hit of each air technique can be cancelled into another air technique on a hit (cx 'air'): that is how the routes chain. */
 {
   const D = SPEC_DATA.ninja, add = r => { if (!D.some(x => x.c === r.c)) D.push(r); };
-  const kunai = (i) => ({ l: 'Kunai Rain ' + (i + 1), h: 'mid', su: i ? 4 : 12, ac: 8, a: [30, 260, 15, 105], dm: 10 });
+  const kunai = (i) => ({ l: 'Kunai Rain ' + (i + 1), h: 'mid', su: i ? 4 : 12, ac: 8, a: [30, 260, -75, 90], dm: 10 });
   add({ c: '(in air) → → + U', nm: 'Rat Kunai Rain', z: '子', hits: [kunai(0), kunai(1), kunai(2), kunai(3),
-    { l: 'Kunai Rain Burst', h: 'mid', su: 4, ac: 8, rc: 24, g: -12, ht: 'hit:bounce', a: [30, 260, 15, 105], dm: 30, cx: 'air' }] });
+    { l: 'Kunai Rain Burst', h: 'mid', su: 4, ac: 8, rc: 24, g: -12, ht: 'hit:bounce', a: [30, 260, -75, 90], dm: 30, cx: 'air' }] });
   add({ c: '(in air) → → + J', nm: 'Rabbit Triangle Kick', z: '卯', hits: [
-    { l: 'Rebound Kick', h: 'mid', su: 10, ac: 8, a: [28, 100, 10, 90], dm: 30 },
-    { l: 'Back-flip Dive', h: 'mid', su: 13, ac: 8, rc: 14, g: -18, ht: 'hit:bounce', a: [20, 80, -45, 70], dm: 40, cx: 'air' }] });
+    { l: 'Rebound Kick', h: 'mid', su: 10, ac: 8, a: [28, 100, -35, 90], dm: 30 },
+    { l: 'Back-flip Dive', h: 'mid', su: 13, ac: 8, rc: 14, g: -18, ht: 'hit:bounce', a: [20, 80, -50, 105], dm: 40, cx: 'air' }] });
   add({ c: '(in air) → → + K', nm: 'Horse Back Kick', z: '午', hits: [
     { l: 'Horse Back Kick', h: 'mid', su: 14, ac: 8, rc: 20, g: -16, ht: 'hit:kd', a: [30, 110, 0, 85], dm: 60, cx: 'air' }] });
   add({ c: '(in air) ← ← + U', nm: 'Sheep Clone Assault', z: '未', hits: [
-    { l: 'Clone Strike (front)', h: 'mid', su: 12, ac: 8, a: [28, 100, 10, 100], dm: 20 },
-    { l: 'Clone Strike (behind)', h: 'mid', su: 10, ac: 8, a: [20, 130, 10, 100], dm: 20 },
-    { l: 'Clone Strike (above)', h: 'mid', su: 10, ac: 8, rc: 16, g: -20, ht: 'hit:bounce', a: [20, 120, -45, 100], dm: 40, cx: 'air' }] });
+    { l: 'Clone Strike (front)', h: 'mid', su: 12, ac: 8, a: [20, 100, -10, 100], dm: 20 },
+    { l: 'Clone Strike (behind)', h: 'mid', su: 10, ac: 8, a: [40, 150, -10, 100], dm: 20 },
+    { l: 'Clone Strike (above)', h: 'mid', su: 10, ac: 8, rc: 16, g: -20, ht: 'hit:bounce', a: [50, 140, -50, 100], dm: 40, cx: 'air' }] });
   add({ c: '(in air) ← ← + I', nm: 'Tiger Claw Descent', z: '寅', hits: [
     { l: 'Claw Descent 1', h: 'mid', su: 11, ac: 8, a: [20, 95, -45, 95], dm: 25 },
     { l: 'Claw Descent 2', h: 'mid', su: 10, ac: 8, a: [20, 95, -45, 95], dm: 25 },
@@ -25842,7 +25842,7 @@ function kairSetup(mv, id) {
   const own = mv.onFrame, own2 = mv.drawFX, H = mv.kHits;
   if (id === 'kBackKick') { mv.kdVx = 13; mv.kdVy = 4; }
   if (id === 'kuroCounterRat') { mv.kdVx = 0; return; }
-  mv.onFrame = function (f, o, mf) { own.apply(this, arguments); kairFrame(f, o, mf, mv, id, H); };
+  mv.onFrame = function (f, o, mf) { const x0 = f.x; own.apply(this, arguments); f.x = x0; /* (no chasing: the sequence engine's keep-up step toward them is undone, every move has its own fixed travel below) */ kairFrame(f, o, mf, mv, id, H); };
   mv.drawFX = function (f, o) { if (own2) own2.apply(this, arguments); kairDraw(f, o, mv, id, H); };
   if (id === 'kTriKick') mv.kRot = (f, mf) => mv.kFlipT0 != null && mf >= mv.kFlipT0 && mf < mv.kFlipT0 + 6 ? -f.facing * Math.PI * 2 * ease(clamp((mf - mv.kFlipT0) / 6, 0, 1)) : 0;
 }
@@ -25858,32 +25858,29 @@ function kairFrame(f, o, mf, mv, id, H) {
   // the whiff rule: the first hit missed -> nothing more comes out, he falls and lands with lag
   if (!mv.kGate && H.length > 1 && id !== 'kKunaiRain' && mf > act0 && !f.hitConnected) { mv.kGate = true; mv.active = Math.max(1, mf - mv.startup); mv.recovery = KAIR_WHIFF[id]; }
   if (mv.kGate) { mv.hitbox = null; f.y = Math.max(0, f.y - 7); return; }
-  const ease0 = (to, k) => { f.y += (to - f.y) * k; };
+  // FIXED RANGES: every move has its own travel and its own hit areas, measured from HIS body (never from where they are): nothing homes in on the opponent.
+  // He only stops where their body is (he never passes through them).
+  const step = (v, minGap) => { const g = (o.x - f.x) * dir; /* (positive: they are ahead of him) */ let dx = dir * v; if (g > 0 && g - v < minGap) dx = dir * Math.max(0, g - minGap); f.x = kairX(f, f.x + dx); };
+  const sink = v => { f.y = Math.max(6, f.y - v); };
   if (id === 'kKunaiRain') {
-    if (mf < S0 - 1) ease0(Math.min(f.y, Math.max(yT, 40)), 0.3);
-    f.x = mv.kX00; f.vx = 0; // (he hangs where he threw from)
-    // the kunai pin them in the air: from the first hit to the burst they hang (lifted to 60 px from the floor, held where they are above it) until the burst bounces them
-    if (f.hitCount >= 1 && f.lastResult === 'hit' && f.hitCount < H.length && (o.state === 'hitstun' || o.state === 'knock')) {
+    f.x = mv.kX00; f.vx = 0; // (he hangs where he threw from; the kunai fly down a fixed lane: 260 px forward, 110 px down)
+    if (f.hitCount >= 1 && f.lastResult === 'hit' && f.hitCount < H.length && (o.state === 'hitstun' || o.state === 'knock')) { // (the kunai pin them in the air until the burst bounces them; lifted to 60 px from the floor, held where they are above it)
       if (o.state === 'hitstun') { setState(o, 'knock'); o.stun = Math.max(o.stun || 0, 40); }
-      o.juggle = true; o.vy = 0; o.vx = 0; if (o.y < 60) o.y += (60 - o.y) * 0.35; } // (held where they are; from the floor they are lifted to 60 px, never pulled down)
-    if (mv.hitbox) { const dy = o.y - f.y; mv.hitbox = [30, 260, dy + 10, dy + 100]; }
+      o.juggle = true; o.vy = 0; o.vx = 0; if (o.y < 60) o.y += (60 - o.y) * 0.35; }
   } else if (id === 'kTriKick') {
     const S1 = H[1].su;
-    if (mf < S0 - 1) { ease0(yT, 0.35); if (gap > 62) f.x = kairX(f, f.x + dir * Math.min(9, gap - 62)); }
+    if (mf < S0 - 1) { step(6, 38); if (f.y > 30) f.y = Math.max(30, f.y - 4); } // (a fixed lunge: 6 px/F, about 50 px, the rebound kick)
     else if (mv.kFlipT0 == null && f.hitConnected) { mv.kFlipT0 = mf; mv.kXHit = f.x; mv.kYHit = f.y; }
-    if (mv.kFlipT0 != null) { const t0 = mv.kFlipT0, Lb = 6;
-      if (mf < t0 + Lb) { const p = ease(clamp((mf - t0) / Lb, 0, 1)); f.x = kairX(f, mv.kXHit - dir * 100 * p); f.y = mv.kYHit + 45 * Math.sin(Math.PI * p); }
-      else if (mf < S1 - 1) { const r = Math.max(1, S1 - 1 - mf), tx = o.x - dir * 56; f.x = kairX(f, f.x + (tx - f.x) / r); f.y += (yT - f.y) / r; }
-      else f.y += (yT - f.y) * 0.5; }
+    if (mv.kFlipT0 != null) { const t0 = mv.kFlipT0, Lb = 6; // (the follow-up: back-flip 100 px back, then a fixed dive: 180 px forward, down to the height he was hit at)
+      if (mf < t0 + Lb) { const p = ease(clamp((mf - t0) / Lb, 0, 1)); f.x = kairX(f, mv.kXHit - dir * 100 * p); f.y = mv.kYHit + 45 * Math.sin(Math.PI * p); mv.kXFl = f.x; mv.kYFl = f.y; }
+      else if (mf < S1 - 1) { const r = Math.max(1, S1 - 1 - mf); let tx = mv.kXHit + dir * 80; if ((o.x - mv.kXHit) * dir > 0 && (o.x - tx) * dir < 34) tx = o.x - dir * 34; /* (a fixed 80 px; only their body stops it, he never passes through them) */ f.x = kairX(f, f.x + (tx - f.x) / r); f.y += (Math.max(6, mv.kYHit) - f.y) / r; } } // (the dive comes down to the height of the rebound kick, 80 px ahead, and holds there while it is active; the fall at the end of the move is the engine rule below)
   } else if (id === 'kBackKick') {
-    if (mf < S0 - 1) { ease0(yT, 0.35); if (gap > 90) f.x = kairX(f, f.x + dir * Math.min(9, gap - 90)); }
+    if (mf < S0 - 1) { step(5, 70); sink(1.5); } // (a fixed lunge of 5 px/F, then the kick: reach 40-110 px from his body)
   } else if (id === 'kCloneAssault') {
-    if (mf < S0 - 1) ease0(yT, 0.3);
-    if (mv.hitbox) { const dy = o.y - f.y; mv.hitbox = gap <= 130 ? [18, Math.min(180, gap + 50), dy - 45, dy + 110] : null; }
+    if (mf < S0 - 1) sink(1); // (he hangs; the clones' blows are at fixed spots in front of him, behind that, and above)
   } else if (id === 'kClawDescent') {
-    const last = H[H.length - 1].su - 1;
-    if (mf < last) { const r = Math.max(1, last - mf); if (gap > 40) f.x = kairX(f, f.x + dir * Math.min(10, gap - 40)); f.y += (yT - f.y) / Math.max(1, r) * (mf < S0 - 1 ? 0.6 : 1); }
-    else f.y += (yT - f.y) * 0.5;
+    const last = H[H.length - 1].su - 1; // (a fixed dive: 105 px forward, 90 px down by the last claw)
+    if (mf < last) { step(105 / last, 34); f.y = Math.max(6, f.y - 90 / last); }
   }
   // the recovery is the fall: he reaches the floor on the move's last frame, so the declared guard minus is the real one (nothing is left to land after it)
   if (mf >= mv.startup + mv.active - 1) { const rem = Math.max(1, mv.startup + mv.active + mv.recovery - mf); if (f.y > 0) f.y = Math.max(0, f.y - f.y / rem); }
@@ -25896,8 +25893,11 @@ function kairDraw(f, o, mv, id, H) {
   const dir = f.kDir || f.facing, mf = f.mf;
   if (id === 'kKunaiRain') {
     mv.kuT = mv.kuT || [];
+    // the fixed lane: from his hand (28 px ahead, 72 px up) 260 px forward and 110 px down; a kunai that lands sticks where the lane meets them (never beyond 260 px), a miss flies to the end
+    const lane = d => 72 - 110 * (d / 260);
     for (let i = 0; i < H.length; i++) { const t = H[i].su - 1;
-      if (mf === t - 4 || (mf > t - 4 && !mv.kuT[i])) mv.kuT[i] = { x0: f.x + dir * 28, y0: GROUND - f.y - 72, x1: f.x + dir * Math.min(260, Math.max(40, Math.abs(o.x - f.x))), y1: GROUND - o.y - 60 - (i - 2) * 7 };
+      if (mf === t - 4 || (mf > t - 4 && !mv.kuT[i])) { const d = f.hitConnected && mf >= t ? Math.min(260, Math.max(40, Math.abs(o.x - f.x))) : 260, fan = (i - 2) * 6;
+        mv.kuT[i] = { x0: f.x + dir * 28, y0: GROUND - f.y - 72, x1: f.x + dir * d, y1: GROUND - f.y - lane(d) - fan }; }
       const k = mv.kuT[i]; if (!k || mf < t - 4) continue;
       if (mf <= t) { const p = (mf - (t - 4)) / 4, x = k.x0 + (k.x1 - k.x0) * p, y = k.y0 + (k.y1 - k.y0) * p; kairKunai(x, y, Math.atan2(k.y1 - k.y0, k.x1 - k.x0), 1); }
       else if (mf <= H[H.length - 1].su + 8) kairKunai(k.x1 - dir * 6, k.y1, Math.atan2(k.y1 - k.y0, k.x1 - k.x0), 0.9); // (stuck in them until the burst)
@@ -25907,7 +25907,8 @@ function kairDraw(f, o, mv, id, H) {
   } else if (id === 'kCloneAssault') {
     const tint = '#b48cff', pn = ['km_clF', 'km_clF', 'km_clA'], wn = ['km_clW', 'km_clW', 'km_clW2'];
     for (let i = 0; i < H.length; i++) { const t = H[i].su - 1; if (mf < t - 5 || mf > t + 6) continue;
-      const x = i === 0 ? o.x - dir * 44 : i === 1 ? o.x + dir * 46 : o.x - dir * 6, y = i === 2 ? o.y + 104 - Math.max(0, (mf - (t - 5)) * 0) : o.y, face = i === 1 ? -dir : dir;
+      // fixed spots around the point 100 px ahead of him: one in front of it, one behind it (facing back), one above it (diving down); never placed by where they are
+      const x = i === 0 ? f.x + dir * 56 : i === 1 ? f.x + dir * 146 : f.x + dir * 100, y = i === 2 ? f.y + 104 - Math.min(1, Math.max(0, (mf - (t - 5)) / 5)) * 52 : f.y, face = i === 1 ? -dir : dir;
       const pose = mf < t ? kPose(wn[i]) : kPose(i === 2 ? 'kaK' : pn[i]); ctx.save(); drawBody(f.ch.lookKey || f.key, pose, x, GROUND - y, face, hipFor(pose), { tint, alpha: 0.65 }); ctx.restore(); }
   }
 }
@@ -26054,6 +26055,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '鼠の見せ足払い（← ← + J）：ボタンを押さなくても、止まった後に下段の足払いが出る（K で頭上段の踵）。',
       '空中 → → + I：消えて相手の目の前に現れ、中段で斬り下ろす「猿落斬」に変更。',
       '空中技を5つ追加：→ → + U 鼠・苦無乱れ撃ち、→ → + J 兎・三角蹴り、→ → + K 馬・後ろ蹴り、← ← + U 羊・影分身連携、← ← + I 虎・爪降ろし。',
+      '空中技の射程と当たり判定は固定（相手の位置を追わない）。三角蹴りの急降下や影分身の位置も決まった動き。',
       '空中技は当たると別の空中技へつなげられる（1回のジャンプで最大3つ、同じ技は2回出せない）。猿落斬・鳥輪蹴りからもつなげられる。',
       'コンボ見本の空中部分を新しい空中技に差し替え（苦無乱れ撃ち→影分身→爪降ろし、三角蹴り→影分身→後ろ蹴り、鳥輪蹴り→三角蹴り→後ろ蹴りなど）。打ち上げ・バウンド・締めのないコンボ見本は削除。最長コンボも新しい空中技で締めるように変更。',
       '羊毛の身代わりで受けた直後にUを押すと、羊投げの代わりに鼠・5連（背後から5連突き、ガード不能）が出る。',

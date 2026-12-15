@@ -13,7 +13,7 @@ function kairSetup(mv, id) {
   const own = mv.onFrame, own2 = mv.drawFX, H = mv.kHits;
   if (id === 'kBackKick') { mv.kdVx = 13; mv.kdVy = 4; }
   if (id === 'kuroCounterRat') { mv.kdVx = 0; return; }
-  mv.onFrame = function (f, o, mf) { own.apply(this, arguments); kairFrame(f, o, mf, mv, id, H); };
+  mv.onFrame = function (f, o, mf) { const x0 = f.x; own.apply(this, arguments); f.x = x0; /* (no chasing: the sequence engine's keep-up step toward them is undone, every move has its own fixed travel below) */ kairFrame(f, o, mf, mv, id, H); };
   mv.drawFX = function (f, o) { if (own2) own2.apply(this, arguments); kairDraw(f, o, mv, id, H); };
   if (id === 'kTriKick') mv.kRot = (f, mf) => mv.kFlipT0 != null && mf >= mv.kFlipT0 && mf < mv.kFlipT0 + 6 ? -f.facing * Math.PI * 2 * ease(clamp((mf - mv.kFlipT0) / 6, 0, 1)) : 0;
 }
@@ -29,32 +29,29 @@ function kairFrame(f, o, mf, mv, id, H) {
   // the whiff rule: the first hit missed -> nothing more comes out, he falls and lands with lag
   if (!mv.kGate && H.length > 1 && id !== 'kKunaiRain' && mf > act0 && !f.hitConnected) { mv.kGate = true; mv.active = Math.max(1, mf - mv.startup); mv.recovery = KAIR_WHIFF[id]; }
   if (mv.kGate) { mv.hitbox = null; f.y = Math.max(0, f.y - 7); return; }
-  const ease0 = (to, k) => { f.y += (to - f.y) * k; };
+  // FIXED RANGES: every move has its own travel and its own hit areas, measured from HIS body (never from where they are): nothing homes in on the opponent.
+  // He only stops where their body is (he never passes through them).
+  const step = (v, minGap) => { const g = (o.x - f.x) * dir; /* (positive: they are ahead of him) */ let dx = dir * v; if (g > 0 && g - v < minGap) dx = dir * Math.max(0, g - minGap); f.x = kairX(f, f.x + dx); };
+  const sink = v => { f.y = Math.max(6, f.y - v); };
   if (id === 'kKunaiRain') {
-    if (mf < S0 - 1) ease0(Math.min(f.y, Math.max(yT, 40)), 0.3);
-    f.x = mv.kX00; f.vx = 0; // (he hangs where he threw from)
-    // the kunai pin them in the air: from the first hit to the burst they hang (lifted to 60 px from the floor, held where they are above it) until the burst bounces them
-    if (f.hitCount >= 1 && f.lastResult === 'hit' && f.hitCount < H.length && (o.state === 'hitstun' || o.state === 'knock')) {
+    f.x = mv.kX00; f.vx = 0; // (he hangs where he threw from; the kunai fly down a fixed lane: 260 px forward, 110 px down)
+    if (f.hitCount >= 1 && f.lastResult === 'hit' && f.hitCount < H.length && (o.state === 'hitstun' || o.state === 'knock')) { // (the kunai pin them in the air until the burst bounces them; lifted to 60 px from the floor, held where they are above it)
       if (o.state === 'hitstun') { setState(o, 'knock'); o.stun = Math.max(o.stun || 0, 40); }
-      o.juggle = true; o.vy = 0; o.vx = 0; if (o.y < 60) o.y += (60 - o.y) * 0.35; } // (held where they are; from the floor they are lifted to 60 px, never pulled down)
-    if (mv.hitbox) { const dy = o.y - f.y; mv.hitbox = [30, 260, dy + 10, dy + 100]; }
+      o.juggle = true; o.vy = 0; o.vx = 0; if (o.y < 60) o.y += (60 - o.y) * 0.35; }
   } else if (id === 'kTriKick') {
     const S1 = H[1].su;
-    if (mf < S0 - 1) { ease0(yT, 0.35); if (gap > 62) f.x = kairX(f, f.x + dir * Math.min(9, gap - 62)); }
+    if (mf < S0 - 1) { step(6, 38); if (f.y > 30) f.y = Math.max(30, f.y - 4); } // (a fixed lunge: 6 px/F, about 50 px, the rebound kick)
     else if (mv.kFlipT0 == null && f.hitConnected) { mv.kFlipT0 = mf; mv.kXHit = f.x; mv.kYHit = f.y; }
-    if (mv.kFlipT0 != null) { const t0 = mv.kFlipT0, Lb = 6;
-      if (mf < t0 + Lb) { const p = ease(clamp((mf - t0) / Lb, 0, 1)); f.x = kairX(f, mv.kXHit - dir * 100 * p); f.y = mv.kYHit + 45 * Math.sin(Math.PI * p); }
-      else if (mf < S1 - 1) { const r = Math.max(1, S1 - 1 - mf), tx = o.x - dir * 56; f.x = kairX(f, f.x + (tx - f.x) / r); f.y += (yT - f.y) / r; }
-      else f.y += (yT - f.y) * 0.5; }
+    if (mv.kFlipT0 != null) { const t0 = mv.kFlipT0, Lb = 6; // (the follow-up: back-flip 100 px back, then a fixed dive: 180 px forward, down to the height he was hit at)
+      if (mf < t0 + Lb) { const p = ease(clamp((mf - t0) / Lb, 0, 1)); f.x = kairX(f, mv.kXHit - dir * 100 * p); f.y = mv.kYHit + 45 * Math.sin(Math.PI * p); mv.kXFl = f.x; mv.kYFl = f.y; }
+      else if (mf < S1 - 1) { const r = Math.max(1, S1 - 1 - mf); let tx = mv.kXHit + dir * 80; if ((o.x - mv.kXHit) * dir > 0 && (o.x - tx) * dir < 34) tx = o.x - dir * 34; /* (a fixed 80 px; only their body stops it, he never passes through them) */ f.x = kairX(f, f.x + (tx - f.x) / r); f.y += (Math.max(6, mv.kYHit) - f.y) / r; } } // (the dive comes down to the height of the rebound kick, 80 px ahead, and holds there while it is active; the fall at the end of the move is the engine rule below)
   } else if (id === 'kBackKick') {
-    if (mf < S0 - 1) { ease0(yT, 0.35); if (gap > 90) f.x = kairX(f, f.x + dir * Math.min(9, gap - 90)); }
+    if (mf < S0 - 1) { step(5, 70); sink(1.5); } // (a fixed lunge of 5 px/F, then the kick: reach 40-110 px from his body)
   } else if (id === 'kCloneAssault') {
-    if (mf < S0 - 1) ease0(yT, 0.3);
-    if (mv.hitbox) { const dy = o.y - f.y; mv.hitbox = gap <= 130 ? [18, Math.min(180, gap + 50), dy - 45, dy + 110] : null; }
+    if (mf < S0 - 1) sink(1); // (he hangs; the clones' blows are at fixed spots in front of him, behind that, and above)
   } else if (id === 'kClawDescent') {
-    const last = H[H.length - 1].su - 1;
-    if (mf < last) { const r = Math.max(1, last - mf); if (gap > 40) f.x = kairX(f, f.x + dir * Math.min(10, gap - 40)); f.y += (yT - f.y) / Math.max(1, r) * (mf < S0 - 1 ? 0.6 : 1); }
-    else f.y += (yT - f.y) * 0.5;
+    const last = H[H.length - 1].su - 1; // (a fixed dive: 105 px forward, 90 px down by the last claw)
+    if (mf < last) { step(105 / last, 34); f.y = Math.max(6, f.y - 90 / last); }
   }
   // the recovery is the fall: he reaches the floor on the move's last frame, so the declared guard minus is the real one (nothing is left to land after it)
   if (mf >= mv.startup + mv.active - 1) { const rem = Math.max(1, mv.startup + mv.active + mv.recovery - mf); if (f.y > 0) f.y = Math.max(0, f.y - f.y / rem); }
@@ -67,8 +64,11 @@ function kairDraw(f, o, mv, id, H) {
   const dir = f.kDir || f.facing, mf = f.mf;
   if (id === 'kKunaiRain') {
     mv.kuT = mv.kuT || [];
+    // the fixed lane: from his hand (28 px ahead, 72 px up) 260 px forward and 110 px down; a kunai that lands sticks where the lane meets them (never beyond 260 px), a miss flies to the end
+    const lane = d => 72 - 110 * (d / 260);
     for (let i = 0; i < H.length; i++) { const t = H[i].su - 1;
-      if (mf === t - 4 || (mf > t - 4 && !mv.kuT[i])) mv.kuT[i] = { x0: f.x + dir * 28, y0: GROUND - f.y - 72, x1: f.x + dir * Math.min(260, Math.max(40, Math.abs(o.x - f.x))), y1: GROUND - o.y - 60 - (i - 2) * 7 };
+      if (mf === t - 4 || (mf > t - 4 && !mv.kuT[i])) { const d = f.hitConnected && mf >= t ? Math.min(260, Math.max(40, Math.abs(o.x - f.x))) : 260, fan = (i - 2) * 6;
+        mv.kuT[i] = { x0: f.x + dir * 28, y0: GROUND - f.y - 72, x1: f.x + dir * d, y1: GROUND - f.y - lane(d) - fan }; }
       const k = mv.kuT[i]; if (!k || mf < t - 4) continue;
       if (mf <= t) { const p = (mf - (t - 4)) / 4, x = k.x0 + (k.x1 - k.x0) * p, y = k.y0 + (k.y1 - k.y0) * p; kairKunai(x, y, Math.atan2(k.y1 - k.y0, k.x1 - k.x0), 1); }
       else if (mf <= H[H.length - 1].su + 8) kairKunai(k.x1 - dir * 6, k.y1, Math.atan2(k.y1 - k.y0, k.x1 - k.x0), 0.9); // (stuck in them until the burst)
@@ -78,7 +78,8 @@ function kairDraw(f, o, mv, id, H) {
   } else if (id === 'kCloneAssault') {
     const tint = '#b48cff', pn = ['km_clF', 'km_clF', 'km_clA'], wn = ['km_clW', 'km_clW', 'km_clW2'];
     for (let i = 0; i < H.length; i++) { const t = H[i].su - 1; if (mf < t - 5 || mf > t + 6) continue;
-      const x = i === 0 ? o.x - dir * 44 : i === 1 ? o.x + dir * 46 : o.x - dir * 6, y = i === 2 ? o.y + 104 - Math.max(0, (mf - (t - 5)) * 0) : o.y, face = i === 1 ? -dir : dir;
+      // fixed spots around the point 100 px ahead of him: one in front of it, one behind it (facing back), one above it (diving down); never placed by where they are
+      const x = i === 0 ? f.x + dir * 56 : i === 1 ? f.x + dir * 146 : f.x + dir * 100, y = i === 2 ? f.y + 104 - Math.min(1, Math.max(0, (mf - (t - 5)) / 5)) * 52 : f.y, face = i === 1 ? -dir : dir;
       const pose = mf < t ? kPose(wn[i]) : kPose(i === 2 ? 'kaK' : pn[i]); ctx.save(); drawBody(f.ch.lookKey || f.key, pose, x, GROUND - y, face, hipFor(pose), { tint, alpha: 0.65 }); ctx.restore(); }
   }
 }
