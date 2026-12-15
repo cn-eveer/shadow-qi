@@ -53,7 +53,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Twin Butt Strike<small>Butt Strike, Butt Strike 2. High. 9F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
           <tr><td>Butt Smash<small>Butt Strike, Butt Smash. High, High. 9F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
           <tr><td>Butt Chain Smash<small>Butt Strike, Butt Strike 2, Butt Smash. High, High. 9F · −14 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>Double Swing<small>Windmill Swing, Back Swing (mid). High, High. 24F · −5 guarded · knocks them down. Ends with an mid: guard standing.</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>Double Swing<small>Windmill Swing, Back Swing (mid). High, High. 24F · −5 guarded · knocks them down. Ends with a mid: guard standing.</small></td><td class="cmd">K, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars and can be cancelled into from any normal or technique that hits.</p>
