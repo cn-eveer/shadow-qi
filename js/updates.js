@@ -4,6 +4,12 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.14', date: '2026-12-15', notes: [
+    { g: '全員', items: [
+      '技（必殺技）は、早く当たってもガードされても、残りの持続と硬直を最後まで動く。相手ののけぞり・ガード硬直は、それに合わせて延びる（有利・不利フレームは今まで通り）。',
+      '例外：打ち上げ・バウンドの技は、追撃のために今まで通り早く動ける。',
+    ] },
+  ] },
   { v: '1.7.13', date: '2026-12-15', notes: [
     { g: '全員', items: [
       '捨て身タックルをやめて、ガードダッシュに変更（↓+P+K）。走っている間は無敵で、攻撃判定もダメージもない。ガードゲージの1/3を使う。',

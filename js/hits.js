@@ -860,12 +860,15 @@ function fixAdv(a, d, h, r) {
     d.stun = Math.max(1, end + mv.blockAdv + (!h.proj && !mv.guardStalled && !mv.super && !mv.untilLand ? GUARD_STALL : 0)); /* (landing: no guard stall after it) */ a.guardLagUntil = 0; a.guardLagNeed = 0; mv.lagLock = false;
   }
   else if (r === 'block' && mv.blockAdv != null && d.state === 'blockstun') {
-    const T = d.stun - mv.blockAdv - (!h.proj && !mv.guardStalled && !mv.super ? GUARD_STALL : 0); // (a blow — not a shot — still gets the guard stall afterwards: see checkHits)
-    if (T < left - mv.recovery && (!h.proj || mv.cutOnGuard)) { mv.active = Math.max(0, a.mf - mv.startup); mv.recovery = Math.max(1, T); } // (more of the blow is still to come than the opening allows: it ends here)
-    else mv.recovery = Math.max(1, mv.recovery + T - left);
+    // 1.7.13: however early the blow landed, he still plays out the rest of its active frames and its recovery (a technique is never cut short): the GUARDER's stun is set from his remaining frames so the table's minus stays exactly right;
+    // where the minus is bigger than what is left of the move (the guarder would be free before the end), he is held for the difference instead
+    const stall = !h.proj && !mv.guardStalled && !mv.super ? GUARD_STALL : 0, want = left + mv.blockAdv + stall;
+    if (h.proj || mv.normal) { const T = d.stun - mv.blockAdv - stall; if (T < left - mv.recovery && (!h.proj || mv.cutOnGuard)) { mv.active = Math.max(0, a.mf - mv.startup); mv.recovery = Math.max(1, T); } else mv.recovery = Math.max(1, mv.recovery + T - left); } // (a shot, or a normal: as before)
+    else if (want >= 1) d.stun = want;
+    else { d.stun = 1; mv.recovery += 1 - want; }
     a.guardLagUntil = 0; a.guardLagNeed = 0; mv.lagLock = false;
   }
-  if (r === 'hit' && mv.cutOnHit && a.mf > (mv.hitFrom != null ? Math.min(mv.hitFrom, mv.startup) : mv.startup) && a.hitCount >= (mv.multi || 1) - 1) mv.active = Math.max(0, a.mf - mv.startup); // (a long-lasting blow that has landed: it ends there, so the follow-up isn't late)
+  // (1.7.13: cutOnHit no longer ends the blow early: the rest of its active frames and its recovery are played, and the hit-stun below follows from what is left)
   if (r === 'hit' && mv.hitAdv != null && d.state === 'hitstun') d.stun = Math.max(minHS(mv), left + mv.hitAdv) + (d.wasCounter ? counterStunOf(a) : 0); // (they act once their recovery after the hit-stun is over; a counter hit adds COUNTER_STUN)
 }
 { const core = applyHit; applyHit = function (a, d, h, side, hb, hu) { const r = core.apply(this, arguments); if (r === 'hit' || r === 'block') fixAdv(a, d, h, r); if (r === 'hit' && a.ch.hitPlus && d.state === 'hitstun') d.stun += a.ch.hitPlus; /* (a fighter whose hits all leave him further ahead: Tetsu) */ if (r === 'hit' && a.move && a.move.recPlusAmt && (!a.move.normal || d.state !== 'hitstun' || a.ch.recRefund)) { a.move.recovery -= a.move.recPlusAmt; a.move.recPlusAmt = 0; } /* (Mei's longer recovery: given back when a technique lands, or a hit launches or knocks down — the follow-up keeps its timing) */ if (a.ch.possess === 'angel' && a.move && a.move.normal && a.move.str === 1 && (r === 'hit' || r === 'block') && a.hp > 0) { const n = r === 'block' ? 14 : 6; a.hp = Math.min(1000, a.hp + n); a.healT = 60; popText(a.x, GROUND - a.y - 200, '+' + n, '255,240,190'); } /* (the angel's I and K heal him: more when they're guarded) */ if ((r === 'hit' || r === 'block' || r === 'armor') && a.fd) fdContact(a, r); if ((r === 'hit' || r === 'block') && a.sorbs && a.sorbs.length && !h.orbRay && game.frame - (a.orbT || -99) > 10) { a.orbT = game.frame; orbAssist(a, a.move || {}); } /* (Lyra's orbs fire when one of her attacks lands or is guarded: one volley per attack) */ return r; }; } // a move's own advantage; the training frame data
