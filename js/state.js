@@ -284,9 +284,9 @@ function fdWatch() { // each step: measure the move, and once both can act again
 // the run in, the leap — plays that many times faster (extra steps of the move, moving him as it goes); from the first active frame on,
 // 持続 and 硬直 run at their normal speed
 function techSpeed(f, o, inp) {
-  const mv = f.move; if (!mv || !mv.speedUp || f.hitConnected || (f.pre <= 0 && f.mf >= mv.startup) || (mv.speedHold && mv.speedHold(f))) return; // (speedHold: a part of the move that keeps its own pace)
+  const mv = f.move; if (!mv || !mv.speedUp || f.hitConnected || (f.pre <= 0 && f.mf >= mv.startup) || ((mv.speedHold && mv.speedHold(f)) || mv.runNow)) return; // (speedHold: a part of the move that keeps its own pace)
   f.spdAcc = (f.spdAcc || 0) + mv.speedUp - 1;
-  while (f.spdAcc >= 1 && f.move === mv && f.state === 'attack' && !f.hitConnected && (f.pre > 0 || f.mf < mv.startup) && !(mv.speedHold && mv.speedHold(f))) { f.spdAcc -= 1; runMove(f, o, inp); if (!mv.manualY && !(mv.speedHold && mv.speedHold(f))) f.x = clamp(f.x + f.vx, WALL_L, WALL_R); }
+  while (f.spdAcc >= 1 && f.move === mv && f.state === 'attack' && !f.hitConnected && (f.pre > 0 || f.mf < mv.startup) && !((mv.speedHold && mv.speedHold(f)) || mv.runNow)) { f.spdAcc -= 1; runMove(f, o, inp); if (!mv.manualY && !((mv.speedHold && mv.speedHold(f)) || mv.runNow)) f.x = clamp(f.x + f.vx, WALL_L, WALL_R); }
 }
 // no attack carries its user further than this (dashes, rushes, lunges, step-ins, leaps out of them; supers and air attacks aside)
 const MOVE_TRAVEL = 180;
@@ -303,6 +303,8 @@ function restAfter(f, n, breath) {
   f.resting = n; f.atkCD = Math.max(f.atkCD || 0, n);
   if (breath) for (let i = 0; i < 3; i++) parts.push({ type: 'smoke', x: f.x + f.facing * (16 + i * 6) * s, y: GROUND - f.y - 124 * s, vx: f.facing * 0.7, vy: -0.3, r: 3 + i, vr: 0.3, life: 20, max: 20, col: '235,240,250', delay: i * 3 });
 }
+// 1.7.x: a technique (not a normal) with a follow-up releases it only after its whole active frames and recovery, however early it hit
+const mvFullRec = mv => !!mv && (mv.kFullRec || (mv.chain && !mv.normal && !mv.jug && !mv.air && !mv.super && mv.startup < 900));
 function runMove(f, o, inp) {
   const mv = f.move;
   if (!mv) { setState(f, 'stand'); return; }
@@ -325,7 +327,7 @@ function runMove(f, o, inp) {
   const ckey = inp.btn && mv.chain ? ((inp.down && mv.chain['d' + inp.btn]) ? 'd' + inp.btn : inp.btn) : null; // ↓ + button can pick a different next hit
   if (ckey && !f.chainQ && !mv.lagLock && mv.chain[ckey] && !inp.ff && !inp.bb && !inp.sup && !inp.fuse && f.mf <= mv.startup + mv.active + (f.ch.chainRec && f.ch.chainRec.has(mv.chain[ckey]) && !mv.jug && !mv.air ? mv.recovery : (mv.chainLate || 0))) { f.chainQ = mv.chain[ckey]; f.chainBt = inp.bt; } // (a string only if the next button comes before this hit's recovery: pressed later, it's a separate attack once the recovery is over)
   if (inp.btn && !f.chainQ && f.mf > mv.startup + mv.active - (mv.activeExt || 0) - (mv.activeAdd || 0) && f.y <= 0) f.recBuf = { inp: { ...inp }, t: game.frame }; // (pressed during the recovery: kept, and done as a separate attack the moment it's over)
-  if (f.chainQ && (f.ch.chainRec && f.ch.chainRec.has(f.chainQ) && !mv.jug && !mv.air && f.y <= 0 ? f.mf >= mv.startup + mv.active + mv.recovery /* (Lyra and Jesse: the next jab of a string comes only once this one has recovered) */ : (f.mf >= mv.startup + mv.active || (f.hitConnected && f.mf > mv.startup && !mv.jug && !mv.air && f.y <= 0)))) { // (a ground string: once this hit has connected the next one comes straight away; on a whiff, and in juggles and the air, after its active frames)
+  if (f.chainQ && (f.ch.chainRec && f.ch.chainRec.has(f.chainQ) && !mv.jug && !mv.air && f.y <= 0 ? f.mf >= mv.startup + mv.active + mv.recovery /* (Lyra and Jesse: the next jab of a string comes only once this one has recovered) */ : (f.mf >= mv.startup + mv.active || (f.hitConnected && f.mf > mv.startup && !mv.jug && !mv.air && f.y <= 0 && !mvFullRec(mv)))) && !(mvFullRec(mv) && f.mf < mv.startup + mv.active + mv.recovery)) { // (1.7.36: a Kuro technique's follow-up waits out the move's whole active frames and recovery, however early it hit) // (a ground string: once this hit has connected the next one comes straight away; on a whiff, and in juggles and the air, after its active frames)
     const id = f.chainQ; f.chainQ = null;
     const nm = chainMove(id, f);
     // only the press that queued this hit is used up, so a quick next press still counts for the following hit

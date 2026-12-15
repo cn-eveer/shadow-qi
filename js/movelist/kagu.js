@@ -37,7 +37,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv3: Secret Art: Twelve Lanterns (3 bars)<small>12 hits. 9F · moves about 220 px · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3: Secret Art: Twelve Lanterns (air) (3 bars)<small>12 hits. 9F · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv1: Flame Mantle (1 bar)<small>Power-up. The gathering is long and unguarded (about 48F): a hit stops it. Lasts 10 seconds.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Desperation Tackle (35% guard meter)<small>Mid. 16F · 0 guarded (not minus) · launches. Costs guard meter, not MP. Armor from its first frame to the end of its hit: it takes a blow and keeps going. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun. It runs up to 280 px at one steady speed, however far they are (the further, the later it comes out), with little recovery after.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
         </tbody>
       </table></div>
@@ -88,7 +88,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv3: 奥義 十二灯・緋天巡り（3ゲージ）<small>12ヒット。発生9F · 約220px進む · ガード時−40 · 打ち上げ。</small></td><td class="cmd">→ → + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: 奥義 十二灯・緋天巡り（空中）（3ゲージ）<small>12ヒット。発生9F · ガード時−40 · 打ち上げ。</small></td><td class="cmd">空中 → → + パンチ+キック</td></tr>
           <tr class="super"><td>焔纏い（1ゲージ）<small>パワーアップ。ためは長く無防備（約48F）で、被弾で中断される。10秒間、攻撃のたびに追加の効果。</small></td><td class="cmd">パンチ+キック</td></tr>
-          <tr><td>捨て身タックル（ガードゲージ35%）<small>中段。16F・ガード0（不利なし）・ヒット：打ち上げ。MPではなくガードゲージを使う。出始めから攻撃判定の終わりまでアーマー：攻撃を受けても止まらない。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せる。やられ中・ガード中は出せない。走る速さは距離に関係なく一定で、最大280px。技後の硬直も短い。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
         </tbody>
       </table></div>

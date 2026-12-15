@@ -38,7 +38,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv2 Super: Glacier Hunt (air)<small>8 hits. 9F · -18 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv3 Super: Wrath of the Earth<small>20 hits. 12F · -40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3 Super: Wrath of the Earth (air)<small>18 hits. 9F · -40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
-          <tr><td>Don: Mammoth Tackle<small>Mid. 1 hit. 16F · -14 guarded · launches.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). Supers cost whole bars.</p>
@@ -80,7 +80,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv2超必殺技：氷河の狩り（空中）<small>8ヒット。発生9F · ガード時-18 · ダウン。</small></td><td class="cmd">← ← + Punch + Kick（空中）</td></tr>
           <tr class="super"><td>Lv3超必殺技：大地の怒り<small>20ヒット。発生12F · ガード時-40 · 打ち上げ。</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3超必殺技：大地の怒り（空中）<small>18ヒット。発生9F · ガード時-40 · 打ち上げ。</small></td><td class="cmd">→ → + Punch + Kick（空中）</td></tr>
-          <tr><td>ドン：マンモスの体当たり<small>中段。1ヒット。発生16F · ガード時-14 · 打ち上げ。</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b>3本（300MP）。超必殺は1本単位で消費する。</p>

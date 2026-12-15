@@ -5,7 +5,7 @@
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card brawler" data-tab="brawler" data-lang="en">
       <h2>TETSU<span>Qi Brawler</span></h2>
-      <p class="blurb">A Bajiquan qi master: every strike stamps down into a wide horse stance. Strong, plus-on-guard normals, armored charges (Qi Drive Palm, Shoulder Charge, Cyclone Lariat), qi blasts from afar and an invincible Rising Fist against jump-ins.</p>
+      <p class="blurb">A Bajiquan qi master: every strike stamps down into a wide horse stance. Strong, plus-on-guard normals, armored charges (Qi Drive Palm, Shoulder Charge, Cyclone Lariat), qi blasts from afar and an armored Rising Fist against jump-ins.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
         <tbody>
@@ -15,7 +15,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Axe Kick<small>Mid. 22F · −4 guarded · +20 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Low Jab<small>Low. 7F · ±0 guarded · +8 on hit.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Low Kick<small>Low. 8F · ±0 guarded · +7 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Fist<small>High. 10F · −22 guarded · launches. Invincible 1–12F.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Rising Fist<small>High. 10F · −22 guarded · launches. Armor from the first frame through the hit (not against strong blows, except air attacks and overheads).</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Qi Sweep<small>Low. 14F · −10 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Jab<small>Overhead. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Kick<small>Overhead. 9F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
@@ -34,7 +34,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Earth Stomp<small>Low. 14F · ±0 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Cyclone Lariat<span class="tg aa">Anti-air</span><small>Mid · 2 hits. 25F · −4 guarded · knocks them down. Armor 4–24F (absorbs one hit). Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Super Saiyan (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. For 10 seconds his attacks hit ×1.5 and every one has armor, even against strong blows, through its recovery's first 10 frames; he takes only 60% of what lands. Grabs still go through.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Desperation Tackle (35% guard meter)<small>Mid. 16F · 0 guarded (not minus) · launches. Costs guard meter, not MP. Armor from its first frame to the end of its hit: it takes a blow and keeps going. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun. It runs up to 280 px at one steady speed, however far they are (the further, the later it comes out), with little recovery after.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Qi Barrage (2 bars)<small>5 hits. 6F · −20 guarded · knockdown (a wall splat near a wall). Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Meteor Qi Dive (air) (2 bars)<small>4 hits. 6F · −18 guarded · knockdown. Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
@@ -66,7 +66,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     </article>
     <article class="card brawler" data-tab="brawler" data-lang="ja" hidden>
       <h2>テツ<span>気の拳士</span></h2>
-      <p class="blurb">八極拳の気功使い。震脚で踏み込んで打つ。ガードされても有利な通常技、アーマー付きの突進（気功ドライブ掌・鉄山靠・旋風ラリアット）、遠くからの気弾、飛び込みには無敵の昇拳。</p>
+      <p class="blurb">八極拳の気功使い。震脚で踏み込んで打つ。ガードされても有利な通常技、アーマー付きの突進（気功ドライブ掌・鉄山靠・旋風ラリアット）、遠くからの気弾、飛び込みにはアーマー付きの昇拳。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
         <tbody>
@@ -76,7 +76,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>踵落とし<small>中段。22F・ガード−4・ヒット+20。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>下段突き<small>下段。7F・ガード±0・ヒット+8。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>下段蹴り<small>下段。8F・ガード±0・ヒット+7。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>昇拳<small>上段。10F・ガード−22・ヒット：打ち上げ。 1〜12F無敵。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>昇拳<small>上段。10F・ガード−22・ヒット：打ち上げ。 1フレ目から当たるまでアーマー（強い攻撃では止まるが、空中攻撃と頭上段では止まらない）。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>気払い<small>下段。14F・ガード−10・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中弱パンチ<small>頭上段。8F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で U</td></tr>
           <tr><td>空中弱キック<small>頭上段。9F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>
@@ -95,7 +95,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>大地踏み<small>下段。14F・ガード±0・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>旋風ラリアット<span class="tg aa">対空</span><small>中段・2ヒット。25F・ガード−4・ヒット：ダウン。 4〜24Fアーマー（1発耐える）。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：超気（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。10秒間、攻撃のダメージが1.5倍になり、すべての攻撃にアーマーが付く（強い攻撃でも止まらず、硬直の最初の10Fまで続く）。受けるダメージは60%。つかみは通る。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr><td>捨て身タックル（ガードゲージ35%）<small>中段。16F・ガード0（不利なし）・ヒット：打ち上げ。MPではなくガードゲージを使う。出始めから攻撃判定の終わりまでアーマー：攻撃を受けても止まらない。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せる。やられ中・ガード中は出せない。走る速さは距離に関係なく一定で、最大280px。技後の硬直も短い。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2：気弾連打（2ゲージ）<small>5ヒット。6F・ガード−20・ヒット：ダウン（壁際なら壁張り付き）。 発生から持続まで無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv2：流星気落とし（空中）（2ゲージ）<small>4ヒット。6F・ガード−18・ヒット：ダウン。 発生から持続まで無敵。</small></td><td class="cmd">空中で ← ← + パンチ + キック</td></tr>

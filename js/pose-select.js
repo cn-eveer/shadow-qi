@@ -5,7 +5,7 @@
 // so drawFighter can bridge the gap with a few extra in-between poses instead of a single snapped-to pose.
 function speedBridgeActive(f) {
   const mv = f.state === 'attack' && f.move; if (!mv || !mv.speedUp) return false;
-  return !f.hitConnected && (f.pre > 0 || f.mf < mv.startup) && !(mv.speedHold && mv.speedHold(f));
+  return !f.hitConnected && (f.pre > 0 || f.mf < mv.startup) && !((mv.speedHold && mv.speedHold(f)) || mv.runNow);
 }
 const STEADY_IDLE = { staff: true, paladin: true, psychic: true };
 function idlePose(phase, key, ch) { // (a possessed salaryman stands the angel's or the devil's way)

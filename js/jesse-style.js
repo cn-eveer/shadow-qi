@@ -115,7 +115,7 @@ function jeFire(f, s) { // one of the move's bullets
   const mv = f.move, o2 = { y: s.y, vx: s.vx || 22, vy: s.vy, range: s.rg, life: s.life, dmg: s.dm, stun: s.st, bstun: s.bs, push: s.ps, gdrain: s.gd, low: !!s.low, kd: !!s.kd, launch: !!s.launch, launchVy: s.lv, jugVy: s.jv, big: !!s.big, lvl: s.lvl, bounce: s.bn, stunT: s.stT, stunKind: s.stK };
   if (s.x != null) o2.x = f.x + f.facing * s.x; if (s.yAdd) o2.y += f.y;
   { const tg = other(f); if (mv && (mv.normal || mv.inString) && f.y <= 0 && !mv.air && tg && tg.y > 12 && tg.state === 'knock' && tg.juggle && !s.low && s.vy == null) { let gap = Math.abs(tg.x - f.x), fr = 6; for (let k = 0; k < 3; k++) { fr = Math.max(6, Math.round((gap - 36) / (s.vx || 22))); gap = Math.abs(tg.x + (tg.vx || 0) * fr - f.x); } const ty = tg.y + tg.vy * fr - 0.5 * G * 0.62 * fr * fr; o2.vx = clamp((gap - 36) / fr, 7, s.vx || 22); o2.vy = clamp((ty + 70 - o2.y) / fr, -3, 11); o2.life = Math.max(o2.life || 0, fr + 10); } } // (against someone in the air — a jump attack, a dive: the shot is aimed at where they will be, slower when they are close, so her normals work as anti-airs)
-  shoot(f, o2); const p = projs[projs.length - 1]; if (p && p.owner === f) { if (s.r) p.r = s.r; if (s.hh) Object.assign(p.h, s.hh); }
+  shoot(f, o2); const p = projs[projs.length - 1]; if (p && p.owner === f) { { const ci = clashInfo(mv); if (ci && p.h) { p.cl = ci; p.h.clW = ci.w; p.h.clSu = ci.su; } } /* (a normal's shot can be negated by a normal: clash.js) */ if (s.r) p.r = s.r; if (s.hh) Object.assign(p.h, s.hh); }
   if (mv && mv.jFx) jeFx(f, mv.jFx);
 }
 function jeFx(f, kind) { // each blow its own effect on top of the muzzle flash
@@ -352,8 +352,6 @@ function jesseCpu(f, o, dist, r) { const idle = !['attack', 'hitstun', 'knock', 
     { name: '14. Quick Draw into Bullet Hail', cpu: { min: 140, max: 330, meter: true }, tail: 'quick draw, bullet hail', ax: 300, bx: 520, aMeter: 200, steps: [sc('→ → + I', 'start', { btn: 'hp', ff: true }), sc('← ← + P + K', 'cancel', { btn: 'hp', sup: true, bb: true })] },
     { name: '15. Bullet Hail (2 bars)', cpu: { min: 0, max: 500, meter: true }, tail: 'bullet hail', ax: 300, bx: 560, aMeter: 200, steps: [sc('← ← + P + K', 'start', { btn: 'hp', sup: true, bb: true })] },
     { name: '16. High Noon (3 bars)', cpu: { min: 0, max: 500, meter: true }, tail: 'high noon', ax: 300, bx: 560, aMeter: 300, steps: [sc('→ → + P + K', 'start', { btn: 'hp', sup: true, ff: true })] },
-    { name: '17. Pistol-Whip Charge launches', cpu: { min: 100, max: 330 }, tail: 'pistol-whip charge, juggle shot, twin juggle shot, finishing blast', ax: 300, bx: 480,
-      steps: [sc('↓ + P + K', 'start', { btn: 'hp', sup: true, down: true }), ...J1] },
     { name: '18. Dead-Eye: quicker draw, faster bullets', tail: 'sky shot, juggle shot, twin juggle shot, finishing blast', ax: 400, bx: 480, awake: true,
       steps: [sc('↓ + I', 'start', { btn: 'hp', down: true }), ...J1] },
     { name: '19. Grab (can’t be guarded)', cpu: { min: 0, max: 130 }, tail: 'grab', ax: 400, bx: 470, steps: [sc('U + I', 'start', { btn: 'lp', grab: true })] },
@@ -397,7 +395,6 @@ JA_SUPER['BULLET HAIL'] = '弾丸の嵐'; JA_SUPER['HIGH NOON'] = '真昼の決�
     '14. Quick Draw into Bullet Hail': ['→ → + I cancels into the Lv2 super on a hit (2 bars).', '14. 早撃ちから弾丸の嵐', '早撃ち、弾丸の嵐', '→→+Iがヒットしたら←←+パンチ+キックへキャンセル（2ゲージ）。'],
     '15. Bullet Hail (2 bars)': ['Five shots fanned, then a heavy one: 245.', '15. 弾丸の嵐（2ゲージ）', '弾丸の嵐', '扇状の5発と重い最後の一発：245ダメージ。'],
     '16. High Noon (3 bars)': ['Ten shots at their boots, then one great shot: about 395.', '16. 真昼の決闘（3ゲージ）', '真昼の決闘', '足元への10発と巨大な最後の一発：約395ダメージ。'],
-    '17. Pistol-Whip Charge launches': ['↓ + P + K launches; juggle shots follow.', '17. ピストルホイップ突進で打ち上げ', 'ピストルホイップ、追撃', '↓+パンチ+キックで打ち上げ、追撃。'],
     '18. Dead-Eye: quicker draw, faster bullets': ['With Dead-Eye on: every draw 3 frames quicker, bullets 35% faster, 1.25× damage.', '18. デッドアイ：速い抜き、速い弾', 'スカイショット、追撃', 'デッドアイ中：抜くのが3F速く、弾速35%増し、ダメージ1.25倍。'],
     '19. Grab (can’t be guarded)': ['U + I: both guns holstered, he seizes and throws: 150.', '19. つかみ（ガード不能）', 'つかみ', 'U+I：銃をしまってつかみ、投げる：150ダメージ。'],
     '20. Lift, lift': ['↓ + I, U, I (Coin Shot lifts them again), K.', '20. 打ち上げ・打ち上げ', 'スカイショット、追い撃ち、コインショット、六連射の締め', '↓+I、U、I（コインショットで再び打ち上げ）、K。'],

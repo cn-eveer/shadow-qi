@@ -27,7 +27,7 @@ const F171 = (() => {
   const T = {
     ninja: {   // Kuro
       'sp.bPH': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'sp.fK': { su: 12, rec: 8, blk: -8, hit: 4, ctr: 7 },
-      'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'sp.bK': { su: 18, rec: 20, blk: -14 }, 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 18, rec: 16, blk: -14 }, 'sp.fP': { su: 20, rec: 14, blk: -20 }, 'sp.fKH': { su: 24, rec: 12, blk: -14 } },
+      'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 18, rec: 16, blk: -14 }, 'sp.fP': { su: 20, rec: 14, blk: -20 }, 'sp.fKH': { su: 24, rec: 12, blk: -14 } },
     brawler: { // Tetsu
       'sp.bPH': { su: 16, rec: 0, blk: 0, hit: 12 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'sp.fKH': { su: 14, rec: 20, blk: -14 }, 'sp.fP': { su: 16, rec: 22, blk: -12 },
       'sp.bKH': { blk: -18 }, 'sp.fK': { su: 16, rec: 16, blk: -20 } },
@@ -77,6 +77,8 @@ const F171 = (() => {
   for (const c of Object.keys(N)) for (const k of ORD) { if (typeof N[c].rec[k] === 'number') N[c].rec[k] += REC_PLUS; if (typeof N[c].blk[k] === 'number') N[c].blk[k] -= BLK_PLUS; }
   for (const k of Object.keys(T)) for (const inp of Object.keys(T[k])) { const e = T[k][inp]; if (!e || e.parry) continue; // (the parries keep their own numbers: 4F / 8F)
     T[k][inp] = { ...e, ...(e.rec != null ? { rec: e.rec + REC_PLUS } : e.blk != null ? { recAdd: REC_PLUS } : {}), ...(e.blk != null ? { blk: e.blk - BLK_PLUS } : {}) }; }
+  // 1.7.21 Kuro tuning (his own keys only): Tusk Tempest back to 0 on guard; Rising Fang up to +6F start-up at close range (see FANG_TELL; from 260 px on it is unchanged, so the far dash still lands by about frame 26); Rabbit Moon Leap 2F shorter whiff recovery
+  { const k = T.ninja; k['bf.lp'] = { ...k['bf.lp'], blk: 0 };  k['sp.bKH'] = { ...k['sp.bKH'], rec: k['sp.bKH'].rec - 2 }; }
   // ---- id lookup: which move id each input resolves to, per fighter (built once the characters exist) ----
   const IDS = {}; // fighter key → move id → entry
   const build = () => {
@@ -99,7 +101,9 @@ const F171 = (() => {
   const lightMinus = n => n <= 2 ? -6 : n === 3 ? -8 : n === 4 ? -10 : -12, heavyMinus = (n, kind) => Math.max(-20, (kind === 'p' ? -10 : -12) - 2 * Math.max(0, n - 2));
   const HO_STR = { aU2: ['p', 0], aJ2: ['k', 0], aHam: ['p', 1], aGrab: ['p', 1], aUp: ['p', 1], aVol: ['k', 1], aJF: ['k', 1] }; // (Hohen's steps carry no button of their own: the golem's blows count as I, the stones as K)
   const STR_QUICK = 2;
-  const stringTarget = (f, mv0, k) => {
+  const KF_SU = { kfBoar: 6, kfSnake: 7, kfRat: 6, kfDog: 7, kfBull: 6 }; // (Kuro's technique follow-ups: 6-7F start-up, whenever they are pressed)
+  const stringTarget = (f, mv0, k) => { const o = stringTarget0(f, mv0, k), id = mv0.strKey || mv0.id; if (o && k === 'ninja' && KF_SU[id]) o.su = KF_SU[id]; return o; };
+  const stringTarget0 = (f, mv0, k) => {
     const ho = k === 'alchemist' && HO_STR[mv0.strKey || mv0.id]; const mv = ho ? Object.assign(Object.create(mv0), { kind: ho[0], str: ho[1] }) : mv0;
     const cmd = (mv.low || mv.stance === 'c' || (typeof heightOfLabel === 'function' && heightOfLabel(k, mv.label) === 'low' || /Sweep|Trip/.test(mv.label || '')) ? 'd' : '') + NK[mv.kind + mv.str], r = N0[cmd]; if (!r || r.su[k] == null) return null;
     const n = (mv.chainDepth || 1) + 1, adj = STR_ADJ[k + '.' + mv.strKey] || {}, rowBlk = r.blk[k], rowRec = r.rec[k];
@@ -117,7 +121,8 @@ const F171 = (() => {
   const apply = (f, mv, t) => {
     mv.speedUp = 0; f.spdAcc = 0; mv.f171 = true; mv.f171t = t;
     if (t.su != null) {
-      const now = f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, d = t.su + (t.cmd !== 'dI' && !t.parry && SU_ADJ[keyOf(f)] || 0) + (f.y > 0 && !SU_ADJ[keyOf(f)] ? 1 : 0) - now; // (an air technique counts one frame less than the formula, for everyone but Jesse, whose bullets already carry the +1) // (the training counter reads one more than pre + startup + 1)
+      const FANG_TELL = keyOf(f) === 'ninja' && mv.id === 'shadowCharge' ? Math.round(6 * Math.max(0, Math.min(1, (260 - Math.abs(other(f).x - f.x)) / 160))) : 0; // (Kuro Rising Fang: +6F at 100 px or less, fading to 0 at 260 px)
+      const now = f.pre + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, d = t.su + FANG_TELL + (t.cmd !== 'dI' && !t.parry && SU_ADJ[keyOf(f)] || 0) + (f.y > 0 && !SU_ADJ[keyOf(f)] ? 1 : 0) - now; // (an air technique counts one frame less than the formula, for everyone but Jesse, whose bullets already carry the +1) // (the training counter reads one more than pre + startup + 1)
       if (d > 0) f.pre += d;
       else if (d < 0) { const cut = Math.min(f.pre, -d); f.pre -= cut; const rem = -d - cut; if (rem > 0) { mv.startup = Math.max(1, mv.startup - rem); if (mv.hitFrom != null) mv.hitFrom = Math.max(1, mv.hitFrom - rem);
         if (mv.kSeq && mv.kSeq.hits) { const same = mv.kHits === mv.kSeq.hits, hs = mv.kSeq.hits.map(h => ({ ...h, su: Math.max(1, h.su - rem) })); // (a sequence technique hits on its own clock: its hits move up with the start-up, or the active frames would be over before the blow lands)
@@ -145,9 +150,14 @@ const F171 = (() => {
   if (m && m.id === 'teleKick' && f.key === 'ninja' && !m.f171hi) { m.f171hi = true; // 1.7.1: Kuro's → → + K Dragon Drop Kick (Sky Drop Kick): he appears much higher and comes down slower, the kick active as he passes their head
     const T1 = Math.max(24, (m.startup || 22) + (m.active || 11) + 6); // (fixed at the start: a hit shortens the active frames, not the fall)
     m.onFrame = function (f, o, mf) { f.vx = 0;
+      if (mf === 1) m.farStart = Math.abs(o.x - f.x) >= 302.4; // (1.7.27: the −12 is decided by the gap at the input: 300 px; the first frame steps him back 5 px, hence 302.4)
+      if (m.tx0 == null) { m.tx0 = f.x; m.tdir = Math.sign(o.x - f.x) || f.facing; m.tD = m.chainN ? 0 : Math.max(0, Math.min(88, Math.abs(o.x - f.x) - 90)); /* (a Beast Chain link comes out of a fight already on top of them: no run-in) */ m.tDone = 0; }
+      m.tDone = Math.max(0, (f.x - m.tx0) * m.tdir); m.runNow = false; if (mf <= 5 && m.tDone < m.tD - 0.5 && (m.tHold = (m.tHold || 0) + 1) < 40) { m.runNow = true; const v = Math.min(14, m.tD - m.tDone); f.x = clamp(f.x + m.tdir * v, WALL_L, WALL_R); if (mf >= 5) f.mf = 4; } // (1.7.34: the same run as Ox Stampede — 14 px/F, up to a fifth of the stage; the clock waits at frame 4 until he has run it, then he vanishes)
       if (mf === 6) { f.hidden = true; f.invul = 10; puff(f.x, 60); sfx('vanish'); }
       if (mf === 10) { const side = Math.sign(o.x - f.x) || f.facing, up = o.y > 30 || (o.state === 'knock' && o.juggle); f.move.limbUp = up ? 18 : 6;
+        if (f.key === 'ninja' && f.move.f171t && f.move.f171t.blk != null) f.move.blockAdv = f.move.advBlock = f.move.farStart ? -12 : f.move.f171t.blk; // (1.7.21: a long-range read is paid better: −12 on guard from 300 px or more, −19 closer)
         f.tele = up ? { x1: clamp(o.x - side * 30, WALL_L, WALL_R), x2: clamp(o.x + side * 55, WALL_L, WALL_R), h: CEILING - 20 } : { x1: clamp(o.x - side * 105, WALL_L, WALL_R), x2: clamp(o.x - side * 25, WALL_L, WALL_R), h: 235 };
+        { const t = f.tele, d2 = t.x2 - t.x1; if (Math.abs(t.x2 - m.tx0) > 176) { t.x2 = m.tx0 + Math.sign(t.x2 - m.tx0) * 176; t.x1 = t.x2 - d2; } } // (1.7.33: the whole move reaches at most two front dashes from where he started)
         f.x = f.tele.x1; f.y = f.tele.h; f.facing = side; f.hidden = false; f.invul = 0; puff(f.x, f.y + 60); }
       if (f.tele && mf > 10 && mf < T1) { const e = Math.max(0, (mf - 13) / (T1 - 13)); f.x = lerp(f.tele.x1, f.tele.x2, e); f.y = f.tele.h * (1 - e) + Math.sin((mf - 10) * 0.5) * (e < 0.01 ? 3 : 0); }
       if (mf === T1) { f.y = 0; dustAt(f.x, false); } }; }
@@ -198,8 +208,8 @@ const chainLate = (f, inp, lc) => { // the next step of the string just ended (l
   if (f.ctrl && f.ctrl.consumeIf) f.ctrl.consumeIf(inp.bt); return true;
 };
 { const base = endMove; endMove = function (f) {
-    const mv = f.move, ground = mv && mv.chain && (mv.normal || mv.chainDepth) && !mv.air && !mv.jug && !mv.super && f.y <= 0 && mv.startup < 900;
-    const lc = ground ? { mv, t: game.frame, depth: mv.chainDepth || 0 } : null, rb = f.recBuf;
+    const mv = f.move, ground = mv && mv.chain && (mv.normal || mv.chainDepth || (mv.chainLate && f.key === 'ninja' && mv.id && KURO_FOLLOW[mv.id])) && !mv.air && !mv.jug && !mv.super && (f.y <= 0 || (f.key === 'ninja' && mv.chainLate)) && mv.startup < 900;
+    const lc = ground ? { mv, t: game.frame, depth: mv.chainDepth || 0, late: mv.normal || mv.chainDepth ? LATE_CHAIN : 24 } : null, rb = f.recBuf;
     if (lc && rb && game.frame - rb.t <= 20) { // (pressed during the recovery: that is the next step of the string)
       const key = (rb.inp.down && mv.chain['d' + rb.inp.btn]) ? 'd' + rb.inp.btn : rb.inp.btn;
       if (mv.chain[key] && !(rb.inp.down && rb.inp.btn === 'hp' && mv.str === 0)) { f.recBuf = null; const r = base.apply(this, arguments); if (!chainLate(f, rb.inp, lc)) f.lastChain = lc; return r; } }
@@ -207,8 +217,13 @@ const chainLate = (f, inp, lc) => { // the next step of the string just ended (l
 { const base = update; update = function (f, o, inp) {
     const lc = f && f.lastChain;
     if (lc) {
-      if (game.frame - lc.t > LATE_CHAIN || (f.state !== 'stand' && f.state !== 'crouch' && f.state !== 'walk')) f.lastChain = null;
-      else if (inp && inp.btn && !f.pre && !(inp.down && inp.btn === 'hp' && lc.mv.str === 0) && chainLate(f, inp, lc)) arguments[2] = { ...inp, btn: null }; }
+      if (game.frame - lc.t > (lc.late || LATE_CHAIN) || (f.state !== 'stand' && f.state !== 'crouch' && f.state !== 'walk' && !(lc.late > LATE_CHAIN && (f.state === 'land' || f.state === 'jump')))) f.lastChain = null;
+      else {
+        if (inp && inp.btn && f.y > 0 && lc.late > LATE_CHAIN) lc.pend = { ...inp, t: game.frame }; // (Kuro's technique follow-up pressed while he is still coming down: kept, done on landing)
+        const pin = f.y <= 0 && lc.pend && game.frame - lc.pend.t <= 10 ? lc.pend : null;
+        if (pin) lc.pend = null;
+        const use = pin || inp;
+        if (use && use.btn && !f.pre && !(use.down && use.btn === 'hp' && lc.mv.str === 0) && chainLate(f, use, lc)) arguments[2] = { ...inp, btn: null }; } }
     return base.apply(this, arguments); }; }
 
 // 1.7.1 (later request): the techniques the table above does not list recover 5F longer and are 5F more minus on guard as well (the listed ones got it in the table)

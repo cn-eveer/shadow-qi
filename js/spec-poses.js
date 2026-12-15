@@ -91,6 +91,7 @@ Object.assign(POSES, {
   kdJ: {t:30,a1u:60,a1l:140,a2u:40,a2l:130,l1u:45,l1l:95.8,l2u:20,l2l:-90}, // cKick: f1 at 52,14
   kdI: {t:24.6,a1u:60.5,a1l:214.8,a2u:-30,a2l:20,l1u:30,l1l:0,l2u:-10,l2l:-40}, // uppercut: h1 at 28,112
   kdK: {t:45,a1u:20,a1l:10,a2u:40,a2l:20,l1u:44.4,l1l:92.8,l2u:0,l2l:-90}, // sweep: f1 at 52,14
+  kSnakeLow: {t:53.6,a1u:29.1,a1l:28,a2u:-15,a2l:20,l1u:85,l1l:-15,l2u:20,l2l:-90}, // Snake Strike (low): kdU with the guard hand tucked down, so the only fist on show is the low one: h1 at 62,22
   kJab2: {t:20.5,a1u:71.3,a1l:102,a2u:-5,a2l:125,l1u:32,l1l:8,l2u:-30,l2l:-14}, // straight: h1 at 64,102
   kThrust: {t:9,a1u:94,a1l:99,a2u:-40,a2l:30,l1u:55,l1l:5,l2u:-45,l2l:-50}, // slash: h1 at 56,105
   kRise: {t:-6,a1u:68.9,a1l:124.8,a2u:-30,a2l:30,l1u:35,l1l:0,l2u:-15,l2l:-35}, // kunaiRise: h1 at 38,112

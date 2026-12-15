@@ -13,7 +13,7 @@ const ZOD = {
   '午': { kana: 'うま', e: 'Horse', j: '馬', rgb: '255,120,90', spirit: 'horse' }, '未': { kana: 'ひつじ', e: 'Sheep', j: '羊', rgb: '240,236,220', spirit: 'sheep' },
   '申': { kana: 'さる', e: 'Monkey', j: '猿', rgb: '235,195,90', spirit: 'monkey' }, '酉': { kana: 'とり', e: 'Bird', j: '鳥', rgb: '120,175,255', spirit: 'bird' },
   '戌': { kana: 'いぬ', e: 'Dog', j: '犬', rgb: '190,150,110', spirit: 'dog' }, '亥': { kana: 'いのしし', e: 'Boar', j: '猪', rgb: '220,100,140', spirit: 'boar' },
-  'B': { kana: 'うし', e: 'Bull', j: '牛', rgb: '235,80,60', spirit: 'bull' } }; // (the bull: not one of the twelve — Bull Dive and Bull Push; the ox (丑) is → → + J)
+  'B': { kana: 'うし', e: 'Bull', j: '牛', rgb: '235,80,60', spirit: 'bull' } }; // (the bull: not one of the twelve — Horse Hoof Dive and Ox Push; the ox (丑) is → → + J)
 const ZOD_ORDER = '子丑寅卯辰巳午未申酉戌亥';
 // every label → its animal (a move's own row first: "Rat Jab" is the rat, even inside U, I)
 const KURO_Z = {}; for (const r of SPEC_DATA.ninja) { const z0 = (r.z || '').charAt(0); if (z0 && !(r.nm in KURO_Z)) KURO_Z[r.nm] = z0; for (const h of r.hits) { const z = (h.z || z0 || '').charAt(0); if (z && !(h.l in KURO_Z)) KURO_Z[h.l] = z; } }

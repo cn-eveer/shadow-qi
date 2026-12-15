@@ -8,7 +8,7 @@
 const SPEC_CFG = {
   // ---------------- Kuro (ninja): the zodiac ninja, ninjutsu kamae ----------------
   ninja: {
-    idle: 'kuIdle', crouch: 'kuCrouch', aura: '170,110,255', power: ['SHADOW CLONE', '影分身の術'],
+    idle: 'kuIdle', crouch: 'kuCrouch', aura: '170,110,255', power: ['BEAST CHAIN', '十二獣連'],
     normals: { U: { pose: 'kU', wind: 'kuCoil' }, J: { pose: 'kJ', wind: 'kuCoilK' }, I: { pose: 'kI', wind: 'kuCoil' }, K: { pose: 'kK', wind: 'kuCoilK' },
       dU: { pose: 'kdU', wind: 'kuCoilLow' }, dJ: { pose: 'kdJ', wind: 'kuCoilLow' }, dI: { pose: 'kdI', wind: 'kuCoilLow' }, dK: { pose: 'kdK', wind: 'kuCoilLow' } },
     air: { p0: { pose: 'kap0G', poseA: 'kap0A', wind: 'kuAjC' }, k0: { pose: 'kak0G', poseA: 'kak0A', wind: 'kuAkC' }, p1: { pose: 'kap1G', poseA: 'kap1A', wind: 'kuAhW' }, k1: { pose: 'kak1G', poseA: 'kak1A', wind: 'kuAeW' } },
@@ -16,9 +16,9 @@ const SPEC_CFG = {
     stringPose: { n2: ['kuCoil', 'kJab2'], n3: ['kuCoil', 'kThrust'], nL: ['kuCoilLow', 'kRise'], nD: ['kuCoilLow', 'kSweep2'], kPass: ['slashW', 'kPassCut'], kFlip: ['tuck', 'kFlipHeel'] },
     tech: {
       '← → + U': { id: 'moonTempest', slot: 'bf:lp', mode: 'shot' },
-      '→ → + U': { id: 'shadowCharge', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'dash', dsp: 15.8 }, // (dashes in like → → + J, at the same pace: spec-kuro-tech.js; the page's rising-fang pose for the hit)
+      '→ → + U': { id: 'shadowCharge', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'dash', dsp: 17.5 }, // (dashes in like → → + J, at the same pace: spec-kuro-tech.js; the page's rising-fang pose for the hit)
       '→ → + I': { id: 'swordSlash', slot: 'fPH', mode: 'old' },
-      '→ → + J': { id: 'cloneStrike', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'dash', dsp: 18, noPage: true, poses: ['kHeel'], winds: ['kHeelW'] }, // (his own charging ox kick, now a heel drop from above: spec-kuro-tech.js)
+      '→ → + J': { id: 'cloneStrike', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'dash', dsp: 17.5, noPage: true, poses: ['kHeel'], winds: ['kHeelW'] }, // (his own charging ox kick, now a heel drop from above: spec-kuro-tech.js)
       '→ → + K': { id: 'teleKick', slot: 'fKH', mode: 'old', boxes: [[8, 70, -15, 25], [25, 70, 50, 70]] }, // (the dive's box rides the kicking foot, as on the page)
       '← ← + U': { id: 'kuroParry', slot: 'bP', mode: 'parry', counter: 'kuroCounter', poses: ['kPalm', 'kElbow', 'kThrust'], winds: ['palmW', 'kPalm', 'slashW'] },
       '← ← + I': { id: 'fireballs', slot: 'bPH', mode: 'shot' },
@@ -29,19 +29,17 @@ const SPEC_CFG = {
     },
     supers: {
       'Punch + Kick': { id: 'kLv1', go: 'step', poses: ['kPalm', 'kKnee', 'kBurst'], winds: ['palmW', 'kneeW', 'blastW'], knee: 1 },
-      '← ← + Punch + Kick': { id: 'kLv2', go: 'dash', goPose: 'dash', poses: ['kRush', 'kElbow', 'kU', 'kJab2', 'kFin'], winds: ['jabW', 'kPalm', 'kuCoil', 'kuCoil', 'uppercutW'] },
-      '(in air) ← ← + Punch + Kick': { id: 'kLv2Air', go: 'air', air: 'dive', poses: ['kaJ', 'kaI', 'kThrust', 'kFin'], winds: ['jump', 'jump', 'slashW', 'uppercutW'] },
-      '→ → + Punch + Kick': { id: 'kLv3', go: 'dash', goPose: 'dash', clones: [2, 5, 8],
+      '← ← + Punch + Kick': { id: 'kLv2', jugSu: 13, go: 'dash', goPose: 'dash', clones: [1, 3], poses: ['kRush', 'kElbow', 'kU', 'kJab2', 'kFin'], winds: ['jabW', 'kPalm', 'kuCoil', 'kuCoil', 'uppercutW'] },
+      '(in air) ← ← + Punch + Kick': { id: 'kLv2Air', jugSu: 13, go: 'air', air: 'dive', poses: ['kaJ', 'kaI', 'kThrust', 'kFin'], winds: ['jump', 'jump', 'slashW', 'uppercutW'] },
+      '→ → + Punch + Kick': { id: 'kLv3', jugSu: 8, go: 'dash', goPose: 'dash', clones: [2, 5, 8],
         poses: ['kRush', 'kdI', 'kI', 'kJ', 'kFlipHeel', 'kSweep2', 'kK', 'kPalm', 'kRise', 'kaK', 'kdU', 'kFin'], winds: ['jabW', 'kuCoilLow', 'slashW', 'kuCoilK', 'tuck', 'kuCoilLow', 'kuCoilK', 'palmW', 'kuCoilLow', 'jump', 'kuCoilLow', 'uppercutW'] },
-      '(in air) → → + Punch + Kick': { id: 'kLv3Air', go: 'air', air: 'float', clones: [2, 5, 8],
-        poses: ['kaU', 'kaI', 'kaK', 'kaJ', 'kaU', 'kaI', 'kaK', 'kaJ', 'kaU', 'kaI', 'kaK', 'kFin'] },
     },
   },
   // ---------------- Tetsu (brawler): Bajiquan qi master ----------------
   brawler: {
     idle: 'teIdle', crouch: 'teCrouch', aura: '255,215,90', power: ['SUPER SAIYAN', 'スーパーサイヤ'],
     normals: { U: { pose: 'teU', wind: 'teUW' }, J: { pose: 'teJ', wind: 'teGathL' }, I: { pose: 'teI', wind: 'teGath' }, K: { pose: 'teK', wind: 'teGath' },
-      dU: { pose: 'ted_U', wind: 'teCpG' }, dJ: { pose: 'ted_J', wind: 'teCpG' }, dI: { pose: 'ted_I', wind: 'teDPW', inv: [0, 12] }, dK: { pose: 'ted_K', wind: 'teSwpC' } },
+      dU: { pose: 'ted_U', wind: 'teCpG' }, dJ: { pose: 'ted_J', wind: 'teCpG' }, dI: { pose: 'ted_I', wind: 'teDPW', armor: [1, 99] }, dK: { pose: 'ted_K', wind: 'teSwpC' } },
     air: { p0: { pose: 'teap0G', poseA: 'teap0A', wind: 'teAjC' }, k0: { pose: 'teak0G', poseA: 'teak0A', wind: 'teAkC' }, p1: { pose: 'teap1G', poseA: 'teap1A', wind: 'teAhW' }, k1: { pose: 'teak1G', poseA: 'teak1A', wind: 'kuAeW' } }, meteor: ['kuMeteorC', 'kuMeteor'],
     strings: { 'U, I': ['tUp'], 'K, K': ['tAxe2'] },
     stringPose: { tUp: ['teDPW', 'teUp'], tAxe2: ['teGath', 'teAxe2'] },

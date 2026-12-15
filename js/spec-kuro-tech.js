@@ -3,10 +3,10 @@
    - every technique (→ / ← commands, ground and air) is one hit: the first hit's timing and hit area, with the last hit's result
      (launch, bounce, knockdown, stun), recovery and guard value; its damage is about three quarters of the old total;
    - → → + J (Ox Stampede Kick) is his own charging ox kick (no clones), recovering quickly, and goes on with J (Boar Stomp Kick),
-     U (Snake Strike) or I (Hound Bite Cut);
-   - → → + K (Dragon Drop Kick) is the dive alone, bouncing them off the floor on a hit, and goes on with J (Rat Dash Kick) or K (Bull Push, knockdown);
-   - → → + I (Dog Kunai Slash) goes on with I (Hound Cross Cut: through them, the cut lands from behind);
-   - → → + U (Snake Rising Fang) dashes in like → → + J, at the same pace, and launches.
+     U (Snake Strike) or I (Dog Bite Cut);
+   - → → + K (Dragon Drop Kick) is the dive alone, bouncing them off the floor on a hit, and goes on with J (Rat Dash Kick) or K (Ox Push, knockdown);
+   - → → + I (Dog Kunai Slash) goes on with I (Dog Cross Cut: through them, the cut lands from behind);
+   - → → + U (Snake Rising Fang) dashes in like → → + J, at the same pace (a plain hit since 1.7.8: no launch, as for everyone's → → + U and → → + J).
    Supers keep all their hits. Loaded after spec-data.js, before spec-engine.js. */
 {
   const D = SPEC_DATA.ninja, by = c => D.find(r => r.c === c), r5 = v => Math.max(5, Math.round(v / 5) * 5);
@@ -16,12 +16,13 @@
   one('(in air) → → + I', 0, { su: 9, ac: 18, rc: 10 }); // (a swoop: a short hang, then a dive down at them, kunai first)
   one('(in air) ← ← + K', 0, { su: 10, ac: 18 }); // (a forward somersault, the heel coming down in front)
   one('← → + U');
-  one('→ → + U', 0, { su: 24, tr: 300 }); // (the same dash as → → + J: 24 frames, up to 300 px)
+  one('→ → + U', 0, { su: 24, tr: 176 }); // (the same dash as → → + J: 24 frames, up to 300 px)
   one('→ → + I', 0, { ht: 4 }); // (leaves them standing: I goes on through them)
   one('→ → + K', 0, { ht: 'hit:bounce' });
   one('← ← + I'); one('← ← + J'); one('← ← + K');
-  { const r = by('← ← + U'); if (r && r.hits.length > 2) { const H = r.hits, last = H[H.length - 1]; r.hits = [H[0], { ...last, su: H[1].su, l: 'Ram Toss', dm: 70 }]; } } // (the parry, then one counter: the Ram Toss)
-  { const r = by('→ → + J'); if (r) r.hits = [{ l: 'Ox Stampede Kick', h: 'mid', su: 24, ac: 6, rc: 16, g: -4, ht: 6, a: [40, 88, 60, 118], dm: 55, tr: 300 }]; }
+  { const r = by('← ← + U'); if (r && r.hits.length > 2) { const H = r.hits, last = H[H.length - 1]; r.hits = [H[0], { ...last, su: H[1].su, l: 'Ram Toss', dm: 40 }]; } } // (the parry, then one counter: the Ram Toss)
+  { const r = by('← ← + J'); if (r) r.nm = 'Rat Feint Sweep', r.hits = [{ l: 'Rat Feint Sweep', h: 'low', su: 30, ac: 10, rc: 18, g: -14, ht: 'hit:down', a: [30, 90, 0, 20], dm: 40, tr: 176 }]; } // (a feint dash, then J = low sweep or K = overhead heel, see moves.js)
+  { const r = by('→ → + J'); if (r) r.hits = [{ l: 'Ox Stampede Kick', h: 'mid', su: 24, ac: 6, rc: 16, g: -4, ht: 6, a: [40, 88, 60, 118], dm: 55, tr: 176 }]; }
 }
 // Tetsu's strings (on request: the page gives him only U, I and K, K): three more, built like the page's strings (the first hit is the normal itself)
 { const B = SPEC_DATA.brawler, nr = c => B.find(r => r.c === c).hits[0], add = (c, nm, hs) => { if (!B.some(r => r.c === c)) B.push({ c, nm, hits: [{ ...nr(c[0]), rc: null, g: null, ht: null }, ...hs] }); };
@@ -47,13 +48,13 @@
     jj('staff', { nm: 'Twin Butt Strike', h: { l: 'Butt Strike 2', h: 'high', su: 8, ac: 3, a: [46, 70, 90, 106], st: 8, dm: 26, cx: 'super' } }, { nm: 'Butt Smash', h: { l: 'Butt Smash', h: 'mid', su: 13, ac: 4, rc: 24, g: -12, ht: 'hit:kd', a: [50, 100, 60, 104], st: 12, dm: 60, cx: 'super' } }); }
 }
 // has armor from its first frame to the end of its hit, and launches on a hit
-const TACKLE_GUARD = 35; // (of the 100 guard meter)
+const TACKLE_GUARD = 100 / 3; // (of the 100 guard meter: a third) 1.7.16: the tackle is a dash only
 for (const k of ['ninja', 'brawler', 'staff']) { const r = SPEC_DATA[k].find(x => x.c === 'Punch + Kick'); if (!r) continue;
   r.nm = 'Desperation Tackle'; r.c = '↓ + Punch + Kick'; /* (↓ + P + K: P + K is the 1-bar power-up) */ delete r.z; r.hits = [{ l: 'Desperation Tackle', h: 'mid', su: 16, ac: 6, rc: 26, g: -14, ht: 'hit:launch', a: [20, 75, 40, 130], dm: 70, tr: 150, cx: null }]; }
 // the follow-ups: string hits out of a technique (pressed during it, or in the first frames of its recovery)
 const KURO_FOLLOW = { cloneStrike: { lk: 'kfBoar', lp: 'kfSnake', hp: 'kfDog' }, teleKick: { lk: 'kfRat', hk: 'kfBull' }, swordSlash: { hp: 'kfCross' } };
-const KURO_FOLLOW_Z = { 'Snake Strike': '巳', 'Hound Bite Cut': '戌', 'Rat Dash Kick': '子', 'Bull Push': 'B', 'Bull Dive': 'B', 'Hound Cross Cut': '戌' }; // (the animal each one shows: B is the bull, drawn apart from the ox; in-air ↓ + K, Bull Dive, shows it too)
+const KURO_FOLLOW_Z = { 'Snake Strike': '巳', 'Dog Bite Cut': '戌', 'Rat Dash Kick': '子', 'Ox Push': 'B', 'Horse Hoof Dive': 'B', 'Dog Cross Cut': '戌', 'Rat Low Sweep': '子', 'Rat Heel Drop': '子' }; // (the animal each one shows: B is the bull, drawn apart from the ox; in-air ↓ + K, Horse Hoof Dive, shows it too)
 // (display rows for the follow-ups: the sample combos and labels name them — the moves themselves are built in spec-engine.js)
-{ const D = SPEC_DATA.ninja, by = c => D.find(r => r.c === c), FU = [['→ → + J', 'J', 'Boar Stomp Kick', 'high'], ['→ → + J', 'U', 'Snake Strike', 'high'], ['→ → + J', 'I', 'Hound Bite Cut', 'high'],
-  ['→ → + K', 'J', 'Rat Dash Kick', 'mid'], ['→ → + K', 'K', 'Bull Push', 'mid'], ['→ → + I', 'I', 'Hound Cross Cut', 'high']];
+{ const D = SPEC_DATA.ninja, by = c => D.find(r => r.c === c), FU = [['→ → + J', 'J', 'Boar Stomp Kick', 'high'], ['→ → + J', 'U', 'Snake Strike', 'low'], ['→ → + J', 'I', 'Dog Bite Cut', 'high'],
+  ['→ → + K', 'J', 'Rat Dash Kick', 'mid'], ['→ → + K', 'K', 'Ox Push', 'mid'], ['→ → + I', 'I', 'Dog Cross Cut', 'high'], ['← ← + J', 'J', 'Rat Low Sweep', 'low'], ['← ← + J', 'K', 'Rat Heel Drop', 'high']];
   for (const [t, b, l, h] of FU) { const r = by(t); if (r && !by(t + ', ' + b)) D.push({ c: t + ', ' + b, nm: l, hits: [r.hits[0], { l, h, su: 8, ac: 4, dm: 0 }] }); } }

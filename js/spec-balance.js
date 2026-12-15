@@ -11,7 +11,7 @@
 const SPEC_DMG = {
   D: g => g == null || g >= 0 ? 14 : Math.max(14, Math.min(80, Math.round(16 + 4.2 * -g))),
   FAC: { ninja: 1.0, brawler: 1.12, staff: 1.0, psychic: 1.0 },
-  SUPER_TOTAL: { 2: 245, 3: 395 }, SUPER_COMBO_K: 0.7, TACKLE: 60, AIR_TECH: 70,
+  SUPER_TOTAL: { 2: 245, 3: 395 }, SUPER_TOTAL_NINJA: { 2: 205, 3: 360 }, /* (1.7.22: Kuro's supers finish behind the opponent, so they carry about one hit less) */ SUPER_COMBO_K: 0.7, TACKLE: 60, AIR_TECH: 70,
   kind(c) { return /Punch \+ Kick/.test(c) ? (c.startsWith('↓') ? 'tackle' : c === 'Punch + Kick' ? 'power' : /← ←/.test(c) ? 'lv2' : 'lv3') : /^\(in air\) [→←]/.test(c) ? 'airtech' : /^\(in air\) /.test(c) ? 'air'
     : /^[→←] [→←] \+ [UIJK], [UIJK]$/.test(c) || /^← → \+ [UIJK], [UIJK]$/.test(c) ? 'follow' : /[→←]/.test(c) ? 'tech' : /, /.test(c) ? 'string' : 'normal'; },
 };
@@ -23,7 +23,7 @@ const SPEC_DMG = {
       else if (kind === 'air') { for (const h of H) h.dm = Math.max(10, Math.round(h.dm * 0.5)); }
       else if (kind === 'airtech') spread(H, SPEC_DMG.AIR_TECH);
       else if (kind === 'tackle') spread(H, SPEC_DMG.TACKLE);
-      else if (kind === 'lv2' || kind === 'lv3') spread(H, SPEC_DMG.SUPER_TOTAL[kind === 'lv2' ? 2 : 3], (i, n) => i === n - 1 ? 2 : 1);
+      else if (kind === 'lv2' || kind === 'lv3') spread(H, (key === 'ninja' ? SPEC_DMG.SUPER_TOTAL_NINJA : SPEC_DMG.SUPER_TOTAL)[kind === 'lv2' ? 2 : 3], (i, n) => i === n - 1 ? 2 : 1);
       else if (kind === 'tech') { const shot = r.hits.some(h => h.p) || typeof last.g !== 'number' || last.g > 0, counter = /Counter|Parry|Wool|Guard/.test(r.nm);
         if (counter) { const cs = r.hits.filter(h => h.dm > 0); spread(cs, Math.round(sum(cs) * 0.6)); }
         else if (shot) { spread(H, Math.max(20, Math.round(old * 0.55))); }

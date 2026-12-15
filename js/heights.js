@@ -25,12 +25,12 @@ const HEIGHTS = {
     'Sweep': 'low', // ↓ + K
     'Low Punch': 'mid', // ↓ + U
     'Lightning Ball': 'mid', // ← ← + I
-    'Vanish Slide': 'low', // ← ← + J
-    'Vanish Drop Kick': 'high', // ← ← + K
+    'Rat Feint Sweep': 'low', 'Rat Low Sweep': 'low', 'Rat Heel Drop': 'high', // ← ← + J (J: low; K: an overhead)
+    'Rabbit Moon Leap': 'high', // ← ← + K
     'Fire Breath': 'high', // ← ← + U
     'Full Moon Tempest': 'high', // ← → + I
     'Moon Tempest': 'high', // ← → + U
-    'Iai Slash': 'mid', // → → + I
+    'Dog Cross Fang': 'mid', // → → + I
     'Shadow Clone': 'high', // → → + J
     'Sky Drop Kick': 'high', // → → + K
     'Shadow Charge Upper': 'low', // → → + U
