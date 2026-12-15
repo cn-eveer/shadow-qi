@@ -16,13 +16,13 @@
   one('(in air) → → + I', 0, { su: 9, ac: 18, rc: 10 }); // (a swoop: a short hang, then a dive down at them, kunai first)
   one('(in air) ← ← + K', 0, { su: 10, ac: 18 }); // (a forward somersault, the heel coming down in front)
   one('← → + U');
-  one('→ → + U', 0, { su: 24, tr: 300 }); // (the same dash as → → + J: 24 frames, up to 300 px)
+  one('→ → + U', 0, { su: 24, tr: 219 }); // (the same dash as → → + J: 24 frames, up to 300 px)
   one('→ → + I', 0, { ht: 4 }); // (leaves them standing: I goes on through them)
   one('→ → + K', 0, { ht: 'hit:bounce' });
   one('← ← + I'); one('← ← + J'); one('← ← + K');
   { const r = by('← ← + U'); if (r && r.hits.length > 2) { const H = r.hits, last = H[H.length - 1]; r.hits = [H[0], { ...last, su: H[1].su, l: 'Ram Toss', dm: 40 }]; } } // (the parry, then one counter: the Ram Toss)
-  { const r = by('← ← + J'); if (r) r.nm = 'Rat Feint Sweep', r.hits = [{ l: 'Rat Feint Sweep', h: 'low', su: 30, ac: 10, rc: 18, g: -14, ht: 'hit:down', a: [30, 90, 0, 20], dm: 40, tr: 120 }]; } // (a feint dash, then J = low sweep or K = overhead heel, see moves.js)
-  { const r = by('→ → + J'); if (r) r.hits = [{ l: 'Ox Stampede Kick', h: 'mid', su: 24, ac: 6, rc: 16, g: -4, ht: 6, a: [40, 88, 60, 118], dm: 55, tr: 300 }]; }
+  { const r = by('← ← + J'); if (r) r.nm = 'Rat Feint Sweep', r.hits = [{ l: 'Rat Feint Sweep', h: 'low', su: 30, ac: 10, rc: 18, g: -14, ht: 'hit:down', a: [30, 90, 0, 20], dm: 40, tr: 219 }]; } // (a feint dash, then J = low sweep or K = overhead heel, see moves.js)
+  { const r = by('→ → + J'); if (r) r.hits = [{ l: 'Ox Stampede Kick', h: 'mid', su: 24, ac: 6, rc: 16, g: -4, ht: 6, a: [40, 88, 60, 118], dm: 55, tr: 219 }]; }
 }
 // Tetsu's strings (on request: the page gives him only U, I and K, K): three more, built like the page's strings (the first hit is the normal itself)
 { const B = SPEC_DATA.brawler, nr = c => B.find(r => r.c === c).hits[0], add = (c, nm, hs) => { if (!B.some(r => r.c === c)) B.push({ c, nm, hits: [{ ...nr(c[0]), rc: null, g: null, ht: null }, ...hs] }); };

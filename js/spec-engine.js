@@ -192,7 +192,7 @@ STRINGS.ninja.kFlip = { ...(STRINGS.ninja.nE || {}), label: 'Sheep Somersault He
 // the techniques' follow-ups (spec-kuro-tech.js: KURO_FOLLOW says which technique and button)
 Object.assign(STRINGS.ninja, {
   kfBoar: { kind: 'k', str: 0, label: 'Boar Stomp Kick', wind: 'kuCoilK', pose: 'kJ', startup: 6, active: 4, recovery: 12, dmg: 18, hitbox: [40, 82, 80, 112], raw: true, chain: null },
-  kfSnake: { kind: 'p', str: 0, label: 'Snake Strike', wind: 'kuCoilLow', pose: 'kSnakeLow', startup: 6, active: 3, recovery: 14, dmg: 36, hitbox: [42, 88, 0, 40], low: true, height: 'low', crouch: true, raw: true, chain: null },
+  kfSnake: { kind: 'p', str: 0, label: 'Snake Strike', wind: 'kuCoilLow', pose: 'kSnakeLow', startup: 7, active: 3, recovery: 14, dmg: 36, hitbox: [42, 88, 0, 40], low: true, height: 'low', crouch: true, raw: true, chain: null },
   kfDog: { kind: 'p', str: 1, label: 'Dog Bite Cut', wind: 'slashW', pose: 'kI', blade: true, startup: 7, active: 4, recovery: 20, dmg: 46, kd: true, kdVx: 6, hitbox: [45, 95, 80, 125], raw: true, chain: null,
     trail: { cx: 15, cy: 105, r: 80, a0: 80, a1: -35, col: '190,150,110' } },
   kfRat: { kind: 'k', str: 0, label: 'Rat Dash Kick', wind: 'kuCoilLow', pose: 'kdJ', startup: 6, active: 4, recovery: 14, dmg: 22, hitbox: [35, 88, 0, 70], raw: true, chain: null },
@@ -243,7 +243,7 @@ function kuroSeqFrame(f, o, mf, mv) {
   const remD = () => { initD(); return Math.max(0, mv.kDashD - Math.max(0, (f.x - mv.kDashX0) * dir)); };
   if (mv.kDashD == null && d.go !== 'backstep') initD(); // (decided on the first frame: whatever the bodies do afterwards, the dash does not grow)
   const toGo = mv.kDashD != null ? remD() : (Math.sign(o.x - f.x) === dir && gap > touchGap ? Math.max(0, gap - want) + 2 : 0);
-  const step = (sp) => { const v = Math.min(sp, remD()); f.x = clamp(f.x + dir * v, WALL_L, WALL_R); };
+  const step = (sp) => { const v = Math.min(sp, remD()); f.x = clamp(f.x + dir * v, WALL_L, WALL_R); if (f.key === 'ninja' && d.go === 'dash' && !mv.kRev && mv.kDashD > 40 && (f.x - mv.kDashX0) * dir >= mv.kDashD / 2 && typeof kuroReveal === 'function') { mv.kRev = true; kuroReveal(f, KURO_Z[mv.label] || (H[0].z || '').charAt(0)); } }; // (Kuro's dashes show their animal at the half-way point)
   const holdLeap = !d.sup && !d.tackle && d.go === 'leap' && f.key !== 'tamer', /* (Uru's leap comes down within its start-up: Sora's stoop) */ leapSp = TECH_DASH((d.travel || 280) / Math.max(1, S0 - 10));
   const holdDash = !d.sup && !d.tackle && !mv.kTackle && (d.go === 'dash' || d.go === 'step') && f.key !== 'tamer'; /* (Uru: his friends' blows are timed to the start-up, so he closes in within it) */
   // a dash goes at one speed whatever the distance (its travel over its start-up): from far away it runs the whole way, from close it covers the short way in a few frames at that same speed and stands ready for the hit

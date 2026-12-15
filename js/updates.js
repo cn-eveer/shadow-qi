@@ -4,6 +4,15 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.33', date: '2026-12-15', notes: [
+    { g: 'クロ', items: [
+      '→ → 系のダッシュを全部同じ速さに統一。途中で干支の字が出て、どの技か分かる。',
+      '昇り牙・牛突蹴り・鼠の見せ足払いは最大で舞台の1/4まで。犬の十字牙・龍落としは1/3まで。',
+      '龍落とし：少し踏み込んで消え、空中に現れる。出発点から届く距離に上限を付けた。',
+      '鼠の見せ足払い：届く距離を約120pxから約219pxに延長。',
+      '蛇の一撃：発生を6Fから7Fに。',
+    ] },
+  ] },
   { v: '1.7.32', date: '2026-12-14', notes: [
     { g: 'クロ', items: [
       '蛇の牙突き・蛇の一撃：後ろ足を引いた低い踏み込みの構えに変更。',

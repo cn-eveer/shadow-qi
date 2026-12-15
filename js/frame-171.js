@@ -101,7 +101,7 @@ const F171 = (() => {
   const lightMinus = n => n <= 2 ? -6 : n === 3 ? -8 : n === 4 ? -10 : -12, heavyMinus = (n, kind) => Math.max(-20, (kind === 'p' ? -10 : -12) - 2 * Math.max(0, n - 2));
   const HO_STR = { aU2: ['p', 0], aJ2: ['k', 0], aHam: ['p', 1], aGrab: ['p', 1], aUp: ['p', 1], aVol: ['k', 1], aJF: ['k', 1] }; // (Hohen's steps carry no button of their own: the golem's blows count as I, the stones as K)
   const STR_QUICK = 2;
-  const KF_SU = { kfBoar: 6, kfSnake: 6, kfRat: 6, kfDog: 7, kfBull: 6 }; // (Kuro's technique follow-ups: 6-7F start-up, whenever they are pressed)
+  const KF_SU = { kfBoar: 6, kfSnake: 7, kfRat: 6, kfDog: 7, kfBull: 6 }; // (Kuro's technique follow-ups: 6-7F start-up, whenever they are pressed)
   const stringTarget = (f, mv0, k) => { const o = stringTarget0(f, mv0, k), id = mv0.strKey || mv0.id; if (o && k === 'ninja' && KF_SU[id]) o.su = KF_SU[id]; return o; };
   const stringTarget0 = (f, mv0, k) => {
     const ho = k === 'alchemist' && HO_STR[mv0.strKey || mv0.id]; const mv = ho ? Object.assign(Object.create(mv0), { kind: ho[0], str: ho[1] }) : mv0;

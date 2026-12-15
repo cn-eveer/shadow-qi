@@ -10,7 +10,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | I | Tiger Claw | 10 | 14 | 7 | +3 | 16 | -12 | 8 | 32 | high |  | 21→88 / 77→125 |
 | J | Boar Stomp | 6 | 13 | 6 | +2 | 13 | -6 | 12 | 20 | high |  | -14→71 / 45→106 |
 | K | Hoof Kick | 8 | 14 | 10 | +4 | 20 | -8 | 15 | 40 | high |  | -14→64 / 44→106 |
-| ↓ + U | Fang Jab | 8 | 11 | 7 | +3 | 13 | -10 | 7 | 18 | low |  | 36→85 / -3→47 |
+| ↓ + U | Fang Jab | 8 | 11 | 7 | +3 | 13 | -10 | 7 | 18 | low |  | 31→83 / 14→84 |
 | ↓ + I | Horn Rise | 12 | 15 | 6 | launch | 60 | -16 | 8 | 64 | high |  | -22→49 / 89→144 |
 | ↓ + J | Dog Nip | 9 | 11 | 8 | +3 | 14 | -12 | 6 | 22 | low |  | -14→71 / 3→53 |
 | ↓ + K | Tail Sweep | 8 | 13 | 13 | +5 | 23 | -16 | 9 | 62 | low |  | -14→74 / 6→55 |
@@ -139,7 +139,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | Punch + Kick | Gravity Field | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
 | ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
 | ← ← + Punch + Kick | Prism Rain | 20 | 32 | 30 | launch | 60 | -24 | 38 | 250 | mid | inv | 2→130 / 36→142 |
-| → → + Punch + Kick | Crystal Storm | 17 | 54 | 0 | launch | 94 | +4 | 47 | 391 | — | inv | shot / buff |
+| → → + Punch + Kick | Crystal Storm | 18 | 54 | 0 | launch | 92 | +4 | 59 | 391 | — | inv | shot / buff |
 
 ## Aldric
 
@@ -152,7 +152,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ↓ + U | Crouch Jab | 9 | 12 | 7 | +3 | 14 | -10 | 8 | 23 | low |  | 51→114 / 0→35 |
 | ↓ + I | Blade Rise | 13 | 13 | 6 | launch | 60 | -16 | 6 | 62 | high |  | 27→194 / 93→133 |
 | ↓ + J | Poke | 10 | 13 | 8 | +3 | 16 | -12 | 8 | 27 | low |  | 58→212 / 0→66 |
-| ↓ + K | Trip | 9 | 13 | 13 | +5 | 23 | -16 | 9 | 61 | low |  | 49→193 / 0→53 |
+| ↓ + K | Trip | 9 | 13 | 13 | +5 | 23 | -16 | 9 | 61 | low |  | 49→194 / 0→53 |
 | (in air) U | Jump attack | 4 | 16 | 4 | +5 | 16 | -2 | 10 | 9 | — |  | 10→192 / 30→120 |
 | (in air) I | Jump attack | 5 | 16 | 4 | +3 | 10 | +5 | 14 | 14 | — |  | 34→201 / 101→154 |
 | (in air) J | Jump attack | 4 | 16 | 4 | +5 | 20 | -7 | 10 | 10 | — |  | 10→165 / 10→116 |
@@ -203,7 +203,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ← ← + U | Shell Block | 4 | 14 | 8 | — | — | — | — | — | mid |  | shot / buff |
 | ← ← + I | Spin Dash | 18 | 10 | 18 | launch | 16 | -17 | 11 | 75 | low | A | 31→93 / 28→56 |
 | ← ← + J | Shell Guard | 5 | 30 | 18 | — | — | — | — | — | mid |  | shot / buff |
-| ← ← + K | Geyser | 18 | 15 | 6 | launch | 55 | -19 | 6 | 79 | low |  | 39→99 / 0→110 |
+| ← ← + K | Geyser | 18 | 15 | 6 | launch | 55 | -19 | 6 | 79 | low |  | 34→94 / 0→110 |
 | Punch + Kick | High Tide | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
 | ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
 | ← ← + Punch + Kick | Rapids Rake | 22 | 37 | 30 | launch | 65 | -24 | 43 | 245 | mid | inv | -30→170 / 0→200 |
@@ -348,7 +348,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | I | Laser Baton | 9 | 13 | 12 | +3 | 20 | -7 | 17 | 41 | mid |  | -2→127 / 81→120 |
 | J | Jet Heel | 5 | 12 | 5 | +2 | 11 | -1 | 15 | 20 | mid |  | -13→91 / 25→76 |
 | K | Roller Kick | 7 | 13 | 11 | +4 | 20 | -3 | 20 | 45 | mid |  | -13→91 / 46→100 |
-| ↓ + U | Mini Drone | 7 | 11 | 5 | +3 | 11 | -5 | 10 | 14 | low |  | 20→113 / 10→74 |
+| ↓ + U | Mini Drone | 7 | 11 | 5 | +3 | 11 | -5 | 10 | 14 | low |  | 20→113 / 10→73 |
 | ↓ + I | Heart Balloon | 11 | 15 | 6 | launch | 61 | -11 | 18 | 64 | high |  | -19→53 / 42→111 |
 | ↓ + J | Ankle Snap | 8 | 12 | 7 | +3 | 14 | -7 | 11 | 20 | low |  | -16→90 / 5→44 |
 | ↓ + K | Jet Slide | 7 | 13 | 12 | +5 | 22 | -11 | 13 | 43 | low |  | -13→96 / -10→40 |
@@ -370,7 +370,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | (in air) I | Jet Dive | 5 | 17 | 298 | +12 | 24 | +5 | 18 | 44 | overhead |  | 11→105 / 18→106 |
 | (in air) K | Rocket Stomp | 5 | 17 | 298 | +14 | 31 | +6 | 23 | 48 | mid |  | -13→85 / -40→65 |
 | (in air) → → + I | Meteor Punch | 6 | 26 | 0 | +8 | 65 | -48 | 10 | 36 | mid |  | 21→118 / 64→96 |
-| (in air) ← ← + K | Loop Boost | 10 | 23 | 14 | launch | 28 | -39 | 20 | 30 | mid |  | -100→103 / -50→132 |
+| (in air) ← ← + K | Loop Boost | 10 | 23 | 14 | launch | 28 | -39 | 20 | 25 | mid |  | -100→125 / -50→162 |
 | (in air) → → + U | Jet Rush | 6 | 23 | 12 | +4 | 59 | -35 | 20 | 37 | mid |  | 30→125 / 50→88 |
 | (in air) → → + J | Jet Heel Dive | 7 | 23 | 0 | -38 | 22 | -48 | 12 | 15 | mid |  | -14→66 / 4→64 |
 | (in air) → → + K | Air Sky Lift | 8 | 21 | 6 | launch | 55 | -59 | 12 | 64 | high |  | -46→36 / -16→64 |
@@ -393,7 +393,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ↓ + J | Shin Jab | 10 | 12 | 10 | +1 | 15 | -9 | 12 | 20 | low |  | 63→91 / 57→84 |
 | ↓ + K | Garu: Low Bite | 9 | 13 | 17 | +1 | 23 | -15 | 14 | 56 | low |  | 6→134 / 0→36 |
 | ← → + U | Spear Throw | 21 | 14 | 27 | +2 | 44 | -7 | 35 | 62 | mid |  | shot / buff |
-| → → + U | Don: Mammoth Charge | 20 | 13 | 34 | 0 | 47 | -15 | 32 | 140 | mid |  | 63→141 / 0→97 |
+| → → + U | Don: Mammoth Charge | 20 | 13 | 34 | 0 | 47 | -15 | 32 | 140 | mid |  | 63→141 / 0→96 |
 | → → + I | Sora: Eagle Strike | 22 | 23 | 28 | launch | 32 | -21 | 30 | 61 | high |  | 51→156 / 54→172 |
 | → → + J | Garu: Low Dash Bite | 16 | 17 | 30 | +1 | 48 | -11 | 36 | 63 | low |  | -5→94 / 0→44 |
 | → → + K | Garu: Sabre Pounce | 26 | 20 | 5 | launch | 63 | -33 | 23 | 172 | mid |  | -5→94 / 0→190 |
@@ -420,27 +420,27 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | U | Rush Snap Kick | 4 | 11 | 8 | +2 | 13 | -3 | 15 | 15 | high |  | 34→82 / 53→114 |
 | I | Sprint Axe Heel | 7 | 14 | 10 | +5 | 21 | -8 | 15 | 33 | overhead |  | 30→100 / 40→140 |
-| J | Quick Kick | 3 | 12 | 5 | +2 | 14 | -4 | 15 | 18 | mid |  | 34→82 / 33→76 |
+| J | Quick Kick | 3 | 12 | 5 | +2 | 14 | -4 | 15 | 18 | mid |  | 34→82 / 32→76 |
 | K | Flash Roundhouse | 5 | 13 | 14 | +4 | 23 | -6 | 20 | 44 | mid |  | 32→88 / 50→100 |
-| ↓ + U | Low Shin Kick | 5 | 11 | 8 | +3 | 14 | -8 | 10 | 13 | low |  | 40→96 / 10→53 |
+| ↓ + U | Low Shin Kick | 5 | 11 | 8 | +3 | 14 | -8 | 10 | 13 | low |  | 40→97 / 10→53 |
 | ↓ + I | Rising Heel | 9 | 15 | 6 | launch | 60 | -14 | 18 | 59 | high | AA | 16→82 / 88→165 |
-| ↓ + J | Ankle Flick | 6 | 12 | 10 | +3 | 17 | -10 | 11 | 18 | low |  | 33→94 / 6→59 |
-| ↓ + K | Slide Sweep | 5 | 13 | 15 | +5 | 25 | -14 | 13 | 43 | low |  | 36→99 / 0→61 |
+| ↓ + J | Ankle Flick | 6 | 12 | 10 | +3 | 17 | -10 | 11 | 18 | low |  | 33→95 / 6→59 |
+| ↓ + K | Slide Sweep | 5 | 13 | 15 | +5 | 25 | -14 | 13 | 43 | low |  | 36→101 / 0→61 |
 | → → + U | Flicker Step | 6 | 2 | 9 | — | — | — | — | — | — |  | shot / buff |
-| → → + I | Cutting Line | 12 | 11 | 5 | launch | 55 | -24 | 19 | 89 | mid |  | -20→101 / 7→130 |
-| → → + J | Low Pass | 12 | 11 | 26 | +8 | 45 | -18 | 19 | 66 | low |  | -20→101 / 0→35 |
-| → → + K | Straight Line | 10 | 11 | 26 | +8 | 45 | -18 | 19 | 78 | mid |  | -20→101 / 7→125 |
+| → → + I | Cutting Line | 12 | 11 | 5 | launch | 55 | -24 | 19 | 89 | mid |  | -20→102 / 7→130 |
+| → → + J | Low Pass | 12 | 11 | 26 | +8 | 45 | -18 | 19 | 66 | low |  | -20→102 / 0→35 |
+| → → + K | Straight Line | 10 | 11 | 26 | +8 | 45 | -18 | 19 | 78 | mid |  | -20→102 / 7→125 |
 | ← ← + U | Wall Kick Dash | 11 | 9 | 14 | — | — | — | — | — | — |  | shot / buff |
 | ← ← + I | Vertical Liner | 12 | 36 | 31 | launch | 35 | -24 | 34 | 82 | overhead | AA | 0→150 / -10→125 |
 | ← ← + J | Sky Run | 8 | 7 | 12 | — | — | — | — | — | — |  | shot / buff |
-| ← ← + K | Charge Dash | 26 | 14 | 5 | launch | 55 | -22 | 24 | 95 | mid | A | -20→108 / -10→125 |
+| ← ← + K | Charge Dash | 26 | 14 | 5 | launch | 55 | -22 | 24 | 95 | mid | A | -20→109 / -10→125 |
 | ← ← + Punch + Kick | Lv2 Super: Crossing Lines | 7 | 55 | 30 | launch | 80 | hit (unguarded) | — | 228 | — | inv | -95→100 / 30→130 |
 | → → + Punch + Kick | Lv3 Super: Hundred Lines | 8 | 127 | 5 | launch | 139 | hit (unguarded) | — | 412 | — | inv | -120→120 / -200→260 |
 | ↓ + Punch + Kick | Shoulder Rush | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
 | Punch + Kick | Top Pace (power-up) | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
-| (in air) U | Air Snap Kick | 4 | 19 | 298 | +10 | 30 | +2 | 22 | 22 | mid |  | 40→82 / 23→74 |
+| (in air) U | Air Snap Kick | 4 | 19 | 298 | +10 | 30 | +2 | 22 | 22 | mid |  | 40→82 / 23→73 |
 | (in air) J | Air Flick | 4 | 21 | 298 | +10 | 30 | +2 | 22 | 22 | mid |  | 30→82 / 6→101 |
-| (in air) I | Air Drop Heel | 5 | 17 | 298 | +12 | 31 | +5 | 24 | 40 | mid |  | 33→105 / 18→89 |
+| (in air) I | Air Drop Heel | 5 | 17 | 298 | +12 | 31 | +5 | 24 | 40 | mid |  | 33→105 / 18→90 |
 | (in air) K | Air Heel | 5 | 17 | 298 | +14 | 33 | +6 | 25 | 43 | mid |  | 28→85 / 24→77 |
 | (in air) ↓ + K | Air Dive | 5 | 31 | 298 | launch | 1 | -14 | 23 | 52 | mid |  | -15→90 / -40→115 |
 | (in air) → → + U | Air Flicker | 5 | 2 | 4 | — | — | — | — | — | — |  | shot / buff |
