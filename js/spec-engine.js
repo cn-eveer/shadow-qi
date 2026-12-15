@@ -173,7 +173,7 @@ function kuroNormal(mv, S) {
   if (id === 'kPass') mv.hitbox = [35, 75, 90, 125]; // (the page's 93–133 px from where he started: 35–75 px from where he comes out, 168 px on, facing back)
   if (id === 'kFlip') { Object.assign(mv, { bounce: true, launch: true, kd: false, manualY: true, noPush: false, selfMove: true });
     mv.onFrame = (f, o, mf) => { const S0 = mv.startup; if (mf === 1) { f.kFx0 = f.x; f.kFgo = Math.max(0, Math.min(e.st, Math.abs(o.x - f.x) - 44)); sfx('swing'); } // (a forward somersault: 40 px on, about 75 px up, the heel coming down as he lands)
-      const k = clamp(mf / Math.max(1, S0), 0, 1); f.vx = 0; f.x = clamp(f.kFx0 + f.facing * f.kFgo * ease(k), WALL_L, WALL_R); f.y = mf <= S0 ? 75 * Math.sin(Math.PI * k) : 0; if (mf === S0 + 1) { dustAt(f.x + f.facing * 30, true); sfx('hitH'); } };
+      if (o.state === 'blockstun' && mf <= S0) f.kFgo = Math.max(f.kFgo, clamp(Math.abs(o.x - f.kFx0) - 58, 0, 130)); /* (1.7.14: a guarded opponent slid away from the first kick: the somersault follows him, at most 130 px, so the string reaches on guard) */ const k = clamp(mf / Math.max(1, S0), 0, 1); f.vx = 0; f.x = clamp(f.kFx0 + f.facing * f.kFgo * ease(k), WALL_L, WALL_R); f.y = mf <= S0 ? 75 * Math.sin(Math.PI * k) : 0; if (mf === S0 + 1) { dustAt(f.x + f.facing * 30, true); sfx('hitH'); } };
     mv.poseFn = (f, mf) => { const S0 = mv.startup; if (mf > S0 + mv.active) return null; return mf <= S0 ? lerpPose(POSES.tuck || POSES.jump, POSES.kFlipHeel, ease(clamp(mf / S0, 0, 1))) : POSES.kFlipHeel; }; }
   return mv;
 }; }

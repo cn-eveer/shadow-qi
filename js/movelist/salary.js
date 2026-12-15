@@ -22,8 +22,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Air Card Flick / Air Knee / Air Briefcase Drop / Air Heel Kick<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
           <tr><td>Briefcase Meteor<small>Mid. The briefcase driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Express Dive<small>Mid. A diving kick from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Business Card<small>High. 13F · +6 guarded · +4 on hit. A business card flung flat across the stage; long hit-stun and guard-stun, so he is ahead after it. 32.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Stapler Toss<small>High. 17F · +8 guarded · +12 on hit. The office stapler lobbed in an arc. 46.</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Business Card<small>High. 14F up close (29F from 300 px away) · −5 guarded (+4 from far away) · +4 on hit. A business card flung flat across the stage; long hit-stun and guard-stun, so from far away he is ahead after it. 32.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Stapler Toss<small>High. 18F up close (43F from 300 px away) · −5 guarded (+4 from far away) · +12 on hit (+17 from far away). The office stapler lobbed in an arc. 46.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Paper Cut Dash<small>High. 10F · −19 guarded · knockdown. A crouched run across the stage, a sheet of paper held out like a blade.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Briefcase Smash<small>Mid, mid. 26F · −21 guarded · launches. A desperate leap, the briefcase brought down.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Wet Floor Slide<small>Low. 24F · −21 guarded · bounces them. He sets down a sign and slips past it, feet first.</small></td><td class="cmd">→ → + J</td></tr>
@@ -42,7 +42,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is coming out. Guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Panic Shove<small>Business Card Jab, Necktie Flick (15F · −4), Briefcase Bump (−4), Hip Check (−6), Panic Shove. Last hit 20F · −18 guarded · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>Panic Shove<small>Business Card Jab, Necktie Flick, Briefcase Bump (a low), Hip Check (a low), Panic Shove. The hits land at 7F, 29F, 52F, 83F and 117F; −16 guarded in total (guard the 3rd and 4th crouching) · knockdown. The last shove closes in on a guarding opponent (up to 130 px).</small></td><td class="cmd">U, U, U, U, K</td></tr>
           <tr><td>Promotion Uppercut<small>Business Card Jab, … , Promotion Uppercut. 7F · −10 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Deadline Dash<small>A sprinting shove, papers flying. 7F · −10 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
           <tr><td>Heel Stomp / Briefcase Sweep<small>Low. J, J (6F · −6), then K: Briefcase Sweep lands at 52F; −14 guarded in total · knockdown. J, K goes to the sweep after one J (sweep at 25F, −12 guarded).</small></td><td class="cmd">J, J, K</td></tr>
@@ -83,8 +83,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>空中名刺弾き／空中膝／空中カバン落とし／空中かかと蹴り<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
           <tr><td>カバン流星<small>中段。空中からカバンを突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
           <tr><td>急行ダイブ<small>中段。空中からの急降下キック：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
-          <tr><td>名刺手裏剣<small>上段。13F・ガード+6・ヒット+4。名刺が画面を真っ直ぐ飛ぶ。のけぞり・ガード硬直が長く、当たったあとは田中が有利。32。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ホッチキス投げ<small>上段。17F・ガード+8・ヒット+12。オフィスのホッチキスを山なりに投げる。46。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>名刺手裏剣<small>上段。近くで14F（300px離れると29F）・ガード−5（遠くからは+4）・ヒット+4。名刺が画面を真っ直ぐ飛ぶ。のけぞり・ガード硬直が長く、遠くから当たったあとは田中が有利。32。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>ホッチキス投げ<small>上段。近くで18F（300px離れると43F）・ガード−5（遠くからは+4）・ヒット+12（遠くからは+17）。オフィスのホッチキスを山なりに投げる。46。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>ペーパーカットダッシュ<small>上段。10F・ガード−19・ダウン。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>カバン叩き<small>中段（頭上から）。26F・ガード−21・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>濡れた床スライド<small>下段。24F・ガード−21・バウンド。看板を置いて、そのまま足から滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
@@ -103,7 +103,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の技が出ている間に次のボタンを押す。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>慌てた突き飛ばし<small>名刺ジャブ、ネクタイ払い（15F・−4）、カバン押し（−4）、ヒップチェック（−6）、慌てた突き飛ばし。最後は20F・ガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>慌てた突き飛ばし<small>名刺ジャブ、ネクタイ払い、カバン押し（下段）、ヒップチェック（下段）、慌てた突き飛ばし。ヒットは7F・29F・52F・83F・117F。全体でガード−16（3発目と4発目はしゃがみガード）・ダウン。最後の突き飛ばしはガード中の相手を追って届く（最大130px）。</small></td><td class="cmd">U, U, U, U, K</td></tr>
           <tr><td>昇進アッパー<small>名刺ジャブ、…、昇進アッパー。7F・ガード−10・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>締め切りダッシュ<small>全力疾走の突き飛ばし、書類が舞う。7F・ガード−10・ダウン。</small></td><td class="cmd">U, K</td></tr>
           <tr><td>かかと踏み／カバン足払い<small>下段。J、J（6F・−6）、K：カバン足払いは52Fでヒット、全体でガード−14・ダウン。J、KならJ1回のあと足払い（25F・ガード−12）。</small></td><td class="cmd">J, J, K</td></tr>

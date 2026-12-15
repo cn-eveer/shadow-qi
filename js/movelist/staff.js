@@ -24,10 +24,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Cloud Dive<small>Mid. 12F · −5 guarded · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
           <tr><td>Staff Vault Smash<small>Mid · 2 hits. 13F · −8 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Cloud Hop Strike<small>Mid · 2 hits. 16F · −5 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Staff Boomerang<small>High. 22F · travels 380 px · +2 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Staff Whirlwind<small>High. 24F · travels 380 px · +2 guarded · 70. It starts a juggle only on someone in the air; on one standing on the floor it is a plain hit. Like the Boomerang, but thrown from low: the spinning staff curves up like an uppercut, and what it catches is launched for a juggle. One hit, going out.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Cloud Rush<small>Low · 2 hits. 18F · −40 guarded · launches. She springs up after a guarded blow, and that is why the minus is so large.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Long Staff Lunge<small>High. 14F · −41 guarded · knockdown (a wall splat near a wall). She springs up after the blow, hit or guarded; guarded, that makes the minus very large.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Staff Boomerang<small>High. 10F up close (23F from 300 px away) · travels 380 px · −15 guarded (−33 from far away) · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Staff Whirlwind<small>High. 18F up close (32F from 300 px away) · travels 380 px · −15 guarded · 70. It starts a juggle only on someone in the air; on one standing on the floor it is a plain hit. Like the Boomerang, but thrown from low: the spinning staff curves up like an uppercut, and what it catches is launched for a juggle. One hit, going out.</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Cloud Rush<small>Low · 2 hits. 18F · −40 guarded · launches. She springs up after a guarded blow, and that is why the minus is so large. Counted from the moment she can act again in the air (14F after the spring) it is −12.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Long Staff Lunge<small>High. 14F · −41 guarded · knockdown (a wall splat near a wall). She springs up after the blow, hit or guarded; guarded, that makes the minus very large. Counted from the moment she can act again in the air (14F after the spring) it is −13.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Pole Spin Kick<small>Low. 16F · −8 guarded.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Cloud Dive Strike<span class="tg ovh">Mid</span><small>Mid · 2 hits. 30–32F · −19 guarded · knocks them down.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Whirling Guard<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (staff counter, elbow counter, butt counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
@@ -84,10 +84,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>雲急降下<small>中段。12F・ガード−5・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
           <tr><td>棒高跳び叩き<small>中段・2ヒット。13F・ガード−8・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
           <tr><td>雲跳び打ち<small>中段・2ヒット。16F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
-          <tr><td>棍ブーメラン<small>上段。22F・飛距離380px・ガード+2・ヒット+6。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>旋風棍<small>上段。24F・飛距離380px・ガード+2・70。空中の相手に当たったときだけジャグルになる。地上の相手には普通のヒット。ブーメランと似ているが、低い位置から投げ、回る棍がアッパーのように上へ曲がって飛ぶ。当たると打ち上げ。ヒットは行きの1回。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>雲走り<small>下段・2ヒット。18F・ガード−40・ヒット：打ち上げ。ガードされると宙に跳び上がるので、ガード時の不利が大きい。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>長棍突進<small>上段。14F・ガード−41・ヒット：ダウン（壁際なら壁張り付き）。当たっても防がれても宙に跳び上がるので、ガードされると不利が非常に大きい。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>棍ブーメラン<small>上段。近くで10F（300px離れると23F）・飛距離380px・ガード−15（遠くからは−33）・ヒット+6。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>旋風棍<small>上段。近くで18F（300px離れると32F）・飛距離380px・ガード−15・70。空中の相手に当たったときだけジャグルになる。地上の相手には普通のヒット。ブーメランと似ているが、低い位置から投げ、回る棍がアッパーのように上へ曲がって飛ぶ。当たると打ち上げ。ヒットは行きの1回。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>雲走り<small>下段・2ヒット。18F・ガード−40・ヒット：打ち上げ。ガードされると宙に跳び上がるので、ガード時の不利が大きい。空中で再び動けるようになる時点（跳び上がりの14F後）から数えると−12。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>長棍突進<small>上段。14F・ガード−41・ヒット：ダウン（壁際なら壁張り付き）。当たっても防がれても宙に跳び上がるので、ガードされると不利が非常に大きい。空中で再び動けるようになる時点（跳び上がりの14F後）から数えると−13。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>棒回転蹴り<small>下段。16F・ガード−8。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>雲落とし<span class="tg ovh">中段</span><small>中段・2ヒット。30–32F・ガード−19・ヒット：ダウン。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>旋棍受け<small>4F目から29F間の当て身。上段・上段・下段を取り、取るとガード不能の3連撃（棍返し・肘返し・石突き返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>

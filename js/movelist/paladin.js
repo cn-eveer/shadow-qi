@@ -20,8 +20,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Air Pommel / Air Knee / Air Cleave / Air Shield Drop<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
           <tr><td>Smiting Dive<small>Mid. The sword driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Shield Drop<small>Mid. The shield dropped on them from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Light Wave<small>High. 13F · +6 guarded · +10 on hit. A crescent of light across the stage; long hit-stun and guard-stun, so he is ahead after it.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Shield Throw<small>Mid. 17F · +8 guarded · stuns. The shield flung out, spinning (it is off his arm while it flies). It goes through a crouching guard.</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Light Wave<small>High. 14F up close (33F from 300 px away) · −5 guarded (+4 from far away) · +4 on hit (+17 from far away). A crescent of light across the stage; long hit-stun and guard-stun, so from far away he is ahead after it.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Shield Throw<small>Mid. 18F up close (33F from 300 px away) · −5 guarded (+4 from far away) · stuns. The shield flung out, spinning (it is off his arm while it flies). It goes through a crouching guard.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Rampart Charge<small>High. 14F · −12 guarded · knockdown. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Judgement Thrust<small>High. 14F · −23 guarded · launches. A lunging thrust with a blade of light.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Crouching Slash<small>Low. 22F · −8 guarded · bounces them. He runs in low and cuts at their legs.</small></td><td class="cmd">→ → + J</td></tr>
@@ -81,16 +81,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>空中柄打ち／空中膝／空中大斬り／空中盾落とし<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
           <tr><td>裁きの急降下<small>中段。空中から剣を突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
           <tr><td>盾落とし<small>中段。空中から盾を落とす：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
-          <tr><td>光波<small>上段。13F・ガード+6・ヒット+10。光の三日月が画面を飛ぶ。のけぞり・ガード硬直が長く、当たったあとはアルドリックが有利。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>盾投げ<small>中段。17F・ガード+8・ヒット：気絶。盾を回転させて投げる（飛んでいる間は腕から外れる）。しゃがみガードを抜ける。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>光波<small>上段。近くで14F（300px離れると33F）・ガード−5（遠くからは+4）・ヒット+4（遠くからは+17）。光の三日月が画面を飛ぶ。のけぞり・ガード硬直が長く、遠くから当たったあとはアルドリックが有利。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>盾投げ<small>中段。近くで18F（300px離れると33F）・ガード−5（遠くからは+4）・ヒット：気絶。盾を回転させて投げる（飛んでいる間は腕から外れる）。しゃがみガードを抜ける。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>城壁突撃<small>上段。14F・ガード−12・ダウン。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>裁きの突き<small>上段。14F・ガード−23・打ち上げ。光の刃をのばす突進突き。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>しゃがみ斬り<small>下段。22F・ガード−8・バウンド。低く駆け込み足元を斬る。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>聖戦の跳躍<span class="tg ovh">中段</span><small>中段。32F・ガード−19・バウンド。重い跳躍から剣ごと落下する。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>盾受け流し<small>5フレ目から14フレ続く盾の構え。正面の攻撃を受けると遠くへ突き放す（ダメージなし）。ガード中にも出せる。空中攻撃と中段には12フレーム長く効く。ガードゲージを15%使う（ゲージが0のときは出せない）。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>盾受け流し<small>4フレ目から14フレ続く盾の構え。正面の攻撃を受けると遠くへ突き放す（ダメージなし）。ガード中にも出せる。空中攻撃と中段には12フレーム長く効く。ガードゲージを15%使う（ゲージが0のときは出せない）。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>リポスト受け流し<small>同じ素早い受け流しから、リポストで反撃（60ダメージ・ダウン）。ガードゲージを15%使う。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>イージス<small>光の球が正面・背後・上からのすべての攻撃を4秒間止め、その中で自由に動き攻撃できる。ガードゲージの4割を使い、3回攻撃を受けると壊れ、アルドリック自身の攻撃がヒットしても（ガードされた場合は除く）消える（ダメージの4分の1は通る）。つかみは通る。パワーアップ中のガード回復はイージス中は止まる。発動は8Fと短い（その間に攻撃されるとカウンター）。ガードゲージが0のあいだは出せず、0になると回復まで15秒かかる。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>突き上げ受け流し<small>8フレ目から効く下段受け流し：盾を床近くに構える。正面の下段を受けると下から突き上げて打ち上げる（46）。ガードゲージを15%使う。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>突き上げ受け流し<small>4フレ目から14フレ効く下段受け流し：盾を床近くに構える。正面の下段を受けると下から突き上げて打ち上げる（46）。ガードゲージを15%使う。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>光の誓い（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）。10秒間、光の輪が身を守る：ガードゲージが素早く回復（毎秒約18）し、ガードの消耗は半分、技はガードされても3フレーム軽くなり、全ての攻撃が1.25倍のダメージ（ガードゲージへのダメージは変わらない）。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。駆け寄って掴み、投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>

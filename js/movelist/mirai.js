@@ -21,15 +21,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Air Heel<span class="tg ovh">Mid</span><small>Mid. 2 hits. 6F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Jet Dive<span class="tg ovh">Mid</span><small>Mid. 3 hits. 9F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Rocket Stomp<span class="tg ovh">Mid</span><small>Mid. 2 hits. 10F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
-          <tr><td>Pocket Rocket<small>High. 18F · travels 400 px · +2 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Jet Knuckle<small>High. 14F · rushes about 200 px on the arm jet · −51 guarded · knockdown. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Gatling Nail<small>High. 5 hits. 15F · −52 guarded · knockdown. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Rocket Kick<small>High. 3 hits. 14F · moves about 340 px, flat out (her hurt box is low: a high passes over) · −47 guarded · knockdown. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Pocket Rocket<small>High. 18F up close (33F from 300 px away) · travels 400 px · −3 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Jet Knuckle<small>High. 14F · rushes about 200 px on the arm jet · −51 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−12 counted from then).</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Gatling Nail<small>High. 5 hits. 15F · −52 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 18F later (−17 counted from then).</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Rocket Kick<small>High. 3 hits. 14F · moves about 340 px, flat out (her hurt box is low: a high passes over) · −47 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−8 counted from then).</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Sky Lift<small>High. 3 hits. 15F · −27 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Holo Shield<small>High. 2 hits. 6F.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Typhoon Core<small>High. 3 hits. 26F · travels 350 px · +6 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Drone Launcher<small>High. 2 hits. 16F · travels 380 px · −6 guarded · stuns.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Propeller Kick<small>High. 5 hits. 20F · −52 guarded · launches. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Holo Shield<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is High · 2 hits. 55F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Typhoon Core<small>High. 3 hits. 26F up close (59F from 300 px away) · travels 350 px · +1 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Drone Launcher<small>High. 2 hits. 16F up close (41F from 300 px away) · travels 380 px · −11 guarded · stuns.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Propeller Kick<small>High. 5 hits. 20F · −52 guarded · launches. Hit, guarded or missed, she springs back up into the air; she can act there again 22F later (−21 counted from then).</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Meteor Punch<span class="tg ovh">Mid</span><small>Mid. 3 hits. 9F · she drops STRAIGHT DOWN on a fist: the heavy slam, unlike the flat Jet Rush · −8 guarded · knockdown. Hit, guarded or missed, she springs back up into the air. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Loop Boost<span class="tg ovh">Mid</span><small>Mid, then high. 2 hits. 14F · she somersaults OVER them and lands behind: the heel comes from above, then she kicks back at them · −8 guarded · bounces them. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Jet Rush<span class="tg ovh">Mid</span><small>Mid. 2 hits. 8F · a long flat rush (about 200 px) that comes down to their height on the way · −6 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + U in the air</td></tr>
@@ -78,15 +78,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>エアヒール<span class="tg ovh">中段</span><small>中段。2ヒット。発生6F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 J</td></tr>
           <tr><td>ジェットダイブ<span class="tg ovh">中段</span><small>中段。3ヒット。発生9F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>ロケットストンプ<span class="tg ovh">中段</span><small>中段。2ヒット。発生10F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
-          <tr><td>ポケットロケット<small>上段。発生18F · 射程400px · ガード時+2 · ヒット時+6。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ジェットナックル<small>上段。発生14F · 腕のジェットで約200px突進 · ガード時−51 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>ガトリング・ネイル<small>上段。5ヒット。発生15F · ガード時−52 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>ロケットキック<small>上段。3ヒット。発生14F · 低い姿勢で約340px進む（上段は上を通過） · ガード時−47 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>ポケットロケット<small>上段。近くで18F（300px離れると33F）· 射程400px · ガード時−3 · ヒット時+6。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>ジェットナックル<small>上段。発生14F · 腕のジェットで約200px突進 · ガード時−51 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で14F後に再び動ける（そこから数えると−12）。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ガトリング・ネイル<small>上段。5ヒット。発生15F · ガード時−52 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で18F後に再び動ける（そこから数えると−17）。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>ロケットキック<small>上段。3ヒット。発生14F · 低い姿勢で約340px進む（上段は上を通過） · ガード時−47 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で14F後に再び動ける（そこから数えると−8）。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>スカイリフト<small>上段。3ヒット。発生15F · ガード時−27 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>ホロシールド<small>上段。2ヒット。発生6F。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>タイフーンコア<small>上段。3ヒット。発生26F · 射程350px · ガード時+6 · スタン。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>ドローン射出<small>上段。2ヒット。発生16F · 射程380px · ガード時−6 · スタン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>プロペラキック<small>上段。5ヒット。発生20F · ガード時−52 · 打ち上げ。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>ホロシールド<small>6F目から24F間の当て身（発生6F）。返しは上段・2ヒット。何も取れなければ全体で55F。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>タイフーンコア<small>上段。3ヒット。近くで26F（300px離れると59F）· 射程350px · ガード時+1 · スタン。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>ドローン射出<small>上段。2ヒット。近くで16F（300px離れると41F）· 射程380px · ガード時−11 · スタン。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>プロペラキック<small>上段。5ヒット。発生20F · ガード時−52 · 打ち上げ。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で22F後に再び動ける（そこから数えると−21）。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>メテオパンチ<span class="tg ovh">中段</span><small>中段。3ヒット。発生9F · 真下へ拳で叩きつける重い一撃（横に進むジェットラッシュとは別物） · ガード時−8 · ダウン。ヒットかガードで空中に跳ね返る。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + I</td></tr>
           <tr><td>ループブースト<span class="tg ovh">中段</span><small>中段→上段。2ヒット。発生14F · 相手の頭上を宙返りで越えて背後に着地する。上からかかと、そのあと振り向いて背中へ蹴る · ガード時−8 · 相手が跳ねる。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + K</td></tr>
           <tr><td>ジェットラッシュ<span class="tg ovh">中段</span><small>中段。2ヒット。発生8F · 約200px飛ぶ長い水平の突進。飛びながら相手の高さまで降りてくる · ガード時−6。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + U</td></tr>

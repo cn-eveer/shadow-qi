@@ -47,6 +47,8 @@ function normalMove(ch, kind, str, stance) {
 }
 // a steady-speed horizontal path: x0 toward tx at v px per frame, stopping when it gets there (1.7.10: the same speed whatever the distance)
 const lerpV = (x0, tx, frames, v) => x0 + Math.sign(tx - x0) * Math.min(Math.abs(tx - x0), v * frames);
+// Tetsu's three heavy charges used to take 34-48 frames to land from 300 px (the 'dash moves land by about frame 26-30' rule is built into the data-driven fighters only). From far away they now close the same distance faster; close up nothing changes.
+const TETSU_LEAP_N = 18, TETSU_CHARGE_V = 18, TETSU_CHARGE_T = 11, TETSU_LARIAT_T = 16;
 function normalMoveBase(ch, kind, str, stance) {
   const isK = kind === 'k', air = stance === 'j';
   const hb = NB[stance][kind][str].slice();
@@ -1181,8 +1183,8 @@ function specialMoveBase(id) {
           const P = f.move.startup;
           if (mf < P) { f.y = 0; f.x = f.leap.x0; return; }
           if (mf === P && !f.hitConnected) {
-            const N = f.leap.n != null ? f.leap.n : (f.leap.n = clamp(Math.ceil(Math.abs(f.leap.tx - f.leap.x0) / 10), 12, 30)), t = f.leap.t = (f.leap.t || 0) + 1;
-            if (t <= N) { f.x = lerpV(f.leap.x0, f.leap.tx, t, 10); f.y = peak * Math.sin(Math.PI * t / N); f.mf = mf - 1; if (t === N) { f.y = 0; dustAt(f.x + f.facing * 30, true); cracks(f.x + f.facing * 40); parts.push({ type: 'ering', x: f.x + f.facing * 40, y: GROUND, r: 8, vr: 7, life: 14, max: 14, col: '125,235,255' }); game.shake = Math.max(game.shake, 5); sfx('land'); } return; }
+            const N = f.leap.n != null ? f.leap.n : (f.leap.n = clamp(Math.ceil(Math.abs(f.leap.tx - f.leap.x0) / 10), 12, TETSU_LEAP_N)), t = f.leap.t = (f.leap.t || 0) + 1; // (1.7.14: from far away the leap is faster, not longer: at most TETSU_LEAP_N frames, so it lands by about frame 32 from 300 px instead of 39; the distance is the same)
+            if (t <= N) { f.x = lerpV(f.leap.x0, f.leap.tx, t, Math.max(10, Math.abs(f.leap.tx - f.leap.x0) / N)); f.y = peak * Math.sin(Math.PI * t / N); f.mf = mf - 1; if (t === N) { f.y = 0; dustAt(f.x + f.facing * 30, true); cracks(f.x + f.facing * 40); parts.push({ type: 'ering', x: f.x + f.facing * 40, y: GROUND, r: 8, vr: 7, life: 14, max: 14, col: '125,235,255' }); game.shake = Math.max(game.shake, 5); sfx('land'); } return; }
           }
           if (f.y > 0) { f.y = Math.max(0, f.y - 25); if (f.y === 0) { dustAt(f.x + f.facing * 30, true); game.shake = Math.max(game.shake, 4); sfx('land'); } }
           return;
@@ -1204,7 +1206,8 @@ function specialMoveBase(id) {
     case 'shoulder': return { id, label: 'Shoulder Charge', pre: 6, startup: 12, active: 8, recovery: 22, wind: 'crouch', pose: 'shoulder', selfMove: true, speedFx: true, bodyHurt: true,
       hitFrom: 3, // (the shoulder is dangerous from the moment he starts charging, not only at the end of it)
       hitbox: [10,105,40,120], dmg: 70, stun: 20, bstun: 12, push: 3, kd: true, kdVx: 10, kdVy: 6, type: 'mid', hitstop: 12, gdrain: 14, // (reach extended well past his own hurtbox's leading edge during the charge — it shouldn't be possible for him to be more exposed than his own shoulder is threatening)
-      onFrame(f, o, mf) { if (true) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * 10; f.mf = mf - 1; return; } f.vx *= 0.6; return; } if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (1.7.11: stance first, then the charge runs in the active frames — the clock waits until it reaches them) // (charges in from about a third of the screen)
+      onFrame(f, o, mf) { if (true) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * Math.max(10, Math.min(TETSU_CHARGE_V, Math.min(MOVE_TRAVEL, Math.abs(o.x - f.x) - 52) / TETSU_CHARGE_T)); f.mf = mf - 1; return; } // (1.7.14: the charge is faster from far away so the shoulder lands by about frame 29 from 300 px instead of 34; the 180 px travel cap and the close-range timing are unchanged)
+ f.vx *= 0.6; return; } if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (1.7.11: stance first, then the charge runs in the active frames — the clock waits until it reaches them) // (charges in from about a third of the screen)
     case 'qiOrb': return { id, label: 'Qi Orb', pre: 12, startup: 14, active: 2, recovery: 18, wind: 'blastW', pose: 'blast', proj: 'orb', limit: 1, aura: true,
       onFrame(f, o, mf) { if (mf === 14) spawnQiOrb(f); } };
     case 'qiParry': return { id, label: 'Qi Parry', startup: 7, active: 22, recovery: 20, wind: 'charge', pose: 'parryStance', parry: true, aura: true, fx: 'ward',
@@ -1228,7 +1231,7 @@ function specialMoveBase(id) {
         if (mf <= 6) { f.vx = -f.facing * 3; f.y = 0; } else if (mf <= 8) f.vx = 0;
         const end = f.key === 'brawler' ? f.move.startup + f.move.active : 32, reach = f.key === 'brawler' ? 320 : 230; // (Tetsu's spins further and longer)
         if (mf === 8) { f.tor = { x0: f.x, tx: clamp(f.x + f.facing * Math.min(reach, Math.max(70, Math.abs(o.x - f.x) - 10)), WALL_L, WALL_R) }; sfx('slash'); }
-        if (mf > 8 && mf <= end) { const e = (mf - 8) / (end - 8); f.vx = 0; f.x = lerpV(f.tor.x0, f.tor.tx, mf - 8, 11); f.y = 85 * Math.sin(Math.PI * e); }
+        if (mf > 8 && mf <= end) { const e = (mf - 8) / (end - 8); f.vx = 0; f.x = lerpV(f.tor.x0, f.tor.tx, mf - 8, f.key === 'brawler' ? Math.max(11, Math.abs(f.tor.tx - f.tor.x0) / TETSU_LARIAT_T) : 11); f.y = 85 * Math.sin(Math.PI * e); }
         if (mf === end) { f.y = 0; dustAt(f.x, false); }
       } };
     // Tetsu's juggle versions (used automatically while the opponent is launched)

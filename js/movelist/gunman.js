@@ -28,7 +28,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Dynamite<span class="tg ovh">Mid</span><small>Mid, 17F, 65, launches. A lit stick lobbed at them; it explodes where it lands and blows them into the air. It lands long after he has recovered, so it has no guard disadvantage: a trap, not a pressure move.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Make ’em Dance<small>Low, 18F, guard −19, 30. Shots kick up the dust at their boots; the last one hits and leaves them dancing on the spot (stunned).</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Backflip Shot<span class="tg aa">Anti-air</span><small>High, 18F, guard −19, hit +2, 40. Flips high into the air (190) and shoots down on them from the top. Anti-air: it has armor against jump attacks and mids from above, so it wins against them. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Showdown<small>Waits with his hands on the holsters. Attack him from the front and he draws first: Draw!, 60, lifts them into a juggle.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Showdown<small>A parry from the 4th frame for 22 frames: he waits with his hands on the holsters. Attack him from the front and he draws first: Draw!, 60, lifts them into a juggle.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Bank Shot<small>High, 14F, guard −15, hit +2, 57. Fires at the floor in front: the bullet bounces up into them.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Double Heavy Shot<small>High, 23F, guard −15, 85, knocks down. Both guns raised, one huge shot. Slow to come out and very slow to recover.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Rain of Lead (in the air)<small>In the air, both guns pointed straight down and a heavy blast fired onto them, from any distance: a knockdown for 70 damage.</small></td><td class="cmd">→ → + I</td></tr>
@@ -81,7 +81,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ダイナマイト<span class="tg ovh">中段</span><small>中段、発生17F、65、打ち上げ。火のついた棒を投げる。落ちた場所で爆発して相手を宙に吹き飛ばす。爆発は硬直が終わったあとなのでガード不利はない：圧力ではなく置き技。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>踊れ！<small>下段、発生18F、ガード−19、30。足元の砂ぼこりが跳ね、最後の一発が当たると相手はその場で踊る（気絶）。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>バク転ショット<span class="tg aa">対空</span><small>上段、発生18F、ガード−19、ヒット+2、40。後ろへ宙返りしながら撃つ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>決闘<small>ホルスターに手を添えて待つ。正面から攻撃されると先に抜く：抜き撃ち！60、打ち上げて追撃へ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>決闘<small>4F目から22F間、ホルスターに手を添えて待つ。正面から攻撃されると先に抜く：抜き撃ち！60、打ち上げて追撃へ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>バンクショット<small>上段、発生14F、ガード−15、ヒット+2、57。目の前の床を撃ち、跳ねた弾が相手に当たる。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>ダブルヘビーショット<small>上段、発生23F、ガード−15、85、ダウン。両方の銃を構えて巨大な一発。発生も硬直もとても遅い。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>鉛の雨（空中）<small>空中で両方の銃を真下に向け、相手に重い一撃を撃ち込む。どの距離でも届き、ダウン、70ダメージ。</small></td><td class="cmd">→ → + I</td></tr>

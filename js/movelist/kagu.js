@@ -21,15 +21,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Air Reap<span class="tg ovh">Mid</span><small>Mid. 2 hits. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Helm Splitter<span class="tg ovh">Mid</span><small>Mid. 3 hits. 11F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Air Sweep<span class="tg ovh">Mid</span><small>Mid. 3 hits. 12F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
-          <tr><td>First Form: Running Bonfire<small>High. 3 hits. 22F · travels 380 px · −2 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Second Form: Drawn Fire<small>High. 3 hits. 22F · moves about 260 px · −20 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Third Form: Layered Flames<small>High. 5 hits. 16F · moves about 120 px · −16 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Fourth Form: Creeping Fire<small>Low. 4 hits. 18F · moves about 220 px · −20 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>First Form: Running Bonfire<small>High. 3 hits. 22F up close (43F from 300 px away) · travels 380 px · −7 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Second Form: Drawn Fire<small>High. 3 hits. 21F up close (27F from 200 px away) · moves about 260 px · −15 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Third Form: Layered Flames<small>High. 5 hits. 17F up close (27F from 200 px away) · moves about 120 px · −21 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Fourth Form: Creeping Fire<small>Low. 4 hits. 17F up close (27F from 300 px away) · moves about 220 px · −11 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Fifth Form: Fire Pillar<span class="tg aa">Anti-air</span><small>High. 5 hits. 14F · −33 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Sixth Form: Lantern Return<small>High. 3 hits. 6F.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Sixth Form: Lantern Return<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is High · 3 hits. 59F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Seventh Form: Bonfire Moon<small>High. 6 hits. 14F · −23 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Eighth Form: Lingering Ember<small>High. 3 hits. 16F · moves about 100 px · −14 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Ninth Form: Leaping Spark<small>Mid. 5 hits. 22F · moves about 110 px · −22 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Eighth Form: Lingering Ember<small>High. 3 hits. 17F · moves about 100 px · −19 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Ninth Form: Leaping Spark<small>Mid. 5 hits. 31F · moves about 110 px · −27 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Tenth Form: Dripping Fire<span class="tg ovh">Mid</span><small>Mid. 4 hits. 11F · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Eleventh Form: Spark Turn<span class="tg ovh">Mid</span><small>Mid. 3 hits. 15F · −9 guarded · bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr class="super"><td>Lv2: Final Form: Thousand Lanterns (2 bars)<small>9 hits. 7F · moves about 200 px · −20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
@@ -47,7 +47,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>Thrust and Rising Cut<small>Tip Thrust › Rising Cut. High. 4 hits. 8F · −10 guarded · launches.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Double Reap<small>Shin Reap › Through Cut. High. 5 hits. 7F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Kesa and Return<small>Kesa Cut › Reverse Kesa. High. 6 hits. 11F · −33 guarded · knockdown. Against a guard the second cut falls short (it does not reach), so the −33 includes its recovery.</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>Kesa and Return<small>Kesa Cut › Reverse Kesa. High. 6 hits. 11F · −12 guarded · knockdown. The second cut follows a guarding opponent in (up to 130 px).</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars.</p>
@@ -72,15 +72,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>空中薙ぎ<span class="tg ovh">中段</span><small>中段。2ヒット。発生8F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 J</td></tr>
           <tr><td>兜割り<span class="tg ovh">中段</span><small>中段。3ヒット。発生11F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>空中回し斬り<span class="tg ovh">中段</span><small>中段。3ヒット。発生12F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
-          <tr><td>壱ノ型 篝火走り<small>上段。3ヒット。発生22F · 射程380px · ガード時−2 · ヒット時+2。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>弐ノ型 抜き火<small>上段。3ヒット。発生22F · 約260px進む · ガード時−20 · ダウン。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>参ノ型 焔重ね<small>上段。5ヒット。発生16F · 約120px進む · ガード時−16 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>肆ノ型 地這い火<small>下段。4ヒット。発生18F · 約220px進む · ガード時−20 · ダウン。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>壱ノ型 篝火走り<small>上段。3ヒット。近くで22F（300px離れると43F）· 射程380px · ガード時−7 · ヒット時+2。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>弐ノ型 抜き火<small>上段。3ヒット。近くで21F（200px離れると27F）· 約260px進む · ガード時−15 · ダウン。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>参ノ型 焔重ね<small>上段。5ヒット。近くで17F（200px離れると27F）· 約120px進む · ガード時−21 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>肆ノ型 地這い火<small>下段。4ヒット。近くで17F（300px離れると27F）· 約220px進む · ガード時−11 · ダウン。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>伍ノ型 立ち火柱<span class="tg aa">対空</span><small>上段。5ヒット。発生14F · ガード時−33 · 打ち上げ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>陸ノ型 灯返し<small>上段。3ヒット。発生6F。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>陸ノ型 灯返し<small>6F目から24F間の当て身（発生6F）。返しは上段・3ヒット。何も取れなければ全体で59F。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>漆ノ型 篝月<small>上段。6ヒット。発生14F · ガード時−23 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>捌ノ型 残り火<small>上段。3ヒット。発生16F · 約100px進む · ガード時−14 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>玖ノ型 飛び火<small>中段。5ヒット。発生22F · 約110px進む · ガード時−22 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>捌ノ型 残り火<small>上段。3ヒット。発生17F · 約100px進む · ガード時−19 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>玖ノ型 飛び火<small>中段。5ヒット。発生31F · 約110px進む · ガード時−27 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>拾ノ型 火垂れ<span class="tg ovh">中段</span><small>中段。4ヒット。発生11F · ガード時−12 · ダウン。</small></td><td class="cmd">空中 → → + I</td></tr>
           <tr><td>拾壱ノ型 火の粉返し<span class="tg ovh">中段</span><small>中段。3ヒット。発生15F · ガード時−9 · バウンド。</small></td><td class="cmd">空中 ← ← + K</td></tr>
           <tr class="super"><td>Lv2: 終ノ型 千灯万華（2ゲージ）<small>9ヒット。発生7F · 約200px進む · ガード時−20 · ダウン。</small></td><td class="cmd">← ← + パンチ+キック</td></tr>
@@ -98,7 +98,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>突き・斬り上げ<small>切先突き › 斬り上げ. 上段。4ヒット。発生8F · ガード時−10 · 打ち上げ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>二段薙ぎ<small>脛薙ぎ › 抜き胴. 上段。5ヒット。発生7F · ガード時−12 · ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>袈裟・逆袈裟<small>袈裟斬り › 逆袈裟. 上段。6ヒット。発生11F · ガード時−33 · ダウン。ガードされると2撃目は届かず、−33はその硬直を含む。</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>袈裟・逆袈裟<small>袈裟斬り › 逆袈裟. 上段。6ヒット。発生11F · ガード時−12 · ダウン。2撃目はガード中の相手を追って届く（最大130px）。</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技は本数分を消費。</p>
