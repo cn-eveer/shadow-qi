@@ -4,7 +4,8 @@
 // the fighter it hits is, not with the distance. This table is where it's written down: fighter → the technique's name (the name in the
 // training frame data and the move list) → its height, with the command it comes from. The game reads nothing else (see fixedHeight).
 //   high  passes over a crouching fighter; a standing guard stops it
-//   mid   hits a crouching fighter (a counter hit); a standing guard stops it
+//   mid   (1.7.14: a body-height blow, 上段 type 2) a standing OR a crouching guard stops it; a crouching fighter doesn't duck it
+//   ovh   the real 中段: a standing guard stops it, a crouching guard doesn't; it passes no duck
 //   low   a crouching guard stops it; a standing one doesn't; it can be jumped over
 // To change a technique's height, change it here. A technique that isn't listed (there should be none) is worked out from its hitbox the
 // first time it lands and then kept — HEIGHTS_LATE says which, so it can be added.
@@ -56,8 +57,8 @@ const HEIGHTS = {
   brawler: { // Tetsu 格闘家
     'Qi Palm': 'mid', // I
     'Light Kick': 'low', // J
-    'Axe Kick': 'mid', // K
-    'Crescent Heel (overhead)': 'mid', // K, K
+    'Axe Kick': 'ovh', // K (1.7.14: a heel from above is a 中段)
+    'Crescent Heel (overhead)': 'ovh', // K, K (中段)
     'Light Punch': 'high', // U
     'Low Kick': 'low', // J, J
     'Crescent High Kick': 'high', // J, K
@@ -186,6 +187,7 @@ const HEIGHTS = {
     "Heaven's Rise": 'low', // U, I
     'Bulwark Breaker': 'mid', // U, K
     'Shield Bash': 'mid', // U, U
+    'Overhead Cleave': 'ovh', // U, U, U, U (中段)
     'Rising Slash': 'mid', // U, U, U
     'Rising Blade': 'high', // ↓ + I
     'Crouch Sword Poke': 'low', // ↓ + J

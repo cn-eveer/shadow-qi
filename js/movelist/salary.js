@@ -13,24 +13,24 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>Business Card Jab<small>High. 15F · −3 guarded · +4 on hit. A business card held out at their face as he scurries in, papers fluttering.</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>Shin Kick<small>Low. 16F · −6 guarded · +2 on hit. A kick at the shin.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Briefcase Swing<small>Mid. 20F · −10 guarded · knockdown. The briefcase over his shoulder, then down through them.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Rush Shove<small>Mid. 21F · −12 guarded · +1 on hit. A lunging shove with both hands.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Pen Stab<small>Mid. 14F · −2 guarded · +4 on hit. A pen stabbed out from a crouch.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Briefcase Swing<small>High. 20F · −10 guarded · knockdown. The briefcase over his shoulder, then down through them.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Rush Shove<small>High. 21F · −12 guarded · +1 on hit. A lunging shove with both hands.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Pen Stab<small>High. 14F · −2 guarded · +4 on hit. A pen stabbed out from a crouch.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Stapler Smack<small>Low. 15F · −5 guarded · +3 on hit. The stapler smacked at the shin.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Overtime Uppercut<small>Mid. 19F · −16 guarded · launches. A fist from the floor, for a promotion.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Overtime Uppercut<small>High. 19F · −16 guarded · launches. A fist from the floor, for a promotion.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Briefcase Trip<small>Low. 20F · −13 guarded · knockdown. The briefcase swept along the floor at their feet.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Card Flick / Air Knee / Air Briefcase Drop / Air Heel Kick<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
-          <tr><td>Briefcase Meteor<small>Mid. The briefcase driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Express Dive<small>Mid. A diving kick from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Business Card<small>Mid. 16F · +6 guarded · +10 on hit. A business card flung flat across the stage; long hit-stun and guard-stun, so he is ahead after it. 32.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Stapler Toss<small>Mid. 22F · +8 guarded · +12 on hit. The office stapler lobbed in an arc. 46.</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Briefcase Meteor<small>High. The briefcase driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Express Dive<small>High. A diving kick from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Business Card<small>High. 16F · +6 guarded · +10 on hit. A business card flung flat across the stage; long hit-stun and guard-stun, so he is ahead after it. 32.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Stapler Toss<small>High. 22F · +8 guarded · +12 on hit. The office stapler lobbed in an arc. 46.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Paper Cut Dash<small>High. 22F · −10 guarded · knockdown. A crouched run across the stage, a sheet of paper held out like a blade.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Briefcase Smash<small>Mid, overhead. 28F · −14 guarded · launches. A desperate leap, the briefcase brought down.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Briefcase Smash<small>High, mid. 28F · −14 guarded · launches. A desperate leap, the briefcase brought down.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Wet Floor Slide<small>Low. 24F · −13 guarded · bounces them. He sets down a sign and slips past it, feet first.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Rush Hour Kick<small>Mid. 26F · −15 guarded · knockdown. "I'm late!" A sprint and a flying kick.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Rush Hour Kick<small>High. 26F · −15 guarded · knockdown. "I'm late!" A sprint and a flying kick.</small></td><td class="cmd">→ → + K</td></tr>
           <tr class="super"><td>Angel Possession (1 bar)<small>The little angel rises off his shoulder, grows behind him and steps into him (an instant call, 1 bar; MP 100; 6 s cooldown). For 10 s: his guard meter refills fast, guarding costs half, the damage of the blow that hit him last can be won back (it flows back after a moment; the next hit replaces what was left to recover), he takes 15% less (and deals 10% less) — and his commands change: → → + U Divine Jab, → → + I Halo Fist, → → + J Angel Glide, → → + K Holy Ascension, ← ← + U Blessing, ← ← + I Holy Ward, ← ← + J Heaven’s Gaze; ← ← + K calls the devil instead. His heavy punch is the Holy Palm.</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>Devil Possession (1 bar)<small>The little devil rises off his shoulder, grows behind him and steps into him (an instant call, 1 bar; MP 100; 6 s cooldown). For 10 s: every blow does 30% more and is 2 frames less punishable on guard, but he takes 15% more — and his commands change: → → + U Beast Lunge, → → + I Savage Maul, → → + J Tail Lash, → → + K Tail Hook, ← ← + U Beckon, ← ← + J Tail Whip, ← ← + K Soul Drain; ← ← + I calls the angel instead. His heavy punch is the Hellclaw.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>Dogeza Uppercut<small>Mid. 22F · −14 guarded · launches. He dashes in bowed low in a full apology... then springs up with an uppercut.</small></td><td class="cmd">← → + K</td></tr>
+          <tr><td>Dogeza Uppercut<small>High. 22F · −14 guarded · launches. He dashes in bowed low in a full apology... then springs up with an uppercut.</small></td><td class="cmd">← → + K</td></tr>
           <tr class="super"><td>Overtime (power-up, 1 bar)<small>A long, unguarded gathering (56F): a can of coffee, a hit stops it. For 10 s he has a contract with both: the angel mends him (his guard meter refills fast, each guarded hit costs him half as much, and the damage of the blow that hit him last flows back; the next hit replaces it). He is his normal self again (a possession ends the moment it starts, and cannot be called while it lasts) wearing the halo, wings, horns and tail of both. While it lasts ← ← + I is the angel’s Halo Burst (launches) and ← ← + K the devil’s Hell Claw (knocks down): attacks, not possession calls and the devil drives every blow (2 frames less punishable on guard, and all his blows do 1.25× damage; the guard meter is not changed). A halo shows over his head, hellfire at his feet.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Drops the briefcase, rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
@@ -74,24 +74,24 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>名刺ジャブ<small>上段。15F・ガード−3・ヒット+4。名刺を相手の顔の前に差し出しながらちょこちょこ踏み込む。書類が舞う。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>すね蹴り<small>下段。16F・ガード−6・ヒット+2。すねへの蹴り。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>カバン振り<small>中段。20F・ガード−10・ダウン。肩越しに構えたカバンを振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>体当たりプッシュ<small>中段。21F・ガード−12・ヒット+1。両手で突き飛ばす踏み込みの押し。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>ペン突き<small>中段。14F・ガード−2・ヒット+4。しゃがんだまま突き出すペン。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>カバン振り<small>上段。20F・ガード−10・ダウン。肩越しに構えたカバンを振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>体当たりプッシュ<small>上段。21F・ガード−12・ヒット+1。両手で突き飛ばす踏み込みの押し。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>ペン突き<small>上段。14F・ガード−2・ヒット+4。しゃがんだまま突き出すペン。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>ホッチキス殴り<small>下段。15F・ガード−5・ヒット+3。すねへのホッチキス。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>残業アッパー<small>中段。19F・ガード−16・打ち上げ。昇進をかけて床から振り上げる拳。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>残業アッパー<small>上段。19F・ガード−16・打ち上げ。昇進をかけて床から振り上げる拳。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>カバン足引っかけ<small>下段。20F・ガード−13・ダウン。床を這うように払うカバン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中名刺弾き／空中膝／空中カバン落とし／空中かかと蹴り<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
-          <tr><td>カバン流星<small>中段。空中からカバンを突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
-          <tr><td>急行ダイブ<small>中段。空中からの急降下キック：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
-          <tr><td>名刺手裏剣<small>中段。16F・ガード+6・ヒット+10。名刺が画面を真っ直ぐ飛ぶ。のけぞり・ガード硬直が長く、当たったあとは田中が有利。32。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ホッチキス投げ<small>中段。22F・ガード+8・ヒット+12。オフィスのホッチキスを山なりに投げる。46。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>カバン流星<small>上段。空中からカバンを突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
+          <tr><td>急行ダイブ<small>上段。空中からの急降下キック：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
+          <tr><td>名刺手裏剣<small>上段。16F・ガード+6・ヒット+10。名刺が画面を真っ直ぐ飛ぶ。のけぞり・ガード硬直が長く、当たったあとは田中が有利。32。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>ホッチキス投げ<small>上段。22F・ガード+8・ヒット+12。オフィスのホッチキスを山なりに投げる。46。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>ペーパーカットダッシュ<small>上段。22F・ガード−10・ダウン。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>カバン叩き<small>中段（頭上から）。28F・ガード−14・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>カバン叩き<small>上段（頭上から）。28F・ガード−14・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>濡れた床スライド<small>下段。24F・ガード−13・バウンド。看板を置いて、そのまま足から滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ラッシュアワーキック<small>中段。26F・ガード−15・ダウン。「遅刻だ！」全力疾走からの飛び蹴り。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ラッシュアワーキック<small>上段。26F・ガード−15・ダウン。「遅刻だ！」全力疾走からの飛び蹴り。</small></td><td class="cmd">→ → + K</td></tr>
           <tr class="super"><td>天使憑依（1ゲージ）<small>肩の小さな天使が舞い上がり、背後で大きくなって彼に入り込む（ほぼ即時の呼び出し、1ゲージ、MP100、クールダウン6秒）。10秒間：ガードゲージが素早く回復し、ガードで減る量は半分、最後に受けた攻撃のダメージは取り戻せる（少しして戻ってくる。次に被弾すると、残りは最新の一撃の分に置き換わる）。受けるダメージが15%減る（与えるダメージも10%減）。さらに技が入れ替わる：→→+U 神聖ジャブ、→→+I 光輪拳、→→+J 天使の滑空、→→+K 聖なる上昇、←←+U 祝福、←←+I 聖なる結界、←←+J 天の眼差し。←←+Kで代わりに悪魔を呼ぶ。強パンチは聖掌。</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>悪魔憑依（1ゲージ）<small>肩の小さな悪魔が舞い上がり、背後で大きくなって彼に入り込む（ほぼ即時の呼び出し、1ゲージ、MP100、クールダウン6秒）。10秒間：攻撃のダメージが30%増え、ガードされても2フレ有利になるが、受けるダメージが15%増える。さらに技が入れ替わる：→→+U 獣の突進、→→+I 蛮爪、→→+J 尾の連打、→→+K 尾の鉤打ち、←←+U 手招き、←←+J 尾の鞭、←←+K 魂吸い。←←+Iで代わりに天使を呼ぶ。強パンチは地獄爪。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>土下座アッパー<small>中段。22F・ガード−14・打ち上げ。深々と頭を下げたまま駆け寄り…跳ね起きてアッパー。</small></td><td class="cmd">← → + K</td></tr>
+          <tr><td>土下座アッパー<small>上段。22F・ガード−14・打ち上げ。深々と頭を下げたまま駆け寄り…跳ね起きてアッパー。</small></td><td class="cmd">← → + K</td></tr>
           <tr class="super"><td>残業（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）：缶コーヒーをあおる。10秒間、二人と契約する：天使が彼を癒し（ガードゲージが素早く回復、ガードの消耗は半分、最後に受けた攻撃のダメージが戻ってくる。次の被弾で最新の分に置き換わる）。通常の姿に戻り（憑依は強制終了、継続中は呼べない）、天使と悪魔の輪・翼・角・尻尾を両方まとう。継続中は←←+Iが天使の光輪破（打ち上げ）、←←+Kが悪魔の地獄爪（ダウン）になり、憑依ではなく攻撃として使える、悪魔が全ての攻撃を後押しする（技はガードされても2フレーム軽くなり、全ての攻撃が1.25倍のダメージ。ガードゲージは変わらない）。頭上に光の輪、足元に地獄の炎。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。カバンを放り出して駆け寄り、掴んで投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>

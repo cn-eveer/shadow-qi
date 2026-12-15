@@ -5,7 +5,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card gunman" data-tab="gunman" data-lang="en">
       <h2>JESSE<span>Gunslinger</span></h2>
       <p class="blurb">A gunslinger in a wide-brimmed hat and a long duster coat, a revolver in each hand. Every attack is a gunshot: no punches, no kicks. His shots reach about a third of the stage, and he fights from a distance, backing off, slipping aside and jumping while he shoots. His light shots (U, J) cancel out against an opponent's light normal, and his heavy shots (I, K) against a heavy normal, when the timing is exact (clash: the slower blow recovers 3F sooner).</p>
-      <p class="note"><b>Real bullets, real frames.</b> A bullet is a projectile with a startup (the frame it leaves the gun) and a recovery; how safe a shot is on a guard or a hit is counted from when he can act again, so a slow, heavy shot is punishable and a quick, small one is safe. The numbers below are startup (F), guard and hit advantage. A shot flies at one height: a <b>high</b> passes over a crouching fighter, a <b>mid</b> hits a crouching one too, a <b>low</b> must be guarded crouching.</p>
+      <p class="note"><b>Real bullets, real frames.</b> A bullet is a projectile with a startup (the frame it leaves the gun) and a recovery; how safe a shot is on a guard or a hit is counted from when he can act again, so a slow, heavy shot is punishable and a quick, small one is safe. The numbers below are startup (F), guard and hit advantage. A shot flies at one height: a <b>high</b> passes over a crouching fighter, a <b>high</b> hits a crouching one too, a <b>low</b> must be guarded crouching.</p>
       <p class="note"><b>No ammo, no armor.</b> The old 15 bullets and the 4-second reload are gone (an empty gun was a move with no frame data); the 3-bar meter is his resource, like the others. His techniques have no armor any more — only the tackle does. Every technique is one hit: Fan the Hammer is three tracers but one wide hit, Make ’em Dance one shot that leaves them dancing.</p>
       <p class="note"><b>Footwork.</b> Every shot has its own pose and footwork: he steps back as he draws his Hip Shot, slides in for the Shin Shot, plants for the Twin Shot, throws himself backward on the Backflip Shot, and the Roll Shot slides along the floor and springs up firing.</p>
       <p class="note"><b>Holstered.</b> At rest his hands sit on his guns in their holsters; they come out in a flash only when he attacks.</p>
@@ -14,22 +14,22 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>Hip Shot<small>High, 17F, guard −3, hit +4, 29. A quick shot from the hip as he steps back. Reaches about a third of the stage. Cancels into a technique on a hit or a guard.</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>Shin Shot<small>Low, 18F, guard −6, hit +2, 41. Slides in and shoots at their shins.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Twin Shot<small>Mid, 19F, guard −10, hit +1, 60 (two shots). Plants his feet and fires both guns; hits a crouching fighter too.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Twin Shot<small>High, 19F, guard −10, hit +1, 60 (two shots). Plants his feet and fires both guns; hits a crouching fighter too.</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>Heavy Shot<small>High, 23F, guard −16, 80, knocks down. One big shot with a hard recoil.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Snap Shot<small>Low, 15F, guard −2, hit +4, 24, short range. A crouching quick draw — his fastest button.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Crouch Shot<small>Low, 18F, guard −5, hit +3, 37. Slides low and shoots at the shin.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Sky Shot<small>Low, 20F, guard −14, 75, launches. Fires at the floor in front of him: the bullet ricochets up off it and lifts them (out to six tenths of the stage). Starts a juggle.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Ground Shot<small>Low, 18F, guard −12, 66, knocks down. Slides in and fires flat along the floor.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air shots<small>In the air J and K shoot down at an angle; U and I are the quick ones. Half damage (15–18). The bullets fly out in front of her at a shallow angle (steep only when they are right under her) and reach about 260 px. Air K fires two shots one after the other; air I fires both at once.</small></td><td class="cmd">in the air</td></tr>
-          <tr><td>Fan the Hammer<small>Mid, 17F, guard −10, hit +3, 67. He slaps the hammer with his other hand, three tracers fanned: one wide hit. Cancels into a super on a hit.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Fan the Hammer<small>High, 17F, guard −10, hit +3, 67. He slaps the hammer with his other hand, three tracers fanned: one wide hit. Cancels into a super on a hit.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Quick Draw<small>High, 11F, guard −5, hit +5, 42. His fastest technique: one lightning-fast shot as he slides in; a little safer than most. (The held Dead-Eye Shot is gone: Dead-Eye is now the power-up.)</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Roll Shot<small>Mid, 19F, guard −12, hit +2, 70. Slides in low along the floor (most high attacks pass over him), then springs up and fires.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Jump Shot<small>Mid, 17F, guard −12, hit +2, 76. Leaps high (230) and fires down on them from the top. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Dynamite<span class="tg ovh">Overhead</span><small>Overhead, 15F, 65, launches. A lit stick lobbed at them; it explodes where it lands and blows them into the air. It lands long after he has recovered, so it has no guard disadvantage: a trap, not a pressure move.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Roll Shot<small>High, 19F, guard −12, hit +2, 70. Slides in low along the floor (most high attacks pass over him), then springs up and fires.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Jump Shot<small>High, 17F, guard −12, hit +2, 76. Leaps high (230) and fires down on them from the top. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Dynamite<span class="tg ovh">Mid</span><small>Mid, 15F, 65, launches. A lit stick lobbed at them; it explodes where it lands and blows them into the air. It lands long after he has recovered, so it has no guard disadvantage: a trap, not a pressure move.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Make ’em Dance<small>Low, 18F, guard −14, 30. Shots kick up the dust at their boots; the last one hits and leaves them dancing on the spot (stunned).</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Backflip Shot<span class="tg aa">Anti-air</span><small>Mid, 16F, guard −6, hit +2, 40. Flips high into the air (190) and shoots down on them from the top. Anti-air: it has armor against jump attacks and overheads, so it wins against them. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Backflip Shot<span class="tg aa">Anti-air</span><small>High, 16F, guard −6, hit +2, 40. Flips high into the air (190) and shoots down on them from the top. Anti-air: it has armor against jump attacks and overheads, so it wins against them. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Showdown<small>Waits with his hands on the holsters. Attack him from the front and he draws first: Draw!, 60, lifts them into a juggle.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>Bank Shot<small>Mid, 13F, guard −8, hit +2, 57. Fires at the floor in front: the bullet bounces up into them.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Bank Shot<small>High, 13F, guard −8, hit +2, 57. Fires at the floor in front: the bullet bounces up into them.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Double Heavy Shot<small>High, 23F, guard −20, 85, knocks down. Both guns raised, one huge shot. Slow to come out and very slow to recover.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Rain of Lead (in the air)<small>In the air, both guns pointed straight down and a heavy blast fired onto them, from any distance: a knockdown for 70 damage.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Ricochet Dive (in the air)<small>In the air, a flip and a shot that bounces off the floor under them: a bounce for 70 damage.</small></td><td class="cmd">← ← + K</td></tr>
@@ -37,12 +37,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U with both guns holstered, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2 Super: Bullet Hail<small>2 bars. Five shots fanned from the hip, then a heavy one that knocks them down; the tracers strike wherever they are. 245 damage in all (the last hit counts double); 0.7× inside a combo (about 172). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
-          <tr class="super"><td>Lv3 Super: High Noon<small>3 bars. Everything stops: ten shots at their body (mid: guard standing or crouching), then one great last shot that knocks them flat. About 395 damage in all (40% of health); 0.7× inside a combo (about 275). Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3 Super: High Noon<small>3 bars. Everything stops: ten shots at their body (high: guard standing or crouching), then one great last shot that knocks them flat. About 395 damage in all (40% of health); 0.7× inside a combo (about 275). Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <button class="pill watch" data-watch="gunman">▶ Watch Jesse’s combos</button>
       <p class="note">His juggles are aimed shots: juggle shot, twin juggle shot, finishing blast. They hold the target in the air a moment, as they always have.</p>
-      <p class="note"><b>Combo strings.</b> U, U, U, U, K: second shot (high), cross draw (mid), spin shot (low), point-blank blast. I from any point: Ricochet Launcher lifts them; K ends with the Hammer Fan Finale. J, J, K: low shot 2, gutter shot (a knockdown). In a juggle: juggle shot, twin juggle shot, coin shot, six-shooter finale. Jumping after them: air shot, air twin shot, air fan, diving volley.</p>
+      <p class="note"><b>Combo strings.</b> U, U, U, U, K: second shot (high), cross draw (high), spin shot (low), point-blank blast. I from any point: Ricochet Launcher lifts them; K ends with the Hammer Fan Finale. J, J, K: low shot 2, gutter shot (a knockdown). In a juggle: juggle shot, twin juggle shot, coin shot, six-shooter finale. Jumping after them: air shot, air twin shot, air fan, diving volley.</p>
       <h3>Sample combos</h3>
       <div class="scroll"><table>
         <tbody>
@@ -58,7 +58,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card gunman" data-tab="gunman" data-lang="ja" hidden>
       <h2>ジェシー<span>ガンマン</span></h2>
       <p class="blurb">つば広の帽子にロングコート、両手にリボルバー。攻撃はすべて射撃：パンチもキックもなし。弾は画面の約3分の1まで届き、距離を取り、身をかわし、跳びながら撃つのが得意。（相殺）弱の射撃（U・J）は相手の弱攻撃と、強の射撃（I・K）は相手の強攻撃と、ぴったり重なると打ち消し合う。遅いほうは3F早く動ける。</p>
-      <p class="note"><b>弾は本物、フレームも本物。</b>弾は「発生（銃から出るフレーム）」と「硬直」を持つ飛び道具。ガードされたときや当たったときの有利不利は、ジェシーが動けるようになった時点から数えるので、重い射撃は反撃され、軽い射撃は安全。下の数字は発生（F）、ガード時・ヒット時の硬直差。弾は一つの高さを飛ぶ：<b>上段</b>はしゃがみをくぐり抜け、<b>中段</b>はしゃがみにも当たり、<b>下段</b>はしゃがみガードで防ぐ。</p>
+      <p class="note"><b>弾は本物、フレームも本物。</b>弾は「発生（銃から出るフレーム）」と「硬直」を持つ飛び道具。ガードされたときや当たったときの有利不利は、ジェシーが動けるようになった時点から数えるので、重い射撃は反撃され、軽い射撃は安全。下の数字は発生（F）、ガード時・ヒット時の硬直差。弾は一つの高さを飛ぶ：<b>上段</b>はしゃがみをくぐり抜け、<b>上段</b>はしゃがみにも当たり、<b>下段</b>はしゃがみガードで防ぐ。</p>
       <p class="note"><b>弾数制限なし、アーマーなし。</b>15発とリロード（4秒）は廃止（弾切れは数字のない行動だった）。他のキャラと同じく3本のゲージが資源。必殺技のアーマーもなくなった（あるのはタックルだけ）。必殺技はすべて1ヒット：ファニングは三本の光跡だが当たりは広い一つ、「踊れ」は足元の一発で踊らせる。</p>
       <p class="note"><b>足運び。</b>射撃ごとに専用のポーズと足運び：腰だめ撃ちは下がりながら抜き、すね撃ちは滑り込み、二丁撃ちは踏ん張り、バク転ショットは後ろへ跳び、ロールショットは床を滑って跳ね起きながら撃つ。</p>
       <p class="note"><b>ホルスター。</b>構えでは手をホルスターの銃に添えている。攻撃するときだけ一瞬で抜く。</p>
@@ -67,22 +67,22 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>腰だめ撃ち<small>上段、発生17F、ガード−3、ヒット+4、29。下がりながら腰から素早く一発。画面の約3分の1まで届く。ヒット・ガード時に必殺技へキャンセルできる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>すね撃ち<small>下段、発生18F、ガード−6、ヒット+2、41。滑り込んですねを撃つ。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>二丁撃ち<small>中段、発生19F、ガード−10、ヒット+1、60（2発）。足を踏ん張って両方の銃を撃つ。しゃがみにも当たる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>二丁撃ち<small>上段、発生19F、ガード−10、ヒット+1、60（2発）。足を踏ん張って両方の銃を撃つ。しゃがみにも当たる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>ヘビーショット<small>上段、発生23F、ガード−16、80、ダウン。反動の大きい一発。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>スナップショット<small>下段、発生15F、ガード−2、ヒット+4、24、射程は短い。しゃがんだままの早撃ち：一番速いボタン。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>しゃがみ撃ち<small>下段、発生18F、ガード−5、ヒット+3、37。低く滑ってすねを撃つ。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>スカイショット<small>下段、発生20F、ガード−14、75、打ち上げ。目の前の床を撃ち、跳ね上がった弾が相手を持ち上げる（画面の6割まで）。追撃の起点。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>地面撃ち<small>下段、発生18F、ガード−12、66、ダウン。滑り込んで床すれすれに撃つ。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中射撃<small>空中のJ・Kは斜め下へ撃つ。U・Iは素早い射撃。ダメージは半分（15〜18）。弾は前方へ浅い角度で飛び（真下の相手にだけ急角度）、射程は約260px。空中Kは2発を1発ずつ、空中Iは2発同時に撃つ。</small></td><td class="cmd">空中</td></tr>
-          <tr><td>ファニング<small>中段、発生17F、ガード−10、ヒット+3、67。もう一方の手でハンマーを叩き、三本の光跡が扇状に走るが当たりは広い一つ。ヒット時にスーパーへキャンセルできる。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ファニング<small>上段、発生17F、ガード−10、ヒット+3、67。もう一方の手でハンマーを叩き、三本の光跡が扇状に走るが当たりは広い一つ。ヒット時にスーパーへキャンセルできる。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>早撃ち<small>上段、発生11F、ガード−5、ヒット+5、42。一番速い必殺技：滑り込みながら稲妻の一発。反撃されにくい。（溜め撃ちのデッドアイショットは廃止、デッドアイはパワーアップになった。）</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>ロールショット<small>中段、発生19F、ガード−12、ヒット+2、70。床を低く滑って（上段はほぼ頭上を通る）跳ね起きて撃つ。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ジャンプショット<small>中段、発生17F、ガード−12、ヒット+2、76。高く（230）前へ跳んで頂点から真下に撃ち込む。空中にいる間にボタンを押すと、そのまま空中攻撃・空中技へつながる。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>ダイナマイト<span class="tg ovh">頭上段</span><small>頭上段、発生15F、65、打ち上げ。火のついた棒を投げる。落ちた場所で爆発して相手を宙に吹き飛ばす。爆発は硬直が終わったあとなのでガード不利はない：圧力ではなく置き技。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>ロールショット<small>上段、発生19F、ガード−12、ヒット+2、70。床を低く滑って（上段はほぼ頭上を通る）跳ね起きて撃つ。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>ジャンプショット<small>上段、発生17F、ガード−12、ヒット+2、76。高く（230）前へ跳んで頂点から真下に撃ち込む。空中にいる間にボタンを押すと、そのまま空中攻撃・空中技へつながる。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ダイナマイト<span class="tg ovh">中段</span><small>中段、発生15F、65、打ち上げ。火のついた棒を投げる。落ちた場所で爆発して相手を宙に吹き飛ばす。爆発は硬直が終わったあとなのでガード不利はない：圧力ではなく置き技。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>踊れ！<small>下段、発生18F、ガード−14、30。足元の砂ぼこりが跳ね、最後の一発が当たると相手はその場で踊る（気絶）。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>バク転ショット<span class="tg aa">対空</span><small>中段、発生16F、ガード−6、ヒット+2、40。後ろへ宙返りしながら撃つ。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>バク転ショット<span class="tg aa">対空</span><small>上段、発生16F、ガード−6、ヒット+2、40。後ろへ宙返りしながら撃つ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>決闘<small>ホルスターに手を添えて待つ。正面から攻撃されると先に抜く：抜き撃ち！60、打ち上げて追撃へ。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>バンクショット<small>中段、発生13F、ガード−8、ヒット+2、57。目の前の床を撃ち、跳ねた弾が相手に当たる。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>バンクショット<small>上段、発生13F、ガード−8、ヒット+2、57。目の前の床を撃ち、跳ねた弾が相手に当たる。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>ダブルヘビーショット<small>上段、発生23F、ガード−20、85、ダウン。両方の銃を構えて巨大な一発。発生も硬直もとても遅い。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>鉛の雨（空中）<small>空中で両方の銃を真下に向け、相手に重い一撃を撃ち込む。どの距離でも届き、ダウン、70ダメージ。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>跳弾ダイブ（空中）<small>空中で宙返りして撃ち、床で跳ね返った弾が相手を打つ。バウンド、70ダメージ。</small></td><td class="cmd">← ← + K</td></tr>
@@ -90,12 +90,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。両方の銃をしまって→→+Uのように突進し、つかんで投げる：150ダメージ、ダウン。上段：しゃがみかジャンプでかわせる。アーマーなし：突進中・つかみ動作中に攻撃を当てれば止められる。両方のパンチを同時に押す。出たばかりのパンチを上書きする。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2スーパー：弾丸の嵐<small>ゲージ2本。腰から5発を扇状に撃ち、最後の重い一発でダウン。光跡は相手がどこにいても当たる。合計245ダメージ（最後の一発は倍）、コンボ中は0.7倍（約172）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
-          <tr class="super"><td>Lv3スーパー：真昼の決闘<small>ゲージ3本。すべてが止まり、胴体に10発（中段：立ちでもしゃがみでもガード可）、最後に巨大な一撃で吹き飛ばす。合計約395ダメージ（体力の40%）、コンボ中は0.7倍（約275）。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3スーパー：真昼の決闘<small>ゲージ3本。すべてが止まり、胴体に10発（上段：立ちでもしゃがみでもガード可）、最後に巨大な一撃で吹き飛ばす。合計約395ダメージ（体力の40%）、コンボ中は0.7倍（約275）。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <button class="pill watch" data-watch="gunman">▶ ジェシーのコンボ見本を見る</button>
       <p class="note">追撃は狙い撃ち：追い撃ち、二丁追い撃ち、締めの一発。相手を少しの間空中に留める。</p>
-      <p class="note"><b>連続技。</b> U、U、U、U、K：二発目（上段）、クロスドロー（中段）、回転撃ち（下段）、零距離射撃。途中のIで跳弾ランチャー（打ち上げ）、Kでファニング・フィナーレ。J、J、K：ロウショット2、溝撃ち（ダウン）。空中追撃：追い撃ち、二丁追い撃ち、コインショット、六連射の締め。ジャンプして追うと：空中射撃、空中二丁撃ち、空中ファン、急降下連射。</p>
+      <p class="note"><b>連続技。</b> U、U、U、U、K：二発目（上段）、クロスドロー（上段）、回転撃ち（下段）、零距離射撃。途中のIで跳弾ランチャー（打ち上げ）、Kでファニング・フィナーレ。J、J、K：ロウショット2、溝撃ち（ダウン）。空中追撃：追い撃ち、二丁追い撃ち、コインショット、六連射の締め。ジャンプして追うと：空中射撃、空中二丁撃ち、空中ファン、急降下連射。</p>
       <h3>コンボ見本</h3>
       <div class="scroll"><table>
         <tbody>

@@ -458,7 +458,7 @@ function heightClass(h, hb) {
 // Training: each attack's height, shown where it lands (Settings → attack heights). A mid is split by how far up it reaches on them:
 // high (anything reaching above a standing head: it passes over a crouching fighter) and mid (the body)
 const OVH_EXEMPT = new Set(['Rabbit Drop Kick (drop)', 'Rabbit Back-flip Crescent', 'Rabbit Moon Leap']); // (Kuro's ← ← + K is a high even though he is in the air: crouching ducks it)
-const HEIGHT_TAGS = { ovh: ['OVERHEAD', '頭上段', '255,170,110'], high: ['HIGH', '上段', '150,205,255'], mid: ['MID', '中段', '255,226,120'], low: ['LOW', '下段', '255,125,160'] };
+const HEIGHT_TAGS = { ovh: ['MID', '中段', '255,170,110'], high: ['HIGH', '上段', '150,205,255'], mid: ['HIGH (body)', '上段（胴）', '255,226,120'], low: ['LOW', '下段', '255,125,160'] };
 function heightTag(h, hb, d) {
   if (h.ovh) return 'ovh';
   if (h.height === 'high' || h.height === 'mid') return h.height;
@@ -577,12 +577,12 @@ function applyHit(a, d, h, side, hb, hu) {
   // a standing guard stops highs and mids but not lows
   const noHeight = a.state === 'attack' && a.move && a.move.kNoHeight; // (kNoHeight: Kuro's supers have no height — guarded standing or crouching)
   const stunPass = !!h.stunT, // (a technique that leaves them stunned, like ← ← + I, goes through a crouching guard: only standing guard stops it)
-    lowHit = !airGuard && !noHeight && (ovh ? low : ((hc === 'low' && !low) || (hc === 'mid' && low && (stunPass || !h.proj)))); // a low must be guarded crouching (holding back or walking back doesn't stop it, nor does Aldric's auto guard); a mid hits a crouching guard
+    lowHit = !airGuard && !noHeight && (ovh ? low : ((hc === 'low' && !low) || (hc === 'mid' && low && stunPass))); // a low must be guarded crouching (holding back or walking back doesn't stop it, nor does Aldric's auto guard); a mid hits a crouching guard
   showHeight(d, side, hb, h);
-  if (hc !== 'low' && !ovh && low && !airGuard && canGuard && (holding || autoAll) && !h.grab && (stunPass || !h.proj)) { // a mid against a crouching guard: it isn't guarded — it hits and knocks them down (no combo from it); a stunning technique (← ← + I) goes through too
+  if (hc !== 'low' && !ovh && low && !airGuard && canGuard && (holding || autoAll) && !h.grab && stunPass) { /* (1.7.14: a body-height blow is guarded standing OR crouching; only a stunning technique goes through a crouching guard, like the 中段) */ // a mid against a crouching guard: it isn't guarded — it hits and knocks them down (no combo from it); a stunning technique (← ← + I) goes through too
     popText(d.x, GROUND - d.y - 175, stunPass ? L('STUN: hits a crouch guard', '気絶技：しゃがみガードに当たる') : L('MID! knocked down', '中段！ダウン'), '255,200,120');
     if (!stunPass) { h = { ...h, launch: false, relaunch: false, bounce: false, meteor: false, cpLaunch: false, neutralLaunch: false, juggle: false, stunT: 0, kd: true, kdVx: h.kdVx || 4, kdVy: h.kdVy || 0 }; } }
-  else if (ovh && low && canGuard && (holding || autoAll)) popText(d.x, GROUND - d.y - 175, L('OVERHEAD!', '頭上段！'), '255,170,110'); // (an overhead through a crouching guard)
+  else if (ovh && low && canGuard && (holding || autoAll)) popText(d.x, GROUND - d.y - 175, L('MID! guard standing', '中段！立ちガード'), '255,170,110'); // (an overhead through a crouching guard)
   if (canGuard && (holding || autoBlock || autoAll) && !lowHit) {
     const pushB = (h.bpush != null ? h.bpush : (h.push || 1) * 0.9) * (h.rushTag ? 1 : a.ch.pushMul || 1); // (rush strings keep their own spacing)
     const big = guardBig(a, h), empty = d.guardOutT > 0; if (!empty) d.guard -= guardCost(a, d, h, big); d.guardIdle = 0; // (an empty guard meter has nothing left to lose: the hits are counted instead)
@@ -627,8 +627,8 @@ function applyHit(a, d, h, side, hb, hu) {
       : (d.state === 'jump' || d.y > 0) && !airGuard ? L('In the air: no guard', '空中ではガードできない')
       : !canGuard ? L(`Can’t guard in this state (${d.state})`, `この状態ではガードできない（${d.state}）`)
       : !(holding || autoBlock || autoAll) ? L('Not holding back: hold ← (away from them) to guard', '後ろに入れていない：相手と反対方向を押す')
-      : lowHit && ovh ? L('An overhead: guard standing (back only)', '頭上段：立ちガード（後ろだけ）')
-      : lowHit && hc === 'mid' ? L('A mid: guard standing (back only)', '中段：立ちガード（後ろだけ）') : null; // (a low that hits a standing guard shows nothing)
+      : lowHit && ovh ? L('A mid: guard standing (back only)', '中段：立ちガード（後ろだけ）')
+      : lowHit && hc === 'mid' ? L('A stunning technique: guard standing (back only)', '気絶技：立ちガード（後ろだけ）') : null; // (a low that hits a standing guard shows nothing)
     if (why) { d.guardWhyT = game.frame; popText(d.x, GROUND - d.y - 215, why, '255,230,150'); } }
   const inCombo = d.state === 'hitstun' || d.state === 'knock' || d.state === 'stunned'; // a stunned fighter can't escape, so the combo keeps counting
   const juggling = d.state === 'knock' && d.juggle;
