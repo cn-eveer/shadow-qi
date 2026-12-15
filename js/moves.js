@@ -18,9 +18,8 @@ const NLABEL = {
   c: { p: ['Low Punch','Crouch Uppercut'], k: ['Low Kick','Sweep'] },
   j: { p: ['Jump Punch','Hammer Fist'], k: ['Jump Kick','Flying Kick'] },
 };
-// Kuro's → → dashes all run at the same 14 px/frame; halfway along, his animal shows (kanji + puff) so the opponent can read which technique it is
-function kuroReveal(f, z) { const Z = typeof ZOD !== 'undefined' ? ZOD[z] : null; if (!Z) return; popText(f.x, GROUND - f.y - 190, Z.j, Z.rgb); puff(f.x, 60); sfx('vanish'); }
-const KURO_DASH_V = 14, KURO_CAP_Q = 219, KURO_CAP_T = 292; // (14 px/F; a quarter of the stage; a third of the stage)
+// Kuro's → → dashes all run at the same 14 px/frame
+const KURO_DASH_V = 14, KURO_CAP_Q = 176, KURO_CAP_T = 176; // (14 px/F; two front dashes (88 px each) for every dash technique)
 function stretchReach(mv, k) { // Lyra: every attack reaches further (the glyphs and fists appear further out to match)
   if (!mv || !k || !mv.hitbox) return mv;
   const hb = mv.hitbox.slice(); hb[1] = hb[0] + (hb[1] - hb[0]) * k; mv.hitbox = hb;
@@ -163,9 +162,9 @@ function specialMoveBase(id) {
       onFrame(f, o, mf) {
         const mv = f.move;
         if (mf === 5) { f.iaiX0 = f.x; f.iaiDir = Math.sign(o.x - f.x) || f.facing; mv.dogD = Math.max(0, Math.min(KURO_CAP_T, Math.abs(o.x - f.x) - 48)); mv.dogDone = 0; mv.dogHold = 0; } // (the run is fixed when it starts: up to a third of the stage, short if they are further)
-        if (mf >= 5 && mf <= 18 && mv.dogD != null && mv.dogDone < mv.dogD - 0.5 && !f.hitConnected && mv.dogHold < 40) { // the approach: 14 px/F, and the clock waits at the last start-up frame until he is there
+        mv.runNow = false; if (mv.dogD != null && mf <= 18) mv.dogDone = Math.max(0, (f.x - f.iaiX0) * f.iaiDir); // (measured, so nothing else can lengthen the run)
+        if (mf >= 5 && mf <= 18 && mv.dogD != null && mv.dogDone < mv.dogD - 0.5 && !f.hitConnected && mv.dogHold < 40) { mv.runNow = true; // the approach: 14 px/F, and the clock waits at the last start-up frame until he is there
           const v = Math.min(KURO_DASH_V, mv.dogD - mv.dogDone); f.vx = 0; f.x = clamp(f.x + f.iaiDir * v, WALL_L, WALL_R); mv.dogDone += v;
-          if (!mv.dogRev && mv.dogD > 40 && mv.dogDone >= mv.dogD / 2) { mv.dogRev = true; kuroReveal(f, '戌'); }
           parts.push({ type: 'streak', x: 0, x0: f.iaiX0, x1: f.x, y: GROUND - 100 * f.ch.scale, life: 12, max: 12 });
           if (mf >= 17) { mv.dogHold++; f.mf = 16; }
         }
@@ -229,16 +228,13 @@ function specialMoveBase(id) {
       onStart(f) { f.invul = 6; },
       onFrame(f, o, mf) {
         f.vx = 0;
-        if (mf === 1) { f.tx0 = f.x; f.tdir = Math.sign(o.x - f.x) || f.facing; }
-        if (mf >= 1 && mf <= 5) { const v = Math.max(0, Math.min(KURO_DASH_V, Math.abs(o.x - f.x) - 90)); f.x = clamp(f.x + f.tdir * v, WALL_L, WALL_R); } // (a few steps in first: 14 px/F like his other dashes)
-        if (mf === 6) { f.hidden = true; f.invul = 10; puff(f.x, 60); sfx('vanish'); kuroReveal(f, '辰'); }
+        if (mf === 6) { f.hidden = true; f.invul = 10; puff(f.x, 60); sfx('vanish'); }
         if (mf === 14) {
           // reappear above the opponent, then drop through them and land behind
           const side = Math.sign(o.x - f.x) || f.facing;
           const up = o.y > 30 || (o.state === 'knock' && o.juggle); // (they're in the air — a juggle: drop on them from above as before)
           f.move.limbUp = up ? 18 : 6;
           f.tele = up ? { x1: clamp(o.x - side * 30, WALL_L, WALL_R), x2: clamp(o.x + side * 55, WALL_L, WALL_R), h: 175 } : { x1: clamp(o.x - side * 105, WALL_L, WALL_R), x2: clamp(o.x - side * 25, WALL_L, WALL_R), h: 120 }; // (on the ground: out in front of them, diving forward into their front — not dropping on their head and crossing over)
-          { const t = f.tele, far = Math.abs(t.x2 - f.tx0), d = t.x2 - t.x1; if (far > KURO_CAP_T) { t.x2 = f.tx0 + Math.sign(t.x2 - f.tx0) * KURO_CAP_T; t.x1 = t.x2 - d; } } // (the jump has a fixed reach: a third of the stage from where he started, short if they are further)
           f.x = f.tele.x1; f.y = f.tele.h; f.facing = side; f.hidden = false; f.invul = 0; puff(f.x, f.y + 60); // (seen again: hittable from here — an anti-air can catch the drop)
         }
         if (mf > 14 && mf <= 28) f.y = f.tele.h + Math.sin((mf - 14) * 0.5) * 3; // a longer hang so the opponent can react — and beat him, if they have an air technique of their own
@@ -309,9 +305,9 @@ function specialMoveBase(id) {
         if (mf === 1) { mv.ratT0 = null; mv.ratBranch = null; mv.ratRev = false; mv.ratX0 = f.x; mv.startup = 30; mv.active = 0; mv.hitFrom = null; mv.hitbox = null; mv.recovery = 16; } // (the table's numbers are for the sweep: until J or K is pressed there is no blow at all)
         if (mf <= 4) { f.vx = 0; return; } // (the wind-up: a crouch — the same silhouette as Rising Fang's)
         if (mf === 5) { f.shadowRun = true; f.ratDir = Math.sign(o.x - f.x) || f.facing; f.facing = f.ratDir; puff(f.x, 20); sfx('vanish'); mv.ratT0 = game.frame; }
+        mv.runNow = mf >= 5 && mf <= 20 && !mv.ratBranch;
         if (mf >= 5 && mf <= 20 && !mv.ratBranch) { // the feint dash: 14 px/frame for up to 219 px (a quarter of the stage), never closer than 80 px to them
           const gap = Math.abs(o.x - f.x), step = Math.max(0, Math.min(KURO_DASH_V, gap - 80, KURO_CAP_Q - Math.abs(f.x - mv.ratX0)));
-          if (!mv.ratRev && Math.abs(f.x - mv.ratX0) >= Math.min(KURO_CAP_Q, Math.max(0, Math.abs(o.x - mv.ratX0) - 80)) / 2 && Math.abs(f.x - mv.ratX0) > 20) { mv.ratRev = true; kuroReveal(f, '子'); }
           f.vx = 0; f.x = clamp(f.x + f.ratDir * step, WALL_L, WALL_R); f.invul = Math.max(f.invul || 0, 0);
           if (mf % 2 === 0) dustAt(f.x, false);
         }

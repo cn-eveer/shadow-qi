@@ -131,6 +131,7 @@ const F171 = (() => {
     }
     if (t.rec == null && t.recAdd) mv.recovery += t.recAdd;
     if (t.rec != null) { mv.recovery = t.rec + 1;  /* (the counter reads one less than the recovery) */ mv.recPlusAmt = 0; mv.fmRec = 0; }
+    if (f.key === 'ninja' && typeof KURO_FOLLOW !== 'undefined' && KURO_FOLLOW[mv.id] && !mv.kRec8) { mv.kRec8 = true; mv.recovery += 8; } // (1.7.34: Kuro's techniques that have follow-ups recover 8F longer)
     if (typeof t.hit === 'number') { mv.minHS = 1; mv.specHit = mv.advHit = mv.hitAdv = t.hit; if (typeof t.ctr === 'number') mv.counterStun = t.ctr - t.hit; }
     if (t.blk != null) { mv.blockAdv = mv.advBlock = t.blk; mv.noGuardLag = true; f.lastMoveTech = false; }
     if (t.plain) { mv.launch = false; mv.kd = false; mv.bounce = false; mv.cpLaunch = false; if (mv.shots) mv.shots = mv.shots.map(q => ({ ...q, launch: false, kd: false })); } // (Jesse's bullets carry the launch / knockdown themselves)
@@ -151,10 +152,13 @@ const F171 = (() => {
     const T1 = Math.max(24, (m.startup || 22) + (m.active || 11) + 6); // (fixed at the start: a hit shortens the active frames, not the fall)
     m.onFrame = function (f, o, mf) { f.vx = 0;
       if (mf === 1) m.farStart = Math.abs(o.x - f.x) >= 302.4; // (1.7.27: the −12 is decided by the gap at the input: 300 px; the first frame steps him back 5 px, hence 302.4)
+      if (m.tx0 == null) { m.tx0 = f.x; m.tdir = Math.sign(o.x - f.x) || f.facing; m.tD = m.chainN ? 0 : Math.max(0, Math.min(88, Math.abs(o.x - f.x) - 90)); /* (a Beast Chain link comes out of a fight already on top of them: no run-in) */ m.tDone = 0; }
+      m.tDone = Math.max(0, (f.x - m.tx0) * m.tdir); m.runNow = false; if (mf <= 5 && m.tDone < m.tD - 0.5 && (m.tHold = (m.tHold || 0) + 1) < 40) { m.runNow = true; const v = Math.min(14, m.tD - m.tDone); f.x = clamp(f.x + m.tdir * v, WALL_L, WALL_R); if (mf >= 5) f.mf = 4; } // (1.7.34: the same run as Ox Stampede — 14 px/F, up to a fifth of the stage; the clock waits at frame 4 until he has run it, then he vanishes)
       if (mf === 6) { f.hidden = true; f.invul = 10; puff(f.x, 60); sfx('vanish'); }
       if (mf === 10) { const side = Math.sign(o.x - f.x) || f.facing, up = o.y > 30 || (o.state === 'knock' && o.juggle); f.move.limbUp = up ? 18 : 6;
         if (f.key === 'ninja' && f.move.f171t && f.move.f171t.blk != null) f.move.blockAdv = f.move.advBlock = f.move.farStart ? -12 : f.move.f171t.blk; // (1.7.21: a long-range read is paid better: −12 on guard from 300 px or more, −19 closer)
         f.tele = up ? { x1: clamp(o.x - side * 30, WALL_L, WALL_R), x2: clamp(o.x + side * 55, WALL_L, WALL_R), h: CEILING - 20 } : { x1: clamp(o.x - side * 105, WALL_L, WALL_R), x2: clamp(o.x - side * 25, WALL_L, WALL_R), h: 235 };
+        { const t = f.tele, d2 = t.x2 - t.x1; if (Math.abs(t.x2 - m.tx0) > 176) { t.x2 = m.tx0 + Math.sign(t.x2 - m.tx0) * 176; t.x1 = t.x2 - d2; } } // (1.7.33: the whole move reaches at most two front dashes from where he started)
         f.x = f.tele.x1; f.y = f.tele.h; f.facing = side; f.hidden = false; f.invul = 0; puff(f.x, f.y + 60); }
       if (f.tele && mf > 10 && mf < T1) { const e = Math.max(0, (mf - 13) / (T1 - 13)); f.x = lerp(f.tele.x1, f.tele.x2, e); f.y = f.tele.h * (1 - e) + Math.sin((mf - 10) * 0.5) * (e < 0.01 ? 3 : 0); }
       if (mf === T1) { f.y = 0; dustAt(f.x, false); } }; }

@@ -4,11 +4,18 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.34', date: '2026-12-15', notes: [
+    { g: 'クロ', items: [
+      '→ → 系のダッシュが実際に走って見えるように修正。すべて同じ速さ（毎フレーム14px）で、距離は前ダッシュ2回分（約176px）まで。',
+      '龍落としは前ダッシュ1回分だけ走ってから消えて、空中から落ちる（全体で前ダッシュ2回分まで）。',
+      '犬の十字牙・牛突蹴り・龍落としは、硬直を8F長くした。',
+      '干支の文字表示はなし。',
+    ] },
+  ] },
   { v: '1.7.33', date: '2026-12-15', notes: [
     { g: 'クロ', items: [
-      '→ → 系のダッシュを全部同じ速さに統一。途中で干支の字が出て、どの技か分かる。',
-      '昇り牙・牛突蹴り・鼠の見せ足払いは最大で舞台の1/4まで。犬の十字牙・龍落としは1/3まで。',
-      '龍落とし：少し踏み込んで消え、空中に現れる。出発点から届く距離に上限を付けた。',
+      '→ → 系のダッシュの速さを統一。',
+      '龍落としの空中への移動に上限を付けた。',
       '鼠の見せ足払い：届く距離を約120pxから約219pxに延長。',
       '蛇の一撃：発生を6Fから7Fに。',
     ] },

@@ -16,9 +16,9 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ↓ + K | Tail Sweep | 8 | 13 | 13 | +5 | 23 | -16 | 9 | 62 | low |  | -14→74 / 6→55 |
 | ← → + U | Tusk Storm | 13 | 16 | 3 | +4 | 24 | 0 | 20 | 20 | high |  | shot / buff |
 | → → + U | Rising Fang | 24 | 12 | 16 | +3 | 31 | -12 | 16 | 101 | low |  | 29→84 / 11→75 |
-| → → + I | Cross Fang | 18 | 21 | 19 | +6 | 35 | -18 | 12 | 71 | high |  | -8→70 / 85→132 |
-| → → + J | Ox Charge | 10 | 9 | 10 | +4 | 23 | -8 | 11 | 45 | mid |  | -14→68 / 24→76 |
-| → → + K | Dragon Drop | 24 | 22 | 6 | launch | 41 | -19 | 1 | 86 | overhead | inv | -14→62 / 41→96 |
+| → → + I | Cross Fang | 18 | 21 | 27 | +6 | 43 | -18 | 20 | 82 | high |  | -8→70 / 85→132 |
+| → → + J | Ox Charge | 10 | 9 | 18 | +4 | 31 | -8 | 19 | 56 | mid |  | -14→68 / 24→76 |
+| → → + K | Dragon Drop | 24 | 22 | 6 | launch | 41 | -19 | 4 | 105 | overhead | inv | -14→62 / 41→96 |
 | ← ← + U | Wool Decoy | 4 | 29 | 8 | — | — | — | — | — | — |  | shot / buff |
 | ← ← + I | Thunder Ball | 17 | 10 | 5 | stun | 1 | -5 | 11 | 28 | high |  | shot / buff |
 | ← ← + J | Feint Sweep | 31 | 21 | 16 | — | — | — | — | — | low |  | shot / buff |
@@ -139,7 +139,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | Punch + Kick | Gravity Field | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
 | ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
 | ← ← + Punch + Kick | Prism Rain | 20 | 32 | 30 | launch | 60 | -24 | 38 | 250 | mid | inv | 2→130 / 36→142 |
-| → → + Punch + Kick | Crystal Storm | 18 | 54 | 0 | launch | 92 | +4 | 59 | 391 | — | inv | shot / buff |
+| → → + Punch + Kick | Crystal Storm | 18 | 54 | 0 | launch | 88 | +4 | 54 | 391 | — | inv | shot / buff |
 
 ## Aldric
 
@@ -393,7 +393,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ↓ + J | Shin Jab | 10 | 12 | 10 | +1 | 15 | -9 | 12 | 20 | low |  | 63→91 / 57→84 |
 | ↓ + K | Garu: Low Bite | 9 | 13 | 17 | +1 | 23 | -15 | 14 | 56 | low |  | 6→134 / 0→36 |
 | ← → + U | Spear Throw | 21 | 14 | 27 | +2 | 44 | -7 | 35 | 62 | mid |  | shot / buff |
-| → → + U | Don: Mammoth Charge | 20 | 13 | 34 | 0 | 47 | -15 | 32 | 140 | mid |  | 63→141 / 0→96 |
+| → → + U | Don: Mammoth Charge | 20 | 13 | 34 | 0 | 47 | -15 | 32 | 140 | mid |  | 63→141 / 0→97 |
 | → → + I | Sora: Eagle Strike | 22 | 23 | 28 | launch | 32 | -21 | 30 | 61 | high |  | 51→156 / 54→172 |
 | → → + J | Garu: Low Dash Bite | 16 | 17 | 30 | +1 | 48 | -11 | 36 | 63 | low |  | -5→94 / 0→44 |
 | → → + K | Garu: Sabre Pounce | 26 | 20 | 5 | launch | 63 | -33 | 23 | 172 | mid |  | -5→94 / 0→190 |
@@ -424,7 +424,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | K | Flash Roundhouse | 5 | 13 | 14 | +4 | 23 | -6 | 20 | 44 | mid |  | 32→88 / 50→100 |
 | ↓ + U | Low Shin Kick | 5 | 11 | 8 | +3 | 14 | -8 | 10 | 13 | low |  | 40→97 / 10→53 |
 | ↓ + I | Rising Heel | 9 | 15 | 6 | launch | 60 | -14 | 18 | 59 | high | AA | 16→82 / 88→165 |
-| ↓ + J | Ankle Flick | 6 | 12 | 10 | +3 | 17 | -10 | 11 | 18 | low |  | 33→95 / 6→59 |
+| ↓ + J | Ankle Flick | 6 | 12 | 10 | +3 | 17 | -10 | 11 | 18 | low |  | 33→96 / 6→59 |
 | ↓ + K | Slide Sweep | 5 | 13 | 15 | +5 | 25 | -14 | 13 | 43 | low |  | 36→101 / 0→61 |
 | → → + U | Flicker Step | 6 | 2 | 9 | — | — | — | — | — | — |  | shot / buff |
 | → → + I | Cutting Line | 12 | 11 | 5 | launch | 55 | -24 | 19 | 89 | mid |  | -20→102 / 7→130 |

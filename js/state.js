@@ -284,9 +284,9 @@ function fdWatch() { // each step: measure the move, and once both can act again
 // the run in, the leap — plays that many times faster (extra steps of the move, moving him as it goes); from the first active frame on,
 // 持続 and 硬直 run at their normal speed
 function techSpeed(f, o, inp) {
-  const mv = f.move; if (!mv || !mv.speedUp || f.hitConnected || (f.pre <= 0 && f.mf >= mv.startup) || (mv.speedHold && mv.speedHold(f))) return; // (speedHold: a part of the move that keeps its own pace)
+  const mv = f.move; if (!mv || !mv.speedUp || f.hitConnected || (f.pre <= 0 && f.mf >= mv.startup) || ((mv.speedHold && mv.speedHold(f)) || mv.runNow)) return; // (speedHold: a part of the move that keeps its own pace)
   f.spdAcc = (f.spdAcc || 0) + mv.speedUp - 1;
-  while (f.spdAcc >= 1 && f.move === mv && f.state === 'attack' && !f.hitConnected && (f.pre > 0 || f.mf < mv.startup) && !(mv.speedHold && mv.speedHold(f))) { f.spdAcc -= 1; runMove(f, o, inp); if (!mv.manualY && !(mv.speedHold && mv.speedHold(f))) f.x = clamp(f.x + f.vx, WALL_L, WALL_R); }
+  while (f.spdAcc >= 1 && f.move === mv && f.state === 'attack' && !f.hitConnected && (f.pre > 0 || f.mf < mv.startup) && !((mv.speedHold && mv.speedHold(f)) || mv.runNow)) { f.spdAcc -= 1; runMove(f, o, inp); if (!mv.manualY && !((mv.speedHold && mv.speedHold(f)) || mv.runNow)) f.x = clamp(f.x + f.vx, WALL_L, WALL_R); }
 }
 // no attack carries its user further than this (dashes, rushes, lunges, step-ins, leaps out of them; supers and air attacks aside)
 const MOVE_TRAVEL = 180;
