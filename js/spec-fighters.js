@@ -24,7 +24,7 @@ const SPEC_CFG = {
       '← ← + I': { id: 'fireballs', slot: 'bPH', mode: 'shot' },
       '← ← + J': { id: 'vanishSlide', slot: 'bK', mode: 'old' },
       '← ← + K': { id: 'vanishDrop', slot: 'bKH', mode: 'old', boxes: [[8, 70, -15, 25], [25, 70, 90, 120]] },
-      '(in air) → → + I': { id: 'kFallMoon', mode: 'seq', go: 'air', air: 'swoop', noPage: true, boxes: [[0, 82, -50, 60]], poses: ['kuSwoop'], winds: ['kuSwoopW'], plainMid: true }, // (the monkey swoop: dives down at them, the kunai slashing ahead and below)
+      '(in air) → → + I': { id: 'kFallMoon', mode: 'seq', go: 'air', air: 'swoop', tele: true, noPage: true, boxes: [[0, 82, -50, 60]], poses: ['kuSwoop'], winds: ['kuSwoopW'], plainMid: true }, // (the monkey swoop: dives down at them, the kunai slashing ahead and below)
       '(in air) ← ← + K': { id: 'kMoonWheel', mode: 'seq', go: 'air', air: 'flip', travel: 110, noPage: true, poses: ['kFlipHeel'], winds: ['tuck'], boxes: [[5, 88, -40, 55]] }, // (the bird wheel: a forward somersault, the heel down in front — K, K's heel)
     },
     supers: {

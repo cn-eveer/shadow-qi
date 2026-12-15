@@ -22,7 +22,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Bird Talon Slash<small>Overhead. 10F · +5 guarded · +12 on hit. Horizontal, for air-to-air.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Horse Hoof Drop<small>Overhead. 10F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>Horse Hoof Dive<small>Mid. 10F · about −18 guarded (it depends on how high you are) · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
-          <tr><td>Monkey Stoop Slash<small>Mid. 11F · about −15 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Monkey Stoop Slash<small>Vanishes, then reappears 60 px in front of them (never more than 176 px from where he jumped) and slashes down. Mid. 9F · about −15 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Bird Wheel Kick<small>Mid. 15F · about −23 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Boar Tusk Tempest<small>Mid. 14F · travels 403 px · 0 guarded · +4 on hit. Once the crescent has hit or been guarded, a forward double-tap runs him in about 110 px (once per use, never on a whiff).</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Snake Rising Fang<small>Low. 24F up close (down to 18F from 260 px away) · −12 guarded · +3 on hit (a plain hit: no launch). The dash runs at 14 px/F, up to two front dashes (176 px).</small></td><td class="cmd">→ → + U</td></tr>
@@ -88,7 +88,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>鳥爪斬り<small>頭上段。10F・ガード+5・ヒット+12。 横に振る対空・空対空。</small></td><td class="cmd">空中で I</td></tr>
           <tr><td>馬蹄落とし<small>頭上段。10F・ガード+6・ヒット+14。</small></td><td class="cmd">空中で K</td></tr>
           <tr><td>馬蹄急降下<small>中段。10F・ガード約−18（高さで変わる）・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
-          <tr><td>猿落斬<small>中段。11F・ガード約−15・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
+          <tr><td>猿落斬<small>消えて、相手の60px手前に現れて斬り下ろす（跳んだ場所から最大176px）。中段。9F・ガード約−15・ヒット：ダウン。</small></td><td class="cmd">空中で → → + I</td></tr>
           <tr><td>鳥輪蹴り<small>中段。15F・ガード約−23・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
           <tr><td>猪牙嵐<small>中段。14F・飛距離403px・ガード0・ヒット+4。三日月が当たる／ガードされた後、前へ2回入力で約110px踏み込める（1回だけ・空振りでは不可）。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>蛇昇牙<small>下段。近くでは24F（260px以上離れると18F）・ガード−12・ヒット+3（ただの一撃：打ち上げなし）。ダッシュは毎フレーム14px、最大約176px（前ダッシュ2回分）。</small></td><td class="cmd">→ → + U</td></tr>

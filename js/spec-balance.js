@@ -21,7 +21,7 @@ const SPEC_DMG = {
     for (const r of SPEC_DATA[key]) { const H = r.hits.filter(h => h.dm != null), kind = SPEC_DMG.kind(r.c); if (!H.length || !H.some(h => h.dm > 0)) continue; const last = H[H.length - 1], old = sum(H);
       if (kind === 'normal') { last.dm = Math.round(SPEC_DMG.D(last.g) * fac); }
       else if (kind === 'air') { for (const h of H) h.dm = Math.max(10, Math.round(h.dm * 0.5)); }
-      else if (kind === 'airtech') spread(H, SPEC_DMG.AIR_TECH);
+      else if (kind === 'airtech') spread(H, key === 'ninja' && r.c === '(in air) → → + I' ? 35 : SPEC_DMG.AIR_TECH); /* (1.7.14: Kuro's air teleport is a normal mid blow: 35 here = 40 as it lands) */
       else if (kind === 'tackle') spread(H, SPEC_DMG.TACKLE);
       else if (kind === 'lv2' || kind === 'lv3') spread(H, (key === 'ninja' ? SPEC_DMG.SUPER_TOTAL_NINJA : SPEC_DMG.SUPER_TOTAL)[kind === 'lv2' ? 2 : 3], (i, n) => i === n - 1 ? 2 : 1);
       else if (kind === 'tech') { const shot = r.hits.some(h => h.p) || typeof last.g !== 'number' || last.g > 0, counter = /Counter|Parry|Wool|Guard/.test(r.nm);

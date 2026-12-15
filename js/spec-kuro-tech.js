@@ -13,7 +13,7 @@
   const one = (c, pick, set) => { const r = by(c); if (!r || r.hits.length < 2) return; const H = r.hits, last = H[H.length - 1], h = H[pick || 0];
     const sum = H.reduce((s, x) => s + (x.dm || 0), 0);
     r.hits = [{ ...h, l: r.nm, rc: last.rc, g: last.g, ht: last.ht, cx: last.cx, dm: r5(sum * 0.75), ...(set || {}) }]; };
-  one('(in air) → → + I', 0, { su: 9, ac: 18, rc: 10 }); // (a swoop: a short hang, then a dive down at them, kunai first)
+  one('(in air) → → + I', 0, { su: 9, ac: 18, rc: 10, dm: 40, g: -14 }); // (1.7.14: vanishes, reappears 70 px in front of them, then a normal mid blow)
   one('(in air) ← ← + K', 0, { su: 10, ac: 18 }); // (a forward somersault, the heel coming down in front)
   one('← → + U');
   one('→ → + U', 0, { su: 24, tr: 176 }); // (the same dash as → → + J: 24 frames, up to 300 px)

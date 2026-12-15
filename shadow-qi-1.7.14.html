@@ -1125,7 +1125,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Bird Talon Slash<small>Overhead. 10F · +5 guarded · +12 on hit. Horizontal, for air-to-air.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Horse Hoof Drop<small>Overhead. 10F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>Horse Hoof Dive<small>Mid. 10F · about −18 guarded (it depends on how high you are) · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
-          <tr><td>Monkey Stoop Slash<small>Mid. 11F · about −15 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Monkey Stoop Slash<small>Vanishes, then reappears 60 px in front of them (never more than 176 px from where he jumped) and slashes down. Mid. 9F · about −15 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Bird Wheel Kick<small>Mid. 15F · about −23 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Boar Tusk Tempest<small>Mid. 14F · travels 403 px · 0 guarded · +4 on hit. Once the crescent has hit or been guarded, a forward double-tap runs him in about 110 px (once per use, never on a whiff).</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Snake Rising Fang<small>Low. 24F up close (down to 18F from 260 px away) · −12 guarded · +3 on hit (a plain hit: no launch). The dash runs at 14 px/F, up to two front dashes (176 px).</small></td><td class="cmd">→ → + U</td></tr>
@@ -1191,7 +1191,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>鳥爪斬り<small>頭上段。10F・ガード+5・ヒット+12。 横に振る対空・空対空。</small></td><td class="cmd">空中で I</td></tr>
           <tr><td>馬蹄落とし<small>頭上段。10F・ガード+6・ヒット+14。</small></td><td class="cmd">空中で K</td></tr>
           <tr><td>馬蹄急降下<small>中段。10F・ガード約−18（高さで変わる）・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
-          <tr><td>猿落斬<small>中段。11F・ガード約−15・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
+          <tr><td>猿落斬<small>消えて、相手の60px手前に現れて斬り下ろす（跳んだ場所から最大176px）。中段。9F・ガード約−15・ヒット：ダウン。</small></td><td class="cmd">空中で → → + I</td></tr>
           <tr><td>鳥輪蹴り<small>中段。15F・ガード約−23・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
           <tr><td>猪牙嵐<small>中段。14F・飛距離403px・ガード0・ヒット+4。三日月が当たる／ガードされた後、前へ2回入力で約110px踏み込める（1回だけ・空振りでは不可）。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>蛇昇牙<small>下段。近くでは24F（260px以上離れると18F）・ガード−12・ヒット+3（ただの一撃：打ち上げなし）。ダッシュは毎フレーム14px、最大約176px（前ダッシュ2回分）。</small></td><td class="cmd">→ → + U</td></tr>
@@ -15795,7 +15795,7 @@ const SPEC_DATA = {"ninja":[{"c":"U","nm":"Rat Jab","hits":[{"l":"Rat Jab","h":"
   const one = (c, pick, set) => { const r = by(c); if (!r || r.hits.length < 2) return; const H = r.hits, last = H[H.length - 1], h = H[pick || 0];
     const sum = H.reduce((s, x) => s + (x.dm || 0), 0);
     r.hits = [{ ...h, l: r.nm, rc: last.rc, g: last.g, ht: last.ht, cx: last.cx, dm: r5(sum * 0.75), ...(set || {}) }]; };
-  one('(in air) → → + I', 0, { su: 9, ac: 18, rc: 10 }); // (a swoop: a short hang, then a dive down at them, kunai first)
+  one('(in air) → → + I', 0, { su: 9, ac: 18, rc: 10, dm: 40, g: -14 }); // (1.7.14: vanishes, reappears 70 px in front of them, then a normal mid blow)
   one('(in air) ← ← + K', 0, { su: 10, ac: 18 }); // (a forward somersault, the heel coming down in front)
   one('← → + U');
   one('→ → + U', 0, { su: 24, tr: 176 }); // (the same dash as → → + J: 24 frames, up to 300 px)
@@ -16338,7 +16338,7 @@ const SPEC_CFG = {
       '← ← + I': { id: 'fireballs', slot: 'bPH', mode: 'shot' },
       '← ← + J': { id: 'vanishSlide', slot: 'bK', mode: 'old' },
       '← ← + K': { id: 'vanishDrop', slot: 'bKH', mode: 'old', boxes: [[8, 70, -15, 25], [25, 70, 90, 120]] },
-      '(in air) → → + I': { id: 'kFallMoon', mode: 'seq', go: 'air', air: 'swoop', noPage: true, boxes: [[0, 82, -50, 60]], poses: ['kuSwoop'], winds: ['kuSwoopW'], plainMid: true }, // (the monkey swoop: dives down at them, the kunai slashing ahead and below)
+      '(in air) → → + I': { id: 'kFallMoon', mode: 'seq', go: 'air', air: 'swoop', tele: true, noPage: true, boxes: [[0, 82, -50, 60]], poses: ['kuSwoop'], winds: ['kuSwoopW'], plainMid: true }, // (the monkey swoop: dives down at them, the kunai slashing ahead and below)
       '(in air) ← ← + K': { id: 'kMoonWheel', mode: 'seq', go: 'air', air: 'flip', travel: 110, noPage: true, poses: ['kFlipHeel'], winds: ['tuck'], boxes: [[5, 88, -40, 55]] }, // (the bird wheel: a forward somersault, the heel down in front — K, K's heel)
     },
     supers: {
@@ -16691,7 +16691,7 @@ const SPEC_DMG = {
     for (const r of SPEC_DATA[key]) { const H = r.hits.filter(h => h.dm != null), kind = SPEC_DMG.kind(r.c); if (!H.length || !H.some(h => h.dm > 0)) continue; const last = H[H.length - 1], old = sum(H);
       if (kind === 'normal') { last.dm = Math.round(SPEC_DMG.D(last.g) * fac); }
       else if (kind === 'air') { for (const h of H) h.dm = Math.max(10, Math.round(h.dm * 0.5)); }
-      else if (kind === 'airtech') spread(H, SPEC_DMG.AIR_TECH);
+      else if (kind === 'airtech') spread(H, key === 'ninja' && r.c === '(in air) → → + I' ? 35 : SPEC_DMG.AIR_TECH); /* (1.7.14: Kuro's air teleport is a normal mid blow: 35 here = 40 as it lands) */
       else if (kind === 'tackle') spread(H, SPEC_DMG.TACKLE);
       else if (kind === 'lv2' || kind === 'lv3') spread(H, (key === 'ninja' ? SPEC_DMG.SUPER_TOTAL_NINJA : SPEC_DMG.SUPER_TOTAL)[kind === 'lv2' ? 2 : 3], (i, n) => i === n - 1 ? 2 : 1);
       else if (kind === 'tech') { const shot = r.hits.some(h => h.p) || typeof last.g !== 'number' || last.g > 0, counter = /Counter|Parry|Wool|Guard/.test(r.nm);
@@ -18301,7 +18301,7 @@ function specSeqDef(r, t, extra) {
   const hits = specHits(r, t), last = r.hits[r.hits.length - 1], e = specEff(last.ht), [, far] = specSu(r.hits[0].su);
   return { label: r.nm || r.hits[0].l, go: t.go || 'none', air: t.air, travel: t.travel != null ? t.travel : (r.hits[0].tr || 0), goPose: t.goPose, rec: NUM(last.rc) != null ? last.rc : 22,
     blk: NUM(last.g), hit: e.hit, eff: e.launch ? 'launch' : e.bounce ? 'bounce' : e.kd ? 'kd' : null, splat: e.splat, cx: last.cx || null, p: 'tech', hits,
-    suFar: far ? [hits[0].su, far] : null, backFrac: t.backFrac, backSpd: t.backSpd, dsp: t.dsp, inv: t.inv, armor: t.armor, plainMid: t.plainMid, pagePoses: !!t.pagePoses, glide: t.glide, glideFrom: t.glideFrom, glideN: t.glideN, stayHigh: t.stayHigh, dropX: t.dropX, dropHome: t.dropHome, dropV: t.dropV, climb: t.climb, climbFrom: t.climbFrom, climbN: t.climbN, cross: t.cross, settle: t.settle, ...extra };
+    suFar: far ? [hits[0].su, far] : null, backFrac: t.backFrac, backSpd: t.backSpd, dsp: t.dsp, inv: t.inv, armor: t.armor, plainMid: t.plainMid, tele: t.tele, pagePoses: !!t.pagePoses, glide: t.glide, glideFrom: t.glideFrom, glideN: t.glideN, stayHigh: t.stayHigh, dropX: t.dropX, dropHome: t.dropHome, dropV: t.dropV, climb: t.climb, climbFrom: t.climbFrom, climbN: t.climbN, cross: t.cross, settle: t.settle, ...extra };
 }
 // the page's super animations: where each hit is struck from, measured from the first hit (px forward). Kuro's and Mei's (SEQ), Tetsu's own (SEQT)
 const SUPER_DX = (() => { const K = { 'Punch + Kick': [0, 8, 4], '← ← + Punch + Kick': [0, 30, 50, 58, 62], '(in air) ← ← + Punch + Kick': [0, 26, 40, 50],
@@ -18521,6 +18521,7 @@ function kuroSeqFrame(f, o, mf, mv) {
     if (d.go === 'vanish') { f.hidden = mf >= 3 && mf < S0 - 3; if (mf === S0 - 3) puff(f.x, 40); }
     if (d.go === 'leap' && !holdLeap) { const up = S0 - 10; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.min(toGo, TECH_DASH((d.travel || 280) / Math.max(1, up)))); } else if (mf > S0 - 6) f.y = Math.max(0, f.y - 30); }
     if (d.go === 'bat') { const up = S0 - 8; f.hidden = mf >= 3 && mf < S0 - 5; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.min(toGo, TECH_DASH((d.travel || 280) / Math.max(1, up)))); } else if (mf === S0 - 5) puff(f.x, 140); else if (mf > S0 - 4) f.y = Math.max(0, f.y - 30); }
+    if (d.go === 'air' && d.tele) { /* (1.7.14 Kuro's air teleport: he vanishes, then reappears 70 px in front of them (never more than 176 px from where he started) and the blow comes down) */ f.vx = 0; if (mf === 2) { f.hidden = true; f.invul = Math.max(f.invul || 0, S0 - 3); puff(f.x, f.y + 60); sfx('vanish'); } if (mf === S0 - 2) { const nd = Math.sign(o.x - f.x) || dir; f.x = clamp(clamp(o.x - nd * 60, f.kX0 - 176, f.kX0 + 176), WALL_L, WALL_R); f.kDir = nd; f.facing = nd; f.hidden = false; mv.kSwoopD = 0; puff(f.x, f.y + 60); } }
     if (d.go === 'air') { const comes = (d.air === 'swoop' || d.air === 'dive' || d.air === 'flip' || d.air === 'whirl') && o.y <= 12 && o.state !== 'knock' && !(d.stayHigh && f.y > d.stayHigh); /* (down on someone on the floor; after one in the air the blow stays up with them) */ // (a dive comes down steadily from its first frames to the end of the blow — never hangs and then drops through the floor in two frames)
       if (comes && mf >= 2) f.y = Math.max(0, f.y - f.y / Math.max(1, S0 + H[0].act - 1 - mf));
       if (d.air === 'flip' || d.air === 'whirl') step(2);
@@ -25793,6 +25794,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     ] },
     { g: 'クロ', items: [
       '鼠の見せ足払い（← ← + J）：ボタンを押さなくても、止まった後に下段の足払いが出る（K で頭上段の踵）。',
+      '空中 → → + I：消えて相手の目の前に現れ、中段で斬り下ろす「猿落斬」に変更。',
     ] },
   ] },
   { v: '1.7.13', date: '2026-12-15', notes: [
