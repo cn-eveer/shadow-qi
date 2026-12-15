@@ -315,11 +315,11 @@ function specialMoveBase(id) {
         if (mf === 21) { f.shadowRun = false; f.vx = 0; }
         if (mf >= 21 && !mv.ratBranch) { // the stop: J or K pressed from here on picks the blow (a button already held from the start doesn't count)
           const pr = b => (f.btnEdge && f.btnEdge[b] > mv.ratT0) || (f.inp && f.inp.btn === b && game.frame > mv.ratT0), eJ = pr('lk'), eK = pr('hk'); // (a held-button edge, or the button an input source such as a sample or the CPU presses)
-          if (mf <= 30 && (eJ || eK)) {
-            if (eJ) { mv.ratBranch = 'low'; mv.hitFrom = mf + 8; mv.startup = mf + 8; mv.active = 10; mv.low = true; mv.high = false; mv.overhead = false; mv.height = 'low'; mv.hitbox = [0, 78, 0, 22]; mv.dmg = 40; mv.lastDmg = 40; mv.recovery = 18; }
+          if (mf <= 30 && (eJ || eK) || mf > 30) { // (1.7.14: nothing pressed by frame 30 = the low sweep anyway: the move always has a blow)
+            if (!eK) { mv.ratBranch = 'low'; mv.hitFrom = mf + 8; mv.startup = mf + 8; mv.active = 10; mv.low = true; mv.high = false; mv.overhead = false; mv.height = 'low'; mv.hitbox = [0, 78, 0, 22]; mv.dmg = 40; mv.lastDmg = 40; mv.recovery = 18; }
             else { mv.ratBranch = 'ovh'; mv.hitFrom = mf + 14; mv.startup = mf + 14; mv.active = 10; mv.low = false; mv.high = false; mv.overhead = true; mv.height = 'high'; mv.hitbox = [10, 70, 40, 110]; mv.dmg = 40; mv.lastDmg = 40; mv.recovery = 20; mv.ratHop = mf; }
             mv.crouch = mv.ratBranch === 'low'; mv.ratP = mf; mv.label = mv.ratBranch === 'low' ? 'Rat Low Sweep' : 'Rat Heel Drop'; if (f.fd) f.fd.label = mv.label; sfx('slash');
-          } else if (mf > 30) { mv.ratBranch = 'none'; mv.startup = 30; mv.active = 0; mv.hitbox = null; f.mf = Math.max(f.mf, 30); }
+          }
         }
         if (mv.ratBranch === 'ovh') { const e = (mf - mv.ratHop) / 14; f.y = e >= 0 && e <= 1 ? 34 * Math.sin(Math.PI * e) : 0; f.x = clamp(f.x + f.ratDir * (e > 0 && e < 1 ? 2.5 : 0), WALL_L, WALL_R); if (e > 1) f.y = 0; }
         if (mv.ratBranch === 'low' && mf >= mv.ratP + 4 && mf <= mv.startup + mv.active) { f.x = clamp(f.x + f.ratDir * 3, WALL_L, WALL_R); }
