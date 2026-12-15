@@ -9,23 +9,23 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Auto guard.</b> Standing still, he guards by himself (except throws). The moment he moves or attacks he can be hit like anyone else.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Shield Jab<small>High. 11F · −3 guarded · +4 on hit. A step in behind the shield.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Low Cut<small>Low. 13F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Heavy Cleave<small>High. 17F · −10 guarded · knockdown. The greatsword brought down from mid.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Heavy Thrust<small>High. 18F · −12 guarded · +1 on hit. A lunging thrust.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Crouch Shield Jab<small>Low. 11F · −4 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Crouch Sword Poke<small>Low. 12F · −5 guarded · +2 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Blade<small>High. 15F · −16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Shield Trip<small>Low. 16F · −13 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Shield Jab<small>High. 8F · −5 guarded · +2 on hit. A step in behind the shield.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Low Cut<small>Low. 7F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Heavy Cleave<small>High. 11F · −12 guarded · knockdown. The greatsword brought down from mid.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Heavy Thrust<small>High. 9F · −8 guarded · +4 on hit. A lunging thrust.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Crouch Shield Jab<small>Low. 9F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Crouch Sword Poke<small>Low. 10F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Rising Blade<small>High. 13F · −16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Shield Trip<small>Low. 9F · −16 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Pommel / Air Knee / Air Cleave / Air Shield Drop<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
           <tr><td>Smiting Dive<small>Mid. The sword driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Shield Drop<small>Mid. The shield dropped on them from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Light Wave<small>High. 18F · +6 guarded · +10 on hit. A crescent of light across the stage; long hit-stun and guard-stun, so he is ahead after it.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Shield Throw<small>Mid. 22F · +8 guarded · stuns. The shield flung out, spinning (it is off his arm while it flies). It goes through a crouching guard.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Rampart Charge<small>High. 22F · −10 guarded · knockdown. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Judgement Thrust<small>High. 20F · −14 guarded · launches. A lunging thrust with a blade of light.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Crouching Slash<small>Low. 24F · −13 guarded · bounces them. He runs in low and cuts at their legs.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Crusader Leap<span class="tg ovh">Mid</span><small>Mid. 30F · −15 guarded · bounces them. A heavy leap; he crashes down sword first.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Light Wave<small>High. 13F · +6 guarded · +10 on hit. A crescent of light across the stage; long hit-stun and guard-stun, so he is ahead after it.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Shield Throw<small>Mid. 17F · +8 guarded · stuns. The shield flung out, spinning (it is off his arm while it flies). It goes through a crouching guard.</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Rampart Charge<small>High. 14F · −12 guarded · knockdown. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Judgement Thrust<small>High. 14F · −23 guarded · launches. A lunging thrust with a blade of light.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Crouching Slash<small>Low. 22F · −8 guarded · bounces them. He runs in low and cuts at their legs.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Crusader Leap<span class="tg ovh">Mid</span><small>Mid. 32F · −19 guarded · bounces them. A heavy leap; he crashes down sword first.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Bulwark Parry<small>A shield parry from the 4th frame for 14 frames. A blow from the front is caught and he shoves them far away, unhurt. Works even while guarding. It also parries jump attacks and mids from above, and holds 12 frames longer against them. Costs 15% of the guard meter (not usable with the meter empty).</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Riposte Parry<small>The same quick parry, answered with a riposte (60 damage, knockdown). Costs 15% of the guard meter.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Aegis<small>A sphere of light stops everything, from the front, behind and above, for four seconds; he moves and attacks freely inside it. It uses 40% of his guard meter, and it holds only three hits before it breaks (a quarter of the damage gets through). It ends as soon as Aldric lands a hit of his own (a guarded one doesn't count). Grabs go through it. The power-up's guard refill is off while it is up. A very short cast, 8 frames (hit him then for a counter hit). Not usable while the guard meter is empty, and his empty guard meter takes 15 seconds to come back.</small></td><td class="cmd">← ← + J</td></tr>
@@ -70,23 +70,23 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>オートガード。</b> 静かに立っているときは自動でガードする（投げ以外）。動いたり攻撃した瞬間は普通に当たる。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>盾突き<small>上段。11F・ガード−3・ヒット+4。盾の陰で踏み込む。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>下段斬り<small>下段。13F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>大斬り<small>上段。17F・ガード−10・ダウン。大剣を頭上から振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>大突き<small>上段。18F・ガード−12・ヒット+1。踏み込みの突き。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>しゃがみ盾突き<small>下段。11F・ガード−4・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>しゃがみ剣突き<small>下段。12F・ガード−5・ヒット+2。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>剣上げ<small>上段。15F・ガード−16・打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>盾足払い<small>下段。16F・ガード−13・ダウン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>盾突き<small>上段。8F・ガード−5・ヒット+2。盾の陰で踏み込む。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>下段斬り<small>下段。7F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>大斬り<small>上段。11F・ガード−12・ダウン。大剣を頭上から振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>大突き<small>上段。9F・ガード−8・ヒット+4。踏み込みの突き。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>しゃがみ盾突き<small>下段。9F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>しゃがみ剣突き<small>下段。10F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>剣上げ<small>上段。13F・ガード−16・打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>盾足払い<small>下段。9F・ガード−16・ダウン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中柄打ち／空中膝／空中大斬り／空中盾落とし<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
           <tr><td>裁きの急降下<small>中段。空中から剣を突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
           <tr><td>盾落とし<small>中段。空中から盾を落とす：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
-          <tr><td>光波<small>上段。18F・ガード+6・ヒット+10。光の三日月が画面を飛ぶ。のけぞり・ガード硬直が長く、当たったあとはアルドリックが有利。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>盾投げ<small>中段。22F・ガード+8・ヒット：気絶。盾を回転させて投げる（飛んでいる間は腕から外れる）。しゃがみガードを抜ける。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>城壁突撃<small>上段。22F・ガード−10・ダウン。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>裁きの突き<small>上段。20F・ガード−14・打ち上げ。光の刃をのばす突進突き。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>しゃがみ斬り<small>下段。24F・ガード−13・バウンド。低く駆け込み足元を斬る。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>聖戦の跳躍<span class="tg ovh">中段</span><small>中段。30F・ガード−15・バウンド。重い跳躍から剣ごと落下する。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>光波<small>上段。13F・ガード+6・ヒット+10。光の三日月が画面を飛ぶ。のけぞり・ガード硬直が長く、当たったあとはアルドリックが有利。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>盾投げ<small>中段。17F・ガード+8・ヒット：気絶。盾を回転させて投げる（飛んでいる間は腕から外れる）。しゃがみガードを抜ける。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>城壁突撃<small>上段。14F・ガード−12・ダウン。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>裁きの突き<small>上段。14F・ガード−23・打ち上げ。光の刃をのばす突進突き。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>しゃがみ斬り<small>下段。22F・ガード−8・バウンド。低く駆け込み足元を斬る。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>聖戦の跳躍<span class="tg ovh">中段</span><small>中段。32F・ガード−19・バウンド。重い跳躍から剣ごと落下する。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>盾受け流し<small>5フレ目から14フレ続く盾の構え。正面の攻撃を受けると遠くへ突き放す（ダメージなし）。ガード中にも出せる。空中攻撃と中段には12フレーム長く効く。ガードゲージを15%使う（ゲージが0のときは出せない）。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>リポスト受け流し<small>同じ素早い受け流しから、リポストで反撃（60ダメージ・ダウン）。ガードゲージを15%使う。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>イージス<small>光の球が正面・背後・上からのすべての攻撃を4秒間止め、その中で自由に動き攻撃できる。ガードゲージの4割を使い、3回攻撃を受けると壊れ、アルドリック自身の攻撃がヒットしても（ガードされた場合は除く）消える（ダメージの4分の1は通る）。つかみは通る。パワーアップ中のガード回復はイージス中は止まる。発動は8Fと短い（その間に攻撃されるとカウンター）。ガードゲージが0のあいだは出せず、0になると回復まで15秒かかる。</small></td><td class="cmd">← ← + J</td></tr>

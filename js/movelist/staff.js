@@ -9,14 +9,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Staff Tap<small>High. 9F · −1 guarded · +10 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Butt Strike<small>High. 9F · −3 guarded · +5 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Long Staff Thrust<small>High. 20F · −8 guarded · +12 on hit. The longest reach on the ground.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Windmill Swing<small>High. 24F · −9 guarded · +14 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Low Tap<small>Low. 9F · −2 guarded · +6 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Low Butt Strike<small>Low. 9F · −3 guarded · +5 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Staff<small>High. 12F · −20 guarded · launches. Anti-air. Invincible 1–13F.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Low Sweep<small>Low. 19F · −15 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Staff Tap<small>High. 8F · −5 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Butt Strike<small>High. 7F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Long Staff Thrust<small>High. 11F · −12 guarded · +3 on hit. The longest reach on the ground.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Windmill Swing<small>High. 9F · −8 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Low Tap<small>Low. 9F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Low Butt Strike<small>Low. 10F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Rising Staff<small>High. 13F · −16 guarded · launches. Anti-air. Invincible 1–13F.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Low Sweep<small>Low. 9F · −16 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Tap<small>Mid. 10F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Butt Strike<small>Mid. 11F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Air Long Thrust<small>Mid. 15F · +5 guarded · +12 on hit. Horizontal, for air-to-air.</small></td><td class="cmd">I in the air</td></tr>
@@ -26,14 +26,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Cloud Hop Strike<small>Mid · 2 hits. 16F · −5 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Staff Boomerang<small>High. 22F · travels 380 px · +2 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Staff Whirlwind<small>High. 24F · travels 380 px · +2 guarded · 70. It starts a juggle only on someone in the air; on one standing on the floor it is a plain hit. Like the Boomerang, but thrown from low: the spinning staff curves up like an uppercut, and what it catches is launched for a juggle. One hit, going out.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Cloud Rush<small>Low · 2 hits. 22F · −12 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Long Staff Lunge<small>High. 24F · +3 guarded · knockdown (a wall splat near a wall).</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Pole Spin Kick<small>Low. 14F · −14 guarded.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Cloud Dive Strike<span class="tg ovh">Mid</span><small>Mid · 2 hits. 22–40F · −2 guarded · knocks them down.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Cloud Rush<small>Low · 2 hits. 18F · −40 guarded · launches. She springs up after a guarded blow, and that is why the minus is so large.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Long Staff Lunge<small>High. 14F · −41 guarded · knockdown (a wall splat near a wall). She springs up after the blow, hit or guarded; guarded, that makes the minus very large.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Pole Spin Kick<small>Low. 16F · −8 guarded.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Cloud Dive Strike<span class="tg ovh">Mid</span><small>Mid · 2 hits. 30–32F · −19 guarded · knocks them down.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Whirling Guard<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (staff counter, elbow counter, butt counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Cloud Somersault<span class="tg ovh">Mid</span><small>Mid. 21F · −18 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Back Vault Smash<span class="tg aa">Anti-air</span><small>Low. 26F · −16 guarded · launches. She vaults back, lands crouched and sweeps the staff low along the floor. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Cloud Rising Upper<span class="tg aa">Anti-air</span><small>High · 2 hits. 40F · −5 guarded · knocks them down. Anti-air. Invincible 4–16F. A long hop back (about 100 px), then a fast dash in (about 300 px) to the rising upper. Press ↓ while she is hopping back to cancel it: no strike, and she is back in neutral a moment later.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Cloud Somersault<span class="tg ovh">Mid</span><small>Mid. 36F · −15 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Back Vault Smash<span class="tg aa">Anti-air</span><small>Low. 40F · −21 guarded · launches. She vaults back, lands crouched and sweeps the staff low along the floor. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Cloud Rising Upper<span class="tg aa">Anti-air</span><small>High · 2 hits. 20F · −19 guarded · knocks them down. Anti-air. Invincible 4–16F. A long hop back (about 100 px), then a fast dash in (about 300 px) to the rising upper. Press ↓ while she is hopping back to cancel it: no strike, and she is back in neutral a moment later.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Golden Cloud (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. For 10 seconds her staff reaches about 50px further on every strike.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
@@ -69,14 +69,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>杖突き<small>上段。9F・ガード−1・ヒット+10。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>石突き<small>上段。9F・ガード−3・ヒット+5。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>長棍突き<small>上段。20F・ガード−8・ヒット+12。 地上で最長のリーチ。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>風車旋回<small>上段。24F・ガード−9・ヒット+14。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>下段突き<small>下段。9F・ガード−2・ヒット+6。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>下段石突き<small>下段。9F・ガード−3・ヒット+5。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>昇り棍<small>上段。12F・ガード−20・ヒット：打ち上げ。 対空。 1〜13F無敵。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>足払い<small>下段。19F・ガード−15・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>杖突き<small>上段。8F・ガード−5・ヒット+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>石突き<small>上段。7F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>長棍突き<small>上段。11F・ガード−12・ヒット+3。 地上で最長のリーチ。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>風車旋回<small>上段。9F・ガード−8・ヒット+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>下段突き<small>下段。9F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>下段石突き<small>下段。10F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>昇り棍<small>上段。13F・ガード−16・ヒット：打ち上げ。 対空。 1〜13F無敵。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>足払い<small>下段。9F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中突き<small>中段。10F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で U</td></tr>
           <tr><td>空中石突き<small>中段。11F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>
           <tr><td>空中長棍<small>中段。15F・ガード+5・ヒット+12。 横に振る対空・空対空。</small></td><td class="cmd">空中で I</td></tr>
@@ -86,14 +86,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>雲跳び打ち<small>中段・2ヒット。16F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
           <tr><td>棍ブーメラン<small>上段。22F・飛距離380px・ガード+2・ヒット+6。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>旋風棍<small>上段。24F・飛距離380px・ガード+2・70。空中の相手に当たったときだけジャグルになる。地上の相手には普通のヒット。ブーメランと似ているが、低い位置から投げ、回る棍がアッパーのように上へ曲がって飛ぶ。当たると打ち上げ。ヒットは行きの1回。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>雲走り<small>下段・2ヒット。22F・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>長棍突進<small>上段。24F・ガード+3・ヒット：ダウン（壁際なら壁張り付き）。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>棒回転蹴り<small>下段。14F・ガード−14。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>雲落とし<span class="tg ovh">中段</span><small>中段・2ヒット。22–40F・ガード−2・ヒット：ダウン。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>雲走り<small>下段・2ヒット。18F・ガード−40・ヒット：打ち上げ。ガードされると宙に跳び上がるので、ガード時の不利が大きい。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>長棍突進<small>上段。14F・ガード−41・ヒット：ダウン（壁際なら壁張り付き）。当たっても防がれても宙に跳び上がるので、ガードされると不利が非常に大きい。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>棒回転蹴り<small>下段。16F・ガード−8。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>雲落とし<span class="tg ovh">中段</span><small>中段・2ヒット。30–32F・ガード−19・ヒット：ダウン。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>旋棍受け<small>4F目から29F間の当て身。上段・上段・下段を取り、取るとガード不能の3連撃（棍返し・肘返し・石突き返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>觔斗雲<span class="tg ovh">中段</span><small>中段。21F・ガード−18・ヒット：ダウン。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>後ろ棒高跳び叩き<span class="tg aa">対空</span><small>下段。26F・ガード−16・ヒット：打ち上げ。後ろへ跳び、しゃがんで着地し、杖で足元を払う。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>雲昇棍<span class="tg aa">対空</span><small>上段・2ヒット。40F・ガード−5・ヒット：ダウン。 対空。 4〜16F無敵。長く後ろへ跳び（約100px）、そこから速く前へ踏み込んで（約300px）昇り打つ。後ろへ跳んでいる間に↓を押すとキャンセル（攻撃は出ず、すぐ立ち状態に戻る）。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>觔斗雲<span class="tg ovh">中段</span><small>中段。36F・ガード−15・ヒット：ダウン。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>後ろ棒高跳び叩き<span class="tg aa">対空</span><small>下段。40F・ガード−21・ヒット：打ち上げ。後ろへ跳び、しゃがんで着地し、杖で足元を払う。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>雲昇棍<span class="tg aa">対空</span><small>上段・2ヒット。20F・ガード−19・ヒット：ダウン。 対空。 4〜16F無敵。長く後ろへ跳び（約100px）、そこから速く前へ踏み込んで（約300px）昇り打つ。後ろへ跳んでいる間に↓を押すとキャンセル（攻撃は出ず、すぐ立ち状態に戻る）。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：金雲（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。10秒間、すべての棍の攻撃が約50px長く届く。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>

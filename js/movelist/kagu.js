@@ -25,9 +25,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Second Form: Drawn Fire<small>High. 3 hits. 22F · moves about 260 px · −20 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Third Form: Layered Flames<small>High. 5 hits. 16F · moves about 120 px · −16 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Fourth Form: Creeping Fire<small>Low. 4 hits. 18F · moves about 220 px · −20 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Fifth Form: Fire Pillar<span class="tg aa">Anti-air</span><small>High. 5 hits. 14F · −28 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Fifth Form: Fire Pillar<span class="tg aa">Anti-air</span><small>High. 5 hits. 14F · −33 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Sixth Form: Lantern Return<small>High. 3 hits. 6F.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Seventh Form: Bonfire Moon<small>High. 6 hits. 14F · −18 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Seventh Form: Bonfire Moon<small>High. 6 hits. 14F · −23 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Eighth Form: Lingering Ember<small>High. 3 hits. 16F · moves about 100 px · −14 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Ninth Form: Leaping Spark<small>Mid. 5 hits. 22F · moves about 110 px · −22 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Tenth Form: Dripping Fire<span class="tg ovh">Mid</span><small>Mid. 4 hits. 11F · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
@@ -76,9 +76,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>弐ノ型 抜き火<small>上段。3ヒット。発生22F · 約260px進む · ガード時−20 · ダウン。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>参ノ型 焔重ね<small>上段。5ヒット。発生16F · 約120px進む · ガード時−16 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>肆ノ型 地這い火<small>下段。4ヒット。発生18F · 約220px進む · ガード時−20 · ダウン。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>伍ノ型 立ち火柱<span class="tg aa">対空</span><small>上段。5ヒット。発生14F · ガード時−28 · 打ち上げ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>伍ノ型 立ち火柱<span class="tg aa">対空</span><small>上段。5ヒット。発生14F · ガード時−33 · 打ち上げ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>陸ノ型 灯返し<small>上段。3ヒット。発生6F。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>漆ノ型 篝月<small>上段。6ヒット。発生14F · ガード時−18 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>漆ノ型 篝月<small>上段。6ヒット。発生14F · ガード時−23 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>捌ノ型 残り火<small>上段。3ヒット。発生16F · 約100px進む · ガード時−14 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>玖ノ型 飛び火<small>中段。5ヒット。発生22F · 約110px進む · ガード時−22 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>拾ノ型 火垂れ<span class="tg ovh">中段</span><small>中段。4ヒット。発生11F · ガード時−12 · ダウン。</small></td><td class="cmd">空中 → → + I</td></tr>

@@ -22,15 +22,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Thrust and Gore<small>High. 2 hits. 8F · -10 guarded · launches.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Butt and Claw<small>High. 2 hits. 7F · -12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
           <tr><td>Don: Double Gore<small>High. 2 hits. 11F · -12 guarded · knockdown.</small></td><td class="cmd">I, I</td></tr>
-          <tr><td>Spear Throw<small>High. 1 hit. 22F · -2 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Don: Mammoth Charge<small>High. 3 hits. 20F · -10 guarded · 0 on hit.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Sora: Eagle Strike<small>High. 5 hits. 22F · -16 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Garu: Low Dash Bite<small>Low. 4 hits. 16F · -6 guarded · +1 on hit.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Garu: Sabre Pounce<small>High. 5 hits. 26F · -28 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Spear Throw<small>High. 1 hit. 21F · −7 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Don: Mammoth Charge<small>High. 3 hits. 20F · −15 guarded · 0 on hit.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Sora: Eagle Strike<small>High. 5 hits. 22F · −21 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Garu: Low Dash Bite<small>Low. 4 hits. 16F · −11 guarded · +1 on hit.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Garu: Sabre Pounce<small>High. 5 hits. 26F · −33 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Don: Wall Counter<small>4 hits. 6F.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Don: Tusk Sweep<small>High. 6 hits. 26F · -18 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Don: Stomp<small>High. 3 hits. 16F · -14 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Sora: Eagle Drop<small>Mid. 5 hits. 22F · -22 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Don: Tusk Sweep<small>High. 6 hits. 26F · −23 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Don: Stomp<small>High. 3 hits. 25F · −19 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Sora: Eagle Drop<small>Mid. 5 hits. 22F · −27 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Hawk Dive<small>Mid. 2 hits. 11F · -12 guarded · knockdown.</small></td><td class="cmd">(air) → → + I</td></tr>
           <tr><td>Spin Thrust<small>Mid. 2 hits. 15F · -9 guarded · bounce.</small></td><td class="cmd">(air) ← ← + K</td></tr>
           <tr class="super"><td>Herd Bond (power-up)<small>1 hit. 10F · -24 guarded · knockdown.</small></td><td class="cmd">Punch + Kick</td></tr>
@@ -64,15 +64,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>突きと串刺し<small>上段。2ヒット。発生8F · ガード時-10 · 打ち上げ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>石突きと爪<small>上段。2ヒット。発生7F · ガード時-12 · ダウン。</small></td><td class="cmd">J, K</td></tr>
           <tr><td>ドン：二連串刺し<small>上段。2ヒット。発生11F · ガード時-12 · ダウン。</small></td><td class="cmd">I, I</td></tr>
-          <tr><td>投げ槍<small>上段。1ヒット。発生22F · ガード時-2 · +2（ヒット時）。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ドン：マンモスの突進<small>上段。3ヒット。発生20F · ガード時-10 · 0（ヒット時）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>ソラ：大鷲の襲撃<small>上段。5ヒット。発生22F · ガード時-16 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>ガル：低い突進噛み<small>下段。4ヒット。発生16F · ガード時-6 · +1（ヒット時）。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ガル：剣歯虎の飛びかかり<small>上段。5ヒット。発生26F · ガード時-28 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>投げ槍<small>上段。1ヒット。発生21F · ガード時−7 · +2（ヒット時）。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>ドン：マンモスの突進<small>上段。3ヒット。発生20F · ガード時−15 · 0（ヒット時）。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ソラ：大鷲の襲撃<small>上段。5ヒット。発生22F · ガード時−21 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>ガル：低い突進噛み<small>下段。4ヒット。発生16F · ガード時−11 · +1（ヒット時）。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>ガル：剣歯虎の飛びかかり<small>上段。5ヒット。発生26F · ガード時−33 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ドン：壁の返し<small>4ヒット。発生6F。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>ドン：牙の薙ぎ払い<small>上段。6ヒット。発生26F · ガード時-18 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>ドン：踏みつけ<small>上段。3ヒット。発生16F · ガード時-14 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>ソラ：大鷲の急落下<small>中段。5ヒット。発生22F · ガード時-22 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>ドン：牙の薙ぎ払い<small>上段。6ヒット。発生26F · ガード時−23 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>ドン：踏みつけ<small>上段。3ヒット。発生25F · ガード時−19 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>ソラ：大鷲の急落下<small>中段。5ヒット。発生22F · ガード時−27 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>鷲の急降下<small>中段。2ヒット。発生11F · ガード時-12 · ダウン。</small></td><td class="cmd">→ → + I（空中）</td></tr>
           <tr><td>回転突き<small>中段。2ヒット。発生15F · ガード時-9 · バウンド。</small></td><td class="cmd">← ← + K（空中）</td></tr>
           <tr class="super"><td>群れの絆<small>1ヒット。発生10F · ガード時-24 · ダウン。</small></td><td class="cmd">Punch + Kick</td></tr>
