@@ -963,8 +963,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Walk left, right</td><td class="keys"><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></td></tr>
           <tr><td>Jump</td><td class="keys"><kbd>W</kbd>, <kbd>↑</kbd> or <kbd>Space</kbd></td></tr>
           <tr><td>Crouch</td><td class="keys"><kbd>S</kbd> or <kbd>↓</kbd></td></tr>
-          <tr><td>Punch: light, heavy<small>Punches hit high, so a crouching opponent ducks under them.</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
-          <tr><td>Kick: light, heavy<small>J is always a low kick. K hits the middle.</small></td><td class="keys"><kbd>J</kbd> <kbd>K</kbd></td></tr>
+          <tr><td>Punch: light, heavy<small>Light punches are highs a crouching opponent ducks under; heavy punches vary by fighter. Every move list names the height of each blow.</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
+          <tr><td>Kick: light, heavy<small>The light kick is a low for some fighters and a high or a body blow for others; the heavy kick hits the body or higher. Every move list names the height of each blow.</small></td><td class="keys"><kbd>J</kbd> <kbd>K</kbd></td></tr>
           <tr><td>Guard<small>Hold away from your opponent. Standing, it guards highs and mids but not lows. Crouching (away + down), it guards lows, highs (body blows too) and shots, and the highs that reach above a standing head pass over you — but mids (jump attacks, dives, heels and chops from above) and techniques that stun (← ← + I) get through a crouching guard. You can’t guard in the air. A back dash still guards. Slides and sweeps are lows, even the ones that launch. Every guarded hit still takes a little health and some of your guard meter; techniques, charged attacks and supers take far more. If the meter runs out, your guard breaks. In a ground combo (not launched, not stunned) you can guard the next attack if it takes more than 10 frames to reach you (14 after a counter hit): fast follow-ups (U, U) are a true combo, slower ones — a medium like U, I or U, K — can be guarded. With Auto guard on (⚙ Settings, on at first) you don’t need to hold away: standing still guards standing and just crouching (↓) guards crouching, whenever you aren’t attacking or moving toward the opponent. (Not online.)</small></td><td class="keys">hold ←</td></tr>
           <tr><td>Dash<small>Tap toward the opponent twice. Attacks come straight out of the dash.</small></td><td class="keys">→ →</td></tr>
           <tr><td>Back dash<small>Tap away twice: a quick hop back. You can still be hit during it. Tap twice again to keep backing off.</small></td><td class="keys">← ←</td></tr>
@@ -974,7 +974,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h3>Moves every fighter has</h3>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Crouching attacks<small>↓ + J is a low kick and ↓ + K a sweep that knocks down. ↓ + U is a low punch and ↓ + I an uppercut that launches (Tetsu’s ↓ + I is Rising Fist).</small></td><td class="cmd">↓ + attack</td></tr>
+          <tr><td>Crouching attacks<small>↓ + J is a low kick and ↓ + K a sweep that knocks down. ↓ + U is a low punch (Tanaka’s hits the body) and ↓ + I an uppercut that launches (Tetsu’s ↓ + I is Rising Fist).</small></td><td class="cmd">↓ + attack</td></tr>
           <tr><td>Jump attacks<small>The heavy ones, Hammer Fist and Flying Kick, reach further.</small></td><td class="cmd">attack in air</td></tr>
           <tr><td>Power-up, tackle and supers<small>Press Punch and Kick together — or just the O key, which is both at once. With ↓, ← ←, → → and in the air they are the tackle, the Lv2 and the Lv3 supers. Needs MP (the tackle: guard meter).</small></td><td class="cmd">Punch + Kick / O</td></tr>
           <tr><td>Grab<small>Close up, press U and I together — or just the L key. A throw: it can’t be guarded; jump or hit them first. After it, only the desperation tackle (↓ + O) can carry the combo on: nothing else hits them while they are down.</small></td><td class="cmd">U + I / L</td></tr>
@@ -1014,7 +1014,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>Light attacks<small>Fast and safe when guarded. You recover first, so you can guard again in time.</small></td><td class="keys"><kbd>U</kbd> <kbd>J</kbd></td></tr>
           <tr><td>Heavy attacks<small>Each fighter has their own heavy punch and heavy kick with longer reach. They hit harder and drain the guard meter, but recover slowly when guarded, so a light attack can punish them up close.</small></td><td class="keys"><kbd>I</kbd> <kbd>K</kbd></td></tr>
-          <tr><td>When you can guard<small><b>You can guard</b> while standing, crouching, recovering, or in a back dash (← ←), as long as you hold <b>back</b> (away from them) — or simply stand or crouch still if Auto guard is on in ⚙ Settings. You can’t guard in the air. Standing guard (holding back, or walking back) stops highs, mids and overheads but not lows; crouching guard (back + down) stops lows and ducks under highs, but a mid (it knocks you down), a technique that stuns (like ← ← + I) and an overhead get through it. Right after a cross-up you have about 10 frames in which either direction still guards. <b>You cannot guard</b> while attacking, walking or dashing forward, in hit-stun, when knocked down or launched, while getting up or rolling, and never against throws (U + I), unblockable moves, or from behind. An empty guard meter still guards for 5 seconds, but the 6th blow stuns you. In training, when a blow lands on you, the reason is shown above your head.</small></td><td></td></tr>
+          <tr><td>When you can guard<small><b>You can guard</b> while standing, crouching, recovering, or in a back dash (← ←), as long as you hold <b>back</b> (away from them) — or simply stand or crouch still if Auto guard is on in ⚙ Settings. You can’t guard in the air. Standing guard (holding back, or walking back) stops highs, highs and mids but not lows; crouching guard (back + down) stops lows and highs (and ducks under the tall ones), but a mid (jump attack, dive, heel from above) and a technique that stuns (like ← ← + I) get through it. Right after a cross-up you have about 10 frames in which either direction still guards. <b>You cannot guard</b> while attacking, walking or dashing forward, in hit-stun, when knocked down or launched, while getting up or rolling, and never against throws (U + I), unblockable moves, or from behind. An empty guard meter still guards for 5 seconds, but the 6th blow stuns you. In training, when a blow lands on you, the reason is shown above your head.</small></td><td></td></tr>
           <tr><td>Guard meter<small>The thin bar under your health. Guarding drains it, heavy attacks and specials most of all. It refills slowly while you aren’t guarding. While it is above 70%, guarding costs half as much; below 35%, 10% more. Reaching zero does not stun you: it stays at zero for 5 seconds (you can still guard), then comes back at 70%. Guard 6 hits in that time (or take 6 unguarded) and your guard breaks: the blow goes half through, you are stunned for 5 seconds, everything that hits you meanwhile does 30% more — and the moment the stun is over the meter is back at 70%.</small></td><td></td></tr>
           <tr><td>MP gauge<small>One gauge at the bottom of the screen. It fills slowly as you fight: guarding fills it the most, landing a hit fills it, taking a hit a little less, and getting your attack guarded only a little. An attack that misses fills nothing. (It can’t be charged.)</small></td><td></td></tr>
         </tbody>
@@ -1045,8 +1045,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>左右に歩く<small></small></td><td class="cmd">A D / ← →</td></tr>
           <tr><td>ジャンプ<small>相手を飛び越えられる高さ。</small></td><td class="cmd">W / ↑ / Space</td></tr>
           <tr><td>しゃがむ<small></small></td><td class="cmd">S / ↓</td></tr>
-          <tr><td>パンチ（弱・強）<small>パンチは上段。しゃがんだ相手には当たらない。</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
-          <tr><td>キック（弱・強）<small>Jは下段蹴り、Kは中段。</small></td><td class="keys"><kbd>J</kbd> <kbd>K</kbd></td></tr>
+          <tr><td>パンチ（弱・強）<small>弱パンチは上段で、しゃがんだ相手には当たらない。強パンチはキャラごとに違う。各キャラの技表に、攻撃ごとの高さを書いている。</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
+          <tr><td>キック（弱・強）<small>弱キックの高さはキャラごとに違う（下段・上段・胴への攻撃）。強キックは胴か、それより上。各キャラの技表に、攻撃ごとの高さを書いている。</small></td><td class="keys"><kbd>J</kbd> <kbd>K</kbd></td></tr>
           <tr><td>ガード<small>相手と反対方向を押し続ける。攻撃の高さは上段・中段・下段（上段には二種類）。立ちガードは上段・中段を防ぐが下段は防げない。しゃがみガード（後ろ＋下）は下段・上段・飛び道具を防ぐが、中段（ジャンプ攻撃・急降下・上から来る技・かかと落とし）と気絶技（←←Iなど）は防げない。しゃがむと、立った頭より上に届く上段は頭上を通り過ぎる。空中ではガードできない。バックダッシュ中もガードできる。スライディングや足払い、床から伸び上がる打ち上げは下段。ガードしても少しダメージを受け、ガードゲージが減る（必殺技・溜め攻撃・超必殺技は大きく減る）。ゲージが尽きるとガードブレイク。地上のコンボ（打ち上げ・気絶中以外）では、次の攻撃の発生が10Fより遅ければ（カウンターを受けた後は14F）ガードできる。速いつなぎ（U、U）は確定、中くらいの攻撃（U、I・U、Kなど）はガードできる。オートガード（⚙設定、最初はオン）なら後ろを押さなくてよい：攻撃中や前進中でなければ、立っているだけで立ちガード、しゃがむ（↓）だけでしゃがみガード（オンライン対戦では無効）。</small></td><td class="cmd">← 押しっぱなし</td></tr>
           <tr><td>ダッシュ<small>相手の方向に2回。ダッシュからそのまま攻撃できる。</small></td><td class="cmd">→ →</td></tr>
           <tr><td>バックダッシュ<small>反対方向に2回。素早く後ろへ下がる。攻撃は当たる。続けて2回押すとさらに下がる。</small></td><td class="cmd">← ←</td></tr>
@@ -1056,7 +1056,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h3>全員共通の技</h3>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>しゃがみ攻撃<small>↓+Jは下段蹴り、↓+Kはダウンを奪う足払い。↓+Iは打ち上げ（キャラごとに形が違う）。</small></td><td class="cmd">↓ + 攻撃</td></tr>
+          <tr><td>しゃがみ攻撃<small>↓+Jは下段蹴り、↓+Kはダウンを奪う足払い。↓+Uは下段のパンチ（タナカだけは胴への攻撃）。↓+Iは打ち上げ（キャラごとに形が違う）。</small></td><td class="cmd">↓ + 攻撃</td></tr>
           <tr><td>ジャンプ攻撃<small>強攻撃はリーチが長い。</small></td><td class="cmd">空中で攻撃</td></tr>
           <tr><td>パワーアップ・タックル・超必殺技<small>パンチとキックの同時押し、またはOキー1つ（両方を同時に押したことになる）。↓・←←・→→や空中と組み合わせて、タックル・Lv2・Lv3。MPが必要（タックルはガードゲージ）。</small></td><td class="cmd">パンチ + キック / O</td></tr>
           <tr><td>投げ<small>近づいてUとIの同時押し、またはLキー1つ。ガードできない投げ。ジャンプか先に攻撃で避ける。投げのあとにコンボを続けられるのは捨て身タックル（↓+O）だけで、ほかの技は倒れている間は当たらない。</small></td><td class="cmd">U + I / L</td></tr>
@@ -1124,18 +1124,18 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Rabbit Flying Kick<small>Mid. 9F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Bird Talon Slash<small>Mid. 10F · +5 guarded · +12 on hit. Horizontal, for air-to-air.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Horse Hoof Drop<small>Mid. 10F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
-          <tr><td>Horse Hoof Dive<small>High. 10F · about −18 guarded (it depends on how high you are) · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
+          <tr><td>Horse Hoof Dive<small>Mid. 10F · about −18 guarded (it depends on how high you are) · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
           <tr><td>Monkey Stoop Slash<small>Vanishes, then reappears 60 px in front of them (never more than 176 px from where he jumped) and slashes down. Mid. 9F · about −15 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Bird Wheel Kick<small>High. 15F · about −23 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Bird Wheel Kick<small>Mid. 15F · about −23 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Boar Tusk Tempest<small>High. 14F · travels 403 px · 0 guarded · +4 on hit. Once the crescent has hit or been guarded, a forward double-tap runs him in about 110 px (once per use, never on a whiff).</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Snake Rising Fang<small>Low. 24F up close (down to 18F from 260 px away) · −12 guarded · +3 on hit (a plain hit: no launch). The dash runs at 14 px/F, up to two front dashes (176 px).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Dog Cross Fang<small>High. 18F · −17 to −19 guarded · +6 on hit. A sword dash that runs THROUGH them: he ends behind them and turns round, so the follow-up (I) cuts from the other side. The dash runs at 14 px/F up to two front dashes (176 px) and stops once he is past them.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Ox Stampede Kick<small>High. 10F · −8 guarded · +4 on hit. The dash runs at 14 px/F, up to two front dashes (176 px).</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Dragon Drop Kick<small>Mid. 24F · −19 guarded (−12 when you input it from 300 px or more away) · knocks them down. He first runs like Ox Stampede (14 px/F, one front dash of 88 px), then vanishes and drops in from the air; the whole move reaches at most two front dashes (176 px).</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Dragon Drop Kick<small>Mid. 29F · −19 guarded (−12 when you input it from 300 px or more away) · knocks them down. He first runs like Ox Stampede (14 px/F, one front dash of 88 px), then vanishes and drops in from the air; the whole move reaches at most two front dashes (176 px).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Sheep Wool Decoy<small>Costs 20% guard (not usable below that or while the guard is empty). A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike (not a projectile) swaps Kuro to behind the attacker, who is answered with an unblockable blow (ram toss, 30) that knocks down. He then dashes in after the downed attacker (stops about 80 px away).</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Tiger Thunder Ball<small>High. 18F · travels 350 px · −5 guarded · stuns. After the throw he runs about 120 px after them (stops 150 px away; cannot be cancelled).</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Rat Feint Sweep<small>A vanishing dash (14 px/F, up to two front dashes (176 px), stops 80 px short of them) that looks like Rising Fang and does nothing by itself. After the stop press K for a mid heel (14F later, −19 guarded, knockdown); J, or no button, gives the low sweep (hits 8F later, −18 guarded, knockdown): guard low against J, high against K.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Rabbit Moon Leap<span class="tg aa">Anti-air</span><small>High. 18F · −19 guarded · knocks them down · 55F if it misses. Against a grounded opponent he vanishes and leaps over them; against a jumper he vanishes and comes back out ABOVE them, then drops on them. Armor against jump attacks and overheads.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Tiger Thunder Ball<small>Mid. 18F · travels 350 px · −5 guarded · stuns. After the throw he runs about 120 px after them (stops 150 px away; cannot be cancelled).</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Rat Feint Sweep<small>A vanishing dash (14 px/F, up to two front dashes (176 px), stops 80 px short of them) that looks like Rising Fang and does nothing by itself. After the stop press K for a mid heel (14F later, −19 guarded, knockdown); J, or no button, gives the low sweep (hits 8F later, −19 guarded, knockdown): guard low against J, high against K. The blow itself slides him about 45 px further than the dash.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Rabbit Moon Leap<span class="tg aa">Anti-air</span><small>High. 18F · −19 guarded · knocks them down · 55F if it misses. Against a grounded opponent he vanishes and leaps over them; against a jumper he vanishes and comes back out ABOVE them, then drops on them. Armor against jump attacks and mids from above.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Beast Chain (1 bar)<small>Power-up. The gathering is unguarded (36F): a hit stops it. For 8 s, a technique that hits or is guarded can be cancelled into a technique of a different animal (never on a whiff, never the same animal twice, at most 4 links). The link comes out only after the first technique's full active frames and recovery are over, however early it hit. Each link costs 8% guard and takes 10% more off the damage.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
@@ -1148,21 +1148,21 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is still coming out (pressed after it, it’s a separate attack). On hit they always connect; guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Rat Flurry<small>Rat Jab, Rat Jab 2, Rat Thrust. High. 7F · −25 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>Boar Rising Tusk<small>Rat Jab, Rising Tusk. High. 7F · −26 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Rat Flurry<small>Rat Jab, Rat Jab 2, Rat Thrust. High. 7F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>Boar Rising Tusk<small>Rat Jab, Rising Tusk. High. 7F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Snake Coil Chain<small>Rat Jab, Rat Jab 2, Snake Coil Sweep. High, Low. 7F · −14 guarded (low) · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
           <tr><td>Boar Twin Kick<small>Boar Stomp Kick, Boar Stomp Kick 2. High. 6F · −6 guarded · +2 on hit.</small></td><td class="cmd">J, J</td></tr>
           <tr><td>Boar Heel Drop<small>Boar Stomp Kick, Rat Rear Kick. High, High. 6F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Boar Chain Kick<small>Boar Stomp Kick, Boar Stomp Kick 2, Rat Rear Kick. High, High. 6F · −32 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>Rat Rising Tusk<small>Rat Jab, Rat Jab 2, Rising Tusk. High. 7F · −28 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>Horse Gallop Pass<small>Horse Gallop Slash, Horse Pass (cut lands from behind). High. 10F · −28 guarded · +3 on hit. Crosses up: guard the other way.</small></td><td class="cmd">I, I</td></tr>
-          <tr><td>Sheep Somersault<small>Horse Hoof Kick, Sheep Somersault Heel (somersault). High, High. 8F · −28 guarded · knocks them down. Ends with a mid: guard standing.</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>Boar Chain Kick<small>Boar Stomp Kick, Boar Stomp Kick 2, Rat Rear Kick. High, High. 6F · −14 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Rat Rising Tusk<small>Rat Jab, Rat Jab 2, Rising Tusk. High. 7F · −12 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>Horse Gallop Pass<small>Horse Gallop Slash, Horse Pass (cut lands from behind). High. 10F · −10 guarded · +3 on hit. Crosses up: guard the other way.</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>Sheep Somersault<small>Horse Hoof Kick, Sheep Somersault Heel (somersault). High, High. 8F · −28 guarded · knocks them down. Ends with a mid: guard standing. Against a guard the somersault falls short (it does not reach), so the −28 includes its recovery.</small></td><td class="cmd">K, K</td></tr>
           <tr><td>Boar Stomp Kick<small>Ox Stampede Kick, Boar Stomp Kick. High, High. 10F · −6 guarded · +2 on hit. The follow-up starts in 6–7F and can be pressed during the first move, and comes out once its full active frames and recovery are over.</small></td><td class="cmd">→ → + J, J</td></tr>
           <tr><td>Snake Strike<small>Ox Stampede Kick, Snake Strike. High, Low. 10F · −6 guarded · +2 on hit. The follow-up is a low: after guarding the kick standing, crouch for it. The follow-up starts in 6–7F and can be pressed during the first move, and comes out once its full active frames and recovery are over.</small></td><td class="cmd">→ → + J, U</td></tr>
-          <tr><td>Dog Bite Cut<small>Ox Stampede Kick, Dog Bite Cut. High, High. 10F · −21 guarded · +3 on hit. The follow-up starts in 6–7F and can be pressed during the first move, and comes out once its full active frames and recovery are over.</small></td><td class="cmd">→ → + J, I</td></tr>
-          <tr><td>Rat Dash Kick<small>Dragon Drop Kick, Rat Dash Kick. High. 24F · −30 guarded · knockdown. The follow-up starts in 6–7F and can be pressed during the first move, and comes out once its full active frames and recovery are over.</small></td><td class="cmd">→ → + K, J</td></tr>
-          <tr><td>Ox Push<small>Dragon Drop Kick, Ox Push. High. 24F · −38 guarded · knockdown. The follow-up starts in 6–7F and can be pressed during the first move, and comes out once its full active frames and recovery are over.</small></td><td class="cmd">→ → + K, K</td></tr>
-          <tr><td>Dog Cross Cut<small>Dog Cross Fang, Dog Cross Cut. High. 18F · −20 guarded · +3 on hit.</small></td><td class="cmd">→ → + I, I</td></tr>
+          <tr><td>Dog Bite Cut<small>Ox Stampede Kick, Dog Bite Cut. High, High. 10F · −10 guarded · +3 on hit. The follow-up starts in 6–7F and can be pressed during the first move, and comes out once its full active frames and recovery are over.</small></td><td class="cmd">→ → + J, I</td></tr>
+          <tr><td>Rat Dash Kick<small>Dragon Drop Kick, Rat Dash Kick. High. 29F · −6 guarded · knockdown. The follow-up starts in 6–7F and can be pressed during the first move, and comes out once its full active frames and recovery are over.</small></td><td class="cmd">→ → + K, J</td></tr>
+          <tr><td>Ox Push<small>Dragon Drop Kick, Ox Push. High. 29F · −12 guarded · knockdown. The follow-up starts in 6–7F and can be pressed during the first move, and comes out once its full active frames and recovery are over.</small></td><td class="cmd">→ → + K, K</td></tr>
+          <tr><td>Dog Cross Cut<small>Dog Cross Fang, Dog Cross Cut. High. 18F · −10 guarded · +3 on hit.</small></td><td class="cmd">→ → + I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars and can be cancelled into from any normal or technique that hits.</p>
@@ -1190,17 +1190,17 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>兎飛び蹴り<small>中段。9F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>
           <tr><td>鳥爪斬り<small>中段。10F・ガード+5・ヒット+12。 横に振る対空・空対空。</small></td><td class="cmd">空中で I</td></tr>
           <tr><td>馬蹄落とし<small>中段。10F・ガード+6・ヒット+14。</small></td><td class="cmd">空中で K</td></tr>
-          <tr><td>馬蹄急降下<small>上段。10F・ガード約−18（高さで変わる）・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
+          <tr><td>馬蹄急降下<small>中段。10F・ガード約−18（高さで変わる）・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
           <tr><td>猿落斬<small>消えて、相手の60px手前に現れて斬り下ろす（跳んだ場所から最大176px）。中段。9F・ガード約−15・ヒット：ダウン。</small></td><td class="cmd">空中で → → + I</td></tr>
-          <tr><td>鳥輪蹴り<small>上段。15F・ガード約−23・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
+          <tr><td>鳥輪蹴り<small>中段。15F・ガード約−23・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
           <tr><td>猪牙嵐<small>上段。14F・飛距離403px・ガード0・ヒット+4。三日月が当たる／ガードされた後、前へ2回入力で約110px踏み込める（1回だけ・空振りでは不可）。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>蛇昇牙<small>下段。近くでは24F（260px以上離れると18F）・ガード−12・ヒット+3（ただの一撃：打ち上げなし）。ダッシュは毎フレーム14px、最大約176px（前ダッシュ2回分）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>犬の十字牙<small>上段。18F・ガード−17〜−19・ヒット+6。刀で相手を駆け抜けて背後に出る（振り向く）ので、続けて I で反対側から斬れる。毎フレーム14pxで最大約176px（前ダッシュ2回分）走る。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>牛突蹴り<small>上段。10F・ガード−8・ヒット+4。ダッシュは毎フレーム14px、最大約176px（前ダッシュ2回分）。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>龍落とし<small>中段。24F・ガード−19（300px以上離れて入力すると−12）・ヒット：ダウン。まず牛突蹴りと同じように走り（毎フレーム14px・前ダッシュ1回分の88px）、消えて空中に現れて落ちる。全体で前ダッシュ2回分（約176px）まで。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>龍落とし<small>中段。29F・ガード−19（300px以上離れて入力すると−12）・ヒット：ダウン。まず牛突蹴りと同じように走り（毎フレーム14px・前ダッシュ1回分の88px）、消えて空中に現れて落ちる。全体で前ダッシュ2回分（約176px）まで。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>羊毛の身代わり<small>ガードゲージ20%を使う（それ未満・ガード切れ中は出せない）。4F目から29F間の当て身。上段・上段・下段を取る。飛び道具以外を取ると相手の背後へ入れ替わり、ガード不能の一撃（羊投げ・30）でダウン。その後、倒れた相手へ約80px手前まで踏み込む。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>虎雷球<small>上段。18F・飛距離350px・ガード−5・ヒット：気絶。投げた後、相手を約120px追って走る（150px手前で止まる・キャンセル不可）。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>鼠の見せ足払い<small>消えて走る（毎フレーム14px・最大約176px・相手の80px手前で止まる）。昇り牙に似た動きで、それだけでは当たらない。止まった後に K で中段の踵（14F後・ガード−19・ダウン）。J かボタンなしなら下段の足払い（8F後・ガード−18・ダウン）。J にはしゃがみ、K には立ちガード。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>虎雷球<small>中段。18F・飛距離350px・ガード−5・ヒット：気絶。投げた後、相手を約120px追って走る（150px手前で止まる・キャンセル不可）。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>鼠の見せ足払い<small>消えて走る（毎フレーム14px・最大約176px・相手の80px手前で止まる）。昇り牙に似た動きで、それだけでは当たらない。止まった後に K で中段の踵（14F後・ガード−19・ダウン）。J かボタンなしなら下段の足払い（8F後・ガード−19・ダウン）。J にはしゃがみ、K には立ちガード。足払い自体で、走った分からさらに約45px前に出る。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>兎の月跳び<span class="tg aa">対空</span><small>上段。18F・ガード−19・ヒット：ダウン・空振り55F。地上の相手には消えて飛び越え、ジャンプ中の相手には消えて頭上に現れて落ちてくる。空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：十二獣連（1ゲージ）<small>パワーアップ。気を溜める間は無防備（36F）で、攻撃を受けると止まる。8秒間、必殺技が当たった／ガードされた時に、別の獣の必殺技へキャンセルできる（空振りは不可・同じ獣の連続は不可・最大4回）。次の技は、最初の技の持続と硬直が全部終わってから出る。1回ごとにガード8%を使い、ダメージが10%ずつ下がる。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
@@ -1214,21 +1214,21 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の攻撃が出ている間に次のボタンを押す（後から押すと別の攻撃になる）。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>鼠連撃<small>鼠の突き→鼠の突き2→鼠の貫き。上段。7F・ガード−25・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>猪牙昇<small>鼠の突き→昇り牙。上段。7F・ガード−26・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>鼠連撃<small>鼠の突き→鼠の突き2→鼠の貫き。上段。7F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>猪牙昇<small>鼠の突き→昇り牙。上段。7F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>蛇巻き<small>鼠の突き→鼠の突き2→蛇巻き払い。上段・下段。7F・ガード−14（下段ガード）・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
           <tr><td>猪の連蹴り<small>猪踏み蹴り→猪踏み蹴り2。上段。6F・ガード−6・ヒット+2。</small></td><td class="cmd">J, J</td></tr>
           <tr><td>猪の踵落とし<small>猪踏み蹴り→鼠の後ろ蹴り。上段・上段。6F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>猪の連鎖蹴り<small>猪踏み蹴り→猪踏み蹴り2→鼠の後ろ蹴り。上段・上段。6F・ガード−32・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>子の昇り牙<small>鼠の突き→鼠の突き2→昇り牙。上段。7F・ガード−28・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>馬駆け抜け<small>馬駆け斬り→馬抜け（背後から斬る）。上段。10F・ガード−28・ヒット+3。 めくり：逆にガード。</small></td><td class="cmd">I, I</td></tr>
-          <tr><td>羊返し<small>馬蹄蹴り→山羊返しの踵（宙返り）。上段・上段。8F・ガード−28・ヒット：ダウン。 上段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>猪の連鎖蹴り<small>猪踏み蹴り→猪踏み蹴り2→鼠の後ろ蹴り。上段・上段。6F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>子の昇り牙<small>鼠の突き→鼠の突き2→昇り牙。上段。7F・ガード−12・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>馬駆け抜け<small>馬駆け斬り→馬抜け（背後から斬る）。上段。10F・ガード−10・ヒット+3。 めくり：逆にガード。</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>羊返し<small>馬蹄蹴り→山羊返しの踵（宙返り）。上段・上段。8F・ガード−28・ヒット：ダウン。 上段で締める：立ちガード。ガードされると宙返りは届かず、−28はその硬直を含む。</small></td><td class="cmd">K, K</td></tr>
           <tr><td>猪踏み蹴り<small>牛突蹴り→猪踏み蹴り。上段・上段。10F・ガード−6・ヒット+2。ふたつ目は発生6〜7F。1発目の途中で押してもよいが、出るのは1発目の持続と硬直が全部終わってから。</small></td><td class="cmd">→ → + J, J</td></tr>
           <tr><td>蛇の一撃<small>牛突蹴り→蛇の一撃。上段・下段。10F・ガード−6・ヒット+2。2発目は下段：牛突蹴りを立ってガードしたら、しゃがんで受ける。ふたつ目は発生6〜7F。1発目の途中で押してもよいが、出るのは1発目の持続と硬直が全部終わってから。</small></td><td class="cmd">→ → + J, U</td></tr>
-          <tr><td>犬噛み斬り<small>牛突蹴り→犬噛み斬り。上段・上段。10F・ガード−21・ヒット+3。ふたつ目は発生6〜7F。1発目の途中で押してもよいが、出るのは1発目の持続と硬直が全部終わってから。</small></td><td class="cmd">→ → + J, I</td></tr>
-          <tr><td>鼠走り蹴り<small>龍落とし→鼠走り蹴り。上段。24F・ガード−30・ヒット：ダウン。ふたつ目は発生6〜7F。1発目の途中で押してもよいが、出るのは1発目の持続と硬直が全部終わってから。</small></td><td class="cmd">→ → + K, J</td></tr>
-          <tr><td>牛押し<small>龍落とし→牛押し。上段。24F・ガード−38・ヒット：ダウン。ふたつ目は発生6〜7F。1発目の途中で押してもよいが、出るのは1発目の持続と硬直が全部終わってから。</small></td><td class="cmd">→ → + K, K</td></tr>
-          <tr><td>犬抜け斬り（背後から斬る）<small>犬の十字牙→犬抜け斬り（背後から斬る）。上段。18F・ガード−20・ヒット+3。</small></td><td class="cmd">→ → + I, I</td></tr>
+          <tr><td>犬噛み斬り<small>牛突蹴り→犬噛み斬り。上段・上段。10F・ガード−10・ヒット+3。ふたつ目は発生6〜7F。1発目の途中で押してもよいが、出るのは1発目の持続と硬直が全部終わってから。</small></td><td class="cmd">→ → + J, I</td></tr>
+          <tr><td>鼠走り蹴り<small>龍落とし→鼠走り蹴り。上段。29F・ガード−6・ヒット：ダウン。ふたつ目は発生6〜7F。1発目の途中で押してもよいが、出るのは1発目の持続と硬直が全部終わってから。</small></td><td class="cmd">→ → + K, J</td></tr>
+          <tr><td>牛押し<small>龍落とし→牛押し。上段。29F・ガード−12・ヒット：ダウン。ふたつ目は発生6〜7F。1発目の途中で押してもよいが、出るのは1発目の持続と硬直が全部終わってから。</small></td><td class="cmd">→ → + K, K</td></tr>
+          <tr><td>犬抜け斬り（背後から斬る）<small>犬の十字牙→犬抜け斬り（背後から斬る）。上段。18F・ガード−10・ヒット+3。</small></td><td class="cmd">→ → + I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技はゲージを本数で使い、当たった通常技・必殺技からキャンセルできる。</p>
@@ -1253,30 +1253,30 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Qi Jab<small>High. 7F · ±0 guarded · +10 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Quick Kick<small>High. 8F · ±0 guarded · +7 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Qi Palm<small>High. 15F · −3 guarded · +18 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Axe Kick<small>Mid. 22F · −4 guarded · +20 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Low Jab<small>Low. 7F · ±0 guarded · +8 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Low Kick<small>Low. 8F · ±0 guarded · +7 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Fist<small>High. 10F · −22 guarded · launches. Armor from the first frame through the hit (not against strong blows, except air attacks and overheads).</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Qi Sweep<small>Low. 14F · −10 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Qi Jab<small>High. 6F · −5 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Quick Kick<small>High. 5F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Qi Palm<small>High. 9F · −12 guarded · +3 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Axe Kick<small>Mid. 7F · −8 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Low Jab<small>Low. 7F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Low Kick<small>Low. 8F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Rising Fist<small>High. 11F · −16 guarded · launches. Armor from the first frame through the hit (not against strong blows, except air attacks and mids from above).</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Qi Sweep<small>Low. 7F · −16 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Jab<small>Mid. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Kick<small>Mid. 9F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Air Palm<small>Mid. 12F · +5 guarded · +12 on hit. Horizontal, for air-to-air.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Axe Drop<small>Mid. 15F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
-          <tr><td>Meteor Kick<small>High. 10F · −5 guarded · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
-          <tr><td>Falling Qi Hammer<small>High · 2 hits. 11F · −8 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Cyclone Air Kick<small>High · 2 hits. 15F · −5 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Meteor Kick<small>Mid. 10F · −5 guarded · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
+          <tr><td>Falling Qi Hammer<small>Mid · 2 hits. 11F · −8 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Cyclone Air Kick<small>Mid · 2 hits. 15F · −5 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Qi Blast<small>High. 20F · travels 403 px · +2 guarded · +12 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Meteor Fist<span class="tg ovh">Mid</span><small>Mid · 2 hits. 20F · +2 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Qi Drive Palm<small>High. A downward hand chop (手刀). 22F · +5 guarded · +14 on hit. Armor 6–21F (absorbs one hit). Press ↓ at any time before it hits to cancel it: he stops where he is and recovers quickly.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Qi Scoop<small>Low. 18F · −21 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Shoulder Charge<small>High · 2 hits. 22–40F · +6 guarded · knocks them down. Armor 6–21F (absorbs one hit).</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Meteor Fist<span class="tg ovh">Mid</span><small>Mid · 2 hits. 26F · −12 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Qi Drive Palm<small>High. A downward hand chop (手刀). 14F · −19 guarded · +14 on hit. Armor 6–21F (absorbs one hit). Press ↓ at any time before it hits to cancel it: he stops where he is and recovers quickly.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Qi Scoop<small>Low. 14F · −8 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Shoulder Charge<small>High · 2 hits. 14–23F · −19 guarded · knocks them down. Armor 6–21F (absorbs one hit).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Push Parry<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (qi palm counter, elbow counter, throw counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Qi Wave<small>High. 26F · travels 350 px · +6 guarded · stuns. One big, slow ball.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Earth Stomp<small>Low. 14F · ±0 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Cyclone Lariat<span class="tg aa">Anti-air</span><small>High · 2 hits. 25F · −4 guarded · knocks them down. Armor 4–24F (absorbs one hit). Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Qi Wave<small>Mid. 26F · travels 350 px · +6 guarded · stuns. One big, slow ball.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Earth Stomp<small>Low. 15F · −19 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Cyclone Lariat<span class="tg aa">Anti-air</span><small>Mid · 2 hits. 20F · −23 guarded · knocks them down. Armor 4–24F (absorbs one hit). Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Super Saiyan (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. For 10 seconds his attacks hit ×1.5 and every one has armor, even against strong blows, through its recovery's first 10 frames; he takes only 60% of what lands. Grabs still go through.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
@@ -1289,16 +1289,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is still coming out (pressed after it, it’s a separate attack). On hit they always connect; guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Qi Upper<small>Qi Jab, Rising Upper. High. 8F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>Axe Combo<small>Axe Kick, Crescent Heel. Mid, Mid. 18F · −5 guarded · knocks them down.</small></td><td class="cmd">K, K</td></tr>
-          <tr><td>Twin Jab Stamp<small>Qi Jab, Twin Qi Jab, Stamping Kick. High, High. 7F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
-          <tr><td>Twin Quick Kick<small>Quick Kick, Quick Kick 2. High. 8F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>Quick Heel Smash<small>Quick Kick, Heel Smash. High, High. 8F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Quick Chain Kick<small>Quick Kick, Quick Kick 2, Heel Smash. High, High. 8F · −14 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>Twin Jab Palm<small>Qi Jab, Twin Qi Jab, Qi Palm Thrust. High, High. 7F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>Twin Jab Upper<small>Qi Jab, Twin Qi Jab, Rising Upper. High. 7F · −12 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>Kick-Palm Burst<small>Quick Kick, Kick-Palm Burst. High. 8F · −4 guarded · knockdown.</small></td><td class="cmd">J, I</td></tr>
-          <tr><td>Iron Elbow<small>Qi Palm, Iron Elbow. High, High. 15F · −6 guarded · knockdown (a wall splat near a wall).</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>Qi Upper<small>Qi Jab, Rising Upper. High. 6F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Axe Combo<small>Axe Kick, Crescent Heel. Mid, Mid. 7F · −12 guarded · knocks them down.</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>Twin Jab Stamp<small>Qi Jab, Twin Qi Jab, Stamping Kick. High, High. 6F · −14 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>Twin Quick Kick<small>Quick Kick, Quick Kick 2. High. 5F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
+          <tr><td>Quick Heel Smash<small>Quick Kick, Heel Smash. High, High. 5F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>Quick Chain Kick<small>Quick Kick, Quick Kick 2, Heel Smash. High, High. 5F · −14 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Twin Jab Palm<small>Qi Jab, Twin Qi Jab, Qi Palm Thrust. High, High. 6F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>Twin Jab Upper<small>Qi Jab, Twin Qi Jab, Rising Upper. High. 6F · −12 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>Kick-Palm Burst<small>Quick Kick, Kick-Palm Burst. High. 5F · −10 guarded · knockdown.</small></td><td class="cmd">J, I</td></tr>
+          <tr><td>Iron Elbow<small>Qi Palm, Iron Elbow. High, High. 9F · −10 guarded · knockdown (a wall splat near a wall).</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars and can be cancelled into from any normal or technique that hits.</p>
@@ -1314,30 +1314,30 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>気の突き<small>上段。7F・ガード±0・ヒット+10。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>速蹴り<small>上段。8F・ガード±0・ヒット+7。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>気掌<small>上段。15F・ガード−3・ヒット+18。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>踵落とし<small>中段。22F・ガード−4・ヒット+20。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>下段突き<small>下段。7F・ガード±0・ヒット+8。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>下段蹴り<small>下段。8F・ガード±0・ヒット+7。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>昇拳<small>上段。10F・ガード−22・ヒット：打ち上げ。 1フレ目から当たるまでアーマー（強い攻撃では止まるが、空中攻撃と中段では止まらない）。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>気払い<small>下段。14F・ガード−10・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>気の突き<small>上段。6F・ガード−5・ヒット+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>速蹴り<small>上段。5F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>気掌<small>上段。9F・ガード−12・ヒット+3。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>踵落とし<small>中段。7F・ガード−8・ヒット+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>下段突き<small>下段。7F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>下段蹴り<small>下段。8F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>昇拳<small>上段。11F・ガード−16・ヒット：打ち上げ。 1フレ目から当たるまでアーマー（強い攻撃では止まるが、空中攻撃と中段では止まらない）。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>気払い<small>下段。7F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中弱パンチ<small>中段。8F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で U</td></tr>
           <tr><td>空中弱キック<small>中段。9F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>
           <tr><td>空中掌<small>中段。12F・ガード+5・ヒット+12。 横に振る対空・空対空。</small></td><td class="cmd">空中で I</td></tr>
           <tr><td>空中踵落とし<small>中段。15F・ガード+6・ヒット+14。</small></td><td class="cmd">空中で K</td></tr>
-          <tr><td>流星蹴り<small>上段。10F・ガード−5・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
-          <tr><td>落気槌<small>上段・2ヒット。11F・ガード−8・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
-          <tr><td>空中旋風脚<small>上段・2ヒット。15F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
+          <tr><td>流星蹴り<small>中段。10F・ガード−5・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
+          <tr><td>落気槌<small>中段・2ヒット。11F・ガード−8・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
+          <tr><td>空中旋風脚<small>中段・2ヒット。15F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
           <tr><td>気弾<small>上段。20F・飛距離403px・ガード+2・ヒット+12。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>流星拳<span class="tg ovh">中段</span><small>中段・2ヒット。20F・ガード+2・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>気功ドライブ掌<small>上段。振り下ろす手刀。22F・ガード+5・ヒット+14。 6〜21Fアーマー（1発耐える）。当たる前ならいつでも↓でキャンセルでき、その場で止まって素早く構えに戻る。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>気の掬い<small>下段。18F・ガード−21・ヒット：ダウン。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>鉄山靠<small>上段・2ヒット。22–40F・ガード+6・ヒット：ダウン。 6〜21Fアーマー（1発耐える）。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>流星拳<span class="tg ovh">中段</span><small>中段・2ヒット。26F・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>気功ドライブ掌<small>上段。振り下ろす手刀。14F・ガード−19・ヒット+14。 6〜21Fアーマー（1発耐える）。当たる前ならいつでも↓でキャンセルでき、その場で止まって素早く構えに戻る。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>気の掬い<small>下段。14F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>鉄山靠<small>上段・2ヒット。14–23F・ガード−19・ヒット：ダウン。 6〜21Fアーマー（1発耐える）。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>押し受け<small>4F目から29F間の当て身。上段・上段・下段を取り、取るとガード不能の3連撃（気掌返し・肘返し・投げ返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>気功波<small>上段。26F・飛距離350px・ガード+6・ヒット：気絶。 大きく遅い一発。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>大地踏み<small>下段。14F・ガード±0・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>旋風ラリアット<span class="tg aa">対空</span><small>上段・2ヒット。25F・ガード−4・ヒット：ダウン。 4〜24Fアーマー（1発耐える）。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>気功波<small>中段。26F・飛距離350px・ガード+6・ヒット：気絶。 大きく遅い一発。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>大地踏み<small>下段。15F・ガード−19・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>旋風ラリアット<span class="tg aa">対空</span><small>中段・2ヒット。20F・ガード−23・ヒット：ダウン。 4〜24Fアーマー（1発耐える）。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：超気（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。10秒間、攻撃のダメージが1.5倍になり、すべての攻撃にアーマーが付く（強い攻撃でも止まらず、硬直の最初の10Fまで続く）。受けるダメージは60%。つかみは通る。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
@@ -1350,16 +1350,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の攻撃が出ている間に次のボタンを押す（後から押すと別の攻撃になる）。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>気昇打<small>気の突き→昇り打ち。上段。8F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>踵落とし連撃<small>踵落とし→三日月踵。中段・中段。18F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">K, K</td></tr>
-          <tr><td>連拳踏み蹴り<small>気の突き→気の連拳→踏み蹴り。上段・上段。7F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
-          <tr><td>連続速蹴り<small>速蹴り→速蹴り2。上段。8F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>速蹴り踵砕き<small>速蹴り→踵砕き。上段・上段。8F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>速蹴り連鎖<small>速蹴り→速蹴り2→踵砕き。上段・上段。8F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>連拳掌打<small>気の突き→気の連拳→気の掌突き。上段・上段。7F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>連拳昇打<small>気の突き→気の連拳→昇り打ち。上段。7F・ガード−12・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>蹴り掌打<small>速蹴り→蹴り掌打。上段。8F・ガード−4・ヒット：ダウン。</small></td><td class="cmd">J, I</td></tr>
-          <tr><td>鉄肘<small>気掌→鉄肘。上段・上段。15F・ガード−6・ヒット：ダウン（壁際なら壁張り付き）。</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>気昇打<small>気の突き→昇り打ち。上段。6F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>踵落とし連撃<small>踵落とし→三日月踵。中段・中段。7F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>連拳踏み蹴り<small>気の突き→気の連拳→踏み蹴り。上段・上段。6F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>連続速蹴り<small>速蹴り→速蹴り2。上段。5F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
+          <tr><td>速蹴り踵砕き<small>速蹴り→踵砕き。上段・上段。5F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>速蹴り連鎖<small>速蹴り→速蹴り2→踵砕き。上段・上段。5F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>連拳掌打<small>気の突き→気の連拳→気の掌突き。上段・上段。6F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>連拳昇打<small>気の突き→気の連拳→昇り打ち。上段。6F・ガード−12・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>蹴り掌打<small>速蹴り→蹴り掌打。上段。5F・ガード−10・ヒット：ダウン。</small></td><td class="cmd">J, I</td></tr>
+          <tr><td>鉄肘<small>気掌→鉄肘。上段・上段。9F・ガード−10・ヒット：ダウン（壁際なら壁張り付き）。</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技はゲージを本数で使い、当たった通常技・必殺技からキャンセルできる。</p>
@@ -1384,31 +1384,31 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Staff Tap<small>High. 9F · −1 guarded · +10 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Butt Strike<small>High. 9F · −3 guarded · +5 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Long Staff Thrust<small>High. 20F · −8 guarded · +12 on hit. The longest reach on the ground.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Windmill Swing<small>High. 24F · −9 guarded · +14 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Low Tap<small>Low. 9F · −2 guarded · +6 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Low Butt Strike<small>Low. 9F · −3 guarded · +5 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Staff<small>High. 12F · −20 guarded · launches. Anti-air. Invincible 1–13F.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Low Sweep<small>Low. 19F · −15 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Staff Tap<small>High. 8F · −5 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Butt Strike<small>High. 7F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Long Staff Thrust<small>High. 11F · −12 guarded · +3 on hit. The longest reach on the ground.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Windmill Swing<small>High. 9F · −8 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Low Tap<small>Low. 9F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Low Butt Strike<small>Low. 10F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Rising Staff<small>High. 13F · −16 guarded · launches. Anti-air. Invincible 1–13F.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Low Sweep<small>Low. 9F · −16 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Tap<small>Mid. 10F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Butt Strike<small>Mid. 11F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Air Long Thrust<small>Mid. 15F · +5 guarded · +12 on hit. Horizontal, for air-to-air.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Air Staff Drop<small>Mid. 18F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
-          <tr><td>Cloud Dive<small>High. 12F · −5 guarded · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
-          <tr><td>Staff Vault Smash<small>High · 2 hits. 13F · −8 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Cloud Hop Strike<small>High · 2 hits. 16F · −5 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Cloud Dive<small>Mid. 12F · −5 guarded · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
+          <tr><td>Staff Vault Smash<small>Mid · 2 hits. 13F · −8 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Cloud Hop Strike<small>Mid · 2 hits. 16F · −5 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Staff Boomerang<small>High. 22F · travels 380 px · +2 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Staff Whirlwind<small>High. 24F · travels 380 px · +2 guarded · 70. It starts a juggle only on someone in the air; on one standing on the floor it is a plain hit. Like the Boomerang, but thrown from low: the spinning staff curves up like an uppercut, and what it catches is launched for a juggle. One hit, going out.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Cloud Rush<small>Low · 2 hits. 22F · −12 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Long Staff Lunge<small>High. 24F · +3 guarded · knockdown (a wall splat near a wall).</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Pole Spin Kick<small>High. 14F · −14 guarded.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Cloud Dive Strike<span class="tg ovh">Mid</span><small>Mid · 2 hits. 22–40F · −2 guarded · knocks them down.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Cloud Rush<small>Low · 2 hits. 18F · −40 guarded · launches. She springs up after a guarded blow, and that is why the minus is so large.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Long Staff Lunge<small>High. 14F · −41 guarded · knockdown (a wall splat near a wall). She springs up after the blow, hit or guarded; guarded, that makes the minus very large.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Pole Spin Kick<small>Low. 16F · −8 guarded.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Cloud Dive Strike<span class="tg ovh">Mid</span><small>Mid · 2 hits. 30–32F · −19 guarded · knocks them down.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Whirling Guard<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (staff counter, elbow counter, butt counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Cloud Somersault<span class="tg ovh">Mid</span><small>Mid. 21F · −18 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Back Vault Smash<span class="tg aa">Anti-air</span><small>Low. 26F · −16 guarded · launches. She vaults back, lands crouched and sweeps the staff low along the floor. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Cloud Rising Upper<span class="tg aa">Anti-air</span><small>High · 2 hits. 40F · −5 guarded · knocks them down. Anti-air. Invincible 4–16F. A long hop back (about 100 px), then a fast dash in (about 300 px) to the rising upper. Press ↓ while she is hopping back to cancel it: no strike, and she is back in neutral a moment later.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Cloud Somersault<span class="tg ovh">Mid</span><small>Mid. 36F · −15 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Back Vault Smash<span class="tg aa">Anti-air</span><small>Low. 40F · −21 guarded · launches. She vaults back, lands crouched and sweeps the staff low along the floor. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Cloud Rising Upper<span class="tg aa">Anti-air</span><small>High · 2 hits. 20F · −19 guarded · knocks them down. Anti-air. Invincible 4–16F. A long hop back (about 100 px), then a fast dash in (about 300 px) to the rising upper. Press ↓ while she is hopping back to cancel it: no strike, and she is back in neutral a moment later.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Golden Cloud (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. For 10 seconds her staff reaches about 50px further on every strike.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
@@ -1421,14 +1421,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is still coming out (pressed after it, it’s a separate attack). On hit they always connect; guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Cloud Launcher<small>Staff Tap, Rising Staff Finish. High. 10F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>Staff Flurry<small>Staff Tap, Staff Tap 2, Pole Drive. High, High. 9F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>Staff Cloud Lift<small>Staff Tap, Staff Tap 2, Rising Staff Finish. High. 9F · −12 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>Staff Ram Chain<small>Staff Tap, Staff Tap 2, Butt Drive. High, High. 9F · −14 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
-          <tr><td>Twin Butt Strike<small>Butt Strike, Butt Strike 2. High. 9F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>Butt Smash<small>Butt Strike, Butt Smash. High, High. 9F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Butt Chain Smash<small>Butt Strike, Butt Strike 2, Butt Smash. High, High. 9F · −14 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>Double Swing<small>Windmill Swing, Back Swing (mid). High, High. 24F · −5 guarded · knocks them down. Ends with a mid: guard standing.</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>Cloud Launcher<small>Staff Tap, Rising Staff Finish. High. 8F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Staff Flurry<small>Staff Tap, Staff Tap 2, Pole Drive. High, High. 8F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>Staff Cloud Lift<small>Staff Tap, Staff Tap 2, Rising Staff Finish. High. 8F · −12 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>Staff Ram Chain<small>Staff Tap, Staff Tap 2, Butt Drive. High, High. 8F · −14 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>Twin Butt Strike<small>Butt Strike, Butt Strike 2. High. 7F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
+          <tr><td>Butt Smash<small>Butt Strike, Butt Smash. High, High. 7F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>Butt Chain Smash<small>Butt Strike, Butt Strike 2, Butt Smash. High, High. 7F · −14 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Double Swing<small>Windmill Swing, Back Swing (mid). High, High. 9F · −12 guarded · knocks them down. Ends with a mid: guard standing.</small></td><td class="cmd">K, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars and can be cancelled into from any normal or technique that hits.</p>
@@ -1444,31 +1444,31 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>杖突き<small>上段。9F・ガード−1・ヒット+10。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>石突き<small>上段。9F・ガード−3・ヒット+5。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>長棍突き<small>上段。20F・ガード−8・ヒット+12。 地上で最長のリーチ。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>風車旋回<small>上段。24F・ガード−9・ヒット+14。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>下段突き<small>下段。9F・ガード−2・ヒット+6。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>下段石突き<small>下段。9F・ガード−3・ヒット+5。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>昇り棍<small>上段。12F・ガード−20・ヒット：打ち上げ。 対空。 1〜13F無敵。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>足払い<small>下段。19F・ガード−15・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>杖突き<small>上段。8F・ガード−5・ヒット+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>石突き<small>上段。7F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>長棍突き<small>上段。11F・ガード−12・ヒット+3。 地上で最長のリーチ。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>風車旋回<small>上段。9F・ガード−8・ヒット+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>下段突き<small>下段。9F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>下段石突き<small>下段。10F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>昇り棍<small>上段。13F・ガード−16・ヒット：打ち上げ。 対空。 1〜13F無敵。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>足払い<small>下段。9F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中突き<small>中段。10F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で U</td></tr>
           <tr><td>空中石突き<small>中段。11F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>
           <tr><td>空中長棍<small>中段。15F・ガード+5・ヒット+12。 横に振る対空・空対空。</small></td><td class="cmd">空中で I</td></tr>
           <tr><td>空中叩き落とし<small>中段。18F・ガード+6・ヒット+14。</small></td><td class="cmd">空中で K</td></tr>
-          <tr><td>雲急降下<small>上段。12F・ガード−5・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
-          <tr><td>棒高跳び叩き<small>上段・2ヒット。13F・ガード−8・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
-          <tr><td>雲跳び打ち<small>上段・2ヒット。16F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
+          <tr><td>雲急降下<small>中段。12F・ガード−5・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
+          <tr><td>棒高跳び叩き<small>中段・2ヒット。13F・ガード−8・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
+          <tr><td>雲跳び打ち<small>中段・2ヒット。16F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
           <tr><td>棍ブーメラン<small>上段。22F・飛距離380px・ガード+2・ヒット+6。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>旋風棍<small>上段。24F・飛距離380px・ガード+2・70。空中の相手に当たったときだけジャグルになる。地上の相手には普通のヒット。ブーメランと似ているが、低い位置から投げ、回る棍がアッパーのように上へ曲がって飛ぶ。当たると打ち上げ。ヒットは行きの1回。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>雲走り<small>下段・2ヒット。22F・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>長棍突進<small>上段。24F・ガード+3・ヒット：ダウン（壁際なら壁張り付き）。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>棒回転蹴り<small>上段。14F・ガード−14。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>雲落とし<span class="tg ovh">中段</span><small>中段・2ヒット。22–40F・ガード−2・ヒット：ダウン。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>雲走り<small>下段・2ヒット。18F・ガード−40・ヒット：打ち上げ。ガードされると宙に跳び上がるので、ガード時の不利が大きい。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>長棍突進<small>上段。14F・ガード−41・ヒット：ダウン（壁際なら壁張り付き）。当たっても防がれても宙に跳び上がるので、ガードされると不利が非常に大きい。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>棒回転蹴り<small>下段。16F・ガード−8。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>雲落とし<span class="tg ovh">中段</span><small>中段・2ヒット。30–32F・ガード−19・ヒット：ダウン。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>旋棍受け<small>4F目から29F間の当て身。上段・上段・下段を取り、取るとガード不能の3連撃（棍返し・肘返し・石突き返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>觔斗雲<span class="tg ovh">中段</span><small>中段。21F・ガード−18・ヒット：ダウン。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>後ろ棒高跳び叩き<span class="tg aa">対空</span><small>下段。26F・ガード−16・ヒット：打ち上げ。後ろへ跳び、しゃがんで着地し、杖で足元を払う。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>雲昇棍<span class="tg aa">対空</span><small>上段・2ヒット。40F・ガード−5・ヒット：ダウン。 対空。 4〜16F無敵。長く後ろへ跳び（約100px）、そこから速く前へ踏み込んで（約300px）昇り打つ。後ろへ跳んでいる間に↓を押すとキャンセル（攻撃は出ず、すぐ立ち状態に戻る）。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>觔斗雲<span class="tg ovh">中段</span><small>中段。36F・ガード−15・ヒット：ダウン。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>後ろ棒高跳び叩き<span class="tg aa">対空</span><small>下段。40F・ガード−21・ヒット：打ち上げ。後ろへ跳び、しゃがんで着地し、杖で足元を払う。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>雲昇棍<span class="tg aa">対空</span><small>上段・2ヒット。20F・ガード−19・ヒット：ダウン。 対空。 4〜16F無敵。長く後ろへ跳び（約100px）、そこから速く前へ踏み込んで（約300px）昇り打つ。後ろへ跳んでいる間に↓を押すとキャンセル（攻撃は出ず、すぐ立ち状態に戻る）。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：金雲（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。10秒間、すべての棍の攻撃が約50px長く届く。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
@@ -1481,14 +1481,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の攻撃が出ている間に次のボタンを押す（後から押すと別の攻撃になる）。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>雲昇り打ち<small>杖突き→昇り棍（締め）。上段。10F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>杖連打<small>杖突き→杖突き2→棍の押し込み。上段・上段。9F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>雲昇り連打<small>杖突き→杖突き2→昇り棍（締め）。上段。9F・ガード−12・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>杖突き連撃<small>杖突き→杖突き2→石突き押し。上段・上段。9F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
-          <tr><td>石突き連打<small>石突き→石突き2。上段。9F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>石突き砕き<small>石突き→石突き砕き。上段・上段。9F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>石突き連鎖<small>石突き→石突き2→石突き砕き。上段・上段。9F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>二連旋回<small>風車旋回→返し打ち（上段）。上段・上段。24F・ガード−5・ヒット：ダウン。 上段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>雲昇り打ち<small>杖突き→昇り棍（締め）。上段。8F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>杖連打<small>杖突き→杖突き2→棍の押し込み。上段・上段。8F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>雲昇り連打<small>杖突き→杖突き2→昇り棍（締め）。上段。8F・ガード−12・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>杖突き連撃<small>杖突き→杖突き2→石突き押し。上段・上段。8F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>石突き連打<small>石突き→石突き2。上段。7F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
+          <tr><td>石突き砕き<small>石突き→石突き砕き。上段・上段。7F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>石突き連鎖<small>石突き→石突き2→石突き砕き。上段・上段。7F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>二連旋回<small>風車旋回→返し打ち（上段）。上段・上段。9F・ガード−12・ヒット：ダウン。 上段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技はゲージを本数で使い、当たった通常技・必殺技からキャンセルできる。</p>
@@ -1526,10 +1526,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Crystal Shard<small>Sends a crystal of light flying across the stage.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Falling Star<span class="tg ovh">Mid</span><small>A mid. A giant fist of light forms above them and falls, bouncing them back toward her. In a combo it becomes a blazing star meteor out of a magic circle that slams them into the floor, and they bounce up again.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Psychic Lift<small>A glowing ring under their feet, then a column of light that lifts them and draws them toward her. Works from across the stage, but they can see it coming.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Spirit Fist<span class="tg aa">Anti-air</span><small>A giant fist of light punches far out in front of her (about a third of the stage), three hits that send them flying. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Spirit Fist<span class="tg aa">Anti-air</span><small>A giant fist of light punches far out in front of her (about a third of the stage), three hits that send them flying. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Orb Burst<small>With the Gravity Field on, her three orbs each fire a ray at them; without it, one ray from the staff tip.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Triple Ray<small>Three rays at once from her hands, reaching almost half the stage; the third leaves them stunned.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Ground Burst<small>She barely moves, only raises her hand, and the ground bursts open under them in a column of light up to head height: a high (crouching ducks under it), three hits — wherever they are, slower the further away (19F to 31F).</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Ground Burst<small>She barely moves, only raises her hand, and the ground bursts open under them in a column of light up to head height: a high (crouching ducks under it), three hits — wherever they are, slower the further away (14F to 31F).</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Glyph Trip<small>A glyph opens under their feet, wherever they are: a low that launches them for a juggle. Even guarded, it pops them up off the ground (19F to 31F).</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Gravity Field (power-up)<small>1 bar. A long gathering — 56 frames, not invincible, a hit cancels it — the staff goes up and whirls, and a field of gravity spreads about 330 px around her for 10 seconds: whoever is inside it walks, dashes and jumps at about half speed, and all her attacks do 1.25× health damage (not more guard-meter damage) — and three orbs orbit her for as long as it lasts: each attack that lands or is guarded is joined by a ray from them, and her Orb Burst fires them all.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
@@ -1578,7 +1578,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>霊気の拳<span class="tg aa">対空</span><small>巨大な光の拳が3回殴り、遠くへ押し出す。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>オーブ破裂<small>重力領域の間は3つのオーブがそれぞれ光線を放つ。パワーアップなしでは杖の先から1本。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>三連光線<small>両手から3本の光線を同時に放つ。3本目で気絶。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>大地噴出<small>手を上げるだけで、相手の足元から頭の高さまで光の柱が噴き上がる。上段3ヒット（しゃがむとくぐれる）。どこにいても届き、遠いほど発生が遅い（19F〜31F）。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>大地噴出<small>手を上げるだけで、相手の足元から頭の高さまで光の柱が噴き上がる。上段3ヒット（しゃがむとくぐれる）。どこにいても届き、遠いほど発生が遅い（14F〜31F）。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>躓きの紋<small>相手がどこにいても足元に紋が開く。下段で打ち上げて空中コンボへ。ガードされても地面から浮かせる（19F〜31F）。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>重力領域（パワーアップ）<small>1ゲージ。56フレームの長い溜め（無敵なし、攻撃を受けると中断）のあと、杖を掲げて回すと、彼女のまわり約330pxに重力の領域が10秒間広がる。中にいる相手は歩き・ダッシュ・ジャンプが半分ほどの速さになり、彼女の攻撃は体力ダメージが1.25倍（ガードゲージへのダメージは変わらない）。その間、3つのオーブが周りを回り、攻撃が当たる（ガードされる）たびに光線を放つ。オーブ破裂は3つ同時に撃つ。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
@@ -1619,24 +1619,24 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Auto guard.</b> Standing still, he guards by himself (except throws). The moment he moves or attacks he can be hit like anyone else.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Shield Jab<small>High. 11F · −3 guarded · +4 on hit. A step in behind the shield.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Low Cut<small>Low. 13F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Heavy Cleave<small>High. 17F · −10 guarded · knockdown. The greatsword brought down from mid.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Heavy Thrust<small>High. 18F · −12 guarded · +1 on hit. A lunging thrust.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Crouch Shield Jab<small>Low. 11F · −4 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Crouch Sword Poke<small>Low. 12F · −5 guarded · +2 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Blade<small>High. 15F · −16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Shield Trip<small>Low. 16F · −13 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Shield Jab<small>High. 8F · −5 guarded · +2 on hit. A step in behind the shield.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Low Cut<small>Low. 7F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Heavy Cleave<small>High. 11F · −12 guarded · knockdown. The greatsword brought down from mid.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Heavy Thrust<small>High. 9F · −8 guarded · +4 on hit. A lunging thrust.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Crouch Shield Jab<small>Low. 9F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Crouch Sword Poke<small>Low. 10F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Rising Blade<small>High. 13F · −16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Shield Trip<small>Low. 9F · −16 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Pommel / Air Knee / Air Cleave / Air Shield Drop<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
-          <tr><td>Smiting Dive<small>High. The sword driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Shield Drop<small>High. The shield dropped on them from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Light Wave<small>High. 18F · +6 guarded · +10 on hit. A crescent of light across the stage; long hit-stun and guard-stun, so he is ahead after it.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Shield Throw<small>High. 22F · +8 guarded · stuns. The shield flung out, spinning (it is off his arm while it flies). It goes through a crouching guard.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Rampart Charge<small>High. 22F · −10 guarded · knockdown. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Judgement Thrust<small>High. 20F · −14 guarded · launches. A lunging thrust with a blade of light.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Crouching Slash<small>Low. 24F · −13 guarded · bounces them. He runs in low and cuts at their legs.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Crusader Leap<span class="tg ovh">Mid</span><small>Mid. 30F · −15 guarded · bounces them. A heavy leap; he crashes down sword first.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Bulwark Parry<small>A shield parry from the 4th frame for 14 frames. A blow from the front is caught and he shoves them far away, unhurt. Works even while guarding. It also parries jump attacks and overheads, and holds 12 frames longer against them. Costs 15% of the guard meter (not usable with the meter empty).</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Smiting Dive<small>Mid. The sword driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Shield Drop<small>Mid. The shield dropped on them from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Light Wave<small>High. 13F · +6 guarded · +10 on hit. A crescent of light across the stage; long hit-stun and guard-stun, so he is ahead after it.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Shield Throw<small>Mid. 17F · +8 guarded · stuns. The shield flung out, spinning (it is off his arm while it flies). It goes through a crouching guard.</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Rampart Charge<small>High. 14F · −12 guarded · knockdown. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Judgement Thrust<small>High. 14F · −23 guarded · launches. A lunging thrust with a blade of light.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Crouching Slash<small>Low. 22F · −8 guarded · bounces them. He runs in low and cuts at their legs.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Crusader Leap<span class="tg ovh">Mid</span><small>Mid. 32F · −19 guarded · bounces them. A heavy leap; he crashes down sword first.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Bulwark Parry<small>A shield parry from the 4th frame for 14 frames. A blow from the front is caught and he shoves them far away, unhurt. Works even while guarding. It also parries jump attacks and mids from above, and holds 12 frames longer against them. Costs 15% of the guard meter (not usable with the meter empty).</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Riposte Parry<small>The same quick parry, answered with a riposte (60 damage, knockdown). Costs 15% of the guard meter.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Aegis<small>A sphere of light stops everything, from the front, behind and above, for four seconds; he moves and attacks freely inside it. It uses 40% of his guard meter, and it holds only three hits before it breaks (a quarter of the damage gets through). It ends as soon as Aldric lands a hit of his own (a guarded one doesn't count). Grabs go through it. The power-up's guard refill is off while it is up. A very short cast, 8 frames (hit him then for a counter hit). Not usable while the guard meter is empty, and his empty guard meter takes 15 seconds to come back.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Rising Parry<small>A low parry from the 4th frame: he crouches with the shield down. A low caught from the front is answered with a rising strike that launches (46). Costs 15% of the guard meter.</small></td><td class="cmd">← ← + K</td></tr>
@@ -1651,12 +1651,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is coming out. Guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Holy Thrust<small>Shield Jab, Shield Bash (11F · −4), Rising Slash (−4), Mid Cleave (−6), Holy Thrust. Last hit 18F · −18 guarded · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Heaven’s Rise<small>Shield Jab, … , Heaven’s Rise. 17F · −14 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>Bulwark Breaker<small>The shield smash, then the cleave that leaves a cross of light. 18F · −18 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>Holy Thrust<small>Shield Jab, Shield Bash, Rising Slash, Mid Cleave, Holy Thrust. The hits land at 8F, 17F, 27F, 37F and 57F; −18 guarded in total · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>Heaven’s Rise<small>Shield Jab, … , Heaven’s Rise. 8F · −10 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Bulwark Breaker<small>The shield smash, then the cleave that leaves a cross of light. 8F · −10 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
           <tr><td>Low Cleave<small>Low. 18F · −16 guarded · launches.</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>Tripping Shield<small>Low. 17F · −14 guarded · knockdown.</small></td><td class="cmd">U, ↓ + K</td></tr>
-          <tr><td>Low Cut 2 / Shield Sweep<small>Low. J, J (11F · −6), then K: Shield Sweep 17F · −16 guarded · knockdown. J, K goes straight to the sweep.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Low Cut 2 / Shield Sweep<small>Low. J, J (7F · −6), then K: Shield Sweep lands at 37F; −14 guarded in total · knockdown. J, K goes to the sweep after one J (sweep at 25F, −12 guarded).</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots about 30–45). Supers: 395 / 245 alone, about 275 / 172 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
@@ -1680,23 +1680,23 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>オートガード。</b> 静かに立っているときは自動でガードする（投げ以外）。動いたり攻撃した瞬間は普通に当たる。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>盾突き<small>上段。11F・ガード−3・ヒット+4。盾の陰で踏み込む。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>下段斬り<small>下段。13F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>大斬り<small>上段。17F・ガード−10・ダウン。大剣を頭上から振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>大突き<small>上段。18F・ガード−12・ヒット+1。踏み込みの突き。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>しゃがみ盾突き<small>下段。11F・ガード−4・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>しゃがみ剣突き<small>下段。12F・ガード−5・ヒット+2。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>剣上げ<small>上段。15F・ガード−16・打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>盾足払い<small>下段。16F・ガード−13・ダウン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>盾突き<small>上段。8F・ガード−5・ヒット+2。盾の陰で踏み込む。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>下段斬り<small>下段。7F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>大斬り<small>上段。11F・ガード−12・ダウン。大剣を頭上から振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>大突き<small>上段。9F・ガード−8・ヒット+4。踏み込みの突き。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>しゃがみ盾突き<small>下段。9F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>しゃがみ剣突き<small>下段。10F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>剣上げ<small>上段。13F・ガード−16・打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>盾足払い<small>下段。9F・ガード−16・ダウン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中柄打ち／空中膝／空中大斬り／空中盾落とし<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
-          <tr><td>裁きの急降下<small>上段。空中から剣を突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
-          <tr><td>盾落とし<small>上段。空中から盾を落とす：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
-          <tr><td>光波<small>上段。18F・ガード+6・ヒット+10。光の三日月が画面を飛ぶ。のけぞり・ガード硬直が長く、当たったあとはアルドリックが有利。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>盾投げ<small>上段。22F・ガード+8・ヒット：気絶。盾を回転させて投げる（飛んでいる間は腕から外れる）。しゃがみガードを抜ける。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>城壁突撃<small>上段。22F・ガード−10・ダウン。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>裁きの突き<small>上段。20F・ガード−14・打ち上げ。光の刃をのばす突進突き。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>しゃがみ斬り<small>下段。24F・ガード−13・バウンド。低く駆け込み足元を斬る。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>聖戦の跳躍<span class="tg ovh">中段</span><small>中段。30F・ガード−15・バウンド。重い跳躍から剣ごと落下する。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>裁きの急降下<small>中段。空中から剣を突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
+          <tr><td>盾落とし<small>中段。空中から盾を落とす：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
+          <tr><td>光波<small>上段。13F・ガード+6・ヒット+10。光の三日月が画面を飛ぶ。のけぞり・ガード硬直が長く、当たったあとはアルドリックが有利。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>盾投げ<small>中段。17F・ガード+8・ヒット：気絶。盾を回転させて投げる（飛んでいる間は腕から外れる）。しゃがみガードを抜ける。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>城壁突撃<small>上段。14F・ガード−12・ダウン。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>裁きの突き<small>上段。14F・ガード−23・打ち上げ。光の刃をのばす突進突き。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>しゃがみ斬り<small>下段。22F・ガード−8・バウンド。低く駆け込み足元を斬る。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>聖戦の跳躍<span class="tg ovh">中段</span><small>中段。32F・ガード−19・バウンド。重い跳躍から剣ごと落下する。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>盾受け流し<small>5フレ目から14フレ続く盾の構え。正面の攻撃を受けると遠くへ突き放す（ダメージなし）。ガード中にも出せる。空中攻撃と中段には12フレーム長く効く。ガードゲージを15%使う（ゲージが0のときは出せない）。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>リポスト受け流し<small>同じ素早い受け流しから、リポストで反撃（60ダメージ・ダウン）。ガードゲージを15%使う。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>イージス<small>光の球が正面・背後・上からのすべての攻撃を4秒間止め、その中で自由に動き攻撃できる。ガードゲージの4割を使い、3回攻撃を受けると壊れ、アルドリック自身の攻撃がヒットしても（ガードされた場合は除く）消える（ダメージの4分の1は通る）。つかみは通る。パワーアップ中のガード回復はイージス中は止まる。発動は8Fと短い（その間に攻撃されるとカウンター）。ガードゲージが0のあいだは出せず、0になると回復まで15秒かかる。</small></td><td class="cmd">← ← + J</td></tr>
@@ -1712,12 +1712,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の技が出ている間に次のボタンを押す。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>聖なる突き<small>盾突き、盾殴り（11F・−4）、昇り斬り（−4）、振り下ろし大斬り（−6）、聖なる突き。最後は18F・ガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>天への昇り<small>17F・ガード−14・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>城壁崩し<small>盾で砕き、光の十字を残す大斬り。18F・ガード−18・ダウン。</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>聖なる突き<small>盾突き、盾殴り、昇り斬り、振り下ろし大斬り、聖なる突き。ヒットは8F・17F・27F・37F・57F。全体でガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>天への昇り<small>8F・ガード−10・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>城壁崩し<small>盾で砕き、光の十字を残す大斬り。8F・ガード−10・ダウン。</small></td><td class="cmd">U, K</td></tr>
           <tr><td>下段大斬り<small>下段。18F・ガード−16・打ち上げ。</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>盾引っかけ<small>下段。17F・ガード−14・ダウン。</small></td><td class="cmd">U, ↓ + K</td></tr>
-          <tr><td>下段斬り2／盾払い<small>下段。J、J（11F・−6）、K：盾払い 17F・ガード−16・ダウン。J、Kなら直接盾払い。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>下段斬り2／盾払い<small>下段。J、J（7F・−6）、K：盾払いは37Fでヒット、全体でガード−14・ダウン。J、KならJ1回のあと盾払い（25F・ガード−12）。</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具約30〜45）。超必殺技は単発395／245、コンボ中は約275／172。コンボ中の必殺技は0.5倍から0.2倍。体力は1000。</p>
@@ -1749,27 +1749,27 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Theme.</b> River spirit · teal and water blue. Signatures: the Whirlpool Spin that ends the five-hit string, the Geyser, and the High Tide that floods the whole stage.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Claw Jab<small>High. 15F · −3 guarded · +4 on hit. A skitter in, the claw jabbed out at head height.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Ankle Claw<small>Low. 16F · −6 guarded · +2 on hit. Crouched, the claw raked along their ankles.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Rending Claws<small>High. 20F · −10 guarded · knockdown. Both claws over his head, then crossed down in an X.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Beak Snap<span class="tg aa">Anti-air</span><small>High. 22F · −12 guarded · +1 on hit. The head drawn back, then the beak snapping out in a lunge. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Creek Jab<small>Low. 14F · −4 guarded · +3 on hit. A quick claw out of the crouch.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Belly Dive<small>Low. 15F · −5 guarded · +2 on hit. He dives in head first and slides along the floor, flat and low.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Surfacing Rake<small>Low. 19F · −16 guarded · launches. The claws brought up from the floor with a splash.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Shell Sweep<small>Low. 21F · −13 guarded · knockdown. The shell and tail swept along the floor.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Claw Jab<small>High. 6F · −5 guarded · +2 on hit. A skitter in, the claw jabbed out at head height.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Ankle Claw<small>Low. 5F · −6 guarded · +2 on hit. Crouched, the claw raked along their ankles.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Rending Claws<small>High. 9F · −12 guarded · knockdown. Both claws over his head, then crossed down in an X.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Beak Snap<span class="tg aa">Anti-air</span><small>High. 7F · −8 guarded · +4 on hit. The head drawn back, then the beak snapping out in a lunge. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Creek Jab<small>Low. 7F · −10 guarded · +3 on hit. A quick claw out of the crouch.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Belly Dive<small>Low. 8F · −12 guarded · +3 on hit. He dives in head first and slides along the floor, flat and low.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Surfacing Rake<small>Low. 11F · −16 guarded · launches. The claws brought up from the floor with a splash.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Shell Sweep<small>Low. 7F · −16 guarded · knockdown. The shell and tail swept along the floor.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Rake / Air Claw Drop / Air Rending Claws / Water Drop<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
-          <tr><td>Claw Plunge<small>High. Claws first, straight down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Shell Drop<small>High. The shell dropped on them from the air: a bounce, 70 damage. It always bounces, even deep in a combo.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Dish Throw<small>High. 18F · +5 guarded · +16 on hit. The dish on his head flies out spinning and comes back (he’s bald until it does). One hit; he is ahead after it, so a U follows.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Water Bubble<small>High. 22F to throw; a lobbed bubble that bursts on them about 50 frames later and leaves them dizzy and dripping (56F of stun on a hit). It lands long after he has recovered, so it has no guard number: it is a trap.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Claw Frenzy<small>High. 22F · −10 guarded · knockdown. He charges across the stage, armored, and rakes them down in a wild X (one hit).</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Water Cannon<small>High. 24F · −14 guarded · knockdown. A jet of water from his beak, across about two fifths of the stage.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Belly Slide<small>Low. 20F · −13 guarded · launches. He drops flat and slides in along the floor.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Pounce<span class="tg ovh">Mid</span><small>Mid. 28F · −15 guarded · bounces them. A leap like a wild animal, claws first.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Claw Plunge<small>Mid. Claws first, straight down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Shell Drop<small>Mid. The shell dropped on them from the air: a bounce, 70 damage. It always bounces, even deep in a combo.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Dish Throw<small>High. 14F · +5 guarded · +16 on hit. The dish on his head flies out spinning and comes back (he’s bald until it does). One hit; he is ahead after it, so a U follows.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Water Bubble<small>Mid. 22F to throw; a lobbed bubble that bursts on them about 50 frames later and leaves them dizzy and dripping (56F of stun on a hit). It lands long after he has recovered, so it has no guard number: it is a trap.</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Claw Frenzy<small>High. 14F · −12 guarded · knockdown. He charges across the stage, armored, and rakes them down in a wild X (one hit).</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Water Cannon<small>High. 14F · −21 guarded · knockdown. A jet of water from his beak, across about two fifths of the stage.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Belly Slide<small>Low. 18F · −8 guarded · launches. He drops flat and slides in along the floor.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Pounce<span class="tg ovh">Mid</span><small>Mid. 30F · −19 guarded · bounces them. A leap like a wild animal, claws first.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Shell Parry<small>A parry from the 4th frame for 14 frames: he curls into the shell. A blow from the front is caught and the shell bumps them away (50 damage, knockdown).</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Shell Spin Dash<small>Low. 40F · −13 guarded · 74, knockdown. He goes back into his shell, spinning upright like a top, then dashes in low. Do ← ← + I again while he is spinning (before the blow) for another spin dash — twice in a row at most, and the second has no armor. Press ↓ while it is going, before the blow comes out, to cancel it: he still spins back and goes forward, but nothing strikes, and he is back in neutral a moment later. Buttons pressed during it do nothing. Armored from the spin to the end of the blow: it takes a hit and keeps going. Landing on a counter or a punish (a blow that has just missed), it launches them for a juggle.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Shell Spin Dash<small>Low. 18F · −17 guarded · 74, knockdown. He goes back into his shell, spinning upright like a top, then dashes in low. Do ← ← + I again while he is spinning (before the blow) for another spin dash — twice in a row at most, and the second has no armor. Press ↓ while it is going, before the blow comes out, to cancel it: he still spins back and goes forward, but nothing strikes, and he is back in neutral a moment later. Buttons pressed during it do nothing. Armored from the spin to the end of the blow: it takes a hit and keeps going. Landing on a counter or a punish (a blow that has just missed), it launches them for a juggle.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Shell Guard<small>Turns his back and pulls into his shell: blows bounce off, projectiles fly straight back at whoever threw them, and Lyra’s magic and Jesse’s shots leave them stunned. If something hit the shell, he spins out of it: one hit, 56 damage, knockdown.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Geyser<small>Low. 24F · −15 guarded · launches. A ring marks where they stand on the 6th frame; the water bursts up there 18 frames later. Step out of it, or jump.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Geyser<small>Low. 18F · −19 guarded · launches. A ring marks where they stand on the 6th frame; the water bursts up there 18 frames later. Step out of it, or jump.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>High Tide (power-up, 1 bar)<small>A long, unguarded gathering (56F): a hit stops it. For 10 s the stage floods: he swims fast (1.5×) and can swim up and down, his guard meter fills quickly, and all his blows do 1.25× health damage (not more guard-meter damage). Whoever he fights wades: they walk and jump slower and are slow to start an attack. When he attacks from far away he swims in first, at a steady pace, and the blow comes out once he is near. His blows poison: 3 HP every half second while the tide lasts, never the last HP. His dashes run twice as fast during the tide. The tide goes out when it ends.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
@@ -1781,12 +1781,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is coming out. The next jab comes only after the one before it has recovered. Guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Whirlpool Spin<small>Claw Jab, Backhand Claw (15F · −4), Beak Peck (a high, −4), Tail Sweep (a low, −6), Whirlpool Spin. Last hit 22F · −18 guarded · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Rising Geyser<small>Claw Jab, … , Rising Geyser. 19F · −14 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>Shell Slam<small>The shell thrown into them. 21F · −18 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>Whirlpool Spin<small>Claw Jab, Backhand Claw, Beak Peck (a high), Tail Sweep (a low: guard it crouching), Whirlpool Spin. The hits land at 6F, 27F, 49F, 74F and 94F; −18 guarded in total · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>Rising Geyser<small>Claw Jab, … , Rising Geyser. 6F · −11 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Shell Slam<small>The shell thrown into them. 6F · −7 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
           <tr><td>Undertow Rake<small>Low. 19F · −16 guarded · launches.</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>Tail Trip<small>Low. 19F · −14 guarded · knockdown.</small></td><td class="cmd">U, ↓ + K</td></tr>
-          <tr><td>Ankle Claw 2 / Belly Trip<small>Low. J, J (15F · −6), then K: Belly Trip 20F · −16 guarded · knockdown. J, K goes straight to the trip.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Ankle Claw 2 / Belly Trip<small>Low. J, J (5F · −6), then K: Belly Trip lands at 50F; −14 guarded in total · knockdown. J, K goes to the trip after one J (trip at 24F, −12 guarded).</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots about 30–45). Supers: 395 / 245 alone, about 275 / 172 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
@@ -1810,27 +1810,27 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>テーマ。</b> 川の精霊・ティールと水色。決め手：5ヒット連携を締める渦潮スピン、間欠泉、そしてステージ全体を水没させる満ち潮。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>爪突き<small>上段。15F・ガード−3・ヒット+4。小走りで踏み込み、頭の高さに爪を突き出す。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>足元爪<small>下段。16F・ガード−6・ヒット+2。しゃがんで足首を爪でかく。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>引き裂き爪<small>上段。20F・ガード−10・ダウン。両の爪を頭上に振りかぶり、X字に振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>くちばし噛みつき<span class="tg aa">対空</span><small>上段。22F・ガード−12・ヒット+1。頭を引き、踏み込んでくちばしで噛みつく。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>小川の爪突き<small>下段。14F・ガード−4・ヒット+3。しゃがんだまま素早く爪を突き出す。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>腹ばいダイブ<small>下段。15F・ガード−5・ヒット+2。頭から飛び込み、平たく低く床を滑る。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>浮上かき<small>上段。19F・ガード−16・打ち上げ。水しぶきとともに床から爪を振り上げる。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>甲羅払い<small>下段。21F・ガード−13・ダウン。甲羅と尾で床をなぎ払う。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>爪突き<small>上段。6F・ガード−5・ヒット+2。小走りで踏み込み、頭の高さに爪を突き出す。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>足元爪<small>下段。5F・ガード−6・ヒット+2。しゃがんで足首を爪でかく。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>引き裂き爪<small>上段。9F・ガード−12・ダウン。両の爪を頭上に振りかぶり、X字に振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>くちばし噛みつき<span class="tg aa">対空</span><small>上段。7F・ガード−8・ヒット+4。頭を引き、踏み込んでくちばしで噛みつく。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>小川の爪突き<small>下段。7F・ガード−10・ヒット+3。しゃがんだまま素早く爪を突き出す。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>腹ばいダイブ<small>下段。8F・ガード−12・ヒット+3。頭から飛び込み、平たく低く床を滑る。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>浮上かき<small>下段。11F・ガード−16・打ち上げ。水しぶきとともに床から爪を振り上げる。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>甲羅払い<small>下段。7F・ガード−16・ダウン。甲羅と尾で床をなぎ払う。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中かき／空中爪落とし／空中引き裂き爪／水滴<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU / J / I / K</td></tr>
-          <tr><td>爪の急降下<small>上段。空中から爪を先に真下の相手へ：ダウン、70ダメージ。</small></td><td class="cmd">空中で→ → + I</td></tr>
-          <tr><td>甲羅落とし<small>上段。空中から甲羅を叩きつける：バウンド、70ダメージ。コンボ中でも必ずバウンドする。コンボ中でも必ずバウンドする。</small></td><td class="cmd">空中で← ← + K</td></tr>
-          <tr><td>皿投げ<small>上段。18F・ガード+5・ヒット+16。頭の皿が回転しながら飛んで戻ってくる（戻るまでは皿なし）。ヒットは1回。当たるとこちらが有利なのでUが続く。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>水玉<small>上段。投げるまで22F。放物線を描く水泡が約50フレーム後に弾け、相手を濡らして目を回す（ヒット時56Fの気絶）。着弾はカッパが動けるようになったずっと後なのでガード硬直差はなし：罠として使う。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>狂乱の爪<small>上段。22F・ガード−10・ダウン。アーマー付きで画面を駆け抜け、荒々しいX字の爪で叩き伏せる（1ヒット）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>水鉄砲<small>上段。24F・ガード−14・ダウン。くちばしから放つ水流が画面の約5分の2を貫く。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>腹ばいスライド<small>下段。20F・ガード−13・打ち上げ。平たく伏せて床を滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>飛びかかり<span class="tg ovh">中段</span><small>中段。28F・ガード−15・バウンド。野獣のように爪を先に飛びかかる。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>爪の急降下<small>中段。空中から爪を先に真下の相手へ：ダウン、70ダメージ。</small></td><td class="cmd">空中で→ → + I</td></tr>
+          <tr><td>甲羅落とし<small>中段。空中から甲羅を叩きつける：バウンド、70ダメージ。コンボ中でも必ずバウンドする。コンボ中でも必ずバウンドする。</small></td><td class="cmd">空中で← ← + K</td></tr>
+          <tr><td>皿投げ<small>上段。14F・ガード+5・ヒット+16。頭の皿が回転しながら飛んで戻ってくる（戻るまでは皿なし）。ヒットは1回。当たるとこちらが有利なのでUが続く。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>水玉<small>中段。投げるまで22F。放物線を描く水泡が約50フレーム後に弾け、相手を濡らして目を回す（ヒット時56Fの気絶）。着弾はカッパが動けるようになったずっと後なのでガード硬直差はなし：罠として使う。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>狂乱の爪<small>上段。14F・ガード−12・ダウン。アーマー付きで画面を駆け抜け、荒々しいX字の爪で叩き伏せる（1ヒット）。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>水鉄砲<small>上段。14F・ガード−21・ダウン。くちばしから放つ水流が画面の約5分の2を貫く。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>腹ばいスライド<small>下段。18F・ガード−8・打ち上げ。平たく伏せて床を滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>飛びかかり<span class="tg ovh">中段</span><small>中段。30F・ガード−19・バウンド。野獣のように爪を先に飛びかかる。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>甲羅受け流し<small>5フレ目から14フレームの受け流し：甲羅に丸まる。正面の攻撃を受けると甲羅で突き飛ばす（50ダメージ・ダウン）。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>甲羅スピンダッシュ<small>下段。40F・ガード−13・74・ダウン。甲羅に入って、立ったまま独楽のように回りながら後ろへ下がり、低く突っ込む。回っている間（攻撃が出る前）に←←+Iをもう一度入れるとスピンダッシュをやり直せる（連続2回まで。2回目はアーマーなし）。出ている間（攻撃が出る前）に↓を押すとキャンセル：回って前に進むが攻撃は出ず、すぐに立ち状態に戻る。途中でボタンを押しても何も起きない。回り始めから攻撃が当たるまでアーマー付き：攻撃を受けても止まらない。カウンターや確定反撃（空振りした相手）に当たると打ち上げて追撃へ。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>甲羅スピンダッシュ<small>下段。18F・ガード−17・74・ダウン。甲羅に入って、立ったまま独楽のように回りながら後ろへ下がり、低く突っ込む。回っている間（攻撃が出る前）に←←+Iをもう一度入れるとスピンダッシュをやり直せる（連続2回まで。2回目はアーマーなし）。出ている間（攻撃が出る前）に↓を押すとキャンセル：回って前に進むが攻撃は出ず、すぐに立ち状態に戻る。途中でボタンを押しても何も起きない。回り始めから攻撃が当たるまでアーマー付き：攻撃を受けても止まらない。カウンターや確定反撃（空振りした相手）に当たると打ち上げて追撃へ。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>甲羅ガード<small>背を向けて甲羅に引っ込む：攻撃は弾かれ、飛び道具は撃った相手へそのまま跳ね返り、ライラの魔法やジェシーの弾は相手を気絶させる。甲羅に何か当たると回転して飛び出す：1ヒット、56ダメージ、ダウン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>間欠泉<small>下段。24F・ガード−15・打ち上げ。6フレ目に相手の足元に輪が現れ、18フレーム後にそこへ水が噴き上がる。動くかジャンプでかわせる。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>間欠泉<small>下段。18F・ガード−19・打ち上げ。6フレ目に相手の足元に輪が現れ、18フレーム後にそこへ水が噴き上がる。動くかジャンプでかわせる。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>満ち潮（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）。10秒間ステージが水没する：カッパは速く泳ぎ（1.5倍）、上下にも泳げ、ガードゲージが素早く回復し、全ての攻撃が1.25倍のダメージ（ガードゲージへのダメージは変わらない）。相手は水に足を取られ、歩きもジャンプも遅くなり、攻撃の出も遅くなる。遠くから攻撃すると、まず一定の速さで泳いで近づき、近づいたところで技が出る。攻撃は毒を与える：潮が続く間0.5秒ごとに3ダメージ、HPは1より減らない。潮の間、ダッシュ技は2倍の速さになる。終わると潮が引く。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。駆け寄って掴み、投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
@@ -1842,12 +1842,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の技が出ている間に次のボタンを押す。次のジャブは前のジャブの硬直が終わってから出る。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>渦潮スピン<small>爪突き、裏爪（15F・−4）、くちばし突き（上段・−4）、尾払い（下段・−6）、渦潮スピン。最後は22F・ガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>昇る間欠泉<small>19F・ガード−14・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>甲羅叩き<small>甲羅をぶつける。21F・ガード−18・ダウン。</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>渦潮スピン<small>爪突き、裏爪、くちばし突き（上段）、尾払い（下段：しゃがみガード）、渦潮スピン。ヒットは6F・27F・49F・74F・94F。全体でガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>昇る間欠泉<small>6F・ガード−11・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>甲羅叩き<small>甲羅をぶつける。6F・ガード−7・ダウン。</small></td><td class="cmd">U, K</td></tr>
           <tr><td>底流の爪<small>下段。19F・ガード−16・打ち上げ。</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>尾足払い<small>下段。19F・ガード−14・ダウン。</small></td><td class="cmd">U, ↓ + K</td></tr>
-          <tr><td>足元爪2／腹足払い<small>下段。J、J（15F・−6）、K：腹足払い 20F・ガード−16・ダウン。J、Kなら直接足払い。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>足元爪2／腹足払い<small>下段。J、J（5F・−6）、K：腹足払いは50Fでヒット、全体でガード−14・ダウン。J、KならJ1回のあと足払い（24F・ガード−12）。</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具約30〜45）。超必殺技は単発395／245、コンボ中は約275／172。コンボ中の必殺技は0.5倍から0.2倍。体力は1000。</p>
@@ -1882,25 +1882,25 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Theme.</b> Desert sundown · amber and dust. A drifter who never draws second. Signatures: U, U, K Hammer Fan Finale (a gun twirl, then three fanned shots); I Ricochet Launcher (a shot off the floor lifts them; after U, U it only knocks back).</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Hip Shot<small>High, 17F, guard −3, hit +4, 29. A quick shot from the hip as he steps back. Reaches about a third of the stage. Cancels into a technique on a hit or a guard.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Shin Shot<small>Low, 18F, guard −6, hit +2, 41. Slides in and shoots at their shins.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Twin Shot<small>High, 19F, guard −10, hit +1, 60 (two shots). Plants his feet and fires both guns; hits a crouching fighter too.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Heavy Shot<small>High, 23F, guard −16, 80, knocks down. One big shot with a hard recoil.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Snap Shot<small>Low, 15F, guard −2, hit +4, 24, short range. A crouching quick draw — his fastest button.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Crouch Shot<small>Low, 18F, guard −5, hit +3, 37. Slides low and shoots at the shin.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Sky Shot<small>Low, 20F, guard −14, 75, launches. Fires at the floor in front of him: the bullet ricochets up off it and lifts them (out to six tenths of the stage). Starts a juggle.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Ground Shot<small>Low, 18F, guard −12, 66, knocks down. Slides in and fires flat along the floor.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Hip Shot<small>High, 8F, guard −9, hit +2, 29. A quick shot from the hip as he steps back. Reaches about a third of the stage. Cancels into a technique on a hit or a guard.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Shin Shot<small>Low, 7F, guard −11, hit +2, 41. Slides in and shoots at their shins.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Twin Shot<small>High, 11F, guard −14, hit +2, 60 (two shots). Plants his feet and fires both guns; hits a crouching fighter too.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Heavy Shot<small>High, 9F, guard −8, 80, knocks down. One big shot with a hard recoil.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Snap Shot<small>Low, 9F, guard −11, hit +2, 24, short range. A crouching quick draw — his fastest button.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Crouch Shot<small>Low, 10F, guard −12, hit +3, 37. Slides low and shoots at the shin.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Sky Shot<small>Low, 13F, guard −17, 75, launches. Fires at the floor in front of him: the bullet ricochets up off it and lifts them (out to six tenths of the stage). Starts a juggle.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Ground Shot<small>Low, 9F, guard −18, 66, knocks down. Slides in and fires flat along the floor.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air shots<small>In the air J and K shoot down at an angle; U and I are the quick ones. Half damage (15–18). The bullets fly out in front of her at a shallow angle (steep only when they are right under her) and reach about 260 px. Air K fires two shots one after the other; air I fires both at once.</small></td><td class="cmd">in the air</td></tr>
-          <tr><td>Fan the Hammer<small>High, 17F, guard −10, hit +3, 67. He slaps the hammer with his other hand, three tracers fanned: one wide hit. Cancels into a super on a hit.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Quick Draw<small>High, 11F, guard −5, hit +5, 42. His fastest technique: one lightning-fast shot as he slides in; a little safer than most. (The held Dead-Eye Shot is gone: Dead-Eye is now the power-up.)</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Roll Shot<small>High, 19F, guard −12, hit +2, 70. Slides in low along the floor (most high attacks pass over him), then springs up and fires.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Jump Shot<small>High, 17F, guard −12, hit +2, 76. Leaps high (230) and fires down on them from the top. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Dynamite<span class="tg ovh">Mid</span><small>Mid, 15F, 65, launches. A lit stick lobbed at them; it explodes where it lands and blows them into the air. It lands long after he has recovered, so it has no guard disadvantage: a trap, not a pressure move.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Make ’em Dance<small>Low, 18F, guard −14, 30. Shots kick up the dust at their boots; the last one hits and leaves them dancing on the spot (stunned).</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Backflip Shot<span class="tg aa">Anti-air</span><small>High, 16F, guard −6, hit +2, 40. Flips high into the air (190) and shoots down on them from the top. Anti-air: it has armor against jump attacks and overheads, so it wins against them. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Fan the Hammer<small>High, 17F, guard −12, hit +3, 67. He slaps the hammer with his other hand, three tracers fanned: one wide hit. Cancels into a super on a hit.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Quick Draw<small>High, 12F, guard −23, hit +5, 42. His fastest technique: one lightning-fast shot as he slides in; a little safer than most. (The held Dead-Eye Shot is gone: Dead-Eye is now the power-up.)</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Roll Shot<small>High, 19F, guard −8, hit +4, 70. Slides in low along the floor (most high attacks pass over him), then springs up and fires.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Jump Shot<small>High, 19F, guard −12, hit +2, 76. Leaps high (230) and fires down on them from the top. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Dynamite<span class="tg ovh">Mid</span><small>Mid, 17F, 65, launches. A lit stick lobbed at them; it explodes where it lands and blows them into the air. It lands long after he has recovered, so it has no guard disadvantage: a trap, not a pressure move.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Make ’em Dance<small>Low, 18F, guard −19, 30. Shots kick up the dust at their boots; the last one hits and leaves them dancing on the spot (stunned).</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Backflip Shot<span class="tg aa">Anti-air</span><small>High, 18F, guard −19, hit +2, 40. Flips high into the air (190) and shoots down on them from the top. Anti-air: it has armor against jump attacks and mids from above, so it wins against them. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Showdown<small>Waits with his hands on the holsters. Attack him from the front and he draws first: Draw!, 60, lifts them into a juggle.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>Bank Shot<small>High, 13F, guard −8, hit +2, 57. Fires at the floor in front: the bullet bounces up into them.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Double Heavy Shot<small>High, 23F, guard −20, 85, knocks down. Both guns raised, one huge shot. Slow to come out and very slow to recover.</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Bank Shot<small>High, 14F, guard −15, hit +2, 57. Fires at the floor in front: the bullet bounces up into them.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Double Heavy Shot<small>High, 23F, guard −15, 85, knocks down. Both guns raised, one huge shot. Slow to come out and very slow to recover.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Rain of Lead (in the air)<small>In the air, both guns pointed straight down and a heavy blast fired onto them, from any distance: a knockdown for 70 damage.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Ricochet Dive (in the air)<small>In the air, a flip and a shot that bounces off the floor under them: a bounce for 70 damage.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Dead-Eye (power-up)<small>1 bar. A long gathering — 56 frames, not invincible, a hit cancels it — one gun to the sky, the other on them, and a golden sight closes on them. For 10 seconds every draw is 3 frames quicker, every bullet flies 35% faster, and every blow does 1.25× health damage (not more guard-meter damage).</small></td><td class="cmd">Punch + Kick</td></tr>
@@ -1935,25 +1935,25 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>テーマ.</b> 砂漠の夕日・琥珀と砂ぼこり。決して後れを取らない流れ者。決め技：U、U、K「ファニング・フィナーレ」（銃を回して3連射）／U、U、I「跳弾打ち上げ」（床で跳ねた弾が浮かせる）。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>腰だめ撃ち<small>上段、発生17F、ガード−3、ヒット+4、29。下がりながら腰から素早く一発。画面の約3分の1まで届く。ヒット・ガード時に必殺技へキャンセルできる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>すね撃ち<small>下段、発生18F、ガード−6、ヒット+2、41。滑り込んですねを撃つ。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>二丁撃ち<small>上段、発生19F、ガード−10、ヒット+1、60（2発）。足を踏ん張って両方の銃を撃つ。しゃがみにも当たる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>ヘビーショット<small>上段、発生23F、ガード−16、80、ダウン。反動の大きい一発。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>スナップショット<small>下段、発生15F、ガード−2、ヒット+4、24、射程は短い。しゃがんだままの早撃ち：一番速いボタン。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>しゃがみ撃ち<small>下段、発生18F、ガード−5、ヒット+3、37。低く滑ってすねを撃つ。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>スカイショット<small>下段、発生20F、ガード−14、75、打ち上げ。目の前の床を撃ち、跳ね上がった弾が相手を持ち上げる（画面の6割まで）。追撃の起点。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>地面撃ち<small>下段、発生18F、ガード−12、66、ダウン。滑り込んで床すれすれに撃つ。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>腰だめ撃ち<small>上段、発生8F、ガード−9、ヒット+2、29。下がりながら腰から素早く一発。画面の約3分の1まで届く。ヒット・ガード時に必殺技へキャンセルできる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>すね撃ち<small>下段、発生7F、ガード−11、ヒット+2、41。滑り込んですねを撃つ。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>二丁撃ち<small>上段、発生11F、ガード−14、ヒット+2、60（2発）。足を踏ん張って両方の銃を撃つ。しゃがみにも当たる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>ヘビーショット<small>上段、発生9F、ガード−8、80、ダウン。反動の大きい一発。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>スナップショット<small>下段、発生9F、ガード−11、ヒット+2、24、射程は短い。しゃがんだままの早撃ち：一番速いボタン。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>しゃがみ撃ち<small>下段、発生10F、ガード−12、ヒット+3、37。低く滑ってすねを撃つ。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>スカイショット<small>下段、発生13F、ガード−17、75、打ち上げ。目の前の床を撃ち、跳ね上がった弾が相手を持ち上げる（画面の6割まで）。追撃の起点。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>地面撃ち<small>下段、発生9F、ガード−18、66、ダウン。滑り込んで床すれすれに撃つ。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中射撃<small>空中のJ・Kは斜め下へ撃つ。U・Iは素早い射撃。ダメージは半分（15〜18）。弾は前方へ浅い角度で飛び（真下の相手にだけ急角度）、射程は約260px。空中Kは2発を1発ずつ、空中Iは2発同時に撃つ。</small></td><td class="cmd">空中</td></tr>
-          <tr><td>ファニング<small>上段、発生17F、ガード−10、ヒット+3、67。もう一方の手でハンマーを叩き、三本の光跡が扇状に走るが当たりは広い一つ。ヒット時にスーパーへキャンセルできる。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>早撃ち<small>上段、発生11F、ガード−5、ヒット+5、42。一番速い必殺技：滑り込みながら稲妻の一発。反撃されにくい。（溜め撃ちのデッドアイショットは廃止、デッドアイはパワーアップになった。）</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>ロールショット<small>上段、発生19F、ガード−12、ヒット+2、70。床を低く滑って（上段はほぼ頭上を通る）跳ね起きて撃つ。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ジャンプショット<small>上段、発生17F、ガード−12、ヒット+2、76。高く（230）前へ跳んで頂点から真下に撃ち込む。空中にいる間にボタンを押すと、そのまま空中攻撃・空中技へつながる。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>ダイナマイト<span class="tg ovh">中段</span><small>中段、発生15F、65、打ち上げ。火のついた棒を投げる。落ちた場所で爆発して相手を宙に吹き飛ばす。爆発は硬直が終わったあとなのでガード不利はない：圧力ではなく置き技。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>踊れ！<small>下段、発生18F、ガード−14、30。足元の砂ぼこりが跳ね、最後の一発が当たると相手はその場で踊る（気絶）。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>バク転ショット<span class="tg aa">対空</span><small>上段、発生16F、ガード−6、ヒット+2、40。後ろへ宙返りしながら撃つ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>ファニング<small>上段、発生17F、ガード−12、ヒット+3、67。もう一方の手でハンマーを叩き、三本の光跡が扇状に走るが当たりは広い一つ。ヒット時にスーパーへキャンセルできる。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>早撃ち<small>上段、発生12F、ガード−23、ヒット+5、42。一番速い必殺技：滑り込みながら稲妻の一発。反撃されにくい。（溜め撃ちのデッドアイショットは廃止、デッドアイはパワーアップになった。）</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>ロールショット<small>上段、発生19F、ガード−8、ヒット+4、70。床を低く滑って（上段はほぼ頭上を通る）跳ね起きて撃つ。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>ジャンプショット<small>上段、発生19F、ガード−12、ヒット+2、76。高く（230）前へ跳んで頂点から真下に撃ち込む。空中にいる間にボタンを押すと、そのまま空中攻撃・空中技へつながる。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ダイナマイト<span class="tg ovh">中段</span><small>中段、発生17F、65、打ち上げ。火のついた棒を投げる。落ちた場所で爆発して相手を宙に吹き飛ばす。爆発は硬直が終わったあとなのでガード不利はない：圧力ではなく置き技。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>踊れ！<small>下段、発生18F、ガード−19、30。足元の砂ぼこりが跳ね、最後の一発が当たると相手はその場で踊る（気絶）。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>バク転ショット<span class="tg aa">対空</span><small>上段、発生18F、ガード−19、ヒット+2、40。後ろへ宙返りしながら撃つ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>決闘<small>ホルスターに手を添えて待つ。正面から攻撃されると先に抜く：抜き撃ち！60、打ち上げて追撃へ。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>バンクショット<small>上段、発生13F、ガード−8、ヒット+2、57。目の前の床を撃ち、跳ねた弾が相手に当たる。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ダブルヘビーショット<small>上段、発生23F、ガード−20、85、ダウン。両方の銃を構えて巨大な一発。発生も硬直もとても遅い。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>バンクショット<small>上段、発生14F、ガード−15、ヒット+2、57。目の前の床を撃ち、跳ねた弾が相手に当たる。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>ダブルヘビーショット<small>上段、発生23F、ガード−15、85、ダウン。両方の銃を構えて巨大な一発。発生も硬直もとても遅い。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>鉛の雨（空中）<small>空中で両方の銃を真下に向け、相手に重い一撃を撃ち込む。どの距離でも届き、ダウン、70ダメージ。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>跳弾ダイブ（空中）<small>空中で宙返りして撃ち、床で跳ね返った弾が相手を打つ。バウンド、70ダメージ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>デッドアイ（パワーアップ）<small>ゲージ1本。長い溜め（56F、無敵なし、被弾で中断）で片方の銃を空へ、もう一方を相手へ向け、金色の照準が絞られる。10秒間、抜く速さが3F速くなり、弾速が35%上がり、すべての攻撃のダメージが1.25倍（ガードゲージへのダメージは変わらない）。</small></td><td class="cmd">パンチ + キック</td></tr>
@@ -1995,26 +1995,26 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Pace.</b> Light normals come out in 14–16 frames, heavy ones in 19–21; a jab of a string comes only after the one before it has recovered, so strings are steady, not a flurry.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Business Card Jab<small>High. 15F · −3 guarded · +4 on hit. A business card held out at their face as he scurries in, papers fluttering.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Shin Kick<small>Low. 16F · −6 guarded · +2 on hit. A kick at the shin.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Briefcase Swing<small>High. 20F · −10 guarded · knockdown. The briefcase over his shoulder, then down through them.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Rush Shove<small>High. 21F · −12 guarded · +1 on hit. A lunging shove with both hands.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Pen Stab<small>High. 14F · −2 guarded · +4 on hit. A pen stabbed out from a crouch.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Stapler Smack<small>Low. 15F · −5 guarded · +3 on hit. The stapler smacked at the shin.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Overtime Uppercut<small>High. 19F · −16 guarded · launches. A fist from the floor, for a promotion.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Briefcase Trip<small>Low. 20F · −13 guarded · knockdown. The briefcase swept along the floor at their feet.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Business Card Jab<small>High. 7F · −5 guarded · +2 on hit. A business card held out at their face as he scurries in, papers fluttering.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Shin Kick<small>Low. 6F · −6 guarded · +2 on hit. A kick at the shin.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Briefcase Swing<small>High. 10F · −12 guarded · knockdown. The briefcase over his shoulder, then down through them.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Rush Shove<small>High. 8F · −8 guarded · +4 on hit. A lunging shove with both hands.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Pen Stab<small>High. 8F · −10 guarded · +3 on hit. A pen stabbed out from a crouch.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Stapler Smack<small>Low. 9F · −12 guarded · +3 on hit. The stapler smacked at the shin.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Overtime Uppercut<small>High. 12F · −16 guarded · launches. A fist from the floor, for a promotion.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Briefcase Trip<small>Low. 8F · −16 guarded · knockdown. The briefcase swept along the floor at their feet.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Card Flick / Air Knee / Air Briefcase Drop / Air Heel Kick<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
-          <tr><td>Briefcase Meteor<small>High. The briefcase driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Express Dive<small>High. A diving kick from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Business Card<small>High. 16F · +6 guarded · +10 on hit. A business card flung flat across the stage; long hit-stun and guard-stun, so he is ahead after it. 32.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Stapler Toss<small>High. 22F · +8 guarded · +12 on hit. The office stapler lobbed in an arc. 46.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Paper Cut Dash<small>High. 22F · −10 guarded · knockdown. A crouched run across the stage, a sheet of paper held out like a blade.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Briefcase Smash<small>High, mid. 28F · −14 guarded · launches. A desperate leap, the briefcase brought down.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Wet Floor Slide<small>Low. 24F · −13 guarded · bounces them. He sets down a sign and slips past it, feet first.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Rush Hour Kick<small>High. 26F · −15 guarded · knockdown. "I'm late!" A sprint and a flying kick.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Briefcase Meteor<small>Mid. The briefcase driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Express Dive<small>Mid. A diving kick from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Business Card<small>High. 13F · +6 guarded · +4 on hit. A business card flung flat across the stage; long hit-stun and guard-stun, so he is ahead after it. 32.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Stapler Toss<small>High. 17F · +8 guarded · +12 on hit. The office stapler lobbed in an arc. 46.</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Paper Cut Dash<small>High. 10F · −19 guarded · knockdown. A crouched run across the stage, a sheet of paper held out like a blade.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Briefcase Smash<small>Mid, mid. 26F · −21 guarded · launches. A desperate leap, the briefcase brought down.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Wet Floor Slide<small>Low. 24F · −21 guarded · bounces them. He sets down a sign and slips past it, feet first.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Rush Hour Kick<small>Mid. 26F · −19 guarded · knockdown. "I'm late!" A sprint and a flying kick.</small></td><td class="cmd">→ → + K</td></tr>
           <tr class="super"><td>Angel Possession (1 bar)<small>The little angel rises off his shoulder, grows behind him and steps into him (an instant call, 1 bar; MP 100; 6 s cooldown). For 10 s: his guard meter refills fast, guarding costs half, the damage of the blow that hit him last can be won back (it flows back after a moment; the next hit replaces what was left to recover), he takes 15% less (and deals 10% less) — and his commands change: → → + U Divine Jab, → → + I Halo Fist, → → + J Angel Glide, → → + K Holy Ascension, ← ← + U Blessing, ← ← + I Holy Ward, ← ← + J Heaven’s Gaze; ← ← + K calls the devil instead. His heavy punch is the Holy Palm.</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>Devil Possession (1 bar)<small>The little devil rises off his shoulder, grows behind him and steps into him (an instant call, 1 bar; MP 100; 6 s cooldown). For 10 s: every blow does 30% more and is 2 frames less punishable on guard, but he takes 15% more — and his commands change: → → + U Beast Lunge, → → + I Savage Maul, → → + J Tail Lash, → → + K Tail Hook, ← ← + U Beckon, ← ← + J Tail Whip, ← ← + K Soul Drain; ← ← + I calls the angel instead. His heavy punch is the Hellclaw.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>Dogeza Uppercut<small>High. 22F · −14 guarded · launches. He dashes in bowed low in a full apology... then springs up with an uppercut.</small></td><td class="cmd">← → + K</td></tr>
+          <tr><td>Dogeza Uppercut<small>High. 22F · −23 guarded · launches. He dashes in bowed low in a full apology... then springs up with an uppercut.</small></td><td class="cmd">← → + K</td></tr>
           <tr class="super"><td>Overtime (power-up, 1 bar)<small>A long, unguarded gathering (56F): a can of coffee, a hit stops it. For 10 s he has a contract with both: the angel mends him (his guard meter refills fast, each guarded hit costs him half as much, and the damage of the blow that hit him last flows back; the next hit replaces it). He is his normal self again (a possession ends the moment it starts, and cannot be called while it lasts) wearing the halo, wings, horns and tail of both. While it lasts ← ← + I is the angel’s Halo Burst (launches) and ← ← + K the devil’s Hell Claw (knocks down): attacks, not possession calls and the devil drives every blow (2 frames less punishable on guard, and all his blows do 1.25× damage; the guard meter is not changed). A halo shows over his head, hellfire at his feet.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Drops the briefcase, rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
@@ -2027,9 +2027,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>Panic Shove<small>Business Card Jab, Necktie Flick (15F · −4), Briefcase Bump (−4), Hip Check (−6), Panic Shove. Last hit 20F · −18 guarded · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Promotion Uppercut<small>Business Card Jab, … , Promotion Uppercut. 19F · −14 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>Deadline Dash<small>A sprinting shove, papers flying. 22F · −18 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
-          <tr><td>Heel Stomp / Briefcase Sweep<small>Low. J, J (14F · −6), then K: Briefcase Sweep 20F · −16 guarded · knockdown. J, K goes straight to the sweep.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Promotion Uppercut<small>Business Card Jab, … , Promotion Uppercut. 7F · −10 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Deadline Dash<small>A sprinting shove, papers flying. 7F · −10 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>Heel Stomp / Briefcase Sweep<small>Low. J, J (6F · −6), then K: Briefcase Sweep lands at 52F; −14 guarded in total · knockdown. J, K goes to the sweep after one J (sweep at 25F, −12 guarded).</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots 32 and 46). Supers: 395 / 245 alone, about 180 / 112 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
@@ -2056,26 +2056,26 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>テンポ。</b> 弱攻撃の発生は14〜16フレーム、強攻撃は19〜21フレーム。連携の弱攻撃は前の一撃の硬直が終わってから出るので、乱打ではなく落ち着いた連携になる。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>名刺ジャブ<small>上段。15F・ガード−3・ヒット+4。名刺を相手の顔の前に差し出しながらちょこちょこ踏み込む。書類が舞う。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>すね蹴り<small>下段。16F・ガード−6・ヒット+2。すねへの蹴り。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>カバン振り<small>上段。20F・ガード−10・ダウン。肩越しに構えたカバンを振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>体当たりプッシュ<small>上段。21F・ガード−12・ヒット+1。両手で突き飛ばす踏み込みの押し。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>ペン突き<small>上段。14F・ガード−2・ヒット+4。しゃがんだまま突き出すペン。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>ホッチキス殴り<small>下段。15F・ガード−5・ヒット+3。すねへのホッチキス。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>残業アッパー<small>上段。19F・ガード−16・打ち上げ。昇進をかけて床から振り上げる拳。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>カバン足引っかけ<small>下段。20F・ガード−13・ダウン。床を這うように払うカバン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>名刺ジャブ<small>上段。7F・ガード−5・ヒット+2。名刺を相手の顔の前に差し出しながらちょこちょこ踏み込む。書類が舞う。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>すね蹴り<small>下段。6F・ガード−6・ヒット+2。すねへの蹴り。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>カバン振り<small>上段。10F・ガード−12・ダウン。肩越しに構えたカバンを振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>体当たりプッシュ<small>上段。8F・ガード−8・ヒット+4。両手で突き飛ばす踏み込みの押し。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>ペン突き<small>上段。8F・ガード−10・ヒット+3。しゃがんだまま突き出すペン。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>ホッチキス殴り<small>下段。9F・ガード−12・ヒット+3。すねへのホッチキス。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>残業アッパー<small>上段。12F・ガード−16・打ち上げ。昇進をかけて床から振り上げる拳。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>カバン足引っかけ<small>下段。8F・ガード−16・ダウン。床を這うように払うカバン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中名刺弾き／空中膝／空中カバン落とし／空中かかと蹴り<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
-          <tr><td>カバン流星<small>上段。空中からカバンを突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
-          <tr><td>急行ダイブ<small>上段。空中からの急降下キック：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
-          <tr><td>名刺手裏剣<small>上段。16F・ガード+6・ヒット+10。名刺が画面を真っ直ぐ飛ぶ。のけぞり・ガード硬直が長く、当たったあとは田中が有利。32。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ホッチキス投げ<small>上段。22F・ガード+8・ヒット+12。オフィスのホッチキスを山なりに投げる。46。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>ペーパーカットダッシュ<small>上段。22F・ガード−10・ダウン。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>カバン叩き<small>上段（頭上から）。28F・ガード−14・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>濡れた床スライド<small>下段。24F・ガード−13・バウンド。看板を置いて、そのまま足から滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ラッシュアワーキック<small>上段。26F・ガード−15・ダウン。「遅刻だ！」全力疾走からの飛び蹴り。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>カバン流星<small>中段。空中からカバンを突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
+          <tr><td>急行ダイブ<small>中段。空中からの急降下キック：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
+          <tr><td>名刺手裏剣<small>上段。13F・ガード+6・ヒット+4。名刺が画面を真っ直ぐ飛ぶ。のけぞり・ガード硬直が長く、当たったあとは田中が有利。32。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>ホッチキス投げ<small>上段。17F・ガード+8・ヒット+12。オフィスのホッチキスを山なりに投げる。46。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>ペーパーカットダッシュ<small>上段。10F・ガード−19・ダウン。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>カバン叩き<small>中段（頭上から）。26F・ガード−21・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>濡れた床スライド<small>下段。24F・ガード−21・バウンド。看板を置いて、そのまま足から滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>ラッシュアワーキック<small>中段。26F・ガード−19・ダウン。「遅刻だ！」全力疾走からの飛び蹴り。</small></td><td class="cmd">→ → + K</td></tr>
           <tr class="super"><td>天使憑依（1ゲージ）<small>肩の小さな天使が舞い上がり、背後で大きくなって彼に入り込む（ほぼ即時の呼び出し、1ゲージ、MP100、クールダウン6秒）。10秒間：ガードゲージが素早く回復し、ガードで減る量は半分、最後に受けた攻撃のダメージは取り戻せる（少しして戻ってくる。次に被弾すると、残りは最新の一撃の分に置き換わる）。受けるダメージが15%減る（与えるダメージも10%減）。さらに技が入れ替わる：→→+U 神聖ジャブ、→→+I 光輪拳、→→+J 天使の滑空、→→+K 聖なる上昇、←←+U 祝福、←←+I 聖なる結界、←←+J 天の眼差し。←←+Kで代わりに悪魔を呼ぶ。強パンチは聖掌。</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>悪魔憑依（1ゲージ）<small>肩の小さな悪魔が舞い上がり、背後で大きくなって彼に入り込む（ほぼ即時の呼び出し、1ゲージ、MP100、クールダウン6秒）。10秒間：攻撃のダメージが30%増え、ガードされても2フレ有利になるが、受けるダメージが15%増える。さらに技が入れ替わる：→→+U 獣の突進、→→+I 蛮爪、→→+J 尾の連打、→→+K 尾の鉤打ち、←←+U 手招き、←←+J 尾の鞭、←←+K 魂吸い。←←+Iで代わりに天使を呼ぶ。強パンチは地獄爪。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>土下座アッパー<small>上段。22F・ガード−14・打ち上げ。深々と頭を下げたまま駆け寄り…跳ね起きてアッパー。</small></td><td class="cmd">← → + K</td></tr>
+          <tr><td>土下座アッパー<small>上段。22F・ガード−23・打ち上げ。深々と頭を下げたまま駆け寄り…跳ね起きてアッパー。</small></td><td class="cmd">← → + K</td></tr>
           <tr class="super"><td>残業（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）：缶コーヒーをあおる。10秒間、二人と契約する：天使が彼を癒し（ガードゲージが素早く回復、ガードの消耗は半分、最後に受けた攻撃のダメージが戻ってくる。次の被弾で最新の分に置き換わる）。通常の姿に戻り（憑依は強制終了、継続中は呼べない）、天使と悪魔の輪・翼・角・尻尾を両方まとう。継続中は←←+Iが天使の光輪破（打ち上げ）、←←+Kが悪魔の地獄爪（ダウン）になり、憑依ではなく攻撃として使える、悪魔が全ての攻撃を後押しする（技はガードされても2フレーム軽くなり、全ての攻撃が1.25倍のダメージ。ガードゲージは変わらない）。頭上に光の輪、足元に地獄の炎。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。カバンを放り出して駆け寄り、掴んで投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
@@ -2088,9 +2088,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>慌てた突き飛ばし<small>名刺ジャブ、ネクタイ払い（15F・−4）、カバン押し（−4）、ヒップチェック（−6）、慌てた突き飛ばし。最後は20F・ガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>昇進アッパー<small>名刺ジャブ、…、昇進アッパー。19F・ガード−14・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>締め切りダッシュ<small>全力疾走の突き飛ばし、書類が舞う。22F・ガード−18・ダウン。</small></td><td class="cmd">U, K</td></tr>
-          <tr><td>かかと踏み／カバン足払い<small>下段。J、J（14F・−6）、K：カバン足払い 20F・ガード−16・ダウン。J、Kなら直接足払い。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>昇進アッパー<small>名刺ジャブ、…、昇進アッパー。7F・ガード−10・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>締め切りダッシュ<small>全力疾走の突き飛ばし、書類が舞う。7F・ガード−10・ダウン。</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>かかと踏み／カバン足払い<small>下段。J、J（6F・−6）、K：カバン足払いは52Fでヒット、全体でガード−14・ダウン。J、KならJ1回のあと足払い（25F・ガード−12）。</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具32と46）。超必殺技は単発395／245、コンボ中は約180／112。コンボ中の必殺技は0.5倍から0.2倍。HPは1000。</p>
@@ -2140,7 +2140,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Great Stone <small>High. One huge, slow stone that takes over half a full guard (a second one breaks it) and knocks them down; he's free the moment it's thrown, plus on guard. (K no longer charges.)</small></td><td class="cmd">← → + K</td></tr>
           <tr><td>Crouching Stone <small>Thrown from a crouch at chest height: a top (stand to guard).</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Crouching Golem Backhand <small>↓ + K: he stays crouched and orders the golem's backhand (no stones).</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>Stone Lob <small>Low (drops from above). It stuns.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Stone Lob <small>Mid (drops from above). It stuns.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Trap Stone <small>Set on the floor ahead; bursts when they step on it, or after six seconds. Six at most.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Golem Shield Bash <small>High. A slab of stone that stops shots and bashes; safe.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Golem Tackle <small>High. It charges in from anywhere; punishable when guarded. On someone in the air: Golem Meteor, a leap that slams them into the floor (the bounce).</small></td><td class="cmd">→ → + I</td></tr>
@@ -2196,7 +2196,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>大石 <small>上段。大きくて遅い石を一つ投げる。満タンのガードの半分以上を削り（2発目で割れる）、ダウンを奪う。（Kの溜めは廃止。）</small></td><td class="cmd">← → + K</td></tr>
           <tr><td>しゃがみ投げの石 <small>しゃがんで胸の高さに投げる上段。立ちガードで防ぐ。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>しゃがみゴーレム裏拳 <small>↓＋K：しゃがんだまま、ゴーレムに裏拳を命じる（石は投げない）。</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>石の山なり投げ <small>下段（上から落ちる）。気絶させる。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>石の山なり投げ <small>中段（上から落ちる）。気絶させる。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>罠の石 <small>前方の床に置く。踏むか6秒で爆発。最大6個。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ゴーレムシールドバッシュ <small>上段。飛び道具を止めて殴る。反撃されない。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>ゴーレムタックル <small>上段。どこからでも突進。ガードされると反撃を受ける。空中の相手には：ゴーレムメテオ（跳んで床に叩きつける・バウンド）。</small></td><td class="cmd">→ → + I</td></tr>
@@ -2248,7 +2248,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Body Reap<small>High. 3 hits. 9F · −6 guarded · +1 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Low Thrust<small>Low. 2 hits. 9F · −7 guarded · +1 on hit.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Foot Cut<small>Low. 2 hits. 10F · −9 guarded · +1 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Wind<span class="tg aa">Anti-air</span><small>High. 2 hits. 13F · −15 guarded · launches. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Rising Wind<span class="tg aa">Anti-air</span><small>High. 2 hits. 13F · −15 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Grass Reap<small>Low. 3 hits. 9F · −15 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Thrust<span class="tg ovh">Mid</span><small>Mid. 2 hits. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Reap<span class="tg ovh">Mid</span><small>Mid. 2 hits. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
@@ -2258,11 +2258,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Second Form: Drawn Fire<small>High. 3 hits. 22F · moves about 260 px · −20 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Third Form: Layered Flames<small>High. 5 hits. 16F · moves about 120 px · −16 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Fourth Form: Creeping Fire<small>Low. 4 hits. 18F · moves about 220 px · −20 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Fifth Form: Fire Pillar<span class="tg aa">Anti-air</span><small>High. 5 hits. 14F · −28 guarded · launches. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Fifth Form: Fire Pillar<span class="tg aa">Anti-air</span><small>High. 5 hits. 14F · −33 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Sixth Form: Lantern Return<small>High. 3 hits. 6F.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Seventh Form: Bonfire Moon<small>High. 6 hits. 14F · −18 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Seventh Form: Bonfire Moon<small>High. 6 hits. 14F · −23 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Eighth Form: Lingering Ember<small>High. 3 hits. 16F · moves about 100 px · −14 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Ninth Form: Leaping Spark<small>High. 5 hits. 22F · moves about 110 px · −22 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Ninth Form: Leaping Spark<small>Mid. 5 hits. 22F · moves about 110 px · −22 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Tenth Form: Dripping Fire<span class="tg ovh">Mid</span><small>Mid. 4 hits. 11F · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Eleventh Form: Spark Turn<span class="tg ovh">Mid</span><small>Mid. 3 hits. 15F · −9 guarded · bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr class="super"><td>Lv2: Final Form: Thousand Lanterns (2 bars)<small>9 hits. 7F · moves about 200 px · −20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
@@ -2280,7 +2280,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>Thrust and Rising Cut<small>Tip Thrust › Rising Cut. High. 4 hits. 8F · −10 guarded · launches.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Double Reap<small>Shin Reap › Through Cut. High. 5 hits. 7F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Kesa and Return<small>Kesa Cut › Reverse Kesa. High. 6 hits. 11F · −12 guarded · knockdown.</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>Kesa and Return<small>Kesa Cut › Reverse Kesa. High. 6 hits. 11F · −33 guarded · knockdown. Against a guard the second cut falls short (it does not reach), so the −33 includes its recovery.</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars.</p>
@@ -2309,11 +2309,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>弐ノ型 抜き火<small>上段。3ヒット。発生22F · 約260px進む · ガード時−20 · ダウン。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>参ノ型 焔重ね<small>上段。5ヒット。発生16F · 約120px進む · ガード時−16 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>肆ノ型 地這い火<small>下段。4ヒット。発生18F · 約220px進む · ガード時−20 · ダウン。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>伍ノ型 立ち火柱<span class="tg aa">対空</span><small>上段。5ヒット。発生14F · ガード時−28 · 打ち上げ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>伍ノ型 立ち火柱<span class="tg aa">対空</span><small>上段。5ヒット。発生14F · ガード時−33 · 打ち上げ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>陸ノ型 灯返し<small>上段。3ヒット。発生6F。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>漆ノ型 篝月<small>上段。6ヒット。発生14F · ガード時−18 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>漆ノ型 篝月<small>上段。6ヒット。発生14F · ガード時−23 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>捌ノ型 残り火<small>上段。3ヒット。発生16F · 約100px進む · ガード時−14 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>玖ノ型 飛び火<small>上段。5ヒット。発生22F · 約110px進む · ガード時−22 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>玖ノ型 飛び火<small>中段。5ヒット。発生22F · 約110px進む · ガード時−22 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>拾ノ型 火垂れ<span class="tg ovh">中段</span><small>中段。4ヒット。発生11F · ガード時−12 · ダウン。</small></td><td class="cmd">空中 → → + I</td></tr>
           <tr><td>拾壱ノ型 火の粉返し<span class="tg ovh">中段</span><small>中段。3ヒット。発生15F · ガード時−9 · バウンド。</small></td><td class="cmd">空中 ← ← + K</td></tr>
           <tr class="super"><td>Lv2: 終ノ型 千灯万華（2ゲージ）<small>9ヒット。発生7F · 約200px進む · ガード時−20 · ダウン。</small></td><td class="cmd">← ← + パンチ+キック</td></tr>
@@ -2331,7 +2331,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>突き・斬り上げ<small>切先突き › 斬り上げ. 上段。4ヒット。発生8F · ガード時−10 · 打ち上げ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>二段薙ぎ<small>脛薙ぎ › 抜き胴. 上段。5ヒット。発生7F · ガード時−12 · ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>袈裟・逆袈裟<small>袈裟斬り › 逆袈裟. 上段。6ヒット。発生11F · ガード時−12 · ダウン。</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>袈裟・逆袈裟<small>袈裟斬り › 逆袈裟. 上段。6ヒット。発生11F · ガード時−33 · ダウン。ガードされると2撃目は届かず、−33はその硬直を含む。</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技は本数分を消費。</p>
@@ -2366,14 +2366,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Jet Dive<span class="tg ovh">Mid</span><small>Mid. 3 hits. 9F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Rocket Stomp<span class="tg ovh">Mid</span><small>Mid. 2 hits. 10F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>Pocket Rocket<small>High. 18F · travels 400 px · +2 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Jet Knuckle<small>High. 14F · rushes about 200 px on the arm jet · −6 guarded · knockdown. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Gatling Nail<small>High. 5 hits. 12F · −12 guarded · knockdown. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Rocket Kick<small>High. 3 hits. 14F · moves about 340 px, flat out (her hurt box is low: a high passes over) · −12 guarded · knockdown. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Sky Lift<small>High. 3 hits. 12F · −22 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Jet Knuckle<small>High. 14F · rushes about 200 px on the arm jet · −51 guarded · knockdown. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Gatling Nail<small>High. 5 hits. 15F · −52 guarded · knockdown. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Rocket Kick<small>High. 3 hits. 14F · moves about 340 px, flat out (her hurt box is low: a high passes over) · −47 guarded · knockdown. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Sky Lift<small>High. 3 hits. 15F · −27 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Holo Shield<small>High. 2 hits. 6F.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Typhoon Core<small>High. 3 hits. 26F · travels 350 px · +6 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Drone Launcher<small>High. 2 hits. 16F · travels 380 px · −6 guarded · stuns.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Propeller Kick<small>High. 5 hits. 16F · −16 guarded · launches. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Propeller Kick<small>High. 5 hits. 20F · −52 guarded · launches. Hit, guarded or missed, she springs back up into the air.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Meteor Punch<span class="tg ovh">Mid</span><small>Mid. 3 hits. 9F · she drops STRAIGHT DOWN on a fist: the heavy slam, unlike the flat Jet Rush · −8 guarded · knockdown. Hit, guarded or missed, she springs back up into the air. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Loop Boost<span class="tg ovh">Mid</span><small>Mid, then high. 2 hits. 14F · she somersaults OVER them and lands behind: the heel comes from above, then she kicks back at them · −8 guarded · bounces them. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Jet Rush<span class="tg ovh">Mid</span><small>Mid. 2 hits. 8F · a long flat rush (about 200 px) that comes down to their height on the way · −6 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + U in the air</td></tr>
@@ -2423,16 +2423,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ジェットダイブ<span class="tg ovh">中段</span><small>中段。3ヒット。発生9F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>ロケットストンプ<span class="tg ovh">中段</span><small>中段。2ヒット。発生10F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
           <tr><td>ポケットロケット<small>上段。発生18F · 射程400px · ガード時+2 · ヒット時+6。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ジェットナックル<small>上段。発生14F · 腕のジェットで約200px突進 · ガード時−6 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>ガトリング・ネイル<small>上段。5ヒット。発生12F · ガード時−12 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>ロケットキック<small>上段。3ヒット。発生14F · 低い姿勢で約340px進む（上段は上を通過） · ガード時−12 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>スカイリフト<small>上段。3ヒット。発生12F · ガード時−22 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ジェットナックル<small>上段。発生14F · 腕のジェットで約200px突進 · ガード時−51 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ガトリング・ネイル<small>上段。5ヒット。発生15F · ガード時−52 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>ロケットキック<small>上段。3ヒット。発生14F · 低い姿勢で約340px進む（上段は上を通過） · ガード時−47 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>スカイリフト<small>上段。3ヒット。発生15F · ガード時−27 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ホロシールド<small>上段。2ヒット。発生6F。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>タイフーンコア<small>上段。3ヒット。発生26F · 射程350px · ガード時+6 · スタン。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>ドローン射出<small>上段。2ヒット。発生16F · 射程380px · ガード時−6 · スタン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>プロペラキック<small>上段。5ヒット。発生16F · ガード時−16 · 打ち上げ。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>プロペラキック<small>上段。5ヒット。発生20F · ガード時−52 · 打ち上げ。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>メテオパンチ<span class="tg ovh">中段</span><small>中段。3ヒット。発生9F · 真下へ拳で叩きつける重い一撃（横に進むジェットラッシュとは別物） · ガード時−8 · ダウン。ヒットかガードで空中に跳ね返る。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + I</td></tr>
-          <tr><td>ループブースト<span class="tg ovh">中段</span><small>上段→上段。2ヒット。発生14F · 相手の頭上を宙返りで越えて背後に着地する。上からかかと、そのあと振り向いて背中へ蹴る · ガード時−8 · 相手が跳ねる。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + K</td></tr>
+          <tr><td>ループブースト<span class="tg ovh">中段</span><small>中段→上段。2ヒット。発生14F · 相手の頭上を宙返りで越えて背後に着地する。上からかかと、そのあと振り向いて背中へ蹴る · ガード時−8 · 相手が跳ねる。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + K</td></tr>
           <tr><td>ジェットラッシュ<span class="tg ovh">中段</span><small>中段。2ヒット。発生8F · 約200px飛ぶ長い水平の突進。飛びながら相手の高さまで降りてくる · ガード時−6。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + U</td></tr>
           <tr><td>ジェットヒールダイブ<span class="tg ovh">中段</span><small>中段。2ヒット。発生10F · 宙返りのあと、相手の上へ寄ってからかかとのジェットで真下に急降下 · ガード時−6。ヒット・ガード・空振りのどれでも空中に跳ね返る。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + J</td></tr>
           <tr><td>空中スカイリフト<span class="tg ovh">中段</span><small>中段。発生11F · ジェットで約100px真上へ昇りながら蹴り上げる。打ち上げた相手・空中の相手をさらに高く運ぶ用 · ガード時−16 · 打ち上げ。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + K</td></tr>
@@ -2483,23 +2483,23 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Don: Tusk Uppercut<small>High. 1 hit. 13F · -15 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Garu: Low Bite<small>Low. 1 hit. 9F · -15 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Thrust<small>High. 1 hit. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">(air) U</td></tr>
-          <tr><td>Air Butt<small>High. 1 hit. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">(air) J</td></tr>
-          <tr><td>Plunging Thrust<small>High. 1 hit. 11F · +5 guarded · +12 on hit.</small></td><td class="cmd">(air) I</td></tr>
-          <tr><td>Air Sweep<small>High. 1 hit. 12F · +6 guarded · +14 on hit.</small></td><td class="cmd">(air) K</td></tr>
+          <tr><td>Air Butt<small>Mid. 1 hit. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">(air) J</td></tr>
+          <tr><td>Plunging Thrust<small>Mid. 1 hit. 11F · +5 guarded · +12 on hit.</small></td><td class="cmd">(air) I</td></tr>
+          <tr><td>Air Sweep<small>Mid. 1 hit. 12F · +6 guarded · +14 on hit.</small></td><td class="cmd">(air) K</td></tr>
           <tr><td>Thrust and Gore<small>High. 2 hits. 8F · -10 guarded · launches.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Butt and Claw<small>High. 2 hits. 7F · -12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Don: Double Gore<small>High. 2 hits. 11F · -12 guarded · knockdown.</small></td><td class="cmd">I, I</td></tr>
-          <tr><td>Spear Throw<small>High. 1 hit. 22F · -2 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Don: Mammoth Charge<small>High. 3 hits. 20F · -10 guarded · 0 on hit.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Sora: Eagle Strike<small>High. 5 hits. 22F · -16 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Garu: Low Dash Bite<small>Low. 4 hits. 16F · -6 guarded · +1 on hit.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Garu: Sabre Pounce<small>High. 5 hits. 26F · -28 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Don: Double Gore<small>High. 2 hits. 11F · −29 guarded · knockdown. Against a guard the second gore falls short (it does not reach), so the −29 includes its recovery.</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>Spear Throw<small>High. 1 hit. 21F · −7 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Don: Mammoth Charge<small>High. 3 hits. 20F · −15 guarded · 0 on hit.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Sora: Eagle Strike<small>High. 5 hits. 22F · −21 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Garu: Low Dash Bite<small>Low. 4 hits. 16F · −11 guarded · +1 on hit.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Garu: Sabre Pounce<small>High. 5 hits. 26F · −33 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Don: Wall Counter<small>4 hits. 6F.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Don: Tusk Sweep<small>High. 6 hits. 26F · -18 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Don: Stomp<small>High. 3 hits. 16F · -14 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Sora: Eagle Drop<small>High. 5 hits. 22F · -22 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>Hawk Dive<small>High. 2 hits. 11F · -12 guarded · knockdown.</small></td><td class="cmd">(air) → → + I</td></tr>
-          <tr><td>Spin Thrust<small>High. 2 hits. 15F · -9 guarded · bounce.</small></td><td class="cmd">(air) ← ← + K</td></tr>
+          <tr><td>Don: Tusk Sweep<small>High. 6 hits. 26F · −23 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Don: Stomp<small>High. 3 hits. 25F · −19 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Sora: Eagle Drop<small>Mid. 5 hits. 22F · −27 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Hawk Dive<small>Mid. 2 hits. 11F · -12 guarded · knockdown.</small></td><td class="cmd">(air) → → + I</td></tr>
+          <tr><td>Spin Thrust<small>Mid. 2 hits. 15F · -9 guarded · bounce.</small></td><td class="cmd">(air) ← ← + K</td></tr>
           <tr class="super"><td>Herd Bond (power-up)<small>1 hit. 10F · -24 guarded · knockdown.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr class="super"><td>Lv2 Super: Glacier Hunt<small>16 hits. 12F · -20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2 Super: Glacier Hunt (air)<small>8 hits. 9F · -18 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
@@ -2525,23 +2525,23 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ドン：牙の突き上げ<small>上段。1ヒット。発生13F · ガード時-15 · 打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>ガル：足元への噛みつき<small>下段。1ヒット。発生9F · ガード時-15 · +1（ヒット時）。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中突き<small>上段。1ヒット。発生8F · ガード時+2 · +10（ヒット時）。</small></td><td class="cmd">U（空中）</td></tr>
-          <tr><td>空中石突き<small>上段。1ヒット。発生8F · ガード時+2 · +10（ヒット時）。</small></td><td class="cmd">J（空中）</td></tr>
-          <tr><td>落とし突き<small>上段。1ヒット。発生11F · ガード時+5 · +12（ヒット時）。</small></td><td class="cmd">I（空中）</td></tr>
-          <tr><td>空中払い<small>上段。1ヒット。発生12F · ガード時+6 · +14（ヒット時）。</small></td><td class="cmd">K（空中）</td></tr>
+          <tr><td>空中石突き<small>中段。1ヒット。発生8F · ガード時+2 · +10（ヒット時）。</small></td><td class="cmd">J（空中）</td></tr>
+          <tr><td>落とし突き<small>中段。1ヒット。発生11F · ガード時+5 · +12（ヒット時）。</small></td><td class="cmd">I（空中）</td></tr>
+          <tr><td>空中払い<small>中段。1ヒット。発生12F · ガード時+6 · +14（ヒット時）。</small></td><td class="cmd">K（空中）</td></tr>
           <tr><td>突きと串刺し<small>上段。2ヒット。発生8F · ガード時-10 · 打ち上げ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>石突きと爪<small>上段。2ヒット。発生7F · ガード時-12 · ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>ドン：二連串刺し<small>上段。2ヒット。発生11F · ガード時-12 · ダウン。</small></td><td class="cmd">I, I</td></tr>
-          <tr><td>投げ槍<small>上段。1ヒット。発生22F · ガード時-2 · +2（ヒット時）。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ドン：マンモスの突進<small>上段。3ヒット。発生20F · ガード時-10 · 0（ヒット時）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>ソラ：大鷲の襲撃<small>上段。5ヒット。発生22F · ガード時-16 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>ガル：低い突進噛み<small>下段。4ヒット。発生16F · ガード時-6 · +1（ヒット時）。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ガル：剣歯虎の飛びかかり<small>上段。5ヒット。発生26F · ガード時-28 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ドン：二連串刺し<small>上段。2ヒット。発生11F · ガード時−29 · ダウン。ガードされると2撃目は届かず、−29はその硬直を含む。</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>投げ槍<small>上段。1ヒット。発生21F · ガード時−7 · +2（ヒット時）。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>ドン：マンモスの突進<small>上段。3ヒット。発生20F · ガード時−15 · 0（ヒット時）。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ソラ：大鷲の襲撃<small>上段。5ヒット。発生22F · ガード時−21 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>ガル：低い突進噛み<small>下段。4ヒット。発生16F · ガード時−11 · +1（ヒット時）。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>ガル：剣歯虎の飛びかかり<small>上段。5ヒット。発生26F · ガード時−33 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ドン：壁の返し<small>4ヒット。発生6F。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>ドン：牙の薙ぎ払い<small>上段。6ヒット。発生26F · ガード時-18 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>ドン：踏みつけ<small>上段。3ヒット。発生16F · ガード時-14 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>ソラ：大鷲の急落下<small>上段。5ヒット。発生22F · ガード時-22 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>鷲の急降下<small>上段。2ヒット。発生11F · ガード時-12 · ダウン。</small></td><td class="cmd">→ → + I（空中）</td></tr>
-          <tr><td>回転突き<small>上段。2ヒット。発生15F · ガード時-9 · バウンド。</small></td><td class="cmd">← ← + K（空中）</td></tr>
+          <tr><td>ドン：牙の薙ぎ払い<small>上段。6ヒット。発生26F · ガード時−23 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>ドン：踏みつけ<small>上段。3ヒット。発生25F · ガード時−19 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>ソラ：大鷲の急落下<small>中段。5ヒット。発生22F · ガード時−27 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>鷲の急降下<small>中段。2ヒット。発生11F · ガード時-12 · ダウン。</small></td><td class="cmd">→ → + I（空中）</td></tr>
+          <tr><td>回転突き<small>中段。2ヒット。発生15F · ガード時-9 · バウンド。</small></td><td class="cmd">← ← + K（空中）</td></tr>
           <tr class="super"><td>群れの絆<small>1ヒット。発生10F · ガード時-24 · ダウン。</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr class="super"><td>Lv2超必殺技：氷河の狩り<small>16ヒット。発生12F · ガード時-20 · ダウン。</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2超必殺技：氷河の狩り（空中）<small>8ヒット。発生9F · ガード時-18 · ダウン。</small></td><td class="cmd">← ← + Punch + Kick（空中）</td></tr>
@@ -25113,6 +25113,10 @@ Object.assign(AA_LABELS, { kagu: ['Rising Wind', 'Fifth Form: Fire Pillar'] });
     if (hitAdv != null && !was && f[key] > 0 && f.state === 'jump' && o && o.state === 'hitstun' && o.y <= 0) { o.stun = Math.max(1, (o.st || 0) + f[key] + hitAdv + SPRING_FIX); o.advLock = null; } // (and a hit: the declared plus, counted from the end of her lock)
     return r; }; }
 const SPRING_FIX = 1;
+// the training readout of a spring rush (Mei, Mirai): the move ends at the spring, so its 硬直 read 0F next to a −40 guard. The 硬直 shown is now what it really takes: from the end of the blow
+// (the spring) until she can act again (landed, lock over) — the same count the 硬直差 uses.
+{ const m0 = fdMeasure; fdMeasure = function (f, d) { const was = d.done; m0.apply(this, arguments); if (!was && d.done && d.mv && (d.mv.meHop || d.mv.mrReb) && d.hopT == null) d.hopT = game.frame; };
+  const w0 = fdWatch; fdWatch = function () { w0.apply(this, arguments); for (const f of fighters) { const d = f.fd; if (d && d.hopT != null && !d.hopSet && d.atkT != null) { d.rec = Math.max(0, d.atkT - d.hopT); d.hopSet = true; } } }; }
 
 // 1.7.9: a hit follows the number the move declares. Strings' later blows and the air normals of some fighters still got the old "+7 to +10 on every hit" rule although they declare their own
 // advantage (advHit / hitAdv / specHit): the hit-stun is now counted from the declared number (a counter hit keeps its bonus, Kagura's lit blade its +7). Launches, knockdowns and juggles are untouched.
@@ -25709,17 +25713,18 @@ const KURO_END_BEHIND = { kLv3: true, kLv2: true };
   const keyCell = c => /^[UIJK]$/.test(c) ? `<td class="keys"><kbd>${c}</kbd></td>` : `<td class="cmd">${c.replace(/\(in air\)/, 'In the air:')}</td>`;
   const keyCellJa = c => /^[UIJK]$/.test(c) ? `<td class="keys"><kbd>${c}</kbd></td>` : `<td class="cmd">${c.replace(/\(in air\)/, '空中：')}</td>`;
   const line = (r, ja) => { const h = r.hits[r.hits.length - 1], f = r.hits[0], nm = ja ? (JA[r.nm] || r.nm) : r.nm, mvOnly = f.mlMove;
-    const su = typeof f.su === 'number' ? f.su : String(f.su), hh = HE[h.h || f.h], hj = HJ[h.h || f.h];
+    const su = typeof f.su === 'number' ? f.su : String(f.su), hk = /^\(in air\)/.test(r.c) ? 'ovh' : (h.h || f.h), hh = HE[hk], hj = HJ[hk]; /* (every air attack is a 中段: the engine's rule) */
     let info;
     if (mvOnly) info = ja ? `移動技。発生${su}F · 硬直${h.rc}F。無敵あり、攻撃判定なし。気力は消費しない（50F以内に2つ目の移動技を出すと気力10）。` : `Movement only. ${su}F · ${h.rc}F recovery. Invincible, no hit. Costs no MP (a second movement move within 50 frames costs 10 MP).`;
     else { const g = typeof h.g === 'number' ? sgn(h.g) : '—', ht = typeof h.ht === 'number' ? sgn(h.ht) : /launch/.test(h.ht || '') ? (ja ? '打ち上げ' : 'launches') : /hit:(kd|down)/.test(h.ht || '') ? (ja ? 'ダウン' : 'knockdown') : '—';
       info = ja ? `${hj || ''}。発生${su}F · ガード時${g} · ヒット時${ht}。` : `${hh || ''}. ${su}F · ${g} guarded · ${ht} on hit.`; }
     const AAL = ['Rising Heel', 'Vertical Liner'], tg = (h.h === 'ovh' ? `<span class="tg ovh">${ja ? '中段' : 'Mid'}</span>` : '') + (AAL.includes(r.nm) ? `<span class="tg aa">${ja ? '対空' : 'Anti-air'}</span>` : '');
     const X = { 'Charge Dash': ja ? '6〜36Fアーマー（1発だけ耐える。2発目で止まる）。光って見える間がアーマー。340px固定で相手をすり抜ける。' : 'Armor 6–36F: absorbs exactly ONE hit (the second stops it); it glows while the armor is up. Fixed 340 px, runs through them.',
-      'Vertical Liner': ja ? '真上に240px蹴り上げ（打ち上げ・対空：空中攻撃と中段にアーマー）、その場でかかとを落とす（中段・ダウン）。' : 'Straight up 240 px on a rising kick (launcher, anti-air: armor against jump attacks and overheads), then the heel drops in the same place (mid, knockdown).',
+      'Vertical Liner': ja ? '真上に240px蹴り上げ（打ち上げ・対空：空中攻撃と中段にアーマー）、その場でかかとを落とす（中段・ダウン）。' : 'Straight up 240 px on a rising kick (launcher, anti-air: armor against jump attacks and mids from above), then the heel drops in the same place (mid, knockdown).',
       'Heel Counter': ja ? 'かかと受け：4F目から構え、戻り8F。構え中に攻撃を受けると反撃の3連蹴り（ダウン）。他のキャラの← ← + Uと同じ役目（マイルの← ← + Uは壁蹴りダッシュなので、↓を押しながら← ← + U）。' : 'A parry (ready on the 4th frame, 8F to recover). If hit while it is up he answers with a 3-kick counter (knockdown). It is what ← ← + U is for the others; Miles\'s ← ← + U is the Wall Kick Dash, so it is ↓ held + ← ← + U.',
       'Back Heel Strike': ja ? '背面専用：相手が自分に背を向けているときだけ出る（発生4F・ダウン）。→ → + U（瞬身）で背後に回った直後が狙い目。相手がこちらを向いているときは、同じ入力が↓ + K（スライド足払い）になる。ガードは可能。' : 'Back attack: only comes out when the opponent is looking AWAY from him (4F start-up, knockdown) — aim for right after a → → + U Flicker Step puts you behind them. If they face him, the same keys are just ↓ + K (Slide Sweep). Guardable.',
-      'Rising Heel': ja ? '対空：空中攻撃と中段にアーマー。打ち上げ。' : 'Anti-air: armor against jump attacks and overheads. Launches.',
+      'Rising Heel': ja ? '対空：空中攻撃と中段にアーマー。打ち上げ。' : 'Anti-air: armor against jump attacks and mids from above. Launches.',
+      'Kick and Roundhouse': ja ? 'ガードされると2撃目は届かない（硬直込みでガード−25）。' : 'Against a guard the roundhouse falls short (it does not reach): −25 in total including its recovery.',
       'Sprint Axe Heel': ja ? '中段：立ちガードで防ぐ、しゃがみガードでは防げない。' : 'Mid: block it standing; crouching guard does not stop it.' }[r.nm];
     if (X) info += ' ' + X;
     if (!mvOnly && !/Heel Counter|Heel Parry/.test(r.nm) && !f.mlMove) info += ja ? ' 背面ヒット時ダメージ+30%。' : ' +30% damage on a back hit.';
@@ -25795,6 +25800,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '例外：打ち上げ・バウンドの技は、追撃のために今まで通り早く動ける。',
       'ガードの高さを整理：上段は立ち・しゃがみどちらでもガードできる（頭より上に届く上段はしゃがむとかわせる）。胴への上段も、しゃがみガードで防げるように。',
       '中段は立ちガードだけで防げる（ジャンプ攻撃・上から来る技・かかと落とし・気絶技）。下段はしゃがみガードだけ。表示も上段／中段／下段に統一。',
+      '技表の数字（発生・ガード・ヒット）を、実際の動きに合わせて直した。連続技は最初の一撃の発生と、全部ガードしたときの合計。',
+      'トレーニング表示：バネで跳ぶ技（メイ・ミライ）の硬直が、動けるようになるまでの本当の数字になった。',
     ] },
     { g: 'クロ', items: [
       '鼠の見せ足払い（← ← + J）：ボタンを押さなくても、止まった後に下段の足払いが出る（K で頭上段の踵）。',

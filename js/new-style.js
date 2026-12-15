@@ -248,6 +248,10 @@ Object.assign(AA_LABELS, { kagu: ['Rising Wind', 'Fifth Form: Fire Pillar'] });
     if (hitAdv != null && !was && f[key] > 0 && f.state === 'jump' && o && o.state === 'hitstun' && o.y <= 0) { o.stun = Math.max(1, (o.st || 0) + f[key] + hitAdv + SPRING_FIX); o.advLock = null; } // (and a hit: the declared plus, counted from the end of her lock)
     return r; }; }
 const SPRING_FIX = 1;
+// the training readout of a spring rush (Mei, Mirai): the move ends at the spring, so its 硬直 read 0F next to a −40 guard. The 硬直 shown is now what it really takes: from the end of the blow
+// (the spring) until she can act again (landed, lock over) — the same count the 硬直差 uses.
+{ const m0 = fdMeasure; fdMeasure = function (f, d) { const was = d.done; m0.apply(this, arguments); if (!was && d.done && d.mv && (d.mv.meHop || d.mv.mrReb) && d.hopT == null) d.hopT = game.frame; };
+  const w0 = fdWatch; fdWatch = function () { w0.apply(this, arguments); for (const f of fighters) { const d = f.fd; if (d && d.hopT != null && !d.hopSet && d.atkT != null) { d.rec = Math.max(0, d.atkT - d.hopT); d.hopSet = true; } } }; }
 
 // 1.7.9: a hit follows the number the move declares. Strings' later blows and the air normals of some fighters still got the old "+7 to +10 on every hit" rule although they declare their own
 // advantage (advHit / hitAdv / specHit): the hit-stun is now counted from the declared number (a counter hit keeps its bonus, Kagura's lit blade its +7). Launches, knockdowns and juggles are untouched.

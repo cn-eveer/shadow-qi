@@ -41,12 +41,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is coming out. The next jab comes only after the one before it has recovered. Guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Whirlpool Spin<small>Claw Jab, Backhand Claw (15F · −4), Beak Peck (a high, −4), Tail Sweep (a low, −6), Whirlpool Spin. Last hit 22F · −18 guarded · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Rising Geyser<small>Claw Jab, … , Rising Geyser. 19F · −14 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>Shell Slam<small>The shell thrown into them. 21F · −18 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>Whirlpool Spin<small>Claw Jab, Backhand Claw, Beak Peck (a high), Tail Sweep (a low: guard it crouching), Whirlpool Spin. The hits land at 6F, 27F, 49F, 74F and 94F; −18 guarded in total · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>Rising Geyser<small>Claw Jab, … , Rising Geyser. 6F · −11 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Shell Slam<small>The shell thrown into them. 6F · −7 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
           <tr><td>Undertow Rake<small>Low. 19F · −16 guarded · launches.</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>Tail Trip<small>Low. 19F · −14 guarded · knockdown.</small></td><td class="cmd">U, ↓ + K</td></tr>
-          <tr><td>Ankle Claw 2 / Belly Trip<small>Low. J, J (15F · −6), then K: Belly Trip 20F · −16 guarded · knockdown. J, K goes straight to the trip.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Ankle Claw 2 / Belly Trip<small>Low. J, J (5F · −6), then K: Belly Trip lands at 50F; −14 guarded in total · knockdown. J, K goes to the trip after one J (trip at 24F, −12 guarded).</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots about 30–45). Supers: 395 / 245 alone, about 275 / 172 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
@@ -102,12 +102,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の技が出ている間に次のボタンを押す。次のジャブは前のジャブの硬直が終わってから出る。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>渦潮スピン<small>爪突き、裏爪（15F・−4）、くちばし突き（上段・−4）、尾払い（下段・−6）、渦潮スピン。最後は22F・ガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>昇る間欠泉<small>19F・ガード−14・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>甲羅叩き<small>甲羅をぶつける。21F・ガード−18・ダウン。</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>渦潮スピン<small>爪突き、裏爪、くちばし突き（上段）、尾払い（下段：しゃがみガード）、渦潮スピン。ヒットは6F・27F・49F・74F・94F。全体でガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>昇る間欠泉<small>6F・ガード−11・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>甲羅叩き<small>甲羅をぶつける。6F・ガード−7・ダウン。</small></td><td class="cmd">U, K</td></tr>
           <tr><td>底流の爪<small>下段。19F・ガード−16・打ち上げ。</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>尾足払い<small>下段。19F・ガード−14・ダウン。</small></td><td class="cmd">U, ↓ + K</td></tr>
-          <tr><td>足元爪2／腹足払い<small>下段。J、J（15F・−6）、K：腹足払い 20F・ガード−16・ダウン。J、Kなら直接足払い。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>足元爪2／腹足払い<small>下段。J、J（5F・−6）、K：腹足払いは50Fでヒット、全体でガード−14・ダウン。J、KならJ1回のあと足払い（24F・ガード−12）。</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具約30〜45）。超必殺技は単発395／245、コンボ中は約275／172。コンボ中の必殺技は0.5倍から0.2倍。体力は1000。</p>

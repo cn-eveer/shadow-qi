@@ -20,6 +20,7 @@
       'Heel Counter': ja ? 'かかと受け：4F目から構え、戻り8F。構え中に攻撃を受けると反撃の3連蹴り（ダウン）。他のキャラの← ← + Uと同じ役目（マイルの← ← + Uは壁蹴りダッシュなので、↓を押しながら← ← + U）。' : 'A parry (ready on the 4th frame, 8F to recover). If hit while it is up he answers with a 3-kick counter (knockdown). It is what ← ← + U is for the others; Miles\'s ← ← + U is the Wall Kick Dash, so it is ↓ held + ← ← + U.',
       'Back Heel Strike': ja ? '背面専用：相手が自分に背を向けているときだけ出る（発生4F・ダウン）。→ → + U（瞬身）で背後に回った直後が狙い目。相手がこちらを向いているときは、同じ入力が↓ + K（スライド足払い）になる。ガードは可能。' : 'Back attack: only comes out when the opponent is looking AWAY from him (4F start-up, knockdown) — aim for right after a → → + U Flicker Step puts you behind them. If they face him, the same keys are just ↓ + K (Slide Sweep). Guardable.',
       'Rising Heel': ja ? '対空：空中攻撃と中段にアーマー。打ち上げ。' : 'Anti-air: armor against jump attacks and mids from above. Launches.',
+      'Kick and Roundhouse': ja ? 'ガードされると2撃目は届かない（硬直込みでガード−25）。' : 'Against a guard the roundhouse falls short (it does not reach): −25 in total including its recovery.',
       'Sprint Axe Heel': ja ? '中段：立ちガードで防ぐ、しゃがみガードでは防げない。' : 'Mid: block it standing; crouching guard does not stop it.' }[r.nm];
     if (X) info += ' ' + X;
     if (!mvOnly && !/Heel Counter|Heel Parry/.test(r.nm) && !f.mlMove) info += ja ? ' 背面ヒット時ダメージ+30%。' : ' +30% damage on a back hit.';

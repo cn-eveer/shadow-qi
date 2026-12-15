@@ -45,16 +45,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is still coming out (pressed after it, it’s a separate attack). On hit they always connect; guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Qi Upper<small>Qi Jab, Rising Upper. High. 8F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>Axe Combo<small>Axe Kick, Crescent Heel. Mid, Mid. 18F · −5 guarded · knocks them down.</small></td><td class="cmd">K, K</td></tr>
-          <tr><td>Twin Jab Stamp<small>Qi Jab, Twin Qi Jab, Stamping Kick. High, High. 7F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
-          <tr><td>Twin Quick Kick<small>Quick Kick, Quick Kick 2. High. 8F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>Quick Heel Smash<small>Quick Kick, Heel Smash. High, High. 8F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Quick Chain Kick<small>Quick Kick, Quick Kick 2, Heel Smash. High, High. 8F · −14 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>Twin Jab Palm<small>Qi Jab, Twin Qi Jab, Qi Palm Thrust. High, High. 7F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>Twin Jab Upper<small>Qi Jab, Twin Qi Jab, Rising Upper. High. 7F · −12 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>Kick-Palm Burst<small>Quick Kick, Kick-Palm Burst. High. 8F · −4 guarded · knockdown.</small></td><td class="cmd">J, I</td></tr>
-          <tr><td>Iron Elbow<small>Qi Palm, Iron Elbow. High, High. 15F · −6 guarded · knockdown (a wall splat near a wall).</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>Qi Upper<small>Qi Jab, Rising Upper. High. 6F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Axe Combo<small>Axe Kick, Crescent Heel. Mid, Mid. 7F · −12 guarded · knocks them down.</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>Twin Jab Stamp<small>Qi Jab, Twin Qi Jab, Stamping Kick. High, High. 6F · −14 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>Twin Quick Kick<small>Quick Kick, Quick Kick 2. High. 5F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
+          <tr><td>Quick Heel Smash<small>Quick Kick, Heel Smash. High, High. 5F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>Quick Chain Kick<small>Quick Kick, Quick Kick 2, Heel Smash. High, High. 5F · −14 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Twin Jab Palm<small>Qi Jab, Twin Qi Jab, Qi Palm Thrust. High, High. 6F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>Twin Jab Upper<small>Qi Jab, Twin Qi Jab, Rising Upper. High. 6F · −12 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>Kick-Palm Burst<small>Quick Kick, Kick-Palm Burst. High. 5F · −10 guarded · knockdown.</small></td><td class="cmd">J, I</td></tr>
+          <tr><td>Iron Elbow<small>Qi Palm, Iron Elbow. High, High. 9F · −10 guarded · knockdown (a wall splat near a wall).</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars and can be cancelled into from any normal or technique that hits.</p>
@@ -106,16 +106,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の攻撃が出ている間に次のボタンを押す（後から押すと別の攻撃になる）。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>気昇打<small>気の突き→昇り打ち。上段。8F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>踵落とし連撃<small>踵落とし→三日月踵。中段・中段。18F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">K, K</td></tr>
-          <tr><td>連拳踏み蹴り<small>気の突き→気の連拳→踏み蹴り。上段・上段。7F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
-          <tr><td>連続速蹴り<small>速蹴り→速蹴り2。上段。8F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>速蹴り踵砕き<small>速蹴り→踵砕き。上段・上段。8F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>速蹴り連鎖<small>速蹴り→速蹴り2→踵砕き。上段・上段。8F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>連拳掌打<small>気の突き→気の連拳→気の掌突き。上段・上段。7F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>連拳昇打<small>気の突き→気の連拳→昇り打ち。上段。7F・ガード−12・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>蹴り掌打<small>速蹴り→蹴り掌打。上段。8F・ガード−4・ヒット：ダウン。</small></td><td class="cmd">J, I</td></tr>
-          <tr><td>鉄肘<small>気掌→鉄肘。上段・上段。15F・ガード−6・ヒット：ダウン（壁際なら壁張り付き）。</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>気昇打<small>気の突き→昇り打ち。上段。6F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>踵落とし連撃<small>踵落とし→三日月踵。中段・中段。7F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>連拳踏み蹴り<small>気の突き→気の連拳→踏み蹴り。上段・上段。6F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>連続速蹴り<small>速蹴り→速蹴り2。上段。5F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
+          <tr><td>速蹴り踵砕き<small>速蹴り→踵砕き。上段・上段。5F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>速蹴り連鎖<small>速蹴り→速蹴り2→踵砕き。上段・上段。5F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>連拳掌打<small>気の突き→気の連拳→気の掌突き。上段・上段。6F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>連拳昇打<small>気の突き→気の連拳→昇り打ち。上段。6F・ガード−12・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>蹴り掌打<small>速蹴り→蹴り掌打。上段。5F・ガード−10・ヒット：ダウン。</small></td><td class="cmd">J, I</td></tr>
+          <tr><td>鉄肘<small>気掌→鉄肘。上段・上段。9F・ガード−10・ヒット：ダウン（壁際なら壁張り付き）。</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技はゲージを本数で使い、当たった通常技・必殺技からキャンセルできる。</p>

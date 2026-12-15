@@ -46,14 +46,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is still coming out (pressed after it, it’s a separate attack). On hit they always connect; guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Cloud Launcher<small>Staff Tap, Rising Staff Finish. High. 10F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>Staff Flurry<small>Staff Tap, Staff Tap 2, Pole Drive. High, High. 9F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>Staff Cloud Lift<small>Staff Tap, Staff Tap 2, Rising Staff Finish. High. 9F · −12 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>Staff Ram Chain<small>Staff Tap, Staff Tap 2, Butt Drive. High, High. 9F · −14 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
-          <tr><td>Twin Butt Strike<small>Butt Strike, Butt Strike 2. High. 9F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>Butt Smash<small>Butt Strike, Butt Smash. High, High. 9F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Butt Chain Smash<small>Butt Strike, Butt Strike 2, Butt Smash. High, High. 9F · −14 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>Double Swing<small>Windmill Swing, Back Swing (mid). High, High. 24F · −5 guarded · knocks them down. Ends with a mid: guard standing.</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>Cloud Launcher<small>Staff Tap, Rising Staff Finish. High. 8F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Staff Flurry<small>Staff Tap, Staff Tap 2, Pole Drive. High, High. 8F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>Staff Cloud Lift<small>Staff Tap, Staff Tap 2, Rising Staff Finish. High. 8F · −12 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>Staff Ram Chain<small>Staff Tap, Staff Tap 2, Butt Drive. High, High. 8F · −14 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>Twin Butt Strike<small>Butt Strike, Butt Strike 2. High. 7F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
+          <tr><td>Butt Smash<small>Butt Strike, Butt Smash. High, High. 7F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>Butt Chain Smash<small>Butt Strike, Butt Strike 2, Butt Smash. High, High. 7F · −14 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Double Swing<small>Windmill Swing, Back Swing (mid). High, High. 9F · −12 guarded · knocks them down. Ends with a mid: guard standing.</small></td><td class="cmd">K, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars and can be cancelled into from any normal or technique that hits.</p>
@@ -106,14 +106,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の攻撃が出ている間に次のボタンを押す（後から押すと別の攻撃になる）。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>雲昇り打ち<small>杖突き→昇り棍（締め）。上段。10F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>杖連打<small>杖突き→杖突き2→棍の押し込み。上段・上段。9F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>雲昇り連打<small>杖突き→杖突き2→昇り棍（締め）。上段。9F・ガード−12・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>杖突き連撃<small>杖突き→杖突き2→石突き押し。上段・上段。9F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
-          <tr><td>石突き連打<small>石突き→石突き2。上段。9F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>石突き砕き<small>石突き→石突き砕き。上段・上段。9F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>石突き連鎖<small>石突き→石突き2→石突き砕き。上段・上段。9F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>二連旋回<small>風車旋回→返し打ち（上段）。上段・上段。24F・ガード−5・ヒット：ダウン。 上段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>雲昇り打ち<small>杖突き→昇り棍（締め）。上段。8F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>杖連打<small>杖突き→杖突き2→棍の押し込み。上段・上段。8F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>雲昇り連打<small>杖突き→杖突き2→昇り棍（締め）。上段。8F・ガード−12・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>杖突き連撃<small>杖突き→杖突き2→石突き押し。上段・上段。8F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>石突き連打<small>石突き→石突き2。上段。7F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
+          <tr><td>石突き砕き<small>石突き→石突き砕き。上段・上段。7F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>石突き連鎖<small>石突き→石突き2→石突き砕き。上段・上段。7F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>二連旋回<small>風車旋回→返し打ち（上段）。上段・上段。9F・ガード−12・ヒット：ダウン。 上段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技はゲージを本数で使い、当たった通常技・必殺技からキャンセルできる。</p>

@@ -47,7 +47,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>Thrust and Rising Cut<small>Tip Thrust › Rising Cut. High. 4 hits. 8F · −10 guarded · launches.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Double Reap<small>Shin Reap › Through Cut. High. 5 hits. 7F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Kesa and Return<small>Kesa Cut › Reverse Kesa. High. 6 hits. 11F · −12 guarded · knockdown.</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>Kesa and Return<small>Kesa Cut › Reverse Kesa. High. 6 hits. 11F · −33 guarded · knockdown. Against a guard the second cut falls short (it does not reach), so the −33 includes its recovery.</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars.</p>
@@ -98,7 +98,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>突き・斬り上げ<small>切先突き › 斬り上げ. 上段。4ヒット。発生8F · ガード時−10 · 打ち上げ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>二段薙ぎ<small>脛薙ぎ › 抜き胴. 上段。5ヒット。発生7F · ガード時−12 · ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>袈裟・逆袈裟<small>袈裟斬り › 逆袈裟. 上段。6ヒット。発生11F · ガード時−12 · ダウン。</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>袈裟・逆袈裟<small>袈裟斬り › 逆袈裟. 上段。6ヒット。発生11F · ガード時−33 · ダウン。ガードされると2撃目は届かず、−33はその硬直を含む。</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技は本数分を消費。</p>

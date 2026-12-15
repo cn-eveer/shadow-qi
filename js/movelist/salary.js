@@ -43,9 +43,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>Panic Shove<small>Business Card Jab, Necktie Flick (15F · −4), Briefcase Bump (−4), Hip Check (−6), Panic Shove. Last hit 20F · −18 guarded · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Promotion Uppercut<small>Business Card Jab, … , Promotion Uppercut. 19F · −14 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>Deadline Dash<small>A sprinting shove, papers flying. 22F · −18 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
-          <tr><td>Heel Stomp / Briefcase Sweep<small>Low. J, J (14F · −6), then K: Briefcase Sweep 20F · −16 guarded · knockdown. J, K goes straight to the sweep.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Promotion Uppercut<small>Business Card Jab, … , Promotion Uppercut. 7F · −10 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Deadline Dash<small>A sprinting shove, papers flying. 7F · −10 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>Heel Stomp / Briefcase Sweep<small>Low. J, J (6F · −6), then K: Briefcase Sweep lands at 52F; −14 guarded in total · knockdown. J, K goes to the sweep after one J (sweep at 25F, −12 guarded).</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots 32 and 46). Supers: 395 / 245 alone, about 180 / 112 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
@@ -104,9 +104,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>慌てた突き飛ばし<small>名刺ジャブ、ネクタイ払い（15F・−4）、カバン押し（−4）、ヒップチェック（−6）、慌てた突き飛ばし。最後は20F・ガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>昇進アッパー<small>名刺ジャブ、…、昇進アッパー。19F・ガード−14・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>締め切りダッシュ<small>全力疾走の突き飛ばし、書類が舞う。22F・ガード−18・ダウン。</small></td><td class="cmd">U, K</td></tr>
-          <tr><td>かかと踏み／カバン足払い<small>下段。J、J（14F・−6）、K：カバン足払い 20F・ガード−16・ダウン。J、Kなら直接足払い。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>昇進アッパー<small>名刺ジャブ、…、昇進アッパー。7F・ガード−10・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>締め切りダッシュ<small>全力疾走の突き飛ばし、書類が舞う。7F・ガード−10・ダウン。</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>かかと踏み／カバン足払い<small>下段。J、J（6F・−6）、K：カバン足払いは52Fでヒット、全体でガード−14・ダウン。J、KならJ1回のあと足払い（25F・ガード−12）。</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具32と46）。超必殺技は単発395／245、コンボ中は約180／112。コンボ中の必殺技は0.5倍から0.2倍。HPは1000。</p>

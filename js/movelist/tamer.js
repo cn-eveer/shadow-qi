@@ -21,7 +21,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Air Sweep<small>Mid. 1 hit. 12F · +6 guarded · +14 on hit.</small></td><td class="cmd">(air) K</td></tr>
           <tr><td>Thrust and Gore<small>High. 2 hits. 8F · -10 guarded · launches.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Butt and Claw<small>High. 2 hits. 7F · -12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Don: Double Gore<small>High. 2 hits. 11F · -12 guarded · knockdown.</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>Don: Double Gore<small>High. 2 hits. 11F · −29 guarded · knockdown. Against a guard the second gore falls short (it does not reach), so the −29 includes its recovery.</small></td><td class="cmd">I, I</td></tr>
           <tr><td>Spear Throw<small>High. 1 hit. 21F · −7 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Don: Mammoth Charge<small>High. 3 hits. 20F · −15 guarded · 0 on hit.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Sora: Eagle Strike<small>High. 5 hits. 22F · −21 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
@@ -63,7 +63,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>空中払い<small>中段。1ヒット。発生12F · ガード時+6 · +14（ヒット時）。</small></td><td class="cmd">K（空中）</td></tr>
           <tr><td>突きと串刺し<small>上段。2ヒット。発生8F · ガード時-10 · 打ち上げ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>石突きと爪<small>上段。2ヒット。発生7F · ガード時-12 · ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>ドン：二連串刺し<small>上段。2ヒット。発生11F · ガード時-12 · ダウン。</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>ドン：二連串刺し<small>上段。2ヒット。発生11F · ガード時−29 · ダウン。ガードされると2撃目は届かず、−29はその硬直を含む。</small></td><td class="cmd">I, I</td></tr>
           <tr><td>投げ槍<small>上段。1ヒット。発生21F · ガード時−7 · +2（ヒット時）。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>ドン：マンモスの突進<small>上段。3ヒット。発生20F · ガード時−15 · 0（ヒット時）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>ソラ：大鷲の襲撃<small>上段。5ヒット。発生22F · ガード時−21 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>

@@ -41,12 +41,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is coming out. Guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Holy Thrust<small>Shield Jab, Shield Bash (11F · −4), Rising Slash (−4), Mid Cleave (−6), Holy Thrust. Last hit 18F · −18 guarded · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Heaven’s Rise<small>Shield Jab, … , Heaven’s Rise. 17F · −14 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>Bulwark Breaker<small>The shield smash, then the cleave that leaves a cross of light. 18F · −18 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>Holy Thrust<small>Shield Jab, Shield Bash, Rising Slash, Mid Cleave, Holy Thrust. The hits land at 8F, 17F, 27F, 37F and 57F; −18 guarded in total · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>Heaven’s Rise<small>Shield Jab, … , Heaven’s Rise. 8F · −10 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Bulwark Breaker<small>The shield smash, then the cleave that leaves a cross of light. 8F · −10 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
           <tr><td>Low Cleave<small>Low. 18F · −16 guarded · launches.</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>Tripping Shield<small>Low. 17F · −14 guarded · knockdown.</small></td><td class="cmd">U, ↓ + K</td></tr>
-          <tr><td>Low Cut 2 / Shield Sweep<small>Low. J, J (11F · −6), then K: Shield Sweep 17F · −16 guarded · knockdown. J, K goes straight to the sweep.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Low Cut 2 / Shield Sweep<small>Low. J, J (7F · −6), then K: Shield Sweep lands at 37F; −14 guarded in total · knockdown. J, K goes to the sweep after one J (sweep at 25F, −12 guarded).</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots about 30–45). Supers: 395 / 245 alone, about 275 / 172 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
@@ -102,12 +102,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の技が出ている間に次のボタンを押す。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>聖なる突き<small>盾突き、盾殴り（11F・−4）、昇り斬り（−4）、振り下ろし大斬り（−6）、聖なる突き。最後は18F・ガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>天への昇り<small>17F・ガード−14・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>城壁崩し<small>盾で砕き、光の十字を残す大斬り。18F・ガード−18・ダウン。</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>聖なる突き<small>盾突き、盾殴り、昇り斬り、振り下ろし大斬り、聖なる突き。ヒットは8F・17F・27F・37F・57F。全体でガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>天への昇り<small>8F・ガード−10・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>城壁崩し<small>盾で砕き、光の十字を残す大斬り。8F・ガード−10・ダウン。</small></td><td class="cmd">U, K</td></tr>
           <tr><td>下段大斬り<small>下段。18F・ガード−16・打ち上げ。</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>盾引っかけ<small>下段。17F・ガード−14・ダウン。</small></td><td class="cmd">U, ↓ + K</td></tr>
-          <tr><td>下段斬り2／盾払い<small>下段。J、J（11F・−6）、K：盾払い 17F・ガード−16・ダウン。J、Kなら直接盾払い。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>下段斬り2／盾払い<small>下段。J、J（7F・−6）、K：盾払いは37Fでヒット、全体でガード−14・ダウン。J、KならJ1回のあと盾払い（25F・ガード−12）。</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具約30〜45）。超必殺技は単発395／245、コンボ中は約275／172。コンボ中の必殺技は0.5倍から0.2倍。体力は1000。</p>
