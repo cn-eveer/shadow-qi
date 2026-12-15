@@ -13,10 +13,14 @@ const chainOn = f => !!f && f.key === 'ninja' && isSpec(f) && f.kAwake > 0;
     else if (!chaining) { f.chainN = 0; f.chainLast = null; } }
   return r; }; }
 function kuroChain(f, o, inp) { // the cancel: true when a new technique has been started
-  const mv = f.move; if (!chainOn(f) || !mv || !mv.chainAnimal || !inp || !inp.btn || !(inp.ff || inp.bb || inp.bf) || inp.sup || f.y > 0) return false;
+  const mv = f.move; if (!chainOn(f) || !mv || !mv.chainAnimal || f.y > 0) return false;
+  // 1.7.37: the link comes only once this technique's whole active frames and recovery are over, however early it hit: the press is kept until then
+  const total = mv.startup + (mv.active || 0) + (mv.recovery || 0), valid = inp && inp.btn && (inp.ff || inp.bb || inp.bf) && !inp.sup;
+  if (valid && !mv.kcPend) mv.kcPend = { inp: { ...inp, bt: inp.bt }, t: game.frame }; else if (valid) mv.kcPend = { inp: { ...inp }, t: game.frame };
   if (!f.hitConnected || (f.chainN || 0) >= CHAIN_MAX || f.guard < CHAIN_COST || f.guardOutT > 0) return false;
   if ((mv.multi || 1) > 1 && f.hitCount < mv.multi) return false;
-  const end = mv.startup + (mv.active || 0); if (f.mf <= mv.startup || f.mf > end + 8) return false;
+  if (f.mf <= mv.startup || f.mf < total - 1 || f.mf > total + 8) return false;
+  if (!valid) { if (mv.kcPend && game.frame - mv.kcPend.t <= Math.max(20, total)) inp = mv.kcPend.inp; else return false; }
   const sid = resolveSpecial(f, o, inp); if (!sid || !CHAIN_ANIMAL[sid] || CHAIN_ANIMAL[sid] === f.chainLast) return false;
   const s2 = specialMove(sid); if (!s2 || (s2.proj && countProj(f, s2.proj) >= s2.limit)) return false;
   const n = (f.chainN || 0) + 1, last = CHAIN_ANIMAL[sid];

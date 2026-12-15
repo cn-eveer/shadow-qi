@@ -139,7 +139,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | Punch + Kick | Gravity Field | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
 | ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
 | ← ← + Punch + Kick | Prism Rain | 20 | 32 | 30 | launch | 60 | -24 | 38 | 250 | mid | inv | 2→130 / 36→142 |
-| → → + Punch + Kick | Crystal Storm | 18 | 54 | 0 | launch | 90 | +3 | 52 | 391 | — | inv | shot / buff |
+| → → + Punch + Kick | Crystal Storm | 18 | 54 | 0 | launch | 89 | +4 | 56 | 391 | — | inv | shot / buff |
 
 ## Aldric
 
@@ -152,7 +152,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ↓ + U | Crouch Jab | 9 | 12 | 7 | +3 | 14 | -10 | 8 | 23 | low |  | 51→114 / 0→35 |
 | ↓ + I | Blade Rise | 13 | 13 | 6 | launch | 60 | -16 | 6 | 62 | high |  | 27→194 / 93→133 |
 | ↓ + J | Poke | 10 | 13 | 8 | +3 | 16 | -12 | 8 | 27 | low |  | 58→212 / 0→66 |
-| ↓ + K | Trip | 9 | 13 | 13 | +5 | 23 | -16 | 9 | 61 | low |  | 49→194 / 0→53 |
+| ↓ + K | Trip | 9 | 13 | 13 | +5 | 23 | -16 | 9 | 61 | low |  | 49→193 / 0→53 |
 | (in air) U | Jump attack | 4 | 16 | 4 | +5 | 16 | -2 | 10 | 9 | — |  | 10→192 / 30→120 |
 | (in air) I | Jump attack | 5 | 16 | 4 | +3 | 10 | +5 | 14 | 14 | — |  | 34→201 / 101→154 |
 | (in air) J | Jump attack | 4 | 16 | 4 | +5 | 20 | -7 | 10 | 10 | — |  | 10→165 / 10→116 |
@@ -203,7 +203,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ← ← + U | Shell Block | 4 | 14 | 8 | — | — | — | — | — | mid |  | shot / buff |
 | ← ← + I | Spin Dash | 18 | 10 | 18 | launch | 16 | -17 | 11 | 75 | low | A | 31→93 / 28→56 |
 | ← ← + J | Shell Guard | 5 | 30 | 18 | — | — | — | — | — | mid |  | shot / buff |
-| ← ← + K | Geyser | 18 | 15 | 6 | launch | 55 | -19 | 6 | 79 | low |  | 35→95 / 0→110 |
+| ← ← + K | Geyser | 18 | 15 | 6 | launch | 55 | -19 | 6 | 79 | low |  | 37→97 / 0→110 |
 | Punch + Kick | High Tide | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
 | ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
 | ← ← + Punch + Kick | Rapids Rake | 22 | 37 | 30 | launch | 65 | -24 | 43 | 245 | mid | inv | -30→170 / 0→200 |
@@ -393,7 +393,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ↓ + J | Shin Jab | 10 | 12 | 10 | +1 | 15 | -9 | 12 | 20 | low |  | 63→91 / 57→84 |
 | ↓ + K | Garu: Low Bite | 9 | 13 | 17 | +1 | 23 | -15 | 14 | 56 | low |  | 6→134 / 0→36 |
 | ← → + U | Spear Throw | 21 | 14 | 27 | +2 | 44 | -7 | 35 | 62 | mid |  | shot / buff |
-| → → + U | Don: Mammoth Charge | 20 | 13 | 34 | 0 | 47 | -15 | 32 | 140 | mid |  | 63→141 / 0→97 |
+| → → + U | Don: Mammoth Charge | 20 | 13 | 34 | 0 | 47 | -15 | 32 | 140 | mid |  | 63→141 / 0→95 |
 | → → + I | Sora: Eagle Strike | 22 | 23 | 28 | launch | 32 | -21 | 30 | 61 | high |  | 51→156 / 54→172 |
 | → → + J | Garu: Low Dash Bite | 16 | 17 | 30 | +1 | 48 | -11 | 36 | 63 | low |  | -5→94 / 0→44 |
 | → → + K | Garu: Sabre Pounce | 26 | 20 | 5 | launch | 63 | -33 | 23 | 172 | mid |  | -5→94 / 0→190 |

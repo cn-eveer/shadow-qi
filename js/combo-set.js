@@ -98,7 +98,7 @@ function pickDistinctCombos(all, n, key) {
 }
 for (const key of Object.keys(COMBO_PICK)) { const all = COMBO_SET[key] || []; if (all.length) COMBO_PICK[key] = pickDistinctCombos(all, 10, key).map(d => d.name); }
 // samples that are always listed (they show a technique the rule above would drop): Kuro's Rat, Rabbit, Dog and Beast Chain samples go in before the Longest / Max damage ones
-const COMBO_FORCE = { ninja: ['Dog cross-through', 'Rat feint → overhead heel', 'Rabbit Moon Leap: anti-air bounce', 'Beast Chain: Snake → Dragon → flurry'] };
+const COMBO_FORCE = { ninja: ['Dog cross-through', 'Rat feint → overhead heel', 'Rabbit Moon Leap: anti-air bounce'] };
 for (const key of Object.keys(COMBO_FORCE)) { const all = COMBO_SET[key] || [], pick = COMBO_PICK[key]; if (!pick || !pick.length) continue;
   const bare = n => n.replace(/^\d+\.\s/, ''), have = new Set(pick.map(bare)), add = COMBO_FORCE[key].filter(n => !have.has(n) && all.some(d => bare(d.name) === n)).map(n => all.find(d => bare(d.name) === n).name);
   const at = pick.findIndex(n => /^\d*\.?\s*(Longest|Max damage)/.test(n)); if (at < 0) pick.push(...add); else pick.splice(at, 0, ...add); }
