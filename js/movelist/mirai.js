@@ -88,7 +88,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ドローン射出<small>上段。2ヒット。発生16F · 射程380px · ガード時−6 · スタン。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>プロペラキック<small>上段。5ヒット。発生16F · ガード時−16 · 打ち上げ。 ヒット・ガード・空振りのどれでも空中に跳び上がる。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>メテオパンチ<span class="tg ovh">中段</span><small>中段。3ヒット。発生9F · 真下へ拳で叩きつける重い一撃（横に進むジェットラッシュとは別物） · ガード時−8 · ダウン。ヒットかガードで空中に跳ね返る。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + I</td></tr>
-          <tr><td>ループブースト<span class="tg ovh">中段</span><small>上段→上段。2ヒット。発生14F · 相手の頭上を宙返りで越えて背後に着地する。上からかかと、そのあと振り向いて背中へ蹴る · ガード時−8 · 相手が跳ねる。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + K</td></tr>
+          <tr><td>ループブースト<span class="tg ovh">中段</span><small>中段→上段。2ヒット。発生14F · 相手の頭上を宙返りで越えて背後に着地する。上からかかと、そのあと振り向いて背中へ蹴る · ガード時−8 · 相手が跳ねる。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + K</td></tr>
           <tr><td>ジェットラッシュ<span class="tg ovh">中段</span><small>中段。2ヒット。発生8F · 約200px飛ぶ長い水平の突進。飛びながら相手の高さまで降りてくる · ガード時−6。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + U</td></tr>
           <tr><td>ジェットヒールダイブ<span class="tg ovh">中段</span><small>中段。2ヒット。発生10F · 宙返りのあと、相手の上へ寄ってからかかとのジェットで真下に急降下 · ガード時−6。ヒット・ガード・空振りのどれでも空中に跳ね返る。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + J</td></tr>
           <tr><td>空中スカイリフト<span class="tg ovh">中段</span><small>中段。発生11F · ジェットで約100px真上へ昇りながら蹴り上げる。打ち上げた相手・空中の相手をさらに高く運ぶ用 · ガード時−16 · 打ち上げ。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + K</td></tr>

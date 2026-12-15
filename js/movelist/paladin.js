@@ -18,15 +18,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Rising Blade<small>High. 15F · −16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Shield Trip<small>Low. 16F · −13 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Pommel / Air Knee / Air Cleave / Air Shield Drop<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
-          <tr><td>Smiting Dive<small>High. The sword driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Shield Drop<small>High. The shield dropped on them from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Smiting Dive<small>Mid. The sword driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Shield Drop<small>Mid. The shield dropped on them from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Light Wave<small>High. 18F · +6 guarded · +10 on hit. A crescent of light across the stage; long hit-stun and guard-stun, so he is ahead after it.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Shield Throw<small>High. 22F · +8 guarded · stuns. The shield flung out, spinning (it is off his arm while it flies). It goes through a crouching guard.</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Shield Throw<small>Mid. 22F · +8 guarded · stuns. The shield flung out, spinning (it is off his arm while it flies). It goes through a crouching guard.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Rampart Charge<small>High. 22F · −10 guarded · knockdown. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Judgement Thrust<small>High. 20F · −14 guarded · launches. A lunging thrust with a blade of light.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Crouching Slash<small>Low. 24F · −13 guarded · bounces them. He runs in low and cuts at their legs.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Crusader Leap<span class="tg ovh">Mid</span><small>Mid. 30F · −15 guarded · bounces them. A heavy leap; he crashes down sword first.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Bulwark Parry<small>A shield parry from the 4th frame for 14 frames. A blow from the front is caught and he shoves them far away, unhurt. Works even while guarding. It also parries jump attacks and overheads, and holds 12 frames longer against them. Costs 15% of the guard meter (not usable with the meter empty).</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Bulwark Parry<small>A shield parry from the 4th frame for 14 frames. A blow from the front is caught and he shoves them far away, unhurt. Works even while guarding. It also parries jump attacks and mids from above, and holds 12 frames longer against them. Costs 15% of the guard meter (not usable with the meter empty).</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Riposte Parry<small>The same quick parry, answered with a riposte (60 damage, knockdown). Costs 15% of the guard meter.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Aegis<small>A sphere of light stops everything, from the front, behind and above, for four seconds; he moves and attacks freely inside it. It uses 40% of his guard meter, and it holds only three hits before it breaks (a quarter of the damage gets through). It ends as soon as Aldric lands a hit of his own (a guarded one doesn't count). Grabs go through it. The power-up's guard refill is off while it is up. A very short cast, 8 frames (hit him then for a counter hit). Not usable while the guard meter is empty, and his empty guard meter takes 15 seconds to come back.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Rising Parry<small>A low parry from the 4th frame: he crouches with the shield down. A low caught from the front is answered with a rising strike that launches (46). Costs 15% of the guard meter.</small></td><td class="cmd">← ← + K</td></tr>
@@ -79,10 +79,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>剣上げ<small>上段。15F・ガード−16・打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>盾足払い<small>下段。16F・ガード−13・ダウン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中柄打ち／空中膝／空中大斬り／空中盾落とし<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
-          <tr><td>裁きの急降下<small>上段。空中から剣を突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
-          <tr><td>盾落とし<small>上段。空中から盾を落とす：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
+          <tr><td>裁きの急降下<small>中段。空中から剣を突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
+          <tr><td>盾落とし<small>中段。空中から盾を落とす：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
           <tr><td>光波<small>上段。18F・ガード+6・ヒット+10。光の三日月が画面を飛ぶ。のけぞり・ガード硬直が長く、当たったあとはアルドリックが有利。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>盾投げ<small>上段。22F・ガード+8・ヒット：気絶。盾を回転させて投げる（飛んでいる間は腕から外れる）。しゃがみガードを抜ける。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>盾投げ<small>中段。22F・ガード+8・ヒット：気絶。盾を回転させて投げる（飛んでいる間は腕から外れる）。しゃがみガードを抜ける。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>城壁突撃<small>上段。22F・ガード−10・ダウン。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>裁きの突き<small>上段。20F・ガード−14・打ち上げ。光の刃をのばす突進突き。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>しゃがみ斬り<small>下段。24F・ガード−13・バウンド。低く駆け込み足元を斬る。</small></td><td class="cmd">→ → + J</td></tr>

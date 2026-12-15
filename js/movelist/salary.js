@@ -20,14 +20,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Overtime Uppercut<small>High. 19F · −16 guarded · launches. A fist from the floor, for a promotion.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Briefcase Trip<small>Low. 20F · −13 guarded · knockdown. The briefcase swept along the floor at their feet.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Card Flick / Air Knee / Air Briefcase Drop / Air Heel Kick<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
-          <tr><td>Briefcase Meteor<small>High. The briefcase driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Express Dive<small>High. A diving kick from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Briefcase Meteor<small>Mid. The briefcase driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Express Dive<small>Mid. A diving kick from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Business Card<small>High. 16F · +6 guarded · +10 on hit. A business card flung flat across the stage; long hit-stun and guard-stun, so he is ahead after it. 32.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Stapler Toss<small>High. 22F · +8 guarded · +12 on hit. The office stapler lobbed in an arc. 46.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Paper Cut Dash<small>High. 22F · −10 guarded · knockdown. A crouched run across the stage, a sheet of paper held out like a blade.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Briefcase Smash<small>High, mid. 28F · −14 guarded · launches. A desperate leap, the briefcase brought down.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Briefcase Smash<small>Mid, mid. 28F · −14 guarded · launches. A desperate leap, the briefcase brought down.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Wet Floor Slide<small>Low. 24F · −13 guarded · bounces them. He sets down a sign and slips past it, feet first.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Rush Hour Kick<small>High. 26F · −15 guarded · knockdown. "I'm late!" A sprint and a flying kick.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Rush Hour Kick<small>Mid. 26F · −15 guarded · knockdown. "I'm late!" A sprint and a flying kick.</small></td><td class="cmd">→ → + K</td></tr>
           <tr class="super"><td>Angel Possession (1 bar)<small>The little angel rises off his shoulder, grows behind him and steps into him (an instant call, 1 bar; MP 100; 6 s cooldown). For 10 s: his guard meter refills fast, guarding costs half, the damage of the blow that hit him last can be won back (it flows back after a moment; the next hit replaces what was left to recover), he takes 15% less (and deals 10% less) — and his commands change: → → + U Divine Jab, → → + I Halo Fist, → → + J Angel Glide, → → + K Holy Ascension, ← ← + U Blessing, ← ← + I Holy Ward, ← ← + J Heaven’s Gaze; ← ← + K calls the devil instead. His heavy punch is the Holy Palm.</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>Devil Possession (1 bar)<small>The little devil rises off his shoulder, grows behind him and steps into him (an instant call, 1 bar; MP 100; 6 s cooldown). For 10 s: every blow does 30% more and is 2 frames less punishable on guard, but he takes 15% more — and his commands change: → → + U Beast Lunge, → → + I Savage Maul, → → + J Tail Lash, → → + K Tail Hook, ← ← + U Beckon, ← ← + J Tail Whip, ← ← + K Soul Drain; ← ← + I calls the angel instead. His heavy punch is the Hellclaw.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Dogeza Uppercut<small>High. 22F · −14 guarded · launches. He dashes in bowed low in a full apology... then springs up with an uppercut.</small></td><td class="cmd">← → + K</td></tr>
@@ -81,14 +81,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>残業アッパー<small>上段。19F・ガード−16・打ち上げ。昇進をかけて床から振り上げる拳。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>カバン足引っかけ<small>下段。20F・ガード−13・ダウン。床を這うように払うカバン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中名刺弾き／空中膝／空中カバン落とし／空中かかと蹴り<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
-          <tr><td>カバン流星<small>上段。空中からカバンを突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
-          <tr><td>急行ダイブ<small>上段。空中からの急降下キック：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
+          <tr><td>カバン流星<small>中段。空中からカバンを突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
+          <tr><td>急行ダイブ<small>中段。空中からの急降下キック：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
           <tr><td>名刺手裏剣<small>上段。16F・ガード+6・ヒット+10。名刺が画面を真っ直ぐ飛ぶ。のけぞり・ガード硬直が長く、当たったあとは田中が有利。32。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>ホッチキス投げ<small>上段。22F・ガード+8・ヒット+12。オフィスのホッチキスを山なりに投げる。46。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>ペーパーカットダッシュ<small>上段。22F・ガード−10・ダウン。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>カバン叩き<small>上段（頭上から）。28F・ガード−14・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>カバン叩き<small>中段（頭上から）。28F・ガード−14・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>濡れた床スライド<small>下段。24F・ガード−13・バウンド。看板を置いて、そのまま足から滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ラッシュアワーキック<small>上段。26F・ガード−15・ダウン。「遅刻だ！」全力疾走からの飛び蹴り。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ラッシュアワーキック<small>中段。26F・ガード−15・ダウン。「遅刻だ！」全力疾走からの飛び蹴り。</small></td><td class="cmd">→ → + K</td></tr>
           <tr class="super"><td>天使憑依（1ゲージ）<small>肩の小さな天使が舞い上がり、背後で大きくなって彼に入り込む（ほぼ即時の呼び出し、1ゲージ、MP100、クールダウン6秒）。10秒間：ガードゲージが素早く回復し、ガードで減る量は半分、最後に受けた攻撃のダメージは取り戻せる（少しして戻ってくる。次に被弾すると、残りは最新の一撃の分に置き換わる）。受けるダメージが15%減る（与えるダメージも10%減）。さらに技が入れ替わる：→→+U 神聖ジャブ、→→+I 光輪拳、→→+J 天使の滑空、→→+K 聖なる上昇、←←+U 祝福、←←+I 聖なる結界、←←+J 天の眼差し。←←+Kで代わりに悪魔を呼ぶ。強パンチは聖掌。</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>悪魔憑依（1ゲージ）<small>肩の小さな悪魔が舞い上がり、背後で大きくなって彼に入り込む（ほぼ即時の呼び出し、1ゲージ、MP100、クールダウン6秒）。10秒間：攻撃のダメージが30%増え、ガードされても2フレ有利になるが、受けるダメージが15%増える。さらに技が入れ替わる：→→+U 獣の突進、→→+I 蛮爪、→→+J 尾の連打、→→+K 尾の鉤打ち、←←+U 手招き、←←+J 尾の鞭、←←+K 魂吸い。←←+Iで代わりに天使を呼ぶ。強パンチは地獄爪。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>土下座アッパー<small>上段。22F・ガード−14・打ち上げ。深々と頭を下げたまま駆け寄り…跳ね起きてアッパー。</small></td><td class="cmd">← → + K</td></tr>

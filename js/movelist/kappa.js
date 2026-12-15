@@ -12,16 +12,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Claw Jab<small>High. 15F · −3 guarded · +4 on hit. A skitter in, the claw jabbed out at head height.</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>Ankle Claw<small>Low. 16F · −6 guarded · +2 on hit. Crouched, the claw raked along their ankles.</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>Rending Claws<small>High. 20F · −10 guarded · knockdown. Both claws over his head, then crossed down in an X.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Beak Snap<span class="tg aa">Anti-air</span><small>High. 22F · −12 guarded · +1 on hit. The head drawn back, then the beak snapping out in a lunge. Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Beak Snap<span class="tg aa">Anti-air</span><small>High. 22F · −12 guarded · +1 on hit. The head drawn back, then the beak snapping out in a lunge. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Creek Jab<small>Low. 14F · −4 guarded · +3 on hit. A quick claw out of the crouch.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Belly Dive<small>Low. 15F · −5 guarded · +2 on hit. He dives in head first and slides along the floor, flat and low.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Surfacing Rake<small>Low. 19F · −16 guarded · launches. The claws brought up from the floor with a splash.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Shell Sweep<small>Low. 21F · −13 guarded · knockdown. The shell and tail swept along the floor.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Rake / Air Claw Drop / Air Rending Claws / Water Drop<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
-          <tr><td>Claw Plunge<small>High. Claws first, straight down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
-          <tr><td>Shell Drop<small>High. The shell dropped on them from the air: a bounce, 70 damage. It always bounces, even deep in a combo.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Claw Plunge<small>Mid. Claws first, straight down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Shell Drop<small>Mid. The shell dropped on them from the air: a bounce, 70 damage. It always bounces, even deep in a combo.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Dish Throw<small>High. 18F · +5 guarded · +16 on hit. The dish on his head flies out spinning and comes back (he’s bald until it does). One hit; he is ahead after it, so a U follows.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Water Bubble<small>High. 22F to throw; a lobbed bubble that bursts on them about 50 frames later and leaves them dizzy and dripping (56F of stun on a hit). It lands long after he has recovered, so it has no guard number: it is a trap.</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Water Bubble<small>Mid. 22F to throw; a lobbed bubble that bursts on them about 50 frames later and leaves them dizzy and dripping (56F of stun on a hit). It lands long after he has recovered, so it has no guard number: it is a trap.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Claw Frenzy<small>High. 22F · −10 guarded · knockdown. He charges across the stage, armored, and rakes them down in a wild X (one hit).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Water Cannon<small>High. 24F · −14 guarded · knockdown. A jet of water from his beak, across about two fifths of the stage.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Belly Slide<small>Low. 20F · −13 guarded · launches. He drops flat and slides in along the floor.</small></td><td class="cmd">→ → + J</td></tr>
@@ -76,13 +76,13 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>くちばし噛みつき<span class="tg aa">対空</span><small>上段。22F・ガード−12・ヒット+1。頭を引き、踏み込んでくちばしで噛みつく。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>小川の爪突き<small>下段。14F・ガード−4・ヒット+3。しゃがんだまま素早く爪を突き出す。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>腹ばいダイブ<small>下段。15F・ガード−5・ヒット+2。頭から飛び込み、平たく低く床を滑る。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>浮上かき<small>上段。19F・ガード−16・打ち上げ。水しぶきとともに床から爪を振り上げる。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>浮上かき<small>下段。19F・ガード−16・打ち上げ。水しぶきとともに床から爪を振り上げる。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>甲羅払い<small>下段。21F・ガード−13・ダウン。甲羅と尾で床をなぎ払う。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中かき／空中爪落とし／空中引き裂き爪／水滴<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU / J / I / K</td></tr>
-          <tr><td>爪の急降下<small>上段。空中から爪を先に真下の相手へ：ダウン、70ダメージ。</small></td><td class="cmd">空中で→ → + I</td></tr>
-          <tr><td>甲羅落とし<small>上段。空中から甲羅を叩きつける：バウンド、70ダメージ。コンボ中でも必ずバウンドする。コンボ中でも必ずバウンドする。</small></td><td class="cmd">空中で← ← + K</td></tr>
+          <tr><td>爪の急降下<small>中段。空中から爪を先に真下の相手へ：ダウン、70ダメージ。</small></td><td class="cmd">空中で→ → + I</td></tr>
+          <tr><td>甲羅落とし<small>中段。空中から甲羅を叩きつける：バウンド、70ダメージ。コンボ中でも必ずバウンドする。コンボ中でも必ずバウンドする。</small></td><td class="cmd">空中で← ← + K</td></tr>
           <tr><td>皿投げ<small>上段。18F・ガード+5・ヒット+16。頭の皿が回転しながら飛んで戻ってくる（戻るまでは皿なし）。ヒットは1回。当たるとこちらが有利なのでUが続く。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>水玉<small>上段。投げるまで22F。放物線を描く水泡が約50フレーム後に弾け、相手を濡らして目を回す（ヒット時56Fの気絶）。着弾はカッパが動けるようになったずっと後なのでガード硬直差はなし：罠として使う。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>水玉<small>中段。投げるまで22F。放物線を描く水泡が約50フレーム後に弾け、相手を濡らして目を回す（ヒット時56Fの気絶）。着弾はカッパが動けるようになったずっと後なのでガード硬直差はなし：罠として使う。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>狂乱の爪<small>上段。22F・ガード−10・ダウン。アーマー付きで画面を駆け抜け、荒々しいX字の爪で叩き伏せる（1ヒット）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>水鉄砲<small>上段。24F・ガード−14・ダウン。くちばしから放つ水流が画面の約5分の2を貫く。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>腹ばいスライド<small>下段。20F・ガード−13・打ち上げ。平たく伏せて床を滑り込む。</small></td><td class="cmd">→ → + J</td></tr>

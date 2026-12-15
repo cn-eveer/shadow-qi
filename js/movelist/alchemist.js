@@ -26,7 +26,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Great Stone <small>High. One huge, slow stone that takes over half a full guard (a second one breaks it) and knocks them down; he's free the moment it's thrown, plus on guard. (K no longer charges.)</small></td><td class="cmd">← → + K</td></tr>
           <tr><td>Crouching Stone <small>Thrown from a crouch at chest height: a top (stand to guard).</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Crouching Golem Backhand <small>↓ + K: he stays crouched and orders the golem's backhand (no stones).</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>Stone Lob <small>Low (drops from above). It stuns.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Stone Lob <small>Mid (drops from above). It stuns.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Trap Stone <small>Set on the floor ahead; bursts when they step on it, or after six seconds. Six at most.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Golem Shield Bash <small>High. A slab of stone that stops shots and bashes; safe.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Golem Tackle <small>High. It charges in from anywhere; punishable when guarded. On someone in the air: Golem Meteor, a leap that slams them into the floor (the bounce).</small></td><td class="cmd">→ → + I</td></tr>
@@ -82,7 +82,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>大石 <small>上段。大きくて遅い石を一つ投げる。満タンのガードの半分以上を削り（2発目で割れる）、ダウンを奪う。（Kの溜めは廃止。）</small></td><td class="cmd">← → + K</td></tr>
           <tr><td>しゃがみ投げの石 <small>しゃがんで胸の高さに投げる上段。立ちガードで防ぐ。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>しゃがみゴーレム裏拳 <small>↓＋K：しゃがんだまま、ゴーレムに裏拳を命じる（石は投げない）。</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>石の山なり投げ <small>下段（上から落ちる）。気絶させる。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>石の山なり投げ <small>中段（上から落ちる）。気絶させる。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>罠の石 <small>前方の床に置く。踏むか6秒で爆発。最大6個。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ゴーレムシールドバッシュ <small>上段。飛び道具を止めて殴る。反撃されない。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>ゴーレムタックル <small>上段。どこからでも突進。ガードされると反撃を受ける。空中の相手には：ゴーレムメテオ（跳んで床に叩きつける・バウンド）。</small></td><td class="cmd">→ → + I</td></tr>
