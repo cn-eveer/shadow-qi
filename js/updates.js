@@ -4,6 +4,11 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.36', date: '2026-12-15', notes: [
+    { g: 'クロ', items: [
+      '後続技のある技（牛突蹴り・龍落とし・犬の十字牙）：早く当たっても、残りの持続と硬直が終わるまで後続技は出ない。',
+    ] },
+  ] },
   { v: '1.7.35', date: '2026-12-15', notes: [
     { g: 'クロ', items: [
       '犬の十字牙・龍落としの走る距離が、前ダッシュ2回分を超えないように修正。',

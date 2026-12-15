@@ -431,7 +431,7 @@ const kuroDoubleReach = f => 0;
   if (isSpec(f) && f.key === 'ninja' && mv && mv.kPower && !mv.kFor) { const m2 = specPowerMove(36, 30); m2.kFor = true; arguments[1] = mv = m2; } // (Kuro's gathering: 36F, not 56F)
   const meter0 = f.meter, r = base.apply(this, arguments), pre0 = f.pre;
   if (isSpec(f) && mv && f.move === mv) {
-    if (f.key === 'ninja' && KURO_FOLLOW[mv.id]) { mv.chain = { ...KURO_FOLLOW[mv.id] }; mv.chainLate = mv.recovery + 6; } // (a technique's follow-ups: pressed through it or early in its recovery)
+    if (f.key === 'ninja' && KURO_FOLLOW[mv.id]) { mv.kFullRec = true; mv.chain = { ...KURO_FOLLOW[mv.id] }; mv.chainLate = mv.recovery + 6; } // (a technique's follow-ups: pressed through it or early in its recovery)
     if (mv.kTackle) { f.guard = Math.max(0, f.guard - TACKLE_GUARD); f.guardIdle = 0; } // (the tackle: paid from the guard meter)
     if (mv.kPower) f.meter = Math.max(0, meter0 - 100); // (the power-up: one bar)
     if (mv.kSuperCost) { f.meter = Math.max(0, meter0 - mv.kSuperCost * 100); f.invul = Math.max(f.invul || 0, mv.kInvAll || 0); } // (supers: invincible through startup and active)
