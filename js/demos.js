@@ -639,6 +639,7 @@ function comboStep(f, o, steps, st, out) {
   else if (s.when === 'airAny') go = f.state === 'jump' && !f.airAttacked && f.vy < 3; // any attack in the air, near the top of the jump
   else if (s.when === 'counterTell') go = free && o.state === 'attack' && o.move && ((o.pre > 0 && (o.move.preTotal - o.pre) >= 2) || (o.move.held && !o.move.fired && o.mf >= 2) || (o.move.aegis && o.mf >= 2 && o.mf < 14)); // they're doing their tell (or charging): hit them first
   else if (s.when === 'chain') go = f.state === 'attack' && f.move && f.move.chain && !f.chainQ && f.mf >= 2;
+  else if (s.when === 'ratPress') go = f.state === 'attack' && f.move && f.move.id === 'kuroParry' && f.mf >= 2 && f.mf <= 12; // (Kuro: U pressed during the Wool Decoy turns its counter into the Rat Barrage)
   else if (s.when === 'ratStop') go = f.state === 'attack' && f.move && f.move.id === 'vanishSlide' && !f.move.ratBranch && f.mf >= 22 && f.mf <= 28; // (Kuro's Rat Feint Sweep: after the dash has stopped, the J or K that picks the blow)
   else if (s.when === 'follow') go = f.state === 'attack' && f.move && f.move.follow && !f.followQ && f.mf >= f.move.follow.from;
   else if (s.when === 'stun' && o.state === 'stunned') { // dash in on a stunned opponent, then launch
@@ -663,7 +664,7 @@ function comboStep(f, o, steps, st, out) {
   } else if (s.when === 'link') { // after a move with lots of hitstun: act again as soon as he's free
     go = free && (o.state === 'hitstun' || o.state === 'stunned');
   } else if (s.when === 'cancel') {
-    go = f.state === 'attack' && f.move && !f.chainQ && f.hitConnected && f.mf > f.move.startup && !(f.key === 'salary' && s.inp.bb && !s.inp.sup && (s.inp.btn === 'hp' || s.inp.btn === 'hk') && !(o.state === 'knock' && o.juggle)); // after the queued hit has started and landed (Tanaka's call of the angel or the devil only while they are in the air in a juggle or a bounce — never on a guard or a plain hit)
+    go = f.state === 'attack' && f.move && !f.chainQ && f.hitConnected && f.mf > f.move.startup && !(f.key === 'ninja' && f.y > 0 && f.move.kSeq && (f.move.multi || 1) > 1 && f.hitCount < f.move.multi) /* (Kuro's air techniques: the cancel is pressed once every blow of the move has landed) */ && !(f.key === 'salary' && s.inp.bb && !s.inp.sup && (s.inp.btn === 'hp' || s.inp.btn === 'hk') && !(o.state === 'knock' && o.juggle)); // after the queued hit has started and landed (Tanaka's call of the angel or the devil only while they are in the air in a juggle or a bounce — never on a guard or a plain hit)
   } else if (s.when === 'ground' && o.state === 'down' && o.st > 6) {
     if (dist > 75 && free && !s.inp.far) { out.h = fwd; return out; } // (a leap doesn't need to walk in first)
     go = free;
