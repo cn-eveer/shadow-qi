@@ -5,6 +5,9 @@
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.15', date: '2026-12-16', notes: [
+    { g: '全員', items: [
+      '連続技サンプルは5ヒット以上のものだけ表示。',
+    ] },
     { g: 'テツ', items: [
       '空中の新技：→→＋U 気掌押し、→→＋J 突進蹴り、←←＋I 壁砕き掌。浮かせた相手を壁まで運べる。',
       '壁砕き：壁際で相手を叩きつけて連続技が続く（ジャグル・バウンドには数えない）。',
