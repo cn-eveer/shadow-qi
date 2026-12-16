@@ -2306,29 +2306,30 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Normals armor (v1.7.14).</b> His high and body-height normals (U, I, K) are armored through their active frames: one hit is absorbed (it costs guard meter), and the blow goes on. Low normals have none.</p>
       <p class="note"><b>Armor (v1.7.14).</b> Third Form: Layered Flames has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
+      <p class="note"><b>Tuned (v1.7.16).</b> Normals push the opponent back less; techniques recover 18–22F (was 27–37F) with −6…−14 on guard (was −15…−33), start-up 16F (Ninth Form 20F); every string hit steps her forward about 40 px.</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td>Tip Thrust<small>High. 2 hits. 8F · −6 guarded · 0 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>Shin Reap<small>High. 2 hits. 7F · −6 guarded · 0 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Kesa Cut<small>High. 3 hits. 11F · −10 guarded · 0 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Body Reap<small>High. 3 hits. 9F · −6 guarded · +1 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Kesa Cut<small>High. 3 hits. 10F · −8 guarded · 0 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Body Reap<small>High. 3 hits. 10F · −6 guarded · +1 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Low Thrust<small>Low. 2 hits. 9F · −7 guarded · +1 on hit.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Foot Cut<small>Low. 2 hits. 10F · −9 guarded · +1 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Wind<span class="tg aa">Anti-air</span><small>High. 2 hits. 13F · −15 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Grass Reap<small>Low. 3 hits. 9F · −15 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Rising Wind<span class="tg aa">Anti-air</span><small>High. 2 hits. 12F · −10 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Grass Reap<small>Low. 3 hits. 10F · −6 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Thrust<span class="tg ovh">Mid</span><small>Mid. 2 hits. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Reap<span class="tg ovh">Mid</span><small>Mid. 2 hits. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Helm Splitter<span class="tg ovh">Mid</span><small>Mid. 3 hits. 11F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Air Sweep<span class="tg ovh">Mid</span><small>Mid. 3 hits. 12F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
-          <tr><td>First Form: Running Bonfire<small>High. 3 hits. 22F up close (43F from 300 px away) · travels 380 px · −7 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Second Form: Drawn Fire<small>High. 3 hits. 21F up close (27F from 200 px away) · moves about 260 px · −15 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Third Form: Layered Flames<span class="tg arm">Armor</span><small>High. 5 hits. 17F up close (27F from 200 px away) · moves about 120 px · −21 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Fourth Form: Creeping Fire<small>Low. 4 hits. 17F up close (27F from 300 px away) · moves about 220 px · −11 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Fifth Form: Fire Pillar<span class="tg aa">Anti-air</span><small>High. 5 hits. 14F · −33 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>First Form: Running Bonfire<small>High. 3 hits. 16F up close (the flight adds time from afar) · travels 380 px · −6 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Second Form: Drawn Fire<small>High. 3 hits. 16F up close (about 26F from 200 px away) · moves about 260 px · −10 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Third Form: Layered Flames<span class="tg arm">Armor</span><small>High. 5 hits. 16F up close (about 26F from 200 px away) · moves about 120 px · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Fourth Form: Creeping Fire<small>Low. 4 hits. 16F up close (about 26F from 300 px away) · moves about 220 px · −8 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Fifth Form: Fire Pillar<span class="tg aa">Anti-air</span><small>High. 5 hits. 16F · −14 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Sixth Form: Lantern Return<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is High · 3 hits. 59F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Seventh Form: Bonfire Moon<small>High. 6 hits. 14F · −23 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Eighth Form: Lingering Ember<small>High. 3 hits. 17F · moves about 100 px · −19 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Ninth Form: Leaping Spark<small>Mid. 5 hits. 31F · moves about 110 px · −27 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Seventh Form: Bonfire Moon<small>High. 6 hits. 16F · −12 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Eighth Form: Lingering Ember<small>High. 3 hits. 16F · moves about 100 px · −10 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Ninth Form: Leaping Spark<small>Mid. 5 hits. 20F · moves about 110 px · −14 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Tenth Form: Dripping Fire<span class="tg ovh">Mid</span><small>Mid. 4 hits. 11F · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Eleventh Form: Spark Turn<span class="tg ovh">Mid</span><small>Mid. 3 hits. 15F · −9 guarded · bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr class="super"><td>Lv2: Final Form: Thousand Lanterns (2 bars)<small>9 hits. 7F · moves about 200 px · −20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
@@ -2359,29 +2360,30 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>通常技のアーマー（v1.7.14）。</b>上段・胴の通常技（U・I・K）は持続フレーム中アーマー付き：1発は受けて技が続く（ガードゲージを使う）。下段の通常技にはない。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Third Form: Layered Flamesは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
+      <p class="note"><b>調整（v1.7.16）。</b> 通常技の押し戻しを弱くした。技の硬直は18〜22F（以前27〜37F）、ガード−6〜−14（以前−15〜−33）、発生は16F（玖ノ型は20F）。連携の各段で約40px前へ踏み込む。</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td>切先突き<small>上段。2ヒット。発生8F · ガード時−6 · ヒット時0。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>脛薙ぎ<small>上段。2ヒット。発生7F · ガード時−6 · ヒット時0。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>袈裟斬り<small>上段。3ヒット。発生11F · ガード時−10 · ヒット時0。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>胴薙ぎ<small>上段。3ヒット。発生9F · ガード時−6 · ヒット時+1。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>袈裟斬り<small>上段。3ヒット。発生10F · ガード時−8 · ヒット時0。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>胴薙ぎ<small>上段。3ヒット。発生10F · ガード時−6 · ヒット時+1。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>下段突き<small>下段。2ヒット。発生9F · ガード時−7 · ヒット時+1。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>足元斬り<small>下段。2ヒット。発生10F · ガード時−9 · ヒット時+1。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>逆風<span class="tg aa">対空</span><small>上段。2ヒット。発生13F · ガード時−15 · 打ち上げ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>草薙ぎ<small>下段。3ヒット。発生9F · ガード時−15 · ヒット時+1。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>逆風<span class="tg aa">対空</span><small>上段。2ヒット。発生12F · ガード時−10 · 打ち上げ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>草薙ぎ<small>下段。3ヒット。発生10F · ガード時−6 · ヒット時+1。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中突き<span class="tg ovh">中段</span><small>中段。2ヒット。発生8F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 U</td></tr>
           <tr><td>空中薙ぎ<span class="tg ovh">中段</span><small>中段。2ヒット。発生8F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 J</td></tr>
           <tr><td>兜割り<span class="tg ovh">中段</span><small>中段。3ヒット。発生11F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>空中回し斬り<span class="tg ovh">中段</span><small>中段。3ヒット。発生12F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
-          <tr><td>壱ノ型 篝火走り<small>上段。3ヒット。近くで22F（300px離れると43F）· 射程380px · ガード時−7 · ヒット時+2。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>弐ノ型 抜き火<small>上段。3ヒット。近くで21F（200px離れると27F）· 約260px進む · ガード時−15 · ダウン。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>参ノ型 焔重ね<span class="tg arm">アーマー</span><small>上段。5ヒット。近くで17F（200px離れると27F）· 約120px進む · ガード時−21 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>肆ノ型 地這い火<small>下段。4ヒット。近くで17F（300px離れると27F）· 約220px進む · ガード時−11 · ダウン。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>伍ノ型 立ち火柱<span class="tg aa">対空</span><small>上段。5ヒット。発生14F · ガード時−33 · 打ち上げ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>壱ノ型 篝火走り<small>上段。3ヒット。近くで16F（遠いと飛行分遅れる）· 射程380px · ガード時−6 · ヒット時+2。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>弐ノ型 抜き火<small>上段。3ヒット。近くで16F（200pxで約26F）· 約260px進む · ガード時−10 · ダウン。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>参ノ型 焔重ね<span class="tg arm">アーマー</span><small>上段。5ヒット。近くで16F（200pxで約26F）· 約120px進む · ガード時−12 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>肆ノ型 地這い火<small>下段。4ヒット。近くで16F（300pxで約26F）· 約220px進む · ガード時−8 · ダウン。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>伍ノ型 立ち火柱<span class="tg aa">対空</span><small>上段。5ヒット。発生16F · ガード時−14 · 打ち上げ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>陸ノ型 灯返し<small>6F目から24F間の当て身（発生6F）。返しは上段・3ヒット。何も取れなければ全体で59F。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>漆ノ型 篝月<small>上段。6ヒット。発生14F · ガード時−23 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>捌ノ型 残り火<small>上段。3ヒット。発生17F · 約100px進む · ガード時−19 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>玖ノ型 飛び火<small>中段。5ヒット。発生31F · 約110px進む · ガード時−27 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>漆ノ型 篝月<small>上段。6ヒット。発生16F · ガード時−12 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>捌ノ型 残り火<small>上段。3ヒット。発生16F · 約100px進む · ガード時−10 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>玖ノ型 飛び火<small>中段。5ヒット。発生20F · 約110px進む · ガード時−14 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>拾ノ型 火垂れ<span class="tg ovh">中段</span><small>中段。4ヒット。発生11F · ガード時−12 · ダウン。</small></td><td class="cmd">空中 → → + I</td></tr>
           <tr><td>拾壱ノ型 火の粉返し<span class="tg ovh">中段</span><small>中段。3ヒット。発生15F · ガード時−9 · バウンド。</small></td><td class="cmd">空中 ← ← + K</td></tr>
           <tr class="super"><td>Lv2: 終ノ型 千灯万華（2ゲージ）<small>9ヒット。発生7F · 約200px進む · ガード時−20 · ダウン。</small></td><td class="cmd">← ← + パンチ+キック</td></tr>
@@ -24967,7 +24969,7 @@ const NORMAL_PUSH = {
   kappa: {p0s: 13, p1s: 90, k0s: 20, k1s: 11, p0c: 24, k0c: 32, k1c: 17},
   gunman: {p0s: 48, p1s: 90, k0s: 48, k1s: 80, p0c: 67, k0c: 80, k1c: 80},
   salary: {p0s: 46, p1s: 90, k0s: 28, k1s: 42, p0c: 31, k0c: 20, k1c: 19},
-  kagu: {p0s: 40, p1s: 90, k0s: 48, k1s: 60, p0c: 42, k0c: 57, k1c: 70}, // (1.7.9: Kagura, Mirai and Uru were missing here, so their normals pushed almost nothing and could be mashed for ever)
+  kagu: {p0s: 16, p1s: 22, k0s: 20, k1s: 18, p0c: 16, k0c: 22, k1c: 30}, // (1.7.9: Kagura, Mirai and Uru were missing here, so their normals pushed almost nothing and could be mashed for ever)
   mirai: {p0s: 42, p1s: 90, k0s: 48, k1s: 60, p0c: 44, k0c: 54, k1c: 70},
   miles: {p0s: 42, p1s: 90, k0s: 48, k1s: 60, p0c: 44, k0c: 54, k1c: 70},
   tamer: {p0s: 48, p1s: 90, k0s: 48, k1s: 80, p0c: 80, k0c: 74, k1c: 80},
@@ -26825,6 +26827,36 @@ const TM = {
 </script>
     <script>
 'use strict';
+/* ================= Kagura tuning (1.7.16, owner: 'pushes too much on normals, too much recovery and minus, faster start, steps forward on every string hit') =================
+   KG_TUNE: label -> [start-up, recovery, guard minus] (final numbers, set by a startMove wrapper after frame-limits like tanaka-modes.js).
+   KG_STEP: every ground string step moves her forward KG_STEP_PX px over its first KG_STEP_F frames (not into the opponent: stops KG_STEP_GAP px short).
+   The normal push is lowered in normal-push.js (NORMAL_PUSH.kagu). KG_ON = false to measure without it. */
+let KG_ON = true;
+const KG_TUNE = {
+  'Kesa Cut': [10, 12, -8], 'Body Reap': [10, 12, -6], 'Rising Wind': [12, 16, -10], 'Grass Reap': [10, 12, -6],
+  'Second Form: Drawn Fire': [16, 20, -10], 'Third Form: Layered Flames': [16, 20, -12], 'Fourth Form: Creeping Fire': [16, 18, -8], 'Fifth Form: Fire Pillar': [16, 22, -14],
+  'First Form: Running Bonfire': [16, 18, -6], 'Seventh Form: Bonfire Moon': [16, 20, -12], 'Eighth Form: Lingering Ember': [16, 18, -10], 'Ninth Form: Leaping Spark': [20, 22, -14]
+};
+const KG_STEP_PX = 40, KG_STEP_F = 6, KG_STEP_GAP = 70;
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
+  const m = f && f.key === 'kagu' && f.state === 'attack' ? f.move : null;
+  if (!KG_ON || !m || m.kgDone || m.super || m.air) return r;
+  m.kgDone = true;
+  const row = KG_TUNE[m.label];
+  if (row) { const [su, rc, blk] = row;
+    const cur = f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1; let d = su - cur;
+    if (d > 0) { f.pre += d; m.flPre = (m.flPre || 0) + d; } else if (d < 0) { const x = Math.min(f.pre, -d); f.pre -= x; d += x; if (d < 0) { m.startup = Math.max(1, m.startup + d); if (m.hitFrom != null) m.hitFrom = Math.max(0, m.hitFrom + d); } }
+    if (m.preTotal != null) m.preTotal = f.pre;
+    m.recovery = rc; m.noFloor = true; m.blockAdv = m.advBlock = blk;
+    const t = { ...(m.f171t || {}), blk }; m.f171t = t; f.lastF171t = t;
+    if (typeof flFd === 'function') flFd(f, m); }
+  if (m.inString && f.y <= 0) { const of = m.onFrame, ox = f.x; m.onFrame = function (f2, o2, mf) { if (of) of.apply(this, arguments);
+    if (mf >= 1 && mf <= KG_STEP_F && f2.y <= 0 && !m.kgStopped) { const gap = Math.abs(o2.x - f2.x); if (gap > KG_STEP_GAP) { const px = Math.min(KG_STEP_PX / KG_STEP_F, gap - KG_STEP_GAP); f2.x += f2.facing * px; if (typeof WALL_L !== 'undefined') f2.x = Math.max(WALL_L, Math.min(WALL_R, f2.x)); } } }; }
+  return r; }; }
+
+</script>
+    <script>
+'use strict';
 /* ================= Power-up length (1.7.16, owner: "at least 20 seconds, some 30") =================
    P + K (Kuro: Beast Chain, Tetsu, Mei, Lyra, Aldric, Kappa, Jesse, Tanaka, Hohen, Kagura, Mirai, Uru, Miles). The timer is f.kAwake (frames, 60 per second), set by
    specPowerOn / the awaken hit from SPEC_POWER[key].t. 20 s for the attacking power-ups, 30 s for the ones that change the whole fight (a field, the tide, a ward, the golem armour). */
@@ -26959,6 +26991,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'カッパ：←←＋Iの甲羅スピンダッシュが相手に向かって飛び込むように（射程が大きく伸びた）。',
       'カッパ：水鉄砲（→→＋I）は発生を遅く（17F→28F）、硬直を短く（32F→20F、ガード−32→−20）。',
       'U→Iの連携技を全キャラで廃止（Uの直後にIを押しても連携にならない）。つながっていたコンボ見本5個も削除。',
+      'カグラ：通常技の押し戻しを弱く。技は発生16F・硬直を短く（18〜22F）・ガードの不利を小さく（−6〜−14）。連携の各段で少し前へ踏み込む。',
       'タナカ：3つのモードで速さを変更。通常は発生15〜18F、天使は発生が遅い（18〜24F）かわり硬直が短く反撃されにくい、悪魔は発生が速い（12〜18F）かわり硬直が長く反撃されやすい。技表も更新。',
       'タナカ：Uのあと← → + Kで技が途中で出てしまうのを修正（通常技の硬直を終えてから出る）。',
       'タナカ：突進・跳び技（ペーパーカットダッシュ、残業スマッシュ、遅刻キック、スライディング、土下座アッパー）が遠くからでも遅れず当たるように（300px離れて25F以内）。',
