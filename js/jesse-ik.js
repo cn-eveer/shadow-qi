@@ -1,20 +1,27 @@
 'use strict';
-/* ================= Jesse's I and K (1.7.16, owner) =================
-   Twin Shot (I) and Heavy Shot (K) still do not stun on a hit. The minus is now:
-   - on a HIT: about -6 (his recovery is cut to JIK_HIT_LEFT frames once the bullet lands; the target is free at once, he follows 6 frames later);
-   - on GUARD: 3 (I) / 4 (K) frames less than his recovery frames: minus = -(recovery - 3) / -(recovery - 4).
+/* ================= Jesse's U, I and K by range (1.7.16, owner) =================
+   Hip Shot (U), Twin Shot (I), Heavy Shot (K), decided when the bullet lands, by the gap:
+   - FAR  (gap >= JIK_CLOSE): no hit-stun, the target can walk on; on a hit he is only -6 (his recovery is cut to JIK_HIT_LEFT frames); on guard the minus is
+                              a little under his recovery: -(recovery - 3), K -(recovery - 4).
+   - CLOSE (gap < JIK_CLOSE): a normal hit-stun with a plus on hit (U +2, I +3, K +4); on guard a smaller minus: -(recovery - 9), at least -6 (the guard floor).
    Loaded after jl-recovery / frame-limits (it sees the final recovery). Switch off for measuring with JIK_ON = false. */
 let JIK_ON = true;
-const JIK = { 'Twin Shot': 3, 'Heavy Shot': 4 }, JIK_HIT_LEFT = 7; // (7 left = -6 measured with the hit-stop frames not counted)
+const JIK = { 'Hip Shot': { far: 3, hit: 2 }, 'Twin Shot': { far: 3, hit: 3 }, 'Heavy Shot': { far: 4, hit: 4 } }, JIK_CLOSE = 120, JIK_NEAR_CUT = 9, JIK_HIT_LEFT = 7;
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
   const m = f && f.state === 'attack' ? f.move : null;
-  if (JIK_ON && m && f.key === 'gunman' && m.normal && !m.air && JIK[m.label] != null && !m.jikDone) { m.jikDone = true;
-    const blk = -((m.recovery || 0) - JIK[m.label]); m.jikBlk = blk; m.blockAdv = m.advBlock = blk;
-    if (m.f171t) { m.f171t = { ...m.f171t, blk }; f.lastF171t = m.f171t; }
-    if (typeof SPEC_SHOT !== 'undefined' && SPEC_SHOT[m.label] && typeof SPEC_SHOT[m.label].blk === 'number') SPEC_SHOT[m.label].blk = blk; }
+  if (JIK_ON && m && f.key === 'gunman' && m.normal && !m.air && !m.inString && JIK[m.label] && !m.jikDone) { m.jikDone = true; m.jikRec = m.recovery || 0; }
   return r; }; }
-{ const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments);
+{ const base = applyHit; applyHit = function (a, d, h) {
   const mv = a && a.key === 'gunman' && a.state === 'attack' && a.move;
-  if (JIK_ON && mv && mv.jikDone && r !== 'block' && r !== 'armor' && !mv.jikCut) { const left = mv.startup + (mv.active || 0) + mv.recovery - a.mf;
+  const q = JIK_ON && mv && mv.jikDone && JIK[mv.label];
+  let far = false;
+  if (q && d) { const gap = Math.abs(d.x - a.x); far = gap >= JIK_CLOSE; const rec = mv.jikRec;
+    const blk = far ? -(rec - q.far) : Math.min(-6, -(rec - JIK_NEAR_CUT));
+    mv.blockAdv = mv.advBlock = blk;
+    const t = { ...(mv.f171t || {}), blk }; if (!far) t.hit = q.hit; mv.f171t = t; a.lastF171t = t;
+    if (typeof SPEC_SHOT !== 'undefined' && SPEC_SHOT[mv.label] && typeof SPEC_SHOT[mv.label].blk === 'number') SPEC_SHOT[mv.label].blk = blk;
+    if (h) h.noStun = far; }
+  const r = base.apply(this, arguments);
+  if (q && far && r !== 'block' && r !== 'armor' && !mv.jikCut) { const left = mv.startup + (mv.active || 0) + mv.recovery - a.mf;
     if (left > JIK_HIT_LEFT) { mv.jikCut = true; mv.active = Math.max(0, a.mf - mv.startup); mv.recovery = JIK_HIT_LEFT; } }
   return r; }; }

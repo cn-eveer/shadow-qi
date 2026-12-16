@@ -15,10 +15,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Theme.</b> Desert sundown · amber and dust. A drifter who never draws second. Signatures: U, U, K Hammer Fan Finale (a gun twirl, then three fanned shots); I Ricochet Launcher (a shot off the floor lifts them; after U, U it only knocks back).</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Hip Shot<small>High, 8F, guard −15, hit +2, 29. A quick shot from the hip as he steps back. Reaches about a third of the stage. Cancels into a technique on a hit or a guard.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Hip Shot<small>High, 8F, 29. Close (under about 120 px): hit +2 with hit-stun, guard −6. Far: no hit-stun, hit −6, guard −11. A quick shot from the hip as he steps back. Reaches about a third of the stage. Cancels into a technique on a hit or a guard.</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>Shin Shot<small>Low, 7F, guard −17, hit +2, 41. Slides in and shoots at their shins.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Twin Shot<small>High, 11F, guard −13, hit −6 (no hit-stun), 60 (two shots). Plants his feet and fires both guns; hits a crouching fighter too.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Heavy Shot<small>High, 9F, guard −16, hit −6 (no hit-stun), 80, knocks down. One big shot with a hard recoil.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Twin Shot<small>High, 11F, 60 (two shots). Close: hit +3 with hit-stun, guard −7. Far: no hit-stun, hit −6, guard −13. Plants his feet and fires both guns; hits a crouching fighter too.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Heavy Shot<small>High, 9F, 80, knocks down. Close: hit +4 with hit-stun, guard −11. Far: no hit-stun, hit −6, guard −16. One big shot with a hard recoil.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Snap Shot<small>Low, 9F, guard −17, hit +2, 24, short range. A crouching quick draw — his fastest button.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Crouch Shot<small>Low, 10F, guard −18, hit +3, 37. Slides low and shoots at the shin.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Sky Shot<span class="tg aa">Anti-air</span><small>Low, 13F, guard −23, 75, launches. Fires at the floor in front of him: the bullet ricochets up off it and lifts them (no further than his normal shots). Starts a juggle.</small></td><td class="cmd">↓ + I</td></tr>
@@ -71,10 +71,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>テーマ.</b> 砂漠の夕日・琥珀と砂ぼこり。決して後れを取らない流れ者。決め技：U、U、K「ファニング・フィナーレ」（銃を回して3連射）／U、U、I「跳弾打ち上げ」（床で跳ねた弾が浮かせる）。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>腰だめ撃ち<small>上段、発生8F、ガード−15、ヒット+2、29。下がりながら腰から素早く一発。画面の約3分の1まで届く。ヒット・ガード時に必殺技へキャンセルできる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>腰だめ撃ち<small>上段、発生8F、29。近距離（約120px未満）：ヒット+2でのけぞり、ガード−6。遠距離：のけぞりなし、ヒット−6、ガード−11。下がりながら腰から素早く一発。画面の約3分の1まで届く。ヒット・ガード時に必殺技へキャンセルできる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>すね撃ち<small>下段、発生7F、ガード−17、ヒット+2、41。滑り込んですねを撃つ。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>二丁撃ち<small>上段、発生11F、ガード−13、ヒット−6（のけぞりなし）、60（2発）。足を踏ん張って両方の銃を撃つ。しゃがみにも当たる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>ヘビーショット<small>上段、発生9F、ガード−16、ヒット−6（のけぞりなし）、80、ダウン。反動の大きい一発。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>二丁撃ち<small>上段、発生11F、60（2発）。近距離：ヒット+3でのけぞり、ガード−7。遠距離：のけぞりなし、ヒット−6、ガード−13。足を踏ん張って両方の銃を撃つ。しゃがみにも当たる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>ヘビーショット<small>上段、発生9F、80、ダウン。近距離：ヒット+4でのけぞり、ガード−11。遠距離：のけぞりなし、ヒット−6、ガード−16。反動の大きい一発。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>スナップショット<small>下段、発生9F、ガード−17、ヒット+2、24、射程は短い。しゃがんだままの早撃ち：一番速いボタン。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>しゃがみ撃ち<small>下段、発生10F、ガード−18、ヒット+3、37。低く滑ってすねを撃つ。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>スカイショット<span class="tg aa">対空</span><small>下段、発生13F、ガード−23、75、打ち上げ。目の前の床を撃ち、跳ね上がった弾が相手を持ち上げる（通常技の弾と同じ距離まで）。追撃の起点。</small></td><td class="cmd">↓ + I</td></tr>
