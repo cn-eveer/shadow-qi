@@ -38,7 +38,11 @@ function mrLeft(a) { // frames until she can act again
 /* Mirai → → + K Jet Charge (1.7.16, owner: a ground dash charge like the air → → + U that carries them up; she ends in the air, heavy minus on guard, armor):
    once the charge has hit or been guarded she rises on the jets for 12F (her recovery is played in the air). */
 { const base = update; update = function (f, o, inp) { const mv = f && f.key === 'mirai' && f.state === 'attack' && f.move;
-  if (mv && mv.id === 'mrUpper') { if (f.mf <= 1) f.mrRiseN = 0; if (f.hitConnected && (f.mrRiseN || 0) < 14) { f.mrRiseN = (f.mrRiseN || 0) + 1; f.vy = Math.max(f.vy, 14); } }
+  if (mv && mv.id === 'mrUpper') { if (f.mf <= 1) { f.mrRiseN = 0; f.mrRiseOn = false; }
+    if (f.hitConnected && !f.mrRiseOn) f.mrRiseOn = true;
+    if (f.hitCount >= (mv.multi || 1) && f.lastResult === 'hit' && !f.mrCut) { f.mrCut = true; mv.active = Math.max(0, f.mf - mv.startup); mv.recovery = 0; /* (1.7.16, owner: a juggle that lands leaves 0 recovery: after the last hit she is free in the air at once) */ } if (f.mf <= 1) f.mrCut = false; }
+  if (f && f.key === 'mirai' && f.mrRiseOn && (f.mrRiseN || 0) < 14 && (f.state === 'attack' || f.state === 'jump')) { f.mrRiseN = (f.mrRiseN || 0) + 1; f.vy = Math.max(f.vy, 14); }
+  else if (f && f.key === 'mirai' && f.mrRiseN >= 14) f.mrRiseOn = false;
   return base.apply(this, arguments); }; }
 
 /* Jet Plunge (air → → + K) recovers fast (1.7.16, owner: "faster recovery on the whip and the guard, less punishable"): the move's own clock ran on while she was still falling,
