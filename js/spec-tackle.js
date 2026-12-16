@@ -9,5 +9,5 @@ for (const key of ['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'gunman', 
 // (Kuro, Tetsu, Mei 70)), and 0 on guard (not punished), 16F recovery. A whiff: the dash only. Only the label is new ('Guard Dash'); the blow keeps the old row.
 { const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments);
   if (mv && mv.kTackle && !mv.tkWrapped) { mv.tkWrapped = true; mv.label = 'Guard Dash';
-    const of = mv.onFrame; mv.onFrame = function (f2, o2, mf) { if (mf <= mv.startup) f2.invul = Math.max(f2.invul || 0, 2); return of.apply(this, arguments); }; }
+    if (mv.kArm) mv.kArm = [1, mv.kArm[1]]; /* (1.7.14 owner: ARMORED from its first frame, not invincible) */ }
   return mv; }; }

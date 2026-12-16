@@ -32,3 +32,26 @@ function armorCost(d, h) { return Math.max(5, Math.min(18, Math.round((h.gdrain 
   if (row && !mv.super && !mv.parry) return f.mf >= row[0] && (row[2] !== 'half' || f.mf <= mv.startup + Math.floor((mv.active || 0) / 2)) && (row[2] !== 'dash' || (mv.id === 'teleKick' ? f.mf <= 10 : !!f.shadowRun)) && (f.armorHits || 0) < row[1] && !(f.guardOutT > 0) && f.guard > 0;
   return base.apply(this, arguments);
 }; }
+
+/* ================= armored moves cost guard meter to USE (1.7.14, owner: "every attack that uses armor uses guard meter of a certain amount, and cannot be used if there is no guard meter") =================
+   On top of the cost of every absorbed hit (armorCost): starting a technique that has armor at any frame takes ARMOR_USE_COST of the guard meter
+   (guardIdle 0 = the meter does not refill at once); with the meter empty (guardOutT) or below the cost the move is refused: it is cancelled the frame it starts and the
+   MP it would have cost is given back. Not charged: the Guard Dash (already pays a third), supers, parries, power-ups, a Beast Chain link, Tetsu's awakened state. */
+const ARMOR_USE_COST = 10;
+function armorProbe(f) {
+  const mv = f && f.state === 'attack' && f.move; if (!mv || mv.super || mv.parry || mv.kTackle || mv.kPower || mv.kGrab || mv.id === 'alDesperate') return false;
+  const row = armorRow(f, mv); if (row && !armorStripped(f, mv)) return true;
+  const s = { mf: f.mf, g: f.guard, go: f.guardOutT, ah: f.armorHits }; f.guard = 100; f.guardOutT = 0; f.armorHits = 0; let ok = false;
+  const end = Math.min(90, (mv.startup || 0) + (mv.active || 0));
+  try { for (let m = 1; m <= end && !ok; m += 2) { f.mf = m; ok = !!hasArmor(f); } } catch (e) { ok = false; }
+  f.mf = s.mf; f.guard = s.g; f.guardOutT = s.go; f.armorHits = s.ah; return ok;
+}
+{ const base = startMove; startMove = function (f, mv) {
+  const m0 = f && f.meter, g0 = f && f.guard, r = base.apply(this, arguments);
+  const m = f && f.state === 'attack' ? f.move : null;
+  if (m && !m.armorPaid && !f.kChaining && !(f.kAwake > 0) && !m.chainN && !m.inString && !m.normal && armorProbe(f)) {
+    m.armorPaid = true;
+    if (f.guardOutT > 0 || f.guard < ARMOR_USE_COST) { f.meter = m0; endMove(f); f.atkCD = 0; setState(f, 'stand'); sfx('block'); }
+    else { f.guard -= ARMOR_USE_COST; f.guardIdle = 0; }
+  }
+  return r; }; }
