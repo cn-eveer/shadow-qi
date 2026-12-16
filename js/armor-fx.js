@@ -18,7 +18,8 @@ const ARMOR_FX = { // col = main, col2 = bright edge; shape = the particle that 
   miles:     { col: '215,255,110', col2: '255,255,225', shape: 'speed'  },  // Miles: speed lines
 };
 // armor that is live right now: armored AND inside the window where a hit is really soaked (the blow's active frames)
-const armorLive = f => { const mv = f && f.state === 'attack' && f.move; return !!mv && !mv.kTackle && !(f.airInvOn || f.invul > 0) && hasArmor(f) && (mv.startup >= 900 || f.pre > 0 || f.mf <= (mv.startup || 0) + (mv.active || 0)) && f.mf >= 2; };
+const armorLive = f => (f && f.cancelArmorT > 0 && f.state !== 'attack' && !(f.invul > 0)) || armorLiveMove(f);
+const armorLiveMove = f => { const mv = f && f.state === 'attack' && f.move; return !!mv && !mv.kTackle && !(f.airInvOn || f.invul > 0) && hasArmor(f) && (mv.startup >= 900 || f.pre > 0 || f.mf <= (mv.startup || 0) + (mv.active || 0)) && f.mf >= 2; };
 function armorPuff(f, x, y, big, burst) {
   const fx = ARMOR_FX[f.key]; if (!fx) return; const n = big ? 7 : 1, dir = f.facing;
   for (let i = 0; i < n; i++) {

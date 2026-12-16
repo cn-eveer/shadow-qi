@@ -719,6 +719,8 @@ body.mobile.hasbar .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(
   .selscr .seldiff button{flex:1;padding:0 .4em;white-space:nowrap}
 }
 @media (max-height:520px),(max-width:760px){.selscr .seldiff{overflow:visible;gap:.5cqw}.selscr .seldiff button{font-size:clamp(8px,2.7cqh,11px);padding:0 .2em}}
+td .tg.inv{background:#e8f4ff;color:#1b3f66;box-shadow:inset 0 0 0 1px #8fc3f0}
+td .tg.arm{background:#d99a1c}
 
 </style>
   </head>
@@ -1133,17 +1135,17 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Horse Back Kick<small>High. 14F · fixed lunge ~40 px, reach 30–110 px · −16 guarded · hard knockdown, they slide far. 60 damage; 20F recovery.</small></td><td class="cmd">→ → + K in the air</td></tr>
           <tr><td>Sheep Clone Assault<small>Three blows from clones: front (High, 12F), behind (High, 10F later), above (Mid, 10F later). The guard direction switches by itself. −20 guarded · the last blow bounces them. The clones stand at fixed spots ahead of him (20–100 px, 40–150 px, 50–140 px), wherever the opponent is.</small></td><td class="cmd">← ← + U in the air</td></tr>
           <tr><td>Tiger Claw Descent<small>Three Mid claws coming down a fixed dive (105 px forward, 90 px down, reach 20–95 px): 11F, then 10F and 10F later. −22 guarded · knockdown. If the first claw misses nothing follows (24F landing lag).</small></td><td class="cmd">← ← + I in the air</td></tr>
-          <tr><td>Boar Tusk Tempest<small>High. 14F up close (28F from 300 px away) · travels 403 px · 0 guarded · +4 on hit. Once the crescent has hit or been guarded, a forward double-tap runs him in about 110 px (once per use, never on a whiff).</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Boar Tusk Tempest<span class="tg arm">Armor</span><small>High. 14F up close (28F from 300 px away) · travels 403 px · 0 guarded · +4 on hit. Once the crescent has hit or been guarded, a forward double-tap runs him in about 110 px (once per use, never on a whiff).</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Snake Rising Fang<small>Low. 24F up close (down to 18F from 260 px away) · −12 guarded · +3 on hit (a plain hit: no launch). The dash runs at 14 px/F, up to two front dashes (176 px).</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Dog Cross Fang<small>High. 18F · −17 to −19 guarded · +6 on hit. A sword dash that runs THROUGH them: he ends behind them and turns round, so the follow-up (I) cuts from the other side. The dash runs at 14 px/F up to two front dashes (176 px) and stops once he is past them. Armor from the run until the first half of the active frames is over (absorbs one hit).</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Ox Stampede Kick<small>High. 10F · −8 guarded · +4 on hit. The dash runs at 14 px/F, up to two front dashes (176 px). Armor from the run until the first half of the active frames is over (absorbs one hit).</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Dragon Drop Kick<small>Mid. 29F · −19 guarded (−12 when you input it from 300 px or more away) · knocks them down. He first runs like Ox Stampede (14 px/F, one front dash of 88 px), then vanishes and drops in from the air; the whole move reaches at most two front dashes (176 px). Invincible while he is in the air (no damage at all) — except against anti-air blows (Lyra's Spirit Fist, Jesse's Backflip Shot and Sky Shot, and the other anti-airs), which still hit.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Dog Cross Fang<span class="tg arm">Armor</span><small>High. 18F · −17 to −19 guarded · +6 on hit. A sword dash that runs THROUGH them: he ends behind them and turns round, so the follow-up (I) cuts from the other side. The dash runs at 14 px/F up to two front dashes (176 px) and stops once he is past them. Armor from the run until the first half of the active frames is over (absorbs one hit).</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Ox Stampede Kick<span class="tg arm">Armor</span><small>High. 10F · −8 guarded · +4 on hit. The dash runs at 14 px/F, up to two front dashes (176 px). Armor from the run until the first half of the active frames is over (absorbs one hit).</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Dragon Drop Kick<span class="tg inv">Invincible</span><small>Mid. 29F · −19 guarded (−12 when you input it from 300 px or more away) · knocks them down. He first runs like Ox Stampede (14 px/F, one front dash of 88 px), then vanishes and drops in from the air; the whole move reaches at most two front dashes (176 px). Invincible while he is in the air (no damage at all) — except against anti-air blows (Lyra's Spirit Fist, Jesse's Backflip Shot and Sky Shot, and the other anti-airs), which still hit.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Sheep Wool Decoy<small>Costs no guard meter. A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike (not a projectile) swaps Kuro to behind the attacker, who is answered with an unblockable blow (ram toss, 30) that knocks down. He then dashes in after the downed attacker (stops about 80 px away). Press U during the parry and the counter becomes Rat Barrage instead: five unblockable thrusts (High, 14 each, 6F after the swap, then 8F apart) into the attacker&#39;s back; no knockdown, +4 on hit at the end.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Tiger Thunder Ball<small>Mid. 19F up close (49F from 300 px away) · travels 350 px · −5 guarded (+4 from far away) · stuns. After the throw he runs about 120 px after them (stops 150 px away; cannot be cancelled).</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Rat Feint Sweep<small>A vanishing dash (14 px/F, up to two front dashes (176 px), stops 80 px short of them) that looks like Rising Fang and does nothing by itself. After the stop press K for a mid heel (14F later, −19 guarded, knockdown); J, or no button, gives the low sweep (hits 8F later, −19 guarded, knockdown): guard low against J, high against K. The blow itself slides him about 45 px further than the dash.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Rabbit Moon Leap<span class="tg aa">Anti-air</span><small>High. 18F · −19 guarded · knocks them down · 55F if it misses. Against a grounded opponent he vanishes and leaps over them; against a jumper he vanishes and comes back out ABOVE them, then drops on them. Armor against jump attacks and mids from above. Invincible while he is in the air (no damage at all) — except against anti-air blows (Lyra's Spirit Fist, Jesse's Backflip Shot and Sky Shot, and the other anti-airs), which still hit.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Rabbit Moon Leap<span class="tg aa">Anti-air</span><span class="tg inv">Invincible</span><small>High. 18F · −19 guarded · knocks them down · 55F if it misses. Against a grounded opponent he vanishes and leaps over them; against a jumper he vanishes and comes back out ABOVE them, then drops on them. Armor against jump attacks and mids from above. Invincible while he is in the air (no damage at all) — except against anti-air blows (Lyra's Spirit Fist, Jesse's Backflip Shot and Sky Shot, and the other anti-airs), which still hit.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Beast Chain (1 bar)<small>Power-up. The gathering is unguarded (36F): a hit stops it. For 8 s, a technique that hits or is guarded can be cancelled into a technique of a different animal (never on a whiff, never the same animal twice, at most 4 links). The link comes out only after the first technique's full active frames and recovery are over, however early it hit. Each link costs 8% guard and takes 10% more off the damage.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg inv">Invincible</span><span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Monkey-Rabbit-Tiger Vanish Barrage (2 bars)<small>5 hits (monkey, rabbit, tiger). 19F (13F in a combo) · −20 guarded · knockdown (a wall splat near a wall). Invincible through startup and active frames. On a hit he vanishes to their far side after the 2nd hit and is back in front for the finisher; when it ends he is on the far side of them, facing them. Against a guard he stays in front.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Rabbit-Snake-Mouse Dive (air) (2 bars)<small>4 hits. 19F (13F in a combo) · −18 guarded · knockdown. Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
@@ -1205,17 +1207,17 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>馬・後ろ蹴り<small>上段（胴）。14F・固定40pxの踏み込み、射程30〜110px・ガード−16・ヒット：ダウン（大きく滑る）。ダメージ60・硬直20F。</small></td><td class="cmd">空中で → → + K</td></tr>
           <tr><td>羊・影分身連携<small>分身の3連撃：正面（上段（胴）・12F）→ 背後（上段（胴）・10F後）→ 頭上（中段・10F後）。ガードの向きは自動で切り替わる。ガード−20・最後の一撃でバウンド。分身は相手の位置に関係なく、彼の前方の決まった位置（20〜100px・40〜150px・50〜140px）に出る。</small></td><td class="cmd">空中で ← ← + U</td></tr>
           <tr><td>虎・爪降ろし<small>中段の爪3連（前へ105px・下へ90pxの決まった降下、射程20〜95px）：11F、さらに10F、10F。ガード−22・ヒット：ダウン。一撃目が外れたら続かず、着地で24F隙。</small></td><td class="cmd">空中で ← ← + I</td></tr>
-          <tr><td>猪牙嵐<small>上段。近くで14F（300px離れると28F）・飛距離403px・ガード0・ヒット+4。三日月が当たる／ガードされた後、前へ2回入力で約110px踏み込める（1回だけ・空振りでは不可）。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>猪牙嵐<span class="tg arm">アーマー</span><small>上段。近くで14F（300px離れると28F）・飛距離403px・ガード0・ヒット+4。三日月が当たる／ガードされた後、前へ2回入力で約110px踏み込める（1回だけ・空振りでは不可）。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>蛇昇牙<small>下段。近くでは24F（260px以上離れると18F）・ガード−12・ヒット+3（ただの一撃：打ち上げなし）。ダッシュは毎フレーム14px、最大約176px（前ダッシュ2回分）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>犬の十字牙<small>上段。18F・ガード−17〜−19・ヒット+6。刀で相手を駆け抜けて背後に出る（振り向く）ので、続けて I で反対側から斬れる。毎フレーム14pxで最大約176px（前ダッシュ2回分）走る。 アーマー：走り出しから持続の前半が終わるまで（1発耐える）。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>牛突蹴り<small>上段。10F・ガード−8・ヒット+4。ダッシュは毎フレーム14px、最大約176px（前ダッシュ2回分）。 アーマー：走り出しから持続の前半が終わるまで（1発耐える）。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>龍落とし<small>中段。29F・ガード−19（300px以上離れて入力すると−12）・ヒット：ダウン。まず牛突蹴りと同じように走り（毎フレーム14px・前ダッシュ1回分の88px）、消えて空中に現れて落ちる。全体で前ダッシュ2回分（約176px）まで。 空中にいる間は無敵（ダメージなし）。ただし対空技（リラの霊気の拳、ジェシーのバク転ショット・スカイショットなど）には当たる。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>犬の十字牙<span class="tg arm">アーマー</span><small>上段。18F・ガード−17〜−19・ヒット+6。刀で相手を駆け抜けて背後に出る（振り向く）ので、続けて I で反対側から斬れる。毎フレーム14pxで最大約176px（前ダッシュ2回分）走る。 アーマー：走り出しから持続の前半が終わるまで（1発耐える）。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>牛突蹴り<span class="tg arm">アーマー</span><small>上段。10F・ガード−8・ヒット+4。ダッシュは毎フレーム14px、最大約176px（前ダッシュ2回分）。 アーマー：走り出しから持続の前半が終わるまで（1発耐える）。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>龍落とし<span class="tg inv">無敵</span><small>中段。29F・ガード−19（300px以上離れて入力すると−12）・ヒット：ダウン。まず牛突蹴りと同じように走り（毎フレーム14px・前ダッシュ1回分の88px）、消えて空中に現れて落ちる。全体で前ダッシュ2回分（約176px）まで。 空中にいる間は無敵（ダメージなし）。ただし対空技（リラの霊気の拳、ジェシーのバク転ショット・スカイショットなど）には当たる。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>羊毛の身代わり<small>ガードゲージは使わない。4F目から29F間の当て身。上段・上段・下段を取る。飛び道具以外を取ると相手の背後へ入れ替わり、ガード不能の一撃（羊投げ・30）でダウン。その後、倒れた相手へ約80px手前まで踏み込む。受け止めの間にUを押すと、カウンターが鼠・5連に変わる：相手の背後から5連突き（ガード不能・上段・1発14・入れ替え後6F、以降8F間隔）。ダウンはせず、最後でヒット+4。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>虎雷球<small>中段。近くで19F（300px離れると49F）・飛距離350px・ガード−5（遠くからは+4）・ヒット：気絶。投げた後、相手を約120px追って走る（150px手前で止まる・キャンセル不可）。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>鼠の見せ足払い<small>消えて走る（毎フレーム14px・最大約176px・相手の80px手前で止まる）。昇り牙に似た動きで、それだけでは当たらない。止まった後に K で中段の踵（14F後・ガード−19・ダウン）。J かボタンなしなら下段の足払い（8F後・ガード−19・ダウン）。J にはしゃがみ、K には立ちガード。足払い自体で、走った分からさらに約45px前に出る。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>兎の月跳び<span class="tg aa">対空</span><small>上段。18F・ガード−19・ヒット：ダウン・空振り55F。地上の相手には消えて飛び越え、ジャンプ中の相手には消えて頭上に現れて落ちてくる。空中攻撃と中段にアーマーで勝つ。 空中にいる間は無敵（ダメージなし）。ただし対空技（リラの霊気の拳、ジェシーのバク転ショット・スカイショットなど）には当たる。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>兎の月跳び<span class="tg aa">対空</span><span class="tg inv">無敵</span><small>上段。18F・ガード−19・ヒット：ダウン・空振り55F。地上の相手には消えて飛び越え、ジャンプ中の相手には消えて頭上に現れて落ちてくる。空中攻撃と中段にアーマーで勝つ。 空中にいる間は無敵（ダメージなし）。ただし対空技（リラの霊気の拳、ジェシーのバク転ショット・スカイショットなど）には当たる。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：十二獣連（1ゲージ）<small>パワーアップ。気を溜める間は無防備（36F）で、攻撃を受けると止まる。8秒間、必殺技が当たった／ガードされた時に、別の獣の必殺技へキャンセルできる（空振りは不可・同じ獣の連続は不可・最大4回）。次の技は、最初の技の持続と硬直が全部終わってから出る。1回ごとにガード8%を使い、ダメージが10%ずつ下がる。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ<span class="tg inv">無敵</span><span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2：猿兎虎消影連撃（2ゲージ）<small>5ヒット（猿・兎・虎）。当たった時は2発目のあと相手の反対側へ消え、締めで正面に戻る。終わると相手の背後で振り向く。ガードされた時は正面のまま。19F（コンボ中は13F）・ガード−20・ヒット：ダウン（壁際なら壁張り付き）。 発生から持続まで無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv2：兎蛇鼠落とし（空中）（2ゲージ）<small>4ヒット。19F（コンボ中は13F）・ガード−18・ヒット：ダウン。 発生から持続まで無敵。</small></td><td class="cmd">空中で ← ← + パンチ + キック</td></tr>
@@ -1272,7 +1274,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Axe Kick<small>Mid. 7F · −8 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Low Jab<small>Low. 7F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Low Kick<small>Low. 8F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Fist<small>High. 11F · −16 guarded · launches. No armor.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Rising Fist<span class="tg aa">Anti-air</span><small>High. 11F · −16 guarded · launches. No armor.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Qi Sweep<small>Low. 7F · −16 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Jab<small>Mid. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Kick<small>Mid. 9F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
@@ -1283,15 +1285,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Cyclone Air Kick<small>Mid · 2 hits. 15F · −5 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Qi Blast<small>High. 15F up close (38F from 300 px away) · travels 403 px · −5 guarded (+4 from far away) · +4 on hit (+20 from far away).</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Meteor Fist<span class="tg ovh">Mid</span><small>Mid · 2 hits. 26F up close (32F from 300 px away) · −12 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Qi Drive Palm<small>High. A downward hand chop (手刀). 14F · −19 guarded · +14 on hit. Armor 6–21F (absorbs one hit). Press ↓ at any time before it hits to cancel it: he stops where he is and recovers quickly.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Qi Drive Palm<span class="tg arm">Armor</span><small>High. A downward hand chop (手刀). 14F · −19 guarded · +14 on hit. Armor 6–21F (absorbs one hit). Press ↓ at any time before it hits to cancel it: he stops where he is and recovers quickly.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Qi Scoop<small>Low. 14F · −8 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Shoulder Charge<small>High · 2 hits. 14F up close (22F from 200 px, 29F from 300 px away) · −19 guarded · knocks them down. Armor 6–21F (absorbs one hit). CANCEL: press ↓ from the 2nd frame on — before it hits, and after it hit or was guarded — and the charge stops: the rest of its active and recovery frames are skipped, he can move at once, and he guards on his own for as many frames as were left (at most 60).</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Shoulder Charge<span class="tg arm">Armor</span><small>High · 2 hits. 14F up close (22F from 200 px, 29F from 300 px away) · −19 guarded · knocks them down. Armor 6–21F (absorbs one hit). CANCEL: press ↓ from the 2nd frame on — before it hits, and after it hit or was guarded — and the charge stops: the rest of its active and recovery frames are skipped, he can move at once, and he guards on his own for as many frames as were left (at most 60).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Push Parry<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (qi palm counter, elbow counter, throw counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Qi Wave<small>Mid. 16F up close (54F from 300 px away) · travels 350 px · −5 guarded (+4 from far away) · stuns. One big, slow ball.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Earth Stomp<small>Low. 15F · −19 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Cyclone Lariat<span class="tg aa">Anti-air</span><small>Mid · 2 hits. 20F up close (34F from 200 px or more away) · −23 guarded · knocks them down. Invincible while he is in the air (frames 10–33, no damage at all); no armor (it is a mid). Anti-air: it has armor against jump attacks and mids from above, so it wins against them. Anti-air blows (Lyra's Spirit Fist, Jesse's Backflip Shot and Sky Shot ...) still hit him.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Cyclone Lariat<span class="tg aa">Anti-air</span><span class="tg inv">Invincible</span><small>Mid · 2 hits. 20F up close (34F from 200 px or more away) · −23 guarded · knocks them down. Invincible while he is in the air (frames 10–33, no damage at all); no armor (it is a mid). Anti-air: it has armor against jump attacks and mids from above, so it wins against them. Anti-air blows (Lyra's Spirit Fist, Jesse's Backflip Shot and Sky Shot ...) still hit him.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Super Saiyan (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. For 10 seconds his attacks hit ×1.5 and every one has armor, even against strong blows, through its recovery's first 10 frames; he takes only 60% of what lands. Grabs still go through.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (59 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg inv">Invincible</span><span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (59 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Qi Barrage (2 bars)<small>5 hits. 6F · −20 guarded · knockdown (a wall splat near a wall). Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Meteor Qi Dive (air) (2 bars)<small>4 hits. 6F · −18 guarded · knockdown. Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
@@ -1334,7 +1336,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>踵落とし<small>中段。7F・ガード−8・ヒット+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>下段突き<small>下段。7F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>下段蹴り<small>下段。8F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>昇拳<small>上段。11F・ガード−16・ヒット：打ち上げ。 アーマーなし。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>昇拳<span class="tg aa">対空</span><small>上段。11F・ガード−16・ヒット：打ち上げ。 アーマーなし。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>気払い<small>下段。7F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中弱パンチ<small>中段。8F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で U</td></tr>
           <tr><td>空中弱キック<small>中段。9F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>
@@ -1345,15 +1347,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>空中旋風脚<small>中段・2ヒット。15F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
           <tr><td>気弾<small>上段。近くで15F（300px離れると38F）・飛距離403px・ガード−5（遠くからは+4）・ヒット+4（遠くからは+20）。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>流星拳<span class="tg ovh">中段</span><small>中段・2ヒット。近くで26F（300px離れると32F）・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>気功ドライブ掌<small>上段。振り下ろす手刀。14F・ガード−19・ヒット+14。 6〜21Fアーマー（1発耐える）。当たる前ならいつでも↓でキャンセルでき、その場で止まって素早く構えに戻る。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>気功ドライブ掌<span class="tg arm">アーマー</span><small>上段。振り下ろす手刀。14F・ガード−19・ヒット+14。 6〜21Fアーマー（1発耐える）。当たる前ならいつでも↓でキャンセルでき、その場で止まって素早く構えに戻る。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>気の掬い<small>下段。14F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>鉄山靠<small>上段・2ヒット。近くで14F（200px離れると22F・300px離れると29F）・ガード−19・ヒット：ダウン。 6〜21Fアーマー（1発耐える）。 ↓キャンセル：2フレ目以降（当てる前も、当てた・ガードされた後も）に↓を押すと技が止まり、残りの持続・硬直は飛ばして、すぐ動ける。残りのフレーム数（最大60）のあいだ自動でガードする。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>鉄山靠<span class="tg arm">アーマー</span><small>上段・2ヒット。近くで14F（200px離れると22F・300px離れると29F）・ガード−19・ヒット：ダウン。 6〜21Fアーマー（1発耐える）。 ↓キャンセル：2フレ目以降（当てる前も、当てた・ガードされた後も）に↓を押すと技が止まり、残りの持続・硬直は飛ばして、すぐ動ける。残りのフレーム数（最大60）のあいだ自動でガードする。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>押し受け<small>4F目から29F間の当て身。上段・上段・下段を取り、取るとガード不能の3連撃（気掌返し・肘返し・投げ返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>気功波<small>中段。近くで16F（300px離れると54F）・飛距離350px・ガード−5（遠くからは+4）・ヒット：気絶。 大きく遅い一発。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>大地踏み<small>下段。15F・ガード−19・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>旋風ラリアット<span class="tg aa">対空</span><small>中段・2ヒット。近くで20F（200px以上離れると34F）・ガード−23・ヒット：ダウン。 空中にいる間は無敵（ダメージなし）。中段のためアーマーはなし。 対空：空中攻撃と中段にアーマーで勝つ。 対空技（リラの霊気の拳、ジェシーのバク転ショット・スカイショットなど）には当たる。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>旋風ラリアット<span class="tg aa">対空</span><span class="tg inv">無敵</span><small>中段・2ヒット。近くで20F（200px以上離れると34F）・ガード−23・ヒット：ダウン。 空中にいる間は無敵（ダメージなし）。中段のためアーマーはなし。 対空：空中攻撃と中段にアーマーで勝つ。 対空技（リラの霊気の拳、ジェシーのバク転ショット・スカイショットなど）には当たる。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：超気（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。10秒間、攻撃のダメージが1.5倍になり、すべての攻撃にアーマーが付く（強い攻撃でも止まらず、硬直の最初の10Fまで続く）。受けるダメージは60%。つかみは通る。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ59）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ<span class="tg inv">無敵</span><span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ59）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2：気弾連打（2ゲージ）<small>5ヒット。6F・ガード−20・ヒット：ダウン（壁際なら壁張り付き）。 発生から持続まで無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv2：流星気落とし（空中）（2ゲージ）<small>4ヒット。6F・ガード−18・ヒット：ダウン。 発生から持続まで無敵。</small></td><td class="cmd">空中で ← ← + パンチ + キック</td></tr>
@@ -1417,15 +1419,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Staff Boomerang<small>High. 10F up close (23F from 300 px away) · travels 380 px · −15 guarded (−33 from far away) · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Staff Whirlwind<small>High. 18F up close (32F from 300 px away) · travels 380 px · −15 guarded · 70. It starts a juggle only on someone in the air; on one standing on the floor it is a plain hit. Like the Boomerang, but thrown from low: the spinning staff curves up like an uppercut, and what it catches is launched for a juggle. One hit, going out.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Cloud Rush<small>Low · 2 hits. 18F · −40 guarded · launches. She springs up after a guarded blow, and that is why the minus is so large. Counted from the moment she can act again in the air (14F after the spring) it is −12.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Long Staff Lunge<small>High. 14F · −41 guarded · knockdown (a wall splat near a wall). She springs up after the blow, hit or guarded; guarded, that makes the minus very large. Counted from the moment she can act again in the air (14F after the spring) it is −13.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Long Staff Lunge<span class="tg arm">Armor</span><small>High. 14F · −41 guarded · knockdown (a wall splat near a wall). She springs up after the blow, hit or guarded; guarded, that makes the minus very large. Counted from the moment she can act again in the air (14F after the spring) it is −13.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Pole Spin Kick<small>Low. 16F · −8 guarded.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Cloud Dive Strike<span class="tg ovh">Mid</span><small>Mid · 2 hits. 30–32F · −19 guarded · knocks them down.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Whirling Guard<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (staff counter, elbow counter, butt counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Cloud Somersault<span class="tg ovh">Mid</span><small>Mid. 36F · −15 guarded · knockdown. Invincible while he is in the air (no damage at all) — except against anti-air blows (Lyra's Spirit Fist, Jesse's Backflip Shot and Sky Shot, and the other anti-airs), which still hit.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Cloud Somersault<span class="tg ovh">Mid</span><span class="tg inv">Invincible</span><small>Mid. 36F · −15 guarded · knockdown. Invincible while he is in the air (no damage at all) — except against anti-air blows (Lyra's Spirit Fist, Jesse's Backflip Shot and Sky Shot, and the other anti-airs), which still hit.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Back Vault Smash<span class="tg aa">Anti-air</span><small>Low. 40F · −21 guarded · launches. She vaults back, lands crouched and sweeps the staff low along the floor. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Cloud Rising Upper<span class="tg aa">Anti-air</span><small>High · 2 hits. 20F · −19 guarded · knocks them down. Anti-air. Invincible 4–16F. A long hop back (about 100 px), then a fast dash in (about 300 px) to the rising upper. Press ↓ while she is hopping back to cancel it: no strike, and she is back in neutral a moment later.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Golden Cloud (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. For 10 seconds her staff reaches about 50px further on every strike.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg inv">Invincible</span><span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Staff Storm (2 bars)<small>5 hits. 7F · −20 guarded · knockdown (a wall splat near a wall). Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Cloud Meteor Dive (air) (2 bars)<small>4 hits. 7F · −18 guarded · knockdown. Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
@@ -1478,15 +1480,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>棍ブーメラン<small>上段。近くで10F（300px離れると23F）・飛距離380px・ガード−15（遠くからは−33）・ヒット+6。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>旋風棍<small>上段。近くで18F（300px離れると32F）・飛距離380px・ガード−15・70。空中の相手に当たったときだけジャグルになる。地上の相手には普通のヒット。ブーメランと似ているが、低い位置から投げ、回る棍がアッパーのように上へ曲がって飛ぶ。当たると打ち上げ。ヒットは行きの1回。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>雲走り<small>下段・2ヒット。18F・ガード−40・ヒット：打ち上げ。ガードされると宙に跳び上がるので、ガード時の不利が大きい。空中で再び動けるようになる時点（跳び上がりの14F後）から数えると−12。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>長棍突進<small>上段。14F・ガード−41・ヒット：ダウン（壁際なら壁張り付き）。当たっても防がれても宙に跳び上がるので、ガードされると不利が非常に大きい。空中で再び動けるようになる時点（跳び上がりの14F後）から数えると−13。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>長棍突進<span class="tg arm">アーマー</span><small>上段。14F・ガード−41・ヒット：ダウン（壁際なら壁張り付き）。当たっても防がれても宙に跳び上がるので、ガードされると不利が非常に大きい。空中で再び動けるようになる時点（跳び上がりの14F後）から数えると−13。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>棒回転蹴り<small>下段。16F・ガード−8。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>雲落とし<span class="tg ovh">中段</span><small>中段・2ヒット。30–32F・ガード−19・ヒット：ダウン。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>旋棍受け<small>4F目から29F間の当て身。上段・上段・下段を取り、取るとガード不能の3連撃（棍返し・肘返し・石突き返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>觔斗雲<span class="tg ovh">中段</span><small>中段。36F・ガード−15・ヒット：ダウン。 空中にいる間は無敵（ダメージなし）。ただし対空技（リラの霊気の拳、ジェシーのバク転ショット・スカイショットなど）には当たる。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>觔斗雲<span class="tg ovh">中段</span><span class="tg inv">無敵</span><small>中段。36F・ガード−15・ヒット：ダウン。 空中にいる間は無敵（ダメージなし）。ただし対空技（リラの霊気の拳、ジェシーのバク転ショット・スカイショットなど）には当たる。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>後ろ棒高跳び叩き<span class="tg aa">対空</span><small>下段。40F・ガード−21・ヒット：打ち上げ。後ろへ跳び、しゃがんで着地し、杖で足元を払う。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>雲昇棍<span class="tg aa">対空</span><small>上段・2ヒット。20F・ガード−19・ヒット：ダウン。 対空。 4〜16F無敵。長く後ろへ跳び（約100px）、そこから速く前へ踏み込んで（約300px）昇り打つ。後ろへ跳んでいる間に↓を押すとキャンセル（攻撃は出ず、すぐ立ち状態に戻る）。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：金雲（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。10秒間、すべての棍の攻撃が約50px長く届く。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ<span class="tg inv">無敵</span><span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2：棍嵐（2ゲージ）<small>5ヒット。7F・ガード−20・ヒット：ダウン（壁際なら壁張り付き）。 発生から持続まで無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv2：雲流星落とし（空中）（2ゲージ）<small>4ヒット。7F・ガード−18・ヒット：ダウン。 発生から持続まで無敵。</small></td><td class="cmd">空中で ← ← + パンチ + キック</td></tr>
@@ -1546,13 +1548,13 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Crystal Shard<small>Sends a crystal of light straight ahead, no step forward or back; it flies as far as K reaches (about 400px) and no further.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Falling Star<span class="tg ovh">Mid</span><small>A mid. A giant fist of light forms above them and falls, bouncing them back toward her. In a combo it becomes a blazing star meteor out of a magic circle that slams them into the floor, and they bounce up again.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Psychic Lift<small>A glowing ring under their feet, then a column of light that lifts them and draws them toward her. No step forward: the ring opens at a fixed spot in front of her, as far out as K reaches (about 400px at the far edge). They can see it coming.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Spirit Fist<span class="tg aa">Anti-air</span><small>A giant fist of light punches far out in front of her (about a third of the stage), three hits that send them flying. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Spirit Fist<span class="tg aa">Anti-air</span><span class="tg arm">Armor</span><small>A giant fist of light punches far out in front of her (about a third of the stage), three hits that send them flying. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Orb Burst<small>With the Gravity Field on, her three orbs each fire a ray at them; without it, one ray from the staff tip. The rays reach no further than K (about 400px, hit box included).</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Triple Ray<small>Three rays at once from her hands, reaching almost half the stage; the third leaves them stunned.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Ground Burst<small>She barely moves, only raises her hand, and the ground bursts open under them in a column of light up to head height: a high (crouching ducks under it), three hits. It bursts at a fixed spot in front of her, as far as I reaches (about 380px at the far edge) — no homing.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Glyph Trip<small>A glyph opens at a fixed spot in front of her, as far as K reaches (about 400px at the far edge): a low that launches them for a juggle. Even guarded, it pops them up off the ground.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Gravity Field (power-up)<small>1 bar. A long gathering — 56 frames, not invincible, a hit cancels it — the staff goes up and whirls, and a field of gravity spreads about 330 px around her for 10 seconds: whoever is inside it walks, dashes and jumps at about half speed, and all her attacks do 1.25× health damage (not more guard-meter damage) — and three orbs orbit her for as long as it lasts: each attack that lands or is guarded is joined by a ray from them, and her Orb Burst fires them all.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (81 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg inv">Invincible</span><span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (81 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2 Super: Prism Barrage<small>2 bars. The staff held high, six crystals fall on them one after another wherever they are (in the air too); the last knocks them down. 250 damage in all (the last hit counts double); 0.75× inside a combo (about 188). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3 Super: Crystal Storm<small>3 bars. The staff whirled mid, crystal shards rain in from every side, then one giant crystal. Up close it bounces them back to her. Up to sixteen hits, about 400 damage in all (40% of health, the last hit counts double); 0.75× inside a combo (about 290). Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
@@ -1599,13 +1601,13 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>水晶の欠片<small>光の水晶を真っすぐ飛ばす。前にも後ろにも動かない。Kと同じ距離（約400px）までしか届かない。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>落ちる星<span class="tg ovh">中段</span><small>中段。相手の上に巨大な光の拳ができて落下、手前にバウンドさせる。空中コンボ中は魔法陣から燃える星の流星が降り、床に叩きつけてバウンドさせる。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>念動浮上<small>足元に光の輪、そして光の柱で持ち上げて引き寄せる。前に動かず、彼女の前の決まった位置（Kと同じ距離、遠い端で約400px）に輪が開く。見切られやすい。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>霊気の拳<span class="tg aa">対空</span><small>巨大な光の拳が3回殴り、遠くへ押し出す。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>霊気の拳<span class="tg aa">対空</span><span class="tg arm">アーマー</span><small>巨大な光の拳が3回殴り、遠くへ押し出す。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>オーブ破裂<small>重力領域の間は3つのオーブがそれぞれ光線を放つ。パワーアップなしでは杖の先から1本。光線はKと同じ距離（当たり判定込みで約400px）までしか届かない。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>三連光線<small>両手から3本の光線を同時に放つ。3本目で気絶。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>大地噴出<small>手を上げるだけで、相手の足元から頭の高さまで光の柱が噴き上がる。上段3ヒット（しゃがむとくぐれる）。彼女の前の決まった位置、Iと同じ距離（遠い端で約380px）に噴き上がる。追尾しない。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>躓きの紋<small>彼女の前の決まった位置（Kと同じ、遠い端で約400px）に紋が開く。下段で打ち上げて空中コンボへ。ガードされても地面から浮かせる。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>重力領域（パワーアップ）<small>1ゲージ。56フレームの長い溜め（無敵なし、攻撃を受けると中断）のあと、杖を掲げて回すと、彼女のまわり約330pxに重力の領域が10秒間広がる。中にいる相手は歩き・ダッシュ・ジャンプが半分ほどの速さになり、彼女の攻撃は体力ダメージが1.25倍（ガードゲージへのダメージは変わらない）。その間、3つのオーブが周りを回り、攻撃が当たる（ガードされる）たびに光線を放つ。オーブ破裂は3つ同時に撃つ。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ81）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ<span class="tg inv">無敵</span><span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ81）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2超必殺技：プリズムバラージ<small>2ゲージ。杖を高く掲げ、6つの水晶が相手のいる場所（空中でも）へ次々に降り注ぎ、最後の1発でダウン。合計250ダメージ（最後の1発は2倍）、コンボ中は0.75倍（約188）。発動中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv3超必殺技：水晶の嵐<small>3ゲージ。杖を頭上で回し、四方から水晶の欠片が降り注ぎ、最後に巨大な水晶。至近距離なら手前にバウンド。最大16ヒット、合計約400ダメージ（体力の40%、最後の1発は2倍）、コンボ中は0.75倍（約290）。発動中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
@@ -1657,7 +1659,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Shield Drop<small>Mid. The shield dropped on them from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Light Wave<small>High. 14F up close (33F from 300 px away) · −5 guarded (+4 from far away) · +4 on hit (+17 from far away). A crescent of light across the stage; long hit-stun and guard-stun, so from far away he is ahead after it.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Shield Throw<small>Mid. 18F up close (33F from 300 px away) · −5 guarded (+4 from far away) · stuns. The shield flung out, spinning (it is off his arm while it flies). It goes through a crouching guard.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Rampart Charge<small>High. 14F · −12 guarded · knockdown. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Rampart Charge<span class="tg arm">Armor</span><small>High. 14F · −12 guarded · knockdown. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Judgement Thrust<small>High. 14F · −23 guarded · launches. A lunging thrust with a blade of light.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Crouching Slash<small>Low. 22F · −8 guarded · bounces them. He runs in low and cuts at their legs.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Crusader Leap<span class="tg ovh">Mid</span><small>Mid. 32F · −19 guarded · bounces them. A heavy leap; he crashes down sword first.</small></td><td class="cmd">→ → + K</td></tr>
@@ -1666,7 +1668,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Aegis<small>A sphere of light stops everything, from the front, behind and above, for four seconds; he moves and attacks freely inside it. It uses 40% of his guard meter, and it holds only three hits before it breaks (a quarter of the damage gets through). It ends as soon as Aldric lands a hit of his own (a guarded one doesn't count). Grabs go through it. The power-up's guard refill is off while it is up. A very short cast, 8 frames (hit him then for a counter hit). Not usable while the guard meter is empty, and his empty guard meter takes 15 seconds to come back.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Rising Parry<small>A low parry from the 4th frame: he crouches with the shield down. A low caught from the front is answered with a rising strike that launches (46).</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Oath of Light (power-up, 1 bar)<small>A long, unguarded gathering (56F): a hit stops it. For 10 s a halo wards him: his guard meter refills fast (about 18 a second), each guarded hit costs him half as much, his blows are 3 frames less punishable on guard, and all his blows do 1.25× health damage (not more guard-meter damage).</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg inv">Invincible</span><span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Cross of Judgement (2 bars)<small>Six cuts, the last a cross of light that knocks them down. 245 damage (the last counts double); 0.7× inside a combo (about 172). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3: Sanctuary (3 bars)<small>He plants the sword, wings of light open and a dome swells: eight pulses burn everyone inside, then it bursts. About 395 damage (the last counts double); about 275 inside a combo. His guard meter refills and he mends a little. Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
@@ -1677,7 +1679,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>Holy Thrust<small>Shield Jab, Shield Bash, Rising Slash, Mid Cleave, Holy Thrust. The hits land at 8F, 17F, 27F, 37F and 57F; −18 guarded in total · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Heaven’s Rise<small>Shield Jab, … , Heaven’s Rise. 8F · −16 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Heaven’s Rise<span class="tg aa">Anti-air</span><small>Shield Jab, … , Heaven’s Rise. 8F · −16 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Bulwark Breaker<small>The shield smash, then the cleave that leaves a cross of light. 8F · −16 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
           <tr><td>Low Cleave<small>Low. 18F · −16 guarded · launches.</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>Tripping Shield<small>Low. 17F · −14 guarded · knockdown.</small></td><td class="cmd">U, ↓ + K</td></tr>
@@ -1719,7 +1721,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>盾落とし<small>中段。空中から盾を落とす：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
           <tr><td>光波<small>上段。近くで14F（300px離れると33F）・ガード−5（遠くからは+4）・ヒット+4（遠くからは+17）。光の三日月が画面を飛ぶ。のけぞり・ガード硬直が長く、遠くから当たったあとはアルドリックが有利。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>盾投げ<small>中段。近くで18F（300px離れると33F）・ガード−5（遠くからは+4）・ヒット：気絶。盾を回転させて投げる（飛んでいる間は腕から外れる）。しゃがみガードを抜ける。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>城壁突撃<small>上段。14F・ガード−12・ダウン。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>城壁突撃<span class="tg arm">アーマー</span><small>上段。14F・ガード−12・ダウン。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>裁きの突き<small>上段。14F・ガード−23・打ち上げ。光の刃をのばす突進突き。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>しゃがみ斬り<small>下段。22F・ガード−8・バウンド。低く駆け込み足元を斬る。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>聖戦の跳躍<span class="tg ovh">中段</span><small>中段。32F・ガード−19・バウンド。重い跳躍から剣ごと落下する。</small></td><td class="cmd">→ → + K</td></tr>
@@ -1728,7 +1730,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>イージス<small>光の球が正面・背後・上からのすべての攻撃を4秒間止め、その中で自由に動き攻撃できる。ガードゲージの4割を使い、3回攻撃を受けると壊れ、アルドリック自身の攻撃がヒットしても（ガードされた場合は除く）消える（ダメージの4分の1は通る）。つかみは通る。パワーアップ中のガード回復はイージス中は止まる。発動は8Fと短い（その間に攻撃されるとカウンター）。ガードゲージが0のあいだは出せず、0になると回復まで15秒かかる。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>突き上げ受け流し<small>4フレ目から14フレ効く下段受け流し：盾を床近くに構える。正面の下段を受けると下から突き上げて打ち上げる（46）。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>光の誓い（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）。10秒間、光の輪が身を守る：ガードゲージが素早く回復（毎秒約18）し、ガードの消耗は半分、技はガードされても3フレーム軽くなり、全ての攻撃が1.25倍のダメージ（ガードゲージへのダメージは変わらない）。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ<span class="tg inv">無敵</span><span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。駆け寄って掴み、投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2超必殺技：裁きの十字（2ゲージ）<small>六連斬り、最後は光の十字で倒す。245ダメージ（最後は2倍）、コンボ中は0.7倍（約172）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv3超必殺技：聖域（3ゲージ）<small>剣を突き立てると光の翼が開き、ドームが広がる。8回の波動が中の相手を焼き、最後に爆裂。約395ダメージ（最後は2倍）、コンボ中は約275。ガードゲージが回復し体力も少し戻る。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
@@ -1739,7 +1741,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>聖なる突き<small>盾突き、盾殴り、昇り斬り、振り下ろし大斬り、聖なる突き。ヒットは8F・17F・27F・37F・57F。全体でガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>天への昇り<small>8F・ガード−16・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>天への昇り<span class="tg aa">対空</span><small>8F・ガード−16・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>城壁崩し<small>盾で砕き、光の十字を残す大斬り。8F・ガード−16・ダウン。</small></td><td class="cmd">U, K</td></tr>
           <tr><td>下段大斬り<small>下段。18F・ガード−16・打ち上げ。</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>盾引っかけ<small>下段。17F・ガード−14・ダウン。</small></td><td class="cmd">U, ↓ + K</td></tr>
@@ -1789,16 +1791,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Shell Drop<small>Mid. The shell dropped on them from the air: a bounce, 70 damage. It always bounces, even deep in a combo.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Dish Throw<small>High. 15F up close (34F from 300 px away) · −5 guarded (+4 from far away) · +4 on hit (+21 from far away). The dish on his head flies out spinning and comes back (he’s bald until it does). One hit; from far away he is ahead after it, so a U follows.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Water Bubble<small>Mid. 22F to throw; a lobbed bubble that bursts on them about 50 frames later and leaves them dizzy and dripping (56F of stun on a hit). It lands long after he has recovered, so it has no guard number: it is a trap.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Claw Frenzy<small>High. 14F · −12 guarded · knockdown. He charges across the stage, armored, and rakes them down in a wild X (one hit).</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Claw Frenzy<span class="tg arm">Armor</span><small>High. 14F · −12 guarded · knockdown. He charges across the stage, armored, and rakes them down in a wild X (one hit).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Water Cannon<small>High. 14F · recovery 32F · −32 guarded · knockdown. A jet of water from his beak, across about two fifths of the stage.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Belly Slide<small>Low. 18F · −8 guarded · launches. He drops flat and slides in along the floor.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Pounce<span class="tg ovh">Mid</span><small>Mid. 26F · −19 guarded · bounces them. A leap like a wild animal, claws first. Armor from frame 4 to the end of its active frames (absorbs one hit; the one mid with armor, by design).</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Pounce<span class="tg ovh">Mid</span><span class="tg arm">Armor</span><small>Mid. 26F · −19 guarded · bounces them. A leap like a wild animal, claws first. Armor from frame 4 to the end of its active frames (absorbs one hit; the one mid with armor, by design).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Shell Parry<small>A parry from the 4th frame for 14 frames: he curls into the shell. A blow from the front is caught and the shell bumps them away (50 damage, knockdown).</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Shell Spin Dash<small>Low. 18F · −17 guarded · 74, knockdown. He goes back into his shell, spinning upright like a top, then dashes in low. Do ← ← + I again while he is spinning (before the blow) for another spin dash — twice in a row at most, and the second has no armor. Press ↓ while it is going, before the blow comes out, to cancel it: he still spins back and goes forward, but nothing strikes, and he is back in neutral a moment later. Buttons pressed during it do nothing. Armored from the spin to the end of the blow: it takes a hit and keeps going. Landing on a counter or a punish (a blow that has just missed), it launches them for a juggle.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Shell Guard<small>Turns his back and pulls into his shell: blows bounce off, projectiles fly straight back at whoever threw them, and Lyra’s magic and Jesse’s shots leave them stunned. If something hit the shell, he spins out of it: one hit, 56 damage, knockdown.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Geyser<small>Low. 18F · −19 guarded · launches. A ring marks where they stand on the 6th frame; the water bursts up there 18 frames later. Step out of it, or jump.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>High Tide (power-up, 1 bar)<small>A long, unguarded gathering (56F): a hit stops it. For 10 s the stage floods: he swims fast (1.5×) and can swim up and down, his guard meter fills quickly, and all his blows do 1.25× health damage (not more guard-meter damage). Whoever he fights wades: they walk and jump slower and are slow to start an attack. When he attacks from far away he swims in first, at a steady pace, and the blow comes out once he is near. His blows poison: 3 HP every half second while the tide lasts, never the last HP. His dashes run twice as fast during the tide. The tide goes out when it ends.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg inv">Invincible</span><span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Rapids Rake (2 bars)<small>He rushes in and rakes them five times with both claws, the last a whirlpool that knocks them down. 245 damage (the last counts double); 0.7× inside a combo (about 172). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3: Torrent Fury (3 bars)<small>He rushes in and rakes them twelve times, faster and harder with every rake (10 damage rising to 41), then a whirlpool slam knocks them down. About 395 damage (the last counts double); about 275 inside a combo. Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
@@ -1851,16 +1853,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>甲羅落とし<small>中段。空中から甲羅を叩きつける：バウンド、70ダメージ。コンボ中でも必ずバウンドする。コンボ中でも必ずバウンドする。</small></td><td class="cmd">空中で← ← + K</td></tr>
           <tr><td>皿投げ<small>上段。近くで15F（300px離れると34F）・ガード−5（遠くからは+4）・ヒット+4（遠くからは+21）。頭の皿が回転しながら飛んで戻ってくる（戻るまでは皿なし）。ヒットは1回。遠くから当たるとこちらが有利なのでUが続く。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>水玉<small>中段。投げるまで22F。放物線を描く水泡が約50フレーム後に弾け、相手を濡らして目を回す（ヒット時56Fの気絶）。着弾はカッパが動けるようになったずっと後なのでガード硬直差はなし：罠として使う。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>狂乱の爪<small>上段。14F・ガード−12・ダウン。アーマー付きで画面を駆け抜け、荒々しいX字の爪で叩き伏せる（1ヒット）。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>狂乱の爪<span class="tg arm">アーマー</span><small>上段。14F・ガード−12・ダウン。アーマー付きで画面を駆け抜け、荒々しいX字の爪で叩き伏せる（1ヒット）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>水鉄砲<small>上段。14F・硬直32F・ガード−32・ダウン。くちばしから放つ水流が画面の約5分の2を貫く。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>腹ばいスライド<small>下段。18F・ガード−8・打ち上げ。平たく伏せて床を滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>飛びかかり<span class="tg ovh">中段</span><small>中段。26F・ガード−19・バウンド。野獣のように爪を先に飛びかかる。4フレ目から持続の終わりまでアーマー（1発耐える。中段で唯一アーマーがある技）。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>飛びかかり<span class="tg ovh">中段</span><span class="tg arm">アーマー</span><small>中段。26F・ガード−19・バウンド。野獣のように爪を先に飛びかかる。4フレ目から持続の終わりまでアーマー（1発耐える。中段で唯一アーマーがある技）。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>甲羅受け流し<small>4フレ目から14フレームの受け流し：甲羅に丸まる。正面の攻撃を受けると甲羅で突き飛ばす（50ダメージ・ダウン）。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>甲羅スピンダッシュ<small>下段。18F・ガード−17・74・ダウン。甲羅に入って、立ったまま独楽のように回りながら後ろへ下がり、低く突っ込む。回っている間（攻撃が出る前）に←←+Iをもう一度入れるとスピンダッシュをやり直せる（連続2回まで。2回目はアーマーなし）。出ている間（攻撃が出る前）に↓を押すとキャンセル：回って前に進むが攻撃は出ず、すぐに立ち状態に戻る。途中でボタンを押しても何も起きない。回り始めから攻撃が当たるまでアーマー付き：攻撃を受けても止まらない。カウンターや確定反撃（空振りした相手）に当たると打ち上げて追撃へ。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>甲羅ガード<small>背を向けて甲羅に引っ込む：攻撃は弾かれ、飛び道具は撃った相手へそのまま跳ね返り、ライラの魔法やジェシーの弾は相手を気絶させる。甲羅に何か当たると回転して飛び出す：1ヒット、56ダメージ、ダウン。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>間欠泉<small>下段。18F・ガード−19・打ち上げ。6フレ目に相手の足元に輪が現れ、18フレーム後にそこへ水が噴き上がる。動くかジャンプでかわせる。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>満ち潮（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）。10秒間ステージが水没する：カッパは速く泳ぎ（1.5倍）、上下にも泳げ、ガードゲージが素早く回復し、全ての攻撃が1.25倍のダメージ（ガードゲージへのダメージは変わらない）。相手は水に足を取られ、歩きもジャンプも遅くなり、攻撃の出も遅くなる。遠くから攻撃すると、まず一定の速さで泳いで近づき、近づいたところで技が出る。攻撃は毒を与える：潮が続く間0.5秒ごとに3ダメージ、HPは1より減らない。潮の間、ダッシュ技は2倍の速さになる。終わると潮が引く。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ<span class="tg inv">無敵</span><span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。駆け寄って掴み、投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2超必殺技：急流の爪（2ゲージ）<small>駆け寄って両の爪で5連撃、最後は渦潮で倒す。245ダメージ（最後は2倍）、コンボ中は0.7倍（約172）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv3超必殺技：激流の乱舞（3ゲージ）<small>突進して12回爪で切り裂く。だんだん速く、重くなり（10ダメージから41まで）、最後は渦潮の叩きつけでダウン。約395ダメージ（最後は2倍）、コンボ中は約275。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
@@ -1906,7 +1908,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Armor (v1.7.14).</b> Quick Draw has armor from frame 5 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Real bullets, real frames.</b> A bullet is a projectile with a startup (the frame it leaves the gun) and a recovery; how safe a shot is on a guard or a hit is counted from when he can act again, so a slow, heavy shot is punishable and a quick, small one is safe. The numbers below are startup (F), guard and hit advantage. A shot flies at one height: a <b>high</b> passes over a crouching fighter, a <b>high</b> hits a crouching one too, a <b>low</b> must be guarded crouching.</p>
       <p class="note"><b>Longer recovery (v1.7.14).</b> Every shot (not supers, air shots or Dynamite) recovers 6F longer, so each guard number below is 6 worse than before.</p>
-      <p class="note"><b>Normal shots do not stun (v1.7.14).</b> A bullet of a normal (U, I, J, K, ↓ and the string shots) hurts but does not put the opponent in hit-stun: they can keep moving, and Jesse only goes through his own recovery. Guarded, the shot keeps its guard minus. Techniques (Bank Shot, Roll Shot, Sky Shot ...) and supers still stun or launch.</p>
+      <p class="note"><b>Normal shots do not stun (v1.7.14).</b> A bullet of a normal (U, I, J, K, ↓ and the string shots) hurts but does not put the opponent in hit-stun: they can keep moving, and Jesse only goes through his own recovery. They are still shoved back a little: about 10 px for U and J, 28 px for I and K (36 at most). Guarded, the shot keeps its guard minus. Techniques (Bank Shot, Roll Shot, Sky Shot ...) and supers still stun or launch.</p>
       <p class="note"><b>No ammo, no armor.</b> The old 15 bullets and the 4-second reload are gone (an empty gun was a move with no frame data); the 3-bar meter is his resource, like the others. His techniques have no armor any more — only the tackle does. Every technique is one hit: Fan the Hammer is three tracers but one wide hit, Make ’em Dance one shot that leaves them dancing.</p>
       <p class="note"><b>Footwork.</b> Every shot has its own pose and footwork: he steps back as he draws his Hip Shot, slides in for the Shin Shot, plants for the Twin Shot, throws himself backward on the Backflip Shot, and the Roll Shot slides along the floor and springs up firing.</p>
       <p class="note"><b>Holstered.</b> At rest his hands sit on his guns in their holsters; they come out in a flash only when he attacks.</p>
@@ -1919,23 +1921,23 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Heavy Shot<small>High, 9F, guard −14, 80, knocks down. One big shot with a hard recoil.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Snap Shot<small>Low, 9F, guard −17, hit +2, 24, short range. A crouching quick draw — his fastest button.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Crouch Shot<small>Low, 10F, guard −18, hit +3, 37. Slides low and shoots at the shin.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Sky Shot<small>Low, 13F, guard −23, 75, launches. Fires at the floor in front of him: the bullet ricochets up off it and lifts them (no further than his normal shots). Starts a juggle.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Sky Shot<span class="tg aa">Anti-air</span><small>Low, 13F, guard −23, 75, launches. Fires at the floor in front of him: the bullet ricochets up off it and lifts them (no further than his normal shots). Starts a juggle.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Ground Shot<small>Low, 9F, guard −24, 66, knocks down. Slides in and fires flat along the floor.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air shots<small>In the air J and K shoot down at an angle; U and I are the quick ones. Half damage (15–18). The bullets fly out in front of her at a shallow angle (steep only when they are right under her) and reach about 260 px. Air K fires two shots one after the other; air I fires both at once.</small></td><td class="cmd">in the air</td></tr>
           <tr><td>Fan the Hammer<small>High, 17F, guard −18, hit +3, 67. He slaps the hammer with his other hand, three tracers fanned: one wide hit. Cancels into a super on a hit.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Quick Draw<small>High, 12F, guard −29, hit +5, 42. His fastest technique: one lightning-fast shot as he slides in; a little safer than most. (The held Dead-Eye Shot is gone: Dead-Eye is now the power-up.)</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Roll Shot<small>High, 19F, guard −14, hit +4, 70. Slides in low along the floor (most high attacks pass over him), then springs up and fires.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Jump Shot<small>High, 19F, guard −18, hit +2, 76. Leaps high (230) and fires down on them from the top. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Quick Draw<span class="tg arm">Armor</span><small>High, 12F, guard −29, hit +5, 42. His fastest technique: one lightning-fast shot as he slides in; a little safer than most. (The held Dead-Eye Shot is gone: Dead-Eye is now the power-up.)</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Roll Shot<span class="tg arm">Armor</span><small>High, 19F, guard −14, hit +4, 70. Slides in low along the floor (most high attacks pass over him), then springs up and fires. Armor from frame 4 to the end of its active frames (absorbs one hit, costs guard meter).</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Jump Shot<span class="tg inv">Invincible</span><small>High, 19F, guard −18, hit +2, 76. Leaps high (230) and fires down on them from the top. Invincible while he is in the air, except against anti-air blows. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Dynamite<span class="tg ovh">Mid</span><small>Mid, 17F, 65, launches. A lit stick lobbed at them; it explodes where it lands and blows them into the air. It lands long after he has recovered, so it has no guard disadvantage: a trap, not a pressure move.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Make ’em Dance<small>Low, 18F, guard −25, 30. Shots kick up the dust at their boots; the last one hits and leaves them dancing on the spot (stunned).</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Backflip Shot<span class="tg aa">Anti-air</span><small>High, 18F, guard −25, hit +2, 40. Flips high into the air (190) and shoots down on them from the top. Anti-air: it has armor against jump attacks and mids from above, so it wins against them. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Backflip Shot<span class="tg aa">Anti-air</span><span class="tg inv">Invincible</span><small>High, 18F, guard −25, hit +2, 40. Flips very high into the air (290) and shoots down on them from the top. Anti-air: it has armor against jump attacks and mids from above, so it wins against them. Invincible while he is in the air, except against other anti-air blows. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Showdown<small>A parry from the 4th frame for 22 frames: he waits with his hands on the holsters. Attack him from the front and he draws first: Draw!, 60, lifts them into a juggle.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Bank Shot<small>High, 14F, guard −21, hit +2, 57. Fires at the floor in front: the bullet bounces up into them.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Double Heavy Shot<small>High, 23F, guard −21, 85, knocks down. Both guns raised, one huge shot. Slow to come out and very slow to recover.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Rain of Lead (in the air)<small>In the air, both guns pointed straight down and a heavy blast fired onto them, from any distance: a knockdown for 70 damage.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Ricochet Dive (in the air)<small>In the air, a flip and a shot that bounces off the floor under them: a bounce for 70 damage.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Dead-Eye (power-up)<small>1 bar. A long gathering — 56 frames, not invincible, a hit cancels it — one gun to the sky, the other on them, and a golden sight closes on them. For 10 seconds every draw is 3 frames quicker, every bullet flies 35% faster, and every blow does 1.25× health damage (not more guard-meter damage).</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg inv">Invincible</span><span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U with both guns holstered, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2 Super: Bullet Hail<small>2 bars. Five shots fanned from the hip, then a heavy one that knocks them down; the tracers strike wherever they are. 245 damage in all (the last hit counts double); 0.7× inside a combo (about 172). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3 Super: High Noon<small>3 bars. Everything stops: ten shots at their body (high: guard standing or crouching), then one great last shot that knocks them flat. About 395 damage in all (40% of health); 0.7× inside a combo (about 275). Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
@@ -1961,7 +1963,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="blurb">つば広の帽子にロングコート、両手にリボルバー。攻撃はすべて射撃：パンチもキックもなし。弾は画面の約3分の1まで届き、距離を取り、身をかわし、跳びながら撃つのが得意。（相殺）弱の射撃（U・J）は相手の弱攻撃と、強の射撃（I・K）は相手の強攻撃と、ぴったり重なると打ち消し合う。遅いほうは3F早く動ける。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>Quick Drawは5フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>硬直が長くなった（v1.7.14）。</b>全ての射撃（超必殺技・空中・ダイナマイトを除く）は硬直が6F長くなり、下の「ガード」の数字は以前より6大きく不利。</p>
-      <p class="note"><b>通常技の弾は怯ませない（v1.7.14）。</b>通常技（U・I・J・K・↓・連続技の弾）はヒットしてもダメージだけで、相手はそのまま動ける。ジェシーは自分の硬直だけを受ける。ガードされたときは今まで通りのマイナス。必殺技（バンクショット・ロールショット・スカイショットなど）と超必殺技は今まで通り怯ませる／打ち上げる。</p>
+      <p class="note"><b>通常技の弾は怯ませない（v1.7.14）。</b>通常技（U・I・J・K・↓・連続技の弾）はヒットしてもダメージだけで、相手はそのまま動ける。ジェシーは自分の硬直だけを受ける。相手は少しだけ押し戻される：U・Jで約10px、I・Kで約28px（最大36px）。ガードされたときは今まで通りのマイナス。必殺技（バンクショット・ロールショット・スカイショットなど）と超必殺技は今まで通り怯ませる／打ち上げる。</p>
       <p class="note"><b>弾は本物、フレームも本物。</b>弾は「発生（銃から出るフレーム）」と「硬直」を持つ飛び道具。ガードされたときや当たったときの有利不利は、ジェシーが動けるようになった時点から数えるので、重い射撃は反撃され、軽い射撃は安全。下の数字は発生（F）、ガード時・ヒット時の硬直差。弾は一つの高さを飛ぶ：<b>上段</b>はしゃがみをくぐり抜け、<b>上段</b>はしゃがみにも当たり、<b>下段</b>はしゃがみガードで防ぐ。</p>
       <p class="note"><b>弾数制限なし、アーマーなし。</b>15発とリロード（4秒）は廃止（弾切れは数字のない行動だった）。他のキャラと同じく3本のゲージが資源。必殺技のアーマーもなくなった（あるのはタックルだけ）。必殺技はすべて1ヒット：ファニングは三本の光跡だが当たりは広い一つ、「踊れ」は足元の一発で踊らせる。</p>
       <p class="note"><b>足運び。</b>射撃ごとに専用のポーズと足運び：腰だめ撃ちは下がりながら抜き、すね撃ちは滑り込み、二丁撃ちは踏ん張り、バク転ショットは後ろへ跳び、ロールショットは床を滑って跳ね起きながら撃つ。</p>
@@ -1975,23 +1977,23 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ヘビーショット<small>上段、発生9F、ガード−14、80、ダウン。反動の大きい一発。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>スナップショット<small>下段、発生9F、ガード−17、ヒット+2、24、射程は短い。しゃがんだままの早撃ち：一番速いボタン。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>しゃがみ撃ち<small>下段、発生10F、ガード−18、ヒット+3、37。低く滑ってすねを撃つ。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>スカイショット<small>下段、発生13F、ガード−23、75、打ち上げ。目の前の床を撃ち、跳ね上がった弾が相手を持ち上げる（通常技の弾と同じ距離まで）。追撃の起点。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>スカイショット<span class="tg aa">対空</span><small>下段、発生13F、ガード−23、75、打ち上げ。目の前の床を撃ち、跳ね上がった弾が相手を持ち上げる（通常技の弾と同じ距離まで）。追撃の起点。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>地面撃ち<small>下段、発生9F、ガード−24、66、ダウン。滑り込んで床すれすれに撃つ。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中射撃<small>空中のJ・Kは斜め下へ撃つ。U・Iは素早い射撃。ダメージは半分（15〜18）。弾は前方へ浅い角度で飛び（真下の相手にだけ急角度）、射程は約260px。空中Kは2発を1発ずつ、空中Iは2発同時に撃つ。</small></td><td class="cmd">空中</td></tr>
           <tr><td>ファニング<small>上段、発生17F、ガード−18、ヒット+3、67。もう一方の手でハンマーを叩き、三本の光跡が扇状に走るが当たりは広い一つ。ヒット時にスーパーへキャンセルできる。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>早撃ち<small>上段、発生12F、ガード−29、ヒット+5、42。一番速い必殺技：滑り込みながら稲妻の一発。反撃されにくい。（溜め撃ちのデッドアイショットは廃止、デッドアイはパワーアップになった。）</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>ロールショット<small>上段、発生19F、ガード−14、ヒット+4、70。床を低く滑って（上段はほぼ頭上を通る）跳ね起きて撃つ。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ジャンプショット<small>上段、発生19F、ガード−18、ヒット+2、76。高く（230）前へ跳んで頂点から真下に撃ち込む。空中にいる間にボタンを押すと、そのまま空中攻撃・空中技へつながる。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>早撃ち<span class="tg arm">アーマー</span><small>上段、発生12F、ガード−29、ヒット+5、42。一番速い必殺技：滑り込みながら稲妻の一発。反撃されにくい。（溜め撃ちのデッドアイショットは廃止、デッドアイはパワーアップになった。）</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>ロールショット<span class="tg arm">アーマー</span><small>上段、発生19F、ガード−14、ヒット+4、70。床を低く滑って（上段はほぼ頭上を通る）跳ね起きて撃つ。4フレ目から持続の終わりまでアーマー（1発耐える。ガードゲージを使う）。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>ジャンプショット<span class="tg inv">無敵</span><small>上段、発生19F、ガード−18、ヒット+2、76。高く（230）前へ跳んで頂点から真下に撃ち込む。空中にいる間は無敵（対空技には当たる）。空中にいる間にボタンを押すと、そのまま空中攻撃・空中技へつながる。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ダイナマイト<span class="tg ovh">中段</span><small>中段、発生17F、65、打ち上げ。火のついた棒を投げる。落ちた場所で爆発して相手を宙に吹き飛ばす。爆発は硬直が終わったあとなのでガード不利はない：圧力ではなく置き技。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>踊れ！<small>下段、発生18F、ガード−25、30。足元の砂ぼこりが跳ね、最後の一発が当たると相手はその場で踊る（気絶）。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>バク転ショット<span class="tg aa">対空</span><small>上段、発生18F、ガード−25、ヒット+2、40。後ろへ宙返りしながら撃つ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>バク転ショット<span class="tg aa">対空</span><span class="tg inv">無敵</span><small>上段、発生18F、ガード−25、ヒット+2、40。後ろへ高く（290）宙返りしながら撃つ。空中にいる間は無敵（ほかの対空技には当たる）。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>決闘<small>4F目から22F間、ホルスターに手を添えて待つ。正面から攻撃されると先に抜く：抜き撃ち！60、打ち上げて追撃へ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>バンクショット<small>上段、発生14F、ガード−21、ヒット+2、57。目の前の床を撃ち、跳ねた弾が相手に当たる。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>ダブルヘビーショット<small>上段、発生23F、ガード−21、85、ダウン。両方の銃を構えて巨大な一発。発生も硬直もとても遅い。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>鉛の雨（空中）<small>空中で両方の銃を真下に向け、相手に重い一撃を撃ち込む。どの距離でも届き、ダウン、70ダメージ。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>跳弾ダイブ（空中）<small>空中で宙返りして撃ち、床で跳ね返った弾が相手を打つ。バウンド、70ダメージ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>デッドアイ（パワーアップ）<small>ゲージ1本。長い溜め（56F、無敵なし、被弾で中断）で片方の銃を空へ、もう一方を相手へ向け、金色の照準が絞られる。10秒間、抜く速さが3F速くなり、弾速が35%上がり、すべての攻撃のダメージが1.25倍（ガードゲージへのダメージは変わらない）。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ<span class="tg inv">無敵</span><span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。両方の銃をしまって→→+Uのように突進し、つかんで投げる：150ダメージ、ダウン。上段：しゃがみかジャンプでかわせる。アーマーなし：突進中・つかみ動作中に攻撃を当てれば止められる。両方のパンチを同時に押す。出たばかりのパンチを上書きする。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2スーパー：弾丸の嵐<small>ゲージ2本。腰から5発を扇状に撃ち、最後の重い一発でダウン。光跡は相手がどこにいても当たる。合計245ダメージ（最後の一発は倍）、コンボ中は0.7倍（約172）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv3スーパー：真昼の決闘<small>ゲージ3本。すべてが止まり、胴体に10発（上段：立ちでもしゃがみでもガード可）、最後に巨大な一撃で吹き飛ばす。合計約395ダメージ（体力の40%）、コンボ中は0.7倍（約275）。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
@@ -2043,15 +2045,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Express Dive<small>Mid. A diving kick from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Business Card<small>High. 14F up close (29F from 300 px away) · −5 guarded (+4 from far away) · +4 on hit. A business card flung flat across the stage; long hit-stun and guard-stun, so from far away he is ahead after it. 32.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Stapler Toss<small>High. 18F up close (43F from 300 px away) · −5 guarded (+4 from far away) · +12 on hit (+17 from far away). The office stapler lobbed in an arc. 46.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Paper Cut Dash<small>High. 10F · −19 guarded · knockdown. A crouched run across the stage, a sheet of paper held out like a blade.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Paper Cut Dash<span class="tg arm">Armor</span><small>High. 10F · −19 guarded · knockdown. A crouched run across the stage, a sheet of paper held out like a blade.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Briefcase Smash<small>Mid, mid. 26F · −21 guarded · launches. A desperate leap, the briefcase brought down.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Wet Floor Slide<small>Low. 24F · −21 guarded · bounces them. He sets down a sign and slips past it, feet first.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Rush Hour Kick<small>Mid. 26F · −19 guarded · knockdown. "I'm late!" A sprint and a flying kick.</small></td><td class="cmd">→ → + K</td></tr>
           <tr class="super"><td>Angel Possession (1 bar)<small>The little angel rises off his shoulder, grows behind him and steps into him (an instant call, 1 bar; MP 100; 6 s cooldown). For 10 s: his guard meter refills fast, guarding costs half, the damage of the blow that hit him last can be won back (it flows back after a moment; the next hit replaces what was left to recover), he takes 15% less (and deals 10% less) — and his commands change: → → + U Divine Jab, → → + I Halo Fist, → → + J Angel Glide, → → + K Holy Ascension, ← ← + U Blessing, ← ← + I Holy Ward, ← ← + J Heaven’s Gaze; ← ← + K calls the devil instead. His heavy punch is the Holy Palm.</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>Devil Possession (1 bar)<small>The little devil rises off his shoulder, grows behind him and steps into him (an instant call, 1 bar; MP 100; 6 s cooldown). For 10 s: every blow does 30% more and is 2 frames less punishable on guard, but he takes 15% more — and his commands change: → → + U Beast Lunge, → → + I Savage Maul, → → + J Tail Lash, → → + K Tail Hook, ← ← + U Beckon, ← ← + J Tail Whip, ← ← + K Soul Drain; ← ← + I calls the angel instead. His heavy punch is the Hellclaw.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>Dogeza Uppercut<small>High. 22F · −23 guarded · launches. He dashes in bowed low in a full apology... then springs up with an uppercut.</small></td><td class="cmd">← → + K</td></tr>
+          <tr><td>Dogeza Uppercut<span class="tg aa">Anti-air</span><small>High. 22F · −23 guarded · launches. He dashes in bowed low in a full apology... then springs up with an uppercut.</small></td><td class="cmd">← → + K</td></tr>
           <tr class="super"><td>Overtime (power-up, 1 bar)<small>A long, unguarded gathering (56F): a can of coffee, a hit stops it. For 10 s he has a contract with both: the angel mends him (his guard meter refills fast, each guarded hit costs him half as much, and the damage of the blow that hit him last flows back; the next hit replaces it). He is his normal self again (a possession ends the moment it starts, and cannot be called while it lasts) wearing the halo, wings, horns and tail of both. While it lasts ← ← + I is the angel’s Halo Burst (launches) and ← ← + K the devil’s Hell Claw (knocks down): attacks, not possession calls and the devil drives every blow (2 frames less punishable on guard, and all his blows do 1.25× damage; the guard meter is not changed). A halo shows over his head, hellfire at his feet.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg inv">Invincible</span><span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Drops the briefcase, rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Paperwork Avalanche (2 bars)<small>A stack of paper heaved into the air, five flurries of cuts, then the desk comes down. 245 damage (the last counts double); 0.45× inside a combo (about 112). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3: Devil Possession: Rush Hour Express (3 bars)<small>The devil takes him, the platform shakes, and the Rush Hour Express thunders through the whole stage, carriage after carriage: eight hits, then the last one. About 395 damage (the last counts double); about 180 inside a combo. Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
@@ -2105,15 +2107,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>急行ダイブ<small>中段。空中からの急降下キック：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
           <tr><td>名刺手裏剣<small>上段。近くで14F（300px離れると29F）・ガード−5（遠くからは+4）・ヒット+4。名刺が画面を真っ直ぐ飛ぶ。のけぞり・ガード硬直が長く、遠くから当たったあとは田中が有利。32。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>ホッチキス投げ<small>上段。近くで18F（300px離れると43F）・ガード−5（遠くからは+4）・ヒット+12（遠くからは+17）。オフィスのホッチキスを山なりに投げる。46。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>ペーパーカットダッシュ<small>上段。10F・ガード−19・ダウン。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ペーパーカットダッシュ<span class="tg arm">アーマー</span><small>上段。10F・ガード−19・ダウン。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>カバン叩き<small>中段（頭上から）。26F・ガード−21・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>濡れた床スライド<small>下段。24F・ガード−21・バウンド。看板を置いて、そのまま足から滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>ラッシュアワーキック<small>中段。26F・ガード−19・ダウン。「遅刻だ！」全力疾走からの飛び蹴り。</small></td><td class="cmd">→ → + K</td></tr>
           <tr class="super"><td>天使憑依（1ゲージ）<small>肩の小さな天使が舞い上がり、背後で大きくなって彼に入り込む（ほぼ即時の呼び出し、1ゲージ、MP100、クールダウン6秒）。10秒間：ガードゲージが素早く回復し、ガードで減る量は半分、最後に受けた攻撃のダメージは取り戻せる（少しして戻ってくる。次に被弾すると、残りは最新の一撃の分に置き換わる）。受けるダメージが15%減る（与えるダメージも10%減）。さらに技が入れ替わる：→→+U 神聖ジャブ、→→+I 光輪拳、→→+J 天使の滑空、→→+K 聖なる上昇、←←+U 祝福、←←+I 聖なる結界、←←+J 天の眼差し。←←+Kで代わりに悪魔を呼ぶ。強パンチは聖掌。</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>悪魔憑依（1ゲージ）<small>肩の小さな悪魔が舞い上がり、背後で大きくなって彼に入り込む（ほぼ即時の呼び出し、1ゲージ、MP100、クールダウン6秒）。10秒間：攻撃のダメージが30%増え、ガードされても2フレ有利になるが、受けるダメージが15%増える。さらに技が入れ替わる：→→+U 獣の突進、→→+I 蛮爪、→→+J 尾の連打、→→+K 尾の鉤打ち、←←+U 手招き、←←+J 尾の鞭、←←+K 魂吸い。←←+Iで代わりに天使を呼ぶ。強パンチは地獄爪。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>土下座アッパー<small>上段。22F・ガード−23・打ち上げ。深々と頭を下げたまま駆け寄り…跳ね起きてアッパー。</small></td><td class="cmd">← → + K</td></tr>
+          <tr><td>土下座アッパー<span class="tg aa">対空</span><small>上段。22F・ガード−23・打ち上げ。深々と頭を下げたまま駆け寄り…跳ね起きてアッパー。</small></td><td class="cmd">← → + K</td></tr>
           <tr class="super"><td>残業（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）：缶コーヒーをあおる。10秒間、二人と契約する：天使が彼を癒し（ガードゲージが素早く回復、ガードの消耗は半分、最後に受けた攻撃のダメージが戻ってくる。次の被弾で最新の分に置き換わる）。通常の姿に戻り（憑依は強制終了、継続中は呼べない）、天使と悪魔の輪・翼・角・尻尾を両方まとう。継続中は←←+Iが天使の光輪破（打ち上げ）、←←+Kが悪魔の地獄爪（ダウン）になり、憑依ではなく攻撃として使える、悪魔が全ての攻撃を後押しする（技はガードされても2フレーム軽くなり、全ての攻撃が1.25倍のダメージ。ガードゲージは変わらない）。頭上に光の輪、足元に地獄の炎。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ<span class="tg inv">無敵</span><span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。カバンを放り出して駆け寄り、掴んで投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2超必殺技：書類雪崩（2ゲージ）<small>書類の山を放り上げ、五連の紙の刃、最後に机を叩きつける。245ダメージ（最後は2倍）、コンボ中は0.45倍（約112）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv3超必殺技：悪魔憑依・ラッシュアワー急行（3ゲージ）<small>悪魔が乗り移り、ホームが揺れ、満員の急行が画面全体を駆け抜ける：8両、そして最後の一撃。約395ダメージ（最後は2倍）、コンボ中は約180。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
@@ -2172,7 +2174,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Golem Backhand <small>High. K orders the golem to swing its arm at head height and knock them down; duck under it.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Transmute Palm <small>Hohen’s own, high. He slaps the floor and the ground turns to rock under them: a spike that launches. Slow, and punishable when guarded.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Stone Sweep <small>Hohen’s own, low. A stone-heeled sweep along the floor that knocks down; crouch-guard it.</small></td><td class="cmd">← → + J</td></tr>
-          <tr><td>Elbow Drive <small>Hohen’s own, high. He drives in behind a stone elbow: the one way he closes the gap himself.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Elbow Drive<span class="tg arm">Armor</span> <small>Hohen’s own, high. He drives in behind a stone elbow: the one way he closes the gap himself.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Gem Shot <small>Hohen’s own, high. One glowing stone, quick and flat; it knocks down.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Great Stone <small>High. One huge, slow stone that takes over half a full guard (a second one breaks it) and knocks them down; he's free the moment it's thrown, plus on guard. (K no longer charges.)</small></td><td class="cmd">← → + K</td></tr>
           <tr><td>Crouching Stone <small>Thrown from a crouch at chest height: a top (stand to guard).</small></td><td class="cmd">↓ + J</td></tr>
@@ -2189,7 +2191,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Stone Comet <small>The finisher: one big glowing stone hurled down at them.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td><b>Magnum Opus</b> <small>Lv2 super (2 bars): the golem bursts into stones that fly onto them and lock them in a shell of rock; he throws six glowing stones around them, and when the circle closes it erupts and blasts them up. A long start-up, but it can’t be guarded or walked away from — the only escape is up in the air before the stones land.</small></td><td class="cmd">← ← + U + J</td></tr>
           <tr><td><b>Grand Opus</b> <small>Lv3 super (3 bars): Magnum Opus in full — twelve white-violet stones in a double circle, an even longer start-up and a far bigger burst. Unguardable; escape only by being in the air.</small></td><td class="cmd">→ → + U + J</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 7–15 from any range up to ~280 px, launches (69 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="keys"><kbd>↓</kbd> + <kbd>U</kbd> + <kbd>J</kbd></td></tr>
+          <tr><td>Guard Dash<span class="tg inv">Invincible</span><span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 7–15 from any range up to ~280 px, launches (69 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="keys"><kbd>↓</kbd> + <kbd>U</kbd> + <kbd>J</kbd></td></tr>
           <tr><td>Falling Boulder <small>In the air. One great stone hurled down at them.</small></td><td class="cmd">→ → + I <small>(air)</small></td></tr>
           <tr><td>Gem Drop <small>In the air. One glowing stone driven down at them.</small></td><td class="cmd">← ← + K <small>(air)</small></td></tr>
           <tr><td><b>Golem Armour</b> <small>Power-up: P + K, 1 bar (of the three-bar meter, like the others’ power-up; no separate fusion gauge). The golem comes apart and its pieces lock onto him one by one, boots to helmet. As the armour slams on, anyone standing close is left stunned. For ten seconds he fights in it himself, hitting harder, taking less damage, his techniques armoured (J his stone-knuckle, K a boulder kick, ↓ + K a low rock sweep); then it crumbles and the golem rises again. In it, his commands are like Tetsu’s:</small></td><td class="keys"><kbd>U</kbd> + <kbd>J</kbd></td></tr>
@@ -2229,7 +2231,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ゴーレムの裏拳 <small>上段。Kでゴーレムが頭の高さで腕を振り、ダウンを奪う。しゃがんでかわせる。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>錬成掌 <small>博士自身の上段。床を叩くと足元が岩に変わり、棘が突き上がって浮かせる。遅く、ガードされると反撃を受ける。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>石の足払い <small>博士自身の下段。石のかかとで床を払ってダウンさせる。しゃがみガード。</small></td><td class="cmd">← → + J</td></tr>
-          <tr><td>岩肘突進 <small>博士自身の上段。石の肘を先に踏み込む。博士が自分で間合いを詰められる唯一の技。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>岩肘突進<span class="tg arm">アーマー</span> <small>博士自身の上段。石の肘を先に踏み込む。博士が自分で間合いを詰められる唯一の技。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>宝石弾 <small>博士自身の上段。光る石を1つ、速く真っすぐ投げる。ダウンさせる。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>大石 <small>上段。大きくて遅い石を一つ投げる。満タンのガードの半分以上を削り（2発目で割れる）、ダウンを奪う。（Kの溜めは廃止。）</small></td><td class="cmd">← → + K</td></tr>
           <tr><td>しゃがみ投げの石 <small>しゃがんで胸の高さに投げる上段。立ちガードで防ぐ。</small></td><td class="cmd">↓ + J</td></tr>
@@ -2246,7 +2248,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ストーンコメット <small>締め：大きな光る石を叩きつける。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td><b>大いなる錬成</b> <small>Lv2超必殺技（2ゲージ）：ゴーレムが石に砕けて相手に飛びつき、岩の殻で閉じ込める。周りに光る石を6つ投げ、円が閉じると錬成陣が炸裂して打ち上げる。発生は遅いがガード不能で、歩いても逃げられない——石が落ちる前に空中へ逃げるしかない。</small></td><td class="cmd">← ← + U + J</td></tr>
           <tr><td><b>大いなる業</b> <small>Lv3超必殺技（3ゲージ）：大いなる錬成の完全版：白紫の石12個の二重の円、さらに遅い発生、はるかに大きな炸裂。ガード不能、空中に逃げるしかない。</small></td><td class="cmd">→ → + U + J</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも7〜15Fで当たり、打ち上げる（ダメージ69）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="keys"><kbd>↓</kbd> + <kbd>U</kbd> + <kbd>J</kbd></td></tr>
+          <tr><td>ガードダッシュ<span class="tg inv">無敵</span><span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも7〜15Fで当たり、打ち上げる（ダメージ69）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="keys"><kbd>↓</kbd> + <kbd>U</kbd> + <kbd>J</kbd></td></tr>
           <tr><td>落下大岩 <small>空中。大きな石を相手へ投げ下ろす。</small></td><td class="cmd">→ → + I <small>（空中）</small></td></tr>
           <tr><td>宝石落とし <small>空中。光る石を1つ相手へ打ち下ろす。</small></td><td class="cmd">← ← + K <small>（空中）</small></td></tr>
           <tr><td><b>ゴーレムアーマー</b> <small>1ゲージ消費（3ゲージの超必殺ゲージから。他のキャラのパワーアップと同じ。専用の融合ゲージはなくなった）。ゴーレムが砕け、ブーツからヘルメットまで一つずつ博士に装着される。装着される瞬間、近くの相手はスタンする。10秒間、博士自身が鎧で戦う——攻撃力が上がり、受けるダメージが減り、必殺技にアーマーが付く（Jは石拳、Kは岩の蹴り、↓＋Kは低い岩払い）。その後鎧は崩れ、ゴーレムが復活する。鎧の間のコマンドはテツと同じ：</small></td><td class="keys"><kbd>U</kbd> + <kbd>J</kbd></td></tr>
@@ -2295,7 +2297,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Air Sweep<span class="tg ovh">Mid</span><small>Mid. 3 hits. 12F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>First Form: Running Bonfire<small>High. 3 hits. 22F up close (43F from 300 px away) · travels 380 px · −7 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Second Form: Drawn Fire<small>High. 3 hits. 21F up close (27F from 200 px away) · moves about 260 px · −15 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Third Form: Layered Flames<small>High. 5 hits. 17F up close (27F from 200 px away) · moves about 120 px · −21 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Third Form: Layered Flames<span class="tg arm">Armor</span><small>High. 5 hits. 17F up close (27F from 200 px away) · moves about 120 px · −21 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Fourth Form: Creeping Fire<small>Low. 4 hits. 17F up close (27F from 300 px away) · moves about 220 px · −11 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Fifth Form: Fire Pillar<span class="tg aa">Anti-air</span><small>High. 5 hits. 14F · −33 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Sixth Form: Lantern Return<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is High · 3 hits. 59F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
@@ -2309,7 +2311,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv3: Secret Art: Twelve Lanterns (3 bars)<small>12 hits. 9F · moves about 220 px · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3: Secret Art: Twelve Lanterns (air) (3 bars)<small>12 hits. 9F · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv1: Flame Mantle (1 bar)<small>Power-up. The gathering is long and unguarded (about 48F): a hit stops it. Lasts 10 seconds.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg inv">Invincible</span><span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
         </tbody>
       </table></div>
@@ -2347,7 +2349,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>空中回し斬り<span class="tg ovh">中段</span><small>中段。3ヒット。発生12F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
           <tr><td>壱ノ型 篝火走り<small>上段。3ヒット。近くで22F（300px離れると43F）· 射程380px · ガード時−7 · ヒット時+2。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>弐ノ型 抜き火<small>上段。3ヒット。近くで21F（200px離れると27F）· 約260px進む · ガード時−15 · ダウン。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>参ノ型 焔重ね<small>上段。5ヒット。近くで17F（200px離れると27F）· 約120px進む · ガード時−21 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>参ノ型 焔重ね<span class="tg arm">アーマー</span><small>上段。5ヒット。近くで17F（200px離れると27F）· 約120px進む · ガード時−21 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>肆ノ型 地這い火<small>下段。4ヒット。近くで17F（300px離れると27F）· 約220px進む · ガード時−11 · ダウン。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>伍ノ型 立ち火柱<span class="tg aa">対空</span><small>上段。5ヒット。発生14F · ガード時−33 · 打ち上げ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>陸ノ型 灯返し<small>6F目から24F間の当て身（発生6F）。返しは上段・3ヒット。何も取れなければ全体で59F。</small></td><td class="cmd">← ← + U</td></tr>
@@ -2361,7 +2363,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv3: 奥義 十二灯・緋天巡り（3ゲージ）<small>12ヒット。発生9F · 約220px進む · ガード時−40 · 打ち上げ。</small></td><td class="cmd">→ → + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: 奥義 十二灯・緋天巡り（空中）（3ゲージ）<small>12ヒット。発生9F · ガード時−40 · 打ち上げ。</small></td><td class="cmd">空中 → → + パンチ+キック</td></tr>
           <tr class="super"><td>焔纏い（1ゲージ）<small>パワーアップ。ためは長く無防備（約48F）で、被弾で中断される。10秒間、攻撃のたびに追加の効果。</small></td><td class="cmd">パンチ+キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ<span class="tg inv">無敵</span><span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
         </tbody>
       </table></div>
@@ -2407,10 +2409,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Jet Dive<span class="tg ovh">Mid</span><small>Mid. 3 hits. 9F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Rocket Stomp<span class="tg ovh">Mid</span><small>Mid. 2 hits. 10F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>Pocket Rocket<small>High. 18F up close (33F from 300 px away) · travels 400 px · −3 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Jet Knuckle<small>High. 14F · rushes about 200 px on the arm jet · −51 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−12 counted from then).</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Jet Knuckle<span class="tg arm">Armor</span><small>High. 14F · rushes about 200 px on the arm jet · −51 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−12 counted from then).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Gatling Nail<small>High. 5 hits. 15F · −52 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 18F later (−17 counted from then).</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Rocket Kick<small>High. 3 hits. 14F · moves about 340 px, flat out (her hurt box is low: a high passes over) · −47 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−8 counted from then).</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Sky Lift<small>High. 3 hits. 15F · −27 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Sky Lift<span class="tg aa">Anti-air</span><small>High. 3 hits. 15F · −27 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Holo Shield<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is High · 2 hits. 55F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Typhoon Core<small>High. 3 hits. 26F up close (59F from 300 px away) · travels 350 px · +1 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Drone Launcher<small>High. 2 hits. 16F up close (41F from 300 px away) · travels 380 px · −11 guarded · stuns.</small></td><td class="cmd">← ← + J</td></tr>
@@ -2428,7 +2430,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv3: Gadget Full Course (3 bars)<small>12 hits. 8F · moves about 220 px · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3: Gadget Full Course (air) (3 bars)<small>12 hits. 8F · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv1: Full Boost (1 bar)<small>Power-up. The gathering is long and unguarded (about 48F): a hit stops it. Lasts 20 seconds: longer, higher jumps, hearts back every 6.5 seconds, +10% damage.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (72 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg inv">Invincible</span><span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (72 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
         </tbody>
       </table></div>
@@ -2465,10 +2467,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ジェットダイブ<span class="tg ovh">中段</span><small>中段。3ヒット。発生9F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>ロケットストンプ<span class="tg ovh">中段</span><small>中段。2ヒット。発生10F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
           <tr><td>ポケットロケット<small>上段。近くで18F（300px離れると33F）· 射程400px · ガード時−3 · ヒット時+6。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ジェットナックル<small>上段。発生14F · 腕のジェットで約200px突進 · ガード時−51 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で14F後に再び動ける（そこから数えると−12）。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ジェットナックル<span class="tg arm">アーマー</span><small>上段。発生14F · 腕のジェットで約200px突進 · ガード時−51 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で14F後に再び動ける（そこから数えると−12）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>ガトリング・ネイル<small>上段。5ヒット。発生15F · ガード時−52 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で18F後に再び動ける（そこから数えると−17）。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>ロケットキック<small>上段。3ヒット。発生14F · 低い姿勢で約340px進む（上段は上を通過） · ガード時−47 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で14F後に再び動ける（そこから数えると−8）。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>スカイリフト<small>上段。3ヒット。発生15F · ガード時−27 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>スカイリフト<span class="tg aa">対空</span><small>上段。3ヒット。発生15F · ガード時−27 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ホロシールド<small>6F目から24F間の当て身（発生6F）。返しは上段・2ヒット。何も取れなければ全体で55F。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>タイフーンコア<small>上段。3ヒット。近くで26F（300px離れると59F）· 射程350px · ガード時+1 · スタン。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>ドローン射出<small>上段。2ヒット。近くで16F（300px離れると41F）· 射程380px · ガード時−11 · スタン。</small></td><td class="cmd">← ← + J</td></tr>
@@ -2486,7 +2488,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv3: ガジェット・フルコース（3ゲージ）<small>12ヒット。発生8F · 約220px進む · ガード時−40 · 打ち上げ。</small></td><td class="cmd">→ → + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: ガジェット・フルコース（空中）（3ゲージ）<small>12ヒット。発生8F · ガード時−40 · 打ち上げ。</small></td><td class="cmd">空中 → → + パンチ+キック</td></tr>
           <tr class="super"><td>フルブースト（1ゲージ）<small>パワーアップ。ためは長く無防備（約48F）で、被弾で中断される。20秒間：ジャンプが遠く・高くなり、ハートが12秒で1つ回復し、ダメージ+10%。</small></td><td class="cmd">パンチ+キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ72）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ<span class="tg inv">無敵</span><span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ72）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
         </tbody>
       </table></div>
@@ -2533,7 +2535,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Butt and Claw<small>High. 2 hits. 7F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
           <tr><td>Don: Double Gore<small>High. 2 hits. 11F · −16 guarded · knockdown. The second gore follows a guarding opponent in (up to 130 px).</small></td><td class="cmd">I, I</td></tr>
           <tr><td>Spear Throw<small>High. 1 hit. 21F · −7 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Don: Mammoth Charge<small>High. 3 hits. 20F · −15 guarded · 0 on hit.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Don: Mammoth Charge<span class="tg arm">Armor</span><small>High. 3 hits. 20F · −15 guarded · 0 on hit.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Sora: Eagle Strike<small>High. 5 hits. 22F · −21 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Garu: Low Dash Bite<small>Low. 4 hits. 16F · −11 guarded · +1 on hit.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Garu: Sabre Pounce<small>High. 5 hits. 26F · −33 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
@@ -2548,7 +2550,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv2 Super: Glacier Hunt (air)<small>8 hits. 9F · -18 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv3 Super: Wrath of the Earth<small>20 hits. 12F · -40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3 Super: Wrath of the Earth (air)<small>18 hits. 9F · -40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg inv">Invincible</span><span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). Supers cost whole bars.</p>
@@ -2576,7 +2578,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>石突きと爪<small>上段。2ヒット。発生7F · ガード時−16 · ダウン。</small></td><td class="cmd">J, K</td></tr>
           <tr><td>ドン：二連串刺し<small>上段。2ヒット。発生11F · ガード時−16 · ダウン。2撃目はガード中の相手を追って届く（最大130px）。</small></td><td class="cmd">I, I</td></tr>
           <tr><td>投げ槍<small>上段。1ヒット。発生21F · ガード時−7 · +2（ヒット時）。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ドン：マンモスの突進<small>上段。3ヒット。発生20F · ガード時−15 · 0（ヒット時）。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ドン：マンモスの突進<span class="tg arm">アーマー</span><small>上段。3ヒット。発生20F · ガード時−15 · 0（ヒット時）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>ソラ：大鷲の襲撃<small>上段。5ヒット。発生22F · ガード時−21 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>ガル：低い突進噛み<small>下段。4ヒット。発生16F · ガード時−11 · +1（ヒット時）。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>ガル：剣歯虎の飛びかかり<small>上段。5ヒット。発生26F · ガード時−33 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
@@ -2591,7 +2593,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv2超必殺技：氷河の狩り（空中）<small>8ヒット。発生9F · ガード時-18 · ダウン。</small></td><td class="cmd">← ← + Punch + Kick（空中）</td></tr>
           <tr class="super"><td>Lv3超必殺技：大地の怒り<small>20ヒット。発生12F · ガード時-40 · 打ち上げ。</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3超必殺技：大地の怒り（空中）<small>18ヒット。発生9F · ガード時-40 · 打ち上げ。</small></td><td class="cmd">→ → + Punch + Kick（空中）</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>ガードダッシュ<span class="tg inv">無敵</span><span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b>3本（300MP）。超必殺は1本単位で消費する。</p>
@@ -7186,6 +7188,8 @@ function update(f, o, inp) {
   const guarding = f.state === 'guard' || f.state === 'blockstun' || f.state === 'gbreak' || (f.state === 'crouch' && f.backHeld) || (f.state === 'attack' && f.move && f.move.aegis) || f.aegisT > 0; // (no recovery while the Aegis is up)
   if (f.guardOutLong && f.guardOutT > 0 && !['gbreak', 'hitstun', 'knock', 'down', 'getup', 'stunned', 'slashed'].includes(f.state)) { f.guard = GUARD_REFILL; f.guardOutT = 0; f.guardOutLong = false; f.guardOutHits = 0; popText(f.x, GROUND - f.y - 175, L('GUARD BACK', 'ガード回復'), '143,208,255'); } // (the stun is over — also when a blow cut it short: the meter is back at 70% at once)
   if (f.guardOutT > 0) { f.guard = 0; f.guardIdle = 0; if (!(f.state === 'gbreak' && f.guardOutLong) && --f.guardOutT <= 0) { f.guard = GUARD_REFILL; f.guardOutT = 0; f.guardOutHits = 0; popText(f.x, GROUND - f.y - 175, L('GUARD BACK', 'ガード回復'), '143,208,255'); } } // (the empty meter: 5 s at zero, then 70%)
+  if (f.cancelArmorT > 0) f.cancelArmorT--;
+  if (f.nsPush) { const st = Math.sign(f.nsPush) * Math.min(Math.abs(f.nsPush), 4); f.x = clamp(f.x + st, WALL_L, WALL_R); f.nsPush -= st; if (Math.abs(f.nsPush) < 0.5 || ['hitstun', 'knock', 'down', 'getup', 'attack'].includes(f.state) && false) f.nsPush = 0; } // (Jesse's stun-less normal bullets: the push back, 4 px a frame)
   if (f.cancelGuardT > 0) f.cancelGuardT--; // (Tetsu's Shoulder Charge cancel: the guard that follows)
   if (guarding) f.guardIdle = 0;
   else if (++f.guardIdle > 45) f.guard = Math.min(100, f.guard + (f.guardSlowT > 0 ? 0.02 : 0.07) * (f.guard < 30 ? 0.05 + 0.95 * Math.max(0, f.guard) / 30 : 1)); // (slowly after the Aegis; below 30% of the meter it recovers very slowly, the lower the slower: x0.05 at empty, up to x1 at 30)
@@ -7685,6 +7689,7 @@ function launcherGuardLag(a, d, h) {
 // auto guard (Settings, on by default): the player — on this machine, not online, not the CPU — guards without holding back whenever
 // he isn't attacking and isn't moving toward the opponent (toward: the way to them): standing still guards standing (not lows),
 // crouching guards crouching (lows only); a back dash guards too
+const JE_NS_PUSH_L = 10, JE_NS_PUSH_H = 28; // (px a stun-less bullet of a light normal U/J / a heavy normal I/K shoves the target back)
 const autoGuardFor = (f, toward) => f.cancelGuardT > 0 || game.autoGuard && !game.online && f.ctrl instanceof Human && f.inp && f.inp.h !== toward;
 // a ground combo (not in the air, not stunned or knocked down): whoever is being hit can guard the next attack — holding back, or standing
 // or crouching with auto guard — if its 発生 (frames from its start until it reaches them) is more than GUARD_BACK; after a counter hit
@@ -7990,7 +7995,7 @@ function applyHit(a, d, h, side, hb, hu) {
     setState(d, 'knock'); d.juggle = air; d.jug = air ? (wasKnock ? Math.max(d.jug || 0, 2) : 2) : 0; // (still flying from this combo: the juggle count carries on, it doesn't start over)
     d.vy = h.kd ? (h.kdVy || 8.5) : 6.5; d.vx = side * (h.kd ? (h.kdVx || 4) : 1.4); d.y = Math.max(d.y, 1); // (hit out of the air: a smaller push unless it knocks them away)
   }
-  else if (h.noStun && ['stand', 'crouch', 'walk', 'dash', 'bdash', 'guard'].includes(d.state)) { d.wasCounter = false; } // (a normal bullet of Jesse's: it hurts, but they are not stunned — they can still move)
+  else if (h.noStun && ['stand', 'crouch', 'walk', 'dash', 'bdash', 'guard'].includes(d.state)) { d.wasCounter = false; d.nsPush = clamp((d.nsPush || 0) + (Math.sign(d.x - a.x) || a.facing) * (a.move && a.move.str ? JE_NS_PUSH_H : JE_NS_PUSH_L), -36, 36); } // (a normal bullet of Jesse's: it hurts, but they are not stunned — they can still move; it still shoves them back a few px: U/J small, I/K more — eased in over a few frames, see state.js)
   else { if (d.repLabel === h.label && d.stuckT > 0 && !(h.superHit && a.key === 'alchemist')) d.repN = (d.repN || 0) + 1; else { d.repLabel = h.label; d.repN = 0; } setState(d, 'hitstun'); d.stun = Math.max(MIN_HITSTUN, h.stun || 16) + (counter ? counterStunOf(a) : 0); /* (a counter hit: longer — COUNTER_STUN) (no hit-stun decay: the same attack always stuns the same, however long the combo) */ d.crouchHit = low; /* (hit-stun decay: past the first few hits each one stuns less, so a string can't loop forever) */ d.vx = side * (h.push || 1) * 3 * (h.rushTag ? 1 : a.ch.pushMul || 1) * (d.ch.sturdy ? 0.5 : 1); } // knocked back by the hit (further by Mei and Lyra, except in Mei's rush strings)
   if (!h.proj) wallPush(a, d, side); // pinned at the wall: the attacker is pushed back the same way instead
   // Lightning Ball / Fire Breath: once the hit wears off they're left stunned (once until they're back on their feet)
@@ -20656,8 +20661,8 @@ delete SPEC_SHOT.Dynamite; delete SPEC_SHOT["Make 'em Dance"]; // (the explosion
 
 // ---------- firing ----------
 const jeEase = k => k * k * (3 - 2 * k);
-// ← ← + J and → → + K leap high (Backflip Shot 190, Jump Shot 230 — a jump is about 240) and fire down on them from the top of the arc; either can be followed by an air attack (see the cancel at the end)
-const JE_FLIP_A = 190, JE_JUMP_A = 230;
+// ← ← + J and → → + K leap high (Backflip Shot 290, Jump Shot 230 — a jump is about 240) and fire down on them from the top of the arc; either can be followed by an air attack (see the cancel at the end)
+const JE_FLIP_A = 290, JE_JUMP_A = 230; // (1.7.14, owner: the Backflip jumps higher — 190 → 290, above the Jump Shot and a normal jump)
 function jeAimDown(f, o, y0, extra) { const gap = (o.state === 'knock' && o.juggle) ? Math.abs(o.x - f.x) : 200, /* (no homing: a free opponent does not change where the shot comes down — only someone in a juggle is aimed at) */ vx0 = clamp(gap / 6, 10, 22), need = Math.max(3, Math.ceil(f.y / 36), Math.round((gap - 36) / vx0)), vx = clamp((gap - 36) / need, 6, 22); jeFire(f, { x: 36, y: y0, yAdd: 1, vx, vy: -f.y / need, life: need + 14, ...extra }); } // (aimed: it comes down on them from where he is in the air, at any range)
 function jeFire(f, s) { // one of the move's bullets
   const mv = f.move, o2 = { y: s.y, vx: s.vx || 22, vy: s.vy, range: s.rg, life: s.life, dmg: s.dm, stun: s.st, bstun: s.bs, push: s.ps, gdrain: s.gd, low: !!s.low, kd: !!s.kd, launch: !!s.launch, launchVy: s.lv, jugVy: s.jv, big: !!s.big, lvl: s.lvl, bounce: s.bn, stunT: s.stT, stunKind: s.stK };
@@ -26093,7 +26098,7 @@ const ARMOR_TABLE = { // key: { label: [first armored frame, hits absorbed] }  (
   ninja: { 'Boar Tusk Tempest': [6, 1], 'Dog Cross Fang': [4, 1, 'half'], 'Ox Stampede Kick': [4, 1, 'half'] }, // ('half': Kuro's dashes — armor from the run until the FIRST HALF of the active frames is over; the other dash techniques, Rising Fang (low) and Dragon Drop (中段), stay without)
   staff: { 'Long Staff Lunge': [6, 1] },
   psychic: { 'Spirit Fist': [6, 1] },
-  gunman: { 'Quick Draw': [5, 1] },
+  gunman: { 'Quick Draw': [5, 1], 'Roll Shot': [4, 1] },
   salary: { 'Paper Cut Dash': [6, 1] },
   kagu: { 'Third Form: Layered Flames': [6, 1] },
   mirai: { 'Jet Knuckle': [6, 1] },
@@ -26134,9 +26139,24 @@ const SC_CANCEL = { shoulder: { min: 1 }, tDrivePalm: { min: 20 } }; // (→ →
     if (mv.scReady && inp.down && f.mf >= 2) {
       const rest = Math.max(SC_CANCEL[mv.id].min, mv.startup + (mv.active || 0) + (mv.recovery || 0) - f.mf);
       f.vx *= 0.35; endMove(f); f.atkCD = 0; f.cancelGuardT = Math.min(SC_CANCEL_GUARD_MAX, rest); f.cancelGuardAt = game.frame; f.armorT = game.frame;
+      f.cancelArmorT = Math.max(0, mv.startup + (mv.active || 0) - f.mf); // (the armor the move would still have had runs on, cancel or not)
       popText(f.x, GROUND - 190, L('CANCEL', 'キャンセル'), '255,205,110'); sfx('block');
       for (let k = 0; k < 8; k++) parts.push({ type: 'spark', x: f.x + f.facing * 30, y: GROUND - 60 - rnd(0, 70), vx: rnd(-3, 3), vy: -rnd(1, 4), life: 16, max: 16, col: '255,205,110' });
       return;
+    }
+  }
+  return base.apply(this, arguments);
+}; }
+
+// the armor that outlives the cancel: blows soak exactly as in the move (85 % damage, guard meter cost), no stun, whatever he is doing (standing, walking)
+{ const base = applyHit; applyHit = function (a, d, h) {
+  if (d && d.key === 'brawler' && d.cancelArmorT > 0 && !d.move && !h.grab && !(a.move && a.move.kGrab) && !h.superHit && ['stand', 'crouch', 'walk', 'dash', 'bdash', 'guard'].includes(d.state)) {
+    const cost = armorCost(d, h), dmg = Math.max(1, Math.round(h.dmg * cmdMul(a, h) * 0.85));
+    if (d.guardOutT <= 0 && d.guard >= cost && d.hp - dmg > 0) {
+      d.guard -= cost; d.guardIdle = 0; d.hp -= dmg; d.flash = 4; d.healT = 0; d.armorT = game.frame;
+      sparks(d.x + d.facing * 20, GROUND - d.y - 90, 'hit'); sfx('hitL'); popText(d.x, GROUND - d.y - 175, L('ARMOR', 'アーマー'), '255,205,110');
+      a.meter = Math.min(a.ch.meterMax || 100, a.meter + dmg * MP_HIT); a.hitConnected = true; a.lastResult = 'armor'; game.freeze = Math.max(game.freeze, 4); trackAdv(a, d, 'hit', h.label);
+      return 'armor';
     }
   }
   return base.apply(this, arguments);
@@ -26151,7 +26171,7 @@ const SC_CANCEL = { shoulder: { min: 1 }, tDrivePalm: { min: 20 } }; // (→ →
    Invincible air techniques: Tetsu ← ← + K Cyclone Lariat, Mei ← ← + I Cloud Somersault, Kuro ← ← + K Rabbit Moon Leap and → → + K Dragon Drop Kick.
    Lyra's and Jesse's answers: Lyra → → + K Spirit Fist; Jesse ← ← + J Backflip Shot and ↓ + I Sky Shot (the shots count by their own label,
    so a bullet already in flight still catches him). Grabs never catch someone in the air anyway. */
-const AIR_INV = { brawler: ['Cyclone Lariat'], staff: ['Cloud Somersault'], ninja: ['Rabbit Moon Leap', 'Dragon Drop Kick', 'Dragon Drop Kick (dive)'] };
+const AIR_INV = { brawler: ['Cyclone Lariat'], staff: ['Cloud Somersault'], gunman: ['Jump Shot', 'Backflip Shot'], ninja: ['Rabbit Moon Leap', 'Dragon Drop Kick', 'Dragon Drop Kick (dive)'] };
 const AA_BLOW_LABELS = { psychic: ['Spirit Fist'], gunman: ['Backflip Shot', 'Sky Shot'] };
 const aaBlow = (a, h) => !!a && ((a.move && ((AA_IDS[a.key] || []).includes(a.move.id) || (AA_LABELS[a.key] || []).includes(a.move.label))) || (h && (AA_BLOW_LABELS[a.key] || []).includes(h.label)));
 { const base = update; update = function (f, o, inp) { const mv = f && f.state === 'attack' && f.move; f.airInvOn = !!(mv && AIR_INV[f.key] && AIR_INV[f.key].includes(mv.label) && f.y > 10); return base.apply(this, arguments); }; }
@@ -26179,7 +26199,8 @@ const ARMOR_FX = { // col = main, col2 = bright edge; shape = the particle that 
   miles:     { col: '215,255,110', col2: '255,255,225', shape: 'speed'  },  // Miles: speed lines
 };
 // armor that is live right now: armored AND inside the window where a hit is really soaked (the blow's active frames)
-const armorLive = f => { const mv = f && f.state === 'attack' && f.move; return !!mv && !mv.kTackle && !(f.airInvOn || f.invul > 0) && hasArmor(f) && (mv.startup >= 900 || f.pre > 0 || f.mf <= (mv.startup || 0) + (mv.active || 0)) && f.mf >= 2; };
+const armorLive = f => (f && f.cancelArmorT > 0 && f.state !== 'attack' && !(f.invul > 0)) || armorLiveMove(f);
+const armorLiveMove = f => { const mv = f && f.state === 'attack' && f.move; return !!mv && !mv.kTackle && !(f.airInvOn || f.invul > 0) && hasArmor(f) && (mv.startup >= 900 || f.pre > 0 || f.mf <= (mv.startup || 0) + (mv.active || 0)) && f.mf >= 2; };
 function armorPuff(f, x, y, big, burst) {
   const fx = ARMOR_FX[f.key]; if (!fx) return; const n = big ? 7 : 1, dir = f.facing;
   for (let i = 0; i < n; i++) {
@@ -26313,7 +26334,7 @@ const LY_NORMAL_MEI = { 'Ripple': { rec: 4, near: 6, far: 9 }, 'Floor Glyph': { 
     if (mvOnly) info = ja ? `移動技。発生${su}F · 硬直${h.rc}F。無敵あり、攻撃判定なし。気力は消費しない（50F以内に2つ目の移動技を出すと気力10）。` : `Movement only. ${su}F · ${h.rc}F recovery. Invincible, no hit. Costs no MP (a second movement move within 50 frames costs 10 MP).`;
     else { const g = typeof h.g === 'number' ? sgn(h.g) : '—', ht = typeof h.ht === 'number' ? sgn(h.ht) : /launch/.test(h.ht || '') ? (ja ? '打ち上げ' : 'launches') : /hit:(kd|down)/.test(h.ht || '') ? (ja ? 'ダウン' : 'knockdown') : '—';
       info = ja ? `${hj || ''}。発生${su}F · ガード時${g} · ヒット時${ht}。` : `${hh || ''}. ${su}F · ${g} guarded · ${ht} on hit.`; }
-    const AAL = ['Rising Heel', 'Vertical Liner'], tg = (h.h === 'ovh' ? `<span class="tg ovh">${ja ? '中段' : 'Mid'}</span>` : '') + (AAL.includes(r.nm) ? `<span class="tg aa">${ja ? '対空' : 'Anti-air'}</span>` : '');
+    const AAL = ['Rising Heel', 'Vertical Liner'], tg = (h.h === 'ovh' ? `<span class="tg ovh">${ja ? '中段' : 'Mid'}</span>` : '') + (AAL.includes(r.nm) ? `<span class="tg aa">${ja ? '対空' : 'Anti-air'}</span>` : '') + (mvOnly ? `<span class="tg inv">${ja ? '無敵' : 'Invincible'}</span>` : '') + (r.nm === 'Charge Dash' ? `<span class="tg arm">${ja ? 'アーマー' : 'Armor'}</span>` : '');
     const X = { 'Charge Dash': ja ? '6〜36Fアーマー（1発だけ耐える。2発目で止まる）。光って見える間がアーマー。340px固定で相手をすり抜ける。' : 'Armor 6–36F: absorbs exactly ONE hit (the second stops it); it glows while the armor is up. Fixed 340 px, runs through them.',
       'Vertical Liner': ja ? '真上に240px蹴り上げ（打ち上げ・対空：空中攻撃と中段にアーマー）、その場でかかとを落とす（中段・ダウン）。' : 'Straight up 240 px on a rising kick (launcher, anti-air: armor against jump attacks and mids from above), then the heel drops in the same place (mid, knockdown).',
       'Heel Counter': ja ? 'かかと受け：4F目から構え、戻り8F。構え中に攻撃を受けると反撃の3連蹴り（ダウン）。他のキャラの← ← + Uと同じ役目（マイルの← ← + Uは壁蹴りダッシュなので、↓を押しながら← ← + U）。' : 'A parry (ready on the 4th frame, 8F to recover). If hit while it is up he answers with a 3-kick counter (knockdown). It is what ← ← + U is for the others; Miles\'s ← ← + U is the Wall Kick Dash, so it is ↓ held + ← ← + U.',
@@ -26393,6 +26414,9 @@ class OpDemoCtrl {
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.14', date: '2026-12-15', notes: [
     { g: '全員', items: [
+      'ジェシー：→→+Kと←←+Jは空中にいる間無敵（対空技には当たる）。←←+Jはもっと高く跳ぶ。→→+Jにアーマー。',
+      'テツ：→→+K/Iをキャンセルしても、元の技のアーマーは残りのフレームぶん続く。',
+      '技表に「対空」「無敵」「アーマー」のラベルを付けた。',
       'カッパ：→→+Iの硬直が32Fに、ガードされると−32F。→→+Kは出が速くなり（30F→26F）、アーマーが付いた。',
       'テツの↓+I（昇拳）はアーマーなしに。',
       '無敵中のエフェクトをキャラごとに変更（クロ：影の残像、メイ：雲と星、テツ：気の渦、など）。白い半透明の姿は共通で、アーマーの色付きの光とは別物。',
@@ -26417,7 +26441,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '遠くから出すと遅くなる突進・飛び道具は、技表に「近くで／遠くから」の発生を載せた。当て身の効く時間も技表に載せた。',
     ] },
     { g: 'ジェシー', items: [
-      '通常技の弾はダメージだけで、相手を怯ませない（ガードされたときは今まで通りマイナス）。',
+      '通常技の弾はダメージだけで、相手を怯ませない（少し押し戻す：U・Jは小、I・Kは大。ガードされたときは今まで通りマイナス）。',
       '必殺技の弾は、通常技の弾より遠くへ飛ばない（約画面の4分の1）。↓+Iのスカイショットは画面の6割から、通常技と同じ距離までに短縮。ダイナマイトは約400pxまで届く。超必殺技はそのまま。',
     ] },
     { g: 'ジェシー・リラ', items: [

@@ -420,6 +420,7 @@ function launcherGuardLag(a, d, h) {
 // auto guard (Settings, on by default): the player — on this machine, not online, not the CPU — guards without holding back whenever
 // he isn't attacking and isn't moving toward the opponent (toward: the way to them): standing still guards standing (not lows),
 // crouching guards crouching (lows only); a back dash guards too
+const JE_NS_PUSH_L = 10, JE_NS_PUSH_H = 28; // (px a stun-less bullet of a light normal U/J / a heavy normal I/K shoves the target back)
 const autoGuardFor = (f, toward) => f.cancelGuardT > 0 || game.autoGuard && !game.online && f.ctrl instanceof Human && f.inp && f.inp.h !== toward;
 // a ground combo (not in the air, not stunned or knocked down): whoever is being hit can guard the next attack — holding back, or standing
 // or crouching with auto guard — if its 発生 (frames from its start until it reaches them) is more than GUARD_BACK; after a counter hit
@@ -725,7 +726,7 @@ function applyHit(a, d, h, side, hb, hu) {
     setState(d, 'knock'); d.juggle = air; d.jug = air ? (wasKnock ? Math.max(d.jug || 0, 2) : 2) : 0; // (still flying from this combo: the juggle count carries on, it doesn't start over)
     d.vy = h.kd ? (h.kdVy || 8.5) : 6.5; d.vx = side * (h.kd ? (h.kdVx || 4) : 1.4); d.y = Math.max(d.y, 1); // (hit out of the air: a smaller push unless it knocks them away)
   }
-  else if (h.noStun && ['stand', 'crouch', 'walk', 'dash', 'bdash', 'guard'].includes(d.state)) { d.wasCounter = false; } // (a normal bullet of Jesse's: it hurts, but they are not stunned — they can still move)
+  else if (h.noStun && ['stand', 'crouch', 'walk', 'dash', 'bdash', 'guard'].includes(d.state)) { d.wasCounter = false; d.nsPush = clamp((d.nsPush || 0) + (Math.sign(d.x - a.x) || a.facing) * (a.move && a.move.str ? JE_NS_PUSH_H : JE_NS_PUSH_L), -36, 36); } // (a normal bullet of Jesse's: it hurts, but they are not stunned — they can still move; it still shoves them back a few px: U/J small, I/K more — eased in over a few frames, see state.js)
   else { if (d.repLabel === h.label && d.stuckT > 0 && !(h.superHit && a.key === 'alchemist')) d.repN = (d.repN || 0) + 1; else { d.repLabel = h.label; d.repN = 0; } setState(d, 'hitstun'); d.stun = Math.max(MIN_HITSTUN, h.stun || 16) + (counter ? counterStunOf(a) : 0); /* (a counter hit: longer — COUNTER_STUN) (no hit-stun decay: the same attack always stuns the same, however long the combo) */ d.crouchHit = low; /* (hit-stun decay: past the first few hits each one stuns less, so a string can't loop forever) */ d.vx = side * (h.push || 1) * 3 * (h.rushTag ? 1 : a.ch.pushMul || 1) * (d.ch.sturdy ? 0.5 : 1); } // knocked back by the hit (further by Mei and Lyra, except in Mei's rush strings)
   if (!h.proj) wallPush(a, d, side); // pinned at the wall: the attacker is pushed back the same way instead
   // Lightning Ball / Fire Breath: once the hit wears off they're left stunned (once until they're back on their feet)

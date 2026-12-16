@@ -586,6 +586,8 @@ function update(f, o, inp) {
   const guarding = f.state === 'guard' || f.state === 'blockstun' || f.state === 'gbreak' || (f.state === 'crouch' && f.backHeld) || (f.state === 'attack' && f.move && f.move.aegis) || f.aegisT > 0; // (no recovery while the Aegis is up)
   if (f.guardOutLong && f.guardOutT > 0 && !['gbreak', 'hitstun', 'knock', 'down', 'getup', 'stunned', 'slashed'].includes(f.state)) { f.guard = GUARD_REFILL; f.guardOutT = 0; f.guardOutLong = false; f.guardOutHits = 0; popText(f.x, GROUND - f.y - 175, L('GUARD BACK', 'ガード回復'), '143,208,255'); } // (the stun is over — also when a blow cut it short: the meter is back at 70% at once)
   if (f.guardOutT > 0) { f.guard = 0; f.guardIdle = 0; if (!(f.state === 'gbreak' && f.guardOutLong) && --f.guardOutT <= 0) { f.guard = GUARD_REFILL; f.guardOutT = 0; f.guardOutHits = 0; popText(f.x, GROUND - f.y - 175, L('GUARD BACK', 'ガード回復'), '143,208,255'); } } // (the empty meter: 5 s at zero, then 70%)
+  if (f.cancelArmorT > 0) f.cancelArmorT--;
+  if (f.nsPush) { const st = Math.sign(f.nsPush) * Math.min(Math.abs(f.nsPush), 4); f.x = clamp(f.x + st, WALL_L, WALL_R); f.nsPush -= st; if (Math.abs(f.nsPush) < 0.5 || ['hitstun', 'knock', 'down', 'getup', 'attack'].includes(f.state) && false) f.nsPush = 0; } // (Jesse's stun-less normal bullets: the push back, 4 px a frame)
   if (f.cancelGuardT > 0) f.cancelGuardT--; // (Tetsu's Shoulder Charge cancel: the guard that follows)
   if (guarding) f.guardIdle = 0;
   else if (++f.guardIdle > 45) f.guard = Math.min(100, f.guard + (f.guardSlowT > 0 ? 0.02 : 0.07) * (f.guard < 30 ? 0.05 + 0.95 * Math.max(0, f.guard) / 30 : 1)); // (slowly after the Aegis; below 30% of the meter it recovers very slowly, the lower the slower: x0.05 at empty, up to x1 at 30)

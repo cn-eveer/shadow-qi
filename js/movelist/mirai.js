@@ -23,10 +23,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Jet Dive<span class="tg ovh">Mid</span><small>Mid. 3 hits. 9F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Rocket Stomp<span class="tg ovh">Mid</span><small>Mid. 2 hits. 10F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>Pocket Rocket<small>High. 18F up close (33F from 300 px away) · travels 400 px · −3 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Jet Knuckle<small>High. 14F · rushes about 200 px on the arm jet · −51 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−12 counted from then).</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Jet Knuckle<span class="tg arm">Armor</span><small>High. 14F · rushes about 200 px on the arm jet · −51 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−12 counted from then).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Gatling Nail<small>High. 5 hits. 15F · −52 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 18F later (−17 counted from then).</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Rocket Kick<small>High. 3 hits. 14F · moves about 340 px, flat out (her hurt box is low: a high passes over) · −47 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−8 counted from then).</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Sky Lift<small>High. 3 hits. 15F · −27 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Sky Lift<span class="tg aa">Anti-air</span><small>High. 3 hits. 15F · −27 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Holo Shield<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is High · 2 hits. 55F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Typhoon Core<small>High. 3 hits. 26F up close (59F from 300 px away) · travels 350 px · +1 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Drone Launcher<small>High. 2 hits. 16F up close (41F from 300 px away) · travels 380 px · −11 guarded · stuns.</small></td><td class="cmd">← ← + J</td></tr>
@@ -44,7 +44,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv3: Gadget Full Course (3 bars)<small>12 hits. 8F · moves about 220 px · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3: Gadget Full Course (air) (3 bars)<small>12 hits. 8F · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv1: Full Boost (1 bar)<small>Power-up. The gathering is long and unguarded (about 48F): a hit stops it. Lasts 20 seconds: longer, higher jumps, hearts back every 6.5 seconds, +10% damage.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (72 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg inv">Invincible</span><span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (72 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
         </tbody>
       </table></div>
@@ -81,10 +81,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ジェットダイブ<span class="tg ovh">中段</span><small>中段。3ヒット。発生9F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>ロケットストンプ<span class="tg ovh">中段</span><small>中段。2ヒット。発生10F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
           <tr><td>ポケットロケット<small>上段。近くで18F（300px離れると33F）· 射程400px · ガード時−3 · ヒット時+6。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ジェットナックル<small>上段。発生14F · 腕のジェットで約200px突進 · ガード時−51 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で14F後に再び動ける（そこから数えると−12）。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ジェットナックル<span class="tg arm">アーマー</span><small>上段。発生14F · 腕のジェットで約200px突進 · ガード時−51 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で14F後に再び動ける（そこから数えると−12）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>ガトリング・ネイル<small>上段。5ヒット。発生15F · ガード時−52 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で18F後に再び動ける（そこから数えると−17）。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>ロケットキック<small>上段。3ヒット。発生14F · 低い姿勢で約340px進む（上段は上を通過） · ガード時−47 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で14F後に再び動ける（そこから数えると−8）。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>スカイリフト<small>上段。3ヒット。発生15F · ガード時−27 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>スカイリフト<span class="tg aa">対空</span><small>上段。3ヒット。発生15F · ガード時−27 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ホロシールド<small>6F目から24F間の当て身（発生6F）。返しは上段・2ヒット。何も取れなければ全体で55F。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>タイフーンコア<small>上段。3ヒット。近くで26F（300px離れると59F）· 射程350px · ガード時+1 · スタン。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>ドローン射出<small>上段。2ヒット。近くで16F（300px離れると41F）· 射程380px · ガード時−11 · スタン。</small></td><td class="cmd">← ← + J</td></tr>
@@ -102,7 +102,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv3: ガジェット・フルコース（3ゲージ）<small>12ヒット。発生8F · 約220px進む · ガード時−40 · 打ち上げ。</small></td><td class="cmd">→ → + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: ガジェット・フルコース（空中）（3ゲージ）<small>12ヒット。発生8F · ガード時−40 · 打ち上げ。</small></td><td class="cmd">空中 → → + パンチ+キック</td></tr>
           <tr class="super"><td>フルブースト（1ゲージ）<small>パワーアップ。ためは長く無防備（約48F）で、被弾で中断される。20秒間：ジャンプが遠く・高くなり、ハートが12秒で1つ回復し、ダメージ+10%。</small></td><td class="cmd">パンチ+キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ72）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ<span class="tg inv">無敵</span><span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ72）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
         </tbody>
       </table></div>

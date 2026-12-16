@@ -10,7 +10,7 @@ const ARMOR_TABLE = { // key: { label: [first armored frame, hits absorbed] }  (
   ninja: { 'Boar Tusk Tempest': [6, 1], 'Dog Cross Fang': [4, 1, 'half'], 'Ox Stampede Kick': [4, 1, 'half'] }, // ('half': Kuro's dashes — armor from the run until the FIRST HALF of the active frames is over; the other dash techniques, Rising Fang (low) and Dragon Drop (中段), stay without)
   staff: { 'Long Staff Lunge': [6, 1] },
   psychic: { 'Spirit Fist': [6, 1] },
-  gunman: { 'Quick Draw': [5, 1] },
+  gunman: { 'Quick Draw': [5, 1], 'Roll Shot': [4, 1] },
   salary: { 'Paper Cut Dash': [6, 1] },
   kagu: { 'Third Form: Layered Flames': [6, 1] },
   mirai: { 'Jet Knuckle': [6, 1] },

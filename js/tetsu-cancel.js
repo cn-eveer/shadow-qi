@@ -14,9 +14,24 @@ const SC_CANCEL = { shoulder: { min: 1 }, tDrivePalm: { min: 20 } }; // (→ →
     if (mv.scReady && inp.down && f.mf >= 2) {
       const rest = Math.max(SC_CANCEL[mv.id].min, mv.startup + (mv.active || 0) + (mv.recovery || 0) - f.mf);
       f.vx *= 0.35; endMove(f); f.atkCD = 0; f.cancelGuardT = Math.min(SC_CANCEL_GUARD_MAX, rest); f.cancelGuardAt = game.frame; f.armorT = game.frame;
+      f.cancelArmorT = Math.max(0, mv.startup + (mv.active || 0) - f.mf); // (the armor the move would still have had runs on, cancel or not)
       popText(f.x, GROUND - 190, L('CANCEL', 'キャンセル'), '255,205,110'); sfx('block');
       for (let k = 0; k < 8; k++) parts.push({ type: 'spark', x: f.x + f.facing * 30, y: GROUND - 60 - rnd(0, 70), vx: rnd(-3, 3), vy: -rnd(1, 4), life: 16, max: 16, col: '255,205,110' });
       return;
+    }
+  }
+  return base.apply(this, arguments);
+}; }
+
+// the armor that outlives the cancel: blows soak exactly as in the move (85 % damage, guard meter cost), no stun, whatever he is doing (standing, walking)
+{ const base = applyHit; applyHit = function (a, d, h) {
+  if (d && d.key === 'brawler' && d.cancelArmorT > 0 && !d.move && !h.grab && !(a.move && a.move.kGrab) && !h.superHit && ['stand', 'crouch', 'walk', 'dash', 'bdash', 'guard'].includes(d.state)) {
+    const cost = armorCost(d, h), dmg = Math.max(1, Math.round(h.dmg * cmdMul(a, h) * 0.85));
+    if (d.guardOutT <= 0 && d.guard >= cost && d.hp - dmg > 0) {
+      d.guard -= cost; d.guardIdle = 0; d.hp -= dmg; d.flash = 4; d.healT = 0; d.armorT = game.frame;
+      sparks(d.x + d.facing * 20, GROUND - d.y - 90, 'hit'); sfx('hitL'); popText(d.x, GROUND - d.y - 175, L('ARMOR', 'アーマー'), '255,205,110');
+      a.meter = Math.min(a.ch.meterMax || 100, a.meter + dmg * MP_HIT); a.hitConnected = true; a.lastResult = 'armor'; game.freeze = Math.max(game.freeze, 4); trackAdv(a, d, 'hit', h.label);
+      return 'armor';
     }
   }
   return base.apply(this, arguments);

@@ -646,3 +646,5 @@ body.mobile.hasbar .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(
   .selscr .seldiff button{flex:1;padding:0 .4em;white-space:nowrap}
 }
 @media (max-height:520px),(max-width:760px){.selscr .seldiff{overflow:visible;gap:.5cqw}.selscr .seldiff button{font-size:clamp(8px,2.7cqh,11px);padding:0 .2em}}
+td .tg.inv{background:#e8f4ff;color:#1b3f66;box-shadow:inset 0 0 0 1px #8fc3f0}
+td .tg.arm{background:#d99a1c}

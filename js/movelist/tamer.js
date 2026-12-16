@@ -24,7 +24,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Butt and Claw<small>High. 2 hits. 7F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
           <tr><td>Don: Double Gore<small>High. 2 hits. 11F · −16 guarded · knockdown. The second gore follows a guarding opponent in (up to 130 px).</small></td><td class="cmd">I, I</td></tr>
           <tr><td>Spear Throw<small>High. 1 hit. 21F · −7 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Don: Mammoth Charge<small>High. 3 hits. 20F · −15 guarded · 0 on hit.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Don: Mammoth Charge<span class="tg arm">Armor</span><small>High. 3 hits. 20F · −15 guarded · 0 on hit.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Sora: Eagle Strike<small>High. 5 hits. 22F · −21 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Garu: Low Dash Bite<small>Low. 4 hits. 16F · −11 guarded · +1 on hit.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Garu: Sabre Pounce<small>High. 5 hits. 26F · −33 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
@@ -39,7 +39,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv2 Super: Glacier Hunt (air)<small>8 hits. 9F · -18 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv3 Super: Wrath of the Earth<small>20 hits. 12F · -40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3 Super: Wrath of the Earth (air)<small>18 hits. 9F · -40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg inv">Invincible</span><span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). Supers cost whole bars.</p>
@@ -67,7 +67,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>石突きと爪<small>上段。2ヒット。発生7F · ガード時−16 · ダウン。</small></td><td class="cmd">J, K</td></tr>
           <tr><td>ドン：二連串刺し<small>上段。2ヒット。発生11F · ガード時−16 · ダウン。2撃目はガード中の相手を追って届く（最大130px）。</small></td><td class="cmd">I, I</td></tr>
           <tr><td>投げ槍<small>上段。1ヒット。発生21F · ガード時−7 · +2（ヒット時）。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ドン：マンモスの突進<small>上段。3ヒット。発生20F · ガード時−15 · 0（ヒット時）。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ドン：マンモスの突進<span class="tg arm">アーマー</span><small>上段。3ヒット。発生20F · ガード時−15 · 0（ヒット時）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>ソラ：大鷲の襲撃<small>上段。5ヒット。発生22F · ガード時−21 · ダウン。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>ガル：低い突進噛み<small>下段。4ヒット。発生16F · ガード時−11 · +1（ヒット時）。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>ガル：剣歯虎の飛びかかり<small>上段。5ヒット。発生26F · ガード時−33 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
@@ -82,7 +82,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv2超必殺技：氷河の狩り（空中）<small>8ヒット。発生9F · ガード時-18 · ダウン。</small></td><td class="cmd">← ← + Punch + Kick（空中）</td></tr>
           <tr class="super"><td>Lv3超必殺技：大地の怒り<small>20ヒット。発生12F · ガード時-40 · 打ち上げ。</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3超必殺技：大地の怒り（空中）<small>18ヒット。発生9F · ガード時-40 · 打ち上げ。</small></td><td class="cmd">→ → + Punch + Kick（空中）</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>ガードダッシュ<span class="tg inv">無敵</span><span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b>3本（300MP）。超必殺は1本単位で消費する。</p>

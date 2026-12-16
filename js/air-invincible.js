@@ -5,7 +5,7 @@
    Invincible air techniques: Tetsu ← ← + K Cyclone Lariat, Mei ← ← + I Cloud Somersault, Kuro ← ← + K Rabbit Moon Leap and → → + K Dragon Drop Kick.
    Lyra's and Jesse's answers: Lyra → → + K Spirit Fist; Jesse ← ← + J Backflip Shot and ↓ + I Sky Shot (the shots count by their own label,
    so a bullet already in flight still catches him). Grabs never catch someone in the air anyway. */
-const AIR_INV = { brawler: ['Cyclone Lariat'], staff: ['Cloud Somersault'], ninja: ['Rabbit Moon Leap', 'Dragon Drop Kick', 'Dragon Drop Kick (dive)'] };
+const AIR_INV = { brawler: ['Cyclone Lariat'], staff: ['Cloud Somersault'], gunman: ['Jump Shot', 'Backflip Shot'], ninja: ['Rabbit Moon Leap', 'Dragon Drop Kick', 'Dragon Drop Kick (dive)'] };
 const AA_BLOW_LABELS = { psychic: ['Spirit Fist'], gunman: ['Backflip Shot', 'Sky Shot'] };
 const aaBlow = (a, h) => !!a && ((a.move && ((AA_IDS[a.key] || []).includes(a.move.id) || (AA_LABELS[a.key] || []).includes(a.move.label))) || (h && (AA_BLOW_LABELS[a.key] || []).includes(h.label)));
 { const base = update; update = function (f, o, inp) { const mv = f && f.state === 'attack' && f.move; f.airInvOn = !!(mv && AIR_INV[f.key] && AIR_INV[f.key].includes(mv.label) && f.y > 10); return base.apply(this, arguments); }; }
