@@ -12487,6 +12487,11 @@ Object.assign(LABEL_JA, {
   "Dragon Thrust 1": "龍突き1", "Dragon Thrust 4": "龍突き4", "Dragon Thrust 5": "龍突き5", "Dragon Thrust 6": "龍突き6",
   "Cloud Whirl 1": "雲回し1", "Cloud Whirl 2": "雲回し2", "Cloud Whirl 3": "雲回し3", "Cloud Whirl 4": "雲回し4", "Cloud Whirl 5": "雲回し5", "Rising Dragon": "昇り龍",
 });
+// 1.7.16 (owner: Tanaka's command names showed in English): the angel's and the devil's own normals
+Object.assign(LABEL_JA, {
+  "Feather Flick": "羽根はじき", "Halo Swing": "光輪振り", "Pilgrim Step": "巡礼の足払い", "Wing Gust": "翼の突風", "Quill Prick": "羽ペン突き", "Rising Halo": "昇る光輪", "Sandal Sweep": "サンダル払い", "Wing Sweep": "翼払い",
+  "Hell Hook": "地獄フック", "Horn Charge": "角突進", "Fork Jab": "三叉の突き", "Pitchfork Rise": "三叉の突き上げ", "Cloven Stomp": "蹄踏み"
+});
 
 </script>
     <script>
@@ -27008,6 +27013,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'タナカ：天使憑依中は技を当てるたびに体力が回復（ヒット+18、ガードされても+6）。',
       'アルドリック：Lv3「聖域」の回復を強化。当たった波動ごとにダメージの35％を回復（全段で約110）。',
       'トレーニングのリセット（R）でタナカの憑依クールダウンと憑依状態もリセット。',
+      'タナカ：天使・悪魔モードの通常技の名前が英語のままだったのを日本語に。',
       'カグラ：少し遠い相手に通常技を出すと自動で前に踏み込んで届くように。',
       'カグラ：通常技の押し戻しを弱く。技は発生16F・硬直を短く（18〜22F）・ガードの不利を小さく（−6〜−14）。連携の各段で少し前へ踏み込む。',
       'タナカ：3つのモードで速さを変更。通常は発生15〜18F、天使は発生が遅い（18〜24F）かわり硬直が短く反撃されにくい、悪魔は発生が速い（12〜18F）かわり硬直が長く反撃されやすい。技表も更新。',

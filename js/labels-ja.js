@@ -758,3 +758,8 @@ Object.assign(LABEL_JA, {
   "Dragon Thrust 1": "龍突き1", "Dragon Thrust 4": "龍突き4", "Dragon Thrust 5": "龍突き5", "Dragon Thrust 6": "龍突き6",
   "Cloud Whirl 1": "雲回し1", "Cloud Whirl 2": "雲回し2", "Cloud Whirl 3": "雲回し3", "Cloud Whirl 4": "雲回し4", "Cloud Whirl 5": "雲回し5", "Rising Dragon": "昇り龍",
 });
+// 1.7.16 (owner: Tanaka's command names showed in English): the angel's and the devil's own normals
+Object.assign(LABEL_JA, {
+  "Feather Flick": "羽根はじき", "Halo Swing": "光輪振り", "Pilgrim Step": "巡礼の足払い", "Wing Gust": "翼の突風", "Quill Prick": "羽ペン突き", "Rising Halo": "昇る光輪", "Sandal Sweep": "サンダル払い", "Wing Sweep": "翼払い",
+  "Hell Hook": "地獄フック", "Horn Charge": "角突進", "Fork Jab": "三叉の突き", "Pitchfork Rise": "三叉の突き上げ", "Cloven Stomp": "蹄踏み"
+});
