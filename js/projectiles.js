@@ -104,7 +104,7 @@ function spawnLift(f, o, juggle) { // a glowing ring on the floor (or around the
 }
 function burstRay(f, o, i, n) { // Orb Burst: a ray from an orb (or her hand) straight at them
   const pos = orbCount(f) ? orbPos(f, i, orbCount(f)) : lyraTip(f); // (with no orbs, out of the crystal on her staff)
-  const hu = hurtbox(o, true), tx = o.x, ty = GROUND - (jumpedOver(o) ? 0 : o.y) - 80 * o.ch.scale; // (aimed where they stand: jump over it)
+  const hu = hurtbox(o, true), [tx, ty] = (f.key === 'psychic' && typeof lyCap === 'function') ? lyCap(f, pos[0], pos[1], o.x, GROUND - (jumpedOver(o) ? 0 : o.y) - 80 * o.ch.scale) : [o.x, GROUND - (jumpedOver(o) ? 0 : o.y) - 80 * o.ch.scale]; // (aimed where they stand: jump over it; Lyra's stops at K's reach)
   parts.push({ type: 'ray', x: pos[0], y: pos[1], x1: tx, y1: ty, life: 12, max: 12 });
   sfx('zap');
   if (f.orbCD && f.orbCD[i] != null) f.orbCD[i] = Math.max(f.orbCD[i], 60);
