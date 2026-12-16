@@ -465,6 +465,7 @@ function kuroAirTechId(f, inp) { const S = specOf(f); if (inp.sup) return kuroSu
 }; }
 // cancels (the page's Cancel column): tech = into a technique (hit or guard) or a super (hit); super = into a super on hit; air = into an air technique or
 // the air Lv2 on hit; airsuper = into the air Lv2. In the power-up the drop kicks' recovery cancels into anything once they land
+const NORMAL_PLAYS_OUT_KEYS = { salary: true }; // (Tanaka only: Kagura's and Mirai's sample combos are built on their normal -> technique cancels; switch off for measuring by emptying it)
 function kuroCancel(f, o, inp) {
   const mv = f.move; if (!mv || !inp.btn || !f.hitConnected) return false;
   const cx = mv.kCx || (mv.kAir && mv.normal ? 'air' : null);
@@ -474,7 +475,7 @@ function kuroCancel(f, o, inp) {
   let sid = null;
   if (f.y > 0) { if ((cx === 'air' || cx === 'airsuper') && hit) sid = cx === 'airsuper' ? (inp.sup ? kuroSuperId(f, inp) : null) : kuroAirTechId(f, inp); }
   else if (inp.sup) { if (hit) sid = kuroSuperId(f, inp); }
-  else if (cx === 'tech' && (inp.ff || inp.bb || inp.bf)) sid = resolveSpecial(f, o, inp);
+  else if (cx === 'tech' && (inp.ff || inp.bb || inp.bf) && (!mv.normal || !NORMAL_PLAYS_OUT_KEYS[f.key] || (o.state === 'knock' && o.juggle))) sid = resolveSpecial(f, o, inp); // (1.7.16, owner: U then ← → + K must not connect: a ground normal plays out its recovery before a technique; only a juggled opponent can be cancelled into)
   if (!sid) return false;
   const s2 = specialMove(sid); if (!s2 || (s2.proj && countProj(f, s2.proj) >= s2.limit)) return false;
   if (hit && o.state === 'knock' && !o.juggle && o.y < 60) { setState(o, 'hitstun'); o.stun = 40; o.y = 0; o.vy = 0; o.vx = 0; } // (a knockdown cancelled into a technique or super doesn't drop them)

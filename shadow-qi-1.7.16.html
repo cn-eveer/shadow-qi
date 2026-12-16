@@ -2044,12 +2044,17 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Auto guard.</b> Standing still, he guards by himself (except throws). The moment he moves or attacks he can be hit like anyone else.</p>
       <p class="note"><b>The angel and the devil.</b> They are still on his shoulders: ← ← + I calls the angel and ← ← + K the devil, in every form (the standard one and both possessed ones). Only one spirit at a time: calling the other one swaps the form (also in the middle of a combo, 1 bar each time), calling the same one does nothing, and after a possession there is a 6 s cooldown before he can possess from his normal form again. The call is almost instant (3 frames to start, 3 to recover) and can be done in the middle of a combo, straight out of a hit: <b>if he possesses during a combo, the lift and bounce limits of that combo are removed</b>. Each form has its own commands. The Lv3 is the Devil Possession itself.</p>
       <p class="note"><b>Pace.</b> Light normals come out in 14–16 frames, heavy ones in 19–21; a jab of a string comes only after the one before it has recovered, so strings are steady, not a flurry.</p>
+      <p class="note"><b>Three modes, three speeds (v1.7.16).</b> Start-up / recovery / guard / hit (first blow, up close):<br>
+        <b>Normal</b> 15–18F start, 13–18F recovery, guard −2…−14, hit +2…+4 (U 15/13/−4, I 17/16/−12, K 17/16/−10, Paper Cut 16/14/−6, Smash 18/18/−12, Rush Hour 18/16/−10, Dogeza 18/18/−14).<br>
+        <b>Angel</b> slow start 18–24F, fast recovery 10–18F, hard to punish: guard 0…−12, hit +2…+5 (Divine Jab 18/10/0, Halo Fist 20/12/−4, Angel Glide 22/14/−8, Holy Ascension 24/18/−12, Heaven’s Gaze 20/12/−6; his normals 18–22F, guard 0…−10).<br>
+        <b>Devil</b> quick start 12–18F, slow recovery 17–24F, easy to punish: guard −8…−24, hit +4…+6 (Beast Lunge 12/17/−8, Savage Maul 14/20/−14, Tail Lash 16/22/−18, Tail Whip 16/20/−16, Hellfire Geyser 18/24/−24; his normals 12–16F, guard −8…−20). Knockdown and launching blows have no hit plus (they put the opponent down).<br>
+        A normal now plays out its whole recovery before a technique: U then ← → + K cannot cancel into it.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Business Card Jab<small>High. 7F · −6 guarded · +2 on hit. A business card held out at their face as he scurries in, papers fluttering.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Shin Kick<small>Low. 6F · −6 guarded · +2 on hit. A kick at the shin.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Briefcase Swing<small>High. 10F · −12 guarded · knockdown. The briefcase over his shoulder, then down through them.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Rush Shove<small>High. 8F · −8 guarded · +4 on hit. A lunging shove with both hands.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Business Card Jab<small>High. 15F · −4 guarded · +2 on hit. A business card held out at their face as he scurries in, papers fluttering.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Shin Kick<small>Low. 15F · −6 guarded · +2 on hit. A kick at the shin.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Briefcase Swing<small>High. 17F · −12 guarded · +3 on hit. The briefcase over his shoulder, then down through them.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Rush Shove<small>High. 17F · −10 guarded · +4 on hit. A lunging shove with both hands.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Pen Stab<small>High. 8F · −10 guarded · +3 on hit. A pen stabbed out from a crouch.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Stapler Smack<small>Low. 9F · −12 guarded · +3 on hit. The stapler smacked at the shin.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Overtime Uppercut<small>High. 12F · −16 guarded · launches. A fist from the floor, for a promotion.</small></td><td class="cmd">↓ + I</td></tr>
@@ -2057,15 +2062,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Air Card Flick / Air Knee / Air Briefcase Drop / Air Heel Kick<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
           <tr><td>Briefcase Meteor<small>Mid. The briefcase driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Express Dive<small>Mid. A diving kick from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Business Card<small>High. 14F up close (29F from 300 px away) · −5 guarded (+4 from far away) · +4 on hit. A business card flung flat across the stage; long hit-stun and guard-stun, so from far away he is ahead after it. 32.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Stapler Toss<small>High. 18F up close (43F from 300 px away) · −5 guarded (+4 from far away) · +12 on hit (+17 from far away). The office stapler lobbed in an arc. 46.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Paper Cut Dash<span class="tg arm">Armor</span><small>High. 9F · −12 guarded · knockdown. A crouched run across the stage, a sheet of paper held out like a blade.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Briefcase Smash<small>Mid, mid. 17F · −13 guarded · launches. A desperate leap, the briefcase brought down.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Wet Floor Slide<small>Low. 11F (up to 25F from afar) · −13 guarded · bounces them. He sets down a sign and slips past it, feet first.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Rush Hour Kick<small>Mid. 17F · −13 guarded · knockdown. "I'm late!" A sprint and a flying kick.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Business Card<small>High. 15F up close (the flight adds time from afar) · −2 guarded · +4 on hit. A business card flung flat across the stage; long hit-stun and guard-stun, so from far away he is ahead after it. 32.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Stapler Toss<small>High. 18F up close (the flight adds time from afar) · −8 guarded · +12 on hit. The office stapler lobbed in an arc. 46.</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Paper Cut Dash<span class="tg arm">Armor</span><small>High. 16F planned (it lands at 10F up close, 25F from 300 px) · −6 guarded · knockdown. A crouched run across the stage, a sheet of paper held out like a blade.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Briefcase Smash<small>Mid, mid. 18F · −12 guarded · launches. A desperate leap, the briefcase brought down.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Wet Floor Slide<small>Low. 16F planned (lands 12–26F by distance) · −10 guarded · bounces them. He sets down a sign and slips past it, feet first.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Rush Hour Kick<small>Mid. 18F · −10 guarded · knockdown. "I'm late!" A sprint and a flying kick.</small></td><td class="cmd">→ → + K</td></tr>
           <tr class="super"><td>Angel Possession (1 bar)<small>The little angel rises off his shoulder, grows behind him and steps into him (an instant call, 1 bar; MP 100; 6 s cooldown). For 10 s: his guard meter refills fast, guarding costs half, the damage of the blow that hit him last can be won back (it flows back after a moment; the next hit replaces what was left to recover), he takes 15% less (and deals 10% less) — and his commands change: → → + U Divine Jab, → → + I Halo Fist, → → + J Angel Glide, → → + K Holy Ascension, ← ← + U Blessing, ← ← + I Holy Ward, ← ← + J Heaven’s Gaze; ← ← + K calls the devil instead. His heavy punch is the Holy Palm. (1.7.16, faster: Divine Jab 12F / −8, Halo Fist 16F / −12, Angel Glide 16F / −10, Holy Ascension 16F / −12, Heaven’s Gaze 10F; the dashes still land by about frame 25 from 300 px.)</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>Devil Possession (1 bar)<small>The little devil rises off his shoulder, grows behind him and steps into him (an instant call, 1 bar; MP 100; 6 s cooldown). For 10 s: every blow does 30% more and is 2 frames less punishable on guard, but he takes 15% more — and his commands change: → → + U Beast Lunge, → → + I Savage Maul, → → + J Tail Lash, → → + K Tail Hook, ← ← + U Beckon, ← ← + J Tail Whip, ← ← + K Soul Drain; ← ← + I calls the angel instead. His heavy punch is the Hellclaw. (1.7.16, faster: Beast Lunge 12F / −8, Savage Maul about 23F (a leap) / −12, Tail Lash 12F / −10, Hellfire Geyser 14F / −12.)</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>Dogeza Uppercut<span class="tg aa">Anti-air</span><small>High. 13F · −15 guarded · launches. He dashes in bowed low in a full apology... then springs up with an uppercut.</small></td><td class="cmd">← → + K</td></tr>
+          <tr><td>Dogeza Uppercut<span class="tg aa">Anti-air</span><small>High. 18F · −14 guarded · launches. He dashes in bowed low in a full apology... then springs up with an uppercut.</small></td><td class="cmd">← → + K</td></tr>
           <tr class="super"><td>Overtime (power-up, 1 bar)<small>A long, unguarded gathering (56F): a can of coffee, a hit stops it. For 10 s he has a contract with both: the angel mends him (his guard meter refills fast, each guarded hit costs him half as much, and the damage of the blow that hit him last flows back; the next hit replaces it). He is his normal self again (a possession ends the moment it starts, and cannot be called while it lasts) wearing the halo, wings, horns and tail of both. While it lasts ← ← + I is the angel’s Halo Burst (launches) and ← ← + K the devil’s Hell Claw (knocks down): attacks, not possession calls and the devil drives every blow (2 frames less punishable on guard, and all his blows do 1.25× damage; the guard meter is not changed). A halo shows over his head, hellfire at his feet.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Drops the briefcase, rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
@@ -2106,9 +2111,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>オートガード。</b> 静かに立っているときは自動でガードする（投げ以外）。動いたり攻撃した瞬間は普通に当たる。</p>
       <p class="note"><b>天使と悪魔。</b> 両肩にいる。←←+Iで天使、←←+Kで悪魔を呼ぶ（通常でも憑依中でも常に同じ）。憑依は同時に一体だけ：別の方を呼ぶと切り替わり（コンボ中でも可、毎回1ゲージ）、同じ方は無効、憑依のあとは通常状態から憑依し直すまで6秒のクールダウン。呼び出しはほぼ即時（発生3F・硬直3F）で、コンボ中のヒット直後にも出せる。<b>コンボ中に憑依すると、そのコンボの打ち上げ・バウンドの上限が解除される</b>。憑依中は技のコマンドが入れ替わる。Lv3は悪魔憑依そのもの。</p>
       <p class="note"><b>テンポ。</b> 弱攻撃の発生は14〜16フレーム、強攻撃は19〜21フレーム。連携の弱攻撃は前の一撃の硬直が終わってから出るので、乱打ではなく落ち着いた連携になる。</p>
+      <p class="note"><b>3つのモードで速さが違う（v1.7.16）。</b> 発生／硬直／ガード／ヒット（近距離）：<br>
+        <b>通常</b> 発生15〜18F・硬直13〜18F・ガード−2〜−14・ヒット+2〜+4（U 15/13/−4、I 17/16/−12、K 17/16/−10、ペーパーカット 16/14/−6、スマッシュ 18/18/−12、遅刻キック 18/16/−10、土下座 18/18/−14）。<br>
+        <b>天使</b> 発生は遅い18〜24F・硬直は速い10〜18F・反撃されにくい：ガード0〜−12・ヒット+2〜+5（光の突き 18/10/0、光輪拳 20/12/−4、天使の滑空 22/14/−8、聖なる上昇 24/18/−12、天の眼差し 20/12/−6）。<br>
+        <b>悪魔</b> 発生は速い12〜18F・硬直は遅い17〜24F・反撃されやすい：ガード−8〜−24・ヒット+4〜+6（蛮爪 12/17/−8、蛮爪の跳び 14/20/−14、尻尾叩き 16/22/−18、尻尾払い 16/20/−16、地獄の間欠泉 18/24/−24）。ダウン・打ち上げの技にヒット＋は無い。<br>
+        通常技は硬直を全部終えてから技が出る：Uのあと← → + Kでキャンセルはできない。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>名刺ジャブ<small>上段。7F・ガード−6・ヒット+2。名刺を相手の顔の前に差し出しながらちょこちょこ踏み込む。書類が舞う。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>名刺ジャブ<small>上段。15F・ガード−4・ヒット+2。名刺を相手の顔の前に差し出しながらちょこちょこ踏み込む。書類が舞う。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>すね蹴り<small>下段。6F・ガード−6・ヒット+2。すねへの蹴り。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>カバン振り<small>上段。10F・ガード−12・ダウン。肩越しに構えたカバンを振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>体当たりプッシュ<small>上段。8F・ガード−8・ヒット+4。両手で突き飛ばす踏み込みの押し。</small></td><td class="keys"><kbd>K</kbd></td></tr>
@@ -2120,14 +2130,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>カバン流星<small>中段。空中からカバンを突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
           <tr><td>急行ダイブ<small>中段。空中からの急降下キック：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
           <tr><td>名刺手裏剣<small>上段。近くで14F（300px離れると29F）・ガード−5（遠くからは+4）・ヒット+4。名刺が画面を真っ直ぐ飛ぶ。のけぞり・ガード硬直が長く、遠くから当たったあとは田中が有利。32。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ホッチキス投げ<small>上段。近くで18F（300px離れると43F）・ガード−5（遠くからは+4）・ヒット+12（遠くからは+17）。オフィスのホッチキスを山なりに投げる。46。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>ペーパーカットダッシュ<span class="tg arm">アーマー</span><small>上段。9F・ガード−12・ダウン。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ホッチキス投げ<small>上段。近くで18F（遠いと弾の飛行分だけ遅れる）・ガード−8・ヒット+12。オフィスのホッチキスを山なりに投げる。46。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>ペーパーカットダッシュ<span class="tg arm">アーマー</span><small>上段。16F想定（近くで10F、300pxで25Fで当たる）・ガード−6・ダウン。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>カバン叩き<small>中段（頭上から）。17F・ガード−13・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>濡れた床スライド<small>下段。11F（遠くからは最大25F）・ガード−13・バウンド。看板を置いて、そのまま足から滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>ラッシュアワーキック<small>中段。17F・ガード−13・ダウン。「遅刻だ！」全力疾走からの飛び蹴り。</small></td><td class="cmd">→ → + K</td></tr>
           <tr class="super"><td>天使憑依（1ゲージ）<small>肩の小さな天使が舞い上がり、背後で大きくなって彼に入り込む（ほぼ即時の呼び出し、1ゲージ、MP100、クールダウン6秒）。10秒間：ガードゲージが素早く回復し、ガードで減る量は半分、最後に受けた攻撃のダメージは取り戻せる（少しして戻ってくる。次に被弾すると、残りは最新の一撃の分に置き換わる）。受けるダメージが15%減る（与えるダメージも10%減）。さらに技が入れ替わる：→→+U 神聖ジャブ、→→+I 光輪拳、→→+J 天使の滑空、→→+K 聖なる上昇、←←+U 祝福、←←+I 聖なる結界、←←+J 天の眼差し。←←+Kで代わりに悪魔を呼ぶ。強パンチは聖掌。（1.7.16で高速化：神聖ジャブ12F／−8、輪拳16F／−12、滑空16F／−10、聖なる昇天16F／−12、天の眼差し10F。）</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>悪魔憑依（1ゲージ）<small>肩の小さな悪魔が舞い上がり、背後で大きくなって彼に入り込む（ほぼ即時の呼び出し、1ゲージ、MP100、クールダウン6秒）。10秒間：攻撃のダメージが30%増え、ガードされても2フレ有利になるが、受けるダメージが15%増える。さらに技が入れ替わる：→→+U 獣の突進、→→+I 蛮爪、→→+J 尾の連打、→→+K 尾の鉤打ち、←←+U 手招き、←←+J 尾の鞭、←←+K 魂吸い。←←+Iで代わりに天使を呼ぶ。強パンチは地獄爪。（1.7.16で高速化：獣の飛びかかり12F／−8、噛み裂き約23F（跳躍）／−12、尾ムチ12F／−10、業火の噴出14F／−12。）</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>土下座アッパー<span class="tg aa">対空</span><small>上段。13F・ガード−15・打ち上げ。深々と頭を下げたまま駆け寄り…跳ね起きてアッパー。</small></td><td class="cmd">← → + K</td></tr>
+          <tr><td>土下座アッパー<span class="tg aa">対空</span><small>上段。18F・ガード−14・打ち上げ。深々と頭を下げたまま駆け寄り…跳ね起きてアッパー。</small></td><td class="cmd">← → + K</td></tr>
           <tr class="super"><td>残業（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）：缶コーヒーをあおる。10秒間、二人と契約する：天使が彼を癒し（ガードゲージが素早く回復、ガードの消耗は半分、最後に受けた攻撃のダメージが戻ってくる。次の被弾で最新の分に置き換わる）。通常の姿に戻り（憑依は強制終了、継続中は呼べない）、天使と悪魔の輪・翼・角・尻尾を両方まとう。継続中は←←+Iが天使の光輪破（打ち上げ）、←←+Kが悪魔の地獄爪（ダウン）になり、憑依ではなく攻撃として使える、悪魔が全ての攻撃を後押しする（技はガードされても2フレーム軽くなり、全ての攻撃が1.25倍のダメージ。ガードゲージは変わらない）。頭上に光の輪、足元に地獄の炎。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。最初の1フレームから技の終わりまでアーマー（1発耐える・無敵ではない）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。カバンを放り出して駆け寄り、掴んで投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
@@ -19031,6 +19041,7 @@ function kuroAirTechId(f, inp) { const S = specOf(f); if (inp.sup) return kuroSu
 }; }
 // cancels (the page's Cancel column): tech = into a technique (hit or guard) or a super (hit); super = into a super on hit; air = into an air technique or
 // the air Lv2 on hit; airsuper = into the air Lv2. In the power-up the drop kicks' recovery cancels into anything once they land
+const NORMAL_PLAYS_OUT_KEYS = { salary: true }; // (Tanaka only: Kagura's and Mirai's sample combos are built on their normal -> technique cancels; switch off for measuring by emptying it)
 function kuroCancel(f, o, inp) {
   const mv = f.move; if (!mv || !inp.btn || !f.hitConnected) return false;
   const cx = mv.kCx || (mv.kAir && mv.normal ? 'air' : null);
@@ -19040,7 +19051,7 @@ function kuroCancel(f, o, inp) {
   let sid = null;
   if (f.y > 0) { if ((cx === 'air' || cx === 'airsuper') && hit) sid = cx === 'airsuper' ? (inp.sup ? kuroSuperId(f, inp) : null) : kuroAirTechId(f, inp); }
   else if (inp.sup) { if (hit) sid = kuroSuperId(f, inp); }
-  else if (cx === 'tech' && (inp.ff || inp.bb || inp.bf)) sid = resolveSpecial(f, o, inp);
+  else if (cx === 'tech' && (inp.ff || inp.bb || inp.bf) && (!mv.normal || !NORMAL_PLAYS_OUT_KEYS[f.key] || (o.state === 'knock' && o.juggle))) sid = resolveSpecial(f, o, inp); // (1.7.16, owner: U then ← → + K must not connect: a ground normal plays out its recovery before a technique; only a juggled opponent can be cancelled into)
   if (!sid) return false;
   const s2 = specialMove(sid); if (!s2 || (s2.proj && countProj(f, s2.proj) >= s2.limit)) return false;
   if (hit && o.state === 'knock' && !o.juggle && o.y < 60) { setState(o, 'hitstun'); o.stun = 40; o.y = 0; o.vy = 0; o.vx = 0; } // (a knockdown cancelled into a technique or super doesn't drop them)
@@ -26776,6 +26787,44 @@ const JIK = { 'Hip Shot': { far: 3, hit: 2 }, 'Twin Shot': { far: 3, hit: 3 }, '
 </script>
     <script>
 'use strict';
+/* ================= Tanaka's three modes, one frame-data table (1.7.16, owner) =================
+   ANGEL  : slow start (18-24F), fast recovery (10-18F), hard to punish: guard 0..-12, hit +2..+10.
+   DEVIL  : quick start (12-18F), slow recovery (17-24F), easy to punish: guard -8..-24, hit +4..+12.
+   NORMAL : start 15-18F, recovery 13-18F, average: guard +2..-14, hit 0..+10.
+   One row per move label: [start-up, recovery, guard minus, hit plus (or null: knockdown / launch / flight decides)].
+   Wrapper on startMove, loaded after frame-limits.js (the numbers here are the final ones). TM_ON = false to measure without it. */
+let TM_ON = true;
+const TM_BIAS = { angel: 0, devil: 0 }; // (the forms' own guard bonus: a declared minus measures this much WORSE; added so the table is the measured number)
+const TM = {
+  angel: { 'Divine Jab': [18, 10, 0, 2], 'Halo Fist': [20, 12, -4, null], 'Angel Glide': [22, 14, -8, null], 'Holy Ascension': [24, 18, -12, null], 'Heaven’s Gaze': [20, 12, -6, null],
+    'Feather Flick': [18, 10, 0, 2], 'Halo Swing': [20, 12, -4, 3], 'Pilgrim Step': [18, 10, -2, 2], 'Wing Gust': [20, 12, -6, null], 'Quill Prick': [19, 10, -2, 3], 'Rising Halo': [22, 14, -10, null],
+    'Sandal Sweep': [19, 10, -2, 3], 'Wing Sweep': [20, 10, -4, 5], 'Business Card': [18, 12, -2, 4], 'Stapler Toss': [20, 12, -6, null], 'Dogeza Uppercut': [22, 14, -10, null] },
+  devil: { 'Beast Lunge': [12, 17, -8, 4], 'Savage Maul': [14, 20, -14, null], 'Tail Lash': [16, 22, -18, null], 'Hellfire Geyser': [18, 24, -24, null], 'Tail Whip': [16, 20, -16, null],
+    'Claw Swipe': [12, 17, -8, 4], 'Hell Hook': [14, 18, -12, 5], 'Tail Trip': [12, 17, -8, 4], 'Horn Charge': [14, 19, -14, null], 'Fork Jab': [13, 18, -10, 5], 'Pitchfork Rise': [16, 22, -20, null],
+    'Cloven Stomp': [13, 18, -10, 5], 'Tail Sweep': [15, 20, -14, 6], 'Business Card': [14, 18, -10, 4], 'Stapler Toss': [16, 20, -14, null], 'Dogeza Uppercut': [16, 22, -18, null] },
+  normal: { 'Business Card Jab': [15, 13, -4, 2], 'Pen Stab': [16, 14, -8, 3], 'Briefcase Swing': [17, 16, -12, 3], 'Overtime Uppercut': [18, 18, -14, null], 'Shin Kick': [15, 13, -6, 2], 'Stapler Smack': [16, 14, -8, 3],
+    'Briefcase Trip': [17, 15, -10, 4], 'Rush Shove': [17, 16, -10, 4], 'Paper Cut Dash': [16, 14, -6, null], 'Briefcase Smash': [18, 18, -12, null], 'Rush Hour Kick': [18, 16, -10, null], 'Wet Floor Slide': [16, 16, -10, null],
+    'Business Card': [15, 13, -2, 4], 'Stapler Toss': [18, 16, -8, null], 'Dogeza Uppercut': [18, 18, -14, null] }
+};
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
+  const m = f && f.key === 'salary' && f.state === 'attack' ? f.move : null;
+  if (!TM_ON || !m || m.tmDone || m.super || m.inString || m.grab || m.air) return r;
+  const mode = f.taMode === 'angel' ? 'angel' : f.taMode === 'devil' ? 'devil' : 'normal', row = (TM[mode] || {})[m.label];
+  if (!row) return r;
+  m.tmDone = true; m.noFloor = true; // (the owner's ranges go above the -6 guard floor for Tanaka)
+  const [su, rc, blk, hit] = row, bias = mode === 'normal' ? 0 : TM_BIAS[mode];
+  const cur = f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1; let d = su - cur;
+  if (d > 0) { f.pre += d; m.flPre = (m.flPre || 0) + d; } else if (d < 0) { const x = Math.min(f.pre, -d); f.pre -= x; d += x; if (d < 0) { m.startup = Math.max(1, m.startup + d); if (m.hitFrom != null) m.hitFrom = Math.max(0, m.hitFrom + d); } }
+  if (m.preTotal != null) m.preTotal = f.pre;
+  m.recovery = rc;
+  const b = blk + bias; m.blockAdv = m.advBlock = b;
+  const t = { ...(m.f171t || {}), blk: b }; if (hit != null) t.hit = hit; m.f171t = t; f.lastF171t = t;
+  if (typeof flFd === 'function') flFd(f, m);
+  return r; }; }
+
+</script>
+    <script>
+'use strict';
 /* ================= Power-up length (1.7.16, owner: "at least 20 seconds, some 30") =================
    P + K (Kuro: Beast Chain, Tetsu, Mei, Lyra, Aldric, Kappa, Jesse, Tanaka, Hohen, Kagura, Mirai, Uru, Miles). The timer is f.kAwake (frames, 60 per second), set by
    specPowerOn / the awaken hit from SPEC_POWER[key].t. 20 s for the attacking power-ups, 30 s for the ones that change the whole fight (a field, the tide, a ward, the golem armour). */
@@ -26910,6 +26959,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'カッパ：←←＋Iの甲羅スピンダッシュが相手に向かって飛び込むように（射程が大きく伸びた）。',
       'カッパ：水鉄砲（→→＋I）は発生を遅く（17F→28F）、硬直を短く（32F→20F、ガード−32→−20）。',
       'U→Iの連携技を全キャラで廃止（Uの直後にIを押しても連携にならない）。つながっていたコンボ見本5個も削除。',
+      'タナカ：3つのモードで速さを変更。通常は発生15〜18F、天使は発生が遅い（18〜24F）かわり硬直が短く反撃されにくい、悪魔は発生が速い（12〜18F）かわり硬直が長く反撃されやすい。技表も更新。',
+      'タナカ：Uのあと← → + Kで技が途中で出てしまうのを修正（通常技の硬直を終えてから出る）。',
       'タナカ：突進・跳び技（ペーパーカットダッシュ、残業スマッシュ、遅刻キック、スライディング、土下座アッパー）が遠くからでも遅れず当たるように（300px離れて25F以内）。',
       'ジェシー：U・I・Kは距離で変化。遠い時はのけぞらせず（歩ける）ヒット−6・ガードは硬直より3〜4F少ない不利。近い時（約120px未満）はのけぞりありでヒット+、ガードの不利も小さい。連続技の途中の弾（二発目・クロスドロー・回転撃ち）も同じ。ほぼ密着（ゼロ距離）ではガードされても+2。',
       'パリィの発生を7Fに統一（カッパ・アルドリック・テツ・タナカ。以前は2F）。受付14〜15F・硬直10F。',
