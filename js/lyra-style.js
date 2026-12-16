@@ -53,13 +53,14 @@ const LY_FIELD = 330, LY_FIELD_SLOW = 0.55; // (the Gravity Field: the opponent 
 // ---------- the frame data: 発生 su (from the nearest hit to the furthest: suFar), 持続 act, 硬直 rc, 硬直差 on guard g / on hit ht, damage dm, height h ----------
 const LY_SHRINK = 0.8; // (every spell lands 20% closer and its circle is 20% smaller)
 const LY_FAR = 330; // (I and K land this far in front of her, wherever they stand; U and J are short, and knock them back to here)
+const LY_NEAR_U = 187, LY_NEAR_J = 202, LY_NEAR_DJ = 222; // (U, J, ↓J: the magic lands on them when they are closer than this, and no further out than this — the farthest hit stays 260/260/280)
 const LY_NORM_REACH_U = 225, LY_NORM_REACH_J = 230; // (set below: longer, owner)
 const LYN = { // normals; fx: where the magic lands (a psyFist [forward, height, size], a floorGlyph, a groundBurst); foot: her footwork
-  U: { l: 'Ripple', h: 'high', su: 11, ac: 5, rc: 10, g: -3, ht: 4, dm: 29, pose: 'lyFlick', wind: 'lyFlickW', set: { psyFist: [LY_NORM_REACH_U, 112, 0.6], noCrystal: true }, max: 400, min: 80, fix: 1, am: 12, wide: 1, cx: 'tech' },
-  J: { l: 'Floor Glyph', h: 'low', su: 13, ac: 6, rc: 12, g: -6, ht: 2, dm: 41, pose: 'lySweep', wind: 'lyLowW', set: { floorGlyph: LY_NORM_REACH_J }, max: 400, min: 110, fix: 1, am: 10, wide: 1, cx: 'tech' },
+  U: { l: 'Ripple', h: 'high', su: 11, ac: 5, rc: 10, g: -3, ht: 4, dm: 29, pose: 'lyFlick', wind: 'lyFlickW', set: { psyFist: [LY_NORM_REACH_U, 112, 0.6], noCrystal: true }, max: LY_NEAR_U, min: 80, near: 1, am: 12, cx: 'tech' },
+  J: { l: 'Floor Glyph', h: 'low', su: 13, ac: 6, rc: 12, g: -6, ht: 2, dm: 41, pose: 'lySweep', wind: 'lyLowW', set: { floorGlyph: LY_NORM_REACH_J }, max: LY_NEAR_J, min: 110, near: 1, am: 10, cx: 'tech' },
   I: { l: 'Glyph Burst', h: 'mid', su: 16, suFar: 26, ac: 8, rc: 15, g: -9, ht: 2, dm: 54, pose: 'lySlam', wind: 'lyOverW', set: { psyFist: [LY_FAR, 118, 1.3], push: 8 }, max: 900, min: 120, fix: 1, foot: ['hop', 22, 18], cx: 'tech' },
   K: { l: 'Gravity Well', h: 'mid', su: 17, suFar: 28, ac: 6, rc: 17, g: -12, ht: 0, dm: 66, pose: 'lyPlunge', wind: 'lyPlungeW', set: { psyFist: [LY_FAR, 82, 1.4, 1] }, max: 900, min: 110, fix: 1, foot: ['drift', 20, 30], cx: 'tech' },
-  dJ: { l: 'Crouch Floor Glyph', h: 'low', su: 12, ac: 5, rc: 11, g: -5, ht: 3, dm: 37, pose: 'lyCrTap', wind: 'lyCrW', set: { floorGlyph: 255 }, max: 160, min: 45, am: 8, wide: 1, cx: 'tech' },
+  dJ: { l: 'Crouch Floor Glyph', h: 'low', su: 12, ac: 5, rc: 11, g: -5, ht: 3, dm: 37, pose: 'lyCrTap', wind: 'lyCrW', set: { floorGlyph: 255 }, max: LY_NEAR_DJ, min: 45, near: 1, am: 8, cx: 'tech' },
   dI: { l: 'Ground Burst', h: 'high', su: 17, suFar: 27, ac: 12, rc: 16, g: -14, ht: null, dm: 20, last: 35, pose: 'lyLift', wind: 'lyPlantW', set: { groundBurst: LY_FAR + 75, groundHigh: true }, max: 900, min: 115, cx: 'tech' },
   dK: { l: 'Glyph Trip', h: 'low', su: 17, suFar: 27, ac: 5, rc: 19, g: -13, ht: 'launch', dm: 71, pose: 'lyHook', wind: 'lyHookW', set: { floorGlyph: LY_FAR + 50 }, max: 900, min: 160, foot: ['glide', 30], am: 8, cx: 'tech' },
 };
@@ -75,7 +76,7 @@ const LYS = { // string hits (the first hit is the normal itself)
 };
 // the caster's pace: every normal and string hit has a visible wind-up — 3 frames more start-up than before (and 3 more recovery on the light ones), so her magic is
 // never instant. The guard and hit advantages stay as designed (they are set on the move, not by its recovery).
-for (const e of [...Object.values(LYN), ...Object.values(LYS)]) { if (e === LYN.U || e === LYN.J) continue; /* (U and J keep their quick frames) */ const light = e.rc <= 15; e.su += light ? 9 : 5; /* (the light hits 9 more, the heavy ones and the finishers 5: a longer wait would break the juggles) */ if (e.suFar) e.suFar += 5; if (light && e.rc <= 12) e.rc += 3; if (e.max) e.max = Math.round(e.max * 0.55); /* (a shorter reach: about half of what it was) */ }
+for (const e of [...Object.values(LYN), ...Object.values(LYS)]) { if (e === LYN.U || e === LYN.J) continue; /* (U and J keep their quick frames) */ const light = e.rc <= 15; e.su += light ? 9 : 5; /* (the light hits 9 more, the heavy ones and the finishers 5: a longer wait would break the juggles) */ if (e.suFar) e.suFar += 5; if (light && e.rc <= 12) e.rc += 3; if (e.max && !e.near) e.max = Math.round(e.max * 0.55); /* (a shorter reach: about half of what it was) */ }
 const LYT = { // techniques (the shots and summons keep the game's own spawn code; this is their pose, footwork and numbers)
   phantomFist: { l: 'Crystal Shard', h: 'mid', su: 16, rc: 22, g: -8, pose: 'lyThrust', wind: 'lyThrustW', foot: ['drift', 0, 0], aim: 1 },
   crushFist: { l: 'Falling Star', h: 'mid', su: 22, rc: 16, g: -16, pose: 'lyCall', wind: 'lyCallW', foot: ['rise', 34], aim: 1 },
@@ -207,7 +208,7 @@ function lyDress(mv, e, kind) {
     if (mv.floorGlyph) mv.floorGlyph *= LY_SHRINK; if (mv.groundBurst) mv.groundBurst *= LY_SHRINK; }
   if (e.g != null) { mv.advBlock = mv.blockAdv = e.g; }
   if (e.ht != null && typeof e.ht === 'number') { mv.specHit = mv.advHit = mv.hitAdv = e.ht; } else if (e.ht === 'launch') { mv.launch = true; mv.kd = false; }
-  mv.kSpec = false; mv.kCx = e.cx || null; mv.antiDone = true; mv.fmDone = true; mv.lyAim = e.aim != null ? e.aim : !!(e.set || kind === 'n'); mv.lySpin = !!e.spin; mv.lyAimMax = e.am || 32; mv.lyFix = !!e.fix; mv.lyWide = !!e.wide;
+  mv.kSpec = false; mv.kCx = e.cx || null; mv.antiDone = true; mv.fmDone = true; mv.lyAim = e.aim != null ? e.aim : !!(e.set || kind === 'n'); mv.lySpin = !!e.spin; mv.lyAimMax = e.am || 32; mv.lyFix = !!e.fix; mv.lyNear = !!e.near;
   if (e.foot) { mv.lyFoot = e.foot; mv.selfMove = true; if (e.foot[0] === 'hop' || e.foot[0] === 'rise' || e.foot[0] === 'backhop') mv.manualY = true; }
   if (e.max) { const own = mv.onFrame, S = e.max, M = e.min, fix = !!e.fix; mv.onFrame = (f, o, mf) => { if (own) own(f, o, mf); if (mf <= mv.startup && (mv.psyFist || mv.floorGlyph || mv.groundBurst) && (!fix || o.state === 'knock')) lyraReach(f, o, S, M); }; } // (U, J, I and K don't home: they land where they land; only on someone in a juggle or bounce do they find them)
   return mv;

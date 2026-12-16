@@ -214,12 +214,12 @@ const ALQ = { // (the shots and the parries are listed too, for the move list an
 
 // ---------- the shield has a price: the parries cost guard meter, and with the meter empty there are no parries and no Aegis ----------
 // (the Bulwark, Riposte and Rising Parries take 15% of the guard meter each; while it is empty — 15 s for him — neither they nor the Aegis can be used)
-const AL_PARRY_COST = 15, AL_PARRY_IDS = new Set(['plParryRise', 'plParryStun', 'plPray']);
+const AL_PARRY_COST = 0, /* (owner, 1.7.14: a parry no longer uses the guard meter, and works with the meter empty) */ AL_PARRY_IDS = new Set(['plParryRise', 'plParryStun', 'plPray']);
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) { const r = base.apply(this, arguments);
-  if (f && f.key === 'paladin' && r) { if (r === 'plAegis' && f.guardOutT > 0) return null; if (AL_PARRY_IDS.has(r) && (f.guardOutT > 0 || f.guard < AL_PARRY_COST)) return null; }
+  if (f && f.key === 'paladin' && r) { if (r === 'plAegis' && f.guardOutT > 0) return null; }
   return r; }; }
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
-  if (f && f.key === 'paladin' && f.state === 'attack' && f.move && AL_PARRY_IDS.has(f.move.id) && !f.move.alPaid) { f.move.alPaid = true; f.guard = Math.max(0, f.guard - AL_PARRY_COST); f.guardIdle = 0; popText(f.x, GROUND - f.y - 150, '-15%', '190,225,255'); }
+  if (f && f.key === 'paladin' && f.state === 'attack' && f.move && AL_PARRY_IDS.has(f.move.id) && !f.move.alPaid) { f.move.alPaid = true; if (AL_PARRY_COST > 0) { f.guard = Math.max(0, f.guard - AL_PARRY_COST); f.guardIdle = 0; popText(f.x, GROUND - f.y - 150, '-' + AL_PARRY_COST + '%', '190,225,255'); } }
   return r; }; }
 
 // ---------- P + K and its relatives ----------

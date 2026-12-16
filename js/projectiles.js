@@ -174,7 +174,7 @@ function shoot(f, o) { // bullets fly 40% faster than before; o.range (in pixels
   const s = f.ch.scale, x = o.x != null ? o.x : f.x + f.facing * 70 * s, y = o.y || 118, lvl = o.lvl || (o.big ? 1 : 0);
   const v0 = o.vx || 22, k = 1.4, life = o.range ? Math.ceil(o.range / (Math.hypot(v0, o.vy || 0) * k)) : Math.ceil((o.life || 16) / k) + 1;
   spawnPJ(f, 'bullet', { x, y, vx: f.facing * v0 * k, vy: (o.vy || 0) * k, life, r: 10 + lvl * 5, lvl, pierce: !!o.pierce, hits: o.pierce ? 1 : 1, bounce: o.bounce || 0,
-    h: { ...(o.stunT ? { stunT: o.stunT, stunKind: o.stunKind } : {}), dmg: o.dmg || 20, stun: o.stun || 18, bstun: o.bstun || 10, push: o.push || 1.5, gdrain: o.gdrain || 6, low: !!o.low, kd: !!o.kd, kdVx: 7, kdVy: 7, launch: !!o.launch, launchVy: o.launchVy || 11, juggle: true, jugVy: o.jugVy || 5, label: f.move ? f.move.label : 'Shot' } });
+    h: { ...(o.stunT ? { stunT: o.stunT, stunKind: o.stunKind } : {}), dmg: o.dmg || 20, stun: o.stun || 18, bstun: o.bstun || 10, push: o.push || 1.5, gdrain: o.gdrain || 6, low: !!o.low, kd: !!o.kd, kdVx: 7, kdVy: 7, launch: !!o.launch, launchVy: o.launchVy || 11, juggle: true, jugVy: o.jugVy || 5, label: f.move ? f.move.label : 'Shot', noStun: f.key === 'gunman' && !!f.move && !f.move.super && (f.move.normal || f.move.inString) && !o.kd && !o.launch } }); // (1.7.14, owner: Jesse's normal bullets do not stun on a hit: damage only; a guard still costs him the minus)
   parts.push({ type: 'spark', x: f.x - f.facing * 4, y: GROUND - f.y - 112 * f.ch.scale, vx: -f.facing * rnd(1.5, 3), vy: -rnd(3, 5), life: 18, max: 18, col: '230,190,90' }); // a brass casing flips out
   parts.push({ type: 'smoke', x: x, y: GROUND - y, vx: f.facing * 0.4, vy: -0.6, r: 5, vr: 0.25, life: 20, max: 20, col: '210,205,195' });
   for (let i = 0; i < 6 + lvl * 6; i++) parts.push({ type: 'spark', x: x - f.facing * 6, y: GROUND - y, vx: f.facing * rnd(1, 5 + lvl * 2), vy: rnd(-2.5, 2.5) * (1 + lvl * 0.5), life: 7 + lvl * 3, max: 7 + lvl * 3, col: lvl ? '255,200,110' : '255,230,150' });
@@ -256,11 +256,11 @@ function lyraAim(f, o, mv) {
     const [x0, y0] = mv.aim0[key]; mv[key] = [clamp(dx, 30, Math.max(170, x0)), clamp(dy, y0 - 90, y0 + 90), ...p.slice(2)]; }
 }
 function lyraReach(f, o, maxD, minD) {
-  if (!(o.state === 'knock' && o.juggle)) return; // (no homing: her spells land at the spot they were made for, wherever the opponent is, even in the air — only someone caught in a juggle is found, at any distance)
+  if (!(o.state === 'knock' && o.juggle) && !(f.move && f.move.lyNear && o.state !== 'knock' && o.y <= 12)) return; // (U, J and ↓J on someone standing: the magic lands on them when they are close, never past its maximum) // (no homing: her spells land at the spot they were made for, wherever the opponent is, even in the air — only someone caught in a juggle is found, at any distance)
   if (o.state === 'knock') maxD = Math.max(maxD, 720); // (a juggle can be followed up at any distance: a rune seal far across the stage launches them out there, and her spells still reach)
   const airTarget = o.y > 12 && o.state !== 'down'; // (someone in the air — a jump attack, a dive, an overhead — is aimed at too: her normals work as anti-airs)
   if (f.move && f.move.lyFix && o.state !== 'knock' && !airTarget) return; // (U, J, I, K and the jabs of her strings don't home: only on someone in a juggle or bounce, or in the air)
-  const mv = f.move, s = f.ch.scale, ahead = (o.x - f.x) * f.facing / s, base = mv.psyFist ? mv.psyFist[0] : mv.floorGlyph != null ? mv.floorGlyph : mv.groundBurst;
+  const mv = f.move, s = f.ch.scale, ahead = (((typeof other === 'function' && other(f)) || o).x - f.x) * f.facing / s, base = mv.psyFist ? mv.psyFist[0] : mv.floorGlyph != null ? mv.floorGlyph : mv.groundBurst;
   if (base == null) return;
   const tF = airTarget ? Math.max(0, mv.startup + 2 - f.mf) : 0, oy = airTarget ? o.y + o.vy * tF - 0.5 * G * 0.62 * tF * tF : o.y; // (someone in the air: aimed where they will be when it lands)
   const gol = o.golem; let at = ahead + (airTarget ? (o.vx || 0) * tF * f.facing / s : 0); // (Hohen out of her range, his golem in it: the spell goes for the golem)
