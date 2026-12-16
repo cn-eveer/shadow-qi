@@ -307,6 +307,7 @@ function restAfter(f, n, breath) {
 // 1.7.18 (owner): a ground string's next hit comes only once the hit before it has played out ALL its frames (start-up, active, recovery), for every fighter — no early cancel on a hit or a guard.
 // A juggle (they are in the air, or the blow launches) keeps the old fast follow-up: air chases are timed to it. STR_FULL = false switches it off.
 const STR_FULL = true;
+const STR_HOLD = false; // (1.7.16, owner: strings follow ONLY the frame data: no holding the opponent in hit-stun until the next step lands)
 const strFull = (f, mv, o) => STR_FULL && !!mv && !!mv.chain && (mv.normal || mv.inString) && !mv.jug && !mv.air && !mv.super && !mv.held && mv.startup < 900 && f.y <= 0 && !(o && (o.state === 'knock' || o.juggle || o.y > 12));
 const mvFullRec = mv => !!mv && (mv.kFullRec || (mv.chain && !mv.normal && !mv.jug && !mv.air && !mv.super && mv.startup < 900));
 function runMove(f, o, inp) {
@@ -335,11 +336,11 @@ function runMove(f, o, inp) {
     const id = f.chainQ; f.chainQ = null;
     const nm = chainMove(id, f);
     // only the press that queued this hit is used up, so a quick next press still counts for the following hit
-    if (nm) { const gap = nm.guardGap && f.lastResult === 'block' ? nm.guardGap : 0; nm.chainDepth = (mv.chainDepth || 0) + 1; nm.chainHeld = STR_FULL && f.lastResult === 'hit' && !nm.air && !nm.jug; nm.fiveEnder = nm.chainDepth >= 4 && !nm.air && !nm.jug; const lr0 = f.lastResult; startMove(f, nm, nm.str, true); if (gap) { f.pre += gap; nm.preTotal = f.pre; } { const dd = lr0 === 'hit' && !nm.air && !nm.jug ? other(f) : null; if (dd && dd.state === 'hitstun') dd.stun = Math.max(dd.stun || 0, (dd.st || 0) + (f.pre || 0) + nm.startup + 3); } // (1.7.11: a string stays a combo on a hit — they are held until its next blow lands) // (guardGap: when the last hit was guarded, this one comes later — a hole to hit into; on a hit the string stays a combo)
+    if (nm) { const gap = nm.guardGap && f.lastResult === 'block' ? nm.guardGap : 0; nm.chainDepth = (mv.chainDepth || 0) + 1; nm.chainHeld = STR_HOLD && STR_FULL && f.lastResult === 'hit' && !nm.air && !nm.jug; nm.fiveEnder = nm.chainDepth >= 4 && !nm.air && !nm.jug; const lr0 = f.lastResult; startMove(f, nm, nm.str, true); if (gap) { f.pre += gap; nm.preTotal = f.pre; } { const dd = STR_HOLD && lr0 === 'hit' && !nm.air && !nm.jug ? other(f) : null; if (dd && dd.state === 'hitstun') dd.stun = Math.max(dd.stun || 0, (dd.st || 0) + (f.pre || 0) + nm.startup + 3); } // (1.7.11: a string stays a combo on a hit — they are held until its next blow lands) // (guardGap: when the last hit was guarded, this one comes later — a hole to hit into; on a hit the string stays a combo)
       if (f.ctrl.consumeIf) f.ctrl.consumeIf(f.chainBt); return; } // (the fifth hit of a string: punishable when guarded)
   }
   if (mv.chainHeld && !f.hitConnected && f.mf <= mv.startup + mv.active + 12 && o.state === 'hitstun') o.stun = Math.max(o.stun || 0, (o.st || 0) + 3); // (1.7.18: a string step that follows a HIT holds them until its own blow lands, however far it has to travel: the string stays a combo)
-  if (f.chainQ && strFull(f, mv, o) && f.lastResult === 'hit' && o.state === 'hitstun') o.stun = Math.max(o.stun || 0, Math.max(0, mv.startup + mv.active + mv.recovery - f.mf) + 3); // (1.7.18: the next hit is queued and waits for this one's last frame: on a hit they are held until it lands, so the string is still a combo; on a guard they are not: that is the gap)
+  if (STR_HOLD && f.chainQ && strFull(f, mv, o) && f.lastResult === 'hit' && o.state === 'hitstun') o.stun = Math.max(o.stun || 0, Math.max(0, mv.startup + mv.active + mv.recovery - f.mf) + 3); // (1.7.18: the next hit is queued and waits for this one's last frame: on a hit they are held until it lands, so the string is still a combo; on a guard they are not: that is the gap)
   // natural combos (Tekken style): a light attack that hit or was guarded can go straight into any other attack —
   // into another light one only from the first hit, so U and J strings can't run into each other over and over
   if (mv.normal && mv.str === 0 && !mv.air && !mv.lagLock && f.y <= 0 && f.hitConnected && inp.btn && !f.chainQ && !(mv.chain && mv.chain[inp.btn])

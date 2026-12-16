@@ -11,6 +11,7 @@
    Loaded last of the frame-data wrappers. Switch off for measuring with FL_ON = false. */
 let FL_ON = true;
 const FL = { N: { su: [10, 24], ac: [10, 16], rc: 10 }, T: { su: [16, 999], ac: [15, 35], rc: 15 }, P: { su: 7, ac: [10, 15], rc: [10, 15] } };
+const FL_KEY = { staff: { su: 13, ac: 15 } }; // (owner: Mei starts up in at least 13F and is active at least 15F)
 const FL_SKIP = /Aegis|Call|Trap|Heal|Guard Dash|Showdown|Rune Seal|Possession|Shell Guard|Decoy|Parry|Whirling Guard/i;
 // the training readout was planned when the move started, before these limits: plan it again from the final numbers
 function flFd(f, m) { const d = f.fd; if (!d || d.mv !== m || d.live || d.done) return; d.su = m.startup < 900 ? f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1 : null; d.act = m.active < 900 ? m.active + (m.hitbox && m.hitFrom != null ? m.startup - m.hitFrom : 0) : null; d.rec = m.recovery; }
@@ -22,7 +23,8 @@ const flClamp = (v, a, b) => Math.max(a, Math.min(b, v));
   if (m.parry) { // parry: ready on the 7th frame, a 10-15F window, 10-15F recovery
     m.startup = FL.P.su; m.active = flClamp(m.active || 0, FL.P.ac[0], FL.P.ac[1]); m.recovery = flClamp(m.recovery || 0, FL.P.rc[0], FL.P.rc[1]); flFd(f, m); return r; }
   if (!(m.dmg > 0 || m.normal || m.inString || m.kSeq || m.f171t || m.proj)) return r;
-  const L = m.normal || m.inString ? FL.N : FL.T, isN = L === FL.N;
+  let L = m.normal || m.inString ? FL.N : FL.T; const isN = L === FL.N;
+  if (FL_KEY[f.key]) { const k = FL_KEY[f.key]; L = { su: [Math.max(L.su[0], k.su), Math.max(L.su[1], k.su)], ac: [Math.max(L.ac[0], k.ac), Math.max(L.ac[1], k.ac)], rc: L.rc }; } // (per-fighter minimum)
   // start-up: the first blow's frame = wind-up + start-up (+1), moved into the range with wind-up frames
   const cur = f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1;
   // a follow-up into a combo keeps its old frames (an opponent juggled, knocked or in hit-stun after a normal / technique: air chases, links and cancels were

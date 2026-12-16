@@ -6923,6 +6923,7 @@ function restAfter(f, n, breath) {
 // 1.7.18 (owner): a ground string's next hit comes only once the hit before it has played out ALL its frames (start-up, active, recovery), for every fighter — no early cancel on a hit or a guard.
 // A juggle (they are in the air, or the blow launches) keeps the old fast follow-up: air chases are timed to it. STR_FULL = false switches it off.
 const STR_FULL = true;
+const STR_HOLD = false; // (1.7.16, owner: strings follow ONLY the frame data: no holding the opponent in hit-stun until the next step lands)
 const strFull = (f, mv, o) => STR_FULL && !!mv && !!mv.chain && (mv.normal || mv.inString) && !mv.jug && !mv.air && !mv.super && !mv.held && mv.startup < 900 && f.y <= 0 && !(o && (o.state === 'knock' || o.juggle || o.y > 12));
 const mvFullRec = mv => !!mv && (mv.kFullRec || (mv.chain && !mv.normal && !mv.jug && !mv.air && !mv.super && mv.startup < 900));
 function runMove(f, o, inp) {
@@ -6951,11 +6952,11 @@ function runMove(f, o, inp) {
     const id = f.chainQ; f.chainQ = null;
     const nm = chainMove(id, f);
     // only the press that queued this hit is used up, so a quick next press still counts for the following hit
-    if (nm) { const gap = nm.guardGap && f.lastResult === 'block' ? nm.guardGap : 0; nm.chainDepth = (mv.chainDepth || 0) + 1; nm.chainHeld = STR_FULL && f.lastResult === 'hit' && !nm.air && !nm.jug; nm.fiveEnder = nm.chainDepth >= 4 && !nm.air && !nm.jug; const lr0 = f.lastResult; startMove(f, nm, nm.str, true); if (gap) { f.pre += gap; nm.preTotal = f.pre; } { const dd = lr0 === 'hit' && !nm.air && !nm.jug ? other(f) : null; if (dd && dd.state === 'hitstun') dd.stun = Math.max(dd.stun || 0, (dd.st || 0) + (f.pre || 0) + nm.startup + 3); } // (1.7.11: a string stays a combo on a hit — they are held until its next blow lands) // (guardGap: when the last hit was guarded, this one comes later — a hole to hit into; on a hit the string stays a combo)
+    if (nm) { const gap = nm.guardGap && f.lastResult === 'block' ? nm.guardGap : 0; nm.chainDepth = (mv.chainDepth || 0) + 1; nm.chainHeld = STR_HOLD && STR_FULL && f.lastResult === 'hit' && !nm.air && !nm.jug; nm.fiveEnder = nm.chainDepth >= 4 && !nm.air && !nm.jug; const lr0 = f.lastResult; startMove(f, nm, nm.str, true); if (gap) { f.pre += gap; nm.preTotal = f.pre; } { const dd = STR_HOLD && lr0 === 'hit' && !nm.air && !nm.jug ? other(f) : null; if (dd && dd.state === 'hitstun') dd.stun = Math.max(dd.stun || 0, (dd.st || 0) + (f.pre || 0) + nm.startup + 3); } // (1.7.11: a string stays a combo on a hit — they are held until its next blow lands) // (guardGap: when the last hit was guarded, this one comes later — a hole to hit into; on a hit the string stays a combo)
       if (f.ctrl.consumeIf) f.ctrl.consumeIf(f.chainBt); return; } // (the fifth hit of a string: punishable when guarded)
   }
   if (mv.chainHeld && !f.hitConnected && f.mf <= mv.startup + mv.active + 12 && o.state === 'hitstun') o.stun = Math.max(o.stun || 0, (o.st || 0) + 3); // (1.7.18: a string step that follows a HIT holds them until its own blow lands, however far it has to travel: the string stays a combo)
-  if (f.chainQ && strFull(f, mv, o) && f.lastResult === 'hit' && o.state === 'hitstun') o.stun = Math.max(o.stun || 0, Math.max(0, mv.startup + mv.active + mv.recovery - f.mf) + 3); // (1.7.18: the next hit is queued and waits for this one's last frame: on a hit they are held until it lands, so the string is still a combo; on a guard they are not: that is the gap)
+  if (STR_HOLD && f.chainQ && strFull(f, mv, o) && f.lastResult === 'hit' && o.state === 'hitstun') o.stun = Math.max(o.stun || 0, Math.max(0, mv.startup + mv.active + mv.recovery - f.mf) + 3); // (1.7.18: the next hit is queued and waits for this one's last frame: on a hit they are held until it lands, so the string is still a combo; on a guard they are not: that is the gap)
   // natural combos (Tekken style): a light attack that hit or was guarded can go straight into any other attack —
   // into another light one only from the first hit, so U and J strings can't run into each other over and over
   if (mv.normal && mv.str === 0 && !mv.air && !mv.lagLock && f.y <= 0 && f.hitConnected && inp.btn && !f.chainQ && !(mv.chain && mv.chain[inp.btn])
@@ -23017,7 +23018,7 @@ for (const key of Object.keys(COMBO_FORCE)) { const all = COMBO_SET[key] || [], 
 // fighters without a rule-based pick (Kagura, Mirai, Uru, Miles, ...) list all their samples: give them a pick so the drop rules and the renumbering below apply to them too
 for (const key of Object.keys(COMBO_SET)) if (!COMBO_PICK[key] && (COMBO_SET[key] || []).length) COMBO_PICK[key] = COMBO_SET[key].map(d => d.name);
 // samples that hit fewer than 5 times when played (owner, 1.7.15: no sample under 5 hits); measured with cstrict2, dropped after the pick above
-const COMBO_DROP = {"ninja":["Dragon bounce → Ox Push","Rabbit Moon Leap: anti-air bounce","Beast Chain power-up: Thunder → Dog → Ox → Fang"],"brawler":["Bread and butter","Axe Kick into Qi Wave","Tackle launch → Rising Fist","Qi Blast follow-up","Twin Jab Stamp"],"staff":["Tap confirm into Cloud Launcher","Windmill Swing into Lunge","Long Thrust into the sliding sweep","Staff ram into air strike","Rising Staff air chain"],"psychic":["Crystal Smash (in the air)","Gravity Field orbs: Orb Burst"],"paladin":["Light Wave","Low string","Max combo: bounce, lift"],"kappa":["Dish Throw","Low string: Belly Trip","Max combo: lift, lift, bounce","Max combo: bounce, lift"],"gunman":["Poke into Fan the Hammer","Twin Shot into Bank Shot","Jesse string: J, J, K","Rain of Lead from the air"],"salary":["Angel Possession","Shin, heel and sweep","Overtime Uppercut","Wet Floor Slide"],"alchemist":["Armour, counter (quick): stone wall"],"kagu":["Blade Ablaze: Grass Reap, Thrust Chain, Body Reap, Rising Wind, Drawn Fire"],"mirai":["Laser Baton, Updraft Burst, Air Baton, Air Heel, Loop Boost, Heart Balloon, Air Baton, Loop Boost, Magical Beam","Jet Slide, Heart Balloon, Rocket Stomp, Loop Boost, Updraft Burst, Air Heel, Jet Rush, Loop Boost, Gadget Full Course"],"tamer":["Hunt Chain 6: Garu: Claw Swipe, Don: Charge","Hunt Chain 7: Don: Tusk Thrust, Don: Charge","Hunt Chain 8: Double Gore"],"miles":["Speed Chain 4: Flicker Step, Back Heel Strike"]};
+const COMBO_DROP = {"ninja":["Dragon bounce → Ox Push","Rabbit Moon Leap: anti-air bounce","Beast Chain power-up: Thunder → Dog → Ox → Fang"],"brawler":["Bread and butter","Axe Kick into Qi Wave","Tackle launch → Rising Fist","Qi Blast follow-up","Twin Jab Stamp"],"staff":["Tap confirm into Cloud Launcher","Windmill Swing into Lunge","Long Thrust into the sliding sweep","Staff ram into air strike","Rising Staff air chain","Cloud Rising Thrust re-launch → Cloud Kick Dive","Cloud Spin Sweep re-launch → Cloud Kick Dive"],"psychic":["Crystal Smash (in the air)","Gravity Field orbs: Orb Burst"],"paladin":["Light Wave","Low string","Max combo: bounce, lift"],"kappa":["Dish Throw","Low string: Belly Trip","Max combo: lift, lift, bounce","Max combo: bounce, lift"],"gunman":["Poke into Fan the Hammer","Twin Shot into Bank Shot","Jesse string: J, J, K","Rain of Lead from the air"],"salary":["Angel Possession","Shin, heel and sweep","Overtime Uppercut","Wet Floor Slide"],"alchemist":["Armour, counter (quick): stone wall"],"kagu":["Blade Ablaze: Grass Reap, Thrust Chain, Body Reap, Rising Wind, Drawn Fire"],"mirai":["Laser Baton, Updraft Burst, Air Baton, Air Heel, Loop Boost, Heart Balloon, Air Baton, Loop Boost, Magical Beam","Jet Slide, Heart Balloon, Rocket Stomp, Loop Boost, Updraft Burst, Air Heel, Jet Rush, Loop Boost, Gadget Full Course","Ankle Snap, Updraft Burst, Air Baton, Air Heel, Loop Boost, Heart Balloon, Rocket Stomp, Jet Rush, Loop Boost, Jet Slide","Mini Drone, Clockwork Punch, Updraft Burst, Air Heel, Loop Boost, Heart Balloon, Air Baton, Rocket Stomp, Meteor Punch"],"tamer":["Hunt Chain 6: Garu: Claw Swipe, Don: Charge","Hunt Chain 7: Don: Tusk Thrust, Don: Charge","Hunt Chain 8: Double Gore"],"miles":["Speed Chain 4: Flicker Step, Back Heel Strike"]};
 for (const key of Object.keys(COMBO_DROP)) { const bare = n => n.replace(/^\d+\.\s/, ""); if (COMBO_PICK[key]) COMBO_PICK[key] = COMBO_PICK[key].filter(n => !COMBO_DROP[key].includes(bare(n))); }
 // owner 1.7.15: no sample uses a super (Lv2/Lv3: a double-tap or ↓ plus P+K / U+J); the plain power-up (P+K, U+J) is not a super and stays
 const COMBO_SUPER_RE = /^(→ →|← ←|↓) \+ (Punch|P|U) \+ (Kick|K|J)/;
@@ -26657,6 +26658,7 @@ const LY_NORMAL_MEI = { 'Ripple': { rec: 4, near: 6, far: 9 }, 'Floor Glyph': { 
    Loaded last of the frame-data wrappers. Switch off for measuring with FL_ON = false. */
 let FL_ON = true;
 const FL = { N: { su: [10, 24], ac: [10, 16], rc: 10 }, T: { su: [16, 999], ac: [15, 35], rc: 15 }, P: { su: 7, ac: [10, 15], rc: [10, 15] } };
+const FL_KEY = { staff: { su: 13, ac: 15 } }; // (owner: Mei starts up in at least 13F and is active at least 15F)
 const FL_SKIP = /Aegis|Call|Trap|Heal|Guard Dash|Showdown|Rune Seal|Possession|Shell Guard|Decoy|Parry|Whirling Guard/i;
 // the training readout was planned when the move started, before these limits: plan it again from the final numbers
 function flFd(f, m) { const d = f.fd; if (!d || d.mv !== m || d.live || d.done) return; d.su = m.startup < 900 ? f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1 : null; d.act = m.active < 900 ? m.active + (m.hitbox && m.hitFrom != null ? m.startup - m.hitFrom : 0) : null; d.rec = m.recovery; }
@@ -26668,7 +26670,8 @@ const flClamp = (v, a, b) => Math.max(a, Math.min(b, v));
   if (m.parry) { // parry: ready on the 7th frame, a 10-15F window, 10-15F recovery
     m.startup = FL.P.su; m.active = flClamp(m.active || 0, FL.P.ac[0], FL.P.ac[1]); m.recovery = flClamp(m.recovery || 0, FL.P.rc[0], FL.P.rc[1]); flFd(f, m); return r; }
   if (!(m.dmg > 0 || m.normal || m.inString || m.kSeq || m.f171t || m.proj)) return r;
-  const L = m.normal || m.inString ? FL.N : FL.T, isN = L === FL.N;
+  let L = m.normal || m.inString ? FL.N : FL.T; const isN = L === FL.N;
+  if (FL_KEY[f.key]) { const k = FL_KEY[f.key]; L = { su: [Math.max(L.su[0], k.su), Math.max(L.su[1], k.su)], ac: [Math.max(L.ac[0], k.ac), Math.max(L.ac[1], k.ac)], rc: L.rc }; } // (per-fighter minimum)
   // start-up: the first blow's frame = wind-up + start-up (+1), moved into the range with wind-up frames
   const cur = f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1;
   // a follow-up into a combo keeps its old frames (an opponent juggled, knocked or in hit-stun after a normal / technique: air chases, links and cancels were
@@ -26842,6 +26845,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'パリィ：発生7F・受付10〜15F・硬直10〜15Fに統一。',
       'ガード時のマイナスとヒット時のプラスは、技の終わりから数えるので今まで通り。連携技のガード時は−8〜−15、ヒット時はプラス。',
       'コンボ中（相手が空中・やられ中）の追撃は従来のフレームのまま。',
+      '連携技は数字どおりに：次の技が出る前に相手のやられが終わっていれば、つながらない（例外なし）。',
+      'メイ：全ての技が発生13F以上・持続15F以上。',
     ] },
     { g: '全キャラ（しゃがみ）', items: [
       '↓＋ボタンの攻撃は、すべてしゃがんだ姿勢で出るように。体が低くなり、腕・武器だけが技のポーズになる。',
