@@ -593,7 +593,7 @@ function applyHit(a, d, h, side, hb, hu) {
     if (!stunPass) { h = { ...h, launch: false, relaunch: false, bounce: false, meteor: false, cpLaunch: false, neutralLaunch: false, juggle: false, stunT: 0, kd: true, kdVx: h.kdVx || 4, kdVy: h.kdVy || 0 }; } }
   else if (ovh && low && canGuard && (holding || autoAll)) popText(d.x, GROUND - d.y - 175, L('MID! guard standing', '中段！立ちガード'), '255,170,110'); // (an overhead through a crouching guard)
   if (canGuard && (holding || autoBlock || autoAll) && !lowHit) {
-    const pushB = (h.bpush != null ? h.bpush : (h.push || 1) * 0.9) * (h.rushTag ? 1 : a.ch.pushMul || 1); // (rush strings keep their own spacing)
+    const pushB = (h.bpush != null ? h.bpush : (h.push || 1) * 0.9) * (h.rushTag ? 1 : a.ch.pushMul || 1) * (h.noStun ? 0.6 : 1); /* (Jesse's stun-less bullets shove a guarding target back less than they shove one they hit) */ // (rush strings keep their own spacing)
     const big = guardBig(a, h), empty = d.guardOutT > 0; if (!empty) d.guard -= guardCost(a, d, h, big); d.guardIdle = 0; // (an empty guard meter has nothing left to lose: the hits are counted instead)
     const longBreak = empty && ++d.guardOutHits > GUARD_OUT_HITS;
     if (!empty && d.guard <= 0) { d.guard = 0; d.guardOutT = guardOutFor(d); d.guardOutHits = 0; d.guardOutLong = false; popText(d.x, GROUND - d.y - 175, L('GUARD EMPTY', 'ガードゲージ0'), '255,150,150'); } // (an empty meter is not a stun: it stays at zero for 5 s, and the blow is still guarded)
