@@ -78,7 +78,7 @@ for (const e of [...Object.values(LYN), ...Object.values(LYS)]) { if (e === LYN.
 const LYT = { // techniques (the shots and summons keep the game's own spawn code; this is their pose, footwork and numbers)
   phantomFist: { l: 'Crystal Shard', h: 'mid', su: 16, rc: 22, g: -8, pose: 'lyThrust', wind: 'lyThrustW', foot: ['drift', 0, 0], aim: 1 },
   crushFist: { l: 'Falling Star', h: 'mid', su: 22, rc: 16, g: -16, pose: 'lyCall', wind: 'lyCallW', foot: ['rise', 34], aim: 1 },
-  psyLift: { l: 'Psychic Lift', h: 'low', su: 20, rc: 16, g: -14, pose: 'lyScoop', wind: 'lyScoopW', foot: ['glide', 40], aim: 0 },
+  psyLift: { l: 'Psychic Lift', h: 'low', su: 20, rc: 16, g: -14, pose: 'lyScoop', wind: 'lyScoopW', foot: ['glide', 0], aim: 0 },
   forceWave: { l: 'Spirit Fist', h: 'mid', dm: 50, last: 22, su: 14, rc: 20, g: -16, pose: 'lyPalm', wind: 'lyPalmW', foot: ['blink', 56], aim: 0 },
   orbBurst: { l: 'Orb Burst', h: 'mid', su: 22, rc: 18, g: -10, pose: 'lyOrb', wind: 'lyOrbW', foot: ['rise', 22], spin: 1 },
   tripleRay: { l: 'Triple Ray', h: 'high', su: 14, rc: 22, g: -14, pose: 'lyRay', wind: 'lyRayW', foot: ['backhop', 60], aim: 1 },

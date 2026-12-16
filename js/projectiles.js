@@ -98,8 +98,9 @@ function spawnCrush(f, o, juggle) { // a giant fist forms above them, then comes
   projs.push({ id: ++serial, type: 'crush', owner: f, x, tx, y, vx: 0, vy: 0, r: 34, t: 0, hold: juggle ? 4 : 10, /* (on its own: it hangs a moment, then drops) */ juggle, life: 60, dir: f.facing, trail: [],
     dmg: juggle ? 36 : 50, stun: 20, bstun: 14, push: 2, hitstop: 11, chip: true });
 }
+const LY_LIFT_X = 324; // Psychic Lift rises at K's spot, fixed (owner: same range as K; it used to be 150)
 function spawnLift(f, o, juggle) { // a glowing ring on the floor (or around them), then a column that lifts them
-  const x = juggle ? o.x : clamp(f.x + f.facing * 150, WALL_L, WALL_R); // (no homing: out of a juggle the column rises at a fixed spot in front of her)
+  const x = juggle ? o.x : clamp(f.x + f.facing * LY_LIFT_X, WALL_L, WALL_R); // (no homing: out of a juggle the column rises at a fixed spot in front of her)
   projs.push({ id: ++serial, type: 'lift', owner: f, x, y: 0, vx: 0, vy: 0, r: 40, t: 0, erupt: juggle ? 3 : 16, juggle, life: juggle ? 16 : 26, done: false, dir: f.facing });
 }
 function burstRay(f, o, i, n) { // Orb Burst: a ray from an orb (or her hand) straight at them

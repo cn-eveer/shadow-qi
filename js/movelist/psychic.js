@@ -22,7 +22,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Gravity Well<small>Heavy kick, a high. No homing. A gravity glyph crushes down at chest height about 330px in front of her — it misses anyone nearer or much further; it homes in on someone in a juggle or bounce. Launches if it counters or punishes.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Crystal Shard<small>Sends a crystal of light straight ahead, no step forward or back; it flies as far as K reaches (about 400px) and no further.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Falling Star<span class="tg ovh">Mid</span><small>A mid. A giant fist of light forms above them and falls, bouncing them back toward her. In a combo it becomes a blazing star meteor out of a magic circle that slams them into the floor, and they bounce up again.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Psychic Lift<small>A glowing ring under their feet, then a column of light that lifts them and draws them toward her. Works from across the stage, but they can see it coming.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Psychic Lift<small>A glowing ring under their feet, then a column of light that lifts them and draws them toward her. No step forward: the ring opens at a fixed spot in front of her, as far out as K reaches (about 400px at the far edge). They can see it coming.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Spirit Fist<span class="tg aa">Anti-air</span><small>A giant fist of light punches far out in front of her (about a third of the stage), three hits that send them flying. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Orb Burst<small>With the Gravity Field on, her three orbs each fire a ray at them; without it, one ray from the staff tip. The rays reach no further than K (about 400px, hit box included).</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Triple Ray<small>Three rays at once from her hands, reaching almost half the stage; the third leaves them stunned.</small></td><td class="cmd">← ← + I</td></tr>
@@ -41,7 +41,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>1. Glyph Trip<small>One juggle: ↓ + K, U, U, K. Two juggles: ↓ + K, U, → → + J (Levitate lifts them again), U, U, K.</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>2. Psychic Lift<small>From afar. One juggle: → → + J, U, U, K. Two juggles: → → + J, U, I (Crystal Meteor lifts them again), K.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>2. Psychic Lift<small>From K's distance. One juggle: → → + J, U, U, K. Two juggles: → → + J, U, I (Crystal Meteor lifts them again), K.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>3. Falling Star<small>One juggle: → → + I, U, U, K. Two juggles: → → + I, U, → → + I (a second star bounces them again), U, U, K.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>4. Triple Ray<small>A stun, not a lift. One juggle: ← ← + I, ↓ + K, U, U, K. Two juggles: ← ← + I, ↓ + K, U, U, I (Crystal Meteor), K.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>5. Counter Gravity Well<small>The heavy kick launches when it catches an attack starting up. One juggle: K, U, U, K. Two juggles: K, U, U, I (Crystal Meteor lifts them again), K.</small></td><td class="cmd">K</td></tr>
@@ -72,7 +72,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>重力井戸<small>強キック（上段）。重力の紋を胸の高さに叩きつける。追尾しない。彼女の約330px先に出て、それより近い・遠い相手には当たらない。打ち上げ中・バウンド中の相手には追尾する。カウンターで打ち上げ。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>水晶の欠片<small>光の水晶を真っすぐ飛ばす。前にも後ろにも動かない。Kと同じ距離（約400px）までしか届かない。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>落ちる星<span class="tg ovh">中段</span><small>中段。相手の上に巨大な光の拳ができて落下、手前にバウンドさせる。空中コンボ中は魔法陣から燃える星の流星が降り、床に叩きつけてバウンドさせる。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>念動浮上<small>足元に光の輪、そして光の柱で持ち上げて引き寄せる。遠くからでも届くが見切られやすい。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>念動浮上<small>足元に光の輪、そして光の柱で持ち上げて引き寄せる。前に動かず、彼女の前の決まった位置（Kと同じ距離、遠い端で約400px）に輪が開く。見切られやすい。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>霊気の拳<span class="tg aa">対空</span><small>巨大な光の拳が3回殴り、遠くへ押し出す。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>オーブ破裂<small>重力領域の間は3つのオーブがそれぞれ光線を放つ。パワーアップなしでは杖の先から1本。光線はKと同じ距離（当たり判定込みで約400px）までしか届かない。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>三連光線<small>両手から3本の光線を同時に放つ。3本目で気絶。</small></td><td class="cmd">← ← + I</td></tr>
@@ -91,7 +91,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>1. 躓きの紋<small>1回：↓+K、U、U、K。2回：↓+K、U、→→+J（浮揚）、U、U、K。</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>2. 念動浮上<small>遠くから。1回：→→+J、U、U、K。2回：→→+J、U、I（水晶流星）、K。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>2. 念動浮上<small>Kの距離から。1回：→→+J、U、U、K。2回：→→+J、U、I（水晶流星）、K。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>3. 落ちる星<small>1回：→→+I、U、U、K。2回：→→+I、U、→→+I（二つ目の星）、U、U、K。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>4. 三連光線<small>気絶は打ち上げに数えない。1回：←←+I、↓+K、U、U、K。2回：←←+I、↓+K、U、U、I（水晶流星）、K。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>5. カウンター重力井戸<small>1回：K、U、U、K。2回：K、U、U、I（水晶流星）、K。</small></td><td class="cmd">K</td></tr>
