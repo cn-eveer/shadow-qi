@@ -7,7 +7,7 @@
    one chosen technique per fighter (ARMOR_TABLE; the ones Tetsu, Aldric, Kappa and Miles already had stay, see below).
    Guard Dash (tackle), Tetsu's power-up, Lyra's anti-air armor are separate mechanics and are left alone. */
 const ARMOR_TABLE = { // key: { label: [first armored frame, hits absorbed] }  (it runs to the end of the active frames)
-  ninja: { 'Boar Tusk Tempest': [6, 1] },
+  ninja: { 'Boar Tusk Tempest': [6, 1], 'Dog Cross Fang': [4, 1, 'half'], 'Ox Stampede Kick': [4, 1, 'half'] }, // ('half': Kuro's dashes — armor from the run until the FIRST HALF of the active frames is over; the other dash techniques, Rising Fang (low) and Dragon Drop (中段), stay without)
   staff: { 'Long Staff Lunge': [6, 1] },
   psychic: { 'Spirit Fist': [6, 1] },
   gunman: { 'Quick Draw': [5, 1] },
@@ -27,6 +27,6 @@ function armorCost(d, h) { return Math.max(5, Math.min(18, Math.round((h.gdrain 
   const mv = f && f.state === 'attack' && f.move; if (!mv) return base.apply(this, arguments);
   if (armorStripped(f, mv)) return false;
   const row = armorRow(f, mv);
-  if (row && !mv.super && !mv.parry) return f.mf >= row[0] && (f.armorHits || 0) < row[1] && !(f.guardOutT > 0) && f.guard > 0;
+  if (row && !mv.super && !mv.parry) return f.mf >= row[0] && (row[2] !== 'half' || f.mf <= mv.startup + Math.floor((mv.active || 0) / 2)) && (f.armorHits || 0) < row[1] && !(f.guardOutT > 0) && f.guard > 0;
   return base.apply(this, arguments);
 }; }
