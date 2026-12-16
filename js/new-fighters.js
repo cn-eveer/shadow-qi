@@ -418,13 +418,7 @@ const MR = { dmg: 1.1, heal: 720, healBoost: 390, hurtHold: 60, barT: 12, chain:
 const MR_UP = new Set(['mrJetKnuckle', 'mrJetKick', 'mrBarrage', 'mrMill']);
 const mrChainMax = f => f.kAwake > 0 ? MR.chainBoost : MR.chain;
 { const base = applyHit; applyHit = function (a, d, h) {
-  if (d && d.key === 'mirai' && isSpec(d) && a && a !== d && h && game.phase === 'fight' && d.state === 'attack' && d.move && d.y > 0 && !d.move.super && !d.move.kTackle && !d.move.kGrab && !h.grab && !h.superHit && !(a.move && a.move.kGrab)) {
-    if (d.mrBarT > 0) return null; // (inside the 12 frames of the heart that has just broken)
-    if ((d.mrHeart == null ? 3 : d.mrHeart) >= 1) { d.mrHeart = (d.mrHeart == null ? 3 : d.mrHeart) - 1; d.mrBarT = MR.barT; d.mrHurtT = MR.hurtHold; d.mrBarX = a.x;
-      popText(d.x, GROUND - d.y - 190, L('BARRIER!', 'バリア！'), '255,150,225'); sfx('orb'); game.freeze = Math.max(game.freeze, 3);
-      for (let i = 0; i < 10; i++) parts.push({ type: 'spark', x: d.x + rnd(-24, 24), y: GROUND - d.y - rnd(30, 120), vx: rnd(-3, 3), vy: rnd(-3, 2), life: 16, max: 16, col: '255,150,225' });
-      return null; }
-  }
+  // (1.7.14 owner: the hearts are gone — every air attack of hers has ARMOR instead, see js/mirai-armor.js)
   if (a && a.key === 'mirai' && isSpec(a) && h && h.dmg && MR.dmg !== 1) arguments[2] = h = { ...h, dmg: Math.round(h.dmg * MR.dmg) }; // (her blows hit harder)
   const r = base.apply(this, arguments);
   if (d && d.key === 'mirai' && isSpec(d) && (r === 'hit' || r === 'block')) d.mrHurtT = MR.hurtHold;
@@ -434,10 +428,6 @@ const mrChainMax = f => f.kAwake > 0 ? MR.chainBoost : MR.chain;
   const boost = f.kAwake > 0;
   f.ch.jumpX = MR.jx0 * (boost ? MR.jx : 1); f.ch.jumpV = MR.jv0 * (boost ? MR.jv : 1); // (Full Boost: faster and longer in the air)
   if (game.phase === 'fight') {
-    if (f.mrHeart == null) f.mrHeart = 3;
-    if (f.mrBarT > 0) f.mrBarT--; if (f.mrHurtT > 0) f.mrHurtT--;
-    const hurt = ['hitstun', 'knock', 'blockstun', 'gbreak', 'down', 'getup'].includes(f.state) || f.mrHurtT > 0;
-    if (!hurt && f.mrHeart < 3) f.mrHeart = Math.min(3, f.mrHeart + 1 / (boost ? MR.healBoost : MR.heal));
   }
   if (f.y <= 0) f.mrChain = 0;
   const mv = f.state === 'attack' && f.move;

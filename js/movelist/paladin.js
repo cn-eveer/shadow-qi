@@ -12,7 +12,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>Shield Jab<small>High. 8F · −6 guarded · +2 on hit. A step in behind the shield.</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>Low Cut<small>Low. 7F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Heavy Cleave<small>High. 11F · −12 guarded · knockdown. The greatsword brought down from mid.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Heavy Cleave<span class="tg aa">Anti-air</span><small>High. 11F · −12 guarded · knockdown. The greatsword brought down from mid.</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>Heavy Thrust<small>High. 9F · −8 guarded · +4 on hit. A lunging thrust.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Crouch Shield Jab<small>Low. 9F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Crouch Sword Poke<small>Low. 10F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
@@ -43,7 +43,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>Holy Thrust<small>Shield Jab, Shield Bash, Rising Slash, Mid Cleave, Holy Thrust. The hits land at 8F, 17F, 27F, 37F and 57F; −18 guarded in total · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Heaven’s Rise<span class="tg aa">Anti-air</span><small>Shield Jab, … , Heaven’s Rise. 8F · −16 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Heaven’s Rise<small>Shield Jab, … , Heaven’s Rise. 8F · −16 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Bulwark Breaker<small>The shield smash, then the cleave that leaves a cross of light. 8F · −16 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
           <tr><td>Low Cleave<small>Low. 18F · −16 guarded · launches.</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>Tripping Shield<small>Low. 17F · −14 guarded · knockdown.</small></td><td class="cmd">U, ↓ + K</td></tr>
@@ -74,7 +74,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>盾突き<small>上段。8F・ガード−6・ヒット+2。盾の陰で踏み込む。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>下段斬り<small>下段。7F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>大斬り<small>上段。11F・ガード−12・ダウン。大剣を頭上から振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>大斬り<span class="tg aa">対空</span><small>上段。11F・ガード−12・ダウン。大剣を頭上から振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>大突き<small>上段。9F・ガード−8・ヒット+4。踏み込みの突き。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>しゃがみ盾突き<small>下段。9F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>しゃがみ剣突き<small>下段。10F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
@@ -105,7 +105,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>聖なる突き<small>盾突き、盾殴り、昇り斬り、振り下ろし大斬り、聖なる突き。ヒットは8F・17F・27F・37F・57F。全体でガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>天への昇り<span class="tg aa">対空</span><small>8F・ガード−16・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>天への昇り<small>8F・ガード−16・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>城壁崩し<small>盾で砕き、光の十字を残す大斬り。8F・ガード−16・ダウン。</small></td><td class="cmd">U, K</td></tr>
           <tr><td>下段大斬り<small>下段。18F・ガード−16・打ち上げ。</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>盾引っかけ<small>下段。17F・ガード−14・ダウン。</small></td><td class="cmd">U, ↓ + K</td></tr>
