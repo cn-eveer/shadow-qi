@@ -26658,13 +26658,15 @@ const LY_NORMAL_MEI = { 'Ripple': { rec: 4, near: 6, far: 9 }, 'Floor Glyph': { 
 let FL_ON = true;
 const FL = { N: { su: [10, 24], ac: [10, 16], rc: 10 }, T: { su: [16, 999], ac: [15, 35], rc: 15 }, P: { su: 7, ac: [10, 15], rc: [10, 15] } };
 const FL_SKIP = /Aegis|Call|Trap|Heal|Guard Dash|Showdown|Rune Seal|Possession|Shell Guard|Decoy|Parry|Whirling Guard/i;
+// the training readout was planned when the move started, before these limits: plan it again from the final numbers
+function flFd(f, m) { const d = f.fd; if (!d || d.mv !== m || d.live || d.done) return; d.su = m.startup < 900 ? f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1 : null; d.act = m.active < 900 ? m.active + (m.hitbox && m.hitFrom != null ? m.startup - m.hitFrom : 0) : null; d.rec = m.recovery; }
 const flClamp = (v, a, b) => Math.max(a, Math.min(b, v));
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
   const m = f && f.state === 'attack' ? f.move : null;
   if (!FL_ON || !m || m.flDone || m.startup >= 900 || m.super || m.grab || m.kGrab || m.heal || m.trap || m.kPower || m.kTackle || m.held || m.aegis || m.barrier || FL_SKIP.test(m.label || m.id || '')) return r;
   m.flDone = true;
   if (m.parry) { // parry: ready on the 7th frame, a 10-15F window, 10-15F recovery
-    m.startup = FL.P.su; m.active = flClamp(m.active || 0, FL.P.ac[0], FL.P.ac[1]); m.recovery = flClamp(m.recovery || 0, FL.P.rc[0], FL.P.rc[1]); return r; }
+    m.startup = FL.P.su; m.active = flClamp(m.active || 0, FL.P.ac[0], FL.P.ac[1]); m.recovery = flClamp(m.recovery || 0, FL.P.rc[0], FL.P.rc[1]); flFd(f, m); return r; }
   if (!(m.dmg > 0 || m.normal || m.inString || m.kSeq || m.f171t || m.proj)) return r;
   const L = m.normal || m.inString ? FL.N : FL.T, isN = L === FL.N;
   // start-up: the first blow's frame = wind-up + start-up (+1), moved into the range with wind-up frames
@@ -26672,7 +26674,7 @@ const flClamp = (v, a, b) => Math.max(a, Math.min(b, v));
   // a follow-up into a combo keeps its old frames (an opponent juggled, knocked or in hit-stun after a normal / technique: air chases, links and cancels were
   // timed on them); a string step (the opponent is held in hit-stun on purpose) and the first blow of an exchange get the limits
   const oc = typeof other === 'function' ? other(f) : null, stunned = !!oc && (oc.juggle || ['hitstun', 'knock', 'stunned', 'slashed', 'down', 'gbreak'].includes(oc.state));
-  if (stunned && !(m.inString && oc.state === 'hitstun' && !oc.juggle)) return r;
+  if (stunned && !(m.inString && oc.state === 'hitstun' && !oc.juggle)) { return r; } // (old frames: air chases and links were timed on them)
   if (cur < L.su[0]) { const x = L.su[0] - cur; f.pre += x; m.flPre = x; } else if (cur > L.su[1] && f.pre > 0) { const x = Math.min(f.pre, cur - L.su[1]); f.pre -= x; m.flPre = -x; }
   if (m.preTotal != null) m.preTotal = f.pre;
   // active: the whole window (declared + the 1.7.11 extension), kept on a hit too
@@ -26680,13 +26682,15 @@ const flClamp = (v, a, b) => Math.max(a, Math.min(b, v));
   m.activeAdd = 0; m.addCut = 1; m.kActExt = 0;
   if (want !== had) { m.active = want; if (m.kHits && m.kHits.length) m.kHits[m.kHits.length - 1].act += want - had; }
   // recovery
-  if ((m.recovery || 0) < L.rc) m.recovery = L.rc;
+  const rcMin = m.inString ? L.rc - 1 : L.rc; // (string steps: 10, the chain timing of a string sample breaks with 11)
+  if ((m.recovery || 0) < rcMin) m.recovery = rcMin;
   // hit plus / guard minus held in a range
   const t = m.f171t;
   if (t) { const n = { ...t };
     if (m.inString) { if (typeof n.blk === 'number') n.blk = flClamp(n.blk, -15, -8); if (typeof n.hit === 'number') n.hit = flClamp(n.hit, 2, 8); if (typeof n.ctr === 'number') n.ctr = flClamp(n.ctr, n.hit, 10); }
     else if (isN) { if (typeof n.hit === 'number') n.hit = flClamp(n.hit, 0, 8); if (typeof n.ctr === 'number') n.ctr = flClamp(n.ctr, n.hit, 10); if (typeof n.blk === 'number') n.blk = flClamp(n.blk, -26, 2); }
     m.f171t = n; f.lastF171t = n; }
+  flFd(f, m);
   return r; }; }
 
 </script>
