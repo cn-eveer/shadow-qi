@@ -1898,7 +1898,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Heavy Shot<small>High, 9F, guard −8, 80, knocks down. One big shot with a hard recoil.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Snap Shot<small>Low, 9F, guard −11, hit +2, 24, short range. A crouching quick draw — his fastest button.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Crouch Shot<small>Low, 10F, guard −12, hit +3, 37. Slides low and shoots at the shin.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Sky Shot<small>Low, 13F, guard −17, 75, launches. Fires at the floor in front of him: the bullet ricochets up off it and lifts them (out to six tenths of the stage). Starts a juggle.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Sky Shot<small>Low, 13F, guard −17, 75, launches. Fires at the floor in front of him: the bullet ricochets up off it and lifts them (no further than his normal shots). Starts a juggle.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Ground Shot<small>Low, 9F, guard −18, 66, knocks down. Slides in and fires flat along the floor.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air shots<small>In the air J and K shoot down at an angle; U and I are the quick ones. Half damage (15–18). The bullets fly out in front of her at a shallow angle (steep only when they are right under her) and reach about 260 px. Air K fires two shots one after the other; air I fires both at once.</small></td><td class="cmd">in the air</td></tr>
           <tr><td>Fan the Hammer<small>High, 17F, guard −12, hit +3, 67. He slaps the hammer with his other hand, three tracers fanned: one wide hit. Cancels into a super on a hit.</small></td><td class="cmd">→ → + U</td></tr>
@@ -1951,7 +1951,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ヘビーショット<small>上段、発生9F、ガード−8、80、ダウン。反動の大きい一発。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>スナップショット<small>下段、発生9F、ガード−11、ヒット+2、24、射程は短い。しゃがんだままの早撃ち：一番速いボタン。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>しゃがみ撃ち<small>下段、発生10F、ガード−12、ヒット+3、37。低く滑ってすねを撃つ。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>スカイショット<small>下段、発生13F、ガード−17、75、打ち上げ。目の前の床を撃ち、跳ね上がった弾が相手を持ち上げる（画面の6割まで）。追撃の起点。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>スカイショット<small>下段、発生13F、ガード−17、75、打ち上げ。目の前の床を撃ち、跳ね上がった弾が相手を持ち上げる（通常技の弾と同じ距離まで）。追撃の起点。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>地面撃ち<small>下段、発生9F、ガード−18、66、ダウン。滑り込んで床すれすれに撃つ。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中射撃<small>空中のJ・Kは斜め下へ撃つ。U・Iは素早い射撃。ダメージは半分（15〜18）。弾は前方へ浅い角度で飛び（真下の相手にだけ急角度）、射程は約260px。空中Kは2発を1発ずつ、空中Iは2発同時に撃つ。</small></td><td class="cmd">空中</td></tr>
           <tr><td>ファニング<small>上段、発生17F、ガード−12、ヒット+3、67。もう一方の手でハンマーを叩き、三本の光跡が扇状に走るが当たりは広い一つ。ヒット時にスーパーへキャンセルできる。</small></td><td class="cmd">→ → + U</td></tr>
@@ -20554,7 +20554,7 @@ const JN = { // normals
   K: { l: 'Heavy Shot', h: 'high', su: 20, ac: 3, rc: 21, g: -16, ht: null, pose: 'jeHeavy', wind: 'jeCockW', foot: ['back', 10], cx: 'tech', fx: 'heavy', shots: [{ y: 118, rg: 320, dm: 80, big: 1, kd: 1 }] },
   dU: { l: 'Snap Shot', h: 'low', su: 9, ac: 3, rc: 9, g: -2, ht: 4, pose: 'jeSnap', wind: 'jeSnapW', cx: 'tech', shots: [{ y: 50, rg: 240, low: 1, dm: 24 }] },
   dJ: { l: 'Crouch Shot', h: 'low', su: 12, ac: 3, rc: 12, g: -5, ht: 3, pose: 'jeCrLow', wind: 'jeCrLowW', foot: ['slide', 10], cx: 'tech', fx: 'dust', shots: [{ y: 40, rg: 290, low: 1, dm: 37 }] },
-  dI: { l: 'Sky Shot', h: 'low', su: 17, ac: 3, rc: 20, g: -14, ht: null, pose: 'jeSky', wind: 'jeSkyW', cx: 'tech', fx: 'floor', shots: [{ x: 34, y: 84, vx: 16, vy: -7, bn: 1, rg: STG, launch: 1, lv: 12, jv: 11, dm: 75 }] },
+  dI: { l: 'Sky Shot', h: 'low', su: 17, ac: 3, rc: 20, g: -14, ht: null, pose: 'jeSky', wind: 'jeSkyW', cx: 'tech', fx: 'floor', shots: [{ x: 34, y: 84, vx: 16, vy: -7, bn: 1, rg: 204, launch: 1, lv: 12, jv: 11, dm: 75 }] },
   dK: { l: 'Ground Shot', h: 'low', su: 15, ac: 3, rc: 20, g: -12, ht: null, pose: 'jeGrnd', wind: 'jeGrndW', foot: ['slide', 20], cx: 'tech', fx: 'dust', shots: [{ y: 46, rg: 310, low: 1, kd: 1, big: 1, dm: 66 }] },
 };
 const JS = { // string hits (the first hit is the normal itself)
@@ -20671,7 +20671,7 @@ function jeSet(mv, id) { const e = JT[id]; mv.label = e.l; mv.height = e.h; mv.l
     case 'gnJumpShot': Object.assign(mv, { startup: S, active: 34 - S, wind: 'jump', pose: 'jeJumpS',
       onFrame(f, o, mf) { f.vx = f.facing * 4.5; f.y = mf <= 34 ? JE_JUMP_A * Math.sin(Math.PI * mf / 34) : 0; if (mf === S) { sfx('draw'); jeAimDown(f, o, 70, { dm: e.dm, hh: { height: 'high' } }); /* (aimed: it comes down on them from where he is in the air, at any range) */ } if (mf === 34) { f.y = 0; dustAt(f.x, false); } } }); break;
     case 'gnDyna': Object.assign(mv, { wind: 'jeLobW', pose: 'jeLob', prePose: 'jeLobW', active: 2,
-      onFrame(f, o, mf) { if (mf === S) { sfx('throw'); const dx = clamp(Math.abs(o.x - f.x), 100, 420);
+      onFrame(f, o, mf) { if (mf === S) { sfx('throw'); const dx = clamp(Math.abs(o.x - f.x), 100, 120); /* (the stick lands at most 120 px out: with its blast it reaches as far as his normals) */
         spawnPJ(f, 'dyna', { x: f.x + f.facing * 30, y: 140, vx: f.facing * dx / 44, vy: 9, g: 0.45, life: 140, r: 14, explode: { r: 74, h: { dmg: e.dm, stun: 22, bstun: 14, push: 2, gdrain: 16, launch: true, launchVy: 12, label: 'Dynamite' } } }); } } }); break;
     case 'gnDance': Object.assign(mv, { startup: S, active: 2, wind: 'jeDanceW', pose: 'jeDance', prePose: 'jeDanceW',
       poseFn: (f, mf) => mf <= S + 4 && (mf % 4) < 2 && mf > 4 ? POSES.jeDanceR : null,
@@ -20700,7 +20700,15 @@ function jeSet(mv, id) { const e = JT[id]; mv.label = e.l; mv.height = e.h; mv.l
   return r; }; }
 
 // Dead-Eye: every bullet flies 35% faster
-{ const base = shoot; shoot = function (f, o) { if (f && f.key === 'gunman' && isSpec(f) && f.kAwake > 0 && o) { o = { ...o, vx: (o.vx || 22) * JE_SPEED }; } return base.call(this, f, o); }; }
+// 1.7.14 (owner): none of his shots outreaches his normals. The longest plain normal (Twin Shot) flies 204 px from the muzzle (about a quarter of the stage from him); every technique shot, Sky Shot (↓ + I)
+// and the lobbed dynamite stop there too. The supers (Bullet Hail, High Noon) keep the whole screen.
+const JE_RANGE = Math.round(340 * 0.6); // (204: what his longest normal, Twin Shot, really flies — see the 0.6 above)
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); if (f && f.key === 'gunman' && f.state === 'attack' && f.move) f.move.jx0 = f.x; return r; }; } // (where the move began: a slide forward counts against the range)
+{ const base = shoot; shoot = function (f, o) { if (f && f.key === 'gunman' && isSpec(f) && f.kAwake > 0 && o) { o = { ...o, vx: (o.vx || 22) * JE_SPEED }; }
+  if (f && f.key === 'gunman' && isSpec(f) && o && !(f.move && f.move.super)) { // (a range, or a life: both are cut so the bullet ends no further out than a normal's, counted from where the move began)
+    const mv = f.move, x0 = mv && mv.jx0 != null ? mv.jx0 : f.x, adv = f.facing * (f.x - x0), rem = Math.max(60, JE_RANGE - Math.max(0, adv) - (mv && !(mv.normal || mv.inString) && (o.big || o.lvl) ? 20 : 0)), vx = Math.abs(o.vx || 22);
+    if (o.range) { if (o.range > rem) { const st = Math.hypot(vx, o.vy || 0) * 1.4; o = { ...o, range: Math.max(st, Math.floor(rem / st) * st) }; } } /* (whole bullet steps, never rounded up past the range; a shot already inside it is left alone) */  else if (o.life) o = { ...o, life: Math.min(o.life, Math.max(1, Math.ceil(rem / (vx * 1.4)) - 1) * 1.4) }; } // (shoot() turns a life into ceil(life / 1.4) + 1 steps)
+  return base.call(this, f, o); }; }
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); // (Dead-Eye: a quicker draw — every blow's startup is 3 frames shorter)
   if (f && f.key === 'gunman' && isSpec(f) && f.kAwake > 0 && f.move === mv && mv && mv.startup > 6 && mv.startup < 900 && !mv.kSeq && !mv.kPower && !mv.super && !mv.parry && !mv.jeFast) { mv.jeFast = true; mv.startup -= JE_FAST; if (mv.active > 0 && mv.startup + mv.active < mv.startup) mv.active = 0; }
   return r; }; }
@@ -26119,6 +26127,9 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'トレーニング表示：バネで跳ぶ技（メイ・ミライ）の硬直が、動けるようになるまでの本当の数字になった。',
       '連続技の最後の一撃が、ガード中の相手に届かないことがあったのを直した（クロの羊返し、カグラ・ウル・マイルスの連携、田中の突き飛ばし連打）。',
       '遠くから出すと遅くなる突進・飛び道具は、技表に「近くで／遠くから」の発生を載せた。当て身の効く時間も技表に載せた。',
+    ] },
+    { g: 'ジェシー', items: [
+      '必殺技の弾は、通常技の弾より遠くへ飛ばない（約画面の4分の1）。↓+Iのスカイショットは画面の6割から、通常技と同じ距離までに短縮。ダイナマイトも近くに落ちる。超必殺技はそのまま。',
     ] },
     { g: 'テツ', items: [
       '流星拳・鉄山靠・旋風ラリアットが、遠くからでも早く届くようになった（近くでの動きは変わらない）。',

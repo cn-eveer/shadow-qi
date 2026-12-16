@@ -18,7 +18,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Heavy Shot<small>High, 9F, guard −8, 80, knocks down. One big shot with a hard recoil.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Snap Shot<small>Low, 9F, guard −11, hit +2, 24, short range. A crouching quick draw — his fastest button.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Crouch Shot<small>Low, 10F, guard −12, hit +3, 37. Slides low and shoots at the shin.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Sky Shot<small>Low, 13F, guard −17, 75, launches. Fires at the floor in front of him: the bullet ricochets up off it and lifts them (out to six tenths of the stage). Starts a juggle.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Sky Shot<small>Low, 13F, guard −17, 75, launches. Fires at the floor in front of him: the bullet ricochets up off it and lifts them (no further than his normal shots). Starts a juggle.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Ground Shot<small>Low, 9F, guard −18, 66, knocks down. Slides in and fires flat along the floor.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air shots<small>In the air J and K shoot down at an angle; U and I are the quick ones. Half damage (15–18). The bullets fly out in front of her at a shallow angle (steep only when they are right under her) and reach about 260 px. Air K fires two shots one after the other; air I fires both at once.</small></td><td class="cmd">in the air</td></tr>
           <tr><td>Fan the Hammer<small>High, 17F, guard −12, hit +3, 67. He slaps the hammer with his other hand, three tracers fanned: one wide hit. Cancels into a super on a hit.</small></td><td class="cmd">→ → + U</td></tr>
@@ -71,7 +71,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ヘビーショット<small>上段、発生9F、ガード−8、80、ダウン。反動の大きい一発。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>スナップショット<small>下段、発生9F、ガード−11、ヒット+2、24、射程は短い。しゃがんだままの早撃ち：一番速いボタン。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>しゃがみ撃ち<small>下段、発生10F、ガード−12、ヒット+3、37。低く滑ってすねを撃つ。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>スカイショット<small>下段、発生13F、ガード−17、75、打ち上げ。目の前の床を撃ち、跳ね上がった弾が相手を持ち上げる（画面の6割まで）。追撃の起点。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>スカイショット<small>下段、発生13F、ガード−17、75、打ち上げ。目の前の床を撃ち、跳ね上がった弾が相手を持ち上げる（通常技の弾と同じ距離まで）。追撃の起点。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>地面撃ち<small>下段、発生9F、ガード−18、66、ダウン。滑り込んで床すれすれに撃つ。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中射撃<small>空中のJ・Kは斜め下へ撃つ。U・Iは素早い射撃。ダメージは半分（15〜18）。弾は前方へ浅い角度で飛び（真下の相手にだけ急角度）、射程は約260px。空中Kは2発を1発ずつ、空中Iは2発同時に撃つ。</small></td><td class="cmd">空中</td></tr>
           <tr><td>ファニング<small>上段、発生17F、ガード−12、ヒット+3、67。もう一方の手でハンマーを叩き、三本の光跡が扇状に走るが当たりは広い一つ。ヒット時にスーパーへキャンセルできる。</small></td><td class="cmd">→ → + U</td></tr>

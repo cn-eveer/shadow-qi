@@ -67,7 +67,7 @@ const JN = { // normals
   K: { l: 'Heavy Shot', h: 'high', su: 20, ac: 3, rc: 21, g: -16, ht: null, pose: 'jeHeavy', wind: 'jeCockW', foot: ['back', 10], cx: 'tech', fx: 'heavy', shots: [{ y: 118, rg: 320, dm: 80, big: 1, kd: 1 }] },
   dU: { l: 'Snap Shot', h: 'low', su: 9, ac: 3, rc: 9, g: -2, ht: 4, pose: 'jeSnap', wind: 'jeSnapW', cx: 'tech', shots: [{ y: 50, rg: 240, low: 1, dm: 24 }] },
   dJ: { l: 'Crouch Shot', h: 'low', su: 12, ac: 3, rc: 12, g: -5, ht: 3, pose: 'jeCrLow', wind: 'jeCrLowW', foot: ['slide', 10], cx: 'tech', fx: 'dust', shots: [{ y: 40, rg: 290, low: 1, dm: 37 }] },
-  dI: { l: 'Sky Shot', h: 'low', su: 17, ac: 3, rc: 20, g: -14, ht: null, pose: 'jeSky', wind: 'jeSkyW', cx: 'tech', fx: 'floor', shots: [{ x: 34, y: 84, vx: 16, vy: -7, bn: 1, rg: STG, launch: 1, lv: 12, jv: 11, dm: 75 }] },
+  dI: { l: 'Sky Shot', h: 'low', su: 17, ac: 3, rc: 20, g: -14, ht: null, pose: 'jeSky', wind: 'jeSkyW', cx: 'tech', fx: 'floor', shots: [{ x: 34, y: 84, vx: 16, vy: -7, bn: 1, rg: 204, launch: 1, lv: 12, jv: 11, dm: 75 }] },
   dK: { l: 'Ground Shot', h: 'low', su: 15, ac: 3, rc: 20, g: -12, ht: null, pose: 'jeGrnd', wind: 'jeGrndW', foot: ['slide', 20], cx: 'tech', fx: 'dust', shots: [{ y: 46, rg: 310, low: 1, kd: 1, big: 1, dm: 66 }] },
 };
 const JS = { // string hits (the first hit is the normal itself)
@@ -184,7 +184,7 @@ function jeSet(mv, id) { const e = JT[id]; mv.label = e.l; mv.height = e.h; mv.l
     case 'gnJumpShot': Object.assign(mv, { startup: S, active: 34 - S, wind: 'jump', pose: 'jeJumpS',
       onFrame(f, o, mf) { f.vx = f.facing * 4.5; f.y = mf <= 34 ? JE_JUMP_A * Math.sin(Math.PI * mf / 34) : 0; if (mf === S) { sfx('draw'); jeAimDown(f, o, 70, { dm: e.dm, hh: { height: 'high' } }); /* (aimed: it comes down on them from where he is in the air, at any range) */ } if (mf === 34) { f.y = 0; dustAt(f.x, false); } } }); break;
     case 'gnDyna': Object.assign(mv, { wind: 'jeLobW', pose: 'jeLob', prePose: 'jeLobW', active: 2,
-      onFrame(f, o, mf) { if (mf === S) { sfx('throw'); const dx = clamp(Math.abs(o.x - f.x), 100, 420);
+      onFrame(f, o, mf) { if (mf === S) { sfx('throw'); const dx = clamp(Math.abs(o.x - f.x), 100, 120); /* (the stick lands at most 120 px out: with its blast it reaches as far as his normals) */
         spawnPJ(f, 'dyna', { x: f.x + f.facing * 30, y: 140, vx: f.facing * dx / 44, vy: 9, g: 0.45, life: 140, r: 14, explode: { r: 74, h: { dmg: e.dm, stun: 22, bstun: 14, push: 2, gdrain: 16, launch: true, launchVy: 12, label: 'Dynamite' } } }); } } }); break;
     case 'gnDance': Object.assign(mv, { startup: S, active: 2, wind: 'jeDanceW', pose: 'jeDance', prePose: 'jeDanceW',
       poseFn: (f, mf) => mf <= S + 4 && (mf % 4) < 2 && mf > 4 ? POSES.jeDanceR : null,
@@ -213,7 +213,15 @@ function jeSet(mv, id) { const e = JT[id]; mv.label = e.l; mv.height = e.h; mv.l
   return r; }; }
 
 // Dead-Eye: every bullet flies 35% faster
-{ const base = shoot; shoot = function (f, o) { if (f && f.key === 'gunman' && isSpec(f) && f.kAwake > 0 && o) { o = { ...o, vx: (o.vx || 22) * JE_SPEED }; } return base.call(this, f, o); }; }
+// 1.7.14 (owner): none of his shots outreaches his normals. The longest plain normal (Twin Shot) flies 204 px from the muzzle (about a quarter of the stage from him); every technique shot, Sky Shot (↓ + I)
+// and the lobbed dynamite stop there too. The supers (Bullet Hail, High Noon) keep the whole screen.
+const JE_RANGE = Math.round(340 * 0.6); // (204: what his longest normal, Twin Shot, really flies — see the 0.6 above)
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); if (f && f.key === 'gunman' && f.state === 'attack' && f.move) f.move.jx0 = f.x; return r; }; } // (where the move began: a slide forward counts against the range)
+{ const base = shoot; shoot = function (f, o) { if (f && f.key === 'gunman' && isSpec(f) && f.kAwake > 0 && o) { o = { ...o, vx: (o.vx || 22) * JE_SPEED }; }
+  if (f && f.key === 'gunman' && isSpec(f) && o && !(f.move && f.move.super)) { // (a range, or a life: both are cut so the bullet ends no further out than a normal's, counted from where the move began)
+    const mv = f.move, x0 = mv && mv.jx0 != null ? mv.jx0 : f.x, adv = f.facing * (f.x - x0), rem = Math.max(60, JE_RANGE - Math.max(0, adv) - (mv && !(mv.normal || mv.inString) && (o.big || o.lvl) ? 20 : 0)), vx = Math.abs(o.vx || 22);
+    if (o.range) { if (o.range > rem) { const st = Math.hypot(vx, o.vy || 0) * 1.4; o = { ...o, range: Math.max(st, Math.floor(rem / st) * st) }; } } /* (whole bullet steps, never rounded up past the range; a shot already inside it is left alone) */  else if (o.life) o = { ...o, life: Math.min(o.life, Math.max(1, Math.ceil(rem / (vx * 1.4)) - 1) * 1.4) }; } // (shoot() turns a life into ceil(life / 1.4) + 1 steps)
+  return base.call(this, f, o); }; }
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); // (Dead-Eye: a quicker draw — every blow's startup is 3 frames shorter)
   if (f && f.key === 'gunman' && isSpec(f) && f.kAwake > 0 && f.move === mv && mv && mv.startup > 6 && mv.startup < 900 && !mv.kSeq && !mv.kPower && !mv.super && !mv.parry && !mv.jeFast) { mv.jeFast = true; mv.startup -= JE_FAST; if (mv.active > 0 && mv.startup + mv.active < mv.startup) mv.active = 0; }
   return r; }; }
