@@ -54,7 +54,7 @@ function lyraParts(f, mv, o) {
     const h = (b.y1 - b.y0) * LY_BOX; if (b.y0 > 0) { const m = (b.y0 + b.y1) / 2; b.y0 = m - h / 2; b.y1 = m + h / 2; } else b.y1 = h; }
   return out.length ? out : null;
 }
-const LY_BOX = 0.4; // Lyra's hit boxes are 40% of the drawn size (60% smaller); the circles are still drawn full size
+const LY_BOX = 0.52; // Lyra's hit boxes are 40% of the drawn size (60% smaller); the circles are still drawn full size
 // Aldric's greatsword: the angle it's held at — along his forearm, raised at the wrist (or whirling). drawGreatsword and the hitbox both read this.
 function swordDir(J, wrist, spinAngle) {
   if (spinAngle != null) return [Math.cos(spinAngle), Math.sin(spinAngle)];

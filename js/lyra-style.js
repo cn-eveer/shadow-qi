@@ -76,7 +76,7 @@ const LYS = { // string hits (the first hit is the normal itself)
 // never instant. The guard and hit advantages stay as designed (they are set on the move, not by its recovery).
 for (const e of [...Object.values(LYN), ...Object.values(LYS)]) { if (e === LYN.U || e === LYN.J) continue; /* (U and J keep their quick frames) */ const light = e.rc <= 15; e.su += light ? 9 : 5; /* (the light hits 9 more, the heavy ones and the finishers 5: a longer wait would break the juggles) */ if (e.suFar) e.suFar += 5; if (light && e.rc <= 12) e.rc += 3; if (e.max) e.max = Math.round(e.max * 0.55); /* (a shorter reach: about half of what it was) */ }
 const LYT = { // techniques (the shots and summons keep the game's own spawn code; this is their pose, footwork and numbers)
-  phantomFist: { l: 'Crystal Shard', h: 'mid', su: 16, rc: 22, g: -8, pose: 'lyThrust', wind: 'lyThrustW', foot: ['drift', 26, 0], aim: 1 },
+  phantomFist: { l: 'Crystal Shard', h: 'mid', su: 16, rc: 22, g: -8, pose: 'lyThrust', wind: 'lyThrustW', foot: ['drift', 0, 0], aim: 1 },
   crushFist: { l: 'Falling Star', h: 'mid', su: 22, rc: 16, g: -16, pose: 'lyCall', wind: 'lyCallW', foot: ['rise', 34], aim: 1 },
   psyLift: { l: 'Psychic Lift', h: 'low', su: 20, rc: 16, g: -14, pose: 'lyScoop', wind: 'lyScoopW', foot: ['glide', 40], aim: 0 },
   forceWave: { l: 'Spirit Fist', h: 'mid', dm: 50, last: 22, su: 14, rc: 20, g: -16, pose: 'lyPalm', wind: 'lyPalmW', foot: ['blink', 56], aim: 0 },
@@ -295,8 +295,9 @@ function lyAir(mv, key) { const e = LYA[key]; if (!e) return mv; mv.label = e.l;
 { const base = applyHit; applyHit = function (a, d, h) { if (a && a.key === 'psychic' && isSpec(a) && h && h.meteor && d.state === 'knock' && ((d.rises || '').split('B').length - 1) < BOUNCE_MAX) d.mBounced = false; return base.apply(this, arguments); }; }
 
 JA_SUPER['PRISM BARRAGE'] = 'プリズムバラージ'; // (the banner)
+const LY_SHARD_END = 325; // px from her where the shard ends: its farthest hit is K's (400)
 // Crystal Shard: when they are closer than the tip of her staff, the shard forms just in front of them instead of flying out past them
-{ const base = spawnPFist; spawnPFist = function (f, p) { if (f && f.key === 'psychic' && isSpec(f) && f.move && f.move.id === 'phantomFist' && p && !p.superHit) { const o = other(f), dx = (o.x - p.x) * f.facing; if (dx < 24) p.x = o.x - f.facing * 36; } return base.apply(this, arguments); }; }
+{ const base = spawnPFist; spawnPFist = function (f, p) { if (f && f.key === 'psychic' && isSpec(f) && f.move && f.move.id === 'phantomFist' && p && !p.superHit) { const o = other(f), dx = (o.x - p.x) * f.facing; if (dx < 24) p.x = o.x - f.facing * 36; p.life = Math.max(1, Math.round((LY_SHARD_END - (p.x - f.x) * f.facing) / Math.abs(p.vx || 7))); /* (owner: the shard flies no further than K reaches) */ } return base.apply(this, arguments); }; }
 /* (the second-launch workaround is gone: state.js lets a launch within its limit rise) */
 
 // ---------- ← ← + J the rune seal (an obstacle on the floor), ← ← + K the crystal circle (high in the air) ----------
@@ -357,7 +358,7 @@ function lyDrawTraps(f) { const t = globalT;
 { const base = drawFighter; drawFighter = function (f) { if (f && f.key === 'psychic' && isSpec(f)) lyDrawTraps(f); return base.apply(this, arguments); }; }
 
 // ---------- Orb Burst: a ray from each of her three orbs while the power-up lasts, from the staff tip alone otherwise ----------
-const LY_U_MAX = 320 + 26; // (← ← + U ray: no further than K's farthest hit)
+const LY_U_MAX = 320 + 6; // (← ← + U ray: no further than K's farthest hit)
 function lyCap(f, x, y, tx, ty) { const dx = tx - x; return Math.abs(tx - f.x) > LY_U_MAX ? [f.x + Math.sign(dx || f.facing) * LY_U_MAX, ty] : [tx, ty]; }
 function lyOrbRay(f, o, i, n) { const [x, y] = sorbPos(f, i, n), [tx, ty] = lyCap(f, x, y, o.x, GROUND - (jumpedOver(o) ? 0 : o.y) - 80 * o.ch.scale), hu = hurtbox(o, true);
   parts.push({ type: 'ray', x, y, x1: tx, y1: ty, life: 12, max: 12, col: '150,200,255' }); sfx('zap'); const q = f.sorbs[i]; if (q) q.cd = 40;
