@@ -3,12 +3,11 @@
    → → + K  Shoulder Charge: press ↓ any time from the 2nd frame to the end of the active frames and the charge is CANCELLED:
             the rest of its active + recovery frames are NOT played, he is free to move at once, and for as many frames as were
             left (SC_CANCEL_GUARD_MAX caps it) he guards on his own (any non-grab blow from the front is guarded, walking is fine).
-   ← ← + K  Cyclone Lariat: invincible (no damage at all) for as long as he is in the air. */
+   (the Cyclone Lariat's air invincibility is in js/air-invincible.js) */
 const SC_CANCEL_GUARD_MAX = 60;
 { const base = runMove; runMove = function (f, o, inp) {
   const mv = f && f.state === 'attack' && f.move;
   if (mv && f.key === 'brawler' && inp) {
-    if (mv.id === 'tornado' && f.y > 0) f.invul = Math.max(f.invul || 0, 2); // (in the air: nothing touches him)
     if (mv.id === 'shoulder') {
       if (!inp.down) mv.scReady = true; // (a ↓ that was already held when the charge began is not a cancel)
       if (mv.scReady && inp.down && f.mf >= 2 && f.mf <= mv.startup + mv.active) {
