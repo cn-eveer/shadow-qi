@@ -42,15 +42,15 @@ const F171 = (() => {
       'sp.fPH': { su: 14, rec: 29, blk: -27 }, 'sp.fP': { su: 14, rec: 14, blk: -14 }, 'sp.bPH': { su: 18, rec: 16, blk: -12 }, 'sp.fK': { su: 20, rec: 14, blk: -16 } },
     gunman: {  // Jesse
       'sp.bK': { su: 16, rec: 14, blk: -14, air: true }, 'sp.fPH': { su: 12, rec: 18, blk: -18 }, 'bf.hp': { su: 14, rec: 10, blk: -10 }, 'sp.fKH': { su: 14, rec: 10, blk: -10 } },
-    salary: {  // Tanaka
-      'sp.fP': { su: 10, rec: 16, blk: -14 }, 'sp.fKH': { su: 18, rec: 12, blk: -14 }, 'bf.hk': { blk: -18 }, 'sp.fK': { su: 24, rec: 16, blk: -16 } },
+    salary: {  // Tanaka (1.7.16: the leaps and dashes start up sooner: Smash / Rush Kick / Slide / Dogeza were 25 / 25 / 23 / 21 frames to the hit)
+      'sp.fP': { su: 10, rec: 14, blk: -7 }, 'sp.fKH': { su: 6, rec: 12, blk: -8 }, 'bf.hk': { su: 12, rec: 16, blk: -10 }, 'sp.fK': { su: 12, rec: 14, blk: -8 } },
   };
   // ---- the rest of the techniques, set by the pattern of the ones above: the same command on the other fighters (→→U 16/16/−14 ... →→K 18/12/−14 ... ← ← + J 18/18/−14 ... light projectile 14/0/0 +4,
   //      heavy projectile 18/0/0 +12) and that fighter's own style (Jesse's guns 10–14, Mei's staff 10–14, Lyra's beams 16). Nothing launches from a guard plus: every melee technique ends −8 … −20. Parries and stances keep what they have.
   const T2 = {
     brawler: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 14, rec: 16, blk: -14 }, 'sp.bK': { su: 16, rec: 16, blk: -14 }, 'sp.bKH': { su: 20, rec: 18 } },
     kappa: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fKH': { su: 16, rec: 14, blk: -14 }, 'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
-    salary: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 18, rec: 16, blk: -16 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.hk': { su: 20, rec: 20 } },
+    salary: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 6, rec: 16, blk: -8 }, 'bf.lp': { su: 12, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 14, rec: 0, blk: 0, hit: 12 }, 'bf.hk': { su: 12, rec: 16 } },
     alchemist: { 'sp.fK': { su: 12, rec: 14, blk: -14 }, 'sp.fKH': { su: 18, rec: 14, blk: -12 }, 'sp.fP': { su: 16, rec: 18, blk: -14 }, 'sp.fPH': { su: 16, rec: 16, blk: -16 }, 'sp.bKH': { su: 24, rec: 16, blk: -14 },
       'sp.bP': { su: 14, rec: 16, blk: -12 }, 'sp.bPH': { su: 16, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 10, blk: -10 }, 'bf.hk': { su: 24, rec: 16, blk: -14 }, 'bf.hp': { su: 22, rec: 18, blk: -16 }, 'bf.lk': { su: 14, rec: 16, blk: -14 } },
     staff: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fK': { su: 18, rec: 16, blk: -14 }, 'sp.fKH': { su: 22, rec: 12, blk: -14 }, 'bf.hp': { su: 18, rec: 14, blk: -10 } },

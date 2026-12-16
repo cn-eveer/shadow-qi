@@ -8,3 +8,5 @@
   const mv = f && f.key === 'mirai' && isSpec(f) && f.state === 'attack' && f.move;
   if (mv && f.y > 0 && !mv.super && !mv.parry && !mv.kGrab && !mv.kTackle && !mv.kPower) return (f.armorHits || 0) < 1 && !(f.guardOutT > 0) && f.guard > 0;
   return base.apply(this, arguments); }; }
+/* Mirai's blows wear the guard meter down 40 % less (1.7.16, owner: "make Mirai's attacks cost less guard meter"; same `guardDmgMul` as Mei). */
+CHARS.mirai.guardDmgMul = 0.6;
