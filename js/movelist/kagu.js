@@ -9,7 +9,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Normals armor (v1.7.14).</b> His high and body-height normals (U, I, K) are armored through their active frames: one hit is absorbed (it costs guard meter), and the blow goes on. Low normals have none.</p>
       <p class="note"><b>Armor (v1.7.14).</b> Third Form: Layered Flames has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
-      <p class="note"><b>Tuned (v1.7.16).</b> Normals push the opponent back less; techniques recover 18–22F (was 27–37F) with −6…−14 on guard (was −15…−33), start-up 16F (Ninth Form 20F); every string hit steps her forward about 40 px.</p>
+      <p class="note"><b>Tuned (v1.7.16).</b> Normals push the opponent back less; techniques recover 18–22F (was 27–37F) with −6…−14 on guard (was −15…−33), start-up 16F (Ninth Form 20F); every string hit steps her forward about 40 px. A normal started with the opponent a little out of reach (about 130–250 px away) dashes her in during start-up (up to 110 px), so it still connects on the same frame.</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td>Tip Thrust<small>High. 2 hits. 8F · −6 guarded · 0 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
@@ -63,7 +63,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>通常技のアーマー（v1.7.14）。</b>上段・胴の通常技（U・I・K）は持続フレーム中アーマー付き：1発は受けて技が続く（ガードゲージを使う）。下段の通常技にはない。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Third Form: Layered Flamesは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
-      <p class="note"><b>調整（v1.7.16）。</b> 通常技の押し戻しを弱くした。技の硬直は18〜22F（以前27〜37F）、ガード−6〜−14（以前−15〜−33）、発生は16F（玖ノ型は20F）。連携の各段で約40px前へ踏み込む。</p>
+      <p class="note"><b>調整（v1.7.16）。</b> 通常技の押し戻しを弱くした。技の硬直は18〜22F（以前27〜37F）、ガード−6〜−14（以前−15〜−33）、発生は16F（玖ノ型は20F）。連携の各段で約40px前へ踏み込む。少し遠い相手（約130〜250px）に通常技を出すと、発生中に自動で踏み込んで（最大110px）同じフレームで届く。</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td>切先突き<small>上段。2ヒット。発生8F · ガード時−6 · ヒット時0。</small></td><td class="keys"><kbd>U</kbd></td></tr>
