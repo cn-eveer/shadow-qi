@@ -1683,7 +1683,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Cross of Judgement (2 bars)<small>Six cuts, the last a cross of light that knocks them down. 245 damage (the last counts double); 0.7× inside a combo (about 172). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
-          <tr class="super"><td>Lv3: Sanctuary (3 bars)<small>He plants the sword, wings of light open and a dome swells: eight pulses burn everyone inside, then it bursts. About 395 damage (the last counts double); about 275 inside a combo. His guard meter refills and he mends a little. Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3: Sanctuary (3 bars)<small>He plants the sword, wings of light open and a dome swells: eight pulses burn everyone inside, then it bursts. About 395 damage (the last counts double); about 275 inside a combo. His guard meter refills and every pulse that lands mends him: 35% of the damage it does (about 110 HP for the whole hit, a little on a guard). Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <h3>Strings</h3>
@@ -1745,7 +1745,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。最初の1フレームから技の終わりまでアーマー（1発耐える・無敵ではない）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。駆け寄って掴み、投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2超必殺技：裁きの十字（2ゲージ）<small>六連斬り、最後は光の十字で倒す。245ダメージ（最後は2倍）、コンボ中は0.7倍（約172）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
-          <tr class="super"><td>Lv3超必殺技：聖域（3ゲージ）<small>剣を突き立てると光の翼が開き、ドームが広がる。8回の波動が中の相手を焼き、最後に爆裂。約395ダメージ（最後は2倍）、コンボ中は約275。ガードゲージが回復し体力も少し戻る。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3超必殺技：聖域（3ゲージ）<small>剣を突き立てると光の翼が開き、ドームが広がる。8回の波動が中の相手を焼き、最後に爆裂。約395ダメージ（最後は2倍）、コンボ中は約275。ガードゲージが回復し、当たった波動ごとに与えたダメージの35%だけ体力が戻る（全段ヒットで約110、ガードされても少し）。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <h3>連続技</h3>
@@ -2068,7 +2068,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Briefcase Smash<small>Mid, mid. 18F · −12 guarded · launches. A desperate leap, the briefcase brought down.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Wet Floor Slide<small>Low. 16F planned (lands 12–26F by distance) · −10 guarded · bounces them. He sets down a sign and slips past it, feet first.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Rush Hour Kick<small>Mid. 18F · −10 guarded · knockdown. "I'm late!" A sprint and a flying kick.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr class="super"><td>Angel Possession (1 bar)<small>The little angel rises off his shoulder, grows behind him and steps into him (an instant call, 1 bar; MP 100; 6 s cooldown). For 10 s: his guard meter refills fast, guarding costs half, the damage of the blow that hit him last can be won back (it flows back after a moment; the next hit replaces what was left to recover), he takes 15% less (and deals 10% less) — and his commands change: → → + U Divine Jab, → → + I Halo Fist, → → + J Angel Glide, → → + K Holy Ascension, ← ← + U Blessing, ← ← + I Holy Ward, ← ← + J Heaven’s Gaze; ← ← + K calls the devil instead. His heavy punch is the Holy Palm. (1.7.16, faster: Divine Jab 12F / −8, Halo Fist 16F / −12, Angel Glide 16F / −10, Holy Ascension 16F / −12, Heaven’s Gaze 10F; the dashes still land by about frame 25 from 300 px.)</small></td><td class="cmd">← ← + I</td></tr>
+          <tr class="super"><td>Angel Possession (1 bar)<small>The little angel rises off his shoulder, grows behind him and steps into him (an instant call, 1 bar; MP 100; 6 s cooldown). For 10 s: every blow he lands mends him (+18 HP on a hit, +6 on a guard), his guard meter refills fast, guarding costs half, the damage of the blow that hit him last can be won back (it flows back after a moment; the next hit replaces what was left to recover), he takes 15% less (and deals 10% less) — and his commands change: → → + U Divine Jab, → → + I Halo Fist, → → + J Angel Glide, → → + K Holy Ascension, ← ← + U Blessing, ← ← + I Holy Ward, ← ← + J Heaven’s Gaze; ← ← + K calls the devil instead. His heavy punch is the Holy Palm. (1.7.16, faster: Divine Jab 12F / −8, Halo Fist 16F / −12, Angel Glide 16F / −10, Holy Ascension 16F / −12, Heaven’s Gaze 10F; the dashes still land by about frame 25 from 300 px.)</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>Devil Possession (1 bar)<small>The little devil rises off his shoulder, grows behind him and steps into him (an instant call, 1 bar; MP 100; 6 s cooldown). For 10 s: every blow does 30% more and is 2 frames less punishable on guard, but he takes 15% more — and his commands change: → → + U Beast Lunge, → → + I Savage Maul, → → + J Tail Lash, → → + K Tail Hook, ← ← + U Beckon, ← ← + J Tail Whip, ← ← + K Soul Drain; ← ← + I calls the angel instead. His heavy punch is the Hellclaw. (1.7.16, faster: Beast Lunge 12F / −8, Savage Maul about 23F (a leap) / −12, Tail Lash 12F / −10, Hellfire Geyser 14F / −12.)</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Dogeza Uppercut<span class="tg aa">Anti-air</span><small>High. 18F · −14 guarded · launches. He dashes in bowed low in a full apology... then springs up with an uppercut.</small></td><td class="cmd">← → + K</td></tr>
           <tr class="super"><td>Overtime (power-up, 1 bar)<small>A long, unguarded gathering (56F): a can of coffee, a hit stops it. For 10 s he has a contract with both: the angel mends him (his guard meter refills fast, each guarded hit costs him half as much, and the damage of the blow that hit him last flows back; the next hit replaces it). He is his normal self again (a possession ends the moment it starts, and cannot be called while it lasts) wearing the halo, wings, horns and tail of both. While it lasts ← ← + I is the angel’s Halo Burst (launches) and ← ← + K the devil’s Hell Claw (knocks down): attacks, not possession calls and the devil drives every blow (2 frames less punishable on guard, and all his blows do 1.25× damage; the guard meter is not changed). A halo shows over his head, hellfire at his feet.</small></td><td class="cmd">Punch + Kick</td></tr>
@@ -2135,7 +2135,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>カバン叩き<small>中段（頭上から）。17F・ガード−13・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>濡れた床スライド<small>下段。11F（遠くからは最大25F）・ガード−13・バウンド。看板を置いて、そのまま足から滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>ラッシュアワーキック<small>中段。17F・ガード−13・ダウン。「遅刻だ！」全力疾走からの飛び蹴り。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr class="super"><td>天使憑依（1ゲージ）<small>肩の小さな天使が舞い上がり、背後で大きくなって彼に入り込む（ほぼ即時の呼び出し、1ゲージ、MP100、クールダウン6秒）。10秒間：ガードゲージが素早く回復し、ガードで減る量は半分、最後に受けた攻撃のダメージは取り戻せる（少しして戻ってくる。次に被弾すると、残りは最新の一撃の分に置き換わる）。受けるダメージが15%減る（与えるダメージも10%減）。さらに技が入れ替わる：→→+U 神聖ジャブ、→→+I 光輪拳、→→+J 天使の滑空、→→+K 聖なる上昇、←←+U 祝福、←←+I 聖なる結界、←←+J 天の眼差し。←←+Kで代わりに悪魔を呼ぶ。強パンチは聖掌。（1.7.16で高速化：神聖ジャブ12F／−8、輪拳16F／−12、滑空16F／−10、聖なる昇天16F／−12、天の眼差し10F。）</small></td><td class="cmd">← ← + I</td></tr>
+          <tr class="super"><td>天使憑依（1ゲージ）<small>肩の小さな天使が舞い上がり、背後で大きくなって彼に入り込む（ほぼ即時の呼び出し、1ゲージ、MP100、クールダウン6秒）。10秒間：技を当てるたび体力が回復（ヒット+18、ガードされても+6）、ガードゲージが素早く回復し、ガードで減る量は半分、最後に受けた攻撃のダメージは取り戻せる（少しして戻ってくる。次に被弾すると、残りは最新の一撃の分に置き換わる）。受けるダメージが15%減る（与えるダメージも10%減）。さらに技が入れ替わる：→→+U 神聖ジャブ、→→+I 光輪拳、→→+J 天使の滑空、→→+K 聖なる上昇、←←+U 祝福、←←+I 聖なる結界、←←+J 天の眼差し。←←+Kで代わりに悪魔を呼ぶ。強パンチは聖掌。（1.7.16で高速化：神聖ジャブ12F／−8、輪拳16F／−12、滑空16F／−10、聖なる昇天16F／−12、天の眼差し10F。）</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>悪魔憑依（1ゲージ）<small>肩の小さな悪魔が舞い上がり、背後で大きくなって彼に入り込む（ほぼ即時の呼び出し、1ゲージ、MP100、クールダウン6秒）。10秒間：攻撃のダメージが30%増え、ガードされても2フレ有利になるが、受けるダメージが15%増える。さらに技が入れ替わる：→→+U 獣の突進、→→+I 蛮爪、→→+J 尾の連打、→→+K 尾の鉤打ち、←←+U 手招き、←←+J 尾の鞭、←←+K 魂吸い。←←+Iで代わりに天使を呼ぶ。強パンチは地獄爪。（1.7.16で高速化：獣の飛びかかり12F／−8、噛み裂き約23F（跳躍）／−12、尾ムチ12F／−10、業火の噴出14F／−12。）</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>土下座アッパー<span class="tg aa">対空</span><small>上段。18F・ガード−14・打ち上げ。深々と頭を下げたまま駆け寄り…跳ね起きてアッパー。</small></td><td class="cmd">← → + K</td></tr>
           <tr class="super"><td>残業（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）：缶コーヒーをあおる。10秒間、二人と契約する：天使が彼を癒し（ガードゲージが素早く回復、ガードの消耗は半分、最後に受けた攻撃のダメージが戻ってくる。次の被弾で最新の分に置き換わる）。通常の姿に戻り（憑依は強制終了、継続中は呼べない）、天使と悪魔の輪・翼・角・尻尾を両方まとう。継続中は←←+Iが天使の光輪破（打ち上げ）、←←+Kが悪魔の地獄爪（ダウン）になり、憑依ではなく攻撃として使える、悪魔が全ての攻撃を後押しする（技はガードされても2フレーム軽くなり、全ての攻撃が1.25倍のダメージ。ガードゲージは変わらない）。頭上に光の輪、足元に地獄の炎。</small></td><td class="cmd">パンチ + キック</td></tr>
@@ -20554,9 +20554,8 @@ const alDome = f => { const mv = f.move, last = mv.startup + mv.active, k = Math
     mv.drawFX = (f2) => { if (f2.mf > 10) alDome(f2); };
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); f2.vx = 0; if (mf === 3) sfx('charge');
       if (mf === S0 - 1) { sfx('super'); cracks(f2.x + f2.facing * 30); game.shake = Math.max(game.shake, 6); }
-      f2.guard = Math.min(100, f2.guard + 1.5); // (the light mends his guard; each pulse that lands mends his wounds a little — below)
+      f2.guard = Math.min(100, f2.guard + 1.5); // (the light mends his guard; each pulse that lands mends his wounds: AL_SANC_HEAL below)
       let k = -1; for (let i = 0; i < H.length; i++) if (mf === H[i].su - 1) k = i;
-      if (k >= 0 && f2.hitConnected && f2.lastResult === 'hit') f2.hp = Math.min(1000, f2.hp + 4);
       if (k >= 0) { const last = k === H.length - 1; sfx(last ? 'hitH' : 'orb'); parts.push({ type: 'ering', x: f2.x, y: GROUND - 6, r: 20, vr: last ? 16 : 11, life: last ? 20 : 14, max: last ? 20 : 14, col: '190,225,255' }); if (last) game.shake = Math.max(game.shake, 9); } }; }
   return mv; }; }
 JA_SUPER['CROSS OF JUDGEMENT'] = '裁きの十字'; JA_SUPER['OATH OF LIGHT'] = '光の誓い';
@@ -20700,6 +20699,14 @@ Object.assign(JA_DEMO, {
 // the Aegis ends when Aldric lands a hit of his own (a blow that is guarded doesn't count): he can't fight from inside it
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments);
   if (r === 'hit' && a && a.key === 'paladin' && isSpec(a) && a.aegisT > 0 && !(h && h.orbRay)) { a.aegisT = 0; aegisSpent(a); popText(a.x, GROUND - a.y - 190, L('AEGIS ENDS', 'イージス解除'), '190,225,255'); }
+  return r; }; }
+
+// ---------- Sanctuary heals properly (1.7.16, owner): every pulse that lands gives back a share of the damage it did (the old +4 only counted when the previous pulse had hit: about 32 in all) ----------
+const AL_SANC_HEAL = { hit: 0.35, block: 0.12 }; // (of the damage dealt: a full 9-pulse hit mends about 110, a guarded one a little)
+{ const base = applyHit; applyHit = function (a, d, h) {
+  const mv = a && a.key === 'paladin' && a.state === 'attack' && a.move, san = !!(mv && mv.super && /Sanctuary/.test(mv.label || '')), hp0 = d ? d.hp : 0;
+  const r = base.apply(this, arguments);
+  if (san && d && (r === 'hit' || r === 'block') && a.hp > 0) { const dealt = hp0 - d.hp, k = AL_SANC_HEAL[r]; if (dealt > 0 && k) { a.hp = Math.min(1000, a.hp + dealt * k); a.healT = 40; } }
   return r; }; }
 
 </script>
@@ -22233,7 +22240,7 @@ Object.assign(JA_DEMO, {
 // ---------- the angel and the devil: ← ← + U calls the angel, ← ← + J the devil (1 bar each, 10 s, one at a time) ----------
 // Angel: his guard meter refills (0.3 a frame), guarding costs him half, the damage of the last blow that hit him flows back (recoverable damage, below), he takes 15% less (damage dealt: normal).
 // Devil: every blow does 20% more and is 2 frames less punishable on guard, but he takes 15% more.
-const TA_MODE = { t: 600, cost: 100, aRefill: 0.3, aGuard: 0.5, aHeal: 0, aDealt: 1, aTaken: 0.85, dDealt: 1.2, dTaken: 1.15, dAdv: 2, nDealt: 0.8 }; // (1.7.2: his own form deals 80%, the angel normal damage, the devil 120%)
+const TA_MODE = { t: 600, cost: 100, aRefill: 0.3, aGuard: 0.5, aHealHit: 18, aHealGuard: 6, aDealt: 1, aTaken: 0.85, dDealt: 1.2, dTaken: 1.15, dAdv: 2, nDealt: 0.8 }; // (1.7.2: his own form deals 80%, the angel normal damage, the devil 120%)
 // (the call is the old possession itself: the little spirit rises off his shoulder, grows behind him into its full form and steps into him — the moves 'smAngel' and 'smDevil'; when it
 //  merges, startPossession is intercepted below: instead of the old angel / devil form, he stays himself with this mode's rules and the possessed look)
 const TA_LOOK = {};
@@ -22308,7 +22315,7 @@ function taStartMode(f, kind) { f.taMode = kind; f.taModeT = TA_MODE.t; f.ch = t
   const mv = a && a.key === 'salary' && a.taMode && a.state === 'attack' && a.move;
   if (mv && a.taMode === 'devil' && !mv.taDev && mv.blockAdv != null && mv.blockAdv < 0) { mv.taDev = true; mv.blockAdv = mv.advBlock = Math.min(0, mv.blockAdv + TA_MODE.dAdv); }
   const r = base.apply(this, arguments);
-  if (mv && a.taMode === 'angel' && r === 'hit' && !mv.super && a.hp > 0 && a.hp < 1000 && !(h && h.noDmg)) { a.hp = Math.min(1000, a.hp + TA_MODE.aHeal); a.healT = 40; }
+  if (mv && a.taMode === 'angel' && (r === 'hit' || r === 'block') && !mv.super && a.hp > 0 && a.hp < 1000 && !(h && h.noDmg)) { a.hp = Math.min(1000, a.hp + (r === 'hit' ? TA_MODE.aHealHit : TA_MODE.aHealGuard)); a.healT = 40; popText(a.x, GROUND - a.y - 210, '+' + (r === 'hit' ? TA_MODE.aHealHit : TA_MODE.aHealGuard), '170,255,190'); } // (1.7.16, owner: the angel mends him with every blow: a small heal on a guard, a larger one on a hit)
   return r; }; }
 
 // ---------- possession, remade: instant, one spirit at a time, a cooldown, and the combo's lift and bounce count starting again ----------
@@ -26991,6 +26998,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'カッパ：←←＋Iの甲羅スピンダッシュが相手に向かって飛び込むように（射程が大きく伸びた）。',
       'カッパ：水鉄砲（→→＋I）は発生を遅く（17F→28F）、硬直を短く（32F→20F、ガード−32→−20）。',
       'U→Iの連携技を全キャラで廃止（Uの直後にIを押しても連携にならない）。つながっていたコンボ見本5個も削除。',
+      'タナカ：天使憑依中は技を当てるたびに体力が回復（ヒット+18、ガードされても+6）。',
+      'アルドリック：Lv3「聖域」の回復を強化。当たった波動ごとにダメージの35％を回復（全段で約110）。',
       'カグラ：通常技の押し戻しを弱く。技は発生16F・硬直を短く（18〜22F）・ガードの不利を小さく（−6〜−14）。連携の各段で少し前へ踏み込む。',
       'タナカ：3つのモードで速さを変更。通常は発生15〜18F、天使は発生が遅い（18〜24F）かわり硬直が短く反撃されにくい、悪魔は発生が速い（12〜18F）かわり硬直が長く反撃されやすい。技表も更新。',
       'タナカ：Uのあと← → + Kで技が途中で出てしまうのを修正（通常技の硬直を終えてから出る）。',

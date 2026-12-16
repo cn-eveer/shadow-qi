@@ -570,7 +570,7 @@ Object.assign(JA_DEMO, {
 // ---------- the angel and the devil: ← ← + U calls the angel, ← ← + J the devil (1 bar each, 10 s, one at a time) ----------
 // Angel: his guard meter refills (0.3 a frame), guarding costs him half, the damage of the last blow that hit him flows back (recoverable damage, below), he takes 15% less (damage dealt: normal).
 // Devil: every blow does 20% more and is 2 frames less punishable on guard, but he takes 15% more.
-const TA_MODE = { t: 600, cost: 100, aRefill: 0.3, aGuard: 0.5, aHeal: 0, aDealt: 1, aTaken: 0.85, dDealt: 1.2, dTaken: 1.15, dAdv: 2, nDealt: 0.8 }; // (1.7.2: his own form deals 80%, the angel normal damage, the devil 120%)
+const TA_MODE = { t: 600, cost: 100, aRefill: 0.3, aGuard: 0.5, aHealHit: 18, aHealGuard: 6, aDealt: 1, aTaken: 0.85, dDealt: 1.2, dTaken: 1.15, dAdv: 2, nDealt: 0.8 }; // (1.7.2: his own form deals 80%, the angel normal damage, the devil 120%)
 // (the call is the old possession itself: the little spirit rises off his shoulder, grows behind him into its full form and steps into him — the moves 'smAngel' and 'smDevil'; when it
 //  merges, startPossession is intercepted below: instead of the old angel / devil form, he stays himself with this mode's rules and the possessed look)
 const TA_LOOK = {};
@@ -645,7 +645,7 @@ function taStartMode(f, kind) { f.taMode = kind; f.taModeT = TA_MODE.t; f.ch = t
   const mv = a && a.key === 'salary' && a.taMode && a.state === 'attack' && a.move;
   if (mv && a.taMode === 'devil' && !mv.taDev && mv.blockAdv != null && mv.blockAdv < 0) { mv.taDev = true; mv.blockAdv = mv.advBlock = Math.min(0, mv.blockAdv + TA_MODE.dAdv); }
   const r = base.apply(this, arguments);
-  if (mv && a.taMode === 'angel' && r === 'hit' && !mv.super && a.hp > 0 && a.hp < 1000 && !(h && h.noDmg)) { a.hp = Math.min(1000, a.hp + TA_MODE.aHeal); a.healT = 40; }
+  if (mv && a.taMode === 'angel' && (r === 'hit' || r === 'block') && !mv.super && a.hp > 0 && a.hp < 1000 && !(h && h.noDmg)) { a.hp = Math.min(1000, a.hp + (r === 'hit' ? TA_MODE.aHealHit : TA_MODE.aHealGuard)); a.healT = 40; popText(a.x, GROUND - a.y - 210, '+' + (r === 'hit' ? TA_MODE.aHealHit : TA_MODE.aHealGuard), '170,255,190'); } // (1.7.16, owner: the angel mends him with every blow: a small heal on a guard, a larger one on a hit)
   return r; }; }
 
 // ---------- possession, remade: instant, one spirit at a time, a cooldown, and the combo's lift and bounce count starting again ----------
