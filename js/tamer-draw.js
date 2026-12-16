@@ -72,7 +72,7 @@ function urSoraBox(f, S) { const s = f.ch.scale || 0.84, id = S ? S.id : '', lb 
   else if (id === 'urHawk') { x = (50 + q * (EX - 50)) * s; y = s * (hu + 40 - q * 90); }
   else if (id === 'urSpin') { const a = k * 5.2; x = (Math.cos(a) * 70 + 30) * s; y = s * (hu + 40 + Math.sin(a) * 34); }
   else { x = (-120 + q * (EX + 120)) * s; y = (300 - q * 190 + (d > 0 ? Math.min(50, d * 5) : 0)) * s; }
-  return [Math.round(x - 44), Math.round(x + 56), Math.max(0, Math.round(y - 38)), Math.round(y + 38)]; }   // (wings spread: wider than he looks folded)
+  return [Math.round(x - 36), Math.round(x + 46), Math.max(0, Math.round(y - 32)), Math.round(y + 32)]; }   // (wings spread: wider than he looks folded)
 function urBoxOf(f, label, hitIdx) { // the box of the blow being struck now, by who strikes
   const S = urFriendStage(f), who = urWho(label, f.move); if (who === 'tiger') return null;
   if (who === 'don') return urDonBox(f, S, label); if (who === 'sora' && S && /^eagle/.test(S.kind) && S.id) return urSoraBox(f, S); return urSpearBox(f, label); }

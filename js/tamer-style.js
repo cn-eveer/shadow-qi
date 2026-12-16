@@ -76,7 +76,7 @@ WIN.tamer = {
 };
 
 /* ---- the mammoth is his body: Don's body and head are hurt boxes and collision boxes (nobody walks into the head), and the rider's own parts sit where he is drawn (carried 45 px up on Don's back) ---- */
-const UR_RIDE_PX = 54, UR_MOUNT = [[-85, 32, 118], [22, 98, 128]]; // (the mammoth's body and head/trunk: x range from his hip, height — in the fighter's own units)
+const UR_RIDE_PX = 54, UR_MOUNT = [[-80, 30, 104], [24, 90, 112]]; /* (1.7.14 owner: 'too big' — trimmed to the mammoth's drawn body, was [-85,32,118] and [22,98,128]) */ // (the mammoth's body and head/trunk: x range from his hip, height — in the fighter's own units)
 const urMounted = f => f && f.key === 'tamer' && f.y <= 6 && !['hit', 'hitstun', 'stun', 'stunned', 'slashed', 'gbreak', 'recover', 'knock', 'down', 'getup', 'roll', 'broll', 'ko'].includes(f.state);
 { const base = lbBody; lbBody = function (f) {
   const out = base.apply(this, arguments); if (!urMounted(f)) return out;
@@ -87,7 +87,7 @@ const urMounted = f => f && f.key === 'tamer' && f.y <= 6 && !['hit', 'hitstun',
 }; }
 { const base = hurtbox; hurtbox = function (d) { const hb = base.apply(this, arguments); if (!hb || !urMounted(d)) return hb;
   const s = d.ch.scale || 1, dir = d.facing * (typeof tailSxOf === 'function' && tailSxOf(d) < 0 ? -1 : 1), cx = d.x + (d.animDX || 0), xs = UR_MOUNT.flatMap(m => [cx + dir * s * m[0], cx + dir * s * (m[1] + (m[0] > 0 ? 34 : 0))]);
-  return { ...hb, x0: Math.min(hb.x0, ...xs), x1: Math.max(hb.x1, ...xs), y0: Math.min(hb.y0, d.y), y1: Math.max(hb.y1, d.y + (UR_RIDE_PX + 100) * s) }; }; }
+  return { ...hb, x0: Math.min(hb.x0, ...xs), x1: Math.max(hb.x1, ...xs), y0: Math.min(hb.y0, d.y), y1: Math.max(hb.y1, d.y + (UR_RIDE_PX + 92) * s) }; }; }
 
 /* ---- balance: the mammoth makes him a big target (hurt boxes cover Don's whole body), so he starts each round with extra green health on top of the normal bar: it is taken first, and once it is gone he is the same as everyone ---- */
 const UR_GREEN = 200;
@@ -97,7 +97,7 @@ const UR_GREEN = 200;
 { const base = step; step = function () { const r = base.apply(this, arguments);
   try { for (const f of (typeof fighters !== 'undefined' ? fighters : [])) { if (!f || f.key !== 'tamer') continue;
     if (f.state === 'attack' && f.move && !f.move.super && typeof urBoxOf === 'function') { const mv = f.move, su = Math.max(1, mv.startup || 10);   // each blow's box follows who strikes (the spear's leaf, Don's tusks, Sora, Garu): see urBoxOf in tamer-draw.js
-      const tigerBox = (mode, i) => { const tg = urTiger(f, mode, (f.mf + 1) / su, f.mf + 1 - su), b = tg.box; return i && mode === 'pounce' ? [b[0], b[1], 0, 190] : b; };
+      const tigerBox = (mode, i) => { const tg = urTiger(f, mode, (f.mf + 1) / su, f.mf + 1 - su), b = tg.box; return i && mode === 'pounce' ? [b[0], b[1], 0, 100] : b; }; // (the second pounce hit reaches up only as far as a juggled target: was a 190 px column)
       const modeOf = lb => { const m0 = urTigerMode(mv); if (m0) return m0; return /Pounce/.test(lb) ? 'pounce' : /Rake/.test(lb) ? 'rake' : /Bite/.test(lb) || mv.crouch ? 'bite' : 'swipe'; };
       if (mv.kHits) mv.kHits.forEach((h, i) => { const lb = h.l || mv.label || '', b = urWho(lb, mv) === 'tiger' ? tigerBox(modeOf(lb), i) : urBoxOf(f, lb, i); if (b) h.a = b; });
       else if (mv.hitbox) { const lb = mv.label || '', b = urWho(lb, mv) === 'tiger' ? tigerBox(modeOf(lb), 0) : urBoxOf(f, lb, 0); if (b) mv.hitbox = [b[0] - 14, b[1] - 14, b[2], b[3]]; } }
