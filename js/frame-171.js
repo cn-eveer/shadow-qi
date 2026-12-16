@@ -39,7 +39,7 @@ const F171 = (() => {
     paladin: { // Aldric
       'sp.fP': { su: 16, rec: 16, blk: -14 }, 'sp.fPH': { blk: -18 }, 'sp.fK': { su: 24, rec: 18, blk: -18 } },
     kappa: {
-      'sp.fPH': { su: 14, rec: 16, blk: -16 }, 'sp.fP': { su: 14, rec: 14, blk: -14 }, 'sp.bPH': { su: 18, rec: 16, blk: -12 }, 'sp.fK': { su: 20, rec: 14, blk: -16 } },
+      'sp.fPH': { su: 14, rec: 29, blk: -27 }, 'sp.fP': { su: 14, rec: 14, blk: -14 }, 'sp.bPH': { su: 18, rec: 16, blk: -12 }, 'sp.fK': { su: 20, rec: 14, blk: -16 } },
     gunman: {  // Jesse
       'sp.bK': { su: 16, rec: 14, blk: -14, air: true }, 'sp.fPH': { su: 12, rec: 18, blk: -18 }, 'bf.hp': { su: 14, rec: 10, blk: -10 }, 'sp.fKH': { su: 14, rec: 10, blk: -10 } },
     salary: {  // Tanaka
@@ -49,7 +49,7 @@ const F171 = (() => {
   //      heavy projectile 18/0/0 +12) and that fighter's own style (Jesse's guns 10–14, Mei's staff 10–14, Lyra's beams 16). Nothing launches from a guard plus: every melee technique ends −8 … −20. Parries and stances keep what they have.
   const T2 = {
     brawler: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 14, rec: 16, blk: -14 }, 'sp.bK': { su: 16, rec: 16, blk: -14 }, 'sp.bKH': { su: 20, rec: 18 } },
-    kappa: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fKH': { su: 22, rec: 14, blk: -14 }, 'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
+    kappa: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fKH': { su: 16, rec: 14, blk: -14 }, 'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
     salary: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 18, rec: 16, blk: -16 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.hk': { su: 20, rec: 20 } },
     alchemist: { 'sp.fK': { su: 12, rec: 14, blk: -14 }, 'sp.fKH': { su: 18, rec: 14, blk: -12 }, 'sp.fP': { su: 16, rec: 18, blk: -14 }, 'sp.fPH': { su: 16, rec: 16, blk: -16 }, 'sp.bKH': { su: 24, rec: 16, blk: -14 },
       'sp.bP': { su: 14, rec: 16, blk: -12 }, 'sp.bPH': { su: 16, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 10, blk: -10 }, 'bf.hk': { su: 24, rec: 16, blk: -14 }, 'bf.hp': { su: 22, rec: 18, blk: -16 }, 'bf.lk': { su: 14, rec: 16, blk: -14 } },

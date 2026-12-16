@@ -5,8 +5,8 @@
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card brawler" data-tab="brawler" data-lang="en">
       <h2>TETSU<span>Qi Brawler</span></h2>
-      <p class="blurb">A Bajiquan qi master: every strike stamps down into a wide horse stance. Strong, plus-on-guard normals, armored charges (Qi Drive Palm, Shoulder Charge, Cyclone Lariat), qi blasts from afar and an armored Rising Fist against jump-ins.</p>
-      <p class="note"><b>Armor (v1.7.14).</b> Rising Fist, Qi Drive Palm and Shoulder Charge have armor from frame 4–6 to the end of their active frames: each absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
+      <p class="blurb">A Bajiquan qi master: every strike stamps down into a wide horse stance. Strong, plus-on-guard normals, armored charges (Qi Drive Palm, Shoulder Charge), an invincible Cyclone Lariat in the air, and qi blasts from afar.</p>
+      <p class="note"><b>Armor (v1.7.14).</b> Qi Drive Palm and Shoulder Charge have armor from frame 6 to the end of their active frames: each absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
         <tbody>
@@ -16,7 +16,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Axe Kick<small>Mid. 7F · −8 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Low Jab<small>Low. 7F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Low Kick<small>Low. 8F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Fist<small>High. 11F · −16 guarded · launches. Armor from the first frame through the hit (not against strong blows, except air attacks and mids from above).</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Rising Fist<small>High. 11F · −16 guarded · launches. No armor.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Qi Sweep<small>Low. 7F · −16 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Jab<small>Mid. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Kick<small>Mid. 9F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
@@ -68,7 +68,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card brawler" data-tab="brawler" data-lang="ja" hidden>
       <h2>テツ<span>気の拳士</span></h2>
       <p class="blurb">八極拳の気功使い。震脚で踏み込んで打つ。ガードされても有利な通常技、アーマー付きの突進（気功ドライブ掌・鉄山靠・旋風ラリアット）、遠くからの気弾、飛び込みにはアーマー付きの昇拳。</p>
-      <p class="note"><b>アーマー（v1.7.14）。</b>Rising Fist, Qi Drive Palm and Shoulder Chargeは4–6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
+      <p class="note"><b>アーマー（v1.7.14）。</b>Qi Drive PalmとShoulder Chargeは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
         <tbody>
@@ -78,7 +78,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>踵落とし<small>中段。7F・ガード−8・ヒット+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>下段突き<small>下段。7F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>下段蹴り<small>下段。8F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>昇拳<small>上段。11F・ガード−16・ヒット：打ち上げ。 1フレ目から当たるまでアーマー（強い攻撃では止まるが、空中攻撃と中段では止まらない）。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>昇拳<small>上段。11F・ガード−16・ヒット：打ち上げ。 アーマーなし。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>気払い<small>下段。7F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中弱パンチ<small>中段。8F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で U</td></tr>
           <tr><td>空中弱キック<small>中段。9F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>

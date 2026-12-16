@@ -42,24 +42,58 @@ function armorPuff(f, x, y, big, burst) {
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments);
   if (r === 'armor' && d && ARMOR_FX[d.key]) { const fx = ARMOR_FX[d.key]; armorPuff(d, d.x + d.facing * 26 * d.ch.scale, GROUND - d.y - 85 * d.ch.scale, true, true); parts.push({ type: 'ering', x: d.x, y: GROUND - d.y - 85 * d.ch.scale, r: 14, vr: 10, life: 14, max: 14, col: fx.col2 }); game.shake = Math.max(game.shake, 3); }
   return r; }; }
-// INVINCIBLE (no damage at all) must read differently from armor: armor = the fighter's own colour glow + a coloured shield arc + coloured particles;
-// invincible = a pale, see-through white ghost that flickers, with a trailing ghost behind and a turning dashed white ring (the same for everybody).
+// INVINCIBLE (no damage at all) must read differently from armor: armor = the fighter's own SATURATED colour glow + a coloured shield arc;
+// invincible = a pale, see-through white ghost that flickers, plus a motif of the fighter's own (INV_FX): shadow clones, cloud and stars, qi whirl, crystals, halo, bubbles...
+const INV_FX = { // trail = ghost copies behind him; motif = what moves around him; col = the pale tint of the motif
+  ninja:     { trail: 3, motif: 'smoke',  col: '215,195,255' },
+  brawler:   { trail: 0, motif: 'whirl',  col: '255,240,200' },
+  staff:     { trail: 1, motif: 'stars',  col: '255,250,215' },
+  psychic:   { trail: 0, motif: 'gems',   col: '235,225,255' },
+  paladin:   { trail: 0, motif: 'halo',   col: '235,245,255' },
+  kappa:     { trail: 0, motif: 'bubbles',col: '215,255,250' },
+  gunman:    { trail: 2, motif: 'dust',   col: '255,240,215' },
+  salary:    { trail: 0, motif: 'cards',  col: '235,240,250' },
+  alchemist: { trail: 0, motif: 'rune',   col: '255,240,215' },
+  kagu:      { trail: 1, motif: 'embers', col: '255,235,210' },
+  mirai:     { trail: 0, motif: 'hexes',  col: '215,250,255' },
+  tamer:     { trail: 0, motif: 'leaves', col: '230,255,225' },
+  miles:     { trail: 3, motif: 'speed',  col: '245,255,215' },
+};
 const invLive = f => !!f && f.state === 'attack' && !f.hidden && !!f.move && (f.airInvOn || f.invul > 0);
+function invMotif(f, X, Y, s, fx) { // drawn over the fighter, additive light
+  const cx = X, cy = Y - 80 * s, T = globalT, col = fx.col; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 2;
+  const orbit = (n, rx, ry, spd, draw) => { for (let i = 0; i < n; i++) { const an = T * spd + i * Math.PI * 2 / n, x = cx + Math.cos(an) * rx * s, y = cy + Math.sin(an) * ry * s; ctx.save(); ctx.translate(x, y); draw(an, Math.sin(an) > 0 ? 1 : 0.55); ctx.restore(); } };
+  switch (fx.motif) {
+    case 'whirl': for (let k = 0; k < 2; k++) { const w = Math.abs(Math.cos(T * 0.09 + k * 1.4)); ctx.strokeStyle = `rgba(${col},${0.55 - k * 0.15})`; ctx.beginPath(); ctx.ellipse(cx, cy + (k ? 34 : -34) * s, (30 + w * 34) * s, 9 * s, 0, 0, Math.PI * 2); ctx.stroke(); } break;
+    case 'stars': orbit(4, 50, 78, 0.06, (an, a) => { ctx.fillStyle = `rgba(${col},${a})`; ctx.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 3 : 10, t = i * Math.PI / 4; i ? ctx.lineTo(Math.cos(t) * r, Math.sin(t) * r) : ctx.moveTo(r, 0); } ctx.closePath(); ctx.fill(); }); break;
+    case 'gems': orbit(5, 52, 82, 0.07, (an, a) => { ctx.rotate(an); ctx.strokeStyle = `rgba(${col},${a})`; ctx.fillStyle = `rgba(${col},${a * 0.35})`; ctx.beginPath(); ctx.moveTo(0, -9); ctx.lineTo(6, 0); ctx.lineTo(0, 9); ctx.lineTo(-6, 0); ctx.closePath(); ctx.fill(); ctx.stroke(); }); break;
+    case 'halo': { const pulse = 0.6 + 0.3 * Math.sin(T * 0.2); ctx.strokeStyle = `rgba(${col},${pulse})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(cx, Y - 178 * s, 26 * s, 8 * s, 0, 0, Math.PI * 2); ctx.stroke(); for (let i = -2; i <= 2; i++) { ctx.strokeStyle = `rgba(${col},${0.25 * pulse})`; ctx.beginPath(); ctx.moveTo(cx + i * 14 * s, Y - 170 * s); ctx.lineTo(cx + i * 30 * s, Y - 20 * s); ctx.stroke(); } break; }
+    case 'bubbles': orbit(6, 46, 84, 0.04, (an, a) => { const r = 4 + 3 * Math.abs(Math.sin(an * 2 + 1)); ctx.strokeStyle = `rgba(${col},${a})`; ctx.fillStyle = `rgba(${col},${a * 0.2})`; ctx.beginPath(); ctx.arc(0, -((T * 0.8) % 20), r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }); break;
+    case 'cards': orbit(4, 52, 80, 0.08, (an, a) => { ctx.rotate(an * 2); ctx.fillStyle = `rgba(${col},${a * 0.7})`; ctx.fillRect(-6, -8, 12, 16); ctx.fillStyle = `rgba(160,175,205,${a * 0.6})`; ctx.fillRect(-4, -5, 8, 2); }); break;
+    case 'rune': { ctx.strokeStyle = `rgba(${col},0.7)`; ctx.beginPath(); ctx.ellipse(X, Y - 2, 52 * s, 13 * s, 0, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.ellipse(X, Y - 2, 36 * s, 9 * s, 0, 0, Math.PI * 2); ctx.stroke(); for (let i = 0; i < 8; i++) { const an = T * 0.05 + i * Math.PI / 4, c = Math.cos(an), n = Math.sin(an); ctx.beginPath(); ctx.moveTo(X + c * 36 * s, Y - 2 + n * 9 * s); ctx.lineTo(X + c * 52 * s, Y - 2 + n * 13 * s); ctx.stroke(); } break; }
+    case 'embers': orbit(6, 44, 86, 0.05, (an, a) => { ctx.fillStyle = `rgba(${col},${a})`; ctx.beginPath(); ctx.moveTo(0, -9); ctx.quadraticCurveTo(5, 0, 0, 5); ctx.quadraticCurveTo(-5, 0, 0, -9); ctx.fill(); }); break;
+    case 'hexes': { ctx.strokeStyle = `rgba(${col},0.7)`; for (let k = 0; k < 2; k++) { ctx.beginPath(); for (let i = 0; i <= 6; i++) { const an = T * (k ? -0.03 : 0.03) + i * Math.PI / 3, x = cx + Math.cos(an) * (58 - k * 14) * s, y = cy + Math.sin(an) * (84 - k * 20) * s; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); } break; }
+    case 'leaves': orbit(5, 48, 82, 0.07, (an, a) => { ctx.rotate(an * 1.5); ctx.fillStyle = `rgba(${col},${a * 0.85})`; ctx.beginPath(); ctx.ellipse(0, 0, 8, 3.5, 0, 0, Math.PI * 2); ctx.fill(); }); break;
+    case 'speed': for (let i = 0; i < 6; i++) { const y = Y - (14 + ((i * 41 + game.frame * 7) % 150)) * s, x0 = X - f.facing * (30 + ((i * 29 + game.frame * 9) % 40)) * s; ctx.strokeStyle = `rgba(${col},0.55)`; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 - f.facing * (40 + i * 8) * s, y); ctx.stroke(); } break;
+    case 'dust': orbit(7, 42, 80, 0.12, (an, a) => { ctx.fillStyle = `rgba(${col},${a * 0.8})`; ctx.fillRect(-1.5, -1.5, 3, 3); }); break;
+    default: break; // ('smoke': the shadow clones are the trail, below)
+  }
+  ctx.restore();
+}
 { const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
-  if (invLive(f)) { if (!f.move.invShown) { f.move.invShown = true; popText(f.x, GROUND - f.y - 200, L('INVINCIBLE', '無敵'), '235,250,255'); }
-    if (game.frame % 3 === 0) parts.push({ type: 'ring', x: f.x, y: GROUND - f.y - 80 * f.ch.scale, r: 10, vr: 5, life: 12, max: 12, col: '235,250,255' }); }
+  if (invLive(f)) { const fx = INV_FX[f.key] || INV_FX.ninja; if (!f.move.invShown) { f.move.invShown = true; popText(f.x, GROUND - f.y - 200, L('INVINCIBLE', '無敵'), '235,250,255'); }
+    if (game.frame % 3 === 0) { const x = f.x + rnd(-24, 24) * f.ch.scale, y = GROUND - f.y - rnd(20, 150) * f.ch.scale;
+      if (fx.motif === 'smoke') parts.push({ type: 'aura', x, y, vx: -f.facing * 1.5, vy: -0.6, life: 20, max: 20, r: rnd(5, 9), col: '190,170,235' });
+      else if (fx.motif === 'stars') parts.push({ type: 'aura', x, y: GROUND - f.y - rnd(0, 30), vx: 0, vy: 0.4, life: 22, max: 22, r: rnd(8, 13), col: '255,255,240' }); // (a puff of cloud)
+      else if (fx.motif === 'whirl') parts.push({ type: 'speed', x, y, vx: -f.facing * rnd(3, 7), vy: rnd(-1, 1), life: 8, max: 8, col: '255,240,200' });
+      else parts.push({ type: 'spark', x, y, vx: rnd(-1, 1), vy: -rnd(0.5, 2), life: 14, max: 14, col: fx.col }); } }
   return r; }; }
 { const base = drawFighter; drawFighter = function (f) {
-  if (invLive(f)) { const s = f.ch.scale, X = f.x + (f.animDX || 0), Y = GROUND - f.y, fl = globalT % 6 < 3 ? 0.55 : 0.3;
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    drawBody(f.key, f.pose, X - f.facing * 14 * s, Y + 3, f.facing, f.hipUp, { scale: s, tint: glowTint('200,235,255'), alpha: 0.22 }); // (the ghost behind)
-    drawBody(f.key, f.pose, X - f.facing * 28 * s, Y + 6, f.facing, f.hipUp, { scale: s, tint: glowTint('200,235,255'), alpha: 0.12 });
-    ctx.restore();
+  if (invLive(f)) { const fx = INV_FX[f.key] || INV_FX.ninja, s = f.ch.scale, X = f.x + (f.animDX || 0), Y = GROUND - f.y, fl = globalT % 8 < 4 ? 0.5 : 0.28;
+    if (fx.trail) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let k = fx.trail; k >= 1; k--) drawBody(f.key, f.pose, X - f.facing * k * 16 * s, Y + k * 2, f.facing, f.hipUp, { scale: s, tint: glowTint(fx.col), alpha: 0.2 - k * 0.04 }); ctx.restore(); } // (ghost copies behind)
     const r = base.apply(this, arguments);
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    drawBody(f.key, f.pose, X, Y, f.facing, f.hipUp, { scale: s, tint: glowTint('235,250,255'), alpha: fl }); // (a white flicker laid over him)
-    ctx.strokeStyle = 'rgba(235,250,255,0.75)'; ctx.lineWidth = 2; ctx.setLineDash([7, 6]); ctx.lineDashOffset = -globalT * 1.5;
-    ctx.beginPath(); ctx.ellipse(X, Y - 80 * s, 56 * s, 96 * s, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; drawBody(f.key, f.pose, X, Y, f.facing, f.hipUp, { scale: s, tint: glowTint('240,250,255'), alpha: fl }); ctx.restore(); // (the pale flicker over him)
+    invMotif(f, X, Y, s, fx);
     return r; }
   return base.apply(this, arguments); }; }
 { const base = drawFighter; drawFighter = function (f) {

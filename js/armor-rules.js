@@ -16,10 +16,12 @@ const ARMOR_TABLE = { // key: { label: [first armored frame, hits absorbed] }  (
   mirai: { 'Jet Knuckle': [6, 1] },
   tamer: { 'Don: Mammoth Charge': [6, 1] },
   alchemist: { 'Elbow Drive': [6, 1] },
+  kappa: { 'Pounce': [4, 1] }, // (→ → + K: owner asked for it although it is a 中段 — see ARMOR_KEEP)
 };
 // armor that existed before and is NOT allowed any more: these are 中段 / 下段 moves
-const ARMOR_STRIP = { brawler: ['Cyclone Lariat'], kappa: ['Shell Spin Dash'], alchemist: ['Bedrock Stride'] };
-const armorStripped = (f, mv) => !!mv && (mv.low === true || mv.overhead === true || (ARMOR_STRIP[f.key] || []).includes(mv.label));
+const ARMOR_STRIP = { brawler: ['Cyclone Lariat', 'Rising Fist'], kappa: ['Shell Spin Dash'], alchemist: ['Bedrock Stride'] };
+const ARMOR_KEEP = { kappa: ['Pounce'] }; // (owner exceptions to 'no armor on 中段')
+const armorStripped = (f, mv) => !!mv && !(ARMOR_KEEP[f.key] || []).includes(mv.label) && (mv.low === true || mv.overhead === true || (ARMOR_STRIP[f.key] || []).includes(mv.label));
 const armorRow = (f, mv) => mv && ARMOR_TABLE[f.key] && ARMOR_TABLE[f.key][mv.label];
 // guard meter taken by one absorbed hit: about 9 for a jab, 17 for a heavy blow
 function armorCost(d, h) { return Math.max(5, Math.min(18, Math.round((h.gdrain || 6) * 0.9 + (h.dmg || 0) * 0.2))); }

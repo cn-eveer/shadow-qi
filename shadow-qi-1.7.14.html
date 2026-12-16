@@ -1261,8 +1261,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card brawler" data-tab="brawler" data-lang="en">
       <h2>TETSU<span>Qi Brawler</span></h2>
-      <p class="blurb">A Bajiquan qi master: every strike stamps down into a wide horse stance. Strong, plus-on-guard normals, armored charges (Qi Drive Palm, Shoulder Charge, Cyclone Lariat), qi blasts from afar and an armored Rising Fist against jump-ins.</p>
-      <p class="note"><b>Armor (v1.7.14).</b> Rising Fist, Qi Drive Palm and Shoulder Charge have armor from frame 4–6 to the end of their active frames: each absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
+      <p class="blurb">A Bajiquan qi master: every strike stamps down into a wide horse stance. Strong, plus-on-guard normals, armored charges (Qi Drive Palm, Shoulder Charge), an invincible Cyclone Lariat in the air, and qi blasts from afar.</p>
+      <p class="note"><b>Armor (v1.7.14).</b> Qi Drive Palm and Shoulder Charge have armor from frame 6 to the end of their active frames: each absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
         <tbody>
@@ -1272,7 +1272,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Axe Kick<small>Mid. 7F · −8 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Low Jab<small>Low. 7F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Low Kick<small>Low. 8F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Fist<small>High. 11F · −16 guarded · launches. Armor from the first frame through the hit (not against strong blows, except air attacks and mids from above).</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Rising Fist<small>High. 11F · −16 guarded · launches. No armor.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Qi Sweep<small>Low. 7F · −16 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Jab<small>Mid. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Kick<small>Mid. 9F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
@@ -1324,7 +1324,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card brawler" data-tab="brawler" data-lang="ja" hidden>
       <h2>テツ<span>気の拳士</span></h2>
       <p class="blurb">八極拳の気功使い。震脚で踏み込んで打つ。ガードされても有利な通常技、アーマー付きの突進（気功ドライブ掌・鉄山靠・旋風ラリアット）、遠くからの気弾、飛び込みにはアーマー付きの昇拳。</p>
-      <p class="note"><b>アーマー（v1.7.14）。</b>Rising Fist, Qi Drive Palm and Shoulder Chargeは4–6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
+      <p class="note"><b>アーマー（v1.7.14）。</b>Qi Drive PalmとShoulder Chargeは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
         <tbody>
@@ -1334,7 +1334,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>踵落とし<small>中段。7F・ガード−8・ヒット+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>下段突き<small>下段。7F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>下段蹴り<small>下段。8F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>昇拳<small>上段。11F・ガード−16・ヒット：打ち上げ。 1フレ目から当たるまでアーマー（強い攻撃では止まるが、空中攻撃と中段では止まらない）。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>昇拳<small>上段。11F・ガード−16・ヒット：打ち上げ。 アーマーなし。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>気払い<small>下段。7F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中弱パンチ<small>中段。8F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で U</td></tr>
           <tr><td>空中弱キック<small>中段。9F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>
@@ -1790,9 +1790,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Dish Throw<small>High. 15F up close (34F from 300 px away) · −5 guarded (+4 from far away) · +4 on hit (+21 from far away). The dish on his head flies out spinning and comes back (he’s bald until it does). One hit; from far away he is ahead after it, so a U follows.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Water Bubble<small>Mid. 22F to throw; a lobbed bubble that bursts on them about 50 frames later and leaves them dizzy and dripping (56F of stun on a hit). It lands long after he has recovered, so it has no guard number: it is a trap.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Claw Frenzy<small>High. 14F · −12 guarded · knockdown. He charges across the stage, armored, and rakes them down in a wild X (one hit).</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Water Cannon<small>High. 14F · −21 guarded · knockdown. A jet of water from his beak, across about two fifths of the stage.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Water Cannon<small>High. 14F · recovery 32F · −32 guarded · knockdown. A jet of water from his beak, across about two fifths of the stage.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Belly Slide<small>Low. 18F · −8 guarded · launches. He drops flat and slides in along the floor.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Pounce<span class="tg ovh">Mid</span><small>Mid. 30F · −19 guarded · bounces them. A leap like a wild animal, claws first.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Pounce<span class="tg ovh">Mid</span><small>Mid. 26F · −19 guarded · bounces them. A leap like a wild animal, claws first. Armor from frame 4 to the end of its active frames (absorbs one hit; the one mid with armor, by design).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Shell Parry<small>A parry from the 4th frame for 14 frames: he curls into the shell. A blow from the front is caught and the shell bumps them away (50 damage, knockdown).</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Shell Spin Dash<small>Low. 18F · −17 guarded · 74, knockdown. He goes back into his shell, spinning upright like a top, then dashes in low. Do ← ← + I again while he is spinning (before the blow) for another spin dash — twice in a row at most, and the second has no armor. Press ↓ while it is going, before the blow comes out, to cancel it: he still spins back and goes forward, but nothing strikes, and he is back in neutral a moment later. Buttons pressed during it do nothing. Armored from the spin to the end of the blow: it takes a hit and keeps going. Landing on a counter or a punish (a blow that has just missed), it launches them for a juggle.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Shell Guard<small>Turns his back and pulls into his shell: blows bounce off, projectiles fly straight back at whoever threw them, and Lyra’s magic and Jesse’s shots leave them stunned. If something hit the shell, he spins out of it: one hit, 56 damage, knockdown.</small></td><td class="cmd">← ← + J</td></tr>
@@ -1852,9 +1852,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>皿投げ<small>上段。近くで15F（300px離れると34F）・ガード−5（遠くからは+4）・ヒット+4（遠くからは+21）。頭の皿が回転しながら飛んで戻ってくる（戻るまでは皿なし）。ヒットは1回。遠くから当たるとこちらが有利なのでUが続く。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>水玉<small>中段。投げるまで22F。放物線を描く水泡が約50フレーム後に弾け、相手を濡らして目を回す（ヒット時56Fの気絶）。着弾はカッパが動けるようになったずっと後なのでガード硬直差はなし：罠として使う。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>狂乱の爪<small>上段。14F・ガード−12・ダウン。アーマー付きで画面を駆け抜け、荒々しいX字の爪で叩き伏せる（1ヒット）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>水鉄砲<small>上段。14F・ガード−21・ダウン。くちばしから放つ水流が画面の約5分の2を貫く。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>水鉄砲<small>上段。14F・硬直32F・ガード−32・ダウン。くちばしから放つ水流が画面の約5分の2を貫く。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>腹ばいスライド<small>下段。18F・ガード−8・打ち上げ。平たく伏せて床を滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>飛びかかり<span class="tg ovh">中段</span><small>中段。30F・ガード−19・バウンド。野獣のように爪を先に飛びかかる。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>飛びかかり<span class="tg ovh">中段</span><small>中段。26F・ガード−19・バウンド。野獣のように爪を先に飛びかかる。4フレ目から持続の終わりまでアーマー（1発耐える。中段で唯一アーマーがある技）。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>甲羅受け流し<small>4フレ目から14フレームの受け流し：甲羅に丸まる。正面の攻撃を受けると甲羅で突き飛ばす（50ダメージ・ダウン）。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>甲羅スピンダッシュ<small>下段。18F・ガード−17・74・ダウン。甲羅に入って、立ったまま独楽のように回りながら後ろへ下がり、低く突っ込む。回っている間（攻撃が出る前）に←←+Iをもう一度入れるとスピンダッシュをやり直せる（連続2回まで。2回目はアーマーなし）。出ている間（攻撃が出る前）に↓を押すとキャンセル：回って前に進むが攻撃は出ず、すぐに立ち状態に戻る。途中でボタンを押しても何も起きない。回り始めから攻撃が当たるまでアーマー付き：攻撃を受けても止まらない。カウンターや確定反撃（空振りした相手）に当たると打ち上げて追撃へ。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>甲羅ガード<small>背を向けて甲羅に引っ込む：攻撃は弾かれ、飛び道具は撃った相手へそのまま跳ね返り、ライラの魔法やジェシーの弾は相手を気絶させる。甲羅に何か当たると回転して飛び出す：1ヒット、56ダメージ、ダウン。</small></td><td class="cmd">← ← + J</td></tr>
@@ -24565,7 +24565,7 @@ const F171 = (() => {
     paladin: { // Aldric
       'sp.fP': { su: 16, rec: 16, blk: -14 }, 'sp.fPH': { blk: -18 }, 'sp.fK': { su: 24, rec: 18, blk: -18 } },
     kappa: {
-      'sp.fPH': { su: 14, rec: 16, blk: -16 }, 'sp.fP': { su: 14, rec: 14, blk: -14 }, 'sp.bPH': { su: 18, rec: 16, blk: -12 }, 'sp.fK': { su: 20, rec: 14, blk: -16 } },
+      'sp.fPH': { su: 14, rec: 29, blk: -27 }, 'sp.fP': { su: 14, rec: 14, blk: -14 }, 'sp.bPH': { su: 18, rec: 16, blk: -12 }, 'sp.fK': { su: 20, rec: 14, blk: -16 } },
     gunman: {  // Jesse
       'sp.bK': { su: 16, rec: 14, blk: -14, air: true }, 'sp.fPH': { su: 12, rec: 18, blk: -18 }, 'bf.hp': { su: 14, rec: 10, blk: -10 }, 'sp.fKH': { su: 14, rec: 10, blk: -10 } },
     salary: {  // Tanaka
@@ -24575,7 +24575,7 @@ const F171 = (() => {
   //      heavy projectile 18/0/0 +12) and that fighter's own style (Jesse's guns 10–14, Mei's staff 10–14, Lyra's beams 16). Nothing launches from a guard plus: every melee technique ends −8 … −20. Parries and stances keep what they have.
   const T2 = {
     brawler: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 14, rec: 16, blk: -14 }, 'sp.bK': { su: 16, rec: 16, blk: -14 }, 'sp.bKH': { su: 20, rec: 18 } },
-    kappa: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fKH': { su: 22, rec: 14, blk: -14 }, 'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
+    kappa: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fKH': { su: 16, rec: 14, blk: -14 }, 'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
     salary: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 18, rec: 16, blk: -16 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.hk': { su: 20, rec: 20 } },
     alchemist: { 'sp.fK': { su: 12, rec: 14, blk: -14 }, 'sp.fKH': { su: 18, rec: 14, blk: -12 }, 'sp.fP': { su: 16, rec: 18, blk: -14 }, 'sp.fPH': { su: 16, rec: 16, blk: -16 }, 'sp.bKH': { su: 24, rec: 16, blk: -14 },
       'sp.bP': { su: 14, rec: 16, blk: -12 }, 'sp.bPH': { su: 16, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 10, blk: -10 }, 'bf.hk': { su: 24, rec: 16, blk: -14 }, 'bf.hp': { su: 22, rec: 18, blk: -16 }, 'bf.lk': { su: 14, rec: 16, blk: -14 } },
@@ -26099,10 +26099,12 @@ const ARMOR_TABLE = { // key: { label: [first armored frame, hits absorbed] }  (
   mirai: { 'Jet Knuckle': [6, 1] },
   tamer: { 'Don: Mammoth Charge': [6, 1] },
   alchemist: { 'Elbow Drive': [6, 1] },
+  kappa: { 'Pounce': [4, 1] }, // (→ → + K: owner asked for it although it is a 中段 — see ARMOR_KEEP)
 };
 // armor that existed before and is NOT allowed any more: these are 中段 / 下段 moves
-const ARMOR_STRIP = { brawler: ['Cyclone Lariat'], kappa: ['Shell Spin Dash'], alchemist: ['Bedrock Stride'] };
-const armorStripped = (f, mv) => !!mv && (mv.low === true || mv.overhead === true || (ARMOR_STRIP[f.key] || []).includes(mv.label));
+const ARMOR_STRIP = { brawler: ['Cyclone Lariat', 'Rising Fist'], kappa: ['Shell Spin Dash'], alchemist: ['Bedrock Stride'] };
+const ARMOR_KEEP = { kappa: ['Pounce'] }; // (owner exceptions to 'no armor on 中段')
+const armorStripped = (f, mv) => !!mv && !(ARMOR_KEEP[f.key] || []).includes(mv.label) && (mv.low === true || mv.overhead === true || (ARMOR_STRIP[f.key] || []).includes(mv.label));
 const armorRow = (f, mv) => mv && ARMOR_TABLE[f.key] && ARMOR_TABLE[f.key][mv.label];
 // guard meter taken by one absorbed hit: about 9 for a jab, 17 for a heavy blow
 function armorCost(d, h) { return Math.max(5, Math.min(18, Math.round((h.gdrain || 6) * 0.9 + (h.dmg || 0) * 0.2))); }
@@ -26201,24 +26203,58 @@ function armorPuff(f, x, y, big, burst) {
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments);
   if (r === 'armor' && d && ARMOR_FX[d.key]) { const fx = ARMOR_FX[d.key]; armorPuff(d, d.x + d.facing * 26 * d.ch.scale, GROUND - d.y - 85 * d.ch.scale, true, true); parts.push({ type: 'ering', x: d.x, y: GROUND - d.y - 85 * d.ch.scale, r: 14, vr: 10, life: 14, max: 14, col: fx.col2 }); game.shake = Math.max(game.shake, 3); }
   return r; }; }
-// INVINCIBLE (no damage at all) must read differently from armor: armor = the fighter's own colour glow + a coloured shield arc + coloured particles;
-// invincible = a pale, see-through white ghost that flickers, with a trailing ghost behind and a turning dashed white ring (the same for everybody).
+// INVINCIBLE (no damage at all) must read differently from armor: armor = the fighter's own SATURATED colour glow + a coloured shield arc;
+// invincible = a pale, see-through white ghost that flickers, plus a motif of the fighter's own (INV_FX): shadow clones, cloud and stars, qi whirl, crystals, halo, bubbles...
+const INV_FX = { // trail = ghost copies behind him; motif = what moves around him; col = the pale tint of the motif
+  ninja:     { trail: 3, motif: 'smoke',  col: '215,195,255' },
+  brawler:   { trail: 0, motif: 'whirl',  col: '255,240,200' },
+  staff:     { trail: 1, motif: 'stars',  col: '255,250,215' },
+  psychic:   { trail: 0, motif: 'gems',   col: '235,225,255' },
+  paladin:   { trail: 0, motif: 'halo',   col: '235,245,255' },
+  kappa:     { trail: 0, motif: 'bubbles',col: '215,255,250' },
+  gunman:    { trail: 2, motif: 'dust',   col: '255,240,215' },
+  salary:    { trail: 0, motif: 'cards',  col: '235,240,250' },
+  alchemist: { trail: 0, motif: 'rune',   col: '255,240,215' },
+  kagu:      { trail: 1, motif: 'embers', col: '255,235,210' },
+  mirai:     { trail: 0, motif: 'hexes',  col: '215,250,255' },
+  tamer:     { trail: 0, motif: 'leaves', col: '230,255,225' },
+  miles:     { trail: 3, motif: 'speed',  col: '245,255,215' },
+};
 const invLive = f => !!f && f.state === 'attack' && !f.hidden && !!f.move && (f.airInvOn || f.invul > 0);
+function invMotif(f, X, Y, s, fx) { // drawn over the fighter, additive light
+  const cx = X, cy = Y - 80 * s, T = globalT, col = fx.col; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 2;
+  const orbit = (n, rx, ry, spd, draw) => { for (let i = 0; i < n; i++) { const an = T * spd + i * Math.PI * 2 / n, x = cx + Math.cos(an) * rx * s, y = cy + Math.sin(an) * ry * s; ctx.save(); ctx.translate(x, y); draw(an, Math.sin(an) > 0 ? 1 : 0.55); ctx.restore(); } };
+  switch (fx.motif) {
+    case 'whirl': for (let k = 0; k < 2; k++) { const w = Math.abs(Math.cos(T * 0.09 + k * 1.4)); ctx.strokeStyle = `rgba(${col},${0.55 - k * 0.15})`; ctx.beginPath(); ctx.ellipse(cx, cy + (k ? 34 : -34) * s, (30 + w * 34) * s, 9 * s, 0, 0, Math.PI * 2); ctx.stroke(); } break;
+    case 'stars': orbit(4, 50, 78, 0.06, (an, a) => { ctx.fillStyle = `rgba(${col},${a})`; ctx.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 3 : 10, t = i * Math.PI / 4; i ? ctx.lineTo(Math.cos(t) * r, Math.sin(t) * r) : ctx.moveTo(r, 0); } ctx.closePath(); ctx.fill(); }); break;
+    case 'gems': orbit(5, 52, 82, 0.07, (an, a) => { ctx.rotate(an); ctx.strokeStyle = `rgba(${col},${a})`; ctx.fillStyle = `rgba(${col},${a * 0.35})`; ctx.beginPath(); ctx.moveTo(0, -9); ctx.lineTo(6, 0); ctx.lineTo(0, 9); ctx.lineTo(-6, 0); ctx.closePath(); ctx.fill(); ctx.stroke(); }); break;
+    case 'halo': { const pulse = 0.6 + 0.3 * Math.sin(T * 0.2); ctx.strokeStyle = `rgba(${col},${pulse})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(cx, Y - 178 * s, 26 * s, 8 * s, 0, 0, Math.PI * 2); ctx.stroke(); for (let i = -2; i <= 2; i++) { ctx.strokeStyle = `rgba(${col},${0.25 * pulse})`; ctx.beginPath(); ctx.moveTo(cx + i * 14 * s, Y - 170 * s); ctx.lineTo(cx + i * 30 * s, Y - 20 * s); ctx.stroke(); } break; }
+    case 'bubbles': orbit(6, 46, 84, 0.04, (an, a) => { const r = 4 + 3 * Math.abs(Math.sin(an * 2 + 1)); ctx.strokeStyle = `rgba(${col},${a})`; ctx.fillStyle = `rgba(${col},${a * 0.2})`; ctx.beginPath(); ctx.arc(0, -((T * 0.8) % 20), r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }); break;
+    case 'cards': orbit(4, 52, 80, 0.08, (an, a) => { ctx.rotate(an * 2); ctx.fillStyle = `rgba(${col},${a * 0.7})`; ctx.fillRect(-6, -8, 12, 16); ctx.fillStyle = `rgba(160,175,205,${a * 0.6})`; ctx.fillRect(-4, -5, 8, 2); }); break;
+    case 'rune': { ctx.strokeStyle = `rgba(${col},0.7)`; ctx.beginPath(); ctx.ellipse(X, Y - 2, 52 * s, 13 * s, 0, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.ellipse(X, Y - 2, 36 * s, 9 * s, 0, 0, Math.PI * 2); ctx.stroke(); for (let i = 0; i < 8; i++) { const an = T * 0.05 + i * Math.PI / 4, c = Math.cos(an), n = Math.sin(an); ctx.beginPath(); ctx.moveTo(X + c * 36 * s, Y - 2 + n * 9 * s); ctx.lineTo(X + c * 52 * s, Y - 2 + n * 13 * s); ctx.stroke(); } break; }
+    case 'embers': orbit(6, 44, 86, 0.05, (an, a) => { ctx.fillStyle = `rgba(${col},${a})`; ctx.beginPath(); ctx.moveTo(0, -9); ctx.quadraticCurveTo(5, 0, 0, 5); ctx.quadraticCurveTo(-5, 0, 0, -9); ctx.fill(); }); break;
+    case 'hexes': { ctx.strokeStyle = `rgba(${col},0.7)`; for (let k = 0; k < 2; k++) { ctx.beginPath(); for (let i = 0; i <= 6; i++) { const an = T * (k ? -0.03 : 0.03) + i * Math.PI / 3, x = cx + Math.cos(an) * (58 - k * 14) * s, y = cy + Math.sin(an) * (84 - k * 20) * s; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); } break; }
+    case 'leaves': orbit(5, 48, 82, 0.07, (an, a) => { ctx.rotate(an * 1.5); ctx.fillStyle = `rgba(${col},${a * 0.85})`; ctx.beginPath(); ctx.ellipse(0, 0, 8, 3.5, 0, 0, Math.PI * 2); ctx.fill(); }); break;
+    case 'speed': for (let i = 0; i < 6; i++) { const y = Y - (14 + ((i * 41 + game.frame * 7) % 150)) * s, x0 = X - f.facing * (30 + ((i * 29 + game.frame * 9) % 40)) * s; ctx.strokeStyle = `rgba(${col},0.55)`; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 - f.facing * (40 + i * 8) * s, y); ctx.stroke(); } break;
+    case 'dust': orbit(7, 42, 80, 0.12, (an, a) => { ctx.fillStyle = `rgba(${col},${a * 0.8})`; ctx.fillRect(-1.5, -1.5, 3, 3); }); break;
+    default: break; // ('smoke': the shadow clones are the trail, below)
+  }
+  ctx.restore();
+}
 { const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
-  if (invLive(f)) { if (!f.move.invShown) { f.move.invShown = true; popText(f.x, GROUND - f.y - 200, L('INVINCIBLE', '無敵'), '235,250,255'); }
-    if (game.frame % 3 === 0) parts.push({ type: 'ring', x: f.x, y: GROUND - f.y - 80 * f.ch.scale, r: 10, vr: 5, life: 12, max: 12, col: '235,250,255' }); }
+  if (invLive(f)) { const fx = INV_FX[f.key] || INV_FX.ninja; if (!f.move.invShown) { f.move.invShown = true; popText(f.x, GROUND - f.y - 200, L('INVINCIBLE', '無敵'), '235,250,255'); }
+    if (game.frame % 3 === 0) { const x = f.x + rnd(-24, 24) * f.ch.scale, y = GROUND - f.y - rnd(20, 150) * f.ch.scale;
+      if (fx.motif === 'smoke') parts.push({ type: 'aura', x, y, vx: -f.facing * 1.5, vy: -0.6, life: 20, max: 20, r: rnd(5, 9), col: '190,170,235' });
+      else if (fx.motif === 'stars') parts.push({ type: 'aura', x, y: GROUND - f.y - rnd(0, 30), vx: 0, vy: 0.4, life: 22, max: 22, r: rnd(8, 13), col: '255,255,240' }); // (a puff of cloud)
+      else if (fx.motif === 'whirl') parts.push({ type: 'speed', x, y, vx: -f.facing * rnd(3, 7), vy: rnd(-1, 1), life: 8, max: 8, col: '255,240,200' });
+      else parts.push({ type: 'spark', x, y, vx: rnd(-1, 1), vy: -rnd(0.5, 2), life: 14, max: 14, col: fx.col }); } }
   return r; }; }
 { const base = drawFighter; drawFighter = function (f) {
-  if (invLive(f)) { const s = f.ch.scale, X = f.x + (f.animDX || 0), Y = GROUND - f.y, fl = globalT % 6 < 3 ? 0.55 : 0.3;
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    drawBody(f.key, f.pose, X - f.facing * 14 * s, Y + 3, f.facing, f.hipUp, { scale: s, tint: glowTint('200,235,255'), alpha: 0.22 }); // (the ghost behind)
-    drawBody(f.key, f.pose, X - f.facing * 28 * s, Y + 6, f.facing, f.hipUp, { scale: s, tint: glowTint('200,235,255'), alpha: 0.12 });
-    ctx.restore();
+  if (invLive(f)) { const fx = INV_FX[f.key] || INV_FX.ninja, s = f.ch.scale, X = f.x + (f.animDX || 0), Y = GROUND - f.y, fl = globalT % 8 < 4 ? 0.5 : 0.28;
+    if (fx.trail) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let k = fx.trail; k >= 1; k--) drawBody(f.key, f.pose, X - f.facing * k * 16 * s, Y + k * 2, f.facing, f.hipUp, { scale: s, tint: glowTint(fx.col), alpha: 0.2 - k * 0.04 }); ctx.restore(); } // (ghost copies behind)
     const r = base.apply(this, arguments);
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    drawBody(f.key, f.pose, X, Y, f.facing, f.hipUp, { scale: s, tint: glowTint('235,250,255'), alpha: fl }); // (a white flicker laid over him)
-    ctx.strokeStyle = 'rgba(235,250,255,0.75)'; ctx.lineWidth = 2; ctx.setLineDash([7, 6]); ctx.lineDashOffset = -globalT * 1.5;
-    ctx.beginPath(); ctx.ellipse(X, Y - 80 * s, 56 * s, 96 * s, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; drawBody(f.key, f.pose, X, Y, f.facing, f.hipUp, { scale: s, tint: glowTint('240,250,255'), alpha: fl }); ctx.restore(); // (the pale flicker over him)
+    invMotif(f, X, Y, s, fx);
     return r; }
   return base.apply(this, arguments); }; }
 { const base = drawFighter; drawFighter = function (f) {
@@ -26357,6 +26393,9 @@ class OpDemoCtrl {
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.14', date: '2026-12-15', notes: [
     { g: '全員', items: [
+      'カッパ：→→+Iの硬直が32Fに、ガードされると−32F。→→+Kは出が速くなり（30F→26F）、アーマーが付いた。',
+      'テツの↓+I（昇拳）はアーマーなしに。',
+      '無敵中のエフェクトをキャラごとに変更（クロ：影の残像、メイ：雲と星、テツ：気の渦、など）。白い半透明の姿は共通で、アーマーの色付きの光とは別物。',
       'アーマー中はキャラごとに違う色とエフェクトが出る。無敵中は白い残像・点線の輪・「無敵」の文字で、アーマーと見分けられる。',
       'テツの→→+K・→→+Iも↓キャンセルできる。当てた後・ガードされた後でもキャンセル可能。',
       '空中で無敵になる技：テツの旋風ラリアット、メイの觔斗雲、クロの兎の月跳び・龍落とし。ただし対空技（リラの霊気の拳、ジェシーのバク転ショット・スカイショットなど）には当たる。',
