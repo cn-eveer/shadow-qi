@@ -750,3 +750,11 @@ Object.assign(LABEL_JA, {
   "Lv3 Super: Great Flood": "Lv3超必殺技：大洪水", "Lv3 Super: Torrent Fury": "Lv3超必殺技：激流の乱舞", "Flood Surge": "洪水の奔流", "Great Wave": "大波", "Claw Dive": "爪の急降下", "High Tide": "満ち潮", "Great Flood": "大洪水", "Rapids Rake": "急流の爪",
 });
 let moveName = l => (game.lang === 'ja' && LABEL_JA[l]) || l;
+// Mei, Cloud Dragon Staff (1.7.16)
+Object.assign(LABEL_JA, {
+  "Triple Dragon Thrust": "三連龍突き", "Dragon Thrust 2": "龍突き2", "Dragon Thrust 3": "龍突き3",
+  "Cyclone Cartwheel": "旋風蹴り", "Cartwheel Kick": "側転蹴り", "Cartwheel Staff": "側転棍", "Cyclone Launch": "旋風打ち上げ",
+  "Cloud Toss": "雲投げ", "Lv3 Super: Cloud Dragon Barrage": "Lv3超必殺技：雲龍乱舞", "Cloud Dragon Barrage": "雲龍乱舞",
+  "Dragon Thrust 1": "龍突き1", "Dragon Thrust 4": "龍突き4", "Dragon Thrust 5": "龍突き5", "Dragon Thrust 6": "龍突き6",
+  "Cloud Whirl 1": "雲回し1", "Cloud Whirl 2": "雲回し2", "Cloud Whirl 3": "雲回し3", "Cloud Whirl 4": "雲回し4", "Cloud Whirl 5": "雲回し5", "Rising Dragon": "昇り龍",
+});

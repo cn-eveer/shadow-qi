@@ -4,6 +4,16 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.16', date: '2026-12-16', notes: [
+    { g: 'メイ', items: [
+      '新技：三連龍突き（I,I,I）。一突きごとに少し伸びる三連突き。',
+      '旋風蹴り（→→＋K）：側転しながら蹴り・棍・棍の3連撃で打ち上げ。発生が早くなり、技のあとに跳ね上がらない。',
+      '旋棍受け（←←＋U）：受けたあとの反撃が、棍で絡めて叩きつける投げ「雲投げ」1発に。',
+      'Lv3超必殺技は「雲龍乱舞」：龍突き6発 → 雲回し5発 → 打ち上げの昇り龍。',
+      '昇り棍（↓＋I）に金の龍の演出。',
+      '連続技サンプル追加：旋風蹴りから空中連携。',
+    ] },
+  ] },
   { v: '1.7.15', date: '2026-12-16', notes: [
     { g: '全員', items: [
       '連続技サンプルは5ヒット以上のものだけ。超必殺を使うサンプルは削除。',

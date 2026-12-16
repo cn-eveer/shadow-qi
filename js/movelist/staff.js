@@ -30,8 +30,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Cloud Rush<small>Low · 2 hits. 18F · −40 guarded · launches. She springs up after a guarded blow, and that is why the minus is so large. Counted from the moment she can act again in the air (14F after the spring) it is −12.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Long Staff Lunge<span class="tg arm">Armor</span><small>High. 14F · −41 guarded · knockdown (a wall splat near a wall). She springs up after the blow, hit or guarded; guarded, that makes the minus very large. Counted from the moment she can act again in the air (14F after the spring) it is −13.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Pole Spin Kick<small>Low. 16F · −8 guarded.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Cloud Dive Strike<span class="tg ovh">Mid</span><small>Mid · 2 hits. 30–32F · −19 guarded · knocks them down.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Whirling Guard<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (staff counter, elbow counter, butt counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Cyclone Cartwheel<span class="tg ovh">Mid</span><small>Mid · 3 hits (cartwheel kick, staff, staff). 22F · −19 guarded · launches (leads into air combos). A ground dash, no spring-up afterwards (1.7.16).</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Whirling Guard<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with one unblockable throw, Cloud Toss (the staff hooks the arm and slams them down; the damage of the old 3 blows together), knockdown.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Cloud Somersault<span class="tg ovh">Mid</span><span class="tg inv">Invincible</span><small>Mid. 36F · −15 guarded · knockdown. Invincible while he is in the air (no damage at all) — except against anti-air blows (Lyra's Spirit Fist, Jesse's Backflip Shot and Sky Shot, and the other anti-airs), which still hit.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Back Vault Smash<span class="tg aa">Anti-air</span><small>Low. 40F · −21 guarded · launches. She vaults back, lands crouched and sweeps the staff low along the floor. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Cloud Rising Upper<span class="tg aa">Anti-air</span><small>High · 2 hits. 20F · −19 guarded · knocks them down. Anti-air. Invincible 4–16F. A long hop back (about 100 px), then a fast dash in (about 300 px) to the rising upper. Press ↓ while she is hopping back to cancel it: no strike, and she is back in neutral a moment later.</small></td><td class="cmd">← ← + K</td></tr>
@@ -40,7 +40,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Staff Storm (2 bars)<small>5 hits. 7F · −20 guarded · knockdown (a wall splat near a wall). Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Cloud Meteor Dive (air) (2 bars)<small>4 hits. 7F · −18 guarded · knockdown. Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
-          <tr class="super"><td>Lv3: Hundred Strikes Pillar (3 bars)<small>12 hits. 10F · −40 guarded · launches. Invincible through startup and active frames. Also in the air (12 hits, falling to the ground).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3: Cloud Dragon Barrage (3 bars)<small>12 hits: six dragon thrusts, five cloud whirls, then the Rising Dragon that launches. 10F · −40 guarded · launches. Invincible through startup and active frames. Also in the air (12 hits, falling to the ground).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <h3>Strings</h3>
@@ -54,6 +54,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Twin Butt Strike<small>Butt Strike, Butt Strike 2. High. 7F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
           <tr><td>Butt Smash<small>Butt Strike, Butt Smash. High, High. 7F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
           <tr><td>Butt Chain Smash<small>Butt Strike, Butt Strike 2, Butt Smash. High, High. 7F · −16 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Triple Dragon Thrust<small>Long Staff Thrust, Dragon Thrust 2, Dragon Thrust 3. High. 11F · −16 guarded · +4 on hit. Three thrusts, each a little further out (1.7.16).</small></td><td class="cmd">I, I, I</td></tr>
           <tr><td>Double Swing<small>Windmill Swing, Back Swing (mid). High, High. 9F · −16 guarded · knocks them down. Ends with a mid: guard standing.</small></td><td class="cmd">K, K</td></tr>
         </tbody>
       </table></div>
@@ -91,8 +92,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>雲走り<small>下段・2ヒット。18F・ガード−40・ヒット：打ち上げ。ガードされると宙に跳び上がるので、ガード時の不利が大きい。空中で再び動けるようになる時点（跳び上がりの14F後）から数えると−12。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>長棍突進<span class="tg arm">アーマー</span><small>上段。14F・ガード−41・ヒット：ダウン（壁際なら壁張り付き）。当たっても防がれても宙に跳び上がるので、ガードされると不利が非常に大きい。空中で再び動けるようになる時点（跳び上がりの14F後）から数えると−13。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>棒回転蹴り<small>下段。16F・ガード−8。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>雲落とし<span class="tg ovh">中段</span><small>中段・2ヒット。30–32F・ガード−19・ヒット：ダウン。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>旋棍受け<small>4F目から29F間の当て身。上段・上段・下段を取り、取るとガード不能の3連撃（棍返し・肘返し・石突き返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>旋風蹴り<span class="tg ovh">中段</span><small>中段・3ヒット（側転蹴り・棍・棍）。22F・ガード−19・ヒット：打ち上げ（空中コンボへ）。地上ダッシュで、技のあとに跳ね上がらない（1.7.16）。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>旋棍受け<small>4F目から29F間の当て身。上段・上段・下段を取り、取るとガード不能の投げ「雲投げ」1発（棍で腕を絡めて叩きつける。ダメージは従来の3連撃の合計）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>觔斗雲<span class="tg ovh">中段</span><span class="tg inv">無敵</span><small>中段。36F・ガード−15・ヒット：ダウン。 空中にいる間は無敵（ダメージなし）。ただし対空技（リラの霊気の拳、ジェシーのバク転ショット・スカイショットなど）には当たる。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>後ろ棒高跳び叩き<span class="tg aa">対空</span><small>下段。40F・ガード−21・ヒット：打ち上げ。後ろへ跳び、しゃがんで着地し、杖で足元を払う。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>雲昇棍<span class="tg aa">対空</span><small>上段・2ヒット。20F・ガード−19・ヒット：ダウン。 対空。 4〜16F無敵。長く後ろへ跳び（約100px）、そこから速く前へ踏み込んで（約300px）昇り打つ。後ろへ跳んでいる間に↓を押すとキャンセル（攻撃は出ず、すぐ立ち状態に戻る）。</small></td><td class="cmd">← ← + K</td></tr>
@@ -101,7 +102,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2：棍嵐（2ゲージ）<small>5ヒット。7F・ガード−20・ヒット：ダウン（壁際なら壁張り付き）。 発生から持続まで無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv2：雲流星落とし（空中）（2ゲージ）<small>4ヒット。7F・ガード−18・ヒット：ダウン。 発生から持続まで無敵。</small></td><td class="cmd">空中で ← ← + パンチ + キック</td></tr>
-          <tr class="super"><td>Lv3：百裂棍（3ゲージ）<small>12ヒット。10F・ガード−40・ヒット：打ち上げ。 発生から持続まで無敵。 空中でも出せる（12ヒット、地面へ落ちながら）。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3：雲龍乱舞（3ゲージ）<small>12ヒット：龍突き6発 → 雲回し5発 → 打ち上げの昇り龍。10F・ガード−40・ヒット：打ち上げ。 発生から持続まで無敵。 空中でも出せる（12ヒット、地面へ落ちながら）。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <h3>連続技</h3>
@@ -115,6 +116,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>石突き連打<small>石突き→石突き2。上段。7F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
           <tr><td>石突き砕き<small>石突き→石突き砕き。上段・上段。7F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
           <tr><td>石突き連鎖<small>石突き→石突き2→石突き砕き。上段・上段。7F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>三連龍突き<small>長棍突き→龍突き2→龍突き3。上段。11F・ガード−16・ヒット+4。一突きごとに少しずつ伸びる三連突き（1.7.16）。</small></td><td class="cmd">I, I, I</td></tr>
           <tr><td>二連旋回<small>風車旋回→返し打ち（上段）。上段・上段。9F・ガード−16・ヒット：ダウン。 上段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
         </tbody>
       </table></div>

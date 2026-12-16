@@ -12,7 +12,7 @@ if (SPEC.mirai) Object.assign(SPEC.mirai.HT, { 'Jet Dive': 'ovh' }); // (1.7.7: 
 if (SPEC.kagu) Object.assign(SPEC.kagu.HT, { 'Tenth Form: Dripping Fire': 'ovh', 'Dripping Fire (dive)': 'ovh' });
 { const base = hasArmor; hasArmor = function (f) { const mv = f && f.key === 'alchemist' && f.state === 'attack' && f.move; if (mv && mv.id === 'afPillar' && mv.label === 'Pillar Spike' && AA_CTX && AA_CTX.air && f.mf >= 2) return true; return base.apply(this, arguments); }; } // (Hohen in armour: the Pillar Spike has armor against jump attacks and overheads, like the other anti-airs)
 if (SPEC.brawler) Object.assign(SPEC.brawler.HT, { 'Meteor Fist': 'ovh', 'Cyclone Lariat': 'mid', 'Axe Kick': 'ovh', 'Crescent Heel (overhead)': 'ovh' });
-if (SPEC.staff) Object.assign(SPEC.staff.HT, { 'Cloud Dive Strike': 'ovh', 'Cloud Somersault': 'ovh' });
+if (SPEC.staff) Object.assign(SPEC.staff.HT, { 'Cloud Dive Strike': 'ovh', 'Cloud Somersault': 'ovh', 'Cyclone Cartwheel': 'ovh', 'Cartwheel Kick': 'ovh', 'Cartwheel Staff': 'ovh', 'Cyclone Launch': 'ovh' });
 if (SPEC.psychic) Object.assign(SPEC.psychic.HT, { 'Falling Star': 'ovh' });
 if (SPEC.paladin) Object.assign(SPEC.paladin.HT, { 'Crusader Leap': 'ovh' });
 if (SPEC.kappa) Object.assign(SPEC.kappa.HT, { 'Pounce': 'ovh' });
