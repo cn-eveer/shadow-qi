@@ -644,7 +644,8 @@ class Dummy {
       if ((this.rst.i >= R.steps.length && f.state !== 'attack' && f.y <= 0) || frame - this.rt0 > 420) { this.rst = null; this.next = frame + R.every; }
       return out;
     }
-    if (frame < this.next || !((f.state === 'stand' || f.state === 'crouch') && f.atkCD <= 0)) return idle;
+    // (1.7.16, owner: 'when it is asked to play the attack it must not guard, even while we attack'): while the command is set, the dummy never raises its guard between presses; it also starts from a guard stance
+    if (frame < this.next || !((f.state === 'stand' || f.state === 'crouch' || f.state === 'guard') && f.atkCD <= 0)) return { ...EMPTY, up: game.dummyMode === 'jump' && f.state !== 'attack' };
     if (R.sup) f.meter = Math.max(f.meter, 300); // (a super needs its gauge: the Lv3 all three bars)
     if (f.key === 'salary') setDummyForm(f, R.form || null); // (Tanaka: himself, or the form the chosen command is for)
     this.rst = { i: 0 }; this.rt0 = frame;

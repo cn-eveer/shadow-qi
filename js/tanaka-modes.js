@@ -7,6 +7,7 @@
    Wrapper on startMove, loaded after frame-limits.js (the numbers here are the final ones). TM_ON = false to measure without it. */
 let TM_ON = true;
 const TM_BIAS = { angel: 0, devil: 0 }; // (the forms' own guard bonus: a declared minus measures this much WORSE; added so the table is the measured number)
+const TM_TRAVEL = { 'Paper Cut Dash': 175, 'Wet Floor Slide': 175, 'Dogeza Uppercut': 175, 'Divine Jab': 160, 'Beast Lunge': 160, 'Tail Lash': 165, 'Halo Fist': 120, 'Angel Glide': 120, 'Holy Ascension': 120, 'Briefcase Smash': 190, 'Rush Hour Kick': 190, 'Savage Maul': 150 }; // label -> travel cap in px: with the 14 px/F run that starts after the start-up, a landing by frame 24 means about 120-190 px of run; farther starts fall short
 const TM = {
   angel: { 'Divine Jab': [18, 10, 0, 2], 'Halo Fist': [20, 12, -4, null], 'Angel Glide': [22, 14, -8, null], 'Holy Ascension': [24, 18, -12, null], 'Heaven’s Gaze': [20, 12, -6, null],
     'Feather Flick': [18, 10, 0, 2], 'Halo Swing': [20, 12, -4, 3], 'Pilgrim Step': [18, 10, -2, 2], 'Wing Gust': [20, 12, -6, null], 'Quill Prick': [19, 10, -2, 3], 'Rising Halo': [22, 14, -10, null],
@@ -25,7 +26,10 @@ const TM = {
   if (!row) return r;
   m.tmDone = true; m.noFloor = true; // (the owner's ranges go above the -6 guard floor for Tanaka)
   const [su, rc, blk, hit] = row, bias = mode === 'normal' ? 0 : TM_BIAS[mode];
-  const cur = f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1; let d = su - cur;
+  const travel = !!(m.kSeq && (m.kSeq.go === 'dash' || m.kSeq.go === 'leap')); // (a dash / leap lands when it arrives: no wind-up on top of the travel, or the landing from afar passes 24F)
+  if (travel && m.kSeq.go === 'dash' && !m.kSeq.dsp) m.kSeq.dsp = 18; // (full dash speed, 14 px/F)
+  if (travel && TM_TRAVEL[m.label] && m.kSeq.travel > TM_TRAVEL[m.label]) m.kSeq.travel = TM_TRAVEL[m.label]; // (fixed range: a dash / leap that cannot arrive by frame 24 falls short instead)
+  const cur = f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1; let d = travel ? 0 : su - cur;
   if (d > 0) { f.pre += d; m.flPre = (m.flPre || 0) + d; } else if (d < 0) { const x = Math.min(f.pre, -d); f.pre -= x; d += x; if (d < 0) { m.startup = Math.max(1, m.startup + d); if (m.hitFrom != null) m.hitFrom = Math.max(0, m.hitFrom + d); } }
   if (m.preTotal != null) m.preTotal = f.pre;
   m.recovery = rc;

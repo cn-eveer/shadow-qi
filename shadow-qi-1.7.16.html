@@ -5830,7 +5830,8 @@ class Dummy {
       if ((this.rst.i >= R.steps.length && f.state !== 'attack' && f.y <= 0) || frame - this.rt0 > 420) { this.rst = null; this.next = frame + R.every; }
       return out;
     }
-    if (frame < this.next || !((f.state === 'stand' || f.state === 'crouch') && f.atkCD <= 0)) return idle;
+    // (1.7.16, owner: 'when it is asked to play the attack it must not guard, even while we attack'): while the command is set, the dummy never raises its guard between presses; it also starts from a guard stance
+    if (frame < this.next || !((f.state === 'stand' || f.state === 'crouch' || f.state === 'guard') && f.atkCD <= 0)) return { ...EMPTY, up: game.dummyMode === 'jump' && f.state !== 'attack' };
     if (R.sup) f.meter = Math.max(f.meter, 300); // (a super needs its gauge: the Lv3 all three bars)
     if (f.key === 'salary') setDummyForm(f, R.form || null); // (Tanaka: himself, or the form the chosen command is for)
     this.rst = { i: 0 }; this.rt0 = frame;
@@ -7396,7 +7397,7 @@ function tanakaParts(f, mv) {
   if (mv.id === 'saRay' || mv.id === 'saRayLow') { const low = mv.id === 'saRayLow', J0 = solve(f.pose), ex = f.x + (f.animDX || 0) + d * s * (J0.head[0] + 9), ey = f.y + s * (J0.head[1] + (f.hipUp || 0) + 2), tx = f.x + d * (mv.rayL || (low ? 380 : 420) * s), ty = mv.rayY != null ? mv.rayY : low ? 18 : f.y + 110 * s, n = 22, out = []; // (his eye rays: boxed along the beam as drawn — eyePos to its end; the low one only where it's down at their feet)
     for (let i = 0; i <= n; i++) { const x = ex + (tx - ex) * i / n, y = ey + (ty - ey) * i / n; if (!low || y < 50) out.push({ x0: x - 10, x1: x + 10, y0: Math.max(0, y - 10), y1: y + 10 }); } return out.length ? out : [{ x0: -9999, x1: -9998, y0: -99, y1: -98 }]; }
   if (mv.id === 'smCoffee') { const out = []; for (let i = 0; i < 9; i++) { const k = (f.mf - 9 + i * 0.4) / 10; if (k < 0 || k > 1.1) continue; const x = f.x + d * 60 + d * k * 90, y = f.y + 115 + Math.sin(k * Math.PI) * 30 - i * 3; out.push({ x0: x - 10, x1: x + 10, y0: Math.max(0, y - 10), y1: y + 10 }); } return out.length ? out : [{ x0: f.x + d * 55, x1: f.x + d * 65, y0: f.y + 110, y1: f.y + 120 }]; } // (Hot Coffee: the splash itself, drop by drop, as drawn)
-  if (mv.id === 'sdChainB') { const L = Math.min(290, (f.mf - 10) * 60), x0 = f.x + d * 20 * s, y = f.y + 82 * s; return [0.25, 0.5, 0.75, 1].map(u => { const x = x0 + d * (L * u); return { x0: x - 14, x1: x + 14, y0: y - 14, y1: y + 14 }; }); } // (Hell Chain: along the chain as drawn, out to its spearhead)
+  if (mv.id === 'sdChainB') { const L = Math.min(290, (f.mf - 10) * 60), x0 = f.x + d * 20 * s, y = f.y + 82 * s; const xe = x0 + d * L; return [{ x0: Math.min(x0, xe), x1: Math.max(x0, xe) + 14, y0: y - 14, y1: y + 14 }]; /* (1.7.16: one box along the whole chain; four 28 px boxes left gaps, and the hit only came at frame 45) */ } // (Hell Chain: along the chain as drawn, out to its spearhead)
   if (mv.id === 'sdTail' || mv.id === 'sdFeintSweep') { const S = mv.startup, mf = f.mf, k = sdTailK(mv, mf), an = Math.PI * (1 - k), L = 150 * s, bx = f.x + d * 14 * s; // (Tail Sweep: its own tail, round along the floor — see its drawFX)
     const J2 = solve(livePose(f)); return sweep('tlPts', [0.6, 0.8, 1].map(u => [bx + Math.cos(an) * L * u * d, 12 + Math.sin(an) * 26 * u]).concat(mv.id === 'sdFeintSweep' ? [W(J2.f1)] : []), 14 * s); } // (and, sliding in on the feint, his foot)
   if (mv.tail && !mv.jug) { // the tail: its tip on its arc this frame, and the outer half of the curve back to his rear
@@ -7507,9 +7508,9 @@ const TECH_TIER = {
   gnFan: 'mod', gnQuick: 'fast', gnRoll: 'fast', gnJumpShot: 'mod', gnDyna: 'heavy', gnDance: 'mod', gnBackflip: 'fast', gnShowdown: 'fast',
   // Tanaka, and his angel and devil forms
   smCard: 'fast', smCase: 'heavy', smTackle: 'heavy', smUpper: 'heavy', smCoffee: 'mod', smAngel: 'mod', smBow: 'mod', smDevil: 'mod',
-  saJab: 'fast', saFist: 'mod', saGlide: 'mod', saAscend: 'heavy', saBless: 'mod', saWard: 'fast', saStep: 'fast',
+  saJab: 'fast', saFist: 'mod', saGlide: 'mod', saAscend: 'heavy', saBless: 'fast', saWard: 'fast', saStep: 'fast',
   smSlide: 'mod', smSpill: 'mod', sdCrawl: 'heavy', sdTail: 'mod',
-  sdWhip: 'mod', sdTailDrop: 'mod', sdTailLash: 'mod', sdTailUpper: 'heavy', sdChainB: 'mod', saRay: 'fast', saRayLow: 'mod', saRayFly: 'mod', saDive: 'heavy',
+  sdWhip: 'mod', sdTailDrop: 'mod', sdTailLash: 'mod', sdTailUpper: 'heavy', sdChainB: 'fast', saRay: 'fast', saRayLow: 'mod', saRayFly: 'mod', saDive: 'heavy',
   sdLunge: 'mod', sdMaul: 'mod', sdClaw: 'mod', sdUpper: 'heavy', sdBeckon: 'fast', sdChain: 'mod', sdDrain: 'heavy',
 };
 const NO_TELL = new Set(['risingFist', 'smBow', 'saRayFly', 'saDive', 'smAngel', 'smDevil']); // (these have their own long lead-in)
@@ -26692,7 +26693,7 @@ const FL = { N: { su: [10, 24], ac: [10, 16], rc: 10 }, T: { su: [16, 999], ac: 
 const FL_KEY = { staff: { su: 13, ac: 15 }, psychic: { su: 0, ac: 0, rc: 15 }, paladin: { su: 0, ac: 0, rc: 13 } }; // (Lyra: normals recover at least 15F) // (owner: Mei starts up in at least 13F and is active at least 15F)
 // travelling techniques whose first blow lands when the dash / leap arrives (gap dependent): no wind-up frames are added on top of the travel (1.7.16, Tanaka: the added 7-11F put
 // the landing from 300 px at 31-37F, past the 'about frame 26' rule). Active / recovery limits still apply.
-const FL_NOPRE = { salary: /^(Paper Cut Dash|Briefcase Smash|Rush Hour Kick|Wet Floor Slide|Dogeza Uppercut)$/ };
+const FL_NOPRE = { salary: /^(Paper Cut Dash|Briefcase Smash|Rush Hour Kick|Wet Floor Slide|Dogeza Uppercut|Divine Jab|Halo Fist|Angel Glide|Holy Ascension|Beast Lunge|Savage Maul|Tail Lash)$/ };
 const FL_SKIP = /Aegis|Call|Trap|Heal|Guard Dash|Showdown|Rune Seal|Possession|Shell Guard|Decoy|Whirling Guard/i;
 // the training readout was planned when the move started, before these limits: plan it again from the final numbers
 function flFd(f, m) { const d = f.fd; if (!d || d.mv !== m || d.live || d.done) return; d.su = m.startup < 900 ? f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1 : null; d.act = m.active < 900 ? m.active + (m.hitbox && m.hitFrom != null ? m.startup - m.hitFrom : 0) : null; d.rec = m.recovery; }
@@ -26810,6 +26811,7 @@ const JIK = { 'Hip Shot': { far: 3, hit: 2 }, 'Twin Shot': { far: 3, hit: 3 }, '
    Wrapper on startMove, loaded after frame-limits.js (the numbers here are the final ones). TM_ON = false to measure without it. */
 let TM_ON = true;
 const TM_BIAS = { angel: 0, devil: 0 }; // (the forms' own guard bonus: a declared minus measures this much WORSE; added so the table is the measured number)
+const TM_TRAVEL = { 'Paper Cut Dash': 175, 'Wet Floor Slide': 175, 'Dogeza Uppercut': 175, 'Divine Jab': 160, 'Beast Lunge': 160, 'Tail Lash': 165, 'Halo Fist': 120, 'Angel Glide': 120, 'Holy Ascension': 120, 'Briefcase Smash': 190, 'Rush Hour Kick': 190, 'Savage Maul': 150 }; // label -> travel cap in px: with the 14 px/F run that starts after the start-up, a landing by frame 24 means about 120-190 px of run; farther starts fall short
 const TM = {
   angel: { 'Divine Jab': [18, 10, 0, 2], 'Halo Fist': [20, 12, -4, null], 'Angel Glide': [22, 14, -8, null], 'Holy Ascension': [24, 18, -12, null], 'Heaven’s Gaze': [20, 12, -6, null],
     'Feather Flick': [18, 10, 0, 2], 'Halo Swing': [20, 12, -4, 3], 'Pilgrim Step': [18, 10, -2, 2], 'Wing Gust': [20, 12, -6, null], 'Quill Prick': [19, 10, -2, 3], 'Rising Halo': [22, 14, -10, null],
@@ -26828,7 +26830,10 @@ const TM = {
   if (!row) return r;
   m.tmDone = true; m.noFloor = true; // (the owner's ranges go above the -6 guard floor for Tanaka)
   const [su, rc, blk, hit] = row, bias = mode === 'normal' ? 0 : TM_BIAS[mode];
-  const cur = f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1; let d = su - cur;
+  const travel = !!(m.kSeq && (m.kSeq.go === 'dash' || m.kSeq.go === 'leap')); // (a dash / leap lands when it arrives: no wind-up on top of the travel, or the landing from afar passes 24F)
+  if (travel && m.kSeq.go === 'dash' && !m.kSeq.dsp) m.kSeq.dsp = 18; // (full dash speed, 14 px/F)
+  if (travel && TM_TRAVEL[m.label] && m.kSeq.travel > TM_TRAVEL[m.label]) m.kSeq.travel = TM_TRAVEL[m.label]; // (fixed range: a dash / leap that cannot arrive by frame 24 falls short instead)
+  const cur = f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1; let d = travel ? 0 : su - cur;
   if (d > 0) { f.pre += d; m.flPre = (m.flPre || 0) + d; } else if (d < 0) { const x = Math.min(f.pre, -d); f.pre -= x; d += x; if (d < 0) { m.startup = Math.max(1, m.startup + d); if (m.hitFrom != null) m.hitFrom = Math.max(0, m.hitFrom + d); } }
   if (m.preTotal != null) m.preTotal = f.pre;
   m.recovery = rc;
@@ -27015,6 +27020,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'トレーニングのリセット（R）でタナカの憑依クールダウンと憑依状態もリセット。',
       'タナカ：天使・悪魔モードの通常技の名前が英語のままだったのを日本語に。',
       '技が当たって相手が浮いている間でも、後ろ入れでジャンプすると後ろに跳べるように（タナカ・アルドリックなどで前にしか跳べなかった）。',
+      'タナカ：全ての技が24F以内に出るように（ヘルチェーン・祝福も）。ダッシュ技は距離が遠いと届かずに終わる。',
+      '練習モード：相手に技をリピートさせている間は、こちらが攻撃してもガードしない。',
       'カグラ：少し遠い相手に通常技を出すと自動で前に踏み込んで届くように。',
       'カグラ：通常技の押し戻しを弱く。技は発生16F・硬直を短く（18〜22F）・ガードの不利を小さく（−6〜−14）。連携の各段で少し前へ踏み込む。',
       'タナカ：3つのモードで速さを変更。通常は発生15〜18F、天使は発生が遅い（18〜24F）かわり硬直が短く反撃されにくい、悪魔は発生が速い（12〜18F）かわり硬直が長く反撃されやすい。技表も更新。',

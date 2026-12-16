@@ -14,7 +14,7 @@ const FL = { N: { su: [10, 24], ac: [10, 16], rc: 10 }, T: { su: [16, 999], ac: 
 const FL_KEY = { staff: { su: 13, ac: 15 }, psychic: { su: 0, ac: 0, rc: 15 }, paladin: { su: 0, ac: 0, rc: 13 } }; // (Lyra: normals recover at least 15F) // (owner: Mei starts up in at least 13F and is active at least 15F)
 // travelling techniques whose first blow lands when the dash / leap arrives (gap dependent): no wind-up frames are added on top of the travel (1.7.16, Tanaka: the added 7-11F put
 // the landing from 300 px at 31-37F, past the 'about frame 26' rule). Active / recovery limits still apply.
-const FL_NOPRE = { salary: /^(Paper Cut Dash|Briefcase Smash|Rush Hour Kick|Wet Floor Slide|Dogeza Uppercut)$/ };
+const FL_NOPRE = { salary: /^(Paper Cut Dash|Briefcase Smash|Rush Hour Kick|Wet Floor Slide|Dogeza Uppercut|Divine Jab|Halo Fist|Angel Glide|Holy Ascension|Beast Lunge|Savage Maul|Tail Lash)$/ };
 const FL_SKIP = /Aegis|Call|Trap|Heal|Guard Dash|Showdown|Rune Seal|Possession|Shell Guard|Decoy|Whirling Guard/i;
 // the training readout was planned when the move started, before these limits: plan it again from the final numbers
 function flFd(f, m) { const d = f.fd; if (!d || d.mv !== m || d.live || d.done) return; d.su = m.startup < 900 ? f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1 : null; d.act = m.active < 900 ? m.active + (m.hitbox && m.hitFrom != null ? m.startup - m.hitFrom : 0) : null; d.rec = m.recovery; }
