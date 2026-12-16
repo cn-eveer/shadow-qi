@@ -31,7 +31,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Fifth Form: Fire Pillar<span class="tg aa">Anti-air</span><small>High. 5 hits. 17F · −14 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Sixth Form: Lantern Return<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is High · 3 hits. 59F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Seventh Form: Bonfire Moon<small>High. 6 hits. 17F · −12 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Eighth Form: Lingering Ember<small>High. 3 hits. 17F · moves about 100 px · −10 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Eighth Form: Chasing Ember<small>Counter. Dashes forward about 110 px; a blow that lands on him in the next 22 frames (not a low, not a shot) is answered at once with an unblockable cut, 52 damage, +12 on hit. Lows go through it. Nothing hit: 55F of recovery.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Ninth Form: Leaping Spark<small>Mid. 5 hits. 21F · moves about 110 px · −14 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Tenth Form: Dripping Fire<span class="tg ovh">Mid</span><small>Mid. 4 hits. 11F · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Eleventh Form: Spark Turn<span class="tg ovh">Mid</span><small>Mid. 3 hits. 15F · −9 guarded · bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
@@ -85,7 +85,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>伍ノ型 立ち火柱<span class="tg aa">対空</span><small>上段。5ヒット。発生16F · ガード時−14 · 打ち上げ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>陸ノ型 灯返し<small>6F目から24F間の当て身（発生6F）。返しは上段・3ヒット。何も取れなければ全体で59F。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>漆ノ型 篝月<small>上段。6ヒット。発生16F · ガード時−12 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>捌ノ型 残り火<small>上段。3ヒット。発生16F · 約100px進む · ガード時−10 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>捌ノ型 追い火<small>返し技。約110px前へ踏み込み、その後22フレーム以内に受けた攻撃（下段・飛び道具は不可）に即座に反撃、ガード不能、52ダメージ、ヒット+12。下段は返せない。空振りは硬直55F。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>玖ノ型 飛び火<small>中段。5ヒット。発生20F · 約110px進む · ガード時−14 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>拾ノ型 火垂れ<span class="tg ovh">中段</span><small>中段。4ヒット。発生11F · ガード時−12 · ダウン。</small></td><td class="cmd">空中 → → + I</td></tr>
           <tr><td>拾壱ノ型 火の粉返し<span class="tg ovh">中段</span><small>中段。3ヒット。発生15F · ガード時−9 · バウンド。</small></td><td class="cmd">空中 ← ← + K</td></tr>

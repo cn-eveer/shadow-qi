@@ -130,7 +130,7 @@ SPEC_DATA.kagu = [
   { c: '→ → + K', nm: 'Fifth Form: Fire Pillar', hits: [NH('Fifth Form: Fire Pillar', 'high', 14, 9, 34, -28, 'hit:launch', [25, 95, 60, 190], 87, { tr: 60 })] },
   { c: '← ← + U', nm: 'Sixth Form: Lantern Return', hits: [NH('Lantern Stance', null, 6, 24, 30, null, null, null, 0), NS('Sixth Form: Lantern Return', 'mid', 5, 5, [30, 110, 70, 125], 46, { })] },
   { c: '← ← + I', nm: 'Seventh Form: Bonfire Moon', hits: [NS('Bonfire Moon 1', 'mid', 14, 4, [10, 120, 70, 125], 32, { tr: 40 }), NH('Bonfire Moon 2', 'mid', 8, 5, 28, -18, 'hit:kd', [10, 125, 70, 125], 51)] },
-  { c: '← ← + J', nm: 'Eighth Form: Lingering Ember', hits: [NH('Eighth Form: Lingering Ember', 'mid', 16, 5, 24, -14, 'hit:kd', [20, 100, 40, 100], 65, { tr: 100 })] },
+  { c: '← ← + J', nm: 'Eighth Form: Chasing Ember', hits: [NH('Chasing Stance', null, 6, 22, 28, null, null, null, 0), NS('Eighth Form: Chasing Ember', 'mid', 5, 5, [30, 110, 70, 125], 52, { })] }, // (1.7.16: a dashing counter, see kagura-chase.js)
   { c: '← ← + K', nm: 'Ninth Form: Leaping Spark', hits: [NS('Leaping Spark 1', 'mid', 22, 8, [25, 85, 50, 120], 37, { tr: 110 }), NH('Leaping Spark 2', 'high', 10, 7, 32, -22, 'hit:launch', [25, 95, 50, 150], 62)] },
   { c: '(in air) → → + I', nm: 'Tenth Form: Dripping Fire', hits: [NS('Dripping Fire (dive)', 'mid', 11, 14, [30, 90, 40, 80], 35, { air: 110, tr: 60 }), NH('Tenth Form: Dripping Fire', 'mid', 6, 9, 16, -12, 'hit:down', [30, 95, 40, 90], 46)] },
   { c: '(in air) ← ← + K', nm: 'Eleventh Form: Spark Turn', hits: [NS('Spark Turn (wheel)', 'mid', 15, 11, [20, 80, 40, 100], 32, { air: 120, tr: 100 }), NH('Eleventh Form: Spark Turn', 'mid', 4, 11, 19, -9, 'hit:bounce', [30, 85, 40, 80], 41, { cx: 'airsuper' })] },
@@ -202,7 +202,7 @@ SPEC_CFG.kagu = {
     '→ → + K': { id: 'kgRise', slot: 'fKH', mode: 'seq', go: 'dash', goPose: 'kgF5W', dsp: 9, poses: ['kgF5'], winds: ['kgF5W'] },
     '← ← + U': { id: 'kgParry', slot: 'bP', mode: 'parry', counter: 'kgCounter', base: 'pushParry', parryPose: 'kgParry', poses: ['kgParryCut'], winds: ['kgParry'] },
     '← ← + I': { id: 'kgWheel', slot: 'bPH', mode: 'seq', go: 'step', poses: ['kgF7a', 'kgF7b'], winds: ['kgF7W', 'kgF7a'] },
-    '← ← + J': { id: 'kgHeel', slot: 'bK', mode: 'seq', go: 'backstep', poses: ['kgF8'], winds: ['kgF8W'] },
+    '← ← + J': { id: 'kgChase', slot: 'bK', mode: 'parry', counter: 'kgChaseHit', base: 'pushParry', parryPose: 'kgIai', poses: ['kgIaiCut'], winds: ['kgIai'] },
     '← ← + K': { id: 'kgMoon', slot: 'bKH', mode: 'seq', go: 'leap', goPose: 'kgF9Go', poses: ['kgF9a', 'kgF9b'], winds: ['kgF9Go', 'kgF5W'] },
     '(in air) → → + I': { id: 'kgFall', mode: 'seq', go: 'air', air: 'drop', poses: ['kgF10', 'kgF10b'], winds: ['kgF10W', 'kgF10'] },
     '(in air) ← ← + K': { id: 'kgHeelWheel', mode: 'seq', go: 'air', air: 'flip', travel: 110, poses: ['kgF11'], winds: ['kgF11W'] },
@@ -221,7 +221,7 @@ SPEC_CFG.kagu = {
 /* ---- Kagura's cuts hit several times ----
    The blade passes THROUGH them: one cut lands two to five times (the same name, the same pose, one swing), the damage of the cut shared out between its hits.
    KG_HITS: for each technique and super, how many times each of its cuts lands. KG_MULTI: the same for the normals, the jump attacks and the strings' second cuts (see new-style.js). */
-const KG_HITS = { '→ → + U': [3], '→ → + I': [2, 3], '→ → + J': [4], '→ → + K': [5], '← ← + U': [1, 3], '← ← + I': [3, 3], '← ← + J': [3], '← ← + K': [2, 3], '← ← + Punch + Kick': [2, 2, 2, 2, 1] };
+const KG_HITS = { '→ → + U': [3], '→ → + I': [2, 3], '→ → + J': [4], '→ → + K': [5], '← ← + U': [1, 3], '← ← + I': [3, 3], '← ← + K': [2, 3], '← ← + Punch + Kick': [2, 2, 2, 2, 1] };
 // in the air a blow's timing carries him (a dive, a somersault): those cuts keep their one frame of contact, and their other hits follow by themselves two frames apart (new-style.js: kgEcho)
 const KG_ECHO = { 'Dripping Fire (dive)': 2, 'Tenth Form: Dripping Fire': 2, 'Spark Turn (wheel)': 3, 'Eleventh Form: Spark Turn': 3, 'Falling Lantern 1': 2, 'Falling Lantern 2': 2, 'Landing Lantern': 2 };
 const KG_MULTI = { 'Tip Thrust': 2, 'Shin Reap': 2, 'Kesa Cut': 3, 'Body Reap': 3, 'Low Thrust': 2, 'Foot Cut': 2, 'Rising Wind': 2, 'Grass Reap': 3,
@@ -315,7 +315,7 @@ const NF_JA = { // move names (every hit's name too) and sample-combo names
   'Air Thrust': '空中突き', 'Air Reap': '空中薙ぎ', 'Helm Splitter': '兜割り', 'Air Sweep': '空中回し斬り', 'Thrust and Rising Cut': '突き・斬り上げ', 'Rising Cut': '斬り上げ', 'Double Reap': '二段薙ぎ', 'Through Cut': '抜き胴', 'Kesa and Return': '袈裟・逆袈裟', 'Reverse Kesa': '逆袈裟',
   'First Form: Running Bonfire': '壱ノ型 篝火走り', 'Second Form: Drawn Fire': '弐ノ型 抜き火', 'Third Form: Layered Flames': '参ノ型 焔重ね', 'Layered Flames 1': '焔重ね・一', 'Layered Flames 2': '焔重ね・二',
   'Fourth Form: Creeping Fire': '肆ノ型 地這い火', 'Fifth Form: Fire Pillar': '伍ノ型 立ち火柱', 'Sixth Form: Lantern Return': '陸ノ型 灯返し', 'Lantern Stance': '灯の構え',
-  'Seventh Form: Bonfire Moon': '漆ノ型 篝月', 'Bonfire Moon 1': '篝月・一', 'Bonfire Moon 2': '篝月・二', 'Eighth Form: Lingering Ember': '捌ノ型 残り火', 'Ninth Form: Leaping Spark': '玖ノ型 飛び火', 'Leaping Spark 1': '飛び火・一', 'Leaping Spark 2': '飛び火・二',
+  'Seventh Form: Bonfire Moon': '漆ノ型 篝月', 'Bonfire Moon 1': '篝月・一', 'Bonfire Moon 2': '篝月・二', 'Eighth Form: Chasing Ember': '捌ノ型 追い火', 'Chasing Stance': '追い火の構え', 'Ninth Form: Leaping Spark': '玖ノ型 飛び火', 'Leaping Spark 1': '飛び火・一', 'Leaping Spark 2': '飛び火・二',
   'Tenth Form: Dripping Fire': '拾ノ型 火垂れ', 'Dripping Fire (dive)': '火垂れ（降下）', 'Eleventh Form: Spark Turn': '拾壱ノ型 火の粉返し', 'Spark Turn (wheel)': '火の粉返し（回転）',
   'Lv2 Super: Final Form: Thousand Lanterns': 'Lv2超必殺技：終ノ型 千灯万華', 'Final Form: Thousand Lanterns': '終ノ型 千灯万華', 'Lantern Cut 1': '灯斬り・一', 'Lantern Cut 2': '灯斬り・二', 'Lantern Cut 3': '灯斬り・三', 'Lantern Cut 4': '灯斬り・四', 'Ten Thousand Blossoms': '万華',
   'Flame Mantle (power-up)': '焔纏い', 'Mantle Burst': '纏い火',

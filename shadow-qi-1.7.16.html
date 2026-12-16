@@ -2328,7 +2328,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Fifth Form: Fire Pillar<span class="tg aa">Anti-air</span><small>High. 5 hits. 17F · −14 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Sixth Form: Lantern Return<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is High · 3 hits. 59F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Seventh Form: Bonfire Moon<small>High. 6 hits. 17F · −12 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Eighth Form: Lingering Ember<small>High. 3 hits. 17F · moves about 100 px · −10 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Eighth Form: Chasing Ember<small>Counter. Dashes forward about 110 px; a blow that lands on him in the next 22 frames (not a low, not a shot) is answered at once with an unblockable cut, 52 damage, +12 on hit. Lows go through it. Nothing hit: 55F of recovery.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Ninth Form: Leaping Spark<small>Mid. 5 hits. 21F · moves about 110 px · −14 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Tenth Form: Dripping Fire<span class="tg ovh">Mid</span><small>Mid. 4 hits. 11F · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Eleventh Form: Spark Turn<span class="tg ovh">Mid</span><small>Mid. 3 hits. 15F · −9 guarded · bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
@@ -2382,7 +2382,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>伍ノ型 立ち火柱<span class="tg aa">対空</span><small>上段。5ヒット。発生16F · ガード時−14 · 打ち上げ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>陸ノ型 灯返し<small>6F目から24F間の当て身（発生6F）。返しは上段・3ヒット。何も取れなければ全体で59F。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>漆ノ型 篝月<small>上段。6ヒット。発生16F · ガード時−12 · ダウン。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>捌ノ型 残り火<small>上段。3ヒット。発生16F · 約100px進む · ガード時−10 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>捌ノ型 追い火<small>返し技。約110px前へ踏み込み、その後22フレーム以内に受けた攻撃（下段・飛び道具は不可）に即座に反撃、ガード不能、52ダメージ、ヒット+12。下段は返せない。空振りは硬直55F。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>玖ノ型 飛び火<small>中段。5ヒット。発生20F · 約110px進む · ガード時−14 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>拾ノ型 火垂れ<span class="tg ovh">中段</span><small>中段。4ヒット。発生11F · ガード時−12 · ダウン。</small></td><td class="cmd">空中 → → + I</td></tr>
           <tr><td>拾壱ノ型 火の粉返し<span class="tg ovh">中段</span><small>中段。3ヒット。発生15F · ガード時−9 · バウンド。</small></td><td class="cmd">空中 ← ← + K</td></tr>
@@ -7846,7 +7846,7 @@ function applyHit(a, d, h, side, hb, hu) {
     sparks(cx, cy, 'block'); sfx('block'); if (!d.passT || game.frame - d.passT > 12) { d.passT = game.frame; popText(d.x, GROUND - d.y - 180, 'SHIELD', '255,225,140'); }
     game.freeze = Math.max(game.freeze, 3); return 'block';
   }
-  if (d.state === 'attack' && d.move && d.move.parry && !(a.move && a.move.kGrab) && d.mf > d.move.startup && d.mf <= d.move.startup + d.move.active + (d.key === 'paladin' && ((a.y || 0) > 12 || h.meteor || h.overhead || heightOfLabel(a.key, h.label) === 'ovh') ? 12 : 0) /* (Aldric's ← ← + U parry holds longer against jump attacks and overheads) */ && !(d.move.frontOnly && side !== -d.facing) && !(h.proj && d.move.noProjParry) && (a.key !== 'psychic' || d.move.projStun) && !(d.move.lowParry && !h.low && !h.proj && a.key !== 'psychic')) { parryCounter(d, a, h); return null; } // (noProjParry: Tetsu's parries answer blows, not projectiles; Lyra's magic can't be parried — except by Aldric's parries, projStun, which stun whoever shot or cast it)
+  if (d.state === 'attack' && d.move && d.move.parry && !(a.move && a.move.kGrab) && d.mf > d.move.startup && d.mf <= d.move.startup + d.move.active + (d.key === 'paladin' && ((a.y || 0) > 12 || h.meteor || h.overhead || heightOfLabel(a.key, h.label) === 'ovh') ? 12 : 0) /* (Aldric's ← ← + U parry holds longer against jump attacks and overheads) */ && !(d.move.frontOnly && side !== -d.facing) && !(h.proj && d.move.noProjParry) && (a.key !== 'psychic' || d.move.projStun) && !(d.move.lowParry && !h.low && !h.proj && a.key !== 'psychic') && !(d.move.noLowParry && (h.low || (typeof heightOfLabel === 'function' && heightOfLabel(a.key, h.label) === 'low')))) { parryCounter(d, a, h); return null; } // (noProjParry: Tetsu's parries answer blows, not projectiles; Lyra's magic can't be parried — except by Aldric's parries, projStun, which stun whoever shot or cast it)
   if (d.state === 'down') { // ground hit: a low attack on a downed opponent
     const dmg = Math.max(1, Math.round(h.dmg * 0.6));
     d.hp = Math.max(game.training ? 1 : 0, d.hp - dmg); d.otgUsed = true; d.flash = 7;
@@ -17145,7 +17145,7 @@ SPEC_DATA.kagu = [
   { c: '→ → + K', nm: 'Fifth Form: Fire Pillar', hits: [NH('Fifth Form: Fire Pillar', 'high', 14, 9, 34, -28, 'hit:launch', [25, 95, 60, 190], 87, { tr: 60 })] },
   { c: '← ← + U', nm: 'Sixth Form: Lantern Return', hits: [NH('Lantern Stance', null, 6, 24, 30, null, null, null, 0), NS('Sixth Form: Lantern Return', 'mid', 5, 5, [30, 110, 70, 125], 46, { })] },
   { c: '← ← + I', nm: 'Seventh Form: Bonfire Moon', hits: [NS('Bonfire Moon 1', 'mid', 14, 4, [10, 120, 70, 125], 32, { tr: 40 }), NH('Bonfire Moon 2', 'mid', 8, 5, 28, -18, 'hit:kd', [10, 125, 70, 125], 51)] },
-  { c: '← ← + J', nm: 'Eighth Form: Lingering Ember', hits: [NH('Eighth Form: Lingering Ember', 'mid', 16, 5, 24, -14, 'hit:kd', [20, 100, 40, 100], 65, { tr: 100 })] },
+  { c: '← ← + J', nm: 'Eighth Form: Chasing Ember', hits: [NH('Chasing Stance', null, 6, 22, 28, null, null, null, 0), NS('Eighth Form: Chasing Ember', 'mid', 5, 5, [30, 110, 70, 125], 52, { })] }, // (1.7.16: a dashing counter, see kagura-chase.js)
   { c: '← ← + K', nm: 'Ninth Form: Leaping Spark', hits: [NS('Leaping Spark 1', 'mid', 22, 8, [25, 85, 50, 120], 37, { tr: 110 }), NH('Leaping Spark 2', 'high', 10, 7, 32, -22, 'hit:launch', [25, 95, 50, 150], 62)] },
   { c: '(in air) → → + I', nm: 'Tenth Form: Dripping Fire', hits: [NS('Dripping Fire (dive)', 'mid', 11, 14, [30, 90, 40, 80], 35, { air: 110, tr: 60 }), NH('Tenth Form: Dripping Fire', 'mid', 6, 9, 16, -12, 'hit:down', [30, 95, 40, 90], 46)] },
   { c: '(in air) ← ← + K', nm: 'Eleventh Form: Spark Turn', hits: [NS('Spark Turn (wheel)', 'mid', 15, 11, [20, 80, 40, 100], 32, { air: 120, tr: 100 }), NH('Eleventh Form: Spark Turn', 'mid', 4, 11, 19, -9, 'hit:bounce', [30, 85, 40, 80], 41, { cx: 'airsuper' })] },
@@ -17217,7 +17217,7 @@ SPEC_CFG.kagu = {
     '→ → + K': { id: 'kgRise', slot: 'fKH', mode: 'seq', go: 'dash', goPose: 'kgF5W', dsp: 9, poses: ['kgF5'], winds: ['kgF5W'] },
     '← ← + U': { id: 'kgParry', slot: 'bP', mode: 'parry', counter: 'kgCounter', base: 'pushParry', parryPose: 'kgParry', poses: ['kgParryCut'], winds: ['kgParry'] },
     '← ← + I': { id: 'kgWheel', slot: 'bPH', mode: 'seq', go: 'step', poses: ['kgF7a', 'kgF7b'], winds: ['kgF7W', 'kgF7a'] },
-    '← ← + J': { id: 'kgHeel', slot: 'bK', mode: 'seq', go: 'backstep', poses: ['kgF8'], winds: ['kgF8W'] },
+    '← ← + J': { id: 'kgChase', slot: 'bK', mode: 'parry', counter: 'kgChaseHit', base: 'pushParry', parryPose: 'kgIai', poses: ['kgIaiCut'], winds: ['kgIai'] },
     '← ← + K': { id: 'kgMoon', slot: 'bKH', mode: 'seq', go: 'leap', goPose: 'kgF9Go', poses: ['kgF9a', 'kgF9b'], winds: ['kgF9Go', 'kgF5W'] },
     '(in air) → → + I': { id: 'kgFall', mode: 'seq', go: 'air', air: 'drop', poses: ['kgF10', 'kgF10b'], winds: ['kgF10W', 'kgF10'] },
     '(in air) ← ← + K': { id: 'kgHeelWheel', mode: 'seq', go: 'air', air: 'flip', travel: 110, poses: ['kgF11'], winds: ['kgF11W'] },
@@ -17236,7 +17236,7 @@ SPEC_CFG.kagu = {
 /* ---- Kagura's cuts hit several times ----
    The blade passes THROUGH them: one cut lands two to five times (the same name, the same pose, one swing), the damage of the cut shared out between its hits.
    KG_HITS: for each technique and super, how many times each of its cuts lands. KG_MULTI: the same for the normals, the jump attacks and the strings' second cuts (see new-style.js). */
-const KG_HITS = { '→ → + U': [3], '→ → + I': [2, 3], '→ → + J': [4], '→ → + K': [5], '← ← + U': [1, 3], '← ← + I': [3, 3], '← ← + J': [3], '← ← + K': [2, 3], '← ← + Punch + Kick': [2, 2, 2, 2, 1] };
+const KG_HITS = { '→ → + U': [3], '→ → + I': [2, 3], '→ → + J': [4], '→ → + K': [5], '← ← + U': [1, 3], '← ← + I': [3, 3], '← ← + K': [2, 3], '← ← + Punch + Kick': [2, 2, 2, 2, 1] };
 // in the air a blow's timing carries him (a dive, a somersault): those cuts keep their one frame of contact, and their other hits follow by themselves two frames apart (new-style.js: kgEcho)
 const KG_ECHO = { 'Dripping Fire (dive)': 2, 'Tenth Form: Dripping Fire': 2, 'Spark Turn (wheel)': 3, 'Eleventh Form: Spark Turn': 3, 'Falling Lantern 1': 2, 'Falling Lantern 2': 2, 'Landing Lantern': 2 };
 const KG_MULTI = { 'Tip Thrust': 2, 'Shin Reap': 2, 'Kesa Cut': 3, 'Body Reap': 3, 'Low Thrust': 2, 'Foot Cut': 2, 'Rising Wind': 2, 'Grass Reap': 3,
@@ -17330,7 +17330,7 @@ const NF_JA = { // move names (every hit's name too) and sample-combo names
   'Air Thrust': '空中突き', 'Air Reap': '空中薙ぎ', 'Helm Splitter': '兜割り', 'Air Sweep': '空中回し斬り', 'Thrust and Rising Cut': '突き・斬り上げ', 'Rising Cut': '斬り上げ', 'Double Reap': '二段薙ぎ', 'Through Cut': '抜き胴', 'Kesa and Return': '袈裟・逆袈裟', 'Reverse Kesa': '逆袈裟',
   'First Form: Running Bonfire': '壱ノ型 篝火走り', 'Second Form: Drawn Fire': '弐ノ型 抜き火', 'Third Form: Layered Flames': '参ノ型 焔重ね', 'Layered Flames 1': '焔重ね・一', 'Layered Flames 2': '焔重ね・二',
   'Fourth Form: Creeping Fire': '肆ノ型 地這い火', 'Fifth Form: Fire Pillar': '伍ノ型 立ち火柱', 'Sixth Form: Lantern Return': '陸ノ型 灯返し', 'Lantern Stance': '灯の構え',
-  'Seventh Form: Bonfire Moon': '漆ノ型 篝月', 'Bonfire Moon 1': '篝月・一', 'Bonfire Moon 2': '篝月・二', 'Eighth Form: Lingering Ember': '捌ノ型 残り火', 'Ninth Form: Leaping Spark': '玖ノ型 飛び火', 'Leaping Spark 1': '飛び火・一', 'Leaping Spark 2': '飛び火・二',
+  'Seventh Form: Bonfire Moon': '漆ノ型 篝月', 'Bonfire Moon 1': '篝月・一', 'Bonfire Moon 2': '篝月・二', 'Eighth Form: Chasing Ember': '捌ノ型 追い火', 'Chasing Stance': '追い火の構え', 'Ninth Form: Leaping Spark': '玖ノ型 飛び火', 'Leaping Spark 1': '飛び火・一', 'Leaping Spark 2': '飛び火・二',
   'Tenth Form: Dripping Fire': '拾ノ型 火垂れ', 'Dripping Fire (dive)': '火垂れ（降下）', 'Eleventh Form: Spark Turn': '拾壱ノ型 火の粉返し', 'Spark Turn (wheel)': '火の粉返し（回転）',
   'Lv2 Super: Final Form: Thousand Lanterns': 'Lv2超必殺技：終ノ型 千灯万華', 'Final Form: Thousand Lanterns': '終ノ型 千灯万華', 'Lantern Cut 1': '灯斬り・一', 'Lantern Cut 2': '灯斬り・二', 'Lantern Cut 3': '灯斬り・三', 'Lantern Cut 4': '灯斬り・四', 'Ten Thousand Blossoms': '万華',
   'Flame Mantle (power-up)': '焔纏い', 'Mantle Burst': '纏い火',
@@ -17955,7 +17955,7 @@ const KG_SW = {
   'Fourth Form: Creeping Fire': { th: -10 }, 'Fifth Form: Fire Pillar': { a: [-84, 96], fire: 1.3 },
   'Lantern Stance': { hold: 84 }, 'Sixth Form: Lantern Return': { a: [84, -34] },
   'Bonfire Moon 1': { a: [180, -180], k: 0.3, fire: 1.2 }, 'Bonfire Moon 2': { a: [112, -44] },
-  'Eighth Form: Lingering Ember': { th: 2, fire: 1.3 },
+  'Eighth Form: Chasing Ember': { th: 2, fire: 1.3 }, 'Chasing Stance': { hold: 60 },
   'Leaping Spark 1': { a: [132, -72] }, 'Leaping Spark 2': { a: [-70, 110] },
   'Dripping Fire (dive)': { th: -52, fire: 1.2 }, 'Tenth Form: Dripping Fire': { a: [60, -58] },
   'Spark Turn (wheel)': { hold: 60, fire: 1.2 }, 'Eleventh Form: Spark Turn': { a: [104, -52] },
@@ -26853,7 +26853,7 @@ let KG_ON = true;
 const KG_TUNE = {
   'Kesa Cut': [10, 12, -8], 'Body Reap': [10, 12, -6], 'Rising Wind': [12, 16, -10], 'Grass Reap': [10, 12, -6],
   'Second Form: Drawn Fire': [16, 20, -10], 'Third Form: Layered Flames': [16, 20, -12], 'Fourth Form: Creeping Fire': [16, 18, -8], 'Fifth Form: Fire Pillar': [16, 22, -14],
-  'First Form: Running Bonfire': [16, 18, -6], 'Seventh Form: Bonfire Moon': [16, 20, -12], 'Eighth Form: Lingering Ember': [16, 18, -10], 'Ninth Form: Leaping Spark': [20, 22, -14]
+  'First Form: Running Bonfire': [16, 18, -6], 'Seventh Form: Bonfire Moon': [16, 20, -12], 'Ninth Form: Leaping Spark': [20, 22, -14]
 };
 const KG_AUTO_MIN = 130, KG_AUTO_MAX = 250, KG_AUTO_PX = 110, KG_AUTO_F = 9;
 const KG_STEP_PX = 40, KG_STEP_F = 6, KG_STEP_GAP = 70;
@@ -26876,6 +26876,20 @@ const KG_STEP_PX = 40, KG_STEP_F = 6, KG_STEP_GAP = 70;
   if (m.normal && !m.inString && f.y <= 0 && !m.kgAuto) { const o0 = typeof other === 'function' ? other(f) : null, gap0 = o0 ? Math.abs(o0.x - f.x) : 0;
     if (o0 && gap0 >= KG_AUTO_MIN && gap0 <= KG_AUTO_MAX && !['knock', 'down'].includes(o0.state)) { m.kgAuto = true; const of2 = m.onFrame; m.onFrame = function (f2, o2, mf) { if (of2) of2.apply(this, arguments);
       if (mf >= 1 && mf <= KG_AUTO_F && f2.y <= 0) { const gap = Math.abs(o2.x - f2.x); if (gap > KG_STEP_GAP) { f2.x += f2.facing * Math.min(KG_AUTO_PX / KG_AUTO_F, gap - KG_STEP_GAP); if (typeof WALL_L !== 'undefined') f2.x = Math.max(WALL_L, Math.min(WALL_R, f2.x)); } } }; } }
+  return r; }; }
+
+/* ===== ← ← + J  Eighth Form: Chasing Ember (1.7.16, owner: 'dash forward; if he is hit in the active frames he hits back, +12 on hit, only a counter, not against lows') =====
+   A parry (kgChase, from the 5th frame for 22F) that runs forward 8 px/F for 14F (about 112 px, stops KG_CHASE_GAP short). A non-low blow that lands in the window is answered by the
+   counter (kgChaseHit, unblockable, 52 damage) which leaves +12 on hit. Lows go through (noLowParry in applyHit); projectiles are not parried. A whiff is the full 5+22+28F. */
+const KG_CHASE_SPEED = 8, KG_CHASE_F = 14, KG_CHASE_GAP = 70, KG_CHASE_HIT = 12;
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
+  const m = f && f.key === 'kagu' && f.state === 'attack' ? f.move : null;
+  if (!KG_ON || !m || m.kgChaseDone || (m.id !== 'kgChase' && m.id !== 'kgChaseHit')) return r;
+  m.kgChaseDone = true;
+  if (m.id === 'kgChase') { m.noLowParry = true; m.noProjParry = true; m.noFloor = true;
+    const of = m.onFrame; m.onFrame = function (f2, o2, mf) { if (of) of.apply(this, arguments);
+      if (mf >= 1 && mf <= KG_CHASE_F && f2.y <= 0) { const gap = Math.abs(o2.x - f2.x); if (gap > KG_CHASE_GAP) { f2.x += f2.facing * Math.min(KG_CHASE_SPEED, gap - KG_CHASE_GAP); if (typeof WALL_L !== 'undefined') f2.x = Math.max(WALL_L, Math.min(WALL_R, f2.x)); } } }; }
+  else { m.noFloor = true; m.kd = false; m.specHit = KG_CHASE_HIT; const t = { ...(m.f171t || {}), hit: KG_CHASE_HIT }; m.f171t = t; f.lastF171t = t; }
   return r; }; }
 
 </script>
@@ -27023,6 +27037,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'タナカ：全ての技が24F以内に出るように（ヘルチェーン・祝福も）。ダッシュ技は距離が遠いと届かずに終わる。',
       '練習モード：相手に技をリピートさせている間は、こちらが攻撃してもガードしない。',
       '技表：発生フレームを実測値に更新（10キャラ）。',
+      'カグラ：← ← + J が前進カウンターに変更（追い火）。攻撃を受けると反撃してヒット+12。下段には効かない。',
       'カグラ：少し遠い相手に通常技を出すと自動で前に踏み込んで届くように。',
       'カグラ：通常技の押し戻しを弱く。技は発生16F・硬直を短く（18〜22F）・ガードの不利を小さく（−6〜−14）。連携の各段で少し前へ踏み込む。',
       'タナカ：3つのモードで速さを変更。通常は発生15〜18F、天使は発生が遅い（18〜24F）かわり硬直が短く反撃されにくい、悪魔は発生が速い（12〜18F）かわり硬直が長く反撃されやすい。技表も更新。',

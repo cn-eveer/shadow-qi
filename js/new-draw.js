@@ -39,7 +39,7 @@ const KG_SW = {
   'Fourth Form: Creeping Fire': { th: -10 }, 'Fifth Form: Fire Pillar': { a: [-84, 96], fire: 1.3 },
   'Lantern Stance': { hold: 84 }, 'Sixth Form: Lantern Return': { a: [84, -34] },
   'Bonfire Moon 1': { a: [180, -180], k: 0.3, fire: 1.2 }, 'Bonfire Moon 2': { a: [112, -44] },
-  'Eighth Form: Lingering Ember': { th: 2, fire: 1.3 },
+  'Eighth Form: Chasing Ember': { th: 2, fire: 1.3 }, 'Chasing Stance': { hold: 60 },
   'Leaping Spark 1': { a: [132, -72] }, 'Leaping Spark 2': { a: [-70, 110] },
   'Dripping Fire (dive)': { th: -52, fire: 1.2 }, 'Tenth Form: Dripping Fire': { a: [60, -58] },
   'Spark Turn (wheel)': { hold: 60, fire: 1.2 }, 'Eleventh Form: Spark Turn': { a: [104, -52] },
