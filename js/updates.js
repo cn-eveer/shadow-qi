@@ -4,6 +4,18 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.15', date: '2026-12-16', notes: [
+    { g: '全員', items: [
+      '連続技サンプルは5ヒット以上のものだけ。超必殺を使うサンプルは削除。',
+      '「打ち上げ！」「バウンド！」の文字表示を廃止。',
+    ] },
+    { g: 'テツ', items: [
+      '空中の新技：→→＋U 気掌押し、→→＋J 突進蹴り、←←＋I 壁砕き掌。浮かせた相手を壁まで運べる。',
+      '壁砕き：壁に叩きつけて、跳ね返ってきた相手に連続技が続く（ジャグル・バウンドには数えない）。',
+      '鉄肘（I,I）は壁の近くで壁砕きになる。',
+      '空中←←＋Kの旋風脚：宙返りしながら回り、気の渦をまとって蹴る。',
+    ] },
+  ] },
   { v: '1.7.14', date: '2026-12-16', notes: [
     { g: '全員', items: [
       'ガードされると最低−6F不利。連続技は1発ずつ最後まで動き、最後の一撃は−16F。',

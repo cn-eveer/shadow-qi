@@ -47,6 +47,7 @@ const SPEC_COMBOS = {
   { type: 'Links', n: 'Jab links into the tackle', tier: 'Short · medium', bars: '0', steps: [{ r: 'U' }, { r: 'U', k: 'link' }, { r: '↓ + U', k: 'link' }, { r: '↓ + Punch + Kick', k: 'scancel' }] },
   { type: 'Juggles', n: 'Tackle into air juggle', tier: 'Medium · strong', bars: '0', steps: [{ r: '↓ + Punch + Kick' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' } ] },
   { type: 'Juggles', n: 'Tackle launch → Rising Fist', tier: 'Medium', bars: '0', steps: [{ r: '↓ + Punch + Kick' }, { r: '↓ + I', k: 'juggle' }] },
+  { type: 'Juggles', n: 'Carry to the wall: Push Palm → Rush Kick → Wall Smash Palm', tier: 'Long · strong', bars: '0', ax: 430, bx: 520, steps: [{ r: '↓ + I' }, { r: '(in air) → → + U', k: 'juggle', jump: true }, { r: '(in air) → → + J', k: 'aircancel' }, { r: '(in air) ← ← + I', k: 'aircancel' }, { r: 'U', k: 'free' }, { r: 'U', k: 'link' }, { r: 'I', k: 'link' }] },
 ],
   staff: [ // Mei: long reach, the staff ram and sweep, anti-airs and cloud juggles
   { type: 'Links', n: 'Tap confirm into Cloud Launcher', tier: 'Short · weak', bars: '0', ch: 'CH', steps: [{ r: 'U, I', h: 0 }, { r: 'U, I', h: 1, k: 'string' }] },
@@ -73,7 +74,7 @@ const SPEC_COMBO_JA = {
   'Counter-hit Long Thrust link': 'カウンター長棍突きからつなぎ',
   'Jab links into the tackle': 'つなぎから捨て身タックル', 'Ox charge → Snake Strike': '牛突蹴り→蛇の一撃', 'Ox charge → Dog Bite Cut': '牛突蹴り→犬噛み斬り', 'Dragon bounce → Rat Dash Kick → flurry': '龍落とし→鼠走り蹴り→連撃',
   'Dragon bounce → Ox Push': '龍落とし→牛押し', 'Dog cross-through': '犬抜け斬り', 'Tackle launch → flurry': 'タックルで打ち上げ→連撃', 'Tackle into air juggle': '捨て身タックルから空中コンボ',
-  'Twin Jab Stamp': '連拳踏み蹴り', 'Kick-Palm Burst': '蹴り掌打', 'Iron Elbow punish': '鉄肘で反撃', 'Tackle launch → Rising Fist': 'タックルで打ち上げ→昇拳',
+  'Twin Jab Stamp': '連拳踏み蹴り', 'Kick-Palm Burst': '蹴り掌打', 'Iron Elbow punish': '鉄肘で反撃', 'Carry to the wall: Push Palm → Rush Kick → Wall Smash Palm': '壁まで運ぶ：気掌押し→突進蹴り→壁砕き掌', 'Tackle launch → Rising Fist': 'タックルで打ち上げ→昇拳',
   'Staff ram into air juggle': '棍の体当たりから空中コンボ', 'Staff ram into air strike': '棍の体当たりから空中攻撃', 'Long Thrust into the sliding sweep': '長棍突きから滑り棍払い', 'Staff ram launch → Cloud Launcher': '棍の体当たりで打ち上げ→雲昇り打ち',
   'Jab confirm': 'ジャブ確認', 'Beast Chain power-up: Thunder → Dog → Ox → Fang': '十二獣連（パワーアップ）：雷球→犬→牛→蛇', 'Beast Chain power-up: Thunder → Dog → Dragon → flurry': '十二獣連（パワーアップ）：雷球→犬→龍→連撃', 'Beast Chain power-up: Thunder → Ox → Fang → Dragon → flurry': '十二獣連（パワーアップ）：雷球→牛→蛇→龍→連撃', 'Beast Chain power-up: Thunder → Ox → Dog → Dragon → flurry': '十二獣連（パワーアップ）：雷球→牛→犬→龍→連撃', 'Counter-hit Palm into jab': 'カウンター掌からジャブ', 'Link chain into Lv1': 'つなぎからLv1', 'Jump-in links into launcher': '飛び込みから打ち上げ',
   'Thunder stun → heavy confirm': '虎雷球で気絶→強攻撃確認', 'Low confirm into Lv1': '下段確認からLv1', 'Bread and butter': '基本コンボ', 'Rat feint → low sweep': '鼠の見せ足払い→下段', 'Rat feint → overhead heel': '鼠の見せ足払い→頭上段', 'Rabbit Moon Leap: anti-air bounce': '兎の月跳びで対空→バウンド', 'Beast Chain: Snake → Dragon → flurry': '十二獣連：蛇→龍→連撃', 'Horse Hoof Kick into Rising Fang': '馬蹄蹴りから蛇の昇り牙',
