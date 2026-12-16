@@ -48,7 +48,7 @@ function normalMove(ch, kind, str, stance) {
 // a steady-speed horizontal path: x0 toward tx at v px per frame, stopping when it gets there (1.7.10: the same speed whatever the distance)
 const lerpV = (x0, tx, frames, v) => x0 + Math.sign(tx - x0) * Math.min(Math.abs(tx - x0), v * frames);
 // Tetsu's three heavy charges used to take 34-48 frames to land from 300 px (the 'dash moves land by about frame 26-30' rule is built into the data-driven fighters only). From far away they now close the same distance faster; close up nothing changes.
-const TETSU_LEAP_N = 9, TETSU_LEAP_MIN = 7, TETSU_CHARGE_V = 22, TETSU_CHARGE_T = 8, TETSU_LARIAT_T = 9; // (1.7.16: Tetsu lands by frame 24)
+const TETSU_LEAP_N = 7, TETSU_LEAP_MIN = 7, TETSU_CHARGE_V = 22, TETSU_CHARGE_T = 8, TETSU_LARIAT_T = 9; // (1.7.16: Tetsu lands by frame 24)
 function normalMoveBase(ch, kind, str, stance) {
   const isK = kind === 'k', air = stance === 'j';
   const hb = NB[stance][kind][str].slice();
