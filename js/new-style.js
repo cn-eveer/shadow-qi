@@ -149,7 +149,7 @@ function kaguParts(a, mv) {
    Every hit he lands with the katana (a guarded one does not count) lights one of the three lights at his feet. At three the katana is engulfed in flame, and the next ONE sword
    command that touches them — hit or guarded — is stronger: +10 frames for him when it is guarded, and when it hits +7 frames and damage x1.25, on top of the command's own numbers
    (every hit of that command). Then the flame goes out and the count starts again; the hits of the flamed command do not count. The hilt ram, the grab and the shot's fire are not the blade. */
-const KG_FLAME = { need: 7, guard: 10, hit: 7, dmg: 1.25 };
+const KG_FLAME = { need: 5, guard: 7, hit: 7, dmg: 1.25 }; // (1.7.14 owner: five hits light the blade, +7 on guard AND +7 on hit; the guard bonus is added in js/kagu-flame.js, after every other wrapper has set the guard stun)
 const MH_RULE = { kagu: KG_FLAME }; // (Mirai has no such rule any more: her hearts are a barrier, see new-fighters.js)
 const kgSword = (a, h) => { const mv = a && a.state === 'attack' && a.move; return mv && !mv.kTackle && !mv.kGrab && !mv.kPower && !(h && h.proj) ? mv : null; };
 { const base = applyHit; applyHit = function (a, d, h) {
@@ -166,12 +166,12 @@ const kgSword = (a, h) => { const mv = a && a.state === 'attack' && a.move; retu
       if (more) arguments[2] = h = { ...h, hitstop: Math.min(h.hitstop != null ? h.hitstop : 8, 3) }; }
     if (fl && h.dmg && !h.kgEchoHit) { arguments[2] = h = { ...h, dmg: Math.round(h.dmg * R.dmg) }; echoLast = Math.round(echoLast * R.dmg); }
     const r = base.apply(this, arguments);
-    if (!mv && h.kgShotFlamed && (r === 'hit' || r === 'block')) { a.kgFlame = false; a.kgHits = 0; a.kgOutT = 30; a.kgBurst = { x: d.x, y: d.y, t: 18 }; if (r === 'block' && d.state === 'blockstun') d.stun += R.guard; return r; }
+    if (!mv && h.kgShotFlamed && (r === 'hit' || r === 'block')) { a.kgFlame = false; a.kgHits = 0; a.kgOutT = 30; a.kgBurst = { x: d.x, y: d.y, t: 18 }; if (r === 'block' && d.state === 'blockstun') a.kgGuardPlus = game.frame; return r; }
     if (!mv) { if (r === 'hit' && h.proj && !a.kgFlame) kgCount(a, null); return r; }
     if (echoN > 1 && (r === 'hit' || r === 'block')) a.kgEcho = { mv, d, left: echoN - 1, t: KG_GAP, last: echoLast, rest: Array.prototype.slice.call(arguments, 3), // (the cut's other hits: the same blow, without its launch — the first hit has done that)
       h: { ...h, kgEchoHit: true, launch: false, bounce: false, kd: false, relaunch: false, neutralLaunch: false, meteor: false, cpLaunch: false, stunT: 0, push: 0, jugVy: 0, launchVy: 0, kdVx: 0, kdVy: 0 } };
     if (fl && (r === 'hit' || r === 'block')) { if (a.kgFlame) { a.kgFlame = false; a.kgHits = 0; a.kgOutT = 30; if (a.key === 'mirai') a.kgBurst = { x: d.x, y: d.y, t: 18 }; }
-      if (r === 'hit' && d.state === 'hitstun') d.stun += R.hit; else if (r === 'block' && d.state === 'blockstun') d.stun += R.guard; }
+      if (r === 'hit' && d.state === 'hitstun') d.stun += R.hit; else if (r === 'block' && d.state === 'blockstun') a.kgGuardPlus = game.frame; }
     else if (r === 'hit' && !fl && !a.kgFlame) kgCount(a, mv);
     return r; }; }
 function kgFlush(a) { const e = a.kgEcho; if (!e) return; a.kgEcho = null; if (e.d.ko || e.d.hp <= 0) return; while (e.left-- > 0) applyHit(a, e.d, { ...e.h, dmg: e.left === 0 ? e.last : e.h.dmg, kgEchoEnd: e.left === 0, hitstop: 0 }, ...e.rest); }

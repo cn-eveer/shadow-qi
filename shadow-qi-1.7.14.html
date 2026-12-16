@@ -2280,7 +2280,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card kagu" data-tab="kagu" data-lang="en">
       <h2>KAGURA<span>Wandering Samurai</span></h2>
-      <p class="blurb">A wandering swordsman of the Hitō style: a katana and fire. Every attack is the blade, and no two cuts move alike. Every cut lands two or three times (for the damage of one cut). Seven hits that connect (one cut is two or three hits) light the katana by themselves: the next sword command that touches them is 10 frames better when guarded, and on hit 7 frames better with ×1.25 damage. Then the flame goes out and the count starts again. His techniques are eleven numbered forms; the supers hang lanterns of fire round the enemy and burst them. P + K is the Flame Mantle for ten seconds: the blade burns, and every blow that lands leaves them burning for 3 seconds (1 HP every 0.3 s, never lethal).</p>
+      <p class="blurb">A wandering swordsman of the Hitō style: a katana and fire. Every attack is the blade, and no two cuts move alike. Every cut lands two or three times (for the damage of one cut). Five hits that connect (one cut is two or three hits) light the katana by themselves: the next sword command that touches them is 7 frames better when guarded, and on hit 7 frames better with ×1.25 damage. Then the flame goes out and the count starts again. His techniques are eleven numbered forms; the supers hang lanterns of fire round the enemy and burst them. P + K is the Flame Mantle for ten seconds: the blade burns, and every blow that lands leaves them burning for 3 seconds (1 HP every 0.3 s, never lethal).</p>
+      <p class="note"><b>Normals armor (v1.7.14).</b> His high and body-height normals (U, I, K, ↓ + I) are armored through their active frames: one hit is absorbed (it costs guard meter), and the blow goes on. Low normals have none.</p>
       <p class="note"><b>Armor (v1.7.14).</b> Third Form: Layered Flames has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
@@ -2332,7 +2333,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     </article>
     <article class="card kagu" data-tab="kagu" data-lang="ja" hidden>
       <h2>カグラ<span>流浪の侍</span></h2>
-      <p class="blurb">緋灯流（ひとうりゅう）の流浪の剣士。刀と炎で戦い、攻撃はすべて刀。斬撃はどれも2〜3回当たる（ダメージは一太刀ぶん）。攻撃を7ヒットさせると（斬撃1回で2〜3ヒット）刀が自動で炎に包まれる（足元の灯が3つ点灯）：次に相手に触れた刀の技は、ガードされても+10F、ヒット時は+7F・ダメージ1.25倍。使うと炎は消え、数え直しになる。必殺技は壱ノ型から拾壱ノ型まで、斬り方がすべて違う。超必殺技は相手の周りに炎の灯籠をともし、最後に咲かせる。P+Kで10秒間「焔纏い」：刃が燃え、当たった相手を3秒間炎上させる（0.3秒ごとに1ダメージ・倒しきらない）。</p>
+      <p class="blurb">緋灯流（ひとうりゅう）の流浪の剣士。刀と炎で戦い、攻撃はすべて刀。斬撃はどれも2〜3回当たる（ダメージは一太刀ぶん）。攻撃を5ヒットさせると（斬撃1回で2〜3ヒット）刀が自動で炎に包まれる（足元の灯が3つ点灯）：次に相手に触れた刀の技は、ガードされても+7F、ヒット時も+7F・ダメージ1.25倍。使うと炎は消え、数え直しになる。必殺技は壱ノ型から拾壱ノ型まで、斬り方がすべて違う。超必殺技は相手の周りに炎の灯籠をともし、最後に咲かせる。P+Kで10秒間「焔纏い」：刃が燃え、当たった相手を3秒間炎上させる（0.3秒ごとに1ダメージ・倒しきらない）。</p>
+      <p class="note"><b>通常技のアーマー（v1.7.14）。</b>上段・胴の通常技（U・I・K・↓+I）は持続フレーム中アーマー付き：1発は受けて技が続く（ガードゲージを使う）。下段の通常技にはない。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Third Form: Layered Flamesは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
       <div class="scroll"><table>
@@ -17824,7 +17826,7 @@ function kgBlade(f, o) {
   if (o.flash) return null;
   if (!f) return o.armed ? { th: nfRad(28), k: 1, es: -1, fire: NF.openingFlame } : null;
   if (f.key !== 'kagu') return null;
-  const pw = f.kAwake > 0, eng = !!f.kgFlame || !!(f.state === 'attack' && f.move && f.move.kgFlamed), fm = eng ? 1.7 : 1 + 0.077 * (f.kgHits || 0); // (each hit landed warms the blade; eng: the katana is engulfed — see the flame rule in new-style.js)
+  const pw = f.kAwake > 0, eng = !!f.kgFlame || !!(f.state === 'attack' && f.move && f.move.kgFlamed), fm = eng ? 1.7 : 1 + (0.54 / (typeof KG_FLAME !== 'undefined' ? KG_FLAME.need : 7)) * (f.kgHits || 0); // (each hit landed warms the blade; eng: the katana is engulfed — see the flame rule in new-style.js)
   if (f.state === 'guard' || f.state === 'blockstun') return { th: nfRad(82), k: 1, es: 1, fire: eng ? 1.9 : pw ? 1.2 : 0.3, eng };
   if (f.state === 'win') return { th: nfRad(-34), k: 1, es: -1, fire: 0.5 };
   const A = nfAct(f);
@@ -25260,7 +25262,7 @@ function kaguParts(a, mv) {
    Every hit he lands with the katana (a guarded one does not count) lights one of the three lights at his feet. At three the katana is engulfed in flame, and the next ONE sword
    command that touches them — hit or guarded — is stronger: +10 frames for him when it is guarded, and when it hits +7 frames and damage x1.25, on top of the command's own numbers
    (every hit of that command). Then the flame goes out and the count starts again; the hits of the flamed command do not count. The hilt ram, the grab and the shot's fire are not the blade. */
-const KG_FLAME = { need: 7, guard: 10, hit: 7, dmg: 1.25 };
+const KG_FLAME = { need: 5, guard: 7, hit: 7, dmg: 1.25 }; // (1.7.14 owner: five hits light the blade, +7 on guard AND +7 on hit; the guard bonus is added in js/kagu-flame.js, after every other wrapper has set the guard stun)
 const MH_RULE = { kagu: KG_FLAME }; // (Mirai has no such rule any more: her hearts are a barrier, see new-fighters.js)
 const kgSword = (a, h) => { const mv = a && a.state === 'attack' && a.move; return mv && !mv.kTackle && !mv.kGrab && !mv.kPower && !(h && h.proj) ? mv : null; };
 { const base = applyHit; applyHit = function (a, d, h) {
@@ -25277,12 +25279,12 @@ const kgSword = (a, h) => { const mv = a && a.state === 'attack' && a.move; retu
       if (more) arguments[2] = h = { ...h, hitstop: Math.min(h.hitstop != null ? h.hitstop : 8, 3) }; }
     if (fl && h.dmg && !h.kgEchoHit) { arguments[2] = h = { ...h, dmg: Math.round(h.dmg * R.dmg) }; echoLast = Math.round(echoLast * R.dmg); }
     const r = base.apply(this, arguments);
-    if (!mv && h.kgShotFlamed && (r === 'hit' || r === 'block')) { a.kgFlame = false; a.kgHits = 0; a.kgOutT = 30; a.kgBurst = { x: d.x, y: d.y, t: 18 }; if (r === 'block' && d.state === 'blockstun') d.stun += R.guard; return r; }
+    if (!mv && h.kgShotFlamed && (r === 'hit' || r === 'block')) { a.kgFlame = false; a.kgHits = 0; a.kgOutT = 30; a.kgBurst = { x: d.x, y: d.y, t: 18 }; if (r === 'block' && d.state === 'blockstun') a.kgGuardPlus = game.frame; return r; }
     if (!mv) { if (r === 'hit' && h.proj && !a.kgFlame) kgCount(a, null); return r; }
     if (echoN > 1 && (r === 'hit' || r === 'block')) a.kgEcho = { mv, d, left: echoN - 1, t: KG_GAP, last: echoLast, rest: Array.prototype.slice.call(arguments, 3), // (the cut's other hits: the same blow, without its launch — the first hit has done that)
       h: { ...h, kgEchoHit: true, launch: false, bounce: false, kd: false, relaunch: false, neutralLaunch: false, meteor: false, cpLaunch: false, stunT: 0, push: 0, jugVy: 0, launchVy: 0, kdVx: 0, kdVy: 0 } };
     if (fl && (r === 'hit' || r === 'block')) { if (a.kgFlame) { a.kgFlame = false; a.kgHits = 0; a.kgOutT = 30; if (a.key === 'mirai') a.kgBurst = { x: d.x, y: d.y, t: 18 }; }
-      if (r === 'hit' && d.state === 'hitstun') d.stun += R.hit; else if (r === 'block' && d.state === 'blockstun') d.stun += R.guard; }
+      if (r === 'hit' && d.state === 'hitstun') d.stun += R.hit; else if (r === 'block' && d.state === 'blockstun') a.kgGuardPlus = game.frame; }
     else if (r === 'hit' && !fl && !a.kgFlame) kgCount(a, mv);
     return r; }; }
 function kgFlush(a) { const e = a.kgEcho; if (!e) return; a.kgEcho = null; if (e.d.ko || e.d.hp <= 0) return; while (e.left-- > 0) applyHit(a, e.d, { ...e.h, dmg: e.left === 0 ? e.last : e.h.dmg, kgEchoEnd: e.left === 0, hitstop: 0 }, ...e.rest); }
@@ -26154,6 +26156,23 @@ function armorProbe(f) {
 </script>
     <script>
 'use strict';
+/* ================= Kagura (1.7.14, owner) =================
+   1. The flamed command's guard bonus (+KG_FLAME.guard = +7) is added HERE, outside every other wrapper: the guard stun is recomputed late
+      (guard floor, techniques play out their whole move), which swallowed the +10 that js/new-style.js used to add (measured: J/K +0, I +4, U +0).
+   2. His normals are ARMORED in their active frames (one hit absorbed, guard meter cost, no armor on a low / overhead blow, no extra frames after the active ones). */
+{ const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments);
+  if (r === 'block' && a && a.key === 'kagu' && a.kgGuardPlus === game.frame && d && d.state === 'blockstun') { d.stun += KG_FLAME.guard; a.kgGuardPlus = -1; }
+  return r; }; }
+{ const base = hasArmor; hasArmor = function (f) {
+  const mv = f && f.key === 'kagu' && isSpec(f) && f.state === 'attack' && f.move;
+  if (mv && (mv.normal || mv.inString) && !mv.super && !mv.parry && !mv.kGrab && !mv.kTackle) {
+    if (mv.low === true || mv.overhead === true || mv.height === 'low') return false;
+    return f.mf > (mv.hitFrom != null ? mv.hitFrom : mv.startup) - 1 && f.mf <= (mv.startup || 0) + (mv.active || 0) && (f.armorHits || 0) < 1 && !(f.guardOutT > 0) && f.guard > 0; }
+  return base.apply(this, arguments); }; }
+
+</script>
+    <script>
+'use strict';
 /* ================= Tetsu: Shoulder Charge cancel + Cyclone Lariat invincible (1.7.14, owner) =================
    → → + K Shoulder Charge and → → + I Qi Drive Palm: press ↓ any time from the 2nd frame on (before it hits, and after it hit or was guarded) and the move is CANCELLED:
             the rest of its active + recovery frames are NOT played, he is free to move at once, and for as many frames as were
@@ -26440,6 +26459,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     { g: '全員', items: [
       'ジェシー：→→+Kと←←+Jは空中にいる間無敵（対空技には当たる）。←←+Jはもっと高く跳ぶ。→→+Jにアーマー。',
       'テツ：→→+K/Iをキャンセルしても、元の技のアーマーは残りのフレームぶん続く。',
+      'カグラ：炎の刀は5ヒットで点火（以前は7）。ガードされたときも+7Fになるよう修正（以前は+10Fのはずが効いていなかった）。通常技は持続フレーム中アーマー付き（下段を除く）。',
       'アーマーの持続を8F延長（技の持続が終わったあとも少し続く）。テツの→→+K/Iをキャンセルしたあとも、アーマーが24F以上残る。',
       'ガードダッシュは無敵ではなく、最初からアーマー。',
       'アーマー付きの技は、出すだけでガードゲージを10消費。ガードゲージが空（10未満）のときは出せない。',
