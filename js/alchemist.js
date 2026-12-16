@@ -291,7 +291,7 @@ function opusEnd(f) { // the super is over (or he was knocked out of it): the st
 // the golem armour (P + K, 1 bar): the golem comes apart and its stones lock onto him piece by piece,
 // boots first and the helmet last. For ten seconds he fights in it himself — stone fists, heavier blows, harder to hurt —
 // then the armour crumbles and the golem rises from the stones.
-const FUSE_T = 1800 /* (1.7.16: 30 s, was 10 s) */, FUSE_IN = [2, 40]; // frames the armour lasts; the frames over which its pieces fly onto him
+const FUSE_T = 600 /* (1.7.16: 10 s) */, FUSE_IN = [2, 40]; // frames the armour lasts; the frames over which its pieces fly onto him
 const FUSE_GAUGE_T = 1800; // frames of fighting that fill the fusion gauge on their own (thirty seconds; landing and taking hits fills it faster)
 const ARMOR_PARTS = [ // the order the pieces lock on, and where on him (height in his units) each one flies to
   ['boots', 12], ['greaves', 38], ['knees', 55], ['thighs', 75], ['belt', 92], ['chest', 125], ['pauldrons', 150], ['vambraces', 112], ['gauntlets', 100], ['helmet', 178]];
