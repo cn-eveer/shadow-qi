@@ -83,7 +83,7 @@ DEMO_VS.tamer = 'ninja';
   T.push(set('U, I', 'Thrust and Lift', ['Short Thrust', 'Lifting Thrust']), set('J, K', 'Butt and Sweep', ['Butt Jab', 'Wide Sweep']), set('I, I', 'Double Thrust', ['Long Thrust', 'Return Thrust']));
   // techniques: his own spear (→ → + U, J, ← ← + J), the throw (← → + U), the parry (← ← + U), and the friends' calls (→ → + I, → → + K, ← ← + I, ← ← + K)
   T.push(set('← → + U', 'Spear Throw', ['Spear Throw']), set('→ → + U', 'Charging Thrust', ['Charging Thrust']), set('→ → + I', 'Sora: Eagle Strike', ['Eagle Strike']), set('→ → + J', 'Low Charge', ['Low Charge']),
-    set('→ → + K', 'Garu: Sabre Pounce', ['Sabre Pounce']), set('← ← + U', 'Spear Counter', ['Counter Stance', 'Spear Counter']), set('← ← + I', 'Don: Tusk Sweep', ['Tusk Sweep']), set('← ← + J', 'Back Thrust', ['Back Thrust']),
+    set('→ → + K', 'Garu: Sabre Pounce', ['Sabre Pounce']), set('← ← + U', 'Spear Counter', ['Counter Stance', 'Spear Counter']), set('← ← + I', 'Sora: Sky Talon', ['Sky Talon']), set('← ← + J', 'Back Thrust', ['Back Thrust']),
     set('← ← + K', 'Sora: Eagle Drop', ['Eagle Drop']), set('(in air) → → + I', 'Hawk Dive', ['Hawk Dive (dive)', 'Hawk Dive']), set('(in air) ← ← + K', 'Spin Thrust', ['Spin Thrust (wheel)', 'Spin Thrust']));
   const R = c => T.find(x => x.c === c);
   Object.assign(R('→ → + U').hits[0], { a: [40, 140, 70, 100], dm: 70 }); Object.assign(R('→ → + J').hits[0], { a: [40, 128, 0, 26] });
@@ -91,8 +91,8 @@ DEMO_VS.tamer = 'ninja';
   Object.assign(R('→ → + I').hits[0], { h: 'high', a: [50, 150, 40, 175], ht: 'hit:launch', su: 22 });
   // Garu: the pounce is slow to start and heavy: a launch
   Object.assign(R('→ → + K').hits[0], { h: 'mid', su: 26, ac: 6, a: [20, 156, 6, 112], ht: 'hit:launch', dm: 88 });
-  // Don: a tusk sweep that covers the whole front, knocks down (and it takes the first blow of the round's projectiles: the box is big)
-  Object.assign(R('← ← + I').hits[0], { h: 'mid', su: 26, ac: 8, a: [10, 170, 0, 160], ht: 'hit:kd', dm: 80, tr: 30 });
+  // Sora's Sky Talon (1.7.14, owner: an anti-air with the bird, not the mammoth): he rises from behind and strikes up and forward; two hits, the second launches; armor against jump attacks and overheads (AA_IDS in anti-air.js)
+  { const r = R('← ← + I'); r.hits = r.hits.slice(0, 2); delete r.hits[0].tr; delete r.hits[0].ht; Object.assign(r.hits[0], { h: 'mid', su: 14, ac: 8, a: [10, 150, 60, 240], dm: 40 }); Object.assign(r.hits[1], { h: 'mid', su: 2, ac: 4, dm: 34, ht: 'hit:launch', rc: 24, g: -18, a: [10, 150, 60, 240] }); }
   // supers: Kagura's measured chains under his names
   const sup = (c, nm, base, labels) => { const r = row(c); r.nm = nm; r.hits.forEach((h, i) => { h.l = i === r.hits.length - 1 ? labels : base + ' ' + (i + 1); }); return r; };
   T.push(sup('Punch + Kick', 'Herd Bond (power-up)', 'Bond Call', 'Bond Call'), sup('← ← + Punch + Kick', 'Lv2 Super: Glacier Hunt', 'Hunt Strike', 'Glacier Hunt'), sup('(in air) ← ← + Punch + Kick', 'Lv2 Super: Glacier Hunt (air)', 'Falling Hunt', 'Glacier Hunt (air)'),
@@ -109,7 +109,7 @@ DEMO_VS.tamer = 'ninja';
   // reach: Uru and Don the same (x to 132), Garu longer (to ~175–215, set where he stands: tamer-draw.js UR_TG), Sora the longest (to ~270)
   A('U', [52, 132, 112, 136]); A('J', [44, 112, 92, 116]); A('I', [40, 132, 8, 112]); A('K', [48, 175, 0, 62]); A('↓ + U', [48, 130, 22, 56]); A('↓ + J', [44, 112, 14, 46]); A('↓ + I', [28, 128, 20, 150]); A('↓ + K', [50, 190, 0, 26]);
   A('U, I', [46, 132, 108, 132], 0); A('U, I', [40, 132, 8, 120], 1); A('J, K', [44, 112, 92, 116], 0); A('J, K', [48, 175, 0, 64], 1); A('I, I', [40, 132, 8, 112], 0); A('I, I', [40, 134, 8, 120], 1);
-  A('→ → + U', [20, 136, 0, 118]); A('← ← + U', [30, 132, 0, 118]); A('← ← + I', [10, 134, 0, 118]); A('← ← + J', [20, 124, 0, 64]); A('↓ + Punch + Kick', [10, 136, 0, 118]); Object.assign(R('→ → + K').hits[0], { a: [20, 210, 0, 75] });
+  A('→ → + U', [20, 136, 0, 118]); A('← ← + U', [30, 132, 0, 118]); A('← ← + I', [10, 150, 60, 240]); A('← ← + J', [20, 124, 0, 64]); A('↓ + Punch + Kick', [10, 136, 0, 118]); Object.assign(R('→ → + K').hits[0], { a: [20, 210, 0, 75] });
   A('→ → + J', [40, 215, 0, 40]); A('→ → + I', [60, 270, 40, 175]); A('← ← + K', [60, 265, 40, 150]); A('(in air) → → + I', [30, 260, 20, 100]); A('(in air) ← ← + K', [20, 200, 30, 110]);
   A('(in air) U', [40, 150, 59, 75]); A('(in air) J', [30, 130, 56, 72]); A('(in air) I', [33, 140, 10, 72]); A('(in air) K', [28, 150, 54, 70]);
   for (const r of T) if (/Super|power-up/.test(r.nm) && !/power-up/.test(r.nm)) for (const h of r.hits) if (h.a && h.a[2] >= 40) h.a = [Math.min(h.a[0], 20), h.a[1] + 6, 0, Math.max(h.a[3], 120)];
@@ -141,7 +141,7 @@ SPEC_CFG.tamer = {
     '→ → + J': { id: 'urLow', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'urRKW', dsp: 14, poses: ['urRdK'], winds: ['urRKW'] },
     '→ → + K': { id: 'urSaber', slot: 'fKH', mode: 'seq', go: 'step', dsp: 14, poses: ['urRK'], winds: ['urRKW'] },
     '← ← + U': { id: 'urParry', slot: 'bP', mode: 'parry', counter: 'urCounter', base: 'pushParry', parryPose: 'urRGuard', poses: ['urRLean'], winds: ['urRGuard'] },
-    '← ← + I': { id: 'urMammoth', slot: 'bPH', mode: 'seq', go: 'step', dsp: 14, poses: ['urRSweep'], winds: ['urRSweepW'] },
+    '← ← + I': { id: 'urTalon', slot: 'bPH', mode: 'seq', go: 'none', poses: ['urCall'], winds: ['urCallW'] },
     '← ← + J': { id: 'urBackThrust', slot: 'bK', mode: 'seq', go: 'step', dsp: 14, poses: ['urRSlam'], winds: ['urRRear'] },
     '← ← + K': { id: 'urDrop', slot: 'bKH', mode: 'seq', go: 'leap', goPose: 'urBackW', poses: ['urHowl', 'urHowl'], winds: ['urHowlW', 'urHowl'] },
     '(in air) → → + I': { id: 'urHawk', mode: 'seq', go: 'air', air: 'drop', poses: ['urDive', 'urDive'], winds: ['urAirIW', 'urDive'] },
@@ -161,7 +161,7 @@ Object.assign(LABEL_JA, { // names
   'Short Thrust': '短突き', 'Butt Jab': '石突き打ち', 'Long Thrust': '長突き', 'Butt Sweep': '石突き払い', 'Low Thrust': '下段突き', 'Shin Jab': 'すね突き', 'Rising Thrust': '突き上げ', 'Haft Sweep': '柄払い',
   'Air Thrust': '空中突き', 'Air Butt': '空中石突き', 'Plunging Thrust': '落とし突き', 'Air Sweep': '空中払い', 'Thrust and Lift': '突きと突き上げ', 'Lifting Thrust': '突き上げ', 'Butt and Sweep': '石突きと払い', 'Wide Sweep': '大払い', 'Double Thrust': '二連突き', 'Return Thrust': '返し突き',
   'Spear Throw': '投げ槍', 'Charging Thrust': '突進突き', 'Sora: Eagle Strike': 'ソラ：大鷲の襲撃', 'Eagle Strike': '大鷲の襲撃', 'Low Charge': '低い突進', 'Garu: Sabre Pounce': 'ガル：剣歯虎の飛びかかり', 'Sabre Pounce': '剣歯虎の飛びかかり',
-  'Spear Counter': '槍の返し', 'Counter Stance': '受けの構え', 'Don: Tusk Sweep': 'ドン：牙の薙ぎ払い', 'Tusk Sweep': '牙の薙ぎ払い', 'Back Thrust': '後ろ突き', 'Sora: Eagle Drop': 'ソラ：大鷲の急落下', 'Eagle Drop': '大鷲の急落下', 'Eagle Drop 1': '大鷲の急落下・一', 'Eagle Drop 2': '大鷲の急落下・二',
+  'Spear Counter': '槍の返し', 'Counter Stance': '受けの構え', 'Sora: Sky Talon': 'ソラ：天空の爪', 'Sky Talon': '天空の爪', 'Sky Talon 1': '天空の爪・一', 'Sky Talon 2': '天空の爪・二', 'Don: Tusk Sweep': 'ドン：牙の薙ぎ払い', 'Tusk Sweep': '牙の薙ぎ払い', 'Back Thrust': '後ろ突き', 'Sora: Eagle Drop': 'ソラ：大鷲の急落下', 'Eagle Drop': '大鷲の急落下', 'Eagle Drop 1': '大鷲の急落下・一', 'Eagle Drop 2': '大鷲の急落下・二',
   'Hawk Dive': '鷲の急降下', 'Hawk Dive (dive)': '鷲の急降下（降下）', 'Spin Thrust': '回転突き', 'Spin Thrust (wheel)': '回転突き（宙返り）',
   'Herd Bond (power-up)': '群れの絆', 'Bond Call': '絆の呼び声', 'Lv2 Super: Glacier Hunt': 'Lv2超必殺技：氷河の狩り', 'Glacier Hunt': '氷河の狩り', 'Lv2 Super: Glacier Hunt (air)': 'Lv2超必殺技：氷河の狩り（空中）', 'Glacier Hunt (air)': '氷河の狩り（空中）',
   'Lv3 Super: Wrath of the Earth': 'Lv3超必殺技：大地の怒り', 'Wrath of the Earth': '大地の怒り', 'Lv3 Super: Wrath of the Earth (air)': 'Lv3超必殺技：大地の怒り（空中）', 'Wrath of the Earth (air)': '大地の怒り（空中）', 'Shoulder Charge': '肩当たり',
