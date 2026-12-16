@@ -52,7 +52,7 @@ const FINISHERS = new Set(['mrFinish', 'srSlam']);
 function lyraTip(f) { // where the crystal on Lyra's staff is right now (screen coordinates): her spells come out of it
   const pose = f.state === 'attack' && f.move && POSES[f.move.pose] ? POSES[f.move.pose] : f.pose, J = solve(pose), s = f.ch.scale, hip = f.state === 'attack' && f.move && POSES[f.move.pose] ? hipFor(pose) : (f.hipUp || 0); // (the casting pose: where the staff points as the spell goes off)
   let ux = J.h1[0] - J.e1[0], uy = J.h1[1] - J.e1[1] + 9; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
-  const cx = J.h1[0] + ux * 113, cy = J.h1[1] + uy * 113;
+  const LP = typeof LY_STAFF_PLUS !== 'undefined' ? LY_STAFF_PLUS : 0, cx = J.h1[0] + ux * (113 + LP), cy = J.h1[1] + uy * (113 + LP);
   return [f.x + (f.animDX || 0) + f.facing * s * cx, GROUND - f.y - (f.ch.hover ? hoverOf(f) : 0) - s * (cy + hip)];
 }
 // a ray's hitbox: small boxes all along it, from where it starts to where it ends (screen coords in, world boxes out); kept a few frames for the training overlay

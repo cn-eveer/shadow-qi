@@ -51,6 +51,7 @@ function lyraParts(f, mv, o) {
   if (mv.orbitRunes) for (let i = 0; i < 4; i++) { const an = f.mf * 0.4 + i * Math.PI / 2, r = 40 + f.mf * 3; out.push(box(f.x + Math.cos(an) * r, f.y + 90 - Math.sin(an) * r * 0.5, 14, 14)); } // (Orbit Burst's four runes, as drawn)
   if (LY_BOX !== 1) for (const b of out) { // 1.7.14 (owner: every Lyra hit box 60% smaller, range kept): the far edge stays where it was (owner: keep the farthest hit), the box shrinks toward her; ground boxes keep their floor, the others shrink around their middle
     const w = (b.x1 - b.x0) * LY_BOX; if (d > 0) b.x0 = b.x1 - w; else b.x1 = b.x0 + w;
+    if (mv.lyWide) { const nx = f.x + d * 30 * s; if (d > 0) b.x0 = Math.min(b.x0, nx); else b.x1 = Math.max(b.x1, nx); } // (her U and J normals: the long staff and its magic cover everything from just in front of her out to the far edge)
     const h = (b.y1 - b.y0) * LY_BOX; if (b.y0 > 0) { const m = (b.y0 + b.y1) / 2; b.y0 = m - h / 2; b.y1 = m + h / 2; } else b.y1 = h; }
   return out.length ? out : null;
 }

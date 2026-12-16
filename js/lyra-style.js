@@ -53,12 +53,13 @@ const LY_FIELD = 330, LY_FIELD_SLOW = 0.55; // (the Gravity Field: the opponent 
 // ---------- the frame data: 発生 su (from the nearest hit to the furthest: suFar), 持続 act, 硬直 rc, 硬直差 on guard g / on hit ht, damage dm, height h ----------
 const LY_SHRINK = 0.8; // (every spell lands 20% closer and its circle is 20% smaller)
 const LY_FAR = 330; // (I and K land this far in front of her, wherever they stand; U and J are short, and knock them back to here)
+const LY_NORM_REACH_U = 225, LY_NORM_REACH_J = 230; // (set below: longer, owner)
 const LYN = { // normals; fx: where the magic lands (a psyFist [forward, height, size], a floorGlyph, a groundBurst); foot: her footwork
-  U: { l: 'Ripple', h: 'high', su: 11, ac: 5, rc: 10, g: -3, ht: 4, dm: 29, pose: 'lyFlick', wind: 'lyFlickW', set: { psyFist: [100, 112, 0.6], noCrystal: true }, max: 400, min: 80, fix: 1, foot: ['glide', 16], am: 12, cx: 'tech' },
-  J: { l: 'Floor Glyph', h: 'low', su: 13, ac: 6, rc: 12, g: -6, ht: 2, dm: 41, pose: 'lySweep', wind: 'lyLowW', set: { floorGlyph: 105 }, max: 400, min: 110, fix: 1, foot: ['drift', 14, 24], am: 10, cx: 'tech' },
+  U: { l: 'Ripple', h: 'high', su: 11, ac: 5, rc: 10, g: -3, ht: 4, dm: 29, pose: 'lyFlick', wind: 'lyFlickW', set: { psyFist: [LY_NORM_REACH_U, 112, 0.6], noCrystal: true }, max: 400, min: 80, fix: 1, am: 12, wide: 1, cx: 'tech' },
+  J: { l: 'Floor Glyph', h: 'low', su: 13, ac: 6, rc: 12, g: -6, ht: 2, dm: 41, pose: 'lySweep', wind: 'lyLowW', set: { floorGlyph: LY_NORM_REACH_J }, max: 400, min: 110, fix: 1, am: 10, wide: 1, cx: 'tech' },
   I: { l: 'Glyph Burst', h: 'mid', su: 16, suFar: 26, ac: 8, rc: 15, g: -9, ht: 2, dm: 54, pose: 'lySlam', wind: 'lyOverW', set: { psyFist: [LY_FAR, 118, 1.3], push: 8 }, max: 900, min: 120, fix: 1, foot: ['hop', 22, 18], cx: 'tech' },
   K: { l: 'Gravity Well', h: 'mid', su: 17, suFar: 28, ac: 6, rc: 17, g: -12, ht: 0, dm: 66, pose: 'lyPlunge', wind: 'lyPlungeW', set: { psyFist: [LY_FAR, 82, 1.4, 1] }, max: 900, min: 110, fix: 1, foot: ['drift', 20, 30], cx: 'tech' },
-  dJ: { l: 'Crouch Floor Glyph', h: 'low', su: 12, ac: 5, rc: 11, g: -5, ht: 3, dm: 37, pose: 'lyCrTap', wind: 'lyCrW', set: { floorGlyph: 130 }, max: 160, min: 45, am: 8, cx: 'tech' },
+  dJ: { l: 'Crouch Floor Glyph', h: 'low', su: 12, ac: 5, rc: 11, g: -5, ht: 3, dm: 37, pose: 'lyCrTap', wind: 'lyCrW', set: { floorGlyph: 255 }, max: 160, min: 45, am: 8, wide: 1, cx: 'tech' },
   dI: { l: 'Ground Burst', h: 'high', su: 17, suFar: 27, ac: 12, rc: 16, g: -14, ht: null, dm: 20, last: 35, pose: 'lyLift', wind: 'lyPlantW', set: { groundBurst: LY_FAR + 75, groundHigh: true }, max: 900, min: 115, cx: 'tech' },
   dK: { l: 'Glyph Trip', h: 'low', su: 17, suFar: 27, ac: 5, rc: 19, g: -13, ht: 'launch', dm: 71, pose: 'lyHook', wind: 'lyHookW', set: { floorGlyph: LY_FAR + 50 }, max: 900, min: 160, foot: ['glide', 30], am: 8, cx: 'tech' },
 };
@@ -160,14 +161,15 @@ function lyAimPose(f, pose, hipPose) { // the pose with the staff turned onto it
   const J = solve(fit.pose); let ux = J.h1[0] - J.e1[0], uy = J.h1[1] - J.e1[1] + 9; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
   const reach = (T2[0] - J.h1[0]) * ux + (T2[1] - J.h1[1]) * uy;
   const pw = (a, b) => { const q = { ...a }; for (const k of Object.keys(b)) q[k] = a[k] + (b[k] - a[k]) * A.w; return q; };
-  return { pose: pw(pose, fit.pose), ext: clamp(reach - 113, -34, 70) * A.w };
+  return { pose: pw(pose, fit.pose), ext: clamp(reach - 113 - LY_STAFF_PLUS, -34 - LY_STAFF_PLUS, 70) * A.w };
 }
+const LY_STAFF_PLUS = 50; // (owner: her staff is longer; the crystal at its tip is where the spells come out)
 let LYRA_EXT = 0, LYRA_SPIN = null;
 { const base = lyraTip; lyraTip = function (f) {
   const mv = f.state === 'attack' && f.move; if (!(mv && f.lAim && POSES[mv.pose])) return base.apply(this, arguments);
   const strike = POSES[mv.pose], a = lyAimPose(f, strike, strike); if (!a) return base.apply(this, arguments);
   const J = solve(a.pose), s = f.ch.scale, hip = hipFor(strike); let ux = J.h1[0] - J.e1[0], uy = J.h1[1] - J.e1[1] + 9; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
-  return [f.x + (f.animDX || 0) + f.facing * s * (J.h1[0] + ux * (113 + a.ext)), GROUND - f.y - (f.ch.hover ? hoverOf(f) : 0) - s * (J.h1[1] + uy * (113 + a.ext) + hip)];
+  return [f.x + (f.animDX || 0) + f.facing * s * (J.h1[0] + ux * (113 + LY_STAFF_PLUS + a.ext)), GROUND - f.y - (f.ch.hover ? hoverOf(f) : 0) - s * (J.h1[1] + uy * (113 + LY_STAFF_PLUS + a.ext) + hip)];
 }; }
 { const base = drawFighter; drawFighter = function (f) {
   if (!f || f.key !== 'psychic' || !isSpec(f)) return base.apply(this, arguments);
@@ -205,7 +207,7 @@ function lyDress(mv, e, kind) {
     if (mv.floorGlyph) mv.floorGlyph *= LY_SHRINK; if (mv.groundBurst) mv.groundBurst *= LY_SHRINK; }
   if (e.g != null) { mv.advBlock = mv.blockAdv = e.g; }
   if (e.ht != null && typeof e.ht === 'number') { mv.specHit = mv.advHit = mv.hitAdv = e.ht; } else if (e.ht === 'launch') { mv.launch = true; mv.kd = false; }
-  mv.kSpec = false; mv.kCx = e.cx || null; mv.antiDone = true; mv.fmDone = true; mv.lyAim = e.aim != null ? e.aim : !!(e.set || kind === 'n'); mv.lySpin = !!e.spin; mv.lyAimMax = e.am || 32; mv.lyFix = !!e.fix;
+  mv.kSpec = false; mv.kCx = e.cx || null; mv.antiDone = true; mv.fmDone = true; mv.lyAim = e.aim != null ? e.aim : !!(e.set || kind === 'n'); mv.lySpin = !!e.spin; mv.lyAimMax = e.am || 32; mv.lyFix = !!e.fix; mv.lyWide = !!e.wide;
   if (e.foot) { mv.lyFoot = e.foot; mv.selfMove = true; if (e.foot[0] === 'hop' || e.foot[0] === 'rise' || e.foot[0] === 'backhop') mv.manualY = true; }
   if (e.max) { const own = mv.onFrame, S = e.max, M = e.min, fix = !!e.fix; mv.onFrame = (f, o, mf) => { if (own) own(f, o, mf); if (mf <= mv.startup && (mv.psyFist || mv.floorGlyph || mv.groundBurst) && (!fix || o.state === 'knock')) lyraReach(f, o, S, M); }; } // (U, J, I and K don't home: they land where they land; only on someone in a juggle or bounce do they find them)
   return mv;
