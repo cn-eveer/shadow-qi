@@ -6,7 +6,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card ninja" data-tab="ninja" data-lang="en">
       <h2>KURO<span>Shadow Ninja</span></h2>
       <p class="blurb">A close-range ninja whose moves are the twelve zodiac animals: short, fast normals, strings that end in a knockdown, launch or cross-up, dashing techniques that cover the stage, and a parry.</p>
-      <p class="note"><b>Armor (v1.7.14).</b> Boar Tusk Tempest has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
+      <p class="note"><b>Armor (v1.7.14).</b> Boar Tusk Tempest has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
         <tbody>

@@ -29,9 +29,14 @@ function armorCost(d, h) { return Math.max(5, Math.min(18, Math.round((h.gdrain 
   const mv = f && f.state === 'attack' && f.move; if (!mv) return base.apply(this, arguments);
   if (armorStripped(f, mv)) return false;
   const row = armorRow(f, mv);
-  if (row && !mv.super && !mv.parry) return f.mf >= row[0] && (row[2] !== 'half' || f.mf <= mv.startup + Math.floor((mv.active || 0) / 2)) && (row[2] !== 'dash' || (mv.id === 'teleKick' ? f.mf <= 10 : !!f.shadowRun)) && (f.armorHits || 0) < row[1] && !(f.guardOutT > 0) && f.guard > 0;
-  return base.apply(this, arguments);
+  if (row && !mv.super && !mv.parry) return f.mf >= row[0] && (row[2] !== 'half' || f.mf <= mv.startup + (mv.active || 0) + ARMOR_TAIL) && (row[2] !== 'dash' || (mv.id === 'teleKick' ? f.mf <= 10 : !!f.shadowRun)) && (f.armorHits || 0) < row[1] && !(f.guardOutT > 0) && f.guard > 0;
+  const r = base.apply(this, arguments);
+  if (r) { if (mv.armLast == null || f.mf > mv.armLast) mv.armLast = f.mf; return true; }
+  // (1.7.14 owner, armor was too short: every armor goes on for ARMOR_TAIL more frames of the recovery)
+  return mv.armLast != null && f.mf > mv.armLast && f.mf <= mv.armLast + ARMOR_TAIL && !mv.super && !mv.parry && (f.armorHits || 0) < 1 && !(f.guardOutT > 0) && f.guard > 0;
 }; }
+const ARMOR_TAIL = 8; // (frames of armor after the active frames; was 0)
+{ const base = update; update = function (f, o, inp) { if (f && f.state === 'attack' && f.move) hasArmor(f); return base.apply(this, arguments); }; } // (keeps `armLast` current every frame)
 
 /* ================= armored moves cost guard meter to USE (1.7.14, owner: "every attack that uses armor uses guard meter of a certain amount, and cannot be used if there is no guard meter") =================
    On top of the cost of every absorbed hit (armorCost): starting a technique that has armor at any frame takes ARMOR_USE_COST of the guard meter

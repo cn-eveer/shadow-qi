@@ -4,7 +4,7 @@
             the rest of its active + recovery frames are NOT played, he is free to move at once, and for as many frames as were
             left (SC_CANCEL_GUARD_MAX caps it) he guards on his own (any non-grab blow from the front is guarded, walking is fine).
    (the Cyclone Lariat's air invincibility is in js/air-invincible.js) */
-const SC_CANCEL_GUARD_MAX = 60;
+const SC_CANCEL_GUARD_MAX = 60, SC_CANCEL_ARMOR_MIN = 24; // (1.7.14 owner: the armor must stay longer after a cancel — at least 24 frames, or what the move had left + ARMOR_TAIL)
 const SC_CANCEL = { shoulder: { min: 1 }, tDrivePalm: { min: 20 } }; // (→ → + K Shoulder Charge and → → + I Qi Drive Palm; min = the shortest guard that follows)
 { const base = runMove; runMove = function (f, o, inp) {
   const mv = f && f.state === 'attack' && f.move;
@@ -14,7 +14,7 @@ const SC_CANCEL = { shoulder: { min: 1 }, tDrivePalm: { min: 20 } }; // (→ →
     if (mv.scReady && (inp.down || inp.downTap) && f.mf >= 2) {
       const rest = Math.max(SC_CANCEL[mv.id].min, mv.startup + (mv.active || 0) + (mv.recovery || 0) - f.mf);
       f.vx *= 0.35; endMove(f); f.atkCD = 0; f.cancelGuardT = Math.min(SC_CANCEL_GUARD_MAX, rest); f.cancelGuardAt = game.frame; f.armorT = game.frame;
-      f.cancelArmorT = Math.max(0, mv.startup + (mv.active || 0) - f.mf); // (the armor the move would still have had runs on, cancel or not)
+      f.cancelArmorT = Math.max(SC_CANCEL_ARMOR_MIN, mv.startup + (mv.active || 0) + (typeof ARMOR_TAIL === 'number' ? ARMOR_TAIL : 0) - f.mf); // (the armor the move would still have had runs on, cancel or not)
       sfx('block');
       for (let k = 0; k < 8; k++) parts.push({ type: 'spark', x: f.x + f.facing * 30, y: GROUND - 60 - rnd(0, 70), vx: rnd(-3, 3), vy: -rnd(1, 4), life: 16, max: 16, col: '255,205,110' });
       return;
