@@ -248,10 +248,10 @@ Object.assign(STRINGS.staff, {
   aSpin: SAF('Golden Pinwheel', 'airStaffWhirl', { spinStaff: true, hitbox: [-60,165,0,140],
     drawFX(f) { if (f.mf > 14) return; fxLighter(() => { ctx.strokeStyle = 'rgba(255,210,110,.75)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(f.x, GROUND - f.y - 80, 120, 40, 0, f.mf * 0.7, f.mf * 0.7 + 4.4); ctx.stroke(); }); } }),
 });
-const LY_STR_K = 170, LY_STR_I = 170; // fixed spots in front of her for the string finishers: where the string's earlier hits land them (U reaches 180, and pushes them back a little), so the string still connects
+const LY_STR_K = 340, LY_STR_I = 330; // fixed spots in front of her where the string finishers are drawn (K's and I's own spots); the hit zone below reaches from close in (so the string still connects after U) out to K's / I's farthest hit
 const lyStrSpot = (f, o, d) => o && o.state === 'knock' ? o.x : clamp(f.x + f.facing * d, WALL_L + 20, WALL_R - 20); // (only someone caught in a juggle is found)
 const lyStrY = o => o && o.state === 'knock' ? o.y : 0;
-const lyStrHit = (f, o, d, hw, cx) => { const c = cx != null ? cx : f.lyCx; return o.state === 'knock' ? lyNear(f, o) : c != null && Math.abs(o.x - c) <= hw && o.y < 110; };
+const lyStrHit = (f, o, d, hw, cx) => { const g = (o.x - f.x) * f.facing; return o.state === 'knock' ? lyNear(f, o) : g >= 90 && g <= d + hw && o.y < 110; }; // (hw: how far past the spot it still reaches; from 90 px out)
 Object.assign(STRINGS.psychic, {
   jRise: { kind: 'p', str: 1, label: 'Crystal Meteor', wind: 'psyRaise', pose: 'psyCast', jug: true, stay: true, startup: 19, active: 3, recovery: 17, dmg: 0, hitbox: null, relaunch: true, // a great magic circle opens high above them and a giant crystal meteor falls out of it
     onFrame: (f, o, mf) => { f.vx = 0; const S = f.move.startup; if (mf === 2) sfx('charge');
@@ -416,7 +416,7 @@ Object.assign(STRINGS.psychic, {
       const S = f.move.startup;
       if (mf === 4 || mf === 8 || mf === 12) sfx('orb');
       if (mf === 2) f.lyCx = lyStrSpot(f, o, LY_STR_K); // (1.7.14, owner: no homing — the constellation forms at K's fixed spot in front of her, not on them)
-      if (mf === S && lyStrHit(f, o, LY_STR_K, 80)) { columnHit(f, o, { dmg: 62, stun: 24, bstun: 14, push: 3, kd: true, kdVx: 10, kdVy: 8, hitstop: 12, gdrain: 16, label: 'Constellation Burst' }); triExplode(f.lyCx, GROUND - lyStrY(o) - 90); }
+      if (mf === S && lyStrHit(f, o, LY_STR_K, 60)) { columnHit(f, o, { dmg: 62, stun: 24, bstun: 14, push: 3, kd: true, kdVx: 10, kdVy: 8, hitstop: 12, gdrain: 16, label: 'Constellation Burst' }); triExplode(f.lyCx, GROUND - lyStrY(o) - 90); }
     },
     drawFX(f, o) { const S = f.move.startup; if (!o || f.mf < 3 || f.mf > S + 10) return; const a = f.mf <= S ? 1 : 1 - (f.mf - S) / 10, cx = f.lyCx != null ? f.lyCx : o.x, cy = GROUND - lyStrY(o) - 90;
       const pts = [-Math.PI / 2, Math.PI / 6, Math.PI * 5 / 6].map((an, k) => ({ x: cx + Math.cos(an) * 62, y: cy + Math.sin(an) * 62, on: f.mf >= 4 + k * 4 }));
@@ -426,7 +426,7 @@ Object.assign(STRINGS.psychic, {
   yL: { kind: 'p', str: 1, label: 'Crystal Ascension', wind: 'lStaffSweep', pose: 'lStaffUp', startup: 12, active: 2, recovery: 20, hitbox: null, gdrain: 10, advBlock: -12,
     onFrame(f, o, mf) { // crystal spires grow out of the floor under them and lift them
       if (mf === 4) { f.cxs = lyStrSpot(f, o, LY_STR_I); sfx('charge'); } // (no homing: the spires rise at I's fixed spot)
-      if (mf === f.move.startup && lyStrHit(f, o, LY_STR_I, 70, f.cxs)) { columnHit(f, o, { dmg: 44, stun: 22, bstun: 12, push: 0.4, launch: true, launchVy: 14, hitstop: 11, gdrain: 10, label: 'Crystal Ascension' }); sfx('orb'); }
+      if (mf === f.move.startup && lyStrHit(f, o, LY_STR_I, 50)) { columnHit(f, o, { dmg: 44, stun: 22, bstun: 12, push: 0.4, launch: true, launchVy: 14, hitstop: 11, gdrain: 10, label: 'Crystal Ascension' }); sfx('orb'); }
       if (o.state === 'knock' && mf > f.move.startup) f.move.recovery = Math.min(f.move.recovery, 6); },
     drawFX(f) { if (f.mf < 4 || f.mf > f.move.startup + 16 || f.cxs == null) return; const S = f.move.startup, k = Math.min(1, (f.mf - 4) / (S - 4)), a = f.mf <= S + 8 ? 1 : 1 - (f.mf - S - 8) / 8;
       for (const [dx, h, w] of [[-26, 110, 14], [0, 170, 20], [24, 130, 15]]) { const x = f.cxs + dx, top = GROUND - h * k;

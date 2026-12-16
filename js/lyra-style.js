@@ -358,7 +358,7 @@ function lyDrawTraps(f) { const t = globalT;
 { const base = drawFighter; drawFighter = function (f) { if (f && f.key === 'psychic' && isSpec(f)) lyDrawTraps(f); return base.apply(this, arguments); }; }
 
 // ---------- Orb Burst: a ray from each of her three orbs while the power-up lasts, from the staff tip alone otherwise ----------
-const LY_U_MAX = 320 + 6; // (← ← + U ray: no further than K's farthest hit)
+const LY_U_MAX = 320 + 16; // (← ← + U ray: no further than K's farthest hit)
 function lyCap(f, x, y, tx, ty) { const dx = tx - x; return Math.abs(tx - f.x) > LY_U_MAX ? [f.x + Math.sign(dx || f.facing) * LY_U_MAX, ty] : [tx, ty]; }
 function lyOrbRay(f, o, i, n) { const [x, y] = sorbPos(f, i, n), [tx, ty] = lyCap(f, x, y, o.x, GROUND - (jumpedOver(o) ? 0 : o.y) - 80 * o.ch.scale), hu = hurtbox(o, true);
   parts.push({ type: 'ray', x, y, x1: tx, y1: ty, life: 12, max: 12, col: '150,200,255' }); sfx('zap'); const q = f.sorbs[i]; if (q) q.cd = 40;

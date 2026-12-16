@@ -63,11 +63,11 @@ function rayBoxes(sx, sy, tx, ty, k = 1) { const hr = 10 * k;
   return out;
 }
 function tripleRay(f, o) {
-  const reach = 430, inRange = Math.abs(o.x - f.x) <= reach, hu = inRange ? hurtbox(o, true) : null;
+  const hu = hurtbox(o, true);
   sfx('zap');
   for (let k = 0; k < 3; k++) {
     const tip = lyraTip(f), sx = tip[0], sy = tip[1] + (k - 1) * 4; // (all three out of the crystal on her staff)
-    const oy = jumpedOver(o) ? 0 : o.y, tx = inRange ? o.x : f.x + f.facing * reach, ty = GROUND - oy - (55 + k * 32) * o.ch.scale; // (aimed where they stand: jump over the rays)
+    const tx = f.x + f.facing * LY_RAY_END, ty = GROUND - (55 + k * 32) * o.ch.scale; // (1.7.14: no homing — the three rays fly out to a fixed point, whatever the gap or height) // (aimed where they stand: jump over the rays)
     parts.push({ type: 'ray', x: sx, y: sy, x1: tx, y1: ty, life: 14, max: 14, col: '210,190,255', w: 1.3 });
     const hb = hu && rayBoxes(sx, sy, tx, ty, LY_BOX).find(b => overlap(b, hu)); // (only where the ray actually passes: a ray over someone crouched misses)
     if (!hb || jumpedOver(o)) continue;
@@ -91,8 +91,9 @@ function drawMeteor(p) { // Falling Star in a combo: a blazing meteor with a fie
     ctx.fillStyle = `rgba(255,250,240,${al})`; ctx.beginPath(); for (let i = 0; i < 10; i++) { const an = -Math.PI / 2 + i * Math.PI / 5 + globalT * 0.15, rr = i % 2 ? 9 : 22; ctx.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); } ctx.closePath(); ctx.fill(); // the star at its heart
     ctx.restore();
 }
+const LY_RAY_END = 400, LY_FIST_TO = 250, LY_CRUSH_X = 300; // Spirit Fist flies out to a fixed spot; Falling Star drops at a fixed spot (both: farthest hit = K's 400)
 function spawnCrush(f, o, juggle) { // a giant fist forms above them, then comes down
-  const tx = juggle ? o.x : clamp(f.x + f.facing * 260, WALL_L, WALL_R); // (no homing: out of a juggle the fist drops at a fixed spot)
+  const tx = juggle ? o.x : clamp(f.x + f.facing * LY_CRUSH_X, WALL_L, WALL_R); // (no homing: out of a juggle the fist drops at a fixed spot)
   const y = juggle ? Math.min(290, o.y + 160) : 280, x = juggle ? clamp(tx - f.facing * 150, 20, W - 20) : tx;
   if (juggle) parts.push({ type: 'skycircle', x, y: GROUND - y, r: 70, life: 14, max: 14 }); // in a combo: the meteor comes out of a magic circle
   projs.push({ id: ++serial, type: 'crush', owner: f, x, tx, y, vx: 0, vy: 0, r: 34, t: 0, hold: juggle ? 4 : 10, /* (on its own: it hangs a moment, then drops) */ juggle, life: 60, dir: f.facing, trail: [],
