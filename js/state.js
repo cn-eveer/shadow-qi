@@ -382,10 +382,12 @@ function runMove(f, o, inp) {
   if (f.move !== mv) return;
   if (f.mf >= mv.startup + mv.active + mv.recovery && !(f.guardLagUntil > game.frame && (!mv.normal || mv.fiveEnder) && f.y <= 0)) endMove(f); // (a guarded technique: still stuck until its opening is over)
 }
+// 1.7.16 (owner: Mei's J and Aldric's blows 'unguardable' at long range): the training dummy / CPU only guards what it sees coming. The old radius 280 was shorter than the real reach (Mei J hits from 309, U 280, Aldric → → + I 320 and dashes from 500+).
+const THREAT_N = 380, THREAT_T = 620;
 function threatened(f, o) {
   const d = Math.abs(o.x - f.x);
   if (o.golem && golemThreatening(f, o)) return true; // (the golem is attacking)
-  if (o.state === 'attack' && o.move && d < (o.key === 'psychic' ? LYRA_FAR : 280) && o.mf <= o.move.startup + o.move.active + 2 && !(o.move.walkAway && o.mf <= o.move.startup)) return true;
+  if (o.state === 'attack' && o.move && d < (o.key === 'psychic' ? LYRA_FAR : o.move.normal || o.move.inString ? THREAT_N : THREAT_T) && o.mf <= o.move.startup + o.move.active + 2 && !(o.move.walkAway && o.mf <= o.move.startup)) return true;
   for (const p of projs) if (p.owner === o && !p.dead && (p.type === 'beam' || p.type === 'flame' || (p.fall && Math.abs(p.x - f.x) < 150) || (Math.sign(f.x - p.x) === Math.sign(p.vx) && Math.abs(p.x - f.x) < 300))) return true; // (or one dropping on them from above)
   return false;
 }

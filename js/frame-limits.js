@@ -12,7 +12,7 @@
 let FL_ON = true;
 const FL = { N: { su: [10, 24], ac: [10, 16], rc: 10 }, T: { su: [16, 999], ac: [15, 35], rc: 15 }, P: { su: 7, ac: [10, 15], rc: [10, 15] } };
 const FL_KEY = { staff: { su: 13, ac: 15 }, psychic: { su: 0, ac: 0, rc: 15 }, paladin: { su: 0, ac: 0, rc: 13 } }; // (Lyra: normals recover at least 15F) // (owner: Mei starts up in at least 13F and is active at least 15F)
-const FL_SKIP = /Aegis|Call|Trap|Heal|Guard Dash|Showdown|Rune Seal|Possession|Shell Guard|Decoy|Parry|Whirling Guard/i;
+const FL_SKIP = /Aegis|Call|Trap|Heal|Guard Dash|Showdown|Rune Seal|Possession|Shell Guard|Decoy|Whirling Guard/i;
 // the training readout was planned when the move started, before these limits: plan it again from the final numbers
 function flFd(f, m) { const d = f.fd; if (!d || d.mv !== m || d.live || d.done) return; d.su = m.startup < 900 ? f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1 : null; d.act = m.active < 900 ? m.active + (m.hitbox && m.hitFrom != null ? m.startup - m.hitFrom : 0) : null; d.rec = m.recovery; }
 const flClamp = (v, a, b) => Math.max(a, Math.min(b, v));
