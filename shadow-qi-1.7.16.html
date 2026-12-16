@@ -26664,6 +26664,9 @@ const LY_NORMAL_MEI = { 'Ripple': { rec: 4, near: 6, far: 9 }, 'Floor Glyph': { 
 let FL_ON = true;
 const FL = { N: { su: [10, 24], ac: [10, 16], rc: 10 }, T: { su: [16, 999], ac: [15, 35], rc: 15 }, P: { su: 7, ac: [10, 15], rc: [10, 15] } };
 const FL_KEY = { staff: { su: 13, ac: 15 }, psychic: { su: 0, ac: 0, rc: 15 }, paladin: { su: 0, ac: 0, rc: 13 } }; // (Lyra: normals recover at least 15F) // (owner: Mei starts up in at least 13F and is active at least 15F)
+// travelling techniques whose first blow lands when the dash / leap arrives (gap dependent): no wind-up frames are added on top of the travel (1.7.16, Tanaka: the added 7-11F put
+// the landing from 300 px at 31-37F, past the 'about frame 26' rule). Active / recovery limits still apply.
+const FL_NOPRE = { salary: /^(Paper Cut Dash|Briefcase Smash|Rush Hour Kick|Wet Floor Slide|Dogeza Uppercut)$/ };
 const FL_SKIP = /Aegis|Call|Trap|Heal|Guard Dash|Showdown|Rune Seal|Possession|Shell Guard|Decoy|Whirling Guard/i;
 // the training readout was planned when the move started, before these limits: plan it again from the final numbers
 function flFd(f, m) { const d = f.fd; if (!d || d.mv !== m || d.live || d.done) return; d.su = m.startup < 900 ? f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1 : null; d.act = m.active < 900 ? m.active + (m.hitbox && m.hitFrom != null ? m.startup - m.hitFrom : 0) : null; d.rec = m.recovery; }
@@ -26683,7 +26686,7 @@ const flClamp = (v, a, b) => Math.max(a, Math.min(b, v));
   // timed on them); a string step (the opponent is held in hit-stun on purpose) and the first blow of an exchange get the limits
   const oc = typeof other === 'function' ? other(f) : null, stunned = !!oc && (oc.juggle || ['hitstun', 'knock', 'stunned', 'slashed', 'down', 'gbreak'].includes(oc.state));
   if (stunned && !(m.inString && oc.state === 'hitstun' && !oc.juggle)) { return r; } // (old frames: air chases and links were timed on them)
-  if (cur < L.su[0]) { const x = L.su[0] - cur; f.pre += x; m.flPre = x; } else if (cur > L.su[1] && f.pre > 0) { const x = Math.min(f.pre, cur - L.su[1]); f.pre -= x; m.flPre = -x; }
+  if (FL_NOPRE[f.key] && FL_NOPRE[f.key].test(m.label || '')) { /* travel decides the landing frame */ } else if (cur < L.su[0]) { const x = L.su[0] - cur; f.pre += x; m.flPre = x; } else if (cur > L.su[1] && f.pre > 0) { const x = Math.min(f.pre, cur - L.su[1]); f.pre -= x; m.flPre = -x; }
   if (m.preTotal != null) m.preTotal = f.pre;
   // active: the whole window (declared + the 1.7.11 extension), kept on a hit too
   const had = m.active || 0, want = flClamp(had, L.ac[0], L.ac[1]);
@@ -26907,6 +26910,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'カッパ：←←＋Iの甲羅スピンダッシュが相手に向かって飛び込むように（射程が大きく伸びた）。',
       'カッパ：水鉄砲（→→＋I）は発生を遅く（17F→28F）、硬直を短く（32F→20F、ガード−32→−20）。',
       'U→Iの連携技を全キャラで廃止（Uの直後にIを押しても連携にならない）。つながっていたコンボ見本5個も削除。',
+      'タナカ：突進・跳び技（ペーパーカットダッシュ、残業スマッシュ、遅刻キック、スライディング、土下座アッパー）が遠くからでも遅れず当たるように（300px離れて25F以内）。',
       'ジェシー：U・I・Kは距離で変化。遠い時はのけぞらせず（歩ける）ヒット−6・ガードは硬直より3〜4F少ない不利。近い時（約120px未満）はのけぞりありでヒット+、ガードの不利も小さい。連続技の途中の弾（二発目・クロスドロー・回転撃ち）も同じ。ほぼ密着（ゼロ距離）ではガードされても+2。',
       'パリィの発生を7Fに統一（カッパ・アルドリック・テツ・タナカ。以前は2F）。受付14〜15F・硬直10F。',
     ] },

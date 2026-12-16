@@ -12,6 +12,9 @@
 let FL_ON = true;
 const FL = { N: { su: [10, 24], ac: [10, 16], rc: 10 }, T: { su: [16, 999], ac: [15, 35], rc: 15 }, P: { su: 7, ac: [10, 15], rc: [10, 15] } };
 const FL_KEY = { staff: { su: 13, ac: 15 }, psychic: { su: 0, ac: 0, rc: 15 }, paladin: { su: 0, ac: 0, rc: 13 } }; // (Lyra: normals recover at least 15F) // (owner: Mei starts up in at least 13F and is active at least 15F)
+// travelling techniques whose first blow lands when the dash / leap arrives (gap dependent): no wind-up frames are added on top of the travel (1.7.16, Tanaka: the added 7-11F put
+// the landing from 300 px at 31-37F, past the 'about frame 26' rule). Active / recovery limits still apply.
+const FL_NOPRE = { salary: /^(Paper Cut Dash|Briefcase Smash|Rush Hour Kick|Wet Floor Slide|Dogeza Uppercut)$/ };
 const FL_SKIP = /Aegis|Call|Trap|Heal|Guard Dash|Showdown|Rune Seal|Possession|Shell Guard|Decoy|Whirling Guard/i;
 // the training readout was planned when the move started, before these limits: plan it again from the final numbers
 function flFd(f, m) { const d = f.fd; if (!d || d.mv !== m || d.live || d.done) return; d.su = m.startup < 900 ? f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1 : null; d.act = m.active < 900 ? m.active + (m.hitbox && m.hitFrom != null ? m.startup - m.hitFrom : 0) : null; d.rec = m.recovery; }
@@ -31,7 +34,7 @@ const flClamp = (v, a, b) => Math.max(a, Math.min(b, v));
   // timed on them); a string step (the opponent is held in hit-stun on purpose) and the first blow of an exchange get the limits
   const oc = typeof other === 'function' ? other(f) : null, stunned = !!oc && (oc.juggle || ['hitstun', 'knock', 'stunned', 'slashed', 'down', 'gbreak'].includes(oc.state));
   if (stunned && !(m.inString && oc.state === 'hitstun' && !oc.juggle)) { return r; } // (old frames: air chases and links were timed on them)
-  if (cur < L.su[0]) { const x = L.su[0] - cur; f.pre += x; m.flPre = x; } else if (cur > L.su[1] && f.pre > 0) { const x = Math.min(f.pre, cur - L.su[1]); f.pre -= x; m.flPre = -x; }
+  if (FL_NOPRE[f.key] && FL_NOPRE[f.key].test(m.label || '')) { /* travel decides the landing frame */ } else if (cur < L.su[0]) { const x = L.su[0] - cur; f.pre += x; m.flPre = x; } else if (cur > L.su[1] && f.pre > 0) { const x = Math.min(f.pre, cur - L.su[1]); f.pre -= x; m.flPre = -x; }
   if (m.preTotal != null) m.preTotal = f.pre;
   // active: the whole window (declared + the 1.7.11 extension), kept on a hit too
   const had = m.active || 0, want = flClamp(had, L.ac[0], L.ac[1]);
