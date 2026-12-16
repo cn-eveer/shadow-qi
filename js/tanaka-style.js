@@ -576,16 +576,16 @@ const TA_MODE = { t: 600, cost: 100, aRefill: 0.3, aGuard: 0.5, aHeal: 0, aDealt
 const TA_LOOK = {};
 // the possessed forms' own techniques, built like his others (a pose, a dash of constant speed, a start, a recovery and a guard advantage worth the damage)
 const TAF = { // the angel fights like Tetsu (a holy qi brawler: short, heavy, armored strikes that drive them back); the devil like Kappa (a clawed stalker: frenzy, pounce, slide, geyser, cannon) with hellfire that burns
-  taAJab: { l: 'Divine Jab', h: 'high', su: 22, ac: 4, rc: 16, g: -8, ht: 'hit:kd', a: [10, 90, 70, 150], dm: 62, tr: 240, go: 'dash', wind: 'taCardW', pose: 'straight' },
-  taAFist: { l: 'Halo Fist', h: 'mid', su: 28, ac: 5, rc: 22, g: -14, ht: 'hit:launch', a: [10, 90, 60, 170], dm: 88, tr: 260, go: 'dash', wind: 'palmW', pose: 'palm', armor: 1 },
-  taAGlide: { l: 'Angel Glide', h: 'low', su: 24, ac: 8, rc: 22, g: -13, ht: 'hit:bounce', a: [0, 80, 0, 60], dm: 75, tr: 320, go: 'dash', wind: 'taSlideW', pose: 'taSlide' },
-  taAAscend: { l: 'Holy Ascension', h: 'mid', su: 24, ac: 6, rc: 23, g: -14, ht: 'hit:launch', a: [0, 110, 40, 230], dm: 84, tr: 200, go: 'dash', wind: 'taPromoW', pose: 'taRiseMid', armor: 1 },
-  taARay: { l: 'Heaven’s Gaze', h: 'mid', su: 28, ac: 6, rc: 22, g: -14, ht: 'hit:kd', a: [30, 420, 60, 170], dm: 70, go: 'none', wind: 'saPray', pose: 'saPray' },
-  taDLunge: { l: 'Beast Lunge', h: 'mid', su: 22, ac: 6, rc: 18, g: -10, ht: 'hit:kd', a: [10, 85, 20, 150], dm: 67, tr: 280, go: 'dash', wind: 'kpFrenzyW', pose: 'kpFrenzy', armor: 1 },
-  taDMaul: { l: 'Savage Maul', h: 'mid', su: 28, ac: 6, rc: 24, g: -15, ht: 'hit:bounce', a: [-20, 110, 0, 120], dm: 83, tr: 300, go: 'leap', wind: 'kpLeapW', pose: 'kpLeap' },
-  taDLash: { l: 'Tail Lash', h: 'low', su: 20, ac: 7, rc: 20, g: -13, ht: 'hit:launch', a: [10, 128, 0, 40], dm: 76, tr: 250, go: 'dash', wind: 'kpSlideW', pose: 'kpSlide' },
-  taDHook: { l: 'Hellfire Geyser', h: 'mid', su: 24, ac: 4, rc: 22, g: -15, ht: 'hit:launch', a: [60, 120, 0, 170], dm: 78, go: 'none', wind: 'kpGeyserCastW', pose: 'kpGeyserCast' },
-  taDWhip: { l: 'Tail Whip', h: 'mid', su: 24, ac: 4, rc: 22, g: -14, ht: 'hit:kd', a: [30, 410, 72, 140], dm: 80, go: 'none', wind: 'kpCannonW', pose: 'kpCannon' },
+  taAJab: { l: 'Divine Jab', h: 'high', su: 12, ac: 4, rc: 14, g: -3, ht: 'hit:kd', a: [10, 90, 70, 150], dm: 62, tr: 240, go: 'dash', wind: 'taCardW', pose: 'straight' },
+  taAFist: { l: 'Halo Fist', h: 'mid', su: 16, ac: 5, rc: 18, g: -7, ht: 'hit:launch', a: [10, 90, 60, 170], dm: 88, tr: 260, go: 'dash', wind: 'palmW', pose: 'palm', armor: 1 },
+  taAGlide: { l: 'Angel Glide', h: 'low', su: 16, ac: 8, rc: 18, g: -5, ht: 'hit:bounce', a: [0, 80, 0, 60], dm: 75, tr: 320, go: 'dash', wind: 'taSlideW', pose: 'taSlide' },
+  taAAscend: { l: 'Holy Ascension', h: 'mid', su: 16, ac: 6, rc: 20, g: -7, ht: 'hit:launch', a: [0, 110, 40, 230], dm: 84, tr: 200, go: 'dash', wind: 'taPromoW', pose: 'taRiseMid', armor: 1 },
+  taARay: { l: 'Heaven’s Gaze', h: 'mid', su: 16, ac: 6, rc: 18, g: -7, ht: 'hit:kd', a: [30, 420, 60, 170], dm: 70, go: 'none', wind: 'saPray', pose: 'saPray' },
+  taDLunge: { l: 'Beast Lunge', h: 'mid', su: 12, ac: 6, rc: 16, g: -5, ht: 'hit:kd', a: [10, 85, 20, 150], dm: 67, tr: 280, go: 'dash', wind: 'kpFrenzyW', pose: 'kpFrenzy', armor: 1 },
+  taDMaul: { l: 'Savage Maul', h: 'mid', su: 12, ac: 6, rc: 20, g: -9, ht: 'hit:bounce', a: [-20, 110, 0, 120], dm: 83, tr: 300, go: 'leap', wind: 'kpLeapW', pose: 'kpLeap' },
+  taDLash: { l: 'Tail Lash', h: 'low', su: 12, ac: 7, rc: 16, g: -7, ht: 'hit:launch', a: [10, 128, 0, 40], dm: 76, tr: 250, go: 'dash', wind: 'kpSlideW', pose: 'kpSlide' },
+  taDHook: { l: 'Hellfire Geyser', h: 'mid', su: 14, ac: 4, rc: 18, g: -9, ht: 'hit:launch', a: [60, 120, 0, 170], dm: 78, go: 'none', wind: 'kpGeyserCastW', pose: 'kpGeyserCast' },
+  taDWhip: { l: 'Tail Whip', h: 'mid', su: 16, ac: 4, rc: 18, g: -9, ht: 'hit:kd', a: [30, 410, 72, 140], dm: 80, go: 'none', wind: 'kpCannonW', pose: 'kpCannon' },
 };
 for (const [id, e] of Object.entries(TAF)) { const d = specSeqDef({ nm: e.l, hits: [{ l: e.l, h: e.h, su: e.su, ac: e.ac, rc: e.rc, g: e.g, ht: e.ht, a: e.a, dm: e.dm, tr: e.tr, cx: e.ht === 'hit:kd' ? null : 'super' }] }, { go: e.go, goPose: e.wind, winds: [e.wind], poses: [e.pose] }, { owner: 'salary' });
   if (e.armor) d.armor = [1, e.su - 1 + e.ac]; KSEQ[id] = d; SPEC.salary.ids.add(id); SPEC.salary.HT[e.l] = e.h; }
@@ -790,7 +790,7 @@ Object.assign(TAA_F.devil.p0, { pose: 'taDvP0' }); Object.assign(TAA_F.devil.k0,
 // ---------- the Hell Chain (devil ← ← + J): the chain is drawn and boxed as the same length, and out only when the blow is live ----------
 // (It was drawn full length from frame 15 although it only becomes active at frame 21, and drawn in stage pixels while its box was scaled by his size: the box fell about 90 px short of the chain's tip.)
 { const base = specialMove; specialMove = function (id) { const mv = base.apply(this, arguments);
-    if (id === 'saRay' && mv && !mv.taFixedRay) { mv.taFixedRay = true; mv.longRange = true; mv.hitbox = [30, 420, 88, 134]; } // (Heaven's Gaze: the beam is drawn 420 long; the box was cut to the short-range cap and so fell about 100 px short of it)
+    if (id === 'saRay' && mv && !mv.taFixedRay) { mv.taFixedRay = true; mv.longRange = true; mv.hitbox = [30, 420, 88, 134]; mv.pre = 0; mv.startup = 10; mv.hitFrom = 9; mv.active = 8; mv.recovery = 14; mv.blockAdv = -10; mv.noGuardLag = true; /* (1.7.16: Heaven's Gaze comes out in 10F: it was 30F, -33 on guard) */ } // (Heaven's Gaze: the beam is drawn 420 long; the box was cut to the short-range cap and so fell about 100 px short of it)
     if (id === 'sdChainB' && mv && !mv.taFixedChain) { mv.taFixedChain = true; const s = CHARS.salary.scale || 1; mv.hitbox = [20, 312 / s, 70, 94]; mv.longRange = true; // (the whole chain, thin, at the height it is drawn: 82 px up)
       mv.drawFX = function (f, o) { const S = mv.startup, t = f.mf - (S - 5); if (t < 0 || f.mf > S + (mv.active || 6) + 10) return; const s0 = f.ch.scale, x0 = f.x + f.facing * 20 * s0, y0 = GROUND - f.y - 82 * s0;
         const held = o && (mv.pulled || (mv.grabT != null && !mv.broken)), len = Math.min(290, (t + 1) * 58), tip = held ? o.x : f.x + f.facing * len, ty = held ? GROUND - o.y - 80 : y0;

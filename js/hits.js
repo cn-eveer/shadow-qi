@@ -209,7 +209,7 @@ const TECH_TIER = {
   smCard: 'fast', smCase: 'heavy', smTackle: 'heavy', smUpper: 'heavy', smCoffee: 'mod', smAngel: 'mod', smBow: 'mod', smDevil: 'mod',
   saJab: 'fast', saFist: 'mod', saGlide: 'mod', saAscend: 'heavy', saBless: 'mod', saWard: 'fast', saStep: 'fast',
   smSlide: 'mod', smSpill: 'mod', sdCrawl: 'heavy', sdTail: 'mod',
-  sdWhip: 'mod', sdTailDrop: 'mod', sdTailLash: 'mod', sdTailUpper: 'heavy', sdChainB: 'mod', saRay: 'mod', saRayLow: 'mod', saRayFly: 'mod', saDive: 'heavy',
+  sdWhip: 'mod', sdTailDrop: 'mod', sdTailLash: 'mod', sdTailUpper: 'heavy', sdChainB: 'mod', saRay: 'fast', saRayLow: 'mod', saRayFly: 'mod', saDive: 'heavy',
   sdLunge: 'mod', sdMaul: 'mod', sdClaw: 'mod', sdUpper: 'heavy', sdBeckon: 'fast', sdChain: 'mod', sdDrain: 'heavy',
 };
 const NO_TELL = new Set(['risingFist', 'smBow', 'saRayFly', 'saDive', 'smAngel', 'smDevil']); // (these have their own long lead-in)
