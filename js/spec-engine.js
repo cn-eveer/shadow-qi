@@ -601,7 +601,7 @@ const KJ_LAUNCH = 13, KJ_HOLD = 3, KJ_LIMIT = 8, KLAUNCH_REC = 6;
 // combo scaling by the hit's place in the combo: normals and strings 100% → 25%; a TECHNIQUE (anything that isn't a normal, a string or a super) used inside a combo 0.5× → 0.2×;
 // supers do their own total (spec-balance.js) and take SUPER_COMBO_K inside a combo; the power-up raises every non-super attack's HP damage 1.25× (the guard meter is not touched)
 // 1.7.10: technique dashes and leaps run at one steady speed, whatever the gap (before, a leap's speed was its distance over the time left, so far and near ran at different speeds): a fifth slower than before, and never faster than 14 px/frame
-const TECH_DASH = v => Math.min(14, v * 0.8);
+const TECH_DASH = v => 14; // (1.7.16, owner: every dash and leap at the same speed, 14 px/F like Kuro's → →; it was min(14, 0.8 x travel / start-up), slower for short travel)
 const SUP_DASH = 14; // (px per frame: the dash of a super, like the dashing techniques' 11–14)
 const KSCALE = [1, 1, 0.85, 0.75, 0.65, 0.55, 0.45, 0.38, 0.3, 0.25], POWER_DMG = 1.25, POWER_DMG_TETSU = 1.5, powerDmgOf = a => a.key === 'brawler' ? POWER_DMG_TETSU : a.key === 'ninja' ? 1 : POWER_DMG; /* (Kuro's power-up adds no damage: its shadow echoes are the extra) */ // (Tetsu's power-up hits harder than the others': ×1.5)
 const kLight = mv => !!mv && mv.normal && mv.str === 0 && !mv.inString;

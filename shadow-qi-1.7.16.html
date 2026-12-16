@@ -3889,7 +3889,7 @@ function normalMove(ch, kind, str, stance) {
 // a steady-speed horizontal path: x0 toward tx at v px per frame, stopping when it gets there (1.7.10: the same speed whatever the distance)
 const lerpV = (x0, tx, frames, v) => x0 + Math.sign(tx - x0) * Math.min(Math.abs(tx - x0), v * frames);
 // Tetsu's three heavy charges used to take 34-48 frames to land from 300 px (the 'dash moves land by about frame 26-30' rule is built into the data-driven fighters only). From far away they now close the same distance faster; close up nothing changes.
-const TETSU_LEAP_N = 7, TETSU_LEAP_MIN = 7, TETSU_CHARGE_V = 22, TETSU_CHARGE_T = 8, TETSU_LARIAT_T = 9; // (1.7.16: Tetsu lands by frame 24)
+const TETSU_LEAP_N = 7, TETSU_LEAP_MIN = 4, TETSU_CHARGE_V = 14, TETSU_CHARGE_T = 1, TETSU_LARIAT_T = 1, TETSU_RUN = 14; // (1.7.16, owner: every dash / leap at the same speed, 14 px/F like Kuro's → → — it is no longer faster from far away; far away it falls short) // (1.7.16: Tetsu lands by frame 24)
 function normalMoveBase(ch, kind, str, stance) {
   const isK = kind === 'k', air = stance === 'j';
   const hb = NB[stance][kind][str].slice();
@@ -4015,7 +4015,7 @@ function specialMoveBase(id) {
         if (mf > 18 && mf <= 30) {
           f.vx = 0; const past = Math.sign(f.x - o.x) === f.iaiDir && Math.abs(f.x - o.x) > 70;
           // (started too far away: the run ends where its two front dashes end — it does not go on through)
-          if (past || !mv.dogReach || f.x <= WALL_L + 1 || f.x >= WALL_R - 1) f.mf = Math.max(f.mf, 30); else { f.x = clamp(f.x + f.iaiDir * KURO_DASH_V, WALL_L, WALL_R); parts.push({ type: 'streak', x: 0, x0: f.iaiX0, x1: f.x, y: GROUND - 100 * f.ch.scale, life: 18, max: 18 }); } // (moved directly: the run goes THROUGH them, hit or not — a hit's push-back no longer eats it)
+          if (past || !mv.dogReach || f.x <= WALL_L + 1 || f.x >= WALL_R - 1) { /* (1.7.16: the run just ends; the clock is not pushed on to frame 30, so a whiff plays its whole 56F) */ } else { f.x = clamp(f.x + f.iaiDir * KURO_DASH_V, WALL_L, WALL_R); parts.push({ type: 'streak', x: 0, x0: f.iaiX0, x1: f.x, y: GROUND - 100 * f.ch.scale, life: 18, max: 18 }); } // (moved directly: the run goes THROUGH them, hit or not — a hit's push-back no longer eats it)
         } else if (mf > 30) f.vx = 0;
         if (mf === 31) f.facing = Math.sign(o.x - f.x) || f.facing; // (the dash carries him through them: he turns back to face them once it ends — the cross-up)
         if (mf === 47) sfx('sheath');
@@ -5024,8 +5024,8 @@ function specialMoveBase(id) {
           const P = f.move.startup;
           if (mf < P) { f.y = 0; f.x = f.leap.x0; return; }
           if (mf === P && !f.hitConnected) {
-            const N = f.leap.n != null ? f.leap.n : (f.leap.n = clamp(Math.ceil(Math.abs(f.leap.tx - f.leap.x0) / 10), TETSU_LEAP_MIN, TETSU_LEAP_N)), t = f.leap.t = (f.leap.t || 0) + 1; // (1.7.14: from far away the leap is faster, not longer: at most TETSU_LEAP_N frames, so it lands by about frame 32 from 300 px instead of 39; the distance is the same)
-            if (t <= N) { f.x = lerpV(f.leap.x0, f.leap.tx, t, Math.max(10, Math.abs(f.leap.tx - f.leap.x0) / N)); f.y = peak * Math.sin(Math.PI * t / N); f.mf = mf - 1; if (t === N) { f.y = 0; dustAt(f.x + f.facing * 30, true); cracks(f.x + f.facing * 40); parts.push({ type: 'ering', x: f.x + f.facing * 40, y: GROUND, r: 8, vr: 7, life: 14, max: 14, col: '125,235,255' }); game.shake = Math.max(game.shake, 5); sfx('land'); } return; }
+            const N = f.leap.n != null ? f.leap.n : (f.leap.n = clamp(Math.ceil(Math.abs(f.leap.tx - f.leap.x0) / TETSU_RUN), TETSU_LEAP_MIN, TETSU_LEAP_N)), t = f.leap.t = (f.leap.t || 0) + 1; // (1.7.14: from far away the leap is faster, not longer: at most TETSU_LEAP_N frames, so it lands by about frame 32 from 300 px instead of 39; the distance is the same)
+            if (t <= N) { f.x = lerpV(f.leap.x0, f.leap.tx, t, TETSU_RUN); f.y = peak * Math.sin(Math.PI * t / N); f.mf = mf - 1; if (t === N) { f.y = 0; dustAt(f.x + f.facing * 30, true); cracks(f.x + f.facing * 40); parts.push({ type: 'ering', x: f.x + f.facing * 40, y: GROUND, r: 8, vr: 7, life: 14, max: 14, col: '125,235,255' }); game.shake = Math.max(game.shake, 5); sfx('land'); } return; }
           }
           if (f.y > 0) { f.y = Math.max(0, f.y - 25); if (f.y === 0) { dustAt(f.x + f.facing * 30, true); game.shake = Math.max(game.shake, 4); sfx('land'); } }
           return;
@@ -5047,7 +5047,7 @@ function specialMoveBase(id) {
     case 'shoulder': return { id, label: 'Shoulder Charge', pre: 6, startup: 12, active: 8, recovery: 22, wind: 'crouch', pose: 'shoulder', selfMove: true, speedFx: true, bodyHurt: true,
       hitFrom: 3, // (the shoulder is dangerous from the moment he starts charging, not only at the end of it)
       hitbox: [10,105,40,120], dmg: 70, stun: 20, bstun: 12, push: 3, kd: true, kdVx: 10, kdVy: 6, type: 'mid', hitstop: 12, gdrain: 14, // (reach extended well past his own hurtbox's leading edge during the charge — it shouldn't be possible for him to be more exposed than his own shoulder is threatening)
-      onFrame(f, o, mf) { if (true) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * Math.max(10, Math.min(TETSU_CHARGE_V, Math.min(MOVE_TRAVEL, Math.abs(o.x - f.x) - 52) / TETSU_CHARGE_T)); f.mf = mf - 1; return; } // (1.7.14: the charge is faster from far away so the shoulder lands by about frame 29 from 300 px instead of 34; the 180 px travel cap and the close-range timing are unchanged)
+      onFrame(f, o, mf) { if (true) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * Math.min(TETSU_RUN, Math.abs(o.x - f.x) - 52); f.mf = mf - 1; return; } // (1.7.14: the charge is faster from far away so the shoulder lands by about frame 29 from 300 px instead of 34; the 180 px travel cap and the close-range timing are unchanged)
  f.vx *= 0.6; return; } if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (1.7.11: stance first, then the charge runs in the active frames — the clock waits until it reaches them) // (charges in from about a third of the screen)
     case 'qiOrb': return { id, label: 'Qi Orb', pre: 12, startup: 14, active: 2, recovery: 18, wind: 'blastW', pose: 'blast', proj: 'orb', limit: 1, aura: true,
       onFrame(f, o, mf) { if (mf === 14) spawnQiOrb(f); } };
@@ -5072,7 +5072,7 @@ function specialMoveBase(id) {
         if (mf <= 6) { f.vx = -f.facing * 3; f.y = 0; } else if (mf <= 8) f.vx = 0;
         const end = f.key === 'brawler' ? f.move.startup + f.move.active : 32, reach = f.key === 'brawler' ? 320 : 230; // (Tetsu's spins further and longer)
         if (mf === 8) { f.tor = { x0: f.x, tx: clamp(f.x + f.facing * Math.min(reach, Math.max(70, Math.abs(o.x - f.x) - 10)), WALL_L, WALL_R) }; sfx('slash'); }
-        if (mf > 8 && mf <= end) { const e = (mf - 8) / (end - 8); f.vx = 0; f.x = lerpV(f.tor.x0, f.tor.tx, mf - 8, f.key === 'brawler' ? Math.max(11, Math.abs(f.tor.tx - f.tor.x0) / TETSU_LARIAT_T) : 11); f.y = 85 * Math.sin(Math.PI * e); }
+        if (mf > 8 && mf <= end) { const e = (mf - 8) / (end - 8); f.vx = 0; f.x = lerpV(f.tor.x0, f.tor.tx, mf - 8, f.key === 'brawler' ? TETSU_RUN : 11); f.y = 85 * Math.sin(Math.PI * e); }
         if (mf === end) { f.y = 0; dustAt(f.x, false); }
       } };
     // Tetsu's juggle versions (used automatically while the opponent is launched)
@@ -19192,7 +19192,7 @@ const KJ_LAUNCH = 13, KJ_HOLD = 3, KJ_LIMIT = 8, KLAUNCH_REC = 6;
 // combo scaling by the hit's place in the combo: normals and strings 100% → 25%; a TECHNIQUE (anything that isn't a normal, a string or a super) used inside a combo 0.5× → 0.2×;
 // supers do their own total (spec-balance.js) and take SUPER_COMBO_K inside a combo; the power-up raises every non-super attack's HP damage 1.25× (the guard meter is not touched)
 // 1.7.10: technique dashes and leaps run at one steady speed, whatever the gap (before, a leap's speed was its distance over the time left, so far and near ran at different speeds): a fifth slower than before, and never faster than 14 px/frame
-const TECH_DASH = v => Math.min(14, v * 0.8);
+const TECH_DASH = v => 14; // (1.7.16, owner: every dash and leap at the same speed, 14 px/F like Kuro's → →; it was min(14, 0.8 x travel / start-up), slower for short travel)
 const SUP_DASH = 14; // (px per frame: the dash of a super, like the dashing techniques' 11–14)
 const KSCALE = [1, 1, 0.85, 0.75, 0.65, 0.55, 0.45, 0.38, 0.3, 0.25], POWER_DMG = 1.25, POWER_DMG_TETSU = 1.5, powerDmgOf = a => a.key === 'brawler' ? POWER_DMG_TETSU : a.key === 'ninja' ? 1 : POWER_DMG; /* (Kuro's power-up adds no damage: its shadow echoes are the extra) */ // (Tetsu's power-up hits harder than the others': ×1.5)
 const kLight = mv => !!mv && mv.normal && mv.str === 0 && !mv.inString;
@@ -26820,7 +26820,7 @@ const JIK = { 'Hip Shot': { far: 3, hit: 2 }, 'Twin Shot': { far: 3, hit: 3 }, '
    Wrapper on startMove, loaded after frame-limits.js (the numbers here are the final ones). TM_ON = false to measure without it. */
 let TM_ON = true;
 const TM_BIAS = { angel: 0, devil: 0 }; // (the forms' own guard bonus: a declared minus measures this much WORSE; added so the table is the measured number)
-const TM_TRAVEL = { 'Paper Cut Dash': 175, 'Wet Floor Slide': 175, 'Dogeza Uppercut': 175, 'Divine Jab': 160, 'Beast Lunge': 160, 'Tail Lash': 165, 'Halo Fist': 120, 'Angel Glide': 120, 'Holy Ascension': 120, 'Briefcase Smash': 190, 'Rush Hour Kick': 190, 'Savage Maul': 150 }; // label -> travel cap in px: with the 14 px/F run that starts after the start-up, a landing by frame 24 means about 120-190 px of run; farther starts fall short
+const TM_TRAVEL = { 'Paper Cut Dash': 175, 'Wet Floor Slide': 175, 'Dogeza Uppercut': 175, 'Divine Jab': 160, 'Beast Lunge': 160, 'Tail Lash': 165, 'Halo Fist': 105, 'Angel Glide': 105, 'Holy Ascension': 105, 'Briefcase Smash': 190, 'Rush Hour Kick': 190, 'Savage Maul': 150 }; // label -> travel cap in px: with the 14 px/F run that starts after the start-up, a landing by frame 24 means about 120-190 px of run; farther starts fall short
 const TM = {
   angel: { 'Divine Jab': [18, 10, 0, 2], 'Halo Fist': [20, 12, -4, null], 'Angel Glide': [22, 14, -8, null], 'Holy Ascension': [24, 18, -12, null], 'Heaven’s Gaze': [20, 12, -6, null],
     'Feather Flick': [18, 10, 0, 2], 'Halo Swing': [20, 12, -4, 3], 'Pilgrim Step': [18, 10, -2, 2], 'Wing Gust': [20, 12, -6, null], 'Quill Prick': [19, 10, -2, 3], 'Rising Halo': [22, 14, -10, null],
@@ -26939,9 +26939,11 @@ const TC24 = 24, TET_TRAVEL_IDS = new Set(['meteorFist', 'tDrivePalm', 'qiSweep'
   if (m.recovery > TC24) m.recovery = TC24;
   if (TET_TRAVEL_IDS.has(m.id)) { m.tcN = 0; m.tcPre = f.pre || 0; const of = m.onFrame;
     m.onFrame = function (f2, o2, mf) { if (of) of.apply(this, arguments); m.tcN++;
-      if (m.tcPre + m.tcN > TC24 - 1 && !f2.hitConnected && !m.tcCut && f2.mf <= m.startup + m.active) { m.tcCut = true; f2.mf = m.startup + m.active + 1; f2.vx = 0; if (f2.y > 0) f2.y = 0; } }; }
+      if (m.tcPre + m.tcN > TC24 - 1 && !f2.hitConnected && !m.tcCut) { m.tcCut = true; m.fl = 40; f2.vx = 0; if (f2.y > 0) f2.y = 0; m.hitbox = null; } /* (no skipping: the move plays out its whole start-up + active + recovery, it just can no longer hit) */ }; }
   if (typeof flFd === 'function') flFd(f, m);
   return r; }; }
+
+{ const base = applyHit; applyHit = function (a, d, h) { if (TET_CAP_ON && a && a.key === 'brawler' && a.move && a.move.tcCut && !(h && h.proj)) return null; return base.apply(this, arguments); }; }
 
 </script>
     <script>
@@ -27092,6 +27094,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'タナカ：通常・天使形態の ← ← + J が前進カウンターに（反論ダッシュ／光輪ダッシュ）。ヒット+12、下段には効かない。',
       'テツ：発生・持続・硬直を全て24F以内に。突進技は24F目までに当たらないと止まる。',
       'テツ：→→+U 流星拳が当たらない不具合を修正。',
+      '全キャラ：空振り時も技が最後まで再生される（テツの突進・クロの犬牙が途中で終わる不具合）。ダッシュとジャンプの速度を全員同じに（クロの→→と同じ）。',
       'カグラ：技表の当て身の数値と空中通常技の発生を修正。',
       'カグラ：← ← + J が前進カウンターに変更（追い火）。攻撃を受けると反撃してヒット+12。下段には効かない。',
       'カグラ：少し遠い相手に通常技を出すと自動で前に踏み込んで届くように。',
