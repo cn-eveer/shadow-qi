@@ -5,6 +5,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card paladin" data-tab="paladin" data-lang="en">
       <h2>ALDRIC<span>Holy Paladin</span></h2>
       <p class="blurb">A towering knight in full plate, wreathed in pale blue holy light. Sword in one hand, shield on the other arm: his normals are shield jabs and heavy cuts, his techniques charge, leap and thrust across the stage, and his guard meter is the biggest in the game. His signature is the Aegis, a dome of light that protects him from every side.</p>
+      <p class="note"><b>Armor (v1.7.14).</b> Rampart Charge has armor from frame 4 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every blow is the sword or the shield itself: the blade or the shield on his arm is the hit box. Each move has its own pose and footwork (a step behind the shield, a planted cleave, a lunge, a hop) and holy light on the strike.</p>
       <p class="note"><b>Auto guard.</b> Standing still, he guards by himself (except throws). The moment he moves or attacks he can be hit like anyone else.</p>
       <div class="scroll"><table>
@@ -66,6 +67,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card paladin" data-tab="paladin" data-lang="ja" hidden>
       <h2>アルドリック<span>聖騎士</span></h2>
       <p class="blurb">淡い青の聖なる光をまとう、全身鎧の大柄な騎士。片手に剣、もう片腕に盾：通常技は盾突きと重い斬り、必殺技は画面を駆け、跳び、突き抜け、ガードゲージはゲームで一番大きい。決め手はあらゆる方向から身を守る光のドーム、イージス。</p>
+      <p class="note"><b>アーマー（v1.7.14）。</b>Rampart Chargeは4フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。すべての攻撃は剣や盾そのものが当たり判定。技ごとに専用のポーズと足運び（盾の陰での踏み込み、踏みしめた振り下ろし、突進、跳躍）があり、命中時に聖なる光が走る。</p>
       <p class="note"><b>オートガード。</b> 静かに立っているときは自動でガードする（投げ以外）。動いたり攻撃した瞬間は普通に当たる。</p>
       <div class="scroll"><table>

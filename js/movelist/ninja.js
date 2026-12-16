@@ -6,6 +6,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card ninja" data-tab="ninja" data-lang="en">
       <h2>KURO<span>Shadow Ninja</span></h2>
       <p class="blurb">A close-range ninja whose moves are the twelve zodiac animals: short, fast normals, strings that end in a knockdown, launch or cross-up, dashing techniques that cover the stage, and a parry.</p>
+      <p class="note"><b>Armor (v1.7.14).</b> Boar Tusk Tempest has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
         <tbody>
@@ -77,6 +78,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card ninja" data-tab="ninja" data-lang="ja" hidden>
       <h2>クロ<span>影の忍者</span></h2>
       <p class="blurb">十二支の動物を技にした接近戦の忍者。短く速い通常技、ダウン・打ち上げ・めくりで締める連続技、画面を駆ける必殺技、そして当て身。</p>
+      <p class="note"><b>アーマー（v1.7.14）。</b>Boar Tusk Tempestは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
         <tbody>

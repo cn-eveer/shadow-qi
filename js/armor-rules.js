@@ -1,0 +1,32 @@
+'use strict';
+/* ================= armor rules (1.7.14, owner) =================
+   無敵 (invincible) = takes no damage; アーマー (armor) = takes the damage and the move keeps going.
+   Armor: only on 上段 blows (high, or the body-height 'HIGH (body)'), never on 中段 (overhead) or 下段 (low) moves;
+   it costs guard meter per absorbed hit (more for a harder blow) and is gone when the meter is short/empty or the
+   hit count is used up (multi-hit blows wear it out). Grabs and supers are not absorbed (hits.js). Not every special has it:
+   one chosen technique per fighter (ARMOR_TABLE; the ones Tetsu, Aldric, Kappa and Miles already had stay, see below).
+   Guard Dash (tackle), Tetsu's power-up, Lyra's anti-air armor are separate mechanics and are left alone. */
+const ARMOR_TABLE = { // key: { label: [first armored frame, hits absorbed] }  (it runs to the end of the active frames)
+  ninja: { 'Boar Tusk Tempest': [6, 1] },
+  staff: { 'Long Staff Lunge': [6, 1] },
+  psychic: { 'Spirit Fist': [6, 1] },
+  gunman: { 'Quick Draw': [5, 1] },
+  salary: { 'Paper Cut Dash': [6, 1] },
+  kagu: { 'Third Form: Layered Flames': [6, 1] },
+  mirai: { 'Jet Knuckle': [6, 1] },
+  tamer: { 'Don: Mammoth Charge': [6, 1] },
+  alchemist: { 'Elbow Drive': [6, 1] },
+};
+// armor that existed before and is NOT allowed any more: these are 中段 / 下段 moves
+const ARMOR_STRIP = { brawler: ['Cyclone Lariat'], kappa: ['Shell Spin Dash'], alchemist: ['Bedrock Stride'] };
+const armorStripped = (f, mv) => !!mv && (mv.low === true || mv.overhead === true || (ARMOR_STRIP[f.key] || []).includes(mv.label));
+const armorRow = (f, mv) => mv && ARMOR_TABLE[f.key] && ARMOR_TABLE[f.key][mv.label];
+// guard meter taken by one absorbed hit: about 9 for a jab, 17 for a heavy blow
+function armorCost(d, h) { return Math.max(5, Math.min(18, Math.round((h.gdrain || 6) * 0.9 + (h.dmg || 0) * 0.2))); }
+{ const base = hasArmor; hasArmor = function (f) {
+  const mv = f && f.state === 'attack' && f.move; if (!mv) return base.apply(this, arguments);
+  if (armorStripped(f, mv)) return false;
+  const row = armorRow(f, mv);
+  if (row && !mv.super && !mv.parry) return f.mf >= row[0] && (f.armorHits || 0) < row[1] && !(f.guardOutT > 0) && f.guard > 0;
+  return base.apply(this, arguments);
+}; }

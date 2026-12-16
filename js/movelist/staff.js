@@ -6,6 +6,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card staff" data-tab="staff" data-lang="en">
       <h2>MEI<span>Staff Fighter</span></h2>
       <p class="blurb">A kung fu staff fighter who keeps you at the staff’s tip: Long Staff Thrust (I) and Windmill Swing (K) reach far but are slow, her short tools (U, J, ↓ + J) are quick, and Rising Staff and Cloud Rising Upper stop jump-ins.</p>
+      <p class="note"><b>Armor (v1.7.14).</b> Long Staff Lunge has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
         <tbody>
@@ -66,6 +67,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card staff" data-tab="staff" data-lang="ja" hidden>
       <h2>メイ<span>棍使い</span></h2>
       <p class="blurb">相手を棍の先に置いて戦うカンフー棍術使い。長棍突き（I）と風車旋回（K）は遠くまで届くが遅い。近距離の小技（U・J・↓+J）は速く、昇り棍と雲昇棍で飛び込みを落とす。</p>
+      <p class="note"><b>アーマー（v1.7.14）。</b>Long Staff Lungeは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
         <tbody>

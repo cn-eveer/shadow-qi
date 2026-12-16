@@ -514,7 +514,9 @@ function applyHit(a, d, h, side, hb, hu) {
   const supArmor = d.state === 'attack' && d.move && d.move.supArmor && d.mf <= d.move.startup && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit && !strong && Math.abs(a.x - d.x) < 220; // Tetsu's and Kuro's supers, before they come out: light hits from up close don't stop it (strong ones and anything from further away do)
   if (supArmor || kDash || (d.state === 'attack' && d.move && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit && hasArmor(d) && !((d.key === 'brawler' || d.key === 'gunman') && strong && !(d.key === 'brawler' && d.kAwake > 0) && !(typeof aaArmor === 'function' && aaArmor(d))) && (d.pre > 0 || d.move.startup >= 900 || d.mf <= d.move.startup + (d.move.active || 0) + (d.key === 'brawler' && d.kAwake > 0 ? 10 : 0)))) { // (Tetsu powered up: strong blows don't stop him either, the armor lasts 10 frames into the recovery, and it takes only 60% of what lands)
     const dmg = Math.max(1, Math.round(h.dmg * cmdMul(a, h) * (supArmor ? 1 : d.key === 'brawler' && d.kAwake > 0 ? 0.6 : 0.85))); // (the super's armor takes them in full: one that would finish him still does)
-    if (d.hp - dmg > 0) {
+    const acost = supArmor || kDash || typeof armorCost !== 'function' ? 0 : armorCost(d, h); // (armor costs guard meter, more for a harder blow; with the meter short or empty the armor is gone and the hit lands)
+    if (d.hp - dmg > 0 && (!acost || (d.guardOutT <= 0 && d.guard >= acost))) {
+      if (acost) { d.guard -= acost; d.guardIdle = 0; d.armorHits = (d.armorHits || 0) + 1; }
       d.hp -= dmg; d.flash = 4; d.healT = 0;
       sparks(cx, cy, 'hit'); sfx('hitL'); if (!d.armorT || game.frame - d.armorT > 20) { d.armorT = game.frame; popText(d.x, GROUND - d.y - 175, L('ARMOR', 'アーマー'), '125,235,255'); }
       parts.push({ type: 'hex', x: cx, y: cy, r: 8, vr: 3, life: 12, max: 12, col: d.key === 'paladin' ? '200,230,255' : '125,235,255', rot: R() * 3 });
