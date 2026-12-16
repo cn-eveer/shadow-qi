@@ -6,7 +6,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 
 | Command | Name | su | act | rec | Adv hit | Stun | Adv guard | Block | Dmg | Height | Armor | Area |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| U | Rat Jab | 7 | 11 | 4 | +2 | 9 | -5 | 9 | 16 | high |  | 17→65 / 67→115 |
+| U | Rat Jab | 7 | 11 | 4 | +2 | 9 | -6 | 9 | 16 | high |  | 17→65 / 67→115 |
 | I | Tiger Claw | 10 | 14 | 7 | +3 | 16 | -12 | 8 | 32 | high |  | 21→88 / 77→125 |
 | J | Boar Stomp | 6 | 13 | 6 | +2 | 13 | -6 | 12 | 20 | high |  | -14→71 / 45→106 |
 | K | Hoof Kick | 8 | 14 | 10 | +4 | 20 | -8 | 15 | 40 | high |  | -14→64 / 44→106 |
@@ -40,7 +40,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 
 | Command | Name | su | act | rec | Adv hit | Stun | Adv guard | Block | Dmg | Height | Armor | Area |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| U | Qi Jab | 6 | 12 | 4 | +2 | 10 | -5 | 10 | 11 | high |  | 5→83 / 93→124 |
+| U | Qi Jab | 6 | 12 | 4 | +2 | 10 | -6 | 10 | 11 | high |  | 5→83 / 93→124 |
 | I | Qi Palm | 9 | 14 | 7 | +3 | 16 | -12 | 8 | 25 | high |  | 10→87 / 85→123 |
 | J | Quick Kick | 5 | 13 | 6 | +2 | 13 | -6 | 12 | 12 | high |  | -15→75 / 53→106 |
 | K | Axe Kick | 7 | 14 | 10 | +4 | 20 | -8 | 15 | 32 | overhead |  | -15→70 / 54→120 |
@@ -75,7 +75,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 
 | Command | Name | su | act | rec | Adv hit | Stun | Adv guard | Block | Dmg | Height | Armor | Area |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| U | Pole Tap | 8 | 12 | 4 | +2 | 10 | -5 | 10 | 16 | high |  | 36→220 / 94→112 |
+| U | Pole Tap | 8 | 12 | 4 | +2 | 10 | -6 | 10 | 16 | high |  | 36→220 / 94→112 |
 | I | Long Thrust | 11 | 14 | 7 | +3 | 16 | -12 | 8 | 44 | high |  | 58→218 / 94→118 |
 | J | Butt End | 7 | 13 | 6 | +2 | 13 | -6 | 12 | 24 | high |  | 20→250 / 90→106 |
 | K | Windmill | 9 | 15 | 10 | +4 | 21 | -8 | 16 | 52 | high |  | 34→179 / 92→112 |
@@ -145,7 +145,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 
 | Command | Name | su | act | rec | Adv hit | Stun | Adv guard | Block | Dmg | Height | Armor | Area |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| U | Shield Jab | 8 | 12 | 4 | +2 | 10 | -5 | 10 | 18 | high |  | 52→95 / 73→149 |
+| U | Shield Jab | 8 | 12 | 4 | +2 | 10 | -6 | 10 | 18 | high |  | 52→95 / 73→149 |
 | I | Cleave | 11 | 14 | 7 | +3 | 16 | -12 | 8 | 40 | high |  | 37→197 / 101→177 |
 | J | Low Cut | 7 | 13 | 6 | +2 | 13 | -6 | 12 | 28 | low |  | 49→125 / 0→80 |
 | K | Heavy Thrust | 9 | 13 | 10 | launch | 22 | -8 | 14 | 51 | mid |  | 42→217 / 72→122 |
@@ -179,7 +179,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 
 | Command | Name | su | act | rec | Adv hit | Stun | Adv guard | Block | Dmg | Height | Armor | Area |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| U | Claw | 6 | 12 | 4 | +2 | 10 | -5 | 10 | 18 | high |  | 10→92 / 44→128 |
+| U | Claw | 6 | 12 | 4 | +2 | 10 | -6 | 10 | 18 | high |  | 10→92 / 44→128 |
 | I | X Claw | 9 | 13 | 7 | +3 | 15 | -12 | 7 | 41 | mid |  | 10→112 / 36→130 |
 | J | Ankle Claw | 5 | 12 | 6 | +2 | 12 | -6 | 11 | 28 | low |  | 10→100 / 0→57 |
 | K | Beak Snap | 7 | 13 | 10 | launch | 22 | -8 | 14 | 52 | mid | AA | 14→118 / 14→124 |
@@ -246,7 +246,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 
 | Command | Name | su | act | rec | Adv hit | Stun | Adv guard | Block | Dmg | Height | Armor | Area |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| U | Card Jab | 7 | 12 | 4 | +2 | 10 | -5 | 10 | 18 | high |  | 0→83 / 86→116 |
+| U | Card Jab | 7 | 12 | 4 | +2 | 10 | -6 | 10 | 18 | high |  | 0→83 / 86→116 |
 | I | Case Swing | 10 | 14 | 7 | +3 | 16 | -12 | 8 | 40 | mid |  | 12→110 / 77→114 |
 | J | Shin Kick | 6 | 12 | 6 | +2 | 12 | -6 | 11 | 28 | low |  | -14→69 / 0→65 |
 | K | Shove | 8 | 13 | 10 | launch | 22 | -8 | 14 | 51 | mid |  | 15→97 / 76→106 |
@@ -310,7 +310,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 
 | Command | Name | su | act | rec | Adv hit | Stun | Adv guard | Block | Dmg | Height | Armor | Area |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| U | Tip Thrust | 8 | 12 | 6 | 0 | 10 | -2 | 16 | 16 | high |  | 34→148 / 92→120 |
+| U | Tip Thrust | 8 | 12 | 6 | 0 | 10 | -6 | 16 | 16 | high |  | 34→148 / 92→120 |
 | I | Kesa Cut | 11 | 14 | 15 | 0 | 21 | -10 | 18 | 44 | mid |  | -3→140 / 28→227 |
 | J | Shin Reap | 7 | 12 | 8 | 0 | 12 | -3 | 16 | 20 | mid |  | -1→151 / 3→76 |
 | K | Body Reap | 9 | 14 | 14 | +1 | 21 | -6 | 21 | 47 | mid |  | 6→154 / 50→121 |
@@ -344,7 +344,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 
 | Command | Name | su | act | rec | Adv hit | Stun | Adv guard | Block | Dmg | Height | Armor | Area |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| U | Clockwork Punch | 6 | 11 | 5 | +2 | 10 | 0 | 15 | 15 | high |  | 11→103 / 80→112 |
+| U | Clockwork Punch | 6 | 11 | 5 | +2 | 10 | -6 | 15 | 15 | high |  | 11→103 / 80→112 |
 | I | Laser Baton | 9 | 13 | 12 | +3 | 20 | -7 | 17 | 41 | mid |  | -2→127 / 81→120 |
 | J | Jet Heel | 5 | 12 | 5 | +2 | 11 | -1 | 15 | 20 | mid |  | -13→91 / 25→76 |
 | K | Roller Kick | 7 | 13 | 11 | +4 | 20 | -3 | 20 | 45 | mid |  | -13→91 / 46→100 |
@@ -384,7 +384,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 
 | Command | Name | su | act | rec | Adv hit | Stun | Adv guard | Block | Dmg | Height | Armor | Area |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| U | Short Thrust | 8 | 11 | 7 | 0 | 10 | -2 | 15 | 16 | high |  | 104→157 / 125→144 |
+| U | Short Thrust | 8 | 11 | 7 | 0 | 10 | -6 | 15 | 16 | high |  | 104→157 / 125→144 |
 | I | Don: Tusk Thrust | 11 | 13 | 16 | 0 | 21 | -10 | 18 | 44 | mid |  | 12→137 / 0→101 |
 | J | Butt Jab | 7 | 12 | 8 | 0 | 12 | -3 | 16 | 20 | mid |  | 45→75 / 105→123 |
 | K | Garu: Claw Swipe | 9 | 13 | 15 | +1 | 21 | -6 | 21 | 50 | mid |  | 6→134 / 0→74 |
@@ -418,7 +418,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 
 | Command | Name | su | act | rec | Adv hit | Stun | Adv guard | Block | Dmg | Height | Armor | Area |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| U | Rush Snap Kick | 4 | 11 | 8 | +2 | 13 | -3 | 15 | 15 | high |  | 34→82 / 53→114 |
+| U | Rush Snap Kick | 4 | 11 | 8 | +2 | 13 | -6 | 15 | 15 | high |  | 34→82 / 53→114 |
 | I | Sprint Axe Heel | 7 | 14 | 10 | +5 | 21 | -8 | 15 | 33 | overhead |  | 30→100 / 40→140 |
 | J | Quick Kick | 3 | 12 | 5 | +2 | 14 | -4 | 15 | 18 | mid |  | 34→82 / 33→76 |
 | K | Flash Roundhouse | 5 | 13 | 14 | +4 | 23 | -6 | 20 | 44 | mid |  | 32→88 / 50→100 |

@@ -9,7 +9,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Staff Tap<small>High. 8F · −5 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Staff Tap<small>High. 8F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>Butt Strike<small>High. 7F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>Long Staff Thrust<small>High. 11F · −12 guarded · +3 on hit. The longest reach on the ground.</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>Windmill Swing<small>High. 9F · −8 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
@@ -35,7 +35,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Back Vault Smash<span class="tg aa">Anti-air</span><small>Low. 40F · −21 guarded · launches. She vaults back, lands crouched and sweeps the staff low along the floor. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Cloud Rising Upper<span class="tg aa">Anti-air</span><small>High · 2 hits. 20F · −19 guarded · knocks them down. Anti-air. Invincible 4–16F. A long hop back (about 100 px), then a fast dash in (about 300 px) to the rising upper. Press ↓ while she is hopping back to cancel it: no strike, and she is back in neutral a moment later.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Golden Cloud (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. For 10 seconds her staff reaches about 50px further on every strike.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: 0 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Staff Storm (2 bars)<small>5 hits. 7F · −20 guarded · knockdown (a wall splat near a wall). Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Cloud Meteor Dive (air) (2 bars)<small>4 hits. 7F · −18 guarded · knockdown. Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
@@ -69,7 +69,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>杖突き<small>上段。8F・ガード−5・ヒット+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>杖突き<small>上段。8F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>石突き<small>上段。7F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>長棍突き<small>上段。11F・ガード−12・ヒット+3。 地上で最長のリーチ。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>風車旋回<small>上段。9F・ガード−8・ヒット+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
@@ -95,7 +95,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>後ろ棒高跳び叩き<span class="tg aa">対空</span><small>下段。40F・ガード−21・ヒット：打ち上げ。後ろへ跳び、しゃがんで着地し、杖で足元を払う。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>雲昇棍<span class="tg aa">対空</span><small>上段・2ヒット。20F・ガード−19・ヒット：ダウン。 対空。 4〜16F無敵。長く後ろへ跳び（約100px）、そこから速く前へ踏み込んで（約300px）昇り打つ。後ろへ跳んでいる間に↓を押すとキャンセル（攻撃は出ず、すぐ立ち状態に戻る）。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：金雲（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。10秒間、すべての棍の攻撃が約50px長く届く。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると0F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2：棍嵐（2ゲージ）<small>5ヒット。7F・ガード−20・ヒット：ダウン（壁際なら壁張り付き）。 発生から持続まで無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv2：雲流星落とし（空中）（2ゲージ）<small>4ヒット。7F・ガード−18・ヒット：ダウン。 発生から持続まで無敵。</small></td><td class="cmd">空中で ← ← + パンチ + キック</td></tr>

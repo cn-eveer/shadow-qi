@@ -9,11 +9,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Clockwork Punch<small>High. 2 hits. 6F · 0 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Jet Heel<small>High. 2 hits. 5F · −1 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Clockwork Punch<small>High. 2 hits. 6F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Jet Heel<small>High. 2 hits. 5F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>Laser Baton<small>High. 2 hits. 9F · −7 guarded · +3 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Roller Kick<small>High. 3 hits. 7F · −3 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Mini Drone<small>Low. 2 hits. 7F · −5 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Roller Kick<small>High. 3 hits. 7F · −6 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Mini Drone<small>Low. 2 hits. 7F · −6 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Ankle Snap<small>Low. 2 hits. 8F · −7 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Heart Balloon<small>High. 2 hits. 11F · −11 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Jet Slide<small>Low. 3 hits. 7F · −11 guarded · +5 on hit.</small></td><td class="cmd">↓ + K</td></tr>
@@ -43,7 +43,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv3: Gadget Full Course (3 bars)<small>12 hits. 8F · moves about 220 px · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3: Gadget Full Course (air) (3 bars)<small>12 hits. 8F · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv1: Full Boost (1 bar)<small>Power-up. The gathering is long and unguarded (about 48F): a hit stops it. Lasts 20 seconds: longer, higher jumps, hearts back every 6.5 seconds, +10% damage.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (72 damage) and can be juggled; blocked: 0 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (72 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
         </tbody>
       </table></div>
@@ -66,11 +66,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>ゼンマイパンチ<small>上段。2ヒット。発生6F · ガード時0 · ヒット時+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>ジェットヒール<small>上段。2ヒット。発生5F · ガード時−1 · ヒット時+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>ゼンマイパンチ<small>上段。2ヒット。発生6F · ガード時−6 · ヒット時+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>ジェットヒール<small>上段。2ヒット。発生5F · ガード時−6 · ヒット時+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>レーザーバトン<small>上段。2ヒット。発生9F · ガード時−7 · ヒット時+3。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>ローラーキック<small>上段。3ヒット。発生7F · ガード時−3 · ヒット時+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>ミニドローン<small>下段。2ヒット。発生7F · ガード時−5 · ヒット時+3。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>ローラーキック<small>上段。3ヒット。発生7F · ガード時−6 · ヒット時+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>ミニドローン<small>下段。2ヒット。発生7F · ガード時−6 · ヒット時+3。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>足元スナップ<small>下段。2ヒット。発生8F · ガード時−7 · ヒット時+3。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>ハートバルーン<small>上段。2ヒット。発生11F · ガード時−11 · 打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>ジェットスライド<small>下段。3ヒット。発生7F · ガード時−11 · ヒット時+5。</small></td><td class="cmd">↓ + K</td></tr>
@@ -100,7 +100,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv3: ガジェット・フルコース（3ゲージ）<small>12ヒット。発生8F · 約220px進む · ガード時−40 · 打ち上げ。</small></td><td class="cmd">→ → + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: ガジェット・フルコース（空中）（3ゲージ）<small>12ヒット。発生8F · ガード時−40 · 打ち上げ。</small></td><td class="cmd">空中 → → + パンチ+キック</td></tr>
           <tr class="super"><td>フルブースト（1ゲージ）<small>パワーアップ。ためは長く無防備（約48F）で、被弾で中断される。20秒間：ジャンプが遠く・高くなり、ハートが12秒で1つ回復し、ダメージ+10%。</small></td><td class="cmd">パンチ+キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ72）ので追撃できる。ガードされると0F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ72）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
         </tbody>
       </table></div>

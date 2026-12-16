@@ -9,7 +9,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Auto guard.</b> Standing still, he guards by himself (except throws). The moment he moves or attacks he can be hit like anyone else.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Shield Jab<small>High. 8F · −5 guarded · +2 on hit. A step in behind the shield.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Shield Jab<small>High. 8F · −6 guarded · +2 on hit. A step in behind the shield.</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>Low Cut<small>Low. 7F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>Heavy Cleave<small>High. 11F · −12 guarded · knockdown. The greatsword brought down from mid.</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>Heavy Thrust<small>High. 9F · −8 guarded · +4 on hit. A lunging thrust.</small></td><td class="keys"><kbd>K</kbd></td></tr>
@@ -31,7 +31,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Aegis<small>A sphere of light stops everything, from the front, behind and above, for four seconds; he moves and attacks freely inside it. It uses 40% of his guard meter, and it holds only three hits before it breaks (a quarter of the damage gets through). It ends as soon as Aldric lands a hit of his own (a guarded one doesn't count). Grabs go through it. The power-up's guard refill is off while it is up. A very short cast, 8 frames (hit him then for a counter hit). Not usable while the guard meter is empty, and his empty guard meter takes 15 seconds to come back.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Rising Parry<small>A low parry from the 4th frame: he crouches with the shield down. A low caught from the front is answered with a rising strike that launches (46). Costs 15% of the guard meter.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Oath of Light (power-up, 1 bar)<small>A long, unguarded gathering (56F): a hit stops it. For 10 s a halo wards him: his guard meter refills fast (about 18 a second), each guarded hit costs him half as much, his blows are 3 frames less punishable on guard, and all his blows do 1.25× health damage (not more guard-meter damage).</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: 0 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Cross of Judgement (2 bars)<small>Six cuts, the last a cross of light that knocks them down. 245 damage (the last counts double); 0.7× inside a combo (about 172). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3: Sanctuary (3 bars)<small>He plants the sword, wings of light open and a dome swells: eight pulses burn everyone inside, then it bursts. About 395 damage (the last counts double); about 275 inside a combo. His guard meter refills and he mends a little. Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
@@ -70,7 +70,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>オートガード。</b> 静かに立っているときは自動でガードする（投げ以外）。動いたり攻撃した瞬間は普通に当たる。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>盾突き<small>上段。8F・ガード−5・ヒット+2。盾の陰で踏み込む。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>盾突き<small>上段。8F・ガード−6・ヒット+2。盾の陰で踏み込む。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>下段斬り<small>下段。7F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>大斬り<small>上段。11F・ガード−12・ダウン。大剣を頭上から振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>大突き<small>上段。9F・ガード−8・ヒット+4。踏み込みの突き。</small></td><td class="keys"><kbd>K</kbd></td></tr>
@@ -92,7 +92,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>イージス<small>光の球が正面・背後・上からのすべての攻撃を4秒間止め、その中で自由に動き攻撃できる。ガードゲージの4割を使い、3回攻撃を受けると壊れ、アルドリック自身の攻撃がヒットしても（ガードされた場合は除く）消える（ダメージの4分の1は通る）。つかみは通る。パワーアップ中のガード回復はイージス中は止まる。発動は8Fと短い（その間に攻撃されるとカウンター）。ガードゲージが0のあいだは出せず、0になると回復まで15秒かかる。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>突き上げ受け流し<small>4フレ目から14フレ効く下段受け流し：盾を床近くに構える。正面の下段を受けると下から突き上げて打ち上げる（46）。ガードゲージを15%使う。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>光の誓い（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）。10秒間、光の輪が身を守る：ガードゲージが素早く回復（毎秒約18）し、ガードの消耗は半分、技はガードされても3フレーム軽くなり、全ての攻撃が1.25倍のダメージ（ガードゲージへのダメージは変わらない）。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると0F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。駆け寄って掴み、投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2超必殺技：裁きの十字（2ゲージ）<small>六連斬り、最後は光の十字で倒す。245ダメージ（最後は2倍）、コンボ中は0.7倍（約172）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv3超必殺技：聖域（3ゲージ）<small>剣を突き立てると光の翼が開き、ドームが広がる。8回の波動が中の相手を焼き、最後に爆裂。約395ダメージ（最後は2倍）、コンボ中は約275。ガードゲージが回復し体力も少し戻る。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
