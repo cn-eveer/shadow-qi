@@ -26373,6 +26373,20 @@ function twSmashFX(a, d) {
 </script>
     <script>
 'use strict';
+/* Tetsu's Cyclone Air Kick (air ← ← + K, id tCycloneAir): animation only (frames, boxes, damage untouched).
+   He tucks and spins a full forward somersault through the start-up (a rolling cyclone) and the heel whips out level as he comes round upright. */
+{ const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments);
+  if (!mv || !f || f.key !== 'brawler' || id !== 'tCycloneAir') return mv;
+  const S0 = (mv.kHits && mv.kHits[0] && mv.kHits[0].su) || 10, TAU = Math.PI * 2;
+  mv.kRot = (f2, mf) => mf >= 2 && mf < S0 ? f2.facing * TAU * ease(clamp((mf - 2) / Math.max(1, S0 - 4), 0, 1)) : 0; // (a full forward turn, upright again as the kick lands)
+  mv.poseFn = (f2, mf) => mf < S0 - 3 ? POSES.tsCycloneW : mf < S0 + 12 ? POSES.tsCyclone : null; // (tucked while he rolls, then the whip)
+  return mv; }; }
+// the on-screen LAUNCH! / BOUNCE! words (and the limit notices) are not shown (owner)
+{ const base = popText; popText = function (x, y, text) { if (/^(COUNTER LAUNCH!|LAUNCH!|BOUNCE!|LIFT LIMIT|BOUNCE LIMIT|打ち上げ！|バウンド！|打ち上げ上限|バウンド上限)$/.test(text)) return; return base.apply(this, arguments); }; }
+
+</script>
+    <script>
+'use strict';
 /* ================= invincible in the air (1.7.14, owner) =================
    While one of these techniques carries its user through the air (more than 10 px off the floor) no blow hurts him — and ANTI-AIR blows
    are the answer: a blow that comes from an anti-air technique (js/anti-air.js lists: AA_IDS / AA_LABELS) still lands, as a normal hit.
@@ -26617,12 +26631,13 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
   { v: '1.7.15', date: '2026-12-16', notes: [
     { g: '全員', items: [
       '連続技サンプルは5ヒット以上のものだけ。超必殺を使うサンプルは削除。',
+      '「打ち上げ！」「バウンド！」の文字表示を廃止。',
     ] },
     { g: 'テツ', items: [
       '空中の新技：→→＋U 気掌押し、→→＋J 突進蹴り、←←＋I 壁砕き掌。浮かせた相手を壁まで運べる。',
       '壁砕き：壁に叩きつけて、跳ね返ってきた相手に連続技が続く（ジャグル・バウンドには数えない）。',
       '鉄肘（I,I）は壁の近くで壁砕きになる。',
-      '空中←←＋Kの旋風脚をテツらしい構えと気の渦に変更。',
+      '空中←←＋Kの旋風脚：宙返りしながら回り、気の渦をまとって蹴る。',
     ] },
   ] },
   { v: '1.7.14', date: '2026-12-16', notes: [
