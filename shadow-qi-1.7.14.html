@@ -1522,6 +1522,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>v1.3.9: her staff.</b> She holds it low down — a short end below her hand, the long end with the crystal out in front — and her rays and Crystal Shard come out of the crystal at its tip.</p>
       <p class="note"><b>Her staff is her weapon.</b> Every blow is a staff action — a flick, a mid slam, a low sweep along the floor, a scoop, a lance-like thrust — and the staff points at the glyph or crystal it casts: that magic is the hit box. Every move has its own pose and its own footwork (a hover-glide in, a float back before the cast, a hop, a blink to a new spot) and leaves a faint trail.</p>
       <p class="note"><b>Slow magic, quick feet.</b> Her attacks are the slowest in the game to come out — every magic circle holds for a moment before its crystal falls — but she walks, backs off and jumps faster than anyone.</p>
+      <p class="note"><b>Shorter spells, longer recovery (v1.7.14).</b> Every spell now reaches only as far as its drawn circle (about 20% shorter, no hidden extra reach), so a dash or a back-dash can get out of it. The circle stands in place during start-up and only hurts during the active frames. Every spell recovers 6F longer, and its guard minus is 6 worse (for example U −16). Traps, air spells and supers keep their old timing.</p>
       <p class="note"><b>Crystals.</b> On the ground, a rune circle flares right where they stand, then a crystal falls into it out of a second magic circle that opens above them (or spears up out of a floor rune). Her U, U, K uses magic circles only. In a juggle she never moves: crystals form above them, wherever they are up to half the stage away, and fall on them, several at a time (U: a rune bursts on them, U: a chain of runes, I: a magic circle opens above them and the crystal meteor falls out of it and lifts them again, K: a triangular magic circle closes around them and explodes).</p>
       <p class="note"><b>Theme.</b> Astral crystal · lilac and crystal blue. A calm sage who reads the stars. Signatures: U, U, K Constellation Burst (three runes join into a constellation and burst); U, I Crystal Ascension (crystal spires grow under them; after U, U it only knocks back).</p>
       <div class="scroll"><table>
@@ -1571,6 +1572,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>v1.3.9：杖。</b>杖の下の方を握るように（手の下は短く、水晶のついた長い方が前に）。光線と水晶の欠片は、杖の先の水晶から放たれる。</p>
       <p class="note"><b>杖が武器。</b>すべての攻撃は杖の動き（払い、頭上からの叩きつけ、床すれすれの薙ぎ、すくい上げ、槍のような突き）で、杖の先が魔法の紋や水晶を指し、その魔法が当たり判定になる。技ごとに専用のポーズと足運び（滑り込む、後ろに浮いてから放つ、跳ねる、瞬間移動）があり、うっすら残像が出る。</p>
       <p class="note"><b>遅い魔法、速い足。</b>攻撃の発生は全キャラで一番遅い（魔法陣が少し留まってから水晶が落ちる）が、歩き・後退・ジャンプは誰よりも速い。</p>
+      <p class="note"><b>短い魔法、長い硬直（v1.7.14）。</b>魔法の届く距離は描かれた円と同じ（約2割短縮、見えない当たり判定なし）。ダッシュやバックステップでかわせる。円は発生中その場に出ていて、持続中だけ当たる。全ての魔法は硬直が6F長くなり、ガードされたときのマイナスも6大きくなった（例：U −16）。罠・空中の魔法・超必殺技は今まで通り。</p>
       <p class="note"><b>水晶。</b> 地上では相手の立っている場所に魔法陣が光り、頭上に開いたもう一つの魔法陣から水晶が落ちる（床の紋からは水晶が突き上がる）。U、U、Kは魔法陣だけで戦う。空中追撃ではライラは動かない：画面の半分まで、相手がどこにいてもその上に水晶が現れて次々と降り注ぐ（U：魔法陣の炸裂、U：魔法陣の連鎖、I：頭上高くに大きな魔法陣が開き、巨大な水晶の流星が落ちて再び浮かせる、K：三角の爆発）。</p>
       <p class="note"><b>テーマ.</b> 星と水晶・薄紫と水晶色。星を読む静かな賢者。決め技：U、U、K「星座の爆発」（3つの紋が星座を結び炸裂）／U、U、I「水晶の昇天」（足元から水晶の柱）。</p>
       <div class="scroll"><table>
@@ -1886,31 +1888,32 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h2>JESSE<span>Gunslinger</span></h2>
       <p class="blurb">A gunslinger in a wide-brimmed hat and a long duster coat, a revolver in each hand. Every attack is a gunshot: no punches, no kicks. His shots reach about a third of the stage, and he fights from a distance, backing off, slipping aside and jumping while he shoots. His light shots (U, J) cancel out against an opponent's light normal, and his heavy shots (I, K) against a heavy normal, when the timing is exact (clash: the slower blow recovers 3F sooner).</p>
       <p class="note"><b>Real bullets, real frames.</b> A bullet is a projectile with a startup (the frame it leaves the gun) and a recovery; how safe a shot is on a guard or a hit is counted from when he can act again, so a slow, heavy shot is punishable and a quick, small one is safe. The numbers below are startup (F), guard and hit advantage. A shot flies at one height: a <b>high</b> passes over a crouching fighter, a <b>high</b> hits a crouching one too, a <b>low</b> must be guarded crouching.</p>
+      <p class="note"><b>Longer recovery (v1.7.14).</b> Every shot (not supers, air shots or Dynamite) recovers 6F longer, so each guard number below is 6 worse than before.</p>
       <p class="note"><b>No ammo, no armor.</b> The old 15 bullets and the 4-second reload are gone (an empty gun was a move with no frame data); the 3-bar meter is his resource, like the others. His techniques have no armor any more — only the tackle does. Every technique is one hit: Fan the Hammer is three tracers but one wide hit, Make ’em Dance one shot that leaves them dancing.</p>
       <p class="note"><b>Footwork.</b> Every shot has its own pose and footwork: he steps back as he draws his Hip Shot, slides in for the Shin Shot, plants for the Twin Shot, throws himself backward on the Backflip Shot, and the Roll Shot slides along the floor and springs up firing.</p>
       <p class="note"><b>Holstered.</b> At rest his hands sit on his guns in their holsters; they come out in a flash only when he attacks.</p>
       <p class="note"><b>Theme.</b> Desert sundown · amber and dust. A drifter who never draws second. Signatures: U, U, K Hammer Fan Finale (a gun twirl, then three fanned shots); I Ricochet Launcher (a shot off the floor lifts them; after U, U it only knocks back).</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Hip Shot<small>High, 8F, guard −9, hit +2, 29. A quick shot from the hip as he steps back. Reaches about a third of the stage. Cancels into a technique on a hit or a guard.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Shin Shot<small>Low, 7F, guard −11, hit +2, 41. Slides in and shoots at their shins.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Twin Shot<small>High, 11F, guard −14, hit +2, 60 (two shots). Plants his feet and fires both guns; hits a crouching fighter too.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Heavy Shot<small>High, 9F, guard −8, 80, knocks down. One big shot with a hard recoil.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Snap Shot<small>Low, 9F, guard −11, hit +2, 24, short range. A crouching quick draw — his fastest button.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Crouch Shot<small>Low, 10F, guard −12, hit +3, 37. Slides low and shoots at the shin.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Sky Shot<small>Low, 13F, guard −17, 75, launches. Fires at the floor in front of him: the bullet ricochets up off it and lifts them (no further than his normal shots). Starts a juggle.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Ground Shot<small>Low, 9F, guard −18, 66, knocks down. Slides in and fires flat along the floor.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Hip Shot<small>High, 8F, guard −15, hit +2, 29. A quick shot from the hip as he steps back. Reaches about a third of the stage. Cancels into a technique on a hit or a guard.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Shin Shot<small>Low, 7F, guard −17, hit +2, 41. Slides in and shoots at their shins.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Twin Shot<small>High, 11F, guard −20, hit +2, 60 (two shots). Plants his feet and fires both guns; hits a crouching fighter too.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Heavy Shot<small>High, 9F, guard −14, 80, knocks down. One big shot with a hard recoil.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Snap Shot<small>Low, 9F, guard −17, hit +2, 24, short range. A crouching quick draw — his fastest button.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Crouch Shot<small>Low, 10F, guard −18, hit +3, 37. Slides low and shoots at the shin.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Sky Shot<small>Low, 13F, guard −23, 75, launches. Fires at the floor in front of him: the bullet ricochets up off it and lifts them (no further than his normal shots). Starts a juggle.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Ground Shot<small>Low, 9F, guard −24, 66, knocks down. Slides in and fires flat along the floor.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air shots<small>In the air J and K shoot down at an angle; U and I are the quick ones. Half damage (15–18). The bullets fly out in front of her at a shallow angle (steep only when they are right under her) and reach about 260 px. Air K fires two shots one after the other; air I fires both at once.</small></td><td class="cmd">in the air</td></tr>
-          <tr><td>Fan the Hammer<small>High, 17F, guard −12, hit +3, 67. He slaps the hammer with his other hand, three tracers fanned: one wide hit. Cancels into a super on a hit.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Quick Draw<small>High, 12F, guard −23, hit +5, 42. His fastest technique: one lightning-fast shot as he slides in; a little safer than most. (The held Dead-Eye Shot is gone: Dead-Eye is now the power-up.)</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Roll Shot<small>High, 19F, guard −8, hit +4, 70. Slides in low along the floor (most high attacks pass over him), then springs up and fires.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Jump Shot<small>High, 19F, guard −12, hit +2, 76. Leaps high (230) and fires down on them from the top. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Fan the Hammer<small>High, 17F, guard −18, hit +3, 67. He slaps the hammer with his other hand, three tracers fanned: one wide hit. Cancels into a super on a hit.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Quick Draw<small>High, 12F, guard −29, hit +5, 42. His fastest technique: one lightning-fast shot as he slides in; a little safer than most. (The held Dead-Eye Shot is gone: Dead-Eye is now the power-up.)</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Roll Shot<small>High, 19F, guard −14, hit +4, 70. Slides in low along the floor (most high attacks pass over him), then springs up and fires.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Jump Shot<small>High, 19F, guard −18, hit +2, 76. Leaps high (230) and fires down on them from the top. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Dynamite<span class="tg ovh">Mid</span><small>Mid, 17F, 65, launches. A lit stick lobbed at them; it explodes where it lands and blows them into the air. It lands long after he has recovered, so it has no guard disadvantage: a trap, not a pressure move.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Make ’em Dance<small>Low, 18F, guard −19, 30. Shots kick up the dust at their boots; the last one hits and leaves them dancing on the spot (stunned).</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Backflip Shot<span class="tg aa">Anti-air</span><small>High, 18F, guard −19, hit +2, 40. Flips high into the air (190) and shoots down on them from the top. Anti-air: it has armor against jump attacks and mids from above, so it wins against them. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Make ’em Dance<small>Low, 18F, guard −25, 30. Shots kick up the dust at their boots; the last one hits and leaves them dancing on the spot (stunned).</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Backflip Shot<span class="tg aa">Anti-air</span><small>High, 18F, guard −25, hit +2, 40. Flips high into the air (190) and shoots down on them from the top. Anti-air: it has armor against jump attacks and mids from above, so it wins against them. A button pressed while he is up there goes on into an air attack or an air technique.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Showdown<small>A parry from the 4th frame for 22 frames: he waits with his hands on the holsters. Attack him from the front and he draws first: Draw!, 60, lifts them into a juggle.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>Bank Shot<small>High, 14F, guard −15, hit +2, 57. Fires at the floor in front: the bullet bounces up into them.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Double Heavy Shot<small>High, 23F, guard −15, 85, knocks down. Both guns raised, one huge shot. Slow to come out and very slow to recover.</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>Bank Shot<small>High, 14F, guard −21, hit +2, 57. Fires at the floor in front: the bullet bounces up into them.</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Double Heavy Shot<small>High, 23F, guard −21, 85, knocks down. Both guns raised, one huge shot. Slow to come out and very slow to recover.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Rain of Lead (in the air)<small>In the air, both guns pointed straight down and a heavy blast fired onto them, from any distance: a knockdown for 70 damage.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Ricochet Dive (in the air)<small>In the air, a flip and a shot that bounces off the floor under them: a bounce for 70 damage.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Dead-Eye (power-up)<small>1 bar. A long gathering — 56 frames, not invincible, a hit cancels it — one gun to the sky, the other on them, and a golden sight closes on them. For 10 seconds every draw is 3 frames quicker, every bullet flies 35% faster, and every blow does 1.25× health damage (not more guard-meter damage).</small></td><td class="cmd">Punch + Kick</td></tr>
@@ -1938,6 +1941,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card gunman" data-tab="gunman" data-lang="ja" hidden>
       <h2>ジェシー<span>ガンマン</span></h2>
       <p class="blurb">つば広の帽子にロングコート、両手にリボルバー。攻撃はすべて射撃：パンチもキックもなし。弾は画面の約3分の1まで届き、距離を取り、身をかわし、跳びながら撃つのが得意。（相殺）弱の射撃（U・J）は相手の弱攻撃と、強の射撃（I・K）は相手の強攻撃と、ぴったり重なると打ち消し合う。遅いほうは3F早く動ける。</p>
+      <p class="note"><b>硬直が長くなった（v1.7.14）。</b>全ての射撃（超必殺技・空中・ダイナマイトを除く）は硬直が6F長くなり、下の「ガード」の数字は以前より6大きく不利。</p>
       <p class="note"><b>弾は本物、フレームも本物。</b>弾は「発生（銃から出るフレーム）」と「硬直」を持つ飛び道具。ガードされたときや当たったときの有利不利は、ジェシーが動けるようになった時点から数えるので、重い射撃は反撃され、軽い射撃は安全。下の数字は発生（F）、ガード時・ヒット時の硬直差。弾は一つの高さを飛ぶ：<b>上段</b>はしゃがみをくぐり抜け、<b>上段</b>はしゃがみにも当たり、<b>下段</b>はしゃがみガードで防ぐ。</p>
       <p class="note"><b>弾数制限なし、アーマーなし。</b>15発とリロード（4秒）は廃止（弾切れは数字のない行動だった）。他のキャラと同じく3本のゲージが資源。必殺技のアーマーもなくなった（あるのはタックルだけ）。必殺技はすべて1ヒット：ファニングは三本の光跡だが当たりは広い一つ、「踊れ」は足元の一発で踊らせる。</p>
       <p class="note"><b>足運び。</b>射撃ごとに専用のポーズと足運び：腰だめ撃ちは下がりながら抜き、すね撃ちは滑り込み、二丁撃ちは踏ん張り、バク転ショットは後ろへ跳び、ロールショットは床を滑って跳ね起きながら撃つ。</p>
@@ -1945,25 +1949,25 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>テーマ.</b> 砂漠の夕日・琥珀と砂ぼこり。決して後れを取らない流れ者。決め技：U、U、K「ファニング・フィナーレ」（銃を回して3連射）／U、U、I「跳弾打ち上げ」（床で跳ねた弾が浮かせる）。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>腰だめ撃ち<small>上段、発生8F、ガード−9、ヒット+2、29。下がりながら腰から素早く一発。画面の約3分の1まで届く。ヒット・ガード時に必殺技へキャンセルできる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>すね撃ち<small>下段、発生7F、ガード−11、ヒット+2、41。滑り込んですねを撃つ。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>二丁撃ち<small>上段、発生11F、ガード−14、ヒット+2、60（2発）。足を踏ん張って両方の銃を撃つ。しゃがみにも当たる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>ヘビーショット<small>上段、発生9F、ガード−8、80、ダウン。反動の大きい一発。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>スナップショット<small>下段、発生9F、ガード−11、ヒット+2、24、射程は短い。しゃがんだままの早撃ち：一番速いボタン。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>しゃがみ撃ち<small>下段、発生10F、ガード−12、ヒット+3、37。低く滑ってすねを撃つ。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>スカイショット<small>下段、発生13F、ガード−17、75、打ち上げ。目の前の床を撃ち、跳ね上がった弾が相手を持ち上げる（通常技の弾と同じ距離まで）。追撃の起点。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>地面撃ち<small>下段、発生9F、ガード−18、66、ダウン。滑り込んで床すれすれに撃つ。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>腰だめ撃ち<small>上段、発生8F、ガード−15、ヒット+2、29。下がりながら腰から素早く一発。画面の約3分の1まで届く。ヒット・ガード時に必殺技へキャンセルできる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>すね撃ち<small>下段、発生7F、ガード−17、ヒット+2、41。滑り込んですねを撃つ。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>二丁撃ち<small>上段、発生11F、ガード−20、ヒット+2、60（2発）。足を踏ん張って両方の銃を撃つ。しゃがみにも当たる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>ヘビーショット<small>上段、発生9F、ガード−14、80、ダウン。反動の大きい一発。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>スナップショット<small>下段、発生9F、ガード−17、ヒット+2、24、射程は短い。しゃがんだままの早撃ち：一番速いボタン。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>しゃがみ撃ち<small>下段、発生10F、ガード−18、ヒット+3、37。低く滑ってすねを撃つ。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>スカイショット<small>下段、発生13F、ガード−23、75、打ち上げ。目の前の床を撃ち、跳ね上がった弾が相手を持ち上げる（通常技の弾と同じ距離まで）。追撃の起点。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>地面撃ち<small>下段、発生9F、ガード−24、66、ダウン。滑り込んで床すれすれに撃つ。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中射撃<small>空中のJ・Kは斜め下へ撃つ。U・Iは素早い射撃。ダメージは半分（15〜18）。弾は前方へ浅い角度で飛び（真下の相手にだけ急角度）、射程は約260px。空中Kは2発を1発ずつ、空中Iは2発同時に撃つ。</small></td><td class="cmd">空中</td></tr>
-          <tr><td>ファニング<small>上段、発生17F、ガード−12、ヒット+3、67。もう一方の手でハンマーを叩き、三本の光跡が扇状に走るが当たりは広い一つ。ヒット時にスーパーへキャンセルできる。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>早撃ち<small>上段、発生12F、ガード−23、ヒット+5、42。一番速い必殺技：滑り込みながら稲妻の一発。反撃されにくい。（溜め撃ちのデッドアイショットは廃止、デッドアイはパワーアップになった。）</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>ロールショット<small>上段、発生19F、ガード−8、ヒット+4、70。床を低く滑って（上段はほぼ頭上を通る）跳ね起きて撃つ。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ジャンプショット<small>上段、発生19F、ガード−12、ヒット+2、76。高く（230）前へ跳んで頂点から真下に撃ち込む。空中にいる間にボタンを押すと、そのまま空中攻撃・空中技へつながる。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ファニング<small>上段、発生17F、ガード−18、ヒット+3、67。もう一方の手でハンマーを叩き、三本の光跡が扇状に走るが当たりは広い一つ。ヒット時にスーパーへキャンセルできる。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>早撃ち<small>上段、発生12F、ガード−29、ヒット+5、42。一番速い必殺技：滑り込みながら稲妻の一発。反撃されにくい。（溜め撃ちのデッドアイショットは廃止、デッドアイはパワーアップになった。）</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>ロールショット<small>上段、発生19F、ガード−14、ヒット+4、70。床を低く滑って（上段はほぼ頭上を通る）跳ね起きて撃つ。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>ジャンプショット<small>上段、発生19F、ガード−18、ヒット+2、76。高く（230）前へ跳んで頂点から真下に撃ち込む。空中にいる間にボタンを押すと、そのまま空中攻撃・空中技へつながる。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ダイナマイト<span class="tg ovh">中段</span><small>中段、発生17F、65、打ち上げ。火のついた棒を投げる。落ちた場所で爆発して相手を宙に吹き飛ばす。爆発は硬直が終わったあとなのでガード不利はない：圧力ではなく置き技。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>踊れ！<small>下段、発生18F、ガード−19、30。足元の砂ぼこりが跳ね、最後の一発が当たると相手はその場で踊る（気絶）。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>バク転ショット<span class="tg aa">対空</span><small>上段、発生18F、ガード−19、ヒット+2、40。後ろへ宙返りしながら撃つ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>踊れ！<small>下段、発生18F、ガード−25、30。足元の砂ぼこりが跳ね、最後の一発が当たると相手はその場で踊る（気絶）。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>バク転ショット<span class="tg aa">対空</span><small>上段、発生18F、ガード−25、ヒット+2、40。後ろへ宙返りしながら撃つ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>決闘<small>4F目から22F間、ホルスターに手を添えて待つ。正面から攻撃されると先に抜く：抜き撃ち！60、打ち上げて追撃へ。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>バンクショット<small>上段、発生14F、ガード−15、ヒット+2、57。目の前の床を撃ち、跳ねた弾が相手に当たる。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ダブルヘビーショット<small>上段、発生23F、ガード−15、85、ダウン。両方の銃を構えて巨大な一発。発生も硬直もとても遅い。</small></td><td class="cmd">← → + I</td></tr>
+          <tr><td>バンクショット<small>上段、発生14F、ガード−21、ヒット+2、57。目の前の床を撃ち、跳ねた弾が相手に当たる。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>ダブルヘビーショット<small>上段、発生23F、ガード−21、85、ダウン。両方の銃を構えて巨大な一発。発生も硬直もとても遅い。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>鉛の雨（空中）<small>空中で両方の銃を真下に向け、相手に重い一撃を撃ち込む。どの距離でも届き、ダウン、70ダメージ。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>跳弾ダイブ（空中）<small>空中で宙返りして撃ち、床で跳ね返った弾が相手を打つ。バウンド、70ダメージ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>デッドアイ（パワーアップ）<small>ゲージ1本。長い溜め（56F、無敵なし、被弾で中断）で片方の銃を空へ、もう一方を相手へ向け、金色の照準が絞られる。10秒間、抜く速さが3F速くなり、弾速が35%上がり、すべての攻撃のダメージが1.25倍（ガードゲージへのダメージは変わらない）。</small></td><td class="cmd">パンチ + キック</td></tr>
@@ -7987,7 +7991,7 @@ function hitDecoys(a, hb) {
 // (Weapons and magic only — Mei's staff, Aldric's sword and shield, Lyra's glyphs. Everyone else's blows are fitted to the body itself by bodyFit below.)
 // Hit boxes measured against the drawing (an audit that draws each blow and compares how far the picture reaches with how far the box does): a positive number lengthens the box
 // forwards, a negative one shortens it. Only blows whose picture is the fighter's own limb, weapon or summoned animal are listed; rays, geysers and other effects keep their own boxes.
-const HB_ADJ = { "paladin|Air Knee": 79, "paladin|Air Shield Drop": 21, "paladin|Crouching Slash": 28, "paladin|Crusader Leap": 12, "paladin|Heaven's Rise": 104, "paladin|Judgement Thrust": 75, "paladin|Low Cut 2": -13, "paladin|Shield Bash": 72, "paladin|Shield Drop": 72, "paladin|Shield Sweep": 106, "paladin|Shield Trip": 82, "paladin|Smiting Dive": -22, "psychic|Air Tap": 15, "psychic|Crystal Smash": 13, "psychic|Glyph Burst": 14, "psychic|Glyph Spark": 14, "psychic|Ripple": 56, "staff|Back Swing (overhead)": 22, "staff|Butt Strike": 30, "staff|Low Butt Strike": 41, "staff|Sliding Staff Sweep": 14 };
+const HB_ADJ = { "paladin|Air Knee": 79, "paladin|Air Shield Drop": 21, "paladin|Crouching Slash": 28, "paladin|Crusader Leap": 12, "paladin|Heaven's Rise": 104, "paladin|Judgement Thrust": 75, "paladin|Low Cut 2": -13, "paladin|Shield Bash": 72, "paladin|Shield Drop": 72, "paladin|Shield Sweep": 106, "paladin|Shield Trip": 82, "paladin|Smiting Dive": -22, "staff|Back Swing (overhead)": 22, "staff|Butt Strike": 30, "staff|Low Butt Strike": 41, "staff|Sliding Staff Sweep": 14 };
 // Body fit: a blow thrown with the fighter's own fist, foot, claw or tail has a box that reaches exactly as far as that limb (its tip plus a hand's width) and covers the height the
 // limb is at — whatever the blow's picture adds around it (a summoned animal, a pillar of light, slash marks, sparks) is not part of the box. Blows that are thrown from afar
 // (geysers, cannons, rays, chains, glyphs) and the weapon fighters keep their own boxes.
@@ -19570,6 +19574,7 @@ SPEC_POWER.psychic = { t: 600 }; SPEC_POWER_POSE.psychic = 'lyPower';
 const LY_FIELD = 330, LY_FIELD_SLOW = 0.55; // (the Gravity Field: the opponent within 330 px moves at 55% speed while it lasts)
 
 // ---------- the frame data: 発生 su (from the nearest hit to the furthest: suFar), 持続 act, 硬直 rc, 硬直差 on guard g / on hit ht, damage dm, height h ----------
+const LY_SHRINK = 0.8; // (every spell lands 20% closer and its circle is 20% smaller)
 const LY_FAR = 330; // (I and K land this far in front of her, wherever they stand; U and J are short, and knock them back to here)
 const LYN = { // normals; fx: where the magic lands (a psyFist [forward, height, size], a floorGlyph, a groundBurst); foot: her footwork
   U: { l: 'Ripple', h: 'high', su: 11, ac: 5, rc: 10, g: -3, ht: 4, dm: 29, pose: 'lyFlick', wind: 'lyFlickW', set: { psyFist: [100, 112, 0.6], noCrystal: true }, max: 400, min: 80, fix: 1, foot: ['glide', 16], am: 12, cx: 'tech' },
@@ -19718,6 +19723,9 @@ function lyDress(mv, e, kind) {
   if (e.l) mv.label = e.l; if (e.dm != null) { mv.dmg = e.dm; if (e.last != null) mv.lastDmg = e.last; }
   if (e.pose) { mv.pose = e.pose; mv.wind = e.wind || e.pose; mv.prePose = mv.wind; delete mv.poseFn; }
   if (e.set) Object.assign(mv, e.set);
+  if (LY_SHRINK !== 1 && e.set) { // 1.7.14 (owner: shorter spells, so a dash can leave them): the magic lands closer to her and is smaller, the drawing follows (it reads the same numbers)
+    if (mv.psyFist) mv.psyFist = [mv.psyFist[0] * LY_SHRINK, mv.psyFist[1], (mv.psyFist[2] || 1) * LY_SHRINK, ...mv.psyFist.slice(3)];
+    if (mv.floorGlyph) mv.floorGlyph *= LY_SHRINK; if (mv.groundBurst) mv.groundBurst *= LY_SHRINK; }
   if (e.g != null) { mv.advBlock = mv.blockAdv = e.g; }
   if (e.ht != null && typeof e.ht === 'number') { mv.specHit = mv.advHit = mv.hitAdv = e.ht; } else if (e.ht === 'launch') { mv.launch = true; mv.kd = false; }
   mv.kSpec = false; mv.kCx = e.cx || null; mv.antiDone = true; mv.fmDone = true; mv.lyAim = e.aim != null ? e.aim : !!(e.set || kind === 'n'); mv.lySpin = !!e.spin; mv.lyAimMax = e.am || 32; mv.lyFix = !!e.fix;
@@ -26021,6 +26029,24 @@ const GUARD_FLOOR = -6, GF_ADJ = 0; let GF_ON = true; // (GF_ON: the test harnes
 </script>
     <script>
 'use strict';
+/* ================= Jesse and Lyra: 6 more recovery, 6 more minus on guard (1.7.14, owner) =================
+   Every damaging move of the two (normals, every step of a string, techniques) recovers JL_REC frames longer, on a whiff, a guard and a hit, and where a guard
+   number is declared it is JL_REC worse. The guard and hit numbers of both are counted from when they can act again, so the minus follows the longer recovery;
+   and the move plays out all of its active frames and its recovery (fixAdv / the string rules), never cut short. Supers, traps (no damage of their own) and
+   air moves are left as they are. Loaded after the frame data (frame-171.js) and the two fighters' own files, so it sees the final numbers. */
+const JL_REC = 6;
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
+  const m = f && f.state === 'attack' ? f.move : null;
+  if (m && !m.jlRec && (f.key === 'gunman' || f.key === 'psychic') && isSpec(f) && !m.super && !m.air && !m.untilLand && !m.trap && m.startup < 900 && (m.dmg || m.normal || m.inString || m.kSpec === false)) {
+    m.jlRec = true; m.recovery = (m.recovery || 0) + JL_REC;
+    if (typeof m.blockAdv === 'number') m.blockAdv -= JL_REC; if (typeof m.advBlock === 'number') m.advBlock -= JL_REC;
+    if (m.f171t && typeof m.f171t.blk === 'number') { m.f171t = { ...m.f171t, blk: m.f171t.blk - JL_REC }; f.lastF171t = m.f171t; } } // (frame-171 sets the guarder's stun from its own target numbers: the shots that outlive the move too)
+  if (m && m.jlRec && typeof SPEC_SHOT !== 'undefined' && SPEC_SHOT[m.label] && typeof SPEC_SHOT[m.label].blk === 'number' && !SPEC_SHOT[m.label].jl) { SPEC_SHOT[m.label].blk -= JL_REC; SPEC_SHOT[m.label].jl = true; } // (a shot is counted by its own table too: Jump Shot, Bank Shot ...)
+  return r; }; }
+
+</script>
+    <script>
+'use strict';
 // Move list: Miles, in English and then Japanese (shown in the ⚙ Settings drawer and used for the training move card).
 // Built from the move table in js/miles-data.js (loaded before this file): names, heights, startup (発生), recovery, guard and hit advantage.
 (() => {
@@ -26129,6 +26155,12 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     ] },
     { g: 'ジェシー', items: [
       '必殺技の弾は、通常技の弾より遠くへ飛ばない（約画面の4分の1）。↓+Iのスカイショットは画面の6割から、通常技と同じ距離までに短縮。ダイナマイトは約400pxまで届く。超必殺技はそのまま。',
+    ] },
+    { g: 'ジェシー・リラ', items: [
+      'ジェシーとリラの技（超必殺技・空中・罠を除く）は、硬直が6F長くなった。ガードされたときのマイナスも6F大きくなった。',
+    ] },
+    { g: 'リラ', items: [
+      '魔法の当たりが描かれた円と同じ大きさになり、約2割短くなった。バックステップやダッシュでかわせる。円は発生中その場に出て、持続中だけ当たる。',
     ] },
     { g: 'テツ', items: [
       '流星拳・鉄山靠・旋風ラリアットが、遠くからでも早く届くようになった（近くでの動きは変わらない）。',

@@ -51,6 +51,7 @@ SPEC_POWER.psychic = { t: 600 }; SPEC_POWER_POSE.psychic = 'lyPower';
 const LY_FIELD = 330, LY_FIELD_SLOW = 0.55; // (the Gravity Field: the opponent within 330 px moves at 55% speed while it lasts)
 
 // ---------- the frame data: 発生 su (from the nearest hit to the furthest: suFar), 持続 act, 硬直 rc, 硬直差 on guard g / on hit ht, damage dm, height h ----------
+const LY_SHRINK = 0.8; // (every spell lands 20% closer and its circle is 20% smaller)
 const LY_FAR = 330; // (I and K land this far in front of her, wherever they stand; U and J are short, and knock them back to here)
 const LYN = { // normals; fx: where the magic lands (a psyFist [forward, height, size], a floorGlyph, a groundBurst); foot: her footwork
   U: { l: 'Ripple', h: 'high', su: 11, ac: 5, rc: 10, g: -3, ht: 4, dm: 29, pose: 'lyFlick', wind: 'lyFlickW', set: { psyFist: [100, 112, 0.6], noCrystal: true }, max: 400, min: 80, fix: 1, foot: ['glide', 16], am: 12, cx: 'tech' },
@@ -199,6 +200,9 @@ function lyDress(mv, e, kind) {
   if (e.l) mv.label = e.l; if (e.dm != null) { mv.dmg = e.dm; if (e.last != null) mv.lastDmg = e.last; }
   if (e.pose) { mv.pose = e.pose; mv.wind = e.wind || e.pose; mv.prePose = mv.wind; delete mv.poseFn; }
   if (e.set) Object.assign(mv, e.set);
+  if (LY_SHRINK !== 1 && e.set) { // 1.7.14 (owner: shorter spells, so a dash can leave them): the magic lands closer to her and is smaller, the drawing follows (it reads the same numbers)
+    if (mv.psyFist) mv.psyFist = [mv.psyFist[0] * LY_SHRINK, mv.psyFist[1], (mv.psyFist[2] || 1) * LY_SHRINK, ...mv.psyFist.slice(3)];
+    if (mv.floorGlyph) mv.floorGlyph *= LY_SHRINK; if (mv.groundBurst) mv.groundBurst *= LY_SHRINK; }
   if (e.g != null) { mv.advBlock = mv.blockAdv = e.g; }
   if (e.ht != null && typeof e.ht === 'number') { mv.specHit = mv.advHit = mv.hitAdv = e.ht; } else if (e.ht === 'launch') { mv.launch = true; mv.kd = false; }
   mv.kSpec = false; mv.kCx = e.cx || null; mv.antiDone = true; mv.fmDone = true; mv.lyAim = e.aim != null ? e.aim : !!(e.set || kind === 'n'); mv.lySpin = !!e.spin; mv.lyAimMax = e.am || 32; mv.lyFix = !!e.fix;
