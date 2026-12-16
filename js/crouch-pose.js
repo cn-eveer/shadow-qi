@@ -16,3 +16,6 @@ updatePose = function (f) {
   f.pose = p;
   f.hipUp = hipFor(p);
 };
+// The standing-crouch signature of most fighters set the legs to a stride (front thigh 70 deg, back leg swung out behind: a lunge with an upright body).
+// Owner (1.7.16): a crouch is a crouch. The leg values are dropped from every fighter's 'crouch' signature, so the legs are the squat of POSES.crouch (CL).
+if (typeof SIG !== 'undefined') for (const k of Object.keys(SIG)) { const c = SIG[k] && SIG[k].crouch; if (c) for (const j of ['l1u', 'l1l', 'l2u', 'l2l']) delete c[j]; if (c && c.t != null && c.t < 30) c.t = 30; }
