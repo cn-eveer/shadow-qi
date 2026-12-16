@@ -4,11 +4,32 @@
    NO armor (her other air attacks are all armored, js/mirai-armor.js; `mv.noArmor` is skipped there). MAC_ON = false to switch off. */
 let MAC_ON = true;
 const MAC_DMG = 80;
-function miraiAirCatchMove() { return { id: 'mrAirCatch', label: 'Air Catch', air: true, kSpec: true, noArmor: true, grab: true, unblockable: true, startup: 10, active: 8, recovery: 22,
+function miraiAirCatchMove() { return { id: 'mrAirCatch', label: 'Air Catch', air: true, kSpec: true, noArmor: true, grab: true, airCatch: true, unblockable: true, startup: 10, active: 8, recovery: 22,
   wind: 'mrGrabReach', pose: 'mrGrabThrow', hitbox: [10, 130, -300, 130], dmg: MAC_DMG, stun: 30, bstun: 20, push: 0, type: 'mid', height: 'mid', hitstop: 10, gdrain: 0,
-  kd: true, kdVx: 5, kdVy: 5, noGuardLag: true, antiDone: true, fmDone: true, framesDone: true, airFollow: false,
-  onFrame(f) { f.vx = 0; if (f.mf === 1) f.vy = Math.min(f.vy || 0, 0); } }; }
+  kd: false, launch: 15, kdVx: 3, noGuardLag: true, antiDone: true, fmDone: true, framesDone: true, airFollow: false,
+  onFrame(f) { f.vx = 0; if (f.mf === 1) f.vy = Math.min(f.vy || 0, 0); if (f.hitConnected && f.mf < 30) f.vy = Math.max(f.vy, 4.5); /* (she rises with them) */ } }; }
 { const base = update; update = function (f, o, inp) {
-  if (MAC_ON && f && f.key === 'mirai' && isSpec(f) && inp && inp.grab && f.y > 12 && !f.airAttacked && f.state === 'jump' && !(f.grabLock > 0)) {
-    f.airAttacked = true; startMove(f, miraiAirCatchMove(), 1); arguments[2] = inp = { ...inp, btn: null, grab: false }; sfx('draw'); }
+  if (MAC_ON && f && f.key === 'mirai' && isSpec(f) && inp) { const fm = f.state === 'attack' && f.move; if (fm && fm.id === 'mrFlip') { f.flipWin = 40; f.flipHit = !!f.hitConnected; } else if (f.flipWin > 0) f.flipWin--; }
+  const flipFollow = MAC_ON && f && f.key === 'mirai' && isSpec(f) && inp && inp.grab && f.flipWin > 0 && f.flipHit && f.y > 12; // (← ← + K in the air, then U + I)
+  if (flipFollow || (MAC_ON && f && f.key === 'mirai' && isSpec(f) && inp && inp.ff && inp.btn === 'hp' && f.y > 12 && !f.airAttacked && f.state === 'jump' && !(f.grabLock > 0))) {
+    f.flipWin = 0; if (o && Math.abs(o.x - f.x) < 220) f.facing = o.x >= f.x ? 1 : -1; /* (the flip carried her over them: she turns back to take them) */
+    f.airAttacked = true; startMove(f, miraiAirCatchMove(), 1); arguments[2] = inp = { ...inp, btn: null, ff: false, grab: false }; sfx('draw'); }
+  return base.apply(this, arguments); }; }
+
+/* Jet Rush follow-ups (1.7.16, owner: in the air → → + U, then K = mid attack on the ground, I = low attack on the ground).
+   Pressed K / I while Jet Rush plays and it has hit or been guarded: she lands (up to 45F wait) and the blow starts on the floor. */
+const MAC_FU = {
+  K: { id: 'mrJetAxe', label: 'Jet Landing Axe', pose: 'mrK', wind: 'mrKW', hitbox: [15, 135, 0, 150], dmg: 48, overhead: true, type: 'ovh', height: 'ovh' },
+  I: { id: 'mrJetSweep', label: 'Jet Landing Sweep', pose: 'mrdJ', wind: 'mrCrouch', hitbox: [15, 150, 0, 45], dmg: 42, low: true, type: 'low', height: 'low', crouch: true } };
+if (typeof SPEC !== 'undefined' && SPEC.mirai && SPEC.mirai.HT) Object.assign(SPEC.mirai.HT, { 'Jet Landing Axe': 'ovh', 'Jet Landing Sweep': 'low' });
+function miraiFollowMove(k) { const d = MAC_FU[k]; return { ...d, kSpec: true, startup: 16, active: 15, recovery: 18, stun: 24, bstun: 18, push: 4, hitstop: 8, gdrain: 8, onFrame(f) { f.vx = 0; } }; }
+{ const base = update; update = function (f, o, inp) {
+  if (MAC_ON && f && f.key === 'mirai' && isSpec(f) && inp) {
+    const mv = f.state === 'attack' && f.move;
+    if (mv && mv.id === 'mrJetRush') { f.jrWin = 40; f.jrHit = !!f.hitConnected; } else if (f.jrWin > 0) f.jrWin--;
+    if ((inp.btn === 'hk' || inp.btn === 'hp') && !inp.ff && !inp.bb && f.jrWin > 0 && f.jrHit && f.y > 0 && !f.jrFollow) { f.jrWin = 0; f.jrFollow = inp.btn === 'hk' ? 'K' : 'I'; f.jrFollowT = 90; arguments[2] = inp = { ...inp, btn: null }; }
+    if (f.jrFollow) {
+      f.jrFollowT--;
+      if (f.jrFollowT <= 0 || f.state === 'hitstun' || f.state === 'knock' || f.state === 'blockstun') f.jrFollow = null;
+      else if (f.y <= 0 && (f.state === 'land' || f.state === 'stand' || f.state === 'jump' && f.y <= 0)) { const k = f.jrFollow; f.jrFollow = null; f.vy = 0; f.y = 0; f.vx = 0; startMove(f, miraiFollowMove(k), 1); } } }
   return base.apply(this, arguments); }; }

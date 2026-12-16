@@ -527,7 +527,7 @@ function applyHit(a, d, h, side, hb, hu) {
     }
   }
   if (d.state === 'attack' && d.move && d.move.counterVanish && d.mf <= d.move.startup && !(d.pre > 0 && d.move.tellPre)) { counterVanish(d, a); return null; } // (his hand signs come first: hit him then and he can't vanish)
-  if (h.grab && (d.y > 0 || d.state === 'knock' || d.state === 'down' || d.state === 'getup' || d.invul > 0)) return null; // throws only catch someone on their feet
+  if (h.grab && ((d.y > 0 && !(a.move && a.move.airCatch)) || (d.state === 'knock' && !(a.move && a.move.airCatch && d.y > 12)) || d.state === 'down' || d.state === 'getup' || d.invul > 0)) return null; // throws only catch someone on their feet
   if (d.state === 'attack' && d.move && d.move.deflect && !(a.move && a.move.kGrab) && d.mf >= d.move.deflect[0] && d.mf <= d.move.deflect[1]) { if (d.move.reflectAll && (a.key === 'psychic' || a.key === 'gunman')) parryStun(d, a); // (the kappa's shell: Lyra's magic and Jesse's shots leave them stunned)
     d.deflected = true; // Aldric's rotations: nothing gets through
     sparks(cx, cy, 'block'); sfx('block'); if (!d.passT || game.frame - d.passT > 12) { d.passT = game.frame; popText(d.x, GROUND - d.y - 180, 'DEFLECT!', '255,225,140'); }
