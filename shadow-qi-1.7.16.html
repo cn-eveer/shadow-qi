@@ -26645,6 +26645,53 @@ const LY_NORMAL_MEI = { 'Ripple': { rec: 4, near: 6, far: 9 }, 'Floor Glyph': { 
 </script>
     <script>
 'use strict';
+/* ================= Frame limits for every fighter (1.7.16, owner) =================
+   Normals (and every string step):   start-up 10-24F, active 10-16F, recovery >= 10F.
+   Techniques (specials, air ones too): start-up >= 16F, active 15-35F, recovery >= 15F.
+   Parries:                            start-up 6-8F (7), window (active) 10-15F, recovery 10-15F.
+   Supers, grabs, traps, heals, power-ups, the Guard Dash and held charges are exempt.
+   The numbers are counted from the move's own clock: a slower start-up is added as wind-up frames (f.pre, like the move's other tells), a longer active
+   window and recovery are added to the move. The guard minus and the hit plus are counted from the END of the move (frame-171 / fixAdv), so they keep
+   their old numbers on their own. Then they are held in a range (normals: hit +0..+8, counter up to +10, guard +2..-26; string steps: guard -8..-15, hit +2..+8).
+   The old 'give the extra active frames back on contact' (1.7.11) is switched off for these moves, so the active window is real on a hit too.
+   Loaded last of the frame-data wrappers. Switch off for measuring with FL_ON = false. */
+let FL_ON = true;
+const FL = { N: { su: [10, 24], ac: [10, 16], rc: 10 }, T: { su: [16, 999], ac: [15, 35], rc: 15 }, P: { su: 7, ac: [10, 15], rc: [10, 15] } };
+const FL_SKIP = /Aegis|Call|Trap|Heal|Guard Dash|Showdown|Rune Seal|Possession|Shell Guard|Decoy|Parry|Whirling Guard/i;
+const flClamp = (v, a, b) => Math.max(a, Math.min(b, v));
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
+  const m = f && f.state === 'attack' ? f.move : null;
+  if (!FL_ON || !m || m.flDone || m.startup >= 900 || m.super || m.grab || m.kGrab || m.heal || m.trap || m.kPower || m.kTackle || m.held || m.aegis || m.barrier || FL_SKIP.test(m.label || m.id || '')) return r;
+  m.flDone = true;
+  if (m.parry) { // parry: ready on the 7th frame, a 10-15F window, 10-15F recovery
+    m.startup = FL.P.su; m.active = flClamp(m.active || 0, FL.P.ac[0], FL.P.ac[1]); m.recovery = flClamp(m.recovery || 0, FL.P.rc[0], FL.P.rc[1]); return r; }
+  if (!(m.dmg > 0 || m.normal || m.inString || m.kSeq || m.f171t || m.proj)) return r;
+  const L = m.normal || m.inString ? FL.N : FL.T, isN = L === FL.N;
+  // start-up: the first blow's frame = wind-up + start-up (+1), moved into the range with wind-up frames
+  const cur = f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1;
+  // a follow-up into a combo keeps its old frames (an opponent juggled, knocked or in hit-stun after a normal / technique: air chases, links and cancels were
+  // timed on them); a string step (the opponent is held in hit-stun on purpose) and the first blow of an exchange get the limits
+  const oc = typeof other === 'function' ? other(f) : null, stunned = !!oc && (oc.juggle || ['hitstun', 'knock', 'stunned', 'slashed', 'down', 'gbreak'].includes(oc.state));
+  if (stunned && !(m.inString && oc.state === 'hitstun' && !oc.juggle)) return r;
+  if (cur < L.su[0]) { const x = L.su[0] - cur; f.pre += x; m.flPre = x; } else if (cur > L.su[1] && f.pre > 0) { const x = Math.min(f.pre, cur - L.su[1]); f.pre -= x; m.flPre = -x; }
+  if (m.preTotal != null) m.preTotal = f.pre;
+  // active: the whole window (declared + the 1.7.11 extension), kept on a hit too
+  const had = m.active || 0, want = flClamp(had, L.ac[0], L.ac[1]);
+  m.activeAdd = 0; m.addCut = 1; m.kActExt = 0;
+  if (want !== had) { m.active = want; if (m.kHits && m.kHits.length) m.kHits[m.kHits.length - 1].act += want - had; }
+  // recovery
+  if ((m.recovery || 0) < L.rc) m.recovery = L.rc;
+  // hit plus / guard minus held in a range
+  const t = m.f171t;
+  if (t) { const n = { ...t };
+    if (m.inString) { if (typeof n.blk === 'number') n.blk = flClamp(n.blk, -15, -8); if (typeof n.hit === 'number') n.hit = flClamp(n.hit, 2, 8); if (typeof n.ctr === 'number') n.ctr = flClamp(n.ctr, n.hit, 10); }
+    else if (isN) { if (typeof n.hit === 'number') n.hit = flClamp(n.hit, 0, 8); if (typeof n.ctr === 'number') n.ctr = flClamp(n.ctr, n.hit, 10); if (typeof n.blk === 'number') n.blk = flClamp(n.blk, -26, 2); }
+    m.f171t = n; f.lastF171t = n; }
+  return r; }; }
+
+</script>
+    <script>
+'use strict';
 // Move list: Miles, in English and then Japanese (shown in the ⚙ Settings drawer and used for the training move card).
 // Built from the move table in js/miles-data.js (loaded before this file): names, heights, startup (発生), recovery, guard and hit advantage.
 (() => {
@@ -26755,6 +26802,12 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     ] },
     { g: '全キャラ', items: [
       'ダッシュ技同士がぶつかった時、片方が待ってから当たる不具合を修正。ぶつかったら相殺して両者が離れる。',
+    ] },
+    { g: '全キャラ（フレーム調整）', items: [
+      '通常技：発生10〜24F・持続10〜16F・硬直10F以上に統一。技（必殺技）：発生16F以上・持続15〜35F・硬直15F以上。',
+      'パリィ：発生7F・受付10〜15F・硬直10〜15Fに統一。',
+      'ガード時のマイナスとヒット時のプラスは、技の終わりから数えるので今まで通り。連携技のガード時は−8〜−15、ヒット時はプラス。',
+      'コンボ中（相手が空中・やられ中）の追撃は従来のフレームのまま。',
     ] },
     { g: 'ミライ', items: [
       'ミライの攻撃でガードゲージが減る量を40%減らした。',
