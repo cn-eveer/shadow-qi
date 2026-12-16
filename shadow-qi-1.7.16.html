@@ -22354,6 +22354,7 @@ Object.assign(SPEC.salary.HT, { 'Overtime Uppercut': 'high', 'Necktie Flick': 'h
 
 // a new demo or round starts with no cooldown (the fighters are reused between demos)
 { const base = setupDemo; setupDemo = function () { const r = base.apply(this, arguments); for (const f of fighters) if (f) { f.taCD = 0; f.rAll = ''; f.taCapOn = false; f.taRecLeft = 0; f.mBounced = false; f.relaunched = false; f.kRelaunch = false; f.kJug = false; f.kSkipLandB = false; f.bounceOnLand = false; f.jug = 0; f.jugMoves = 0; f.kJugN = 0; } return r; }; }
+{ const base = resetPositions; resetPositions = function () { const r = base.apply(this, arguments); for (const f of fighters) if (f && f.key === 'salary') { f.taCD = 0; f.taMode = null; f.taModeT = 0; f.taRecLeft = 0; } return r; }; } // (1.7.16, owner: R in training resets his possession cooldown (and any form) too)
 { const base = startRound; startRound = function () { const r = base.apply(this, arguments); for (const f of fighters) if (f) { f.taCD = 0; f.rAll = ''; f.taCapOn = false; f.taRecLeft = 0; } return r; }; }
 
 // ---------- the angel's and the devil's own normals and strings (the possessed forms no longer borrow the office worker's) ----------
@@ -27000,6 +27001,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'U→Iの連携技を全キャラで廃止（Uの直後にIを押しても連携にならない）。つながっていたコンボ見本5個も削除。',
       'タナカ：天使憑依中は技を当てるたびに体力が回復（ヒット+18、ガードされても+6）。',
       'アルドリック：Lv3「聖域」の回復を強化。当たった波動ごとにダメージの35％を回復（全段で約110）。',
+      'トレーニングのリセット（R）でタナカの憑依クールダウンと憑依状態もリセット。',
       'カグラ：通常技の押し戻しを弱く。技は発生16F・硬直を短く（18〜22F）・ガードの不利を小さく（−6〜−14）。連携の各段で少し前へ踏み込む。',
       'タナカ：3つのモードで速さを変更。通常は発生15〜18F、天使は発生が遅い（18〜24F）かわり硬直が短く反撃されにくい、悪魔は発生が速い（12〜18F）かわり硬直が長く反撃されやすい。技表も更新。',
       'タナカ：Uのあと← → + Kで技が途中で出てしまうのを修正（通常技の硬直を終えてから出る）。',
