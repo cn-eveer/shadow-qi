@@ -1920,6 +1920,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Armor (v1.7.14).</b> Quick Draw has armor from frame 5 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Real bullets, real frames.</b> A bullet is a projectile with a startup (the frame it leaves the gun) and a recovery; how safe a shot is on a guard or a hit is counted from when he can act again, so a slow, heavy shot is punishable and a quick, small one is safe. The numbers below are startup (F), guard and hit advantage. A shot flies at one height: a <b>high</b> passes over a crouching fighter, a <b>high</b> hits a crouching one too, a <b>low</b> must be guarded crouching.</p>
       <p class="note"><b>Longer recovery (v1.7.14).</b> Every shot (not supers, air shots or Dynamite) recovers 6F longer, so each guard number below is 6 worse than before.</p>
+      <p class="note"><b>Point-blank (v1.7.16).</b> Touching range (about 105 px or less): U, I, K and the early string shots are +2 on guard and 2 more on hit than the close numbers (U +4, I +5, K +6).</p>
       <p class="note"><b>Normal shots do not stun, except the low ones (v1.7.14).</b> A bullet of a normal (U, I, K and the string shots) hurts but does not put the opponent in hit-stun: they can keep moving, and Jesse only goes through his own recovery. They are still shoved back a little: about 10 px for U and J, 28 px for I and K (36 at most). Guarded, the shove is smaller (about 4 px) and the shot keeps its guard minus. The low shots (Shin Shot J, Crouch Shot ↓J, Snap Shot ↓U, Ground Shot ↓K) DO stun and stop the opponent. Techniques (Bank Shot, Roll Shot, Sky Shot ...) and supers still stun or launch.</p>
       <p class="note"><b>No ammo, no armor.</b> The old 15 bullets and the 4-second reload are gone (an empty gun was a move with no frame data); the 3-bar meter is his resource, like the others. His techniques have no armor any more — only the tackle does. Every technique is one hit: Fan the Hammer is three tracers but one wide hit, Make ’em Dance one shot that leaves them dancing.</p>
       <p class="note"><b>Footwork.</b> Every shot has its own pose and footwork: he steps back as he draws his Hip Shot, slides in for the Shin Shot, plants for the Twin Shot, throws himself backward on the Backflip Shot, and the Roll Shot slides along the floor and springs up firing.</p>
@@ -2013,7 +2014,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       </table></div>
       <button class="pill watch" data-watch="gunman">▶ ジェシーのコンボ見本を見る</button>
       <p class="note">追撃は狙い撃ち：追い撃ち、二丁追い撃ち、締めの一発。相手を少しの間空中に留める。</p>
-      <p class="note"><b>連続技の距離ルール。</b> 二発目・クロスドロー・回転撃ちもU/I/Kと同じ：遠い（約120px以上）とのけぞりなし・ヒット−6、近いとのけぞりありでヒット+2、近いガードは小さい不利（−6）。ダウン・打ち上げの締めは今まで通り。</p>
+      <p class="note"><b>連続技の距離ルール。</b> 二発目・クロスドロー・回転撃ちもU/I/Kと同じ：遠い（約120px以上）とのけぞりなし・ヒット−6、近いとのけぞりありでヒット+2、近いガードは小さい不利（−6）。ダウン・打ち上げの締めは今まで通り。ほぼ密着（約105px以内）ではガードでも+2、ヒットはさらに+2。</p>
       <p class="note"><b>連続技。</b> U、U、U、U、K：二発目（上段）、クロスドロー（上段）、回転撃ち（下段）、零距離射撃。途中のIで跳弾ランチャー（打ち上げ）、Kでファニング・フィナーレ。J、J、K：ロウショット2、溝撃ち（ダウン）。空中追撃：追い撃ち、二丁追い撃ち、コインショット、六連射の締め。ジャンプして追うと：空中射撃、空中二丁撃ち、空中ファン、急降下連射。</p>
       <h3>コンボ見本</h3>
       <div class="scroll"><table>
@@ -26747,7 +26748,7 @@ let NOUI_ON = true;
    - CLOSE (gap < JIK_CLOSE): a normal hit-stun with a plus on hit (U +2, I +3, K +4); on guard a smaller minus: -(recovery - 9), at least -6 (the guard floor).
    Loaded after jl-recovery / frame-limits (it sees the final recovery). Switch off for measuring with JIK_ON = false. */
 let JIK_ON = true;
-const JIK = { 'Hip Shot': { far: 3, hit: 2 }, 'Twin Shot': { far: 3, hit: 3 }, 'Heavy Shot': { far: 4, hit: 4 }, 'Second Shot': { far: 3, hit: 2, str: 1 }, 'Cross Draw': { far: 3, hit: 2, str: 1 }, 'Spin Shot': { far: 3, hit: 2, str: 1 } }, JIK_CLOSE = 120, JIK_NEAR_CUT = 9, JIK_HIT_LEFT = 7;
+const JIK = { 'Hip Shot': { far: 3, hit: 2 }, 'Twin Shot': { far: 3, hit: 3 }, 'Heavy Shot': { far: 4, hit: 4 }, 'Second Shot': { far: 3, hit: 2, str: 1 }, 'Cross Draw': { far: 3, hit: 2, str: 1 }, 'Spin Shot': { far: 3, hit: 2, str: 1 } }, JIK_CLOSE = 120, JIK_ZERO = 105, JIK_ZERO_BLK = 2, JIK_ZERO_HIT = 2, JIK_NEAR_CUT = 9, JIK_HIT_LEFT = 7;
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
   const m = f && f.state === 'attack' ? f.move : null;
   if (JIK_ON && m && f.key === 'gunman' && (m.normal || m.inString) && !m.air && JIK[m.label] && !!JIK[m.label].str === !!m.inString && !m.jikDone) { m.jikDone = true; m.jikRec = m.recovery || 0; m.jikB0 = m.f171t && typeof m.f171t.blk === 'number' ? m.f171t.blk : null; }
@@ -26758,9 +26759,10 @@ const JIK = { 'Hip Shot': { far: 3, hit: 2 }, 'Twin Shot': { far: 3, hit: 3 }, '
   let far = false;
   if (q && d) { const gap = Math.abs(d.x - a.x); far = gap >= JIK_CLOSE; const rec = mv.jikRec;
     let blk = far ? -(rec - q.far) : Math.min(-6, -(rec - JIK_NEAR_CUT));
-    if (q.str && mv.jikB0 != null) blk = Math.max(blk, mv.jikB0); // (a string step is never worse than its own row)
+    const zero = !far && gap < JIK_ZERO; if (zero) blk = JIK_ZERO_BLK; // (point-blank: plus on guard too)
+    if (q.str && !zero && mv.jikB0 != null) blk = Math.max(blk, mv.jikB0); // (a string step is never worse than its own row)
     mv.blockAdv = mv.advBlock = blk;
-    const t = { ...(mv.f171t || {}), blk }; if (!far) t.hit = q.hit; mv.f171t = t; a.lastF171t = t;
+    const t = { ...(mv.f171t || {}), blk }; if (!far) t.hit = q.hit + (zero ? JIK_ZERO_HIT : 0); mv.f171t = t; a.lastF171t = t;
     if (typeof SPEC_SHOT !== 'undefined' && SPEC_SHOT[mv.label] && typeof SPEC_SHOT[mv.label].blk === 'number') SPEC_SHOT[mv.label].blk = blk;
     if (h) h.noStun = far; }
   const r = base.apply(this, arguments);
@@ -26905,7 +26907,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'カッパ：←←＋Iの甲羅スピンダッシュが相手に向かって飛び込むように（射程が大きく伸びた）。',
       'カッパ：水鉄砲（→→＋I）は発生を遅く（17F→28F）、硬直を短く（32F→20F、ガード−32→−20）。',
       'U→Iの連携技を全キャラで廃止（Uの直後にIを押しても連携にならない）。つながっていたコンボ見本5個も削除。',
-      'ジェシー：U・I・Kは距離で変化。遠い時はのけぞらせず（歩ける）ヒット−6・ガードは硬直より3〜4F少ない不利。近い時（約120px未満）はのけぞりありでヒット+、ガードの不利も小さい。連続技の途中の弾（二発目・クロスドロー・回転撃ち）も同じ。',
+      'ジェシー：U・I・Kは距離で変化。遠い時はのけぞらせず（歩ける）ヒット−6・ガードは硬直より3〜4F少ない不利。近い時（約120px未満）はのけぞりありでヒット+、ガードの不利も小さい。連続技の途中の弾（二発目・クロスドロー・回転撃ち）も同じ。ほぼ密着（ゼロ距離）ではガードされても+2。',
       'パリィの発生を7Fに統一（カッパ・アルドリック・テツ・タナカ。以前は2F）。受付14〜15F・硬直10F。',
     ] },
     { g: '全キャラ（しゃがみ）', items: [
