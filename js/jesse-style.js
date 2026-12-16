@@ -67,7 +67,7 @@ const JN = { // normals
   K: { l: 'Heavy Shot', h: 'high', su: 20, ac: 3, rc: 21, g: -16, ht: null, pose: 'jeHeavy', wind: 'jeCockW', foot: ['back', 10], cx: 'tech', fx: 'heavy', shots: [{ y: 118, rg: 320, dm: 80, big: 1, kd: 1 }] },
   dU: { l: 'Snap Shot', h: 'low', su: 9, ac: 3, rc: 9, g: -2, ht: 4, pose: 'jeSnap', wind: 'jeSnapW', cx: 'tech', shots: [{ y: 50, rg: 240, low: 1, dm: 24 }] },
   dJ: { l: 'Crouch Shot', h: 'low', su: 12, ac: 3, rc: 12, g: -5, ht: 3, pose: 'jeCrLow', wind: 'jeCrLowW', foot: ['slide', 10], cx: 'tech', fx: 'dust', shots: [{ y: 40, rg: 290, low: 1, dm: 37 }] },
-  dI: { l: 'Sky Shot', h: 'low', su: 17, ac: 3, rc: 20, g: -14, ht: null, pose: 'jeSky', wind: 'jeSkyW', cx: 'tech', fx: 'floor', shots: [{ x: 34, y: 84, vx: 16, vy: -7, bn: 1, rg: STG, launch: 1, lv: 12, jv: 11, dm: 75 }] },
+  dI: { l: 'Sky Shot', h: 'low', su: 17, ac: 3, rc: 20, g: -14, ht: null, pose: 'jeSky', wind: 'jeSkyW', cx: 'tech', fx: 'floor', shots: [{ x: 34, y: 84, vx: 16, vy: -7, bn: 1, rg: 204, launch: 1, lv: 12, jv: 11, dm: 75 }] },
   dK: { l: 'Ground Shot', h: 'low', su: 15, ac: 3, rc: 20, g: -12, ht: null, pose: 'jeGrnd', wind: 'jeGrndW', foot: ['slide', 20], cx: 'tech', fx: 'dust', shots: [{ y: 46, rg: 310, low: 1, kd: 1, big: 1, dm: 66 }] },
 };
 const JS = { // string hits (the first hit is the normal itself)
@@ -108,8 +108,8 @@ delete SPEC_SHOT.Dynamite; delete SPEC_SHOT["Make 'em Dance"]; // (the explosion
 
 // ---------- firing ----------
 const jeEase = k => k * k * (3 - 2 * k);
-// ← ← + J and → → + K leap high (Backflip Shot 190, Jump Shot 230 — a jump is about 240) and fire down on them from the top of the arc; either can be followed by an air attack (see the cancel at the end)
-const JE_FLIP_A = 190, JE_JUMP_A = 230;
+// ← ← + J and → → + K leap high (Backflip Shot 290, Jump Shot 230 — a jump is about 240) and fire down on them from the top of the arc; either can be followed by an air attack (see the cancel at the end)
+const JE_FLIP_A = 290, JE_JUMP_A = 230; // (1.7.14, owner: the Backflip jumps higher — 190 → 290, above the Jump Shot and a normal jump)
 function jeAimDown(f, o, y0, extra) { const gap = (o.state === 'knock' && o.juggle) ? Math.abs(o.x - f.x) : 200, /* (no homing: a free opponent does not change where the shot comes down — only someone in a juggle is aimed at) */ vx0 = clamp(gap / 6, 10, 22), need = Math.max(3, Math.ceil(f.y / 36), Math.round((gap - 36) / vx0)), vx = clamp((gap - 36) / need, 6, 22); jeFire(f, { x: 36, y: y0, yAdd: 1, vx, vy: -f.y / need, life: need + 14, ...extra }); } // (aimed: it comes down on them from where he is in the air, at any range)
 function jeFire(f, s) { // one of the move's bullets
   const mv = f.move, o2 = { y: s.y, vx: s.vx || 22, vy: s.vy, range: s.rg, life: s.life, dmg: s.dm, stun: s.st, bstun: s.bs, push: s.ps, gdrain: s.gd, low: !!s.low, kd: !!s.kd, launch: !!s.launch, launchVy: s.lv, jugVy: s.jv, big: !!s.big, lvl: s.lvl, bounce: s.bn, stunT: s.stT, stunKind: s.stK };
@@ -184,7 +184,7 @@ function jeSet(mv, id) { const e = JT[id]; mv.label = e.l; mv.height = e.h; mv.l
     case 'gnJumpShot': Object.assign(mv, { startup: S, active: 34 - S, wind: 'jump', pose: 'jeJumpS',
       onFrame(f, o, mf) { f.vx = f.facing * 4.5; f.y = mf <= 34 ? JE_JUMP_A * Math.sin(Math.PI * mf / 34) : 0; if (mf === S) { sfx('draw'); jeAimDown(f, o, 70, { dm: e.dm, hh: { height: 'high' } }); /* (aimed: it comes down on them from where he is in the air, at any range) */ } if (mf === 34) { f.y = 0; dustAt(f.x, false); } } }); break;
     case 'gnDyna': Object.assign(mv, { wind: 'jeLobW', pose: 'jeLob', prePose: 'jeLobW', active: 2,
-      onFrame(f, o, mf) { if (mf === S) { sfx('throw'); const dx = clamp(Math.abs(o.x - f.x), 100, 420);
+      onFrame(f, o, mf) { if (mf === S) { sfx('throw'); const dx = clamp(Math.abs(o.x - f.x), 100, 220); /* (the stick lands at most 220 px out: with its blast it reaches about 400 px (owner)) */
         spawnPJ(f, 'dyna', { x: f.x + f.facing * 30, y: 140, vx: f.facing * dx / 44, vy: 9, g: 0.45, life: 140, r: 14, explode: { r: 74, h: { dmg: e.dm, stun: 22, bstun: 14, push: 2, gdrain: 16, launch: true, launchVy: 12, label: 'Dynamite' } } }); } } }); break;
     case 'gnDance': Object.assign(mv, { startup: S, active: 2, wind: 'jeDanceW', pose: 'jeDance', prePose: 'jeDanceW',
       poseFn: (f, mf) => mf <= S + 4 && (mf % 4) < 2 && mf > 4 ? POSES.jeDanceR : null,
@@ -213,7 +213,14 @@ function jeSet(mv, id) { const e = JT[id]; mv.label = e.l; mv.height = e.h; mv.l
   return r; }; }
 
 // Dead-Eye: every bullet flies 35% faster
-{ const base = shoot; shoot = function (f, o) { if (f && f.key === 'gunman' && isSpec(f) && f.kAwake > 0 && o) { o = { ...o, vx: (o.vx || 22) * JE_SPEED }; } return base.call(this, f, o); }; }
+// 1.7.14 (owner): none of his shots outreaches his normals. The longest plain normal (Twin Shot) flies 204 px from the muzzle (about a quarter of the stage from him); every technique shot, Sky Shot (↓ + I)
+// and the lobbed dynamite stop there too. The supers (Bullet Hail, High Noon) keep the whole screen.
+const JE_RANGE = Math.round(340 * 0.6); // (204: what his longest normal, Twin Shot, really flies — see the 0.6 above)
+{ const base = shoot; shoot = function (f, o) { if (f && f.key === 'gunman' && isSpec(f) && f.kAwake > 0 && o) { o = { ...o, vx: (o.vx || 22) * JE_SPEED }; }
+  if (f && f.key === 'gunman' && isSpec(f) && o && !(f.move && f.move.super)) { // (a range, or a life: both are cut so the bullet flies no further than a normal's, from the muzzle: a roll or slide before the shot does not shorten it)
+    const rem = JE_RANGE, vx = Math.abs(o.vx || 22); // (the bullet's whole flight from the muzzle, in whole steps, rounded to the nearest like a normal's: Twin Shot is 7 steps)
+    if (o.range) { if (o.range > rem) { const st = Math.hypot(vx, o.vy || 0) * 1.4; o = { ...o, range: Math.max(st, Math.round(rem / st) * st) }; } } else if (o.life) o = { ...o, life: Math.min(o.life, Math.max(1, Math.round(rem / (vx * 1.4)) - 1) * 1.4) }; } // (shoot() turns a life into ceil(life / 1.4) + 1 steps)
+  return base.call(this, f, o); }; }
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); // (Dead-Eye: a quicker draw — every blow's startup is 3 frames shorter)
   if (f && f.key === 'gunman' && isSpec(f) && f.kAwake > 0 && f.move === mv && mv && mv.startup > 6 && mv.startup < 900 && !mv.kSeq && !mv.kPower && !mv.super && !mv.parry && !mv.jeFast) { mv.jeFast = true; mv.startup -= JE_FAST; if (mv.active > 0 && mv.startup + mv.active < mv.startup) mv.active = 0; }
   return r; }; }
@@ -352,6 +359,8 @@ function jesseCpu(f, o, dist, r) { const idle = !['attack', 'hitstun', 'knock', 
     { name: '14. Quick Draw into Bullet Hail', cpu: { min: 140, max: 330, meter: true }, tail: 'quick draw, bullet hail', ax: 300, bx: 520, aMeter: 200, steps: [sc('→ → + I', 'start', { btn: 'hp', ff: true }), sc('← ← + P + K', 'cancel', { btn: 'hp', sup: true, bb: true })] },
     { name: '15. Bullet Hail (2 bars)', cpu: { min: 0, max: 500, meter: true }, tail: 'bullet hail', ax: 300, bx: 560, aMeter: 200, steps: [sc('← ← + P + K', 'start', { btn: 'hp', sup: true, bb: true })] },
     { name: '16. High Noon (3 bars)', cpu: { min: 0, max: 500, meter: true }, tail: 'high noon', ax: 300, bx: 560, aMeter: 300, steps: [sc('→ → + P + K', 'start', { btn: 'hp', sup: true, ff: true })] },
+    { name: '17. Pistol-Whip Charge launches', cpu: { min: 100, max: 330 }, tail: 'pistol-whip charge, juggle shot, twin juggle shot, finishing blast', ax: 300, bx: 480,
+      steps: [sc('↓ + P + K', 'start', { btn: 'hp', sup: true, down: true }), ...J1] },
     { name: '18. Dead-Eye: quicker draw, faster bullets', tail: 'sky shot, juggle shot, twin juggle shot, finishing blast', ax: 400, bx: 480, awake: true,
       steps: [sc('↓ + I', 'start', { btn: 'hp', down: true }), ...J1] },
     { name: '19. Grab (can’t be guarded)', cpu: { min: 0, max: 130 }, tail: 'grab', ax: 400, bx: 470, steps: [sc('U + I', 'start', { btn: 'lp', grab: true })] },
@@ -395,6 +404,7 @@ JA_SUPER['BULLET HAIL'] = '弾丸の嵐'; JA_SUPER['HIGH NOON'] = '真昼の決�
     '14. Quick Draw into Bullet Hail': ['→ → + I cancels into the Lv2 super on a hit (2 bars).', '14. 早撃ちから弾丸の嵐', '早撃ち、弾丸の嵐', '→→+Iがヒットしたら←←+パンチ+キックへキャンセル（2ゲージ）。'],
     '15. Bullet Hail (2 bars)': ['Five shots fanned, then a heavy one: 245.', '15. 弾丸の嵐（2ゲージ）', '弾丸の嵐', '扇状の5発と重い最後の一発：245ダメージ。'],
     '16. High Noon (3 bars)': ['Ten shots at their boots, then one great shot: about 395.', '16. 真昼の決闘（3ゲージ）', '真昼の決闘', '足元への10発と巨大な最後の一発：約395ダメージ。'],
+    '17. Pistol-Whip Charge launches': ['↓ + P + K launches; juggle shots follow.', '17. ピストルホイップ突進で打ち上げ', 'ピストルホイップ、追撃', '↓+パンチ+キックで打ち上げ、追撃。'],
     '18. Dead-Eye: quicker draw, faster bullets': ['With Dead-Eye on: every draw 3 frames quicker, bullets 35% faster, 1.25× damage.', '18. デッドアイ：速い抜き、速い弾', 'スカイショット、追撃', 'デッドアイ中：抜くのが3F速く、弾速35%増し、ダメージ1.25倍。'],
     '19. Grab (can’t be guarded)': ['U + I: both guns holstered, he seizes and throws: 150.', '19. つかみ（ガード不能）', 'つかみ', 'U+I：銃をしまってつかみ、投げる：150ダメージ。'],
     '20. Lift, lift': ['↓ + I, U, I (Coin Shot lifts them again), K.', '20. 打ち上げ・打ち上げ', 'スカイショット、追い撃ち、コインショット、六連射の締め', '↓+I、U、I（コインショットで再び打ち上げ）、K。'],

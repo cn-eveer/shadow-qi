@@ -61,8 +61,8 @@ const ML_D = { mlCutting: { run: 320 }, mlLowPass: { run: 300 }, mlStraight: { r
   const move = (nm, su, ac, rc) => NH(nm, null, su, ac, rc, null, null, [0, 1, 0, 1], 0, { mlMove: true }); // (movement only: no hit, no guard numbers)
   SPEC_DATA.miles = [
     // normals: 2 frames sooner than the others', 3 frames longer to recover
-    { c: 'U', nm: 'Rush Snap Kick', hits: [mv('Rush Snap Kick', 'high', 4, 2, 9, -3, 2, [46, 84, 92, 114], 16, { st: 12, cx: 'tech' })] },
-    { c: 'J', nm: 'Quick Kick', hits: [mv('Quick Kick', 'mid', 3, 3, 9, -4, 2, [42, 82, 40, 76], 20, { st: 8, cx: 'tech' })] },
+    { c: 'U', nm: 'Rush Snap Kick', hits: [mv('Rush Snap Kick', 'high', 4, 2, 9, -6, 2, [46, 84, 92, 114], 16, { st: 12, cx: 'tech' })] },
+    { c: 'J', nm: 'Quick Kick', hits: [mv('Quick Kick', 'mid', 3, 3, 9, -6, 2, [42, 82, 40, 76], 20, { st: 8, cx: 'tech' })] },
     { c: 'I', nm: 'Sprint Axe Heel', hits: [mv('Sprint Axe Heel', 'ovh', 7, 5, 11, -8, 5, [38, 108, 40, 140], 34, { st: 8, cx: 'tech' })] },
     { c: 'K', nm: 'Flash Roundhouse', hits: [mv('Flash Roundhouse', 'mid', 5, 4, 15, -6, 4, [44, 100, 50, 100], 40, { st: 12, cx: 'tech' })] },
     { c: '↓ + U', nm: 'Low Shin Kick', hits: [mv('Low Shin Kick', 'low', 5, 2, 9, -8, 3, [50, 80, 10, 28], 14, { st: 10, cx: 'tech' })] },

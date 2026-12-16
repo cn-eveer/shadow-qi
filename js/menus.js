@@ -108,7 +108,8 @@ function repList(ch) {
   for (const c of REP_BASICS) { const r = repSteps(c); if (r) out.push({ label: c, ...r }); }
   for (const [k, btn] of [['U', 'lp'], ['I', 'hp'], ['J', 'lk'], ['K', 'hk']]) out.push({ label: '↑ + ' + k, name: L('Jump attack', 'ジャンプ攻撃'), steps: [S('W', 'jump', { up: true }), S(k, 'airAny', { btn })] }); // (in-air attacks: it jumps, then attacks near the top)
   for (const [k, btn, ff] of [['I', 'hp', 1], ['K', 'hk', 0]]) out.push({ label: (ff ? '→ → ' : '← ← ') + '↑ + ' + k, name: L('Air technique', '空中技'), steps: [S('W', 'jump', { up: true }), S(k, 'airAny', ff ? { btn, ff: true } : { btn, bb: true })] });
-  for (const s of stringsOf(ch) || REP_STR_FALLBACK.map(c => ({ cmd: c }))) { const r = repSteps(s.cmd); if (r && !out.some(m => m.label === s.cmd)) out.push({ label: s.cmd, name: s.label ? L(s.label, '連続技') : '', ...r }); } // (all his strings)
+  const own = stringsOf(ch), ownList = own && own.length ? own : null; // (1.7.14: a fighter whose strings are not in the string tables (Kuro, Tetsu, Mei, Kagura, Mirai, Uru, Miles) takes them from his move list rows below — before, an empty list hid every string)
+  for (const s of ownList || (own ? [] : REP_STR_FALLBACK.map(c => ({ cmd: c })))) { const r = repSteps(s.cmd); if (r && !out.some(m => m.label === s.cmd)) out.push({ label: s.cmd, name: s.label ? L(s.label, '連続技') : '', ...r }); } // (all his strings)
   let parent = null, juggle = false;
   en.forEach((tr, i) => {
     const td = tr.querySelectorAll('td'); if (td.length < 2) { juggle = /juggle/i.test(tr.textContent); return; } // (a heading row: Hohen's juggle-only moves follow)
@@ -120,7 +121,7 @@ function repList(ch) {
     if (juggle || name.startsWith('·')) return; // (juggle-only, or only in Hohen's armour)
     const alt = cmd.match(/^(.*, then )([UIJK](?: \/ [UIJK])+)$/); // (a choice of follow-ups: one entry each)
     const cmds = alt ? alt[2].split(' / ').map(k => alt[1] + k) : kb.length > 1 && !kb.every(k => k === kb[0]) && !cmd.includes('+') ? kb : [cmd]; // (one row, two buttons: two moves)
-    const strs = stringsOf(ch); // (a row whose command is a run of buttons but no string of his — the anti-air U, I, K — isn't a string)
+    const strs = ownList; // (a row whose command is a run of buttons but no string of his — the anti-air U, I, K — isn't a string)
     for (const c of cmds) { if (strs && /^[UIJK↓ +]+(, [UIJK↓ +]+)+$/.test(c) && !strs.some(s => s.cmd === c)) continue; const r = repSteps(c); if (!r) continue; const had = out.find(m => m.label === c); if (had) had.name = had.name || name; else out.push({ label: c, name, ...r }); }
   });
   if (ch === 'salary' && !SPEC.salary) { // Tanaka (before his spec rework, tanaka-style.js: no forms any more): every command can also be practised as the angel, the devil and both (the dummy takes that form before it does the command)

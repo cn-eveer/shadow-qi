@@ -3,7 +3,7 @@
    which land and hurt a little but don't stop them, so the technique wins. Against anything else they have no extra armor.
    And Overheads (頭上段): Tetsu's → → + U, Mei's → → + K and ← ← + I, Lyra's → → + I, Aldric's → → + K, Kappa's → → + K, Jesse's ← ← + U. Tetsu's ← ← + K, K and K, K's heel are mids. (The spec data's heights are read before the table.) */
 let AA_CTX = null;
-const AA_IDS = { ninja: ['vanishDrop'], brawler: ['tornado'], staff: ['vaultBack', 'mCloudUpper', 'mCloudSpin'], psychic: ['forceWave'], gunman: ['gnBackflip'], salary: ['taDogeza', 'taAAscend', 'taDHook'] }, AA_LABELS = { brawler: ['Rising Fist'], kappa: ['Beak Snap'], paladin: ["Heaven's Rise"], mirai: ['Sky Lift'], miles: ['Rising Heel', 'Rising Liner', 'Vertical Liner'] }; // (1.7.7: Tanaka's devil — Hellfire Geyser, Aldric — Heaven's Rise, Mirai — Sky Lift, Hohen — Pillar Spike, below: every fighter and every form has an anti-air)
+const AA_IDS = { ninja: ['vanishDrop'], brawler: ['tornado'], staff: ['vaultBack', 'mCloudUpper', 'mCloudSpin'], psychic: ['forceWave'], gunman: ['gnBackflip'], salary: ['taDogeza', 'taAAscend', 'taDHook'], tamer: ['urTalon'] }, AA_LABELS = { brawler: ['Rising Fist'], kappa: ['Beak Snap'], paladin: ["Heavy Cleave"], mirai: ['Sky Lift'], miles: ['Rising Heel', 'Rising Liner', 'Vertical Liner'] }; // (1.7.7: Tanaka's devil — Hellfire Geyser, Aldric — Heaven's Rise, Mirai — Sky Lift, Hohen — Pillar Spike, below: every fighter and every form has an anti-air)
 const aaOverhead = (a, h) => !!(a && h && ((a.y || 0) > 12 || h.meteor || h.overhead || h.ovh || (heightOfLabel(a.key, h.label) === 'ovh')));
 { const base = applyHit; applyHit = function (a, d, h) { const prev = AA_CTX; AA_CTX = { air: aaOverhead(a, h) }; try { return base.apply(this, arguments); } finally { AA_CTX = prev; } }; }
 function aaArmor(f) { const mv = f && f.move; return !!(AA_CTX && AA_CTX.air && isSpec(f) && f.state === 'attack' && mv && ((AA_IDS[f.key] && AA_IDS[f.key].includes(mv.id)) || (AA_LABELS[f.key] && AA_LABELS[f.key].includes(mv.label))) && f.mf >= 2); } // (strong blows stop Tetsu and Jesse as a rule; an air attack or an overhead doesn't stop their anti-air)
@@ -11,7 +11,7 @@ function aaArmor(f) { const mv = f && f.move; return !!(AA_CTX && AA_CTX.air && 
 if (SPEC.mirai) Object.assign(SPEC.mirai.HT, { 'Jet Dive': 'ovh' }); // (1.7.7: an overhead for Mirai and for Kagura — a dive from above)
 if (SPEC.kagu) Object.assign(SPEC.kagu.HT, { 'Tenth Form: Dripping Fire': 'ovh', 'Dripping Fire (dive)': 'ovh' });
 { const base = hasArmor; hasArmor = function (f) { const mv = f && f.key === 'alchemist' && f.state === 'attack' && f.move; if (mv && mv.id === 'afPillar' && mv.label === 'Pillar Spike' && AA_CTX && AA_CTX.air && f.mf >= 2) return true; return base.apply(this, arguments); }; } // (Hohen in armour: the Pillar Spike has armor against jump attacks and overheads, like the other anti-airs)
-if (SPEC.brawler) Object.assign(SPEC.brawler.HT, { 'Meteor Fist': 'ovh', 'Cyclone Lariat': 'mid', 'Axe Kick': 'mid', 'Crescent Heel (overhead)': 'mid' });
+if (SPEC.brawler) Object.assign(SPEC.brawler.HT, { 'Meteor Fist': 'ovh', 'Cyclone Lariat': 'mid', 'Axe Kick': 'ovh', 'Crescent Heel (overhead)': 'ovh' });
 if (SPEC.staff) Object.assign(SPEC.staff.HT, { 'Cloud Dive Strike': 'ovh', 'Cloud Somersault': 'ovh' });
 if (SPEC.psychic) Object.assign(SPEC.psychic.HT, { 'Falling Star': 'ovh' });
 if (SPEC.paladin) Object.assign(SPEC.paladin.HT, { 'Crusader Leap': 'ovh' });

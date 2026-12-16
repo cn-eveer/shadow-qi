@@ -52,24 +52,24 @@ const FINISHERS = new Set(['mrFinish', 'srSlam']);
 function lyraTip(f) { // where the crystal on Lyra's staff is right now (screen coordinates): her spells come out of it
   const pose = f.state === 'attack' && f.move && POSES[f.move.pose] ? POSES[f.move.pose] : f.pose, J = solve(pose), s = f.ch.scale, hip = f.state === 'attack' && f.move && POSES[f.move.pose] ? hipFor(pose) : (f.hipUp || 0); // (the casting pose: where the staff points as the spell goes off)
   let ux = J.h1[0] - J.e1[0], uy = J.h1[1] - J.e1[1] + 9; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
-  const cx = J.h1[0] + ux * 113, cy = J.h1[1] + uy * 113;
+  const LP = typeof LY_STAFF_PLUS !== 'undefined' ? LY_STAFF_PLUS : 0, cx = J.h1[0] + ux * (113 + LP), cy = J.h1[1] + uy * (113 + LP);
   return [f.x + (f.animDX || 0) + f.facing * s * cx, GROUND - f.y - (f.ch.hover ? hoverOf(f) : 0) - s * (cy + hip)];
 }
 // a ray's hitbox: small boxes all along it, from where it starts to where it ends (screen coords in, world boxes out); kept a few frames for the training overlay
-function rayBoxes(sx, sy, tx, ty) {
+function rayBoxes(sx, sy, tx, ty, k = 1) { const hr = 10 * k;
   const n = Math.max(2, Math.ceil(Math.hypot(tx - sx, ty - sy) / 18)), out = [];
-  for (let i = 0; i <= n; i++) { const x = sx + (tx - sx) * i / n, y = GROUND - (sy + (ty - sy) * i / n); out.push({ x0: x - 10, x1: x + 10, y0: Math.max(0, y - 10), y1: y + 10 }); }
+  for (let i = 0; i <= n; i++) { const x = sx + (tx - sx) * i / n, y = GROUND - (sy + (ty - sy) * i / n); out.push({ x0: x - hr, x1: x + hr, y0: Math.max(0, y - hr), y1: y + hr }); }
   (game.dbgRays = game.dbgRays || []).push({ boxes: out, t: game.frame });
   return out;
 }
 function tripleRay(f, o) {
-  const reach = 430, inRange = Math.abs(o.x - f.x) <= reach, hu = inRange ? hurtbox(o, true) : null;
+  const hu = hurtbox(o, true);
   sfx('zap');
   for (let k = 0; k < 3; k++) {
     const tip = lyraTip(f), sx = tip[0], sy = tip[1] + (k - 1) * 4; // (all three out of the crystal on her staff)
-    const oy = jumpedOver(o) ? 0 : o.y, tx = inRange ? o.x : f.x + f.facing * reach, ty = GROUND - oy - (55 + k * 32) * o.ch.scale; // (aimed where they stand: jump over the rays)
+    const tx = lyWallX(f.x + f.facing * LY_RAY_END), ty = GROUND - (55 + k * 32) * o.ch.scale; // (1.7.14: no homing — the three rays fly out to a fixed point, whatever the gap or height) // (aimed where they stand: jump over the rays)
     parts.push({ type: 'ray', x: sx, y: sy, x1: tx, y1: ty, life: 14, max: 14, col: '210,190,255', w: 1.3 });
-    const hb = hu && rayBoxes(sx, sy, tx, ty).find(b => overlap(b, hu)); // (only where the ray actually passes: a ray over someone crouched misses)
+    const hb = hu && rayBoxes(sx, sy, tx, ty, LY_BOX).find(b => overlap(b, hu)); // (only where the ray actually passes: a ray over someone crouched misses)
     if (!hb || jumpedOver(o)) continue;
     applyHit(f, o, { dmg: k === 2 ? 24 : 14, stun: 18, bstun: 10, push: 1, type: 'mid', chip: true, hitstop: k === 2 ? 8 : 3, proj: true, str: 1, gdrain: 8, juggle: true, jugVy: 5,
       stunT: k === 2 ? 62 : undefined, stunKind: 'psy', label: 'Triple Ray' }, Math.sign(o.x - f.x) || f.facing, hb, hu);
@@ -77,7 +77,7 @@ function tripleRay(f, o) {
 }
 function puffCol(x, h, col) { for (let i = 0; i < 12; i++) parts.push({ type: 'aura', x: x + rnd(-24, 24), y: GROUND - h + rnd(-50, 50), vx: rnd(-1.5, 1.5), vy: rnd(-1.5, 0.5), life: rnd(14, 24), max: 24, r: rnd(3, 6), col }); }
 function spawnPFist(f, o) { // a phantom fist flying on its own
-  projs.push(Object.assign({ id: ++serial, type: 'pfist', owner: f, r: 22, stun: 18, bstun: 10, hitstop: 7, chip: true, dir: Math.sign(o.vx) || f.facing }, o));
+  projs.push(Object.assign({ id: ++serial, type: 'pfist', owner: f, r: 22 * LY_BOX, stun: 18, bstun: 10, hitstop: 7, chip: true, dir: Math.sign(o.vx) || f.facing }, o)); // (the shard's hit box is 40% of before, like her other spells)
   if (!o.superHit || Math.random() < 0.4) sfx('palm');
 }
 function tgt0(p) { return other(p.owner); }
@@ -91,24 +91,26 @@ function drawMeteor(p) { // Falling Star in a combo: a blazing meteor with a fie
     ctx.fillStyle = `rgba(255,250,240,${al})`; ctx.beginPath(); for (let i = 0; i < 10; i++) { const an = -Math.PI / 2 + i * Math.PI / 5 + globalT * 0.15, rr = i % 2 ? 9 : 22; ctx.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); } ctx.closePath(); ctx.fill(); // the star at its heart
     ctx.restore();
 }
+const LY_RAY_END = 400, LY_FIST_TO = 250, LY_CRUSH_X = 300; // Spirit Fist flies out to a fixed spot; Falling Star drops at a fixed spot (both: farthest hit = K's 400)
 function spawnCrush(f, o, juggle) { // a giant fist forms above them, then comes down
-  const tx = juggle ? o.x : clamp(f.x + f.facing * 260, WALL_L, WALL_R); // (no homing: out of a juggle the fist drops at a fixed spot)
+  const tx = juggle ? o.x : clamp(f.x + f.facing * LY_CRUSH_X, WALL_L, WALL_R); // (no homing: out of a juggle the fist drops at a fixed spot)
   const y = juggle ? Math.min(290, o.y + 160) : 280, x = juggle ? clamp(tx - f.facing * 150, 20, W - 20) : tx;
   if (juggle) parts.push({ type: 'skycircle', x, y: GROUND - y, r: 70, life: 14, max: 14 }); // in a combo: the meteor comes out of a magic circle
   projs.push({ id: ++serial, type: 'crush', owner: f, x, tx, y, vx: 0, vy: 0, r: 34, t: 0, hold: juggle ? 4 : 10, /* (on its own: it hangs a moment, then drops) */ juggle, life: 60, dir: f.facing, trail: [],
     dmg: juggle ? 36 : 50, stun: 20, bstun: 14, push: 2, hitstop: 11, chip: true });
 }
+const LY_LIFT_X = 324; // Psychic Lift rises at K's spot, fixed (owner: same range as K; it used to be 150)
 function spawnLift(f, o, juggle) { // a glowing ring on the floor (or around them), then a column that lifts them
-  const x = juggle ? o.x : clamp(f.x + f.facing * 150, WALL_L, WALL_R); // (no homing: out of a juggle the column rises at a fixed spot in front of her)
+  const x = juggle ? o.x : clamp(f.x + f.facing * LY_LIFT_X, WALL_L, WALL_R); // (no homing: out of a juggle the column rises at a fixed spot in front of her)
   projs.push({ id: ++serial, type: 'lift', owner: f, x, y: 0, vx: 0, vy: 0, r: 40, t: 0, erupt: juggle ? 3 : 16, juggle, life: juggle ? 16 : 26, done: false, dir: f.facing });
 }
 function burstRay(f, o, i, n) { // Orb Burst: a ray from an orb (or her hand) straight at them
   const pos = orbCount(f) ? orbPos(f, i, orbCount(f)) : lyraTip(f); // (with no orbs, out of the crystal on her staff)
-  const hu = hurtbox(o, true), tx = o.x, ty = GROUND - (jumpedOver(o) ? 0 : o.y) - 80 * o.ch.scale; // (aimed where they stand: jump over it)
+  const hu = hurtbox(o, true), [tx, ty] = (f.key === 'psychic' && typeof lyCap === 'function') ? lyCap(f, pos[0], pos[1], o.x, GROUND - (jumpedOver(o) ? 0 : o.y) - 80 * o.ch.scale) : [o.x, GROUND - (jumpedOver(o) ? 0 : o.y) - 80 * o.ch.scale]; // (aimed where they stand: jump over it; Lyra's stops at K's reach)
   parts.push({ type: 'ray', x: pos[0], y: pos[1], x1: tx, y1: ty, life: 12, max: 12 });
   sfx('zap');
   if (f.orbCD && f.orbCD[i] != null) f.orbCD[i] = Math.max(f.orbCD[i], 60);
-  const hb = hu && rayBoxes(pos[0], pos[1], tx, ty).find(b => overlap(b, hu)); // (only where the ray actually passes)
+  const hb = hu && rayBoxes(pos[0], pos[1], tx, ty, LY_BOX).find(b => overlap(b, hu)); // (only where the ray actually passes)
   if (!hb || jumpedOver(o)) return;
   applyHit(f, o, { dmg: orbCount(f) ? 16 : 30, stun: 16, bstun: 8, push: 1, type: 'mid', chip: true, hitstop: 4, proj: true, str: 1, gdrain: 4, juggle: true, jugVy: 5, label: 'Orb Ray' }, Math.sign(o.x - f.x) || f.facing, hb, hu);
 }
@@ -172,7 +174,7 @@ function shoot(f, o) { // bullets fly 40% faster than before; o.range (in pixels
   const s = f.ch.scale, x = o.x != null ? o.x : f.x + f.facing * 70 * s, y = o.y || 118, lvl = o.lvl || (o.big ? 1 : 0);
   const v0 = o.vx || 22, k = 1.4, life = o.range ? Math.ceil(o.range / (Math.hypot(v0, o.vy || 0) * k)) : Math.ceil((o.life || 16) / k) + 1;
   spawnPJ(f, 'bullet', { x, y, vx: f.facing * v0 * k, vy: (o.vy || 0) * k, life, r: 10 + lvl * 5, lvl, pierce: !!o.pierce, hits: o.pierce ? 1 : 1, bounce: o.bounce || 0,
-    h: { ...(o.stunT ? { stunT: o.stunT, stunKind: o.stunKind } : {}), dmg: o.dmg || 20, stun: o.stun || 18, bstun: o.bstun || 10, push: o.push || 1.5, gdrain: o.gdrain || 6, low: !!o.low, kd: !!o.kd, kdVx: 7, kdVy: 7, launch: !!o.launch, launchVy: o.launchVy || 11, juggle: true, jugVy: o.jugVy || 5, label: f.move ? f.move.label : 'Shot' } });
+    h: { ...(o.stunT ? { stunT: o.stunT, stunKind: o.stunKind } : {}), dmg: o.dmg || 20, stun: o.stun || 18, bstun: o.bstun || 10, push: o.push || 1.5, gdrain: o.gdrain || 6, low: !!o.low, kd: !!o.kd, kdVx: 7, kdVy: 7, launch: !!o.launch, launchVy: o.launchVy || 11, juggle: true, jugVy: o.jugVy || 5, label: f.move ? f.move.label : 'Shot', noStun: f.key === 'gunman' && !!f.move && !f.move.super && (f.move.normal || f.move.inString) && !o.kd && !o.launch && !o.low /* (a 下段 bullet — Shin Shot, Crouch Shot, Ground Shot — does stun: it stops them) */ } }); // (1.7.14, owner: Jesse's normal bullets do not stun on a hit: damage only; a guard still costs him the minus)
   parts.push({ type: 'spark', x: f.x - f.facing * 4, y: GROUND - f.y - 112 * f.ch.scale, vx: -f.facing * rnd(1.5, 3), vy: -rnd(3, 5), life: 18, max: 18, col: '230,190,90' }); // a brass casing flips out
   parts.push({ type: 'smoke', x: x, y: GROUND - y, vx: f.facing * 0.4, vy: -0.6, r: 5, vr: 0.25, life: 20, max: 20, col: '210,205,195' });
   for (let i = 0; i < 6 + lvl * 6; i++) parts.push({ type: 'spark', x: x - f.facing * 6, y: GROUND - y, vx: f.facing * rnd(1, 5 + lvl * 2), vy: rnd(-2.5, 2.5) * (1 + lvl * 0.5), life: 7 + lvl * 3, max: 7 + lvl * 3, col: lvl ? '255,200,110' : '255,230,150' });
@@ -196,12 +198,12 @@ function drawCrystal(x, y, r, a, rot) { // a long crystal of light, pale blue to
 }
 function lyraGroundCrystal(f, mv) { // the rune circle shows first, where they stand; then the crystal comes up out of it and stays for as long as the spell lasts
   const s = f.ch.scale, S = mv.startup, A = Math.max(4, mv.active || 4), mf = f.mf, fade = mf > S + A ? Math.max(0, 1 - (mf - S - A) / 6) : 1, rise = clamp((mf - S + 2) / 4, 0, 1);
-  if (mv.psyFist) { const x = f.x + f.facing * mv.psyFist[0] * s, y = GROUND - f.y - mv.psyFist[1] * s, r = 12 + (mv.psyFist[2] || 1) * 10;
+  if (mv.psyFist) { const x = lyWallX(f.x + f.facing * mv.psyFist[0] * s), y = GROUND - f.y - mv.psyFist[1] * s, r = 12 + (mv.psyFist[2] || 1) * 10;
     const ca = mf < S ? 0.25 + 0.5 * mf / S : 0.75 * fade, cr = 34 * (mf < S ? 0.4 + 0.6 * mf / S : 1);
     if (ca > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(255,190,245,${ca})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, cr, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); } // (the circle: first, and under the crystal while it lasts)
     if (mv.noCrystal) return; // (the U, U, K string: magic circles only)
     if (mf >= S - 2 && fade > 0) drawCrystal(x, y + (1 - rise) * 26, r * (0.55 + 0.45 * rise), fade, 0); // (it comes up out of the circle)
-  } else { const x = f.x + f.facing * mv.floorGlyph * s;
+  } else { const x = lyWallX(f.x + f.facing * mv.floorGlyph * s);
     if (mf >= S - 1 && fade > 0) drawCrystal(x, GROUND - 40 * rise, 16, fade, 0); }
 }
 function drawTriCircle(x, y, R, a, spin) { // a triangular magic circle: two rings, a triangle, runes at the corners
@@ -254,11 +256,11 @@ function lyraAim(f, o, mv) {
     const [x0, y0] = mv.aim0[key]; mv[key] = [clamp(dx, 30, Math.max(170, x0)), clamp(dy, y0 - 90, y0 + 90), ...p.slice(2)]; }
 }
 function lyraReach(f, o, maxD, minD) {
-  if (!(o.state === 'knock' && o.juggle)) return; // (no homing: her spells land at the spot they were made for, wherever the opponent is, even in the air — only someone caught in a juggle is found, at any distance)
+  if (!(o.state === 'knock' && o.juggle) && !(f.move && f.move.lyNear && o.state !== 'knock' && o.y <= 12)) return; // (U, J and ↓J on someone standing: the magic lands on them when they are close, never past its maximum) // (no homing: her spells land at the spot they were made for, wherever the opponent is, even in the air — only someone caught in a juggle is found, at any distance)
   if (o.state === 'knock') maxD = Math.max(maxD, 720); // (a juggle can be followed up at any distance: a rune seal far across the stage launches them out there, and her spells still reach)
   const airTarget = o.y > 12 && o.state !== 'down'; // (someone in the air — a jump attack, a dive, an overhead — is aimed at too: her normals work as anti-airs)
   if (f.move && f.move.lyFix && o.state !== 'knock' && !airTarget) return; // (U, J, I, K and the jabs of her strings don't home: only on someone in a juggle or bounce, or in the air)
-  const mv = f.move, s = f.ch.scale, ahead = (o.x - f.x) * f.facing / s, base = mv.psyFist ? mv.psyFist[0] : mv.floorGlyph != null ? mv.floorGlyph : mv.groundBurst;
+  const mv = f.move, s = f.ch.scale, ahead = (((typeof other === 'function' && other(f)) || o).x - f.x) * f.facing / s, base = mv.psyFist ? mv.psyFist[0] : mv.floorGlyph != null ? mv.floorGlyph : mv.groundBurst;
   if (base == null) return;
   const tF = airTarget ? Math.max(0, mv.startup + 2 - f.mf) : 0, oy = airTarget ? o.y + o.vy * tF - 0.5 * G * 0.62 * tF * tF : o.y; // (someone in the air: aimed where they will be when it lands)
   const gol = o.golem; let at = ahead + (airTarget ? (o.vx || 0) * tF * f.facing / s : 0); // (Hohen out of her range, his golem in it: the spell goes for the golem)

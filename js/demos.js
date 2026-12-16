@@ -5,10 +5,10 @@ const S = (key, when, inp) => ({ key, when, inp });
 // Kuro's, Tetsu's and Mei's sample combos are the frame data page's lists: js/spec-demos.js fills these (their old string combos are gone)
 const KURO_DEMOS = [], TETSU_DEMOS = [], BAO_DEMOS = [];
 const LYRA_DEMOS = [
-  { name: '1. Glyph Trip: one juggle', cpu: { min: 0, max: 105 }, tail: 'rune burst, rune chain, trinity burst', ax: 400, bx: 490,
+  { name: '1. Glyph Trip: one juggle', cpu: { min: 0, max: 105 }, tail: 'rune burst, rune chain, trinity burst', ax: 300, bx: 610,
     note: 'Up close, ↓ + K: a glyph opens under their feet and launches them. Rune burst, rune chain, trinity burst.',
     steps: [S('↓ + K', 'start', { btn: 'hk', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '1. Glyph Trip: two juggles', cpu: { min: 0, max: 105 }, tail: 'rune burst, Levitate, rune burst, rune chain, trinity burst', ax: 400, bx: 490,
+  { name: '1. Glyph Trip: two juggles', cpu: { min: 0, max: 105 }, tail: 'rune burst, Levitate, rune burst, rune chain, trinity burst', ax: 300, bx: 610,
     note: 'The glyph launches them, rune burst, then → → + J: Levitate lifts them a second time. Rune burst, rune chain, and K: Trinity Burst.',
     steps: [S('↓ + K', 'start', { btn: 'hk', down: true }), S('U', 'air', { btn: 'lp' }), S('→ → + J', 'cancel', { btn: 'lk', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '2. Psychic Lift: one juggle', cpu: { min: 180, max: 430 }, tail: 'rune burst, rune chain, trinity burst', ax: 250, bx: 600,
@@ -68,6 +68,9 @@ const LYRA_DEMOS = [
   { name: '14. Gravity Field orbs: Orb Burst', tail: 'gravity field, orb burst', ax: 250, bx: 520, aMeter: 100,
     note: 'P + K: the Gravity Field, and three orbs orbit her for 10 seconds. ← ← + U: Orb Burst fires a ray from each orb (from the staff tip alone without the power-up).',
     steps: [S('P + K', 'start', { btn: 'hp', sup: true }), S('← ← + U', 'start', { btn: 'lp', bb: true })] },
+  { name: '8. Staff Ram: launch', tail: 'staff ram, rune burst, rune chain, trinity burst', ax: 380, bx: 520,
+    note: '↓ + P + K (35% of the guard meter): the Desperate Staff Ram — armored from the first frame, her staff drives into them and launches them. Then rune burst, rune chain, trinity burst.',
+    steps: [S('↓ + P + K', 'start', { btn: 'hp', sup: true, down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '9. Gravity Field, then Psychic Lift', cpu: { min: 180, max: 430 }, tail: 'gravity field, psychic lift, rune burst, rune chain, trinity burst', ax: 250, bx: 600, aMeter: 100,
     note: 'P + K (1 bar): the staff goes up and a field of gravity spreads — for 10 seconds anyone inside it moves at about half speed. A hit during the long gathering cancels it. Then → → + J, U, U, K.',
     steps: [S('P + K', 'start', { btn: 'hp', sup: true }), S('→ → + J', 'start', { btn: 'lk', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
@@ -187,6 +190,7 @@ const JA_DEMO = {
   '12. Crystal Smash (in the air)': { n: '12. クリスタルスマッシュ（空中）', tail: 'クリスタルスマッシュ', note: 'ジャンプして空中で→→+I：杖で巨大な水晶を真下に叩きつける（ダウン、約105ダメージ、どの距離でも）。' },
   '13. Shard Smash (in the air)': { n: '13. シャードスマッシュ（空中）', tail: 'シャードスマッシュ', note: 'ジャンプして空中で←←+K：杖を回して振り下ろし、水晶の欠片の束を叩きつける（バウンド、約105ダメージ、どの距離でも）。' },
   '14. Gravity Field orbs: Orb Burst': { n: '14. 重力領域のオーブ：オーブ連射', tail: '重力領域、オーブ連射', note: 'P+K：重力領域が広がり、10秒間3つのオーブが周りを回る。←←+U：オーブ連射は各オーブから光線を放つ（パワーアップなしなら杖の先から1本）。' },
+  '8. Staff Ram: launch': { n: '8. 杖の捨て身突進：打ち上げ', tail: '杖の突進、魔紋、水晶、三角の爆発', note: '↓+P+K（ガードゲージ35%）：捨て身の杖突き。最初のフレームからアーマー付きで、杖で突き飛ばして打ち上げる。そのあとU、U、K。' },
   '9. Gravity Field, then Psychic Lift': { n: '9. 重力領域、そしてサイキックリフト', tail: '重力領域、サイキックリフト、魔紋、水晶、三角の爆発', note: 'P+K（1ゲージ）：杖を掲げて重力の領域が広がる。10秒間、中にいる相手は半分ほどの速さでしか動けない。長い溜めの間に攻撃を受けると中断される。そのあと→→+J、U、U、K。' },
   '10. Prism Barrage: Lv2': { n: '10. プリズムバラージ（Lv2）', tail: 'プリズムバラージ', note: '←←+P+K（2ゲージ）：杖を高く掲げ、6つの水晶が次々と降り注ぐ。最後の1発で倒れる。発動中は無敵。' },
   '11. Crystal Storm: Lv3': { n: '11. クリスタルストーム（Lv3）', tail: 'クリスタルストーム', note: '→→+P+K（3ゲージ）：杖を頭上で回し、四方から水晶が降り注ぎ、最後に巨大な水晶。発動中は無敵。' },
@@ -639,6 +643,7 @@ function comboStep(f, o, steps, st, out) {
   else if (s.when === 'airAny') go = f.state === 'jump' && !f.airAttacked && f.vy < 3; // any attack in the air, near the top of the jump
   else if (s.when === 'counterTell') go = free && o.state === 'attack' && o.move && ((o.pre > 0 && (o.move.preTotal - o.pre) >= 2) || (o.move.held && !o.move.fired && o.mf >= 2) || (o.move.aegis && o.mf >= 2 && o.mf < 14)); // they're doing their tell (or charging): hit them first
   else if (s.when === 'chain') go = f.state === 'attack' && f.move && f.move.chain && !f.chainQ && f.mf >= 2;
+  else if (s.when === 'ratPress') go = f.state === 'attack' && f.move && f.move.id === 'kuroParry' && f.mf >= 2 && f.mf <= 12; // (Kuro: U pressed during the Wool Decoy turns its counter into the Rat Barrage)
   else if (s.when === 'ratStop') go = f.state === 'attack' && f.move && f.move.id === 'vanishSlide' && !f.move.ratBranch && f.mf >= 22 && f.mf <= 28; // (Kuro's Rat Feint Sweep: after the dash has stopped, the J or K that picks the blow)
   else if (s.when === 'follow') go = f.state === 'attack' && f.move && f.move.follow && !f.followQ && f.mf >= f.move.follow.from;
   else if (s.when === 'stun' && o.state === 'stunned') { // dash in on a stunned opponent, then launch
@@ -663,7 +668,7 @@ function comboStep(f, o, steps, st, out) {
   } else if (s.when === 'link') { // after a move with lots of hitstun: act again as soon as he's free
     go = free && (o.state === 'hitstun' || o.state === 'stunned');
   } else if (s.when === 'cancel') {
-    go = f.state === 'attack' && f.move && !f.chainQ && f.hitConnected && f.mf > f.move.startup && !(f.key === 'salary' && s.inp.bb && !s.inp.sup && (s.inp.btn === 'hp' || s.inp.btn === 'hk') && !(o.state === 'knock' && o.juggle)); // after the queued hit has started and landed (Tanaka's call of the angel or the devil only while they are in the air in a juggle or a bounce — never on a guard or a plain hit)
+    go = f.state === 'attack' && f.move && !f.chainQ && f.hitConnected && f.mf > f.move.startup && !(f.key === 'ninja' && f.y > 0 && f.move.kSeq && (f.move.multi || 1) > 1 && f.hitCount < f.move.multi) /* (Kuro's air techniques: the cancel is pressed once every blow of the move has landed) */ && !(f.key === 'salary' && s.inp.bb && !s.inp.sup && (s.inp.btn === 'hp' || s.inp.btn === 'hk') && !(o.state === 'knock' && o.juggle)); // after the queued hit has started and landed (Tanaka's call of the angel or the devil only while they are in the air in a juggle or a bounce — never on a guard or a plain hit)
   } else if (s.when === 'ground' && o.state === 'down' && o.st > 6) {
     if (dist > 75 && free && !s.inp.far) { out.h = fwd; return out; } // (a leap doesn't need to walk in first)
     go = free;

@@ -68,7 +68,7 @@ const PUSH_HOLD = 40;
     const ex = a && a.pexch;
     if (ex) {
       if (ex.tgt !== o || game.frame - ex.t > PUSH_HOLD || ['knock', 'down', 'ko'].includes(o.state) || ['hitstun', 'knock', 'blockstun', 'stunned', 'down', 'gbreak', 'ko'].includes(a.state)) a.pexch = null;
-      else if (ex.ax != null && ex.n >= ex.lim - 1 && !(a.state === 'attack' && a.move && !a.move.normal)) { // (the first blows of an exchange — a designed string — close in as they always did; from the last one on, the walk-in and the step-in are held back. Techniques and supers are never) // (cancel what the attacker moved TOWARDS the opponent since the last frame while he is inside the built-up spacing)
+      else if (ex.ax != null && ex.n >= ex.lim - 1 && !(a.state === 'attack' && a.move && !a.move.normal) && !(typeof srApplies === 'function' && srApplies(a, o))) { // (1.7.14: a guarded multi-hit opener of Kagura's — three cuts count as three exchange hits — used the limit up before the finisher; her finisher closes in as a designed string does: js/string-reach.js) // (the first blows of an exchange — a designed string — close in as they always did; from the last one on, the walk-in and the step-in are held back. Techniques and supers are never) // (cancel what the attacker moved TOWARDS the opponent since the last frame while he is inside the built-up spacing)
         const dir = Math.sign(o.x - a.x) || a.facing, adv = (a.x - ex.ax) * dir, dist = Math.abs(o.x - a.x);
         if (adv > 0 && dist < ex.sep) a.x = clamp(a.x - dir * Math.min(adv, ex.sep - dist), WALL_L, WALL_R);
       }

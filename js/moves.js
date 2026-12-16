@@ -47,6 +47,8 @@ function normalMove(ch, kind, str, stance) {
 }
 // a steady-speed horizontal path: x0 toward tx at v px per frame, stopping when it gets there (1.7.10: the same speed whatever the distance)
 const lerpV = (x0, tx, frames, v) => x0 + Math.sign(tx - x0) * Math.min(Math.abs(tx - x0), v * frames);
+// Tetsu's three heavy charges used to take 34-48 frames to land from 300 px (the 'dash moves land by about frame 26-30' rule is built into the data-driven fighters only). From far away they now close the same distance faster; close up nothing changes.
+const TETSU_LEAP_N = 18, TETSU_CHARGE_V = 18, TETSU_CHARGE_T = 11, TETSU_LARIAT_T = 16;
 function normalMoveBase(ch, kind, str, stance) {
   const isK = kind === 'k', air = stance === 'j';
   const hb = NB[stance][kind][str].slice();
@@ -229,7 +231,7 @@ function specialMoveBase(id) {
       onStart(f) { f.invul = 6; },
       onFrame(f, o, mf) {
         f.vx = 0;
-        if (mf === 6) { f.hidden = true; f.invul = 10; puff(f.x, 60); sfx('vanish'); }
+        if (mf === 6) { puff(f.x, 60); sfx('vanish'); }
         if (mf === 14) {
           // reappear above the opponent, then drop through them and land behind
           const side = Math.sign(o.x - f.x) || f.facing;
@@ -300,28 +302,28 @@ function specialMoveBase(id) {
       // Rat Feint Sweep: he vanishes into a short dash that looks like Rising Fang (about 120 px, always stopping short of them), then STOPS — and decides. Nothing pressed: a pure feint (the dash does no damage).
       // J (within 10 frames of the stop): a low sweep, 8F later. K: a hop and an overhead heel, 14F later. Each is a medium blow; the dash itself is the tell.
       hitbox: null, dmg: 0, stun: 30, bstun: 10, push: 0, kd: true, kdVx: 4, kdVy: 6, launchVy: 13, type: 'mid', hitstop: 6, gdrain: 6,
-      poseFn(f, mf) { const mv = f.move; if (mv.ratBranch === 'ovh') return mf < mv.hitFrom - 4 ? POSES.crouch : mf <= mv.hitFrom + 2 ? POSES.axeW : mf <= mv.startup + mv.active ? POSES.axe : null; if (mv.ratBranch === 'low') return mf <= mv.startup + mv.active ? POSES.slideKick : null; return mf <= 4 ? POSES.crouch : null; },
+      poseFn(f, mf) { const mv = f.move; if (mv.ratBranch === 'ovh') return mf < mv.hitFrom - 4 ? POSES.crouch : mf <= mv.hitFrom + 2 ? POSES.axeW : mf <= mv.startup + mv.active ? POSES.axe : null; if (mv.ratBranch === 'low') return mf <= mv.startup + mv.active ? POSES.slideKick : null; return mf <= 6 ? POSES.crouch : null; },
       onFrame(f, o, mf) {
         const mv = f.move;
-        if (mf === 1) { mv.ratT0 = null; mv.ratBranch = null; mv.ratRev = false; mv.ratX0 = f.x; mv.startup = 30; mv.active = 0; mv.hitFrom = null; mv.hitbox = null; mv.recovery = 16; } // (the table's numbers are for the sweep: until J or K is pressed there is no blow at all)
-        if (mf <= 4) { f.vx = 0; return; } // (the wind-up: a crouch — the same silhouette as Rising Fang's)
-        if (mf === 5) { f.shadowRun = true; f.ratDir = Math.sign(o.x - f.x) || f.facing; f.facing = f.ratDir; puff(f.x, 20); sfx('vanish'); mv.ratT0 = game.frame; }
-        mv.runNow = mf >= 5 && mf <= 20 && !mv.ratBranch;
-        if (mf >= 5 && mf <= 20 && !mv.ratBranch) { // the feint dash: 14 px/frame for up to 219 px (a quarter of the stage), never closer than 80 px to them
+        if (mf === 1) { mv.ratT0 = null; mv.ratBranch = null; mv.ratRev = false; mv.ratX0 = f.x; mv.ratArr = 0; mv.startup = 30; mv.active = 0; mv.hitFrom = null; mv.hitbox = null; mv.recovery = 16; } // (the table's numbers are for the sweep: until J or K is pressed there is no blow at all)
+        if (mf <= 6) { f.vx = 0; return; } // (the wind-up: a crouch — the same silhouette as Rising Fang's)
+        if (mf === 7) { f.shadowRun = true; f.ratDir = Math.sign(o.x - f.x) || f.facing; f.facing = f.ratDir; puff(f.x, 20); sfx('vanish'); mv.ratT0 = game.frame; }
+        mv.runNow = mf >= 7 && mf < (mv.ratArr || 21) && !mv.ratBranch;
+        if (mf >= 7 && mf <= 20 && (!mv.ratArr || mf <= mv.ratArr) && !mv.ratBranch) { // the feint dash: 14 px/frame for up to 219 px (a quarter of the stage), never closer than 80 px to them
           const gap = Math.abs(o.x - f.x), step = Math.max(0, Math.min(KURO_DASH_V, gap - 80, KURO_CAP_Q - Math.abs(f.x - mv.ratX0)));
-          f.vx = 0; f.x = clamp(f.x + f.ratDir * step, WALL_L, WALL_R); f.invul = Math.max(f.invul || 0, 0);
+          if (step < 0.5 && mf >= 9 && !mv.ratArr) mv.ratArr = mf; /* (arrived or at the cap: the stop comes at once, he does not wait for the full 18F) */ f.vx = 0; f.x = clamp(f.x + f.ratDir * step, WALL_L, WALL_R); f.invul = Math.max(f.invul || 0, 0);
           if (mf % 2 === 0) dustAt(f.x, false);
         }
-        if (mf === 21) { f.shadowRun = false; f.vx = 0; }
-        if (mf >= 21 && !mv.ratBranch) { // the stop: J or K pressed from here on picks the blow (a button already held from the start doesn't count)
+        const stopF = mv.ratArr || 21; if (mf === stopF) { f.shadowRun = false; f.vx = 0; }
+        if (mf >= stopF && !mv.ratBranch) { // the stop: J or K pressed from here on picks the blow (a button already held from the start doesn't count)
           const pr = b => (f.btnEdge && f.btnEdge[b] > mv.ratT0) || (f.inp && f.inp.btn === b && game.frame > mv.ratT0), eJ = pr('lk'), eK = pr('hk'); // (a held-button edge, or the button an input source such as a sample or the CPU presses)
-          if (mf <= 30 && (eJ || eK)) {
-            if (eJ) { mv.ratBranch = 'low'; mv.hitFrom = mf + 8; mv.startup = mf + 8; mv.active = 10; mv.low = true; mv.high = false; mv.overhead = false; mv.height = 'low'; mv.hitbox = [0, 78, 0, 22]; mv.dmg = 40; mv.lastDmg = 40; mv.recovery = 18; }
-            else { mv.ratBranch = 'ovh'; mv.hitFrom = mf + 14; mv.startup = mf + 14; mv.active = 10; mv.low = false; mv.high = false; mv.overhead = true; mv.height = 'high'; mv.hitbox = [10, 70, 40, 110]; mv.dmg = 40; mv.lastDmg = 40; mv.recovery = 20; mv.ratHop = mf; }
+          if (mf <= 30 && (eJ || eK) || mf > 30) { // (1.7.14: nothing pressed by frame 30 = the low sweep anyway: the move always has a blow)
+            if (!eK) { mv.ratBranch = 'low'; mv.hitFrom = mf + 5; mv.startup = mf + 5; mv.active = 10; mv.low = true; mv.high = false; mv.overhead = false; mv.height = 'low'; mv.hitbox = [0, 78, 0, 22]; mv.dmg = 40; mv.lastDmg = 40; mv.recovery = 18; }
+            else { mv.ratBranch = 'ovh'; mv.hitFrom = mf + 10; mv.startup = mf + 10; mv.active = 10; mv.low = false; mv.high = false; mv.overhead = true; mv.height = 'high'; mv.hitbox = [10, 70, 40, 110]; mv.dmg = 40; mv.lastDmg = 40; mv.recovery = 20; mv.ratHop = mf; }
             mv.crouch = mv.ratBranch === 'low'; mv.ratP = mf; mv.label = mv.ratBranch === 'low' ? 'Rat Low Sweep' : 'Rat Heel Drop'; if (f.fd) f.fd.label = mv.label; sfx('slash');
-          } else if (mf > 30) { mv.ratBranch = 'none'; mv.startup = 30; mv.active = 0; mv.hitbox = null; f.mf = Math.max(f.mf, 30); }
+          }
         }
-        if (mv.ratBranch === 'ovh') { const e = (mf - mv.ratHop) / 14; f.y = e >= 0 && e <= 1 ? 34 * Math.sin(Math.PI * e) : 0; f.x = clamp(f.x + f.ratDir * (e > 0 && e < 1 ? 2.5 : 0), WALL_L, WALL_R); if (e > 1) f.y = 0; }
+        if (mv.ratBranch === 'ovh') { const e = (mf - mv.ratHop) / 10; f.y = e >= 0 && e <= 1 ? 34 * Math.sin(Math.PI * e) : 0; f.x = clamp(f.x + f.ratDir * (e > 0 && e < 1 ? 2.5 : 0), WALL_L, WALL_R); if (e > 1) f.y = 0; }
         if (mv.ratBranch === 'low' && mf >= mv.ratP + 4 && mf <= mv.startup + mv.active) { f.x = clamp(f.x + f.ratDir * 3, WALL_L, WALL_R); }
         if ((mv.ratBranch === 'low' || mv.ratBranch === 'ovh') && f.hitConnected) { f.vx = 0; if (mv.ratBranch === 'ovh') f.y = 0; }
         if (mf > mv.startup + mv.active) f.y = 0;
@@ -1101,7 +1103,7 @@ function specialMoveBase(id) {
       hitbox: [30,175,30,170], multi: 3, interval: 3, dmg: 18, lastDmg: 30, stun: 18, bstun: 10, push: 2, lastPush: 12, kd: true, kdVx: 10, kdVy: 6, type: 'mid', hitstop: 5, chip: true, gdrain: 8,
       onFrame(f, o, mf) { if (mf === 10) sfx('palm');
         const mv = f.move, k = mf - mv.startup; if (k < 0 || k > mv.active) return; // the fist flies out to them (as far as 230), then stays on them for the rest of its hits — its hitbox is the fist itself
-        if (k === 0) mv.fistTo = clamp((o.x - f.x) * f.facing / f.ch.scale, 55, 230);
+        if (k === 0) mv.fistTo = LY_FIST_TO; /* (1.7.14, owner: the same animation whatever the gap — the fist always flies out to the same spot, no homing) */
         mv.giantFist = [lerp(55, mv.fistTo, Math.min(1, k / 3)), ...mv.giantFist.slice(1)]; } };
     case 'orbBurst': return { id, label: 'Orb Burst', startup: 12, active: 12, recovery: 18, wind: 'psyCast', pose: 'psyBoth',
       onFrame(f, o, mf) { // every orb (or one from her hand, if she has none) fires a ray at them
@@ -1181,8 +1183,8 @@ function specialMoveBase(id) {
           const P = f.move.startup;
           if (mf < P) { f.y = 0; f.x = f.leap.x0; return; }
           if (mf === P && !f.hitConnected) {
-            const N = f.leap.n != null ? f.leap.n : (f.leap.n = clamp(Math.ceil(Math.abs(f.leap.tx - f.leap.x0) / 10), 12, 30)), t = f.leap.t = (f.leap.t || 0) + 1;
-            if (t <= N) { f.x = lerpV(f.leap.x0, f.leap.tx, t, 10); f.y = peak * Math.sin(Math.PI * t / N); f.mf = mf - 1; if (t === N) { f.y = 0; dustAt(f.x + f.facing * 30, true); cracks(f.x + f.facing * 40); parts.push({ type: 'ering', x: f.x + f.facing * 40, y: GROUND, r: 8, vr: 7, life: 14, max: 14, col: '125,235,255' }); game.shake = Math.max(game.shake, 5); sfx('land'); } return; }
+            const N = f.leap.n != null ? f.leap.n : (f.leap.n = clamp(Math.ceil(Math.abs(f.leap.tx - f.leap.x0) / 10), 12, TETSU_LEAP_N)), t = f.leap.t = (f.leap.t || 0) + 1; // (1.7.14: from far away the leap is faster, not longer: at most TETSU_LEAP_N frames, so it lands by about frame 32 from 300 px instead of 39; the distance is the same)
+            if (t <= N) { f.x = lerpV(f.leap.x0, f.leap.tx, t, Math.max(10, Math.abs(f.leap.tx - f.leap.x0) / N)); f.y = peak * Math.sin(Math.PI * t / N); f.mf = mf - 1; if (t === N) { f.y = 0; dustAt(f.x + f.facing * 30, true); cracks(f.x + f.facing * 40); parts.push({ type: 'ering', x: f.x + f.facing * 40, y: GROUND, r: 8, vr: 7, life: 14, max: 14, col: '125,235,255' }); game.shake = Math.max(game.shake, 5); sfx('land'); } return; }
           }
           if (f.y > 0) { f.y = Math.max(0, f.y - 25); if (f.y === 0) { dustAt(f.x + f.facing * 30, true); game.shake = Math.max(game.shake, 4); sfx('land'); } }
           return;
@@ -1204,7 +1206,8 @@ function specialMoveBase(id) {
     case 'shoulder': return { id, label: 'Shoulder Charge', pre: 6, startup: 12, active: 8, recovery: 22, wind: 'crouch', pose: 'shoulder', selfMove: true, speedFx: true, bodyHurt: true,
       hitFrom: 3, // (the shoulder is dangerous from the moment he starts charging, not only at the end of it)
       hitbox: [10,105,40,120], dmg: 70, stun: 20, bstun: 12, push: 3, kd: true, kdVx: 10, kdVy: 6, type: 'mid', hitstop: 12, gdrain: 14, // (reach extended well past his own hurtbox's leading edge during the charge — it shouldn't be possible for him to be more exposed than his own shoulder is threatening)
-      onFrame(f, o, mf) { if (true) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * 10; f.mf = mf - 1; return; } f.vx *= 0.6; return; } if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (1.7.11: stance first, then the charge runs in the active frames — the clock waits until it reaches them) // (charges in from about a third of the screen)
+      onFrame(f, o, mf) { if (true) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * Math.max(10, Math.min(TETSU_CHARGE_V, Math.min(MOVE_TRAVEL, Math.abs(o.x - f.x) - 52) / TETSU_CHARGE_T)); f.mf = mf - 1; return; } // (1.7.14: the charge is faster from far away so the shoulder lands by about frame 29 from 300 px instead of 34; the 180 px travel cap and the close-range timing are unchanged)
+ f.vx *= 0.6; return; } if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (1.7.11: stance first, then the charge runs in the active frames — the clock waits until it reaches them) // (charges in from about a third of the screen)
     case 'qiOrb': return { id, label: 'Qi Orb', pre: 12, startup: 14, active: 2, recovery: 18, wind: 'blastW', pose: 'blast', proj: 'orb', limit: 1, aura: true,
       onFrame(f, o, mf) { if (mf === 14) spawnQiOrb(f); } };
     case 'qiParry': return { id, label: 'Qi Parry', startup: 7, active: 22, recovery: 20, wind: 'charge', pose: 'parryStance', parry: true, aura: true, fx: 'ward',
@@ -1228,7 +1231,7 @@ function specialMoveBase(id) {
         if (mf <= 6) { f.vx = -f.facing * 3; f.y = 0; } else if (mf <= 8) f.vx = 0;
         const end = f.key === 'brawler' ? f.move.startup + f.move.active : 32, reach = f.key === 'brawler' ? 320 : 230; // (Tetsu's spins further and longer)
         if (mf === 8) { f.tor = { x0: f.x, tx: clamp(f.x + f.facing * Math.min(reach, Math.max(70, Math.abs(o.x - f.x) - 10)), WALL_L, WALL_R) }; sfx('slash'); }
-        if (mf > 8 && mf <= end) { const e = (mf - 8) / (end - 8); f.vx = 0; f.x = lerpV(f.tor.x0, f.tor.tx, mf - 8, 11); f.y = 85 * Math.sin(Math.PI * e); }
+        if (mf > 8 && mf <= end) { const e = (mf - 8) / (end - 8); f.vx = 0; f.x = lerpV(f.tor.x0, f.tor.tx, mf - 8, f.key === 'brawler' ? Math.max(11, Math.abs(f.tor.tx - f.tor.x0) / TETSU_LARIAT_T) : 11); f.y = 85 * Math.sin(Math.PI * e); }
         if (mf === end) { f.y = 0; dustAt(f.x, false); }
       } };
     // Tetsu's juggle versions (used automatically while the opponent is launched)

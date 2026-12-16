@@ -34,7 +34,7 @@ function specSeqDef(r, t, extra) {
   const hits = specHits(r, t), last = r.hits[r.hits.length - 1], e = specEff(last.ht), [, far] = specSu(r.hits[0].su);
   return { label: r.nm || r.hits[0].l, go: t.go || 'none', air: t.air, travel: t.travel != null ? t.travel : (r.hits[0].tr || 0), goPose: t.goPose, rec: NUM(last.rc) != null ? last.rc : 22,
     blk: NUM(last.g), hit: e.hit, eff: e.launch ? 'launch' : e.bounce ? 'bounce' : e.kd ? 'kd' : null, splat: e.splat, cx: last.cx || null, p: 'tech', hits,
-    suFar: far ? [hits[0].su, far] : null, backFrac: t.backFrac, backSpd: t.backSpd, dsp: t.dsp, inv: t.inv, armor: t.armor, plainMid: t.plainMid, pagePoses: !!t.pagePoses, glide: t.glide, glideFrom: t.glideFrom, glideN: t.glideN, stayHigh: t.stayHigh, dropX: t.dropX, dropHome: t.dropHome, dropV: t.dropV, climb: t.climb, climbFrom: t.climbFrom, climbN: t.climbN, cross: t.cross, settle: t.settle, ...extra };
+    suFar: far ? [hits[0].su, far] : null, backFrac: t.backFrac, backSpd: t.backSpd, dsp: t.dsp, inv: t.inv, armor: t.armor, plainMid: t.plainMid, tele: t.tele, pagePoses: !!t.pagePoses, glide: t.glide, glideFrom: t.glideFrom, glideN: t.glideN, stayHigh: t.stayHigh, dropX: t.dropX, dropHome: t.dropHome, dropV: t.dropV, climb: t.climb, climbFrom: t.climbFrom, climbN: t.climbN, cross: t.cross, settle: t.settle, ...extra };
 }
 // the page's super animations: where each hit is struck from, measured from the first hit (px forward). Kuro's and Mei's (SEQ), Tetsu's own (SEQT)
 const SUPER_DX = (() => { const K = { 'Punch + Kick': [0, 8, 4], '← ← + Punch + Kick': [0, 30, 50, 58, 62], '(in air) ← ← + Punch + Kick': [0, 26, 40, 50],
@@ -173,7 +173,7 @@ function kuroNormal(mv, S) {
   if (id === 'kPass') mv.hitbox = [35, 75, 90, 125]; // (the page's 93–133 px from where he started: 35–75 px from where he comes out, 168 px on, facing back)
   if (id === 'kFlip') { Object.assign(mv, { bounce: true, launch: true, kd: false, manualY: true, noPush: false, selfMove: true });
     mv.onFrame = (f, o, mf) => { const S0 = mv.startup; if (mf === 1) { f.kFx0 = f.x; f.kFgo = Math.max(0, Math.min(e.st, Math.abs(o.x - f.x) - 44)); sfx('swing'); } // (a forward somersault: 40 px on, about 75 px up, the heel coming down as he lands)
-      const k = clamp(mf / Math.max(1, S0), 0, 1); f.vx = 0; f.x = clamp(f.kFx0 + f.facing * f.kFgo * ease(k), WALL_L, WALL_R); f.y = mf <= S0 ? 75 * Math.sin(Math.PI * k) : 0; if (mf === S0 + 1) { dustAt(f.x + f.facing * 30, true); sfx('hitH'); } };
+      if (o.state === 'blockstun' && mf <= S0) f.kFgo = Math.max(f.kFgo, clamp(Math.abs(o.x - f.kFx0) - 58, 0, 130)); /* (1.7.14: a guarded opponent slid away from the first kick: the somersault follows him, at most 130 px, so the string reaches on guard) */ const k = clamp(mf / Math.max(1, S0), 0, 1); f.vx = 0; f.x = clamp(f.kFx0 + f.facing * f.kFgo * ease(k), WALL_L, WALL_R); f.y = mf <= S0 ? 75 * Math.sin(Math.PI * k) : 0; if (mf === S0 + 1) { dustAt(f.x + f.facing * 30, true); sfx('hitH'); } };
     mv.poseFn = (f, mf) => { const S0 = mv.startup; if (mf > S0 + mv.active) return null; return mf <= S0 ? lerpPose(POSES.tuck || POSES.jump, POSES.kFlipHeel, ease(clamp(mf / S0, 0, 1))) : POSES.kFlipHeel; }; }
   return mv;
 }; }
@@ -254,6 +254,7 @@ function kuroSeqFrame(f, o, mf, mv) {
     if (d.go === 'vanish') { f.hidden = mf >= 3 && mf < S0 - 3; if (mf === S0 - 3) puff(f.x, 40); }
     if (d.go === 'leap' && !holdLeap) { const up = S0 - 10; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.min(toGo, TECH_DASH((d.travel || 280) / Math.max(1, up)))); } else if (mf > S0 - 6) f.y = Math.max(0, f.y - 30); }
     if (d.go === 'bat') { const up = S0 - 8; f.hidden = mf >= 3 && mf < S0 - 5; if (mf <= up) { f.y = 150 * Math.sin(Math.PI / 2 * mf / up); step(Math.min(toGo, TECH_DASH((d.travel || 280) / Math.max(1, up)))); } else if (mf === S0 - 5) puff(f.x, 140); else if (mf > S0 - 4) f.y = Math.max(0, f.y - 30); }
+    if (d.go === 'air' && d.tele) { /* (1.7.14 Kuro's air teleport: he vanishes, then reappears 70 px in front of them (never more than 176 px from where he started) and the blow comes down) */ f.vx = 0; if (mf === 2) { f.hidden = true; f.invul = Math.max(f.invul || 0, S0 - 3); puff(f.x, f.y + 60); sfx('vanish'); } if (mf === S0 - 2) { const nd = Math.sign(o.x - f.x) || dir; f.x = clamp(clamp(o.x - nd * 60, f.kX0 - 176, f.kX0 + 176), WALL_L, WALL_R); f.kDir = nd; f.facing = nd; f.hidden = false; mv.kSwoopD = 0; puff(f.x, f.y + 60); } }
     if (d.go === 'air') { const comes = (d.air === 'swoop' || d.air === 'dive' || d.air === 'flip' || d.air === 'whirl') && o.y <= 12 && o.state !== 'knock' && !(d.stayHigh && f.y > d.stayHigh); /* (down on someone on the floor; after one in the air the blow stays up with them) */ // (a dive comes down steadily from its first frames to the end of the blow — never hangs and then drops through the floor in two frames)
       if (comes && mf >= 2) f.y = Math.max(0, f.y - f.y / Math.max(1, S0 + H[0].act - 1 - mf));
       if (d.air === 'flip' || d.air === 'whirl') step(2);

@@ -39,7 +39,7 @@ const F171 = (() => {
     paladin: { // Aldric
       'sp.fP': { su: 16, rec: 16, blk: -14 }, 'sp.fPH': { blk: -18 }, 'sp.fK': { su: 24, rec: 18, blk: -18 } },
     kappa: {
-      'sp.fPH': { su: 14, rec: 16, blk: -16 }, 'sp.fP': { su: 14, rec: 14, blk: -14 }, 'sp.bPH': { su: 18, rec: 16, blk: -12 }, 'sp.fK': { su: 20, rec: 14, blk: -16 } },
+      'sp.fPH': { su: 14, rec: 29, blk: -27 }, 'sp.fP': { su: 14, rec: 14, blk: -14 }, 'sp.bPH': { su: 18, rec: 16, blk: -12 }, 'sp.fK': { su: 20, rec: 14, blk: -16 } },
     gunman: {  // Jesse
       'sp.bK': { su: 16, rec: 14, blk: -14, air: true }, 'sp.fPH': { su: 12, rec: 18, blk: -18 }, 'bf.hp': { su: 14, rec: 10, blk: -10 }, 'sp.fKH': { su: 14, rec: 10, blk: -10 } },
     salary: {  // Tanaka
@@ -49,7 +49,7 @@ const F171 = (() => {
   //      heavy projectile 18/0/0 +12) and that fighter's own style (Jesse's guns 10–14, Mei's staff 10–14, Lyra's beams 16). Nothing launches from a guard plus: every melee technique ends −8 … −20. Parries and stances keep what they have.
   const T2 = {
     brawler: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 14, rec: 16, blk: -14 }, 'sp.bK': { su: 16, rec: 16, blk: -14 }, 'sp.bKH': { su: 20, rec: 18 } },
-    kappa: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fKH': { su: 22, rec: 14, blk: -14 }, 'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
+    kappa: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fKH': { su: 16, rec: 14, blk: -14 }, 'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
     salary: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 18, rec: 16, blk: -16 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 }, 'bf.hk': { su: 20, rec: 20 } },
     alchemist: { 'sp.fK': { su: 12, rec: 14, blk: -14 }, 'sp.fKH': { su: 18, rec: 14, blk: -12 }, 'sp.fP': { su: 16, rec: 18, blk: -14 }, 'sp.fPH': { su: 16, rec: 16, blk: -16 }, 'sp.bKH': { su: 24, rec: 16, blk: -14 },
       'sp.bP': { su: 14, rec: 16, blk: -12 }, 'sp.bPH': { su: 16, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 10, blk: -10 }, 'bf.hk': { su: 24, rec: 16, blk: -14 }, 'bf.hp': { su: 22, rec: 18, blk: -16 }, 'bf.lk': { su: 14, rec: 16, blk: -14 } },
@@ -100,14 +100,15 @@ const F171 = (() => {
   // an I or K step is at least −10 (I) / −12 (K) and 2 more for every hit it comes later. Recovery grows by the same amount, so a miss is punished the same way
   const lightMinus = n => n <= 2 ? -6 : n === 3 ? -8 : n === 4 ? -10 : -12, heavyMinus = (n, kind) => Math.max(-20, (kind === 'p' ? -10 : -12) - 2 * Math.max(0, n - 2));
   const HO_STR = { aU2: ['p', 0], aJ2: ['k', 0], aHam: ['p', 1], aGrab: ['p', 1], aUp: ['p', 1], aVol: ['k', 1], aJF: ['k', 1] }; // (Hohen's steps carry no button of their own: the golem's blows count as I, the stones as K)
-  const STR_QUICK = 2;
+  const STR_QUICK = 0; // (1.7.18: the next hit of a string no longer starts early: it plays its own start-up, after the whole previous hit)
+  const STR_FINAL = -16; // (1.7.18, owner: the last hit of a string leaves -16 on guard (more for the longest strings), whatever the string; hits before it keep their own minus)
   const KF_SU = { kfBoar: 6, kfSnake: 7, kfRat: 6, kfDog: 7, kfBull: 6 }; // (Kuro's technique follow-ups: 6-7F start-up, whenever they are pressed)
   const stringTarget = (f, mv0, k) => { const o = stringTarget0(f, mv0, k), id = mv0.strKey || mv0.id; if (o && k === 'ninja' && KF_SU[id]) o.su = KF_SU[id]; return o; };
   const stringTarget0 = (f, mv0, k) => {
     const ho = k === 'alchemist' && HO_STR[mv0.strKey || mv0.id]; const mv = ho ? Object.assign(Object.create(mv0), { kind: ho[0], str: ho[1] }) : mv0;
     const cmd = (mv.low || mv.stance === 'c' || (typeof heightOfLabel === 'function' && heightOfLabel(k, mv.label) === 'low' || /Sweep|Trip/.test(mv.label || '')) ? 'd' : '') + NK[mv.kind + mv.str], r = N0[cmd]; if (!r || r.su[k] == null) return null;
     const n = (mv.chainDepth || 1) + 1, adj = STR_ADJ[k + '.' + mv.strKey] || {}, rowBlk = r.blk[k], rowRec = r.rec[k];
-    const blk = Math.min(rowBlk, mv.str === 0 ? lightMinus(n) : heavyMinus(n, mv.kind)) + (adj.blk || 0), rec = rowRec + Math.max(0, Math.abs(blk) - Math.abs(rowBlk)); // (a step that is already more minus than this keeps its row)
+    const last = !mv.chain || !Object.keys(mv.chain).length || mv.str === 1 || n >= 3 /* (a heavy step, or the 3rd hit on, is where a string normally ends) */, blk = Math.min(rowBlk, mv.str === 0 ? lightMinus(n) : heavyMinus(n, mv.kind), last ? STR_FINAL : 0) + (adj.blk || 0), rec = rowRec + Math.max(0, Math.abs(blk) - Math.abs(rowBlk)); // (a step that is already more minus than this keeps its row)
     if (mv.str === 0 && !mv.launch && !mv.kd && !mv.bounce) return { cmd, su: Math.max(4, r.su[k] - STR_QUICK), rec, hit: r.hit[k], ctr: r.ctr[k], blk, plain: false, nopush: !!NOPUSH[cmd], str: true };
     const cur = (f.pre || 0) + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, o = { cmd, str: true, rec, blk };
     o.su = Math.max(8, Math.min(cur, 18) - STR_QUICK); return o; }; // (1.7.11: the next step of a string starts 2 frames sooner)
@@ -153,7 +154,7 @@ const F171 = (() => {
       if (mf === 1) m.farStart = Math.abs(o.x - f.x) >= 302.4; // (1.7.27: the −12 is decided by the gap at the input: 300 px; the first frame steps him back 5 px, hence 302.4)
       if (m.tx0 == null) { m.tx0 = f.x; m.tdir = Math.sign(o.x - f.x) || f.facing; m.tD = m.chainN ? 0 : Math.max(0, Math.min(88, Math.abs(o.x - f.x) - 90)); /* (a Beast Chain link comes out of a fight already on top of them: no run-in) */ m.tDone = 0; }
       m.tDone = Math.max(0, (f.x - m.tx0) * m.tdir); m.runNow = false; if (mf <= 5 && m.tDone < m.tD - 0.5 && (m.tHold = (m.tHold || 0) + 1) < 40) { m.runNow = true; const v = Math.min(14, m.tD - m.tDone); f.x = clamp(f.x + m.tdir * v, WALL_L, WALL_R); if (mf >= 5) f.mf = 4; } // (1.7.34: the same run as Ox Stampede — 14 px/F, up to a fifth of the stage; the clock waits at frame 4 until he has run it, then he vanishes)
-      if (mf === 6) { f.hidden = true; f.invul = 10; puff(f.x, 60); sfx('vanish'); }
+      if (mf === 6) { puff(f.x, 60); sfx('vanish'); } /* (1.7.14 owner: the run-in is ARMORED, not invincible: he stays visible and hittable until he reappears above them) */
       if (mf === 10) { const side = Math.sign(o.x - f.x) || f.facing, up = o.y > 30 || (o.state === 'knock' && o.juggle); f.move.limbUp = up ? 18 : 6;
         if (f.key === 'ninja' && f.move.f171t && f.move.f171t.blk != null) f.move.blockAdv = f.move.advBlock = f.move.farStart ? -12 : f.move.f171t.blk; // (1.7.21: a long-range read is paid better: −12 on guard from 300 px or more, −19 closer)
         f.tele = up ? { x1: clamp(o.x - side * 30, WALL_L, WALL_R), x2: clamp(o.x + side * 55, WALL_L, WALL_R), h: CEILING - 20 } : { x1: clamp(o.x - side * 105, WALL_L, WALL_R), x2: clamp(o.x - side * 25, WALL_L, WALL_R), h: 235 };

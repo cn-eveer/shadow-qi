@@ -5,36 +5,37 @@
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card brawler" data-tab="brawler" data-lang="en">
       <h2>TETSU<span>Qi Brawler</span></h2>
-      <p class="blurb">A Bajiquan qi master: every strike stamps down into a wide horse stance. Strong, plus-on-guard normals, armored charges (Qi Drive Palm, Shoulder Charge, Cyclone Lariat), qi blasts from afar and an armored Rising Fist against jump-ins.</p>
+      <p class="blurb">A Bajiquan qi master: every strike stamps down into a wide horse stance. Strong, plus-on-guard normals, armored charges (Qi Drive Palm, Shoulder Charge), an invincible Cyclone Lariat in the air, and qi blasts from afar.</p>
+      <p class="note"><b>Armor (v1.7.14).</b> Qi Drive Palm and Shoulder Charge have armor from frame 6 to the end of their active frames: each absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Qi Jab<small>High. 7F · ±0 guarded · +10 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Quick Kick<small>High. 8F · ±0 guarded · +7 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Qi Palm<small>High. 15F · −3 guarded · +18 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Axe Kick<small>Mid. 22F · −4 guarded · +20 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Low Jab<small>Low. 7F · ±0 guarded · +8 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Low Kick<small>Low. 8F · ±0 guarded · +7 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Fist<small>High. 10F · −22 guarded · launches. Armor from the first frame through the hit (not against strong blows, except air attacks and overheads).</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Qi Sweep<small>Low. 14F · −10 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>Air Jab<small>Overhead. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
-          <tr><td>Air Kick<small>Overhead. 9F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
-          <tr><td>Air Palm<small>Overhead. 12F · +5 guarded · +12 on hit. Horizontal, for air-to-air.</small></td><td class="cmd">I in the air</td></tr>
-          <tr><td>Axe Drop<small>Overhead. 15F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
+          <tr><td>Qi Jab<small>High. 6F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Quick Kick<small>High. 5F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Qi Palm<small>High. 9F · −12 guarded · +3 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Axe Kick<small>Mid. 7F · −8 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Low Jab<small>Low. 7F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Low Kick<small>Low. 8F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Rising Fist<span class="tg aa">Anti-air</span><small>High. 11F · −16 guarded · launches. No armor.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Qi Sweep<small>Low. 7F · −16 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Air Jab<small>Mid. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
+          <tr><td>Air Kick<small>Mid. 9F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
+          <tr><td>Air Palm<small>Mid. 12F · +5 guarded · +12 on hit. Horizontal, for air-to-air.</small></td><td class="cmd">I in the air</td></tr>
+          <tr><td>Axe Drop<small>Mid. 15F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>Meteor Kick<small>Mid. 10F · −5 guarded · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
           <tr><td>Falling Qi Hammer<small>Mid · 2 hits. 11F · −8 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Cyclone Air Kick<small>Mid · 2 hits. 15F · −5 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr><td>Qi Blast<small>Mid. 20F · travels 403 px · +2 guarded · +12 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Meteor Fist<span class="tg ovh">Overhead</span><small>Overhead · 2 hits. 20F · +2 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Qi Drive Palm<small>Mid. A downward hand chop (手刀). 22F · +5 guarded · +14 on hit. Armor 6–21F (absorbs one hit). Press ↓ at any time before it hits to cancel it: he stops where he is and recovers quickly.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Qi Scoop<small>Low. 18F · −21 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Shoulder Charge<small>Mid · 2 hits. 22–40F · +6 guarded · knocks them down. Armor 6–21F (absorbs one hit).</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Qi Blast<small>High. 15F up close (38F from 300 px away) · travels 403 px · −5 guarded (+4 from far away) · +4 on hit (+20 from far away).</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>Meteor Fist<span class="tg ovh">Mid</span><small>Mid · 2 hits. 26F up close (32F from 300 px away) · −12 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Qi Drive Palm<span class="tg arm">Armor</span><span class="tg can">Cancel</span><small>High. A downward hand chop (手刀). 14F · −19 guarded · +14 on hit. Armor 6–29F (absorbs one hit). CANCEL: press ↓ at any time — before it hits, and after it hit or was guarded (a tap during the hit pause counts). He is free at once and guards on his own for the frames that were left; the armor runs on for the frames it would still have had.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Qi Scoop<small>Low. 14F · −8 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Shoulder Charge<span class="tg arm">Armor</span><span class="tg can">Cancel</span><small>High · 2 hits. 14F up close (22F from 200 px, 29F from 300 px away) · −19 guarded · knocks them down. Armor 6–29F (absorbs one hit). CANCEL: press ↓ from the 2nd frame on — before it hits, and after it hit or was guarded — and the charge stops: the rest of its active and recovery frames are skipped, he can move at once, and he guards on his own for as many frames as were left (at most 60).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Push Parry<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (qi palm counter, elbow counter, throw counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Qi Wave<small>Mid. 26F · travels 350 px · +6 guarded · stuns. One big, slow ball.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Earth Stomp<small>Low. 14F · ±0 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Cyclone Lariat<span class="tg aa">Anti-air</span><small>Mid · 2 hits. 25F · −4 guarded · knocks them down. Armor 4–24F (absorbs one hit). Anti-air: it has armor against jump attacks and overheads, so it wins against them.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Qi Wave<small>Mid. 16F up close (54F from 300 px away) · travels 350 px · −5 guarded (+4 from far away) · stuns. One big, slow ball.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Earth Stomp<small>Low. 15F · −19 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Cyclone Lariat<span class="tg aa">Anti-air</span><span class="tg inv">Invincible</span><small>Mid · 2 hits. 20F up close (34F from 200 px or more away) · −23 guarded · knocks them down. Invincible while he is in the air (frames 10–33, no damage at all); no armor (it is a mid). Anti-air: it has armor against jump attacks and mids from above, so it wins against them. Anti-air blows (Lyra's Spirit Fist, Jesse's Backflip Shot and Sky Shot ...) still hit him.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Super Saiyan (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. For 10 seconds his attacks hit ×1.5 and every one has armor, even against strong blows, through its recovery's first 10 frames; he takes only 60% of what lands. Grabs still go through.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 15–17 from any range up to ~280 px, launches (59 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Qi Barrage (2 bars)<small>5 hits. 6F · −20 guarded · knockdown (a wall splat near a wall). Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Meteor Qi Dive (air) (2 bars)<small>4 hits. 6F · −18 guarded · knockdown. Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
@@ -45,16 +46,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is still coming out (pressed after it, it’s a separate attack). On hit they always connect; guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Qi Upper<small>Qi Jab, Rising Upper. High. 8F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>Axe Combo<small>Axe Kick, Crescent Heel. Mid, Mid. 18F · −5 guarded · knocks them down.</small></td><td class="cmd">K, K</td></tr>
-          <tr><td>Twin Jab Stamp<small>Qi Jab, Twin Qi Jab, Stamping Kick. High, Mid. 7F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
-          <tr><td>Twin Quick Kick<small>Quick Kick, Quick Kick 2. High. 8F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>Quick Heel Smash<small>Quick Kick, Heel Smash. High, Mid. 8F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Quick Chain Kick<small>Quick Kick, Quick Kick 2, Heel Smash. High, Mid. 8F · −14 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>Twin Jab Palm<small>Qi Jab, Twin Qi Jab, Qi Palm Thrust. High, Mid. 7F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>Twin Jab Upper<small>Qi Jab, Twin Qi Jab, Rising Upper. High. 7F · −12 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>Kick-Palm Burst<small>Quick Kick, Kick-Palm Burst. High. 8F · −4 guarded · knockdown.</small></td><td class="cmd">J, I</td></tr>
-          <tr><td>Iron Elbow<small>Qi Palm, Iron Elbow. High, Mid. 15F · −6 guarded · knockdown (a wall splat near a wall).</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>Qi Upper<small>Qi Jab, Rising Upper. High. 6F · −16 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Axe Combo<small>Axe Kick, Crescent Heel. Mid, Mid. 7F · −16 guarded · knocks them down.</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>Twin Jab Stamp<small>Qi Jab, Twin Qi Jab, Stamping Kick. High, High. 6F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>Twin Quick Kick<small>Quick Kick, Quick Kick 2. High. 5F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
+          <tr><td>Quick Heel Smash<small>Quick Kick, Heel Smash. High, High. 5F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>Quick Chain Kick<small>Quick Kick, Quick Kick 2, Heel Smash. High, High. 5F · −16 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Twin Jab Palm<small>Qi Jab, Twin Qi Jab, Qi Palm Thrust. High, High. 6F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>Twin Jab Upper<small>Qi Jab, Twin Qi Jab, Rising Upper. High. 6F · −16 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>Kick-Palm Burst<small>Quick Kick, Kick-Palm Burst. High. 5F · −16 guarded · knockdown.</small></td><td class="cmd">J, I</td></tr>
+          <tr><td>Iron Elbow<small>Qi Palm, Iron Elbow. High, High. 9F · −16 guarded · knockdown (a wall splat near a wall).</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars and can be cancelled into from any normal or technique that hits.</p>
@@ -67,35 +68,36 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card brawler" data-tab="brawler" data-lang="ja" hidden>
       <h2>テツ<span>気の拳士</span></h2>
       <p class="blurb">八極拳の気功使い。震脚で踏み込んで打つ。ガードされても有利な通常技、アーマー付きの突進（気功ドライブ掌・鉄山靠・旋風ラリアット）、遠くからの気弾、飛び込みにはアーマー付きの昇拳。</p>
+      <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Qi Drive PalmとShoulder Chargeは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>気の突き<small>上段。7F・ガード±0・ヒット+10。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>速蹴り<small>上段。8F・ガード±0・ヒット+7。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>気掌<small>上段。15F・ガード−3・ヒット+18。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>踵落とし<small>中段。22F・ガード−4・ヒット+20。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>下段突き<small>下段。7F・ガード±0・ヒット+8。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>下段蹴り<small>下段。8F・ガード±0・ヒット+7。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>昇拳<small>上段。10F・ガード−22・ヒット：打ち上げ。 1フレ目から当たるまでアーマー（強い攻撃では止まるが、空中攻撃と頭上段では止まらない）。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>気払い<small>下段。14F・ガード−10・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>空中弱パンチ<small>頭上段。8F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で U</td></tr>
-          <tr><td>空中弱キック<small>頭上段。9F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>
-          <tr><td>空中掌<small>頭上段。12F・ガード+5・ヒット+12。 横に振る対空・空対空。</small></td><td class="cmd">空中で I</td></tr>
-          <tr><td>空中踵落とし<small>頭上段。15F・ガード+6・ヒット+14。</small></td><td class="cmd">空中で K</td></tr>
+          <tr><td>気の突き<small>上段。6F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>速蹴り<small>上段。5F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>気掌<small>上段。9F・ガード−12・ヒット+3。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>踵落とし<small>中段。7F・ガード−8・ヒット+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>下段突き<small>下段。7F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>下段蹴り<small>下段。8F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>昇拳<span class="tg aa">対空</span><small>上段。11F・ガード−16・ヒット：打ち上げ。 アーマーなし。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>気払い<small>下段。7F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>空中弱パンチ<small>中段。8F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で U</td></tr>
+          <tr><td>空中弱キック<small>中段。9F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>
+          <tr><td>空中掌<small>中段。12F・ガード+5・ヒット+12。 横に振る対空・空対空。</small></td><td class="cmd">空中で I</td></tr>
+          <tr><td>空中踵落とし<small>中段。15F・ガード+6・ヒット+14。</small></td><td class="cmd">空中で K</td></tr>
           <tr><td>流星蹴り<small>中段。10F・ガード−5・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
           <tr><td>落気槌<small>中段・2ヒット。11F・ガード−8・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
           <tr><td>空中旋風脚<small>中段・2ヒット。15F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
-          <tr><td>気弾<small>中段。20F・飛距離403px・ガード+2・ヒット+12。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>流星拳<span class="tg ovh">頭上段</span><small>頭上段・2ヒット。20F・ガード+2・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>気功ドライブ掌<small>中段。振り下ろす手刀。22F・ガード+5・ヒット+14。 6〜21Fアーマー（1発耐える）。当たる前ならいつでも↓でキャンセルでき、その場で止まって素早く構えに戻る。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>気の掬い<small>下段。18F・ガード−21・ヒット：ダウン。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>鉄山靠<small>中段・2ヒット。22–40F・ガード+6・ヒット：ダウン。 6〜21Fアーマー（1発耐える）。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>押し受け<small>4F目から29F間の当て身。上段・中段・下段を取り、取るとガード不能の3連撃（気掌返し・肘返し・投げ返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>気功波<small>中段。26F・飛距離350px・ガード+6・ヒット：気絶。 大きく遅い一発。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>大地踏み<small>下段。14F・ガード±0・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>旋風ラリアット<span class="tg aa">対空</span><small>中段・2ヒット。25F・ガード−4・ヒット：ダウン。 4〜24Fアーマー（1発耐える）。 対空：空中攻撃と頭上段にアーマーで勝つ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>気弾<small>上段。近くで15F（300px離れると38F）・飛距離403px・ガード−5（遠くからは+4）・ヒット+4（遠くからは+20）。</small></td><td class="cmd">← → + U</td></tr>
+          <tr><td>流星拳<span class="tg ovh">中段</span><small>中段・2ヒット。近くで26F（300px離れると32F）・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>気功ドライブ掌<span class="tg arm">アーマー</span><span class="tg can">キャンセル可</span><small>上段。振り下ろす手刀。14F・ガード−19・ヒット+14。 6〜29Fアーマー（1発耐える）。キャンセル：当たる前も、ヒット／ガード後も、いつでも↓（ヒットストップ中の一瞬の入力も有効）。すぐ動けて、残りのフレーム分だけ自動でガードする。アーマーは本来続くはずだった分だけ続く。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>気の掬い<small>下段。14F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>鉄山靠<span class="tg arm">アーマー</span><span class="tg can">キャンセル可</span><small>上段・2ヒット。近くで14F（200px離れると22F・300px離れると29F）・ガード−19・ヒット：ダウン。 6〜29Fアーマー（1発耐える）。 ↓キャンセル：2フレ目以降（当てる前も、当てた・ガードされた後も）に↓を押すと技が止まり、残りの持続・硬直は飛ばして、すぐ動ける。残りのフレーム数（最大60）のあいだ自動でガードする。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>押し受け<small>4F目から29F間の当て身。上段・上段・下段を取り、取るとガード不能の3連撃（気掌返し・肘返し・投げ返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>気功波<small>中段。近くで16F（300px離れると54F）・飛距離350px・ガード−5（遠くからは+4）・ヒット：気絶。 大きく遅い一発。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>大地踏み<small>下段。15F・ガード−19・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>旋風ラリアット<span class="tg aa">対空</span><span class="tg inv">無敵</span><small>中段・2ヒット。近くで20F（200px以上離れると34F）・ガード−23・ヒット：ダウン。 空中にいる間は無敵（ダメージなし）。中段のためアーマーはなし。 対空：空中攻撃と中段にアーマーで勝つ。 対空技（リラの霊気の拳、ジェシーのバク転ショット・スカイショットなど）には当たる。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：超気（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。10秒間、攻撃のダメージが1.5倍になり、すべての攻撃にアーマーが付く（強い攻撃でも止まらず、硬直の最初の10Fまで続く）。受けるダメージは60%。つかみは通る。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。最初の1フレームから技の終わりまでアーマー（1発耐える・無敵ではない）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ59）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2：気弾連打（2ゲージ）<small>5ヒット。6F・ガード−20・ヒット：ダウン（壁際なら壁張り付き）。 発生から持続まで無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv2：流星気落とし（空中）（2ゲージ）<small>4ヒット。6F・ガード−18・ヒット：ダウン。 発生から持続まで無敵。</small></td><td class="cmd">空中で ← ← + パンチ + キック</td></tr>
@@ -106,16 +108,16 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の攻撃が出ている間に次のボタンを押す（後から押すと別の攻撃になる）。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>気昇打<small>気の突き→昇り打ち。上段。8F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>踵落とし連撃<small>踵落とし→三日月踵。中段・中段。18F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">K, K</td></tr>
-          <tr><td>連拳踏み蹴り<small>気の突き→気の連拳→踏み蹴り。上段・中段。7F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
-          <tr><td>連続速蹴り<small>速蹴り→速蹴り2。上段。8F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>速蹴り踵砕き<small>速蹴り→踵砕き。上段・中段。8F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>速蹴り連鎖<small>速蹴り→速蹴り2→踵砕き。上段・中段。8F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>連拳掌打<small>気の突き→気の連拳→気の掌突き。上段・中段。7F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>連拳昇打<small>気の突き→気の連拳→昇り打ち。上段。7F・ガード−12・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>蹴り掌打<small>速蹴り→蹴り掌打。上段。8F・ガード−4・ヒット：ダウン。</small></td><td class="cmd">J, I</td></tr>
-          <tr><td>鉄肘<small>気掌→鉄肘。上段・中段。15F・ガード−6・ヒット：ダウン（壁際なら壁張り付き）。</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>気昇打<small>気の突き→昇り打ち。上段。6F・ガード−16・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>踵落とし連撃<small>踵落とし→三日月踵。中段・中段。7F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>連拳踏み蹴り<small>気の突き→気の連拳→踏み蹴り。上段・上段。6F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>連続速蹴り<small>速蹴り→速蹴り2。上段。5F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
+          <tr><td>速蹴り踵砕き<small>速蹴り→踵砕き。上段・上段。5F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>速蹴り連鎖<small>速蹴り→速蹴り2→踵砕き。上段・上段。5F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>連拳掌打<small>気の突き→気の連拳→気の掌突き。上段・上段。6F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>連拳昇打<small>気の突き→気の連拳→昇り打ち。上段。6F・ガード−16・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>蹴り掌打<small>速蹴り→蹴り掌打。上段。5F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">J, I</td></tr>
+          <tr><td>鉄肘<small>気掌→鉄肘。上段・上段。9F・ガード−16・ヒット：ダウン（壁際なら壁張り付き）。</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技はゲージを本数で使い、当たった通常技・必殺技からキャンセルできる。</p>

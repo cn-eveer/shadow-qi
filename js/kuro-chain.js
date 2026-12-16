@@ -34,10 +34,10 @@ function kuroChain(f, o, inp) { // the cancel: true when a new technique has bee
 
 /* ---- Sheep Wool Decoy (← ← + U), 1.7.17: the parry is now a substitution. It costs 20% of the guard meter (and cannot be used with less, or while the meter is empty);
    a blow it catches hits a wool decoy and Kuro is behind the attacker, facing them, as the counter comes out. ---- */
-const DECOY_COST = 20;
-{ const base = resolveSpecial; resolveSpecial = function (f, o, inp) { const r = base.apply(this, arguments); if (f && f.key === 'ninja' && r === 'kuroParry' && (f.guardOutT > 0 || f.guard < DECOY_COST)) return null; return r; }; }
+const DECOY_COST = 0; // (owner, 1.7.14: the parry no longer uses the guard meter)
+{ const base = resolveSpecial; resolveSpecial = function (f, o, inp) { const r = base.apply(this, arguments); return r; }; }
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
-  if (f && f.key === 'ninja' && isSpec(f) && f.state === 'attack' && f.move && f.move.id === 'kuroParry' && !f.move.decoyPaid) { f.move.decoyPaid = true; f.guard = Math.max(0, f.guard - DECOY_COST); f.guardIdle = 0; popText(f.x, GROUND - 150, '-20%', '190,225,255'); }
+  if (f && f.key === 'ninja' && isSpec(f) && f.state === 'attack' && f.move && f.move.id === 'kuroParry' && !f.move.decoyPaid) { f.move.decoyPaid = true; if (DECOY_COST > 0) { f.guard = Math.max(0, f.guard - DECOY_COST); f.guardIdle = 0; popText(f.x, GROUND - 150, '-' + DECOY_COST + '%', '190,225,255'); } }
   return r; }; }
 { const base = parryCounter; parryCounter = function (d, a, h) { const was = d && d.key === 'ninja' && d.move && d.move.id === 'kuroParry', x0 = d && d.x, r = base.apply(this, arguments);
   if (was && a && !h.proj && d.state === 'attack') { const dir = Math.sign(a.x - x0) || d.facing; puff(x0, 60); d.x = clamp(a.x + dir * 48, WALL_L, WALL_R); d.facing = Math.sign(a.x - d.x) || -dir; d.kDir = d.facing; if (d.move) { d.move.kDir = d.facing; d.move.maxTravel = 120; d.move.freeStep = true; /* (1.7.21: the counter's closing dash is allowed to move in its recovery) */ const of0 = d.move.onFrame; d.move.onFrame = function (f, o2, mf) { if (of0) of0.apply(this, arguments); if (mf >= 22 && mf <= 31 && o2) { const gap = Math.abs(o2.x - f.x); f.vx = gap > 80 ? (Math.sign(o2.x - f.x) || f.facing) * Math.min(10, gap - 80) : 0; } else if (mf > 31) f.vx = 0; } } puff(d.x, 60); popText(d.x, GROUND - 190, L('DECOY!', '身代わり！'), '240,236,220'); }

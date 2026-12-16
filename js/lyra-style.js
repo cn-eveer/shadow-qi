@@ -51,15 +51,18 @@ SPEC_POWER.psychic = { t: 600 }; SPEC_POWER_POSE.psychic = 'lyPower';
 const LY_FIELD = 330, LY_FIELD_SLOW = 0.55; // (the Gravity Field: the opponent within 330 px moves at 55% speed while it lasts)
 
 // ---------- the frame data: 発生 su (from the nearest hit to the furthest: suFar), 持続 act, 硬直 rc, 硬直差 on guard g / on hit ht, damage dm, height h ----------
+const LY_SHRINK = 0.8; // (every spell lands 20% closer and its circle is 20% smaller)
 const LY_FAR = 330; // (I and K land this far in front of her, wherever they stand; U and J are short, and knock them back to here)
+const LY_NEAR_U = 187, LY_NEAR_J = 202, LY_NEAR_DJ = 222; // (U, J, ↓J: the magic lands on them when they are closer than this, and no further out than this — the farthest hit stays 260/260/280)
+const LY_NORM_REACH_U = 225, LY_NORM_REACH_J = 230; // (set below: longer, owner)
 const LYN = { // normals; fx: where the magic lands (a psyFist [forward, height, size], a floorGlyph, a groundBurst); foot: her footwork
-  U: { l: 'Ripple', h: 'high', su: 11, ac: 5, rc: 10, g: -3, ht: 4, dm: 29, pose: 'lyFlick', wind: 'lyFlickW', set: { psyFist: [100, 112, 0.6], noCrystal: true }, max: 400, min: 80, fix: 1, foot: ['glide', 16], am: 12, cx: 'tech' },
-  J: { l: 'Floor Glyph', h: 'low', su: 13, ac: 6, rc: 12, g: -6, ht: 2, dm: 41, pose: 'lySweep', wind: 'lyLowW', set: { floorGlyph: 105 }, max: 400, min: 110, fix: 1, foot: ['drift', 14, 24], am: 10, cx: 'tech' },
+  U: { l: 'Ripple', h: 'high', su: 11, ac: 5, rc: 10, g: -3, ht: 4, dm: 29, pose: 'lyFlick', wind: 'lyFlickW', set: { psyFist: [LY_NORM_REACH_U, 112, 0.6], noCrystal: true }, max: LY_NEAR_U, min: 80, near: 1, am: 12, cx: 'tech' },
+  J: { l: 'Floor Glyph', h: 'low', su: 13, ac: 6, rc: 12, g: -6, ht: 2, dm: 41, pose: 'lySweep', wind: 'lyLowW', set: { floorGlyph: LY_NORM_REACH_J }, max: LY_NEAR_J, min: 110, near: 1, am: 10, cx: 'tech' },
   I: { l: 'Glyph Burst', h: 'mid', su: 16, suFar: 26, ac: 8, rc: 15, g: -9, ht: 2, dm: 54, pose: 'lySlam', wind: 'lyOverW', set: { psyFist: [LY_FAR, 118, 1.3], push: 8 }, max: 900, min: 120, fix: 1, foot: ['hop', 22, 18], cx: 'tech' },
   K: { l: 'Gravity Well', h: 'mid', su: 17, suFar: 28, ac: 6, rc: 17, g: -12, ht: 0, dm: 66, pose: 'lyPlunge', wind: 'lyPlungeW', set: { psyFist: [LY_FAR, 82, 1.4, 1] }, max: 900, min: 110, fix: 1, foot: ['drift', 20, 30], cx: 'tech' },
-  dJ: { l: 'Crouch Floor Glyph', h: 'low', su: 12, ac: 5, rc: 11, g: -5, ht: 3, dm: 37, pose: 'lyCrTap', wind: 'lyCrW', set: { floorGlyph: 130 }, max: 160, min: 45, am: 8, cx: 'tech' },
-  dI: { l: 'Ground Burst', h: 'high', su: 17, suFar: 27, ac: 12, rc: 16, g: -14, ht: null, dm: 20, last: 35, pose: 'lyLift', wind: 'lyPlantW', set: { groundBurst: 115, groundHigh: true }, max: 900, min: 115, cx: 'tech' },
-  dK: { l: 'Glyph Trip', h: 'low', su: 17, suFar: 27, ac: 5, rc: 19, g: -13, ht: 'launch', dm: 71, pose: 'lyHook', wind: 'lyHookW', set: { floorGlyph: 160 }, max: 900, min: 160, foot: ['glide', 30], am: 8, cx: 'tech' },
+  dJ: { l: 'Crouch Floor Glyph', h: 'low', su: 12, ac: 5, rc: 11, g: -5, ht: 3, dm: 37, pose: 'lyCrTap', wind: 'lyCrW', set: { floorGlyph: 255 }, max: LY_NEAR_DJ, min: 45, near: 1, am: 8, cx: 'tech' },
+  dI: { l: 'Ground Burst', h: 'high', su: 17, suFar: 27, ac: 12, rc: 16, g: -14, ht: null, dm: 20, last: 35, pose: 'lyLift', wind: 'lyPlantW', set: { groundBurst: LY_FAR + 75, groundHigh: true }, max: 900, min: 115, cx: 'tech' },
+  dK: { l: 'Glyph Trip', h: 'low', su: 17, suFar: 27, ac: 5, rc: 19, g: -13, ht: 'launch', dm: 71, pose: 'lyHook', wind: 'lyHookW', set: { floorGlyph: LY_FAR + 50 }, max: 900, min: 160, foot: ['glide', 30], am: 8, cx: 'tech' },
 };
 const LYS = { // string hits (the first hit is the normal itself)
   y2: { l: 'Glyph Spark', h: 'high', su: 11, ac: 4, rc: 10, g: -4, fix: 1, dm: 13, pose: 'lyBack', wind: 'lyBackW', set: { psyFist: [100, 112, 0.6], noCrystal: true }, foot: ['glide', 10], am: 12 },
@@ -73,11 +76,11 @@ const LYS = { // string hits (the first hit is the normal itself)
 };
 // the caster's pace: every normal and string hit has a visible wind-up — 3 frames more start-up than before (and 3 more recovery on the light ones), so her magic is
 // never instant. The guard and hit advantages stay as designed (they are set on the move, not by its recovery).
-for (const e of [...Object.values(LYN), ...Object.values(LYS)]) { if (e === LYN.U || e === LYN.J) continue; /* (U and J keep their quick frames) */ const light = e.rc <= 15; e.su += light ? 9 : 5; /* (the light hits 9 more, the heavy ones and the finishers 5: a longer wait would break the juggles) */ if (e.suFar) e.suFar += 5; if (light && e.rc <= 12) e.rc += 3; if (e.max) e.max = Math.round(e.max * 0.55); /* (a shorter reach: about half of what it was) */ }
+for (const e of [...Object.values(LYN), ...Object.values(LYS)]) { if (e === LYN.U || e === LYN.J) continue; /* (U and J keep their quick frames) */ const light = e.rc <= 15; e.su += light ? 9 : 5; /* (the light hits 9 more, the heavy ones and the finishers 5: a longer wait would break the juggles) */ if (e.suFar) e.suFar += 5; if (light && e.rc <= 12) e.rc += 3; if (e.max && !e.near) e.max = Math.round(e.max * 0.55); /* (a shorter reach: about half of what it was) */ }
 const LYT = { // techniques (the shots and summons keep the game's own spawn code; this is their pose, footwork and numbers)
-  phantomFist: { l: 'Crystal Shard', h: 'mid', su: 16, rc: 22, g: -8, pose: 'lyThrust', wind: 'lyThrustW', foot: ['drift', 26, 0], aim: 1 },
+  phantomFist: { l: 'Crystal Shard', h: 'mid', su: 16, rc: 22, g: -8, pose: 'lyThrust', wind: 'lyThrustW', foot: ['drift', 0, 0], aim: 1 },
   crushFist: { l: 'Falling Star', h: 'mid', su: 22, rc: 16, g: -16, pose: 'lyCall', wind: 'lyCallW', foot: ['rise', 34], aim: 1 },
-  psyLift: { l: 'Psychic Lift', h: 'low', su: 20, rc: 16, g: -14, pose: 'lyScoop', wind: 'lyScoopW', foot: ['glide', 40], aim: 0 },
+  psyLift: { l: 'Psychic Lift', h: 'low', su: 20, rc: 16, g: -14, pose: 'lyScoop', wind: 'lyScoopW', foot: ['glide', 0], aim: 0 },
   forceWave: { l: 'Spirit Fist', h: 'mid', dm: 50, last: 22, su: 14, rc: 20, g: -16, pose: 'lyPalm', wind: 'lyPalmW', foot: ['blink', 56], aim: 0 },
   orbBurst: { l: 'Orb Burst', h: 'mid', su: 22, rc: 18, g: -10, pose: 'lyOrb', wind: 'lyOrbW', foot: ['rise', 22], spin: 1 },
   tripleRay: { l: 'Triple Ray', h: 'high', su: 14, rc: 22, g: -14, pose: 'lyRay', wind: 'lyRayW', foot: ['backhop', 60], aim: 1 },
@@ -159,14 +162,15 @@ function lyAimPose(f, pose, hipPose) { // the pose with the staff turned onto it
   const J = solve(fit.pose); let ux = J.h1[0] - J.e1[0], uy = J.h1[1] - J.e1[1] + 9; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
   const reach = (T2[0] - J.h1[0]) * ux + (T2[1] - J.h1[1]) * uy;
   const pw = (a, b) => { const q = { ...a }; for (const k of Object.keys(b)) q[k] = a[k] + (b[k] - a[k]) * A.w; return q; };
-  return { pose: pw(pose, fit.pose), ext: clamp(reach - 113, -34, 70) * A.w };
+  return { pose: pw(pose, fit.pose), ext: clamp(reach - 113 - LY_STAFF_PLUS, -34 - LY_STAFF_PLUS, 70) * A.w };
 }
+const LY_STAFF_PLUS = 50; // (owner: her staff is longer; the crystal at its tip is where the spells come out)
 let LYRA_EXT = 0, LYRA_SPIN = null;
 { const base = lyraTip; lyraTip = function (f) {
   const mv = f.state === 'attack' && f.move; if (!(mv && f.lAim && POSES[mv.pose])) return base.apply(this, arguments);
   const strike = POSES[mv.pose], a = lyAimPose(f, strike, strike); if (!a) return base.apply(this, arguments);
   const J = solve(a.pose), s = f.ch.scale, hip = hipFor(strike); let ux = J.h1[0] - J.e1[0], uy = J.h1[1] - J.e1[1] + 9; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
-  return [f.x + (f.animDX || 0) + f.facing * s * (J.h1[0] + ux * (113 + a.ext)), GROUND - f.y - (f.ch.hover ? hoverOf(f) : 0) - s * (J.h1[1] + uy * (113 + a.ext) + hip)];
+  return [f.x + (f.animDX || 0) + f.facing * s * (J.h1[0] + ux * (113 + LY_STAFF_PLUS + a.ext)), GROUND - f.y - (f.ch.hover ? hoverOf(f) : 0) - s * (J.h1[1] + uy * (113 + LY_STAFF_PLUS + a.ext) + hip)];
 }; }
 { const base = drawFighter; drawFighter = function (f) {
   if (!f || f.key !== 'psychic' || !isSpec(f)) return base.apply(this, arguments);
@@ -199,9 +203,12 @@ function lyDress(mv, e, kind) {
   if (e.l) mv.label = e.l; if (e.dm != null) { mv.dmg = e.dm; if (e.last != null) mv.lastDmg = e.last; }
   if (e.pose) { mv.pose = e.pose; mv.wind = e.wind || e.pose; mv.prePose = mv.wind; delete mv.poseFn; }
   if (e.set) Object.assign(mv, e.set);
+  if (LY_SHRINK !== 1 && e.set) { // 1.7.14 (owner: shorter spells, so a dash can leave them): the magic lands closer to her and is smaller, the drawing follows (it reads the same numbers)
+    if (mv.psyFist) mv.psyFist = [mv.psyFist[0] * LY_SHRINK, mv.psyFist[1], (mv.psyFist[2] || 1) * LY_SHRINK, ...mv.psyFist.slice(3)];
+    if (mv.floorGlyph) mv.floorGlyph *= LY_SHRINK; if (mv.groundBurst) mv.groundBurst *= LY_SHRINK; }
   if (e.g != null) { mv.advBlock = mv.blockAdv = e.g; }
   if (e.ht != null && typeof e.ht === 'number') { mv.specHit = mv.advHit = mv.hitAdv = e.ht; } else if (e.ht === 'launch') { mv.launch = true; mv.kd = false; }
-  mv.kSpec = false; mv.kCx = e.cx || null; mv.antiDone = true; mv.fmDone = true; mv.lyAim = e.aim != null ? e.aim : !!(e.set || kind === 'n'); mv.lySpin = !!e.spin; mv.lyAimMax = e.am || 32; mv.lyFix = !!e.fix;
+  mv.kSpec = false; mv.kCx = e.cx || null; mv.antiDone = true; mv.fmDone = true; mv.lyAim = e.aim != null ? e.aim : !!(e.set || kind === 'n'); mv.lySpin = !!e.spin; mv.lyAimMax = e.am || 32; mv.lyFix = !!e.fix; mv.lyNear = !!e.near;
   if (e.foot) { mv.lyFoot = e.foot; mv.selfMove = true; if (e.foot[0] === 'hop' || e.foot[0] === 'rise' || e.foot[0] === 'backhop') mv.manualY = true; }
   if (e.max) { const own = mv.onFrame, S = e.max, M = e.min, fix = !!e.fix; mv.onFrame = (f, o, mf) => { if (own) own(f, o, mf); if (mf <= mv.startup && (mv.psyFist || mv.floorGlyph || mv.groundBurst) && (!fix || o.state === 'knock')) lyraReach(f, o, S, M); }; } // (U, J, I and K don't home: they land where they land; only on someone in a juggle or bounce do they find them)
   return mv;
@@ -211,7 +218,7 @@ function lyDress(mv, e, kind) {
   const e = LYN[(stance === 'c' ? 'd' : '') + NORMAL_KEY[kind + str]]; return e ? lyDress(mv, e, 'n') : mv; }; }
 { const base = chainMove; chainMove = function (id, f) { const mv = base.apply(this, arguments); if (!mv || f.key !== 'psychic') return mv;
   const e = LYS[id]; if (e) { lyDress(mv, e, 's'); mv.framesDone = false; } return mv; }; }
-{ const base = specialMove; specialMove = function (id) { let mv = base.apply(this, arguments); if (!mv && (id === 'lyraGroundTrap' || id === 'lyraAirTrap')) mv = lyTrapMove(id); if (!mv) return mv; const e = LYT[id]; if (e && CHARS.psychic.sp && Object.values(CHARS.psychic.sp).includes(id)) { lyDress(mv, e, 't'); mv.kInv = null; } return mv; }; }
+{ const base = specialMove; specialMove = function (id) { let mv = base.apply(this, arguments); if (!mv && (id === 'lyraGroundTrap' || id === 'lyraAirTrap')) mv = lyTrapMove(id); if (!mv) return mv; const e = LYT[id]; if (e && CHARS.psychic.sp && Object.values(CHARS.psychic.sp).includes(id)) { lyDress(mv, e, 't'); mv.kInv = null; { const own = mv.onFrame; mv.onFrame = function (f, o, mf) { f.vx = 0; /* (owner: no sliding on the dash that started the command; her footwork moves her by position) */ return own ? own.apply(this, arguments) : undefined; }; } } return mv; }; }
 // jump attacks: a staff action each, from a sensible distance
 const LYA = {
   p0: { l: 'Air Tap', pose: 'lyAirTap', wind: 'lyAirW', dm: 14, set: { psyFist: [96, -30, 0.7], hitbox: [10, 100, 0, 110] } },
@@ -291,8 +298,9 @@ function lyAir(mv, key) { const e = LYA[key]; if (!e) return mv; mv.label = e.l;
 { const base = applyHit; applyHit = function (a, d, h) { if (a && a.key === 'psychic' && isSpec(a) && h && h.meteor && d.state === 'knock' && ((d.rises || '').split('B').length - 1) < BOUNCE_MAX) d.mBounced = false; return base.apply(this, arguments); }; }
 
 JA_SUPER['PRISM BARRAGE'] = 'プリズムバラージ'; // (the banner)
+const LY_SHARD_END = 325; // px from her where the shard ends: its farthest hit is K's (400)
 // Crystal Shard: when they are closer than the tip of her staff, the shard forms just in front of them instead of flying out past them
-{ const base = spawnPFist; spawnPFist = function (f, p) { if (f && f.key === 'psychic' && isSpec(f) && f.move && f.move.id === 'phantomFist' && p && !p.superHit) { const o = other(f), dx = (o.x - p.x) * f.facing; if (dx < 24) p.x = o.x - f.facing * 36; } return base.apply(this, arguments); }; }
+{ const base = spawnPFist; spawnPFist = function (f, p) { if (f && f.key === 'psychic' && isSpec(f) && f.move && f.move.id === 'phantomFist' && p && !p.superHit) { const o = other(f), dx = (o.x - p.x) * f.facing; if (dx < 24) p.x = o.x - f.facing * 36; p.life = Math.max(1, Math.round((LY_SHARD_END - (p.x - f.x) * f.facing) / Math.abs(p.vx || 7))); { const wall = f.facing > 0 ? WALL_R - p.x : p.x - WALL_L; p.life = Math.min(p.life, Math.max(1, Math.round(wall / Math.abs(p.vx || 7)))); } /* (never past the wall) */ /* (owner: the shard flies no further than K reaches) */ } return base.apply(this, arguments); }; }
 /* (the second-launch workaround is gone: state.js lets a launch within its limit rise) */
 
 // ---------- ← ← + J the rune seal (an obstacle on the floor), ← ← + K the crystal circle (high in the air) ----------
@@ -300,10 +308,10 @@ JA_SUPER['PRISM BARRAGE'] = 'プリズムバラージ'; // (the banner)
 // J: a standing rune seal. Someone on the floor can't walk or dash through it; when they reach it, crystals burst up out of the ground under them (60, launches, can't be guarded)
 // and the seal is spent. A jump goes over it.
 // K: a circle high in the air (about the top of a jump). Someone who jumps up into it has a crystal fall on them from above (60, knocks them down, can't be guarded) and it is spent.
-const LY_TRAP = { g: { r: 46, y: 0 }, f: { r: 46, y: 0 }, a: { r: 105, y: 205 } }, LY_TRAP_FORM = 12, LY_TRAP_LIFE = 312;
+const LY_TRAP = { g: { r: 46 * LY_BOX, y: 0 }, f: { r: 46 * LY_BOX, y: 0 }, a: { r: 105, y: 205 } }, LY_TRAP_FORM = 12, LY_TRAP_LIFE = 312;
 function lyTrapMove(id) { const G = id === 'lyraGroundTrap', k = G ? 'g' : 'f'; // ← ← + J: a rune seal close in front of her; ← ← + K: the same seal, far out — both quick to set
   return { id, label: G ? 'Rune Seal' : 'Far Rune Seal', startup: G ? 12 : 14, active: 2, recovery: 22, wind: G ? 'lyPlantW' : 'lySummonW', pose: G ? 'lyTrapG' : 'lyTrapA', selfMove: true, noGuardLag: true, hitbox: null, dmg: 0,
-    onFrame(f, o, mf) { if (mf === 2) { f.lyTrap = {}; /* (one seal at a time: setting a new one removes the other) */ const dist = Math.abs(o.x - f.x), d = G ? 130 : clamp(dist * 0.85, 300, 540); f.lyTrap[k] = { x: clamp(f.x + f.facing * d, WALL_L + 30, WALL_R - 30), t: 0 }; sfx('charge'); }
+    onFrame(f, o, mf) { if (mf === 2) { f.lyTrap = {}; /* (one seal at a time: setting a new one removes the other) */ const d = (G ? 130 : LY_FAR * LY_SHRINK) + 46 * (1 - LY_BOX); /* (the seal is 60% smaller; its far edge stays where it was) */ /* (the far seal always lands where K lands: fixed, whatever the gap) */ f.lyTrap[k] = { x: clamp(f.x + f.facing * d, WALL_L + 30, WALL_R - 30), t: 0 }; sfx('charge'); }
       const T = f.lyTrap && f.lyTrap[k]; if (T && mf % 2 === 0 && mf < 18) parts.push({ type: 'aura', x: T.x + rnd(-LY_TRAP[k].r, LY_TRAP[k].r), y: GROUND - LY_TRAP[k].y - rnd(0, 40), vx: 0, vy: -1.2, life: 14, max: 14, r: 3, col: '215,170,255' }); } }; }
 const lyTrapOf = (L, k) => L && L.key === 'psychic' && isSpec(L) && L.lyTrap && L.lyTrap[k] && L.lyTrap[k].t >= LY_TRAP_FORM ? L.lyTrap[k] : null;
 { const base = update; update = function (f, o, inp) {
@@ -353,9 +361,11 @@ function lyDrawTraps(f) { const t = globalT;
 { const base = drawFighter; drawFighter = function (f) { if (f && f.key === 'psychic' && isSpec(f)) lyDrawTraps(f); return base.apply(this, arguments); }; }
 
 // ---------- Orb Burst: a ray from each of her three orbs while the power-up lasts, from the staff tip alone otherwise ----------
-function lyOrbRay(f, o, i, n) { const [x, y] = sorbPos(f, i, n), tx = o.x, ty = GROUND - (jumpedOver(o) ? 0 : o.y) - 80 * o.ch.scale, hu = hurtbox(o, true);
+const LY_U_MAX = 320 + 16; // (← ← + U ray: no further than K's farthest hit)
+function lyCap(f, x, y, tx, ty) { const dx = tx - x; return Math.abs(tx - f.x) > LY_U_MAX ? [f.x + Math.sign(dx || f.facing) * LY_U_MAX, ty] : [tx, ty]; }
+function lyOrbRay(f, o, i, n) { const [x, y] = sorbPos(f, i, n), [tx, ty] = lyCap(f, x, y, o.x, GROUND - (jumpedOver(o) ? 0 : o.y) - 80 * o.ch.scale), hu = hurtbox(o, true);
   parts.push({ type: 'ray', x, y, x1: tx, y1: ty, life: 12, max: 12, col: '150,200,255' }); sfx('zap'); const q = f.sorbs[i]; if (q) q.cd = 40;
-  const hb = hu && rayBoxes(x, y, tx, ty).find(b => overlap(b, hu)); if (!hb || jumpedOver(o)) return;
+  const hb = hu && rayBoxes(x, y, tx, ty, LY_BOX).find(b => overlap(b, hu)); if (!hb || jumpedOver(o)) return;
   applyHit(f, o, { dmg: 16, stun: 16, bstun: 8, push: 1, type: 'mid', chip: true, hitstop: 4, proj: true, str: 1, gdrain: 4, juggle: true, jugVy: 5, label: 'Orb Burst' }, Math.sign(o.x - f.x) || f.facing, hb, hu); }
 { const base = specialMove; specialMove = function (id) { const mv = base.apply(this, arguments); if (!mv || id !== 'orbBurst') return mv;
   mv.onFrame = (f, o, mf) => { const n = f.sorbs ? f.sorbs.length : 0; if (n) { if (mf >= 12 && (mf - 12) % 3 === 0 && (mf - 12) / 3 < n) lyOrbRay(f, o, (mf - 12) / 3, n); } else if (mf === 12) burstRay(f, o, 0, 1); }; return mv; }; }

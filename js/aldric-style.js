@@ -214,12 +214,12 @@ const ALQ = { // (the shots and the parries are listed too, for the move list an
 
 // ---------- the shield has a price: the parries cost guard meter, and with the meter empty there are no parries and no Aegis ----------
 // (the Bulwark, Riposte and Rising Parries take 15% of the guard meter each; while it is empty — 15 s for him — neither they nor the Aegis can be used)
-const AL_PARRY_COST = 15, AL_PARRY_IDS = new Set(['plParryRise', 'plParryStun', 'plPray']);
+const AL_PARRY_COST = 0, /* (owner, 1.7.14: a parry no longer uses the guard meter, and works with the meter empty) */ AL_PARRY_IDS = new Set(['plParryRise', 'plParryStun', 'plPray']);
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) { const r = base.apply(this, arguments);
-  if (f && f.key === 'paladin' && r) { if (r === 'plAegis' && f.guardOutT > 0) return null; if (AL_PARRY_IDS.has(r) && (f.guardOutT > 0 || f.guard < AL_PARRY_COST)) return null; }
+  if (f && f.key === 'paladin' && r) { if (r === 'plAegis' && f.guardOutT > 0) return null; }
   return r; }; }
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
-  if (f && f.key === 'paladin' && f.state === 'attack' && f.move && AL_PARRY_IDS.has(f.move.id) && !f.move.alPaid) { f.move.alPaid = true; f.guard = Math.max(0, f.guard - AL_PARRY_COST); f.guardIdle = 0; popText(f.x, GROUND - f.y - 150, '-15%', '190,225,255'); }
+  if (f && f.key === 'paladin' && f.state === 'attack' && f.move && AL_PARRY_IDS.has(f.move.id) && !f.move.alPaid) { f.move.alPaid = true; if (AL_PARRY_COST > 0) { f.guard = Math.max(0, f.guard - AL_PARRY_COST); f.guardIdle = 0; popText(f.x, GROUND - f.y - 150, '-' + AL_PARRY_COST + '%', '190,225,255'); } }
   return r; }; }
 
 // ---------- P + K and its relatives ----------
@@ -391,6 +391,9 @@ const ALDRIC_COMBOS = [
   { name: '18. Aegis', tail: 'Cross of Judgement', ax: 400, bx: 500, aMeter: 200, dummy: { at: 14, inp: { btn: 'hp' } },
     note: '← ← + J: after a short cast (it can be countered), a dome of light stops everything from any side for four seconds, and he moves and attacks freely inside it. It uses 40% of his guard meter; each hit wears it down.',
     steps: [S('← ← + J', 'start', { btn: 'lk', bb: true }), S('← ← + P + K', 'start', { btn: 'hp', sup: true, bb: true })] },
+  { name: '19. Shield Charge', cpu: { min: 0, max: 260 }, tail: 'blade lift, sword lift, Cross of Judgement', ax: 340, bx: 520,
+    note: '↓ + P + K: the Desperate Shield Charge (35% of the guard meter, not MP). Armored from the first frame, it launches them. U, U, K.',
+    steps: [S('↓ + P + K', 'start', { btn: 'hp', sup: true, down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '20. Oath of Light', cpu: { min: 0, max: 110, meter: true }, tail: 'Heavy Thrust, Cross of Judgement', ax: 380, bx: 470, aMeter: 300,
     note: 'P + K (1 bar): a long gathering of light — a hit cancels it. For 10 s his guard meter refills fast, guarding costs him half, his moves are 3 frames safer on guard, and every blow does 1.25× damage. Here: K, then the Lv2 super.',
     steps: [S('P + K', 'start', { btn: 'hp', sup: true }), S('K', 'start', { btn: 'hk' }), S('← ← + P + K', 'cancel', { btn: 'hp', sup: true, bb: true })] },
@@ -448,6 +451,7 @@ Object.assign(JA_DEMO, {
   '16. Riposte Parry': { n: '16. リポスト受け流し', tail: 'リポスト', note: '←←+I：5フレ目から受け流し、リポストでダメージを与えて吹き飛ばす。' },
   '17. Bulwark Parry': { n: '17. 盾受け流し', tail: '盾の押し返し、裁きの十字', note: '←←+U：5フレ目から正面の攻撃を盾で受け、ダメージなしで突き放す。先に動けるので、ダッシュで追ってLv2超必殺技。' },
   '18. Aegis': { n: '18. イージス', tail: '裁きの十字', note: '←←+J：短い詠唱（ここを攻撃されるとカウンター）のあと、光の球が4秒間あらゆる方向からの攻撃を止め、その中で自由に動き攻撃できる。ガードゲージの4割を使い、攻撃を受けるたびに削られる。' },
+  '19. Shield Charge': { n: '19. 捨て身盾突進', tail: '剣上げ、剣上げ、裁きの十字', note: '↓+P+K：捨て身盾突進（MPではなくガードゲージの35%）。最初からアーマーが付き、打ち上げる。U、U、K。' },
   '20. Oath of Light': { n: '20. 光の誓い', tail: '大突き、裁きの十字', note: 'P+K（1ゲージ）：長い溜め（当てられると中断）のあと10秒間、ガードゲージが素早く回復し、ガードの消耗は半分、技はガードされても3フレーム軽くなり、全ての攻撃が1.25倍のダメージ。ここではK、そしてLv2超必殺技。' },
   '21. Cross of Judgement (Lv2)': { n: '21. 裁きの十字（Lv2）', tail: '', note: 'K、続けて←←+P+K（2ゲージ）：六連斬り、最後は光の十字で倒す。単発で245ダメージ（最後のヒットは2倍）、コンボ中は約112。' },
   '22. Sanctuary (Lv3)': { n: '22. 聖域（Lv3）', tail: '', note: '→→+P+K（3ゲージ）：剣を突き立てると光の翼が開き、ドームが広がる。中の相手を8回の波動が焼き、最後に爆裂。単発で約395ダメージ（最後のヒットは2倍）、コンボ中は約180。' },

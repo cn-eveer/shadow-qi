@@ -38,7 +38,7 @@ For every sample combo of the fighter: `done == steps`, `broke` empty, hit count
 
 For each move measure (at gaps of 50/90/130/200/300 px where relevant):
 - start-up, active, recovery, **first hit frame**, hit advantage, guard advantage (stand and crouch guard), counter-hit behaviour, knock/launch/bounce type; compare with the design table.
-- **Active ≥ 8F** for damaging moves; strings 2F earlier; dash/charge moves landing by ~26F (heavy-charge exceptions documented).
+- **Active ≥ 8F** for damaging moves; strings play every hit's full frames and the finisher leaves −16 on guard; dash/charge moves landing by ~26F (heavy-charge exceptions documented).
 - **Height tags** are right (high / mid / low / overhead 頭上段 / anti-air 対空) and the block test agrees: overhead hits a crouching guard and is blocked standing; low is the reverse.
 - **Armor / invulnerability:** armor absorbs exactly the designed number of hits (test with two quick hits: first absorbed, second interrupts); invulnerable frames really dodge (test with an attacker timed into them).
 - **Range:** fixed travel (same end position at 150/300/600 px gaps), falls short and whiffs when too far, stops at the stage edge; hit box equals what is drawn.

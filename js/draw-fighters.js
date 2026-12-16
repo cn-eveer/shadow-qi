@@ -356,7 +356,7 @@ function drawMageStaff(J, C, o) {
   let ux = J.h1[0] - J.e1[0], uy = J.h1[1] - J.e1[1] + 9; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L; // along the forearm, tipped upward
   if (typeof LYRA_SPIN !== 'undefined' && LYRA_SPIN != null) { ux = Math.cos(LYRA_SPIN); uy = Math.sin(LYRA_SPIN); } // (lyra-style.js: the staff whirled round her hand — the power-up and the supers)
   const ext = typeof LYRA_EXT !== 'undefined' ? LYRA_EXT : 0; // (and stretched or drawn in so its crystal reaches the magic it casts)
-  const top = [J.h1[0] + ux * (104 + ext), J.h1[1] + uy * (104 + ext)], bot = [J.h1[0] - ux * 24, J.h1[1] - uy * 24]; // (held low down: a short end below her hand, the long end with the crystal out in front)
+  const LP = typeof LY_STAFF_PLUS !== 'undefined' ? LY_STAFF_PLUS : 0, top = [J.h1[0] + ux * (104 + LP + ext), J.h1[1] + uy * (104 + LP + ext)], bot = [J.h1[0] - ux * 24, J.h1[1] - uy * 24]; // (held low down: a short end below her hand, the long end with the crystal out in front)
   seg(bot, top, 5, '#3e2a55'); seg(bot, top, 3, '#7a5aa0'); dot(bot, 3, C.trim);
   const nx = -uy, ny = ux, c = [top[0] + ux * 9, top[1] + uy * 9];
   ctx.strokeStyle = C.trim; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(c[0], c[1], 10, 0, Math.PI * 2); ctx.stroke();      // the ring holding the crystal
@@ -619,10 +619,10 @@ function drawHeavyFX(f) {
     g.addColorStop(0, `rgba(255,255,255,${0.9 * fade})`); g.addColorStop(0.35, `rgba(${FC},${0.7 * fade})`); g.addColorStop(1, `rgba(${FC},0)`);
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
   }
-  if (mv.psyFist) { const [px, py, sc, ang] = mv.psyFist; drawPsyFist(f.x + f.facing * px * s, GROUND - f.y - py * s, sc, f.facing, fade * Math.min(1, t / 2), ang || 0); }
-  if (mv.giantFist) { const [gx, gy, sc, ang] = mv.giantFist; drawGiantFist(f.x + f.facing * gx * s, GROUND - f.y - gy * s, sc * (0.85 + 0.15 * Math.min(1, t / 3)), f.facing, fade, ang || 0); }
+  if (mv.psyFist) { const [px, py, sc, ang] = mv.psyFist; drawPsyFist(lyWallX(f.x + f.facing * px * s), GROUND - f.y - py * s, sc, f.facing, fade * Math.min(1, t / 2), ang || 0); }
+  if (mv.giantFist) { const [gx, gy, sc, ang] = mv.giantFist; drawGiantFist(lyWallX(f.x + f.facing * gx * s), GROUND - f.y - gy * s, sc * (0.85 + 0.15 * Math.min(1, t / 3)), f.facing, fade, ang || 0); }
   if (mv.groundBurst) { // the ground bursts open under them: a rune ring and a tall column of light with crystal shards
-    const gx = f.x + f.facing * mv.groundBurst * s, gy = GROUND - 2, k = Math.min(1, t / 3), hh = 220 * k;
+    const gx = lyWallX(f.x + f.facing * mv.groundBurst * s), gy = GROUND - 2, k = Math.min(1, t / 3), hh = 220 * k;
     ctx.strokeStyle = `rgba(${FC},${0.95 * fade})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(gx, gy, 56 * k, 13 * k, 0, 0, Math.PI * 2); ctx.stroke();
     const g = ctx.createLinearGradient(gx - 40, 0, gx + 40, 0); g.addColorStop(0, 'rgba(200,170,255,0)'); g.addColorStop(0.5, `rgba(245,235,255,${0.8 * fade})`); g.addColorStop(1, 'rgba(200,170,255,0)');
     ctx.fillStyle = g; ctx.fillRect(gx - 40, gy - hh, 80, hh);
@@ -630,7 +630,7 @@ function drawHeavyFX(f) {
     for (let i = 0; i < 5; i++) { const sx = gx + (i - 2) * 16, sy = gy - hh * (0.3 + 0.14 * i); ctx.beginPath(); ctx.moveTo(sx, sy - 12); ctx.lineTo(sx + 5, sy); ctx.lineTo(sx, sy + 12); ctx.lineTo(sx - 5, sy); ctx.closePath(); ctx.fill(); }
   }
   if (mv.floorGlyph) { // a rune circle flares on the floor under their feet, with light bursting up out of it
-    const gx = f.x + f.facing * mv.floorGlyph * s, gy = GROUND - 2, k = Math.min(1, t / 3), spin = globalT * 0.08;
+    const gx = lyWallX(f.x + f.facing * mv.floorGlyph * s), gy = GROUND - 2, k = Math.min(1, t / 3), spin = globalT * 0.08;
     ctx.strokeStyle = `rgba(${FC},${0.9 * fade})`; ctx.lineWidth = 2.4;
     ctx.beginPath(); ctx.ellipse(gx, gy, 46 * k, 11 * k, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(gx, gy, 32 * k, 7.5 * k, 0, 0, Math.PI * 2); ctx.stroke();
