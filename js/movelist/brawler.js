@@ -25,6 +25,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Meteor Kick<small>Mid. 10F · −5 guarded · knockdown (bounces them in a combo).</small></td><td class="cmd">↓ + K in the air</td></tr>
           <tr><td>Falling Qi Hammer<small>Mid · 2 hits. 11F · −8 guarded · knockdown. Lands crouching.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Cyclone Air Kick<small>Mid · 2 hits. 15F · −5 guarded · knocks them down.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr><td>Qi Push Palm<small>Mid. 10F · −6 guarded · carries a juggled opponent 140 px forward (he flies with them). Air only.</small></td><td class="cmd">→ → + U in the air</td></tr>
+          <tr><td>Rush Kick<small>Mid · 2 hits. 12F · −10 guarded · carries them 80 px with each kick (160 px).</small></td><td class="cmd">→ → + J in the air</td></tr>
+          <tr><td>Wall Smash Palm<small>Mid. 14F · −14 guarded · drives them 330 px sideways. A wall in reach = <b>WALL SMASH</b> (see below); otherwise a knockdown.</small></td><td class="cmd">← ← + I in the air</td></tr>
           <tr><td>Qi Blast<small>High. 15F up close (38F from 300 px away) · travels 403 px · −5 guarded (+4 from far away) · +4 on hit (+20 from far away).</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Meteor Fist<span class="tg ovh">Mid</span><small>Mid · 2 hits. 26F up close (32F from 300 px away) · −12 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Qi Drive Palm<span class="tg arm">Armor</span><span class="tg can">Cancel</span><small>High. A downward hand chop (手刀). 14F · −19 guarded · +14 on hit. Armor 6–29F (absorbs one hit). CANCEL: press ↓ at any time — before it hits, and after it hit or was guarded (a tap during the hit pause counts). He is free at once and guards on his own for the frames that were left; the armor runs on for the frames it would still have had.</small></td><td class="cmd">→ → + I</td></tr>
@@ -55,7 +58,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Twin Jab Palm<small>Qi Jab, Twin Qi Jab, Qi Palm Thrust. High, High. 6F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
           <tr><td>Twin Jab Upper<small>Qi Jab, Twin Qi Jab, Rising Upper. High. 6F · −16 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>Kick-Palm Burst<small>Quick Kick, Kick-Palm Burst. High. 5F · −16 guarded · knockdown.</small></td><td class="cmd">J, I</td></tr>
-          <tr><td>Iron Elbow<small>Qi Palm, Iron Elbow. High, High. 9F · −16 guarded · knockdown (a wall splat near a wall).</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>Iron Elbow<small>Qi Palm, Iron Elbow. High, High. 9F · −16 guarded · knockdown (a WALL SMASH within 200 px of a wall).</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars and can be cancelled into from any normal or technique that hits.</p>
@@ -63,6 +66,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Cancels.</b> U, J, I, K, ↓ + U and ↓ + J cancel into any technique (on hit or guard) or a super (on hit). Jump attacks cancel into an air technique or the air Lv2 on hit.</p>
       <p class="note"><b>Highs and crouching.</b> High normals and strings pass over a crouching fighter; techniques and supers can’t be ducked.</p>
       <p class="note"><b>Juggles.</b> A launch sends them high and they fall at the normal pace; 8 juggle hits, then they drop out, and one bounce per combo. In a juggle the jump goes up to their height.</p>
+      <p class="note"><b>Wall smash (Tetsu only).</b> Wall Smash Palm (air) or Iron Elbow (near a wall) drives them into the wall: freeze, shake, 45 damage, they stick for about 22 frames, slide down and land in a 40-frame standing hit-stun, so the combo goes on on the ground. It is not a juggle hit, a lift or a bounce (it uses none of the limits), once per combo, and it never knocks out by itself. Carry route: Rising Fist, Qi Push Palm, Rush Kick, Wall Smash Palm.</p>
       <button class="pill watch" data-watch="brawler">▶ Watch Tetsu’s sample combos</button>
     </article>
     <article class="card brawler" data-tab="brawler" data-lang="ja" hidden>
@@ -87,6 +91,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>流星蹴り<small>中段。10F・ガード−5・ヒット：ダウン（コンボ中はバウンド）。</small></td><td class="cmd">空中で ↓ + K</td></tr>
           <tr><td>落気槌<small>中段・2ヒット。11F・ガード−8・ヒット：ダウン。 しゃがんで着地。</small></td><td class="cmd">空中で → → + I</td></tr>
           <tr><td>空中旋風脚<small>中段・2ヒット。15F・ガード−5・ヒット：ダウン。</small></td><td class="cmd">空中で ← ← + K</td></tr>
+          <tr><td>気掌押し<small>中段。10F・ガード−6・宙に浮いた相手を前へ140px運ぶ（一緒に飛ぶ）。空中のみ。</small></td><td class="cmd">空中で → → + U</td></tr>
+          <tr><td>突進蹴り<small>中段・2ヒット。12F・ガード−10・1発ごとに80px運ぶ（合計160px）。</small></td><td class="cmd">空中で → → + J</td></tr>
+          <tr><td>壁砕き掌<small>中段。14F・ガード−14・横へ330px吹き飛ばす。射程内に壁があれば<b>壁砕き</b>（下記）、なければダウン。</small></td><td class="cmd">空中で ← ← + I</td></tr>
           <tr><td>気弾<small>上段。近くで15F（300px離れると38F）・飛距離403px・ガード−5（遠くからは+4）・ヒット+4（遠くからは+20）。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>流星拳<span class="tg ovh">中段</span><small>中段・2ヒット。近くで26F（300px離れると32F）・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>気功ドライブ掌<span class="tg arm">アーマー</span><span class="tg can">キャンセル可</span><small>上段。振り下ろす手刀。14F・ガード−19・ヒット+14。 6〜29Fアーマー（1発耐える）。キャンセル：当たる前も、ヒット／ガード後も、いつでも↓（ヒットストップ中の一瞬の入力も有効）。すぐ動けて、残りのフレーム分だけ自動でガードする。アーマーは本来続くはずだった分だけ続く。</small></td><td class="cmd">→ → + I</td></tr>
@@ -117,7 +124,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>連拳掌打<small>気の突き→気の連拳→気の掌突き。上段・上段。6F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
           <tr><td>連拳昇打<small>気の突き→気の連拳→昇り打ち。上段。6F・ガード−16・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>蹴り掌打<small>速蹴り→蹴り掌打。上段。5F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">J, I</td></tr>
-          <tr><td>鉄肘<small>気掌→鉄肘。上段・上段。9F・ガード−16・ヒット：ダウン（壁際なら壁張り付き）。</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>鉄肘<small>気掌→鉄肘。上段・上段。9F・ガード−16・ヒット：ダウン（壁まで200px以内なら壁砕き）。</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技はゲージを本数で使い、当たった通常技・必殺技からキャンセルできる。</p>
@@ -125,6 +132,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>キャンセル。</b> U・J・I・K・↓+U・↓+Jは必殺技（ヒット・ガード）か超必殺技（ヒット）へキャンセルできる。ジャンプ攻撃はヒットで空中必殺技か空中Lv2へ。</p>
       <p class="note"><b>上段としゃがみ。</b> 上段の通常技と連続技はしゃがんだ相手の上を空振りする。必殺技と超必殺技はしゃがんでもかわせない。</p>
       <p class="note"><b>空中コンボ。</b> 打ち上げは高く上がり、普通の速さで落ちる。8ヒットで落ちる。バウンドは1回。コンボ中のジャンプは相手の高さまで届く。</p>
+      <p class="note"><b>壁砕き（テツ専用）。</b> 壁砕き掌（空中）か、壁際の鉄肘で相手を壁へ叩きつける。ヒットストップ・画面揺れ・45ダメージ、約22F壁に張り付き、滑り落ちて立ちの40Fのひるみになるので、地上で連続技が続く。ジャグルのヒット数・打ち上げ・バウンドには数えない。1コンボに1回、これだけで倒れることはない。運びルート：昇拳 → 気掌押し → 突進蹴り → 壁砕き掌。</p>
       <button class="pill watch" data-watch="brawler">▶ テツのコンボ見本を見る</button>
     </article>
 `);

@@ -694,6 +694,7 @@ Object.assign(LABEL_JA, {
   "Qi Palm": "気掌", "Axe Kick": "踵落とし", "Rising Fist": "昇拳", "Qi Sweep": "気払い", "Qi Blast": "気弾",
   "Air Jab": "空中弱パンチ", "Air Kick": "空中弱キック", "Air Palm": "空中掌", "Shoulder Charge": "鉄山靠", "Push Parry": "押し受け", "Cyclone Lariat": "旋風ラリアット",
   "Qi Jab": "気の突き", "Quick Kick": "速蹴り", "Low Jab": "下段突き", "Axe Drop": "空中踵落とし", "Meteor Kick": "流星蹴り",
+  "Qi Push Palm": "気掌押し", "Rush Kick": "突進蹴り", "Rush Kick 1": "突進蹴り1", "Rush Kick 2": "突進蹴り2", "Wall Smash Palm": "壁砕き掌",
   "Falling Qi Hammer": "落気槌", "Falling Qi Hammer (drop)": "落気槌（落下）", "Rising Upper (crouching)": "昇り打ち（しゃがみ）",
   "Cyclone Air Kick": "空中旋風脚", "Cyclone Air Kick (rising arc)": "空中旋風脚（上昇）", "Cyclone heel (overhead)": "旋風脚の踵（中段）",
   "Meteor Fist 1": "流星拳1", "Meteor Fist 3": "流星拳2", "Qi Drive Palm": "気功ドライブ掌",

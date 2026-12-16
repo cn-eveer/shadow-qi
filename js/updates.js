@@ -4,6 +4,13 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.15', date: '2026-12-16', notes: [
+    { g: 'テツ', items: [
+      '空中の新技：→→＋U 気掌押し、→→＋J 突進蹴り、←←＋I 壁砕き掌。浮かせた相手を壁まで運べる。',
+      '壁砕き：壁際で相手を叩きつけて連続技が続く（ジャグル・バウンドには数えない）。',
+      '鉄肘（I,I）は壁の近くで壁砕きになる。',
+    ] },
+  ] },
   { v: '1.7.14', date: '2026-12-16', notes: [
     { g: '全員', items: [
       'ガードされると最低−6F不利。連続技は1発ずつ最後まで動き、最後の一撃は−16F。',
