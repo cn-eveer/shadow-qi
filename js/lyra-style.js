@@ -304,10 +304,10 @@ JA_SUPER['PRISM BARRAGE'] = 'プリズムバラージ'; // (the banner)
 // J: a standing rune seal. Someone on the floor can't walk or dash through it; when they reach it, crystals burst up out of the ground under them (60, launches, can't be guarded)
 // and the seal is spent. A jump goes over it.
 // K: a circle high in the air (about the top of a jump). Someone who jumps up into it has a crystal fall on them from above (60, knocks them down, can't be guarded) and it is spent.
-const LY_TRAP = { g: { r: 46, y: 0 }, f: { r: 46, y: 0 }, a: { r: 105, y: 205 } }, LY_TRAP_FORM = 12, LY_TRAP_LIFE = 312;
+const LY_TRAP = { g: { r: 46 * LY_BOX, y: 0 }, f: { r: 46 * LY_BOX, y: 0 }, a: { r: 105, y: 205 } }, LY_TRAP_FORM = 12, LY_TRAP_LIFE = 312;
 function lyTrapMove(id) { const G = id === 'lyraGroundTrap', k = G ? 'g' : 'f'; // ← ← + J: a rune seal close in front of her; ← ← + K: the same seal, far out — both quick to set
   return { id, label: G ? 'Rune Seal' : 'Far Rune Seal', startup: G ? 12 : 14, active: 2, recovery: 22, wind: G ? 'lyPlantW' : 'lySummonW', pose: G ? 'lyTrapG' : 'lyTrapA', selfMove: true, noGuardLag: true, hitbox: null, dmg: 0,
-    onFrame(f, o, mf) { if (mf === 2) { f.lyTrap = {}; /* (one seal at a time: setting a new one removes the other) */ const d = G ? 130 : LY_FAR * LY_SHRINK; /* (the far seal always lands where K lands: fixed, whatever the gap) */ f.lyTrap[k] = { x: clamp(f.x + f.facing * d, WALL_L + 30, WALL_R - 30), t: 0 }; sfx('charge'); }
+    onFrame(f, o, mf) { if (mf === 2) { f.lyTrap = {}; /* (one seal at a time: setting a new one removes the other) */ const d = (G ? 130 : LY_FAR * LY_SHRINK) + 46 * (1 - LY_BOX); /* (the seal is 60% smaller; its far edge stays where it was) */ /* (the far seal always lands where K lands: fixed, whatever the gap) */ f.lyTrap[k] = { x: clamp(f.x + f.facing * d, WALL_L + 30, WALL_R - 30), t: 0 }; sfx('charge'); }
       const T = f.lyTrap && f.lyTrap[k]; if (T && mf % 2 === 0 && mf < 18) parts.push({ type: 'aura', x: T.x + rnd(-LY_TRAP[k].r, LY_TRAP[k].r), y: GROUND - LY_TRAP[k].y - rnd(0, 40), vx: 0, vy: -1.2, life: 14, max: 14, r: 3, col: '215,170,255' }); } }; }
 const lyTrapOf = (L, k) => L && L.key === 'psychic' && isSpec(L) && L.lyTrap && L.lyTrap[k] && L.lyTrap[k].t >= LY_TRAP_FORM ? L.lyTrap[k] : null;
 { const base = update; update = function (f, o, inp) {
@@ -357,11 +357,11 @@ function lyDrawTraps(f) { const t = globalT;
 { const base = drawFighter; drawFighter = function (f) { if (f && f.key === 'psychic' && isSpec(f)) lyDrawTraps(f); return base.apply(this, arguments); }; }
 
 // ---------- Orb Burst: a ray from each of her three orbs while the power-up lasts, from the staff tip alone otherwise ----------
-const LY_U_MAX = 320; // (← ← + U ray: no further than K's farthest hit)
+const LY_U_MAX = 320 + 26; // (← ← + U ray: no further than K's farthest hit)
 function lyCap(f, x, y, tx, ty) { const dx = tx - x; return Math.abs(tx - f.x) > LY_U_MAX ? [f.x + Math.sign(dx || f.facing) * LY_U_MAX, ty] : [tx, ty]; }
 function lyOrbRay(f, o, i, n) { const [x, y] = sorbPos(f, i, n), [tx, ty] = lyCap(f, x, y, o.x, GROUND - (jumpedOver(o) ? 0 : o.y) - 80 * o.ch.scale), hu = hurtbox(o, true);
   parts.push({ type: 'ray', x, y, x1: tx, y1: ty, life: 12, max: 12, col: '150,200,255' }); sfx('zap'); const q = f.sorbs[i]; if (q) q.cd = 40;
-  const hb = hu && rayBoxes(x, y, tx, ty).find(b => overlap(b, hu)); if (!hb || jumpedOver(o)) return;
+  const hb = hu && rayBoxes(x, y, tx, ty, LY_BOX).find(b => overlap(b, hu)); if (!hb || jumpedOver(o)) return;
   applyHit(f, o, { dmg: 16, stun: 16, bstun: 8, push: 1, type: 'mid', chip: true, hitstop: 4, proj: true, str: 1, gdrain: 4, juggle: true, jugVy: 5, label: 'Orb Burst' }, Math.sign(o.x - f.x) || f.facing, hb, hu); }
 { const base = specialMove; specialMove = function (id) { const mv = base.apply(this, arguments); if (!mv || id !== 'orbBurst') return mv;
   mv.onFrame = (f, o, mf) => { const n = f.sorbs ? f.sorbs.length : 0; if (n) { if (mf >= 12 && (mf - 12) % 3 === 0 && (mf - 12) / 3 < n) lyOrbRay(f, o, (mf - 12) / 3, n); } else if (mf === 12) burstRay(f, o, 0, 1); }; return mv; }; }

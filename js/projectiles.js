@@ -56,9 +56,9 @@ function lyraTip(f) { // where the crystal on Lyra's staff is right now (screen 
   return [f.x + (f.animDX || 0) + f.facing * s * cx, GROUND - f.y - (f.ch.hover ? hoverOf(f) : 0) - s * (cy + hip)];
 }
 // a ray's hitbox: small boxes all along it, from where it starts to where it ends (screen coords in, world boxes out); kept a few frames for the training overlay
-function rayBoxes(sx, sy, tx, ty) {
+function rayBoxes(sx, sy, tx, ty, k = 1) { const hr = 10 * k;
   const n = Math.max(2, Math.ceil(Math.hypot(tx - sx, ty - sy) / 18)), out = [];
-  for (let i = 0; i <= n; i++) { const x = sx + (tx - sx) * i / n, y = GROUND - (sy + (ty - sy) * i / n); out.push({ x0: x - 10, x1: x + 10, y0: Math.max(0, y - 10), y1: y + 10 }); }
+  for (let i = 0; i <= n; i++) { const x = sx + (tx - sx) * i / n, y = GROUND - (sy + (ty - sy) * i / n); out.push({ x0: x - hr, x1: x + hr, y0: Math.max(0, y - hr), y1: y + hr }); }
   (game.dbgRays = game.dbgRays || []).push({ boxes: out, t: game.frame });
   return out;
 }
@@ -69,7 +69,7 @@ function tripleRay(f, o) {
     const tip = lyraTip(f), sx = tip[0], sy = tip[1] + (k - 1) * 4; // (all three out of the crystal on her staff)
     const oy = jumpedOver(o) ? 0 : o.y, tx = inRange ? o.x : f.x + f.facing * reach, ty = GROUND - oy - (55 + k * 32) * o.ch.scale; // (aimed where they stand: jump over the rays)
     parts.push({ type: 'ray', x: sx, y: sy, x1: tx, y1: ty, life: 14, max: 14, col: '210,190,255', w: 1.3 });
-    const hb = hu && rayBoxes(sx, sy, tx, ty).find(b => overlap(b, hu)); // (only where the ray actually passes: a ray over someone crouched misses)
+    const hb = hu && rayBoxes(sx, sy, tx, ty, LY_BOX).find(b => overlap(b, hu)); // (only where the ray actually passes: a ray over someone crouched misses)
     if (!hb || jumpedOver(o)) continue;
     applyHit(f, o, { dmg: k === 2 ? 24 : 14, stun: 18, bstun: 10, push: 1, type: 'mid', chip: true, hitstop: k === 2 ? 8 : 3, proj: true, str: 1, gdrain: 8, juggle: true, jugVy: 5,
       stunT: k === 2 ? 62 : undefined, stunKind: 'psy', label: 'Triple Ray' }, Math.sign(o.x - f.x) || f.facing, hb, hu);
@@ -77,7 +77,7 @@ function tripleRay(f, o) {
 }
 function puffCol(x, h, col) { for (let i = 0; i < 12; i++) parts.push({ type: 'aura', x: x + rnd(-24, 24), y: GROUND - h + rnd(-50, 50), vx: rnd(-1.5, 1.5), vy: rnd(-1.5, 0.5), life: rnd(14, 24), max: 24, r: rnd(3, 6), col }); }
 function spawnPFist(f, o) { // a phantom fist flying on its own
-  projs.push(Object.assign({ id: ++serial, type: 'pfist', owner: f, r: 22, stun: 18, bstun: 10, hitstop: 7, chip: true, dir: Math.sign(o.vx) || f.facing }, o));
+  projs.push(Object.assign({ id: ++serial, type: 'pfist', owner: f, r: 22 * LY_BOX, stun: 18, bstun: 10, hitstop: 7, chip: true, dir: Math.sign(o.vx) || f.facing }, o)); // (the shard's hit box is 40% of before, like her other spells)
   if (!o.superHit || Math.random() < 0.4) sfx('palm');
 }
 function tgt0(p) { return other(p.owner); }
@@ -108,7 +108,7 @@ function burstRay(f, o, i, n) { // Orb Burst: a ray from an orb (or her hand) st
   parts.push({ type: 'ray', x: pos[0], y: pos[1], x1: tx, y1: ty, life: 12, max: 12 });
   sfx('zap');
   if (f.orbCD && f.orbCD[i] != null) f.orbCD[i] = Math.max(f.orbCD[i], 60);
-  const hb = hu && rayBoxes(pos[0], pos[1], tx, ty).find(b => overlap(b, hu)); // (only where the ray actually passes)
+  const hb = hu && rayBoxes(pos[0], pos[1], tx, ty, LY_BOX).find(b => overlap(b, hu)); // (only where the ray actually passes)
   if (!hb || jumpedOver(o)) return;
   applyHit(f, o, { dmg: orbCount(f) ? 16 : 30, stun: 16, bstun: 8, push: 1, type: 'mid', chip: true, hitstop: 4, proj: true, str: 1, gdrain: 4, juggle: true, jugVy: 5, label: 'Orb Ray' }, Math.sign(o.x - f.x) || f.facing, hb, hu);
 }

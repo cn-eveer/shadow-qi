@@ -5,10 +5,10 @@ const S = (key, when, inp) => ({ key, when, inp });
 // Kuro's, Tetsu's and Mei's sample combos are the frame data page's lists: js/spec-demos.js fills these (their old string combos are gone)
 const KURO_DEMOS = [], TETSU_DEMOS = [], BAO_DEMOS = [];
 const LYRA_DEMOS = [
-  { name: '1. Glyph Trip: one juggle', cpu: { min: 0, max: 105 }, tail: 'rune burst, rune chain, trinity burst', ax: 400, bx: 490,
+  { name: '1. Glyph Trip: one juggle', cpu: { min: 0, max: 105 }, tail: 'rune burst, rune chain, trinity burst', ax: 400, bx: 540,
     note: 'Up close, ↓ + K: a glyph opens under their feet and launches them. Rune burst, rune chain, trinity burst.',
     steps: [S('↓ + K', 'start', { btn: 'hk', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
-  { name: '1. Glyph Trip: two juggles', cpu: { min: 0, max: 105 }, tail: 'rune burst, Levitate, rune burst, rune chain, trinity burst', ax: 400, bx: 490,
+  { name: '1. Glyph Trip: two juggles', cpu: { min: 0, max: 105 }, tail: 'rune burst, Levitate, rune burst, rune chain, trinity burst', ax: 400, bx: 540,
     note: 'The glyph launches them, rune burst, then → → + J: Levitate lifts them a second time. Rune burst, rune chain, and K: Trinity Burst.',
     steps: [S('↓ + K', 'start', { btn: 'hk', down: true }), S('U', 'air', { btn: 'lp' }), S('→ → + J', 'cancel', { btn: 'lk', ff: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '2. Psychic Lift: one juggle', cpu: { min: 180, max: 430 }, tail: 'rune burst, rune chain, trinity burst', ax: 250, bx: 600,
