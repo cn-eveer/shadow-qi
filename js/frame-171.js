@@ -154,7 +154,7 @@ const F171 = (() => {
       if (mf === 1) m.farStart = Math.abs(o.x - f.x) >= 302.4; // (1.7.27: the −12 is decided by the gap at the input: 300 px; the first frame steps him back 5 px, hence 302.4)
       if (m.tx0 == null) { m.tx0 = f.x; m.tdir = Math.sign(o.x - f.x) || f.facing; m.tD = m.chainN ? 0 : Math.max(0, Math.min(88, Math.abs(o.x - f.x) - 90)); /* (a Beast Chain link comes out of a fight already on top of them: no run-in) */ m.tDone = 0; }
       m.tDone = Math.max(0, (f.x - m.tx0) * m.tdir); m.runNow = false; if (mf <= 5 && m.tDone < m.tD - 0.5 && (m.tHold = (m.tHold || 0) + 1) < 40) { m.runNow = true; const v = Math.min(14, m.tD - m.tDone); f.x = clamp(f.x + m.tdir * v, WALL_L, WALL_R); if (mf >= 5) f.mf = 4; } // (1.7.34: the same run as Ox Stampede — 14 px/F, up to a fifth of the stage; the clock waits at frame 4 until he has run it, then he vanishes)
-      if (mf === 6) { f.hidden = true; f.invul = 10; puff(f.x, 60); sfx('vanish'); }
+      if (mf === 6) { puff(f.x, 60); sfx('vanish'); } /* (1.7.14 owner: the run-in is ARMORED, not invincible: he stays visible and hittable until he reappears above them) */
       if (mf === 10) { const side = Math.sign(o.x - f.x) || f.facing, up = o.y > 30 || (o.state === 'knock' && o.juggle); f.move.limbUp = up ? 18 : 6;
         if (f.key === 'ninja' && f.move.f171t && f.move.f171t.blk != null) f.move.blockAdv = f.move.advBlock = f.move.farStart ? -12 : f.move.f171t.blk; // (1.7.21: a long-range read is paid better: −12 on guard from 300 px or more, −19 closer)
         f.tele = up ? { x1: clamp(o.x - side * 30, WALL_L, WALL_R), x2: clamp(o.x + side * 55, WALL_L, WALL_R), h: CEILING - 20 } : { x1: clamp(o.x - side * 105, WALL_L, WALL_R), x2: clamp(o.x - side * 25, WALL_L, WALL_R), h: 235 };

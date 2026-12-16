@@ -82,19 +82,13 @@ function invMotif(f, X, Y, s, fx) { // drawn over the fighter, additive light
   ctx.restore();
 }
 { const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
-  if (invLive(f)) { const fx = INV_FX[f.key] || INV_FX.ninja; if (!f.move.invShown) { f.move.invShown = true; popText(f.x, GROUND - f.y - 200, L('INVINCIBLE', '無敵'), '235,250,255'); }
-    if (game.frame % 3 === 0) { const x = f.x + rnd(-24, 24) * f.ch.scale, y = GROUND - f.y - rnd(20, 150) * f.ch.scale;
-      if (fx.motif === 'smoke') parts.push({ type: 'aura', x, y, vx: -f.facing * 1.5, vy: -0.6, life: 20, max: 20, r: rnd(5, 9), col: '190,170,235' });
-      else if (fx.motif === 'stars') parts.push({ type: 'aura', x, y: GROUND - f.y - rnd(0, 30), vx: 0, vy: 0.4, life: 22, max: 22, r: rnd(8, 13), col: '255,255,240' }); // (a puff of cloud)
-      else if (fx.motif === 'whirl') parts.push({ type: 'speed', x, y, vx: -f.facing * rnd(3, 7), vy: rnd(-1, 1), life: 8, max: 8, col: '255,240,200' });
-      else parts.push({ type: 'spark', x, y, vx: rnd(-1, 1), vy: -rnd(0.5, 2), life: 14, max: 14, col: fx.col }); } }
+  if (invLive(f)) { const fx = INV_FX[f.key] || INV_FX.ninja; 
+  }
   return r; }; }
-{ const base = drawFighter; drawFighter = function (f) {
-  if (invLive(f)) { const fx = INV_FX[f.key] || INV_FX.ninja, s = f.ch.scale, X = f.x + (f.animDX || 0), Y = GROUND - f.y, fl = globalT % 8 < 4 ? 0.5 : 0.28;
-    if (fx.trail) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let k = fx.trail; k >= 1; k--) drawBody(f.key, f.pose, X - f.facing * k * 16 * s, Y + k * 2, f.facing, f.hipUp, { scale: s, tint: glowTint(fx.col), alpha: 0.2 - k * 0.04 }); ctx.restore(); } // (ghost copies behind)
+{ const base = drawFighter; drawFighter = function (f) { // (INVINCIBLE, 1.7.14 owner: the whole body outline is filled with a steady grey highlight — no mirror flicker, no ghost trail, no orbiting motif, no text)
+  if (invLive(f)) { const s = f.ch.scale, X = f.x + (f.animDX || 0), Y = GROUND - f.y;
     const r = base.apply(this, arguments);
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; drawBody(f.key, f.pose, X, Y, f.facing, f.hipUp, { scale: s, tint: glowTint('240,250,255'), alpha: fl }); ctx.restore(); // (the pale flicker over him)
-    invMotif(f, X, Y, s, fx);
+    ctx.save(); drawBody(f.key, f.pose, X, Y, f.facing, f.hipUp, { scale: s, tint: glowTint('170,175,185'), alpha: 0.55 }); ctx.restore();
     return r; }
   return base.apply(this, arguments); }; }
 { const base = drawFighter; drawFighter = function (f) {

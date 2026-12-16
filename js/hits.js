@@ -519,7 +519,7 @@ function applyHit(a, d, h, side, hb, hu) {
     if (d.hp - dmg > 0 && (!acost || (d.guardOutT <= 0 && d.guard >= acost))) {
       if (acost) { d.guard -= acost; d.guardIdle = 0; d.armorHits = (d.armorHits || 0) + 1; }
       d.hp -= dmg; d.flash = 4; d.healT = 0;
-      sparks(cx, cy, 'hit'); sfx('hitL'); if (!d.armorT || game.frame - d.armorT > 20) { d.armorT = game.frame; popText(d.x, GROUND - d.y - 175, L('ARMOR', 'アーマー'), '125,235,255'); }
+      sparks(cx, cy, 'hit'); sfx('hitL'); d.armorT = game.frame;
       parts.push({ type: 'hex', x: cx, y: cy, r: 8, vr: 3, life: 12, max: 12, col: d.key === 'paladin' ? '200,230,255' : '125,235,255', rot: R() * 3 });
       a.meter = Math.min(a.ch.meterMax || 100, a.meter + dmg * MP_HIT); a.hitConnected = true; a.lastResult = 'armor';
       game.freeze = Math.max(game.freeze, 4); trackAdv(a, d, 'hit', h.label);
@@ -581,7 +581,7 @@ function applyHit(a, d, h, side, hb, hu) {
   // Aldric and Tanaka guard by themselves, but only while standing still: settled (not just after an attack), not walking, not pressing anything
   const autoBlock = d.ch.autoBlock && !d.ch.noGuard && d.state === 'stand' && d.y <= 0 && d.st >= 10 && Math.abs(d.vx) < 0.5 && !(d.inp && (d.inp.h || d.inp.btn || d.inp.down)) && !h.grab
     && !(d.ctrl instanceof Dummy && game.dummyMode !== 'guard'); // (a training dummy set to stand still stays hittable, for practising combos)
-  if (autoBlock && !holding) popTextOnce(d, L('AUTO GUARD', 'オートガード'));
+  
   // a crouching guard stops lows only — a mid hits someone crouching, as a counter hit (highs pass over them, see ducksUnder);
   // a standing guard stops highs and mids but not lows
   const noHeight = a.state === 'attack' && a.move && a.move.kNoHeight; // (kNoHeight: Kuro's supers have no height — guarded standing or crouching)
@@ -638,7 +638,7 @@ function applyHit(a, d, h, side, hb, hu) {
       : !(holding || autoBlock || autoAll) ? L('Not holding back: hold ← (away from them) to guard', '後ろに入れていない：相手と反対方向を押す')
       : lowHit && ovh ? L('A mid: guard standing (back only)', '中段：立ちガード（後ろだけ）')
       : lowHit && hc === 'mid' ? L('A stunning technique: guard standing (back only)', '気絶技：立ちガード（後ろだけ）') : null; // (a low that hits a standing guard shows nothing)
-    if (why) { d.guardWhyT = game.frame; popText(d.x, GROUND - d.y - 215, why, '255,230,150'); } }
+    if (why) { d.guardWhyT = game.frame; } }
   const inCombo = d.state === 'hitstun' || d.state === 'knock' || d.state === 'stunned'; // a stunned fighter can't escape, so the combo keeps counting
   const juggling = d.state === 'knock' && d.juggle;
   const punish = (d.state === 'attack' && d.move && d.mf > d.move.startup + d.move.active) || d.state === 'land';

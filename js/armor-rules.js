@@ -7,7 +7,7 @@
    one chosen technique per fighter (ARMOR_TABLE; the ones Tetsu, Aldric, Kappa and Miles already had stay, see below).
    Guard Dash (tackle), Tetsu's power-up, Lyra's anti-air armor are separate mechanics and are left alone. */
 const ARMOR_TABLE = { // key: { label: [first armored frame, hits absorbed] }  (it runs to the end of the active frames)
-  ninja: { 'Boar Tusk Tempest': [6, 1], 'Dog Cross Fang': [4, 1, 'half'], 'Ox Stampede Kick': [4, 1, 'half'] }, // ('half': Kuro's dashes — armor from the run until the FIRST HALF of the active frames is over; the other dash techniques, Rising Fang (low) and Dragon Drop (中段), stay without)
+  ninja: { 'Boar Tusk Tempest': [6, 1], 'Dog Cross Fang': [4, 1, 'half'], 'Ox Stampede Kick': [4, 1, 'half'], 'Dragon Drop Kick': [1, 1, 'dash'], 'Rat Feint Sweep': [7, 1, 'dash'] }, // ('dash': 1.7.14 owner, ← ← + J / → → + K are ARMORED during the dash — Rat until it stops, Dragon Drop until it reappears in the air (invincible there, js/air-invincible.js)) // ('half': Kuro's dashes — armor from the run until the FIRST HALF of the active frames is over; the other dash techniques, Rising Fang (low) and Dragon Drop (中段), stay without)
   staff: { 'Long Staff Lunge': [6, 1] },
   psychic: { 'Spirit Fist': [6, 1] },
   gunman: { 'Quick Draw': [5, 1], 'Roll Shot': [4, 1] },
@@ -20,7 +20,7 @@ const ARMOR_TABLE = { // key: { label: [first armored frame, hits absorbed] }  (
 };
 // armor that existed before and is NOT allowed any more: these are 中段 / 下段 moves
 const ARMOR_STRIP = { brawler: ['Cyclone Lariat', 'Rising Fist'], kappa: ['Shell Spin Dash'], alchemist: ['Bedrock Stride'] };
-const ARMOR_KEEP = { kappa: ['Pounce'] }; // (owner exceptions to 'no armor on 中段')
+const ARMOR_KEEP = { kappa: ['Pounce'], ninja: ['Dragon Drop Kick', 'Rat Feint Sweep'] }; // (owner exceptions to 'no armor on 中段')
 const armorStripped = (f, mv) => !!mv && !(ARMOR_KEEP[f.key] || []).includes(mv.label) && (mv.low === true || mv.overhead === true || (ARMOR_STRIP[f.key] || []).includes(mv.label));
 const armorRow = (f, mv) => mv && ARMOR_TABLE[f.key] && ARMOR_TABLE[f.key][mv.label];
 // guard meter taken by one absorbed hit: about 9 for a jab, 17 for a heavy blow
@@ -29,6 +29,6 @@ function armorCost(d, h) { return Math.max(5, Math.min(18, Math.round((h.gdrain 
   const mv = f && f.state === 'attack' && f.move; if (!mv) return base.apply(this, arguments);
   if (armorStripped(f, mv)) return false;
   const row = armorRow(f, mv);
-  if (row && !mv.super && !mv.parry) return f.mf >= row[0] && (row[2] !== 'half' || f.mf <= mv.startup + Math.floor((mv.active || 0) / 2)) && (f.armorHits || 0) < row[1] && !(f.guardOutT > 0) && f.guard > 0;
+  if (row && !mv.super && !mv.parry) return f.mf >= row[0] && (row[2] !== 'half' || f.mf <= mv.startup + Math.floor((mv.active || 0) / 2)) && (row[2] !== 'dash' || (mv.id === 'teleKick' ? f.mf <= 10 : !!f.shadowRun)) && (f.armorHits || 0) < row[1] && !(f.guardOutT > 0) && f.guard > 0;
   return base.apply(this, arguments);
 }; }

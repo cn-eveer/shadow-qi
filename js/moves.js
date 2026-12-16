@@ -231,7 +231,7 @@ function specialMoveBase(id) {
       onStart(f) { f.invul = 6; },
       onFrame(f, o, mf) {
         f.vx = 0;
-        if (mf === 6) { f.hidden = true; f.invul = 10; puff(f.x, 60); sfx('vanish'); }
+        if (mf === 6) { puff(f.x, 60); sfx('vanish'); }
         if (mf === 14) {
           // reappear above the opponent, then drop through them and land behind
           const side = Math.sign(o.x - f.x) || f.facing;
