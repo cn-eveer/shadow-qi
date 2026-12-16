@@ -13,6 +13,8 @@ if (SPEC.kagu) Object.assign(SPEC.kagu.HT, { 'Tenth Form: Dripping Fire': 'ovh',
 { const base = hasArmor; hasArmor = function (f) { const mv = f && f.key === 'alchemist' && f.state === 'attack' && f.move; if (mv && mv.id === 'afPillar' && mv.label === 'Pillar Spike' && AA_CTX && AA_CTX.air && f.mf >= 2) return true; return base.apply(this, arguments); }; } // (Hohen in armour: the Pillar Spike has armor against jump attacks and overheads, like the other anti-airs)
 if (SPEC.brawler) Object.assign(SPEC.brawler.HT, { 'Meteor Fist': 'ovh', 'Cyclone Lariat': 'mid', 'Axe Kick': 'ovh', 'Crescent Heel (overhead)': 'ovh' });
 if (SPEC.staff) Object.assign(SPEC.staff.HT, { 'Cloud Dive Strike': 'ovh', 'Cloud Somersault': 'ovh', 'Cyclone Cartwheel': 'ovh', 'Cartwheel Kick': 'ovh', 'Cartwheel Staff': 'ovh', 'Cyclone Launch': 'ovh' });
+// 1.7.16: Mei's new string steps and the Cloud Dragon Barrage are body-height blows (上段 type 2): they hit a crouching fighter too (the 1st thrust of I, I, I is her I, a high)
+if (typeof HEIGHTS !== 'undefined') { const H = HEIGHTS.staff = HEIGHTS.staff || {}; for (const l of ['Dragon Thrust 2', 'Dragon Thrust 3', 'Dragon Thrust 1', 'Dragon Thrust 4', 'Dragon Thrust 5', 'Dragon Thrust 6', 'Cloud Whirl 1', 'Cloud Whirl 2', 'Cloud Whirl 3', 'Cloud Whirl 4', 'Cloud Whirl 5', 'Rising Dragon']) H[l] = 'mid'; }
 if (SPEC.psychic) Object.assign(SPEC.psychic.HT, { 'Falling Star': 'ovh' });
 if (SPEC.paladin) Object.assign(SPEC.paladin.HT, { 'Crusader Leap': 'ovh' });
 if (SPEC.kappa) Object.assign(SPEC.kappa.HT, { 'Pounce': 'ovh' });

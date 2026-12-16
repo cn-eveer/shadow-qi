@@ -15,8 +15,8 @@
   if (!by('I, I, I')) {
     const first = { ...cl(by('I').hits[0]), rc: null, g: null, ht: null };
     D.push({ c: 'I, I, I', nm: 'Triple Dragon Thrust', hits: [first,
-      { l: 'Dragon Thrust 2', h: 'high', su: 12, ac: 4, a: [64, 158, 94, 118], st: 10, dm: 45, cx: 'super' },
-      { l: 'Dragon Thrust 3', h: 'high', su: 14, ac: 5, rc: 26, g: -16, ht: 4, a: [68, 166, 94, 118], st: 12, dm: 70, cx: 'super' }] });
+      { l: 'Dragon Thrust 2', h: 'mid', su: 12, ac: 4, a: [64, 158, 94, 118], st: 30, dm: 45, cx: 'super' },
+      { l: 'Dragon Thrust 3', h: 'mid', su: 14, ac: 5, rc: 26, g: -16, ht: 4, a: [68, 166, 94, 118], st: 40, dm: 70, cx: 'super' }] });
     Object.assign(SPEC_CFG.staff.strings, { 'I, I, I': ['mI2', 'mI3'] });
     Object.assign(SPEC_CFG.staff.stringPose, { mI2: ['thrustW', 'thrust'], mI3: ['thrustW', 'staffJab'] });
   }
