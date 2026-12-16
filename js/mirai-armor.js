@@ -16,7 +16,7 @@ CHARS.mirai.guardDmgMul = 0.6;
    after landing (an air move ends at the landing, and most of them hover and then fall). The guarder / the victim in plain hit-stun is re-set every frame to
    (her frames until free) + MR_AIR_BLK (-8 on guard) / MR_AIR_HIT (+10 on a hit). Knockdowns, launches and juggles keep their own rules (no hit-stun to set). */
 const MR_AIR_BLK = -6, MR_AIR_HIT = 12, MR_LAND_F = 3;
-function mrAirOk(a, h) { if (a && a.key === 'mirai' && isSpec(a) && a.y > 0 && a.state === 'jump' && h && h.proj) return true; /* (her air shot lands after the move ended, while she is still falling) */ const mv = a && a.key === 'mirai' && isSpec(a) && a.state === 'attack' && a.move; return !!mv && (a.y > 0 || mv.air || mv.id === 'mrPlunge') && !mv.super && !mv.parry && !mv.kGrab && !mv.kTackle && !mv.kPower && !mv.noAdv; }
+function mrAirOk(a, h) { if (a && a.key === 'mirai' && isSpec(a) && a.y > 0 && a.state === 'jump' && h && h.proj) return true; /* (her air shot lands after the move ended, while she is still falling) */ const mv = a && a.key === 'mirai' && isSpec(a) && a.state === 'attack' && a.move; return !!mv && (a.y > 0 || mv.air || mv.id === 'mrPlunge') && !mv.super && !mv.parry && !mv.kGrab && !mv.kTackle && !mv.kPower && !mv.noAdv && mv.id !== 'mrUpper'; }
 function mrFall(y, vy, g) { let n = 0; while ((y > 0 || vy > 0) && n < 300) { vy -= g; y += vy; n++; if (y <= 0) break; } return n; }
 function mrLeft(a) { // frames until she can act again
   if (a.state === 'attack' && a.move) { const mv = a.move; return Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf) + (a.y > 0 ? mrFall(a.y, 0, G * (a.jumpG || 1)) : 0) + MR_LAND_F; }
@@ -25,7 +25,7 @@ function mrLeft(a) { // frames until she can act again
   return 0; }
 { const base = applyHit; applyHit = function (a, d, h) {
   const air = mrAirOk(a, h), r = base.apply(this, arguments);
-  if (air && ((r === 'block' && d.state === 'blockstun') || (r === 'hit' && d.state === 'hitstun'))) d.mrAirAdv = { src: a, adv: r === 'block' ? MR_AIR_BLK : MR_AIR_HIT, st: d.state };
+  if (air && ((r === 'block' && d.state === 'blockstun') || (r === 'hit' && d.state === 'hitstun'))) d.mrAirAdv = { src: a, adv: r === 'block' ? (a.move && a.move.id === 'mrPlunge' ? -2 : MR_AIR_BLK) : MR_AIR_HIT, st: d.state };
   return r; }; }
 { const base = update; update = function (f, o) {
   const r = base.apply(this, arguments);
@@ -34,3 +34,16 @@ function mrLeft(a) { // frames until she can act again
     const m = o && o.mrAirAdv;
     if (m && m.src === f) { if (o.state === m.st && f.state !== 'stand' && f.state !== 'walk') o.stun = (o.st || 0) + Math.max(1, mrLeft(f) + m.adv); else o.mrAirAdv = null; } }
   return r; }; }
+
+/* Mirai → → + K Jet Charge (1.7.16, owner: a ground dash charge like the air → → + U that carries them up; she ends in the air, heavy minus on guard, armor):
+   once the charge has hit or been guarded she rises on the jets for 12F (her recovery is played in the air). */
+{ const base = update; update = function (f, o, inp) { const mv = f && f.key === 'mirai' && f.state === 'attack' && f.move;
+  if (mv && mv.id === 'mrUpper') { if (f.mf <= 1) f.mrRiseN = 0; if (f.hitConnected && (f.mrRiseN || 0) < 14) { f.mrRiseN = (f.mrRiseN || 0) + 1; f.vy = Math.max(f.vy, 14); } }
+  return base.apply(this, arguments); }; }
+
+/* Jet Plunge (air → → + K) recovers fast (1.7.16, owner: "faster recovery on the whip and the guard, less punishable"): the move's own clock ran on while she was still falling,
+   so after a low jump she sat 38-65F on the floor. Now the blow's window opens the frame she lands (9 active, 15 recovery), whatever height she dived from. */
+{ const base = update; update = function (f, o, inp) { const mv = f && f.key === 'mirai' && f.state === 'attack' && f.move;
+  if (mv && mv.id === 'mrPlunge') { if (f.mf <= 1) f.mrPlungeLanded = false;
+    if (!f.mrPlungeLanded && f.y <= 0 && f.mf > 3) { f.mrPlungeLanded = true; mv.startup = f.mf; mv.active = 9; mv.recovery = 15; } if (f.mrPlungeLanded && f.y <= 0) f.vy = 0; /* (the dive's own speed must not hop her back up after the move) */ }
+  return base.apply(this, arguments); }; }

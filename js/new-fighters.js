@@ -165,7 +165,7 @@ SPEC_DATA.mirai = [
   { c: '→ → + U', nm: 'Jet Knuckle', hits: [NH('Jet Knuckle', 'mid', 12, 3, 18, -7, 3, [40, 105, 70, 125], 48, { tr: 200, st: 8 })] },
   { c: '→ → + I', nm: 'Gatling Nail', hits: [NS('Gatling Nail 1', 'mid', 12, 2, [40, 125, 80, 120], 12, { tr: 60 }), NS('Gatling Nail 2', 'mid', 5, 2, [40, 125, 80, 120], 12), NS('Gatling Nail 3', 'mid', 5, 2, [40, 125, 80, 120], 12), NS('Gatling Nail 4', 'mid', 5, 2, [40, 125, 80, 120], 12), NH('Gatling Nail 5', 'mid', 5, 4, 22, -12, 'hit:kd', [40, 130, 80, 120], 26)] },
   { c: '→ → + J', nm: 'Rocket Kick', hits: [NH('Rocket Kick', 'mid', 12, 6, 22, -3, 4, [10, 120, 20, 100], 58, { tr: 340, st: 14 })] },
-  { c: '→ → + K', nm: 'Sky Lift', hits: [NH('Sky Lift', 'high', 12, 9, 28, -3, 'hit:launch', [25, 95, 60, 190], 66, { tr: 60 })] },
+  { c: '→ → + K', nm: 'Jet Charge', hits: [NH('Jet Charge', 'mid', 12, 9, 34, -28, 'hit:launch', [25, 115, 30, 180], 66, { tr: 200, st: 8 })] }, // (1.7.16: a jet charge like the air → → + U on the floor: armored, launches them, she ends in the air)
   { c: '← ← + U', nm: 'Holo Shield', hits: [NH('Holo Shield (stance)', null, 6, 24, 26, null, null, null, 0), NS('Holo Shield', 'mid', 5, 5, [20, 110, 50, 140], 38, { })] },
   { c: '← ← + I', nm: 'Typhoon Core', hits: [NH('Typhoon Core', 'mid', 26, 8, 22, 6, 'hit:stun', null, 70, { p: 350 })] },
   { c: '← ← + J', nm: 'Drone Launcher', hits: [NH('Drone Launcher', 'mid', 16, 3, 20, -6, 'hit:stun', null, 36, { p: 380 })] },
@@ -257,7 +257,7 @@ SPEC_CFG.mirai = {
     '→ → + U': { id: 'mrJetKnuckle', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'mrGunW', dsp: 14, poses: ['mrGunA'], winds: ['mrGunW'] }, // (the arm's jet drives her in: → → is a rush of jets, ← ← the gadgets)
     '→ → + I': { id: 'mrBarrage', slot: 'fPH', mode: 'seq', go: 'step', travel: 120, poses: ['mrGunA', 'mrGunB', 'mrGunC'], winds: ['mrGunW', 'mrGunA', 'mrGunB'] },
     '→ → + J': { id: 'mrJetKick', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'mrJetLow', dsp: 17, poses: ['mrJetLow'], winds: ['mrJetW'] }, // (flat out: her hurt box is low enough for a high blow to pass over)
-    '→ → + K': { id: 'mrUpper', slot: 'fKH', mode: 'seq', go: 'dash', goPose: 'mrUpperW', dsp: 9, poses: ['mrUpper'], winds: ['mrUpperW'] },
+    '→ → + K': { id: 'mrUpper', slot: 'fKH', mode: 'seq', go: 'dash', goPose: 'mrRush', dsp: 14, poses: ['mrRush'], winds: ['mrRush'] },
     '← ← + U': { id: 'mrParry', slot: 'bP', mode: 'parry', counter: 'mrCounter', base: 'pushParry', parryPose: 'mrParry', poses: ['mrParryShot'], winds: ['mrParry'] },
     '← ← + I': { id: 'mrTyphoon', slot: 'bPH', mode: 'shot' },
     '← ← + J': { id: 'mrDrone', slot: 'bK', mode: 'shot' },
@@ -326,7 +326,7 @@ const NF_JA = { // move names (every hit's name too) and sample-combo names
   'Air Spring Punch': '空中バネパンチ', 'Air Snap Boot': '空中スナップブーツ', 'Dive Blaster': 'ダイブブラスター', 'Rocket Stomp': 'ロケットストンプ', 'Spring and Updraft': 'バネ・アップドラフト', 'Updraft Burst': 'アップドラフト弾', 'Boot and Booster': 'ブーツ・ブースター', 'Booster Finish': 'ブースターフィニッシュ', 'Triple Spring': '三連バネ',
   'Pocket Rocket': 'ポケットロケット', 'Vortex Cannon': 'ボルテックス砲', 'Rapid Blaster': 'ラピッドブラスター', 'Rapid Shot 1': 'ラピッド弾一', 'Rapid Shot 2': 'ラピッド弾二', 'Rapid Shot 3': 'ラピッド弾三', 'Rocket Kick': 'ロケットキック', 'Cyclone Lift': 'サイクロンリフト',
   'Holo Shield': 'ホロシールド', 'Holo Shield (stance)': 'ホロシールド（構え）', 'Typhoon Core': 'タイフーンコア', 'Reverse Thruster': 'リバーススラスター', 'Propeller Kick': 'プロペラキック', 'Propeller Kick 1': 'プロペラキック一', 'Propeller Kick 2': 'プロペラキック二',
-  'Meteor Punch': 'メテオパンチ', 'Jet Plunge': 'ジェットプランジ', 'Jet Plunge (dive)': 'ジェットプランジ（降下）', 'Meteor Punch (dive)': 'メテオパンチ（降下）', 'Loop Boost': 'ループブースト', 'Loop Boost (loop)': 'ループブースト（宙返り）', 'Lv2 Super: Hyper Typhoon Cannon': 'Lv2超必殺技：ハイパー台風キャノン', 'Hyper Typhoon Cannon': 'ハイパー台風キャノン',
+  'Meteor Punch': 'メテオパンチ', 'Jet Charge': 'ジェットチャージ', 'Jet Plunge': 'ジェットプランジ', 'Jet Plunge (dive)': 'ジェットプランジ（降下）', 'Meteor Punch (dive)': 'メテオパンチ（降下）', 'Loop Boost': 'ループブースト', 'Loop Boost (loop)': 'ループブースト（宙返り）', 'Lv2 Super: Hyper Typhoon Cannon': 'Lv2超必殺技：ハイパー台風キャノン', 'Hyper Typhoon Cannon': 'ハイパー台風キャノン',
   'Boost Tackle': 'ブーストタックル', 'Lv2 Super: Hyper Typhoon Cannon (air)': 'Lv2超必殺技：ハイパー台風キャノン（空中）', 'Hyper Typhoon Cannon (air)': 'ハイパー台風キャノン（空中）', 'Sky Cannon 1': '空中キャノン一', 'Sky Cannon 2': '空中キャノン二', 'Sky Cannon 3': '空中キャノン三', 'Sky Cannon Finish': '空中キャノン・フィニッシュ',
   'Lv3 Super: Gadget Full Course': 'Lv3超必殺技：ガジェット・フルコース', 'Gadget Full Course': 'ガジェット・フルコース', 'Lv3 Super: Gadget Full Course (air)': 'Lv3超必殺技：ガジェット・フルコース（空中）', 'Gadget Full Course (air)': 'ガジェット・フルコース（空中）', 'Grand Cyclone': '大竜巻',
   'Full Course 1': 'フルコース一', 'Full Course 2': 'フルコース二', 'Full Course 3': 'フルコース三', 'Full Course 4': 'フルコース四', 'Full Course 5': 'フルコース五', 'Full Course 6': 'フルコース六', 'Full Course 7': 'フルコース七', 'Full Course 8': 'フルコース八', 'Full Course 9': 'フルコース九', 'Full Course 10': 'フルコース十', 'Full Course 11': 'フルコース十一',
