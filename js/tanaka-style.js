@@ -179,7 +179,9 @@ const TAQ = { // (the shots and the parries are listed too, for the move list an
 const TAP = { // the parries (← ← + U / I / J): the parry's stance, and the answer to a blow caught from the front
   taBowParry: { l: 'Bow Parry', stance: 'taBowP', ans: 'taApology', al: 'Rising Apology', ah: 'mid', dm: 46, ht: 'hit:launch', a: [10, 130, 30, 210], pose: 'taApo', wind: 'taBowP', eff: 'launch' },
   taAngelWard: { l: "Angel's Ward", stance: 'taWard', ans: 'taHaloSmite', al: 'Halo Smite', ah: 'mid', dm: 60, ht: 'hit:kd', a: [10, 150, 60, 170], pose: 'taHalo', wind: 'taWard', eff: 'kd' },
-  taDevilTrap: { l: "Devil's Trap", stance: 'taTrapP', ans: 'taTailTrip', al: 'Tail Trip', ah: 'low', dm: 46, ht: 'hit:launch', a: [0, 150, 0, 50], pose: 'taTail', wind: 'taTrapP', eff: 'launch', low: true },
+  // (1.7.16, owner: ← ← + J like Kagura's Chasing Ember: a dashing counter, +12 on hit, not against lows; the angel's own version replaces Heaven's Gaze. See js/tanaka-chase.js)
+  taDevilTrap: { l: 'Rebuttal Rush', stance: 'taCutW', ans: 'taRebuttal', al: 'Rebuttal Strike', ah: 'mid', dm: 52, ht: null, a: [30, 110, 70, 125], pose: 'taCut', wind: 'taCutW', eff: 'hit' },
+  taAngelRush: { l: 'Halo Rush', stance: 'taWard', ans: 'taHaloRush', al: 'Halo Rush Strike', ah: 'mid', dm: 52, ht: null, a: [30, 110, 70, 125], pose: 'taHalo', wind: 'taWard', eff: 'hit' },
 };
 const TA_SHOT = { taCard: { l: 'Business Card', h: 'mid', su: 12, rc: 16, g: 6, ht: 10, dm: 32 }, taStapler: { l: 'Stapler Toss', h: 'mid', su: 16, rc: 20, g: 8, ht: 12, dm: 46 } };
 { const hit = (l, h, su, ac, rc, g, ht, a, dm, o) => ({ l, h, su, ac, rc, g, ht, a, dm, ...(o || {}) });
@@ -597,7 +599,7 @@ const TA_BURN = { t: 180, every: 18 };
 { const base = update; update = function (f) { if (f && f.taBurnT > 0) { if (game.phase !== 'fight' || f.ko) f.taBurnT = 0; else { f.taBurnT--; if (f.taBurnT % TA_BURN.every === 0 && f.hp > 1) f.hp = Math.max(1, f.hp - 1);
       if (globalT % 5 === 0) parts.push({ type: 'aura', x: f.x + rnd(-16, 16), y: GROUND - f.y - rnd(10, 150), vx: 0, vy: -rnd(0.6, 1.4), life: 18, max: 18, r: rnd(2, 3.5), col: '255,110,50' }); } }
   return base.apply(this, arguments); }; }
-const TA_FORM_SP = { angel: { fP: 'taAJab', fPH: 'taAFist', fK: 'taAGlide', fKH: 'taAAscend', bP: 'saBless', bPH: 'taAngelCall', bK: 'saRay', bKH: 'taDevilCall' },
+const TA_FORM_SP = { angel: { fP: 'taAJab', fPH: 'taAFist', fK: 'taAGlide', fKH: 'taAAscend', bP: 'saBless', bPH: 'taAngelCall', bK: 'taAngelRush', bKH: 'taDevilCall' },
   devil: { fP: 'taDLunge', fPH: 'taDMaul', fK: 'taDLash', fKH: 'taDHook', bP: 'sdBeckon', bPH: 'taAngelCall', bK: 'sdChainB', bKH: 'taDevilCall' } };
 function taLookCh(kind) { if (TA_LOOK[kind] && TA_LOOK[kind].__base === CHARS.salary) return TA_LOOK[kind]; const src = kind === 'angel' ? ANGEL_CH : DEVIL_CH;
   return TA_LOOK[kind] = { ...CHARS.salary, __base: CHARS.salary, possess: src.possess, idle: src.idle, crouchPose: src.crouchPose, auraCol: src.auraCol, fxCol: src.fxCol, hitFx: src.hitFx, meterCol: src.meterCol,

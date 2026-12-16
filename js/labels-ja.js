@@ -763,3 +763,5 @@ Object.assign(LABEL_JA, {
   "Feather Flick": "羽根はじき", "Halo Swing": "光輪振り", "Pilgrim Step": "巡礼の足払い", "Wing Gust": "翼の突風", "Quill Prick": "羽ペン突き", "Rising Halo": "昇る光輪", "Sandal Sweep": "サンダル払い", "Wing Sweep": "翼払い",
   "Hell Hook": "地獄フック", "Horn Charge": "角突進", "Fork Jab": "三叉の突き", "Pitchfork Rise": "三叉の突き上げ", "Cloven Stomp": "蹄踏み"
 });
+
+Object.assign(LABEL_JA, { 'Rebuttal Rush': '反論ダッシュ', 'Rebuttal Strike': '反論の一撃', 'Halo Rush': '光輪ダッシュ', 'Halo Rush Strike': '光輪の一撃' });
