@@ -17,8 +17,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>Hip Shot<small>High, 8F, guard −15, hit +2, 29. A quick shot from the hip as he steps back. Reaches about a third of the stage. Cancels into a technique on a hit or a guard.</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>Shin Shot<small>Low, 7F, guard −17, hit +2, 41. Slides in and shoots at their shins.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Twin Shot<small>High, 11F, guard −20, hit +2, 60 (two shots). Plants his feet and fires both guns; hits a crouching fighter too.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Heavy Shot<small>High, 9F, guard −14, 80, knocks down. One big shot with a hard recoil.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Twin Shot<small>High, 11F, guard −13, hit −6 (no hit-stun), 60 (two shots). Plants his feet and fires both guns; hits a crouching fighter too.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Heavy Shot<small>High, 9F, guard −16, hit −6 (no hit-stun), 80, knocks down. One big shot with a hard recoil.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Snap Shot<small>Low, 9F, guard −17, hit +2, 24, short range. A crouching quick draw — his fastest button.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Crouch Shot<small>Low, 10F, guard −18, hit +3, 37. Slides low and shoots at the shin.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Sky Shot<span class="tg aa">Anti-air</span><small>Low, 13F, guard −23, 75, launches. Fires at the floor in front of him: the bullet ricochets up off it and lifts them (no further than his normal shots). Starts a juggle.</small></td><td class="cmd">↓ + I</td></tr>
@@ -73,8 +73,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>腰だめ撃ち<small>上段、発生8F、ガード−15、ヒット+2、29。下がりながら腰から素早く一発。画面の約3分の1まで届く。ヒット・ガード時に必殺技へキャンセルできる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>すね撃ち<small>下段、発生7F、ガード−17、ヒット+2、41。滑り込んですねを撃つ。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>二丁撃ち<small>上段、発生11F、ガード−20、ヒット+2、60（2発）。足を踏ん張って両方の銃を撃つ。しゃがみにも当たる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>ヘビーショット<small>上段、発生9F、ガード−14、80、ダウン。反動の大きい一発。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>二丁撃ち<small>上段、発生11F、ガード−13、ヒット−6（のけぞりなし）、60（2発）。足を踏ん張って両方の銃を撃つ。しゃがみにも当たる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>ヘビーショット<small>上段、発生9F、ガード−16、ヒット−6（のけぞりなし）、80、ダウン。反動の大きい一発。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>スナップショット<small>下段、発生9F、ガード−17、ヒット+2、24、射程は短い。しゃがんだままの早撃ち：一番速いボタン。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>しゃがみ撃ち<small>下段、発生10F、ガード−18、ヒット+3、37。低く滑ってすねを撃つ。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>スカイショット<span class="tg aa">対空</span><small>下段、発生13F、ガード−23、75、打ち上げ。目の前の床を撃ち、跳ね上がった弾が相手を持ち上げる（通常技の弾と同じ距離まで）。追撃の起点。</small></td><td class="cmd">↓ + I</td></tr>
