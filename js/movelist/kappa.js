@@ -24,7 +24,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Dish Throw<small>High. 15F up close (34F from 300 px away) · −5 guarded (+4 from far away) · +4 on hit (+21 from far away). The dish on his head flies out spinning and comes back (he’s bald until it does). One hit; from far away he is ahead after it, so a U follows.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Water Bubble<small>Mid. 22F to throw; a lobbed bubble that bursts on them about 50 frames later and leaves them dizzy and dripping (56F of stun on a hit). It lands long after he has recovered, so it has no guard number: it is a trap.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Claw Frenzy<span class="tg arm">Armor</span><small>High. 14F · −12 guarded · knockdown. He charges across the stage, armored, and rakes them down in a wild X (one hit).</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Water Cannon<small>High. 14F · recovery 32F · −32 guarded · knockdown. A jet of water from his beak, across about two fifths of the stage.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Water Cannon<small>High. 28F · recovery 20F · −20 guarded · knockdown. A jet of water from his beak, across about two fifths of the stage.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Belly Slide<small>Low. 18F · −8 guarded · launches. He drops flat and slides in along the floor.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Pounce<span class="tg ovh">Mid</span><span class="tg arm">Armor</span><small>Mid. 26F · −19 guarded · bounces them. A leap like a wild animal, claws first. Armor from frame 4 to the end of its active frames (absorbs one hit; the one mid with armor, by design).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Shell Parry<small>A parry from the 4th frame for 14 frames: he curls into the shell. A blow from the front is caught and the shell bumps them away (50 damage, knockdown).</small></td><td class="cmd">← ← + U</td></tr>
@@ -86,7 +86,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>皿投げ<small>上段。近くで15F（300px離れると34F）・ガード−5（遠くからは+4）・ヒット+4（遠くからは+21）。頭の皿が回転しながら飛んで戻ってくる（戻るまでは皿なし）。ヒットは1回。遠くから当たるとこちらが有利なのでUが続く。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>水玉<small>中段。投げるまで22F。放物線を描く水泡が約50フレーム後に弾け、相手を濡らして目を回す（ヒット時56Fの気絶）。着弾はカッパが動けるようになったずっと後なのでガード硬直差はなし：罠として使う。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>狂乱の爪<span class="tg arm">アーマー</span><small>上段。14F・ガード−12・ダウン。アーマー付きで画面を駆け抜け、荒々しいX字の爪で叩き伏せる（1ヒット）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>水鉄砲<small>上段。14F・硬直32F・ガード−32・ダウン。くちばしから放つ水流が画面の約5分の2を貫く。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>水鉄砲<small>上段。28F・硬直20F・ガード−20・ダウン。くちばしから放つ水流が画面の約5分の2を貫く。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>腹ばいスライド<small>下段。18F・ガード−8・打ち上げ。平たく伏せて床を滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>飛びかかり<span class="tg ovh">中段</span><span class="tg arm">アーマー</span><small>中段。26F・ガード−19・バウンド。野獣のように爪を先に飛びかかる。4フレ目から持続の終わりまでアーマー（1発耐える。中段で唯一アーマーがある技）。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>甲羅受け流し<small>4フレ目から14フレームの受け流し：甲羅に丸まる。正面の攻撃を受けると甲羅で突き飛ばす（50ダメージ・ダウン）。</small></td><td class="cmd">← ← + U</td></tr>

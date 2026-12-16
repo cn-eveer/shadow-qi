@@ -39,7 +39,7 @@ const F171 = (() => {
     paladin: { // Aldric
       'sp.fP': { su: 16, rec: 16, blk: -14 }, 'sp.fPH': { blk: -18 }, 'sp.fK': { su: 24, rec: 18, blk: -18 } },
     kappa: {
-      'sp.fPH': { su: 14, rec: 29, blk: -27 }, 'sp.fP': { su: 14, rec: 14, blk: -14 }, 'sp.bPH': { su: 18, rec: 16, blk: -12 }, 'sp.fK': { su: 20, rec: 14, blk: -16 } },
+      'sp.fPH': { su: 28, rec: 17, blk: -15 }, 'sp.fP': { su: 14, rec: 14, blk: -14 }, 'sp.bPH': { su: 18, rec: 16, blk: -12 }, 'sp.fK': { su: 20, rec: 14, blk: -16 } },
     gunman: {  // Jesse
       'sp.bK': { su: 16, rec: 14, blk: -14, air: true }, 'sp.fPH': { su: 12, rec: 18, blk: -18 }, 'bf.hp': { su: 14, rec: 10, blk: -10 }, 'sp.fKH': { su: 14, rec: 10, blk: -10 } },
     salary: {  // Tanaka (1.7.16: the leaps and dashes start up sooner: Smash / Rush Kick / Slide / Dogeza were 25 / 25 / 23 / 21 frames to the hit)
