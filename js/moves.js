@@ -48,7 +48,7 @@ function normalMove(ch, kind, str, stance) {
 // a steady-speed horizontal path: x0 toward tx at v px per frame, stopping when it gets there (1.7.10: the same speed whatever the distance)
 const lerpV = (x0, tx, frames, v) => x0 + Math.sign(tx - x0) * Math.min(Math.abs(tx - x0), v * frames);
 // Tetsu's three heavy charges used to take 34-48 frames to land from 300 px (the 'dash moves land by about frame 26-30' rule is built into the data-driven fighters only). From far away they now close the same distance faster; close up nothing changes.
-const TETSU_LEAP_N = 18, TETSU_CHARGE_V = 18, TETSU_CHARGE_T = 11, TETSU_LARIAT_T = 16;
+const TETSU_LEAP_N = 9, TETSU_LEAP_MIN = 7, TETSU_CHARGE_V = 22, TETSU_CHARGE_T = 8, TETSU_LARIAT_T = 9; // (1.7.16: Tetsu lands by frame 24)
 function normalMoveBase(ch, kind, str, stance) {
   const isK = kind === 'k', air = stance === 'j';
   const hb = NB[stance][kind][str].slice();
@@ -1183,7 +1183,7 @@ function specialMoveBase(id) {
           const P = f.move.startup;
           if (mf < P) { f.y = 0; f.x = f.leap.x0; return; }
           if (mf === P && !f.hitConnected) {
-            const N = f.leap.n != null ? f.leap.n : (f.leap.n = clamp(Math.ceil(Math.abs(f.leap.tx - f.leap.x0) / 10), 12, TETSU_LEAP_N)), t = f.leap.t = (f.leap.t || 0) + 1; // (1.7.14: from far away the leap is faster, not longer: at most TETSU_LEAP_N frames, so it lands by about frame 32 from 300 px instead of 39; the distance is the same)
+            const N = f.leap.n != null ? f.leap.n : (f.leap.n = clamp(Math.ceil(Math.abs(f.leap.tx - f.leap.x0) / 10), TETSU_LEAP_MIN, TETSU_LEAP_N)), t = f.leap.t = (f.leap.t || 0) + 1; // (1.7.14: from far away the leap is faster, not longer: at most TETSU_LEAP_N frames, so it lands by about frame 32 from 300 px instead of 39; the distance is the same)
             if (t <= N) { f.x = lerpV(f.leap.x0, f.leap.tx, t, Math.max(10, Math.abs(f.leap.tx - f.leap.x0) / N)); f.y = peak * Math.sin(Math.PI * t / N); f.mf = mf - 1; if (t === N) { f.y = 0; dustAt(f.x + f.facing * 30, true); cracks(f.x + f.facing * 40); parts.push({ type: 'ering', x: f.x + f.facing * 40, y: GROUND, r: 8, vr: 7, life: 14, max: 14, col: '125,235,255' }); game.shake = Math.max(game.shake, 5); sfx('land'); } return; }
           }
           if (f.y > 0) { f.y = Math.max(0, f.y - 25); if (f.y === 0) { dustAt(f.x + f.facing * 30, true); game.shake = Math.max(game.shake, 4); sfx('land'); } }

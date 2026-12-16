@@ -1266,6 +1266,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card brawler" data-tab="brawler" data-lang="en">
       <h2>TETSU<span>Qi Brawler</span></h2>
       <p class="blurb">A Bajiquan qi master: every strike stamps down into a wide horse stance. Strong, plus-on-guard normals, armored charges (Qi Drive Palm, Shoulder Charge), an invincible Cyclone Lariat in the air, and qi blasts from afar.</p>
+      <p class="note"><b>24F limit (v1.7.16).</b> Nothing of Tetsu's starts up, stays active or recovers longer than 24F. His rushes (Meteor Fist, Qi Drive Palm, Qi Scoop, Shoulder Charge, Cyclone Lariat) must connect by frame 24 or they stop short and go into recovery: Meteor Fist and the Lariat reach about 100–150 px, the Shoulder Charge and Scoop about 200 px.</p>
       <p class="note"><b>Armor (v1.7.14).</b> Qi Drive Palm and Shoulder Charge have armor from frame 6 to the end of their active frames: each absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
@@ -1289,7 +1290,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Rush Kick<small>Mid · 2 hits. 12F · −10 guarded · carries them 80 px with each kick (160 px).</small></td><td class="cmd">→ → + J in the air</td></tr>
           <tr><td>Wall Smash Palm<small>Mid. 14F · −14 guarded · drives them 330 px sideways. A wall in reach = <b>WALL SMASH</b> (see below); otherwise a knockdown.</small></td><td class="cmd">← ← + I in the air</td></tr>
           <tr><td>Qi Blast<small>High. 15F up close (38F from 300 px away) · travels 403 px · −5 guarded (+4 from far away) · +4 on hit (+20 from far away).</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Meteor Fist<span class="tg ovh">Mid</span><small>Mid · 2 hits. 29F up close (32F from 300 px away) · −12 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Meteor Fist<span class="tg ovh">Mid</span><small>Mid · 2 hits. 24F up close (32F from 300 px away) · −12 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Qi Drive Palm<span class="tg arm">Armor</span><span class="tg can">Cancel</span><small>High. A downward hand chop (手刀). 17F · −19 guarded · +14 on hit. Armor 6–29F (absorbs one hit). CANCEL: press ↓ at any time — before it hits, and after it hit or was guarded (a tap during the hit pause counts). He is free at once and guards on his own for the frames that were left; the armor runs on for the frames it would still have had.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Qi Scoop<small>Low. 17F · −8 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Shoulder Charge<span class="tg arm">Armor</span><span class="tg can">Cancel</span><small>High · 2 hits. 17F up close (22F from 200 px, 29F from 300 px away) · −19 guarded · knocks them down. Armor 6–29F (absorbs one hit). CANCEL: press ↓ from the 2nd frame on — before it hits, and after it hit or was guarded — and the charge stops: the rest of its active and recovery frames are skipped, he can move at once, and he guards on his own for as many frames as were left (at most 60).</small></td><td class="cmd">→ → + K</td></tr>
@@ -1332,6 +1333,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card brawler" data-tab="brawler" data-lang="ja" hidden>
       <h2>テツ<span>気の拳士</span></h2>
       <p class="blurb">八極拳の気功使い。震脚で踏み込んで打つ。ガードされても有利な通常技、アーマー付きの突進（気功ドライブ掌・鉄山靠・旋風ラリアット）、遠くからの気弾、飛び込みにはアーマー付きの昇拳。</p>
+      <p class="note"><b>24F上限（v1.7.16）。</b>鉄の技は発生・持続・硬直のどれも24Fを超えない。突進技（流星拳・気功ドライブ掌・気の掬い・ショルダーチャージ・旋風）は24F目までに当たらなければ手前で止まって硬直に入る：流星拳と旋風は約100〜150px、ショルダーと掬いは約200pxまで。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Qi Drive PalmとShoulder Chargeは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
@@ -1355,7 +1357,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>突進蹴り<small>中段・2ヒット。12F・ガード−10・1発ごとに80px運ぶ（合計160px）。</small></td><td class="cmd">空中で → → + J</td></tr>
           <tr><td>壁砕き掌<small>中段。14F・ガード−14・横へ330px吹き飛ばす。射程内に壁があれば<b>壁砕き</b>（下記）、なければダウン。</small></td><td class="cmd">空中で ← ← + I</td></tr>
           <tr><td>気弾<small>上段。近くで15F（300px離れると38F）・飛距離403px・ガード−5（遠くからは+4）・ヒット+4（遠くからは+20）。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>流星拳<span class="tg ovh">中段</span><small>中段・2ヒット。近くで29F（300px離れると32F）・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>流星拳<span class="tg ovh">中段</span><small>中段・2ヒット。近くで24F（300px離れると32F）・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>気功ドライブ掌<span class="tg arm">アーマー</span><span class="tg can">キャンセル可</span><small>上段。振り下ろす手刀。17F・ガード−19・ヒット+14。 6〜29Fアーマー（1発耐える）。キャンセル：当たる前も、ヒット／ガード後も、いつでも↓（ヒットストップ中の一瞬の入力も有効）。すぐ動けて、残りのフレーム分だけ自動でガードする。アーマーは本来続くはずだった分だけ続く。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>気の掬い<small>下段。17F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>鉄山靠<span class="tg arm">アーマー</span><span class="tg can">キャンセル可</span><small>上段・2ヒット。近くで14F（200px離れると22F・300px離れると29F）・ガード−19・ヒット：ダウン。 6〜29Fアーマー（1発耐える）。 ↓キャンセル：2フレ目以降（当てる前も、当てた・ガードされた後も）に↓を押すと技が止まり、残りの持続・硬直は飛ばして、すぐ動ける。残りのフレーム数（最大60）のあいだ自動でガードする。</small></td><td class="cmd">→ → + K</td></tr>
@@ -3887,7 +3889,7 @@ function normalMove(ch, kind, str, stance) {
 // a steady-speed horizontal path: x0 toward tx at v px per frame, stopping when it gets there (1.7.10: the same speed whatever the distance)
 const lerpV = (x0, tx, frames, v) => x0 + Math.sign(tx - x0) * Math.min(Math.abs(tx - x0), v * frames);
 // Tetsu's three heavy charges used to take 34-48 frames to land from 300 px (the 'dash moves land by about frame 26-30' rule is built into the data-driven fighters only). From far away they now close the same distance faster; close up nothing changes.
-const TETSU_LEAP_N = 18, TETSU_CHARGE_V = 18, TETSU_CHARGE_T = 11, TETSU_LARIAT_T = 16;
+const TETSU_LEAP_N = 9, TETSU_LEAP_MIN = 7, TETSU_CHARGE_V = 22, TETSU_CHARGE_T = 8, TETSU_LARIAT_T = 9; // (1.7.16: Tetsu lands by frame 24)
 function normalMoveBase(ch, kind, str, stance) {
   const isK = kind === 'k', air = stance === 'j';
   const hb = NB[stance][kind][str].slice();
@@ -5022,7 +5024,7 @@ function specialMoveBase(id) {
           const P = f.move.startup;
           if (mf < P) { f.y = 0; f.x = f.leap.x0; return; }
           if (mf === P && !f.hitConnected) {
-            const N = f.leap.n != null ? f.leap.n : (f.leap.n = clamp(Math.ceil(Math.abs(f.leap.tx - f.leap.x0) / 10), 12, TETSU_LEAP_N)), t = f.leap.t = (f.leap.t || 0) + 1; // (1.7.14: from far away the leap is faster, not longer: at most TETSU_LEAP_N frames, so it lands by about frame 32 from 300 px instead of 39; the distance is the same)
+            const N = f.leap.n != null ? f.leap.n : (f.leap.n = clamp(Math.ceil(Math.abs(f.leap.tx - f.leap.x0) / 10), TETSU_LEAP_MIN, TETSU_LEAP_N)), t = f.leap.t = (f.leap.t || 0) + 1; // (1.7.14: from far away the leap is faster, not longer: at most TETSU_LEAP_N frames, so it lands by about frame 32 from 300 px instead of 39; the distance is the same)
             if (t <= N) { f.x = lerpV(f.leap.x0, f.leap.tx, t, Math.max(10, Math.abs(f.leap.tx - f.leap.x0) / N)); f.y = peak * Math.sin(Math.PI * t / N); f.mf = mf - 1; if (t === N) { f.y = 0; dustAt(f.x + f.facing * 30, true); cracks(f.x + f.facing * 40); parts.push({ type: 'ering', x: f.x + f.facing * 40, y: GROUND, r: 8, vr: 7, life: 14, max: 14, col: '125,235,255' }); game.shake = Math.max(game.shake, 5); sfx('land'); } return; }
           }
           if (f.y > 0) { f.y = Math.max(0, f.y - 25); if (f.y === 0) { dustAt(f.x + f.facing * 30, true); game.shake = Math.max(game.shake, 4); sfx('land'); } }
@@ -26922,6 +26924,28 @@ const TC_SPEED = 8, TC_F = 14, TC_GAP = 70, TC_HIT = 12;
 </script>
     <script>
 'use strict';
+/* ===== Tetsu: start-up, active and recovery at most 24F (1.7.16, owner) =====
+   (1) every Tetsu move that is not a super / power-up: active <= 24 and recovery <= 24 (TC24).
+   (2) the travelling techniques (Meteor Fist, Qi Drive Palm, Qi Scoop, Shoulder Charge, Cyclone Lariat): if nothing has hit by real frame 24 from the press
+       (wind-up counted), the hit window is closed there and he goes into his recovery, so the blow never comes out later than frame 24 (from far away it falls short).
+   TET_CAP_ON = false to measure without it. Projectiles (shots, waves) are not covered: their contact depends on the flight. */
+let TET_CAP_ON = true;
+const TC24 = 24, TET_TRAVEL_IDS = new Set(['meteorFist', 'tDrivePalm', 'qiSweep', 'shoulder', 'tornado']);
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
+  const m = f && f.key === 'brawler' && f.state === 'attack' ? f.move : null;
+  if (!TET_CAP_ON || !m || m.tetCapDone || m.super || m.kPower || m.startup >= 900) return r;
+  m.tetCapDone = true;
+  if (m.active < 900) { const lead = m.hitbox && m.hitFrom != null ? Math.max(0, m.startup - m.hitFrom) : 0; if (m.active + lead > TC24) m.active = TC24 - lead; } // (the readout counts the lead-in before hitFrom as active too)
+  if (m.recovery > TC24) m.recovery = TC24;
+  if (TET_TRAVEL_IDS.has(m.id)) { m.tcN = 0; m.tcPre = f.pre || 0; const of = m.onFrame;
+    m.onFrame = function (f2, o2, mf) { if (of) of.apply(this, arguments); m.tcN++;
+      if (m.tcPre + m.tcN > TC24 - 1 && !f2.hitConnected && !m.tcCut && f2.mf <= m.startup + m.active) { m.tcCut = true; f2.mf = m.startup + m.active + 1; f2.vx = 0; if (f2.y > 0) f2.y = 0; } }; }
+  if (typeof flFd === 'function') flFd(f, m);
+  return r; }; }
+
+</script>
+    <script>
+'use strict';
 /* ================= Power-up length (1.7.16, owner: "at least 20 seconds, some 30") =================
    P + K (Kuro: Beast Chain, Tetsu, Mei, Lyra, Aldric, Kappa, Jesse, Tanaka, Hohen, Kagura, Mirai, Uru, Miles). The timer is f.kAwake (frames, 60 per second), set by
    specPowerOn / the awaken hit from SPEC_POWER[key].t. 20 s for the attacking power-ups, 30 s for the ones that change the whole fight (a field, the tide, a ward, the golem armour). */
@@ -27066,6 +27090,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '技表：発生フレームを実測値に更新（10キャラ）。',
       '全ての当て身：円のエフェクトを非表示に。',
       'タナカ：通常・天使形態の ← ← + J が前進カウンターに（反論ダッシュ／光輪ダッシュ）。ヒット+12、下段には効かない。',
+      'テツ：発生・持続・硬直を全て24F以内に。突進技は24F目までに当たらないと止まる。',
       'カグラ：技表の当て身の数値と空中通常技の発生を修正。',
       'カグラ：← ← + J が前進カウンターに変更（追い火）。攻撃を受けると反撃してヒット+12。下段には効かない。',
       'カグラ：少し遠い相手に通常技を出すと自動で前に踏み込んで届くように。',
