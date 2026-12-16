@@ -658,7 +658,7 @@ function drawHeavyFX(f) {
       ctx.beginPath(); ctx.ellipse(f.x, yy, (82 - k * 10) * s, (15 - k * 2) * s, 0, ph, ph + Math.PI * 1.4); ctx.stroke();
     }
   }
-  if (mv.fx === 'ward') { // the parry circle held in front of his palms
+  if (mv.fx === 'ward' && SHOW_PARRY_CIRCLE) { // the parry circle held in front of his palms (1.7.16, owner: hidden for every parry; set SHOW_PARRY_CIRCLE = true to bring it back)
     const cx = f.x + f.facing * 58 * s, cy = GROUND - f.y - (mv.lowParry ? 44 : 108) * s, r = (mv.lowParry ? 40 : 46) * s; // (Aldric's low parry: down by the floor, round his shield)
     ctx.strokeStyle = `rgba(${FC},${0.8 * fade})`; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.ellipse(cx, cy, r * 0.38, r, 0, 0, Math.PI * 2); ctx.stroke();
@@ -857,6 +857,7 @@ function drawBrands(f) {
   }
   ctx.restore();
 }
+const SHOW_PARRY_CIRCLE = false;
 function drawFighter(f) {
   if (f.hidden) return;
   if (f.shadow) { drawShadowForm(f); return; }
