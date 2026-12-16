@@ -39,6 +39,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Air Typhoon Core<small>High. 14F · she stops in the air and fires ONE whirlwind down at an angle (26 damage) · stuns.</small></td><td class="cmd">← ← + I in the air</td></tr>
           <tr><td>Reverse Jet<span class="tg ovh">Mid</span><small>Mid. 10F · the heel first, then the jets throw her about 240 px back: an escape that still hits · −2 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + J in the air</td></tr>
           <tr><td>Sky Flare<span class="tg ovh">Mid</span><small>Mid. 9F · up and forward: the air anti-air · launches. Cancels into an air technique on hit.</small></td><td class="cmd">← → + U in the air</td></tr>
+          <tr><td>Air Catch<small>Grab, unblockable. 10F · reaches an airborne or a grounded opponent in front · knockdown · NO armor. All her air attacks are at most −10 on guard and at least +9 on hit (knockdowns excepted).</small></td><td class="cmd">U + I in the air</td></tr>
           <tr class="super"><td>Lv2: Magical Beam (2 bars)<small>9 hits. 7F · moves about 160 px · −20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Magical Beam (air) (2 bars)<small>7 hits. 7F · −18 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv3: Gadget Full Course (3 bars)<small>12 hits. 8F · moves about 220 px · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
@@ -97,6 +98,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>空中タイフーンコア<small>上段。発生14F · 空中でぴたりと止まり、風の渦を1つ、斜め下へ撃つ（26ダメージ） · 気絶。</small></td><td class="cmd">空中 ← ← + I</td></tr>
           <tr><td>リバースジェット<span class="tg ovh">中段</span><small>中段。発生10F · 先にかかとで蹴り、そのあとジェットで約240px後ろへ飛ぶ。逃げながら当てる技 · ガード時−2。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + J</td></tr>
           <tr><td>スカイフレア<span class="tg ovh">中段</span><small>中段。発生9F · 前上方への空中対空 · 打ち上げ。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← → + U</td></tr>
+          <tr><td>エアキャッチ<small>投げ（ガード不能）。発生10F · 空中の相手にも地上の相手にも届く · ダウン · アーマーなし。空中攻撃は全てガード時−10より軽く、ヒット時+9以上（ダウンは除く）。</small></td><td class="cmd">空中でU+I</td></tr>
           <tr class="super"><td>Lv2: 魔法少女ビーム（2ゲージ）<small>9ヒット。発生7F · 約160px進む · ガード時−20 · ダウン。</small></td><td class="cmd">← ← + パンチ+キック</td></tr>
           <tr class="super"><td>Lv2: 魔法少女ビーム（空中）（2ゲージ）<small>7ヒット。発生7F · ガード時−18 · ダウン。</small></td><td class="cmd">空中 ← ← + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: ガジェット・フルコース（3ゲージ）<small>12ヒット。発生8F · 約220px進む · ガード時−40 · 打ち上げ。</small></td><td class="cmd">→ → + パンチ+キック</td></tr>

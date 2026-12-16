@@ -6,7 +6,30 @@
    armor use cost (js/armor-rules.js `armorProbe`); jump normals do not. */
 { const base = hasArmor; hasArmor = function (f) {
   const mv = f && f.key === 'mirai' && isSpec(f) && f.state === 'attack' && f.move;
-  if (mv && f.y > 0 && !mv.super && !mv.parry && !mv.kGrab && !mv.kTackle && !mv.kPower) return (f.armorHits || 0) < 1 && !(f.guardOutT > 0) && f.guard > 0;
+  if (mv && f.y > 0 && !mv.super && !mv.parry && !mv.noArmor && !mv.kGrab && !mv.kTackle && !mv.kPower) return (f.armorHits || 0) < 1 && !(f.guardOutT > 0) && f.guard > 0;
   return base.apply(this, arguments); }; }
 /* Mirai's blows wear the guard meter down 40 % less (1.7.16, owner: "make Mirai's attacks cost less guard meter"; same `guardDmgMul` as Mei). */
 CHARS.mirai.guardDmgMul = 0.6;
+
+/* Mirai's air attacks (1.7.16, owner: "every in-air attack has less than -10 on guard and always more than +8 on hit"): counted from the moment she is FREE
+   after landing (an air move ends at the landing, and most of them hover and then fall). The guarder / the victim in plain hit-stun is re-set every frame to
+   (her frames until free) + MR_AIR_BLK (-8 on guard) / MR_AIR_HIT (+10 on a hit). Knockdowns, launches and juggles keep their own rules (no hit-stun to set). */
+const MR_AIR_BLK = -6, MR_AIR_HIT = 12, MR_LAND_F = 3;
+function mrAirOk(a, h) { if (a && a.key === 'mirai' && isSpec(a) && a.y > 0 && a.state === 'jump' && h && h.proj) return true; /* (her air shot lands after the move ended, while she is still falling) */ const mv = a && a.key === 'mirai' && isSpec(a) && a.state === 'attack' && a.move; return !!mv && a.y > 0 && !mv.super && !mv.parry && !mv.kGrab && !mv.kTackle && !mv.kPower && !mv.noAdv; }
+function mrFall(y, vy, g) { let n = 0; while ((y > 0 || vy > 0) && n < 300) { vy -= g; y += vy; n++; if (y <= 0) break; } return n; }
+function mrLeft(a) { // frames until she can act again
+  if (a.state === 'attack' && a.move) { const mv = a.move; return Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf) + (a.y > 0 ? mrFall(a.y, 0, G * (a.jumpG || 1)) : 0) + MR_LAND_F; }
+  if (a.state === 'jump') return mrFall(a.y, a.vy, G * (a.jumpG || 1)) + MR_LAND_F;
+  if (a.state === 'land') return Math.max(0, MR_LAND_F - (a.mrLandN || 0));
+  return 0; }
+{ const base = applyHit; applyHit = function (a, d, h) {
+  const air = mrAirOk(a, h), r = base.apply(this, arguments);
+  if (air && ((r === 'block' && d.state === 'blockstun') || (r === 'hit' && d.state === 'hitstun'))) d.mrAirAdv = { src: a, adv: r === 'block' ? MR_AIR_BLK : MR_AIR_HIT, st: d.state };
+  return r; }; }
+{ const base = update; update = function (f, o) {
+  const r = base.apply(this, arguments);
+  if (f && f.key === 'mirai') {
+    f.mrLandN = f.state === 'land' ? (f.mrLandN || 0) + 1 : 0;
+    const m = o && o.mrAirAdv;
+    if (m && m.src === f) { if (o.state === m.st && f.state !== 'stand' && f.state !== 'walk') o.stun = (o.st || 0) + Math.max(1, mrLeft(f) + m.adv); else o.mrAirAdv = null; } }
+  return r; }; }

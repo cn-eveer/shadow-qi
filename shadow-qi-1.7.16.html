@@ -2457,6 +2457,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Air Typhoon Core<small>High. 14F · she stops in the air and fires ONE whirlwind down at an angle (26 damage) · stuns.</small></td><td class="cmd">← ← + I in the air</td></tr>
           <tr><td>Reverse Jet<span class="tg ovh">Mid</span><small>Mid. 10F · the heel first, then the jets throw her about 240 px back: an escape that still hits · −2 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + J in the air</td></tr>
           <tr><td>Sky Flare<span class="tg ovh">Mid</span><small>Mid. 9F · up and forward: the air anti-air · launches. Cancels into an air technique on hit.</small></td><td class="cmd">← → + U in the air</td></tr>
+          <tr><td>Air Catch<small>Grab, unblockable. 10F · reaches an airborne or a grounded opponent in front · knockdown · NO armor. All her air attacks are at most −10 on guard and at least +9 on hit (knockdowns excepted).</small></td><td class="cmd">U + I in the air</td></tr>
           <tr class="super"><td>Lv2: Magical Beam (2 bars)<small>9 hits. 7F · moves about 160 px · −20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Magical Beam (air) (2 bars)<small>7 hits. 7F · −18 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv3: Gadget Full Course (3 bars)<small>12 hits. 8F · moves about 220 px · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
@@ -2515,6 +2516,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>空中タイフーンコア<small>上段。発生14F · 空中でぴたりと止まり、風の渦を1つ、斜め下へ撃つ（26ダメージ） · 気絶。</small></td><td class="cmd">空中 ← ← + I</td></tr>
           <tr><td>リバースジェット<span class="tg ovh">中段</span><small>中段。発生10F · 先にかかとで蹴り、そのあとジェットで約240px後ろへ飛ぶ。逃げながら当てる技 · ガード時−2。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + J</td></tr>
           <tr><td>スカイフレア<span class="tg ovh">中段</span><small>中段。発生9F · 前上方への空中対空 · 打ち上げ。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← → + U</td></tr>
+          <tr><td>エアキャッチ<small>投げ（ガード不能）。発生10F · 空中の相手にも地上の相手にも届く · ダウン · アーマーなし。空中攻撃は全てガード時−10より軽く、ヒット時+9以上（ダウンは除く）。</small></td><td class="cmd">空中でU+I</td></tr>
           <tr class="super"><td>Lv2: 魔法少女ビーム（2ゲージ）<small>9ヒット。発生7F · 約160px進む · ガード時−20 · ダウン。</small></td><td class="cmd">← ← + パンチ+キック</td></tr>
           <tr class="super"><td>Lv2: 魔法少女ビーム（空中）（2ゲージ）<small>7ヒット。発生7F · ガード時−18 · ダウン。</small></td><td class="cmd">空中 ← ← + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: ガジェット・フルコース（3ゲージ）<small>12ヒット。発生8F · 約220px進む · ガード時−40 · 打ち上げ。</small></td><td class="cmd">→ → + パンチ+キック</td></tr>
@@ -26369,10 +26371,33 @@ function armorProbe(f) {
    armor use cost (js/armor-rules.js `armorProbe`); jump normals do not. */
 { const base = hasArmor; hasArmor = function (f) {
   const mv = f && f.key === 'mirai' && isSpec(f) && f.state === 'attack' && f.move;
-  if (mv && f.y > 0 && !mv.super && !mv.parry && !mv.kGrab && !mv.kTackle && !mv.kPower) return (f.armorHits || 0) < 1 && !(f.guardOutT > 0) && f.guard > 0;
+  if (mv && f.y > 0 && !mv.super && !mv.parry && !mv.noArmor && !mv.kGrab && !mv.kTackle && !mv.kPower) return (f.armorHits || 0) < 1 && !(f.guardOutT > 0) && f.guard > 0;
   return base.apply(this, arguments); }; }
 /* Mirai's blows wear the guard meter down 40 % less (1.7.16, owner: "make Mirai's attacks cost less guard meter"; same `guardDmgMul` as Mei). */
 CHARS.mirai.guardDmgMul = 0.6;
+
+/* Mirai's air attacks (1.7.16, owner: "every in-air attack has less than -10 on guard and always more than +8 on hit"): counted from the moment she is FREE
+   after landing (an air move ends at the landing, and most of them hover and then fall). The guarder / the victim in plain hit-stun is re-set every frame to
+   (her frames until free) + MR_AIR_BLK (-8 on guard) / MR_AIR_HIT (+10 on a hit). Knockdowns, launches and juggles keep their own rules (no hit-stun to set). */
+const MR_AIR_BLK = -6, MR_AIR_HIT = 12, MR_LAND_F = 3;
+function mrAirOk(a, h) { if (a && a.key === 'mirai' && isSpec(a) && a.y > 0 && a.state === 'jump' && h && h.proj) return true; /* (her air shot lands after the move ended, while she is still falling) */ const mv = a && a.key === 'mirai' && isSpec(a) && a.state === 'attack' && a.move; return !!mv && a.y > 0 && !mv.super && !mv.parry && !mv.kGrab && !mv.kTackle && !mv.kPower && !mv.noAdv; }
+function mrFall(y, vy, g) { let n = 0; while ((y > 0 || vy > 0) && n < 300) { vy -= g; y += vy; n++; if (y <= 0) break; } return n; }
+function mrLeft(a) { // frames until she can act again
+  if (a.state === 'attack' && a.move) { const mv = a.move; return Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf) + (a.y > 0 ? mrFall(a.y, 0, G * (a.jumpG || 1)) : 0) + MR_LAND_F; }
+  if (a.state === 'jump') return mrFall(a.y, a.vy, G * (a.jumpG || 1)) + MR_LAND_F;
+  if (a.state === 'land') return Math.max(0, MR_LAND_F - (a.mrLandN || 0));
+  return 0; }
+{ const base = applyHit; applyHit = function (a, d, h) {
+  const air = mrAirOk(a, h), r = base.apply(this, arguments);
+  if (air && ((r === 'block' && d.state === 'blockstun') || (r === 'hit' && d.state === 'hitstun'))) d.mrAirAdv = { src: a, adv: r === 'block' ? MR_AIR_BLK : MR_AIR_HIT, st: d.state };
+  return r; }; }
+{ const base = update; update = function (f, o) {
+  const r = base.apply(this, arguments);
+  if (f && f.key === 'mirai') {
+    f.mrLandN = f.state === 'land' ? (f.mrLandN || 0) + 1 : 0;
+    const m = o && o.mrAirAdv;
+    if (m && m.src === f) { if (o.state === m.st && f.state !== 'stand' && f.state !== 'walk') o.stun = (o.st || 0) + Math.max(1, mrLeft(f) + m.adv); else o.mrAirAdv = null; } }
+  return r; }; }
 
 </script>
     <script>
@@ -26948,6 +26973,23 @@ const TC24 = 24, TET_TRAVEL_IDS = new Set(['meteorFist', 'tDrivePalm', 'qiSweep'
 </script>
     <script>
 'use strict';
+/* ===== Mirai: the air catch, U + I in the air (1.7.16, owner: "enable the in-air catch for Mirai, no armor") =====
+   She grabs whoever is in front of her (in the air or just below): unblockable, 10F start-up, 8F active, 22F recovery, 80 damage, knocks down.
+   NO armor (her other air attacks are all armored, js/mirai-armor.js; `mv.noArmor` is skipped there). MAC_ON = false to switch off. */
+let MAC_ON = true;
+const MAC_DMG = 80;
+function miraiAirCatchMove() { return { id: 'mrAirCatch', label: 'Air Catch', air: true, kSpec: true, noArmor: true, grab: true, unblockable: true, startup: 10, active: 8, recovery: 22,
+  wind: 'mrGrabReach', pose: 'mrGrabThrow', hitbox: [10, 130, -300, 130], dmg: MAC_DMG, stun: 30, bstun: 20, push: 0, type: 'mid', height: 'mid', hitstop: 10, gdrain: 0,
+  kd: true, kdVx: 5, kdVy: 5, noGuardLag: true, antiDone: true, fmDone: true, framesDone: true, airFollow: false,
+  onFrame(f) { f.vx = 0; if (f.mf === 1) f.vy = Math.min(f.vy || 0, 0); } }; }
+{ const base = update; update = function (f, o, inp) {
+  if (MAC_ON && f && f.key === 'mirai' && isSpec(f) && inp && inp.grab && f.y > 12 && !f.airAttacked && f.state === 'jump' && !(f.grabLock > 0)) {
+    f.airAttacked = true; startMove(f, miraiAirCatchMove(), 1); arguments[2] = inp = { ...inp, btn: null, grab: false }; sfx('draw'); }
+  return base.apply(this, arguments); }; }
+
+</script>
+    <script>
+'use strict';
 /* ================= Power-up length (1.7.16, owner: "at least 20 seconds, some 30") =================
    P + K (Kuro: Beast Chain, Tetsu, Mei, Lyra, Aldric, Kappa, Jesse, Tanaka, Hohen, Kagura, Mirai, Uru, Miles). The timer is f.kAwake (frames, 60 per second), set by
    specPowerOn / the awaken hit from SPEC_POWER[key].t. 20 s for the attacking power-ups, 30 s for the ones that change the whole fight (a field, the tide, a ward, the golem armour). */
@@ -27095,6 +27137,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'テツ：発生・持続・硬直を全て24F以内に。突進技は24F目までに当たらないと止まる。',
       'テツ：→→+U 流星拳が当たらない不具合を修正。',
       '全キャラ：空振り時も技が最後まで再生される（テツの突進・クロの犬牙が途中で終わる不具合）。ダッシュとジャンプの速度を全員同じに（クロの→→と同じ）。',
+      'ミライ：空中でU+Iの「空中キャッチ」が使えるように（アーマーなし、地上の相手にも届く）。',
+      'ミライ：空中攻撃は全てガード時−10より軽く、ヒット時+9以上に。',
       'カグラ：技表の当て身の数値と空中通常技の発生を修正。',
       'カグラ：← ← + J が前進カウンターに変更（追い火）。攻撃を受けると反撃してヒット+12。下段には効かない。',
       'カグラ：少し遠い相手に通常技を出すと自動で前に踏み込んで届くように。',
