@@ -8,7 +8,7 @@ const aaOverhead = (a, h) => !!(a && h && ((a.y || 0) > 12 || h.meteor || h.over
 { const base = applyHit; applyHit = function (a, d, h) { const prev = AA_CTX; AA_CTX = { air: aaOverhead(a, h) }; try { return base.apply(this, arguments); } finally { AA_CTX = prev; } }; }
 function aaArmor(f) { const mv = f && f.move; return !!(AA_CTX && AA_CTX.air && isSpec(f) && f.state === 'attack' && mv && ((AA_IDS[f.key] && AA_IDS[f.key].includes(mv.id)) || (AA_LABELS[f.key] && AA_LABELS[f.key].includes(mv.label))) && f.mf >= 2); } // (strong blows stop Tetsu and Jesse as a rule; an air attack or an overhead doesn't stop their anti-air)
 { const base = hasArmor; hasArmor = function (f) { if (aaArmor(f)) return true; return base.apply(this, arguments); }; }
-if (SPEC.mirai) Object.assign(SPEC.mirai.HT, { 'Jet Dive': 'ovh' }); // (1.7.7: an overhead for Mirai and for Kagura — a dive from above)
+if (SPEC.mirai) Object.assign(SPEC.mirai.HT, { 'Jet Dive': 'ovh', 'Jet Plunge': 'ovh' }); // (1.7.7: an overhead for Mirai and for Kagura — a dive from above)
 if (SPEC.kagu) Object.assign(SPEC.kagu.HT, { 'Tenth Form: Dripping Fire': 'ovh', 'Dripping Fire (dive)': 'ovh' });
 { const base = hasArmor; hasArmor = function (f) { const mv = f && f.key === 'alchemist' && f.state === 'attack' && f.move; if (mv && mv.id === 'afPillar' && mv.label === 'Pillar Spike' && AA_CTX && AA_CTX.air && f.mf >= 2) return true; return base.apply(this, arguments); }; } // (Hohen in armour: the Pillar Spike has armor against jump attacks and overheads, like the other anti-airs)
 if (SPEC.brawler) Object.assign(SPEC.brawler.HT, { 'Meteor Fist': 'ovh', 'Cyclone Lariat': 'mid', 'Axe Kick': 'ovh', 'Crescent Heel (overhead)': 'ovh' });

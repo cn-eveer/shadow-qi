@@ -4,7 +4,7 @@
    Instead EVERY attack she makes in the air is armored for the whole blow (jump normals and air techniques, not supers/grabs): one hit is absorbed
    (85 % damage, guard meter cost, `armorCost`), then it is a normal hit; with the guard meter empty there is no armor. Air TECHNIQUES also pay the
    armor use cost (js/armor-rules.js `armorProbe`); jump normals do not. */
-const MR_NOARM = ['mrHeelDive', 'mrAirLift', 'mrBackJet']; // (1.7.16, owner: in-air → → + J, → → + K and ← ← + J have no armor)
+const MR_NOARM = ['mrHeelDive', 'mrPlunge', 'mrBackJet']; // (1.7.16, owner: in-air → → + J, → → + K and ← ← + J have no armor)
 { const base = hasArmor; hasArmor = function (f) {
   const mv = f && f.key === 'mirai' && isSpec(f) && f.state === 'attack' && f.move;
   if (mv && f.y > 0 && !mv.super && !mv.parry && !mv.noArmor && !MR_NOARM.includes(mv.id) && !mv.kGrab && !mv.kTackle && !mv.kPower) return (f.armorHits || 0) < 1 && !(f.guardOutT > 0) && f.guard > 0;
@@ -16,7 +16,7 @@ CHARS.mirai.guardDmgMul = 0.6;
    after landing (an air move ends at the landing, and most of them hover and then fall). The guarder / the victim in plain hit-stun is re-set every frame to
    (her frames until free) + MR_AIR_BLK (-8 on guard) / MR_AIR_HIT (+10 on a hit). Knockdowns, launches and juggles keep their own rules (no hit-stun to set). */
 const MR_AIR_BLK = -6, MR_AIR_HIT = 12, MR_LAND_F = 3;
-function mrAirOk(a, h) { if (a && a.key === 'mirai' && isSpec(a) && a.y > 0 && a.state === 'jump' && h && h.proj) return true; /* (her air shot lands after the move ended, while she is still falling) */ const mv = a && a.key === 'mirai' && isSpec(a) && a.state === 'attack' && a.move; return !!mv && a.y > 0 && !mv.super && !mv.parry && !mv.kGrab && !mv.kTackle && !mv.kPower && !mv.noAdv; }
+function mrAirOk(a, h) { if (a && a.key === 'mirai' && isSpec(a) && a.y > 0 && a.state === 'jump' && h && h.proj) return true; /* (her air shot lands after the move ended, while she is still falling) */ const mv = a && a.key === 'mirai' && isSpec(a) && a.state === 'attack' && a.move; return !!mv && (a.y > 0 || mv.air || mv.id === 'mrPlunge') && !mv.super && !mv.parry && !mv.kGrab && !mv.kTackle && !mv.kPower && !mv.noAdv; }
 function mrFall(y, vy, g) { let n = 0; while ((y > 0 || vy > 0) && n < 300) { vy -= g; y += vy; n++; if (y <= 0) break; } return n; }
 function mrLeft(a) { // frames until she can act again
   if (a.state === 'attack' && a.move) { const mv = a.move; return Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf) + (a.y > 0 ? mrFall(a.y, 0, G * (a.jumpG || 1)) : 0) + MR_LAND_F; }

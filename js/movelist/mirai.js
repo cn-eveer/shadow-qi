@@ -26,7 +26,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Jet Knuckle<span class="tg arm">Armor</span><small>High. 20F · rushes about 200 px on the arm jet · −51 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−12 counted from then).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Gatling Nail<small>High. 5 hits. 20F · −52 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 18F later (−17 counted from then).</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Rocket Kick<small>High. 3 hits. 19F · moves about 340 px, flat out (her hurt box is low: a high passes over) · −47 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−8 counted from then).</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Sky Lift<span class="tg aa">Anti-air</span><small>High. 3 hits. 20F · −27 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Sky Lift<span class="tg aa">Anti-air</span><small>High. 3 hits. 20F · −8 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Holo Shield<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is High · 2 hits. 55F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Typhoon Core<small>High. 3 hits. 25F up close (59F from 300 px away) · travels 350 px · +1 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Drone Launcher<small>High. 2 hits. 16F up close (41F from 300 px away) · travels 380 px · −11 guarded · stuns.</small></td><td class="cmd">← ← + J</td></tr>
@@ -37,7 +37,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Jet Landing Axe<span class="tg ovh">Mid</span><small>Mid (overhead). Follow-up: press K after Jet Rush hit or was guarded; she dives and strikes on the ground at once · 16F after the press.</small></td><td class="cmd">K after in-air → → + U</td></tr>
           <tr><td>Jet Landing Sweep<span class="tg low">Low</span><small>Low. Follow-up: press I after Jet Rush hit or was guarded; she dives and sweeps at once · 16F after the press.</small></td><td class="cmd">I after in-air → → + U</td></tr>
           <tr><td>Jet Heel Dive<span class="tg ovh">Mid</span><small>Mid. 2 hits. 10F · a somersault, then she steers over them and drops straight down on the heel jet · −6 guarded. Hit, guarded or missed, she springs back up. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + J in the air</td></tr>
-          <tr><td>Air Sky Lift<span class="tg ovh">Mid</span><small>Mid. 11F · she climbs about 100 px straight up on the jets, kicking: for carrying a launched or airborne opponent higher · −16 guarded · launches. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + K in the air</td></tr>
+          <tr><td>Jet Plunge<span class="tg ovh">Mid</span><small>Mid (overhead). 10F · she dives STRAIGHT DOWN on the jets, heels first · about −6 guarded (counted from landing) · BOUNCES them on a hit (a juggle follow-up).</small></td><td class="cmd">→ → + K in the air</td></tr>
           <tr><td>Air Typhoon Core<small>High. 14F · she stops in the air and fires ONE whirlwind down at an angle (26 damage) · stuns.</small></td><td class="cmd">← ← + I in the air</td></tr>
           <tr><td>Reverse Jet<span class="tg ovh">Mid</span><small>Mid. 10F · the heel first, then the jets throw her about 240 px back: an escape that still hits · −2 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + J in the air</td></tr>
           <tr><td>Sky Flare<span class="tg ovh">Mid</span><small>Mid. 9F · up and forward: the air anti-air · launches. Cancels into an air technique on hit.</small></td><td class="cmd">← → + U in the air</td></tr>
@@ -86,7 +86,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ジェットナックル<span class="tg arm">アーマー</span><small>上段。発生14F · 腕のジェットで約200px突進 · ガード時−51 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で14F後に再び動ける（そこから数えると−12）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>ガトリング・ネイル<small>上段。5ヒット。発生15F · ガード時−52 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で18F後に再び動ける（そこから数えると−17）。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>ロケットキック<small>上段。3ヒット。発生14F · 低い姿勢で約340px進む（上段は上を通過） · ガード時−47 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で14F後に再び動ける（そこから数えると−8）。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>スカイリフト<span class="tg aa">対空</span><small>上段。3ヒット。発生15F · ガード時−27 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>スカイリフト<span class="tg aa">対空</span><small>上段。3ヒット。発生15F · ガード時−8 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ホロシールド<small>6F目から24F間の当て身（発生6F）。返しは上段・2ヒット。何も取れなければ全体で55F。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>タイフーンコア<small>上段。3ヒット。近くで26F（300px離れると59F）· 射程350px · ガード時+1 · スタン。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>ドローン射出<small>上段。2ヒット。近くで16F（300px離れると41F）· 射程380px · ガード時−11 · スタン。</small></td><td class="cmd">← ← + J</td></tr>
@@ -97,7 +97,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ジェットランディングアックス<span class="tg ovh">中段</span><small>中段。追撃：ジェットラッシュがヒット/ガードされた後にK。すぐ急降下して地上で打つ · 入力後16F。</small></td><td class="cmd">空中→ → + Uの後にK</td></tr>
           <tr><td>ジェットランディングスイープ<span class="tg low">下段</span><small>下段。追撃：ジェットラッシュがヒット/ガードされた後にI。すぐ急降下して足元を払う · 入力後16F。</small></td><td class="cmd">空中→ → + Uの後にI</td></tr>
           <tr><td>ジェットヒールダイブ<span class="tg ovh">中段</span><small>中段。2ヒット。発生10F · 宙返りのあと、相手の上へ寄ってからかかとのジェットで真下に急降下 · ガード時−6。ヒット・ガード・空振りのどれでも空中に跳ね返る。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + J</td></tr>
-          <tr><td>空中スカイリフト<span class="tg ovh">中段</span><small>中段。発生11F · ジェットで約100px真上へ昇りながら蹴り上げる。打ち上げた相手・空中の相手をさらに高く運ぶ用 · ガード時−16 · 打ち上げ。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + K</td></tr>
+          <tr><td>ジェットプランジ<span class="tg ovh">中段</span><small>中段。発生10F · ジェットで真下へ急降下（かかと落とし） · ガード時約−6（着地から数える） · ヒットで相手をバウンドさせる（追撃可）。</small></td><td class="cmd">空中→ → + K</td></tr>
           <tr><td>空中タイフーンコア<small>上段。発生14F · 空中でぴたりと止まり、風の渦を1つ、斜め下へ撃つ（26ダメージ） · 気絶。</small></td><td class="cmd">空中 ← ← + I</td></tr>
           <tr><td>リバースジェット<span class="tg ovh">中段</span><small>中段。発生10F · 先にかかとで蹴り、そのあとジェットで約240px後ろへ飛ぶ。逃げながら当てる技 · ガード時−2。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + J</td></tr>
           <tr><td>スカイフレア<span class="tg ovh">中段</span><small>中段。発生9F · 前上方への空中対空 · 打ち上げ。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← → + U</td></tr>
