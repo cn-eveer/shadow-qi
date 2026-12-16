@@ -7289,8 +7289,10 @@ function lyraParts(f, mv, o) {
     const w = (b.x1 - b.x0) * LY_BOX; if (d > 0) b.x0 = b.x1 - w; else b.x1 = b.x0 + w;
     if (mv.lyWide) { const nx = f.x + d * 30 * s; if (d > 0) b.x0 = Math.min(b.x0, nx); else b.x1 = Math.max(b.x1, nx); } // (her U and J normals: the long staff and its magic cover everything from just in front of her out to the far edge)
     const h = (b.y1 - b.y0) * LY_BOX; if (b.y0 > 0) { const m = (b.y0 + b.y1) / 2; b.y0 = m - h / 2; b.y1 = m + h / 2; } else b.y1 = h; }
+  for (const b of out) { if (b.x1 > WALL_R) { const dx = b.x1 - WALL_R; b.x0 -= dx; b.x1 = WALL_R; } if (b.x0 < WALL_L) { const dx = WALL_L - b.x0; b.x1 += dx; b.x0 = WALL_L; } } // (a spell cast at someone against the wall stays inside the stage: its box is pushed back in, still on them)
   return out.length ? out : null;
 }
+const lyWallX = x => Math.max(WALL_L, Math.min(WALL_R, x)); // (1.7.14, owner: Lyra's magic never goes past the stage wall)
 const LY_BOX = 0.52; // Lyra's hit boxes are 40% of the drawn size (60% smaller); the circles are still drawn full size
 // Aldric's greatsword: the angle it's held at — along his forearm, raised at the wrist (or whirling). drawGreatsword and the hitbox both read this.
 function swordDir(J, wrist, spinAngle) {
@@ -8215,7 +8217,7 @@ function tripleRay(f, o) {
   sfx('zap');
   for (let k = 0; k < 3; k++) {
     const tip = lyraTip(f), sx = tip[0], sy = tip[1] + (k - 1) * 4; // (all three out of the crystal on her staff)
-    const tx = f.x + f.facing * LY_RAY_END, ty = GROUND - (55 + k * 32) * o.ch.scale; // (1.7.14: no homing — the three rays fly out to a fixed point, whatever the gap or height) // (aimed where they stand: jump over the rays)
+    const tx = lyWallX(f.x + f.facing * LY_RAY_END), ty = GROUND - (55 + k * 32) * o.ch.scale; // (1.7.14: no homing — the three rays fly out to a fixed point, whatever the gap or height) // (aimed where they stand: jump over the rays)
     parts.push({ type: 'ray', x: sx, y: sy, x1: tx, y1: ty, life: 14, max: 14, col: '210,190,255', w: 1.3 });
     const hb = hu && rayBoxes(sx, sy, tx, ty, LY_BOX).find(b => overlap(b, hu)); // (only where the ray actually passes: a ray over someone crouched misses)
     if (!hb || jumpedOver(o)) continue;
@@ -8346,12 +8348,12 @@ function drawCrystal(x, y, r, a, rot) { // a long crystal of light, pale blue to
 }
 function lyraGroundCrystal(f, mv) { // the rune circle shows first, where they stand; then the crystal comes up out of it and stays for as long as the spell lasts
   const s = f.ch.scale, S = mv.startup, A = Math.max(4, mv.active || 4), mf = f.mf, fade = mf > S + A ? Math.max(0, 1 - (mf - S - A) / 6) : 1, rise = clamp((mf - S + 2) / 4, 0, 1);
-  if (mv.psyFist) { const x = f.x + f.facing * mv.psyFist[0] * s, y = GROUND - f.y - mv.psyFist[1] * s, r = 12 + (mv.psyFist[2] || 1) * 10;
+  if (mv.psyFist) { const x = lyWallX(f.x + f.facing * mv.psyFist[0] * s), y = GROUND - f.y - mv.psyFist[1] * s, r = 12 + (mv.psyFist[2] || 1) * 10;
     const ca = mf < S ? 0.25 + 0.5 * mf / S : 0.75 * fade, cr = 34 * (mf < S ? 0.4 + 0.6 * mf / S : 1);
     if (ca > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(255,190,245,${ca})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, cr, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); } // (the circle: first, and under the crystal while it lasts)
     if (mv.noCrystal) return; // (the U, U, K string: magic circles only)
     if (mf >= S - 2 && fade > 0) drawCrystal(x, y + (1 - rise) * 26, r * (0.55 + 0.45 * rise), fade, 0); // (it comes up out of the circle)
-  } else { const x = f.x + f.facing * mv.floorGlyph * s;
+  } else { const x = lyWallX(f.x + f.facing * mv.floorGlyph * s);
     if (mf >= S - 1 && fade > 0) drawCrystal(x, GROUND - 40 * rise, 16, fade, 0); }
 }
 function drawTriCircle(x, y, R, a, spin) { // a triangular magic circle: two rings, a triangle, runes at the corners
@@ -11335,10 +11337,10 @@ function drawHeavyFX(f) {
     g.addColorStop(0, `rgba(255,255,255,${0.9 * fade})`); g.addColorStop(0.35, `rgba(${FC},${0.7 * fade})`); g.addColorStop(1, `rgba(${FC},0)`);
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
   }
-  if (mv.psyFist) { const [px, py, sc, ang] = mv.psyFist; drawPsyFist(f.x + f.facing * px * s, GROUND - f.y - py * s, sc, f.facing, fade * Math.min(1, t / 2), ang || 0); }
-  if (mv.giantFist) { const [gx, gy, sc, ang] = mv.giantFist; drawGiantFist(f.x + f.facing * gx * s, GROUND - f.y - gy * s, sc * (0.85 + 0.15 * Math.min(1, t / 3)), f.facing, fade, ang || 0); }
+  if (mv.psyFist) { const [px, py, sc, ang] = mv.psyFist; drawPsyFist(lyWallX(f.x + f.facing * px * s), GROUND - f.y - py * s, sc, f.facing, fade * Math.min(1, t / 2), ang || 0); }
+  if (mv.giantFist) { const [gx, gy, sc, ang] = mv.giantFist; drawGiantFist(lyWallX(f.x + f.facing * gx * s), GROUND - f.y - gy * s, sc * (0.85 + 0.15 * Math.min(1, t / 3)), f.facing, fade, ang || 0); }
   if (mv.groundBurst) { // the ground bursts open under them: a rune ring and a tall column of light with crystal shards
-    const gx = f.x + f.facing * mv.groundBurst * s, gy = GROUND - 2, k = Math.min(1, t / 3), hh = 220 * k;
+    const gx = lyWallX(f.x + f.facing * mv.groundBurst * s), gy = GROUND - 2, k = Math.min(1, t / 3), hh = 220 * k;
     ctx.strokeStyle = `rgba(${FC},${0.95 * fade})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(gx, gy, 56 * k, 13 * k, 0, 0, Math.PI * 2); ctx.stroke();
     const g = ctx.createLinearGradient(gx - 40, 0, gx + 40, 0); g.addColorStop(0, 'rgba(200,170,255,0)'); g.addColorStop(0.5, `rgba(245,235,255,${0.8 * fade})`); g.addColorStop(1, 'rgba(200,170,255,0)');
     ctx.fillStyle = g; ctx.fillRect(gx - 40, gy - hh, 80, hh);
@@ -11346,7 +11348,7 @@ function drawHeavyFX(f) {
     for (let i = 0; i < 5; i++) { const sx = gx + (i - 2) * 16, sy = gy - hh * (0.3 + 0.14 * i); ctx.beginPath(); ctx.moveTo(sx, sy - 12); ctx.lineTo(sx + 5, sy); ctx.lineTo(sx, sy + 12); ctx.lineTo(sx - 5, sy); ctx.closePath(); ctx.fill(); }
   }
   if (mv.floorGlyph) { // a rune circle flares on the floor under their feet, with light bursting up out of it
-    const gx = f.x + f.facing * mv.floorGlyph * s, gy = GROUND - 2, k = Math.min(1, t / 3), spin = globalT * 0.08;
+    const gx = lyWallX(f.x + f.facing * mv.floorGlyph * s), gy = GROUND - 2, k = Math.min(1, t / 3), spin = globalT * 0.08;
     ctx.strokeStyle = `rgba(${FC},${0.9 * fade})`; ctx.lineWidth = 2.4;
     ctx.beginPath(); ctx.ellipse(gx, gy, 46 * k, 11 * k, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(gx, gy, 32 * k, 7.5 * k, 0, 0, Math.PI * 2); ctx.stroke();
@@ -19836,7 +19838,7 @@ function lyAir(mv, key) { const e = LYA[key]; if (!e) return mv; mv.label = e.l;
 JA_SUPER['PRISM BARRAGE'] = 'プリズムバラージ'; // (the banner)
 const LY_SHARD_END = 325; // px from her where the shard ends: its farthest hit is K's (400)
 // Crystal Shard: when they are closer than the tip of her staff, the shard forms just in front of them instead of flying out past them
-{ const base = spawnPFist; spawnPFist = function (f, p) { if (f && f.key === 'psychic' && isSpec(f) && f.move && f.move.id === 'phantomFist' && p && !p.superHit) { const o = other(f), dx = (o.x - p.x) * f.facing; if (dx < 24) p.x = o.x - f.facing * 36; p.life = Math.max(1, Math.round((LY_SHARD_END - (p.x - f.x) * f.facing) / Math.abs(p.vx || 7))); /* (owner: the shard flies no further than K reaches) */ } return base.apply(this, arguments); }; }
+{ const base = spawnPFist; spawnPFist = function (f, p) { if (f && f.key === 'psychic' && isSpec(f) && f.move && f.move.id === 'phantomFist' && p && !p.superHit) { const o = other(f), dx = (o.x - p.x) * f.facing; if (dx < 24) p.x = o.x - f.facing * 36; p.life = Math.max(1, Math.round((LY_SHARD_END - (p.x - f.x) * f.facing) / Math.abs(p.vx || 7))); { const wall = f.facing > 0 ? WALL_R - p.x : p.x - WALL_L; p.life = Math.min(p.life, Math.max(1, Math.round(wall / Math.abs(p.vx || 7)))); } /* (never past the wall) */ /* (owner: the shard flies no further than K reaches) */ } return base.apply(this, arguments); }; }
 /* (the second-launch workaround is gone: state.js lets a launch within its limit rise) */
 
 // ---------- ← ← + J the rune seal (an obstacle on the floor), ← ← + K the crystal circle (high in the air) ----------
@@ -26186,6 +26188,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ジェシーとリラの技（超必殺技・空中・罠を除く）は、硬直が6F長くなった。ガードされたときのマイナスも6F大きくなった。',
     ] },
     { g: 'リラ', items: [
+      'リラの魔法は壁の外に出ない。相手が壁際にいても、魔法は壁の内側に出て当たる。',
       'リラの弱攻撃（U・J・↓+J）：硬直がメイと同じくらい短くなった（U 4F・J 6F・↓+J 8F）。ガードされたときは、近いほどマイナスが小さい（−6F、遠いと−9F）。足は動かさず、杖を上げるだけ。',
       'リラの杖が長くなり、U・Jの届く距離も長くなった（約260px）。',
       '魔法の当たりが描かれた円と同じ大きさになり、約2割短くなった。バックステップやダッシュでかわせる。円は発生中その場に出て、持続中だけ当たる。',

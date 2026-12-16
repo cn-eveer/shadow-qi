@@ -53,8 +53,10 @@ function lyraParts(f, mv, o) {
     const w = (b.x1 - b.x0) * LY_BOX; if (d > 0) b.x0 = b.x1 - w; else b.x1 = b.x0 + w;
     if (mv.lyWide) { const nx = f.x + d * 30 * s; if (d > 0) b.x0 = Math.min(b.x0, nx); else b.x1 = Math.max(b.x1, nx); } // (her U and J normals: the long staff and its magic cover everything from just in front of her out to the far edge)
     const h = (b.y1 - b.y0) * LY_BOX; if (b.y0 > 0) { const m = (b.y0 + b.y1) / 2; b.y0 = m - h / 2; b.y1 = m + h / 2; } else b.y1 = h; }
+  for (const b of out) { if (b.x1 > WALL_R) { const dx = b.x1 - WALL_R; b.x0 -= dx; b.x1 = WALL_R; } if (b.x0 < WALL_L) { const dx = WALL_L - b.x0; b.x1 += dx; b.x0 = WALL_L; } } // (a spell cast at someone against the wall stays inside the stage: its box is pushed back in, still on them)
   return out.length ? out : null;
 }
+const lyWallX = x => Math.max(WALL_L, Math.min(WALL_R, x)); // (1.7.14, owner: Lyra's magic never goes past the stage wall)
 const LY_BOX = 0.52; // Lyra's hit boxes are 40% of the drawn size (60% smaller); the circles are still drawn full size
 // Aldric's greatsword: the angle it's held at — along his forearm, raised at the wrist (or whirling). drawGreatsword and the hitbox both read this.
 function swordDir(J, wrist, spinAngle) {

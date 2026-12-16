@@ -67,7 +67,7 @@ function tripleRay(f, o) {
   sfx('zap');
   for (let k = 0; k < 3; k++) {
     const tip = lyraTip(f), sx = tip[0], sy = tip[1] + (k - 1) * 4; // (all three out of the crystal on her staff)
-    const tx = f.x + f.facing * LY_RAY_END, ty = GROUND - (55 + k * 32) * o.ch.scale; // (1.7.14: no homing — the three rays fly out to a fixed point, whatever the gap or height) // (aimed where they stand: jump over the rays)
+    const tx = lyWallX(f.x + f.facing * LY_RAY_END), ty = GROUND - (55 + k * 32) * o.ch.scale; // (1.7.14: no homing — the three rays fly out to a fixed point, whatever the gap or height) // (aimed where they stand: jump over the rays)
     parts.push({ type: 'ray', x: sx, y: sy, x1: tx, y1: ty, life: 14, max: 14, col: '210,190,255', w: 1.3 });
     const hb = hu && rayBoxes(sx, sy, tx, ty, LY_BOX).find(b => overlap(b, hu)); // (only where the ray actually passes: a ray over someone crouched misses)
     if (!hb || jumpedOver(o)) continue;
@@ -198,12 +198,12 @@ function drawCrystal(x, y, r, a, rot) { // a long crystal of light, pale blue to
 }
 function lyraGroundCrystal(f, mv) { // the rune circle shows first, where they stand; then the crystal comes up out of it and stays for as long as the spell lasts
   const s = f.ch.scale, S = mv.startup, A = Math.max(4, mv.active || 4), mf = f.mf, fade = mf > S + A ? Math.max(0, 1 - (mf - S - A) / 6) : 1, rise = clamp((mf - S + 2) / 4, 0, 1);
-  if (mv.psyFist) { const x = f.x + f.facing * mv.psyFist[0] * s, y = GROUND - f.y - mv.psyFist[1] * s, r = 12 + (mv.psyFist[2] || 1) * 10;
+  if (mv.psyFist) { const x = lyWallX(f.x + f.facing * mv.psyFist[0] * s), y = GROUND - f.y - mv.psyFist[1] * s, r = 12 + (mv.psyFist[2] || 1) * 10;
     const ca = mf < S ? 0.25 + 0.5 * mf / S : 0.75 * fade, cr = 34 * (mf < S ? 0.4 + 0.6 * mf / S : 1);
     if (ca > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(255,190,245,${ca})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, cr, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); } // (the circle: first, and under the crystal while it lasts)
     if (mv.noCrystal) return; // (the U, U, K string: magic circles only)
     if (mf >= S - 2 && fade > 0) drawCrystal(x, y + (1 - rise) * 26, r * (0.55 + 0.45 * rise), fade, 0); // (it comes up out of the circle)
-  } else { const x = f.x + f.facing * mv.floorGlyph * s;
+  } else { const x = lyWallX(f.x + f.facing * mv.floorGlyph * s);
     if (mf >= S - 1 && fade > 0) drawCrystal(x, GROUND - 40 * rise, 16, fade, 0); }
 }
 function drawTriCircle(x, y, R, a, spin) { // a triangular magic circle: two rings, a triangle, runes at the corners

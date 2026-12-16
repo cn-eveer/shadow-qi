@@ -299,7 +299,7 @@ function lyAir(mv, key) { const e = LYA[key]; if (!e) return mv; mv.label = e.l;
 JA_SUPER['PRISM BARRAGE'] = 'プリズムバラージ'; // (the banner)
 const LY_SHARD_END = 325; // px from her where the shard ends: its farthest hit is K's (400)
 // Crystal Shard: when they are closer than the tip of her staff, the shard forms just in front of them instead of flying out past them
-{ const base = spawnPFist; spawnPFist = function (f, p) { if (f && f.key === 'psychic' && isSpec(f) && f.move && f.move.id === 'phantomFist' && p && !p.superHit) { const o = other(f), dx = (o.x - p.x) * f.facing; if (dx < 24) p.x = o.x - f.facing * 36; p.life = Math.max(1, Math.round((LY_SHARD_END - (p.x - f.x) * f.facing) / Math.abs(p.vx || 7))); /* (owner: the shard flies no further than K reaches) */ } return base.apply(this, arguments); }; }
+{ const base = spawnPFist; spawnPFist = function (f, p) { if (f && f.key === 'psychic' && isSpec(f) && f.move && f.move.id === 'phantomFist' && p && !p.superHit) { const o = other(f), dx = (o.x - p.x) * f.facing; if (dx < 24) p.x = o.x - f.facing * 36; p.life = Math.max(1, Math.round((LY_SHARD_END - (p.x - f.x) * f.facing) / Math.abs(p.vx || 7))); { const wall = f.facing > 0 ? WALL_R - p.x : p.x - WALL_L; p.life = Math.min(p.life, Math.max(1, Math.round(wall / Math.abs(p.vx || 7)))); } /* (never past the wall) */ /* (owner: the shard flies no further than K reaches) */ } return base.apply(this, arguments); }; }
 /* (the second-launch workaround is gone: state.js lets a launch within its limit rise) */
 
 // ---------- ← ← + J the rune seal (an obstacle on the floor), ← ← + K the crystal circle (high in the air) ----------
