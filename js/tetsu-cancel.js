@@ -9,9 +9,9 @@ const SC_CANCEL = { shoulder: { min: 1 }, tDrivePalm: { min: 20 } }; // (→ →
 { const base = runMove; runMove = function (f, o, inp) {
   const mv = f && f.state === 'attack' && f.move;
   if (mv && f.key === 'brawler' && inp && SC_CANCEL[mv.id]) {
-    if (!inp.down) mv.scReady = true; // (a ↓ that was already held when the move began is not a cancel)
+    if (!inp.down || inp.downTap) mv.scReady = true; // (a ↓ that was already held when the move began is not a cancel)
     // any frame from the 2nd on — before the blow, in its active frames, and after it hit or was guarded (the whole recovery)
-    if (mv.scReady && inp.down && f.mf >= 2) {
+    if (mv.scReady && (inp.down || inp.downTap) && f.mf >= 2) {
       const rest = Math.max(SC_CANCEL[mv.id].min, mv.startup + (mv.active || 0) + (mv.recovery || 0) - f.mf);
       f.vx *= 0.35; endMove(f); f.atkCD = 0; f.cancelGuardT = Math.min(SC_CANCEL_GUARD_MAX, rest); f.cancelGuardAt = game.frame; f.armorT = game.frame;
       f.cancelArmorT = Math.max(0, mv.startup + (mv.active || 0) - f.mf); // (the armor the move would still have had runs on, cancel or not)

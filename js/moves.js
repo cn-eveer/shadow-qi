@@ -302,28 +302,28 @@ function specialMoveBase(id) {
       // Rat Feint Sweep: he vanishes into a short dash that looks like Rising Fang (about 120 px, always stopping short of them), then STOPS — and decides. Nothing pressed: a pure feint (the dash does no damage).
       // J (within 10 frames of the stop): a low sweep, 8F later. K: a hop and an overhead heel, 14F later. Each is a medium blow; the dash itself is the tell.
       hitbox: null, dmg: 0, stun: 30, bstun: 10, push: 0, kd: true, kdVx: 4, kdVy: 6, launchVy: 13, type: 'mid', hitstop: 6, gdrain: 6,
-      poseFn(f, mf) { const mv = f.move; if (mv.ratBranch === 'ovh') return mf < mv.hitFrom - 4 ? POSES.crouch : mf <= mv.hitFrom + 2 ? POSES.axeW : mf <= mv.startup + mv.active ? POSES.axe : null; if (mv.ratBranch === 'low') return mf <= mv.startup + mv.active ? POSES.slideKick : null; return mf <= 4 ? POSES.crouch : null; },
+      poseFn(f, mf) { const mv = f.move; if (mv.ratBranch === 'ovh') return mf < mv.hitFrom - 4 ? POSES.crouch : mf <= mv.hitFrom + 2 ? POSES.axeW : mf <= mv.startup + mv.active ? POSES.axe : null; if (mv.ratBranch === 'low') return mf <= mv.startup + mv.active ? POSES.slideKick : null; return mf <= 6 ? POSES.crouch : null; },
       onFrame(f, o, mf) {
         const mv = f.move;
-        if (mf === 1) { mv.ratT0 = null; mv.ratBranch = null; mv.ratRev = false; mv.ratX0 = f.x; mv.startup = 30; mv.active = 0; mv.hitFrom = null; mv.hitbox = null; mv.recovery = 16; } // (the table's numbers are for the sweep: until J or K is pressed there is no blow at all)
-        if (mf <= 4) { f.vx = 0; return; } // (the wind-up: a crouch — the same silhouette as Rising Fang's)
-        if (mf === 5) { f.shadowRun = true; f.ratDir = Math.sign(o.x - f.x) || f.facing; f.facing = f.ratDir; puff(f.x, 20); sfx('vanish'); mv.ratT0 = game.frame; }
-        mv.runNow = mf >= 5 && mf <= 20 && !mv.ratBranch;
-        if (mf >= 5 && mf <= 20 && !mv.ratBranch) { // the feint dash: 14 px/frame for up to 219 px (a quarter of the stage), never closer than 80 px to them
+        if (mf === 1) { mv.ratT0 = null; mv.ratBranch = null; mv.ratRev = false; mv.ratX0 = f.x; mv.ratArr = 0; mv.startup = 30; mv.active = 0; mv.hitFrom = null; mv.hitbox = null; mv.recovery = 16; } // (the table's numbers are for the sweep: until J or K is pressed there is no blow at all)
+        if (mf <= 6) { f.vx = 0; return; } // (the wind-up: a crouch — the same silhouette as Rising Fang's)
+        if (mf === 7) { f.shadowRun = true; f.ratDir = Math.sign(o.x - f.x) || f.facing; f.facing = f.ratDir; puff(f.x, 20); sfx('vanish'); mv.ratT0 = game.frame; }
+        mv.runNow = mf >= 7 && mf < (mv.ratArr || 21) && !mv.ratBranch;
+        if (mf >= 7 && mf <= 20 && (!mv.ratArr || mf <= mv.ratArr) && !mv.ratBranch) { // the feint dash: 14 px/frame for up to 219 px (a quarter of the stage), never closer than 80 px to them
           const gap = Math.abs(o.x - f.x), step = Math.max(0, Math.min(KURO_DASH_V, gap - 80, KURO_CAP_Q - Math.abs(f.x - mv.ratX0)));
-          f.vx = 0; f.x = clamp(f.x + f.ratDir * step, WALL_L, WALL_R); f.invul = Math.max(f.invul || 0, 0);
+          if (step < 0.5 && mf >= 9 && !mv.ratArr) mv.ratArr = mf; /* (arrived or at the cap: the stop comes at once, he does not wait for the full 18F) */ f.vx = 0; f.x = clamp(f.x + f.ratDir * step, WALL_L, WALL_R); f.invul = Math.max(f.invul || 0, 0);
           if (mf % 2 === 0) dustAt(f.x, false);
         }
-        if (mf === 21) { f.shadowRun = false; f.vx = 0; }
-        if (mf >= 21 && !mv.ratBranch) { // the stop: J or K pressed from here on picks the blow (a button already held from the start doesn't count)
+        const stopF = mv.ratArr || 21; if (mf === stopF) { f.shadowRun = false; f.vx = 0; }
+        if (mf >= stopF && !mv.ratBranch) { // the stop: J or K pressed from here on picks the blow (a button already held from the start doesn't count)
           const pr = b => (f.btnEdge && f.btnEdge[b] > mv.ratT0) || (f.inp && f.inp.btn === b && game.frame > mv.ratT0), eJ = pr('lk'), eK = pr('hk'); // (a held-button edge, or the button an input source such as a sample or the CPU presses)
           if (mf <= 30 && (eJ || eK) || mf > 30) { // (1.7.14: nothing pressed by frame 30 = the low sweep anyway: the move always has a blow)
-            if (!eK) { mv.ratBranch = 'low'; mv.hitFrom = mf + 8; mv.startup = mf + 8; mv.active = 10; mv.low = true; mv.high = false; mv.overhead = false; mv.height = 'low'; mv.hitbox = [0, 78, 0, 22]; mv.dmg = 40; mv.lastDmg = 40; mv.recovery = 18; }
-            else { mv.ratBranch = 'ovh'; mv.hitFrom = mf + 14; mv.startup = mf + 14; mv.active = 10; mv.low = false; mv.high = false; mv.overhead = true; mv.height = 'high'; mv.hitbox = [10, 70, 40, 110]; mv.dmg = 40; mv.lastDmg = 40; mv.recovery = 20; mv.ratHop = mf; }
+            if (!eK) { mv.ratBranch = 'low'; mv.hitFrom = mf + 5; mv.startup = mf + 5; mv.active = 10; mv.low = true; mv.high = false; mv.overhead = false; mv.height = 'low'; mv.hitbox = [0, 78, 0, 22]; mv.dmg = 40; mv.lastDmg = 40; mv.recovery = 18; }
+            else { mv.ratBranch = 'ovh'; mv.hitFrom = mf + 10; mv.startup = mf + 10; mv.active = 10; mv.low = false; mv.high = false; mv.overhead = true; mv.height = 'high'; mv.hitbox = [10, 70, 40, 110]; mv.dmg = 40; mv.lastDmg = 40; mv.recovery = 20; mv.ratHop = mf; }
             mv.crouch = mv.ratBranch === 'low'; mv.ratP = mf; mv.label = mv.ratBranch === 'low' ? 'Rat Low Sweep' : 'Rat Heel Drop'; if (f.fd) f.fd.label = mv.label; sfx('slash');
           }
         }
-        if (mv.ratBranch === 'ovh') { const e = (mf - mv.ratHop) / 14; f.y = e >= 0 && e <= 1 ? 34 * Math.sin(Math.PI * e) : 0; f.x = clamp(f.x + f.ratDir * (e > 0 && e < 1 ? 2.5 : 0), WALL_L, WALL_R); if (e > 1) f.y = 0; }
+        if (mv.ratBranch === 'ovh') { const e = (mf - mv.ratHop) / 10; f.y = e >= 0 && e <= 1 ? 34 * Math.sin(Math.PI * e) : 0; f.x = clamp(f.x + f.ratDir * (e > 0 && e < 1 ? 2.5 : 0), WALL_L, WALL_R); if (e > 1) f.y = 0; }
         if (mv.ratBranch === 'low' && mf >= mv.ratP + 4 && mf <= mv.startup + mv.active) { f.x = clamp(f.x + f.ratDir * 3, WALL_L, WALL_R); }
         if ((mv.ratBranch === 'low' || mv.ratBranch === 'ovh') && f.hitConnected) { f.vx = 0; if (mv.ratBranch === 'ovh') f.y = 0; }
         if (mf > mv.startup + mv.active) f.y = 0;
