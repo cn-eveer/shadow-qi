@@ -12,27 +12,27 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Tuned (v1.7.16).</b> Normals push the opponent back less; techniques recover 18–22F (was 27–37F) with −6…−14 on guard (was −15…−33), start-up 16F (Ninth Form 20F); every string hit steps her forward about 40 px. A normal started with the opponent a little out of reach (about 130–250 px away) dashes her in during start-up (up to 110 px), so it still connects on the same frame.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Tip Thrust<small>High. 2 hits. 8F · −6 guarded · 0 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Shin Reap<small>High. 2 hits. 7F · −6 guarded · 0 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Kesa Cut<small>High. 3 hits. 10F · −8 guarded · 0 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Body Reap<small>High. 3 hits. 10F · −6 guarded · +1 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Low Thrust<small>Low. 2 hits. 9F · −7 guarded · +1 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Foot Cut<small>Low. 2 hits. 10F · −9 guarded · +1 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Wind<span class="tg aa">Anti-air</span><small>High. 2 hits. 12F · −10 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Grass Reap<small>Low. 3 hits. 10F · −6 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Tip Thrust<small>High. 2 hits. 11F · −6 guarded · 0 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Shin Reap<small>High. 2 hits. 11F · −6 guarded · 0 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Kesa Cut<small>High. 3 hits. 11F · −8 guarded · 0 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Body Reap<small>High. 3 hits. 11F · −6 guarded · +1 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Low Thrust<small>Low. 2 hits. 11F · −7 guarded · +1 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Foot Cut<small>Low. 2 hits. 11F · −9 guarded · +1 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Rising Wind<span class="tg aa">Anti-air</span><small>High. 2 hits. 13F · −10 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Grass Reap<small>Low. 3 hits. 11F · −6 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Thrust<span class="tg ovh">Mid</span><small>Mid. 2 hits. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Reap<span class="tg ovh">Mid</span><small>Mid. 2 hits. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Helm Splitter<span class="tg ovh">Mid</span><small>Mid. 3 hits. 11F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Air Sweep<span class="tg ovh">Mid</span><small>Mid. 3 hits. 12F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>First Form: Running Bonfire<small>High. 3 hits. 16F up close (the flight adds time from afar) · travels 380 px · −6 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Second Form: Drawn Fire<small>High. 3 hits. 16F up close (about 26F from 200 px away) · moves about 260 px · −10 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Third Form: Layered Flames<span class="tg arm">Armor</span><small>High. 5 hits. 16F up close (about 26F from 200 px away) · moves about 120 px · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Fourth Form: Creeping Fire<small>Low. 4 hits. 16F up close (about 26F from 300 px away) · moves about 220 px · −8 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Fifth Form: Fire Pillar<span class="tg aa">Anti-air</span><small>High. 5 hits. 16F · −14 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Second Form: Drawn Fire<small>High. 3 hits. 17F up close (about 26F from 200 px away) · moves about 260 px · −10 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Third Form: Layered Flames<span class="tg arm">Armor</span><small>High. 5 hits. 17F up close (about 26F from 200 px away) · moves about 120 px · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Fourth Form: Creeping Fire<small>Low. 4 hits. 17F up close (about 26F from 300 px away) · moves about 220 px · −8 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Fifth Form: Fire Pillar<span class="tg aa">Anti-air</span><small>High. 5 hits. 17F · −14 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Sixth Form: Lantern Return<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is High · 3 hits. 59F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Seventh Form: Bonfire Moon<small>High. 6 hits. 16F · −12 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Eighth Form: Lingering Ember<small>High. 3 hits. 16F · moves about 100 px · −10 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Ninth Form: Leaping Spark<small>Mid. 5 hits. 20F · moves about 110 px · −14 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Seventh Form: Bonfire Moon<small>High. 6 hits. 17F · −12 guarded · knockdown.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Eighth Form: Lingering Ember<small>High. 3 hits. 17F · moves about 100 px · −10 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Ninth Form: Leaping Spark<small>Mid. 5 hits. 21F · moves about 110 px · −14 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Tenth Form: Dripping Fire<span class="tg ovh">Mid</span><small>Mid. 4 hits. 11F · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Eleventh Form: Spark Turn<span class="tg ovh">Mid</span><small>Mid. 3 hits. 15F · −9 guarded · bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr class="super"><td>Lv2: Final Form: Thousand Lanterns (2 bars)<small>9 hits. 7F · moves about 200 px · −20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
@@ -70,7 +70,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>脛薙ぎ<small>上段。2ヒット。発生7F · ガード時−6 · ヒット時0。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>袈裟斬り<small>上段。3ヒット。発生10F · ガード時−8 · ヒット時0。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>胴薙ぎ<small>上段。3ヒット。発生10F · ガード時−6 · ヒット時+1。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>下段突き<small>下段。2ヒット。発生9F · ガード時−7 · ヒット時+1。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>下段突き<small>下段。2ヒット。発生11F · ガード時−7 · ヒット時+1。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>足元斬り<small>下段。2ヒット。発生10F · ガード時−9 · ヒット時+1。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>逆風<span class="tg aa">対空</span><small>上段。2ヒット。発生12F · ガード時−10 · 打ち上げ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>草薙ぎ<small>下段。3ヒット。発生10F · ガード時−6 · ヒット時+1。</small></td><td class="cmd">↓ + K</td></tr>

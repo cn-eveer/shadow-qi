@@ -8,14 +8,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Short Thrust<small>High. 1 hit. 8F · −6 guarded · 0 on hit.</small></td><td class="cmd">U</td></tr>
-          <tr><td>Butt Jab<small>High. 1 hit. 7F · −6 guarded · 0 on hit.</small></td><td class="cmd">J</td></tr>
+          <tr><td>Short Thrust<small>High. 1 hit. 11F · −6 guarded · 0 on hit.</small></td><td class="cmd">U</td></tr>
+          <tr><td>Butt Jab<small>High. 1 hit. 11F · −6 guarded · 0 on hit.</small></td><td class="cmd">J</td></tr>
           <tr><td>Don: Tusk Thrust<small>High. 1 hit. 11F · -10 guarded · 0 on hit.</small></td><td class="cmd">I</td></tr>
-          <tr><td>Garu: Claw Swipe<small>High. 1 hit. 9F · -6 guarded · +1 on hit.</small></td><td class="cmd">K</td></tr>
-          <tr><td>Low Thrust<small>Low. 1 hit. 9F · -7 guarded · +1 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Shin Jab<small>Low. 1 hit. 10F · -9 guarded · +1 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Garu: Claw Swipe<small>High. 1 hit. 11F · -6 guarded · +1 on hit.</small></td><td class="cmd">K</td></tr>
+          <tr><td>Low Thrust<small>Low. 1 hit. 11F · -7 guarded · +1 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Shin Jab<small>Low. 1 hit. 11F · -9 guarded · +1 on hit.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Don: Tusk Uppercut<small>High. 1 hit. 13F · -15 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Garu: Low Bite<small>Low. 1 hit. 9F · -15 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Garu: Low Bite<small>Low. 1 hit. 11F · -15 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Thrust<small>High. 1 hit. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">(air) U</td></tr>
           <tr><td>Air Butt<small>Mid. 1 hit. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">(air) J</td></tr>
           <tr><td>Plunging Thrust<small>Mid. 1 hit. 11F · +5 guarded · +12 on hit.</small></td><td class="cmd">(air) I</td></tr>
@@ -26,11 +26,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Spear Throw<small>High. 1 hit. 21F · −7 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Don: Mammoth Charge<span class="tg arm">Armor</span><small>High. 3 hits. 20F · −15 guarded · 0 on hit.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Sora: Eagle Strike<small>High. 5 hits. 22F · −21 guarded · knockdown.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Garu: Low Dash Bite<small>Low. 4 hits. 16F · −11 guarded · +1 on hit.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Garu: Low Dash Bite<small>Low. 4 hits. 17F · −11 guarded · +1 on hit.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Garu: Sabre Pounce<small>High. 5 hits. 26F · −33 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Don: Wall Counter<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is 4 hits. 59F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Sora: Sky Talon<span class="tg aa">Anti-air</span><small>Mid. 2 hits. 14F · −23 guarded · launches · 56F if it misses. Sora rises from behind and strikes up and forward; armor against jump attacks and overheads.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Don: Stomp<small>High. 3 hits. 25F · −19 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Sora: Sky Talon<span class="tg aa">Anti-air</span><small>Mid. 2 hits. 17F · −23 guarded · launches · 56F if it misses. Sora rises from behind and strikes up and forward; armor against jump attacks and overheads.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Don: Stomp<small>High. 3 hits. 17F · −19 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Sora: Eagle Drop<small>Mid. 5 hits. 22F · −27 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Hawk Dive<small>Mid. 2 hits. 11F · -12 guarded · knockdown.</small></td><td class="cmd">(air) → → + I</td></tr>
           <tr><td>Spin Thrust<small>Mid. 2 hits. 15F · -9 guarded · bounce.</small></td><td class="cmd">(air) ← ← + K</td></tr>
@@ -55,7 +55,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>石突き打ち<small>上段。1ヒット。発生7F · ガード時−6 · 0（ヒット時）。</small></td><td class="cmd">J</td></tr>
           <tr><td>ドン：牙の突き<small>上段。1ヒット。発生11F · ガード時-10 · 0（ヒット時）。</small></td><td class="cmd">I</td></tr>
           <tr><td>ガル：爪の一撃<small>上段。1ヒット。発生9F · ガード時-6 · +1（ヒット時）。</small></td><td class="cmd">K</td></tr>
-          <tr><td>下段突き<small>下段。1ヒット。発生9F · ガード時-7 · +1（ヒット時）。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>下段突き<small>下段。1ヒット。発生11F · ガード時-7 · +1（ヒット時）。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>すね突き<small>下段。1ヒット。発生10F · ガード時-9 · +1（ヒット時）。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>ドン：牙の突き上げ<small>上段。1ヒット。発生13F · ガード時-15 · 打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>ガル：足元への噛みつき<small>下段。1ヒット。発生9F · ガード時-15 · +1（ヒット時）。</small></td><td class="cmd">↓ + K</td></tr>

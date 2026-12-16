@@ -10,27 +10,27 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Clockwork Punch<small>High. 2 hits. 6F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Jet Heel<small>High. 2 hits. 5F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Laser Baton<small>High. 2 hits. 9F · −7 guarded · +3 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Roller Kick<small>High. 3 hits. 7F · −6 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Mini Drone<small>Low. 2 hits. 7F · −6 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Ankle Snap<small>Low. 2 hits. 8F · −7 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Clockwork Punch<small>High. 2 hits. 11F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Jet Heel<small>High. 2 hits. 11F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Laser Baton<small>High. 2 hits. 11F · −7 guarded · +3 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Roller Kick<small>High. 3 hits. 11F · −6 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Mini Drone<small>Low. 2 hits. 11F · −6 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Ankle Snap<small>Low. 2 hits. 11F · −7 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Heart Balloon<small>High. 2 hits. 11F · −11 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Jet Slide<small>Low. 3 hits. 7F · −11 guarded · +5 on hit.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Jet Slide<small>Low. 3 hits. 11F · −11 guarded · +5 on hit.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Baton<span class="tg ovh">Mid</span><small>Mid. 2 hits. 6F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Heel<span class="tg ovh">Mid</span><small>Mid. 2 hits. 6F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Jet Dive<span class="tg ovh">Mid</span><small>Mid. 3 hits. 9F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Rocket Stomp<span class="tg ovh">Mid</span><small>Mid. 2 hits. 10F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>Pocket Rocket<small>High. 18F up close (33F from 300 px away) · travels 400 px · −3 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Jet Knuckle<span class="tg arm">Armor</span><small>High. 14F · rushes about 200 px on the arm jet · −51 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−12 counted from then).</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Gatling Nail<small>High. 5 hits. 15F · −52 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 18F later (−17 counted from then).</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Rocket Kick<small>High. 3 hits. 14F · moves about 340 px, flat out (her hurt box is low: a high passes over) · −47 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−8 counted from then).</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Sky Lift<span class="tg aa">Anti-air</span><small>High. 3 hits. 15F · −27 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Jet Knuckle<span class="tg arm">Armor</span><small>High. 20F · rushes about 200 px on the arm jet · −51 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−12 counted from then).</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Gatling Nail<small>High. 5 hits. 20F · −52 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 18F later (−17 counted from then).</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Rocket Kick<small>High. 3 hits. 19F · moves about 340 px, flat out (her hurt box is low: a high passes over) · −47 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−8 counted from then).</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Sky Lift<span class="tg aa">Anti-air</span><small>High. 3 hits. 20F · −27 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Holo Shield<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is High · 2 hits. 55F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Typhoon Core<small>High. 3 hits. 26F up close (59F from 300 px away) · travels 350 px · +1 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Typhoon Core<small>High. 3 hits. 25F up close (59F from 300 px away) · travels 350 px · +1 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Drone Launcher<small>High. 2 hits. 16F up close (41F from 300 px away) · travels 380 px · −11 guarded · stuns.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Propeller Kick<small>High. 5 hits. 20F · −52 guarded · launches. Hit, guarded or missed, she springs back up into the air; she can act there again 22F later (−21 counted from then).</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Propeller Kick<small>High. 5 hits. 21F · −52 guarded · launches. Hit, guarded or missed, she springs back up into the air; she can act there again 22F later (−21 counted from then).</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Meteor Punch<span class="tg ovh">Mid</span><small>Mid. 3 hits. 9F · she drops STRAIGHT DOWN on a fist: the heavy slam, unlike the flat Jet Rush · −8 guarded · knockdown. Hit, guarded or missed, she springs back up into the air. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Loop Boost<span class="tg ovh">Mid</span><small>Mid, then high. 2 hits. 14F · she somersaults OVER them and lands behind: the heel comes from above, then she kicks back at them · −8 guarded · bounces them. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Jet Rush<span class="tg ovh">Mid</span><small>Mid. 2 hits. 8F · a long flat rush (about 200 px) that comes down to their height on the way · −6 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + U in the air</td></tr>
