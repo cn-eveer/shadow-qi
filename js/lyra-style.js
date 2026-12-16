@@ -215,7 +215,7 @@ function lyDress(mv, e, kind) {
   const e = LYN[(stance === 'c' ? 'd' : '') + NORMAL_KEY[kind + str]]; return e ? lyDress(mv, e, 'n') : mv; }; }
 { const base = chainMove; chainMove = function (id, f) { const mv = base.apply(this, arguments); if (!mv || f.key !== 'psychic') return mv;
   const e = LYS[id]; if (e) { lyDress(mv, e, 's'); mv.framesDone = false; } return mv; }; }
-{ const base = specialMove; specialMove = function (id) { let mv = base.apply(this, arguments); if (!mv && (id === 'lyraGroundTrap' || id === 'lyraAirTrap')) mv = lyTrapMove(id); if (!mv) return mv; const e = LYT[id]; if (e && CHARS.psychic.sp && Object.values(CHARS.psychic.sp).includes(id)) { lyDress(mv, e, 't'); mv.kInv = null; } return mv; }; }
+{ const base = specialMove; specialMove = function (id) { let mv = base.apply(this, arguments); if (!mv && (id === 'lyraGroundTrap' || id === 'lyraAirTrap')) mv = lyTrapMove(id); if (!mv) return mv; const e = LYT[id]; if (e && CHARS.psychic.sp && Object.values(CHARS.psychic.sp).includes(id)) { lyDress(mv, e, 't'); mv.kInv = null; { const own = mv.onFrame; mv.onFrame = function (f, o, mf) { f.vx = 0; /* (owner: no sliding on the dash that started the command; her footwork moves her by position) */ return own ? own.apply(this, arguments) : undefined; }; } } return mv; }; }
 // jump attacks: a staff action each, from a sensible distance
 const LYA = {
   p0: { l: 'Air Tap', pose: 'lyAirTap', wind: 'lyAirW', dm: 14, set: { psyFist: [96, -30, 0.7], hitbox: [10, 100, 0, 110] } },

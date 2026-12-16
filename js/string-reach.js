@@ -4,7 +4,7 @@
 // short of a guarding opponent at any range, so those strings only worked on a hit. Now, while the opponent is still in guard stun, the finisher closes in — up to 8 px a frame during its
 // start-up and the first active frames, at most 130 px in all — until its box touches the body (the bodies still keep apart: lbPairMin). Only the guarded case and only these fighters:
 // a hit, the combos and every other fighter's strings are as they were.
-const SR_KEYS = new Set(['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'gunman', 'kappa', 'salary', 'alchemist', 'kagu', 'mirai', 'tamer', 'miles']), SR_CAP = 130, SR_SPEED = 8; // (1.7.18: every fighter — a string's next hit now waits for the whole hit before it, so a guarding opponent has had time to walk back: it closes in the same way)
+const SR_KEYS = new Set(['ninja', 'brawler', 'staff', 'paladin', 'gunman', 'kappa', 'salary', 'alchemist', 'kagu', 'mirai', 'tamer', 'miles']), SR_CAP = 130, SR_SPEED = 8; // (1.7.18: every fighter — a string's next hit now waits for the whole hit before it, so a guarding opponent has had time to walk back: it closes in the same way)
 // the finisher of a designed string, thrown at an opponent still in guard stun (also read by js/normal-push.js, which would otherwise hold the close-in back)
 function srApplies(f, o) {
   const mv = f && f.state === 'attack' && f.move;
