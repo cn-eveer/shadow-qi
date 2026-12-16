@@ -28,10 +28,17 @@
       { l: 'Cartwheel Staff', h: 'mid', su: 9, ac: 8, a: [25, 90, 40, 120], dm: 30 },
       { l: 'Cyclone Launch', h: 'mid', su: 10, ac: 8, rc: 24, g: -19, ht: 'hit:launch', a: [25, 100, 40, 140], dm: 45, cx: 'super' }];
     Object.assign(SPEC_CFG.staff.tech['→ → + K'], { id: 'mCloudDive', mode: 'seq', go: 'dash', floor: false, goPose: 'cloudSit',
-      poses: ['kmMVaultK', 'staffSwing', 'staffRise'], winds: ['kmMSpinW', 'kmMSpinW', 'staffSwingUp'] });
+      poses: ['mcKick', 'mcSwing', 'staffRise'], winds: ['mcWind', 'mcWind2', 'staffSwingUp'] });
     delete SPEC_CFG.staff.tech['→ → + K'].floor;
     if (typeof MEI_SPRING !== 'undefined') delete MEI_SPRING.mCloudDive; // (no spring-up after it: she plays the move out, the launch is the reward)
   } }
+  // cartwheel poses (1.7.16: the first version used the Lv3 vault pose, which swung the staff up and behind her and leaned her body into the target)
+  Object.assign(POSES, {
+    mcWind:  { t: 6, a1u: 150, a1l: 160, a2u: 140, a2l: 150, l1u: 60, l1l: -30, l2u: 20, l2l: -50 },   // staff overhead, the lead knee raised: the hands go over for the cartwheel
+    mcKick:  { t: -22, a1u: 100, a1l: 96, a2u: 88, a2l: 92, l1u: 92, l1l: 90, l2u: -30, l2l: -26 },    // front kick, leg level, the staff held out in front
+    mcWind2: { t: 20, a1u: 130, a1l: 110, a2u: 112, a2l: 100, l1u: 50, l1l: 0, l2u: -30, l2l: -30 },  // the staff drawn across for the second blow
+    mcSwing: { t: 28, a1u: 88, a1l: 92, a2u: 76, a2l: 84, l1u: 60, l1l: 4, l2u: -36, l2l: -30 },      // the staff swung level through them
+  });
   // ---- ← ← + U: the parry answers with one throw ----
   { const r = by('← ← + U'); if (r && r.hits.length > 2) { const H = r.hits, last = H[H.length - 1];
     r.hits = [H[0], { ...last, su: H[1].su, l: 'Cloud Toss', dm: H.slice(1).reduce((s, x) => s + (x.dm || 0), 0), ht: 'hit:kd' }];
