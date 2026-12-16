@@ -31,7 +31,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Shell Guard<small>Turns his back and pulls into his shell: blows bounce off, projectiles fly straight back at whoever threw them, and Lyra’s magic and Jesse’s shots leave them stunned. If something hit the shell, he spins out of it: one hit, 56 damage, knockdown.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Geyser<small>Low. 18F · −19 guarded · launches. A ring marks where they stand on the 6th frame; the water bursts up there 18 frames later. Step out of it, or jump.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>High Tide (power-up, 1 bar)<small>A long, unguarded gathering (56F): a hit stops it. For 10 s the stage floods: he swims fast (1.5×) and can swim up and down, his guard meter fills quickly, and all his blows do 1.25× health damage (not more guard-meter damage). Whoever he fights wades: they walk and jump slower and are slow to start an attack. When he attacks from far away he swims in first, at a steady pace, and the blow comes out once he is near. His blows poison: 3 HP every half second while the tide lasts, never the last HP. His dashes run twice as fast during the tide. The tide goes out when it ends.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: 0 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Rapids Rake (2 bars)<small>He rushes in and rakes them five times with both claws, the last a whirlpool that knocks them down. 245 damage (the last counts double); 0.7× inside a combo (about 172). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3: Torrent Fury (3 bars)<small>He rushes in and rakes them twelve times, faster and harder with every rake (10 damage rising to 41), then a whirlpool slam knocks them down. About 395 damage (the last counts double); about 275 inside a combo. Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
@@ -42,11 +42,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>Whirlpool Spin<small>Claw Jab, Backhand Claw, Beak Peck (a high), Tail Sweep (a low: guard it crouching), Whirlpool Spin. The hits land at 6F, 27F, 49F, 74F and 94F; −18 guarded in total · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Rising Geyser<small>Claw Jab, … , Rising Geyser. 6F · −11 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>Shell Slam<small>The shell thrown into them. 6F · −7 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>Rising Geyser<small>Claw Jab, … , Rising Geyser. 6F · −16 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Shell Slam<small>The shell thrown into them. 6F · −13 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
           <tr><td>Undertow Rake<small>Low. 19F · −16 guarded · launches.</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>Tail Trip<small>Low. 19F · −14 guarded · knockdown.</small></td><td class="cmd">U, ↓ + K</td></tr>
-          <tr><td>Ankle Claw 2 / Belly Trip<small>Low. J, J (5F · −6), then K: Belly Trip lands at 50F; −14 guarded in total · knockdown. J, K goes to the trip after one J (trip at 24F, −12 guarded).</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Ankle Claw 2 / Belly Trip<small>Low. J, J (5F · −6), then K: Belly Trip lands at 60F; −16 guarded in total · knockdown. J, K goes to the trip after one J (trip at 35F, −16 guarded).</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots about 30–45). Supers: 395 / 245 alone, about 275 / 172 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
@@ -92,7 +92,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>甲羅ガード<small>背を向けて甲羅に引っ込む：攻撃は弾かれ、飛び道具は撃った相手へそのまま跳ね返り、ライラの魔法やジェシーの弾は相手を気絶させる。甲羅に何か当たると回転して飛び出す：1ヒット、56ダメージ、ダウン。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>間欠泉<small>下段。18F・ガード−19・打ち上げ。6フレ目に相手の足元に輪が現れ、18フレーム後にそこへ水が噴き上がる。動くかジャンプでかわせる。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>満ち潮（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）。10秒間ステージが水没する：カッパは速く泳ぎ（1.5倍）、上下にも泳げ、ガードゲージが素早く回復し、全ての攻撃が1.25倍のダメージ（ガードゲージへのダメージは変わらない）。相手は水に足を取られ、歩きもジャンプも遅くなり、攻撃の出も遅くなる。遠くから攻撃すると、まず一定の速さで泳いで近づき、近づいたところで技が出る。攻撃は毒を与える：潮が続く間0.5秒ごとに3ダメージ、HPは1より減らない。潮の間、ダッシュ技は2倍の速さになる。終わると潮が引く。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると0F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。駆け寄って掴み、投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2超必殺技：急流の爪（2ゲージ）<small>駆け寄って両の爪で5連撃、最後は渦潮で倒す。245ダメージ（最後は2倍）、コンボ中は0.7倍（約172）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv3超必殺技：激流の乱舞（3ゲージ）<small>突進して12回爪で切り裂く。だんだん速く、重くなり（10ダメージから41まで）、最後は渦潮の叩きつけでダウン。約395ダメージ（最後は2倍）、コンボ中は約275。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
@@ -103,11 +103,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>渦潮スピン<small>爪突き、裏爪、くちばし突き（上段）、尾払い（下段：しゃがみガード）、渦潮スピン。ヒットは6F・27F・49F・74F・94F。全体でガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>昇る間欠泉<small>6F・ガード−11・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>甲羅叩き<small>甲羅をぶつける。6F・ガード−7・ダウン。</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>昇る間欠泉<small>6F・ガード−16・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>甲羅叩き<small>甲羅をぶつける。6F・ガード−13・ダウン。</small></td><td class="cmd">U, K</td></tr>
           <tr><td>底流の爪<small>下段。19F・ガード−16・打ち上げ。</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>尾足払い<small>下段。19F・ガード−14・ダウン。</small></td><td class="cmd">U, ↓ + K</td></tr>
-          <tr><td>足元爪2／腹足払い<small>下段。J、J（5F・−6）、K：腹足払いは50Fでヒット、全体でガード−14・ダウン。J、KならJ1回のあと足払い（24F・ガード−12）。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>足元爪2／腹足払い<small>下段。J、J（5F・−6）、K：腹足払いは60Fでヒット、全体でガード−16・ダウン。J、KならJ1回のあと足払い（35F・ガード−16）。</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具約30〜45）。超必殺技は単発395／245、コンボ中は約275／172。コンボ中の必殺技は0.5倍から0.2倍。体力は1000。</p>

@@ -39,7 +39,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Rat Feint Sweep<small>A vanishing dash (14 px/F, up to two front dashes (176 px), stops 80 px short of them) that looks like Rising Fang and does nothing by itself. After the stop press K for a mid heel (14F later, −19 guarded, knockdown); J, or no button, gives the low sweep (hits 8F later, −19 guarded, knockdown): guard low against J, high against K. The blow itself slides him about 45 px further than the dash.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Rabbit Moon Leap<span class="tg aa">Anti-air</span><small>High. 18F · −19 guarded · knocks them down · 55F if it misses. Against a grounded opponent he vanishes and leaps over them; against a jumper he vanishes and comes back out ABOVE them, then drops on them. Armor against jump attacks and mids from above.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Beast Chain (1 bar)<small>Power-up. The gathering is unguarded (36F): a hit stops it. For 8 s, a technique that hits or is guarded can be cancelled into a technique of a different animal (never on a whiff, never the same animal twice, at most 4 links). The link comes out only after the first technique's full active frames and recovery are over, however early it hit. Each link costs 8% guard and takes 10% more off the damage.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash (1/3 guard meter)<small>Dash only. Costs a third of the guard meter, not MP. Invincible from the first frame to the end of the run; no hit, no damage, no push. Runs about 220 px at one steady speed and stops at the opponent&#39;s body; 16F recovery. Can be thrown out of any recovery (a whiffed or guarded attack, a landing, a walk or a dash), but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Invincible until the blow comes out, then armored; it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: 0 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Monkey-Rabbit-Tiger Vanish Barrage (2 bars)<small>5 hits (monkey, rabbit, tiger). 19F (13F in a combo) · −20 guarded · knockdown (a wall splat near a wall). Invincible through startup and active frames. On a hit he vanishes to their far side after the 2nd hit and is back in front for the finisher; when it ends he is on the far side of them, facing them. Against a guard he stays in front.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Rabbit-Snake-Mouse Dive (air) (2 bars)<small>4 hits. 19F (13F in a combo) · −18 guarded · knockdown. Invincible through startup and active frames.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
@@ -50,15 +50,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is still coming out (pressed after it, it’s a separate attack). On hit they always connect; guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Rat Flurry<small>Rat Jab, Rat Jab 2, Rat Thrust. High. 7F · −8 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>Boar Rising Tusk<small>Rat Jab, Rising Tusk. High. 7F · −10 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>Snake Coil Chain<small>Rat Jab, Rat Jab 2, Snake Coil Sweep. High, Low. 7F · −14 guarded (low) · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>Rat Flurry<small>Rat Jab, Rat Jab 2, Rat Thrust. High. 7F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>Boar Rising Tusk<small>Rat Jab, Rising Tusk. High. 7F · −16 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>Snake Coil Chain<small>Rat Jab, Rat Jab 2, Snake Coil Sweep. High, Low. 7F · −16 guarded (low) · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
           <tr><td>Boar Twin Kick<small>Boar Stomp Kick, Boar Stomp Kick 2. High. 6F · −6 guarded · +2 on hit.</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>Boar Heel Drop<small>Boar Stomp Kick, Rat Rear Kick. High, High. 6F · −12 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Boar Chain Kick<small>Boar Stomp Kick, Boar Stomp Kick 2, Rat Rear Kick. High, High. 6F · −14 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>Rat Rising Tusk<small>Rat Jab, Rat Jab 2, Rising Tusk. High. 7F · −12 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>Horse Gallop Pass<small>Horse Gallop Slash, Horse Pass (cut lands from behind). High. 10F · −10 guarded · +3 on hit. Crosses up: guard the other way.</small></td><td class="cmd">I, I</td></tr>
-          <tr><td>Sheep Somersault<small>Horse Hoof Kick, Sheep Somersault Heel (somersault). High, High. 8F · −12 guarded · knocks them down. Ends with a mid: guard standing. The somersault follows a guarding opponent in (up to 130 px).</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>Boar Heel Drop<small>Boar Stomp Kick, Rat Rear Kick. High, High. 6F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>Boar Chain Kick<small>Boar Stomp Kick, Boar Stomp Kick 2, Rat Rear Kick. High, High. 6F · −16 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Rat Rising Tusk<small>Rat Jab, Rat Jab 2, Rising Tusk. High. 7F · −16 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>Horse Gallop Pass<small>Horse Gallop Slash, Horse Pass (cut lands from behind). High. 10F · −16 guarded · +3 on hit. Crosses up: guard the other way.</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>Sheep Somersault<small>Horse Hoof Kick, Sheep Somersault Heel (somersault). High, High. 8F · −16 guarded · knocks them down. Ends with a mid: guard standing. The somersault follows a guarding opponent in (up to 130 px).</small></td><td class="cmd">K, K</td></tr>
           <tr><td>Boar Stomp Kick<small>Ox Stampede Kick, Boar Stomp Kick. High, High. 10F · −6 guarded · +2 on hit. The follow-up starts in 6–7F and can be pressed during the first move, and comes out once its full active frames and recovery are over.</small></td><td class="cmd">→ → + J, J</td></tr>
           <tr><td>Snake Strike<small>Ox Stampede Kick, Snake Strike. High, Low. 10F · −6 guarded · +2 on hit. The follow-up is a low: after guarding the kick standing, crouch for it. The follow-up starts in 6–7F and can be pressed during the first move, and comes out once its full active frames and recovery are over.</small></td><td class="cmd">→ → + J, U</td></tr>
           <tr><td>Dog Bite Cut<small>Ox Stampede Kick, Dog Bite Cut. High, High. 10F · −10 guarded · +3 on hit. The follow-up starts in 6–7F and can be pressed during the first move, and comes out once its full active frames and recovery are over.</small></td><td class="cmd">→ → + J, I</td></tr>
@@ -110,7 +110,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>鼠の見せ足払い<small>消えて走る（毎フレーム14px・最大約176px・相手の80px手前で止まる）。昇り牙に似た動きで、それだけでは当たらない。止まった後に K で中段の踵（14F後・ガード−19・ダウン）。J かボタンなしなら下段の足払い（8F後・ガード−19・ダウン）。J にはしゃがみ、K には立ちガード。足払い自体で、走った分からさらに約45px前に出る。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>兎の月跳び<span class="tg aa">対空</span><small>上段。18F・ガード−19・ヒット：ダウン・空振り55F。地上の相手には消えて飛び越え、ジャンプ中の相手には消えて頭上に現れて落ちてくる。空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：十二獣連（1ゲージ）<small>パワーアップ。気を溜める間は無防備（36F）で、攻撃を受けると止まる。8秒間、必殺技が当たった／ガードされた時に、別の獣の必殺技へキャンセルできる（空振りは不可・同じ獣の連続は不可・最大4回）。次の技は、最初の技の持続と硬直が全部終わってから出る。1回ごとにガード8%を使い、ダメージが10%ずつ下がる。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>ダッシュのみ。MPではなくガードゲージの1/3を使う。出始めから走り終わりまで無敵。攻撃判定・ダメージ・押し出しなし。一定の速さで約220px走り、相手の体の前で止まる。技後の硬直は16F。どの硬直（空振り・ガードされた後・着地・歩き・ダッシュ）からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
+          <tr><td>ガードダッシュ（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。技が出るまで無敵、その後アーマー。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると0F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2：猿兎虎消影連撃（2ゲージ）<small>5ヒット（猿・兎・虎）。当たった時は2発目のあと相手の反対側へ消え、締めで正面に戻る。終わると相手の背後で振り向く。ガードされた時は正面のまま。19F（コンボ中は13F）・ガード−20・ヒット：ダウン（壁際なら壁張り付き）。 発生から持続まで無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv2：兎蛇鼠落とし（空中）（2ゲージ）<small>4ヒット。19F（コンボ中は13F）・ガード−18・ヒット：ダウン。 発生から持続まで無敵。</small></td><td class="cmd">空中で ← ← + パンチ + キック</td></tr>
@@ -121,15 +121,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の攻撃が出ている間に次のボタンを押す（後から押すと別の攻撃になる）。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>鼠連撃<small>鼠の突き→鼠の突き2→鼠の貫き。上段。7F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>猪牙昇<small>鼠の突き→昇り牙。上段。7F・ガード−10・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
-          <tr><td>蛇巻き<small>鼠の突き→鼠の突き2→蛇巻き払い。上段・下段。7F・ガード−14（下段ガード）・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>鼠連撃<small>鼠の突き→鼠の突き2→鼠の貫き。上段。7F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>猪牙昇<small>鼠の突き→昇り牙。上段。7F・ガード−16・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
+          <tr><td>蛇巻き<small>鼠の突き→鼠の突き2→蛇巻き払い。上段・下段。7F・ガード−16（下段ガード）・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
           <tr><td>猪の連蹴り<small>猪踏み蹴り→猪踏み蹴り2。上段。6F・ガード−6・ヒット+2。</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>猪の踵落とし<small>猪踏み蹴り→鼠の後ろ蹴り。上段・上段。6F・ガード−12・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>猪の連鎖蹴り<small>猪踏み蹴り→猪踏み蹴り2→鼠の後ろ蹴り。上段・上段。6F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>子の昇り牙<small>鼠の突き→鼠の突き2→昇り牙。上段。7F・ガード−12・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>馬駆け抜け<small>馬駆け斬り→馬抜け（背後から斬る）。上段。10F・ガード−10・ヒット+3。 めくり：逆にガード。</small></td><td class="cmd">I, I</td></tr>
-          <tr><td>羊返し<small>馬蹄蹴り→山羊返しの踵（宙返り）。上段・上段。8F・ガード−12・ヒット：ダウン。 上段で締める：立ちガード。宙返りはガード中の相手を追って届く（最大130px）。</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>猪の踵落とし<small>猪踏み蹴り→鼠の後ろ蹴り。上段・上段。6F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>猪の連鎖蹴り<small>猪踏み蹴り→猪踏み蹴り2→鼠の後ろ蹴り。上段・上段。6F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>子の昇り牙<small>鼠の突き→鼠の突き2→昇り牙。上段。7F・ガード−16・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>馬駆け抜け<small>馬駆け斬り→馬抜け（背後から斬る）。上段。10F・ガード−16・ヒット+3。 めくり：逆にガード。</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>羊返し<small>馬蹄蹴り→山羊返しの踵（宙返り）。上段・上段。8F・ガード−16・ヒット：ダウン。 上段で締める：立ちガード。宙返りはガード中の相手を追って届く（最大130px）。</small></td><td class="cmd">K, K</td></tr>
           <tr><td>猪踏み蹴り<small>牛突蹴り→猪踏み蹴り。上段・上段。10F・ガード−6・ヒット+2。ふたつ目は発生6〜7F。1発目の途中で押してもよいが、出るのは1発目の持続と硬直が全部終わってから。</small></td><td class="cmd">→ → + J, J</td></tr>
           <tr><td>蛇の一撃<small>牛突蹴り→蛇の一撃。上段・下段。10F・ガード−6・ヒット+2。2発目は下段：牛突蹴りを立ってガードしたら、しゃがんで受ける。ふたつ目は発生6〜7F。1発目の途中で押してもよいが、出るのは1発目の持続と硬直が全部終わってから。</small></td><td class="cmd">→ → + J, U</td></tr>
           <tr><td>犬噛み斬り<small>牛突蹴り→犬噛み斬り。上段・上段。10F・ガード−10・ヒット+3。ふたつ目は発生6〜7F。1発目の途中で押してもよいが、出るのは1発目の持続と硬直が全部終わってから。</small></td><td class="cmd">→ → + J, I</td></tr>

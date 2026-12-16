@@ -24,7 +24,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ← ← + J | Feint Sweep | 40 | 21 | 17 | launch | 16 | -19 | 8 | 49 | low |  | 0→78 / 0→22 |
 | ← ← + K | Moon Leap | 18 | 22 | 5 | launch | 41 | -19 | 19 | 80 | high | AA inv | -70→0 / -15→25 |
 | Punch + Kick | Beast Chain | 37 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
-| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
+| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 16 | 8 | 16 | launch | — | 0 | — | 66 | mid | inv→A | dash |
 | ← ← + Punch + Kick | Lv2 Vanish Barrage | 20 | 55 | 30 | launch | 80 | -20 | 65 | 204 | — | inv | -90→90 / 40→120 |
 | → → + Punch + Kick | Lv3 Beasts | 26 | 131 | 5 | launch | 141 | — | 125 | 363 | — | inv | 15→90 / 50→140 |
 | (in air) U | Monkey Fist | 4 | 19 | 298 | +10 | 27 | +2 | 20 | 29 | mid |  | 26→75 / 23→89 |
@@ -58,7 +58,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ← ← + J | Earth Stomp | 15 | 8 | 19 | launch | 10 | -19 | 10 | 46 | low |  | shot / buff |
 | ← ← + K | Whirl Arm | 20 | 34 | 5 | launch | 55 | -23 | 31 | 41 | mid | A AA | -47→47 / -13→124 |
 | Punch + Kick | Qi Surge | 57 | 0 | 14 | — | — | — | — | — | — | A | shot / buff |
-| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
+| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 16 | 8 | 16 | launch | — | 0 | — | 59 | mid | inv→A | dash |
 | ← ← + Punch + Kick | Lv2 Qi Barrage | 6 | 55 | 30 | launch | 80 | -20 | 65 | 246 | — | inv | 40→90 / 40→120 |
 | → → + Punch + Kick | Lv3 Qi Cannon | 7 | 131 | 5 | launch | 141 | — | 125 | 391 | — | inv | 15→90 / 50→140 |
 | (in air) U | Air Jab | 4 | 19 | 298 | +10 | 21 | +2 | 14 | 26 | mid |  | 31→75 / 23→148 |
@@ -94,7 +94,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ← ← + J | Back Vault | 40 | 23 | 5 | launch | 55 | -21 | 22 | 76 | low | AA | 20→200 / 0→40 |
 | ← ← + K | Cloud Upper | 20 | 26 | 5 | launch | 55 | -19 | 25 | 44 | high | AA | 25→140 / 90→120 |
 | Punch + Kick | Golden Cloud | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
-| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
+| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 16 | 8 | 16 | launch | — | 0 | — | 66 | mid | inv→A | dash |
 | ← ← + Punch + Kick | Staff Storm | 7 | 55 | 30 | launch | 80 | -20 | 65 | 246 | — | inv | 15→160 / 0→150 |
 | → → + Punch + Kick | Hundred Pillar | 10 | 131 | 5 | launch | 141 | — | 125 | 391 | — | inv | 15→170 / 0→150 |
 | (in air) U | Air Tap | 4 | 19 | 298 | +10 | 28 | +2 | 20 | 29 | mid |  | 51→145 / 23→39 |
@@ -137,7 +137,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ← ← + U | Orb Burst | 15 | 12 | 21 | +7 | 41 | -20 | 7 | 29 | mid |  | shot / buff |
 | ← ← + I | Triple Ray | 15 | 8 | 17 | stun | 33 | -22 | 9 | 30 | high |  | shot / buff |
 | Punch + Kick | Gravity Field | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
-| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
+| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 16 | 8 | 16 | launch | — | 0 | — | 81 | mid | inv→A | dash |
 | ← ← + Punch + Kick | Prism Rain | 20 | 32 | 30 | launch | 60 | -24 | 38 | 250 | mid | inv | 2→130 / 36→142 |
 | → → + Punch + Kick | Crystal Storm | 18 | 54 | 0 | launch | 89 | +4 | 54 | 391 | — | inv | shot / buff |
 
@@ -171,7 +171,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ← ← + J | Aegis | 10 | 1 | 12 | — | — | — | — | — | — |  | shot / buff |
 | ← ← + K | Rise Parry | 4 | 14 | 8 | — | — | — | — | — | — |  | shot / buff |
 | Punch + Kick | Oath | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
-| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
+| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 16 | 8 | 16 | launch | — | 0 | — | 53 | mid | inv→A | dash |
 | ← ← + Punch + Kick | Lv2 Cross | 22 | 37 | 30 | launch | 65 | -24 | 43 | 196 | mid | inv | 10→200 / 0→220 |
 | → → + Punch + Kick | Lv3 Sanctuary | 20 | 54 | 32 | launch | 82 | -26 | 60 | 315 | mid | inv | -225→220 / 0→250 |
 
@@ -205,7 +205,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ← ← + J | Shell Guard | 5 | 30 | 18 | — | — | — | — | — | mid |  | shot / buff |
 | ← ← + K | Geyser | 18 | 15 | 5 | launch | 55 | -19 | 14 | 79 | low |  | 34→94 / 0→110 |
 | Punch + Kick | High Tide | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
-| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
+| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 16 | 8 | 16 | launch | — | 0 | — | 53 | mid | inv→A | dash |
 | ← ← + Punch + Kick | Rapids Rake | 22 | 37 | 30 | launch | 65 | -24 | 43 | 245 | mid | inv | -30→170 / 0→200 |
 | → → + Punch + Kick | Torrent Fury | 22 | 68 | 30 | launch | 96 | -24 | 74 | 394 | mid | inv | -30→170 / 0→210 |
 
@@ -238,7 +238,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ← → + U | Bank Shot | 14 | 8 | 10 | +2 | 21 | -15 | 4 | 46 | mid |  | shot / buff |
 | ← → + I | Heavy Twin | 15 | 8 | 10 | launch | 18 | -15 | 1 | 69 | high |  | shot / buff |
 | Punch + Kick | Dead-Eye | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
-| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
+| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 16 | 8 | 16 | launch | — | 0 | — | 53 | mid | inv→A | dash |
 | ← ← + Punch + Kick | Lv2 Hail | 20 | 32 | 30 | launch | 60 | -24 | 38 | 245 | mid | inv | 28→110 / 62→112 |
 | → → + Punch + Kick | Lv3 Noon | 26 | 61 | 30 | launch | 89 | -24 | 65 | 395 | mid | inv | 26→106 / 40→150 |
 
@@ -271,7 +271,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ← ← + K | Devil Mode | 5 | 1 | 7 | — | — | — | — | — | — |  | shot / buff |
 | ← → + K | Dogeza | 20 | 9 | 5 | launch | 55 | -23 | 8 | 94 | mid | AA | -9→60 / 70→112 |
 | Punch + Kick | Overtime | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
-| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
+| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 16 | 8 | 16 | launch | — | 0 | — | 53 | mid | inv→A | dash |
 | ← ← + Punch + Kick | Paperwork | 22 | 37 | 30 | launch | 65 | -24 | 43 | 245 | mid | inv | 10→190 / 0→220 |
 | → → + Punch + Kick | Rush Express | 34 | 54 | 32 | launch | 82 | -26 | 60 | 395 | mid | inv | -110→700 / 0→260 |
 
@@ -330,7 +330,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ← ← + Punch + Kick | Lv2: Final Form: Thousand Lanterns (2 bars) | 7 | 63 | 30 | launch | 88 | -20 | 73 | 246 | — | inv | 40→135 / 40→125 |
 | → → + Punch + Kick | Lv3: Secret Art: Twelve Lanterns (3 bars) | 9 | 131 | 5 | launch | 141 | — | 125 | 391 | — | inv | 15→135 / 50→140 |
 | Punch + Kick | Lv1: Flame Mantle (1 bar) | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
-| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
+| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 16 | 8 | 16 | launch | — | 0 | — | 66 | mid | inv→A | dash |
 | (in air) U | Air Thrust | 4 | 19 | 298 | +10 | 28 | +2 | 20 | 22 | mid |  | 40→138 / 23→86 |
 | (in air) J | Air Reap | 4 | 21 | 298 | +10 | 28 | +2 | 20 | 22 | mid |  | -1→138 / 6→182 |
 | (in air) I | Helm Splitter | 5 | 17 | 298 | +12 | 29 | +5 | 22 | 40 | mid |  | -1→138 / -1→221 |
@@ -364,7 +364,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | ← ← + Punch + Kick | Lv2: Magical Beam (2 bars) | 7 | 63 | 30 | launch | 88 | -20 | 73 | 264 | — | inv | 18→220 / 30→130 |
 | → → + Punch + Kick | Lv3: Gadget Full Course (3 bars) | 8 | 131 | 5 | launch | 141 | — | 125 | 430 | — | inv | 15→135 / 50→140 |
 | Punch + Kick | Lv1: Full Boost (1 bar) | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
-| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
+| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 16 | 8 | 16 | launch | — | 0 | — | 72 | mid | inv→A | dash |
 | (in air) U | Air Baton | 4 | 19 | 298 | +10 | 20 | +2 | 13 | 25 | mid |  | 7→100 / 23→104 |
 | (in air) J | Air Heel | 4 | 21 | 298 | +10 | 28 | +2 | 20 | 25 | mid |  | -13→87 / 6→66 |
 | (in air) I | Jet Dive | 5 | 17 | 298 | +12 | 24 | +5 | 18 | 44 | overhead |  | 11→105 / 18→106 |
@@ -404,7 +404,7 @@ su = start-up, act = active frames, rec = recovery. Adv = frame advantage after 
 | Punch + Kick | Herd Bond (power-up) | 57 | 0 | 14 | — | — | — | — | — | — |  | shot / buff |
 | ← ← + Punch + Kick | Lv2 Super: Glacier Hunt | 12 | 129 | 31 | launch | 154 | — | 139 | 246 | — | inv | 20→141 / 0→125 |
 | → → + Punch + Kick | Lv3 Super: Wrath of the Earth | 12 | 162 | 41 | launch | 159 | — | 159 | 391 | — | inv | 15→141 / 0→140 |
-| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 6 | 8 | 10 | — | — | — | — | — | mid | inv | shot / buff |
+| ↓ + Punch + Kick | Guard Dash (1/3 guard meter) | 16 | 8 | 16 | launch | — | 0 | — | 66 | mid | inv→A | dash |
 | (in air) U | Air Thrust | 4 | 19 | 298 | +10 | 15 | +2 | 7 | 22 | mid |  | 94→145 / 95→115 |
 | (in air) J | Air Butt | 4 | 21 | 298 | +10 | 24 | +2 | 17 | 22 | mid |  | 42→72 / 51→107 |
 | (in air) I | Plunging Thrust | 5 | 17 | 298 | +12 | 29 | +5 | 22 | 40 | mid |  | 63→83 / 0→10 |

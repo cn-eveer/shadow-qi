@@ -100,14 +100,15 @@ const F171 = (() => {
   // an I or K step is at least −10 (I) / −12 (K) and 2 more for every hit it comes later. Recovery grows by the same amount, so a miss is punished the same way
   const lightMinus = n => n <= 2 ? -6 : n === 3 ? -8 : n === 4 ? -10 : -12, heavyMinus = (n, kind) => Math.max(-20, (kind === 'p' ? -10 : -12) - 2 * Math.max(0, n - 2));
   const HO_STR = { aU2: ['p', 0], aJ2: ['k', 0], aHam: ['p', 1], aGrab: ['p', 1], aUp: ['p', 1], aVol: ['k', 1], aJF: ['k', 1] }; // (Hohen's steps carry no button of their own: the golem's blows count as I, the stones as K)
-  const STR_QUICK = 2;
+  const STR_QUICK = 0; // (1.7.18: the next hit of a string no longer starts early: it plays its own start-up, after the whole previous hit)
+  const STR_FINAL = -16; // (1.7.18, owner: the last hit of a string leaves -16 on guard (more for the longest strings), whatever the string; hits before it keep their own minus)
   const KF_SU = { kfBoar: 6, kfSnake: 7, kfRat: 6, kfDog: 7, kfBull: 6 }; // (Kuro's technique follow-ups: 6-7F start-up, whenever they are pressed)
   const stringTarget = (f, mv0, k) => { const o = stringTarget0(f, mv0, k), id = mv0.strKey || mv0.id; if (o && k === 'ninja' && KF_SU[id]) o.su = KF_SU[id]; return o; };
   const stringTarget0 = (f, mv0, k) => {
     const ho = k === 'alchemist' && HO_STR[mv0.strKey || mv0.id]; const mv = ho ? Object.assign(Object.create(mv0), { kind: ho[0], str: ho[1] }) : mv0;
     const cmd = (mv.low || mv.stance === 'c' || (typeof heightOfLabel === 'function' && heightOfLabel(k, mv.label) === 'low' || /Sweep|Trip/.test(mv.label || '')) ? 'd' : '') + NK[mv.kind + mv.str], r = N0[cmd]; if (!r || r.su[k] == null) return null;
     const n = (mv.chainDepth || 1) + 1, adj = STR_ADJ[k + '.' + mv.strKey] || {}, rowBlk = r.blk[k], rowRec = r.rec[k];
-    const blk = Math.min(rowBlk, mv.str === 0 ? lightMinus(n) : heavyMinus(n, mv.kind)) + (adj.blk || 0), rec = rowRec + Math.max(0, Math.abs(blk) - Math.abs(rowBlk)); // (a step that is already more minus than this keeps its row)
+    const last = !mv.chain || !Object.keys(mv.chain).length || mv.str === 1 || n >= 3 /* (a heavy step, or the 3rd hit on, is where a string normally ends) */, blk = Math.min(rowBlk, mv.str === 0 ? lightMinus(n) : heavyMinus(n, mv.kind), last ? STR_FINAL : 0) + (adj.blk || 0), rec = rowRec + Math.max(0, Math.abs(blk) - Math.abs(rowBlk)); // (a step that is already more minus than this keeps its row)
     if (mv.str === 0 && !mv.launch && !mv.kd && !mv.bounce) return { cmd, su: Math.max(4, r.su[k] - STR_QUICK), rec, hit: r.hit[k], ctr: r.ctr[k], blk, plain: false, nopush: !!NOPUSH[cmd], str: true };
     const cur = (f.pre || 0) + (mv.hitbox && mv.hitFrom != null ? mv.hitFrom : mv.startup) + 2, o = { cmd, str: true, rec, blk };
     o.su = Math.max(8, Math.min(cur, 18) - STR_QUICK); return o; }; // (1.7.11: the next step of a string starts 2 frames sooner)
