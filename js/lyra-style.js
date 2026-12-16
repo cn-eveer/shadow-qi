@@ -59,8 +59,8 @@ const LYN = { // normals; fx: where the magic lands (a psyFist [forward, height,
   I: { l: 'Glyph Burst', h: 'mid', su: 16, suFar: 26, ac: 8, rc: 15, g: -9, ht: 2, dm: 54, pose: 'lySlam', wind: 'lyOverW', set: { psyFist: [LY_FAR, 118, 1.3], push: 8 }, max: 900, min: 120, fix: 1, foot: ['hop', 22, 18], cx: 'tech' },
   K: { l: 'Gravity Well', h: 'mid', su: 17, suFar: 28, ac: 6, rc: 17, g: -12, ht: 0, dm: 66, pose: 'lyPlunge', wind: 'lyPlungeW', set: { psyFist: [LY_FAR, 82, 1.4, 1] }, max: 900, min: 110, fix: 1, foot: ['drift', 20, 30], cx: 'tech' },
   dJ: { l: 'Crouch Floor Glyph', h: 'low', su: 12, ac: 5, rc: 11, g: -5, ht: 3, dm: 37, pose: 'lyCrTap', wind: 'lyCrW', set: { floorGlyph: 130 }, max: 160, min: 45, am: 8, cx: 'tech' },
-  dI: { l: 'Ground Burst', h: 'high', su: 17, suFar: 27, ac: 12, rc: 16, g: -14, ht: null, dm: 20, last: 35, pose: 'lyLift', wind: 'lyPlantW', set: { groundBurst: 115, groundHigh: true }, max: 900, min: 115, cx: 'tech' },
-  dK: { l: 'Glyph Trip', h: 'low', su: 17, suFar: 27, ac: 5, rc: 19, g: -13, ht: 'launch', dm: 71, pose: 'lyHook', wind: 'lyHookW', set: { floorGlyph: 160 }, max: 900, min: 160, foot: ['glide', 30], am: 8, cx: 'tech' },
+  dI: { l: 'Ground Burst', h: 'high', su: 17, suFar: 27, ac: 12, rc: 16, g: -14, ht: null, dm: 20, last: 35, pose: 'lyLift', wind: 'lyPlantW', set: { groundBurst: LY_FAR + 75, groundHigh: true }, max: 900, min: 115, cx: 'tech' },
+  dK: { l: 'Glyph Trip', h: 'low', su: 17, suFar: 27, ac: 5, rc: 19, g: -13, ht: 'launch', dm: 71, pose: 'lyHook', wind: 'lyHookW', set: { floorGlyph: LY_FAR + 50 }, max: 900, min: 160, foot: ['glide', 30], am: 8, cx: 'tech' },
 };
 const LYS = { // string hits (the first hit is the normal itself)
   y2: { l: 'Glyph Spark', h: 'high', su: 11, ac: 4, rc: 10, g: -4, fix: 1, dm: 13, pose: 'lyBack', wind: 'lyBackW', set: { psyFist: [100, 112, 0.6], noCrystal: true }, foot: ['glide', 10], am: 12 },
