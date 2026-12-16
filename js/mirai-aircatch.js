@@ -22,12 +22,12 @@ const MAC_FU = {
   K: { id: 'mrJetAxe', label: 'Jet Landing Axe', pose: 'mrK', wind: 'mrKW', hitbox: [15, 135, 0, 150], dmg: 48, overhead: true, type: 'ovh', height: 'ovh' },
   I: { id: 'mrJetSweep', label: 'Jet Landing Sweep', pose: 'mrdJ', wind: 'mrCrouch', hitbox: [15, 150, 0, 45], dmg: 42, low: true, type: 'low', height: 'low', crouch: true } };
 if (typeof SPEC !== 'undefined' && SPEC.mirai && SPEC.mirai.HT) Object.assign(SPEC.mirai.HT, { 'Jet Landing Axe': 'ovh', 'Jet Landing Sweep': 'low' });
-function miraiFollowMove(k) { const d = MAC_FU[k]; return { ...d, kSpec: true, startup: 16, active: 15, recovery: 18, stun: 24, bstun: 18, push: 4, hitstop: 8, gdrain: 8, onFrame(f) { f.vx = 0; } }; }
+function miraiFollowMove(k) { const d = MAC_FU[k]; return { ...d, kSpec: true, startup: 16, active: 15, recovery: 18, stun: 24, bstun: 18, push: 4, hitstop: 8, gdrain: 8, onFrame(f) { f.vx = 0; if (f.y > 0 && f.mf <= 14) { f.y = Math.max(0, f.y - 18); f.vy = 0; } } }; }
 { const base = update; update = function (f, o, inp) {
   if (MAC_ON && f && f.key === 'mirai' && isSpec(f) && inp) {
     const mv = f.state === 'attack' && f.move;
     if (mv && mv.id === 'mrJetRush') { f.jrWin = 40; f.jrHit = !!f.hitConnected; } else if (f.jrWin > 0) f.jrWin--;
-    if ((inp.btn === 'hk' || inp.btn === 'hp') && !inp.ff && !inp.bb && f.jrWin > 0 && f.jrHit && f.y > 0 && !f.jrFollow) { f.jrWin = 0; f.jrFollow = inp.btn === 'hk' ? 'K' : 'I'; f.jrFollowT = 90; arguments[2] = inp = { ...inp, btn: null }; }
+    if ((inp.btn === 'hk' || inp.btn === 'hp') && !inp.ff && !inp.bb && f.jrWin > 0 && f.jrHit && f.y > 0 && !f.jrFollow) { const k = inp.btn === 'hk' ? 'K' : 'I'; f.jrWin = 0; arguments[2] = inp = { ...inp, btn: null }; f.vx = 0; startMove(f, miraiFollowMove(k), 1); /* (starts at once: she dives to the floor during the start-up) */ }
     if (f.jrFollow) {
       f.jrFollowT--;
       if (f.jrFollowT <= 0 || f.state === 'hitstun' || f.state === 'knock' || f.state === 'blockstun') f.jrFollow = null;
