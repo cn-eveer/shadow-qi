@@ -1326,7 +1326,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Cancels.</b> U, J, I, K, ↓ + U and ↓ + J cancel into any technique (on hit or guard) or a super (on hit). Jump attacks cancel into an air technique or the air Lv2 on hit.</p>
       <p class="note"><b>Highs and crouching.</b> High normals and strings pass over a crouching fighter; techniques and supers can’t be ducked.</p>
       <p class="note"><b>Juggles.</b> A launch sends them high and they fall at the normal pace; 8 juggle hits, then they drop out, and one bounce per combo. In a juggle the jump goes up to their height.</p>
-      <p class="note"><b>Wall smash (Tetsu only).</b> Wall Smash Palm (air) or Iron Elbow (near a wall) drives them into the wall: freeze, shake, 45 damage, they stick for about 22 frames, slide down and land in a 40-frame standing hit-stun, so the combo goes on on the ground. It is not a juggle hit, a lift or a bounce (it uses none of the limits), once per combo, and it never knocks out by itself. Carry route: Rising Fist, Qi Push Palm, Rush Kick, Wall Smash Palm.</p>
+      <p class="note"><b>Wall smash (Tetsu only).</b> Wall Smash Palm (air) or Iron Elbow (near a wall) drives them into the wall: freeze, shake, 45 damage, they stick for 8 frames, bounce back toward Tetsu in a short arc and land in a 40-frame standing hit-stun, so the combo goes on on the ground. It is not a juggle hit, a lift or a bounce (it uses none of the limits), once per combo, and it never knocks out by itself. Carry route: Rising Fist, Qi Push Palm, Rush Kick, Wall Smash Palm.</p>
       <button class="pill watch" data-watch="brawler">▶ Watch Tetsu’s sample combos</button>
     </article>
     <article class="card brawler" data-tab="brawler" data-lang="ja" hidden>
@@ -1392,7 +1392,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>キャンセル。</b> U・J・I・K・↓+U・↓+Jは必殺技（ヒット・ガード）か超必殺技（ヒット）へキャンセルできる。ジャンプ攻撃はヒットで空中必殺技か空中Lv2へ。</p>
       <p class="note"><b>上段としゃがみ。</b> 上段の通常技と連続技はしゃがんだ相手の上を空振りする。必殺技と超必殺技はしゃがんでもかわせない。</p>
       <p class="note"><b>空中コンボ。</b> 打ち上げは高く上がり、普通の速さで落ちる。8ヒットで落ちる。バウンドは1回。コンボ中のジャンプは相手の高さまで届く。</p>
-      <p class="note"><b>壁砕き（テツ専用）。</b> 壁砕き掌（空中）か、壁際の鉄肘で相手を壁へ叩きつける。ヒットストップ・画面揺れ・45ダメージ、約22F壁に張り付き、滑り落ちて立ちの40Fのひるみになるので、地上で連続技が続く。ジャグルのヒット数・打ち上げ・バウンドには数えない。1コンボに1回、これだけで倒れることはない。運びルート：昇拳 → 気掌押し → 突進蹴り → 壁砕き掌。</p>
+      <p class="note"><b>壁砕き（テツ専用）。</b> 壁砕き掌（空中）か、壁際の鉄肘で相手を壁へ叩きつける。ヒットストップ・画面揺れ・45ダメージ、約8F壁に張り付き、テツの方へ跳ね返って立ちの40Fのひるみになるので、地上で連続技が続く。ジャグルのヒット数・打ち上げ・バウンドには数えない。1コンボに1回、これだけで倒れることはない。運びルート：昇拳 → 気掌押し → 突進蹴り → 壁砕き掌。</p>
       <button class="pill watch" data-watch="brawler">▶ テツのコンボ見本を見る</button>
     </article>
 `);
@@ -16899,6 +16899,8 @@ Object.assign(POSES, {
   tsRush1:  { t: -18, a1u: 40, a1l: 100, a2u: 70, a2l: 110, l1u: 98, l1l: 94, l2u: 40, l2l: -40 },  // front kick, leg level
   tsRushW2: { t: -26, a1u: 40, a1l: 110, a2u: 60, a2l: 120, l1u: 40, l1l: 120, l2u: 130, l2l: 150 }, // the other knee up
   tsRush2:  { t: -30, a1u: 60, a1l: 110, a2u: 50, a2l: 100, l1u: 20, l1l: -10, l2u: 100, l2l: 96 },  // second kick, other leg
+  tsCycloneW: { t: 16, a1u: 70, a1l: 100, a2u: 50, a2l: 110, l1u: 125, l1l: 20, l2u: 70, l2l: -50 },   // Cyclone Air Kick wind-up: coiled, fists in guard, knee drawn high
+  tsCyclone:  { t: -22, a1u: 125, a1l: 150, a2u: -60, a2l: -30, l1u: 92, l1l: 92, l2u: 25, l2l: -45 },     // leg whipped straight and level, arms flung wide, leaning back into the spin
   tsSmashW: { t: -12, a1u: 20, a1l: 160, a2u: 30, a2l: 160, l1u: 70, l1l: 10, l2u: 20, l2l: -50 },   // both hands loaded behind the shoulder
   tsSmash:  { t: 36, a1u: 100, a1l: 96, a2u: 94, a2l: 90, l1u: -20, l1l: -40, l2u: -34, l2l: -60 },  // flying level, both palms driven forward
 });
@@ -22928,9 +22930,14 @@ const COMBO_FORCE = { brawler: ['Carry to the wall: Push Palm → Rush Kick → 
 for (const key of Object.keys(COMBO_FORCE)) { const all = COMBO_SET[key] || [], pick = COMBO_PICK[key]; if (!pick || !pick.length) continue;
   const bare = n => n.replace(/^\d+\.\s/, ''), have = new Set(pick.map(bare)), add = COMBO_FORCE[key].filter(n => !have.has(n) && all.some(d => bare(d.name) === n)).map(n => all.find(d => bare(d.name) === n).name);
   const at = pick.findIndex(n => /^\d*\.?\s*(Longest|Max damage)/.test(n)); if (at < 0) pick.push(...add); else pick.splice(at, 0, ...add); }
+// fighters without a rule-based pick (Kagura, Mirai, Uru, Miles, ...) list all their samples: give them a pick so the drop rules and the renumbering below apply to them too
+for (const key of Object.keys(COMBO_SET)) if (!COMBO_PICK[key] && (COMBO_SET[key] || []).length) COMBO_PICK[key] = COMBO_SET[key].map(d => d.name);
 // samples that hit fewer than 5 times when played (owner, 1.7.15: no sample under 5 hits); measured with cstrict2, dropped after the pick above
 const COMBO_DROP = {"ninja":["Dragon bounce → Ox Push","Rabbit Moon Leap: anti-air bounce","Beast Chain power-up: Thunder → Dog → Ox → Fang"],"brawler":["Bread and butter","Axe Kick into Qi Wave","Tackle launch → Rising Fist","Qi Blast follow-up","Twin Jab Stamp"],"staff":["Tap confirm into Cloud Launcher","Windmill Swing into Lunge","Long Thrust into the sliding sweep","Staff ram into air strike","Rising Staff air chain"],"psychic":["Crystal Smash (in the air)","Gravity Field orbs: Orb Burst"],"paladin":["Light Wave","Low string","Max combo: bounce, lift"],"kappa":["Dish Throw","Low string: Belly Trip","Max combo: lift, lift, bounce","Max combo: bounce, lift"],"gunman":["Poke into Fan the Hammer","Twin Shot into Bank Shot","Jesse string: J, J, K","Rain of Lead from the air"],"salary":["Angel Possession","Shin, heel and sweep","Overtime Uppercut","Wet Floor Slide"],"alchemist":["Armour, counter (quick): stone wall"],"kagu":["Blade Ablaze: Grass Reap, Thrust Chain, Body Reap, Rising Wind, Drawn Fire"],"mirai":["Laser Baton, Updraft Burst, Air Baton, Air Heel, Loop Boost, Heart Balloon, Air Baton, Loop Boost, Magical Beam","Jet Slide, Heart Balloon, Rocket Stomp, Loop Boost, Updraft Burst, Air Heel, Jet Rush, Loop Boost, Gadget Full Course"],"tamer":["Hunt Chain 6: Garu: Claw Swipe, Don: Charge","Hunt Chain 7: Don: Tusk Thrust, Don: Charge","Hunt Chain 8: Double Gore"],"miles":["Speed Chain 4: Flicker Step, Back Heel Strike"]};
 for (const key of Object.keys(COMBO_DROP)) { const bare = n => n.replace(/^\d+\.\s/, ""); if (COMBO_PICK[key]) COMBO_PICK[key] = COMBO_PICK[key].filter(n => !COMBO_DROP[key].includes(bare(n))); }
+// owner 1.7.15: no sample uses a super (Lv2/Lv3: a double-tap or ↓ plus P+K / U+J); the plain power-up (P+K, U+J) is not a super and stays
+const COMBO_SUPER_RE = /^(→ →|← ←|↓) \+ (Punch|P|U) \+ (Kick|K|J)/;
+for (const key of Object.keys(COMBO_PICK)) { const all = COMBO_SET[key] || []; COMBO_PICK[key] = COMBO_PICK[key].filter(n => { const d = all.find(x => x.name === n); return !(d && d.steps.some(st => COMBO_SUPER_RE.test(st.key || ''))); }); }
 { const renumber = (nm, i) => /^\d+\.\s/.test(nm) ? nm.replace(/^\d+\.\s/, (i + 1) + '. ') : (i + 1) + '. ' + nm, renamed = {};
   for (const key of Object.keys(COMBO_PICK)) { const all = COMBO_SET[key] || [], list = [];
     COMBO_PICK[key].forEach((old, i) => { const d = all.find(x => x.name === old); if (!d) { console.warn('combo sample missing', key, old); return; }
@@ -26285,14 +26292,14 @@ const SC_CANCEL = { shoulder: { min: 1 }, tDrivePalm: { min: 20 } }; // (→ →
 'use strict';
 /* ================= Tetsu: carry + WALL SMASH (1.7.15, owner) =================
    Only Tetsu (key 'brawler'). His new air techniques carry a juggled opponent sideways (he flies along with them), and a blow that drives them into
-   a wall is a WALL SMASH: they hit the wall (freeze, shake, crack, damage), stick for TW_STICK frames, slide down and drop into a plain standing
+   a wall is a WALL SMASH: they hit the wall (freeze, shake, crack, damage), stick for TW_STICK frames, bounce back toward the attacker (a short arc) and drop into a plain standing
    hit-stun of TW_STUN frames, so the combo goes on on the ground.
    The smash is NOT a juggle and NOT a bounce: it adds no juggle hit, no lift (`rises`), no bounce and sets no `mBounced`; the combo's own damage
    scaling is the only thing that carries over. Once per combo (d.twSmashed, cleared when they are free again).
    Carry: tPushPalm 140 px, tRushKick 80 px per kick, tWallPalm 330 px (a wall within that reach = the smash).
    Ground: Iron Elbow (I, I) near a wall (within TW_ELBOW_REACH) also drives them in. Not for any other fighter. */
 const TW_DIST = { tPushPalm: 140, tRushKick: 80 }, TW_WALLPALM = 330, TW_ELBOW_REACH = 200, TW_ELBOW_LABEL = 'Iron Elbow';
-const TW_SPD = 22, TW_GAP = 56, TW_STICK = 22, TW_SLIDE = 5, TW_STUN = 40, TW_DMG = 45, TW_HOVER = 50;
+const TW_SPD = 22, TW_GAP = 56, TW_STICK = 8, TW_REB_T = 20, TW_REB_DIST = 30, TW_REB_PEAK = 70, TW_STUN = 40, TW_DMG = 45, TW_HOVER = 50;
 const twSmashOK = (a, d) => !!(a && d && a.key === 'brawler' && isSpec(a) && !d.twSmashed && d.hp > 0);
 function twStartCarry(a, d, dist, smash, ground) {
   const dir = a.facing || 1, wallX = dir > 0 ? WALL_R : WALL_L, room = Math.abs(wallX - d.x);
@@ -26314,7 +26321,7 @@ function twSmashFX(a, d) {
   d.combo = (d.combo || 0) + 1;
 }
 { const base = applyHit; applyHit = function (a, d, h) {
-  if (d && d.twWall && d.twWall.phase === 'stick') return null; // (stuck on the wall: nothing else lands until they slide down)
+  if (d && d.twWall) return null; // (on the wall / bouncing back: nothing else lands until they are down in hit-stun)
   const r = base.apply(this, arguments);
   if (r === 'hit' && h && a && a.key === 'brawler' && isSpec(a) && d) {
     const mv = a.state === 'attack' && a.move, id = mv && mv.id;
@@ -26338,13 +26345,28 @@ function twSmashFX(a, d) {
   if (f.twWall) {
     const w2 = f.twWall; f.vx = 0; f.vy = 0; f.floatT = 3;
     if (f.state !== 'knock') f.twWall = null;
-    else if (w2.phase === 'stick') { f.y = w2.y; if (++w2.t >= TW_STICK) w2.phase = 'slide'; }
-    else { f.y = Math.max(0, f.y - TW_SLIDE); if (f.y <= 0) { f.y = 0; f.twWall = null; f.juggle = false; setState(f, 'hitstun'); f.stun = TW_STUN; f.st = 0; f.vx = 0; f.vy = 0; } }
+    else if (w2.phase === 'stick') { f.y = w2.y; if (++w2.t >= TW_STICK) { w2.phase = 'reb'; w2.t = 0; w2.x0 = f.x; w2.y0 = f.y; } }
+    else { // bounce off the wall back toward Tetsu: a short arc, then plain standing hit-stun
+      const p = Math.min(1, ++w2.t / TW_REB_T);
+      f.x = clamp(w2.x0 - w2.dir * TW_REB_DIST * p, WALL_L, WALL_R); f.y = Math.max(0, w2.y0 * (1 - p) + TW_REB_PEAK * Math.sin(Math.PI * p));
+      if (w2.t === 1) { parts.push({ type: 'ering', x: f.x, y: GROUND - f.y - 60, r: 6, vr: 10, life: 14, max: 14, col: '255,235,190' }); for (let i = 0; i < 8; i++) dustAt(f.x + rnd(-20, 20), true); }
+      if (p >= 1) { f.y = 0; f.twWall = null; f.juggle = false; setState(f, 'hitstun'); f.stun = TW_STUN; f.st = 0; f.vx = 0; f.vy = 0; }
+    }
   }
   // the attacker flies along with the one he carries (the same gap, never through them)
   const oc = o && o.twCarry;
   if (oc && oc.a === f && f.state === 'attack') f.x = clamp(o.x - oc.dir * oc.gap, WALL_L, WALL_R);
   if (f.twSmashed && !f.twCarry && !f.twWall && !['knock', 'hitstun', 'stunned', 'down'].includes(f.state)) f.twSmashed = false;
+  return r;
+}; }
+// Cyclone Air Kick (air ← ← + K): rings of qi spin around him while the leg is out and a burst marks the contact (look only, no hit change)
+{ const base = update; update = function (f, o, inp) {
+  const r = base.apply(this, arguments);
+  const mv = f.key === 'brawler' && f.state === 'attack' && f.move;
+  if (mv && mv.id === 'tCycloneAir' && f.mf > 1) {
+    if (f.mf % 2 === 0) parts.push({ type: 'ering', x: f.x + f.facing * 20, y: GROUND - f.y - 64, r: 14, vr: 8, life: 10, max: 10, col: '255,175,90' });
+    if (f.mf > (mv.startup || 10) && f.mf <= (mv.startup || 10) + 6) for (let i = 0; i < 2; i++) { const an = (f.mf * 0.9 + i * Math.PI); parts.push({ type: 'spark', x: f.x + Math.cos(an) * 50, y: GROUND - f.y - 64 + Math.sin(an) * 18, vx: Math.cos(an) * 3, vy: Math.sin(an) * 1.5, life: 9, max: 9, col: '255,215,140' }); }
+  }
   return r;
 }; }
 
@@ -26594,12 +26616,13 @@ class OpDemoCtrl {
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.15', date: '2026-12-16', notes: [
     { g: '全員', items: [
-      '連続技サンプルは5ヒット以上のものだけ表示。',
+      '連続技サンプルは5ヒット以上のものだけ。超必殺を使うサンプルは削除。',
     ] },
     { g: 'テツ', items: [
       '空中の新技：→→＋U 気掌押し、→→＋J 突進蹴り、←←＋I 壁砕き掌。浮かせた相手を壁まで運べる。',
-      '壁砕き：壁際で相手を叩きつけて連続技が続く（ジャグル・バウンドには数えない）。',
+      '壁砕き：壁に叩きつけて、跳ね返ってきた相手に連続技が続く（ジャグル・バウンドには数えない）。',
       '鉄肘（I,I）は壁の近くで壁砕きになる。',
+      '空中←←＋Kの旋風脚をテツらしい構えと気の渦に変更。',
     ] },
   ] },
   { v: '1.7.14', date: '2026-12-16', notes: [

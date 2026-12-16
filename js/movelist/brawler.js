@@ -66,7 +66,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Cancels.</b> U, J, I, K, ↓ + U and ↓ + J cancel into any technique (on hit or guard) or a super (on hit). Jump attacks cancel into an air technique or the air Lv2 on hit.</p>
       <p class="note"><b>Highs and crouching.</b> High normals and strings pass over a crouching fighter; techniques and supers can’t be ducked.</p>
       <p class="note"><b>Juggles.</b> A launch sends them high and they fall at the normal pace; 8 juggle hits, then they drop out, and one bounce per combo. In a juggle the jump goes up to their height.</p>
-      <p class="note"><b>Wall smash (Tetsu only).</b> Wall Smash Palm (air) or Iron Elbow (near a wall) drives them into the wall: freeze, shake, 45 damage, they stick for about 22 frames, slide down and land in a 40-frame standing hit-stun, so the combo goes on on the ground. It is not a juggle hit, a lift or a bounce (it uses none of the limits), once per combo, and it never knocks out by itself. Carry route: Rising Fist, Qi Push Palm, Rush Kick, Wall Smash Palm.</p>
+      <p class="note"><b>Wall smash (Tetsu only).</b> Wall Smash Palm (air) or Iron Elbow (near a wall) drives them into the wall: freeze, shake, 45 damage, they stick for 8 frames, bounce back toward Tetsu in a short arc and land in a 40-frame standing hit-stun, so the combo goes on on the ground. It is not a juggle hit, a lift or a bounce (it uses none of the limits), once per combo, and it never knocks out by itself. Carry route: Rising Fist, Qi Push Palm, Rush Kick, Wall Smash Palm.</p>
       <button class="pill watch" data-watch="brawler">▶ Watch Tetsu’s sample combos</button>
     </article>
     <article class="card brawler" data-tab="brawler" data-lang="ja" hidden>
@@ -132,7 +132,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>キャンセル。</b> U・J・I・K・↓+U・↓+Jは必殺技（ヒット・ガード）か超必殺技（ヒット）へキャンセルできる。ジャンプ攻撃はヒットで空中必殺技か空中Lv2へ。</p>
       <p class="note"><b>上段としゃがみ。</b> 上段の通常技と連続技はしゃがんだ相手の上を空振りする。必殺技と超必殺技はしゃがんでもかわせない。</p>
       <p class="note"><b>空中コンボ。</b> 打ち上げは高く上がり、普通の速さで落ちる。8ヒットで落ちる。バウンドは1回。コンボ中のジャンプは相手の高さまで届く。</p>
-      <p class="note"><b>壁砕き（テツ専用）。</b> 壁砕き掌（空中）か、壁際の鉄肘で相手を壁へ叩きつける。ヒットストップ・画面揺れ・45ダメージ、約22F壁に張り付き、滑り落ちて立ちの40Fのひるみになるので、地上で連続技が続く。ジャグルのヒット数・打ち上げ・バウンドには数えない。1コンボに1回、これだけで倒れることはない。運びルート：昇拳 → 気掌押し → 突進蹴り → 壁砕き掌。</p>
+      <p class="note"><b>壁砕き（テツ専用）。</b> 壁砕き掌（空中）か、壁際の鉄肘で相手を壁へ叩きつける。ヒットストップ・画面揺れ・45ダメージ、約8F壁に張り付き、テツの方へ跳ね返って立ちの40Fのひるみになるので、地上で連続技が続く。ジャグルのヒット数・打ち上げ・バウンドには数えない。1コンボに1回、これだけで倒れることはない。運びルート：昇拳 → 気掌押し → 突進蹴り → 壁砕き掌。</p>
       <button class="pill watch" data-watch="brawler">▶ テツのコンボ見本を見る</button>
     </article>
 `);

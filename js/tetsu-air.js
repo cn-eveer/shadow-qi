@@ -29,6 +29,8 @@ Object.assign(POSES, {
   tsRush1:  { t: -18, a1u: 40, a1l: 100, a2u: 70, a2l: 110, l1u: 98, l1l: 94, l2u: 40, l2l: -40 },  // front kick, leg level
   tsRushW2: { t: -26, a1u: 40, a1l: 110, a2u: 60, a2l: 120, l1u: 40, l1l: 120, l2u: 130, l2l: 150 }, // the other knee up
   tsRush2:  { t: -30, a1u: 60, a1l: 110, a2u: 50, a2l: 100, l1u: 20, l1l: -10, l2u: 100, l2l: 96 },  // second kick, other leg
+  tsCycloneW: { t: 16, a1u: 70, a1l: 100, a2u: 50, a2l: 110, l1u: 125, l1l: 20, l2u: 70, l2l: -50 },   // Cyclone Air Kick wind-up: coiled, fists in guard, knee drawn high
+  tsCyclone:  { t: -22, a1u: 125, a1l: 150, a2u: -60, a2l: -30, l1u: 92, l1l: 92, l2u: 25, l2l: -45 },     // leg whipped straight and level, arms flung wide, leaning back into the spin
   tsSmashW: { t: -12, a1u: 20, a1l: 160, a2u: 30, a2l: 160, l1u: 70, l1l: 10, l2u: 20, l2l: -50 },   // both hands loaded behind the shoulder
   tsSmash:  { t: 36, a1u: 100, a1l: 96, a2u: 94, a2l: 90, l1u: -20, l1l: -40, l2u: -34, l2l: -60 },  // flying level, both palms driven forward
 });
