@@ -49,8 +49,12 @@ function lyraParts(f, mv, o) {
   if (mv.groundBurst) { const gx = f.x + d * mv.groundBurst * s; out.push({ x0: gx - 36, x1: gx + 36, y0: mv.groundHigh ? 100 * s : 0, y1: mv.groundHigh ? 240 * s : 200 }); }
   if (mv.shardsTo && o) { const k = (f.mf - mv.startup + 3) / 9; for (let i = 0; i < 3; i++) { const t = clamp(k * 2.2 - i * 0.15, 0, 1), x = lerp(f.x + d * 30, o.x, t), y = lerp(f.y + 100, o.y + 70, t) - (i - 1) * 12; out.push(box(x, y, 14, 9)); } } // (the three shards, where Shard Barrage draws them)
   if (mv.orbitRunes) for (let i = 0; i < 4; i++) { const an = f.mf * 0.4 + i * Math.PI / 2, r = 40 + f.mf * 3; out.push(box(f.x + Math.cos(an) * r, f.y + 90 - Math.sin(an) * r * 0.5, 14, 14)); } // (Orbit Burst's four runes, as drawn)
+  if (LY_BOX !== 1) for (const b of out) { // 1.7.14 (owner: every Lyra hit box 60% smaller, range kept): the box shrinks around its middle, so the spell stays where it lands; ground boxes keep their floor, the others shrink around their middle
+    const mx = (b.x0 + b.x1) / 2, hw = (b.x1 - b.x0) * LY_BOX / 2; b.x0 = mx - hw; b.x1 = mx + hw;
+    const h = (b.y1 - b.y0) * LY_BOX; if (b.y0 > 0) { const m = (b.y0 + b.y1) / 2; b.y0 = m - h / 2; b.y1 = m + h / 2; } else b.y1 = h; }
   return out.length ? out : null;
 }
+const LY_BOX = 0.4; // Lyra's hit boxes are 40% of the drawn size (60% smaller); the circles are still drawn full size
 // Aldric's greatsword: the angle it's held at — along his forearm, raised at the wrist (or whirling). drawGreatsword and the hitbox both read this.
 function swordDir(J, wrist, spinAngle) {
   if (spinAngle != null) return [Math.cos(spinAngle), Math.sin(spinAngle)];
