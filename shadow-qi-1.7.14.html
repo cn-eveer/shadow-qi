@@ -1285,7 +1285,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Meteor Fist<span class="tg ovh">Mid</span><small>Mid · 2 hits. 26F up close (32F from 300 px away) · −12 guarded · launches.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Qi Drive Palm<small>High. A downward hand chop (手刀). 14F · −19 guarded · +14 on hit. Armor 6–21F (absorbs one hit). Press ↓ at any time before it hits to cancel it: he stops where he is and recovers quickly.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Qi Scoop<small>Low. 14F · −8 guarded · knockdown.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Shoulder Charge<small>High · 2 hits. 14F up close (22F from 200 px, 29F from 300 px away) · −19 guarded · knocks them down. Armor 6–21F (absorbs one hit). CANCEL: press ↓ from the 2nd frame to the end of the active frames and the charge stops: the rest of its active and recovery frames are skipped, he can move at once, and he guards on his own for as many frames as were left (at most 60).</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Shoulder Charge<small>High · 2 hits. 14F up close (22F from 200 px, 29F from 300 px away) · −19 guarded · knocks them down. Armor 6–21F (absorbs one hit). CANCEL: press ↓ from the 2nd frame on — before it hits, and after it hit or was guarded — and the charge stops: the rest of its active and recovery frames are skipped, he can move at once, and he guards on his own for as many frames as were left (at most 60).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Push Parry<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (qi palm counter, elbow counter, throw counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Qi Wave<small>Mid. 16F up close (54F from 300 px away) · travels 350 px · −5 guarded (+4 from far away) · stuns. One big, slow ball.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Earth Stomp<small>Low. 15F · −19 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
@@ -1347,7 +1347,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>流星拳<span class="tg ovh">中段</span><small>中段・2ヒット。近くで26F（300px離れると32F）・ガード−12・ヒット：打ち上げ。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>気功ドライブ掌<small>上段。振り下ろす手刀。14F・ガード−19・ヒット+14。 6〜21Fアーマー（1発耐える）。当たる前ならいつでも↓でキャンセルでき、その場で止まって素早く構えに戻る。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>気の掬い<small>下段。14F・ガード−8・ヒット：ダウン。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>鉄山靠<small>上段・2ヒット。近くで14F（200px離れると22F・300px離れると29F）・ガード−19・ヒット：ダウン。 6〜21Fアーマー（1発耐える）。 ↓キャンセル：2フレ目〜持続の終わりまでに↓を押すと突進が止まり、残りの持続・硬直は飛ばして、すぐ動ける。残りのフレーム数（最大60）のあいだ自動でガードする。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>鉄山靠<small>上段・2ヒット。近くで14F（200px離れると22F・300px離れると29F）・ガード−19・ヒット：ダウン。 6〜21Fアーマー（1発耐える）。 ↓キャンセル：2フレ目以降（当てる前も、当てた・ガードされた後も）に↓を押すと技が止まり、残りの持続・硬直は飛ばして、すぐ動ける。残りのフレーム数（最大60）のあいだ自動でガードする。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>押し受け<small>4F目から29F間の当て身。上段・上段・下段を取り、取るとガード不能の3連撃（気掌返し・肘返し・投げ返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>気功波<small>中段。近くで16F（300px離れると54F）・飛距離350px・ガード−5（遠くからは+4）・ヒット：気絶。 大きく遅い一発。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>大地踏み<small>下段。15F・ガード−19・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
@@ -26118,22 +26118,23 @@ function armorCost(d, h) { return Math.max(5, Math.min(18, Math.round((h.gdrain 
     <script>
 'use strict';
 /* ================= Tetsu: Shoulder Charge cancel + Cyclone Lariat invincible (1.7.14, owner) =================
-   → → + K  Shoulder Charge: press ↓ any time from the 2nd frame to the end of the active frames and the charge is CANCELLED:
+   → → + K Shoulder Charge and → → + I Qi Drive Palm: press ↓ any time from the 2nd frame on (before it hits, and after it hit or was guarded) and the move is CANCELLED:
             the rest of its active + recovery frames are NOT played, he is free to move at once, and for as many frames as were
             left (SC_CANCEL_GUARD_MAX caps it) he guards on his own (any non-grab blow from the front is guarded, walking is fine).
    (the Cyclone Lariat's air invincibility is in js/air-invincible.js) */
 const SC_CANCEL_GUARD_MAX = 60;
+const SC_CANCEL = { shoulder: { min: 1 }, tDrivePalm: { min: 20 } }; // (→ → + K Shoulder Charge and → → + I Qi Drive Palm; min = the shortest guard that follows)
 { const base = runMove; runMove = function (f, o, inp) {
   const mv = f && f.state === 'attack' && f.move;
-  if (mv && f.key === 'brawler' && inp) {
-    if (mv.id === 'shoulder') {
-      if (!inp.down) mv.scReady = true; // (a ↓ that was already held when the charge began is not a cancel)
-      if (mv.scReady && inp.down && f.mf >= 2 && f.mf <= mv.startup + mv.active) {
-        const rest = Math.max(1, mv.startup + mv.active + mv.recovery - f.mf);
-        f.vx = 0; endMove(f); f.atkCD = 0; f.cancelGuardT = Math.min(SC_CANCEL_GUARD_MAX, rest); f.cancelGuardAt = game.frame;
-        popText(f.x, GROUND - 190, L('CANCEL', 'キャンセル'), '125,235,255'); sfx('block');
-        return;
-      }
+  if (mv && f.key === 'brawler' && inp && SC_CANCEL[mv.id]) {
+    if (!inp.down) mv.scReady = true; // (a ↓ that was already held when the move began is not a cancel)
+    // any frame from the 2nd on — before the blow, in its active frames, and after it hit or was guarded (the whole recovery)
+    if (mv.scReady && inp.down && f.mf >= 2) {
+      const rest = Math.max(SC_CANCEL[mv.id].min, mv.startup + (mv.active || 0) + (mv.recovery || 0) - f.mf);
+      f.vx *= 0.35; endMove(f); f.atkCD = 0; f.cancelGuardT = Math.min(SC_CANCEL_GUARD_MAX, rest); f.cancelGuardAt = game.frame; f.armorT = game.frame;
+      popText(f.x, GROUND - 190, L('CANCEL', 'キャンセル'), '255,205,110'); sfx('block');
+      for (let k = 0; k < 8; k++) parts.push({ type: 'spark', x: f.x + f.facing * 30, y: GROUND - 60 - rnd(0, 70), vx: rnd(-3, 3), vy: -rnd(1, 4), life: 16, max: 16, col: '255,205,110' });
+      return;
     }
   }
   return base.apply(this, arguments);
@@ -26153,6 +26154,85 @@ const AA_BLOW_LABELS = { psychic: ['Spirit Fist'], gunman: ['Backflip Shot', 'Sk
 const aaBlow = (a, h) => !!a && ((a.move && ((AA_IDS[a.key] || []).includes(a.move.id) || (AA_LABELS[a.key] || []).includes(a.move.label))) || (h && (AA_BLOW_LABELS[a.key] || []).includes(h.label)));
 { const base = update; update = function (f, o, inp) { const mv = f && f.state === 'attack' && f.move; f.airInvOn = !!(mv && AIR_INV[f.key] && AIR_INV[f.key].includes(mv.label) && f.y > 10); return base.apply(this, arguments); }; }
 { const base = applyHit; applyHit = function (a, d, h) { if (d && d.airInvOn && d.state === 'attack' && !aaBlow(a, h)) return null; return base.apply(this, arguments); }; }
+
+</script>
+    <script>
+'use strict';
+/* ================= armor effects, one look per fighter (1.7.14, owner) =================
+   While armor is live (hasArmor, inside the blow's own window) the fighter glows in his own colours and sheds his own particles;
+   when a hit is soaked a burst in the same style bursts out. Tetsu's cancel guard shows a shield arc. The Guard Dash keeps its own light (spec-fx.js). */
+const ARMOR_FX = { // col = main, col2 = bright edge; shape = the particle that suits them
+  ninja:     { col: '150,95,255',  col2: '230,210,255', shape: 'slashx' },  // Kuro: violet shadow, crossed slashes
+  brawler:   { col: '255,175,60',  col2: '255,240,170', shape: 'ering'  },  // Tetsu: golden qi rings
+  staff:     { col: '255,225,120', col2: '255,255,225', shape: 'star'   },  // Mei: golden cloud stars
+  psychic:   { col: '185,140,255', col2: '235,225,255', shape: 'hex'    },  // Lyra: lilac crystal facets
+  paladin:   { col: '170,215,255', col2: '255,255,255', shape: 'ring'   },  // Aldric: holy light rings
+  kappa:     { col: '70,215,200',  col2: '200,255,245', shape: 'aura'   },  // Kappa: water bubbles
+  gunman:    { col: '255,185,80',  col2: '255,235,190', shape: 'spark'  },  // Jesse: amber sparks
+  salary:    { col: '165,185,215', col2: '255,245,200', shape: 'bolt'   },  // Tanaka: cold steel flashes
+  alchemist: { col: '205,160,95',  col2: '255,225,170', shape: 'spark'  },  // Hohen: stone chips
+  kagu:      { col: '255,105,55',  col2: '255,220,150', shape: 'spark'  },  // Kagura: flame embers
+  mirai:     { col: '80,225,255',  col2: '220,255,255', shape: 'hex'    },  // Mirai: neon hexagons
+  tamer:     { col: '110,215,115', col2: '235,255,200', shape: 'aura'   },  // Uru: leaf-green motes
+  miles:     { col: '215,255,110', col2: '255,255,225', shape: 'speed'  },  // Miles: speed lines
+};
+// armor that is live right now: armored AND inside the window where a hit is really soaked (the blow's active frames)
+const armorLive = f => { const mv = f && f.state === 'attack' && f.move; return !!mv && !mv.kTackle && !(f.airInvOn || f.invul > 0) && hasArmor(f) && (mv.startup >= 900 || f.pre > 0 || f.mf <= (mv.startup || 0) + (mv.active || 0)) && f.mf >= 2; };
+function armorPuff(f, x, y, big, burst) {
+  const fx = ARMOR_FX[f.key]; if (!fx) return; const n = big ? 7 : 1, dir = f.facing;
+  for (let i = 0; i < n; i++) {
+    const an = burst ? R() * Math.PI * 2 : -Math.PI / 2 + rnd(-0.6, 0.6), v = burst ? rnd(3, 9) : rnd(0.6, 2.2), vx = Math.cos(an) * v, vy = Math.sin(an) * v, col = i % 2 ? fx.col2 : fx.col;
+    switch (fx.shape) {
+      case 'slashx': parts.push({ type: 'slashx', x, y, r: burst ? 40 : 18, life: burst ? 12 : 9, max: burst ? 12 : 9, col, rot: R() * Math.PI }); break;
+      case 'star': parts.push({ type: 'star', x, y, r: burst ? 22 : 9, life: burst ? 16 : 12, max: burst ? 16 : 12, col, rot: R() * Math.PI }); break;
+      case 'hex': parts.push({ type: 'hex', x, y, r: burst ? 12 : 6, vr: burst ? 4 : 1.5, life: burst ? 14 : 10, max: burst ? 14 : 10, col, rot: R() * Math.PI }); break;
+      case 'bolt': parts.push({ type: 'bolt', x, y, x1: x + vx * 3, y1: y + vy * 3, life: burst ? 10 : 7, max: burst ? 10 : 7, col }); break;
+      case 'speed': parts.push({ type: 'speed', x, y, vx: -dir * rnd(4, 9), vy: rnd(-2, 2), life: 9, max: 9, col }); break;
+      case 'ering': parts.push({ type: 'ering', x, y, r: burst ? 12 : 6, vr: burst ? 9 : 3, life: burst ? 16 : 12, max: burst ? 16 : 12, col }); break;
+      case 'ring': parts.push({ type: 'ring', x, y, r: burst ? 12 : 6, vr: burst ? 7 : 3, life: burst ? 14 : 10, max: burst ? 14 : 10, col }); break;
+      case 'aura': parts.push({ type: 'aura', x, y, vx, vy: vy - 1, life: burst ? 22 : 16, max: burst ? 22 : 16, r: burst ? rnd(4, 8) : rnd(3, 5), col }); break;
+      default: parts.push({ type: 'spark', x, y, vx, vy, life: burst ? 18 : 12, max: burst ? 18 : 12, col });
+    }
+  }
+}
+{ const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
+  if (f && armorLive(f) && game.frame % 2 === 0) armorPuff(f, f.x + rnd(-26, 26) * f.ch.scale, GROUND - f.y - rnd(20, 150) * f.ch.scale, false, false); // (a steady shedding while the armor is up)
+  return r; }; }
+{ const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments);
+  if (r === 'armor' && d && ARMOR_FX[d.key]) { const fx = ARMOR_FX[d.key]; armorPuff(d, d.x + d.facing * 26 * d.ch.scale, GROUND - d.y - 85 * d.ch.scale, true, true); parts.push({ type: 'ering', x: d.x, y: GROUND - d.y - 85 * d.ch.scale, r: 14, vr: 10, life: 14, max: 14, col: fx.col2 }); game.shake = Math.max(game.shake, 3); }
+  return r; }; }
+// INVINCIBLE (no damage at all) must read differently from armor: armor = the fighter's own colour glow + a coloured shield arc + coloured particles;
+// invincible = a pale, see-through white ghost that flickers, with a trailing ghost behind and a turning dashed white ring (the same for everybody).
+const invLive = f => !!f && f.state === 'attack' && !f.hidden && !!f.move && (f.airInvOn || f.invul > 0);
+{ const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
+  if (invLive(f)) { if (!f.move.invShown) { f.move.invShown = true; popText(f.x, GROUND - f.y - 200, L('INVINCIBLE', '無敵'), '235,250,255'); }
+    if (game.frame % 3 === 0) parts.push({ type: 'ring', x: f.x, y: GROUND - f.y - 80 * f.ch.scale, r: 10, vr: 5, life: 12, max: 12, col: '235,250,255' }); }
+  return r; }; }
+{ const base = drawFighter; drawFighter = function (f) {
+  if (invLive(f)) { const s = f.ch.scale, X = f.x + (f.animDX || 0), Y = GROUND - f.y, fl = globalT % 6 < 3 ? 0.55 : 0.3;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    drawBody(f.key, f.pose, X - f.facing * 14 * s, Y + 3, f.facing, f.hipUp, { scale: s, tint: glowTint('200,235,255'), alpha: 0.22 }); // (the ghost behind)
+    drawBody(f.key, f.pose, X - f.facing * 28 * s, Y + 6, f.facing, f.hipUp, { scale: s, tint: glowTint('200,235,255'), alpha: 0.12 });
+    ctx.restore();
+    const r = base.apply(this, arguments);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    drawBody(f.key, f.pose, X, Y, f.facing, f.hipUp, { scale: s, tint: glowTint('235,250,255'), alpha: fl }); // (a white flicker laid over him)
+    ctx.strokeStyle = 'rgba(235,250,255,0.75)'; ctx.lineWidth = 2; ctx.setLineDash([7, 6]); ctx.lineDashOffset = -globalT * 1.5;
+    ctx.beginPath(); ctx.ellipse(X, Y - 80 * s, 56 * s, 96 * s, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+    return r; }
+  return base.apply(this, arguments); }; }
+{ const base = drawFighter; drawFighter = function (f) {
+  const live = armorLive(f), guardUp = f && f.cancelGuardT > 0 && f.state !== 'attack';
+  if ((!live && !guardUp) || f.hidden) return base.apply(this, arguments);
+  const fx = ARMOR_FX[f.key] || ARMOR_FX.ninja, s = f.ch.scale, X = f.x + (f.animDX || 0), Y = GROUND - f.y, pulse = 0.55 + 0.25 * Math.sin(globalT * 0.6) + (f.armorT && game.frame - f.armorT < 10 ? (1 - (game.frame - f.armorT) / 10) * 0.6 : 0);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  if (live) for (const [dx, dy] of [[-3, 0], [3, 0], [0, -3], [0, 3]]) drawBody(f.key, f.pose, X + dx, Y + dy, f.facing, f.hipUp, { scale: s, tint: glowTint(fx.col), alpha: 0.3 * pulse });
+  const cx = X + f.facing * 34 * s, cy = Y - 70 * s, g = ctx.createRadialGradient(cx, cy, 8, cx, cy, 70 * s);
+  g.addColorStop(0, `rgba(${fx.col},0.05)`); g.addColorStop(0.75, `rgba(${fx.col},${0.2 * pulse})`); g.addColorStop(1, `rgba(${fx.col},0)`);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, 34 * s, 72 * s, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = `rgba(${fx.col2},${0.55 * pulse})`; ctx.lineWidth = guardUp ? 3 : 2; ctx.beginPath(); ctx.ellipse(cx, cy, 30 * s, 66 * s, 0, -Math.PI / 2, Math.PI / 2, f.facing < 0); ctx.stroke();
+  ctx.restore();
+  return base.apply(this, arguments); }; }
 
 </script>
     <script>
@@ -26277,6 +26357,8 @@ class OpDemoCtrl {
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.14', date: '2026-12-15', notes: [
     { g: '全員', items: [
+      'アーマー中はキャラごとに違う色とエフェクトが出る。無敵中は白い残像・点線の輪・「無敵」の文字で、アーマーと見分けられる。',
+      'テツの→→+K・→→+Iも↓キャンセルできる。当てた後・ガードされた後でもキャンセル可能。',
       '空中で無敵になる技：テツの旋風ラリアット、メイの觔斗雲、クロの兎の月跳び・龍落とし。ただし対空技（リラの霊気の拳、ジェシーのバク転ショット・スカイショットなど）には当たる。',
       'クロの突進技（犬の十字牙・牛突蹴り）に、走り出しから持続の前半までアーマー。',
       'テツ：旋風ラリアットは空中にいる間無敵に。鉄山靠は↓でキャンセルでき、残りの硬直を飛ばして動ける。そのぶんの時間だけ自動でガードする。',
