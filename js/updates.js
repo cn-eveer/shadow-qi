@@ -6,6 +6,7 @@
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.17', date: '2026-12-17', notes: [
     '対戦中のポップアップ文字（カウンター！など）をすべてなくした。',
+      'ライラの攻撃は杖を振らず、高く掲げて魔法を出す見た目にした。',
   ] },
   { v: '1.7.16', date: '2026-12-17', notes: [
     { g: 'ホーエン', items: [
