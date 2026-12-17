@@ -63,16 +63,17 @@ function hfWeaponPose(f, mv, p0) {
       p[g + 'u'] = cur[0] + wrap180(q[0] - cur[0]) * w; p[g + 'l'] = cur[1] + wrap180(q[1] - cur[1]) * w; f.pose = p; if (lift > 0) f.hipUp = hu + lift;
     } catch (e) {} }; }
 // Uru: his blows are the mammoth's and the wolf's, boxed by their own parts (js/tamer-style.js, tamer-draw.js): the final boxes are pulled into the class band too (a low one stays below the hip, a high one starts at the hip and reaches the head)
+const UR_TRIM_ONLY = true;
 { const base = hbAdjust; hbAdjust = function (a, mv, hb, boxes) { const r = base.apply(this, arguments);
     try { if (HF_ON && HF_BOX && a && a.key === 'tamer' && mv && mv.hfClass && a.y <= 0) { const o = hfOpp(a), z = hfZones(o || a); const lo = mv.hfClass === 'low' ? 0 : mv.hfClass === 'high' ? z.hip * 0.9 : -1e9, hi = mv.hfClass === 'low' ? z.hip * 0.8 : 1e9;
-        const fix = b => { if (!b) return b; let y0 = Math.max(b.y0, lo), y1 = Math.min(b.y1, hi); if (mv.hfClass === 'high' && y1 < z.sh + 10) y1 = z.sh + 10; if (y1 - y0 < 14) { if (mv.hfClass === 'low') { y0 = 0; y1 = Math.max(14, Math.min(b.y1, hi)); } else y1 = y0 + 14; } return { ...b, y0, y1 }; };
+        const fix = b => { if (!b) return b; let y0 = Math.max(b.y0, lo), y1 = Math.min(b.y1, hi); if (UR_TRIM_ONLY) return y1 - y0 >= 8 ? { ...b, y0, y1 } : b; /* (1.7.16, owner 'hit box = drawing': only trim the animal's own box, never stretch it up to a head it does not reach) */ if (mv.hfClass === 'high' && y1 < z.sh + 10) y1 = z.sh + 10; if (y1 - y0 < 14) { if (mv.hfClass === 'low') { y0 = 0; y1 = Math.max(14, Math.min(b.y1, hi)); } else y1 = y0 + 14; } return { ...b, y0, y1 }; };
         const h2 = fix(r[0]), b2 = r[1] ? r[1].map(fix) : r[1]; return [h2, b2]; } } catch (e) {}
     return r; }; }
 
 // Every fighter (1.7.16, owner: 'for all the attacks'): whatever built the hit box (limb chain, staff, sword, a single rectangle), it is clipped into the band of
 // the blow's class so a 上段（頭） blow hits the head, a 上段（胴） blow the body and a 下段 blow the legs. Only against a target on their feet; the original
 // is kept when nothing would be left (the limb never got there), Lyra's spells and Uru / Hohen (their own parts) are left alone.
-const HF_CLIP_SKIP = new Set(['psychic', 'alchemist']);
+const HF_CLIP_SKIP = new Set(['psychic', 'alchemist', 'tamer']); // (1.7.16, owner 'hit box = drawing': Uru's blows are his animals' own drawn parts; clipping them to the opponent's band left boxes floating above the tusk / the tiger)
 let HF_STRICT = new Set(['staff']);
 function hfClipAll(a, mv, hb, boxes, o) {
   try {
@@ -166,3 +167,10 @@ let HF_HEAD = true, HF_HEAD_LO = 0, HF_HEAD_HI = 10;
   return r; }; }
 
 const MEI_AIR_STAFF_BOX = true;
+// (1.7.16, owner 'hit box = drawing'): two blows drawn at body height were tabled as head blows, so their (now honest) boxes hit a crouching target: tabled as 上段（胴）
+if (typeof HEIGHTS !== 'undefined') { if (HEIGHTS.kagu) HEIGHTS.kagu['Fifth Form: Fire Pillar'] = 'mid'; if (HEIGHTS.tamer) HEIGHTS.tamer['Don: Tusk Uppercut'] = 'mid'; }
+// (1.7.16, owner 'hit box = drawing, every fighter'): Miles's kicks (normals, string steps, air normals) are boxed along the drawn leg like Kuro's / Tetsu's,
+// not by the page's rectangles (Rising Heel's box sat above his head while the heel stayed at his knee); his dash techniques keep their body boxes.
+const ML_LIMB_BOX = true;
+if (ML_LIMB_BOX && typeof LB_HIT !== 'undefined' && typeof lbHitEligible === 'function') { LB_HIT.add('miles');
+  const base = lbHitEligible; lbHitEligible = function (a, mv) { if (a && a.key === 'miles' && mv && !(mv.normal || mv.inString || (mv.air && !mv.kAirTech && !mv.super))) return false; return base.apply(this, arguments); }; }

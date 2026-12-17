@@ -73,7 +73,7 @@ const SIG_GROUND = { stand: 1, crouch: 1, guard: 1, blockstun: 1, dash: 1, bdash
 const SIG_STATE = { stand: 'idle', crouch: 'crouch', guard: 'guard', blockstun: 'guard', jump: 'jump', dash: 'dash', bdash: 'dash' };
 function sigDisplayPose(f) {
   const S = SIG[f.key]; const p = f.pose; if (!S || !p) return p;
-  if (f.state === 'attack' && f.move) { const mv = f.move, v = sigWindV(f, mv, sigVec(S, mv)); if (typeof msStyled !== 'function' || typeof msEnv !== 'function') return p; return msStyled(p, v, msEnv(f, mv), MS_ARM[f.key] != null ? MS_ARM[f.key] : 1, msLive(f, mv)); }
+  if (f.state === 'attack' && f.move) { const mv = f.move, v = sigWindV(f, mv, sigVec(S, mv)); if (typeof msStyled !== 'function' || typeof msEnv !== 'function') return p; const r = msStyled(p, v, msEnv(f, mv), MS_ARM[f.key] != null ? MS_ARM[f.key] : 1, msLive(f, mv)); return typeof MS_WEAPON_ARM !== 'undefined' && MS_WEAPON_ARM && f.key === 'paladin' && r && r !== p ? { ...r, a1u: p.a1u, a1l: p.a1l, za1: p.za1 } : r; } // (1.7.16, owner 'hit box = drawing': Aldric's sword points along his forearm and the box reads the game's pose, so his sword arm is drawn as the game holds it)
   let st = SIG_STATE[f.state]; if (!st) return p; if (f.state === 'stand' && Math.abs(f.vx) > 0.1) st = 'walk'; if (f.y > 0 && f.state !== 'knock') st = 'jump'; if ((f.state === 'blockstun' && f.cguard) || (f.state === 'guard' && f.crouchHeld)) st = 'crouch';
   const o = S[st]; if (!o) return p; const q = sigApply(p, o); return typeof msRealize === 'function' ? msRealize(q, false) : q;
 }

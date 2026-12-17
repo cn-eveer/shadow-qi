@@ -8108,11 +8108,12 @@ function bodyFitParts(a, mv, hb, boxes) { // the same fit for blows boxed in sev
 // the weapon's own height: blows whose staff or sword reaches above the box the blow was given (found by drawing each blow and looking for a weapon tip with no box beside it)
 const HB_WEAPON_Y1 = { 'staff|Low Sweep': 88, 'staff|Long Low Sweep': 88, 'staff|Low Butt Strike': 76, 'staff|Back Swing (overhead)': 104, 'paladin|Low Cut': 80, 'paladin|Low Cut 2': 80 };
 function weaponTall(a, mv, hb, boxes) { if (a.key === 'staff' && boxes && (mv.hfWeapon || mv.meiStaffOnly)) return [hb, boxes]; const y1 = HB_WEAPON_Y1[a.key + '|' + (mv.label || '')]; if (y1 == null) return [hb, boxes]; const top = a.y + y1; if (hb.y1 >= top) return [hb, boxes]; return [{ ...hb, y1: top }, boxes ? boxes.map(b => ({ ...b, y1: Math.max(b.y1, top) })) : boxes]; }
-const WF_MEI = false; // (1.7.16, owner: Mei's J hit box was longer than the stick: her staff blows reach exactly as far as the drawn stick)
+const WF_MEI = false;
+const AL_NO_PAD = true; // (1.7.16, owner: Mei's J hit box was longer than the stick: her staff blows reach exactly as far as the drawn stick)
 function weaponFloor(a, mv, hb, boxes) { // Mei's and Aldric's blows reach at least touching distance, like everyone's (the weapon's own boxes stay)
   if ((a.key !== 'staff' && a.key !== 'paladin') || mv.proj || mv.grab || mv.super) return [hb, boxes]; if (a.key === 'staff' && boxes && (mv.hfWeapon || mv.meiStaffOnly) && !WF_MEI) return [hb, boxes]; const d = a.facing > 0 ? 1 : -1, far = d > 0 ? hb.x1 : hb.x0, need = a.x + d * Math.max(BODY_FIT.floor, lbContact(a)); if (d * (need - far) <= 0) return [hb, boxes];
   let ey0 = hb.y0, ey1 = hb.y1; if (a.key === 'staff' && boxes && boxes.length && (mv.hfWeapon || mv.meiStaffOnly)) { const fb = boxes.reduce((u, b) => (d > 0 ? b.x1 > u.x1 : b.x0 < u.x0) ? b : u, boxes[0]); ey0 = fb.y0; ey1 = fb.y1; } /* (1.7.16: Mei's reach filler continues the stick at the height of its far end, not a tall rectangle) */ const ext = d > 0 ? { x0: far - 4, x1: need, y0: ey0, y1: ey1 } : { x0: need, x1: far + 4, y0: ey0, y1: ey1 }; return [d > 0 ? { ...hb, x1: need } : { ...hb, x0: need }, boxes ? boxes.concat([ext]) : boxes]; }
-function hbAdjust(a, mv, hb, boxes) { if (!boxes) hb = bodyFit(a, mv, hb); else [hb, boxes] = bodyFitParts(a, mv, hb, boxes); [hb, boxes] = weaponFloor(a, mv, hb, boxes); [hb, boxes] = weaponTall(a, mv, hb, boxes); const k = HB_ADJ[a.key + '|' + (mv.label || '')]; if (!k || (a.key === 'staff' && boxes && (mv.hfWeapon || mv.meiStaffOnly))) return [hb, boxes]; /* (1.7.16, owner: Mei's J reached further than its stick: the old +30/+41/+14/+22 reach pads are for the pre-staff-box rectangles) */ const d = a.facing > 0 ? 1 : -1, lim = d > 0 ? hb.x1 + k : hb.x0 - k;
+function hbAdjust(a, mv, hb, boxes) { if (!boxes) hb = bodyFit(a, mv, hb); else [hb, boxes] = bodyFitParts(a, mv, hb, boxes); [hb, boxes] = weaponFloor(a, mv, hb, boxes); [hb, boxes] = weaponTall(a, mv, hb, boxes); const k = HB_ADJ[a.key + '|' + (mv.label || '')]; if (!k || (a.key === 'staff' && boxes && (mv.hfWeapon || mv.meiStaffOnly)) || (AL_NO_PAD && a.key === 'paladin' && boxes)) return [hb, boxes]; // (1.7.16, owner 'hit box = drawing': Aldric's boxes are his sword / shield / knee as drawn; the old reach pads stuck out past them) /* (1.7.16, owner: Mei's J reached further than its stick: the old +30/+41/+14/+22 reach pads are for the pre-staff-box rectangles) */ const d = a.facing > 0 ? 1 : -1, lim = d > 0 ? hb.x1 + k : hb.x0 - k;
   if (k > 0) { if (boxes) { const o = boxes.reduce((u, b) => (d > 0 ? b.x1 > u.x1 : b.x0 < u.x0) ? b : u, boxes[0]); boxes = boxes.concat([d > 0 ? { x0: o.x1 - 6, x1: lim, y0: o.y0, y1: o.y1 } : { x0: lim, x1: o.x0 + 6, y0: o.y0, y1: o.y1 }]); } hb = d > 0 ? { ...hb, x1: lim } : { ...hb, x0: lim }; }
   else { const lo = d > 0 ? Math.max(hb.x0 + 30, lim) : null, hi = d < 0 ? Math.min(hb.x1 - 30, lim) : null; hb = d > 0 ? { ...hb, x1: lo } : { ...hb, x0: hi };
     if (boxes) boxes = boxes.map(b => d > 0 ? { ...b, x1: Math.min(b.x1, lo) } : { ...b, x0: Math.max(b.x0, hi) }).filter(b => b.x1 - b.x0 > 4); }
@@ -18027,7 +18028,7 @@ const nfBump = (d, a, b, c) => d < -a ? 0 : d < 0 ? nfEase((d + a) / a) : d <= b
 //   th: a thrust (a lance of fire) · hold: held still · sheath: the blade stays in the scabbard · iai: it leaves the scabbard only as it cuts · fire: how much flame
 const KG_SW = {
   'Tip Thrust': { th: 6 }, 'Shin Reap': { a: [-150, -20], k: 0.5 }, 'Kesa Cut': { a: [118, -40] }, 'Body Reap': { a: [188, -4], k: 0.26 },
-  'Low Thrust': { th: -4 }, 'Foot Cut': { a: [205, -8], k: 0.2 }, 'Rising Wind': { a: [-72, 100] }, 'Grass Reap': { a: [215, -10], k: 0.16 },
+  'Low Thrust': { th: -38 }, 'Foot Cut': { a: [-160, -30], k: 0.6 }, 'Rising Wind': { a: [-72, 100] }, 'Grass Reap': { a: [-165, -25], k: 0.6 },
   'Air Thrust': { th: -30 }, 'Air Reap': { a: [160, -25], k: 0.45 }, 'Helm Splitter': { a: [128, -62] }, 'Air Sweep': { a: [200, -150], k: 0.75 },
   'Rising Cut': { a: [-64, 106] }, 'Through Cut': { a: [190, 0], k: 0.3 }, 'Reverse Kesa': { a: [-42, 122] },
   'First Form: Running Bonfire': { a: [-128, 24], k: 0.7 }, 'Second Form: Drawn Fire': { a: [-168, 8], k: 0.22, fire: 1.2, iai: true },
@@ -18067,12 +18068,13 @@ function kgBlade(f, o) {
     trail: d >= -4 ? { t0: nfRad(S.a[0] + (S.a[1] - S.a[0]) * nfEase((d - held) / 8)), t1: nfRad(th), k, al: d <= held ? 1 : Math.max(0, 1 - (d - held) / 9) } : null };
 }
 const KG_BL = 62; // the blade's length
+const KG_THRUST_LONG = false; // (the thrust's fire lance used to run 46 px past the blade, where no box is)
 // the flame colours of a palette: the rim, the body, the white-hot core
 const kgFire = c => { const blue = /^#[0-6]/.test(c.flame || '#f'); return blue ? ['90,150,255', '130,200,255', '235,248,255'] : ['255,70,24', '255,150,50', '255,240,196']; };
 function kgTrail(h, T, fire, c) { // the crescent a cut leaves: brightest at the blade, burning away from the tail
   const [rim, body, core] = kgFire(c), R = 12 + KG_BL, r0 = R * 0.42, t = globalT;
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  if (T.thrust) { const ux = Math.cos(T.t1), uy = Math.sin(T.t1), L = (KG_BL * 0.9 + 46 * fire) * T.grow, b = [h[0] + ux * 14, h[1] + uy * 14], tip = [b[0] + ux * L, b[1] + uy * L], nx = -uy, ny = ux;
+  if (T.thrust) { const ux = Math.cos(T.t1), uy = Math.sin(T.t1), L = (KG_BL * 0.95 + (KG_THRUST_LONG ? 46 * fire : 0)) * T.grow, /* (1.7.16, owner: hit box = drawing: the lance of fire ends at the blade tip, the box ends there) */ b = [h[0] + ux * 14, h[1] + uy * 14], tip = [b[0] + ux * L, b[1] + uy * L], nx = -uy, ny = ux;
     for (const [w, col, a] of [[13 * fire, rim, 0.28], [8 * fire, body, 0.5], [3.4 * fire, core, 0.9]]) { ctx.fillStyle = `rgba(${col},${a * T.al})`; ctx.beginPath(); ctx.moveTo(b[0] + nx * w, b[1] + ny * w); ctx.quadraticCurveTo(b[0] + ux * L * 0.5 + nx * w * 0.8, b[1] + uy * L * 0.5 + ny * w * 0.8, tip[0], tip[1]); ctx.quadraticCurveTo(b[0] + ux * L * 0.5 - nx * w * 0.8, b[1] + uy * L * 0.5 - ny * w * 0.8, b[0] - nx * w, b[1] - ny * w); ctx.closePath(); ctx.fill(); }
     for (let i = 0; i < 2; i++) { const q = 0.45 + i * 0.3, cx = b[0] + ux * L * q, cy = b[1] + uy * L * q, rr = (9 + i * 5) * fire * T.grow; ctx.strokeStyle = `rgba(${body},${0.6 * T.al})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy, rr * 0.35, rr, T.t1, 0, Math.PI * 2); ctx.stroke(); }
     ctx.restore(); return; }
@@ -23322,7 +23324,7 @@ function lbThrowing(f, wide) { const mv = f.state === 'attack' && f.move; if (!m
 function lbContact(f) { const o = typeof other === 'function' ? other(f) : null; if (!o || o === f || o.hidden) return 0; return Math.min(120, lbPairMin(f, o, Math.sign(o.x - f.x) || f.facing) + 14); }
 function lbHit(f) { const { J, s, W } = lbWorld(f), out = [], R = LB_R, ends = { a1: [J.sh, J.e1, J.h1, R.arm + 2], a2: [J.sh, J.e2, J.h2, R.arm + 2], l1: [J.hip, J.k1, J.f1, R.leg + 2], l2: [J.hip, J.k2, J.f2, R.leg + 2] };
   if (f.key === 'mirai') for (const e of Object.values(ends)) { const dx = e[2][0] - e[1][0], dy = e[2][1] - e[1][1], L = Math.hypot(dx, dy) || 1, X = /Loop|Reverse/.test((f.move && f.move.label) || '') ? 62 : 28; e[2] = [e[2][0] + dx / L * X, e[2][1] + dy / L * X]; } // (her gadgets — the spring fist, the blaster, the boot jet — reach a little past the hand or foot)
-  const mvA = f.state === 'attack' && f.move; if (f.key === 'mirai' && mvA) { const legs = /Heel|Kick|Stomp|Lift|Loop|Reverse|Slide|Snap|Booster|Flare|Propeller|Roller/.test(mvA.label || ''); for (const g of legs ? ['a1', 'a2'] : ['l1', 'l2']) delete ends[g]; } else if (mvA && (mvA.kAirTech || ((f.key === 'ninja' || f.key === 'brawler') && /Kick|Sweep|Stomp|Heel|Knee|Wheel/.test(mvA.label || '')))) { delete ends.a1; delete ends.a2; } else if (mvA && (f.key === 'ninja' || f.key === 'brawler') && /Jab|Punch|Palm|Fist|Claw|Rake|Uppercut|Hammer|Thrust|Slash|Cut\b|Hook|Elbow/.test(mvA.label || '') && !/Tail|Kick/.test(mvA.label || '')) { delete ends.l1; delete ends.l2; } /* (a kick is thrown by a foot, a punch by a fist: the box is the limb the name says, not whichever reaches furthest) */ /* (an air technique is a kick or a dive: the legs carry the box, never a hand that happens to reach further) */
+  const mvA = f.state === 'attack' && f.move; if (f.key === 'mirai' && mvA) { const legs = /Heel|Kick|Stomp|Lift|Loop|Reverse|Slide|Snap|Booster|Flare|Propeller|Roller/.test(mvA.label || ''); for (const g of legs ? ['a1', 'a2'] : ['l1', 'l2']) delete ends[g]; } else if (mvA && (mvA.kAirTech || ((f.key === 'ninja' || f.key === 'brawler') && /Kick|Sweep|Stomp|Heel|Knee|Wheel/.test(mvA.label || '')) || (f.key === 'miles' && /Kick|Sweep|Stomp|Heel|Knee|Flick|Roundhouse/.test(mvA.label || '')))) { delete ends.a1; delete ends.a2; } else if (mvA && (f.key === 'ninja' || f.key === 'brawler') && /Jab|Punch|Palm|Fist|Claw|Rake|Uppercut|Hammer|Thrust|Slash|Cut\b|Hook|Elbow/.test(mvA.label || '') && !/Tail|Kick/.test(mvA.label || '')) { delete ends.l1; delete ends.l2; } /* (a kick is thrown by a foot, a punch by a fist: the box is the limb the name says, not whichever reaches furthest) */ /* (an air technique is a kick or a dive: the legs carry the box, never a hand that happens to reach further) */
   let best = null; for (const [g, e] of Object.entries(ends)) if (!best || e[2][0] > ends[best][2][0]) best = g; if (mvA && mvA.hfG && ends[mvA.hfG] && typeof HF_ON !== 'undefined' && HF_ON && HF_IKON) best = mvA.hfG; // (height fit aims one limb at the blow's band: that limb is the one that hits)
   const box = (A, B, r, tag) => { const a = W(A), b = W(B); out.push({ x0: Math.min(a[0], b[0]) - r, x1: Math.max(a[0], b[0]) + r, y0: Math.min(a[1], b[1]) - r, y1: Math.max(a[1], b[1]) + r, tag }); };
   for (const [g, e] of Object.entries(ends)) { if (g !== best && Math.hypot(e[2][0] - ends[best][2][0], e[2][1] - ends[best][2][1]) > 22) continue; const r = e[3] * s; box(e[0], e[1], r, g); box(e[1], e[2], r, g); }
@@ -24424,6 +24426,7 @@ const MS = { on: true, real: true, style: true, vc: {}, D: (typeof MS_DATA !== '
 // the channels of a move's own shape: lean, chest, head, shoulder turn, hip turn, head turn, then (arm: swing, bend) x 2 and (leg: swing, knee) x 2
 const MS_CH = ['t', 'c', 'hd', 'tw', 'pt', 'hy', 'a1u', 'a1f', 'a2u', 'a2f', 'l1u', 'l1k', 'l2u', 'l2k'];
 const MS_MAX = [16, 13, 10, 28, 28, 20, 40, 34, 40, 34, 22, 28, 22, 28];  // (how far each may go)
+const MS_WEAPON_ARM = true;
 const MS_ARM = { staff: 0.45, psychic: 0.8, paladin: 0.45, gunman: 0.55 }; // (a hand that holds a staff, a sword or a gun moves less: the weapon points where the forearm does)
 const MS_Z = { staff: 1, psychic: 1 };
 // Lyra and Jesse: ONE stance for each height, shared by every move of that height, so the height can be read from the pose before the blow comes
@@ -24501,11 +24504,13 @@ function msApplyVec(P, v, gt, gl, ak) {
 function msStyled(P, v, env, ak, live) {
   let q = (env.gt > 0.001 || env.gl > 0.001) ? msApplyVec(P, v, env.gt, env.gl, ak) : P;
   if (live && q !== P) for (const L of ['a1', 'a2', 'l1', 'l2']) q = kmFit(q, L, kmContact(P, L));
-  return msRealize(q, live);
+  const r = msRealize(q, live);
+  return r;
 }
 // ---- hooking in (non-Kuro fighters only). This is a DRAWING layer: the pose the game plays with (its hit boxes, hurt boxes, reach and timing) is left exactly as it was; only the
 // pose that is drawn is tidied and given its shape, so no blow, no guard and no frame can change.
-function msDisplayPose(f) {
+function msDisplayPose(f) { const r = msDisplayPose0(f), p = f.pose; return MS_WEAPON_ARM && f && f.key === 'paladin' && f.state === 'attack' && r && p && r !== p ? { ...r, a1u: p.a1u, a1l: p.a1l, za1: p.za1 } : r; } // (1.7.16, owner 'hit box = drawing': Aldric's sword points along his forearm and its box reads the game's pose: the sword arm is drawn as the game holds it)
+function msDisplayPose0(f) {
   const p = f.pose; if (!MS.on || !p || f.key === 'ninja') return p;
   const mv = f.state === 'attack' && f.move, D = mv && MS.style && MS.D[f.key], v0 = D && D[msKey(mv)], v = typeof sigWindV === 'function' ? sigWindV(f, mv, mv && MS.style && MS_H[f.key] ? msVec(f, mv, v0) : v0) : (mv && MS.style && MS_H[f.key] ? msVec(f, mv, v0) : v0);
   if (!v) return MS.real ? msRealize(p, !!(mv && msLive(f, mv))) : p;
@@ -24740,7 +24745,7 @@ const SIG_GROUND = { stand: 1, crouch: 1, guard: 1, blockstun: 1, dash: 1, bdash
 const SIG_STATE = { stand: 'idle', crouch: 'crouch', guard: 'guard', blockstun: 'guard', jump: 'jump', dash: 'dash', bdash: 'dash' };
 function sigDisplayPose(f) {
   const S = SIG[f.key]; const p = f.pose; if (!S || !p) return p;
-  if (f.state === 'attack' && f.move) { const mv = f.move, v = sigWindV(f, mv, sigVec(S, mv)); if (typeof msStyled !== 'function' || typeof msEnv !== 'function') return p; return msStyled(p, v, msEnv(f, mv), MS_ARM[f.key] != null ? MS_ARM[f.key] : 1, msLive(f, mv)); }
+  if (f.state === 'attack' && f.move) { const mv = f.move, v = sigWindV(f, mv, sigVec(S, mv)); if (typeof msStyled !== 'function' || typeof msEnv !== 'function') return p; const r = msStyled(p, v, msEnv(f, mv), MS_ARM[f.key] != null ? MS_ARM[f.key] : 1, msLive(f, mv)); return typeof MS_WEAPON_ARM !== 'undefined' && MS_WEAPON_ARM && f.key === 'paladin' && r && r !== p ? { ...r, a1u: p.a1u, a1l: p.a1l, za1: p.za1 } : r; } // (1.7.16, owner 'hit box = drawing': Aldric's sword points along his forearm and the box reads the game's pose, so his sword arm is drawn as the game holds it)
   let st = SIG_STATE[f.state]; if (!st) return p; if (f.state === 'stand' && Math.abs(f.vx) > 0.1) st = 'walk'; if (f.y > 0 && f.state !== 'knock') st = 'jump'; if ((f.state === 'blockstun' && f.cguard) || (f.state === 'guard' && f.crouchHeld)) st = 'crouch';
   const o = S[st]; if (!o) return p; const q = sigApply(p, o); return typeof msRealize === 'function' ? msRealize(q, false) : q;
 }
@@ -25523,17 +25528,19 @@ if (typeof KG_SW !== 'undefined') KG_SW.Grab = { sheath: true };
    Every cut is boxed along the blade as it is drawn (KG_SW in new-draw.js: the same angles the picture uses): a thrust is the blade held out, a cut is the arc the blade sweeps.
    The blow's own box from its data stays as the height band — a high cut still passes over a crouching fighter, a low one still has to be guarded low — and the blade adds the reach.
    A blow always reaches a body it is touching. Supers, the grab and the tackle (the hilt, the scabbard) keep their own boxes. */
+const KG_BOX_BLADE = true; // (1.7.16, owner: the box follows the drawn blade wherever it goes; the height class is kept by hfClipAll and by the blade angles in KG_SW)
 function kaguParts(a, mv) {
   if (!mv || !mv.hitbox || mv.super || mv.kGrab || mv.kTackle || mv.proj || typeof KG_SW === 'undefined') return null;
   const A = nfAct(a), S = A && KG_SW[A.l]; if (!S || S.sheath || S.hold != null) return null;
   const raw = boxOf(a, meleeBox(a, mv.hitbox)), J = solve(a.pose), s = a.ch.scale || 1, d = a.facing > 0 ? 1 : -1, cx = a.x + (a.animDX || 0), hx = J.h1[0], hy = J.h1[1] + (a.hipUp || 0);
   const hgt = (mv.kHits && mv.kHits[A.i] && mv.kHits[A.i].h) || mv.height, high = hgt === 'high' && a.y <= 0; // (a high cut keeps its height band — it still passes over a crouching fighter; any other cut is boxed wherever the blade goes)
-  const r = 8 * s, y0 = high ? raw.y0 - 8 : -1e9, y1 = high ? raw.y1 + 8 : 1e9, back = (d > 0 ? raw.x0 - cx : cx - raw.x1) < 0, out = [{ ...raw }];
+  const r = 8 * s, y0 = high && !KG_BOX_BLADE ? raw.y0 - 8 : -1e9, y1 = high && !KG_BOX_BLADE ? raw.y1 + 8 : 1e9, back = (d > 0 ? raw.x0 - cx : cx - raw.x1) < 0, out = [{ ...raw }];
   const wn = mv.kHits ? mv.kHits[A.i] && mv.kHits[A.i].wind : mv.wind, J0 = wn && POSES[wn] && S.a ? solve(POSES[wn]) : null, h0 = J0 ? [J0.h1[0], J0.h1[1] + (a.hipUp || 0)] : [hx, hy]; // (a cut starts where the wind-up holds the hilt and ends where the hand is now)
   const blade = (deg, k, t) => { const hx = h0[0] + (J.h1[0] - h0[0]) * t, hy = h0[1] + (J.h1[1] + (a.hipUp || 0) - h0[1]) * t, th = deg * Math.PI / 180, ux = Math.cos(th), uy = Math.sin(th) * k, m = Math.max(0.3, Math.hypot(ux, uy)), L = 12 + KG_BL * m;
     for (const q of [0.3, 0.5, 0.7, 0.86, 1]) { const fx = s * (hx + ux / m * L * q), py = a.y + s * (hy + uy / m * L * q); if ((fx < 6 && !back) || py + r < y0 || py - r > y1) continue; const px = cx + d * fx;
       out.push({ x0: px - r, x1: px + r, y0: Math.max(y0, py - r, a.y <= 0 ? 0 : -1e9), y1: Math.min(y1, py + r) }); } };
   if (S.th != null) blade(S.th, 1, 1); else { const n = Math.max(1, Math.ceil(Math.abs(S.a[1] - S.a[0]) / 12)); for (let i = 0; i <= n; i++) blade(S.a[0] + (S.a[1] - S.a[0]) * i / n, S.k == null ? 1 : S.k, i / n); }
+  if (KG_BOX_BLADE && out.length > 2 && a.y <= 0) out.shift(); // (the page's rectangle goes once the blade itself is boxed: it stuck out where nothing is drawn)
   const far = out.reduce((m, b) => Math.max(m, d > 0 ? b.x1 - a.x : a.x - b.x0), 0), need = Math.max(typeof BODY_FIT !== 'undefined' ? BODY_FIT.floor : 82, typeof lbContact === 'function' ? lbContact(a) : 0);
   if (far < need) out.push(d > 0 ? { x0: a.x + far - 4, x1: a.x + need, y0: raw.y0, y1: raw.y1 } : { x0: a.x - need, x1: a.x - far + 4, y0: raw.y0, y1: raw.y1 }); // (touching distance)
   return out;
@@ -27307,16 +27314,17 @@ function hfWeaponPose(f, mv, p0) {
       p[g + 'u'] = cur[0] + wrap180(q[0] - cur[0]) * w; p[g + 'l'] = cur[1] + wrap180(q[1] - cur[1]) * w; f.pose = p; if (lift > 0) f.hipUp = hu + lift;
     } catch (e) {} }; }
 // Uru: his blows are the mammoth's and the wolf's, boxed by their own parts (js/tamer-style.js, tamer-draw.js): the final boxes are pulled into the class band too (a low one stays below the hip, a high one starts at the hip and reaches the head)
+const UR_TRIM_ONLY = true;
 { const base = hbAdjust; hbAdjust = function (a, mv, hb, boxes) { const r = base.apply(this, arguments);
     try { if (HF_ON && HF_BOX && a && a.key === 'tamer' && mv && mv.hfClass && a.y <= 0) { const o = hfOpp(a), z = hfZones(o || a); const lo = mv.hfClass === 'low' ? 0 : mv.hfClass === 'high' ? z.hip * 0.9 : -1e9, hi = mv.hfClass === 'low' ? z.hip * 0.8 : 1e9;
-        const fix = b => { if (!b) return b; let y0 = Math.max(b.y0, lo), y1 = Math.min(b.y1, hi); if (mv.hfClass === 'high' && y1 < z.sh + 10) y1 = z.sh + 10; if (y1 - y0 < 14) { if (mv.hfClass === 'low') { y0 = 0; y1 = Math.max(14, Math.min(b.y1, hi)); } else y1 = y0 + 14; } return { ...b, y0, y1 }; };
+        const fix = b => { if (!b) return b; let y0 = Math.max(b.y0, lo), y1 = Math.min(b.y1, hi); if (UR_TRIM_ONLY) return y1 - y0 >= 8 ? { ...b, y0, y1 } : b; /* (1.7.16, owner 'hit box = drawing': only trim the animal's own box, never stretch it up to a head it does not reach) */ if (mv.hfClass === 'high' && y1 < z.sh + 10) y1 = z.sh + 10; if (y1 - y0 < 14) { if (mv.hfClass === 'low') { y0 = 0; y1 = Math.max(14, Math.min(b.y1, hi)); } else y1 = y0 + 14; } return { ...b, y0, y1 }; };
         const h2 = fix(r[0]), b2 = r[1] ? r[1].map(fix) : r[1]; return [h2, b2]; } } catch (e) {}
     return r; }; }
 
 // Every fighter (1.7.16, owner: 'for all the attacks'): whatever built the hit box (limb chain, staff, sword, a single rectangle), it is clipped into the band of
 // the blow's class so a 上段（頭） blow hits the head, a 上段（胴） blow the body and a 下段 blow the legs. Only against a target on their feet; the original
 // is kept when nothing would be left (the limb never got there), Lyra's spells and Uru / Hohen (their own parts) are left alone.
-const HF_CLIP_SKIP = new Set(['psychic', 'alchemist']);
+const HF_CLIP_SKIP = new Set(['psychic', 'alchemist', 'tamer']); // (1.7.16, owner 'hit box = drawing': Uru's blows are his animals' own drawn parts; clipping them to the opponent's band left boxes floating above the tusk / the tiger)
 let HF_STRICT = new Set(['staff']);
 function hfClipAll(a, mv, hb, boxes, o) {
   try {
@@ -27410,6 +27418,13 @@ let HF_HEAD = true, HF_HEAD_LO = 0, HF_HEAD_HI = 10;
   return r; }; }
 
 const MEI_AIR_STAFF_BOX = true;
+// (1.7.16, owner 'hit box = drawing'): two blows drawn at body height were tabled as head blows, so their (now honest) boxes hit a crouching target: tabled as 上段（胴）
+if (typeof HEIGHTS !== 'undefined') { if (HEIGHTS.kagu) HEIGHTS.kagu['Fifth Form: Fire Pillar'] = 'mid'; if (HEIGHTS.tamer) HEIGHTS.tamer['Don: Tusk Uppercut'] = 'mid'; }
+// (1.7.16, owner 'hit box = drawing, every fighter'): Miles's kicks (normals, string steps, air normals) are boxed along the drawn leg like Kuro's / Tetsu's,
+// not by the page's rectangles (Rising Heel's box sat above his head while the heel stayed at his knee); his dash techniques keep their body boxes.
+const ML_LIMB_BOX = true;
+if (ML_LIMB_BOX && typeof LB_HIT !== 'undefined' && typeof lbHitEligible === 'function') { LB_HIT.add('miles');
+  const base = lbHitEligible; lbHitEligible = function (a, mv) { if (a && a.key === 'miles' && mv && !(mv.normal || mv.inString || (mv.air && !mv.kAirTech && !mv.super))) return false; return base.apply(this, arguments); }; }
 
 </script>
     <script>
@@ -27583,6 +27598,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'メイ：空中U・J・Iの当たり判定を、棒に沿った形に修正。',
       'メイ：←←＋Jの後ろ棒高跳びを高速化（18Fで命中）。↓Jの構えを自然な姿勢に。',
       'メイ：↓ + J を足払い（ダウンを奪う）に、↓ + K を長足払い（遠くまで届くが出が遅くスキが大きい、当ててもダウンさせて少し不利）に変更。',
+      'カグラ・アルドリック・ウル・マイルズ：当たり判定を見た目（刀・剣・脚・動物）に合わせて修正。',
       'ホーヘン：ゴーレムの拳を、上段・下段それぞれの高さに合わせた。',
       'メイ：↓Kは床すれすれの足払いに。ウル：判定を上段・下段の高さに。',
       'メイ・アルドリック：武器の先が当たる高さ（頭・胴・足元）に合わせ、判定は描かれた武器に沿うように。',

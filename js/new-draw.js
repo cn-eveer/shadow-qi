@@ -31,7 +31,7 @@ const nfBump = (d, a, b, c) => d < -a ? 0 : d < 0 ? nfEase((d + a) / a) : d <= b
 //   th: a thrust (a lance of fire) · hold: held still · sheath: the blade stays in the scabbard · iai: it leaves the scabbard only as it cuts · fire: how much flame
 const KG_SW = {
   'Tip Thrust': { th: 6 }, 'Shin Reap': { a: [-150, -20], k: 0.5 }, 'Kesa Cut': { a: [118, -40] }, 'Body Reap': { a: [188, -4], k: 0.26 },
-  'Low Thrust': { th: -4 }, 'Foot Cut': { a: [205, -8], k: 0.2 }, 'Rising Wind': { a: [-72, 100] }, 'Grass Reap': { a: [215, -10], k: 0.16 },
+  'Low Thrust': { th: -38 }, 'Foot Cut': { a: [-160, -30], k: 0.6 }, 'Rising Wind': { a: [-72, 100] }, 'Grass Reap': { a: [-165, -25], k: 0.6 },
   'Air Thrust': { th: -30 }, 'Air Reap': { a: [160, -25], k: 0.45 }, 'Helm Splitter': { a: [128, -62] }, 'Air Sweep': { a: [200, -150], k: 0.75 },
   'Rising Cut': { a: [-64, 106] }, 'Through Cut': { a: [190, 0], k: 0.3 }, 'Reverse Kesa': { a: [-42, 122] },
   'First Form: Running Bonfire': { a: [-128, 24], k: 0.7 }, 'Second Form: Drawn Fire': { a: [-168, 8], k: 0.22, fire: 1.2, iai: true },
@@ -71,12 +71,13 @@ function kgBlade(f, o) {
     trail: d >= -4 ? { t0: nfRad(S.a[0] + (S.a[1] - S.a[0]) * nfEase((d - held) / 8)), t1: nfRad(th), k, al: d <= held ? 1 : Math.max(0, 1 - (d - held) / 9) } : null };
 }
 const KG_BL = 62; // the blade's length
+const KG_THRUST_LONG = false; // (the thrust's fire lance used to run 46 px past the blade, where no box is)
 // the flame colours of a palette: the rim, the body, the white-hot core
 const kgFire = c => { const blue = /^#[0-6]/.test(c.flame || '#f'); return blue ? ['90,150,255', '130,200,255', '235,248,255'] : ['255,70,24', '255,150,50', '255,240,196']; };
 function kgTrail(h, T, fire, c) { // the crescent a cut leaves: brightest at the blade, burning away from the tail
   const [rim, body, core] = kgFire(c), R = 12 + KG_BL, r0 = R * 0.42, t = globalT;
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  if (T.thrust) { const ux = Math.cos(T.t1), uy = Math.sin(T.t1), L = (KG_BL * 0.9 + 46 * fire) * T.grow, b = [h[0] + ux * 14, h[1] + uy * 14], tip = [b[0] + ux * L, b[1] + uy * L], nx = -uy, ny = ux;
+  if (T.thrust) { const ux = Math.cos(T.t1), uy = Math.sin(T.t1), L = (KG_BL * 0.95 + (KG_THRUST_LONG ? 46 * fire : 0)) * T.grow, /* (1.7.16, owner: hit box = drawing: the lance of fire ends at the blade tip, the box ends there) */ b = [h[0] + ux * 14, h[1] + uy * 14], tip = [b[0] + ux * L, b[1] + uy * L], nx = -uy, ny = ux;
     for (const [w, col, a] of [[13 * fire, rim, 0.28], [8 * fire, body, 0.5], [3.4 * fire, core, 0.9]]) { ctx.fillStyle = `rgba(${col},${a * T.al})`; ctx.beginPath(); ctx.moveTo(b[0] + nx * w, b[1] + ny * w); ctx.quadraticCurveTo(b[0] + ux * L * 0.5 + nx * w * 0.8, b[1] + uy * L * 0.5 + ny * w * 0.8, tip[0], tip[1]); ctx.quadraticCurveTo(b[0] + ux * L * 0.5 - nx * w * 0.8, b[1] + uy * L * 0.5 - ny * w * 0.8, b[0] - nx * w, b[1] - ny * w); ctx.closePath(); ctx.fill(); }
     for (let i = 0; i < 2; i++) { const q = 0.45 + i * 0.3, cx = b[0] + ux * L * q, cy = b[1] + uy * L * q, rr = (9 + i * 5) * fire * T.grow; ctx.strokeStyle = `rgba(${body},${0.6 * T.al})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy, rr * 0.35, rr, T.t1, 0, Math.PI * 2); ctx.stroke(); }
     ctx.restore(); return; }
