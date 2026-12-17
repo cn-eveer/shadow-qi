@@ -28,4 +28,4 @@ if (SPEC.ninja) Object.assign(SPEC.ninja.HT, { 'Dragon Drop Kick': 'ovh', 'Drago
   return base.apply(this, arguments); }; }
 
 // (1.7.16, owner: 'Tetsu ← ← + K is not hitting' + 'animation = hit box = label': the Lariat's arm sweeps at 108-158 px, the head band, and a crouch ducks it; it is labelled for what it hits)
-if (SPEC.brawler) SPEC.brawler.HT['Cyclone Lariat'] = 'high';
+if (SPEC.brawler) SPEC.brawler.HT['Cyclone Lariat'] = 'mid';

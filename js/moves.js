@@ -1230,8 +1230,8 @@ function specialMoveBase(id) {
       onFrame(f, o, mf) { // a small backstep, then a jumping spinning lariat forward
         if (f.key === 'brawler') { if (mf <= 8) f.vx = 0; } /* (1.7.16: Tetsu no back-step, +50 px reach) */ else if (mf <= 6) { f.vx = -f.facing * 3; f.y = 0; } else if (mf <= 8) f.vx = 0;
         const end = f.key === 'brawler' ? f.move.startup + f.move.active : 32, reach = f.key === 'brawler' ? 320 : 230; // (Tetsu's spins further and longer)
-        if (mf === 8) { f.tor = { x0: f.x, tx: clamp(f.x + f.facing * Math.min(reach, Math.max(70, Math.abs(o.x - f.x) - 10)), WALL_L, WALL_R) }; sfx('slash'); }
-        if (mf > 8 && mf <= end) { const e = (mf - 8) / (end - 8); f.vx = 0; f.x = lerpV(f.tor.x0, f.tor.tx, mf - 8, f.key === 'brawler' ? TETSU_RUN : 11); f.y = 85 * Math.sin(Math.PI * e); }
+        if (mf === 8) { f.tor = { up: o.y > 20 || !!o.kJug || o.state === 'juggle', x0: f.x, tx: clamp(f.x + f.facing * Math.min(reach, Math.max(70, Math.abs(o.x - f.x) - 10)), WALL_L, WALL_R) }; sfx('slash'); }
+        if (mf > 8 && mf <= end) { const e = (mf - 8) / (end - 8); f.vx = 0; f.x = lerpV(f.tor.x0, f.tor.tx, f.key === 'brawler' ? Math.min(mf - 8, 12) : mf - 8, f.key === 'brawler' ? TETSU_RUN : 11); f.y = (f.key === 'brawler' && !f.tor.up ? 6 : 85) * Math.sin(Math.PI * e); /* (Tetsu: a spin on the spot's height, the arm stays at chest height = the mid band) */ }
         if (mf === end) { f.y = 0; dustAt(f.x, false); }
       } };
     // Tetsu's juggle versions (used automatically while the opponent is launched)

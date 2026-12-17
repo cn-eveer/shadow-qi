@@ -5075,8 +5075,8 @@ function specialMoveBase(id) {
       onFrame(f, o, mf) { // a small backstep, then a jumping spinning lariat forward
         if (f.key === 'brawler') { if (mf <= 8) f.vx = 0; } /* (1.7.16: Tetsu no back-step, +50 px reach) */ else if (mf <= 6) { f.vx = -f.facing * 3; f.y = 0; } else if (mf <= 8) f.vx = 0;
         const end = f.key === 'brawler' ? f.move.startup + f.move.active : 32, reach = f.key === 'brawler' ? 320 : 230; // (Tetsu's spins further and longer)
-        if (mf === 8) { f.tor = { x0: f.x, tx: clamp(f.x + f.facing * Math.min(reach, Math.max(70, Math.abs(o.x - f.x) - 10)), WALL_L, WALL_R) }; sfx('slash'); }
-        if (mf > 8 && mf <= end) { const e = (mf - 8) / (end - 8); f.vx = 0; f.x = lerpV(f.tor.x0, f.tor.tx, mf - 8, f.key === 'brawler' ? TETSU_RUN : 11); f.y = 85 * Math.sin(Math.PI * e); }
+        if (mf === 8) { f.tor = { up: o.y > 20 || !!o.kJug || o.state === 'juggle', x0: f.x, tx: clamp(f.x + f.facing * Math.min(reach, Math.max(70, Math.abs(o.x - f.x) - 10)), WALL_L, WALL_R) }; sfx('slash'); }
+        if (mf > 8 && mf <= end) { const e = (mf - 8) / (end - 8); f.vx = 0; f.x = lerpV(f.tor.x0, f.tor.tx, f.key === 'brawler' ? Math.min(mf - 8, 12) : mf - 8, f.key === 'brawler' ? TETSU_RUN : 11); f.y = (f.key === 'brawler' && !f.tor.up ? 6 : 85) * Math.sin(Math.PI * e); /* (Tetsu: a spin on the spot's height, the arm stays at chest height = the mid band) */ }
         if (mf === end) { f.y = 0; dustAt(f.x, false); }
       } };
     // Tetsu's juggle versions (used automatically while the opponent is launched)
@@ -22855,7 +22855,7 @@ if (SPEC.ninja) Object.assign(SPEC.ninja.HT, { 'Dragon Drop Kick': 'ovh', 'Drago
   return base.apply(this, arguments); }; }
 
 // (1.7.16, owner: 'Tetsu ← ← + K is not hitting' + 'animation = hit box = label': the Lariat's arm sweeps at 108-158 px, the head band, and a crouch ducks it; it is labelled for what it hits)
-if (SPEC.brawler) SPEC.brawler.HT['Cyclone Lariat'] = 'high';
+if (SPEC.brawler) SPEC.brawler.HT['Cyclone Lariat'] = 'mid';
 
 </script>
     <script>
@@ -27057,7 +27057,7 @@ const TC24 = 24, TET_TRAVEL_IDS = new Set(['meteorFist', 'tDrivePalm', 'qiSweep'
   if (m.recovery > TC24) m.recovery = TC24;
   if (TET_TRAVEL_IDS.has(m.id)) { m.tcN = 0; m.tcPre = f.pre || 0; const of = m.onFrame;
     m.onFrame = function (f2, o2, mf) { if (of) of.apply(this, arguments); m.tcN++;
-      if (m.tcPre + m.tcN > TC24 - 1 && !f2.hitConnected && !m.tcCut) { m.tcCut = true; m.fl = 40; f2.vx = 0; if (f2.y > 0) f2.y = 0; m.hitbox = null; } /* (no skipping: the move plays out its whole start-up + active + recovery, it just can no longer hit) */ }; }
+      if (m.id !== 'tornado' /* (the Lariat is a spin on the spot after its short run: its blow starts at ~20 and runs its whole active window; the cut closed it at 24, right after it came out) */ && m.tcPre + m.tcN > TC24 - 1 && !f2.hitConnected && !m.tcCut) { m.tcCut = true; m.fl = 40; f2.vx = 0; if (f2.y > 0) f2.y = 0; m.hitbox = null; } /* (no skipping: the move plays out its whole start-up + active + recovery, it just can no longer hit) */ }; }
   if (typeof flFd === 'function') flFd(f, m);
   return r; }; }
 
@@ -27479,7 +27479,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '全キャラ：ガードと構えで手が顔にかからないように。ガードの光も顔ではなく腕の位置に出る。',
       '全キャラ：ガードの足を広げ、しゃがみは片ひざをつく構えに。立ち・しゃがみ・ガードで顔が常に相手のほうを向く。',
       'メイ：昇り棍・長棍突進・雲昇りの高さ表示を実際の当たりに合わせ、棒の当たり範囲を頭の上まで伸びないよう修正。',
-      'テツ：←← + K サイクロン・ラリアットが届くようになり、腕の高さに合わせて上段（頭）に変更（しゃがみには当たらない）。',
+      'テツ：←← + K サイクロン・ラリアットが当たるように修正（腕は胴の高さ、当たり判定は最後まで残る）。',
       'ホーヘン：ゴーレムの拳を、上段・下段それぞれの高さに合わせた。',
       'メイ：↓Kは床すれすれの足払いに。ウル：判定を上段・下段の高さに。',
       'メイ・アルドリック：武器の先が当たる高さ（頭・胴・足元）に合わせ、判定は描かれた武器に沿うように。',
