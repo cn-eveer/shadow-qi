@@ -20,17 +20,19 @@ const staffSpinAt = (f, mv) => f.mf * 0.7 * f.facing;
 // author their own motion (poseFn: a pure function of the frame), use the pose being drawn this frame, so the hitbox is on the staff you see.
 const livePose = f => ((f.key === 'staff' || f.key === 'paladin' || f.key === 'kappa' || f.key === 'salary') && f.state === 'attack' && f.move && f.move.poseFn && !(f.pre > 0) && f.move.poseFn(f, f.mf)) || f.pose; // a twirling staff's angle: 0.7 rad a frame, as it always spun
 function staffSeg(f, mv) {
-  const J = solve(livePose(f)), s = f.ch.scale, d = f.facing, hu = f.hipUp || 0, k = f.mf - mv.startup;
-  const ext = staffExtAt(f, mv); // (as drawn: see drawFighter)
+  let pose = livePose(f), ext = staffExtAt(f, mv), short = false, butt = false;
+  // (1.7.16, owner: 'Mei's hit box must be along the stick'): while drawing, Mei's staff is aimed at its box (meiStaffNow: the arms turn, the staff stretches) and drawn at a fixed total length with the butt end trailing (MEI_SHORT) — the box must read the SAME staff, not the raw pose
+  if (f.key === 'staff' && typeof meiStaffNow === 'function' && f.kStaff && f.kStaff.w > 0 && !mv.spinStaff) { const now = meiStaffNow(f, pose); if (now) { pose = now.pose; ext = now.ext; short = true; butt = typeof MEI_BUTT_L !== 'undefined' && MEI_BUTT_L.has(mv.label); } }
+  const J = solve(pose), s = f.ch.scale, d = f.facing, hu = f.hipUp || 0, k = f.mf - mv.startup;
   const spin = mv.spinStaff && f.mf > Math.max(1, mv.startup - 4) ? staffSpinAt(f, mv) : null;
-  let [a, b] = staffLine(J, ext, spin, mv.floorSpin); if (mv.staffFront && spin == null) a = J.h1; // (staffFront: only the striking end, hand to tip — a low poke's hitbox stays low)
+  let a, b; { const s0 = typeof MEI_SHORT !== 'undefined' ? MEI_SHORT : false, b0 = typeof MEI_BUTT !== 'undefined' ? MEI_BUTT : false; if (short) { MEI_SHORT = true; MEI_BUTT = butt; } try { [a, b] = staffLine(J, ext, spin, mv.floorSpin); } finally { if (short) { MEI_SHORT = s0; MEI_BUTT = b0; } } } if (mv.staffFront && spin == null) a = J.h1; // (staffFront: only the striking end, hand to tip — a low poke's hitbox stays low)
   const W = p => lbRot(f, [f.x + (f.animDX || 0) + d * s * p[0], f.y + s * (p[1] + hu)]);
   return [W(a), W(b)]; // (the whole staff as drawn, butt end to tip)
 }
 function staffBoxes(f, mv, line) {
   if (!line && mv.spinStaff && !mv.floorSpin && f.mf > Math.max(1, mv.startup - 4)) { // twirling: the staff is a blur all the way round her hand — a disc of small boxes out to its length, not a rectangle
     const J = solve(livePose(f)), s = f.ch.scale, hu = f.hipUp || 0, c = [f.x + (f.animDX || 0) + f.facing * s * J.h1[0], f.y + s * (J.h1[1] + hu)], r = 14 * s, out = [];
-    const ex = staffExtAt(f, mv) || 0; for (const R of ex > 0 ? [0, 32, 62, 92, 92 + ex * 0.5, 92 + ex] : [0, 32, 62, 92]) for (let k = 0; k < (R ? Math.round(R / 8) : 1); k++) { const an = k / Math.round(R / 8 || 1) * Math.PI * 2, x = c[0] + Math.cos(an) * R * s, y = c[1] + Math.sin(an) * R * s; out.push({ x0: x - r, x1: x + r, y0: Math.max(0, y - r), y1: y + r }); }
+    const ex = staffExtAt(f, mv) || 0; for (const R of ex > 0 ? [0, 22, 44, 66, 88, 92 + ex * 0.5, 92 + ex] : [0, 22, 44, 66, 92]) for (let k = 0; k < (R ? Math.round(R / 8) : 1); k++) { const an = k / Math.round(R / 8 || 1) * Math.PI * 2, x = c[0] + Math.cos(an) * R * s, y = c[1] + Math.sin(an) * R * s; out.push({ x0: x - r, x1: x + r, y0: Math.max(0, y - r), y1: y + r }); }
     return out;
   }
   const seg = staffSeg(f, mv), prev = mv.stSeg && mv.stSegMf === f.mf - 1 ? mv.stSeg : null; mv.stSeg = seg; mv.stSegMf = f.mf;
@@ -364,6 +366,7 @@ function drawHitboxDebug() {
     if (f.hitCount >= (mv.multi || 1)) continue; // (already landed everything it's going to: checkHits stops computing a box for it, so there's nothing current left to show)
     const hb = mv.dbgBoxMf === f.mf ? mv.dbgBox : boxOf(f, meleeBox(f, mv.hitbox)); // the exact box checkHits used this frame, not a recomputation (kunaiBox, limbBox, iaiSweepBox and the rest all live there — this just mirrors it)
     if (mv.dbgBoxMf === f.mf && mv.dbgParts) for (const b of mv.dbgParts) drawHitBox(b, '255,70,70', 0.3, 0.95); // (Mei's staff: the boxes along the stick)
+    else if (f.key === 'staff' && mv.dbgParts && mv.dbgParts.length && f.mf - mv.dbgBoxMf <= 3) for (const b of mv.dbgParts) drawHitBox(b, '255,70,70', 0.3, 0.95); // (1.7.16: a frame with no fresh check keeps showing the last boxes along the stick, not the move's old rectangle)
     else drawHitBox(hb, '255,70,70', 0.3, 0.95);
   }
   for (const p of projs) { if (!p.dead) drawHitBox(projBox(p), '255,170,60', 0.24, 0.9); }
@@ -818,6 +821,7 @@ function checkHits(a, o) {
   else if (a.key === 'salary' && a.pose && !mv.super && (boxes = tanakaParts(a, mv))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
   else if (a.key === 'kappa' && a.pose && !mv.super && (boxes = kappaParts(a, mv))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
   else if (a.key === 'psychic' && (boxes = lyraParts(a, mv, o))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
+  else if (a.key === 'staff' && isSpec(a) && a.pose && mv.label === 'Cyclone Cartwheel' && a.y <= 0 && a.kStaff && a.kStaff.w > 0.3) { const sb = staffBoxes(a, mv); boxes = (boxes || [hb]).concat(sb); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (the cartwheel's staff blows: the stick itself is hit area too)
   else if (a.key === 'staff' && isSpec(a) && a.pose && (mv.hfWeapon || mv.meiStaffOnly) && !mv.kAirTech && a.y <= 0) { boxes = staffBoxes(a, mv); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (1.7.16 height fit: Mei's staff blows are boxed along the staff as drawn)
   else if (a.key === 'staff' && !isSpec(a) && a.pose && !/kick|Kick/.test((mv.pose || '') + ' ' + (mv.label || ''))) { boxes = staffBoxes(a, mv); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); }
   if (mv.iai || mv.sweepBox) hb = iaiSweepBox(a, mv, hb); // a tight box on the limb itself, swept along its own path so a fast or diagonal motion can't tunnel past someone between two frames (mv.sweepBox: any other move whose tracked limb moves fast enough to need the same thing — Vanish Drop Kick's diagonal arc, say)

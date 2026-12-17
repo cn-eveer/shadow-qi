@@ -6961,7 +6961,7 @@ function runMove(f, o, inp) {
     if (mv.superPre && mv.lockX == null) mv.lockX = o.x; // (a super that lands on a spot aims at where they stood when it began)
     if (mv.superPre && f.pre % 3 === 0) superWindFX(f);
     { const ck = inp && inp.btn && mv.chain ? ((inp.down && mv.chain['d' + inp.btn]) ? 'd' + inp.btn : inp.btn) : null; if (ck && !f.chainQ && !mv.lagLock && mv.chain[ck] && !inp.ff && !inp.bb && !inp.sup && !inp.fuse) { f.chainQ = mv.chain[ck]; f.chainBt = inp.bt; } } // (pressed during the wind-up: also the string's next hit)
-    f.pre--; f.vx *= 0.6; if (!(mv.antiPre && !mv.pre)) gatherFX(f);
+    f.pre--; f.vx *= 0.6; if (!(mv.antiPre && !mv.pre) && !(f.key === 'brawler' && mv.id === 'tornado')) gatherFX(f);
     if (f.pre === 0) { f.prevPose = { ...f.pose }; if (mv.onStart) mv.onStart(f, o); }
     return;
   }
@@ -7329,17 +7329,19 @@ const staffSpinAt = (f, mv) => f.mf * 0.7 * f.facing;
 // author their own motion (poseFn: a pure function of the frame), use the pose being drawn this frame, so the hitbox is on the staff you see.
 const livePose = f => ((f.key === 'staff' || f.key === 'paladin' || f.key === 'kappa' || f.key === 'salary') && f.state === 'attack' && f.move && f.move.poseFn && !(f.pre > 0) && f.move.poseFn(f, f.mf)) || f.pose; // a twirling staff's angle: 0.7 rad a frame, as it always spun
 function staffSeg(f, mv) {
-  const J = solve(livePose(f)), s = f.ch.scale, d = f.facing, hu = f.hipUp || 0, k = f.mf - mv.startup;
-  const ext = staffExtAt(f, mv); // (as drawn: see drawFighter)
+  let pose = livePose(f), ext = staffExtAt(f, mv), short = false, butt = false;
+  // (1.7.16, owner: 'Mei's hit box must be along the stick'): while drawing, Mei's staff is aimed at its box (meiStaffNow: the arms turn, the staff stretches) and drawn at a fixed total length with the butt end trailing (MEI_SHORT) — the box must read the SAME staff, not the raw pose
+  if (f.key === 'staff' && typeof meiStaffNow === 'function' && f.kStaff && f.kStaff.w > 0 && !mv.spinStaff) { const now = meiStaffNow(f, pose); if (now) { pose = now.pose; ext = now.ext; short = true; butt = typeof MEI_BUTT_L !== 'undefined' && MEI_BUTT_L.has(mv.label); } }
+  const J = solve(pose), s = f.ch.scale, d = f.facing, hu = f.hipUp || 0, k = f.mf - mv.startup;
   const spin = mv.spinStaff && f.mf > Math.max(1, mv.startup - 4) ? staffSpinAt(f, mv) : null;
-  let [a, b] = staffLine(J, ext, spin, mv.floorSpin); if (mv.staffFront && spin == null) a = J.h1; // (staffFront: only the striking end, hand to tip — a low poke's hitbox stays low)
+  let a, b; { const s0 = typeof MEI_SHORT !== 'undefined' ? MEI_SHORT : false, b0 = typeof MEI_BUTT !== 'undefined' ? MEI_BUTT : false; if (short) { MEI_SHORT = true; MEI_BUTT = butt; } try { [a, b] = staffLine(J, ext, spin, mv.floorSpin); } finally { if (short) { MEI_SHORT = s0; MEI_BUTT = b0; } } } if (mv.staffFront && spin == null) a = J.h1; // (staffFront: only the striking end, hand to tip — a low poke's hitbox stays low)
   const W = p => lbRot(f, [f.x + (f.animDX || 0) + d * s * p[0], f.y + s * (p[1] + hu)]);
   return [W(a), W(b)]; // (the whole staff as drawn, butt end to tip)
 }
 function staffBoxes(f, mv, line) {
   if (!line && mv.spinStaff && !mv.floorSpin && f.mf > Math.max(1, mv.startup - 4)) { // twirling: the staff is a blur all the way round her hand — a disc of small boxes out to its length, not a rectangle
     const J = solve(livePose(f)), s = f.ch.scale, hu = f.hipUp || 0, c = [f.x + (f.animDX || 0) + f.facing * s * J.h1[0], f.y + s * (J.h1[1] + hu)], r = 14 * s, out = [];
-    for (const R of [0, 32, 62, 92]) for (let k = 0; k < (R ? Math.round(R / 8) : 1); k++) { const an = k / Math.round(R / 8 || 1) * Math.PI * 2, x = c[0] + Math.cos(an) * R * s, y = c[1] + Math.sin(an) * R * s; out.push({ x0: x - r, x1: x + r, y0: Math.max(0, y - r), y1: y + r }); }
+    const ex = staffExtAt(f, mv) || 0; for (const R of ex > 0 ? [0, 22, 44, 66, 88, 92 + ex * 0.5, 92 + ex] : [0, 22, 44, 66, 92]) for (let k = 0; k < (R ? Math.round(R / 8) : 1); k++) { const an = k / Math.round(R / 8 || 1) * Math.PI * 2, x = c[0] + Math.cos(an) * R * s, y = c[1] + Math.sin(an) * R * s; out.push({ x0: x - r, x1: x + r, y0: Math.max(0, y - r), y1: y + r }); }
     return out;
   }
   const seg = staffSeg(f, mv), prev = mv.stSeg && mv.stSegMf === f.mf - 1 ? mv.stSeg : null; mv.stSeg = seg; mv.stSegMf = f.mf;
@@ -7673,6 +7675,7 @@ function drawHitboxDebug() {
     if (f.hitCount >= (mv.multi || 1)) continue; // (already landed everything it's going to: checkHits stops computing a box for it, so there's nothing current left to show)
     const hb = mv.dbgBoxMf === f.mf ? mv.dbgBox : boxOf(f, meleeBox(f, mv.hitbox)); // the exact box checkHits used this frame, not a recomputation (kunaiBox, limbBox, iaiSweepBox and the rest all live there — this just mirrors it)
     if (mv.dbgBoxMf === f.mf && mv.dbgParts) for (const b of mv.dbgParts) drawHitBox(b, '255,70,70', 0.3, 0.95); // (Mei's staff: the boxes along the stick)
+    else if (f.key === 'staff' && mv.dbgParts && mv.dbgParts.length && f.mf - mv.dbgBoxMf <= 3) for (const b of mv.dbgParts) drawHitBox(b, '255,70,70', 0.3, 0.95); // (1.7.16: a frame with no fresh check keeps showing the last boxes along the stick, not the move's old rectangle)
     else drawHitBox(hb, '255,70,70', 0.3, 0.95);
   }
   for (const p of projs) { if (!p.dead) drawHitBox(projBox(p), '255,170,60', 0.24, 0.9); }
@@ -8127,7 +8130,8 @@ function checkHits(a, o) {
   else if (a.key === 'salary' && a.pose && !mv.super && (boxes = tanakaParts(a, mv))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
   else if (a.key === 'kappa' && a.pose && !mv.super && (boxes = kappaParts(a, mv))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
   else if (a.key === 'psychic' && (boxes = lyraParts(a, mv, o))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
-  else if (a.key === 'staff' && isSpec(a) && a.pose && mv.hfWeapon && !mv.kAirTech && a.y <= 0) { boxes = staffBoxes(a, mv); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (1.7.16 height fit: Mei's staff blows are boxed along the staff as drawn)
+  else if (a.key === 'staff' && isSpec(a) && a.pose && mv.label === 'Cyclone Cartwheel' && a.y <= 0 && a.kStaff && a.kStaff.w > 0.3) { const sb = staffBoxes(a, mv); boxes = (boxes || [hb]).concat(sb); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (the cartwheel's staff blows: the stick itself is hit area too)
+  else if (a.key === 'staff' && isSpec(a) && a.pose && (mv.hfWeapon || mv.meiStaffOnly) && !mv.kAirTech && a.y <= 0) { boxes = staffBoxes(a, mv); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (1.7.16 height fit: Mei's staff blows are boxed along the staff as drawn)
   else if (a.key === 'staff' && !isSpec(a) && a.pose && !/kick|Kick/.test((mv.pose || '') + ' ' + (mv.label || ''))) { boxes = staffBoxes(a, mv); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); }
   if (mv.iai || mv.sweepBox) hb = iaiSweepBox(a, mv, hb); // a tight box on the limb itself, swept along its own path so a fast or diagonal motion can't tunnel past someone between two frames (mv.sweepBox: any other move whose tracked limb moves fast enough to need the same thing — Vanish Drop Kick's diagonal arc, say)
   if (floodOwner(a) && !game.flood.tide) hb = { ...hb, x0: -200, x1: W + 200 }; // the flood carries the kappa's every blow: it reaches them anywhere on the stage // Mei: the staff hits along its front half, out to the tip — not at her fists
@@ -11682,7 +11686,7 @@ function drawFighter(f) {
   }
   const sp = f.state === 'attack' && f.move && f.move.spin;
   const turn = sp && f.mf >= sp[0] && f.mf <= sp[1] ? (f.mf - sp[0] + 1) / (sp[1] - sp[0] + 1) : null;
-  if (turn !== null) drawSpinFX(f, turn);
+  if (turn !== null) drawSpinFX(f, turn); // (1.7.16, owner: the qi rings of Tetsu's Cyclone Lariat stay)
   if (mv && mv.wings) drawWings(f);
   if (mv && mv.sanctuary && f.mf > 16) drawSanctuary(f);
   if (f.aegisT > 0) drawAegis(f);
@@ -11718,8 +11722,8 @@ function drawFighter(f) {
   if (f.state === 'win') { const ln = winLine(f); if (ln) drawSpeech(f, ln, clamp((f.st - 20) / 10, 0, 1)); }
   if (mv && f.state === 'attack' && f.pre > 0 && mv.tellPre && (mv.preTotal - f.pre) < mv.tellPre) drawTellFX(f, mv, mv.preTotal - f.pre);
   else if (mv && f.state === 'attack' && mv.kmSignN && !(f.pre > 0) && f.mf < mv.kmSignN) drawTellFX(f, { id: mv.id, tellPre: mv.kmSignN }, f.mf); // (Kuro's signs inside the startup: the same glow, ripples and dots)
-  if (mv && f.state === 'attack' && f.windPhase >= 0) drawWindFX(f, mv);
-  if (mv && !mv.trail && !mv.noSmear && f.state === 'attack') drawSmear(f, mv); // (noSmear: a throw, where the hand jumps from behind the head)
+  if (mv && f.state === 'attack' && f.windPhase >= 0 && !(f.key === 'brawler' && mv.id === 'tornado')) drawWindFX(f, mv);
+  if (mv && !mv.trail && !mv.noSmear && f.state === 'attack' && !(f.key === 'brawler' && mv.id === 'tornado')) drawSmear(f, mv); // (noSmear: a throw, where the hand jumps from behind the head)
   if (mv && mv.reachFX && f.state === 'attack') drawReachFX(f, mv, other(f));
   if (mv && mv.tail && f.state === 'attack') tailArcFX(f, mv);
   if (mv && mv.drawFX) mv.drawFX(f, other(f));
@@ -19749,7 +19753,7 @@ const TK_RGB = '255,150,70', tkCol = f => f && f.key === 'ninja' ? '140,90,230' 
     if (f.key === 'ninja') { if (approach) { (f.kDashTrail = f.kDashTrail || []).push({ x: f.x + (f.animDX || 0), y: f.y, pose: { ...f.pose }, hu: f.hipUp }); if (f.kDashTrail.length > 5) f.kDashTrail.shift();
         if (game.frame % 2 === 0) parts.push({ type: 'aura', x: f.x - f.facing * rnd(10, 40), y: GROUND - rnd(20, 110), vx: -f.facing * rnd(0.5, 1.5), vy: -rnd(0.2, 0.8), life: 14, max: 14, r: rnd(3, 6), col: '150,110,230' }); }
       else if (f.kDashTrail) { f.kDashTrail.shift(); if (!f.kDashTrail.length) f.kDashTrail = null; } }
-    if (f.key === 'brawler' && mv && H && H[0] && !mv.kTackle) {
+    if (f.key === 'brawler' && mv && H && H[0] && !mv.kTackle && mv.id !== 'tornado') {
       if (approach && f.mf % 5 === 0) { dustAt(f.x - f.facing * 14, false); sfx('land'); } // (each heavy sliding step)
       const moved = Math.abs(f.x - (f.kDX0 != null ? f.kDX0 : f.x)) > 20;
       if (moved && f.mf === H[0].su - 1 && f.kStompMv !== mv) { f.kStompMv = mv; dustAt(f.x + f.facing * 20, true); game.shake = Math.max(game.shake, 6); // (the 震脚 stamp as he strikes)
@@ -26666,7 +26670,7 @@ function twSmashFX(a, d) {
 const AIR_INV = { brawler: ['Cyclone Lariat'], staff: ['Cloud Somersault'], gunman: ['Jump Shot', 'Backflip Shot'], ninja: ['Rabbit Moon Leap', 'Dragon Drop Kick', 'Dragon Drop Kick (dive)'] };
 const AA_BLOW_LABELS = { psychic: ['Spirit Fist'], gunman: ['Backflip Shot', 'Sky Shot'] };
 const aaBlow = (a, h) => !!a && ((a.move && ((AA_IDS[a.key] || []).includes(a.move.id) || (AA_LABELS[a.key] || []).includes(a.move.label))) || (h && (AA_BLOW_LABELS[a.key] || []).includes(h.label)));
-{ const base = update; update = function (f, o, inp) { const mv = f && f.state === 'attack' && f.move; f.airInvOn = !!(mv && AIR_INV[f.key] && AIR_INV[f.key].includes(mv.label) && f.y > 10); return base.apply(this, arguments); }; }
+{ const base = update; update = function (f, o, inp) { const mv = f && f.state === 'attack' && f.move; f.airInvOn = !!(mv && AIR_INV[f.key] && AIR_INV[f.key].includes(mv.label) && (f.y > 10 || (f.key === 'brawler' && mv.id === 'tornado' && f.mf >= 8 && f.mf <= mv.startup + mv.active))); /* (1.7.16, owner: Tetsu's flat Cyclone Lariat spin is invincible from its run to the end of the active frames) */ return base.apply(this, arguments); }; }
 { const base = applyHit; applyHit = function (a, d, h) { if (d && d.airInvOn && d.state === 'attack' && !aaBlow(a, h)) return null; return base.apply(this, arguments); }; }
 
 </script>
@@ -27258,6 +27262,7 @@ function hfClipAll(a, mv, hb, boxes, o) {
   try {
     if (!HF_ON || !HF_BOX || !a || HF_CLIP_SKIP.has(a.key) || !mv || !mv.hfClass || a.y > 0 || !o || o.y > 0 || ['knock', 'down'].includes(o.state) || !hb) return [hb, boxes];
     if ((HF_CSKIP || mv.hfClass === 'low') && (o.state === 'crouch' || (o.inp && o.inp.down && ['stand', 'guard', 'blockstun', 'recover', 'hitstun'].includes(o.state)))) return [hb, boxes]; // (a crouching target is lower: the standing bands do not apply, the blow keeps its own box)
+    if (a.key === 'staff' && (mv.hfWeapon || mv.meiStaffOnly || mv.spinStaff)) return [hb, boxes]; // (1.7.16, owner: Mei's boxes cover the WHOLE staff; the IK already aims the tip into the class band, the rest of the stick keeps its box)
     const z = hfZones(o); if (!z) return [hb, boxes]; let lo = -1e9, hi = 1e9;
     if (mv.hfClass === 'low') hi = z.hip * 0.8; else if (mv.hfClass === 'mid') { lo = z.hip * 0.9; hi = z.sh + 5; } else { lo = z.sh - 9; if (HF_STRICT.has(a.key)) hi = z.top + 12; /* (Mei: no hit area far above the head) */ const ct = hfCrouchTop(o); if (HF_CL && ct + 1 > lo && ct + 1 < z.top - 4) lo = ct + 1; } // (a head blow must clear the crouching head: that is what a crouch ducks)
     const fix = b => { const y0 = Math.max(b.y0, lo), y1 = Math.min(b.y1, hi); return y1 - y0 >= 8 ? { ...b, y0, y1 } : null; };
@@ -27315,6 +27320,15 @@ function hfFaceFix(f, r) { // (a hand or the middle of a forearm inside the head
 // (owner: 'keep the face looking at the opponent, always, crouching and standing': the head's own direction is torso lean + chest bend + head turn. A hunched torso with a negative head turn (Kappa) or a low crouch with a forward turn looked up or DOWN. The head is kept level, tipped 0-10 deg toward the opponent, in every ground stand / walk / crouch / guard pose.)
 let HF_HEAD = true, HF_HEAD_LO = 0, HF_HEAD_HI = 10;
 { const base = sigDisplayPose; sigDisplayPose = function (f) { const r = base.apply(this, arguments); try { if (!HF_HEAD || !r || f.y > 0 || !(f.state === 'stand' || f.state === 'crouch' || f.state === 'guard' || f.state === 'blockstun')) return r; const dir = (r.t || 0) + (r.c || 0) + (r.hd || 0), want = Math.max(HF_HEAD_LO, Math.min(HF_HEAD_HI, dir)); return want === dir ? r : { ...r, hd: (r.hd || 0) + (want - dir) }; } catch (e) { return r; } }; }
+
+/* ===== Mei's power-up lengthens the staff of her staff blows (1.7.16, owner: 'Mei hitbox should be along the stick, and on power-up adjusted as well') =====
+   The weapon blows (mv.hfWeapon: their box is staffBoxes along the DRAWN staff) lost the power-up's +50 px: the staff was drawn the same length, so the box was too.
+   Now the staff itself is drawn SPEC_POWER.staff.reach longer (mv.staffExt, which drawStaff, staffSeg and hfWeaponPose all read), and the box follows it. */
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
+  const m = f && f.key === 'staff' && f.state === 'attack' ? f.move : null;
+  if (m && /^(Sliding Staff Sweep|Cloud Rising Upper|Long Staff Lunge)$/.test(m.label || '')) { m.meiStaffOnly = true; if (!m.staffExt) m.staffExt = 0.001; } // (the staff IS the blow: its box runs along the drawn staff)
+  if (m && (m.hfWeapon || m.spinStaff || m.meiStaffOnly) && !m.meiPowExt && typeof meiPowerReach === 'function' && meiPowerReach(f) > 0) { m.meiPowExt = true; m.staffExt = (m.staffExt || 0) + meiPowerReach(f); }
+  return r; }; }
 
 </script>
     <script>
@@ -27481,6 +27495,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'メイ：昇り棍・長棍突進・雲昇りの高さ表示を実際の当たりに合わせ、棒の当たり範囲を頭の上まで伸びないよう修正。',
       'テツ：←← + K サイクロン・ラリアットが当たるように修正（腕は胴の高さ、当たり判定は最後まで残る）。',
       '無敵中は体が薄く灰色に光り、細い縁取りが付くように。',
+      'メイ：当たり判定が見た目の棒にぴったり沿うように修正（棒全体が判定。強化中は棒が長くなり判定も伸びる）。',
       'ホーヘン：ゴーレムの拳を、上段・下段それぞれの高さに合わせた。',
       'メイ：↓Kは床すれすれの足払いに。ウル：判定を上段・下段の高さに。',
       'メイ・アルドリック：武器の先が当たる高さ（頭・胴・足元）に合わせ、判定は描かれた武器に沿うように。',
