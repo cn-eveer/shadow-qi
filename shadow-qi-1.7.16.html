@@ -7774,7 +7774,7 @@ function heightClass(h, hb) {
 // Training: each attack's height, shown where it lands (Settings → attack heights). A mid is split by how far up it reaches on them:
 // high (anything reaching above a standing head: it passes over a crouching fighter) and mid (the body)
 const OVH_EXEMPT = new Set(['Rabbit Drop Kick (drop)', 'Rabbit Back-flip Crescent', 'Rabbit Moon Leap']); // (Kuro's ← ← + K is a high even though he is in the air: crouching ducks it)
-const HEIGHT_TAGS = { ovh: ['MID', '中段', '255,170,110'], high: ['HIGH', '上段', '150,205,255'], mid: ['HIGH (body)', '上段（胴）', '255,226,120'], low: ['LOW', '下段', '255,125,160'] };
+const HEIGHT_TAGS = { ovh: ['MID', '中段', '255,170,110'], high: ['HIGH (head)', '上段（頭）', '150,205,255'], mid: ['HIGH (body)', '上段（胴）', '255,226,120'], low: ['LOW', '下段', '255,125,160'] };
 function heightTag(h, hb, d) {
   if (h.ovh) return 'ovh';
   if (h.height === 'high' || h.height === 'mid') return h.height;
@@ -27381,6 +27381,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '全キャラ：空中のLv2・Lv3スーパーが相手に向かって飛ぶように修正（これまで届かないものがあった）。',
       '全キャラ：Lv2・Lv3のスーパーの持続を約30F延長し、ヒット数を増やした（ダメージの合計はそのまま）。',
       'ミライ：空中キャッチは、しゃがんでいる相手には空振りするようにした。',
+      'トレーニングの高さ表示：頭への攻撃は「上段（頭）」、胴への攻撃は「上段（胴）」と出るように。',
       'ホーヘン：ゴーレムの拳を、上段・下段それぞれの高さに合わせた。',
       'メイ：↓Kは床すれすれの足払いに。ウル：判定を上段・下段の高さに。',
       'メイ・アルドリック：武器の先が当たる高さ（頭・胴・足元）に合わせ、判定は描かれた武器に沿うように。',

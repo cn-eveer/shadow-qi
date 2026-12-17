@@ -465,7 +465,7 @@ function heightClass(h, hb) {
 // Training: each attack's height, shown where it lands (Settings → attack heights). A mid is split by how far up it reaches on them:
 // high (anything reaching above a standing head: it passes over a crouching fighter) and mid (the body)
 const OVH_EXEMPT = new Set(['Rabbit Drop Kick (drop)', 'Rabbit Back-flip Crescent', 'Rabbit Moon Leap']); // (Kuro's ← ← + K is a high even though he is in the air: crouching ducks it)
-const HEIGHT_TAGS = { ovh: ['MID', '中段', '255,170,110'], high: ['HIGH', '上段', '150,205,255'], mid: ['HIGH (body)', '上段（胴）', '255,226,120'], low: ['LOW', '下段', '255,125,160'] };
+const HEIGHT_TAGS = { ovh: ['MID', '中段', '255,170,110'], high: ['HIGH (head)', '上段（頭）', '150,205,255'], mid: ['HIGH (body)', '上段（胴）', '255,226,120'], low: ['LOW', '下段', '255,125,160'] };
 function heightTag(h, hb, d) {
   if (h.ovh) return 'ovh';
   if (h.height === 'high' || h.height === 'mid') return h.height;
