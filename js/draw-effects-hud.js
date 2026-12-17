@@ -338,10 +338,10 @@ function paintStage() {
   g.addColorStop(0, 'rgba(8,4,20,0)'); g.addColorStop(1, 'rgba(8,4,20,.42)');
   b.fillStyle = g; b.fillRect(0, 0, W, H);
 }
-let QMAX = 2; // the highest resolution allowed (2×: crisp enough, and a 3× canvas of a retina screen was the main cost); lowered if the frame rate drops (see loop)
+let QMAX = IS_MOBILE ? 1.5 : 2; const QMIN = 1; // (1.7.17, owner: 'the game lags, make it lower': phones at most 1.5x, and no forced 2x supersampling below the screen's own ratio) // the highest resolution allowed (2×: crisp enough, and a 3× canvas of a retina screen was the main cost); lowered if the frame rate drops (see loop)
 function fitCanvas() { // render at the real screen resolution so edges stay crisp at any window size
   const w = canvas.getBoundingClientRect().width || W;
-  const s = Math.min(QMAX, clamp(Math.max(2, w * (window.devicePixelRatio || 1) / W), 2, 3)); // HQ: at least 2× (supersampled), so lines and effects stay smooth and clear — unless the device can't keep up (QMAX)
+  const s = Math.min(QMAX, clamp(w * (window.devicePixelRatio || 1) / W, QMIN, 3)); // HQ: at least 2× (supersampled), so lines and effects stay smooth and clear — unless the device can't keep up (QMAX)
   if (canvas.width === Math.round(W * s) && Math.abs(s - DPR) < 0.02) return;
   DPR = s;
   canvas.width = bg.width = Math.round(W * DPR); canvas.height = bg.height = Math.round(H * DPR);

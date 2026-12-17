@@ -87,9 +87,7 @@ function invMotif(f, X, Y, s, fx) { // drawn over the fighter, additive light
   return r; }; }
 { const base = drawFighter; drawFighter = function (f) { // (INVINCIBLE, 1.7.14 owner: the whole body outline is filled with a steady grey highlight — no mirror flicker, no ghost trail, no orbiting motif, no text)
   if (invLive(f)) { // (1.7.16, owner: 'muteki is hard to see': the character's OWN drawing is turned grey and given a white rim, so it sits exactly on the body whatever the pose)
-    ctx.save(); ctx.filter = 'grayscale(0.2) brightness(1.06) drop-shadow(0 0 2px rgba(205,210,220,0.6))';
-    const r = base.apply(this, arguments); ctx.restore();
-    return r; }
+    return invDrawLayered(f, () => base.apply(this, arguments)); }
   return base.apply(this, arguments); }; }
 { const base = drawFighter; drawFighter = function (f) {
   const live = armorLive(f), guardUp = f && f.cancelGuardT > 0 && f.state !== 'attack';
@@ -103,3 +101,15 @@ function invMotif(f, X, Y, s, fx) { // drawn over the fighter, additive light
   ctx.strokeStyle = `rgba(${fx.col2},${0.55 * pulse})`; ctx.lineWidth = guardUp ? 3 : 2; ctx.beginPath(); ctx.ellipse(cx, cy, 30 * s, 66 * s, 0, -Math.PI / 2, Math.PI / 2, f.facing < 0); ctx.stroke();
   ctx.restore();
   return base.apply(this, arguments); }; }
+
+// (1.7.17, owner: 'the game lags'): ctx.filter makes every stroke of the fighter run its own grey + drop-shadow pass. During supers
+// (invincible for their whole, now longer, run: ~95 % of all invincible frames in CPU matches) that doubled the render time
+// (measured headless, 13 CPU matches: 1.04 ms a frame without the look, 2.2 ms with it). Supers now skip the grey look;
+// the short invincible techniques (Lariat, Dragon Drop, Moon Leap, Jump Shot...) keep it. (An offscreen-layer version was
+// tried and measured slower: +5.6 ms a frame vs +0.3 ms for the filter on a plain pose.)
+let INV_LOOK_ON = true; // (false: no grey look at all, for measuring)
+const INV_FILTER = 'grayscale(0.2) brightness(1.06) drop-shadow(0 0 2px rgba(205,210,220,0.6))';
+function invDrawLayered(f, draw) {
+  if (!INV_LOOK_ON || (f.move && (f.move.super || f.move.isSuper))) return draw();
+  ctx.save(); ctx.filter = INV_FILTER; let r; try { r = draw(); } finally { ctx.restore(); } return r;
+}

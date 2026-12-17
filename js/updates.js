@@ -4,6 +4,12 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.17', date: '2026-12-17', notes: [
+    '対戦中のポップアップ文字（カウンター！など）をすべてなくした。',
+      'ライラの攻撃は杖を振らず、高く掲げて魔法を出す見た目にした。',
+      '必殺技（Lv2・Lv3）中の処理落ちを軽くした（無敵の灰色表示を必殺技中は出さない）。',
+      '描画の解像度を画面に合わせて下げ、動作を軽くした（スマホは最大1.5倍）。',
+  ] },
   { v: '1.7.16', date: '2026-12-17', notes: [
     { g: 'ホーエン', items: [
       'ゴーレムの攻撃がボタンを押した瞬間に動き出し、表示どおりのフレームで当たる（以前は最大17フレーム遅れていた）。',
