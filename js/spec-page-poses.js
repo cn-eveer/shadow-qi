@@ -49,8 +49,8 @@ Object.assign(POSES, {pk_kb_jab:{t:2,a1u:35,a1l:150,a2u:25,a2l:70,l1u:34,l1l:-12
   pm_cresc:{t:20,a1u:95,a1l:80,a2u:90,a2l:85,l1u:80,l1l:0,l2u:-36,l2l:-36},
   pm_cpunchC:{t:40,a1u:40,a1l:90,a2u:25,a2l:90,l1u:80,l1l:0,l2u:60,l2l:-30},
   pm_cpunch:{t:48,a1u:85,a1l:90,a2u:80,a2l:90,l1u:80,l1l:0,l2u:60,l2l:-30},
-  pm_ckickC:{t:40,a1u:40,a1l:90,a2u:25,a2l:90,l1u:80,l1l:0,l2u:60,l2l:-30},
-  pm_ckick:{t:48,a1u:85,a1l:90,a2u:80,a2l:90,l1u:80,l1l:0,l2u:60,l2l:-30},
+  pm_ckickC:{t:22,a1u:45,a1l:80,a2u:30,a2l:80,l1u:95,l1l:-45,l2u:15,l2l:-75}, /* (1.7.16 owner: 'down J is weird': upright crouch, bent knees, no stretched trailing leg) */
+  pm_ckick:{t:26,a1u:75,a1l:70,a2u:65,a2l:70,l1u:95,l1l:-45,l2u:15,l2l:-75},
   pm_upperW:{t:30,a1u:30,a1l:70,a2u:20,a2l:60,l1u:80,l1l:0,l2u:60,l2l:-30},
   pm_upper:{t:-8,a1u:140,a1l:175,a2u:130,a2l:170,l1u:40,l1l:5,l2u:10,l2l:-35},
   pm_sweepC:{t:40,a1u:150,a1l:200,a2u:140,a2l:195,l1u:80,l1l:0,l2u:60,l2l:-30},

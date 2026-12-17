@@ -104,6 +104,7 @@ function heavyFX(f, mv) {
 const POUNCE_MAX = 384, RIP_REACH = 380, RIP_PULL = 440; // the kappa's Pounce leaps this far at most; Riptide drags them this far at most (half the stage), and drags them this far at most
 const KURO_REC = { cloneStrike: 8, shadowCharge: 14, counterVanish: 12, swordSlash: 18, ambushBehind: 16, ambushLeap: 20, ambushSlide: 16, ambushKick: 18, // Shadow Charge and its follow-ups can be punished
   teleKick: 7, teleSlide: 9, teleSpin: 12, flame: 10, fireballs: 1, vanishDrop: 10, vanishSlide: 6, jFire: 10, jRain: 8, jClone: 8, jIai: 15, jVanishHeel: 9, shadowArmy: 22 };
+const VAULT_FAST = true; // Mei ← ← + J Back Vault Smash: vault inside the start-up, hit on frame ~18
 const SLOW_SPECIALS = { staff: new Set(['extendStaff', 'vaultSmash', 'sweepStaff', 'poleKick', 'windmill', 'cloudLeap', 'vaultBack', 'feint']),
   psychic: new Set(['phantomFist', 'crushFist', 'psyLift', 'forceWave', 'orbBurst', 'tripleRay', 'orbStrong', 'orbLong']) };
 // Tetsu's standing techniques drive forward while they wind up (speed per technique)
@@ -487,7 +488,7 @@ function specialMoveBase(id) {
         else if (mf <= 44) { const e = (mf - 30) / 14; f.x = lerp(f.dive.x0, f.dive.tx, e); f.y = Math.max(0, 220 * (1 - e)); }
         if (mf === 44) { f.y = 0; dustAt(f.x, true); game.shake = Math.max(game.shake, 4); }
       } };
-    case 'vaultBack': return { id, label: 'Back Vault Smash', startup: 26, active: 6, recovery: 18, wind: 'vault', pose: 'staffFloorPoke', manualY: true, noPush: true, selfMove: true, low: true, // ← ← + J: Pole Vault backwards — she plants the staff, vaults back away from them, lands crouched and sweeps the staff low along the floor
+    case 'vaultBack': return { id, label: 'Back Vault Smash', startup: VAULT_FAST ? 18 : 26, active: 6, recovery: 18, wind: 'vault', pose: 'staffFloorPoke', manualY: true, noPush: true, selfMove: true, low: true, // ← ← + J: Pole Vault backwards — she plants the staff, vaults back away from them, lands crouched and sweeps the staff low along the floor
       hitbox: [20,200,0,40], dmg: 58, stun: 20, bstun: 14, push: 3, launch: true, launchVy: 12, type: 'low', hitstop: 11, gdrain: 12, // (hitbox: the fallback for other systems; the real one is the staff)
       staffExt: 50, staffFront: true, hitFrom: 20,
       trail: { cx: 20, cy: 30, r: 130, a0: -10, a1: -80, col: '255,205,110' },
@@ -507,6 +508,7 @@ function specialMoveBase(id) {
         f.vx = 0; const V = 14;
         if (f.leap) { // 1.7.11: stance first (planted staff), then the vault back runs in the active frames (the clock waits), then the sweep
           const P = f.move.startup, mvv = f.move; f.move.vfly = false; if (!mvv.hfSet) { mvv.hfSet = true; mvv.hitFrom = P; } // (the sweep only counts once the vault is over)
+          if (VAULT_FAST) { if (mf <= V) { const e = mf / V; f.x = lerp(f.leap.x0, f.leap.tx, e); f.y = 120 * Math.sin(Math.PI * e); if (mf === V) { f.y = 0; dustAt(f.x, true); sfx('land'); } } else f.y = 0; return; } // (1.7.16 owner: 'faster vault, 18F': the vault runs INSIDE the start-up, the sweep lands right after it)
           if (mf < P) { f.y = 0; f.x = f.leap.x0; return; }
           if (mf === P && !f.hitConnected && (mvv.vt || 0) < V) { const t = mvv.vt = (mvv.vt || 0) + 1, e = t / V; mvv.vfly = true; f.x = lerp(f.leap.x0, f.leap.tx, e); f.y = 120 * Math.sin(Math.PI * e); if (t === V) { f.y = 0; dustAt(f.x, true); sfx('land'); } f.mf = mf - 1; return; }
           f.y = 0; return;
