@@ -90,20 +90,21 @@ function hfClipAll(a, mv, hb, boxes, o) {
 let HF_CROUCH_CAP = true;
 { const base = hurtbox; hurtbox = function (d) { const hb = base.apply(this, arguments); if (!hb || !HF_ON || !HF_CROUCH_CAP || d.y > 0) return hb;
     const cr = d.state === 'crouch' || (d.state === 'blockstun' && d.cguard) || (d.state === 'hitstun' && d.crouchHit); if (!cr) return hb;
-    const z = hfZones(d); if (!z) return hb; const cap = z.sh - 20, r = { ...hb };
+    const z = hfZones(d); if (!z) return hb; const cap = z.sh - 12, r = { ...hb };
     if (r.y1 > cap) r.y1 = Math.max(cap, (r.y0 || 0) + 10);
     if (r.parts) r.parts = r.parts.filter(b => b.y0 < cap).map(b => b.y1 > cap ? { ...b, y1: cap } : b);
     return r; }; }
 // the fitted body parts (drawn in the H view, tested by every limb blow) get the same crouch cap as the hurt box
-function hfCrouchCapOf(d) { if (!HF_ON || !HF_CROUCH_CAP || d.y > 0) return null; if (!(d.state === 'crouch' || (d.state === 'blockstun' && d.cguard) || (d.state === 'hitstun' && d.crouchHit))) return null; const z = hfZones(d); return z ? z.sh - 20 : null; }
+function hfCrouchBase(d) { const z = hfZones(d); return z ? z.sh - 12 : null; }
+function hfCrouchCapOf(d) { if (!HF_ON || !HF_CROUCH_CAP || d.y > 0) return null; if (!(d.state === 'crouch' || (d.state === 'blockstun' && d.cguard) || (d.state === 'hitstun' && d.crouchHit))) return null; const z = hfZones(d); if (!z) return null; let c = z.sh - 12; if (typeof hfLbRaw === 'function') { try { const ps = hfLbRaw(d); if (ps) for (const b of ps) c = Math.max(c, b.y1); } catch (e) {} } return c; } // (the cap is never under the body as it is really drawn)
 let hfLbRaw = lbHurtParts;
 { const base = lbHurtParts; hfLbRaw = base; lbHurtParts = function (d) { const ps = base.apply(this, arguments), cap = ps && hfCrouchCapOf(d); if (cap == null) return ps; return ps.filter(b => b.y0 < cap).map(b => b.y1 > cap ? { ...b, y1: cap } : b); }; }
 
 /* The crouch is drawn LOW enough to match the cap (1.7.16, owner: 'the hurt box changed but the pose of Tetsu did not'): while a fighter crouches (crouch, crouch guard, crouched hit-stun)
    the torso leans forward (pose.t, up to HF_CROUCH_T_MAX) until the top of the drawn head is under the crouch cap, so the picture, the hurt parts and a head blow's band agree. */
-let HF_CROUCH_POSE = true, HF_CROUCH_T_MAX = 78, HF_T0 = 40, HF_DEEP = { l1u: 100, l1l: -140, l2u: 80, l2l: -140 }; // (a deep squat on the heels, then the lean)
+let HF_CROUCH_POSE = true, HF_CROUCH_T_MAX = 38, HF_T0 = 30, HF_DEEP = { l1u: 100, l1l: -110, l2u: 60, l2l: -120 }; // (a deep squat on the heels, then the lean)
 { const base = updatePose; updatePose = function (f) { base.apply(this, arguments);
-    try { f.hfCrouchT = null; if (!HF_CROUCH_POSE || !f.pose || f.y > 0 || f.state === 'attack') return; const cap = hfCrouchCapOf(f); if (cap == null) return;
+    try { f.hfCrouchT = null; if (!HF_CROUCH_POSE || !f.pose || f.y > 0 || f.state === 'attack') return; const cap = hfCrouchCapOf(f) == null ? null : hfCrouchBase(f); if (cap == null) return;
       let p = { ...f.pose }; const keepP = f.pose, keepH = f.hipUp; // (the TOP of the drawn body = the highest fitted part of this pose, measured with the cap switched off)
       const top = q => { f.pose = q; f.hipUp = hipFor(q); const ps = hfLbRaw(f); let y = 0; if (ps) for (const b of ps) y = Math.max(y, b.y1); else { const z = hfZones(f); y = z ? z.top : 0; } return y; };
       Object.assign(p, HF_DEEP); let t = Math.min(p.t || 0, HF_T0); for (; t < HF_CROUCH_T_MAX && top({ ...p, t }) > cap; t += 3); p.t = t; f.pose = keepP; f.hipUp = keepH; f.pose = p; f.hipUp = hipFor(p); f.hfCrouchT = { t, l1u: p.l1u, l1l: p.l1l, l2u: p.l2u, l2l: p.l2l }; } catch (e) {} }; }
