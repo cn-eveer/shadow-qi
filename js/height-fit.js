@@ -142,6 +142,7 @@ let HF_HEAD = true, HF_HEAD_LO = 0, HF_HEAD_HI = 10;
    Now the staff itself is drawn SPEC_POWER.staff.reach longer (mv.staffExt, which drawStaff, staffSeg and hfWeaponPose all read), and the box follows it. */
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
   const m = f && f.key === 'staff' && f.state === 'attack' ? f.move : null;
+  if (m && MEI_AIR_STAFF_BOX && f.key === 'staff' && /^Air (Tap|Butt Strike|Long Thrust)$/.test(m.label || '')) { m.meiStaffOnly = true; m.meiAirStaff = true; if (!m.staffExt) m.staffExt = 0.001; } // (1.7.16: Mei's air staff normals are boxed along the drawn stick, not a forward rectangle)
   if (m && /^(Sliding Staff Sweep|Cloud Rising Upper|Long Staff Lunge)$/.test(m.label || '')) { m.meiStaffOnly = true; if (!m.staffExt) m.staffExt = 0.001; } // (the staff IS the blow: its box runs along the drawn staff)
   if (m && (m.hfWeapon || m.spinStaff || m.meiStaffOnly) && !m.meiPowExt && typeof meiPowerReach === 'function' && meiPowerReach(f) > 0) { m.meiPowExt = true; m.staffExt = (m.staffExt || 0) + meiPowerReach(f); }
   return r; }; }
@@ -162,3 +163,5 @@ let HF_HEAD = true, HF_HEAD_LO = 0, HF_HEAD_HI = 10;
       const [x0, y0] = p(a0), [x1, y1] = p(a1); ctx.strokeStyle = `rgba(255,215,120,${0.5 * (1 - k / 6) * (end > 0 ? 1 : 0.6)})`; ctx.lineWidth = (end > 0 ? 7 : 5) * (1 - k / 8); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
     ctx.restore(); } catch (e) {}
   return r; }; }
+
+const MEI_AIR_STAFF_BOX = true;

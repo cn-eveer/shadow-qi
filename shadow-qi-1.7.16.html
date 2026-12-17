@@ -8132,7 +8132,7 @@ function checkHits(a, o) {
   else if (a.key === 'kappa' && a.pose && !mv.super && (boxes = kappaParts(a, mv))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
   else if (a.key === 'psychic' && (boxes = lyraParts(a, mv, o))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
   else if (a.key === 'staff' && isSpec(a) && a.pose && mv.label === 'Cyclone Cartwheel' && a.y <= 0 && a.kStaff && a.kStaff.w > 0.3) { const sb = staffBoxes(a, mv); boxes = (boxes || [hb]).concat(sb); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (the cartwheel's staff blows: the stick itself is hit area too)
-  else if (a.key === 'staff' && isSpec(a) && a.pose && (mv.hfWeapon || mv.meiStaffOnly) && !mv.kAirTech && a.y <= 0) { boxes = staffBoxes(a, mv); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (1.7.16 height fit: Mei's staff blows are boxed along the staff as drawn)
+  else if (a.key === 'staff' && isSpec(a) && a.pose && (mv.hfWeapon || mv.meiStaffOnly) && !mv.kAirTech && (a.y <= 0 || mv.meiAirStaff)) { boxes = staffBoxes(a, mv); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (1.7.16 height fit: Mei's staff blows are boxed along the staff as drawn)
   else if (a.key === 'staff' && !isSpec(a) && a.pose && !/kick|Kick/.test((mv.pose || '') + ' ' + (mv.label || ''))) { boxes = staffBoxes(a, mv); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); }
   if (mv.iai || mv.sweepBox) hb = iaiSweepBox(a, mv, hb); // a tight box on the limb itself, swept along its own path so a fast or diagonal motion can't tunnel past someone between two frames (mv.sweepBox: any other move whose tracked limb moves fast enough to need the same thing — Vanish Drop Kick's diagonal arc, say)
   if (floodOwner(a) && !game.flood.tide) hb = { ...hb, x0: -200, x1: W + 200 }; // the flood carries the kappa's every blow: it reaches them anywhere on the stage // Mei: the staff hits along its front half, out to the tip — not at her fists
@@ -27327,6 +27327,7 @@ let HF_HEAD = true, HF_HEAD_LO = 0, HF_HEAD_HI = 10;
    Now the staff itself is drawn SPEC_POWER.staff.reach longer (mv.staffExt, which drawStaff, staffSeg and hfWeaponPose all read), and the box follows it. */
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
   const m = f && f.key === 'staff' && f.state === 'attack' ? f.move : null;
+  if (m && MEI_AIR_STAFF_BOX && f.key === 'staff' && /^Air (Tap|Butt Strike|Long Thrust)$/.test(m.label || '')) { m.meiStaffOnly = true; m.meiAirStaff = true; if (!m.staffExt) m.staffExt = 0.001; } // (1.7.16: Mei's air staff normals are boxed along the drawn stick, not a forward rectangle)
   if (m && /^(Sliding Staff Sweep|Cloud Rising Upper|Long Staff Lunge)$/.test(m.label || '')) { m.meiStaffOnly = true; if (!m.staffExt) m.staffExt = 0.001; } // (the staff IS the blow: its box runs along the drawn staff)
   if (m && (m.hfWeapon || m.spinStaff || m.meiStaffOnly) && !m.meiPowExt && typeof meiPowerReach === 'function' && meiPowerReach(f) > 0) { m.meiPowExt = true; m.staffExt = (m.staffExt || 0) + meiPowerReach(f); }
   return r; }; }
@@ -27347,6 +27348,8 @@ let HF_HEAD = true, HF_HEAD_LO = 0, HF_HEAD_HI = 10;
       const [x0, y0] = p(a0), [x1, y1] = p(a1); ctx.strokeStyle = `rgba(255,215,120,${0.5 * (1 - k / 6) * (end > 0 ? 1 : 0.6)})`; ctx.lineWidth = (end > 0 ? 7 : 5) * (1 - k / 8); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
     ctx.restore(); } catch (e) {}
   return r; }; }
+
+const MEI_AIR_STAFF_BOX = true;
 
 </script>
     <script>
@@ -27517,6 +27520,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'メイ：Kの風車の棒が本当に回転し、当たり判定と残像が棒に沿うように。',
       'メイ：↓Jの下段石突きの当たり判定を、棒に合わせた（宙に浮く四角を撤去）。',
       'メイ：Jの当たり判定が棒より長かったので、見た目の長さに合わせた。',
+      'メイ：空中U・J・Iの当たり判定を、棒に沿った形に修正。',
       'ホーヘン：ゴーレムの拳を、上段・下段それぞれの高さに合わせた。',
       'メイ：↓Kは床すれすれの足払いに。ウル：判定を上段・下段の高さに。',
       'メイ・アルドリック：武器の先が当たる高さ（頭・胴・足元）に合わせ、判定は描かれた武器に沿うように。',
