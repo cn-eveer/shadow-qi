@@ -2449,7 +2449,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Typhoon Core<small>High. 3 hits. 25F up close (59F from 300 px away) · travels 350 px · +1 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Drone Launcher<small>High. 2 hits. 16F up close (41F from 300 px away) · travels 380 px · −11 guarded · stuns.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Propeller Kick<small>High. 5 hits. 21F · −52 guarded · launches. Hit, guarded or missed, she springs back up into the air; she can act there again 22F later (−21 counted from then).</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>Air Catch<small>Grab, unblockable. 17F · rushes in like Jet Rush (about 100 px) and takes an airborne OR a grounded opponent in front, carries them up and starts a juggle · NO armor. (Replaces Meteor Punch.) Also a follow-up: → → + I or U + I right after a connected ← ← + K in the air. All her air attacks are at most −10 on guard and at least +9 on hit (launches and knockdowns excepted).</small></td><td class="cmd">→ → + I in the air</td></tr>
+          <tr><td>Air Catch<small>Grab, unblockable. 17F · rushes in like Jet Rush (about 100 px) and takes an airborne OR a grounded opponent in front, carries them up and starts a juggle · NO armor. (Replaces Meteor Punch.) Also a follow-up: → → + I or Punch + Kick right after a connected ← ← + K in the air. All her air attacks are at most −10 on guard and at least +9 on hit (launches and knockdowns excepted).</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Loop Boost<span class="tg ovh">Mid</span><small>Mid, then high. 2 hits. 14F · she somersaults OVER them and lands behind: the heel comes from above, then she kicks back at them · −8 guarded · bounces them. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Jet Rush<span class="tg ovh">Mid</span><small>Mid. 2 hits. 8F · a long flat rush (about 200 px) that comes down to their height on the way · −6 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + U in the air</td></tr>
           <tr><td>Jet Landing Axe<span class="tg ovh">Mid</span><small>Mid (overhead). Follow-up: press K after Jet Rush hit or was guarded; she dives and strikes on the ground at once · 16F after the press.</small></td><td class="cmd">K after in-air → → + U</td></tr>
@@ -2509,7 +2509,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>タイフーンコア<small>上段。3ヒット。近くで26F（300px離れると59F）· 射程350px · ガード時+1 · スタン。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>ドローン射出<small>上段。2ヒット。近くで16F（300px離れると41F）· 射程380px · ガード時−11 · スタン。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>プロペラキック<small>上段。5ヒット。発生20F · ガード時−52 · 打ち上げ。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で22F後に再び動ける（そこから数えると−21）。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>エアキャッチ<small>投げ（ガード不能）。発生17F · ジェットラッシュのように突進し、前方の空中・地上の相手をつかんで空へ運び、ジャグルを始める · アーマーなし。（メテオパンチの代わり）空中←←+Kがヒットした直後のU+Iでも出せる（→ → + Iでも可）。空中攻撃は全てガード時−10より軽く、ヒット時+9以上（ダウン・打ち上げは除く）。</small></td><td class="cmd">空中で→ → + I</td></tr>
+          <tr><td>エアキャッチ<small>投げ（ガード不能）。発生17F · ジェットラッシュのように突進し、前方の空中・地上の相手をつかんで空へ運び、ジャグルを始める · アーマーなし。（メテオパンチの代わり）空中←←+Kがヒットした直後のパンチ+キックでも出せる（→ → + Iでも可）。空中攻撃は全てガード時−10より軽く、ヒット時+9以上（ダウン・打ち上げは除く）。</small></td><td class="cmd">空中で→ → + I</td></tr>
           <tr><td>ループブースト<span class="tg ovh">中段</span><small>中段→上段。2ヒット。発生14F · 相手の頭上を宙返りで越えて背後に着地する。上からかかと、そのあと振り向いて背中へ蹴る · ガード時−8 · 相手が跳ねる。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + K</td></tr>
           <tr><td>ジェットラッシュ<span class="tg ovh">中段</span><small>中段。2ヒット。発生8F · 約200px飛ぶ長い水平の突進。飛びながら相手の高さまで降りてくる · ガード時−6。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + U</td></tr>
           <tr><td>ジェットランディングアックス<span class="tg ovh">中段</span><small>中段。追撃：ジェットラッシュがヒット/ガードされた後にK。すぐ急降下して地上で打つ · 入力後16F。</small></td><td class="cmd">空中→ → + Uの後にK</td></tr>
@@ -27008,10 +27008,10 @@ function miraiAirCatchMove() { return { id: 'mrAirCatch', label: 'Air Catch', ai
   onFrame(f) { f.vx = 0; if (!f.hitConnected && f.mf <= 9) { const q = other(f), dx = q ? q.x - f.x : 0, dir = f.facing > 0 ? 1 : -1; if (q && dx * dir > 0) f.x += dir * Math.max(0, Math.min(12, Math.abs(dx) - 70)); else if (!q) f.x += dir * 12; } /* (the same jet rush as → → + U: 12 px/F for 9F, it stops 70 px short of them) */ if (f.mf === 1) f.vy = Math.min(f.vy || 0, 0); if (f.hitConnected && f.mf < 30) f.vy = Math.max(f.vy, 4.5); else if (!f.hitConnected && f.mf <= 17 + 8) { const q = other(f), ty = q ? Math.max(0, q.y) + 25 : f.y; if (f.mf <= 17) { f.y += Math.max(-14, Math.min(14, ty - f.y)); f.vy = 0; } else f.vy = Math.max(f.vy, -1.2); } /* (she glides to their height during the start-up, so the box in front of her hands is where they are) */ /* (she hangs in the air through the 17F start-up and the active frames) */ /* (she rises with them) */ } }; }
 { const base = update; update = function (f, o, inp) {
   if (MAC_ON && f && f.key === 'mirai' && isSpec(f) && inp) { const fm = f.state === 'attack' && f.move; if (fm && fm.id === 'mrFlip') { f.flipWin = 40; f.flipHit = !!f.hitConnected; } else if (f.flipWin > 0) f.flipWin--; }
-  const flipFollow = MAC_ON && f && f.key === 'mirai' && isSpec(f) && inp && (inp.grab || (inp.ff && inp.btn === 'hp')) && f.flipWin > 0 && f.flipHit && f.y > 12; // (← ← + K in the air, then U + I)
+  const flipFollow = MAC_ON && f && f.key === 'mirai' && isSpec(f) && inp && (inp.sup || (inp.ff && inp.btn === 'hp')) && f.flipWin > 0 && f.flipHit && f.y > 12; // (← ← + K in the air, then Punch + Kick or → → + I)
   if (flipFollow || (MAC_ON && f && f.key === 'mirai' && isSpec(f) && inp && inp.ff && inp.btn === 'hp' && f.y > 12 && !f.airAttacked && f.state === 'jump' && !(f.grabLock > 0))) {
     f.flipWin = 0; if (o && Math.abs(o.x - f.x) < 220) f.facing = o.x >= f.x ? 1 : -1; /* (the flip carried her over them: she turns back to take them) */
-    f.airAttacked = true; startMove(f, miraiAirCatchMove(), 1); arguments[2] = inp = { ...inp, btn: null, ff: false, grab: false }; sfx('draw'); }
+    f.airAttacked = true; startMove(f, miraiAirCatchMove(), 1); arguments[2] = inp = { ...inp, btn: null, ff: false, grab: false, sup: false }; sfx('draw'); }
   return base.apply(this, arguments); }; }
 
 /* Jet Rush follow-ups (1.7.16, owner: in the air → → + U, then K = mid attack on the ground, I = low attack on the ground).
@@ -27221,7 +27221,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ミライ：空中Lv3を作り直し。ゲートをくぐって頭上の別のゲートから出現し、音速で急降下してラッシュ、大竜巻で打ち上げ。',
       'ミライ：地上→ → + Kを「ジェットチャージ」に変更（床沿いの突進、アーマー付き、相手を打ち上げて自分も空中へ、ガードされると大きな隙。ヒットして打ち上げた後は硬直なし）。',
       'ミライ：空中→ → + Kを真下に急降下してバウンドさせる「ジェットプランジ」に変更（スカイリフトは廃止）。着地後は空振り・ガードとも早く動ける。',
-      'ミライ：空中→ → + J・→ → + K・← ← + Jのアーマーを廃止。空中← ← + Kがヒットした後、→ → + I（またはU+I）で空中キャッチに繋げられる（発生17F）。空中キャッチは→ → + Uと同じジェットの突進で相手に迫り、当たり判定を絵の位置に合わせた。',
+      'ミライ：空中→ → + J・→ → + K・← ← + Jのアーマーを廃止。空中← ← + Kがヒットした後、→ → + I（またはパンチ+キック）で空中キャッチに繋げられる（発生17F）。空中キャッチは→ → + Uと同じジェットの突進で相手に迫り、当たり判定を絵の位置に合わせた。',
       'ミライ：空中→ → + Uの後、Kで中段・Iで下段の地上追撃が出せるように（入力後すぐ出る）。',
       'ミライ：空中攻撃は全てガード時−10より軽く、ヒット時+9以上に。',
       'カグラ：技表の当て身の数値と空中通常技の発生を修正。',
