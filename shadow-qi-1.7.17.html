@@ -13445,10 +13445,10 @@ function paintStage() {
   g.addColorStop(0, 'rgba(8,4,20,0)'); g.addColorStop(1, 'rgba(8,4,20,.42)');
   b.fillStyle = g; b.fillRect(0, 0, W, H);
 }
-let QMAX = 2; // the highest resolution allowed (2×: crisp enough, and a 3× canvas of a retina screen was the main cost); lowered if the frame rate drops (see loop)
+let QMAX = IS_MOBILE ? 1.5 : 2; const QMIN = 1; // (1.7.17, owner: 'the game lags, make it lower': phones at most 1.5x, and no forced 2x supersampling below the screen's own ratio) // the highest resolution allowed (2×: crisp enough, and a 3× canvas of a retina screen was the main cost); lowered if the frame rate drops (see loop)
 function fitCanvas() { // render at the real screen resolution so edges stay crisp at any window size
   const w = canvas.getBoundingClientRect().width || W;
-  const s = Math.min(QMAX, clamp(Math.max(2, w * (window.devicePixelRatio || 1) / W), 2, 3)); // HQ: at least 2× (supersampled), so lines and effects stay smooth and clear — unless the device can't keep up (QMAX)
+  const s = Math.min(QMAX, clamp(w * (window.devicePixelRatio || 1) / W, QMIN, 3)); // HQ: at least 2× (supersampled), so lines and effects stay smooth and clear — unless the device can't keep up (QMAX)
   if (canvas.width === Math.round(W * s) && Math.abs(s - DPR) < 0.02) return;
   DPR = s;
   canvas.width = bg.width = Math.round(W * DPR); canvas.height = bg.height = Math.round(H * DPR);
@@ -14300,7 +14300,7 @@ const STEP = 1000 / 60;
 function loop(now) {
   let dt = Math.min(100, now - last); last = now;
   if (dt < 100 && (game.mode === 'fight' || game.mode === 'opening')) { slowAvg = slowAvg * 0.96 + dt * 0.04; // too slow for 60 fps? render at a lower resolution
-    if (++qT > 45 && slowAvg > 19) { qT = 0; if (DPR > 1.05) { QMAX = Math.max(1, DPR - 0.5); game.lite = true; fitCanvas(); slowAvg = STEP; } else game.lite = true; } } // (quicker to react: 45 frames; first the resolution steps down to 1×, and the 'lite' mode thins the particles)
+    if (++qT > 30 && slowAvg > 17.6) { qT = 0; if (DPR > 1.05) { QMAX = Math.max(1, DPR - 0.5); game.lite = true; fitCanvas(); slowAvg = STEP; } else game.lite = true; } } // (quicker to react: 45 frames; first the resolution steps down to 1×, and the 'lite' mode thins the particles)
   if (Math.abs(dt - STEP) < 1.5) dt = STEP; else if (Math.abs(dt - STEP / 2) < 1) dt = STEP / 2; // snap to the screen's refresh, so a frame that arrives a hair early or late doesn't run zero or two game steps
   acc += dt;
   if (NET.on && game.mode === 'fight') { // online: a wait for the opponent's buttons no longer throws the time away — the steps it cost are caught up (a few per frame) once they arrive, so the match doesn't run in slow motion after every hiccup
@@ -27641,6 +27641,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     '対戦中のポップアップ文字（カウンター！など）をすべてなくした。',
       'ライラの攻撃は杖を振らず、高く掲げて魔法を出す見た目にした。',
       '必殺技（Lv2・Lv3）中の処理落ちを軽くした（無敵の灰色表示を必殺技中は出さない）。',
+      '描画の解像度を画面に合わせて下げ、動作を軽くした（スマホは最大1.5倍）。',
   ] },
   { v: '1.7.16', date: '2026-12-17', notes: [
     { g: 'ホーエン', items: [
