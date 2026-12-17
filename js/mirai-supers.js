@@ -6,6 +6,7 @@
    then dive rushes on the ground. The hit boxes and damage are the rows in new-fighters.js; this file only moves the bodies and draws the two rings.
    MRS_ON = false to switch off. */
 let MRS_ON = true;
+const MRS_IDS = ['mrLv2', 'mrLv2Air', 'mrLv3', 'mrLv3Air'];
 const MRS_DX = 96, MRS_DY = 30, MRS_GATE_FWD = 95, MRS_GATE_LOW = 70, MRS_GATE_TOP = 130, MRS_GATE_BACK = 100, MRS_DIVE_F = 6, MRS_HOVER = 46;
 function mrsLv3(f, o) { const mv = f.move, H = mv.kHits; if (!H || H.length < 9 || !f.hitConnected || f.lastResult !== 'hit') return;
   const k = f.hitCount, dir = f.kDir || f.facing; if (k < 1 || k > 8) return;
@@ -20,7 +21,7 @@ function mrsLv3Air(f, o) { const mv = f.move, H = mv.kHits; if (!H || H.length <
 function mrsLv2(f, o) { const mv = f.move, H = mv.kHits; if (!H) return; mv.manualY = true; // (the strafe and the three tosses are made hovering on the pack; the beam comes down to the floor)
   if (f.hitCount < H.length - 1) { mv.mrsY = Math.min(MRS_HOVER, (mv.mrsY || 0) + 6); f.y = mv.mrsY + Math.sin(f.mf * 0.3) * 3; } else mv.mrsY = f.y; }
 { const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
-  if (MRS_ON && f && f.key === 'mirai' && isSpec(f) && f.state === 'attack' && f.move && f.move.kHits && o) { const id = f.move.id; if (id === 'mrLv2') mrsLv2(f, o); else if (id === 'mrLv3') mrsLv3(f, o); else if (id === 'mrLv3Air') mrsLv3Air(f, o); }
+  if (MRS_ON && f && f.key === 'mirai' && isSpec(f) && f.state === 'attack' && f.move && f.move.kHits && o) { const id = f.move.id; if (MRS_IDS.includes(id) && f.hitConnected && f.lastResult === 'hit' && f.hitCount < f.move.kHits.length - 1 && o.state === 'hitstun') o.stun = Math.max(o.stun, o.st + 8); /* (the longer gaps: they stay in hit-stun until the last blow) */ if (id === 'mrLv2') mrsLv2(f, o); else if (id === 'mrLv3') mrsLv3(f, o); else if (id === 'mrLv3Air') mrsLv3Air(f, o); }
   return r; }; }
 { const base = drawFighter; drawFighter = function (f) { const r = base.apply(this, arguments);
   if (MRS_ON && f && f.key === 'mirai' && f.state === 'attack' && f.move && f.move.id === 'mrLv3Air' && f.move.mrsG && f.move.kHits) { const G = f.move.mrsG, dir = f.kDir || f.facing, mf = f.mf, tEx = f.move.kHits[0].su - 1;
