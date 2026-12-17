@@ -35,10 +35,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Ninth Form: Leaping Spark<small>Mid. 5 hits. 21F · moves about 110 px · −14 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Tenth Form: Dripping Fire<span class="tg ovh">Mid</span><small>Mid. 4 hits. 11F · −12 guarded · knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Eleventh Form: Spark Turn<span class="tg ovh">Mid</span><small>Mid. 3 hits. 15F · −9 guarded · bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr class="super"><td>Lv2: Final Form: Thousand Lanterns (2 bars)<small>9 hits. 7F · moves about 200 px · −20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
-          <tr class="super"><td>Lv2: Final Form: Thousand Lanterns (air) (2 bars)<small>7 hits. 7F · −18 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
-          <tr class="super"><td>Lv3: Secret Art: Twelve Lanterns (3 bars)<small>12 hits. 9F · moves about 220 px · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
-          <tr class="super"><td>Lv3: Secret Art: Twelve Lanterns (air) (3 bars)<small>12 hits. 9F · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
+          <tr class="super"><td>Lv2: Final Form: Thousand Lanterns (2 bars)<small>13 hits. 7F · moves about 200 px · −20 guarded · knockdown. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv2: Final Form: Thousand Lanterns (air) (2 bars)<small>7 hits. 7F · −18 guarded · knockdown. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
+          <tr class="super"><td>Lv3: Secret Art: Twelve Lanterns (3 bars)<small>15 hits. 9F · moves about 220 px · −40 guarded · launches. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3: Secret Art: Twelve Lanterns (air) (3 bars)<small>15 hits. 9F · −40 guarded · launches. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv1: Flame Mantle (1 bar)<small>Power-up. The gathering is long and unguarded (about 48F): a hit stops it. Lasts 10 seconds.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
@@ -89,10 +89,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>玖ノ型 飛び火<small>中段。5ヒット。発生20F · 約110px進む · ガード時−14 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>拾ノ型 火垂れ<span class="tg ovh">中段</span><small>中段。4ヒット。発生11F · ガード時−12 · ダウン。</small></td><td class="cmd">空中 → → + I</td></tr>
           <tr><td>拾壱ノ型 火の粉返し<span class="tg ovh">中段</span><small>中段。3ヒット。発生15F · ガード時−9 · バウンド。</small></td><td class="cmd">空中 ← ← + K</td></tr>
-          <tr class="super"><td>Lv2: 終ノ型 千灯万華（2ゲージ）<small>9ヒット。発生7F · 約200px進む · ガード時−20 · ダウン。</small></td><td class="cmd">← ← + パンチ+キック</td></tr>
-          <tr class="super"><td>Lv2: 終ノ型 千灯万華（空中）（2ゲージ）<small>7ヒット。発生7F · ガード時−18 · ダウン。</small></td><td class="cmd">空中 ← ← + パンチ+キック</td></tr>
-          <tr class="super"><td>Lv3: 奥義 十二灯・緋天巡り（3ゲージ）<small>12ヒット。発生9F · 約220px進む · ガード時−40 · 打ち上げ。</small></td><td class="cmd">→ → + パンチ+キック</td></tr>
-          <tr class="super"><td>Lv3: 奥義 十二灯・緋天巡り（空中）（3ゲージ）<small>12ヒット。発生9F · ガード時−40 · 打ち上げ。</small></td><td class="cmd">空中 → → + パンチ+キック</td></tr>
+          <tr class="super"><td>Lv2: 終ノ型 千灯万華（2ゲージ）<small>13ヒット。発生7F · 約200px進む · ガード時−20 · ダウン。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">← ← + パンチ+キック</td></tr>
+          <tr class="super"><td>Lv2: 終ノ型 千灯万華（空中）（2ゲージ）<small>7ヒット。発生7F · ガード時−18 · ダウン。 Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">空中 ← ← + パンチ+キック</td></tr>
+          <tr class="super"><td>Lv3: 奥義 十二灯・緋天巡り（3ゲージ）<small>15ヒット。発生9F · 約220px進む · ガード時−40 · 打ち上げ。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">→ → + パンチ+キック</td></tr>
+          <tr class="super"><td>Lv3: 奥義 十二灯・緋天巡り（空中）（3ゲージ）<small>15ヒット。発生9F · ガード時−40 · 打ち上げ。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">空中 → → + パンチ+キック</td></tr>
           <tr class="super"><td>焔纏い（1ゲージ）<small>パワーアップ。ためは長く無防備（約48F）で、被弾で中断される。10秒間、攻撃のたびに追加の効果。</small></td><td class="cmd">パンチ+キック</td></tr>
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。最初の1フレームから技の終わりまでアーマー（1発耐える・無敵ではない）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>

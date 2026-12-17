@@ -250,11 +250,11 @@ function lyAir(mv, key) { const e = LYA[key]; if (!e) return mv; mv.label = e.l;
   const tk = specSeqDef({ nm: 'Desperate Staff Ram', hits: [hit('Staff Ram', 'mid', 15, 5, 34, -22, 'hit:launch', [25, 190, 55, 115], 60, { tr: 330 })] },
     { go: 'dash', goPose: 'lyRamSet', winds: ['lyRamSet'], poses: ['lyRam'], tackle: true }, { owner: 'psychic', tackle: true });
   tk.armor = [1, tk.hits[0].su - 1 + tk.hits[0].act]; KSEQ.lyraTackle = tk; SPEC.psychic.ids.add('lyraTackle');
-  const hs = [hit('Prism Shard', 'mid', 20, 3, 0, null, null, [0, 10, 0, 10], 36)];
-  for (let i = 1; i < 5; i++) hs.push(hit('Prism Shard', 'mid', 5, 3, 0, null, null, [0, 10, 0, 10], 36));
+  const hs = [hit('Prism Shard', 'mid', 20, 3, 0, null, null, [0, 10, 0, 10], 16)];
+  for (let i = 1; i < 11; i++) hs.push(hit('Prism Shard', 'mid', 5, 3, 0, null, null, [0, 10, 0, 10], 16));
   hs.push(hit('Prism Burst', 'mid', 8, 4, 30, null, 'hit:kd', [0, 10, 0, 10], 70)); // (250 in all, the last hit counting twice)
   const pr = specSeqDef({ nm: 'Lv2 Super: Prism Barrage', hits: hs }, { go: 'none', winds: ['lyOverW', 'lyOrbW', 'lyStarW'], poses: ['lyOrb', 'lyStar', 'lyCon', 'lyCall', 'lyAsc', 'lyOrb'] }, { owner: 'psychic', sup: 2, name: 'PRISM BARRAGE', gap: -1 });
-  pr.hits.forEach((h, i) => { h.pose = ['lyOrb', 'lyStar', 'lyCon', 'lyCall', 'lyAsc', 'lyPower'][i]; h.wind = ['lyOverW', 'lyStarW', 'lyOrbW', 'lyStarW', 'lyAscW', 'lyCon'][i]; });
+  pr.hits.forEach((h, i) => { const q = i === pr.hits.length - 1 ? 5 : i % 5; h.pose = ['lyOrb', 'lyStar', 'lyCon', 'lyCall', 'lyAsc', 'lyPower'][q]; h.wind = ['lyOverW', 'lyStarW', 'lyOrbW', 'lyStarW', 'lyAscW', 'lyCon'][q]; });
   KSEQ.lyraPrism = pr; SPEC.psychic.ids.add('lyraPrism'); SPEC.psychic.sup[2] = 'lyraPrism'; }
 { const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (!f || f.key !== 'psychic') return mv;
   if (id === 'lyraTackle') { // a ram with the staff: the staff levelled like a lance, a glowing ring at its tip, afterimages along the charge
@@ -268,8 +268,8 @@ function lyAir(mv, key) { const e = LYA[key]; if (!e) return mv; mv.label = e.l;
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); let k = -1; for (let i = 0; i < H.length; i++) if (mf >= H[i].su - 1 && mf <= H[i].su - 2 + H[i].act) k = i;
       f2.lySpin = mf >= 10 && mf < H[0].su + 8 ? globalT * 0.5 : null;
       if (mf < 14 && mf % 3 === 0) parts.push({ type: 'aura', x: f2.x + rnd(-24, 24), y: GROUND - f2.y - rnd(20, 130), vx: 0, vy: -1.2, life: 16, max: 16, r: 4, col: '205,160,255' });
-      if (k >= 0 && mv.hitbox) { const dx = clamp((o2.x - f2.x) * f2.facing, 40, 420), last = k === H.length - 1, off = [-34, 26, -12, 34, 0][k] || 0;
-        mv.psyFist = [dx + off, clamp(o2.y + (last ? 85 : [105, 70, 118, 82, 60][k]), 30, 260) - f2.y, last ? 1.5 : 0.8, last ? 1 : 0];
+      if (k >= 0 && mv.hitbox) { const dx = clamp((o2.x - f2.x) * f2.facing, 40, 420), last = k === H.length - 1, off = [-34, 26, -12, 34, 0][k % 5] || 0;
+        mv.psyFist = [dx + off, clamp(o2.y + (last ? 85 : [105, 70, 118, 82, 60][k % 5]), 30, 260) - f2.y, last ? 1.5 : 0.8, last ? 1 : 0];
         if (mf === H[k].su - 1) { puffCol(f2.x + f2.facing * (dx + off), GROUND - o2.y - 80, last ? '255,200,250' : '205,170,255'); sfx(last ? 'hitH' : 'zap'); game.shake = Math.max(game.shake, last ? 8 : 2); } }
       else mv.psyFist = null; }; }
   return mv; }; }
@@ -278,7 +278,7 @@ function lyAir(mv, key) { const e = LYA[key]; if (!e) return mv; mv.label = e.l;
 // ---------- the Lv3: Crystal Storm, three bars, invincible through the gathering and the storm, the staff whirling overhead ----------
 { const base = specialMove; specialMove = function (id) { const mv = base.apply(this, arguments); if (!mv || id !== 'thousandFists') return mv;
   Object.assign(mv, { pose: 'lyPower', wind: 'lyPowerSet', prePose: 'lyPowerSet', noInvul: true, kSupMin: 0.7, lyAim: 0, super: true });
-  const of = mv.onFrame; mv.onFrame = (f, o, mf) => { f.invul = Math.max(f.invul || 0, 2); f.lySpin = mf <= 62 ? globalT * 0.55 : null; of(f, o, mf); }; return mv; }; }
+  const of = mv.onFrame; mv.onFrame = (f, o, mf) => { f.invul = Math.max(f.invul || 0, 2); f.lySpin = mf <= 92 ? globalT * 0.55 : null; of(f, o, mf); }; return mv; }; }
 
 // ---------- her juggles keep her own moves (the rising versions of her techniques, and the juggle strings from the ground) ----------
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) { const r = base.apply(this, arguments);
