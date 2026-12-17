@@ -135,3 +135,12 @@ function hfFaceFix(f, r) { // (a hand or the middle of a forearm inside the head
 // (owner: 'keep the face looking at the opponent, always, crouching and standing': the head's own direction is torso lean + chest bend + head turn. A hunched torso with a negative head turn (Kappa) or a low crouch with a forward turn looked up or DOWN. The head is kept level, tipped 0-10 deg toward the opponent, in every ground stand / walk / crouch / guard pose.)
 let HF_HEAD = true, HF_HEAD_LO = 0, HF_HEAD_HI = 10;
 { const base = sigDisplayPose; sigDisplayPose = function (f) { const r = base.apply(this, arguments); try { if (!HF_HEAD || !r || f.y > 0 || !(f.state === 'stand' || f.state === 'crouch' || f.state === 'guard' || f.state === 'blockstun')) return r; const dir = (r.t || 0) + (r.c || 0) + (r.hd || 0), want = Math.max(HF_HEAD_LO, Math.min(HF_HEAD_HI, dir)); return want === dir ? r : { ...r, hd: (r.hd || 0) + (want - dir) }; } catch (e) { return r; } }; }
+
+/* ===== Mei's power-up lengthens the staff of her staff blows (1.7.16, owner: 'Mei hitbox should be along the stick, and on power-up adjusted as well') =====
+   The weapon blows (mv.hfWeapon: their box is staffBoxes along the DRAWN staff) lost the power-up's +50 px: the staff was drawn the same length, so the box was too.
+   Now the staff itself is drawn SPEC_POWER.staff.reach longer (mv.staffExt, which drawStaff, staffSeg and hfWeaponPose all read), and the box follows it. */
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
+  const m = f && f.key === 'staff' && f.state === 'attack' ? f.move : null;
+  if (m && /^(Sliding Staff Sweep|Cloud Rising Upper|Long Staff Lunge)$/.test(m.label || '')) { m.meiStaffOnly = true; if (!m.staffExt) m.staffExt = 0.001; } // (the staff IS the blow: its box runs along the drawn staff)
+  if (m && (m.hfWeapon || m.spinStaff || m.meiStaffOnly) && !m.meiPowExt && typeof meiPowerReach === 'function' && meiPowerReach(f) > 0) { m.meiPowExt = true; m.staffExt = (m.staffExt || 0) + meiPowerReach(f); }
+  return r; }; }

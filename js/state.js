@@ -322,7 +322,7 @@ function runMove(f, o, inp) {
     if (mv.superPre && mv.lockX == null) mv.lockX = o.x; // (a super that lands on a spot aims at where they stood when it began)
     if (mv.superPre && f.pre % 3 === 0) superWindFX(f);
     { const ck = inp && inp.btn && mv.chain ? ((inp.down && mv.chain['d' + inp.btn]) ? 'd' + inp.btn : inp.btn) : null; if (ck && !f.chainQ && !mv.lagLock && mv.chain[ck] && !inp.ff && !inp.bb && !inp.sup && !inp.fuse) { f.chainQ = mv.chain[ck]; f.chainBt = inp.bt; } } // (pressed during the wind-up: also the string's next hit)
-    f.pre--; f.vx *= 0.6; if (!(mv.antiPre && !mv.pre)) gatherFX(f);
+    f.pre--; f.vx *= 0.6; if (!(mv.antiPre && !mv.pre) && !(f.key === 'brawler' && mv.id === 'tornado')) gatherFX(f);
     if (f.pre === 0) { f.prevPose = { ...f.pose }; if (mv.onStart) mv.onStart(f, o); }
     return;
   }
