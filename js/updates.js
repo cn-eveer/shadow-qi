@@ -5,6 +5,10 @@
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.16', date: '2026-12-16', notes: [
+    { g: 'カッパ', items: [
+      '背が低いので、立ったまま上段（頭）の攻撃をよけるように（飛び道具は当たる）。',
+      '足を曲げた低い構えに。',
+    ] },
     { g: 'メイ', items: [
       '新技：三連龍突き（I,I,I）。一突きごとに少し伸びる三連突き。',
       '旋風蹴り（→→＋K）：側転しながら蹴り・棍・棍の3連撃で打ち上げ。発生が早くなり、技のあとに跳ね上がらない。',

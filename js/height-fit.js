@@ -17,9 +17,13 @@ function hfClassOf(f, mv) { if (!mv || mv.super || mv.proj || mv.parry || mv.air
 // the top of the opponent's body while CROUCHING (hurt boxes and fitted parts): a head blow has to clear it to pass over them
 function hfCrouchTop(o) { try { const t = { ...o, state: 'crouch', inp: { ...(o.inp || {}), down: true }, invul: 0, hidden: false, loopGuard: 0 }; let y = 0; const hb = hurtbox(t, false, false); if (hb) y = hb.y1; if (typeof lbOn === 'function' && lbOn(o)) { const ps = lbHurtParts(t); if (ps) for (const b of ps) y = Math.max(y, b.y1); } return y; } catch (e) { return 0; } }
 function hfBand(c, z) { return c === 'high' ? { lo: z.sh - 6, hi: z.top + 8, tip: z.sh + 0.55 * (z.top - z.sh) } : c === 'mid' ? { lo: z.hip - 10, hi: z.sh + 6, tip: (z.hip + z.sh) / 2 + 4 } : { lo: 0, hi: z.hip * 0.75, tip: z.hip * 0.25 }; }
+/* Kappa ducks every 上段（頭） blow while he is on his feet (1.7.16, owner: 'he does not have to crouch'): a head blow aimed at him is aimed, drawn and boxed at the head height of a
+   standard-height fighter (Kuro, KP_REF), above his body, and applyHit makes it miss him (js/hits.js, KP_DUCK). His hurt box is unchanged. */
+let KP_DUCK = true; const KP_REF = 'ninja';
+function hfTgtZ(o, c) { if (KP_DUCK && o && o.key === 'kappa' && c === 'high' && CHARS[KP_REF]) return hfZones({ ch: CHARS[KP_REF] }); return hfZones(o); }
 function hfOpp(f) { const o = typeof other === 'function' ? other(f) : null; return o && o !== f ? o : null; }
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
-    try { if (HF_ON && f && mv && !HF_SKIP.has(f.key) && f.y <= 0 && f.ch) { const c = hfClassOf(f, mv), z = c && (hfZones(hfOpp(f) || f) || hfZones(f));
+    try { if (HF_ON && f && mv && !HF_SKIP.has(f.key) && f.y <= 0 && f.ch) { const c = hfClassOf(f, mv), z = c && (hfTgtZ(hfOpp(f) || f, c) || hfZones(f));
         if (c && z) { mv.hfClass = c; if ((f.key === 'staff' && !/Kick|Cartwheel|Somersault|Vault|Cyclone|Hop|Dive|Rush|Whirl|Cloud|Lunge/.test(mv.label || '') && !mv.air && !mv.kAirTech) || (f.key === 'paladin' && !/Shield|Bash|Punch|Elbow|Knee|Kick|Pommel|Rampart|Aegis|Trip|Leap/.test((mv.label || '') + ' ' + (mv.pose || '')) && !mv.air)) mv.hfWeapon = true; if (f.key === 'staff' && mv.floorSpin && c === 'low') { mv.spinStaff = null; mv.floorSpin = null; mv.spinWind = null; mv.hfWeapon = true; } /* (the flat spin of the low sweep is a blur that no box can follow: it is a plain low staff sweep now, the tip along the floor) */ if (mv.hfWeapon && typeof mv.poseFn === 'function' && !mv.spinStaff) { const pf = mv.poseFn; mv.hfPF = true; mv.poseFn = function (ff, m) { return hfWeaponPose(ff, mv, pf.apply(this, arguments)); }; }  const b = hfBand(c, z), s = f.ch.scale || 1;
           if (HF_CR && c === 'low' && !mv.crouch && !mv.grab) mv.crouch = true; // (a 下段 blow is thrown from a crouch)
           const op = hfOpp(f), onFeet = !op || (op.y <= 0 && ['stand', 'crouch', 'guard', 'block', 'walk', 'dash', 'attack', 'recover'].includes(op.state)); // (a juggled / knocked-down / stunned target is hit by the blow's own box)
@@ -35,7 +39,7 @@ function hfIK(r, L1, L2, tx, ty, cur) { let dx = tx - r[0], dy = ty - r[1], d = 
 // a weapon blow: the WEAPON'S TIP belongs in the class band, so the hand(s) holding it move until it is there (the weapon points along the forearm / the two hands, so a few damped passes)
 function hfWeaponPose(f, mv, p0) {
   try { if (!HF_ON || !HF_WEAP || !p0 || f.y > 0) return p0; const S = mv.startup || 0, A = Math.max(mv.active || 1, 8), mf = f.mf; let w = mf < S ? Math.min(1, Math.max(0, (mf - 1) / Math.max(1, S - HF_BLEND_IN))) : mf <= S + A ? 1 : Math.max(0, 1 - (mf - S - A) / HF_OUT); if (w <= 0.01) return p0; w = w * w * (3 - 2 * w);
-    const o = hfOpp(f), z = hfZones(o || f) || hfZones(f); if (!z) return p0; const b = hfBand(mv.hfClass, z), s = f.ch.scale || 1, hu = f.hipUp || 0, p = { ...p0 }, arms = f.key === 'staff' ? ['a1', 'a2'] : ['a1'], cur0 = {}; for (const a of arms) cur0[a] = [p[a + 'u'], p[a + 'l']];
+    const o = hfOpp(f), z = hfTgtZ(o || f, mv.hfClass) || hfZones(f); if (!z) return p0; const b = hfBand(mv.hfClass, z), s = f.ch.scale || 1, hu = f.hipUp || 0, p = { ...p0 }, arms = f.key === 'staff' ? ['a1', 'a2'] : ['a1'], cur0 = {}; for (const a of arms) cur0[a] = [p[a + 'u'], p[a + 'l']];
     const tgt = (b.tip - f.y) / s - hu, ext = typeof staffExtAt === 'function' ? staffExtAt(f, mv) : 0;
     const tipY = pp => { const JJ = solve(pp); if (f.key === 'staff') return staffLine(JJ, ext, null, false)[1][1]; const u = swordDir(JJ, mv.wrist != null ? mv.wrist : 0.25, null); return JJ.h1[1] + u[1] * (12 + 104 + ext); };
     for (let it = 0; it < 8; it++) { const dy = tgt - tipY(p); if (Math.abs(dy) < 3) break; const JJ = solve(p), Gx = { a1: [JJ.s1, JJ.h1], a2: [JJ.s2, JJ.h2] };
@@ -47,7 +51,7 @@ function hfWeaponPose(f, mv, p0) {
     try { const mv = f.state === 'attack' && f.move; if (!HF_ON || !HF_IKON || !mv || !mv.hfClass || !f.pose || f.y > 0 || HF_SKIP.has(f.key)) return;
       if (HF_WEAP && mv.hfWeapon && !mv.spinStaff) { if (!mv.hfPF) f.pose = hfWeaponPose(f, mv, f.pose); return; } // (a weapon blow: see hfWeaponPose)
       const S = mv.startup || 0, A = mv.active || 1, mf = f.mf; let w = mf < S ? Math.min(1, Math.max(0, (mf - 1) / Math.max(1, S - HF_BLEND_IN))) : mf <= S + A ? 1 : Math.max(0, 1 - (mf - S - A) / HF_OUT); if (w <= 0.01) return; w = w * w * (3 - 2 * w);
-      const o = hfOpp(f), z = hfZones(o || f) || hfZones(f); if (!z) return; const b = hfBand(mv.hfClass, z), s = f.ch.scale || 1, p = { ...f.pose }, J = solve(p), hu = f.hipUp || 0;
+      const o = hfOpp(f), z = hfTgtZ(o || f, mv.hfClass) || hfZones(f); if (!z) return; const b = hfBand(mv.hfClass, z), s = f.ch.scale || 1, p = { ...f.pose }, J = solve(p), hu = f.hipUp || 0;
       const G = { a1: [J.s1, J.h1, SEG.UA, SEG.LA, 'za1'], a2: [J.s2, J.h2, SEG.UA, SEG.LA, 'za2'], l1: [J.p1, J.f1, SEG.TH, SEG.SH, 'zl1'], l2: [J.p2, J.f2, SEG.TH, SEG.SH, 'zl2'] };
       const lbF = typeof LB_HIT !== 'undefined' && LB_HIT.has(f.key); // (limb-box fighters: the blow is thrown by the limb reaching furthest forward, the one lbHit boxes: aim that one)
       const kKick = HF_RISE_KEYS.has(f.key) && /Kick|Heel|Stomp|Shin/.test(mv.label || '');
@@ -80,8 +84,8 @@ function hfClipAll(a, mv, hb, boxes, o) {
     if (!HF_ON || !HF_BOX || !a || HF_CLIP_SKIP.has(a.key) || !mv || !mv.hfClass || a.y > 0 || !o || o.y > 0 || ['knock', 'down'].includes(o.state) || !hb) return [hb, boxes];
     if ((HF_CSKIP || mv.hfClass === 'low') && (o.state === 'crouch' || (o.inp && o.inp.down && ['stand', 'guard', 'blockstun', 'recover', 'hitstun'].includes(o.state)))) return [hb, boxes]; // (a crouching target is lower: the standing bands do not apply, the blow keeps its own box)
     if (a.key === 'staff' && (mv.hfWeapon || mv.meiStaffOnly || mv.spinStaff)) return [hb, boxes]; // (1.7.16, owner: Mei's boxes cover the WHOLE staff; the IK already aims the tip into the class band, the rest of the stick keeps its box)
-    const z = hfZones(o); if (!z) return [hb, boxes]; let lo = -1e9, hi = 1e9;
-    if (mv.hfClass === 'low') hi = z.hip * 0.8; else if (mv.hfClass === 'mid') { lo = z.hip * 0.9; hi = z.sh + 5; } else { lo = z.sh - 9; if (HF_STRICT.has(a.key)) hi = z.top + 12; /* (Mei: no hit area far above the head) */ const ct = hfCrouchTop(o); if (HF_CL && ct + 1 > lo && ct + 1 < z.top - 4) lo = ct + 1; } // (a head blow must clear the crouching head: that is what a crouch ducks)
+    const z = hfTgtZ(o, mv.hfClass); if (!z) return [hb, boxes]; let lo = -1e9, hi = 1e9;
+    if (mv.hfClass === 'low') hi = z.hip * 0.8; else if (mv.hfClass === 'mid') { lo = z.hip * 0.9; hi = z.sh + 5; } else { lo = z.sh - 9; if (HF_STRICT.has(a.key)) hi = z.top + 12; /* (Mei: no hit area far above the head) */ const ct = hfCrouchTop(o); if (HF_CL && ct + 1 > lo && ct + 1 < z.top - 4) lo = ct + 1; if (KP_DUCK && o.key === 'kappa') { let t = 0; try { const h = hurtbox(o, false, false); if (h) t = h.y1; if (typeof lbHurtParts === 'function') { const ps = lbHurtParts(o); if (ps) for (const q of ps) t = Math.max(t, q.y1); } } catch (e) {} lo = Math.max(lo, t + 2); } } // (a head blow must clear the crouching head: that is what a crouch ducks)
     const fix = b => { const y0 = Math.max(b.y0, lo), y1 = Math.min(b.y1, hi); return y1 - y0 >= 8 ? { ...b, y0, y1 } : null; };
     if (boxes && boxes.length) { const out = boxes.map(fix).filter(Boolean); if (!out.length) return HF_STRICT.has(a.key) && mv.hfWeapon ? [{ x0: hb.x0, x1: hb.x0, y0: -999, y1: -999 }, []] : [hb, boxes]; /* (Mei: a blow whose staff is outside its own band this frame hits nothing: the label, the drawn staff and the hit area agree) */ return [out.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })), out]; }
     const r = fix(hb); return r ? [r, boxes] : [hb, boxes];
@@ -181,3 +185,11 @@ if (HB_TIGHT) { const base = startMove; startMove = function (f) { const r = bas
   if (m && f.key === 'ninja' && m.label === 'Rabbit Moon Leap' && m.limbJoint) { m.limbReach = 18; m.limbBack = 18; m.limbUp = 18; m.limbDown = 18; }
   if (m && f.key === 'paladin' && m.label === 'Crusader Leap') { const B = [10, 165, 0, 110]; if (m.kHits) m.kHits.forEach(h => { if (h.a) h.a = B.slice(); }); if (m.hitbox) m.hitbox = B.slice(); }
   return r; }; }
+
+/* ===== Kappa: short, bent legs and eyes forward (1.7.16, owner: 'keep Kappa's hurt box, make him look forward or give him smaller legs; he does not have to crouch, he avoids 上段（頭） by himself') =====
+   Look only: the drawn stance bends his knees deeply (the legs look short, the drawFighter wrapper in js/char-signature.js puts the feet back on the floor) and keeps his
+   head level toward the opponent, in stand / walk / guard / blockstun. f.pose, and so his hurt box and parts, are unchanged. Head blows miss him: KP_DUCK (top of this file, js/hits.js). */
+let KP_LOOK = true, KP_LEGS = { l1u: 72, l1l: -82, l2u: 40, l2l: -98 }, KP_T = 30, KP_HEAD = 8;
+{ const base = sigDisplayPose; sigDisplayPose = function (f) { const r = base.apply(this, arguments);
+    try { if (!KP_LOOK || !r || f.key !== 'kappa' || f.y > 0 || !(f.state === 'stand' || f.state === 'guard' || f.state === 'blockstun') || f.hfCrouchT != null || f.crouchHeld || (f.state === 'blockstun' && f.cguard)) return r;
+      const q = { ...r, ...KP_LEGS, t: Math.min(r.t || 0, KP_T) }; q.hd = KP_HEAD - (q.t || 0) - (q.c || 0); return q; } catch (e) { return r; } }; }
