@@ -7884,6 +7884,7 @@ function applyHit(a, d, h, side, hb, hu) {
   const low = !!d.inp.down || d.state === 'crouch'; // (crouching: the guard is a crouching one — lows only)
   // an overhead (頭上段): a jump attack or a blow from above (a meteor, a drop, an overhead) — a crouching guard doesn't stop it and it passes no high-duck: only a standing guard does, and it combos (bounces)
   const ovh = !!(h.ovh || (h.meteor && !h.heightFixed) || h.overhead || (a.y > 12 && !h.proj && a.state === 'attack' && !h.grab && !OVH_EXEMPT.has(h.label))); if (ovh && !h.ovh) h = { ...h, ovh: true };
+  if (!h.proj && !a.move?.super && typeof hfCrouchCapOf === 'function' && hb && d.state !== 'hitstun' && d.state !== 'knock') { const cc = hfCrouchCapOf(d); /* (a head blow whose box sits above the crouched body passes over it, air kicks included) */ if (cc != null && heightOfLabel(a.key, a.move && a.move.label) === 'high' && ((hb.y0 + hb.y1) / 2 > cc || (a.move && (a.y > 12 ? (a.move.hfAirSeen = true) : a.move.hfAirSeen)))) { return null; } }
   if (!(isSpec(a) && a.state === 'attack' && a.move && !a.move.normal && !a.move.inString && !a.move.kGrab && !(a.key === 'gunman' && h.proj) && d.state === 'hitstun') && !ovh && DUCK_BY_LABEL && ducksUnder(d, h, hb)) { /* (every high passes over a crouching fighter, techniques, shots and supers too; only the later hits of a technique that has already caught them go on hitting) */ showHeight(d, side, hb, h, true); return null; } // a high over someone crouching: it whiffs, like a punch over their head
   // holding away guards every attack, standing or crouching;
   // for a moment after the sides swap (a cross-up), holding either direction still guards
@@ -27259,12 +27260,12 @@ function hfClipAll(a, mv, hb, boxes, o) {
 let HF_CROUCH_CAP = true;
 { const base = hurtbox; hurtbox = function (d) { const hb = base.apply(this, arguments); if (!hb || !HF_ON || !HF_CROUCH_CAP || d.y > 0) return hb;
     const cr = d.state === 'crouch' || (d.state === 'blockstun' && d.cguard) || (d.state === 'hitstun' && d.crouchHit); if (!cr) return hb;
-    const z = hfZones(d); if (!z) return hb; const cap = z.sh - 12, r = { ...hb };
+    const z = hfZones(d); if (!z) return hb; const cap = z.sh - 20, r = { ...hb };
     if (r.y1 > cap) r.y1 = Math.max(cap, (r.y0 || 0) + 10);
     if (r.parts) r.parts = r.parts.filter(b => b.y0 < cap).map(b => b.y1 > cap ? { ...b, y1: cap } : b);
     return r; }; }
 // the fitted body parts (drawn in the H view, tested by every limb blow) get the same crouch cap as the hurt box
-function hfCrouchCapOf(d) { if (!HF_ON || !HF_CROUCH_CAP || d.y > 0) return null; if (!(d.state === 'crouch' || (d.state === 'blockstun' && d.cguard) || (d.state === 'hitstun' && d.crouchHit))) return null; const z = hfZones(d); return z ? z.sh - 12 : null; }
+function hfCrouchCapOf(d) { if (!HF_ON || !HF_CROUCH_CAP || d.y > 0) return null; if (!(d.state === 'crouch' || (d.state === 'blockstun' && d.cguard) || (d.state === 'hitstun' && d.crouchHit))) return null; const z = hfZones(d); return z ? z.sh - 20 : null; }
 { const base = lbHurtParts; lbHurtParts = function (d) { const ps = base.apply(this, arguments), cap = ps && hfCrouchCapOf(d); if (cap == null) return ps; return ps.filter(b => b.y0 < cap).map(b => b.y1 > cap ? { ...b, y1: cap } : b); }; }
 
 </script>

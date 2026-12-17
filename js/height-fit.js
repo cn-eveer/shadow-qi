@@ -90,10 +90,10 @@ function hfClipAll(a, mv, hb, boxes, o) {
 let HF_CROUCH_CAP = true;
 { const base = hurtbox; hurtbox = function (d) { const hb = base.apply(this, arguments); if (!hb || !HF_ON || !HF_CROUCH_CAP || d.y > 0) return hb;
     const cr = d.state === 'crouch' || (d.state === 'blockstun' && d.cguard) || (d.state === 'hitstun' && d.crouchHit); if (!cr) return hb;
-    const z = hfZones(d); if (!z) return hb; const cap = z.sh - 12, r = { ...hb };
+    const z = hfZones(d); if (!z) return hb; const cap = z.sh - 20, r = { ...hb };
     if (r.y1 > cap) r.y1 = Math.max(cap, (r.y0 || 0) + 10);
     if (r.parts) r.parts = r.parts.filter(b => b.y0 < cap).map(b => b.y1 > cap ? { ...b, y1: cap } : b);
     return r; }; }
 // the fitted body parts (drawn in the H view, tested by every limb blow) get the same crouch cap as the hurt box
-function hfCrouchCapOf(d) { if (!HF_ON || !HF_CROUCH_CAP || d.y > 0) return null; if (!(d.state === 'crouch' || (d.state === 'blockstun' && d.cguard) || (d.state === 'hitstun' && d.crouchHit))) return null; const z = hfZones(d); return z ? z.sh - 12 : null; }
+function hfCrouchCapOf(d) { if (!HF_ON || !HF_CROUCH_CAP || d.y > 0) return null; if (!(d.state === 'crouch' || (d.state === 'blockstun' && d.cguard) || (d.state === 'hitstun' && d.crouchHit))) return null; const z = hfZones(d); return z ? z.sh - 20 : null; }
 { const base = lbHurtParts; lbHurtParts = function (d) { const ps = base.apply(this, arguments), cap = ps && hfCrouchCapOf(d); if (cap == null) return ps; return ps.filter(b => b.y0 < cap).map(b => b.y1 > cap ? { ...b, y1: cap } : b); }; }
