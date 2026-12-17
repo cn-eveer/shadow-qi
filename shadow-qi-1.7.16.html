@@ -27278,12 +27278,16 @@ let hfLbRaw = lbHurtParts;
 
 /* The crouch is drawn LOW enough to match the cap (1.7.16, owner: 'the hurt box changed but the pose of Tetsu did not'): while a fighter crouches (crouch, crouch guard, crouched hit-stun)
    the torso leans forward (pose.t, up to HF_CROUCH_T_MAX) until the top of the drawn head is under the crouch cap, so the picture, the hurt parts and a head blow's band agree. */
-let HF_CROUCH_POSE = true, HF_CROUCH_T_MAX = 24, HF_T0 = 12, HF_DEEP = { hd: 14, l1u: 95, l1l: -40, l2u: -45, l2l: -105, a1u: 40, a1l: 120, a2u: 15, a2l: 100 }; // (a deep squat on the heels, then the lean)
+// (owner: 'we should be able to move forward while crouching, the animation does not show it': ↓ + → already moves him (state.js, 0.45 x walk); the pose was one still frame. A low shuffle: the two feet trade places, the lifted foot clears the floor, the body stays low and level.)
+let HF_CWALK = false; // (the owner withdrew the crouch-walk animation: 'no crouching forward')
+function hfCrouchWalk(f, p) { if (!HF_CWALK) { f.hfCw = 0; return; } if (Math.abs(f.vx) < 0.1 || f.state !== 'crouch') { f.hfCw = 0; return; } f.hfCw = (f.hfCw || 0) + 0.32; const ph = Math.sin(f.hfCw), a = Math.max(0, ph), b = Math.max(0, -ph);
+  p.l1u += 16 * ph; p.l2u += 16 * ph; p.l1l += 18 * a - 8 * b; p.l2l += 18 * b - 8 * a; } // (thighs swing together = the pair of feet trade places; the knee of the foot that is passing folds up)
+let HF_CROUCH_POSE = true, HF_CROUCH_T_MAX = 24, HF_T0 = 12, HF_DEEP = { hd: 0, l1u: 95, l1l: -40, l2u: -45, l2l: -105, a1u: 40, a1l: 120, a2u: 15, a2l: 100 }; // (a deep squat on the heels, then the lean)
 { const base = updatePose; updatePose = function (f) { base.apply(this, arguments);
     try { f.hfCrouchT = null; if (!HF_CROUCH_POSE || !f.pose || f.y > 0 || f.state === 'attack') return; const cap = hfCrouchCapOf(f) == null ? null : hfCrouchBase(f); if (cap == null) return;
       let p = { ...f.pose }; const keepP = f.pose, keepH = f.hipUp; // (the TOP of the drawn body = the highest fitted part of this pose, measured with the cap switched off)
       const top = q => { f.pose = q; f.hipUp = hipFor(q); const ps = hfLbRaw(f); let y = 0; if (ps) for (const b of ps) y = Math.max(y, b.y1); else { const z = hfZones(f); y = z ? z.top : 0; } return y; };
-      Object.assign(p, HF_DEEP); if (f.state === 'guard' || f.state === 'blockstun') Object.assign(p, HF_SFG); let t = Math.min(p.t || 0, HF_T0); for (; t < HF_CROUCH_T_MAX && top({ ...p, t }) > cap; t += 3); p.t = t; f.pose = keepP; f.hipUp = keepH; f.pose = p; f.hipUp = hipFor(p); f.hfCrouchT = { t, hd: p.hd, l1u: p.l1u, l1l: p.l1l, l2u: p.l2u, l2l: p.l2l, a1u: p.a1u, a1l: p.a1l, a2u: p.a2u, a2l: p.a2l }; } catch (e) {} }; }
+      Object.assign(p, HF_DEEP); if (f.state === 'guard' || f.state === 'blockstun') Object.assign(p, HF_SFG); hfCrouchWalk(f, p); let t = Math.min(p.t || 0, HF_T0); for (; t < HF_CROUCH_T_MAX && top({ ...p, t }) > cap; t += 3); p.t = t; f.pose = keepP; f.hipUp = keepH; f.pose = p; f.hipUp = hipFor(p); f.hfCrouchT = { t, hd: p.hd, l1u: p.l1u, l1l: p.l1l, l2u: p.l2u, l2l: p.l2l, a1u: p.a1u, a1l: p.a1l, a2u: p.a2u, a2l: p.a2l }; } catch (e) {} }; }
 // (what is DRAWN is the fighter's signature on top of f.pose, and the signature's crouch torso (t 30) would stand him up again: keep the lean)
 // (Street Fighter reference, Ryu: guard = both fists up in front of the chest / chin, elbows in, the FACE stays visible above the fists. Owner: no hand across the face in any ground pose; arms only, fix only where it crosses.)
 let HF_LOW = { a1: [20, 70], a2: [8, 60] };
@@ -27303,6 +27307,9 @@ function hfFaceFix(f, r) { // (a hand or the middle of a forearm inside the head
 { const base = sigDisplayPose; sigDisplayPose = function (f) { const r = base.apply(this, arguments); if (f.hfCrouchT != null && r) return { ...r, ...f.hfCrouchT };
     if (HF_SFG_STAND && r && f.y <= 0 && (f.state === 'guard' || f.state === 'blockstun')) return { ...r, ...HF_SFG, ...HF_SFG_LEG };
     return HF_FACE ? hfFaceFix(f, r) : r; }; }
+// (owner: 'keep the face looking at the opponent, always, crouching and standing': the head's own direction is torso lean + chest bend + head turn. A hunched torso with a negative head turn (Kappa) or a low crouch with a forward turn looked up or DOWN. The head is kept level, tipped 0-10 deg toward the opponent, in every ground stand / walk / crouch / guard pose.)
+let HF_HEAD = true, HF_HEAD_LO = 0, HF_HEAD_HI = 10;
+{ const base = sigDisplayPose; sigDisplayPose = function (f) { const r = base.apply(this, arguments); try { if (!HF_HEAD || !r || f.y > 0 || !(f.state === 'stand' || f.state === 'crouch' || f.state === 'guard' || f.state === 'blockstun')) return r; const dir = (r.t || 0) + (r.c || 0) + (r.hd || 0), want = Math.max(HF_HEAD_LO, Math.min(HF_HEAD_HI, dir)); return want === dir ? r : { ...r, hd: (r.hd || 0) + (want - dir) }; } catch (e) { return r; } }; }
 
 </script>
     <script>
@@ -27465,7 +27472,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '全キャラ：しゃがみ中は、上段（頭）の技が頭の上を通り抜けて空振りするように。',
       '全キャラ：足を長くし、しゃがみを格闘ゲーム風の低い構えに（上体は起こし、顔は隠さず、足は伸ばさない）。',
       '全キャラ：ガードと構えで手が顔にかからないように。ガードの光も顔ではなく腕の位置に出る。',
-      '全キャラ：ガードの足を広げ、しゃがみは片ひざをつく構えに。',
+      '全キャラ：ガードの足を広げ、しゃがみは片ひざをつく構えに。立ち・しゃがみ・ガードで顔が常に相手のほうを向く。',
       'ホーヘン：ゴーレムの拳を、上段・下段それぞれの高さに合わせた。',
       'メイ：↓Kは床すれすれの足払いに。ウル：判定を上段・下段の高さに。',
       'メイ・アルドリック：武器の先が当たる高さ（頭・胴・足元）に合わせ、判定は描かれた武器に沿うように。',
