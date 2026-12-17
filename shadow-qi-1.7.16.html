@@ -20249,7 +20249,7 @@ Object.assign(POSES, {
 });
 const GRAB_DMG = 150; // a big throw: 15% of the HP (it is a high, it can be ducked or jumped, and it costs a punch's worth of risk)
 function specGrabAdd(key, P) { if (!SPEC[key]) return; // (P: a fighter's own poses for the rush, and the throw — aldric-style.js adds Aldric this way: he loads after this file)
-  const id = 'grab_' + key, row = { nm: 'Grab', hits: [{ l: 'Grab', h: 'high', su: 22, ac: 4, rc: 32, g: null, ht: 'hit:kd', a: [0, 74, 0, 100], dm: GRAB_DMG, tr: 230 }] };
+  const id = 'grab_' + key, row = { nm: 'Grab', hits: [{ l: 'Grab', h: 'high', su: 22, ac: 4, rc: 32, g: null, ht: 'hit:kd', a: [0, 74, 45, 106], dm: GRAB_DMG, tr: 230 }] };
   KSEQ[id] = specSeqDef(row, { go: 'dash', goPose: (P && P.reach) || 'grabReach', winds: [(P && P.reach) || 'grabReach'], poses: [(P && P.throw) || 'grabThrow'] }, { owner: key, grab: true, eff: 'kd' });
   SPEC[key].ids.add(id); SPEC[key].grab = id; }
 for (const key of ['ninja', 'brawler', 'staff', 'psychic']) specGrabAdd(key);
@@ -21040,7 +21040,7 @@ const JE_RANGE = Math.round(340 * 0.6); // (204: what his longest normal, Twin S
   const tk = specSeqDef({ nm: 'Pistol-Whip Charge', hits: [hit('Pistol Whip', 'mid', 15, 5, 34, -22, 'hit:launch', [25, 120, 55, 115], 60, { tr: 330 })] },
     { go: 'dash', goPose: 'jeRamSet', winds: ['jeRamSet'], poses: ['jeRam'], tackle: true }, { owner: 'gunman', tackle: true });
   tk.armor = [1, tk.hits[0].su - 1 + tk.hits[0].act]; KSEQ.jeTackle = tk; SPEC.gunman.ids.add('jeTackle'); SPEC.gunman.HT['Pistol Whip'] = 'mid';
-  const gr = specSeqDef({ nm: 'Grab', hits: [hit('Grab', 'high', 22, 4, 32, null, 'hit:kd', [0, 74, 0, 100], GRAB_DMG, { tr: 230 })] }, { go: 'dash', goPose: 'jeGrabReach', winds: ['jeGrabReach'], poses: ['jeGrabThrow'] }, { owner: 'gunman', grab: true, eff: 'kd' });
+  const gr = specSeqDef({ nm: 'Grab', hits: [hit('Grab', 'high', 22, 4, 32, null, 'hit:kd', [0, 74, 45, 106], GRAB_DMG, { tr: 230 })] }, { go: 'dash', goPose: 'jeGrabReach', winds: ['jeGrabReach'], poses: ['jeGrabThrow'] }, { owner: 'gunman', grab: true, eff: 'kd' });
   KSEQ.grab_gunman = gr; SPEC.gunman.ids.add('grab_gunman'); SPEC.gunman.grab = 'grab_gunman'; SPEC.gunman.HT.Grab = 'high';
   // Bullet Hail (Lv2): five shots fanned from the hip, then a heavy one; every shot lands on them from where he stands
   const BOX = [20, 520, 10, 180], hs = [hit('Hail Shot', 'mid', 20, 3, 0, null, null, BOX, 16)];
@@ -27164,6 +27164,52 @@ if (SAH_ON && typeof kuroSeq === 'function') {
 </script>
     <script>
 'use strict';
+/* ================= hit area = animation = declared height (1.7.16, owner) =================
+   Every ground blow has a declared height class (js/heights.js): 'high' = 上段 head, 'mid' = 上段 body, 'low' = 下段, 'ovh' = 中段.
+   This file makes the PICTURE and the BOX follow it, for every fighter:
+   - the hit box of a blow (the rectangle in mv.hitbox) is clamped into its band of the opponent's body (head / body / shins);
+   - the throwing limb (the forward-most hand or foot) is reached, by a two-bone IK on the pose, to a tip height of the band (head: face height,
+     body: chest, low: ankle), blended in through the start-up, held through the active frames and let go in the recovery;
+   - a 下段 blow is thrown from a crouch (`mv.crouch`, the same drawing and low hurt box as every ↓ + button blow);
+   - a grab reaches at chest height (body band).
+   Limb-following boxes (ninja, brawler, kappa, salary, mirai: lbHit) then sit on the limb; weapon / part boxes follow the weapon as drawn.
+   Not covered: overheads ('ovh'), air blows, supers, shots, parries, Uru and Hohen (their bodies are a mount / a golem). HF_ON = false to switch off. */
+let HF_IKON = true, HF_BOX = true, HF_CR = true; let HF_ON = true, HF_SKIP = new Set(['tamer', 'alchemist']), HF_BLEND_IN = 3, HF_OUT = 6;
+function hfZones(f) { const p = f.ch && POSES[f.ch.idle]; if (!p) return null; const J = solve(p), s = f.ch.scale || 1, hu = hipFor(p);
+  return { hip: s * (J.hip[1] + hu), sh: s * (J.sh[1] + hu), top: s * (J.head[1] + hu + SEG.HEAD + 2) }; }
+function hfClassOf(f, mv) { if (!mv || mv.super || mv.proj || mv.parry || mv.air || mv.kAir || mv.kAirTech || mv.tackle || mv.kTackle || mv.trap || mv.heal) return null;
+  if (mv.grab || mv.kGrab) return 'mid'; const c = typeof heightOfLabel === 'function' ? heightOfLabel(f.key, mv.label) : null; return c === 'high' || c === 'mid' || c === 'low' ? c : null; }
+function hfBand(c, z) { return c === 'high' ? { lo: z.sh - 6, hi: z.top + 8, tip: z.sh + 0.55 * (z.top - z.sh) } : c === 'mid' ? { lo: z.hip - 10, hi: z.sh + 6, tip: (z.hip + z.sh) / 2 + 4 } : { lo: 0, hi: z.hip * 0.75, tip: z.hip * 0.25 }; }
+function hfOpp(f) { const o = typeof other === 'function' ? other(f) : null; return o && o !== f ? o : null; }
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
+    try { if (HF_ON && f && mv && !HF_SKIP.has(f.key) && f.y <= 0 && f.ch) { const c = hfClassOf(f, mv), z = c && (hfZones(hfOpp(f) || f) || hfZones(f));
+        if (c && z) { mv.hfClass = c; const b = hfBand(c, z), s = f.ch.scale || 1;
+          if (HF_CR && c === 'low' && !mv.crouch && !mv.grab) mv.crouch = true; // (a 下段 blow is thrown from a crouch)
+          const op = hfOpp(f), onFeet = !op || (op.y <= 0 && ['stand', 'crouch', 'guard', 'block', 'walk', 'dash', 'attack', 'recover'].includes(op.state)); // (a juggled / knocked-down / stunned target is hit by the blow's own box)
+          if (HF_BOX && onFeet && Array.isArray(mv.hitbox) && mv.hitbox.length >= 4) { let [x0, x1, y0, y1] = mv.hitbox; const lo = b.lo / s, hi = b.hi / s;
+            if (y1 < lo || y0 > hi) { const h = Math.max(24, Math.min(y1 - y0, hi - lo)), m = (lo + hi) / 2; y0 = m - h / 2; y1 = m + h / 2; } else { y0 = Math.max(y0, lo); y1 = Math.min(y1, hi); if (y1 - y0 < 24) { const m = (y0 + y1) / 2; y0 = m - 12; y1 = m + 12; } }
+            mv.hitbox = [x0, x1, y0, y1]; } } } } catch (e) {}
+    return r; }; }
+// two-bone IK in pose space: angles (a: upper, b: lower; 0 = down, 90 = forward) that put the tip of a limb rooted at r at (tx, ty)
+function hfIK(r, L1, L2, tx, ty, cur) { let dx = tx - r[0], dy = ty - r[1], d = Math.hypot(dx, dy); const reach = (L1 + L2) * 0.985; if (d > reach) { dx *= reach / d; dy *= reach / d; d = reach; } if (d < Math.abs(L1 - L2) + 1) d = Math.abs(L1 - L2) + 1;
+  const base = Math.atan2(dx, -dy), ca = Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))), a = Math.acos(ca), best = [];
+  for (const sg of [1, -1]) { const u = base + sg * a, ex = Math.sin(u) * L1, ey = -Math.cos(u) * L1, v = Math.atan2(dx - ex, -(dy - ey)); best.push([u / RAD, v / RAD]); }
+  const diff = q => Math.abs(wrap180(q[0] - cur[0])) + Math.abs(wrap180(q[1] - cur[1])); return diff(best[0]) <= diff(best[1]) ? best[0] : best[1]; }
+{ const base = updatePose; updatePose = function (f) { base.apply(this, arguments);
+    try { const mv = f.state === 'attack' && f.move; if (!HF_ON || !HF_IKON || !mv || !mv.hfClass || !f.pose || f.y > 0 || HF_SKIP.has(f.key)) return;
+      const S = mv.startup || 0, A = mv.active || 1, mf = f.mf; let w = mf < S ? Math.min(1, Math.max(0, (mf - 1) / Math.max(1, S - HF_BLEND_IN))) : mf <= S + A ? 1 : Math.max(0, 1 - (mf - S - A) / HF_OUT); if (w <= 0.01) return; w = w * w * (3 - 2 * w);
+      const o = hfOpp(f), z = hfZones(o || f) || hfZones(f); if (!z) return; const b = hfBand(mv.hfClass, z), s = f.ch.scale || 1, p = { ...f.pose }, J = solve(p), hu = f.hipUp || 0;
+      const G = { a1: [J.s1, J.h1, SEG.UA, SEG.LA, 'za1'], a2: [J.s2, J.h2, SEG.UA, SEG.LA, 'za2'], l1: [J.p1, J.f1, SEG.TH, SEG.SH, 'zl1'], l2: [J.p2, J.f2, SEG.TH, SEG.SH, 'zl2'] };
+      if (!mv.hfG || mf < S - 2) { const J0 = solve(POSES[f.ch.idle]); const T0 = { a1: J0.h1, a2: J0.h2, l1: J0.f1, l2: J0.f2 }; let best = null; // (the throwing limb: the hand or foot that has moved furthest from the idle stance, the one reaching furthest forward on a tie)
+        for (const g of ['a1', 'a2', 'l1', 'l2']) { const t = G[g][1], sc = Math.hypot(t[0] - T0[g][0], t[1] - T0[g][1]) + 0.3 * t[0]; if (!best || sc > best.x) best = { g, x: sc }; } mv.hfG = best.g; }
+      const [root, tip, L1, L2, zk] = G[mv.hfG], zz = p[zk] || 0, k = zz ? Math.cos(zz * RAD) : 1, ty = (b.tip - f.y) / s - hu, g = mv.hfG;
+      const cur = [p[g + 'u'], p[g + 'l']], q = hfIK(root, L1 * k, L2 * k, tip[0], ty, cur);
+      p[g + 'u'] = cur[0] + wrap180(q[0] - cur[0]) * w; p[g + 'l'] = cur[1] + wrap180(q[1] - cur[1]) * w; f.pose = p;
+    } catch (e) {} }; }
+
+</script>
+    <script>
+'use strict';
 /* ================= Power-up length (1.7.16, owner: "at least 20 seconds, some 30") =================
    P + K (Kuro: Beast Chain, Tetsu, Mei, Lyra, Aldric, Kappa, Jesse, Tanaka, Hohen, Kagura, Mirai, Uru, Miles). The timer is f.kAwake (frames, 60 per second), set by
    specPowerOn / the awaken hit from SPEC_POWER[key].t. 20 s for the attacking power-ups, 30 s for the ones that change the whole fight (a field, the tide, a ward, the golem armour). */
@@ -27316,6 +27362,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '全キャラ：空中のLv2・Lv3スーパーが相手に向かって飛ぶように修正（これまで届かないものがあった）。',
       '全キャラ：Lv2・Lv3のスーパーの持続を約30F延長し、ヒット数を増やした（ダメージの合計はそのまま）。',
       'ミライ：空中キャッチは、しゃがんでいる相手には空振りするようにした。',
+      '全キャラ：上段（頭）は頭の高さ、上段（胴）は胴の高さ、下段は低い構えで、判定と腕・脚の位置をそろえた。つかみは胸の高さ。',
       'ミライ：スーパーの持続をさらに30F延長（Lv2は120F、Lv3は150F）。ガジェットとドローンの届く距離を見た目と当たり判定でそろえた。',
       'ミライ：空中Lv2を作り直し。相手をキャッチして持ち上げ、ドローン3機で連続攻撃、隕石ダイブ、着地ビームの11ヒット。',
       'ミライ：Lv2を作り直し。ジェットで浮いてドローン掃射とガジェット投げ3回、最後は真っすぐ飛ぶレーザービーム。空中Lv2も同じ流れ。',

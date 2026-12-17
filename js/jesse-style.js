@@ -252,7 +252,7 @@ const JE_RANGE = Math.round(340 * 0.6); // (204: what his longest normal, Twin S
   const tk = specSeqDef({ nm: 'Pistol-Whip Charge', hits: [hit('Pistol Whip', 'mid', 15, 5, 34, -22, 'hit:launch', [25, 120, 55, 115], 60, { tr: 330 })] },
     { go: 'dash', goPose: 'jeRamSet', winds: ['jeRamSet'], poses: ['jeRam'], tackle: true }, { owner: 'gunman', tackle: true });
   tk.armor = [1, tk.hits[0].su - 1 + tk.hits[0].act]; KSEQ.jeTackle = tk; SPEC.gunman.ids.add('jeTackle'); SPEC.gunman.HT['Pistol Whip'] = 'mid';
-  const gr = specSeqDef({ nm: 'Grab', hits: [hit('Grab', 'high', 22, 4, 32, null, 'hit:kd', [0, 74, 0, 100], GRAB_DMG, { tr: 230 })] }, { go: 'dash', goPose: 'jeGrabReach', winds: ['jeGrabReach'], poses: ['jeGrabThrow'] }, { owner: 'gunman', grab: true, eff: 'kd' });
+  const gr = specSeqDef({ nm: 'Grab', hits: [hit('Grab', 'high', 22, 4, 32, null, 'hit:kd', [0, 74, 45, 106], GRAB_DMG, { tr: 230 })] }, { go: 'dash', goPose: 'jeGrabReach', winds: ['jeGrabReach'], poses: ['jeGrabThrow'] }, { owner: 'gunman', grab: true, eff: 'kd' });
   KSEQ.grab_gunman = gr; SPEC.gunman.ids.add('grab_gunman'); SPEC.gunman.grab = 'grab_gunman'; SPEC.gunman.HT.Grab = 'high';
   // Bullet Hail (Lv2): five shots fanned from the hip, then a heavy one; every shot lands on them from where he stands
   const BOX = [20, 520, 10, 180], hs = [hit('Hail Shot', 'mid', 20, 3, 0, null, null, BOX, 16)];
