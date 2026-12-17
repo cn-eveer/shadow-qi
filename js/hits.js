@@ -828,7 +828,7 @@ function checkHits(a, o) {
     return;
   }
   const hu = hurtbox(o, !!mv.juggle, !!mv.low);
-  if (lbHitEligible(a, mv) && !(o.state === 'knock' || (o.y > 12 && !(a.y > 12 && mv.kAirTech)))) { boxes = lbHit(a); hb = lbUnion(boxes); mv.dbgBox = hb; mv.dbgParts = boxes; } // (the boxes along the limb that throws the blow — against a body on the ground; a juggle in the air keeps the blow's own box)
+  if (lbHitEligible(a, mv) && !(o.state === 'knock' || (o.y > 12 && !(a.y > 12 && mv.kAirTech)))) { boxes = lbHit(a); if (typeof hfClipLimb === 'function') boxes = hfClipLimb(a, mv, boxes, o); hb = lbUnion(boxes); mv.dbgBox = hb; mv.dbgParts = boxes; } // (the boxes along the limb that throws the blow — against a body on the ground; a juggle in the air keeps the blow's own box)
   const grabbing = !!(mv.grab || mv.kGrab || mv.super || a.key === 'staff' || a.key === 'paladin'); // (a grab, a super and a swing of Mei's staff or Aldric's sword are special cases: a grab takes hold of the whole body, a super and a long weapon sweep cover an area — all are tested against the body's whole box, not the thin boxes of its parts)
   const touch = hu && (grabbing ? ((boxes ? boxes.find(b => overlap0(b, hu)) : overlap0(hb, hu) && hb)) : lbOn(o) ? lbTouch(boxes || [hb], hu) : (boxes ? boxes.find(b => overlap(b, hu)) : overlap(hb, hu) && hb)); // (Mei's staff: only the stick itself connects)
   if (!touch) {

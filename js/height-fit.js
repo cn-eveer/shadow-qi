@@ -59,3 +59,17 @@ function hfWeaponPose(f, mv, p0) {
         const fix = b => { if (!b) return b; let y0 = Math.max(b.y0, lo), y1 = Math.min(b.y1, hi); if (mv.hfClass === 'high' && y1 < z.sh + 10) y1 = z.sh + 10; if (y1 - y0 < 14) { if (mv.hfClass === 'low') { y0 = 0; y1 = Math.max(14, Math.min(b.y1, hi)); } else y1 = y0 + 14; } return { ...b, y0, y1 }; };
         const h2 = fix(r[0]), b2 = r[1] ? r[1].map(fix) : r[1]; return [h2, b2]; } } catch (e) {}
     return r; }; }
+
+// Kuro (1.7.16, owner: 'the hit area is not on the head / body / legs it says'): the limb-chain boxes (lbHit) run from the shoulder or hip to the
+// fist or foot, so a blow tagged head still covered the chest. Clip each part into the band of its class; keep the originals if nothing is left.
+const HF_CLIP_KEYS = new Set(['ninja']);
+function hfClipLimb(a, mv, boxes, o) {
+  try {
+    if (!HF_ON || !HF_BOX || !boxes || !HF_CLIP_KEYS.has(a.key) || !mv || !mv.hfClass || !mv.normal && !mv.inString) return boxes;
+    const z = hfZones(o || a); let lo = -1e9, hi = 1e9;
+    if (mv.hfClass === 'low') hi = z.hip * 0.8; else if (mv.hfClass === 'mid') { lo = z.hip * 0.9; hi = z.sh + 5; } else if (mv.hfClass === 'high') lo = z.sh - 9;
+    const out = []; for (const b of boxes) { const y0 = Math.max(b.y0, lo), y1 = Math.min(b.y1, hi); if (y1 - y0 >= 8) out.push({ ...b, y0, y1 }); }
+    return out.length ? out : boxes;
+  } catch (e) { return boxes; }
+}
+if (typeof SPEC !== 'undefined' && SPEC.ninja && SPEC.ninja.HT) Object.assign(SPEC.ninja.HT, { 'Rat Jab': 'mid', 'Boar Stomp Kick': 'mid', 'Horse Hoof Kick': 'mid' }); // Kuro U / J / K land on the body (chest / hip height), I and ↓I stay head blows
