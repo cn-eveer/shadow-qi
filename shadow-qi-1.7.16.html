@@ -27138,6 +27138,30 @@ function mrsLv2(f, o) { const mv = f.move, H = mv.kHits; if (!H) return; mv.manu
 
 </script>
     <script>
+/* Air supers close in on the opponent (1.7.16, owner: 'some air Lv2/Lv3 supers do not go toward the opponent').
+   Most air supers only hovered or dived 4 px/F, so from a normal gap they whiffed. Every air super (id ends in 'Air', super, not Mirai: her
+   own script `mirai-supers.js` does it) now flies toward the opponent at up to SAH_V px/F until SAH_GAP px short of them, through its first
+   SAH_UNTIL frames after the start (kept up between hits). Fixed range: it never goes further than SAH_MAX px from where it started. */
+const SAH_ON = true, SAH_V = 14, SAH_GAP = 100, SAH_MAX = 330, SAH_H = 30;
+if (SAH_ON && typeof kuroSeq === 'function') {
+  const base = kuroSeq;
+  kuroSeq = function (id, f) {
+    const mv = base.apply(this, arguments);
+    if (!mv || !f || !mv.super || !/Air$/.test(String(id)) || f.key === 'mirai' || mv.sahDone) return mv;
+    mv.sahDone = true; const of = mv.onFrame, last = () => (mv.kHits && mv.kHits.length ? mv.kHits[mv.kHits.length - 1].su : 0);
+    mv.onFrame = (f2, o2, mf) => {
+      if (of) of(f2, o2, mf);
+      if (f2.sahX0 == null || mf <= 1) f2.sahX0 = f2.x;
+      const dir = Math.sign(o2.x - f2.x) || f2.facing, gap = Math.abs(o2.x - f2.x);
+      if (mf >= 2 && mf < last() - 2 && gap > SAH_GAP && Math.abs(f2.x - f2.sahX0) < SAH_MAX) f2.x = clamp(f2.x + dir * Math.min(SAH_V, gap - SAH_GAP), WALL_L, WALL_R);
+      if (mf >= 2 && mf < last() - 2 && o2.y <= 12 && f2.y > SAH_H) f2.y = Math.max(SAH_H, f2.y - 12); // (a hovering super comes down to body height, the boxes are relative to her feet)
+    };
+    return mv;
+  };
+}
+
+</script>
+    <script>
 'use strict';
 /* ================= Power-up length (1.7.16, owner: "at least 20 seconds, some 30") =================
    P + K (Kuro: Beast Chain, Tetsu, Mei, Lyra, Aldric, Kappa, Jesse, Tanaka, Hohen, Kagura, Mirai, Uru, Miles). The timer is f.kAwake (frames, 60 per second), set by
@@ -27288,6 +27312,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '全キャラ：空振り時も技が最後まで再生される（テツの突進・クロの犬牙が途中で終わる不具合）。ダッシュとジャンプの速度を全員同じに（クロの→→と同じ）。',
       'ミライ：空中→ → + Iを「空中キャッチ」に変更（相手を空へ運んでジャグル開始、アーマーなし、地上の相手にも届く）。',
       'ミライ：Lv2の持続を90F、Lv3の持続を120Fに延長（地上・空中とも）。空中で→ → + パンチ+キックを押すと空中キャッチが出てしまう不具合を修正。',
+      '全キャラ：空中のLv2・Lv3スーパーが相手に向かって飛ぶように修正（これまで届かないものがあった）。',
       '全キャラ：Lv2・Lv3のスーパーの持続を約30F延長し、ヒット数を増やした（ダメージの合計はそのまま）。',
       'ミライ：スーパーの持続をさらに30F延長（Lv2は120F、Lv3は150F）。ガジェットとドローンの届く距離を見た目と当たり判定でそろえた。',
       'ミライ：空中Lv2を作り直し。相手をキャッチして持ち上げ、ドローン3機で連続攻撃、隕石ダイブ、着地ビームの11ヒット。',
