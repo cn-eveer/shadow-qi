@@ -814,6 +814,7 @@ function checkHits(a, o) {
   const multi = mv.multi || 1;
   if (a.hitCount >= multi) return;
   if (a.hitCount > 0 && a.mf - a.lastHitMf < (mv.interval || 99)) return;
+  if (typeof HB_TIGHT !== 'undefined' && HB_TIGHT && a.key === 'ninja' && mv.label === 'Rabbit Moon Leap') Object.assign(mv, { limbJoint: 'f1', sweepBox: true, limbReach: 18, limbBack: 18, limbUp: 18, limbDown: 18 }); // (the box hugs the drawn foot: height-fit.js HB_TIGHT)
   let hb = mv.kunaiBox ? kunaiBox(a) : mv.limbJoint ? limbBox(a, mv) : boxOf(a, meleeBox(a, mv.hitbox));
   let boxes = null;
   if (a.key === 'staff' && !isSpec(a) && a.pose && mv.spinStaff && mv.limbJoint) { boxes = staffBoxes(a, mv).concat([hb]); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (a kick with the staff twirling: both the foot and the staff hit)
@@ -829,6 +830,7 @@ function checkHits(a, o) {
   if (mv.iai || mv.sweepBox) hb = iaiSweepBox(a, mv, hb); // a tight box on the limb itself, swept along its own path so a fast or diagonal motion can't tunnel past someone between two frames (mv.sweepBox: any other move whose tracked limb moves fast enough to need the same thing — Vanish Drop Kick's diagonal arc, say)
   if (floodOwner(a) && !game.flood.tide) hb = { ...hb, x0: -200, x1: W + 200 }; // the flood carries the kappa's every blow: it reaches them anywhere on the stage // Mei: the staff hits along its front half, out to the tip — not at her fists
   [hb, boxes] = hbAdjust(a, mv, hb, boxes);
+  if (typeof HB_TIGHT !== 'undefined' && HB_TIGHT && a.key === 'miles' && !mv.super && /^(Cutting Line|Straight Line|Charge Dash|Vertical Liner|Low Pass)$/.test(mv.label || '') && typeof lbBody === 'function') { const P = (lbBody(a) || []).map(b => ({ x0: b.x0 - 6, x1: b.x1 + 6, y0: Math.max(0, b.y0 - 6), y1: b.y1 + 6 })); if (P.length) { boxes = P; hb = P.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } } // (Miles's body dashes: he is the blow, so the box is his drawn body, not a big rectangle)
   if (mv.kGrab) { const gd = a.facing > 0 ? 1 : -1, raw = boxOf(a, meleeBox(a, mv.hitbox)), need = Math.max(gd > 0 ? raw.x1 - a.x : a.x - raw.x0, typeof lbContact === 'function' ? lbContact(a) : 0); hb = gd > 0 ? { ...raw, x1: a.x + need } : { ...raw, x0: a.x - need }; boxes = null; } // (the grab, U + I: its own box in front of the body, reaching at least to a body it is touching — never the arms of the pose that heaves them over, which point up and back)
   if (mv.tcCut && TC_FIX) { mv.dbgBoxMf = null; return; } // (Tetsu's 24F cap closed the window: no box is shown or tested any more)
   mv.dbgBox = hb; mv.dbgParts = boxes; mv.dbgBoxMf = a.mf; // training's H overlay reads this back, so it draws exactly the box just computed here — never a separate, possibly stale recomputation (iaiSweepBox in particular keeps its own frame-to-frame state, which a second call would corrupt)

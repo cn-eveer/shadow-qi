@@ -2576,7 +2576,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Garu: Low Dash Bite<small>Low. 4 hits. 17F · −11 guarded · +1 on hit.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Garu: Sabre Pounce<small>High. 5 hits. 26F · −33 guarded · launches.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Don: Wall Counter<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is 4 hits. 59F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Sora: Sky Talon<span class="tg aa">Anti-air</span><small>Mid. 2 hits. 17F · −23 guarded · launches · 56F if it misses. Sora rises from behind and strikes up and forward; armor against jump attacks and overheads.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Sora: Sky Talon<span class="tg aa">Anti-air</span><small>High (head): a crouch ducks it. 2 hits. 17F · −23 guarded · launches · 56F if it misses. Sora rises from behind and strikes up and forward; armor against jump attacks and overheads.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Don: Stomp<small>High. 3 hits. 17F · −19 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Sora: Eagle Drop<small>Mid. 5 hits. 22F · −27 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Hawk Dive<small>Mid. 2 hits. 11F · -12 guarded · knockdown.</small></td><td class="cmd">(air) → → + I</td></tr>
@@ -2619,7 +2619,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ガル：低い突進噛み<small>下段。4ヒット。発生16F · ガード時−11 · +1（ヒット時）。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>ガル：剣歯虎の飛びかかり<small>上段。5ヒット。発生26F · ガード時−33 · 打ち上げ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ドン：壁の返し<small>6F目から24F間の当て身（発生6F）。返しは4ヒット。何も取れなければ全体で59F。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>ソラ：天空の爪<span class="tg aa">対空</span><small>上段。2ヒット。発生14F · ガード時−23 · 打ち上げ · 空振り56F。ソラが後ろから舞い上がり、斜め上へ爪を振る。ジャンプ攻撃・中段にアーマー。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>ソラ：天空の爪<span class="tg aa">対空</span><small>上段（頭）：しゃがみでかわせる。2ヒット。発生14F · ガード時−23 · 打ち上げ · 空振り56F。ソラが後ろから舞い上がり、斜め上へ爪を振る。ジャンプ攻撃・中段にアーマー。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>ドン：踏みつけ<small>上段。3ヒット。発生25F · ガード時−19 · ダウン。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>ソラ：大鷲の急落下<small>中段。5ヒット。発生22F · ガード時−27 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>鷲の急降下<small>中段。2ヒット。発生11F · ガード時-12 · ダウン。</small></td><td class="cmd">→ → + I（空中）</td></tr>
@@ -8125,6 +8125,7 @@ function checkHits(a, o) {
   const multi = mv.multi || 1;
   if (a.hitCount >= multi) return;
   if (a.hitCount > 0 && a.mf - a.lastHitMf < (mv.interval || 99)) return;
+  if (typeof HB_TIGHT !== 'undefined' && HB_TIGHT && a.key === 'ninja' && mv.label === 'Rabbit Moon Leap') Object.assign(mv, { limbJoint: 'f1', sweepBox: true, limbReach: 18, limbBack: 18, limbUp: 18, limbDown: 18 }); // (the box hugs the drawn foot: height-fit.js HB_TIGHT)
   let hb = mv.kunaiBox ? kunaiBox(a) : mv.limbJoint ? limbBox(a, mv) : boxOf(a, meleeBox(a, mv.hitbox));
   let boxes = null;
   if (a.key === 'staff' && !isSpec(a) && a.pose && mv.spinStaff && mv.limbJoint) { boxes = staffBoxes(a, mv).concat([hb]); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (a kick with the staff twirling: both the foot and the staff hit)
@@ -8140,6 +8141,7 @@ function checkHits(a, o) {
   if (mv.iai || mv.sweepBox) hb = iaiSweepBox(a, mv, hb); // a tight box on the limb itself, swept along its own path so a fast or diagonal motion can't tunnel past someone between two frames (mv.sweepBox: any other move whose tracked limb moves fast enough to need the same thing — Vanish Drop Kick's diagonal arc, say)
   if (floodOwner(a) && !game.flood.tide) hb = { ...hb, x0: -200, x1: W + 200 }; // the flood carries the kappa's every blow: it reaches them anywhere on the stage // Mei: the staff hits along its front half, out to the tip — not at her fists
   [hb, boxes] = hbAdjust(a, mv, hb, boxes);
+  if (typeof HB_TIGHT !== 'undefined' && HB_TIGHT && a.key === 'miles' && !mv.super && /^(Cutting Line|Straight Line|Charge Dash|Vertical Liner|Low Pass)$/.test(mv.label || '') && typeof lbBody === 'function') { const P = (lbBody(a) || []).map(b => ({ x0: b.x0 - 6, x1: b.x1 + 6, y0: Math.max(0, b.y0 - 6), y1: b.y1 + 6 })); if (P.length) { boxes = P; hb = P.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } } // (Miles's body dashes: he is the blow, so the box is his drawn body, not a big rectangle)
   if (mv.kGrab) { const gd = a.facing > 0 ? 1 : -1, raw = boxOf(a, meleeBox(a, mv.hitbox)), need = Math.max(gd > 0 ? raw.x1 - a.x : a.x - raw.x0, typeof lbContact === 'function' ? lbContact(a) : 0); hb = gd > 0 ? { ...raw, x1: a.x + need } : { ...raw, x0: a.x - need }; boxes = null; } // (the grab, U + I: its own box in front of the body, reaching at least to a body it is touching — never the arms of the pose that heaves them over, which point up and back)
   if (mv.tcCut && TC_FIX) { mv.dbgBoxMf = null; return; } // (Tetsu's 24F cap closed the window: no box is shown or tested any more)
   mv.dbgBox = hb; mv.dbgParts = boxes; mv.dbgBoxMf = a.mf; // training's H overlay reads this back, so it draws exactly the box just computed here — never a separate, possibly stale recomputation (iaiSweepBox in particular keeps its own frame-to-frame state, which a second call would corrupt)
@@ -18370,7 +18372,9 @@ function urTiger(f, mode, k, d) { // where Garu is (and so where his blow lands)
   if (opp) { const mx = (Math.abs(opp.x - f.x) - 24 + 14) / 0.84 - 102; x = Math.min(x, Math.max(T.x0, mx)); }
   const front = (x + 102) * 0.84; return { x, q, box: [Math.round(front - T.w), Math.round(front + 4), T.y[0], T.y[1]] }; }
 /* ---- hit boxes that follow what is drawn: each blow's box covers only the part that strikes — the spear's leaf, Don's tusks/trunk/brow, Sora's body, Garu's body (x: forward px from the fighter, y: px over his feet) ---- */
-function urWho(label, mv) { const lb = label || ''; if (/Garu:|Claw|Bite|Pounce/.test(lb)) return 'tiger'; if (/Don:|Gore|Tusk|Uppercut|Charge|Stomp|Sweep|Tackle|Counter/.test(lb)) return 'don'; if (/Sora:|Eagle|Hawk|Spin|Drop|Plunge|Stoop|Talon/.test(lb)) return 'sora'; return 'boy'; }
+const UR_AIR_BOY = true;     // the boy's own air spear blows (Air Sweep, Plunging Thrust) are boxed on his spear, not on Don / Sora
+const UR_TALON_BODY = true;  // Sky Talon: box = Sora + the nearest drawn trail ghost, not a column down to the floor
+function urWho(label, mv) { const lb = label || ''; if (UR_AIR_BOY && /^(Air |Plunging)/.test(lb)) return 'boy'; if (/Garu:|Claw|Bite|Pounce/.test(lb)) return 'tiger'; if (/Don:|Gore|Tusk|Uppercut|Charge|Stomp|Sweep|Tackle|Counter/.test(lb)) return 'don'; if (/Sora:|Eagle|Hawk|Spin|Drop|Plunge|Stoop|Talon/.test(lb)) return 'sora'; return 'boy'; }
 function urSpearBox(f, label) { const p = f.pose; if (!p) return null; const J = solve(p), s = f.ch.scale || 0.84, ride = f.y > 6 ? 0 : Math.max(0, 1 - f.y / 30) * 54, hu = f.hipUp != null ? f.hipUp : hipFor(p);
   let d = unit2(J.h2, J.h1); if (Math.hypot(J.h1[0] - J.h2[0], J.h1[1] - J.h2[1]) < 6) d = [1, 0]; if (typeof p.sp === 'number') { const a = p.sp * Math.PI / 180; d = [Math.cos(a), Math.sin(a)]; }
   const ahead = 74 + (typeof p.sp === 'number' ? (p.sl || 0) : 0), tip = [J.h1[0] + d[0] * ahead, J.h1[1] + d[1] * ahead], tp = [tip[0] + d[0] * (f.kAwake > 0 ? 38 : 26), tip[1] + d[1] * (f.kAwake > 0 ? 38 : 26)], bk = [tip[0] - d[0] * 30, tip[1] - d[1] * 30], nn = [-d[1], d[0]], bd = [J.h2[0] - d[0] * (52 - (typeof p.sp === 'number' ? (p.sl || 0) : 0)), J.h2[1] - d[1] * (52 - (typeof p.sp === 'number' ? (p.sl || 0) : 0))], butt = /Butt|Shin/.test(label || '');   // (the stone leaf strikes; a butt jab strikes with the other end)
@@ -18385,7 +18389,7 @@ function urDonBox(f, S, label) { const s = f.ch.scale || 0.84, lb = label || '',
   const pts = [...urBez([106, 82], [138 + sw * 22, 40], [180 + sw * 34, 46], [186 + sw * 34, 98 - sw * 8], 10), ...urBez([112, 96], [134, 74], [126 + sw * 10, 36], [138 + sw * 14, 14], 6), [128, 70], [124, 118], [112, 150]].map(q => { const t = T(q[0], q[1]); return W(t[0], t[1]); });
   return [Math.round(Math.min(...pts.map(q => q[0])) - 4), Math.round(Math.max(...pts.map(q => q[0])) + 6), Math.max(0, Math.round(Math.min(...pts.map(q => q[1])) - 4)), Math.round(Math.max(...pts.map(q => q[1])) + 4)]; }
 function urSoraBox(f, S) { const s = f.ch.scale || 0.84, id = S ? S.id : '', lb = S && S.mv ? S.mv.label || '' : '', k = S ? Math.min(1, S.k) : 1, d = S ? S.d : 1, q = urEase(k), EX = urEagleX(f), hu = f.hipUp != null ? f.hipUp : 56; let x, y; // (x, y: where Sora is: forward px, px over the feet)
-  if (id === 'urTalon') { const e = d > 0 ? Math.min(30, d * 4) : 0; x = (-90 + q * 230 + e) * s; y = (30 + q * 190 + e) * s; const bx = Math.round(x - 44), by = Math.max(0, Math.round(y - 150)); return [bx, Math.round(x + 46), by, Math.round(y + 32)]; }   // (the talon's rising trail: from low behind to Sora)
+  if (id === 'urTalon') { const e = d > 0 ? Math.min(30, d * 4) : 0; x = (-90 + q * 230 + e) * s; y = (30 + q * 190 + e) * s; if (UR_TALON_BODY) { const q1 = Math.max(0, q - 0.12), x1 = (-90 + q1 * 230 + e) * s, y1 = (30 + q1 * 190 + e) * s; return [Math.round(Math.min(x, x1) - 36), Math.round(x + 46), Math.max(0, Math.round(Math.min(y, y1) - 32)), Math.round(y + 32)]; } const bx = Math.round(x - 44), by = Math.max(0, Math.round(y - 150)); return [bx, Math.round(x + 46), by, Math.round(y + 32)]; }   // (the talon's rising trail: from low behind to Sora)
   if (id === 'urDrop') { x = 40 + q * (EX - 40); y = 430 - q * 300 + (d > 0 ? Math.min(40, d * 5) : 0); y *= s; x *= s; }
   else if (id === 'urHawk') { x = (50 + q * (EX - 50)) * s; y = s * (hu + 40 - q * 90); }
   else if (id === 'urSpin') { const a = k * 5.2; x = (Math.cos(a) * 70 + 30) * s; y = s * (hu + 40 + Math.sin(a) * 34); }
@@ -27419,12 +27423,19 @@ let HF_HEAD = true, HF_HEAD_LO = 0, HF_HEAD_HI = 10;
 
 const MEI_AIR_STAFF_BOX = true;
 // (1.7.16, owner 'hit box = drawing'): two blows drawn at body height were tabled as head blows, so their (now honest) boxes hit a crouching target: tabled as 上段（胴）
-if (typeof HEIGHTS !== 'undefined') { if (HEIGHTS.kagu) HEIGHTS.kagu['Fifth Form: Fire Pillar'] = 'mid'; if (HEIGHTS.tamer) HEIGHTS.tamer['Don: Tusk Uppercut'] = 'mid'; }
+if (typeof HEIGHTS !== 'undefined') { if (HEIGHTS.kagu) HEIGHTS.kagu['Fifth Form: Fire Pillar'] = 'mid'; if (HEIGHTS.tamer) HEIGHTS.tamer['Don: Tusk Uppercut'] = 'mid'; if (HEIGHTS.tamer && UR_TALON_BODY) HEIGHTS.tamer['Sora: Sky Talon'] = 'high'; }
 // (1.7.16, owner 'hit box = drawing, every fighter'): Miles's kicks (normals, string steps, air normals) are boxed along the drawn leg like Kuro's / Tetsu's,
 // not by the page's rectangles (Rising Heel's box sat above his head while the heel stayed at his knee); his dash techniques keep their body boxes.
 const ML_LIMB_BOX = true;
 if (ML_LIMB_BOX && typeof LB_HIT !== 'undefined' && typeof lbHitEligible === 'function') { LB_HIT.add('miles');
   const base = lbHitEligible; lbHitEligible = function (a, mv) { if (a && a.key === 'miles' && mv && !(mv.normal || mv.inString || (mv.air && !mv.kAirTech && !mv.super))) return false; return base.apply(this, arguments); }; }
+// Hit boxes on the drawn limb / blade (1.7.16, owner: 'fix the rest'): Kuro's Rabbit Moon Leap box hugs the kicking foot (it ran 55 px ahead of it,
+// into empty air); Aldric's Crusader Leap hits with the sword in front of him and the impact at his feet, not with a box over his whole body and behind him.
+const HB_TIGHT = true;
+if (HB_TIGHT) { const base = startMove; startMove = function (f) { const r = base.apply(this, arguments); const m = f && f.move;
+  if (m && f.key === 'ninja' && m.label === 'Rabbit Moon Leap' && m.limbJoint) { m.limbReach = 18; m.limbBack = 18; m.limbUp = 18; m.limbDown = 18; }
+  if (m && f.key === 'paladin' && m.label === 'Crusader Leap') { const B = [10, 165, 0, 110]; if (m.kHits) m.kHits.forEach(h => { if (h.a) h.a = B.slice(); }); if (m.hitbox) m.hitbox = B.slice(); }
+  return r; }; }
 
 </script>
     <script>
@@ -27598,7 +27609,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'メイ：空中U・J・Iの当たり判定を、棒に沿った形に修正。',
       'メイ：←←＋Jの後ろ棒高跳びを高速化（18Fで命中）。↓Jの構えを自然な姿勢に。',
       'メイ：↓ + J を足払い（ダウンを奪う）に、↓ + K を長足払い（遠くまで届くが出が遅くスキが大きい、当ててもダウンさせて少し不利）に変更。',
-      'カグラ・アルドリック・ウル・マイルズ：当たり判定を見た目（刀・剣・脚・動物）に合わせて修正。',
+      'カグラ・アルドリック・ウル・マイルズ・クロ：当たり判定を見た目（刀・剣・脚・動物・体）に合わせて修正。',
       'ホーヘン：ゴーレムの拳を、上段・下段それぞれの高さに合わせた。',
       'メイ：↓Kは床すれすれの足払いに。ウル：判定を上段・下段の高さに。',
       'メイ・アルドリック：武器の先が当たる高さ（頭・胴・足元）に合わせ、判定は描かれた武器に沿うように。',

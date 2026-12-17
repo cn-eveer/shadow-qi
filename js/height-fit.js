@@ -168,9 +168,16 @@ let HF_HEAD = true, HF_HEAD_LO = 0, HF_HEAD_HI = 10;
 
 const MEI_AIR_STAFF_BOX = true;
 // (1.7.16, owner 'hit box = drawing'): two blows drawn at body height were tabled as head blows, so their (now honest) boxes hit a crouching target: tabled as 上段（胴）
-if (typeof HEIGHTS !== 'undefined') { if (HEIGHTS.kagu) HEIGHTS.kagu['Fifth Form: Fire Pillar'] = 'mid'; if (HEIGHTS.tamer) HEIGHTS.tamer['Don: Tusk Uppercut'] = 'mid'; }
+if (typeof HEIGHTS !== 'undefined') { if (HEIGHTS.kagu) HEIGHTS.kagu['Fifth Form: Fire Pillar'] = 'mid'; if (HEIGHTS.tamer) HEIGHTS.tamer['Don: Tusk Uppercut'] = 'mid'; if (HEIGHTS.tamer && UR_TALON_BODY) HEIGHTS.tamer['Sora: Sky Talon'] = 'high'; }
 // (1.7.16, owner 'hit box = drawing, every fighter'): Miles's kicks (normals, string steps, air normals) are boxed along the drawn leg like Kuro's / Tetsu's,
 // not by the page's rectangles (Rising Heel's box sat above his head while the heel stayed at his knee); his dash techniques keep their body boxes.
 const ML_LIMB_BOX = true;
 if (ML_LIMB_BOX && typeof LB_HIT !== 'undefined' && typeof lbHitEligible === 'function') { LB_HIT.add('miles');
   const base = lbHitEligible; lbHitEligible = function (a, mv) { if (a && a.key === 'miles' && mv && !(mv.normal || mv.inString || (mv.air && !mv.kAirTech && !mv.super))) return false; return base.apply(this, arguments); }; }
+// Hit boxes on the drawn limb / blade (1.7.16, owner: 'fix the rest'): Kuro's Rabbit Moon Leap box hugs the kicking foot (it ran 55 px ahead of it,
+// into empty air); Aldric's Crusader Leap hits with the sword in front of him and the impact at his feet, not with a box over his whole body and behind him.
+const HB_TIGHT = true;
+if (HB_TIGHT) { const base = startMove; startMove = function (f) { const r = base.apply(this, arguments); const m = f && f.move;
+  if (m && f.key === 'ninja' && m.label === 'Rabbit Moon Leap' && m.limbJoint) { m.limbReach = 18; m.limbBack = 18; m.limbUp = 18; m.limbDown = 18; }
+  if (m && f.key === 'paladin' && m.label === 'Crusader Leap') { const B = [10, 165, 0, 110]; if (m.kHits) m.kHits.forEach(h => { if (h.a) h.a = B.slice(); }); if (m.hitbox) m.hitbox = B.slice(); }
+  return r; }; }
