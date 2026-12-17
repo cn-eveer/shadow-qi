@@ -5,6 +5,12 @@
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.16', date: '2026-12-16', notes: [
+    { g: 'ホーエン', items: [
+      'ゴーレムの攻撃がボタンを押した瞬間に動き出し、表示どおりのフレームで当たる（以前は最大17フレーム遅れていた）。',
+    ] },
+    { g: 'ライラ', items: [
+      '流れ星（→→+I）とサイキックリフト（→→+J）が表示どおりのフレームで当たる。',
+    ] },
     { g: 'ウル', items: [
       '緑の追加体力をなくした。',
       '下段はガードできないが、ダメージだけでのけぞり・浮き・ダウンはしない。',

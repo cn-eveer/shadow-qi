@@ -4947,7 +4947,7 @@ function specialMoveBase(id) {
     case 'crushFist': return { id, label: 'Falling Star', startup: 24, active: 4, recovery: 12, wind: 'psyRaise', pose: 'psyDown', proj: 'crush', limit: 1,
       onFrame(f, o, mf) { if (mf === 6) spawnCrush(f, o, false); } };
     case 'psyLift': return { id, label: 'Psychic Lift', startup: 20, active: 4, recovery: 14, wind: 'psyW', pose: 'psyUp', proj: 'lift', limit: 1,
-      onFrame(f, o, mf) { if (mf === 4) spawnLift(f, o, false); } };
+      onFrame(f, o, mf) { if (mf === 3) spawnLift(f, o, false); } }; // (1.7.16: one frame sooner, so the ring hits on the readout's start-up)
     case 'forceWave': return { id, label: 'Spirit Fist', startup: 10, active: 9, recovery: 18, wind: 'psyW', pose: 'psyPush', giantFist: [135, 105, 1.15],
       hitbox: [30,175,30,170], multi: 3, interval: 3, dmg: 18, lastDmg: 30, stun: 18, bstun: 10, push: 2, lastPush: 12, kd: true, kdVx: 10, kdVy: 6, type: 'mid', hitstop: 5, chip: true, gdrain: 8,
       onFrame(f, o, mf) { if (mf === 10) sfx('palm');
@@ -8339,11 +8339,12 @@ function drawMeteor(p) { // Falling Star in a combo: a blazing meteor with a fie
     ctx.restore();
 }
 const LY_RAY_END = 400, LY_FIST_TO = 250, LY_CRUSH_X = 300; // Spirit Fist flies out to a fixed spot; Falling Star drops at a fixed spot (both: farthest hit = K's 400)
+const LY_CRUSH_HOLD = 3; // (was 10: the star landed 7 frames after the readout's start-up)
 function spawnCrush(f, o, juggle) { // a giant fist forms above them, then comes down
   const tx = juggle ? o.x : clamp(f.x + f.facing * LY_CRUSH_X, WALL_L, WALL_R); // (no homing: out of a juggle the fist drops at a fixed spot)
   const y = juggle ? Math.min(290, o.y + 160) : 280, x = juggle ? clamp(tx - f.facing * 150, 20, W - 20) : tx;
   if (juggle) parts.push({ type: 'skycircle', x, y: GROUND - y, r: 70, life: 14, max: 14 }); // in a combo: the meteor comes out of a magic circle
-  projs.push({ id: ++serial, type: 'crush', owner: f, x, tx, y, vx: 0, vy: 0, r: 34, t: 0, hold: juggle ? 4 : 10, /* (on its own: it hangs a moment, then drops) */ juggle, life: 60, dir: f.facing, trail: [],
+  projs.push({ id: ++serial, type: 'crush', owner: f, x, tx, y, vx: 0, vy: 0, r: 34, t: 0, hold: juggle ? 4 : LY_CRUSH_HOLD, /* (on its own: it hangs a moment, then drops; 1.7.16: short enough that it lands on the move's own start-up frame) */ juggle, life: 60, dir: f.facing, trail: [],
     dmg: juggle ? 36 : 50, stun: 20, bstun: 14, push: 2, hitstop: 11, chip: true });
 }
 const LY_LIFT_X = 324; // Psychic Lift rises at K's spot, fixed (owner: same range as K; it used to be 150)
@@ -15010,12 +15011,13 @@ function hohenStone(f, o, ex = {}) { // J: up close a stone-knuckle (no stone sp
   else alchemistStone(f, o, 70, ex);
 }
 // one beat: he gestures (the golem gets its order on that frame), or he strikes / throws himself
-const beat = (label, pose, kind, ex = {}) => ({ label, startup: 4, active: 2, recovery: 6, wind: 'idle', pose, hitbox: null, chain: null, launch: false, kd: false, antiDone: true, ...ex,
+const beat = (label, pose, kind, ex = {}) => ({ label, gKind: kind, startup: 4, active: 2, recovery: 6, wind: 'idle', pose, hitbox: null, chain: null, launch: false, kd: false, antiDone: true, ...ex,
   onFrame: (f, o, mf) => { const mv = f.move;
     if (mf === 1 && ex.near && nearO(f, o)) Object.assign(mv, ex.near); // (up close: the knuckle's own wind-up and timing)
     if (mf === 1 && ex.holdPunch && f.golem && f.golem.hold && kind) Object.assign(mv, { punchNow: true, label: 'Stone Knuckle', selfMove: true, ...KNUCKLE, startup: 8 }); // (U while the golem holds them: its hands are full, so he steps in and punches himself)
     if (mv.punchNow && mf <= mv.startup) { const gap = Math.abs(o.x - f.x) - 80; f.vx = gap > 0 ? f.facing * Math.min(10, Math.max(4, gap / 2)) : 0; if (mf === mv.startup && gap > 30 && mf < 26) mv.startup++; } // (held far away: he walks right up to them before he punches — the knuckle only lands up close)
-    if (mf === mv.startup) { if (mv.punchNow) { f.vx = 0; hohenStone(f, o, { knuckle: true }); } else if (kind) golemOrder(f, kind); if (ex.also) ex.also(f, o); }
+    if (kind && !mv.punchNow && typeof GOLEM_NOW !== 'undefined' && GOLEM_NOW && mf === 1 && !mv.gfDone) golemOrder(f, kind); // (1.7.16: the golem moves on the press, its own start-up is the move's)
+    if (mf === mv.startup) { if (mv.punchNow) { f.vx = 0; hohenStone(f, o, { knuckle: true }); } else if (kind && !(typeof GOLEM_NOW !== 'undefined' && GOLEM_NOW)) golemOrder(f, kind); if (ex.also) ex.also(f, o); }
     if (ex.each && mf >= mv.startup) ex.each(f, o, mf - mv.startup);
     conductIn(f, mv, mf); } });
 const throwAnim = n => (f, mf) => { const mv = f.move; if (mf < mv.startup || mf > mv.startup + n) return null; const k = (mf - mv.startup) % 7; return lerpPose(POSES.hoThrowW, POSES.hoThrow, clamp(k / 2, 0, 1)); }; // (each stone of a volley gets its own throw)
@@ -15100,15 +15102,15 @@ function bedrockBurst(f, o) { // the end of the Bedrock Stride: his stone skin b
 }
 // his specials, his super and the fusion
 { const smb = specialMoveBase; specialMoveBase = function (id) {
-  const order = (label, pose, fn) => ({ id, label, startup: 5, active: 2, recovery: 5, wind: 'idle', pose, hitbox: null, antiDone: true, onFrame: (f, o, mf) => { if (mf === f.move.startup) fn(f, o); conductIn(f, f.move, mf); } });
+  const order = (label, pose, fn, gk) => ({ id, label, gKind: gk, startup: 5, active: 2, recovery: 5, wind: 'idle', pose, hitbox: null, antiDone: true, onFrame: (f, o, mf) => { if (mf === (typeof GOLEM_NOW !== 'undefined' && GOLEM_NOW ? 1 : f.move.startup) && !f.move.gfDone) fn(f, o); conductIn(f, f.move, mf); } });
   if (id === 'alKnuckleThrow') return { ...beat('Stone Knuckle / Throw', 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 16, recovery: 24, near: { ...KNUCKLE, recovery: 1, blockAdv: 1, noGuardLag: true }, also: (f, o) => hohenStone(f, o, { free: true, sp: 5.5 }), chain: DUET1, midHit: true }), id }; // ← → + U: up close a stone-knuckle (no 硬直, plus on guard); from further off a slow, heavy throw of a stone from his pocket (no stone spent, no limit) — he's open for a long recovery after it
   if (id === 'alBigStone') return { id, noSmear: true, label: 'Great Stone', startup: 18, active: 2, recovery: 1, /* (no 硬直) */ wind: 'hoThrowW', pose: 'hoThrow', hitbox: null, // ← → + K: one great stone, slow to throw, that tears more than half out of a guard
     onFrame: (f, o, mf) => { if (mf === f.move.startup) alchemistStone(f, o, 76, { k: 1.8, sp: 11, big: true, label: 'Great Stone', h: { gdrain: 45, gbstun: 60, push: 3, bpush: 5, kd: true, kdVx: 11, kdVy: 7, noGuardLag: true } }); }, noGuardLag: true }; // (a full guard takes it, down to just under half: the second one breaks it)
   if (id === 'alUpStone') return { id, noSmear: true, label: 'Stone Lob', startup: 10, active: 2, recovery: 16, wind: 'hoThrowW', pose: 'hoThrow', hitbox: null, overhead: true, onFrame: (f, o, mf) => { if (mf === f.move.startup) alchemistLob(f, o); } };
   if (id === 'alTrap') return { id, noSmear: true, label: 'Trap Stone', startup: 12, active: 2, recovery: 16, wind: 'hoThrowW', pose: 'alThrowLow', hitbox: null, onFrame: (f, o, mf) => { if (mf === f.move.startup) alchemistTrap(f); } };
-  if (id === 'alShield') return order('Order: Shield Bash', 'gTwin', f => golemOrder(f, 'shield'));
+  if (id === 'alShield') return order('Order: Shield Bash', 'gTwin', f => golemOrder(f, 'shield'), 'shield');
   if (id === 'alGolemTackle') return order('Order: Tackle', 'gAim', (f, o) => { // (on someone launched into the air: the Golem Meteor instead)
-    if (o.state === 'knock' && o.juggle && f.golem && !f.golem.broken) { golemStart(f, 'meteor', f.serial); f.move.label = 'Order: Golem Meteor'; } else golemOrder(f, 'tackle'); });
+    if (o.state === 'knock' && o.juggle && f.golem && !f.golem.broken) { golemStart(f, 'meteor', f.serial); f.move.label = 'Order: Golem Meteor'; } else golemOrder(f, 'tackle'); }, 'tackle');
   if (id === 'alBedrock') return { id, label: 'Bedrock Stride', startup: 20, active: 4, recovery: 16, wind: 'alBrace', pose: 'alBrace', hitbox: null, selfMove: true, stoneSkin: true, // ← ← + K: his skin turns to stone (armour) as he strides in, then it bursts
     onFrame: (f, o, mf) => { const mv = f.move; f.vx = mf < mv.startup ? f.facing * 2.4 : f.vx * 0.5; if (mf < mv.startup && mf % 5 === 0) { dustAt(f.x, false); sfx('land'); } if (mf === mv.startup) bedrockBurst(f, o); } };
   if (id === 'alOpus' || id === 'alOpusMax') return { id, super: true, name: id === 'alOpus' ? 'MAGNUM OPUS' : 'GRAND OPUS', label: id === 'alOpus' ? 'Magnum Opus' : 'Grand Opus', startup: OPUS_CFG[id].su, active: OPUS_CFG[id].burst, recovery: 18, unblockable: true, wind: 'hoThrowW', pose: 'alOpus', aura: true,
@@ -23071,7 +23073,7 @@ const LONGEST = {
   brawler: [["↓ + I", "start", {"btn": "hp", "down": true}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["↓ + I", "air", {"btn": "hp", "down": true}], ["W", "jump", {"up": true}], ["U", "airHit", {"btn": "lp"}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["↓ + I", "air", {"btn": "hp", "down": true}]],
   staff: [["↓ + I","start",{"btn":"hp","down":true}],["U","air",{"btn":"lp"}],["I","chain",{"btn":"hp"}],["U","air",{"btn":"lp"}],["K","chain",{"btn":"hk"}],["K","chain",{"btn":"hk"}],["← ← + K","cancel",{"btn":"hk","bb":true}],["U","linkBuf",{"btn":"lp"}],["→ → + U","cancel",{"btn":"lp","ff":true}],["→ → + U","cancel",{"btn":"lp","ff":true}],["→ → + J","cancel",{"btn":"lk","ff":true}],["→ → + J","cancel",{"btn":"lk","ff":true}],["→ → + J","cancel",{"btn":"lk","ff":true}]],
   salary: [["← → + K", "start", {"btn": "hk", "bf": true}], ["↓ + I", "linkBuf", {"btn": "hp", "down": true}], ["→ → + J", "cancel", {"btn": "lk", "ff": true}], ["← ← + I", "cancel", {"btn": "hp", "bb": true}], ["I", "air", {"btn": "hp"}], ["→ → + J", "cancel", {"btn": "lk", "ff": true}], ["← ← + K", "cancel", {"btn": "hk", "bb": true}], ["I", "air", {"btn": "hp"}], ["→ → + I", "cancel", {"btn": "hp", "ff": true}], ["↓ + I", "air", {"btn": "hp", "down": true}]],
-  alchemist: [["I", "start", {"btn": "hp"}], ["← → + U", "link", {"btn": "lp", "bf": true}], ["U", "start", {"btn": "lp"}], ["U", "chain", {"btn": "lp"}], ["I", "chain", {"btn": "hp"}], ["→ → + I", "start", {"btn": "hp", "ff": true}], ["I", "start", {"btn": "hp"}], ["J", "chain", {"btn": "lk"}], ["J", "chain", {"btn": "lk"}], ["→ → + I", "cancel", {"btn": "hp", "ff": true}], ["→ → + I", "air", {"btn": "hp", "ff": true, "noChase": true}]],
+  alchemist: [["I", "start", {"btn": "hp"}], ["← → + U", "link", {"btn": "lp", "bf": true}], ["U", "start", {"btn": "lp"}], ["U", "chain", {"btn": "lp"}], ["I", "chain", {"btn": "hp"}], ["→ → + I", "air", {"btn": "hp", "ff": true, "noChase": true, "yMax": 120}], ["I", "start", {"btn": "hp"}], ["J", "chain", {"btn": "lk"}], ["J", "chain", {"btn": "lk"}], ["→ → + I", "cancel", {"btn": "hp", "ff": true}], ["→ → + I", "air", {"btn": "hp", "ff": true, "noChase": true}]],
   psychic: [['↓ + K', 'start'], ['→ → + I', 'cancel'], ['U', 'air'], ['→ → + I', 'cancel'], ['U', 'air'], ['I', 'chain']],
   paladin: [["→ → + J","start",{"btn":"lk","ff":true}],["→ → + J","cancel",{"btn":"lk","ff":true}],["→ → + I","cancel",{"btn":"hp","ff":true}],["→ → + K","cancel",{"btn":"hk","ff":true}],["→ → + K","cancel",{"btn":"hk","ff":true}],["→ → + I","cancel",{"btn":"hp","ff":true}],["U","air",{"btn":"lp"}],["U","chain",{"btn":"lp"}],["J","chain",{"btn":"lk"}],["K","chain",{"btn":"hk"}]],
   kappa: [['→ → + K', 'start'], ['U', 'air'], ['I', 'chain'], ['← ← + K', 'cancel'], ['U', 'air'], ['I', 'chain'], ['K', 'chain']],
@@ -27477,6 +27479,28 @@ for (const k of Object.keys(POWER_SEC)) SPEC_POWER[k] = { ...(SPEC_POWER[k] || {
 
 </script>
     <script>
+// 1.7.16 (owner: 'the golem's frames, not Hohen's: it must follow its frame data and not be delayed').
+// Before: Hohen gestured for his own start-up (10-16F after the frame limits) and only THEN the golem began its own
+// wind-up, so a golem blow landed 10-17 frames after what the readout said (Jab: readout 10, hit on frame 20).
+// Now the order goes out on the press (alchemist.js, GOLEM_NOW) and Hohen's order move takes the golem's numbers:
+// start-up = the golem's start-up, active = the golem's active, no wind-up frames from the frame limits, so the
+// training readout plans the golem's real first hit. His own recovery after it is kept.
+let GOLEM_NOW = true, GF_T0 = 0;
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.move;
+  if (GOLEM_NOW && m && f.key === 'alchemist' && m.gKind && !m.super && !m.punchNow) {
+    const g = f.golem, o = other(f);
+    let k = m.gKind; if (g && g.hold && (k === 'hp' || k === 'upper')) k = 'heave';
+    if (m.id === 'alGolemTackle' && o && o.state === 'knock' && o.juggle) k = 'meteor';
+    const A = GOLEM_ACT[k];
+    if (A && g && !g.broken && !g.act && !(g.hold && k !== 'heave')) { f.pre = 0; m.flPre = 0; if (m.preTotal != null) m.preTotal = 0; m.startup = A.su; m.gfSet = k;
+      if (k === 'meteor') { golemStart(f, 'meteor', f.serial); m.label = 'Order: Golem Meteor'; } else { golemOrder(f, k === 'heave' ? m.gKind : k); if (g.queue && !g.hold) golemStart(f, g.queue); else if (g.hold && g.queue === 'heave') golemStart(f, 'heave'); }
+      if (g.act) g.act.t = GF_T0; m.gfDone = true; // (the golem's clock starts on the press, like any fighter's move)
+      const d = f.fd; if (d && d.mv === m && !d.live && !d.done) { d.su = A.su + 1; d.act = A.ac; d.rec = m.recovery; } }
+  }
+  return r; }; }
+
+</script>
+    <script>
 'use strict';
 // Move list: Miles, in English and then Japanese (shown in the ⚙ Settings drawer and used for the training move card).
 // Built from the move table in js/miles-data.js (loaded before this file): names, heights, startup (発生), recovery, guard and hit advantage.
@@ -27572,6 +27596,12 @@ class OpDemoCtrl {
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.16', date: '2026-12-16', notes: [
+    { g: 'ホーエン', items: [
+      'ゴーレムの攻撃がボタンを押した瞬間に動き出し、表示どおりのフレームで当たる（以前は最大17フレーム遅れていた）。',
+    ] },
+    { g: 'ライラ', items: [
+      '流れ星（→→+I）とサイキックリフト（→→+J）が表示どおりのフレームで当たる。',
+    ] },
     { g: 'ウル', items: [
       '緑の追加体力をなくした。',
       '下段はガードできないが、ダメージだけでのけぞり・浮き・ダウンはしない。',

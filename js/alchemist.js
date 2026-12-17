@@ -70,12 +70,13 @@ function hohenStone(f, o, ex = {}) { // J: up close a stone-knuckle (no stone sp
   else alchemistStone(f, o, 70, ex);
 }
 // one beat: he gestures (the golem gets its order on that frame), or he strikes / throws himself
-const beat = (label, pose, kind, ex = {}) => ({ label, startup: 4, active: 2, recovery: 6, wind: 'idle', pose, hitbox: null, chain: null, launch: false, kd: false, antiDone: true, ...ex,
+const beat = (label, pose, kind, ex = {}) => ({ label, gKind: kind, startup: 4, active: 2, recovery: 6, wind: 'idle', pose, hitbox: null, chain: null, launch: false, kd: false, antiDone: true, ...ex,
   onFrame: (f, o, mf) => { const mv = f.move;
     if (mf === 1 && ex.near && nearO(f, o)) Object.assign(mv, ex.near); // (up close: the knuckle's own wind-up and timing)
     if (mf === 1 && ex.holdPunch && f.golem && f.golem.hold && kind) Object.assign(mv, { punchNow: true, label: 'Stone Knuckle', selfMove: true, ...KNUCKLE, startup: 8 }); // (U while the golem holds them: its hands are full, so he steps in and punches himself)
     if (mv.punchNow && mf <= mv.startup) { const gap = Math.abs(o.x - f.x) - 80; f.vx = gap > 0 ? f.facing * Math.min(10, Math.max(4, gap / 2)) : 0; if (mf === mv.startup && gap > 30 && mf < 26) mv.startup++; } // (held far away: he walks right up to them before he punches — the knuckle only lands up close)
-    if (mf === mv.startup) { if (mv.punchNow) { f.vx = 0; hohenStone(f, o, { knuckle: true }); } else if (kind) golemOrder(f, kind); if (ex.also) ex.also(f, o); }
+    if (kind && !mv.punchNow && typeof GOLEM_NOW !== 'undefined' && GOLEM_NOW && mf === 1 && !mv.gfDone) golemOrder(f, kind); // (1.7.16: the golem moves on the press, its own start-up is the move's)
+    if (mf === mv.startup) { if (mv.punchNow) { f.vx = 0; hohenStone(f, o, { knuckle: true }); } else if (kind && !(typeof GOLEM_NOW !== 'undefined' && GOLEM_NOW)) golemOrder(f, kind); if (ex.also) ex.also(f, o); }
     if (ex.each && mf >= mv.startup) ex.each(f, o, mf - mv.startup);
     conductIn(f, mv, mf); } });
 const throwAnim = n => (f, mf) => { const mv = f.move; if (mf < mv.startup || mf > mv.startup + n) return null; const k = (mf - mv.startup) % 7; return lerpPose(POSES.hoThrowW, POSES.hoThrow, clamp(k / 2, 0, 1)); }; // (each stone of a volley gets its own throw)
@@ -160,15 +161,15 @@ function bedrockBurst(f, o) { // the end of the Bedrock Stride: his stone skin b
 }
 // his specials, his super and the fusion
 { const smb = specialMoveBase; specialMoveBase = function (id) {
-  const order = (label, pose, fn) => ({ id, label, startup: 5, active: 2, recovery: 5, wind: 'idle', pose, hitbox: null, antiDone: true, onFrame: (f, o, mf) => { if (mf === f.move.startup) fn(f, o); conductIn(f, f.move, mf); } });
+  const order = (label, pose, fn, gk) => ({ id, label, gKind: gk, startup: 5, active: 2, recovery: 5, wind: 'idle', pose, hitbox: null, antiDone: true, onFrame: (f, o, mf) => { if (mf === (typeof GOLEM_NOW !== 'undefined' && GOLEM_NOW ? 1 : f.move.startup) && !f.move.gfDone) fn(f, o); conductIn(f, f.move, mf); } });
   if (id === 'alKnuckleThrow') return { ...beat('Stone Knuckle / Throw', 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 16, recovery: 24, near: { ...KNUCKLE, recovery: 1, blockAdv: 1, noGuardLag: true }, also: (f, o) => hohenStone(f, o, { free: true, sp: 5.5 }), chain: DUET1, midHit: true }), id }; // ← → + U: up close a stone-knuckle (no 硬直, plus on guard); from further off a slow, heavy throw of a stone from his pocket (no stone spent, no limit) — he's open for a long recovery after it
   if (id === 'alBigStone') return { id, noSmear: true, label: 'Great Stone', startup: 18, active: 2, recovery: 1, /* (no 硬直) */ wind: 'hoThrowW', pose: 'hoThrow', hitbox: null, // ← → + K: one great stone, slow to throw, that tears more than half out of a guard
     onFrame: (f, o, mf) => { if (mf === f.move.startup) alchemistStone(f, o, 76, { k: 1.8, sp: 11, big: true, label: 'Great Stone', h: { gdrain: 45, gbstun: 60, push: 3, bpush: 5, kd: true, kdVx: 11, kdVy: 7, noGuardLag: true } }); }, noGuardLag: true }; // (a full guard takes it, down to just under half: the second one breaks it)
   if (id === 'alUpStone') return { id, noSmear: true, label: 'Stone Lob', startup: 10, active: 2, recovery: 16, wind: 'hoThrowW', pose: 'hoThrow', hitbox: null, overhead: true, onFrame: (f, o, mf) => { if (mf === f.move.startup) alchemistLob(f, o); } };
   if (id === 'alTrap') return { id, noSmear: true, label: 'Trap Stone', startup: 12, active: 2, recovery: 16, wind: 'hoThrowW', pose: 'alThrowLow', hitbox: null, onFrame: (f, o, mf) => { if (mf === f.move.startup) alchemistTrap(f); } };
-  if (id === 'alShield') return order('Order: Shield Bash', 'gTwin', f => golemOrder(f, 'shield'));
+  if (id === 'alShield') return order('Order: Shield Bash', 'gTwin', f => golemOrder(f, 'shield'), 'shield');
   if (id === 'alGolemTackle') return order('Order: Tackle', 'gAim', (f, o) => { // (on someone launched into the air: the Golem Meteor instead)
-    if (o.state === 'knock' && o.juggle && f.golem && !f.golem.broken) { golemStart(f, 'meteor', f.serial); f.move.label = 'Order: Golem Meteor'; } else golemOrder(f, 'tackle'); });
+    if (o.state === 'knock' && o.juggle && f.golem && !f.golem.broken) { golemStart(f, 'meteor', f.serial); f.move.label = 'Order: Golem Meteor'; } else golemOrder(f, 'tackle'); }, 'tackle');
   if (id === 'alBedrock') return { id, label: 'Bedrock Stride', startup: 20, active: 4, recovery: 16, wind: 'alBrace', pose: 'alBrace', hitbox: null, selfMove: true, stoneSkin: true, // ← ← + K: his skin turns to stone (armour) as he strides in, then it bursts
     onFrame: (f, o, mf) => { const mv = f.move; f.vx = mf < mv.startup ? f.facing * 2.4 : f.vx * 0.5; if (mf < mv.startup && mf % 5 === 0) { dustAt(f.x, false); sfx('land'); } if (mf === mv.startup) bedrockBurst(f, o); } };
   if (id === 'alOpus' || id === 'alOpusMax') return { id, super: true, name: id === 'alOpus' ? 'MAGNUM OPUS' : 'GRAND OPUS', label: id === 'alOpus' ? 'Magnum Opus' : 'Grand Opus', startup: OPUS_CFG[id].su, active: OPUS_CFG[id].burst, recovery: 18, unblockable: true, wind: 'hoThrowW', pose: 'alOpus', aura: true,

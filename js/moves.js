@@ -1100,7 +1100,7 @@ function specialMoveBase(id) {
     case 'crushFist': return { id, label: 'Falling Star', startup: 24, active: 4, recovery: 12, wind: 'psyRaise', pose: 'psyDown', proj: 'crush', limit: 1,
       onFrame(f, o, mf) { if (mf === 6) spawnCrush(f, o, false); } };
     case 'psyLift': return { id, label: 'Psychic Lift', startup: 20, active: 4, recovery: 14, wind: 'psyW', pose: 'psyUp', proj: 'lift', limit: 1,
-      onFrame(f, o, mf) { if (mf === 4) spawnLift(f, o, false); } };
+      onFrame(f, o, mf) { if (mf === 3) spawnLift(f, o, false); } }; // (1.7.16: one frame sooner, so the ring hits on the readout's start-up)
     case 'forceWave': return { id, label: 'Spirit Fist', startup: 10, active: 9, recovery: 18, wind: 'psyW', pose: 'psyPush', giantFist: [135, 105, 1.15],
       hitbox: [30,175,30,170], multi: 3, interval: 3, dmg: 18, lastDmg: 30, stun: 18, bstun: 10, push: 2, lastPush: 12, kd: true, kdVx: 10, kdVy: 6, type: 'mid', hitstop: 5, chip: true, gdrain: 8,
       onFrame(f, o, mf) { if (mf === 10) sfx('palm');
