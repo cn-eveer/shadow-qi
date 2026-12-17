@@ -6,7 +6,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h2>KAPPA<span>Mythic Kappa</span></h2>
       <p class="blurb">A small, round, very cute kappa with a turtle shell and a dish of water on his head, and a wild animal at heart: he crouches low, claws and snaps with his beak, dives along the floor on his belly and calls the water to fight for him. His claws are short, so he darts in; his shell and the water cover the rest. He never kicks and he has no throws of his own: the grab is the only one.</p>
       <p class="note"><b>Armor (v1.7.14).</b> Claw Frenzy has armor from frame 4 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
-      <p class="note"><b>Short (v1.7.16).</b> Kappa is low enough that every High (head) blow passes over him while he is on his feet: he does not need to crouch for it. Shots and projectiles still hit him.</p>
+      <p class="note"><b>Short (v1.7.16).</b> Kappa is low enough that every High (head) blow passes over him while he is on his feet, head-height shots included: he does not need to crouch for it, he ducks his head down to his shell as it comes. Supers still hit him.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every blow has a pose, a footwork and water of its own (a skitter in behind a claw, a belly dive along the floor, a geyser under them, a shell slammed forward). The hit box is the claw, the beak or the shell as the table says: his reach is short.</p>
       <p class="note"><b>Theme.</b> River spirit · teal and water blue. Signatures: the Whirlpool Spin that ends the five-hit string, the Geyser, and the High Tide that floods the whole stage.</p>
       <div class="scroll"><table>
@@ -69,7 +69,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h2>カッパ<span>幻獣カッパ</span></h2>
       <p class="blurb">亀の甲羅と頭に水の皿を載せた、小さくて丸くてとても可愛いカッパ。心は野生の獣：低く身を沈め、爪で引っ掻き、くちばしで噛みつき、腹ばいで床を滑り、水を呼んで戦う。爪は短いので素早く踏み込み、甲羅と水がそれを補う。蹴りはなく、独自の投げ技もない：つかみは共通のものだけ。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Claw Frenzyは4フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
-      <p class="note"><b>小柄（v1.7.16）。</b>カッパは背が低いので、立っているだけで上段（頭）の攻撃はすべて頭上を通る（しゃがみ不要）。飛び道具・射撃は当たる。</p>
+      <p class="note"><b>小柄（v1.7.16）。</b>カッパは背が低いので、立っているだけで上段（頭）の攻撃はすべて頭上を通る（しゃがみ不要、頭上の飛び道具・射撃も含む）。迫ると頭を甲羅まで下げてかわす。超必殺技は当たる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。すべての攻撃に専用のポーズと足運びと水の演出がある（爪の陰での小走り、床を滑る腹ばいダイブ、足元から噴く間欠泉、甲羅の叩きつけ）。当たり判定は表のとおりの爪・くちばし・甲羅で、リーチは短い。</p>
       <p class="note"><b>テーマ。</b> 川の精霊・ティールと水色。決め手：5ヒット連携を締める渦潮スピン、間欠泉、そしてステージ全体を水没させる満ち潮。</p>
       <div class="scroll"><table>

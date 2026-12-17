@@ -1788,7 +1788,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h2>KAPPA<span>Mythic Kappa</span></h2>
       <p class="blurb">A small, round, very cute kappa with a turtle shell and a dish of water on his head, and a wild animal at heart: he crouches low, claws and snaps with his beak, dives along the floor on his belly and calls the water to fight for him. His claws are short, so he darts in; his shell and the water cover the rest. He never kicks and he has no throws of his own: the grab is the only one.</p>
       <p class="note"><b>Armor (v1.7.14).</b> Claw Frenzy has armor from frame 4 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
-      <p class="note"><b>Short (v1.7.16).</b> Kappa is low enough that every High (head) blow passes over him while he is on his feet: he does not need to crouch for it. Shots and projectiles still hit him.</p>
+      <p class="note"><b>Short (v1.7.16).</b> Kappa is low enough that every High (head) blow passes over him while he is on his feet, head-height shots included: he does not need to crouch for it, he ducks his head down to his shell as it comes. Supers still hit him.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every blow has a pose, a footwork and water of its own (a skitter in behind a claw, a belly dive along the floor, a geyser under them, a shell slammed forward). The hit box is the claw, the beak or the shell as the table says: his reach is short.</p>
       <p class="note"><b>Theme.</b> River spirit · teal and water blue. Signatures: the Whirlpool Spin that ends the five-hit string, the Geyser, and the High Tide that floods the whole stage.</p>
       <div class="scroll"><table>
@@ -1851,7 +1851,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h2>カッパ<span>幻獣カッパ</span></h2>
       <p class="blurb">亀の甲羅と頭に水の皿を載せた、小さくて丸くてとても可愛いカッパ。心は野生の獣：低く身を沈め、爪で引っ掻き、くちばしで噛みつき、腹ばいで床を滑り、水を呼んで戦う。爪は短いので素早く踏み込み、甲羅と水がそれを補う。蹴りはなく、独自の投げ技もない：つかみは共通のものだけ。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Claw Frenzyは4フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
-      <p class="note"><b>小柄（v1.7.16）。</b>カッパは背が低いので、立っているだけで上段（頭）の攻撃はすべて頭上を通る（しゃがみ不要）。飛び道具・射撃は当たる。</p>
+      <p class="note"><b>小柄（v1.7.16）。</b>カッパは背が低いので、立っているだけで上段（頭）の攻撃はすべて頭上を通る（しゃがみ不要、頭上の飛び道具・射撃も含む）。迫ると頭を甲羅まで下げてかわす。超必殺技は当たる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。すべての攻撃に専用のポーズと足運びと水の演出がある（爪の陰での小走り、床を滑る腹ばいダイブ、足元から噴く間欠泉、甲羅の叩きつけ）。当たり判定は表のとおりの爪・くちばし・甲羅で、リーチは短い。</p>
       <p class="note"><b>テーマ。</b> 川の精霊・ティールと水色。決め手：5ヒット連携を締める渦潮スピン、間欠泉、そしてステージ全体を水没させる満ち潮。</p>
       <div class="scroll"><table>
@@ -7891,7 +7891,7 @@ function applyHit(a, d, h, side, hb, hu) {
   const low = !!d.inp.down || d.state === 'crouch'; // (crouching: the guard is a crouching one — lows only)
   // an overhead (頭上段): a jump attack or a blow from above (a meteor, a drop, an overhead) — a crouching guard doesn't stop it and it passes no high-duck: only a standing guard does, and it combos (bounces)
   const ovh = !!(h.ovh || (h.meteor && !h.heightFixed) || h.overhead || (a.y > 12 && !h.proj && a.state === 'attack' && !h.grab && !OVH_EXEMPT.has(h.label))); if (ovh && !h.ovh) h = { ...h, ovh: true };
-  if (typeof KP_DUCK !== 'undefined' && KP_DUCK && d.key === 'kappa' && d.y <= 12 && !h.proj && !a.move?.super && !['knock', 'down', 'launched'].includes(d.state) && !d.kJug && heightOfLabel(a.key, a.move && a.move.label) === 'high') { if (typeof showHeight === 'function') try { showHeight(d, side, hb, h, true); } catch (e) {} return null; } // (1.7.16, owner: Kappa is short, every 上段（頭） blow passes over him on his feet, no crouch needed; js/height-fit.js)
+  if (typeof KP_DUCK !== 'undefined' && KP_DUCK && d.key === 'kappa' && d.y <= 12 && !a.move?.super && !h.superHit && !['knock', 'down', 'launched'].includes(d.state) && !d.kJug && (heightOfLabel(a.key, h.label) === 'high' || heightOfLabel(a.key, a.move && a.move.label) === 'high')) { if (typeof showHeight === 'function') try { showHeight(d, side, hb, h, true); } catch (e) {} return null; } // (1.7.16, owner: Kappa is short, every 上段（頭） blow passes over him on his feet, no crouch needed; js/height-fit.js)
   if (!h.proj && !a.move?.super && typeof hfCrouchCapOf === 'function' && hb && d.state !== 'hitstun' && d.state !== 'knock') { const cc = hfCrouchCapOf(d); /* (a head blow whose box sits above the crouched body passes over it, air kicks included) */ if (cc != null && heightOfLabel(a.key, a.move && a.move.label) === 'high' && ((hb.y0 + hb.y1) / 2 > cc || (a.move && (a.y > 12 ? (a.move.hfAirSeen = true) : a.move.hfAirSeen)))) { return null; } }
   if (!(isSpec(a) && a.state === 'attack' && a.move && !a.move.normal && !a.move.inString && !a.move.kGrab && !(a.key === 'gunman' && h.proj) && d.state === 'hitstun') && !ovh && DUCK_BY_LABEL && ducksUnder(d, h, hb)) { /* (every high passes over a crouching fighter, techniques, shots and supers too; only the later hits of a technique that has already caught them go on hitting) */ showHeight(d, side, hb, h, true); return null; } // a high over someone crouching: it whiffs, like a punch over their head
   // holding away guards every attack, standing or crouching;
@@ -9609,6 +9609,7 @@ function pjUpdate(p) {
     if (overlap(hb, fb)) { const back = Math.sign(p.owner.x - tgt.x) || -tgt.facing; p.owner = tgt; p.vx = -p.vx || back * 8; p.vy = -p.vy * 0.5; p.dir = -p.dir; p.boomerang = 0; p.reflected = true; p.n = 0; p.life = Math.max(p.life, 40); if (p.h) p.h = { ...p.h, label: (p.h.label || '') + ' (reflected)' };
       popText(tgt.x, GROUND - 160, 'REFLECT!', '150,215,255'); sparks(p.x, GROUND - p.y, 'block'); sfx('block'); return; }
   }
+  if (hu && typeof kpPass === 'function' && kpPass(p, tgt)) return; // (Kappa: a head-height shot flies over him)
   if (hu && overlap(hb, hu) && parryReflect(tgt, p)) return;
   if (hu && overlap(hb, hu)) {
     if (p.explode) { pjExplode(p); p.dead = true; return; }
@@ -9853,6 +9854,7 @@ function updateProjs() {
         if (tgt.move.reflectAll && p.type !== 'clone' && p.type !== 'decoy' && p.type !== 'guardShadow' && p.type !== 'staffBoom' && p.type !== 'aegis' && p.type !== 'trap') { const back = Math.sign(p.owner.x - tgt.x) || -tgt.facing; p.owner = tgt; p.reflected = true; p.vx = -p.vx || back * 8; p.vy = -p.vy * 0.5; p.dir = -p.dir; p.boomerang = 0; popText(tgt.x, GROUND - 180, 'REFLECT!', '150,215,255'); sfx('block'); continue; } // the kappa's shell sends it straight back
         p.dead = true; sparks(p.x, GROUND - p.y, 'clash'); sfx('block'); continue; } // the spinning staff swats it away
     }
+    if (hu && typeof kpPass === 'function' && kpPass(p, tgt)) continue; // (Kappa: a head-height shot flies over him)
     if (hu) {
       const hb = projBox(p);
       if (overlap(hb, hu) && ['qi', 'homing', 'shuriken', 'orb'].includes(p.type) && parryReflect(tgt, p)) continue; // (Earth Stomp's wave isn't sent back: parried, it stops)
@@ -27279,6 +27281,9 @@ function hfBand(c, z) { return c === 'high' ? { lo: z.sh - 6, hi: z.top + 8, tip
    standard-height fighter (Kuro, KP_REF), above his body, and applyHit makes it miss him (js/hits.js, KP_DUCK). His hurt box is unchanged. */
 let KP_DUCK = true; const KP_REF = 'ninja';
 function hfTgtZ(o, c) { if (KP_DUCK && o && o.key === 'kappa' && c === 'high' && CHARS[KP_REF]) return hfZones({ ch: CHARS[KP_REF] }); return hfZones(o); }
+// shots: a projectile whose label (or the move that fired it) is 上段（頭） flies through Kappa instead of stopping on him (js/strings.js, the two projectile loops); the class is read once, near the spawn
+function kpPass(p, d) { if (!KP_DUCK || !p || p.superHit || (p.owner && p.owner.move && p.owner.move.super) || !d || d.key !== 'kappa' || d.y > 12 || ['knock', 'down', 'launched'].includes(d.state) || d.kJug || !p.owner) return false;
+  if (p.kpCls === undefined) { const k = p.owner.key, mv = p.owner.move, L = [p.label, p.h && p.h.label, mv && mv.label]; p.kpCls = L.some(l => l && heightOfLabel(k, l) === 'high') ? 'high' : null; } return p.kpCls === 'high'; }
 function hfOpp(f) { const o = typeof other === 'function' ? other(f) : null; return o && o !== f ? o : null; }
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
     try { if (HF_ON && f && mv && !HF_SKIP.has(f.key) && f.y <= 0 && f.ch) { const c = hfClassOf(f, mv), z = c && (hfTgtZ(hfOpp(f) || f, c) || hfZones(f));
@@ -27450,7 +27455,14 @@ if (HB_TIGHT) { const base = startMove; startMove = function (f) { const r = bas
 let KP_LOOK = true, KP_LEGS = { l1u: 72, l1l: -82, l2u: 40, l2l: -98 }, KP_T = 30, KP_HEAD = 8;
 { const base = sigDisplayPose; sigDisplayPose = function (f) { const r = base.apply(this, arguments);
     try { if (!KP_LOOK || !r || f.key !== 'kappa' || f.y > 0 || !(f.state === 'stand' || f.state === 'guard' || f.state === 'blockstun') || f.hfCrouchT != null || f.crouchHeld || (f.state === 'blockstun' && f.cguard)) return r;
-      const q = { ...r, ...KP_LEGS, t: Math.min(r.t || 0, KP_T) }; q.hd = KP_HEAD - (q.t || 0) - (q.c || 0); return q; } catch (e) { return r; } }; }
+      const q = { ...r, ...KP_LEGS, t: Math.min(r.t || 0, KP_T) }; q.hd = KP_HEAD - (q.t || 0) - (q.c || 0);
+      const w = f.kpDuckW || 0; if (w > 0.01) { for (const k in KP_DUCK_POSE) q[k] = (q[k] || 0) + (KP_DUCK_POSE[k] - (q[k] || 0)) * w; } return q; } catch (e) { return r; } }; }
+// (a head blow or a head-height shot about to reach him: he ducks his head down to the shell, picture only; eased in over 3F, out over 6F, f.kpDuckW 0..1)
+let KP_DUCK_POSE = { t: 50, c: 16, hd: -6, a1u: 35, a1l: 100, a2u: 20, a2l: 90, l1u: 92, l1l: -118, l2u: 55, l2l: -122 };
+function kpThreat(f) { const o = hfOpp(f); if (!o) return false;
+  if (o.state === 'attack' && o.move && !o.move.proj && Math.abs(o.x - f.x) < 340) { const m = o.move, c = m.hfClass || heightOfLabel(o.key, m.label); if (c === 'high' && o.mf >= (m.startup || 0) - 6 && o.mf <= (m.startup || 0) + (m.active || 1) + 2) return true; }
+  for (const p of projs) if (p.owner !== f && !p.dead && Math.abs(p.x - f.x) < 170 && (!p.vx || Math.sign(f.x - p.x) === Math.sign(p.vx) || Math.abs(p.x - f.x) < 50) && kpPass(p, f)) return true; return false; }
+{ const base = update; update = function (f) { const r = base.apply(this, arguments); try { if (KP_LOOK && f && f.key === 'kappa') { const on = KP_DUCK && f.y <= 0 && kpThreat(f); f.kpDuckW = Math.max(0, Math.min(1, (f.kpDuckW || 0) + (on ? 0.34 : -0.17))); } } catch (e) {} return r; }; }
 
 </script>
     <script>
@@ -27559,7 +27571,7 @@ class OpDemoCtrl {
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.16', date: '2026-12-16', notes: [
     { g: 'カッパ', items: [
-      '背が低いので、立ったまま上段（頭）の攻撃をよけるように（飛び道具は当たる）。',
+      '背が低いので、立ったまま上段（頭）の攻撃と頭の高さの飛び道具をよけるように（超必殺技は当たる）。迫ると頭を下げる。',
       '足を曲げた低い構えに。',
     ] },
     { g: 'メイ', items: [

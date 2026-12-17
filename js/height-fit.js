@@ -21,6 +21,9 @@ function hfBand(c, z) { return c === 'high' ? { lo: z.sh - 6, hi: z.top + 8, tip
    standard-height fighter (Kuro, KP_REF), above his body, and applyHit makes it miss him (js/hits.js, KP_DUCK). His hurt box is unchanged. */
 let KP_DUCK = true; const KP_REF = 'ninja';
 function hfTgtZ(o, c) { if (KP_DUCK && o && o.key === 'kappa' && c === 'high' && CHARS[KP_REF]) return hfZones({ ch: CHARS[KP_REF] }); return hfZones(o); }
+// shots: a projectile whose label (or the move that fired it) is 上段（頭） flies through Kappa instead of stopping on him (js/strings.js, the two projectile loops); the class is read once, near the spawn
+function kpPass(p, d) { if (!KP_DUCK || !p || p.superHit || (p.owner && p.owner.move && p.owner.move.super) || !d || d.key !== 'kappa' || d.y > 12 || ['knock', 'down', 'launched'].includes(d.state) || d.kJug || !p.owner) return false;
+  if (p.kpCls === undefined) { const k = p.owner.key, mv = p.owner.move, L = [p.label, p.h && p.h.label, mv && mv.label]; p.kpCls = L.some(l => l && heightOfLabel(k, l) === 'high') ? 'high' : null; } return p.kpCls === 'high'; }
 function hfOpp(f) { const o = typeof other === 'function' ? other(f) : null; return o && o !== f ? o : null; }
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
     try { if (HF_ON && f && mv && !HF_SKIP.has(f.key) && f.y <= 0 && f.ch) { const c = hfClassOf(f, mv), z = c && (hfTgtZ(hfOpp(f) || f, c) || hfZones(f));
@@ -192,4 +195,11 @@ if (HB_TIGHT) { const base = startMove; startMove = function (f) { const r = bas
 let KP_LOOK = true, KP_LEGS = { l1u: 72, l1l: -82, l2u: 40, l2l: -98 }, KP_T = 30, KP_HEAD = 8;
 { const base = sigDisplayPose; sigDisplayPose = function (f) { const r = base.apply(this, arguments);
     try { if (!KP_LOOK || !r || f.key !== 'kappa' || f.y > 0 || !(f.state === 'stand' || f.state === 'guard' || f.state === 'blockstun') || f.hfCrouchT != null || f.crouchHeld || (f.state === 'blockstun' && f.cguard)) return r;
-      const q = { ...r, ...KP_LEGS, t: Math.min(r.t || 0, KP_T) }; q.hd = KP_HEAD - (q.t || 0) - (q.c || 0); return q; } catch (e) { return r; } }; }
+      const q = { ...r, ...KP_LEGS, t: Math.min(r.t || 0, KP_T) }; q.hd = KP_HEAD - (q.t || 0) - (q.c || 0);
+      const w = f.kpDuckW || 0; if (w > 0.01) { for (const k in KP_DUCK_POSE) q[k] = (q[k] || 0) + (KP_DUCK_POSE[k] - (q[k] || 0)) * w; } return q; } catch (e) { return r; } }; }
+// (a head blow or a head-height shot about to reach him: he ducks his head down to the shell, picture only; eased in over 3F, out over 6F, f.kpDuckW 0..1)
+let KP_DUCK_POSE = { t: 50, c: 16, hd: -6, a1u: 35, a1l: 100, a2u: 20, a2l: 90, l1u: 92, l1l: -118, l2u: 55, l2l: -122 };
+function kpThreat(f) { const o = hfOpp(f); if (!o) return false;
+  if (o.state === 'attack' && o.move && !o.move.proj && Math.abs(o.x - f.x) < 340) { const m = o.move, c = m.hfClass || heightOfLabel(o.key, m.label); if (c === 'high' && o.mf >= (m.startup || 0) - 6 && o.mf <= (m.startup || 0) + (m.active || 1) + 2) return true; }
+  for (const p of projs) if (p.owner !== f && !p.dead && Math.abs(p.x - f.x) < 170 && (!p.vx || Math.sign(f.x - p.x) === Math.sign(p.vx) || Math.abs(p.x - f.x) < 50) && kpPass(p, f)) return true; return false; }
+{ const base = update; update = function (f) { const r = base.apply(this, arguments); try { if (KP_LOOK && f && f.key === 'kappa') { const on = KP_DUCK && f.y <= 0 && kpThreat(f); f.kpDuckW = Math.max(0, Math.min(1, (f.kpDuckW || 0) + (on ? 0.34 : -0.17))); } } catch (e) {} return r; }; }
