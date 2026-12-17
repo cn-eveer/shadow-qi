@@ -3,7 +3,7 @@
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card tamer" data-tab="tamer" data-lang="en">
       <h2>URU<span>Beast Tamer</span></h2>
-      <p class="blurb">An Ice Age boy who rides Don the mammoth, with a stone-tipped spear. U and J are the boy's own thrusts; I is Don (tusks), K is Garu the sabre-toothed tiger (claws); every blow in the air is helped by Sora the eagle. The technique commands call the friends: Don answers ← ← + U / I / J and → → + U, Garu → → + J / K, Sora → → + I, ← ← + K and the air dives.Extra green health (+200) on the bar is lost first; once it is gone he is as sturdy as everyone else. Herd Bond (P + K) makes his blows hit harder for 10 seconds.</p>
+      <p class="blurb">An Ice Age boy who rides Don the mammoth, with a stone-tipped spear. U and J are the boy's own thrusts; I is Don (tusks), K is Garu the sabre-toothed tiger (claws); every blow in the air is helped by Sora the eagle. The technique commands call the friends: Don answers ← ← + U / I / J and → → + U, Garu → → + J / K, Sora → → + I, ← ← + K and the air dives. He has no extra health. He cannot guard lows, but a low only does its damage: it never stuns, launches or knocks him down (supers excepted). Every hit from a jumping or airborne attacker bounces him up off the floor. Herd Bond (P + K) makes his blows hit harder for 10 seconds.</p>
       <p class="note"><b>Armor (v1.7.14).</b> Don: Mammoth Charge has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
@@ -46,7 +46,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     </article>
     <article class="card tamer" data-tab="tamer" data-lang="ja">
       <h2>ウル<span>獣使いの少年</span></h2>
-      <p class="blurb">マンモスのドンに乗り、石の穂先の槍を持つ氷河期の少年。UとJは少年自身の突き、Iはドン（牙）、Kは剣歯虎ガル（爪）、空中の攻撃はすべて大鷲ソラが手伝う。技のコマンドで友だちを呼ぶ：ドンは←←＋U／I／Jと→→＋U、ガルは→→＋J／K、ソラは→→＋I、←←＋Kと空中の急降下。体力ゲージに緑の追加体力（+200）があり、先に減ります。なくなると他のキャラと同じ体力です。群れの絆（P＋K）で10秒間、攻撃が強くなる。</p>
+      <p class="blurb">マンモスのドンに乗り、石の穂先の槍を持つ氷河期の少年。UとJは少年自身の突き、Iはドン（牙）、Kは剣歯虎ガル（爪）、空中の攻撃はすべて大鷲ソラが手伝う。技のコマンドで友だちを呼ぶ：ドンは←←＋U／I／Jと→→＋U、ガルは→→＋J／K、ソラは→→＋I、←←＋Kと空中の急降下。追加体力はなし。下段はガードできないが、ダメージだけでのけぞり・浮き・ダウンにはならない（超必殺技は除く）。空中からの攻撃が当たると必ずバウンドする。群れの絆（P＋K）で10秒間、攻撃が強くなる。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Don: Mammoth Chargeは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。</p>
       <div class="scroll"><table>

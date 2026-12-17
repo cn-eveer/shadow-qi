@@ -5,6 +5,11 @@
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.16', date: '2026-12-16', notes: [
+    { g: 'ウル', items: [
+      '緑の追加体力をなくした。',
+      '下段はガードできないが、ダメージだけでのけぞり・浮き・ダウンはしない。',
+      '空中からの攻撃が当たると必ずバウンドする。',
+    ] },
     { g: 'カッパ', items: [
       '背が低いので、立ったまま上段（頭）の攻撃と頭の高さの飛び道具をよけるように（超必殺技は当たる）。迫ると頭を下げる。',
       '足を曲げた低い構えに。',

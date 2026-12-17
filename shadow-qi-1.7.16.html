@@ -2552,7 +2552,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card tamer" data-tab="tamer" data-lang="en">
       <h2>URU<span>Beast Tamer</span></h2>
-      <p class="blurb">An Ice Age boy who rides Don the mammoth, with a stone-tipped spear. U and J are the boy's own thrusts; I is Don (tusks), K is Garu the sabre-toothed tiger (claws); every blow in the air is helped by Sora the eagle. The technique commands call the friends: Don answers ← ← + U / I / J and → → + U, Garu → → + J / K, Sora → → + I, ← ← + K and the air dives.Extra green health (+200) on the bar is lost first; once it is gone he is as sturdy as everyone else. Herd Bond (P + K) makes his blows hit harder for 10 seconds.</p>
+      <p class="blurb">An Ice Age boy who rides Don the mammoth, with a stone-tipped spear. U and J are the boy's own thrusts; I is Don (tusks), K is Garu the sabre-toothed tiger (claws); every blow in the air is helped by Sora the eagle. The technique commands call the friends: Don answers ← ← + U / I / J and → → + U, Garu → → + J / K, Sora → → + I, ← ← + K and the air dives. He has no extra health. He cannot guard lows, but a low only does its damage: it never stuns, launches or knocks him down (supers excepted). Every hit from a jumping or airborne attacker bounces him up off the floor. Herd Bond (P + K) makes his blows hit harder for 10 seconds.</p>
       <p class="note"><b>Armor (v1.7.14).</b> Don: Mammoth Charge has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
@@ -2595,7 +2595,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     </article>
     <article class="card tamer" data-tab="tamer" data-lang="ja">
       <h2>ウル<span>獣使いの少年</span></h2>
-      <p class="blurb">マンモスのドンに乗り、石の穂先の槍を持つ氷河期の少年。UとJは少年自身の突き、Iはドン（牙）、Kは剣歯虎ガル（爪）、空中の攻撃はすべて大鷲ソラが手伝う。技のコマンドで友だちを呼ぶ：ドンは←←＋U／I／Jと→→＋U、ガルは→→＋J／K、ソラは→→＋I、←←＋Kと空中の急降下。体力ゲージに緑の追加体力（+200）があり、先に減ります。なくなると他のキャラと同じ体力です。群れの絆（P＋K）で10秒間、攻撃が強くなる。</p>
+      <p class="blurb">マンモスのドンに乗り、石の穂先の槍を持つ氷河期の少年。UとJは少年自身の突き、Iはドン（牙）、Kは剣歯虎ガル（爪）、空中の攻撃はすべて大鷲ソラが手伝う。技のコマンドで友だちを呼ぶ：ドンは←←＋U／I／Jと→→＋U、ガルは→→＋J／K、ソラは→→＋I、←←＋Kと空中の急降下。追加体力はなし。下段はガードできないが、ダメージだけでのけぞり・浮き・ダウンにはならない（超必殺技は除く）。空中からの攻撃が当たると必ずバウンドする。群れの絆（P＋K）で10秒間、攻撃が強くなる。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Don: Mammoth Chargeは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。</p>
       <div class="scroll"><table>
@@ -7788,7 +7788,7 @@ function heightTag(h, hb, d) {
   const c = heightClass(h, hb), s = d.ch.scale;
   return c !== 'mid' || !hb ? c : hb.y0 >= 95 * s || hb.y1 > 135 * s ? 'high' : 'mid'; // (a crouching fighter is 95 tall, a standing one 135: a blow over the standing head is a high, whatever it reaches down to)
 }
-let DUCK_BY_LABEL = false, TC_FIX = true; // (1.7.16, owner: 'the hit box overrides the label'): a high is ducked only where its box really passes over the crouching body, not because of its name
+let UR_LOW = true, UR_AIR_BOUNCE = true; let DUCK_BY_LABEL = false, TC_FIX = true; // (1.7.16, owner: 'the hit box overrides the label'): a high is ducked only where its box really passes over the crouching body, not because of its name
 const ducksUnder = (d, h, hb) => d.y <= 0 && !h.grab && (d.state === 'crouch' || (!!d.inp && !!d.inp.down && ['stand', 'guard', 'blockstun', 'recover', 'hitstun'].includes(d.state))) && heightTag(h, hb, d) === 'high'; // a crouching fighter is under a high: it misses
 function showHeight(d, side, hb, h, miss) {
   if (!game.training || game.demo || !game.heights || !hb || d.state === 'knock' || d.state === 'down') return; // (not on a juggle or someone lying down)
@@ -7888,6 +7888,8 @@ function applyHit(a, d, h, side, hb, hu) {
   const midCombo = false; // (no guarding during hit-stun: the moment it's over they can guard — nothing earlier)
   const canGuard = !trainCH && !h.unblockable && !(a.move && a.move.unblockable && a.state === 'attack') && (!d.ch.noGuard && ((d.state === 'stand' || d.state === 'crouch' || d.state === 'guard' || d.state === 'blockstun' || d.state === 'recover' || (d.state === 'walk' && d.cancelGuardT > 0) || (d.state === 'bdash' && d.st >= 8) || midCombo) && d.y <= 0 && !h.grab) || airGuard); // a throw can't be guarded; 1.7.1: walking back guards, a back-step (back dash) guards only from its 8th frame; walking or stepping forward gets hit
   const autoAll = !airGuard && autoGuardFor(d, -side), hc = heightClass(h, hb);
+  const urLowGo = UR_LOW && d.key === 'tamer' && d.y <= 0 && !['knock', 'down', 'getup'].includes(d.state) && !(a.move && a.move.super) && !h.superHit && !h.grab && hc === 'low'; /* (1.7.16, owner: a low always hits Uru, he cannot guard it, but it never stuns, launches or knocks him down: damage only) */ if (urLowGo) h = { ...h, urLow: true, noStun: true, kd: false, launch: false, relaunch: false, bounce: false, meteor: false, cpLaunch: false, neutralLaunch: false, juggle: false, stunT: 0 };
+  if (UR_AIR_BOUNCE && d.key === 'tamer' && d.y <= 0 && !['knock', 'down', 'getup'].includes(d.state) && !h.urLow && !(a.move && a.move.super) && !h.superHit && !h.grab && (a.y > 12 || (a.move && (a.move.air || a.move.kAir || a.move.kAirTech)))) h = { ...h, launch: true, bounce: true, kd: false, launchVy: h.launchVy || 11 }; /* (1.7.16, owner: every attack from the air bounces Uru) */
   const low = !!d.inp.down || d.state === 'crouch'; // (crouching: the guard is a crouching one — lows only)
   // an overhead (頭上段): a jump attack or a blow from above (a meteor, a drop, an overhead) — a crouching guard doesn't stop it and it passes no high-duck: only a standing guard does, and it combos (bounces)
   const ovh = !!(h.ovh || (h.meteor && !h.heightFixed) || h.overhead || (a.y > 12 && !h.proj && a.state === 'attack' && !h.grab && !OVH_EXEMPT.has(h.label))); if (ovh && !h.ovh) h = { ...h, ovh: true };
@@ -7906,7 +7908,7 @@ function applyHit(a, d, h, side, hb, hu) {
   // a standing guard stops highs and mids but not lows
   const noHeight = a.state === 'attack' && a.move && a.move.kNoHeight; // (kNoHeight: Kuro's supers have no height — guarded standing or crouching)
   const stunPass = !!h.stunT, // (a technique that leaves them stunned, like ← ← + I, goes through a crouching guard: only standing guard stops it)
-    lowHit = !airGuard && !noHeight && (ovh ? low : ((hc === 'low' && !low) || (hc === 'mid' && low && stunPass))); // a low must be guarded crouching (holding back or walking back doesn't stop it, nor does Aldric's auto guard); a mid hits a crouching guard
+    lowHit = urLowGo || (!airGuard && !noHeight && (ovh ? low : ((hc === 'low' && !low) || (hc === 'mid' && low && stunPass)))); // a low must be guarded crouching (holding back or walking back doesn't stop it, nor does Aldric's auto guard); a mid hits a crouching guard
   showHeight(d, side, hb, h);
   if (hc !== 'low' && !ovh && low && !airGuard && canGuard && (holding || autoAll) && !h.grab && stunPass) { /* (1.7.14: a body-height blow is guarded standing OR crouching; only a stunning technique goes through a crouching guard, like the 中段) */ // a mid against a crouching guard: it isn't guarded — it hits and knocks them down (no combo from it); a stunning technique (← ← + I) goes through too
     popText(d.x, GROUND - d.y - 175, stunPass ? L('STUN: hits a crouch guard', '気絶技：しゃがみガードに当たる') : L('MID! knocked down', '中段！ダウン'), '255,200,120');
@@ -8046,7 +8048,7 @@ function applyHit(a, d, h, side, hb, hu) {
     setState(d, 'knock'); d.juggle = air; d.jug = air ? (wasKnock ? Math.max(d.jug || 0, 2) : 2) : 0; // (still flying from this combo: the juggle count carries on, it doesn't start over)
     d.vy = h.kd ? (h.kdVy || 8.5) : 6.5; d.vx = side * (h.kd ? (h.kdVx || 4) : 1.4); d.y = Math.max(d.y, 1); // (hit out of the air: a smaller push unless it knocks them away)
   }
-  else if (h.noStun && ['stand', 'crouch', 'walk', 'dash', 'bdash', 'guard'].includes(d.state)) { d.wasCounter = false; d.nsPush = clamp((d.nsPush || 0) + (Math.sign(d.x - a.x) || a.facing) * (a.move && a.move.str ? JE_NS_PUSH_H : JE_NS_PUSH_L), -36, 36); } // (a normal bullet of Jesse's: it hurts, but they are not stunned — they can still move; it still shoves them back a few px: U/J small, I/K more — eased in over a few frames, see state.js)
+  else if (h.noStun && (['stand', 'crouch', 'walk', 'dash', 'bdash', 'guard'].includes(d.state) || (h.urLow && d.y <= 0))) { d.wasCounter = false; d.nsPush = clamp((d.nsPush || 0) + (Math.sign(d.x - a.x) || a.facing) * (a.move && a.move.str ? JE_NS_PUSH_H : JE_NS_PUSH_L), -36, 36); } // (a normal bullet of Jesse's: it hurts, but they are not stunned — they can still move; it still shoves them back a few px: U/J small, I/K more — eased in over a few frames, see state.js)
   else { if (d.repLabel === h.label && d.stuckT > 0 && !(h.superHit && a.key === 'alchemist')) d.repN = (d.repN || 0) + 1; else { d.repLabel = h.label; d.repN = 0; } setState(d, 'hitstun'); d.stun = Math.max(MIN_HITSTUN, h.stun || 16) + (counter ? counterStunOf(a) : 0); /* (a counter hit: longer — COUNTER_STUN) (no hit-stun decay: the same attack always stuns the same, however long the combo) */ d.crouchHit = low; /* (hit-stun decay: past the first few hits each one stuns less, so a string can't loop forever) */ d.vx = side * (h.push || 1) * 3 * (h.rushTag ? 1 : a.ch.pushMul || 1) * (d.ch.sturdy ? 0.5 : 1); } // knocked back by the hit (further by Mei and Lyra, except in Mei's rush strings)
   if (!h.proj) wallPush(a, d, side); // pinned at the wall: the attacker is pushed back the same way instead
   // Lightning Ball / Fire Breath: once the hit wears off they're left stunned (once until they're back on their feet)
@@ -25830,7 +25832,7 @@ const urMounted = f => f && f.key === 'tamer' && f.y <= 6 && !['hit', 'hitstun',
   return { ...hb, x0: Math.min(hb.x0, ...xs), x1: Math.max(hb.x1, ...xs), y0: Math.min(hb.y0, d.y), y1: Math.max(hb.y1, d.y + (UR_RIDE_PX + 92 + (typeof urHangOf === 'function' ? urHangOf(d) * UR_HANG_PX : 0)) * s) }; }; }
 
 /* ---- balance: the mammoth makes him a big target (hurt boxes cover Don's whole body), so he starts each round with extra green health on top of the normal bar: it is taken first, and once it is gone he is the same as everyone ---- */
-const UR_GREEN = 200;
+const UR_GREEN = 0; // (1.7.16, owner: no extra health for Uru any more; was 200)
 { const base = resetFighter; resetFighter = function (f) { const r = base.apply(this, arguments); f.greenHp = f.key === 'tamer' ? UR_GREEN : 0; f.greenFlash = 0; return r; }; }
 
 /* ---- Don stays where he was when Uru leaves him in the air: Sora carries Uru; after the landing Uru returns to the spot ---- */
@@ -27570,6 +27572,11 @@ class OpDemoCtrl {
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.16', date: '2026-12-16', notes: [
+    { g: 'ウル', items: [
+      '緑の追加体力をなくした。',
+      '下段はガードできないが、ダメージだけでのけぞり・浮き・ダウンはしない。',
+      '空中からの攻撃が当たると必ずバウンドする。',
+    ] },
     { g: 'カッパ', items: [
       '背が低いので、立ったまま上段（頭）の攻撃と頭の高さの飛び道具をよけるように（超必殺技は当たる）。迫ると頭を下げる。',
       '足を曲げた低い構えに。',

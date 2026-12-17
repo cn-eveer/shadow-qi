@@ -91,7 +91,7 @@ const urMounted = f => f && f.key === 'tamer' && f.y <= 6 && !['hit', 'hitstun',
   return { ...hb, x0: Math.min(hb.x0, ...xs), x1: Math.max(hb.x1, ...xs), y0: Math.min(hb.y0, d.y), y1: Math.max(hb.y1, d.y + (UR_RIDE_PX + 92 + (typeof urHangOf === 'function' ? urHangOf(d) * UR_HANG_PX : 0)) * s) }; }; }
 
 /* ---- balance: the mammoth makes him a big target (hurt boxes cover Don's whole body), so he starts each round with extra green health on top of the normal bar: it is taken first, and once it is gone he is the same as everyone ---- */
-const UR_GREEN = 200;
+const UR_GREEN = 0; // (1.7.16, owner: no extra health for Uru any more; was 200)
 { const base = resetFighter; resetFighter = function (f) { const r = base.apply(this, arguments); f.greenHp = f.key === 'tamer' ? UR_GREEN : 0; f.greenFlash = 0; return r; }; }
 
 /* ---- Don stays where he was when Uru leaves him in the air: Sora carries Uru; after the landing Uru returns to the spot ---- */
