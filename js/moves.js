@@ -1228,7 +1228,7 @@ function specialMoveBase(id) {
       hitFrom: 8, hitbox: [20,80,70,145], multi: 3, interval: 5, dmg: 22, lastDmg: 34, stun: 18, bstun: 10, push: 1.5, lastPush: 3, launch: true, launchVy: 12, type: 'mid', hitstop: 6, gdrain: 10, // raised off the floor: the lariat is a swinging arm at chest/head height, not something that should also catch a low crouch
       onStart(f, o) { f.facing = Math.sign(o.x - f.x) || f.facing; },
       onFrame(f, o, mf) { // a small backstep, then a jumping spinning lariat forward
-        if (mf <= 6) { f.vx = -f.facing * 3; f.y = 0; } else if (mf <= 8) f.vx = 0;
+        if (f.key === 'brawler') { if (mf <= 8) f.vx = 0; } /* (1.7.16: Tetsu no back-step, +50 px reach) */ else if (mf <= 6) { f.vx = -f.facing * 3; f.y = 0; } else if (mf <= 8) f.vx = 0;
         const end = f.key === 'brawler' ? f.move.startup + f.move.active : 32, reach = f.key === 'brawler' ? 320 : 230; // (Tetsu's spins further and longer)
         if (mf === 8) { f.tor = { x0: f.x, tx: clamp(f.x + f.facing * Math.min(reach, Math.max(70, Math.abs(o.x - f.x) - 10)), WALL_L, WALL_R) }; sfx('slash'); }
         if (mf > 8 && mf <= end) { const e = (mf - 8) / (end - 8); f.vx = 0; f.x = lerpV(f.tor.x0, f.tor.tx, mf - 8, f.key === 'brawler' ? TETSU_RUN : 11); f.y = 85 * Math.sin(Math.PI * e); }

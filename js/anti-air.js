@@ -26,3 +26,6 @@ if (SPEC.ninja) Object.assign(SPEC.ninja.HT, { 'Dragon Drop Kick': 'ovh', 'Drago
 { const base = update; update = function (f, o, inp) { const mv = f && f.state === 'attack' && f.move;
   if (mv && mv.super && !mv.kTackle && !mv.kPower && isSpec(f) && o && o !== f && o.state === 'knock' && o.y > 0 && o.hp > 0 && !o.ko) { o.floatT = Math.max(o.floatT || 0, 3); o.vy = clamp(o.vy, -1, 2); }
   return base.apply(this, arguments); }; }
+
+// (1.7.16, owner: 'Tetsu ← ← + K is not hitting' + 'animation = hit box = label': the Lariat's arm sweeps at 108-158 px, the head band, and a crouch ducks it; it is labelled for what it hits)
+if (SPEC.brawler) SPEC.brawler.HT['Cyclone Lariat'] = 'high';
