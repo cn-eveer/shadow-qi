@@ -6,27 +6,28 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h2>KAPPA<span>Mythic Kappa</span></h2>
       <p class="blurb">A small, round, very cute kappa with a turtle shell and a dish of water on his head, and a wild animal at heart: he crouches low, claws and snaps with his beak, dives along the floor on his belly and calls the water to fight for him. His claws are short, so he darts in; his shell and the water cover the rest. He never kicks and he has no throws of his own: the grab is the only one.</p>
       <p class="note"><b>Armor (v1.7.14).</b> Claw Frenzy has armor from frame 4 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
+      <p class="note"><b>Short (v1.7.16).</b> Kappa is low enough that every High (head) blow passes over him while he is on his feet, head-height shots included: he does not need to crouch for it, he ducks his head down to his shell as it comes. Supers still hit him.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every blow has a pose, a footwork and water of its own (a skitter in behind a claw, a belly dive along the floor, a geyser under them, a shell slammed forward). The hit box is the claw, the beak or the shell as the table says: his reach is short.</p>
       <p class="note"><b>Theme.</b> River spirit · teal and water blue. Signatures: the Whirlpool Spin that ends the five-hit string, the Geyser, and the High Tide that floods the whole stage.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Claw Jab<small>High. 6F · −6 guarded · +2 on hit. A skitter in, the claw jabbed out at head height.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Ankle Claw<small>Low. 5F · −6 guarded · +2 on hit. Crouched, the claw raked along their ankles.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Rending Claws<small>High. 9F · −12 guarded · knockdown. Both claws over his head, then crossed down in an X.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Beak Snap<span class="tg aa">Anti-air</span><small>High. 7F · −8 guarded · +4 on hit. The head drawn back, then the beak snapping out in a lunge. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Creek Jab<small>Low. 7F · −10 guarded · +3 on hit. A quick claw out of the crouch.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Belly Dive<small>Low. 8F · −12 guarded · +3 on hit. He dives in head first and slides along the floor, flat and low.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Claw Jab<small>High. 11F · −6 guarded · +2 on hit. A skitter in, the claw jabbed out at head height.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Ankle Claw<small>Low. 11F · −6 guarded · +2 on hit. Crouched, the claw raked along their ankles.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Rending Claws<small>High. 11F · −12 guarded · knockdown. Both claws over his head, then crossed down in an X.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Beak Snap<span class="tg aa">Anti-air</span><small>High. 11F · −8 guarded · +4 on hit. The head drawn back, then the beak snapping out in a lunge. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Creek Jab<small>Low. 11F · −10 guarded · +3 on hit. A quick claw out of the crouch.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Belly Dive<small>Low. 11F · −12 guarded · +3 on hit. He dives in head first and slides along the floor, flat and low.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Surfacing Rake<small>Low. 11F · −16 guarded · launches. The claws brought up from the floor with a splash.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Shell Sweep<small>Low. 7F · −16 guarded · knockdown. The shell and tail swept along the floor.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Shell Sweep<small>Low. 11F · −16 guarded · knockdown. The shell and tail swept along the floor.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Rake / Air Claw Drop / Air Rending Claws / Water Drop<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
           <tr><td>Claw Plunge<small>Mid. Claws first, straight down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Shell Drop<small>Mid. The shell dropped on them from the air: a bounce, 70 damage. It always bounces, even deep in a combo.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Dish Throw<small>High. 15F up close (34F from 300 px away) · −5 guarded (+4 from far away) · +4 on hit (+21 from far away). The dish on his head flies out spinning and comes back (he’s bald until it does). One hit; from far away he is ahead after it, so a U follows.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Water Bubble<small>Mid. 22F to throw; a lobbed bubble that bursts on them about 50 frames later and leaves them dizzy and dripping (56F of stun on a hit). It lands long after he has recovered, so it has no guard number: it is a trap.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Claw Frenzy<span class="tg arm">Armor</span><small>High. 14F · −12 guarded · knockdown. He charges across the stage, armored, and rakes them down in a wild X (one hit).</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Water Cannon<small>High. 14F · recovery 32F · −32 guarded · knockdown. A jet of water from his beak, across about two fifths of the stage.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Water Cannon<small>High. 28F · recovery 20F · −20 guarded · knockdown. A jet of water from his beak, across about two fifths of the stage.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Belly Slide<small>Low. 18F · −8 guarded · launches. He drops flat and slides in along the floor.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Pounce<span class="tg ovh">Mid</span><span class="tg arm">Armor</span><small>Mid. 26F · −19 guarded · bounces them. A leap like a wild animal, claws first. Armor from frame 4 to the end of its active frames (absorbs one hit; the one mid with armor, by design).</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Pounce<span class="tg ovh">Mid</span><span class="tg arm">Armor</span><small>Mid. 27F · −19 guarded · bounces them. A leap like a wild animal, claws first. Armor from frame 4 to the end of its active frames (absorbs one hit; the one mid with armor, by design).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Shell Parry<small>A parry from the 4th frame for 14 frames: he curls into the shell. A blow from the front is caught and the shell bumps them away (50 damage, knockdown).</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Shell Spin Dash<small>Low. 18F · −17 guarded · 74, knockdown. He goes back into his shell, spinning upright like a top, then dashes in low. Do ← ← + I again while he is spinning (before the blow) for another spin dash — twice in a row at most, and the second has no armor. Press ↓ while it is going, before the blow comes out, to cancel it: he still spins back and goes forward, but nothing strikes, and he is back in neutral a moment later. Buttons pressed during it do nothing. Armored from the spin to the end of the blow: it takes a hit and keeps going. Landing on a counter or a punish (a blow that has just missed), it launches them for a juggle.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Shell Guard<small>Turns his back and pulls into his shell: blows bounce off, projectiles fly straight back at whoever threw them, and Lyra’s magic and Jesse’s shots leave them stunned. If something hit the shell, he spins out of it: one hit, 56 damage, knockdown.</small></td><td class="cmd">← ← + J</td></tr>
@@ -34,8 +35,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>High Tide (power-up, 1 bar)<small>A long, unguarded gathering (56F): a hit stops it. For 10 s the stage floods: he swims fast (1.5×) and can swim up and down, his guard meter fills quickly, and all his blows do 1.25× health damage (not more guard-meter damage). Whoever he fights wades: they walk and jump slower and are slow to start an attack. When he attacks from far away he swims in first, at a steady pace, and the blow comes out once he is near. His blows poison: 3 HP every half second while the tide lasts, never the last HP. His dashes run twice as fast during the tide. The tide goes out when it ends.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2: Rapids Rake (2 bars)<small>He rushes in and rakes them five times with both claws, the last a whirlpool that knocks them down. 245 damage (the last counts double); 0.7× inside a combo (about 172). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
-          <tr class="super"><td>Lv3: Torrent Fury (3 bars)<small>He rushes in and rakes them twelve times, faster and harder with every rake (10 damage rising to 41), then a whirlpool slam knocks them down. About 395 damage (the last counts double); about 275 inside a combo. Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv2: Rapids Rake (2 bars)<small>He rushes in and rakes them five times with both claws, the last a whirlpool that knocks them down. 245 damage (the last counts double); 0.7× inside a combo (about 172). Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3: Torrent Fury (3 bars)<small>He rushes in and rakes them twelve times, faster and harder with every rake (10 damage rising to 41), then a whirlpool slam knocks them down. About 395 damage (the last counts double); about 275 inside a combo. Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <h3>Strings</h3>
@@ -68,27 +69,28 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h2>カッパ<span>幻獣カッパ</span></h2>
       <p class="blurb">亀の甲羅と頭に水の皿を載せた、小さくて丸くてとても可愛いカッパ。心は野生の獣：低く身を沈め、爪で引っ掻き、くちばしで噛みつき、腹ばいで床を滑り、水を呼んで戦う。爪は短いので素早く踏み込み、甲羅と水がそれを補う。蹴りはなく、独自の投げ技もない：つかみは共通のものだけ。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Claw Frenzyは4フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
+      <p class="note"><b>小柄（v1.7.16）。</b>カッパは背が低いので、立っているだけで上段（頭）の攻撃はすべて頭上を通る（しゃがみ不要、頭上の飛び道具・射撃も含む）。迫ると頭を甲羅まで下げてかわす。超必殺技は当たる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。すべての攻撃に専用のポーズと足運びと水の演出がある（爪の陰での小走り、床を滑る腹ばいダイブ、足元から噴く間欠泉、甲羅の叩きつけ）。当たり判定は表のとおりの爪・くちばし・甲羅で、リーチは短い。</p>
       <p class="note"><b>テーマ。</b> 川の精霊・ティールと水色。決め手：5ヒット連携を締める渦潮スピン、間欠泉、そしてステージ全体を水没させる満ち潮。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>爪突き<small>上段。6F・ガード−6・ヒット+2。小走りで踏み込み、頭の高さに爪を突き出す。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>足元爪<small>下段。5F・ガード−6・ヒット+2。しゃがんで足首を爪でかく。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>引き裂き爪<small>上段。9F・ガード−12・ダウン。両の爪を頭上に振りかぶり、X字に振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>くちばし噛みつき<span class="tg aa">対空</span><small>上段。7F・ガード−8・ヒット+4。頭を引き、踏み込んでくちばしで噛みつく。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>小川の爪突き<small>下段。7F・ガード−10・ヒット+3。しゃがんだまま素早く爪を突き出す。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>腹ばいダイブ<small>下段。8F・ガード−12・ヒット+3。頭から飛び込み、平たく低く床を滑る。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>爪突き<small>上段。11F・ガード−6・ヒット+2。小走りで踏み込み、頭の高さに爪を突き出す。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>足元爪<small>下段。11F・ガード−6・ヒット+2。しゃがんで足首を爪でかく。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>引き裂き爪<small>上段。11F・ガード−12・ダウン。両の爪を頭上に振りかぶり、X字に振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>くちばし噛みつき<span class="tg aa">対空</span><small>上段。11F・ガード−8・ヒット+4。頭を引き、踏み込んでくちばしで噛みつく。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>小川の爪突き<small>下段。11F・ガード−10・ヒット+3。しゃがんだまま素早く爪を突き出す。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>腹ばいダイブ<small>下段。11F・ガード−12・ヒット+3。頭から飛び込み、平たく低く床を滑る。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>浮上かき<small>下段。11F・ガード−16・打ち上げ。水しぶきとともに床から爪を振り上げる。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>甲羅払い<small>下段。7F・ガード−16・ダウン。甲羅と尾で床をなぎ払う。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>甲羅払い<small>下段。11F・ガード−16・ダウン。甲羅と尾で床をなぎ払う。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中かき／空中爪落とし／空中引き裂き爪／水滴<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU / J / I / K</td></tr>
           <tr><td>爪の急降下<small>中段。空中から爪を先に真下の相手へ：ダウン、70ダメージ。</small></td><td class="cmd">空中で→ → + I</td></tr>
           <tr><td>甲羅落とし<small>中段。空中から甲羅を叩きつける：バウンド、70ダメージ。コンボ中でも必ずバウンドする。コンボ中でも必ずバウンドする。</small></td><td class="cmd">空中で← ← + K</td></tr>
           <tr><td>皿投げ<small>上段。近くで15F（300px離れると34F）・ガード−5（遠くからは+4）・ヒット+4（遠くからは+21）。頭の皿が回転しながら飛んで戻ってくる（戻るまでは皿なし）。ヒットは1回。遠くから当たるとこちらが有利なのでUが続く。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>水玉<small>中段。投げるまで22F。放物線を描く水泡が約50フレーム後に弾け、相手を濡らして目を回す（ヒット時56Fの気絶）。着弾はカッパが動けるようになったずっと後なのでガード硬直差はなし：罠として使う。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>狂乱の爪<span class="tg arm">アーマー</span><small>上段。14F・ガード−12・ダウン。アーマー付きで画面を駆け抜け、荒々しいX字の爪で叩き伏せる（1ヒット）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>水鉄砲<small>上段。14F・硬直32F・ガード−32・ダウン。くちばしから放つ水流が画面の約5分の2を貫く。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>水鉄砲<small>上段。28F・硬直20F・ガード−20・ダウン。くちばしから放つ水流が画面の約5分の2を貫く。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>腹ばいスライド<small>下段。18F・ガード−8・打ち上げ。平たく伏せて床を滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>飛びかかり<span class="tg ovh">中段</span><span class="tg arm">アーマー</span><small>中段。26F・ガード−19・バウンド。野獣のように爪を先に飛びかかる。4フレ目から持続の終わりまでアーマー（1発耐える。中段で唯一アーマーがある技）。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>飛びかかり<span class="tg ovh">中段</span><span class="tg arm">アーマー</span><small>中段。27F・ガード−19・バウンド。野獣のように爪を先に飛びかかる。4フレ目から持続の終わりまでアーマー（1発耐える。中段で唯一アーマーがある技）。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>甲羅受け流し<small>4フレ目から14フレームの受け流し：甲羅に丸まる。正面の攻撃を受けると甲羅で突き飛ばす（50ダメージ・ダウン）。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>甲羅スピンダッシュ<small>下段。18F・ガード−17・74・ダウン。甲羅に入って、立ったまま独楽のように回りながら後ろへ下がり、低く突っ込む。回っている間（攻撃が出る前）に←←+Iをもう一度入れるとスピンダッシュをやり直せる（連続2回まで。2回目はアーマーなし）。出ている間（攻撃が出る前）に↓を押すとキャンセル：回って前に進むが攻撃は出ず、すぐに立ち状態に戻る。途中でボタンを押しても何も起きない。回り始めから攻撃が当たるまでアーマー付き：攻撃を受けても止まらない。カウンターや確定反撃（空振りした相手）に当たると打ち上げて追撃へ。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>甲羅ガード<small>背を向けて甲羅に引っ込む：攻撃は弾かれ、飛び道具は撃った相手へそのまま跳ね返り、ライラの魔法やジェシーの弾は相手を気絶させる。甲羅に何か当たると回転して飛び出す：1ヒット、56ダメージ、ダウン。</small></td><td class="cmd">← ← + J</td></tr>
@@ -96,8 +98,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>満ち潮（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）。10秒間ステージが水没する：カッパは速く泳ぎ（1.5倍）、上下にも泳げ、ガードゲージが素早く回復し、全ての攻撃が1.25倍のダメージ（ガードゲージへのダメージは変わらない）。相手は水に足を取られ、歩きもジャンプも遅くなり、攻撃の出も遅くなる。遠くから攻撃すると、まず一定の速さで泳いで近づき、近づいたところで技が出る。攻撃は毒を与える：潮が続く間0.5秒ごとに3ダメージ、HPは1より減らない。潮の間、ダッシュ技は2倍の速さになる。終わると潮が引く。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。最初の1フレームから技の終わりまでアーマー（1発耐える・無敵ではない）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。駆け寄って掴み、投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2超必殺技：急流の爪（2ゲージ）<small>駆け寄って両の爪で5連撃、最後は渦潮で倒す。245ダメージ（最後は2倍）、コンボ中は0.7倍（約172）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
-          <tr class="super"><td>Lv3超必殺技：激流の乱舞（3ゲージ）<small>突進して12回爪で切り裂く。だんだん速く、重くなり（10ダメージから41まで）、最後は渦潮の叩きつけでダウン。約395ダメージ（最後は2倍）、コンボ中は約275。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv2超必殺技：急流の爪（2ゲージ）<small>駆け寄って両の爪で5連撃、最後は渦潮で倒す。245ダメージ（最後は2倍）、コンボ中は0.7倍（約172）。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3超必殺技：激流の乱舞（3ゲージ）<small>突進して12回爪で切り裂く。だんだん速く、重くなり（10ダメージから41まで）、最後は渦潮の叩きつけでダウン。約395ダメージ（最後は2倍）、コンボ中は約275。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <h3>連続技</h3>

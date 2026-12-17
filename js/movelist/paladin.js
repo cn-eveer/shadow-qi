@@ -10,21 +10,21 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Auto guard.</b> Standing still, he guards by himself (except throws). The moment he moves or attacks he can be hit like anyone else.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Shield Jab<small>High. 8F · −6 guarded · +2 on hit. A step in behind the shield.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Low Cut<small>Low. 7F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Shield Jab<small>High. 11F · −6 guarded · +2 on hit. A step in behind the shield.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Low Cut<small>Low. 11F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>Heavy Cleave<span class="tg aa">Anti-air</span><small>High. 11F · −12 guarded · knockdown. The greatsword brought down from mid.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Heavy Thrust<small>High. 9F · −8 guarded · +4 on hit. A lunging thrust.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Crouch Shield Jab<small>Low. 9F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Crouch Sword Poke<small>Low. 10F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Heavy Thrust<small>High. 11F · −8 guarded · +4 on hit. A lunging thrust.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Crouch Shield Jab<small>Low. 11F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Crouch Sword Poke<small>Low. 11F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Rising Blade<small>High. 13F · −16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Shield Trip<small>Low. 9F · −16 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Shield Trip<small>Low. 11F · −16 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Pommel / Air Knee / Air Cleave / Air Shield Drop<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
           <tr><td>Smiting Dive<small>Mid. The sword driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Shield Drop<small>Mid. The shield dropped on them from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Light Wave<small>High. 14F up close (33F from 300 px away) · −5 guarded (+4 from far away) · +4 on hit (+17 from far away). A crescent of light across the stage; long hit-stun and guard-stun, so from far away he is ahead after it.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Shield Throw<small>Mid. 18F up close (33F from 300 px away) · −5 guarded (+4 from far away) · stuns. The shield flung out, spinning (it is off his arm while it flies). It goes through a crouching guard.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Rampart Charge<span class="tg arm">Armor</span><small>High. 14F · −12 guarded · knockdown. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Judgement Thrust<small>High. 14F · −23 guarded · launches. A lunging thrust with a blade of light.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Rampart Charge<span class="tg arm">Armor</span><small>High. 17F · −12 guarded · knockdown. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Judgement Thrust<small>High. 17F · −23 guarded · launches. A lunging thrust with a blade of light.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Crouching Slash<small>Low. 22F · −8 guarded · bounces them. He runs in low and cuts at their legs.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Crusader Leap<span class="tg ovh">Mid</span><small>Mid. 32F · −19 guarded · bounces them. A heavy leap; he crashes down sword first.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Bulwark Parry<small>A shield parry from the 4th frame for 14 frames. A blow from the front is caught and he shoves them far away, unhurt. Works even while guarding. It also parries jump attacks and mids from above, and holds 12 frames longer against them.</small></td><td class="cmd">← ← + U</td></tr>
@@ -34,8 +34,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Oath of Light (power-up, 1 bar)<small>A long, unguarded gathering (56F): a hit stops it. For 10 s a halo wards him: his guard meter refills fast (about 18 a second), each guarded hit costs him half as much, his blows are 3 frames less punishable on guard, and all his blows do 1.25× health damage (not more guard-meter damage).</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2: Cross of Judgement (2 bars)<small>Six cuts, the last a cross of light that knocks them down. 245 damage (the last counts double); 0.7× inside a combo (about 172). Invincible while it plays.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
-          <tr class="super"><td>Lv3: Sanctuary (3 bars)<small>He plants the sword, wings of light open and a dome swells: eight pulses burn everyone inside, then it bursts. About 395 damage (the last counts double); about 275 inside a combo. His guard meter refills and he mends a little. Invincible while it plays.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv2: Cross of Judgement (2 bars)<small>Six cuts, the last a cross of light that knocks them down. 245 damage (the last counts double); 0.7× inside a combo (about 172). Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3: Sanctuary (3 bars)<small>He plants the sword, wings of light open and a dome swells: eight pulses burn everyone inside, then it bursts. About 395 damage (the last counts double); about 275 inside a combo. His guard meter refills and every pulse that lands mends him: 35% of the damage it does (about 110 HP for the whole hit, a little on a guard). Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <h3>Strings</h3>
@@ -72,21 +72,21 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>オートガード。</b> 静かに立っているときは自動でガードする（投げ以外）。動いたり攻撃した瞬間は普通に当たる。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>盾突き<small>上段。8F・ガード−6・ヒット+2。盾の陰で踏み込む。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>下段斬り<small>下段。7F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>盾突き<small>上段。11F・ガード−6・ヒット+2。盾の陰で踏み込む。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>下段斬り<small>下段。11F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>大斬り<span class="tg aa">対空</span><small>上段。11F・ガード−12・ダウン。大剣を頭上から振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>大突き<small>上段。9F・ガード−8・ヒット+4。踏み込みの突き。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>しゃがみ盾突き<small>下段。9F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>しゃがみ剣突き<small>下段。10F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>大突き<small>上段。11F・ガード−8・ヒット+4。踏み込みの突き。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>しゃがみ盾突き<small>下段。11F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>しゃがみ剣突き<small>下段。11F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>剣上げ<small>上段。13F・ガード−16・打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>盾足払い<small>下段。9F・ガード−16・ダウン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>盾足払い<small>下段。11F・ガード−16・ダウン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中柄打ち／空中膝／空中大斬り／空中盾落とし<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
           <tr><td>裁きの急降下<small>中段。空中から剣を突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
           <tr><td>盾落とし<small>中段。空中から盾を落とす：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
           <tr><td>光波<small>上段。近くで14F（300px離れると33F）・ガード−5（遠くからは+4）・ヒット+4（遠くからは+17）。光の三日月が画面を飛ぶ。のけぞり・ガード硬直が長く、遠くから当たったあとはアルドリックが有利。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>盾投げ<small>中段。近くで18F（300px離れると33F）・ガード−5（遠くからは+4）・ヒット：気絶。盾を回転させて投げる（飛んでいる間は腕から外れる）。しゃがみガードを抜ける。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>城壁突撃<span class="tg arm">アーマー</span><small>上段。14F・ガード−12・ダウン。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>裁きの突き<small>上段。14F・ガード−23・打ち上げ。光の刃をのばす突進突き。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>城壁突撃<span class="tg arm">アーマー</span><small>上段。17F・ガード−12・ダウン。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>裁きの突き<small>上段。17F・ガード−23・打ち上げ。光の刃をのばす突進突き。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>しゃがみ斬り<small>下段。22F・ガード−8・バウンド。低く駆け込み足元を斬る。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>聖戦の跳躍<span class="tg ovh">中段</span><small>中段。32F・ガード−19・バウンド。重い跳躍から剣ごと落下する。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>盾受け流し<small>4フレ目から14フレ続く盾の構え。正面の攻撃を受けると遠くへ突き放す（ダメージなし）。ガード中にも出せる。空中攻撃と中段には12フレーム長く効く。</small></td><td class="cmd">← ← + U</td></tr>
@@ -96,8 +96,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>光の誓い（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）。10秒間、光の輪が身を守る：ガードゲージが素早く回復（毎秒約18）し、ガードの消耗は半分、技はガードされても3フレーム軽くなり、全ての攻撃が1.25倍のダメージ（ガードゲージへのダメージは変わらない）。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。最初の1フレームから技の終わりまでアーマー（1発耐える・無敵ではない）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。駆け寄って掴み、投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2超必殺技：裁きの十字（2ゲージ）<small>六連斬り、最後は光の十字で倒す。245ダメージ（最後は2倍）、コンボ中は0.7倍（約172）。演出中は無敵。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
-          <tr class="super"><td>Lv3超必殺技：聖域（3ゲージ）<small>剣を突き立てると光の翼が開き、ドームが広がる。8回の波動が中の相手を焼き、最後に爆裂。約395ダメージ（最後は2倍）、コンボ中は約275。ガードゲージが回復し体力も少し戻る。演出中は無敵。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv2超必殺技：裁きの十字（2ゲージ）<small>六連斬り、最後は光の十字で倒す。245ダメージ（最後は2倍）、コンボ中は0.7倍（約172）。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3超必殺技：聖域（3ゲージ）<small>剣を突き立てると光の翼が開き、ドームが広がる。8回の波動が中の相手を焼き、最後に爆裂。約395ダメージ（最後は2倍）、コンボ中は約275。ガードゲージが回復し、当たった波動ごとに与えたダメージの35%だけ体力が戻る（全段ヒットで約110、ガードされても少し）。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <h3>連続技</h3>

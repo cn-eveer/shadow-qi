@@ -318,7 +318,7 @@ const TK_RGB = '255,150,70', tkCol = f => f && f.key === 'ninja' ? '140,90,230' 
     if (f.key === 'ninja') { if (approach) { (f.kDashTrail = f.kDashTrail || []).push({ x: f.x + (f.animDX || 0), y: f.y, pose: { ...f.pose }, hu: f.hipUp }); if (f.kDashTrail.length > 5) f.kDashTrail.shift();
         if (game.frame % 2 === 0) parts.push({ type: 'aura', x: f.x - f.facing * rnd(10, 40), y: GROUND - rnd(20, 110), vx: -f.facing * rnd(0.5, 1.5), vy: -rnd(0.2, 0.8), life: 14, max: 14, r: rnd(3, 6), col: '150,110,230' }); }
       else if (f.kDashTrail) { f.kDashTrail.shift(); if (!f.kDashTrail.length) f.kDashTrail = null; } }
-    if (f.key === 'brawler' && mv && H && H[0] && !mv.kTackle) {
+    if (f.key === 'brawler' && mv && H && H[0] && !mv.kTackle && mv.id !== 'tornado') {
       if (approach && f.mf % 5 === 0) { dustAt(f.x - f.facing * 14, false); sfx('land'); } // (each heavy sliding step)
       const moved = Math.abs(f.x - (f.kDX0 != null ? f.kDX0 : f.x)) > 20;
       if (moved && f.mf === H[0].su - 1 && f.kStompMv !== mv) { f.kStompMv = mv; dustAt(f.x + f.facing * 20, true); game.shake = Math.max(game.shake, 6); // (the 震脚 stamp as he strikes)

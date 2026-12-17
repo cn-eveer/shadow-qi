@@ -9,7 +9,7 @@ Object.assign(POSES, {
 });
 const GRAB_DMG = 150; // a big throw: 15% of the HP (it is a high, it can be ducked or jumped, and it costs a punch's worth of risk)
 function specGrabAdd(key, P) { if (!SPEC[key]) return; // (P: a fighter's own poses for the rush, and the throw — aldric-style.js adds Aldric this way: he loads after this file)
-  const id = 'grab_' + key, row = { nm: 'Grab', hits: [{ l: 'Grab', h: 'high', su: 22, ac: 4, rc: 32, g: null, ht: 'hit:kd', a: [0, 74, 0, 100], dm: GRAB_DMG, tr: 230 }] };
+  const id = 'grab_' + key, row = { nm: 'Grab', hits: [{ l: 'Grab', h: 'high', su: 22, ac: 4, rc: 32, g: null, ht: 'hit:kd', a: [0, 74, 45, 106], dm: GRAB_DMG, tr: 230 }] };
   KSEQ[id] = specSeqDef(row, { go: 'dash', goPose: (P && P.reach) || 'grabReach', winds: [(P && P.reach) || 'grabReach'], poses: [(P && P.throw) || 'grabThrow'] }, { owner: key, grab: true, eff: 'kd' });
   SPEC[key].ids.add(id); SPEC[key].grab = id; }
 for (const key of ['ninja', 'brawler', 'staff', 'psychic']) specGrabAdd(key);

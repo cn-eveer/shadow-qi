@@ -86,9 +86,9 @@ function invMotif(f, X, Y, s, fx) { // drawn over the fighter, additive light
   }
   return r; }; }
 { const base = drawFighter; drawFighter = function (f) { // (INVINCIBLE, 1.7.14 owner: the whole body outline is filled with a steady grey highlight — no mirror flicker, no ghost trail, no orbiting motif, no text)
-  if (invLive(f)) { const s = f.ch.scale, X = f.x + (f.animDX || 0), Y = GROUND - f.y;
-    const r = base.apply(this, arguments);
-    ctx.save(); drawBody(f.key, f.pose, X, Y, f.facing, f.hipUp, { scale: s, tint: glowTint('170,175,185'), alpha: 0.55 }); ctx.restore();
+  if (invLive(f)) { // (1.7.16, owner: 'muteki is hard to see': the character's OWN drawing is turned grey and given a white rim, so it sits exactly on the body whatever the pose)
+    ctx.save(); ctx.filter = 'grayscale(0.2) brightness(1.06) drop-shadow(0 0 2px rgba(205,210,220,0.6))';
+    const r = base.apply(this, arguments); ctx.restore();
     return r; }
   return base.apply(this, arguments); }; }
 { const base = drawFighter; drawFighter = function (f) {

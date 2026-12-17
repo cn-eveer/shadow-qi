@@ -710,6 +710,7 @@ function pjUpdate(p) {
     if (overlap(hb, fb)) { const back = Math.sign(p.owner.x - tgt.x) || -tgt.facing; p.owner = tgt; p.vx = -p.vx || back * 8; p.vy = -p.vy * 0.5; p.dir = -p.dir; p.boomerang = 0; p.reflected = true; p.n = 0; p.life = Math.max(p.life, 40); if (p.h) p.h = { ...p.h, label: (p.h.label || '') + ' (reflected)' };
       popText(tgt.x, GROUND - 160, 'REFLECT!', '150,215,255'); sparks(p.x, GROUND - p.y, 'block'); sfx('block'); return; }
   }
+  if (hu && typeof kpPass === 'function' && kpPass(p, tgt)) return; // (Kappa: a head-height shot flies over him)
   if (hu && overlap(hb, hu) && parryReflect(tgt, p)) return;
   if (hu && overlap(hb, hu)) {
     if (p.explode) { pjExplode(p); p.dead = true; return; }
@@ -954,6 +955,7 @@ function updateProjs() {
         if (tgt.move.reflectAll && p.type !== 'clone' && p.type !== 'decoy' && p.type !== 'guardShadow' && p.type !== 'staffBoom' && p.type !== 'aegis' && p.type !== 'trap') { const back = Math.sign(p.owner.x - tgt.x) || -tgt.facing; p.owner = tgt; p.reflected = true; p.vx = -p.vx || back * 8; p.vy = -p.vy * 0.5; p.dir = -p.dir; p.boomerang = 0; popText(tgt.x, GROUND - 180, 'REFLECT!', '150,215,255'); sfx('block'); continue; } // the kappa's shell sends it straight back
         p.dead = true; sparks(p.x, GROUND - p.y, 'clash'); sfx('block'); continue; } // the spinning staff swats it away
     }
+    if (hu && typeof kpPass === 'function' && kpPass(p, tgt)) continue; // (Kappa: a head-height shot flies over him)
     if (hu) {
       const hb = projBox(p);
       if (overlap(hb, hu) && ['qi', 'homing', 'shuriken', 'orb'].includes(p.type) && parryReflect(tgt, p)) continue; // (Earth Stomp's wave isn't sent back: parried, it stops)

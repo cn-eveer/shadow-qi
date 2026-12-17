@@ -252,21 +252,21 @@ const JE_RANGE = Math.round(340 * 0.6); // (204: what his longest normal, Twin S
   const tk = specSeqDef({ nm: 'Pistol-Whip Charge', hits: [hit('Pistol Whip', 'mid', 15, 5, 34, -22, 'hit:launch', [25, 120, 55, 115], 60, { tr: 330 })] },
     { go: 'dash', goPose: 'jeRamSet', winds: ['jeRamSet'], poses: ['jeRam'], tackle: true }, { owner: 'gunman', tackle: true });
   tk.armor = [1, tk.hits[0].su - 1 + tk.hits[0].act]; KSEQ.jeTackle = tk; SPEC.gunman.ids.add('jeTackle'); SPEC.gunman.HT['Pistol Whip'] = 'mid';
-  const gr = specSeqDef({ nm: 'Grab', hits: [hit('Grab', 'high', 22, 4, 32, null, 'hit:kd', [0, 74, 0, 100], GRAB_DMG, { tr: 230 })] }, { go: 'dash', goPose: 'jeGrabReach', winds: ['jeGrabReach'], poses: ['jeGrabThrow'] }, { owner: 'gunman', grab: true, eff: 'kd' });
+  const gr = specSeqDef({ nm: 'Grab', hits: [hit('Grab', 'high', 22, 4, 32, null, 'hit:kd', [0, 74, 45, 106], GRAB_DMG, { tr: 230 })] }, { go: 'dash', goPose: 'jeGrabReach', winds: ['jeGrabReach'], poses: ['jeGrabThrow'] }, { owner: 'gunman', grab: true, eff: 'kd' });
   KSEQ.grab_gunman = gr; SPEC.gunman.ids.add('grab_gunman'); SPEC.gunman.grab = 'grab_gunman'; SPEC.gunman.HT.Grab = 'high';
   // Bullet Hail (Lv2): five shots fanned from the hip, then a heavy one; every shot lands on them from where he stands
-  const BOX = [20, 520, 10, 180], hs = [hit('Hail Shot', 'mid', 20, 3, 0, null, null, BOX, 35)];
-  for (let i = 1; i < 5; i++) hs.push(hit('Hail Shot', 'mid', 5, 3, 0, null, null, BOX, 35));
+  const BOX = [20, 520, 10, 180], hs = [hit('Hail Shot', 'mid', 20, 3, 0, null, null, BOX, 16)];
+  for (let i = 1; i < 11; i++) hs.push(hit('Hail Shot', 'mid', 5, 3, 0, null, null, BOX, 16));
   hs.push(hit('Hail Finale', 'mid', 8, 4, 30, null, 'hit:kd', BOX, 70));
   const bh = specSeqDef({ nm: 'Lv2 Super: Bullet Hail', hits: hs }, { go: 'none', winds: ['jeTwinW'], poses: ['jeBarA', 'jeBarB', 'jeBarC'] }, { owner: 'gunman', sup: 2, name: 'BULLET HAIL', gap: -1 });
-  bh.hits.forEach((h, i) => { h.pose = i === 5 ? 'jeBlast' : ['jeBarA', 'jeBarB', 'jeBarC'][i % 3]; h.wind = i === 5 ? 'jeTwinW' : 'jeBarB'; });
+  bh.hits.forEach((h, i) => { h.pose = i === hs.length - 1 ? 'jeBlast' : ['jeBarA', 'jeBarB', 'jeBarC'][i % 3]; h.wind = i === hs.length - 1 ? 'jeTwinW' : 'jeBarB'; });
   KSEQ.jeBarrage = bh; SPEC.gunman.ids.add('jeBarrage'); SPEC.gunman.HT['Hail Shot'] = 'mid'; SPEC.gunman.HT['Hail Finale'] = 'mid';
   // High Noon (Lv3): everything stops; ten shots at their boots from both guns, then one great last shot — 395 in all
-  const ns = [hit('Noon Shot', 'mid', 26, 3, 0, null, null, BOX, 32)];
-  for (let i = 1; i < 10; i++) ns.push(hit('Noon Shot', 'mid', 5, 3, 0, null, null, BOX, 32));
+  const ns = [hit('Noon Shot', 'mid', 26, 3, 0, null, null, BOX, 20)];
+  for (let i = 1; i < 16; i++) ns.push(hit('Noon Shot', 'mid', 5, 3, 0, null, null, BOX, 20));
   ns.push(hit('High Noon', 'mid', 12, 4, 30, null, 'hit:kd', BOX, 75));
   const hn = specSeqDef({ nm: 'Lv3 Super: High Noon', hits: ns }, { go: 'none', winds: ['jeNoonW'], poses: ['jeNoonA', 'jeNoonB'] }, { owner: 'gunman', sup: 3, name: 'HIGH NOON', gap: -1 });
-  hn.hits.forEach((h, i) => { h.pose = i === 10 ? 'jeNoonF' : ['jeNoonA', 'jeNoonB'][i % 2]; h.wind = i === 10 ? 'jeNoonW' : 'jeNoonB'; });
+  hn.hits.forEach((h, i) => { h.pose = i === ns.length - 1 ? 'jeNoonF' : ['jeNoonA', 'jeNoonB'][i % 2]; h.wind = i === ns.length - 1 ? 'jeNoonW' : 'jeNoonB'; });
   KSEQ.jeNoon = hn; SPEC.gunman.ids.add('jeNoon'); SPEC.gunman.HT['Noon Shot'] = 'mid'; SPEC.gunman.HT['High Noon'] = 'mid';
   // in the air: → → + I Rain of Lead (the guns straight down on them: knocks down), ← ← + K Ricochet Dive (a flip, the shot bouncing off the floor: bounces them)
   const ah = (l, ht, dm) => ({ l, h: 'mid', su: 14, ac: 4, rc: 24, g: null, ht, a: [0, 10, 0, 10], dm });
@@ -477,12 +477,12 @@ function jeKeyPose(f, mf, keys, sway) { if (sway) f.animDX = sway(f, mf); if (mf
   const H = mv.kHits, TAU = Math.PI * 2, noon = id === 'jeNoon', n = H.length, last = H[n - 1], F = x => x.facing, of = mv.onFrame, drawFx0 = mv.drawFX;
   const u = i => H[i].su - 1; // the frame of hit i
   let keys, spin, rot, sway;
-  if (!noon) { keys = [[4, 'jeSpinGun'], [14, 'jeSpinGun'], [u(0), 'jeFanUp'], [u(1), 'jeFanSwp'], [u(2), 'jeLeanBack'], [u(3), 'jeFanUp'], [u(4), 'jeFanSwp'], [u(5) - 2, 'jeWideX'], [u(5), 'jeBlast'], [u(5) + 8, 'jeBlast']];
+  if (!noon) { const HL = ['jeFanUp', 'jeFanSwp', 'jeLeanBack']; keys = [[4, 'jeSpinGun'], [14, 'jeSpinGun']]; for (let i = 0; i < n - 1; i++) keys.push([u(i), HL[i % 3]]); keys.push([u(n - 1) - 2, 'jeWideX'], [u(n - 1), 'jeBlast'], [u(n - 1) + 8, 'jeBlast']); // (1.7.16: eleven hail shots, the stances cycle)
     spin = mf => mf >= 1 && mf < u(0) - 1 ? TAU * 2 * ease(mf / (u(0) - 1)) : mf >= u(2) && mf <= u(4) ? TAU * ease((mf - u(2)) / Math.max(1, u(4) - u(2))) : 0;
-    rot = mf => mf >= u(0) && mf < u(5) ? F(f) * 0.16 * Math.sin(mf * 0.9) : 0; sway = (ff, mf) => mf >= u(0) && mf < u(5) ? F(ff) * 12 * Math.sin(mf * 0.9) : F(ff) * (mf >= u(5) ? 10 : 0); }
+    rot = mf => mf >= u(0) && mf < u(n - 1) ? F(f) * 0.16 * Math.sin(mf * 0.9) : 0; sway = (ff, mf) => mf >= u(0) && mf < u(n - 1) ? F(ff) * 12 * Math.sin(mf * 0.9) : F(ff) * (mf >= u(n - 1) ? 10 : 0); }
   else { // High Noon: the duel, a different stance for every shot — hat tipped in the stillness, the slow draw, then low shots from a crouch, a kneel and a slide, high ones thrown back, both guns crossed or spread, a full turn between, and the guns twirled up for the last great shot
     const LOWP = ['jeNoonA', 'jeKneel', 'jeSlideGun', 'jeFanSwp', 'jeNoonB'], HIP = ['jeTwin', 'jeLeanBack', 'jeDbl', 'jeCross', 'jeSideDraw'];
-    keys = [[3, 'jeShow'], [9, 'jeShow'], [15, 'jeHatDip'], [u(0) - 4, 'jeNoonW'], [u(0), 'jeNoonA']]; for (let i = 1; i < n - 1; i++) keys.push([u(i), i % 2 ? HIP[(i - 1) / 2 | 0] : LOWP[i / 2 | 0]]);
+    keys = [[3, 'jeShow'], [9, 'jeShow'], [15, 'jeHatDip'], [u(0) - 4, 'jeNoonW'], [u(0), 'jeNoonA']]; for (let i = 1; i < n - 1; i++) keys.push([u(i), i % 2 ? HIP[((i - 1) / 2 | 0) % HIP.length] : LOWP[(i / 2 | 0) % LOWP.length]]);
     keys.push([u(n - 2) + 2, 'jeSpinGun'], [u(n - 1) - 3, 'jeSpinGun'], [u(n - 1), 'jeNoonF'], [u(n - 1) + 14, 'jeLeanBack']);
     const turn = (a, b, mf) => mf > u(a) + 1 && mf < u(b) - 1 ? TAU * ease((mf - u(a) - 1) / Math.max(1, u(b) - u(a) - 2)) : 0; // (a full turn on the heel between two shots)
     spin = mf => turn(3, 4, mf) || turn(6, 7, mf) || (mf > u(n - 2) + 1 && mf < u(n - 1) - 3 ? TAU * 2 * ease((mf - u(n - 2) - 1) / Math.max(1, u(n - 1) - u(n - 2) - 4)) : 0);
@@ -491,7 +491,7 @@ function jeKeyPose(f, mf, keys, sway) { if (sway) f.animDX = sway(f, mf); if (mf
   mv.poseFn = (f2, mf) => jeKeyPose(f2, mf, keys, sway); mv.kSpinH = (f2, mf) => spin(mf); mv.kRot = (f2, mf) => rot(mf);
   mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf);
     if (!noon) { if (mf < u(0) && mf % 2 === 0) { const an = mf * 0.9; parts.push({ type: 'spark', x: f2.x + Math.cos(an) * 46, y: GROUND - f2.y - 100 + Math.sin(an) * 30, vx: Math.cos(an) * 2, vy: Math.sin(an) * 2, life: 10, max: 10, col: '255,230,150' }); } // (the twirling guns' flashes circle her)
-      if (mf >= u(0) && mf < u(5) && mf % 3 === 0) parts.push({ type: 'star', x: f2.x + F(f2) * 62, y: GROUND - f2.y - 100 + rnd(-14, 14), r: 12, vr: 1, life: 5, max: 5, col: '255,235,170', rot: mf }); }
+      if (mf >= u(0) && mf < u(n - 1) && mf % 3 === 0) parts.push({ type: 'star', x: f2.x + F(f2) * 62, y: GROUND - f2.y - 100 + rnd(-14, 14), r: 12, vr: 1, life: 5, max: 5, col: '255,235,170', rot: mf }); }
     else { if (mf % 3 === 0) parts.push({ type: 'smoke', x: f2.x - F(f2) * 400 + rnd(0, 800) * F(f2), y: GROUND - rnd(4, 40), vx: F(f2) * rnd(5, 9), vy: -0.1, r: rnd(5, 10), vr: 0.2, life: 40, max: 40, col: '200,170,120' }); // (the wind sweeping dust through the empty street)
       for (let i = 0; i < n - 1; i++) if (mf === u(i)) { const lo = i % 2 === 0; parts.push({ type: 'star', x: f2.x + F(f2) * 62, y: GROUND - f2.y - (lo ? 50 : 118), r: 13, vr: 1, life: 6, max: 6, col: '255,240,190', rot: i }); for (let q = 0; q < 3; q++) parts.push({ type: 'smoke', x: f2.x + F(f2) * 64, y: GROUND - f2.y - (lo ? 50 : 118), vx: F(f2) * rnd(0.3, 1), vy: -rnd(0.4, 1.2), r: rnd(3, 6), vr: 0.25, life: 22, max: 22, col: '220,215,205' }); } // (a muzzle flash and a curl of gun smoke from every shot)
       if (mf === u(n - 1)) { game.shake = Math.max(game.shake, 14); parts.push({ type: 'ering', x: f2.x + F(f2) * 60, y: GROUND - f2.y - 110, r: 14, vr: 16, life: 18, max: 18, col: '255,225,150' }); } } };

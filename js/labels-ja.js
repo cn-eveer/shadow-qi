@@ -709,7 +709,7 @@ Object.assign(LABEL_JA, {
   // Mei
   "Rising Staff": "昇り棍", "Staff Boomerang": "棍ブーメラン",
   "Staff Tap": "杖突き", "Staff Tap 2": "杖突き2", "Pole Drive": "棍の押し込み", "Boar Stomp Kick 2": "猪踏み蹴り2", "Rat Rear Kick": "鼠の後ろ蹴り", "Quick Kick 2": "速蹴り2", "Heel Smash": "踵砕き", "Butt Strike 2": "石突き2", "Butt Smash": "石突き砕き", "Butt Drive": "石突き押し", "Qi Palm Thrust": "気の掌突き", "Butt Strike": "石突き", "Long Staff Thrust": "長棍突き", "Windmill Swing": "風車旋回",
-  "Low Tap": "下段突き", "Low Butt Strike": "下段石突き", "Low Sweep": "足払い",
+  "Low Tap": "下段突き", "Low Butt Strike": "下段石突き", "Low Sweep": "足払い", "Long Low Sweep": "長足払い",
   "Air Tap": "空中突き", "Air Butt Strike": "空中石突き", "Air Long Thrust": "空中長棍", "Air Staff Drop": "空中叩き落とし", "Cloud Dive": "雲急降下",
   "Staff Vault Smash": "棒高跳び叩き", "Vault Smash (drop)": "棒高跳び叩き（落下）", "Vault Rising Tap (crouching)": "昇り突き（しゃがみ）",
   "Cloud Hop Strike": "雲跳び打ち", "Cloud Kick Dive": "雲蹴り急降下", "Cloud Spin Sweep": "雲回し払い", "Cloud Rising Thrust": "雲昇り突き", "Cloud Hop (rising arc)": "雲跳び（上昇）", "Cloud Hop strike (overhead)": "雲跳び打ち（中段）",
@@ -750,3 +750,18 @@ Object.assign(LABEL_JA, {
   "Lv3 Super: Great Flood": "Lv3超必殺技：大洪水", "Lv3 Super: Torrent Fury": "Lv3超必殺技：激流の乱舞", "Flood Surge": "洪水の奔流", "Great Wave": "大波", "Claw Dive": "爪の急降下", "High Tide": "満ち潮", "Great Flood": "大洪水", "Rapids Rake": "急流の爪",
 });
 let moveName = l => (game.lang === 'ja' && LABEL_JA[l]) || l;
+// Mei, Cloud Dragon Staff (1.7.16)
+Object.assign(LABEL_JA, {
+  "Triple Dragon Thrust": "三連龍突き", "Dragon Thrust 2": "龍突き2", "Dragon Thrust 3": "龍突き3",
+  "Cyclone Cartwheel": "旋風蹴り", "Cartwheel Kick": "側転蹴り", "Cartwheel Staff": "側転棍", "Cyclone Launch": "旋風打ち上げ",
+  "Cloud Toss": "雲投げ", "Lv3 Super: Cloud Dragon Barrage": "Lv3超必殺技：雲龍乱舞", "Cloud Dragon Barrage": "雲龍乱舞",
+  "Dragon Thrust 1": "龍突き1", "Dragon Thrust 4": "龍突き4", "Dragon Thrust 5": "龍突き5", "Dragon Thrust 6": "龍突き6",
+  "Cloud Whirl 1": "雲回し1", "Cloud Whirl 2": "雲回し2", "Cloud Whirl 3": "雲回し3", "Cloud Whirl 4": "雲回し4", "Cloud Whirl 5": "雲回し5", "Rising Dragon": "昇り龍",
+});
+// 1.7.16 (owner: Tanaka's command names showed in English): the angel's and the devil's own normals
+Object.assign(LABEL_JA, {
+  "Feather Flick": "羽根はじき", "Halo Swing": "光輪振り", "Pilgrim Step": "巡礼の足払い", "Wing Gust": "翼の突風", "Quill Prick": "羽ペン突き", "Rising Halo": "昇る光輪", "Sandal Sweep": "サンダル払い", "Wing Sweep": "翼払い",
+  "Hell Hook": "地獄フック", "Horn Charge": "角突進", "Fork Jab": "三叉の突き", "Pitchfork Rise": "三叉の突き上げ", "Cloven Stomp": "蹄踏み"
+});
+
+Object.assign(LABEL_JA, { 'Rebuttal Rush': '反論ダッシュ', 'Rebuttal Strike': '反論の一撃', 'Halo Rush': '光輪ダッシュ', 'Halo Rush Strike': '光輪の一撃' });

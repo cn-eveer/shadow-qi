@@ -15,22 +15,24 @@ function staffLine(J, ext, spinAngle, flat) {
   const back = 92 + (34 - 92) * w, front = 92 + (150 - 92) * w, c0 = [J.h1[0] + (J.h2[0] - J.h1[0]) * w, J.h1[1] + (J.h2[1] - J.h1[1]) * w];
   return [[c0[0] - ux * back, c0[1] - uy * back], [J.h1[0] + ux * (front + ext), J.h1[1] + uy * (front + ext)], ux, uy];
 }
-const staffSpinAt = (f, mv) => f.mf * 0.7 * f.facing;
+const staffSpinAt = (f, mv) => f.key === 'staff' && mv && mv.label === 'Windmill Swing' ? 3.0 - 0.32 * (f.mf - mv.startup) : f.mf * 0.7 * f.facing; // (1.7.16, owner: 'Mei's K is wrong': Windmill Swing is a pole turning at 18 deg a frame from behind, over the top, to the front: the drawing, the box and the arc effect all read this angle)
 // hit checks run before this frame's pose is set (updatePose), so a box read off f.pose is a frame behind what's drawn. For Mei's moves that
 // author their own motion (poseFn: a pure function of the frame), use the pose being drawn this frame, so the hitbox is on the staff you see.
 const livePose = f => ((f.key === 'staff' || f.key === 'paladin' || f.key === 'kappa' || f.key === 'salary') && f.state === 'attack' && f.move && f.move.poseFn && !(f.pre > 0) && f.move.poseFn(f, f.mf)) || f.pose; // a twirling staff's angle: 0.7 rad a frame, as it always spun
 function staffSeg(f, mv) {
-  const J = solve(livePose(f)), s = f.ch.scale, d = f.facing, hu = f.hipUp || 0, k = f.mf - mv.startup;
-  const ext = staffExtAt(f, mv); // (as drawn: see drawFighter)
+  let pose = livePose(f), ext = staffExtAt(f, mv), short = false, butt = false;
+  // (1.7.16, owner: 'Mei's hit box must be along the stick'): while drawing, Mei's staff is aimed at its box (meiStaffNow: the arms turn, the staff stretches) and drawn at a fixed total length with the butt end trailing (MEI_SHORT) — the box must read the SAME staff, not the raw pose
+  if (f.key === 'staff' && typeof meiStaffNow === 'function' && f.kStaff && f.kStaff.w > 0 && !mv.spinStaff) { const now = meiStaffNow(f, pose); if (now) { pose = now.pose; ext = now.ext; short = true; butt = typeof MEI_BUTT_L !== 'undefined' && MEI_BUTT_L.has(mv.label); } }
+  const J = solve(pose), s = f.ch.scale, d = f.facing, hu = f.hipUp || 0, k = f.mf - mv.startup;
   const spin = mv.spinStaff && f.mf > Math.max(1, mv.startup - 4) ? staffSpinAt(f, mv) : null;
-  let [a, b] = staffLine(J, ext, spin, mv.floorSpin); if (mv.staffFront && spin == null) a = J.h1; // (staffFront: only the striking end, hand to tip — a low poke's hitbox stays low)
+  let a, b; { const s0 = typeof MEI_SHORT !== 'undefined' ? MEI_SHORT : false, b0 = typeof MEI_BUTT !== 'undefined' ? MEI_BUTT : false; if (short) { MEI_SHORT = true; MEI_BUTT = butt; } try { [a, b] = staffLine(J, ext, spin, mv.floorSpin); } finally { if (short) { MEI_SHORT = s0; MEI_BUTT = b0; } } } if (mv.staffFront && spin == null) a = J.h1; // (staffFront: only the striking end, hand to tip — a low poke's hitbox stays low)
   const W = p => lbRot(f, [f.x + (f.animDX || 0) + d * s * p[0], f.y + s * (p[1] + hu)]);
   return [W(a), W(b)]; // (the whole staff as drawn, butt end to tip)
 }
 function staffBoxes(f, mv, line) {
-  if (!line && mv.spinStaff && !mv.floorSpin && f.mf > Math.max(1, mv.startup - 4)) { // twirling: the staff is a blur all the way round her hand — a disc of small boxes out to its length, not a rectangle
+  if (!line && mv.spinStaff && !mv.floorSpin && mv.label !== 'Windmill Swing' && f.mf > Math.max(1, mv.startup - 4)) { // twirling: the staff is a blur all the way round her hand — a disc of small boxes out to its length, not a rectangle
     const J = solve(livePose(f)), s = f.ch.scale, hu = f.hipUp || 0, c = [f.x + (f.animDX || 0) + f.facing * s * J.h1[0], f.y + s * (J.h1[1] + hu)], r = 14 * s, out = [];
-    for (const R of [0, 32, 62, 92]) for (let k = 0; k < (R ? Math.round(R / 8) : 1); k++) { const an = k / Math.round(R / 8 || 1) * Math.PI * 2, x = c[0] + Math.cos(an) * R * s, y = c[1] + Math.sin(an) * R * s; out.push({ x0: x - r, x1: x + r, y0: Math.max(0, y - r), y1: y + r }); }
+    const ex = staffExtAt(f, mv) || 0; for (const R of ex > 0 ? [0, 22, 44, 66, 88, 110, 92 + ex * 0.5, 92 + ex].filter(r => r <= 92 + ex) : [0, 22, 44, 66, 88, 92]) for (let k = 0; k < (R ? Math.round(R / 8) : 1); k++) { const an = k / Math.round(R / 8 || 1) * Math.PI * 2, x = c[0] + Math.cos(an) * R * s, y = c[1] + Math.sin(an) * R * s; out.push({ x0: x - r, x1: x + r, y0: Math.max(0, y - r), y1: y + r }); }
     return out;
   }
   const seg = staffSeg(f, mv), prev = mv.stSeg && mv.stSegMf === f.mf - 1 ? mv.stSeg : null; mv.stSeg = seg; mv.stSegMf = f.mf;
@@ -96,7 +98,7 @@ function tanakaParts(f, mv) {
   if (mv.id === 'saRay' || mv.id === 'saRayLow') { const low = mv.id === 'saRayLow', J0 = solve(f.pose), ex = f.x + (f.animDX || 0) + d * s * (J0.head[0] + 9), ey = f.y + s * (J0.head[1] + (f.hipUp || 0) + 2), tx = f.x + d * (mv.rayL || (low ? 380 : 420) * s), ty = mv.rayY != null ? mv.rayY : low ? 18 : f.y + 110 * s, n = 22, out = []; // (his eye rays: boxed along the beam as drawn — eyePos to its end; the low one only where it's down at their feet)
     for (let i = 0; i <= n; i++) { const x = ex + (tx - ex) * i / n, y = ey + (ty - ey) * i / n; if (!low || y < 50) out.push({ x0: x - 10, x1: x + 10, y0: Math.max(0, y - 10), y1: y + 10 }); } return out.length ? out : [{ x0: -9999, x1: -9998, y0: -99, y1: -98 }]; }
   if (mv.id === 'smCoffee') { const out = []; for (let i = 0; i < 9; i++) { const k = (f.mf - 9 + i * 0.4) / 10; if (k < 0 || k > 1.1) continue; const x = f.x + d * 60 + d * k * 90, y = f.y + 115 + Math.sin(k * Math.PI) * 30 - i * 3; out.push({ x0: x - 10, x1: x + 10, y0: Math.max(0, y - 10), y1: y + 10 }); } return out.length ? out : [{ x0: f.x + d * 55, x1: f.x + d * 65, y0: f.y + 110, y1: f.y + 120 }]; } // (Hot Coffee: the splash itself, drop by drop, as drawn)
-  if (mv.id === 'sdChainB') { const L = Math.min(290, (f.mf - 10) * 60), x0 = f.x + d * 20 * s, y = f.y + 82 * s; return [0.25, 0.5, 0.75, 1].map(u => { const x = x0 + d * (L * u); return { x0: x - 14, x1: x + 14, y0: y - 14, y1: y + 14 }; }); } // (Hell Chain: along the chain as drawn, out to its spearhead)
+  if (mv.id === 'sdChainB') { const L = Math.min(290, (f.mf - 10) * 60), x0 = f.x + d * 20 * s, y = f.y + 82 * s; const xe = x0 + d * L; return [{ x0: Math.min(x0, xe), x1: Math.max(x0, xe) + 14, y0: y - 14, y1: y + 14 }]; /* (1.7.16: one box along the whole chain; four 28 px boxes left gaps, and the hit only came at frame 45) */ } // (Hell Chain: along the chain as drawn, out to its spearhead)
   if (mv.id === 'sdTail' || mv.id === 'sdFeintSweep') { const S = mv.startup, mf = f.mf, k = sdTailK(mv, mf), an = Math.PI * (1 - k), L = 150 * s, bx = f.x + d * 14 * s; // (Tail Sweep: its own tail, round along the floor — see its drawFX)
     const J2 = solve(livePose(f)); return sweep('tlPts', [0.6, 0.8, 1].map(u => [bx + Math.cos(an) * L * u * d, 12 + Math.sin(an) * 26 * u]).concat(mv.id === 'sdFeintSweep' ? [W(J2.f1)] : []), 14 * s); } // (and, sliding in on the feint, his foot)
   if (mv.tail && !mv.jug) { // the tail: its tip on its arc this frame, and the outer half of the curve back to his rear
@@ -207,9 +209,9 @@ const TECH_TIER = {
   gnFan: 'mod', gnQuick: 'fast', gnRoll: 'fast', gnJumpShot: 'mod', gnDyna: 'heavy', gnDance: 'mod', gnBackflip: 'fast', gnShowdown: 'fast',
   // Tanaka, and his angel and devil forms
   smCard: 'fast', smCase: 'heavy', smTackle: 'heavy', smUpper: 'heavy', smCoffee: 'mod', smAngel: 'mod', smBow: 'mod', smDevil: 'mod',
-  saJab: 'fast', saFist: 'mod', saGlide: 'mod', saAscend: 'heavy', saBless: 'mod', saWard: 'fast', saStep: 'fast',
+  saJab: 'fast', saFist: 'mod', saGlide: 'mod', saAscend: 'heavy', saBless: 'fast', saWard: 'fast', saStep: 'fast',
   smSlide: 'mod', smSpill: 'mod', sdCrawl: 'heavy', sdTail: 'mod',
-  sdWhip: 'mod', sdTailDrop: 'mod', sdTailLash: 'mod', sdTailUpper: 'heavy', sdChainB: 'mod', saRay: 'mod', saRayLow: 'mod', saRayFly: 'mod', saDive: 'heavy',
+  sdWhip: 'mod', sdTailDrop: 'mod', sdTailLash: 'mod', sdTailUpper: 'heavy', sdChainB: 'fast', saRay: 'fast', saRayLow: 'mod', saRayFly: 'mod', saDive: 'heavy',
   sdLunge: 'mod', sdMaul: 'mod', sdClaw: 'mod', sdUpper: 'heavy', sdBeckon: 'fast', sdChain: 'mod', sdDrain: 'heavy',
 };
 const NO_TELL = new Set(['risingFist', 'smBow', 'saRayFly', 'saDive', 'smAngel', 'smDevil']); // (these have their own long lead-in)
@@ -364,6 +366,7 @@ function drawHitboxDebug() {
     if (f.hitCount >= (mv.multi || 1)) continue; // (already landed everything it's going to: checkHits stops computing a box for it, so there's nothing current left to show)
     const hb = mv.dbgBoxMf === f.mf ? mv.dbgBox : boxOf(f, meleeBox(f, mv.hitbox)); // the exact box checkHits used this frame, not a recomputation (kunaiBox, limbBox, iaiSweepBox and the rest all live there — this just mirrors it)
     if (mv.dbgBoxMf === f.mf && mv.dbgParts) for (const b of mv.dbgParts) drawHitBox(b, '255,70,70', 0.3, 0.95); // (Mei's staff: the boxes along the stick)
+    else if (f.key === 'staff' && mv.dbgParts && mv.dbgParts.length && f.mf - mv.dbgBoxMf <= 3) for (const b of mv.dbgParts) drawHitBox(b, '255,70,70', 0.3, 0.95); // (1.7.16: a frame with no fresh check keeps showing the last boxes along the stick, not the move's old rectangle)
     else drawHitBox(hb, '255,70,70', 0.3, 0.95);
   }
   for (const p of projs) { if (!p.dead) drawHitBox(projBox(p), '255,170,60', 0.24, 0.9); }
@@ -465,13 +468,14 @@ function heightClass(h, hb) {
 // Training: each attack's height, shown where it lands (Settings → attack heights). A mid is split by how far up it reaches on them:
 // high (anything reaching above a standing head: it passes over a crouching fighter) and mid (the body)
 const OVH_EXEMPT = new Set(['Rabbit Drop Kick (drop)', 'Rabbit Back-flip Crescent', 'Rabbit Moon Leap']); // (Kuro's ← ← + K is a high even though he is in the air: crouching ducks it)
-const HEIGHT_TAGS = { ovh: ['MID', '中段', '255,170,110'], high: ['HIGH', '上段', '150,205,255'], mid: ['HIGH (body)', '上段（胴）', '255,226,120'], low: ['LOW', '下段', '255,125,160'] };
+const HEIGHT_TAGS = { ovh: ['MID', '中段', '255,170,110'], high: ['HIGH (head)', '上段（頭）', '150,205,255'], mid: ['HIGH (body)', '上段（胴）', '255,226,120'], low: ['LOW', '下段', '255,125,160'] };
 function heightTag(h, hb, d) {
   if (h.ovh) return 'ovh';
   if (h.height === 'high' || h.height === 'mid') return h.height;
   const c = heightClass(h, hb), s = d.ch.scale;
   return c !== 'mid' || !hb ? c : hb.y0 >= 95 * s || hb.y1 > 135 * s ? 'high' : 'mid'; // (a crouching fighter is 95 tall, a standing one 135: a blow over the standing head is a high, whatever it reaches down to)
 }
+let UR_LOW = true, UR_AIR_BOUNCE = true; let DUCK_BY_LABEL = false, TC_FIX = true; // (1.7.16, owner: 'the hit box overrides the label'): a high is ducked only where its box really passes over the crouching body, not because of its name
 const ducksUnder = (d, h, hb) => d.y <= 0 && !h.grab && (d.state === 'crouch' || (!!d.inp && !!d.inp.down && ['stand', 'guard', 'blockstun', 'recover', 'hitstun'].includes(d.state))) && heightTag(h, hb, d) === 'high'; // a crouching fighter is under a high: it misses
 function showHeight(d, side, hb, h, miss) {
   if (!game.training || game.demo || !game.heights || !hb || d.state === 'knock' || d.state === 'down') return; // (not on a juggle or someone lying down)
@@ -527,7 +531,8 @@ function applyHit(a, d, h, side, hb, hu) {
     }
   }
   if (d.state === 'attack' && d.move && d.move.counterVanish && d.mf <= d.move.startup && !(d.pre > 0 && d.move.tellPre)) { counterVanish(d, a); return null; } // (his hand signs come first: hit him then and he can't vanish)
-  if (h.grab && (d.y > 0 || d.state === 'knock' || d.state === 'down' || d.state === 'getup' || d.invul > 0)) return null; // throws only catch someone on their feet
+  if (h.grab && a.move && a.move.airCatch && d.y <= 0 && (d.state === 'crouch' || (d.crouchHit && d.state === 'hitstun') || (d.inp && d.inp.down && ['stand', 'guard', 'recover'].includes(d.state)))) return null; // (1.7.16: Mirai's air catch whiffs on a crouching opponent)
+  if (h.grab && ((d.y > 0 && !(a.move && a.move.airCatch)) || (d.state === 'knock' && !(a.move && a.move.airCatch && d.y > 12)) || d.state === 'down' || d.state === 'getup' || d.invul > 0)) return null; // throws only catch someone on their feet
   if (d.state === 'attack' && d.move && d.move.deflect && !(a.move && a.move.kGrab) && d.mf >= d.move.deflect[0] && d.mf <= d.move.deflect[1]) { if (d.move.reflectAll && (a.key === 'psychic' || a.key === 'gunman')) parryStun(d, a); // (the kappa's shell: Lyra's magic and Jesse's shots leave them stunned)
     d.deflected = true; // Aldric's rotations: nothing gets through
     sparks(cx, cy, 'block'); sfx('block'); if (!d.passT || game.frame - d.passT > 12) { d.passT = game.frame; popText(d.x, GROUND - d.y - 180, 'DEFLECT!', '255,225,140'); }
@@ -545,7 +550,7 @@ function applyHit(a, d, h, side, hb, hu) {
     sparks(cx, cy, 'block'); sfx('block'); if (!d.passT || game.frame - d.passT > 12) { d.passT = game.frame; popText(d.x, GROUND - d.y - 180, 'SHIELD', '255,225,140'); }
     game.freeze = Math.max(game.freeze, 3); return 'block';
   }
-  if (d.state === 'attack' && d.move && d.move.parry && !(a.move && a.move.kGrab) && d.mf > d.move.startup && d.mf <= d.move.startup + d.move.active + (d.key === 'paladin' && ((a.y || 0) > 12 || h.meteor || h.overhead || heightOfLabel(a.key, h.label) === 'ovh') ? 12 : 0) /* (Aldric's ← ← + U parry holds longer against jump attacks and overheads) */ && !(d.move.frontOnly && side !== -d.facing) && !(h.proj && d.move.noProjParry) && (a.key !== 'psychic' || d.move.projStun) && !(d.move.lowParry && !h.low && !h.proj && a.key !== 'psychic')) { parryCounter(d, a, h); return null; } // (noProjParry: Tetsu's parries answer blows, not projectiles; Lyra's magic can't be parried — except by Aldric's parries, projStun, which stun whoever shot or cast it)
+  if (d.state === 'attack' && d.move && d.move.parry && !(a.move && a.move.kGrab) && d.mf > d.move.startup && d.mf <= d.move.startup + d.move.active + (d.key === 'paladin' && ((a.y || 0) > 12 || h.meteor || h.overhead || heightOfLabel(a.key, h.label) === 'ovh') ? 12 : 0) /* (Aldric's ← ← + U parry holds longer against jump attacks and overheads) */ && !(d.move.frontOnly && side !== -d.facing) && !(h.proj && d.move.noProjParry) && (a.key !== 'psychic' || d.move.projStun) && !(d.move.lowParry && !h.low && !h.proj && a.key !== 'psychic') && !(d.move.noLowParry && (h.low || (typeof heightOfLabel === 'function' && heightOfLabel(a.key, h.label) === 'low')))) { parryCounter(d, a, h); return null; } // (noProjParry: Tetsu's parries answer blows, not projectiles; Lyra's magic can't be parried — except by Aldric's parries, projStun, which stun whoever shot or cast it)
   if (d.state === 'down') { // ground hit: a low attack on a downed opponent
     const dmg = Math.max(1, Math.round(h.dmg * 0.6));
     d.hp = Math.max(game.training ? 1 : 0, d.hp - dmg); d.otgUsed = true; d.flash = 7;
@@ -570,10 +575,14 @@ function applyHit(a, d, h, side, hb, hu) {
   const midCombo = false; // (no guarding during hit-stun: the moment it's over they can guard — nothing earlier)
   const canGuard = !trainCH && !h.unblockable && !(a.move && a.move.unblockable && a.state === 'attack') && (!d.ch.noGuard && ((d.state === 'stand' || d.state === 'crouch' || d.state === 'guard' || d.state === 'blockstun' || d.state === 'recover' || (d.state === 'walk' && d.cancelGuardT > 0) || (d.state === 'bdash' && d.st >= 8) || midCombo) && d.y <= 0 && !h.grab) || airGuard); // a throw can't be guarded; 1.7.1: walking back guards, a back-step (back dash) guards only from its 8th frame; walking or stepping forward gets hit
   const autoAll = !airGuard && autoGuardFor(d, -side), hc = heightClass(h, hb);
+  const urLowGo = UR_LOW && d.key === 'tamer' && d.y <= 0 && !['knock', 'down', 'getup'].includes(d.state) && !(a.move && a.move.super) && !h.superHit && !h.grab && hc === 'low'; /* (1.7.16, owner: a low always hits Uru, he cannot guard it, but it never stuns, launches or knocks him down: damage only) */ if (urLowGo) h = { ...h, urLow: true, noStun: true, kd: false, launch: false, relaunch: false, bounce: false, meteor: false, cpLaunch: false, neutralLaunch: false, juggle: false, stunT: 0 };
+  if (UR_AIR_BOUNCE && d.key === 'tamer' && d.y <= 0 && !['knock', 'down', 'getup'].includes(d.state) && !h.urLow && !(a.move && a.move.super) && !h.superHit && !h.grab && (a.y > 12 || (a.move && (a.move.air || a.move.kAir || a.move.kAirTech)))) h = { ...h, launch: true, bounce: true, kd: false, launchVy: h.launchVy || 11 }; /* (1.7.16, owner: every attack from the air bounces Uru) */
   const low = !!d.inp.down || d.state === 'crouch'; // (crouching: the guard is a crouching one — lows only)
   // an overhead (頭上段): a jump attack or a blow from above (a meteor, a drop, an overhead) — a crouching guard doesn't stop it and it passes no high-duck: only a standing guard does, and it combos (bounces)
   const ovh = !!(h.ovh || (h.meteor && !h.heightFixed) || h.overhead || (a.y > 12 && !h.proj && a.state === 'attack' && !h.grab && !OVH_EXEMPT.has(h.label))); if (ovh && !h.ovh) h = { ...h, ovh: true };
-  if (!(isSpec(a) && a.state === 'attack' && a.move && !a.move.normal && !a.move.inString && !a.move.kGrab && !(a.key === 'gunman' && h.proj) && d.state === 'hitstun') && !ovh && ducksUnder(d, h, hb)) { /* (every high passes over a crouching fighter, techniques, shots and supers too; only the later hits of a technique that has already caught them go on hitting) */ showHeight(d, side, hb, h, true); return null; } // a high over someone crouching: it whiffs, like a punch over their head
+  if (typeof KP_DUCK !== 'undefined' && KP_DUCK && d.key === 'kappa' && d.y <= 12 && !a.move?.super && !h.superHit && !['knock', 'down', 'launched'].includes(d.state) && !d.kJug && (heightOfLabel(a.key, h.label) === 'high' || heightOfLabel(a.key, a.move && a.move.label) === 'high')) { if (typeof showHeight === 'function') try { showHeight(d, side, hb, h, true); } catch (e) {} return null; } // (1.7.16, owner: Kappa is short, every 上段（頭） blow passes over him on his feet, no crouch needed; js/height-fit.js)
+  if (!h.proj && !a.move?.super && typeof hfCrouchCapOf === 'function' && hb && d.state !== 'hitstun' && d.state !== 'knock') { const cc = hfCrouchCapOf(d); /* (a head blow whose box sits above the crouched body passes over it, air kicks included) */ if (cc != null && heightOfLabel(a.key, a.move && a.move.label) === 'high' && ((hb.y0 + hb.y1) / 2 > cc || (a.move && (a.y > 12 ? (a.move.hfAirSeen = true) : a.move.hfAirSeen)))) { return null; } }
+  if (!(isSpec(a) && a.state === 'attack' && a.move && !a.move.normal && !a.move.inString && !a.move.kGrab && !(a.key === 'gunman' && h.proj) && d.state === 'hitstun') && !ovh && DUCK_BY_LABEL && ducksUnder(d, h, hb)) { /* (every high passes over a crouching fighter, techniques, shots and supers too; only the later hits of a technique that has already caught them go on hitting) */ showHeight(d, side, hb, h, true); return null; } // a high over someone crouching: it whiffs, like a punch over their head
   // holding away guards every attack, standing or crouching;
   // for a moment after the sides swap (a cross-up), holding either direction still guards
   const holding = d.inp.h === side || (!h.noGrace && d.inp.h !== 0 && game.frame - d.sideT <= 10)
@@ -586,7 +595,7 @@ function applyHit(a, d, h, side, hb, hu) {
   // a standing guard stops highs and mids but not lows
   const noHeight = a.state === 'attack' && a.move && a.move.kNoHeight; // (kNoHeight: Kuro's supers have no height — guarded standing or crouching)
   const stunPass = !!h.stunT, // (a technique that leaves them stunned, like ← ← + I, goes through a crouching guard: only standing guard stops it)
-    lowHit = !airGuard && !noHeight && (ovh ? low : ((hc === 'low' && !low) || (hc === 'mid' && low && stunPass))); // a low must be guarded crouching (holding back or walking back doesn't stop it, nor does Aldric's auto guard); a mid hits a crouching guard
+    lowHit = urLowGo || (!airGuard && !noHeight && (ovh ? low : ((hc === 'low' && !low) || (hc === 'mid' && low && stunPass)))); // a low must be guarded crouching (holding back or walking back doesn't stop it, nor does Aldric's auto guard); a mid hits a crouching guard
   showHeight(d, side, hb, h);
   if (hc !== 'low' && !ovh && low && !airGuard && canGuard && (holding || autoAll) && !h.grab && stunPass) { /* (1.7.14: a body-height blow is guarded standing OR crouching; only a stunning technique goes through a crouching guard, like the 中段) */ // a mid against a crouching guard: it isn't guarded — it hits and knocks them down (no combo from it); a stunning technique (← ← + I) goes through too
     popText(d.x, GROUND - d.y - 175, stunPass ? L('STUN: hits a crouch guard', '気絶技：しゃがみガードに当たる') : L('MID! knocked down', '中段！ダウン'), '255,200,120');
@@ -726,7 +735,7 @@ function applyHit(a, d, h, side, hb, hu) {
     setState(d, 'knock'); d.juggle = air; d.jug = air ? (wasKnock ? Math.max(d.jug || 0, 2) : 2) : 0; // (still flying from this combo: the juggle count carries on, it doesn't start over)
     d.vy = h.kd ? (h.kdVy || 8.5) : 6.5; d.vx = side * (h.kd ? (h.kdVx || 4) : 1.4); d.y = Math.max(d.y, 1); // (hit out of the air: a smaller push unless it knocks them away)
   }
-  else if (h.noStun && ['stand', 'crouch', 'walk', 'dash', 'bdash', 'guard'].includes(d.state)) { d.wasCounter = false; d.nsPush = clamp((d.nsPush || 0) + (Math.sign(d.x - a.x) || a.facing) * (a.move && a.move.str ? JE_NS_PUSH_H : JE_NS_PUSH_L), -36, 36); } // (a normal bullet of Jesse's: it hurts, but they are not stunned — they can still move; it still shoves them back a few px: U/J small, I/K more — eased in over a few frames, see state.js)
+  else if (h.noStun && (['stand', 'crouch', 'walk', 'dash', 'bdash', 'guard'].includes(d.state) || (h.urLow && d.y <= 0))) { d.wasCounter = false; d.nsPush = clamp((d.nsPush || 0) + (Math.sign(d.x - a.x) || a.facing) * (a.move && a.move.str ? JE_NS_PUSH_H : JE_NS_PUSH_L), -36, 36); } // (a normal bullet of Jesse's: it hurts, but they are not stunned — they can still move; it still shoves them back a few px: U/J small, I/K more — eased in over a few frames, see state.js)
   else { if (d.repLabel === h.label && d.stuckT > 0 && !(h.superHit && a.key === 'alchemist')) d.repN = (d.repN || 0) + 1; else { d.repLabel = h.label; d.repN = 0; } setState(d, 'hitstun'); d.stun = Math.max(MIN_HITSTUN, h.stun || 16) + (counter ? counterStunOf(a) : 0); /* (a counter hit: longer — COUNTER_STUN) (no hit-stun decay: the same attack always stuns the same, however long the combo) */ d.crouchHit = low; /* (hit-stun decay: past the first few hits each one stuns less, so a string can't loop forever) */ d.vx = side * (h.push || 1) * 3 * (h.rushTag ? 1 : a.ch.pushMul || 1) * (d.ch.sturdy ? 0.5 : 1); } // knocked back by the hit (further by Mei and Lyra, except in Mei's rush strings)
   if (!h.proj) wallPush(a, d, side); // pinned at the wall: the attacker is pushed back the same way instead
   // Lightning Ball / Fire Breath: once the hit wears off they're left stunned (once until they're back on their feet)
@@ -789,12 +798,14 @@ function bodyFitParts(a, mv, hb, boxes) { // the same fit for blows boxed in sev
   return [nb.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })), nb];
 }
 // the weapon's own height: blows whose staff or sword reaches above the box the blow was given (found by drawing each blow and looking for a weapon tip with no box beside it)
-const HB_WEAPON_Y1 = { 'staff|Low Sweep': 88, 'staff|Low Butt Strike': 76, 'staff|Back Swing (overhead)': 104, 'paladin|Low Cut': 80, 'paladin|Low Cut 2': 80 };
-function weaponTall(a, mv, hb, boxes) { const y1 = HB_WEAPON_Y1[a.key + '|' + (mv.label || '')]; if (y1 == null) return [hb, boxes]; const top = a.y + y1; if (hb.y1 >= top) return [hb, boxes]; return [{ ...hb, y1: top }, boxes ? boxes.map(b => ({ ...b, y1: Math.max(b.y1, top) })) : boxes]; }
+const HB_WEAPON_Y1 = { 'staff|Low Sweep': 88, 'staff|Long Low Sweep': 88, 'staff|Low Butt Strike': 76, 'staff|Back Swing (overhead)': 104, 'paladin|Low Cut': 80, 'paladin|Low Cut 2': 80 };
+function weaponTall(a, mv, hb, boxes) { if (a.key === 'staff' && boxes && (mv.hfWeapon || mv.meiStaffOnly)) return [hb, boxes]; const y1 = HB_WEAPON_Y1[a.key + '|' + (mv.label || '')]; if (y1 == null) return [hb, boxes]; const top = a.y + y1; if (hb.y1 >= top) return [hb, boxes]; return [{ ...hb, y1: top }, boxes ? boxes.map(b => ({ ...b, y1: Math.max(b.y1, top) })) : boxes]; }
+const WF_MEI = false;
+const AL_NO_PAD = true; // (1.7.16, owner: Mei's J hit box was longer than the stick: her staff blows reach exactly as far as the drawn stick)
 function weaponFloor(a, mv, hb, boxes) { // Mei's and Aldric's blows reach at least touching distance, like everyone's (the weapon's own boxes stay)
-  if ((a.key !== 'staff' && a.key !== 'paladin') || mv.proj || mv.grab || mv.super) return [hb, boxes]; const d = a.facing > 0 ? 1 : -1, far = d > 0 ? hb.x1 : hb.x0, need = a.x + d * Math.max(BODY_FIT.floor, lbContact(a)); if (d * (need - far) <= 0) return [hb, boxes];
-  const ext = d > 0 ? { x0: far - 4, x1: need, y0: hb.y0, y1: hb.y1 } : { x0: need, x1: far + 4, y0: hb.y0, y1: hb.y1 }; return [d > 0 ? { ...hb, x1: need } : { ...hb, x0: need }, boxes ? boxes.concat([ext]) : boxes]; }
-function hbAdjust(a, mv, hb, boxes) { if (!boxes) hb = bodyFit(a, mv, hb); else [hb, boxes] = bodyFitParts(a, mv, hb, boxes); [hb, boxes] = weaponFloor(a, mv, hb, boxes); [hb, boxes] = weaponTall(a, mv, hb, boxes); const k = HB_ADJ[a.key + '|' + (mv.label || '')]; if (!k) return [hb, boxes]; const d = a.facing > 0 ? 1 : -1, lim = d > 0 ? hb.x1 + k : hb.x0 - k;
+  if ((a.key !== 'staff' && a.key !== 'paladin') || mv.proj || mv.grab || mv.super) return [hb, boxes]; if (a.key === 'staff' && boxes && (mv.hfWeapon || mv.meiStaffOnly) && !WF_MEI) return [hb, boxes]; const d = a.facing > 0 ? 1 : -1, far = d > 0 ? hb.x1 : hb.x0, need = a.x + d * Math.max(BODY_FIT.floor, lbContact(a)); if (d * (need - far) <= 0) return [hb, boxes];
+  let ey0 = hb.y0, ey1 = hb.y1; if (a.key === 'staff' && boxes && boxes.length && (mv.hfWeapon || mv.meiStaffOnly)) { const fb = boxes.reduce((u, b) => (d > 0 ? b.x1 > u.x1 : b.x0 < u.x0) ? b : u, boxes[0]); ey0 = fb.y0; ey1 = fb.y1; } /* (1.7.16: Mei's reach filler continues the stick at the height of its far end, not a tall rectangle) */ const ext = d > 0 ? { x0: far - 4, x1: need, y0: ey0, y1: ey1 } : { x0: need, x1: far + 4, y0: ey0, y1: ey1 }; return [d > 0 ? { ...hb, x1: need } : { ...hb, x0: need }, boxes ? boxes.concat([ext]) : boxes]; }
+function hbAdjust(a, mv, hb, boxes) { if (!boxes) hb = bodyFit(a, mv, hb); else [hb, boxes] = bodyFitParts(a, mv, hb, boxes); [hb, boxes] = weaponFloor(a, mv, hb, boxes); [hb, boxes] = weaponTall(a, mv, hb, boxes); const k = HB_ADJ[a.key + '|' + (mv.label || '')]; if (!k || (a.key === 'staff' && boxes && (mv.hfWeapon || mv.meiStaffOnly)) || (AL_NO_PAD && a.key === 'paladin' && boxes)) return [hb, boxes]; // (1.7.16, owner 'hit box = drawing': Aldric's boxes are his sword / shield / knee as drawn; the old reach pads stuck out past them) /* (1.7.16, owner: Mei's J reached further than its stick: the old +30/+41/+14/+22 reach pads are for the pre-staff-box rectangles) */ const d = a.facing > 0 ? 1 : -1, lim = d > 0 ? hb.x1 + k : hb.x0 - k;
   if (k > 0) { if (boxes) { const o = boxes.reduce((u, b) => (d > 0 ? b.x1 > u.x1 : b.x0 < u.x0) ? b : u, boxes[0]); boxes = boxes.concat([d > 0 ? { x0: o.x1 - 6, x1: lim, y0: o.y0, y1: o.y1 } : { x0: lim, x1: o.x0 + 6, y0: o.y0, y1: o.y1 }]); } hb = d > 0 ? { ...hb, x1: lim } : { ...hb, x0: lim }; }
   else { const lo = d > 0 ? Math.max(hb.x0 + 30, lim) : null, hi = d < 0 ? Math.min(hb.x1 - 30, lim) : null; hb = d > 0 ? { ...hb, x1: lo } : { ...hb, x0: hi };
     if (boxes) boxes = boxes.map(b => d > 0 ? { ...b, x1: Math.min(b.x1, lo) } : { ...b, x0: Math.max(b.x0, hi) }).filter(b => b.x1 - b.x0 > 4); }
@@ -806,6 +817,7 @@ function checkHits(a, o) {
   const multi = mv.multi || 1;
   if (a.hitCount >= multi) return;
   if (a.hitCount > 0 && a.mf - a.lastHitMf < (mv.interval || 99)) return;
+  if (typeof HB_TIGHT !== 'undefined' && HB_TIGHT && a.key === 'ninja' && mv.label === 'Rabbit Moon Leap') Object.assign(mv, { limbJoint: 'f1', sweepBox: true, limbReach: 18, limbBack: 18, limbUp: 18, limbDown: 18 }); // (the box hugs the drawn foot: height-fit.js HB_TIGHT)
   let hb = mv.kunaiBox ? kunaiBox(a) : mv.limbJoint ? limbBox(a, mv) : boxOf(a, meleeBox(a, mv.hitbox));
   let boxes = null;
   if (a.key === 'staff' && !isSpec(a) && a.pose && mv.spinStaff && mv.limbJoint) { boxes = staffBoxes(a, mv).concat([hb]); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (a kick with the staff twirling: both the foot and the staff hit)
@@ -815,18 +827,23 @@ function checkHits(a, o) {
   else if (a.key === 'salary' && a.pose && !mv.super && (boxes = tanakaParts(a, mv))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
   else if (a.key === 'kappa' && a.pose && !mv.super && (boxes = kappaParts(a, mv))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
   else if (a.key === 'psychic' && (boxes = lyraParts(a, mv, o))) hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
+  else if (a.key === 'staff' && isSpec(a) && a.pose && mv.label === 'Cyclone Cartwheel' && a.y <= 0 && a.kStaff && a.kStaff.w > 0.3) { const sb = staffBoxes(a, mv); boxes = (boxes || [hb]).concat(sb); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (the cartwheel's staff blows: the stick itself is hit area too)
+  else if (a.key === 'staff' && isSpec(a) && a.pose && (mv.hfWeapon || mv.meiStaffOnly) && !mv.kAirTech && (a.y <= 0 || mv.meiAirStaff)) { boxes = staffBoxes(a, mv); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } // (1.7.16 height fit: Mei's staff blows are boxed along the staff as drawn)
   else if (a.key === 'staff' && !isSpec(a) && a.pose && !/kick|Kick/.test((mv.pose || '') + ' ' + (mv.label || ''))) { boxes = staffBoxes(a, mv); hb = boxes.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); }
   if (mv.iai || mv.sweepBox) hb = iaiSweepBox(a, mv, hb); // a tight box on the limb itself, swept along its own path so a fast or diagonal motion can't tunnel past someone between two frames (mv.sweepBox: any other move whose tracked limb moves fast enough to need the same thing — Vanish Drop Kick's diagonal arc, say)
   if (floodOwner(a) && !game.flood.tide) hb = { ...hb, x0: -200, x1: W + 200 }; // the flood carries the kappa's every blow: it reaches them anywhere on the stage // Mei: the staff hits along its front half, out to the tip — not at her fists
   [hb, boxes] = hbAdjust(a, mv, hb, boxes);
+  if (typeof HB_TIGHT !== 'undefined' && HB_TIGHT && a.key === 'miles' && !mv.super && /^(Cutting Line|Straight Line|Charge Dash|Vertical Liner|Low Pass)$/.test(mv.label || '') && typeof lbBody === 'function') { const P = (lbBody(a) || []).map(b => ({ x0: b.x0 - 6, x1: b.x1 + 6, y0: Math.max(0, b.y0 - 6), y1: b.y1 + 6 })); if (P.length) { boxes = P; hb = P.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } } // (Miles's body dashes: he is the blow, so the box is his drawn body, not a big rectangle)
   if (mv.kGrab) { const gd = a.facing > 0 ? 1 : -1, raw = boxOf(a, meleeBox(a, mv.hitbox)), need = Math.max(gd > 0 ? raw.x1 - a.x : a.x - raw.x0, typeof lbContact === 'function' ? lbContact(a) : 0); hb = gd > 0 ? { ...raw, x1: a.x + need } : { ...raw, x0: a.x - need }; boxes = null; } // (the grab, U + I: its own box in front of the body, reaching at least to a body it is touching — never the arms of the pose that heaves them over, which point up and back)
+  if (mv.tcCut && TC_FIX) { mv.dbgBoxMf = null; return; } // (Tetsu's 24F cap closed the window: no box is shown or tested any more)
   mv.dbgBox = hb; mv.dbgParts = boxes; mv.dbgBoxMf = a.mf; // training's H overlay reads this back, so it draws exactly the box just computed here — never a separate, possibly stale recomputation (iaiSweepBox in particular keeps its own frame-to-frame state, which a second call would corrupt)
   if (hitDecoys(a, hb)) { // a guarding shadow soaked up this attack
     a.hitCount = multi; a.hitConnected = true; a.lastResult = 'block'; a.vx -= (Math.sign(o.x - a.x) || a.facing) * 2;
     return;
   }
   const hu = hurtbox(o, !!mv.juggle, !!mv.low);
-  if (lbHitEligible(a, mv) && !(o.state === 'knock' || (o.y > 12 && !(a.y > 12 && mv.kAirTech)))) { boxes = lbHit(a); hb = lbUnion(boxes); mv.dbgBox = hb; mv.dbgParts = boxes; } // (the boxes along the limb that throws the blow — against a body on the ground; a juggle in the air keeps the blow's own box)
+  if (lbHitEligible(a, mv) && !(o.state === 'knock' || (o.y > 12 && !(a.y > 12 && mv.kAirTech)))) { boxes = lbHit(a); hb = lbUnion(boxes); mv.dbgBox = hb; mv.dbgParts = boxes; }
+  if (typeof hfClipAll === 'function') { [hb, boxes] = hfClipAll(a, mv, hb, boxes, o); mv.dbgBox = hb; mv.dbgParts = boxes; } // (height fit: whatever made the box, it ends up inside the band of the blow's class) // (the boxes along the limb that throws the blow — against a body on the ground; a juggle in the air keeps the blow's own box)
   const grabbing = !!(mv.grab || mv.kGrab || mv.super || a.key === 'staff' || a.key === 'paladin'); // (a grab, a super and a swing of Mei's staff or Aldric's sword are special cases: a grab takes hold of the whole body, a super and a long weapon sweep cover an area — all are tested against the body's whole box, not the thin boxes of its parts)
   const touch = hu && (grabbing ? ((boxes ? boxes.find(b => overlap0(b, hu)) : overlap0(hb, hu) && hb)) : lbOn(o) ? lbTouch(boxes || [hb], hu) : (boxes ? boxes.find(b => overlap(b, hu)) : overlap(hb, hu) && hb)); // (Mei's staff: only the stick itself connects)
   if (!touch) {

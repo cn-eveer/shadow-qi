@@ -17,7 +17,7 @@ let globalT = 0, serial = 0;
 
 /* ================= skeleton & poses ================= */
 // Angles in degrees. Limbs: 0 = straight down, 90 = forward, 180 = up, -90 = back. Torso t: lean forward from vertical.
-const SEG = { T: 48, UA: 25, LA: 24, TH: 30, SH: 31, NECK: 7, HEAD: 11, LT: 20, SW: 12, HW: 8 }; // (LT: the pelvis-to-waist part of the torso, the rest is the chest; SW / HW: half the shoulder / hip width, shown only when a pose twists)
+const SEG = { T: 48, UA: 25, LA: 24, TH: 36, SH: 37, NECK: 7, HEAD: 11, LT: 20, SW: 12, HW: 8 }; // (LT: the pelvis-to-waist part of the torso, the rest is the chest; SW / HW: half the shoulder / hip width, shown only when a pose twists)
 const PK = ['t','a1u','a1l','a2u','a2l','l1u','l1l','l2u','l2l'];
 // Optional extra joints, all in degrees and all 0 when a pose leaves them out (so every pose that doesn't name them is exactly as before):
 //   c  — the chest bends over the pelvis (the torso is two bones, not one stick: a coil, a crouch with the head up, a back-arch)

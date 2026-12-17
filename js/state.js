@@ -307,6 +307,7 @@ function restAfter(f, n, breath) {
 // 1.7.18 (owner): a ground string's next hit comes only once the hit before it has played out ALL its frames (start-up, active, recovery), for every fighter — no early cancel on a hit or a guard.
 // A juggle (they are in the air, or the blow launches) keeps the old fast follow-up: air chases are timed to it. STR_FULL = false switches it off.
 const STR_FULL = true;
+const STR_HOLD = false; // (1.7.16, owner: strings follow ONLY the frame data: no holding the opponent in hit-stun until the next step lands)
 const strFull = (f, mv, o) => STR_FULL && !!mv && !!mv.chain && (mv.normal || mv.inString) && !mv.jug && !mv.air && !mv.super && !mv.held && mv.startup < 900 && f.y <= 0 && !(o && (o.state === 'knock' || o.juggle || o.y > 12));
 const mvFullRec = mv => !!mv && (mv.kFullRec || (mv.chain && !mv.normal && !mv.jug && !mv.air && !mv.super && mv.startup < 900));
 function runMove(f, o, inp) {
@@ -321,7 +322,7 @@ function runMove(f, o, inp) {
     if (mv.superPre && mv.lockX == null) mv.lockX = o.x; // (a super that lands on a spot aims at where they stood when it began)
     if (mv.superPre && f.pre % 3 === 0) superWindFX(f);
     { const ck = inp && inp.btn && mv.chain ? ((inp.down && mv.chain['d' + inp.btn]) ? 'd' + inp.btn : inp.btn) : null; if (ck && !f.chainQ && !mv.lagLock && mv.chain[ck] && !inp.ff && !inp.bb && !inp.sup && !inp.fuse) { f.chainQ = mv.chain[ck]; f.chainBt = inp.bt; } } // (pressed during the wind-up: also the string's next hit)
-    f.pre--; f.vx *= 0.6; if (!(mv.antiPre && !mv.pre)) gatherFX(f);
+    f.pre--; f.vx *= 0.6; if (!(mv.antiPre && !mv.pre) && !(f.key === 'brawler' && mv.id === 'tornado')) gatherFX(f);
     if (f.pre === 0) { f.prevPose = { ...f.pose }; if (mv.onStart) mv.onStart(f, o); }
     return;
   }
@@ -335,11 +336,11 @@ function runMove(f, o, inp) {
     const id = f.chainQ; f.chainQ = null;
     const nm = chainMove(id, f);
     // only the press that queued this hit is used up, so a quick next press still counts for the following hit
-    if (nm) { const gap = nm.guardGap && f.lastResult === 'block' ? nm.guardGap : 0; nm.chainDepth = (mv.chainDepth || 0) + 1; nm.chainHeld = STR_FULL && f.lastResult === 'hit' && !nm.air && !nm.jug; nm.fiveEnder = nm.chainDepth >= 4 && !nm.air && !nm.jug; const lr0 = f.lastResult; startMove(f, nm, nm.str, true); if (gap) { f.pre += gap; nm.preTotal = f.pre; } { const dd = lr0 === 'hit' && !nm.air && !nm.jug ? other(f) : null; if (dd && dd.state === 'hitstun') dd.stun = Math.max(dd.stun || 0, (dd.st || 0) + (f.pre || 0) + nm.startup + 3); } // (1.7.11: a string stays a combo on a hit — they are held until its next blow lands) // (guardGap: when the last hit was guarded, this one comes later — a hole to hit into; on a hit the string stays a combo)
+    if (nm) { const gap = nm.guardGap && f.lastResult === 'block' ? nm.guardGap : 0; nm.chainDepth = (mv.chainDepth || 0) + 1; nm.chainHeld = STR_HOLD && STR_FULL && f.lastResult === 'hit' && !nm.air && !nm.jug; nm.fiveEnder = nm.chainDepth >= 4 && !nm.air && !nm.jug; const lr0 = f.lastResult; startMove(f, nm, nm.str, true); if (gap) { f.pre += gap; nm.preTotal = f.pre; } { const dd = STR_HOLD && lr0 === 'hit' && !nm.air && !nm.jug ? other(f) : null; if (dd && dd.state === 'hitstun') dd.stun = Math.max(dd.stun || 0, (dd.st || 0) + (f.pre || 0) + nm.startup + 3); } // (1.7.11: a string stays a combo on a hit — they are held until its next blow lands) // (guardGap: when the last hit was guarded, this one comes later — a hole to hit into; on a hit the string stays a combo)
       if (f.ctrl.consumeIf) f.ctrl.consumeIf(f.chainBt); return; } // (the fifth hit of a string: punishable when guarded)
   }
   if (mv.chainHeld && !f.hitConnected && f.mf <= mv.startup + mv.active + 12 && o.state === 'hitstun') o.stun = Math.max(o.stun || 0, (o.st || 0) + 3); // (1.7.18: a string step that follows a HIT holds them until its own blow lands, however far it has to travel: the string stays a combo)
-  if (f.chainQ && strFull(f, mv, o) && f.lastResult === 'hit' && o.state === 'hitstun') o.stun = Math.max(o.stun || 0, Math.max(0, mv.startup + mv.active + mv.recovery - f.mf) + 3); // (1.7.18: the next hit is queued and waits for this one's last frame: on a hit they are held until it lands, so the string is still a combo; on a guard they are not: that is the gap)
+  if (STR_HOLD && f.chainQ && strFull(f, mv, o) && f.lastResult === 'hit' && o.state === 'hitstun') o.stun = Math.max(o.stun || 0, Math.max(0, mv.startup + mv.active + mv.recovery - f.mf) + 3); // (1.7.18: the next hit is queued and waits for this one's last frame: on a hit they are held until it lands, so the string is still a combo; on a guard they are not: that is the gap)
   // natural combos (Tekken style): a light attack that hit or was guarded can go straight into any other attack —
   // into another light one only from the first hit, so U and J strings can't run into each other over and over
   if (mv.normal && mv.str === 0 && !mv.air && !mv.lagLock && f.y <= 0 && f.hitConnected && inp.btn && !f.chainQ && !(mv.chain && mv.chain[inp.btn])
@@ -381,10 +382,12 @@ function runMove(f, o, inp) {
   if (f.move !== mv) return;
   if (f.mf >= mv.startup + mv.active + mv.recovery && !(f.guardLagUntil > game.frame && (!mv.normal || mv.fiveEnder) && f.y <= 0)) endMove(f); // (a guarded technique: still stuck until its opening is over)
 }
+// 1.7.16 (owner: Mei's J and Aldric's blows 'unguardable' at long range): the training dummy / CPU only guards what it sees coming. The old radius 280 was shorter than the real reach (Mei J hits from 309, U 280, Aldric → → + I 320 and dashes from 500+).
+const THREAT_N = 380, THREAT_T = 620;
 function threatened(f, o) {
   const d = Math.abs(o.x - f.x);
   if (o.golem && golemThreatening(f, o)) return true; // (the golem is attacking)
-  if (o.state === 'attack' && o.move && d < (o.key === 'psychic' ? LYRA_FAR : 280) && o.mf <= o.move.startup + o.move.active + 2 && !(o.move.walkAway && o.mf <= o.move.startup)) return true;
+  if (o.state === 'attack' && o.move && d < (o.key === 'psychic' ? LYRA_FAR : o.move.normal || o.move.inString ? THREAT_N : THREAT_T) && o.mf <= o.move.startup + o.move.active + 2 && !(o.move.walkAway && o.mf <= o.move.startup)) return true;
   for (const p of projs) if (p.owner === o && !p.dead && (p.type === 'beam' || p.type === 'flame' || (p.fall && Math.abs(p.x - f.x) < 150) || (Math.sign(f.x - p.x) === Math.sign(p.vx) && Math.abs(p.x - f.x) < 300))) return true; // (or one dropping on them from above)
   return false;
 }

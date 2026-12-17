@@ -9,6 +9,7 @@ const MS = { on: true, real: true, style: true, vc: {}, D: (typeof MS_DATA !== '
 // the channels of a move's own shape: lean, chest, head, shoulder turn, hip turn, head turn, then (arm: swing, bend) x 2 and (leg: swing, knee) x 2
 const MS_CH = ['t', 'c', 'hd', 'tw', 'pt', 'hy', 'a1u', 'a1f', 'a2u', 'a2f', 'l1u', 'l1k', 'l2u', 'l2k'];
 const MS_MAX = [16, 13, 10, 28, 28, 20, 40, 34, 40, 34, 22, 28, 22, 28];  // (how far each may go)
+const MS_WEAPON_ARM = true;
 const MS_ARM = { staff: 0.45, psychic: 0.8, paladin: 0.45, gunman: 0.55 }; // (a hand that holds a staff, a sword or a gun moves less: the weapon points where the forearm does)
 const MS_Z = { staff: 1, psychic: 1 };
 // Lyra and Jesse: ONE stance for each height, shared by every move of that height, so the height can be read from the pose before the blow comes
@@ -86,11 +87,13 @@ function msApplyVec(P, v, gt, gl, ak) {
 function msStyled(P, v, env, ak, live) {
   let q = (env.gt > 0.001 || env.gl > 0.001) ? msApplyVec(P, v, env.gt, env.gl, ak) : P;
   if (live && q !== P) for (const L of ['a1', 'a2', 'l1', 'l2']) q = kmFit(q, L, kmContact(P, L));
-  return msRealize(q, live);
+  const r = msRealize(q, live);
+  return r;
 }
 // ---- hooking in (non-Kuro fighters only). This is a DRAWING layer: the pose the game plays with (its hit boxes, hurt boxes, reach and timing) is left exactly as it was; only the
 // pose that is drawn is tidied and given its shape, so no blow, no guard and no frame can change.
-function msDisplayPose(f) {
+function msDisplayPose(f) { const r = msDisplayPose0(f), p = f.pose; return MS_WEAPON_ARM && f && f.key === 'paladin' && f.state === 'attack' && r && p && r !== p ? { ...r, a1u: p.a1u, a1l: p.a1l, za1: p.za1 } : r; } // (1.7.16, owner 'hit box = drawing': Aldric's sword points along his forearm and its box reads the game's pose: the sword arm is drawn as the game holds it)
+function msDisplayPose0(f) {
   const p = f.pose; if (!MS.on || !p || f.key === 'ninja') return p;
   const mv = f.state === 'attack' && f.move, D = mv && MS.style && MS.D[f.key], v0 = D && D[msKey(mv)], v = typeof sigWindV === 'function' ? sigWindV(f, mv, mv && MS.style && MS_H[f.key] ? msVec(f, mv, v0) : v0) : (mv && MS.style && MS_H[f.key] ? msVec(f, mv, v0) : v0);
   if (!v) return MS.real ? msRealize(p, !!(mv && msLive(f, mv))) : p;

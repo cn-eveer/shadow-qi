@@ -70,12 +70,13 @@ function hohenStone(f, o, ex = {}) { // J: up close a stone-knuckle (no stone sp
   else alchemistStone(f, o, 70, ex);
 }
 // one beat: he gestures (the golem gets its order on that frame), or he strikes / throws himself
-const beat = (label, pose, kind, ex = {}) => ({ label, startup: 4, active: 2, recovery: 6, wind: 'idle', pose, hitbox: null, chain: null, launch: false, kd: false, antiDone: true, ...ex,
+const beat = (label, pose, kind, ex = {}) => ({ label, gKind: kind, startup: 4, active: 2, recovery: 6, wind: 'idle', pose, hitbox: null, chain: null, launch: false, kd: false, antiDone: true, ...ex,
   onFrame: (f, o, mf) => { const mv = f.move;
     if (mf === 1 && ex.near && nearO(f, o)) Object.assign(mv, ex.near); // (up close: the knuckle's own wind-up and timing)
     if (mf === 1 && ex.holdPunch && f.golem && f.golem.hold && kind) Object.assign(mv, { punchNow: true, label: 'Stone Knuckle', selfMove: true, ...KNUCKLE, startup: 8 }); // (U while the golem holds them: its hands are full, so he steps in and punches himself)
     if (mv.punchNow && mf <= mv.startup) { const gap = Math.abs(o.x - f.x) - 80; f.vx = gap > 0 ? f.facing * Math.min(10, Math.max(4, gap / 2)) : 0; if (mf === mv.startup && gap > 30 && mf < 26) mv.startup++; } // (held far away: he walks right up to them before he punches — the knuckle only lands up close)
-    if (mf === mv.startup) { if (mv.punchNow) { f.vx = 0; hohenStone(f, o, { knuckle: true }); } else if (kind) golemOrder(f, kind); if (ex.also) ex.also(f, o); }
+    if (kind && !mv.punchNow && typeof GOLEM_NOW !== 'undefined' && GOLEM_NOW && mf === 1 && !mv.gfDone) golemOrder(f, kind); // (1.7.16: the golem moves on the press, its own start-up is the move's)
+    if (mf === mv.startup) { if (mv.punchNow) { f.vx = 0; hohenStone(f, o, { knuckle: true }); } else if (kind && !(typeof GOLEM_NOW !== 'undefined' && GOLEM_NOW)) golemOrder(f, kind); if (ex.also) ex.also(f, o); }
     if (ex.each && mf >= mv.startup) ex.each(f, o, mf - mv.startup);
     conductIn(f, mv, mf); } });
 const throwAnim = n => (f, mf) => { const mv = f.move; if (mf < mv.startup || mf > mv.startup + n) return null; const k = (mf - mv.startup) % 7; return lerpPose(POSES.hoThrowW, POSES.hoThrow, clamp(k / 2, 0, 1)); }; // (each stone of a volley gets its own throw)
@@ -160,15 +161,15 @@ function bedrockBurst(f, o) { // the end of the Bedrock Stride: his stone skin b
 }
 // his specials, his super and the fusion
 { const smb = specialMoveBase; specialMoveBase = function (id) {
-  const order = (label, pose, fn) => ({ id, label, startup: 5, active: 2, recovery: 5, wind: 'idle', pose, hitbox: null, antiDone: true, onFrame: (f, o, mf) => { if (mf === f.move.startup) fn(f, o); conductIn(f, f.move, mf); } });
+  const order = (label, pose, fn, gk) => ({ id, label, gKind: gk, startup: 5, active: 2, recovery: 5, wind: 'idle', pose, hitbox: null, antiDone: true, onFrame: (f, o, mf) => { if (mf === (typeof GOLEM_NOW !== 'undefined' && GOLEM_NOW ? 1 : f.move.startup) && !f.move.gfDone) fn(f, o); conductIn(f, f.move, mf); } });
   if (id === 'alKnuckleThrow') return { ...beat('Stone Knuckle / Throw', 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 16, recovery: 24, near: { ...KNUCKLE, recovery: 1, blockAdv: 1, noGuardLag: true }, also: (f, o) => hohenStone(f, o, { free: true, sp: 5.5 }), chain: DUET1, midHit: true }), id }; // ← → + U: up close a stone-knuckle (no 硬直, plus on guard); from further off a slow, heavy throw of a stone from his pocket (no stone spent, no limit) — he's open for a long recovery after it
   if (id === 'alBigStone') return { id, noSmear: true, label: 'Great Stone', startup: 18, active: 2, recovery: 1, /* (no 硬直) */ wind: 'hoThrowW', pose: 'hoThrow', hitbox: null, // ← → + K: one great stone, slow to throw, that tears more than half out of a guard
     onFrame: (f, o, mf) => { if (mf === f.move.startup) alchemistStone(f, o, 76, { k: 1.8, sp: 11, big: true, label: 'Great Stone', h: { gdrain: 45, gbstun: 60, push: 3, bpush: 5, kd: true, kdVx: 11, kdVy: 7, noGuardLag: true } }); }, noGuardLag: true }; // (a full guard takes it, down to just under half: the second one breaks it)
   if (id === 'alUpStone') return { id, noSmear: true, label: 'Stone Lob', startup: 10, active: 2, recovery: 16, wind: 'hoThrowW', pose: 'hoThrow', hitbox: null, overhead: true, onFrame: (f, o, mf) => { if (mf === f.move.startup) alchemistLob(f, o); } };
   if (id === 'alTrap') return { id, noSmear: true, label: 'Trap Stone', startup: 12, active: 2, recovery: 16, wind: 'hoThrowW', pose: 'alThrowLow', hitbox: null, onFrame: (f, o, mf) => { if (mf === f.move.startup) alchemistTrap(f); } };
-  if (id === 'alShield') return order('Order: Shield Bash', 'gTwin', f => golemOrder(f, 'shield'));
+  if (id === 'alShield') return order('Order: Shield Bash', 'gTwin', f => golemOrder(f, 'shield'), 'shield');
   if (id === 'alGolemTackle') return order('Order: Tackle', 'gAim', (f, o) => { // (on someone launched into the air: the Golem Meteor instead)
-    if (o.state === 'knock' && o.juggle && f.golem && !f.golem.broken) { golemStart(f, 'meteor', f.serial); f.move.label = 'Order: Golem Meteor'; } else golemOrder(f, 'tackle'); });
+    if (o.state === 'knock' && o.juggle && f.golem && !f.golem.broken) { golemStart(f, 'meteor', f.serial); f.move.label = 'Order: Golem Meteor'; } else golemOrder(f, 'tackle'); }, 'tackle');
   if (id === 'alBedrock') return { id, label: 'Bedrock Stride', startup: 20, active: 4, recovery: 16, wind: 'alBrace', pose: 'alBrace', hitbox: null, selfMove: true, stoneSkin: true, // ← ← + K: his skin turns to stone (armour) as he strides in, then it bursts
     onFrame: (f, o, mf) => { const mv = f.move; f.vx = mf < mv.startup ? f.facing * 2.4 : f.vx * 0.5; if (mf < mv.startup && mf % 5 === 0) { dustAt(f.x, false); sfx('land'); } if (mf === mv.startup) bedrockBurst(f, o); } };
   if (id === 'alOpus' || id === 'alOpusMax') return { id, super: true, name: id === 'alOpus' ? 'MAGNUM OPUS' : 'GRAND OPUS', label: id === 'alOpus' ? 'Magnum Opus' : 'Grand Opus', startup: OPUS_CFG[id].su, active: OPUS_CFG[id].burst, recovery: 18, unblockable: true, wind: 'hoThrowW', pose: 'alOpus', aura: true,
@@ -291,7 +292,7 @@ function opusEnd(f) { // the super is over (or he was knocked out of it): the st
 // the golem armour (P + K, 1 bar): the golem comes apart and its stones lock onto him piece by piece,
 // boots first and the helmet last. For ten seconds he fights in it himself — stone fists, heavier blows, harder to hurt —
 // then the armour crumbles and the golem rises from the stones.
-const FUSE_T = 600, FUSE_IN = [2, 40]; // frames the armour lasts; the frames over which its pieces fly onto him
+const FUSE_T = 600 /* (1.7.16: 10 s) */, FUSE_IN = [2, 40]; // frames the armour lasts; the frames over which its pieces fly onto him
 const FUSE_GAUGE_T = 1800; // frames of fighting that fill the fusion gauge on their own (thirty seconds; landing and taking hits fills it faster)
 const ARMOR_PARTS = [ // the order the pieces lock on, and where on him (height in his units) each one flies to
   ['boots', 12], ['greaves', 38], ['knees', 55], ['thighs', 75], ['belt', 92], ['chest', 125], ['pauldrons', 150], ['vambraces', 112], ['gauntlets', 100], ['helmet', 178]];
@@ -320,17 +321,17 @@ const armorOf = f => (f.ch.fused ? ARMOR_PARTS.length : f.fuse ? f.fuse.n : f.mo
 const GOLEM_CHASE = 0.8; // (1.7.2: how fast it walks and dashes in toward the opponent — the blows' own lunges keep GOLEM_SLOW)
 const GOLEM_SLOW = 0.5; // (the golem moves at 50% of its old speed: slow and heavy — a little quicker in 1.7.2)
 const GOLEM_ACT = { // startup / active / recovery (frames), and the blow
-  lp: { su: 9, ac: 3, rec: 17, recHit: 12, light: true, reach: [-20, 85], y: [40, 140], h: { dmg: 27, stun: 22, bstun: 11, push: 1.4, hitstop: 6, str: 0, gdrain: 4, height: 'mid', label: 'Golem Jab' } }, // U: mid
-  lp2: { su: 8, ac: 3, rec: 17, recHit: 12, light: true, reach: [-20, 90], y: [40, 140], h: { dmg: 28, stun: 22, bstun: 11, push: 1.4, hitstop: 6, str: 0, gdrain: 5, height: 'high', label: 'Golem Hook' } }, // U, U: the other fist, at head height — a high
-  lowp: { su: 11, ac: 3, rec: 20, recHit: 14, light: true, reach: [-20, 95], y: [60, 130], h: { dmg: 22, stun: 17, bstun: 11, push: 1.6, hitstop: 6, str: 0, gdrain: 4, height: 'mid', label: 'Golem Body Punch' } }, // ↓ + U: a short hook into the belly — a mid (the golem has no lows)
-  lowj: { su: 11, ac: 4, rec: 20, recHit: 14, light: true, reach: [-10, 105], y: [60, 140], h: { dmg: 26, stun: 18, bstun: 11, push: 1.6, hitstop: 6, str: 0, gdrain: 5, height: 'mid', label: 'Golem Thrust' } }, // J: a straight stone fist into the chest — a mid
-  lowk: { su: 14, ac: 4, rec: 34, recHit: 24, reach: [-10, 120], y: [95, 145], h: { dmg: 44, stun: 22, bstun: 14, push: 2, hitstop: 9, str: 1, gdrain: 12, height: 'high', kd: true, kdVx: 6, kdVy: 7, label: 'Golem Backhand', heavy: true } }, // K: a heavy arm swung at head height — a high: duck under it
-  ham: { su: 13, ac: 3, rec: 43, recHit: 31, reach: [-10, 105], y: [0, 175], h: { dmg: 48, stun: 24, bstun: 16, push: 3, hitstop: 10, str: 1, gdrain: 16, overhead: true, height: 'high', kd: true, kdVx: 7, kdVy: 8, label: 'Golem Hammer', heavy: true } }, // U, U, U: both fists down from above — a high: duck under it
-  upper: { su: 16, ac: 3, rec: 45, recHit: 32, reach: [-10, 95], y: [10, 210], h: { dmg: 40, stun: 22, bstun: 14, push: 0.5, hitstop: 10, str: 1, gdrain: 10, launch: true, launchVy: 13.5, height: 'mid', label: 'Golem Uppercut', heavy: true } }, // ↓ + I: the launcher — a mid
+  lp: { su: 9, ac: 3, rec: 17, recHit: 12, light: true, reach: [-20, 85], y: [45, 115], h: { dmg: 27, stun: 22, bstun: 11, push: 1.4, hitstop: 6, str: 0, gdrain: 4, height: 'mid', label: 'Golem Jab' } }, // U: mid
+  lp2: { su: 8, ac: 3, rec: 17, recHit: 12, light: true, reach: [-20, 90], y: [100, 150], h: { dmg: 28, stun: 22, bstun: 11, push: 1.4, hitstop: 6, str: 0, gdrain: 5, height: 'high', label: 'Golem Hook' } }, // U, U: the other fist, at head height — a high
+  lowp: { su: 11, ac: 3, rec: 20, recHit: 14, light: true, reach: [-20, 95], y: [45, 110], h: { dmg: 22, stun: 17, bstun: 11, push: 1.6, hitstop: 6, str: 0, gdrain: 4, height: 'mid', label: 'Golem Body Punch' } }, // ↓ + U: a short hook into the belly — a mid (the golem has no lows)
+  lowj: { su: 11, ac: 4, rec: 20, recHit: 14, light: true, reach: [-10, 105], y: [50, 115], h: { dmg: 26, stun: 18, bstun: 11, push: 1.6, hitstop: 6, str: 0, gdrain: 5, height: 'mid', label: 'Golem Thrust' } }, // J: a straight stone fist into the chest — a mid
+  lowk: { su: 14, ac: 4, rec: 34, recHit: 24, reach: [-10, 120], y: [100, 150], h: { dmg: 44, stun: 22, bstun: 14, push: 2, hitstop: 9, str: 1, gdrain: 12, height: 'high', kd: true, kdVx: 6, kdVy: 7, label: 'Golem Backhand', heavy: true } }, // K: a heavy arm swung at head height — a high: duck under it
+  ham: { su: 13, ac: 3, rec: 43, recHit: 31, reach: [-10, 105], y: [95, 175], h: { dmg: 48, stun: 24, bstun: 16, push: 3, hitstop: 10, str: 1, gdrain: 16, overhead: true, height: 'high', kd: true, kdVx: 7, kdVy: 8, label: 'Golem Hammer', heavy: true } }, // U, U, U: both fists down from above — a high: duck under it
+  upper: { su: 16, ac: 3, rec: 45, recHit: 32, reach: [-10, 95], y: [30, 150], h: { dmg: 40, stun: 22, bstun: 14, push: 0.5, hitstop: 10, str: 1, gdrain: 10, launch: true, launchVy: 13.5, height: 'mid', label: 'Golem Uppercut', heavy: true } }, // ↓ + I: the launcher — a mid
   rise: { su: 10, ac: 4, rec: 17, recHit: 12, light: true, jug: true, reach: [-30, 95], y: [60, 290], h: { dmg: 26, stun: 18, bstun: 10, push: 0.6, hitstop: 6, str: 0, gdrain: 4, jugVy: 7, height: 'mid', label: 'Golem Rising Jab' } }, // U in a juggle
-  hp: { su: 16, ac: 2, rec: 31, recHit: 22, grab: true, reach: [-35, 100], y: [0, 150], h: { dmg: 26, stun: 12, bstun: 12, push: 0, hitstop: 6, str: 1, gdrain: 0, grab: true, height: 'mid', label: 'Golem Grab', heavy: true } }, // I: it seizes them and holds them for three seconds
-  shield: { su: 16, ac: 6, rec: 28, recHit: 20, shield: true, reach: [10, 95], y: [0, 150], h: { dmg: 34, stun: 22, bstun: 22, push: 5, hitstop: 8, str: 1, gdrain: 24, height: 'mid', label: 'Golem Shield Bash', heavy: true } }, // →→U: a slab of stone held out front; it blocks shots and bashes — a mid
-  tackle: { su: 13, ac: 18, rec: 31, recHit: 22, rush: 13, reach: [10, 80], y: [0, 150], h: { dmg: 48, stun: 24, bstun: 16, push: 5, hitstop: 9, str: 1, gdrain: 16, kd: true, kdVx: 6, kdVy: 7, height: 'mid', label: 'Golem Tackle', heavy: true } }, // →→I: it charges in — a mid
+  hp: { su: 16, ac: 2, rec: 31, recHit: 22, grab: true, reach: [-35, 100], y: [45, 115], h: { dmg: 26, stun: 12, bstun: 12, push: 0, hitstop: 6, str: 1, gdrain: 0, grab: true, height: 'mid', label: 'Golem Grab', heavy: true } }, // I: it seizes them and holds them for three seconds
+  shield: { su: 16, ac: 6, rec: 28, recHit: 20, shield: true, reach: [10, 95], y: [45, 115], h: { dmg: 34, stun: 22, bstun: 22, push: 5, hitstop: 8, str: 1, gdrain: 24, height: 'mid', label: 'Golem Shield Bash', heavy: true } }, // →→U: a slab of stone held out front; it blocks shots and bashes — a mid
+  tackle: { su: 13, ac: 18, rec: 31, recHit: 22, rush: 13, reach: [10, 80], y: [45, 115], h: { dmg: 48, stun: 24, bstun: 16, push: 5, hitstop: 9, str: 1, gdrain: 16, kd: true, kdVx: 6, kdVy: 7, height: 'mid', label: 'Golem Tackle', heavy: true } }, // →→I: it charges in — a mid
   heave: { su: 14, ac: 1, rec: 25, recHit: 18 }, // I while it holds them: it hoists them overhead and throws them up (the first lift)
   pound: { su: 11, ac: 1, rec: 20, recHit: 14 }, // the stone pillar: both fists pound the floor
   meteor: { su: 8, ac: 30, rec: 20, recHit: 14, leap: 14, reach: [-50, 100], y: [30, 200], h: { dmg: 60, stun: 20, bstun: 14, push: 1, hitstop: 12, str: 1, gdrain: 12, launch: true, bounce: true, launchVy: 10, height: 'high', label: 'Golem Meteor', heavy: true } }, // → → + I in a juggle: it leaps and slams them into the floor (the bounce) — a high
@@ -338,7 +339,7 @@ const GOLEM_ACT = { // startup / active / recovery (frames), and the blow
 const GOLEM_DMG = 1.3; // (its blows hit harder: a stone fist)
 for (const k in GOLEM_ACT) if (GOLEM_ACT[k].h && GOLEM_ACT[k].h.dmg) GOLEM_ACT[k].h.dmg = Math.round(GOLEM_ACT[k].h.dmg * GOLEM_DMG);
 for (const k in GOLEM_ACT) if (GOLEM_ACT[k].reach) GOLEM_ACT[k].reach = [GOLEM_ACT[k].reach[0], GOLEM_ACT[k].reach[1] + 25]; // (it keeps them a little further off now — GOLEM_GAP — so its arms reach that much further: its blows land from where it stands)
-const GOLEM_ARMS = { lp: [[8, -92], [0, -92]], lp2: [[-4, -100], [4, -96]], lowp: [[12, -62], [4, -72]], lowj: [[2, -70], [34, -78]], lowk: [[-24, -98], [70, -88]], /* (body punch: a short hook into the belly; thrust: a straight into the chest; backhand: the arm swung at head height — their fists, and so their hitboxes, at body and head height, no longer at the floor) */ ham: [[6, -178], [58, -26]], upper: [[24, -26], [30, -176]], rise: [[16, -60], [26, -184]], hp: [[30, -96], [62, -98]],
+const GOLEM_ARMS = { lp: [[8, -64], [0, -62]], lp2: [[-4, -100], [4, -96]], lowp: [[12, -58], [4, -58]], lowj: [[2, -62], [34, -62]], lowk: [[-24, -98], [70, -88]], /* (body punch: a short hook into the belly; thrust: a straight into the chest; backhand: the arm swung at head height — their fists, and so their hitboxes, at body and head height, no longer at the floor) */ ham: [[6, -178], [58, -26]], upper: [[24, -26], [30, -176]], rise: [[16, -60], [26, -184]], hp: [[30, -64], [62, -64]],
   shield: [[10, -118], [52, -92]], tackle: [[-14, -88], [36, -92]], heave: [[34, -50], [14, -176]], pound: [[24, -164], [60, -8]], meteor: [[6, -176], [52, -40]] }; // each blow's arm: drawn back, then thrown (x forward of the golem, y up)
 function newGolem(f) { f.pillars = []; f.fuse = null; f.fuseT = 0; f.opus = null; f.fuseG = 0; return { x: f.x - f.facing * 90, facing: f.facing, act: null, queue: null, qT: 0, cd: 30, dashT: 0, ph: 0, spd: 0, y: 0, vy: 0, js: 0, crouch: false, hp: GOLEM_HP, max: GOLEM_HP, life: GOLEM_LIFE, broken: false, brokenT: 0, seen: {}, hold: null, flash: 0, grabCD: 0 }; }
 // the golem's blow: its fist where it's drawn (see drawGolem's hand(): drawn back, then thrown, stopping at them up close), swept from last frame;
@@ -348,7 +349,7 @@ function newGolem(f) { f.pillars = []; f.fuse = null; f.fuseT = 0; f.opus = null
 const golemFwd = (A, fw, near) => A.reach && !A.leap ? [Math.max(fw[0], Math.min((A.reach[1] - 22) / 1.4, Math.max(30, near))), fw[1]] : fw;
 function golemStrike(f, g, a, A, o) {
   const s = 1.4, d = g.facing;
-  if (A.rush || A.shield) { const x0 = g.x + d * 10, x1 = g.x + d * (A.shield ? 95 : 70); return [{ x0: Math.min(x0, x1), x1: Math.max(x0, x1), y0: g.y + 20, y1: g.y + 150 }]; }
+  if (A.rush || A.shield) { const x0 = g.x + d * 10, x1 = g.x + d * (A.shield ? 95 : 70); return [{ x0: Math.min(x0, x1), x1: Math.max(x0, x1), y0: g.y + 45, y1: g.y + 115 }]; }
   const [pull, fw] = GOLEM_ARMS[a.kind] || GOLEM_ARMS.lp, near = Math.sign(o.x - g.x) === d ? Math.abs(o.x - g.x) / 1.4 + 12 : 99;
   const fwd = golemFwd(A, fw, near);
   const t = A.leap ? (g.y > 0 && g.vy > -2 && !a.hit ? 0 : 1) : clamp((a.t - A.su) / 2, 0, 1), p = [lerp(pull[0], fwd[0], t), lerp(pull[1], fwd[1], t)];

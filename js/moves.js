@@ -48,7 +48,7 @@ function normalMove(ch, kind, str, stance) {
 // a steady-speed horizontal path: x0 toward tx at v px per frame, stopping when it gets there (1.7.10: the same speed whatever the distance)
 const lerpV = (x0, tx, frames, v) => x0 + Math.sign(tx - x0) * Math.min(Math.abs(tx - x0), v * frames);
 // Tetsu's three heavy charges used to take 34-48 frames to land from 300 px (the 'dash moves land by about frame 26-30' rule is built into the data-driven fighters only). From far away they now close the same distance faster; close up nothing changes.
-const TETSU_LEAP_N = 18, TETSU_CHARGE_V = 18, TETSU_CHARGE_T = 11, TETSU_LARIAT_T = 16;
+const TETSU_LEAP_N = 7, TETSU_LEAP_MIN = 4, TETSU_CHARGE_V = 14, TETSU_CHARGE_T = 1, TETSU_LARIAT_T = 1, TETSU_RUN = 14; // (1.7.16, owner: every dash / leap at the same speed, 14 px/F like Kuro's → → — it is no longer faster from far away; far away it falls short) // (1.7.16: Tetsu lands by frame 24)
 function normalMoveBase(ch, kind, str, stance) {
   const isK = kind === 'k', air = stance === 'j';
   const hb = NB[stance][kind][str].slice();
@@ -104,6 +104,7 @@ function heavyFX(f, mv) {
 const POUNCE_MAX = 384, RIP_REACH = 380, RIP_PULL = 440; // the kappa's Pounce leaps this far at most; Riptide drags them this far at most (half the stage), and drags them this far at most
 const KURO_REC = { cloneStrike: 8, shadowCharge: 14, counterVanish: 12, swordSlash: 18, ambushBehind: 16, ambushLeap: 20, ambushSlide: 16, ambushKick: 18, // Shadow Charge and its follow-ups can be punished
   teleKick: 7, teleSlide: 9, teleSpin: 12, flame: 10, fireballs: 1, vanishDrop: 10, vanishSlide: 6, jFire: 10, jRain: 8, jClone: 8, jIai: 15, jVanishHeel: 9, shadowArmy: 22 };
+const VAULT_FAST = true; // Mei ← ← + J Back Vault Smash: vault inside the start-up, hit on frame ~18
 const SLOW_SPECIALS = { staff: new Set(['extendStaff', 'vaultSmash', 'sweepStaff', 'poleKick', 'windmill', 'cloudLeap', 'vaultBack', 'feint']),
   psychic: new Set(['phantomFist', 'crushFist', 'psyLift', 'forceWave', 'orbBurst', 'tripleRay', 'orbStrong', 'orbLong']) };
 // Tetsu's standing techniques drive forward while they wind up (speed per technique)
@@ -174,7 +175,7 @@ function specialMoveBase(id) {
         if (mf > 18 && mf <= 30) {
           f.vx = 0; const past = Math.sign(f.x - o.x) === f.iaiDir && Math.abs(f.x - o.x) > 70;
           // (started too far away: the run ends where its two front dashes end — it does not go on through)
-          if (past || !mv.dogReach || f.x <= WALL_L + 1 || f.x >= WALL_R - 1) f.mf = Math.max(f.mf, 30); else { f.x = clamp(f.x + f.iaiDir * KURO_DASH_V, WALL_L, WALL_R); parts.push({ type: 'streak', x: 0, x0: f.iaiX0, x1: f.x, y: GROUND - 100 * f.ch.scale, life: 18, max: 18 }); } // (moved directly: the run goes THROUGH them, hit or not — a hit's push-back no longer eats it)
+          if (past || !mv.dogReach || f.x <= WALL_L + 1 || f.x >= WALL_R - 1) { /* (1.7.16: the run just ends; the clock is not pushed on to frame 30, so a whiff plays its whole 56F) */ } else { f.x = clamp(f.x + f.iaiDir * KURO_DASH_V, WALL_L, WALL_R); parts.push({ type: 'streak', x: 0, x0: f.iaiX0, x1: f.x, y: GROUND - 100 * f.ch.scale, life: 18, max: 18 }); } // (moved directly: the run goes THROUGH them, hit or not — a hit's push-back no longer eats it)
         } else if (mf > 30) f.vx = 0;
         if (mf === 31) f.facing = Math.sign(o.x - f.x) || f.facing; // (the dash carries him through them: he turns back to face them once it ends — the cross-up)
         if (mf === 47) sfx('sheath');
@@ -487,7 +488,7 @@ function specialMoveBase(id) {
         else if (mf <= 44) { const e = (mf - 30) / 14; f.x = lerp(f.dive.x0, f.dive.tx, e); f.y = Math.max(0, 220 * (1 - e)); }
         if (mf === 44) { f.y = 0; dustAt(f.x, true); game.shake = Math.max(game.shake, 4); }
       } };
-    case 'vaultBack': return { id, label: 'Back Vault Smash', startup: 26, active: 6, recovery: 18, wind: 'vault', pose: 'staffFloorPoke', manualY: true, noPush: true, selfMove: true, low: true, // ← ← + J: Pole Vault backwards — she plants the staff, vaults back away from them, lands crouched and sweeps the staff low along the floor
+    case 'vaultBack': return { id, label: 'Back Vault Smash', startup: VAULT_FAST ? 18 : 26, active: 6, recovery: 18, wind: 'vault', pose: 'staffFloorPoke', manualY: true, noPush: true, selfMove: true, low: true, // ← ← + J: Pole Vault backwards — she plants the staff, vaults back away from them, lands crouched and sweeps the staff low along the floor
       hitbox: [20,200,0,40], dmg: 58, stun: 20, bstun: 14, push: 3, launch: true, launchVy: 12, type: 'low', hitstop: 11, gdrain: 12, // (hitbox: the fallback for other systems; the real one is the staff)
       staffExt: 50, staffFront: true, hitFrom: 20,
       trail: { cx: 20, cy: 30, r: 130, a0: -10, a1: -80, col: '255,205,110' },
@@ -507,6 +508,7 @@ function specialMoveBase(id) {
         f.vx = 0; const V = 14;
         if (f.leap) { // 1.7.11: stance first (planted staff), then the vault back runs in the active frames (the clock waits), then the sweep
           const P = f.move.startup, mvv = f.move; f.move.vfly = false; if (!mvv.hfSet) { mvv.hfSet = true; mvv.hitFrom = P; } // (the sweep only counts once the vault is over)
+          if (VAULT_FAST) { if (mf <= V) { const e = mf / V; f.x = lerp(f.leap.x0, f.leap.tx, e); f.y = 120 * Math.sin(Math.PI * e); if (mf === V) { f.y = 0; dustAt(f.x, true); sfx('land'); } } else f.y = 0; return; } // (1.7.16 owner: 'faster vault, 18F': the vault runs INSIDE the start-up, the sweep lands right after it)
           if (mf < P) { f.y = 0; f.x = f.leap.x0; return; }
           if (mf === P && !f.hitConnected && (mvv.vt || 0) < V) { const t = mvv.vt = (mvv.vt || 0) + 1, e = t / V; mvv.vfly = true; f.x = lerp(f.leap.x0, f.leap.tx, e); f.y = 120 * Math.sin(Math.PI * e); if (t === V) { f.y = 0; dustAt(f.x, true); sfx('land'); } f.mf = mf - 1; return; }
           f.y = 0; return;
@@ -1098,7 +1100,7 @@ function specialMoveBase(id) {
     case 'crushFist': return { id, label: 'Falling Star', startup: 24, active: 4, recovery: 12, wind: 'psyRaise', pose: 'psyDown', proj: 'crush', limit: 1,
       onFrame(f, o, mf) { if (mf === 6) spawnCrush(f, o, false); } };
     case 'psyLift': return { id, label: 'Psychic Lift', startup: 20, active: 4, recovery: 14, wind: 'psyW', pose: 'psyUp', proj: 'lift', limit: 1,
-      onFrame(f, o, mf) { if (mf === 4) spawnLift(f, o, false); } };
+      onFrame(f, o, mf) { if (mf === 3) spawnLift(f, o, false); } }; // (1.7.16: one frame sooner, so the ring hits on the readout's start-up)
     case 'forceWave': return { id, label: 'Spirit Fist', startup: 10, active: 9, recovery: 18, wind: 'psyW', pose: 'psyPush', giantFist: [135, 105, 1.15],
       hitbox: [30,175,30,170], multi: 3, interval: 3, dmg: 18, lastDmg: 30, stun: 18, bstun: 10, push: 2, lastPush: 12, kd: true, kdVx: 10, kdVy: 6, type: 'mid', hitstop: 5, chip: true, gdrain: 8,
       onFrame(f, o, mf) { if (mf === 10) sfx('palm');
@@ -1133,17 +1135,17 @@ function specialMoveBase(id) {
     case 'orbLong': return { id, label: 'Long Orbs', summon: true, startup: 12, active: 2, recovery: 16, wind: 'psyCast', pose: 'chargeL',
       onFrame(f, o, mf) { if (mf === 12) summonOrbs(f, 'long', 5); } };
     case 'barrier': return { id, label: 'Barrier', startup: 4, active: 26, recovery: 14, wind: 'psyBoth', pose: 'psyBoth', barrier: true, fx: 'barrier' };
-    case 'thousandFists': return { id, super: true, name: 'CRYSTAL STORM', label: 'Crystal Storm', startup: 16, active: 54, recovery: 14, wind: 'psyCast', pose: 'chargeL', aura: true,
+    case 'thousandFists': return { id, super: true, name: 'CRYSTAL STORM', label: 'Crystal Storm', startup: 16, active: 84, recovery: 14, wind: 'psyCast', pose: 'chargeL', aura: true,
       noInvul: true, // not invincible, and no armor either: any hit before the crystals come stops her
       onStart(f) {},
       onFrame(f, o, mf) {
-        if (mf >= 16 && mf <= 58 && (mf - 16) % 3 === 0) { // phantom fists from all around them (fifteen of them)
+        if (mf >= 16 && mf <= 88 && (mf - 16) % 3 === 0) { // phantom fists from all around them (twenty-five of them, 1.7.16: +30F)
           const a = rnd(0, Math.PI * 2), r = 150, cx = o.x, cy = o.y + 80;
           const x = cx + Math.cos(a) * r, y = Math.max(20, cy + Math.sin(a) * r * 0.7);
           const dx = cx - x, dy = cy - y, L = Math.hypot(dx, dy) || 1;
-          spawnPFist(f, { x, y, vx: dx / L * 13, vy: dy / L * 13, sc: 0.55, dmg: 23, push: 0.5, life: 24, juggle: true, superHit: true, stun: 22 });
+          spawnPFist(f, { x, y, vx: dx / L * 13, vy: dy / L * 13, sc: 0.55, dmg: 14, push: 0.5, life: 24, juggle: true, superHit: true, stun: 22 });
         }
-        if (mf === 62) { // and one giant fist; up close it bounces them back to her
+        if (mf === 92) { // and one giant fist; up close it bounces them back to her
           const close = Math.abs(o.x - f.x) < 240;
           spawnPFist(f, { x: o.x - f.facing * 160, y: o.y + 90, vx: f.facing * 14, vy: 0, sc: 1.3, dmg: 46, push: 3, life: 20, juggle: true, superHit: true, stun: 24,
             kd: !close, kdVx: 9, kdVy: 10, launch: close, launchVy: 12, bounce: close, endOwner: close, r: 40 });
@@ -1183,8 +1185,8 @@ function specialMoveBase(id) {
           const P = f.move.startup;
           if (mf < P) { f.y = 0; f.x = f.leap.x0; return; }
           if (mf === P && !f.hitConnected) {
-            const N = f.leap.n != null ? f.leap.n : (f.leap.n = clamp(Math.ceil(Math.abs(f.leap.tx - f.leap.x0) / 10), 12, TETSU_LEAP_N)), t = f.leap.t = (f.leap.t || 0) + 1; // (1.7.14: from far away the leap is faster, not longer: at most TETSU_LEAP_N frames, so it lands by about frame 32 from 300 px instead of 39; the distance is the same)
-            if (t <= N) { f.x = lerpV(f.leap.x0, f.leap.tx, t, Math.max(10, Math.abs(f.leap.tx - f.leap.x0) / N)); f.y = peak * Math.sin(Math.PI * t / N); f.mf = mf - 1; if (t === N) { f.y = 0; dustAt(f.x + f.facing * 30, true); cracks(f.x + f.facing * 40); parts.push({ type: 'ering', x: f.x + f.facing * 40, y: GROUND, r: 8, vr: 7, life: 14, max: 14, col: '125,235,255' }); game.shake = Math.max(game.shake, 5); sfx('land'); } return; }
+            const N = f.leap.n != null ? f.leap.n : (f.leap.n = clamp(Math.ceil(Math.abs(f.leap.tx - f.leap.x0) / TETSU_RUN), TETSU_LEAP_MIN, TETSU_LEAP_N)), t = f.leap.t = (f.leap.t || 0) + 1; // (1.7.14: from far away the leap is faster, not longer: at most TETSU_LEAP_N frames, so it lands by about frame 32 from 300 px instead of 39; the distance is the same)
+            if (t <= N) { f.x = lerpV(f.leap.x0, f.leap.tx, t, TETSU_RUN); f.y = peak * Math.sin(Math.PI * t / N); f.mf = mf - 1; if (t === N) { f.y = 0; dustAt(f.x + f.facing * 30, true); cracks(f.x + f.facing * 40); parts.push({ type: 'ering', x: f.x + f.facing * 40, y: GROUND, r: 8, vr: 7, life: 14, max: 14, col: '125,235,255' }); game.shake = Math.max(game.shake, 5); sfx('land'); } return; }
           }
           if (f.y > 0) { f.y = Math.max(0, f.y - 25); if (f.y === 0) { dustAt(f.x + f.facing * 30, true); game.shake = Math.max(game.shake, 4); sfx('land'); } }
           return;
@@ -1206,7 +1208,7 @@ function specialMoveBase(id) {
     case 'shoulder': return { id, label: 'Shoulder Charge', pre: 6, startup: 12, active: 8, recovery: 22, wind: 'crouch', pose: 'shoulder', selfMove: true, speedFx: true, bodyHurt: true,
       hitFrom: 3, // (the shoulder is dangerous from the moment he starts charging, not only at the end of it)
       hitbox: [10,105,40,120], dmg: 70, stun: 20, bstun: 12, push: 3, kd: true, kdVx: 10, kdVy: 6, type: 'mid', hitstop: 12, gdrain: 14, // (reach extended well past his own hurtbox's leading edge during the charge — it shouldn't be possible for him to be more exposed than his own shoulder is threatening)
-      onFrame(f, o, mf) { if (true) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * Math.max(10, Math.min(TETSU_CHARGE_V, Math.min(MOVE_TRAVEL, Math.abs(o.x - f.x) - 52) / TETSU_CHARGE_T)); f.mf = mf - 1; return; } // (1.7.14: the charge is faster from far away so the shoulder lands by about frame 29 from 300 px instead of 34; the 180 px travel cap and the close-range timing are unchanged)
+      onFrame(f, o, mf) { if (true) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * Math.min(TETSU_RUN, Math.abs(o.x - f.x) - 52); f.mf = mf - 1; return; } // (1.7.14: the charge is faster from far away so the shoulder lands by about frame 29 from 300 px instead of 34; the 180 px travel cap and the close-range timing are unchanged)
  f.vx *= 0.6; return; } if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (1.7.11: stance first, then the charge runs in the active frames — the clock waits until it reaches them) // (charges in from about a third of the screen)
     case 'qiOrb': return { id, label: 'Qi Orb', pre: 12, startup: 14, active: 2, recovery: 18, wind: 'blastW', pose: 'blast', proj: 'orb', limit: 1, aura: true,
       onFrame(f, o, mf) { if (mf === 14) spawnQiOrb(f); } };
@@ -1228,10 +1230,10 @@ function specialMoveBase(id) {
       hitFrom: 8, hitbox: [20,80,70,145], multi: 3, interval: 5, dmg: 22, lastDmg: 34, stun: 18, bstun: 10, push: 1.5, lastPush: 3, launch: true, launchVy: 12, type: 'mid', hitstop: 6, gdrain: 10, // raised off the floor: the lariat is a swinging arm at chest/head height, not something that should also catch a low crouch
       onStart(f, o) { f.facing = Math.sign(o.x - f.x) || f.facing; },
       onFrame(f, o, mf) { // a small backstep, then a jumping spinning lariat forward
-        if (mf <= 6) { f.vx = -f.facing * 3; f.y = 0; } else if (mf <= 8) f.vx = 0;
+        if (f.key === 'brawler') { if (mf <= 8) f.vx = 0; } /* (1.7.16: Tetsu no back-step, +50 px reach) */ else if (mf <= 6) { f.vx = -f.facing * 3; f.y = 0; } else if (mf <= 8) f.vx = 0;
         const end = f.key === 'brawler' ? f.move.startup + f.move.active : 32, reach = f.key === 'brawler' ? 320 : 230; // (Tetsu's spins further and longer)
-        if (mf === 8) { f.tor = { x0: f.x, tx: clamp(f.x + f.facing * Math.min(reach, Math.max(70, Math.abs(o.x - f.x) - 10)), WALL_L, WALL_R) }; sfx('slash'); }
-        if (mf > 8 && mf <= end) { const e = (mf - 8) / (end - 8); f.vx = 0; f.x = lerpV(f.tor.x0, f.tor.tx, mf - 8, f.key === 'brawler' ? Math.max(11, Math.abs(f.tor.tx - f.tor.x0) / TETSU_LARIAT_T) : 11); f.y = 85 * Math.sin(Math.PI * e); }
+        if (mf === 8) { f.tor = { up: o.y > 20 || !!o.kJug || o.state === 'juggle', x0: f.x, tx: clamp(f.x + f.facing * Math.min(reach, Math.max(70, Math.abs(o.x - f.x) - 10)), WALL_L, WALL_R) }; sfx('slash'); }
+        if (mf > 8 && mf <= end) { const e = (mf - 8) / (end - 8); f.vx = 0; f.x = lerpV(f.tor.x0, f.tor.tx, f.key === 'brawler' ? Math.min(mf - 8, 12) : mf - 8, f.key === 'brawler' ? TETSU_RUN : 11); f.y = (f.key === 'brawler' && !f.tor.up ? 6 : 85) * Math.sin(Math.PI * e); /* (Tetsu: a spin on the spot's height, the arm stays at chest height = the mid band) */ }
         if (mf === end) { f.y = 0; dustAt(f.x, false); }
       } };
     // Tetsu's juggle versions (used automatically while the opponent is launched)

@@ -318,9 +318,8 @@ const alDome = f => { const mv = f.move, last = mv.startup + mv.active, k = Math
     mv.drawFX = (f2) => { if (f2.mf > 10) alDome(f2); };
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); f2.vx = 0; if (mf === 3) sfx('charge');
       if (mf === S0 - 1) { sfx('super'); cracks(f2.x + f2.facing * 30); game.shake = Math.max(game.shake, 6); }
-      f2.guard = Math.min(100, f2.guard + 1.5); // (the light mends his guard; each pulse that lands mends his wounds a little — below)
+      f2.guard = Math.min(100, f2.guard + 1.5); // (the light mends his guard; each pulse that lands mends his wounds: AL_SANC_HEAL below)
       let k = -1; for (let i = 0; i < H.length; i++) if (mf === H[i].su - 1) k = i;
-      if (k >= 0 && f2.hitConnected && f2.lastResult === 'hit') f2.hp = Math.min(1000, f2.hp + 4);
       if (k >= 0) { const last = k === H.length - 1; sfx(last ? 'hitH' : 'orb'); parts.push({ type: 'ering', x: f2.x, y: GROUND - 6, r: 20, vr: last ? 16 : 11, life: last ? 20 : 14, max: last ? 20 : 14, col: '190,225,255' }); if (last) game.shake = Math.max(game.shake, 9); } }; }
   return mv; }; }
 JA_SUPER['CROSS OF JUDGEMENT'] = '裁きの十字'; JA_SUPER['OATH OF LIGHT'] = '光の誓い';
@@ -464,4 +463,12 @@ Object.assign(JA_DEMO, {
 // the Aegis ends when Aldric lands a hit of his own (a blow that is guarded doesn't count): he can't fight from inside it
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments);
   if (r === 'hit' && a && a.key === 'paladin' && isSpec(a) && a.aegisT > 0 && !(h && h.orbRay)) { a.aegisT = 0; aegisSpent(a); popText(a.x, GROUND - a.y - 190, L('AEGIS ENDS', 'イージス解除'), '190,225,255'); }
+  return r; }; }
+
+// ---------- Sanctuary heals properly (1.7.16, owner): every pulse that lands gives back a share of the damage it did (the old +4 only counted when the previous pulse had hit: about 32 in all) ----------
+const AL_SANC_HEAL = { hit: 0.35, block: 0.12 }; // (of the damage dealt: a full 9-pulse hit mends about 110, a guarded one a little)
+{ const base = applyHit; applyHit = function (a, d, h) {
+  const mv = a && a.key === 'paladin' && a.state === 'attack' && a.move, san = !!(mv && mv.super && /Sanctuary/.test(mv.label || '')), hp0 = d ? d.hp : 0;
+  const r = base.apply(this, arguments);
+  if (san && d && (r === 'hit' || r === 'block') && a.hp > 0) { const dealt = hp0 - d.hp, k = AL_SANC_HEAL[r]; if (dealt > 0 && k) { a.hp = Math.min(1000, a.hp + dealt * k); a.healT = 40; } }
   return r; }; }

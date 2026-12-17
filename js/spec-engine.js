@@ -266,6 +266,7 @@ function kuroSeqFrame(f, o, mf, mv) {
       if (t <= N) { step(Math.min(remD(), Math.max(leapSp, remD() / Math.max(1, N - t + 1)))); f.y = 150 * Math.sin(Math.PI * t / N); f.mf = mf - 1; } else f.y = 0;
     }
     if (holdDash && !f.hitConnected && mf === S0 - 1 && (mv.kHold || 0) < 50 && remD() > 0.5) { if (f.key === 'tamer' && mv.kPrevX != null && Math.abs(f.x - mv.kPrevX) < 0.01) mv.kStall = (mv.kStall || 0) + 1; else mv.kStall = 0; /* (1.7.11: carried no further than the other body lets him: the blow comes out, it does not wait out the whole hold) */ if (mv.kStall < 2) { mv.kHold = (mv.kHold || 0) + 1; mv.kPrevX = f.x; if (toGo > 0) step(f.key === 'ninja' ? 14 : Math.min(48, Math.max(dashSp, remD() / Math.max(1, 25 - (S0 - 1) - (mv.kHold - 1))))); /* (1.7.11: from any distance the blow lands by frame 26 where its own start-up allows) */ f.mf = mf - 1; } } // the stance is over: the dash runs now, the move's clock waits (it hits the moment it reaches them)
+    if (d.go === 'backstep' && f.key === 'kappa' && !f.hitConnected && !mv.kFeint && remD() > 0.5 && mf <= S0 - 2 + H[0].act) step(dashSp); // (1.7.16 Kappa Shell Spin Dash: the hop back left only ~5 frames of start-up to dive in, so it moved 25 px: the dive now runs on through the active frames, the blow travelling with him)
     if (d.go === 'leap' || d.go === 'bat') f.y = Math.max(0, f.y - 30);
     if (d.go === 'vanish' && H[1] && mf < H[1].su - 1) step(4); // (the slide keeps going)
     if (d.go === 'air' && d.air === 'drop' && f.y > 0) { f.y = Math.max(0, f.y - (d.dropV || 12)); f.x = clamp(f.x + (d.dropHome ? Math.sign(o.x - f.x) * Math.min(d.dropHome, Math.max(0, Math.abs(o.x - f.x) - 24)) : dir * (d.dropX != null ? d.dropX : 5)), WALL_L, WALL_R); } // (dropHome: the dive steers over them, then comes straight down)
@@ -464,6 +465,7 @@ function kuroAirTechId(f, inp) { const S = specOf(f); if (inp.sup) return kuroSu
 }; }
 // cancels (the page's Cancel column): tech = into a technique (hit or guard) or a super (hit); super = into a super on hit; air = into an air technique or
 // the air Lv2 on hit; airsuper = into the air Lv2. In the power-up the drop kicks' recovery cancels into anything once they land
+const NORMAL_PLAYS_OUT_KEYS = { salary: true }; // (Tanaka only: Kagura's and Mirai's sample combos are built on their normal -> technique cancels; switch off for measuring by emptying it)
 function kuroCancel(f, o, inp) {
   const mv = f.move; if (!mv || !inp.btn || !f.hitConnected) return false;
   const cx = mv.kCx || (mv.kAir && mv.normal ? 'air' : null);
@@ -473,7 +475,7 @@ function kuroCancel(f, o, inp) {
   let sid = null;
   if (f.y > 0) { if ((cx === 'air' || cx === 'airsuper') && hit) sid = cx === 'airsuper' ? (inp.sup ? kuroSuperId(f, inp) : null) : kuroAirTechId(f, inp); }
   else if (inp.sup) { if (hit) sid = kuroSuperId(f, inp); }
-  else if (cx === 'tech' && (inp.ff || inp.bb || inp.bf)) sid = resolveSpecial(f, o, inp);
+  else if (cx === 'tech' && (inp.ff || inp.bb || inp.bf) && (!mv.normal || !NORMAL_PLAYS_OUT_KEYS[f.key] || (o.state === 'knock' && o.juggle))) sid = resolveSpecial(f, o, inp); // (1.7.16, owner: U then ← → + K must not connect: a ground normal plays out its recovery before a technique; only a juggled opponent can be cancelled into)
   if (!sid) return false;
   const s2 = specialMove(sid); if (!s2 || (s2.proj && countProj(f, s2.proj) >= s2.limit)) return false;
   if (hit && o.state === 'knock' && !o.juggle && o.y < 60) { setState(o, 'hitstun'); o.stun = 40; o.y = 0; o.vy = 0; o.vx = 0; } // (a knockdown cancelled into a technique or super doesn't drop them)
@@ -592,14 +594,14 @@ const KJ_LAUNCH = 13, KJ_HOLD = 3, KJ_LIMIT = 8, KLAUNCH_REC = 6;
 // in his own juggle, his jump goes to where they are, not over them
 { const base = startJump; startJump = function (f, inp) {
   const r = base.apply(this, arguments), o = other(f);
-  if (isSpec(f) && o && o.kJug && o.state === 'knock' && o.juggle) { const top = Math.max(40, o.y + 25); const gj = G * (f.jumpG || 1); /* (1.7.1: the jump's own, stronger gravity) */ f.vy = Math.sqrt(2 * gj * top); const t = f.vy / gj, dx = o.x - f.x; f.vx = Math.sign(dx) * Math.min(6, Math.max(0, Math.abs(dx) - 40) / Math.max(1, t)); }
+  if (isSpec(f) && o && o.kJug && o.state === 'knock' && o.juggle && !(inp && inp.h && Math.sign(inp.h) !== Math.sign(o.x - f.x))) { /* (1.7.16, owner: holding BACK while jumping after a hit must jump back: the chase aim only applies when he is not holding away from the juggled opponent) */ const top = Math.max(40, o.y + 25); const gj = G * (f.jumpG || 1); /* (1.7.1: the jump's own, stronger gravity) */ f.vy = Math.sqrt(2 * gj * top); const t = f.vy / gj, dx = o.x - f.x; f.vx = Math.sign(dx) * Math.min(6, Math.max(0, Math.abs(dx) - 40) / Math.max(1, t)); }
   return r;
 }; }
 // the page's Chip, Meter and Starter columns
 // combo scaling by the hit's place in the combo: normals and strings 100% → 25%; a TECHNIQUE (anything that isn't a normal, a string or a super) used inside a combo 0.5× → 0.2×;
 // supers do their own total (spec-balance.js) and take SUPER_COMBO_K inside a combo; the power-up raises every non-super attack's HP damage 1.25× (the guard meter is not touched)
 // 1.7.10: technique dashes and leaps run at one steady speed, whatever the gap (before, a leap's speed was its distance over the time left, so far and near ran at different speeds): a fifth slower than before, and never faster than 14 px/frame
-const TECH_DASH = v => Math.min(14, v * 0.8);
+const TECH_DASH = v => 14; // (1.7.16, owner: every dash and leap at the same speed, 14 px/F like Kuro's → →; it was min(14, 0.8 x travel / start-up), slower for short travel)
 const SUP_DASH = 14; // (px per frame: the dash of a super, like the dashing techniques' 11–14)
 const KSCALE = [1, 1, 0.85, 0.75, 0.65, 0.55, 0.45, 0.38, 0.3, 0.25], POWER_DMG = 1.25, POWER_DMG_TETSU = 1.5, powerDmgOf = a => a.key === 'brawler' ? POWER_DMG_TETSU : a.key === 'ninja' ? 1 : POWER_DMG; /* (Kuro's power-up adds no damage: its shadow echoes are the extra) */ // (Tetsu's power-up hits harder than the others': ×1.5)
 const kLight = mv => !!mv && mv.normal && mv.str === 0 && !mv.inString;
@@ -705,15 +707,15 @@ function meiStaffTarget(f, mv) { // the box this frame (or the one about to come
 }; }
 function meiStaffNow(f, pose) { // the pose with her arms turned onto the box, and the staff's reach
   const S = f.kStaff; if (!S || !(S.w > 0) || !pose) return null;
-  const mv = f.state === 'attack' && f.move, hb0 = meleeBox(f, (mv && mv === S.mv && mv.hitbox) || S.hb), R = meiPowerReach(f), /* (the staff is drawn out to the reach the blow really has: the box is capped at melee reach) */ hb = R && hb0[1] > 40 ? [hb0[0], hb0[1] + R, hb0[2], hb0[3]] : hb0, sc = f.ch.scale || 1, T = [(hb[1] - 6) / sc, (hb[2] + hb[3]) / 2 / sc - (f.hipUp || 0)], T2 = [(hb[0] + hb[1]) / 2 / sc, T[1]]; // (the box is in page pixels; her body is drawn at her scale)
+  const mv = f.state === 'attack' && f.move, hb0 = meleeBox(f, (mv && mv === S.mv && mv.hitbox) || S.hb), R = meiPowerReach(f) + ((mv && mv.meiReachPlus) || 0), /* (the staff is drawn out to the reach the blow really has: the box is capped at melee reach) */ hb = R && hb0[1] > 40 ? [hb0[0], hb0[1] + R, hb0[2], hb0[3]] : hb0, sc = f.ch.scale || 1, T = [(hb[1] - 6) / sc, (hb[2] + hb[3]) / 2 / sc - (f.hipUp || 0)], T2 = [(hb[0] + hb[1]) / 2 / sc, T[1]]; // (the box is in page pixels; her body is drawn at her scale)
   const delta = meiStaffFit(pose, T, S.warm, T2); S.warm = delta;
   return { pose: meiPlus(pose, delta, S.w), ext: meiStaffExt(meiPlus(pose, delta, 1), T) * S.w };
 }
-{ const base = staffExtAt; staffExtAt = function (f, mv) { return f && f.kNow ? f.kNow.ext : base.apply(this, arguments); }; }
+{ const base = staffExtAt; staffExtAt = function (f, mv) { return f && f.kNow && !(mv && mv.label === 'Windmill Swing') ? f.kNow.ext : base.apply(this, arguments); }; }
 // the staff keeps its length: when the tip is pulled in to a close box, the rest of it runs back through her hands (a choked grip) —
 // it never shrinks to a stub, and its far end stays on the box's tip
 const MEI_STAFF_LEN = 190; let MEI_SHORT = false;
-{ const base = staffLine; staffLine = function (J, ext) { const r = base.apply(this, arguments); if (!MEI_SHORT || ext == null) return r;
+{ const base = staffLine; staffLine = function (J, ext, spinAngle) { const r = base.apply(this, arguments); if (!MEI_SHORT || ext == null || spinAngle != null) return r;
   const [, b, ux, uy] = r, h = J.h1, front = (b[0] - h[0]) * ux + (b[1] - h[1]) * uy, back = Math.max(30, MEI_STAFF_LEN - front);
   if (MEI_BUTT) return [b, [h[0] - ux * Math.max(30, back), h[1] - uy * Math.max(30, back)], -ux, -uy]; // (J and K: the butt end strikes — the staff runs back behind her, its tip trailing)
   return [[h[0] - ux * back, h[1] - uy * back], b, ux, uy]; }; }
@@ -724,7 +726,7 @@ const MEI_BUTT_L = new Set(['Butt Strike', 'Windmill Swing', 'Low Butt Strike'])
   const p0 = f.pose, mv = f.state === 'attack' ? f.move : null, sv = mv && { staffExt: mv.staffExt, spinStaff: mv.spinStaff, spinWind: mv.spinWind, speedUp: mv.speedUp, spin: mv.spin };
   if (mv) mv.speedUp = 0; // (no after-images of the old full-length, spinning staff behind her)
   f.pose = now.pose; f.kNow = now;
-  if (mv) { mv.staffExt = mv.staffExt || 1; if (f.kStaff.w > 0.3) { mv.spinStaff = null; mv.spinWind = null; mv.spin = null; } } // (no spinning round while the staff is on the box: it would be drawn mirrored)
+  if (mv) { mv.staffExt = mv.staffExt || 1; if (f.kStaff.w > 0.3 && mv.label !== 'Windmill Swing') { mv.spinStaff = null; mv.spinWind = null; mv.spin = null; } } // (no spinning round while the staff is on the box: it would be drawn mirrored)
   MEI_SHORT = true; MEI_BUTT = !!(mv && MEI_BUTT_L.has(mv.label)); try { return base.apply(this, arguments); } finally { MEI_SHORT = false; MEI_BUTT = false; f.pose = p0; f.kNow = null; if (mv) Object.assign(mv, sv); }
 }; }
 

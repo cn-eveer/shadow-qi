@@ -28,38 +28,38 @@ function lyKeys(f, mf, keys) { if (mf > keys[keys.length - 1][0] + 2) return nul
 // ---------- Prism Barrage ----------
 { const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (!mv || !f || f.key !== 'psychic' || id !== 'lyraPrism') return mv;
   const H = mv.kHits, n = H.length, u = i => H[i].su - 1, TAU = Math.PI * 2, F = x => x.facing, of = mv.onFrame, drawFx0 = mv.drawFX, COL = ['205,170,255', '150,220,255', '255,170,230', '170,255,215', '255,225,150', '255,255,255'];
-  const WIND = ['lyOverW', 'lyAscW', 'prCradle', 'lyConW', 'prCross', 'prFinW'], HITP = ['lyCall', 'prPoint', 'lyOrb', 'prBow', 'prArc', 'lyPower']; // (a different stance for every volley)
-  const keys = [[5, 'lyOverW'], [11, 'lyOrbW']]; for (let i = 0; i < n; i++) { keys.push([Math.max(i ? u(i - 1) + 2 : 14, u(i) - 3), WIND[i]], [u(i), HITP[i]]); } keys.push([u(n - 1) + 14, 'lyPower'], [u(n - 1) + 30, 'idleL']);
+  const qi = i => i === n - 1 ? 5 : i % 5, WIND = ['lyOverW', 'lyAscW', 'prCradle', 'lyConW', 'prCross', 'prFinW'], HITP = ['lyCall', 'prPoint', 'lyOrb', 'prBow', 'prArc', 'lyPower']; // (a different stance for every volley)
+  const keys = [[5, 'lyOverW'], [11, 'lyOrbW']]; for (let i = 0; i < n; i++) { keys.push([Math.max(i ? u(i - 1) + 2 : 14, u(i) - 3), WIND[qi(i)]], [u(i), HITP[qi(i)]]); } keys.push([u(n - 1) + 14, 'lyPower'], [u(n - 1) + 30, 'idleL']);
   const turn = (a, b, k, mf) => mf > u(a) + 1 && mf < u(b) - 1 ? TAU * k * ease((mf - u(a) - 1) / Math.max(1, u(b) - u(a) - 2)) : 0; // (k full turns on the heel between two volleys)
   mv.poseFn = (f2, mf) => { f2.animDX = mf < u(n - 1) + 20 ? F(f2) * (16 * Math.sin(mf * 0.22) - (mf > u(n - 1) ? 14 * ease(clamp((mf - u(n - 1)) / 10, 0, 1)) : 0)) : 0; return lyKeys(f2, mf, keys); }; // (drifting side to side, thrown back by the last)
-  mv.kSpinH = (f2, mf) => mf >= 2 && mf < 12 ? TAU * ease((mf - 2) / 10) : turn(1, 2, 1, mf) || turn(3, 4, 1, mf) || turn(4, 5, 2, mf);
+  mv.kSpinH = (f2, mf) => mf >= 2 && mf < 12 ? TAU * ease((mf - 2) / 10) : turn(1, 2, 1, mf) || turn(3, 4, 1, mf) || turn(n - 2, n - 1, 2, mf);
   mv.kRot = (f2, mf) => mf < u(0) ? F(f2) * 0.1 * Math.sin(mf * 0.5) : mf <= u(n - 1) ? F(f2) * 0.16 * Math.sin(mf * 0.42 + 1) : -F(f2) * 0.26 * Math.sin(Math.PI * clamp((mf - u(n - 1)) / 16, 0, 1));
   mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf);
     if (mf < u(n - 1) + 6 && mf % 2 === 0) { const an = mf * 0.35, r = 52 + 14 * Math.sin(mf * 0.2), k = Math.max(0, Math.min(n - 1, H.findIndex(h => mf < h.su - 1))); // (crystal motes orbit her, in the colour of the next volley)
-      parts.push({ type: 'spark', x: f2.x + Math.cos(an) * r, y: GROUND - f2.y - 95 + Math.sin(an) * 34, vx: -Math.sin(an) * 2, vy: Math.cos(an) * 1.2, life: 12, max: 12, col: COL[k] }); }
-    for (let i = 0; i < n; i++) if (mf === u(i)) { const hx = f2.x + F(f2) * 40, hy = GROUND - f2.y - [140, 100, 130, 60, 120, 110][i], c = COL[i]; // (a ring of the volley's colour from her casting hand, and shards flung)
+      parts.push({ type: 'spark', x: f2.x + Math.cos(an) * r, y: GROUND - f2.y - 95 + Math.sin(an) * 34, vx: -Math.sin(an) * 2, vy: Math.cos(an) * 1.2, life: 12, max: 12, col: COL[qi(k)] }); }
+    for (let i = 0; i < n; i++) if (mf === u(i)) { const hx = f2.x + F(f2) * 40, hy = GROUND - f2.y - [140, 100, 130, 60, 120, 110][qi(i)], c = COL[qi(i)]; // (a ring of the volley's colour from her casting hand, and shards flung)
       parts.push({ type: 'ering', x: hx, y: hy, r: 8, vr: 8 + i, life: 16, max: 16, col: c }, { type: 'star', x: hx, y: hy, r: 12, vr: 1, life: 6, max: 6, col: c, rot: i });
       for (let q = 0; q < 4; q++) { const an = rnd(0, TAU), v = rnd(2, 5); parts.push({ type: 'spark', x: hx, y: hy, vx: Math.cos(an) * v, vy: Math.sin(an) * v, life: 14, max: 14, col: c }); } }
     if (mf === u(n - 1)) parts.push({ type: 'ering', x: f2.x, y: GROUND - f2.y - 90, r: 12, vr: 16, life: 22, max: 22, col: '255,255,255' }); };
   mv.drawFX = (f2, o2) => { if (drawFx0) drawFx0(f2, o2); const t = f2.mf; if (t > u(n - 1) + 22) return; // (a prism of the volley's colour turning behind her, one more corner each volley's colour)
     const k = Math.max(0, Math.min(n - 1, H.findIndex(h => t < h.su + 2))), a = clamp(t / 12, 0, 1) * (t > u(n - 1) ? 1 - (t - u(n - 1)) / 22 : 1), cx = f2.x + (f2.animDX || 0), cy = GROUND - f2.y - 100, R = 78 + 5 * k;
-    fxLighter(() => { ctx.lineWidth = 2.5; for (let j = 0; j < 2; j++) { ctx.strokeStyle = `rgba(${COL[Math.max(0, k - j)]},${0.5 * a})`; ctx.beginPath(); for (let q = 0; q <= 3; q++) { const an = t * (j ? -0.06 : 0.06) + q * TAU / 3 + j * Math.PI / 3; ctx.lineTo(cx + Math.cos(an) * R, cy + Math.sin(an) * R * 0.8); } ctx.stroke(); } }); };
+    fxLighter(() => { ctx.lineWidth = 2.5; for (let j = 0; j < 2; j++) { ctx.strokeStyle = `rgba(${COL[qi(Math.max(0, k - j))]},${0.5 * a})`; ctx.beginPath(); for (let q = 0; q <= 3; q++) { const an = t * (j ? -0.06 : 0.06) + q * TAU / 3 + j * Math.PI / 3; ctx.lineTo(cx + Math.cos(an) * R, cy + Math.sin(an) * R * 0.8); } ctx.stroke(); } }); };
   return mv; }; }
 
 // ---------- Crystal Storm ----------
 { const base = specialMove; specialMove = function (id) { const mv = base.apply(this, arguments); if (!mv || id !== 'thousandFists') return mv;
   const F = x => x.facing, of = mv.onFrame, TAU = Math.PI * 2, S0 = mv.startup; // (the fists fly at frames 16, 19 ... 58, and the giant one at 62)
-  const FP = ['lfJab', 'lfCross', 'lfHook', 'lfUpper', 'lfLow', 'lfBack', 'lfBoth', 'lfSlam', 'lfSide', 'lfCross', 'lfUpper', 'lfHook', 'lyOrb', 'lfBoth', 'lfJab']; // (fifteen different stances)
-  const keys = [[7, 'lfWind'], [S0 - 2, 'lfWind']]; FP.forEach((p, i) => keys.push([S0 + 3 * i, p])); keys.push([60, 'lfRaise'], [62, 'lfGiant'], [76, 'lfGiant'], [92, 'idleL']);
-  mv.poseFn = (f, mf) => { f.animDX = mf >= S0 && mf <= 62 ? F(f) * 15 * Math.sin(mf * Math.PI / 3) : mf > 62 && mf < 78 ? F(f) * 22 * ease(clamp((mf - 62) / 5, 0, 1)) * (1 - ease(clamp((mf - 66) / 12, 0, 1))) : 0; return lyKeys(f, mf, keys); }; // (a lunge into every punch)
-  mv.kRot = (f, mf) => mf >= S0 && mf < 60 ? F(f) * 0.22 * Math.sin(mf * Math.PI / 3 + 0.8) : mf >= 60 && mf < 80 ? F(f) * (-0.24 + 0.5 * ease(clamp((mf - 60) / 6, 0, 1))) * (1 - ease(clamp((mf - 66) / 14, 0, 1))) : 0; // (twisting with every blow, thrown back for the wind-up of the giant fist and then pitched over it)
+  const FP = ['lfJab', 'lfCross', 'lfHook', 'lfUpper', 'lfLow', 'lfBack', 'lfBoth', 'lfSlam', 'lfSide', 'lfCross', 'lfUpper', 'lfHook', 'lyOrb', 'lfBoth', 'lfJab'].concat(['lfCross', 'lfHook', 'lfUpper', 'lfBoth', 'lfSlam', 'lfSide', 'lfLow', 'lfBack', 'lfCross', 'lfBoth']); // (twenty-five different stances)
+  const keys = [[7, 'lfWind'], [S0 - 2, 'lfWind']]; FP.forEach((p, i) => keys.push([S0 + 3 * i, p])); keys.push([90, 'lfRaise'], [92, 'lfGiant'], [106, 'lfGiant'], [122, 'idleL']);
+  mv.poseFn = (f, mf) => { f.animDX = mf >= S0 && mf <= 92 ? F(f) * 15 * Math.sin(mf * Math.PI / 3) : mf > 92 && mf < 108 ? F(f) * 22 * ease(clamp((mf - 92) / 5, 0, 1)) * (1 - ease(clamp((mf - 96) / 12, 0, 1))) : 0; return lyKeys(f, mf, keys); }; // (a lunge into every punch)
+  mv.kRot = (f, mf) => mf >= S0 && mf < 90 ? F(f) * 0.22 * Math.sin(mf * Math.PI / 3 + 0.8) : mf >= 90 && mf < 110 ? F(f) * (-0.24 + 0.5 * ease(clamp((mf - 90) / 6, 0, 1))) * (1 - ease(clamp((mf - 96) / 14, 0, 1))) : 0; // (twisting with every blow, thrown back for the wind-up of the giant fist and then pitched over it)
   mv.kSpinH = (f, mf) => mf >= 31 && mf < 43 ? TAU * ease((mf - 31) / 12) : 0; // (one full turn mid-flurry)
   mv.onFrame = (f, o, mf) => { of(f, o, mf); f.lySpin = null; // (no whirling staff: her fists do it)
-    if (mf >= S0 && mf <= 58 && (mf - S0) % 3 === 0) { const i = (mf - S0) / 3, up = [118, 100, 112, 150, 52, 100, 96, 150, 120, 100, 150, 112, 120, 96, 98][i]; // (a spark and a streaked afterimage with every fist)
+    if (mf >= S0 && mf <= 88 && (mf - S0) % 3 === 0) { const i = (mf - S0) / 3, up = [118, 100, 112, 150, 52, 100, 96, 150, 120, 100, 150, 112, 120, 96, 98][i % 15]; // (a spark and a streaked afterimage with every fist)
       parts.push({ type: 'star', x: f.x + F(f) * (50 + (i % 3) * 10), y: GROUND - f.y - up, r: 11, vr: 1, life: 5, max: 5, col: i % 2 ? '255,235,255' : '215,190,255', rot: i });
       if (i % 2 === 0) (f.lyTr = f.lyTr || []).push({ x: f.x + (f.animDX || 0), y: f.y, pose: { ...f.pose }, face: f.facing, life: 8 }); }
-    if (mf === 62) { game.shake = Math.max(game.shake, 10); parts.push({ type: 'ering', x: f.x + F(f) * 60, y: GROUND - f.y - 70, r: 12, vr: 16, life: 20, max: 20, col: '255,220,255' }); }
-    if (mf > 58 && mf < 62 && mf % 2 === 0) parts.push({ type: 'aura', x: f.x + rnd(-40, 40), y: GROUND - f.y - rnd(20, 160), vx: 0, vy: -2, life: 14, max: 14, r: 4, col: '215,170,255' }); };
+    if (mf === 92) { game.shake = Math.max(game.shake, 10); parts.push({ type: 'ering', x: f.x + F(f) * 60, y: GROUND - f.y - 70, r: 12, vr: 16, life: 20, max: 20, col: '255,220,255' }); }
+    if (mf > 88 && mf < 92 && mf % 2 === 0) parts.push({ type: 'aura', x: f.x + rnd(-40, 40), y: GROUND - f.y - rnd(20, 160), vx: 0, vy: -2, life: 14, max: 14, r: 4, col: '215,170,255' }); };
   return mv; }; }
 
 // ---------- her techniques: a few stances each instead of one ----------

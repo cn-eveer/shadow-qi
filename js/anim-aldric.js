@@ -13,9 +13,9 @@ Object.assign(POSES, {
 });
 const alKey = (f, mf, keys, last) => { if (mf > keys[keys.length - 1][0] + 2) return null; for (let i = 0; i < keys.length; i++) if (mf <= keys[i][0]) { const p0 = i ? POSES[keys[i - 1][1]] : (f.prevPose || POSES.alKneelOath), f0 = i ? keys[i - 1][0] : 0; return lerpPose(p0, POSES[keys[i][1]], ease(clamp((mf - f0) / Math.max(1, keys[i][0] - f0), 0, 1))); } return POSES[keys[keys.length - 1][1]]; };
 { const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (!mv || !f || f.key !== 'paladin') return mv;
-  const TAU = Math.PI * 2, H = mv.kHits, n = H ? H.length : 0, u = i => H[i].su - 1, F = x => x.facing, pf = mv.poseFn, of = mv.onFrame, drawFx0 = mv.drawFX, S0 = H ? H[0].su : 0;
+  const TAU = Math.PI * 2, H = mv.kHits, n = H ? H.length : 0, NO = id === 'alOath' ? 6 : n, u = i => H[i >= NO - 1 ? n - 1 - (NO - 1 - i) : i].su - 1, F = x => x.facing, pf = mv.poseFn, of = mv.onFrame, drawFx0 = mv.drawFX, S0 = H ? H[0].su : 0;
   const fin = (keys, tail) => (f2, mf) => alKey(f2, mf, keys) || (tail ? tail(f2, mf) : pf ? pf(f2, mf) : null); // (the keyed stances, then the shared pose after)
-  if (id === 'alOath' && n === 6) { // Lv2: a different stance for every cut
+  if (id === 'alOath' && n >= 6) { // Lv2: a different stance for every cut
     const keys = [[4, 'alKneelOath'], [Math.max(5, u(0) - 5), 'alPrayer'], [u(0) - 2, 'alRiseBack'], [u(0), 'alUp'], [u(1) - 2, 'alBackSw'], [u(1), 'alSideSw'], [u(2) - 2, 'alOathA'], [u(2), 'alLowB'], [u(3) - 2, 'alBashW'], [u(3), 'alBash'], [u(4) - 2, 'alJudgeW'], [u(4), 'alJudge'], [u(4) + 3, 'alLeapUp'], [u(5) - 2, 'alLeapUp'], [u(5), 'alCrossFall'], [u(5) + 12, 'alOathF']];
     mv.poseFn = fin(keys, null);
     mv.kSpinH = (f2, mf) => mf > u(1) + 1 && mf < u(2) - 1 ? TAU * ease((mf - u(1) - 1) / Math.max(1, u(2) - u(1) - 2)) : mf > u(3) + 1 && mf < u(4) - 1 ? -TAU * 0.5 * Math.sin(Math.PI * (mf - u(3) - 1) / Math.max(1, u(4) - u(3) - 2)) : 0; // (a full turn into the back-cut, a half turn away and back before the thrust)
