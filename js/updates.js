@@ -4,6 +4,9 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.17', date: '2026-12-17', notes: [
+    '対戦中のポップアップ文字（カウンター！など）をすべてなくした。',
+  ] },
   { v: '1.7.16', date: '2026-12-17', notes: [
     { g: 'ホーエン', items: [
       'ゴーレムの攻撃がボタンを押した瞬間に動き出し、表示どおりのフレームで当たる（以前は最大17フレーム遅れていた）。',

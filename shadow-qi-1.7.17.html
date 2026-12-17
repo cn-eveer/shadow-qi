@@ -27501,6 +27501,15 @@ let GOLEM_NOW = true, GF_T0 = 0;
 
 </script>
     <script>
+// 1.7.17 (owner: 'remove all popup text'): no floating pop-up text during a fight — COUNTER!, PUNISH!, STUNNED!, GUARD BREAK!,
+// power-up / stance names, Tanaka's lines, the golem's GRABBED! / GOLEM DOWN!, heal numbers… (everything that went through popText).
+// Kept: the HUD (names, gauges, timer, RELOAD), the combo counter, the super name cut-in, the round / K.O. / winner banners,
+// and the training tools (frame-data readout, the height tags, which are their own 'htag' particles).
+let POPUPS_OFF = true;
+{ const base = popText; popText = function () { if (POPUPS_OFF) return; return base.apply(this, arguments); }; }
+
+</script>
+    <script>
 'use strict';
 // Move list: Miles, in English and then Japanese (shown in the ⚙ Settings drawer and used for the training move card).
 // Built from the move table in js/miles-data.js (loaded before this file): names, heights, startup (発生), recovery, guard and hit advantage.
@@ -27595,6 +27604,9 @@ class OpDemoCtrl {
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.17', date: '2026-12-17', notes: [
+    '対戦中のポップアップ文字（カウンター！など）をすべてなくした。',
+  ] },
   { v: '1.7.16', date: '2026-12-17', notes: [
     { g: 'ホーエン', items: [
       'ゴーレムの攻撃がボタンを押した瞬間に動き出し、表示どおりのフレームで当たる（以前は最大17フレーム遅れていた）。',
