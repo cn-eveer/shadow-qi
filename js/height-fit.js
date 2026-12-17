@@ -9,11 +9,13 @@
    - a grab reaches at chest height (body band).
    Limb-following boxes (ninja, brawler, kappa, salary, mirai: lbHit) then sit on the limb; weapon / part boxes follow the weapon as drawn.
    Not covered: overheads ('ovh'), air blows, supers, shots, parries, Uru and Hohen (their bodies are a mount / a golem). HF_ON = false to switch off. */
-const HF_RISE_KEYS = new Set(['ninja', 'brawler', 'kappa', 'salary', 'mirai', 'gunman', 'miles']); let HF_RISE = true, HF_RISE_MAX = 24, HF_WEAP = true, HF_IKON = true, HF_BOX = true, HF_CR = true; let HF_ON = true, HF_SKIP = new Set([]), HF_BLEND_IN = 3, HF_OUT = 6;
+const HF_RISE_KEYS = new Set(['ninja', 'brawler', 'kappa', 'salary', 'mirai', 'gunman', 'miles']); let HF_CSKIP = false, HF_CL = false, HF_CT = false, HF_RISE = true, HF_RISE_MAX = 24, HF_WEAP = true, HF_IKON = true, HF_BOX = true, HF_CR = true; let HF_ON = true, HF_SKIP = new Set([]), HF_BLEND_IN = 3, HF_OUT = 6;
 function hfZones(f) { const p = f.ch && POSES[f.ch.idle]; if (!p) return null; const J = solve(p), s = f.ch.scale || 1, hu = hipFor(p);
   return { hip: s * (J.hip[1] + hu), sh: s * (J.sh[1] + hu), top: s * (J.head[1] + hu + SEG.HEAD + 2) }; }
 function hfClassOf(f, mv) { if (!mv || mv.super || mv.proj || mv.parry || mv.air || mv.kAir || mv.kAirTech || mv.tackle || mv.kTackle || mv.trap || mv.heal) return null;
   if (mv.grab || mv.kGrab) return 'mid'; const c = typeof heightOfLabel === 'function' ? heightOfLabel(f.key, mv.label) : null; return c === 'high' || c === 'mid' || c === 'low' ? c : null; }
+// the top of the opponent's body while CROUCHING (hurt boxes and fitted parts): a head blow has to clear it to pass over them
+function hfCrouchTop(o) { try { const t = { ...o, state: 'crouch', inp: { ...(o.inp || {}), down: true }, invul: 0, hidden: false, loopGuard: 0 }; let y = 0; const hb = hurtbox(t, false, false); if (hb) y = hb.y1; if (typeof lbOn === 'function' && lbOn(o)) { const ps = lbHurtParts(t); if (ps) for (const b of ps) y = Math.max(y, b.y1); } return y; } catch (e) { return 0; } }
 function hfBand(c, z) { return c === 'high' ? { lo: z.sh - 6, hi: z.top + 8, tip: z.sh + 0.55 * (z.top - z.sh) } : c === 'mid' ? { lo: z.hip - 10, hi: z.sh + 6, tip: (z.hip + z.sh) / 2 + 4 } : { lo: 0, hi: z.hip * 0.75, tip: z.hip * 0.25 }; }
 function hfOpp(f) { const o = typeof other === 'function' ? other(f) : null; return o && o !== f ? o : null; }
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
@@ -52,9 +54,10 @@ function hfWeaponPose(f, mv, p0) {
       if (kKick && !mv.hfG && typeof mv.poseFn === 'function') { try { const JA = solve(mv.poseFn(f, S + 1) || f.pose); mv.hfG = JA.f1[0] + JA.f1[1] >= JA.f2[0] + JA.f2[1] ? 'l1' : 'l2'; } catch (e) {} } // (Kuro's kicks: the kicking leg is the one that is forward and up in the active pose)
       if (!mv.hfG || (!kKick && mf < (lbF ? S + 2 : S - 2))) { const J0 = solve(POSES[f.ch.idle]); const T0 = { a1: J0.h1, a2: J0.h2, l1: J0.f1, l2: J0.f2 }; let best = null; // (the throwing limb: the hand or foot that has moved furthest from the idle stance, the one reaching furthest forward on a tie)
         for (const g of f.key === 'ninja' && /Kick/.test(mv.label || '') ? ['l1', 'l2'] : ['a1', 'a2', 'l1', 'l2']) { const t = G[g][1], sc = kKick ? t[1] : lbF ? t[0] : Math.hypot(t[0] - T0[g][0], t[1] - T0[g][1]) + 0.3 * t[0]; if (!best || sc > best.x) best = { g, x: sc }; } mv.hfG = best.g; }
+      if (mv.hfClass === 'high' && o && HF_CT) { const ct = hfCrouchTop(o); if (ct) b.tip = Math.min(z.top + 2, Math.max(b.tip, ct + 8)); } // (head blows are aimed above the crouching head)
       const [root, tip, L1, L2, zk] = G[mv.hfG], zz = p[zk] || 0, k = zz ? Math.cos(zz * RAD) : 1, g = mv.hfG;
       // Kuro is short: a head blow from his hunched stance runs out of arm / leg, so he rises onto his toes (hipUp) as far as needed, up to HF_RISE_MAX
-      let lift = 0, tipT = b.tip; if (HF_RISE && HF_RISE_KEYS.has(f.key) && mv.hfClass === 'high') { tipT = z.sh + 6; const t0 = (tipT - f.y) / s - hu, reach = (L1 + L2) * k * 0.985, dx = tip[0] - root[0]; lift = Math.max(0, Math.min(HF_RISE_MAX, t0 - root[1] - Math.sqrt(Math.max(0, reach * reach - dx * dx)))) * w; }
+      let lift = 0, tipT = b.tip; if (HF_RISE && HF_RISE_KEYS.has(f.key) && mv.hfClass === 'high') { tipT = HF_CT ? Math.max(z.sh + 6, b.tip > z.sh + 6 ? b.tip : 0) : z.sh + 6; const t0 = (tipT - f.y) / s - hu, reach = (L1 + L2) * k * 0.985, dx = tip[0] - root[0]; lift = Math.max(0, Math.min(HF_RISE_MAX, t0 - root[1] - Math.sqrt(Math.max(0, reach * reach - dx * dx)))) * w; }
       const ty = (tipT - f.y) / s - hu - lift;
       const cur = [p[g + 'u'], p[g + 'l']], q = hfIK(root, L1 * k, L2 * k, tip[0], ty, cur);
       p[g + 'u'] = cur[0] + wrap180(q[0] - cur[0]) * w; p[g + 'l'] = cur[1] + wrap180(q[1] - cur[1]) * w; f.pose = p; if (lift > 0) f.hipUp = hu + lift;
@@ -73,9 +76,9 @@ const HF_CLIP_SKIP = new Set(['psychic', 'alchemist']);
 function hfClipAll(a, mv, hb, boxes, o) {
   try {
     if (!HF_ON || !HF_BOX || !a || HF_CLIP_SKIP.has(a.key) || !mv || !mv.hfClass || a.y > 0 || !o || o.y > 0 || ['knock', 'down'].includes(o.state) || !hb) return [hb, boxes];
-    if (o.state === 'crouch' || (o.inp && o.inp.down && ['stand', 'guard', 'blockstun', 'recover', 'hitstun'].includes(o.state))) return [hb, boxes]; // (a crouching target is lower: the standing bands do not apply, the blow keeps its own box)
+    if ((HF_CSKIP || mv.hfClass === 'low') && (o.state === 'crouch' || (o.inp && o.inp.down && ['stand', 'guard', 'blockstun', 'recover', 'hitstun'].includes(o.state)))) return [hb, boxes]; // (a crouching target is lower: the standing bands do not apply, the blow keeps its own box)
     const z = hfZones(o); if (!z) return [hb, boxes]; let lo = -1e9, hi = 1e9;
-    if (mv.hfClass === 'low') hi = z.hip * 0.8; else if (mv.hfClass === 'mid') { lo = z.hip * 0.9; hi = z.sh + 5; } else lo = z.sh - 9;
+    if (mv.hfClass === 'low') hi = z.hip * 0.8; else if (mv.hfClass === 'mid') { lo = z.hip * 0.9; hi = z.sh + 5; } else { lo = z.sh - 9; const ct = hfCrouchTop(o); if (HF_CL && ct + 1 > lo && ct + 1 < z.top - 4) lo = ct + 1; } // (a head blow must clear the crouching head: that is what a crouch ducks)
     const fix = b => { const y0 = Math.max(b.y0, lo), y1 = Math.min(b.y1, hi); return y1 - y0 >= 8 ? { ...b, y0, y1 } : null; };
     if (boxes && boxes.length) { const out = boxes.map(fix).filter(Boolean); if (!out.length) return [hb, boxes]; return [out.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })), out]; }
     const r = fix(hb); return r ? [r, boxes] : [hb, boxes];
