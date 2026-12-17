@@ -9,7 +9,7 @@
    - a grab reaches at chest height (body band).
    Limb-following boxes (ninja, brawler, kappa, salary, mirai: lbHit) then sit on the limb; weapon / part boxes follow the weapon as drawn.
    Not covered: overheads ('ovh'), air blows, supers, shots, parries, Uru and Hohen (their bodies are a mount / a golem). HF_ON = false to switch off. */
-let HF_WEAP = true, HF_IKON = true, HF_BOX = true, HF_CR = true; let HF_ON = true, HF_SKIP = new Set([]), HF_BLEND_IN = 3, HF_OUT = 6;
+let HF_RISE = true, HF_RISE_MAX = 24, HF_WEAP = true, HF_IKON = true, HF_BOX = true, HF_CR = true; let HF_ON = true, HF_SKIP = new Set([]), HF_BLEND_IN = 3, HF_OUT = 6;
 function hfZones(f) { const p = f.ch && POSES[f.ch.idle]; if (!p) return null; const J = solve(p), s = f.ch.scale || 1, hu = hipFor(p);
   return { hip: s * (J.hip[1] + hu), sh: s * (J.sh[1] + hu), top: s * (J.head[1] + hu + SEG.HEAD + 2) }; }
 function hfClassOf(f, mv) { if (!mv || mv.super || mv.proj || mv.parry || mv.air || mv.kAir || mv.kAirTech || mv.tackle || mv.kTackle || mv.trap || mv.heal) return null;
@@ -48,10 +48,13 @@ function hfWeaponPose(f, mv, p0) {
       const o = hfOpp(f), z = hfZones(o || f) || hfZones(f); if (!z) return; const b = hfBand(mv.hfClass, z), s = f.ch.scale || 1, p = { ...f.pose }, J = solve(p), hu = f.hipUp || 0;
       const G = { a1: [J.s1, J.h1, SEG.UA, SEG.LA, 'za1'], a2: [J.s2, J.h2, SEG.UA, SEG.LA, 'za2'], l1: [J.p1, J.f1, SEG.TH, SEG.SH, 'zl1'], l2: [J.p2, J.f2, SEG.TH, SEG.SH, 'zl2'] };
       if (!mv.hfG || mf < S - 2) { const J0 = solve(POSES[f.ch.idle]); const T0 = { a1: J0.h1, a2: J0.h2, l1: J0.f1, l2: J0.f2 }; let best = null; // (the throwing limb: the hand or foot that has moved furthest from the idle stance, the one reaching furthest forward on a tie)
-        for (const g of ['a1', 'a2', 'l1', 'l2']) { const t = G[g][1], sc = Math.hypot(t[0] - T0[g][0], t[1] - T0[g][1]) + 0.3 * t[0]; if (!best || sc > best.x) best = { g, x: sc }; } mv.hfG = best.g; }
-      const [root, tip, L1, L2, zk] = G[mv.hfG], zz = p[zk] || 0, k = zz ? Math.cos(zz * RAD) : 1, ty = (b.tip - f.y) / s - hu, g = mv.hfG;
+        for (const g of f.key === 'ninja' && /Kick/.test(mv.label || '') ? ['l1', 'l2'] : ['a1', 'a2', 'l1', 'l2']) { const t = G[g][1], sc = Math.hypot(t[0] - T0[g][0], t[1] - T0[g][1]) + 0.3 * t[0]; if (!best || sc > best.x) best = { g, x: sc }; } mv.hfG = best.g; }
+      const [root, tip, L1, L2, zk] = G[mv.hfG], zz = p[zk] || 0, k = zz ? Math.cos(zz * RAD) : 1, g = mv.hfG;
+      // Kuro is short: a head blow from his hunched stance runs out of arm / leg, so he rises onto his toes (hipUp) as far as needed, up to HF_RISE_MAX
+      let lift = 0, tipT = b.tip; if (HF_RISE && f.key === 'ninja' && mv.hfClass === 'high') { tipT = z.sh + 6; const t0 = (tipT - f.y) / s - hu, reach = (L1 + L2) * k * 0.985, dx = tip[0] - root[0]; lift = Math.max(0, Math.min(HF_RISE_MAX, t0 - root[1] - Math.sqrt(Math.max(0, reach * reach - dx * dx)))) * w; }
+      const ty = (tipT - f.y) / s - hu - lift;
       const cur = [p[g + 'u'], p[g + 'l']], q = hfIK(root, L1 * k, L2 * k, tip[0], ty, cur);
-      p[g + 'u'] = cur[0] + wrap180(q[0] - cur[0]) * w; p[g + 'l'] = cur[1] + wrap180(q[1] - cur[1]) * w; f.pose = p;
+      p[g + 'u'] = cur[0] + wrap180(q[0] - cur[0]) * w; p[g + 'l'] = cur[1] + wrap180(q[1] - cur[1]) * w; f.pose = p; if (lift > 0) f.hipUp = hu + lift;
     } catch (e) {} }; }
 // Uru: his blows are the mammoth's and the wolf's, boxed by their own parts (js/tamer-style.js, tamer-draw.js): the final boxes are pulled into the class band too (a low one stays below the hip, a high one starts at the hip and reaches the head)
 { const base = hbAdjust; hbAdjust = function (a, mv, hb, boxes) { const r = base.apply(this, arguments);
@@ -72,4 +75,3 @@ function hfClipLimb(a, mv, boxes, o) {
     return out.length ? out : boxes;
   } catch (e) { return boxes; }
 }
-if (typeof SPEC !== 'undefined' && SPEC.ninja && SPEC.ninja.HT) Object.assign(SPEC.ninja.HT, { 'Rat Jab': 'mid', 'Boar Stomp Kick': 'mid', 'Horse Hoof Kick': 'mid' }); // Kuro U / J / K land on the body (chest / hip height), I and ↓I stay head blows
