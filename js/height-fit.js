@@ -102,11 +102,11 @@ let hfLbRaw = lbHurtParts;
 
 /* The crouch is drawn LOW enough to match the cap (1.7.16, owner: 'the hurt box changed but the pose of Tetsu did not'): while a fighter crouches (crouch, crouch guard, crouched hit-stun)
    the torso leans forward (pose.t, up to HF_CROUCH_T_MAX) until the top of the drawn head is under the crouch cap, so the picture, the hurt parts and a head blow's band agree. */
-let HF_CROUCH_POSE = true, HF_CROUCH_T_MAX = 38, HF_T0 = 30, HF_DEEP = { l1u: 100, l1l: -110, l2u: 60, l2l: -120 }; // (a deep squat on the heels, then the lean)
+let HF_CROUCH_POSE = true, HF_CROUCH_T_MAX = 38, HF_T0 = 20, HF_DEEP = { l1u: 80, l1l: 20, l2u: 85, l2l: -8, a1u: 100, a1l: 165, a2u: 95, a2l: 160 }; // (a deep squat on the heels, then the lean)
 { const base = updatePose; updatePose = function (f) { base.apply(this, arguments);
     try { f.hfCrouchT = null; if (!HF_CROUCH_POSE || !f.pose || f.y > 0 || f.state === 'attack') return; const cap = hfCrouchCapOf(f) == null ? null : hfCrouchBase(f); if (cap == null) return;
       let p = { ...f.pose }; const keepP = f.pose, keepH = f.hipUp; // (the TOP of the drawn body = the highest fitted part of this pose, measured with the cap switched off)
       const top = q => { f.pose = q; f.hipUp = hipFor(q); const ps = hfLbRaw(f); let y = 0; if (ps) for (const b of ps) y = Math.max(y, b.y1); else { const z = hfZones(f); y = z ? z.top : 0; } return y; };
-      Object.assign(p, HF_DEEP); let t = Math.min(p.t || 0, HF_T0); for (; t < HF_CROUCH_T_MAX && top({ ...p, t }) > cap; t += 3); p.t = t; f.pose = keepP; f.hipUp = keepH; f.pose = p; f.hipUp = hipFor(p); f.hfCrouchT = { t, l1u: p.l1u, l1l: p.l1l, l2u: p.l2u, l2l: p.l2l }; } catch (e) {} }; }
+      Object.assign(p, HF_DEEP); let t = Math.min(p.t || 0, HF_T0); for (; t < HF_CROUCH_T_MAX && top({ ...p, t }) > cap; t += 3); p.t = t; f.pose = keepP; f.hipUp = keepH; f.pose = p; f.hipUp = hipFor(p); f.hfCrouchT = { t, l1u: p.l1u, l1l: p.l1l, l2u: p.l2u, l2l: p.l2l, a1u: p.a1u, a1l: p.a1l, a2u: p.a2u, a2l: p.a2l }; } catch (e) {} }; }
 // (what is DRAWN is the fighter's signature on top of f.pose, and the signature's crouch torso (t 30) would stand him up again: keep the lean)
 { const base = sigDisplayPose; sigDisplayPose = function (f) { const r = base.apply(this, arguments); return f.hfCrouchT != null && r ? { ...r, ...f.hfCrouchT } : r; }; }
