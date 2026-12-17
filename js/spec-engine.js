@@ -711,11 +711,11 @@ function meiStaffNow(f, pose) { // the pose with her arms turned onto the box, a
   const delta = meiStaffFit(pose, T, S.warm, T2); S.warm = delta;
   return { pose: meiPlus(pose, delta, S.w), ext: meiStaffExt(meiPlus(pose, delta, 1), T) * S.w };
 }
-{ const base = staffExtAt; staffExtAt = function (f, mv) { return f && f.kNow ? f.kNow.ext : base.apply(this, arguments); }; }
+{ const base = staffExtAt; staffExtAt = function (f, mv) { return f && f.kNow && !(mv && mv.label === 'Windmill Swing') ? f.kNow.ext : base.apply(this, arguments); }; }
 // the staff keeps its length: when the tip is pulled in to a close box, the rest of it runs back through her hands (a choked grip) —
 // it never shrinks to a stub, and its far end stays on the box's tip
 const MEI_STAFF_LEN = 190; let MEI_SHORT = false;
-{ const base = staffLine; staffLine = function (J, ext) { const r = base.apply(this, arguments); if (!MEI_SHORT || ext == null) return r;
+{ const base = staffLine; staffLine = function (J, ext, spinAngle) { const r = base.apply(this, arguments); if (!MEI_SHORT || ext == null || spinAngle != null) return r;
   const [, b, ux, uy] = r, h = J.h1, front = (b[0] - h[0]) * ux + (b[1] - h[1]) * uy, back = Math.max(30, MEI_STAFF_LEN - front);
   if (MEI_BUTT) return [b, [h[0] - ux * Math.max(30, back), h[1] - uy * Math.max(30, back)], -ux, -uy]; // (J and K: the butt end strikes — the staff runs back behind her, its tip trailing)
   return [[h[0] - ux * back, h[1] - uy * back], b, ux, uy]; }; }
@@ -726,7 +726,7 @@ const MEI_BUTT_L = new Set(['Butt Strike', 'Windmill Swing', 'Low Butt Strike'])
   const p0 = f.pose, mv = f.state === 'attack' ? f.move : null, sv = mv && { staffExt: mv.staffExt, spinStaff: mv.spinStaff, spinWind: mv.spinWind, speedUp: mv.speedUp, spin: mv.spin };
   if (mv) mv.speedUp = 0; // (no after-images of the old full-length, spinning staff behind her)
   f.pose = now.pose; f.kNow = now;
-  if (mv) { mv.staffExt = mv.staffExt || 1; if (f.kStaff.w > 0.3) { mv.spinStaff = null; mv.spinWind = null; mv.spin = null; } } // (no spinning round while the staff is on the box: it would be drawn mirrored)
+  if (mv) { mv.staffExt = mv.staffExt || 1; if (f.kStaff.w > 0.3 && mv.label !== 'Windmill Swing') { mv.spinStaff = null; mv.spinWind = null; mv.spin = null; } } // (no spinning round while the staff is on the box: it would be drawn mirrored)
   MEI_SHORT = true; MEI_BUTT = !!(mv && MEI_BUTT_L.has(mv.label)); try { return base.apply(this, arguments); } finally { MEI_SHORT = false; MEI_BUTT = false; f.pose = p0; f.kNow = null; if (mv) Object.assign(mv, sv); }
 }; }
 

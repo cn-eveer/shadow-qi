@@ -7324,7 +7324,7 @@ function staffLine(J, ext, spinAngle, flat) {
   const back = 92 + (34 - 92) * w, front = 92 + (150 - 92) * w, c0 = [J.h1[0] + (J.h2[0] - J.h1[0]) * w, J.h1[1] + (J.h2[1] - J.h1[1]) * w];
   return [[c0[0] - ux * back, c0[1] - uy * back], [J.h1[0] + ux * (front + ext), J.h1[1] + uy * (front + ext)], ux, uy];
 }
-const staffSpinAt = (f, mv) => f.mf * 0.7 * f.facing;
+const staffSpinAt = (f, mv) => f.key === 'staff' && mv && mv.label === 'Windmill Swing' ? 3.0 - 0.32 * (f.mf - mv.startup) : f.mf * 0.7 * f.facing; // (1.7.16, owner: 'Mei's K is wrong': Windmill Swing is a pole turning at 18 deg a frame from behind, over the top, to the front: the drawing, the box and the arc effect all read this angle)
 // hit checks run before this frame's pose is set (updatePose), so a box read off f.pose is a frame behind what's drawn. For Mei's moves that
 // author their own motion (poseFn: a pure function of the frame), use the pose being drawn this frame, so the hitbox is on the staff you see.
 const livePose = f => ((f.key === 'staff' || f.key === 'paladin' || f.key === 'kappa' || f.key === 'salary') && f.state === 'attack' && f.move && f.move.poseFn && !(f.pre > 0) && f.move.poseFn(f, f.mf)) || f.pose; // a twirling staff's angle: 0.7 rad a frame, as it always spun
@@ -7339,7 +7339,7 @@ function staffSeg(f, mv) {
   return [W(a), W(b)]; // (the whole staff as drawn, butt end to tip)
 }
 function staffBoxes(f, mv, line) {
-  if (!line && mv.spinStaff && !mv.floorSpin && f.mf > Math.max(1, mv.startup - 4)) { // twirling: the staff is a blur all the way round her hand — a disc of small boxes out to its length, not a rectangle
+  if (!line && mv.spinStaff && !mv.floorSpin && mv.label !== 'Windmill Swing' && f.mf > Math.max(1, mv.startup - 4)) { // twirling: the staff is a blur all the way round her hand — a disc of small boxes out to its length, not a rectangle
     const J = solve(livePose(f)), s = f.ch.scale, hu = f.hipUp || 0, c = [f.x + (f.animDX || 0) + f.facing * s * J.h1[0], f.y + s * (J.h1[1] + hu)], r = 14 * s, out = [];
     const ex = staffExtAt(f, mv) || 0; for (const R of ex > 0 ? [0, 22, 44, 66, 88, 110, 92 + ex * 0.5, 92 + ex].filter(r => r <= 92 + ex) : [0, 22, 44, 66, 88, 92]) for (let k = 0; k < (R ? Math.round(R / 8) : 1); k++) { const an = k / Math.round(R / 8 || 1) * Math.PI * 2, x = c[0] + Math.cos(an) * R * s, y = c[1] + Math.sin(an) * R * s; out.push({ x0: x - r, x1: x + r, y0: Math.max(0, y - r), y1: y + r }); }
     return out;
@@ -8105,10 +8105,10 @@ function bodyFitParts(a, mv, hb, boxes) { // the same fit for blows boxed in sev
 }
 // the weapon's own height: blows whose staff or sword reaches above the box the blow was given (found by drawing each blow and looking for a weapon tip with no box beside it)
 const HB_WEAPON_Y1 = { 'staff|Low Sweep': 88, 'staff|Low Butt Strike': 76, 'staff|Back Swing (overhead)': 104, 'paladin|Low Cut': 80, 'paladin|Low Cut 2': 80 };
-function weaponTall(a, mv, hb, boxes) { const y1 = HB_WEAPON_Y1[a.key + '|' + (mv.label || '')]; if (y1 == null) return [hb, boxes]; const top = a.y + y1; if (hb.y1 >= top) return [hb, boxes]; return [{ ...hb, y1: top }, boxes ? boxes.map(b => ({ ...b, y1: Math.max(b.y1, top) })) : boxes]; }
+function weaponTall(a, mv, hb, boxes) { if (a.key === 'staff' && boxes && (mv.hfWeapon || mv.meiStaffOnly)) return [hb, boxes]; const y1 = HB_WEAPON_Y1[a.key + '|' + (mv.label || '')]; if (y1 == null) return [hb, boxes]; const top = a.y + y1; if (hb.y1 >= top) return [hb, boxes]; return [{ ...hb, y1: top }, boxes ? boxes.map(b => ({ ...b, y1: Math.max(b.y1, top) })) : boxes]; }
 function weaponFloor(a, mv, hb, boxes) { // Mei's and Aldric's blows reach at least touching distance, like everyone's (the weapon's own boxes stay)
   if ((a.key !== 'staff' && a.key !== 'paladin') || mv.proj || mv.grab || mv.super) return [hb, boxes]; const d = a.facing > 0 ? 1 : -1, far = d > 0 ? hb.x1 : hb.x0, need = a.x + d * Math.max(BODY_FIT.floor, lbContact(a)); if (d * (need - far) <= 0) return [hb, boxes];
-  const ext = d > 0 ? { x0: far - 4, x1: need, y0: hb.y0, y1: hb.y1 } : { x0: need, x1: far + 4, y0: hb.y0, y1: hb.y1 }; return [d > 0 ? { ...hb, x1: need } : { ...hb, x0: need }, boxes ? boxes.concat([ext]) : boxes]; }
+  let ey0 = hb.y0, ey1 = hb.y1; if (a.key === 'staff' && boxes && boxes.length && (mv.hfWeapon || mv.meiStaffOnly)) { const fb = boxes.reduce((u, b) => (d > 0 ? b.x1 > u.x1 : b.x0 < u.x0) ? b : u, boxes[0]); ey0 = fb.y0; ey1 = fb.y1; } /* (1.7.16: Mei's reach filler continues the stick at the height of its far end, not a tall rectangle) */ const ext = d > 0 ? { x0: far - 4, x1: need, y0: ey0, y1: ey1 } : { x0: need, x1: far + 4, y0: ey0, y1: ey1 }; return [d > 0 ? { ...hb, x1: need } : { ...hb, x0: need }, boxes ? boxes.concat([ext]) : boxes]; }
 function hbAdjust(a, mv, hb, boxes) { if (!boxes) hb = bodyFit(a, mv, hb); else [hb, boxes] = bodyFitParts(a, mv, hb, boxes); [hb, boxes] = weaponFloor(a, mv, hb, boxes); [hb, boxes] = weaponTall(a, mv, hb, boxes); const k = HB_ADJ[a.key + '|' + (mv.label || '')]; if (!k) return [hb, boxes]; const d = a.facing > 0 ? 1 : -1, lim = d > 0 ? hb.x1 + k : hb.x0 - k;
   if (k > 0) { if (boxes) { const o = boxes.reduce((u, b) => (d > 0 ? b.x1 > u.x1 : b.x0 < u.x0) ? b : u, boxes[0]); boxes = boxes.concat([d > 0 ? { x0: o.x1 - 6, x1: lim, y0: o.y0, y1: o.y1 } : { x0: lim, x1: o.x0 + 6, y0: o.y0, y1: o.y1 }]); } hb = d > 0 ? { ...hb, x1: lim } : { ...hb, x0: lim }; }
   else { const lo = d > 0 ? Math.max(hb.x0 + 30, lim) : null, hi = d < 0 ? Math.min(hb.x1 - 30, lim) : null; hb = d > 0 ? { ...hb, x1: lo } : { ...hb, x0: hi };
@@ -19355,11 +19355,11 @@ function meiStaffNow(f, pose) { // the pose with her arms turned onto the box, a
   const delta = meiStaffFit(pose, T, S.warm, T2); S.warm = delta;
   return { pose: meiPlus(pose, delta, S.w), ext: meiStaffExt(meiPlus(pose, delta, 1), T) * S.w };
 }
-{ const base = staffExtAt; staffExtAt = function (f, mv) { return f && f.kNow ? f.kNow.ext : base.apply(this, arguments); }; }
+{ const base = staffExtAt; staffExtAt = function (f, mv) { return f && f.kNow && !(mv && mv.label === 'Windmill Swing') ? f.kNow.ext : base.apply(this, arguments); }; }
 // the staff keeps its length: when the tip is pulled in to a close box, the rest of it runs back through her hands (a choked grip) —
 // it never shrinks to a stub, and its far end stays on the box's tip
 const MEI_STAFF_LEN = 190; let MEI_SHORT = false;
-{ const base = staffLine; staffLine = function (J, ext) { const r = base.apply(this, arguments); if (!MEI_SHORT || ext == null) return r;
+{ const base = staffLine; staffLine = function (J, ext, spinAngle) { const r = base.apply(this, arguments); if (!MEI_SHORT || ext == null || spinAngle != null) return r;
   const [, b, ux, uy] = r, h = J.h1, front = (b[0] - h[0]) * ux + (b[1] - h[1]) * uy, back = Math.max(30, MEI_STAFF_LEN - front);
   if (MEI_BUTT) return [b, [h[0] - ux * Math.max(30, back), h[1] - uy * Math.max(30, back)], -ux, -uy]; // (J and K: the butt end strikes — the staff runs back behind her, its tip trailing)
   return [[h[0] - ux * back, h[1] - uy * back], b, ux, uy]; }; }
@@ -19370,7 +19370,7 @@ const MEI_BUTT_L = new Set(['Butt Strike', 'Windmill Swing', 'Low Butt Strike'])
   const p0 = f.pose, mv = f.state === 'attack' ? f.move : null, sv = mv && { staffExt: mv.staffExt, spinStaff: mv.spinStaff, spinWind: mv.spinWind, speedUp: mv.speedUp, spin: mv.spin };
   if (mv) mv.speedUp = 0; // (no after-images of the old full-length, spinning staff behind her)
   f.pose = now.pose; f.kNow = now;
-  if (mv) { mv.staffExt = mv.staffExt || 1; if (f.kStaff.w > 0.3) { mv.spinStaff = null; mv.spinWind = null; mv.spin = null; } } // (no spinning round while the staff is on the box: it would be drawn mirrored)
+  if (mv) { mv.staffExt = mv.staffExt || 1; if (f.kStaff.w > 0.3 && mv.label !== 'Windmill Swing') { mv.spinStaff = null; mv.spinWind = null; mv.spin = null; } } // (no spinning round while the staff is on the box: it would be drawn mirrored)
   MEI_SHORT = true; MEI_BUTT = !!(mv && MEI_BUTT_L.has(mv.label)); try { return base.apply(this, arguments); } finally { MEI_SHORT = false; MEI_BUTT = false; f.pose = p0; f.kNow = null; if (mv) Object.assign(mv, sv); }
 }; }
 
@@ -27330,6 +27330,23 @@ let HF_HEAD = true, HF_HEAD_LO = 0, HF_HEAD_HI = 10;
   if (m && (m.hfWeapon || m.spinStaff || m.meiStaffOnly) && !m.meiPowExt && typeof meiPowerReach === 'function' && meiPowerReach(f) > 0) { m.meiPowExt = true; m.staffExt = (m.staffExt || 0) + meiPowerReach(f); }
   return r; }; }
 
+/* Mei's K, Windmill Swing (1.7.16, owner: 'K and the effects are wrong'): it was a static horizontal staff with a big orange arc far in front and boxes in a disc round her.
+   Now the pole turns round her hand (angle: staffSpinAt), the box runs along it every frame, and the effect is a fading arc along the path of the TIP (drawn below). */
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
+  const m = f && f.key === 'staff' && f.state === 'attack' ? f.move : null;
+  if (m && m.label === 'Windmill Swing' && !m.mwDone) { m.mwDone = true; m.trail = null; m.noSmear = true; m.spinStaff = true; }
+  return r; }; }
+{ const base = drawFighter; drawFighter = function (f) { const r = base.apply(this, arguments);
+  const mv = f && f.key === 'staff' && f.state === 'attack' && f.move;
+  if (!mv || mv.label !== 'Windmill Swing' || f.hidden || f.mf <= mv.startup - 2 || f.mf > mv.startup + mv.active + 4) return r;
+  try { const s = f.ch.scale, d = f.facing, hu = f.hipUp || 0, J = solve(f.pose), ext = staffExtAt(f, mv) || 0, R = 92 + ext, hx = f.x + (f.animDX || 0) + d * s * J.h1[0], hy = f.y + s * (J.h1[1] + hu);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    for (const end of [1, -1]) for (let k = 0; k < 6; k++) { const k0 = f.mf - mv.startup - k, a0 = 3.0 - 0.32 * k0, a1 = a0 - 0.32; // (the tip's last six steps, fading)
+      const p = a => [hx + d * s * Math.cos(a) * R * end, GROUND - (hy + s * Math.sin(a) * R * end)];
+      const [x0, y0] = p(a0), [x1, y1] = p(a1); ctx.strokeStyle = `rgba(255,215,120,${0.5 * (1 - k / 6) * (end > 0 ? 1 : 0.6)})`; ctx.lineWidth = (end > 0 ? 7 : 5) * (1 - k / 8); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
+    ctx.restore(); } catch (e) {}
+  return r; }; }
+
 </script>
     <script>
 'use strict';
@@ -27496,6 +27513,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'テツ：←← + K サイクロン・ラリアットが当たるように修正（腕は胴の高さ、当たり判定は最後まで残る）。',
       '無敵中は体が薄く灰色に光り、細い縁取りが付くように。',
       'メイ：当たり判定が見た目の棒にぴったり沿うように修正（棒全体が判定。強化中は棒が長くなり判定も伸びる）。',
+      'メイ：Kの風車の棒が本当に回転し、当たり判定と残像が棒に沿うように。',
+      'メイ：↓Jの下段石突きの当たり判定を、棒に合わせた（宙に浮く四角を撤去）。',
       'ホーヘン：ゴーレムの拳を、上段・下段それぞれの高さに合わせた。',
       'メイ：↓Kは床すれすれの足払いに。ウル：判定を上段・下段の高さに。',
       'メイ・アルドリック：武器の先が当たる高さ（頭・胴・足元）に合わせ、判定は描かれた武器に沿うように。',

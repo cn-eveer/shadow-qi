@@ -145,3 +145,20 @@ let HF_HEAD = true, HF_HEAD_LO = 0, HF_HEAD_HI = 10;
   if (m && /^(Sliding Staff Sweep|Cloud Rising Upper|Long Staff Lunge)$/.test(m.label || '')) { m.meiStaffOnly = true; if (!m.staffExt) m.staffExt = 0.001; } // (the staff IS the blow: its box runs along the drawn staff)
   if (m && (m.hfWeapon || m.spinStaff || m.meiStaffOnly) && !m.meiPowExt && typeof meiPowerReach === 'function' && meiPowerReach(f) > 0) { m.meiPowExt = true; m.staffExt = (m.staffExt || 0) + meiPowerReach(f); }
   return r; }; }
+
+/* Mei's K, Windmill Swing (1.7.16, owner: 'K and the effects are wrong'): it was a static horizontal staff with a big orange arc far in front and boxes in a disc round her.
+   Now the pole turns round her hand (angle: staffSpinAt), the box runs along it every frame, and the effect is a fading arc along the path of the TIP (drawn below). */
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
+  const m = f && f.key === 'staff' && f.state === 'attack' ? f.move : null;
+  if (m && m.label === 'Windmill Swing' && !m.mwDone) { m.mwDone = true; m.trail = null; m.noSmear = true; m.spinStaff = true; }
+  return r; }; }
+{ const base = drawFighter; drawFighter = function (f) { const r = base.apply(this, arguments);
+  const mv = f && f.key === 'staff' && f.state === 'attack' && f.move;
+  if (!mv || mv.label !== 'Windmill Swing' || f.hidden || f.mf <= mv.startup - 2 || f.mf > mv.startup + mv.active + 4) return r;
+  try { const s = f.ch.scale, d = f.facing, hu = f.hipUp || 0, J = solve(f.pose), ext = staffExtAt(f, mv) || 0, R = 92 + ext, hx = f.x + (f.animDX || 0) + d * s * J.h1[0], hy = f.y + s * (J.h1[1] + hu);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    for (const end of [1, -1]) for (let k = 0; k < 6; k++) { const k0 = f.mf - mv.startup - k, a0 = 3.0 - 0.32 * k0, a1 = a0 - 0.32; // (the tip's last six steps, fading)
+      const p = a => [hx + d * s * Math.cos(a) * R * end, GROUND - (hy + s * Math.sin(a) * R * end)];
+      const [x0, y0] = p(a0), [x1, y1] = p(a1); ctx.strokeStyle = `rgba(255,215,120,${0.5 * (1 - k / 6) * (end > 0 ? 1 : 0.6)})`; ctx.lineWidth = (end > 0 ? 7 : 5) * (1 - k / 8); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
+    ctx.restore(); } catch (e) {}
+  return r; }; }
