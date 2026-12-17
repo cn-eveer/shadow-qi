@@ -9,7 +9,7 @@
    - a grab reaches at chest height (body band).
    Limb-following boxes (ninja, brawler, kappa, salary, mirai: lbHit) then sit on the limb; weapon / part boxes follow the weapon as drawn.
    Not covered: overheads ('ovh'), air blows, supers, shots, parries, Uru and Hohen (their bodies are a mount / a golem). HF_ON = false to switch off. */
-let HF_IKON = true, HF_BOX = true, HF_CR = true; let HF_ON = true, HF_SKIP = new Set(['tamer', 'alchemist']), HF_BLEND_IN = 3, HF_OUT = 6;
+let HF_WEAP = true, HF_IKON = true, HF_BOX = true, HF_CR = true; let HF_ON = true, HF_SKIP = new Set(['tamer', 'alchemist']), HF_BLEND_IN = 3, HF_OUT = 6;
 function hfZones(f) { const p = f.ch && POSES[f.ch.idle]; if (!p) return null; const J = solve(p), s = f.ch.scale || 1, hu = hipFor(p);
   return { hip: s * (J.hip[1] + hu), sh: s * (J.sh[1] + hu), top: s * (J.head[1] + hu + SEG.HEAD + 2) }; }
 function hfClassOf(f, mv) { if (!mv || mv.super || mv.proj || mv.parry || mv.air || mv.kAir || mv.kAirTech || mv.tackle || mv.kTackle || mv.trap || mv.heal) return null;
@@ -18,7 +18,7 @@ function hfBand(c, z) { return c === 'high' ? { lo: z.sh - 6, hi: z.top + 8, tip
 function hfOpp(f) { const o = typeof other === 'function' ? other(f) : null; return o && o !== f ? o : null; }
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
     try { if (HF_ON && f && mv && !HF_SKIP.has(f.key) && f.y <= 0 && f.ch) { const c = hfClassOf(f, mv), z = c && (hfZones(hfOpp(f) || f) || hfZones(f));
-        if (c && z) { mv.hfClass = c; const b = hfBand(c, z), s = f.ch.scale || 1;
+        if (c && z) { mv.hfClass = c; if ((f.key === 'staff' && !/Kick|Cartwheel|Somersault|Vault|Cyclone|Hop|Dive|Rush|Whirl|Cloud|Lunge/.test(mv.label || '') && !mv.air && !mv.kAirTech) || (f.key === 'paladin' && !/Shield|Bash|Punch|Elbow|Knee|Kick|Pommel|Rampart|Aegis|Trip|Leap/.test((mv.label || '') + ' ' + (mv.pose || '')) && !mv.air)) mv.hfWeapon = true; if (mv.hfWeapon && typeof mv.poseFn === 'function' && !mv.spinStaff) { const pf = mv.poseFn; mv.hfPF = true; mv.poseFn = function (ff, m) { return hfWeaponPose(ff, mv, pf.apply(this, arguments)); }; }  const b = hfBand(c, z), s = f.ch.scale || 1;
           if (HF_CR && c === 'low' && !mv.crouch && !mv.grab) mv.crouch = true; // (a 下段 blow is thrown from a crouch)
           const op = hfOpp(f), onFeet = !op || (op.y <= 0 && ['stand', 'crouch', 'guard', 'block', 'walk', 'dash', 'attack', 'recover'].includes(op.state)); // (a juggled / knocked-down / stunned target is hit by the blow's own box)
           if (HF_BOX && onFeet && Array.isArray(mv.hitbox) && mv.hitbox.length >= 4) { let [x0, x1, y0, y1] = mv.hitbox; const lo = b.lo / s, hi = b.hi / s;
@@ -30,8 +30,20 @@ function hfIK(r, L1, L2, tx, ty, cur) { let dx = tx - r[0], dy = ty - r[1], d = 
   const base = Math.atan2(dx, -dy), ca = Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))), a = Math.acos(ca), best = [];
   for (const sg of [1, -1]) { const u = base + sg * a, ex = Math.sin(u) * L1, ey = -Math.cos(u) * L1, v = Math.atan2(dx - ex, -(dy - ey)); best.push([u / RAD, v / RAD]); }
   const diff = q => Math.abs(wrap180(q[0] - cur[0])) + Math.abs(wrap180(q[1] - cur[1])); return diff(best[0]) <= diff(best[1]) ? best[0] : best[1]; }
+// a weapon blow: the WEAPON'S TIP belongs in the class band, so the hand(s) holding it move until it is there (the weapon points along the forearm / the two hands, so a few damped passes)
+function hfWeaponPose(f, mv, p0) {
+  try { if (!HF_ON || !HF_WEAP || !p0 || f.y > 0) return p0; const S = mv.startup || 0, A = mv.active || 1, mf = f.mf; let w = mf < S ? Math.min(1, Math.max(0, (mf - 1) / Math.max(1, S - HF_BLEND_IN))) : mf <= S + A ? 1 : Math.max(0, 1 - (mf - S - A) / HF_OUT); if (w <= 0.01) return p0; w = w * w * (3 - 2 * w);
+    const o = hfOpp(f), z = hfZones(o || f) || hfZones(f); if (!z) return p0; const b = hfBand(mv.hfClass, z), s = f.ch.scale || 1, hu = f.hipUp || 0, p = { ...p0 }, arms = f.key === 'staff' ? ['a1', 'a2'] : ['a1'], cur0 = {}; for (const a of arms) cur0[a] = [p[a + 'u'], p[a + 'l']];
+    const tgt = (b.tip - f.y) / s - hu, ext = typeof staffExtAt === 'function' ? staffExtAt(f, mv) : 0;
+    const tipY = pp => { const JJ = solve(pp); if (f.key === 'staff') return staffLine(JJ, ext, null, false)[1][1]; const u = swordDir(JJ, mv.wrist != null ? mv.wrist : 0.25, null); return JJ.h1[1] + u[1] * (12 + 104 + ext); };
+    for (let it = 0; it < 8; it++) { const dy = tgt - tipY(p); if (Math.abs(dy) < 3) break; const JJ = solve(p), Gx = { a1: [JJ.s1, JJ.h1], a2: [JJ.s2, JJ.h2] };
+      for (const a of arms) { const [rt, hd] = Gx[a], zz = p['za' + a[1]] || 0, kk = zz ? Math.cos(zz * RAD) : 1, c2 = [p[a + 'u'], p[a + 'l']], q2 = hfIK(rt, SEG.UA * kk, SEG.LA * kk, hd[0], hd[1] + Math.max(-14, Math.min(14, dy * 0.6)), c2); p[a + 'u'] = q2[0]; p[a + 'l'] = q2[1]; } }
+    if (f.key === 'paladin' && Math.abs(tgt - tipY(p)) > 4) { const JJ = solve(p), L = 12 + 104 + ext, th0 = Math.atan2(JJ.h1[1] - JJ.e1[1], JJ.h1[0] - JJ.e1[0]), th = Math.asin(Math.max(-1, Math.min(1, (tgt - JJ.h1[1]) / L))), nw = Math.max(-1.3, Math.min(1.3, th - th0)), cw = mv.wrist != null ? mv.wrist : 0.25; mv.wrist = cw + (nw - cw) * w; } // (Aldric's blade can still point too high or low: tilt it at the wrist, the drawing reads the same number)
+    for (const a of arms) { p[a + 'u'] = cur0[a][0] + wrap180(p[a + 'u'] - cur0[a][0]) * w; p[a + 'l'] = cur0[a][1] + wrap180(p[a + 'l'] - cur0[a][1]) * w; }
+    return p; } catch (e) { return p0; } }
 { const base = updatePose; updatePose = function (f) { base.apply(this, arguments);
     try { const mv = f.state === 'attack' && f.move; if (!HF_ON || !HF_IKON || !mv || !mv.hfClass || !f.pose || f.y > 0 || HF_SKIP.has(f.key)) return;
+      if (HF_WEAP && mv.hfWeapon && !mv.spinStaff) { if (!mv.hfPF) f.pose = hfWeaponPose(f, mv, f.pose); return; } // (a weapon blow: see hfWeaponPose)
       const S = mv.startup || 0, A = mv.active || 1, mf = f.mf; let w = mf < S ? Math.min(1, Math.max(0, (mf - 1) / Math.max(1, S - HF_BLEND_IN))) : mf <= S + A ? 1 : Math.max(0, 1 - (mf - S - A) / HF_OUT); if (w <= 0.01) return; w = w * w * (3 - 2 * w);
       const o = hfOpp(f), z = hfZones(o || f) || hfZones(f); if (!z) return; const b = hfBand(mv.hfClass, z), s = f.ch.scale || 1, p = { ...f.pose }, J = solve(p), hu = f.hipUp || 0;
       const G = { a1: [J.s1, J.h1, SEG.UA, SEG.LA, 'za1'], a2: [J.s2, J.h2, SEG.UA, SEG.LA, 'za2'], l1: [J.p1, J.f1, SEG.TH, SEG.SH, 'zl1'], l2: [J.p2, J.f2, SEG.TH, SEG.SH, 'zl2'] };
