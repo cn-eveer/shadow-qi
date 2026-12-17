@@ -107,9 +107,14 @@ function invMotif(f, X, Y, s, fx) { // drawn over the fighter, additive light
 // (measured headless, 13 CPU matches: 1.04 ms a frame without the look, 2.2 ms with it). Supers now skip the grey look;
 // the short invincible techniques (Lariat, Dragon Drop, Moon Leap, Jump Shot...) keep it. (An offscreen-layer version was
 // tried and measured slower: +5.6 ms a frame vs +0.3 ms for the filter on a plain pose.)
-let INV_LOOK_ON = true; // (false: no grey look at all, for measuring)
+let INV_LOOK_ON = false, INV_CHEAP = true; // (1.7.18, owner: "remove the invincibility effect": OFF) // (INV_CHEAP false: the old per-stroke grey filter) // (false: no grey look at all, for measuring)
 const INV_FILTER = 'grayscale(0.2) brightness(1.06) drop-shadow(0 0 2px rgba(205,210,220,0.6))';
 function invDrawLayered(f, draw) {
   if (!INV_LOOK_ON || (f.move && (f.move.super || f.move.isSuper))) return draw();
+  if (INV_CHEAP) { // (1.7.18, owner: 'the invincible effect makes the animation lag'): no canvas filter at all; one soft grey glow behind the body
+    const sc = (f.ch && f.ch.scale) || 1, cx = f.x, cy = GROUND - f.y - 78 * sc, rx = 62 * sc, ry = 98 * sc;
+    ctx.save(); const g = ctx.createRadialGradient(cx, cy, 8, cx, cy, ry); g.addColorStop(0, 'rgba(225,230,238,0.42)'); g.addColorStop(0.6, 'rgba(205,210,220,0.22)'); g.addColorStop(1, 'rgba(205,210,220,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    return draw(); }
   ctx.save(); ctx.filter = INV_FILTER; let r; try { r = draw(); } finally { ctx.restore(); } return r;
 }
