@@ -84,3 +84,13 @@ function hfClipAll(a, mv, hb, boxes, o) {
     const r = fix(hb); return r ? [r, boxes] : [hb, boxes];
   } catch (e) { return [hb, boxes]; }
 }
+
+/* A crouching fighter is lower than a head blow's band (1.7.16, owner: 'a crouch guard must make a head blow whiff, not be guarded'): the hurt box and parts of a crouching fighter
+   (crouch, crouch guard, crouched hit-stun) are cut at just under the shoulder line, where the 上段（頭） band starts (hfClipAll: shoulder - 9). A head blow passes over; body and low blows still hit. */
+let HF_CROUCH_CAP = true;
+{ const base = hurtbox; hurtbox = function (d) { const hb = base.apply(this, arguments); if (!hb || !HF_ON || !HF_CROUCH_CAP || d.y > 0) return hb;
+    const cr = d.state === 'crouch' || (d.state === 'blockstun' && d.cguard) || (d.state === 'hitstun' && d.crouchHit); if (!cr) return hb;
+    const z = hfZones(d); if (!z) return hb; const cap = z.sh - 12, r = { ...hb };
+    if (r.y1 > cap) r.y1 = Math.max(cap, (r.y0 || 0) + 10);
+    if (r.parts) r.parts = r.parts.filter(b => b.y0 < cap).map(b => b.y1 > cap ? { ...b, y1: cap } : b);
+    return r; }; }
