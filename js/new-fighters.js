@@ -178,10 +178,10 @@ SPEC_DATA.mirai = [
   { c: '(in air) ← ← + I', nm: 'Air Typhoon Core', hits: [NH('Air Typhoon Core', 'mid', 14, 4, 16, -6, 'hit:stun', null, 0, { cx: 'air' })] },
   { c: '(in air) ← ← + J', nm: 'Reverse Jet', hits: [NH('Reverse Jet', 'mid', 10, 6, 10, -2, 4, [20, 125, -80, 100], 24, { cx: 'air' })] },
   { c: '(in air) ← → + U', nm: 'Sky Flare', hits: [NH('Sky Flare', 'high', 9, 6, 12, -6, 'hit:launch', [20, 120, -240, 220], 28, { cx: 'air' })] },
-  { c: '← ← + Punch + Kick', nm: 'Lv2 Super: Magical Beam', hits: [NS('Magic Shot 1', null, 7, 7, [40, 560, 40, 125], 40, { tr: 160 }), NS('Magic Shot 2', null, 12, 7, [40, 560, 40, 125], 40), NS('Magic Shot 3', null, 12, 7, [40, 560, 40, 125], 40), NS('Magic Shot 4', null, 12, 7, [40, 560, 40, 125], 40), NH('Magical Beam', null, 12, 7, 30, -20, 'hit:down', [40, 580, 30, 130], 80)] },
-  { c: '(in air) ← ← + Punch + Kick', nm: 'Lv2 Super: Magical Beam (air)', hits: [NS('Sky Beam 1', null, 7, 11, [20, 150, 40, 90], 49, { air: 60 }), NS('Sky Beam 2', null, 12, 9, [20, 150, 40, 90], 49, { air: 60 }), NS('Sky Beam 3', null, 12, 6, [20, 150, 40, 90], 49), NH('Sky Beam Finish', null, 12, 'until landing', 22, -18, 'hit:down', [20, 150, 40, 90], 98)] },
-  { c: '→ → + Punch + Kick', nm: 'Lv3 Super: Gadget Full Course', hits: [NS('Full Course 1', null, 8, 6, [30, 135, 50, 125], 30, { tr: 220 }), NS('Full Course 2', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 3', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 4', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 5', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 6', null, 11, 6, [30, 135, 50, 125], 30, { g: -40, gapBs: -6 }), NS('Full Course 7', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 8', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 9', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 10', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 11', null, 11, 6, [30, 135, 50, 125], 30), NH('Grand Cyclone', null, 13, 8, 40, -40, 'hit:launch', [15, 135, 95, 140], 61)] },
-  { c: '(in air) → → + Punch + Kick', nm: 'Lv3 Super: Gadget Full Course (air)', hits: [NS('Full Course 1', null, 8, 6, [30, 135, 50, 125], 30, { air: 60 }), NS('Full Course 2', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 3', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 4', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 5', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 6', null, 11, 6, [30, 135, 50, 125], 30, { g: -40, gapBs: -6 }), NS('Full Course 7', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 8', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 9', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 10', null, 11, 6, [30, 135, 50, 125], 30), NS('Full Course 11', null, 11, 6, [30, 135, 50, 125], 30), NH('Grand Cyclone', null, 13, 8, 40, -40, 'hit:launch', [15, 135, 95, 140], 61)] },
+  { c: '← ← + Punch + Kick', nm: 'Lv2 Super: Magical Beam', hits: [NS('Drone Strafe', null, 7, 7, [40, 300, 40, 125], 40, { tr: 160, hop: 40 }), NS('Gadget Toss 1', null, 12, 7, [40, 300, 40, 125], 40, { hop: 40 }), NS('Gadget Toss 2', null, 12, 7, [40, 300, 40, 125], 40, { hop: 40 }), NS('Gadget Toss 3', null, 12, 7, [40, 300, 40, 125], 40, { hop: 40 }), NH('Magical Beam', null, 14, 7, 30, -20, 'hit:down', [40, 400, 30, 130], 80)] },
+  { c: '(in air) ← ← + Punch + Kick', nm: 'Lv2 Super: Magical Beam (air)', hits: [NS('Sky Strafe', null, 7, 11, [20, 240, 40, 90], 49, { air: 60 }), NS('Sky Toss 1', null, 12, 9, [20, 240, 40, 90], 49, { air: 60 }), NS('Sky Toss 2', null, 12, 6, [20, 240, 40, 90], 49), NH('Sky Beam Finish', null, 12, 'until landing', 22, -18, 'hit:down', [20, 320, 40, 90], 98)] },
+  { c: '→ → + Punch + Kick', nm: 'Lv3 Super: Gadget Full Course', hits: [NS('Catch Rush', null, 9, 6, [30, 135, 50, 125], 30, { tr: 220 }), NS('Jet Climb 1', null, 10, 6, [30, 135, 50, 125], 30), NS('Jet Climb 2', null, 10, 6, [30, 135, 50, 125], 30), NS('Jet Climb 3', null, 10, 6, [30, 135, 50, 125], 30), NS('Jet Climb 4', null, 10, 6, [30, 135, 50, 125], 30), NS('Sky Spin', null, 11, 6, [30, 135, 50, 125], 30, { g: -40, gapBs: -6 }), NS('Dive Kick', null, 9, 6, [30, 135, 50, 125], 30), NS('Full Dive', null, 6, 6, [30, 135, 50, 125], 30), NS('Impact', null, 6, 6, [30, 135, 50, 125], 30), NS('Boost Stomp 1', null, 11, 6, [30, 135, 50, 125], 30), NS('Boost Stomp 2', null, 11, 6, [30, 135, 50, 125], 30), NH('Grand Cyclone', null, 13, 8, 40, -40, 'hit:launch', [15, 135, 95, 140], 61)] },
+  { c: '(in air) → → + Punch + Kick', nm: 'Lv3 Super: Gadget Full Course (air)', hits: [NS('Gate Pass', null, 9, 6, [30, 135, 50, 125], 40, { air: 60 }), NS('Sonic Dive 1', null, 7, 6, [30, 135, 50, 125], 40), NS('Sonic Dive 2', null, 6, 6, [30, 135, 50, 125], 40), NS('Sonic Impact', null, 6, 6, [30, 135, 50, 125], 40, { g: -40, gapBs: -6 }), NS('Dive Rush 1', null, 11, 6, [30, 135, 50, 125], 40), NS('Dive Rush 2', null, 11, 6, [30, 135, 50, 125], 40), NS('Dive Rush 3', null, 11, 6, [30, 135, 50, 125], 40), NH('Grand Cyclone', null, 13, 8, 40, -40, 'hit:launch', [15, 135, 95, 140], 61)] },
   { c: '↓ + Punch + Kick', nm: 'Boost Tackle', hits: [NH('Boost Tackle', 'mid', 16, 6, 26, -14, 'hit:launch', [30, 115, 60, 110], 60, { tr: 150, cx: null })] },
   { c: 'Punch + Kick', nm: 'Full Boost (power-up)', hits: [NH('Full Boost', null, 10, 8, 31, -24, 'hit:down · power-up', [50, 110, 80, 120], 40)] },
 ];
@@ -229,7 +229,7 @@ const KG_MULTI = { 'Tip Thrust': 2, 'Shin Reap': 2, 'Kesa Cut': 3, 'Body Reap': 
 const KG_GAP = 2; // (frames between two hits of one cut)
 // the same for Mirai: her gadgets land several times (MR_HITS: techniques and supers · MR_ECHO: in the air · MR_MULTI: the normals, the jump attacks, the strings' second blows)
 const MR_HITS = { '→ → + J': [3], '→ → + K': [3], '← ← + U': [1, 2], '← ← + J': [2], '← ← + K': [2, 3], '← ← + Punch + Kick': [2, 2, 2, 2, 1] };
-const MR_ECHO = { 'Meteor Punch (dive)': 2, 'Meteor Punch': 2, 'Loop Boost (loop)': 3, 'Loop Boost': 3, 'Sky Beam 1': 2, 'Sky Beam 2': 2, 'Sky Beam 3': 2 };
+const MR_ECHO = { 'Meteor Punch (dive)': 2, 'Meteor Punch': 2, 'Loop Boost (loop)': 3, 'Loop Boost': 3, 'Sky Strafe': 2, 'Sky Toss 1': 2, 'Sky Toss 2': 2 };
 const MR_MULTI = { 'Clockwork Punch': 2, 'Jet Heel': 2, 'Laser Baton': 2, 'Roller Kick': 3, 'Mini Drone': 2, 'Ankle Snap': 2, 'Heart Balloon': 2, 'Jet Slide': 3,
   'Air Baton': 2, 'Air Heel': 2, 'Jet Dive': 3, 'Rocket Stomp': 2, 'Clockwork Punch 2': 2, 'Updraft Burst': 2, 'Booster Finish': 2, 'Twin Blaster': 3 };
 const MH_ECHO = { kagu: KG_ECHO, mirai: MR_ECHO }, MH_MULTI = { kagu: KG_MULTI, mirai: MR_MULTI };
@@ -273,12 +273,12 @@ SPEC_CFG.mirai = {
   },
   supers: {
     'Punch + Kick': { id: 'mrLv1', go: 'step', poses: ['mrSup3'], winds: ['mrSup1'] },
-    '← ← + Punch + Kick': { id: 'mrLv2', go: 'step', poses: ['mrSup3', 'mrSup3', 'mrSup3', 'mrSup3', 'mrSup3'], winds: ['mrSup1', 'mrSup1', 'mrSup1', 'mrSup1', 'mrSup2'] },
-    '(in air) ← ← + Punch + Kick': { id: 'mrLv2Air', go: 'air', air: 'dive', poses: ['mrSky', 'mrSky', 'mrSky', 'mrSup3'], winds: ['mrMeteorW', 'mrSky', 'mrSky', 'mrSup2'] },
-    '→ → + Punch + Kick': { id: 'mrLv3', go: 'dash', goPose: 'mrTkGo',
-      poses: ['mrU', 'mrGunB', 'mrU', 'mrGunA', 'mrGunB', 'mrGunC', 'mrRk', 'mrRk', 'mrRk', 'mrK', 'mrSpinB', 'mrUpper'], winds: ['mrUW', 'mrGunW', 'mrUW', 'mrIW', 'mrGunA', 'mrGunB', 'mrRkW', 'mrRkW', 'mrRkW', 'mrKW', 'mrSpinA', 'mrUpperW'],
-      hitMoves: [{}, { adv: 8 }, { adv: 8 }, { adv: -14 }, {}, {}, { adv: -10 }, {}, {}, { adv: 30 }, { adv: 10 }, { hop: 30 }] },
-    '(in air) → → + Punch + Kick': { id: 'mrLv3Air', go: 'air', air: 'float', poses: ['mrAirU', 'mrAirI', 'mrAirJ', 'mrAirK', 'mrAirU', 'mrAirI', 'mrAirJ', 'mrAirK', 'mrAirU', 'mrAirI', 'mrAirJ', 'mrUpper'] },
+    '← ← + Punch + Kick': { id: 'mrLv2', go: 'step', poses: ['mrSky', 'mrGunB', 'mrGunC', 'mrGunB', 'mrGunA'], winds: ['mrSup1', 'mrGunW', 'mrGunA', 'mrGunW', 'mrGunW'] },
+    '(in air) ← ← + Punch + Kick': { id: 'mrLv2Air', go: 'air', air: 'dive', poses: ['mrSky', 'mrGunB', 'mrGunC', 'mrSky'], winds: ['mrMeteorW', 'mrGunW', 'mrGunA', 'mrSky'] },
+    '→ → + Punch + Kick': { id: 'mrLv3', go: 'dash', goPose: 'mrRush',
+      poses: ['mrRush', 'mrSky', 'mrSky', 'mrSky', 'mrSky', 'mrSup3', 'mrDive', 'mrDive', 'mrDive', 'mrRk', 'mrRk', 'mrUpper'], winds: ['mrRush', 'mrRushW', 'mrSky', 'mrSky', 'mrSky', 'mrDiveW', 'mrDiveW', 'mrDive', 'mrDive', 'mrRkW', 'mrRkW', 'mrUpperW'],
+      hitMoves: [{}, { hop: 40 }, { hop: 80 }, { hop: 110 }, { hop: 130 }, { hop: 130 }, {}, {}, {}, {}, { adv: 10 }, { hop: 30 }] },
+    '(in air) → → + Punch + Kick': { id: 'mrLv3Air', go: 'air', air: 'float', poses: ['mrRush', 'mrDive', 'mrDive', 'mrDive', 'mrRk', 'mrRk', 'mrRk', 'mrUpper'], winds: ['mrRushW', 'mrDiveW', 'mrDive', 'mrDive', 'mrRkW', 'mrRkW', 'mrRkW', 'mrUpperW'] },
     '↓ + Punch + Kick': { id: 'mrTackle', tackle: true, go: 'dash', goPose: 'mrTkGo', noPage: true, poses: ['mrTk'], winds: ['mrTkGo'] },
   },
 };
@@ -329,7 +329,7 @@ const NF_JA = { // move names (every hit's name too) and sample-combo names
   'Meteor Punch': 'メテオパンチ', 'Jet Charge': 'ジェットチャージ', 'Jet Plunge': 'ジェットプランジ', 'Jet Plunge (dive)': 'ジェットプランジ（降下）', 'Meteor Punch (dive)': 'メテオパンチ（降下）', 'Loop Boost': 'ループブースト', 'Loop Boost (loop)': 'ループブースト（宙返り）', 'Lv2 Super: Hyper Typhoon Cannon': 'Lv2超必殺技：ハイパー台風キャノン', 'Hyper Typhoon Cannon': 'ハイパー台風キャノン',
   'Boost Tackle': 'ブーストタックル', 'Lv2 Super: Hyper Typhoon Cannon (air)': 'Lv2超必殺技：ハイパー台風キャノン（空中）', 'Hyper Typhoon Cannon (air)': 'ハイパー台風キャノン（空中）', 'Sky Cannon 1': '空中キャノン一', 'Sky Cannon 2': '空中キャノン二', 'Sky Cannon 3': '空中キャノン三', 'Sky Cannon Finish': '空中キャノン・フィニッシュ',
   'Lv3 Super: Gadget Full Course': 'Lv3超必殺技：ガジェット・フルコース', 'Gadget Full Course': 'ガジェット・フルコース', 'Lv3 Super: Gadget Full Course (air)': 'Lv3超必殺技：ガジェット・フルコース（空中）', 'Gadget Full Course (air)': 'ガジェット・フルコース（空中）', 'Grand Cyclone': '大竜巻',
-  'Full Course 1': 'フルコース一', 'Full Course 2': 'フルコース二', 'Full Course 3': 'フルコース三', 'Full Course 4': 'フルコース四', 'Full Course 5': 'フルコース五', 'Full Course 6': 'フルコース六', 'Full Course 7': 'フルコース七', 'Full Course 8': 'フルコース八', 'Full Course 9': 'フルコース九', 'Full Course 10': 'フルコース十', 'Full Course 11': 'フルコース十一',
+  
   'Cannon Shot 1': 'キャノン弾一', 'Cannon Shot 2': 'キャノン弾二', 'Cannon Shot 3': 'キャノン弾三', 'Cannon Shot 4': 'キャノン弾四', 'Full Boost (power-up)': 'フルブースト', 'Full Boost': 'フルブースト',
 };
 const NF_COMBO_JA = {
@@ -346,7 +346,10 @@ Object.assign(LABEL_JA, { // Mirai's gadgets, by their new names
   'Gatling Nail 1': 'ガトリング弾一', 'Gatling Nail 2': 'ガトリング弾二', 'Gatling Nail 3': 'ガトリング弾三', 'Gatling Nail 4': 'ガトリング弾四', 'Gatling Nail 5': 'ガトリング弾五',
   'Clockwork and Updraft': 'ゼンマイ・アップドラフト', 'Heel and Booster': 'ヒール・ブースター', 'Triple Clockwork': '三連ゼンマイ',
   'Lv2 Super: Magical Beam': 'Lv2超必殺技：魔法少女ビーム', 'Magical Beam': '魔法少女ビーム', 'Lv2 Super: Magical Beam (air)': 'Lv2超必殺技：魔法少女ビーム（空中）', 'Magical Beam (air)': '魔法少女ビーム（空中）',
-  'Magic Shot 1': 'マジック弾一', 'Magic Shot 2': 'マジック弾二', 'Magic Shot 3': 'マジック弾三', 'Magic Shot 4': 'マジック弾四', 'Sky Beam 1': '空中ビーム一', 'Sky Beam 2': '空中ビーム二', 'Sky Beam 3': '空中ビーム三', 'Sky Beam Finish': '空中ビーム・フィニッシュ',
+  'Drone Strafe': 'ドローン掃射', 'Gadget Toss 1': 'ガジェット投げ一', 'Gadget Toss 2': 'ガジェット投げ二', 'Gadget Toss 3': 'ガジェット投げ三', 'Sky Strafe': '空中ドローン掃射', 'Sky Toss 1': '空中ガジェット投げ一', 'Sky Toss 2': '空中ガジェット投げ二',
+  'Catch Rush': 'キャッチラッシュ', 'Jet Climb 1': 'ロケット上昇一', 'Jet Climb 2': 'ロケット上昇二', 'Jet Climb 3': 'ロケット上昇三', 'Jet Climb 4': 'ロケット上昇四', 'Sky Spin': 'スカイスピン', 'Dive Kick': 'ダイブキック', 'Full Dive': 'フルダイブ', 'Impact': 'インパクト', 'Boost Stomp 1': 'ブースト踏み一', 'Boost Stomp 2': 'ブースト踏み二',
+  'Gate Pass': 'ゲートくぐり', 'Sonic Dive 1': '音速ダイブ一', 'Sonic Dive 2': '音速ダイブ二', 'Sonic Impact': '音速インパクト', 'Dive Rush 1': 'ダイブラッシュ一', 'Dive Rush 2': 'ダイブラッシュ二', 'Dive Rush 3': 'ダイブラッシュ三',
+  'Sky Beam Finish': '空中ビーム・フィニッシュ',
   'Triple Clockwork ': '三連ゼンマイ' });
 Object.assign(NF_COMBO_JA, { 'Triple Clockwork': '三連ゼンマイ', 'Clockwork into Updraft': 'ゼンマイからアップドラフト', 'Baton into Jet Knuckle': 'バトンからジェットナックル', 'Baton into Rocket Kick': 'バトンからロケットキック', 'Baton into Gatling Nail': 'バトンからガトリング・ネイル',
   'Balloon, Sky Lift': 'ハートバルーンからスカイリフト', 'Baton into Magical Beam': 'バトンから魔法少女ビーム', 'Baton into Gadget Full Course': 'バトンからガジェット・フルコース', 'Full Boost Triple Clockwork': 'フルブースト中の三連ゼンマイ',
