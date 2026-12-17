@@ -795,7 +795,7 @@ function bodyFitParts(a, mv, hb, boxes) { // the same fit for blows boxed in sev
   return [nb.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })), nb];
 }
 // the weapon's own height: blows whose staff or sword reaches above the box the blow was given (found by drawing each blow and looking for a weapon tip with no box beside it)
-const HB_WEAPON_Y1 = { 'staff|Low Sweep': 88, 'staff|Low Butt Strike': 76, 'staff|Back Swing (overhead)': 104, 'paladin|Low Cut': 80, 'paladin|Low Cut 2': 80 };
+const HB_WEAPON_Y1 = { 'staff|Low Sweep': 88, 'staff|Long Low Sweep': 88, 'staff|Low Butt Strike': 76, 'staff|Back Swing (overhead)': 104, 'paladin|Low Cut': 80, 'paladin|Low Cut 2': 80 };
 function weaponTall(a, mv, hb, boxes) { if (a.key === 'staff' && boxes && (mv.hfWeapon || mv.meiStaffOnly)) return [hb, boxes]; const y1 = HB_WEAPON_Y1[a.key + '|' + (mv.label || '')]; if (y1 == null) return [hb, boxes]; const top = a.y + y1; if (hb.y1 >= top) return [hb, boxes]; return [{ ...hb, y1: top }, boxes ? boxes.map(b => ({ ...b, y1: Math.max(b.y1, top) })) : boxes]; }
 const WF_MEI = false; // (1.7.16, owner: Mei's J hit box was longer than the stick: her staff blows reach exactly as far as the drawn stick)
 function weaponFloor(a, mv, hb, boxes) { // Mei's and Aldric's blows reach at least touching distance, like everyone's (the weapon's own boxes stay)

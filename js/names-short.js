@@ -194,6 +194,7 @@ const SHORT_NAMES = {
   "Low Tap": ["Low Tap", "下段の突き"],
   "Low Butt Strike": ["Low Butt", "下段石突き"],
   "Low Sweep": ["Leg Sweep", "足払い"],
+  "Long Low Sweep": ["Long Sweep", "長足払い"],
   "Rising Staff": ["Rising Pole", "昇り棍"],
   "Rising Staff Finish": ["Rising Finish", "昇り棍の締め"],
   "Air Butt Strike": ["Air Butt", "空中石突き"],

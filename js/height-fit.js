@@ -142,6 +142,7 @@ let HF_HEAD = true, HF_HEAD_LO = 0, HF_HEAD_HI = 10;
    Now the staff itself is drawn SPEC_POWER.staff.reach longer (mv.staffExt, which drawStaff, staffSeg and hfWeaponPose all read), and the box follows it. */
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
   const m = f && f.key === 'staff' && f.state === 'attack' ? f.move : null;
+  if (m && f.key === 'staff' && m.label === 'Long Low Sweep') { m.meiStaffOnly = true; m.meiReachPlus = 60; } // (1.7.16: the long sweep reaches 60 px further (meiStaffNow aims the drawn staff there); the box follows the drawn stick)
   if (m && MEI_AIR_STAFF_BOX && f.key === 'staff' && /^Air (Tap|Butt Strike|Long Thrust)$/.test(m.label || '')) { m.meiStaffOnly = true; m.meiAirStaff = true; if (!m.staffExt) m.staffExt = 0.001; } // (1.7.16: Mei's air staff normals are boxed along the drawn stick, not a forward rectangle)
   if (m && /^(Sliding Staff Sweep|Cloud Rising Upper|Long Staff Lunge)$/.test(m.label || '')) { m.meiStaffOnly = true; if (!m.staffExt) m.staffExt = 0.001; } // (the staff IS the blow: its box runs along the drawn staff)
   if (m && (m.hfWeapon || m.spinStaff || m.meiStaffOnly) && !m.meiPowExt && typeof meiPowerReach === 'function' && meiPowerReach(f) > 0) { m.meiPowExt = true; m.staffExt = (m.staffExt || 0) + meiPowerReach(f); }

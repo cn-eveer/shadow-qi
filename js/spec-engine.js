@@ -707,7 +707,7 @@ function meiStaffTarget(f, mv) { // the box this frame (or the one about to come
 }; }
 function meiStaffNow(f, pose) { // the pose with her arms turned onto the box, and the staff's reach
   const S = f.kStaff; if (!S || !(S.w > 0) || !pose) return null;
-  const mv = f.state === 'attack' && f.move, hb0 = meleeBox(f, (mv && mv === S.mv && mv.hitbox) || S.hb), R = meiPowerReach(f), /* (the staff is drawn out to the reach the blow really has: the box is capped at melee reach) */ hb = R && hb0[1] > 40 ? [hb0[0], hb0[1] + R, hb0[2], hb0[3]] : hb0, sc = f.ch.scale || 1, T = [(hb[1] - 6) / sc, (hb[2] + hb[3]) / 2 / sc - (f.hipUp || 0)], T2 = [(hb[0] + hb[1]) / 2 / sc, T[1]]; // (the box is in page pixels; her body is drawn at her scale)
+  const mv = f.state === 'attack' && f.move, hb0 = meleeBox(f, (mv && mv === S.mv && mv.hitbox) || S.hb), R = meiPowerReach(f) + ((mv && mv.meiReachPlus) || 0), /* (the staff is drawn out to the reach the blow really has: the box is capped at melee reach) */ hb = R && hb0[1] > 40 ? [hb0[0], hb0[1] + R, hb0[2], hb0[3]] : hb0, sc = f.ch.scale || 1, T = [(hb[1] - 6) / sc, (hb[2] + hb[3]) / 2 / sc - (f.hipUp || 0)], T2 = [(hb[0] + hb[1]) / 2 / sc, T[1]]; // (the box is in page pixels; her body is drawn at her scale)
   const delta = meiStaffFit(pose, T, S.warm, T2); S.warm = delta;
   return { pose: meiPlus(pose, delta, S.w), ext: meiStaffExt(meiPlus(pose, delta, 1), T) * S.w };
 }

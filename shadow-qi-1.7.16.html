@@ -1418,9 +1418,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Long Staff Thrust<small>High. 14F · −12 guarded · +3 on hit. The longest reach on the ground.</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>Windmill Swing<small>High. 14F · −8 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Low Tap<small>Low. 14F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Low Butt Strike<small>Low. 14F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Low Sweep<small>Low. 15F · −10 guarded · knockdown.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Rising Staff<small>High. 14F · −16 guarded · launches. Anti-air. Invincible 1–13F.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Low Sweep<small>Low. 14F · −16 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Long Low Sweep<small>Low. 25F · −24 guarded · knockdown, −7 on hit. Reaches about 40 px further than ↓ + J.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Tap<small>Mid. 10F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Butt Strike<small>Mid. 11F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Air Long Thrust<small>Mid. 15F · +5 guarded · +12 on hit. Horizontal, for air-to-air.</small></td><td class="cmd">I in the air</td></tr>
@@ -1480,9 +1480,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>長棍突き<small>上段。14F・ガード−12・ヒット+3。 地上で最長のリーチ。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>風車旋回<small>上段。14F・ガード−8・ヒット+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>下段突き<small>下段。14F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>下段石突き<small>下段。14F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>足払い<small>下段。15F・ガード−10・ヒット：ダウン。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>昇り棍<small>上段。14F・ガード−16・ヒット：打ち上げ。 対空。 1〜13F無敵。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>足払い<small>下段。14F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>長足払い<small>下段。25F・ガード−24・ヒット：ダウン（−7）。↓ + J より約40px遠くまで届く。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中突き<small>中段。10F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で U</td></tr>
           <tr><td>空中石突き<small>中段。11F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>
           <tr><td>空中長棍<small>中段。15F・ガード+5・ヒット+12。 横に振る対空・空対空。</small></td><td class="cmd">空中で I</td></tr>
@@ -8106,7 +8106,7 @@ function bodyFitParts(a, mv, hb, boxes) { // the same fit for blows boxed in sev
   return [nb.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })), nb];
 }
 // the weapon's own height: blows whose staff or sword reaches above the box the blow was given (found by drawing each blow and looking for a weapon tip with no box beside it)
-const HB_WEAPON_Y1 = { 'staff|Low Sweep': 88, 'staff|Low Butt Strike': 76, 'staff|Back Swing (overhead)': 104, 'paladin|Low Cut': 80, 'paladin|Low Cut 2': 80 };
+const HB_WEAPON_Y1 = { 'staff|Low Sweep': 88, 'staff|Long Low Sweep': 88, 'staff|Low Butt Strike': 76, 'staff|Back Swing (overhead)': 104, 'paladin|Low Cut': 80, 'paladin|Low Cut 2': 80 };
 function weaponTall(a, mv, hb, boxes) { if (a.key === 'staff' && boxes && (mv.hfWeapon || mv.meiStaffOnly)) return [hb, boxes]; const y1 = HB_WEAPON_Y1[a.key + '|' + (mv.label || '')]; if (y1 == null) return [hb, boxes]; const top = a.y + y1; if (hb.y1 >= top) return [hb, boxes]; return [{ ...hb, y1: top }, boxes ? boxes.map(b => ({ ...b, y1: Math.max(b.y1, top) })) : boxes]; }
 const WF_MEI = false; // (1.7.16, owner: Mei's J hit box was longer than the stick: her staff blows reach exactly as far as the drawn stick)
 function weaponFloor(a, mv, hb, boxes) { // Mei's and Aldric's blows reach at least touching distance, like everyone's (the weapon's own boxes stay)
@@ -12461,7 +12461,7 @@ Object.assign(LABEL_JA, {
   // Mei
   "Rising Staff": "昇り棍", "Staff Boomerang": "棍ブーメラン",
   "Staff Tap": "杖突き", "Staff Tap 2": "杖突き2", "Pole Drive": "棍の押し込み", "Boar Stomp Kick 2": "猪踏み蹴り2", "Rat Rear Kick": "鼠の後ろ蹴り", "Quick Kick 2": "速蹴り2", "Heel Smash": "踵砕き", "Butt Strike 2": "石突き2", "Butt Smash": "石突き砕き", "Butt Drive": "石突き押し", "Qi Palm Thrust": "気の掌突き", "Butt Strike": "石突き", "Long Staff Thrust": "長棍突き", "Windmill Swing": "風車旋回",
-  "Low Tap": "下段突き", "Low Butt Strike": "下段石突き", "Low Sweep": "足払い",
+  "Low Tap": "下段突き", "Low Butt Strike": "下段石突き", "Low Sweep": "足払い", "Long Low Sweep": "長足払い",
   "Air Tap": "空中突き", "Air Butt Strike": "空中石突き", "Air Long Thrust": "空中長棍", "Air Staff Drop": "空中叩き落とし", "Cloud Dive": "雲急降下",
   "Staff Vault Smash": "棒高跳び叩き", "Vault Smash (drop)": "棒高跳び叩き（落下）", "Vault Rising Tap (crouching)": "昇り突き（しゃがみ）",
   "Cloud Hop Strike": "雲跳び打ち", "Cloud Kick Dive": "雲蹴り急降下", "Cloud Spin Sweep": "雲回し払い", "Cloud Rising Thrust": "雲昇り突き", "Cloud Hop (rising arc)": "雲跳び（上昇）", "Cloud Hop strike (overhead)": "雲跳び打ち（中段）",
@@ -12716,6 +12716,7 @@ const SHORT_NAMES = {
   "Low Tap": ["Low Tap", "下段の突き"],
   "Low Butt Strike": ["Low Butt", "下段石突き"],
   "Low Sweep": ["Leg Sweep", "足払い"],
+  "Long Low Sweep": ["Long Sweep", "長足払い"],
   "Rising Staff": ["Rising Pole", "昇り棍"],
   "Rising Staff Finish": ["Rising Finish", "昇り棍の締め"],
   "Air Butt Strike": ["Air Butt", "空中石突き"],
@@ -17039,6 +17040,23 @@ Object.assign(POSES, {
 </script>
     <script>
 'use strict';
+/* Mei's low pair (1.7.16, owner: 'down J is not useful: make down K into down J; the new down K has longer reach, longer start-up and recovery,
+   a heavy minus on guard, still minus on hit, and knocks down'). Loaded after mei-flow.js, before spec-engine.js (rows are read from SPEC_DATA.staff).
+   ↓ + J  Low Sweep       (the old ↓ + K sweep, a little faster)  knockdown
+   ↓ + K  Long Low Sweep  (NEW: the staff held at its full length + 60 px)  slow, long reach, heavy minus, knockdown */
+const MEI_LOWS_ON = true;
+if (MEI_LOWS_ON && typeof SPEC_DATA !== 'undefined' && SPEC_DATA.staff) {
+  const rows = SPEC_DATA.staff, jRow = rows.find(r => r.c === '↓ + J'), kRow = rows.find(r => r.c === '↓ + K');
+  if (jRow && kRow && jRow.hits[0].l === 'Low Butt Strike' && kRow.hits[0].l === 'Low Sweep') {
+    const sw = { ...kRow.hits[0] };
+    jRow.nm = 'Low Sweep'; jRow.hits = [{ ...sw, su: 14, ac: 5, rc: 26, g: -10, dm: 60, st: 20 }];
+    kRow.nm = 'Long Low Sweep'; kRow.hits = [{ ...sw, l: 'Long Low Sweep', su: 24, ac: 6, rc: 42, g: -24, ht: 'hit:kd', a: [55, 185, 0, 24], dm: 76, st: 30 }];
+  }
+}
+
+</script>
+    <script>
+'use strict';
 /* ================= Kagura (カグラ, key: kagu) and Mirai (ミライ) =================
    Two new fighters built on the frame-data engine (spec-engine.js) like Kuro, Tetsu and Mei: every number is in a SPEC_DATA row, every animation in SPEC_CFG.
    This file is loaded just before spec-engine.js, which then builds both of them with the others. Their drawing is in new-draw.js.
@@ -19354,7 +19372,7 @@ function meiStaffTarget(f, mv) { // the box this frame (or the one about to come
 }; }
 function meiStaffNow(f, pose) { // the pose with her arms turned onto the box, and the staff's reach
   const S = f.kStaff; if (!S || !(S.w > 0) || !pose) return null;
-  const mv = f.state === 'attack' && f.move, hb0 = meleeBox(f, (mv && mv === S.mv && mv.hitbox) || S.hb), R = meiPowerReach(f), /* (the staff is drawn out to the reach the blow really has: the box is capped at melee reach) */ hb = R && hb0[1] > 40 ? [hb0[0], hb0[1] + R, hb0[2], hb0[3]] : hb0, sc = f.ch.scale || 1, T = [(hb[1] - 6) / sc, (hb[2] + hb[3]) / 2 / sc - (f.hipUp || 0)], T2 = [(hb[0] + hb[1]) / 2 / sc, T[1]]; // (the box is in page pixels; her body is drawn at her scale)
+  const mv = f.state === 'attack' && f.move, hb0 = meleeBox(f, (mv && mv === S.mv && mv.hitbox) || S.hb), R = meiPowerReach(f) + ((mv && mv.meiReachPlus) || 0), /* (the staff is drawn out to the reach the blow really has: the box is capped at melee reach) */ hb = R && hb0[1] > 40 ? [hb0[0], hb0[1] + R, hb0[2], hb0[3]] : hb0, sc = f.ch.scale || 1, T = [(hb[1] - 6) / sc, (hb[2] + hb[3]) / 2 / sc - (f.hipUp || 0)], T2 = [(hb[0] + hb[1]) / 2 / sc, T[1]]; // (the box is in page pixels; her body is drawn at her scale)
   const delta = meiStaffFit(pose, T, S.warm, T2); S.warm = delta;
   return { pose: meiPlus(pose, delta, S.w), ext: meiStaffExt(meiPlus(pose, delta, 1), T) * S.w };
 }
@@ -27029,6 +27047,45 @@ const KG_CHASE_SPEED = 8, KG_CHASE_F = 14, KG_CHASE_GAP = 70, KG_CHASE_HIT = 12;
 </script>
     <script>
 'use strict';
+/* Mei's low pair, frames (1.7.16, owner: 'down J is not useful: make the old down K the down J and a down K with longer reach, longer start-up and recovery,
+   heavy minus, still minus on hit and it knocks down; the down J must knock down too').
+   The rows are renamed in mei-lows.js; the plain-normal tables of frame-171.js override row frames and strip knockdowns, so the final numbers are set here,
+   after frame-limits / kagura-tune (same pattern as KG_TUNE). MEI_LF: label -> [start-up (first live frame from the press), active, recovery, guard minus]. */
+let MEI_LF_ON = true;
+const MEI_LF = { 'Low Sweep': [14, 5, 26, -10], 'Long Low Sweep': [24, 6, 42, -24] };
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
+  const m = f && f.key === 'staff' && f.state === 'attack' ? f.move : null;
+  if (!MEI_LF_ON || !m || m.meiLfDone || m.super || m.air || f.y > 0) return r;
+  const row = MEI_LF[m.label]; if (!row) return r;
+  m.meiLfDone = true;
+  const [su, ac, rc, blk] = row;
+  const cur = f.pre + (m.hitbox && m.hitFrom != null ? m.hitFrom : m.startup) + 1; let d = su - cur;
+  if (d > 0) { f.pre += d; m.flPre = (m.flPre || 0) + d; } else if (d < 0) { const x = Math.min(f.pre, -d); f.pre -= x; d += x; if (d < 0) { m.startup = Math.max(1, m.startup + d); if (m.hitFrom != null) m.hitFrom = Math.max(0, m.hitFrom + d); } }
+  if (m.preTotal != null) m.preTotal = f.pre;
+  m.active = ac + (m.hitFrom != null ? Math.max(0, m.hitFrom - m.startup) : 0); m.activeAdd = 0;
+  m.recovery = rc; m.noFloor = true; m.blockAdv = m.advBlock = blk;
+  m.kd = true; m.kdVx = m.kdVx || 4; m.launch = false; m.bounce = false;
+  const t = { ...(m.f171t || {}), blk, plain: false }; delete t.hit; m.f171t = t; f.lastF171t = t;
+  if (typeof flFd === 'function') flFd(f, m);
+  return r; }; }
+/* ↓ + K 'still minus on hit' (owner): it knocks down, but the trip is quick: while Mei is still in the move, the downed opponent's lying / rising time is
+   shortened so they are on their feet MEI_LK_HIT frames before she is free (the normal knockdown would leave her +39). ↓ + J keeps the normal knockdown. */
+const MEI_LK_HIT = -6;
+{ const base = update; update = function () { const r = base.apply(this, arguments);
+  if (!MEI_LF_ON || typeof fighters === 'undefined') return r;
+  for (const a of fighters) { const m = a && a.key === 'staff' && a.state === 'attack' ? a.move : null; const o = a && typeof other === 'function' ? other(a) : null; if (!o) continue;
+    if (m && m.label === 'Long Low Sweep' && a.hitConnected && a.lastResult === 'hit' && ['knock', 'down'].includes(o.state)) o.meiTrip = a;
+    if (o.meiTrip !== a) continue;
+    if (!['knock', 'down', 'getup'].includes(o.state) || o.ko) { o.meiTrip = null; continue; }
+    const mm = a.state === 'attack' && a.move && a.move.label === 'Long Low Sweep' ? a.move : null; if (!mm) { o.meiTrip = null; continue; }
+    const rem = (a.pre || 0) + mm.startup + mm.active + mm.recovery - a.mf, want = Math.max(0, rem + MEI_LK_HIT); // (frames until she is free; they stand `want` frames from now)
+    if (o.state === 'down') { const st = 46 + 18 - want; if (st > 46) { setState(o, 'getup'); o.st = Math.min(17, st - 46); o.wakeQ = null; } else if (st > o.st) o.st = st; }
+    else if (o.state === 'getup') { const st = 18 - want; if (st > o.st) o.st = Math.min(17, st); } }
+  return r; }; }
+
+</script>
+    <script>
+'use strict';
 /* ===== Tanaka ← ← + J in his normal and angel forms: a dashing counter, like Kagura's Chasing Ember (1.7.16, owner) =====
    Normal form: Rebuttal Rush (taDevilTrap), angel: Halo Rush (taAngelRush, replaces Heaven's Gaze). A parry that runs forward 8 px/F for 14F (stops 70 px short, wall-clamped);
    a non-low, non-projectile blow that lands in its window is answered by an unblockable strike (52 damage) that leaves +12 on hit. Lows go through (noLowParry in applyHit).
@@ -27329,6 +27386,7 @@ let HF_HEAD = true, HF_HEAD_LO = 0, HF_HEAD_HI = 10;
    Now the staff itself is drawn SPEC_POWER.staff.reach longer (mv.staffExt, which drawStaff, staffSeg and hfWeaponPose all read), and the box follows it. */
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
   const m = f && f.key === 'staff' && f.state === 'attack' ? f.move : null;
+  if (m && f.key === 'staff' && m.label === 'Long Low Sweep') { m.meiStaffOnly = true; m.meiReachPlus = 60; } // (1.7.16: the long sweep reaches 60 px further (meiStaffNow aims the drawn staff there); the box follows the drawn stick)
   if (m && MEI_AIR_STAFF_BOX && f.key === 'staff' && /^Air (Tap|Butt Strike|Long Thrust)$/.test(m.label || '')) { m.meiStaffOnly = true; m.meiAirStaff = true; if (!m.staffExt) m.staffExt = 0.001; } // (1.7.16: Mei's air staff normals are boxed along the drawn stick, not a forward rectangle)
   if (m && /^(Sliding Staff Sweep|Cloud Rising Upper|Long Staff Lunge)$/.test(m.label || '')) { m.meiStaffOnly = true; if (!m.staffExt) m.staffExt = 0.001; } // (the staff IS the blow: its box runs along the drawn staff)
   if (m && (m.hfWeapon || m.spinStaff || m.meiStaffOnly) && !m.meiPowExt && typeof meiPowerReach === 'function' && meiPowerReach(f) > 0) { m.meiPowExt = true; m.staffExt = (m.staffExt || 0) + meiPowerReach(f); }
@@ -27524,6 +27582,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'メイ：Jの当たり判定が棒より長かったので、見た目の長さに合わせた。',
       'メイ：空中U・J・Iの当たり判定を、棒に沿った形に修正。',
       'メイ：←←＋Jの後ろ棒高跳びを高速化（18Fで命中）。↓Jの構えを自然な姿勢に。',
+      'メイ：↓ + J を足払い（ダウンを奪う）に、↓ + K を長足払い（遠くまで届くが出が遅くスキが大きい、当ててもダウンさせて少し不利）に変更。',
       'ホーヘン：ゴーレムの拳を、上段・下段それぞれの高さに合わせた。',
       'メイ：↓Kは床すれすれの足払いに。ウル：判定を上段・下段の高さに。',
       'メイ・アルドリック：武器の先が当たる高さ（頭・胴・足元）に合わせ、判定は描かれた武器に沿うように。',

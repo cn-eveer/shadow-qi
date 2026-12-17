@@ -15,9 +15,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Long Staff Thrust<small>High. 14F · −12 guarded · +3 on hit. The longest reach on the ground.</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>Windmill Swing<small>High. 14F · −8 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Low Tap<small>Low. 14F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Low Butt Strike<small>Low. 14F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Low Sweep<small>Low. 15F · −10 guarded · knockdown.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Rising Staff<small>High. 14F · −16 guarded · launches. Anti-air. Invincible 1–13F.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Low Sweep<small>Low. 14F · −16 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Long Low Sweep<small>Low. 25F · −24 guarded · knockdown, −7 on hit. Reaches about 40 px further than ↓ + J.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Tap<small>Mid. 10F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Butt Strike<small>Mid. 11F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Air Long Thrust<small>Mid. 15F · +5 guarded · +12 on hit. Horizontal, for air-to-air.</small></td><td class="cmd">I in the air</td></tr>
@@ -77,9 +77,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>長棍突き<small>上段。14F・ガード−12・ヒット+3。 地上で最長のリーチ。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>風車旋回<small>上段。14F・ガード−8・ヒット+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>下段突き<small>下段。14F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>下段石突き<small>下段。14F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>足払い<small>下段。15F・ガード−10・ヒット：ダウン。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>昇り棍<small>上段。14F・ガード−16・ヒット：打ち上げ。 対空。 1〜13F無敵。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>足払い<small>下段。14F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>長足払い<small>下段。25F・ガード−24・ヒット：ダウン（−7）。↓ + J より約40px遠くまで届く。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中突き<small>中段。10F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で U</td></tr>
           <tr><td>空中石突き<small>中段。11F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>
           <tr><td>空中長棍<small>中段。15F・ガード+5・ヒット+12。 横に振る対空・空対空。</small></td><td class="cmd">空中で I</td></tr>
