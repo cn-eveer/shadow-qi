@@ -607,7 +607,7 @@ const STEP = 1000 / 60;
 function loop(now) {
   let dt = Math.min(100, now - last); last = now;
   if (dt < 100 && (game.mode === 'fight' || game.mode === 'opening')) { slowAvg = slowAvg * 0.96 + dt * 0.04; // too slow for 60 fps? render at a lower resolution
-    if (++qT > 45 && slowAvg > 19) { qT = 0; if (DPR > 1.05) { QMAX = Math.max(1, DPR - 0.5); game.lite = true; fitCanvas(); slowAvg = STEP; } else game.lite = true; } } // (quicker to react: 45 frames; first the resolution steps down to 1×, and the 'lite' mode thins the particles)
+    if (++qT > 30 && slowAvg > 17.6) { qT = 0; if (DPR > 1.05) { QMAX = Math.max(1, DPR - 0.5); game.lite = true; fitCanvas(); slowAvg = STEP; } else game.lite = true; } } // (quicker to react: 45 frames; first the resolution steps down to 1×, and the 'lite' mode thins the particles)
   if (Math.abs(dt - STEP) < 1.5) dt = STEP; else if (Math.abs(dt - STEP / 2) < 1) dt = STEP / 2; // snap to the screen's refresh, so a frame that arrives a hair early or late doesn't run zero or two game steps
   acc += dt;
   if (NET.on && game.mode === 'fight') { // online: a wait for the opponent's buttons no longer throws the time away — the steps it cost are caught up (a few per frame) once they arrive, so the match doesn't run in slow motion after every hiccup
