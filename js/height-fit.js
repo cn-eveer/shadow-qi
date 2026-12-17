@@ -97,3 +97,11 @@ let HF_CROUCH_CAP = true;
 // the fitted body parts (drawn in the H view, tested by every limb blow) get the same crouch cap as the hurt box
 function hfCrouchCapOf(d) { if (!HF_ON || !HF_CROUCH_CAP || d.y > 0) return null; if (!(d.state === 'crouch' || (d.state === 'blockstun' && d.cguard) || (d.state === 'hitstun' && d.crouchHit))) return null; const z = hfZones(d); return z ? z.sh - 20 : null; }
 { const base = lbHurtParts; lbHurtParts = function (d) { const ps = base.apply(this, arguments), cap = ps && hfCrouchCapOf(d); if (cap == null) return ps; return ps.filter(b => b.y0 < cap).map(b => b.y1 > cap ? { ...b, y1: cap } : b); }; }
+
+/* The crouch is drawn LOW enough to match the cap (1.7.16, owner: 'the hurt box changed but the pose of Tetsu did not'): while a fighter crouches (crouch, crouch guard, crouched hit-stun)
+   the torso leans forward (pose.t, up to HF_CROUCH_T_MAX) until the top of the drawn head is under the crouch cap, so the picture, the hurt parts and a head blow's band agree. */
+let HF_CROUCH_POSE = true, HF_CROUCH_T_MAX = 78;
+{ const base = updatePose; updatePose = function (f) { base.apply(this, arguments);
+    try { if (!HF_CROUCH_POSE || !f.pose || f.y > 0 || f.state === 'attack') return; const cap = hfCrouchCapOf(f); if (cap == null) return;
+      const s = f.ch.scale || 1; let p = { ...f.pose }; const top = q => s * (solve(q).head[1] + hipFor(q) + SEG.HEAD + 2);
+      if (top(p) <= cap) return; let t = p.t || 0; for (; t < HF_CROUCH_T_MAX && top({ ...p, t }) > cap; t += 3); p.t = t; f.pose = p; f.hipUp = hipFor(p); } catch (e) {} }; }
