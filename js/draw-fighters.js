@@ -651,7 +651,7 @@ function drawHeavyFX(f) {
       ctx.beginPath(); ctx.arc(cx, cy, r, a0, a0 + 1.1); ctx.stroke();
     }
   }
-  if (mv.fx === 'cyclone') { // qi rings whirling around the lariat
+  if (mv.fx === 'cyclone' && f.key !== 'brawler') { /* (1.7.16, owner: Tetsu's flat spin shows no qi rings) */ // qi rings whirling around the lariat
     for (let k = 0; k < 3; k++) {
       const yy = GROUND - f.y - (62 + k * 36) * s, ph = globalT * 0.55 * f.facing + k * 2;
       ctx.strokeStyle = `rgba(${FC},${(0.6 - k * 0.12) * fade})`; ctx.lineWidth = 3.5 - k * 0.5;
@@ -882,7 +882,7 @@ function drawFighter(f) {
   }
   const sp = f.state === 'attack' && f.move && f.move.spin;
   const turn = sp && f.mf >= sp[0] && f.mf <= sp[1] ? (f.mf - sp[0] + 1) / (sp[1] - sp[0] + 1) : null;
-  if (turn !== null) drawSpinFX(f, turn);
+  if (turn !== null && !(f.key === 'brawler' && f.move.id === 'tornado')) drawSpinFX(f, turn); // (1.7.16, owner: Tetsu's flat Cyclone Lariat shows no rings)
   if (mv && mv.wings) drawWings(f);
   if (mv && mv.sanctuary && f.mf > 16) drawSanctuary(f);
   if (f.aegisT > 0) drawAegis(f);
