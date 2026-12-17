@@ -26759,9 +26759,9 @@ function invMotif(f, X, Y, s, fx) { // drawn over the fighter, additive light
   }
   return r; }; }
 { const base = drawFighter; drawFighter = function (f) { // (INVINCIBLE, 1.7.14 owner: the whole body outline is filled with a steady grey highlight — no mirror flicker, no ghost trail, no orbiting motif, no text)
-  if (invLive(f)) { const s = f.ch.scale, X = f.x + (f.animDX || 0), Y = GROUND - f.y;
-    const r = base.apply(this, arguments);
-    ctx.save(); drawBody(f.key, f.pose, X, Y, f.facing, f.hipUp, { scale: s, tint: glowTint('170,175,185'), alpha: 0.55 }); ctx.restore();
+  if (invLive(f)) { // (1.7.16, owner: 'muteki is hard to see': the character's OWN drawing is turned grey and given a white rim, so it sits exactly on the body whatever the pose)
+    ctx.save(); ctx.filter = 'grayscale(1) brightness(1.7) contrast(0.8) drop-shadow(0 0 5px rgba(255,255,255,0.95))';
+    const r = base.apply(this, arguments); ctx.restore();
     return r; }
   return base.apply(this, arguments); }; }
 { const base = drawFighter; drawFighter = function (f) {
@@ -27480,6 +27480,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '全キャラ：ガードの足を広げ、しゃがみは片ひざをつく構えに。立ち・しゃがみ・ガードで顔が常に相手のほうを向く。',
       'メイ：昇り棍・長棍突進・雲昇りの高さ表示を実際の当たりに合わせ、棒の当たり範囲を頭の上まで伸びないよう修正。',
       'テツ：←← + K サイクロン・ラリアットが当たるように修正（腕は胴の高さ、当たり判定は最後まで残る）。',
+      '無敵中は体がはっきり灰色に光るように（白い縁取り付き）。',
       'ホーヘン：ゴーレムの拳を、上段・下段それぞれの高さに合わせた。',
       'メイ：↓Kは床すれすれの足払いに。ウル：判定を上段・下段の高さに。',
       'メイ・アルドリック：武器の先が当たる高さ（頭・胴・足元）に合わせ、判定は描かれた武器に沿うように。',
