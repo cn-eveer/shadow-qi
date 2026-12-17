@@ -17028,6 +17028,7 @@ Object.assign(POSES, {
   return r;
 }; }
 
+
 </script>
     <script>
 'use strict';
@@ -22838,7 +22839,7 @@ if (SPEC.mirai) Object.assign(SPEC.mirai.HT, { 'Jet Dive': 'ovh', 'Jet Plunge': 
 if (SPEC.kagu) Object.assign(SPEC.kagu.HT, { 'Tenth Form: Dripping Fire': 'ovh', 'Dripping Fire (dive)': 'ovh' });
 { const base = hasArmor; hasArmor = function (f) { const mv = f && f.key === 'alchemist' && f.state === 'attack' && f.move; if (mv && mv.id === 'afPillar' && mv.label === 'Pillar Spike' && AA_CTX && AA_CTX.air && f.mf >= 2) return true; return base.apply(this, arguments); }; } // (Hohen in armour: the Pillar Spike has armor against jump attacks and overheads, like the other anti-airs)
 if (SPEC.brawler) Object.assign(SPEC.brawler.HT, { 'Meteor Fist': 'ovh', 'Cyclone Lariat': 'mid', 'Axe Kick': 'ovh', 'Crescent Heel (overhead)': 'ovh' });
-if (SPEC.staff) Object.assign(SPEC.staff.HT, { 'Cloud Dive Strike': 'ovh', 'Cloud Somersault': 'ovh', 'Cyclone Cartwheel': 'ovh', 'Cartwheel Kick': 'ovh', 'Cartwheel Staff': 'ovh', 'Cyclone Launch': 'ovh' });
+if (SPEC.staff) Object.assign(SPEC.staff.HT, { 'Rising Staff': 'mid', 'Long Staff Lunge': 'mid', 'Cloud Rising Upper': 'mid', 'Cloud Step': 'mid', /* (1.7.16, owner: 'Mei: the hit area, the label and what you see disagree': their drawn staff and boxes are at chest height) */ 'Cloud Dive Strike': 'ovh', 'Cloud Somersault': 'ovh', 'Cyclone Cartwheel': 'ovh', 'Cartwheel Kick': 'ovh', 'Cartwheel Staff': 'ovh', 'Cyclone Launch': 'ovh' });
 // 1.7.16: Mei's new string steps and the Cloud Dragon Barrage are body-height blows (上段 type 2): they hit a crouching fighter too (the 1st thrust of I, I, I is her I, a high)
 if (typeof HEIGHTS !== 'undefined') { const H = HEIGHTS.staff = HEIGHTS.staff || {}; for (const l of ['Dragon Thrust 2', 'Dragon Thrust 3', 'Dragon Thrust 1', 'Dragon Thrust 4', 'Dragon Thrust 5', 'Dragon Thrust 6', 'Cloud Whirl 1', 'Cloud Whirl 2', 'Cloud Whirl 3', 'Cloud Whirl 4', 'Cloud Whirl 5', 'Rising Dragon']) H[l] = 'mid'; }
 if (SPEC.psychic) Object.assign(SPEC.psychic.HT, { 'Falling Star': 'ovh' });
@@ -27249,14 +27250,15 @@ function hfWeaponPose(f, mv, p0) {
 // the blow's class so a 上段（頭） blow hits the head, a 上段（胴） blow the body and a 下段 blow the legs. Only against a target on their feet; the original
 // is kept when nothing would be left (the limb never got there), Lyra's spells and Uru / Hohen (their own parts) are left alone.
 const HF_CLIP_SKIP = new Set(['psychic', 'alchemist']);
+let HF_STRICT = new Set(['staff']);
 function hfClipAll(a, mv, hb, boxes, o) {
   try {
     if (!HF_ON || !HF_BOX || !a || HF_CLIP_SKIP.has(a.key) || !mv || !mv.hfClass || a.y > 0 || !o || o.y > 0 || ['knock', 'down'].includes(o.state) || !hb) return [hb, boxes];
     if ((HF_CSKIP || mv.hfClass === 'low') && (o.state === 'crouch' || (o.inp && o.inp.down && ['stand', 'guard', 'blockstun', 'recover', 'hitstun'].includes(o.state)))) return [hb, boxes]; // (a crouching target is lower: the standing bands do not apply, the blow keeps its own box)
     const z = hfZones(o); if (!z) return [hb, boxes]; let lo = -1e9, hi = 1e9;
-    if (mv.hfClass === 'low') hi = z.hip * 0.8; else if (mv.hfClass === 'mid') { lo = z.hip * 0.9; hi = z.sh + 5; } else { lo = z.sh - 9; const ct = hfCrouchTop(o); if (HF_CL && ct + 1 > lo && ct + 1 < z.top - 4) lo = ct + 1; } // (a head blow must clear the crouching head: that is what a crouch ducks)
+    if (mv.hfClass === 'low') hi = z.hip * 0.8; else if (mv.hfClass === 'mid') { lo = z.hip * 0.9; hi = z.sh + 5; } else { lo = z.sh - 9; if (HF_STRICT.has(a.key)) hi = z.top + 12; /* (Mei: no hit area far above the head) */ const ct = hfCrouchTop(o); if (HF_CL && ct + 1 > lo && ct + 1 < z.top - 4) lo = ct + 1; } // (a head blow must clear the crouching head: that is what a crouch ducks)
     const fix = b => { const y0 = Math.max(b.y0, lo), y1 = Math.min(b.y1, hi); return y1 - y0 >= 8 ? { ...b, y0, y1 } : null; };
-    if (boxes && boxes.length) { const out = boxes.map(fix).filter(Boolean); if (!out.length) return [hb, boxes]; return [out.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })), out]; }
+    if (boxes && boxes.length) { const out = boxes.map(fix).filter(Boolean); if (!out.length) return HF_STRICT.has(a.key) && mv.hfWeapon ? [{ x0: hb.x0, x1: hb.x0, y0: -999, y1: -999 }, []] : [hb, boxes]; /* (Mei: a blow whose staff is outside its own band this frame hits nothing: the label, the drawn staff and the hit area agree) */ return [out.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })), out]; }
     const r = fix(hb); return r ? [r, boxes] : [hb, boxes];
   } catch (e) { return [hb, boxes]; }
 }
@@ -27473,6 +27475,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '全キャラ：足を長くし、しゃがみを格闘ゲーム風の低い構えに（上体は起こし、顔は隠さず、足は伸ばさない）。',
       '全キャラ：ガードと構えで手が顔にかからないように。ガードの光も顔ではなく腕の位置に出る。',
       '全キャラ：ガードの足を広げ、しゃがみは片ひざをつく構えに。立ち・しゃがみ・ガードで顔が常に相手のほうを向く。',
+      'メイ：昇り棍・長棍突進・雲昇りの高さ表示を実際の当たりに合わせ、棒の当たり範囲を頭の上まで伸びないよう修正。',
       'ホーヘン：ゴーレムの拳を、上段・下段それぞれの高さに合わせた。',
       'メイ：↓Kは床すれすれの足払いに。ウル：判定を上段・下段の高さに。',
       'メイ・アルドリック：武器の先が当たる高さ（頭・胴・足元）に合わせ、判定は描かれた武器に沿うように。',

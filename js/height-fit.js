@@ -73,14 +73,15 @@ function hfWeaponPose(f, mv, p0) {
 // the blow's class so a 上段（頭） blow hits the head, a 上段（胴） blow the body and a 下段 blow the legs. Only against a target on their feet; the original
 // is kept when nothing would be left (the limb never got there), Lyra's spells and Uru / Hohen (their own parts) are left alone.
 const HF_CLIP_SKIP = new Set(['psychic', 'alchemist']);
+let HF_STRICT = new Set(['staff']);
 function hfClipAll(a, mv, hb, boxes, o) {
   try {
     if (!HF_ON || !HF_BOX || !a || HF_CLIP_SKIP.has(a.key) || !mv || !mv.hfClass || a.y > 0 || !o || o.y > 0 || ['knock', 'down'].includes(o.state) || !hb) return [hb, boxes];
     if ((HF_CSKIP || mv.hfClass === 'low') && (o.state === 'crouch' || (o.inp && o.inp.down && ['stand', 'guard', 'blockstun', 'recover', 'hitstun'].includes(o.state)))) return [hb, boxes]; // (a crouching target is lower: the standing bands do not apply, the blow keeps its own box)
     const z = hfZones(o); if (!z) return [hb, boxes]; let lo = -1e9, hi = 1e9;
-    if (mv.hfClass === 'low') hi = z.hip * 0.8; else if (mv.hfClass === 'mid') { lo = z.hip * 0.9; hi = z.sh + 5; } else { lo = z.sh - 9; const ct = hfCrouchTop(o); if (HF_CL && ct + 1 > lo && ct + 1 < z.top - 4) lo = ct + 1; } // (a head blow must clear the crouching head: that is what a crouch ducks)
+    if (mv.hfClass === 'low') hi = z.hip * 0.8; else if (mv.hfClass === 'mid') { lo = z.hip * 0.9; hi = z.sh + 5; } else { lo = z.sh - 9; if (HF_STRICT.has(a.key)) hi = z.top + 12; /* (Mei: no hit area far above the head) */ const ct = hfCrouchTop(o); if (HF_CL && ct + 1 > lo && ct + 1 < z.top - 4) lo = ct + 1; } // (a head blow must clear the crouching head: that is what a crouch ducks)
     const fix = b => { const y0 = Math.max(b.y0, lo), y1 = Math.min(b.y1, hi); return y1 - y0 >= 8 ? { ...b, y0, y1 } : null; };
-    if (boxes && boxes.length) { const out = boxes.map(fix).filter(Boolean); if (!out.length) return [hb, boxes]; return [out.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })), out]; }
+    if (boxes && boxes.length) { const out = boxes.map(fix).filter(Boolean); if (!out.length) return HF_STRICT.has(a.key) && mv.hfWeapon ? [{ x0: hb.x0, x1: hb.x0, y0: -999, y1: -999 }, []] : [hb, boxes]; /* (Mei: a blow whose staff is outside its own band this frame hits nothing: the label, the drawn staff and the hit area agree) */ return [out.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })), out]; }
     const r = fix(hb); return r ? [r, boxes] : [hb, boxes];
   } catch (e) { return [hb, boxes]; }
 }
