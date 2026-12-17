@@ -75,8 +75,11 @@ function hrClassify(a, d, h, side, hb, hu, res) {
 { const base = applyHit; applyHit = function (a, d, h, side, hb, hu) { const res = base.apply(this, arguments); try { hrClassify(a, d, h, side, hb, hu, res); } catch (e) { /* (the effects are never worth a crash) */ } return res; }; }
 
 // ---- effects of each kind (on top of the sparks the game already makes)
+// (owner: 'why is there a light' on the face: a guard flash sits where the blow lands, often on the head. A guarded blow flashes on the guard arms, below the chin.)
+let HR_GUARD_LOW = true;
+function hrGuardY(d, kind, y) { try { if (!HR_GUARD_LOW || !/^block/.test(kind)) return y; const z = hfZones(d); if (!z) return y; const crouch = d.cguard || d.state === 'crouch' || d.crouchHeld; const shy = (z.sh * (crouch ? 0.62 : 1)) - 6; return Math.max(y, GROUND - (d.y || 0) - shy); } catch (e) { return y; } }
 function hrFx(d, kind, side, hb, hu) {
-  const cx = (Math.max(hb.x0, hu.x0) + Math.min(hb.x1, hu.x1)) / 2, cy = GROUND - (Math.max(hb.y0, hu.y0) + Math.min(hb.y1, hu.y1)) / 2, fy = GROUND - (d.y || 0), P = o => parts.push(o);
+  const cx = (Math.max(hb.x0, hu.x0) + Math.min(hb.x1, hu.x1)) / 2, cy = hrGuardY(d, kind, GROUND - (Math.max(hb.y0, hu.y0) + Math.min(hb.y1, hu.y1)) / 2), fy = GROUND - (d.y || 0), P = o => parts.push(o);
   const v = HR.move && d.hr && d.hr.sg ? hrVar(kind, d.hr.sg) : null, C = c => v ? hrMix(c, hrHue(v.hue, 0.9, 0.62)) : c, N = n => n + (v ? v.n : 0), Z = v ? v.sz : 1;
   const lines = (n, x, y, dx, dy, add, col) => { for (let i = 0; i < n; i++) { const an = Math.atan2(dy, dx) + (v ? v.ang : 0) + (Math.random() - 0.5) * 1.1, s = vrnd(5, 10) + add; P({ type: 'speed', x, y, vx: Math.cos(an) * s, vy: Math.sin(an) * s, life: vrnd(7, 12), max: 12, col }); } };
   const shake = n => { game.shake = Math.max(game.shake || 0, n); };
@@ -93,7 +96,7 @@ function hrFx(d, kind, side, hb, hu) {
   else if (kind === 'blockL') { P({ type: 'ring', x: cx, y: cy, r: 7 * Z, vr: 4 * Z, life: 9, max: 9, col: C('170,225,255') }); for (let i = 0; i < N(2); i++) P({ type: 'spark', x: cx, y: cy, vx: -side * vrnd(1, 4), vy: vrnd(-3, 1), life: 8, max: 10, col: C('200,235,255') }); }
   if (v) for (const ac of [v.acc, v.acc2 === v.acc ? -1 : v.acc2]) {   // (and one or two marks that only this move leaves)
     const gd = /^block/.test(kind), col = C(gd ? '170,225,255' : '255,235,200');
-    if (ac === 0) P({ type: 'star', x: cx, y: cy, r: 14 * Z, vr: 1, life: 7, max: 7, col, rot: v.ph });
+    if (ac === 0) { if (!gd) P({ type: 'star', x: cx, y: cy, r: 14 * Z, vr: 1, life: 7, max: 7, col, rot: v.ph }); }
     else if (ac === 1) lines(4, cx, cy, side, -0.7 * v.ang, 1, col);
     else if (ac === 2) P({ type: 'ring', x: cx + side * 8, y: cy - 4, r: 3 * Z, vr: 6 * Z, life: 8, max: 8, col });
     else if (ac === 3) for (let i = 0; i < 3; i++) P({ type: 'spark', x: cx, y: cy, vx: side * vrnd(0, 3) * (i - 1), vy: -vrnd(2, 6), life: 9, max: 11, col });
@@ -134,3 +137,6 @@ function hrPose(f, r) {
 if (typeof lbWorld === 'function') { const base = lbWorld; lbWorld = function (f) { // (limb-boxes.js: the body boxes follow the pose the game would have shown, not the reaction on top of it)
     if (f && f.hrBase && f.hr) { const p = f.pose; f.pose = f.hrBase; try { return base.apply(this, arguments); } finally { f.pose = p; } }
     return base.apply(this, arguments); }; }
+
+// (the plain guard sparks / ring too: flash on the guard arms, not on the face)
+{ const base = sparks; sparks = function (x, y, kind) { if (kind === 'block' && HR_GUARD_LOW) { try { let best = null, bd = 1e9; for (const q of fighters) { if (q && (q.state === 'guard' || q.state === 'blockstun' || q.guardHit) && Math.abs(q.x - x) < bd) { bd = Math.abs(q.x - x); best = q; } } if (best && bd < 120) y = hrGuardY(best, 'block', y); } catch (e) {} } return base.call(this, x, y, kind); }; }

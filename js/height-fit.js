@@ -102,11 +102,26 @@ let hfLbRaw = lbHurtParts;
 
 /* The crouch is drawn LOW enough to match the cap (1.7.16, owner: 'the hurt box changed but the pose of Tetsu did not'): while a fighter crouches (crouch, crouch guard, crouched hit-stun)
    the torso leans forward (pose.t, up to HF_CROUCH_T_MAX) until the top of the drawn head is under the crouch cap, so the picture, the hurt parts and a head blow's band agree. */
-let HF_CROUCH_POSE = true, HF_CROUCH_T_MAX = 32, HF_T0 = 8, HF_DEEP = { l1u: 95, l1l: -60, l2u: -10, l2l: -80, a1u: 30, a1l: 105, a2u: 15, a2l: 95 }; // (a deep squat on the heels, then the lean)
+let HF_CROUCH_POSE = true, HF_CROUCH_T_MAX = 32, HF_T0 = 8, HF_DEEP = { l1u: 95, l1l: -60, l2u: -10, l2l: -80, a1u: 40, a1l: 120, a2u: 15, a2l: 100 }; // (a deep squat on the heels, then the lean)
 { const base = updatePose; updatePose = function (f) { base.apply(this, arguments);
     try { f.hfCrouchT = null; if (!HF_CROUCH_POSE || !f.pose || f.y > 0 || f.state === 'attack') return; const cap = hfCrouchCapOf(f) == null ? null : hfCrouchBase(f); if (cap == null) return;
       let p = { ...f.pose }; const keepP = f.pose, keepH = f.hipUp; // (the TOP of the drawn body = the highest fitted part of this pose, measured with the cap switched off)
       const top = q => { f.pose = q; f.hipUp = hipFor(q); const ps = hfLbRaw(f); let y = 0; if (ps) for (const b of ps) y = Math.max(y, b.y1); else { const z = hfZones(f); y = z ? z.top : 0; } return y; };
-      Object.assign(p, HF_DEEP); let t = Math.min(p.t || 0, HF_T0); for (; t < HF_CROUCH_T_MAX && top({ ...p, t }) > cap; t += 3); p.t = t; f.pose = keepP; f.hipUp = keepH; f.pose = p; f.hipUp = hipFor(p); f.hfCrouchT = { t, l1u: p.l1u, l1l: p.l1l, l2u: p.l2u, l2l: p.l2l, a1u: p.a1u, a1l: p.a1l, a2u: p.a2u, a2l: p.a2l }; } catch (e) {} }; }
+      Object.assign(p, HF_DEEP); if (f.state === 'guard' || f.state === 'blockstun') Object.assign(p, HF_SFG); let t = Math.min(p.t || 0, HF_T0); for (; t < HF_CROUCH_T_MAX && top({ ...p, t }) > cap; t += 3); p.t = t; f.pose = keepP; f.hipUp = keepH; f.pose = p; f.hipUp = hipFor(p); f.hfCrouchT = { t, l1u: p.l1u, l1l: p.l1l, l2u: p.l2u, l2l: p.l2l, a1u: p.a1u, a1l: p.a1l, a2u: p.a2u, a2l: p.a2l }; } catch (e) {} }; }
 // (what is DRAWN is the fighter's signature on top of f.pose, and the signature's crouch torso (t 30) would stand him up again: keep the lean)
-{ const base = sigDisplayPose; sigDisplayPose = function (f) { const r = base.apply(this, arguments); return f.hfCrouchT != null && r ? { ...r, ...f.hfCrouchT } : r; }; }
+// (Street Fighter reference, Ryu: guard = both fists up in front of the chest / chin, elbows in, the FACE stays visible above the fists. Owner: no hand across the face in any ground pose; arms only, fix only where it crosses.)
+let HF_LOW = { a1: [20, 70], a2: [8, 60] };
+const near2 = (J, q) => Math.hypot(q[0] - J.head[0], q[1] - J.head[1]) < SEG.HEAD + HF_FACE_R;
+let HF_SFG = { a1u: 55, a1l: 150, a2u: 28, a2l: 135 }, HF_SFG_STAND = true, HF_FACE = true, HF_FACE_R = 7;
+function hfFaceFix(f, r) { // (a hand or the middle of a forearm inside the head circle -> that arm goes to the guard position, below the chin)
+  try { if (!r || f.y > 0 || !SIG_GROUND[f.state]) return r; const mv = f.move; if (f.state === 'attack' && mv && f.mf > (mv.hitFrom ?? mv.startup) && f.mf <= mv.startup + mv.active) return r; // (a live blow keeps its drawn arm: picture = hit box)
+    const J = solve(r), R = SEG.HEAD + HF_FACE_R, near = (q) => Math.hypot(q[0] - J.head[0], q[1] - J.head[1]) < R; let o = null;
+    const mid = (e, h) => [(e[0] + h[0]) / 2, (e[1] + h[1]) / 2];
+    if (near(J.h1) || near(mid(J.e1, J.h1))) o = { ...(o || r), a1u: HF_SFG.a1u, a1l: HF_SFG.a1l, za1: 0 };
+    if (near(J.h2) || near(mid(J.e2, J.h2))) o = { ...(o || r), a2u: HF_SFG.a2u, a2l: HF_SFG.a2l, za2: 0 };
+    if (o) { const K = solve(o); // (a hunched body keeps its head next to the guard arm: lower that arm step by step, never more than the hang position)
+      for (const [k, h, e, lo] of [[1, K.h1, K.e1, HF_LOW.a1], [2, K.h2, K.e2, HF_LOW.a2]]) { if (!(near2(K, h) || near2(K, mid(e, h)))) continue; o = { ...o, ['a' + k + 'u']: lo[0], ['a' + k + 'l']: lo[1] }; } }
+    return o || r; } catch (e) { return r; } }
+{ const base = sigDisplayPose; sigDisplayPose = function (f) { const r = base.apply(this, arguments); if (f.hfCrouchT != null && r) return { ...r, ...f.hfCrouchT };
+    if (HF_SFG_STAND && r && f.y <= 0 && (f.state === 'guard' || f.state === 'blockstun')) return { ...r, ...HF_SFG };
+    return HF_FACE ? hfFaceFix(f, r) : r; }; }
