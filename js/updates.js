@@ -4,6 +4,9 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.18', date: '2026-12-17', notes: [
+      '無敵中の灰色の表示をなくした（動きがカクつかないように）。',
+    ] },
   { v: '1.7.17', date: '2026-12-17', notes: [
     '対戦中のポップアップ文字（カウンター！など）をすべてなくした。',
       'ライラの攻撃は杖を振らず、高く掲げて魔法を出す見た目にした。',
