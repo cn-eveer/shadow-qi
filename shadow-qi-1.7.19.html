@@ -17584,7 +17584,7 @@ function nfAir(f, o, dist, fwd, out) {
 // His body is a normal fighter's body: every blow is the SPEAR (a thrust, never a swing); a friend's blow is one of his own moves that shows the friend arriving and
 // striking where the move's box is. Friends are drawn (tamer-draw.js); nothing here touches another fighter.
 CHARS.tamer = {
-  name: 'URU', title: 'Beast Tamer', nameJa: 'ウル', titleJa: '獣使いの少年', dmgMul: 1, scale: 0.84, walk: 3.0, back: 2.4, jumpX: 3.8, jumpV: 18, jugDmg: 1,
+  name: 'URU', title: 'Beast Tamer', nameJa: 'ウル', titleJa: '獣使いの少年', dmgMul: 1, scale: 0.84, walk: 3.0, back: 2.4, jumpX: 3.8, jumpV: 19.4, jugDmg: 1,
   pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.66, auraCol: '120,200,240', fxCol: '150,215,245',
   sp: {}, spBF: {}, sup: null,
   colors: { fur: '#6b4a32', furB: '#4a3222', cloth: '#d9c8a0', skin: '#c98b5e', hair: '#1c1410', paint: '#d9533a', ice: '#8fc8e8', bone: '#efe6cf', stone: '#8d8a82', shaft: '#6a4a2a', shoe: '#3a281a' },
@@ -18547,7 +18547,7 @@ function urFriendStage(f) { // → { kind, k: 0..1+ (arriving → striking → l
 }
 /* 1.7.19 (owner): Uru fights on foot. He rides Don only during Don's moves (and through a super); every animal is off screen until its move calls it, appears from behind him on the
    start frame, stays through the recovery, then goes back behind him and is gone. 0..1 = how far Don is under him. */
-const UR_FOOT = true, UR_CF = new Set(['urEagle', 'urLow', 'urBackThrust']), UR_CF_F = 6, UR_DON_KINDS = new Set(['mammoth', 'mammothGuard', 'mammothTackle', 'all', 'herd']);
+const UR_JUMP_CARRY = true, UR_FOOT = true, UR_CF = new Set(['urEagle', 'urLow', 'urBackThrust']), UR_CF_F = 6, UR_DON_KINDS = new Set(['mammoth', 'mammothGuard', 'mammothTackle', 'all', 'herd']);
 function urMoveTot(mv) { return Math.max(12, (mv.startup || 0) + (mv.active || 0) + (mv.recovery || 0)); }
 /* 1.7.19 follow-up (owner): the animals move at Kuro's dash speed (14 px/F) and reach the strike on the first active frame; they fade out over 18F (the last 8 of the move + 10 after it) */
 const UR_SLOW = true, UR_V = 14 / 0.84, UR_LINGER = 10, UR_FADE = 18;
@@ -18644,6 +18644,7 @@ function urFriends(f, J, c, Jh, hang) { // Garu in front of Don's forefeet, Sora
     else if (UR_FOOT && S.id === 'urEagle' && k < 1) { const ga = ctx.globalAlpha; for (let gI = 3; gI >= 0; gI--) { const p = urOrbitAt(f, Math.max(0, k - gI * 0.05), fl); ctx.globalAlpha = ga * (gI ? 0.32 - gI * 0.08 : 1); urEagle(c, p.x, p.y, p.st, 0, 1, false, p.dir); } ctx.globalAlpha = ga; }   // (1.7.19: Sora circles around Uru, climbs high, then dives)
     else { const q = ease(k), x = -120 + q * (urEagleX(f) + 120), y = fl + 300 - q * 190 + (d > 0 ? Math.min(50, d * 5) : 0); urEagle(c, x, y, Math.min(1, q), 0); } ctx.restore(); }  // the strike: a long diagonal dive from behind
   else if (Jh && hang > 0.25 && !air) { const rd = 54 + hang * UR_HANG_PX, hy = Jh.head[1] + rd, ph = globalT * 0.5, by = hy + 62 + Math.sin(ph) * 3; seg([-2, by - 10], [Jh.sh[0] - 7, Jh.sh[1] + rd + 6], 2.6, '#e8a82a'); seg([4, by - 10], [Jh.sh[0] + 7, Jh.sh[1] + rd + 6], 2.6, '#e8a82a'); urEagle(c, 16, by + 6, 1, ph, 1.75); }   // Don attacks: Sora lifts Uru into the air and holds him by the shoulders
+  else if (UR_FOOT && !herd && UR_JUMP_CARRY && S.kind === 'jump' && f.state === 'jump' && !lying) { const jt = f.urJT || 0, ap = Math.min(1, jt / 4) * (f.vy < 0 && f.y < 50 ? Math.max(0, f.y / 50) : 1); if (ap > 0.01) { const hy = J.head ? J.head[1] : 90, ph = globalT * 0.5, by = hy + 82 + Math.sin(ph) * 4, ex = 16 - 90 * (1 - ap), ey = by + 6 + 70 * (1 - ap); ctx.save(); ctx.globalAlpha *= ap; if (ap > 0.6) { seg([-2, by - 10], [J.sh[0] - 7, J.sh[1] + 6], 2.6, '#e8a82a'); seg([4, by - 10], [J.sh[0] + 7, J.sh[1] + 6], 2.6, '#e8a82a'); } urEagle(c, ex, ey, 1, ph * 1.6, 1.75); ctx.restore(); } }   // (1.7.19: a jump = Sora swoops in, takes him by the shoulders and carries him up; lets go just before he lands)
   else if (UR_FOOT && !herd) { }   // (on foot: no Sora unless a move calls him)
   else if ((air || lying) && !urDis(f, J)) { const hy = J.head ? J.head[1] : 90, ph = globalT * 0.5, by = Math.max(hy + 40, Math.min(hy + 82 + Math.sin(ph) * 4, (GROUND - 56 - f.y - 47) / 0.84 + 30)); seg([-2, by - 10], [J.sh[0] - 7, J.sh[1] + 6], 2.6, '#e8a82a'); seg([4, by - 10], [J.sh[0] + 7, J.sh[1] + 6], 2.6, '#e8a82a'); urEagle(c, 16 * carryP, by + 6 * carryP, 0.3 + 0.7 * carryP, ph, 1.5 + 0.25 * carryP); }
   else { const dd = urDis(f, J), mo = dd ? urMountOff(f) : 0, ot = globalT * (herd ? 0.07 : 0.03), hy = dd ? -((f.hipUp || UR_HIP) + f.y / 0.84) + 190 : (J.head ? J.head[1] : 90) + 54 + 52; urEagle(c, mo + 30 + Math.sin(ot) * 100, hy + Math.sin(globalT * 0.07) * 12 + (herd ? 14 : 0), herd ? 0.1 : 0, 0, herd ? 1.4 : 1.1, false, Math.cos(ot) >= 0 ? 1 : -1); }   // Sora circles over the pair, always on the wing
@@ -26850,6 +26851,8 @@ function urSzPos(a, sz, d) { const dd = a.mf - sz.t0, dir = a.facing || 1, e = x
   else sz.done = true;
   return r; }; }
 { const base = drawFighter; drawFighter = function (f) { if (f && f.key === 'tamer') UR_ROOT_M = ctx.getTransform(); return base.apply(this, arguments); }; }
+/* 1.7.19 (owner: 'when Uru jumps the bird takes him up, a bit higher'): frames since the jump started, for Sora's swoop-in (tamer-draw.js UR_JUMP_CARRY); the height is jumpV 19.4 in tamer-data.js */
+{ const base = update; update = function (f) { const r = base.apply(this, arguments); if (f && f.key === 'tamer') f.urJT = f.state === 'jump' ? (f.urJT || 0) + 1 : 0; return r; }; }
 
 </script>
     <script>
@@ -27892,6 +27895,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '技ごとに動きと構えを変えた。動物は技のあと少し長く残ってから消える。ガルの体が途中で薄くならない。',
       '←←+J 鼻つかみ：ドンが鼻で巻き取って高く持ち上げ、投げ飛ばす。',
       '動物は攻撃のあと、来たときと同じ速さでウルの後ろへ戻っていく。',
+      'ジャンプするとソラが肩をつかんで運び上げ、少し高く跳べる。',
       '1.7.16の特別ルール（下段はダメージだけ、空中攻撃でバウンド）をなくした。',
     ] },
     { g: '全体', items: [

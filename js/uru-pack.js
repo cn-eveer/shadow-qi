@@ -54,3 +54,5 @@ function urSzPos(a, sz, d) { const dd = a.mf - sz.t0, dir = a.facing || 1, e = x
   else sz.done = true;
   return r; }; }
 { const base = drawFighter; drawFighter = function (f) { if (f && f.key === 'tamer') UR_ROOT_M = ctx.getTransform(); return base.apply(this, arguments); }; }
+/* 1.7.19 (owner: 'when Uru jumps the bird takes him up, a bit higher'): frames since the jump started, for Sora's swoop-in (tamer-draw.js UR_JUMP_CARRY); the height is jumpV 19.4 in tamer-data.js */
+{ const base = update; update = function (f) { const r = base.apply(this, arguments); if (f && f.key === 'tamer') f.urJT = f.state === 'jump' ? (f.urJT || 0) + 1 : 0; return r; }; }

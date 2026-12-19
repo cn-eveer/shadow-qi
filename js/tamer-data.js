@@ -4,7 +4,7 @@
 // His body is a normal fighter's body: every blow is the SPEAR (a thrust, never a swing); a friend's blow is one of his own moves that shows the friend arriving and
 // striking where the move's box is. Friends are drawn (tamer-draw.js); nothing here touches another fighter.
 CHARS.tamer = {
-  name: 'URU', title: 'Beast Tamer', nameJa: 'ウル', titleJa: '獣使いの少年', dmgMul: 1, scale: 0.84, walk: 3.0, back: 2.4, jumpX: 3.8, jumpV: 18, jugDmg: 1,
+  name: 'URU', title: 'Beast Tamer', nameJa: 'ウル', titleJa: '獣使いの少年', dmgMul: 1, scale: 0.84, walk: 3.0, back: 2.4, jumpX: 3.8, jumpV: 19.4, jugDmg: 1,
   pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.66, auraCol: '120,200,240', fxCol: '150,215,245',
   sp: {}, spBF: {}, sup: null,
   colors: { fur: '#6b4a32', furB: '#4a3222', cloth: '#d9c8a0', skin: '#c98b5e', hair: '#1c1410', paint: '#d9533a', ice: '#8fc8e8', bone: '#efe6cf', stone: '#8d8a82', shaft: '#6a4a2a', shoe: '#3a281a' },
