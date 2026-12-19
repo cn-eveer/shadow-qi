@@ -5053,8 +5053,8 @@ function specialMoveBase(id) {
     case 'shoulder': return { id, label: 'Shoulder Charge', pre: 6, startup: 12, active: 8, recovery: 22, wind: 'crouch', pose: 'shoulder', selfMove: true, speedFx: true, bodyHurt: true,
       hitFrom: 3, // (the shoulder is dangerous from the moment he starts charging, not only at the end of it)
       hitbox: [10,105,40,120], dmg: 70, stun: 20, bstun: 12, push: 3, kd: true, kdVx: 10, kdVy: 6, type: 'mid', hitstop: 12, gdrain: 14, // (reach extended well past his own hurtbox's leading edge during the charge — it shouldn't be possible for him to be more exposed than his own shoulder is threatening)
-      onFrame(f, o, mf) { if (true) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * Math.min(TETSU_RUN, Math.abs(o.x - f.x) - 52); f.mf = mf - 1; return; } // (1.7.14: the charge is faster from far away so the shoulder lands by about frame 29 from 300 px instead of 34; the 180 px travel cap and the close-range timing are unchanged)
- f.vx *= 0.6; return; } if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (1.7.11: stance first, then the charge runs in the active frames — the clock waits until it reaches them) // (charges in from about a third of the screen)
+      onFrame(f, o, mf) { if (true) { const P = f.move.startup; if (mf < P) { f.vx = 0; return; } if (mf === P && !f.hitConnected && (f.move.fl || 0) < 40 && Math.abs(o.x - f.x) > 52 && !(typeof cd2Spent === 'function' && cd2Spent(f))) { f.move.fl = (f.move.fl || 0) + 1; f.vx = f.facing * Math.min(TETSU_RUN, Math.abs(o.x - f.x) - 52); f.mf = mf - 1; return; } // (1.7.14: the charge is faster from far away so the shoulder lands by about frame 29 from 300 px instead of 34; the 180 px travel cap and the close-range timing are unchanged)
+ f.vx *= 0.6; return; } if (mf > 3 && mf <= f.move.startup + f.move.active && !f.hitConnected && Math.abs(o.x - f.x) > 52 && !(typeof cd2Spent === 'function' && cd2Spent(f))) f.vx = f.facing * 10; else f.vx *= 0.6; } }; // (1.7.11: stance first, then the charge runs in the active frames — the clock waits until it reaches them) // (charges in from about a third of the screen)
     case 'qiOrb': return { id, label: 'Qi Orb', pre: 12, startup: 14, active: 2, recovery: 18, wind: 'blastW', pose: 'blast', proj: 'orb', limit: 1, aura: true,
       onFrame(f, o, mf) { if (mf === 14) spawnQiOrb(f); } };
     case 'qiParry': return { id, label: 'Qi Parry', startup: 7, active: 22, recovery: 20, wind: 'charge', pose: 'parryStance', parry: true, aura: true, fx: 'ward',
@@ -27792,6 +27792,45 @@ function cdApplies(f, o) {
 </script>
     <script>
 'use strict';
+/* ================= Close-range dashes, part 2 (1.7.19, owner: 'yes fix them all') =================
+   The first rule (close-dash.js) only stopped a step while the bodies were inside 46 px, but most fighters' body boxes already touch
+   at about 100 px (their limb-based body, specMin), so these moves still ran 13-56 px forward from point-blank range.
+   For the moves in CD2_IDS: at the move's first frame the room in front is measured (gap minus the touching distance of the two bodies);
+   the user never travels further forward than that room until the blow has connected. Touching = no forward movement at all; a little
+   further away = only the step that fits. Air arcs, vanishes and blinks are capped the same way (the x only; heights stay).
+   CD2_ON = false switches it off. */
+let CD2_ON = true;
+const CD2_SLACK = 4, CD2_IDS = { brawler: ['meteorFist', 'shoulder', 'stomp'], ninja: ['teleKick'], staff: ['cloudLeap'], psychic: ['forceWave'],
+  alchemist: ['alElbow', 'alBedrock'], tamer: ['urDrop'] };
+function cd2Touch(f, o) { // the gap at which the two bodies touch, as the push-apart rule sees it
+  const sd = Math.sign(o.x - f.x) || f.facing || 1;
+  try { if (typeof specPair === 'function' && specPair(f, o)) return sd > 0 ? specMin(f, o, 1) : specMin(o, f, 1); } catch (e) { }
+  return pushMin(f, o);
+}
+{ const base = update; update = function (f, o) {
+  const r = base.apply(this, arguments);
+  if (!CD2_ON || !f || !o || f.state !== 'attack' || !f.move) return r;
+  const mv = f.move, ids = CD2_IDS[f.key];
+  if (!ids || !ids.includes(mv.id) || mv.super) return r;
+  if (mv.cd2 == null) { // first frame we see: the room in front (measured before this frame's own step is counted)
+    const x0 = f.cd2PrevX != null ? f.cd2PrevX : f.x, dir = Math.sign(o.x - x0) || f.facing || 1;
+    const lying = ['knock', 'down', 'getup', 'roll', 'broll', 'ko', 'caught'].includes(o.state) || o.y > 8;
+    mv.cd2 = lying ? { off: true } : { x0, dir, room: Math.max(0, Math.abs(o.x - x0) - (f.cd2Touch0 != null ? f.cd2Touch0 : cd2Touch(f, o)) + CD2_SLACK) };
+  }
+  const c = mv.cd2;
+  if (mv.id === 'teleKick') { if (!c.off && mv.tD != null && !mv.cd2tD) { mv.tD = Math.min(mv.tD, c.room); mv.cd2tD = true; }
+    return r; } // 
+  if (!c.off && !f.hitConnected && !f.lastResult) {
+    const fw = (f.x - c.x0) * c.dir;
+    if (fw > c.room) { f.x = c.x0 + c.dir * c.room; if (f.vx * c.dir > 0) f.vx = 0; }
+  }
+  return r; }; }
+{ const base = startMove; startMove = function (f) { if (f) { f.cd2PrevX = f.x; try { const o = other(f); f.cd2Touch0 = o ? cd2Touch(f, o) : null; } catch (e) { f.cd2Touch0 = null; } } return base.apply(this, arguments); }; } // (the bodies' touching gap BEFORE the move's pose changes it: an attack pose shrinks the limb body)
+function cd2Spent(f) { const c = f && f.move && f.move.cd2; return !!(CD2_ON && c && !c.off && (f.x - c.x0) * c.dir >= c.room - 0.5); } // (the room in front is used up: a charge that waits to reach them stops waiting)
+
+</script>
+    <script>
+'use strict';
 // Move list: Miles, in English and then Japanese (shown in the ⚙ Settings drawer and used for the training move card).
 // Built from the move table in js/miles-data.js (loaded before this file): names, heights, startup (発生), recovery, guard and hit advantage.
 (() => {
@@ -27900,6 +27939,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     ] },
     { g: '全体', items: [
       '相手がすぐ目の前にいるときは、跳びかかり技がジャンプせずにすぐ出る（技全体も短くなる）：カッパ→→K、田中→→I・→→K、アルドリック→→Kなど。',
+      '体が触れるほど近いときは前に出ない（離れているぶんだけ進む）：テツ→→U・→→K・←←J、メイ←←I、ライラ→→K（目の前でも当たる）、ホーエン←←I・←←K、ウル←←K、クロ→→Kの踏み込み。',
     ] },
     { g: 'ライラ', items: [
       '←←+U 重力の井戸：近くに井戸を出し、相手を長く引き寄せて留める（ダメージなし）。',
