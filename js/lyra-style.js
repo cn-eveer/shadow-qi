@@ -308,7 +308,8 @@ const LY_SHARD_END = 325; // px from her where the shard ends: its farthest hit 
 // J: a standing rune seal. Someone on the floor can't walk or dash through it; when they reach it, crystals burst up out of the ground under them (60, launches, can't be guarded)
 // and the seal is spent. A jump goes over it.
 // K: a circle high in the air (about the top of a jump). Someone who jumps up into it has a crystal fall on them from above (60, knocks them down, can't be guarded) and it is spent.
-const LY_TRAP = { g: { r: 46 * LY_BOX, y: 0 }, f: { r: 46 * LY_BOX, y: 0 }, a: { r: 105, y: 205 } }, LY_TRAP_FORM = 12, LY_TRAP_LIFE = 312;
+const LY_TRAP_GROW = 20; // (the seal's reach: +20 px like every melee hit box)
+const LY_TRAP = { g: { r: 46 * LY_BOX + LY_TRAP_GROW, y: 0 }, f: { r: 46 * LY_BOX + LY_TRAP_GROW, y: 0 }, a: { r: 105, y: 205 } }, LY_TRAP_FORM = 12, LY_TRAP_LIFE = 312;
 function lyTrapMove(id) { const G = id === 'lyraGroundTrap', k = G ? 'g' : 'f'; // ← ← + J: a rune seal close in front of her; ← ← + K: the same seal, far out — both quick to set
   return { id, label: G ? 'Rune Seal' : 'Far Rune Seal', startup: G ? 12 : 14, active: 2, recovery: 22, wind: G ? 'lyPlantW' : 'lySummonW', pose: G ? 'lyTrapG' : 'lyTrapA', selfMove: true, noGuardLag: true, hitbox: null, dmg: 0,
     onFrame(f, o, mf) { if (mf === 2) { f.lyTrap = {}; /* (one seal at a time: setting a new one removes the other) */ const d = (G ? 130 : LY_FAR * LY_SHRINK) + 46 * (1 - LY_BOX); /* (the seal is 60% smaller; its far edge stays where it was) */ /* (the far seal always lands where K lands: fixed, whatever the gap) */ f.lyTrap[k] = { x: clamp(f.x + f.facing * d, WALL_L + 30, WALL_R - 30), t: 0 }; sfx('charge'); }
@@ -342,7 +343,7 @@ function lyDrawTraps(f) { const t = globalT;
   if (f.lyTrap) for (const k of Object.keys(f.lyTrap)) { const T = f.lyTrap[k], R = LY_TRAP[k].r, form = Math.min(1, T.t / LY_TRAP_FORM), fade = Math.min(1, (LY_TRAP_LIFE - T.t) / 30) * (T.t >= LY_TRAP_FORM ? 1 : 0.6), cx = T.x;
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 2;
     if (k === 'g' || k === 'f') { // an upright seal standing on the floor, with crystals at its foot
-      const cy = GROUND - 62, ry = 62 * form, rx = 24; const g = ctx.createRadialGradient(cx, cy, 3, cx, cy, ry); g.addColorStop(0, `rgba(190,150,255,${0.1 * fade})`); g.addColorStop(1, `rgba(225,190,255,${0.32 * fade})`);
+      const cy = GROUND - 62, ry = 62 * form, rx = R; const g = ctx.createRadialGradient(cx, cy, 3, cx, cy, ry); g.addColorStop(0, `rgba(190,150,255,${0.1 * fade})`); g.addColorStop(1, `rgba(225,190,255,${0.32 * fade})`);
       ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = `rgba(230,200,255,${0.9 * fade})`;
       for (const m of [1, 0.66, 0.33]) { ctx.beginPath(); ctx.ellipse(cx, cy, rx * m, ry * m, 0, 0, Math.PI * 2); ctx.stroke(); }
       for (let i = 0; i < 6; i++) { const an = t * 0.03 + i * Math.PI / 3; ctx.fillStyle = `rgba(240,220,255,${0.8 * fade})`; ctx.fillRect(cx + Math.cos(an) * rx * 0.6 - 2, cy + Math.sin(an) * ry * 0.7 - 2, 4, 4); }
