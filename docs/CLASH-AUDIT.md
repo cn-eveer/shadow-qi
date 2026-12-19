@@ -4,7 +4,7 @@ Every ground technique of every fighter (→ → / ← ← + U/I/J/K, 8 per figh
 
 - **win** = this technique hit first, **lose** = the other hit first, **trade** = both on the same frame, **clash** = 相殺 (dash clash: both held dashes stop and are shoved apart), **none** = nobody was hit (parries, stances, traps, power-ups, gravity wells, whiffs). win % is out of the 104 opposing techniques.
 - Totals: first hit by one side 7,829 (72 %, split 3,927 / 3,902 between the two sides), trade 258 (2 %), clash 585 (5 %), none 2,144 (20 %).
-- Side check: 61 match-ups give a different result when the fighters swap sides; 16 of them are won by whoever is player 1 from both sides (grabs, counters, armor landing on the same frame as the other blow: player 1's hit is processed first and cancels player 2's move instead of trading). Not changed.
+- Side check: 61 match-ups give a different result when the fighters swap sides; 16 of them are won by whoever is player 1 from both sides (grabs, counters, armor landing on the same frame as the other blow: player 1's hit is processed first and cancels player 2's move instead of trading). **Update (1.7.19 follow-up):** re-measured on the current build, the real same-frame player-1 wins were 6 strike-vs-grab pairs (all vs Uru's Don: Trunk Seize); a strike now beats a grab on the same frame from either side (`STRIKE_FIRST`, `js/particles-rounds.js`). The counters win from both sides by design; the rest differ by a frame or more (update order), not by the hit check.
 - Hohen's golem techniques score ~1 win because the probe does not put the golem in front of him first.
 - Probe: `clash_t.js` in the session scratchpad (`__A__` = fighter key, `__G__` = gap), summary `clsum.js`.
 
