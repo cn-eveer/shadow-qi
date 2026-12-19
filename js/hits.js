@@ -54,6 +54,7 @@ function lyraParts(f, mv, o) {
   if (LY_BOX !== 1) for (const b of out) { // 1.7.14 (owner: every Lyra hit box 60% smaller, range kept): the far edge stays where it was (owner: keep the farthest hit), the box shrinks toward her; ground boxes keep their floor, the others shrink around their middle
     const w = (b.x1 - b.x0) * LY_BOX; if (mv.lyNear) { const m = (b.x0 + b.x1) / 2; b.x0 = m - w / 2; b.x1 = m + w / 2; } else if (d > 0) b.x0 = b.x1 - w; else b.x1 = b.x0 + w; // (U, J, ↓J: the box is the circle itself, centred on it)
         const h = (b.y1 - b.y0) * LY_BOX; if (b.y0 > 0) { const m = (b.y0 + b.y1) / 2; b.y0 = m - h / 2; b.y1 = m + h / 2; } else b.y1 = h; }
+  if (mv.giantFist && mv.gfSweep && mv.gfPrevGx != null && out.length) { const g = out[mv.psyFist ? 1 : 0], p = at(mv.gfPrevGx, mv.giantFist[1])[0]; if (g) out.push({ x0: Math.min(p, g.x0), x1: Math.max(p, g.x1), y0: g.y0, y1: g.y1 }); } // (1.7.19: Spirit Fist from up close: the stretch the fist flew through since the last frame hits too)
   for (const b of out) { if (b.x1 > WALL_R) { const dx = b.x1 - WALL_R; b.x0 -= dx; b.x1 = WALL_R; } if (b.x0 < WALL_L) { const dx = WALL_L - b.x0; b.x1 += dx; b.x0 = WALL_L; } } // (a spell cast at someone against the wall stays inside the stage: its box is pushed back in, still on them)
   return out.length ? out : null;
 }
@@ -475,13 +476,15 @@ function heightTag(h, hb, d) {
   const c = heightClass(h, hb), s = d.ch.scale;
   return c !== 'mid' || !hb ? c : hb.y0 >= 95 * s || hb.y1 > 135 * s ? 'high' : 'mid'; // (a crouching fighter is 95 tall, a standing one 135: a blow over the standing head is a high, whatever it reaches down to)
 }
-let UR_LOW = true, UR_AIR_BOUNCE = true; let DUCK_BY_LABEL = false, TC_FIX = true; // (1.7.16, owner: 'the hit box overrides the label'): a high is ducked only where its box really passes over the crouching body, not because of its name
+let UR_LOW = false, UR_AIR_BOUNCE = false; let DUCK_BY_LABEL = false, TC_FIX = true; // (1.7.16, owner: 'the hit box overrides the label'): a high is ducked only where its box really passes over the crouching body, not because of its name
 const ducksUnder = (d, h, hb) => d.y <= 0 && !h.grab && (d.state === 'crouch' || (!!d.inp && !!d.inp.down && ['stand', 'guard', 'blockstun', 'recover', 'hitstun'].includes(d.state))) && heightTag(h, hb, d) === 'high'; // a crouching fighter is under a high: it misses
 function showHeight(d, side, hb, h, miss) {
   if (!game.training || game.demo || !game.heights || !hb || d.state === 'knock' || d.state === 'down') return; // (not on a juggle or someone lying down)
   const t = HEIGHT_TAGS[heightTag(h, hb, d)], s = d.ch.scale;
   for (const q of parts) if (q.type === 'htag' && q.who === d) q.life = 0; // (one at a time)
-  parts.push({ type: 'htag', who: d, side, x: d.x + side * 34 * s, y: GROUND - clamp((Math.max(hb.y0, 0) + Math.min(hb.y1, d.y + 135 * s)) / 2, 14, 210), vx: 0, vy: -0.25, life: 70, max: 70,
+  let ty = clamp((Math.max(hb.y0, 0) + Math.min(hb.y1, d.y + 135 * s)) / 2, 14, 210);
+  { const am = typeof other === 'function' && other(d) && other(d).move; if (am && am.giantFist && am.gfSweep) ty = clamp(hb.y1 + 34, 14, 260); } // (1.7.19: Spirit Fist from up close: the tag goes above the fist, not over it)
+  parts.push({ type: 'htag', who: d, side, x: d.x + side * 34 * s, y: GROUND - ty, vx: 0, vy: -0.25, life: 70, max: 70,
     text: L(t[0], t[1]) + (miss ? L(' (miss)', '（空振り）') : ''), col: t[2] });
 }
 // MP: landing a blow fills it most per hit, taking one a little less, getting one guarded only a little; guarding fills it steadily;

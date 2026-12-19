@@ -261,7 +261,7 @@ function kuroSeqFrame(f, o, mf, mv) {
       if (!comes) { if (d.air === 'drop' || d.air === 'swoop') f.y = Math.max(0, f.y + 0.5); else if (d.air === 'flip' || d.air === 'whirl') { f.y += 1.2; } else if (d.air !== 'float' && d.air !== 'stay') f.y = Math.max(0, f.y - 1); } }
   } else { // the hits
     if (holdLeap && !f.hitConnected && mf === S0 - 1) { // the stance is over: the leap runs now (the clock waits), and it hits when it reaches them
-      const N = mv.kLeapN != null ? mv.kLeapN : (mv.kLeapN = Math.min(clamp(Math.ceil(remD() / leapSp), 12, 40), S0 < 25 ? Math.max(8, 25 - (S0 - 1)) : 40)), t = mv.kLeapT = (mv.kLeapT || 0) + 1;
+      const N = mv.kLeapN != null ? mv.kLeapN : (mv.kLeapN = (typeof CD_ON !== 'undefined' && CD_ON && o.y <= 8 && !['knock', 'down', 'stunned'].includes(o.state) && remD() <= CD_LEAP_NONE) ? Math.max(0, CD_SU_MIN - S0) /* (1.7.19 close-dash: already there, no leap; only a hop in place up to the 16F technique start-up) */ : (typeof CD_ON !== 'undefined' && CD_ON && o.y <= 8 && !['knock', 'down', 'stunned'].includes(o.state) && remD() < 12 * leapSp) ? Math.max(6, CD_SU_MIN - S0, Math.ceil(remD() / leapSp)) /* (a short way takes only its own frames) */ : Math.min(clamp(Math.ceil(remD() / leapSp), 12, 40), S0 < 25 ? Math.max(8, 25 - (S0 - 1)) : 40)), t = mv.kLeapT = (mv.kLeapT || 0) + 1;
       if (t === 1) sfx('rise');
       if (t <= N) { step(Math.min(remD(), Math.max(leapSp, remD() / Math.max(1, N - t + 1)))); f.y = 150 * Math.sin(Math.PI * t / N); f.mf = mf - 1; } else f.y = 0;
     }

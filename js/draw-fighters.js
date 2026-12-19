@@ -198,9 +198,16 @@ function drawPsyFist(x, y, sc, dir, alpha, ang = 0) {
   ctx.restore();
 }
 // → → + K: a giant spirit fist of light (ang: 0 punches forward, negative angles upward)
-function drawGiantFist(x, y, sc, dir, alpha, ang = 0) {
+function drawGiantFistTop(f) { const mv = f.move, t = f.mf - mv.startup; if (t < 1 || t > mv.active + 4) return; const s = f.ch.scale, fade = t > mv.active ? 1 - (t - mv.active) / 5 : 1, [gx, gy, sc, ang] = mv.giantFist;
+  drawGiantFist(lyWallX(f.x + f.facing * gx * s), GROUND - f.y - gy * s, sc * (0.85 + 0.15 * Math.min(1, t / 3)), f.facing, fade, ang || 0, true); }
+function drawGiantFist(x, y, sc, dir, alpha, ang = 0, solid = false) {
   if (alpha <= 0) return;
   ctx.save(); ctx.translate(x, y); ctx.scale(dir * sc, sc); ctx.rotate(ang * Math.PI / 2);
+  if (solid) { // (1.7.19: up close the fist sits on the opponent's body, where the additive glow washes out: a solid violet fist with a dark rim under it)
+    ctx.fillStyle = `rgba(150,110,235,${0.85 * alpha})`; ctx.strokeStyle = `rgba(60,30,120,${0.95 * alpha})`; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(-34, -14); ctx.lineTo(-34, 14); ctx.lineTo(2, 20); ctx.quadraticCurveTo(26, 22, 28, 0); ctx.quadraticCurveTo(26, -22, 2, -20); ctx.closePath(); ctx.stroke(); ctx.fill();
+    for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(20, -15 + k * 10, 6, 0, Math.PI * 2); ctx.stroke(); ctx.fill(); }
+    ctx.fillRect(-56, -10, 22, 20); ctx.strokeRect(-56, -10, 22, 20); ctx.restore(); return; }
   ctx.globalCompositeOperation = 'lighter';
   const g = ctx.createRadialGradient(0, 0, 4, 0, 0, 56); g.addColorStop(0, `rgba(235,215,255,${0.55 * alpha})`); g.addColorStop(1, 'rgba(170,130,255,0)');
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 56, 0, Math.PI * 2); ctx.fill();

@@ -14,7 +14,7 @@ const ARMOR_TABLE = { // key: { label: [first armored frame, hits absorbed] }  (
   salary: { 'Paper Cut Dash': [6, 1] },
   kagu: { 'Third Form: Layered Flames': [6, 1] },
   mirai: { 'Jet Knuckle': [6, 1], 'Jet Charge': [4, 1] },
-  tamer: { 'Don: Mammoth Charge': [6, 1] },
+  tamer: { 'Don: Stampede Carry': [6, 1] },
   alchemist: { 'Elbow Drive': [6, 1] },
   kappa: { 'Pounce': [4, 1] }, // (→ → + K: owner asked for it although it is a 中段 — see ARMOR_KEEP)
 };

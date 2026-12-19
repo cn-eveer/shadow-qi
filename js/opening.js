@@ -596,6 +596,7 @@ function renderCore() {
   } finally { untweenFighters(held); }
   drawFlood(); // the Great Flood's water, over their feet
   drawProjs(projs.filter(p => !behind(p.type)));
+  for (const f of fighters) { const mv = f.move; if (f.state === 'attack' && mv && mv.giantFist && mv.gfSweep && typeof drawGiantFistTop === 'function') drawGiantFistTop(f); } // (1.7.19: Spirit Fist from up close: the fist on top of both bodies)
   drawParts();
   if (game.training && game.showHitboxes) drawHitboxDebug();
   ctx.restore();

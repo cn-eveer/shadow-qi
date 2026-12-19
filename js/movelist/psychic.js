@@ -27,8 +27,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Falling Star<span class="tg ovh">Mid</span><small>A mid. A giant fist of light forms above them and falls, bouncing them back toward her. In a combo it becomes a blazing star meteor out of a magic circle that slams them into the floor, and they bounce up again.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Psychic Lift<small>A glowing ring under their feet, then a column of light that lifts them and draws them toward her. No step forward: the ring opens at a fixed spot in front of her, as far out as K reaches (about 400px at the far edge). They can see it coming.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Spirit Fist<span class="tg aa">Anti-air</span><span class="tg arm">Armor</span><small>A giant fist of light punches far out in front of her (about a third of the stage), three hits that send them flying. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Orb Burst<small>With the Gravity Field on, her three orbs each fire a ray at them; without it, one ray from the staff tip. The rays reach no further than K (about 400px, hit box included).</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Triple Ray<small>Three rays at once from her hands, reaching almost half the stage; the third leaves them stunned.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Gravity Well<small>v1.7.19. No damage: a well opens on the floor 150 px in front of her (radius 150) on frame 16 and pulls them to its centre for 75 frames. They can still guard, attack and jump (a jump is dragged down), but cannot walk or dash out. One well at a time; it stays after she recovers (free on frame 38).</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Far Gravity Well<small>v1.7.19. No damage: a smaller well (radius 110) 320 px away, on frame 18, pulling harder but only for 25 frames. Free on frame 38.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Ground Burst<small>She barely moves, only raises her hand, and the ground bursts open under them in a column of light up to head height: a high (crouching ducks under it), three hits. It bursts at a fixed spot in front of her, as far as I reaches (about 380px at the far edge) — no homing.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Glyph Trip<small>A glyph opens at a fixed spot in front of her, as far as K reaches (about 400px at the far edge): a low that launches them for a juggle. Even guarded, it pops them up off the ground.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Gravity Field (power-up)<small>1 bar. A long gathering — 56 frames, not invincible, a hit cancels it — the staff goes up and whirls, and a field of gravity spreads about 330 px around her for 10 seconds: whoever is inside it walks, dashes and jumps at about half speed, and all her attacks do 1.25× health damage (not more guard-meter damage) — and three orbs orbit her for as long as it lasts: each attack that lands or is guarded is joined by a ray from them, and her Orb Burst fires them all.</small></td><td class="cmd">Punch + Kick</td></tr>
@@ -46,10 +46,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>1. Glyph Trip<small>One juggle: ↓ + K, U, U, K. Two juggles: ↓ + K, U, → → + J (Levitate lifts them again), U, U, K.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>2. Psychic Lift<small>From K's distance. One juggle: → → + J, U, U, K. Two juggles: → → + J, U, I (Crystal Meteor lifts them again), K.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>3. Falling Star<small>One juggle: → → + I, U, U, K. Two juggles: → → + I, U, → → + I (a second star bounces them again), U, U, K.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>4. Triple Ray<small>A stun, not a lift. One juggle: ← ← + I, ↓ + K, U, U, K. Two juggles: ← ← + I, ↓ + K, U, U, I (Crystal Meteor), K.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>5. Counter Gravity Well<small>The heavy kick launches when it catches an attack starting up. One juggle: K, U, U, K. Two juggles: K, U, U, I (Crystal Meteor lifts them again), K.</small></td><td class="cmd">K</td></tr>
-          <tr><td>6. Traps<small>One juggle: ← ← + J (rune lattice), → → + J, U, U, K. Two juggles: ← ← + K (crystal net), → → + J, U, I, K.</small></td><td class="cmd">← ← + J / K</td></tr>
-          <tr><td>7. Max combo: lift, lift, bounce<small>→ → + J (Psychic Lift), U, I (Crystal Meteor), → → + I (Falling Star), K.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>4. Counter Gravity Well<small>The heavy kick launches when it catches an attack starting up. One juggle: K, U, U, K. Two juggles: K, U, U, I (Crystal Meteor lifts them again), K.</small></td><td class="cmd">K</td></tr>
+          <tr><td>5. Traps<small>One juggle: ← ← + J (rune lattice), → → + J, U, U, K. Two juggles: ← ← + K (crystal net), → → + J, U, I, K.</small></td><td class="cmd">← ← + J / K</td></tr>
+          <tr><td>6. Max combo: lift, lift, bounce<small>→ → + J (Psychic Lift), U, I (Crystal Meteor), → → + I (Falling Star), K.</small></td><td class="cmd">→ → + J</td></tr>
         </tbody>
       </table></div>
       <p class="note">U, U, K in a juggle is lifting glyph, spirit glyph and force push. While they’re launched, → → + U, → → + I, → → + J and → → + K turn into juggle versions: Shard Flurry, Falling Star, Levitate and Spirit Fist Burst. Hold ↓ with the button to use them on their own.</p>
@@ -80,8 +79,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>落ちる星<span class="tg ovh">中段</span><small>中段。相手の上に巨大な光の拳ができて落下、手前にバウンドさせる。空中コンボ中は魔法陣から燃える星の流星が降り、床に叩きつけてバウンドさせる。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>念動浮上<small>足元に光の輪、そして光の柱で持ち上げて引き寄せる。前に動かず、彼女の前の決まった位置（Kと同じ距離、遠い端で約400px）に輪が開く。見切られやすい。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>霊気の拳<span class="tg aa">対空</span><span class="tg arm">アーマー</span><small>巨大な光の拳が3回殴り、遠くへ押し出す。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>オーブ破裂<small>重力領域の間は3つのオーブがそれぞれ光線を放つ。パワーアップなしでは杖の先から1本。光線はKと同じ距離（当たり判定込みで約400px）までしか届かない。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>三連光線<small>両手から3本の光線を同時に放つ。3本目で気絶。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>重力の井戸<small>v1.7.19。ダメージなし：16F目に前方150pxの床に井戸（半径150）が開き、75Fの間相手を中心へ引き寄せる。ガード・攻撃・ジャンプはできる（ジャンプは引き落とされる）が、歩きやダッシュでは抜けられない。井戸は1つだけ。硬直が終わっても残る（38F目に動ける）。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>遠い重力の井戸<small>v1.7.19。ダメージなし：320px先に小さな井戸（半径110）が18F目に開く。引く力は強いが25Fだけ。38F目に動ける。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>大地噴出<small>手を上げるだけで、相手の足元から頭の高さまで光の柱が噴き上がる。上段3ヒット（しゃがむとくぐれる）。彼女の前の決まった位置、Iと同じ距離（遠い端で約380px）に噴き上がる。追尾しない。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>躓きの紋<small>彼女の前の決まった位置（Kと同じ、遠い端で約400px）に紋が開く。下段で打ち上げて空中コンボへ。ガードされても地面から浮かせる。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>重力領域（パワーアップ）<small>1ゲージ。56フレームの長い溜め（無敵なし、攻撃を受けると中断）のあと、杖を掲げて回すと、彼女のまわり約330pxに重力の領域が10秒間広がる。中にいる相手は歩き・ダッシュ・ジャンプが半分ほどの速さになり、彼女の攻撃は体力ダメージが1.25倍（ガードゲージへのダメージは変わらない）。その間、3つのオーブが周りを回り、攻撃が当たる（ガードされる）たびに光線を放つ。オーブ破裂は3つ同時に撃つ。</small></td><td class="cmd">パンチ + キック</td></tr>
@@ -99,10 +98,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>1. 躓きの紋<small>1回：↓+K、U、U、K。2回：↓+K、U、→→+J（浮揚）、U、U、K。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>2. 念動浮上<small>Kの距離から。1回：→→+J、U、U、K。2回：→→+J、U、I（水晶流星）、K。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>3. 落ちる星<small>1回：→→+I、U、U、K。2回：→→+I、U、→→+I（二つ目の星）、U、U、K。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>4. 三連光線<small>気絶は打ち上げに数えない。1回：←←+I、↓+K、U、U、K。2回：←←+I、↓+K、U、U、I（水晶流星）、K。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>5. カウンター重力井戸<small>1回：K、U、U、K。2回：K、U、U、I（水晶流星）、K。</small></td><td class="cmd">K</td></tr>
+          <tr><td>4. カウンター重力井戸<small>1回：K、U、U、K。2回：K、U、U、I（水晶流星）、K。</small></td><td class="cmd">K</td></tr>
           <tr><td>魔紋の封印（障害物）<small>素早く出せる設置技：彼女のすぐ前（約130px）の床に魔紋の封印が立ち、約5秒間残る。地上の相手は歩きもダッシュも、アーマーのない突進技も通り抜けられず、封印の縁で止まる。触れると足元から水晶が突き上がる：ダメージ60・打ち上げ・ガード不能で、封印は消える。ジャンプで飛び越えられる。彼女がやられると消える。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>7. 最大コンボ：打ち上げ・打ち上げ・バウンド<small>→→+J（念動浮上）、U、I（水晶流星）、→→+I（落ちる星）、K。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>6. 最大コンボ：打ち上げ・打ち上げ・バウンド<small>→→+J（念動浮上）、U、I（水晶流星）、→→+I（落ちる星）、K。</small></td><td class="cmd">→ → + J</td></tr>
         </tbody>
       </table></div>
       <p class="note">空中の相手に→→+U・→→+I・→→+J・→→+Kを使うと追撃版（欠片の連打・落ちる星・浮揚・霊気の拳の噴出）になる。↓を押しながら使うと単体でも出る。</p>

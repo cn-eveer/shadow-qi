@@ -266,7 +266,9 @@ function step() {
   FX_OWNER = a; update(a, b, ia); FX_OWNER = b; update(b, a, ib); FX_OWNER = null;
   pushApart(a, b);
   for (const f of fighters) if (f.golem) golemSeparate(f, other(f)); // (Hohen's golem and the opponent never stand inside each other)
-  checkHits(a, b); checkHits(b, a);
+  { // (same frame, strike vs grab: the strike is resolved first whichever side throws it, so player 1 has no edge; STRIKE_FIRST = false: old order)
+    const gr = f => f.state === 'attack' && f.move && (f.move.grab || f.move.kGrab), sw = typeof STRIKE_FIRST === 'undefined' || STRIKE_FIRST;
+    if (sw && gr(a) && !gr(b) && b.state === 'attack') { checkHits(b, a); checkHits(a, b); } else { checkHits(a, b); checkHits(b, a); } }
   updateProjs(); FX_OWNER = null;
   if (game.sideF === game.frame) bodyKeep(a, b); // (every fighter's body box: still apart, still on their own sides)
   fighters.forEach(updatePose);
