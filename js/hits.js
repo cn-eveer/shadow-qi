@@ -482,7 +482,9 @@ function showHeight(d, side, hb, h, miss) {
   if (!game.training || game.demo || !game.heights || !hb || d.state === 'knock' || d.state === 'down') return; // (not on a juggle or someone lying down)
   const t = HEIGHT_TAGS[heightTag(h, hb, d)], s = d.ch.scale;
   for (const q of parts) if (q.type === 'htag' && q.who === d) q.life = 0; // (one at a time)
-  parts.push({ type: 'htag', who: d, side, x: d.x + side * 34 * s, y: GROUND - clamp((Math.max(hb.y0, 0) + Math.min(hb.y1, d.y + 135 * s)) / 2, 14, 210), vx: 0, vy: -0.25, life: 70, max: 70,
+  let ty = clamp((Math.max(hb.y0, 0) + Math.min(hb.y1, d.y + 135 * s)) / 2, 14, 210);
+  { const am = typeof other === 'function' && other(d) && other(d).move; if (am && am.giantFist && am.gfSweep) ty = clamp(hb.y1 + 34, 14, 260); } // (1.7.19: Spirit Fist from up close: the tag goes above the fist, not over it)
+  parts.push({ type: 'htag', who: d, side, x: d.x + side * 34 * s, y: GROUND - ty, vx: 0, vy: -0.25, life: 70, max: 70,
     text: L(t[0], t[1]) + (miss ? L(' (miss)', '（空振り）') : ''), col: t[2] });
 }
 // MP: landing a blow fills it most per hit, taking one a little less, getting one guarded only a little; guarding fills it steadily;
