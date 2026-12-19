@@ -54,6 +54,7 @@ function lyraParts(f, mv, o) {
   if (LY_BOX !== 1) for (const b of out) { // 1.7.14 (owner: every Lyra hit box 60% smaller, range kept): the far edge stays where it was (owner: keep the farthest hit), the box shrinks toward her; ground boxes keep their floor, the others shrink around their middle
     const w = (b.x1 - b.x0) * LY_BOX; if (mv.lyNear) { const m = (b.x0 + b.x1) / 2; b.x0 = m - w / 2; b.x1 = m + w / 2; } else if (d > 0) b.x0 = b.x1 - w; else b.x1 = b.x0 + w; // (U, J, ↓J: the box is the circle itself, centred on it)
         const h = (b.y1 - b.y0) * LY_BOX; if (b.y0 > 0) { const m = (b.y0 + b.y1) / 2; b.y0 = m - h / 2; b.y1 = m + h / 2; } else b.y1 = h; }
+  if (mv.giantFist && mv.gfSweep && mv.gfPrevGx != null && out.length) { const g = out[mv.psyFist ? 1 : 0], p = at(mv.gfPrevGx, mv.giantFist[1])[0]; if (g) out.push({ x0: Math.min(p, g.x0), x1: Math.max(p, g.x1), y0: g.y0, y1: g.y1 }); } // (1.7.19: Spirit Fist from up close: the stretch the fist flew through since the last frame hits too)
   for (const b of out) { if (b.x1 > WALL_R) { const dx = b.x1 - WALL_R; b.x0 -= dx; b.x1 = WALL_R; } if (b.x0 < WALL_L) { const dx = WALL_L - b.x0; b.x1 += dx; b.x0 = WALL_L; } } // (a spell cast at someone against the wall stays inside the stage: its box is pushed back in, still on them)
   return out.length ? out : null;
 }

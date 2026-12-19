@@ -7,6 +7,7 @@
    further away = only the step that fits. Air arcs, vanishes and blinks are capped the same way (the x only; heights stay).
    CD2_ON = false switches it off. */
 let CD2_ON = true;
+let CD2_DD_K = 0.6, CD2_DD_NEAR = 100, CD2_DD_HMIN = 120, CD2_FIST_NEAR = 200, CD2_FIST_Y = 80;
 const CD2_SLACK = 4, CD2_IDS = { brawler: ['meteorFist', 'shoulder', 'stomp'], ninja: ['teleKick'], staff: ['cloudLeap'], psychic: ['forceWave'],
   alchemist: ['alElbow', 'alBedrock'], tamer: ['urDrop'] };
 function cd2Touch(f, o) { // the gap at which the two bodies touch, as the push-apart rule sees it
@@ -15,7 +16,9 @@ function cd2Touch(f, o) { // the gap at which the two bodies touch, as the push-
   return pushMin(f, o);
 }
 { const base = update; update = function (f, o) {
+  const gm = f && f.state === 'attack' && f.move && f.move.giantFist && f.move.gfSweep ? f.move : null, gx0 = gm ? gm.giantFist[0] : null;
   const r = base.apply(this, arguments);
+  if (gm && f.move === gm) gm.gfPrevGx = gx0;
   if (!CD2_ON || !f || !o || f.state !== 'attack' || !f.move) return r;
   const mv = f.move, ids = CD2_IDS[f.key];
   if (!ids || !ids.includes(mv.id) || mv.super) return r;
@@ -26,7 +29,10 @@ function cd2Touch(f, o) { // the gap at which the two bodies touch, as the push-
   }
   const c = mv.cd2;
   if (mv.id === 'teleKick') { if (!c.off && mv.tD != null && !mv.cd2tD) { mv.tD = Math.min(mv.tD, c.room); mv.cd2tD = true; }
-    return r; } // 
+    if (!c.off && f.tele && !mv.cd2tele && c.room < CD2_DD_NEAR) { mv.cd2tele = true; const t = f.tele, lim = c.x0 + c.dir * c.room; // (the dive: never further forward than the room in front; from point-blank it drops straight down, from lower up so it lands on time)
+      if ((t.x2 - lim) * c.dir > 0) { const over = (t.x2 - lim) * c.dir; t.x2 = lim; if ((t.x1 - lim) * c.dir > 0) t.x1 = lim; t.h = Math.max(CD2_DD_HMIN, t.h - over * CD2_DD_K); f.x = t.x1; f.y = t.h; } }
+    return r; }
+  if (mv.id === 'forceWave' && !mv.cd2fist && mv.giantFist && !c.off) { mv.cd2fist = true; if (Math.abs(o.x - c.x0) < CD2_FIST_NEAR) { mv.giantFist[1] = CD2_FIST_Y; mv.gfSweep = true; } } // (Spirit Fist from up close: the fist flies at body height, so a crouching body is hit like by any body-height blow)
   if (!c.off && !f.hitConnected && !f.lastResult) {
     const fw = (f.x - c.x0) * c.dir;
     if (fw > c.room) { f.x = c.x0 + c.dir * c.room; if (f.vx * c.dir > 0) f.vx = 0; }

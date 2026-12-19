@@ -7365,6 +7365,7 @@ function lyraParts(f, mv, o) {
   if (LY_BOX !== 1) for (const b of out) { // 1.7.14 (owner: every Lyra hit box 60% smaller, range kept): the far edge stays where it was (owner: keep the farthest hit), the box shrinks toward her; ground boxes keep their floor, the others shrink around their middle
     const w = (b.x1 - b.x0) * LY_BOX; if (mv.lyNear) { const m = (b.x0 + b.x1) / 2; b.x0 = m - w / 2; b.x1 = m + w / 2; } else if (d > 0) b.x0 = b.x1 - w; else b.x1 = b.x0 + w; // (U, J, ↓J: the box is the circle itself, centred on it)
         const h = (b.y1 - b.y0) * LY_BOX; if (b.y0 > 0) { const m = (b.y0 + b.y1) / 2; b.y0 = m - h / 2; b.y1 = m + h / 2; } else b.y1 = h; }
+  if (mv.giantFist && mv.gfSweep && mv.gfPrevGx != null && out.length) { const g = out[mv.psyFist ? 1 : 0], p = at(mv.gfPrevGx, mv.giantFist[1])[0]; if (g) out.push({ x0: Math.min(p, g.x0), x1: Math.max(p, g.x1), y0: g.y0, y1: g.y1 }); } // (1.7.19: Spirit Fist from up close: the stretch the fist flew through since the last frame hits too)
   for (const b of out) { if (b.x1 > WALL_R) { const dx = b.x1 - WALL_R; b.x0 -= dx; b.x1 = WALL_R; } if (b.x0 < WALL_L) { const dx = WALL_L - b.x0; b.x1 += dx; b.x0 = WALL_L; } } // (a spell cast at someone against the wall stays inside the stage: its box is pushed back in, still on them)
   return out.length ? out : null;
 }
@@ -27800,6 +27801,7 @@ function cdApplies(f, o) {
    further away = only the step that fits. Air arcs, vanishes and blinks are capped the same way (the x only; heights stay).
    CD2_ON = false switches it off. */
 let CD2_ON = true;
+let CD2_DD_K = 0.6, CD2_DD_NEAR = 100, CD2_DD_HMIN = 120, CD2_FIST_NEAR = 200, CD2_FIST_Y = 80;
 const CD2_SLACK = 4, CD2_IDS = { brawler: ['meteorFist', 'shoulder', 'stomp'], ninja: ['teleKick'], staff: ['cloudLeap'], psychic: ['forceWave'],
   alchemist: ['alElbow', 'alBedrock'], tamer: ['urDrop'] };
 function cd2Touch(f, o) { // the gap at which the two bodies touch, as the push-apart rule sees it
@@ -27808,7 +27810,9 @@ function cd2Touch(f, o) { // the gap at which the two bodies touch, as the push-
   return pushMin(f, o);
 }
 { const base = update; update = function (f, o) {
+  const gm = f && f.state === 'attack' && f.move && f.move.giantFist && f.move.gfSweep ? f.move : null, gx0 = gm ? gm.giantFist[0] : null;
   const r = base.apply(this, arguments);
+  if (gm && f.move === gm) gm.gfPrevGx = gx0;
   if (!CD2_ON || !f || !o || f.state !== 'attack' || !f.move) return r;
   const mv = f.move, ids = CD2_IDS[f.key];
   if (!ids || !ids.includes(mv.id) || mv.super) return r;
@@ -27819,7 +27823,10 @@ function cd2Touch(f, o) { // the gap at which the two bodies touch, as the push-
   }
   const c = mv.cd2;
   if (mv.id === 'teleKick') { if (!c.off && mv.tD != null && !mv.cd2tD) { mv.tD = Math.min(mv.tD, c.room); mv.cd2tD = true; }
-    return r; } // 
+    if (!c.off && f.tele && !mv.cd2tele && c.room < CD2_DD_NEAR) { mv.cd2tele = true; const t = f.tele, lim = c.x0 + c.dir * c.room; // (the dive: never further forward than the room in front; from point-blank it drops straight down, from lower up so it lands on time)
+      if ((t.x2 - lim) * c.dir > 0) { const over = (t.x2 - lim) * c.dir; t.x2 = lim; if ((t.x1 - lim) * c.dir > 0) t.x1 = lim; t.h = Math.max(CD2_DD_HMIN, t.h - over * CD2_DD_K); f.x = t.x1; f.y = t.h; } }
+    return r; }
+  if (mv.id === 'forceWave' && !mv.cd2fist && mv.giantFist && !c.off) { mv.cd2fist = true; if (Math.abs(o.x - c.x0) < CD2_FIST_NEAR) { mv.giantFist[1] = CD2_FIST_Y; mv.gfSweep = true; } } // (Spirit Fist from up close: the fist flies at body height, so a crouching body is hit like by any body-height blow)
   if (!c.off && !f.hitConnected && !f.lastResult) {
     const fw = (f.x - c.x0) * c.dir;
     if (fw > c.room) { f.x = c.x0 + c.dir * c.room; if (f.vx * c.dir > 0) f.vx = 0; }
@@ -27939,7 +27946,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     ] },
     { g: '全体', items: [
       '相手がすぐ目の前にいるときは、跳びかかり技がジャンプせずにすぐ出る（技全体も短くなる）：カッパ→→K、田中→→I・→→K、アルドリック→→Kなど。',
-      '体が触れるほど近いときは前に出ない（離れているぶんだけ進む）：テツ→→U・→→K・←←J、メイ←←I、ライラ→→K（目の前でも当たる）、ホーエン←←I・←←K、ウル←←K、クロ→→Kの踏み込み。',
+      '体が触れるほど近いときは前に出ない（離れているぶんだけ進む）：テツ→→U・→→K・←←J、メイ←←I、ライラ→→K（目の前でもしゃがみにも当たる）、ホーエン←←I・←←K、ウル←←K、クロ→→K（目の前では真上から落ちる）。',
     ] },
     { g: 'ライラ', items: [
       '←←+U 重力の井戸：近くに井戸を出し、相手を長く引き寄せて留める（ダメージなし）。',
