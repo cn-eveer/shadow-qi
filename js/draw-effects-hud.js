@@ -75,12 +75,12 @@ function drawProjBase(p) {
     const k = p.t / p.erupt, base = GROUND - 2;
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     ctx.strokeStyle = `rgba(255,140,230,${Math.min(1, k) * 0.8})`; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.ellipse(p.x, base, 44, 10, 0, 0, Math.PI * 2); ctx.stroke();
-    ctx.setLineDash([6, 6]); ctx.lineDashOffset = -globalT * 2; ctx.beginPath(); ctx.ellipse(p.x, base, 30, 7, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    const hw = p.hw || 0; ctx.beginPath(); ctx.ellipse(p.x, base, hw || 44, 10, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([6, 6]); ctx.lineDashOffset = -globalT * 2; ctx.beginPath(); ctx.ellipse(p.x, base, hw ? hw * 0.7 : 30, 7, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
     if (p.t >= p.erupt) {
       const e = Math.min(1, (p.t - p.erupt) / 4), fade = Math.min(1, p.life / 8), hh = 330 * e;
-      const g = ctx.createLinearGradient(p.x - 34, 0, p.x + 34, 0); g.addColorStop(0, 'rgba(255,120,230,0)'); g.addColorStop(0.5, `rgba(255,225,250,${0.75 * fade})`); g.addColorStop(1, 'rgba(255,120,230,0)');
-      ctx.fillStyle = g; ctx.fillRect(p.x - 34, base - hh, 68, hh);
+      const cw = p.hw || 34, g = ctx.createLinearGradient(p.x - cw, 0, p.x + cw, 0); g.addColorStop(0, 'rgba(255,120,230,0)'); g.addColorStop(0.5, `rgba(255,225,250,${0.75 * fade})`); g.addColorStop(1, 'rgba(255,120,230,0)');
+      ctx.fillStyle = g; ctx.fillRect(p.x - cw, base - hh, cw * 2, hh);
     }
     ctx.restore();
   } else if (p.type === 'pillar') { // a giant golden-banded staff crashing down from the sky

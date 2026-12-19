@@ -765,3 +765,4 @@ Object.assign(LABEL_JA, {
 });
 
 Object.assign(LABEL_JA, { 'Rebuttal Rush': '反論ダッシュ', 'Rebuttal Strike': '反論の一撃', 'Halo Rush': '光輪ダッシュ', 'Halo Rush Strike': '光輪の一撃' });
+Object.assign(LABEL_JA, { 'Sky Fist': '天突きの拳', 'Gravity Pull': '重力の引き寄せ' });
