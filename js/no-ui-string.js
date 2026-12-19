@@ -5,5 +5,5 @@
 let NOUI_ON = true;
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
   const m = f && f.state === 'attack' ? f.move : null;
-  if (NOUI_ON && m && m === mv && m.normal && m.str === 0 && !m.air && m.chain && m.chain.hp && f.inp && f.inp.btn === 'lp' && !f.inp.down && !f.inp.ff && !f.inp.bb && !f.inp.bf && !f.inp.sup) { m.chain = { ...m.chain }; delete m.chain.hp; m.noUI = true; }
+  if (NOUI_ON && f.key !== 'psychic' && m && m === mv && m.normal && m.str === 0 && !m.air && m.chain && m.chain.hp && f.inp && f.inp.btn === 'lp' && !f.inp.down && !f.inp.ff && !f.inp.bb && !f.inp.bf && !f.inp.sup) { m.chain = { ...m.chain }; delete m.chain.hp; m.noUI = true; }
   return r; }; }
