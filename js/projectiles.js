@@ -100,10 +100,10 @@ function spawnCrush(f, o, juggle) { // a giant fist forms above them, then comes
   projs.push({ id: ++serial, type: 'crush', owner: f, x, tx, y, vx: 0, vy: 0, r: 34, t: 0, hold: juggle ? 4 : LY_CRUSH_HOLD, /* (on its own: it hangs a moment, then drops; 1.7.16: short enough that it lands on the move's own start-up frame) */ juggle, life: 60, dir: f.facing, trail: [],
     dmg: juggle ? 36 : 50, stun: 20, bstun: 14, push: 2, hitstop: 11, chip: true });
 }
-const LY_LIFT_X = 324; // Psychic Lift rises at K's spot, fixed (owner: same range as K; it used to be 150)
+const LY_LIFT_X = 160, LY_LIFT_HW = 100; // Psychic Lift (1.7.19, owner): close, same reach as U and J: the column fills 60..260 px in front of her (centre 160, half width 100), fixed, and launches
 function spawnLift(f, o, juggle) { // a glowing ring on the floor (or around them), then a column that lifts them
   const x = juggle ? o.x : clamp(f.x + f.facing * LY_LIFT_X, WALL_L, WALL_R); // (no homing: out of a juggle the column rises at a fixed spot in front of her)
-  projs.push({ id: ++serial, type: 'lift', owner: f, x, y: 0, vx: 0, vy: 0, r: 40, t: 0, erupt: juggle ? 3 : 16, juggle, life: juggle ? 16 : 26, done: false, dir: f.facing });
+  projs.push({ id: ++serial, type: 'lift', owner: f, x, hw: juggle ? 0 : LY_LIFT_HW, y: 0, vx: 0, vy: 0, r: 40, t: 0, erupt: juggle ? 3 : 16, juggle, life: juggle ? 16 : 26, done: false, dir: f.facing });
 }
 function burstRay(f, o, i, n) { // Orb Burst: a ray from an orb (or her hand) straight at them
   const pos = orbCount(f) ? orbPos(f, i, orbCount(f)) : lyraTip(f); // (with no orbs, out of the crystal on her staff)

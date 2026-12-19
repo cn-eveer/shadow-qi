@@ -308,7 +308,8 @@ const LY_SHARD_END = 325; // px from her where the shard ends: its farthest hit 
 // J: a standing rune seal. Someone on the floor can't walk or dash through it; when they reach it, crystals burst up out of the ground under them (60, launches, can't be guarded)
 // and the seal is spent. A jump goes over it.
 // K: a circle high in the air (about the top of a jump). Someone who jumps up into it has a crystal fall on them from above (60, knocks them down, can't be guarded) and it is spent.
-const LY_TRAP = { g: { r: 46 * LY_BOX, y: 0 }, f: { r: 46 * LY_BOX, y: 0 }, a: { r: 105, y: 205 } }, LY_TRAP_FORM = 12, LY_TRAP_LIFE = 312;
+const LY_TRAP_GROW = 20; // (the seal's reach: +20 px like every melee hit box)
+const LY_TRAP = { g: { r: 46 * LY_BOX + LY_TRAP_GROW, y: 0 }, f: { r: 46 * LY_BOX + LY_TRAP_GROW, y: 0 }, a: { r: 105, y: 205 } }, LY_TRAP_FORM = 12, LY_TRAP_LIFE = 312;
 function lyTrapMove(id) { const G = id === 'lyraGroundTrap', k = G ? 'g' : 'f'; // ← ← + J: a rune seal close in front of her; ← ← + K: the same seal, far out — both quick to set
   return { id, label: G ? 'Rune Seal' : 'Far Rune Seal', startup: G ? 12 : 14, active: 2, recovery: 22, wind: G ? 'lyPlantW' : 'lySummonW', pose: G ? 'lyTrapG' : 'lyTrapA', selfMove: true, noGuardLag: true, hitbox: null, dmg: 0,
     onFrame(f, o, mf) { if (mf === 2) { f.lyTrap = {}; /* (one seal at a time: setting a new one removes the other) */ const d = (G ? 130 : LY_FAR * LY_SHRINK) + 46 * (1 - LY_BOX); /* (the seal is 60% smaller; its far edge stays where it was) */ /* (the far seal always lands where K lands: fixed, whatever the gap) */ f.lyTrap[k] = { x: clamp(f.x + f.facing * d, WALL_L + 30, WALL_R - 30), t: 0 }; sfx('charge'); }
@@ -342,7 +343,7 @@ function lyDrawTraps(f) { const t = globalT;
   if (f.lyTrap) for (const k of Object.keys(f.lyTrap)) { const T = f.lyTrap[k], R = LY_TRAP[k].r, form = Math.min(1, T.t / LY_TRAP_FORM), fade = Math.min(1, (LY_TRAP_LIFE - T.t) / 30) * (T.t >= LY_TRAP_FORM ? 1 : 0.6), cx = T.x;
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 2;
     if (k === 'g' || k === 'f') { // an upright seal standing on the floor, with crystals at its foot
-      const cy = GROUND - 62, ry = 62 * form, rx = 24; const g = ctx.createRadialGradient(cx, cy, 3, cx, cy, ry); g.addColorStop(0, `rgba(190,150,255,${0.1 * fade})`); g.addColorStop(1, `rgba(225,190,255,${0.32 * fade})`);
+      const cy = GROUND - 62, ry = 62 * form, rx = R; const g = ctx.createRadialGradient(cx, cy, 3, cx, cy, ry); g.addColorStop(0, `rgba(190,150,255,${0.1 * fade})`); g.addColorStop(1, `rgba(225,190,255,${0.32 * fade})`);
       ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = `rgba(230,200,255,${0.9 * fade})`;
       for (const m of [1, 0.66, 0.33]) { ctx.beginPath(); ctx.ellipse(cx, cy, rx * m, ry * m, 0, 0, Math.PI * 2); ctx.stroke(); }
       for (let i = 0; i < 6; i++) { const an = t * 0.03 + i * Math.PI / 3; ctx.fillStyle = `rgba(240,220,255,${0.8 * fade})`; ctx.fillRect(cx + Math.cos(an) * rx * 0.6 - 2, cy + Math.sin(an) * ry * 0.7 - 2, 4, 4); }
@@ -378,12 +379,13 @@ function lyOrbRay(f, o, i, n) { const [x, y] = sorbPos(f, i, n), [tx, ty] = lyCa
   KSEQ.lyraCrystalSmash = cs; KSEQ.lyraShardSmash = ss; SPEC.psychic.ids.add('lyraCrystalSmash'); SPEC.psychic.ids.add('lyraShardSmash'); }
 { const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (!f || f.key !== 'psychic' || (id !== 'lyraCrystalSmash' && id !== 'lyraShardSmash')) return mv;
   const crystal = id === 'lyraCrystalSmash', of = mv.onFrame, H = mv.kHits[0]; mv.lyAim = 0; mv.lySmash = crystal ? 'c' : 's'; mv.lySpin = !crystal; mv.hitbox = null; mv.noGuardLag = true;
-  mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf < H.su - 1 && !crystal && mf > 3) f2.lySpin = globalT * 0.5; if (mf >= H.su - 1) f2.lySpin = null;
+  mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); const SU = lySu(f2, H); if (mf < SU - 1 && !crystal && mf > 3) f2.lySpin = globalT * 0.5; if (mf >= SU - 1) f2.lySpin = null;
     if (mv.hitbox) { const dx = clamp((o2.x - f2.x) * f2.facing, 30, 460); mv.psyFist = [dx, o2.y + 75 - f2.y, crystal ? 1.5 : 1.05, crystal ? 0 : 1]; } else mv.psyFist = null;
-    if (mf === H.su - 1) { game.shake = Math.max(game.shake, crystal ? 9 : 6); sfx('hitH'); puffCol(o2.x, o2.y + 40, crystal ? '255,200,250' : '170,220,255'); } };
+    if (mf === SU - 1) { game.shake = Math.max(game.shake, crystal ? 9 : 6); sfx('hitH'); puffCol(o2.x, o2.y + 40, crystal ? '255,200,250' : '170,220,255'); } };
   mv.drawFX = (f2, o2) => lySmashFX(f2, o2, mv, H); return mv; }; }
 const c0 = mv => mv.lySmash === 'c';
-function lySmashFX(f, o, mv, H) { const k = f.mf - (H.su - 1); const FL = c0(mv) ? 10 : 26; if (k < -FL || k > 8) return; const tx = o.x, ty = GROUND - o.y - 8, c = mv.lySmash === 'c', fall = clamp((k + FL) / FL, 0, 1), e = fall * fall, fade = k > 2 ? Math.max(0, 1 - (k - 2) / 6) : 1;
+const lySu = (f, H) => (f && f.move && f.move.kHits && f.move.kHits[0] ? f.move.kHits[0].su : H.su); // (the running move's own hit row: the frame rules re-time it after this file built its copy)
+function lySmashFX(f, o, mv, H) { const SU = lySu(f, H), k = f.mf - (SU - 1); const FL = Math.max(6, Math.min(c0(mv) ? 10 : 26, SU - 1)); /* (the fall fits the real start-up: the hit lands as the shards arrive) */ if (k < -FL || k > 8) return; const tx = o.x, ty = GROUND - o.y - 8, c = mv.lySmash === 'c', fall = clamp((k + FL) / FL, 0, 1), e = fall * fall, fade = k > 2 ? Math.max(0, 1 - (k - 2) / 6) : 1;
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   const shard = (x, y, w, h, a) => { const g = ctx.createLinearGradient(x, y - h, x, y + h * 0.4); g.addColorStop(0, `rgba(255,235,255,${a})`); g.addColorStop(1, `rgba(150,170,255,${a})`); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x, y + h * 0.4); ctx.lineTo(x + w, y - h * 0.3); ctx.lineTo(x + w * 0.4, y - h); ctx.lineTo(x - w * 0.4, y - h); ctx.lineTo(x - w, y - h * 0.3); ctx.closePath(); ctx.fill(); };
   if (c) { const y = ty - 300 * (1 - e); shard(tx, y, 34, 120, 0.9 * fade); ctx.strokeStyle = `rgba(255,220,255,${0.8 * fade})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(tx, y - 120); ctx.lineTo(tx, y - 360); ctx.stroke(); }

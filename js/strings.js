@@ -858,11 +858,11 @@ function updateProjs() {
       p.life--;
       if (p.life <= 0) { p.dead = true; continue; }
       if (p.t >= p.erupt && !p.done) {
-        const tgt = other(p.owner), hu = hurtbox(tgt, true), hb = { x0: p.x - 42 * LY_BOX, x1: p.x + 42 * LY_BOX, y0: 0, y1: 330 }; // (Lyra's hit boxes are LY_BOX of what is drawn)
+        const tgt = other(p.owner), hu = hurtbox(tgt, true), hb = p.hw ? { x0: p.x - p.hw, x1: p.x + p.hw, y0: 0, y1: 330 } : { x0: p.x - 42 * LY_BOX, x1: p.x + 42 * LY_BOX, y0: 0, y1: 330 }; // (Lyra's hit boxes are LY_BOX of what is drawn)
         if (hu && overlap(hb, hu) && !jumpedOver(tgt)) { // (jump clear of the ring and the column misses)
           p.done = true;
           const h = p.juggle ? { dmg: 30, stun: 18, bstun: 10, push: 0.4, jugVy: 10.5, fixedLift: true, type: 'mid', chip: true, hitstop: 8, proj: true, str: 1, gdrain: 6, juggle: true, label: 'Levitate' }
-            : { dmg: 46, stun: 20, bstun: 12, push: 1, type: 'mid', chip: true, hitstop: 9, proj: true, str: 1, gdrain: 10, label: 'Psychic Lift' }; // (1.7.8: a plain hit, no launch)
+            : { dmg: 46, stun: 20, bstun: 12, push: 1, type: 'mid', chip: true, hitstop: 9, proj: true, str: 1, gdrain: 10, label: 'Psychic Lift', launch: true, launchVy: 13 }; // (1.7.19, owner: it launches, so she can juggle; it was a plain hit)
           applyHit(p.owner, tgt, h, Math.sign(tgt.x - p.owner.x) || p.dir, hb, hu);
           if (tgt.juggle) tgt.vx = pullV(p.owner, tgt); // drawn back toward her
         }

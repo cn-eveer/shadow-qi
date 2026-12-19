@@ -1561,10 +1561,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Gravity Well<small>Heavy kick, a high. No homing. A gravity glyph crushes down at chest height about 330px in front of her — it misses anyone nearer or much further; it homes in on someone in a juggle or bounce. Launches if it counters or punishes.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Crystal Shard<small>Sends a crystal of light straight ahead, no step forward or back; it flies as far as K reaches (about 400px) and no further.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Falling Star<span class="tg ovh">Mid</span><small>A mid. A giant fist of light forms above them and falls, bouncing them back toward her. In a combo it becomes a blazing star meteor out of a magic circle that slams them into the floor, and they bounce up again.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Psychic Lift<small>A glowing ring under their feet, then a column of light that lifts them and draws them toward her. No step forward: the ring opens at a fixed spot in front of her, as far out as K reaches (about 400px at the far edge). They can see it coming.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Psychic Lift<small>A glowing ring under their feet, then a column of light that launches them (a juggle). Close range, like U and J: the column fills 60 to 260 px in front of her. No step forward. Gather them with Gravity Pull (← ← + I) first, then this.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Spirit Fist<span class="tg aa">Anti-air</span><span class="tg arm">Armor</span><small>A giant fist of light punches far out in front of her (about a third of the stage), three hits that send them flying. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Gravity Well<small>v1.7.19. No damage: a well opens on the floor 150 px in front of her (radius 150) on frame 16 and pulls them to its centre for 75 frames. They can still guard, attack and jump (a jump is dragged down), but cannot walk or dash out. One well at a time; it stays after she recovers (free on frame 38).</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Far Gravity Well<small>v1.7.19. No damage: a smaller well (radius 110) 320 px away, on frame 18, pulling harder but only for 25 frames. Free on frame 38.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Sky Fist<span class="tg aa">Anti-air</span><span class="tg arm">Armor</span><small>v1.7.19. A quick fist of light rises in front of her, a big fist box from close up to about 260 px out (280 against a jumper), reaching about 220 px high: first blow on frame 16, active 15, free 46 frames after a whiff, −14 on guard. Two hits, the last launches. Anti-air armor like Spirit Fist.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Gravity Pull<small>v1.7.19. No damage: a big well opens 200 px in front of her (radius 210, so it catches anyone from 0 to 410 px, as far as I and K reach) on frame 18 and pulls them to its centre for 90 frames, 7 px a frame. They can still guard, attack and jump (a jump is dragged down), but cannot walk or dash out. It never breaks a juggle: a launched body is only drawn sideways. One well at a time; it stays after she recovers (free on frame 38). Follow with Psychic Lift.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Ground Burst<small>She barely moves, only raises her hand, and the ground bursts open under them in a column of light up to head height: a high (crouching ducks under it), three hits. It bursts at a fixed spot in front of her, as far as I reaches (about 380px at the far edge) — no homing.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Glyph Trip<small>A glyph opens at a fixed spot in front of her, as far as K reaches (about 400px at the far edge): a low that launches them for a juggle. Even guarded, it pops them up off the ground.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Gravity Field (power-up)<small>1 bar. A long gathering — 56 frames, not invincible, a hit cancels it — the staff goes up and whirls, and a field of gravity spreads about 330 px around her for 10 seconds: whoever is inside it walks, dashes and jumps at about half speed, and all her attacks do 1.25× health damage (not more guard-meter damage) — and three orbs orbit her for as long as it lasts: each attack that lands or is guarded is joined by a ray from them, and her Orb Burst fires them all.</small></td><td class="cmd">Punch + Kick</td></tr>
@@ -1580,7 +1580,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>1. Glyph Trip<small>One juggle: ↓ + K, U, U, K. Two juggles: ↓ + K, U, → → + J (Levitate lifts them again), U, U, K.</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>2. Psychic Lift<small>From K's distance. One juggle: → → + J, U, U, K. Two juggles: → → + J, U, I (Crystal Meteor lifts them again), K.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>2. Psychic Lift<small>Close range. One juggle: → → + J, U, U, K. Two juggles: → → + J, U, I (Crystal Meteor lifts them again), K.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>3. Falling Star<small>One juggle: → → + I, U, U, K. Two juggles: → → + I, U, → → + I (a second star bounces them again), U, U, K.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>4. Counter Gravity Well<small>The heavy kick launches when it catches an attack starting up. One juggle: K, U, U, K. Two juggles: K, U, U, I (Crystal Meteor lifts them again), K.</small></td><td class="cmd">K</td></tr>
           <tr><td>5. Traps<small>One juggle: ← ← + J (rune lattice), → → + J, U, U, K. Two juggles: ← ← + K (crystal net), → → + J, U, I, K.</small></td><td class="cmd">← ← + J / K</td></tr>
@@ -1613,10 +1613,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>重力井戸<small>強キック（上段）。重力の紋を胸の高さに叩きつける。追尾しない。彼女の約330px先に出て、それより近い・遠い相手には当たらない。打ち上げ中・バウンド中の相手には追尾する。カウンターで打ち上げ。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>水晶の欠片<small>光の水晶を真っすぐ飛ばす。前にも後ろにも動かない。Kと同じ距離（約400px）までしか届かない。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>落ちる星<span class="tg ovh">中段</span><small>中段。相手の上に巨大な光の拳ができて落下、手前にバウンドさせる。空中コンボ中は魔法陣から燃える星の流星が降り、床に叩きつけてバウンドさせる。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>念動浮上<small>足元に光の輪、そして光の柱で持ち上げて引き寄せる。前に動かず、彼女の前の決まった位置（Kと同じ距離、遠い端で約400px）に輪が開く。見切られやすい。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>念動浮上<small>足元に光の輪、そして光の柱で打ち上げる（連続技になる）。UやJと同じ近距離：彼女の前60〜260pxを柱が満たす。前に動かない。先に重力の引き寄せ（←←+I）で集めてから使う。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>霊気の拳<span class="tg aa">対空</span><span class="tg arm">アーマー</span><small>巨大な光の拳が3回殴り、遠くへ押し出す。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>重力の井戸<small>v1.7.19。ダメージなし：16F目に前方150pxの床に井戸（半径150）が開き、75Fの間相手を中心へ引き寄せる。ガード・攻撃・ジャンプはできる（ジャンプは引き落とされる）が、歩きやダッシュでは抜けられない。井戸は1つだけ。硬直が終わっても残る（38F目に動ける）。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>遠い重力の井戸<small>v1.7.19。ダメージなし：320px先に小さな井戸（半径110）が18F目に開く。引く力は強いが25Fだけ。38F目に動ける。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>天突きの拳<span class="tg aa">対空</span><span class="tg arm">アーマー</span><small>v1.7.19。素早い光の拳が大きな拳の当たり判定が至近距離から約260px先（空中の相手には280px）、高さ約220pxまで突き上げる。16F目に当たり、持続15F、空振りで46F後に動ける、ガードで−14。2段で最後は打ち上げ。霊気の拳と同じ対空アーマー。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>重力の引き寄せ<small>v1.7.19。ダメージなし：18F目に前方200pxに大きな井戸（半径210、0〜410pxの相手を捕まえる。IやKと同じ距離）が開き、90Fの間、毎フレーム7pxで相手を中心へ引き寄せる。ガード・攻撃・ジャンプはできる（ジャンプは引き落とされる）が、歩きやダッシュでは抜けられない。連続技は止めない：打ち上げ中の相手は横に引かれるだけ。井戸は1つだけ。硬直が終わっても残る（38F目に動ける）。念動浮上につなぐ。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>大地噴出<small>手を上げるだけで、相手の足元から頭の高さまで光の柱が噴き上がる。上段3ヒット（しゃがむとくぐれる）。彼女の前の決まった位置、Iと同じ距離（遠い端で約380px）に噴き上がる。追尾しない。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>躓きの紋<small>彼女の前の決まった位置（Kと同じ、遠い端で約400px）に紋が開く。下段で打ち上げて空中コンボへ。ガードされても地面から浮かせる。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>重力領域（パワーアップ）<small>1ゲージ。56フレームの長い溜め（無敵なし、攻撃を受けると中断）のあと、杖を掲げて回すと、彼女のまわり約330pxに重力の領域が10秒間広がる。中にいる相手は歩き・ダッシュ・ジャンプが半分ほどの速さになり、彼女の攻撃は体力ダメージが1.25倍（ガードゲージへのダメージは変わらない）。その間、3つのオーブが周りを回り、攻撃が当たる（ガードされる）たびに光線を放つ。オーブ破裂は3つ同時に撃つ。</small></td><td class="cmd">パンチ + キック</td></tr>
@@ -1632,7 +1632,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>1. 躓きの紋<small>1回：↓+K、U、U、K。2回：↓+K、U、→→+J（浮揚）、U、U、K。</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>2. 念動浮上<small>Kの距離から。1回：→→+J、U、U、K。2回：→→+J、U、I（水晶流星）、K。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>2. 念動浮上<small>近距離から。1回：→→+J、U、U、K。2回：→→+J、U、I（水晶流星）、K。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>3. 落ちる星<small>1回：→→+I、U、U、K。2回：→→+I、U、→→+I（二つ目の星）、U、U、K。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>4. カウンター重力井戸<small>1回：K、U、U、K。2回：K、U、U、I（水晶流星）、K。</small></td><td class="cmd">K</td></tr>
           <tr><td>魔紋の封印（障害物）<small>素早く出せる設置技：彼女のすぐ前（約130px）の床に魔紋の封印が立ち、約5秒間残る。地上の相手は歩きもダッシュも、アーマーのない突進技も通り抜けられず、封印の縁で止まる。触れると足元から水晶が突き上がる：ダメージ60・打ち上げ・ガード不能で、封印は消える。ジャンプで飛び越えられる。彼女がやられると消える。</small></td><td class="cmd">← ← + J</td></tr>
@@ -8124,6 +8124,7 @@ function hbAdjust(a, mv, hb, boxes) { if (!boxes) hb = bodyFit(a, mv, hb); else 
   else { const lo = d > 0 ? Math.max(hb.x0 + 30, lim) : null, hi = d < 0 ? Math.min(hb.x1 - 30, lim) : null; hb = d > 0 ? { ...hb, x1: lo } : { ...hb, x0: hi };
     if (boxes) boxes = boxes.map(b => d > 0 ? { ...b, x1: Math.min(b.x1, lo) } : { ...b, x0: Math.max(b.x0, hi) }).filter(b => b.x1 - b.x0 > 4); }
   return [hb, boxes]; }
+const HB_GROW = 20; let HB_GROW_ON = true;
 function checkHits(a, o) {
   if (a.state !== 'attack' || !a.move || !a.move.hitbox) return;
   const mv = a.move;
@@ -8157,6 +8158,7 @@ function checkHits(a, o) {
   }
   const hu = hurtbox(o, !!mv.juggle, !!mv.low);
   if (lbHitEligible(a, mv) && !(o.state === 'knock' || (o.y > 12 && !(a.y > 12 && mv.kAirTech)))) { boxes = lbHit(a); hb = lbUnion(boxes); mv.dbgBox = hb; mv.dbgParts = boxes; }
+  if (HB_GROW_ON && !mv.super && !mv.grab && !mv.kGrab) { const g = HB_GROW, gw = b => ({ x0: b.x0 - g, x1: b.x1 + g, y0: b.y0, y1: b.y1 }); hb = gw(hb); if (boxes) boxes = boxes.map(gw); mv.dbgBox = hb; mv.dbgParts = boxes; } // (1.7.19, owner: 'increase the range of the hit area, for all': every melee blow's box is HB_GROW px bigger on every side; height fit below still cuts it back into its class band)
   if (typeof hfClipAll === 'function') { [hb, boxes] = hfClipAll(a, mv, hb, boxes, o); mv.dbgBox = hb; mv.dbgParts = boxes; } // (height fit: whatever made the box, it ends up inside the band of the blow's class) // (the boxes along the limb that throws the blow — against a body on the ground; a juggle in the air keeps the blow's own box)
   const grabbing = !!(mv.grab || mv.kGrab || mv.super || a.key === 'staff' || a.key === 'paladin'); // (a grab, a super and a swing of Mei's staff or Aldric's sword are special cases: a grab takes hold of the whole body, a super and a long weapon sweep cover an area — all are tested against the body's whole box, not the thin boxes of its parts)
   const touch = hu && (grabbing ? ((boxes ? boxes.find(b => overlap0(b, hu)) : overlap0(hb, hu) && hb)) : lbOn(o) ? lbTouch(boxes || [hb], hu) : (boxes ? boxes.find(b => overlap(b, hu)) : overlap(hb, hu) && hb)); // (Mei's staff: only the stick itself connects)
@@ -8348,10 +8350,10 @@ function spawnCrush(f, o, juggle) { // a giant fist forms above them, then comes
   projs.push({ id: ++serial, type: 'crush', owner: f, x, tx, y, vx: 0, vy: 0, r: 34, t: 0, hold: juggle ? 4 : LY_CRUSH_HOLD, /* (on its own: it hangs a moment, then drops; 1.7.16: short enough that it lands on the move's own start-up frame) */ juggle, life: 60, dir: f.facing, trail: [],
     dmg: juggle ? 36 : 50, stun: 20, bstun: 14, push: 2, hitstop: 11, chip: true });
 }
-const LY_LIFT_X = 324; // Psychic Lift rises at K's spot, fixed (owner: same range as K; it used to be 150)
+const LY_LIFT_X = 160, LY_LIFT_HW = 100; // Psychic Lift (1.7.19, owner): close, same reach as U and J: the column fills 60..260 px in front of her (centre 160, half width 100), fixed, and launches
 function spawnLift(f, o, juggle) { // a glowing ring on the floor (or around them), then a column that lifts them
   const x = juggle ? o.x : clamp(f.x + f.facing * LY_LIFT_X, WALL_L, WALL_R); // (no homing: out of a juggle the column rises at a fixed spot in front of her)
-  projs.push({ id: ++serial, type: 'lift', owner: f, x, y: 0, vx: 0, vy: 0, r: 40, t: 0, erupt: juggle ? 3 : 16, juggle, life: juggle ? 16 : 26, done: false, dir: f.facing });
+  projs.push({ id: ++serial, type: 'lift', owner: f, x, hw: juggle ? 0 : LY_LIFT_HW, y: 0, vx: 0, vy: 0, r: 40, t: 0, erupt: juggle ? 3 : 16, juggle, life: juggle ? 16 : 26, done: false, dir: f.facing });
 }
 function burstRay(f, o, i, n) { // Orb Burst: a ray from an orb (or her hand) straight at them
   const pos = orbCount(f) ? orbPos(f, i, orbCount(f)) : lyraTip(f); // (with no orbs, out of the crystal on her staff)
@@ -9761,11 +9763,11 @@ function updateProjs() {
       p.life--;
       if (p.life <= 0) { p.dead = true; continue; }
       if (p.t >= p.erupt && !p.done) {
-        const tgt = other(p.owner), hu = hurtbox(tgt, true), hb = { x0: p.x - 42 * LY_BOX, x1: p.x + 42 * LY_BOX, y0: 0, y1: 330 }; // (Lyra's hit boxes are LY_BOX of what is drawn)
+        const tgt = other(p.owner), hu = hurtbox(tgt, true), hb = p.hw ? { x0: p.x - p.hw, x1: p.x + p.hw, y0: 0, y1: 330 } : { x0: p.x - 42 * LY_BOX, x1: p.x + 42 * LY_BOX, y0: 0, y1: 330 }; // (Lyra's hit boxes are LY_BOX of what is drawn)
         if (hu && overlap(hb, hu) && !jumpedOver(tgt)) { // (jump clear of the ring and the column misses)
           p.done = true;
           const h = p.juggle ? { dmg: 30, stun: 18, bstun: 10, push: 0.4, jugVy: 10.5, fixedLift: true, type: 'mid', chip: true, hitstop: 8, proj: true, str: 1, gdrain: 6, juggle: true, label: 'Levitate' }
-            : { dmg: 46, stun: 20, bstun: 12, push: 1, type: 'mid', chip: true, hitstop: 9, proj: true, str: 1, gdrain: 10, label: 'Psychic Lift' }; // (1.7.8: a plain hit, no launch)
+            : { dmg: 46, stun: 20, bstun: 12, push: 1, type: 'mid', chip: true, hitstop: 9, proj: true, str: 1, gdrain: 10, label: 'Psychic Lift', launch: true, launchVy: 13 }; // (1.7.19, owner: it launches, so she can juggle; it was a plain hit)
           applyHit(p.owner, tgt, h, Math.sign(tgt.x - p.owner.x) || p.dir, hb, hu);
           if (tgt.juggle) tgt.vx = pullV(p.owner, tgt); // drawn back toward her
         }
@@ -12538,6 +12540,7 @@ Object.assign(LABEL_JA, {
 });
 
 Object.assign(LABEL_JA, { 'Rebuttal Rush': '反論ダッシュ', 'Rebuttal Strike': '反論の一撃', 'Halo Rush': '光輪ダッシュ', 'Halo Rush Strike': '光輪の一撃' });
+Object.assign(LABEL_JA, { 'Sky Fist': '天突きの拳', 'Gravity Pull': '重力の引き寄せ' });
 
 </script>
     <script>
@@ -13192,12 +13195,12 @@ function drawProjBase(p) {
     const k = p.t / p.erupt, base = GROUND - 2;
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     ctx.strokeStyle = `rgba(255,140,230,${Math.min(1, k) * 0.8})`; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.ellipse(p.x, base, 44, 10, 0, 0, Math.PI * 2); ctx.stroke();
-    ctx.setLineDash([6, 6]); ctx.lineDashOffset = -globalT * 2; ctx.beginPath(); ctx.ellipse(p.x, base, 30, 7, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    const hw = p.hw || 0; ctx.beginPath(); ctx.ellipse(p.x, base, hw || 44, 10, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([6, 6]); ctx.lineDashOffset = -globalT * 2; ctx.beginPath(); ctx.ellipse(p.x, base, hw ? hw * 0.7 : 30, 7, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
     if (p.t >= p.erupt) {
       const e = Math.min(1, (p.t - p.erupt) / 4), fade = Math.min(1, p.life / 8), hh = 330 * e;
-      const g = ctx.createLinearGradient(p.x - 34, 0, p.x + 34, 0); g.addColorStop(0, 'rgba(255,120,230,0)'); g.addColorStop(0.5, `rgba(255,225,250,${0.75 * fade})`); g.addColorStop(1, 'rgba(255,120,230,0)');
-      ctx.fillStyle = g; ctx.fillRect(p.x - 34, base - hh, 68, hh);
+      const cw = p.hw || 34, g = ctx.createLinearGradient(p.x - cw, 0, p.x + cw, 0); g.addColorStop(0, 'rgba(255,120,230,0)'); g.addColorStop(0.5, `rgba(255,225,250,${0.75 * fade})`); g.addColorStop(1, 'rgba(255,120,230,0)');
+      ctx.fillStyle = g; ctx.fillRect(p.x - cw, base - hh, cw * 2, hh);
     }
     ctx.restore();
   } else if (p.type === 'pillar') { // a giant golden-banded staff crashing down from the sky
@@ -15095,7 +15098,7 @@ function alchemistTrap(f) { // a glowing stone set on the floor ahead of him: it
 function trapUpdate(p) {
   const own = p.owner, tgt = other(own); p.life--;
   if (p.t % 5 === 0) parts.push({ type: 'spark', x: p.x + vrnd(-10, 10), y: GROUND - 14 - vrnd(0, 18), vx: 0, vy: 0.8, life: 14, max: 14, col: p.glow });
-  const stepped = p.t > 20 && game.phase === 'fight' && !tgt.ko && tgt.y < 45 && !['down', 'getup', 'knock'].includes(tgt.state) && Math.abs(tgt.x - p.x) < 44;
+  const stepped = p.t > 20 && game.phase === 'fight' && !tgt.ko && tgt.y < 45 && !['down', 'getup', 'knock'].includes(tgt.state) && Math.abs(tgt.x - p.x) < 64; // (+20 px, like every hit box)
   if (stepped || p.life <= 0) { pjExplode(p); p.dead = true; }
 }
 function stonePillar(f, o) { // the juggle's second lift: the golem pounds the floor and a pillar of rock rises under them
@@ -20277,7 +20280,8 @@ const LY_SHARD_END = 325; // px from her where the shard ends: its farthest hit 
 // J: a standing rune seal. Someone on the floor can't walk or dash through it; when they reach it, crystals burst up out of the ground under them (60, launches, can't be guarded)
 // and the seal is spent. A jump goes over it.
 // K: a circle high in the air (about the top of a jump). Someone who jumps up into it has a crystal fall on them from above (60, knocks them down, can't be guarded) and it is spent.
-const LY_TRAP = { g: { r: 46 * LY_BOX, y: 0 }, f: { r: 46 * LY_BOX, y: 0 }, a: { r: 105, y: 205 } }, LY_TRAP_FORM = 12, LY_TRAP_LIFE = 312;
+const LY_TRAP_GROW = 20; // (the seal's reach: +20 px like every melee hit box)
+const LY_TRAP = { g: { r: 46 * LY_BOX + LY_TRAP_GROW, y: 0 }, f: { r: 46 * LY_BOX + LY_TRAP_GROW, y: 0 }, a: { r: 105, y: 205 } }, LY_TRAP_FORM = 12, LY_TRAP_LIFE = 312;
 function lyTrapMove(id) { const G = id === 'lyraGroundTrap', k = G ? 'g' : 'f'; // ← ← + J: a rune seal close in front of her; ← ← + K: the same seal, far out — both quick to set
   return { id, label: G ? 'Rune Seal' : 'Far Rune Seal', startup: G ? 12 : 14, active: 2, recovery: 22, wind: G ? 'lyPlantW' : 'lySummonW', pose: G ? 'lyTrapG' : 'lyTrapA', selfMove: true, noGuardLag: true, hitbox: null, dmg: 0,
     onFrame(f, o, mf) { if (mf === 2) { f.lyTrap = {}; /* (one seal at a time: setting a new one removes the other) */ const d = (G ? 130 : LY_FAR * LY_SHRINK) + 46 * (1 - LY_BOX); /* (the seal is 60% smaller; its far edge stays where it was) */ /* (the far seal always lands where K lands: fixed, whatever the gap) */ f.lyTrap[k] = { x: clamp(f.x + f.facing * d, WALL_L + 30, WALL_R - 30), t: 0 }; sfx('charge'); }
@@ -20311,7 +20315,7 @@ function lyDrawTraps(f) { const t = globalT;
   if (f.lyTrap) for (const k of Object.keys(f.lyTrap)) { const T = f.lyTrap[k], R = LY_TRAP[k].r, form = Math.min(1, T.t / LY_TRAP_FORM), fade = Math.min(1, (LY_TRAP_LIFE - T.t) / 30) * (T.t >= LY_TRAP_FORM ? 1 : 0.6), cx = T.x;
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 2;
     if (k === 'g' || k === 'f') { // an upright seal standing on the floor, with crystals at its foot
-      const cy = GROUND - 62, ry = 62 * form, rx = 24; const g = ctx.createRadialGradient(cx, cy, 3, cx, cy, ry); g.addColorStop(0, `rgba(190,150,255,${0.1 * fade})`); g.addColorStop(1, `rgba(225,190,255,${0.32 * fade})`);
+      const cy = GROUND - 62, ry = 62 * form, rx = R; const g = ctx.createRadialGradient(cx, cy, 3, cx, cy, ry); g.addColorStop(0, `rgba(190,150,255,${0.1 * fade})`); g.addColorStop(1, `rgba(225,190,255,${0.32 * fade})`);
       ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = `rgba(230,200,255,${0.9 * fade})`;
       for (const m of [1, 0.66, 0.33]) { ctx.beginPath(); ctx.ellipse(cx, cy, rx * m, ry * m, 0, 0, Math.PI * 2); ctx.stroke(); }
       for (let i = 0; i < 6; i++) { const an = t * 0.03 + i * Math.PI / 3; ctx.fillStyle = `rgba(240,220,255,${0.8 * fade})`; ctx.fillRect(cx + Math.cos(an) * rx * 0.6 - 2, cy + Math.sin(an) * ry * 0.7 - 2, 4, 4); }
@@ -20347,12 +20351,13 @@ function lyOrbRay(f, o, i, n) { const [x, y] = sorbPos(f, i, n), [tx, ty] = lyCa
   KSEQ.lyraCrystalSmash = cs; KSEQ.lyraShardSmash = ss; SPEC.psychic.ids.add('lyraCrystalSmash'); SPEC.psychic.ids.add('lyraShardSmash'); }
 { const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (!f || f.key !== 'psychic' || (id !== 'lyraCrystalSmash' && id !== 'lyraShardSmash')) return mv;
   const crystal = id === 'lyraCrystalSmash', of = mv.onFrame, H = mv.kHits[0]; mv.lyAim = 0; mv.lySmash = crystal ? 'c' : 's'; mv.lySpin = !crystal; mv.hitbox = null; mv.noGuardLag = true;
-  mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf < H.su - 1 && !crystal && mf > 3) f2.lySpin = globalT * 0.5; if (mf >= H.su - 1) f2.lySpin = null;
+  mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); const SU = lySu(f2, H); if (mf < SU - 1 && !crystal && mf > 3) f2.lySpin = globalT * 0.5; if (mf >= SU - 1) f2.lySpin = null;
     if (mv.hitbox) { const dx = clamp((o2.x - f2.x) * f2.facing, 30, 460); mv.psyFist = [dx, o2.y + 75 - f2.y, crystal ? 1.5 : 1.05, crystal ? 0 : 1]; } else mv.psyFist = null;
-    if (mf === H.su - 1) { game.shake = Math.max(game.shake, crystal ? 9 : 6); sfx('hitH'); puffCol(o2.x, o2.y + 40, crystal ? '255,200,250' : '170,220,255'); } };
+    if (mf === SU - 1) { game.shake = Math.max(game.shake, crystal ? 9 : 6); sfx('hitH'); puffCol(o2.x, o2.y + 40, crystal ? '255,200,250' : '170,220,255'); } };
   mv.drawFX = (f2, o2) => lySmashFX(f2, o2, mv, H); return mv; }; }
 const c0 = mv => mv.lySmash === 'c';
-function lySmashFX(f, o, mv, H) { const k = f.mf - (H.su - 1); const FL = c0(mv) ? 10 : 26; if (k < -FL || k > 8) return; const tx = o.x, ty = GROUND - o.y - 8, c = mv.lySmash === 'c', fall = clamp((k + FL) / FL, 0, 1), e = fall * fall, fade = k > 2 ? Math.max(0, 1 - (k - 2) / 6) : 1;
+const lySu = (f, H) => (f && f.move && f.move.kHits && f.move.kHits[0] ? f.move.kHits[0].su : H.su); // (the running move's own hit row: the frame rules re-time it after this file built its copy)
+function lySmashFX(f, o, mv, H) { const SU = lySu(f, H), k = f.mf - (SU - 1); const FL = Math.max(6, Math.min(c0(mv) ? 10 : 26, SU - 1)); /* (the fall fits the real start-up: the hit lands as the shards arrive) */ if (k < -FL || k > 8) return; const tx = o.x, ty = GROUND - o.y - 8, c = mv.lySmash === 'c', fall = clamp((k + FL) / FL, 0, 1), e = fall * fall, fade = k > 2 ? Math.max(0, 1 - (k - 2) / 6) : 1;
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   const shard = (x, y, w, h, a) => { const g = ctx.createLinearGradient(x, y - h, x, y + h * 0.4); g.addColorStop(0, `rgba(255,235,255,${a})`); g.addColorStop(1, `rgba(150,170,255,${a})`); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x, y + h * 0.4); ctx.lineTo(x + w, y - h * 0.3); ctx.lineTo(x + w * 0.4, y - h); ctx.lineTo(x - w * 0.4, y - h); ctx.lineTo(x - w, y - h * 0.3); ctx.closePath(); ctx.fill(); };
   if (c) { const y = ty - 300 * (1 - e); shard(tx, y, 34, 120, 0.9 * fade); ctx.strokeStyle = `rgba(255,220,255,${0.8 * fade})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(tx, y - 120); ctx.lineTo(tx, y - 360); ctx.stroke(); }
@@ -27744,14 +27749,29 @@ function lyRaisePose(f, p) { // legs/body from the move, arms raised: wind over 
 /* ================= Lyra: gravity wells on the ground ← ← + U / ← ← + I (1.7.19, owner) =================
    No damage, no stun, no meter: a well opens on the floor in front of her and pulls the opponent toward its centre and holds them there.
    They can still guard, attack and jump, but cannot walk or dash out of it while it lasts; someone jumping inside it is dragged down.
-   ← ← + U  Gravity Well      : spot 150 px ahead, radius 150, pull 6 px/F, start-up 16F, the well lasts 75F, recovery 18F (close, long)
-   ← ← + I  Far Gravity Well  : spot 320 px ahead, radius 110, pull 10 px/F, start-up 18F, the well lasts 25F, recovery 20F (far, short)
-   One well at a time (a new one replaces the old). The well stays after she has recovered. Utility move (trap): outside the frame limits.
-   Replaces Orb Burst / Triple Ray on the ground (their air versions are unchanged). LG_ON = false to switch back. */
+   (1.7.19 follow-up, owner) ← ← + I  Gravity Pull: ONE well now, spot 200 px ahead, radius 210 (it catches anyone from 0 to 410 px = I and K's reach), pull 7 px/F,
+   start-up 18F, the well lasts 90F, recovery 20F. The pull never ends or breaks a juggle: a launched / juggled body is only drawn sideways to the centre (no downward drag,
+   no state change), so Psychic Lift (→ → + J, fills 60..260 px, launches) catches whoever the well has gathered.
+   ← ← + U is no longer a well: it is the Sky Fist (an anti-air Spirit Fist, below).
+   One well at a time (a new one replaces the old). The well stays after she has recovered. Utility move (trap): outside the frame limits. LG_ON = false to switch back. */
 let LG_ON = true;
-const LG = { lyGravU: { label: 'Gravity Well', spot: 150, r: 150, pull: 6, su: 16, life: 75, rec: 18 },
-             lyGravI: { label: 'Far Gravity Well', spot: 320, r: 110, pull: 10, su: 18, life: 25, rec: 20 } };
-if (LG_ON) { CHARS.psychic.sp.bP = 'lyGravU'; CHARS.psychic.sp.bPH = 'lyGravI'; }
+const LG = { lyGravI: { label: 'Gravity Pull', spot: 200, r: 210, pull: 7, su: 18, life: 90, rec: 20 } };
+if (LG_ON) { CHARS.psychic.sp.bP = 'lyAntiFist'; CHARS.psychic.sp.bPH = 'lyGravI'; }
+// (last startMove wrapper: the frame rules and Lyra's +6 recovery have run by now) the Sky Fist is the quick one: first blow on frame 16 like every technique's floor, 15F active, 15F recovery
+// (whiff total 46F, Spirit Fist's is 67F), guard -14 (Spirit Fist -27).
+const LY_RISE_BLK = -14;
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.move;
+  if (LG_ON && m && m.lyRise && !m.lyRiseSet) { m.lyRiseSet = true; m.active = 15; m.recovery = 15; if (m.f171t) { m.f171t.blk = LY_RISE_BLK; m.f171t.rec = 15; } if (f.lastF171t) f.lastF171t.blk = LY_RISE_BLK; m.blockAdv = LY_RISE_BLK; m.noFloor = true; }
+  return r; }; }
+/* ← ← + U Sky Fist (1.7.19, owner: 'a faster anti-air fist'): Spirit Fist's engine and numbers (id forceWave, so the anti-air armor, the dress and the frame rules all apply), but the fist rises
+   in front of her instead of flying out: a box 20..150 px ahead from the floor to 300 px high, start-up 16F (the technique floor; Spirit Fist is 24F), one short blow (2 hits) with a launch. */
+const LY_RISE_SU = 16, LY_RISE_REACH = 230, LY_RISE_FX = 120, LY_RISE_SC = 1.7; // (owner: bigger hit area: reach 150 -> 230 px, up to 360 px high, the drawn fist grows with it)
+{ const base = specialMove; specialMove = function (id) { if (!(LG_ON && id === 'lyAntiFist')) return base.apply(this, arguments);
+  const mv = base.call(this, 'forceWave'); if (!mv) return mv;
+  mv.label = 'Sky Fist'; mv.lyRise = true; mv.startup = LY_RISE_SU; mv.active = 15; mv.recovery = 18;
+  mv.hitbox = [20, LY_RISE_REACH, 20, 360]; mv.multi = 2; mv.interval = 4; mv.dmg = 22; mv.lastDmg = 34; mv.kd = false; mv.launch = true; mv.launchVy = 13; mv.kdVx = 4; mv.kdVy = 8; mv.type = 'mid'; mv.giantFist = [LY_RISE_FX, 100, LY_RISE_SC];
+  const own = mv.onFrame; mv.onFrame = function (f, o, mf) { own && own.apply(this, arguments); const k = mf - mv.startup; if (k < 0) return; mv.gfSweep = true; mv.giantFist = [lerp(50, LY_RISE_FX, Math.min(1, k / 3)), lerp(60, 185, Math.min(1, k / 3)), LY_RISE_SC]; };
+  return mv; }; }
 function lgMove(id) { const G = LG[id];
   return { id, label: G.label, startup: G.su, active: 2, recovery: G.rec, trap: true, fixedFrames: true, noFmRec: true, wind: 'psyCast', pose: 'psyBoth', hitbox: null, dmg: 0, aura: false, framesDone: true, antiDone: true, fmDone: true,
     onFrame(f, o, mf) { f.vx = 0; if (mf !== G.su) return; const x = clamp(f.x + f.facing * G.spot, WALL_L + 20, WALL_R - 20);
@@ -27765,9 +27785,10 @@ function lgMove(id) { const G = LG[id];
     if (--W.life <= 0 || o.ko || f.ko) o.lyWell = null;
     else { const dx = f.x - W.x;
       if (Math.abs(dx) < W.r && !['down', 'getup', 'ko'].includes(f.state)) {
-        if (f.state === 'dash' || f.state === 'bdash') { setState(f, 'stand'); f.vx = 0; }   // (no dashing out)
+        const jug = f.state === 'knock' || f.juggle;                                              // (a juggled / launched body: the well NEVER touches its state or its fall)
+        if (!jug && (f.state === 'dash' || f.state === 'bdash')) { setState(f, 'stand'); f.vx = 0; }   // (no dashing out)
         f.x = clamp(f.x - Math.sign(dx) * Math.min(W.pull, Math.abs(dx)), WALL_L, WALL_R);    // (pulled in: faster than anyone walks, so they cannot walk out)
-        if (f.y > 0) f.vy = (f.vy || 0) - 1.1;                                                  // (a jumper is dragged down)
+        if (!jug && f.y > 0) f.vy = (f.vy || 0) - 1.1;                                          // (a jumper is dragged down; a juggle is not)
         if (Math.random() < 0.3) parts.push({ type: 'spark', x: f.x + (Math.random() - 0.5) * 40, y: GROUND - f.y - Math.random() * 120, vx: -Math.sign(dx) * 2, vy: 1.5, life: 10, max: 10, col: '190,140,255' });
       } } }
   return r; }; }
@@ -27954,6 +27975,9 @@ class OpDemoCtrl {
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.19', date: '2026-12-19', notes: [
+    '全キャラの通常技・技の当たり判定が前後に少し広がった（上下は変更なし）。',
+    '罠（ライラのルーンの封印・ホーエンの罠石）の反応範囲が広がった。',
+    'ライラ空中←←+K（欠片砕き）：欠片が当たる前に先に水晶の演出が出てしまうのを直した（空中→→+Iも同様）。',
     { g: 'ウル', items: [
       'ふだんはドンに乗らず歩いて戦う。動物は呼んだときだけ後ろから現れ、技が終わると去る。',
       '登場が個性的に：ガルは跳ね回ってから噛みつく、ドンは前脚を高く上げて踏みつける、ソラは旋回して高く上がってから急降下。',
@@ -27972,6 +27996,9 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ライラ→→K：目の前で出したときも拳がはっきり見えるようにした（トレーニングの高さ表示も拳に重ならない）。',
       '突進技どうしがぶつかったとき、片方が止まったまま待ってあとから当たることがなくなった（相殺になる）。',
       '打撃とつかみが同じフレームで当たったときは、1P・2Pに関係なく打撃が勝つようにした。',
+      'ライラ←←U：重力井戸をやめて、素早い対空の拳「天突きの拳」に変更（当たり判定も大きめ）。',
+      'ライラ←←I：重力の引き寄せに一本化。IやKと同じ距離まで届く大きな井戸で、長く引き寄せる。打ち上げ中の相手は止めない。',
+      'ライラ→→J：近距離（UやJと同じ距離）で相手を打ち上げる。重力の引き寄せからつながる。',
     ] },
     { g: 'ライラ', items: [
       '←←+U 重力の井戸：近くに井戸を出し、相手を長く引き寄せて留める（ダメージなし）。',

@@ -4,6 +4,16 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.20', date: '2026-12-19', notes: [
+    '全キャラの通常技・技の当たり判定が前後に少し広がった（上下は変更なし）。',
+    '罠（ライラのルーンの封印・ホーエンの罠石）の反応範囲が広がった。',
+    'ライラ空中←←+K（欠片砕き）：欠片が当たる前に先に水晶の演出が出てしまうのを直した（空中→→+Iも同様）。',
+    { g: 'ライラ', items: [
+        'ライラ←←U：重力井戸をやめて、素早い対空の拳「天突きの拳」に変更（当たり判定も大きめ）。',
+        'ライラ←←I：重力の引き寄せに一本化。IやKと同じ距離まで届く大きな井戸で、長く引き寄せる。打ち上げ中の相手は止めない。',
+        'ライラ→→J：近距離（UやJと同じ距離）で相手を打ち上げる。重力の引き寄せからつながる。',
+    ] },
+  ] },
   { v: '1.7.19', date: '2026-12-19', notes: [
     { g: 'ウル', items: [
       'ふだんはドンに乗らず歩いて戦う。動物は呼んだときだけ後ろから現れ、技が終わると去る。',

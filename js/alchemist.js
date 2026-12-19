@@ -143,7 +143,7 @@ function alchemistTrap(f) { // a glowing stone set on the floor ahead of him: it
 function trapUpdate(p) {
   const own = p.owner, tgt = other(own); p.life--;
   if (p.t % 5 === 0) parts.push({ type: 'spark', x: p.x + vrnd(-10, 10), y: GROUND - 14 - vrnd(0, 18), vx: 0, vy: 0.8, life: 14, max: 14, col: p.glow });
-  const stepped = p.t > 20 && game.phase === 'fight' && !tgt.ko && tgt.y < 45 && !['down', 'getup', 'knock'].includes(tgt.state) && Math.abs(tgt.x - p.x) < 44;
+  const stepped = p.t > 20 && game.phase === 'fight' && !tgt.ko && tgt.y < 45 && !['down', 'getup', 'knock'].includes(tgt.state) && Math.abs(tgt.x - p.x) < 64; // (+20 px, like every hit box)
   if (stepped || p.life <= 0) { pjExplode(p); p.dead = true; }
 }
 function stonePillar(f, o) { // the juggle's second lift: the golem pounds the floor and a pillar of rock rises under them
