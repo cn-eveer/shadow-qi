@@ -318,6 +318,7 @@ function urMount(f, J, c, ride) { // he rides the mammoth Don: it stands on the 
 
 /* ---- his body and spear ---- */
 function drawTamer(J, C0, o) {
+  UR_BACK = NF.cur && !o.ghost ? urBackOf(NF.cur) : null;   // (1.7.19: after the hit the animals go back behind him)
   const f = NF.cur, Jm = J, hang = f && !o.ghost ? urHangOf(f) : 0; if (hang > 0.25) J = solve(POSES.urJump);   // (hanging from Sora: legs dangle; the mount's floor is still worked out from the seated pose Jm)
   const c = urPal(C0, URU_DEF); const cN = o.flash ? urPal((f && f.variant >= 2 && huePal(CHARS.tamer, f.variant)) || (f && f.alt && CHARS.tamer.altColors) || CHARS.tamer.colors, URU_DEF) : c; UR_ALT = cN.animal === 'alt'; UR_POW = !!(f && f.kAwake > 0 && !o.ghost);   // (a hit-flash whitens the boy only: his friends keep their colours and never blink away)
   const t = globalT, td = J.td, n = [td[1], -td[0]], sk = c.skin, sh = NF.shade;
@@ -370,3 +371,16 @@ DRAWERS.tamer = drawTamer;
 function urLingerDx(f) { const L = f && f.state !== 'attack' && f.urL; return L ? (L.x - f.x) * f.facing / (f.ch.scale || 0.84) : 0; }
 { const base = urFriendStage; urFriendStage = function (f) { const r = base.apply(this, arguments); if (r || !f || f.state === 'attack' || !f.urL || f.y > 6) return r;
     const L = f.urL, P = Object.create(f); P.state = 'attack'; P.move = L.mv; P.mf = L.mf + L.t; P.y = 0; return base.call(this, P); }; }
+
+/* 1.7.19 follow-up (owner: 'the animals should move back after hitting'): once the move's active frames are over, Garu and Sora turn round and
+   go back behind Uru (to UR_BEHIND) at the same speed they came (UR_V = 14 px/F), fading as they get there; Don walks back once Uru is off his
+   back (the last frames of the move and the linger). Drawing only: boxes are only used in the active frames. */
+let UR_BACK = null; const UR_BACK_ON = true, UR_BEHIND = -110;
+function urBackOf(f) { if (!UR_BACK_ON || !UR_SLOW) return null; const [mv, mf] = urMvMf(f); if (!mv || mv.super) return null; const su = mv.startup || 0, ac = mv.active || 0, tot = su + ac + (mv.recovery || 0); return { rb: mf - (su + ac), rbDon: mf - tot + 4 }; }
+function urBackX(x, rb) { if (!UR_BACK || !(rb > 0)) return null; const dist = Math.max(40, x - UR_BEHIND), b = Math.min(dist, rb * UR_V); return { b, a: Math.max(0, 1 - b / dist) }; }
+{ const base = urEagle; urEagle = function (c, x, y, k, wing, sc, perch, dirn) { const r = UR_BACK && urBackX(x, UR_BACK.rb); if (!r) return base.apply(this, arguments); if (r.a <= 0.01) return;
+    ctx.save(); ctx.globalAlpha *= r.a; const out = base.call(this, c, x - r.b, y + r.b * 0.25, 0.1, wing, sc, perch, -1); ctx.restore(); return out; }; }
+{ const base = urSaber; urSaber = function (c, x, fl) { const r = UR_BACK && urBackX(x, UR_BACK.rb); if (!r) return base.apply(this, arguments); if (r.a <= 0.01) return;
+    ctx.save(); ctx.globalAlpha *= r.a; const nx = x - r.b; ctx.translate(nx, 0); ctx.scale(-1, 1); ctx.translate(-nx, 0); const A = Array.from(arguments); A[1] = nx; A[3] = 0; const out = base.apply(this, A); ctx.restore(); return out; }; }
+{ const base = urMammoth; urMammoth = function (c, x, fl, k, sweep, sc, walk) { const r = UR_BACK && urBackX(x + 60, UR_BACK.rbDon); if (!r) return base.apply(this, arguments); if (r.a <= 0.01) return;
+    ctx.save(); ctx.globalAlpha *= r.a; const nx = x - r.b, cx = nx + 60; ctx.translate(cx, 0); ctx.scale(-1, 1); ctx.translate(-cx, 0); const A = Array.from(arguments); A[1] = nx; A[4] = 0; A[6] = 1; for (let i = 7; i < 11; i++) A[i] = 0; const out = base.apply(this, A); ctx.restore(); return out; }; }
