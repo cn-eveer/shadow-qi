@@ -475,7 +475,7 @@ function heightTag(h, hb, d) {
   const c = heightClass(h, hb), s = d.ch.scale;
   return c !== 'mid' || !hb ? c : hb.y0 >= 95 * s || hb.y1 > 135 * s ? 'high' : 'mid'; // (a crouching fighter is 95 tall, a standing one 135: a blow over the standing head is a high, whatever it reaches down to)
 }
-let UR_LOW = true, UR_AIR_BOUNCE = true; let DUCK_BY_LABEL = false, TC_FIX = true; // (1.7.16, owner: 'the hit box overrides the label'): a high is ducked only where its box really passes over the crouching body, not because of its name
+let UR_LOW = false, UR_AIR_BOUNCE = false; let DUCK_BY_LABEL = false, TC_FIX = true; // (1.7.16, owner: 'the hit box overrides the label'): a high is ducked only where its box really passes over the crouching body, not because of its name
 const ducksUnder = (d, h, hb) => d.y <= 0 && !h.grab && (d.state === 'crouch' || (!!d.inp && !!d.inp.down && ['stand', 'guard', 'blockstun', 'recover', 'hitstun'].includes(d.state))) && heightTag(h, hb, d) === 'high'; // a crouching fighter is under a high: it misses
 function showHeight(d, side, hb, h, miss) {
   if (!game.training || game.demo || !game.heights || !hb || d.state === 'knock' || d.state === 'down') return; // (not on a juggle or someone lying down)

@@ -77,7 +77,7 @@ WIN.tamer = {
 
 /* ---- the mammoth is his body: Don's body and head are hurt boxes and collision boxes (nobody walks into the head), and the rider's own parts sit where he is drawn (carried 45 px up on Don's back) ---- */
 const UR_RIDE_PX = 54, UR_MOUNT = [[-80, 30, 104], [24, 90, 112]]; /* (1.7.14 owner: 'too big' — trimmed to the mammoth's drawn body, was [-85,32,118] and [22,98,128]) */ // (the mammoth's body and head/trunk: x range from his hip, height — in the fighter's own units)
-const urMounted = f => f && f.key === 'tamer' && f.y <= 6 && !['hit', 'hitstun', 'stun', 'stunned', 'slashed', 'gbreak', 'recover', 'knock', 'down', 'getup', 'roll', 'broll', 'ko'].includes(f.state);
+const urMounted = f => f && f.key === 'tamer' && f.y <= 6 && (typeof UR_FOOT === 'undefined' || !UR_FOOT || urRideOf(f) > 0.5) && !['hit', 'hitstun', 'stun', 'stunned', 'slashed', 'gbreak', 'recover', 'knock', 'down', 'getup', 'roll', 'broll', 'ko'].includes(f.state);
 { const base = lbBody; lbBody = function (f) {
   const out = base.apply(this, arguments); if (!urMounted(f)) return out;
   const s = f.ch.scale || 1, dir = f.facing * (typeof tailSxOf === 'function' && tailSxOf(f) < 0 ? -1 : 1), cx = f.x + (f.animDX || 0);
@@ -103,6 +103,7 @@ const UR_GREEN = 0; // (1.7.16, owner: no extra health for Uru any more; was 200
       if (mv.kHits) mv.kHits.forEach((h, i) => { const lb = h.l || mv.label || '', b = urWho(lb, mv) === 'tiger' ? tigerBox(modeOf(lb), i) : urBoxOf(f, lb, i); if (b) h.a = b; });
       else if (mv.hitbox) { const lb = mv.label || '', b = urWho(lb, mv) === 'tiger' ? tigerBox(modeOf(lb), 0) : urBoxOf(f, lb, 0); if (b) mv.hitbox = [b[0] - 14, b[1] - 14, b[2], b[3]]; } }
     const hurt = ['knock', 'down', 'getup', 'ko', 'hit', 'hitstun', 'stun', 'stunned', 'slashed', 'gbreak', 'recover', 'roll', 'broll'].includes(f.state);
+    if (typeof UR_FOOT !== 'undefined' && UR_FOOT) { f._urAnchor = f.x; f._urAir = false; f._urRet = 0; continue; }   // (1.7.19: on foot, nothing to walk back to)
     if (f._urAnchor === undefined) { f._urAnchor = f.x; f._urAir = false; f._urRet = 0; }
     else if (hurt || (f.y > 6 && f._urAir)) { f._urAir = true; f._urRet = 0; }   // (Don stays where he stood when Uru is hit, juggled or rolling: he is alone and climbs back on afterwards. A plain jump is different, 1.7.14: Sora carries him and Don and Garu advance with him, the full distance, so Don stays under him)
     else if (f._urAir) { f._urAir = false; if (Math.abs(f.x - f._urAnchor) > 700) f._urAnchor = f.x; else f._urRet = 60; }   // landed: walk back to Don

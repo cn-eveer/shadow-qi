@@ -54,6 +54,8 @@ DEMO_VS.tamer = 'ninja';
     urRGuard: P(-6, 118, 150, 46, 86, 28, 2, -30, -12), urRSweepW: P(18, 118, 150, 46, 86, 44, -10, -36, -26), urRSweep: P(-6, 118, 150, 46, 86, 34, -6, -34, -20),
     // the tiger's blows: he leans over the side and points down at the target
     urRKW: P(4, 118, 150, 46, 86, 34, -10, -34, -24), urRK: P(8, 118, 150, 46, 86, 58, -6, -44, -34), urRdK: P(10, 118, 150, 46, 86, 62, -6, -46, -34),
+    // on foot (1.7.19): he calls and points the spear where the animal must strike (the animal does the blow, not him)
+    urCmdW: P(2, 150, 160, 40, 70, 30, -8, -30, -16), urCmd: P(18, 86, 88, 30, 70, 44, -10, -36, -26), urCmdL: P(40, 70, 52, 30, 70, 85, -15, 20, -90),
     urDashP: P(40, -8, 40, -30, -6, 62, -12, -52, -34), urBDash: P(-12, 60, 118, 42, 108, -6, -30, -40, -6),
   }); }
 
@@ -65,7 +67,7 @@ DEMO_VS.tamer = 'ninja';
   SP('urJW', 112, -4); SP('urJ', 176, 8);                // butt jab: spear flipped up behind, the butt end driven forward
   SP('urdUW', 6, -16); SP('urdU', -40, 24); SP('urdJW', 96, 0); SP('urdJ', 142, 6);   // low thrust angled down; shin jab with the butt, low
   SP('urAirU', 14, 26); SP('urAirJ', 170, 8); SP('urAirI', -72, 22); SP('urAirK', -18, 12); SP('urAirIW', 104, -10);   // air: thrust / butt / plunging / sweep
-  SP('urDive', -58, 20); SP('urFlip', 62, 6); SP('urHowl', 70, 0); SP('urSup', -20, 8); }
+  SP('urCmdW', 80, 0); SP('urCmd', 12, -10); SP('urCmdL', -30, -10); SP('urDive', -58, 20); SP('urFlip', 62, 6); SP('urHowl', 70, 0); SP('urSup', -20, 8); }
 
 /* ---- the move table: Kagura's measured numbers (the engine's norm for a long-reach fighter), with a spear's boxes and the friends' moves ---- */
 { const K = SPEC_DATA.kagu, row = c => JSON.parse(JSON.stringify(K.find(r => r.c === c)));
@@ -106,10 +108,18 @@ DEMO_VS.tamer = 'ninja';
   REN('U, I', 'Thrust and Gore', ['Short Thrust', 'Don: Gore']); REN('J, K', 'Butt and Claw', ['Butt Jab', 'Garu: Claw Rake']); REN('I, I', 'Don: Double Gore', ['Don: Gore', 'Don: Return Gore']);
   REN('→ → + U', 'Don: Mammoth Charge', ['Mammoth Charge']); REN('→ → + J', 'Garu: Low Dash Bite', ['Low Dash Bite']); REN('← ← + U', 'Don: Wall Counter', ['Counter Stance', 'Wall Counter']); REN('← ← + J', 'Don: Stomp', ['Stomp']);
   REN('↓ + Punch + Kick', 'Don: Mammoth Tackle', ['Mammoth Tackle']);
+  // 1.7.19 (owner): the pack's techniques, one blow each, playable on their own and chained in the combos (the 'ideal routes'); animals appear from behind Uru on the start frame (uru-pack.js)
+  const ONE = (c, nm, h) => { const r = R(c); r.nm = nm; r.hits = [h]; };
+  ONE('→ → + J', 'Garu: Bounding Bite', { l: 'Bounding Bite', h: 'low', su: 18, ac: 15, rc: 18, g: -12, ht: 'hit:launch', dm: 45, tr: 220, a: [40, 215, 0, 40] });
+  ONE('→ → + I', 'Sora: Orbit Dive', { l: 'Orbit Dive', h: 'ovh', su: 20, ac: 15, rc: 18, g: -12, ht: 'hit:bounce', dm: 50, tr: 120, a: [60, 270, 40, 175] });
+  ONE('← ← + J', 'Don: Trunk Seize', { l: 'Trunk Seize', h: 'mid', su: 20, ac: 15, rc: 22, g: -14, ht: 'hit:kd', dm: 60, a: [20, 150, 0, 118] });
+  ONE('→ → + U', 'Don: Stampede Carry', { l: 'Stampede Carry', h: 'mid', su: 22, ac: 15, rc: 20, g: -14, ht: 'hit:kd', dm: 55, tr: 260, a: [20, 136, 0, 118] });
+  ONE('→ → + K', 'Garu: Wall Pounce', { l: 'Wall Pounce', h: 'mid', su: 18, ac: 15, rc: 18, g: -14, ht: 'hit:launch', dm: 45, tr: 60, a: [20, 210, 0, 75] });
+  R('(in air) → → + I').hits[1].ht = 'hit:bounce';   // (the dive spikes them down onto the floor: a bounce)
   // reach: Uru and Don the same (x to 132), Garu longer (to ~175–215, set where he stands: tamer-draw.js UR_TG), Sora the longest (to ~270)
   A('U', [52, 132, 112, 136]); A('J', [44, 112, 92, 116]); A('I', [40, 132, 8, 112]); A('K', [48, 175, 0, 62]); A('↓ + U', [48, 130, 22, 56]); A('↓ + J', [44, 112, 14, 46]); A('↓ + I', [28, 128, 20, 150]); A('↓ + K', [50, 190, 0, 26]);
   A('U, I', [46, 132, 108, 132], 0); A('U, I', [40, 132, 8, 120], 1); A('J, K', [44, 112, 92, 116], 0); A('J, K', [48, 175, 0, 64], 1); A('I, I', [40, 132, 8, 112], 0); A('I, I', [40, 134, 8, 120], 1);
-  A('→ → + U', [20, 136, 0, 118]); A('← ← + U', [30, 132, 0, 118]); A('← ← + I', [10, 150, 60, 240]); A('← ← + J', [20, 124, 0, 64]); A('↓ + Punch + Kick', [10, 136, 0, 118]); Object.assign(R('→ → + K').hits[0], { a: [20, 210, 0, 75] });
+  A('→ → + U', [20, 136, 0, 118]); A('← ← + U', [30, 132, 0, 118]); A('← ← + I', [10, 150, 60, 240]); A('← ← + J', [20, 150, 0, 118]); A('↓ + Punch + Kick', [10, 136, 0, 118]); Object.assign(R('→ → + K').hits[0], { a: [20, 210, 0, 75] });
   A('→ → + J', [40, 215, 0, 40]); A('→ → + I', [60, 270, 40, 175]); A('← ← + K', [60, 265, 40, 150]); A('(in air) → → + I', [30, 260, 20, 100]); A('(in air) ← ← + K', [20, 200, 30, 110]);
   A('(in air) U', [40, 150, 59, 75]); A('(in air) J', [30, 130, 56, 72]); A('(in air) I', [33, 140, 10, 72]); A('(in air) K', [28, 150, 54, 70]);
   for (const r of T) if (/Super|power-up/.test(r.nm) && !/power-up/.test(r.nm)) for (const h of r.hits) if (h.a && h.a[2] >= 40) h.a = [Math.min(h.a[0], 20), h.a[1] + 6, 0, Math.max(h.a[3], 120)];
@@ -129,20 +139,20 @@ const UR_L2A = ['urAirI', 'urDive', 'urAirU', 'urDive', 'urAirK', 'urDive', 'urA
 const UR_L3A = ['urAirU', 'urDive', 'urAirJ', 'urAirK', 'urDive', 'urAirI', 'urAirU', 'urDive', 'urAirJ', 'urAirK', 'urDive', 'urAirI', 'urAirU', 'urDive', 'urAirJ', 'urAirK', 'urDive', 'urHowl'];
 SPEC_CFG.tamer = {
   idle: 'urIdle', crouch: 'urCrouch', aura: '120,200,240', power: ['HERD BOND', '群れの絆'],
-  normals: { U: { pose: 'urU', wind: 'urUW' }, J: { pose: 'urJ', wind: 'urJW' }, I: { pose: 'urRLean', wind: 'urRLeanW' }, K: { pose: 'urRK', wind: 'urRKW' },
-    dU: { pose: 'urdU', wind: 'urdUW' }, dJ: { pose: 'urdJ', wind: 'urdJW' }, dI: { pose: 'urRUp', wind: 'urRUpW' }, dK: { pose: 'urRdK', wind: 'urRKW' } },
+  normals: { U: { pose: 'urU', wind: 'urUW' }, J: { pose: 'urJ', wind: 'urJW' }, I: { pose: 'urRLean', wind: 'urRLeanW' }, K: { pose: 'urCmd', wind: 'urCmdW' },
+    dU: { pose: 'urdU', wind: 'urdUW' }, dJ: { pose: 'urdJ', wind: 'urdJW' }, dI: { pose: 'urRUp', wind: 'urRUpW' }, dK: { pose: 'urCmdL', wind: 'urCmdW' } },
   air: { p0: { pose: 'urAirU', poseA: 'urAirU', wind: 'urAirIW' }, k0: { pose: 'urAirJ', poseA: 'urAirJ', wind: 'urAirIW' }, p1: { pose: 'urAirI', poseA: 'urAirI', wind: 'urAirIW' }, k1: { pose: 'urAirK', poseA: 'urAirK', wind: 'urAirIW' } },
   strings: { 'U, I': ['urS1'], 'J, K': ['urS2'], 'I, I': ['urS3'] },
-  stringPose: { urS1: ['urRLeanW', 'urRLean'], urS2: ['urRKW', 'urRK'], urS3: ['urRLeanW', 'urRSlam'] },
+  stringPose: { urS1: ['urRLeanW', 'urRLean'], urS2: ['urCmdW', 'urCmd'], urS3: ['urRLeanW', 'urRSlam'] },
   tech: {
     '← → + U': { id: 'urThrow', slot: 'bf:lp', mode: 'shot' },
     '→ → + U': { id: 'urCharge', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'urRChargeW', dsp: 14, poses: ['urRCharge'], winds: ['urRChargeW'] },
-    '→ → + I': { id: 'urEagle', slot: 'fPH', mode: 'seq', go: 'step', dsp: 14, poses: ['urCall'], winds: ['urCallW'] },
-    '→ → + J': { id: 'urLow', slot: 'fK', mode: 'seq', go: 'dash', goPose: 'urRKW', dsp: 14, poses: ['urRdK'], winds: ['urRKW'] },
-    '→ → + K': { id: 'urSaber', slot: 'fKH', mode: 'seq', go: 'step', dsp: 14, poses: ['urRK'], winds: ['urRKW'] },
+    '→ → + I': { id: 'urEagle', slot: 'fPH', mode: 'seq', go: 'none', poses: ['urCmd'], winds: ['urCall'] },
+    '→ → + J': { id: 'urLow', slot: 'fK', mode: 'seq', go: 'none', poses: ['urCmdL'], winds: ['urCall'] },
+    '→ → + K': { id: 'urSaber', slot: 'fKH', mode: 'seq', go: 'none', poses: ['urCmd'], winds: ['urCmdW'] },
     '← ← + U': { id: 'urParry', slot: 'bP', mode: 'parry', counter: 'urCounter', base: 'pushParry', parryPose: 'urRGuard', poses: ['urRLean'], winds: ['urRGuard'] },
     '← ← + I': { id: 'urTalon', slot: 'bPH', mode: 'seq', go: 'none', poses: ['urCall'], winds: ['urCallW'] },
-    '← ← + J': { id: 'urBackThrust', slot: 'bK', mode: 'seq', go: 'step', dsp: 14, poses: ['urRSlam'], winds: ['urRRear'] },
+    '← ← + J': { id: 'urBackThrust', slot: 'bK', mode: 'seq', go: 'none', poses: ['urRSlam'], winds: ['urRRear'] },   /* 1.7.19: Don: Trunk Seize (a throw) */
     '← ← + K': { id: 'urDrop', slot: 'bKH', mode: 'seq', go: 'leap', goPose: 'urBackW', poses: ['urHowl', 'urHowl'], winds: ['urHowlW', 'urHowl'] },
     '(in air) → → + I': { id: 'urHawk', mode: 'seq', go: 'air', air: 'drop', poses: ['urDive', 'urDive'], winds: ['urAirIW', 'urDive'] },
     '(in air) ← ← + K': { id: 'urSpin', mode: 'seq', go: 'air', air: 'flip', travel: 110, poses: ['urFlip'], winds: ['urAirIW'] },
@@ -169,7 +179,7 @@ Object.assign(LABEL_JA, { // names
 Object.assign(LABEL_JA, {
   'Don: Tusk Thrust': 'ドン：牙の突き', 'Garu: Claw Swipe': 'ガル：爪の一撃', 'Don: Tusk Uppercut': 'ドン：牙の突き上げ', 'Garu: Low Bite': 'ガル：足元への噛みつき', 'Thrust and Gore': '突きと串刺し', 'Don: Gore': 'ドン：串刺し', 'Butt and Claw': '石突きと爪', 'Garu: Claw Rake': 'ガル：爪の引き裂き',
   'Don: Double Gore': 'ドン：二連串刺し', 'Don: Return Gore': 'ドン：戻り串刺し', 'Don: Mammoth Charge': 'ドン：マンモスの突進', 'Mammoth Charge': 'マンモスの突進', 'Garu: Low Dash Bite': 'ガル：低い突進噛み', 'Low Dash Bite': '低い突進噛み', 'Don: Wall Counter': 'ドン：壁の返し', 'Wall Counter': '壁の返し',
-  'Don: Stomp': 'ドン：踏みつけ', 'Stomp': '踏みつけ', 'Don: Mammoth Tackle': 'ドン：マンモスの体当たり', 'Mammoth Tackle': 'マンモスの体当たり',
+  'Don: Stomp': 'ドン：踏みつけ', 'Garu: Bounding Bite': 'ガル：跳ね噛み', 'Bounding Bite': '跳ね噛み', 'Sora: Orbit Dive': 'ソラ：旋回急降下', 'Orbit Dive': '旋回急降下', 'Don: Trunk Seize': 'ドン：鼻つかみ', 'Trunk Seize': '鼻つかみ', 'Don: Stampede Carry': 'ドン：怒涛の運び', 'Stampede Carry': '怒涛の運び', 'Garu: Wall Pounce': 'ガル：壁際の飛びかかり', 'Wall Pounce': '壁際の飛びかかり', 'Stomp': '踏みつけ', 'Don: Mammoth Tackle': 'ドン：マンモスの体当たり', 'Mammoth Tackle': 'マンモスの体当たり',
 }); for (const n of ['Mammoth Charge', 'Low Dash Bite', 'Stomp', 'Mammoth Tackle', 'Don: Tusk Thrust']) for (let i = 1; i <= 4; i++) LABEL_JA[n + ' ' + i] = (LABEL_JA[n] || n) + '・' + i;
 for (let i = 1; i <= 20; i++) { LABEL_JA['Hunt Strike ' + i] = '狩りの一撃・' + i; LABEL_JA['Falling Hunt ' + i] = '降る狩り・' + i; LABEL_JA['Stampede ' + i] = '暴走・' + i; LABEL_JA['Sky Stampede ' + i] = '空の暴走・' + i; }
 LABEL_JA['Stampede'] = '暴走'; LABEL_JA['Bond Call'] = '絆の呼び声';
@@ -189,3 +199,12 @@ NF_COMBOS.tamer = [
     JA = { '↓ + U': '下段突き', U: '短突き', J: '石突き打ち', I: 'ドン：牙の突き', K: 'ガル：爪の一撃', '↓ + I': 'ドン：牙の突き上げ', '↓ + K': 'ガル：低い噛みつき', '→ → + U': 'ドン：突進', '→ → + K': 'ガル：飛びかかり', '(in air) U': 'ソラ：空中突き', '(in air) J': 'ソラ：空中石突き', '(in air) I': 'ソラ：落とし突き', '(in air) K': 'ソラ：空中払い', '(in air) ← ← + K': 'ソラ：旋回', 'U, I': '突きと牙', 'J, K': '石突きと爪', 'I, I': 'ドン：二連の牙', '← → + U': '投げ槍', '← ← + Punch + Kick': '氷河の狩り', '→ → + Punch + Kick': '大地の怒り' };
   const names = (d, M) => { const o = []; for (const st of d.steps) { const nm = M[st.r] || st.r; if (st.k === 'string' || nm === o[o.length - 1]) continue; o.push(nm); } return o.join(M === EN ? ', ' : '、'); };
   NF_COMBOS.tamer.forEach((d, i) => { d.n = 'Hunt Chain ' + (i + 1) + ': ' + names(d, EN); NF_COMBO_JA[d.n] = '狩りの連携' + (i + 1) + '：' + names(d, JA); }); }
+/* 1.7.19 (owner): the concept page's ideal routes, played with the new pack techniques (no meter) */
+{ const RT = [
+    ['Pack Relay', '群れ連携', { steps: [{ r: 'K' }, { r: '→ → + J', k: 'tcancel' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) → → + I', k: 'aircancel' }] }],
+    ['Sky Hunt', '空狩り', { steps: [{ r: '← ← + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) → → + I', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] }],
+    ['Stampede Wall Crush', '怒涛の壁潰し', { wall: true, steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }, { r: '→ → + K', k: 'link' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] }],
+    ['Crossfire (overhead)', '崩し（中段）', { steps: [{ r: '→ → + I' }, { r: '↓ + I', k: 'juggle' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + U', k: 'juggle', land: true }] }],
+    ['Crossfire (low)', '崩し（下段）', { steps: [{ r: '→ → + J' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) → → + I', k: 'aircancel' }] }],
+  ];
+  for (const [en, ja, d] of RT) { const n = 'Pack Route: ' + en; NF_COMBOS.tamer.push({ type: 'Juggles', n, tier: 'Long · strong', bars: '0', ...d }); NF_COMBO_JA[n] = '群れの型：' + ja; } }

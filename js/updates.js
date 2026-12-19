@@ -4,6 +4,19 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.19', date: '2026-12-19', notes: [
+    { g: 'ウル', items: [
+      'ふだんはドンに乗らず歩いて戦う。動物は呼んだときだけ後ろから現れ、技が終わると去る。',
+      '登場が個性的に：ガルは跳ね回ってから噛みつく、ドンは前脚を高く上げて踏みつける、ソラは旋回して高く上がってから急降下。',
+      '新技：→→+U 怒涛の運び（壁まで運んで壁に叩きつける）、→→+I 旋回急降下（中段）、→→+J 跳ね噛み（下段）、→→+K 壁際の飛びかかり、←←+J 鼻つかみ（投げ）。',
+      '動物技で中段・下段の崩しができる。サンプルに「群れの型」5つを追加。',
+      '1.7.16の特別ルール（下段はダメージだけ、空中攻撃でバウンド）をなくした。',
+    ] },
+    { g: 'ライラ', items: [
+      '←←+U 重力の井戸：近くに井戸を出し、相手を長く引き寄せて留める（ダメージなし）。',
+      '←←+I 遠い重力の井戸：遠くに井戸を出し、短い間だけ強く引き寄せる（ダメージなし）。',
+    ] },
+  ] },
   { v: '1.7.18', date: '2026-12-17', notes: [
       '無敵中の灰色の表示をなくした（動きがカクつかないように）。',
     ] },
