@@ -56,6 +56,10 @@ DEMO_VS.tamer = 'ninja';
     urRKW: P(4, 118, 150, 46, 86, 34, -10, -34, -24), urRK: P(8, 118, 150, 46, 86, 58, -6, -44, -34), urRdK: P(10, 118, 150, 46, 86, 62, -6, -46, -34),
     // on foot (1.7.19): he calls and points the spear where the animal must strike (the animal does the blow, not him)
     urCmdW: P(2, 150, 160, 40, 70, 30, -8, -30, -16), urCmd: P(18, 86, 88, 30, 70, 44, -10, -36, -26), urCmdL: P(40, 70, 52, 30, 70, 85, -15, 20, -90),
+    urSkyW: P(-4, 60, 120, 40, 100, 30, -10, -30, -16), urSky: P(-14, 172, 176, 150, 168, 36, -8, -34, -22),
+    urSicW: P(-10, -30, 30, -50, 20, 26, -10, -30, -14), urSic: P(48, 70, 64, 50, 56, 72, -6, -54, -40),
+    urBiteW: P(20, 120, 130, 90, 110, 60, -40, -10, -60), urBite: P(56, 40, 40, 26, 34, 95, -60, -20, -70),
+    urRPullW: P(30, 118, 150, 46, 86, 50, -8, -40, -30), urRPull: P(-30, 118, 150, 46, 86, 24, -12, -32, -18),
     urDashP: P(40, -8, 40, -30, -6, 62, -12, -52, -34), urBDash: P(-12, 60, 118, 42, 108, -6, -30, -40, -6),
   }); }
 
@@ -67,7 +71,7 @@ DEMO_VS.tamer = 'ninja';
   SP('urJW', 112, -4); SP('urJ', 176, 8);                // butt jab: spear flipped up behind, the butt end driven forward
   SP('urdUW', 6, -16); SP('urdU', -40, 24); SP('urdJW', 96, 0); SP('urdJ', 142, 6);   // low thrust angled down; shin jab with the butt, low
   SP('urAirU', 14, 26); SP('urAirJ', 170, 8); SP('urAirI', -72, 22); SP('urAirK', -18, 12); SP('urAirIW', 104, -10);   // air: thrust / butt / plunging / sweep
-  SP('urCmdW', 80, 0); SP('urCmd', 12, -10); SP('urCmdL', -30, -10); SP('urDive', -58, 20); SP('urFlip', 62, 6); SP('urHowl', 70, 0); SP('urSup', -20, 8); }
+  SP('urSkyW', 20, 0); SP('urSky', 90, -10); SP('urSicW', -40, 0); SP('urSic', -6, -10); SP('urBiteW', 30, 0); SP('urBite', -40, -10); SP('urCmdW', 80, 0); SP('urCmd', 12, -10); SP('urCmdL', -30, -10); SP('urDive', -58, 20); SP('urFlip', 62, 6); SP('urHowl', 70, 0); SP('urSup', -20, 8); }
 
 /* ---- the move table: Kagura's measured numbers (the engine's norm for a long-reach fighter), with a spear's boxes and the friends' moves ---- */
 { const K = SPEC_DATA.kagu, row = c => JSON.parse(JSON.stringify(K.find(r => r.c === c)));
@@ -147,12 +151,12 @@ SPEC_CFG.tamer = {
   tech: {
     '← → + U': { id: 'urThrow', slot: 'bf:lp', mode: 'shot' },
     '→ → + U': { id: 'urCharge', slot: 'fP', mode: 'seq', go: 'dash', goPose: 'urRChargeW', dsp: 14, poses: ['urRCharge'], winds: ['urRChargeW'] },
-    '→ → + I': { id: 'urEagle', slot: 'fPH', mode: 'seq', go: 'none', poses: ['urCmd'], winds: ['urCall'] },
-    '→ → + J': { id: 'urLow', slot: 'fK', mode: 'seq', go: 'none', poses: ['urCmdL'], winds: ['urCall'] },
-    '→ → + K': { id: 'urSaber', slot: 'fKH', mode: 'seq', go: 'none', poses: ['urCmd'], winds: ['urCmdW'] },
+    '→ → + I': { id: 'urEagle', slot: 'fPH', mode: 'seq', go: 'none', poses: ['urSky'], winds: ['urSkyW'] },
+    '→ → + J': { id: 'urLow', slot: 'fK', mode: 'seq', go: 'none', poses: ['urBite'], winds: ['urBiteW'] },
+    '→ → + K': { id: 'urSaber', slot: 'fKH', mode: 'seq', go: 'none', poses: ['urSic'], winds: ['urSicW'] },
     '← ← + U': { id: 'urParry', slot: 'bP', mode: 'parry', counter: 'urCounter', base: 'pushParry', parryPose: 'urRGuard', poses: ['urRLean'], winds: ['urRGuard'] },
     '← ← + I': { id: 'urTalon', slot: 'bPH', mode: 'seq', go: 'none', poses: ['urCall'], winds: ['urCallW'] },
-    '← ← + J': { id: 'urBackThrust', slot: 'bK', mode: 'seq', go: 'none', poses: ['urRSlam'], winds: ['urRRear'] },   /* 1.7.19: Don: Trunk Seize (a throw) */
+    '← ← + J': { id: 'urBackThrust', slot: 'bK', mode: 'seq', go: 'none', poses: ['urRPull'], winds: ['urRPullW'] },   /* 1.7.19: Don: Trunk Seize (a throw) */
     '← ← + K': { id: 'urDrop', slot: 'bKH', mode: 'seq', go: 'leap', goPose: 'urBackW', poses: ['urHowl', 'urHowl'], winds: ['urHowlW', 'urHowl'] },
     '(in air) → → + I': { id: 'urHawk', mode: 'seq', go: 'air', air: 'drop', poses: ['urDive', 'urDive'], winds: ['urAirIW', 'urDive'] },
     '(in air) ← ← + K': { id: 'urSpin', mode: 'seq', go: 'air', air: 'flip', travel: 110, poses: ['urFlip'], winds: ['urAirIW'] },
@@ -203,8 +207,8 @@ NF_COMBOS.tamer = [
 { const RT = [
     ['Pack Relay', '群れ連携', { steps: [{ r: 'K' }, { r: '→ → + J', k: 'tcancel' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) → → + I', k: 'aircancel' }] }],
     ['Sky Hunt', '空狩り', { steps: [{ r: '← ← + I' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) → → + I', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] }],
-    ['Stampede Wall Crush', '怒涛の壁潰し', { wall: true, steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }, { r: '→ → + K', k: 'link' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }] }],
-    ['Crossfire (overhead)', '崩し（中段）', { steps: [{ r: '→ → + I' }, { r: '↓ + I', k: 'juggle' }, { r: '(in air) K', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '→ → + U', k: 'juggle', land: true }] }],
+    ['Stampede Wall Crush', '怒涛の壁潰し', { wall: true, steps: [{ r: 'I' }, { r: '→ → + U', k: 'tcancel' }, { r: '→ → + K', k: 'link' }, { r: '← ← + I', k: 'juggle', land: true }] }],
+    ['Crossfire (overhead)', '崩し（中段）', { steps: [{ r: '→ → + I' }, { r: '↓ + I', k: 'juggle' }, { r: '(in air) J', k: 'juggle', jump: true }, { r: '(in air) → → + I', k: 'aircancel' }, { r: '→ → + U', k: 'juggle', land: true }] }],
     ['Crossfire (low)', '崩し（下段）', { steps: [{ r: '→ → + J' }, { r: '(in air) U', k: 'juggle', jump: true }, { r: '(in air) ← ← + K', k: 'aircancel' }, { r: '↓ + I', k: 'juggle', land: true }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) → → + I', k: 'aircancel' }] }],
   ];
   for (const [en, ja, d] of RT) { const n = 'Pack Route: ' + en; NF_COMBOS.tamer.push({ type: 'Juggles', n, tier: 'Long · strong', bars: '0', ...d }); NF_COMBO_JA[n] = '群れの型：' + ja; } }

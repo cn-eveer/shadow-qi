@@ -30,7 +30,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Garu: Wall Pounce<small>High (body). 19F · −19 guarded · launches; near a wall Garu bounces them off it, back toward Uru.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Don: Wall Counter<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is 4 hits. 59F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Sora: Sky Talon<span class="tg aa">Anti-air</span><small>High (head): a crouch ducks it. 2 hits. 17F · −23 guarded · launches · 56F if it misses. Sora rises from behind and strikes up and forward; armor against jump attacks and overheads.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Don: Trunk Seize<small>Throw (cannot be guarded). 21F · reaches about 200 px · knockdown. Starts with the 崩し call.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Don: Trunk Seize<small>Throw (cannot be guarded). 21F · reaches about 200 px · knockdown. Starts with the 崩し call. Don wraps them in his trunk, lifts them high and throws them away.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Sora: Eagle Drop<small>Mid. 5 hits. 22F · −27 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Hawk Dive<small>Mid. 2 hits. 11F · -12 guarded · spikes them down: bounce.</small></td><td class="cmd">(air) → → + I</td></tr>
           <tr><td>Spin Thrust<small>Mid. 2 hits. 15F · -9 guarded · bounce.</small></td><td class="cmd">(air) ← ← + K</td></tr>
@@ -73,7 +73,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ガル：壁際の飛びかかり<small>上段（胴）。発生19F · ガード時−19 · 打ち上げ。壁際では壁で跳ね返してウルの方へ戻す。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ドン：壁の返し<small>6F目から24F間の当て身（発生6F）。返しは4ヒット。何も取れなければ全体で59F。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>ソラ：天空の爪<span class="tg aa">対空</span><small>上段（頭）：しゃがみでかわせる。2ヒット。発生14F · ガード時−23 · 打ち上げ · 空振り56F。ソラが後ろから舞い上がり、斜め上へ爪を振る。ジャンプ攻撃・中段にアーマー。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>ドン：鼻つかみ<small>投げ（ガード不可）。発生21F · 届くのは約200px · ダウン。崩しの呼び声から始まる。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>ドン：鼻つかみ<small>投げ（ガード不可）。発生21F · 届くのは約200px · ダウン。崩しの呼び声から始まる。ドンが鼻で巻き取り、高く持ち上げて投げ飛ばす。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>ソラ：大鷲の急落下<small>中段。5ヒット。発生22F · ガード時−27 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>鷲の急降下<small>中段。2ヒット。発生11F · ガード時-12 · 叩き落としてバウンド。</small></td><td class="cmd">→ → + I（空中）</td></tr>
           <tr><td>回転突き<small>中段。2ヒット。発生15F · ガード時-9 · バウンド。</small></td><td class="cmd">← ← + K（空中）</td></tr>
