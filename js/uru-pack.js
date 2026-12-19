@@ -36,7 +36,7 @@ if (UP_ON && typeof KSEQ !== 'undefined' && KSEQ.urBackThrust) KSEQ.urBackThrust
    after the grab connects the victim is held at the trunk tip: UR_SZ_WRAP frames on the floor (the trunk curls round),
    lifted over UR_SZ_LIFT frames to UR_SZ_HY px in front of Don (UR_SZ_HX from Uru), swung, then flung away
    (vx UR_SZ_VX, vy UR_SZ_VY) at UR_SZ_REL frames after the grab. Damage is dealt at the grab as before. */
-let UR_SZ_ON = true, UR_SZ_WRAP = 3, UR_SZ_LIFT = 10, UR_SZ_REL = 18, UR_SZ_HX = 95, UR_SZ_HY = 105, UR_SZ_VX = 9, UR_SZ_VY = 3, UR_SZ_WAIST = 58, UR_SZ_DOWN_CUT = 25;
+let UR_SZ_ON = true, UR_SZ_WRAP = 3, UR_SZ_LIFT = 10, UR_SZ_REL = 18, UR_SZ_HX = 80, UR_SZ_HY = 105, UR_SZ_VX = 9, UR_SZ_VY = 3, UR_SZ_WAIST = 58, UR_SZ_DOWN_CUT = 25;
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments);
   if (UR_SZ_ON && r === 'hit' && a && d && a.key === 'tamer' && a.state === 'attack' && a.move && a.move.id === 'urBackThrust' && !(a.urSz && a.urSz.mv === a.move)) a.urSz = { mv: a.move, t0: a.mf, x0: d.x, done: false, tRel: 0 };
   return r; }; }
