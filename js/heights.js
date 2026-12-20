@@ -162,7 +162,7 @@ const HEIGHTS = {
     'Triple Ray': 'high', // ← ← + I
     'Orb Ray': 'mid', // ← ← + U
     'Falling Star': 'low', // → → + I
-    'Psychic Lift': 'low', // → → + J
+    'Psychic Lift': 'mid', // → → + J (1.7.22: 上段（胴）)
     'Spirit Fist': 'high', // → → + K
     'Crystal Shard': 'low', // → → + U
     'Levitate': 'low', // → → ↓ + J
