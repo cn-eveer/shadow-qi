@@ -48,7 +48,7 @@ SPEC.psychic = { key: 'psychic', cfg: {}, KN: {}, KA: {}, HT: {}, sup: { 2: 'lyr
 CHARS.psychic.sp = { ...CHARS.psychic.sp, bK: 'lyraGroundTrap', bKH: 'lyraAirTrap' }; // (← ← + J the ground trap, ← ← + K the air trap: the orb summons are gone — her orbs come with the power-up)
 SPEC_CFG.psychic = { idle: 'idleL', crouch: 'crouchL', aura: '205,160,255', power: ['GRAVITY FIELD', '重力領域'] };
 SPEC_POWER.psychic = { t: 600 }; SPEC_POWER_POSE.psychic = 'lyPower';
-const LY_FIELD = 330, LY_FIELD_SLOW = 0.55; // (the Gravity Field: the opponent within 330 px moves at 55% speed while it lasts)
+const LY_FIELD = 410, LY_FIELD_SLOW = 0.5; // (the Gravity Field: the opponent within 330 px moves at 55% speed while it lasts)
 
 // ---------- the frame data: 発生 su (from the nearest hit to the furthest: suFar), 持続 act, 硬直 rc, 硬直差 on guard g / on hit ht, damage dm, height h ----------
 const LY_SHRINK = 0.8; // (every spell lands 20% closer and its circle is 20% smaller)
