@@ -1105,7 +1105,7 @@ function specialMoveBase(id) {
       hitbox: [30,175,30,170], multi: 3, interval: 3, dmg: 18, lastDmg: 30, stun: 18, bstun: 10, push: 2, lastPush: 12, kd: true, kdVx: 10, kdVy: 6, type: 'mid', hitstop: 5, chip: true, gdrain: 8,
       onFrame(f, o, mf) { if (mf === 10) sfx('palm');
         const mv = f.move, k = mf - mv.startup; if (k < 0 || k > mv.active) return; // the fist flies out to them (as far as 230), then stays on them for the rest of its hits — its hitbox is the fist itself
-        if (k === 0) mv.fistTo = LY_FIST_TO; /* (1.7.14, owner: the same animation whatever the gap — the fist always flies out to the same spot, no homing) */
+        if (k === 0) mv.fistTo = (typeof lyHome === 'function' && lyHome(f, o)) ? Math.max(60, Math.min(LY_FIST_TO, (o.x - f.x) * f.facing)) : LY_FIST_TO; /* (1.7.14, owner: the same animation whatever the gap — the fist always flies out to the same spot, no homing) */
         mv.giantFist = [lerp(55, mv.fistTo, Math.min(1, k / 3)), ...mv.giantFist.slice(1)]; } };
     case 'orbBurst': return { id, label: 'Orb Burst', startup: 12, active: 12, recovery: 18, wind: 'psyCast', pose: 'psyBoth',
       onFrame(f, o, mf) { // every orb (or one from her hand, if she has none) fires a ray at them

@@ -48,7 +48,7 @@ SPEC.psychic = { key: 'psychic', cfg: {}, KN: {}, KA: {}, HT: {}, sup: { 2: 'lyr
 CHARS.psychic.sp = { ...CHARS.psychic.sp, bK: 'lyraGroundTrap', bKH: 'lyraAirTrap' }; // (← ← + J the ground trap, ← ← + K the air trap: the orb summons are gone — her orbs come with the power-up)
 SPEC_CFG.psychic = { idle: 'idleL', crouch: 'crouchL', aura: '205,160,255', power: ['GRAVITY FIELD', '重力領域'] };
 SPEC_POWER.psychic = { t: 600 }; SPEC_POWER_POSE.psychic = 'lyPower';
-const LY_FIELD = 330, LY_FIELD_SLOW = 0.55; // (the Gravity Field: the opponent within 330 px moves at 55% speed while it lasts)
+const LY_FIELD = 410, LY_FIELD_SLOW = 0.5; // (the Gravity Field: the opponent within 330 px moves at 55% speed while it lasts)
 
 // ---------- the frame data: 発生 su (from the nearest hit to the furthest: suFar), 持続 act, 硬直 rc, 硬直差 on guard g / on hit ht, damage dm, height h ----------
 const LY_SHRINK = 0.8; // (every spell lands 20% closer and its circle is 20% smaller)
@@ -80,7 +80,7 @@ for (const e of [...Object.values(LYN), ...Object.values(LYS)]) { if (e === LYN.
 const LYT = { // techniques (the shots and summons keep the game's own spawn code; this is their pose, footwork and numbers)
   phantomFist: { l: 'Crystal Shard', h: 'mid', su: 16, rc: 22, g: -8, pose: 'lyThrust', wind: 'lyThrustW', foot: ['drift', 0, 0], aim: 1 },
   crushFist: { l: 'Falling Star', h: 'mid', su: 22, rc: 16, g: -16, pose: 'lyCall', wind: 'lyCallW', foot: ['rise', 34], aim: 1 },
-  psyLift: { l: 'Psychic Lift', h: 'low', su: 20, rc: 16, g: -14, pose: 'lyScoop', wind: 'lyScoopW', foot: ['glide', 0], aim: 0 },
+  psyLift: { l: 'Psychic Lift', h: 'mid', su: 20, rc: 16, g: -14, pose: 'lyScoop', wind: 'lyScoopW', foot: ['glide', 0], aim: 0 },
   forceWave: { l: 'Spirit Fist', h: 'mid', dm: 50, last: 22, su: 14, rc: 20, g: -16, pose: 'lyPalm', wind: 'lyPalmW', foot: ['blink', 56], aim: 0 },
   orbBurst: { l: 'Orb Burst', h: 'mid', su: 22, rc: 18, g: -10, pose: 'lyOrb', wind: 'lyOrbW', foot: ['rise', 22], spin: 1 },
   tripleRay: { l: 'Triple Ray', h: 'high', su: 14, rc: 22, g: -14, pose: 'lyRay', wind: 'lyRayW', foot: ['backhop', 60], aim: 1 },

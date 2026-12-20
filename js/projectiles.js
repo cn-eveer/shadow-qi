@@ -67,7 +67,7 @@ function tripleRay(f, o) {
   sfx('zap');
   for (let k = 0; k < 3; k++) {
     const tip = lyraTip(f), sx = tip[0], sy = tip[1] + (k - 1) * 4; // (all three out of the crystal on her staff)
-    const tx = lyWallX(f.x + f.facing * LY_RAY_END), ty = GROUND - (55 + k * 32) * o.ch.scale; // (1.7.14: no homing — the three rays fly out to a fixed point, whatever the gap or height) // (aimed where they stand: jump over the rays)
+    const hm = typeof lyHome === 'function' && lyHome(f, o), tx = hm ? lyWallX(o.x + f.facing * 20) : lyWallX(f.x + f.facing * LY_RAY_END), ty = hm ? GROUND - o.y - (55 + k * 32) * o.ch.scale : GROUND - (55 + k * 32) * o.ch.scale; /* (power-up: the rays home on them) */ // (1.7.14: no homing — the three rays fly out to a fixed point, whatever the gap or height) // (aimed where they stand: jump over the rays)
     parts.push({ type: 'ray', x: sx, y: sy, x1: tx, y1: ty, life: 14, max: 14, col: '210,190,255', w: 1.3 });
     const hb = hu && rayBoxes(sx, sy, tx, ty, LY_BOX).find(b => overlap(b, hu)); // (only where the ray actually passes: a ray over someone crouched misses)
     if (!hb || jumpedOver(o)) continue;
@@ -94,7 +94,7 @@ function drawMeteor(p) { // Falling Star in a combo: a blazing meteor with a fie
 const LY_RAY_END = 400, LY_FIST_TO = 250, LY_CRUSH_X = 300; // Spirit Fist flies out to a fixed spot; Falling Star drops at a fixed spot (both: farthest hit = K's 400)
 const LY_CRUSH_HOLD = 3; // (was 10: the star landed 7 frames after the readout's start-up)
 function spawnCrush(f, o, juggle) { // a giant fist forms above them, then comes down
-  const tx = juggle ? o.x : clamp(f.x + f.facing * LY_CRUSH_X, WALL_L, WALL_R); // (no homing: out of a juggle the fist drops at a fixed spot)
+  const tx = (juggle || (typeof lyHome === 'function' && lyHome(f, o))) ? o.x : clamp(f.x + f.facing * LY_CRUSH_X, WALL_L, WALL_R); /* (power-up: Falling Star drops on them) */ // (no homing: out of a juggle the fist drops at a fixed spot)
   const y = juggle ? Math.min(290, o.y + 160) : 280, x = juggle ? clamp(tx - f.facing * 150, 20, W - 20) : tx;
   if (juggle) parts.push({ type: 'skycircle', x, y: GROUND - y, r: 70, life: 14, max: 14 }); // in a combo: the meteor comes out of a magic circle
   projs.push({ id: ++serial, type: 'crush', owner: f, x, tx, y, vx: 0, vy: 0, r: 34, t: 0, hold: juggle ? 4 : LY_CRUSH_HOLD, /* (on its own: it hangs a moment, then drops; 1.7.16: short enough that it lands on the move's own start-up frame) */ juggle, life: 60, dir: f.facing, trail: [],
@@ -102,8 +102,8 @@ function spawnCrush(f, o, juggle) { // a giant fist forms above them, then comes
 }
 const LY_LIFT_X = 160, LY_LIFT_HW = 100; // Psychic Lift (1.7.19, owner): close, same reach as U and J: the column fills 60..260 px in front of her (centre 160, half width 100), fixed, and launches
 function spawnLift(f, o, juggle) { // a glowing ring on the floor (or around them), then a column that lifts them
-  const x = juggle ? o.x : clamp(f.x + f.facing * LY_LIFT_X, WALL_L, WALL_R); // (no homing: out of a juggle the column rises at a fixed spot in front of her)
-  projs.push({ id: ++serial, type: 'lift', owner: f, x, hw: juggle ? 0 : LY_LIFT_HW, y: 0, vx: 0, vy: 0, r: 40, t: 0, erupt: juggle ? 3 : 16, juggle, life: juggle ? 16 : 26, done: false, dir: f.facing });
+  const x = (juggle || (typeof lyHome === 'function' && lyHome(f, o))) ? o.x : clamp(f.x + f.facing * LY_LIFT_X, WALL_L, WALL_R); // (power-up: the column rises under them) // (no homing: out of a juggle the column rises at a fixed spot in front of her)
+  projs.push({ id: ++serial, type: 'lift', owner: f, home: typeof lyHome === 'function' && lyHome(f, o), x, hw: juggle ? 0 : LY_LIFT_HW, y: 0, vx: 0, vy: 0, r: 40, t: 0, erupt: juggle ? 3 : 16, juggle, life: juggle ? 16 : 26, done: false, dir: f.facing });
 }
 function burstRay(f, o, i, n) { // Orb Burst: a ray from an orb (or her hand) straight at them
   const pos = orbCount(f) ? orbPos(f, i, orbCount(f)) : lyraTip(f); // (with no orbs, out of the crystal on her staff)

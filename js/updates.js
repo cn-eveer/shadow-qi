@@ -4,6 +4,12 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.22', date: '2026-12-20', notes: [
+    'ライラ：パワーアップ中、射程内（約410px）の相手に自動で狙いが合う（地上・空中とも）。',
+    'ライラ：パワーアップ中、射程内の相手はさらに遅くなり、ほとんどジャンプできない。',
+    'ライラ：→→+U（水晶の欠片）がとても速くなった（7F）。パワーアップなしで相手の高さに自動で狙いが合う。隙は長く、ヒットで+14、ガードで−26。',    'ライラ：→→+J（念動浮上）が上段（胴）になった。',
+    'ライラ：→→+J（念動浮上）が上段（胴）になった。',
+  ] },
   { v: '1.7.21', date: '2026-12-19', notes: [
     'ライラ：Uのあとの I（U, I 水晶の昇り）が復活。',
     '当たり判定の拡大はライラだけに戻した（ほかのキャラは元の範囲）。ホーエンの罠石の反応範囲も元に戻した。',
