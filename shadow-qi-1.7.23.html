@@ -6499,6 +6499,7 @@ function comboStep(f, o, steps, st, out) {
   else if (s.when === 'airAny') go = f.state === 'jump' && !f.airAttacked && f.vy < 3; // any attack in the air, near the top of the jump
   else if (s.when === 'counterTell') go = free && o.state === 'attack' && o.move && ((o.pre > 0 && (o.move.preTotal - o.pre) >= 2) || (o.move.held && !o.move.fired && o.mf >= 2) || (o.move.aegis && o.mf >= 2 && o.mf < 14)); // they're doing their tell (or charging): hit them first
   else if (s.when === 'mbRoute') go = !!(f.mbR && f.mbR.alive && f.mbR.hit && !f.mbR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (a step plays its whole frames: the next press comes in its last 6)
+  else if (s.when === 'lyRoute') go = !!(f.lyR && f.lyR.alive && f.lyR.hit && !f.lyR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (Lyra's Spell Route: the next press in the last 6 frames of the step, once it has made contact)
   else if (s.when === 'chain') go = f.state === 'attack' && f.move && f.move.chain && !f.chainQ && f.mf >= 2;
   else if (s.when === 'ratPress') go = f.state === 'attack' && f.move && f.move.id === 'kuroParry' && f.mf >= 2 && f.mf <= 12; // (Kuro: U pressed during the Wool Decoy turns its counter into the Rat Barrage)
   else if (s.when === 'ratStop') go = f.state === 'attack' && f.move && f.move.id === 'vanishSlide' && !f.move.ratBranch && f.mf >= 22 && f.mf <= 28; // (Kuro's Rat Feint Sweep: after the dash has stopped, the J or K that picks the blow)
@@ -23255,6 +23256,11 @@ for (const key of Object.keys(MAXDMG)) { const all = (DEMOS[key] || []).filter(d
     const steps = [...MB, mid, ...FIN].map(([key, when, inp]) => ({ key, when, inp: { ...inp } }));
     const d = { ...ref, name: nm, steps, aMeter: 0, note, tail: steps.map(s => s.key).filter((q, i, a) => a.indexOf(q) === i && q !== 'W').join(', ') }; delete d.cpu; d.ja = { n: ja, tail: d.tail, note: jnote }; COMBO_SET.staff.push(d); } }
 
+// Lyra's Spell Route (1.7.23): J J U J U, ← ← + K Grasping Hands, then → → + K, I, K, K; the next press waits for the step's contact (js/lyra-route.js)
+{ const LR = [['J', 'start', { btn: 'lk' }], ['J', 'lyRoute', { btn: 'lk' }], ['U', 'lyRoute', { btn: 'lp' }], ['J', 'lyRoute', { btn: 'lk' }], ['U', 'lyRoute', { btn: 'lp' }], ['← ← + K', 'lyRoute', { btn: 'hk', bb: true }], ['→ → + K', 'lyRoute', { btn: 'hk', ff: true }], ['I', 'lyRoute', { btn: 'hp' }], ['K', 'lyRoute', { btn: 'hk' }], ['K', 'lyRoute', { btn: 'hk' }]];
+  const ref = (DEMOS.psychic || []).filter(d => d.vs !== 'self')[0], steps = LR.map(([key, when, inp]) => ({ key, when, inp: { ...inp } }));
+  if (ref && COMBO_SET.psychic) { const d = { ...ref, name: 'Spell Route: 10 inputs', steps, aMeter: 0, ax: 300, bx: 420, note: 'J, J, U, J, U is a five-hit string that also works on guard. ← ← + K: Grasping Hands reach in from front and behind (jump to avoid, then nothing follows). → → + K, I, K, K finish it.', tail: 'Floor Glyph, Echo Ripple, Grasping Hands, Violet Fist, Glyph Detonation, Gravity Crush, Zenith Fall' }; delete d.cpu;
+    d.ja = { n: '魔法連携：10入力', tail: d.tail, note: 'J、J、U、J、Uの5連撃はガード中も続く。← ← + Kの掴む手は前後から迫り、ジャンプで避けると続きは出ない。→ → + K、I、K、Kで締める。' }; COMBO_SET.psychic.push(d); } }
 const COMBO_PICK = {
   alchemist: [],
   ninja: ["1. Jab confirm", "3. Ox charge → Snake Strike", "5. Dragon bounce → Rat Dash Kick → flurry", "10. Thunder stun → heavy confirm", "12. String launcher → bound", "13. Uppercut launcher → air slash", "18. Counter-hit Horse Hoof Kick link", "19. Low launcher → uppercut juggle", "Longest: two lifts and two bounces", "14. DP into Lv3"],
@@ -23292,7 +23298,7 @@ function pickDistinctCombos(all, n, key) {
 }
 for (const key of Object.keys(COMBO_PICK)) { const all = COMBO_SET[key] || []; if (all.length) COMBO_PICK[key] = pickDistinctCombos(all, 10, key).map(d => d.name); }
 // samples that are always listed (they show a technique the rule above would drop): Kuro's Rat, Rabbit, Dog and Beast Chain samples go in before the Longest / Max damage ones
-const COMBO_FORCE = { staff: ['Cyclone Cartwheel air chain'], brawler: ['Carry to the wall: Push Palm → Rush Kick → Wall Smash Palm'], ninja: ['Beast Chain power-up: Thunder → Ox → Dog → Dragon → flurry', 'Beast Chain power-up: Thunder → Dog → Ox → Fang', 'Beast Chain power-up: Thunder → Dog → Dragon → flurry', 'Beast Chain power-up: Thunder → Ox → Fang → Dragon → flurry', 'Rabbit Moon Leap: anti-air bounce', 'Air chain → Bird Wheel → Triangle Kick → Back Kick', 'Counter-hit Horse Hoof Kick link'] };
+const COMBO_FORCE = { psychic: ['Spell Route: 10 inputs'], staff: ['Cyclone Cartwheel air chain'], brawler: ['Carry to the wall: Push Palm → Rush Kick → Wall Smash Palm'], ninja: ['Beast Chain power-up: Thunder → Ox → Dog → Dragon → flurry', 'Beast Chain power-up: Thunder → Dog → Ox → Fang', 'Beast Chain power-up: Thunder → Dog → Dragon → flurry', 'Beast Chain power-up: Thunder → Ox → Fang → Dragon → flurry', 'Rabbit Moon Leap: anti-air bounce', 'Air chain → Bird Wheel → Triangle Kick → Back Kick', 'Counter-hit Horse Hoof Kick link'] };
 for (const key of Object.keys(COMBO_FORCE)) { const all = COMBO_SET[key] || [], pick = COMBO_PICK[key]; if (!pick || !pick.length) continue;
   const bare = n => n.replace(/^\d+\.\s/, ''), have = new Set(pick.map(bare)), add = COMBO_FORCE[key].filter(n => !have.has(n) && all.some(d => bare(d.name) === n)).map(n => all.find(d => bare(d.name) === n).name);
   const at = pick.findIndex(n => /^\d*\.?\s*(Longest|Max damage)/.test(n)); if (at < 0) pick.push(...add); else pick.splice(at, 0, ...add); }
@@ -28337,6 +28343,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     'ライラ・マイルの連携：続きを出さないときのヒット時有利を約+4に抑え、ガードされた時は1発ごと−10で遅くした。',
     'マイル：10ヒット連携の全段に専用の演出（斬撃・星・衝撃波・残像ライン）。ガード時も出る。フィニッシュは大きな爆発と画面の揺れ。',
     'ライラ：新連携「魔法ルート」。J, J, U, J, U に ← ← + K（掴む手）が続く6ヒット。掴む手が当たったときだけ → → + K, I, K, K につながる。ジャンプでかわせる。ガードされても出せる。魔法は水晶、掴む手は前と後ろから。',
+    'ライラ：サンプルコンボに「魔法連携：10入力」を追加。',
   ] },
   { v: '1.7.22', date: '2026-12-20', notes: [
     'ライラ：パワーアップ中、射程内（約410px）の相手に自動で狙いが合う（地上・空中とも）。',

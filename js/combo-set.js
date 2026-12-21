@@ -62,6 +62,11 @@ for (const key of Object.keys(MAXDMG)) { const all = (DEMOS[key] || []).filter(d
     const steps = [...MB, mid, ...FIN].map(([key, when, inp]) => ({ key, when, inp: { ...inp } }));
     const d = { ...ref, name: nm, steps, aMeter: 0, note, tail: steps.map(s => s.key).filter((q, i, a) => a.indexOf(q) === i && q !== 'W').join(', ') }; delete d.cpu; d.ja = { n: ja, tail: d.tail, note: jnote }; COMBO_SET.staff.push(d); } }
 
+// Lyra's Spell Route (1.7.23): J J U J U, ← ← + K Grasping Hands, then → → + K, I, K, K; the next press waits for the step's contact (js/lyra-route.js)
+{ const LR = [['J', 'start', { btn: 'lk' }], ['J', 'lyRoute', { btn: 'lk' }], ['U', 'lyRoute', { btn: 'lp' }], ['J', 'lyRoute', { btn: 'lk' }], ['U', 'lyRoute', { btn: 'lp' }], ['← ← + K', 'lyRoute', { btn: 'hk', bb: true }], ['→ → + K', 'lyRoute', { btn: 'hk', ff: true }], ['I', 'lyRoute', { btn: 'hp' }], ['K', 'lyRoute', { btn: 'hk' }], ['K', 'lyRoute', { btn: 'hk' }]];
+  const ref = (DEMOS.psychic || []).filter(d => d.vs !== 'self')[0], steps = LR.map(([key, when, inp]) => ({ key, when, inp: { ...inp } }));
+  if (ref && COMBO_SET.psychic) { const d = { ...ref, name: 'Spell Route: 10 inputs', steps, aMeter: 0, ax: 300, bx: 420, note: 'J, J, U, J, U is a five-hit string that also works on guard. ← ← + K: Grasping Hands reach in from front and behind (jump to avoid, then nothing follows). → → + K, I, K, K finish it.', tail: 'Floor Glyph, Echo Ripple, Grasping Hands, Violet Fist, Glyph Detonation, Gravity Crush, Zenith Fall' }; delete d.cpu;
+    d.ja = { n: '魔法連携：10入力', tail: d.tail, note: 'J、J、U、J、Uの5連撃はガード中も続く。← ← + Kの掴む手は前後から迫り、ジャンプで避けると続きは出ない。→ → + K、I、K、Kで締める。' }; COMBO_SET.psychic.push(d); } }
 const COMBO_PICK = {
   alchemist: [],
   ninja: ["1. Jab confirm", "3. Ox charge → Snake Strike", "5. Dragon bounce → Rat Dash Kick → flurry", "10. Thunder stun → heavy confirm", "12. String launcher → bound", "13. Uppercut launcher → air slash", "18. Counter-hit Horse Hoof Kick link", "19. Low launcher → uppercut juggle", "Longest: two lifts and two bounces", "14. DP into Lv3"],
@@ -99,7 +104,7 @@ function pickDistinctCombos(all, n, key) {
 }
 for (const key of Object.keys(COMBO_PICK)) { const all = COMBO_SET[key] || []; if (all.length) COMBO_PICK[key] = pickDistinctCombos(all, 10, key).map(d => d.name); }
 // samples that are always listed (they show a technique the rule above would drop): Kuro's Rat, Rabbit, Dog and Beast Chain samples go in before the Longest / Max damage ones
-const COMBO_FORCE = { staff: ['Cyclone Cartwheel air chain'], brawler: ['Carry to the wall: Push Palm → Rush Kick → Wall Smash Palm'], ninja: ['Beast Chain power-up: Thunder → Ox → Dog → Dragon → flurry', 'Beast Chain power-up: Thunder → Dog → Ox → Fang', 'Beast Chain power-up: Thunder → Dog → Dragon → flurry', 'Beast Chain power-up: Thunder → Ox → Fang → Dragon → flurry', 'Rabbit Moon Leap: anti-air bounce', 'Air chain → Bird Wheel → Triangle Kick → Back Kick', 'Counter-hit Horse Hoof Kick link'] };
+const COMBO_FORCE = { psychic: ['Spell Route: 10 inputs'], staff: ['Cyclone Cartwheel air chain'], brawler: ['Carry to the wall: Push Palm → Rush Kick → Wall Smash Palm'], ninja: ['Beast Chain power-up: Thunder → Ox → Dog → Dragon → flurry', 'Beast Chain power-up: Thunder → Dog → Ox → Fang', 'Beast Chain power-up: Thunder → Dog → Dragon → flurry', 'Beast Chain power-up: Thunder → Ox → Fang → Dragon → flurry', 'Rabbit Moon Leap: anti-air bounce', 'Air chain → Bird Wheel → Triangle Kick → Back Kick', 'Counter-hit Horse Hoof Kick link'] };
 for (const key of Object.keys(COMBO_FORCE)) { const all = COMBO_SET[key] || [], pick = COMBO_PICK[key]; if (!pick || !pick.length) continue;
   const bare = n => n.replace(/^\d+\.\s/, ''), have = new Set(pick.map(bare)), add = COMBO_FORCE[key].filter(n => !have.has(n) && all.some(d => bare(d.name) === n)).map(n => all.find(d => bare(d.name) === n).name);
   const at = pick.findIndex(n => /^\d*\.?\s*(Longest|Max damage)/.test(n)); if (at < 0) pick.push(...add); else pick.splice(at, 0, ...add); }
