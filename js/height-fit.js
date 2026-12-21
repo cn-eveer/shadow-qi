@@ -57,7 +57,7 @@ function hfWeaponPose(f, mv, p0) {
       const o = hfOpp(f), z = hfTgtZ(o || f, mv.hfClass) || hfZones(f); if (!z) return; const b = hfBand(mv.hfClass, z), s = f.ch.scale || 1, p = { ...f.pose }, J = solve(p), hu = f.hipUp || 0;
       const G = { a1: [J.s1, J.h1, SEG.UA, SEG.LA, 'za1'], a2: [J.s2, J.h2, SEG.UA, SEG.LA, 'za2'], l1: [J.p1, J.f1, SEG.TH, SEG.SH, 'zl1'], l2: [J.p2, J.f2, SEG.TH, SEG.SH, 'zl2'] };
       const lbF = typeof LB_HIT !== 'undefined' && LB_HIT.has(f.key); // (limb-box fighters: the blow is thrown by the limb reaching furthest forward, the one lbHit boxes: aim that one)
-      const kKick = HF_RISE_KEYS.has(f.key) && /Kick|Heel|Stomp|Shin/.test(mv.label || '');
+      const kKick = HF_RISE_KEYS.has(f.key) && /Kick|Heel|Stomp|Shin|Knee/.test(mv.label || '');
       if (kKick && !mv.hfG && typeof mv.poseFn === 'function') { try { const JA = solve(mv.poseFn(f, S + 1) || f.pose); mv.hfG = JA.f1[0] + JA.f1[1] >= JA.f2[0] + JA.f2[1] ? 'l1' : 'l2'; } catch (e) {} } // (Kuro's kicks: the kicking leg is the one that is forward and up in the active pose)
       if (!mv.hfG || (!kKick && mf < (lbF ? S + 2 : S - 2))) { const J0 = solve(POSES[f.ch.idle]); const T0 = { a1: J0.h1, a2: J0.h2, l1: J0.f1, l2: J0.f2 }; let best = null; // (the throwing limb: the hand or foot that has moved furthest from the idle stance, the one reaching furthest forward on a tie)
         for (const g of f.key === 'ninja' && /Kick/.test(mv.label || '') ? ['l1', 'l2'] : ['a1', 'a2', 'l1', 'l2']) { const t = G[g][1], sc = kKick ? t[1] : lbF ? t[0] : Math.hypot(t[0] - T0[g][0], t[1] - T0[g][1]) + 0.3 * t[0]; if (!best || sc > best.x) best = { g, x: sc }; } mv.hfG = best.g; }

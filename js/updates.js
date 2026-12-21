@@ -4,6 +4,12 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.7.23', date: '2026-12-21', notes: [
+    'マイル：UとIがパンチに、Jが膝蹴りになった（Iの中段かかと落としは廃止）。',
+    'マイル：新連携「スプリントバラージ」10ヒット。U → U, J, I, J, K → → + K, → → + U, U, K。',
+    'マイル：最初の6発が連続技。7〜10発目は6発目のKがヒットしたときだけつながる。',
+    'マイル：6発目以降、相手は空中で保持され、ジャグル・バウンドには数えない。',
+  ] },
   { v: '1.7.22', date: '2026-12-20', notes: [
     'ライラ：パワーアップ中、射程内（約410px）の相手に自動で狙いが合う（地上・空中とも）。',
     'ライラ：パワーアップ中、射程内の相手はさらに遅くなり、ほとんどジャンプできない。',
