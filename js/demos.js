@@ -739,7 +739,7 @@ function demoUpkeep() { // show the name, play it, wait for things to settle, mo
   else if (st.phase === 'run') {
     const settled = a.state !== 'attack' && !projs.length && ['stand', 'crouch', 'guard', 'down', 'getup', 'recover'].includes(b.state);
     st.idle = ((st.i >= d.steps.length || st.t > 300) && settled) ? st.idle + 1 : 0;
-    if (st.idle > 45 || st.t > 420) { st.phase = 'outro'; st.t = 0; }
+    if (st.idle > 45 || st.t > (d.steps.length >= 10 ? 760 : 420)) { st.phase = 'outro'; st.t = 0; } // (a 10-step route plays about 500 frames)
   } else if (st.phase === 'outro' && st.t >= 50) setupDemo(game.demoLoop ? game.demoIdx : (game.demoIdx + 1) % curDemos().length); // (auto replay: the same sample again)
 }
 function demoAction(t) {

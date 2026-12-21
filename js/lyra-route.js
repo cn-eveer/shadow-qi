@@ -12,15 +12,15 @@ const LYR_BUF = 36, LYR_HOLD = 12, LYR_WIN = 14, LYR_GMIN = -10, LYR_PLUS = 4, /
 Object.assign(LABEL_JA, { 'Echo Glyph': '共鳴の印', 'Echo Ripple': '共鳴の波紋', 'Echo Glyph 2': '共鳴の印 II', 'Echo Ripple 2': '共鳴の波紋 II', 'Grasping Hands': '掴む手', 'Violet Fist': '紫紺の拳', 'Glyph Detonation': '印の爆破', 'Gravity Crush': '重力圧', 'Zenith Fall': '天頂落とし' });
 // b = button, ff/bk = forward/back double tap, su/ac/rc = frames, d = Lyra-to-opponent distance keys [frames after contact, distance, height]
 const LYRS = {
-  2: { b: 'lk', lab: 'Echo Glyph', su: 10, ac: 10, rc: 15, dmg: 10, h: 'low', shell: 'k', keep: 'floorGlyph', opp: [[0, 118, 0]] },
-  3: { b: 'lp', lab: 'Echo Ripple', su: 10, ac: 10, rc: 15, dmg: 10, h: 'mid', shell: 'p', keep: 'psyFist', opp: [[0, 120, 0]] },
-  4: { b: 'lk', lab: 'Echo Glyph 2', su: 10, ac: 10, rc: 15, dmg: 10, h: 'low', shell: 'k', keep: 'floorGlyph', opp: [[0, 122, 0]] },
-  5: { b: 'lp', lab: 'Echo Ripple 2', su: 12, ac: 12, rc: 15, dmg: 14, h: 'mid', shell: 'p', keep: 'psyFist', opp: [[0, 124, 0]] },
-  6: { b: 'hk', bk: 1, lab: 'Grasping Hands', su: 16, ac: 15, rc: 26, dmg: 18, h: 'low', shell: 'p', unbl: 1, avoid: 1, opp: [[0, 112, 0], [12, 96, 56]] },
-  7: { b: 'hk', ff: 1, lab: 'Violet Fist', su: 16, ac: 15, rc: 18, dmg: 26, h: 'mid', shell: 'p', opp: [[0, 150, 56], [12, 236, 74]] },
-  8: { b: 'hp', lab: 'Glyph Detonation', su: 12, ac: 12, rc: 17, dmg: 20, h: 'mid', shell: 'p', opp: [[0, 196, 70], [10, 168, 96]] },
-  9: { b: 'hk', lab: 'Gravity Crush', su: 12, ac: 12, rc: 18, dmg: 14, h: 'mid', shell: 'p', opp: [[0, 150, 96], [10, 112, 62]] },
-  10: { b: 'hk', lab: 'Zenith Fall', su: 16, ac: 12, rc: 22, dmg: 40, h: 'mid', shell: 'p', kd: true, opp: [[0, 112, 40]] },
+  2: { b: 'lk', lab: 'Echo Glyph', su: 10, ac: 18, rc: 15, dmg: 10, h: 'low', shell: 'k', keep: 'floorGlyph', opp: [[0, 118, 0]] },
+  3: { b: 'lp', lab: 'Echo Ripple', su: 10, ac: 18, rc: 15, dmg: 10, h: 'mid', shell: 'p', keep: 'psyFist', opp: [[0, 120, 0]] },
+  4: { b: 'lk', lab: 'Echo Glyph 2', su: 10, ac: 18, rc: 15, dmg: 10, h: 'low', shell: 'k', keep: 'floorGlyph', opp: [[0, 122, 0]] },
+  5: { b: 'lp', lab: 'Echo Ripple 2', su: 12, ac: 20, rc: 15, dmg: 14, h: 'mid', shell: 'p', keep: 'psyFist', opp: [[0, 124, 0]] },
+  6: { b: 'hk', bk: 1, lab: 'Grasping Hands', su: 16, ac: 28, rc: 26, dmg: 18, h: 'low', shell: 'p', unbl: 1, avoid: 1, opp: [[0, 112, 0], [12, 96, 56]] },
+  7: { b: 'hk', ff: 1, lab: 'Violet Fist', su: 16, ac: 28, rc: 18, dmg: 26, h: 'mid', shell: 'p', opp: [[0, 150, 56], [12, 236, 74]] },
+  8: { b: 'hp', lab: 'Glyph Detonation', su: 12, ac: 24, rc: 17, dmg: 20, h: 'mid', shell: 'p', opp: [[0, 196, 70], [10, 168, 96]] },
+  9: { b: 'hk', lab: 'Gravity Crush', su: 12, ac: 24, rc: 18, dmg: 14, h: 'mid', shell: 'p', opp: [[0, 150, 96], [10, 112, 62]] },
+  10: { b: 'hk', lab: 'Zenith Fall', su: 16, ac: 28, rc: 22, dmg: 40, h: 'mid', shell: 'p', kd: true, opp: [[0, 112, 40]] },
 };
 const LYR_COL = ['103,232,249', '103,232,249', '165,243,252', '165,243,252', '94,234,212', '94,234,212', '165,243,252', '103,232,249', '224,251,255', '224,251,255']; // 1.7.23 owner picked style B (crystal): cyan / ice white
 const LYR_ICE = '224,251,255';
@@ -40,6 +40,21 @@ function lyrHands(f, o, R, S, mf) { // step 6 (owner: 'hands from forward and ba
     parts.push({ type: 'ray', x: tipX + side * 10, y: cy - 8, x1: tipX + side * 10, y1: cy + 8, life: 2, max: 2, col: LYR_ICE, w: 1.6 }); // palm
     for (let i = -2; i <= 2; i++) { const a = face + i * (0.34 - 0.2 * k), len = 34 - 8 * k; parts.push({ type: 'ray', x: tipX + side * 6, y: cy + i * 5, x1: tipX + side * 6 + Math.cos(a) * len, y1: cy + i * 5 + Math.sin(a) * len, life: 2, max: 2, col: i % 2 ? col : LYR_ICE, w: 1.2 }); } }
   if (mf % 3 === 0) parts.push({ type: 'ring', x: cx, y: cy, r: 40 - 22 * k, vr: -2, life: 8, max: 8, col }); }
+/* ---- sustained spell during the ACTIVE frames (1.7.23, owner: 'not fancy, active frames short'): the blow lands on the contact frame, the spell keeps playing until the active frames end ---- */
+function lyrFxSustain(f, o, n, S, mf) { const age = mf - (S.su + 1); if (age <= 0 || age > S.ac) return; const col = LYR_COL[n - 1], hx = o.x - f.facing * 4, hy = GROUND - Math.max(o.y, 0) - (S.h === 'low' ? 22 : 74), k = age / S.ac, fin = n === 10;
+  if (age % 2 === 0) parts.push({ type: 'ring', x: hx, y: hy, r: 46 * (1 - k) + 8, vr: -2.4, life: 7, max: 7, col: age % 4 ? LYR_ICE : col });
+  if (age % 3 === 0) { const a = rnd(0, 6.283), d = 34 + 22 * (1 - k); lyrSpike(hx + Math.cos(a) * d, hy + Math.sin(a) * d, a + Math.PI, 26 + 16 * (1 - k), age % 2 ? col : LYR_ICE, 1, 8); }
+  if (age % 4 === 0) parts.push({ type: 'spark', x: hx, y: hy, vx: rnd(-5, 5), vy: rnd(-6, 1), life: 12, max: 12, col });
+  if (n === 2 || n === 4) { if (age % 3 === 0) parts.push({ type: 'ering', x: o.x + rnd(-30, 30), y: GROUND - 4, r: 6, vr: 3, life: 10, max: 10, col }); }
+  if (n === 3 || n === 5) { const tx = f.x + f.facing * 34, ty = GROUND - f.y - 150; if (age % 2 === 0) parts.push({ type: 'ray', x: tx, y: ty, x1: hx + rnd(-14, 14), y1: hy + rnd(-18, 18), life: 4, max: 4, col: LYR_ICE, w: 0.8 }); }
+  if (n === 6) for (const side of [-1, 1]) if (age % 2 === 0) lyrSpike(hx + side * (40 - 22 * k), hy + rnd(-12, 12), side > 0 ? Math.PI : 0, 30, col, 1.1, 5);
+  if (n === 7) { const x = hx - f.facing * 30 + f.facing * age * 7; parts.push({ type: 'ray', x, y: hy - 10, x1: x + f.facing * 46, y1: hy - 10, life: 4, max: 4, col, w: 1.2 }); parts.push({ type: 'ray', x, y: hy + 12, x1: x + f.facing * 46, y1: hy + 12, life: 4, max: 4, col: LYR_ICE, w: 0.8 }); }
+  if (n === 8 && age % 3 === 0) for (let i = 0; i < 6; i++) { const a = i * 1.047 + age * 0.2; lyrSpike(hx, hy, a, 38 + 24 * k, i % 2 ? LYR_ICE : col, 1, 6); }
+  if (n === 9 && age % 4 === 0) for (const side of [-1, 1]) lyrSpike(hx + side * (86 - 60 * k), hy, side > 0 ? Math.PI : 0, 54, col, 2, 6);
+  if (fin) { if (age % 3 === 0) { parts.push({ type: 'ray', x: hx, y: hy - 190, x1: hx, y1: hy, life: 5, max: 5, col: LYR_ICE, w: 2.2 }); parts.push({ type: 'ering', x: o.x, y: GROUND - 4, r: 10, vr: 7, life: 12, max: 12, col }); } if (age % 6 === 0) game.shake = Math.max(game.shake, 5); } }
+/* an orbiting crystal halo around Lyra for as long as the route lives (drawing only) */
+function lyrHalo(f, R) { if (game.frame % 2) return; const t = game.frame * 0.12, cx = f.x, cy = GROUND - f.y - 78, col = LYR_COL[Math.min(9, R.n - 1)];
+  for (let i = 0; i < 3; i++) { const a = t + i * 2.094, x = cx + Math.cos(a) * 46, y = cy + Math.sin(a) * 20 - 6; lyrSpike(x, y, a + 1.57, 14, i % 2 ? LYR_ICE : col, 0.9, 5); } }
 function lyrFxHit(f, o, n, S, res) { const col = LYR_COL[n - 1], hx = o.x - f.facing * 4, hy = GROUND - Math.max(o.y, 0) - (S.h === 'low' ? 22 : 74);
   if (res === 'block') { sparks(hx, hy, 'block'); parts.push({ type: 'ring', x: hx, y: hy, r: 8, vr: 5, life: 10, max: 10, col: '170,210,255' }); game.shake = Math.max(game.shake, 1.5); return; }
   const fin = n === 10, big = n === 6 || n === 7 || n === 8, k = fin ? 3 : big ? 1.6 : 1;
@@ -112,6 +127,8 @@ function lyrBegin(f, o, n, mv) { const S = LYRS[n], R = f.lyR; if (!S || !R) ret
     if (R.n >= 2 && mv && S) { f.vx = 0; f.vy = 0; f.y = 0; f.facing = R.dir;
       if (R.hit) { mv.active = S.ac; mv.recovery = R.gRec != null ? R.gRec : S.rc; }
       if (LYR_FX && R.n === 6 && !R.hit && f.mf <= S.su) lyrHands(f, o, R, S, f.mf);
+      if (LYR_FX && R.hit) lyrFxSustain(f, o, R.n, S, f.mf);
+      if (LYR_FX) lyrHalo(f, R);
       if (!R.hit && f.mf === R.tc) { let res;
         if (S.avoid && (o.y > 12 || o.state === 'jump')) res = null; // Grasping Hands: a jump avoids it (the route ends here, the last four steps never start)
         else res = lyrStrike(f, o, S);
