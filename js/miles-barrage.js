@@ -58,7 +58,7 @@ function mbStrike(f, o, S) { // the blow of a step: applied by hand, a guarantee
   const touch = { x0: hu.x0, x1: hu.x1, y0: hu.y0, y1: hu.y1 };
   const y0 = o.y; o.y = 0; // (an opponent in the air would be taken for a juggle: the engine sees a body on the floor, the script puts the height back)
   const res = applyHit(f, o, hit, side, touch, hu); o.y = y0;
-  if (o.state !== 'hitstun' && o.state !== 'down' && o.state !== 'getup' && !S.kd) { o.state = 'hitstun'; o.st = 0; o.stun = S.su + 24; o.vx = 0; o.vy = 0; }
+  if (res === 'hit' && o.state !== 'hitstun' && o.state !== 'down' && o.state !== 'getup' && !S.kd) { o.state = 'hitstun'; o.st = 0; o.stun = S.su + 24; o.vx = 0; o.vy = 0; }
   o.juggle = false; o.kJug = false; o.bounced = false;
   if (S.kd && res) { o.vy = -13; o.vx = 0; o.mbAir = false; } // (the finisher slams them down: no rise, no bounce)
   if (res) { f.hitCount++; f.lastHitMf = f.mf; f.hitConnected = true; f.lastResult = res; }
@@ -80,18 +80,18 @@ function mbBegin(f, o, n, mv) { // a step starts: its numbers go on the move the
 { const base = update; update = function (f, o, inp) {
   if (MB_ON && f && f.key === 'miles' && isSpec(f) && o) {
     let R = f.mbR;
-    if (!R && f.state === 'attack' && f.move && f.move.label === 'Flash Jab' && f.hitConnected && f.lastResult === 'hit' && o.state === 'hitstun' && f.y <= 0 && !f.move.mbRoute) { // step 1: his own jab has hit
-      R = f.mbR = { alive: true, o, n: 1, dir: Math.sign(o.x - f.x) || f.facing, x0: o.x, y0: o.y, hit: true, endAt: null, tc: 0 }; f.move.mbN = 1; }
+    if (!R && f.state === 'attack' && f.move && f.move.label === 'Flash Jab' && f.hitConnected && (f.lastResult === 'hit' || f.lastResult === 'block') && (o.state === 'hitstun' || o.state === 'blockstun') && f.y <= 0 && !f.move.mbRoute) { // step 1: his own jab has hit
+      R = f.mbR = { alive: true, o, n: 1, dir: Math.sign(o.x - f.x) || f.facing, x0: o.x, y0: o.y, hit: true, lastRes: f.lastResult, endAt: null, tc: 0 }; f.move.mbN = 1; }
     if (R && R.alive && inp && inp.btn) R.buf = { btn: inp.btn, ff: !!inp.ff, t: game.frame }; // (the route reads the press itself: the engine's own buffering would start a loose normal)
     if (R && R.alive) { const S = MBS[R.n + 1], mv0 = f.state === 'attack' && f.move && f.move.mbN === R.n ? f.move : null, B = R.buf;
-      if (S && B && game.frame - B.t <= 8 && R.hit && (!mv0 || f.mf >= R.tc + 1) && B.btn === S.b && B.ff === !!S.id) {
+      if (S && B && game.frame - B.t <= 8 && R.hit && (R.n + 1 < 7 || R.lastRes === 'hit') && (!mv0 || f.mf >= R.tc + 1) && B.btn === S.b && B.ff === !!S.id) {
         R.buf = null; f.mbForce = R; f.recBuf = null; const isP = S.b === 'lp' || S.b === 'hp', st = S.b === 'hp' || S.b === 'hk' ? 1 : 0;
         const nm = normalMove(f.ch, isP ? 'p' : 'k', st, 's'); if (nm) { startMove(f, nm, st); R = f.mbR; } else f.mbForce = null; } }
     if (R && R.alive) { f.recBuf = null; }
     if (R && R.alive) { f.resting = 0; f.atkCD = 0; f.pexch = null; // (no push-back hold: the script places him)
       const mv = f.state === 'attack' && f.move && f.move.mbN === R.n ? f.move : null;
       if (!mv && R.endAt == null) R.endAt = game.frame;
-      if ((!mv && game.frame - R.endAt > MB_WIN) || o.state === 'down' || o.state === 'getup' || o.state === 'blockstun' || (f.state !== 'attack' && f.state !== 'stand' && f.state !== 'crouch' && f.state !== 'jump')) { f.mbR = null; mbRelease(f, o); R = null; } }
+      if ((!mv && game.frame - R.endAt > MB_WIN) || o.state === 'down' || o.state === 'getup' || (f.state !== 'attack' && f.state !== 'stand' && f.state !== 'crouch' && f.state !== 'jump')) { f.mbR = null; mbRelease(f, o); R = null; } }
   }
   const r = base.apply(this, arguments);
   if (MB_ON && f && f.key === 'miles' && f.mbR && f.mbR.alive && o) { const R = f.mbR, S = MBS[R.n], mv = f.state === 'attack' && f.move && f.move.mbN === R.n ? f.move : null;
@@ -99,10 +99,10 @@ function mbBegin(f, o, n, mv) { // a step starts: its numbers go on the move the
       const k = mbKeys(S, f.mf, R.s0); f.x = clamp(o.x - R.dir * k.s, WALL_L, WALL_R); f.y = Math.max(0, k.y); f.vx = 0; f.vy = 0; f.facing = R.dir * k.fs;
       if (S.tr && Math.abs(k.s - (R.lastS == null ? k.s : R.lastS)) > 14) { for (let i = 0; i < 2; i++) parts.push({ type: 'speed', x: f.x - f.facing * (10 + i * 22), y: GROUND - f.y - 60 - i * 8, vx: -f.facing * 4, vy: 0, life: 8, max: 8, col: f.ch.fxCol }); }
       R.lastS = k.s; if (R.hit) { mv.active = S.ac || 8; mv.recovery = S.rc || 4; } // (the engine cuts a normal's active frames on contact: the route's step plays its own length)
-      if (!R.hit && f.mf === R.tc) { const res = mbStrike(f, o, S); R.hit = true; if (res !== 'hit') { f.mbR = null; mbRelease(f, o); return r; } R.tcFrame = game.frame; if (S.kd) { f.mbR.alive = false; f.mbR = null; o.mbAir = false; return r; } } }
-    if (R.n >= 2 && mv && o.state === 'hitstun') { // (hit 1, the plain jab, keeps its own frame data: the hold only starts with step 2, while a step is playing) // the carry: held in plain hit-stun, placed by the script, never a juggle
+      if (!R.hit && f.mf === R.tc) { const res = mbStrike(f, o, S); R.hit = true; R.lastRes = res; if (res !== 'hit' && res !== 'block') { f.mbR = null; mbRelease(f, o); return r; } R.tcFrame = game.frame; if (S.kd) { f.mbR.alive = false; f.mbR = null; o.mbAir = false; return r; } } }
+    if (R.n >= 2 && mv && (o.state === 'hitstun' || o.state === 'blockstun')) { const gd = o.state === 'blockstun'; // (hit 1, the plain jab, keeps its own frame data: the hold only starts with step 2, while a step is playing) // the carry: held in plain hit-stun, placed by the script, never a juggle
       o.stun = Math.max(o.stun || 0, (o.st || 0) + MB_HOLD); o.vx = 0; o.vy = 0; o.juggle = false; o.kJug = false;
-      if (R.n >= 2 && S && mv) { let q; if (f.mf < R.tc) { const e = mbEase(f.mf / Math.max(1, R.tc)), k0 = S.opp[0]; q = { x: k0[1] * e, y: R.y0 + (k0[2] - R.y0) * e }; } else q = mbOpp(S, R, f.mf - R.tc); o.x = clamp(R.x0 + R.dir * q.x, WALL_L, WALL_R); o.y = Math.max(0, q.y); o.mbAir = o.y > 6; R.y1 = o.y; R.x1 = o.x; }
+      if (R.n >= 2 && S && mv) { let q; if (f.mf < R.tc) { const e = mbEase(f.mf / Math.max(1, R.tc)), k0 = S.opp[0]; q = { x: k0[1] * e, y: R.y0 + (k0[2] - R.y0) * e }; } else q = mbOpp(S, R, f.mf - R.tc); o.x = clamp(R.x0 + R.dir * q.x, WALL_L, WALL_R); o.y = gd ? 0 : Math.max(0, q.y); o.mbAir = o.y > 6; R.y1 = o.y; R.x1 = o.x; }
       else if (R.n >= 2 && R.x1 != null) { o.x = R.x1; o.y = R.y1; o.mbAir = o.y > 6; }
       if (R.n === 1 && !mv && R.endAt == null) R.endAt = game.frame; } }
   return r; }; }
