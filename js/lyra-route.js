@@ -7,7 +7,8 @@
    So the string is SIX hits (J J U J U ← ← K); the last four only start if step 6 HIT. If step 6 is avoided the route ends. A parried step 7 ends it too, and every step needs the one before to have hit.
    Each step plays its whole start-up + active + recovery (frame rules); the opponent is held in hit-stun (no juggle, no bounce counted). The engine's own hit check is off while a route step plays; the blow is applied by hand at the contact frame. LYR_ON = false switches it off. */
 let LYR_ON = true, LYR_FX = true;
-const LYR_BUF = 36, LYR_HOLD = 12, LYR_WIN = 14, LYR_GMIN = -6, LYR_GFIN = -16, LYR_GLEFT = 8;
+const LYR_BUF = 36, LYR_HOLD = 12, LYR_WIN = 14, LYR_GMIN = -10, LYR_PLUS = 4, // 1.7.23 owner: 'no too much plus on hit, slow if guarded properly': a step nobody has queued a follow-up for leaves +4 on hit (was +10), a guarded step -10 (was -6)
+   LYR_GFIN = -16, LYR_GLEFT = 8;
 Object.assign(LABEL_JA, { 'Echo Glyph': '共鳴の印', 'Echo Ripple': '共鳴の波紋', 'Echo Glyph 2': '共鳴の印 II', 'Echo Ripple 2': '共鳴の波紋 II', 'Grasping Hands': '掴む手', 'Violet Fist': '紫紺の拳', 'Glyph Detonation': '印の爆破', 'Gravity Crush': '重力圧', 'Zenith Fall': '天頂落とし' });
 // b = button, ff/bk = forward/back double tap, su/ac/rc = frames, d = Lyra-to-opponent distance keys [frames after contact, distance, height]
 const LYRS = {
@@ -120,6 +121,7 @@ function lyrBegin(f, o, n, mv) { const S = LYRS[n], R = f.lyR; if (!S || !R) ret
         if (LYR_FX) lyrFxHit(f, o, R.n, S, res); if (S.kd) { f.lyR.alive = false; f.lyR = null; o.mbAir = false; return r; } } }
     if (R.n >= 2 && mv && (o.state === 'hitstun' || o.state === 'blockstun')) { const gd = o.state === 'blockstun';
       if (gd && f.mf > R.tc) { const left = Math.max(1, mv.startup + mv.active + mv.recovery - f.mf); o.stun = (o.st || 0) + Math.max(1, left + (R.n === 5 ? LYR_GFIN : LYR_GMIN)); }
+      else if (f.mf > R.tc && !(R.buf && game.frame - R.buf.t <= LYR_BUF)) { const left = Math.max(1, mv.startup + mv.active + mv.recovery - f.mf); o.stun = (o.st || 0) + left + LYR_PLUS; } // (no follow-up queued: the hit plus is +4, they are not held until the next press)
       else o.stun = Math.max(o.stun || 0, (o.st || 0) + LYR_HOLD);
       o.vx = 0; o.vy = 0; o.juggle = false; o.kJug = false;
       let q; if (f.mf < R.tc) { const e = lyrEase(f.mf / Math.max(1, R.tc)), k0 = S.opp[0]; q = { d: R.d0 + (k0[1] - R.d0) * e, y: R.y0 + (k0[2] - R.y0) * e }; } else q = lyrOpp(S, R, f.mf - R.tc);

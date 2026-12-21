@@ -9,7 +9,7 @@
    Exception to 'every hit plays its whole recovery' (owner chose style B, the fast one): route steps are short (start-up + 8F active + 4F recovery). MB_ON = false switches it all off. */
 let MB_ON = true;
 const MB_WIN = 14;          // frames after a step has ended in which the next press still continues the route
-const MB_GMIN = -6, MB_GFIN = -16, MB_GLEFT = 8; // guard minus of a guarded step / of the sixth (the string's finisher)
+const MB_GMIN = -10, MB_GFIN = -16, MB_GLEFT = 8, MB_PLUS = 4; // 1.7.23 owner: 'no too much plus on hit, slow if guarded properly': no follow-up queued = +4 on hit (was +10), guarded step -10 (was -6); // guard minus of a guarded step / of the sixth (the string's finisher)
 const MB_BUF = 36;         // a press is kept this long (a step plays its WHOLE start-up + active + recovery before the next one starts, like every string)
 const MB_HOLD = 12;         // the opponent is kept in hit-stun at least this long past the present frame
 Object.assign(POSES, (() => { const P = (t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l) => ({ t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l }); return {
@@ -138,6 +138,7 @@ function mbBegin(f, o, n, mv) { // a step starts: its numbers go on the move the
       if (!R.hit && f.mf === R.tc) { const res = mbStrike(f, o, S); R.hit = true; R.lastRes = res; R.gRec = null; if (res === 'block') R.gRec = Math.max(S.rc || 4, MB_GLEFT - (R.n === 6 ? MB_GFIN : MB_GMIN) - (S.ac || 8));  /* guarded: Miles stays busy |minus| frames longer than their guard stun */ if (res !== 'hit' && res !== 'block') { f.mbR = null; mbRelease(f, o); return r; } R.tcFrame = game.frame; if (MB_FX) mbFxHit(f, o, R.n, S, res); if (S.kd) { f.mbR.alive = false; f.mbR = null; o.mbAir = false; return r; } } }
     if (R.n >= 2 && mv && (o.state === 'hitstun' || o.state === 'blockstun')) { const gd = o.state === 'blockstun'; // (hit 1, the plain jab, keeps its own frame data: the hold only starts with step 2, while a step is playing) // the carry: held in plain hit-stun, placed by the script, never a juggle
       if (gd && f.mf > R.tc) { const left = Math.max(1, mv.startup + mv.active + mv.recovery - f.mf); o.stun = (o.st || 0) + Math.max(1, left + (R.n === 6 ? MB_GFIN : MB_GMIN)); } // (a guarded step: they are free |minus| frames BEFORE Miles is, the finisher −16 like every string)
+      else if (f.mf > R.tc && !(R.buf && game.frame - R.buf.t <= MB_BUF)) { const left = Math.max(1, mv.startup + mv.active + mv.recovery - f.mf); o.stun = (o.st || 0) + left + MB_PLUS; } // (no follow-up queued: hit plus +4)
       else o.stun = Math.max(o.stun || 0, (o.st || 0) + MB_HOLD); o.vx = 0; o.vy = 0; o.juggle = false; o.kJug = false;
       if (R.n >= 2 && S && mv) { let q; if (f.mf < R.tc) { const e = mbEase(f.mf / Math.max(1, R.tc)), k0 = S.opp[0]; q = { x: k0[1] * e, y: R.y0 + (k0[2] - R.y0) * e }; } else q = mbOpp(S, R, f.mf - R.tc); o.x = clamp(R.x0 + R.dir * q.x, WALL_L, WALL_R); o.y = gd ? 0 : Math.max(0, q.y); o.mbAir = o.y > 6; R.y1 = o.y; R.x1 = o.x; }
       else if (R.n >= 2 && R.x1 != null) { o.x = R.x1; o.y = R.y1; o.mbAir = o.y > 6; }
