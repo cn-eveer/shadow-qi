@@ -2,7 +2,7 @@
 /* ===== Lyra: SPELL ROUTE (1.7.23, owner: "10 inputs: J J U J U as a 5-hit string, + ← ← + K, then → → + K, I, K, K") =====
    Same machinery as Miles's Sprint Barrage (js/miles-barrage.js), but Lyra stays where she is and the opponent is carried in plain hit-stun in front of her.
      1 J (her own Floor Glyph; hit OR guarded arms the route)  2 J  3 U  4 J  5 U   = the 5-hit string, works when GUARDED (step 5 leaves −16 like every string finisher)
-     6 ← ← + K  Grasping Hands: NOT a trap here, hands rise from the floor in front of and below her; unblockable, but a JUMP (or any airborne opponent) avoids it
+     6 ← ← + K  Grasping Hands: NOT a trap here, crystal claws reach in horizontally from in front of and from behind him (1.7.23 owner pick of style B); unblockable, but a JUMP (or any airborne opponent) avoids it
      7 → → + K Violet Fist   8 I Glyph Detonation   9 K Gravity Crush   10 K Zenith Fall (knockdown, no bounce)
    So the string is SIX hits (J J U J U ← ← K); the last four only start if step 6 HIT. If step 6 is avoided the route ends. A parried step 7 ends it too, and every step needs the one before to have hit.
    Each step plays its whole start-up + active + recovery (frame rules); the opponent is held in hit-stun (no juggle, no bounce counted). The engine's own hit check is off while a route step plays; the blow is applied by hand at the contact frame. LYR_ON = false switches it off. */
@@ -21,7 +21,9 @@ const LYRS = {
   9: { b: 'hk', lab: 'Gravity Crush', su: 12, ac: 12, rc: 18, dmg: 14, h: 'mid', shell: 'p', opp: [[0, 150, 96], [10, 112, 62]] },
   10: { b: 'hk', lab: 'Zenith Fall', su: 16, ac: 12, rc: 22, dmg: 40, h: 'mid', shell: 'p', kd: true, opp: [[0, 112, 40]] },
 };
-const LYR_COL = ['210,180,255', '210,180,255', '225,170,255', '225,170,255', '255,150,255', '235,120,255', '170,150,255', '255,210,255', '190,235,255', '255,255,255'];
+const LYR_COL = ['103,232,249', '103,232,249', '165,243,252', '165,243,252', '94,234,212', '94,234,212', '165,243,252', '103,232,249', '224,251,255', '224,251,255']; // 1.7.23 owner picked style B (crystal): cyan / ice white
+const LYR_ICE = '224,251,255';
+const lyrSpike = (x, y, a, len, col, w, life) => parts.push({ type: 'ray', x, y, x1: x + Math.cos(a) * len, y1: y + Math.sin(a) * len, life: life || 12, max: life || 12, col, w: w || 1 }); // one crystal shard (a fat ray with a white core)
 const lyrAlive = f => !!(f && f.lyR && f.lyR.alive);
 const lyrEase = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 2.2);
 function lyrOpp(S, R, mfc) { let pd = R.d0, py = R.y0, pt = 0, d = pd, y = py; for (const k of S.opp) { if (mfc >= k[0]) { pd = k[1]; py = k[2]; pt = k[0]; d = pd; y = py; } else { const e = lyrEase((mfc - pt) / Math.max(1, k[0] - pt)); return { d: pd + (k[1] - pd) * e, y: py + (k[2] - py) * e }; } } return { d, y }; }
@@ -30,25 +32,34 @@ function lyrRelease(f, o) { const R = f.lyR; f.lyR = null; if (!R || !o) return;
 /* ---- effects: a spell per step (drawing only) ---- */
 function lyrFxStart(f, n) { const col = LYR_COL[n - 1], x = f.x + f.facing * 34, y = GROUND - f.y - 150;
   parts.push({ type: 'ring', x, y, r: 8, vr: 4 + n * 0.4, life: 10, max: 10, col }); for (let i = 0; i < 4; i++) parts.push({ type: 'spark', x, y, vx: rnd(-3, 3), vy: rnd(-4, 1), life: 12, max: 12, col }); sfx('select'); }
-function lyrHands(f, o, R, S, mf) { // step 6: two hands rise from the floor in front of and below the opponent
-  const k = Math.min(1, Math.max(0, (mf - 2) / Math.max(1, S.su - 2))), h = 14 + 86 * lyrEase(k), col = LYR_COL[5];
-  for (const dx of [-26, 26]) { const bx = f.x + R.dir * R.hd + dx, by = GROUND - 2;
-    parts.push({ type: 'ray', x: bx, y: by, x1: bx + dx * 0.15, y1: by - h, life: 2, max: 2, col, w: 1.5 });
-    for (let i = -2; i <= 2; i++) parts.push({ type: 'ray', x: bx + dx * 0.15, y: by - h, x1: bx + dx * 0.15 + i * 9, y1: by - h - 16 - Math.abs(i) * -3, life: 2, max: 2, col, w: 0.8 }); }
-  if (mf % 3 === 0) parts.push({ type: 'ering', x: f.x + R.dir * R.hd, y: GROUND - 3, r: 10, vr: 4, life: 12, max: 12, col }); }
+function lyrHands(f, o, R, S, mf) { // step 6 (owner: 'hands from forward and backward, not from below'): two crystal claws reach in at chest height, one from Lyra's side and one from behind him, and close on him
+  const k = Math.min(1, Math.max(0, (mf - 2) / Math.max(1, S.su - 2))), e = lyrEase(k), col = LYR_COL[5], cx = f.x + R.dir * R.hd, cy = GROUND - 58;
+  for (const side of [-1, 1]) { const tipX = cx + side * (112 - 92 * e), face = side > 0 ? Math.PI : 0; // face = the way the claw reaches (toward him)
+    parts.push({ type: 'ray', x: tipX + side * 74, y: cy, x1: tipX + side * 8, y1: cy, life: 2, max: 2, col, w: 1.1 }); // forearm
+    parts.push({ type: 'ray', x: tipX + side * 10, y: cy - 8, x1: tipX + side * 10, y1: cy + 8, life: 2, max: 2, col: LYR_ICE, w: 1.6 }); // palm
+    for (let i = -2; i <= 2; i++) { const a = face + i * (0.34 - 0.2 * k), len = 34 - 8 * k; parts.push({ type: 'ray', x: tipX + side * 6, y: cy + i * 5, x1: tipX + side * 6 + Math.cos(a) * len, y1: cy + i * 5 + Math.sin(a) * len, life: 2, max: 2, col: i % 2 ? col : LYR_ICE, w: 1.2 }); } }
+  if (mf % 3 === 0) parts.push({ type: 'ring', x: cx, y: cy, r: 40 - 22 * k, vr: -2, life: 8, max: 8, col }); }
 function lyrFxHit(f, o, n, S, res) { const col = LYR_COL[n - 1], hx = o.x - f.facing * 4, hy = GROUND - Math.max(o.y, 0) - (S.h === 'low' ? 22 : 74);
   if (res === 'block') { sparks(hx, hy, 'block'); parts.push({ type: 'ring', x: hx, y: hy, r: 8, vr: 5, life: 10, max: 10, col: '170,210,255' }); game.shake = Math.max(game.shake, 1.5); return; }
   const fin = n === 10, big = n === 6 || n === 7 || n === 8, k = fin ? 3 : big ? 1.6 : 1;
-  if (n === 2 || n === 4) { parts.push({ type: 'ering', x: o.x, y: GROUND - 4, r: 8, vr: 6, life: 14, max: 14, col }); }
+  if (n === 2 || n === 4) { parts.push({ type: 'ering', x: o.x, y: GROUND - 4, r: 8, vr: 6, life: 14, max: 14, col });
+    const m = n === 2 ? 5 : 8; for (let i = 0; i < m; i++) { const a = -Math.PI / 2 + (i - (m - 1) / 2) * (n === 2 ? 0.16 : 0.3); lyrSpike(o.x + (i - (m - 1) / 2) * (n === 2 ? 11 : 9), GROUND - 2, a, 30 + (n === 2 ? 22 : 16) * (1 - Math.abs(i - (m - 1) / 2) / m), i % 2 ? LYR_ICE : col, 1.3, 14); } } // crystal spikes burst from the floor
+  else if (n === 3 || n === 5) { const m = n === 3 ? 3 : 5, tx = f.x + f.facing * 34, ty = GROUND - f.y - 150; // 3 / 5 crystal shards fly from the staff tip
+    for (let i = 0; i < m; i++) parts.push({ type: 'ray', x: tx, y: ty, x1: hx, y1: hy + (i - (m - 1) / 2) * 7, life: 6, max: 6, col: i % 2 ? LYR_ICE : col, w: 0.9 });
+    parts.push({ type: 'star', x: hx, y: hy, r: 16 * k, vr: 1, life: 8, max: 8, col: LYR_ICE, rot: 0.3 * n }); }
+  else if (n === 6) { for (const side of [-1, 1]) for (let i = -2; i <= 2; i++) lyrSpike(hx + side * 40, hy + i * 6, side > 0 ? Math.PI + i * 0.12 : i * 0.12, 36, i % 2 ? LYR_ICE : col, 1.1, 10); // the claws snap shut
+    parts.push({ type: 'star', x: hx, y: hy, r: 24 * k, vr: 1, life: 9, max: 9, col, rot: 0.3 * n }); }
   else parts.push({ type: 'star', x: hx, y: hy, r: 24 * k, vr: 1, life: 9, max: 9, col, rot: 0.3 * n });
   parts.push({ type: 'ring', x: hx, y: hy, r: 6, vr: 5 + 2 * k, life: 12, max: 12, col });
   for (let i = 0; i < 6 + n; i++) { const a = rnd(0, 6.283); parts.push({ type: 'spark', x: hx, y: hy, vx: Math.cos(a) * rnd(2, 7 + k), vy: Math.sin(a) * rnd(2, 7 + k), life: 12, max: 12, col }); }
   if (n === 7) { for (let i = 0; i < 7; i++) parts.push({ type: 'ray', x: hx - f.facing * 20, y: hy + (i - 3) * 9, x1: hx + f.facing * (70 + i * 6), y1: hy + (i - 3) * 9, life: 6, max: 6, col, w: 1.2 }); }
-  if (n === 8) { for (let i = 0; i < 8; i++) { const a = i * 0.785; parts.push({ type: 'ray', x: hx, y: hy, x1: hx + Math.cos(a) * 60, y1: hy + Math.sin(a) * 60, life: 7, max: 7, col, w: 1.1 }); } parts.push({ type: 'ering', x: o.x, y: GROUND - 4, r: 10, vr: 8, life: 16, max: 16, col }); }
-  if (n === 9) { parts.push({ type: 'ring', x: hx, y: hy, r: 80, vr: -7, life: 12, max: 12, col }); parts.push({ type: 'ring', x: hx, y: hy, r: 50, vr: -4, life: 12, max: 12, col: '255,255,255' }); }
+  if (n === 8) { for (let i = 0; i < 16; i++) { const a = i * 0.3927; lyrSpike(hx, hy, a, 44 + (i % 3) * 22, i % 2 ? LYR_ICE : col, 1.2, 12); } parts.push({ type: 'ering', x: o.x, y: GROUND - 4, r: 10, vr: 8, life: 16, max: 16, col }); }
+  if (n === 9) { for (const side of [-1, 1]) { lyrSpike(hx + side * 92, hy, side > 0 ? Math.PI : 0, 70, col, 2.4, 9); lyrSpike(hx + side * 70, hy, side > 0 ? Math.PI : 0, 56, LYR_ICE, 1.2, 9); } // two crystal prisms slam in from the sides
+    parts.push({ type: 'ring', x: hx, y: hy, r: 80, vr: -7, life: 12, max: 12, col }); parts.push({ type: 'ring', x: hx, y: hy, r: 50, vr: -4, life: 12, max: 12, col: '255,255,255' }); }
   game.shake = Math.max(game.shake, fin ? 12 : n === 6 ? 6 : 2 + (n >> 2));
   if (n === 6) { game.freeze = Math.max(game.freeze, 4); sfx('hitH'); }
-  if (fin) { game.freeze = Math.max(game.freeze, 8); sfx('hitH'); parts.push({ type: 'lbeam', x: o.x, w: 34, life: 12, max: 12 }); for (let r = 0; r < 3; r++) parts.push({ type: 'ering', x: o.x, y: GROUND - 4, r: 8 + r * 6, vr: 7 + r * 2, life: 16 + r * 3, max: 16 + r * 3, col: r === 1 ? '255,255,255' : col }); dustAt(o.x, true);
+  if (fin) { game.freeze = Math.max(game.freeze, 8); sfx('hitH'); lyrSpike(o.x, GROUND - 420, Math.PI / 2, 420, col, 3.2, 8); lyrSpike(o.x, GROUND - 360, Math.PI / 2, 360, LYR_ICE, 1.6, 8); 
+    for (let i = 0; i < 14; i++) lyrSpike(o.x + rnd(-14, 14), GROUND - 6, -Math.PI / 2 + rnd(-1.15, 1.15), rnd(40, 110), i % 2 ? LYR_ICE : col, 1.2, 16); parts.push({ type: 'lbeam', x: o.x, w: 34, life: 12, max: 12 }); for (let r = 0; r < 3; r++) parts.push({ type: 'ering', x: o.x, y: GROUND - 4, r: 8 + r * 6, vr: 7 + r * 2, life: 16 + r * 3, max: 16 + r * 3, col: r === 1 ? '255,255,255' : col }); dustAt(o.x, true);
     for (let i = 0; i < 18; i++) parts.push({ type: 'spark', x: o.x + rnd(-30, 30), y: GROUND - rnd(0, 40), vx: rnd(-6, 6), vy: -rnd(2, 9), life: 18, max: 18, col: i % 2 ? '255,230,255' : '190,150,255' }); }
   else sfx(big ? 'hitH' : 'hitL'); }
 function lyrStrike(f, o, S) { // the blow of a step, applied by hand
