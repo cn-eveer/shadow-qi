@@ -642,6 +642,7 @@ function comboStep(f, o, steps, st, out) {
   else if (s.when === 'airChain') go = f.state === 'jump' && !f.airAttacked && f.y > 0 && o.state === 'knock'; // a second air attack in a juggle, once the first has recovered in the air
   else if (s.when === 'airAny') go = f.state === 'jump' && !f.airAttacked && f.vy < 3; // any attack in the air, near the top of the jump
   else if (s.when === 'counterTell') go = free && o.state === 'attack' && o.move && ((o.pre > 0 && (o.move.preTotal - o.pre) >= 2) || (o.move.held && !o.move.fired && o.mf >= 2) || (o.move.aegis && o.mf >= 2 && o.mf < 14)); // they're doing their tell (or charging): hit them first
+  else if (s.when === 'mbRoute') go = !!(f.mbR && f.mbR.alive && f.mbR.hit && (f.state !== 'attack' || f.mf > f.mbR.tc));
   else if (s.when === 'chain') go = f.state === 'attack' && f.move && f.move.chain && !f.chainQ && f.mf >= 2;
   else if (s.when === 'ratPress') go = f.state === 'attack' && f.move && f.move.id === 'kuroParry' && f.mf >= 2 && f.mf <= 12; // (Kuro: U pressed during the Wool Decoy turns its counter into the Rat Barrage)
   else if (s.when === 'ratStop') go = f.state === 'attack' && f.move && f.move.id === 'vanishSlide' && !f.move.ratBranch && f.mf >= 22 && f.mf <= 28; // (Kuro's Rat Feint Sweep: after the dash has stopped, the J or K that picks the blow)

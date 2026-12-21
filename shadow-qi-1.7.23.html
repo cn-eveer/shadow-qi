@@ -6496,6 +6496,7 @@ function comboStep(f, o, steps, st, out) {
   else if (s.when === 'airChain') go = f.state === 'jump' && !f.airAttacked && f.y > 0 && o.state === 'knock'; // a second air attack in a juggle, once the first has recovered in the air
   else if (s.when === 'airAny') go = f.state === 'jump' && !f.airAttacked && f.vy < 3; // any attack in the air, near the top of the jump
   else if (s.when === 'counterTell') go = free && o.state === 'attack' && o.move && ((o.pre > 0 && (o.move.preTotal - o.pre) >= 2) || (o.move.held && !o.move.fired && o.mf >= 2) || (o.move.aegis && o.mf >= 2 && o.mf < 14)); // they're doing their tell (or charging): hit them first
+  else if (s.when === 'mbRoute') go = !!(f.mbR && f.mbR.alive && f.mbR.hit && (f.state !== 'attack' || f.mf > f.mbR.tc));
   else if (s.when === 'chain') go = f.state === 'attack' && f.move && f.move.chain && !f.chainQ && f.mf >= 2;
   else if (s.when === 'ratPress') go = f.state === 'attack' && f.move && f.move.id === 'kuroParry' && f.mf >= 2 && f.mf <= 12; // (Kuro: U pressed during the Wool Decoy turns its counter into the Rat Barrage)
   else if (s.when === 'ratStop') go = f.state === 'attack' && f.move && f.move.id === 'vanishSlide' && !f.move.ratBranch && f.mf >= 22 && f.mf <= 28; // (Kuro's Rat Feint Sweep: after the dash has stopped, the J or K that picks the blow)
@@ -17992,7 +17993,8 @@ NF_COMBOS.miles = [
 ];
 { const rowOf = r => SPEC_DATA.miles.find(x => x.c === r), nm = (st, M) => { const air = st.r.startsWith('(in air) '), r = air ? st.r.slice(9) : st.r, row = rowOf(st.r) || rowOf(r) || SPEC_DATA.miles.find(x => x.c === st.r); if (!row) return r; const n = row.c.includes(',') ? row.hits[st.h || 0].l : row.nm.replace(/^Lv\d Super: /, ''); return M ? (LABEL_JA[n] || n) : n; };
   const names = (d, ja) => { const o = []; for (const st of d.steps) { const n = nm(st, ja); if (st.k === 'string' || n === o[o.length - 1]) continue; o.push(n); } return o.join(ja ? '、' : ', '); };
-  NF_COMBOS.miles.forEach((d, i) => { const pre = d.awk ? 'Top Pace: ' : ''; d.n = 'Speed Chain ' + (i + 1) + ': ' + pre + names(d, false); NF_COMBO_JA[d.n] = '疾走の連携' + (i + 1) + '：' + (d.awk ? 'トップペース中・' : '') + names(d, true); }); }
+  NF_COMBOS.miles.forEach((d, i) => { const pre = d.awk ? 'Top Pace: ' : ''; d.n = 'Speed Chain ' + (i + 1) + ': ' + pre + names(d, false); NF_COMBO_JA[d.n] = '疾走の連携' + (i + 1) + '：' + (d.awk ? 'トップペース中・' : '') + names(d, true); })
+  { const B = { type: 'Juggles', n: 'Sprint Barrage: 10 hits', tier: 'Long · strong', bars: '0', ax: 200, bx: 290, steps: [{ r: 'U' }, { r: 'U', k: 'mbRoute' }, { r: 'J', k: 'mbRoute' }, { r: 'I', k: 'mbRoute' }, { r: 'J', k: 'mbRoute' }, { r: 'K', k: 'mbRoute' }, { r: '→ → + K', k: 'mbRoute' }, { r: '→ → + U', k: 'mbRoute' }, { r: 'U', k: 'mbRoute' }, { r: 'K', k: 'mbRoute' }] }; NF_COMBOS.miles.unshift(B); NF_COMBO_JA[B.n] = 'スプリントバラージ：10ヒット'; } }
 
 </script>
     <script>
@@ -23134,6 +23136,7 @@ function specDemo(key, c, i) {
     if (j === 0) { if (s.jumpIn) { steps.push(S('W', 'jump', { up: true })); when = 'jumpIn'; inp.tLand = 17; cE = 'jump, '; cJ = 'ジャンプ・'; } else if (c.ch) when = 'counter'; }
     else switch (s.k) {
       case 'free': when = 'start'; cE = ' ▸ '; cJ = '▸'; break; // (the next move as soon as he is free: after a movement technique that has no hit to wait for)
+      case 'mbRoute': when = 'mbRoute'; cE = ' ▸ '; cJ = '▸'; break; // (Miles' Sprint Barrage: the next press once the last step has made contact)
       case 'link': when = 'linkBuf'; cE = ' ▸ '; cJ = '▸'; break;
       case 'string': when = 'chain'; cE = ', '; cJ = '、'; break;
       case 'airchain': when = 'airChain'; cE = ' ▸ '; cJ = '▸'; break;
