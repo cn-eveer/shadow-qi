@@ -10,6 +10,7 @@
 let MB_ON = true;
 const MB_WIN = 14;          // frames after a step has ended in which the next press still continues the route
 const MB_GMIN = -6, MB_GFIN = -16, MB_GLEFT = 8; // guard minus of a guarded step / of the sixth (the string's finisher)
+const MB_BUF = 36;         // a press is kept this long (a step plays its WHOLE start-up + active + recovery before the next one starts, like every string)
 const MB_HOLD = 12;         // the opponent is kept in hit-stun at least this long past the present frame
 Object.assign(POSES, (() => { const P = (t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l) => ({ t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l }); return {
   mbCrossW: P(20, 80, 100, 20, 130, 26, -8, -26, -14), mbCross: P(34, 56, 146, 94, 94, 22, -12, -44, -58),
@@ -21,30 +22,32 @@ Object.assign(POSES, (() => { const P = (t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l
 /* The steps. keys: [frame since the press, pose, s, y, fs] — s = Miles's signed distance in FRONT of the opponent (negative = behind them), y = his height, fs = which way he faces
    (1 = along the route, -1 = back). opp: [frames after contact, dx along the route (from where they stood when the step began), y]. su = first live frame - 1 (contact on su + 1). */
 const MBS = {
-  2: { b: 'lp', lab: 'Flash Cross', su: 6, dmg: 20, h: 'high', keys: [[0, 'mbCrossW', 100, 0, 1], [7, 'mbCross', 90, 0, 1]], opp: [[0, 6, 0]] },
-  3: { b: 'lk', lab: 'Snap Knee', su: 7, dmg: 24, h: 'mid', keys: [[0, 'kneeW', 100, 0, 1], [8, 'knee', 78, 0, 1]], opp: [[0, 8, 0]] },
-  4: { b: 'hp', lab: 'Back Hook', su: 8, dmg: 26, h: 'high', keys: [[0, 'hookW', -84, 0, -1], [9, 'hook', -84, 0, -1]], opp: [[0, -8, 0]] },
-  5: { b: 'lk', lab: 'Blink Knee', su: 8, dmg: 26, h: 'mid', keys: [[0, 'kneeW', 74, 0, 1], [9, 'knee', 74, 0, 1]], opp: [[0, 14, 0]] },
-  6: { b: 'hk', lab: 'Whip Roundhouse', su: 10, dmg: 32, h: 'high', keys: [[0, 'mbSpinW', 98, 0, 1], [11, 'mbRound', 98, 0, 1]], opp: [[0, 0, 0], [12, 74, 120]] },
-  7: { id: 'mlStraight', b: 'hk', lab: 'Line Kick', su: 12, ac: 8, rc: 12, dmg: 34, h: 'mid', keys: [[0, 'mbDash', 'S0', 0, 1], [6, 'mbRun1', 70, 0, 1], [10, 'mbRun2', 50, 20, 1], [13, 'mbSideK', 34, 92, 1], [18, 'mbSideK', -46, 72, 1], [25, 'mbLand', -190, 0, 1]],
+  2: { b: 'lp', lab: 'Flash Cross', su: 10, ac: 10, rc: 12, sc: 1.6667, dmg: 20, h: 'high', keys: [[0, 'mbCrossW', 100, 0, 1], [7, 'mbCross', 90, 0, 1]], opp: [[0, 6, 0]] },
+  3: { b: 'lk', lab: 'Snap Knee', su: 10, ac: 10, rc: 12, sc: 1.4286, dmg: 24, h: 'mid', keys: [[0, 'kneeW', 100, 0, 1], [8, 'knee', 78, 0, 1]], opp: [[0, 8, 0]] },
+  4: { b: 'hp', lab: 'Back Hook', su: 12, ac: 10, rc: 12, sc: 1.5, dmg: 26, h: 'high', keys: [[0, 'hookW', -84, 0, -1], [9, 'hook', -84, 0, -1]], opp: [[0, -8, 0]] },
+  5: { b: 'lk', lab: 'Blink Knee', su: 10, ac: 10, rc: 12, sc: 1.25, dmg: 26, h: 'mid', keys: [[0, 'kneeW', 74, 0, 1], [9, 'knee', 74, 0, 1]], opp: [[0, 14, 0]] },
+  6: { b: 'hk', lab: 'Whip Roundhouse', su: 14, ac: 12, rc: 14, sc: 1.4, dmg: 32, h: 'high', keys: [[0, 'mbSpinW', 98, 0, 1], [11, 'mbRound', 98, 0, 1]], opp: [[0, 0, 0], [12, 74, 120]] },
+  7: { id: 'mlStraight', b: 'hk', lab: 'Line Kick', su: 16, ac: 15, rc: 15, sc: 1.3333, dmg: 34, h: 'mid', keys: [[0, 'mbDash', 'S0', 0, 1], [6, 'mbRun1', 70, 0, 1], [10, 'mbRun2', 50, 20, 1], [13, 'mbSideK', 34, 92, 1], [18, 'mbSideK', -46, 72, 1], [25, 'mbLand', -190, 0, 1]],
         opp: [[0, 30, 104], [9, 62, 116]], tr: 1 },
-  8: { id: 'mlFlicker', b: 'lp', lab: 'Return Streak', su: 10, ac: 8, rc: 12, dmg: 34, h: 'mid', keys: [[0, 'mbLand', 'S0', 0, -1], [3, 'mbDash', 'S0', 0, -1], [7, 'mbRun1', -80, 0, -1], [11, 'mbPalm', -52, 92, -1], [15, 'mbPalm', 80, 30, -1], [22, 'mbLand', 190, 0, -1], [24, 'mbLand', 190, 0, 1]],
+  8: { id: 'mlFlicker', b: 'lp', lab: 'Return Streak', su: 16, ac: 15, rc: 15, sc: 1.6, dmg: 34, h: 'mid', keys: [[0, 'mbLand', 'S0', 0, -1], [3, 'mbDash', 'S0', 0, -1], [7, 'mbRun1', -80, 0, -1], [11, 'mbPalm', -52, 92, -1], [15, 'mbPalm', 80, 30, -1], [22, 'mbLand', 190, 0, -1], [24, 'mbLand', 190, 0, 1]],
         opp: [[0, 14, 132], [10, 30, 136]], tr: 1 },
-  9: { b: 'lp', lab: 'Blink Jab', su: 6, dmg: 22, h: 'high', keys: [[0, 'mbJabA', 90, 40, 1], [7, 'jab', 64, 64, 1]], opp: [[0, 20, 112], [8, 26, 84]], tr: 1 },
-  10: { b: 'hk', lab: 'Meteor Heel', su: 11, ac: 8, rc: 16, dmg: 60, h: 'mid', kd: true, keys: [[0, 'mbAxeW', 20, 150, 1], [5, 'mbAxeW', 12, 178, 1], [12, 'mbAxe', 34, 130, 1], [20, 'mbAxe', 40, 0, 1]],
+  9: { b: 'lp', lab: 'Blink Jab', su: 10, ac: 10, rc: 12, sc: 1.6667, dmg: 22, h: 'high', keys: [[0, 'mbJabA', 90, 40, 1], [7, 'jab', 64, 64, 1]], opp: [[0, 20, 112], [8, 26, 84]], tr: 1 },
+  10: { b: 'hk', lab: 'Meteor Heel', su: 14, ac: 12, rc: 20, sc: 1.2727, dmg: 60, h: 'mid', kd: true, keys: [[0, 'mbAxeW', 20, 150, 1], [5, 'mbAxeW', 12, 178, 1], [12, 'mbAxe', 34, 130, 1], [20, 'mbAxe', 40, 0, 1]],
         opp: [[0, 18, 70]], tr: 1 },
 };
 const MB_BTN = { 'Flash Jab': 'lp', 'Snap Knee': 'lk', 'Sprint Hook': 'hp', 'Flash Roundhouse': 'hk' }; // the label of his normals -> the button
 const mbAlive = f => !!(f && f.mbR && f.mbR.alive);
 const mbEase = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 2.2);
-function mbKeys(S, mf, s0) {
+function mbKeys(S, mf0, s0) {
+  const mf = mf0 / (S.sc || 1); // (the keys were drawn for the short preview timing; the step runs on the frame-rule numbers)
   const sv = v => v === 'S0' ? (s0 == null ? 0 : s0) : v; // {pose, s, y, fs} at frame mf of the step
   const K = S.keys; let i = 0; while (i < K.length - 1 && K[i + 1][0] <= mf) i++;
   const a = K[i], b = K[Math.min(K.length - 1, i + 1)]; if (a === b || mf >= b[0]) return { pose: POSES[b[1]] || POSES.idle, s: sv(b[2]), y: b[3], fs: b[4] };
   const e = mbEase((mf - a[0]) / Math.max(1, b[0] - a[0]));
   return { pose: lerpPose(POSES[a[1]] || POSES.idle, POSES[b[1]] || POSES.idle, e), s: sv(a[2]) + (sv(b[2]) - sv(a[2])) * e, y: a[3] + (b[3] - a[3]) * e, fs: e < 0.5 ? a[4] : b[4] };
 }
-function mbOpp(S, R, mfc) { // the opponent's place mfc frames after contact (dx along the route from where they were, y)
+function mbOpp(S, R, mfc0) {
+  const mfc = mfc0 / (S.sc || 1); // the opponent's place mfc frames after contact (dx along the route from where they were, y)
   let px = 0, py = R.y0, pt = 0, x = 0, y = R.y0; const L = S.opp;
   for (const k of L) { if (mfc >= k[0]) { px = k[1]; py = k[2]; pt = k[0]; x = px; y = py; } else { const e = mbEase((mfc - pt) / Math.max(1, k[0] - pt)); x = px + (k[1] - px) * e; y = py + (k[2] - py) * e; return { x, y }; } }
   return { x, y };
@@ -83,16 +86,18 @@ function mbBegin(f, o, n, mv) { // a step starts: its numbers go on the move the
     let R = f.mbR;
     if (!R && f.state === 'attack' && f.move && f.move.label === 'Flash Jab' && f.hitConnected && (f.lastResult === 'hit' || f.lastResult === 'block') && (o.state === 'hitstun' || o.state === 'blockstun') && f.y <= 0 && !f.move.mbRoute) { // step 1: his own jab has hit
       R = f.mbR = { alive: true, o, n: 1, dir: Math.sign(o.x - f.x) || f.facing, x0: o.x, y0: o.y, hit: true, lastRes: f.lastResult, endAt: null, tc: 0 }; f.move.mbN = 1; }
+    if (!R && f.state === 'attack' && f.move && f.move.label === 'Flash Jab' && inp && inp.btn) f.mbPre = { btn: inp.btn, ff: !!inp.ff, t: game.frame }; // (a press during the jab is kept for the route)
+    if (R && R.alive && !R.buf && f.mbPre && game.frame - f.mbPre.t <= 40) { R.buf = f.mbPre; f.mbPre = null; }
     if (R && R.alive && inp && inp.btn) R.buf = { btn: inp.btn, ff: !!inp.ff, t: game.frame }; // (the route reads the press itself: the engine's own buffering would start a loose normal)
     if (R && R.alive) { const S = MBS[R.n + 1], mv0 = f.state === 'attack' && f.move && f.move.mbN === R.n ? f.move : null, B = R.buf;
-      if (S && B && game.frame - B.t <= 8 && R.hit && (R.n + 1 < 7 || R.lastRes === 'hit') && (!mv0 || f.mf >= R.tc + 1) && B.btn === S.b && B.ff === !!S.id) {
+      if (S && B && game.frame - B.t <= MB_BUF && R.hit && (R.n + 1 < 7 || R.lastRes === 'hit') && (!mv0 || f.mf >= mv0.startup + mv0.active + mv0.recovery - 1) && B.btn === S.b && B.ff === !!S.id) {
         R.buf = null; f.mbForce = R; f.recBuf = null; const isP = S.b === 'lp' || S.b === 'hp', st = S.b === 'hp' || S.b === 'hk' ? 1 : 0;
         const nm = normalMove(f.ch, isP ? 'p' : 'k', st, 's'); if (nm) { startMove(f, nm, st); R = f.mbR; } else f.mbForce = null; } }
-    if (R && R.alive) { f.recBuf = null; }
+    if (R && R.alive) { f.recBuf = null; if (inp && inp.btn && f.state === 'attack' && f.move && f.move.mbRoute) { inp.btn = null; inp.ff = false; inp.sup = false; } } // (the route owns the buttons while a step plays: no loose normal starts)
     if (R && R.alive) { f.resting = 0; f.atkCD = 0; f.pexch = null; // (no push-back hold: the script places him)
       const mv = f.state === 'attack' && f.move && f.move.mbN === R.n ? f.move : null;
       if (!mv && R.endAt == null) R.endAt = game.frame;
-      if ((!mv && game.frame - R.endAt > MB_WIN) || o.state === 'down' || o.state === 'getup' || (f.state !== 'attack' && f.state !== 'stand' && f.state !== 'crouch' && f.state !== 'jump')) { f.mbR = null; mbRelease(f, o); R = null; } }
+      if ((!mv && game.frame - R.endAt > MB_WIN) || o.state === 'down' || o.state === 'attack' || o.state === 'jump' || o.state === 'getup' || (f.state !== 'attack' && f.state !== 'stand' && f.state !== 'crouch' && f.state !== 'jump')) { f.mbR = null; mbRelease(f, o); R = null; } }
   }
   const r = base.apply(this, arguments);
   if (MB_ON && f && f.key === 'miles' && f.mbR && f.mbR.alive && o) { const R = f.mbR, S = MBS[R.n], mv = f.state === 'attack' && f.move && f.move.mbN === R.n ? f.move : null;

@@ -6496,7 +6496,7 @@ function comboStep(f, o, steps, st, out) {
   else if (s.when === 'airChain') go = f.state === 'jump' && !f.airAttacked && f.y > 0 && o.state === 'knock'; // a second air attack in a juggle, once the first has recovered in the air
   else if (s.when === 'airAny') go = f.state === 'jump' && !f.airAttacked && f.vy < 3; // any attack in the air, near the top of the jump
   else if (s.when === 'counterTell') go = free && o.state === 'attack' && o.move && ((o.pre > 0 && (o.move.preTotal - o.pre) >= 2) || (o.move.held && !o.move.fired && o.mf >= 2) || (o.move.aegis && o.mf >= 2 && o.mf < 14)); // they're doing their tell (or charging): hit them first
-  else if (s.when === 'mbRoute') go = !!(f.mbR && f.mbR.alive && f.mbR.hit && (f.state !== 'attack' || f.mf > f.mbR.tc));
+  else if (s.when === 'mbRoute') go = !!(f.mbR && f.mbR.alive && f.mbR.hit && !f.mbR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (a step plays its whole frames: the next press comes in its last 6)
   else if (s.when === 'chain') go = f.state === 'attack' && f.move && f.move.chain && !f.chainQ && f.mf >= 2;
   else if (s.when === 'ratPress') go = f.state === 'attack' && f.move && f.move.id === 'kuroParry' && f.mf >= 2 && f.mf <= 12; // (Kuro: U pressed during the Wool Decoy turns its counter into the Rat Barrage)
   else if (s.when === 'ratStop') go = f.state === 'attack' && f.move && f.move.id === 'vanishSlide' && !f.move.ratBranch && f.mf >= 22 && f.mf <= 28; // (Kuro's Rat Feint Sweep: after the dash has stopped, the J or K that picks the blow)
@@ -27823,6 +27823,7 @@ const LS_SPAWN = 6, LS_V = 14, LS_REC = 56, LS_PLUS = 14, LS_GUARD = -26, LS_VY 
 let MB_ON = true;
 const MB_WIN = 14;          // frames after a step has ended in which the next press still continues the route
 const MB_GMIN = -6, MB_GFIN = -16, MB_GLEFT = 8; // guard minus of a guarded step / of the sixth (the string's finisher)
+const MB_BUF = 36;         // a press is kept this long (a step plays its WHOLE start-up + active + recovery before the next one starts, like every string)
 const MB_HOLD = 12;         // the opponent is kept in hit-stun at least this long past the present frame
 Object.assign(POSES, (() => { const P = (t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l) => ({ t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l }); return {
   mbCrossW: P(20, 80, 100, 20, 130, 26, -8, -26, -14), mbCross: P(34, 56, 146, 94, 94, 22, -12, -44, -58),
@@ -27834,30 +27835,32 @@ Object.assign(POSES, (() => { const P = (t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l
 /* The steps. keys: [frame since the press, pose, s, y, fs] — s = Miles's signed distance in FRONT of the opponent (negative = behind them), y = his height, fs = which way he faces
    (1 = along the route, -1 = back). opp: [frames after contact, dx along the route (from where they stood when the step began), y]. su = first live frame - 1 (contact on su + 1). */
 const MBS = {
-  2: { b: 'lp', lab: 'Flash Cross', su: 6, dmg: 20, h: 'high', keys: [[0, 'mbCrossW', 100, 0, 1], [7, 'mbCross', 90, 0, 1]], opp: [[0, 6, 0]] },
-  3: { b: 'lk', lab: 'Snap Knee', su: 7, dmg: 24, h: 'mid', keys: [[0, 'kneeW', 100, 0, 1], [8, 'knee', 78, 0, 1]], opp: [[0, 8, 0]] },
-  4: { b: 'hp', lab: 'Back Hook', su: 8, dmg: 26, h: 'high', keys: [[0, 'hookW', -84, 0, -1], [9, 'hook', -84, 0, -1]], opp: [[0, -8, 0]] },
-  5: { b: 'lk', lab: 'Blink Knee', su: 8, dmg: 26, h: 'mid', keys: [[0, 'kneeW', 74, 0, 1], [9, 'knee', 74, 0, 1]], opp: [[0, 14, 0]] },
-  6: { b: 'hk', lab: 'Whip Roundhouse', su: 10, dmg: 32, h: 'high', keys: [[0, 'mbSpinW', 98, 0, 1], [11, 'mbRound', 98, 0, 1]], opp: [[0, 0, 0], [12, 74, 120]] },
-  7: { id: 'mlStraight', b: 'hk', lab: 'Line Kick', su: 12, ac: 8, rc: 12, dmg: 34, h: 'mid', keys: [[0, 'mbDash', 'S0', 0, 1], [6, 'mbRun1', 70, 0, 1], [10, 'mbRun2', 50, 20, 1], [13, 'mbSideK', 34, 92, 1], [18, 'mbSideK', -46, 72, 1], [25, 'mbLand', -190, 0, 1]],
+  2: { b: 'lp', lab: 'Flash Cross', su: 10, ac: 10, rc: 12, sc: 1.6667, dmg: 20, h: 'high', keys: [[0, 'mbCrossW', 100, 0, 1], [7, 'mbCross', 90, 0, 1]], opp: [[0, 6, 0]] },
+  3: { b: 'lk', lab: 'Snap Knee', su: 10, ac: 10, rc: 12, sc: 1.4286, dmg: 24, h: 'mid', keys: [[0, 'kneeW', 100, 0, 1], [8, 'knee', 78, 0, 1]], opp: [[0, 8, 0]] },
+  4: { b: 'hp', lab: 'Back Hook', su: 12, ac: 10, rc: 12, sc: 1.5, dmg: 26, h: 'high', keys: [[0, 'hookW', -84, 0, -1], [9, 'hook', -84, 0, -1]], opp: [[0, -8, 0]] },
+  5: { b: 'lk', lab: 'Blink Knee', su: 10, ac: 10, rc: 12, sc: 1.25, dmg: 26, h: 'mid', keys: [[0, 'kneeW', 74, 0, 1], [9, 'knee', 74, 0, 1]], opp: [[0, 14, 0]] },
+  6: { b: 'hk', lab: 'Whip Roundhouse', su: 14, ac: 12, rc: 14, sc: 1.4, dmg: 32, h: 'high', keys: [[0, 'mbSpinW', 98, 0, 1], [11, 'mbRound', 98, 0, 1]], opp: [[0, 0, 0], [12, 74, 120]] },
+  7: { id: 'mlStraight', b: 'hk', lab: 'Line Kick', su: 16, ac: 15, rc: 15, sc: 1.3333, dmg: 34, h: 'mid', keys: [[0, 'mbDash', 'S0', 0, 1], [6, 'mbRun1', 70, 0, 1], [10, 'mbRun2', 50, 20, 1], [13, 'mbSideK', 34, 92, 1], [18, 'mbSideK', -46, 72, 1], [25, 'mbLand', -190, 0, 1]],
         opp: [[0, 30, 104], [9, 62, 116]], tr: 1 },
-  8: { id: 'mlFlicker', b: 'lp', lab: 'Return Streak', su: 10, ac: 8, rc: 12, dmg: 34, h: 'mid', keys: [[0, 'mbLand', 'S0', 0, -1], [3, 'mbDash', 'S0', 0, -1], [7, 'mbRun1', -80, 0, -1], [11, 'mbPalm', -52, 92, -1], [15, 'mbPalm', 80, 30, -1], [22, 'mbLand', 190, 0, -1], [24, 'mbLand', 190, 0, 1]],
+  8: { id: 'mlFlicker', b: 'lp', lab: 'Return Streak', su: 16, ac: 15, rc: 15, sc: 1.6, dmg: 34, h: 'mid', keys: [[0, 'mbLand', 'S0', 0, -1], [3, 'mbDash', 'S0', 0, -1], [7, 'mbRun1', -80, 0, -1], [11, 'mbPalm', -52, 92, -1], [15, 'mbPalm', 80, 30, -1], [22, 'mbLand', 190, 0, -1], [24, 'mbLand', 190, 0, 1]],
         opp: [[0, 14, 132], [10, 30, 136]], tr: 1 },
-  9: { b: 'lp', lab: 'Blink Jab', su: 6, dmg: 22, h: 'high', keys: [[0, 'mbJabA', 90, 40, 1], [7, 'jab', 64, 64, 1]], opp: [[0, 20, 112], [8, 26, 84]], tr: 1 },
-  10: { b: 'hk', lab: 'Meteor Heel', su: 11, ac: 8, rc: 16, dmg: 60, h: 'mid', kd: true, keys: [[0, 'mbAxeW', 20, 150, 1], [5, 'mbAxeW', 12, 178, 1], [12, 'mbAxe', 34, 130, 1], [20, 'mbAxe', 40, 0, 1]],
+  9: { b: 'lp', lab: 'Blink Jab', su: 10, ac: 10, rc: 12, sc: 1.6667, dmg: 22, h: 'high', keys: [[0, 'mbJabA', 90, 40, 1], [7, 'jab', 64, 64, 1]], opp: [[0, 20, 112], [8, 26, 84]], tr: 1 },
+  10: { b: 'hk', lab: 'Meteor Heel', su: 14, ac: 12, rc: 20, sc: 1.2727, dmg: 60, h: 'mid', kd: true, keys: [[0, 'mbAxeW', 20, 150, 1], [5, 'mbAxeW', 12, 178, 1], [12, 'mbAxe', 34, 130, 1], [20, 'mbAxe', 40, 0, 1]],
         opp: [[0, 18, 70]], tr: 1 },
 };
 const MB_BTN = { 'Flash Jab': 'lp', 'Snap Knee': 'lk', 'Sprint Hook': 'hp', 'Flash Roundhouse': 'hk' }; // the label of his normals -> the button
 const mbAlive = f => !!(f && f.mbR && f.mbR.alive);
 const mbEase = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 2.2);
-function mbKeys(S, mf, s0) {
+function mbKeys(S, mf0, s0) {
+  const mf = mf0 / (S.sc || 1); // (the keys were drawn for the short preview timing; the step runs on the frame-rule numbers)
   const sv = v => v === 'S0' ? (s0 == null ? 0 : s0) : v; // {pose, s, y, fs} at frame mf of the step
   const K = S.keys; let i = 0; while (i < K.length - 1 && K[i + 1][0] <= mf) i++;
   const a = K[i], b = K[Math.min(K.length - 1, i + 1)]; if (a === b || mf >= b[0]) return { pose: POSES[b[1]] || POSES.idle, s: sv(b[2]), y: b[3], fs: b[4] };
   const e = mbEase((mf - a[0]) / Math.max(1, b[0] - a[0]));
   return { pose: lerpPose(POSES[a[1]] || POSES.idle, POSES[b[1]] || POSES.idle, e), s: sv(a[2]) + (sv(b[2]) - sv(a[2])) * e, y: a[3] + (b[3] - a[3]) * e, fs: e < 0.5 ? a[4] : b[4] };
 }
-function mbOpp(S, R, mfc) { // the opponent's place mfc frames after contact (dx along the route from where they were, y)
+function mbOpp(S, R, mfc0) {
+  const mfc = mfc0 / (S.sc || 1); // the opponent's place mfc frames after contact (dx along the route from where they were, y)
   let px = 0, py = R.y0, pt = 0, x = 0, y = R.y0; const L = S.opp;
   for (const k of L) { if (mfc >= k[0]) { px = k[1]; py = k[2]; pt = k[0]; x = px; y = py; } else { const e = mbEase((mfc - pt) / Math.max(1, k[0] - pt)); x = px + (k[1] - px) * e; y = py + (k[2] - py) * e; return { x, y }; } }
   return { x, y };
@@ -27896,16 +27899,18 @@ function mbBegin(f, o, n, mv) { // a step starts: its numbers go on the move the
     let R = f.mbR;
     if (!R && f.state === 'attack' && f.move && f.move.label === 'Flash Jab' && f.hitConnected && (f.lastResult === 'hit' || f.lastResult === 'block') && (o.state === 'hitstun' || o.state === 'blockstun') && f.y <= 0 && !f.move.mbRoute) { // step 1: his own jab has hit
       R = f.mbR = { alive: true, o, n: 1, dir: Math.sign(o.x - f.x) || f.facing, x0: o.x, y0: o.y, hit: true, lastRes: f.lastResult, endAt: null, tc: 0 }; f.move.mbN = 1; }
+    if (!R && f.state === 'attack' && f.move && f.move.label === 'Flash Jab' && inp && inp.btn) f.mbPre = { btn: inp.btn, ff: !!inp.ff, t: game.frame }; // (a press during the jab is kept for the route)
+    if (R && R.alive && !R.buf && f.mbPre && game.frame - f.mbPre.t <= 40) { R.buf = f.mbPre; f.mbPre = null; }
     if (R && R.alive && inp && inp.btn) R.buf = { btn: inp.btn, ff: !!inp.ff, t: game.frame }; // (the route reads the press itself: the engine's own buffering would start a loose normal)
     if (R && R.alive) { const S = MBS[R.n + 1], mv0 = f.state === 'attack' && f.move && f.move.mbN === R.n ? f.move : null, B = R.buf;
-      if (S && B && game.frame - B.t <= 8 && R.hit && (R.n + 1 < 7 || R.lastRes === 'hit') && (!mv0 || f.mf >= R.tc + 1) && B.btn === S.b && B.ff === !!S.id) {
+      if (S && B && game.frame - B.t <= MB_BUF && R.hit && (R.n + 1 < 7 || R.lastRes === 'hit') && (!mv0 || f.mf >= mv0.startup + mv0.active + mv0.recovery - 1) && B.btn === S.b && B.ff === !!S.id) {
         R.buf = null; f.mbForce = R; f.recBuf = null; const isP = S.b === 'lp' || S.b === 'hp', st = S.b === 'hp' || S.b === 'hk' ? 1 : 0;
         const nm = normalMove(f.ch, isP ? 'p' : 'k', st, 's'); if (nm) { startMove(f, nm, st); R = f.mbR; } else f.mbForce = null; } }
-    if (R && R.alive) { f.recBuf = null; }
+    if (R && R.alive) { f.recBuf = null; if (inp && inp.btn && f.state === 'attack' && f.move && f.move.mbRoute) { inp.btn = null; inp.ff = false; inp.sup = false; } } // (the route owns the buttons while a step plays: no loose normal starts)
     if (R && R.alive) { f.resting = 0; f.atkCD = 0; f.pexch = null; // (no push-back hold: the script places him)
       const mv = f.state === 'attack' && f.move && f.move.mbN === R.n ? f.move : null;
       if (!mv && R.endAt == null) R.endAt = game.frame;
-      if ((!mv && game.frame - R.endAt > MB_WIN) || o.state === 'down' || o.state === 'getup' || (f.state !== 'attack' && f.state !== 'stand' && f.state !== 'crouch' && f.state !== 'jump')) { f.mbR = null; mbRelease(f, o); R = null; } }
+      if ((!mv && game.frame - R.endAt > MB_WIN) || o.state === 'down' || o.state === 'attack' || o.state === 'jump' || o.state === 'getup' || (f.state !== 'attack' && f.state !== 'stand' && f.state !== 'crouch' && f.state !== 'jump')) { f.mbR = null; mbRelease(f, o); R = null; } }
   }
   const r = base.apply(this, arguments);
   if (MB_ON && f && f.key === 'miles' && f.mbR && f.mbR.alive && o) { const R = f.mbR, S = MBS[R.n], mv = f.state === 'attack' && f.move && f.move.mbN === R.n ? f.move : null;
@@ -28095,14 +28100,14 @@ function cd2Spent(f) { const c = f && f.move && f.move.cd2; return !!(CD2_ON && 
       <h2>MILES<span>Line Runner</span></h2>
       <p class="blurb">A runner who moves in straight lines. Everything starts sooner than the others' and recovers later. → → runs forward THROUGH you and stops behind you; ← ← + I is a straight vertical kick up and down, ← ← + K a crouch-charged armored run. His blows are all with the legs (the arms only swing for balance). The U moves of both are plain movement with a short invincible window and cost nothing (a second one within 50 frames costs 10 MP). He can't steer a run: its length is fixed when it starts. His body is only a streak while he runs. He has about 85% of the HP (he takes about 18% more damage). P + K is Top Pace for ten seconds: faster runs and +10% damage.</p>
       <p class="note"><b>Armor (v1.7.14).</b> Charge Dash has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
-      <p class="note"><b>Sprint Barrage (v1.7.23).</b> A 10-hit route: U (Flash Jab), then U, J, I, J, K, → → + K, → → + U, U, K. The first six are a string that can be played even when GUARDED; hits 7–10 (Line Kick, Return Streak, Blink Jab, Meteor Heel) only come out if hit 6 (K, Whip Roundhouse) HIT. A wrong or late press ends the route. (Hit 4 blinks behind them, so a guard held the old way no longer covers hit 5.) Hit 4 blinks behind them, 5 back in front, 6 lifts them. From hit 6 they are held in the air by the route: not a juggle, no bounce is counted. The last blow knocks them down without a bounce. Total about 150 damage.</p>
+      <p class="note"><b>Sprint Barrage (v1.7.23).</b> A 10-hit route: U (Flash Jab), then U, J, I, J, K, → → + K, → → + U, U, K. The first six are a string that can be played even when GUARDED; hits 7–10 (Line Kick, Return Streak, Blink Jab, Meteor Heel) only come out if hit 6 (K, Whip Roundhouse) HIT. Every step plays its whole start-up, active and recovery (normal frame rules) before the next one starts, so a guarded string leaves gaps the opponent can interrupt. A wrong or late press ends the route. (Hit 4 blinks behind them, so a guard held the old way no longer covers hit 5.) Hit 4 blinks behind them, 5 back in front, 6 lifts them. From hit 6 they are held in the air by the route: not a juggle, no bounce is counted. The last blow knocks them down without a bounce. Total about 185 damage.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every run has a fixed length that does not depend on where you stand: Straight Line 360 px, Cutting Line 320, Low Pass 300, Flicker Step lands 70 px behind them if they are within 300 px (else it stops at 300), Charge Dash 340 px, Wall Kick Dash 240 px out, air passes about 300 px. From too far away a run simply falls short. In the air, a second J right after the air J (J, J) is a quick side hop (hold a direction; otherwise away from them): twice per jump at most, no attack.</p>
       ${table(false)}
     </article>
     <article class="card miles" data-tab="miles" data-lang="ja" hidden>
       <h2>マイル<span>直線の疾走者</span></h2>
       <p class="blurb">直線だけで動く疾走者。どの技も他より出が速く、戻りが遅い。→ →は相手をすり抜けて背後で止まり、← ← + Iは真上へ蹴り上げて真下へ落とす垂直の蹴り、← ← + Kはためてからのアーマー付きダッシュ。攻撃はすべて脚（腕はバランスを取るだけ）。それぞれのUは攻撃のない移動技で、短い無敵つき、気力は消費しない（50F以内に2つ目を出すと気力10）。走り出したら曲がれない。走っている間、体は光の筋だけになる。体力は約85%（受けるダメージが約18%増）。P + Kは10秒間のトップペース：走りが速くなり、ダメージ+10%。</p>
-      <p class="note"><b>スプリントバラージ（v1.7.23）。</b>10ヒットの連携：U（閃光ジャブ）→ U, J, I, J, K, → → + K, → → + U, U, K。最初の6発はガードされても最後まで出せる。7〜10発目（一直線の蹴り・折り返しの疾走・瞬間ジャブ・流星かかと）は6発目（K：鞭の回し蹴り）がヒットしたときだけ出る（違うボタンや遅い入力で終了）。4発目は背後へ、5発目は正面へ瞬間移動、6発目で相手が浮く。6発目以降、相手は連携に空中で保持される：ジャグルにもバウンドにも数えない。最後の一撃はバウンドなしでダウン。合計ダメージは約150。</p>
+      <p class="note"><b>スプリントバラージ（v1.7.23）。</b>10ヒットの連携：U（閃光ジャブ）→ U, J, I, J, K, → → + K, → → + U, U, K。最初の6発はガードされても最後まで出せる。7〜10発目（一直線の蹴り・折り返しの疾走・瞬間ジャブ・流星かかと）は6発目（K：鞭の回し蹴り）がヒットしたときだけ出る各段は発生・持続・戻りのフレームを最後まで再生してから次の段に移るため、ガードされた場合は相手が割り込める隙がある（違うボタンや遅い入力で終了）。4発目は背後へ、5発目は正面へ瞬間移動、6発目で相手が浮く。6発目以降、相手は連携に空中で保持される：ジャグルにもバウンドにも数えない。最後の一撃はバウンドなしでダウン。合計ダメージは約185。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Charge Dashは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。走る距離は決まっています（一直線360px・切り裂く直線320px・低い疾走300px、瞬身は相手の70px後ろ（300px以内）、チャージダッシュ340px、壁蹴りダッシュは最大240px、空中は約300px）。遠すぎると届きません。 空中でJのすぐ後にもう一度J（J, J）で素早い横ステップ（方向キーの向き、無入力なら相手と反対）。1回のジャンプで最大2回、攻撃判定なし。</p>
       ${table(true)}
@@ -28161,6 +28166,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     'マイル：UとIがパンチに、Jが膝蹴りになった（Iの中段かかと落としは廃止）。',
     'マイル：新連携「スプリントバラージ」10ヒット。U → U, J, I, J, K → → + K, → → + U, U, K。',
     'マイル：最初の6発（U, U, J, I, J, K）はガードされても出せる。7〜10発目は6発目のKがヒットしたときだけつながる。',
+    'マイル：連携の各段は発生・持続・戻りのフレームを最後まで再生する（ガード時は相手が割り込める）。',
     'マイル：6発目以降、相手は空中で保持され、ジャグル・バウンドには数えない。',
   ] },
   { v: '1.7.22', date: '2026-12-20', notes: [
