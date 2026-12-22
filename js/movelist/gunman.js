@@ -46,7 +46,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       </table></div>
       <button class="pill watch" data-watch="gunman">▶ Watch Jesse’s combos</button>
       <p class="note">His juggles are aimed shots: juggle shot, twin juggle shot, finishing blast. They hold the target in the air a moment, as they always have.</p>
-      <p class="note"><b>Combo strings.</b> U, U, U, U, K: second shot (high), cross draw (high), spin shot (low), point-blank blast. I from any point: Ricochet Launcher lifts them; K ends with the Hammer Fan Finale. J, J, K: low shot 2, gutter shot (a knockdown). In a juggle: juggle shot, twin juggle shot, coin shot, six-shooter finale. Jumping after them: air shot, air twin shot, air fan, diving volley.</p>
+      <p class="note"><b>Lead Storm (10 hits).</b> Hip Shot must hit from close range (under about 120 px). Then U, U, K = Second Shot, Cross Draw, Point-Blank Blast (these four work even when guarded; guard −10 per step, −16 after the Blast). If the Blast HITS: → → + U Fan the Hammer, J Shin Shot, I Twin Shot, ← ← + K Showdown Draw (lifts them, not counted as a juggle). If the Showdown Draw HITS: ← ← + I Make 'em Dance, ↓ + K Ground Shot (knockdown). Every shot throws his arms up and slides him back; each step plays its full start-up, active and recovery (normals 10–16F start-up, techniques 16F), about +3 on hit when you stop. It replaces the old U, U, U, U, K string. <b>Other strings.</b> I from any point: Ricochet Launcher lifts them; K ends with the Hammer Fan Finale. J, J, K: low shot 2, gutter shot (a knockdown). In a juggle: juggle shot, twin juggle shot, coin shot, six-shooter finale. Jumping after them: air shot, air twin shot, air fan, diving volley.</p>
       <h3>Sample combos</h3>
       <div class="scroll"><table>
         <tbody>
@@ -103,7 +103,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <button class="pill watch" data-watch="gunman">▶ ジェシーのコンボ見本を見る</button>
       <p class="note">追撃は狙い撃ち：追い撃ち、二丁追い撃ち、締めの一発。相手を少しの間空中に留める。</p>
       <p class="note"><b>連続技の距離ルール。</b> 二発目・クロスドロー・回転撃ちもU/I/Kと同じ：遠い（約120px以上）とのけぞりなし・ヒット−6、近いとのけぞりありでヒット+2、近いガードは小さい不利（−6）。ダウン・打ち上げの締めは今まで通り。ほぼ密着（約105px以内）ではガードでも+2、ヒットはさらに+2。</p>
-      <p class="note"><b>連続技。</b> U、U、U、U、K：二発目（上段）、クロスドロー（上段）、回転撃ち（下段）、零距離射撃。途中のIで跳弾ランチャー（打ち上げ）、Kでファニング・フィナーレ。J、J、K：ロウショット2、溝撃ち（ダウン）。空中追撃：追い撃ち、二丁追い撃ち、コインショット、六連射の締め。ジャンプして追うと：空中射撃、空中二丁撃ち、空中ファン、急降下連射。</p>
+      <p class="note"><b>リードストーム（10ヒット）。</b> 腰撃ちが近距離（約120px未満）でヒットすると始まる。続けてU、U、K＝セカンドショット、クロスドロー、ポイントブランク（ここまではガードされても出せる。ガード−10、ポイントブランクの後は−16）。ポイントブランクがヒットしたら → → + U ファン・ザ・ハンマー、J シンショット、I ツインショット、← ← + K ショーダウン・ドロー（相手を浮かせるがジャグルには数えない）。ショーダウン・ドローがヒットしたら ← ← + I 踊れ！、↓ + K グラウンドショット（ダウン）。撃つたびに腕が跳ね上がり後ろへ滑る。各段は発生・持続・戻りを最後まで再生する。旧U、U、U、U、Kは置き換え。<b>その他の連続技。</b> 途中のIで跳弾ランチャー（打ち上げ）、Kでファニング・フィナーレ。J、J、K：ロウショット2、溝撃ち（ダウン）。空中追撃：追い撃ち、二丁追い撃ち、コインショット、六連射の締め。ジャンプして追うと：空中射撃、空中二丁撃ち、空中ファン、急降下連射。</p>
       <h3>コンボ見本</h3>
       <div class="scroll"><table>
         <tbody>
