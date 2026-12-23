@@ -291,8 +291,8 @@ if (OR_ON) {
       'J、U、J、U、↓＋Jはガードされても出せる（−10）。K、→→＋U、U、↓＋I、→→＋Iはヒット中だけ続く。', route, { ax: 405, bx: 525, cpu: { min: 90, max: 200 } }],
     ['Spiral launch: three rising stones and the Comet', '螺旋昇り：昇り石三連と彗星', '↓ + I launches. In the air: U, U, U (rising stones), then K (Stone Comet).', '↓＋Iで浮かせ、U、U、U（昇り石）からK（彗星石）。',
       [s('↓ + I', 'start', H, dn), s('U', 'air', P), s('U', 'chain', P), s('U', 'chain', P), s('K', 'chain', K)], { ax: 405, bx: 525, cpu: { min: 60, max: 180 } }],
-    ['Clutch: seize, three flicks, heave', '環の掴み：石三連から放り投げ', 'I seizes them (unblockable; J + K breaks it early). Three golem blows while they are held, then I throws them up.', 'Iで掴む（ガード不能。J＋Kで早く抜けられる）。掴んでいる間に三発、Iで放り投げる。',
-      [s('I', 'start', H), s('U', 'start', P), s('U', 'chain', P), s('I', 'start', H), s('U', 'air', P), s('U', 'chain', P)], { ax: 405, bx: 525 }],
+    ['Clutch: seize, heave, stairs', '環の掴み：放り投げから階段', 'I seizes them (unblockable; J + K breaks it early). I again throws them up, then U, U, U (stone stairs) and K.', 'Iで掴む（ガード不能。J＋Kで早く抜けられる）。もう一度Iで放り投げ、U、U、U（石の階段）、K。',
+      [s('I', 'start', H), s('I', 'start', H), s('U', 'air', P), s('U', 'chain', P), s('U', 'chain', P), s('K', 'chain', K)], { ax: 405, bx: 525 }],
     ['Orbit Counter: burst and juggle', '環の受けから追撃', '← ← + K catches their blow (not lows, not shots): the ring bursts out and launches them. Then U, U, U, K in the air.', '←←＋Kで打撃を受け止め（下段と飛び道具は不可）、星環で打ち上げる。空中でU、U、U、K。',
       [s('← ← + K', 'start', K, bb), s('U', 'air', P), s('U', 'chain', P), s('U', 'chain', P), s('K', 'chain', K)], { ax: 405, bx: 525, dummy: { at: 4, inp: { btn: 'lp' } } }],
     ['Sky Shard anti-air into juggle', '天突き石の対空から追撃', '↓ + U catches a jump from below.', '↓＋Uで飛び込みを突き落とす。',
@@ -300,9 +300,8 @@ if (OR_ON) {
     ['Juggle ender: the Golem Meteor', '追撃締め：ゴーレムメテオ', '↓ + I, U, U, then → → + I on the launched opponent: the Golem Meteor bounces them. K finishes.', '↓＋I、U、Uの後、浮いた相手に→→＋I。ゴーレムメテオでバウンドさせ、Kで締める。',
       [s('↓ + I', 'start', H, dn), s('U', 'air', P), s('U', 'chain', P), s('→ → + I', 'air', H, { ff: true, noChase: true, yMax: 260 }), s('K', 'air', K)], { ax: 400, bx: 520 }],
   ];
-  L.push(['Grip: saw, ram, scissors and stairs', '掴み：丸ノコ・打杭・はさみ・階段', 'I seizes. While they are held: K (buzz saw), J (piston ram), U, U (railgun, scissors). I throws them up, then U, U (stone stairs), K.',
-      'Iで掴み、掴んでいる間にK（丸ノコ）、J（打杭）、U、U（電磁砲・はさみ）。Iで放り投げ、U、U（石の階段）、K。',
-      [s('I', 'start', H), s('K', 'start', K), s('J', 'start', J), s('U', 'start', P), s('U', 'chain', P), s('I', 'start', H), s('U', 'air', P), s('U', 'chain', P), s('K', 'chain', K)], { ax: 405, bx: 525 }],
+  L.push(['Grip: stairs into the golem meteor', '掴み：階段からゴーレム落とし', 'I seizes, I throws them up, U, U, U (stone stairs), then → → + I: the golem comes down on them.', 'Iで掴み、Iで放り投げ、U、U、U（石の階段）のあと、→→＋Iでゴーレムを叩き込む。',
+      [s('I', 'start', H), s('I', 'start', H), s('U', 'air', P), s('U', 'chain', P), s('U', 'chain', P), s('→ → + I', 'air', H, { ff: true, noChase: true, yMax: 260 })], { ax: 405, bx: 525 }],
     ['Tornado: stairs and the stone bird', '竜巻：石の階段と石の鳥', '↓ + I lifts them (tornado). U, U, U (stairs), I, then ↓ + U (the stone bird) and K.', '↓＋Iで竜巻に巻き上げ、U、U、U（階段）、I、↓＋U（石の鳥）、K。',
       [s('↓ + I', 'start', H, dn), s('U', 'air', P), s('U', 'chain', P), s('U', 'chain', P), s('I', 'air', H), s('↓ + U', 'air', P, dn), s('K', 'air', K)], { ax: 405, bx: 525 }]);
   const list = L.map(([n, ja, note, jnote, steps, ex], i) => { const tail = steps.map(q => q.key).filter((q, k, a) => a.indexOf(q) === k).join(', ');

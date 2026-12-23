@@ -17,10 +17,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Skimming Stones <small>For: a quick, safe low poke (frame 16, −4 on guard).</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Sky Shard <small>For: anti-air. A stone shoots up from below (frame 13); crouching ducks it. −16 on guard.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Spiral Uppercut <small>For: starting a juggle (frame 18, launches). Punishable when guarded.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Orbit Clutch <small>For: beating a guard. Unblockable stone ring grab (frame 18, short: about 150px), 200 damage in all; jump it or hit Hohen. While held you can strike them and throw them up with I, but it adds no damage past 200. Starting a super lets go of them.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Orbit Clutch <small>For: beating a guard. Unblockable stone ring grab (frame 18, short: about 150px), 200 damage in all; jump it or hit Hohen. While held, press I to throw them up and follow with a juggle (the grab has already done the 200 damage). Starting a super lets go of them.</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td colspan="2"><b>Specials: one job each</b></td></tr>
-          <tr><td>Order: Stone Ward <small>For: getting through shots and pushing in. A slab of stones that stops projectiles and bashes (frame 21, −13).</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Order: Comet Lance <small>For: punishing from far (frame 22, reach about 440px, knocks down, 70 damage). −15 on guard. On someone in the air: Golem Meteor, which bounces them.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Order: Stone Ward <small>For: getting through shots and pushing in. The golem steps out and walks a stone wall forward: stops projectiles and bashes (frame 21, −13).</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Order: Comet Lance <small>For: punishing from far (frame 22, reach about 440px, knocks down, 70 damage). −15 on guard. The golem fires it from its hip. On someone in the air: Golem Meteor, the golem leaps down and bounces them.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Order: Collapse <small>For: hitting where they stand or land, at mid range. The golem, Mortar, pulls itself together on the spot and slams both fists down (a circle shows first; frame 26, knocks down, 65 damage). It always closes on the same spot well in front of him, so it MISSES an opponent who is close. Jumping or walking out avoids it.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Orbit Counter <small>For: answering an attack. Press it as their attack starts: it catches for only 8 frames, then bursts the ring (60 damage, launches). Lows, shots and throws go through; a miss is 50 frames of open time. Works while the ring is down.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Stone Lob <small>For: a far stun setup; it drops from above and is very slow. Crouch guard fails.</small></td><td class="cmd">→ → + J</td></tr>
@@ -75,10 +75,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>地走り石 <small>用途：速くて安全な下段の牽制（16F、ガードで−4）。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>天突き石 <small>用途：対空。下から石が突き上がる（13F）。しゃがむと当たらない。ガードで−16。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>螺旋昇り <small>用途：浮かせて空中コンボを始める（18F）。ガードされると反撃を受ける。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>環の掴み <small>用途：ガードを崩す。ガード不能の掴み（18F、短い：約150px）、ダメージは合計200。ジャンプか博士への攻撃で避ける。掴み中は追撃とIの放り上げができるが、200を超えるダメージは増えない。超必殺技を出すと掴みは離れる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>環の掴み <small>用途：ガードを崩す。ガード不能の掴み（18F、短い：約150px）、ダメージは合計200。ジャンプか博士への攻撃で避ける。掴み中にIで放り投げて追撃できる（掴みの時点で200ダメージ）。超必殺技を出すと掴みは離れる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td colspan="2"><b>必殺技：それぞれ役割は一つ</b></td></tr>
-          <tr><td>指示：石の盾環 <small>用途：飛び道具を抜けて攻め込む。石の壁が弾を止めて殴る（21F、ガードで−13）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>指示：彗星槍 <small>用途：遠くからの差し返し（22F、約440px、ダウン、70ダメージ）。ガードで−15。空中の相手にはゴーレムメテオ（バウンド）。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>指示：石の盾環 <small>用途：飛び道具を抜けて攻め込む。ゴーレムが現れ、石の壁を押し出す。弾を止めて殴る（21F、ガードで−13）。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>指示：彗星槍 <small>用途：遠くからの差し返し（22F、約440px、ダウン、70ダメージ）。ガードで−15。ゴーレムが腰から撃ち出す。空中の相手にはゴーレムメテオ（ゴーレムが飛びかかってバウンド）。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>指示：圧潰 <small>用途：中距離で相手の居場所や着地を狙う。ゴーレム（モルタル）がその場で組み上がり、両拳を叩きつける（先に円が出る。26F、ダウン、65ダメージ）。落ちる場所は博士の前の決まった位置なので、近くの相手には当たらない。ジャンプか歩きで避けられる。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>環の受け <small>用途：相手の打撃への切り返し。相手が攻撃を出し始めた瞬間に押す。受付は8Fだけで、受けると石の輪が弾けて打ち上げる（60ダメージ）。下段・飛び道具・投げは受けられず、空振りは50Fの大きなスキ。輪が落ちている間も使える。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>石の山なり投げ <small>用途：遠くから気絶を狙う仕掛け。上から落ち、とても遅い。しゃがみガード不可。</small></td><td class="cmd">→ → + J</td></tr>

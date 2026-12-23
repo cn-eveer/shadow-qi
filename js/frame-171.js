@@ -176,7 +176,7 @@ const airBB = (a, mv) => { const S = typeof SPEC !== 'undefined' ? (SPEC[a.ch.lo
       const r = base.apply(this, arguments); mv.bounce = sv[0]; mv.launch = sv[1]; return r; } }
   return base.apply(this, arguments); }; }
 { const base = applyHit; applyHit = function (a, d, h) { const mv = a && a.state === 'attack' && a.move, t = mv && mv.f171t; // Hohen's golem blows carry their own launch / knockdown in the hit they send: a plain 1.7.1 command strips it there too
-  if (t && t.plain && h && a.golem && (h.launch || h.kd || h.bounce || h.juggle)) arguments[2] = h = { ...h, launch: false, kd: false, bounce: false, relaunch: false, juggle: false };
+  if (t && t.plain && h && a.golem && h.label !== 'Golem Heave' && (h.launch || h.kd || h.bounce || h.juggle)) arguments[2] = h = { ...h, launch: false, kd: false, bounce: false, relaunch: false, juggle: false };
   return base.apply(this, arguments); }; }
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments); const mv = a && a.state === 'attack' && a.move, t = mv && mv.f171t; if (!t || !d || mv.startup >= 900) return r;
   const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf);
