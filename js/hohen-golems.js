@@ -111,17 +111,30 @@ function gwTick(f, o) {
   return r; }; }
 { const base = hgSolid; hgSolid = function (f) { const w = hwOwn(f) && f.gw; if (w && (w.ph === 'go' || w.ph === 'grab' || w.ph === 'swing' || w.ph === 'stomp') && w.kind !== 'tackle' && w.t >= 8) return { x: w.x, d: w.d, blow: true }; return base.apply(this, arguments); }; }
 
-/* ---- follow-ups: while a golem is walking, or standing as the → → + U guard, → → + I / J / K, once ---- */
-const HW_LUNGE = 100, HW_LUNGE_T = 14, HW_STOMP_AT = 14, HW_STOMP_R = 110, HW_BUF = 14;
+/* ---- follow-ups: after any golem order (Walk, Tackle, Counter, the guard, the Collapse) → → + I / J / K. Two per golem, never the same one twice. ---- */
+const HW_LUNGE = 100, HW_LUNGE_T = 14, HW_STOMP_AT = 14, HW_STOMP_R = 110, HW_BUF = 40, HW_CHAIN = 2;
 const HW_FUP = { hp: ['charge', 'Order: Shoulder Break'], lk: ['lunge', 'Order: Lunge Grab'], hk: ['stomp', 'Order: Quake Stomp'] };
 Object.assign(LABEL_JA, { 'Order: Shoulder Break': '指示：肩砕き', 'Order: Lunge Grab': '指示：飛び掴み', 'Order: Quake Stomp': '指示：地鳴らし', 'Golem Quake': '石人の地鳴らし' });
 const hwWalking = f => hwOwn(f) && f.gw && f.gw.ph === 'go' && f.gw.kind !== 'tackle';
 const hwFree = f => f.y <= 0 && ['stand', 'walk', 'crouch', 'guard', 'recover', 'land'].includes(f.state);
-const hwGuarding = f => hwOwn(f) && f.hgW && f.hgW.age >= 8 && !f.gw;
+const hwOrderMove = f => f.state === 'attack' && f.move && (f.move.hwKind || f.move.gKind === 'collapse'); // (an order can be cut straight into the follow-up; his own punches cannot)
+// where a follow-up could come from now or soon: the golem that is out, the guard, or the Collapse
+function hwSource(f) {
+  if (!hwOwn(f)) return null;
+  if (f.gw) return (f.gw.n || 0) < HW_CHAIN && (f.gw.ph !== 'go' || f.gw.t > 10) ? 'gw' : null;
+  if (f.hgW) return f.hgW.age >= 8 ? 'guard' : null;
+  const a = f.golem.act; return a && a.kind === 'collapse' && a.t > 4 ? 'fall' : null; }
+function hwReady(f, src) { // can it start this frame?
+  if (src === 'guard') return true;
+  if (src === 'fall') { const a = f.golem.act, A = GOLEM_ACT.collapse; return a.t > A.su + A.ac; } // (after the slam has landed)
+  const w = f.gw; return (w.ph === 'go' && w.kind !== 'tackle') || w.ph === 'out'; } // (a tackle and a follow-up finish first)
 function gwFollow(f, o, btn) {
-  if (!f.gw) { const g = f.hgW, x = clamp(f.x + g.d * HG_AHEAD, WALL_L, WALL_R); // (the guard leaves its post to do it, with the health it has left)
-    f.gw = { kind: 'walk', d: g.d, x, from: f.x, t: 20, hp: g.hp, ph: 'go', pt: 0, seen: {}, done: false, mv: null }; f.hgW = null; }
-  const w = f.gw, [ph, label] = HW_FUP[btn]; w.ph = ph; w.pt = 0; w.x0 = w.x; w.d = Math.sign(o.x - w.x) || w.d; w.done = false; sfx('draw');
+  const fresh = (x, d, hp) => ({ kind: 'walk', d, x, from: f.x, t: 20, hp, ph: 'go', pt: 0, seen: {}, done: false, mv: null });
+  if (!f.gw && f.hgW) { const g = f.hgW; f.gw = fresh(clamp(f.x + g.d * HG_AHEAD, WALL_L, WALL_R), g.d, g.hp); f.hgW = null; } // (the guard leaves its post, with the health it has left)
+  else if (!f.gw) { const S = mtState(f, f.golem); f.gw = fresh(clamp(S ? S.x : f.golem.x, WALL_L, WALL_R), f.golem.facing, HW_HP); f.golem.act = null; } // (the golem that just slammed)
+  const w = f.gw, [ph, label] = HW_FUP[btn]; w.ph = ph; w.kind = w.kind === 'counter' ? 'counter' : 'walk'; w.pt = 0; w.x0 = w.x; w.d = Math.sign(o.x - w.x) || w.d; w.done = false;
+  w.n = (w.n || 0) + 1; w.used = { ...(w.used || {}), [btn]: 1 }; sfx('draw');
+  if (f.state === 'attack') { f.move = null; setState(f, 'stand'); }
   startMove(f, { id: 'hwFollow', label, startup: 10, active: 8, recovery: 12, wind: 'gAim', pose: 'gAim', noSmear: true, hitbox: null, antiDone: true, selfMove: true, hwKind: 'fup' }); }
 function gwFollowTick(f, o, w) {
   const got = o.ko ? null : gwTakes(f, o, w);
@@ -141,11 +154,12 @@ function gwFollowTick(f, o, w) {
   if (w.pt > HW_STOMP_AT + 14) done(); }
 { const base = update; update = function (f, o, inp) {
   if (HW_ON && f && f.key === 'alchemist' && inp) {
-    if ((hwWalking(f) && f.gw.t > 10) || hwGuarding(f)) {
-      if (inp.ff && !inp.sup && HW_FUP[inp.btn]) { f.hwBuf = { btn: inp.btn, t: HW_BUF }; arguments[2] = inp = { ...inp, btn: null, ff: false }; }
-      if (f.hwBuf && hwFree(f) && game.phase === 'fight') { const b = f.hwBuf.btn; f.hwBuf = null; gwFollow(f, o, b); arguments[2] = inp = { ...inp, btn: null, ff: false }; }
-      else if (f.hwBuf && --f.hwBuf.t <= 0) f.hwBuf = null; }
-    else f.hwBuf = null; }
+    const src = hwSource(f), used = f.gw && f.gw.used || {};
+    if (src && inp.ff && !inp.sup && HW_FUP[inp.btn] && !used[inp.btn]) { f.hwBuf = { btn: inp.btn, t: HW_BUF }; arguments[2] = inp = { ...inp, btn: null, ff: false }; }
+    const B = f.hwBuf;
+    if (B) { if (!src || (f.gw && f.gw.used && f.gw.used[B.btn])) { if (!f.gw || (f.gw.n || 0) >= HW_CHAIN) f.hwBuf = null; }
+      else if (hwReady(f, src) && (hwFree(f) || hwOrderMove(f)) && game.phase === 'fight') { f.hwBuf = null; gwFollow(f, o, B.btn); arguments[2] = inp = { ...inp, btn: null, ff: false }; }
+      if (f.hwBuf && --f.hwBuf.t <= 0) f.hwBuf = null; } }
   return base.apply(this, arguments); }; }
 
 /* ---- his armour while the golem walks: one blow per walk, at guard cost; lows, overheads, throws and supers beat it ---- */
@@ -163,7 +177,7 @@ const hwArmed = f => hwWalking(f) && !f.gw.soaked && !(f.guardOutT > 0) && f.gua
 
 /* ---- the CPU uses them ---- */
 { const base = hohenPlan; hohenPlan = function (f, o, dist, r) {
-  if (((hwWalking(f) && f.gw.t > 30) || (hwGuarding(f) && f.hgW.age > 30)) && r < 0.25) { const g = Math.abs(o.x - (f.gw ? f.gw.x : f.x + f.hgW.d * HG_AHEAD));
+  if (((hwWalking(f) && f.gw.t > 30) || (hwOwn(f) && !f.gw && f.hgW && f.hgW.age > 30)) && r < 0.25) { const g = Math.abs(o.x - (f.gw ? f.gw.x : f.x + f.hgW.d * HG_AHEAD));
     if (g < HW_STOMP_R && r < 0.1) return { btn: 'hk', ff: true }; if (g < 180) return { btn: r < 0.18 ? 'lk' : 'hp', ff: true }; }
   if (hwOwn(f) && !f.gw && !f.hgW && !(f.hgCd > 0) && dist > 180 && dist < 340) {
     if (o.state === 'attack' && r < 0.3) return { btn: 'hk', ff: true };
