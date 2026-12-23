@@ -113,7 +113,9 @@ function haDraw(f) {
       ctx.beginPath(); ctx.ellipse(hx, y, 26, 17, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       for (let i = 0; i < 4; i++) orStone(hx + d * (i * 17 - 8), y - s * (16 + Math.sin(i / 3 * Math.PI) * 6), 9, s * i * 0.4, pal, close > 0.8); }
   } else { // Stone Crane: a long stone neck and beak that swings up and over from behind him
-    const sweep = k <= 0 ? -0.2 * (1 - g) : clamp(k / 7, 0, 1), ang = lerp(2.2, 0.5, sweep), L2 = 150, ox = f.x - d * 6, oy = GROUND - f.y - 78;
+    const o = other(f), L2 = 150, ox = f.x - d * 6, oy = GROUND - f.y - 78;
+    if (!mv.haDone || !mv.haDone[0]) mv.haAng = clamp(Math.atan2(o.y + 75 - f.y - 78, Math.max(20, d * (o.x - f.x))), 0.3, 1.3); // (the head goes where they are; once it has struck it stays there)
+    const sweep = clamp((f.mf - (M.su - 7)) / 7, 0, 1), ang = lerp(2.2, mv.haAng != null ? mv.haAng : 0.6, sweep); // (the swing is over by the first hit frame, so the stones are seen to strike)
     for (let i = 1; i <= 7; i++) { const r = L2 * i / 8; orStone(ox + d * Math.cos(ang) * r, oy - Math.sin(ang) * r - Math.sin(i / 8 * Math.PI) * 18, 9 + i * 1.1, i * 0.5, pal, k > 0 && i > 4); }
     const hx = ox + d * Math.cos(ang) * L2, hy = oy - Math.sin(ang) * L2;
     haShard(hx + d * 14, hy + 8, d > 0 ? 0.55 : Math.PI - 0.55, 52, 13, pal); orStone(hx, hy, 17, 0.3, pal, k > 0);
@@ -133,17 +135,18 @@ if (HAIR_ON && OR_ON) {
   const P = 'lp', H = 'hp', J = 'lk', K = 'hk', s = (key, when, btn, ex) => S(key, when, { btn, ...(ex || {}) }), ff = { ff: true }, bb = { bb: true };
   const jump = () => S('Jump', 'jump', { up: true, jump: true }), up = () => s('↓ + I', 'start', H, { down: true });
   const stairs = () => [s('U', 'air', P), s('U', 'chain', P), s('U', 'chain', P), s('K', 'chain', K)];
+  const U = () => s('U', 'air', P), I = () => s('I', 'air', H), Ka = () => s('K', 'air', K), golem = () => s('→ → + I', 'air', H, ff);
   const L = [
-    ['Ring Wheel juggle', '環の車輪の追撃', '↓ + I launches, jump, → → + K (Ring Wheel, 4 hits, armoured), then U, U, U, K.', '↓＋Iで浮かせてジャンプ、→→＋K（環の車輪・4ヒット・アーマー）、U、U、U、K。',
-      [up(), jump(), s('(in air) → → + K', 'airAny', K, ff), ...stairs()], 525],
-    ['Shard Fan juggle', '石片扇の追撃', '↓ + I, jump, → → + U (Shard Fan, 3 hits), then U, U, U, K.', '↓＋I、ジャンプ、→→＋U（石片扇・3ヒット）、U、U、U、K。',
-      [up(), jump(), s('(in air) → → + U', 'airAny', P, ff), ...stairs()], 525],
+    ['Ring Wheel juggle', '環の車輪の追撃', '↓ + I launches, jump, → → + K (Ring Wheel, 4 hits, armoured), then → → + I (the golem), I (pillar), K (comet).', '↓＋Iで浮かせてジャンプ、→→＋K（環の車輪・4ヒット・アーマー）、→→＋I（ゴーレム）、I（石柱）、K（彗星）。',
+      [up(), jump(), s('(in air) → → + K', 'airAny', K, ff), golem(), I(), Ka()], 525],
+    ['Shard Fan juggle', '石片扇の追撃', '↓ + I, jump, → → + U (Shard Fan, 3 hits), then U, U, → → + I (the golem comes down).', '↓＋I、ジャンプ、→→＋U（石片扇・3ヒット）、U、U、→→＋I（ゴーレム落とし）。',
+      [up(), jump(), s('(in air) → → + U', 'airAny', P, ff), U(), U(), golem()], 525],
     ['Anvil Drop: the big bounce', '金床落とし：大バウンド', '↓ + I, jump, ← ← + I (Anvil Drop) bounces them, then U, U, U, K.', '↓＋I、ジャンプ、←←＋I（金床落とし）でバウンドさせ、U、U、U、K。',
       [up(), jump(), s('(in air) ← ← + I', 'airAny', H, bb), ...stairs()], 555],
-    ['Stone Crane anti-air into the Wheel', '石の鶴首の対空から車輪', '← ← + J catches a jump-in (armoured). ↓ + I lifts them again, jump, → → + K.', '←←＋Jで飛び込みを迎え撃つ（アーマー）。↓＋Iで打ち上げ直し、ジャンプして→→＋K。',
-      [s('← ← + J', 'start', J, bb), up(), jump(), s('(in air) → → + K', 'airAny', K, ff), ...stairs()], 535, { at: 2, inp: { up: true, h: -1 } }],
-    ['Sky Grip: catch and throw down', '天掴み：掴んで叩き落とす', '← ← + J catches a jump-in, ↓ + I lifts them again, jump, ← ← + K (Sky Grip only catches someone in the air) throws them down, then the Stone Comet (K).', '←←＋Jで飛び込みを迎え撃ち、↓＋Iで打ち上げ直してジャンプ、←←＋K（天掴みは空中の相手だけを掴む）で叩き落とし、石の彗星（K）。',
-      [s('← ← + J', 'start', J, bb), up(), jump(), s('(in air) ← ← + K', 'airAny', K, bb), ...stairs()], 535, { at: 2, inp: { up: true, h: -1 } }],
+    ['Stone Crane anti-air: stairs and the golem', '石の鶴首の対空から階段とゴーレム', '← ← + J catches a jump-in (armoured), then U, U, U (stone stairs) and → → + I (the golem).', '←←＋Jで飛び込みを迎え撃ち（アーマー）、U、U、U（石の階段）、→→＋I（ゴーレム）。',
+      [s('← ← + J', 'start', J, bb), U(), U(), U(), golem()], 535, { at: 2, inp: { up: true, h: -1 } }],
+    ['Sky Grip: catch and throw down', '天掴み：掴んで叩き落とす', '← ← + J catches a jump-in, ↓ + I lifts them again, jump, ← ← + K (Sky Grip only catches someone in the air) throws them down, then U and the Stone Comet (K).', '←←＋Jで飛び込みを迎え撃ち、↓＋Iで打ち上げ直してジャンプ、←←＋K（天掴みは空中の相手だけを掴む）で叩き落とし、U、石の彗星（K）。',
+      [s('← ← + J', 'start', J, bb), up(), jump(), s('(in air) ← ← + K', 'airAny', K, bb), U(), s('K', 'chain', K)], 535, { at: 2, inp: { up: true, h: -1 } }],
   ];
   const n0 = COMBO_SET.alchemist.length;
   const list = L.map(([n, ja, note, jnote, steps, bx, dummy], i) => { const tail = steps.map(q => q.key).filter((q, k, a) => a.indexOf(q) === k).join(', ');
