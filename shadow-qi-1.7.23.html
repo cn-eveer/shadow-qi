@@ -28686,12 +28686,13 @@ const hwWalking = f => hwOwn(f) && f.gw && f.gw.ph === 'go' && f.gw.kind !== 'ta
 const hwFree = f => f.y <= 0 && ['stand', 'walk', 'crouch', 'guard', 'recover', 'land'].includes(f.state);
 const hwOrderMove = f => f.state === 'attack' && f.move && (f.move.hwKind || f.move.gKind === 'collapse' || f.move.id === 'alShield' || f.move.id === 'alFan'); // (an order can be cut straight into the follow-up; his own punches cannot)
 // where a follow-up could come from now or soon: the golem that is out, the guard, or the Collapse
+const hwStands = (f, a) => a.t <= GOLEM_ACT.collapse.su + GOLEM_ACT.collapse.ac + 4; // (the Collapse golem until it starts turning back into the ring)
 function hwSource(f) {
   if (!hwOwn(f) || !(f.hwWin > 0)) return null; // (too late: the window has closed)
-  if (f.gw) return (f.gw.n || 0) < HW_CHAIN && (f.gw.ph !== 'go' || f.gw.t > 2) ? 'gw' : null;
+  if (f.gw) return (f.gw.n || 0) < HW_CHAIN && (f.gw.ph !== 'go' || f.gw.t > 2) && !(f.gw.ph === 'out' && f.gw.pt > 2) ? 'gw' : null; // (once it starts to fade it is gone: no calling it back)
   if (f.hgW) return 'guard';
   if (f.state === 'attack' && f.move && f.move.id === 'alShield') return 'raise'; // (pressed while he is still calling the wall up: kept)
-  const a = f.golem.act; return a && a.kind === 'collapse' ? 'fall' : f.state === 'attack' && f.move && f.move.id === 'alFan' ? 'raise' : null; }
+  const a = f.golem.act; return a && a.kind === 'collapse' ? (hwStands(f, a) ? 'fall' : null) : f.state === 'attack' && f.move && f.move.id === 'alFan' ? 'raise' : null; }
 function hwReady(f, src) { // can it start this frame?
   if (src === 'raise') return false;
   if (src === 'guard') return f.hgW.age >= 8;
@@ -28731,7 +28732,7 @@ function gwFollowTick(f, o, w) {
     const src = hwSource(f), used = f.gw && f.gw.used || {};
     if (src && hwPress(inp) && !used[inp.btn]) { f.hwBuf = { btn: inp.btn, t: HW_BUF }; arguments[2] = inp = { ...inp, btn: null, ff: false }; }
     const B = f.hwBuf;
-    if (B) { if (!src || (f.gw && f.gw.used && f.gw.used[B.btn])) { if (!f.gw || (f.gw.n || 0) >= HW_CHAIN) f.hwBuf = null; }
+    if (B) { if (!src || (f.gw && f.gw.used && f.gw.used[B.btn])) f.hwBuf = null; // (the golem is gone: a held press goes with it)
       else if (hwReady(f, src) && (hwFree(f) || hwOrderMove(f)) && game.phase === 'fight') { f.hwBuf = null; gwFollow(f, o, B.btn); arguments[2] = inp = { ...inp, btn: null, ff: false }; }
       if (f.hwBuf && --f.hwBuf.t <= 0) f.hwBuf = null; } }
   return base.apply(this, arguments); }; }
