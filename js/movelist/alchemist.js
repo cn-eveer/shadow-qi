@@ -21,7 +21,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td colspan="2"><b>Specials: one job each</b></td></tr>
           <tr><td>Order: Stone Ward <small>For: getting through shots and pushing in. A slab of stones that stops projectiles and bashes (frame 21, −13).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Order: Comet Lance <small>For: punishing from far (frame 22, reach about 440px, knocks down, 70 damage). −15 on guard. On someone in the air: Golem Meteor, which bounces them.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Order: Collapse <small>For: hitting where they stand or land, at mid range (a circle shows first; frame 26, knocks down, 65 damage). It always closes on the same spot well in front of him, so it MISSES an opponent who is close. Jumping or walking out avoids it.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Order: Collapse <small>For: hitting where they stand or land, at mid range. The golem, Mortar, pulls itself together on the spot and slams both fists down (a circle shows first; frame 26, knocks down, 65 damage). It always closes on the same spot well in front of him, so it MISSES an opponent who is close. Jumping or walking out avoids it.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Orbit Counter <small>For: answering an attack. Press it as their attack starts: it catches for only 8 frames, then bursts the ring (60 damage, launches). Lows, shots and throws go through; a miss is 50 frames of open time. Works while the ring is down.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Stone Lob <small>For: a far stun setup; it drops from above and is very slow. Crouch guard fails.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Trap Stone <small>For: controlling the floor. Set ahead; bursts when stepped on or after six seconds.</small></td><td class="cmd">→ → + K</td></tr>
@@ -79,7 +79,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td colspan="2"><b>必殺技：それぞれ役割は一つ</b></td></tr>
           <tr><td>指示：石の盾環 <small>用途：飛び道具を抜けて攻め込む。石の壁が弾を止めて殴る（21F、ガードで−13）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>指示：彗星槍 <small>用途：遠くからの差し返し（22F、約440px、ダウン、70ダメージ）。ガードで−15。空中の相手にはゴーレムメテオ（バウンド）。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>指示：圧潰 <small>用途：中距離で相手の居場所や着地を狙う（先に円が出る。26F、ダウン、65ダメージ）。落ちる場所は博士の前の決まった位置なので、近くの相手には当たらない。ジャンプか歩きで避けられる。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>指示：圧潰 <small>用途：中距離で相手の居場所や着地を狙う。ゴーレム（モルタル）がその場で組み上がり、両拳を叩きつける（先に円が出る。26F、ダウン、65ダメージ）。落ちる場所は博士の前の決まった位置なので、近くの相手には当たらない。ジャンプか歩きで避けられる。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>環の受け <small>用途：相手の打撃への切り返し。相手が攻撃を出し始めた瞬間に押す。受付は8Fだけで、受けると石の輪が弾けて打ち上げる（60ダメージ）。下段・飛び道具・投げは受けられず、空振りは50Fの大きなスキ。輪が落ちている間も使える。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>石の山なり投げ <small>用途：遠くから気絶を狙う仕掛け。上から落ち、とても遅い。しゃがみガード不可。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>罠の石 <small>用途：足場の制圧。前に置き、踏むか6秒で爆発。</small></td><td class="cmd">→ → + K</td></tr>

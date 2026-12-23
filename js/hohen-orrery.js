@@ -6,7 +6,7 @@
    is the hit box. The core does not body-block; it can be hit and broken (the weakness), and it pulls itself together again.
    Loaded after golem-frames.js. OR_ON = false: the old walking golem. */
 let OR_ON = true;
-const OR_CORE = 58, OR_REBUILD = 180, OR_Y = 92;
+const OR_CORE = 58, OR_REBUILD = 180, OR_Y = 92, OR_AIM_X = 120, OR_AIM_Y = 330; // (the farthest the juggle stairs will climb)
 // ---- the blows: from / to = [forward of the core, height]; r = half size of a stone's box; n = stones (boxes) along the path
 const OR_SHAPE = {
   lp: { from: [-30, 88], to: [87, 88], r: 18 }, lp2: { from: [-30, 112], to: [132, 112], r: 18 }, lowj: { from: [-30, 82], to: [120, 82], r: 18 },
@@ -16,7 +16,10 @@ const OR_SHAPE = {
   shield: { from: [-20, 80], to: [120, 80], r: 34 }, tackle: { from: [-30, 90], to: [300, 90], r: 20 }, collapse: { spot: [190, 70], r: 72 } };
 const orShape = k => OR_SHAPE[k] || OR_SHAPE.lp;
 function orBoxes(g, a, A) { // the squares of this frame's blow
-  const S = orShape(a.kind), d = g.facing, t = clamp((a.t - A.su) / 3, 0.34, 1), out = [];
+  let S = orShape(a.kind); const d = g.facing, t = a.kind === 'rise' ? 1 : clamp((a.t - A.su) / 3, 0.34, 1), out = [];
+  if (a.kind === 'rise') { const o = fighters.find(q => q.golem !== g); // the stairs climb to where the juggled body really is (capped), so the stones are seen to touch it
+    if (!a.aim && o && (o.juggle || o.y > 12)) { const w = wholeBodyBox(o); a.aim = [clamp(d * ((w.x0 + w.x1) / 2 - g.x), 20, OR_AIM_X), clamp((w.y0 + w.y1) / 2 - g.y, 90, OR_AIM_Y)]; }
+    if (a.aim) S = { ...S, to: a.aim }; }
   const box = (x, y, r) => out.push({ x0: x - r, x1: x + r, y0: Math.max(0, y - r), y1: y + r, cx: x, cy: y });
   if (S.spot) { const x = g.x + d * S.spot[0]; box(x, S.spot[1], S.r); return out; }
   const [x0, y0] = S.from, x1 = lerp(x0, S.to[0], S.whole ? 1 : t), y1 = lerp(y0, S.to[1], S.whole ? 1 : t), n = Math.max(2, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / (S.r * 1.5)) + 1);

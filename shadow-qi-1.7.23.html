@@ -2204,7 +2204,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td colspan="2"><b>Specials: one job each</b></td></tr>
           <tr><td>Order: Stone Ward <small>For: getting through shots and pushing in. A slab of stones that stops projectiles and bashes (frame 21, −13).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Order: Comet Lance <small>For: punishing from far (frame 22, reach about 440px, knocks down, 70 damage). −15 on guard. On someone in the air: Golem Meteor, which bounces them.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Order: Collapse <small>For: hitting where they stand or land, at mid range (a circle shows first; frame 26, knocks down, 65 damage). It always closes on the same spot well in front of him, so it MISSES an opponent who is close. Jumping or walking out avoids it.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Order: Collapse <small>For: hitting where they stand or land, at mid range. The golem, Mortar, pulls itself together on the spot and slams both fists down (a circle shows first; frame 26, knocks down, 65 damage). It always closes on the same spot well in front of him, so it MISSES an opponent who is close. Jumping or walking out avoids it.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Orbit Counter <small>For: answering an attack. Press it as their attack starts: it catches for only 8 frames, then bursts the ring (60 damage, launches). Lows, shots and throws go through; a miss is 50 frames of open time. Works while the ring is down.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Stone Lob <small>For: a far stun setup; it drops from above and is very slow. Crouch guard fails.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Trap Stone <small>For: controlling the floor. Set ahead; bursts when stepped on or after six seconds.</small></td><td class="cmd">→ → + K</td></tr>
@@ -2262,7 +2262,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td colspan="2"><b>必殺技：それぞれ役割は一つ</b></td></tr>
           <tr><td>指示：石の盾環 <small>用途：飛び道具を抜けて攻め込む。石の壁が弾を止めて殴る（21F、ガードで−13）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>指示：彗星槍 <small>用途：遠くからの差し返し（22F、約440px、ダウン、70ダメージ）。ガードで−15。空中の相手にはゴーレムメテオ（バウンド）。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>指示：圧潰 <small>用途：中距離で相手の居場所や着地を狙う（先に円が出る。26F、ダウン、65ダメージ）。落ちる場所は博士の前の決まった位置なので、近くの相手には当たらない。ジャンプか歩きで避けられる。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>指示：圧潰 <small>用途：中距離で相手の居場所や着地を狙う。ゴーレム（モルタル）がその場で組み上がり、両拳を叩きつける（先に円が出る。26F、ダウン、65ダメージ）。落ちる場所は博士の前の決まった位置なので、近くの相手には当たらない。ジャンプか歩きで避けられる。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>環の受け <small>用途：相手の打撃への切り返し。相手が攻撃を出し始めた瞬間に押す。受付は8Fだけで、受けると石の輪が弾けて打ち上げる（60ダメージ）。下段・飛び道具・投げは受けられず、空振りは50Fの大きなスキ。輪が落ちている間も使える。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>石の山なり投げ <small>用途：遠くから気絶を狙う仕掛け。上から落ち、とても遅い。しゃがみガード不可。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>罠の石 <small>用途：足場の制圧。前に置き、踏むか6秒で爆発。</small></td><td class="cmd">→ → + K</td></tr>
@@ -27743,7 +27743,7 @@ let GOLEM_NOW = true, GF_T0 = 0;
    is the hit box. The core does not body-block; it can be hit and broken (the weakness), and it pulls itself together again.
    Loaded after golem-frames.js. OR_ON = false: the old walking golem. */
 let OR_ON = true;
-const OR_CORE = 58, OR_REBUILD = 180, OR_Y = 92;
+const OR_CORE = 58, OR_REBUILD = 180, OR_Y = 92, OR_AIM_X = 120, OR_AIM_Y = 330; // (the farthest the juggle stairs will climb)
 // ---- the blows: from / to = [forward of the core, height]; r = half size of a stone's box; n = stones (boxes) along the path
 const OR_SHAPE = {
   lp: { from: [-30, 88], to: [87, 88], r: 18 }, lp2: { from: [-30, 112], to: [132, 112], r: 18 }, lowj: { from: [-30, 82], to: [120, 82], r: 18 },
@@ -27753,7 +27753,10 @@ const OR_SHAPE = {
   shield: { from: [-20, 80], to: [120, 80], r: 34 }, tackle: { from: [-30, 90], to: [300, 90], r: 20 }, collapse: { spot: [190, 70], r: 72 } };
 const orShape = k => OR_SHAPE[k] || OR_SHAPE.lp;
 function orBoxes(g, a, A) { // the squares of this frame's blow
-  const S = orShape(a.kind), d = g.facing, t = clamp((a.t - A.su) / 3, 0.34, 1), out = [];
+  let S = orShape(a.kind); const d = g.facing, t = a.kind === 'rise' ? 1 : clamp((a.t - A.su) / 3, 0.34, 1), out = [];
+  if (a.kind === 'rise') { const o = fighters.find(q => q.golem !== g); // the stairs climb to where the juggled body really is (capped), so the stones are seen to touch it
+    if (!a.aim && o && (o.juggle || o.y > 12)) { const w = wholeBodyBox(o); a.aim = [clamp(d * ((w.x0 + w.x1) / 2 - g.x), 20, OR_AIM_X), clamp((w.y0 + w.y1) / 2 - g.y, 90, OR_AIM_Y)]; }
+    if (a.aim) S = { ...S, to: a.aim }; }
   const box = (x, y, r) => out.push({ x0: x - r, x1: x + r, y0: Math.max(0, y - r), y1: y + r, cx: x, cy: y });
   if (S.spot) { const x = g.x + d * S.spot[0]; box(x, S.spot[1], S.r); return out; }
   const [x0, y0] = S.from, x1 = lerp(x0, S.to[0], S.whole ? 1 : t), y1 = lerp(y0, S.to[1], S.whole ? 1 : t), n = Math.max(2, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / (S.r * 1.5)) + 1);
@@ -28314,6 +28317,29 @@ const OR_FORM = {
 // no gold gathering ring over his face on Stone Lob (never cover faces)
 if (typeof drawWindFX === 'function') { const base = drawWindFX; drawWindFX = function (f) { if (f && f.key === 'alchemist' && f.move && (f.move.id === 'alUpStone' || f.move.id === 'alElbow')) return; return base.apply(this, arguments); }; }
 if (typeof gatherFX === 'function') { const base = gatherFX; gatherFX = function (f) { if (OR_ON && f && f.key === 'alchemist' && f.move && (f.move.id === 'alUpStone' || f.move.id === 'alElbow')) return; return base.apply(this, arguments); }; }
+
+</script>
+  <script>
+'use strict';
+/* ================= Hohen: Mortar shows itself (1.7.23) =================
+   ← ← + U (Order: Collapse): the ring's stones gather on the spot, Mortar stands up out of them and brings both fists down.
+   Drawing only: frames, damage and the hit circle are the order's own. Loaded after hohen-styles.js. MT_ON = false: the stone jaws. */
+let MT_ON = true;
+const MT_S = 0.75, MT_BACK = 45; // drawn size, and how far behind the spot it stands (so its fists land on the spot)
+function mtDraw(f, g) {
+  const a = g.act, A = GOLEM_ACT.collapse, P = GOLEM_ACT.pound, S = OR_SHAPE.collapse, d = g.facing, spot = g.x + d * S.spot[0], x = spot - d * MT_BACK, pal = golemPal(f);
+  if (a.t <= A.su) { const k = a.t / A.su; ctx.save(); ctx.strokeStyle = `rgba(${pal.core},${0.25 + 0.6 * k})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(spot, GROUND - S.spot[1], S.r * (1.5 - 0.5 * k), 0, Math.PI * 2); ctx.stroke(); ctx.restore(); } // where it will strike: seen coming
+  const up = clamp((a.t - A.su * 0.3) / (A.su * 0.45), 0, 1), gone = clamp((a.t - A.su - A.ac - 4) / Math.max(6, A.rec - 4), 0, 1);
+  if (up <= 0 || gone >= 1) return;
+  const t = a.t <= A.su ? a.t / A.su * P.su : P.su + (a.t - A.su); // (its own two-fist slam, timed so the fists are down as the blow lands)
+  const m = { golem: { x, y: 0, facing: d, act: { kind: 'pound', t, hit: false }, hold: null, broken: false, hidden: false, spd: 0, ph: 0, hp: 1, max: 1, life: GOLEM_LIFE, flash: 0, crouch: false }, pillars: [], state: 'attack', st: 0, side: f.side, alt: f.alt, fuseT: 0, ch: f.ch, bare: true };
+  const was = OR_ON; OR_ON = false; ctx.save();
+  try { ctx.globalAlpha *= Math.min(1, up * 1.4) * (1 - gone); ctx.translate(x, GROUND + (1 - up) * 50 + gone * 24); ctx.scale(MT_S, MT_S); ctx.translate(-x, -GROUND); drawGolem(m); }
+  finally { ctx.restore(); OR_ON = was; }
+}
+{ const base = orDrawBlow; orDrawBlow = function (f, g, back) {
+  if (!MT_ON || !g.act || g.act.kind !== 'collapse') return base.apply(this, arguments);
+  if (back) mtDraw(f, g); }; }
 
 </script>
     <script>
@@ -29382,6 +29408,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
   { v: '1.7.23', date: '2026-12-21', notes: [
     'ホーエン：ゴーレムが「博士のまわりを回る石の輪」になり、石が飛んで攻撃する（落とされても3秒で戻る）。立ち姿もまっすぐに。',
       'ホーエン：石が技ごとに別のもの（大砲・鳥・蛇・丸ノコ・城壁など）に変身。構えと出の速さも技ごとに変更。',
+      'ホーエン：←← + Uでゴーレムが姿を現し、両拳を叩きつける。',
+      'ホーエン：浮かせた相手への石の階段が、ちゃんと体に届くように。',
       'ホーエン：コンボ見本を2つ追加。',
     'ホーエン：技の役割を整理して、新しい連続技と10入力の「星環連撃」、サンプル9本を追加した。（←→の必殺技はなくなった）',
     '投げのダメージを200、レベル2超必殺技を280にした。',
