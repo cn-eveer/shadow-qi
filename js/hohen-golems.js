@@ -162,19 +162,6 @@ function gwFollowTick(f, o, w) {
       if (f.hwBuf && --f.hwBuf.t <= 0) f.hwBuf = null; } }
   return base.apply(this, arguments); }; }
 
-/* ---- his armour while the golem walks: one blow per walk, at guard cost; lows, overheads, throws and supers beat it ---- */
-const hwArmed = f => hwWalking(f) && !f.gw.soaked && !(f.guardOutT > 0) && f.guard > 0 && !['hitstun', 'knock', 'down', 'getup', 'roll', 'broll', 'stunned', 'gbreak', 'ko', 'caught'].includes(f.state);
-{ const base = hasArmor; hasArmor = function (f) { return hwWalking(f) ? false : base.apply(this, arguments); }; } // (during a walk the one walk armour replaces the armour of each punch)
-{ const base = applyHit; applyHit = function (a, d, h, side, hb, hu) {
-  if (HW_ON && d && a && h && d.key === 'alchemist' && a !== d && hwArmed(d) && !['guard', 'blockstun'].includes(d.state)
-      && !h.grab && !(a.move && (a.move.kGrab || a.move.super)) && !h.superHit && !h.low && !h.ovh && h.height !== 'ovh' && heightClass(h, hb || { y0: 80, y1: 100 }) !== 'low') {
-    const dmg = Math.max(1, Math.round((h.dmg || 0) * (a.ch.dmgMul || 1) * 0.85)), cost = armorCost(d, h);
-    if (d.hp - dmg > 0 && d.guard >= cost) {
-      d.guard -= cost; d.guardIdle = 0; d.gw.soaked = true; d.hp -= dmg; d.flash = 4; d.healT = 0; d.armorT = game.frame;
-      sparks(d.x, GROUND - d.y - 100, 'hit'); sfx('hitL'); game.freeze = Math.max(game.freeze, 4); a.hitConnected = true; a.lastResult = 'armor';
-      return 'armor'; } }
-  return base.apply(this, arguments); }; }
-
 /* ---- the CPU uses them ---- */
 { const base = hohenPlan; hohenPlan = function (f, o, dist, r) {
   if (((hwWalking(f) && f.gw.t > 30) || (hwOwn(f) && !f.gw && f.hgW && f.hgW.age > 30)) && r < 0.25) { const g = Math.abs(o.x - (f.gw ? f.gw.x : f.x + f.hgW.d * HG_AHEAD));
@@ -210,3 +197,28 @@ const hwOrdering = f => hwOwn(f) && f.state === 'attack' && f.move && f.move.hwK
   const st = OR_STYLE; let r; if (hwOrdering(f)) OR_STYLE = '';
   try { r = base.apply(this, arguments); } finally { OR_STYLE = st; }
   if (hwOwn(f) && f.gw && !orKod(f)) gwDraw(f); return r; }; }
+
+/* ---- while the golem is out, the stones are in the golem (owner: no stone armour on his attacks, no other stone attack) ----
+   His punches and kicks are bare-handed: no armour, no stone gauntlet, limb reach. No stone-arm grab, Elbow Drive, Orbit Counter, supers or power-up.
+   "Out": the guard, a walking / charging golem, or a Comet / Collapse golem still standing (not the Meteor inside a juggle). */
+const HW_BARE_X = 60, HW_BARE_BACK = 30, HW_BARE_Y = 165; // (where his own fist and foot are drawn)
+const hwBare = f => hwOwn(f) && !!(f.gw || f.hgW || (f.golem.act && (f.golem.act.kind === 'tackle' || f.golem.act.kind === 'collapse')));
+const HW_STONE_SP = /^(alElbow|alBedrock|alOrbitBurst|alOpus|alOpusMax|alFuse)$/;
+{ const base = hasArmor; hasArmor = function (f) { return hwBare(f) && haAct(f) && f.state === 'attack' ? false : base.apply(this, arguments); }; }
+{ const base = resolveSpecial; resolveSpecial = function (f, o, inp) { const id = base.apply(this, arguments); return id && HW_STONE_SP.test(id) && hwBare(f) ? null : id; }; }
+{ const base = update; update = function (f, o, inp) { // (no stone-arm grab: a plain I does nothing while the golem is out)
+  if (f && f.key === 'alchemist' && inp && inp.btn === 'hp' && !inp.down && hwBare(f) && !(inp.ff && !inp.sup && hwSource(f) && !(f.gw && f.gw.used && f.gw.used.hp))) arguments[2] = inp = { ...inp, btn: null }; // (a follow-up press is kept)
+  return base.apply(this, arguments); }; }
+// a bare blow ends at his own fist or foot
+{ const base = orBoxes; orBoxes = function (g, a, A) {
+  const B = base.apply(this, arguments), f = fighters.find(q => q.golem === g);
+  if (!B || !f || !hwBare(f) || !HA_MELEE.has(a.kind)) return B;
+  const d = f.facing, lo = f.x - (d > 0 ? HW_BARE_BACK : HW_BARE_X), hi = f.x + (d > 0 ? HW_BARE_X : HW_BARE_BACK), top = (f.y || 0) + HW_BARE_Y;
+  return B.map(b => ({ ...b, x0: Math.max(b.x0, lo), x1: Math.min(b.x1, hi), y1: Math.min(b.y1, top) })).filter(b => b.x1 - b.x0 > 8 && b.y1 - b.y0 > 8).map(b => ({ ...b, cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2 })); }; }
+// ...and is drawn bare: no armour on his body, no stones on the limb
+{ const base = drawFighter; drawFighter = function (f) {
+  if (!hwBare(f)) return base.apply(this, arguments);
+  const r = haRamp; haRamp = () => 0; try { return base.apply(this, arguments); } finally { haRamp = r; } }; }
+{ const base = drawGolemFront; drawGolemFront = function (f) {
+  if (!hwBare(f)) return base.apply(this, arguments);
+  const r = haRamp; haRamp = () => 0; try { return base.apply(this, arguments); } finally { haRamp = r; } }; }

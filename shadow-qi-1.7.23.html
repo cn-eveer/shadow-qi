@@ -2208,7 +2208,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Orbit Counter <small>For: answering an attack. Press it as their attack starts: it catches for only 8 frames, then bursts the ring (60 damage, launches). Lows, shots and throws go through; a miss is 50 frames of open time. Works while the ring is down.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Golem Walk <small>For: pressure. The golem walks forward (up to 320px from Hohen) and, if it reaches them, grabs, lifts and slams: 130 damage, can’t be guarded. Jump it or walk out of range. Hohen can move again after about half a second. The golem breaks after 120 damage.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Golem Counter <small>For: stopping attacks. The golem walks forward with its arms up for 1.5 s; a strike or shot against it is caught and it swings back (90). Low attacks and throws break it.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td colspan="2"><b>After any golem order (→ → + U, I, J, K and ← ← + U): up to two follow-ups, never the same one twice. While it walks, Hohen also wears armor that soaks one hit per walk (guard meter); lows, overheads and throws beat it.</b></td></tr>
+          <tr><td colspan="2"><b>After any golem order (→ → + U, I, J, K and ← ← + U): up to two follow-ups, never the same one twice. While a golem is out the stones are in it: Hohen’s attacks are bare-handed (short, no armor), and he has no stone grab, Elbow Drive, Orbit Counter, supers or power-up.</b></td></tr>
           <tr><td>Shoulder Break <small>The golem charges from where it is (about 150px), knocks down, 60 damage, can be guarded.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Lunge Grab <small>It leaps the last 100px and grabs: 130, can’t be guarded. Jump it.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Quake Stomp <small>It stamps the ground around its feet: a low that launches, 50 damage.</small></td><td class="cmd">→ → + K</td></tr>
@@ -2270,7 +2270,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>環の受け <small>用途：相手の打撃への切り返し。相手が攻撃を出し始めた瞬間に押す。受付は8Fだけで、受けると石の輪が弾けて打ち上げる（60ダメージ）。下段・飛び道具・投げは受けられず、空振りは50Fの大きなスキ。輪が落ちている間も使える。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>石人の歩み <small>用途：攻めの圧力。ゴーレムが歩いて前進（博士から約320px）。届けば掴んで持ち上げ叩きつける：130ダメージ、ガード不能。ジャンプか下がって避ける。博士は約0.5秒で動ける。ゴーレムは120ダメージで崩れる。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>石人の返し <small>用途：相手の攻撃を止める。ゴーレムが両腕を構えて1.5秒歩く。打撃や弾を受けると殴り返す（90ダメージ）。下段と投げには崩される。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td colspan="2"><b>ゴーレムの指示（→→＋U・I・J・Kと←←＋U）の後：追撃を2回まで（同じ技は1回）。歩いている間、博士は歩き1回につき1発だけ耐えるアーマー（ガードゲージを消費）。下段・中段・投げには破られる。</b></td></tr>
+          <tr><td colspan="2"><b>ゴーレムの指示（→→＋U・I・J・Kと←←＋U）の後：追撃を2回まで（同じ技は1回）。ゴーレムが出ている間、石はゴーレムに使われる：博士の攻撃は素手（短く、アーマーなし）。石の掴み・岩肘突進・環の受け・超必殺技・パワーアップは使えない。</b></td></tr>
           <tr><td>肩砕き <small>その場から突進（約150px）、ダウン、60ダメージ、ガード可能。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>飛び掴み <small>最後の100pxを飛んで掴む：130ダメージ、ガード不能。ジャンプで避ける。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>地鳴らし <small>足元を踏み鳴らす下段。打ち上げる、50ダメージ。</small></td><td class="cmd">→ → + K</td></tr>
@@ -28518,7 +28518,7 @@ function hgBlock(f, o) {
 
 /* ---- drawing: armour on his body (all but the helmet: a face is never covered), a stone gauntlet / boot along the hit boxes, the golem as a guard ---- */
 let haNow = 0, haCam = null, haJoints = null;
-const haRamp = f => { if (typeof hwArmed === 'function' && hwArmed(f)) return 1; const a = haAct(f); if (!a || f.state !== 'attack') return 0; const A = GOLEM_ACT[a.kind]; return clamp(a.t / Math.max(2, A.su * 0.7), 0, 1) * clamp(1 - (a.t - A.su - A.ac - 2) / Math.max(6, A.rec), 0, 1); };
+let haRamp = f => { const a = haAct(f); if (!a || f.state !== 'attack') return 0; const A = GOLEM_ACT[a.kind]; return clamp(a.t / Math.max(2, A.su * 0.7), 0, 1) * clamp(1 - (a.t - A.su - A.ac - 2) / Math.max(6, A.rec), 0, 1); };
 { const base = drawFighter; drawFighter = function (f) {
   const k = haOwn(f) ? haRamp(f) : 0; haNow = k > 0.05 ? Math.min(ARMOR_PARTS.length - 1, Math.ceil(k * ARMOR_PARTS.length)) : 0; haCam = haNow ? ctx.getTransform() : null; haJoints = haNow ? f : null;
   try { return base.apply(this, arguments); } finally { haNow = 0; haCam = null; haJoints = null; } }; }
@@ -28729,19 +28729,6 @@ function gwFollowTick(f, o, w) {
       if (f.hwBuf && --f.hwBuf.t <= 0) f.hwBuf = null; } }
   return base.apply(this, arguments); }; }
 
-/* ---- his armour while the golem walks: one blow per walk, at guard cost; lows, overheads, throws and supers beat it ---- */
-const hwArmed = f => hwWalking(f) && !f.gw.soaked && !(f.guardOutT > 0) && f.guard > 0 && !['hitstun', 'knock', 'down', 'getup', 'roll', 'broll', 'stunned', 'gbreak', 'ko', 'caught'].includes(f.state);
-{ const base = hasArmor; hasArmor = function (f) { return hwWalking(f) ? false : base.apply(this, arguments); }; } // (during a walk the one walk armour replaces the armour of each punch)
-{ const base = applyHit; applyHit = function (a, d, h, side, hb, hu) {
-  if (HW_ON && d && a && h && d.key === 'alchemist' && a !== d && hwArmed(d) && !['guard', 'blockstun'].includes(d.state)
-      && !h.grab && !(a.move && (a.move.kGrab || a.move.super)) && !h.superHit && !h.low && !h.ovh && h.height !== 'ovh' && heightClass(h, hb || { y0: 80, y1: 100 }) !== 'low') {
-    const dmg = Math.max(1, Math.round((h.dmg || 0) * (a.ch.dmgMul || 1) * 0.85)), cost = armorCost(d, h);
-    if (d.hp - dmg > 0 && d.guard >= cost) {
-      d.guard -= cost; d.guardIdle = 0; d.gw.soaked = true; d.hp -= dmg; d.flash = 4; d.healT = 0; d.armorT = game.frame;
-      sparks(d.x, GROUND - d.y - 100, 'hit'); sfx('hitL'); game.freeze = Math.max(game.freeze, 4); a.hitConnected = true; a.lastResult = 'armor';
-      return 'armor'; } }
-  return base.apply(this, arguments); }; }
-
 /* ---- the CPU uses them ---- */
 { const base = hohenPlan; hohenPlan = function (f, o, dist, r) {
   if (((hwWalking(f) && f.gw.t > 30) || (hwOwn(f) && !f.gw && f.hgW && f.hgW.age > 30)) && r < 0.25) { const g = Math.abs(o.x - (f.gw ? f.gw.x : f.x + f.hgW.d * HG_AHEAD));
@@ -28777,6 +28764,31 @@ const hwOrdering = f => hwOwn(f) && f.state === 'attack' && f.move && f.move.hwK
   const st = OR_STYLE; let r; if (hwOrdering(f)) OR_STYLE = '';
   try { r = base.apply(this, arguments); } finally { OR_STYLE = st; }
   if (hwOwn(f) && f.gw && !orKod(f)) gwDraw(f); return r; }; }
+
+/* ---- while the golem is out, the stones are in the golem (owner: no stone armour on his attacks, no other stone attack) ----
+   His punches and kicks are bare-handed: no armour, no stone gauntlet, limb reach. No stone-arm grab, Elbow Drive, Orbit Counter, supers or power-up.
+   "Out": the guard, a walking / charging golem, or a Comet / Collapse golem still standing (not the Meteor inside a juggle). */
+const HW_BARE_X = 60, HW_BARE_BACK = 30, HW_BARE_Y = 165; // (where his own fist and foot are drawn)
+const hwBare = f => hwOwn(f) && !!(f.gw || f.hgW || (f.golem.act && (f.golem.act.kind === 'tackle' || f.golem.act.kind === 'collapse')));
+const HW_STONE_SP = /^(alElbow|alBedrock|alOrbitBurst|alOpus|alOpusMax|alFuse)$/;
+{ const base = hasArmor; hasArmor = function (f) { return hwBare(f) && haAct(f) && f.state === 'attack' ? false : base.apply(this, arguments); }; }
+{ const base = resolveSpecial; resolveSpecial = function (f, o, inp) { const id = base.apply(this, arguments); return id && HW_STONE_SP.test(id) && hwBare(f) ? null : id; }; }
+{ const base = update; update = function (f, o, inp) { // (no stone-arm grab: a plain I does nothing while the golem is out)
+  if (f && f.key === 'alchemist' && inp && inp.btn === 'hp' && !inp.down && hwBare(f) && !(inp.ff && !inp.sup && hwSource(f) && !(f.gw && f.gw.used && f.gw.used.hp))) arguments[2] = inp = { ...inp, btn: null }; // (a follow-up press is kept)
+  return base.apply(this, arguments); }; }
+// a bare blow ends at his own fist or foot
+{ const base = orBoxes; orBoxes = function (g, a, A) {
+  const B = base.apply(this, arguments), f = fighters.find(q => q.golem === g);
+  if (!B || !f || !hwBare(f) || !HA_MELEE.has(a.kind)) return B;
+  const d = f.facing, lo = f.x - (d > 0 ? HW_BARE_BACK : HW_BARE_X), hi = f.x + (d > 0 ? HW_BARE_X : HW_BARE_BACK), top = (f.y || 0) + HW_BARE_Y;
+  return B.map(b => ({ ...b, x0: Math.max(b.x0, lo), x1: Math.min(b.x1, hi), y1: Math.min(b.y1, top) })).filter(b => b.x1 - b.x0 > 8 && b.y1 - b.y0 > 8).map(b => ({ ...b, cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2 })); }; }
+// ...and is drawn bare: no armour on his body, no stones on the limb
+{ const base = drawFighter; drawFighter = function (f) {
+  if (!hwBare(f)) return base.apply(this, arguments);
+  const r = haRamp; haRamp = () => 0; try { return base.apply(this, arguments); } finally { haRamp = r; } }; }
+{ const base = drawGolemFront; drawGolemFront = function (f) {
+  if (!hwBare(f)) return base.apply(this, arguments);
+  const r = haRamp; haRamp = () => 0; try { return base.apply(this, arguments); } finally { haRamp = r; } }; }
 
 </script>
     <script>
@@ -29848,7 +29860,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ホーエン：攻撃は石の鎧をまとって自分で殴る形に（間合いは短く、頭・胴の技はアーマー付き）。',
       'ホーエン：→→ + Uは石がゴーレムに変わって盾になる。→→ + Iと←← + Uはゴーレムの攻撃（待ち時間なし）。',
       'ホーエン：ゴーレムは通れない壁にもなる（歩きとダッシュを止める。ジャンプで越える）。',
-      'ホーエン：ゴーレムが歩いている間は1発耐えるアーマー。',
+      'ホーエン：ゴーレムが出ている間は素手で戦う（石の鎧や石の技はなし）。',
       'ホーエン：ゴーレムの技（→→ + U・I・J・K、←← + U）のあと、→→ + I／J／Kで追撃を2回まで（肩砕き・飛び掴み・地鳴らし）。',
       'ホーエン：→→ + Jはゴーレムが歩いて掴む、→→ + Iはタックル、→→ + Kは歩いて受けて殴り返す（石の山なり投げと罠の石はなくなった）。',
       'ホーエン：掴みは、叩かずにすぐ投げても相手が浮くように。掴みの手本を短くした。',
