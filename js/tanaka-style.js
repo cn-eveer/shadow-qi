@@ -377,10 +377,10 @@ const TANAKA_COMBOS = [
     note: '← → + I: the office stapler lobbed in an arc. Follow in with U, U.',
     steps: [S('← → + I', 'start', { btn: 'hp', bf: true }), S('U', 'link', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' })] },
   { name: '15. Angel Possession', cpu: { min: 0, max: 100, meter: true }, tail: 'the form’s own technique', ax: 380, bx: 470, aMeter: 200,
-    note: '← ← + I (no bar, only a cooldown): he calls the angel for 10 s: his guard meter refills, guarding costs half, the damage of the last blow that hit him flows back, and he takes 15% less (damage dealt: normal). Here (the call is the first, hidden step): → → + U.',
+    note: '← ← + I (no bar): he calls the angel for 10 s: his guard meter refills, guarding costs half, the damage of the last blow that hit him flows back, and he takes 15% less (damage dealt: normal). Here (the call is the first, hidden step): → → + U.',
     steps: [S('W', 'start', { btn: 'hp', bb: true }), S('→ → + U', 'start', { btn: 'lp', ff: true })] },
   { name: '17. Devil Possession', cpu: { min: 0, max: 100, meter: true }, tail: 'the form’s own technique', ax: 380, bx: 470, aMeter: 200,
-    note: '← ← + K (no bar, only a cooldown): he calls the devil for 10 s: every blow does 20% more and is 2 frames safer on guard, but he takes 15% more. Here (the call is the first, hidden step): → → + U.',
+    note: '← ← + K (no bar): he calls the devil for 10 s: every blow does 20% more and is 2 frames safer on guard, but he takes 15% more. Here (the call is the first, hidden step): → → + U.',
     steps: [S('W', 'start', { btn: 'hk', bb: true }), S('→ → + U', 'start', { btn: 'lp', ff: true })] },
   { name: '18. Rush Hour Charge', cpu: { min: 0, max: 260 }, tail: 'briefcase lift, necktie whip, paperwork storm', ax: 340, bx: 520,
     note: '↓ + P + K: the Rush Hour Charge (35% of the guard meter, not MP). Armored from the first frame, it launches them. U, U, K.',
@@ -557,9 +557,9 @@ Object.assign(JA_DEMO, {
   '12. Rush Shove into Dogeza Uppercut': { n: '12. 体当たりから土下座アッパー', tail: '土下座アッパー、カバン持ち上げ、ネクタイ打ち、書類の嵐', note: 'K：突き飛ばし。キャンセルして←←+K：土下座アッパーで打ち上げる。U、U、K。' },
   '13. Business Card': { n: '13. 名刺投げ', tail: '名刺ジャブ、ネクタイ払い', note: '←→+U：名刺が画面を飛ぶ。当たるとこちらが有利：U、Uで追撃。' },
   '14. Stapler Toss': { n: '14. ホッチキス投げ', tail: '名刺ジャブ、ネクタイ払い', note: '←→+I：オフィスのホッチキスを山なりに投げる。そのままU、Uで追撃。' },
-  '15. Angel Possession': { n: '15. 天使憑依', tail: '憑依中の技', note: '←←+I（ゲージ不要、クールダウンのみ）：10秒間天使を呼ぶ。ガードゲージが回復し、ガードの消耗は半分、当てるたびに回復し、受けるダメージは15%減（与えるダメージは通常）。そのあと（呼び出しは最初の隠しステップ）→→+U。' },
+  '15. Angel Possession': { n: '15. 天使憑依', tail: '憑依中の技', note: '←←+I（ゲージ不要）：10秒間天使を呼ぶ。ガードゲージが回復し、ガードの消耗は半分、当てるたびに回復し、受けるダメージは15%減（与えるダメージは通常）。そのあと（呼び出しは最初の隠しステップ）→→+U。' },
   '15. Bow Parry': { n: '15. お辞儀受け流し', tail: '申し訳アッパー、カバン持ち上げ、ネクタイ打ち、書類の嵐', note: '←←+U：深くお辞儀をして、5フレ目から正面の攻撃を受け流し、アッパーで打ち上げる。U、U、K。' },
-  '17. Devil Possession': { n: '17. 悪魔憑依', tail: '憑依中の技', note: '←←+K（ゲージ不要、クールダウンのみ）：10秒間悪魔を呼ぶ。攻撃のダメージが20%増え、ガードされても2フレ有利になるが、受けるダメージは15%増。そのあと（呼び出しは最初の隠しステップ）→→+U。' },
+  '17. Devil Possession': { n: '17. 悪魔憑依', tail: '憑依中の技', note: '←←+K（ゲージ不要）：10秒間悪魔を呼ぶ。攻撃のダメージが20%増え、ガードされても2フレ有利になるが、受けるダメージは15%増。そのあと（呼び出しは最初の隠しステップ）→→+U。' },
   "17. Devil's Trap": { n: '17. 悪魔の罠', tail: 'しっぽ払い、カバン持ち上げ、ネクタイ打ち、書類の嵐', note: '←←+J：肩の悪魔が下段の罠を仕掛ける。正面の下段攻撃を受け止め、しっぽで跳ね上げる。U、U、K。' },
   '18. Rush Hour Charge': { n: '18. 満員電車タックル', tail: 'カバン持ち上げ、ネクタイ打ち、書類の嵐', note: '↓+P+K：満員電車タックル（MPではなくガードゲージの35%）。最初からアーマーが付き、打ち上げる。U、U、K。' },
   '19. Overtime': { n: '19. 残業', tail: '体当たり、Lv2超必殺技', note: 'P+K（1ゲージ）：長い溜め（缶コーヒーをあおる。当てられると中断）のあと10秒間、天使が彼を癒し（ガードゲージが素早く回復、ガードの消耗は半分、最後に受けた攻撃のダメージが戻る）、悪魔が全ての攻撃を後押しする：技はガードされても2フレーム軽くなり、ダメージ1.25倍。ここではK、そしてLv2超必殺技。' },
@@ -654,7 +654,7 @@ function taStartMode(f, kind) { f.taMode = kind; f.taModeT = TA_MODE.t; f.ch = t
 // The call takes almost no time (3 frames to start, 3 to recover) and can cancel out of a blow's recovery, so a combo goes straight on after it.
 // Only one spirit at a time: calling the other one replaces it. After a possession ends (and a few seconds after each call) he must wait TA_MODE.cd frames to call again.
 // A possession during a combo starts the lift and bounce count again (see taStartMode below): his limit is one lift and one bounce for each form.
-TA_MODE.cd = 360;
+TA_MODE.cd = 0; // (owner: no cooldowns)
 function taCallMove(id) { const angel = id === 'taAngelCall', kind = angel ? 'angel' : 'devil';
   return { id, label: angel ? 'Angel Possession' : 'Devil Possession', startup: 3, active: 1, recovery: 3, wind: angel ? 'saPray' : 'sdIdle', pose: 'sArch', aura: true, selfMove: true, noGuardLag: true, framesDone: true, antiDone: true, fmDone: true, taCall: true, hitbox: null, dmg: 0,
     onFrame(f, o, mf) { f.vx = 0; if (mf === 2) { if (f.taMode === kind) popText(f.x, GROUND - f.y - 200, L('ALREADY POSSESSED', 'すでに憑依中'), '200,200,210');
@@ -727,7 +727,7 @@ const taHealing = f => !!(f && f.key === 'salary' && isSpec(f) && (f.taMode === 
     return r; }; }
 { const base = update; update = function (f) {
     if (f && f.key === 'salary' && isSpec(f)) {
-      if (f.kAwake > 0 && f.taMode) { f.taMode = null; f.taModeT = 0; f.ch = CHARS.salary; f.taCD = Math.max(f.taCD || 0, 120); } // (Overtime: he is himself again, with both of them)
+      if (f.kAwake > 0 && f.taMode) { f.taMode = null; f.taModeT = 0; f.ch = CHARS.salary; } // (Overtime: he is himself again, with both of them)
       if (!taHealing(f) || f.ko || game.phase !== 'fight') f.taRecLeft = 0;
       else if (f.taRecLeft > 0) { const hurt = ['hitstun', 'knock', 'stunned', 'down', 'getup', 'dizzy', 'slashed'].includes(f.state);
         if (f.taRecT > 0) f.taRecT--; else if (!hurt) { const h = Math.min(f.taRecLeft, f.taRec / TA_REC.frames); f.hp = Math.min(1000, f.hp + h); f.taRecLeft -= h;

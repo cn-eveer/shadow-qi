@@ -322,7 +322,7 @@ const OR_HP = 360, OR_THROW = 200;
 { const base = golemBox; golemBox = function (g) { return OR_ON ? { x0: -9999, x1: -9998, y0: 0, y1: 1 } : base.apply(this, arguments); }; }
 { const base = applyHit; applyHit = function (a, d, h) {
   const g = OR_ON && d && d.key === 'alchemist' && !d.ch.fused && d.golem, hp0 = d && d.hp, r = base.apply(this, arguments);
-  if (g && !g.broken && !g.hidden && d.hp < hp0) { g.hp -= hp0 - d.hp; if (g.hp <= 0) golemBreak(d); }
+  // (the ring has no health of its own: owner, 'no hp for golem')
   return r; }; }
 // throw = 200 in all: the grab does it, so the blows while they are held and the heave take nothing past 200; a plain U / J on a guard leaves him −4
 { const base = golemHit; golemHit = function (f, o, h, hb, hu) {

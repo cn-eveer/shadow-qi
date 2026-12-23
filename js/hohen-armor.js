@@ -75,7 +75,7 @@ if (HA_ON) { const smb = specialMoveBase; specialMoveBase = function (id) {
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) {
   const id = base.apply(this, arguments);
   if (haOwn(f) && (id === 'alShield' || id === 'alFan' || id === 'alGolemTackle')) {
-    if (f.hgW || f.golem.broken || (id === 'alShield' ? f.hgSCd > 0 : f.hgCd > 0)) return null; }
+    if (f.golem.broken) return null; }
   return id; }; }
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments), m = f && f.move;
   if (haOwn(f) && m && (m.id === 'alFan' || m.id === 'alGolemTackle')) f.hgCd = HG_CD;
@@ -90,9 +90,8 @@ const hgDrop = f => { f.hgW = null; f.hgSCd = HG_CD; };
   if (w && h && a && !h.grab && !(a.move && (a.move.kGrab || a.move.super)) && !h.superHit && !h.low && heightClass(h, hb || { y0: 80, y1: 100 }) !== 'low') {
     const hx = hb ? (hb.x0 + hb.x1) / 2 : a.x;
     if (Math.sign((h.proj ? hx : a.x) - d.x) === w.d) { // (from the side the golem stands on)
-      w.hp -= h.dmg || 0; const x = d.x + w.d * (HG_AHEAD + 30), y = GROUND - (hb ? (hb.y0 + hb.y1) / 2 : 90);
+      const x = d.x + w.d * (HG_AHEAD + 30), y = GROUND - (hb ? (hb.y0 + hb.y1) / 2 : 90);
       sparks(x, y, 'block'); sfx('block'); game.freeze = Math.max(game.freeze, 3); a.lastResult = 'block'; a.hitConnected = true;
-      if (w.hp <= 0) { hgDrop(d); game.shake = Math.max(game.shake, 6); sfx('break'); }
       return 'block'; } }
   return base.apply(this, arguments); }; }
 
@@ -171,7 +170,7 @@ function hgDraw(f) { // the golem standing in front of him: the circling stones 
   if (solid < 1) { const e = made * made * (3 - 2 * made); ctx.save(); ctx.globalAlpha *= 1 - solid;
     for (let i = 0; i < OR_N; i++) { const [rx, ry, rs, rot] = orSlot(g, i, 0), [px, py] = MT_PTS[i]; orStone(lerp(rx, x + w.d * px * MT_S, e), lerp(ry, GROUND - py * MT_S, e), lerp(rs, 19 * MT_S, e), lerp(rot, i * 0.4, e), pal, true); }
     ctx.restore(); }
-  if (solid >= 1) { const y = GROUND - 176, bw = 54; ctx.fillStyle = 'rgba(8,8,20,.7)'; ctx.fillRect(x - bw / 2 - 2, y - 2, bw + 4, 10); ctx.fillStyle = '#d9a65a'; ctx.fillRect(x - bw / 2, y, bw * clamp(w.hp / HG_HP, 0, 1), 4); ctx.fillStyle = `rgba(${pal.glow},.85)`; ctx.fillRect(x - bw / 2, y + 5, bw * w.t / HG_T, 2); }
+  if (solid >= 1) { const y = GROUND - 176, bw = 54; ctx.fillStyle = 'rgba(8,8,20,.7)'; ctx.fillRect(x - bw / 2 - 2, y + 3, bw + 4, 6); ctx.fillStyle = `rgba(${pal.glow},.85)`; ctx.fillRect(x - bw / 2, y + 5, bw * w.t / HG_T, 2); }
 }
 { const base = drawGolemFront; drawGolemFront = function (f) {
   if (!haOwn(f)) return base.apply(this, arguments);

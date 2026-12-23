@@ -5,7 +5,7 @@
    → → + I Golem Tackle: it charges shoulder first (about 300 px, knocks down, 70; guardable, -12 for Hohen). On a juggled opponent: the Golem Meteor, as before.
    → → + K Golem Counter: it walks forward with its arms up for 1.5 s; a strike or a shot against it is caught and it swings back (90).
      Lows and throws break its stance.
-   One golem at a time (with the guard and the Collapse), no cooldown (owner); it breaks after 120 damage. It is a wall while it walks.
+   One golem at a time (with the guard and the Collapse), no cooldown and no health (owner): it can't be broken, and a new order replaces it. It is a wall while it walks.
    Replaces Stone Lob, Trap Stone and the Comet Lance. Loaded after hohen-armor.js. HW_ON = false: the old three. */
 let HW_ON = true;
 const HW = { // (dmg: before the damage multipliers; on screen: walk 130, tackle 70, counter 90)
@@ -38,9 +38,7 @@ if (HW_ON) { const smb = specialMoveBase; specialMoveBase = function (id) {
   return r; }; }
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) {
   const id = base.apply(this, arguments);
-  if (hwOwn(f) && (HW_ID[id] || id === 'alShield' || id === 'alFan')) {
-    const meteor = id === 'alGolemTackle' && hwJuggled(o);
-    if (f.gw || f.golem.broken || (HW_ID[id] && !meteor && (f.hgW || f.hgCd > 0))) return null; }
+  if (hwOwn(f) && (HW_ID[id] || id === 'alShield' || id === 'alFan') && f.gw && f.gw.ph === 'grab') return null; // (only while it is holding someone)
   return id; }; }
 
 /* ---- the golem on its own ---- */
@@ -92,8 +90,7 @@ function gwTick(f, o) {
   const got = o.ko ? null : gwTakes(f, o, w);
   if (got) {
     if (w.kind === 'counter' && !got.low) { w.ph = 'swing'; w.pt = 0; w.d = Math.sign(o.x - w.x) || w.d; sfx('block'); sparks(w.x + w.d * 40, GROUND - 100, 'block'); game.freeze = Math.max(game.freeze, 8); return; }
-    w.hp -= got.dmg; game.freeze = Math.max(game.freeze, 4); sfx('block'); sparks(w.x + w.d * HW_W, GROUND - 90, 'block');
-    if (w.hp <= 0 || (w.kind === 'counter' && got.low)) return gwEnd(f, true); }
+    game.freeze = Math.max(game.freeze, 4); sfx('block'); sparks(w.x + w.d * HW_W, GROUND - 90, 'block'); }
   if (w.t <= C.wait) return;
   const min = HW_W + pushMin(f, o) / 2, dx = (o.x - w.x) * w.d;
   if (w.kind === 'walk' && !o.ko && dx > -min && dx <= min + 10 && hwGrabbable(o)) { w.ph = 'grab'; w.pt = 0; sfx('heavy'); return; }
@@ -112,7 +109,7 @@ function gwTick(f, o) {
 { const base = hgSolid; hgSolid = function (f) { const w = hwOwn(f) && f.gw; if (w && (w.ph === 'go' || w.ph === 'grab' || w.ph === 'swing' || w.ph === 'stomp' || w.ph === 'upper') && w.kind !== 'tackle' && w.t >= 8) return { x: w.x, d: w.d, blow: true }; return base.apply(this, arguments); }; }
 
 /* ---- follow-ups: after any golem order (Walk, Tackle, Counter, the guard, the Collapse) plain U / I / J / K (owner: no → → needed). Two per golem, never the same one twice. ---- */
-const hwPress = inp => !!(inp && HW_FUP[inp.btn] && !inp.down && !inp.bb && !inp.sup && !inp.grab);
+const hwPress = inp => !!(inp && HW_FUP[inp.btn] && !inp.down && !inp.ff && !inp.bb && !inp.sup && !inp.grab);
 const HW_LUNGE = 100, HW_LUNGE_T = 14, HW_STOMP_AT = 14, HW_STOMP_R = 110, HW_BUF = 90, HW_CHAIN = 2;
 const HW_UP_AT = 10, HW_UP_R = 100, HW_UP_H = 200;
 const HW_FUP = { lp: ['upper', 'Order: Sky Breaker'], hp: ['charge', 'Order: Shoulder Break'], lk: ['lunge', 'Order: Lunge Grab'], hk: ['stomp', 'Order: Quake Stomp'] };
@@ -142,7 +139,7 @@ function gwFollow(f, o, btn) {
   startMove(f, { id: 'hwFollow', label, startup: 10, active: 8, recovery: 12, wind: 'gAim', pose: 'gAim', noSmear: true, hitbox: null, antiDone: true, selfMove: true, hwKind: 'fup' }); }
 function gwFollowTick(f, o, w) {
   const got = o.ko ? null : gwTakes(f, o, w);
-  if (got) { w.hp -= got.dmg; game.freeze = Math.max(game.freeze, 4); sfx('block'); sparks(w.x + w.d * HW_W, GROUND - 90, 'block'); if (w.hp <= 0) return gwEnd(f, true); }
+  if (got) { game.freeze = Math.max(game.freeze, 4); sfx('block'); sparks(w.x + w.d * HW_W, GROUND - 90, 'block'); }
   const min = HW_W + pushMin(f, o) / 2, dx = (o.x - w.x) * w.d, done = () => { w.ph = 'out'; w.pt = 0; };
   if (w.ph === 'upper') { // Sky Breaker: a rising uppercut, the answer to a jump
     if (w.pt >= HW_UP_AT && w.pt < HW_UP_AT + 10 && !w.done && !o.ko && dx > -40 && dx <= HW_UP_R && o.y < HW_UP_H && !['down', 'roll', 'broll', 'getup'].includes(o.state)
@@ -200,7 +197,7 @@ function gwDraw(f) {
   if (solid < 1) { ctx.save(); ctx.globalAlpha *= 1 - solid; const e = made * made * (3 - 2 * made);
     for (let i = 0; i < OR_N; i++) { const [rx, ry, rs, rot] = orSlot(g, i, 0), [px, py] = MT_PTS[i]; orStone(lerp(rx, w.x + w.d * px * HW_SIZE, e), lerp(ry, GROUND - py * HW_SIZE, e), lerp(rs, 19 * HW_SIZE, e), lerp(rot, i * 0.4, e), pal, true); }
     ctx.restore(); }
-  if (w.ph !== 'out') { const y = GROUND - 176, bw = 54; ctx.fillStyle = 'rgba(8,8,20,.7)'; ctx.fillRect(w.x - bw / 2 - 2, y - 2, bw + 4, 8); ctx.fillStyle = w.kind === 'counter' ? '#7fd0ff' : '#d9a65a'; ctx.fillRect(w.x - bw / 2, y, bw * clamp(w.hp / HW_HP, 0, 1), 4); } }
+} // (no health bar: it has no health)
 // his order is one plain pointing gesture: none of the old throw shapes
 const hwOrdering = f => hwOwn(f) && f.state === 'attack' && f.move && f.move.hwKind;
 { const base = orGesture; orGesture = function (f) { return hwOrdering(f) ? null : base.apply(this, arguments); }; }
@@ -218,7 +215,7 @@ const HW_STONE_SP = /^(alElbow|alBedrock|alOrbitBurst|alOpus|alOpusMax|alFuse)$/
 { const base = hasArmor; hasArmor = function (f) { return hwBare(f) && haAct(f) && f.state === 'attack' ? false : base.apply(this, arguments); }; }
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) { const id = base.apply(this, arguments); return id && HW_STONE_SP.test(id) && hwBare(f) ? null : id; }; }
 { const base = update; update = function (f, o, inp) { // (no stone-arm grab: a plain I does nothing while the golem is out)
-  if (f && f.key === 'alchemist' && inp && inp.btn === 'hp' && !inp.down && hwBare(f) && !(hwPress(inp) && hwSource(f) && !(f.gw && f.gw.used && f.gw.used.hp))) arguments[2] = inp = { ...inp, btn: null }; // (a follow-up press is kept)
+  if (f && f.key === 'alchemist' && inp && inp.btn === 'hp' && !inp.down && !inp.ff && !inp.bb && !inp.sup && hwBare(f) && !(hwPress(inp) && hwSource(f) && !(f.gw && f.gw.used && f.gw.used.hp))) arguments[2] = inp = { ...inp, btn: null }; // (a follow-up press is kept)
   return base.apply(this, arguments); }; }
 // a bare blow ends at his own fist or foot
 { const base = orBoxes; orBoxes = function (g, a, A) {
@@ -233,3 +230,14 @@ const HW_STONE_SP = /^(alElbow|alBedrock|alOrbitBurst|alOpus|alOpusMax|alFuse)$/
 { const base = drawGolemFront; drawGolemFront = function (f) {
   if (!hwBare(f)) return base.apply(this, arguments);
   const r = haRamp; haRamp = () => 0; try { return base.apply(this, arguments); } finally { haRamp = r; } }; }
+
+/* ---- no health and no waiting (owner): the golem is never broken, a new order takes the place of the one that is out ---- */
+const HW_ORDERS = new Set(['alShield', 'alFan', 'alGolemTackle', 'alUpStone', 'alTrap']);
+{ const base = startMove; startMove = function (f, mv) {
+  if (HW_ON && mv && HW_ORDERS.has(mv.id) && f.key === 'alchemist' && f.golem) { f.gw = null; f.hgW = null; f.golem.act = null; f.golem.queue = null; f.hwBuf = null; }
+  return base.apply(this, arguments); }; }
+{ const base = golemBreak; golemBreak = function (f) { if (OR_ON && f.key === 'alchemist') return; return base.apply(this, arguments); }; }
+{ const base = update; update = function (f, o, inp) { // (after his supers the stones are back at once)
+  const g = f && f.key === 'alchemist' && f.golem; if (OR_ON && g && g.broken && !g.hidden && g.brokenT > 1) g.brokenT = 1;
+  return base.apply(this, arguments); }; }
+{ const base = golemDamage; golemDamage = function (f) { if (OR_ON && f.key === 'alchemist') return; return base.apply(this, arguments); }; }
