@@ -5,7 +5,7 @@
    → → + I Golem Tackle: it charges shoulder first (about 300 px, knocks down, 70; guardable, -12 for Hohen). On a juggled opponent: the Golem Meteor, as before.
    → → + K Golem Counter: it walks forward with its arms up for 1.5 s; a strike or a shot against it is caught and it swings back (90).
      Lows and throws break its stance.
-   One golem at a time (with the guard and the Collapse), 4 s wait after it is gone; it breaks after 120 damage. It is a wall while it walks.
+   One golem at a time (with the guard and the Collapse), no cooldown (owner); it breaks after 120 damage. It is a wall while it walks.
    Replaces Stone Lob, Trap Stone and the Comet Lance. Loaded after hohen-armor.js. HW_ON = false: the old three. */
 let HW_ON = true;
 const HW = { // (dmg: before the damage multipliers; on screen: walk 130, tackle 70, counter 90)

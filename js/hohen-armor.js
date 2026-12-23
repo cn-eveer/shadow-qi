@@ -4,13 +4,13 @@
      Same frames and hit logic as before (the Orrery blows), but measured from his own body with a much shorter reach.
    - While he attacks with a head / body blow he has armour (one hit, guard cost; none on his lows and his overhead).
    - → → + U: the golem stands in front of him for 3 s and stops blows and shots until it has taken 120 (lows, throws and supers pass).
-   - → → + I / ← ← + U: the golem's own attacks, 4 s apart. While it stands as a guard it cannot attack.
+   - → → + I / ← ← + U: the golem's own attacks, no cooldown (owner). While it stands as a guard it cannot attack.
    Loaded after hohen-mortar.js. HA_ON = false: the thrown-stone Hohen. */
 let HA_ON = true;
 const HA_MELEE = new Set(['lp', 'lp2', 'lowp', 'lowj', 'sky', 'skim', 'skimS', 'lowk', 'ring', 'ringS', 'ham', 'upper', 'upperS', 'rise', 'hp', 'heave']);
 const HA_KICK = new Set(['lowj', 'skim', 'skimS', 'lowk', 'ring', 'ringS']);
 const HA_NOARM = new Set(['skim', 'skimS', 'lowk', 'ham', 'hp', 'heave']); // (no armour on his lows, his overhead or the grab)
-const HG_T = 180, HG_HP = 120, HG_CD = 240, HG_AHEAD = 76;
+const HG_T = 180, HG_HP = 120, HG_CD = 0, /* (owner: no cooldown) */ HG_AHEAD = 76;
 const haOwn = f => HA_ON && OR_ON && f && f.key === 'alchemist' && !!f.ch && !f.ch.fused && !!f.golem;
 const haAct = f => { const g = f.golem, a = g && g.act; return haOwn(f) && a && HA_MELEE.has(a.kind) && !g.broken && !g.hidden ? a : null; };
 if (HA_ON) Object.assign(OR_SHAPE, { // from / to = [forward of HOHEN, height]
