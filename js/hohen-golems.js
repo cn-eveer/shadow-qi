@@ -79,7 +79,7 @@ function gwTick(f, o) {
   const w = f.gw, C = HW[w.kind]; w.t++; w.pt++;
   if (f.ko || f.ch.fused || !f.golem || f.golem.broken) return gwEnd(f, false);
   if (w.ph === 'out') { if (w.pt > 18) gwEnd(f, false); return; }
-  if (w.ph === 'charge' || w.ph === 'lunge' || w.ph === 'stomp') return gwFollowTick(f, o, w);
+  if (w.ph === 'charge' || w.ph === 'lunge' || w.ph === 'stomp' || w.ph === 'upper') return gwFollowTick(f, o, w);
   if (w.ph === 'grab') { // held: lifted, then slammed
     const k = w.pt;
     if (k < 26) { o.juggle = false; setState(o, 'hitstun'); o.stun = 40; o.move = null; o.x = clamp(w.x + w.d * 52, WALL_L, WALL_R); o.y = Math.min(70, k * 5); o.vx = o.vy = 0; return; }
@@ -109,13 +109,14 @@ function gwTick(f, o) {
   const r = base.apply(this, arguments);
   if (HW_ON && f && f.key === 'alchemist' && f.gw) { if (game.phase === 'fight') gwTick(f, o); else f.gw = null; }
   return r; }; }
-{ const base = hgSolid; hgSolid = function (f) { const w = hwOwn(f) && f.gw; if (w && (w.ph === 'go' || w.ph === 'grab' || w.ph === 'swing' || w.ph === 'stomp') && w.kind !== 'tackle' && w.t >= 8) return { x: w.x, d: w.d, blow: true }; return base.apply(this, arguments); }; }
+{ const base = hgSolid; hgSolid = function (f) { const w = hwOwn(f) && f.gw; if (w && (w.ph === 'go' || w.ph === 'grab' || w.ph === 'swing' || w.ph === 'stomp' || w.ph === 'upper') && w.kind !== 'tackle' && w.t >= 8) return { x: w.x, d: w.d, blow: true }; return base.apply(this, arguments); }; }
 
-/* ---- follow-ups: after any golem order (Walk, Tackle, Counter, the guard, the Collapse) plain I / J / K (owner: no → → needed). Two per golem, never the same one twice. ---- */
+/* ---- follow-ups: after any golem order (Walk, Tackle, Counter, the guard, the Collapse) plain U / I / J / K (owner: no → → needed). Two per golem, never the same one twice. ---- */
 const hwPress = inp => !!(inp && HW_FUP[inp.btn] && !inp.down && !inp.bb && !inp.sup && !inp.grab);
 const HW_LUNGE = 100, HW_LUNGE_T = 14, HW_STOMP_AT = 14, HW_STOMP_R = 110, HW_BUF = 90, HW_CHAIN = 2;
-const HW_FUP = { hp: ['charge', 'Order: Shoulder Break'], lk: ['lunge', 'Order: Lunge Grab'], hk: ['stomp', 'Order: Quake Stomp'] };
-Object.assign(LABEL_JA, { 'Order: Shoulder Break': '指示：肩砕き', 'Order: Lunge Grab': '指示：飛び掴み', 'Order: Quake Stomp': '指示：地鳴らし', 'Golem Quake': '石人の地鳴らし' });
+const HW_UP_AT = 10, HW_UP_R = 100, HW_UP_H = 200;
+const HW_FUP = { lp: ['upper', 'Order: Sky Breaker'], hp: ['charge', 'Order: Shoulder Break'], lk: ['lunge', 'Order: Lunge Grab'], hk: ['stomp', 'Order: Quake Stomp'] };
+Object.assign(LABEL_JA, { 'Order: Sky Breaker': '指示：天砕き', 'Golem Sky Breaker': '石人の天砕き', 'Order: Shoulder Break': '指示：肩砕き', 'Order: Lunge Grab': '指示：飛び掴み', 'Order: Quake Stomp': '指示：地鳴らし', 'Golem Quake': '石人の地鳴らし' });
 const hwWalking = f => hwOwn(f) && f.gw && f.gw.ph === 'go' && f.gw.kind !== 'tackle';
 const hwFree = f => f.y <= 0 && ['stand', 'walk', 'crouch', 'guard', 'recover', 'land'].includes(f.state);
 const hwOrderMove = f => f.state === 'attack' && f.move && (f.move.hwKind || f.move.gKind === 'collapse' || f.move.id === 'alShield' || f.move.id === 'alFan'); // (an order can be cut straight into the follow-up; his own punches cannot)
@@ -143,6 +144,11 @@ function gwFollowTick(f, o, w) {
   const got = o.ko ? null : gwTakes(f, o, w);
   if (got) { w.hp -= got.dmg; game.freeze = Math.max(game.freeze, 4); sfx('block'); sparks(w.x + w.d * HW_W, GROUND - 90, 'block'); if (w.hp <= 0) return gwEnd(f, true); }
   const min = HW_W + pushMin(f, o) / 2, dx = (o.x - w.x) * w.d, done = () => { w.ph = 'out'; w.pt = 0; };
+  if (w.ph === 'upper') { // Sky Breaker: a rising uppercut, the answer to a jump
+    if (w.pt >= HW_UP_AT && w.pt < HW_UP_AT + 10 && !w.done && !o.ko && dx > -40 && dx <= HW_UP_R && o.y < HW_UP_H && !['down', 'roll', 'broll', 'getup'].includes(o.state)
+        && gwHit(f, o, w, { dmg: 39, launch: true, launchVy: 13, stun: 22, bstun: 14, label: 'Golem Sky Breaker' })) w.done = true;
+    if (w.pt === HW_UP_AT) { sfx('heavy'); game.shake = Math.max(game.shake, 4); parts.push({ type: 'ring', x: w.x + w.d * 40, y: GROUND - 150, r: 10, vr: 6, life: 12, max: 12, col: '255,220,140' }); }
+    if (w.pt > HW_UP_AT + 18) done(); return; }
   if (w.ph === 'charge') { // Shoulder Break: about 150 px, knocks down, guardable
     if (!o.ko && dx > -min && dx <= min + 20 && o.y < 140 && gwHit(f, o, w, { dmg: 52, kd: true, kdVx: 6, kdVy: 7, stun: 22, bstun: 14, label: 'Golem Charge' })) return done();
     const nx = clamp(w.x + w.d * 12, WALL_L, WALL_R), stop = Math.abs(nx - w.x0) > 150 || nx === w.x; if (stop) return done(); w.x = nx; return; }
@@ -167,6 +173,7 @@ function gwFollowTick(f, o, w) {
 
 /* ---- the CPU uses them ---- */
 { const base = hohenPlan; hohenPlan = function (f, o, dist, r) {
+  if (((hwWalking(f) && f.gw.t > 30) || (hwOwn(f) && !f.gw && f.hgW && f.hgW.age > 30)) && o.y > 40 && Math.abs(o.x - (f.gw ? f.gw.x : f.x)) < 140) return { btn: 'lp' };
   if (((hwWalking(f) && f.gw.t > 30) || (hwOwn(f) && !f.gw && f.hgW && f.hgW.age > 30)) && r < 0.25) { const g = Math.abs(o.x - (f.gw ? f.gw.x : f.x + f.hgW.d * HG_AHEAD));
     if (g < HW_STOMP_R && r < 0.1) return { btn: 'hk' }; if (g < 180) return { btn: r < 0.18 ? 'lk' : 'hp' }; }
   if (hwOwn(f) && !f.gw && !f.hgW && !(f.hgCd > 0) && dist > 180 && dist < 340) {
@@ -184,6 +191,7 @@ function gwDraw(f) {
   else if (w.kind === 'counter') { kind = w.ph === 'swing' ? 'pound' : 'shield'; t = w.ph === 'swing' ? Math.min(14, w.pt + 4) : 14; }
   else if (w.ph === 'grab') { kind = 'hp'; t = 18; }
   if (w.ph === 'charge') { kind = 'tackle'; t = 18; }
+  else if (w.ph === 'upper') { kind = 'upper'; t = w.pt < HW_UP_AT ? Math.min(12, w.pt) : 18; lift = w.pt >= HW_UP_AT ? Math.max(0, 30 - (w.pt - HW_UP_AT) * 2) : 0; }
   else if (w.ph === 'lunge') { kind = 'hp'; t = 16; lift = Math.sin(clamp(w.pt / HW_LUNGE_T, 0, 1) * Math.PI) * 46; }
   else if (w.ph === 'stomp') { kind = 'pound'; t = w.pt < HW_STOMP_AT ? Math.min(10, w.pt) : 12; }
   if (w.ph === 'go' && w.kind !== 'tackle' && w.t > HW[w.kind].wait) lift = Math.abs(Math.sin(w.t * 0.22)) * 5; // (its steps)
