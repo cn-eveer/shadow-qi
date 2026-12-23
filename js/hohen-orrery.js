@@ -297,6 +297,11 @@ if (OR_ON) {
     ['Juggle ender: the Golem Meteor', '追撃締め：ゴーレムメテオ', '↓ + I, U, U, then → → + I on the launched opponent: the Golem Meteor bounces them. K finishes.', '↓＋I、U、Uの後、浮いた相手に→→＋I。ゴーレムメテオでバウンドさせ、Kで締める。',
       [s('↓ + I', 'start', H, dn), s('U', 'air', P), s('U', 'chain', P), s('→ → + I', 'air', H, { ff: true, noChase: true, yMax: 260 }), s('K', 'air', K)], { ax: 400, bx: 520 }],
   ];
+  L.push(['Grip: saw, ram, scissors and stairs', '掴み：丸ノコ・打杭・はさみ・階段', 'I seizes. While they are held: K (buzz saw), J (piston ram), U, U (railgun, scissors). I throws them up, then U, U (stone stairs), K.',
+      'Iで掴み、掴んでいる間にK（丸ノコ）、J（打杭）、U、U（電磁砲・はさみ）。Iで放り投げ、U、U（石の階段）、K。',
+      [s('I', 'start', H), s('K', 'start', K), s('J', 'start', J), s('U', 'start', P), s('U', 'chain', P), s('I', 'start', H), s('U', 'air', P), s('U', 'chain', P), s('K', 'chain', K)], { ax: 405, bx: 525 }],
+    ['Tornado: stairs and the stone bird', '竜巻：石の階段と石の鳥', '↓ + I lifts them (tornado). U, U, U (stairs), I, then ↓ + U (the stone bird) and K.', '↓＋Iで竜巻に巻き上げ、U、U、U（階段）、I、↓＋U（石の鳥）、K。',
+      [s('↓ + I', 'start', H, dn), s('U', 'air', P), s('U', 'chain', P), s('U', 'chain', P), s('I', 'air', H), s('↓ + U', 'air', P, dn), s('K', 'air', K)], { ax: 405, bx: 525 }]);
   const list = L.map(([n, ja, note, jnote, steps, ex], i) => { const tail = steps.map(q => q.key).filter((q, k, a) => a.indexOf(q) === k).join(', ');
     return { name: (i + 1) + '. ' + n, tail, note, steps, aMeter: 100, gx: ex.ax + 50, ...ex, ja: { n: (i + 1) + '. ' + ja, tail, note: jnote } }; });
   const fused = ALCHEMIST_DEMOS.filter(d => d.armored);
