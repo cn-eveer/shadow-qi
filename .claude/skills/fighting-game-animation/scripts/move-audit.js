@@ -18,7 +18,7 @@ for (const key of KEYS) { if (only && only !== key) continue; sum[key] = { moves
     let prev = null, pop = 0, popK = '', popF = 0, knee = 0, elbow = 0, flt = 0, head = 0, frames = 0, label = '';
     const bd = drawBody; drawBody = function (k, pose, x, y, face, hu, op) {
       if (k === key && !(op && (op.tint || op.ghost || op.alpha < 1)) && Math.abs(x - a.x) < 3) { const Jn = solve(pose); frames++; if (a.move && !label) label = a.move.label || a.move.id || '';
-        if (prev && prev.f === game.frame - 1) for (const q of J8) { const d = dA(pose[q] || 0, prev.p[q] || 0); if (d > pop) { pop = d; popK = q; popF = a.move ? a.mf : -1; } }
+        if (prev && prev.f === game.frame - 1) for (const q of J8) { const d = dA(pose[q] || 0, prev.p[q] || 0); const strike = a.move && a.mf >= (a.move.startup || 0) - 2 && a.mf <= (a.move.startup || 0) + (a.move.active || 0) + 1; /* the blow itself snaps out and back: that is proper */ if (d > pop && !strike) { pop = d; popK = q; popF = a.move ? a.mf : -1; } }
         if (sg(pose.l1l, pose.l1u) > REV || sg(pose.l2l, pose.l2u) > REV) knee++;
         if (sg(pose.a1l, pose.a1u) < -REV - 20 || sg(pose.a2l, pose.a2u) < -REV - 20) elbow++;
         if (a.y <= 0 && a.state !== 'jump' && Math.min(Jn.f1[1], Jn.f2[1]) + hu > FLOAT) flt++;
