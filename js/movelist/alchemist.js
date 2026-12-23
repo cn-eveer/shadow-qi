@@ -10,22 +10,22 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td colspan="2"><b>Flicks and pokes</b></td></tr>
-          <tr><td>Stone Flick <small>For: poking. His fastest (hits on frame 13, reach to about 230px, 23 damage), −4 on guard. U again: Cross Flick (high). If it HITS, → → + U or → → + I follows as a combo.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Stone Thrust <small>For: the long poke that starts the Orrery Route (frame 18, reach 240px, 28 damage, −4 on guard). If it HITS, → → + U or → → + I also follows.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Saturn Ring <small>For: clearing space; the whole ring sweeps around him (frame 18). Guarded −17. It does not knock down on its own.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Stone Flick <small>For: poking. His fastest (hits on frame 12, reach to about 230px, 23 damage), −4 on guard. U again: Cross Flick (high). If it HITS, → → + U or → → + I follows as a combo.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Stone Thrust <small>For: the long poke that starts the Orrery Route (frame 15, reach 240px, 28 damage, −4 on guard). If it HITS, → → + U or → → + I also follows.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Saturn Ring <small>For: clearing space; the whole ring sweeps around him (frame 19). Guarded −17. It does not knock down on its own.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Ground Roll <small>For: a heavy low (stand guard fails). Slow, −21 on guard. It does not knock down on its own.</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>Skimming Stones <small>For: a quick, safe low poke (frame 17, −4 on guard).</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Sky Shard <small>For: anti-air. A stone shoots up from below (frame 12); crouching ducks it. −16 on guard.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Spiral Uppercut <small>For: starting a juggle (frame 17, launches). Punishable when guarded.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Orbit Clutch <small>For: beating a guard. Unblockable stone ring grab (frame 19, short: about 150px), 200 damage in all; jump it or hit Hohen. While held you can strike them and throw them up with I, but it adds no damage past 200. Starting a super lets go of them.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Skimming Stones <small>For: a quick, safe low poke (frame 16, −4 on guard).</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Sky Shard <small>For: anti-air. A stone shoots up from below (frame 13); crouching ducks it. −16 on guard.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Spiral Uppercut <small>For: starting a juggle (frame 18, launches). Punishable when guarded.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Orbit Clutch <small>For: beating a guard. Unblockable stone ring grab (frame 18, short: about 150px), 200 damage in all; jump it or hit Hohen. While held you can strike them and throw them up with I, but it adds no damage past 200. Starting a super lets go of them.</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td colspan="2"><b>Specials: one job each</b></td></tr>
-          <tr><td>Order: Stone Ward <small>For: getting through shots and pushing in. A slab of stones that stops projectiles and bashes (frame 17, −13).</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Order: Comet Lance <small>For: punishing from far (frame 21, reach about 440px, knocks down, 70 damage). −15 on guard. On someone in the air: Golem Meteor, which bounces them.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Order: Stone Ward <small>For: getting through shots and pushing in. A slab of stones that stops projectiles and bashes (frame 21, −13).</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Order: Comet Lance <small>For: punishing from far (frame 22, reach about 440px, knocks down, 70 damage). −15 on guard. On someone in the air: Golem Meteor, which bounces them.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Order: Collapse <small>For: hitting where they stand or land, at mid range (a circle shows first; frame 26, knocks down, 65 damage). It always closes on the same spot well in front of him, so it MISSES an opponent who is close. Jumping or walking out avoids it.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Orbit Counter <small>For: answering an attack. Press it as their attack starts: it catches for only 8 frames, then bursts the ring (60 damage, launches). Lows, shots and throws go through; a miss is 50 frames of open time. Works while the ring is down.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Stone Lob <small>For: a far stun setup; it drops from above and is very slow. Crouch guard fails.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Trap Stone <small>For: controlling the floor. Set ahead; bursts when stepped on or after six seconds.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Elbow Drive<span class="tg arm">Armor</span> <small>For: getting close himself. Armored step in with a stone elbow (frame 15). −20 on guard.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Elbow Drive<span class="tg arm">Armor</span> <small>For: getting close himself. Armored step in with a stone elbow (frame 16). −20 on guard.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td colspan="2"><b>Strings (guarded, the finisher leaves him about 16–18 frames behind)</b></td></tr>
           <tr><td>U, U → Falling Moons <small>Overhead (mid): a crouching guard fails.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>U</kbd></td></tr>
           <tr><td>U, U → Skimming Stones <small>Low: a standing guard fails.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>J</kbd></td></tr>
@@ -68,22 +68,22 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td colspan="2"><b>石弾きと牽制</b></td></tr>
-          <tr><td>石弾き <small>用途：牽制。一番速い（13F、約230px、23ダメージ）。ガードで−4。もう一度Uで返し石（上段）。ヒットすれば→→＋Uか→→＋Iがつながる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>石突き <small>用途：長い牽制。星環連撃の始動（18F、約240px、28ダメージ）。ガードで−4。ヒットすれば→→＋Uか→→＋Iもつながる。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>星環薙ぎ <small>用途：間合いを取り直す。輪全体が博士の周りを薙ぐ（18F）。ガードで−17。単発ではダウンしない。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>石弾き <small>用途：牽制。一番速い（12F、約230px、23ダメージ）。ガードで−4。もう一度Uで返し石（上段）。ヒットすれば→→＋Uか→→＋Iがつながる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>石突き <small>用途：長い牽制。星環連撃の始動（15F、約240px、28ダメージ）。ガードで−4。ヒットすれば→→＋Uか→→＋Iもつながる。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>星環薙ぎ <small>用途：間合いを取り直す。輪全体が博士の周りを薙ぐ（19F）。ガードで−17。単発ではダウンしない。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>転がり石払い <small>用途：重い下段（立ちガード不可）。遅く、ガードで−21。単発ではダウンしない。</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>地走り石 <small>用途：速くて安全な下段の牽制（17F、ガードで−4）。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>天突き石 <small>用途：対空。下から石が突き上がる（12F）。しゃがむと当たらない。ガードで−16。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>螺旋昇り <small>用途：浮かせて空中コンボを始める（17F）。ガードされると反撃を受ける。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>環の掴み <small>用途：ガードを崩す。ガード不能の掴み（19F、短い：約150px）、ダメージは合計200。ジャンプか博士への攻撃で避ける。掴み中は追撃とIの放り上げができるが、200を超えるダメージは増えない。超必殺技を出すと掴みは離れる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>地走り石 <small>用途：速くて安全な下段の牽制（16F、ガードで−4）。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>天突き石 <small>用途：対空。下から石が突き上がる（13F）。しゃがむと当たらない。ガードで−16。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>螺旋昇り <small>用途：浮かせて空中コンボを始める（18F）。ガードされると反撃を受ける。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>環の掴み <small>用途：ガードを崩す。ガード不能の掴み（18F、短い：約150px）、ダメージは合計200。ジャンプか博士への攻撃で避ける。掴み中は追撃とIの放り上げができるが、200を超えるダメージは増えない。超必殺技を出すと掴みは離れる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td colspan="2"><b>必殺技：それぞれ役割は一つ</b></td></tr>
-          <tr><td>指示：石の盾環 <small>用途：飛び道具を抜けて攻め込む。石の壁が弾を止めて殴る（17F、ガードで−13）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>指示：彗星槍 <small>用途：遠くからの差し返し（21F、約440px、ダウン、70ダメージ）。ガードで−15。空中の相手にはゴーレムメテオ（バウンド）。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>指示：石の盾環 <small>用途：飛び道具を抜けて攻め込む。石の壁が弾を止めて殴る（21F、ガードで−13）。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>指示：彗星槍 <small>用途：遠くからの差し返し（22F、約440px、ダウン、70ダメージ）。ガードで−15。空中の相手にはゴーレムメテオ（バウンド）。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>指示：圧潰 <small>用途：中距離で相手の居場所や着地を狙う（先に円が出る。26F、ダウン、65ダメージ）。落ちる場所は博士の前の決まった位置なので、近くの相手には当たらない。ジャンプか歩きで避けられる。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>環の受け <small>用途：相手の打撃への切り返し。相手が攻撃を出し始めた瞬間に押す。受付は8Fだけで、受けると石の輪が弾けて打ち上げる（60ダメージ）。下段・飛び道具・投げは受けられず、空振りは50Fの大きなスキ。輪が落ちている間も使える。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>石の山なり投げ <small>用途：遠くから気絶を狙う仕掛け。上から落ち、とても遅い。しゃがみガード不可。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>罠の石 <small>用途：足場の制圧。前に置き、踏むか6秒で爆発。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>岩肘突進<span class="tg arm">アーマー</span> <small>用途：博士が自分で近づく。アーマー付きの踏み込み（15F）。ガードで−20。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>岩肘突進<span class="tg arm">アーマー</span> <small>用途：博士が自分で近づく。アーマー付きの踏み込み（16F）。ガードで−20。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td colspan="2"><b>連続技（ガードされると締めの後は約16〜18フレーム不利）</b></td></tr>
           <tr><td>U、U → 落月 <small>中段：しゃがみガード不可。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>U</kbd></td></tr>
           <tr><td>U、U → 地走り石 <small>下段：立ちガード不可。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>J</kbd></td></tr>
