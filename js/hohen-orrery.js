@@ -125,32 +125,43 @@ function orCounterHit(f, o) { // Hohen's own answer: the whole ring snaps out ro
 // ---- drawing
 const orStone = (x, y, s, rot, pal, hot) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = pal.body; ctx.strokeStyle = hot ? `rgba(${pal.hot},1)` : pal.line; ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.moveTo(-s, -s * 0.45); ctx.lineTo(-s * 0.35, -s); ctx.lineTo(s * 0.75, -s * 0.7); ctx.lineTo(s, s * 0.3); ctx.lineTo(s * 0.25, s); ctx.lineTo(-s * 0.8, s * 0.65); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = pal.light; ctx.fillRect(-s * 0.45, -s * 0.55, s * 0.6, s * 0.3); ctx.restore(); };
+  ctx.fillStyle = pal.light; ctx.fillRect(-s * 0.45, -s * 0.55, s * 0.6, s * 0.3);
+  if (pal.shade > 0) { ctx.fillStyle = `rgba(20,10,35,${pal.shade})`; ctx.fill(); } ctx.restore(); };
 const OR_N = 12;
 const orLive = g => { const a = g.act, A = a && GOLEM_ACT[a.kind]; return A && A.reach && !A.leap && g.orbB && g.orbAct === a.id && a.t > A.su && a.t <= A.su + A.ac ? A : null; };
 const orH = g => (g.act ? g.y : g.dy != null ? g.dy : g.y); // the height the core is drawn (and hit) at: it follows Hohen's jump while it has no order
 const orCy = g => GROUND - (g.hy != null ? g.hy : orH(g)) - (g.crouch ? OR_Y - 30 : OR_Y);
 const orHx = g => (g.hx != null ? g.hx : g.x); // the ring circles Hohen himself (g.hx / g.hy are set as it is drawn); blows are still measured from g.x
-function orSlot(g, i, wind) { const t = globalT, an = i / OR_N * Math.PI * 2 + t * (0.03 + 0.12 * wind), R = 74 - 30 * wind + (g.hp < g.max * 0.35 ? Math.sin(t * 0.9 + i) * 4 : 0);
-  return [orHx(g) + Math.cos(an) * R - g.facing * 22 * wind, orCy(g) + Math.sin(an) * R * 0.72, 12 + (i % 3) * 3, an + i]; }
+// a ring lying flat around his waist, seen a little from above: x across, z toward the viewer. A stone in front (z > 0) is
+// drawn lower, bigger and over him; behind (z < 0) higher, smaller, darker and under him. Returns [x, y, size, spin, z].
+const OR_RX = 76, OR_RZ = 22, OR_RING_Y = 66;
+const orRingY = g => GROUND - (g.hy != null ? g.hy : orH(g)) - (g.crouch ? OR_RING_Y - 26 : OR_RING_Y);
+function orAt(cx, cy, an, size, shrink) { const z = Math.sin(an), k = 1 - 0.45 * shrink;
+  return [cx + Math.cos(an) * OR_RX * k, cy + z * OR_RZ * k, size * (1 + 0.22 * z), an, z]; }
+function orSlot(g, i, wind) { const t = globalT, an = i / OR_N * Math.PI * 2 + t * (0.03 + 0.12 * wind), shake = g.hp < g.max * 0.35 ? Math.sin(t * 0.9 + i) * 4 : 0;
+  const q = orAt(orHx(g) - g.facing * 22 * wind, orRingY(g), an, 8 + (i % 3) * 1.5, wind); q[1] += shake; return q; }
+const orDeep = (pal, z) => ({ ...pal, shade: z < 0 ? -0.5 * z : 0 });
 // how far the strike stones are out of the ring: 0 → 1 over the last 4 start-up frames, 1 → 0 over 6 recovery frames
 function orOut(g) { const a = g.act, A = a && GOLEM_ACT[a.kind]; if (!A || !A.reach || A.leap || a.kind === 'collapse') return null;
   if (a.t > A.su - 4 && a.t <= A.su) return { k: (a.t - A.su + 4) / 4.6, B: orBoxes(g, { ...a, t: A.su + 1 }, A) };
   if (a.t > A.su + A.ac && a.t <= A.su + A.ac + 6 && g.orbAct === a.id && g.orbB) return { k: 1 - (a.t - A.su - A.ac) / 6, B: g.orbB };
   return null; }
-function orDrawRing(f, g) {
+function orDrawRing(f, g, front) { // called twice: the far half before the fighters, the near half after them
   const pal = golemPal(f), a = g.act, A = a && GOLEM_ACT[a.kind], d = g.facing, cy = orCy(g), t = globalT, o = other(f);
   const out = orLive(g) ? null : orOut(g), used = orLive(g) ? Math.min(OR_N - 3, g.orbB.length * (a.kind === 'collapse' ? 7 : 1)) : out ? Math.min(OR_N - 3, out.B.length) : 0;
   const wind = A && a.t <= A.su ? clamp(a.t / A.su, 0, 1) : 0, m = f.state === 'attack' ? f.move : null;
     const win = f.state === 'win' ? clamp((f.st || 0) / 30, 0, 1) : 0, wall = m && m.id === 'alBedrock' ? clamp(f.mf / 7, 0, 1) * clamp((m.startup + m.active + m.recovery - f.mf) / 12, 0, 1) : 0;
   const throwing = m && (m.id === 'alUpStone' || m.id === 'alTrap') && f.mf <= m.startup, elbow = m && m.id === 'alElbow' ? clamp(f.mf / 6, 0, 1) * clamp((m.startup + m.active + 8 - f.mf) / 8, 0, 1) : 0;
-  for (let i = used; i < OR_N; i++) { let [x, y, s, rot] = orSlot(g, i, wind);
-    if (win) { const an = i / OR_N * Math.PI * 2 + t * 0.02; x = lerp(x, f.x + Math.cos(an) * 62, win); y = lerp(y, GROUND - 205 + Math.sin(an) * 15, win); }
-    else if (wall && i < 9) { x = lerp(x, f.x + f.facing * (78 - Math.abs(i % 3 - 1) * 6 + Math.floor(i / 3) % 2 * 8), wall); y = lerp(y, GROUND - f.y - 25 - i * 15, wall); rot = lerp(rot, 0, wall); }
-    else if (throwing && i === 0) { const k = clamp(f.mf / m.startup, 0, 1), tx = f.x + f.facing * 34, ty = GROUND - f.y - (m.id === 'alTrap' ? 40 : 120); x = lerp(x, tx, k); y = lerp(y, ty, k); }
-    else if (elbow && i < 4) { const an = i * Math.PI / 2 + t * 0.4; x = lerp(x, f.x + f.facing * (44 - i * 6) + Math.cos(an) * 6, elbow); y = lerp(y, GROUND - f.y - 92 + Math.sin(an) * 11, elbow); }
-    orStone(x, y, s, rot, pal, false); }
-  if (wind && a.kind === 'collapse') { const S = OR_SHAPE.collapse, x = g.x + d * S.spot[0], y = GROUND - S.spot[1]; ctx.save(); ctx.strokeStyle = `rgba(${pal.core},${0.25 + 0.6 * wind})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, S.r * (1.5 - 0.5 * wind), 0, Math.PI * 2); ctx.stroke(); ctx.restore(); } // (where it will close: it can be seen coming)
+  ctx.save(); ctx.strokeStyle = `rgba(${pal.core},${front ? 0.22 : 0.12})`; ctx.lineWidth = 1.5; ctx.beginPath(); // the path they fly, to read the depth
+  ctx.ellipse(orHx(g), orRingY(g), OR_RX, OR_RZ, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2); ctx.stroke(); ctx.restore();
+  const order = []; for (let i = used; i < OR_N; i++) order.push(i); order.sort((p, q) => orSlot(g, p, wind)[4] - orSlot(g, q, wind)[4]); // far ones first
+  for (const i of order) { let [x, y, s, rot, z] = orSlot(g, i, wind);
+    if (win) { const an = i / OR_N * Math.PI * 2 + t * 0.02; x = lerp(x, f.x + Math.cos(an) * 62, win); y = lerp(y, GROUND - 205 + Math.sin(an) * 15, win); z = lerp(z, Math.sin(an), win); }
+    else if (wall && i < 9) { z = lerp(z, 1, wall); x = lerp(x, f.x + f.facing * (78 - Math.abs(i % 3 - 1) * 6 + Math.floor(i / 3) % 2 * 8), wall); y = lerp(y, GROUND - f.y - 25 - i * 15, wall); rot = lerp(rot, 0, wall); }
+    else if (throwing && i === 0) { const k = clamp(f.mf / m.startup, 0, 1), tx = f.x + f.facing * 34, ty = GROUND - f.y - (m.id === 'alTrap' ? 40 : 120); x = lerp(x, tx, k); y = lerp(y, ty, k); z = lerp(z, 1, k); }
+    else if (elbow && i < 4) { const an = i * Math.PI / 2 + t * 0.4; z = lerp(z, 1, elbow); x = lerp(x, f.x + f.facing * (44 - i * 6) + Math.cos(an) * 6, elbow); y = lerp(y, GROUND - f.y - 92 + Math.sin(an) * 11, elbow); }
+    if ((z >= 0) === !!front) orStone(x, y, s, rot, orDeep(pal, z), false); }
+  if (!front && wind && a.kind === 'collapse') { const S = OR_SHAPE.collapse, x = g.x + d * S.spot[0], y = GROUND - S.spot[1]; ctx.save(); ctx.strokeStyle = `rgba(${pal.core},${0.25 + 0.6 * wind})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, S.r * (1.5 - 0.5 * wind), 0, Math.PI * 2); ctx.stroke(); ctx.restore(); } // (where it will close: it can be seen coming)
 }
 // back = true: behind both fighters (the stones near the core); back = false: in front (only the tip stone, and the closing circle of Collapse)
 function orDrawBlow(f, g, back) {
@@ -176,7 +187,7 @@ const orKod = f => f.ko || f.state === 'ko';
 function drawGolemBack(f) { // called before the fighters are drawn (opening.js): the ring, the core and all of a blow but its tip
   const g = f.golem; if (!OR_ON || !g) return; g.hx = f.x; g.hy = f.y; if (g.hidden || g.broken || f.ch.fused) return;
   if (orKod(f)) { const pal = golemPal(f); for (let i = 0; i < OR_N; i++) orStone(f.x + (i - OR_N / 2) * 11 + (i % 3) * 5, GROUND - 8 - (i % 2) * 7, 8 + (i % 3) * 2, i * 2, pal, false); return; }
-  orDrawRing(f, g); orDrawBlow(f, g, true);
+  orDrawRing(f, g, false); orDrawBlow(f, g, true);
   if (g.hp < g.max) { const w = 50, x = f.x - w / 2, y = GROUND - f.y - 196; ctx.fillStyle = 'rgba(8,8,20,.7)'; ctx.fillRect(x - 1, y - 1, w + 2, 6); ctx.fillStyle = `rgba(${pal2(f)},1)`; ctx.fillRect(x, y, w * g.hp / g.max, 4); }
 }
 const pal2 = f => golemPal(f).core;
@@ -191,7 +202,7 @@ const pal2 = f => golemPal(f).core;
   if (g.hidden) return;
   if (g.broken) orDrawPile(g, pal); };
 }
-{ const base = drawGolemFront; drawGolemFront = function (f) { if (OR_ON && f.golem && !f.golem.broken && !f.golem.hidden && !f.ch.fused && !orKod(f)) orDrawBlow(f, f.golem, false); return base.apply(this, arguments); }; }
+{ const base = drawGolemFront; drawGolemFront = function (f) { if (OR_ON && f.golem && !f.golem.broken && !f.golem.hidden && !f.ch.fused && !orKod(f)) { orDrawRing(f, f.golem, true); orDrawBlow(f, f.golem, false); } return base.apply(this, arguments); }; }
 // ---- the CPU Hohen
 { const base = hohenPlan; hohenPlan = function (f, o, dist, r) {
   if (!OR_ON || f.ch.fused) return base.apply(this, arguments);
@@ -341,7 +352,7 @@ HEIGHTS.alchemist['Body Strike'] = 'mid'; if (typeof LABEL_JA !== 'undefined') L
   if (OR_ON && a && d && h && a.key === 'alchemist' && d.orHalfUntil > game.frame && ((a.move && a.move.super) || h.superHit)) arguments[2] = { ...h, dmg: (h.dmg || 0) * 0.5 };
   return base.apply(this, arguments); }; }
 // ---- the supers and the armour are drawn with the orbit stones, not the old walking golem
-const orFlyFrom = (gx, gy, i) => { const an = i / OR_N * Math.PI * 2 + globalT * 0.05; return [gx + Math.cos(an) * 74, GROUND - gy - OR_Y + Math.sin(an) * 53]; };
+const orFlyFrom = (gx, gy, i) => { const an = i / OR_N * Math.PI * 2 + globalT * 0.05; return [gx + Math.cos(an) * OR_RX, GROUND - gy - OR_RING_Y + Math.sin(an) * OR_RZ]; };
 { const base = drawFuseFront; drawFuseFront = function (f) {
   if (!OR_ON) return base.apply(this, arguments);
   const c = f.fuse, mf = c.t + FUSE_IN[0], pal = golemPal(f), s = f.ch.scale;
