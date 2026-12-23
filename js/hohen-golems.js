@@ -113,19 +113,19 @@ function gwTick(f, o) {
 
 /* ---- follow-ups: after any golem order (Walk, Tackle, Counter, the guard, the Collapse) plain I / J / K (owner: no → → needed). Two per golem, never the same one twice. ---- */
 const hwPress = inp => !!(inp && HW_FUP[inp.btn] && !inp.down && !inp.bb && !inp.sup && !inp.grab);
-const HW_LUNGE = 100, HW_LUNGE_T = 14, HW_STOMP_AT = 14, HW_STOMP_R = 110, HW_BUF = 40, HW_CHAIN = 2;
+const HW_LUNGE = 100, HW_LUNGE_T = 14, HW_STOMP_AT = 14, HW_STOMP_R = 110, HW_BUF = 90, HW_CHAIN = 2;
 const HW_FUP = { hp: ['charge', 'Order: Shoulder Break'], lk: ['lunge', 'Order: Lunge Grab'], hk: ['stomp', 'Order: Quake Stomp'] };
 Object.assign(LABEL_JA, { 'Order: Shoulder Break': '指示：肩砕き', 'Order: Lunge Grab': '指示：飛び掴み', 'Order: Quake Stomp': '指示：地鳴らし', 'Golem Quake': '石人の地鳴らし' });
 const hwWalking = f => hwOwn(f) && f.gw && f.gw.ph === 'go' && f.gw.kind !== 'tackle';
 const hwFree = f => f.y <= 0 && ['stand', 'walk', 'crouch', 'guard', 'recover', 'land'].includes(f.state);
-const hwOrderMove = f => f.state === 'attack' && f.move && (f.move.hwKind || f.move.gKind === 'collapse'); // (an order can be cut straight into the follow-up; his own punches cannot)
+const hwOrderMove = f => f.state === 'attack' && f.move && (f.move.hwKind || f.move.gKind === 'collapse' || f.move.id === 'alShield' || f.move.id === 'alFan'); // (an order can be cut straight into the follow-up; his own punches cannot)
 // where a follow-up could come from now or soon: the golem that is out, the guard, or the Collapse
 function hwSource(f) {
   if (!hwOwn(f)) return null;
   if (f.gw) return (f.gw.n || 0) < HW_CHAIN && (f.gw.ph !== 'go' || f.gw.t > 2) ? 'gw' : null;
   if (f.hgW) return 'guard';
   if (f.state === 'attack' && f.move && f.move.id === 'alShield') return 'raise'; // (pressed while he is still calling the wall up: kept)
-  const a = f.golem.act; return a && a.kind === 'collapse' && a.t > 4 ? 'fall' : null; }
+  const a = f.golem.act; return a && a.kind === 'collapse' ? 'fall' : f.state === 'attack' && f.move && f.move.id === 'alFan' ? 'raise' : null; }
 function hwReady(f, src) { // can it start this frame?
   if (src === 'raise') return false;
   if (src === 'guard') return f.hgW.age >= 8;
