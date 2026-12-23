@@ -89,6 +89,7 @@ function opRenderMatch(i, k) { // the live game, filmed: zoomed in on the fight,
   for (const f of fighters) if (!f.hidden && !f.shadow) drawShadow(f.x, f.y, f.ch.scale);
   const behind = t => t === 'clone' || t === 'decoy' || t === 'guardShadow';
   drawProjs(projs.filter(p => behind(p.type)));
+  for (const f of fighters) if (f.golem && typeof drawGolemBack === 'function') drawGolemBack(f);
   for (const f of fighters) if (f.spirit) { if (f.alt) drawInAltHue(() => drawSpirit(f)); else drawSpirit(f); } // Kuro's spirit animals, behind everyone (the second fighter's in another hue)
   for (const f of [...fighters].sort((p, q) => (p.state === 'attack' ? 1 : 0) - (q.state === 'attack' ? 1 : 0))) drawFighter(f);
   for (const f of fighters) if (f.golem) drawGolemFront(f); // (Magnum Opus: the stones flying onto them, and the shell of rock)
@@ -589,6 +590,7 @@ function renderCore() {
   try {
   for (const f of fighters) if (!f.hidden && !f.shadow) drawShadow(f.x, f.y, f.ch.scale);
   drawProjs(projs.filter(p => behind(p.type)));
+  for (const f of fighters) if (f.golem && typeof drawGolemBack === 'function') drawGolemBack(f);
   for (const f of fighters) if (f.spirit) { if (f.alt) drawInAltHue(() => drawSpirit(f)); else drawSpirit(f); } // Kuro's spirit animals, behind everyone (the second fighter's in another hue)
   const order = [...fighters].sort((p, q) => (p.state === 'attack' ? 1 : 0) - (q.state === 'attack' ? 1 : 0));
   for (const f of order) drawFighter(f);

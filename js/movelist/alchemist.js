@@ -4,25 +4,25 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card alchemist" data-tab="alchemist" data-lang="en">
       <h2>HOHEN<span>Golem Doctor</span></h2>
       <p class="blurb">An alchemist and doctor in a white coat, and Mortar, his golem: a ring of stones orbiting a glowing core at his side. <b>Every golem attack is stones leaving the ring</b> and flying to the spot you see. The core stays just in front of Hohen, so his reach is measured from him. His guard meter is small: seven tenths of Kuro’s.</p>
-      <p class="note"><b>Armor (v1.7.14).</b> Elbow Drive has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
-      <p class="note"><b>The core.</b> It no longer blocks the way and never wears out. It is his weak point: blows that reach it break it (a third of a fighter’s health), the stones drop, and it rebuilds in 3 seconds. While it is down the golem orders do nothing.</p>
+      <p class="note"><b>Armor.</b> Elbow Drive has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
+      <p class="note"><b>The core.</b> It no longer blocks the way and never wears out. It is his weak point: it has 360 health, blows that reach it wear it down by their damage (and 30% of that hurts Hohen too), and when it breaks the stones drop and it rebuilds in 3 seconds. While it is down the golem orders do nothing, but U and J still give a weak body shove (15 damage, very short).</p>
       <p class="note"><b>How to fight him.</b> Hit Hohen: the order is lost and the golem lets go. Break the core when he leaves it in reach. He can’t dash or back dash (except in the golem armour). Held by the stones, press J + K within the first 20 frames to break free. L (or U + I) is the golem’s grab.</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td colspan="2"><b>Flicks and pokes</b></td></tr>
-          <tr><td>Stone Flick <small>For: poking. His fastest (hits on frame 11, reach to about 270px), safe on guard. U again: Cross Flick (high).</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Stone Thrust <small>For: the long poke that starts the Orrery Route (frame 16, reach 280px, safe on guard).</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Stone Flick <small>For: poking. His fastest (hits on frame 13, reach to about 230px, 23 damage), −4 on guard. U again: Cross Flick (high). If it HITS, → → + U or → → + I follows as a combo.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Stone Thrust <small>For: the long poke that starts the Orrery Route (frame 18, reach 240px, 28 damage, −4 on guard). If it HITS, → → + U or → → + I also follows.</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>Saturn Ring <small>For: clearing space; the whole ring sweeps around him (frame 18). Guarded −17. It does not knock down on its own.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Ground Roll <small>For: a heavy low (stand guard fails). Slow, −21 on guard. It does not knock down on its own.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Skimming Stones <small>For: a quick, safe low poke (frame 17, −4 on guard).</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Sky Shard <small>For: anti-air. A stone shoots up from below (frame 12); crouching ducks it. −16 on guard.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Spiral Uppercut <small>For: starting a juggle (frame 17, launches). Punishable when guarded.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Orbit Clutch <small>For: beating a guard. Unblockable stone ring grab (frame 17); jump it or hit Hohen. While held, strike them, then I throws them up.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Orbit Clutch <small>For: beating a guard. Unblockable stone ring grab (frame 19, short: about 150px), 200 damage in all; jump it or hit Hohen. While held you can strike them and throw them up with I, but it adds no damage past 200. Starting a super lets go of them.</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td colspan="2"><b>Specials: one job each</b></td></tr>
           <tr><td>Order: Stone Ward <small>For: getting through shots and pushing in. A slab of stones that stops projectiles and bashes (frame 17, −13).</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Order: Comet Lance <small>For: punishing from far (frame 21, reach about 440px, knocks down). −15 on guard. On someone in the air: Golem Meteor, which bounces them.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Order: Collapse <small>For: hitting where they stand or land, at mid range (a circle shows first; frame 25, knocks down). Jumping or walking out avoids it.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Orbit Counter <small>For: answering an attack. Catches a blow and bursts the ring, launching them. Lows, shots and throws go through; a miss leaves him open. Works with the core broken.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Order: Comet Lance <small>For: punishing from far (frame 21, reach about 440px, knocks down, 70 damage). −15 on guard. On someone in the air: Golem Meteor, which bounces them.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Order: Collapse <small>For: hitting where they stand or land, at mid range (a circle shows first; frame 26, knocks down, 65 damage). It always closes on the same spot well in front of him, so it MISSES an opponent who is close. Jumping or walking out avoids it.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Orbit Counter <small>For: answering an attack. Press it as their attack starts: it catches for only 8 frames, then bursts the ring (60 damage, launches). Lows, shots and throws go through; a miss is 50 frames of open time. Works with the core broken.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Stone Lob <small>For: a far stun setup; it drops from above and is very slow. Crouch guard fails.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Trap Stone <small>For: controlling the floor. Set ahead; bursts when stepped on or after six seconds.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Elbow Drive<span class="tg arm">Armor</span> <small>For: getting close himself. Armored step in with a stone elbow (frame 15). −20 on guard.</small></td><td class="cmd">← ← + I</td></tr>
@@ -33,7 +33,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>U, U → Orbit Clutch <small>Unblockable.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>I</kbd></td></tr>
           <tr><td>U, U → Spiral Uppercut <small>Launches; go into the juggle.</small></td><td class="cmd">U, U, ↓ + I</td></tr>
           <tr><td>Short strings <small>U, J, then the same finishers; or U, K straight away.</small></td><td class="keys"><kbd>U</kbd> <kbd>J</kbd> <kbd>U</kbd></td></tr>
-          <tr><td>Orrery Route (10 inputs) <small>J first (hit or guarded). The first six go on even when guarded; the last four only while you hit. ↓ + J in the middle is low.</small></td><td class="cmd">J U J U, ↓ + J, K, → → + U, U, ↓ + I, → → + I</td></tr>
+          <tr><td>Orrery Route (10 inputs) <small>J first (hit or guarded). Press each one as the blow before it lands. The first six go on even when guarded; the last four only while you hit. ↓ + J in the middle is low.</small></td><td class="cmd">J U J U, ↓ + J, K, → → + U, U, ↓ + I, → → + I</td></tr>
           <tr><td colspan="2"><b>In a juggle (once they’re launched)</b></td></tr>
           <tr><td>Rising Stones <small>Stones push up and hold them in the air: U, U, U.</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>Stone Pillar <small>A second lift from the floor.</small></td><td class="keys"><kbd>I</kbd></td></tr>
@@ -62,25 +62,25 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card alchemist" data-tab="alchemist" data-lang="ja">
       <h2>ホーエン<span>ゴーレム博士</span></h2>
       <p class="blurb">白衣の錬金術師で医師。ゴーレム「モルタル」は、光る核のまわりを回る石の輪。<b>ゴーレムの攻撃は、石が輪から飛び出して</b>見えている場所に当たる。核は博士のすぐ前にいるので、間合いは博士から測れる。ガードゲージは小さめ（クロの7/10）。</p>
-      <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Elbow Driveは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
-      <p class="note"><b>核。</b>相手の行く手をふさがず、時間切れもない。弱点で、攻撃が届くと壊れる（キャラの約3分の1の体力）。石が落ち、3秒で復活する。壊れている間はゴーレムへの命令が出ない。</p>
+      <p class="note"><b>アーマー。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Elbow Driveは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
+      <p class="note"><b>核。</b>相手の行く手をふさがず、時間切れもない。弱点で体力は360。当たった技のダメージだけ削れ、その30%は博士にも入る。壊れると石が落ち、3秒で復活する。壊れている間はゴーレムへの指示が出ないが、UとJは弱い体当たり（ダメージ15・とても短い）になる。</p>
       <p class="note"><b>ホーエン対策。</b>博士を攻撃すれば命令は取り消され、掴みも離れる。核が届く位置にあれば壊せる。博士はダッシュ・バックダッシュができない（ゴーレムアーマー中を除く）。石に掴まれたら最初の20フレーム以内にJ＋Kで外せる。掴みキー（L、またはU＋I）はゴーレムの掴み。</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td colspan="2"><b>石弾きと牽制</b></td></tr>
-          <tr><td>石弾き <small>用途：牽制。一番速い（11F、約270px）。ガードされても安全。もう一度Uで返し石（上段）。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>石突き <small>用途：長い牽制。星環連撃の始動（16F、約280px）。ガードされても安全。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>石弾き <small>用途：牽制。一番速い（13F、約230px、23ダメージ）。ガードで−4。もう一度Uで返し石（上段）。ヒットすれば→→＋Uか→→＋Iがつながる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>石突き <small>用途：長い牽制。星環連撃の始動（18F、約240px、28ダメージ）。ガードで−4。ヒットすれば→→＋Uか→→＋Iもつながる。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>星環薙ぎ <small>用途：間合いを取り直す。輪全体が博士の周りを薙ぐ（18F）。ガードで−17。単発ではダウンしない。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>転がり石払い <small>用途：重い下段（立ちガード不可）。遅く、ガードで−21。単発ではダウンしない。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>地走り石 <small>用途：速くて安全な下段の牽制（17F、ガードで−4）。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>天突き石 <small>用途：対空。下から石が突き上がる（12F）。しゃがむと当たらない。ガードで−16。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>螺旋昇り <small>用途：浮かせて空中コンボを始める（17F）。ガードされると反撃を受ける。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>環の掴み <small>用途：ガードを崩す。ガード不能の掴み（17F）。ジャンプか博士への攻撃で避ける。掴み中に追撃し、Iで放り上げる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>環の掴み <small>用途：ガードを崩す。ガード不能の掴み（19F、短い：約150px）、ダメージは合計200。ジャンプか博士への攻撃で避ける。掴み中は追撃とIの放り上げができるが、200を超えるダメージは増えない。超必殺技を出すと掴みは離れる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td colspan="2"><b>必殺技：それぞれ役割は一つ</b></td></tr>
           <tr><td>指示：石の盾環 <small>用途：飛び道具を抜けて攻め込む。石の壁が弾を止めて殴る（17F、ガードで−13）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>指示：彗星槍 <small>用途：遠くからの差し返し（21F、約440px、ダウン）。ガードで−15。空中の相手にはゴーレムメテオ（バウンド）。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>指示：圧潰 <small>用途：中距離で相手の居場所や着地を狙う（先に円が出る。25F、ダウン）。ジャンプか歩きで避けられる。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>環の受け <small>用途：相手の打撃への切り返し。受けると石の輪が弾けて打ち上げる。下段・飛び道具・投げは受けられず、空振りはスキ。核が壊れていても使える。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>指示：彗星槍 <small>用途：遠くからの差し返し（21F、約440px、ダウン、70ダメージ）。ガードで−15。空中の相手にはゴーレムメテオ（バウンド）。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>指示：圧潰 <small>用途：中距離で相手の居場所や着地を狙う（先に円が出る。26F、ダウン、65ダメージ）。落ちる場所は博士の前の決まった位置なので、近くの相手には当たらない。ジャンプか歩きで避けられる。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>環の受け <small>用途：相手の打撃への切り返し。相手が攻撃を出し始めた瞬間に押す。受付は8Fだけで、受けると石の輪が弾けて打ち上げる（60ダメージ）。下段・飛び道具・投げは受けられず、空振りは50Fの大きなスキ。核が壊れていても使える。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>石の山なり投げ <small>用途：遠くから気絶を狙う仕掛け。上から落ち、とても遅い。しゃがみガード不可。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>罠の石 <small>用途：足場の制圧。前に置き、踏むか6秒で爆発。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>岩肘突進<span class="tg arm">アーマー</span> <small>用途：博士が自分で近づく。アーマー付きの踏み込み（15F）。ガードで−20。</small></td><td class="cmd">← ← + I</td></tr>
@@ -91,7 +91,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>U、U → 環の掴み <small>ガード不能。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>I</kbd></td></tr>
           <tr><td>U、U → 螺旋昇り <small>浮かせる。そのまま空中コンボへ。</small></td><td class="cmd">U、U、↓ + I</td></tr>
           <tr><td>短い連続技 <small>U、J から同じ締め。またはU、K。</small></td><td class="keys"><kbd>U</kbd> <kbd>J</kbd> <kbd>U</kbd></td></tr>
-          <tr><td>星環連撃（10入力） <small>最初にJ（ヒットかガード）。6手目まではガードされても出せる。残り4手はヒット中だけ。途中の↓＋Jは下段。</small></td><td class="cmd">J U J U、↓ + J、K、→ → + U、U、↓ + I、→ → + I</td></tr>
+          <tr><td>星環連撃（10入力） <small>最初にJ（ヒットかガード）。前の一撃が当たるのを待ってから次を押す。6手目まではガードされても出せる。残り4手はヒット中だけ。途中の↓＋Jは下段。</small></td><td class="cmd">J U J U、↓ + J、K、→ → + U、U、↓ + I、→ → + I</td></tr>
           <tr><td colspan="2"><b>空中コンボ中（浮かせた後）</b></td></tr>
           <tr><td>昇り石 <small>石が突き上げて空中に留める：U、U、U。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>石柱 <small>床から2回目の浮かせ。</small></td><td class="keys"><kbd>I</kbd></td></tr>
@@ -105,7 +105,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>・コアキャノン <small>Lv2超必殺技（2ゲージ）：腹のコアから出る細い赤橙のビーム。ガード可能。</small></td><td class="cmd">← ← + U + J</td></tr>
           <tr><td>・石の拳 <small>U U U U K、U U I（石柱アッパー・浮かせ）、U U K。空中コンボはU U U、I、K（腹のコアから光の炸裂）。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>・コアビーム <small>腹のコアからゆっくり進む光の玉。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>・ボルダートス <small>岩が手に集まって大岩になり、弧を描いて投げ落とす（下段・バウンド）。空中コンボ中は：空から大岩を呼び落とすボルダークラッシュ。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>・ボルダートス <small>岩が手に集まって大岩になり、弧を描いて投げ落とす（中段・バウンド）。空中コンボ中は：空から大岩を呼び落とすボルダークラッシュ。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>・ラブルウェーブ <small>下段：床を走る短い瓦礫の波がすくい上げる。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>・ストーンアーム <small>目の前の床から巨大な石の腕が突き出し、殴り飛ばす（空中コンボ中は相手の真下から）。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>・ローリングボルダー <small>床を転がる大岩：3回当たる。</small></td><td class="cmd">← ← + U</td></tr>

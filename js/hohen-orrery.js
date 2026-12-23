@@ -9,10 +9,10 @@ let OR_ON = true;
 const OR_CORE = 58, OR_REBUILD = 180, OR_Y = 92;
 // ---- the blows: from / to = [forward of the core, height]; r = half size of a stone's box; n = stones (boxes) along the path
 const OR_SHAPE = {
-  lp: { from: [-30, 88], to: [132, 88], r: 18 }, lp2: { from: [-30, 112], to: [132, 112], r: 18 }, lowj: { from: [-30, 82], to: [165, 82], r: 18 },
+  lp: { from: [-30, 88], to: [87, 88], r: 18 }, lp2: { from: [-30, 112], to: [132, 112], r: 18 }, lowj: { from: [-30, 82], to: [120, 82], r: 18 },
   sky: { from: [-20, 100], to: [85, 225], r: 24 }, skim: { from: [-30, 16], to: [165, 16], r: 16 }, lowk: { from: [-30, 24], to: [115, 24], r: 24 },
   ring: { from: [-110, 90], to: [125, 90], r: 28, whole: true }, ham: { from: [30, 185], to: [115, 60], r: 28, arc: 45 },
-  upper: { from: [15, 20], to: [100, 185], r: 28 }, rise: { from: [5, 40], to: [60, 270], r: 34 }, hp: { from: [-30, 85], to: [85, 85], r: 24 },
+  upper: { from: [15, 20], to: [100, 185], r: 28 }, rise: { from: [5, 40], to: [60, 270], r: 34 }, hp: { from: [-30, 85], to: [5, 85], r: 24 },
   shield: { from: [-20, 80], to: [120, 80], r: 34 }, tackle: { from: [-30, 90], to: [300, 90], r: 20 }, collapse: { spot: [190, 70], r: 72 } };
 const orShape = k => OR_SHAPE[k] || OR_SHAPE.lp;
 function orBoxes(g, a, A) { // the squares of this frame's blow
@@ -25,7 +25,7 @@ function orBoxes(g, a, A) { // the squares of this frame's blow
 }
 { const base = golemStrike; golemStrike = function (f, g, a, A, o) {
   if (!OR_ON || A.leap) return base.apply(this, arguments);
-  const out = orBoxes(g, a, A); g.orbB = out; g.orbMf = game.frame; return out; }; }
+  const out = orBoxes(g, a, A); g.orbB = out; g.orbMf = game.frame; g.orbAct = a.id; return out; }; }
 // ---- the core's place: beside him, never past the opponent; it never walks on its own and never blocks a body
 function orSpot(f) { const o = other(f), gap = Math.abs(o.x - f.x), d = Math.sign(o.x - f.x) || f.facing;
   return { x: clamp(f.x + d * Math.max(16, Math.min(OR_CORE, gap - 40)), WALL_L, WALL_R), d }; }
@@ -51,22 +51,22 @@ function orSpot(f) { const o = other(f), gap = Math.abs(o.x - f.x), d = Math.sig
   setState(o, 'stunned'); o.stunT = 184; o.stunKind = 'held'; o.stunUsed = true; popText(o.x, GROUND - 190, L('GRABBED!', '捕まえた！'), '255,215,140'); sfx('block'); game.shake = Math.max(game.shake, 3); }; }
 // ---- the blows' numbers: every one active 8 frames or more, with a fixed reach from the core
 { const G = GOLEM_ACT, mk = (k, from, ex, h) => { G[k] = { ...G[from], ...ex, h: { ...G[from].h, ...h } }; };
-  mk('lp', 'lp', { su: 10, ac: 8, rec: 14, recHit: 10 }, { label: 'Stone Flick', dmg: 34 });
-  mk('lp2', 'lp2', { su: 10, ac: 8, rec: 14, recHit: 10 }, { label: 'Cross Flick', dmg: 34 });
-  mk('lowj', 'lowj', { su: 15, ac: 8, rec: 22, recHit: 16 }, { label: 'Stone Thrust', dmg: 36 });
+  mk('lp', 'lp', { su: 10, ac: 8, rec: 14, recHit: 10 }, { label: 'Stone Flick', dmg: 21 });
+  mk('lp2', 'lp2', { su: 10, ac: 8, rec: 14, recHit: 10 }, { label: 'Cross Flick', dmg: 21 });
+  mk('lowj', 'lowj', { su: 15, ac: 8, rec: 22, recHit: 16 }, { label: 'Stone Thrust', dmg: 25 });
   mk('sky', 'lowp', { su: 11, ac: 9, rec: 24, recHit: 18, light: false }, { label: 'Sky Shard', height: 'high', dmg: 38 });
   mk('skim', 'lowj', { su: 16, ac: 8, rec: 22, recHit: 16 }, { label: 'Skimming Stones', height: 'low', low: true, dmg: 30 });
   mk('lowk', 'lowk', { su: 18, ac: 8, rec: 36, recHit: 26 }, { label: 'Ground Roll', height: 'low', low: true, dmg: 52, kd: true });
-  mk('ring', 'lowk', { su: 17, ac: 10, rec: 26, recHit: 20 }, { label: 'Saturn Ring', height: 'mid', dmg: 46 });
+  mk('ring', 'lowk', { su: 17, ac: 10, rec: 26, recHit: 20 }, { label: 'Saturn Ring', height: 'mid', dmg: 36 });
   mk('ham', 'ham', { su: 20, ac: 8, rec: 14, recHit: 12 }, { label: 'Falling Moons', height: 'ovh', overhead: true, dmg: 56 });
   mk('upper', 'upper', { su: 16, ac: 8, rec: 28, recHit: 22 }, { label: 'Spiral Uppercut' });
   mk('rise', 'rise', { su: 10, ac: 8, rec: 14, recHit: 10 }, { label: 'Rising Stones' });
   mk('hp', 'hp', { su: 16, ac: 8, rec: 30, recHit: 22 }, { label: 'Orbit Clutch' });
   mk('shield', 'shield', { su: 16, ac: 10, rec: 26, recHit: 18 }, { label: 'Stone Ward' });
-  mk('tackle', 'tackle', { su: 20, ac: 10, rec: 34, recHit: 24, rush: 0 }, { label: 'Comet Lance' });
+  mk('tackle', 'tackle', { su: 20, ac: 10, rec: 34, recHit: 24, rush: 0 }, { label: 'Comet Lance', dmg: 46 });
   mk('ringS', 'ring', { rec: 14, recHit: 12 }, {}); mk('upperS', 'upper', { rec: 14, recHit: 12 }, {}); mk('skimS', 'skim', { rec: 34, recHit: 16 }, {}); // (the same blows as a string's last hit: recover faster, so a guard leaves him about −16)
   OR_SHAPE.ringS = OR_SHAPE.ring; OR_SHAPE.upperS = OR_SHAPE.upper; OR_SHAPE.skimS = OR_SHAPE.skim;
-  mk('collapse', 'ham', { su: 24, ac: 8, rec: 28, recHit: 20, reach: [120, 260] }, { label: 'Collapse', height: 'mid', overhead: false, dmg: 58, kd: true, kdVx: 4, kdVy: 8 });
+  mk('collapse', 'ham', { su: 24, ac: 8, rec: 28, recHit: 20, reach: [120, 260] }, { label: 'Collapse', height: 'mid', overhead: false, dmg: 42, kd: true, kdVx: 4, kdVy: 8 });
 }
 for (const [en, ja, h] of [['Stone Flick', '石弾き', 'mid'], ['Cross Flick', '返し石', 'high'], ['Stone Thrust', '石突き', 'mid'], ['Sky Shard', '天突き石', 'high'], ['Skimming Stones', '地走り石', 'low'],
   ['Ground Roll', '転がり石払い', 'low'], ['Saturn Ring', '星環薙ぎ', 'mid'], ['Falling Moons', '落月', 'ovh'], ['Spiral Uppercut', '螺旋昇り', 'mid'], ['Rising Stones', '昇り石', 'mid'],
@@ -107,7 +107,7 @@ function orCounterHit(f, o) { // Hohen's own answer: the whole ring snaps out ro
   game.shake = Math.max(game.shake, 7); sfx('hitH'); (game.dbgRays = game.dbgRays || []).push({ boxes: [box], t: game.frame });
   parts.push({ type: 'ring', x: f.x + d * 40, y: GROUND - 85, r: 30, vr: 14, life: 14, max: 14, col: golemPal(f).glow });
   const hu = hurtbox(o, false); if (!hu || !overlap(box, hu)) return;
-  applyHit(f, o, { type: 'mid', chip: false, proj: false, str: 1, dmg: 70, stun: 24, bstun: 16, push: 0.5, hitstop: 12, gdrain: 14, launch: true, launchVy: 13, label: 'Counter Burst', heavy: true }, Math.sign(o.x - f.x) || d, box, hu);
+  applyHit(f, o, { type: 'mid', chip: false, proj: false, str: 1, dmg: 45, stun: 24, bstun: 16, push: 0.5, hitstop: 12, gdrain: 14, launch: true, launchVy: 13, label: 'Counter Burst', heavy: true }, Math.sign(o.x - f.x) || d, box, hu);
 }
 { const smb = specialMoveBase; specialMoveBase = function (id) {
   if (OR_ON) {
@@ -127,31 +127,60 @@ const orStone = (x, y, s, rot, pal, hot) => { ctx.save(); ctx.translate(x, y); c
   ctx.beginPath(); ctx.moveTo(-s, -s * 0.45); ctx.lineTo(-s * 0.35, -s); ctx.lineTo(s * 0.75, -s * 0.7); ctx.lineTo(s, s * 0.3); ctx.lineTo(s * 0.25, s); ctx.lineTo(-s * 0.8, s * 0.65); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle = pal.light; ctx.fillRect(-s * 0.45, -s * 0.55, s * 0.6, s * 0.3); ctx.restore(); };
 const OR_N = 12;
-const orLive = g => { const a = g.act, A = a && GOLEM_ACT[a.kind]; return A && A.reach && !A.leap && g.orbB && game.frame - g.orbMf <= 1 + (game.freeze || 0) && a.t > A.su && a.t <= A.su + A.ac ? A : null; };
+const orLive = g => { const a = g.act, A = a && GOLEM_ACT[a.kind]; return A && A.reach && !A.leap && g.orbB && g.orbAct === a.id && a.t > A.su && a.t <= A.su + A.ac ? A : null; };
+const orH = g => (g.act ? g.y : g.dy != null ? g.dy : g.y); // the height the core is drawn (and hit) at: it follows Hohen's jump while it has no order
+const orCy = g => GROUND - orH(g) - (g.crouch ? OR_Y - 30 : OR_Y);
+function orSlot(g, i, wind) { const t = globalT, an = i / OR_N * Math.PI * 2 + t * (0.03 + 0.12 * wind), R = 74 - 30 * wind + (g.hp < g.max * 0.35 ? Math.sin(t * 0.9 + i) * 4 : 0);
+  return [g.x + Math.cos(an) * R - g.facing * 22 * wind, orCy(g) + Math.sin(an) * R * 0.72, 12 + (i % 3) * 3, an + i]; }
+// how far the strike stones are out of the ring: 0 → 1 over the last 4 start-up frames, 1 → 0 over 6 recovery frames
+function orOut(g) { const a = g.act, A = a && GOLEM_ACT[a.kind]; if (!A || !A.reach || A.leap || a.kind === 'collapse') return null;
+  if (a.t > A.su - 4 && a.t <= A.su) return { k: (a.t - A.su + 4) / 4.6, B: orBoxes(g, { ...a, t: A.su + 1 }, A) };
+  if (a.t > A.su + A.ac && a.t <= A.su + A.ac + 6 && g.orbAct === a.id && g.orbB) return { k: 1 - (a.t - A.su - A.ac) / 6, B: g.orbB };
+  return null; }
 function orDrawRing(f, g) {
-  const pal = golemPal(f), a = g.act, A = a && GOLEM_ACT[a.kind], d = g.facing, cy = GROUND - g.y - (g.crouch ? OR_Y - 30 : OR_Y), t = globalT;
-  const used = orLive(g) ? Math.min(OR_N - 3, g.orbB.length * (a.kind === 'collapse' ? 7 : 1)) : 0;
-  const wind = A && a.t <= A.su ? clamp(a.t / A.su, 0, 1) : 0;
+  const pal = golemPal(f), a = g.act, A = a && GOLEM_ACT[a.kind], d = g.facing, cy = orCy(g), t = globalT, o = other(f);
+  const out = orLive(g) ? null : orOut(g), used = orLive(g) ? Math.min(OR_N - 3, g.orbB.length * (a.kind === 'collapse' ? 7 : 1)) : out ? Math.min(OR_N - 3, out.B.length) : 0;
+  const wind = A && a.t <= A.su ? clamp(a.t / A.su, 0, 1) : 0, near = !a && Math.abs(o.x - g.x) < 110, m = f.state === 'attack' ? f.move : null;
   ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.beginPath(); ctx.ellipse(g.x, GROUND, 46, 8, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.globalCompositeOperation = 'lighter'; gemGlow([g.x, cy], pal.core, 17 + 5 * wind + 2 * Math.sin(t * 0.12), t); ctx.restore();
-  for (let i = used; i < OR_N; i++) { const an = i / OR_N * Math.PI * 2 + t * (0.03 + 0.12 * wind), R = 74 - 30 * wind + (g.hp < g.max * 0.35 ? Math.sin(t * 0.9 + i) * 4 : 0);
-    orStone(g.x + Math.cos(an) * R - d * 22 * wind, cy + Math.sin(an) * R * 0.72, 12 + (i % 3) * 3, an + i, pal, false); }
+  ctx.globalCompositeOperation = 'lighter'; if (near) ctx.globalAlpha = 0.45; gemGlow([g.x, cy], pal.core, near ? 9 : 17 + 5 * wind + 2 * Math.sin(t * 0.12), t); ctx.restore();
+  const win = f.state === 'win' ? clamp((f.st || 0) / 30, 0, 1) : 0, wall = m && m.id === 'alBedrock' ? clamp(f.mf / 7, 0, 1) * clamp((m.startup + m.active + m.recovery - f.mf) / 12, 0, 1) : 0;
+  const throwing = m && (m.id === 'alUpStone' || m.id === 'alTrap') && f.mf <= m.startup, elbow = m && m.id === 'alElbow' ? clamp(f.mf / 6, 0, 1) * clamp((m.startup + m.active + 8 - f.mf) / 8, 0, 1) : 0;
+  for (let i = used; i < OR_N; i++) { let [x, y, s, rot] = orSlot(g, i, wind);
+    if (win) { const an = i / OR_N * Math.PI * 2 + t * 0.02; x = lerp(x, f.x + Math.cos(an) * 62, win); y = lerp(y, GROUND - 205 + Math.sin(an) * 15, win); }
+    else if (wall && i < 9) { x = lerp(x, f.x + f.facing * (78 - Math.abs(i % 3 - 1) * 6 + Math.floor(i / 3) % 2 * 8), wall); y = lerp(y, GROUND - f.y - 25 - i * 15, wall); rot = lerp(rot, 0, wall); }
+    else if (throwing && i === 0) { const k = clamp(f.mf / m.startup, 0, 1), tx = f.x + f.facing * 34, ty = GROUND - f.y - (m.id === 'alTrap' ? 40 : 120); x = lerp(x, tx, k); y = lerp(y, ty, k); }
+    else if (elbow && i < 4) { const an = i * Math.PI / 2 + t * 0.4; x = lerp(x, f.x + f.facing * (44 - i * 6) + Math.cos(an) * 6, elbow); y = lerp(y, GROUND - f.y - 92 + Math.sin(an) * 11, elbow); }
+    orStone(x, y, s, rot, pal, false); }
   if (wind && a.kind === 'collapse') { const S = OR_SHAPE.collapse, x = g.x + d * S.spot[0], y = GROUND - S.spot[1]; ctx.save(); ctx.strokeStyle = `rgba(${pal.core},${0.25 + 0.6 * wind})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, S.r * (1.5 - 0.5 * wind), 0, Math.PI * 2); ctx.stroke(); ctx.restore(); } // (where it will close: it can be seen coming)
 }
-function orDrawBlow(f, g) { // a stone in every square of the blow, over both fighters
-  if (!orLive(g)) return; const pal = golemPal(f), a = g.act, cy = GROUND - g.y - (g.crouch ? OR_Y - 30 : OR_Y), B = g.orbB;
+// back = true: behind both fighters (the stones near the core); back = false: in front (only the tip stone, and the closing circle of Collapse)
+function orDrawBlow(f, g, back) {
+  const pal = golemPal(f), a = g.act;
+  if (!orLive(g)) { const out = back ? orOut(g) : null; if (!out) return; // easing out of the ring / back into it
+    out.B.slice(0, OR_N - 3).forEach((b, i) => { const [x, y, s, rot] = orSlot(g, i, 0), r = (b.x1 - b.x0) / 2 * (i === out.B.length - 1 ? 1 : 0.78); orStone(lerp(x, b.cx, out.k), lerp(y, GROUND - b.cy, out.k), lerp(s, r, out.k), lerp(rot, i * 1.3, out.k), pal, false); }); return; }
+  const cy = orCy(g), B = g.orbB;
   ctx.save(); ctx.lineCap = 'round';
-  if (a.kind === 'collapse') { const b = B[0], x = b.cx, y = GROUND - b.cy, r = OR_SHAPE.collapse.r, k = clamp((a.t - GOLEM_ACT.collapse.su) / 4, 0, 1);
-    for (let i = 0; i < 9; i++) { const an = i / 9 * Math.PI * 2 + globalT * 0.2, R = r * (0.95 - 0.6 * k); orStone(x + Math.cos(an) * R, y + Math.sin(an) * R, 17, an, pal, true); }
-    ctx.globalCompositeOperation = 'lighter'; gemGlow([x, y], pal.core, 12, globalT); ctx.restore(); return; }
-  ctx.strokeStyle = `rgba(${pal.core},.55)`; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(g.x, cy); for (const b of B) ctx.lineTo(b.cx, GROUND - b.cy); ctx.stroke(); ctx.restore();
-  B.forEach((b, i) => { const r = (b.x1 - b.x0) / 2; orStone(b.cx, GROUND - b.cy, r * (i === B.length - 1 ? 1 : 0.78), i * 1.3 + globalT * 0.15 * g.facing, pal, i === B.length - 1); });
+  if (a.kind === 'collapse') { if (!back) { const b = B[0], x = b.cx, y = GROUND - b.cy, r = OR_SHAPE.collapse.r, k = clamp((a.t - GOLEM_ACT.collapse.su) / 4, 0, 1);
+      for (let i = 0; i < 9; i++) { const an = i / 9 * Math.PI * 2 + globalT * 0.2, R = r * (0.95 - 0.6 * k); orStone(x + Math.cos(an) * R, y + Math.sin(an) * R, 17, an, pal, true); }
+      ctx.globalCompositeOperation = 'lighter'; gemGlow([x, y], pal.core, 12, globalT); } ctx.restore(); return; }
+  if (back) { ctx.strokeStyle = `rgba(${pal.core},.55)`; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(g.x, cy); for (const b of B) ctx.lineTo(b.cx, GROUND - b.cy); ctx.stroke(); }
+  ctx.restore();
+  B.forEach((b, i) => { const tip = i === B.length - 1; if (tip === back) return; const r = (b.x1 - b.x0) / 2; orStone(b.cx, GROUND - b.cy, r * (tip ? 1 : 0.78), i * 1.3 + globalT * 0.15 * g.facing, pal, tip); });
 }
 function orDrawPile(g, pal) {
   const k = Math.min(1, (OR_REBUILD - g.brokenT) / 22), rise = Math.max(0, 1 - g.brokenT / 30);
   for (let i = 0; i < OR_N; i++) { const hx = g.x + (i - OR_N / 2) * 11 + (i % 3) * 5, x = lerp(g.x + Math.cos(i) * 40, hx, k), y = lerp(GROUND - OR_Y, GROUND - 8, k * k); orStone(x, lerp(y, GROUND - OR_Y, rise * rise), 8 + (i % 3) * 2, i * 2 * k, pal, false); }
+  if (g.brokenT > OR_REBUILD) return;
   const w = 60, x = g.x - w / 2, y = GROUND - 40; ctx.fillStyle = 'rgba(8,8,20,.7)'; ctx.fillRect(x - 2, y - 2, w + 4, 8); ctx.fillStyle = `rgba(${pal.core},1)`; ctx.fillRect(x, y, w * (1 - g.brokenT / OR_REBUILD), 4);
 }
+const orKod = f => f.ko || f.state === 'ko';
+function drawGolemBack(f) { // called before the fighters are drawn (opening.js): the ring, the core and all of a blow but its tip
+  const g = f.golem; if (!OR_ON || !g || g.hidden || g.broken || f.ch.fused) return;
+  if (orKod(f)) { const pal = golemPal(f); for (let i = 0; i < OR_N; i++) orStone(g.x + (i - OR_N / 2) * 11 + (i % 3) * 5, GROUND - 8 - (i % 2) * 7, 8 + (i % 3) * 2, i * 2, pal, false); return; }
+  orDrawRing(f, g); orDrawBlow(f, g, true);
+  if (g.hp < g.max) { const w = 50, x = g.x - w / 2, y = GROUND - orH(g) - 162; ctx.fillStyle = 'rgba(8,8,20,.7)'; ctx.fillRect(x - 1, y - 1, w + 2, 6); ctx.fillStyle = `rgba(${pal2(f)},1)`; ctx.fillRect(x, y, w * g.hp / g.max, 4); }
+}
+const pal2 = f => golemPal(f).core;
 { const base = drawGolem; drawGolem = function (f) {
   if (!OR_ON) return base.apply(this, arguments);
   const g = f.golem; if (!g) return; const pal = golemPal(f);
@@ -161,11 +190,9 @@ function orDrawPile(g, pal) {
   if (f.move && f.move.orBurst && f.state === 'attack' && f.mf >= f.move.startup - 1 && f.mf < f.move.startup + 9) { const k = clamp((f.mf - f.move.startup + 1) / 4, 0, 1); // the counter's ring
     for (let i = 0; i < 12; i++) { const an = i / 12 * Math.PI * 2; orStone(f.x + f.facing * 52 + Math.cos(an) * 115 * k, GROUND - 80 + Math.sin(an) * 70 * k, 13, an, pal, true); } }
   if (g.hidden) return;
-  if (g.broken) { orDrawPile(g, pal); return; }
-  orDrawRing(f, g);
-  if (g.hp < g.max) { const w = 50, x = g.x - w / 2, y = GROUND - g.y - 162; ctx.fillStyle = 'rgba(8,8,20,.7)'; ctx.fillRect(x - 1, y - 1, w + 2, 6); ctx.fillStyle = `rgba(${pal.core},1)`; ctx.fillRect(x, y, w * g.hp / g.max, 4); } };
+  if (g.broken) orDrawPile(g, pal); };
 }
-{ const base = drawGolemFront; drawGolemFront = function (f) { if (OR_ON && f.golem && !f.golem.broken && !f.golem.hidden) orDrawBlow(f, f.golem); return base.apply(this, arguments); }; }
+{ const base = drawGolemFront; drawGolemFront = function (f) { if (OR_ON && f.golem && !f.golem.broken && !f.golem.hidden && !f.ch.fused && !orKod(f)) orDrawBlow(f, f.golem, false); return base.apply(this, arguments); }; }
 // ---- the CPU Hohen
 { const base = hohenPlan; hohenPlan = function (f, o, dist, r) {
   if (!OR_ON || f.ch.fused) return base.apply(this, arguments);
@@ -181,15 +208,15 @@ function orDrawPile(g, pal) {
   return r < 0.3 ? { btn: 'lp' } : r < 0.45 ? { btn: 'hk' } : r < 0.6 ? { btn: 'lk', down: true } : r < 0.7 ? { btn: 'hp' } : r < 0.8 ? { btn: 'hp', down: true } : null; }; }
 // Orbit Counter keeps a parry's numbers (ready on the 7th frame, a 12F window): the old Bedrock Stride row in frame-171 would make it wait 24F
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.move;
-  if (OR_ON && m && f.key === 'alchemist' && m.id === 'alBedrock') { f.pre = 0; m.startup = 6; m.active = 12; m.recovery = 14; m.hitFrom = null; m.f171 = m.f171t = null; f.lastF171t = null;
-    const d = f.fd; if (d && d.mv === m && !d.live && !d.done) { d.su = 7; d.act = 12; d.rec = 14; } }
+  if (OR_ON && m && f.key === 'alchemist' && m.id === 'alBedrock') { f.pre = 0; m.startup = 6; m.active = 8; m.recovery = 36; m.hitFrom = null; m.f171 = m.f171t = null; f.lastF171t = null;
+    const d = f.fd; if (d && d.mv === m && !d.live && !d.done) { d.su = 7; d.act = 8; d.rec = 36; } }
   return r; }; }
 /* ---- Orrery Route: ten inputs — J, U, J, U, ↓ + J | K, → → + U, U, ↓ + I, → → + I. A Stone Thrust (J) that connects (hit or guarded) arms it.
    The first five work on guard; the last five only go on while the blows are hitting. Each step plays its whole start-up, active and recovery,
    and the blows are the golem's own (same stones, same boxes). Stopping early leaves him +4 on a hit; on guard he is −10 (−16 from the Saturn Ring on). */
 const OR_STEPS = [['lp', 'lp', {}], ['lowj', 'lk', {}], ['lp2', 'lp', {}], ['skim', 'lk', { down: true }], ['ring', 'hk', {}],
   ['shield', 'lp', { ff: true }], ['lp', 'lp', {}], ['upper', 'hp', { down: true }], ['tackle', 'hp', { ff: true }]];
-const OR_DMG = [20, 20, 22, 22, 30, 28, 26, 34, 62], OR_BUF = 36, OR_PLUS = 4, OR_GMIN = -10, OR_GFIN = -16, OR_STEPREC = 10;
+const OR_DMG = [32, 32, 36, 36, 49, 46, 43, 55, 101], OR_BUF = 36, OR_PLUS = 4, OR_GMIN = -10, OR_GFIN = -16, OR_STEPREC = 10;
 const orMatch = (inp, s) => inp.btn === s[1] && !!inp.down === !!s[2].down && !!inp.ff === !!s[2].ff && !inp.bb && !inp.sup;
 const orFree = f => !['attack', 'hitstun', 'knock', 'down', 'blockstun', 'stunned', 'gbreak', 'ko', 'getup', 'jump'].includes(f.state);
 { const base = golemHit; golemHit = function (f, o, h, hb, hu) {
@@ -257,10 +284,6 @@ if (OR_ON) {
       [s('← ← + K', 'start', K, bb), s('U', 'air', P), s('U', 'chain', P), s('U', 'chain', P), s('K', 'chain', K)], { ax: 405, bx: 525, dummy: { at: 4, inp: { btn: 'lp' } } }],
     ['Sky Shard anti-air into juggle', '天突き石の対空から追撃', '↓ + U catches a jump from below.', '↓＋Uで飛び込みを突き落とす。',
       [s('↓ + U', 'start', P, dn), s('U', 'air', P), s('U', 'chain', P), s('U', 'chain', P), s('K', 'chain', K)], { ax: 405, bx: 535, dummy: { at: 2, inp: { up: true, h: -1 } } }],
-    ['Mix-up: overhead finisher', '二択：落月（中段）', 'U, U, then U: Falling Moons drops overhead. A crouching guard fails.', 'U、UからU：落月は中段。しゃがみガードでは防げない。',
-      [s('U', 'start', P), s('U', 'chain', P), s('U', 'chain', P)], { ax: 405, bx: 525 }],
-    ['Mix-up: low finisher', '二択：地走り石（下段）', 'U, U, then J: Skimming Stones along the floor. A standing guard fails.', 'U、UからJ：地走り石は下段。立ちガードでは防げない。',
-      [s('U', 'start', P), s('U', 'chain', P), s('J', 'chain', J)], { ax: 405, bx: 525 }],
     ['Juggle ender: the Golem Meteor', '追撃締め：ゴーレムメテオ', '↓ + I, U, U, then → → + I on the launched opponent: the Golem Meteor bounces them. K finishes.', '↓＋I、U、Uの後、浮いた相手に→→＋I。ゴーレムメテオでバウンドさせ、Kで締める。',
       [s('↓ + I', 'start', H, dn), s('U', 'air', P), s('U', 'chain', P), s('→ → + I', 'air', H, { ff: true, noChase: true, yMax: 260 }), s('K', 'air', K)], { ax: 400, bx: 520 }],
   ];
@@ -272,3 +295,68 @@ if (OR_ON) {
 }
 /* the low finisher (Skimming Stones after U, U) measured only -10 on a guard; six more frames of recovery put it with the other finishers */
 if (OR_ON) { const base = golemHit; golemHit = function (f, o, h, hb, hu) { const mv = f.state === 'attack' && f.move, res = base.call(this, f, o, h, hb, hu); if (res === 'block' && mv && (mv.strKey || mv.id) === 'aJF') mv.recovery += 6; return res; }; }
+
+/* ---- balance round (1.7.23): core 360, throw 200 in all, body strike while the core is down, U / J cancels ---- */
+const OR_HP = 360, OR_PASS = 0.3, OR_THROW = 200;
+{ const base = newGolem; newGolem = function (f) { const g = base.apply(this, arguments); if (OR_ON) g.hp = g.max = OR_HP; return g; }; }
+// the core takes the blow's real damage (a sequence's own hit row), and 30 % of what it takes passes on to Hohen (unless the blow reaches him too)
+{ const base = golemTakeHits; golemTakeHits = function (f, o) {
+  if (!OR_ON) return base.apply(this, arguments);
+  const g = f.golem, mv = o.state === 'attack' && o.move, H = mv && mv.kHits, row = H && (H.find(q => o.mf > q.su && o.mf <= q.su + (q.ac || 8)) || H[0]), real = row && ((row.h && row.h.dmg) || row.dm);
+  const d0 = mv ? mv.dmg : 0; if (real) mv.dmg = real;
+  const hp0 = g.hp, r = base.apply(this, arguments); if (real) mv.dmg = d0;
+  const lost = hp0 - g.hp; if (lost > 0) f.orPass = { n: Math.round(lost * OR_PASS), serial: o.serial, t: 8 }; // (waits a moment: not added if the same blow reaches him)
+  return r; }; }
+// the core follows Hohen's height while it has no order (drawn and hit there)
+{ const base = golemUpdate; golemUpdate = function (f, o) { const r = base.apply(this, arguments), g = f.golem; if (f.orPass && --f.orPass.t <= 0) { if (!f.ko && game.phase === 'fight') f.hp = Math.max(1, f.hp - f.orPass.n); f.orPass = null; } if (OR_ON && g) g.dy = g.act || g.hold ? g.y : Math.max(g.y, (g.dy || 0) + clamp((f.y || 0) - (g.dy || 0), -14, 14)); return r; }; }
+{ const base = golemBox; golemBox = function (g) { if (!OR_ON) return base.apply(this, arguments); const y = orH(g); return { x0: g.x - 24, x1: g.x + 24, y0: y + 64, y1: y + 122 }; }; }
+// throw = 200 in all: the grab does it, so the blows while they are held and the heave take nothing past 200; a plain U / J on a guard leaves him −4
+{ const base = golemHit; golemHit = function (f, o, h, hb, hu) {
+  if (!OR_ON) return base.apply(this, arguments);
+  const g = f.golem, kind = g.act && g.act.kind, hp0 = o.hp, held = !!g.hold || kind === 'heave', res = base.apply(this, arguments);
+  if (kind === 'hp') f.orPre = hp0;
+  if (held && f.orFloor != null) o.hp = Math.max(o.hp, Math.min(hp0, f.orFloor));
+  const mv = f.state === 'attack' && f.move;
+  if (res === 'block' && mv && (kind === 'lp' || kind === 'lowj') && !mv.inString && !mv.orStep && !mv.chainDepth) mv.recovery += 4;
+  return res; }; }
+{ const base = golemSeize; golemSeize = function (f, o) { const r = base.apply(this, arguments); if (OR_ON) f.orFloor = (f.orPre != null ? f.orPre : o.hp) - OR_THROW; return r; }; }
+// a super starting lets go of them first: a held opponent is never a sure Lv2 / Lv3
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments), m = f && f.move, g = f && f.golem;
+  if (OR_ON && g && g.hold && m && (m.super || /^(alOpus|afCannon)/.test(m.id || ''))) { const o = other(f); golemRelease(f, o, false); o.orHalfUntil = game.frame + 400; g.act = null; g.queue = null; if (!['knock', 'down', 'ko'].includes(o.state)) { setState(o, 'recover'); o.combo = 0; } }
+  // the core is down: U / J are still something — a weak shove of his own
+  if (OR_ON && m && f.key === 'alchemist' && !f.ch.fused && g && g.broken && !g.hidden && (m.gKind === 'lp' || m.gKind === 'lowj') && f.y <= 0) {
+    Object.assign(m, { label: 'Body Strike', gKind: null, gfDone: true, onFrame: null, also: null, chain: null, wind: 'alKnuckleW', pose: 'alKnuckle', poseFn: null, startup: 12, active: 8, recovery: 18, hitbox: [10, 68, 55, 110], dmg: 15, stun: 16, bstun: 10, push: 2, hitFrom: null, f171: null, f171t: null });
+    f.pre = 0; f.lastF171t = null; const d = f.fd; if (d && d.mv === m) { d.su = 13; d.act = 8; d.rec = 18; } }
+  return r; }; }
+{ const base = applyHit; applyHit = function (a, d, h) { if (d && d.orPass && a && d.orPass.serial === a.serial) d.orPass = null; return base.apply(this, arguments); }; }
+HEIGHTS.alchemist['Body Strike'] = 'mid'; if (typeof LABEL_JA !== 'undefined') LABEL_JA['Body Strike'] = '体当たり';
+// a U or J that HITS can be cancelled into Stone Ward (→ → + U) or Comet Lance (→ → + I): the press may come a little early, it waits for the hit
+{ const base = update; update = function (f, o, inp) {
+  if (!OR_ON || !f || f.key !== 'alchemist' || f.ch.fused) return base.apply(this, arguments);
+  const g = f.golem, m = f.state === 'attack' ? f.move : null, plain = m && g && !g.broken && !m.inString && !m.orStep && !m.chainDepth && (m.gKind === 'lp' || m.gKind === 'lowj');
+  if (plain && inp && inp.ff && !inp.sup && (inp.btn === 'lp' || inp.btn === 'hp')) f.orCx = { btn: inp.btn, serial: f.serial, t: 24 };
+  const c = f.orCx;
+  if (c && (!plain || c.serial !== f.serial || --c.t <= 0)) f.orCx = null;
+  else if (c && g.act && g.act.res === 'hit' && (g.act.kind === 'lp' || g.act.kind === 'lowj')) {
+    f.orCx = null; f.orR = null; g.act = null; g.queue = null; g.cd = 0; f.move = null; f.recBuf = null; setState(f, 'stand');
+    arguments[2] = { ...inp, btn: c.btn, ff: true, bb: false, down: false, sup: false }; }
+  return base.apply(this, arguments); }; }
+// a super started out of the grab does half: 200 for the throw plus a full Lv3 was 600 of 1000
+{ const base = applyHit; applyHit = function (a, d, h) {
+  if (OR_ON && a && d && h && a.key === 'alchemist' && d.orHalfUntil > game.frame && ((a.move && a.move.super) || h.superHit)) arguments[2] = { ...h, dmg: (h.dmg || 0) * 0.5 };
+  return base.apply(this, arguments); }; }
+// ---- the supers and the armour are drawn with the orbit stones, not the old walking golem
+const orFlyFrom = (gx, gy, i) => { const an = i / OR_N * Math.PI * 2 + globalT * 0.05; return [gx + Math.cos(an) * 74, GROUND - gy - OR_Y + Math.sin(an) * 53]; };
+{ const base = drawFuseFront; drawFuseFront = function (f) {
+  if (!OR_ON) return base.apply(this, arguments);
+  const c = f.fuse, mf = c.t + FUSE_IN[0], pal = golemPal(f), s = f.ch.scale;
+  ARMOR_PARTS.forEach(([, hgt], i) => { const land = fusePartAt(i); if (mf >= land) return; const [sx, sy] = orFlyFrom(c.gx, c.gy, i), e = clamp((mf - land + 10) / 10, 0, 1), ee = e * e;
+    orStone(lerp(sx, f.x, ee), lerp(sy, GROUND - f.y - hgt * s, ee) - Math.sin(Math.PI * e) * 40, 14 - 5 * ee, mf * 0.15 + i, pal, e > 0); }); }; }
+{ const base = drawOpusFront; drawOpusFront = function (f) {
+  if (!OR_ON) return base.apply(this, arguments);
+  const c = f.opus; if (!c || c.burst || c.t < c.cfg.fly[0]) return; const o = other(f), pal = golemPal(f), e = Math.min(1, (c.t - c.cfg.fly[0]) / (c.cfg.fly[1] - c.cfg.fly[0])), ee = e * e * (3 - 2 * e);
+  for (let i = 0; i < OR_N; i++) { const [sx, sy] = orFlyFrom(c.gx, c.gy, i), an = i / OR_N * Math.PI * 2 + globalT * 0.08 * e, tx = o.x + Math.cos(an) * 46, ty = GROUND - o.y - 20 - (i * 29) % 130;
+    orStone(lerp(sx, tx, ee), lerp(sy, ty, ee) - Math.sin(Math.PI * e) * 70, 14 + (i % 3) * 3, an + i, pal, e >= 1); } }; }
+{ const base = drawAlchemist; drawAlchemist = function (J, C, o) { const r = base.apply(this, arguments);
+  if (OR_ON && !o.tint && !o.flash && o.armor && o.armor !== 'skin' && o.armor > 5) { const pal = GOLEM_PALS[o.alt ? 1 : 0]; ctx.save(); ctx.globalCompositeOperation = 'lighter'; gemGlow([lerp(J.hip[0], J.sh[0], 0.65), lerp(J.hip[1], J.sh[1], 0.65)], pal.core, 8 + Math.sin(globalT * 0.15), globalT); ctx.restore(); }
+  return r; }; }
