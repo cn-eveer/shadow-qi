@@ -34,8 +34,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Geyser<small>Low. 18F · −19 guarded · launches. A ring marks where they stand on the 6th frame; the water bursts up there 18 frames later. Step out of it, or jump.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>High Tide (power-up, 1 bar)<small>A long, unguarded gathering (56F): a hit stops it. For 10 s the stage floods: he swims fast (1.5×) and can swim up and down, his guard meter fills quickly, and all his blows do 1.25× health damage (not more guard-meter damage). Whoever he fights wades: they walk and jump slower and are slow to start an attack. When he attacks from far away he swims in first, at a steady pace, and the blow comes out once he is near. His blows poison: 3 HP every half second while the tide lasts, never the last HP. His dashes run twice as fast during the tide. The tide goes out when it ends.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
-          <tr><td>Grab<small>Cannot be guarded. Rushes in, seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2: Rapids Rake (2 bars)<small>He rushes in and rakes them five times with both claws, the last a whirlpool that knocks them down. 245 damage (the last counts double); 0.7× inside a combo (about 172). Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr><td>Grab<small>Cannot be guarded. Rushes in, seizes and throws: 200 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
+          <tr class="super"><td>Lv2: Rapids Rake (2 bars)<small>He rushes in and rakes them five times with both claws, the last a whirlpool that knocks them down. 280 damage (the last counts double); 0.7× inside a combo (about 196). Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3: Torrent Fury (3 bars)<small>He rushes in and rakes them twelve times, faster and harder with every rake (10 damage rising to 41), then a whirlpool slam knocks them down. About 395 damage (the last counts double); about 275 inside a combo. Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
@@ -51,7 +51,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Ankle Claw 2 / Belly Trip<small>Low. J, J (5F · −6), then K: Belly Trip lands at 60F; −16 guarded in total · knockdown. J, K goes to the trip after one J (trip at 35F, −16 guarded).</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
-      <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots about 30–45). Supers: 395 / 245 alone, about 275 / 172 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
+      <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots about 30–45). Supers: 395 / 280 alone, about 275 / 196 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
       <p class="note"><b>Cancels.</b> U, J, I, K, ↓ + U, ↓ + J, ↓ + I, ↓ + K cancel into any technique or a super on hit; string finishers cancel into a super.</p>
       <p class="note"><b>Juggles.</b> A launch gives a juggle: U, U, K (rake lift, beak peck, shell cannonball); I in a juggle is the Geyser Hop, which lifts again. In the air the claws can go on into the Claw Plunge or the Shell Drop. At most 2 launches and 2 bounces per combo.</p>
       <button class="pill watch" data-watch="kappa">▶ Watch Kappa’s sample combos</button>
@@ -97,8 +97,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>間欠泉<small>下段。18F・ガード−19・打ち上げ。6フレ目に相手の足元に輪が現れ、18フレーム後にそこへ水が噴き上がる。動くかジャンプでかわせる。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>満ち潮（パワーアップ・1ゲージ）<small>56フレームの長い溜め（ガード不可、攻撃を受けると中断）。10秒間ステージが水没する：カッパは速く泳ぎ（1.5倍）、上下にも泳げ、ガードゲージが素早く回復し、全ての攻撃が1.25倍のダメージ（ガードゲージへのダメージは変わらない）。相手は水に足を取られ、歩きもジャンプも遅くなり、攻撃の出も遅くなる。遠くから攻撃すると、まず一定の速さで泳いで近づき、近づいたところで技が出る。攻撃は毒を与える：潮が続く間0.5秒ごとに3ダメージ、HPは1より減らない。潮の間、ダッシュ技は2倍の速さになる。終わると潮が引く。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。最初の1フレームから技の終わりまでアーマー（1発耐える・無敵ではない）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
-          <tr><td>つかみ<small>ガード不能。駆け寄って掴み、投げる：150ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2超必殺技：急流の爪（2ゲージ）<small>駆け寄って両の爪で5連撃、最後は渦潮で倒す。245ダメージ（最後は2倍）、コンボ中は0.7倍（約172）。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
+          <tr><td>つかみ<small>ガード不能。駆け寄って掴み、投げる：200ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
+          <tr class="super"><td>Lv2超必殺技：急流の爪（2ゲージ）<small>駆け寄って両の爪で5連撃、最後は渦潮で倒す。280ダメージ（最後は2倍）、コンボ中は0.7倍（約196）。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv3超必殺技：激流の乱舞（3ゲージ）<small>突進して12回爪で切り裂く。だんだん速く、重くなり（10ダメージから41まで）、最後は渦潮の叩きつけでダウン。約395ダメージ（最後は2倍）、コンボ中は約275。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
@@ -114,7 +114,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>足元爪2／腹足払い<small>下段。J、J（5F・−6）、K：腹足払いは60Fでヒット、全体でガード−16・ダウン。J、KならJ1回のあと足払い（35F・ガード−16）。</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
-      <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具約30〜45）。超必殺技は単発395／245、コンボ中は約275／172。コンボ中の必殺技は0.5倍から0.2倍。体力は1000。</p>
+      <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具約30〜45）。超必殺技は単発395／280、コンボ中は約275／196。コンボ中の必殺技は0.5倍から0.2倍。体力は1000。</p>
       <p class="note"><b>キャンセル。</b> U、J、I、K、↓+U、↓+J、↓+I、↓+Kはヒット時に必殺技か超必殺技へ、連携の締めは超必殺技へキャンセルできる。</p>
       <p class="note"><b>空中追撃。</b> 打ち上げ後はU、U、K（爪の掬い上げ、くちばしつつき、甲羅砲弾）。空中追撃中のIは間欠泉ホップ（再び打ち上げる）。空中では爪から爪の急降下や甲羅落としへつなげられる。打ち上げは2回、バウンドは2回まで。</p>
       <button class="pill watch" data-watch="kappa">▶ カッパのコンボ見本を見る</button>

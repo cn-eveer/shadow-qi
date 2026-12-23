@@ -5,6 +5,7 @@
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.23', date: '2026-12-21', notes: [
+    '全キャラ：投げのダメージを200、レベル2超必殺技のダメージを280にした。',
     'マイル：UとIがパンチに、Jが膝蹴りになった（Iの中段かかと落としは廃止）。',
     'マイル：新連携「スプリントバラージ」10ヒット。U → U, J, I, J, K → → + K, → → + U, U, K。',
     'マイル：最初の6発（U, U, J, I, J, K）はガードされても出せる。7〜10発目は6発目のKがヒットしたときだけつながる。',
