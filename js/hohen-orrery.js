@@ -224,11 +224,11 @@ const pal2 = f => golemPal(f).core;
   if (OR_ON && m && f.key === 'alchemist' && m.id === 'alBedrock') { f.pre = 0; m.startup = 6; m.active = 8; m.recovery = 36; m.hitFrom = null; m.f171 = m.f171t = null; f.lastF171t = null;
     const d = f.fd; if (d && d.mv === m && !d.live && !d.done) { d.su = 7; d.act = 8; d.rec = 36; } }
   return r; }; }
-/* ---- Orrery Route: ten inputs — J, U, J, U, ↓ + J | K, → → + U, U, ↓ + I, → → + I. A Stone Thrust (J) that connects (hit or guarded) arms it.
+/* ---- Orrery Route: ten inputs — J, U, J, U, ↓ + J | K, U, U, ↓ + I, → → + I. A Stone Thrust (J) that connects (hit or guarded) arms it.
    The first five work on guard; the last five only go on while the blows are hitting. Each step plays its whole start-up, active and recovery,
    and the blows are the golem's own (same stones, same boxes). Stopping early leaves him +4 on a hit; on guard he is −10 (−16 from the Saturn Ring on). */
 const OR_STEPS = [['lp', 'lp', {}], ['lowj', 'lk', {}], ['lp2', 'lp', {}], ['skim', 'lk', { down: true }], ['ring', 'hk', {}],
-  ['shield', 'lp', { ff: true }], ['lp', 'lp', {}], ['upper', 'hp', { down: true }], ['tackle', 'hp', { ff: true }]];
+  ['lp2', 'lp', {}], ['lp', 'lp', {}], ['upper', 'hp', { down: true }], ['tackle', 'hp', { ff: true }]];
 const OR_DMG = [32, 32, 36, 36, 49, 46, 43, 55, 101], OR_BUF = 36, OR_PLUS = 4, OR_GMIN = -10, OR_GFIN = -16, OR_STEPREC = 10;
 const orMatch = (inp, s) => inp.btn === s[1] && !!inp.down === !!s[2].down && !!inp.ff === !!s[2].ff && !inp.bb && !inp.sup;
 const orFree = f => !['attack', 'hitstun', 'knock', 'down', 'blockstun', 'stunned', 'gbreak', 'ko', 'getup', 'jump'].includes(f.state);
@@ -285,10 +285,10 @@ function orNext(f, o) { // the next step: the golem's blow, and Hohen's gesture 
 /* ---- the sample combos: one for each way of attacking (they replace the old golem's ten in the lists; armour and CPU routes stay) */
 if (OR_ON) {
   const P = 'lp', H = 'hp', J = 'lk', K = 'hk', s = (key, when, btn, ex) => S(key, when, { btn, ...(ex || {}) }), dn = { down: true }, ff = { ff: true }, bb = { bb: true };
-  const route = [s('J', 'start', J), s('U', 'orRoute', P), s('J', 'orRoute', J), s('U', 'orRoute', P), s('↓ + J', 'orRoute', J, dn), s('K', 'orRoute', K), s('→ → + U', 'orRoute', P, ff), s('U', 'orRoute', P), s('↓ + I', 'orRoute', H, dn), s('→ → + I', 'orRoute', H, ff)];
+  const route = [s('J', 'start', J), s('U', 'orRoute', P), s('J', 'orRoute', J), s('U', 'orRoute', P), s('↓ + J', 'orRoute', J, dn), s('K', 'orRoute', K), s('U', 'orRoute', P), s('U', 'orRoute', P), s('↓ + I', 'orRoute', H, dn), s('→ → + I', 'orRoute', H, ff)];
   const L = [ // [EN name, JA name, EN note, JA note, steps, extra]
-    ['Orrery Route: 10 inputs', '星環連撃：10入力', 'J, U, J, U, ↓ + J work even on guard (−10). K Saturn Ring, → → + U, U, ↓ + I and → → + I only go on while you are hitting.',
-      'J、U、J、U、↓＋Jはガードされても出せる（−10）。K、→→＋U、U、↓＋I、→→＋Iはヒット中だけ続く。', route, { ax: 405, bx: 525, cpu: { min: 90, max: 200 } }],
+    ['Orrery Route: 10 inputs', '星環連撃：10入力', 'J, U, J, U, ↓ + J work even on guard (−10). K, U, U, ↓ + I and → → + I only go on while you are hitting.',
+      'J、U、J、U、↓＋Jはガードされても出せる（−10）。K、U、U、↓＋I、→→＋Iはヒット中だけ続く。', route, { ax: 405, bx: 525, cpu: { min: 90, max: 200 } }],
     ['Spiral launch: three rising stones and the Comet', '螺旋昇り：昇り石三連と彗星', '↓ + I launches. In the air: U, U, U (rising stones), then K (Stone Comet).', '↓＋Iで浮かせ、U、U、U（昇り石）からK（彗星石）。',
       [s('↓ + I', 'start', H, dn), s('U', 'air', P), s('U', 'chain', P), s('U', 'chain', P), s('K', 'chain', K)], { ax: 405, bx: 525, cpu: { min: 60, max: 180 } }],
     ['Clutch: seize, heave, stairs', '環の掴み：放り投げから階段', 'I seizes them (unblockable; J + K breaks it early). I again throws them up, then U, U, U (stone stairs) and K.', 'Iで掴む（ガード不能。J＋Kで早く抜けられる）。もう一度Iで放り投げ、U、U、U（石の階段）、K。',
@@ -302,8 +302,8 @@ if (OR_ON) {
   ];
   L.push(['Grip: stairs into the golem meteor', '掴み：階段からゴーレム落とし', 'I seizes, I throws them up, U, U, U (stone stairs), then → → + I: the golem comes down on them.', 'Iで掴み、Iで放り投げ、U、U、U（石の階段）のあと、→→＋Iでゴーレムを叩き込む。',
       [s('I', 'start', H), s('I', 'start', H), s('U', 'air', P), s('U', 'chain', P), s('U', 'chain', P), s('→ → + I', 'air', H, { ff: true, noChase: true, yMax: 260 })], { ax: 405, bx: 525 }],
-    ['Tornado: stairs and the stone bird', '竜巻：石の階段と石の鳥', '↓ + I lifts them (tornado). U, U, U (stairs), I, then ↓ + U (the stone bird) and K.', '↓＋Iで竜巻に巻き上げ、U、U、U（階段）、I、↓＋U（石の鳥）、K。',
-      [s('↓ + I', 'start', H, dn), s('U', 'air', P), s('U', 'chain', P), s('U', 'chain', P), s('I', 'air', H), s('↓ + U', 'air', P, dn), s('K', 'air', K)], { ax: 405, bx: 525 }]);
+    ['Tornado: stairs and the pillar', '竜巻：石の階段と石柱', '↓ + I lifts them (tornado). U, U, U (stairs), then I (stone pillar).', '↓＋Iで竜巻に巻き上げ、U、U、U（階段）、I（石柱）。',
+      [s('↓ + I', 'start', H, dn), s('U', 'air', P), s('U', 'chain', P), s('U', 'chain', P), s('I', 'air', H)], { ax: 405, bx: 525 }]);
   const list = L.map(([n, ja, note, jnote, steps, ex], i) => { const tail = steps.map(q => q.key).filter((q, k, a) => a.indexOf(q) === k).join(', ');
     return { name: (i + 1) + '. ' + n, tail, note, steps, aMeter: 100, gx: ex.ax + 50, ...ex, ja: { n: (i + 1) + '. ' + ja, tail, note: jnote } }; });
   const fused = ALCHEMIST_DEMOS.filter(d => d.armored);
