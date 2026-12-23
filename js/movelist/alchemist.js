@@ -25,10 +25,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Orbit Counter <small>For: answering an attack. Press it as their attack starts: it catches for only 8 frames, then bursts the ring (60 damage, launches). Lows, shots and throws go through; a miss is 50 frames of open time. Works while the ring is down.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Golem Walk <small>For: pressure. The golem walks forward (up to 320px from Hohen) and, if it reaches them, grabs, lifts and slams: 130 damage, can’t be guarded. Jump it or walk out of range. Hohen can move again after about half a second. The golem breaks after 120 damage.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Golem Counter <small>For: stopping attacks. The golem walks forward with its arms up for 1.5 s; a strike or shot against it is caught and it swings back (90). Low attacks and throws break it.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td colspan="2"><b>After any golem order (→ → + U, I, J, K and ← ← + U): up to two follow-ups, never the same one twice. While a golem is out the stones are in it: Hohen’s attacks are bare-handed (short, no armor), and he has no stone grab, Elbow Drive, Orbit Counter, supers or power-up.</b></td></tr>
-          <tr><td>Shoulder Break <small>The golem charges from where it is (about 150px), knocks down, 60 damage, can be guarded.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Lunge Grab <small>It leaps the last 100px and grabs: 130, can’t be guarded. Jump it.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Quake Stomp <small>It stamps the ground around its feet: a low that launches, 50 damage.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td colspan="2"><b>After any golem order (→ → + U, I, J, K and ← ← + U): press I, J or K: up to two follow-ups, never the same one twice. While a golem is out the stones are in it: Hohen’s attacks are bare-handed (short, no armor), and he has no stone grab, Elbow Drive, Orbit Counter, supers or power-up.</b></td></tr>
+          <tr><td>Shoulder Break <small>The golem charges from where it is (about 150px), knocks down, 60 damage, can be guarded.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Lunge Grab <small>It leaps the last 100px and grabs: 130, can’t be guarded. Jump it.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Quake Stomp <small>It stamps the ground around its feet: a low that launches, 50 damage.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Elbow Drive<span class="tg arm">Armor</span> <small>For: getting close himself. Armored step in with a stone elbow (frame 16). −20 on guard.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td colspan="2"><b>Strings (guarded, the finisher leaves him about 16–18 frames behind)</b></td></tr>
           <tr><td>U, U → Falling Moons <small>Overhead (mid): a crouching guard fails.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>U</kbd></td></tr>
@@ -87,10 +87,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>環の受け <small>用途：相手の打撃への切り返し。相手が攻撃を出し始めた瞬間に押す。受付は8Fだけで、受けると石の輪が弾けて打ち上げる（60ダメージ）。下段・飛び道具・投げは受けられず、空振りは50Fの大きなスキ。輪が落ちている間も使える。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>石人の歩み <small>用途：攻めの圧力。ゴーレムが歩いて前進（博士から約320px）。届けば掴んで持ち上げ叩きつける：130ダメージ、ガード不能。ジャンプか下がって避ける。博士は約0.5秒で動ける。ゴーレムは120ダメージで崩れる。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>石人の返し <small>用途：相手の攻撃を止める。ゴーレムが両腕を構えて1.5秒歩く。打撃や弾を受けると殴り返す（90ダメージ）。下段と投げには崩される。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td colspan="2"><b>ゴーレムの指示（→→＋U・I・J・Kと←←＋U）の後：追撃を2回まで（同じ技は1回）。ゴーレムが出ている間、石はゴーレムに使われる：博士の攻撃は素手（短く、アーマーなし）。石の掴み・岩肘突進・環の受け・超必殺技・パワーアップは使えない。</b></td></tr>
-          <tr><td>肩砕き <small>その場から突進（約150px）、ダウン、60ダメージ、ガード可能。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>飛び掴み <small>最後の100pxを飛んで掴む：130ダメージ、ガード不能。ジャンプで避ける。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>地鳴らし <small>足元を踏み鳴らす下段。打ち上げる、50ダメージ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td colspan="2"><b>ゴーレムの指示（→→＋U・I・J・Kと←←＋U）の後：I・J・Kで追撃を2回まで（同じ技は1回）。ゴーレムが出ている間、石はゴーレムに使われる：博士の攻撃は素手（短く、アーマーなし）。石の掴み・岩肘突進・環の受け・超必殺技・パワーアップは使えない。</b></td></tr>
+          <tr><td>肩砕き <small>その場から突進（約150px）、ダウン、60ダメージ、ガード可能。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>飛び掴み <small>最後の100pxを飛んで掴む：130ダメージ、ガード不能。ジャンプで避ける。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>地鳴らし <small>足元を踏み鳴らす下段。打ち上げる、50ダメージ。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>岩肘突進<span class="tg arm">アーマー</span> <small>用途：博士が自分で近づく。アーマー付きの踏み込み（16F）。ガードで−20。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td colspan="2"><b>連続技（ガードされると締めの後は約16〜18フレーム不利）</b></td></tr>
           <tr><td>U、U → 落月 <small>中段：しゃがみガード不可。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>U</kbd></td></tr>

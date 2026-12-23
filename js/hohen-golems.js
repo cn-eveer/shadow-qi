@@ -111,7 +111,8 @@ function gwTick(f, o) {
   return r; }; }
 { const base = hgSolid; hgSolid = function (f) { const w = hwOwn(f) && f.gw; if (w && (w.ph === 'go' || w.ph === 'grab' || w.ph === 'swing' || w.ph === 'stomp') && w.kind !== 'tackle' && w.t >= 8) return { x: w.x, d: w.d, blow: true }; return base.apply(this, arguments); }; }
 
-/* ---- follow-ups: after any golem order (Walk, Tackle, Counter, the guard, the Collapse) → → + I / J / K. Two per golem, never the same one twice. ---- */
+/* ---- follow-ups: after any golem order (Walk, Tackle, Counter, the guard, the Collapse) plain I / J / K (owner: no → → needed). Two per golem, never the same one twice. ---- */
+const hwPress = inp => !!(inp && HW_FUP[inp.btn] && !inp.down && !inp.bb && !inp.sup && !inp.grab);
 const HW_LUNGE = 100, HW_LUNGE_T = 14, HW_STOMP_AT = 14, HW_STOMP_R = 110, HW_BUF = 40, HW_CHAIN = 2;
 const HW_FUP = { hp: ['charge', 'Order: Shoulder Break'], lk: ['lunge', 'Order: Lunge Grab'], hk: ['stomp', 'Order: Quake Stomp'] };
 Object.assign(LABEL_JA, { 'Order: Shoulder Break': '指示：肩砕き', 'Order: Lunge Grab': '指示：飛び掴み', 'Order: Quake Stomp': '指示：地鳴らし', 'Golem Quake': '石人の地鳴らし' });
@@ -121,11 +122,13 @@ const hwOrderMove = f => f.state === 'attack' && f.move && (f.move.hwKind || f.m
 // where a follow-up could come from now or soon: the golem that is out, the guard, or the Collapse
 function hwSource(f) {
   if (!hwOwn(f)) return null;
-  if (f.gw) return (f.gw.n || 0) < HW_CHAIN && (f.gw.ph !== 'go' || f.gw.t > 10) ? 'gw' : null;
-  if (f.hgW) return f.hgW.age >= 8 ? 'guard' : null;
+  if (f.gw) return (f.gw.n || 0) < HW_CHAIN && (f.gw.ph !== 'go' || f.gw.t > 2) ? 'gw' : null;
+  if (f.hgW) return 'guard';
+  if (f.state === 'attack' && f.move && f.move.id === 'alShield') return 'raise'; // (pressed while he is still calling the wall up: kept)
   const a = f.golem.act; return a && a.kind === 'collapse' && a.t > 4 ? 'fall' : null; }
 function hwReady(f, src) { // can it start this frame?
-  if (src === 'guard') return true;
+  if (src === 'raise') return false;
+  if (src === 'guard') return f.hgW.age >= 8;
   if (src === 'fall') { const a = f.golem.act, A = GOLEM_ACT.collapse; return a.t > A.su + A.ac; } // (after the slam has landed)
   const w = f.gw; return (w.ph === 'go' && w.kind !== 'tackle') || w.ph === 'out'; } // (a tackle and a follow-up finish first)
 function gwFollow(f, o, btn) {
@@ -155,7 +158,7 @@ function gwFollowTick(f, o, w) {
 { const base = update; update = function (f, o, inp) {
   if (HW_ON && f && f.key === 'alchemist' && inp) {
     const src = hwSource(f), used = f.gw && f.gw.used || {};
-    if (src && inp.ff && !inp.sup && HW_FUP[inp.btn] && !used[inp.btn]) { f.hwBuf = { btn: inp.btn, t: HW_BUF }; arguments[2] = inp = { ...inp, btn: null, ff: false }; }
+    if (src && hwPress(inp) && !used[inp.btn]) { f.hwBuf = { btn: inp.btn, t: HW_BUF }; arguments[2] = inp = { ...inp, btn: null, ff: false }; }
     const B = f.hwBuf;
     if (B) { if (!src || (f.gw && f.gw.used && f.gw.used[B.btn])) { if (!f.gw || (f.gw.n || 0) >= HW_CHAIN) f.hwBuf = null; }
       else if (hwReady(f, src) && (hwFree(f) || hwOrderMove(f)) && game.phase === 'fight') { f.hwBuf = null; gwFollow(f, o, B.btn); arguments[2] = inp = { ...inp, btn: null, ff: false }; }
@@ -165,7 +168,7 @@ function gwFollowTick(f, o, w) {
 /* ---- the CPU uses them ---- */
 { const base = hohenPlan; hohenPlan = function (f, o, dist, r) {
   if (((hwWalking(f) && f.gw.t > 30) || (hwOwn(f) && !f.gw && f.hgW && f.hgW.age > 30)) && r < 0.25) { const g = Math.abs(o.x - (f.gw ? f.gw.x : f.x + f.hgW.d * HG_AHEAD));
-    if (g < HW_STOMP_R && r < 0.1) return { btn: 'hk', ff: true }; if (g < 180) return { btn: r < 0.18 ? 'lk' : 'hp', ff: true }; }
+    if (g < HW_STOMP_R && r < 0.1) return { btn: 'hk' }; if (g < 180) return { btn: r < 0.18 ? 'lk' : 'hp' }; }
   if (hwOwn(f) && !f.gw && !f.hgW && !(f.hgCd > 0) && dist > 180 && dist < 340) {
     if (o.state === 'attack' && r < 0.3) return { btn: 'hk', ff: true };
     if (o.state === 'guard' || r < 0.2) return { btn: 'lk', ff: true };
@@ -207,7 +210,7 @@ const HW_STONE_SP = /^(alElbow|alBedrock|alOrbitBurst|alOpus|alOpusMax|alFuse)$/
 { const base = hasArmor; hasArmor = function (f) { return hwBare(f) && haAct(f) && f.state === 'attack' ? false : base.apply(this, arguments); }; }
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) { const id = base.apply(this, arguments); return id && HW_STONE_SP.test(id) && hwBare(f) ? null : id; }; }
 { const base = update; update = function (f, o, inp) { // (no stone-arm grab: a plain I does nothing while the golem is out)
-  if (f && f.key === 'alchemist' && inp && inp.btn === 'hp' && !inp.down && hwBare(f) && !(inp.ff && !inp.sup && hwSource(f) && !(f.gw && f.gw.used && f.gw.used.hp))) arguments[2] = inp = { ...inp, btn: null }; // (a follow-up press is kept)
+  if (f && f.key === 'alchemist' && inp && inp.btn === 'hp' && !inp.down && hwBare(f) && !(hwPress(inp) && hwSource(f) && !(f.gw && f.gw.used && f.gw.used.hp))) arguments[2] = inp = { ...inp, btn: null }; // (a follow-up press is kept)
   return base.apply(this, arguments); }; }
 // a bare blow ends at his own fist or foot
 { const base = orBoxes; orBoxes = function (g, a, A) {
