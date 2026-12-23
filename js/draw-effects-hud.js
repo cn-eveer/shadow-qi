@@ -200,10 +200,10 @@ function drawParts() {
       ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 2.2, p.y - p.vy * 2.2); ctx.stroke();
     } else if (p.type === 'ring') {
       ctx.strokeStyle = `rgba(${p.col},${a})`; ctx.lineWidth = 3 * a + 1;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0, p.r), 0, Math.PI * 2); ctx.stroke(); // (a shrinking ring can pass zero: a negative radius throws and drops the rest of the frame)
     } else if (p.type === 'ering') {
       ctx.strokeStyle = `rgba(${p.col},${a})`; ctx.lineWidth = 3 * a + 1;
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 1.6, p.r * 0.35, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, Math.max(0, p.r) * 1.6, Math.max(0, p.r) * 0.35, 0, 0, Math.PI * 2); ctx.stroke();
     } else if (p.type === 'streak') { // the iai dash line
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
       ctx.strokeStyle = `rgba(200,210,255,${0.35 * a})`; ctx.lineWidth = 16 * a;
