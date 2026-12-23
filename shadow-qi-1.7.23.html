@@ -2208,7 +2208,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Orbit Counter <small>For: answering an attack. Press it as their attack starts: it catches for only 8 frames, then bursts the ring (60 damage, launches). Lows, shots and throws go through; a miss is 50 frames of open time. Works while the ring is down.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Golem Walk <small>For: pressure. The golem walks forward (up to 320px from Hohen) and, if it reaches them, grabs, lifts and slams: 130 damage, can’t be guarded. Jump it or walk out of range. Hohen can move again after about half a second. The golem has no health and cannot be broken; there is no cooldown, and a new golem order replaces the one that is out.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Golem Counter <small>For: stopping attacks. The golem walks forward with its arms up for 1.5 s; a strike or shot against it is caught and it swings back (90). Low attacks and throws break it.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td colspan="2"><b>After any golem order (→ → + U, I, J, K and ← ← + U): press U, I, J or K: up to two follow-ups, never the same one twice. While a golem is out the stones are in it: Hohen’s attacks are bare-handed (short, no armor), and he has no stone grab, Elbow Drive, Orbit Counter, supers or power-up.</b></td></tr>
+          <tr><td colspan="2"><b>After any golem order (→ → + U, I, J, K and ← ← + U): press U, I, J or K before 20 frames have passed since Hohen recovers: up to two follow-ups, never the same one twice. While a golem is out the stones are in it: Hohen’s attacks are bare-handed (short, no armor), and he has no stone grab, Elbow Drive, Orbit Counter, supers or power-up.</b></td></tr>
           <tr><td>Sky Breaker <small>A rising uppercut: catches a jump and launches, 45 damage, can be guarded.</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>Shoulder Break <small>The golem charges from where it is (about 150px), knocks down, 60 damage, can be guarded.</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>Lunge Grab <small>It leaps the last 100px and grabs: 130, can’t be guarded. Jump it.</small></td><td class="keys"><kbd>J</kbd></td></tr>
@@ -2271,7 +2271,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>環の受け <small>用途：相手の打撃への切り返し。相手が攻撃を出し始めた瞬間に押す。受付は8Fだけで、受けると石の輪が弾けて打ち上げる（60ダメージ）。下段・飛び道具・投げは受けられず、空振りは50Fの大きなスキ。輪が落ちている間も使える。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>石人の歩み <small>用途：攻めの圧力。ゴーレムが歩いて前進（博士から約320px）。届けば掴んで持ち上げ叩きつける：130ダメージ、ガード不能。ジャンプか下がって避ける。博士は約0.5秒で動ける。ゴーレムに体力はなく、壊れない。待ち時間もなく、次の指示を出すと入れ替わる。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>石人の返し <small>用途：相手の攻撃を止める。ゴーレムが両腕を構えて1.5秒歩く。打撃や弾を受けると殴り返す（90ダメージ）。下段と投げには崩される。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td colspan="2"><b>ゴーレムの指示（→→＋U・I・J・Kと←←＋U）の後：U・I・J・Kで追撃を2回まで（同じ技は1回）。ゴーレムが出ている間、石はゴーレムに使われる：博士の攻撃は素手（短く、アーマーなし）。石の掴み・岩肘突進・環の受け・超必殺技・パワーアップは使えない。</b></td></tr>
+          <tr><td colspan="2"><b>ゴーレムの指示（→→＋U・I・J・Kと←←＋U）の後：博士の硬直が終わって20フレーム以内にU・I・J・Kで追撃を2回まで（同じ技は1回）。ゴーレムが出ている間、石はゴーレムに使われる：博士の攻撃は素手（短く、アーマーなし）。石の掴み・岩肘突進・環の受け・超必殺技・パワーアップは使えない。</b></td></tr>
           <tr><td>天砕き <small>上へ突き上げるアッパー：ジャンプを落とす、打ち上げ、45ダメージ、ガード可能。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>肩砕き <small>その場から突進（約150px）、ダウン、60ダメージ、ガード可能。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>飛び掴み <small>最後の100pxを飛んで掴む：130ダメージ、ガード不能。ジャンプで避ける。</small></td><td class="keys"><kbd>J</kbd></td></tr>
@@ -28687,7 +28687,7 @@ const hwFree = f => f.y <= 0 && ['stand', 'walk', 'crouch', 'guard', 'recover', 
 const hwOrderMove = f => f.state === 'attack' && f.move && (f.move.hwKind || f.move.gKind === 'collapse' || f.move.id === 'alShield' || f.move.id === 'alFan'); // (an order can be cut straight into the follow-up; his own punches cannot)
 // where a follow-up could come from now or soon: the golem that is out, the guard, or the Collapse
 function hwSource(f) {
-  if (!hwOwn(f)) return null;
+  if (!hwOwn(f) || !(f.hwWin > 0)) return null; // (too late: the window has closed)
   if (f.gw) return (f.gw.n || 0) < HW_CHAIN && (f.gw.ph !== 'go' || f.gw.t > 2) ? 'gw' : null;
   if (f.hgW) return 'guard';
   if (f.state === 'attack' && f.move && f.move.id === 'alShield') return 'raise'; // (pressed while he is still calling the wall up: kept)
@@ -28738,8 +28738,8 @@ function gwFollowTick(f, o, w) {
 
 /* ---- the CPU uses them ---- */
 { const base = hohenPlan; hohenPlan = function (f, o, dist, r) {
-  if (((hwWalking(f) && f.gw.t > 30) || (hwOwn(f) && !f.gw && f.hgW && f.hgW.age > 30)) && o.y > 40 && Math.abs(o.x - (f.gw ? f.gw.x : f.x)) < 140) return { btn: 'lp' };
-  if (((hwWalking(f) && f.gw.t > 30) || (hwOwn(f) && !f.gw && f.hgW && f.hgW.age > 30)) && r < 0.25) { const g = Math.abs(o.x - (f.gw ? f.gw.x : f.x + f.hgW.d * HG_AHEAD));
+  if ((f.hwWin > 0 && ((hwWalking(f) && f.gw.t > 16) || (hwOwn(f) && !f.gw && f.hgW && f.hgW.age > 16))) && o.y > 40 && Math.abs(o.x - (f.gw ? f.gw.x : f.x)) < 140) return { btn: 'lp' };
+  if (f.hwWin > 0 && ((hwWalking(f) && f.gw.t > 16) || (hwOwn(f) && !f.gw && f.hgW && f.hgW.age > 16)) && r < 0.25) { const g = Math.abs(o.x - (f.gw ? f.gw.x : f.x + f.hgW.d * HG_AHEAD));
     if (g < HW_STOMP_R && r < 0.1) return { btn: 'hk' }; if (g < 180) return { btn: r < 0.18 ? 'lk' : 'hp' }; }
   if (hwOwn(f) && !f.gw && !f.hgW && !(f.hgCd > 0) && dist > 180 && dist < 340) {
     if (o.state === 'attack' && r < 0.3) return { btn: 'hk', ff: true };
@@ -28809,6 +28809,14 @@ const HW_ORDERS = new Set(['alShield', 'alFan', 'alGolemTackle', 'alUpStone', 'a
   const g = f && f.key === 'alchemist' && f.golem; if (OR_ON && g && g.broken && !g.hidden && g.brokenT > 1) g.brokenT = 1;
   return base.apply(this, arguments); }; }
 { const base = golemDamage; golemDamage = function (f) { if (OR_ON && f.key === 'alchemist') return; return base.apply(this, arguments); }; }
+
+/* ---- the follow-up window (owner: "it can follow up very late, make sure there's a limit"): while he gives the order or the follow-up, and HW_WIN frames after he recovers ---- */
+const HW_WIN = 20;
+{ const base = update; update = function (f, o, inp) {
+  if (HW_ON && f && f.key === 'alchemist') {
+    if (f.state === 'attack' && f.move && (HW_ORDERS.has(f.move.id) || f.move.id === 'hwFollow')) f.hwWin = HW_WIN + 1;
+    else if (f.hwWin > 0 && (f.state !== 'attack')) f.hwWin--; else if (f.hwWin > 0) f.hwWin = 0; } // (another attack of his own closes it)
+  return base.apply(this, arguments); }; }
 
 </script>
     <script>
@@ -29883,7 +29891,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ホーエン：→→ + Uは石がゴーレムに変わって盾になる。→→ + Iと←← + Uはゴーレムの攻撃（待ち時間なし）。',
       'ホーエン：ゴーレムは通れない壁にもなる（歩きとダッシュを止める。ジャンプで越える）。',
       'ホーエン：ゴーレムが出ている間は素手で戦う（石の鎧や石の技はなし）。',
-      'ホーエン：ゴーレムの技（→→ + U・I・J・K、←← + U）のあと、U／I／J／Kで追撃を2回まで（天砕き・肩砕き・飛び掴み・地鳴らし）。',
+      'ホーエン：ゴーレムの技（→→ + U・I・J・K、←← + U）のあと、すぐにU／I／J／Kで追撃を2回まで（天砕き・肩砕き・飛び掴み・地鳴らし）。',
       'ホーエン：→→ + Jはゴーレムが歩いて掴む、→→ + Iはタックル、→→ + Kは歩いて受けて殴り返す（石の山なり投げと罠の石はなくなった）。',
       'ホーエン：掴みは、叩かずにすぐ投げても相手が浮くように。掴みの手本を短くした。',
       'ホーエン：浮かせた相手への石の階段が、ちゃんと体に届くように。',

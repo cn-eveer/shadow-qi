@@ -119,7 +119,7 @@ const hwFree = f => f.y <= 0 && ['stand', 'walk', 'crouch', 'guard', 'recover', 
 const hwOrderMove = f => f.state === 'attack' && f.move && (f.move.hwKind || f.move.gKind === 'collapse' || f.move.id === 'alShield' || f.move.id === 'alFan'); // (an order can be cut straight into the follow-up; his own punches cannot)
 // where a follow-up could come from now or soon: the golem that is out, the guard, or the Collapse
 function hwSource(f) {
-  if (!hwOwn(f)) return null;
+  if (!hwOwn(f) || !(f.hwWin > 0)) return null; // (too late: the window has closed)
   if (f.gw) return (f.gw.n || 0) < HW_CHAIN && (f.gw.ph !== 'go' || f.gw.t > 2) ? 'gw' : null;
   if (f.hgW) return 'guard';
   if (f.state === 'attack' && f.move && f.move.id === 'alShield') return 'raise'; // (pressed while he is still calling the wall up: kept)
@@ -170,8 +170,8 @@ function gwFollowTick(f, o, w) {
 
 /* ---- the CPU uses them ---- */
 { const base = hohenPlan; hohenPlan = function (f, o, dist, r) {
-  if (((hwWalking(f) && f.gw.t > 30) || (hwOwn(f) && !f.gw && f.hgW && f.hgW.age > 30)) && o.y > 40 && Math.abs(o.x - (f.gw ? f.gw.x : f.x)) < 140) return { btn: 'lp' };
-  if (((hwWalking(f) && f.gw.t > 30) || (hwOwn(f) && !f.gw && f.hgW && f.hgW.age > 30)) && r < 0.25) { const g = Math.abs(o.x - (f.gw ? f.gw.x : f.x + f.hgW.d * HG_AHEAD));
+  if ((f.hwWin > 0 && ((hwWalking(f) && f.gw.t > 16) || (hwOwn(f) && !f.gw && f.hgW && f.hgW.age > 16))) && o.y > 40 && Math.abs(o.x - (f.gw ? f.gw.x : f.x)) < 140) return { btn: 'lp' };
+  if (f.hwWin > 0 && ((hwWalking(f) && f.gw.t > 16) || (hwOwn(f) && !f.gw && f.hgW && f.hgW.age > 16)) && r < 0.25) { const g = Math.abs(o.x - (f.gw ? f.gw.x : f.x + f.hgW.d * HG_AHEAD));
     if (g < HW_STOMP_R && r < 0.1) return { btn: 'hk' }; if (g < 180) return { btn: r < 0.18 ? 'lk' : 'hp' }; }
   if (hwOwn(f) && !f.gw && !f.hgW && !(f.hgCd > 0) && dist > 180 && dist < 340) {
     if (o.state === 'attack' && r < 0.3) return { btn: 'hk', ff: true };
@@ -241,3 +241,11 @@ const HW_ORDERS = new Set(['alShield', 'alFan', 'alGolemTackle', 'alUpStone', 'a
   const g = f && f.key === 'alchemist' && f.golem; if (OR_ON && g && g.broken && !g.hidden && g.brokenT > 1) g.brokenT = 1;
   return base.apply(this, arguments); }; }
 { const base = golemDamage; golemDamage = function (f) { if (OR_ON && f.key === 'alchemist') return; return base.apply(this, arguments); }; }
+
+/* ---- the follow-up window (owner: "it can follow up very late, make sure there's a limit"): while he gives the order or the follow-up, and HW_WIN frames after he recovers ---- */
+const HW_WIN = 20;
+{ const base = update; update = function (f, o, inp) {
+  if (HW_ON && f && f.key === 'alchemist') {
+    if (f.state === 'attack' && f.move && (HW_ORDERS.has(f.move.id) || f.move.id === 'hwFollow')) f.hwWin = HW_WIN + 1;
+    else if (f.hwWin > 0 && (f.state !== 'attack')) f.hwWin--; else if (f.hwWin > 0) f.hwWin = 0; } // (another attack of his own closes it)
+  return base.apply(this, arguments); }; }
