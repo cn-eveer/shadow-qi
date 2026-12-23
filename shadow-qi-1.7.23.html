@@ -2186,10 +2186,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card alchemist" data-tab="alchemist" data-lang="en">
       <h2>HOHEN<span>Golem Doctor</span></h2>
-      <p class="blurb">An alchemist and doctor in a white coat, and Mortar, his golem: a ring of stones orbiting a glowing core at his side. <b>Every golem attack is stones leaving the ring</b> and flying to the spot you see. The core stays just in front of Hohen, so his reach is measured from him. His guard meter is small: seven tenths of Kuro’s.</p>
+      <p class="blurb">An alchemist and doctor in a white coat, and Mortar, his golem: a ring of stones circling Hohen. <b>Every golem attack is stones leaving the ring</b> and flying to the spot you see. The ring goes where he goes, so his reach is measured from him. His guard meter is small: seven tenths of Kuro’s.</p>
       <p class="note"><b>Armor.</b> Elbow Drive has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
-      <p class="note"><b>The core.</b> It no longer blocks the way and never wears out. It is his weak point: it has 360 health, blows that reach it wear it down by their damage (and 30% of that hurts Hohen too), and when it breaks the stones drop and it rebuilds in 3 seconds. While it is down the golem orders do nothing, but U and J still give a weak body shove (15 damage, very short).</p>
-      <p class="note"><b>How to fight him.</b> Hit Hohen: the order is lost and the golem lets go. Break the core when he leaves it in reach. He can’t dash or back dash (except in the golem armour). Held by the stones, press J + K within the first 20 frames to break free. L (or U + I) is the golem’s grab.</p>
+      <p class="note"><b>The ring.</b> It never wears out on its own. It is his weak point: every point of damage Hohen takes wears it down, and after 360 the stones drop and it gathers again in 3 seconds. While it is down the golem orders do nothing, but U and J still give a weak body shove.</p>
+      <p class="note"><b>How to fight him.</b> Hit Hohen: the order is lost and the golem lets go. Keep hitting him to make the ring drop. He can’t dash or back dash (except in the golem armour). Held by the stones, press J + K within the first 20 frames to break free. L (or U + I) is the golem’s grab.</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td colspan="2"><b>Flicks and pokes</b></td></tr>
@@ -2205,7 +2205,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Order: Stone Ward <small>For: getting through shots and pushing in. A slab of stones that stops projectiles and bashes (frame 17, −13).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Order: Comet Lance <small>For: punishing from far (frame 21, reach about 440px, knocks down, 70 damage). −15 on guard. On someone in the air: Golem Meteor, which bounces them.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Order: Collapse <small>For: hitting where they stand or land, at mid range (a circle shows first; frame 26, knocks down, 65 damage). It always closes on the same spot well in front of him, so it MISSES an opponent who is close. Jumping or walking out avoids it.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Orbit Counter <small>For: answering an attack. Press it as their attack starts: it catches for only 8 frames, then bursts the ring (60 damage, launches). Lows, shots and throws go through; a miss is 50 frames of open time. Works with the core broken.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Orbit Counter <small>For: answering an attack. Press it as their attack starts: it catches for only 8 frames, then bursts the ring (60 damage, launches). Lows, shots and throws go through; a miss is 50 frames of open time. Works while the ring is down.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Stone Lob <small>For: a far stun setup; it drops from above and is very slow. Crouch guard fails.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Trap Stone <small>For: controlling the floor. Set ahead; bursts when stepped on or after six seconds.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Elbow Drive<span class="tg arm">Armor</span> <small>For: getting close himself. Armored step in with a stone elbow (frame 15). −20 on guard.</small></td><td class="cmd">← ← + I</td></tr>
@@ -2244,10 +2244,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     </article>
     <article class="card alchemist" data-tab="alchemist" data-lang="ja">
       <h2>ホーエン<span>ゴーレム博士</span></h2>
-      <p class="blurb">白衣の錬金術師で医師。ゴーレム「モルタル」は、光る核のまわりを回る石の輪。<b>ゴーレムの攻撃は、石が輪から飛び出して</b>見えている場所に当たる。核は博士のすぐ前にいるので、間合いは博士から測れる。ガードゲージは小さめ（クロの7/10）。</p>
+      <p class="blurb">白衣の錬金術師で医師。ゴーレム「モルタル」は、博士のまわりを回る石の輪。<b>ゴーレムの攻撃は、石が輪から飛び出して</b>見えている場所に当たる。輪は博士と一緒に動くので、間合いは博士から測れる。ガードゲージは小さめ（クロの7/10）。</p>
       <p class="note"><b>アーマー。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Elbow Driveは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
-      <p class="note"><b>核。</b>相手の行く手をふさがず、時間切れもない。弱点で体力は360。当たった技のダメージだけ削れ、その30%は博士にも入る。壊れると石が落ち、3秒で復活する。壊れている間はゴーレムへの指示が出ないが、UとJは弱い体当たり（ダメージ15・とても短い）になる。</p>
-      <p class="note"><b>ホーエン対策。</b>博士を攻撃すれば命令は取り消され、掴みも離れる。核が届く位置にあれば壊せる。博士はダッシュ・バックダッシュができない（ゴーレムアーマー中を除く）。石に掴まれたら最初の20フレーム以内にJ＋Kで外せる。掴みキー（L、またはU＋I）はゴーレムの掴み。</p>
+      <p class="note"><b>石の輪。</b>時間切れはない。弱点で、博士が受けたダメージの分だけ削れる。合計360で石が落ち、3秒で集まり直す。落ちている間はゴーレムへの指示が出ないが、UとJは弱い体当たりになる。</p>
+      <p class="note"><b>ホーエン対策。</b>博士を攻撃すれば命令は取り消され、掴みも離れる。攻撃を当て続ければ輪を落とせる。博士はダッシュ・バックダッシュができない（ゴーレムアーマー中を除く）。石に掴まれたら最初の20フレーム以内にJ＋Kで外せる。掴みキー（L、またはU＋I）はゴーレムの掴み。</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td colspan="2"><b>石弾きと牽制</b></td></tr>
@@ -2263,7 +2263,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>指示：石の盾環 <small>用途：飛び道具を抜けて攻め込む。石の壁が弾を止めて殴る（17F、ガードで−13）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>指示：彗星槍 <small>用途：遠くからの差し返し（21F、約440px、ダウン、70ダメージ）。ガードで−15。空中の相手にはゴーレムメテオ（バウンド）。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>指示：圧潰 <small>用途：中距離で相手の居場所や着地を狙う（先に円が出る。26F、ダウン、65ダメージ）。落ちる場所は博士の前の決まった位置なので、近くの相手には当たらない。ジャンプか歩きで避けられる。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>環の受け <small>用途：相手の打撃への切り返し。相手が攻撃を出し始めた瞬間に押す。受付は8Fだけで、受けると石の輪が弾けて打ち上げる（60ダメージ）。下段・飛び道具・投げは受けられず、空振りは50Fの大きなスキ。核が壊れていても使える。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>環の受け <small>用途：相手の打撃への切り返し。相手が攻撃を出し始めた瞬間に押す。受付は8Fだけで、受けると石の輪が弾けて打ち上げる（60ダメージ）。下段・飛び道具・投げは受けられず、空振りは50Fの大きなスキ。輪が落ちている間も使える。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>石の山なり投げ <small>用途：遠くから気絶を狙う仕掛け。上から落ち、とても遅い。しゃがみガード不可。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>罠の石 <small>用途：足場の制圧。前に置き、踏むか6秒で爆発。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>岩肘突進<span class="tg arm">アーマー</span> <small>用途：博士が自分で近づく。アーマー付きの踏み込み（15F）。ガードで−20。</small></td><td class="cmd">← ← + I</td></tr>
@@ -24873,10 +24873,10 @@ const SIG = {
     idle: { t: -2, c: 0, hd: 0, tw: 0, pt: 0, a1u: 4, a1l: 6, a2u: 25, a2l: -40, l1u: 4, l1l: 2, l2u: -4, l2l: -2 }, walk: { t: -1, hd: 0, a1u: 4, a1l: 6, a2u: 25, a2l: -40 },
     crouch: { t: 4, hd: 0 }, guard: { t: -2, a1u: 85, a1l: 110, a2u: 80, a2l: 105 }, jump: { t: -2, a1u: 4, a1l: 6, a2u: 20, a2l: 5, l1u: 6, l1l: 2, l2u: -6, l2l: -4 }, dash: { t: 6 },
     atk: { all: { t: -12, c: -10, tw: -6, l1u: -10, l2u: 10 } } },
-  alchemist: { // stooped, hands together in front: he gives orders, the golem fights
-    idle: { t: 22, c: 10, hd: 14, tw: -6, pt: 0, a1u: 55, a1l: 110, a2u: 50, a2l: 105, l1u: 10, l1l: -8, l2u: -12, l2l: -5 }, walk: { t: 24, c: 10, hd: 14, a1u: 55, a1l: 110, a2u: 50, a2l: 105 },
-    crouch: { t: 34, c: 12, hd: 16 }, guard: { t: 20, c: 12, hd: 10, a1u: 100, a1l: 165, a2u: 95, a2l: 160 }, jump: { t: 18, c: 8, hd: 10, a1u: 60, a1l: 110, a2u: 55, a2l: 105 }, dash: { t: 30, c: 10 },
-    atk: { all: { t: 10, c: 8, hd: 10, tw: -8, l1u: -6 } } },
+  alchemist: { // standing straight, hands together in front: he gives orders, the golem fights
+    idle: { t: 1, c: 0, hd: 0, tw: -4, pt: 0, a1u: 45, a1l: 105, a2u: 40, a2l: 100, l1u: 8, l1l: -4, l2u: -10, l2l: -4 }, walk: { t: 4, c: 0, hd: 0, a1u: 45, a1l: 105, a2u: 40, a2l: 100 },
+    crouch: { t: 34, c: 12, hd: 16 }, guard: { t: 3, c: 0, hd: 0, a1u: 100, a1l: 165, a2u: 95, a2l: 160 }, jump: { t: 4, c: 0, hd: 0, a1u: 60, a1l: 110, a2u: 55, a2l: 105 }, dash: { t: 10, c: 0 },
+    atk: { all: { t: -6, c: 0, hd: -4, tw: -4, l1u: -4 } } },
   kagu: { // an iai swordswoman: low, one hand on the hilt, one on the scabbard, the legs split front to back
     idle: { t: 14, c: 0, hd: -4, tw: 24, pt: -22, a1u: 30, a1l: 55, a2u: 8, a2l: 40, l1u: 55, l1l: 28, l2u: -48, l2l: -35 }, walk: { t: 16, hd: -4, tw: 22, a1u: 30, a1l: 55, a2u: 8, a2l: 40 },
     crouch: { t: 16, tw: 22, l1u: 70, l2u: -60 }, guard: { t: 6, tw: 18, a1u: 90, a1l: 130, a2u: 20, a2l: 80, l1u: 48, l2u: -44 }, jump: { t: 6, tw: 18, a1u: 60, a1l: 110, a2u: 20, a2l: 75 }, dash: { t: 18, tw: 22 },
@@ -27866,9 +27866,10 @@ const orStone = (x, y, s, rot, pal, hot) => { ctx.save(); ctx.translate(x, y); c
 const OR_N = 12;
 const orLive = g => { const a = g.act, A = a && GOLEM_ACT[a.kind]; return A && A.reach && !A.leap && g.orbB && g.orbAct === a.id && a.t > A.su && a.t <= A.su + A.ac ? A : null; };
 const orH = g => (g.act ? g.y : g.dy != null ? g.dy : g.y); // the height the core is drawn (and hit) at: it follows Hohen's jump while it has no order
-const orCy = g => GROUND - orH(g) - (g.crouch ? OR_Y - 30 : OR_Y);
+const orCy = g => GROUND - (g.hy != null ? g.hy : orH(g)) - (g.crouch ? OR_Y - 30 : OR_Y);
+const orHx = g => (g.hx != null ? g.hx : g.x); // the ring circles Hohen himself (g.hx / g.hy are set as it is drawn); blows are still measured from g.x
 function orSlot(g, i, wind) { const t = globalT, an = i / OR_N * Math.PI * 2 + t * (0.03 + 0.12 * wind), R = 74 - 30 * wind + (g.hp < g.max * 0.35 ? Math.sin(t * 0.9 + i) * 4 : 0);
-  return [g.x + Math.cos(an) * R - g.facing * 22 * wind, orCy(g) + Math.sin(an) * R * 0.72, 12 + (i % 3) * 3, an + i]; }
+  return [orHx(g) + Math.cos(an) * R - g.facing * 22 * wind, orCy(g) + Math.sin(an) * R * 0.72, 12 + (i % 3) * 3, an + i]; }
 // how far the strike stones are out of the ring: 0 → 1 over the last 4 start-up frames, 1 → 0 over 6 recovery frames
 function orOut(g) { const a = g.act, A = a && GOLEM_ACT[a.kind]; if (!A || !A.reach || A.leap || a.kind === 'collapse') return null;
   if (a.t > A.su - 4 && a.t <= A.su) return { k: (a.t - A.su + 4) / 4.6, B: orBoxes(g, { ...a, t: A.su + 1 }, A) };
@@ -27877,10 +27878,8 @@ function orOut(g) { const a = g.act, A = a && GOLEM_ACT[a.kind]; if (!A || !A.re
 function orDrawRing(f, g) {
   const pal = golemPal(f), a = g.act, A = a && GOLEM_ACT[a.kind], d = g.facing, cy = orCy(g), t = globalT, o = other(f);
   const out = orLive(g) ? null : orOut(g), used = orLive(g) ? Math.min(OR_N - 3, g.orbB.length * (a.kind === 'collapse' ? 7 : 1)) : out ? Math.min(OR_N - 3, out.B.length) : 0;
-  const wind = A && a.t <= A.su ? clamp(a.t / A.su, 0, 1) : 0, near = !a && Math.abs(o.x - g.x) < 110, m = f.state === 'attack' ? f.move : null;
-  ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.beginPath(); ctx.ellipse(g.x, GROUND, 46, 8, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.globalCompositeOperation = 'lighter'; if (near) ctx.globalAlpha = 0.45; gemGlow([g.x, cy], pal.core, near ? 9 : 17 + 5 * wind + 2 * Math.sin(t * 0.12), t); ctx.restore();
-  const win = f.state === 'win' ? clamp((f.st || 0) / 30, 0, 1) : 0, wall = m && m.id === 'alBedrock' ? clamp(f.mf / 7, 0, 1) * clamp((m.startup + m.active + m.recovery - f.mf) / 12, 0, 1) : 0;
+  const wind = A && a.t <= A.su ? clamp(a.t / A.su, 0, 1) : 0, m = f.state === 'attack' ? f.move : null;
+    const win = f.state === 'win' ? clamp((f.st || 0) / 30, 0, 1) : 0, wall = m && m.id === 'alBedrock' ? clamp(f.mf / 7, 0, 1) * clamp((m.startup + m.active + m.recovery - f.mf) / 12, 0, 1) : 0;
   const throwing = m && (m.id === 'alUpStone' || m.id === 'alTrap') && f.mf <= m.startup, elbow = m && m.id === 'alElbow' ? clamp(f.mf / 6, 0, 1) * clamp((m.startup + m.active + 8 - f.mf) / 8, 0, 1) : 0;
   for (let i = used; i < OR_N; i++) { let [x, y, s, rot] = orSlot(g, i, wind);
     if (win) { const an = i / OR_N * Math.PI * 2 + t * 0.02; x = lerp(x, f.x + Math.cos(an) * 62, win); y = lerp(y, GROUND - 205 + Math.sin(an) * 15, win); }
@@ -27899,23 +27898,23 @@ function orDrawBlow(f, g, back) {
   ctx.save(); ctx.lineCap = 'round';
   if (a.kind === 'collapse') { if (!back) { const b = B[0], x = b.cx, y = GROUND - b.cy, r = OR_SHAPE.collapse.r, k = clamp((a.t - GOLEM_ACT.collapse.su) / 4, 0, 1);
       for (let i = 0; i < 9; i++) { const an = i / 9 * Math.PI * 2 + globalT * 0.2, R = r * (0.95 - 0.6 * k); orStone(x + Math.cos(an) * R, y + Math.sin(an) * R, 17, an, pal, true); }
-      ctx.globalCompositeOperation = 'lighter'; gemGlow([x, y], pal.core, 12, globalT); } ctx.restore(); return; }
-  if (back) { ctx.strokeStyle = `rgba(${pal.core},.55)`; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(g.x, cy); for (const b of B) ctx.lineTo(b.cx, GROUND - b.cy); ctx.stroke(); }
+      } ctx.restore(); return; }
+  if (back) { ctx.strokeStyle = `rgba(${pal.core},.55)`; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(orHx(g), cy); for (const b of B) ctx.lineTo(b.cx, GROUND - b.cy); ctx.stroke(); }
   ctx.restore();
   B.forEach((b, i) => { const tip = i === B.length - 1; if (tip === back) return; const r = (b.x1 - b.x0) / 2; orStone(b.cx, GROUND - b.cy, r * (tip ? 1 : 0.78), i * 1.3 + globalT * 0.15 * g.facing, pal, tip); });
 }
 function orDrawPile(g, pal) {
   const k = Math.min(1, (OR_REBUILD - g.brokenT) / 22), rise = Math.max(0, 1 - g.brokenT / 30);
-  for (let i = 0; i < OR_N; i++) { const hx = g.x + (i - OR_N / 2) * 11 + (i % 3) * 5, x = lerp(g.x + Math.cos(i) * 40, hx, k), y = lerp(GROUND - OR_Y, GROUND - 8, k * k); orStone(x, lerp(y, GROUND - OR_Y, rise * rise), 8 + (i % 3) * 2, i * 2 * k, pal, false); }
+  for (let i = 0; i < OR_N; i++) { const hx = orHx(g) + (i - OR_N / 2) * 11 + (i % 3) * 5, x = lerp(orHx(g) + Math.cos(i) * 40, hx, k), y = lerp(GROUND - OR_Y, GROUND - 8, k * k); orStone(x, lerp(y, GROUND - OR_Y, rise * rise), 8 + (i % 3) * 2, i * 2 * k, pal, false); }
   if (g.brokenT > OR_REBUILD) return;
-  const w = 60, x = g.x - w / 2, y = GROUND - 40; ctx.fillStyle = 'rgba(8,8,20,.7)'; ctx.fillRect(x - 2, y - 2, w + 4, 8); ctx.fillStyle = `rgba(${pal.core},1)`; ctx.fillRect(x, y, w * (1 - g.brokenT / OR_REBUILD), 4);
+  const w = 60, x = orHx(g) - w / 2, y = GROUND - 40; ctx.fillStyle = 'rgba(8,8,20,.7)'; ctx.fillRect(x - 2, y - 2, w + 4, 8); ctx.fillStyle = `rgba(${pal.core},1)`; ctx.fillRect(x, y, w * (1 - g.brokenT / OR_REBUILD), 4);
 }
 const orKod = f => f.ko || f.state === 'ko';
 function drawGolemBack(f) { // called before the fighters are drawn (opening.js): the ring, the core and all of a blow but its tip
-  const g = f.golem; if (!OR_ON || !g || g.hidden || g.broken || f.ch.fused) return;
-  if (orKod(f)) { const pal = golemPal(f); for (let i = 0; i < OR_N; i++) orStone(g.x + (i - OR_N / 2) * 11 + (i % 3) * 5, GROUND - 8 - (i % 2) * 7, 8 + (i % 3) * 2, i * 2, pal, false); return; }
+  const g = f.golem; if (!OR_ON || !g) return; g.hx = f.x; g.hy = f.y; if (g.hidden || g.broken || f.ch.fused) return;
+  if (orKod(f)) { const pal = golemPal(f); for (let i = 0; i < OR_N; i++) orStone(f.x + (i - OR_N / 2) * 11 + (i % 3) * 5, GROUND - 8 - (i % 2) * 7, 8 + (i % 3) * 2, i * 2, pal, false); return; }
   orDrawRing(f, g); orDrawBlow(f, g, true);
-  if (g.hp < g.max) { const w = 50, x = g.x - w / 2, y = GROUND - orH(g) - 162; ctx.fillStyle = 'rgba(8,8,20,.7)'; ctx.fillRect(x - 1, y - 1, w + 2, 6); ctx.fillStyle = `rgba(${pal2(f)},1)`; ctx.fillRect(x, y, w * g.hp / g.max, 4); }
+  if (g.hp < g.max) { const w = 50, x = f.x - w / 2, y = GROUND - f.y - 196; ctx.fillStyle = 'rgba(8,8,20,.7)'; ctx.fillRect(x - 1, y - 1, w + 2, 6); ctx.fillStyle = `rgba(${pal2(f)},1)`; ctx.fillRect(x, y, w * g.hp / g.max, 4); }
 }
 const pal2 = f => golemPal(f).core;
 { const base = drawGolem; drawGolem = function (f) {
@@ -28034,19 +28033,16 @@ if (OR_ON) {
 if (OR_ON) { const base = golemHit; golemHit = function (f, o, h, hb, hu) { const mv = f.state === 'attack' && f.move, res = base.call(this, f, o, h, hb, hu); if (res === 'block' && mv && (mv.strKey || mv.id) === 'aJF') mv.recovery += 6; return res; }; }
 
 /* ---- balance round (1.7.23): core 360, throw 200 in all, body strike while the core is down, U / J cancels ---- */
-const OR_HP = 360, OR_PASS = 0.3, OR_THROW = 200;
+const OR_HP = 360, OR_THROW = 200;
 { const base = newGolem; newGolem = function (f) { const g = base.apply(this, arguments); if (OR_ON) g.hp = g.max = OR_HP; return g; }; }
-// the core takes the blow's real damage (a sequence's own hit row), and 30 % of what it takes passes on to Hohen (unless the blow reaches him too)
-{ const base = golemTakeHits; golemTakeHits = function (f, o) {
-  if (!OR_ON) return base.apply(this, arguments);
-  const g = f.golem, mv = o.state === 'attack' && o.move, H = mv && mv.kHits, row = H && (H.find(q => o.mf > q.su && o.mf <= q.su + (q.ac || 8)) || H[0]), real = row && ((row.h && row.h.dmg) || row.dm);
-  const d0 = mv ? mv.dmg : 0; if (real) mv.dmg = real;
-  const hp0 = g.hp, r = base.apply(this, arguments); if (real) mv.dmg = d0;
-  const lost = hp0 - g.hp; if (lost > 0) f.orPass = { n: Math.round(lost * OR_PASS), serial: o.serial, t: 8 }; // (waits a moment: not added if the same blow reaches him)
-  return r; }; }
 // the core follows Hohen's height while it has no order (drawn and hit there)
-{ const base = golemUpdate; golemUpdate = function (f, o) { const r = base.apply(this, arguments), g = f.golem; if (f.orPass && --f.orPass.t <= 0) { if (!f.ko && game.phase === 'fight') f.hp = Math.max(1, f.hp - f.orPass.n); f.orPass = null; } if (OR_ON && g) g.dy = g.act || g.hold ? g.y : Math.max(g.y, (g.dy || 0) + clamp((f.y || 0) - (g.dy || 0), -14, 14)); return r; }; }
-{ const base = golemBox; golemBox = function (g) { if (!OR_ON) return base.apply(this, arguments); const y = orH(g); return { x0: g.x - 24, x1: g.x + 24, y0: y + 64, y1: y + 122 }; }; }
+{ const base = golemUpdate; golemUpdate = function (f, o) { const r = base.apply(this, arguments), g = f.golem; if (OR_ON && g) g.dy = g.act || g.hold ? g.y : Math.max(g.y, (g.dy || 0) + clamp((f.y || 0) - (g.dy || 0), -14, 14)); return r; }; }
+// there is no orb to hit: the ring is worn down by the damage Hohen takes (360 in all), and drops for 3 s
+{ const base = golemBox; golemBox = function (g) { return OR_ON ? { x0: -9999, x1: -9998, y0: 0, y1: 1 } : base.apply(this, arguments); }; }
+{ const base = applyHit; applyHit = function (a, d, h) {
+  const g = OR_ON && d && d.key === 'alchemist' && !d.ch.fused && d.golem, hp0 = d && d.hp, r = base.apply(this, arguments);
+  if (g && !g.broken && !g.hidden && d.hp < hp0) { g.hp -= hp0 - d.hp; if (g.hp <= 0) golemBreak(d); }
+  return r; }; }
 // throw = 200 in all: the grab does it, so the blows while they are held and the heave take nothing past 200; a plain U / J on a guard leaves him −4
 { const base = golemHit; golemHit = function (f, o, h, hb, hu) {
   if (!OR_ON) return base.apply(this, arguments);
@@ -28065,7 +28061,6 @@ const OR_HP = 360, OR_PASS = 0.3, OR_THROW = 200;
     Object.assign(m, { label: 'Body Strike', gKind: null, gfDone: true, onFrame: null, also: null, chain: null, wind: 'alKnuckleW', pose: 'alKnuckle', poseFn: null, startup: 12, active: 8, recovery: 18, hitbox: [10, 68, 55, 110], dmg: 15, stun: 16, bstun: 10, push: 2, hitFrom: null, f171: null, f171t: null });
     f.pre = 0; f.lastF171t = null; const d = f.fd; if (d && d.mv === m) { d.su = 13; d.act = 8; d.rec = 18; } }
   return r; }; }
-{ const base = applyHit; applyHit = function (a, d, h) { if (d && d.orPass && a && d.orPass.serial === a.serial) d.orPass = null; return base.apply(this, arguments); }; }
 HEIGHTS.alchemist['Body Strike'] = 'mid'; if (typeof LABEL_JA !== 'undefined') LABEL_JA['Body Strike'] = '体当たり';
 // a U or J that HITS can be cancelled into Stone Ward (→ → + U) or Comet Lance (→ → + I): the press may come a little early, it waits for the hit
 { const base = update; update = function (f, o, inp) {
@@ -28097,6 +28092,16 @@ const orFlyFrom = (gx, gy, i) => { const an = i / OR_N * Math.PI * 2 + globalT *
 { const base = drawAlchemist; drawAlchemist = function (J, C, o) { const r = base.apply(this, arguments);
   if (OR_ON && !o.tint && !o.flash && o.armor && o.armor !== 'skin' && o.armor > 5) { const pal = GOLEM_PALS[o.alt ? 1 : 0]; ctx.save(); ctx.globalCompositeOperation = 'lighter'; gemGlow([lerp(J.hip[0], J.sh[0], 0.65), lerp(J.hip[1], J.sh[1], 0.65)], pal.core, 8 + Math.sin(globalT * 0.15), globalT); ctx.restore(); }
   return r; }; }
+// he stands straight (owner): on his feet the drawn torso never leans more than a few degrees, attacking too (crouching keeps
+// its own). Done at the last step, in drawBody, because the attack styling layers add their lean after sigDisplayPose.
+let orUpright = false;
+{ const base = drawFighter; drawFighter = function (f) {
+  orUpright = OR_ON && f && f.key === 'alchemist' && !!f.ch && !f.ch.fused && f.y <= 0 && ['stand', 'walk', 'guard', 'blockstun', 'attack', 'land'].includes(f.state)
+    && !(f.state === 'attack' && f.move && f.move.crouch) && !(f.inp && f.inp.down);
+  try { return base.apply(this, arguments); } finally { orUpright = false; } }; }
+{ const base = drawBody; drawBody = function (key, pose) {
+  if (orUpright && pose && key === 'alchemist') arguments[1] = { ...pose, t: clamp(pose.t || 0, -5, 5), c: 0, hd: clamp(pose.hd || 0, -4, 4) };
+  return base.apply(this, arguments); }; }
 
 </script>
     <script>
@@ -29163,7 +29168,7 @@ class OpDemoCtrl {
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.23', date: '2026-12-21', notes: [
-    'ホーエン：ゴーレムが「核のまわりを回る石の輪」になり、石が飛んで攻撃する。いつもそばにいる（壊されても3秒で復活）。',
+    'ホーエン：ゴーレムが「博士のまわりを回る石の輪」になり、石が飛んで攻撃する（落とされても3秒で戻る）。立ち姿もまっすぐに。',
     'ホーエン：技の役割を整理して、新しい連続技と10入力の「星環連撃」、サンプル9本を追加した。（←→の必殺技はなくなった）',
     '投げのダメージを200、レベル2超必殺技を280にした。',
     'マイル：新しい10ヒット連携「スプリントバラージ」。',

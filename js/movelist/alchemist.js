@@ -3,10 +3,10 @@
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card alchemist" data-tab="alchemist" data-lang="en">
       <h2>HOHEN<span>Golem Doctor</span></h2>
-      <p class="blurb">An alchemist and doctor in a white coat, and Mortar, his golem: a ring of stones orbiting a glowing core at his side. <b>Every golem attack is stones leaving the ring</b> and flying to the spot you see. The core stays just in front of Hohen, so his reach is measured from him. His guard meter is small: seven tenths of Kuro’s.</p>
+      <p class="blurb">An alchemist and doctor in a white coat, and Mortar, his golem: a ring of stones circling Hohen. <b>Every golem attack is stones leaving the ring</b> and flying to the spot you see. The ring goes where he goes, so his reach is measured from him. His guard meter is small: seven tenths of Kuro’s.</p>
       <p class="note"><b>Armor.</b> Elbow Drive has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
-      <p class="note"><b>The core.</b> It no longer blocks the way and never wears out. It is his weak point: it has 360 health, blows that reach it wear it down by their damage (and 30% of that hurts Hohen too), and when it breaks the stones drop and it rebuilds in 3 seconds. While it is down the golem orders do nothing, but U and J still give a weak body shove (15 damage, very short).</p>
-      <p class="note"><b>How to fight him.</b> Hit Hohen: the order is lost and the golem lets go. Break the core when he leaves it in reach. He can’t dash or back dash (except in the golem armour). Held by the stones, press J + K within the first 20 frames to break free. L (or U + I) is the golem’s grab.</p>
+      <p class="note"><b>The ring.</b> It never wears out on its own. It is his weak point: every point of damage Hohen takes wears it down, and after 360 the stones drop and it gathers again in 3 seconds. While it is down the golem orders do nothing, but U and J still give a weak body shove.</p>
+      <p class="note"><b>How to fight him.</b> Hit Hohen: the order is lost and the golem lets go. Keep hitting him to make the ring drop. He can’t dash or back dash (except in the golem armour). Held by the stones, press J + K within the first 20 frames to break free. L (or U + I) is the golem’s grab.</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td colspan="2"><b>Flicks and pokes</b></td></tr>
@@ -22,7 +22,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Order: Stone Ward <small>For: getting through shots and pushing in. A slab of stones that stops projectiles and bashes (frame 17, −13).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Order: Comet Lance <small>For: punishing from far (frame 21, reach about 440px, knocks down, 70 damage). −15 on guard. On someone in the air: Golem Meteor, which bounces them.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Order: Collapse <small>For: hitting where they stand or land, at mid range (a circle shows first; frame 26, knocks down, 65 damage). It always closes on the same spot well in front of him, so it MISSES an opponent who is close. Jumping or walking out avoids it.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Orbit Counter <small>For: answering an attack. Press it as their attack starts: it catches for only 8 frames, then bursts the ring (60 damage, launches). Lows, shots and throws go through; a miss is 50 frames of open time. Works with the core broken.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Orbit Counter <small>For: answering an attack. Press it as their attack starts: it catches for only 8 frames, then bursts the ring (60 damage, launches). Lows, shots and throws go through; a miss is 50 frames of open time. Works while the ring is down.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Stone Lob <small>For: a far stun setup; it drops from above and is very slow. Crouch guard fails.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Trap Stone <small>For: controlling the floor. Set ahead; bursts when stepped on or after six seconds.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Elbow Drive<span class="tg arm">Armor</span> <small>For: getting close himself. Armored step in with a stone elbow (frame 15). −20 on guard.</small></td><td class="cmd">← ← + I</td></tr>
@@ -61,10 +61,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     </article>
     <article class="card alchemist" data-tab="alchemist" data-lang="ja">
       <h2>ホーエン<span>ゴーレム博士</span></h2>
-      <p class="blurb">白衣の錬金術師で医師。ゴーレム「モルタル」は、光る核のまわりを回る石の輪。<b>ゴーレムの攻撃は、石が輪から飛び出して</b>見えている場所に当たる。核は博士のすぐ前にいるので、間合いは博士から測れる。ガードゲージは小さめ（クロの7/10）。</p>
+      <p class="blurb">白衣の錬金術師で医師。ゴーレム「モルタル」は、博士のまわりを回る石の輪。<b>ゴーレムの攻撃は、石が輪から飛び出して</b>見えている場所に当たる。輪は博士と一緒に動くので、間合いは博士から測れる。ガードゲージは小さめ（クロの7/10）。</p>
       <p class="note"><b>アーマー。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Elbow Driveは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
-      <p class="note"><b>核。</b>相手の行く手をふさがず、時間切れもない。弱点で体力は360。当たった技のダメージだけ削れ、その30%は博士にも入る。壊れると石が落ち、3秒で復活する。壊れている間はゴーレムへの指示が出ないが、UとJは弱い体当たり（ダメージ15・とても短い）になる。</p>
-      <p class="note"><b>ホーエン対策。</b>博士を攻撃すれば命令は取り消され、掴みも離れる。核が届く位置にあれば壊せる。博士はダッシュ・バックダッシュができない（ゴーレムアーマー中を除く）。石に掴まれたら最初の20フレーム以内にJ＋Kで外せる。掴みキー（L、またはU＋I）はゴーレムの掴み。</p>
+      <p class="note"><b>石の輪。</b>時間切れはない。弱点で、博士が受けたダメージの分だけ削れる。合計360で石が落ち、3秒で集まり直す。落ちている間はゴーレムへの指示が出ないが、UとJは弱い体当たりになる。</p>
+      <p class="note"><b>ホーエン対策。</b>博士を攻撃すれば命令は取り消され、掴みも離れる。攻撃を当て続ければ輪を落とせる。博士はダッシュ・バックダッシュができない（ゴーレムアーマー中を除く）。石に掴まれたら最初の20フレーム以内にJ＋Kで外せる。掴みキー（L、またはU＋I）はゴーレムの掴み。</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td colspan="2"><b>石弾きと牽制</b></td></tr>
@@ -80,7 +80,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>指示：石の盾環 <small>用途：飛び道具を抜けて攻め込む。石の壁が弾を止めて殴る（17F、ガードで−13）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>指示：彗星槍 <small>用途：遠くからの差し返し（21F、約440px、ダウン、70ダメージ）。ガードで−15。空中の相手にはゴーレムメテオ（バウンド）。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>指示：圧潰 <small>用途：中距離で相手の居場所や着地を狙う（先に円が出る。26F、ダウン、65ダメージ）。落ちる場所は博士の前の決まった位置なので、近くの相手には当たらない。ジャンプか歩きで避けられる。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>環の受け <small>用途：相手の打撃への切り返し。相手が攻撃を出し始めた瞬間に押す。受付は8Fだけで、受けると石の輪が弾けて打ち上げる（60ダメージ）。下段・飛び道具・投げは受けられず、空振りは50Fの大きなスキ。核が壊れていても使える。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>環の受け <small>用途：相手の打撃への切り返し。相手が攻撃を出し始めた瞬間に押す。受付は8Fだけで、受けると石の輪が弾けて打ち上げる（60ダメージ）。下段・飛び道具・投げは受けられず、空振りは50Fの大きなスキ。輪が落ちている間も使える。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>石の山なり投げ <small>用途：遠くから気絶を狙う仕掛け。上から落ち、とても遅い。しゃがみガード不可。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>罠の石 <small>用途：足場の制圧。前に置き、踏むか6秒で爆発。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>岩肘突進<span class="tg arm">アーマー</span> <small>用途：博士が自分で近づく。アーマー付きの踏み込み（15F）。ガードで−20。</small></td><td class="cmd">← ← + I</td></tr>

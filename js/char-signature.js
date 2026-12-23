@@ -41,10 +41,10 @@ const SIG = {
     idle: { t: -2, c: 0, hd: 0, tw: 0, pt: 0, a1u: 4, a1l: 6, a2u: 25, a2l: -40, l1u: 4, l1l: 2, l2u: -4, l2l: -2 }, walk: { t: -1, hd: 0, a1u: 4, a1l: 6, a2u: 25, a2l: -40 },
     crouch: { t: 4, hd: 0 }, guard: { t: -2, a1u: 85, a1l: 110, a2u: 80, a2l: 105 }, jump: { t: -2, a1u: 4, a1l: 6, a2u: 20, a2l: 5, l1u: 6, l1l: 2, l2u: -6, l2l: -4 }, dash: { t: 6 },
     atk: { all: { t: -12, c: -10, tw: -6, l1u: -10, l2u: 10 } } },
-  alchemist: { // stooped, hands together in front: he gives orders, the golem fights
-    idle: { t: 22, c: 10, hd: 14, tw: -6, pt: 0, a1u: 55, a1l: 110, a2u: 50, a2l: 105, l1u: 10, l1l: -8, l2u: -12, l2l: -5 }, walk: { t: 24, c: 10, hd: 14, a1u: 55, a1l: 110, a2u: 50, a2l: 105 },
-    crouch: { t: 34, c: 12, hd: 16 }, guard: { t: 20, c: 12, hd: 10, a1u: 100, a1l: 165, a2u: 95, a2l: 160 }, jump: { t: 18, c: 8, hd: 10, a1u: 60, a1l: 110, a2u: 55, a2l: 105 }, dash: { t: 30, c: 10 },
-    atk: { all: { t: 10, c: 8, hd: 10, tw: -8, l1u: -6 } } },
+  alchemist: { // standing straight, hands together in front: he gives orders, the golem fights
+    idle: { t: 1, c: 0, hd: 0, tw: -4, pt: 0, a1u: 45, a1l: 105, a2u: 40, a2l: 100, l1u: 8, l1l: -4, l2u: -10, l2l: -4 }, walk: { t: 4, c: 0, hd: 0, a1u: 45, a1l: 105, a2u: 40, a2l: 100 },
+    crouch: { t: 34, c: 12, hd: 16 }, guard: { t: 3, c: 0, hd: 0, a1u: 100, a1l: 165, a2u: 95, a2l: 160 }, jump: { t: 4, c: 0, hd: 0, a1u: 60, a1l: 110, a2u: 55, a2l: 105 }, dash: { t: 10, c: 0 },
+    atk: { all: { t: -6, c: 0, hd: -4, tw: -4, l1u: -4 } } },
   kagu: { // an iai swordswoman: low, one hand on the hilt, one on the scabbard, the legs split front to back
     idle: { t: 14, c: 0, hd: -4, tw: 24, pt: -22, a1u: 30, a1l: 55, a2u: 8, a2l: 40, l1u: 55, l1l: 28, l2u: -48, l2l: -35 }, walk: { t: 16, hd: -4, tw: 22, a1u: 30, a1l: 55, a2u: 8, a2l: 40 },
     crouch: { t: 16, tw: 22, l1u: 70, l2u: -60 }, guard: { t: 6, tw: 18, a1u: 90, a1l: 130, a2u: 20, a2l: 80, l1u: 48, l2u: -44 }, jump: { t: 6, tw: 18, a1u: 60, a1l: 110, a2u: 20, a2l: 75 }, dash: { t: 18, tw: 22 },
