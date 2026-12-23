@@ -62,7 +62,19 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>· Pillar Spike <small>He stays planted and a spike of rock shoots up just in front of him: it catches jumps and launches.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>· Great Core Cannon <small>Lv3 super (3 bars, in the armour): a thick white-gold beam out of his belly, charged longer. Can be guarded.</small></td><td class="cmd">→ → + U + J</td></tr>
         </tbody>
-      </table></div>
+      </table>
+      <table>
+        <tr><th>Move (start / active / recovery)</th><th>Command</th></tr>
+        <tr><td>Shard Fan <small>Three forward shards. Guard −8. 16/15/15・46</small></td><td>(in air) → → + U</td></tr>
+        <tr><td>Stair Dive <small>Rides stone steps down; ground bounce. Guard −14. 16/18/18・60</small></td><td>(in air) → → + J</td></tr>
+        <tr><td>Ring Wheel <small>4-hit stone wheel, armoured (one blow; lows and throws beat it). Guard −12. 18/20/16・68</small></td><td>(in air) → → + K</td></tr>
+        <tr><td>Anvil Drop <small>Overhead, big bounce. Guard −16. 20/16/22・81</small></td><td>(in air) ← ← + I</td></tr>
+        <tr><td>Back Geyser <small>Blasts stones down and hops back. Guard −10. 16/15/18・50</small></td><td>(in air) ← ← + J</td></tr>
+        <tr><td>Sky Grip <small>Catches only someone in the air (can’t be guarded) and throws them down; bounce. 18/15/22・109</small></td><td>(in air) ← ← + K</td></tr>
+        <tr><td>Stone Crane <small>Anti-air: armoured against jump attacks, launches. Guard −18. 16/18/24・75</small></td><td>← ← + J</td></tr>
+        <tr><td colspan="2"><small>Not available while a golem is standing.</small></td></tr>
+      </table>
+      </div>
     </article>
     <article class="card alchemist" data-tab="alchemist" data-lang="ja">
       <h2>ホーエン<span>ゴーレム博士</span></h2>
@@ -125,6 +137,18 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>・ピラースパイク <small>その場から動かず、目の前に岩の棘が突き上がる。ジャンプを落とし、浮かせる。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>・大コアキャノン <small>Lv3超必殺技（3ゲージ・アーマー中）：腹から出る太い白金のビーム。溜めが長く、ガード可能。</small></td><td class="cmd">→ → + U + J</td></tr>
         </tbody>
-      </table></div>
+      </table>
+      <table>
+        <tr><th>技（発生/持続/硬直）</th><th>コマンド</th></tr>
+        <tr><td>石片扇 <small>前に石片を扇状に3連。ガード−8。 16/15/15・46</small></td><td>（空中）→ → + U</td></tr>
+        <tr><td>石段落とし <small>石段に乗って降下、地面バウンド。ガード−14。 16/18/18・60</small></td><td>（空中）→ → + J</td></tr>
+        <tr><td>環の車輪 <small>4ヒットの石の車輪。アーマー1発（下段と投げには負ける）。ガード−12。 18/20/16・68</small></td><td>（空中）→ → + K</td></tr>
+        <tr><td>金床落とし <small>中段。大バウンド。ガード−16。 20/16/22・81</small></td><td>（空中）← ← + I</td></tr>
+        <tr><td>後ろ噴石 <small>下に石を噴いて後ろへ逃げる。ガード−10。 16/15/18・50</small></td><td>（空中）← ← + J</td></tr>
+        <tr><td>天掴み <small>空中の相手だけを掴んで叩き落とす（ガード不能）。バウンド。 18/15/22・109</small></td><td>（空中）← ← + K</td></tr>
+        <tr><td>石の鶴首 <small>対空。飛び込み攻撃にアーマー、打ち上げる。ガード−18。 16/18/24・75</small></td><td>← ← + J</td></tr>
+        <tr><td colspan="2"><small>ゴーレムが出ている間は使えない。</small></td></tr>
+      </table>
+      </div>
     </article>
 `);
