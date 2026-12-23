@@ -137,7 +137,7 @@ function hgBlock(f, o) {
 
 /* ---- drawing: armour on his body (all but the helmet: a face is never covered), a stone gauntlet / boot along the hit boxes, the golem as a guard ---- */
 let haNow = 0, haCam = null, haJoints = null;
-const haRamp = f => { const a = haAct(f); if (!a || f.state !== 'attack') return 0; const A = GOLEM_ACT[a.kind]; return clamp(a.t / Math.max(2, A.su * 0.7), 0, 1) * clamp(1 - (a.t - A.su - A.ac - 2) / Math.max(6, A.rec), 0, 1); };
+const haRamp = f => { if (typeof hwArmed === 'function' && hwArmed(f)) return 1; const a = haAct(f); if (!a || f.state !== 'attack') return 0; const A = GOLEM_ACT[a.kind]; return clamp(a.t / Math.max(2, A.su * 0.7), 0, 1) * clamp(1 - (a.t - A.su - A.ac - 2) / Math.max(6, A.rec), 0, 1); };
 { const base = drawFighter; drawFighter = function (f) {
   const k = haOwn(f) ? haRamp(f) : 0; haNow = k > 0.05 ? Math.min(ARMOR_PARTS.length - 1, Math.ceil(k * ARMOR_PARTS.length)) : 0; haCam = haNow ? ctx.getTransform() : null; haJoints = haNow ? f : null;
   try { return base.apply(this, arguments); } finally { haNow = 0; haCam = null; haJoints = null; } }; }

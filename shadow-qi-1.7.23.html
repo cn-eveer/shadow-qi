@@ -2208,6 +2208,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Orbit Counter <small>For: answering an attack. Press it as their attack starts: it catches for only 8 frames, then bursts the ring (60 damage, launches). Lows, shots and throws go through; a miss is 50 frames of open time. Works while the ring is down.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Golem Walk <small>For: pressure. The golem walks forward (up to 320px from Hohen) and, if it reaches them, grabs, lifts and slams: 130 damage, can’t be guarded. Jump it or walk out of range. Hohen can move again after about half a second. The golem breaks after 120 damage.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Golem Counter <small>For: stopping attacks. The golem walks forward with its arms up for 1.5 s; a strike or shot against it is caught and it swings back (90). Low attacks and throws break it.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td colspan="2"><b>While a golem walks (Walk or Counter): one follow-up. Hohen also wears armor that soaks one hit per walk (guard meter); lows, overheads and throws beat it.</b></td></tr>
+          <tr><td>Shoulder Break <small>The golem charges from where it is (about 150px), knocks down, 60 damage, can be guarded.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Lunge Grab <small>It leaps the last 100px and grabs: 130, can’t be guarded. Jump it.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Quake Stomp <small>It stamps the ground around its feet: a low that launches, 50 damage.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Elbow Drive<span class="tg arm">Armor</span> <small>For: getting close himself. Armored step in with a stone elbow (frame 16). −20 on guard.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td colspan="2"><b>Strings (guarded, the finisher leaves him about 16–18 frames behind)</b></td></tr>
           <tr><td>U, U → Falling Moons <small>Overhead (mid): a crouching guard fails.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>U</kbd></td></tr>
@@ -2266,6 +2270,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>環の受け <small>用途：相手の打撃への切り返し。相手が攻撃を出し始めた瞬間に押す。受付は8Fだけで、受けると石の輪が弾けて打ち上げる（60ダメージ）。下段・飛び道具・投げは受けられず、空振りは50Fの大きなスキ。輪が落ちている間も使える。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>石人の歩み <small>用途：攻めの圧力。ゴーレムが歩いて前進（博士から約320px）。届けば掴んで持ち上げ叩きつける：130ダメージ、ガード不能。ジャンプか下がって避ける。博士は約0.5秒で動ける。ゴーレムは120ダメージで崩れる。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>石人の返し <small>用途：相手の攻撃を止める。ゴーレムが両腕を構えて1.5秒歩く。打撃や弾を受けると殴り返す（90ダメージ）。下段と投げには崩される。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td colspan="2"><b>ゴーレムが歩いている間（歩み・返し）：追撃を1回。博士は歩き1回につき1発だけ耐えるアーマー（ガードゲージを消費）。下段・中段・投げには破られる。</b></td></tr>
+          <tr><td>肩砕き <small>その場から突進（約150px）、ダウン、60ダメージ、ガード可能。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>飛び掴み <small>最後の100pxを飛んで掴む：130ダメージ、ガード不能。ジャンプで避ける。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>地鳴らし <small>足元を踏み鳴らす下段。打ち上げる、50ダメージ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>岩肘突進<span class="tg arm">アーマー</span> <small>用途：博士が自分で近づく。アーマー付きの踏み込み（16F）。ガードで−20。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td colspan="2"><b>連続技（ガードされると締めの後は約16〜18フレーム不利）</b></td></tr>
           <tr><td>U、U → 落月 <small>中段：しゃがみガード不可。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>U</kbd></td></tr>
@@ -28510,7 +28518,7 @@ function hgBlock(f, o) {
 
 /* ---- drawing: armour on his body (all but the helmet: a face is never covered), a stone gauntlet / boot along the hit boxes, the golem as a guard ---- */
 let haNow = 0, haCam = null, haJoints = null;
-const haRamp = f => { const a = haAct(f); if (!a || f.state !== 'attack') return 0; const A = GOLEM_ACT[a.kind]; return clamp(a.t / Math.max(2, A.su * 0.7), 0, 1) * clamp(1 - (a.t - A.su - A.ac - 2) / Math.max(6, A.rec), 0, 1); };
+const haRamp = f => { if (typeof hwArmed === 'function' && hwArmed(f)) return 1; const a = haAct(f); if (!a || f.state !== 'attack') return 0; const A = GOLEM_ACT[a.kind]; return clamp(a.t / Math.max(2, A.su * 0.7), 0, 1) * clamp(1 - (a.t - A.su - A.ac - 2) / Math.max(6, A.rec), 0, 1); };
 { const base = drawFighter; drawFighter = function (f) {
   const k = haOwn(f) ? haRamp(f) : 0; haNow = k > 0.05 ? Math.min(ARMOR_PARTS.length - 1, Math.ceil(k * ARMOR_PARTS.length)) : 0; haCam = haNow ? ctx.getTransform() : null; haJoints = haNow ? f : null;
   try { return base.apply(this, arguments); } finally { haNow = 0; haCam = null; haJoints = null; } }; }
@@ -28638,10 +28646,11 @@ function gwTick(f, o) {
   const w = f.gw, C = HW[w.kind]; w.t++; w.pt++;
   if (f.ko || f.ch.fused || !f.golem || f.golem.broken) return gwEnd(f, false);
   if (w.ph === 'out') { if (w.pt > 18) gwEnd(f, false); return; }
+  if (w.ph === 'charge' || w.ph === 'lunge' || w.ph === 'stomp') return gwFollowTick(f, o, w);
   if (w.ph === 'grab') { // held: lifted, then slammed
     const k = w.pt;
-    if (k < 26) { setState(o, 'hitstun'); o.stun = 40; o.move = null; o.x = clamp(w.x + w.d * 52, WALL_L, WALL_R); o.y = Math.min(70, k * 5); o.vx = o.vy = 0; return; }
-    o.y = 0; setState(o, 'stand'); gwHit(f, o, w, { dmg: C.dmg, grab: true, kd: true, kdVx: 4, kdVy: 8, stun: 30, label: 'Golem Slam', hitstop: 12 }); game.shake = Math.max(game.shake, 9); w.ph = 'out'; w.pt = 0; return; }
+    if (k < 26) { o.juggle = false; setState(o, 'hitstun'); o.stun = 40; o.move = null; o.x = clamp(w.x + w.d * 52, WALL_L, WALL_R); o.y = Math.min(70, k * 5); o.vx = o.vy = 0; return; }
+    o.y = 0; setState(o, 'stand'); gwHit(f, o, w, { dmg: HW.walk.dmg, grab: true, kd: true, kdVx: 4, kdVy: 8, stun: 30, label: 'Golem Slam', hitstop: 12 }); game.shake = Math.max(game.shake, 9); w.ph = 'out'; w.pt = 0; return; }
   if (w.ph === 'swing') { // the counter's answer
     if (w.pt === 8) { const dx = (o.x - w.x) * w.d;
       if (dx > -40 && dx < C.reach && o.y < 150 && !['down', 'roll', 'broll', 'getup', 'ko'].includes(o.state)) gwHit(f, o, w, { dmg: C.dmg, kd: true, kdVx: 7, kdVy: 9, stun: 26, bstun: 18, label: 'Golem Answer' });
@@ -28667,10 +28676,59 @@ function gwTick(f, o) {
   const r = base.apply(this, arguments);
   if (HW_ON && f && f.key === 'alchemist' && f.gw) { if (game.phase === 'fight') gwTick(f, o); else f.gw = null; }
   return r; }; }
-{ const base = hgSolid; hgSolid = function (f) { const w = hwOwn(f) && f.gw; if (w && w.ph !== 'out' && w.kind !== 'tackle' && w.t >= 8) return { x: w.x, d: w.d, blow: true }; return base.apply(this, arguments); }; }
+{ const base = hgSolid; hgSolid = function (f) { const w = hwOwn(f) && f.gw; if (w && (w.ph === 'go' || w.ph === 'grab' || w.ph === 'swing' || w.ph === 'stomp') && w.kind !== 'tackle' && w.t >= 8) return { x: w.x, d: w.d, blow: true }; return base.apply(this, arguments); }; }
+
+/* ---- follow-ups: while a walking golem is still walking, → → + I / J / K, once ---- */
+const HW_LUNGE = 100, HW_LUNGE_T = 14, HW_STOMP_AT = 14, HW_STOMP_R = 110, HW_BUF = 14;
+const HW_FUP = { hp: ['charge', 'Order: Shoulder Break'], lk: ['lunge', 'Order: Lunge Grab'], hk: ['stomp', 'Order: Quake Stomp'] };
+Object.assign(LABEL_JA, { 'Order: Shoulder Break': '指示：肩砕き', 'Order: Lunge Grab': '指示：飛び掴み', 'Order: Quake Stomp': '指示：地鳴らし', 'Golem Quake': '石人の地鳴らし' });
+const hwWalking = f => hwOwn(f) && f.gw && f.gw.ph === 'go' && f.gw.kind !== 'tackle';
+const hwFree = f => f.y <= 0 && ['stand', 'walk', 'crouch', 'guard', 'recover', 'land'].includes(f.state);
+function gwFollow(f, o, btn) {
+  const w = f.gw, [ph, label] = HW_FUP[btn]; w.ph = ph; w.pt = 0; w.x0 = w.x; w.d = Math.sign(o.x - w.x) || w.d; w.done = false; sfx('draw');
+  startMove(f, { id: 'hwFollow', label, startup: 10, active: 8, recovery: 12, wind: 'gAim', pose: 'gAim', noSmear: true, hitbox: null, antiDone: true, selfMove: true, hwKind: 'fup' }); }
+function gwFollowTick(f, o, w) {
+  const got = o.ko ? null : gwTakes(f, o, w);
+  if (got) { w.hp -= got.dmg; game.freeze = Math.max(game.freeze, 4); sfx('block'); sparks(w.x + w.d * HW_W, GROUND - 90, 'block'); if (w.hp <= 0) return gwEnd(f, true); }
+  const min = HW_W + pushMin(f, o) / 2, dx = (o.x - w.x) * w.d, done = () => { w.ph = 'out'; w.pt = 0; };
+  if (w.ph === 'charge') { // Shoulder Break: about 150 px, knocks down, guardable
+    if (!o.ko && dx > -min && dx <= min + 20 && o.y < 140 && gwHit(f, o, w, { dmg: 52, kd: true, kdVx: 6, kdVy: 7, stun: 22, bstun: 14, label: 'Golem Charge' })) return done();
+    const nx = clamp(w.x + w.d * 12, WALL_L, WALL_R), stop = Math.abs(nx - w.x0) > 150 || nx === w.x; if (stop) return done(); w.x = nx; return; }
+  if (w.ph === 'lunge') { // Lunge Grab: leaps the last 100 px and grabs what stands there
+    w.x = clamp(w.x0 + w.d * HW_LUNGE * clamp(w.pt / HW_LUNGE_T, 0, 1), WALL_L, WALL_R);
+    const near = !o.ko && Math.abs(o.x - w.x) <= min + 20 && hwGrabbable(o);
+    if (near && w.pt >= 8) { w.d = Math.sign(o.x - w.x) || w.d; w.ph = 'grab'; w.pt = 0; w.done = true; sfx('heavy'); return; }
+    if (w.pt >= HW_LUNGE_T + 4) return done(); return; }
+  if (w.pt === HW_STOMP_AT) { // Quake Stomp: a low around its feet that launches them
+    game.shake = Math.max(game.shake, 8); sfx('heavy'); parts.push({ type: 'ring', x: w.x, y: GROUND - 6, r: 14, vr: 9, life: 12, max: 12, col: '255,200,120' });
+    if (!o.ko && Math.abs(o.x - w.x) <= HW_STOMP_R && o.y < 8 && !['down', 'roll', 'broll', 'getup'].includes(o.state)) gwHit(f, o, w, { dmg: 43, low: true, height: 'low', launch: true, launchVy: 12, stun: 22, bstun: 14, label: 'Golem Quake' }); }
+  if (w.pt > HW_STOMP_AT + 14) done(); }
+{ const base = update; update = function (f, o, inp) {
+  if (HW_ON && f && f.key === 'alchemist' && inp) {
+    if (hwWalking(f) && f.gw.t > 10) {
+      if (inp.ff && !inp.sup && HW_FUP[inp.btn]) { f.hwBuf = { btn: inp.btn, t: HW_BUF }; arguments[2] = inp = { ...inp, btn: null, ff: false }; }
+      if (f.hwBuf && hwFree(f) && game.phase === 'fight') { const b = f.hwBuf.btn; f.hwBuf = null; gwFollow(f, o, b); arguments[2] = inp = { ...inp, btn: null, ff: false }; }
+      else if (f.hwBuf && --f.hwBuf.t <= 0) f.hwBuf = null; }
+    else f.hwBuf = null; }
+  return base.apply(this, arguments); }; }
+
+/* ---- his armour while the golem walks: one blow per walk, at guard cost; lows, overheads, throws and supers beat it ---- */
+const hwArmed = f => hwWalking(f) && !f.gw.soaked && !(f.guardOutT > 0) && f.guard > 0 && !['hitstun', 'knock', 'down', 'getup', 'roll', 'broll', 'stunned', 'gbreak', 'ko', 'caught'].includes(f.state);
+{ const base = hasArmor; hasArmor = function (f) { return hwWalking(f) ? false : base.apply(this, arguments); }; } // (during a walk the one walk armour replaces the armour of each punch)
+{ const base = applyHit; applyHit = function (a, d, h, side, hb, hu) {
+  if (HW_ON && d && a && h && d.key === 'alchemist' && a !== d && hwArmed(d) && !['guard', 'blockstun'].includes(d.state)
+      && !h.grab && !(a.move && (a.move.kGrab || a.move.super)) && !h.superHit && !h.low && !h.ovh && h.height !== 'ovh' && heightClass(h, hb || { y0: 80, y1: 100 }) !== 'low') {
+    const dmg = Math.max(1, Math.round((h.dmg || 0) * (a.ch.dmgMul || 1) * 0.85)), cost = armorCost(d, h);
+    if (d.hp - dmg > 0 && d.guard >= cost) {
+      d.guard -= cost; d.guardIdle = 0; d.gw.soaked = true; d.hp -= dmg; d.flash = 4; d.healT = 0; d.armorT = game.frame;
+      sparks(d.x, GROUND - d.y - 100, 'hit'); sfx('hitL'); game.freeze = Math.max(game.freeze, 4); a.hitConnected = true; a.lastResult = 'armor';
+      return 'armor'; } }
+  return base.apply(this, arguments); }; }
 
 /* ---- the CPU uses them ---- */
 { const base = hohenPlan; hohenPlan = function (f, o, dist, r) {
+  if (hwWalking(f) && f.gw.t > 30 && r < 0.25) { const g = Math.abs(o.x - f.gw.x);
+    if (g < HW_STOMP_R && r < 0.1) return { btn: 'hk', ff: true }; if (g < 180) return { btn: r < 0.18 ? 'lk' : 'hp', ff: true }; }
   if (hwOwn(f) && !f.gw && !f.hgW && !(f.hgCd > 0) && dist > 180 && dist < 340) {
     if (o.state === 'attack' && r < 0.3) return { btn: 'hk', ff: true };
     if (o.state === 'guard' || r < 0.2) return { btn: 'lk', ff: true };
@@ -28685,6 +28743,9 @@ function gwDraw(f) {
   if (w.kind === 'tackle') { kind = 'tackle'; t = w.t <= HW.tackle.wait ? Math.min(12, w.t) : 18; }
   else if (w.kind === 'counter') { kind = w.ph === 'swing' ? 'pound' : 'shield'; t = w.ph === 'swing' ? Math.min(14, w.pt + 4) : 14; }
   else if (w.ph === 'grab') { kind = 'hp'; t = 18; }
+  if (w.ph === 'charge') { kind = 'tackle'; t = 18; }
+  else if (w.ph === 'lunge') { kind = 'hp'; t = 16; lift = Math.sin(clamp(w.pt / HW_LUNGE_T, 0, 1) * Math.PI) * 46; }
+  else if (w.ph === 'stomp') { kind = 'pound'; t = w.pt < HW_STOMP_AT ? Math.min(10, w.pt) : 12; }
   if (w.ph === 'go' && w.kind !== 'tackle' && w.t > HW[w.kind].wait) lift = Math.abs(Math.sin(w.t * 0.22)) * 5; // (its steps)
   if (w.kind === 'walk' && w.ph === 'out' && w.done) kind = 'pound';
   if (solid > 0) mtBody(f, { facing: w.d, vy: 0 }, kind, t, w.x, lift, HW_SIZE, solid, 0);
@@ -29770,6 +29831,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ホーエン：攻撃は石の鎧をまとって自分で殴る形に（間合いは短く、頭・胴の技はアーマー付き）。',
       'ホーエン：→→ + Uは石がゴーレムに変わって盾になる。→→ + Iと←← + Uはゴーレムの攻撃（待ち時間なし）。',
       'ホーエン：ゴーレムは通れない壁にもなる（歩きとダッシュを止める。ジャンプで越える）。',
+      'ホーエン：ゴーレムが歩いている間は1発耐えるアーマー。→→ + I／J／Kで追撃（肩砕き・飛び掴み・地鳴らし）。',
       'ホーエン：→→ + Jはゴーレムが歩いて掴む、→→ + Iはタックル、→→ + Kは歩いて受けて殴り返す（石の山なり投げと罠の石はなくなった）。',
       'ホーエン：掴みは、叩かずにすぐ投げても相手が浮くように。掴みの手本を短くした。',
       'ホーエン：浮かせた相手への石の階段が、ちゃんと体に届くように。',
