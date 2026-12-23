@@ -25,14 +25,14 @@ Object.assign(LABEL_JA, { 'Order: Golem Walk': '指示：石人の歩み', 'Orde
 if (HW_ON) { const smb = specialMoveBase; specialMoveBase = function (id) {
   const k = OR_ON && HW_ID[id]; if (!k) return smb.apply(this, arguments);
   const old = smb.apply(this, arguments);
-  return { id, label: HW_NAME[k], startup: 10, active: 8, recovery: 12, wind: 'gAim', pose: 'gAim', noSmear: true, hitbox: null, antiDone: true, selfMove: true, hwKind: k, hwOld: old,
+  return { id, label: HW_NAME[k], startup: 16, active: 15, recovery: 15, wind: 'gAim', pose: 'gAim', noSmear: true, hitbox: null, antiDone: true, selfMove: true, hwKind: k, hwOld: old,
     onFrame: (f, o, mf) => { if (mf === 1 && f.golem && !f.golem.broken && !f.gw) gwStart(f, o, k); } }; }; }
 { const base = startMove; startMove = function (f, mv) {
   if (HW_ON && mv && mv.hwKind === 'tackle' && f.key === 'alchemist' && hwJuggled(other(f))) arguments[1] = mv.hwOld; // (on someone in the air: the Golem Meteor, as before)
   const r = base.apply(this, arguments), m = f && f.move;
   if (!HW_ON || !m || !m.hwKind || f.key !== 'alchemist') return r;
   f.pre = 0; m.flDone = true; m.noFloor = true;
-  const t = m.hwKind === 'tackle' ? [HW.tackle.wait, 25, 18] : [10, 8, 12];
+  const t = m.hwKind === 'tackle' ? [HW.tackle.wait, 25, 18] : [16, 15, 15];
   [m.startup, m.active, m.recovery] = t;
   const d = f.fd; if (d && d.mv === m && !d.live && !d.done) { d.su = m.startup + 1; d.act = m.active; d.rec = m.recovery; }
   return r; }; }
@@ -137,7 +137,7 @@ function gwFollow(f, o, btn) {
   const w = f.gw, [ph, label] = HW_FUP[btn]; w.ph = ph; w.kind = w.kind === 'counter' ? 'counter' : 'walk'; w.pt = 0; w.x0 = w.x; w.d = Math.sign(o.x - w.x) || w.d; w.done = false;
   w.n = (w.n || 0) + 1; w.used = { ...(w.used || {}), [btn]: 1 }; sfx('draw');
   if (f.state === 'attack') { f.move = null; setState(f, 'stand'); }
-  startMove(f, { id: 'hwFollow', label, startup: 10, active: 8, recovery: 12, wind: 'gAim', pose: 'gAim', noSmear: true, hitbox: null, antiDone: true, selfMove: true, hwKind: 'fup' }); }
+  startMove(f, { id: 'hwFollow', label, startup: 16, active: 15, recovery: 15, wind: 'gAim', pose: 'gAim', noSmear: true, hitbox: null, antiDone: true, selfMove: true, hwKind: 'fup' }); }
 function gwFollowTick(f, o, w) {
   const got = o.ko ? null : gwTakes(f, o, w);
   if (got) { game.freeze = Math.max(game.freeze, 4); sfx('block'); sparks(w.x + w.d * HW_W, GROUND - 90, 'block'); }

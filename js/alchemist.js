@@ -55,7 +55,7 @@ const conductIn = (f, mv, mf) => { // the doctor keeps conducting until the gole
   const a = g.act, A = a && GOLEM_ACT[a.kind], mine = a && a.by === f.serial;
   const busy = (g.queue && g.qBy === f.serial) || (mine && !a.hit && a.t < A.su + A.ac), committed = mine && !A.light && a.res !== 'hit' && a.t < A.su + A.ac + A.rec + 2; // (1.7.1: five frames longer than the golem's own swing: every recovery is +5)
   if (busy && mf - mv.startup < 90) mv.active = Math.max(mv.active, mf - mv.startup + 2); // (still giving the order: the string can't go on yet)
-  else if (committed) mv.recovery = Math.max(mv.recovery, mf - mv.startup - mv.active + 2); // (it's been thrown and missed or been guarded: he's open)
+  else if (committed) { mv.recovery = Math.max(mv.recovery, mf - mv.startup - mv.active + 2); if (f.fd && f.fd.mv === mv) f.fd.rec = mv.recovery; } // (it's been thrown and missed or been guarded: he's open — and the training readout says so)
 };
 const holdMul = f => (f.golem && f.golem.hold ? 1.6 : 1); // (the golem is holding them: his blows hit harder)
 const nearO = (f, o) => Math.abs(o.x - f.x) <= 120 && o.y < 100; // close enough for the stone-knuckle
