@@ -13,7 +13,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>No ammo, no armor.</b> The old 15 bullets and the 4-second reload are gone (an empty gun was a move with no frame data); the 3-bar meter is his resource, like the others. His techniques have no armor any more — only the tackle does. Every technique is one hit: Fan the Hammer is three tracers but one wide hit, Make ’em Dance one shot that leaves them dancing.</p>
       <p class="note"><b>Footwork.</b> Every shot has its own pose and footwork: he steps back as he draws his Hip Shot, slides in for the Shin Shot, plants for the Twin Shot, throws himself backward on the Backflip Shot, and the Roll Shot slides along the floor and springs up firing.</p>
       <p class="note"><b>Holstered.</b> At rest his hands sit on his guns in their holsters; they come out in a flash only when he attacks.</p>
-      <p class="note"><b>Theme.</b> Desert sundown · amber and dust. A drifter who never draws second. Signatures: U, U, K Hammer Fan Finale (a gun twirl, then three fanned shots); I Ricochet Launcher (a shot off the floor lifts them; after U, U it only knocks back).</p>
+      <p class="note"><b>Theme.</b> Desert sundown · amber and dust. A drifter who never draws second. Signature: Lead Storm, a 10-hit route from a close U (see below).</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td>Hip Shot<small>High, 10F, 29. Close (under about 120 px): hit +2 with hit-stun, guard −6. Far: no hit-stun, hit −6, guard −11. A quick shot from the hip as he steps back. Reaches about a third of the stage. Cancels into a technique on a hit or a guard.</small></td><td class="keys"><kbd>U</kbd></td></tr>
@@ -69,7 +69,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>弾数制限なし、アーマーなし。</b>15発とリロード（4秒）は廃止（弾切れは数字のない行動だった）。他のキャラと同じく3本のゲージが資源。必殺技のアーマーもなくなった（あるのはタックルだけ）。必殺技はすべて1ヒット：ファニングは三本の光跡だが当たりは広い一つ、「踊れ」は足元の一発で踊らせる。</p>
       <p class="note"><b>足運び。</b>射撃ごとに専用のポーズと足運び：腰だめ撃ちは下がりながら抜き、すね撃ちは滑り込み、二丁撃ちは踏ん張り、バク転ショットは後ろへ跳び、ロールショットは床を滑って跳ね起きながら撃つ。</p>
       <p class="note"><b>ホルスター。</b>構えでは手をホルスターの銃に添えている。攻撃するときだけ一瞬で抜く。</p>
-      <p class="note"><b>テーマ.</b> 砂漠の夕日・琥珀と砂ぼこり。決して後れを取らない流れ者。決め技：U、U、K「ファニング・フィナーレ」（銃を回して3連射）／U、U、I「跳弾打ち上げ」（床で跳ねた弾が浮かせる）。</p>
+      <p class="note"><b>テーマ.</b> 砂漠の夕日・琥珀と砂ぼこり。決して後れを取らない流れ者。決め技：近距離のUから始まる10ヒット「リードストーム」（下記）。</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td>腰だめ撃ち<small>上段、発生10F、29。近距離（約120px未満）：ヒット+2でのけぞり、ガード−6。遠距離：のけぞりなし、ヒット−6、ガード−11。下がりながら腰から素早く一発。画面の約3分の1まで届く。ヒット・ガード時に必殺技へキャンセルできる。</small></td><td class="keys"><kbd>U</kbd></td></tr>

@@ -81,6 +81,8 @@ function stringsOf(ch) { // every ground string a fighter has, from his own stri
   const out = [], walk = (keys, chain) => { if (!chain || keys.length >= 5) return;
     for (const [b, id] of Object.entries(chain)) { const d = st[id]; if (!d || !STR_BTN[b] || d.air || d.jug) continue; const k = [...keys, STR_BTN[b]]; out.push({ cmd: k.join(', '), label: d.label }); walk(k, d.chain); } };
   walk(['U'], start.p); walk(['J'], start.k);
+  if (ch === 'gunman') return out.filter(s => !s.cmd.startsWith('U,')); // (1.7.23: the Lead Storm route replaces Jesse's U strings)
+  if (ch === 'psychic') return out.filter(s => !s.cmd.startsWith('J,')); // (1.7.23: the Spell Route replaces Lyra's J strings)
   return out;
 }
 let repCh = '', repId = 0, repMoves = [];

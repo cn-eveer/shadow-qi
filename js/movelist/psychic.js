@@ -53,7 +53,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         </tbody>
       </table></div>
       <p class="note">U, U, K in a juggle is lifting glyph, spirit glyph and force push. While they’re launched, → → + U, → → + I, → → + J and → → + K turn into juggle versions: Shard Flurry, Falling Star, Levitate and Spirit Fist Burst. Hold ↓ with the button to use them on their own.</p>
-      <p class="note"><b>Combo strings.</b> Every hit comes from her staff. U, U, U, U, K: glyph spark, crystal needle, floor rune, starburst. I from any point: a Levitation Rune lifts them; K ends with Repulse. J, J, K: floor glyph, glyph trip. In a juggle: lifting rune, crystal rain, spirit rune, gravity slam. In the air: rune, crystal, crystal storm, starburst.</p>
+      <p class="note"><b>Combo strings.</b> Every hit comes from her staff. U, U, U, U, K: glyph spark, crystal needle, floor rune, starburst. I from any point: a Levitation Rune lifts them; K ends with Repulse. J starts the Spell Route (see above). In a juggle: lifting rune, crystal rain, spirit rune, gravity slam. In the air: rune, crystal, crystal storm, starburst.</p>
     </article>
     <article class="card psychic" data-tab="psychic" data-lang="ja" hidden>
       <h2>ライラ<span>超能力の賢者</span></h2>
@@ -106,6 +106,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         </tbody>
       </table></div>
       <p class="note">空中の相手に→→+U・→→+I・→→+J・→→+Kを使うと追撃版（欠片の連打・落ちる星・浮揚・霊気の拳の噴出）になる。↓を押しながら使うと単体でも出る。</p>
-      <p class="note"><b>連続技。</b> すべて杖から放つ。U、U、U、U、K：紋の火花・水晶の針・床の紋・星の爆発。途中のIで浮遊の紋（打ち上げ）、Kで反発。J、J、K：床の紋・紋の足払い。空中追撃：持ち上げの紋・水晶の雨・霊の紋・重力落とし。</p>
+      <p class="note"><b>連続技。</b> すべて杖から放つ。U、U、U、U、K：紋の火花・水晶の針・床の紋・星の爆発。途中のIで浮遊の紋（打ち上げ）、Kで反発。Jは「魔法ルート」の始動（上記）。空中追撃：持ち上げの紋・水晶の雨・霊の紋・重力落とし。</p>
     </article>
 `);
