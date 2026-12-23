@@ -96,6 +96,32 @@ const hgDrop = f => { f.hgW = null; f.hgSCd = HG_CD; };
       return 'block'; } }
   return base.apply(this, arguments); }; }
 
+/* ---- the golem is a wall: nobody walks or dashes through it (owner: "the attack can be an attack and the barrier wall") ----
+   The guard golem (→ → + U) and the attacking golem (Comet Lance, Collapse) block the ground while they stand. A jump goes over it;
+   a knocked-down or launched body is left alone; a throw reaches through (the guard never stops throws). */
+const HG_HALF = 34, HG_EASE = 8;
+const hgMin = (f, o) => HG_HALF + pushMin(f, o) / 2;
+function hgSolid(f) { // where a golem stands solid right now, or null. blow: its own blow is still to come (nobody is shoved out of it)
+  if (!haOwn(f) || f.golem.broken || f.golem.hidden) return null;
+  if (f.hgW) return f.hgW.age >= 8 ? { x: f.x + f.hgW.d * HG_AHEAD, d: f.hgW.d, blow: false } : null;
+  const a = f.golem.act; if (!a || (a.kind !== 'tackle' && a.kind !== 'collapse')) return null;
+  const S = mtState(f, f.golem), A = GOLEM_ACT[a.kind]; return S && S.m > 0.7 ? { x: S.x, d: f.golem.facing, blow: a.t <= A.su + A.ac } : null; }
+function hgBlock(f, o) {
+  const w = hgSolid(f); if (!w) { f.hgSide = 0; return; }
+  if (o.hidden || (o.state === 'attack' && o.move && o.move.noPush) || ['knock', 'down', 'roll', 'broll', 'getup', 'ko', 'caught'].includes(o.state) || o.grabLock > 0) return;
+  const min = hgMin(f, o), dx = o.x - w.x;
+  if (o.y > 30) { f.hgSide = Math.sign(dx) || f.hgSide; return; } // (over the top: they come down on whichever side they reach)
+  if (!f.hgSide) { if (Math.abs(dx) >= min) f.hgSide = Math.sign(dx); else if (!w.blow) f.hgSide = w.d; else return; } // (standing where it rises: eased out in front, once its blow is over)
+  const need = w.x + f.hgSide * min;
+  if ((o.x - need) * f.hgSide >= 0) return;
+  const gap = Math.abs(need - o.x); o.x = clamp(gap > 24 ? o.x + Math.sign(need - o.x) * HG_EASE : need, WALL_L, WALL_R); }
+{ const base = bodyKeep; bodyKeep = function (a, b) { const r = base.apply(this, arguments); if (HA_ON) { hgBlock(a, b); hgBlock(b, a); } return r; }; }
+{ const base = checkHits; checkHits = function (a, d) {
+  const w = HA_ON && d && d.hgW, m = a && a.move;
+  if (!w || a.state !== 'attack' || !m || !(m.grab || m.kGrab) || (a.x - d.x) * w.d < HG_AHEAD + 20 || (a.x - d.x) * w.d > HG_AHEAD + hgMin(d, a) + 10) return base.apply(this, arguments); // (only while the golem is between them)
+  const x = d.x, near = x + w.d * HG_AHEAD; d.x = near; // (pressed against the golem, a throw reaches round it)
+  try { return base.apply(this, arguments); } finally { if (d.x === near) d.x = x; } }; }
+
 /* ---- the CPU fights up close ---- */
 { const base = hohenPlan; hohenPlan = function (f, o, dist, r) {
   if (!haOwn(f)) return base.apply(this, arguments);
