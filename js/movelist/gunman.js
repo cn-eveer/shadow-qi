@@ -13,7 +13,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>No ammo, no armor.</b> The old 15 bullets and the 4-second reload are gone (an empty gun was a move with no frame data); the 3-bar meter is his resource, like the others. His techniques have no armor any more — only the tackle does. Every technique is one hit: Fan the Hammer is three tracers but one wide hit, Make ’em Dance one shot that leaves them dancing.</p>
       <p class="note"><b>Footwork.</b> Every shot has its own pose and footwork: he steps back as he draws his Hip Shot, slides in for the Shin Shot, plants for the Twin Shot, throws himself backward on the Backflip Shot, and the Roll Shot slides along the floor and springs up firing.</p>
       <p class="note"><b>Holstered.</b> At rest his hands sit on his guns in their holsters; they come out in a flash only when he attacks.</p>
-      <p class="note"><b>Theme.</b> Desert sundown · amber and dust. A drifter who never draws second. Signatures: U, U, K Hammer Fan Finale (a gun twirl, then three fanned shots); I Ricochet Launcher (a shot off the floor lifts them; after U, U it only knocks back).</p>
+      <p class="note"><b>Theme.</b> Desert sundown · amber and dust. A drifter who never draws second. Signature: Lead Storm, a 10-hit route from a close U (see below).</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td>Hip Shot<small>High, 10F, 29. Close (under about 120 px): hit +2 with hit-stun, guard −6. Far: no hit-stun, hit −6, guard −11. A quick shot from the hip as he steps back. Reaches about a third of the stage. Cancels into a technique on a hit or a guard.</small></td><td class="keys"><kbd>U</kbd></td></tr>
@@ -39,14 +39,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Ricochet Dive (in the air)<small>In the air, a flip and a shot that bounces off the floor under them: a bounce for 70 damage.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Dead-Eye (power-up)<small>1 bar. A long gathering — 56 frames, not invincible, a hit cancels it — one gun to the sky, the other on them, and a golden sight closes on them. For 10 seconds every draw is 3 frames quicker, every bullet flies 35% faster, and every blow does 1.25× health damage (not more guard-meter damage).</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
-          <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U with both guns holstered, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2 Super: Bullet Hail<small>2 bars. Five shots fanned from the hip, then a heavy one that knocks them down; the tracers strike wherever they are. 245 damage in all (the last hit counts double); 0.7× inside a combo (about 172). Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U with both guns holstered, then seizes and throws: 200 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
+          <tr class="super"><td>Lv2 Super: Bullet Hail<small>2 bars. Five shots fanned from the hip, then a heavy one that knocks them down; the tracers strike wherever they are. 280 damage in all (the last hit counts double); 0.7× inside a combo (about 196). Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3 Super: High Noon<small>3 bars. Everything stops: ten shots at their body (high: guard standing or crouching), then one great last shot that knocks them flat. About 395 damage in all (40% of health); 0.7× inside a combo (about 275). Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <button class="pill watch" data-watch="gunman">▶ Watch Jesse’s combos</button>
       <p class="note">His juggles are aimed shots: juggle shot, twin juggle shot, finishing blast. They hold the target in the air a moment, as they always have.</p>
-      <p class="note"><b>Combo strings.</b> U, U, U, U, K: second shot (high), cross draw (high), spin shot (low), point-blank blast. I from any point: Ricochet Launcher lifts them; K ends with the Hammer Fan Finale. J, J, K: low shot 2, gutter shot (a knockdown). In a juggle: juggle shot, twin juggle shot, coin shot, six-shooter finale. Jumping after them: air shot, air twin shot, air fan, diving volley.</p>
+      <p class="note"><b>Lead Storm (10 hits).</b> Hip Shot must hit from close range (under about 120 px). Then U, U, K = Second Shot, Cross Draw, Point-Blank Blast (these four work even when guarded; guard −10 per step, −16 after the Blast). If the Blast HITS: → → + U Fan the Hammer, J Shin Shot, I Twin Shot, ← ← + K Showdown Draw (lifts them, not counted as a juggle). If the Showdown Draw HITS: ← ← + I Make 'em Dance, ↓ + K Ground Shot (knockdown). Every shot throws his arms up and slides him back; each step plays its full start-up, active and recovery (normals 10–16F start-up, techniques 16F), about +3 on hit when you stop. It replaces the old U, U, U, U, K string. <b>Other strings.</b> I from any point: Ricochet Launcher lifts them; K ends with the Hammer Fan Finale. J, J, K: low shot 2, gutter shot (a knockdown). In a juggle: juggle shot, twin juggle shot, coin shot, six-shooter finale. Jumping after them: air shot, air twin shot, air fan, diving volley.</p>
       <h3>Sample combos</h3>
       <div class="scroll"><table>
         <tbody>
@@ -69,7 +69,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>弾数制限なし、アーマーなし。</b>15発とリロード（4秒）は廃止（弾切れは数字のない行動だった）。他のキャラと同じく3本のゲージが資源。必殺技のアーマーもなくなった（あるのはタックルだけ）。必殺技はすべて1ヒット：ファニングは三本の光跡だが当たりは広い一つ、「踊れ」は足元の一発で踊らせる。</p>
       <p class="note"><b>足運び。</b>射撃ごとに専用のポーズと足運び：腰だめ撃ちは下がりながら抜き、すね撃ちは滑り込み、二丁撃ちは踏ん張り、バク転ショットは後ろへ跳び、ロールショットは床を滑って跳ね起きながら撃つ。</p>
       <p class="note"><b>ホルスター。</b>構えでは手をホルスターの銃に添えている。攻撃するときだけ一瞬で抜く。</p>
-      <p class="note"><b>テーマ.</b> 砂漠の夕日・琥珀と砂ぼこり。決して後れを取らない流れ者。決め技：U、U、K「ファニング・フィナーレ」（銃を回して3連射）／U、U、I「跳弾打ち上げ」（床で跳ねた弾が浮かせる）。</p>
+      <p class="note"><b>テーマ.</b> 砂漠の夕日・琥珀と砂ぼこり。決して後れを取らない流れ者。決め技：近距離のUから始まる10ヒット「リードストーム」（下記）。</p>
       <div class="scroll"><table>
         <tbody>
           <tr><td>腰だめ撃ち<small>上段、発生10F、29。近距離（約120px未満）：ヒット+2でのけぞり、ガード−6。遠距離：のけぞりなし、ヒット−6、ガード−11。下がりながら腰から素早く一発。画面の約3分の1まで届く。ヒット・ガード時に必殺技へキャンセルできる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
@@ -95,15 +95,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>跳弾ダイブ（空中）<small>空中で宙返りして撃ち、床で跳ね返った弾が相手を打つ。バウンド、70ダメージ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>デッドアイ（パワーアップ）<small>ゲージ1本。長い溜め（56F、無敵なし、被弾で中断）で片方の銃を空へ、もう一方を相手へ向け、金色の照準が絞られる。10秒間、抜く速さが3F速くなり、弾速が35%上がり、すべての攻撃のダメージが1.25倍（ガードゲージへのダメージは変わらない）。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。最初の1フレームから技の終わりまでアーマー（1発耐える・無敵ではない）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
-          <tr><td>つかみ<small>ガード不能。両方の銃をしまって→→+Uのように突進し、つかんで投げる：150ダメージ、ダウン。上段：しゃがみかジャンプでかわせる。アーマーなし：突進中・つかみ動作中に攻撃を当てれば止められる。両方のパンチを同時に押す。出たばかりのパンチを上書きする。</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2スーパー：弾丸の嵐<small>ゲージ2本。腰から5発を扇状に撃ち、最後の重い一発でダウン。光跡は相手がどこにいても当たる。合計245ダメージ（最後の一発は倍）、コンボ中は0.7倍（約172）。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
+          <tr><td>つかみ<small>ガード不能。両方の銃をしまって→→+Uのように突進し、つかんで投げる：200ダメージ、ダウン。上段：しゃがみかジャンプでかわせる。アーマーなし：突進中・つかみ動作中に攻撃を当てれば止められる。両方のパンチを同時に押す。出たばかりのパンチを上書きする。</small></td><td class="cmd">U + I</td></tr>
+          <tr class="super"><td>Lv2スーパー：弾丸の嵐<small>ゲージ2本。腰から5発を扇状に撃ち、最後の重い一発でダウン。光跡は相手がどこにいても当たる。合計280ダメージ（最後の一発は倍）、コンボ中は0.7倍（約196）。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv3スーパー：真昼の決闘<small>ゲージ3本。すべてが止まり、胴体に10発（上段：立ちでもしゃがみでもガード可）、最後に巨大な一撃で吹き飛ばす。合計約395ダメージ（体力の40%）、コンボ中は0.7倍（約275）。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <button class="pill watch" data-watch="gunman">▶ ジェシーのコンボ見本を見る</button>
       <p class="note">追撃は狙い撃ち：追い撃ち、二丁追い撃ち、締めの一発。相手を少しの間空中に留める。</p>
       <p class="note"><b>連続技の距離ルール。</b> 二発目・クロスドロー・回転撃ちもU/I/Kと同じ：遠い（約120px以上）とのけぞりなし・ヒット−6、近いとのけぞりありでヒット+2、近いガードは小さい不利（−6）。ダウン・打ち上げの締めは今まで通り。ほぼ密着（約105px以内）ではガードでも+2、ヒットはさらに+2。</p>
-      <p class="note"><b>連続技。</b> U、U、U、U、K：二発目（上段）、クロスドロー（上段）、回転撃ち（下段）、零距離射撃。途中のIで跳弾ランチャー（打ち上げ）、Kでファニング・フィナーレ。J、J、K：ロウショット2、溝撃ち（ダウン）。空中追撃：追い撃ち、二丁追い撃ち、コインショット、六連射の締め。ジャンプして追うと：空中射撃、空中二丁撃ち、空中ファン、急降下連射。</p>
+      <p class="note"><b>リードストーム（10ヒット）。</b> 腰撃ちが近距離（約120px未満）でヒットすると始まる。続けてU、U、K＝セカンドショット、クロスドロー、ポイントブランク（ここまではガードされても出せる。ガード−10、ポイントブランクの後は−16）。ポイントブランクがヒットしたら → → + U ファン・ザ・ハンマー、J シンショット、I ツインショット、← ← + K ショーダウン・ドロー（相手を浮かせるがジャグルには数えない）。ショーダウン・ドローがヒットしたら ← ← + I 踊れ！、↓ + K グラウンドショット（ダウン）。撃つたびに腕が跳ね上がり後ろへ滑る。各段は発生・持続・戻りを最後まで再生する。旧U、U、U、U、Kは置き換え。<b>その他の連続技。</b> 途中のIで跳弾ランチャー（打ち上げ）、Kでファニング・フィナーレ。J、J、K：ロウショット2、溝撃ち（ダウン）。空中追撃：追い撃ち、二丁追い撃ち、コインショット、六連射の締め。ジャンプして追うと：空中射撃、空中二丁撃ち、空中ファン、急降下連射。</p>
       <h3>コンボ見本</h3>
       <div class="scroll"><table>
         <tbody>

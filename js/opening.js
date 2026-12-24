@@ -20,7 +20,7 @@ const OP_ROSTER = [
 const OP_PRO = 56, OP_GRID = 190, OP_NEW = 170, OP_CUT = 150; // OP_GRID: the nine fighters' moments, all at once, 3×3 · OP_NEW: a new fighter's spotlight · OP_CUT: one fighter's moment (opCut)
 // the two newest fighters get a spotlight of their own, then a real CPU-vs-CPU fight filmed (the actual game; each fight has a fixed random seed, so it is the same fight every time:
 // the seeds were picked by sweeping many matches for the ones with the most going on, see tools/op-seeds.js). from: steps to fast-forward before the camera starts; len: frames filmed
-const OP_DEMO = { mirai: [{ i: 7 }], tamer: [{ i: 0 }], miles: [{ i: 3 }, { i: 4 }], kagu: [{ i: 5 }] }; // (no supers in the showcases: a combo, a bounce and a juggle, picked from the sample combos)
+const OP_DEMO = { mirai: [{ i: 7 }], tamer: [{ i: 0 }], miles: [{ i: 4 }, { i: 5 }], kagu: [{ i: 5 }] }; // (no supers in the showcases: a combo, a bounce and a juggle, picked from the sample combos)
 const OP_MATCHES = [
   { a: 'kagu', b: 'alchemist', seed: 17, from: 0, len: 310, intro: 'kagu', pas: true, demo: OP_DEMO.kagu }, { a: 'mirai', b: (DEMO_VS.mirai || 'ninja'), seed: 14, from: 0, len: 290, intro: 'mirai', pas: true, demo: OP_DEMO.mirai }, { a: 'tamer', b: (DEMO_VS.tamer || 'ninja'), seed: 21, from: 0, len: 330, intro: 'tamer', pas: true, demo: OP_DEMO.tamer }, { a: 'miles', b: 'ninja', seed: 33, from: 0, len: 560, intro: 'miles', pas: true, demo: OP_DEMO.miles }].filter(m => !HIDDEN_CHARS.has(m.a) && !HIDDEN_CHARS.has(m.b));
 const OP_NTH = { kagu: ['THE TENTH WARRIOR', '十人目の戦士'], mirai: ['THE ELEVENTH WARRIOR', '十一人目の戦士'], tamer: ['THE TWELFTH WARRIOR', '十二人目の戦士'], miles: ['THE THIRTEENTH WARRIOR', '十三人目の戦士'] };
@@ -89,6 +89,7 @@ function opRenderMatch(i, k) { // the live game, filmed: zoomed in on the fight,
   for (const f of fighters) if (!f.hidden && !f.shadow) drawShadow(f.x, f.y, f.ch.scale);
   const behind = t => t === 'clone' || t === 'decoy' || t === 'guardShadow';
   drawProjs(projs.filter(p => behind(p.type)));
+  for (const f of fighters) if (f.golem && typeof drawGolemBack === 'function') drawGolemBack(f);
   for (const f of fighters) if (f.spirit) { if (f.alt) drawInAltHue(() => drawSpirit(f)); else drawSpirit(f); } // Kuro's spirit animals, behind everyone (the second fighter's in another hue)
   for (const f of [...fighters].sort((p, q) => (p.state === 'attack' ? 1 : 0) - (q.state === 'attack' ? 1 : 0))) drawFighter(f);
   for (const f of fighters) if (f.golem) drawGolemFront(f); // (Magnum Opus: the stones flying onto them, and the shell of rock)
@@ -589,6 +590,7 @@ function renderCore() {
   try {
   for (const f of fighters) if (!f.hidden && !f.shadow) drawShadow(f.x, f.y, f.ch.scale);
   drawProjs(projs.filter(p => behind(p.type)));
+  for (const f of fighters) if (f.golem && typeof drawGolemBack === 'function') drawGolemBack(f);
   for (const f of fighters) if (f.spirit) { if (f.alt) drawInAltHue(() => drawSpirit(f)); else drawSpirit(f); } // Kuro's spirit animals, behind everyone (the second fighter's in another hue)
   const order = [...fighters].sort((p, q) => (p.state === 'attack' ? 1 : 0) - (q.state === 'attack' ? 1 : 0));
   for (const f of order) drawFighter(f);

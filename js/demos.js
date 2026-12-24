@@ -642,6 +642,9 @@ function comboStep(f, o, steps, st, out) {
   else if (s.when === 'airChain') go = f.state === 'jump' && !f.airAttacked && f.y > 0 && o.state === 'knock'; // a second air attack in a juggle, once the first has recovered in the air
   else if (s.when === 'airAny') go = f.state === 'jump' && !f.airAttacked && f.vy < 3; // any attack in the air, near the top of the jump
   else if (s.when === 'counterTell') go = free && o.state === 'attack' && o.move && ((o.pre > 0 && (o.move.preTotal - o.pre) >= 2) || (o.move.held && !o.move.fired && o.mf >= 2) || (o.move.aegis && o.mf >= 2 && o.mf < 14)); // they're doing their tell (or charging): hit them first
+  else if (s.when === 'mbRoute') go = !!(f.mbR && f.mbR.alive && f.mbR.hit && !f.mbR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (a step plays its whole frames: the next press comes in its last 6)
+  else if (s.when === 'jbRoute') go = !!(f.jbR && f.jbR.alive && f.jbR.hit && !f.jbR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (Jesse's Lead Storm: same rule as the other routes)
+  else if (s.when === 'lyRoute') go = !!(f.lyR && f.lyR.alive && f.lyR.hit && !f.lyR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (Lyra's Spell Route: the next press in the last 6 frames of the step, once it has made contact)
   else if (s.when === 'chain') go = f.state === 'attack' && f.move && f.move.chain && !f.chainQ && f.mf >= 2;
   else if (s.when === 'ratPress') go = f.state === 'attack' && f.move && f.move.id === 'kuroParry' && f.mf >= 2 && f.mf <= 12; // (Kuro: U pressed during the Wool Decoy turns its counter into the Rat Barrage)
   else if (s.when === 'ratStop') go = f.state === 'attack' && f.move && f.move.id === 'vanishSlide' && !f.move.ratBranch && f.mf >= 22 && f.mf <= 28; // (Kuro's Rat Feint Sweep: after the dash has stopped, the J or K that picks the blow)
@@ -737,7 +740,7 @@ function demoUpkeep() { // show the name, play it, wait for things to settle, mo
   else if (st.phase === 'run') {
     const settled = a.state !== 'attack' && !projs.length && ['stand', 'crouch', 'guard', 'down', 'getup', 'recover'].includes(b.state);
     st.idle = ((st.i >= d.steps.length || st.t > 300) && settled) ? st.idle + 1 : 0;
-    if (st.idle > 45 || st.t > 420) { st.phase = 'outro'; st.t = 0; }
+    if (st.idle > 45 || st.t > (d.steps.length >= 10 ? 760 : 420)) { st.phase = 'outro'; st.t = 0; } // (a 10-step route plays about 500 frames)
   } else if (st.phase === 'outro' && st.t >= 50) setupDemo(game.demoLoop ? game.demoIdx : (game.demoIdx + 1) % curDemos().length); // (auto replay: the same sample again)
 }
 function demoAction(t) {

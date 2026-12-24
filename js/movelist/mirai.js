@@ -7,6 +7,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h2>MIRAI<span>Gadget Girl</span></h2>
       <p class="blurb">A gadget girl: spring fists and blasters in the gauntlets, jets in the boots and the pack, wind from her palms. Jets burn orange, wind is white-blue, the blaster is pink. → → moves are rushes on her arm and leg jets; ← ← moves are gadgets. She steers in the air at all times (no air dash). Every attack she makes in the air has armor (v1.7.14, the hearts are gone): the first hit that lands on her during the blow is absorbed (it hurts, but the attack goes on) and costs guard meter; with the guard meter empty there is no armor. Her air techniques also take 10 guard meter to use. Throws and supers go through. Her air techniques leave her in the air: after one hits she can cancel into the next, up to six in one jump (eight in Full Boost). Her gadgets land two or three times each (for the damage of one blow). She takes about 18% more damage (850 HP). P + K is Full Boost for twenty seconds: wings of light, her jumps go about 1.35x as far and 1.15x as high, a heart comes back every 6.5 seconds, +10% damage.</p>
       <p class="note"><b>Armor (v1.7.14).</b> Jet Knuckle has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
+      <p class="note"><b>Air.</b> Every attack made in the air is invincible; only anti-air blows stop it.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
@@ -47,7 +48,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv3: Gadget Full Course (air) (3 bars)<small>8 hits over 150F of active frames. 9F · lunges at them, flies through a gate and drops out of a second one above them, supersonic dive to the floor, three dive rushes and a Grand Cyclone launch · −40 guarded · launches.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv1: Full Boost (1 bar)<small>Power-up. The gathering is long and unguarded (about 48F): a hit stops it. Lasts 10 seconds: longer, higher jumps, +10% damage.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 15–17 from any range up to ~280 px, launches (72 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
-          <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 150 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
+          <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 200 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
         </tbody>
       </table></div>
       <h3>Strings</h3>
@@ -67,6 +68,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h2>ミライ<span>ガジェット少女</span></h2>
       <p class="blurb">ガジェットで戦う少女。腕にはバネの拳とブラスター、ブーツと背中のパックにジェット、手のひらから風。ジェットはオレンジの炎、風は白と水色、ブラスターはピンクの光。→→の技は腕や脚のジェットで突っ込む技、←←の技はガジェットを使う技。空中ではいつでも動きを操作できる（エアダッシュはなし）。空中で出す攻撃はすべてアーマー付き（v1.7.14・ハートは廃止）：攻撃中に受けた最初の1発は耐えて攻撃が続き、ガードゲージを使う。ガードゲージが空だとアーマーなし。空中技はガードゲージを10使う。投げと超必殺技は貫通する。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Jet Knuckleは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
+      <p class="note"><b>空中。</b>空中で出す攻撃はすべて無敵。対空技だけが当たる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
       <div class="scroll"><table>
         <tbody>
@@ -107,7 +109,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv3: ガジェット・フルコース（空中）（3ゲージ）<small>8ヒット・持続150F。発生9F · 相手へ突っ込み、ゲートをくぐって頭上の別のゲートから出現、音速で床まで急降下、ダイブラッシュ3回、最後は大竜巻で打ち上げ · ガード時−40 · 打ち上げ。</small></td><td class="cmd">空中 → → + パンチ+キック</td></tr>
           <tr class="super"><td>フルブースト（1ゲージ）<small>パワーアップ。ためは長く無防備（約48F）で、被弾で中断される。10秒間：ジャンプが遠く・高くなり、ダメージ+10%。</small></td><td class="cmd">パンチ+キック</td></tr>
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。最初の1フレームから技の終わりまでアーマー（1発耐える・無敵ではない）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ72）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
-          <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ150・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
+          <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ200・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
         </tbody>
       </table></div>
       <h3>連続技</h3>

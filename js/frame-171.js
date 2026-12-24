@@ -51,7 +51,7 @@ const F171 = (() => {
     brawler: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 14, rec: 16, blk: -14 }, 'sp.bK': { su: 16, rec: 16, blk: -14 }, 'sp.bKH': { su: 20, rec: 18 } },
     kappa: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fKH': { su: 16, rec: 14, blk: -14 }, 'sp.bKH': { su: 18, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
     salary: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 6, rec: 16, blk: -8 }, 'bf.lp': { su: 12, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 14, rec: 0, blk: 0, hit: 12 }, 'bf.hk': { su: 12, rec: 16 } },
-    alchemist: { 'sp.fK': { su: 12, rec: 14, blk: -14 }, 'sp.fKH': { su: 18, rec: 14, blk: -12 }, 'sp.fP': { su: 16, rec: 18, blk: -14 }, 'sp.fPH': { su: 16, rec: 16, blk: -16 }, 'sp.bKH': { su: 24, rec: 16, blk: -14 },
+    alchemist: { 'sp.fK': { su: 12, rec: 14, blk: -14 }, 'sp.fKH': { su: 24, rec: 14, blk: -12 }, 'sp.fP': { su: 16, rec: 18, blk: -14 }, 'sp.fPH': { su: 16, rec: 16, blk: -16 }, 'sp.bKH': { su: 24, rec: 16, blk: -14 },
       'sp.bP': { su: 14, rec: 16, blk: -12 }, 'sp.bPH': { su: 16, rec: 16, blk: -14 }, 'bf.lp': { su: 14, rec: 10, blk: -10 }, 'bf.hk': { su: 24, rec: 16, blk: -14 }, 'bf.hp': { su: 22, rec: 18, blk: -16 }, 'bf.lk': { su: 14, rec: 16, blk: -14 } },
     staff: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fK': { su: 18, rec: 16, blk: -14 }, 'sp.fKH': { su: 22, rec: 12, blk: -14 }, 'bf.hp': { su: 18, rec: 14, blk: -10 } },
     paladin: { 'sp.bP': { su: 4, rec: 8 }, 'sp.fPH': { su: 14, rec: 16 }, 'sp.fKH': { su: 24, rec: 14, blk: -14 }, 'bf.lp': { su: 14, rec: 0, blk: 0, hit: 4 }, 'bf.hp': { su: 18, rec: 0, blk: 0, hit: 12 } },
@@ -176,7 +176,7 @@ const airBB = (a, mv) => { const S = typeof SPEC !== 'undefined' ? (SPEC[a.ch.lo
       const r = base.apply(this, arguments); mv.bounce = sv[0]; mv.launch = sv[1]; return r; } }
   return base.apply(this, arguments); }; }
 { const base = applyHit; applyHit = function (a, d, h) { const mv = a && a.state === 'attack' && a.move, t = mv && mv.f171t; // Hohen's golem blows carry their own launch / knockdown in the hit they send: a plain 1.7.1 command strips it there too
-  if (t && t.plain && h && a.golem && (h.launch || h.kd || h.bounce || h.juggle)) arguments[2] = h = { ...h, launch: false, kd: false, bounce: false, relaunch: false, juggle: false };
+  if (t && t.plain && h && a.golem && h.label !== 'Golem Heave' && (h.launch || h.kd || h.bounce || h.juggle)) arguments[2] = h = { ...h, launch: false, kd: false, bounce: false, relaunch: false, juggle: false };
   return base.apply(this, arguments); }; }
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments); const mv = a && a.state === 'attack' && a.move, t = mv && mv.f171t; if (!t || !d || mv.startup >= 900) return r;
   const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf);

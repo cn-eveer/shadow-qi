@@ -22,9 +22,9 @@ DEMO_VS.miles = 'ninja';
   Object.assign(POSES, {
     mlIdle: P(22, 62, 150, -48, 10, 32, -8, -40, -80), mlHit: P(-28, -34, 30, -60, 10, 16, 14, -26, -50), mlCrouch: P(42, 70, 138, 40, 120, ...CL),
     // normals: quick and light — a jab, a front kick, a palm strike, a high roundhouse
-    mlUW: P(12, -30, 40, 40, 100, 70, -50, -28, -16), mlU: P(14, -36, 40, 40, 96, 104, 98, -32, -22),
-    mlJW: P(8, 50, 118, 30, 108, 46, -34, -28, -16), mlJ: P(16, 62, 112, 30, 100, 88, 72, -30, -20),
-    mlIW: P(-14, -30, 40, 40, 96, 162, 150, -28, -16), mlI: P(30, -36, 30, 50, 90, 62, 52, -42, -26),
+    mlUW: P(12, 36, 150, 34, 120, 30, -8, -26, -14), mlU: P(26, 92, 92, 36, 140, 36, -8, -30, -16), // (1.7.23: U is a jab)
+    mlJW: P(10, 70, 150, 58, 140, 22, -6, -26, -14), mlJ: P(-2, 112, 150, 102, 146, 104, -14, -4, -4), // (1.7.23: J is a knee)
+    mlIW: P(12, 14, 96, 36, 120, 30, -8, -26, -14), mlI: P(36, 96, 168, 36, 124, 30, -6, -38, -34), // (1.7.23: I is a hook)
     mlKW: P(12, 40, 100, -20, 60, 22, -64, -26, -14), mlK: P(-12, 40, 100, -50, 10, 102, 98, -32, -18),
     mldUW: P(44, 40, 100, 40, 100, ...CL), mldU: P(52, 30, 80, 22, 60, 88, 82, ...CL.slice(2)), mldJW: P(42, 60, 100, 30, 90, ...CL), mldJ: P(50, 52, 82, 40, 70, 98, 92, 20, -90),
     mldIW: P(46, 40, 90, 30, 80, ...CL), mldI: P(-16, 30, 90, 10, 70, 142, 150, -22, -20), mldKW: P(46, 50, 90, 40, 80, ...CL), mldK: P(58, 60, 90, 40, 80, 92, 88, 40, -84),
@@ -61,9 +61,9 @@ const ML_D = { mlCutting: { run: 320 }, mlLowPass: { run: 300 }, mlStraight: { r
   const move = (nm, su, ac, rc) => NH(nm, null, su, ac, rc, null, null, [0, 1, 0, 1], 0, { mlMove: true }); // (movement only: no hit, no guard numbers)
   SPEC_DATA.miles = [
     // normals: 2 frames sooner than the others', 3 frames longer to recover
-    { c: 'U', nm: 'Rush Snap Kick', hits: [mv('Rush Snap Kick', 'high', 4, 2, 9, -6, 2, [46, 84, 92, 114], 16, { st: 12, cx: 'tech' })] },
-    { c: 'J', nm: 'Quick Kick', hits: [mv('Quick Kick', 'mid', 3, 3, 9, -6, 2, [42, 82, 40, 76], 20, { st: 8, cx: 'tech' })] },
-    { c: 'I', nm: 'Sprint Axe Heel', hits: [mv('Sprint Axe Heel', 'ovh', 7, 5, 11, -8, 5, [38, 108, 40, 140], 34, { st: 8, cx: 'tech' })] },
+    { c: 'U', nm: 'Flash Jab', hits: [mv('Flash Jab', 'high', 4, 2, 9, -6, 2, [46, 84, 92, 114], 16, { st: 12, cx: 'tech' })] },
+    { c: 'J', nm: 'Snap Knee', hits: [mv('Snap Knee', 'mid', 3, 3, 9, -6, 2, [38, 76, 40, 76], 20, { st: 8, cx: 'tech' })] },
+    { c: 'I', nm: 'Sprint Hook', hits: [mv('Sprint Hook', 'high', 7, 5, 11, -8, 5, [40, 100, 92, 124], 34, { st: 8, cx: 'tech' })] },
     { c: 'K', nm: 'Flash Roundhouse', hits: [mv('Flash Roundhouse', 'mid', 5, 4, 15, -6, 4, [44, 100, 50, 100], 40, { st: 12, cx: 'tech' })] },
     { c: '↓ + U', nm: 'Low Shin Kick', hits: [mv('Low Shin Kick', 'low', 5, 2, 9, -8, 3, [50, 80, 10, 28], 14, { st: 10, cx: 'tech' })] },
     { c: '↓ + J', nm: 'Ankle Flick', hits: [mv('Ankle Flick', 'low', 6, 3, 11, -10, 3, [45, 92, 6, 24], 19, { st: 12, cx: 'tech' })] },
@@ -76,8 +76,7 @@ const ML_D = { mlCutting: { run: 320 }, mlLowPass: { run: 300 }, mlStraight: { r
     { c: '(in air) K', nm: 'Air Heel', hits: [mv('Air Heel', 'mid', 8, 8, 6, 6, 14, [28, 85, 54, 70], 30, { aa: [28, 85, 42, 58], st: 0, cx: 'air', air: 30, ar: 12 })] },
     { c: '(in air) ↓ + K', nm: 'Air Dive', hits: [mv('Air Dive', 'mid', 9, 6, 20, -14, 'hit:down', [20, 80, -40, 70], 36, { cx: 'air' })] },
     // strings
-    { c: 'U, I', nm: 'Snap and Rising Kick', hits: [mv('Rush Snap Kick', 'high', 4, 2, null, null, null, [46, 80, 92, 112], 11, { st: 12, cx: 'tech' }), mv('Rising Kick', 'high', 11, 5, 22, -12, 'hit:launch', [30, 70, 95, 150], 44, { st: 32 })] },
-    { c: 'J, K', nm: 'Kick and Roundhouse', hits: [mv('Quick Kick', 'mid', 3, 3, null, null, null, [42, 82, 40, 76], 12, { st: 8, cx: 'tech' }), mv('Finishing Roundhouse', 'mid', 10, 4, 19, -12, 'hit:kd', [44, 100, 50, 100], 46, { st: 12 })] },
+    { c: 'J, K', nm: 'Kick and Roundhouse', hits: [mv('Snap Knee', 'mid', 3, 3, null, null, null, [38, 76, 40, 76], 12, { st: 8, cx: 'tech' }), mv('Finishing Roundhouse', 'mid', 10, 4, 19, -12, 'hit:kd', [44, 100, 50, 100], 46, { st: 12 })] },
     // → →: the runs forward, THROUGH them (they end behind the opponent)
     { c: '→ → + U', nm: 'Flicker Step', hits: [move('Flicker Step', 6, 2, 4)] },
     { c: '→ → + I', nm: 'Cutting Line', hits: [mv('Cutting Line', 'mid', 12, 8, 30, -24, 'hit:launch', [-20, 95, 70, 130], 62)] },
@@ -155,7 +154,7 @@ SPEC_CFG.miles = {
 };
 
 Object.assign(LABEL_JA, {
-  'Rush Snap Kick': '疾走スナップ蹴り', 'Quick Kick': '速蹴り', 'Sprint Axe Heel': '疾走かかと落とし', 'Flash Roundhouse': '閃光の回し蹴り', 'Low Shin Kick': '下段すね蹴り', 'Ankle Flick': '足払い', 'Rising Heel': '跳ね上げ蹴り', 'Slide Sweep': 'スライド足払い',
+  'Flash Jab': '閃光ジャブ', 'Snap Knee': '膝蹴り', 'Sprint Hook': '疾走フック', 'Flash Cross': '閃光クロス', 'Back Hook': '背後フック', 'Blink Knee': '瞬間膝蹴り', 'Whip Roundhouse': '鞭の回し蹴り', 'Line Kick': '一直線の蹴り', 'Return Streak': '折り返しの疾走', 'Blink Jab': '瞬間ジャブ', 'Meteor Heel': '流星かかと', 'Flash Roundhouse': '閃光の回し蹴り', 'Low Shin Kick': '下段すね蹴り', 'Ankle Flick': '足払い', 'Rising Heel': '跳ね上げ蹴り', 'Slide Sweep': 'スライド足払い',
   'Air Snap Kick': '空中スナップ蹴り', 'Air Flick': '空中速蹴り', 'Air Drop Heel': '空中落とし蹴り', 'Air Heel': '空中かかと', 'Air Dive': '空中ダイブ', 'Snap and Rising Kick': 'スナップと突き上げ蹴り', 'Rising Kick': '突き上げ蹴り', 'Kick and Roundhouse': '蹴りと回し蹴り', 'Finishing Roundhouse': '仕上げの回し蹴り',
   'Flicker Step': '瞬身', 'Cutting Line': '切り裂く直線', 'Low Pass': '低い疾走', 'Straight Line': '一直線', 'Wall Kick Dash': '壁蹴りダッシュ', 'Sky Run': '空駆け', 'Charge Dash': 'チャージダッシュ', 'Rising Liner': '上昇の直線', 'Vertical Liner': '垂直の直線',
   'Air Flicker': '空中瞬身', 'Air Cut Kick': '空中切り裂き蹴り', 'Air Side Pass': '空中すれ違い', 'Air Line Kick': '空中直線蹴り', 'Air Kick-off': '空中蹴り出し', 'Air Rebound Kick': '空中跳ね返り蹴り', 'Air Back-flip Kick': '空中バク転蹴り', 'Air Back Kick': '空中後ろ蹴り',
@@ -180,4 +179,5 @@ NF_COMBOS.miles = [
 ];
 { const rowOf = r => SPEC_DATA.miles.find(x => x.c === r), nm = (st, M) => { const air = st.r.startsWith('(in air) '), r = air ? st.r.slice(9) : st.r, row = rowOf(st.r) || rowOf(r) || SPEC_DATA.miles.find(x => x.c === st.r); if (!row) return r; const n = row.c.includes(',') ? row.hits[st.h || 0].l : row.nm.replace(/^Lv\d Super: /, ''); return M ? (LABEL_JA[n] || n) : n; };
   const names = (d, ja) => { const o = []; for (const st of d.steps) { const n = nm(st, ja); if (st.k === 'string' || n === o[o.length - 1]) continue; o.push(n); } return o.join(ja ? '、' : ', '); };
-  NF_COMBOS.miles.forEach((d, i) => { const pre = d.awk ? 'Top Pace: ' : ''; d.n = 'Speed Chain ' + (i + 1) + ': ' + pre + names(d, false); NF_COMBO_JA[d.n] = '疾走の連携' + (i + 1) + '：' + (d.awk ? 'トップペース中・' : '') + names(d, true); }); }
+  NF_COMBOS.miles.forEach((d, i) => { const pre = d.awk ? 'Top Pace: ' : ''; d.n = 'Speed Chain ' + (i + 1) + ': ' + pre + names(d, false); NF_COMBO_JA[d.n] = '疾走の連携' + (i + 1) + '：' + (d.awk ? 'トップペース中・' : '') + names(d, true); })
+  { const B = { type: 'Juggles', n: 'Sprint Barrage: 10 hits', tier: 'Long · strong', bars: '0', ax: 200, bx: 290, steps: [{ r: 'U' }, { r: 'U', k: 'mbRoute' }, { r: 'J', k: 'mbRoute' }, { r: 'I', k: 'mbRoute' }, { r: 'J', k: 'mbRoute' }, { r: 'K', k: 'mbRoute' }, { r: '→ → + K', k: 'mbRoute' }, { r: '→ → + U', k: 'mbRoute' }, { r: 'U', k: 'mbRoute' }, { r: 'K', k: 'mbRoute' }] }; NF_COMBOS.miles.unshift(B); NF_COMBO_JA[B.n] = 'スプリントバラージ：10ヒット'; } }

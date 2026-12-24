@@ -360,7 +360,7 @@ function drawHitBox(b, col, fillA, lineA) {
   ctx.strokeStyle = `rgba(${col},${lineA})`; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h); ctx.restore();
 }
 function drawHitboxDebug() {
-  for (const f of fighters) { if (f.hidden) continue; if (!lbOn(f)) drawHitBox(hurtbox(f, !!f.juggle, true), '90,180,255', 0.16, 0.85); if (f.golem && !f.golem.broken && !f.golem.hidden) { drawHitBox(golemBox(f.golem), '90,180,255', 0.12, 0.7); if (f.golem.dbgParts && game.frame - f.golem.dbgMf <= 1) for (const b of f.golem.dbgParts) drawHitBox(b, '255,70,70', 0.3, 0.95); } } // (Hohen's golem: its own hurtbox, and its blow while it's out)
+  for (const f of fighters) { if (f.hidden) continue; if (!lbOn(f)) drawHitBox(hurtbox(f, !!f.juggle, true), '90,180,255', 0.16, 0.85); if (f.golem && !f.golem.broken && !f.golem.hidden) { drawHitBox(golemBox(f.golem), '90,180,255', 0.12, 0.7); if (f.golem.dbgParts && f.golem.act && f.golem.dbgAct === f.golem.act && f.golem.dbgT === f.golem.act.t) for (const b of f.golem.dbgParts) drawHitBox(b, '255,70,70', 0.3, 0.95); } } // (Hohen's golem: its own hurtbox, and its blow while it's out)
   for (const f of fighters) {
     const mv = f.state === 'attack' && f.move; if (!mv || !mv.hitbox) continue;
     if (f.mf <= (mv.hitFrom != null ? mv.hitFrom : mv.startup) || f.mf > mv.startup + mv.active) continue; // (only while it can actually hit: checkHits' own window)
@@ -681,6 +681,7 @@ function applyHit(a, d, h, side, hb, hu) {
   if (a.ch.dmgFn) dmg = a.ch.dmgFn(a, d, h, dmg); // (a fighter's own damage rule: Kuro's frame data page)
   { const rm = RISE_MULT[Math.min((d.rises || '').length, RISE_MULT.length - 1)]; if (rm < 1 && dmg > 0) dmg = Math.max(1, Math.round(dmg * rm)); } // (1.7.7: the more lifts and bounces the combo has used, the less every following blow does)
   dmg = Math.max(1, Math.round(dmg * cmdMul(a, h)));
+  if (typeof dmgTune === 'function') dmg = dmgTune(a, h, dmg); // (js/damage-tune.js: throws 200, Lv2 280)
   if (h.noDmg) dmg = 0; // (a blow that only catches them — the devil's Hell Chain drags them in, it doesn't hurt)
   if (d.extendBonus && !isSup) { dmg += d.extendBonus; d.extendBonus = 0; popText(d.x, GROUND - d.y - 175, L('EXTENDED +', '追撃ボーナス +') + EXTEND_BONUS, '255,225,140'); } // (the second lift or bounce extends the combo: a one-time bonus)
   { const ab = d.greenHp > 0 ? Math.min(d.greenHp, dmg) : 0; if (ab) { d.greenHp -= ab; d.greenFlash = 8; } d.hp = Math.max(0, d.hp - (dmg - ab)); } /* (Uru's extra green health goes first; once it is gone he is the same as everyone) */ if (game.training) { const c = game.dmgCtr; game.dmgCtr = { side: a.side, last: dmg, total: (d.combo <= 1 || !c || c.side !== a.side ? 0 : c.total) + dmg, n: d.combo <= 1 || !c || c.side !== a.side ? 1 : c.n + 1, t: game.demo ? 600 : 240, hist: [...(d.combo <= 1 || !c || c.side !== a.side ? [] : c.hist), { l: h.label || (a.move && a.move.label) || '', dm: dmg }].slice(-40) }; } // (training: the damage counter — the last hit, and the whole combo)

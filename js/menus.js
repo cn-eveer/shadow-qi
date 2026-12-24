@@ -81,6 +81,8 @@ function stringsOf(ch) { // every ground string a fighter has, from his own stri
   const out = [], walk = (keys, chain) => { if (!chain || keys.length >= 5) return;
     for (const [b, id] of Object.entries(chain)) { const d = st[id]; if (!d || !STR_BTN[b] || d.air || d.jug) continue; const k = [...keys, STR_BTN[b]]; out.push({ cmd: k.join(', '), label: d.label }); walk(k, d.chain); } };
   walk(['U'], start.p); walk(['J'], start.k);
+  if (ch === 'gunman') return out.filter(s => !s.cmd.startsWith('U,')); // (1.7.23: the Lead Storm route replaces Jesse's U strings)
+  if (ch === 'psychic') return out.filter(s => !s.cmd.startsWith('J,')); // (1.7.23: the Spell Route replaces Lyra's J strings)
   return out;
 }
 let repCh = '', repId = 0, repMoves = [];
@@ -90,7 +92,7 @@ function repInput(tok) { // one command → its input (null: not one this can do
   return inp;
 }
 function repSteps(cmd) { // a command → the presses that do it (as the sample combos play them)
-  cmd = cmd.replace(/（長押し）/, ' (hold)').replace(/\s+/g, ' ').trim();
+  cmd = cmd.replace(/\bO\b|パンチ ?\+ ?キック/g, 'Punch + Kick').replace(/（長押し）/, ' (hold)').replace(/\s+/g, ' ').trim();
   if (/^(U \+ J|Punch \+ Kick)$/.test(cmd)) return { steps: [S(cmd, 'start', { btn: 'lp', sup: true })], sup: true };
   { const sm = cmd.match(/^(← ← \+ |→ → \+ |↓ \+ )Punch \+ Kick$/); if (sm) { const inp = { btn: 'hp', sup: true }; if (sm[1].startsWith('←')) inp.bb = true; else if (sm[1].startsWith('→')) inp.ff = true; else inp.down = true; return { steps: [S(cmd, 'start', inp)], sup: true }; } } // (← ← + O, → → + O and ↓ + O: the Lv2, the Lv3 and the tackle, for the training dummy too)
   const hold = /\(hold\)/.test(cmd); cmd = cmd.replace(/ ?\(hold\)/, '');
@@ -501,7 +503,7 @@ new MutationObserver(() => requestAnimationFrame(fitOverlay)).observe(ov, { chil
 addEventListener('resize', () => requestAnimationFrame(fitOverlay));
 const TOUCH_KEYS = ['left', 'right', 'up', 'down', 'lp', 'hp', 'lk', 'hk', 'sp'];
 const TOUCH_MAIN = { 'lp+hp': ['GRAB', 'つかみ'] }; // (a button whose big text is a word, not a key: it follows the language too)
-const TOUCH_LABELS = { lp: ['Light P', '弱P'], hp: ['Heavy P', '強P'], sp: ['P + K', 'P+K'], lk: ['Low K', '下段K'], hk: ['Mid K', '中段K'], 'lp+hp': ['U + I', 'U+I'] }; // (the small label under each touch button)
+const TOUCH_LABELS = { lp: ['Light P', '弱P'], hp: ['Heavy P', '強P'], sp: ['Super', '超必'], lk: ['Low K', '下段K'], hk: ['Mid K', '中段K'], 'lp+hp': ['U + I', 'U+I'] }; // (the small label under each touch button)
 let touchLang = '';
 let lastMenuView = null;
 function updateTouchUI() { // shown only on a phone or tablet, during play (not in menus or pauses); watching samples or CPU vs CPU, only the pause button (the way back to the menu)
