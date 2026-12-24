@@ -515,7 +515,7 @@ function updateTouchUI() { // shown only on a phone or tablet, during play (not 
   if (IS_MOBILE) { const mv = game.mode === 'menu' || game.mode === 'online' || game.mode === 'select'; if (mv !== lastMenuView) { lastMenuView = mv; layoutTouch(); requestAnimationFrame(fitOverlay); } }
   const portrait = IS_MOBILE && innerHeight > innerWidth;
   if (rotUI.hidden === portrait) { rotUI.hidden = !portrait; if (portrait && game.mode === 'fight' && !game.paused && !NET.on && !game.demo) togglePause(true); } // turned upright mid-fight: pause
-  if (portrait) { const ja = game.lang === 'ja'; document.getElementById('rotTxt').textContent = ja ? 'スマホを横向きにしてください' : 'Turn your phone sideways to play'; document.getElementById('rotSub').textContent = ja ? 'Shadow ✕ Qi は横画面でプレイします' : 'Shadow ✕ Qi plays in landscape'; }
+  if (portrait) { const ja = game.lang === 'ja'; document.getElementById('rotTxt').textContent = ja ? '画面を横向きにしてください' : 'Turn your phone sideways to play'; document.getElementById('rotSub').textContent = ja ? 'Shadow ✕ Qi は横画面でプレイします' : 'Shadow ✕ Qi plays in landscape'; }
 }
 updateTouchUI();
 // training: the 技表 over the game (L), three tabs (C, or tap them): 技 — your moves one at a time, name and command (from the move list);
