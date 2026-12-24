@@ -6,12 +6,13 @@ let HS_ON = true;
 if (HS_ON && OR_ON) {
   const hp = GOLEM_ACT.hp;
   GOLEM_ACT.palm = { ...hp, grab: false, rec: 22, recHit: 14, h: { dmg: 40, stun: 22, bstun: 14, push: 2.5, hitstop: 9, str: 1, gdrain: 9, grab: false, height: 'mid', label: 'Ring Strike', heavy: true } };
-  OR_SHAPE.palm = { ...OR_SHAPE.hp }; HA_MELEE.add('palm'); HA_POSE.palm = [[-45, 105, 40, 135, 'stand', -5], [90, 90, -25, 100, 'lunge', 8]];
+  GOLEM_ACT.palmS = { ...GOLEM_ACT.palm, rec: 18, recHit: 14 }; // (the string's last hit; measured −18 on a guard: Hohen's own gesture sets when he is free)
+  OR_SHAPE.palm = OR_SHAPE.palmS = { ...OR_SHAPE.hp }; HA_MELEE.add('palm'); HA_MELEE.add('palmS'); HA_POSE.palm = [[-45, 105, 40, 135, 'stand', -5], [90, 90, -25, 100, 'lunge', 8]];
   OR_STANCE.palm = [[-45, 105, 20, 90, 'narrow'], [90, 90, -30, 40, 'fore']];
   HEIGHTS.alchemist['Ring Strike'] = 'mid'; if (typeof LABEL_JA !== 'undefined') LABEL_JA['Ring Strike'] = '環の打撃';
   const Lk = CHARS.alchemist.normalLook;
   for (const st of ['s', 'j']) Lk[st + 'p1'] = beat('Ring Strike', 'gTwin', 'palm');
-  STRINGS.alchemist.aGrab = beat('Ring Strike', 'gTwin', 'palm', { startup: 2 });
+  STRINGS.alchemist.aGrab = beat('Ring Strike', 'gTwin', 'palmS', { startup: 2 });
   // U + I (the grab key) still asks for the grab: remember which was pressed, and swap the move back when it starts
   { const base = update; update = function (f, o, inp) {
     if (f && f.key === 'alchemist' && inp) { if (inp.grab) f.orWantGrab = true; else if (inp.btn === 'hp') f.orWantGrab = false; }

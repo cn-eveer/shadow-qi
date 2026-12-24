@@ -364,7 +364,7 @@ function golemStrike(f, g, a, A, o) {
 }
 function golemOrder(f, kind) { // queue the golem's next blow (I while it holds them: the heave)
   const g = f.golem; if (!g || f.ko || g.broken) return;
-  if (g.hold) { if (kind !== 'hp' && kind !== 'palm' && kind !== 'upper') return; kind = 'heave'; }
+  if (g.hold) { if (kind !== 'hp' && kind !== 'palm' && kind !== 'palmS' && kind !== 'upper') return; kind = 'heave'; }
   g.queue = kind; g.qT = 0; g.qBy = f.serial;
 }
 function golemStart(f, kind, by) { const g = f.golem, o = other(f); if (!g || g.broken) return; g.facing = Math.sign(o.x - g.x) || g.facing; g.alt = !g.alt; g.act = { kind, t: 0, id: ++serial, hit: false, alt: g.alt, by: by != null ? by : g.qBy }; g.queue = null; if (['hp', 'heave', 'ham', 'upper'].includes(kind)) sfx('swing'); }
