@@ -14,10 +14,12 @@
   .card.tidy td.lab>span,.card.tidy .legend>div>span{display:block;margin:0;text-align:center;font-size:10px;font-weight:700;line-height:16px;border-radius:4px;white-space:nowrap;box-sizing:border-box}
   .card.tidy .ht{border:2px solid currentColor;line-height:14px;background:#fff} .card.tidy .ht-h{color:#1d4ed8} .card.tidy .ht-b{color:#15803d} .card.tidy .ht-m{color:#c2410c} .card.tidy .ht-l{color:#7e22ce} .card.tidy .ht-t{color:#6b7280}
   .card.tidy td.lab>.tg.aa,.card.tidy .legend .tg.aa{background:#be123c;color:#fff} .card.tidy td.lab>.tg.arm,.card.tidy .legend .tg.arm{background:#5b4330;color:#fff} .card.tidy td.lab>.tg.inv,.card.tidy .legend .tg.inv{background:#111827;color:#fff;box-shadow:none} .card.tidy td.lab>.tg.can,.card.tidy .legend .tg.can{background:#0f766e;color:#fff}
-  .card.tidy .fv{display:block;margin-top:3px;color:#222;opacity:1;font-size:12px}
+  .card.tidy .fv{display:block;margin-top:3px;color:#0e6e78;opacity:1;font-size:12px;line-height:1.5}
+  .card.tidy .intro span{display:block;margin:3px 0;padding-left:8px;border-left:4px solid;font-size:13px;line-height:1.5} .card.tidy .intro .i0{color:#1f2937} .card.tidy .intro .i1{color:#1d4ed8} .card.tidy .intro .i2{color:#b45309}
   .card.tidy .legend{border:1px solid currentColor;border-radius:8px;padding:6px 10px;margin:6px 0 10px;font-size:12px}
   .card.tidy .legend>b{display:block;margin-bottom:4px}
   .card.tidy .legend>div{display:grid;grid-template-columns:82px minmax(0,1fr);column-gap:8px;align-items:start;margin:3px 0}
+  .card.tidy tr.sec td .more{font-weight:400;font-size:12px;line-height:1.5}
   .card.tidy tr.sec td{font-weight:800;font-size:13px;padding:12px 6px 4px;border-bottom:2px solid currentColor;opacity:.85}
   .card.tidy .more{display:none;opacity:.75;margin-top:2px} .card.tidy.full .more{display:block}
   .card.tidy .notes{display:none} .card.tidy.full .notes{display:block}
@@ -45,6 +47,22 @@
   const AIR = /\(in air\)|\(air\)|（空中）|（?空中）?で?\s*[：:]?|in the air\s*[:：]?|in air\s*[:：]?|^air\s/i;
   const code = cmd => { let x = norm(cmd); const air = AIR.test(x); x = x.replace(AIR, '').trim(); const m = x.match(/^(→ → \+ |← ← \+ |← → \+ |↓ \+ )?([UIJK])$/); if (!m) return null; const d = m[1] || ''; return (air ? 'air:' : '') + (d[0] === '↓' ? 'd' : d.startsWith('→') ? 'ff' : d.startsWith('← ←') ? 'bb' : d.startsWith('← →') ? 'bf' : '') + m[2]; };
   const clsOf = t => /頭|head/i.test(t) ? 'h' : /胴|body/i.test(t) ? 'b' : /中段|^Mid/i.test(t) ? 'm' : /下段|^Low/i.test(t) ? 'l' : /上段|^High/i.test(t) ? 'H' : '';
+  // short intros (owner: the long ones were hard to read): look / how to play / special rule, one line each, in three colours
+  const INTRO = {
+    kagu: [['A wandering swordswoman with a burning blade.', 'Every attack is a sword cut.', 'Land 5 hits and the blade catches fire: the next cut is stronger.'],
+      ['燃える刀を持つ、流浪の女剣士。', '攻撃はすべて刀。', '5回当てると刀が燃え、次の一太刀が強くなる。']],
+    mirai: [['A gadget girl with spring fists and jet boots.', '→ → rushes in on jets, ← ← uses a gadget.', 'Her air attacks are invincible, but anti-air still hits her.'],
+      ['バネの拳とジェット靴のガジェット少女。', '→→はジェットで突っ込み、←←は道具を使う。', '空中の攻撃は無敵。対空技だけは当たる。']],
+    tamer: [['A boy with a stone spear and three animal friends.', 'Don the mammoth, Garu the tiger, Sora the eagle.', 'The animals appear only while their move is out.'],
+      ['石の槍の少年と、3匹の仲間。', 'マンモスのドン、虎のガル、ワシのソラ。', '仲間は、その技を出している間だけ現れる。']],
+    miles: [['A runner who fights only with his legs.', 'Everything starts fast and recovers slowly.', 'He is light: he takes more damage than others.'],
+      ['脚だけで戦う走り屋。', 'どの技も出は速く、戻りは遅い。', '体は軽く、受けるダメージは大きめ。']],
+    alchemist: [['A doctor in a white coat, circled by stones.', 'The stones turn into armour, fists and boots when he attacks.', 'On his order they become a golem.'],
+      ['白衣の博士。まわりを石が回っている。', '攻撃すると、石がよろい・拳・靴になる。', '命令すると、石がゴーレムになる。']] };
+  function intro(card, ja) {
+    const t = INTRO[card.dataset.tab], p = card.querySelector('.blurb'); if (!t || !p) return;
+    p.classList.add('intro'); p.innerHTML = t[ja ? 1 : 0].map((x, i) => `<span class="i${i}">${x}</span>`).join('');
+  }
   function columns(card, ja) {
     const key = card.dataset.tab, li = ja ? 1 : 0, used = new Set();
     const seen = (typeof MOVE_HT === 'object' && MOVE_HT[key]) || {}, fv = (typeof MOVE_FLAVOR === 'object' && MOVE_FLAVOR[key] && MOVE_FLAVOR[key][ja ? 'ja' : 'en']) || {};
@@ -96,11 +114,18 @@
         const rest = parts.filter((_, k) => k !== i).join(ja ? '' : ' ');
         if (rest) { const more = document.createElement('small'); more.className = 'more'; more.textContent = rest; td.appendChild(more); }
       }
+      // a table with its own headings keeps its order; a heading that is really a long instruction is cut to one line (the rest under Details)
+      const heads = [...body.children].filter(tr => tr.children.length === 1 && tr.querySelector('b'));
+      for (const tr of heads) {
+        tr.classList.add('sec'); const td = tr.children[0], full = td.textContent.trim(); td.colSpan = 3;
+        if (full.length > (ja ? 40 : 90)) { td.innerHTML = `<b>${ja ? 'ゴーレムの追撃：指示のあと U・I・J・K（2回まで）' : 'Golem follow-ups: after an order, press U, I, J or K (up to two)'}</b><small class="more"></small>`; td.querySelector('small').textContent = full; }
+      }
+      if (heads.length) continue;
       if (rows.length < 8) continue; // (the string tables are one list already)
       const by = { n: [], a: [], s: [], v: [], o: [] }; let g = 'n';
       for (const tr of rows) { if (!tr.classList.contains('sub')) g = group(tr, tr.children[tr.children.length - 1].textContent.trim()); by[g].push(tr); } // (a follow-up stays under its move)
       for (const k of Object.keys(by)) if (by[k].length) { body.insertAdjacentHTML('beforeend', `<tr class="sec"><td colspan="3">${SEC[k][li]}</td></tr>`); for (const tr of by[k]) body.appendChild(tr); }
     }
-    columns(card, ja);
+    columns(card, ja); intro(card, ja);
   }
 })();
