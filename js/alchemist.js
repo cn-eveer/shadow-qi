@@ -272,10 +272,12 @@ function opusFrame(f, o, mf) {
   if (mf === FLY[0]) { sfx('break'); game.shake = Math.max(game.shake, 5); for (let i = 0; i < 18; i++) parts.push({ type: 'spark', x: c.gx + rnd(-40, 40), y: GROUND - rnd(20, 150), vx: rnd(-4, 4), vy: rnd(-2, 4), life: 16, max: 16, col: '200,160,100' }); } // it bursts apart
   if (!c.fixed && mf > FLY[0] && mf < FLY[1]) c.cx = lerp(c.cx, o.x, 0.35); // (the stones home in on them)
   if (mf === FLY[1]) { if (!c.fixed) c.cx = clamp(o.x, WALL_L + 40, WALL_R - 40); sfx('hitH'); game.shake = Math.max(game.shake, 7);
-    const grounded = o.y <= 30 || ['hitstun', 'knock', 'stunned', 'gbreak', 'down'].includes(o.state); // (unblockable: in the air or outside the circle is the escape)
+    const inside = c.fixed && Math.abs(o.x - c.cx) < cfg.rx; // (the marked circle: leaving it is the ONLY way out)
+    if (inside) { o.invul = 0; o.airInvOn = false; o.hidden = false; o.move = null; o.juggle = false; o.aegisT = 0; setState(o, o.y > 0 ? 'jump' : 'stand'); } // (no jump, invincibility, armour or parry gets them out of it)
+    const grounded = inside || o.y <= 30 || ['hitstun', 'knock', 'stunned', 'gbreak', 'down'].includes(o.state);
     if (!grounded) { popText(o.x, GROUND - o.y - 190, L('DODGED', 'かわした'), '200,220,255'); c.missed = true; }
     else if (c.fixed && Math.abs(o.x - c.cx) >= cfg.rx) c.missed = true;
-    else if (Math.abs(o.x - c.cx) < (c.fixed ? cfg.rx : 90)) { columnHit(f, o, { dmg: 30, stun: 30, bstun: 20, push: 0, juggle: true, hitstop: 8, gdrain: 10, label: mv.label, superHit: true, unblockable: true }); if (o.state === 'hitstun' || o.state === 'knock') { c.bind = true; popText(o.x, GROUND - 200, L('ENCASED!', '岩封じ！'), '255,215,140'); } } }
+    else if (Math.abs(o.x - c.cx) < (c.fixed ? cfg.rx : 90)) { columnHit(f, o, { dmg: 30, stun: 30, bstun: 20, push: 0, juggle: true, hitstop: 8, gdrain: 10, label: mv.label, superHit: true, unblockable: true, ...(inside ? { box: { x0: c.cx - cfg.rx, x1: c.cx + cfg.rx, y0: 0, y1: 900 } } : {}) }); if (o.state === 'hitstun' || o.state === 'knock') { c.bind = true; popText(o.x, GROUND - 200, L('ENCASED!', '岩封じ！'), '255,215,140'); } } }
   if (c.bind && !c.burst && !o.ko) { if (o.state !== 'stunned') { setState(o, 'stunned'); o.stunKind = 'held'; } o.stunT = 12; o.x = c.cx; o.vx = 0; o.vy = 0; o.juggle = false; if (o.y > 0) o.y = Math.max(0, o.y - 14); } // (the stone shell holds them: pulled down to the floor and kept there)
   const ti = cfg.throws.indexOf(mf);
   if (ti >= 0) { const an = Math.PI * (0.5 + ti * 2 / N), tx = c.cx + Math.cos(an) * cfg.rx; c.stones.push({ an, x0: f.x + f.facing * 30, y0: GROUND - f.y - 120, tx, t: 0 }); sfx('throw'); mv.throwT = mf; } // a stone thrown to each point of the circle

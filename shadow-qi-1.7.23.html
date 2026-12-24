@@ -2229,7 +2229,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Golem Meteor <small>Slams them into the floor (the bounce).</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Stone Comet <small>The finisher.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td><b>Magnum Opus</b> <small>Lv2 super (2 bars): the circling stones pack into one giant boulder that rolls straight along the floor, grinds them and bursts. Guard it (standing or crouching) or jump over it.</small></td><td class="cmd">← ← + U + J</td></tr>
-          <tr><td><b>Grand Opus</b> <small>Lv3 super (3 bars): a circle is marked where they stand, and a shell of rock closes there before it blasts them up. It can’t be guarded: walk, dash or jump out of the circle. In a combo it still catches them.</small></td><td class="cmd">→ → + U + J</td></tr>
+          <tr><td><b>Grand Opus</b> <small>Lv3 super (3 bars): a circle is marked where they stand, and a shell of rock closes there before it blasts them up. It can’t be guarded. The only way to avoid it is to get out of the circle (walk, dash or jump out); jumping in place or invincible moves don’t work. In a combo it still catches them.</small></td><td class="cmd">→ → + U + J</td></tr>
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 7–15 from any range up to ~280 px, launches (69 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="keys"><kbd>↓</kbd> + <kbd>U</kbd> + <kbd>J</kbd></td></tr>
           <tr><td>Falling Boulder <small>In the air. One great stone hurled down at them.</small></td><td class="cmd">→ → + I <small>(air)</small></td></tr>
           <tr><td><b>Golem Armour</b> <small>Power-up: P + K, 1 bar (of the three-bar meter, like the others’ power-up; no separate fusion gauge). The golem comes apart and its pieces lock onto him one by one, boots to helmet. As the armour slams on, anyone standing close is left stunned. For ten seconds he fights in it himself, hitting harder, taking less damage, his techniques armoured (J his stone-knuckle, K a boulder kick, ↓ + K a low rock sweep); then it crumbles and the golem rises again. In it, his commands are like Tetsu’s:</small></td><td class="keys"><kbd>U</kbd> + <kbd>J</kbd></td></tr>
@@ -2305,7 +2305,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ゴーレムメテオ <small>床に叩きつける（バウンド）。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>彗星石 <small>締め。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td><b>大いなる錬成</b> <small>Lv2超必殺技（2ゲージ）：回る石がまとまって大岩になり、地面をまっすぐ転がる。当たると削りながら進んで砕ける。ガード（立ち・しゃがみ）するかジャンプで飛び越せる。</small></td><td class="cmd">← ← + U + J</td></tr>
-          <tr><td><b>大いなる業</b> <small>Lv3超必殺技（3ゲージ）：相手のいる場所に円が出て、そこに岩の殻が閉じて打ち上げる。ガード不能だが、歩き・ダッシュ・ジャンプで円の外へ出れば当たらない。コンボ中はそのまま捕まえる。</small></td><td class="cmd">→ → + U + J</td></tr>
+          <tr><td><b>大いなる業</b> <small>Lv3超必殺技（3ゲージ）：相手のいる場所に円が出て、そこに岩の殻が閉じて打ち上げる。ガード不能。避ける方法は円の外へ出ることだけ（歩き・ダッシュ・ジャンプ）。その場のジャンプや無敵技では避けられない。コンボ中はそのまま捕まえる。</small></td><td class="cmd">→ → + U + J</td></tr>
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。最初の1フレームから技の終わりまでアーマー（1発耐える・無敵ではない）。約280pxまでどこからでも7〜15Fで当たり、打ち上げる（ダメージ69）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="keys"><kbd>↓</kbd> + <kbd>U</kbd> + <kbd>J</kbd></td></tr>
           <tr><td>落下大岩 <small>空中。大きな石を相手へ投げ下ろす。</small></td><td class="cmd">→ → + I <small>（空中）</small></td></tr>
           <tr><td><b>ゴーレムアーマー</b> <small>1ゲージ消費（3ゲージの超必殺ゲージから。他のキャラのパワーアップと同じ。専用の融合ゲージはなくなった）。ゴーレムが砕け、ブーツからヘルメットまで一つずつ博士に装着される。装着される瞬間、近くの相手はスタンする。10秒間、博士自身が鎧で戦う——攻撃力が上がり、受けるダメージが減り、必殺技にアーマーが付く（Jは石拳、Kは岩の蹴り、↓＋Kは低い岩払い）。その後鎧は崩れ、ゴーレムが復活する。鎧の間のコマンドはテツと同じ：</small></td><td class="keys"><kbd>U</kbd> + <kbd>J</kbd></td></tr>
@@ -15275,10 +15275,12 @@ function opusFrame(f, o, mf) {
   if (mf === FLY[0]) { sfx('break'); game.shake = Math.max(game.shake, 5); for (let i = 0; i < 18; i++) parts.push({ type: 'spark', x: c.gx + rnd(-40, 40), y: GROUND - rnd(20, 150), vx: rnd(-4, 4), vy: rnd(-2, 4), life: 16, max: 16, col: '200,160,100' }); } // it bursts apart
   if (!c.fixed && mf > FLY[0] && mf < FLY[1]) c.cx = lerp(c.cx, o.x, 0.35); // (the stones home in on them)
   if (mf === FLY[1]) { if (!c.fixed) c.cx = clamp(o.x, WALL_L + 40, WALL_R - 40); sfx('hitH'); game.shake = Math.max(game.shake, 7);
-    const grounded = o.y <= 30 || ['hitstun', 'knock', 'stunned', 'gbreak', 'down'].includes(o.state); // (unblockable: in the air or outside the circle is the escape)
+    const inside = c.fixed && Math.abs(o.x - c.cx) < cfg.rx; // (the marked circle: leaving it is the ONLY way out)
+    if (inside) { o.invul = 0; o.airInvOn = false; o.hidden = false; o.move = null; o.juggle = false; o.aegisT = 0; setState(o, o.y > 0 ? 'jump' : 'stand'); } // (no jump, invincibility, armour or parry gets them out of it)
+    const grounded = inside || o.y <= 30 || ['hitstun', 'knock', 'stunned', 'gbreak', 'down'].includes(o.state);
     if (!grounded) { popText(o.x, GROUND - o.y - 190, L('DODGED', 'かわした'), '200,220,255'); c.missed = true; }
     else if (c.fixed && Math.abs(o.x - c.cx) >= cfg.rx) c.missed = true;
-    else if (Math.abs(o.x - c.cx) < (c.fixed ? cfg.rx : 90)) { columnHit(f, o, { dmg: 30, stun: 30, bstun: 20, push: 0, juggle: true, hitstop: 8, gdrain: 10, label: mv.label, superHit: true, unblockable: true }); if (o.state === 'hitstun' || o.state === 'knock') { c.bind = true; popText(o.x, GROUND - 200, L('ENCASED!', '岩封じ！'), '255,215,140'); } } }
+    else if (Math.abs(o.x - c.cx) < (c.fixed ? cfg.rx : 90)) { columnHit(f, o, { dmg: 30, stun: 30, bstun: 20, push: 0, juggle: true, hitstop: 8, gdrain: 10, label: mv.label, superHit: true, unblockable: true, ...(inside ? { box: { x0: c.cx - cfg.rx, x1: c.cx + cfg.rx, y0: 0, y1: 900 } } : {}) }); if (o.state === 'hitstun' || o.state === 'knock') { c.bind = true; popText(o.x, GROUND - 200, L('ENCASED!', '岩封じ！'), '255,215,140'); } } }
   if (c.bind && !c.burst && !o.ko) { if (o.state !== 'stunned') { setState(o, 'stunned'); o.stunKind = 'held'; } o.stunT = 12; o.x = c.cx; o.vx = 0; o.vy = 0; o.juggle = false; if (o.y > 0) o.y = Math.max(0, o.y - 14); } // (the stone shell holds them: pulled down to the floor and kept there)
   const ti = cfg.throws.indexOf(mf);
   if (ti >= 0) { const an = Math.PI * (0.5 + ti * 2 / N), tx = c.cx + Math.cos(an) * cfg.rx; c.stones.push({ an, x0: f.x + f.facing * 30, y0: GROUND - f.y - 120, tx, t: 0 }); sfx('throw'); mv.throwT = mf; } // a stone thrown to each point of the circle
@@ -29917,7 +29919,7 @@ class OpDemoCtrl {
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.23', date: '2026-12-21', notes: [
     'ホーエン：Lv2超必殺技を一新。大岩が地面を転がる（ガードかジャンプで避けられる）。',
-      'ホーエン：Lv3超必殺技は出した時の場所に円が固定。円の外へ出れば避けられる。',
+      'ホーエン：Lv3超必殺技は出した時の場所に円が固定。避けるには円の外へ出るしかない（その場ジャンプや無敵技は不可）。',
       'ホーエン：アーマー中に頭の上に出ていたゲージを削除。',
       'ホーエン：トレーニングの当たり判定表示に、ゴーレムと空中の石の技の攻撃判定が出るように。',
     'ホーエン：ゴーレムが「博士のまわりを回る石の輪」になり、石が飛んで攻撃する。立ち姿もまっすぐに。',
