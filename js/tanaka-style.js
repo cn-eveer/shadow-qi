@@ -298,7 +298,10 @@ function taShotMove(id) { const e = TA_SHOT[id], card = id === 'taCard';
 function taTrainFX(f, o, mv) { // the Rush Hour Express: a train of full carriages crossing the whole stage, from behind him to past them
   const H = mv.kHits, S0 = H[0].su, last = H[H.length - 1].su + H[H.length - 1].act, d = f.kDir || f.facing, mf = f.mf; if (mf < S0 - 18 || mf > last + 12) return;
   const k = clamp((mf - (S0 - 18)) / (last - (S0 - 18)), 0, 1), fade = mf > last ? Math.max(0, 1 - (mf - last) / 12) : 1, y = GROUND - 8, n = 5, CW = 230, GAP = 12;
-  const head = f.x - d * 700 + d * k * 1700; // (the first carriage's front)
+  if (mf <= S0 - 18 || mv.trainAt == null) mv.trainAt = o ? o.x : f.x + d * 200;
+  if (mf < S0 && o) mv.trainAt = o.x; // (1.7.23, owner: the blows landed while the train was still off to the side: the engine now REACHES them on the frame of the first blow)
+  const k0 = clamp((mf - (S0 - 18)) / 18, 0, 1), k1 = clamp((mf - S0) / Math.max(1, last - S0), 0, 1), from = f.x - d * 620, at = mv.trainAt + d * 10;
+  const head = mf < S0 ? from + (at - from) * k0 : at + d * k1 * 1000; // (the first carriage's front: it arrives at them, then the whole train runs over them)
   ctx.save(); ctx.globalAlpha = fade;
   if (mf < S0) { const a = clamp((mf - (S0 - 18)) / 14, 0, 1); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(f.x - d * 420, y - 90, 10, f.x - d * 420, y - 90, 220); g.addColorStop(0, `rgba(255,240,190,${0.6 * a})`); g.addColorStop(1, 'rgba(255,240,190,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x - d * 420, y - 90, 220, 0, Math.PI * 2); ctx.fill(); ctx.globalCompositeOperation = 'source-over'; } // (a headlamp growing down the tracks)
   for (let i = 0; i < n; i++) { const x1 = head - d * i * (CW + GAP), x0 = x1 - d * CW, xa = Math.min(x0, x1), w = CW;

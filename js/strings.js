@@ -249,9 +249,9 @@ Object.assign(STRINGS.staff, {
     drawFX(f) { if (f.mf > 14) return; fxLighter(() => { ctx.strokeStyle = 'rgba(255,210,110,.75)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(f.x, GROUND - f.y - 80, 120, 40, 0, f.mf * 0.7, f.mf * 0.7 + 4.4); ctx.stroke(); }); } }),
 });
 const LY_STR_K = 340, LY_STR_I = 330; // fixed spots in front of her where the string finishers are drawn (K's and I's own spots); the hit zone below reaches from close in (so the string still connects after U) out to K's / I's farthest hit
-const lyStrSpot = (f, o, d) => o && o.state === 'knock' ? o.x : clamp(f.x + f.facing * d, WALL_L + 20, WALL_R - 20); // (only someone caught in a juggle is found)
-const lyStrY = o => o && o.state === 'knock' ? o.y : 0;
-const lyStrHit = (f, o, d, hw, cx) => { const g = (o.x - f.x) * f.facing; return o.state === 'knock' ? lyNear(f, o) : g >= 90 && g <= d + hw && o.y < 110; }; // (hw: how far past the spot it still reaches; from 90 px out)
+const lyStrSpot = (f, o, d) => o && (o.state === 'knock' || (typeof lyHome === 'function' && lyHome(f, o))) ? o.x : clamp(f.x + f.facing * d, WALL_L + 20, WALL_R - 20); // (only someone caught in a juggle is found)
+const lyStrY = o => o && (o.state === 'knock' || (o.y > 0 && typeof lyHome === 'function' && lyHome(other(o), o))) ? o.y : 0;
+const lyStrHit = (f, o, d, hw, cx) => { const g = (o.x - f.x) * f.facing; if (typeof lyHome === 'function' && lyHome(f, o)) return true; return o.state === 'knock' ? lyNear(f, o) : g >= 90 && g <= d + hw && o.y < 110; }; // (hw: how far past the spot it still reaches; from 90 px out)
 Object.assign(STRINGS.psychic, {
   jRise: { kind: 'p', str: 1, label: 'Crystal Meteor', wind: 'psyRaise', pose: 'psyCast', jug: true, stay: true, startup: 19, active: 3, recovery: 17, dmg: 0, hitbox: null, relaunch: true, // a great magic circle opens high above them and a giant crystal meteor falls out of it
     onFrame: (f, o, mf) => { f.vx = 0; const S = f.move.startup; if (mf === 2) sfx('charge');

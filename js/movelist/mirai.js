@@ -7,6 +7,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h2>MIRAI<span>Gadget Girl</span></h2>
       <p class="blurb">A gadget girl: spring fists and blasters in the gauntlets, jets in the boots and the pack, wind from her palms. Jets burn orange, wind is white-blue, the blaster is pink. → → moves are rushes on her arm and leg jets; ← ← moves are gadgets. She steers in the air at all times (no air dash). Every attack she makes in the air has armor (v1.7.14, the hearts are gone): the first hit that lands on her during the blow is absorbed (it hurts, but the attack goes on) and costs guard meter; with the guard meter empty there is no armor. Her air techniques also take 10 guard meter to use. Throws and supers go through. Her air techniques leave her in the air: after one hits she can cancel into the next, up to six in one jump (eight in Full Boost). Her gadgets land two or three times each (for the damage of one blow). She takes about 18% more damage (850 HP). P + K is Full Boost for twenty seconds: wings of light, her jumps go about 1.35x as far and 1.15x as high, a heart comes back every 6.5 seconds, +10% damage.</p>
       <p class="note"><b>Armor (v1.7.14).</b> Jet Knuckle has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
+      <p class="note"><b>Air.</b> Every attack made in the air is invincible; only anti-air blows stop it.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
@@ -67,6 +68,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h2>ミライ<span>ガジェット少女</span></h2>
       <p class="blurb">ガジェットで戦う少女。腕にはバネの拳とブラスター、ブーツと背中のパックにジェット、手のひらから風。ジェットはオレンジの炎、風は白と水色、ブラスターはピンクの光。→→の技は腕や脚のジェットで突っ込む技、←←の技はガジェットを使う技。空中ではいつでも動きを操作できる（エアダッシュはなし）。空中で出す攻撃はすべてアーマー付き（v1.7.14・ハートは廃止）：攻撃中に受けた最初の1発は耐えて攻撃が続き、ガードゲージを使う。ガードゲージが空だとアーマーなし。空中技はガードゲージを10使う。投げと超必殺技は貫通する。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Jet Knuckleは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
+      <p class="note"><b>空中。</b>空中で出す攻撃はすべて無敵。対空技だけが当たる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
       <div class="scroll"><table>
         <tbody>

@@ -31,3 +31,11 @@ const lyField = f => { const L = other(f); return !!(L && L !== f && lyPow(L) &&
 { const base = startJump; startJump = function (f, inp) { const r = base.apply(this, arguments);
   if (lyField(f) && f.state === 'jump') { f.vy *= LH_JUMP; f.vx *= LH_JUMPX; } // (almost no jumping inside her range)
   return r; }; }
+/* (1.7.23, owner: the power-up did not cover her strings, and her normals could not reach the air) Powered, in range, target in the air: her ground
+   normals and string steps also open a circle ON the opponent; the box is that circle (drawn and hit together). */
+const lyAirAt = (f, mv) => { if (!mv || !(mv.normal || mv.inString) || !(mv.psyFist || mv.floorGlyph || mv.groundBurst)) return null; const O = other(f); return lyHome(f, O) && O.y > 30 ? O : null; };
+{ const base = lyraParts; lyraParts = function (f, mv, o) { const out = base.apply(this, arguments), O = lyAirAt(f, mv); if (!O) return out;
+  return [...(out || []), { x0: O.x - 40, x1: O.x + 40, y0: O.y + 20, y1: O.y + 150 }]; }; }
+{ const base = drawFighter; drawFighter = function (f) { const r = base.apply(this, arguments), mv = f.state === 'attack' && f.move, O = lyAirAt(f, mv);
+  if (O && f.mf >= 2 && f.mf <= mv.startup + mv.active) drawTriCircle(O.x, GROUND - O.y - 85, 46, f.mf <= mv.startup ? 0.55 : 1, f.mf * 0.08);
+  return r; }; }
