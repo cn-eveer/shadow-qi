@@ -17,7 +17,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Skimming Stones <small>For: a quick, safe low poke (frame 16, −4 on guard).</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Sky Shard <small>For: anti-air. A stone uppercut from a crouch (frame 13, reach 140px); crouching ducks it. −16 on guard.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Spiral Uppercut <small>For: starting a juggle (frame 18, launches). Punishable when guarded.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Orbit Clutch <small>For: beating a guard. Unblockable stone-arm grab (frame 18, about 150px), 200 damage in all; jump it or hit Hohen. While held, press I to throw them up and follow with a juggle (the grab has already done the 200 damage). Starting a super lets go of them.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Ring Strike <small>A heavy stone fist. Can be guarded (about −8), about +3 on hit, about 40 damage.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Orbit Clutch <small>For: beating a guard. Unblockable stone-arm grab (frame 18, about 150px), 200 damage in all; jump it or hit Hohen. While held, press I to throw them up and follow with a juggle (the grab has already done the 200 damage). Starting a super lets go of them.</small></td><td class="keys"><kbd>U</kbd>+<kbd>I</kbd></td></tr>
           <tr><td colspan="2"><b>Specials: one job each</b></td></tr>
           <tr><td>Order: Stone Ward <small>For: shots and pressure. The stones turn into the golem, which stands in front of him for 3 s and stops blows and shots. Lows, throws and supers get through. It also blocks walking and dashing: jump over it. It does not attack. No cooldown; no golem attacks while it stands.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Golem Tackle <small>For: a fast attack from mid range. The golem charges shoulder first (about 300px), knocks down, 70 damage; −12 on guard. On someone in the air: Golem Meteor, the golem leaps down and bounces them. One golem at a time; no cooldown.</small></td><td class="cmd">→ → + I</td></tr>
@@ -35,7 +36,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>U, U → Falling Moons <small>Overhead (mid): a crouching guard fails.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>U</kbd></td></tr>
           <tr><td>U, U → Skimming Stones <small>Low: a standing guard fails.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>J</kbd></td></tr>
           <tr><td>U, U → Saturn Ring <small>The longest reach.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>K</kbd></td></tr>
-          <tr><td>U, U → Orbit Clutch <small>Unblockable.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>I</kbd></td></tr>
+          <tr><td>U, U → Ring Strike <small>Can be guarded.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>I</kbd></td></tr>
           <tr><td>U, U → Spiral Uppercut <small>Launches; go into the juggle.</small></td><td class="cmd">U, U, ↓ + I</td></tr>
           <tr><td>Short strings <small>U, J, then the same finishers; or U, K straight away.</small></td><td class="keys"><kbd>U</kbd> <kbd>J</kbd> <kbd>U</kbd></td></tr>
           <tr><td>Orrery Route (10 inputs) <small>J first (hit or guarded). Press each one as the blow before it lands. The first six go on even when guarded; the last four only while you hit. ↓ + J in the middle is low.</small></td><td class="cmd">J U J U, ↓ + J, K, U, U, ↓ + I, → → + I</td></tr>
@@ -92,7 +93,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>地走り石 <small>用途：速くて安全な下段の牽制（16F、ガードで−4）。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>天突き石 <small>用途：対空。しゃがみから石の拳で突き上げる（13F、約140px）。しゃがむと当たらない。ガードで−16。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>螺旋昇り <small>用途：浮かせて空中コンボを始める（18F）。ガードされると反撃を受ける。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>環の掴み <small>用途：ガードを崩す。石の腕で掴む。ガード不能（18F、約150px）、ダメージは合計200。ジャンプか博士への攻撃で避ける。掴み中にIで放り投げて追撃できる（掴みの時点で200ダメージ）。超必殺技を出すと掴みは離れる。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>環の打撃 <small>重い石の拳。ガードできる（約−8）、ヒット時約+3、約40ダメージ。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>環の掴み <small>用途：ガードを崩す。石の腕で掴む。ガード不能（18F、約150px）、ダメージは合計200。ジャンプか博士への攻撃で避ける。掴み中にIで放り投げて追撃できる（掴みの時点で200ダメージ）。超必殺技を出すと掴みは離れる。</small></td><td class="keys"><kbd>U</kbd>+<kbd>I</kbd></td></tr>
           <tr><td colspan="2"><b>必殺技：それぞれ役割は一つ</b></td></tr>
           <tr><td>指示：石の盾環 <small>用途：飛び道具や攻めをしのぐ。回る石がゴーレムに変わり、3秒間博士の前に立って打撃と弾を止める。下段・投げ・超必殺技は抜ける。歩きとダッシュも止める（ジャンプで越えられる）。攻撃はしない。クールダウンなし。立っている間はゴーレムの攻撃は出せない。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>石人タックル <small>用途：中距離からの速い攻撃。肩から突進（約300px）、ダウン、70ダメージ、ガードで−12。空中の相手にはゴーレムメテオ（飛びかかってバウンド）。ゴーレムは一体だけ。クールダウンなし。</small></td><td class="cmd">→ → + I</td></tr>
@@ -110,7 +112,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>U、U → 落月 <small>中段：しゃがみガード不可。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>U</kbd></td></tr>
           <tr><td>U、U → 地走り石 <small>下段：立ちガード不可。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>J</kbd></td></tr>
           <tr><td>U、U → 星環薙ぎ <small>一番長く届く。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>K</kbd></td></tr>
-          <tr><td>U、U → 環の掴み <small>ガード不能。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>I</kbd></td></tr>
+          <tr><td>U、U → 環の打撃 <small>ガードできる。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>I</kbd></td></tr>
           <tr><td>U、U → 螺旋昇り <small>浮かせる。そのまま空中コンボへ。</small></td><td class="cmd">U、U、↓ + I</td></tr>
           <tr><td>短い連続技 <small>U、J から同じ締め。またはU、K。</small></td><td class="keys"><kbd>U</kbd> <kbd>J</kbd> <kbd>U</kbd></td></tr>
           <tr><td>星環連撃（10入力） <small>最初にJ（ヒットかガード）。前の一撃が当たるのを待ってから次を押す。6手目まではガードされても出せる。残り4手はヒット中だけ。途中の↓＋Jは下段。</small></td><td class="cmd">J U J U、↓ + J、K、U、U、↓ + I、→ → + I</td></tr>

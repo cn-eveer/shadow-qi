@@ -84,6 +84,9 @@ const KNUCKLE = { wind: 'alKnuckleW', pose: 'alKnuckle', startup: 6, recovery: 9
 const volleyBeat = lvl => (f, o, k) => { if (k <= 14 && k % 7 === 0) alchemistVolley(f, o, lvl, k / 7); }; // three stones, seven frames apart
 // the duet strings: up to three presses of U and J in any order, then a finisher
 const DUET1 = { lp: 'aU2', lk: 'aJ2', hp: 'aUp', dhp: 'aUp', hk: 'aVol' }, DUET2 = { lp: 'aHam', lk: 'aJF', hp: 'aUp', dhp: 'aUp', hk: 'aVol' };
+// a stone hurled DOWN at them from the air: aimed at their body, never flatter than 26° nor steeper than 66°, so it ends on the floor (fixed range)
+function airHurl(f, o, r, sp, h) { const d = f.facing, x0 = f.x + d * 30, y0 = f.y + 70, an = clamp(Math.atan2(y0 - (o.y + 65), Math.max(10, d * (o.x - x0))), 0.45, 1.15), vy = -Math.sin(an) * sp;
+  spawnPJ(f, 'stone', { dir: d, x: x0, y: y0, vx: d * Math.cos(an) * sp, vy, life: Math.ceil((y0 - 8) / -vy), r, glow: '255,190,80', h, delay: 2 }); sfx('throw'); }
 const hStone = (label, chain) => beat(label, 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 7, recovery: 13, near: KNUCKLE, also: (f, o) => hohenStone(f, o), chain, midHit: true }); // (the next press can come a little late and still string; midHit: on J, but a stone or a knuckle at body height — guard it standing)
 {
   const throwing = (label, fn, ex = {}) => beat(label, 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 9, recovery: 14, also: fn, ...ex });
@@ -247,8 +250,8 @@ function bedrockBurst(f, o) { // the end of the Bedrock Stride: his stone skin b
       if (!mv.spent) mv.active = Math.max(1, mf - mv.startup + 1); /* (the active window is the run so far: a guard / hit then counts only the recovery left, so it is 0 on guard like the others) */
       selfPunch(f, o, { box: [10, 100, 30, 165], dmg: 52, stun: 24, bstun: 14, push: 3, hitstop: 10, launch: true, launchVy: 12, gdrain: 15, label: 'Desperate Charge' /* (the heights table knows the blow by this label: Mid) */, heavy: true });
       if (f.hitConnected || close || mv.trav >= 280) { mv.spent = true; mv.active = Math.max(1, mf - mv.startup + 1); } } };
-  if (id === 'alAirBoulder') return { ...beat('Falling Boulder', 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 9, recovery: 14, also: (f, o) => alchemistStone(f, o, 70, { k: 2.6, sp: 12, big: true, label: 'Falling Boulder', h: { dmg: 76, gdrain: 14, push: 2, kd: true, kdVx: 7, kdVy: 6, hitstop: 9 } }) }), id, air: true }; // (→ → + I in the air: one great stone hurled down at them)
-  if (id === 'alAirRain') return { ...beat('Gem Drop', 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 8, recovery: 16, also: (f, o) => alchemistStone(f, o, 70, { k: 2.4, sp: 13, label: 'Gem Drop', h: { dmg: 70, gdrain: 8, push: 1.4, kd: true, kdVx: 6, kdVy: 6, hitstop: 8 } }) }), id, air: true }; // (← ← + K in the air: one glowing stone driven down at them)
+  if (id === 'alAirBoulder') return { ...beat('Falling Boulder', 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 9, recovery: 14, also: (f, o) => airHurl(f, o, 22, 15, { dmg: 76, stun: 22, bstun: 10, gdrain: 14, push: 2, kd: true, kdVx: 7, kdVy: 6, hitstop: 9, label: 'Falling Boulder' }) }), id, air: true }; // (→ → + I in the air: one great stone hurled down at them)
+  if (id === 'alAirRain') return { ...beat('Gem Drop', 'hoThrow', null, { noSmear: true, wind: 'hoThrowW', startup: 8, recovery: 16, also: (f, o) => airHurl(f, o, 12, 16, { dmg: 70, stun: 22, bstun: 10, gdrain: 8, push: 1.4, kd: true, kdVx: 6, kdVy: 6, hitstop: 8, label: 'Gem Drop' }) }), id, air: true }; // (← ← + K in the air: one glowing stone driven down at them)
   return smb(id); }; }
 TELLS.alchemist = { a: 'alStoneUp', b: 'alBrace', fx: 'gems' }; // (before a technique: three of his glowing stones circle his hands)
 TECH_TIER.alShield = 'fast'; TECH_TIER.alGolemTackle = 'fast'; TECH_TIER.alUpStone = 'fast'; TECH_TIER.alTrap = 'fast'; Object.assign(JUGGLE_SP, { afBeam: 'afjGeyser', afBoulder: 'afjHammer', afShoulder: 'afjShoulder', afBoulderRoll: 'afjSpiral' }); for (const k of ['afjGeyser', 'afjHammer', 'afjShoulder', 'afjSpiral']) RISING_IDS.add(k); TECH_TIER.afPillar = 'fast'; // (in the armour, on someone launched: the juggle versions)
@@ -361,7 +364,7 @@ function golemStrike(f, g, a, A, o) {
 }
 function golemOrder(f, kind) { // queue the golem's next blow (I while it holds them: the heave)
   const g = f.golem; if (!g || f.ko || g.broken) return;
-  if (g.hold) { if (kind !== 'hp' && kind !== 'upper') return; kind = 'heave'; }
+  if (g.hold) { if (kind !== 'hp' && kind !== 'palm' && kind !== 'upper') return; kind = 'heave'; }
   g.queue = kind; g.qT = 0; g.qBy = f.serial;
 }
 function golemStart(f, kind, by) { const g = f.golem, o = other(f); if (!g || g.broken) return; g.facing = Math.sign(o.x - g.x) || g.facing; g.alt = !g.alt; g.act = { kind, t: 0, id: ++serial, hit: false, alt: g.alt, by: by != null ? by : g.qBy }; g.queue = null; if (['hp', 'heave', 'ham', 'upper'].includes(kind)) sfx('swing'); }

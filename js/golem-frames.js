@@ -8,7 +8,7 @@ let GOLEM_NOW = true, GF_T0 = 0;
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments); const m = f && f.move;
   if (GOLEM_NOW && m && f.key === 'alchemist' && m.gKind && !m.super && !m.punchNow) {
     const g = f.golem, o = other(f);
-    let k = m.gKind; if (g && g.hold && (k === 'hp' || k === 'upper')) k = 'heave';
+    let k = m.gKind; if (g && g.hold && (k === 'hp' || k === 'palm' || k === 'upper')) k = 'heave';
     if (m.id === 'alGolemTackle' && o && o.state === 'knock' && o.juggle) k = 'meteor';
     const A = GOLEM_ACT[k];
     const prev = g && g.act, P = prev && GOLEM_ACT[prev.kind], spent = prev && P && !P.leap && prev.by !== f.serial && (prev.hit || prev.t >= P.su + P.ac); // (1.7.23: a blow that has landed or is past its active frames never delays the next order of a string)

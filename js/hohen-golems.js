@@ -215,8 +215,8 @@ const hwBare = f => hwOwn(f) && !!(f.gw || f.hgW || (f.golem.act && (f.golem.act
 const HW_STONE_SP = /^(alElbow|alBedrock|alOrbitBurst|alOpus|alOpusMax|alFuse)$/;
 { const base = hasArmor; hasArmor = function (f) { return hwBare(f) && haAct(f) && f.state === 'attack' ? false : base.apply(this, arguments); }; }
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) { const id = base.apply(this, arguments); return id && HW_STONE_SP.test(id) && hwBare(f) ? null : id; }; }
-{ const base = update; update = function (f, o, inp) { // (no stone-arm grab: a plain I does nothing while the golem is out)
-  if (f && f.key === 'alchemist' && inp && inp.btn === 'hp' && !inp.down && !inp.ff && !inp.bb && !inp.sup && hwBare(f) && !(hwPress(inp) && hwSource(f) && !(f.gw && f.gw.used && f.gw.used.hp))) arguments[2] = inp = { ...inp, btn: null }; // (a follow-up press is kept)
+{ const base = update; update = function (f, o, inp) { // (no stone-arm grab while the golem is out; a plain I still punches)
+  if (f && f.key === 'alchemist' && inp && inp.btn === 'hp' && f.orWantGrab && !inp.down && !inp.ff && !inp.bb && !inp.sup && hwBare(f) && !(hwPress(inp) && hwSource(f) && !(f.gw && f.gw.used && f.gw.used.hp))) arguments[2] = inp = { ...inp, btn: null }; // (a follow-up press is kept)
   return base.apply(this, arguments); }; }
 // a bare blow ends at his own fist or foot
 { const base = orBoxes; orBoxes = function (g, a, A) {
