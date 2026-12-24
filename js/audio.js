@@ -1,6 +1,6 @@
 'use strict';
 /* ================= audio ================= */
-// Everything is synthesised on the fly with Web Audio: no sound files.
+// Everything here is synthesised on the fly with Web Audio (the fighters' own recorded sounds are in fight-sounds.js and replace the blows, guards and techniques).
 // Master chain: sound effects and music → compressor → limiter → speakers, with a long stereo hall reverb on a send.
 let AC = null, sound = false /* (off by default: the Sound button turns it on) */, noiseBuf = null, music = true, BUS = null, REV = null, MUS = null, musTimer = null, SAT = null, VIB = null, CHOIR_M = null, CHOIR_S = null;
 function initAudio() {
