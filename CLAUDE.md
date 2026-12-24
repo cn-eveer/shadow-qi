@@ -438,3 +438,5 @@ Frames/hits (engine: `js/particles-rounds.js` `step()`, `js/state.js`, `js/hits.
 - **Readable move list (1.7.23, owner; council)** (`js/movelist-tidy.js`): a display pass over the cards: command first, grouped, one short line, numbers and notes behind "Details"; version strings stripped. Keep writing cards as before; keep the name in td[0] and the command in the last td (`moveListOf`).
 
 - **O key in commands (1.7.23, owner: 'パンチ + キック is unclear')** (`js/o-key.js`): "Punch + Kick" / "パンチ+キック" / "P + K" are SHOWN as `O` (pages and canvas); data keeps "Punch + Kick". Touch button label under O is Super / 超必.
+
+- **Move list columns, legend and look lines (1.7.23, owner: aligned labels; say what a move LOOKS like, never what it is for)** (`js/movelist-tidy.js`, `js/move-flavor.js`, `js/move-heights.js`): command | labels | name + one look line; the usage text sits under Details. A new or renamed move needs its `MOVE_FLAVOR` line (key `command|name`, with O for Punch + Kick, per language) and, if the card has no height word, a `MOVE_HT` entry (from `tools/qa/heights-audit.js`). The card's last td is still the command and td[0] the name (`moveListOf`).
