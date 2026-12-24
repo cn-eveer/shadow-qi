@@ -5,6 +5,7 @@
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.23', date: '2026-12-21', notes: [
+      'コマンド表などの「パンチ+キック」を「O」ボタンの表記にした（U+J の同時押しでも出る）。',
     '技表を読みやすく整理（コマンドを先頭に、種類ごとに並べ、数値は「詳しい説明」で表示）。',
       '田中：Lv3の急行電車が相手に届いてから当たるように。',
       'ライラ：パワーアップ中は連続技も相手を狙い、通常技も空中に届く。',
