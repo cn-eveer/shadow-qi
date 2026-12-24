@@ -2,15 +2,16 @@
 /* ================= online play (WebRTC through PeerJS; lockstep with input delay) ================= */
 // Both players run the same deterministic game. Each frame, every player sends their buttons for a frame a few
 // frames ahead (the input delay); a frame is simulated only once both players' buttons for it have arrived.
-const NETV = 10, NET_PREFIX = 'shadowqi-v' + NETV + '-', RAND_SLOTS = 8; // (a new version number = a fresh set of names on the matchmaking server: no leftovers of old versions or crashed tabs)
-const NBIT = { left: 1, right: 2, up: 4, down: 8, lp: 16, hp: 32, lk: 64, hk: 128, charge: 256, sp: 512 };
+const NETV = 11, NET_PREFIX = 'shadowqi-v' + NETV + '-', RAND_SLOTS = 8; // (a new version number = a fresh set of names on the matchmaking server: no leftovers of old versions or crashed tabs)
+const NBIT = { left: 1, right: 2, up: 4, down: 8, lp: 16, hp: 32, lk: 64, hk: 128, charge: 256, sp: 512, grab: 1024 };
 const NET = { on: false, peer: null, conn: null, host: false, side: 0, delay: 4, tick: 0, cur: 0, local: {}, remote: {}, sentUpTo: -1,
   name: '', oppName: '', names: ['', ''], rtt: 0, stallT: 0, status: '', mode: null, busy: false, ck: {}, rematch: [false, false], joinTimer: null, phase: 'idle', roomSlot: -1, roomTitle: '', draftTitle: '', rooms: [], probe: null, refT: null };
 function netLocalMask() { // this player's buttons right now
   let m = 0; const k = c => keys.has(MAPS.p1[c]) || (ALT[c] && keys.has(ALT[c])) || (ALT2[c] && keys.has(ALT2[c]));
-  for (const c in NBIT) if (k(c)) m |= NBIT[c];
-  return m;
+  for (const c in NBIT) if (k(c) || netTap.has(MAPS.p1[c]) || (ALT[c] && netTap.has(ALT[c])) || (ALT2[c] && netTap.has(ALT2[c]))) m |= NBIT[c];
+  netTap.clear(); return m;
 }
+const netTap = new Set(); { const add = pressed.add; pressed.add = function (c) { if (NET.on) netTap.add(c); return add.call(this, c); }; } // (a tap shorter than a frame, pressed and let go between two reads, still counts)
 class NetHuman { // turns a player's button history into the same inputs the keyboard controller produces
   constructor(side) { this.side = side; this.reset(); }
   reset() { this.held = null; this.lastP = -99; this.lastK = -199; this.tapDir = 0; this.tapT = -99; this.ffDir = 0; this.ffT = -99; this.lastTick = -1; this.lastTap = null; this.bfT = -99; this.lastJ = -99; this.lastKk = -199; this.lastLp = -99; this.lastHp = -199; }
@@ -34,24 +35,41 @@ class NetHuman { // turns a player's button history into the same inputs the key
     const ff = this.ffDir === toward && frame - this.ffT <= 12, bb = this.ffDir === -toward && frame - this.ffT <= 18; // (← ← then → + button: a little longer to fit the → in)
     let btn = null; for (const b of BTN_ORDER) if (pr(NBIT[b])) { btn = b; break; }
     const spKey = pr(NBIT.sp); if (spKey && !btn) btn = 'hp'; // (O: Punch + Kick in one key)
+    const grabKey = pr(NBIT.grab); if (grabKey && !btn) btn = 'lp'; // (L: the grab in one key)
     if (btn) {
       if (pr(NBIT.lp) || pr(NBIT.hp)) this.lastP = frame;
       if (pr(NBIT.lk) || pr(NBIT.hk)) this.lastK = frame;
       if (pr(NBIT.lp)) this.lastLp = frame; if (pr(NBIT.hp)) this.lastHp = frame;
       if (pr(NBIT.lk)) this.lastJ = frame; if (pr(NBIT.hk)) this.lastKk = frame;
-      this.held = { btn, sup: spKey || Math.abs(this.lastP - this.lastK) <= 4, grab: !spKey && (pr(NBIT.lp) || pr(NBIT.hp)) && Math.abs(this.lastLp - this.lastHp) <= 4 && Math.abs(this.lastP - this.lastK) > 4, fuse: Math.abs(this.lastJ - this.lastKk) <= 4 && frame - this.bfT <= 20, bf: frame - this.bfT <= 20, ff, bb, t: frame }; // (bf: ← then → before the button)
+      this.held = { btn, sup: spKey || Math.abs(this.lastP - this.lastK) <= 4, grab: grabKey || !spKey && (pr(NBIT.lp) || pr(NBIT.hp)) && Math.abs(this.lastLp - this.lastHp) <= 4 && Math.abs(this.lastP - this.lastK) > 4, fuse: Math.abs(this.lastJ - this.lastKk) <= 4 && frame - this.bfT <= 20, bf: frame - this.bfT <= 20, ff, bb, t: frame }; // (bf: ← then → before the button)
     }
     const hb = this.held && frame - this.held.t <= 5 ? this.held : null;
     return { held: { lp: has(NBIT.lp), hp: has(NBIT.hp), lk: has(NBIT.lk), hk: has(NBIT.hk) }, h, down: has(NBIT.down), up: has(NBIT.up), upPress: pr(NBIT.up), btn: hb ? hb.btn : null, sup: hb ? hb.sup : false, grab: hb ? !!hb.grab : false, fuse: hb ? !!hb.fuse : false, bf: hb ? !!hb.bf && !hb.fuse : false, ff: hb ? hb.ff : false, bb: hb ? hb.bb : false, bt: hb ? hb.t : -1,
-      ffNow: this.ffDir === toward && frame - this.ffT <= 2, bbNow: this.ffDir === -toward && frame - this.ffT <= 2, tap, charge: has(NBIT.charge),
+      ffNow: this.ffDir === toward && frame - this.ffT <= 2, bbNow: this.ffDir === -toward && frame - this.ffT <= 2, tap, charge: has(NBIT.charge), downTap: pr(NBIT.down),
       dashTap: this.ffT === frame ? (this.ffDir === toward ? 1 : -1) : 0 };
   }
 }
 function netSend(msg) { try { if (NET.conn && NET.conn.open) NET.conn.send(msg); } catch (e) { /* the connection may be closing */ } }
-function netSendInputs() { // send the last few frames again each time, in case a packet is late
-  const hi = NET.tick + NET.delay, lo = Math.max(0, hi - 8), m = [];
+// The line may deliver messages out of order (a late packet then holds up nothing behind it), so every message carries all frames the opponent hasn't confirmed yet.
+// a: the newest frame of theirs we have; n: our clock; g: how far our clock looks ahead of theirs; w: how often we had to wait for them; s: the smallest reserve of their frames we had lately
+function netSendInputs() {
+  let hi = NET.sentUpTo; const lo = clamp(NET.ack + 1, Math.max(0, hi - 40), hi), m = [];
   for (let t = lo; t <= hi; t++) m.push(NET.local[t] || 0);
-  netSend({ t: 'in', mid: NET.mid, f: lo, m });
+  netSend({ t: 'in', mid: NET.mid, f: lo, m, a: NET.remoteHi, n: NET.tick, g: NET.gap, w: NET.waits, s: NET.spareOut });
+}
+// The input delay follows the line while the match runs: each player's own buttons are sent just far enough ahead for the other side. Two waits within two seconds: a frame more; frames to spare for two seconds: a frame less.
+function netAdapt(msg) {
+  if (msg.n < NET.seenN) return; NET.seenN = msg.n; // (an old packet that came late)
+  const raw = NET.tick - msg.n; NET.gap = NET.gap == null ? raw : NET.gap * 0.95 + raw * 0.05; // (both sides see the travel time in this number, so half the difference of the two is how far apart the clocks are)
+  NET.lead = msg.g == null ? 0 : (NET.gap - msg.g) / 2;
+  if (msg.w > NET.theirWaits) { NET.theirWaits = msg.w; NET.waitAt.push(NET.tick); NET.spareT = NET.tick; }
+  while (NET.waitAt.length && NET.waitAt[0] < NET.tick - 120) NET.waitAt.shift();
+  if (msg.s < 2) NET.spareT = NET.tick;
+  if (NET.waitAt.length >= 2 && NET.delay < 12) { NET.delay++; NET.waitAt = []; NET.holdT = NET.tick + (NET.tick < 600 ? 180 : 600); NET.spareT = NET.tick; } // (and not down again for ten seconds; sooner at the start, where the first frames are uneven)
+  else if (NET.delay > 1 && NET.tick > NET.holdT && NET.tick - NET.spareT > 120) { NET.delay--; NET.spareT = NET.tick; }
+}
+function netRate() { // the player whose clock runs ahead slows down a touch (at most 2 %, not visible) until both are level: otherwise that side waits for the other again and again
+  const d = NET.lead || 0; return Math.abs(d) < 0.6 ? 1 : 1 - clamp(d * 0.01, -0.02, 0.02);
 }
 function netHash() { // a quick fingerprint of the game state, to notice if the two games ever drift apart
   let h = 0; for (const f of fighters) for (const v of [f.x, f.y, f.hp, f.meter, f.guard]) h = (Math.imul(h, 31) + Math.round(v * 10)) | 0;
@@ -59,12 +77,13 @@ function netHash() { // a quick fingerprint of the game state, to notice if the 
 }
 function netStep() { // one frame of an online match; false = still waiting for the opponent's buttons
   const tf = NET.tick + NET.delay;
-  if (NET.local[tf] == null) { NET.local[tf] = netLocalMask(); netSendInputs(); }
-  if (NET.remote[NET.tick] == null) { NET.stallT++; if (NET.stallT % 6 === 0) netSendInputs(); if (NET.stallT > 60 * 20) netEnd(L('The connection timed out.', '接続がタイムアウトしました。')); return false; }
-  NET.stallT = 0; NET.cur = NET.tick;
+  if (NET.sentUpTo < tf) { const m = netLocalMask(); while (NET.sentUpTo < tf) NET.local[++NET.sentUpTo] = m; netSendInputs(); NET.sentFor = NET.tick; } // (the delay went up: the new frames in between hold the same buttons)
+  else if (NET.sentFor !== NET.tick) { NET.sentFor = NET.tick; netSendInputs(); } // (it went down: this frame is already sent, a tap waits for the next one)
+  if (NET.remote[NET.tick] == null) { if (!NET.stallT++) NET.waits++; if (NET.stallT % 4 === 0) netSendInputs(); const now = performance.now(); if (NET.stallT === 1) NET.stallAt = now; if (now - NET.stallAt > 10000) netEnd(L('The connection timed out.', '接続がタイムアウトしました。')); return false; }
+  NET.stallT = 0; NET.cur = NET.tick; NET.spare[NET.tick % 60] = NET.remoteHi - NET.tick; NET.spareOut = Math.min(...NET.spare);
   tick();
   if (NET.tick % 120 === 0 && game.mode === 'fight') { const h = netHash(); NET.ck[NET.tick] = h; netSend({ t: 'ck', mid: NET.mid, tick: NET.tick, h }); if (NET.host) netSend({ t: 'fix', mid: NET.mid, tick: NET.tick, s: netState() }); }
-  delete NET.local[NET.tick - 30]; delete NET.remote[NET.tick - 30];
+  delete NET.local[NET.tick - 60]; delete NET.remote[NET.tick - 60]; delete NET.ck[NET.tick - 1200];
   NET.tick++;
   return true;
 }
@@ -75,10 +94,12 @@ function netReceive(msg) {
   switch (msg.t) {
     case 'hello': if (msg.v !== netVer()) { netEnd(L('Your opponent is on a different version. Reload the page (Ctrl/Cmd + Shift + R) and try again.', '相手のバージョンが違います。ページを再読み込みして（Ctrl/Cmd + Shift + R）もう一度。')); break; }
       NET.oppName = String(msg.name || '?').slice(0, 12); NET.oppChar = CHARS[msg.char] ? msg.char : 'ninja'; NET.oppVar = ((msg.col | 0) >= 0 && (msg.col | 0) < COLOR_N) ? msg.col | 0 : 0;
-      if (NET.host && !NET.on) { if (NET.mode && game.mode === 'online') { NET.rtts = []; for (let i = 0; i < 5; i++) setTimeout(() => netSend({ t: 'ping', at: performance.now() }), i * 70); /* (measure the line first: the delay comes from the best of five round trips) */ clearTimeout(NET.startT); NET.startT = setTimeout(() => { if (NET.host && !NET.on && NET.conn && NET.mode) netStartAsHost(); }, 420); } else netEnd(); } break;
+      if (NET.host && !NET.on) { if (NET.mode && game.mode === 'online') { NET.rtts = []; for (let i = 0; i < 4; i++) setTimeout(() => netSend({ t: 'ping', at: performance.now() }), i * 30); /* (a quick look at the line; the delay then follows it during the match) */ clearTimeout(NET.startT); NET.startT = setTimeout(() => { if (NET.host && !NET.on && NET.conn && NET.mode) netStartAsHost(); }, 200); } else netEnd(); } break;
     case 'busy': if (NET.mode !== 'random') netStatus(L('That player is already in a match.', 'その相手はすでに対戦中です。'), 'idle'); break; // (a random search just moves on)
     case 'start': netBegin(msg); break;
-    case 'in': for (let i = 0; i < msg.m.length; i++) if (NET.remote[msg.f + i] == null && msg.f + i >= NET.tick - 30) NET.remote[msg.f + i] = msg.m[i]; break;
+    case 'in': for (let i = 0; i < msg.m.length; i++) if (NET.remote[msg.f + i] == null && msg.f + i >= NET.tick) NET.remote[msg.f + i] = msg.m[i];
+      while (NET.remote[NET.remoteHi + 1] != null) NET.remoteHi++;
+      if (msg.a > NET.ack) NET.ack = msg.a; netAdapt(msg); break;
     case 'ping': netSend({ t: 'pong', at: msg.at }); break;
     case 'pong': { const r = performance.now() - msg.at; NET.rtt = r; (NET.rtts = NET.rtts || []).push(r); if (NET.rtts.length > 8) NET.rtts.shift(); break; } // (the last few round trips: the input delay is set from the best of them, not from one slow first ping)
     case 'fix': // the host's numbers win if the two games ever drift apart
@@ -99,7 +120,8 @@ function netBegin(cfg) {
   NET.on = true; NET.side = NET.host ? 0 : 1; NET.delay = cfg.delay; NET.names = cfg.names; NET.mid = cfg.mid;
   NET.oppChar = cfg.chars[1 - NET.side]; NET.oppName = cfg.names[1 - NET.side]; game.p1Char = cfg.chars[NET.side]; NET.name = cfg.names[NET.side]; NET.tick = 0; NET.cur = 0; NET.local = {}; NET.remote = {}; NET.ck = {}; NET.stallT = 0; NET.rematch = [false, false];
   for (let t = 0; t < NET.delay; t++) { NET.local[t] = 0; NET.remote[t] = 0; }
-  if (NET.peer && !NET.peer.disconnected) try { NET.peer.disconnect(); } catch (e) {} // free the room or random slot; the match connection stays open
+  Object.assign(NET, { sentUpTo: NET.delay - 1, remoteHi: NET.delay - 1, ack: NET.delay - 1, sentFor: -1, seenN: -1, gap: null, lead: 0, waits: 0, theirWaits: 0, waitAt: [], spare: Array(60).fill(NET.delay), spareOut: NET.delay, spareT: 0, holdT: 0 }); netTap.clear();
+  stopProbes(); for (const p of [NET.peer, NET.probe]) if (p && !p.disconnected) try { p.disconnect(); } catch (e) {} // free the room or random slot; the match connection stays open
   rngState = cfg.seed >>> 0; globalT = 0; serial = 0;
   game.demo = false; game.training = false; game.watch = false; game.online = true;
   fighters = [makeFighter(cfg.chars[0], 0, new NetHuman(0)), makeFighter(cfg.chars[1], 1, new NetHuman(1))];
@@ -184,12 +206,22 @@ function joinId(id, guestPeer) { // try to connect to a host; resolves true once
       res(v); };
     const onErr = e => { if (e.type === 'peer-unavailable' && String(e.message || '').includes(id)) { NET.lastGone = true; fin(false); } };
     guestPeer.on('error', onErr);
-    c = guestPeer.connect(id, { reliable: true });
+    c = guestPeer.connect(id, { reliable: false }); // (not kept in order: see netSendInputs)
     c.on('data', d => { if (d && d.t === 'busy') { NET.lastBusy = true; fin(false); } else if (d && d.t === 'hello') fin(true); }); // (connected only once they say hello — a busy host isn't a match)
     c.on('open', () => { if (done) { try { c.close(); } catch (e) {} return; } if (!NET.conn) netWire(c); else fin(false); }); // (too late, or we found someone meanwhile)
     setTimeout(() => fin(false), 20000); // (an empty slot answers at once: this only waits on a real, slow connection)
   });
 }
+// One line to the matchmaking server is opened as soon as the online screen shows and used for everything: the list, joining, searching. (Each new line costs up to a second.)
+let guestP = null;
+async function guestPeer() {
+  if (NET.probe && !NET.probe.destroyed && !NET.probe.disconnected) return NET.probe;
+  if (guestP) return guestP;
+  guestP = (async () => { await loadPeer(); if (NET.probe) { try { NET.probe.destroy(); } catch (e) {} NET.probe = null; } const p = await newGuestPeer(); if (game.mode !== 'online') { p.destroy(); throw new Error('left'); } return NET.probe = p; })();
+  try { return await guestP; } finally { guestP = null; }
+}
+let probeStops = new Set(); const stopProbes = () => { for (const s of [...probeStops]) s(); }; // (forty open questions would slow the real connection down)
+addEventListener('pagehide', () => { if (NET.on) netSend({ t: 'bye' }); }); // (closed or reloaded the page: the other player hears it at once instead of after the time-out)
 function newGuestPeer() { return new Promise((res, rej) => { const p = new Peer(PEER_OPTS); p.on('open', () => res(p)); p.on('error', e => rej(e)); }); }
 async function hostFirstFree(ids, still) { // take the first free id of the list: true (the one we got is in NET.hostedId) | 'full' (every id belongs to somebody else) | 'error' (the server is unreachable). A server hiccup is retried, never mistaken for a full list.
   let errs = 0; NET.hostTaken = 0;
@@ -215,16 +247,17 @@ function probeIds(peer, ids, onFound, still, wait) {
     };
     peer.on('connection', onCard);
     for (const id of ids) open.set(id, netCard(peer, id, { q: 'probe' }));
-    setTimeout(() => { try { peer.off('connection', onCard); } catch (e) {} open.forEach(close => close()); done(found); }, wait || 4000);
+    const end = () => { if (!probeStops.delete(end)) return; clearTimeout(tm); try { peer.off('connection', onCard); } catch (e) {} open.forEach(close => close()); done(found); }, tm = setTimeout(end, wait || 3000);
+    probeStops.add(end);
   });
 }
 async function randomJoin(guest, ids, still) { // probe every random name at once and join the first one with somebody waiting as soon as it answers (a host that was taken meanwhile says "busy": on to the next one)
   const queue = [], seen = new Set(), bad = NET.badIds = NET.badIds || {}; let allDone = false, wake = null;
   const poke = () => { if (wake) { const w = wake; wake = null; w(); } };
-  probeIds(guest, ids, l => { for (const c of l) if (!c.busy && c.ver === netVer() && !seen.has(c.id) && !(bad[c.id] > Date.now())) { seen.add(c.id); queue.push(c); } poke(); }, still, 3000).then(() => { allDone = true; poke(); });
+  probeIds(guest, ids, l => { NET.taken = l.map(c => c.id); for (const c of l) if (!c.busy && c.ver === netVer() && !seen.has(c.id) && !(bad[c.id] > Date.now())) { seen.add(c.id); queue.push(c); } poke(); }, still, 1800).then(() => { allDone = true; poke(); });
   for (;;) {
     if (!still()) return false;
-    if (queue.length) { const c = queue.shift(); if (await joinId(c.id, guest)) return true; if (!NET.lastBusy && !NET.lastGone) { bad[c.id] = Date.now() + 60000; NET.noPath = true; } continue; } // (seen, but no way through between the two networks: leave them alone for a minute)
+    if (queue.length) { const c = queue.shift(); stopProbes(); if (await joinId(c.id, guest)) return true; if (!NET.lastBusy && !NET.lastGone) { bad[c.id] = Date.now() + 60000; NET.noPath = true; } continue; } // (seen, but no way through between the two networks: leave them alone for a minute)
     if (allDone) return false;
     await new Promise(r => { wake = r; });
   }
@@ -232,13 +265,12 @@ async function randomJoin(guest, ids, still) { // probe every random name at onc
 async function netRandom() { // random match: join someone waiting, or wait in a free slot yourself
   NET.mode = 'random'; NET.waitMsg = null; NET.noPath = false; NET.badIds = {}; netStatus(L('Looking for an opponent…', '対戦相手を探しています…'), 'search');
   try {
-    await loadPeer();
-    const guest = await newGuestPeer(); NET.peer = guest;
+    stopProbes(); const guest = await guestPeer(); NET.taken = [];
     const allIds = Array.from({ length: RAND_SLOTS }, (_, k) => NET_PREFIX + 'rand-' + k);
     if (await randomJoin(guest, allIds, () => NET.mode === 'random')) return netStatus(L('Opponent found! Starting…', '相手が見つかりました！開始します…'), 'link');
     if (NET.mode !== 'random') return;
-    guest.destroy(); NET.peer = null;
-    const rids = Array.from({ length: RAND_SLOTS }, (_, k) => NET_PREFIX + 'rand-' + k), hr = await hostFirstFree(rids, () => NET.mode === 'random');
+    const rids = Array.from({ length: RAND_SLOTS }, (_, k) => NET_PREFIX + 'rand-' + k), hr = await hostFirstFree(rids.filter(id => !NET.taken.includes(id)), // (names that just answered are somebody's: not tried again)
+      () => NET.mode === 'random');
     if (NET.mode !== 'random') return;
     {
       if (hr === true) { const k = rids.indexOf(NET.hostedId);
@@ -274,16 +306,13 @@ async function netCreateRoom(title) {
 async function netJoinRoom(slot) {
   NET.mode = 'room'; NET.waitMsg = null; netStatus(L('Joining the room…', 'ルームに参加中…'), 'join');
   try {
-    await loadPeer();
-    const guest = await newGuestPeer(); NET.peer = guest;
-    if (!(await joinId(roomId(slot), guest))) { const busy = NET.lastBusy, gone = NET.lastGone; NET.mode = null; try { guest.destroy(); } catch (e) {} NET.peer = null; netStatus(busy ? L('That room is already in a match.', 'そのルームはすでに対戦中です。') : !gone ? L('The two networks could not connect. Try the same Wi-Fi, or turn off a VPN.', 'お互いの回線がつながりませんでした。同じWi-Fiにするか、VPNを切って試してください。') : L('That room is gone. Pick another one.', 'そのルームはもうありません。別のルームを選んでください。'), 'idle'); netRefreshRooms(); }
+    stopProbes(); const guest = await guestPeer();
+    if (!(await joinId(roomId(slot), guest))) { const busy = NET.lastBusy, gone = NET.lastGone; NET.mode = null; netStatus(busy ? L('That room is already in a match.', 'そのルームはすでに対戦中です。') : !gone ? L('The two networks could not connect. Try the same Wi-Fi, or turn off a VPN.', 'お互いの回線がつながりませんでした。同じWi-Fiにするか、VPNを切って試してください。') : L('That room is gone. Pick another one.', 'そのルームはもうありません。別のルームを選んでください。'), 'idle'); netRefreshRooms(); }
     else netStatus(L('Connected! Starting…', '接続しました！開始します…'), 'link');
   } catch (e) { NET.mode = null; netStatus(L('Could not reach the matchmaking server.', 'マッチングサーバーに接続できませんでした。'), 'idle'); }
 }
 async function netListRooms(onFound) { // every open room: [{ slot, title, name, char, busy }] — asked all at once; onFound(list) is called as each room answers, so rooms show up as soon as they reply
-  await loadPeer();
-  if (NET.probe && NET.probe.disconnected) { try { NET.probe.destroy(); } catch (e) {} NET.probe = null; } // (the server drops idle phones: a dead line would show an empty list for good)
-  if (!NET.probe || NET.probe.destroyed) NET.probe = await newGuestPeer();
+  await guestPeer(); // (a line the server dropped is replaced: otherwise the list would stay empty for good)
   const slots = Array.from({ length: ROOM_SLOTS }, (_, k) => k).filter(k => !(k === NET.roomSlot && NET.mode === 'room')), conv = l => l.map(r => ({ slot: +r.id.slice(r.id.lastIndexOf('-') + 1), title: r.title, name: r.name, char: r.char, busy: r.busy, other: r.ver !== netVer() })).sort((a, b) => a.slot - b.slot);
   const all = await probeIds(NET.probe, slots.map(roomId), onFound ? l => onFound(conv(l)) : null);
   return conv(all);
@@ -309,7 +338,7 @@ function lobbyName() { const e = document.getElementById('netName'), v = e ? e.v
   NET.name = v.slice(0, 12); try { localStorage.setItem('sq-name', NET.name); } catch (e2) {} return true; }
 function showOnline(msg) { // the online lobby: username and fighter on the left; Random match (the big blue button), your own room and the room list on the right
   game.mode = 'online'; ov.hidden = false; if (IS_MOBILE && lastMenuView !== true) { lastMenuView = true; layoutTouch(); }
-  clearInterval(NET.refT);
+  clearInterval(NET.refT); guestPeer().catch(() => {});
   const ph = NET.phase || 'idle', busy = ph !== 'idle', c = game.p1Char;
   const saved = NET.name || (() => { try { return localStorage.getItem('sq-name') || ''; } catch (e) { return ''; } })();
   const draftTitle = NET.draftTitle || '', esc = t => String(t).replace(/"/g, '&quot;').replace(/</g, '&lt;');
