@@ -9,7 +9,7 @@ const GAME_KEYS = new Set([...Object.values(MAPS.p1), ...Object.values(ALT), 'Sp
 const BTN_ORDER = ['hp','lp','hk','lk'];
 const EMPTY = Object.freeze({ h: 0, down: false, up: false, btn: null, sup: false, grab: false, ff: false, ffNow: false, bb: false, bbNow: false, dashTap: 0, charge: false });
 // a phone or tablet (touch controls, landscape) rather than a computer with a keyboard
-const IS_MOBILE = (() => { try { return /Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent) || (matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0); } catch (e) { return false; } })();
+const IS_MOBILE = (() => { try { return /Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) /* (an iPad calls itself a Mac) */ || (matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0); } catch (e) { return false; } })();
 const keys = new Set(), pressed = new Set(), pressT = {}; // pressT: real tick of each key press (keeps counting through hit pauses)
 class Human {
   constructor(map) { this.m = map; this.reset(); }

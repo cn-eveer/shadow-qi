@@ -4,6 +4,11 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.8.1', date: '2026-12-24', notes: [
+      'オンライン対戦：PC・スマホ・iPadで、お互いのルームが表示されないことがある問題を修正。',
+      'オンライン対戦：違う回線どうしでもつながりやすく。つながらないときは理由を表示。',
+      '古いiPhone・iPadで画面やコマンド表が正しく表示されない問題を修正。',
+  ] },
   { v: '1.8.0', date: '2026-12-24', notes: [
       'オープニングを一新：13人がリレーで戦う音楽つきアニメに。',
       '対戦の効果音を一新：13人それぞれに専用の音がつきました。',

@@ -120,7 +120,7 @@
         const td = tr.children[0], small = td.querySelector(':scope > small'); if (!small) continue;
         let text = clean(small.textContent).trim(); const m = text.match(HT);
         if (m) { text = text.slice(m[0].length); small.insertAdjacentHTML('beforebegin', `<span class="ht">${m[1]}${m[3] ? ' · ' + m[3] : ''}</span>`); }
-        const parts = text.split(ja ? /(?<=。)/ : /(?<=[.!?])\s+(?=[A-Z"(←→↓])/).map(s => s.trim()).filter(Boolean);
+        const parts = text.replace(ja ? /。/g : /([.!?])\s+(?=[A-Z"(←→↓])/g, ja ? '。\n' : '$1\n').split('\n').map(s => s.trim()).filter(Boolean);
         const i = parts.findIndex(s => !NUM.test(s) && s.length <= (ja ? 90 : 170));
         small.textContent = i >= 0 ? parts[i] : '';
         const rest = parts.filter((_, k) => k !== i).join(ja ? '' : ' ');

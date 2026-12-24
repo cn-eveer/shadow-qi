@@ -2,7 +2,7 @@
 /* ================= online play (WebRTC through PeerJS; lockstep with input delay) ================= */
 // Both players run the same deterministic game. Each frame, every player sends their buttons for a frame a few
 // frames ahead (the input delay); a frame is simulated only once both players' buttons for it have arrived.
-const NETV = 9, NET_PREFIX = 'shadowqi-v' + NETV + '-', RAND_SLOTS = 8; // (a new version number = a fresh set of names on the matchmaking server: no leftovers of old versions or crashed tabs)
+const NETV = 10, NET_PREFIX = 'shadowqi-v' + NETV + '-', RAND_SLOTS = 8; // (a new version number = a fresh set of names on the matchmaking server: no leftovers of old versions or crashed tabs)
 const NBIT = { left: 1, right: 2, up: 4, down: 8, lp: 16, hp: 32, lk: 64, hk: 128, charge: 256, sp: 512 };
 const NET = { on: false, peer: null, conn: null, host: false, side: 0, delay: 4, tick: 0, cur: 0, local: {}, remote: {}, sentUpTo: -1,
   name: '', oppName: '', names: ['', ''], rtt: 0, stallT: 0, status: '', mode: null, busy: false, ck: {}, rematch: [false, false], joinTimer: null, phase: 'idle', roomSlot: -1, roomTitle: '', draftTitle: '', rooms: [], probe: null, refT: null };
@@ -73,7 +73,7 @@ function netReceive(msg) {
   if (!msg || typeof msg !== 'object') return;
   if ((msg.t === 'in' || msg.t === 'ck' || msg.t === 'fix') && msg.mid !== NET.mid) return; // left over from the previous match
   switch (msg.t) {
-    case 'hello': if (msg.v !== NETV) { netEnd(L('Your opponent is on a different version. Reload the page (Ctrl/Cmd + Shift + R) and try again.', '相手のバージョンが違います。ページを再読み込みして（Ctrl/Cmd + Shift + R）もう一度。')); break; }
+    case 'hello': if (msg.v !== netVer()) { netEnd(L('Your opponent is on a different version. Reload the page (Ctrl/Cmd + Shift + R) and try again.', '相手のバージョンが違います。ページを再読み込みして（Ctrl/Cmd + Shift + R）もう一度。')); break; }
       NET.oppName = String(msg.name || '?').slice(0, 12); NET.oppChar = CHARS[msg.char] ? msg.char : 'ninja'; NET.oppVar = ((msg.col | 0) >= 0 && (msg.col | 0) < COLOR_N) ? msg.col | 0 : 0;
       if (NET.host && !NET.on) { if (NET.mode && game.mode === 'online') { NET.rtts = []; for (let i = 0; i < 5; i++) setTimeout(() => netSend({ t: 'ping', at: performance.now() }), i * 70); /* (measure the line first: the delay comes from the best of five round trips) */ clearTimeout(NET.startT); NET.startT = setTimeout(() => { if (NET.host && !NET.on && NET.conn && NET.mode) netStartAsHost(); }, 420); } else netEnd(); } break;
     case 'busy': if (NET.mode !== 'random') netStatus(L('That player is already in a match.', 'その相手はすでに対戦中です。'), 'idle'); break; // (a random search just moves on)
@@ -135,7 +135,9 @@ function loadPeer() { // PeerJS (WebRTC helper) is loaded only when online play 
     sc.onload = () => res(); sc.onerror = () => rej(new Error('peerjs')); document.head.appendChild(sc);
   });
 }
-const PEER_OPTS = { config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:global.stun.twilio.com:3478' }] } };
+const PEER_OPTS = { config: { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:global.stun.twilio.com:3478'] },
+  // PeerJS's own public relays (they are in its defaults; leaving them out meant a PC on home internet and a phone on mobile data could often not reach each other at all)
+  { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478', 'turn:eu-0.turn.peerjs.com:3478?transport=tcp', 'turn:us-0.turn.peerjs.com:3478?transport=tcp'], username: 'peerjs', credential: 'peerjsp' }], sdpSemantics: 'unified-plan' } };
 function netWire(conn) { // a connected opponent: say hello, listen for messages
   NET.conn = conn;
   conn.on('data', netReceive);
@@ -144,7 +146,7 @@ function netWire(conn) { // a connected opponent: say hello, listen for messages
     if (!NET.on && NET.waitMsg && NET.peer && !NET.peer.destroyed) { NET.conn = null; netStatus(NET.waitMsg, NET.mode === 'room' ? 'room' : 'wait'); return; } // (it fell through before the match started: still waiting in our slot or room)
     netEnd(L('The connection was closed.', '接続が切れました。'));
   });
-  const hello = () => { netSend({ t: 'hello', name: NET.name, char: game.p1Char, col: game.p1Var | 0, v: NETV }); netSend({ t: 'ping', at: performance.now() }); };
+  const hello = () => { netSend({ t: 'hello', name: NET.name, char: game.p1Char, col: game.p1Var | 0, v: netVer() }); netSend({ t: 'ping', at: performance.now() }); };
   if (conn.open) hello(); else conn.on('open', hello);
 }
 function hostAs(id) { // try to take this id and wait for someone to connect; resolves true (taken by us), false (somebody else has this id) or 'error' (the matchmaking server couldn't be reached — NOT the same as "taken")
@@ -156,10 +158,14 @@ function hostAs(id) { // try to take this id and wait for someone to connect; re
     peer.on('disconnected', () => { if (done && !peer.destroyed && !NET.on) setTimeout(() => { try { if (!peer.destroyed && peer.disconnected) peer.reconnect(); } catch (e) {} }, 500); }); // (the free signalling server drops idle waiters: a dropped one is nobody's opponent — take the name back)
     peer.on('error', e => { if (!done) { done = true; clearTimeout(giveUp); try { peer.destroy(); } catch (x) {} res(e && e.type === 'unavailable-id' ? false : 'error'); } else if (e.type !== 'peer-unavailable') netStatus(L('Connection problem: ', '接続エラー：') + e.type); });
     peer.on('connection', c => {
+      if (c.metadata && c.metadata.q) { // (somebody is reading the list: our card goes back the same way)
+        try { c.close(); } catch (e) {}
+        if (c.metadata.q === 'probe' && done && NET.peer === peer) setTimeout(netCard(peer, c.peer, { q: 'info', title: NET.roomTitle || '', name: NET.name || '', char: game.p1Char, busy: !!(NET.conn || NET.on), ver: netVer() }), 4000);
+        return;
+      }
       let decided = false;
-      c.on('data', function first(d) { // the first message decides: a probe (someone reading the room list) just gets our card and is closed; anything else is an opponent
+      c.on('data', function first(d) { // (the first message makes them an opponent)
         if (decided) return; decided = true;
-        if (d && d.t === 'probe') { const send = () => { try { c.send({ t: 'info', title: NET.roomTitle || '', name: NET.name || '', char: game.p1Char, busy: !!(NET.conn || NET.on), v: NETV }); } catch (e) {} setTimeout(() => { try { c.close(); } catch (e) {} }, 500); }; send(); return; }
         if (!NET.on && (!NET.mode || game.mode !== 'online')) { try { c.close(); } catch (e) {} return; } // (not looking for a match any more — left the lobby, or never searched: nobody gets matched to us)
         if (NET.conn) { try { c.send({ t: 'busy' }); } catch (e) {} setTimeout(() => c.close(), 300); return; } // (already in a match, or already connecting to someone)
         netStatus(L('Connecting to an opponent…', '対戦相手と接続中…'), 'link'); netWire(c); netReceive(d);
@@ -172,16 +178,16 @@ function hostAs(id) { // try to take this id and wait for someone to connect; re
 }
 function joinId(id, guestPeer) { // try to connect to a host; resolves true once connected
   return new Promise(res => {
-    let done = false, c = null; NET.lastBusy = false;
+    let done = false, c = null; NET.lastBusy = false; NET.lastGone = false;
     const fin = v => { if (done) return; done = true; guestPeer.off && guestPeer.off('error', onErr);
       if (v) NET.host = false; else { if (NET.conn === c) NET.conn = null; try { c && c.close(); } catch (e) {} } // (given up on: closed, so the other side stops waiting for it)
       res(v); };
-    const onErr = e => { if (e.type === 'peer-unavailable') fin(false); };
+    const onErr = e => { if (e.type === 'peer-unavailable' && String(e.message || '').includes(id)) { NET.lastGone = true; fin(false); } };
     guestPeer.on('error', onErr);
     c = guestPeer.connect(id, { reliable: true });
     c.on('data', d => { if (d && d.t === 'busy') { NET.lastBusy = true; fin(false); } else if (d && d.t === 'hello') fin(true); }); // (connected only once they say hello — a busy host isn't a match)
     c.on('open', () => { if (done) { try { c.close(); } catch (e) {} return; } if (!NET.conn) netWire(c); else fin(false); }); // (too late, or we found someone meanwhile)
-    setTimeout(() => fin(false), 12000); // (an empty slot answers at once: this only waits on a real, slow connection)
+    setTimeout(() => fin(false), 20000); // (an empty slot answers at once: this only waits on a real, slow connection)
   });
 }
 function newGuestPeer() { return new Promise((res, rej) => { const p = new Peer(PEER_OPTS); p.on('open', () => res(p)); p.on('error', e => rej(e)); }); }
@@ -194,36 +200,37 @@ async function hostFirstFree(ids, still) { // take the first free id of the list
   }
   return 'full';
 }
-// A connection to an EMPTY name only gives up after about six seconds (the signalling server waits for the owner before it answers "peer-unavailable"), so names are never checked one after another:
-// probeIds asks all of them at once and every owner answers with its card (title, name, fighter, busy). onFound is called as each card arrives.
+// Who is waiting is asked through the matchmaking server alone: the question and the answer (a card) travel in the "metadata" of an ordinary PeerJS offer, so the two devices need no connection to each other yet, and a PC sees
+// the rooms of phones and iPads (and the other way round) on any network. (The public server hangs up on any message that isn't an ordinary offer: tested, don't invent kinds.) An empty name never answers. onFound: called as each card arrives.
+function netCard(peer, dst, card) { let c = null; try { c = peer.connect(dst, { metadata: card, reliable: true }); } catch (e) {} return () => { try { if (c) c.close(); } catch (e) {} }; }
+const netVer = () => NETV + '-' + (typeof APP_VERSION === 'string' ? APP_VERSION : ''); // both players must run the same release, or the two games would drift apart
 function probeIds(peer, ids, onFound, still, wait) {
-  const found = [];
-  return Promise.all(ids.map(id => new Promise(done => {
-    let fin = false, c = null, t = null;
-    const finish = v => { if (fin) return; fin = true; clearTimeout(t); try { peer.off('error', onErr); } catch (e) {} if (v) { found.push({ id, ...v }); if (onFound) onFound(found.slice()); } try { c && c.close(); } catch (e) {} done(); };
-    const onErr = e => { if (e && e.type === 'peer-unavailable' && String(e.message || '').includes(id)) finish(null); };
-    if (still && !still()) return finish(null);
-    peer.on('error', onErr);
-    try { c = peer.connect(id, { reliable: true }); } catch (e) { return finish(null); }
-    c.on('open', () => { try { c.send({ t: 'probe' }); } catch (e) {} });
-    c.on('data', d => { if (d && d.t === 'info') finish({ title: String(d.title || '').slice(0, 24), name: String(d.name || '').slice(0, 12), char: d.char, busy: !!d.busy }); });
-    c.on('error', () => finish(null));
-    t = setTimeout(() => finish(null), wait || 10000); // (an empty name answers "unavailable" within a second or so; a name that came alive just as we asked never answers, so a search doesn't wait long on one)
-  }))).then(() => found);
+  return new Promise(done => {
+    if (still && !still()) return done([]);
+    const found = [], open = new Map();
+    const onCard = c => { const d = c.metadata; if (!d || d.q !== 'info') return; try { c.close(); } catch (e) {} if (!open.has(c.peer)) return;
+      open.get(c.peer)(); open.delete(c.peer);
+      found.push({ id: c.peer, title: String(d.title || '').slice(0, 24), name: String(d.name || '').slice(0, 12), char: d.char, busy: !!d.busy, ver: String(d.ver || '') });
+      if (onFound) onFound(found.slice());
+    };
+    peer.on('connection', onCard);
+    for (const id of ids) open.set(id, netCard(peer, id, { q: 'probe' }));
+    setTimeout(() => { try { peer.off('connection', onCard); } catch (e) {} open.forEach(close => close()); done(found); }, wait || 4000);
+  });
 }
 async function randomJoin(guest, ids, still) { // probe every random name at once and join the first one with somebody waiting as soon as it answers (a host that was taken meanwhile says "busy": on to the next one)
-  const queue = [], seen = new Set(); let allDone = false, wake = null;
+  const queue = [], seen = new Set(), bad = NET.badIds = NET.badIds || {}; let allDone = false, wake = null;
   const poke = () => { if (wake) { const w = wake; wake = null; w(); } };
-  probeIds(guest, ids, l => { for (const c of l) if (!c.busy && !seen.has(c.id)) { seen.add(c.id); queue.push(c); } poke(); }, still, 4000).then(() => { allDone = true; poke(); });
+  probeIds(guest, ids, l => { for (const c of l) if (!c.busy && c.ver === netVer() && !seen.has(c.id) && !(bad[c.id] > Date.now())) { seen.add(c.id); queue.push(c); } poke(); }, still, 3000).then(() => { allDone = true; poke(); });
   for (;;) {
     if (!still()) return false;
-    if (queue.length) { const c = queue.shift(); if (await joinId(c.id, guest)) return true; continue; }
+    if (queue.length) { const c = queue.shift(); if (await joinId(c.id, guest)) return true; if (!NET.lastBusy && !NET.lastGone) { bad[c.id] = Date.now() + 60000; NET.noPath = true; } continue; } // (seen, but no way through between the two networks: leave them alone for a minute)
     if (allDone) return false;
     await new Promise(r => { wake = r; });
   }
 }
 async function netRandom() { // random match: join someone waiting, or wait in a free slot yourself
-  NET.mode = 'random'; NET.waitMsg = null; netStatus(L('Looking for an opponent…', '対戦相手を探しています…'), 'search');
+  NET.mode = 'random'; NET.waitMsg = null; NET.noPath = false; NET.badIds = {}; netStatus(L('Looking for an opponent…', '対戦相手を探しています…'), 'search');
   try {
     await loadPeer();
     const guest = await newGuestPeer(); NET.peer = guest;
@@ -235,7 +242,7 @@ async function netRandom() { // random match: join someone waiting, or wait in a
     if (NET.mode !== 'random') return;
     {
       if (hr === true) { const k = rids.indexOf(NET.hostedId);
-        NET.waitMsg = L('Waiting for an opponent… (share the page with a friend!)', '対戦相手を待っています…（友だちにページを共有しよう！）'); netStatus(NET.waitMsg, 'wait');
+        NET.waitMsg = NET.noPath ? L('Someone is waiting, but your two networks could not connect. Waiting for another opponent… (the same Wi-Fi works best)', '相手はいますが、お互いの回線がつながりませんでした。ほかの相手を待っています…（同じWi-Fiだとつながりやすいです）') : L('Waiting for an opponent… (share the page with a friend!)', '対戦相手を待っています…（友だちにページを共有しよう！）'); netStatus(NET.waitMsg, 'wait');
         const myK = k, retry = async () => { // meanwhile, check now and then whether someone is waiting in an earlier slot
           if (NET.on || NET.mode !== 'random' || myK === 0) return;
           if (NET.conn) { NET.joinTimer = setTimeout(retry, 5000); return; } // (someone is connecting to us: look again later, in case it falls through)
@@ -269,14 +276,15 @@ async function netJoinRoom(slot) {
   try {
     await loadPeer();
     const guest = await newGuestPeer(); NET.peer = guest;
-    if (!(await joinId(roomId(slot), guest))) { const busy = NET.lastBusy; NET.mode = null; try { guest.destroy(); } catch (e) {} NET.peer = null; netStatus(busy ? L('That room is already in a match.', 'そのルームはすでに対戦中です。') : L('That room is gone. Pick another one.', 'そのルームはもうありません。別のルームを選んでください。'), 'idle'); netRefreshRooms(); }
+    if (!(await joinId(roomId(slot), guest))) { const busy = NET.lastBusy, gone = NET.lastGone; NET.mode = null; try { guest.destroy(); } catch (e) {} NET.peer = null; netStatus(busy ? L('That room is already in a match.', 'そのルームはすでに対戦中です。') : !gone ? L('The two networks could not connect. Try the same Wi-Fi, or turn off a VPN.', 'お互いの回線がつながりませんでした。同じWi-Fiにするか、VPNを切って試してください。') : L('That room is gone. Pick another one.', 'そのルームはもうありません。別のルームを選んでください。'), 'idle'); netRefreshRooms(); }
     else netStatus(L('Connected! Starting…', '接続しました！開始します…'), 'link');
   } catch (e) { NET.mode = null; netStatus(L('Could not reach the matchmaking server.', 'マッチングサーバーに接続できませんでした。'), 'idle'); }
 }
 async function netListRooms(onFound) { // every open room: [{ slot, title, name, char, busy }] — asked all at once; onFound(list) is called as each room answers, so rooms show up as soon as they reply
   await loadPeer();
+  if (NET.probe && NET.probe.disconnected) { try { NET.probe.destroy(); } catch (e) {} NET.probe = null; } // (the server drops idle phones: a dead line would show an empty list for good)
   if (!NET.probe || NET.probe.destroyed) NET.probe = await newGuestPeer();
-  const slots = Array.from({ length: ROOM_SLOTS }, (_, k) => k).filter(k => !(k === NET.roomSlot && NET.mode === 'room')), conv = l => l.map(r => ({ slot: +r.id.slice(r.id.lastIndexOf('-') + 1), title: r.title, name: r.name, char: r.char, busy: r.busy })).sort((a, b) => a.slot - b.slot);
+  const slots = Array.from({ length: ROOM_SLOTS }, (_, k) => k).filter(k => !(k === NET.roomSlot && NET.mode === 'room')), conv = l => l.map(r => ({ slot: +r.id.slice(r.id.lastIndexOf('-') + 1), title: r.title, name: r.name, char: r.char, busy: r.busy, other: r.ver !== netVer() })).sort((a, b) => a.slot - b.slot);
   const all = await probeIds(NET.probe, slots.map(roomId), onFound ? l => onFound(conv(l)) : null);
   return conv(all);
 }
@@ -294,7 +302,7 @@ function drawRooms() {
   el.innerHTML = NET.roomsErr ? `<div class="rempty">${L('Could not load the room list.', 'ルーム一覧を読み込めませんでした。')}</div>`
     : !rooms.length && NET.roomsLoading ? `<div class="rempty">${L('Looking for open rooms…', 'ルームを探しています…')}</div>`
     : !rooms.length ? `<div class="rempty">${L('No open rooms yet. Create one!', 'まだルームがありません。作ってみよう！')}</div>`
-    : rooms.map(r => `<div class="room ${r.busy ? 'busy' : ''}"><div class="rinfo"><b>${esc(r.title || L('(no title)', '（無題）'))}</b><small>${esc(r.name || '?')} · ${CHARS[r.char] ? esc(nm(CHARS[r.char])) : ''}</small></div><button class="go sm" data-room="${r.slot}" ${r.busy ? 'disabled' : ''}>${r.busy ? L('In a match', '対戦中') : L('Join', '参加')}</button></div>`).join('');
+    : rooms.map(r => `<div class="room ${r.busy ? 'busy' : ''}"><div class="rinfo"><b>${esc(r.title || L('(no title)', '（無題）'))}</b><small>${esc(r.name || '?')} · ${CHARS[r.char] ? esc(nm(CHARS[r.char])) : ''}</small></div><button class="go sm" data-room="${r.slot}" ${r.busy || r.other ? 'disabled' : ''}>${r.other ? L('Other version', '別バージョン') : r.busy ? L('In a match', '対戦中') : L('Join', '参加')}</button></div>`).join('');
   el.querySelectorAll('[data-room]').forEach(b => b.addEventListener('click', () => { initAudio(); if (!lobbyName()) return; if (NET.mode) netEnd(); netJoinRoom(+b.dataset.room); }));
 }
 function lobbyName() { const e = document.getElementById('netName'), v = e ? e.value.trim() : (NET.name || ''); if (!v) { netStatus(L('Please enter your username first.', '先にユーザー名を入力してください。')); if (e) e.focus(); return false; }
