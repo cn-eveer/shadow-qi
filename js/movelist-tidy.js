@@ -14,8 +14,10 @@
   .card.tidy td.lab>span,.card.tidy .legend>div>span{display:block;margin:0;text-align:center;font-size:10px;font-weight:700;line-height:16px;border-radius:4px;white-space:nowrap;box-sizing:border-box}
   .card.tidy .ht{border:2px solid currentColor;line-height:14px;background:#fff} .card.tidy .ht-h{color:#1d4ed8} .card.tidy .ht-b{color:#15803d} .card.tidy .ht-m{color:#c2410c} .card.tidy .ht-l{color:#7e22ce} .card.tidy .ht-t{color:#6b7280}
   .card.tidy td.lab>.tg.aa,.card.tidy .legend .tg.aa{background:#be123c;color:#fff} .card.tidy td.lab>.tg.arm,.card.tidy .legend .tg.arm{background:#5b4330;color:#fff} .card.tidy td.lab>.tg.inv,.card.tidy .legend .tg.inv{background:#111827;color:#fff;box-shadow:none} .card.tidy td.lab>.tg.can,.card.tidy .legend .tg.can{background:#0f766e;color:#fff}
-  .card.tidy .fv{display:block;margin-top:3px;color:#0e6e78;opacity:1;font-size:12px;line-height:1.5}
-  .card.tidy .intro span{display:block;margin:3px 0;padding-left:8px;border-left:4px solid;font-size:13px;line-height:1.5} .card.tidy .intro .i0{color:#1f2937} .card.tidy .intro .i1{color:#1d4ed8} .card.tidy .intro .i2{color:#b45309}
+  .card.tidy td .fv{display:block;margin-top:3px;color:var(--text);opacity:1;font-weight:500;font-size:14px;line-height:1.6}
+  .card.tidy .intro span{display:block;margin:3px 0;padding-left:8px;border-left:4px solid;font-size:13px;line-height:1.5} .card.tidy .intro span{color:var(--text);font-size:15px} .card.tidy .intro .i0{border-color:var(--cc)} .card.tidy .intro .i1{border-color:#3b82f6} .card.tidy .intro .i2{border-color:#d97706}
+  .card.tidy td.lab>.tg.inv,.card.tidy .legend .tg.inv{outline:1px solid #9ca3af}
+  body.mobile .drawer .card.tidy td .fv,body.mobile .drawer .card.tidy .intro{display:block} body.mobile .drawer .card.tidy .legend>div>p{display:block}
   .card.tidy .legend{border:1px solid currentColor;border-radius:8px;padding:6px 10px;margin:6px 0 10px;font-size:12px}
   .card.tidy .legend>b{display:block;margin-bottom:4px}
   .card.tidy .legend>div{display:grid;grid-template-columns:82px minmax(0,1fr);column-gap:8px;align-items:start;margin:3px 0}
