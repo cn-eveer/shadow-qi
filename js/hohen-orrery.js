@@ -367,7 +367,7 @@ const orFlyFrom = (gx, gy, i) => { const an = i / OR_N * Math.PI * 2 + globalT *
 { const base = drawOpusFront; drawOpusFront = function (f) {
   if (!OR_ON) return base.apply(this, arguments);
   const c = f.opus; if (!c || c.burst || c.t < c.cfg.fly[0]) return; const o = other(f), pal = golemPal(f), e = Math.min(1, (c.t - c.cfg.fly[0]) / (c.cfg.fly[1] - c.cfg.fly[0])), ee = e * e * (3 - 2 * e);
-  for (let i = 0; i < OR_N; i++) { const [sx, sy] = orFlyFrom(c.gx, c.gy, i), an = i / OR_N * Math.PI * 2 + globalT * 0.08 * e, tx = o.x + Math.cos(an) * 46, ty = GROUND - o.y - 20 - (i * 29) % 130;
+  for (let i = 0; i < OR_N; i++) { const [sx, sy] = orFlyFrom(c.gx, c.gy, i), an = i / OR_N * Math.PI * 2 + globalT * 0.08 * e, away = c.fixed && !c.bind, tx = (away ? c.cx : o.x) + Math.cos(an) * (away ? c.cfg.rx * 0.8 : 46), ty = away ? GROUND - 20 - (i * 29) % 130 : GROUND - o.y - 20 - (i * 29) % 130;
     orStone(lerp(sx, tx, ee), lerp(sy, ty, ee) - Math.sin(Math.PI * e) * 70, 14 + (i % 3) * 3, an + i, pal, e >= 1); } }; }
 { const base = drawAlchemist; drawAlchemist = function (J, C, o) { const r = base.apply(this, arguments);
   if (OR_ON && !o.tint && !o.flash && o.armor && o.armor !== 'skin' && o.armor > 5) { const pal = GOLEM_PALS[o.alt ? 1 : 0]; ctx.save(); ctx.globalCompositeOperation = 'lighter'; gemGlow([lerp(J.hip[0], J.sh[0], 0.65), lerp(J.hip[1], J.sh[1], 0.65)], pal.core, 8 + Math.sin(globalT * 0.15), globalT); ctx.restore(); }

@@ -394,7 +394,7 @@ const HEIGHTS = {
     'Stone Volley': 'high', // → → ↑ + K
     'Meteor Knee': 'low', // jump, ↓ + K
     'Falling Stone': 'low', // jump, ↓ + U
-    'Magnum Opus': 'low', // super
+    'Magnum Opus': 'mid', // super
     'Stone Pillar': 'low', // I (in a juggle)
     'Stone Comet': 'high', // K (in a juggle)
     'Air Smash': 'high', // → → ↑ + J (in a juggle)
