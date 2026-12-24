@@ -60,3 +60,5 @@ The newest fighters (Kagura, Mirai, Uru, Miles) show the pattern. Copy the struc
 - Do not ship without the opening, select screen, move list and CPU entries (the owner checks them).
 - Do not merge to `main`, bump the version differently than instructed, or put model identifiers anywhere in the repo.
 - Do not claim a move/combo works without the measured run; do not hide gaps in your report.
+
+**Opening (1.7.23):** the film in `js/opening-film.js` replaces the movie of `js/opening.js`; a new fighter needs a figure, a scene and a place on the title picture there (`INFO`, `TRK`, `LINE`).

@@ -68,3 +68,7 @@ Take screenshots in the training mode / a scripted match and look at them:
 ## 6. Report format
 
 Finish with: what changed; a table of measured numbers vs design; checks run with results (smoke, fuzz, cstrict2, advantage diff, CPU games); **anything not checked or not working** (say it plainly); artifact version; the merge question.
+
+## Opening film (`js/opening-film.js`)
+
+`node tools/qa/opening.js <url or file> desk|'iPhone 13'|'Pixel 7' <png prefix>`: muted start, sound button, Sound off/on, a late jump, skip, menu, replay, end by itself, then a fight. `t` and `au` must agree within 0.1 s while the sound plays, `bgm` must be false during the film, `q` must be back to its old value in the menu, errors 0. Read the pictures.
