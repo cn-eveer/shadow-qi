@@ -642,7 +642,9 @@ function drawFuseFront(f) { // the armour assembling: the golem's pieces rise fr
     rockAt(px, py, w * sz, h * sz, (1 - ee) * (mf * 0.15 + i), pal);
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; gemGlow([px, py], pal.core, 2.5, globalT); ctx.restore(); });
 }
+const FUSE_HEAD_BAR = false; // (owner: no gauge over his head while armoured; the time left still shows in the HUD)
 function drawFuseBar(f) { // the time left in the armour, over his head
+  if (!FUSE_HEAD_BAR) return;
   const k = f.fuseT / FUSE_T, x = f.x - 30, y = GROUND - f.y - 222 * f.ch.scale;
   ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(x - 1, y - 1, 62, 7); ctx.fillStyle = k > 0.25 ? '#e0a95a' : '#e06a4a'; ctx.fillRect(x, y, 60 * k, 5);
 }

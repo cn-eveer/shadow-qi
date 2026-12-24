@@ -15644,7 +15644,9 @@ function drawFuseFront(f) { // the armour assembling: the golem's pieces rise fr
     rockAt(px, py, w * sz, h * sz, (1 - ee) * (mf * 0.15 + i), pal);
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; gemGlow([px, py], pal.core, 2.5, globalT); ctx.restore(); });
 }
+const FUSE_HEAD_BAR = false; // (owner: no gauge over his head while armoured; the time left still shows in the HUD)
 function drawFuseBar(f) { // the time left in the armour, over his head
+  if (!FUSE_HEAD_BAR) return;
   const k = f.fuseT / FUSE_T, x = f.x - 30, y = GROUND - f.y - 222 * f.ch.scale;
   ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(x - 1, y - 1, 62, 7); ctx.fillStyle = k > 0.25 ? '#e0a95a' : '#e06a4a'; ctx.fillRect(x, y, 60 * k, 5);
 }
@@ -29911,7 +29913,8 @@ class OpDemoCtrl {
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.7.23', date: '2026-12-21', notes: [
-    'ホーエン：トレーニングの当たり判定表示に、ゴーレムと空中の石の技の攻撃判定が出るように。',
+    'ホーエン：アーマー中に頭の上に出ていたゲージを削除。',
+      'ホーエン：トレーニングの当たり判定表示に、ゴーレムと空中の石の技の攻撃判定が出るように。',
     'ホーエン：ゴーレムが「博士のまわりを回る石の輪」になり、石が飛んで攻撃する。立ち姿もまっすぐに。',
       'ホーエン：石が技ごとに別のもの（大砲・鳥・蛇・丸ノコ・城壁など）に変身。構えと出の速さも技ごとに変更。',
       'ホーエン：攻撃は石の鎧をまとって自分で殴る形に（間合いは短く、頭・胴の技はアーマー付き）。',
