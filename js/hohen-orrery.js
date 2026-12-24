@@ -154,7 +154,7 @@ function orDrawRing(f, g, front) { // called twice: the far half before the figh
   const out = orLive(g) ? null : orOut(g), used = orLive(g) ? Math.min(OR_N - 3, g.orbB.length * (a.kind === 'collapse' ? 7 : 1)) : out ? Math.min(OR_N - 3, out.B.length) : 0;
   const wind = A && a.t <= A.su ? clamp(a.t / A.su, 0, 1) : 0, m = f.state === 'attack' ? f.move : null;
     const win = f.state === 'win' ? clamp((f.st || 0) / 30, 0, 1) : 0, wall = m && m.id === 'alBedrock' ? clamp(f.mf / 7, 0, 1) * clamp((m.startup + m.active + m.recovery - f.mf) / 12, 0, 1) : 0;
-  const throwing = m && (m.id === 'alUpStone' || m.id === 'alTrap') && f.mf <= m.startup, elbow = m && m.id === 'alElbow' ? clamp(f.mf / 6, 0, 1) * clamp((m.startup + m.active + 8 - f.mf) / 8, 0, 1) : 0;
+  const throwing = m && (m.id === 'alUpStone' || m.id === 'alTrap') && f.mf <= m.startup;
   ctx.save(); ctx.strokeStyle = `rgba(${pal.core},${front ? 0.22 : 0.12})`; ctx.lineWidth = 1.5; ctx.beginPath(); // the path they fly, to read the depth
   ctx.ellipse(orHx(g), orRingY(g), OR_RX, OR_RZ, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2); ctx.stroke(); ctx.restore();
   const order = []; for (let i = used; i < OR_N; i++) order.push(i); order.sort((p, q) => orSlot(g, p, wind)[4] - orSlot(g, q, wind)[4]); // far ones first
@@ -162,7 +162,6 @@ function orDrawRing(f, g, front) { // called twice: the far half before the figh
     if (win) { const an = i / OR_N * Math.PI * 2 + t * 0.02; x = lerp(x, f.x + Math.cos(an) * 62, win); y = lerp(y, GROUND - 205 + Math.sin(an) * 15, win); z = lerp(z, Math.sin(an), win); }
     else if (wall && i < 9) { z = lerp(z, 1, wall); x = lerp(x, f.x + f.facing * (78 - Math.abs(i % 3 - 1) * 6 + Math.floor(i / 3) % 2 * 8), wall); y = lerp(y, GROUND - f.y - 25 - i * 15, wall); rot = lerp(rot, 0, wall); }
     else if (throwing && i === 0) { const k = clamp(f.mf / m.startup, 0, 1), tx = f.x + f.facing * 34, ty = GROUND - f.y - (m.id === 'alTrap' ? 40 : 120); x = lerp(x, tx, k); y = lerp(y, ty, k); z = lerp(z, 1, k); }
-    else if (elbow && i < 4) { const an = i * Math.PI / 2 + t * 0.4; z = lerp(z, 1, elbow); x = lerp(x, f.x + f.facing * (44 - i * 6) + Math.cos(an) * 6, elbow); y = lerp(y, GROUND - f.y - 92 + Math.sin(an) * 11, elbow); }
     if ((z >= 0) === !!front) orStone(x, y, s, rot, orDeep(pal, z), false); }
   if (!front && wind && a.kind === 'collapse') { const S = OR_SHAPE.collapse, x = g.x + d * S.spot[0], y = GROUND - S.spot[1]; ctx.save(); ctx.strokeStyle = `rgba(${pal.core},${0.25 + 0.6 * wind})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, S.r * (1.5 - 0.5 * wind), 0, Math.PI * 2); ctx.stroke(); ctx.restore(); } // (where it will close: it can be seen coming)
 }
@@ -378,7 +377,7 @@ const orFlyFrom = (gx, gy, i) => { const an = i / OR_N * Math.PI * 2 + globalT *
 let orUpright = false;
 { const base = drawFighter; drawFighter = function (f) {
   orUpright = OR_ON && f && f.key === 'alchemist' && !!f.ch && !f.ch.fused && f.y <= 0 && ['stand', 'walk', 'guard', 'blockstun', 'attack', 'land'].includes(f.state)
-    && !(f.state === 'attack' && f.move && f.move.crouch) && !(f.inp && f.inp.down);
+    && !(f.state === 'attack' && f.move && (f.move.crouch || f.move.id === 'alElbow')) && !(f.inp && f.inp.down);
   try { return base.apply(this, arguments); } finally { orUpright = false; } }; }
 { const base = drawBody; drawBody = function (key, pose) {
   if (orUpright && pose && key === 'alchemist') arguments[1] = { ...pose, t: clamp(pose.t || 0, -5, 5), c: 0, hd: clamp(pose.hd || 0, -4, 4) };
