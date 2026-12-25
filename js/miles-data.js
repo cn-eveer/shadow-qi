@@ -84,7 +84,7 @@ const ML_D = { mlCutting: { run: 320 }, mlLowPass: { run: 300 }, mlStraight: { r
     { c: '→ → + K', nm: 'Straight Line', hits: [mv('Straight Line', 'mid', 10, 8, 24, -18, 8, [-20, 95, 50, 125], 54)] },
     // ← ←: the runs away, the kick off the wall, and back through them
     { c: '← ← + U', nm: 'Wall Kick Dash', hits: [move('Wall Kick Dash', 10, 6, 12)] },
-    { c: '← ← + I', nm: 'Vertical Liner', hits: [NH('Rising Liner', 'mid', 12, 6, null, null, null, [20, 85, -10, 125], 30, { cx: null }), NH('Vertical Liner', 'ovh', 19, 6, 28, -24, 'hit:kd', [0, 150, -10, 110], 54, { cx: null })] },
+    { c: '← ← + I', nm: 'Vertical Liner', hits: [NH('Rising Liner', 'mid', 12, 6, null, null, null, [20, 85, -10, 125], 30, { cx: null }), NH('Vertical Liner', 'ovh', 19, 6, 28, -24, 'hit:bounce', [0, 150, -10, 110], 54, { cx: null })] },
     { c: '← ← + J', nm: 'Sky Run', hits: [move('Sky Run', 8, 4, 10)] },
     { c: '← ← + K', nm: 'Charge Dash', hits: [mv('Charge Dash', 'mid', 26, 11, 30, -22, 'hit:launch', [-20, 100, 40, 125], 66)] },
     // air techniques
