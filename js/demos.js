@@ -618,7 +618,7 @@ function comboStep(f, o, steps, st, out) {
   if (st.i >= steps.length) return out;
   const s = steps[st.i], dist = Math.abs(o.x - f.x), fwd = Math.sign(o.x - f.x) || f.facing;
   if (st.wait) { // only move to the next key once this press actually started (or queued) a move
-    if (f.serial !== st.wait.serial || (s.when === 'chain' && f.chainQ) || (s.when === 'follow' && f.followQ) || (s.when === 'jump' && f.state === 'jump') || (s.when === 'djCancel' && f.dj) || (s.when === 'ratStop' && f.move && f.move.ratBranch)) { st.i++; st.wait = null; }
+    if (f.serial !== st.wait.serial || (s.when === 'chain' && f.chainQ) || (s.when === 'follow' && f.followQ) || (s.when === 'gwUp' && f.hwBuf) || (s.when === 'jump' && f.state === 'jump') || (s.when === 'djCancel' && f.dj) || (s.when === 'ratStop' && f.move && f.move.ratBranch)) { st.i++; st.wait = null; }
     else if (++st.wait.t > 8) st.wait = null; // it didn't take: press it again
     return out;
   }
@@ -644,6 +644,9 @@ function comboStep(f, o, steps, st, out) {
   else if (s.when === 'counterTell') go = free && o.state === 'attack' && o.move && ((o.pre > 0 && (o.move.preTotal - o.pre) >= 2) || (o.move.held && !o.move.fired && o.mf >= 2) || (o.move.aegis && o.mf >= 2 && o.mf < 14)); // they're doing their tell (or charging): hit them first
   else if (s.when === 'mbRoute') go = !!(f.mbR && f.mbR.alive && f.mbR.hit && !f.mbR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (a step plays its whole frames: the next press comes in its last 6)
   else if (s.when === 'jbRoute') go = !!(f.jbR && f.jbR.alive && f.jbR.hit && !f.jbR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (Jesse's Lead Storm: same rule as the other routes)
+  else if (s.when === 'gwUp') go = !!(f.gw && !f.hwBuf && (f.gw.n || 0) < HW_CHAIN && f.hwWin > 0 && (f.gw.hit || f.gw.ph === 'grab')) // (Hohen: a follow-up of the golem that is holding them or has just hit them)
+    || !!(f.golem && !f.gw && !f.hwBuf && f.golem.act && f.golem.act.kind === 'collapse' && f.golem.act.t > GOLEM_ACT.collapse.su + 2 && o.state === 'knock');
+  else if (s.when === 'gwOwn') go = free && !hwBare(f) && o.state === 'knock' && o.juggle; // (Hohen himself, once the golem's last blow has landed)
   else if (s.when === 'lyRoute') go = !!(f.lyR && f.lyR.alive && f.lyR.hit && !f.lyR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (Lyra's Spell Route: the next press in the last 6 frames of the step, once it has made contact)
   else if (s.when === 'chain') go = f.state === 'attack' && f.move && f.move.chain && !f.chainQ && f.mf >= 2;
   else if (s.when === 'ratPress') go = f.state === 'attack' && f.move && f.move.id === 'kuroParry' && f.mf >= 2 && f.mf <= 12; // (Kuro: U pressed during the Wool Decoy turns its counter into the Rat Barrage)
