@@ -320,6 +320,7 @@ function applyLang() { // header, drawer, tabs and which language of the command
   if (drawerMode === 'news' && !drawer.hidden) renderNews();
   drawer.querySelectorAll('[data-l]').forEach(el => { const [en, ja] = el.dataset.l.split('|'); el.textContent = L(en, ja); });
   drawer.querySelectorAll('[data-diff]').forEach(b => { b.textContent = L(...DIFF_NAMES[b.dataset.diff]); b.classList.toggle('on', b.dataset.diff === game.diff); b.setAttribute('aria-pressed', String(b.dataset.diff === game.diff)); });
+  { const row = drawer.querySelector('[data-diff]').closest('.srow'); row.style.display = game.watch && game.mode === 'fight' ? 'none' : ''; } // (CPU vs CPU always plays at 地獄)
   const tagEl = document.getElementById('tagline');
   tagEl.textContent = IS_MOBILE ? L('Thirteen fighters. Touch controls: the pad on the left, U I J K on the right.', '13人のファイター。タッチ操作：左のパッドで移動、右のU・I・J・Kで攻撃。') : L('Thirteen fighters. CPU battles on four difficulties, training, sample combos and online battles. Keyboard required.', '13人のファイター。4段階の難易度のCPU戦、トレーニング、コンボ見本、オンライン対戦。キーボードで操作します。');
   tagEl.title = tagEl.textContent; // (the whole line on hover, when it's shortened)

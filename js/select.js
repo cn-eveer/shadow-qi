@@ -39,7 +39,7 @@ function showSelect(kind, step) {
   const ask = st === 'p1' ? L('Choose your fighter', 'あなたのキャラクターを選んでください') : kind === 'training' ? L('Choose the training dummy', 'トレーニング相手を選んでください') : kind === 'watch' ? L('Choose the second CPU', '2人目のCPUを選んでください') : L('Choose your opponent', '対戦相手を選んでください');
   const chip = (n, txt, on, done) => `<span class="chip ${on ? 'on' : ''} ${done ? 'done' : ''}">${done ? '✓ ' : ''}${txt}</span>`;
   const steps = two ? `<div class="selsteps">${chip(1, kind === 'watch' ? 'CPU 1' : L('You', 'あなた'), st === 'p1', st === 'p2')}${chip(2, kind === 'watch' ? 'CPU 2' : kind === 'training' ? L('Dummy', 'ダミー') : L('Opponent', '相手'), st === 'p2', false)}</div>` : '';
-  const diff = st === 'p2' && (kind === 'cpu' || kind === 'watch') ? `<div class="seldiff"><span>${L('Difficulty', '難易度')}</span>${DIFF_ORDER.map(k => `<button class="${game.diff === k ? 'on' : ''}" data-seldiff="${k}" aria-pressed="${game.diff === k}">${L(...DIFF_NAMES[k])}</button>`).join('')}</div>` : '';
+  const diff = st === 'p2' && kind === 'cpu' /* (CPU vs CPU always plays at 地獄: nothing to choose) */ ? `<div class="seldiff"><span>${L('Difficulty', '難易度')}</span>${DIFF_ORDER.map(k => `<button class="${game.diff === k ? 'on' : ''}" data-seldiff="${k}" aria-pressed="${game.diff === k}">${L(...DIFF_NAMES[k])}</button>`).join('')}</div>` : '';
   const okTxt = two && st === 'p1' ? L('OK', 'OK') : kind === 'demo' ? L('OK — watch', 'OK ・見る') : L('OK — fight!', 'OK ・対戦！');
   ov.innerHTML = `<div class="selscr ${kind}">
     <button class="ghost sm sback" data-sel="back">${L('‹ Back', '‹ 戻る')}</button>

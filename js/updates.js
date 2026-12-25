@@ -4,6 +4,11 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.8.3', date: '2026-12-25', notes: [
+      'カグラ・ミライ：CPUが使うコンボを大幅に追加。',
+      'カグラ・ミライ：コンボ見本も5つずつ追加。',
+      'CPU対CPU：難易度の選択をなくしました（いつも「地獄」）。',
+  ] },
   { v: '1.8.2', date: '2026-12-25', notes: [
       'ホーエン：ゴーレムの攻撃が当たると浮く・弾むようになり、追撃（U・I・J・K）が全部つながる。',
       'ホーエン：空中の相手への追撃を追加。Uは打ち上げ、I・Kは床へバウンド、Jは掴んで博士の前へ投げ落とす。',
