@@ -55,7 +55,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is still coming out. On hit they always connect; guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Clockwork and Updraft<small>Clockwork Punch › Updraft Burst. High. 4 hits. 6F · −16 guarded · launches.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Heel and Booster<small>Jet Heel › Booster Finish. High. 4 hits. 5F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
           <tr><td>Triple Clockwork<small>Clockwork Punch › Clockwork Punch 2 › Twin Blaster. High. 7 hits. 6F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
         </tbody>
@@ -116,7 +115,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の攻撃が出ている間に次のボタンを押す。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>ゼンマイ・アップドラフト<small>ゼンマイパンチ › アップドラフト弾. 上段。4ヒット。発生6F · ガード時−16 · 打ち上げ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>ヒール・ブースター<small>ジェットヒール › ブースターフィニッシュ. 上段。4ヒット。発生5F · ガード時−16 · ダウン。</small></td><td class="cmd">J, K</td></tr>
           <tr><td>三連ゼンマイ<small>ゼンマイパンチ › ゼンマイパンチ二 › ツインブラスター. 上段。7ヒット。発生6F · ガード時−16 · ダウン。</small></td><td class="cmd">U, U, U</td></tr>
         </tbody>

@@ -81,7 +81,7 @@ function utMove(f, o, mv) {
     f.ut = u.n < u.max ? { ...u, src: mv, buf: null, end: null } : null; }
   let T = f.ut;
   if (T && (['hitstun', 'blockstun', 'knock', 'down', 'getup', 'stunned', 'ko', 'guard', 'dash'].includes(f.state) || ( f.state === 'jump' && (!T.src.ut || f.vy > 2)))) { /* (a U-Turn that ended in the air may still go on; a real jump closes the window) */ f.ut = T = null; }
-  if (T && f.ctrl instanceof CPU && !T.cpu) { T.cpu = 1; if (Math.random() < 0.6) { const L = Object.keys(UT).filter(b => !T.used[b]), k = last === 'block' ? ['hp', 'lk'] : L; T.buf = { btn: k[Math.floor(Math.random() * k.length)], t: game.frame }; } }
+  if (T && f.ctrl instanceof CPU && !T.cpu && !f.ctrl.route /* (a combo route presses its own) */) { T.cpu = 1; if (Math.random() < 0.6) { const L = Object.keys(UT).filter(b => !T.used[b]), k = last === 'block' ? ['hp', 'lk'] : L; T.buf = { btn: k[Math.floor(Math.random() * k.length)], t: game.frame }; } }
   if (T && utBtn(inp)) { const own = !T.used[inp.btn]; if (own || mv) { if (own) T.buf = { btn: inp.btn, t: game.frame }; arguments[2] = inp = { ...inp, btn: null }; } } // (the button already used: ignored while he is still in the move)
   else if (T && inp && inp.btn) { T.buf = null; }
   if (T) {

@@ -47,7 +47,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is still coming out (pressed after it, it’s a separate attack). On hit they always connect; guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Cloud Launcher<small>Staff Tap, Rising Staff Finish. High. 8F · −16 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Staff Flurry<small>Staff Tap, Staff Tap 2, Pole Drive. High, High. 8F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
           <tr><td>Staff Cloud Lift<small>Staff Tap, Staff Tap 2, Rising Staff Finish. High. 8F · −16 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>Staff Ram Chain<small>Staff Tap, Staff Tap 2, Butt Drive. High, High. 8F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
@@ -109,7 +108,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の攻撃が出ている間に次のボタンを押す（後から押すと別の攻撃になる）。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>雲昇り打ち<small>杖突き→昇り棍（締め）。上段。8F・ガード−16・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>杖連打<small>杖突き→杖突き2→棍の押し込み。上段・上段。8F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
           <tr><td>雲昇り連打<small>杖突き→杖突き2→昇り棍（締め）。上段。8F・ガード−16・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>杖突き連撃<small>杖突き→杖突き2→石突き押し。上段・上段。8F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>

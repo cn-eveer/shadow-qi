@@ -618,7 +618,7 @@ function comboStep(f, o, steps, st, out) {
   if (st.i >= steps.length) return out;
   const s = steps[st.i], dist = Math.abs(o.x - f.x), fwd = Math.sign(o.x - f.x) || f.facing;
   if (st.wait) { // only move to the next key once this press actually started (or queued) a move
-    if (f.serial !== st.wait.serial || (s.when === 'chain' && f.chainQ) || (s.when === 'follow' && f.followQ) || (s.when === 'gwUp' && f.hwBuf) || (s.when === 'utPress' && (!f.ut || f.ut.buf)) || (s.when === 'jump' && f.state === 'jump') || (s.when === 'djCancel' && f.dj) || (s.when === 'ratStop' && f.move && f.move.ratBranch)) { st.i++; st.wait = null; }
+    if (f.serial !== st.wait.serial || (s.when === 'chain' && f.chainQ) || (s.when === 'follow' && f.followQ) || (s.when === 'gwUp' && f.hwBuf) || (s.when === 'utPress' && (!f.ut || f.ut.buf)) || ((s.when === 'jump' || s.when === 'jumpUp') && f.state === 'jump') || (s.when === 'djCancel' && f.dj) || (s.when === 'ratStop' && f.move && f.move.ratBranch)) { st.i++; st.wait = null; }
     else if (++st.wait.t > 8) st.wait = null; // it didn't take: press it again
     return out;
   }
@@ -646,6 +646,9 @@ function comboStep(f, o, steps, st, out) {
   else if (s.when === 'jbRoute') go = !!(f.jbR && f.jbR.alive && f.jbR.hit && !f.jbR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (Jesse's Lead Storm: same rule as the other routes)
   else if (s.when === 'gwUp') go = !!(f.gw && !f.hwBuf && (f.gw.n || 0) < HW_CHAIN && f.hwWin > 0 && (f.gw.hit || f.gw.ph === 'grab')) // (Hohen: a follow-up of the golem that is holding them or has just hit them)
     || !!(f.golem && !f.gw && !f.hwBuf && f.golem.act && f.golem.act.kind === 'collapse' && f.golem.act.t > GOLEM_ACT.collapse.su + 2 && o.state === 'knock');
+  else if (s.when === 'jumpUp') go = free; // (straight up, and an air attack low on the way down)
+  else if (s.when === 'airDown') go = f.state === 'jump' && !f.airAttacked && f.vy < 0 && f.y < (s.inp.yLow || 110);
+  else if (s.when === 'jetF') go = !!(f.jrWin > 0 && f.jrHit && f.y > 0); // (Mirai: K or I after a Jet Rush that made contact)
   else if (s.when === 'utPress') go = !!(f.ut && !f.ut.buf); // (Miles: a U-Turn, pressed as soon as his run special or the first U-Turn has made contact)
   else if (s.when === 'reset') go = free && o.state === 'stand' || free && o.state === 'crouch'; // (the same trick again, once the partner is back on their feet)
   else if (s.when === 'near') { if (!free) { st.nearT = 0; return out; } if ((st.nearT = (st.nearT || 0) + 1) <= (s.inp.wait || 0)) return out; if (dist > demoClose(f, o, s.inp.reach || 70)) { out.h = fwd; return out; } go = true; } // (walk up to them, after a pause, then the press: a throw)

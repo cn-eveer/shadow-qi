@@ -50,7 +50,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is still coming out (pressed after it, it’s a separate attack). On hit they always connect; guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Qi Upper<small>Qi Jab, Rising Upper. High. 6F · −16 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Axe Combo<small>Axe Kick, Crescent Heel. Mid, Mid. 7F · −16 guarded · knocks them down.</small></td><td class="cmd">K, K</td></tr>
           <tr><td>Twin Jab Stamp<small>Qi Jab, Twin Qi Jab, Stamping Kick. High, High. 6F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
           <tr><td>Twin Quick Kick<small>Quick Kick, Quick Kick 2. High. 5F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
@@ -117,7 +116,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の攻撃が出ている間に次のボタンを押す（後から押すと別の攻撃になる）。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>気昇打<small>気の突き→昇り打ち。上段。6F・ガード−16・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>踵落とし連撃<small>踵落とし→三日月踵。中段・中段。7F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">K, K</td></tr>
           <tr><td>連拳踏み蹴り<small>気の突き→気の連拳→踏み蹴り。上段・上段。6F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
           <tr><td>連続速蹴り<small>速蹴り→速蹴り2。上段。5F・ガード−6。</small></td><td class="cmd">J, J</td></tr>

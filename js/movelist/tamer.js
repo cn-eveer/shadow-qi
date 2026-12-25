@@ -20,7 +20,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Air Butt<small>Mid. 1 hit. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">(air) J</td></tr>
           <tr><td>Plunging Thrust<small>Mid. 1 hit. 11F · +5 guarded · +12 on hit.</small></td><td class="cmd">(air) I</td></tr>
           <tr><td>Air Sweep<small>Mid. 1 hit. 12F · +6 guarded · +14 on hit.</small></td><td class="cmd">(air) K</td></tr>
-          <tr><td>Thrust and Gore<small>High. 2 hits. 8F · −16 guarded · launches.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Butt and Claw<small>High. 2 hits. 7F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
           <tr><td>Don: Double Gore<small>High. 2 hits. 11F · −16 guarded · knockdown. The second gore follows a guarding opponent in (up to 130 px).</small></td><td class="cmd">I, I</td></tr>
           <tr><td>Spear Throw<small>High. 1 hit. 21F · −7 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
@@ -63,7 +62,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>空中石突き<small>中段。1ヒット。発生8F · ガード時+2 · +10（ヒット時）。</small></td><td class="cmd">J（空中）</td></tr>
           <tr><td>落とし突き<small>中段。1ヒット。発生11F · ガード時+5 · +12（ヒット時）。</small></td><td class="cmd">I（空中）</td></tr>
           <tr><td>空中払い<small>中段。1ヒット。発生12F · ガード時+6 · +14（ヒット時）。</small></td><td class="cmd">K（空中）</td></tr>
-          <tr><td>突きと串刺し<small>上段。2ヒット。発生8F · ガード時−16 · 打ち上げ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>石突きと爪<small>上段。2ヒット。発生7F · ガード時−16 · ダウン。</small></td><td class="cmd">J, K</td></tr>
           <tr><td>ドン：二連串刺し<small>上段。2ヒット。発生11F · ガード時−16 · ダウン。2撃目はガード中の相手を追って届く（最大130px）。</small></td><td class="cmd">I, I</td></tr>
           <tr><td>投げ槍<small>上段。1ヒット。発生21F · ガード時−7 · +2（ヒット時）。</small></td><td class="cmd">← → + U</td></tr>

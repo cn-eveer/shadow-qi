@@ -50,7 +50,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>Panic Shove<small>Business Card Jab, Necktie Flick, Briefcase Bump (a low), Hip Check (a low), Panic Shove. The hits land at 7F, 29F, 52F, 83F and 117F; −16 guarded in total (guard the 3rd and 4th crouching) · knockdown. The last shove closes in on a guarding opponent (up to 130 px).</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Promotion Uppercut<small>Business Card Jab, … , Promotion Uppercut. 7F · −16 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Deadline Dash<small>A sprinting shove, papers flying. 7F · −16 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
           <tr><td>Heel Stomp / Briefcase Sweep<small>Low. J, J (6F · −6), then K: Briefcase Sweep lands at 63F; −16 guarded in total · knockdown. J, K goes to the sweep after one J (sweep at 36F, −16 guarded).</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
@@ -118,7 +117,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>慌てた突き飛ばし<small>名刺ジャブ、ネクタイ払い、カバン押し（下段）、ヒップチェック（下段）、慌てた突き飛ばし。ヒットは7F・29F・52F・83F・117F。全体でガード−16（3発目と4発目はしゃがみガード）・ダウン。最後の突き飛ばしはガード中の相手を追って届く（最大130px）。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>昇進アッパー<small>名刺ジャブ、…、昇進アッパー。7F・ガード−16・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>締め切りダッシュ<small>全力疾走の突き飛ばし、書類が舞う。7F・ガード−16・ダウン。</small></td><td class="cmd">U, K</td></tr>
           <tr><td>かかと踏み／カバン足払い<small>下段。J、J（6F・−6）、K：カバン足払いは63Fでヒット、全体でガード−16・ダウン。J、KならJ1回のあと足払い（36F・ガード−16）。</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
