@@ -30,29 +30,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h3>Recovering</h3>
       <p class="note">After you get hit you need a moment to shake it off before you can attack again (you can still guard). After a heavy attack there’s also a short wait before your next attack.</p>
       <h3>Strings</h3>
-      <div class="scroll"><table>
-        <tbody>
-          <tr><td>Jab, jab, leaping strike<small>Kuro hops in with a kunai slash, Tetsu with a double-fist hammer. Knocks down.</small></td><td class="cmd">U U I</td></tr>
-          <tr><td>Jab, jab, slide<small>Ends with a low slide that trips the opponent.</small></td><td class="cmd">U U J</td></tr>
-          <tr><td>One-Two<small>Jab, then a quick straight.</small></td><td class="cmd">U I</td></tr>
-          <tr><td>One-Two, Rising Kick<small>Ends with a rising kick that knocks them away.</small></td><td class="cmd">U I K</td></tr>
-          <tr><td>One-Two, slide<small>Ends with a low slide that trips.</small></td><td class="cmd">U I J</td></tr>
-          <tr><td>Jab, kick<small>A jab into a mid kick that pushes them back.</small></td><td class="cmd">U K</td></tr>
-          <tr><td>Three kicks<small>Two quick low kicks and a snap kick that pushes them back.</small></td><td class="cmd">J J J</td></tr>
-          <tr><td>Two kicks and a roundhouse<small>Two quick low kicks, then a turning roundhouse that knocks down.</small></td><td class="cmd">J J K</td></tr>
-          <tr><td>Low, mid<small>A low kick into a mid kick.</small></td><td class="cmd">J K</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">Press the next button while the previous hit is still going. Pressed later, it’s just a single attack. On top of these strings, any light attack (U or J) that hits or is guarded can go straight into another attack, so you can build your own combos, for example J then I. Crouching ducks the jabs, and kicking low between hits interrupts a combo.</p>
-      <p class="note"><b>Guarded launchers.</b> A launcher that’s guarded (↓ + I, anything that lifts them) leaves a big opening.</p>
+      <p class="note">Press the next button while the previous blow is still going, for example J, J, K. Each fighter has their own strings: they are in the fighter’s list. Every blow plays out in full, so the opponent can guard the next one, and the last blow leaves you open when it is guarded.</p>
       <h3>Launchers and juggles</h3>
-      <div class="scroll"><table>
-        <tbody>
-          <tr><td>Uppercut launcher<small>Kuro’s crouching heavy punch. Pops the opponent into the air. Slow, and punishable if guarded.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Rising Fist<small>Tetsu’s launcher, invincible as it starts.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Juggle<small>While a launched opponent is in the air, U, I and K turn into juggle attacks with their own moves: Rising Palm, Elbow Lift and Uppercut on U, a rising strike on I that lifts them high again, and a Spin Kick on K to finish. A combo can launch (L) the opponent twice and bounce (B) them twice, in any order. U, U, I in a juggle counts as a lift. Past that (“LIFT LIMIT” / “BOUNCE LIMIT”) a launcher or bounce move still hits but doesn’t raise them: they fall, and can still be hit on the way down. Jump near them for air attacks: U, U, K is an air string, and K on its own smashes them down. Try ↓ + I, then U, U, K.</small></td><td class="cmd">hit them in the air</td></tr>
-        </tbody>
-      </table></div>
+      <p class="note">Most fighters launch with ↓ + I. While the opponent is in the air, U, I, J and K become juggle attacks, and you can jump after them for an air combo. One combo can launch them twice and bounce them twice; after that they fall. A guarded launcher leaves a big opening.</p>
       <h3>Knockdowns</h3>
       <p class="note">Big hits that aren’t guarded knock the opponent down: roundhouses, the Sky Drop Kick, slide kicks, the Vanish Drop Kick, sweeps and more. A low kick can still hit someone lying down, once. Getting up takes a moment and you can’t be hit while rising. Tap <kbd>←</kbd> or <kbd>→</kbd> while down to roll that way instead, or press an attack while rising to strike as soon as you’re up.</p>
       <h3>Light, heavy and guarding</h3>

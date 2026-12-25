@@ -59,7 +59,7 @@
     psychic: [['A quiet sage who floats just above the floor.', 'She never punches: magic circles and crystals do it.', 'Every spell comes out of her long staff.'], ['地面から少し浮いた、静かな賢者。', '拳は使わず、魔法陣と水晶で戦う。', '術はすべて長い杖から出る。']],
     paladin: [['A huge knight in full armour.', 'A shield in one arm, a big sword in the other hand.', 'A dome of light protects him from every side.'], ['全身鎧の大きな聖騎士。', '片腕に盾、片手に大剣。', '光のドームで全方向から身を守る。']],
     kappa: [['A small round kappa with a shell and a water dish.', 'Claws, beak, belly slides and splashes of water.', 'No kicks at all.'], ['甲羅と頭のお皿の、小さなカッパ。', '爪とくちばし、腹すべりと水しぶき。', '蹴りは一つもない。']],
-    gunman: [['A gunslinger with a wide hat and two revolvers.', 'Every attack is a shot: no punches, no kicks.', 'He rolls, slides and shoots in midair.'], ['つば広帽と二丁拳銃のガンマン。', '攻撃は全部射撃。パンチもキックもない。', '転がって、滑って、跳びながら撃つ。']],
+    gunman: [['A gunslinger with a wide hat and two revolvers.', 'Every attack is a shot: no punches, no kicks.', 'She rolls, slides and shoots in midair.'], ['つば広帽と二丁拳銃のガンマン。', '攻撃は全部射撃。パンチもキックもない。', '転がって、滑って、跳びながら撃つ。']],
     salary: [['An office worker with a tie and a briefcase.', 'Cards, staplers and paperwork are his weapons.', 'A tiny angel and devil sit on his shoulders.'], ['ネクタイとカバンの会社員。', '名刺、ホッチキス、書類で戦う。', '両肩に小さな天使と悪魔がいる。']],
     kagu: [['A wandering swordsman with a burning blade.', 'Every attack is a sword cut.', 'Land 5 hits and the blade catches fire: the next cut is stronger.'],
       ['燃える刀を持つ、流浪の剣士。', '攻撃はすべて刀。', '5回当てると刀が燃え、次の一太刀が強くなる。']],
@@ -133,7 +133,7 @@
         if (full.length > (ja ? 40 : 90)) { td.innerHTML = `<b>${ja ? 'ゴーレムの追撃：指示のあと U・I・J・K（2回まで）' : 'Golem follow-ups: after an order, press U, I, J or K (up to two)'}</b><small class="more"></small>`; td.querySelector('small').textContent = full; }
       }
       if (heads.length) continue;
-      if (rows.length < 8) continue; // (the string tables are one list already)
+      if (rows.length < 8 || card.dataset.tab === 'ctl') continue; // (the string tables are one list already)
       const by = { n: [], a: [], s: [], v: [], o: [] }; let g = 'n';
       for (const tr of rows) { if (!tr.classList.contains('sub')) g = group(tr, tr.children[tr.children.length - 1].textContent.trim()); by[g].push(tr); } // (a follow-up stays under its move)
       for (const k of Object.keys(by)) if (by[k].length) { body.insertAdjacentHTML('beforeend', `<tr class="sec"><td colspan="3">${SEC[k][li]}</td></tr>`); for (const tr of by[k]) body.appendChild(tr); }

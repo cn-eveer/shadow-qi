@@ -90,7 +90,7 @@ function nsKaguraFX(f) {
     const r = base.apply(this, arguments);
     if (f && !f.hidden && isSpec(f) && game.phase !== 'menu') {
       if (f.key === 'kagu') { if (f.state === 'attack' && f.move) nsKaguraFX(f); if (game.phase === 'fight' && !f.ko && game.mode !== 'opening') { if (f.kgIgnT > 0) kgIgnite(f); else if (f.kgFlame) kgBlaze(f); }
-        if (f.kAwake > 0 && globalT % 5 === 0 && !f.ko) parts.push({ type: 'aura', x: f.x + vrnd(-22, 22), y: GROUND - f.y - vrnd(10, 120), vx: vrnd(-0.4, 0.4), vy: -vrnd(1, 2.4), life: 24, max: 24, r: vrnd(1.4, 2.6), col: NS_FIRE(f)[1] }); }
+        if (f.kAwake > 0 && globalT % 5 === 0 && !f.ko && f.kgEmb !== globalT && (f.kgEmb = globalT)) parts.push({ type: 'aura', x: f.x + vrnd(-22, 22), y: GROUND - f.y - vrnd(10, 120), vx: vrnd(-0.4, 0.4), vy: -vrnd(1, 2.4), life: 24, max: 24, r: vrnd(1.4, 2.6), col: NS_FIRE(f)[1] }); }
       else if (f.key === 'mirai' && game.phase === 'fight' && !f.ko) { if (typeof mrBarrierFX === 'function') mrBarrierFX(f); }
     }
     return r;

@@ -624,7 +624,7 @@ class Dummy {
       if (d.dummy && d.dummy.inp && st && st.phase === 'run' && !st.dummyDone && st.t >= (d.dummy.at || 0)) { st.dummyDone = true; return { h: 0, down: false, up: false, btn: null, sup: false, ff: false, bb: false, charge: false, ...d.dummy.inp }; }
       if (d.dummy && d.dummy.guardAfter && st && st.dummyDone && f.state !== 'attack' && (threatened(f, o) || f.state === 'blockstun')) return { h: -(golemGuardDir(f, o) || Math.sign(o.x - f.x) || f.facing), down: isLowAtk(o), up: false, btn: null, sup: false, ff: false, bb: false, charge: false }; // (a punish sample: once its technique is over, the opponent guards — only a real punish gets in)
     }
-    if (game.repeat) { const r = this.repeat(f, frame, o); if (r) return r; } // (its command, when it's time; otherwise it defends as set)
+    if (game.repeat && !game.demo && !game.tutorial) { const r = this.repeat(f, frame, o); if (r) return r; } // (its command, when it's time; otherwise it defends as set)
     const out = { h: 0, down: false, up: false, btn: null, sup: false, ff: false, bb: false, charge: false }, threat = threatened(f, o) || f.state === 'blockstun' || f.state === 'hitstun';
     const away = -(golemGuardDir(f, o) || Math.sign(o.x - f.x) || f.facing);
     if (game.dummyMode === 'guard' && threat) { out.h = away; out.down = isLowAtk(o); } // always guard: at the right height

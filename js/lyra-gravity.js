@@ -22,7 +22,7 @@ const LY_RISE_SU = 16, LY_RISE_REACH = 230, LY_RISE_FX = 120, LY_RISE_SC = 1.7; 
 { const base = specialMove; specialMove = function (id) { if (!(LG_ON && id === 'lyAntiFist')) return base.apply(this, arguments);
   const mv = base.call(this, 'forceWave'); if (!mv) return mv;
   mv.label = 'Sky Fist'; mv.lyRise = true; mv.startup = LY_RISE_SU; mv.active = 15; mv.recovery = 18;
-  mv.hitbox = [20, LY_RISE_REACH, 20, 360]; mv.multi = 2; mv.interval = 4; mv.dmg = 22; mv.lastDmg = 34; mv.kd = false; mv.launch = true; mv.launchVy = 13; mv.kdVx = 4; mv.kdVy = 8; mv.type = 'mid'; mv.giantFist = [LY_RISE_FX, 100, LY_RISE_SC];
+  mv.hitbox = [20, LY_RISE_REACH, 20, 360]; mv.multi = 1; mv.lastDmg = null; mv.dmg = 40; /* (1.8.3: one blow that launches; the second of the two never came out, the first hit cut the blow short) */ mv.kd = false; mv.launch = true; mv.launchVy = 13; mv.kdVx = 4; mv.kdVy = 8; mv.type = 'mid'; mv.giantFist = [LY_RISE_FX, 100, LY_RISE_SC];
   const own = mv.onFrame; mv.onFrame = function (f, o, mf) { own && own.apply(this, arguments); const k = mf - mv.startup; if (k < 0) return; mv.gfSweep = true; mv.giantFist = [lerp(50, LY_RISE_FX, Math.min(1, k / 3)), lerp(60, 185, Math.min(1, k / 3)), LY_RISE_SC]; };
   return mv; }; }
 function lgMove(id) { const G = LG[id];

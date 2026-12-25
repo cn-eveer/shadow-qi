@@ -4,12 +4,13 @@
 (() => {
   const rows = SPEC_DATA.miles, JA = typeof LABEL_JA !== 'undefined' ? LABEL_JA : {};
   const HJ = { high: '上段', mid: '上段', low: '下段', overhead: '中段', ovh: '中段' }, HE = { high: 'High', mid: 'High', low: 'Low', overhead: 'Mid', ovh: 'Mid' };
+  const SU = {"U": 6, "I": 6, "J": 6, "K": 6, "↓ + U": 6, "↓ + I": 6, "↓ + J": 6, "↓ + K": 6, "→ → + I": 9, "→ → + J": 9, "→ → + K": 9, "← ← + I": 9, "← ← + K": 14}; // (measured, hit frame + 1: his attacks start in about half the frames of his table, js/owner-tune.js)
   const sgn = n => n > 0 ? '+' + n : n < 0 ? '−' + (-n) : '0';
   const cmdKeys = c => { const m = c.match(/^(\(in air\) )?(.*)$/), air = !!m[1], b = m[2]; return (air ? '<span class="cmd">' : '<span class="cmd">') + (air ? '空中 ' : '') + b.replace(/Punch/g, 'U + I').replace(/Kick/g, 'J + K') + '</span>'; };
   const keyCell = c => /^[UIJK]$/.test(c) ? `<td class="keys"><kbd>${c}</kbd></td>` : `<td class="cmd">${c.replace(/\(in air\)/, 'In the air:')}</td>`;
   const keyCellJa = c => /^[UIJK]$/.test(c) ? `<td class="keys"><kbd>${c}</kbd></td>` : `<td class="cmd">${c.replace(/\(in air\)/, '空中：')}</td>`;
   const line = (r, ja) => { const h = r.hits[r.hits.length - 1], f = r.hits[0], nm = ja ? (JA[r.nm] || r.nm) : r.nm, mvOnly = f.mlMove;
-    const su = typeof f.su === 'number' ? f.su : String(f.su), hk = /^\(in air\)/.test(r.c) ? 'ovh' : (h.h || f.h), hh = HE[hk], hj = HJ[hk]; /* (every air attack is a 中段: the engine's rule) */
+    const su = mvOnly ? f.su : SU[r.c] || (/^([UIJK]),/.test(r.c) ? SU[r.c[0]] : 0) || (typeof f.su === 'number' ? f.su : String(f.su)), hk = /^\(in air\)/.test(r.c) ? 'ovh' : (h.h || f.h), hh = HE[hk], hj = HJ[hk]; /* (every air attack is a 中段: the engine's rule) */
     let info;
     if (mvOnly) info = ja ? `移動技。発生${su}F · 硬直${h.rc}F。無敵あり、攻撃判定なし。気力は消費しない（50F以内に2つ目の移動技を出すと気力10）。` : `Movement only. ${su}F · ${h.rc}F recovery. Invincible, no hit. Costs no MP (a second movement move within 50 frames costs 10 MP).`;
     else { const g = typeof h.g === 'number' ? sgn(h.g) : '—', ht = typeof h.ht === 'number' ? sgn(h.ht) : /launch/.test(h.ht || '') ? (ja ? '打ち上げ' : 'launches') : /bounce/.test(h.ht || '') ? (ja ? 'バウンド' : 'bounces') : /hit:(kd|down)/.test(h.ht || '') ? (ja ? 'ダウン' : 'knockdown') : '—';

@@ -18,8 +18,9 @@ function bindOverlay() {
     else if (d.act === 'demo') showSelect('demo');
     else if (d.act === 'punish') { if (d.who) game.p1Char = d.who; game.demoSet = 'punish'; startMatch(true, false, true); }
     else if (d.act === 'training') showSelect('training');
-    else if (d.act === 'menu') backToSelect();
+    else if (d.act === 'menu') { if (game.tutorial) tutExit(); else backToSelect(); }
     else if (d.act === 'resume') togglePause(false);
+    else if (d.act === 'restart' && game.tutorial) tutLoad(TUT.c, TUT.mode);
     else if (d.act === 'restart') startMatch(game.training && !game.demo, game.watch, game.demo);
     else if (d.act === 'moves') { drawerTab = game.demo ? game.p1Char : (fighters[0] ? fighters[0].key : 'ctl'); openDrawer(true, 'moves'); }
     else if (d.act === 'sound') { toggleSound(); refreshPause(); }
@@ -184,7 +185,7 @@ function showResult(w) {
     <div class="logo sm">${w ? L(w.ch.name + ' WINS', nm(w.ch) + 'の勝利') : L('DRAW GAME', '引き分け')}</div>
     <p class="sub">${w ? L(`${who} the match as the ${w.ch.title}.`, `${whoJa}（${w.ch.titleJa}）の勝ち。`) : L('Nobody takes the match.', '勝者なし。')}</p>
     <div class="row"><button class="go" data-act="rematch">${L('REMATCH', '再戦')}</button><button class="ghost" data-act="menu">${L('Change fighters', 'キャラ変更')}</button></div>
-    <div class="hint">${L('Enter for a rematch, Esc for the menu.', 'Enterで再戦、Escでメニュー。')}</div>
+    ${IS_MOBILE ? '' : `<div class="hint">${L('Enter for a rematch, Esc for the menu.', 'Enterで再戦、Escでメニュー。')}</div>`}
   </div>`;
   bindOverlay();
 }
@@ -194,12 +195,12 @@ function pauseMenuHTML() {
       <div class="logo sm">${L('PAUSED', '一時停止')}</div>
       <div class="pmenu">
         <button class="go" data-act="resume">${L('RESUME', '再開')}</button>
-        <button class="ghost" data-act="restart">${game.demo ? (game.demoSet === 'punish' ? L('Restart punishes', '反撃見本を最初から') : L('Restart combos', 'コンボを最初から')) : game.training ? L('Restart training', 'トレーニングをやり直す') : L('Restart match', '試合をやり直す')}</button>
+        <button class="ghost" data-act="restart">${game.tutorial ? L('Restart this course', 'この講座をやり直す') : game.demo ? (game.demoSet === 'punish' ? L('Restart punishes', '反撃見本を最初から') : L('Restart combos', 'コンボを最初から')) : game.training ? L('Restart training', 'トレーニングをやり直す') : L('Restart match', '試合をやり直す')}</button>
         <button class="ghost" data-act="moves">${L('Move list', '技表')}</button>
         <div class="pmrow"><button class="ghost" data-act="sound">${on(sound, 'Sound', 'サウンド')}</button><button class="ghost" data-act="music">${on(music, 'Music', 'BGM')}</button><button class="ghost" data-act="lang" lang="${game.lang === 'ja' ? 'en' : 'ja'}">${game.lang === 'ja' ? 'English' : '日本語'}</button></div>
         <button class="ghost" data-act="menu">${L('Quit to menu', 'メニューへ')}</button>
       </div>
-      <div class="hint">${game.training ? L('T changes the dummy, M turns MP refill on or off, N turns Counter on or off, R resets positions. ', 'Tでダミー切替、MでMP回復のオン・オフ、Nでカウンターのオン・オフ、Rで位置リセット。') : ''}${L('↑ ↓ to choose, Enter to select, Esc to resume.', '↑↓で選択、Enterで決定、Escで再開。')}</div>
+      <div class="hint"${IS_MOBILE ? ' hidden' : ''}>${game.training && !game.tutorial && !game.demo ? L('T changes the dummy, M turns MP refill on or off, N turns Counter on or off, R resets positions. ', 'Tでダミー切替、MでMP回復のオン・オフ、Nでカウンターのオン・オフ、Rで位置リセット。') : ''}${L('↑ ↓ to choose, Enter to select, Esc to resume.', '↑↓で選択、Enterで決定、Escで再開。')}</div>
     </div>`;
 }
 function refreshPause() { // redraw the pause menu (after a language or sound change) keeping the focused button
@@ -211,7 +212,7 @@ function refreshPause() { // redraw the pause menu (after a language or sound ch
 function togglePause(v) {
   if (game.mode !== 'fight') return;
   game.paused = v === undefined ? !game.paused : v;
-  keys.clear();
+  keys.clear(); { const tp = document.getElementById('tutPanel'); if (tp) tp.style.visibility = game.paused ? 'hidden' : ''; } // (the tutorial's panel would lie over the pause menu)
   if (game.paused) {
     ov.hidden = false; ov.innerHTML = pauseMenuHTML(); bindOverlay();
     ov.querySelector('[data-act=resume]').focus();
@@ -229,7 +230,7 @@ function netMenu(open) { // online: the match can't stop (both games run in lock
         <button class="go" data-act="netBack">${L('BACK TO FIGHT', '対戦に戻る')}</button>
         <button class="ghost" data-act="netLeave">${L('Leave the match', '対戦を退出')}</button>
       </div>
-      <div class="hint">${L('Esc to go back.', 'Escで戻る。')}</div>
+      ${IS_MOBILE ? '' : `<div class="hint">${L('Esc to go back.', 'Escで戻る。')}</div>`}
     </div>`;
   bindOverlay();
   ov.querySelector('[data-act=netBack]').focus();
@@ -270,7 +271,7 @@ window.addEventListener('keydown', e => {
     else if (e.code === 'Escape') backToSelect();
   } else if (game.mode === 'fight') {
     const menuOpen = game.paused || game.netMenu;
-    if (game.tutorial) { if (e.code === 'Escape') { e.preventDefault(); tutExit(); return; } if (e.code === 'KeyR') { e.preventDefault(); tutLoad(TUT.c, TUT.mode); return; } if (e.code === 'Tab') { e.preventDefault(); return; } }
+    if (game.tutorial && !game.paused) { if (e.code === 'Escape' && !drawer.hidden) { e.preventDefault(); openDrawer(false); return; } if (e.code === 'Escape') { e.preventDefault(); tutExit(); return; } if (e.code === 'KeyR') { e.preventDefault(); tutLoad(TUT.c, TUT.mode); return; } if (e.code === 'Tab') { e.preventDefault(); return; } }
     if (e.code === 'Escape') { e.preventDefault(); if (!drawer.hidden) openDrawer(false); else if (NET.on) netMenu(!game.netMenu); else togglePause(); }
     else if (menuOpen && ['ArrowUp', 'ArrowDown', 'KeyW', 'KeyS', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) { e.preventDefault(); menuMove(e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'ArrowLeft' || (e.code === 'Tab' && e.shiftKey) ? -1 : 1); }
     else if (e.code === 'Enter') { e.preventDefault(); if (menuOpen) { const b = ov.contains(document.activeElement) && document.activeElement.tagName === 'BUTTON' ? document.activeElement : ov.querySelector('.go'); if (b) b.click(); } else if (!NET.on) togglePause(); }
@@ -298,11 +299,14 @@ window.addEventListener('keydown', e => {
 });
 window.addEventListener('keyup', e => keys.delete(e.code));
 window.addEventListener('blur', () => keys.clear());
+document.addEventListener('visibilitychange', () => { if (!document.hidden) return; keys.clear(); if (game.mode === 'fight' && !game.paused && !NET.on && !game.demo && !(game.tutorial && TUT.mode === 'preview')) togglePause(true); }); // (a call, another app, a locked screen: the fight waits)
 const sndBtn = document.getElementById('snd'), bgmBtn = document.getElementById('bgm'), langBtn = document.getElementById('lang'), setBtn = document.getElementById('setBtn');
 const drawer = document.getElementById('drawer');
 let drawerTab = 'ctl', drawerMode = 'settings'; // the drawer shows either the settings or the move list
-function toggleSound() { sound = !sound; initAudio(); if (!sound) musicStop(); else if (music) musicStart(); applyLang(); }
-function toggleMusic() { music = !music; initAudio(); if (music && sound) musicStart(); else musicStop(); applyLang(); }
+const keepSnd = () => { try { localStorage.setItem('sq-sound', sound ? '1' : '0'); localStorage.setItem('sq-music', music ? '1' : '0'); } catch (e) {} }; // (kept for the next visit)
+try { if (localStorage.getItem('sq-sound') === '1') sound = true; if (localStorage.getItem('sq-music') === '0') music = false; } catch (e) {}
+function toggleSound() { sound = !sound; keepSnd(); initAudio(); if (!sound) musicStop(); else if (music) musicStart(); applyLang(); }
+function toggleMusic() { music = !music; keepSnd(); initAudio(); if (music && sound) musicStart(); else musicStop(); applyLang(); }
 function setLang(l) { game.lang = l; try { localStorage.setItem('sq-lang', l); } catch (e) {} applyLang(); if (game.mode === 'menu') showMenu(); else if (game.mode === 'select') showSelect(game.selKind, game.selStep); else if (game.mode === 'online') showOnline(NET.status); else if (game.mode === 'result') showResult(game.lastWinner); else if (game.paused) refreshPause(); else if (game.netMenu) netMenu(true); updateTbar(); }
 function toggleHeights() { game.heights = !game.heights; try { localStorage.setItem('sq-heights', game.heights ? '1' : '0'); } catch (e) {} if (!game.heights) parts.forEach(q => { if (q.type === 'htag') q.life = 0; }); applyLang(); }
 function toggleAutoGuard() { game.autoGuard = !game.autoGuard; try { localStorage.setItem('sq-autoguard', game.autoGuard ? '1' : '0'); } catch (e) {} applyLang(); }
@@ -473,11 +477,14 @@ function layoutTouch() {
      usable = vw - ins.l - ins.r, vh = vh0 - (document.body.classList.contains('hasbar') ? 32 : 0); // (vh: the height the game screen can use — the training bar takes a strip at the top)
   const menuView = game.mode === 'menu' || game.mode === 'online' || game.mode === 'select'; // (the title screen and the online lobby have no touch controls: the game screen takes the whole phone)
   const side = !menuView && usable / vh >= 1.9 ? Math.min(usable * 0.21, Math.max((usable - vh * 16 / 9) / 2, usable * 0.17)) : 0; // width of each side panel: only on phones wider than the game (most are ~19.5:9); a 16:9 screen keeps the controls over the game
-  stageEl.style.width = (side ? usable - side * 2 : Math.min(usable, vh * 16 / 9)) + 'px';
+  const stH = Math.min(vh, usable * 9 / 16, !menuView && !side && vh >= 560 ? vh - 140 : 1e9), spare = !menuView && !side ? vh - stH : 0, low = spare >= 50, mainEl = stageEl.parentNode; // (tablets: a screen taller than the game. The game goes to the top, the controls into the free band under it, two rows instead of three, so they don't cover the fighters)
+  stageEl.style.width = (side ? usable - side * 2 : stH * 16 / 9) + 'px';
   const pad = document.getElementById('tpad'), btns = document.getElementById('tbtns'), pause = document.getElementById('tpause'), dpad = document.getElementById('tdpad'), tmode = document.getElementById('tmode');
+  if (mainEl) mainEl.style.alignItems = low ? 'flex-start' : '';
   let size, padL, btnL, top, bw, btnT; // (the buttons: 2 × 3, U I / J K / O GRAB, a small label under each — taller than the pad)
   const dia = w => w * 0.47, lab = w => Math.max(8, Math.round(dia(w) * 0.17)), SMALL = 1, GAP = 8, tall = w => (2 + SMALL) * dia(w) + 2 * GAP; // (the small label sits inside its button, so the three rows can be as tall as the screen allows) // (button width, label size, the whole block's height)
   if (side) { size = Math.min(side + 28, vh * 0.58); padL = Math.max(ins.l + 4, ins.l + side - size + 24); top = ins.t + (vh0 - vh) + vh * 0.62 - size / 2; bw = Math.min(side + 34, size * 1.4); while (tall(bw) > vh - 118 && bw > 60) bw -= 2; btnL = vw - ins.r - bw - 4; btnT = ins.t + (vh0 - vh) + Math.min(vh - 40 - tall(bw), Math.max(88, vh * 0.62 - tall(bw) / 2)); } // (40 px clear at the bottom: the training bar)
+  else if (low) { const d3 = Math.max(72, Math.min(112, (spare + stH * 0.1 - GAP) / 2)); bw = d3 / 0.47; size = 2 * d3 + GAP; padL = ins.l + usable * 0.03; top = ins.t + vh0 - size - 6; btnL = vw - ins.r - usable * 0.02 - 3 * d3 - 2 * GAP; btnT = top; }
   else { const r = stageEl.getBoundingClientRect(); size = Math.min(r.width * 0.23, r.height * 0.44); padL = r.left + r.width * 0.015; top = r.bottom - r.height * 0.05 - size; bw = size * 1.08; btnL = r.right - r.width * 0.025 - bw; btnT = r.bottom - r.height * 0.05 - tall(bw); }
   Object.assign(pad.style, { left: padL + 'px', top: top + 'px', width: size + 'px', height: size + 'px', right: 'auto', bottom: 'auto' });
   Object.assign(dpad.style, { left: padL + 'px', top: top + 'px', width: size + 'px', height: size + 'px' }); // (the arrow buttons take the stick's place)
@@ -485,9 +492,11 @@ function layoutTouch() {
   const d = dia(bw), lh = lab(bw);
   Object.assign(btns.style, { left: btnL + 'px', top: btnT + 'px', width: bw + 'px', height: 'auto', right: 'auto', bottom: 'auto', columnGap: (bw - 2 * d) + 'px', rowGap: GAP + 'px', paddingBottom: '0px', gridAutoRows: 'auto', gridTemplateRows: `${d}px ${d}px ${d * SMALL}px` }); // (U I J K big; O and GRAB, used less, a size smaller so the four fit larger)
   btns.querySelectorAll('button').forEach(b => { const sml = b.dataset.k === 'sp' || b.classList.contains('tgrab'), bd = sml ? d * SMALL : d; Object.assign(b.style, { width: bd + 'px', height: bd + 'px', justifySelf: 'center', paddingBottom: Math.round(bd * 0.2) + 'px' }); b.style.fontSize = Math.round(bd * (b.classList.contains('tgrab') ? (game.lang === 'ja' ? 0.28 : 0.26) : 0.42)) + 'px'; const sm = b.querySelector('small'); if (sm) Object.assign(sm.style, { fontSize: lh + 'px', top: 'auto', bottom: Math.round(bd * 0.14) + 'px', marginTop: '0' }); });
+  if (low) { Object.assign(tmode.style, { left: (padL + size + 14) + 'px', top: (top + size - ms) + 'px' }); Object.assign(btns.style, { width: (3 * d + 2 * GAP) + 'px', columnGap: GAP + 'px', gridTemplateColumns: `${d}px ${d}px ${d}px`, gridTemplateRows: `${d}px ${d}px` }); } else btns.style.gridTemplateColumns = '';
+  [...btns.children].forEach((b, i) => { b.style.gridArea = low ? [[1, 1], [1, 2], [2, 1], [2, 2], [1, 3], [2, 3]][i].join('/') : ''; });
   const ps = Math.max(36, Math.min(48, size * 0.36));
   Object.assign(pause.style, side ? { left: (vw - ins.r - side / 2 - ps / 2) + 'px', top: (ins.t + vh0 - vh + 6) + 'px', width: ps + 'px', height: ps + 'px', right: 'auto', fontSize: Math.round(ps * 0.38) + 'px' }
-    : (() => { const r = stageEl.getBoundingClientRect(); return { left: (r.right - ps - 10) + 'px', top: (r.top + r.height * 0.14) + 'px', width: ps + 'px', height: ps + 'px', right: 'auto', fontSize: Math.round(ps * 0.38) + 'px' }; })());
+    : (() => { const r = stageEl.getBoundingClientRect(); return { left: (low ? ins.l + usable / 2 - ps / 2 : r.right - ps - 10) + 'px', top: (low ? ins.t + vh0 - ps - 8 : r.top + r.height * 0.2) + 'px', width: ps + 'px', height: ps + 'px', right: 'auto', fontSize: Math.round(ps * 0.38) + 'px' }; })());
   document.documentElement.style.setProperty('--appH', appH + 'px');
   fitCanvas();
 }
@@ -516,7 +525,7 @@ function updateTouchUI() { // shown only on a phone or tablet, during play (not 
   if (IS_MOBILE) { const mv = game.mode === 'menu' || game.mode === 'online' || game.mode === 'select'; if (mv !== lastMenuView) { lastMenuView = mv; layoutTouch(); requestAnimationFrame(fitOverlay); } }
   const portrait = IS_MOBILE && innerHeight > innerWidth;
   if (rotUI.hidden === portrait) { rotUI.hidden = !portrait; if (portrait && game.mode === 'fight' && !game.paused && !NET.on && !game.demo) togglePause(true); } // turned upright mid-fight: pause
-  if (portrait) { const ja = game.lang === 'ja'; document.getElementById('rotTxt').textContent = ja ? '画面を横向きにしてください' : 'Turn your phone sideways to play'; document.getElementById('rotSub').textContent = ja ? 'Shadow ✕ Qi は横画面でプレイします' : 'Shadow ✕ Qi plays in landscape'; }
+  if (portrait) { const ja = game.lang === 'ja'; document.getElementById('rotTxt').textContent = ja ? '画面を横向きにしてください' : 'Turn your device sideways to play'; document.getElementById('rotSub').textContent = ja ? 'Shadow ✕ Qi は横画面でプレイします' : 'Shadow ✕ Qi plays in landscape'; }
 }
 updateTouchUI();
 // training: the 技表 over the game (L), three tabs (C, or tap them): 技 — your moves one at a time, name and command (from the move list);
@@ -550,7 +559,7 @@ function stepTab(t) { game.listTab = t || TL_TABS[(TL_TABS.indexOf(game.listTab 
 tlistUI.addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); e.stopPropagation();
   if (b.dataset.tab) stepTab(b.dataset.tab); else if (b.dataset.play) toggleRepeat(); else if (b.dataset.e) stepEvery(+b.dataset.e); else stepMoveList(+b.dataset.m); });
 function updateMoveList() {
-  const show = !!game.moveList && game.mode === 'fight' && game.training && !game.demo && !game.paused && drawer.hidden;
+  const show = !!game.moveList && game.mode === 'fight' && game.training && !game.demo && !game.tutorial && !game.paused && drawer.hidden;
   if (tlistUI.hidden === show) tlistUI.hidden = !show;
   if (!show) return;
   const ch = fighters[0] ? fighters[0].key : game.p1Char, dch = fighters[1] ? fighters[1].key : game.p2Char, tab = game.listTab || 'moves';

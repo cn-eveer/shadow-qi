@@ -9,7 +9,7 @@
     <title>Shadow ✕ Qi — ブラウザで遊べる2D格闘ゲーム</title>
     <meta
       name="description"
-      content="9人のファイターが戦うブラウザの2D格闘ゲーム。コンボと超必殺技、4段階の難易度のCPU戦、トレーニング、コンボ見本、リアルタイムのオンライン対戦。スマホでも遊べます。日本語／English。"
+      content="13人のファイターが戦うブラウザの2D格闘ゲーム。コンボと超必殺技、4段階の難易度のCPU戦、トレーニング、コンボ見本、リアルタイムのオンライン対戦。スマホでも遊べます。日本語／English。"
     />
     <meta name="application-name" content="Shadow ✕ Qi" />
     <meta name="theme-color" content="#120c26" />
@@ -24,7 +24,7 @@
     />
     <meta
       property="og:description"
-      content="9人のファイター、コンボと超必殺技、4段階の難易度のCPU戦、トレーニング、オンライン対戦。インストール不要、スマホでも遊べます。"
+      content="13人のファイター、コンボと超必殺技、4段階の難易度のCPU戦、トレーニング、オンライン対戦。インストール不要、スマホでも遊べます。"
     />
     <meta property="og:url" content="https://cn-eveer.github.io/shadow-qi/" />
     <meta
@@ -33,7 +33,7 @@
     />
     <meta property="og:image:width" content="1920" />
     <meta property="og:image:height" content="1080" />
-    <meta property="og:image:alt" content="Shadow ✕ Qi — 9人のファイター" />
+    <meta property="og:image:alt" content="Shadow ✕ Qi — 13人のファイター" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -43,13 +43,13 @@
     />
     <meta
       name="twitter:description"
-      content="9人のファイター、コンボと超必殺技、CPU戦、トレーニング、オンライン対戦。スマホでも遊べます。"
+      content="13人のファイター、コンボと超必殺技、CPU戦、トレーニング、オンライン対戦。スマホでも遊べます。"
     />
     <meta
       name="twitter:image"
       content="https://cn-eveer.github.io/shadow-qi/assets/cover.png"
     />
-    <meta name="twitter:image:alt" content="Shadow ✕ Qi — 9人のファイター" />
+    <meta name="twitter:image:alt" content="Shadow ✕ Qi — 13人のファイター" />
     <link
       rel="icon"
       type="image/png"
@@ -69,6 +69,8 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Bungee&family=Rajdhani:wght@500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
     />
     <link rel="stylesheet" href="css/style.css?v=1.8.3" />
   </head>
@@ -85,7 +87,7 @@
         <h1>Shadow ✕ Qi</h1>
         <div class="hdr-r">
           <span class="tag" id="tagline"
-            >9人のファイター。4段階の難易度のCPU戦、トレーニング、コンボ見本、オンライン対戦。キーボードで操作します。</span
+            >13人のファイター。4段階の難易度のCPU戦、トレーニング、コンボ見本、オンライン対戦。キーボードで操作します。</span
           >
           <button id="snd" class="pill" aria-pressed="true">Sound on</button>
           <button id="bgm" class="pill" aria-pressed="true">Music on</button>
@@ -465,6 +467,7 @@
 <script src="js/move-flavor.js?v=1.8.3"></script>
 <script src="js/movelist-tidy.js?v=1.8.3"></script>
 <script src="js/o-key.js?v=1.8.3"></script>
+<script src="js/fair-play.js?v=1.8.3"></script>
 <script src="js/kagu-mirai-combos.js?v=1.8.3"></script>
 <script src="js/cpu-combos.js?v=1.8.3"></script>
 <script src="js/training-list.js?v=1.8.3"></script>

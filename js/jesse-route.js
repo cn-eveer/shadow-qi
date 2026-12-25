@@ -73,6 +73,7 @@ function jbBegin(f, o, n, mv) { const S = JBS[n], R = f.jbR; if (!S || !R) retur
   const r = base.apply(this, arguments);
   if (JB_ON && f && f.key === 'gunman' && f.move && f.move.label === 'Hip Shot' && f.move.normal) f.move.chain = null; // (the route replaces his old U string)
   return r; }; }
+const jbNext = R => { const N = JBS[R.n + 1]; return !!(R.buf && N && game.frame - R.buf.t <= JB_BUF && R.buf.btn === N.b && !!R.buf.ff === !!N.ff && !!R.buf.bb === !!N.bb && !!R.buf.dn === !!N.dn); }; // (1.8.3: only the RIGHT next button holds them until it comes; any other press used to do it too, an endless combo)
 { const base = restAfter; restAfter = function (f) { if (JB_ON && jbAlive(f)) return; return base.apply(this, arguments); }; }
 { const base = checkHits; checkHits = function (a, o) { if (JB_ON && a && a.key === 'gunman' && a.jbR && a.jbR.alive && a.move && a.move.jbRoute) return; return base.apply(this, arguments); }; }
 { const base = update; update = function (f, o, inp) {
@@ -104,7 +105,7 @@ function jbBegin(f, o, n, mv) { const S = JBS[n], R = f.jbR; if (!S || !R) retur
         if (JB_FX) jbFxShot(f, o, R.n, S, res); if (S.kd) { f.jbR.alive = false; f.jbR = null; o.mbAir = false; return r; } } }
     if (R.n >= 2 && mv && (o.state === 'hitstun' || o.state === 'blockstun')) { const gd = o.state === 'blockstun';
       if (gd && f.mf > R.tc) { const left = Math.max(1, mv.startup + mv.active + mv.recovery - f.mf); o.stun = (o.st || 0) + Math.max(1, left + (R.n === 4 ? JB_GFIN : JB_GMIN)); }
-      else if (f.mf > R.tc && !(R.buf && game.frame - R.buf.t <= JB_BUF)) { const left = Math.max(1, mv.startup + mv.active + mv.recovery - f.mf); o.stun = (o.st || 0) + left + JB_PLUS; }
+      else if (f.mf > R.tc && !jbNext(R)) { const left = Math.max(1, mv.startup + mv.active + mv.recovery - f.mf); o.stun = (o.st || 0) + left + JB_PLUS; }
       else o.stun = Math.max(o.stun || 0, (o.st || 0) + JB_HOLD);
       o.vx = 0; o.vy = 0; o.juggle = false; o.kJug = false;
       let q; if (f.mf < R.tc) { const e = jbEase(f.mf / Math.max(1, R.tc)); q = { d: S.opp[0][1] * e, y: R.y0 + (S.opp[0][2] - R.y0) * e }; } else q = jbOpp(S, R, f.mf - R.tc);

@@ -24,7 +24,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Pen Stab<small>High. 17F · −10 guarded · +3 on hit. A pen stabbed out from a crouch.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Stapler Smack<small>Low. 17F · −12 guarded · +3 on hit. The stapler smacked at the shin.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Overtime Uppercut<small>High. 19F · −16 guarded · launches. A fist from the floor, for a promotion.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Briefcase Trip<small>Low. 18F · −16 guarded · knockdown. The briefcase swept along the floor at their feet.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Briefcase Trip<small>Low. 18F · −16 guarded · +4 on hit. The briefcase swept along the floor at their feet.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Card Flick / Air Knee / Air Briefcase Drop / Air Heel Kick<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
           <tr><td>Briefcase Meteor<small>Mid. The briefcase driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Express Dive<small>Mid. A diving kick from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
@@ -49,9 +49,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is coming out. Guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Panic Shove<small>Business Card Jab, Necktie Flick, Briefcase Bump (a low), Hip Check (a low), Panic Shove. The hits land at 7F, 29F, 52F, 83F and 117F; −16 guarded in total (guard the 3rd and 4th crouching) · knockdown. The last shove closes in on a guarding opponent (up to 130 px).</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Deadline Dash<small>A sprinting shove, papers flying. 7F · −16 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
-          <tr><td>Heel Stomp / Briefcase Sweep<small>Low. J, J (6F · −6), then K: Briefcase Sweep lands at 63F; −16 guarded in total · knockdown. J, K goes to the sweep after one J (sweep at 36F, −16 guarded).</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Panic Shove<small>Business Card Jab, Necktie Flick, Briefcase Bump (a low), Hip Check (a low), Panic Shove. The hits land at 16F, 29F, 52F, 83F and 117F; −16 guarded in total (guard the 3rd and 4th crouching) · knockdown. The last shove closes in on a guarding opponent (up to 130 px).</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>Deadline Dash<small>A sprinting shove, papers flying. 16F · −16 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>Heel Stomp / Briefcase Sweep<small>Low. J, J (16F · −6), then K: Briefcase Sweep lands at 63F; −16 guarded in total · knockdown. J, K goes to the sweep after one J (sweep at 36F, −16 guarded).</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots 32 and 46). Supers: 395 / 280 alone, about 180 / 128 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
@@ -91,7 +91,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ペン突き<small>上段。17F・ガード−10・ヒット+3。しゃがんだまま突き出すペン。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>ホッチキス殴り<small>下段。17F・ガード−12・ヒット+3。すねへのホッチキス。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>残業アッパー<small>上段。19F・ガード−16・打ち上げ。昇進をかけて床から振り上げる拳。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>カバン足引っかけ<small>下段。18F・ガード−16・ダウン。床を這うように払うカバン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>カバン足引っかけ<small>下段。18F・ガード−16・ヒット+4。床を這うように払うカバン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中名刺弾き／空中膝／空中カバン落とし／空中かかと蹴り<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
           <tr><td>カバン流星<small>中段。空中からカバンを突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
           <tr><td>急行ダイブ<small>中段。空中からの急降下キック：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
@@ -100,7 +100,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ペーパーカットダッシュ<span class="tg arm">アーマー</span><small>上段。10F想定（近くで10F、300pxで25Fで当たる）・ガード−6・ダウン。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>カバン叩き<small>中段（頭上から）。近くで16F（遠いと17F）・ガード−13・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>濡れた床スライド<small>下段。12F（遠くからは最大25F）・ガード−13・バウンド。看板を置いて、そのまま足から滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ラッシュアワーキック<small>中段。近くで16F（遠いと17F）・ガード−13・ダウン。「遅刻だ！」全力疾走からの飛び蹴り。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ラッシュアワーキック<small>中段。近くで16F（遠いと17F）・ガード−10・ダウン。「遅刻だ！」全力疾走からの飛び蹴り。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>反論ダッシュ<small>返し技。8フレーム目から受付15フレーム、約110px前へ踏み込む。その間に受けた攻撃（下段・飛び道具は不可）に即座に反撃、ガード不能、52ダメージ、ヒット+12。下段は返せない。何も受けなければ全体37F。天使形態では「光輪ダッシュ」（同じ）。</small></td><td class="cmd">← ← + J</td></tr>
           <tr class="super"><td>天使憑依（1ゲージ）<small>肩の小さな天使が舞い上がり、背後で大きくなって彼に入り込む（ほぼ即時の呼び出し、1ゲージ、MP100、クールダウンなし）。10秒間：技を当てるたび体力が回復（ヒット+18、ガードされても+6）、ガードゲージが素早く回復し、ガードで減る量は半分、最後に受けた攻撃のダメージは取り戻せる（少しして戻ってくる。次に被弾すると、残りは最新の一撃の分に置き換わる）。受けるダメージが15%減る（与えるダメージも10%減）。さらに技が入れ替わる：→→+U 神聖ジャブ、→→+I 光輪拳、→→+J 天使の滑空、→→+K 聖なる上昇、←←+U 祝福、←←+I 聖なる結界、←←+J 光輪ダッシュ（前進カウンター）。←←+Kで代わりに悪魔を呼ぶ。強パンチは聖掌。（1.7.16で高速化：神聖ジャブ12F／−8、輪拳16F／−12、滑空16F／−10、聖なる昇天16F／−12、天の眼差し10F。）</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>悪魔憑依（1ゲージ）<small>肩の小さな悪魔が舞い上がり、背後で大きくなって彼に入り込む（ほぼ即時の呼び出し、1ゲージ、MP100、クールダウンなし）。10秒間：攻撃のダメージが30%増え、ガードされても2フレ有利になるが、受けるダメージが15%増える。さらに技が入れ替わる：→→+U 獣の突進、→→+I 蛮爪、→→+J 尾の連打、→→+K 尾の鉤打ち、←←+U 手招き、←←+J 尾の鞭、←←+K 魂吸い。←←+Iで代わりに天使を呼ぶ。強パンチは地獄爪。（1.7.16で高速化：獣の飛びかかり12F／−8、噛み裂き約23F（跳躍）／−12、尾ムチ12F／−10、業火の噴出14F／−12。）</small></td><td class="cmd">← ← + K</td></tr>
@@ -116,9 +116,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の技が出ている間に次のボタンを押す。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>慌てた突き飛ばし<small>名刺ジャブ、ネクタイ払い、カバン押し（下段）、ヒップチェック（下段）、慌てた突き飛ばし。ヒットは7F・29F・52F・83F・117F。全体でガード−16（3発目と4発目はしゃがみガード）・ダウン。最後の突き飛ばしはガード中の相手を追って届く（最大130px）。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>締め切りダッシュ<small>全力疾走の突き飛ばし、書類が舞う。7F・ガード−16・ダウン。</small></td><td class="cmd">U, K</td></tr>
-          <tr><td>かかと踏み／カバン足払い<small>下段。J、J（6F・−6）、K：カバン足払いは63Fでヒット、全体でガード−16・ダウン。J、KならJ1回のあと足払い（36F・ガード−16）。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>慌てた突き飛ばし<small>名刺ジャブ、ネクタイ払い、カバン押し（下段）、ヒップチェック（下段）、慌てた突き飛ばし。ヒットは16F・29F・52F・83F・117F。全体でガード−16（3発目と4発目はしゃがみガード）・ダウン。最後の突き飛ばしはガード中の相手を追って届く（最大130px）。</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>締め切りダッシュ<small>全力疾走の突き飛ばし、書類が舞う。16F・ガード−16・ダウン。</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>かかと踏み／カバン足払い<small>下段。J、J（16F・−6）、K：カバン足払いは63Fでヒット、全体でガード−16・ダウン。J、KならJ1回のあと足払い（36F・ガード−16）。</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具32と46）。超必殺技は単発395／280、コンボ中は約180／128。コンボ中の必殺技は0.5倍から0.2倍。HPは1000。</p>

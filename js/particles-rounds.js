@@ -267,10 +267,11 @@ function sayLines(txt) { // two lines as even as possible; English breaks at a s
   const r = { out, fs }; if (document.fonts && document.fonts.status === 'loaded') sayMemo.set(txt, r); return r;
 }
 function drawSpeech(f, txt, a) { // a speech bubble over the fighter's head
-  if (a <= 0 || !txt) return; const m = ctx.getTransform();
+  if (a <= 0 || !txt || game.mode === 'result') return; const m = ctx.getTransform();
   ctx.save(); baseT(); const b = ctx.getTransform(), hx = (m.a * f.x + m.e - b.e) / b.a, hy = (m.d * (GROUND - f.y - 176 * f.ch.scale) + m.f - b.f) / b.d; // (the top of the head, on the screen)
   const { out, fs } = sayLines(txt), o = other(f), left = o ? f.x < o.x || (f.x === o.x && f.side === 0) : hx < W / 2, both = game.phase === 'intro';
-  const x = clamp(hx - SAY.w / 2, both && !left ? W / 2 + 6 : 12, (both && left ? W / 2 - 6 : W - 12) - SAY.w), y = clamp(hy - 14 - SAY.h, 96, H - SAY.h - 40), tx = clamp(hx, x + 20, x + SAY.w - 20); // (below the life bars)
+  const won = (game.phase === 'ko' || game.phase === 'time') && game.phaseT >= 100, yMin = won ? (game.roundRank ? 186 : 146) : 96, up = won && hy - 14 - SAY.h < yMin; // (the winner's name is up there: the bubble goes below it, and beside the head instead of over the face)
+  const x = up ? (hx < W / 2 ? Math.min(hx + 46, W - 12 - SAY.w) : Math.max(hx - 46 - SAY.w, 12)) : clamp(hx - SAY.w / 2, both && !left ? W / 2 + 6 : 12, (both && left ? W / 2 - 6 : W - 12) - SAY.w), y = clamp(hy - 14 - SAY.h, yMin, H - SAY.h - 40), tx = clamp(hx, x + 20, x + SAY.w - 20); // (below the life bars)
   ctx.globalAlpha = a; ctx.fillStyle = 'rgba(255,255,255,.95)'; rr(x, y, SAY.w, SAY.h, 12); ctx.fill();
   ctx.beginPath(); ctx.moveTo(tx - 8, y + SAY.h - 1); ctx.lineTo(tx + 8, y + SAY.h - 1); ctx.lineTo(clamp(hx, tx - 12, tx + 12), y + SAY.h + 11); ctx.closePath(); ctx.fill();
   ctx.fillStyle = '#1b1830'; ctx.font = SAY_FONT(fs); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
