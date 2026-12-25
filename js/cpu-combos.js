@@ -126,10 +126,53 @@ const CPU_OK = {
     "Golem Walk: two bounces": [70,350,70,350,0],
     "Golem Tackle: two bounces": [70,350,70,350,0],
     "Collapse: stomp and lift": [200,350,150,350,0] },
-  kagu: { "Fire Pillar, Spark Turn, Rising Wind, Spark Turn, Kesa Cut": [70,250,0,-1,0],
-    "Kesa, Fire Pillar, Spark Turn, Fire Pillar, Spark Turn, Bonfire Moon": [70,70,0,-1,0],
-    "Rising Wind, Spark Turn, Rising Wind, Spark Turn, Fire Pillar": [70,250,0,-1,0] },
-  mirai: { "Roller Kick, Jet Charge, Rocket Stomp, Jet Rush, Loop Boost, Air Catch": [70,150,70,150,0] },
+  kagu: { "Kesa, Fire Pillar, Spark Turn, Fire Pillar, Spark Turn, Bonfire Moon": [70,70,0,-1,0],
+    "Pillar, wind and grass": [70,250,0,-1,0],
+    "Three rising winds": [70,250,0,-1,0],
+    "Guard Dash: drawn fire": [70,350,70,350,0],
+    "Fire Pillar opener": [70,150,0,-1,0],
+    "Leaping spark, fire pillar": [70,110,70,150,0],
+    "Shin reap, pillar, creeping fire": [150,150,0,-1,0],
+    "Rising wind into Thousand Lanterns": [70,250,0,-1,200],
+    "Leaping spark into Thousand Lanterns": [70,110,70,150,200],
+    "Guard Dash into Thousand Lanterns": [70,350,70,350,200],
+    "Pillar into Twelve Lanterns": [70,250,0,-1,300],
+    "Fire Pillar, Spark Turn, Rising Wind, Spark Turn, Kesa Cut": [70,250,0,-1,0],
+    "Rising Wind, Spark Turn, Rising Wind, Spark Turn, Fire Pillar": [70,250,0,-1,0],
+    "Pillar and shin reaps": [70,250,0,-1,0],
+    "Two winds and a kesa": [70,250,0,-1,0],
+    "Guard Dash: spark turn": [70,350,70,350,0],
+    "Leaping spark, dripping fire": [70,110,70,150,0],
+    "Kesa, pillar, dripping fire": [70,70,0,-1,0],
+    "Pillar into Thousand Lanterns": [70,250,0,-1,200],
+    "Fire Pillar into Thousand Lanterns": [70,150,0,-1,200],
+    "Kesa into Thousand Lanterns": [70,70,0,-1,200],
+    "Guard Dash into Twelve Lanterns": [70,350,70,350,300] },
+  mirai: { "Roller Kick, Jet Charge, Rocket Stomp, Jet Rush, Loop Boost, Air Catch": [70,150,70,150,0],
+    "Roller Kick, plunge and heels": [70,150,70,150,0],
+    "Roller Kick, heel, propeller": [70,150,70,150,0],
+    "Jet Heel, propeller, late catch": [70,110,0,-1,0],
+    "Jet Charge, propeller, heel dive": [70,300,70,300,0],
+    "Jet Charge, sky whirlwind": [70,300,70,300,0],
+    "Twin balloons, charge, jet rush": [70,110,0,-1,0],
+    "Propeller, plunge, balloon": [70,70,0,-1,0],
+    "Guard Dash: jet air rave": [70,300,70,350,0],
+    "Guard Dash: balloons and whirlwind": [70,300,70,350,0],
+    "Roller Kick into Magical Beam": [70,150,70,150,200],
+    "Jet Heel into Magical Beam": [70,150,70,150,200],
+    "Guard Dash into Magical Beam": [70,300,70,350,200],
+    "Roller Kick, double charge": [70,150,70,150,0],
+    "Jet Heel, dive, air catch": [70,150,70,150,0],
+    "Typhoon stun, charge, catch": [70,110,70,110,0],
+    "Jet Charge, catch, air triple": [70,300,70,300,0],
+    "Jet Charge, balloon, roller": [70,300,70,300,0],
+    "Twin balloons, stomp, heel": [70,110,0,-1,0],
+    "Twin balloons, jet knuckle": [70,110,0,-1,0],
+    "Guard Dash: balloon and dive": [70,300,70,350,0],
+    "Guard Dash: balloon and loop": [70,300,70,350,0],
+    "Jet Charge into Magical Beam": [70,300,70,300,200],
+    "Twin balloons into Magical Beam": [70,110,0,-1,200],
+    "Typhoon stun into Full Course": [70,110,70,110,300] },
   tamer: { "Hunt Chain 1: Don: Uppercut, Sora: Air Sweep, Sora: Spin, Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Charge": [70,150,0,-1,0],
     "Hunt Chain 2: Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut, Sora: Air Butt, Sora: Spin, Don: Charge": [70,150,0,-1,0],
     "Hunt Chain 5: Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut": [70,150,0,-1,0],
@@ -162,7 +205,7 @@ if (CC_ON) for (const k of Object.keys(CPU_OK)) {
     d.cpu = { min: w[0], max: w[1], ...(fused ? { fused } : {}) }; d.ccGauge = w[4];
     d.cpuOK = (f, kind, dist) => { const o = other(f), g = dist == null ? Math.abs(o.x - f.x) : dist, q = o.key === 'kappa' ? 2 : 0; // (still possible: distance, gauge, form)
       if (kind !== 'juggle' && kind !== 'stun' && (g < w[q] - 12 || g > w[q + 1] + 12) || w[q + 1] < 0) return false;
-      if (f.meter < Math.max(w[4], (typeof need0 === 'function' ? need0(f) : need0) || 0) || (/ram|tackle/i.test(n) && f.guard < 40)) return false;
+      if (f.meter < Math.max(w[4], (typeof need0 === 'function' ? need0(f) : need0) || 0) || ((/ram|tackle/i.test(n) || d.steps[0].key === '↓ + Punch + Kick') && f.guard < 40)) return false;
       if (k === 'alchemist' && fused !== !!f.ch.fused) return false;
       if (k === 'salary') { const m = /^Angel/.test(n) ? 'angel' : /^Devil/.test(n) ? 'devil' : null; if ((f.taMode || null) !== m) return false; }
       return true; };
@@ -184,10 +227,11 @@ if (CC_ON) {
       if (o.state === 'attack' && o.move && dist < 280 && o.mf <= o.move.startup + (o.move.active || 0) && !o.hitConnected) return null;
       if (o.state === 'dash' && dist < 220) return null; }
     let at = 0; const key = kind === 'neutral' ? '' : (c && c.ccKey) || '';
-    const L = P.filter(d => { if (!d.cpuOK(f, kind, dist)) return false; if (kind === 'neutral') return true;
+    let L = P.filter(d => { if (!d.cpuOK(f, kind, dist)) return false; if (kind === 'neutral') return true;
       if (kind === 'stun') return d.steps.some(s => s.when === 'stun') || d.cpu.min <= 110; // (stunned: every combo that starts up close connects)
       return d.steps[0].key === key; });
     if (!L.length) return null;
+    if (f.key === 'kagu' || f.key === 'mirai') { const Q = L.filter(d => d.ccGauge); if (Q.length && Math.random() < 0.8) L = Q; } // (with the gauge for it: the combo that ends in a super)
     const hist = c ? (c.routeHist = c.routeHist || []) : [], W = L.map(d => (1 + d.steps.length * 0.25 + (d.ccGauge ? 0.6 : 0) + (d.bounce >= 2 ? 1 : 0)) * Math.pow(0.3, hist.filter(x => x === d.name).length)); // (long ones a little more often, one just played much less)
     let x = Math.random() * W.reduce((a, b) => a + b, 0), d = L[L.length - 1]; for (let i = 0; i < L.length; i++) if ((x -= W[i]) <= 0) { d = L[i]; break; }
     hist.push(d.name); if (hist.length > 6) hist.shift();
@@ -200,6 +244,9 @@ if (CC_ON) {
         const left = mv.startup + (mv.active || 0) + (mv.recovery || 0) - o.mf; if (o.mf > mv.startup + (mv.active || 0) && left >= 15) { this.ccPun = o.serial;
           if (Math.random() < cpuP(0.45, 0.8)) { const r = pickRoute(f, 'neutral', Math.abs(o.x - f.x)); if (r && (left >= 24 || /^(↓ \+ )?[UIJK]$/.test(r.steps[0].key))) this.route = r; } } }
       const out = base.apply(this, arguments), r = this.route;
+      // Kagura and Mirai: a full gauge is mostly kept for a combo that ends in a super, not thrown away from a distance (up to 15 seconds)
+      if (f.key === 'kagu' || f.key === 'mirai') { if (f.meter < 200) this.ccKeep = 0; else if (!this.ccKeep) this.ccKeep = Math.random() < 0.8 ? 900 : -1; else if (this.ccKeep > 1) this.ccKeep--;
+        if (this.ccKeep > 1 && !r && out && out.sup && !out.down && !['hitstun', 'knock', 'stunned'].includes(o.state)) { out.sup = false; out.btn = null; out.ff = out.bb = false; } }
       if (out && out.btn) this.ccKey = f.y > 0 ? '' : ccKeyOf(out);
       if (r && r.shown && !r.told) { // the name appears once the combo is really under way: two blows in
         if (r.hp == null) { r.hp = o.hp; r.h = 0; } if (o.hp < r.hp) r.h++; r.hp = o.hp;

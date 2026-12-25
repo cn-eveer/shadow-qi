@@ -4,6 +4,19 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.8.3', date: '2026-12-25', notes: [
+      'カグラ・ミライ：CPUが使うコンボを大幅に追加。超必殺技で締めるコンボも使う。',
+      'カグラ・ミライ：コンボ見本も5つずつ追加。',
+      'CPU対CPU：難易度の選択をなくしました（いつも「地獄」）。',
+      '同じ技の繰り返しで抜けられなくなるコンボをなくしました。',
+      'ラウンド終了後に勝者が攻撃を受ける不具合を修正。',
+      'ホーエン：コンボのダメージを下げました。',
+      'ライラ：天突きの拳は1発で打ち上げるように。',
+      'チュートリアル：連続技・空中コンボ・バウンドの講座を修正。',
+      'タブレットとスマホの画面を見やすく調整。',
+      'アプリを切り替えると自動で一時停止。音の設定も保存。',
+      '技表の数字の間違いを約150か所修正。',
+  ] },
   { v: '1.8.2', date: '2026-12-25', notes: [
       'ホーエン：ゴーレムの攻撃が当たると浮く・弾むようになり、追撃（U・I・J・K）が全部つながる。',
       'ホーエン：空中の相手への追撃を追加。Uは打ち上げ、I・Kは床へバウンド、Jは掴んで博士の前へ投げ落とす。',

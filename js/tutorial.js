@@ -4,6 +4,7 @@
    Try gives you the controls on the same stage, with the goals of the course ticking off as you do them. Nothing changes page: pick another course any time. */
 const TUT_KEYS = { A: 'KeyA', D: 'KeyD', W: 'KeyW', S: 'KeyS', U: 'KeyU', I: 'KeyI', J: 'KeyJ', K: 'KeyK', O: 'KeyO', L: 'KeyL' };
 const tcomboSteps = (key, pick) => { const L2 = (typeof DEMOS !== 'undefined' && DEMOS[key]) || []; const d = pick(L2) || L2[0]; return d ? { steps: d.steps, ax: d.ax, bx: d.bx, meter: d.aMeter } : null; };
+const tutDemo = n => l => l.find(d => ccBareName(d.name) === n); const ccBareName = n => String(n).replace(/^\d+\.\s*/, ''); // (the sample is found by its name: the list's order changes)
 const TUT_COURSES = [
   { t: ['Move and jump', '移動とジャンプ'], steps: [['A D', 'Walk left and right.', '左右に歩く。'], ['W', 'Jump. Hold A or D with it to jump sideways.', 'ジャンプ。A・Dと同時に押すと横へ跳ぶ。']], script: [[10, 50, { h: 1 }], [70, 50, { h: -1 }], [140, 1, { up: true }], [215, 1, { up: true, h: 1 }]], len: 290, gap: 300,
     goals: [['walk', ['Walk about 100 px', '歩いて移動する'], (f, o, T) => Math.abs(f.x - T.x0) > 100], ['jump', ['Jump', 'ジャンプする'], (f) => f.y > 30]] },
@@ -11,22 +12,22 @@ const TUT_COURSES = [
     goals: [['dash', ['Dash forward', 'ダッシュする'], (f) => f.state === 'dash'], ['bdash', ['Back-step', 'バックステップする'], (f) => f.state === 'bdash']] },
   { t: ['Guarding', 'ガード'], steps: [['A', 'Hold back (away from them) to guard a standing attack.', '相手と反対（後ろ）を押し続けると、立ち攻撃をガード。'], ['S + A', 'Hold down and back to guard low attacks.', '下＋後ろで、下段攻撃をガード。']], script: [[30, 85, { h: -1 }], [135, 85, { h: -1, down: true }]], dsc: [[45, { btn: 'hp' }], [150, { btn: 'lk', down: true }]], dper: 280, len: 280, gap: 100,
     goals: [['guard', ['Guard an attack', '攻撃をガードする'], (f) => f.state === 'blockstun']] },
-  { t: ['Standing attacks', '立ち攻撃'], steps: [['U', 'Light punch: quick and safe.', '弱パンチ：速くて安全。'], ['I', 'Heavy punch: slower, stronger, pushes them away.', '強パンチ：遅いが強く、相手を押し返す。'], ['J', 'Low kick: the fastest button.', '下段キック：最速のボタン。'], ['K', 'Mid kick: long reach.', '中段キック：リーチが長い。']], script: [[20, 1, { btn: 'lp' }], [80, 1, { btn: 'hp' }], [150, 1, { btn: 'lk' }], [220, 1, { btn: 'hk' }]], len: 300, gap: 90,
+  { t: ['Standing attacks', '立ち攻撃'], steps: [['U', 'Light punch: quick and safe.', '弱パンチ：速くて安全。'], ['I', 'Heavy punch: slower, stronger, pushes them away.', '強パンチ：遅いが強く、相手を押し返す。'], ['J', 'Light kick: quick, and it starts strings.', '弱キック：素早く、連携の始動になる。'], ['K', 'Mid kick: long reach.', '中段キック：リーチが長い。']], script: [[20, 1, { btn: 'lp' }], [80, 1, { btn: 'hp' }], [150, 1, { btn: 'lk' }], [220, 1, { btn: 'hk' }]], len: 300, gap: 90,
     goals: [['U', ['Press U', 'Uを押す'], (f, o, T) => T.k.has('KeyU')], ['I', ['Press I', 'Iを押す'], (f, o, T) => T.k.has('KeyI')], ['J', ['Press J', 'Jを押す'], (f, o, T) => T.k.has('KeyJ')], ['K', ['Press K', 'Kを押す'], (f, o, T) => T.k.has('KeyK')]] },
   { t: ['Crouching attacks', 'しゃがみ攻撃'], steps: [['S + U I J K', 'Hold down and press an attack. Crouching attacks have their own moves, and ↓ + I launches them.', '下を押しながら攻撃。しゃがみ攻撃は別の技で、↓＋Iは相手を打ち上げる。']], script: [[20, 1, { btn: 'lp', down: true }], [80, 1, { btn: 'lk', down: true }], [150, 1, { btn: 'hk', down: true }], [220, 1, { btn: 'hp', down: true }]], len: 310, gap: 90,
     goals: [['dn', ['Attack while holding S', 'Sを押しながら攻撃する'], (f, o, T) => T.crouchAtk], ['launch', ['Launch them with S + I', 'S＋Iで打ち上げる'], (f, o) => o.state === 'knock']] },
   { t: ['Air attacks', '空中攻撃'], steps: [['W', 'Jump, then press an attack button in the air.', 'ジャンプして、空中で攻撃ボタン。'], ['U I J K', 'Each air attack is different: some hit down, some far in front.', '空中攻撃は技ごとに違い、下や遠くに強いものがある。']], script: [[10, 1, { up: true, h: 1 }], [26, 1, { btn: 'lp' }], [100, 1, { up: true, h: 1 }], [116, 1, { btn: 'hk' }]], len: 220, gap: 130,
     goals: [['air', ['Attack in the air', '空中で攻撃する'], (f) => f.state === 'attack' && f.y > 10]] },
-  { t: ['Strings', '連続攻撃（連携）'], steps: [['U → I', 'Press the next button right after the first one hits: the moves chain into each other.', '最初の技が当たったらすぐ次のボタン：技がつながる。']], steps2: () => [{ key: 'U', when: 'start', inp: { btn: 'lp' } }, { key: 'I', when: 'chain', inp: { btn: 'hp' } }], len: 200, gap: 90,
-    goals: [['chain', ['Land a 2-hit string', '2発の連携を当てる'], () => game.combo && game.combo.n >= 2]] },
+  { t: ['Strings', '連続攻撃（連携）'], steps: [['J → J → K', 'Press the next button while the first move is still going: the next blow of the string comes out by itself.', '技が出ている間に次のボタンを押す：続けて次の攻撃が出る。']], steps2: () => [{ key: 'J', when: 'start', inp: { btn: 'lk' } }, { key: 'J', when: 'chain', inp: { btn: 'lk' } }, { key: 'K', when: 'chain', inp: { btn: 'hk' } }], len: 260, gap: 90,
+    goals: [['chain', ['Land the second blow of a string', '連携の2発目を当てる'], (f) => f.state === 'attack' && f.move && f.move.inString && f.lastResult === 'hit' && f.hitCount > 0]] },
   { t: ['Special moves', '必殺技（コマンド技）'], steps: [['D D + U/I/J/K', 'Forward, forward + a button.', '前・前＋ボタン。'], ['A A + U/I/J/K', 'Back, back + a button.', '後ろ・後ろ＋ボタン。'], ['A D + U/I/J/K', 'Back, then forward + a button.', '後ろ→前＋ボタン。']], steps2: () => [{ key: '→→', when: 'start', inp: { btn: 'hp', ff: true } }, { key: '←←', when: 'start', inp: { btn: 'lp', bb: true } }, { key: '←→', when: 'start', inp: { btn: 'lp', bf: true } }, { key: '→→K', when: 'start', inp: { btn: 'hk', ff: true } }], len: 330, gap: 200,
     goals: [['sp', ['Do a special move', '必殺技を出す'], (f) => f.state === 'attack' && f.move && !f.move.normal]] },
   { t: ['Grab', 'つかみ'], steps: [['U + I  (or L)', 'Press both punches together up close: a grab. Guarding does not stop it.', 'パンチ2つ同時押し（またはL）：つかみ。ガードされない。']], steps2: () => [{ key: 'U+I', when: 'start', inp: { btn: 'lp', grab: true } }], len: 140, gap: 60,
     goals: [['grab', ['Try a grab (U + I or L) up close', '近づいてつかむ（U＋IかL）'], (f, o, T) => T.k.has('KeyL') || (T.k.has('KeyU') && T.k.has('KeyI'))]] },
-  { t: ['Launch and juggle', '打ち上げと空中コンボ'], steps: [['S + I', 'Launch them with the crouching heavy punch.', 'しゃがみ強パンチで打ち上げる。'], ['W + attack', 'Jump and keep hitting them while they are in the air.', 'ジャンプして、空中の相手に追撃。']], combo: l => l[7], len: 400,
+  { t: ['Launch and juggle', '打ち上げと空中コンボ'], steps: [['S + I', 'Launch them with the crouching heavy punch.', 'しゃがみ強パンチで打ち上げる。'], ['W + attack', 'Jump and keep hitting them while they are in the air.', 'ジャンプして、空中の相手に追撃。']], combo: tutDemo('Rising Fist air chain'), len: 400,
     goals: [['j3', ['Launch them and land a 3-hit combo', '打ち上げて3ヒットのコンボを当てる'], () => game.combo && game.combo.n >= 3]] },
-  { t: ['Bounce', 'バウンド'], steps: [['(air) A A + K', 'In the air, back + back + K slams them down: a bounce in a combo.', '空中で 後ろ・後ろ＋K：地面に叩きつけてバウンドさせる（コンボ中）。']], combo: l => l[8], len: 460,
-    goals: [['j4', ['Land a combo of 4 or more hits ending in the slam', '空中でたたきつけて4ヒット以上のコンボを当てる'], () => game.combo && game.combo.n >= 4]] },
+  { t: ['Bounce', 'バウンド'], steps: [['(air) A A + K', 'Launch them (S + I), jump, hit with U, then back + back + K: it slams them into the floor and they bounce.', 'S＋Iで打ち上げ、ジャンプしてU、続けて 後ろ・後ろ＋K：地面に叩きつけてバウンドさせる。']], combo: tutDemo('Rising Fist juggle'), len: 460,
+    goals: [['j4', ['Bounce them off the floor in a combo', 'コンボで地面にバウンドさせる'], (f, o) => game.combo && game.combo.n >= 2 && o.bounces > 0]] },
   { t: ['Power-up', 'パワーアップ'], steps: [['O  (P + K)', 'Spend 1 bar of MP to power up for a while: your moves get stronger and change (what changes depends on the fighter).', 'MPを1本使って一定時間パワーアップ。技が強くなり、変化する。キャラごとに違う。']], script: [[20, 1, { btn: 'hp', sup: true }]], len: 320, gap: 200, meter: 300,
     goals: [['pw', ['Power up (O)', 'パワーアップする（O）'], (f, o, T) => T.k.has('KeyO')]] },
   { t: ['Super moves', '超必殺技'], steps: [['A A + O', 'Lv2 super: 2 bars of MP.', 'Lv2超必殺：MP2本。'], ['D D + O', 'Lv3 super: 3 bars of MP.', 'Lv3超必殺：MP3本。'], ['', 'Use them to finish a combo for big damage.', 'コンボの締めに使うと大ダメージ。']], steps2: () => [{ key: '←←+O', when: 'start', inp: { btn: 'hp', sup: true, bb: true } }], len: 320, gap: 110, meter: 300,
@@ -96,9 +97,11 @@ function tutStart() { game.tutorial = true; tutLoad(TUT.c || 0, 'preview'); }
 function tutExit() { tutHide(); game.tutorial = false; fighters.length = 0; showMenu(); }
 function tutRefreshGoals() {
   const c = TUT_COURSES[TUT.c], el = document.getElementById('tutGoals'); if (!el) return;
-  el.innerHTML = c.goals.map(g => `<li class="${TUT.ok[g[0]] ? 'ok' : ''}"><span>${TUT.ok[g[0]] ? '✓' : '○'}</span>${L(g[1][0], g[1][1])}</li>`).join('');
+  el.innerHTML = c.goals.map(g => `<li class="${TUT.ok[g[0]] ? 'ok' : ''}"><span>${TUT.ok[g[0]] ? '✓' : '○'}</span>${tutTxt(L(g[1][0], g[1][1]))}</li>`).join('');
 }
-const tutKbd = s => s.split(' ').map(x => /^[+/→←()]|^or$/.test(x) ? x : x ? `<kbd>${x}</kbd>` : '').join(' ');
+const TUT_ARW = { A: '←', D: '→', W: '↑', S: '↓' }; // (a phone or tablet has no A, D, W, S: the stick's arrows)
+const tutTxt = s => IS_MOBILE ? s.replace(/\b([ADWS])\b/g, (m, k) => TUT_ARW[k]) : s;
+const tutKbd = s => tutTxt(s).split(' ').map(x => /^[+/→←()]|^or$/.test(x) ? x : x ? `<kbd>${x}</kbd>` : '').join(' ');
 function tutRender() {
   let p = document.getElementById('tutPanel');
   if (!p) { p = document.createElement('div'); p.id = 'tutPanel'; p.className = 'tutpanel'; (ov.parentNode || document.body).appendChild(p); }
@@ -106,8 +109,8 @@ function tutRender() {
   p.classList.toggle('compact', IS_MOBILE && TUT.mode === 'try' && !TUT.open); p.innerHTML = `<div class="tuthead"><button class="ghost sm" data-tut="back">${L('‹ Back', '‹ 戻る')}</button>${IS_MOBILE ? `<button class="ghost sm" data-tut="list">${L('☰ Courses', '☰ 講座')}</button>` : ''}<div class="tuttitle">${L('TUTORIAL', 'チュートリアル')}</div><div class="tutchar">${L('Basics for everyone', '全キャラ共通の基本')}</div></div>
     <div class="tutlist" role="list">${TUT_COURSES.map((x, i) => `<button class="tutitem ${i === TUT.c ? 'on' : ''} ${TUT.done[i] ? 'done' : ''}" data-tutc="${i}"><span class="tn">${i + 1}</span><b>${L(x.t[0], x.t[1])}</b><i>${TUT.done[i] ? '✓' : ''}</i></button>`).join('')}</div>
     <div class="tutdetail"><div class="tutdh"><span class="tn">${TUT.c + 1}</span><b>${L(c.t[0], c.t[1])}</b></div>
-      <ul class="tutsteps">${c.steps.map(s => `<li>${s[0] ? `<span class="tk">${tutKbd(s[0])}</span>` : ''}<span>${L(s[1], s[2])}</span></li>`).join('')}</ul>
-      <div class="tutmode"><button class="${TUT.mode === 'preview' ? 'on' : ''}" data-tut="preview">${L('▶ Preview', '▶ お手本')}</button><button class="${TUT.mode === 'try' ? 'on' : ''}" data-tut="try">${L('✋ Try it', '✋ 試す')}</button><button data-tut="restart">${L('↺ Restart (R)', '↺ やり直し (R)')}</button></div>
+      <ul class="tutsteps">${c.steps.map(s => `<li>${s[0] ? `<span class="tk">${tutKbd(s[0])}</span>` : ''}<span>${tutTxt(L(s[1], s[2]))}</span></li>`).join('')}</ul>
+      <div class="tutmode"><button class="${TUT.mode === 'preview' ? 'on' : ''}" data-tut="preview">${L('▶ Preview', '▶ お手本')}</button><button class="${TUT.mode === 'try' ? 'on' : ''}" data-tut="try">${L('✋ Try it', '✋ 試す')}</button><button data-tut="restart">${IS_MOBILE ? L('↺ Restart', '↺ やり直し') : L('↺ Restart (R)', '↺ やり直し (R)')}</button></div>
       ${TUT.mode === 'try' ? `<ul class="tutgoals" id="tutGoals"></ul>` : `<div class="tuthint">${L('Watching the demo. Press “Try it” to play it yourself on the right.', 'お手本を再生中。「試す」で右の画面で自分で操作できます。')}</div>`}
     </div>`;
   p.querySelector('.tutlist').scrollTop = sc;

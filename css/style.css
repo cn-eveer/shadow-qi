@@ -655,3 +655,18 @@ td .tg.can{background:#2c9a6a}
 /* the opening film's sound button */
 .ofsndbtn{position:absolute;right:12px;bottom:12px;z-index:6;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid #ffd0a8;background:#ff8a3c;color:#14102a;font:700 16px/1.2 system-ui,sans-serif;cursor:pointer}
 .ofsndbtn[hidden]{display:none}
+
+/* 1.8.3: easier to tap, nothing cut off */
+body.mobile .tbar{max-width:100vw;overflow-x:auto;overflow-y:hidden;box-sizing:border-box;scrollbar-width:none;justify-content:flex-start}
+@media (max-width:760px){body.mobile .tbar{gap:4px;padding:0 4px}body.mobile .tbar .pill{font-size:10px;padding:4px 6px}}
+.panel .go.big,.selright .go.big{flex-shrink:0}
+body.mobile .selright .go.big{height:auto;min-height:40px;padding:4px 6px}
+body.mobile .selscr .selcol .sw,body.mobile .seldiff button,body.mobile .tlist .ttabs button,body.mobile .tlist>button,body.mobile .drawer button{position:relative}
+body.mobile .selscr .selcol .sw::after,body.mobile .seldiff button::after,body.mobile .tlist .ttabs button::after,body.mobile .tlist>button::after{content:'';position:absolute;inset:-7px -3px}
+body.mobile .selscr .selcol .sw::after{inset:-9px -4px -3px}
+body.mobile .selscr .selcol{margin-bottom:3px}
+body.mobile .tlist .ttabs button{padding:4px 12px;font-size:.95em}
+body.mobile .tlist .ttabs{gap:10px;margin-bottom:6px}
+body.mobile .tlist>button{width:36px}
+.tuttitle{white-space:nowrap}
+body.mobile .tutpanel .tutchar{display:none}

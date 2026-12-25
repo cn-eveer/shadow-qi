@@ -24,14 +24,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Jet Dive<span class="tg ovh">Mid</span><small>Mid. 3 hits. 9F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Rocket Stomp<span class="tg ovh">Mid</span><small>Mid. 2 hits. 10F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>Pocket Rocket<small>High. 18F up close (33F from 300 px away) · travels 400 px · −3 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Jet Knuckle<span class="tg arm">Armor</span><small>High. 20F · rushes about 200 px on the arm jet · −51 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−12 counted from then).</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Gatling Nail<small>High. 5 hits. 20F · −52 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 18F later (−17 counted from then).</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Rocket Kick<small>High. 3 hits. 19F · moves about 340 px, flat out (her hurt box is low: a high passes over) · −47 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−8 counted from then).</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Jet Charge<span class="tg arm">Armor</span><small>High. 12F · a jet charge along the floor like the air → → + U (about 200 px) · launches them into the air and she rises with them (juggle) · armor from frame 4 (one hit) · 0 recovery after the last hit lands (she is free in the air to follow up) · −33 guarded: she ends up in the air with a heavy minus.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Jet Knuckle<span class="tg arm">Armor</span><small>High. 20F · rushes about 200 px on the arm jet · −51 guarded · −36 on hit. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−12 counted from then).</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Gatling Nail<small>High. 5 hits. 19F · −52 guarded · knockdown. Hit, guarded or missed, she springs back up into the air; she can act there again 18F later (−17 counted from then).</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Rocket Kick<small>High. 3 hits. 18F · moves about 340 px, flat out (her hurt box is low: a high passes over) · −47 guarded · −35 on hit. Hit, guarded or missed, she springs back up into the air; she can act there again 14F later (−8 counted from then).</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Jet Charge<span class="tg arm">Armor</span><small>High. 17F · a jet charge along the floor like the air → → + U (about 200 px) · launches them into the air and she rises with them (juggle) · armor from frame 4 (one hit) · 0 recovery after the last hit lands (she is free in the air to follow up) · −33 guarded: she ends up in the air with a heavy minus.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Holo Shield<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is High · 2 hits. 55F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Typhoon Core<small>High. 3 hits. 25F up close (59F from 300 px away) · travels 350 px · +1 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Drone Launcher<small>High. 2 hits. 16F up close (41F from 300 px away) · travels 380 px · −11 guarded · stuns.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Propeller Kick<small>High. 5 hits. 21F · −52 guarded · launches. Hit, guarded or missed, she springs back up into the air; she can act there again 22F later (−21 counted from then).</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Propeller Kick<small>High. 5 hits. 18F · −52 guarded · launches. Hit, guarded or missed, she springs back up into the air; she can act there again 22F later (−21 counted from then).</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Air Catch<small>Grab, unblockable. 17F · rushes in like Jet Rush (about 100 px) and takes an airborne OR a grounded opponent in front, carries them up and starts a juggle · NO armor. (Replaces Meteor Punch.) Also a follow-up: → → + I or Punch + Kick right after a connected ← ← + K in the air. All her air attacks are at most −10 on guard and at least +9 on hit (launches and knockdowns excepted). Whiffs on a crouching opponent.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Loop Boost<span class="tg ovh">Mid</span><small>Mid, then high. 2 hits. 14F · she somersaults OVER them and lands behind: the heel comes from above, then she kicks back at them · −8 guarded · bounces them. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Jet Rush<span class="tg ovh">Mid</span><small>Mid. 2 hits. 8F · a long flat rush (about 200 px) that comes down to their height on the way · −6 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + U in the air</td></tr>
@@ -55,8 +55,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is still coming out. On hit they always connect; guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Heel and Booster<small>Jet Heel › Booster Finish. High. 4 hits. 5F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Triple Clockwork<small>Clockwork Punch › Clockwork Punch 2 › Twin Blaster. High. 7 hits. 6F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>Heel and Booster<small>Jet Heel › Booster Finish. High. 4 hits. 11F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>Triple Clockwork<small>Clockwork Punch › Clockwork Punch 2 › Twin Blaster. High. 7 hits. 11F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars.</p>
@@ -75,23 +75,23 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ジェットヒール<small>上段。2ヒット。発生5F · ガード時−6 · ヒット時+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>レーザーバトン<small>上段。2ヒット。発生9F · ガード時−7 · ヒット時+3。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>ローラーキック<small>上段。3ヒット。発生7F · ガード時−6 · ヒット時+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>ミニドローン<small>下段。2ヒット。発生7F · ガード時−6 · ヒット時+3。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>足元スナップ<small>下段。2ヒット。発生8F · ガード時−7 · ヒット時+3。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>ミニドローン<small>下段。2ヒット。発生11F · ガード時−6 · ヒット時+3。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>足元スナップ<small>下段。2ヒット。発生11F · ガード時−7 · ヒット時+3。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>ハートバルーン<small>上段。2ヒット。発生11F · ガード時−11 · 打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>ジェットスライド<small>下段。3ヒット。発生7F · ガード時−11 · ヒット時+5。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>ジェットスライド<small>下段。3ヒット。発生11F · ガード時−11 · ヒット時+5。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>エアバトン<span class="tg ovh">中段</span><small>中段。2ヒット。発生6F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 U</td></tr>
           <tr><td>エアヒール<span class="tg ovh">中段</span><small>中段。2ヒット。発生6F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 J</td></tr>
           <tr><td>ジェットダイブ<span class="tg ovh">中段</span><small>中段。3ヒット。発生9F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>ロケットストンプ<span class="tg ovh">中段</span><small>中段。2ヒット。発生10F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
           <tr><td>ポケットロケット<small>上段。近くで18F（300px離れると33F）· 射程400px · ガード時−3 · ヒット時+6。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ジェットナックル<span class="tg arm">アーマー</span><small>上段。発生14F · 腕のジェットで約200px突進 · ガード時−51 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で14F後に再び動ける（そこから数えると−12）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>ガトリング・ネイル<small>上段。5ヒット。発生15F · ガード時−52 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で18F後に再び動ける（そこから数えると−17）。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>ロケットキック<small>上段。3ヒット。発生14F · 低い姿勢で約340px進む（上段は上を通過） · ガード時−47 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で14F後に再び動ける（そこから数えると−8）。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ジェットチャージ<span class="tg arm">アーマー</span><small>上段。発生12F · 空中→ → + Uのように床沿いに突進（約200px） · 打ち上げて相手と一緒に空へ上がる（ジャグル） · 4F目からアーマー（1発） · ヒット後は硬直0（空中で追撃できる） · ガード時−33：空中に出て大きな隙。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ジェットナックル<span class="tg arm">アーマー</span><small>上段。発生20F · 腕のジェットで約200px突進 · ガード時−51 · ヒット−36。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で14F後に再び動ける（そこから数えると−12）。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ガトリング・ネイル<small>上段。5ヒット。発生19F · ガード時−52 · ダウン。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で18F後に再び動ける（そこから数えると−17）。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>ロケットキック<small>上段。3ヒット。発生18F · 低い姿勢で約340px進む（上段は上を通過） · ガード時−47 · ヒット−35。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で14F後に再び動ける（そこから数えると−8）。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>ジェットチャージ<span class="tg arm">アーマー</span><small>上段。発生17F · 空中→ → + Uのように床沿いに突進（約200px） · 打ち上げて相手と一緒に空へ上がる（ジャグル） · 4F目からアーマー（1発） · ヒット後は硬直0（空中で追撃できる） · ガード時−33：空中に出て大きな隙。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ホロシールド<small>6F目から24F間の当て身（発生6F）。返しは上段・2ヒット。何も取れなければ全体で55F。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>タイフーンコア<small>上段。3ヒット。近くで26F（300px離れると59F）· 射程350px · ガード時+1 · スタン。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>タイフーンコア<small>上段。3ヒット。近くで25F（300px離れると59F）· 射程350px · ガード時+1 · スタン。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>ドローン射出<small>上段。2ヒット。近くで16F（300px離れると41F）· 射程380px · ガード時−11 · スタン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>プロペラキック<small>上段。5ヒット。発生20F · ガード時−52 · 打ち上げ。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で22F後に再び動ける（そこから数えると−21）。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>プロペラキック<small>上段。5ヒット。発生18F · ガード時−52 · 打ち上げ。 ヒット・ガード・空振りのどれでも空中に跳び上がる。空中で22F後に再び動ける（そこから数えると−21）。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>エアキャッチ<small>投げ（ガード不能）。発生17F · ジェットラッシュのように突進し、前方の空中・地上の相手をつかんで空へ運び、ジャグルを始める · アーマーなし。（メテオパンチの代わり）空中←←+Kがヒットした直後のパンチ+キックでも出せる（→ → + Iでも可）。空中攻撃は全てガード時−10より軽く、ヒット時+9以上（ダウン・打ち上げは除く）。</small></td><td class="cmd">空中で→ → + I</td></tr>
           <tr><td>ループブースト<span class="tg ovh">中段</span><small>中段→上段。2ヒット。発生14F · 相手の頭上を宙返りで越えて背後に着地する。上からかかと、そのあと振り向いて背中へ蹴る · ガード時−8 · 相手が跳ねる。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + K</td></tr>
           <tr><td>ジェットラッシュ<span class="tg ovh">中段</span><small>中段。2ヒット。発生8F · 約200px飛ぶ長い水平の突進。飛びながら相手の高さまで降りてくる · ガード時−6。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + U</td></tr>
@@ -115,8 +115,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の攻撃が出ている間に次のボタンを押す。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>ヒール・ブースター<small>ジェットヒール › ブースターフィニッシュ. 上段。4ヒット。発生5F · ガード時−16 · ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>三連ゼンマイ<small>ゼンマイパンチ › ゼンマイパンチ二 › ツインブラスター. 上段。7ヒット。発生6F · ガード時−16 · ダウン。</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>ヒール・ブースター<small>ジェットヒール › ブースターフィニッシュ. 上段。4ヒット。発生11F · ガード時−16 · ダウン。</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>三連ゼンマイ<small>ゼンマイパンチ › ゼンマイパンチ二 › ツインブラスター. 上段。7ヒット。発生11F · ガード時−16 · ダウン。</small></td><td class="cmd">U, U, U</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技は本数分を消費。</p>

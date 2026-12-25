@@ -609,7 +609,7 @@ let last = performance.now(), acc = 0, slowAvg = 1000 / 60, qT = 0, RENDER_ALPHA
 const STEP = 1000 / 60;
 function loop(now) {
   let dt = Math.min(100, now - last); last = now;
-  if (dt < 100 && (game.mode === 'fight' || game.mode === 'opening')) { slowAvg = slowAvg * 0.96 + dt * 0.04; // too slow for 60 fps? render at a lower resolution
+  if (dt < 100 && (game.mode === 'fight' || game.mode === 'opening')) { slowAvg = slowAvg * 0.96 + Math.min(dt, 25) * 0.04; /* (one hitch must not lower the picture for good: only a steady slowdown does) */ // too slow for 60 fps? render at a lower resolution
     if (++qT > 30 && slowAvg > 17.6) { qT = 0; if (DPR > 1.05) { QMAX = Math.max(1, DPR - 0.5); game.lite = true; fitCanvas(); slowAvg = STEP; } else game.lite = true; } } // (quicker to react: 45 frames; first the resolution steps down to 1×, and the 'lite' mode thins the particles)
   if (Math.abs(dt - STEP) < 1.5) dt = STEP; else if (Math.abs(dt - STEP / 2) < 1) dt = STEP / 2; // snap to the screen's refresh, so a frame that arrives a hair early or late doesn't run zero or two game steps
   acc += NET.on && game.mode === 'fight' ? dt * netRate() : dt;

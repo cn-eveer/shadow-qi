@@ -228,4 +228,4 @@ const KURO_TRADE_P = { easy: 0.1, medium: 0.25, hard: 0.35, hell: 0.45 }, KURO_P
   }; }
 
 // ---------- CPU vs CPU always plays at 地獄 (hell): while a watch match is on, the difficulty reads as hell; the player's own choice (menu, saved setting) is untouched ----------
-{ let saved = game.diff; Object.defineProperty(game, 'diff', { configurable: true, enumerable: true, get() { return game.watch && game.mode !== 'menu' ? 'watch' : saved; }, set(v) { saved = v; } }); }
+{ let saved = game.diff; Object.defineProperty(game, 'diff', { configurable: true, enumerable: true, get() { return game.watch && game.mode !== 'menu' && game.mode !== 'select' ? 'watch' : saved; }, set(v) { saved = v; } }); }

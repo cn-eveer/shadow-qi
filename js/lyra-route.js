@@ -102,6 +102,7 @@ function lyrBegin(f, o, n, mv) { const S = LYRS[n], R = f.lyR; if (!S || !R) ret
   const r = base.apply(this, arguments);
   if (LYR_ON && f && f.key === 'psychic' && f.move && f.move.label === 'Floor Glyph' && f.move.normal) f.move.chain = null; // (the J is the route's opener: her old J strings are replaced by it)
   return r; }; }
+const lyrNext = R => { const N = LYRS[R.n + 1]; return !!(R.buf && N && game.frame - R.buf.t <= LYR_BUF && R.buf.btn === N.b && !!R.buf.ff === !!N.ff && !!R.buf.bb === !!N.bk); }; // (1.8.3: only the RIGHT next button holds them until it comes; any other press used to do it too, an endless combo)
 { const base = restAfter; restAfter = function (f) { if (LYR_ON && lyrAlive(f)) return; return base.apply(this, arguments); }; }
 { const base = checkHits; checkHits = function (a, o) { if (LYR_ON && a && a.key === 'psychic' && a.lyR && a.lyR.alive && a.move && a.move.lyRoute) return; return base.apply(this, arguments); }; } // (a route step is hit by hand, never by the engine's own spell boxes)
 { const base = update; update = function (f, o, inp) {
@@ -138,7 +139,7 @@ function lyrBegin(f, o, n, mv) { const S = LYRS[n], R = f.lyR; if (!S || !R) ret
         if (LYR_FX) lyrFxHit(f, o, R.n, S, res); if (S.kd) { f.lyR.alive = false; f.lyR = null; o.mbAir = false; return r; } } }
     if (R.n >= 2 && mv && (o.state === 'hitstun' || o.state === 'blockstun')) { const gd = o.state === 'blockstun';
       if (gd && f.mf > R.tc) { const left = Math.max(1, mv.startup + mv.active + mv.recovery - f.mf); o.stun = (o.st || 0) + Math.max(1, left + (R.n === 5 ? LYR_GFIN : LYR_GMIN)); }
-      else if (f.mf > R.tc && !(R.buf && game.frame - R.buf.t <= LYR_BUF)) { const left = Math.max(1, mv.startup + mv.active + mv.recovery - f.mf); o.stun = (o.st || 0) + left + LYR_PLUS; } // (no follow-up queued: the hit plus is +4, they are not held until the next press)
+      else if (f.mf > R.tc && !lyrNext(R)) { const left = Math.max(1, mv.startup + mv.active + mv.recovery - f.mf); o.stun = (o.st || 0) + left + LYR_PLUS; } // (no follow-up queued: the hit plus is +4, they are not held until the next press)
       else o.stun = Math.max(o.stun || 0, (o.st || 0) + LYR_HOLD);
       o.vx = 0; o.vy = 0; o.juggle = false; o.kJug = false;
       let q; if (f.mf < R.tc) { const e = lyrEase(f.mf / Math.max(1, R.tc)), k0 = S.opp[0]; q = { d: R.d0 + (k0[1] - R.d0) * e, y: R.y0 + (k0[2] - R.y0) * e }; } else q = lyrOpp(S, R, f.mf - R.tc);

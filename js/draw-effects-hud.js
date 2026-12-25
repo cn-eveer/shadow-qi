@@ -508,6 +508,7 @@ function drawHUD() {
   }
 }
 function drawAnnounce() {
+  if (game.mode === 'result') return; // (the result panel says it)
   let txt = null, local = 0, big = false;
   const t = game.phaseT;
   if (game.phase === 'intro' && game.training) { txt = game.demo ? L('SAMPLE COMBOS', 'コンボ見本') : L('TRAINING', 'トレーニング'); local = t; }
@@ -524,7 +525,7 @@ function drawAnnounce() {
   if (!txt) return;
   const sc = (big ? 1.6 : 1) * (1 + Math.max(0, 8 - local) * 0.07);
   const winBanner = (game.phase === 'ko' || game.phase === 'time') && t >= 100; // (raised, so the winner's speech bubble shows under it)
-  ctx.save(); ctx.translate(W / 2, winBanner ? H * 0.24 : H * 0.42); ctx.scale(sc, sc);
+  ctx.save(); ctx.translate(W / 2, winBanner ? H * 0.215 : H * 0.42); ctx.scale(sc * (winBanner ? 0.72 : 1), sc * (winBanner ? 0.72 : 1));
   if (big) ctx.globalAlpha = clamp((45 - local) / 10, 0, 1); // each number fades out before the next
   ctx.font = `64px ${HUD}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   ctx.lineWidth = 12; ctx.strokeStyle = '#1a0710'; ctx.strokeText(txt, 0, 0);
@@ -534,7 +535,7 @@ function drawAnnounce() {
   ctx.restore();
   if (winBanner && game.roundRank) { // PERFECT (no damage taken) / GREAT (won with 10% or less left), under the WINS banner
     const pf = game.roundRank === 'perfect', k = clamp((t - 100) / 12, 0, 1), pulse = 1 + Math.sin(t * 0.12) * 0.03;
-    ctx.save(); ctx.translate(W / 2, H * 0.36); ctx.scale((1 + (1 - k) * 0.8) * pulse, (1 + (1 - k) * 0.8) * pulse); ctx.globalAlpha = k;
+    ctx.save(); ctx.translate(W / 2, H * 0.3); ctx.scale((1 + (1 - k) * 0.8) * pulse * 0.7, (1 + (1 - k) * 0.8) * pulse * 0.7); ctx.globalAlpha = k;
     ctx.font = `54px ${HUD}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 11; ctx.strokeStyle = '#1a0710';
     const s2 = pf ? L('PERFECT!', 'パーフェクト！') : L('GREAT!', 'グレート！'); ctx.strokeText(s2, 0, 0);
     const g2 = ctx.createLinearGradient(0, -26, 0, 26); if (pf) { g2.addColorStop(0, '#fff7c2'); g2.addColorStop(0.5, '#ffd23f'); g2.addColorStop(1, '#ff9a1f'); } else { g2.addColorStop(0, '#ffffff'); g2.addColorStop(1, '#6fd8ff'); }

@@ -17,15 +17,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Crouch Shield Jab<small>Low. 11F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Crouch Sword Poke<small>Low. 11F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Rising Blade<small>High. 13F · −16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Shield Trip<small>Low. 11F · −16 guarded · knockdown.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Shield Trip<small>Low. 11F · −16 guarded · +5 on hit.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Pommel / Air Knee / Air Cleave / Air Shield Drop<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
           <tr><td>Smiting Dive<small>Mid. The sword driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Shield Drop<small>Mid. The shield dropped on them from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Light Wave<small>High. 14F up close (33F from 300 px away) · −5 guarded (+4 from far away) · +4 on hit (+17 from far away). A crescent of light across the stage; long hit-stun and guard-stun, so from far away he is ahead after it.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Shield Throw<small>Mid. 18F up close (33F from 300 px away) · −5 guarded (+4 from far away) · stuns. The shield flung out, spinning (it is off his arm while it flies). It goes through a crouching guard.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Rampart Charge<span class="tg arm">Armor</span><small>High. 17F · −12 guarded · knockdown. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Rampart Charge<span class="tg arm">Armor</span><small>High. 17F · −12 guarded · +3 on hit. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Judgement Thrust<small>High. 17F · −23 guarded · launches. A lunging thrust with a blade of light.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Crouching Slash<small>Low. 22F · −8 guarded · bounces them. He runs in low and cuts at their legs.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Crouching Slash<small>Low. 22F · −8 guarded · +4 on hit. He runs in low and cuts at their legs.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Crusader Leap<span class="tg ovh">Mid</span><small>Mid. 24F up close (30F from afar) · −19 guarded · bounces them. A heavy leap; he crashes down sword first.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Bulwark Parry<small>A shield parry from the 4th frame for 14 frames. A blow from the front is caught and he shoves them far away, unhurt. Works even while guarding. It also parries jump attacks and mids from above, and holds 12 frames longer against them.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Riposte Parry<small>The same quick parry, answered with a riposte (60 damage, knockdown).</small></td><td class="cmd">← ← + I</td></tr>
@@ -42,11 +42,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is coming out. Guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Holy Thrust<small>Shield Jab, Shield Bash, Rising Slash, Mid Cleave, Holy Thrust. The hits land at 8F, 17F, 27F, 37F and 57F; −18 guarded in total · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Bulwark Breaker<small>The shield smash, then the cleave that leaves a cross of light. 8F · −16 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>Holy Thrust<small>Shield Jab, Shield Bash, Rising Slash, Mid Cleave, Holy Thrust. The hits land at 11F, 17F, 27F, 37F and 57F; −18 guarded in total · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>Bulwark Breaker<small>The shield smash, then the cleave that leaves a cross of light. 11F · −16 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
           <tr><td>Low Cleave<small>Low. 18F · −16 guarded · launches.</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>Tripping Shield<small>Low. 17F · −14 guarded · knockdown.</small></td><td class="cmd">U, ↓ + K</td></tr>
-          <tr><td>Low Cut 2 / Shield Sweep<small>Low. J, J (7F · −6), then K: Shield Sweep lands at 58F; −16 guarded in total · knockdown. J, K goes to the sweep after one J (sweep at 37F, −16 guarded).</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Low Cut 2 / Shield Sweep<small>Low. J, J (11F · −6), then K: Shield Sweep lands at 58F; −16 guarded in total · knockdown. J, K goes to the sweep after one J (sweep at 37F, −16 guarded).</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Damage.</b> The slower a move recovers when guarded, the harder it hits (normals 14–80; techniques 45–85; shots about 30–45). Supers: 395 / 280 alone, about 275 / 196 in a combo. Techniques used inside a combo do 0.5× down to 0.2×. HP is 1000.</p>
@@ -78,15 +78,15 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>しゃがみ盾突き<small>下段。11F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>しゃがみ剣突き<small>下段。11F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>剣上げ<small>上段。13F・ガード−16・打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>盾足払い<small>下段。11F・ガード−16・ダウン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>盾足払い<small>下段。11F・ガード−16・ヒット+5。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中柄打ち／空中膝／空中大斬り／空中盾落とし<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
           <tr><td>裁きの急降下<small>中段。空中から剣を突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
           <tr><td>盾落とし<small>中段。空中から盾を落とす：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
           <tr><td>光波<small>上段。近くで14F（300px離れると33F）・ガード−5（遠くからは+4）・ヒット+4（遠くからは+17）。光の三日月が画面を飛ぶ。のけぞり・ガード硬直が長く、遠くから当たったあとはアルドリックが有利。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>盾投げ<small>中段。近くで18F（300px離れると33F）・ガード−5（遠くからは+4）・ヒット：気絶。盾を回転させて投げる（飛んでいる間は腕から外れる）。しゃがみガードを抜ける。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>城壁突撃<span class="tg arm">アーマー</span><small>上段。17F・ガード−12・ダウン。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>城壁突撃<span class="tg arm">アーマー</span><small>上段。17F・ガード−12・ヒット+3。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>裁きの突き<small>上段。17F・ガード−23・打ち上げ。光の刃をのばす突進突き。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>しゃがみ斬り<small>下段。22F・ガード−8・バウンド。低く駆け込み足元を斬る。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>しゃがみ斬り<small>下段。22F・ガード−8・ヒット+4。低く駆け込み足元を斬る。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>聖戦の跳躍<span class="tg ovh">中段</span><small>中段。近くで24F（遠いと30F）・ガード−19・バウンド。重い跳躍から剣ごと落下する。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>盾受け流し<small>4フレ目から14フレ続く盾の構え。正面の攻撃を受けると遠くへ突き放す（ダメージなし）。ガード中にも出せる。空中攻撃と中段には12フレーム長く効く。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>リポスト受け流し<small>同じ素早い受け流しから、リポストで反撃（60ダメージ・ダウン）。</small></td><td class="cmd">← ← + I</td></tr>
@@ -103,11 +103,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の技が出ている間に次のボタンを押す。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>聖なる突き<small>盾突き、盾殴り、昇り斬り、振り下ろし大斬り、聖なる突き。ヒットは8F・17F・27F・37F・57F。全体でガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>城壁崩し<small>盾で砕き、光の十字を残す大斬り。8F・ガード−16・ダウン。</small></td><td class="cmd">U, K</td></tr>
+          <tr><td>聖なる突き<small>盾突き、盾殴り、昇り斬り、振り下ろし大斬り、聖なる突き。ヒットは11F・17F・27F・37F・57F。全体でガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
+          <tr><td>城壁崩し<small>盾で砕き、光の十字を残す大斬り。11F・ガード−16・ダウン。</small></td><td class="cmd">U, K</td></tr>
           <tr><td>下段大斬り<small>下段。18F・ガード−16・打ち上げ。</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>盾引っかけ<small>下段。17F・ガード−14・ダウン。</small></td><td class="cmd">U, ↓ + K</td></tr>
-          <tr><td>下段斬り2／盾払い<small>下段。J、J（7F・−6）、K：盾払いは58Fでヒット、全体でガード−16・ダウン。J、KならJ1回のあと盾払い（37F・ガード−16）。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>下段斬り2／盾払い<small>下段。J、J（11F・−6）、K：盾払いは58Fでヒット、全体でガード−16・ダウン。J、KならJ1回のあと盾払い（37F・ガード−16）。</small></td><td class="cmd">J, J, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ダメージ。</b> ガードされて隙が大きい技ほど強い（通常技14〜80、必殺技45〜85、飛び道具約30〜45）。超必殺技は単発395／280、コンボ中は約275／196。コンボ中の必殺技は0.5倍から0.2倍。体力は1000。</p>
