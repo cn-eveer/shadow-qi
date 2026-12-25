@@ -4,6 +4,10 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.8.4', date: '2026-12-25', notes: [
+      'ミライ：空中の必殺技に硬直を追加。空振り・ガード時は着地するまで次の攻撃を出せません。',
+      'ミライ：同じ空中必殺技は1回のジャンプで1度だけ。',
+    ] },
   { v: '1.8.3', date: '2026-12-25', notes: [
       'カグラ・ミライ：CPUが使うコンボを大幅に追加。超必殺技で締めるコンボも使う。',
       'カグラ・ミライ：コンボ見本も5つずつ追加。',

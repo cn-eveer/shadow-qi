@@ -445,8 +445,8 @@ const mrChainMax = f => f.kAwake > 0 ? MR.chainBoost : MR.chain;
     for (let i = 0; i < 8; i++) parts.push({ type: 'spark', x: f.x + f.facing * 50, y: GROUND - f.y - 84 + rnd(-8, 8), vx: f.facing * rnd(1, 4), vy: rnd(-3, 1), life: 10, max: 10, col: '120,230,255' }); } }
   // the dives (Meteor Punch, Jet Heel Dive): on a hit, a guard or even a miss she springs back up into the air (and can go on), as long as the chain has room
   if (mv && (mv.id === 'mrAirDash' || mv.id === 'mrHeelDive') && !mv.mrReb && f.y < 90 && (f.mrChain || 0) < mrChainMax(f)
-    && (f.hitConnected ? f.mf - (f.lastHitMf || 0) >= 3 && (f.lastResult === 'hit' || f.lastResult === 'block') : f.y < 30 && f.mf > mv.startup + 2)) {
-    mv.mrReb = true; f.y = Math.max(f.y, 10); endMove(f); f.vy = 18; f.vx = -f.facing * 2.2; f.airAttacked = false; f.mrLockT = MR.lockF; }
+    && (f.hitConnected ? f.mf - (f.lastHitMf || 0) >= 3 && (f.lastResult === 'hit' || f.lastResult === 'block') : false)) { // (1.8.4: no spring on a miss)
+    const hit = f.lastResult === 'hit'; mv.mrReb = true; f.y = Math.max(f.y, 10); endMove(f); f.vy = hit ? 18 : 10; f.vx = -f.facing * 2.2; f.airAttacked = !hit; /* (1.8.4: guarded, she hops off and has to land first, js/mirai-land.js) */ f.mrLockT = MR.lockF; }
   // the ground rushes (Jet Knuckle, Rocket Kick, Gatling Nail, Propeller Kick): when the blow is over, hit, guarded or missed, she springs back up into the air, ready for an air technique
   if (mv && MR_UP.has(mv.id) && f.y <= 0 && !mv.mrReb && f.mf >= (mv.startup + mv.active) && (!f.hitConnected || f.mf - (f.lastHitMf || 0) >= 3)) {
     mv.mrReb = true; f.y = 10; endMove(f); f.vy = 18; f.vx = -f.facing * 1.8; f.airAttacked = false; f.mrChain = 0; f.mrLockT = MR.lockF; }

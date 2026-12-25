@@ -7,7 +7,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h2>MIRAI<span>Gadget Girl</span></h2>
       <p class="blurb">A gadget girl: spring fists and blasters in the gauntlets, jets in the boots and the pack, wind from her palms. Jets burn orange, wind is white-blue, the blaster is pink. → → moves are rushes on her arm and leg jets; ← ← moves are gadgets. She steers in the air at all times (no air dash). Every attack she makes in the air has armor (v1.7.14, the hearts are gone): the first hit that lands on her during the blow is absorbed (it hurts, but the attack goes on) and costs guard meter; with the guard meter empty there is no armor. Her air techniques also take 10 guard meter to use. Throws and supers go through. Her air techniques leave her in the air: after one hits she can cancel into the next, up to six in one jump (eight in Full Boost). Her gadgets land two or three times each (for the damage of one blow). She takes about 18% more damage (850 HP). P + K is Full Boost for twenty seconds: wings of light, her jumps go about 1.35x as far and 1.15x as high, a heart comes back every 6.5 seconds, +10% damage.</p>
       <p class="note"><b>Armor (v1.7.14).</b> Jet Knuckle has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
-      <p class="note"><b>Air.</b> Every attack made in the air is invincible; only anti-air blows stop it.</p>
+      <p class="note"><b>Air.</b> Every attack made in the air is invincible; only anti-air blows stop it. An air technique that hits can go on into another one (each once per jump). Missed or guarded, she falls and needs 15F after landing.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
@@ -37,7 +37,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Jet Rush<span class="tg ovh">Mid</span><small>Mid. 2 hits. 8F · a long flat rush (about 200 px) that comes down to their height on the way · −6 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + U in the air</td></tr>
           <tr><td>Jet Landing Axe<span class="tg ovh">Mid</span><small>Mid (overhead). Follow-up: press K after Jet Rush hit or was guarded; she dives and strikes on the ground at once · 16F after the press.</small></td><td class="cmd">K after in-air → → + U</td></tr>
           <tr><td>Jet Landing Sweep<span class="tg low">Low</span><small>Low. Follow-up: press I after Jet Rush hit or was guarded; she dives and sweeps at once · 16F after the press.</small></td><td class="cmd">I after in-air → → + U</td></tr>
-          <tr><td>Jet Heel Dive<span class="tg ovh">Mid</span><small>Mid. 2 hits. 10F · a somersault, then she steers over them and drops straight down on the heel jet · −6 guarded. Hit, guarded or missed, she springs back up. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + J in the air</td></tr>
+          <tr><td>Jet Heel Dive<span class="tg ovh">Mid</span><small>Mid. 2 hits. 10F · a somersault, then she steers over them and drops straight down on the heel jet · −6 guarded. On a hit she springs back up and can go on; missed or guarded she has to land first (15F).</small></td><td class="cmd">→ → + J in the air</td></tr>
           <tr><td>Jet Plunge<span class="tg ovh">Mid</span><small>Mid (overhead). 10F · she dives STRAIGHT DOWN on the jets, heels first · about 0 guarded; recovers fast (15F after landing, whiff or guard) · BOUNCES them on a hit (a juggle follow-up).</small></td><td class="cmd">→ → + K in the air</td></tr>
           <tr><td>Air Typhoon Core<small>High. 14F · she stops in the air and fires ONE whirlwind down at an angle (26 damage) · stuns.</small></td><td class="cmd">← ← + I in the air</td></tr>
           <tr><td>Reverse Jet<span class="tg ovh">Mid</span><small>Mid. 10F · the heel first, then the jets throw her about 240 px back: an escape that still hits · −2 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + J in the air</td></tr>
@@ -67,7 +67,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h2>ミライ<span>ガジェット少女</span></h2>
       <p class="blurb">ガジェットで戦う少女。腕にはバネの拳とブラスター、ブーツと背中のパックにジェット、手のひらから風。ジェットはオレンジの炎、風は白と水色、ブラスターはピンクの光。→→の技は腕や脚のジェットで突っ込む技、←←の技はガジェットを使う技。空中ではいつでも動きを操作できる（エアダッシュはなし）。空中で出す攻撃はすべてアーマー付き（v1.7.14・ハートは廃止）：攻撃中に受けた最初の1発は耐えて攻撃が続き、ガードゲージを使う。ガードゲージが空だとアーマーなし。空中技はガードゲージを10使う。投げと超必殺技は貫通する。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Jet Knuckleは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
-      <p class="note"><b>空中。</b>空中で出す攻撃はすべて無敵。対空技だけが当たる。</p>
+      <p class="note"><b>空中。</b>空中で出す攻撃はすべて無敵。対空技だけが当たる。空中の必殺技はヒットすると別の空中技へ続けられる（同じ技は1回のジャンプで1度）。空振り・ガード時は落下し、着地後15F動けない。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
       <div class="scroll"><table>
         <tbody>
@@ -97,7 +97,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ジェットラッシュ<span class="tg ovh">中段</span><small>中段。2ヒット。発生8F · 約200px飛ぶ長い水平の突進。飛びながら相手の高さまで降りてくる · ガード時−6。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + U</td></tr>
           <tr><td>ジェットランディングアックス<span class="tg ovh">中段</span><small>中段。追撃：ジェットラッシュがヒット/ガードされた後にK。すぐ急降下して地上で打つ · 入力後16F。</small></td><td class="cmd">空中→ → + Uの後にK</td></tr>
           <tr><td>ジェットランディングスイープ<span class="tg low">下段</span><small>下段。追撃：ジェットラッシュがヒット/ガードされた後にI。すぐ急降下して足元を払う · 入力後16F。</small></td><td class="cmd">空中→ → + Uの後にI</td></tr>
-          <tr><td>ジェットヒールダイブ<span class="tg ovh">中段</span><small>中段。2ヒット。発生10F · 宙返りのあと、相手の上へ寄ってからかかとのジェットで真下に急降下 · ガード時−6。ヒット・ガード・空振りのどれでも空中に跳ね返る。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + J</td></tr>
+          <tr><td>ジェットヒールダイブ<span class="tg ovh">中段</span><small>中段。2ヒット。発生10F · 宙返りのあと、相手の上へ寄ってからかかとのジェットで真下に急降下 · ガード時−6。ヒットすると跳ね返って空中技を続けられる。空振り・ガード時は着地が必要（着地硬直15F）。</small></td><td class="cmd">空中 → → + J</td></tr>
           <tr><td>ジェットプランジ<span class="tg ovh">中段</span><small>中段。発生10F · ジェットで真下へ急降下（かかと落とし） · ガード時ほぼ0・着地後15Fで動ける（空振り・ガード共通） · ヒットで相手をバウンドさせる（追撃可）。</small></td><td class="cmd">空中→ → + K</td></tr>
           <tr><td>空中タイフーンコア<small>上段。発生14F · 空中でぴたりと止まり、風の渦を1つ、斜め下へ撃つ（26ダメージ） · 気絶。</small></td><td class="cmd">空中 ← ← + I</td></tr>
           <tr><td>リバースジェット<span class="tg ovh">中段</span><small>中段。発生10F · 先にかかとで蹴り、そのあとジェットで約240px後ろへ飛ぶ。逃げながら当てる技 · ガード時−2。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + J</td></tr>
