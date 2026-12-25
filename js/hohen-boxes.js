@@ -13,6 +13,8 @@ function gwBoxes(f, o) {
   const front = hu ? clamp((w.d > 0 ? o.x - hu.x0 : hu.x1 - o.x), 0, 90) : 25, back = hu ? clamp((w.d > 0 ? hu.x1 - o.x : o.x - hu.x0), 0, 90) : 25; // (how far it sticks out from their centre, toward the golem and away)
   // the front edge is the real reach; the back edge is only trimmed where it matters (the stomp, which works both ways)
   const box = (a, b, y1, both) => { const n = both ? a + back : a, far = Math.max(n + 6, b - front); return { x0: w.x + (w.d > 0 ? n : -far), x1: w.x + (w.d > 0 ? far : -n), y0: 0, y1 }; }; // (a..b: range of their centre, forward of the golem)
+  if (w.air) return w.pt < HW_AT ? [] : [{ ...box(-min - 20, min + 20, 0), y0: Math.max(0, w.y + hwAOff(w) - 10), y1: w.y + hwAOff(w) + 90 }]; // (gwAirTick: their feet within 50 px of w.y + hwAOff)
+  if (w.ph === 'throw') return [];
   if (w.ph === 'go') return w.t <= HW[w.kind].wait ? [] : w.kind === 'walk' ? [box(-min, min + 10, 120)] : w.kind === 'tackle' && !w.done ? [box(-min, min + 20, 140)] : [];
   if (w.ph === 'swing') return w.pt >= 8 && w.pt < 8 + HBX_SHOW ? [box(-40, HW.counter.reach, 150)] : [];
   if (w.ph === 'upper') return w.pt >= HW_UP_AT && w.pt < HW_UP_AT + 10 && !w.done ? [box(-40, HW_UP_R, HW_UP_H)] : [];

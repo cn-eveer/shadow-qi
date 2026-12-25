@@ -43,7 +43,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>Holy Thrust<small>Shield Jab, Shield Bash, Rising Slash, Mid Cleave, Holy Thrust. The hits land at 8F, 17F, 27F, 37F and 57F; −18 guarded in total · knockdown.</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>Heaven’s Rise<small>Shield Jab, … , Heaven’s Rise. 8F · −16 guarded · launches. Leads into juggles (U, U, I only knocks back).</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Bulwark Breaker<small>The shield smash, then the cleave that leaves a cross of light. 8F · −16 guarded · knockdown.</small></td><td class="cmd">U, K</td></tr>
           <tr><td>Low Cleave<small>Low. 18F · −16 guarded · launches.</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>Tripping Shield<small>Low. 17F · −14 guarded · knockdown.</small></td><td class="cmd">U, ↓ + K</td></tr>
@@ -105,7 +104,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>聖なる突き<small>盾突き、盾殴り、昇り斬り、振り下ろし大斬り、聖なる突き。ヒットは8F・17F・27F・37F・57F。全体でガード−18・ダウン。</small></td><td class="cmd">U, U, U, U, K</td></tr>
-          <tr><td>天への昇り<small>8F・ガード−16・打ち上げ。空中コンボへ（U, U, Iはノックバックのみ）。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>城壁崩し<small>盾で砕き、光の十字を残す大斬り。8F・ガード−16・ダウン。</small></td><td class="cmd">U, K</td></tr>
           <tr><td>下段大斬り<small>下段。18F・ガード−16・打ち上げ。</small></td><td class="cmd">U, ↓ + I</td></tr>
           <tr><td>盾引っかけ<small>下段。17F・ガード−14・ダウン。</small></td><td class="cmd">U, ↓ + K</td></tr>

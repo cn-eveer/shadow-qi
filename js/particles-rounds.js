@@ -250,12 +250,31 @@ function showFX(f, seq, t) { // a little flourish for each fighter (entrance and
   if (k === 'gunman' && seq === 'win' && t > 10 && t < 60 && t % 5 === 0) parts.push({ type: 'smoke', x: x + f.facing * 40, y: y - 140 * s, vx: 0, vy: -0.8, r: 4, vr: 0.3, life: 24, max: 24, col: '210,205,195' }); // blows the smoke off the barrel
   if (k === 'salary' && t % 20 === 10) parts.push({ type: 'aura', x: x + f.facing * 14, y: y - 168 * s, vx: 0, vy: 0.6, life: 16, max: 16, r: 3, col: '150,200,255' }); // nervous sweat
 }
+/* The lines before and after a fight (1.8.2, owner: "too long, it goes off the screen; wrap it and give it a fixed size"): one bubble size for every line, at most two lines of text,
+   drawn on the SCREEN (the battle camera zooms in, so a bubble placed on the stage could leave it), over the speaker's head, always on their own half and never outside the picture. */
+const SAY = { w: 262, h: 58, fs: 17, lh: 21, pad: 14 };
+const SAY_FONT = fs => `700 ${fs}px 'Rajdhani', 'Hiragino Sans', 'Noto Sans JP', 'Segoe UI', system-ui, sans-serif`;
+const sayMemo = new Map();
+function sayLines(txt) { // two lines as even as possible; English breaks at a space, Japanese after a mark (、。！？…) or a particle, never before a mark or a small kana
+  if (sayMemo.has(txt)) return sayMemo.get(txt);
+  const max = SAY.w - SAY.pad * 2, W1 = s => ctx.measureText(s).width; let fs = SAY.fs, out;
+  for (;; fs--) { ctx.font = SAY_FONT(fs); const whole = W1(txt); if (whole <= max) { out = [txt]; break; }
+    const ja = /[\u3040-\u30ff\u4e00-\u9fff]/.test(txt); let best = null, cost = 1e9;
+    for (let i = 1; i < txt.length; i++) { const p = txt[i - 1], n = txt[i]; let c = 0;
+      if (ja) { if (/[、。！？!?…）」・ーぁぃぅぇぉっゃゅょァィゥェォッャュョん\s]/.test(n)) continue; c = /[、。！？!?…\s]/.test(p) ? 0 : /[はがをにでとのもへ]/.test(p) && !/[\u3040-\u309f]/.test(n) ? 45 : 130; } else if (n !== ' ') continue;
+      const A = txt.slice(0, i).trim(), B = txt.slice(i).trim(), a = W1(A), b = W1(B); if (a > max || b > max) continue; c += Math.abs(a - b); if (c < cost) { cost = c; best = [A, B]; } }
+    if (best || fs <= 11) { out = best || [txt.slice(0, Math.ceil(txt.length / 2)), txt.slice(Math.ceil(txt.length / 2))]; break; } }
+  const r = { out, fs }; if (document.fonts && document.fonts.status === 'loaded') sayMemo.set(txt, r); return r;
+}
 function drawSpeech(f, txt, a) { // a speech bubble over the fighter's head
-  if (a <= 0) return; const s = f.ch.scale, y = GROUND - f.y - 205 * s;
-  ctx.save(); ctx.globalAlpha = a; ctx.font = "700 14px 'Rajdhani', 'Segoe UI', system-ui, sans-serif"; const w = ctx.measureText(txt).width + 20;
-  const x = clamp(f.x - w / 2, 10, W - w - 10); ctx.fillStyle = 'rgba(255,255,255,.94)'; rr(x, y - 30, w, 26, 8); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(f.x - 6, y - 4); ctx.lineTo(f.x + 6, y - 4); ctx.lineTo(f.x, y + 6); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#1b1830'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x + 10, y - 17); ctx.restore();
+  if (a <= 0 || !txt) return; const m = ctx.getTransform();
+  ctx.save(); baseT(); const b = ctx.getTransform(), hx = (m.a * f.x + m.e - b.e) / b.a, hy = (m.d * (GROUND - f.y - 176 * f.ch.scale) + m.f - b.f) / b.d; // (the top of the head, on the screen)
+  const { out, fs } = sayLines(txt), o = other(f), left = o ? f.x < o.x || (f.x === o.x && f.side === 0) : hx < W / 2, both = game.phase === 'intro';
+  const x = clamp(hx - SAY.w / 2, both && !left ? W / 2 + 6 : 12, (both && left ? W / 2 - 6 : W - 12) - SAY.w), y = clamp(hy - 14 - SAY.h, 96, H - SAY.h - 40), tx = clamp(hx, x + 20, x + SAY.w - 20); // (below the life bars)
+  ctx.globalAlpha = a; ctx.fillStyle = 'rgba(255,255,255,.95)'; rr(x, y, SAY.w, SAY.h, 12); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(tx - 8, y + SAY.h - 1); ctx.lineTo(tx + 8, y + SAY.h - 1); ctx.lineTo(clamp(hx, tx - 12, tx + 12), y + SAY.h + 11); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#1b1830'; ctx.font = SAY_FONT(fs); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  out.forEach((l, i) => ctx.fillText(l, x + SAY.w / 2, y + SAY.h / 2 + 1 + (i - (out.length - 1) / 2) * SAY.lh)); ctx.restore();
 }
 const COUNT_AT = [50, 95, 140], INTRO_T = 185; // ROUND n, then 3, 2, 1, then FIGHT!
 function step() {

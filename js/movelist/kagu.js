@@ -48,7 +48,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is still coming out. On hit they always connect; guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Thrust and Rising Cut<small>Tip Thrust › Rising Cut. High. 4 hits. 8F · −16 guarded · launches.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Double Reap<small>Shin Reap › Through Cut. High. 5 hits. 7F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
           <tr><td>Kesa and Return<small>Kesa Cut › Reverse Kesa. High. 6 hits. 11F · −16 guarded · knockdown. The second cut follows a guarding opponent in (up to 130 px).</small></td><td class="cmd">I, I</td></tr>
         </tbody>
@@ -102,7 +101,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の攻撃が出ている間に次のボタンを押す。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>突き・斬り上げ<small>切先突き › 斬り上げ. 上段。4ヒット。発生8F · ガード時−16 · 打ち上げ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>二段薙ぎ<small>脛薙ぎ › 抜き胴. 上段。5ヒット。発生7F · ガード時−16 · ダウン。</small></td><td class="cmd">J, K</td></tr>
           <tr><td>袈裟・逆袈裟<small>袈裟斬り › 逆袈裟. 上段。6ヒット。発生11F · ガード時−16 · ダウン。2撃目はガード中の相手を追って届く（最大130px）。</small></td><td class="cmd">I, I</td></tr>
         </tbody>

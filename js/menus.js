@@ -539,7 +539,7 @@ function moveListOf(ch) {
   out.splice(at < 0 ? out.length : at, 0, ...strs);
   return out;
 }
-const comboListOf = ch => (COMBO_SET[ch] || []).map(d => ({ name: L(d.name, (d.ja || JA_DEMO[d.name] || {}).n || d.name), keys: d.steps.map(s => s.key) })); // (the same combos as the sample combos)
+const comboListOf = ch => (COMBO_SET[ch] || []).map(d => ({ name: L(d.name, (d.ja || JA_DEMO[d.name] || {}).n || d.name), keys: d.steps.map(s => s.key === 'W' || s.key === 'Jump' ? L('Jump', 'ジャンプ') : s.key.replace(/\(in air\) ?/, '')) })); // (a jump: a word, not the hidden key W) // (the same combos as the sample combos)
 function stepMoveList(d) {
   const tab = game.listTab || 'moves', n = tab === 'combos' ? comboListOf(fighters[0].key).length : tab === 'opp' ? repMoves.length : tlistMoves.length; if (!n) return;
   if (tab === 'combos') tcomboIdx = (tcomboIdx + d + n) % n; else if (tab === 'opp') { game.repIdx = ((game.repIdx || 0) + d + n) % n; setRepeat(); } else tlistIdx = (tlistIdx + d + n) % n;
@@ -562,11 +562,11 @@ function updateMoveList() {
   let body = '';
   if (tab === 'combos') { const list = comboListOf(ch), c = list[tcomboIdx]; body = c ? `<b>${esc(c.name)}</b> <small>${tcomboIdx + 1}/${list.length}</small>${chips(c.keys)}` : ''; }
   else if (tab === 'opp') {
-    const m = opp[game.repIdx || 0], shown = c => L(c, c.replace(', then ', '、続けて ').replace(' then ', ' から ').replace(' (hold)', '（長押し）'));
+    const m = opp[game.repIdx || 0], shown = c => L(c, c.replace('ジャンプ、', 'ジャンプ、続けて ').replace(', then ', '、続けて ').replace(' then ', ' から ').replace(' (hold)', '（長押し）'));
     body = m ? `<small>${esc(nm(CHARS[dch]))} ${(game.repIdx || 0) + 1}/${opp.length}${IS_MOBILE ? '' : ` · ${L('B play / stop, − = how often', 'B 再生・停止、− = 間隔')}`}</small>${m.name ? `<b>${esc(m.name)}</b>` : ''}`
       + `<div class="trow">${chips(shown(m.label).split(/、続けて | から |, then | then |, /))}<button class="tplay${game.repeatOn ? ' on' : ''}" data-play="1" aria-label="${game.repeatOn ? L('Stop', '停止') : L('Play: the dummy repeats it', '再生：ダミーが繰り返す')}">${game.repeatOn ? '■' : '▶'}</button>`
       + `<span class="tev"><button data-e="-1" aria-label="${L('Shorter interval', '間隔を短く')}">−</button>${L(`every ${game.repEvery || 1.5} s`, `${game.repEvery || 1.5}秒ごと`)}<button data-e="1" aria-label="${L('Longer interval', '間隔を長く')}">+</button></span></div>` : '';
-  } else { tlistMoves = moveListOf(ch); const m = tlistMoves[tlistIdx]; body = m ? `<b>${esc(m.name)}</b><div class="tc">${esc(m.cmd)}</div>` : ''; }
+  } else { tlistMoves = moveListOf(ch); const m = tlistMoves[tlistIdx]; body = m ? `<b>${esc(m.name)}</b><div class="tc">${esc(m.cmd)}</div><small>${tlistIdx + 1}/${tlistMoves.length}</small>` : ''; }
   tlistUI.innerHTML = `<button data-m="-1" aria-label="${L('Previous', '前へ')}">◀</button><div class="tm">${tabs}${body}</div><button data-m="1" aria-label="${L('Next', '次へ')}">▶</button>`;
 }
 requestAnimationFrame(loop);

@@ -567,5 +567,5 @@ const SHORT_NAMES = {
   const root = document.getElementById('info'); if (!root) return;
   for (const art of root.querySelectorAll('article[data-lang]')) { const map = art.dataset.lang === 'ja' ? ja : en;
     for (const td of art.querySelectorAll('tr > td:first-child')) { const node = td.querySelector('b') || td.firstChild; if (!node) continue; const t = (node.nodeType === 3 ? node.nodeValue : node.firstChild && node.firstChild.nodeType === 3 ? node.firstChild.nodeValue : null);
-      if (t == null) continue; const s = map.get(t.trim()); if (s) { const tn = node.nodeType === 3 ? node : node.firstChild; tn.nodeValue = t.replace(t.trim(), s); } } }
+      if (t == null) continue; const s = map.get(t.trim()); if (s && !(t.trim() === '空中突き' && art.dataset.tab !== 'staff') /* (Mei's staff name; Kagura and Uru have the same word) */) { const tn = node.nodeType === 3 ? node : node.firstChild; tn.nodeValue = t.replace(t.trim(), s); } } }
 })();

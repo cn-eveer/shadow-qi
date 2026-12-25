@@ -502,7 +502,7 @@ function drawHUD() {
   if (game.routeName && !game.demo) { // the CPU is playing one of the sample combos: show which
     const r = game.routeName, left = r.side === 0, x = left ? 44 : W - 44, al = Math.min(1, r.t / 20);
     ctx.textAlign = left ? 'left' : 'right'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
-    const jd = JA_DEMO[r.demo] || {}, txt = L(r.text, r.kind === 'juggle' ? '追撃：' + (jd.tail || jd.n || '') : r.kind === 'stun' ? '気絶コンボ：' + (jd.tail || jd.n || '') : (jd.n || r.text));
+    const jd = JA_DEMO[r.demo] || {}, txt = r.ja ? L(r.text, r.ja) : L(r.text, r.kind === 'juggle' ? '追撃：' + (jd.tail || jd.n || '') : r.kind === 'stun' ? '気絶コンボ：' + (jd.tail || jd.n || '') : (jd.n || r.text));
     ctx.font = `15px ${HUD}`; ctx.lineWidth = 4; ctx.strokeStyle = `rgba(26,7,16,${al})`; ctx.strokeText(txt, x, 194);
     ctx.fillStyle = `rgba(190,230,255,${al})`; ctx.fillText(txt, x, 194);
   }

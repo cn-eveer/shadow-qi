@@ -477,7 +477,7 @@ function golemUpdate(f, o) {
     if (A.leap && a.t > A.su && g.y > 0 && !a.hit) g.x += g.mvx || 0;
     if (A.reach) {
       if (a.t > A.su && a.t <= A.su + A.ac && !a.hit) {
-        const parts = golemStrike(f, g, a, A, { x: tgx }), hb = parts.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })), hu = hurtbox(o, !!(A.leap || A.jug), !!A.h.low); // (a low punch reaches someone lying on the floor too)
+        const parts = golemStrike(f, g, a, A, { x: tgx }), hb = parts.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }), { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity }), hu = hurtbox(o, !!(A.leap || A.jug), !!A.h.low); // (a low punch reaches someone lying on the floor too)
         g.dbgParts = parts; g.dbgAct = a; g.dbgT = a.t; // (training's hitbox view draws these)
         const slip = A.grab && (o.y > 20 || o.state === 'knock' || g.grabCD > 0); // (no grabbing someone in the air, or again too soon after letting go)
         const touch = hu && parts.find(b => overlap(b, hu)), gTouch = og && !A.grab ? parts.find(b => overlap(b, golemBox(og))) : null; // (the other golem, if it's the nearer one, takes the blow)

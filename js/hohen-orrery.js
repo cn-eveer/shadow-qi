@@ -69,7 +69,7 @@ function orSpot(f) { const o = other(f), gap = Math.abs(o.x - f.x), d = Math.sig
   mk('tackle', 'tackle', { su: 20, ac: 10, rec: 34, recHit: 24, rush: 0 }, { label: 'Comet Lance', dmg: 46 });
   mk('ringS', 'ring', { rec: 14, recHit: 12 }, {}); mk('upperS', 'upper', { rec: 14, recHit: 12 }, {}); mk('skimS', 'skim', { rec: 34, recHit: 16 }, {}); // (the same blows as a string's last hit: recover faster, so a guard leaves him about −16)
   OR_SHAPE.ringS = OR_SHAPE.ring; OR_SHAPE.upperS = OR_SHAPE.upper; OR_SHAPE.skimS = OR_SHAPE.skim;
-  mk('collapse', 'ham', { su: 24, ac: 8, rec: 28, recHit: 20, reach: [120, 260] }, { label: 'Collapse', height: 'mid', overhead: false, dmg: 42, kd: true, kdVx: 4, kdVy: 8 });
+  mk('collapse', 'ham', { su: 24, ac: 8, rec: 28, recHit: 20, reach: [120, 260] }, { label: 'Collapse', height: 'mid', overhead: false, dmg: 32, launch: true, bounce: true });
 }
 for (const [en, ja, h] of [['Stone Flick', '石弾き', 'mid'], ['Cross Flick', '返し石', 'high'], ['Stone Thrust', '石突き', 'mid'], ['Sky Shard', '天突き石', 'high'], ['Skimming Stones', '地走り石', 'low'],
   ['Ground Roll', '転がり石払い', 'low'], ['Saturn Ring', '星環薙ぎ', 'mid'], ['Falling Moons', '落月', 'ovh'], ['Spiral Uppercut', '螺旋昇り', 'mid'], ['Rising Stones', '昇り石', 'mid'],

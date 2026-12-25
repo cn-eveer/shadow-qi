@@ -759,7 +759,7 @@ const MOVE_FLAVOR = {
    "↓ + J|足元斬り": "しゃがんだまま足首をちりっ。熱っ",
    "↓ + I|逆風": "下から頭の上へぶわっ。傘を開く勢い",
    "↓ + K|草薙ぎ": "片ひざをついて、足元をぐるーんと大掃除",
-   "空中 U|空中棍突き": "空中で前のめりに刀をちょいっ",
+   "空中 U|空中突き": "空中で前のめりに刀をちょいっ",
    "空中 J|空中薙ぎ": "空中で横にぶんっ。炎のリボンがひらり",
    "空中 I|兜割り": "上から下へまっすぐドン。スイカ割りの構え",
    "空中 K|空中回し斬り": "空中で大きくぐるん。炎の半月ができる",
@@ -922,7 +922,7 @@ const MOVE_FLAVOR = {
    "U, I|突きと串刺し": "槍でちょん、続けて牙がどすん",
    "J, K|石突きと爪": "槍の端でごん、仕上げに虎の爪",
    "I, I|ドン：二連串刺し": "牙が二回どーん、どーん。おかわり付き",
-   "U（空中）|空中棍突き": "空中で槍を斜め上へびしっ",
+   "U（空中）|空中突き": "空中で槍を斜め上へびしっ",
    "J（空中）|空中石突き": "跳びながら槍の端を横へこつん",
    "I（空中）|落とし突き": "空から斜め下へずどん",
    "K（空中）|空中払い": "空中で槍を下げ気味にぶんっ",
@@ -1018,6 +1018,10 @@ const MOVE_FLAVOR = {
    "→ → + O|Lv3超必殺技：百の直線": "速すぎて線だらけ。目がついていかない",
    "空中： → → + O|Lv3超必殺技：百の直線（空中）": "空中から蹴りの線がざあざあ降る",
    "O|トップペース": "光の柱の中で、足元に輪がひろがる",
+   "U|弾き返り膝": "きゅっと止まって、膝からびよーんと戻ってくる",
+   "I|折り返しかかと": "くるっと宙返りして、かかとをごつん",
+   "J|滑り返し": "ずざーっと滑って戻り、足をすくう",
+   "K|往復ラップ": "忘れ物をしたみたいに、もう一度駆け抜ける",
    "↓ + O|肩当てダッシュ": "肩を前にして火花ばちばち体当たり"
   },
   "en": {
@@ -1058,6 +1062,10 @@ const MOVE_FLAVOR = {
    "→ → + O|Lv3 Super: Hundred Lines": "Kicks so fast the screen looks scribbled on",
    "In the air: → → + O|Lv3 Super: Hundred Lines (air)": "A rain shower of kick lines falls from the air",
    "O|Top Pace (power-up)": "Stands in a column of light while rings spread at his feet",
+   "U|Slingshot Knee": "Screeches to a stop and pings back knee first",
+   "I|Hairpin Heel": "Somersaults over the corner and drops a heel",
+   "J|Skid Trip": "Skids back like he is stealing home base",
+   "K|Return Lap": "Dashes back through as if he forgot his keys",
    "↓ + O|Shoulder Rush": "Lowers a shoulder and barges through in a spray of sparks"
   }
  }

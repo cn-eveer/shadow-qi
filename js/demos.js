@@ -618,7 +618,7 @@ function comboStep(f, o, steps, st, out) {
   if (st.i >= steps.length) return out;
   const s = steps[st.i], dist = Math.abs(o.x - f.x), fwd = Math.sign(o.x - f.x) || f.facing;
   if (st.wait) { // only move to the next key once this press actually started (or queued) a move
-    if (f.serial !== st.wait.serial || (s.when === 'chain' && f.chainQ) || (s.when === 'follow' && f.followQ) || (s.when === 'jump' && f.state === 'jump') || (s.when === 'djCancel' && f.dj) || (s.when === 'ratStop' && f.move && f.move.ratBranch)) { st.i++; st.wait = null; }
+    if (f.serial !== st.wait.serial || (s.when === 'chain' && f.chainQ) || (s.when === 'follow' && f.followQ) || (s.when === 'gwUp' && f.hwBuf) || (s.when === 'utPress' && (!f.ut || f.ut.buf)) || ((s.when === 'jump' || s.when === 'jumpUp') && f.state === 'jump') || (s.when === 'djCancel' && f.dj) || (s.when === 'ratStop' && f.move && f.move.ratBranch)) { st.i++; st.wait = null; }
     else if (++st.wait.t > 8) st.wait = null; // it didn't take: press it again
     return out;
   }
@@ -644,6 +644,15 @@ function comboStep(f, o, steps, st, out) {
   else if (s.when === 'counterTell') go = free && o.state === 'attack' && o.move && ((o.pre > 0 && (o.move.preTotal - o.pre) >= 2) || (o.move.held && !o.move.fired && o.mf >= 2) || (o.move.aegis && o.mf >= 2 && o.mf < 14)); // they're doing their tell (or charging): hit them first
   else if (s.when === 'mbRoute') go = !!(f.mbR && f.mbR.alive && f.mbR.hit && !f.mbR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (a step plays its whole frames: the next press comes in its last 6)
   else if (s.when === 'jbRoute') go = !!(f.jbR && f.jbR.alive && f.jbR.hit && !f.jbR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (Jesse's Lead Storm: same rule as the other routes)
+  else if (s.when === 'gwUp') go = !!(f.gw && !f.hwBuf && (f.gw.n || 0) < HW_CHAIN && f.hwWin > 0 && (f.gw.hit || f.gw.ph === 'grab')) // (Hohen: a follow-up of the golem that is holding them or has just hit them)
+    || !!(f.golem && !f.gw && !f.hwBuf && f.golem.act && f.golem.act.kind === 'collapse' && f.golem.act.t > GOLEM_ACT.collapse.su + 2 && o.state === 'knock');
+  else if (s.when === 'jumpUp') go = free; // (straight up, and an air attack low on the way down)
+  else if (s.when === 'airDown') go = f.state === 'jump' && !f.airAttacked && f.vy < 0 && f.y < (s.inp.yLow || 110);
+  else if (s.when === 'jetF') go = !!(f.jrWin > 0 && f.jrHit && f.y > 0); // (Mirai: K or I after a Jet Rush that made contact)
+  else if (s.when === 'utPress') go = !!(f.ut && !f.ut.buf); // (Miles: a U-Turn, pressed as soon as his run special or the first U-Turn has made contact)
+  else if (s.when === 'reset') go = free && o.state === 'stand' || free && o.state === 'crouch'; // (the same trick again, once the partner is back on their feet)
+  else if (s.when === 'near') { if (!free) { st.nearT = 0; return out; } if ((st.nearT = (st.nearT || 0) + 1) <= (s.inp.wait || 0)) return out; if (dist > demoClose(f, o, s.inp.reach || 70)) { out.h = fwd; return out; } go = true; } // (walk up to them, after a pause, then the press: a throw)
+  else if (s.when === 'gwOwn') go = free && !hwBare(f) && o.state === 'knock' && o.juggle; // (Hohen himself, once the golem's last blow has landed)
   else if (s.when === 'lyRoute') go = !!(f.lyR && f.lyR.alive && f.lyR.hit && !f.lyR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (Lyra's Spell Route: the next press in the last 6 frames of the step, once it has made contact)
   else if (s.when === 'chain') go = f.state === 'attack' && f.move && f.move.chain && !f.chainQ && f.mf >= 2;
   else if (s.when === 'ratPress') go = f.state === 'attack' && f.move && f.move.id === 'kuroParry' && f.mf >= 2 && f.mf <= 12; // (Kuro: U pressed during the Wool Decoy turns its counter into the Rat Barrage)
@@ -740,7 +749,7 @@ function demoUpkeep() { // show the name, play it, wait for things to settle, mo
   else if (st.phase === 'run') {
     const settled = a.state !== 'attack' && !projs.length && ['stand', 'crouch', 'guard', 'down', 'getup', 'recover'].includes(b.state);
     st.idle = ((st.i >= d.steps.length || st.t > 300) && settled) ? st.idle + 1 : 0;
-    if (st.idle > 45 || st.t > (d.steps.length >= 10 ? 760 : 420)) { st.phase = 'outro'; st.t = 0; } // (a 10-step route plays about 500 frames)
+    if (st.idle > 45 || st.t > (d.tmax || (d.steps.length >= 10 ? 760 : 420))) { st.phase = 'outro'; st.t = 0; } // (a 10-step route plays about 500 frames)
   } else if (st.phase === 'outro' && st.t >= 50) setupDemo(game.demoLoop ? game.demoIdx : (game.demoIdx + 1) % curDemos().length); // (auto replay: the same sample again)
 }
 function demoAction(t) {
@@ -758,7 +767,7 @@ function drawDemo() {
   ctx.font = SMALL; ctx.fillStyle = 'rgba(255,255,255,.7)';
   const who = fighters[0].ch.name[0] + fighters[0].ch.name.slice(1).toLowerCase();
   const pun = game.demoSet === 'punish';
-  ctx.fillText(L(`${who} ${pun ? 'punish sample' : 'sample combo'} ${game.demoIdx + 1} of ${curDemos().length}`, `${nm(fighters[0].ch)}の${pun ? '反撃見本' : 'コンボ見本'} ${game.demoIdx + 1}/${curDemos().length}`), x, y + 6);
+  ctx.fillText(L(`${who} ${pun ? 'punish sample' : d.trick ? 'trick (they guard)' : 'sample combo'} ${game.demoIdx + 1} of ${curDemos().length}`, `${nm(fighters[0].ch)}の${pun ? '反撃見本' : d.trick ? '惑わせ見本（相手はガード）' : 'コンボ見本'} ${game.demoIdx + 1}/${curDemos().length}`), x, y + 6);
   ctx.font = `16px ${HUD}`; ctx.fillStyle = '#ffd27a'; let ttl = L(d.name.toUpperCase(), (d.ja || JA_DEMO[d.name] || {}).n || d.name);
   while (ttl.length > 4 && ctx.measureText(ttl).width > w - 20) ttl = ttl.slice(0, -2) + '…';
   ctx.fillText(ttl, x, y + 21);

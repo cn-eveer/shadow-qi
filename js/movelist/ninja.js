@@ -52,7 +52,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>Rat Flurry<small>Rat Jab, Rat Jab 2, Rat Thrust. High. 7F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>Boar Rising Tusk<small>Rat Jab, Rising Tusk. High. 7F · −16 guarded · launches. Leads into air combos.</small></td><td class="cmd">U, I</td></tr>
           <tr><td>Snake Coil Chain<small>Rat Jab, Rat Jab 2, Snake Coil Sweep. High, Low. 7F · −16 guarded (low) · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
           <tr><td>Boar Twin Kick<small>Boar Stomp Kick, Boar Stomp Kick 2. High. 6F · −6 guarded · +2 on hit.</small></td><td class="cmd">J, J</td></tr>
           <tr><td>Boar Heel Drop<small>Boar Stomp Kick, Rat Rear Kick. High, High. 6F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
@@ -124,7 +123,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td>鼠連撃<small>鼠の突き→鼠の突き2→鼠の貫き。上段。7F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>猪牙昇<small>鼠の突き→昇り牙。上段。7F・ガード−16・ヒット：打ち上げ。 空中コンボへ。</small></td><td class="cmd">U, I</td></tr>
           <tr><td>蛇巻き<small>鼠の突き→鼠の突き2→蛇巻き払い。上段・下段。7F・ガード−16（下段ガード）・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
           <tr><td>猪の連蹴り<small>猪踏み蹴り→猪踏み蹴り2。上段。6F・ガード−6・ヒット+2。</small></td><td class="cmd">J, J</td></tr>
           <tr><td>猪の踵落とし<small>猪踏み蹴り→鼠の後ろ蹴り。上段・上段。6F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
