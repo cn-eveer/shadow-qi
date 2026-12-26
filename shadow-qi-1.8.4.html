@@ -30580,7 +30580,7 @@ function cd2Spent(f) { const c = f && f.move && f.move.cd2; return !!(CD2_ON && 
       <p class="blurb">A runner who moves in straight lines. Everything starts sooner than the others' and recovers later. → → runs forward THROUGH you and stops behind you; ← ← + I is a straight vertical kick up and down, ← ← + K a crouch-charged armored run. His blows are all with the legs (the arms only swing for balance). The U moves of both are plain movement with a short invincible window and cost nothing (a second one within 50 frames costs 10 MP). He can't steer a run: its length is fixed when it starts. His body is only a streak while he runs. He has about 85% of the HP (he takes about 18% more damage). P + K is Top Pace for ten seconds: faster runs and +10% damage.</p>
       <p class="note"><b>Armor (v1.7.14).</b> Charge Dash has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Sprint Barrage (v1.7.23).</b> A 10-hit route: U (Flash Jab), then U, J, I, J, K, → → + K, → → + U, U, K. The first six are a string that can be played even when GUARDED; hits 7–10 (Line Kick, Return Streak, Blink Jab, Meteor Heel) only come out if hit 6 (K, Whip Roundhouse) HIT. Every step plays its whole start-up, active and recovery (normal frame rules) before the next one starts, so a guarded string leaves gaps the opponent can interrupt. A wrong or late press ends the route. (Hit 4 blinks behind them, so a guard held the old way no longer covers hit 5.) Hit 4 blinks behind them, 5 back in front, 6 lifts them. From hit 6 they are held in the air by the route: not a juggle, no bounce is counted. The last blow knocks them down without a bounce. Total about 185 damage.</p>
-      <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every run has a fixed length that does not depend on where you stand: Straight Line 360 px, Cutting Line 320, Low Pass 300, Flicker Step lands 70 px behind them if they are within 300 px (else it stops at 300), Charge Dash 340 px, Wall Kick Dash 240 px out, air passes about 300 px. From too far away a run simply falls short. In the air, a second J right after the air J (J, J) is a quick side hop (hold a direction; otherwise away from them): twice per jump at most, no attack.</p>
+      <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every run has a fixed length that does not depend on where you stand: Straight Line 360 px, Cutting Line 320, Low Pass 300, Flicker Step lands 70 px behind them if they are within 300 px (else it stops at 300), Charge Dash 340 px, Wall Kick Dash 240 px out, air passes about 300 px. From too far away a run simply falls short. In the air, a second J right after the air J (J, J) is a quick side hop (hold a direction; otherwise away from them): twice per jump at most, no attack. An air special that misses or is guarded ends the jump: he falls and needs 15F after landing. One that hits goes on into another (three attacks per jump, never the same one twice).</p>
       ${table(false)}
       <h3>U-Turn: after a run special lands, press U, I, J or K</h3>
       <p class="note"><b>U-Turn.</b> Works after Cutting Line, Low Pass, Straight Line, Vertical Liner and Charge Dash. Press it any time after the special touches them: it comes out the moment his recovery ends. Two per special on a hit, never the same button twice; only one if the special was guarded; none on a miss. It reaches about 320 px.</p>
@@ -30591,7 +30591,7 @@ function cd2Spent(f) { const c = f && f.move && f.move.cd2; return !!(CD2_ON && 
       <p class="blurb">直線だけで動く疾走者。どの技も他より出が速く、戻りが遅い。→ →は相手をすり抜けて背後で止まり、← ← + Iは真上へ蹴り上げて真下へ落とす垂直の蹴り、← ← + Kはためてからのアーマー付きダッシュ。攻撃はすべて脚（腕はバランスを取るだけ）。それぞれのUは攻撃のない移動技で、短い無敵つき、気力は消費しない（50F以内に2つ目を出すと気力10）。走り出したら曲がれない。走っている間、体は光の筋だけになる。体力は約85%（受けるダメージが約18%増）。P + Kは10秒間のトップペース：走りが速くなり、ダメージ+10%。</p>
       <p class="note"><b>スプリントバラージ（v1.7.23）。</b>10ヒットの連携：U（閃光ジャブ）→ U, J, I, J, K, → → + K, → → + U, U, K。最初の6発はガードされても最後まで出せる。7〜10発目（一直線の蹴り・折り返しの疾走・瞬間ジャブ・流星かかと）は6発目（K：鞭の回し蹴り）がヒットしたときだけ出る各段は発生・持続・戻りのフレームを最後まで再生してから次の段に移るため、ガードされた場合は相手が割り込める隙がある（違うボタンや遅い入力で終了）。4発目は背後へ、5発目は正面へ瞬間移動、6発目で相手が浮く。6発目以降、相手は連携に空中で保持される：ジャグルにもバウンドにも数えない。最後の一撃はバウンドなしでダウン。合計ダメージは約185。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Charge Dashは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
-      <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。走る距離は決まっています（一直線360px・切り裂く直線320px・低い疾走300px、瞬身は相手の70px後ろ（300px以内）、チャージダッシュ340px、壁蹴りダッシュは最大240px、空中は約300px）。遠すぎると届きません。 空中でJのすぐ後にもう一度J（J, J）で素早い横ステップ（方向キーの向き、無入力なら相手と反対）。1回のジャンプで最大2回、攻撃判定なし。</p>
+      <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。走る距離は決まっています（一直線360px・切り裂く直線320px・低い疾走300px、瞬身は相手の70px後ろ（300px以内）、チャージダッシュ340px、壁蹴りダッシュは最大240px、空中は約300px）。遠すぎると届きません。 空中でJのすぐ後にもう一度J（J, J）で素早い横ステップ（方向キーの向き、無入力なら相手と反対）。1回のジャンプで最大2回、攻撃判定なし。 空中の必殺技が空振り・ガードされると、そのジャンプでは次を出せず、着地後に15Fの硬直。当たれば別の必殺技へ続けられる（1回のジャンプで攻撃は3つまで、同じ技は1度だけ）。</p>
       ${table(true)}
       <h3>Uターン：走る技が当たったあと U・I・J・K（ガードされても1回）</h3>
       <p class="note"><b>Uターン。</b> 切り裂く直線・低い疾走・一直線・垂直の直線・チャージダッシュが当たると出せる。ボタンは技の途中で押しておけば、戻りが終わった瞬間に出る。ヒット時は2回まで（同じボタンは1回）。ガードされたときは1回だけ。空振りでは出ない。届くのは約320pxまで。</p>
@@ -30649,7 +30649,9 @@ class OpDemoCtrl {
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
   { v: '1.8.4', date: '2026-12-25', notes: [
       'ミライ：空中の必殺技に硬直を追加。空振り・ガード時は着地するまで次の攻撃を出せません。',
-      'ミライ：同じ空中必殺技は1回のジャンプで1度だけ。',
+      'マイル：空中の必殺技も同じく、空振り・ガード時は着地まで次を出せません（硬直あり）。',
+      '全キャラ：同じ空中必殺技は1回のジャンプで1度だけ。',
+      '抜けられない繰り返しコンボをさらに修正（ライラ・アルドリック・カッパ）。',
     ] },
   { v: '1.8.3', date: '2026-12-25', notes: [
       'カグラ・ミライ：CPUが使うコンボを大幅に追加。超必殺技で締めるコンボも使う。',
@@ -34593,22 +34595,32 @@ const cmdShow = s => s.replace(O_RE, 'O').replace(/O ?\/ ?O\b/g, 'O');
    Loaded after every fighter's own files. No endless combos on the floor, a round that is over is over, and nothing is carried into the next round. */
 let FP_ON = true;
 /* 1. The same attack only holds someone twice in one combo. A third use of it on somebody who is still reeling on the floor hits and hurts,
-      but they are free after FP_FREE frames and can guard. (Juggles have their own limit of two lifts and two bounces; supers and the ten-input routes are left alone.) */
-const FP_USES = 2, FP_FREE = 8, FP_GAP = 4; // (free for FP_GAP frames in a row = a new combo)
+      but they are free after FP_FREE frames and can guard. (Supers and the ten-input routes are left alone.)
+      1.8.4: a small knock-up from the floor counts too (Aldric's and Kappa's K into a parry went on for ever), and for FP_SAFE frames after they are let go nothing but a super hits them
+      (Lyra's shard arrived on that very frame). In the air: after the fourth use of the same attack they drop and nothing but a super catches them again
+      (Kappa's Rake Lift and Shell Drop never let go). */
+const FP_USES = 2, FP_FREE = 8, FP_GAP = 4, FP_SAFE = 14, FP_AIR = 3; // (free for FP_GAP frames in a row = a new combo)
 const fpHeld = s => s === 'hitstun' || s === 'stunned';
 { const base = applyHit; applyHit = function (a, d, h) {
   if (!FP_ON || !a || !d) return base.apply(this, arguments);
   // 2. the round is decided: whoever won it can't be hurt any more by what is still running or flying
   if ((game.phase === 'ko' || game.phase === 'time') && d === game.roundWinner) return null;
-  const was = d.state, mv = a.move, r = base.apply(this, arguments);
+  if (!(h && h.superHit) && !(a.move && a.move.super)) {
+    if (d.fpSafe >= game.frame) return null;
+    if (d.fpDrop && d.state === 'knock' && (h && h.proj ? game.frame - d.fpDrop.t > 20 : a.serial !== d.fpDrop.s)) return null; }
+  const mv = a.move, r = base.apply(this, arguments);
   if (r !== 'hit' || !h || h.superHit || (mv && (mv.super || mv.lyRoute || mv.jbRoute || mv.mbRoute))) return r;
   const L = d.fpL || (d.fpL = {}), id = (h.proj ? h.label : mv && mv.label) || h.label || '?', sr = h.proj ? game.frame : a.serial; let q = L[id];
   if (!q) q = L[id] = { n: 1, s: sr }; else if (q.s !== sr && !(h.proj && sr - q.s < 20)) { q.n++; q.s = sr; } // (one use = one press: a move of several blows counts once)
-  if (q.n > FP_USES && fpHeld(was) && fpHeld(d.state) && d.y <= 0) d.fpEnd = game.frame + FP_FREE;
+  if (q.n > FP_USES) d.fpEnd = game.frame + FP_FREE; // (acted on in update, once they are reeling on the floor: some knock-ups turn back into hit-stun)
+  if (q.n > FP_AIR && d.state === 'knock' && (d.kJug || d.juggle)) { if (!d.fpDrop) d.fpDrop = { s: a.serial, t: game.frame }; d.bounceOnLand = d.mBounced = false; }
   return r; }; }
 { const base = update; update = function (f, o, inp) {
   if (FP_ON && f) {
-    if (f.fpEnd && game.frame >= f.fpEnd) { f.fpEnd = 0; if (fpHeld(f.state) && f.y <= 0 && f.hp > 0) { f.pendingStun = 0; f.stunT = 0; f.stunUsed = true; setState(f, 'stand'); f.vx = 0; } }
+    if (f.state !== 'knock' && f.state !== 'hitstun') f.fpDrop = null;
+    if (f.fpDrop) f.bounceOnLand = f.mBounced = false;
+    if (f.fpEnd && !fpHeld(f.state) && f.state !== 'knock') f.fpEnd = 0;
+    if (f.fpEnd && game.frame >= f.fpEnd && f.state !== 'knock' && f.y <= 0) { f.fpEnd = 0; if (fpHeld(f.state) && f.y <= 0 && f.hp > 0) { f.fpSafe = game.frame + FP_SAFE; f.pendingStun = 0; f.stunT = 0; f.stunUsed = true; setState(f, 'stand'); f.vx = 0; } }
     if (fpHeld(f.state) || f.state === 'knock' || f.state === 'down' || f.state === 'getup') f.fpFree = 0; else if ((f.fpFree = (f.fpFree || 0) + 1) >= FP_GAP && f.fpL) f.fpL = null;
     if (f === game.roundWinner && (game.phase === 'ko' || game.phase === 'time') && game.phaseT > 20 && (fpHeld(f.state) || f.state === 'blockstun') && f.y <= 0) setState(f, 'stand'); // (the winner stands up for the pose)
     // Lyra's ↓ + U did nothing at all: it is her U
@@ -34617,7 +34629,7 @@ const fpHeld = s => s === 'hitstun' || s === 'stunned';
   return base.apply(this, arguments); }; }
 /* 3. A new round and the training reset start clean: Kagura's burning blade, Hohen's golem, Lyra's seals, leftover push and float. */
 { const base = resetFighter; resetFighter = function (f) { const r = base.apply(this, arguments);
-  if (FP_ON && f) Object.assign(f, { kgFlame: false, kgHits: 0, kgIgnT: 0, kgOutT: 0, kgBurst: 0, gw: null, hgW: null, hwBuf: null, lyTrap: f.lyTrap ? {} : f.lyTrap, kb: 0, floatT: 0, jugMoves: 0, jug: 0, stunT: 0, kJug: false, fpL: null, fpEnd: 0, lyR: null, jbR: null, mbR: null });
+  if (FP_ON && f) Object.assign(f, { kgFlame: false, kgHits: 0, kgIgnT: 0, kgOutT: 0, kgBurst: 0, gw: null, hgW: null, hwBuf: null, lyTrap: f.lyTrap ? {} : f.lyTrap, kb: 0, floatT: 0, jugMoves: 0, jug: 0, stunT: 0, kJug: false, fpL: null, fpEnd: 0, fpSafe: 0, fpDrop: null, lyR: null, jbR: null, mbR: null });
   return r; }; }
 { const base = resetPositions; resetPositions = function () { if (FP_ON) { game.superFlash = null; game.freeze = 0; game.slow = 0; } return base.apply(this, arguments); }; }
 
@@ -34654,6 +34666,40 @@ const mlHit = f => !!f.hitConnected && f.lastResult === 'hit';
   if (a.state === 'land' && a.mlLag > 0) return a.mlLag;
   if (a.state === 'land' && a.landT > MR_LAND_F) return Math.max(0, a.landT - a.st);
   return n; }; }
+
+</script>
+<script>
+'use strict';
+/* ================= Air techniques end (1.8.4, owner: 'please check other as well') =================
+   Every fighter: the same air technique only once per jump. (Mei's Cloud Kick Dive went on 6 or 7 times in one jump while it kept hitting.)
+   Miles: every run in the air left him free to attack again, also on a miss or a guard, so he never had to come down.
+   Now only a run that HIT goes on (AO_MAX attack runs per jump, as Kuro has); Air Flicker and Air Kick-off do no damage and can each be used once per jump.
+   Missed or guarded: he falls and lands with AO_LAG frames of recovery. AO_ON = false switches it all off. (Mirai's own rules are in mirai-land.js.) */
+let AO_ON = true; const AO_LAG = 15, AO_MAX = 3, AO_LAND = 3;
+const aoMl = f => AO_ON && f && f.key === 'miles' && isSpec(f);
+const aoRun = mv => mv && mv.kAirTech && mv.mlPlan && !mv.super && !mv.ut && !mv.mbRoute;
+{ const base = kuroAirTechId; kuroAirTechId = function (f, inp) { const id = base.apply(this, arguments), A = f && f.aoUsed;
+  if (!AO_ON || !id || !A || inp.sup) return id;
+  if (A.includes(id)) return null;
+  return aoMl(f) && ML[id] && !ML[id].nohit && A.filter(x => ML[x] && !ML[x].nohit).length >= AO_MAX ? null : id; }; }
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
+  if (AO_ON && f && mv) { f.aoLag = 0; if (f.y > 0 && mv.kAirTech && !mv.super) f.aoUsed = [...(f.aoUsed || []), mv.id]; }
+  return r; }; }
+// (guarded: the guarder is held for the landing recovery as well, so the guard numbers stay what they were)
+{ const base = applyHit; applyHit = function (a, d) { const r = base.apply(this, arguments), mv = a && a.state === 'attack' && a.move;
+  if (r === 'block' && aoMl(a) && aoRun(mv) && a.y > 0 && mv.mlPlan.Y[Math.min(mv.mlPlan.n - 1, mv.startup + mv.active + mv.recovery)] > 0 && d.state === 'blockstun') d.stun += AO_LAG - AO_LAND;
+  return r; }; }
+{ const base = endMove; endMove = function (f) { const mv = f && f.move, on = aoMl(f) && aoRun(mv) && !mv.mlMove && f.y > 0 && !(f.hitConnected && f.lastResult === 'hit');
+  const r = base.apply(this, arguments);
+  if (on && f.state === 'jump') { f.airAttacked = true; f.aoLag = AO_LAG; }
+  return r; }; }
+{ const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
+  if (!f) return r;
+  if (f.y <= 0) { f.aoUsed = null;
+    if (f.aoLag > 0 && ['land', 'stand', 'crouch', 'walk', 'guard'].includes(f.state)) { setState(f, 'land'); f.landT = f.aoLag; f.vx = 0; f.aoLag = 0; } }
+  if (f.aoLag > 0 && ['hitstun', 'blockstun', 'knock', 'down', 'stunned', 'gbreak'].includes(f.state)) f.aoLag = 0;
+  return r; }; }
+{ const base = resetFighter; resetFighter = function (f) { const r = base.apply(this, arguments); if (f) { f.aoUsed = null; f.aoLag = 0; } return r; }; }
 
 </script>
 <script>
