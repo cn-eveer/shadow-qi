@@ -661,6 +661,8 @@ function taStartMode(f, kind) { f.taMode = kind; f.taModeT = TA_MODE.t; f.ch = t
 // A possession during a combo starts the lift and bounce count again (see taStartMode below): his limit is one lift and one bounce for each form.
 TA_MODE.cd = 0; // (owner: no cooldowns)
 const TA_CALLS = 2;
+function taLetGo(f) { f.move = null; f.pre = 0; f.atkCD = 0; f.recBuf = null; setState(f, f.y > 0 ? 'jump' : 'stand');
+  const q = other(f); if (q && q.state === 'blockstun') q.stun = Math.min(q.stun, q.st + 1); } // (out of a guarded blow both are free at the same time, or he could press on for ever)
 function taCallMove(id) { const angel = id === 'taAngelCall', kind = angel ? 'angel' : 'devil';
   return { id, label: angel ? 'Angel Possession' : 'Devil Possession', startup: 3, active: 1, recovery: 3, wind: angel ? 'saPray' : 'sdIdle', pose: 'sArch', aura: true, selfMove: true, noGuardLag: true, framesDone: true, antiDone: true, fmDone: true, taCall: true, hitbox: null, dmg: 0,
     onFrame(f, o, mf) { f.vx = 0; if (mf === 1) { f.taFree = true; if (f.taMode === kind) popText(f.x, GROUND - f.y - 200, L('ALREADY POSSESSED', 'すでに憑依中'), '200,200,210');
@@ -673,8 +675,7 @@ function taCallMove(id) { const angel = id === 'taAngelCall', kind = angel ? 'an
     if (f.state === 'attack' && f.move && f.move.taCall) { if (inp && inp.btn) f.taNext = { ...inp }; }
     else if (f.taNext) { if (f.state === 'stand' && !(inp && inp.btn)) arguments[2] = inp = { ...inp, ...f.taNext, h: inp ? inp.h : 0 }; f.taNext = null; } }
   const r = base.apply(this, arguments);
-  if (f && f.taFree) { f.taFree = false; if (f.state === 'attack' && f.move && f.move.taCall) { f.move = null; f.pre = 0; f.atkCD = 0; f.recBuf = null; setState(f, 'stand');
-    const q = other(f); if (q && q.state === 'blockstun') q.stun = Math.min(q.stun, q.st + 1); else if (q && q.state === 'hitstun') q.stun = Math.max(q.st + 1, q.stun - 10); } } // (called out of a guarded blow: both are free at the same time, or he could press on for ever; out of one that hit: the advantage it always had)
+  if (f && f.taFree) { f.taFree = false; if (f.state === 'attack' && f.move && f.move.taCall) taLetGo(f); }
   return r; }; }
 { const base = taStartMode; taStartMode = function (f, kind) { const r = base.apply(this, arguments), o = other(f);
     if (o && o !== f && o.hp > 0 && ['hitstun', 'knock', 'stunned', 'down', 'blockstun'].includes(o.state) && (o.combo || 0) >= 1 && (o.taCalls = (o.taCalls || 0) + 1) <= TA_CALLS) { // a change of form in the combo: the lift and bounce count starts again (1.8.4: twice in one combo at most, or it never ended)
@@ -691,7 +692,7 @@ function taCallMove(id) { const angel = id === 'taAngelCall', kind = angel ? 'an
     // the call cancels out of a blow's recovery (or right after it hits): the combo goes on
     const id = inp && inp.bb && !inp.sup && !(f.kAwake > 0) ? (inp.btn === 'hp' ? 'taAngelCall' : inp.btn === 'hk' ? 'taDevilCall' : null) : null;
     if (id && f.state === 'attack' && f.move && f.move.startup < 900 && !f.move.taCall && !f.move.kTackle && !f.move.super && !f.taCallNow && (f.mf > f.move.startup + (f.move.active || 0) || (f.hitConnected && f.mf > f.move.startup))) {
-      f.taCallNow = true; f.move = null; setState(f, 'stand'); f.atkCD = 0; startMove(f, specialMove(id), 1); arguments[2] = inp = { ...inp, btn: null, bb: false }; }
+      f.taCallNow = true; const kd = id === 'taAngelCall' ? 'angel' : 'devil'; f.serial = ++serial; const chg = f.taMode !== kd, q = other(f); taLetGo(f); if (chg) startPossession(f, kd); if (chg && f.y > 0 && q && (q.combo || 0) >= 1 && (q.taCalls || 0) <= TA_CALLS) f.airAttacked = false; /* (in the air he may strike once more) */ arguments[2] = inp = { ...inp, btn: null, bb: false }; } // (1.8.4, owner: no start-up and no recovery in a combo: he changes on the spot and is free on that very frame)
     if (!inp || !inp.bb) f.taCallNow = false; }
   return base.apply(this, arguments); }; }
 
