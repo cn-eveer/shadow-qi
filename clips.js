@@ -1,0 +1,1 @@
+Object.assign(CLIPS,{jump3:{a:'kagu',b:'miles',gap:170,from:4,to:70,h1:[[8,11,{up:true}]],s2:{14:'↓O'},minw:520},jump4:{a:'mirai',b:'alchemist',gap:200,from:4,to:70,h1:[[8,11,{up:true,h:1}]],s2:{14:'↓O'},minw:520}});
