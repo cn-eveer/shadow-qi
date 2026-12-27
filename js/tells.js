@@ -36,9 +36,9 @@ const TELL_P = { // 0 = limb straight down, 90 = forward, 180 = up, negative = b
   aBack: rdP(38, -26, 58, 40, 96, 92, -52, -126, 34, -62),     // back turned, heel drawn up: a kick behind
 };
 const TELL_MOVE = {
-  ninja: { 'Snake Rising Fang': 'coil', 'Dog Cross Fang': 'run', 'Tiger Thunder Ball': 'cast', 'Ox Stampede Kick': 'kick', 'Rat Feint Sweep': 'spring', 'Dragon Drop Kick': 'raise', 'Rabbit Moon Leap': 'stomp',
+  ninja: { 'Snake Rising Fang': 'low', 'Dog Cross Fang': 'run', 'Tiger Thunder Ball': 'cast', 'Ox Stampede Kick': 'kick', 'Rat Feint Sweep': 'spring', 'Dragon Drop Kick': 'raise', 'Rabbit Moon Leap': 'stomp',
     'Rat Kunai Rain': 'aCast', 'Sheep Clone Assault': 'aCall', 'Monkey Stoop Slash': 'aSlam', 'Tiger Claw Descent': 'aGrab', 'Rabbit Triangle Kick': 'aKick', 'Horse Back Kick': 'aBack', 'Bird Wheel Kick': 'aStar' },
-  brawler: { 'Meteor Fist': 'raise', 'Qi Drive Palm': 'coil', 'Qi Wave': 'cast', 'Qi Scoop': 'coil', 'Earth Stomp': 'stomp', 'Shoulder Charge': 'run', 'Cyclone Lariat': 'spin',
+  brawler: { 'Meteor Fist': 'raise', 'Qi Drive Palm': 'coil', 'Qi Wave': 'cast', 'Qi Scoop': 'low', 'Earth Stomp': 'stomp', 'Shoulder Charge': 'run', 'Cyclone Lariat': 'spin',
     'Qi Push Palm': 'aCast', 'Falling Qi Hammer': 'aSlam', 'Wall Smash Palm': 'aCall', 'Rush Kick': 'aKick', 'Cyclone Air Kick': 'aTuck' },
   staff: { 'Cloud Rush': 'run', 'Long Staff Lunge': 'thrust', 'Cloud Somersault': '', 'Sliding Staff Sweep': 'low', 'Back Vault Smash': 'raise', 'Cyclone Cartwheel': 'spin', 'Cloud Rising Upper': 'call',
     'Staff Vault Smash': 'aSlam', 'Cloud Kick Dive': 'aKick', 'Cloud Rising Thrust': 'aCast', 'Cloud Hop Strike': 'aTuck' },
