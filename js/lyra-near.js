@@ -8,7 +8,7 @@
    BIGGER: the circles are drawn and hit LN_BIG times larger (the box share of the drawing, LY_BOX in js/hits.js, went from 0.52 to 0.6).
    Loaded last. LN_ON = false to measure without it. */
 let LN_ON = true;
-const LN_SHORT = 219, LN_FAR = 438, LN_EDGE = 100, LN_EDGE_FAR = 200, LN_BIG = 1.3, LN_MIN = 60;
+const LN_SHORT = 219, LN_FAR = 438, LN_EDGE = 124, LN_EDGE_FAR = 200, LN_BIG = 1.3, LN_MIN = 60;
 const LN_SLOW_FROM = 300, LN_SLOW_PX = 15; // (a far cast takes longer: +1F per 15 px beyond 300 px, so +9F at 438)
 const LN_LOCK = 14; // (beyond 300 px the spot is fixed this many frames before the blow: a dash gets out of it, a walk does not)
 const LN_DMG = 0.8; // (I, K, ↓I, ↓K, → → + I: these numbers were high because the spells could not reach anyone close)

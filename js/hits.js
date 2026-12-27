@@ -51,14 +51,15 @@ function lyraParts(f, mv, o) {
   if (mv.groundBurst) { const gx = f.x + d * mv.groundBurst * s; const k = mv.lnBig || 1; out.push({ x0: gx - 36 * k, x1: gx + 36 * k, y0: mv.groundHigh ? 100 * s : 0, y1: mv.groundHigh ? 240 * s : 200 }); }
   if (mv.shardsTo && o) { const k = (f.mf - mv.startup + 3) / 9; for (let i = 0; i < 3; i++) { const t = clamp(k * 2.2 - i * 0.15, 0, 1), x = lerp(f.x + d * 30, o.x, t), y = lerp(f.y + 100, o.y + 70, t) - (i - 1) * 12; out.push(box(x, y, 14, 9)); } } // (the three shards, where Shard Barrage draws them)
   if (mv.orbitRunes) for (let i = 0; i < 4; i++) { const an = f.mf * 0.4 + i * Math.PI / 2, r = 40 + f.mf * 3; out.push(box(f.x + Math.cos(an) * r, f.y + 90 - Math.sin(an) * r * 0.5, 14, 14)); } // (Orbit Burst's four runes, as drawn)
-  if (LY_BOX !== 1) for (const b of out) { // 1.7.14 (owner: every Lyra hit box 60% smaller, range kept): the far edge stays where it was (owner: keep the farthest hit), the box shrinks toward her; ground boxes keep their floor, the others shrink around their middle
-    const w = (b.x1 - b.x0) * LY_BOX; if (mv.lyNear) { const m = (b.x0 + b.x1) / 2; b.x0 = m - w / 2; b.x1 = m + w / 2; } else if (d > 0) b.x0 = b.x1 - w; else b.x1 = b.x0 + w; // (U, J, ↓J: the box is the circle itself, centred on it)
-        const h = (b.y1 - b.y0) * LY_BOX; if (b.y0 > 0) { const m = (b.y0 + b.y1) / 2; b.y0 = m - h / 2; b.y1 = m + h / 2; } else b.y1 = h; }
+  const kB = FX_FIT ? LY_BOX_FX : LY_BOX; if (kB !== 1) for (const b of out) { // 1.7.14 (owner: every Lyra hit box 60% smaller, range kept): the far edge stays where it was (owner: keep the farthest hit), the box shrinks toward her; ground boxes keep their floor, the others shrink around their middle
+    const w = (b.x1 - b.x0) * kB; if (mv.lyNear) { const m = (b.x0 + b.x1) / 2; b.x0 = m - w / 2; b.x1 = m + w / 2; } else if (d > 0) b.x0 = b.x1 - w; else b.x1 = b.x0 + w; // (U, J, ↓J: the box is the circle itself, centred on it)
+        const h = (b.y1 - b.y0) * kB; if (b.y0 > 0) { const m = (b.y0 + b.y1) / 2; b.y0 = m - h / 2; b.y1 = m + h / 2; } else b.y1 = h; }
   if (mv.giantFist && mv.gfSweep && mv.gfPrevGx != null && out.length) { const g = out[mv.psyFist ? 1 : 0], p = at(mv.gfPrevGx, mv.giantFist[1])[0]; if (g) out.push({ x0: Math.min(p, g.x0), x1: Math.max(p, g.x1), y0: g.y0, y1: g.y1 }); } // (1.7.19: Spirit Fist from up close: the stretch the fist flew through since the last frame hits too)
   for (const b of out) { if (b.x1 > WALL_R) { const dx = b.x1 - WALL_R; b.x0 -= dx; b.x1 = WALL_R; } if (b.x0 < WALL_L) { const dx = WALL_L - b.x0; b.x1 += dx; b.x0 = WALL_L; } } // (a spell cast at someone against the wall stays inside the stage: its box is pushed back in, still on them)
   return out.length ? out : null;
 }
 const lyWallX = x => Math.max(WALL_L, Math.min(WALL_R, x)); // (1.7.14, owner: Lyra's magic never goes past the stage wall)
+const LY_BOX_FX = 0.9; // (1.8.4: her circles, floor signs and columns hit almost to the drawn edge)
 const LY_BOX = 0.6; // Lyra's hit boxes are 60% of the drawn size (1.8.4, owner: bigger; was 0.52); the circles are drawn full size
 // Aldric's greatsword: the angle it's held at — along his forearm, raised at the wrist (or whirling). drawGreatsword and the hitbox both read this.
 function swordDir(J, wrist, spinAngle) {

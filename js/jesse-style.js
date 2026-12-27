@@ -297,7 +297,7 @@ function jeTracers(f, o, mv) { // a tracer from his gun to them, at every hit of
   if (id === 'jeTackle') { mv.label = 'Pistol-Whip Charge'; mv.onFrame0 = mv.onFrame; }
   if (id === 'jeBarrage' || id === 'jeNoon') { const noon = id === 'jeNoon', of = mv.onFrame, H = mv.kHits; mv.label = noon ? 'High Noon' : 'Bullet Hail';
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); let k = -1; for (let i = 0; i < H.length; i++) if (mf >= H[i].su - 1 && mf <= H[i].su - 2 + H[i].act) k = i;
-      if (k >= 0 && mf === H[k].su - 1) { const last = k === H.length - 1; sfx(last ? 'hitH' : 'shot'); game.shake = Math.max(game.shake, last ? 10 : 2); for (let i = 0; i < (last ? 12 : 4); i++) parts.push({ type: 'spark', x: o2.x + rnd(-20, 20), y: GROUND - o2.y - 80, vx: rnd(-4, 4), vy: -rnd(2, last ? 9 : 5), life: 14, max: 14, col: '255,220,140' }); if (noon) dustAt(o2.x, last); }
+      if (k >= 0 && mf === H[k].su - 1) { const last = k === H.length - 1; sfx(last ? 'hitH' : 'shot'); game.shake = Math.max(game.shake, last ? 10 : 2); const q = fxOn(f2, o2); for (let i = 0; i < (last ? 12 : 4); i++) parts.push({ type: 'spark', x: q.x + rnd(-20, 20), y: GROUND - q.y - 80, vx: rnd(-4, 4), vy: -rnd(2, last ? 9 : 5), life: 14, max: 14, col: '255,220,140' }); if (noon) dustAt(q.x, last); }
       if (mf < 14 && mf % 3 === 0) parts.push({ type: 'aura', x: f2.x + rnd(-24, 24), y: GROUND - f2.y - rnd(20, 130), vx: 0, vy: -1.2, life: 16, max: 16, r: 4, col: '255,210,120' }); };
     mv.drawFX = (f2, o2) => jeTracers(f2, o2, mv); }
   if (id === 'jeRain' || id === 'jeRicoDive') { const rain = id === 'jeRain', of = mv.onFrame, H0 = mv.kHits[0]; mv.hitbox = null; mv.noGuardLag = true;

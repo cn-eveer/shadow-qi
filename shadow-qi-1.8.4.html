@@ -1578,11 +1578,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Gravity Well<small>Heavy kick, a high. Far-range homing. A gravity glyph crushes down on them at chest height. Launches if it counters or punishes.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Crystal Oar<small>High (body). +4 on hit. Her feet touch down and the long staff sweeps round flat into the belly, about 260px out; its weight then drags her over. As a follow-up in a combo the old Crystal Shard flies out. Armor break: it goes straight through armor (except the Guard Dash). First hit on frame 7, 40F recovery, −28 guarded.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Falling Star<span class="tg ovh">Mid</span><small>A mid. A giant fist of light forms above them and falls, bouncing them back toward her. In a combo it becomes a blazing star meteor out of a magic circle that slams them into the floor, and they bounce up again.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Psychic Lift<small>v1.7.22: a High (body) blow, guarded standing or crouching, not ducked. A glowing ring under their feet, then a column of light that launches them (a juggle). Close range, like U and J: the column fills 60 to 260 px in front of her. No step forward. Gather them with Gravity Pull (← ← + I) first, then this.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Psychic Lift<small>v1.7.22: a High (body) blow, guarded standing or crouching, not ducked. A glowing ring under their feet, then a column of light that launches them (a juggle). Close range, like U and J: the column fills 60 to 260 px in front of her, 140 px high: it catches a low jump, a high one clears it. No step forward. Gather them with Gravity Pull (← ← + I) first, then this.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Spirit Fist<span class="tg aa">Anti-air</span><span class="tg arm">Armor</span><small>A giant fist of light punches far out in front of her (about a third of the stage), three hits that send them flying. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Sky Fist<span class="tg aa">Anti-air</span><span class="tg arm">Armor</span><small>v1.7.19. A quick fist of light rises in front of her, a big fist box from close up to about 260 px out (280 against a jumper), reaching about 220 px high: first blow on frame 16, active 15, free 46 frames after a whiff, −14 on guard. One blow that launches. Anti-air armor like Spirit Fist.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Gravity Pull<small>v1.7.19. No damage: a big well opens 200 px in front of her (radius 210, so it catches anyone from 0 to 410 px, as far as I and K reach) on frame 18 and pulls them to its centre for 90 frames, 7 px a frame. They can still guard, attack and jump (a jump is dragged down), but cannot walk or dash out. It never breaks a juggle: a launched body is only drawn sideways. One well at a time; it stays after she recovers (free on frame 38). Follow with Psychic Lift.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Ground Burst<small>She barely moves, only raises her hand, and the ground bursts open under them in a column of light up to head height: a high (crouching ducks under it), three hits. Far-range homing.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Ground Burst<small>She barely moves, only raises her hand, and the ground bursts open under them in a column of light from chest height up: a high (crouching ducks under it), three hits. Far-range homing. It catches a jumper who is inside the light.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Glyph Trip<small>A glyph opens under them (far-range homing): a low that launches them for a juggle. Even guarded, it pops them up off the ground.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Gravity Field (power-up)<small>1 bar. A long gathering — 56 frames, not invincible, a hit cancels it — the staff goes up and whirls, and a field of gravity spreads about 410 px around her for 10 seconds: whoever is inside it walks and dashes at half speed and can barely jump, and her spells home in on them automatically (ground and air; no input), and all her attacks do 1.25× health damage (not more guard-meter damage) — and three orbs orbit her for as long as it lasts: each attack that lands or is guarded is joined by a ray from them, and her Orb Burst fires them all.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (45% guard meter)<small>Mid. Costs 45% of the guard meter, not MP. Armored from the first frame to the end of the blow (only a low stops it: it takes the damage of anything else and runs on; throws and parries do not work on it either; a jump avoids it; Lv2 / Lv3 supers still hit); it hits on about frame 15–17 from any range up to ~280 px, launches (100 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be used out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
@@ -3613,7 +3613,7 @@ const HEIGHTS = {
     'Crystal Shard': 'low', // → → + U
     'Levitate': 'low', // → → ↓ + J
     'Spirit Fist Burst': 'high', // → → ↓ + K
-    'Air Glyph Drop': 'high', // jump, J
+    'Air Glyph Drop': 'mid', /* (1.8.4: the circle opens at the feet: it meets a crouching body too) */ // jump, J
     'Psy Meteor': 'low', // jump, ↓ + K
     'Crystal Dive': 'low', // jump, ↓ + U
     'Trinity Burst': 'high', // K (in a juggle)
@@ -7421,14 +7421,15 @@ function lyraParts(f, mv, o) {
   if (mv.groundBurst) { const gx = f.x + d * mv.groundBurst * s; const k = mv.lnBig || 1; out.push({ x0: gx - 36 * k, x1: gx + 36 * k, y0: mv.groundHigh ? 100 * s : 0, y1: mv.groundHigh ? 240 * s : 200 }); }
   if (mv.shardsTo && o) { const k = (f.mf - mv.startup + 3) / 9; for (let i = 0; i < 3; i++) { const t = clamp(k * 2.2 - i * 0.15, 0, 1), x = lerp(f.x + d * 30, o.x, t), y = lerp(f.y + 100, o.y + 70, t) - (i - 1) * 12; out.push(box(x, y, 14, 9)); } } // (the three shards, where Shard Barrage draws them)
   if (mv.orbitRunes) for (let i = 0; i < 4; i++) { const an = f.mf * 0.4 + i * Math.PI / 2, r = 40 + f.mf * 3; out.push(box(f.x + Math.cos(an) * r, f.y + 90 - Math.sin(an) * r * 0.5, 14, 14)); } // (Orbit Burst's four runes, as drawn)
-  if (LY_BOX !== 1) for (const b of out) { // 1.7.14 (owner: every Lyra hit box 60% smaller, range kept): the far edge stays where it was (owner: keep the farthest hit), the box shrinks toward her; ground boxes keep their floor, the others shrink around their middle
-    const w = (b.x1 - b.x0) * LY_BOX; if (mv.lyNear) { const m = (b.x0 + b.x1) / 2; b.x0 = m - w / 2; b.x1 = m + w / 2; } else if (d > 0) b.x0 = b.x1 - w; else b.x1 = b.x0 + w; // (U, J, ↓J: the box is the circle itself, centred on it)
-        const h = (b.y1 - b.y0) * LY_BOX; if (b.y0 > 0) { const m = (b.y0 + b.y1) / 2; b.y0 = m - h / 2; b.y1 = m + h / 2; } else b.y1 = h; }
+  const kB = FX_FIT ? LY_BOX_FX : LY_BOX; if (kB !== 1) for (const b of out) { // 1.7.14 (owner: every Lyra hit box 60% smaller, range kept): the far edge stays where it was (owner: keep the farthest hit), the box shrinks toward her; ground boxes keep their floor, the others shrink around their middle
+    const w = (b.x1 - b.x0) * kB; if (mv.lyNear) { const m = (b.x0 + b.x1) / 2; b.x0 = m - w / 2; b.x1 = m + w / 2; } else if (d > 0) b.x0 = b.x1 - w; else b.x1 = b.x0 + w; // (U, J, ↓J: the box is the circle itself, centred on it)
+        const h = (b.y1 - b.y0) * kB; if (b.y0 > 0) { const m = (b.y0 + b.y1) / 2; b.y0 = m - h / 2; b.y1 = m + h / 2; } else b.y1 = h; }
   if (mv.giantFist && mv.gfSweep && mv.gfPrevGx != null && out.length) { const g = out[mv.psyFist ? 1 : 0], p = at(mv.gfPrevGx, mv.giantFist[1])[0]; if (g) out.push({ x0: Math.min(p, g.x0), x1: Math.max(p, g.x1), y0: g.y0, y1: g.y1 }); } // (1.7.19: Spirit Fist from up close: the stretch the fist flew through since the last frame hits too)
   for (const b of out) { if (b.x1 > WALL_R) { const dx = b.x1 - WALL_R; b.x0 -= dx; b.x1 = WALL_R; } if (b.x0 < WALL_L) { const dx = WALL_L - b.x0; b.x1 += dx; b.x0 = WALL_L; } } // (a spell cast at someone against the wall stays inside the stage: its box is pushed back in, still on them)
   return out.length ? out : null;
 }
 const lyWallX = x => Math.max(WALL_L, Math.min(WALL_R, x)); // (1.7.14, owner: Lyra's magic never goes past the stage wall)
+const LY_BOX_FX = 0.9; // (1.8.4: her circles, floor signs and columns hit almost to the drawn edge)
 const LY_BOX = 0.6; // Lyra's hit boxes are 60% of the drawn size (1.8.4, owner: bigger; was 0.52); the circles are drawn full size
 // Aldric's greatsword: the angle it's held at — along his forearm, raised at the wrist (or whirling). drawGreatsword and the hitbox both read this.
 function swordDir(J, wrist, spinAngle) {
@@ -8430,7 +8431,7 @@ function spawnCrush(f, o, juggle) { // a giant fist forms above them, then comes
   projs.push({ id: ++serial, type: 'crush', owner: f, x, tx, y, vx: 0, vy: 0, r: 34, t: 0, hold: juggle ? 4 : LY_CRUSH_HOLD, /* (on its own: it hangs a moment, then drops; 1.7.16: short enough that it lands on the move's own start-up frame) */ juggle, life: 60, dir: f.facing, trail: [],
     dmg: juggle ? 36 : 50, stun: 20, bstun: 14, push: 2, hitstop: 11, chip: true });
 }
-const LY_LIFT_X = 160, LY_LIFT_HW = 100; // Psychic Lift (1.7.19, owner): close, same reach as U and J: the column fills 60..260 px in front of her (centre 160, half width 100), fixed, and launches
+const LY_LIFT_X = 160, LY_LIFT_HW = 100, LY_LIFT_H = 140; // Psychic Lift (1.7.19, owner): close, same reach as U and J: the column fills 60..260 px in front of her (centre 160, half width 100), fixed, and launches
 function spawnLift(f, o, juggle) { // a glowing ring on the floor (or around them), then a column that lifts them
   const x = juggle ? rlX(f, o, RL_SUPER) : (typeof lyHome === 'function' && lyHome(f, o)) ? o.x : clamp(f.x + f.facing * LY_LIFT_X, WALL_L, WALL_R); // (power-up: the column rises under them) // (no homing: out of a juggle the column rises at a fixed spot in front of her)
   projs.push({ id: ++serial, type: 'lift', owner: f, home: typeof lyHome === 'function' && lyHome(f, o), x, hw: juggle ? 0 : LY_LIFT_HW, y: 0, vx: 0, vy: 0, r: 40, t: 0, erupt: juggle ? 3 : 16, juggle, life: juggle ? 16 : 26, done: false, dir: f.facing });
@@ -9844,8 +9845,8 @@ function updateProjs() {
       p.life--;
       if (p.life <= 0) { p.dead = true; continue; }
       if (p.t >= p.erupt && !p.done) {
-        const tgt = other(p.owner), hu = hurtbox(tgt, true), hb = p.hw ? { x0: p.x - p.hw, x1: p.x + p.hw, y0: 0, y1: 330 } : { x0: p.x - 42 * LY_BOX, x1: p.x + 42 * LY_BOX, y0: 0, y1: 330 }; // (Lyra's hit boxes are LY_BOX of what is drawn)
-        if (hu && overlap(hb, hu) && (p.home || !jumpedOver(tgt))) { // (power-up homing: the column follows a jumper up; jump clear of the ring and the column misses)
+        const tgt = other(p.owner), hu = hurtbox(tgt, true), hb = p.hw ? { x0: p.x - p.hw, x1: p.x + p.hw, y0: 0, y1: FX_FIT && !p.home ? LY_LIFT_H : 330 } : { x0: p.x - 42 * LY_BOX, x1: p.x + 42 * LY_BOX, y0: 0, y1: 330 }; // (Lyra's hit boxes are LY_BOX of what is drawn)
+        if (hu && overlap(hb, hu) && (p.home || FX_FIT && p.hw || !jumpedOver(tgt))) { // (power-up homing: the column follows a jumper up; jump clear of the ring and the column misses)
           p.done = true;
           const h = p.juggle ? { dmg: 30, stun: 18, bstun: 10, push: 0.4, jugVy: 10.5, fixedLift: true, type: 'mid', chip: true, hitstop: 8, proj: true, str: 1, gdrain: 6, juggle: true, label: 'Levitate' }
             : { dmg: 46, stun: 20, bstun: 12, push: 1, type: 'mid', chip: true, hitstop: 9, proj: true, str: 1, gdrain: 10, label: 'Psychic Lift', launch: true, launchVy: 13 }; // (1.7.19, owner: it launches, so she can juggle; it was a plain hit)
@@ -11557,9 +11558,10 @@ function drawHeavyFX(f) {
     const gx = lyWallX(f.x + f.facing * mv.groundBurst * s), gy = GROUND - 2, K = mv.lnBig || 1, k = Math.min(1, t / 3) * K, hh = 220 * k / K;
     ctx.strokeStyle = `rgba(${FC},${0.95 * fade})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(gx, gy, 56 * k, 13 * k, 0, 0, Math.PI * 2); ctx.stroke();
     const g = ctx.createLinearGradient(gx - 40 * K, 0, gx + 40 * K, 0); g.addColorStop(0, 'rgba(200,170,255,0)'); g.addColorStop(0.5, `rgba(245,235,255,${0.8 * fade})`); g.addColorStop(1, 'rgba(200,170,255,0)');
-    ctx.fillStyle = g; ctx.fillRect(gx - 40 * K, gy - hh, 80 * K, hh);
+    const b0 = FX_FIT && mv.groundHigh ? Math.min(hh, 112 * s) : 0; if (b0) { ctx.save(); ctx.globalAlpha *= 0.18; ctx.fillStyle = g; ctx.fillRect(gx - 40 * K, gy - b0, 80 * K, b0); ctx.restore(); ctx.beginPath(); ctx.ellipse(gx, gy - b0, 46 * k, 10 * k, 0, 0, Math.PI * 2); ctx.stroke(); } /* (it bursts at head height: a crouch is under it) */
+    ctx.fillStyle = g; ctx.fillRect(gx - 40 * K, gy - hh, 80 * K, hh - b0);
     ctx.fillStyle = `rgba(230,215,255,${0.9 * fade})`;
-    for (let i = 0; i < 5; i++) { const sx = gx + (i - 2) * 16, sy = gy - hh * (0.3 + 0.14 * i); ctx.beginPath(); ctx.moveTo(sx, sy - 12); ctx.lineTo(sx + 5, sy); ctx.lineTo(sx, sy + 12); ctx.lineTo(sx - 5, sy); ctx.closePath(); ctx.fill(); }
+    for (let i = 0; i < 5; i++) { const sx = gx + (i - 2) * 16, sy = gy - (b0 ? b0 + (hh - b0) * (0.15 + 0.17 * i) : hh * (0.3 + 0.14 * i)); ctx.beginPath(); ctx.moveTo(sx, sy - 12); ctx.lineTo(sx + 5, sy); ctx.lineTo(sx, sy + 12); ctx.lineTo(sx - 5, sy); ctx.closePath(); ctx.fill(); }
   }
   if (mv.floorGlyph) { // a rune circle flares on the floor under their feet, with light bursting up out of it
     const gx = lyWallX(f.x + f.facing * mv.floorGlyph * s), gy = GROUND - 2, k = Math.min(1, t / 3) * (mv.lnBig || 1), spin = globalT * 0.08;
@@ -13300,7 +13302,7 @@ function drawProjBase(p) {
     const hw = p.hw || 0; ctx.beginPath(); ctx.ellipse(p.x, base, hw || 44, 10, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.setLineDash([6, 6]); ctx.lineDashOffset = -globalT * 2; ctx.beginPath(); ctx.ellipse(p.x, base, hw ? hw * 0.7 : 30, 7, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
     if (p.t >= p.erupt) {
-      const e = Math.min(1, (p.t - p.erupt) / 4), fade = Math.min(1, p.life / 8), hh = 330 * e;
+      const e = Math.min(1, (p.t - p.erupt) / 4), fade = Math.min(1, p.life / 8), hh = (FX_FIT && !p.juggle && !p.home ? LY_LIFT_H : 330) * e;
       const cw = p.hw || 34, g = ctx.createLinearGradient(p.x - cw, 0, p.x + cw, 0); g.addColorStop(0, 'rgba(255,120,230,0)'); g.addColorStop(0.5, `rgba(255,225,250,${0.75 * fade})`); g.addColorStop(1, 'rgba(255,120,230,0)');
       ctx.fillStyle = g; ctx.fillRect(p.x - cw, base - hh, cw * 2, hh);
     }
@@ -13405,7 +13407,7 @@ function drawParts() {
     }
     if (p.type === 'wcol') { // a column of water (or fire) bursting up out of the floor
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      const h = 260 * Math.min(1, (p.max - p.life) / 5 + 0.2), w = p.w * (0.6 + 0.4 * a), g = ctx.createLinearGradient(p.x - w, 0, p.x + w, 0);
+      const h = (FX_FIT && p.h || 260) * Math.min(1, (p.max - p.life) / 5 + 0.2), w = p.w * (0.6 + 0.4 * a), g = ctx.createLinearGradient(p.x - w, 0, p.x + w, 0);
       g.addColorStop(0, `rgba(${p.col},0)`); g.addColorStop(0.5, `rgba(${p.col},${0.85 * a})`); g.addColorStop(1, `rgba(${p.col},0)`);
       ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(p.x - w, GROUND);
       for (let k = 0; k <= 8; k++) ctx.lineTo(p.x - w + (2 * w) * k / 8, GROUND - h - Math.sin(globalT * 0.5 + k) * 10 - (k % 2) * 12);
@@ -20429,10 +20431,10 @@ function drawZodArt(z, sc, al, glow) { // at the origin, already translated (and
   if (!ZOD_ART[z] || al <= 0.01) return; const c = zodSprite(z), ga = ctx.globalAlpha; ctx.globalAlpha = ga * Math.min(1, al);
   ctx.drawImage(c, -ZS_W / 2 * sc, -ZS_H / 2 * sc, ZS_W * sc, ZS_H * sc); ctx.globalAlpha = ga; }
 const ZOD_MARK_T = 20; // how long an animal stays out after a hit (frames)
-function drawZodMotif(z, x, y, t, dir) { // the animal leaps out of the hit area towards the opponent, then fades
+function drawZodMotif(z, x, y, t, dir, still) { if (still) x -= (dir || 1) * 58; /* (1.8.4: the animal of a swing stays beside him; only the one of a HIT leaps at the opponent) */ // the animal leaps out of the hit area towards the opponent, then fades
   if (!ZOD[z] || t < 0 || t >= ZOD_MARK_T) return; const u = t / ZOD_MARK_T, grow = 1 - Math.pow(1 - Math.min(1, t / 5), 3);
   const al = t < 13 ? 1 : 1 - (t - 13) / (ZOD_MARK_T - 13);
-  ctx.save(); ctx.translate(x + (dir || 1) * (u * 40 - 6), y - 6 - Math.sin(u * Math.PI) * 14); ctx.scale(dir || 1, 1);
+  ctx.save(); ctx.translate(x + (dir || 1) * (still ? 0 : u * 40 - 6), y - 6 - Math.sin(u * Math.PI) * 14); ctx.scale(dir || 1, 1);
   if (t < 6) { ctx.strokeStyle = `rgba(${ZOD[z].rgb},${1 - t / 6})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(-10, 0, 14 + t * 9, 0, Math.PI * 2); ctx.stroke(); } // a burst where it comes out
   drawZodArt(z, 0.55 + 0.6 * grow, al); ctx.restore(); }
 // the rabbit he becomes for Rabbit Back-flip Kick's leap (the page's drawBeast)
@@ -20495,9 +20497,9 @@ function drawRabbit(x, y, k, t, d, fg, eye) {
     if (isKuro(f)) {
       const zn = mv && kuroZNow(f);
       if (zn) f.kLastZ = { z: zn.z, t: game.frame }; // (a technique's shot or clone hits later: it keeps the animal)
-      if (zn && mv && !mv.hitbox && f.mf === mv.startup + 1) { (f.kMot = (f.kMot || []).filter(m => game.frame - m.t0 < ZOD_MARK_T)).push({ z: zn.z, x: f.x + f.facing * 64, y: GROUND - f.y - 90, t0: game.frame, dir: f.facing }); } // (no hit area of his own: the mark comes out as it's thrown)
+      if (zn && mv && !mv.hitbox && f.mf === mv.startup + 1) { (f.kMot = (f.kMot || []).filter(m => game.frame - m.t0 < ZOD_MARK_T)).push({ z: zn.z, x: f.x + f.facing * 64, y: GROUND - f.y - 90, t0: game.frame, dir: f.facing, still: FX_FIT }); } // (no hit area of his own: the mark comes out as it's thrown)
       if (zn && kuroActive(f, mv)) { const key = (mv.id || mv.label) + '#' + zn.i + '#' + f.serial;
-        if (f.kZKey !== key) { f.kZKey = key; const b = boxOf(f, mv.hitbox); (f.kMot = (f.kMot || []).filter(m => game.frame - m.t0 < ZOD_MARK_T)).push({ z: zn.z, x: (b.x0 + b.x1) / 2, y: GROUND - (b.y0 + b.y1) / 2, t0: game.frame, dir: f.facing });
+        if (f.kZKey !== key) { f.kZKey = key; const b = boxOf(f, mv.hitbox); (f.kMot = (f.kMot || []).filter(m => game.frame - m.t0 < ZOD_MARK_T)).push({ z: zn.z, x: (b.x0 + b.x1) / 2, y: GROUND - (b.y0 + b.y1) / 2, t0: game.frame, dir: f.facing, still: FX_FIT });
           if (false && zn.n > 1) f.kBan = { z: zn.z, label: zn.label, t0: game.frame }; } } // (no per-hit name banner during his supers: on request)
       const rab = mv && mv.id === 'vanishDrop' && f.mf >= 21 && f.mf < 36; // (Rabbit Back-flip Kick: a rabbit through the leap, Kuro again for the drop kick)
       if (rab !== !!f.kRabbit) { puff(f.x, f.y + 40); f.kRabbit = rab; }
@@ -20559,7 +20561,7 @@ const SPEC_GLOW = {}; const glowTint = rgb => SPEC_GLOW[rgb] || (SPEC_GLOW[rgb] 
     for (const [dx, dy] of [[-3, 0], [3, 0], [0, -3], [0, 3]]) drawBody(f.key, f.pose, X + dx, Y + dy, f.facing, f.hipUp, { scale: s, tint: T, alpha: 0.28 * glow });
     const g = ctx.createRadialGradient(X, Y - 70 * s, 10, X, Y - 70 * s, 110 * s); g.addColorStop(0, `rgba(${rgb},${0.28 * glow})`); g.addColorStop(1, `rgba(${rgb},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y - 70 * s, 110 * s, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
   const r = base.apply(this, arguments);
-  if (f.kMot) for (const m of f.kMot) drawZodMotif(m.z, m.x, m.y, game.frame - m.t0, m.dir);
+  if (f.kMot) for (const m of f.kMot) drawZodMotif(m.z, m.x, m.y, game.frame - m.t0, m.dir, m.still);
   return r;
 }; }
 // the banner: a multi-hit move or super names each hit (in the animal's colour)
@@ -21152,7 +21154,7 @@ CHARS.psychic.chainRec = new Set(['y2', 'y3', 'y4', 'yl2']); CHARS.gunman.chainR
 // her juggle attacks (mv.jug) are the other way round: they hit only someone in the air, never one on the ground. And she has no jump attacks of her own — only her two air techniques.
 { const base = update; update = function (f, o, inp) { if (f && f.key === 'psychic' && isSpec(f) && f.state === 'jump' && inp && inp.btn && !inp.ff && !inp.bb && !inp.sup && !inp.grab) arguments[2] = inp = { ...inp, btn: null }; return base.apply(this, arguments); }; }
 { const base = applyHit; applyHit = function (a, d, h) { const mv = a && a.key === 'psychic' && isSpec(a) && a.state === 'attack' && a.move;
-  if (mv && mv.normal && !mv.air && d && !(h && h.grab) && !(typeof lyHome === 'function' && lyHome(a, d))) { const airborne = d.y > 25 || (d.state === 'knock' && d.y > 0); if (mv.jug ? !airborne : (airborne && (d.state === 'knock' || !mv.lyFix))) return null; } // (her ground normals U, J, I, K now also catch someone in the air who is not juggled — a jump attack, a dive: they are her anti-airs)
+  if (mv && mv.normal && !mv.air && d && !(h && h.grab) && !(typeof lyHome === 'function' && lyHome(a, d))) { const airborne = d.y > 25 || (d.state === 'knock' && d.y > 0); if (mv.jug ? !airborne : (airborne && (d.state === 'knock' || !mv.lyFix && !(FX_FIT && mv.label === 'Ground Burst')))) return null; } // (her ground normals U, J, I, K now also catch someone in the air who is not juggled — a jump attack, a dive: they are her anti-airs)
   return base.apply(this, arguments); }; }
 
 </script>
@@ -21537,13 +21539,13 @@ const alDome = f => { const mv = f.move, last = mv.startup + mv.active, k = Math
   if (id === 'alCrouchSlash') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); trail(f2, 3); if (mf === S0 - 1) { sfx('slash'); parts.push({ type: 'slashx', x: f2.x + f2.facing * 110, y: GROUND - 26, r: 44, life: 12, max: 12, col: '190,225,255', rot: Math.PI / 4 }); dustAt(f2.x + f2.facing * 60, true); } };
   if (id === 'alLeap') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === 3) { sfx('rise'); dustAt(f2.x, true); }
     if (mf === S0 - 1) { for (const dx of [-90, -40, 40, 90]) parts.push({ type: 'ring', x: f2.x + dx, y: GROUND - 10, r: 6, vr: 6, life: 14, max: 14, col: '190,225,255' }); parts.push({ type: 'lbeam', x: f2.x + f2.facing * 30, w: 30, life: 10, max: 10 }); dustAt(f2.x, true); game.shake = Math.max(game.shake, 9); sfx('hitH'); } };
-  if (id === 'alSmite' || id === 'alShieldDrop') { mv.wrist = id === 'alSmite' ? 0 : 0.25; mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === S0 - 1) { game.shake = Math.max(game.shake, 6); sfx('hitH'); parts.push({ type: 'lbeam', x: o2.x, w: 24, life: 12, max: 12 }); alHoly(o2.x, GROUND - o2.y - 30); } }; }
+  if (id === 'alSmite' || id === 'alShieldDrop') { mv.wrist = id === 'alSmite' ? 0 : 0.25; mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === S0 - 1) { game.shake = Math.max(game.shake, 6); sfx('hitH'); const q = fxOn(f2, o2); parts.push({ type: 'lbeam', x: q.x, w: 24, life: 12, max: 12 }); alHoly(q.x, GROUND - q.y - 30); } }; }
   if (id === 'alTackle') { // the shield charge: low behind the shield, afterimages down the charge (the shared look does the rest)
     mv.wrist = 0; mv.poseFn = (f2, mf) => { if (mf < S0 - 7) return mf <= 5 ? lerpPose(f2.prevPose || POSES.alTkSet, POSES.alTkSet, ease(mf / 5)) : lerpPose(POSES.alTkSet, POSES.alTk, ease(clamp((mf - 5) / Math.max(1, S0 - 12), 0, 1))); return pf(f2, mf); }; }
   if (id === 'alOath') { mv.wrist = 0.25; mv.staffExt = 0;
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); let k = -1; for (let i = 0; i < H.length; i++) if (mf === H[i].su - 1) k = i;
       if (mf < 12 && mf % 3 === 0) parts.push({ type: 'aura', x: f2.x + rnd(-24, 24), y: GROUND - rnd(20, 160), vx: 0, vy: -1.5, life: 14, max: 14, r: 3, col: '255,240,190' });
-      if (k >= 0) { const last = k === H.length - 1, x = o2.x, y = GROUND - o2.y - 80; parts.push({ type: 'slashx', x, y, r: last ? 56 : 34, life: 12, max: 12, col: '190,225,255', rot: last ? 0 : (k % 2 ? -1 : 1) * Math.PI / 4 }); if (last) parts.push({ type: 'slashx', x, y, r: 56, life: 14, max: 14, col: '190,225,255', rot: Math.PI / 2 }); sfx(last ? 'hitH' : 'slash'); game.shake = Math.max(game.shake, last ? 8 : 2); } }; }
+      if (k >= 0) { const q = fxOn(f2, o2), last = k === H.length - 1, x = q.x, y = GROUND - q.y - 80; parts.push({ type: 'slashx', x, y, r: last ? 56 : 34, life: 12, max: 12, col: '190,225,255', rot: last ? 0 : (k % 2 ? -1 : 1) * Math.PI / 4 }); if (last) parts.push({ type: 'slashx', x, y, r: 56, life: 14, max: 14, col: '190,225,255', rot: Math.PI / 2 }); sfx(last ? 'hitH' : 'slash'); game.shake = Math.max(game.shake, last ? 8 : 2); } }; }
   if (id === 'alSanctuary') { Object.assign(mv, { wings: true, bpush: 0.4, guardPush: 0.4, push: 0.05 }); mv.poseFn = (f2, mf) => mf <= 14 ? lerpPose(f2.prevPose || POSES.alSancW, POSES.alSancW, ease(clamp(mf / 5, 0, 1))) : mf <= S0 - 1 ? lerpPose(POSES.alSancW, POSES.alSanc, ease(clamp((mf - 14) / Math.max(1, S0 - 15), 0, 1))) : POSES.alSanc;
     mv.drawFX = (f2) => { if (f2.mf > 10) alDome(f2); };
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); f2.vx = 0; if (mf === 3) sfx('charge');
@@ -22004,7 +22006,7 @@ function jeTracers(f, o, mv) { // a tracer from his gun to them, at every hit of
   if (id === 'jeTackle') { mv.label = 'Pistol-Whip Charge'; mv.onFrame0 = mv.onFrame; }
   if (id === 'jeBarrage' || id === 'jeNoon') { const noon = id === 'jeNoon', of = mv.onFrame, H = mv.kHits; mv.label = noon ? 'High Noon' : 'Bullet Hail';
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); let k = -1; for (let i = 0; i < H.length; i++) if (mf >= H[i].su - 1 && mf <= H[i].su - 2 + H[i].act) k = i;
-      if (k >= 0 && mf === H[k].su - 1) { const last = k === H.length - 1; sfx(last ? 'hitH' : 'shot'); game.shake = Math.max(game.shake, last ? 10 : 2); for (let i = 0; i < (last ? 12 : 4); i++) parts.push({ type: 'spark', x: o2.x + rnd(-20, 20), y: GROUND - o2.y - 80, vx: rnd(-4, 4), vy: -rnd(2, last ? 9 : 5), life: 14, max: 14, col: '255,220,140' }); if (noon) dustAt(o2.x, last); }
+      if (k >= 0 && mf === H[k].su - 1) { const last = k === H.length - 1; sfx(last ? 'hitH' : 'shot'); game.shake = Math.max(game.shake, last ? 10 : 2); const q = fxOn(f2, o2); for (let i = 0; i < (last ? 12 : 4); i++) parts.push({ type: 'spark', x: q.x + rnd(-20, 20), y: GROUND - q.y - 80, vx: rnd(-4, 4), vy: -rnd(2, last ? 9 : 5), life: 14, max: 14, col: '255,220,140' }); if (noon) dustAt(q.x, last); }
       if (mf < 14 && mf % 3 === 0) parts.push({ type: 'aura', x: f2.x + rnd(-24, 24), y: GROUND - f2.y - rnd(20, 130), vx: 0, vy: -1.2, life: 16, max: 16, r: 4, col: '255,210,120' }); };
     mv.drawFX = (f2, o2) => jeTracers(f2, o2, mv); }
   if (id === 'jeRain' || id === 'jeRicoDive') { const rain = id === 'jeRain', of = mv.onFrame, H0 = mv.kHits[0]; mv.hitbox = null; mv.noGuardLag = true;
@@ -22266,6 +22268,7 @@ Object.assign(CHARS.kappa, { dmgMul: 1, pDmg: 1, kDmg: 1, jugDmg: 1, jugHitMul: 
 Object.assign(CHARS.kappa, { chipFn: specChip, dmgFn: specDmg });
 SPEC.kappa = { key: 'kappa', cfg: {}, KN: {}, KA: {}, HT: {}, sup: { 2: 'kpRapids', 3: 'kpGreatFlood' }, airTech: { ffhp: 'kpClawPlunge', bbhk: 'kpShellDrop' }, ids: new Set(), trie: {}, tackle: 'kpTackle' };
 CHARS.kappa.sup = 'kpTackle'; // (as the others: the one-bar slot holds the tackle)
+const KP_GEYSER_H = 105; // (1.8.4: the water is drawn as high as it hits; it used to stand 260 px tall and pass through jumpers)
 CHARS.kappa.sp = { fP: 'kpFrenzyRush', fPH: 'kpWaterCannon', fK: 'kpBellySlide', fKH: 'kpPounceLeap', bP: 'kpShellParry', bPH: 'kpShellSpinDash', bK: 'kpShell', bKH: 'kpGeyserRise' };
 CHARS.kappa.spBF = { lp: 'kpDishThrow', hp: 'kpBubble' };
 SPEC_CFG.kappa = { idle: 'kIdle', crouch: 'kCrouch', aura: '120,215,235', power: ['HIGH TIDE', '満ち潮'] };
@@ -22339,7 +22342,7 @@ function kpStrikeFx(f, mv, kind) { // where the blow is: the middle of its box
   else if (kind === 'clawX') { clawSwipe(f, [Math.min(hb[1], 130) * 0.8, f.y + 100, 0.9, 58]); clawSwipe(f, [Math.min(hb[1], 130) * 0.8, f.y + 90, -0.9, 58]); kpWater(x, y, 5); game.shake = Math.max(game.shake, 2); }
   else if (kind === 'peck') { kpRing(x, y); kpWater(x, y, 4, '255,225,140'); sfx('block'); }
   else if (kind === 'splashLow') { kpRing(x, GROUND - 10, 8); kpWater(x, GROUND - 10, 6); dustAt(f.x + d * 50, false); sfx('land'); }
-  else if (kind === 'geyserSmall') { parts.push({ type: 'wcol', x: f.x + d * Math.min(hb[1], 110) * 0.8, w: 30, life: 16, max: 16, col: '150,215,255' }); kpWater(x, y, 5); sfx('flame'); game.shake = Math.max(game.shake, 2); }
+  else if (kind === 'geyserSmall') { parts.push({ type: 'wcol', x: f.x + d * Math.min(hb[1], 110) * 0.8, w: 30, h: hb[3], life: 16, max: 16, col: '150,215,255' }); kpWater(x, y, 5); sfx('flame'); game.shake = Math.max(game.shake, 2); }
   else if (kind === 'shell') { kpRing(x, y, 10, '180,235,255'); kpWater(x, y, 6); dustAt(f.x + d * 40, true); sfx('hitH'); game.shake = Math.max(game.shake, 3); }
   else if (kind === 'whirl') { for (let k = 0; k < 2; k++) parts.push({ type: 'ering', x: f.x, y: GROUND - f.y - 60 - k * 20, r: 20, vr: 9, life: 16, max: 16, col: '170,225,255' }); kpWater(f.x, GROUND - 70, 6); sfx('flame'); game.shake = Math.max(game.shake, 3); }
 }
@@ -22525,18 +22528,18 @@ const kpFloodFx = f => { const mv = f.move, last = mv.startup + mv.active, k = c
       if (mf === 6) { f2.kpGx = clamp(o2.x, f2.x - 430, f2.x + 430); parts.push({ type: 'ring', x: f2.kpGx, y: GROUND - 4, r: 34, vr: -1.4, life: 14, max: 14, col: '150,215,255' }); sfx('charge'); } // (the spot is marked where they stand: step out of it)
       if (f2.kpGx == null) return;
       if (mv.hitbox) { const dx = (f2.kpGx - f2.x) * dir, hb = mv.hitbox.slice(); hb[0] = dx - 30; hb[1] = dx + 30; mv.hitbox = hb; }
-      if (mf === S0 - 1) { parts.push({ type: 'wcol', x: f2.kpGx, w: 46, life: 24, max: 24, col: '150,215,255' }); kpWater(f2.kpGx, GROUND - 100, 10); sfx('flame'); game.shake = Math.max(game.shake, 5); } }; }
+      if (mf === S0 - 1) { parts.push({ type: 'wcol', x: f2.kpGx, w: 46, h: KP_GEYSER_H, life: 24, max: 24, col: '150,215,255' }); kpWater(f2.kpGx, GROUND - 60, 10); sfx('flame'); game.shake = Math.max(game.shake, 5); } }; }
   if (id === 'kpShellDrop') { mv.kRot = (f2, mf) => mf < S0 + 2 ? -f2.facing * mf * 0.55 : 0; // (the shell spins as it drops, and sits still when it lands)
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf < S0 && mf % 2 === 0) parts.push({ type: 'ring', x: f2.x - f2.facing * 10, y: GROUND - f2.y - 36, r: 7, vr: 2.4, life: 9, max: 9, col: '150,215,255' });
       if (mf === S0 - 1) { const hb = mv.hitbox || [-10, 110, 0, 200], bx = f2.x + f2.facing * (hb[0] + hb[1]) / 2, by = GROUND - (hb[2] + hb[3]) / 2; /* (the effect is on the blow's own hit box — its middle, and the floor under it — not on them) */ game.shake = Math.max(game.shake, 5); sfx('hitH'); kpRing(bx, by, 14); kpRing(bx, by, 8); kpWater(bx, by, 8); kpRing(bx, GROUND - 6, 16); kpWater(bx, GROUND - 14, 5); } }; }
-  if (id === 'kpClawPlunge') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === S0 - 1) { game.shake = Math.max(game.shake, 6); sfx('hitH'); kpRing(o2.x, GROUND - o2.y - 30, 10); kpWater(o2.x, GROUND - o2.y - 40, 8); if (id === 'kpClawPlunge') { clawSwipe(f2, [0, 0, 0.9, 60, null, 'tgt'], o2); } } };
+  if (id === 'kpClawPlunge') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === S0 - 1) { game.shake = Math.max(game.shake, 6); sfx('hitH'); const q = fxOn(f2, o2); kpRing(q.x, GROUND - q.y - 30, 10); kpWater(q.x, GROUND - q.y - 40, 8); clawSwipe(f2, [0, 0, 0.9, 60, null, 'tgt'], q); } };
   if (id === 'kpShellBump' || id === 'kpWaterRiposte') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === S0 - 1) { sfx('hitH'); game.shake = Math.max(game.shake, 4); kpRing(o2.x, GROUND - o2.y - 60, 10, '180,235,255'); kpWater(o2.x, GROUND - o2.y - 60, 8); if (id === 'kpWaterRiposte') parts.push({ type: 'wcol', x: o2.x, w: 36, life: 18, max: 18, col: '150,215,255' }); else dustAt(o2.x - f2.facing * 20, true); } };
   if (id === 'kpTackle') { // the shell charge: rolled up tight, a spray behind him
     mv.poseFn = (f2, mf) => { if (mf < S0 - 7) return mf <= 5 ? lerpPose(f2.prevPose || POSES.kpTkSet, POSES.kpTkSet, ease(mf / 5)) : lerpPose(POSES.kpTkSet, POSES.kpTk, ease(clamp((mf - 5) / Math.max(1, S0 - 12), 0, 1))); return pf(f2, mf); };
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf % 2 === 0 && mf < S0) kpWater(f2.x - f2.facing * 24, GROUND - 14, 3); }; }
   if (id === 'kpRapids' || id === 'kpGreatFlood') { mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); let k = -1; for (let i = 0; i < H.length; i++) if (mf === H[i].su - 1) k = i;
       if (mf < 12 && mf % 3 === 0) kpWater(f2.x, GROUND - rnd(20, 120), 2);
-      if (k >= 0) { const last = k === H.length - 1, x = o2.x, y = GROUND - o2.y - 80; clawSwipe(f2, [0, 0, (k % 2 ? -1 : 1) * 0.9, last ? 80 : 56, null, 'tgt'], o2); kpWater(x, y, last ? 12 : 4); if (last) { for (let q = 0; q < 3; q++) parts.push({ type: 'ering', x, y: y + 10 - q * 16, r: 16, vr: 9, life: 18, max: 18, col: '170,225,255' }); } sfx(last ? 'hitH' : 'slash'); game.shake = Math.max(game.shake, last ? 8 : 2); } }; }
+      if (k >= 0) { const p = fxOn(f2, o2), last = k === H.length - 1, x = p.x, y = GROUND - p.y - 80; clawSwipe(f2, [0, 0, (k % 2 ? -1 : 1) * 0.9, last ? 80 : 56, null, 'tgt'], p); kpWater(x, y, last ? 12 : 4); if (last) { for (let q = 0; q < 3; q++) parts.push({ type: 'ering', x, y: y + 10 - q * 16, r: 16, vr: 9, life: 18, max: 18, col: '170,225,255' }); } sfx(last ? 'hitH' : 'slash'); game.shake = Math.max(game.shake, last ? 8 : 2); } }; }
   return mv; }; }
 JA_SUPER['RAPIDS RAKE'] = '急流の爪'; JA_SUPER['TORRENT FURY'] = '激流の乱舞'; JA_SUPER['HIGH TIDE'] = '満ち潮';
 
@@ -22941,14 +22944,14 @@ function taShotMove(id) { const e = TA_SHOT[id], card = id === 'taCard';
     if (mf === S0 - 1) { sfx('rise'); popText(f2.x, GROUND - 210, L('...JUST KIDDING!', '…なんてね！'), '255,200,120'); parts.push({ type: 'lbeam', x: f2.x + f2.facing * 60, w: 22, life: 10, max: 10 }); } };
   if (id === 'taApology' || id === 'taHaloSmite' || id === 'taTailTrip') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === 2) { popText(f2.x, GROUND - 190, id === 'taApology' ? L('...JUST KIDDING!', '…なんてね！') : id === 'taHaloSmite' ? L('BLESS YOU!', '成敗！') : L('GOTCHA!', 'ひっかかったな！'), id === 'taHaloSmite' ? '255,235,160' : id === 'taTailTrip' ? '255,110,80' : '255,200,120'); }
     if (mf === S0 - 1) { if (id === 'taHaloSmite') parts.push({ type: 'ring', x: f2.x + f2.facing * 100, y: GROUND - 110, r: 8, vr: 7, life: 14, max: 14, col: '255,225,130' }); else if (id === 'taTailTrip') { parts.push({ type: 'ering', x: f2.x + f2.facing * 90, y: GROUND - 6, r: 10, vr: 9, life: 14, max: 14, col: '255,100,50' }); dustAt(f2.x + f2.facing * 80, true); } else taPaper(f2.x + f2.facing * 60, GROUND - 120, 5); sfx(id === 'taTailTrip' ? 'hitH' : 'palm'); } };
-  if (id === 'taMeteor' || id === 'taDive') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === S0 - 1) { game.shake = Math.max(game.shake, 6); sfx('hitH'); taPaper(o2.x, GROUND - o2.y - 60, 8); parts.push({ type: 'ring', x: o2.x, y: GROUND - o2.y - 40, r: 8, vr: 7, life: 12, max: 12, col: '240,235,220' }); } };
+  if (id === 'taMeteor' || id === 'taDive') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === S0 - 1) { game.shake = Math.max(game.shake, 6); sfx('hitH'); const q = fxOn(f2, o2); taPaper(q.x, GROUND - q.y - 60, 8); parts.push({ type: 'ring', x: q.x, y: GROUND - q.y - 40, r: 8, vr: 7, life: 12, max: 12, col: '240,235,220' }); } };
   if (id === 'taTackle') { // the shoulder charge: low behind the shoulder, afterimages down the charge (the shared look does the rest)
     const pf = mv.poseFn; mv.poseFn = (f2, mf) => { if (mf < S0 - 7) return mf <= 5 ? lerpPose(f2.prevPose || POSES.taRamSet, POSES.taRamSet, ease(mf / 5)) : lerpPose(POSES.taRamSet, POSES.taRam, ease(clamp((mf - 5) / Math.max(1, S0 - 12), 0, 1))); return pf(f2, mf); };
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === 2) popText(f2.x, GROUND - 190, L('EXCUSE ME—!', 'すみません通ります！'), '255,210,120'); trail(f2, 3); }; }
   if (id === 'taPaper') { mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); let k = -1; for (let i = 0; i < H.length; i++) if (mf === H[i].su - 1) k = i;
       if (mf < 14 && mf % 3 === 0) taPaper(f2.x + f2.facing * rnd(0, 40), GROUND - 150 - rnd(0, 60), 2); // (the stack goes up)
       if (mf === 2) popText(f2.x, GROUND - 200, L('PAPERWORK!', '書類が山のように！'), '240,240,240');
-      if (k >= 0) { const last = k === H.length - 1, x = o2.x, y = GROUND - o2.y - 80; parts.push({ type: 'slashx', x, y, r: last ? 56 : 36, life: 12, max: 12, col: '245,245,250', rot: last ? 0 : (k % 2 ? -1 : 1) * Math.PI / 4 }); taPaper(x, y, last ? 14 : 5); if (last) { parts.push({ type: 'ering', x, y: GROUND - 6, r: 14, vr: 12, life: 18, max: 18, col: '240,235,220' }); dustAt(x, true); } sfx(last ? 'hitH' : 'slash'); game.shake = Math.max(game.shake, last ? 8 : 2); } }; }
+      if (k >= 0) { const q = fxOn(f2, o2), last = k === H.length - 1, x = q.x, y = GROUND - q.y - 80; parts.push({ type: 'slashx', x, y, r: last ? 56 : 36, life: 12, max: 12, col: '245,245,250', rot: last ? 0 : (k % 2 ? -1 : 1) * Math.PI / 4 }); taPaper(x, y, last ? 14 : 5); if (last) { parts.push({ type: 'ering', x, y: GROUND - 6, r: 14, vr: 12, life: 18, max: 18, col: '240,235,220' }); dustAt(x, true); } sfx(last ? 'hitH' : 'slash'); game.shake = Math.max(game.shake, last ? 8 : 2); } }; }
   if (id === 'taExpress') { Object.assign(mv, { longRange: true, wings: false, bpush: 0.4, guardPush: 0.4, push: 0.05 });
     mv.poseFn = (f2, mf) => mf <= 18 ? lerpPose(f2.prevPose || POSES.taTrainW, POSES.taTrainW, ease(clamp(mf / 6, 0, 1))) : mf <= S0 - 1 ? lerpPose(POSES.taTrainW, POSES.taTrain, ease(clamp((mf - 18) / Math.max(1, S0 - 19), 0, 1))) : POSES.taTrain;
     mv.drawFX = (f2, o2) => { if (f2.mf <= 44) possessFX(f2, 'devil'); taTrainFX(f2, o2, mv); }; // (the devil rises off his shoulder, grows behind him and steps into him, as the old Devil Possession did)
@@ -26386,7 +26389,7 @@ function nsKaguraFX(f) {
   const A = nfAct(f); if (!A) return;
   const cols = NS_FIRE(f), dir = f.facing, gy = GROUND, d = A.d, pw = f.kAwake > 0 ? 1.25 : 1, l = A.l;
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  if (l === 'Fifth Form: Fire Pillar') { const g = nfBump(d, 4, A.act + 2, 12), x = f.x + dir * 50; // a pillar of fire stands where the cut rose
+  if (l === 'Fifth Form: Fire Pillar') { const g = nfBump(d, 2, A.act, 6), x = f.x + dir * KG_PILLAR_X; // a pillar of fire stands where the cut rose
     if (g > 0.02) { for (let i = -2; i <= 2; i++) nsTongue(x + i * 9, gy, 26 - Math.abs(i) * 4, (235 - Math.abs(i) * 46) * g * pw, cols, g, i + 3);
       ctx.strokeStyle = `rgba(${cols[1]},${0.6 * g})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(x, gy - 2, 34 * g, 7, 0, 0, Math.PI * 2); ctx.stroke(); } }
   else if (l === 'Fourth Form: Creeping Fire' && f.kX0 != null) { const g = nfBump(d, 14, A.act + 8, 14), a = Math.min(f.kX0, f.x + dir * 40), b = Math.max(f.kX0, f.x + dir * 40), N = Math.max(1, Math.floor((b - a) / 15)); // the floor burns where the slide passed
@@ -26400,9 +26403,9 @@ function nsKaguraFX(f) {
     for (let i = 0; i < 4; i++) { const k = (globalT * 0.09 + i * 0.25) % 1; ctx.fillStyle = `rgba(${cols[1]},${0.8 * g * (1 - k)})`; ctx.beginPath(); ctx.ellipse(x - dir * i * 15 - dir * k * 26, y - 20 - i * 13 + k * 30, 3, 6.5 - k * 3, 0, 0, Math.PI * 2); ctx.fill(); } }
   const LN = NS_LANTERN[f.move.id]; // the supers: every blow hangs a lantern round them; the last blow bursts them all into flower
   if (LN && A.n > 1) { const o = other(f), per = LN[0], total = per * (A.n - 1), last = l === LN[1], lit = last ? total : Math.min(total, (A.i + (d >= 0 ? 1 : 0)) * per), burst = last && d >= 0 ? clamp(d / 16, 0, 1) : 0;
-    const cx = o.x, cy = gy - o.y - 86, spin = globalT * 0.012;
-    if (!(last && burst >= 1)) for (let i = 0; i < lit; i++) { const an = -Math.PI / 2 + i * Math.PI * 2 / total + spin, rx = 104 + (last ? burst * 34 : 0), ry = 78 + (last ? burst * 26 : 0), bob = Math.sin(globalT * 0.11 + i) * 3; nsLantern(cx + Math.cos(an) * rx, cy + Math.sin(an) * ry + bob, cols, 1, burst); }
-    if (last && d >= 0 && d < 26) { const g = nfBump(d, 1, 8, 16); for (let i = -3; i <= 3; i++) nsTongue(cx + i * 13, gy, 30 - Math.abs(i) * 3, (300 - Math.abs(i) * 50) * g, cols, g, i + 4); } }
+    const R0 = fxRing(f, o), kr2 = R0 === o ? 1 : 0.6, cx = R0.x, cy = gy - R0.y - 86, spin = globalT * 0.012;
+    if (!(last && burst >= 1)) for (let i = 0; i < lit; i++) { const an = -Math.PI / 2 + i * Math.PI * 2 / total + spin, kr = kr2, rx = kr * (104 + (last ? burst * 34 : 0)), ry = kr * (78 + (last ? burst * 26 : 0)), bob = Math.sin(globalT * 0.11 + i) * 3; nsLantern(cx + Math.cos(an) * rx, cy + Math.sin(an) * ry + bob, cols, 1, burst); }
+    if (last && d >= 0 && d < 26) { const g = nfBump(d, 1, 8, 16); for (let i = -3; i <= 3; i++) nsTongue(cx + i * 13, gy, 30 - Math.abs(i) * 3, (300 - Math.abs(i) * 50) * (kr2 < 1 ? 0.5 : 1) * g, cols, g, i + 4); } }
   ctx.restore();
   // embers off the blade as it cuts; cinders rising from the mantle
   const S = KG_SW[l]; if (S && !S.sheath && d >= -3 && d <= 5 && globalT % 2 === 0 && !(game.lite || game.liteM)) parts.push({ type: 'aura', x: f.x + dir * vrnd(20, 78), y: gy - f.y - vrnd(40, 150), vx: dir * vrnd(-0.5, 2.2), vy: -vrnd(0.6, 2.4), life: 20, max: 20, r: vrnd(1.4, 2.8), col: Math.random() < 0.5 ? cols[1] : cols[0] });
@@ -26442,6 +26445,7 @@ if (typeof KG_SW !== 'undefined') KG_SW.Grab = { sheath: true };
    The blow's own box from its data stays as the height band — a high cut still passes over a crouching fighter, a low one still has to be guarded low — and the blade adds the reach.
    A blow always reaches a body it is touching. Supers, the grab and the tackle (the hilt, the scabbard) keep their own boxes. */
 const KG_BOX_BLADE = true; // (1.7.16, owner: the box follows the drawn blade wherever it goes; the height class is kept by hfClipAll and by the blade angles in KG_SW)
+const KG_PILLAR_X = 50, KG_PILLAR_W = 22, KG_PILLAR_H = 190; // (1.8.4: the pillar of the Fifth Form burns whoever stands in it; only the blade did)
 function kaguParts(a, mv) {
   if (!mv || !mv.hitbox || mv.super || mv.kGrab || mv.kTackle || mv.proj || typeof KG_SW === 'undefined') return null;
   const A = nfAct(a), S = A && KG_SW[A.l]; if (!S || S.sheath || S.hold != null) return null;
@@ -26455,6 +26459,7 @@ function kaguParts(a, mv) {
   if (S.th != null) blade(S.th, 1, 1); else { const n = Math.max(1, Math.ceil(Math.abs(S.a[1] - S.a[0]) / 12)); for (let i = 0; i <= n; i++) blade(S.a[0] + (S.a[1] - S.a[0]) * i / n, S.k == null ? 1 : S.k, i / n); }
   if (KG_BOX_BLADE && out.length > 2 && a.y <= 0) out.shift(); // (the page's rectangle goes once the blade itself is boxed: it stuck out where nothing is drawn)
   const far = out.reduce((m, b) => Math.max(m, d > 0 ? b.x1 - a.x : a.x - b.x0), 0), need = Math.max(typeof BODY_FIT !== 'undefined' ? BODY_FIT.floor : 82, typeof lbContact === 'function' ? lbContact(a) : 0);
+  if (A.l === 'Fifth Form: Fire Pillar' && a.y <= 0) out.push({ x0: a.x + d * KG_PILLAR_X - KG_PILLAR_W, x1: a.x + d * KG_PILLAR_X + KG_PILLAR_W, y0: 0, y1: KG_PILLAR_H });
   if (far < need) out.push(d > 0 ? { x0: a.x + far - 4, x1: a.x + need, y0: raw.y0, y1: raw.y1 } : { x0: a.x - need, x1: a.x - far + 4, y0: raw.y0, y1: raw.y1 }); // (touching distance)
   return out;
 }
@@ -30771,6 +30776,9 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'カウンターヒットの有利が、連続ヒットする技などで消えていたのを修正。',
       '当て身：背後に飛び越えてからの攻撃も返せるように。カッパの甲羅がダッシュ技とぶつかって消えていたのを修正。ライラの床の魔法陣にも有効。',
       'カグラ：刀のデザインを一新（刃の向き・反り・切っ先・刃文・つば・柄）。',
+      '全キャラ：届いていない技の光や炎が相手に重なって見えるのを修正。見た目と当たり判定がそろいました。',
+      'ライラ：魔法陣が見た目どおり当たるように。大地の噴出・念力浮上は、光の中にいる空中の相手にも当たります。',
+      'カグラ：立ち火柱は、炎の中にいる相手にも当たるように（しゃがみにも）。',
     ] },
   { v: '1.8.3', date: '2026-12-25', notes: [
       'カグラ・ミライ：CPUが使うコンボを大幅に追加。超必殺技で締めるコンボも使う。',
@@ -34889,7 +34897,7 @@ const aoRun = mv => mv && mv.kAirTech && mv.mlPlan && !mv.super && !mv.ut && !mv
    BIGGER: the circles are drawn and hit LN_BIG times larger (the box share of the drawing, LY_BOX in js/hits.js, went from 0.52 to 0.6).
    Loaded last. LN_ON = false to measure without it. */
 let LN_ON = true;
-const LN_SHORT = 219, LN_FAR = 438, LN_EDGE = 100, LN_EDGE_FAR = 200, LN_BIG = 1.3, LN_MIN = 60;
+const LN_SHORT = 219, LN_FAR = 438, LN_EDGE = 124, LN_EDGE_FAR = 200, LN_BIG = 1.3, LN_MIN = 60;
 const LN_SLOW_FROM = 300, LN_SLOW_PX = 15; // (a far cast takes longer: +1F per 15 px beyond 300 px, so +9F at 438)
 const LN_LOCK = 14; // (beyond 300 px the spot is fixed this many frames before the blow: a dash gets out of it, a walk does not)
 const LN_DMG = 0.8; // (I, K, ↓I, ↓K, → → + I: these numbers were high because the spells could not reach anyone close)
@@ -36277,6 +36285,34 @@ let CTR_F = null, CTR_J = null;
     ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(40,120,200,.95)'; ctx.lineWidth = 2.5; ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, q = i % 2 ? R * 0.17 : R; ctx.lineTo(Math.cos(a) * q, Math.sin(a) * q); } ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.restore();
     return r; }; }
 { const base = update; update = function (f) { const r = base.apply(this, arguments), S = ctrStance(f), m = f && f.move; if (S != null && !m.ctrRang && !(f.pre > 0) && f.mf > S) { m.ctrRang = true; sfx('sheath'); } return r; }; }
+
+</script>
+<script>
+'use strict';
+/* ================= the picture ends where the blow ends (1.8.4, owner) =================
+   Effects that were drawn ON the opponent although the move did not reach them (Aldric's light, Kagura's lanterns, the blasts of the Lv2 / Lv3 supers) or that stood
+   taller / wider than what hits (Lyra's circles and light, Kappa's water).
+   fxOn(f, o): who or where an effect is drawn: the opponent while the blow of this moment reaches them, otherwise a spot in front of the user inside the blow's own box.
+   FX_FIT = false: the old drawing. */
+let FX_FIT = true;
+const FX_NEAR = 4; // px of tolerance round the box
+function fxRow(mv, mf) { const H = mv && mv.kHits; if (!H) return null; let r = H[0]; for (const h of H) if (h.su - 1 <= mf + 1) r = h; return r; }
+function fxReaches(f, o, a) { const s = f.ch.scale, hu = hurtbox(o, true); if (!hu || !a) return !!hu;
+  const p = f.x + f.facing * a[0] * s, q = f.x + f.facing * a[1] * s, x0 = Math.min(p, q, f.x) - FX_NEAR, x1 = Math.max(p, q, f.x) + FX_NEAR, y0 = f.y + a[2] * s - FX_NEAR, y1 = f.y + a[3] * s + FX_NEAR;
+  return hu.x1 > x0 && hu.x0 < x1 && hu.y1 > y0 && hu.y0 < y1; }
+function fxOn(f, o) { const mv = f.move, a = mv && (mv.hitbox || (fxRow(mv, f.mf) || {}).a);
+  if (!FX_FIT || !a || f.hitConnected || caughtIn(o) || fxReaches(f, o, a)) return o;
+  const s = f.ch.scale, x = clamp(f.x + f.facing * Math.min(a[1] * 0.55, 150) * s, WALL_L, WALL_R), y = f.y > 0 ? Math.max(0, f.y + s * (a[2] + a[3]) / 2 - 80) : 0;
+  return { x, y, ch: o.ch, state: 'stand', facing: o.facing }; }
+// the lantern ring of Kagura's supers: round the opponent once a blow has met them (or can), else in front of him
+function fxRing(f, o) { const mv = f.move; if (!FX_FIT || f.hitConnected || caughtIn(o)) { if (mv) mv.fxHeld = true; return o; } if (mv.fxHeld) return o; const p = fxOn(f, o); return p; }
+// Lyra: → → + J is the plain Psychic Lift against someone who only jumps (Levitate, the juggle version, can only touch a juggled opponent: it drew its pillar through a jumper)
+{ const base = resolveSpecial; resolveSpecial = function (f, o, inp) { const r = base.apply(this, arguments);
+  return FX_FIT && f && f.key === 'psychic' && r === 'jLift' && o && !caughtIn(o) && !(inp && inp.down) ? 'psyLift' : r; }; }
+// Tetsu: once the hit window of a rush is closed (js/tetsu-cap.js) he stops there: he used to run on into them with a palm that could not hit
+{ const base = update; update = function (f, o) { const mv = FX_FIT && f && f.key === 'brawler' && f.state === 'attack' ? f.move : null, x = mv && mv.tcCut ? f.x : null, r = base.apply(this, arguments);
+  if (x != null && f.move === mv && f.state === 'attack' && (f.x - x) * f.facing > 0) { f.x = x; f.vx = 0; }
+  return r; }; }
 
 </script>
 <script>

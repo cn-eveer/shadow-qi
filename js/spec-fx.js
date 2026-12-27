@@ -88,10 +88,10 @@ function drawZodArt(z, sc, al, glow) { // at the origin, already translated (and
   if (!ZOD_ART[z] || al <= 0.01) return; const c = zodSprite(z), ga = ctx.globalAlpha; ctx.globalAlpha = ga * Math.min(1, al);
   ctx.drawImage(c, -ZS_W / 2 * sc, -ZS_H / 2 * sc, ZS_W * sc, ZS_H * sc); ctx.globalAlpha = ga; }
 const ZOD_MARK_T = 20; // how long an animal stays out after a hit (frames)
-function drawZodMotif(z, x, y, t, dir) { // the animal leaps out of the hit area towards the opponent, then fades
+function drawZodMotif(z, x, y, t, dir, still) { if (still) x -= (dir || 1) * 58; /* (1.8.4: the animal of a swing stays beside him; only the one of a HIT leaps at the opponent) */ // the animal leaps out of the hit area towards the opponent, then fades
   if (!ZOD[z] || t < 0 || t >= ZOD_MARK_T) return; const u = t / ZOD_MARK_T, grow = 1 - Math.pow(1 - Math.min(1, t / 5), 3);
   const al = t < 13 ? 1 : 1 - (t - 13) / (ZOD_MARK_T - 13);
-  ctx.save(); ctx.translate(x + (dir || 1) * (u * 40 - 6), y - 6 - Math.sin(u * Math.PI) * 14); ctx.scale(dir || 1, 1);
+  ctx.save(); ctx.translate(x + (dir || 1) * (still ? 0 : u * 40 - 6), y - 6 - Math.sin(u * Math.PI) * 14); ctx.scale(dir || 1, 1);
   if (t < 6) { ctx.strokeStyle = `rgba(${ZOD[z].rgb},${1 - t / 6})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(-10, 0, 14 + t * 9, 0, Math.PI * 2); ctx.stroke(); } // a burst where it comes out
   drawZodArt(z, 0.55 + 0.6 * grow, al); ctx.restore(); }
 // the rabbit he becomes for Rabbit Back-flip Kick's leap (the page's drawBeast)
@@ -154,9 +154,9 @@ function drawRabbit(x, y, k, t, d, fg, eye) {
     if (isKuro(f)) {
       const zn = mv && kuroZNow(f);
       if (zn) f.kLastZ = { z: zn.z, t: game.frame }; // (a technique's shot or clone hits later: it keeps the animal)
-      if (zn && mv && !mv.hitbox && f.mf === mv.startup + 1) { (f.kMot = (f.kMot || []).filter(m => game.frame - m.t0 < ZOD_MARK_T)).push({ z: zn.z, x: f.x + f.facing * 64, y: GROUND - f.y - 90, t0: game.frame, dir: f.facing }); } // (no hit area of his own: the mark comes out as it's thrown)
+      if (zn && mv && !mv.hitbox && f.mf === mv.startup + 1) { (f.kMot = (f.kMot || []).filter(m => game.frame - m.t0 < ZOD_MARK_T)).push({ z: zn.z, x: f.x + f.facing * 64, y: GROUND - f.y - 90, t0: game.frame, dir: f.facing, still: FX_FIT }); } // (no hit area of his own: the mark comes out as it's thrown)
       if (zn && kuroActive(f, mv)) { const key = (mv.id || mv.label) + '#' + zn.i + '#' + f.serial;
-        if (f.kZKey !== key) { f.kZKey = key; const b = boxOf(f, mv.hitbox); (f.kMot = (f.kMot || []).filter(m => game.frame - m.t0 < ZOD_MARK_T)).push({ z: zn.z, x: (b.x0 + b.x1) / 2, y: GROUND - (b.y0 + b.y1) / 2, t0: game.frame, dir: f.facing });
+        if (f.kZKey !== key) { f.kZKey = key; const b = boxOf(f, mv.hitbox); (f.kMot = (f.kMot || []).filter(m => game.frame - m.t0 < ZOD_MARK_T)).push({ z: zn.z, x: (b.x0 + b.x1) / 2, y: GROUND - (b.y0 + b.y1) / 2, t0: game.frame, dir: f.facing, still: FX_FIT });
           if (false && zn.n > 1) f.kBan = { z: zn.z, label: zn.label, t0: game.frame }; } } // (no per-hit name banner during his supers: on request)
       const rab = mv && mv.id === 'vanishDrop' && f.mf >= 21 && f.mf < 36; // (Rabbit Back-flip Kick: a rabbit through the leap, Kuro again for the drop kick)
       if (rab !== !!f.kRabbit) { puff(f.x, f.y + 40); f.kRabbit = rab; }
@@ -218,7 +218,7 @@ const SPEC_GLOW = {}; const glowTint = rgb => SPEC_GLOW[rgb] || (SPEC_GLOW[rgb] 
     for (const [dx, dy] of [[-3, 0], [3, 0], [0, -3], [0, 3]]) drawBody(f.key, f.pose, X + dx, Y + dy, f.facing, f.hipUp, { scale: s, tint: T, alpha: 0.28 * glow });
     const g = ctx.createRadialGradient(X, Y - 70 * s, 10, X, Y - 70 * s, 110 * s); g.addColorStop(0, `rgba(${rgb},${0.28 * glow})`); g.addColorStop(1, `rgba(${rgb},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y - 70 * s, 110 * s, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
   const r = base.apply(this, arguments);
-  if (f.kMot) for (const m of f.kMot) drawZodMotif(m.z, m.x, m.y, game.frame - m.t0, m.dir);
+  if (f.kMot) for (const m of f.kMot) drawZodMotif(m.z, m.x, m.y, game.frame - m.t0, m.dir, m.still);
   return r;
 }; }
 // the banner: a multi-hit move or super names each hit (in the animal's colour)
