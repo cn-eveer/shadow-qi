@@ -313,7 +313,7 @@ if (OR_ON) {
 if (OR_ON) { const base = golemHit; golemHit = function (f, o, h, hb, hu) { const mv = f.state === 'attack' && f.move, res = base.call(this, f, o, h, hb, hu); if (res === 'block' && mv && (mv.strKey || mv.id) === 'aJF') mv.recovery += 6; return res; }; }
 
 /* ---- balance round (1.7.23): core 360, throw 200 in all, body strike while the core is down, U / J cancels ---- */
-const OR_HP = 360, OR_THROW = 200;
+const OR_HP = 360, OR_THROW = 120;
 { const base = newGolem; newGolem = function (f) { const g = base.apply(this, arguments); if (OR_ON) g.hp = g.max = OR_HP; return g; }; }
 // the core follows Hohen's height while it has no order (drawn and hit there)
 { const base = golemUpdate; golemUpdate = function (f, o) { const r = base.apply(this, arguments), g = f.golem; if (OR_ON && g) g.dy = g.act || g.hold ? g.y : Math.max(g.y, (g.dy || 0) + clamp((f.y || 0) - (g.dy || 0), -14, 14)); return r; }; }
@@ -323,7 +323,7 @@ const OR_HP = 360, OR_THROW = 200;
   const g = OR_ON && d && d.key === 'alchemist' && !d.ch.fused && d.golem, hp0 = d && d.hp, r = base.apply(this, arguments);
   // (the ring has no health of its own: owner, 'no hp for golem')
   return r; }; }
-// throw = 200 in all: the grab does it, so the blows while they are held and the heave take nothing past 200; a plain U / J on a guard leaves him −4
+// throw = 120 in all (1.8.4; was 200): the grab does it, so the blows while they are held and the heave take nothing past it; a plain U / J on a guard leaves him −4
 { const base = golemHit; golemHit = function (f, o, h, hb, hu) {
   if (!OR_ON) return base.apply(this, arguments);
   const g = f.golem, kind = g.act && g.act.kind, hp0 = o.hp, held = !!g.hold || kind === 'heave', res = base.apply(this, arguments);

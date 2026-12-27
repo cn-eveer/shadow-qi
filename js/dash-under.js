@@ -2,13 +2,14 @@
 /* ================= A dash runs on UNDER a jumper (1.8.4, owner: 'when a tackle dash is jumped over they should pass each other') =================
    Before: the dash was told to stop at the opponent's body even when that body was in the air, so he stood still right under the jumper, and when
    they landed in him the two were shoved up to 100 px apart in one frame.
-   (1) A Guard Dash that finds its opponent off the floor runs its full way (DU_TRAVEL, the 280 px it always had) and
-       comes out on the other side; it still hits nobody in the air, and nobody it has already passed.
+   (1) ANY ground dash (Guard Dash and, since the owner's 'every other dash is the same', every dash technique) that finds its opponent off the floor runs on and
+       comes out on the other side (Guard Dash: its 280 px, DU_TRAVEL; a technique: until it is clear of them, DU_CLEAR; Miles's runs already pass through people); it still hits nobody in the air, and nobody it has already passed.
    (2) After any ground dash (techniques too): if the jumper does land on him, the two slide apart over a few frames (DU_SLIDE px a frame each), never in one jump.
    DU_ON = false switches it off. */
 let DU_ON = true;
 const DU_SLIDE = 9;
-const duRuns = mv => !!(mv.kTackle || mv.id === 'alDesperate'); // (only the Guard Dash runs on; the dash techniques keep their own way, they only get the soft slide of (2))
+const DU_CLEAR = 78; // (a dash technique runs on until it is this far past the jumper, never further than DU_TRAVEL from where it started)
+const duTackle = mv => !!(mv.kTackle || mv.id === 'alDesperate');
 const duAir = o => o.y > 0 && (o.state === 'jump' || o.state === 'attack') && !o.juggle && !o.kJug;
 const DU_TRAVEL = 280;
 const duFree = f => f.hidden || f.grabLock > 0 || ['knock', 'down', 'roll', 'broll', 'getup', 'ko', 'caught', 'lowclash', 'hitstun', 'blockstun'].includes(f.state);
@@ -18,12 +19,13 @@ let duPair = null; // (the two are passing each other right now)
   if (!DU_ON || !f || !o || f.state !== 'attack' || !f.move) return r;
   const mv = f.move; if (!prDash(mv) || f.y > 8) return r;
   if (mv.duX0 == null) { mv.duX0 = m0 === mv ? x0 : f.x; mv.duDir = f.kDir || f.facing; }
-  if (!f.hitConnected && !f.lastResult && duAir(o) && Math.abs(o.x - f.x) < 200) { mv.duOn = duRuns(mv); duPair = { f, o }; }
+  if (!f.hitConnected && !f.lastResult && duAir(o) && Math.abs(o.x - f.x) < 200) { mv.duOn = duTackle(mv) || (f.key !== 'miles' && !aaBlow(f, null)); duPair = { f, o }; }
   if (!mv.duOn || f.hitConnected || f.lastResult) return r;
-  const dir = mv.duDir, done = (f.x - mv.duX0) * dir, step = (f.x - x0) * dir;
-  if (step > 1 || (mv.kTackle && f.mf >= 5)) mv.duRan = true; // (also from up close, where he had no way to go)
+  const dir = mv.duDir; if (mv.duRan && (f.x - x0) * dir < 0) f.x = x0; // (some moves carry their own spot to stop at: never pulled back to it)
+  const done = (f.x - mv.duX0) * dir, step = (f.x - x0) * dir;
+  if (step > 1 || (mv.kTackle && f.mf >= 5) || (!duTackle(mv) && f.mf >= mv.startup - 4)) mv.duRan = true; // (also from up close, where he had no way to go)
   if (mv.duRan && f.mf <= mv.startup + (mv.active || 0) && !(o.y <= 0 && (o.x - f.x) * dir > 0)) { // (he keeps his speed to the end of his way; someone standing in front again stops him as always)
-    const left = DU_TRAVEL - done, want = Math.min(18, Math.max(0, left), Math.max(3, left * 0.3)); // (runs out softly)
+    const left = duTackle(mv) ? DU_TRAVEL - done : Math.min(DU_TRAVEL - done, (o.x - f.x) * dir + DU_CLEAR), want = Math.min(18, Math.max(0, left), Math.max(3, left * 0.3)); // (runs out softly)
     if (step < want) f.x = clamp(x0 + dir * want, WALL_L, WALL_R); }
   return r; }; }
 { const base = pushApart; pushApart = function (a, b) {

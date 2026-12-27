@@ -71,7 +71,7 @@ function rdName(f, mv) {
   return mv.air || f.y > 12 ? 'aKick' : mv.crouch ? 'low' : 'coil';
 }
 function rdW(f) { // how much of the shape shows on this frame (0..~1.06); pure drawing state
-  const mv = f.state === 'attack' ? f.move : null; if (!TELL_ON || !mv || f.hitConnected) return 0;
+  const mv = f.state === 'attack' ? f.move : null; if (!TELL_ON || !mv || f.hitConnected || (typeof LK_ON !== 'undefined' && LK_ON && f.lk && f.lk.mv === mv)) return 0;
   let S = f._tl; if (!S || S.s !== f.serial || S.m !== mv) { S = f._tl = { s: f.serial, m: mv, fr: game.frame, n: rdName(f, mv), w: 0 }; S.len = (f.pre || 0) + (mv.hitFrom != null ? Math.min(mv.hitFrom, mv.startup) : mv.startup) - f.mf + 1; if (f.key === 'salary' && S.n && S.len < 12) { S.long = 1; S.len = 15; } }
   if (!S.n || S.len < TELL_MIN) return 0;
   const age = game.frame - S.fr, S0 = mv.hitFrom != null ? Math.min(mv.hitFrom, mv.startup) : mv.startup, left0 = (f.pre || 0) + S0 - f.mf; // frames still to go before the first one that can hit

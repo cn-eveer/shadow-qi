@@ -170,7 +170,7 @@ function drawKagu(J, C0, o) {
   // back leg and arm
   hakama(J.hip, J.k2, J.f2, 17, 14, c.hakama, sh(c.hakama, -14)); tabi(J.k2, J.f2);
   seg(J.sh, J.e2, 10, sh(c.kimono, -18)); seg(J.e2, J.h2, 9, sh(c.kimono, -18)); dot(J.h2, 4.6, sk);
-  scabbard();
+  if (!(o.lk && o.lk.k === 'dash')) scabbard();
   // the hakama skirt over the thighs
   { ctx.fillStyle = c.hakama; ctx.beginPath(); const hw = 12, a1 = up(J.hip, 2, hw), a2 = up(J.hip, 2, -hw), m1 = mid(J.hip, J.k1, 0.95), m2 = mid(J.hip, J.k2, 0.95), b1 = [m1[0] + n[0] * 14, m1[1] + n[1] * 14], b2 = [m2[0] - n[0] * 14, m2[1] - n[1] * 14];
     ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); ctx.lineTo(b2[0], b2[1]); ctx.lineTo(b1[0], b1[1]); ctx.closePath(); ctx.fill();

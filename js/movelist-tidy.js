@@ -18,6 +18,12 @@
   .card.tidy .intro span{display:block;margin:3px 0;padding-left:8px;border-left:4px solid;font-size:13px;line-height:1.5} .card.tidy .intro span{color:var(--text);font-size:15px} .card.tidy .intro span{border-color:var(--cc)}
   .card.tidy td.lab>.tg.inv,.card.tidy .legend .tg.inv{outline:1px solid #9ca3af}
   body.mobile .drawer .card.tidy td .fv,body.mobile .drawer .card.tidy .intro{display:block} body.mobile .drawer .card.tidy .legend>div>p{display:block}
+  .card.tidy tr.cols.num{grid-template-columns:104px 82px minmax(0,1fr) 248px} .card.tidy td.dm{order:2;width:auto;padding-left:0;padding-right:0}
+  .card.tidy td.dm,.card.tidy .dmh{display:grid;grid-template-columns:repeat(4,1fr);column-gap:4px;text-align:center;font-size:13px;font-weight:700;line-height:1.3;word-break:keep-all;color:var(--text);opacity:1} .card.tidy td.dm i{display:none;font-style:normal;font-weight:400;font-size:10px}
+  .card.tidy tr.sec td .dmh{float:right;width:248px;font-size:10px;font-weight:600;align-items:end;opacity:1} .card.tidy td.dm .q{color:#2563eb} .card.tidy td.dm .h{color:#dc2626} @media (prefers-color-scheme:dark){.card.tidy td.dm .q{color:#93c5fd} .card.tidy td.dm .h{color:#fca5a5}}
+  @media (max-width:640px){.card.tidy tr.cols.num{grid-template-columns:104px 82px minmax(0,1fr)} .card.tidy td.dm{grid-column:1/-1;order:3;border-top:0;padding-top:0} .card.tidy td.dm i{display:block} .card.tidy tr.sec td .dmh{display:none}}
+  body.mobile .drawer .card.tidy tr.cols.num{grid-template-columns:104px 82px minmax(0,1fr)} body.mobile .drawer .card.tidy td.dm{grid-column:1/-1;order:3;padding-top:0} body.mobile .drawer .card.tidy td.dm i{display:block} body.mobile .drawer .card.tidy tr.sec td .dmh{display:none}
+  .card.tidy td.lab>.tg.brk,.card.tidy .legend .tg.brk{background:#b45309;color:#fff}
   .card.tidy .legend{border:1px solid currentColor;border-radius:8px;padding:6px 10px;margin:6px 0 10px;font-size:12px}
   .card.tidy .legend>b{display:block;margin-bottom:4px}
   .card.tidy .legend>div{display:grid;grid-template-columns:82px minmax(0,1fr);column-gap:8px;align-items:start;margin:3px 0}
@@ -38,17 +44,25 @@
     b: ['HIGH (body)', '上段（胴）', 'At chest or belly height. Block it standing or crouching; ducking alone does not avoid it.', '胸やお腹の高さ。立ちでもしゃがみでもガードできる。しゃがむだけでは避けられない。'],
     m: ['Mid', '中段', 'Comes from above. Block it standing; a crouching guard fails.', '上から来る。立ってガード。しゃがみガードは通り抜ける。'],
     l: ['Low', '下段', 'At your feet. Block it crouching.', '足元を狙う。しゃがんでガード。'],
-    t: ['Throw', '投げ', 'A grab. Guarding does not stop it; stay out of reach or jump.', 'つかみ。ガードできない。離れるかジャンプで逃げる。'] };
+    t: ['Throw', '投げ', 'A grab. Guarding standing does not stop it; crouch, jump or stay out of reach.', 'つかみ。立ちガードでは防げない。しゃがむか、ジャンプするか、離れて避ける。'] };
   const TAG = { arm: ['Takes one hit and keeps going (you still lose health).', '一発なら殴られても技が止まらない（ダメージは受ける）。'],
     inv: ['Strikes pass through for part of the move.', '技の一部で、打撃がすり抜ける。'],
     aa: ['Good against someone jumping in.', '飛び込んでくる相手を落とすのが得意。'],
+    brk: ['Smashes through armor. Slow to start, and slow to recover if it misses or is guarded.', 'アーマーごと叩き割る。出が遅く、空振りやガードされると大きなすき。'],
     can: ['Press ↓ to stop the move partway.', '途中で↓を押すと技を中断できる。'] };
   const OWN = { brawler: { inv: [' Tetsu’s charges are like this only while they start up; shots still hurt him.', 'テツの突進は発生中だけこれ。射撃は当たる。'] },
     mirai: { inv: [' Mirai’s air attacks are like this. Anti-air and armored moves still catch her.', 'ミライの空中攻撃もこれ。対空技とアーマー技は当たる。'] } };
-  const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'] };
+  const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', 'アーマー破り'] };
+  const BRK = { ninja: 'bbK', brawler: 'ffU', staff: 'ffK', psychic: 'ffI', paladin: 'ffK', kappa: 'ffK', gunman: 'bbU', salary: 'ffI', alchemist: 'bbU', mirai: 'bbI', tamer: 'ffI', miles: 'ffK' }; // (js/armor-break.js)
+  const DM = [['Hit / counter', 'Guarded', 'Guard meter', 'Their MP: hit / guard'], ['命中・<wbr>カウンター', 'ガード時', 'ガード<wbr>ゲージ', '相手のMP<br>命中/ガード']];
   const norm = x => x.replace(/(Punch ?\+ ?Kick|パンチ ?[+＋] ?キック|P ?[+＋] ?K(?![a-z]))/g, 'O').replace(/O ?\/ ?O\b/g, 'O').trim();
   const AIR = /\(in air\)|\(air\)|（空中）|（?空中）?で?\s*[：:]?|in the air\s*[:：]?|in air\s*[:：]?|^air\s/i;
   const code = cmd => { let x = norm(cmd); const air = AIR.test(x); x = x.replace(AIR, '').trim(); const m = x.match(/^(→ → \+ |← ← \+ |← → \+ |↓ \+ )?([UIJK])$/); if (!m) return null; const d = m[1] || ''; return (air ? 'air:' : '') + (d[0] === '↓' ? 'd' : d.startsWith('→') ? 'ff' : d.startsWith('← ←') ? 'bb' : d.startsWith('← →') ? 'bf' : '') + m[2]; };
+  // a command as a key: 'U,U,K', 'ffU', 'air:bbK', 'dO' (used by the damage table, js/move-damage.js, and by tools/qa/move-damage.js that measures it)
+  const mdCode = window.mdCode = cmd => { let x = norm(cmd); const air = AIR.test(x); x = x.replace(AIR, '').trim().replace(/^[:：]\s*/, ''); if (/^U ?\+ ?I( ?\/ ?L)?$/.test(x)) return 'G';
+    if (/^[UIJK]( [UIJK])+$/.test(x)) x = x.length === 3 && !/^(.) \1$/.test(x) ? '' : x.split(' ').join(', ');
+    const r = x.split(/\s*,\s*/).map(y => { const m = y.match(/^(→ → \+ |← ← \+ |← → \+ |↓ \+ )?([UIJKO])$/); if (!m) return null; const d = m[1] || ''; return (d[0] === '↓' ? 'd' : d.startsWith('→') ? 'ff' : d.startsWith('← ←') ? 'bb' : d.startsWith('← →') ? 'bf' : '') + m[2]; });
+    return r.every(Boolean) && r.length < 9 ? (air ? 'air:' : '') + r.join(',') : null; };
   const clsOf = t => /頭|head/i.test(t) ? 'h' : /胴|body/i.test(t) ? 'b' : /中段|^Mid/i.test(t) ? 'm' : /下段|^Low/i.test(t) ? 'l' : /上段|^High/i.test(t) ? 'H' : '';
   // short intros, the same shape for all 13 (owner: the long ones were hard to read): look / how to play / special rule, one line each, in three colours
   const INTRO = {
@@ -75,7 +89,7 @@
     p.classList.add('intro'); p.innerHTML = t[ja ? 1 : 0].map((x, i) => `<span class="i${i}">${x}</span>`).join('');
   }
   function columns(card, ja) {
-    const key = card.dataset.tab, li = ja ? 1 : 0, used = new Set();
+    const key = card.dataset.tab, li = ja ? 1 : 0, used = new Set(), dmg = (typeof MOVE_DMG === 'object' && MOVE_DMG[key]) || null, first = new Set();
     const seen = (typeof MOVE_HT === 'object' && MOVE_HT[key]) || {}, fv = (typeof MOVE_FLAVOR === 'object' && MOVE_FLAVOR[key] && MOVE_FLAVOR[key][ja ? 'ja' : 'en']) || {};
     for (const body of card.querySelectorAll('.scroll:not(.combo) tbody')) if (!/^\d+\./.test((body.querySelector('tr:not(.sec) td') || body).textContent.trim())) for (const tr of body.children) {
       if (tr.classList.contains('sec') || tr.children.length !== 2 || tr.children[0].tagName === 'TH') continue;
@@ -88,18 +102,25 @@
       if (chip) chip.remove();
       if (c) { used.add(c); const hits = said.split('·')[1]; lab.insertAdjacentHTML('beforeend', `<span class="ht ht-${c}">${HEAD[c][li]}</span>` + (hits ? `<span>${hits.trim()}</span>` : '')); }
       for (const g of td.querySelectorAll('.tg')) { const k = Object.keys(TAG).find(n => g.classList.contains(n)); if (k) used.add(k); lab.appendChild(g); }
+      const ck = mdCode(cmd), again = !ck || first.has(ck); if (ck) first.add(ck);
+      if (!again && BRK[key] === ck) { used.add('brk'); lab.insertAdjacentHTML('beforeend', `<span class="tg brk">${BADGE.brk[li]}</span>`); }
       tr.insertBefore(lab, tr.children[1]); tr.classList.add('cols');
+      const D = dmg && !again && !tr.classList.contains('sub') && dmg[ck]; // (a follow-up that shares its button with a normal has no numbers of its own here)
+      if (D) { const v = [D[0], D[1] < 0 ? '–' : D[1], D[2] ? '−' + D[2] : '0', '+' + Math.round(D[3]) + (D[1] < 0 ? '' : ' / +' + Math.round(D[4]))], e = document.createElement('td'); e.className = 'dm';
+        e.innerHTML = v.map((x, i) => `<span class="${['h', 'g', 'g', 'q'][i]}"><i>${DM[li][i]}</i>${x}</span>`).join(''); tr.insertBefore(e, tr.lastElementChild); tr.classList.add('num'); }
       const line = fv[norm(cmd) + '|' + norm(name)];
       if (line) { const e = document.createElement('small'); e.className = 'fv'; e.textContent = line; const what = td.querySelector(':scope > small:not(.more)'); if (what) what.classList.add('more'); if (what) what.before(e); else td.appendChild(e); } // (the visible line says what it looks like; what it is for stays under Details)
     }
     if (!used.size) return;
     const box = document.createElement('div'); box.className = 'legend'; box.innerHTML = `<b>${ja ? 'ラベルの意味' : 'What the labels mean'}</b>`;
-    for (const k of ['h', 'b', 'm', 'l', 't', 'aa', 'arm', 'inv', 'can']) {
+    for (const k of ['h', 'b', 'm', 'l', 't', 'aa', 'arm', 'inv', 'can', 'brk']) {
       if (!used.has(k)) continue;
       const own = OWN[key] && OWN[key][k], row = document.createElement('div');
       const badge = HEAD[k] ? `<span class="ht ht-${k}">${HEAD[k][li]}</span>` : `<span class="tg ${k}">${BADGE[k][li]}</span>`;
       row.innerHTML = `${badge}<p style="margin:0">${(HEAD[k] ? HEAD[k][2 + li] : TAG[k][li]) + (own ? own[li] : '')}</p>`; box.appendChild(row);
     }
+    if (dmg) { for (const td of card.querySelectorAll('tr.sec td')) if (td.parentNode.nextElementSibling && td.parentNode.nextElementSibling.classList.contains('cols')) td.insertAdjacentHTML('afterbegin', `<span class="dmh">${DM[li].map(x => `<span>${x}</span>`).join('')}</span>`);
+      box.insertAdjacentHTML('beforeend', `<p style="margin:8px 0 0">${ja ? '<b>数字の見方</b>（立っている相手に全段当てたときの合計）：<b>命中・カウンター</b>＝ガードされずに当たったダメージ。カウンターでもダメージは同じで、のけぞりが長くなる。<b>ガード時</b>＝ガードの上から削るダメージ（–はガードできない技）。<b>ガードゲージ</b>＝削る量（満タン100、投げは当たると削る）。<b>相手のMP</b>＝当てた／ガードされたときに相手がもらう量（1本100）。' : '<b>The numbers</b> (whole move, every blow landing on a standing opponent): <b>Hit / counter</b> = damage when it is not guarded; a counter hit does the same damage but stuns longer. <b>Guarded</b> = damage through a guard (– = cannot be guarded). <b>Guard meter</b> = how much it takes away (full = 100; a throw takes it when it lands). <b>Their MP</b> = what the opponent gets when hit / when guarding (one bar = 100).'}</p>`); }
     (card.querySelector('.tidybtn') || card.querySelector('h2')).after(box);
   }
   const group = (tr, cmd) => tr.classList.contains('super') || /Punch ?\+ ?Kick|パンチ ?\+ ?キック|P ?\+ ?K/.test(cmd) && !/↓/.test(cmd) ? 'v'

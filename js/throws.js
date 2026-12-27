@@ -58,6 +58,14 @@ function thFX(a, d, W, t) {
   else if (W.fx === 'jet' && t > 4) parts.push({ type: 'spark', x: a.x - a.facing * 14, y: GROUND - 8, vx: -a.facing * 3, vy: -1, life: 9, max: 9, col: t % 2 ? '255,170,80' : '120,230,255' }); }
 { const base = resetFighter; resetFighter = function (f) { const r = base.apply(this, arguments); if (f) { f.th = null; f.thBy = null; f.thS = 0; } return r; }; }
 
+// (3) A THROW BREAKS THE GUARD METER, NOT THE HEALTH (owner: 'lesser damage, reduce the guard meter more'): 120 damage (js/damage-tune.js) and TH_GUARD off the victim's
+//     guard meter, once per throw. It never empties the meter by itself (TH_GUARD_MIN is left) and never gives any back; the meter waits its usual time before it refills.
+const TH_GUARD = 40, TH_GUARD_MIN = 10;
+{ const base = applyHit; applyHit = function (a, d, h) {
+    const mv = a && a.state === 'attack' && a.move, thr = h && !h.proj && !h.superHit && !(mv && mv.super) && h.label !== 'Golem Heave' && (h.label === 'Golem Slam' || thIsThrow(a, h) || !!(mv && mv.airCatch)), g0 = d && d.guard, r = base.apply(this, arguments);
+    if (thr && r === 'hit' && d && !(d.guardOutT > 0) && (h.label === 'Golem Slam' || a.thCut !== mv)) { a.thCut = mv; d.guard = Math.max(Math.min(g0, TH_GUARD_MIN), g0 - TH_GUARD); d.guardIdle = 0; }
+    return r; }; }
+
 // ---- the picture (drawing only)
 const TH_K = ['t', 'c', 'hd', 'tw', 'pt', 'a1u', 'a1l', 'a2u', 'a2l', 'l1u', 'l1l', 'l2u', 'l2l', 'za1', 'za2', 'zl1', 'zl2'];
 function thMix(p, q, k) { const o = { ...p }; for (const c of TH_K) { const a = p[c] || 0, b = q[c] || 0; if (a || b) o[c] = a + ((((b - a) % 360) + 540) % 360 - 180) * k; } return o; }

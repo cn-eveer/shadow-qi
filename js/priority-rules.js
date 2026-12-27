@@ -84,15 +84,15 @@ function prShatter(d) {
 { const base = applyHit; applyHit = function (a, d, h) {
   if (!PR_ON || !a || !d || !h || a === d) return base.apply(this, arguments);
   const mv = a.state === 'attack' && a.move, sup = h.superHit || (mv && mv.super), thr = h.grab || (mv && (mv.grab || mv.kGrab)), low = prLow(a.key, mv, h);
-  if (!h.proj && !sup && prJumper(d) && (prDash(mv) || h.label === 'Golem Charge') && (d.y >= PR_FEET || (mv && (d.x - a.x) * a.facing < 0))) return null; // (1)
+  if (!h.proj && !sup && prJumper(d) && !(mv && aaBlow(a, h)) /* (an anti-air is there to hit jumpers: Tetsu's Cyclone Lariat) */ && (prDash(mv) || h.label === 'Golem Charge') && (d.y >= PR_FEET || (mv && (d.x - a.x) * a.facing < 0))) return null; // (1)
   if (!h.proj && !sup && !thr && mv && a.y <= 12 && prStrike(mv) && prLowOut(d, a)) { // (3)
     if (!low) return null;
     if (a.key !== 'gunman' && prLowOut({ ...a, hitConnected: false }, d)) { prClash(a, d); return null; } }
-  if (!h.proj && !sup && !thr && prDash(mv) && a.y <= 12 && !a.hitConnected && prDashOut(d)) { prClash(a, d, 'dash'); return null; } // (two dashes)
-  const worn = d.state === 'attack' && (d.armorHits || 0) >= 1, was = PR_THRU; PR_THRU = low && !sup;
+  if (!h.proj && !sup && !thr && prDash(mv) && a.y <= 12 && !a.hitConnected && !(typeof abBreaks === 'function' && AB_ON && (abBreaks(a, h) || (d.move && d.move.abOn))) && prDashOut(d)) { prClash(a, d, 'dash'); return null; } // (two dashes)
+  const worn = d.state === 'attack' && (d.armorHits || 0) >= 1, was = PR_THRU, broke = !sup && !worn && d.state === 'attack' && typeof abBreaks === 'function' && AB_ON && abBreaks(a, h) && hasArmor(d); PR_THRU = !sup && (low || (typeof AB_ON !== 'undefined' && AB_ON && ((d.y > 0 && aaBlow(a, h)) || abBreaks(a, h)))); // (js/armor-break.js: an armor-break special, an anti-air against an air attack)
   let r; try { r = base.apply(this, arguments); } finally { PR_THRU = was; }
   if (r === 'armor') { if (d.state === 'dash') d.kdArmT = game.frame; else if (!(a.key === 'mirai' && a.y > 0)) d.armorHits = Math.max(1, d.armorHits || 0); }
-  else if (r === 'hit' && worn) prShatter(d);
+  else if (r === 'hit' && (worn || (broke && d))) prShatter(d);
   return r; }; }
 /* ---- Hohen is hit: the golem goes back ---- */
 const PR_REEL = new Set(['hitstun', 'knock', 'down', 'getup', 'gbreak', 'stunned', 'slashed', 'caught', 'ko']);

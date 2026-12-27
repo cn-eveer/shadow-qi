@@ -785,7 +785,7 @@ const FUSED_CH = { ...CHARS.alchemist, fused: true, lookKey: 'alchemistFused', n
 FUSED_CH.spBF = { ...CHARS.alchemist.spBF }; // (the armour keeps only its own ← → blows)
 Object.assign(CHARS.alchemist.sp, { bP: 'alFan', bPH: 'alElbow' }); Object.assign(CHARS.alchemist.spBF, { hp: 'alPalm', lk: 'alStoneSweep' }); // (1.6.10: ← ← + U Gem Fan, ← ← + I Elbow Drive, ← → + I Transmute Palm, ← → + J Stone Sweep)
 // ---- 1.6.10: three bars. P + K is the golem armour (the power-up, 1 bar), ← ← + P + K Magnum Opus (Lv2, 2 bars), and in the armour → → + P + K the Great Core Cannon (Lv3, 3 bars) ----
-const AL_COST = { alFuse: 100, alOpus: 200, alOpusMax: 300, afCannon2: 200, afCannon: 300 }, AL_TACKLE_GUARD = 100 / 3;
+const AL_COST = { alFuse: 100, alOpus: 200, alOpusMax: 300, afCannon2: 200, afCannon: 300 }, AL_TACKLE_GUARD = 45;
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) {
   if (f.key === 'alchemist' && inp.btn && (inp.sup || inp.fuse)) {
     const m = f.meter, plain = !inp.ff && !inp.bb, fused = f.ch.fused;
