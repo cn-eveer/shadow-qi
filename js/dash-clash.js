@@ -16,10 +16,13 @@ const dcTech = m => !!m && !m.normal && !m.inString && !m.super && !m.parry && !
     f.dcPrevMf = mv ? f.mf : -1;
     const ov = o.state === 'attack' && o.move;
     if (mv && ov && f.dcHeld >= DC_HOLD && (o.dcHeld >= DC_HOLD || (DC_ONE && dcTech(ov) && dcTech(mv))) && !o.hitConnected && Math.abs(f.x - o.x) < DC_GAP && f.key !== o.key + '!') {
+      if (typeof prClash === 'function' && PR_ON && f.y <= 12 && o.y <= 12) { prClash(f, o, 'dash'); f.dcHeld = o.dcHeld = 0; f.dcPrevMf = o.dcPrevMf = -1; } // (1.8.4: both bounce back, priority-rules.js)
+      else {
       const cx = (f.x + o.x) / 2, cy = GROUND - 90;
       for (const [a, b] of [[f, o], [o, f]]) { a.atkCD = Math.max(a.atkCD || 0, DC_LAG); a.recBuf = null; endMove(a); a.dcHeld = 0; a.dcPrevMf = -1; a.vx = (a.x <= b.x ? -1 : 1) * DC_PUSH; a.dcSlide = 8; }
       sparks(cx, cy, 'clash'); sparks(cx, cy, 'block'); sfx('block'); game.freeze = Math.max(game.freeze || 0, 4);
       popText(cx, cy - 40, L('CLASH', '相殺'), '255,235,170');
+      }
     }
     if (f.dcSlide > 0 && f.state !== 'attack') { f.dcSlide--; f.vx = (f.vx || 0) * 0.85; }
   }

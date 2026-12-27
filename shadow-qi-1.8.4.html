@@ -27068,6 +27068,7 @@ function clashActive(d) { const mv = d.state === 'attack' && d.move; return !!mv
     if (w != null && clashActive(d) && clashWeight(d.move) === w && !(!h.proj && typeof prLow === 'function' && PR_ON && prLow(a.key, a.move, h) !== prLow(d.key, d.move))) { // (a low beats a blow that is not: priority-rules.js)
       const suA = h.clSu != null ? h.clSu : (a.state === 'attack' && a.move ? a.move.startup : 0), suD = d.move.startup;
       const cx = hb && hu ? (Math.max(hb.x0, hu.x0) + Math.min(hb.x1, hu.x1)) / 2 : d.x, cy = hb && hu ? GROUND - (Math.max(hb.y0, hu.y0) + Math.min(hb.y1, hu.y1)) / 2 : GROUND - d.y - 90;
+      if (typeof prClash === 'function' && PR_ON && a.y <= 12 && d.y <= 12 && a.state === 'attack') { const n = PR_KIND.blow.rec, lag = (x, y) => n - (x > y ? CLASH_BONUS : 0); prClash(a, d, 'blow', lag(suA, suD), lag(suD, suA)); a.clashT = d.clashT = game.frame; return null; } // (1.8.4, owner: the same look as the low clash)
       for (const [f, su, other] of [[a, suA, suD], [d, suD, suA]]) { // (the one that is cancelled waits; the slower blow waits 3 frames less)
         const lag = CLASH_LAG - (su > other ? CLASH_BONUS : 0); f.clashT = game.frame; f.clashLag = lag;
         if (f.state === 'attack') { f.atkCD = Math.max(f.atkCD || 0, lag); f.recBuf = null; endMove(f); }
@@ -27490,10 +27491,13 @@ const dcTech = m => !!m && !m.normal && !m.inString && !m.super && !m.parry && !
     f.dcPrevMf = mv ? f.mf : -1;
     const ov = o.state === 'attack' && o.move;
     if (mv && ov && f.dcHeld >= DC_HOLD && (o.dcHeld >= DC_HOLD || (DC_ONE && dcTech(ov) && dcTech(mv))) && !o.hitConnected && Math.abs(f.x - o.x) < DC_GAP && f.key !== o.key + '!') {
+      if (typeof prClash === 'function' && PR_ON && f.y <= 12 && o.y <= 12) { prClash(f, o, 'dash'); f.dcHeld = o.dcHeld = 0; f.dcPrevMf = o.dcPrevMf = -1; } // (1.8.4: both bounce back, priority-rules.js)
+      else {
       const cx = (f.x + o.x) / 2, cy = GROUND - 90;
       for (const [a, b] of [[f, o], [o, f]]) { a.atkCD = Math.max(a.atkCD || 0, DC_LAG); a.recBuf = null; endMove(a); a.dcHeld = 0; a.dcPrevMf = -1; a.vx = (a.x <= b.x ? -1 : 1) * DC_PUSH; a.dcSlide = 8; }
       sparks(cx, cy, 'clash'); sparks(cx, cy, 'block'); sfx('block'); game.freeze = Math.max(game.freeze || 0, 4);
       popText(cx, cy - 40, L('CLASH', '相殺'), '255,235,170');
+      }
     }
     if (f.dcSlide > 0 && f.state !== 'attack') { f.dcSlide--; f.vx = (f.vx || 0) * 0.85; }
   }
@@ -30727,6 +30731,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       '全キャラ：地上のダッシュ技・ガードダッシュを、ジャンプで飛び越せるように。',
       'アーマーは誰でも1発だけ。連続ヒットする技で割れます。',
       '下段は上段・中段に打ち勝ち、アーマーも抜きます。下段同士は相殺し、両者がはじかれます。',
+      'ダッシュ技・ガードダッシュ同士がぶつかると、どちらも無傷ではじかれ、硬直するように。',
       'ホーエン：攻撃を受けるとゴーレムがすぐ消えるように。',
       'MP：ガードすると攻撃側より必ず多くたまるように（重い攻撃ほど多い）。攻撃を受けたときも増えやすく。',
       'ライラ・ジェシー：攻撃力アップ（ライラ+5％、ジェシー+15％、連続技の2発目以降は+20％）。',
@@ -35298,9 +35303,10 @@ const TL_ON = true;
        low goes under it and hits. A low also goes through armor. Not covered: jump attacks, shots, throws, supers, parries; an INVINCIBLE start-up (Tetsu) stays invincible.
        LOW against LOW: both are cancelled without damage and both bounce back (state 'lowclash', PR_REC frames, free on the same frame; at the wall the other one goes further).
    (4) Hohen is hit: his golem falls apart and goes back to his ring at once (whoever it holds is let go).
+   (5) DASH against DASH (Guard Dash, armored or not) and the clash of two ordinary attacks: nobody is hurt, both bounce back the same way and recover (PR_KIND).
    Loaded after every other applyHit / hasArmor wrapper. PR_ON = false to measure without it. */
 let PR_ON = true;
-const PR_FEET = 40, PR_WIN = 6, PR_OUT = 12, PR_REC = 20, PR_BACK = 56, PR_FREEZE = 7;
+const PR_FEET = 40, PR_WIN = 6, PR_OUT = 12, PR_REC = 20, PR_BACK = 56, PR_FREEZE = 7, PR_RUN = 4;
 const PR_DASH = new Set(['shoulder', 'qiSweep', 'tornado', 'swordSlash', 'vanishSlide', 'alElbow', 'alDesperate', 'mlCutting', 'mlLowPass', 'mlStraight', 'mlCharge']);
 const PR_RISE = new Set(['mCloudUpper', 'kgRise', 'kgWheel', 'mrMill']); // (their blow is drawn going up: it still catches a jumper)
 function prDash(mv) {
@@ -35308,7 +35314,7 @@ function prDash(mv) {
   return !!(mv.kTackle || PR_DASH.has(mv.id) || (mv.kSeq && ['dash', 'step', 'backstep'].includes(mv.kSeq.go))); }
 const prJumper = d => d.y > 6 && (d.state === 'jump' || d.state === 'attack') && !d.juggle && !d.kJug;
 const prLow = (key, mv, h) => { const c = heightOfLabel(key, (h && h.label) || (mv && mv.label)); return c ? c === 'low' : !!(h ? h.low : mv && mv.low); }; // (the label the player reads decides; the engine's own flag only where there is none)
-const prStrike = m => !!m && (!!m.hitbox || !!(m.gKind && GOLEM_ACT[m.gKind])); // (Hohen's blows are his stones': no box on the move itself)
+const prStrike = m => !!m && (!!m.hitbox || !!(m.kHits && m.kHits.length) || PR_DASH.has(m.id) || !!(m.gKind && GOLEM_ACT[m.gKind])); // (a technique has no box before its active frames, its hit rows tell; Hohen's blows are his stones')
 // d's own low: is it about to come out, or out and in reach of `a`?
 function prLowOut(d, a) {
   const m = d.state === 'attack' && d.move; if (!prStrike(m) || d.y > 12 || d.key === 'gunman' || m.super || m.parry || m.grab || m.kGrab || d.hitConnected || !prLow(d.key, m)) return false;
@@ -35317,31 +35323,43 @@ function prLowOut(d, a) {
   const run = m.kSeq && ['dash', 'step'].includes(m.kSeq.go) ? 14 * Math.max(0, to) : 0;
   return Math.abs(a.x - d.x) <= (m.gKind ? 110 : Array.isArray(m.hitbox) ? m.hitbox[1] : 90) * (d.ch.scale || 1) + 45 + run; }
 /* ---- low v low ---- */
-function prClash(a, d) {
-  const s = Math.sign(d.x - a.x) || a.facing, cx = (a.x + d.x) / 2, cy = GROUND - 26;
+// kind 'low' = shins (above), 'dash' = two dashes run into each other (armored or not, Guard Dash too): chests meet, both are thrown further back and skid to a stop,
+// 'blow' = the clash of two ordinary attacks (js/clash.js): a short stagger. rec / recD: frames until free (a / d)
+const PR_KIND = { low: { y: 26, back: PR_BACK, rec: PR_REC, r: 46 }, dash: { y: 92, back: 84, rec: 26, r: 64 }, blow: { y: 92, back: 34, rec: 16, r: 34 } };
+const prDashOut = d => { const m = d.state === 'attack' && d.move; if (!m || !prDash(m) || m.parry || d.y > 12 || !prStrike(m) || d.hitConnected) return false;
+  return !(d.pre > 0) && d.mf >= PR_RUN && d.mf <= m.startup + (m.active || 0); }; // (already running, or its blow is out; its start-up stretches with the way it runs, so it is not counted back from the blow)
+function prClash(a, d, kind = 'low', rec, recD) {
+  const Z = PR_KIND[kind], PR_BACK = Z.back;
+  const s = Math.sign(d.x - a.x) || a.facing, cx = (a.x + d.x) / 2, cy = GROUND - Z.y;
   const room = (f, k) => k < 0 ? f.x - WALL_L : WALL_R - f.x, ra = Math.min(PR_BACK, room(a, -s)), rd = Math.min(PR_BACK, room(d, s));
-  for (const [f, k, own, oth] of [[a, -s, ra, rd], [d, s, rd, ra]]) {
+  for (const [f, k, own, oth, n] of [[a, -s, ra, rd, rec], [d, s, rd, ra, recD]]) {
     if (f.golem) f.golem.act = f.golem.queue = null;
     f.move = null; f.recBuf = null; f.chainQ = null; f.pre = 0; f.hidden = false; f.shadowRun = false; f.vx = f.kb = 0; f.y = 0; f.vy = 0; f.facing = -k;
-    setState(f, 'lowclash'); f.lcK = k; f.lcD = Math.min(own + (PR_BACK - oth), room(f, k)); f.lcN = 0; }
-  parts.push({ type: 'slashx', x: cx, y: cy, r: 46, vr: 1, rot: 0, life: 14, max: 14, col: '255,240,170' });
+    setState(f, 'lowclash'); f.lcK = k; f.lcD = Math.min(own + (PR_BACK - oth), room(f, k)); f.lcN = 0; f.lcKind = kind; f.lcRec = n || Z.rec; f.atkCD = 0; }
+  parts.push({ type: 'slashx', x: cx, y: cy, r: Z.r, vr: 1, rot: 0, life: 14, max: 14, col: '255,240,170' });
   parts.push({ type: 'ering', x: cx, y: GROUND - 4, r: 12, vr: 6, life: 14, max: 14, col: '255,235,180' });
+  if (kind === 'dash') { parts.push({ type: 'ring', x: cx, y: cy, r: 14, vr: 8, life: 13, max: 13, col: '255,235,180' }); game.shake = Math.max(game.shake, 7); }
   sparks(cx, cy, 'clash'); sparks(cx, cy, 'clash'); dustAt(cx, true); sfx('block'); sfx('kick'); game.freeze = Math.max(game.freeze || 0, PR_FREEZE); game.shake = Math.max(game.shake, 4); }
 { const base = update; update = function (f, o, inp) {
   if (!f || f.state !== 'lowclash') return base.apply(this, arguments);
-  const n = ++f.lcN, e = t => 1 - (1 - t) * (1 - t);
+  const n = ++f.lcN, low = f.lcKind === 'low', N = low ? 13 : f.lcKind === 'dash' ? 20 : 11, e = t => 1 - (1 - t) * (1 - t);
   const r = base.call(this, f, o, { ...inp, btn: null, sup: false, grab: false, ff: false, bb: false, up: false, h: 0 });
   if (f.state !== 'lowclash') return r; // (hit out of it)
-  f.vx = 0; f.x = clamp(f.x + f.lcK * f.lcD * (e(Math.min(1, n / 13)) - e(Math.min(1, (n - 1) / 13))), WALL_L, WALL_R);
-  f.y = n < 11 ? 16 * Math.sin(Math.PI * n / 11) : 0; f.vy = 0;
-  if (n === 11 || n === 14) dustAt(f.x, n === 11);
-  if (n >= PR_REC) { f.y = 0; setState(f, inp && inp.down ? 'crouch' : 'stand'); f.atkCD = 0; }
+  f.vx = 0; f.x = clamp(f.x + f.lcK * f.lcD * (e(Math.min(1, n / N)) - e(Math.min(1, (n - 1) / N))), WALL_L, WALL_R);
+  f.y = low && n < 11 ? 16 * Math.sin(Math.PI * n / 11) : 0; f.vy = 0;
+  if (low ? n === 11 || n === 14 : f.lcKind === 'dash' ? n % 4 === 1 && n < 20 : n === 3) dustAt(f.x, low && n === 11);
+  if (n >= f.lcRec) { f.y = 0; setState(f, inp && inp.down ? 'crouch' : 'stand'); f.atkCD = 0; }
   return r; }; }
 const PR_POSE = { // knocked back off the shin: the struck leg flies up, the body tips away, arms thrown out (never over the face) -> lands on the back foot -> settles
   up: { t: -24, hd: 16, a1u: 72, a1l: 98, a2u: -72, a2l: -40, l1u: 74, l1l: 40, l2u: -12, l2l: -44 },
-  land: { t: 14, hd: -4, a1u: 48, a1l: 86, a2u: -58, a2l: -20, l1u: 46, l1l: 2, l2u: -26, l2l: -62 } };
+  land: { t: 14, hd: -4, a1u: 48, a1l: 86, a2u: -58, a2l: -20, l1u: 46, l1l: 2, l2u: -26, l2l: -62 },
+  // two dashes: thrown back by the chest, front foot off the floor, then skidding low on both feet with one arm trailing, then up
+  thrown: { t: -30, hd: 20, a1u: 66, a1l: 92, a2u: -84, a2l: -50, l1u: 58, l1l: 22, l2u: 6, l2l: -34 },
+  skid: { t: 30, hd: -16, a1u: 26, a1l: 62, a2u: -96, a2l: -64, l1u: 66, l1l: 8, l2u: -30, l2l: -74 },
+  jolt: { t: -16, hd: 10, a1u: 58, a1l: 104, a2u: -52, a2l: -14, l1u: 34, l1l: 4, l2u: -22, l2l: -40 } };
 function prPose(f) {
-  const n = f.lcN || 0, from = f.lcP0 || POSES.crouch, U = { ...from, ...PR_POSE.up }, D = { ...from, ...PR_POSE.land };
+  const n = f.lcN || 0, from = f.lcP0 || POSES.crouch, q = f.lcKind, U = { ...from, ...(q === 'dash' ? PR_POSE.thrown : q === 'blow' ? PR_POSE.jolt : PR_POSE.up) }, D = { ...from, ...(q === 'dash' ? PR_POSE.skid : PR_POSE.land) };
+  if (q === 'blow') return n <= 1 ? lerpPose(from, U, (n + 1) / 2) : n < 6 ? U : lerpPose(U, D, ease(clamp((n - 6) / 5, 0, 1)));
   return n <= 2 ? lerpPose(from, U, (n + 1) / 3) : n < 9 ? U : n < 13 ? lerpPose(U, D, ease((n - 9) / 4)) : D; }
 { const base = updatePose; updatePose = function (f) {
   if (f && f.state !== 'lowclash') { f.lcP0 = null; return base.apply(this, arguments); }
@@ -35365,6 +35383,7 @@ function prShatter(d) {
   if (!h.proj && !sup && !thr && mv && a.y <= 12 && prStrike(mv) && prLowOut(d, a)) { // (3)
     if (!low) return null;
     if (a.key !== 'gunman' && prLowOut({ ...a, hitConnected: false }, d)) { prClash(a, d); return null; } }
+  if (!h.proj && !sup && !thr && prDash(mv) && a.y <= 12 && !a.hitConnected && prDashOut(d)) { prClash(a, d, 'dash'); return null; } // (two dashes)
   const worn = d.state === 'attack' && (d.armorHits || 0) >= 1, was = PR_THRU; PR_THRU = low && !sup;
   let r; try { r = base.apply(this, arguments); } finally { PR_THRU = was; }
   if (r === 'armor') { if (d.state === 'dash') d.kdArmT = game.frame; else if (!(a.key === 'mirai' && a.y > 0)) d.armorHits = Math.max(1, d.armorHits || 0); }

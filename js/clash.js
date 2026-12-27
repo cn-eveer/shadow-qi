@@ -16,6 +16,7 @@ function clashActive(d) { const mv = d.state === 'attack' && d.move; return !!mv
     if (w != null && clashActive(d) && clashWeight(d.move) === w && !(!h.proj && typeof prLow === 'function' && PR_ON && prLow(a.key, a.move, h) !== prLow(d.key, d.move))) { // (a low beats a blow that is not: priority-rules.js)
       const suA = h.clSu != null ? h.clSu : (a.state === 'attack' && a.move ? a.move.startup : 0), suD = d.move.startup;
       const cx = hb && hu ? (Math.max(hb.x0, hu.x0) + Math.min(hb.x1, hu.x1)) / 2 : d.x, cy = hb && hu ? GROUND - (Math.max(hb.y0, hu.y0) + Math.min(hb.y1, hu.y1)) / 2 : GROUND - d.y - 90;
+      if (typeof prClash === 'function' && PR_ON && a.y <= 12 && d.y <= 12 && a.state === 'attack') { const n = PR_KIND.blow.rec, lag = (x, y) => n - (x > y ? CLASH_BONUS : 0); prClash(a, d, 'blow', lag(suA, suD), lag(suD, suA)); a.clashT = d.clashT = game.frame; return null; } // (1.8.4, owner: the same look as the low clash)
       for (const [f, su, other] of [[a, suA, suD], [d, suD, suA]]) { // (the one that is cancelled waits; the slower blow waits 3 frames less)
         const lag = CLASH_LAG - (su > other ? CLASH_BONUS : 0); f.clashT = game.frame; f.clashLag = lag;
         if (f.state === 'attack') { f.atkCD = Math.max(f.atkCD || 0, lag); f.recBuf = null; endMove(f); }
