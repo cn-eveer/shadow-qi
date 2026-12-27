@@ -8,7 +8,7 @@ const HBX_SHOW = 4; // (one-frame blows stay drawn this long so they can be seen
 const HBX_HOLD = 6; // (a box that made contact stays this many frames after the hit pause: most blows land on their first live frame)
 const hbxKeep = (f, boxes) => { if (boxes && boxes.length) f.hbx = { boxes, n: HBX_HOLD }; };
 function gwBoxes(f, o) {
-  const w = f.gw; if (!w || w.ph === 'out' || o.ko) return [];
+  const w = f.gw; if (!w || w.ph === 'out' || w.ph === 'dust' || o.ko) return [];
   const parts = lbOn(o) ? lbHurtParts(o) : null, hu = parts && parts.length ? lbUnion(parts) : hurtbox(o, false, true), min = HW_W + pushMin(f, o) / 2; // (their body as this view draws it)
   const front = hu ? clamp((w.d > 0 ? o.x - hu.x0 : hu.x1 - o.x), 0, 90) : 25, back = hu ? clamp((w.d > 0 ? hu.x1 - o.x : o.x - hu.x0), 0, 90) : 25; // (how far it sticks out from their centre, toward the golem and away)
   // the front edge is the real reach; the back edge is only trimmed where it matters (the stomp, which works both ways)
@@ -38,7 +38,7 @@ function haLiveBox(f) { // the air arts and the Stone Crane: live through their 
   for (const f of fighters) {
     if (f.key !== 'alchemist' || f.hidden) continue;
     const o = other(f);
-    if (f.gw && f.gw.ph !== 'out') { drawHitBox(hwBody(f.gw), '90,180,255', 0.12, 0.7); for (const b of gwBoxes(f, o)) drawHitBox(b, '255,70,70', 0.3, 0.95); }
+    if (f.gw && f.gw.ph !== 'out' && f.gw.ph !== 'dust') { drawHitBox(hwBody(f.gw), '90,180,255', 0.12, 0.7); for (const b of gwBoxes(f, o)) drawHitBox(b, '255,70,70', 0.3, 0.95); }
     const s = f.hgW && hgSolid(f); if (s) drawHitBox({ x0: s.x - HG_HALF, x1: s.x + HG_HALF, y0: 0, y1: 165 }, '90,180,255', 0.12, 0.7);
     const h = haLiveBox(f); if (h) drawHitBox(h, '255,70,70', 0.3, 0.95);
     if (f.hbx) for (const b of f.hbx.boxes) drawHitBox(b, '255,70,70', 0.3, 0.95);

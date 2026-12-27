@@ -24,12 +24,14 @@ function lnSpot(f, o) { if (!LN_ON || !f || f.key !== 'psychic' || !lnFloor(o)) 
     const n = Math.round(Math.max(0, Math.min(LN_FAR, (o.x - f.x) * f.facing) - LN_SLOW_FROM) / LN_SLOW_PX);
     if (n > 0) { f.pre = (f.pre || 0) + n; if (m.preTotal != null) m.preTotal = f.pre; if (typeof flFd === 'function') flFd(f, m); } }
   return r; }; }
+// the spell opens on Hohen's golem when it stands between them (js/golem-crumble.js: her spells break it)
+function lnAt(f, o) { const x = typeof gcAt === 'function' ? gcAt(o) : null; return x != null && (x - f.x) * f.facing > 0 && (o.x - x) * f.facing > 0 ? x : o.x; }
 { const base = dmgTune, L = ['Glyph Burst', 'Gravity Well', 'Ground Burst', 'Glyph Trip', 'Falling Star']; dmgTune = function (a, h, dmg) { const r = base.apply(this, arguments);
   return LN_ON && a.key === 'psychic' && L.includes(h.label) && !h.lyRoute && r > 0 ? Math.max(1, Math.round(r * LN_DMG)) : r; }; }
 { const base = update; update = function (f, o) { const r = base.apply(this, arguments);
   const mv = LN_ON && f && f.key === 'psychic' && f.state === 'attack' ? f.move : null, R = mv ? lnRange(mv) : 0;
   if (R && o && lnFloor(o)) { const s = f.ch.scale;
-    if (mv.startup - f.mf + (f.pre || 0) >= (R === LN_FAR && mv.normal && !mv.inString && Math.abs(o.x - f.x) > LN_SLOW_FROM ? LN_LOCK : 0) || mv.lnX == null) { const g = (o.x - f.x) * f.facing; mv.lnX = (g > R - Math.max(0, (f.x - (mv.lnX0 == null ? f.x : mv.lnX0)) * f.facing) ? /* (her own slide in the start-up counts) */ R - (R === LN_FAR ? LN_EDGE_FAR : LN_EDGE) : Math.max(g, LN_MIN)) / s; }
+    if (mv.startup - f.mf + (f.pre || 0) >= (R === LN_FAR && mv.normal && !mv.inString && Math.abs(o.x - f.x) > LN_SLOW_FROM ? LN_LOCK : 0) || mv.lnX == null) { const g = (lnAt(f, o) - f.x) * f.facing; mv.lnX = (g > R - Math.max(0, (f.x - (mv.lnX0 == null ? f.x : mv.lnX0)) * f.facing) ? /* (her own slide in the start-up counts) */ R - (R === LN_FAR ? LN_EDGE_FAR : LN_EDGE) : Math.max(g, LN_MIN)) / s; }
     mv.lyNear = true; // (the box is centred on the circle)
     if (f.mf <= mv.startup + (mv.active || 0)) { if (mv.psyFist) mv.psyFist = [mv.lnX, ...mv.psyFist.slice(1)]; if (mv.floorGlyph) mv.floorGlyph = mv.lnX; if (mv.groundBurst) mv.groundBurst = mv.lnX; } }
   return r; }; }

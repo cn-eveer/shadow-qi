@@ -67,7 +67,7 @@ function gwTakes(f, o, w) { // what of theirs touches it this frame: a strike, a
   if (m && m.hitbox && o.mf > (m.hitFrom != null ? m.hitFrom : m.startup) && o.mf <= m.startup + (m.active || 1) && !w.seen['m' + o.serial]) {
     const fresh = m.dbgBoxMf != null && m.dbgBoxMf >= o.mf - 1, hb = fresh && m.dbgBox ? m.dbgBox : boxOf(o, meleeBox(o, m.hitbox));
     if (hb && overlap(hb, box)) { w.seen['m' + o.serial] = 1;
-      return { dmg: Math.round((m.dmg || 25) * (o.ch.dmgMul || 1)), low: !!(m.grab || m.kGrab) || heightOfLabel(o.key, m.label) === 'low' || hb.y1 <= 60 }; } }
+      return { dmg: Math.round((m.dmg || 25) * (o.ch.dmgMul || 1)), thr: !!(m.grab || m.kGrab || (typeof gdHold === 'function' && gdHold(o))), low: !!(m.grab || m.kGrab) || heightOfLabel(o.key, m.label) === 'low' || hb.y1 <= 60 }; } }
   for (const p of projs) {
     if (p.owner !== o || p.dead || w.seen['p' + p.id] || !(p.h || p.dmg) || !overlap(projBox(p), box)) continue;
     w.seen['p' + p.id] = 1; if (!p.pierce && !p.hold && p.type !== 'beam' && p.type !== 'flame') p.dead = true;
@@ -92,7 +92,7 @@ function gwTick(f, o) {
     if (w.pt > 24) { w.ph = 'out'; w.pt = 0; } return; }
   const got = o.ko ? null : gwTakes(f, o, w);
   if (got) {
-    if (w.kind === 'counter' && !got.low) { w.ph = 'swing'; w.pt = 0; w.d = Math.sign(o.x - w.x) || w.d; sfx('block'); sparks(w.x + w.d * 40, GROUND - 100, 'block'); game.freeze = Math.max(game.freeze, 8); return; }
+    if (w.kind === 'counter' && ((typeof PARRY_ALL !== 'undefined' && PARRY_ALL) ? !got.thr : !got.low)) { if ((typeof PARRY_ALL !== 'undefined' && PARRY_ALL) && !w.paPaid) { w.paPaid = true; f.meter = Math.min(f.ch.meterMax || 300, (f.meter || 0) + PA_MP); } w.ph = 'swing'; w.pt = 0; w.d = Math.sign(o.x - w.x) || w.d; sfx('block'); sparks(w.x + w.d * 40, GROUND - 100, 'block'); game.freeze = Math.max(game.freeze, 8); return; }
     game.freeze = Math.max(game.freeze, 4); sfx('block'); sparks(w.x + w.d * HW_W, GROUND - 90, 'block'); }
   if (w.t <= C.wait) return;
   const min = HW_W + pushMin(f, o) / 2, dx = (o.x - w.x) * w.d;

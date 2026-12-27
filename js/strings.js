@@ -657,7 +657,7 @@ function projBox(p) {
 // a parry in its active frames sends a travelling projectile straight back at whoever threw it (Lyra's magic still can't be parried)
 function parryReflect(tgt, p) {
   const mv = tgt.state === 'attack' && tgt.move;
-  if (!mv || !mv.parry || tgt.mf <= mv.startup || tgt.mf > mv.startup + mv.active || !p.owner || p.owner.key === 'psychic' || p.reflected) return false;
+  if (!mv || !mv.parry || tgt.mf <= mv.startup || tgt.mf > mv.startup + mv.active || !p.owner || (p.owner.key === 'psychic' && (!(typeof PARRY_ALL !== 'undefined' && PARRY_ALL) || mv.projStun)) || p.reflected || ((typeof PARRY_ALL !== 'undefined' && PARRY_ALL) && (p.superHit || (p.h && p.h.superHit)))) return false;
   const dir = Math.sign(p.vx) || p.dir || 0; if (mv.frontOnly && dir !== -tgt.facing) return false;
   p.owner = tgt; p.vx = -p.vx || tgt.facing * 8; p.vy = -(p.vy || 0) * 0.5; p.dir = -(p.dir || dir || 1); p.boomerang = 0; p.ft = 999; p.hold = false; p.reflected = true; p.n = 0; p.life = Math.max(p.life || 0, 40);
   if (p.h) p.h = { ...p.h, label: (p.h.label || '') + ' (reflected)' };
@@ -706,7 +706,7 @@ function pjUpdate(p) {
   if (hu && !p.n && !p.passed && !overlap(hb, hu) && hb.x0 < hu.x1 && hb.x1 > hu.x0 && p.h) { p.passed = true; showHeight(tgt, Math.sign(p.vx) || p.dir, hb, { ...p.h, height: fixedHeight(p.owner, p.h, hb, tgt) }, true); } // (over or under them)
   if (tgt.state === 'attack' && tgt.move && tgt.move.reflectAll && tgt.mf > tgt.move.startup && tgt.mf <= tgt.move.startup + tgt.move.active && !p.reflected) { // the kappa's shell sends it straight back at them
     const fb = { x0: tgt.x - 70, x1: tgt.x + 70, y0: 0, y1: 170 };
-    if (overlap(hb, fb) && p.owner.key === 'gunman') { p.dead = true; sparks(p.x, GROUND - p.y, 'block'); sfx('block'); parryStun(tgt, p.owner); return; } // (Jesse's shot: he's left stunned)
+    if (overlap(hb, fb) && p.owner.key === 'gunman' && !(typeof PARRY_ALL !== 'undefined' && PARRY_ALL)) { p.dead = true; sparks(p.x, GROUND - p.y, 'block'); sfx('block'); parryStun(tgt, p.owner); return; } // (Jesse's shot: he's left stunned)
     if (overlap(hb, fb)) { const back = Math.sign(p.owner.x - tgt.x) || -tgt.facing; p.owner = tgt; p.vx = -p.vx || back * 8; p.vy = -p.vy * 0.5; p.dir = -p.dir; p.boomerang = 0; p.reflected = true; p.n = 0; p.life = Math.max(p.life, 40); if (p.h) p.h = { ...p.h, label: (p.h.label || '') + ' (reflected)' };
       popText(tgt.x, GROUND - 160, 'REFLECT!', '150,215,255'); sparks(p.x, GROUND - p.y, 'block'); sfx('block'); return; }
   }
@@ -951,14 +951,14 @@ function updateProjs() {
     if (tgt.state === 'attack' && tgt.move && tgt.move.destroysProj && tgt.mf > tgt.move.startup && tgt.mf <= tgt.move.startup + tgt.move.active && p.type !== 'beam' && p.type !== 'flame' && p.type !== 'pillar') {
       const fb = tgt.move.reflectAll ? { x0: tgt.x - 90, x1: tgt.x + 90, y0: 0, y1: 150 } : { x0: tgt.x + (tgt.facing > 0 ? 0 : -140), x1: tgt.x + (tgt.facing > 0 ? 140 : 0), y0: 20, y1: 190 }; // (the kappa's shell: all round him)
       if (overlap(projBox(p), fb)) {
-        if (tgt.move.reflectAll && (p.owner.key === 'psychic' || p.owner.key === 'gunman')) { p.dead = true; sparks(p.x, GROUND - p.y, 'block'); sfx('block'); parryStun(tgt, p.owner); continue; } // (Lyra's magic, Jesse's shots: stunned)
+        if (tgt.move.reflectAll && !(typeof PARRY_ALL !== 'undefined' && PARRY_ALL) && (p.owner.key === 'psychic' || p.owner.key === 'gunman')) { p.dead = true; sparks(p.x, GROUND - p.y, 'block'); sfx('block'); parryStun(tgt, p.owner); continue; } // (Lyra's magic, Jesse's shots: stunned)
         if (tgt.move.reflectAll && p.type !== 'clone' && p.type !== 'decoy' && p.type !== 'guardShadow' && p.type !== 'staffBoom' && p.type !== 'aegis' && p.type !== 'trap') { const back = Math.sign(p.owner.x - tgt.x) || -tgt.facing; p.owner = tgt; p.reflected = true; p.vx = -p.vx || back * 8; p.vy = -p.vy * 0.5; p.dir = -p.dir; p.boomerang = 0; popText(tgt.x, GROUND - 180, 'REFLECT!', '150,215,255'); sfx('block'); continue; } // the kappa's shell sends it straight back
         p.dead = true; sparks(p.x, GROUND - p.y, 'clash'); sfx('block'); continue; } // the spinning staff swats it away
     }
     if (hu && typeof kpPass === 'function' && kpPass(p, tgt)) continue; // (Kappa: a head-height shot flies over him)
     if (hu) {
       const hb = projBox(p);
-      if (overlap(hb, hu) && ['qi', 'homing', 'shuriken', 'orb'].includes(p.type) && parryReflect(tgt, p)) continue; // (Earth Stomp's wave isn't sent back: parried, it stops)
+      if (overlap(hb, hu) && (['qi', 'homing', 'shuriken', 'orb'].includes(p.type) || (p.type === 'pfist' && (typeof PARRY_ALL !== 'undefined' && PARRY_ALL))) && parryReflect(tgt, p)) continue; // (Earth Stomp's wave isn't sent back: parried, it stops)
       if (overlap(hb, hu)) {
         const pr = applyHit(p.owner, tgt, { dmg: p.dmg, stun: p.stun, bstun: p.bstun, push: p.push, kd: !!p.kd, type: 'mid', chip: !!p.chip, hitstop: p.hitstop, height: p.height,
           proj: true, str: p.kd ? 2 : 1, superHit: !!p.superHit, gMul: p.gMul, low: !!p.lowHit, overhead: !!p.overhead, kdVx: p.kdVx, kdVy: p.kdVy, jugVy: p.jugVy, fixedLift: !!p.fixedLift, launch: !!p.launch, launchVy: p.launchVy, bounce: !!p.bounce, stunT: p.stunT, stunKind: p.stunKind, gdrain: p.type === 'shuriken' || p.type === 'homing' ? 5 : p.juggle ? 4 : 8,
@@ -976,7 +976,7 @@ function updateProjs() {
   }
   for (let i = 0; i < projs.length; i++) for (let j = i + 1; j < projs.length; j++) {
     const a = projs[i], b = projs[j];
-    if (a.dead || b.dead || a.owner === b.owner || a.hold || b.hold || NO_CLASH.has(a.type) || NO_CLASH.has(b.type)) continue;
+    if (a.dead || b.dead || a.owner === b.owner || a.hold || b.hold || NO_CLASH.has(a.type) || NO_CLASH.has(b.type) || (a.type === b.type && (a.paSet || b.paSet || (a.reflected !== b.reflected && typeof PARRY_ALL !== 'undefined' && PARRY_ALL)))) continue; // (a shot sent back flies on through the rest of its own volley)
     const ba = projBox(a), bb = projBox(b);
     if (!overlap(ba, bb)) continue;
     const ga = a.type === 'guardShadow' ? a : b.type === 'guardShadow' ? b : null;

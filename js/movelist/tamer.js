@@ -27,7 +27,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Sora: Orbit Dive<small>Mid (overhead). 21F · −17 guarded · ground bounce. Starts with the 崩し call.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Garu: Bounding Bite<small>Low. 19F · −17 guarded · lifts them (juggle). Starts with the 崩し call.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Garu: Wall Pounce<small>High (body). Knockdown (inside a combo it launches, and near a wall Garu bounces them off it). Armor break: it goes straight through armor (except the Guard Dash). First hit on frame 7, 40F recovery, −28 guarded.</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>Don: Wall Counter<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is 4 hits. 59F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>Don: Wall Counter<small>A parry ready on the 8th frame, then 15 frames of window; the counter is 4 hits. 37F in all if it catches nothing. It answers everything: low, body and head blows, attacks from the air, shots, magic and armored attacks (only throws and the Guard Dash beat it). A success gives 30 MP. What touches you close up is hit back; a long weapon bounces off and its owner reels; a shot flies back; a spell on the spot breaks.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Sora: Sky Talon<span class="tg aa">Anti-air</span><small>High (head): a crouch ducks it. 2 hits. 17F · −23 guarded · launches · 56F if it misses. Sora rises from behind and strikes up and forward; armor against jump attacks and overheads.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Don: Trunk Seize<small>Throw (cannot be guarded; crouch or jump it). 21F · reaches about 200 px · knockdown. Starts with the 崩し call. Don wraps them in his trunk, lifts them high and throws them away.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Sora: Eagle Drop<small>Mid. 5 hits. 22F · −27 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
@@ -69,7 +69,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ソラ：旋回急降下<small>中段。発生21F · ガード時−17 · バウンド。崩しの呼び声から始まる。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>ガル：跳ね噛み<small>下段。発生19F · ガード時−17 · 浮かせる（追撃可）。崩しの呼び声から始まる。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>ガル：壁際の飛びかかり<small>上段（胴）。ダウン。コンボ中は打ち上げ、壁際では壁で跳ね返す。アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + K</td></tr>
-          <tr><td>ドン：壁の返し<small>6F目から24F間の当て身（発生6F）。返しは4ヒット。何も取れなければ全体で59F。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>ドン：壁の返し<small>当て身。8F目から受付15F。返しは4ヒット。何も取れなければ全体で37F。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる（投げとガードダッシュには負ける）。成功するとMP+30。近い打撃には反撃、遠くからの武器は弾いてよろけさせ、飛び道具は撃った相手へ返り、その場に出る魔法は砕ける。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>ソラ：天空の爪<span class="tg aa">対空</span><small>上段（頭）：しゃがみでかわせる。2ヒット。発生17F · ガード時−23 · 打ち上げ · 空振り56F。ソラが後ろから舞い上がり、斜め上へ爪を振る。ジャンプ攻撃・中段にアーマー。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>ドン：鼻つかみ<small>投げ（ガード不可。しゃがみかジャンプで避けられる）。発生21F · 届くのは約200px · ダウン。崩しの呼び声から始まる。ドンが鼻で巻き取り、高く持ち上げて投げ飛ばす。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>ソラ：大鷲の急落下<small>中段。5ヒット。発生22F · ガード時−27 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
