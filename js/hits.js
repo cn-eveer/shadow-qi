@@ -555,7 +555,7 @@ function applyHit(a, d, h, side, hb, hu) {
   }
   if (d.state === 'attack' && d.move && d.move.parry && !(a.move && a.move.kGrab) && d.mf > d.move.startup && d.mf <= d.move.startup + d.move.active + (d.key === 'paladin' && ((a.y || 0) > 12 || h.meteor || h.overhead || heightOfLabel(a.key, h.label) === 'ovh') ? 12 : 0) /* (Aldric's ← ← + U parry holds longer against jump attacks and overheads) */ && !(d.move.frontOnly && side !== -d.facing) && !(h.proj && d.move.noProjParry) && (a.key !== 'psychic' || d.move.projStun) && !(d.move.lowParry && !h.low && !h.proj && a.key !== 'psychic') && !(d.move.noLowParry && (h.low || (typeof heightOfLabel === 'function' && heightOfLabel(a.key, h.label) === 'low')))) { parryCounter(d, a, h); return null; } // (noProjParry: Tetsu's parries answer blows, not projectiles; Lyra's magic can't be parried — except by Aldric's parries, projStun, which stun whoever shot or cast it)
   if (d.state === 'down') { // ground hit: a low attack on a downed opponent
-    const dmg = Math.max(1, Math.round(h.dmg * 0.6));
+    const dmg = Math.min(Math.max(1, Math.round(h.dmg * 0.6)), typeof cbRoom === 'function' && !h.superHit ? cbRoom(d) : 1e9); // (js/combo-cap.js: it still belongs to the combo that put them down)
     d.hp = Math.max(game.training ? 1 : 0, d.hp - dmg); d.otgUsed = true; d.flash = 7;
     d.st = Math.min(d.st, 22); d.y = 1; d.vy = 3;
     if (d.hp <= 0) d.ko = true;

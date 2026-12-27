@@ -601,7 +601,7 @@ const TA_BURN = { t: 180, every: 18 };
 { const base = applyHit; applyHit = function (a, d) { const r = base.apply(this, arguments);
   if (r === 'hit' && a && d && a !== d && a.key === 'salary' && a.taMode === 'devil' && d.hp > 1) { if (!(d.taBurnT > 0)) popText(d.x, GROUND - d.y - 190, L('BURNING!', '炎上！'), '255,120,60'); d.taBurnT = TA_BURN.t; }
   return r; }; }
-{ const base = update; update = function (f) { if (f && f.taBurnT > 0) { if (game.phase !== 'fight' || f.ko) f.taBurnT = 0; else { f.taBurnT--; if (f.taBurnT % TA_BURN.every === 0 && f.hp > 1) f.hp = Math.max(1, f.hp - 1);
+{ const base = update; update = function (f) { if (f && f.taBurnT > 0) { if (game.phase !== 'fight' || f.ko) f.taBurnT = 0; else { f.taBurnT--; if (f.taBurnT % TA_BURN.every === 0 && f.hp > 1 && !(typeof cbRoom === 'function' && ['hitstun', 'knock', 'down'].includes(f.state) && cbRoom(f) <= 0)) f.hp = Math.max(1, f.hp - 1);
       if (globalT % 5 === 0) parts.push({ type: 'aura', x: f.x + rnd(-16, 16), y: GROUND - f.y - rnd(10, 150), vx: 0, vy: -rnd(0.6, 1.4), life: 18, max: 18, r: rnd(2, 3.5), col: '255,110,50' }); } }
   return base.apply(this, arguments); }; }
 const TA_FORM_SP = { angel: { fP: 'taAJab', fPH: 'taAFist', fK: 'taAGlide', fKH: 'taAAscend', bP: 'saBless', bPH: 'taAngelCall', bK: 'taAngelRush', bKH: 'taDevilCall' },

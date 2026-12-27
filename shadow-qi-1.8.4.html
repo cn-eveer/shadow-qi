@@ -7925,7 +7925,7 @@ function applyHit(a, d, h, side, hb, hu) {
   }
   if (d.state === 'attack' && d.move && d.move.parry && !(a.move && a.move.kGrab) && d.mf > d.move.startup && d.mf <= d.move.startup + d.move.active + (d.key === 'paladin' && ((a.y || 0) > 12 || h.meteor || h.overhead || heightOfLabel(a.key, h.label) === 'ovh') ? 12 : 0) /* (Aldric's ← ← + U parry holds longer against jump attacks and overheads) */ && !(d.move.frontOnly && side !== -d.facing) && !(h.proj && d.move.noProjParry) && (a.key !== 'psychic' || d.move.projStun) && !(d.move.lowParry && !h.low && !h.proj && a.key !== 'psychic') && !(d.move.noLowParry && (h.low || (typeof heightOfLabel === 'function' && heightOfLabel(a.key, h.label) === 'low')))) { parryCounter(d, a, h); return null; } // (noProjParry: Tetsu's parries answer blows, not projectiles; Lyra's magic can't be parried — except by Aldric's parries, projStun, which stun whoever shot or cast it)
   if (d.state === 'down') { // ground hit: a low attack on a downed opponent
-    const dmg = Math.max(1, Math.round(h.dmg * 0.6));
+    const dmg = Math.min(Math.max(1, Math.round(h.dmg * 0.6)), typeof cbRoom === 'function' && !h.superHit ? cbRoom(d) : 1e9); // (js/combo-cap.js: it still belongs to the combo that put them down)
     d.hp = Math.max(game.training ? 1 : 0, d.hp - dmg); d.otgUsed = true; d.flash = 7;
     d.st = Math.min(d.st, 22); d.y = 1; d.vy = 3;
     if (d.hp <= 0) d.ko = true;
@@ -23236,7 +23236,7 @@ const TA_BURN = { t: 180, every: 18 };
 { const base = applyHit; applyHit = function (a, d) { const r = base.apply(this, arguments);
   if (r === 'hit' && a && d && a !== d && a.key === 'salary' && a.taMode === 'devil' && d.hp > 1) { if (!(d.taBurnT > 0)) popText(d.x, GROUND - d.y - 190, L('BURNING!', '炎上！'), '255,120,60'); d.taBurnT = TA_BURN.t; }
   return r; }; }
-{ const base = update; update = function (f) { if (f && f.taBurnT > 0) { if (game.phase !== 'fight' || f.ko) f.taBurnT = 0; else { f.taBurnT--; if (f.taBurnT % TA_BURN.every === 0 && f.hp > 1) f.hp = Math.max(1, f.hp - 1);
+{ const base = update; update = function (f) { if (f && f.taBurnT > 0) { if (game.phase !== 'fight' || f.ko) f.taBurnT = 0; else { f.taBurnT--; if (f.taBurnT % TA_BURN.every === 0 && f.hp > 1 && !(typeof cbRoom === 'function' && ['hitstun', 'knock', 'down'].includes(f.state) && cbRoom(f) <= 0)) f.hp = Math.max(1, f.hp - 1);
       if (globalT % 5 === 0) parts.push({ type: 'aura', x: f.x + rnd(-16, 16), y: GROUND - f.y - rnd(10, 150), vx: 0, vy: -rnd(0.6, 1.4), life: 18, max: 18, r: rnd(2, 3.5), col: '255,110,50' }); } }
   return base.apply(this, arguments); }; }
 const TA_FORM_SP = { angel: { fP: 'taAJab', fPH: 'taAFist', fK: 'taAGlide', fKH: 'taAAscend', bP: 'saBless', bPH: 'taAngelCall', bK: 'taAngelRush', bKH: 'taDevilCall' },
@@ -27502,7 +27502,7 @@ function twSmashFX(a, d) {
   parts.push({ type: 'ering', x, y: GROUND - y - 60, r: 8, vr: 12, life: 18, max: 18, col: '255,220,150' });
   for (let i = 0; i < 14; i++) parts.push({ type: 'spark', x: x + (d.x < 480 ? -8 : 8), y: GROUND - y - 40 + rnd(-40, 40), vx: rnd(-5, 5) + (d.x < 480 ? 5 : -5), vy: rnd(-6, 2), life: 16, max: 16, col: '255,225,170' });
   for (let i = 0; i < 6; i++) dustAt(x + rnd(-24, 24), true);
-  d.hp = Math.max(1, d.hp - TW_DMG); d.flash = 8; // (the smash itself never knocks out: the next blow does)
+  d.hp = Math.max(1, d.hp - Math.min(TW_DMG, typeof cbRoom === 'function' ? cbRoom(d) : TW_DMG)); d.flash = 8; // (the smash itself never knocks out: the next blow does)
   if (a) { a.meter = Math.min(a.ch.meterMax || 100, a.meter + TW_DMG * MP_HIT); }
   d.combo = (d.combo || 0) + 1;
 }
@@ -30419,6 +30419,27 @@ if (HD_ON && typeof dmgTune === 'function') {
 </script>
     <script>
 'use strict';
+/* ================= One ceiling for every combo (1.8.4, owner: 'the maximum combo should be 289 and everyone average to that') =================
+   (1) A combo without a super never does more than CB_MAX in all. A super inside it is not counted and adds its own damage on top.
+   (2) CB_TUNE brings each fighter's strongest full combo (two lifts, two bounces, a finisher) to about that number:
+       end  = damage of the blows from the third lift / bounce on (short combos do not change)
+       over = [from, x]: damage of the blows once the combo has done that much (Tetsu, Uru: theirs were above it; Tanaka: his change of form starts the lifts and bounces again)
+   Measure with tools/qa/full-course.js. Loaded after damage-tune.js and hohen-damage.js. */
+const CB_ON = true, CB_MAX = 289, CB_TUNE = { brawler: { over: [200, 0.38] }, tamer: { over: [215, 0.55] }, salary: { over: [220, 0.36] }, staff: { end: 1.42 }, psychic: { end: 1.1 }, paladin: { end: 1.4 }, kappa: { end: 1.93 },
+  gunman: { end: 1.11 }, alchemist: { end: 2.2 }, kagu: { end: 2.2 }, mirai: { end: 1.72 }, miles: { end: 1.25 } };
+const cbDone = d => Math.max(0, (d.cbHp == null ? d.hp : d.cbHp) - d.hp - (d.cbSup || 0)); // what this combo has done so far, supers left out
+const cbRoom = d => CB_ON ? Math.max(0, CB_MAX - cbDone(d)) : 1e9;
+if (CB_ON) { const base = dmgTune;
+  dmgTune = function (a, h, dmg) {
+    let out = base.apply(this, arguments); const d = other(a); if (!d || h.noDmg) return out;
+    if (!(d.combo > 1)) { d.cbHp = d.hp; d.cbSup = 0; }
+    if (h.superHit || (a.move && a.move.super)) { d.cbSup += Math.min(out, d.hp); return out; }
+    const q = CB_TUNE[a.key]; if (q && d.combo > 1 && out > 0) { let k = 1; if (q.end && (d.rises || '').length >= 3) k *= q.end; if (q.over && cbDone(d) > q.over[0]) k *= q.over[1]; if (k !== 1) out = Math.max(1, Math.round(out * k)); }
+    return Math.min(out, cbRoom(d)); }; }
+
+</script>
+    <script>
+'use strict';
 /* ================= Lyra: gravity wells on the ground ← ← + U / ← ← + I (1.7.19, owner) =================
    No damage, no stun, no meter: a well opens on the floor in front of her and pulls the opponent toward its centre and holds them there.
    They can still guard, attack and jump, but cannot walk or dash out of it while it lasts; someone jumping inside it is dragged down.
@@ -30667,7 +30688,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'テツ：突進の無敵は発生中だけに。射撃は防げず、1発だけ耐えます。パワーアップ中は1.25倍・アーマー1発、気功波のダメージも減少。',
       'ミライ：空中攻撃がアーマー技に負けるように。',
       '全キャラ：ステージの端から端まで届く技をなくしました（大地踏み、水晶の嵐、大いなる業、ラッシュアワー急行、ミライの空中超必殺技など）。',
-      'ホーエン：コンボのダメージをさらに下げました（最大で約20％減）。',
+      'ホーエン：コンボのダメージをさらに下げました。',
+      '全キャラ：超必殺技を使わないコンボは最大289ダメージに。最大コンボの威力もほぼ同じに揃えました。',
       'コンボ見本：11人に「最大」コンボ（打ち上げ2回・バウンド2回・締め）を追加。',
     ] },
   { v: '1.8.3', date: '2026-12-25', notes: [
