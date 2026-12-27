@@ -15,7 +15,7 @@ const ARMOR_TABLE = { // key: { label: [first armored frame, hits absorbed] }  (
   kagu: { 'Third Form: Layered Flames': [6, 1] },
   mirai: { 'Jet Knuckle': [6, 1], 'Jet Charge': [4, 1] },
   tamer: { 'Don: Stampede Carry': [6, 1] },
-  alchemist: { 'Elbow Drive': [6, 1] },
+  alchemist: { 'Elbow Drive': [6, 1] }, // (only inside a combo: as an opener it is an armor break, js/armor-break.js)
   kappa: { 'Pounce': [4, 1] }, // (→ → + K: owner asked for it although it is a 中段 — see ARMOR_KEEP)
 };
 // armor that existed before and is NOT allowed any more: these are 中段 / 下段 moves

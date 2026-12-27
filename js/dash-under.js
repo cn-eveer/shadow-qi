@@ -5,6 +5,8 @@
    (1) ANY ground dash (Guard Dash and, since the owner's 'every other dash is the same', every dash technique) that finds its opponent off the floor runs on and
        comes out on the other side (Guard Dash: its 280 px, DU_TRAVEL; a technique: until it is clear of them, DU_CLEAR; Miles's runs already pass through people); it still hits nobody in the air, and nobody it has already passed.
    (2) After any ground dash (techniques too): if the jumper does land on him, the two slide apart over a few frames (DU_SLIDE px a frame each), never in one jump.
+   (3) A THROW that is jumped over does the same (owner: 'throws should go pass through when jumped over'): the thrower runs on underneath and comes out behind them, no shove.
+       Hohen's Orbit Clutch stands still by design: there the jumper only slides past. Before: he stopped dead under the jumper and they were shoved up to 55 px in one frame.
    DU_ON = false switches it off. */
 let DU_ON = true;
 const DU_SLIDE = 9;
@@ -12,15 +14,17 @@ const DU_CLEAR = 78; // (a dash technique runs on until it is this far past the 
 const duTackle = mv => !!(mv.kTackle || mv.id === 'alDesperate');
 const duAir = o => o.y > 0 && (o.state === 'jump' || o.state === 'attack') && !o.juggle && !o.kJug;
 const DU_TRAVEL = 280;
+const duThrow = mv => !!(mv.grab || mv.kGrab || mv.id === 'urBackThrust' || mv.label === 'Orbit Clutch') && !mv.airCatch && !mv.super;
 const duFree = f => f.hidden || f.grabLock > 0 || ['knock', 'down', 'roll', 'broll', 'getup', 'ko', 'caught', 'lowclash', 'hitstun', 'blockstun'].includes(f.state);
 let duPair = null; // (the two are passing each other right now)
 { const base = update; update = function (f, o, inp) {
   const x0 = f ? f.x : 0, m0 = f && f.move, r = base.apply(this, arguments);
   if (!DU_ON || !f || !o || f.state !== 'attack' || !f.move) return r;
-  const mv = f.move; if (!prDash(mv) || f.y > 8) return r;
+  const mv = f.move; const thr = duThrow(mv); if (!(prDash(mv) || thr) || f.y > 8 || f.th) return r;
   if (mv.duX0 == null) { mv.duX0 = m0 === mv ? x0 : f.x; mv.duDir = f.kDir || f.facing; }
-  if (!f.hitConnected && !f.lastResult && duAir(o) && Math.abs(o.x - f.x) < 200) { mv.duOn = duTackle(mv) || (f.key !== 'miles' && !aaBlow(f, null)); duPair = { f, o }; }
+  if (!f.hitConnected && !f.lastResult && duAir(o) && Math.abs(o.x - f.x) < 200) { mv.duOn = duTackle(mv) || thr || (f.key !== 'miles' && !aaBlow(f, null)); duPair = { f, o }; }
   if (!mv.duOn || f.hitConnected || f.lastResult) return r;
+  if (thr && (mv.label === 'Orbit Clutch' || mv.id === 'urBackThrust')) return r; // (he never moves in that throw)
   const dir = mv.duDir; if (mv.duRan && (f.x - x0) * dir < 0) f.x = x0; // (some moves carry their own spot to stop at: never pulled back to it)
   const done = (f.x - mv.duX0) * dir, step = (f.x - x0) * dir;
   if (step > 1 || (mv.kTackle && f.mf >= 5) || (!duTackle(mv) && f.mf >= mv.startup - 4)) mv.duRan = true; // (also from up close, where he had no way to go)

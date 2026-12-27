@@ -55,7 +55,7 @@
   const OWN = { brawler: { inv: [' Tetsu’s charges are like this only while they start up; shots still hurt him.', 'テツの突進は発生中だけこれ。射撃は当たる。'] },
     mirai: { inv: [' Mirai’s air attacks are like this. Anti-air and armored moves still catch her.', 'ミライの空中攻撃もこれ。対空技とアーマー技は当たる。'] } };
   const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', 'アーマー破り'], prj: ['Projectile', '飛び道具'] };
-  const BRK = { brawler: 'ffU', psychic: 'ffJ', paladin: 'ffI', salary: 'ffK', alchemist: 'bbU', mirai: 'ffI', tamer: 'ffK', miles: 'ffK' }; // (js/armor-break.js)
+  const BRK = { brawler: ['ffJ'], psychic: ['ffU'], paladin: ['ffI'], kappa: ['ffI'], gunman: ['bbI'], salary: ['ffK'], alchemist: ['bbI'], tamer: ['ffK'], miles: ['ffK', 'bbK'] }; // (js/armor-break.js)
   // shots and thrown things: what the damage run saw as a projectile (6th number of js/move-damage.js), plus those the engine hits with a box of its own; minus Lyra's spells that appear on the spot
   const PRJ = { ninja: ['air:ffU'], brawler: ['ffO'], psychic: ['bbO', 'air:ffU'], kappa: ['ffI'], gunman: ['bbO', 'ffO'], alchemist: ['air:ffU'], mirai: ['bbO'] }, NOPRJ = { psychic: ['bbJ', 'bbK', 'ffI', 'ffJ'] };
   const DM = [['Hit / counter', 'Guarded', 'Guard meter', 'Their MP: hit / guard'], ['命中・<wbr>カウンター', 'ガード時', 'ガード<wbr>ゲージ', '相手のMP<br>命中/ガード']];
@@ -109,7 +109,7 @@
       if (c) { used.add(c); const hits = said.split('·')[1]; lab.insertAdjacentHTML('beforeend', `<span class="ht ht-${c}">${HEAD[c][li]}</span>` + (hits ? `<span>${hits.trim()}</span>` : '')); }
       for (const g of td.querySelectorAll('.tg')) { const k = Object.keys(TAG).find(n => g.classList.contains(n)); if (k) used.add(k); lab.appendChild(g); }
       const ck = mdRow(tr), again = !ck || first.has(ck); if (ck) first.add(ck);
-      if (!again && BRK[key] === ck) { used.add('brk'); lab.insertAdjacentHTML('beforeend', `<span class="tg brk">${BADGE.brk[li]}</span>`); }
+      if (!again && (BRK[key] || []).includes(ck)) { used.add('brk'); lab.insertAdjacentHTML('beforeend', `<span class="tg brk">${BADGE.brk[li]}</span>`); }
       const shots = key === 'gunman' && /^(in the air|空中)/i.test(cmd); // (her air shots share one row)
       if (shots || (!again && !(NOPRJ[key] || []).includes(ck) && ((dmg && dmg[ck] && dmg[ck][5]) || (PRJ[key] || []).includes(ck)))) { used.add('prj'); lab.insertAdjacentHTML('beforeend', `<span class="tg prj">${BADGE.prj[li]}</span>`); }
       tr.insertBefore(lab, tr.children[1]); tr.classList.add('cols');

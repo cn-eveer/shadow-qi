@@ -127,8 +127,7 @@ function hwSource(f) {
   if (f.gw) return (f.gw.n || 0) < HW_CHAIN && (f.gw.ph !== 'go' || f.gw.t > 2) && !(f.gw.ph === 'out' && f.gw.pt > (f.gw.hit ? HW_LATE : 2)) ? 'gw' : null; // (once it starts to fade it is gone: no calling it back)
   if (f.hgW) return 'guard';
   if (f.state === 'attack' && f.move && f.move.id === 'alShield') return 'raise'; // (pressed while he is still calling the wall up: kept)
-  const a = f.golem.act; if (AB_ON && f.golem.abShut && ((a && a.kind === 'collapse') || (f.state === 'attack' && f.move && f.move.abOpen))) return null; // (1.8.4: Collapse as an armor break leads to no combo)
-  return a && a.kind === 'collapse' ? (hwStands(f, a) ? 'fall' : null) : f.state === 'attack' && f.move && f.move.id === 'alFan' ? 'raise' : null; }
+  const a = f.golem.act; return a && a.kind === 'collapse' ? (hwStands(f, a) ? 'fall' : null) : f.state === 'attack' && f.move && f.move.id === 'alFan' ? 'raise' : null; }
 function hwReady(f, src) { // can it start this frame?
   if (src === 'raise') return false;
   if (src === 'guard') return f.hgW.age >= 8;
