@@ -327,6 +327,7 @@ const lyTrapOf = (L, k) => L && L.key === 'psychic' && isSpec(L) && L.lyTrap && 
   const r = base.apply(this, arguments);
   for (const q of SEALS) { const T = q.T;
     if (f.y <= 0 && FL.includes(f.state) && (Math.abs(x0 - T.x) < R || Math.abs(f.x - T.x) < R)) { f.x = x0; f.vx = 0; if (f.state === 'dash' || f.state === 'bdash') setState(f, 'stand'); lyTrigger(L, q.k, f); break; }
+    else if (f.y <= 0 && f.state === 'attack' && f.move && (f.move.parry || f.move.deflect) && !(f.invul > 0) && Math.abs(f.x - T.x) < R) { lyTrigger(L, q.k, f); break; } // (1.8.4: a stance no longer makes the seal wait: live, it breaks the seal; in its start-up or recovery it is hit)
     else if (f.state === 'attack' && f.move && !hasArmor(f) && Math.abs(f.x - x0) > 0.01) { // a technique that carries them sideways (a dash, a vanish, a leap, a grab) without armor can't get through the seal: it stops at its edge, whatever it does in between
       const lo = T.x - R, hi = T.x + R, a0 = Math.min(x0, f.x), b0 = Math.max(x0, f.x);
       if (b0 > lo && a0 < hi) { f.x = x0 <= lo ? lo : x0 >= hi ? hi : x0; f.vx = 0; if (!(f.invul > 0 || f.hidden)) lyTrigger(L, q.k, f); break; } } } // (an invincible or vanished one is held at the edge, and the seal waits until it can be hit)

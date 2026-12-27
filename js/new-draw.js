@@ -55,19 +55,21 @@ function kgBlade(f, o) {
   if (!f) return o.armed ? { th: nfRad(28), k: 1, es: -1, fire: NF.openingFlame } : null;
   if (f.key !== 'kagu') return null;
   const pw = f.kAwake > 0, eng = !!f.kgFlame || !!(f.state === 'attack' && f.move && f.move.kgFlamed), fm = eng ? 1.7 : 1 + (0.54 / (typeof KG_FLAME !== 'undefined' ? KG_FLAME.need : 7)) * (f.kgHits || 0); // (each hit landed warms the blade; eng: the katana is engulfed — see the flame rule in new-style.js)
-  if (f.state === 'guard' || f.state === 'blockstun') return { th: nfRad(82), k: 1, es: 1, fire: eng ? 1.9 : pw ? 1.2 : 0.3, eng };
+  if (f.state === 'guard' || f.state === 'blockstun') return { th: nfRad(82), k: 1, es: -1, fire: eng ? 1.9 : pw ? 1.2 : 0.3, eng };
   if (f.state === 'win') return { th: nfRad(-34), k: 1, es: -1, fire: 0.5 };
   const A = nfAct(f);
   if (!A) return (pw || eng) && !['hitstun', 'knock', 'down', 'getup', 'ko', 'stunned'].includes(f.state) ? { th: nfRad(eng ? -30 : -38), k: 1, es: -1, fire: eng ? 1.9 : 1.1, eng } : null; // (the mantle: carried drawn and low, burning)
   const S = KG_SW[A.l]; if (!S) return { th: nfRad(20), k: 1, es: -1, fire: 0.5 };
   if (S.sheath) return null;
   const fire = (S.fire || 1) * (A.normal ? 0.75 : A.sup ? 1.25 : 1) * (pw ? 1.35 : 1) * fm, d = A.d;
-  if (S.hold != null) return { th: nfRad(S.hold), k: 1, es: 1, fire, eng };
+  if (S.hold != null) return { th: nfRad(S.hold), k: 1, es: -1, fire, eng }; // (1.8.4: held upright, the edge looks at the opponent; it looked back at him)
   if (S.th != null) return { th: nfRad(S.th), k: 1, es: -1, fire, eng, trail: d >= -2 ? { thrust: true, al: d <= A.act ? 1 : Math.max(0, 1 - (d - A.act) / 7), grow: nfEase((d + 2) / 3) } : null };
   if (S.iai && d < -4) return null;
   const k = S.k == null ? 1 : S.k, s = nfEase((d + 4) / 5), th = S.a[0] + (S.a[1] - S.a[0]) * s;
   const held = Math.max(1, A.act - 2); // (a cut that lands several times: the crescent stays lit while it is still cutting)
-  return { th: nfRad(th), k, es: S.a[1] > S.a[0] ? 1 : -1, fire, eng,
+  // which side the edge is on (1.8.4): it leads the cut; a level reap is seen with the edge down; after a rising cut he turns the wrist and the edge comes round to the opponent
+  const es = k < 0.8 ? (Math.cos(nfRad(th)) >= 0 ? -1 : 1) : S.a[1] < S.a[0] ? -1 : d <= held + 1 ? 1 : 1 - 2 * nfEase((d - held - 1) / 6);
+  return { th: nfRad(th), k, es, fire, eng,
     trail: d >= -4 ? { t0: nfRad(S.a[0] + (S.a[1] - S.a[0]) * nfEase((d - held) / 8)), t1: nfRad(th), k, al: d <= held ? 1 : Math.max(0, 1 - (d - held) / 9) } : null };
 }
 const KG_BL = 62; // the blade's length
@@ -89,23 +91,18 @@ function kgTrail(h, T, fire, c) { // the crescent a cut leaves: brightest at the
       ctx.fillStyle = `rgba(${body},${0.55 * al})`; ctx.beginPath(); ctx.moveTo(h[0] + p0[0] * R, h[1] + p0[1] * R); ctx.quadraticCurveTo(h[0] + p1[0] * (R + hgt * 0.4), h[1] + p1[1] * (R + hgt * 0.4), h[0] + back[0] * (R + hgt), h[1] + back[1] * (R + hgt)); ctx.lineTo(h[0] + p1[0] * R, h[1] + p1[1] * R); ctx.closePath(); ctx.fill(); } }
   ctx.restore();
 }
-function kgKatana(h, B, c) { // the katana in hand: wrapped hilt, guard, collar, a curved blade with its temper line; flame along it
-  const ux = Math.cos(B.th), uy = Math.sin(B.th) * B.k, m = Math.max(0.3, Math.hypot(ux, uy)), dx = ux / m, dy = uy / m, L = KG_BL * m, nx = -dy * B.es, ny = dx * B.es; // (n: toward the edge)
+function kgKatana(h, B, c) { // the katana in hand (redrawn 1.8.4): a long bound grip, a round guard, a collar, a slim single-edged blade that bends toward its back, a slanted point, a temper line. Fire burns BEHIND the steel
+  const side = B.es < 0 ? -1 : 1, bend = Math.max(0.25, Math.abs(B.es)), ux = Math.cos(B.th), uy = Math.sin(B.th) * B.k, m = Math.max(0.3, Math.hypot(ux, uy)), dx = ux / m, dy = uy / m, L = KG_BL * m, nx = -dy * side, ny = dx * side; // (n: toward the edge; bend: how much of the curve shows while the wrist turns)
   const at = (d, w) => [h[0] + dx * d + nx * w, h[1] + dy * d + ny * w];
-  seg(at(-12, 0), at(6, 0), 4.8, '#1c1a24'); for (let i = 0; i < 4; i++) { seg(at(-10 + i * 4, -1.7), at(-8 + i * 4, 1.7), 1, '#d6c596'); seg(at(-10 + i * 4, 1.7), at(-8 + i * 4, -1.7), 1, '#d6c596'); } dot(at(-12.5, 0), 2.7, '#c9a227');
-  seg(at(7, -6.2), at(7, 6.2), 3.4, '#c9a227'); seg(at(7, -4.8), at(7, 4.8), 1.5, '#2a2420'); seg(at(8.6, 0), at(12, 0), 4.6, '#e3bd52');
-  const N = 9, sori = 5.6 * m, cv = q => sori * 4 * q * (1 - q) * 0.9, wd = q => 4.3 - 1.3 * q, cen = q => at(12 + L * q, cv(q) - sori * 0.6);
-  const back = [], edge = []; for (let i = 0; i <= N; i++) { const q = i / N * 0.93, p = cen(q), w = wd(q) / 2; back.push([p[0] - nx * w, p[1] - ny * w]); edge.push([p[0] + nx * w, p[1] + ny * w]); }
-  const pe = cen(1), tip = [pe[0] - nx * 1.4, pe[1] - ny * 1.4];
-  ctx.fillStyle = '#dde5f0'; ctx.beginPath(); ctx.moveTo(back[0][0], back[0][1]); for (const p of back) ctx.lineTo(p[0], p[1]); ctx.lineTo(tip[0], tip[1]); for (let i = N; i >= 0; i--) ctx.lineTo(edge[i][0], edge[i][1]); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = 'rgba(70,78,96,.65)'; ctx.lineWidth = 0.7; ctx.stroke();
-  ctx.strokeStyle = '#aab6c9'; ctx.lineWidth = 0.8; ctx.beginPath(); for (let i = 0; i <= N; i++) { const p = mid(back[i], edge[i], 0.36); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); } ctx.stroke(); // the ridge
-  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.1; ctx.beginPath(); for (let i = 0; i <= N * 2; i++) { const q = i / (N * 2) * 0.93, p = cen(q), w = wd(q) / 2 - 0.9 - 0.45 * Math.sin(i * 2.2); const x = p[0] + nx * w, y = p[1] + ny * w; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.lineTo(tip[0], tip[1]); ctx.stroke(); // the temper line (hamon)
-  if (B.fire > 0) { const [rim, body, core] = kgFire(c), fl = B.fire, t = globalT; ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    const a = cen(0.1), b = cen(1); seg(a, b, 9 * fl, `rgba(${rim},.26)`); seg(cen(0.2), b, 4.6 * fl, `rgba(${body},.6)`); seg(cen(0.3), b, 1.6, `rgba(${core},.9)`);
-    for (let i = 0; i < 7; i++) { const q = 0.16 + i * 0.125, p = cen(q), hgt = (6 + 8 * nfFlick(t, i)) * fl, bx = -nx, by = -ny; // tongues off the back of the blade
-      ctx.fillStyle = `rgba(${i % 2 ? body : rim},.5)`; ctx.beginPath(); ctx.moveTo(p[0] - dx * 3.4, p[1] - dy * 3.4); ctx.quadraticCurveTo(p[0] + bx * hgt * 0.5 - dx * 5, p[1] + by * hgt * 0.5 - dy * 5 + hgt * 0.25, p[0] + bx * hgt - dx * 7, p[1] + by * hgt - dy * 7 + hgt * 0.5); ctx.quadraticCurveTo(p[0] + bx * hgt * 0.4 + dx * 3, p[1] + by * hgt * 0.4 + dy * 3, p[0] + dx * 3.4, p[1] + dy * 3.4); ctx.closePath(); ctx.fill(); }
-    dot(tip, 3.2 * fl, `rgba(${core},.8)`); ctx.restore(); }
+  const cv = q => (3.4 * q - 11.4 * q * q) * m * bend, wd = q => 4.9 - 1.1 * q, cen = q => at(12 + L * q, cv(q)), N = 14, Q = 0.93;
+  const back = [], edge = [], ridge = [], ham = []; for (let i = 0; i <= N; i++) { const q = i / N * Q, w = wd(q) / 2, P = v => at(12 + L * q, cv(q) + v); back.push(P(-w)); edge.push(P(w)); ridge.push(P(-w * 0.3)); ham.push(P(w * 0.3 + Math.sin(i * 1.9) * 0.45)); }
+  const tip = at(12 + L, cv(1) - wd(1) * 0.55), fill = (A, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(A[0][0], A[0][1]); for (const p of A) ctx.lineTo(p[0], p[1]); ctx.lineTo(tip[0], tip[1]); for (let i = N; i >= 0; i--) ctx.lineTo(edge[i][0], edge[i][1]); ctx.closePath(); ctx.fill(); };
+  if (B.fire > 0 && !B.eng) { const [rim, body] = kgFire(c), fl = B.fire, t = globalT; ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    seg(cen(0.15), cen(1), 11 * fl, `rgba(${rim},.2)`);
+    for (const [hh, col, al] of [[13, rim, 0.3], [7.5, body, 0.42]]) { ctx.fillStyle = `rgba(${col},${al})`; ctx.beginPath(); const n = 12, b0 = at(12 + L * 0.12, cv(0.12) - 2); ctx.moveTo(b0[0], b0[1]); // one soft sheet of fire off the back of the blade, highest near the point
+      for (let i = 0; i <= n; i++) { const q = 0.12 + i / n * 0.86, e = Math.sin(Math.PI * Math.min(1, (q - 0.12) / 0.86 * 0.72 + 0.02)), v = hh * fl * e * (0.72 + 0.28 * Math.sin(q * 11 - t * 0.42)), p = at(12 + L * q - v * 0.45, cv(q) - 2 - v); ctx.lineTo(p[0], p[1] + v * 0.12); }
+      const e1 = at(12 + L, cv(1) - 1.5); ctx.lineTo(e1[0], e1[1]); for (let i = n; i >= 0; i--) { const p = cen(0.12 + i / n * 0.86); ctx.lineTo(p[0], p[1]); } ctx.closePath(); ctx.fill(); }
+    ctx.restore(); }
   if (B.eng) { const t = globalT, blue = /^#[0-6]/.test(c.flame || '#f'), rim = blue ? '120,110,255' : '255,38,92', body = blue ? '150,220,255' : '255,196,64', core = '255,255,255'; // engulfed: a look of its own — crimson and gold, a white core, flame wrapping the blade, a fireball at the tip (the plain fire is orange)
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     seg(cen(0.04), cen(1), 20, `rgba(${rim},.2)`); seg(cen(0.04), cen(1), 9, `rgba(${body},.45)`); seg(cen(0.06), cen(1), 2.6, `rgba(${core},.95)`);
@@ -117,6 +114,15 @@ function kgKatana(h, B, c) { // the katana in hand: wrapped hilt, guard, collar,
       ctx.quadraticCurveTo(p[0] + dx * 2, p[1] + dy * 2, p[0] + dx * 5, p[1] + dy * 5); ctx.closePath(); ctx.fill(); }
     const tp = cen(1); dot(tp, 11 + 3 * Math.sin(t * 0.5), `rgba(${rim},.4)`); dot(tp, 6.5, `rgba(${body},.75)`); dot(tp, 3.4, `rgba(${core},.95)`); // the fireball at the tip
     ctx.restore(); }
+  // the steel: a dark back, the flat, the bright tempered edge
+  fill(back, '#8f9bb2'); fill(ridge, '#ccd6e4'); fill(ham, '#ffffff');
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'butt'; ctx.strokeStyle = '#38415a'; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(back[0][0], back[0][1]); for (const p of back) ctx.lineTo(p[0], p[1]); ctx.lineTo(tip[0], tip[1]); ctx.lineTo(edge[N][0], edge[N][1]); ctx.stroke();
+  ctx.strokeStyle = '#7d89a0'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(back[N][0], back[N][1]); ctx.lineTo(edge[N][0], edge[N][1]); ctx.stroke(); // (where the point begins)
+  // the grip: pale skin under a dark binding, a cap at the end; the guard seen from the side; the collar
+  ctx.lineWidth = 5; ctx.strokeStyle = '#efe7d2'; ctx.beginPath(); ctx.moveTo(...at(7, 0)); ctx.lineTo(...at(-17, -0.8)); ctx.stroke(); ctx.strokeStyle = '#1d2347'; ctx.lineWidth = 1.6; for (let i = 0; i < 6; i++) { const d = 6 - i * 4; ctx.beginPath(); ctx.moveTo(...at(d, -2.5)); ctx.lineTo(...at(d - 4, 2.3)); ctx.moveTo(...at(d, 2.5)); ctx.lineTo(...at(d - 4, -2.7)); ctx.stroke(); }
+  ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 5.8; ctx.beginPath(); ctx.moveTo(...at(-16, -0.8)); ctx.lineTo(...at(-19, -0.9)); ctx.stroke();
+  const g0 = at(8, 0), an = Math.atan2(dy, dx); for (const [rx, ry, col] of [[2.5, 7.6, '#c9a227'], [1.4, 6.2, '#2b2430']]) { ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(g0[0], g0[1], rx, ry, an, 0, Math.PI * 2); ctx.fill(); }
+  ctx.strokeStyle = '#e8c25a'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(...at(9.6, 0)); ctx.lineTo(...at(13, 0.2)); ctx.stroke(); ctx.restore();
 }
 
 /* ---------------------------------------------------------------- Mirai: what each gadget shows ---------------------------------------------------------------- */
@@ -161,7 +167,7 @@ function drawKagu(J, C0, o) {
   const up = (p, d, k) => [p[0] + td[0] * d + n[0] * k, p[1] + td[1] * d + n[1] * k];
   const hb = up(J.hip, 7, -2);
   const scabbard = () => { const tip = [hb[0] - 40, hb[1] - 15], hilt = [hb[0] + 10, hb[1] + 3];
-    seg(tip, hilt, 5.8, c.saya); seg(mid(tip, hilt, 0.04), mid(tip, hilt, 0.96), 1.4, sh(c.saya, 46)); seg([tip[0] + 1, tip[1] + 0.4], [tip[0] + 5, tip[1] + 1.9], 6, '#c9a227'); seg(mid(tip, hilt, 0.9), hilt, 6.2, '#c9a227');
+    { const mm = mid(tip, hilt, 0.5), bow = (w, col, k) => { ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(tip[0], tip[1] + k); ctx.quadraticCurveTo(mm[0] - 1.6, mm[1] + 5.4 + k, hilt[0], hilt[1] + k); ctx.stroke(); ctx.restore(); }; bow(5.8, c.saya, 0); bow(1.2, sh(c.saya, 46), 1); } /* (worn edge up: it bows upward) */ seg([tip[0] + 1, tip[1] + 0.4], [tip[0] + 5, tip[1] + 1.9], 6, '#c9a227'); seg(mid(tip, hilt, 0.9), hilt, 6.2, '#c9a227');
     { const k0 = mid(tip, hilt, 0.68); seg(k0, [k0[0] - 3, k0[1] - 9 + Math.sin(t * 0.13) * 1.2], 1.8, c.trim); seg(mid(tip, hilt, 0.64), mid(tip, hilt, 0.72), 6.4, c.trim); } // the cord
     if (!drawn) { const ux = (hilt[0] - tip[0]) / 52.2, uy = (hilt[1] - tip[1]) / 52.2, g0 = [hilt[0] + ux * 2, hilt[1] + uy * 2], e = [hilt[0] + ux * 19, hilt[1] + uy * 19];
       seg([g0[0] - uy * 6, g0[1] + ux * 6], [g0[0] + uy * 6, g0[1] - ux * 6], 3.2, '#c9a227'); seg(g0, e, 4.8, '#1c1a24'); for (let i = 0; i < 4; i++) dot([g0[0] + ux * (4 + i * 4), g0[1] + uy * (4 + i * 4)], 1.1, '#d6c596'); dot(e, 2.6, '#c9a227'); } };

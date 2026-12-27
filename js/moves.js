@@ -704,7 +704,7 @@ function specialMoveBase(id) {
         for (let i = 0; i <= 16; i++) { const u = i / 16, x = lerp(x0, x1, u); ctx.lineTo(x, GROUND - (16 + 70 * u * u) * k - Math.sin(globalT * 0.4 + i) * 4); }
         ctx.lineTo(x1, GROUND); ctx.closePath(); ctx.fill();
         ctx.strokeStyle = 'rgba(235,250,255,.9)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x1 - d * 10, GROUND - 78 * k, 14 * k, d > 0 ? -Math.PI / 2 : Math.PI / 2, d > 0 ? Math.PI / 2 : Math.PI * 1.5, d < 0); ctx.stroke(); ctx.restore(); } };
-    case 'kpShell': return { id, label: 'Shell Guard', startup: 3, active: 30, recovery: 14, wind: 'crouch', pose: 'kCurl', crouch: true, deflect: [2, 32], destroysProj: true, reflectAll: true,
+    case 'kpShell': return { id, label: 'Shell Guard', startup: 3, active: 30, recovery: 14, wind: 'crouch', pose: 'kCurl', crouch: true, deflect: [4, 33], destroysProj: true, reflectAll: true,
       onStart(f, o) { f.deflected = false; f.facing = -(Math.sign(o.x - f.x) || f.facing); }, // (he turns his back on them: the shell takes it)
       onFrame(f, o, mf) { f.vx = 0; if (mf === 3) sfx('block'); if (f.deflected && mf > 6) { f.deflected = false; startMove(f, specialMove('kpShellSpin'), 1, true); } } };
     case 'kpShellSpin': return { id, label: 'Shell Spin', startup: 4, active: 20, recovery: 16, wind: 'kCurl', pose: 'kCurl', selfMove: true, crouch: true, spin: [4, 24],

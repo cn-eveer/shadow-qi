@@ -8,7 +8,7 @@ const DC_GAP = 140, DC_HOLD = 2, DC_PUSH = 9, DC_LAG = 14;
    holds its clock (it waits to reach a body that the other dash keeps in the way) while the other plays out in full; the held one then hit 40-55 frames
    after contact. DC_ONE: one held dash is enough when the opponent is also in a technique (not a normal, super, parry or grab). */
 let DC_ONE = true;
-const dcTech = m => !!m && !(m.abOn && AB_ON) /* (an armor-break special is not stopped by a clash: js/armor-break.js) */ && !m.normal && !m.inString && !m.super && !m.parry && !m.grab && !m.kGrab;
+const dcTech = m => !!m && !(m.abOn && AB_ON) /* (an armor-break special is not stopped by a clash: js/armor-break.js) */ && !m.normal && !m.inString && !m.super && !m.parry && !m.deflect /* (1.8.4: the kappa's shell is a stance, not a dash: it answers the dash) */ && !m.grab && !m.kGrab;
 { const base = update; update = function (f, o, inp) {
   if (f && o) {
     const mv = f.state === 'attack' && f.move;

@@ -76,7 +76,7 @@
     staff: [['A kung fu fighter with a very long pole.', 'She pokes, sweeps and whirls it like a windmill.', 'Both ends of the stick get used.'], ['長い棍を操るカンフー使い。', '突いて、払って、風車みたいに回す。', '棒は先もお尻も使う。']],
     psychic: [['A quiet sage who floats just above the floor.', 'She never punches: magic circles and crystals do it.', 'Every spell comes out of her long staff.'], ['地面から少し浮いた、静かな賢者。', '拳は使わず、魔法陣と水晶で戦う。', '術はすべて長い杖から出る。']],
     paladin: [['A huge knight in full armour.', 'A shield in one arm, a big sword in the other hand.', 'A dome of light protects him from every side.'], ['全身鎧の大きな聖騎士。', '片腕に盾、片手に大剣。', '光のドームで全方向から身を守る。']],
-    kappa: [['A tall, stooping kappa with a shell and a water dish.', 'Claws, beak, belly slides and splashes of water.', 'No kicks at all.'], ['甲羅と頭のお皿の、のっぽのカッパ。', '爪とくちばし、腹すべりと水しぶき。', '蹴りは一つもない。']],
+    kappa: [['A stooping kappa with a shell and a water dish.', 'Claws, beak, belly slides and splashes of water.', 'No kicks at all.'], ['甲羅と頭のお皿の、猫背のカッパ。', '爪とくちばし、腹すべりと水しぶき。', '蹴りは一つもない。']],
     gunman: [['A gunslinger with a wide hat and two revolvers.', 'Every attack is a shot: no punches, no kicks.', 'She rolls, slides and shoots in midair.'], ['つば広帽と二丁拳銃のガンマン。', '攻撃は全部射撃。パンチもキックもない。', '転がって、滑って、跳びながら撃つ。']],
     salary: [['An office worker with a tie and a briefcase.', 'Cards, staplers and paperwork are his weapons.', 'A tiny angel and devil sit on his shoulders.'], ['ネクタイとカバンの会社員。', '名刺、ホッチキス、書類で戦う。', '両肩に小さな天使と悪魔がいる。']],
     kagu: [['A wandering swordsman with a burning blade.', 'Every attack is a sword cut.', 'Land 5 hits and the blade catches fire: the next cut is stronger.'],

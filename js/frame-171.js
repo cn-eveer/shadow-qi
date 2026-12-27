@@ -181,7 +181,7 @@ const airBB = (a, mv) => { const S = typeof SPEC !== 'undefined' ? (SPEC[a.ch.lo
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments); const mv = a && a.state === 'attack' && a.move, t = mv && mv.f171t; if (!t || !d || mv.startup >= 900) return r;
   const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf);
   if (r === 'hit' && d.state === 'hitstun' && d.pendingStun > 0 && typeof t.hit === 'number') { const total = Math.max(2, left + t.hit), pend = Math.min(d.pendingStun, Math.max(1, total - 1)); d.pendingStun = pend; d.stun = total - pend; } // (a hit that leaves them stunned — Thunder Ball, Qi Wave: the hit-stun plus the stun after it add up to the gap)
-  else if (r === 'hit' && d.state === 'hitstun' && typeof t.hit === 'number' && !a.y) d.stun = Math.max(1, left + t.hit + (d.wasCounter ? (typeof t.ctr === 'number' ? t.ctr - t.hit : counterStunOf(a)) : 0));
+  else if (r === 'hit' && d.state === 'hitstun' && typeof t.hit === 'number' && !a.y) d.stun = Math.max(1, left + t.hit + (d.wasCounter && !CTR_OUT ? (typeof t.ctr === 'number' ? t.ctr - t.hit : counterStunOf(a)) : 0));
   else if (r === 'block' && d.state === 'blockstun' && t.blk != null && (!a.y || t.air)) { const stall = !mv.guardStalled && !mv.super && !h.proj ? GUARD_STALL : 0; let want = left + stall + t.blk; if (want < 1) { mv.recovery += 1 - want; want = 1; } d.stun = want; }
   return r; }; }
 

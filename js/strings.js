@@ -658,7 +658,7 @@ function projBox(p) {
 function parryReflect(tgt, p) {
   const mv = tgt.state === 'attack' && tgt.move;
   if (!mv || !mv.parry || tgt.mf <= mv.startup || tgt.mf > mv.startup + mv.active || !p.owner || (p.owner.key === 'psychic' && (!(typeof PARRY_ALL !== 'undefined' && PARRY_ALL) || mv.projStun)) || p.reflected || ((typeof PARRY_ALL !== 'undefined' && PARRY_ALL) && (p.superHit || (p.h && p.h.superHit)))) return false;
-  const dir = Math.sign(p.vx) || p.dir || 0; if (mv.frontOnly && dir !== -tgt.facing) return false;
+  const dir = Math.sign(p.vx) || p.dir || 0; if (mv.frontOnly && dir !== -tgt.facing && !(typeof PARRY_ALL !== 'undefined' && PARRY_ALL)) return false;
   p.owner = tgt; p.vx = -p.vx || tgt.facing * 8; p.vy = -(p.vy || 0) * 0.5; p.dir = -(p.dir || dir || 1); p.boomerang = 0; p.ft = 999; p.hold = false; p.reflected = true; p.n = 0; p.life = Math.max(p.life || 0, 40);
   if (p.h) p.h = { ...p.h, label: (p.h.label || '') + ' (reflected)' };
   sparks(p.x, GROUND - (p.y || 80), 'block'); sfx('block'); popText(tgt.x, GROUND - 170, 'PARRY!', '125,235,255'); popText(tgt.x, GROUND - 195, 'REFLECT!', '150,215,255');
