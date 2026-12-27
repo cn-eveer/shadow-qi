@@ -387,7 +387,7 @@ function drawKappa(J, C, o) {
   seg(J.hip, J.k1, 10, C.skin); seg(J.k1, J.f1, 9, C.skin); foot(J.k1, J.f1, 9.5, 7, C.skin);
   seg(J.sh, J.head, 9, C.skin);
   ctx.save(); ctx.translate(J.head[0], J.head[1]); ctx.rotate(-Math.atan2(td[0], td[1]));
-  ctx.scale(1.15, 1.15);
+  ctx.scale(typeof KP_PEEK !== 'undefined' && KP_PEEK ? -1.15 : 1.15, 1.15);
   dot([0, 2], 15, C.skin);                                                                                          // a big round head (extra big: he's a chibi)
   ctx.fillStyle = C.beak; ctx.beginPath(); ctx.moveTo(10, 2); ctx.quadraticCurveTo(22, 0, 20, -4); ctx.quadraticCurveTo(14, -6, 9, -3); ctx.closePath(); ctx.fill();
   dot([5.5, 6], 6, '#ffffff'); dot([7, 5.6], 3.8, '#1a1a1a'); dot([8.2, 7.2], 1.5, '#ffffff'); dot([6.2, 4.2], 0.8, '#ffffff');                            // big shiny eye

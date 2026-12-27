@@ -24,7 +24,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Light Wave<small>High. 14F up close (33F from 300 px away) · −5 guarded (+4 from far away) · +4 on hit (+17 from far away). A crescent of light across the stage; long hit-stun and guard-stun, so from far away he is ahead after it.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Shield Throw<small>Mid. 18F up close (33F from 300 px away) · −5 guarded (+4 from far away) · stuns. The shield flung out, spinning (it is off his arm while it flies). It goes through a crouching guard.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Rampart Charge<span class="tg arm">Armor</span><small>High. 17F · −12 guarded · +3 on hit. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Judgement Thrust<small>High (body). 27F · −28 guarded · knockdown (inside a combo it lifts them). A lunging thrust with a blade of light. Armor break: it goes straight through armor (the Guard Dash too). Slower to start, and slow to recover when it misses or is guarded.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Judgement Thrust<small>High. 17F · −23 guarded · launches. A lunging thrust with a blade of light.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Crouching Slash<small>Low. 22F · −8 guarded · +4 on hit. He runs in low and cuts at their legs.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Crusader Leap<span class="tg ovh">Mid</span><small>Mid. 24F up close (30F from afar) · −19 guarded · bounces them. A heavy leap; he crashes down sword first.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Bulwark Parry<small>A shield parry from the 4th frame for 14 frames. A blow from the front is caught and he shoves them far away, unhurt. Works even while guarding. It also parries jump attacks and mids from above, and holds 12 frames longer against them.</small></td><td class="cmd">← ← + U</td></tr>
@@ -85,7 +85,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>光波<small>上段。近くで14F（300px離れると33F）・ガード−5（遠くからは+4）・ヒット+4（遠くからは+17）。光の三日月が画面を飛ぶ。のけぞり・ガード硬直が長く、遠くから当たったあとはアルドリックが有利。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>盾投げ<small>中段。近くで18F（300px離れると33F）・ガード−5（遠くからは+4）・ヒット：気絶。盾を回転させて投げる（飛んでいる間は腕から外れる）。しゃがみガードを抜ける。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>城壁突撃<span class="tg arm">アーマー</span><small>上段。17F・ガード−12・ヒット+3。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>裁きの突き<small>上段（胴）。27F・ガード−28・ダウン（コンボ中は打ち上げ）。光の刃をのばす突進突き。アーマー破り：ガードダッシュも含めてアーマーごと当たる。出が遅く、空振りやガードでは大きなすき。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>裁きの突き<small>上段。17F・ガード−23・打ち上げ。光の刃をのばす突進突き。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>しゃがみ斬り<small>下段。22F・ガード−8・ヒット+4。低く駆け込み足元を斬る。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>聖戦の跳躍<span class="tg ovh">中段</span><small>中段。近くで24F（遠いと30F）・ガード−19・バウンド。重い跳躍から剣ごと落下する。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>盾受け流し<small>4フレ目から14フレ続く盾の構え。正面の攻撃を受けると遠くへ突き放す（ダメージなし）。ガード中にも出せる。空中攻撃と中段には12フレーム長く効く。</small></td><td class="cmd">← ← + U</td></tr>

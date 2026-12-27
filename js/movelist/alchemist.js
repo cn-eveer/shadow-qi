@@ -31,7 +31,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Shoulder Break <small>The golem charges from where it is (about 150px), launches, 60 damage, can be guarded. In a juggle: rams them into the floor (bounce).</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>Lunge Grab <small>It leaps the last 100px and grabs: 90, can’t be guarded. Jump it. In a juggle: catches them and hurls them down in front of Hohen (bounce).</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>Quake Stomp <small>It stamps the ground around its feet: a low that launches, 50 damage. In a juggle: stamps them into the floor (bounce).</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Elbow Drive <small>For: getting close himself. He cocks the elbow far back, stones click onto it, and he steps in (frame 26). −28 on guard, +8 on hit. No armor of its own. Armor break: it goes straight through armor (the Guard Dash too). Slower to start, and slow to recover when it misses or is guarded.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Elbow Drive <small>For: getting close himself. He steps in with a stone elbow. +4 on hit. No armor of its own. Armor break: it goes straight through armor (the Guard Dash too). First hit on frame 7, 40F recovery, −28 guarded.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td colspan="2"><b>Strings (guarded, the finisher leaves him about 16–18 frames behind)</b></td></tr>
           <tr><td>U, U → Falling Moons <small>Overhead (mid): a crouching guard fails.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>U</kbd></td></tr>
           <tr><td>U, U → Skimming Stones <small>Low: a standing guard fails.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>J</kbd></td></tr>
@@ -107,7 +107,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>肩砕き <small>その場から突進（約150px）、打ち上げ、60ダメージ、ガード可能。追撃中：床へ叩きつける（バウンド）。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>飛び掴み <small>最後の100pxを飛んで掴む：90ダメージ、ガード不能。しゃがみかジャンプで避ける。追撃中：空中で掴み、博士の前へ投げ落とす（バウンド）。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>地鳴らし <small>足元を踏み鳴らす下段。打ち上げる、50ダメージ。追撃中：床へ踏みつける（バウンド）。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>岩肘突進 <small>用途：博士が自分で近づく。肘を大きく引いて石をまとい、踏み込む（26F）。ガードで−28、ヒットで+8。自分のアーマーはない。アーマー破り：ガードダッシュも含めてアーマーごと当たる。出が遅く、空振りやガードでは大きなすき。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>岩肘突進 <small>用途：博士が自分で近づく。石の肘で踏み込む。ヒットで+4。自分のアーマーはない。アーマー破り：ガードダッシュも含めてアーマーごと当たる。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td colspan="2"><b>連続技（ガードされると締めの後は約16〜18フレーム不利）</b></td></tr>
           <tr><td>U、U → 落月 <small>中段：しゃがみガード不可。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>U</kbd></td></tr>
           <tr><td>U、U → 地走り石 <small>下段：立ちガード不可。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>J</kbd></td></tr>

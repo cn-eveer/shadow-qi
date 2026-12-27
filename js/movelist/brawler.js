@@ -6,7 +6,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card brawler" data-tab="brawler" data-lang="en">
       <h2>TETSU<span>Qi Brawler</span></h2>
       <p class="blurb">A Bajiquan qi master: every strike stamps down into a wide horse stance. Strong, plus-on-guard normals, invincible charges (Qi Drive Palm, Shoulder Charge), an invincible Cyclone Lariat in the air, and qi blasts from afar.</p>
-      <p class="note"><b>24F limit (v1.7.16).</b> Nothing of Tetsu's starts up, stays active or recovers longer than 24F. His rushes (Meteor Fist, Qi Drive Palm, Qi Scoop, Shoulder Charge, Cyclone Lariat) must connect by frame 24 or they stop short and go into recovery: Meteor Fist and the Lariat reach about 100–150 px, the Shoulder Charge and Scoop about 200 px.</p>
+      <p class="note"><b>24F limit (v1.7.16).</b> Nothing of Tetsu's starts up, stays active or recovers longer than 24F (only Iron Brow, the armor break, recovers in 40F). His rushes (Meteor Fist, Qi Drive Palm, Qi Scoop, Shoulder Charge, Cyclone Lariat) must connect by frame 24 or they stop short and go into recovery: Meteor Fist and the Lariat reach about 100–150 px, the Shoulder Charge and Scoop about 200 px.</p>
       <p class="note"><b>Tough charges.</b> Qi Drive Palm and Shoulder Charge are invincible to blows during their start-up; after that, and against shots at any time, they have armor for one hit (the second stops them). The Guard Dash and, during the power-up, every attack have armor. Throws and supers still hit. Using one of these techniques takes 20 guard meter.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
@@ -32,7 +32,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Qi Blast<small>High. 15F up close (38F from 300 px away) · travels 403 px · −5 guarded (+4 from far away) · +4 on hit (+20 from far away).</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Meteor Fist<span class="tg ovh">Mid</span><small>Mid · 2 hits. 19F up close (32F from 300 px away) · −12 guarded · +3 on hit.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Qi Drive Palm<span class="tg inv">Invincible</span><span class="tg can">Cancel</span><small>High. A downward hand chop (手刀). 17F · −19 guarded · +14 on hit. Invincible to blows during start-up, then armor (one hit; shots are always armored, never dodged). CANCEL: press ↓ at any time — before it hits, and after it hit or was guarded (a tap during the hit pause counts). He is free at once and guards on his own for the frames that were left; the armor runs on for the frames it would still have had.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Qi Scoop<small>Low. 26F · −28 guarded · +4 on hit. He sinks into a deep squat, drags his palm back along the floor and ploughs it forward. Armor break: it goes straight through armor (the Guard Dash too). Slower to start, and slow to recover when it misses or is guarded.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Iron Brow<small>High (body). +4 on hit. He throws both fists behind him, lunges and drives his forehead into their belly, then sags to one knee. As a follow-up in a combo the old low Qi Scoop comes out. Armor break: it goes straight through armor (the Guard Dash too). First hit on frame 7, 40F recovery, −28 guarded.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Shoulder Charge<span class="tg inv">Invincible</span><span class="tg can">Cancel</span><small>High · 2 hits. 17F up close (22F from 200 px, 29F from 300 px away) · −19 guarded · knocks them down. Invincible to blows during start-up, then armor (one hit; shots are always armored, never dodged). CANCEL: press ↓ from the 2nd frame on — before it hits, and after it hit or was guarded — and the charge stops: the rest of its active and recovery frames are skipped, he can move at once, and he guards on his own for as many frames as were left (at most 60).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Push Parry<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (qi palm counter, elbow counter, throw counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Qi Wave<small>Mid. 16F up close (54F from 300 px away) · travels 350 px · −5 guarded (+4 from far away) · stuns. One big, slow ball.</small></td><td class="cmd">← ← + I</td></tr>
@@ -72,7 +72,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card brawler" data-tab="brawler" data-lang="ja" hidden>
       <h2>テツ<span>気の拳士</span></h2>
       <p class="blurb">八極拳の気功使い。震脚で踏み込んで打つ。ガードされても有利な通常技、無敵の突進（気功ドライブ掌・鉄山靠・旋風ラリアット）、遠くからの気弾、飛び込みには昇拳。</p>
-      <p class="note"><b>24F上限（v1.7.16）。</b>鉄の技は発生・持続・硬直のどれも24Fを超えない。突進技（流星拳・気功ドライブ掌・気の掬い・ショルダーチャージ・旋風）は24F目までに当たらなければ手前で止まって硬直に入る：流星拳と旋風は約100〜150px、ショルダーと掬いは約200pxまで。</p>
+      <p class="note"><b>24F上限（v1.7.16）。</b>鉄の技は発生・持続・硬直のどれも24Fを超えない（アーマー破りの鉄額だけは硬直40F）。突進技（流星拳・気功ドライブ掌・気の掬い・ショルダーチャージ・旋風）は24F目までに当たらなければ手前で止まって硬直に入る：流星拳と旋風は約100〜150px、ショルダーと掬いは約200pxまで。</p>
       <p class="note"><b>耐える突進。</b>気功ドライブ掌と鉄山靠は発生中だけ打撃に無敵。その後と、飛び道具・射撃に対しては1発だけ耐えるアーマー（2発目で止まる）。ガードダッシュと、パワーアップ中のすべての攻撃はアーマー。投げと超必殺技は当たる。対象の技は出すだけでガードゲージを20使う。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
@@ -98,7 +98,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>気弾<small>上段。近くで15F（300px離れると38F）・飛距離403px・ガード−5（遠くからは+4）・ヒット+4（遠くからは+20）。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>流星拳<span class="tg ovh">中段</span><small>中段・2ヒット。近くで19F（300px離れると32F）・ガード−12・ヒット+3。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>気功ドライブ掌<span class="tg inv">無敵</span><span class="tg can">キャンセル可</span><small>上段。振り下ろす手刀。17F・ガード−19・ヒット+14。 発生中は打撃に無敵、その後はアーマー（1発。射撃には常にアーマー）。キャンセル：当たる前も、ヒット／ガード後も、いつでも↓（ヒットストップ中の一瞬の入力も有効）。すぐ動けて、残りのフレーム分だけ自動でガードする。アーマーは本来続くはずだった分だけ続く。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>気の掬い<small>下段。26F・ガード−28・ヒット+4。深くしゃがみ、床を引きずるように引いた掌で掬い上げる。アーマー破り：ガードダッシュも含めてアーマーごと当たる。出が遅く、空振りやガードでは大きなすき。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>鉄額<small>上段（胴）。ヒット+4。両拳を後ろへ振り、深く踏み込んで腹に頭突き。その後は片膝をつく。コンボの途中では従来の気の掬い（下段）が出る。アーマー破り：ガードダッシュも含めてアーマーごと当たる。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>鉄山靠<span class="tg inv">無敵</span><span class="tg can">キャンセル可</span><small>上段・2ヒット。近くで17F（200px離れると22F・300px離れると29F）・ガード−19・ヒット：ダウン。 発生中は打撃に無敵、その後はアーマー（1発。射撃には常にアーマー）。 ↓キャンセル：2フレ目以降（当てる前も、当てた・ガードされた後も）に↓を押すと技が止まり、残りの持続・硬直は飛ばして、すぐ動ける。残りのフレーム数（最大60）のあいだ自動でガードする。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>押し受け<small>4F目から29F間の当て身。上段・上段・下段を取り、取るとガード不能の3連撃（気掌返し・肘返し・投げ返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>気功波<small>中段。近くで16F（300px離れると54F）・飛距離350px・ガード−5（遠くからは+4）・ヒット：気絶。 大きく遅い一発。</small></td><td class="cmd">← ← + I</td></tr>

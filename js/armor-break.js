@@ -1,44 +1,53 @@
 'use strict';
 /* ================= ARMOR BREAK specials, and anti-airs that always win against a jump attack (1.8.4) =================
-   (1) AB = the owner's picks: one existing special per fighter (two for Miles) goes straight through armor (also the Guard Dash's) and hits as if there were none; the armor shatters.
-       It starts later, recovers later when it misses or is guarded and leaves a big minus on guard. As an opener it never leads to a juggle: lifts are plain knock-downs, long stuns are cut.
-       A follow-up into a combo (the opponent already reeling) keeps its old frames: the combos do not change. Tetsu's INVINCIBLE start-up is not armor and still wins.
-       [extra start-up, extra recovery, guard minus, advantage on hit (null = as it was)]. An armor break never has armor itself (Hohen's elbow and Miles's Charge Dash gave it up).
-       Kuro, Mei, Mirai and Kagura have none (not picked). How they look: js/armor-break-looks.js.
+   (1) AB = the owner's picks: one special per fighter (two for Miles) goes straight through armor (also the Guard Dash's) and hits as if there were none; the armor shatters.
+       Owner's frames for all of them: a BODY blow, the first hit on frame 7 (AB_SU, as the training readout counts), AB_REC = 40 recovery on a hit, a guard and a miss alike, -28 on guard.
+       As an opener it never leads to a juggle: lifts are plain knock-downs, long stuns are cut. An armor break never has armor itself.
+       Same animation, new frames: Tanaka, Hohen, Uru, Miles x2. NEW moves (js/armor-break-new.js, AB_NEW): Tetsu, Lyra, Kappa, Jesse; the technique that was on that command
+       still comes out as a follow-up into a combo (the opponent already reeling): there every one of these keeps its old form and frames, so the combos do not change.
+       Row: [guard minus, advantage on hit (null = knock-down)]. Aldric, Kuro, Mei, Mirai and Kagura have none (owner). How they look: js/armor-break-looks.js.
    (2) An anti-air (aaBlow) also goes through the armor of someone who attacks from the air, and Jesse's Sky Shot is aimed at a jumper in reach instead of passing under them.
    AB_ON = false to measure without it. */
 let AB_ON = true;
+const AB_SU = 6, AB_REC = 41, AB_NEW = {}; // (data: the readout shows 7 and 40)
+// (AB_NEW: key -> { from: the label it takes the place of, make(f, o) }, js/armor-break-new.js)
 const AB = {
-  brawler: { 'Qi Scoop': [9, 12, -28, null] }, psychic: { 'Crystal Shard': [18, 0, -28, 6] }, paladin: { 'Judgement Thrust': [10, 12, -28, null] }, kappa: { 'Water Cannon': [0, 12, -28, null] },
-  gunman: { "Make 'em Dance": [9, 12, -28, 6] }, salary: { 'Rush Hour Kick': [10, 12, -28, null] }, alchemist: { 'Elbow Drive': [10, 12, -28, null] }, tamer: { 'Garu: Wall Pounce': [10, 12, -28, null] },
-  miles: { 'Straight Line': [16, 14, -28, 4], 'Charge Dash': [12, 14, -28, null] } };
+  salary: { 'Rush Hour Kick': [-28, null] }, alchemist: { 'Elbow Drive': [-27, 5] }, tamer: { 'Garu: Wall Pounce': [-28, null] }, miles: { 'Straight Line': [-28, 4], 'Charge Dash': [-28, null] },
+  brawler: {}, psychic: {}, kappa: {}, gunman: {} };
 const abRow = (key, mv) => { if (!AB_ON || !mv || !AB[key]) return null; const l = mv.abL || mv.label; return AB[key][l] || null; };
 { const base = armorProbe; armorProbe = function (f) { return abRow(f && f.key, f && f.move) ? false : base.apply(this, arguments); }; } // (no armor, so no guard meter to start it)
 const abBreaks = (a, h) => !!a && !!AB[a.key] && (!!(h && h.proj && AB[a.key][h.label]) || !!(a.state === 'attack' && a.move && a.move.abOn)); // (a shot may land when the shooter's own move is over)
 const abReel = o => !!o && (o.juggle || ['hitstun', 'knock', 'stunned', 'slashed', 'down', 'gbreak'].includes(o.state));
-{ const base = armorProbe; armorProbe = function (f) { return abRow(f && f.key, f && f.move) ? false : base.apply(this, arguments); }; } // (no armor, so no guard meter to start it)
 { const base = startMove; startMove = function (f, mv) {
   const r = base.apply(this, arguments);
-  const m = f && f.state === 'attack' ? f.move : null, row = m && !m.abDone && !m.super && !(f.y > 12) ? abRow(f.key, m) : null; if (!row) return r;
+  let m = f && f.state === 'attack' ? f.move : null; if (!AB_ON || !m || m.abDone || m.super || f.y > 12) return r;
+  const reel = abReel(other(f)), N = AB_NEW[f.key];
+  if (N && m.label === N.from && !reel) { const n = { ...N.make(f, other(f)), startup: AB_SU, recovery: AB_REC, hitbox: null, selfMove: true, antiDone: true, fmDone: true, framesDone: true, noGuardLag: true, guardStalled: true, advByStun: true, flDone: true, noFloor: true, height: 'mid', type: 'mid', t0: m.t0, holdBtn: m.holdBtn };
+    if (f.fd && f.fd.mv === m) { f.fd.mv = n; f.fd.label = n.label; } m = f.move = n; }
+  const row = abRow(f.key, m); if (!row) return r;
   m.abDone = true; m.abOn = true; m.abL = m.label;
-  if (abReel(other(f))) return r; // (inside a combo: the old frames, and it lifts like before)
-  m.abOpen = true; const [su, rc, blk, hit] = row;
-  if (su) { f.pre += su; m.flPre = (m.flPre || 0) + su; if (m.preTotal != null) m.preTotal = f.pre; }
-  m.abRec = rc; m.recovery += rc; m.abAll = m.recovery;
-  if (blk != null) { m.blockAdv = m.advBlock = blk; const t = { ...(m.f171t || {}), blk }; if (hit != null) t.hit = hit; m.f171t = t; f.lastF171t = t; }
+  if (reel) return r; // (inside a combo: the old frames, and it lifts like before)
+  m.abOpen = true; f.pre = 0; m.flPre = 0; if (m.preTotal != null) m.preTotal = 0;
+  const S0 = m.kHits ? AB_SU - 1 : AB_SU, sh = S0 - m.startup; m.startup = S0; /* (the sequence engine's blow comes out a frame later) */ if (m.hitFrom != null) m.hitFrom = null; if (m.kHits) m.kHits = m.kHits.map(h => ({ ...h, su: h.su + sh }));
+  if (m.mlPlan) m.mlPlan = mlPlan(f, other(f), m.id, S0 + 1); // (Miles: his run is planned for the new frames)
+  if (m.id === 'alElbow') { const of = m.onFrame; m.onFrame = function (f2, o2, mf) { const q = of.apply(this, arguments); if (mf < AB_SU) f2.vx = f2.facing * 14; return q; }; } // (he steps in the same way in fewer frames)
+  m.abRec = Math.max(0, AB_REC - m.recovery); m.recovery = m.abAll = AB_REC;
+  const [blk, hit] = row; m.blockAdv = m.advBlock = blk; const t = { ...(m.f171t || {}), su: AB_SU + 1, rec: AB_REC, blk }; if (hit != null) t.hit = hit; m.f171t = t; f.lastF171t = t;
   if (typeof flFd === 'function') flFd(f, m);
   return r; }; }
 { const base = applyHit; applyHit = function (a, d, h) {
-  // (on a hit he is free as early as he always was; the extra frames are put aside while the blow is worked out, or its damage would grow with them)
+  // (the extra recovery is put aside while the blow is worked out, or its damage would grow with it; he plays all of it)
   const m = AB_ON && a && a !== d && a.state === 'attack' && a.move, x = m && m.abOn && m.abRec && m.recovery === m.abAll ? m.abRec : 0; if (x) m.recovery -= x;
-  const open = !!(m && m.abOpen); if (open && h && (h.launch || h.bounce)) h = { ...h, launch: false, bounce: false, launchVy: 0, kd: true };
+  const open = !!(m && m.abOpen); if (open && d && prJumper(d)) return null; // (so fast that a jump has to be the answer: whoever is in the air is safe from all of them)
+  if (open && h) h = { ...h, ovh: false, overhead: false, meteor: false }; // (a body blow: guarded standing or crouching)
+  if (open && h && (h.launch || h.bounce)) h = { ...h, launch: false, bounce: false, launchVy: 0, kd: true };
   const r = base.call(this, a, d, h, ...[].slice.call(arguments, 3));
   if (open && r === 'hit' && d.state === 'knock' && (d.juggle || d.kJug)) { d.juggle = d.kJug = d.bounceOnLand = d.mBounced = false; d.vy = Math.min(d.vy, 5); } // (never the start of a juggle, not on a counter hit either)
   if (d && r === 'hit') d.abDown = !!open; // (Tanaka's call must not turn this knock-down into a juggle: tanaka-style.js)
-  if (m && m.abOn && r === 'hit') m.abRec = 0; else if (x && a.move === m) { m.recovery += x; if (r === 'block' && d.state === 'blockstun' && a.key !== 'alchemist') d.stun += x; }
+  if (x && a.move === m) { m.recovery += x; }
   const R3 = open && abRow(a.key, m), left = R3 ? Math.max(0, m.startup + (m.active || 0) + m.recovery - a.mf) : 0;
-  if (R3 && r === 'block' && (a.key === 'alchemist' || a.key === 'psychic' || a.key === 'gunman') && d.state === 'blockstun') d.stun = Math.max(1, d.st + left + R3[2]); // (his stones and their shots count on their own: set from what is left of the move)
-  if (R3 && r === 'hit' && R3[3] != null && ['hitstun', 'stunned'].includes(d.state)) { if (d.state === 'stunned') setState(d, 'hitstun'); d.pendingStun = 0; d.stunT = 0; d.stun = d.st + left + R3[3]; } // (no long stun: it would lead to a juggle)
+  if (R3 && r === 'block' && d.state === 'blockstun') d.stun = Math.max(1, d.st + left + R3[0]); // (his stones and their shots count on their own: set from what is left of the move)
+  if (R3 && r === 'hit' && R3[1] != null && ['hitstun', 'stunned'].includes(d.state)) { if (d.state === 'stunned') setState(d, 'hitstun'); d.pendingStun = 0; d.stunT = 0; d.stun = d.st + left + R3[1]; } // (no long stun: it would lead to a juggle)
   return r; }; }
 { const base = hasArmor; hasArmor = function (f) { const m = AB_ON && f && f.state === 'attack' && f.move; if (m && m.abOn) return false; return base.apply(this, arguments); }; }
 // Jesse: the Sky Shot looks for the jumper (its length stays the same)

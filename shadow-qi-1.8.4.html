@@ -1286,7 +1286,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card brawler" data-tab="brawler" data-lang="en">
       <h2>TETSU<span>Qi Brawler</span></h2>
       <p class="blurb">A Bajiquan qi master: every strike stamps down into a wide horse stance. Strong, plus-on-guard normals, invincible charges (Qi Drive Palm, Shoulder Charge), an invincible Cyclone Lariat in the air, and qi blasts from afar.</p>
-      <p class="note"><b>24F limit (v1.7.16).</b> Nothing of Tetsu's starts up, stays active or recovers longer than 24F. His rushes (Meteor Fist, Qi Drive Palm, Qi Scoop, Shoulder Charge, Cyclone Lariat) must connect by frame 24 or they stop short and go into recovery: Meteor Fist and the Lariat reach about 100–150 px, the Shoulder Charge and Scoop about 200 px.</p>
+      <p class="note"><b>24F limit (v1.7.16).</b> Nothing of Tetsu's starts up, stays active or recovers longer than 24F (only Iron Brow, the armor break, recovers in 40F). His rushes (Meteor Fist, Qi Drive Palm, Qi Scoop, Shoulder Charge, Cyclone Lariat) must connect by frame 24 or they stop short and go into recovery: Meteor Fist and the Lariat reach about 100–150 px, the Shoulder Charge and Scoop about 200 px.</p>
       <p class="note"><b>Tough charges.</b> Qi Drive Palm and Shoulder Charge are invincible to blows during their start-up; after that, and against shots at any time, they have armor for one hit (the second stops them). The Guard Dash and, during the power-up, every attack have armor. Throws and supers still hit. Using one of these techniques takes 20 guard meter.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
@@ -1312,7 +1312,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Qi Blast<small>High. 15F up close (38F from 300 px away) · travels 403 px · −5 guarded (+4 from far away) · +4 on hit (+20 from far away).</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Meteor Fist<span class="tg ovh">Mid</span><small>Mid · 2 hits. 19F up close (32F from 300 px away) · −12 guarded · +3 on hit.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Qi Drive Palm<span class="tg inv">Invincible</span><span class="tg can">Cancel</span><small>High. A downward hand chop (手刀). 17F · −19 guarded · +14 on hit. Invincible to blows during start-up, then armor (one hit; shots are always armored, never dodged). CANCEL: press ↓ at any time — before it hits, and after it hit or was guarded (a tap during the hit pause counts). He is free at once and guards on his own for the frames that were left; the armor runs on for the frames it would still have had.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Qi Scoop<small>Low. 26F · −28 guarded · +4 on hit. He sinks into a deep squat, drags his palm back along the floor and ploughs it forward. Armor break: it goes straight through armor (the Guard Dash too). Slower to start, and slow to recover when it misses or is guarded.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Iron Brow<small>High (body). +4 on hit. He throws both fists behind him, lunges and drives his forehead into their belly, then sags to one knee. As a follow-up in a combo the old low Qi Scoop comes out. Armor break: it goes straight through armor (the Guard Dash too). First hit on frame 7, 40F recovery, −28 guarded.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Shoulder Charge<span class="tg inv">Invincible</span><span class="tg can">Cancel</span><small>High · 2 hits. 17F up close (22F from 200 px, 29F from 300 px away) · −19 guarded · knocks them down. Invincible to blows during start-up, then armor (one hit; shots are always armored, never dodged). CANCEL: press ↓ from the 2nd frame on — before it hits, and after it hit or was guarded — and the charge stops: the rest of its active and recovery frames are skipped, he can move at once, and he guards on his own for as many frames as were left (at most 60).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Push Parry<small>A parry from the 4th frame for 29 frames: it catches highs, mids and lows. A caught strike is answered with 3 unblockable blows (qi palm counter, elbow counter, throw counter) that knock down.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Qi Wave<small>Mid. 16F up close (54F from 300 px away) · travels 350 px · −5 guarded (+4 from far away) · stuns. One big, slow ball.</small></td><td class="cmd">← ← + I</td></tr>
@@ -1352,7 +1352,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card brawler" data-tab="brawler" data-lang="ja" hidden>
       <h2>テツ<span>気の拳士</span></h2>
       <p class="blurb">八極拳の気功使い。震脚で踏み込んで打つ。ガードされても有利な通常技、無敵の突進（気功ドライブ掌・鉄山靠・旋風ラリアット）、遠くからの気弾、飛び込みには昇拳。</p>
-      <p class="note"><b>24F上限（v1.7.16）。</b>鉄の技は発生・持続・硬直のどれも24Fを超えない。突進技（流星拳・気功ドライブ掌・気の掬い・ショルダーチャージ・旋風）は24F目までに当たらなければ手前で止まって硬直に入る：流星拳と旋風は約100〜150px、ショルダーと掬いは約200pxまで。</p>
+      <p class="note"><b>24F上限（v1.7.16）。</b>鉄の技は発生・持続・硬直のどれも24Fを超えない（アーマー破りの鉄額だけは硬直40F）。突進技（流星拳・気功ドライブ掌・気の掬い・ショルダーチャージ・旋風）は24F目までに当たらなければ手前で止まって硬直に入る：流星拳と旋風は約100〜150px、ショルダーと掬いは約200pxまで。</p>
       <p class="note"><b>耐える突進。</b>気功ドライブ掌と鉄山靠は発生中だけ打撃に無敵。その後と、飛び道具・射撃に対しては1発だけ耐えるアーマー（2発目で止まる）。ガードダッシュと、パワーアップ中のすべての攻撃はアーマー。投げと超必殺技は当たる。対象の技は出すだけでガードゲージを20使う。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
@@ -1378,7 +1378,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>気弾<small>上段。近くで15F（300px離れると38F）・飛距離403px・ガード−5（遠くからは+4）・ヒット+4（遠くからは+20）。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>流星拳<span class="tg ovh">中段</span><small>中段・2ヒット。近くで19F（300px離れると32F）・ガード−12・ヒット+3。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>気功ドライブ掌<span class="tg inv">無敵</span><span class="tg can">キャンセル可</span><small>上段。振り下ろす手刀。17F・ガード−19・ヒット+14。 発生中は打撃に無敵、その後はアーマー（1発。射撃には常にアーマー）。キャンセル：当たる前も、ヒット／ガード後も、いつでも↓（ヒットストップ中の一瞬の入力も有効）。すぐ動けて、残りのフレーム分だけ自動でガードする。アーマーは本来続くはずだった分だけ続く。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>気の掬い<small>下段。26F・ガード−28・ヒット+4。深くしゃがみ、床を引きずるように引いた掌で掬い上げる。アーマー破り：ガードダッシュも含めてアーマーごと当たる。出が遅く、空振りやガードでは大きなすき。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>鉄額<small>上段（胴）。ヒット+4。両拳を後ろへ振り、深く踏み込んで腹に頭突き。その後は片膝をつく。コンボの途中では従来の気の掬い（下段）が出る。アーマー破り：ガードダッシュも含めてアーマーごと当たる。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>鉄山靠<span class="tg inv">無敵</span><span class="tg can">キャンセル可</span><small>上段・2ヒット。近くで17F（200px離れると22F・300px離れると29F）・ガード−19・ヒット：ダウン。 発生中は打撃に無敵、その後はアーマー（1発。射撃には常にアーマー）。 ↓キャンセル：2フレ目以降（当てる前も、当てた・ガードされた後も）に↓を押すと技が止まり、残りの持続・硬直は飛ばして、すぐ動ける。残りのフレーム数（最大60）のあいだ自動でガードする。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>押し受け<small>4F目から29F間の当て身。上段・上段・下段を取り、取るとガード不能の3連撃（気掌返し・肘返し・投げ返し）でダウン。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>気功波<small>中段。近くで16F（300px離れると54F）・飛距離350px・ガード−5（遠くからは+4）・ヒット：気絶。 大きく遅い一発。</small></td><td class="cmd">← ← + I</td></tr>
@@ -1576,7 +1576,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Ripple and Glyph Burst<small>U, Ripple: fast, short-range homing, a high. I, Glyph Burst: a far-range homing blast that opens on them, close or far.</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
           <tr><td>Floor Glyph<small>Short-range homing. A fast rune circle on the floor under them; it hits low.</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>Gravity Well<small>Heavy kick, a high. Far-range homing. A gravity glyph crushes down on them at chest height. Launches if it counters or punishes.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Crystal Shard<small>High (body). 25F · −28 guarded · +6 on hit. She draws the staff back at the hip and lunges: a cracked crystal flies out, as far as K reaches (about 400px), and steers up or down to their body height by itself. Inside a combo it is as quick as ever. Armor break: it goes straight through armor (the Guard Dash too). Slower to start, and slow to recover when it misses or is guarded.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Crystal Oar<small>High (body). +4 on hit. Her feet touch down and the long staff sweeps round flat into the belly, about 260px out; its weight then drags her over. As a follow-up in a combo the old Crystal Shard flies out. Armor break: it goes straight through armor (the Guard Dash too). First hit on frame 7, 40F recovery, −28 guarded.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Falling Star<span class="tg ovh">Mid</span><small>A mid. A giant fist of light forms above them and falls, bouncing them back toward her. In a combo it becomes a blazing star meteor out of a magic circle that slams them into the floor, and they bounce up again.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Psychic Lift<small>v1.7.22: a High (body) blow, guarded standing or crouching, not ducked. A glowing ring under their feet, then a column of light that launches them (a juggle). Close range, like U and J: the column fills 60 to 260 px in front of her. No step forward. Gather them with Gravity Pull (← ← + I) first, then this.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Spirit Fist<span class="tg aa">Anti-air</span><span class="tg arm">Armor</span><small>A giant fist of light punches far out in front of her (about a third of the stage), three hits that send them flying. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">→ → + K</td></tr>
@@ -1629,7 +1629,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>波紋と紋章爆発<small>U・波紋：速い上段。近距離で追尾する。I・紋章爆発：近くても遠くても相手の位置に出る、遠距離追尾の爆発。</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
           <tr><td>床の紋<small>近距離で追尾する。相手の足元の床に出る、速い魔法陣。下段。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>重力井戸<small>強キック（上段）。重力の紋を相手の胸の高さに叩きつける。遠距離追尾。カウンターで打ち上げ。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>水晶の欠片<small>上段（胴）。25F・ガード−28・ヒット+6。杖を腰に引いて踏み込み、ひびの入った水晶を放つ。Kと同じ距離（約400px）まで飛び、相手の胴の高さに自動で上下する。コンボ中はこれまでどおり速い。アーマー破り：ガードダッシュも含めてアーマーごと当たる。出が遅く、空振りやガードでは大きなすき。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>晶櫂<small>上段（胴）。ヒット+4。足を下ろし、長い杖を真横に漕いで腹へ打ち込む（約260px）。その後は杖の重さによろめく。コンボの途中では従来の水晶の欠片が飛ぶ。アーマー破り：ガードダッシュも含めてアーマーごと当たる。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>落ちる星<span class="tg ovh">中段</span><small>中段。相手の上に巨大な光の拳ができて落下、手前にバウンドさせる。空中コンボ中は魔法陣から燃える星の流星が降り、床に叩きつけてバウンドさせる。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>念動浮上<small>v1.7.22：上段（胴）の技。立ちガード・しゃがみガードのどちらでも防げる。しゃがんでもかわせない。足元に光の輪、そして光の柱で打ち上げる（連続技になる）。UやJと同じ近距離：彼女の前60〜260pxを柱が満たす。前に動かない。先に重力の引き寄せ（←←+I）で集めてから使う。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>霊気の拳<span class="tg aa">対空</span><span class="tg arm">アーマー</span><small>巨大な光の拳が3回殴り、遠くへ押し出す。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
@@ -1690,7 +1690,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Light Wave<small>High. 14F up close (33F from 300 px away) · −5 guarded (+4 from far away) · +4 on hit (+17 from far away). A crescent of light across the stage; long hit-stun and guard-stun, so from far away he is ahead after it.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Shield Throw<small>Mid. 18F up close (33F from 300 px away) · −5 guarded (+4 from far away) · stuns. The shield flung out, spinning (it is off his arm while it flies). It goes through a crouching guard.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Rampart Charge<span class="tg arm">Armor</span><small>High. 17F · −12 guarded · +3 on hit. He lowers the shield and charges across the stage, armored.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Judgement Thrust<small>High (body). 27F · −28 guarded · knockdown (inside a combo it lifts them). A lunging thrust with a blade of light. Armor break: it goes straight through armor (the Guard Dash too). Slower to start, and slow to recover when it misses or is guarded.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Judgement Thrust<small>High. 17F · −23 guarded · launches. A lunging thrust with a blade of light.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Crouching Slash<small>Low. 22F · −8 guarded · +4 on hit. He runs in low and cuts at their legs.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Crusader Leap<span class="tg ovh">Mid</span><small>Mid. 24F up close (30F from afar) · −19 guarded · bounces them. A heavy leap; he crashes down sword first.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Bulwark Parry<small>A shield parry from the 4th frame for 14 frames. A blow from the front is caught and he shoves them far away, unhurt. Works even while guarding. It also parries jump attacks and mids from above, and holds 12 frames longer against them.</small></td><td class="cmd">← ← + U</td></tr>
@@ -1751,7 +1751,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>光波<small>上段。近くで14F（300px離れると33F）・ガード−5（遠くからは+4）・ヒット+4（遠くからは+17）。光の三日月が画面を飛ぶ。のけぞり・ガード硬直が長く、遠くから当たったあとはアルドリックが有利。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>盾投げ<small>中段。近くで18F（300px離れると33F）・ガード−5（遠くからは+4）・ヒット：気絶。盾を回転させて投げる（飛んでいる間は腕から外れる）。しゃがみガードを抜ける。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>城壁突撃<span class="tg arm">アーマー</span><small>上段。17F・ガード−12・ヒット+3。盾を構えて画面を駆け抜ける。アーマー付き。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>裁きの突き<small>上段（胴）。27F・ガード−28・ダウン（コンボ中は打ち上げ）。光の刃をのばす突進突き。アーマー破り：ガードダッシュも含めてアーマーごと当たる。出が遅く、空振りやガードでは大きなすき。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>裁きの突き<small>上段。17F・ガード−23・打ち上げ。光の刃をのばす突進突き。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>しゃがみ斬り<small>下段。22F・ガード−8・ヒット+4。低く駆け込み足元を斬る。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>聖戦の跳躍<span class="tg ovh">中段</span><small>中段。近くで24F（遠いと30F）・ガード−19・バウンド。重い跳躍から剣ごと落下する。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>盾受け流し<small>4フレ目から14フレ続く盾の構え。正面の攻撃を受けると遠くへ突き放す（ダメージなし）。ガード中にも出せる。空中攻撃と中段には12フレーム長く効く。</small></td><td class="cmd">← ← + U</td></tr>
@@ -1821,7 +1821,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Dish Throw<small>High. 15F up close (34F from 300 px away) · −5 guarded (+4 from far away) · +4 on hit (+21 from far away). The dish on his head flies out spinning and comes back (he’s bald until it does). One hit; from far away he is ahead after it, so a U follows.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Water Bubble<small>Mid. 22F to throw; a lobbed bubble that bursts on them about 50 frames later and leaves them dizzy and dripping (56F of stun on a hit). It lands long after he has recovered, so it has no guard number: it is a trap.</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>Claw Frenzy<span class="tg arm">Armor</span><small>High. 19F · −12 guarded · +3 on hit. He charges across the stage, armored, and rakes them down in a wild X (one hit).</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Water Cannon<small>High. 28F · recovery 32F · −28 guarded · knockdown. He cups his hands at his hip in a squat, then rams out a jet of water across about two fifths of the stage. Armor break: it goes straight through armor (the Guard Dash too). Slower to start, and slow to recover when it misses or is guarded.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Shell Gate<small>High (body). Knockdown. He turns his back, hops in and slams the shell into them, one eye over his shoulder; then he tips over, holding his dish. As a follow-up in a combo the old Water Cannon comes out. Armor break: it goes straight through armor (the Guard Dash too). First hit on frame 7, 40F recovery, −28 guarded.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Belly Slide<small>Low. 18F · −8 guarded · +4 on hit. He drops flat and slides in along the floor.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Pounce<span class="tg ovh">Mid</span><span class="tg arm">Armor</span><small>Mid. 17F up close (28F from afar) · −19 guarded · bounces them. A leap like a wild animal, claws first. Armor from frame 4 to the end of its active frames (absorbs one hit; the one mid with armor, by design).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Shell Parry<small>A parry from the 4th frame for 14 frames: he curls into the shell. A blow from the front is caught and the shell bumps them away (50 damage, knockdown).</small></td><td class="cmd">← ← + U</td></tr>
@@ -1883,7 +1883,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>皿投げ<small>上段。近くで15F（300px離れると34F）・ガード−5（遠くからは+4）・ヒット+4（遠くからは+21）。頭の皿が回転しながら飛んで戻ってくる（戻るまでは皿なし）。ヒットは1回。遠くから当たるとこちらが有利なのでUが続く。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>水玉<small>中段。投げるまで22F。放物線を描く水泡が約50フレーム後に弾け、相手を濡らして目を回す（ヒット時56Fの気絶）。着弾はカッパが動けるようになったずっと後なのでガード硬直差はなし：罠として使う。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>狂乱の爪<span class="tg arm">アーマー</span><small>上段。19F・ガード−12・ヒット+3。アーマー付きで画面を駆け抜け、荒々しいX字の爪で叩き伏せる（1ヒット）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>水鉄砲<small>上段。28F・硬直32F・ガード−28・ダウン。腰だめに両手を構え、画面の約5分の2を貫く水流を突き出す。アーマー破り：ガードダッシュも含めてアーマーごと当たる。出が遅く、空振りやガードでは大きなすき。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>甲門<small>上段（胴）。ダウン。背中を向けて跳び込み、肩越しに見ながら甲羅をぶつける。その後は皿を押さえて尻もち。コンボの途中では従来の水鉄砲が出る。アーマー破り：ガードダッシュも含めてアーマーごと当たる。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>腹ばいスライド<small>下段。18F・ガード−8・ヒット+4。平たく伏せて床を滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>飛びかかり<span class="tg ovh">中段</span><span class="tg arm">アーマー</span><small>中段。近くで17F（遠いと28F）・ガード−19・バウンド。野獣のように爪を先に飛びかかる。4フレ目から持続の終わりまでアーマー（1発耐える。中段で唯一アーマーがある技）。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>甲羅受け流し<small>4フレ目から14フレームの受け流し：甲羅に丸まる。正面の攻撃を受けると甲羅で突き飛ばす（50ダメージ・ダウン）。</small></td><td class="cmd">← ← + U</td></tr>
@@ -1958,7 +1958,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Roll Shot<span class="tg arm">Armor</span><small>High, 20F, guard −14, hit +4, 70. Slides in low along the floor (most high attacks pass over her), then springs up and fires. Armor from frame 4 to the end of its active frames (absorbs one hit, costs guard meter).</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Jump Shot<span class="tg inv">Invincible</span><small>High, 21F, guard −18, hit +2, 76. Leaps high (230) and fires down on them from the top. Invincible while she is in the air, except against anti-air blows. A button pressed while she is up there goes on into an air attack or an air technique.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Dynamite<span class="tg ovh">Mid</span><small>Mid, 17F, 65, launches. A lit stick lobbed at them; it explodes where it lands and blows them into the air. It lands long after she has recovered, so it has no guard disadvantage: a trap, not a pressure move.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Make ’em Dance<small>Low, 27F, guard −28, +6 on hit, 30. Down on one knee, both guns drawn back; the shots kick up the dust at their boots and the last one hits. Armor break: it goes straight through armor (the Guard Dash too). Slower to start, and slow to recover when it misses or is guarded.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Breech Lance<small>High (body). +6 on hit. A long lunge, both revolvers in one line, and one double blast into the belly; the recoil skids her back on her heels. As a follow-up in a combo the old Make ’em Dance comes out. Armor break: it goes straight through armor (the Guard Dash too). First hit on frame 7, 40F recovery, −28 guarded.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Backflip Shot<span class="tg aa">Anti-air</span><span class="tg inv">Invincible</span><small>High, 20F, guard −25, hit +2, 40. Flips very high into the air (290) and shoots down on them from the top. Anti-air: it has armor against jump attacks and mids from above, so it wins against them. Invincible while she is in the air, except against other anti-air blows. A button pressed while she is up there goes on into an air attack or an air technique.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Showdown<small>A parry from the 4th frame for 22 frames: she waits with her hands on the holsters. Attack her from the front and she draws first: Draw!, 60, lifts them into a juggle.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Bank Shot<small>High, 14F, guard −21, hit +2, 57. Fires at the floor in front: the bullet bounces up into them.</small></td><td class="cmd">← → + U</td></tr>
@@ -2014,7 +2014,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ロールショット<span class="tg arm">アーマー</span><small>上段、発生20F、ガード−14、ヒット+4、70。床を低く滑って（上段はほぼ頭上を通る）跳ね起きて撃つ。4フレ目から持続の終わりまでアーマー（1発耐える。ガードゲージを使う）。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>ジャンプショット<span class="tg inv">無敵</span><small>上段、発生21F、ガード−18、ヒット+2、76。高く（230）前へ跳んで頂点から真下に撃ち込む。空中にいる間は無敵（対空技には当たる）。空中にいる間にボタンを押すと、そのまま空中攻撃・空中技へつながる。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ダイナマイト<span class="tg ovh">中段</span><small>中段、発生17F、65、打ち上げ。火のついた棒を投げる。落ちた場所で爆発して相手を宙に吹き飛ばす。爆発は硬直が終わったあとなのでガード不利はない：圧力ではなく置き技。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>踊れ！<small>下段、発生27F、ガード−28、ヒット+6、30。片膝をついて二丁を引き、足元に撃ちまくる。最後の一発が当たる。アーマー破り：ガードダッシュも含めてアーマーごと当たる。出が遅く、空振りやガードでは大きなすき。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>双筒<small>上段（胴）。ヒット+6。大きく踏み込み、一直線に構えた二丁で腹に一発。反動でかかとが滑る。コンボの途中では従来の踊れ！が出る。アーマー破り：ガードダッシュも含めてアーマーごと当たる。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>バク転ショット<span class="tg aa">対空</span><span class="tg inv">無敵</span><small>上段、発生20F、ガード−25、ヒット+2、40。後ろへ高く（290）宙返りしながら撃つ。空中にいる間は無敵（ほかの対空技には当たる）。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>決闘<small>4F目から22F間、ホルスターに手を添えて待つ。正面から攻撃されると先に抜く：抜き撃ち！60、打ち上げて追撃へ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>バンクショット<small>上段、発生14F、ガード−21、ヒット+2、57。目の前の床を撃ち、跳ねた弾が相手に当たる。</small></td><td class="cmd">← → + U</td></tr>
@@ -2083,7 +2083,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Paper Cut Dash<span class="tg arm">Armor</span><small>High. 10F planned (it lands at 10F up close, 25F from 300 px) · −6 guarded · knockdown. A crouched run across the stage, a sheet of paper held out like a blade.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Briefcase Smash<small>Mid, mid. 16F up close (17F from afar) · −12 guarded · launches. A desperate leap, the briefcase brought down.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Wet Floor Slide<small>Low. 12F planned (lands 12–26F by distance) · −10 guarded · bounces them. He sets down a sign and slips past it, feet first.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Rush Hour Kick<small>Mid. 26F · −28 guarded · knockdown. "I'm late!" A sprint and a flying kick. Armor break: it goes straight through armor (the Guard Dash too). Slower to start, and slow to recover when it misses or is guarded.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Rush Hour Kick<small>High (body). Knockdown. "I'm late!" A flying kick; from further away he runs in first. Armor break: it goes straight through armor (the Guard Dash too). First hit on frame 7, 40F recovery, −28 guarded.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Rebuttal Rush<small>Counter. Ready on the 8th frame, dashes forward about 110 px; a blow that lands on him in the 15-frame window (not a low, not a shot) is answered at once with an unblockable strike, 52 damage, +12 on hit. Lows go through it. 37F in all if it catches nothing. Angel form: Halo Rush, the same.</small></td><td class="cmd">← ← + J</td></tr>
           <tr class="super"><td>Angel Possession<small>The little angel rises off his shoulder, grows behind him and steps into him (instant and free: he can act at once). For 10 s: every blow he lands mends him (+18 HP on a hit, +6 on a guard), his guard meter refills fast, guarding costs half, the damage of the blow that hit him last can be won back (it flows back after a moment; the next hit replaces what was left to recover), he takes 15% less (and deals 10% less) — and his commands change: → → + U Divine Jab, → → + I Halo Fist, → → + J Angel Glide, → → + K Holy Ascension, ← ← + U Blessing, ← ← + I Holy Ward, ← ← + J Halo Rush (a dashing counter); ← ← + K calls the devil instead. His heavy punch is the Holy Palm. (1.7.16, faster: Divine Jab 12F / −8, Halo Fist 16F / −12, Angel Glide 16F / −10, Holy Ascension 16F / −12, Heaven’s Gaze 10F; the dashes still land by about frame 25 from 300 px.)</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>Devil Possession<small>The little devil rises off his shoulder, grows behind him and steps into him (instant and free: he can act at once). For 10 s: every blow does 30% more and is 2 frames less punishable on guard, but he takes 15% more — and his commands change: → → + U Beast Lunge, → → + I Savage Maul, → → + J Tail Lash, → → + K Tail Hook, ← ← + U Beckon, ← ← + J Tail Whip, ← ← + K Soul Drain; ← ← + I calls the angel instead. His heavy punch is the Hellclaw. (1.7.16, faster: Beast Lunge 12F / −8, Savage Maul about 23F (a leap) / −12, Tail Lash 12F / −10, Hellfire Geyser 14F / −12.)</small></td><td class="cmd">← ← + K</td></tr>
@@ -2150,7 +2150,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ペーパーカットダッシュ<span class="tg arm">アーマー</span><small>上段。10F想定（近くで10F、300pxで25Fで当たる）・ガード−6・ダウン。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>カバン叩き<small>中段（頭上から）。近くで16F（遠いと17F）・ガード−13・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>濡れた床スライド<small>下段。12F（遠くからは最大25F）・ガード−13・バウンド。看板を置いて、そのまま足から滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ラッシュアワーキック<small>中段。26F・ガード−28・ダウン。「遅刻だ！」全力疾走からの飛び蹴り。アーマー破り：ガードダッシュも含めてアーマーごと当たる。出が遅く、空振りやガードでは大きなすき。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ラッシュアワーキック<small>上段（胴）。ダウン。「遅刻だ！」と飛び蹴り。離れていると走ってから出る。アーマー破り：ガードダッシュも含めてアーマーごと当たる。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>反論ダッシュ<small>返し技。8フレーム目から受付15フレーム、約110px前へ踏み込む。その間に受けた攻撃（下段・飛び道具は不可）に即座に反撃、ガード不能、52ダメージ、ヒット+12。下段は返せない。何も受けなければ全体37F。天使形態では「光輪ダッシュ」（同じ）。</small></td><td class="cmd">← ← + J</td></tr>
           <tr class="super"><td>天使憑依<small>肩の小さな天使が舞い上がり、背後で大きくなって彼に入り込む（即時・ゲージ不要：呼んだ直後から動ける）。10秒間：技を当てるたび体力が回復（ヒット+18、ガードされても+6）、ガードゲージが素早く回復し、ガードで減る量は半分、最後に受けた攻撃のダメージは取り戻せる（少しして戻ってくる。次に被弾すると、残りは最新の一撃の分に置き換わる）。受けるダメージが15%減る（与えるダメージも10%減）。さらに技が入れ替わる：→→+U 神聖ジャブ、→→+I 光輪拳、→→+J 天使の滑空、→→+K 聖なる上昇、←←+U 祝福、←←+I 聖なる結界、←←+J 光輪ダッシュ（前進カウンター）。←←+Kで代わりに悪魔を呼ぶ。強パンチは聖掌。（1.7.16で高速化：神聖ジャブ12F／−8、輪拳16F／−12、滑空16F／−10、聖なる昇天16F／−12、天の眼差し10F。）</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>悪魔憑依<small>肩の小さな悪魔が舞い上がり、背後で大きくなって彼に入り込む（即時・ゲージ不要：呼んだ直後から動ける）。10秒間：攻撃のダメージが30%増え、ガードされても2フレ有利になるが、受けるダメージが15%増える。さらに技が入れ替わる：→→+U 獣の突進、→→+I 蛮爪、→→+J 尾の連打、→→+K 尾の鉤打ち、←←+U 手招き、←←+J 尾の鞭、←←+K 魂吸い。←←+Iで代わりに天使を呼ぶ。強パンチは地獄爪。（1.7.16で高速化：獣の飛びかかり12F／−8、噛み裂き約23F（跳躍）／−12、尾ムチ12F／−10、業火の噴出14F／−12。）</small></td><td class="cmd">← ← + K</td></tr>
@@ -2223,7 +2223,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Shoulder Break <small>The golem charges from where it is (about 150px), launches, 60 damage, can be guarded. In a juggle: rams them into the floor (bounce).</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>Lunge Grab <small>It leaps the last 100px and grabs: 90, can’t be guarded. Jump it. In a juggle: catches them and hurls them down in front of Hohen (bounce).</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>Quake Stomp <small>It stamps the ground around its feet: a low that launches, 50 damage. In a juggle: stamps them into the floor (bounce).</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Elbow Drive <small>For: getting close himself. He cocks the elbow far back, stones click onto it, and he steps in (frame 26). −28 on guard, +8 on hit. No armor of its own. Armor break: it goes straight through armor (the Guard Dash too). Slower to start, and slow to recover when it misses or is guarded.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Elbow Drive <small>For: getting close himself. He steps in with a stone elbow. +4 on hit. No armor of its own. Armor break: it goes straight through armor (the Guard Dash too). First hit on frame 7, 40F recovery, −28 guarded.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td colspan="2"><b>Strings (guarded, the finisher leaves him about 16–18 frames behind)</b></td></tr>
           <tr><td>U, U → Falling Moons <small>Overhead (mid): a crouching guard fails.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>U</kbd></td></tr>
           <tr><td>U, U → Skimming Stones <small>Low: a standing guard fails.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>J</kbd></td></tr>
@@ -2299,7 +2299,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>肩砕き <small>その場から突進（約150px）、打ち上げ、60ダメージ、ガード可能。追撃中：床へ叩きつける（バウンド）。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>飛び掴み <small>最後の100pxを飛んで掴む：90ダメージ、ガード不能。しゃがみかジャンプで避ける。追撃中：空中で掴み、博士の前へ投げ落とす（バウンド）。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>地鳴らし <small>足元を踏み鳴らす下段。打ち上げる、50ダメージ。追撃中：床へ踏みつける（バウンド）。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>岩肘突進 <small>用途：博士が自分で近づく。肘を大きく引いて石をまとい、踏み込む（26F）。ガードで−28、ヒットで+8。自分のアーマーはない。アーマー破り：ガードダッシュも含めてアーマーごと当たる。出が遅く、空振りやガードでは大きなすき。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>岩肘突進 <small>用途：博士が自分で近づく。石の肘で踏み込む。ヒットで+4。自分のアーマーはない。アーマー破り：ガードダッシュも含めてアーマーごと当たる。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td colspan="2"><b>連続技（ガードされると締めの後は約16〜18フレーム不利）</b></td></tr>
           <tr><td>U、U → 落月 <small>中段：しゃがみガード不可。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>U</kbd></td></tr>
           <tr><td>U、U → 地走り石 <small>下段：立ちガード不可。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>J</kbd></td></tr>
@@ -2621,7 +2621,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Don: Stampede Carry<span class="tg arm">Armor</span><small>High (body). 23F · −19 guarded. Carries them up to 300 px; a wall in that reach = wall splat (they bounce off it and stand stunned: follow up).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Sora: Orbit Dive<small>Mid (overhead). 21F · −17 guarded · ground bounce. Starts with the 崩し call.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Garu: Bounding Bite<small>Low. 19F · −17 guarded · lifts them (juggle). Starts with the 崩し call.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Garu: Wall Pounce<small>High (body). 28F · −28 guarded · knockdown (inside a combo it launches, and near a wall Garu bounces them off it). Armor break: it goes straight through armor (the Guard Dash too). Slower to start, and slow to recover when it misses or is guarded.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Garu: Wall Pounce<small>High (body). Knockdown (inside a combo it launches, and near a wall Garu bounces them off it). Armor break: it goes straight through armor (the Guard Dash too). First hit on frame 7, 40F recovery, −28 guarded.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Don: Wall Counter<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is 4 hits. 59F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Sora: Sky Talon<span class="tg aa">Anti-air</span><small>High (head): a crouch ducks it. 2 hits. 17F · −23 guarded · launches · 56F if it misses. Sora rises from behind and strikes up and forward; armor against jump attacks and overheads.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Don: Trunk Seize<small>Throw (cannot be guarded; crouch or jump it). 21F · reaches about 200 px · knockdown. Starts with the 崩し call. Don wraps them in his trunk, lifts them high and throws them away.</small></td><td class="cmd">← ← + J</td></tr>
@@ -2663,7 +2663,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ドン：怒涛の運び<span class="tg arm">アーマー</span><small>上段（胴）。発生23F · ガード時−19。相手を最大300px運ぶ。その間に壁があれば壁やられ（跳ね返ってのけぞる：追撃できる）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>ソラ：旋回急降下<small>中段。発生21F · ガード時−17 · バウンド。崩しの呼び声から始まる。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>ガル：跳ね噛み<small>下段。発生19F · ガード時−17 · 浮かせる（追撃可）。崩しの呼び声から始まる。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ガル：壁際の飛びかかり<small>上段（胴）。発生28F · ガード時−28 · ダウン。コンボ中は打ち上げ、壁際では壁で跳ね返す。アーマー破り：ガードダッシュも含めてアーマーごと当たる。出が遅く、空振りやガードでは大きなすき。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ガル：壁際の飛びかかり<small>上段（胴）。ダウン。コンボ中は打ち上げ、壁際では壁で跳ね返す。アーマー破り：ガードダッシュも含めてアーマーごと当たる。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ドン：壁の返し<small>6F目から24F間の当て身（発生6F）。返しは4ヒット。何も取れなければ全体で59F。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>ソラ：天空の爪<span class="tg aa">対空</span><small>上段（頭）：しゃがみでかわせる。2ヒット。発生17F · ガード時−23 · 打ち上げ · 空振り56F。ソラが後ろから舞い上がり、斜め上へ爪を振る。ジャンプ攻撃・中段にアーマー。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>ドン：鼻つかみ<small>投げ（ガード不可。しゃがみかジャンプで避けられる）。発生21F · 届くのは約200px · ダウン。崩しの呼び声から始まる。ドンが鼻で巻き取り、高く持ち上げて投げ飛ばす。</small></td><td class="cmd">← ← + J</td></tr>
@@ -11310,7 +11310,7 @@ function drawKappa(J, C, o) {
   seg(J.hip, J.k1, 10, C.skin); seg(J.k1, J.f1, 9, C.skin); foot(J.k1, J.f1, 9.5, 7, C.skin);
   seg(J.sh, J.head, 9, C.skin);
   ctx.save(); ctx.translate(J.head[0], J.head[1]); ctx.rotate(-Math.atan2(td[0], td[1]));
-  ctx.scale(1.15, 1.15);
+  ctx.scale(typeof KP_PEEK !== 'undefined' && KP_PEEK ? -1.15 : 1.15, 1.15);
   dot([0, 2], 15, C.skin);                                                                                          // a big round head (extra big: he's a chibi)
   ctx.fillStyle = C.beak; ctx.beginPath(); ctx.moveTo(10, 2); ctx.quadraticCurveTo(22, 0, 20, -4); ctx.quadraticCurveTo(14, -6, 9, -3); ctx.closePath(); ctx.fill();
   dot([5.5, 6], 6, '#ffffff'); dot([7, 5.6], 3.8, '#1a1a1a'); dot([8.2, 7.2], 1.5, '#ffffff'); dot([6.2, 4.2], 0.8, '#ffffff');                            // big shiny eye
@@ -19803,7 +19803,7 @@ function kuroSeqFrame(f, o, mf, mv) {
       if (!comes) { if (d.air === 'drop' || d.air === 'swoop') f.y = Math.max(0, f.y + 0.5); else if (d.air === 'flip' || d.air === 'whirl') { f.y += 1.2; } else if (d.air !== 'float' && d.air !== 'stay') f.y = Math.max(0, f.y - 1); } }
   } else { // the hits
     if (holdLeap && !f.hitConnected && mf === S0 - 1) { // the stance is over: the leap runs now (the clock waits), and it hits when it reaches them
-      const N = mv.kLeapN != null ? mv.kLeapN : (mv.kLeapN = (typeof CD_ON !== 'undefined' && CD_ON && o.y <= 8 && !['knock', 'down', 'stunned'].includes(o.state) && remD() <= CD_LEAP_NONE) ? Math.max(0, CD_SU_MIN - S0) /* (1.7.19 close-dash: already there, no leap; only a hop in place up to the 16F technique start-up) */ : (typeof CD_ON !== 'undefined' && CD_ON && o.y <= 8 && !['knock', 'down', 'stunned'].includes(o.state) && remD() < 12 * leapSp) ? Math.max(6, CD_SU_MIN - S0, Math.ceil(remD() / leapSp)) /* (a short way takes only its own frames) */ : Math.min(clamp(Math.ceil(remD() / leapSp), 12, 40), S0 < 25 ? Math.max(8, 25 - (S0 - 1)) : 40)), t = mv.kLeapT = (mv.kLeapT || 0) + 1;
+      const N = mv.kLeapN != null ? mv.kLeapN : (mv.kLeapN = (typeof CD_ON !== 'undefined' && CD_ON && o.y <= 8 && !['knock', 'down', 'stunned'].includes(o.state) && remD() <= CD_LEAP_NONE) ? mv.abOpen ? 0 : Math.max(0, CD_SU_MIN - S0) /* (1.7.19 close-dash: already there, no leap; only a hop in place up to the 16F technique start-up) */ : mv.abOpen ? Math.ceil(remD() / leapSp) : (typeof CD_ON !== 'undefined' && CD_ON && o.y <= 8 && !['knock', 'down', 'stunned'].includes(o.state) && remD() < 12 * leapSp) ? Math.max(6, CD_SU_MIN - S0, Math.ceil(remD() / leapSp)) /* (a short way takes only its own frames) */ : Math.min(clamp(Math.ceil(remD() / leapSp), 12, 40), S0 < 25 ? Math.max(8, 25 - (S0 - 1)) : 40)), t = mv.kLeapT = (mv.kLeapT || 0) + 1;
       if (t === 1) sfx('rise');
       if (t <= N) { step(Math.min(remD(), Math.max(leapSp, remD() / Math.max(1, N - t + 1)))); f.y = 150 * Math.sin(Math.PI * t / N); f.mf = mf - 1; } else f.y = 0;
     }
@@ -30619,7 +30619,7 @@ function cd2Spent(f) { const c = f && f.move && f.move.cd2; return !!(CD2_ON && 
 (() => {
   const rows = SPEC_DATA.miles, JA = typeof LABEL_JA !== 'undefined' ? LABEL_JA : {};
   const HJ = { high: '上段', mid: '上段', low: '下段', overhead: '中段', ovh: '中段' }, HE = { high: 'High', mid: 'High', low: 'Low', overhead: 'Mid', ovh: 'Mid' };
-  const SU = {"U": 6, "I": 6, "J": 6, "K": 6, "↓ + U": 6, "↓ + I": 6, "↓ + J": 6, "↓ + K": 6, "→ → + I": 9, "→ → + J": 9, "→ → + K": 27, "← ← + I": 9, "← ← + K": 26}; // (measured, hit frame + 1: his attacks start in about half the frames of his table, js/owner-tune.js)
+  const SU = {"U": 6, "I": 6, "J": 6, "K": 6, "↓ + U": 6, "↓ + I": 6, "↓ + J": 6, "↓ + K": 6, "→ → + I": 9, "→ → + J": 9, "→ → + K": 7, "← ← + I": 9, "← ← + K": 7}; // (measured, hit frame + 1: his attacks start in about half the frames of his table, js/owner-tune.js)
   const sgn = n => n > 0 ? '+' + n : n < 0 ? '−' + (-n) : '0';
   const cmdKeys = c => { const m = c.match(/^(\(in air\) )?(.*)$/), air = !!m[1], b = m[2]; return (air ? '<span class="cmd">' : '<span class="cmd">') + (air ? '空中 ' : '') + b.replace(/Punch/g, 'U + I').replace(/Kick/g, 'J + K') + '</span>'; };
   const keyCell = c => /^[UIJK]$/.test(c) ? `<td class="keys"><kbd>${c}</kbd></td>` : `<td class="cmd">${c.replace(/\(in air\)/, 'In the air:')}</td>`;
@@ -30631,8 +30631,8 @@ function cd2Spent(f) { const c = f && f.move && f.move.cd2; return !!(CD2_ON && 
     else { const g = /^(Straight Line|Charge Dash)$/.test(r.nm) ? '−28' /* (js/armor-break.js) */ : typeof h.g === 'number' ? sgn(h.g) : '—', ht = r.nm === 'Straight Line' ? '+4' : r.nm === 'Charge Dash' ? (ja ? 'ダウン' : 'knockdown') : typeof h.ht === 'number' ? sgn(h.ht) : /launch/.test(h.ht || '') ? (ja ? '打ち上げ' : 'launches') : /bounce/.test(h.ht || '') ? (ja ? 'バウンド' : 'bounces') : /hit:(kd|down)/.test(h.ht || '') ? (ja ? 'ダウン' : 'knockdown') : '—';
       info = ja ? `${hj || ''}。発生${su}F · ガード時${g} · ヒット時${ht}。` : `${hh || ''}. ${su}F · ${g} guarded · ${ht} on hit.`; }
     const AAL = ['Rising Heel', 'Vertical Liner'], tg = (h.h === 'ovh' ? `<span class="tg ovh">${ja ? '中段' : 'Mid'}</span>` : '') + (AAL.includes(r.nm) ? `<span class="tg aa">${ja ? '対空' : 'Anti-air'}</span>` : '') + (mvOnly ? `<span class="tg inv">${ja ? '無敵' : 'Invincible'}</span>` : '');
-    const X = { 'Charge Dash': ja ? '近くで26F、離れると39F。340px固定で相手をすり抜ける。アーマー破り：ガードダッシュも含めてアーマーごと当たる。出が遅く、空振りやガードでは大きなすき。' : '26F up close, 39F from further away. Fixed 340 px, runs through them. Armor break: it goes straight through armor (the Guard Dash too). Slower to start, and slow to recover when it misses or is guarded.',
-      'Straight Line': ja ? 'アーマー破り：ガードダッシュも含めてアーマーごと当たる。出が遅く、空振りやガードでは大きなすき。' : 'Armor break: it goes straight through armor (the Guard Dash too). Slower to start, and slow to recover when it misses or is guarded.',
+    const X = { 'Charge Dash': ja ? '340px固定で相手をすり抜ける。アーマー破り：ガードダッシュも含めてアーマーごと当たる。硬直40F。' : 'Fixed 340 px, runs through them. Armor break: it goes straight through armor (the Guard Dash too). 40F recovery.',
+      'Straight Line': ja ? 'アーマー破り：ガードダッシュも含めてアーマーごと当たる。硬直40F。' : 'Armor break: it goes straight through armor (the Guard Dash too). 40F recovery.',
       'Vertical Liner': ja ? '真上に240px蹴り上げ（打ち上げ・対空：空中攻撃と中段にアーマー）、その場でかかとを落とす（中段・バウンド）。' : 'Straight up 240 px on a rising kick (launcher, anti-air: armor against jump attacks and mids from above), then the heel drops in the same place (mid, bounces).',
       'Heel Counter': ja ? 'かかと受け：4F目から構え、戻り8F。構え中に攻撃を受けると反撃の3連蹴り（ダウン）。他のキャラの← ← + Uと同じ役目（マイルの← ← + Uは壁蹴りダッシュなので、↓を押しながら← ← + U）。' : 'A parry (ready on the 4th frame, 8F to recover). If hit while it is up he answers with a 3-kick counter (knockdown). It is what ← ← + U is for the others; Miles\'s ← ← + U is the Wall Kick Dash, so it is ↓ held + ← ← + U.',
       'Back Heel Strike': ja ? '背面専用：相手が自分に背を向けているときだけ出る（発生4F・ダウン）。→ → + U（瞬身）で背後に回った直後が狙い目。相手がこちらを向いているときは、同じ入力が↓ + K（スライド足払い）になる。ガードは可能。' : 'Back attack: only comes out when the opponent is looking AWAY from him (4F start-up, knockdown) — aim for right after a → → + U Flicker Step puts you behind them. If they face him, the same keys are just ↓ + K (Slide Sweep). Guardable.',
@@ -30749,7 +30749,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ミライの空中攻撃も、上を飛び越えればかわせるように。',
       '対空技：空中攻撃のアーマーも破って勝つように。テツの昇り拳、ジェシーのスカイショットを修正。',
       '技表：飛び道具にもラベルを追加。',
-      'アーマー破り：テツ・ライラ・アルドリック・カッパ・ジェシー・田中・ホーエン・ウル・マイル（2つ）の必殺技に追加。アーマーごと当たりますが、出が遅く、空振り・ガード時のすきが大きくなります。専用の大きな構えと白いひびが目印。',
+      'アーマー破り：テツ・ライラ・カッパ・ジェシーに新技、田中・ホーエン・ウル・マイル（2つ）は既存の技。すべて上段（胴）、発生7F、硬直40F。アーマーごと当たります。白いひびが目印。',
       '投げも、ジャンプで飛び越えると相手の下を通り抜けるように。',
     ] },
   { v: '1.8.3', date: '2026-12-25', notes: [
@@ -33455,7 +33455,7 @@ const UT_LAG = 12;
 <script>
 'use strict';
 /* observed guard class of each command's first blow (tools/qa/heights-audit.js): h head, b body, m mid, l low */
-const MOVE_HT = {"ninja":{"U":"h","dU":"l","ffU":"l","bfU":"b","I":"h","dI":"h","ffI":"h","bbI":"m","bfI":"h","J":"h","dJ":"l","ffJ":"b","bbJ":"l","bfJ":"h","K":"h","dK":"l","ffK":"m","bbK":"h","bfK":"h","air:U":"m","air:dU":"m","air:ffU":"b","air:bbU":"b","air:bfU":"m","air:I":"m","air:dI":"m","air:ffI":"m","air:bbI":"m","air:bfI":"m","air:J":"m","air:dJ":"m","air:ffJ":"h","air:bbJ":"m","air:bfJ":"m","air:K":"m","air:dK":"m","air:ffK":"h","air:bbK":"m","air:bfK":"m"},"brawler":{"U":"h","dU":"l","ffU":"m","bfU":"b","I":"h","dI":"h","ffI":"b","bbI":"m","bfI":"h","J":"h","dJ":"l","ffJ":"l","bbJ":"l","bfJ":"h","K":"m","dK":"l","ffK":"b","bbK":"b","bfK":"m","air:U":"m","air:dU":"m","air:ffU":"h","air:bbU":"m","air:bfU":"m","air:I":"m","air:dI":"m","air:ffI":"m","air:bbI":"m","air:bfI":"m","air:J":"m","air:dJ":"m","air:ffJ":"h","air:bbJ":"m","air:bfJ":"m","air:K":"m","air:dK":"m","air:ffK":"m","air:bbK":"m","air:bfK":"m"},"staff":{"U":"b","dU":"l","ffU":"l","bfU":"b","I":"b","dI":"b","ffI":"b","bbI":"m","bfI":"b","J":"b","dJ":"l","ffJ":"l","bbJ":"l","bfJ":"b","K":"b","dK":"l","ffK":"m","bbK":"b","bfK":"b","air:U":"b","air:dU":"m","air:ffU":"b","air:bbU":"b","air:bfU":"h","air:I":"b","air:dI":"b","air:ffI":"m","air:bbI":"m","air:bfI":"b","air:J":"b","air:dJ":"b","air:ffJ":"b","air:bbJ":"b","air:bfJ":"b","air:K":"b","air:dK":"m","air:ffK":"h","air:bbK":"m","air:bfK":"b"},"psychic":{"U":"b","ffU":"b","bbU":"b","bfU":"b","I":"b","dI":"h","bfI":"b","J":"l","dJ":"l","ffJ":"b","bbJ":"l","bfJ":"l","K":"b","dK":"l","ffK":"b","bbK":"l","bfK":"b","air:ffU":"m","air:bbU":"m","air:ffI":"m","air:bbI":"m","air:ffJ":"h","air:bbJ":"h","air:ffK":"h","air:bbK":"m"},"paladin":{"U":"h","dU":"l","ffU":"b","bfU":"b","I":"h","dI":"h","ffI":"b","bfI":"m","J":"l","dJ":"l","ffJ":"l","bfJ":"l","K":"b","dK":"l","ffK":"m","bfK":"b","air:U":"h","air:dU":"m","air:ffU":"h","air:bbU":"h","air:bfU":"h","air:I":"h","air:dI":"h","air:ffI":"m","air:bbI":"h","air:bfI":"h","air:J":"h","air:dJ":"h","air:ffJ":"h","air:bbJ":"h","air:bfJ":"h","air:K":"h","air:dK":"m","air:ffK":"h","air:bbK":"m","air:bfK":"h"},"kappa":{"U":"h","dU":"l","ffU":"b","bfU":"b","I":"b","dI":"l","ffI":"b","bbI":"l","bfI":"m","J":"l","dJ":"l","ffJ":"l","bfJ":"l","K":"b","dK":"l","ffK":"m","bbK":"l","bfK":"b","air:U":"h","air:dU":"m","air:ffU":"h","air:bbU":"h","air:bfU":"h","air:I":"h","air:dI":"h","air:ffI":"m","air:bbI":"h","air:bfI":"h","air:J":"m","air:dJ":"m","air:ffJ":"m","air:bbJ":"m","air:bfJ":"m","air:K":"h","air:dK":"m","air:ffK":"h","air:bbK":"m","air:bfK":"h"},"gunman":{"U":"h","dU":"l","ffU":"b","bbU":"m","bfU":"b","I":"b","dI":"l","ffI":"h","bbI":"l","bfI":"b","J":"l","dJ":"l","ffJ":"b","bbJ":"b","bfJ":"l","K":"b","dK":"l","ffK":"h","bfK":"b","air:U":"b","air:dU":"m","air:ffU":"b","air:bbU":"b","air:bfU":"b","air:I":"b","air:dI":"b","air:ffI":"b","air:bbI":"b","air:bfI":"b","air:J":"b","air:dJ":"b","air:ffJ":"b","air:bbJ":"b","air:bfJ":"b","air:K":"b","air:dK":"m","air:ffK":"b","air:bbK":"b","air:bfK":"b"},"salary":{"U":"h","dU":"b","ffU":"b","bfU":"h","I":"b","dI":"h","ffI":"m","bfI":"h","J":"l","dJ":"l","ffJ":"l","bfJ":"l","K":"b","dK":"l","ffK":"m","bfK":"b","air:U":"b","air:dU":"m","air:ffU":"b","air:bbU":"b","air:bfU":"b","air:I":"b","air:dI":"b","air:ffI":"m","air:bbI":"b","air:bfI":"b","air:J":"h","air:dJ":"h","air:ffJ":"h","air:bbJ":"h","air:bfJ":"h","air:K":"m","air:dK":"m","air:ffK":"m","air:bbK":"m","air:bfK":"m"},"alchemist":{"U":"b","dU":"b","bbU":"b","bfU":"b","I":"b","dI":"b","ffI":"b","bbI":"b","bfI":"b","J":"b","dJ":"l","bbJ":"b","bfJ":"b","K":"b","dK":"l","bfK":"b","air:U":"m","air:dU":"m","air:ffU":"m","air:bbU":"m","air:bfU":"m","air:ffI":"b","air:bbI":"m","air:J":"h","air:dJ":"h","air:ffJ":"m","air:bbJ":"m","air:bfJ":"h","air:dK":"m","air:ffK":"m"},"kagu":{"U":"h","dU":"l","ffU":"b","bfU":"b","I":"b","dI":"h","ffI":"b","bbI":"b","bfI":"b","J":"b","dJ":"l","ffJ":"l","bfJ":"b","K":"b","dK":"l","ffK":"b","bbK":"m","bfK":"b","air:U":"m","air:dU":"m","air:ffU":"m","air:bbU":"m","air:bfU":"m","air:I":"m","air:dI":"m","air:ffI":"m","air:bbI":"m","air:bfI":"m","air:J":"m","air:dJ":"m","air:ffJ":"m","air:bbJ":"m","air:bfJ":"m","air:K":"m","air:dK":"m","air:ffK":"m","air:bbK":"m","air:bfK":"m"},"mirai":{"U":"h","dU":"l","ffU":"b","bfU":"b","I":"b","dI":"h","ffI":"b","bbI":"b","bfI":"b","J":"b","dJ":"l","ffJ":"b","bbJ":"b","bfJ":"b","K":"b","dK":"l","ffK":"b","bbK":"b","bfK":"b","air:U":"m","air:dU":"m","air:ffU":"m","air:bbU":"m","air:bfU":"h","air:I":"m","air:dI":"m","air:bbI":"h","air:bfI":"m","air:J":"m","air:dJ":"m","air:ffJ":"m","air:bbJ":"m","air:bfJ":"m","air:K":"m","air:dK":"m","air:ffK":"m","air:bbK":"m","air:bfK":"m"},"tamer":{"U":"h","dU":"l","ffU":"b","bfU":"h","I":"b","dI":"b","ffI":"m","bbI":"h","bfI":"b","J":"b","dJ":"l","ffJ":"l","bfJ":"b","K":"b","dK":"l","ffK":"b","bbK":"m","bfK":"b","air:U":"h","air:dU":"m","air:ffU":"h","air:bbU":"h","air:bfU":"h","air:I":"m","air:dI":"m","air:ffI":"m","air:bbI":"m","air:bfI":"m","air:J":"m","air:dJ":"m","air:ffJ":"m","air:bbJ":"m","air:bfJ":"m","air:K":"m","air:dK":"h","air:ffK":"m","air:bbK":"m","air:bfK":"m"},"miles":{"U":"h","dU":"l","bfU":"h","I":"h","dI":"h","ffI":"b","bbI":"m","bfI":"h","J":"b","dJ":"l","ffJ":"l","bfJ":"b","K":"b","dK":"l","ffK":"b","bbK":"b","bfK":"b","air:U":"m","air:dU":"m","air:bfU":"m","air:I":"m","air:dI":"m","air:ffI":"m","air:bbI":"m","air:bfI":"m","air:J":"m","air:dJ":"m","air:ffJ":"m","air:bbJ":"m","air:bfJ":"m","air:K":"m","air:dK":"m","air:ffK":"m","air:bbK":"m","air:bfK":"m"}};
+const MOVE_HT = {"ninja":{"U":"h","dU":"l","ffU":"l","bfU":"b","I":"h","dI":"h","ffI":"h","bbI":"m","bfI":"h","J":"h","dJ":"l","ffJ":"b","bbJ":"l","bfJ":"h","K":"h","dK":"l","ffK":"m","bbK":"h","bfK":"h","air:U":"m","air:dU":"m","air:ffU":"b","air:bbU":"b","air:bfU":"m","air:I":"m","air:dI":"m","air:ffI":"m","air:bbI":"m","air:bfI":"m","air:J":"m","air:dJ":"m","air:ffJ":"h","air:bbJ":"m","air:bfJ":"m","air:K":"m","air:dK":"m","air:ffK":"h","air:bbK":"m","air:bfK":"m"},"brawler":{"U":"h","dU":"l","ffU":"m","bfU":"b","I":"h","dI":"h","ffI":"b","bbI":"m","bfI":"h","J":"h","dJ":"l","ffJ":"b","bbJ":"l","bfJ":"h","K":"m","dK":"l","ffK":"b","bbK":"b","bfK":"m","air:U":"m","air:dU":"m","air:ffU":"h","air:bbU":"m","air:bfU":"m","air:I":"m","air:dI":"m","air:ffI":"m","air:bbI":"m","air:bfI":"m","air:J":"m","air:dJ":"m","air:ffJ":"h","air:bbJ":"m","air:bfJ":"m","air:K":"m","air:dK":"m","air:ffK":"m","air:bbK":"m","air:bfK":"m"},"staff":{"U":"b","dU":"l","ffU":"l","bfU":"b","I":"b","dI":"b","ffI":"b","bbI":"m","bfI":"b","J":"b","dJ":"l","ffJ":"l","bbJ":"l","bfJ":"b","K":"b","dK":"l","ffK":"m","bbK":"b","bfK":"b","air:U":"b","air:dU":"m","air:ffU":"b","air:bbU":"b","air:bfU":"h","air:I":"b","air:dI":"b","air:ffI":"m","air:bbI":"m","air:bfI":"b","air:J":"b","air:dJ":"b","air:ffJ":"b","air:bbJ":"b","air:bfJ":"b","air:K":"b","air:dK":"m","air:ffK":"h","air:bbK":"m","air:bfK":"b"},"psychic":{"U":"b","ffU":"b","bbU":"b","bfU":"b","I":"b","dI":"h","bfI":"b","J":"l","dJ":"l","ffJ":"b","bbJ":"l","bfJ":"l","K":"b","dK":"l","ffK":"b","bbK":"l","bfK":"b","air:ffU":"m","air:bbU":"m","air:ffI":"m","air:bbI":"m","air:ffJ":"h","air:bbJ":"h","air:ffK":"h","air:bbK":"m"},"paladin":{"U":"h","dU":"l","ffU":"b","bfU":"b","I":"h","dI":"h","ffI":"b","bfI":"m","J":"l","dJ":"l","ffJ":"l","bfJ":"l","K":"b","dK":"l","ffK":"m","bfK":"b","air:U":"h","air:dU":"m","air:ffU":"h","air:bbU":"h","air:bfU":"h","air:I":"h","air:dI":"h","air:ffI":"m","air:bbI":"h","air:bfI":"h","air:J":"h","air:dJ":"h","air:ffJ":"h","air:bbJ":"h","air:bfJ":"h","air:K":"h","air:dK":"m","air:ffK":"h","air:bbK":"m","air:bfK":"h"},"kappa":{"U":"h","dU":"l","ffU":"b","bfU":"b","I":"b","dI":"l","ffI":"b","bbI":"l","bfI":"m","J":"l","dJ":"l","ffJ":"l","bfJ":"l","K":"b","dK":"l","ffK":"m","bbK":"l","bfK":"b","air:U":"h","air:dU":"m","air:ffU":"h","air:bbU":"h","air:bfU":"h","air:I":"h","air:dI":"h","air:ffI":"m","air:bbI":"h","air:bfI":"h","air:J":"m","air:dJ":"m","air:ffJ":"m","air:bbJ":"m","air:bfJ":"m","air:K":"h","air:dK":"m","air:ffK":"h","air:bbK":"m","air:bfK":"h"},"gunman":{"U":"h","dU":"l","ffU":"b","bbU":"m","bfU":"b","I":"b","dI":"l","ffI":"h","bbI":"b","bfI":"b","J":"l","dJ":"l","ffJ":"b","bbJ":"b","bfJ":"l","K":"b","dK":"l","ffK":"h","bfK":"b","air:U":"b","air:dU":"m","air:ffU":"b","air:bbU":"b","air:bfU":"b","air:I":"b","air:dI":"b","air:ffI":"b","air:bbI":"b","air:bfI":"b","air:J":"b","air:dJ":"b","air:ffJ":"b","air:bbJ":"b","air:bfJ":"b","air:K":"b","air:dK":"m","air:ffK":"b","air:bbK":"b","air:bfK":"b"},"salary":{"U":"h","dU":"b","ffU":"b","bfU":"h","I":"b","dI":"h","ffI":"m","bfI":"h","J":"l","dJ":"l","ffJ":"l","bfJ":"l","K":"b","dK":"l","ffK":"b","bfK":"b","air:U":"b","air:dU":"m","air:ffU":"b","air:bbU":"b","air:bfU":"b","air:I":"b","air:dI":"b","air:ffI":"m","air:bbI":"b","air:bfI":"b","air:J":"h","air:dJ":"h","air:ffJ":"h","air:bbJ":"h","air:bfJ":"h","air:K":"m","air:dK":"m","air:ffK":"m","air:bbK":"m","air:bfK":"m"},"alchemist":{"U":"b","dU":"b","bbU":"b","bfU":"b","I":"b","dI":"b","ffI":"b","bbI":"b","bfI":"b","J":"b","dJ":"l","bbJ":"b","bfJ":"b","K":"b","dK":"l","bfK":"b","air:U":"m","air:dU":"m","air:ffU":"m","air:bbU":"m","air:bfU":"m","air:ffI":"b","air:bbI":"m","air:J":"h","air:dJ":"h","air:ffJ":"m","air:bbJ":"m","air:bfJ":"h","air:dK":"m","air:ffK":"m"},"kagu":{"U":"h","dU":"l","ffU":"b","bfU":"b","I":"b","dI":"h","ffI":"b","bbI":"b","bfI":"b","J":"b","dJ":"l","ffJ":"l","bfJ":"b","K":"b","dK":"l","ffK":"b","bbK":"m","bfK":"b","air:U":"m","air:dU":"m","air:ffU":"m","air:bbU":"m","air:bfU":"m","air:I":"m","air:dI":"m","air:ffI":"m","air:bbI":"m","air:bfI":"m","air:J":"m","air:dJ":"m","air:ffJ":"m","air:bbJ":"m","air:bfJ":"m","air:K":"m","air:dK":"m","air:ffK":"m","air:bbK":"m","air:bfK":"m"},"mirai":{"U":"h","dU":"l","ffU":"b","bfU":"b","I":"b","dI":"h","ffI":"b","bbI":"b","bfI":"b","J":"b","dJ":"l","ffJ":"b","bbJ":"b","bfJ":"b","K":"b","dK":"l","ffK":"b","bbK":"b","bfK":"b","air:U":"m","air:dU":"m","air:ffU":"m","air:bbU":"m","air:bfU":"h","air:I":"m","air:dI":"m","air:bbI":"h","air:bfI":"m","air:J":"m","air:dJ":"m","air:ffJ":"m","air:bbJ":"m","air:bfJ":"m","air:K":"m","air:dK":"m","air:ffK":"m","air:bbK":"m","air:bfK":"m"},"tamer":{"U":"h","dU":"l","ffU":"b","bfU":"h","I":"b","dI":"b","ffI":"m","bbI":"h","bfI":"b","J":"b","dJ":"l","ffJ":"l","bfJ":"b","K":"b","dK":"l","ffK":"b","bbK":"m","bfK":"b","air:U":"h","air:dU":"m","air:ffU":"h","air:bbU":"h","air:bfU":"h","air:I":"m","air:dI":"m","air:ffI":"m","air:bbI":"m","air:bfI":"m","air:J":"m","air:dJ":"m","air:ffJ":"m","air:bbJ":"m","air:bfJ":"m","air:K":"m","air:dK":"h","air:ffK":"m","air:bbK":"m","air:bfK":"m"},"miles":{"U":"h","dU":"l","bfU":"h","I":"h","dI":"h","ffI":"b","bbI":"m","bfI":"h","J":"b","dJ":"l","ffJ":"l","bfJ":"b","K":"b","dK":"l","ffK":"b","bbK":"b","bfK":"b","air:U":"m","air:dU":"m","air:bfU":"m","air:I":"m","air:dI":"m","air:ffI":"m","air:bbI":"m","air:bfI":"m","air:J":"m","air:dJ":"m","air:ffJ":"m","air:bbJ":"m","air:bfJ":"m","air:K":"m","air:dK":"m","air:ffK":"m","air:bbK":"m","air:bfK":"m"}};
 
 </script>
 <script>
@@ -33463,16 +33463,16 @@ const MOVE_HT = {"ninja":{"U":"h","dU":"l","ffU":"l","bfU":"b","I":"h","dI":"h",
 /* measured by tools/qa/move-damage.sh: command -> [damage when it lands, damage through a guard (-1: cannot be guarded), guard meter it takes, MP the opponent gets when hit, when guarding, 1 = a projectile] */
 const MOVE_DMG = {
   ninja: {"U":[19,1,1,3,5,0],"J":[23,1,1,3,5,0],"I":[36,2,2,5,7,0],"K":[40,2,2,6,7,0],"dU":[19,1,1,3,5,0],"dJ":[23,1,1,3,5,0],"dI":[64,3,3,9,12,0],"dK":[62,3,3,8,10,0],"air:U":[29,1,1,3,5,0],"air:J":[29,1,1,3,5,0],"air:I":[50,2,2,5,6,0],"air:K":[55,2,2,5,7,0],"air:dK":[50,2,2,5,6,0],"air:ffI":[39,4,3,5,6,0],"air:bbK":[92,8,5,10,13,0],"air:ffU":[47,8,11,8,16,0],"air:ffJ":[57,9,6,10,12,0],"air:ffK":[73,7,4,8,11,0],"air:bbU":[54,9,8,12,16,0],"air:bbI":[72,11,9,14,17,0],"bfU":[28,3,3,4,5,1],"ffU":[101,10,5,12,15,0],"ffI":[71,7,8,8,10,0],"ffJ":[51,5,4,6,8,0],"ffK":[86,9,6,11,14,0],"bbI":[37,4,1,5,6,1],"bbJ":[49,5,3,6,7,0],"bbK":[80,8,6,9,12,0],"bbO":[280,44,11,18,24,0],"air:bbO":[280,40,10,16,21,0],"ffO":[322,79,20,28,45,0],"dO":[66,7,4,8,11,0],"G":[120,-1,40,21,0,0],"U,U,U":[91,5,2,12,19,0],"U,U,K":[119,6,3,16,24,0],"J,J":[42,2,1,6,10,0],"J,K":[103,4,2,12,17,0],"J,J,K":[122,5,3,15,22,0],"U,U,I":[93,5,2,13,20,0],"I,I":[89,5,3,12,17,0],"K,K":[108,5,5,14,17,0],"ffJ,J":[72,6,4,9,13,0],"ffJ,U":[89,7,4,11,14,0],"ffJ,I":[97,7,5,12,16,0],"ffK,J":[106,10,7,14,19,0],"ffK,K":[127,11,7,16,21,0],"ffI,I":[109,9,9,13,17,0]},
-  brawler: {"U":[14,1,0,2,5,0],"J":[14,1,0,2,5,0],"I":[28,2,3,4,6,0],"K":[32,2,2,5,7,0],"dU":[14,1,0,2,5,0],"dJ":[14,1,0,2,5,0],"dI":[78,5,3,13,16,0],"dK":[62,3,3,9,12,0],"air:U":[25,1,1,3,5,0],"air:J":[25,1,1,3,5,0],"air:I":[48,2,2,5,7,0],"air:K":[51,2,2,6,7,0],"air:dK":[51,2,2,6,7,0],"air:ffI":[71,8,5,10,13,0],"air:bbK":[83,8,5,10,13,0],"air:ffU":[41,5,3,6,7,0],"air:ffJ":[35,4,3,5,6,0],"air:bbI":[73,-1,0,10,0,0],"bfU":[76,9,2,11,14,1],"ffU":[53,6,9,8,10,0],"ffI":[59,6,4,7,9,0],"ffJ":[54,6,4,7,9,0],"ffK":[75,10,11,12,14,0],"bbI":[67,11,2,13,17,1],"bbJ":[48,5,1,6,7,1],"bbK":[41,6,7,6,9,0],"bbO":[280,46,12,18,24,0],"air:bbO":[280,48,11,17,21,0],"ffO":[385,80,20,32,45,0],"dO":[59,7,4,8,11,0],"G":[120,-1,40,21,0,0],"K,K":[93,5,3,13,17,0],"U,U,K":[88,5,2,12,20,0],"J,J":[34,2,1,5,10,0],"J,K":[95,5,2,12,18,0],"J,J,K":[115,6,3,15,23,0],"U,U,U":[84,5,2,12,20,0],"U,U,I":[86,4,4,13,16,0],"J,I":[47,3,1,7,12,0],"I,I":[132,5,4,13,18,0]},
+  brawler: {"U":[14,1,0,2,5,0],"J":[14,1,0,2,5,0],"I":[28,2,3,4,6,0],"K":[32,2,2,5,7,0],"dU":[14,1,0,2,5,0],"dJ":[14,1,0,2,5,0],"dI":[78,5,3,13,16,0],"dK":[62,3,3,9,12,0],"air:U":[25,1,1,3,5,0],"air:J":[25,1,1,3,5,0],"air:I":[48,2,2,5,7,0],"air:K":[51,2,2,6,7,0],"air:dK":[51,2,2,6,7,0],"air:ffI":[71,8,5,10,13,0],"air:bbK":[83,8,5,10,13,0],"air:ffU":[41,5,3,6,7,0],"air:ffJ":[35,4,3,5,6,0],"air:bbI":[73,-1,0,10,0,0],"bfU":[76,9,2,11,14,1],"ffU":[53,6,9,8,10,0],"ffI":[59,6,4,7,9,0],"ffJ":[62,-1,0,7,0,0],"ffK":[75,10,11,12,14,0],"bbI":[67,11,2,13,17,1],"bbJ":[48,5,1,6,7,1],"bbK":[41,6,7,6,9,0],"bbO":[280,46,12,18,24,0],"air:bbO":[280,48,11,17,21,0],"ffO":[385,80,20,32,45,0],"dO":[59,7,4,8,11,0],"G":[120,-1,40,21,0,0],"K,K":[93,5,3,13,17,0],"U,U,K":[88,5,2,12,20,0],"J,J":[34,2,1,5,10,0],"J,K":[95,5,2,12,18,0],"J,J,K":[115,6,3,15,23,0],"U,U,U":[84,5,2,12,20,0],"U,U,I":[86,4,4,13,16,0],"J,I":[47,3,1,7,12,0],"I,I":[132,5,4,13,18,0]},
   staff: {"U":[19,1,1,3,5,0],"J":[28,1,1,4,5,0],"I":[48,3,2,7,9,0],"K":[52,3,3,8,10,0],"dU":[23,1,1,3,5,0],"dJ":[83,3,1,8,11,0],"dI":[78,4,3,11,14,0],"dK":[109,4,3,11,14,0],"air:U":[29,1,1,3,5,0],"air:J":[29,1,1,3,5,0],"air:I":[43,2,2,4,5,0],"air:K":[47,2,2,5,6,0],"air:dK":[47,2,2,5,6,0],"air:ffI":[79,8,5,10,13,0],"air:bbK":[92,8,5,10,13,0],"bfU":[66,9,3,10,13,1],"bfI":[90,8,2,10,13,1],"ffU":[78,10,6,10,14,0],"ffI":[59,6,4,7,9,0],"ffJ":[84,8,4,9,12,0],"ffK":[75,13,9,14,18,0],"bbI":[81,9,7,10,13,0],"bbJ":[76,7,6,8,10,0],"bbK":[44,6,5,6,9,0],"bbO":[280,46,12,18,24,0],"air:bbO":[280,48,11,17,21,0],"ffO":[385,80,20,32,45,0],"dO":[66,7,4,8,11,0],"G":[120,-1,40,21,0,0],"U,U,U":[83,5,2,11,19,0],"U,U,I":[71,5,2,11,20,0],"U,U,K":[107,5,2,13,22,0],"J,J":[47,2,1,7,10,0],"J,K":[108,4,2,13,17,0],"J,J,K":[127,5,3,16,22,0],"I,I,I":[163,9,5,23,30,0],"K,K":[120,6,4,16,20,0]},
-  psychic: {"J":[60,2,1,6,7,0],"K":[93,3,3,9,12,0],"dI":[112,4,6,11,15,0],"dK":[106,4,3,10,13,0],"bbJ":[111,7,2,8,11,1],"bbK":[111,7,2,8,11,1],"air:ffI":[130,8,5,10,13,0],"air:bbK":[130,8,5,10,13,0],"ffU":[41,3,1,3,5,1],"ffI":[127,10,3,12,15,1],"ffJ":[53,3,1,4,5,1],"ffK":[175,6,4,17,9,0],"bbU":[58,5,4,6,7,0],"bbO":[280,47,15,17,36,0],"ffO":[396,84,22,29,78,1],"dO":[100,7,4,8,11,0],"G":[120,-1,40,21,0,0]},
+  psychic: {"J":[60,2,1,6,7,0],"K":[93,3,3,9,12,0],"dI":[112,4,6,11,15,0],"dK":[106,4,3,10,13,0],"bbJ":[111,7,2,8,11,1],"bbK":[111,7,2,8,11,1],"air:ffI":[130,8,5,10,13,0],"air:bbK":[130,8,5,10,13,0],"ffU":[67,-1,0,5,0,0],"ffI":[127,10,3,12,15,1],"ffJ":[53,3,1,4,5,1],"ffK":[175,6,4,17,9,0],"bbU":[58,5,4,6,7,0],"bbO":[280,47,15,17,36,0],"ffO":[396,84,22,29,78,1],"dO":[100,7,4,8,11,0],"G":[120,-1,40,21,0,0]},
   paladin: {"U":[24,1,0,4,5,0],"J":[35,2,0,6,7,0],"I":[49,3,1,8,10,0],"K":[56,3,1,9,12,0],"dU":[28,2,0,5,6,0],"dJ":[32,2,0,5,7,0],"dI":[68,4,2,11,14,0],"dK":[61,4,2,10,13,0],"air:ffI":[63,8,3,10,13,0],"air:bbK":[74,8,3,10,13,0],"bfU":[29,4,1,4,6,1],"bfI":[42,6,1,6,8,1],"ffU":[68,8,2,9,12,0],"ffI":[85,10,3,12,15,0],"ffJ":[85,10,3,11,15,0],"ffK":[81,10,3,12,15,0],"bbO":[280,48,8,23,33,0],"ffO":[315,76,11,30,42,0],"dO":[53,7,2,8,11,0],"G":[120,-1,40,21,0,0],"U,U,U,U,K":[143,8,3,21,34,0],"U,K":[92,5,2,15,19,0],"U,dI":[86,5,2,15,19,0],"U,dK":[85,5,2,14,18,0],"J,J,K":[47,7,2,8,26,0]},
-  kappa: {"U":[23,1,1,4,5,0],"J":[32,2,1,6,7,0],"I":[46,3,2,8,10,0],"K":[52,3,3,9,12,0],"dU":[26,2,1,5,6,0],"dJ":[29,2,1,5,7,0],"dI":[63,4,3,11,14,0],"dK":[61,4,3,10,13,0],"air:ffI":[64,8,5,10,13,0],"air:bbK":[74,8,5,10,13,0],"bfU":[29,4,3,4,6,1],"bfI":[31,4,2,5,6,1],"ffU":[64,8,4,9,12,0],"ffI":[83,10,5,11,14,0],"ffJ":[73,9,5,11,14,0],"ffK":[80,10,5,12,15,0],"bbI":[75,9,5,10,13,0],"bbK":[79,9,5,11,14,0],"bbO":[280,48,14,23,33,0],"ffO":[399,80,23,39,57,0],"dO":[53,7,4,8,11,0],"G":[120,-1,40,21,0,0],"U,U,U,U,K":[107,8,6,21,34,0],"U,K":[88,5,4,15,19,0],"U,dI":[86,5,4,15,19,0],"U,dK":[84,5,3,14,18,0],"J,J,K":[112,7,4,19,26,0]},
-  gunman: {"U":[30,1,1,4,5,1],"J":[44,2,1,6,7,1],"I":[64,4,2,8,10,1],"K":[95,4,2,11,14,1],"dU":[25,1,1,3,5,1],"dJ":[41,2,1,5,7,1],"dI":[90,4,2,11,14,1],"dK":[85,3,2,9,12,1],"ffU":[90,8,4,9,12,1],"ffI":[56,5,3,6,8,1],"ffJ":[94,8,5,10,13,1],"ffK":[95,9,5,11,14,1],"bbU":[87,8,3,9,12,1],"bbI":[40,4,3,4,5,1],"bbJ":[54,5,3,6,7,1],"bfU":[71,7,4,8,10,1],"bfI":[107,10,5,12,15,1],"air:ffI":[90,8,5,10,13,1],"air:bbK":[94,8,5,10,13,1],"bbO":[280,47,15,17,36,0],"ffO":[395,79,22,38,51,0],"dO":[71,7,4,8,11,0],"G":[120,-1,40,21,0,0]},
+  kappa: {"U":[23,1,1,4,5,0],"J":[32,2,1,6,7,0],"I":[46,3,2,8,10,0],"K":[52,3,3,9,12,0],"dU":[26,2,1,5,6,0],"dJ":[29,2,1,5,7,0],"dI":[63,4,3,11,14,0],"dK":[61,4,3,10,13,0],"air:ffI":[64,8,5,10,13,0],"air:bbK":[74,8,5,10,13,0],"bfU":[29,4,3,4,6,1],"bfI":[31,4,2,5,6,1],"ffU":[64,8,4,9,12,0],"ffI":[61,-1,0,7,0,0],"ffJ":[73,9,5,11,14,0],"ffK":[80,10,5,12,15,0],"bbI":[75,9,5,10,13,0],"bbK":[79,9,5,11,14,0],"bbO":[280,48,14,23,33,0],"ffO":[399,80,23,39,57,0],"dO":[53,7,4,8,11,0],"G":[120,-1,40,21,0,0],"U,U,U,U,K":[107,8,6,21,34,0],"U,K":[88,5,4,15,19,0],"U,dI":[86,5,4,15,19,0],"U,dK":[84,5,3,14,18,0],"J,J,K":[112,7,4,19,26,0]},
+  gunman: {"U":[30,1,1,4,5,1],"J":[44,2,1,6,7,1],"I":[64,4,2,8,10,1],"K":[95,4,2,11,14,1],"dU":[25,1,1,3,5,1],"dJ":[41,2,1,5,7,1],"dI":[90,4,2,11,14,1],"dK":[85,3,2,9,12,1],"ffU":[90,8,4,9,12,1],"ffI":[56,5,3,6,8,1],"ffJ":[94,8,5,10,13,1],"ffK":[95,9,5,11,14,1],"bbU":[87,8,3,9,12,1],"bbI":[46,-1,0,5,0,0],"bbJ":[54,5,3,6,7,1],"bfU":[71,7,4,8,10,1],"bfI":[107,10,5,12,15,1],"air:ffI":[90,8,5,10,13,1],"air:bbK":[94,8,5,10,13,1],"bbO":[280,47,15,17,36,0],"ffO":[395,79,22,38,51,0],"dO":[71,7,4,8,11,0],"G":[120,-1,40,21,0,0]},
   salary: {"U":[24,1,1,3,5,0],"J":[35,2,1,5,6,0],"I":[53,2,2,6,8,0],"K":[61,3,2,7,10,0],"dU":[21,1,1,3,5,0],"dJ":[33,2,1,4,5,0],"dI":[78,3,3,9,12,0],"dK":[64,3,3,8,10,0],"air:ffI":[63,7,4,8,10,0],"air:bbK":[74,7,4,8,10,0],"bfU":[28,3,3,4,5,1],"bfI":[43,4,4,5,7,1],"ffU":[59,6,4,8,10,0],"ffI":[83,8,5,10,12,0],"ffJ":[75,8,4,9,12,0],"ffK":[79,8,5,10,12,0],"bfK":[83,8,5,10,12,0],"bbO":[280,48,14,23,33,0],"ffO":[391,76,19,30,42,0],"dO":[53,6,4,7,9,0],"G":[120,-1,40,17,0,0],"U,U,U,U,K":[123,7,5,17,32,0],"U,K":[88,4,3,12,17,0],"J,J,K":[113,6,4,16,23,0]},
   alchemist: {"U":[23,1,1,3,5,0],"J":[28,1,1,4,5,0],"K":[40,2,2,5,6,0],"dK":[64,3,2,7,9,0],"dJ":[34,2,1,4,5,0],"dU":[43,2,1,5,7,0],"dI":[58,2,2,7,9,0],"I":[45,2,2,6,7,0],"G":[120,-1,40,5,0,0],"ffI":[69,6,1,8,11,0],"bbU":[65,7,6,4,6,0],"ffJ":[90,-1,40,12,0,0],"bbI":[71,-1,0,6,0,0],"U,U,U":[114,5,4,14,20,0],"U,U,J":[85,5,3,10,15,0],"U,U,K":[101,5,4,11,16,0],"U,U,I":[95,5,3,12,17,0],"U,U,dI":[110,5,4,13,19,0],"U,J,U":[118,5,4,15,20,0],"air:ffI":[85,14,7,11,14,1],"bbJ":[75,-1,0,6,0,0],"air:ffU":[33,9,5,6,9,0],"air:ffJ":[60,7,5,5,6,0],"air:ffK":[46,16,7,8,14,0],"air:bbI":[81,9,5,6,7,0],"air:bbJ":[50,7,5,5,6,0]},
   kagu: {"U":[18,2,1,2,7,0],"J":[22,2,1,4,7,0],"I":[38,3,5,6,9,0],"K":[44,3,6,6,11,0],"dU":[15,2,1,2,7,0],"dJ":[21,2,1,3,7,0],"dI":[69,3,4,8,10,0],"dK":[49,3,6,6,11,0],"air:U":[22,2,1,2,7,0],"air:J":[22,2,1,2,7,0],"air:I":[40,3,5,3,9,0],"air:K":[42,3,5,3,9,0],"bfU":[51,6,8,6,11,1],"ffU":[106,9,8,12,15,0],"ffI":[69,10,11,10,17,0],"ffJ":[88,8,9,12,14,0],"ffK":[118,10,12,11,17,0],"bbI":[77,9,13,11,18,0],"bbK":[93,10,10,15,16,0],"air:ffI":[67,10,10,11,16,0],"air:bbK":[38,9,13,5,17,0],"bbO":[280,55,16,15,39,0],"air:bbO":[280,48,15,17,39,0],"ffO":[385,80,20,32,45,0],"air:ffO":[385,80,20,32,45,0],"dO":[66,7,4,8,11,0],"G":[120,-1,40,21,0,0],"J,K":[92,5,3,11,18,0],"I,I":[104,6,7,12,20,0]},
-  mirai: {"U":[19,2,0,2,4,0],"J":[24,2,0,4,4,0],"I":[41,2,2,5,6,0],"K":[45,3,3,6,9,0],"dU":[17,2,0,2,4,0],"dJ":[22,2,0,2,4,0],"dI":[64,2,2,8,10,0],"dK":[28,3,3,4,7,0],"air:U":[25,2,0,2,4,0],"air:J":[25,2,0,2,4,0],"air:I":[44,3,3,3,6,0],"air:K":[48,2,2,4,6,0],"bfU":[48,4,2,5,6,1],"ffU":[70,6,2,7,9,0],"ffI":[61,11,7,12,13,0],"ffJ":[92,9,4,9,10,0],"ffK":[105,9,5,9,12,0],"bbI":[108,9,6,9,12,1],"bbJ":[28,2,3,2,4,1],"bbK":[79,10,7,10,13,0],"air:ffI":[118,-1,40,11,0,0],"air:bbK":[79,10,7,10,13,0],"air:ffU":[70,6,2,7,9,0],"air:ffJ":[34,5,3,6,8,0],"air:ffK":[57,10,4,6,14,0],"air:bbI":[108,9,6,9,12,1],"air:bbJ":[29,3,2,3,4,0],"air:bfU":[48,4,2,5,6,1],"bbO":[280,50,8,22,27,0],"air:bbO":[280,50,5,28,15,0],"ffO":[430,76,9,27,30,0],"air:ffO":[375,76,9,26,24,0],"dO":[72,8,3,8,11,0],"G":[120,-1,40,21,0,0],"J,K":[96,4,1,10,12,0],"U,U,U":[71,7,2,8,14,0]},
+  mirai: {"U":[19,2,0,2,4,0],"J":[24,2,0,4,4,0],"I":[41,2,2,5,6,0],"K":[45,3,3,6,9,0],"dU":[17,2,0,2,4,0],"dJ":[22,2,0,2,4,0],"dI":[64,2,2,8,10,0],"dK":[14,3,3,2,7,0],"air:U":[25,2,0,2,4,0],"air:J":[25,2,0,2,4,0],"air:I":[44,3,3,3,6,0],"air:K":[48,2,2,4,6,0],"bfU":[48,4,2,5,6,1],"ffU":[70,6,2,7,9,0],"ffI":[61,11,7,12,13,0],"ffJ":[92,9,4,9,10,0],"ffK":[105,9,5,9,12,0],"bbI":[108,9,6,9,12,1],"bbJ":[28,2,3,2,4,1],"bbK":[79,10,7,10,13,0],"air:ffI":[118,-1,40,11,0,0],"air:bbK":[79,10,7,10,13,0],"air:ffU":[70,6,2,7,9,0],"air:ffJ":[34,5,3,6,8,0],"air:ffK":[57,10,4,6,14,0],"air:bbI":[108,9,6,9,12,1],"air:bbJ":[29,3,2,3,4,0],"air:bfU":[48,4,2,5,6,1],"bbO":[280,50,8,22,27,0],"air:bbO":[280,50,5,28,15,0],"ffO":[430,76,9,27,30,0],"air:ffO":[375,76,9,26,24,0],"dO":[72,8,3,8,11,0],"G":[120,-1,40,21,0,0],"J,K":[96,4,1,10,12,0],"U,U,U":[71,7,2,8,14,0]},
   tamer: {"U":[17,1,1,3,5,0],"J":[21,1,1,3,5,0],"I":[44,2,2,5,7,0],"K":[50,2,2,6,8,0],"dU":[15,1,0,2,5,0],"dJ":[20,1,1,3,5,0],"dI":[77,3,3,8,11,0],"dK":[56,2,2,7,8,0],"air:U":[22,1,0,2,5,0],"air:J":[22,1,0,2,5,0],"air:I":[40,1,2,4,5,0],"air:K":[43,2,2,4,5,0],"J,K":[93,4,2,10,14,0],"I,I":[110,4,3,12,16,0],"bfU":[62,5,4,6,8,1],"ffU":[121,7,4,8,10,0],"ffI":[66,6,4,7,9,0],"ffJ":[59,5,4,6,8,0],"ffK":[59,5,4,6,8,0],"bbI":[82,9,6,11,13,0],"bbJ":[120,-1,40,8,0,0],"bbK":[79,12,12,15,20,0],"air:ffI":[65,10,7,11,14,0],"air:bbK":[38,9,6,4,13,0],"bbO":[280,46,18,22,48,0],"air:bbO":[280,52,15,25,36,0],"ffO":[313,76,24,18,60,0],"air:ffO":[391,80,23,39,54,0],"dO":[66,7,4,8,11,0]},
   miles: {"U":[16,1,0,2,5,0],"J":[19,1,1,3,5,0],"I":[33,2,2,5,6,0],"K":[44,2,2,6,7,0],"dU":[14,1,0,2,5,0],"dJ":[18,1,1,3,5,0],"dI":[59,2,2,7,9,0],"dK":[43,2,2,5,7,0],"air:U":[22,1,0,2,5,0],"air:J":[22,1,0,2,5,0],"air:I":[40,1,2,4,5,0],"air:K":[43,2,2,4,5,0],"air:dK":[52,2,2,5,6,0],"J,K":[81,3,2,9,13,0],"ffI":[89,7,4,9,11,0],"ffJ":[66,6,4,6,8,0],"ffK":[78,6,4,8,10,0],"bbI":[43,4,3,4,5,0],"bbK":[95,8,4,9,12,0],"air:ffK":[54,5,3,6,8,0],"air:bbJ":[41,4,3,4,6,0],"air:bbK":[56,5,3,6,7,0],"bbO":[280,44,11,18,24,0],"air:bbO":[280,47,10,16,21,0],"ffO":[393,65,19,31,45,0],"air:ffO":[351,65,19,31,45,0],"dO":[66,7,4,8,11,0]} };
 
@@ -33610,7 +33610,7 @@ const MOVE_FLAVOR = {
    "← → + U|気弾": "手から青い気の玉をぽーんと撃ち出す",
    "→ → + U|流星拳": "びょーんと跳んで上から拳でドカン",
    "→ → + I|気の衝撃掌": "炎をまとって突っ込み、手刀を振り下ろす",
-   "→ → + J|気の掬い上げ": "床すれすれに滑り込み、下からすくい上げる",
+   "→ → + J|鉄額": "両拳を後ろに振って、おでこからドゴン",
    "→ → + K|背中体当たり": "低く構えて肩から突撃。ドアは開けない派",
    "← ← + U|押し受け": "両手を前に出して待ち、来たらぽいぽい返し",
    "← ← + I|気功波": "ぐっと溜めて、大きな気の玉をのっそり発射",
@@ -33655,7 +33655,7 @@ const MOVE_FLAVOR = {
    "← → + U|Qi Blast": "Puff a ball of blue qi out of your hands, like a very cross bubble",
    "→ → + U|Meteor Fist": "Spring up and arrive fist first, like a meteor with a topknot",
    "→ → + I|Drive Palm": "Rush in all fiery and bring a chop down, as if halving a watermelon",
-   "→ → + J|Qi Scoop": "Skid in low and scoop their feet like the last bit of ice cream",
+   "→ → + J|Iron Brow": "Throws both fists back and says hello forehead first",
    "→ → + K|Iron Back": "Lower the shoulder and bulldoze in. Knocking is for other people",
    "← ← + U|Push Parry": "Hold your hands out and wait. Whatever arrives gets returned with interest",
    "← ← + I|Qi Wave": "Strain, strain... and out waddles one great big ball of qi",
@@ -33776,7 +33776,7 @@ const MOVE_FLAVOR = {
    "← ← + K|遠隔の魔紋封印（障害物）": "ずっと奥の床にも忘れ物。罠という名の忘れ物",
    "→ → + I|クリスタルスマッシュ（空中）": "空から特大の水晶を杖でドーンと投下",
    "← ← + K|シャードスマッシュ（空中）": "くるっと回して水晶の欠片をパラパラお届け",
-   "→ → + U|水晶の欠片": "杖をぐっと引いて、ひび割れ水晶をズドン",
+   "→ → + U|晶櫂": "長い杖を舟の櫂みたいに、ぶおんとひと漕ぎ",
    "→ → + I|星落とし": "頭上に特大の光るグー。落とし物にご注意",
    "→ → + J|念力浮上": "光の輪にご乗車ください。上へ参ります",
    "→ → + K|霊気の拳": "巨大な光のグーでドン、ドン、ドン！",
@@ -33798,7 +33798,7 @@ const MOVE_FLAVOR = {
    "← ← + K|Far Seal": "She leaves a booby-trapped doormat way over there, just in case",
    "→ → + I|Crystal Smash": "Mid-air staff swing, and a ridiculously large crystal drops straight down",
    "← ← + K|Shard Smash": "A twirl of the staff, then a slow delivery of crystal bits from above",
-   "→ → + U|Shard Shot": "Zip! A crystal flies off, then she takes a long, long moment to admire it",
+   "→ → + U|Crystal Oar": "Rows the whole staff round like a boat oar, straight into the belly",
    "→ → + I|Falling Star": "A huge glowing fist appears overhead. Watch out for falling knuckles",
    "→ → + J|Psy Lift": "Step into the glowing ring, please. This light elevator only goes up",
    "→ → + K|Spirit Fist": "A giant glowing fist goes knock, knock, KNOCK and shoves them away",
@@ -33905,7 +33905,7 @@ const MOVE_FLAVOR = {
    "← → + U|皿投げ": "頭のお皿をくるくる投げ。帰るまで頭がスースー",
    "← → + I|泡飛ばし": "ぷくーっと水の泡をぽいっ。割れたら目がぐるぐる",
    "→ → + U|爪の乱れ打ち": "爪をぶんぶんしながら突撃してバッテン",
-   "→ → + I|水鉄砲": "くちばしから超強力な水鉄砲ブシャー",
+   "→ → + I|甲門": "くるっと背中を向けて、甲羅でドーン。そのまま尻もち",
    "→ → + J|腹ばいスライド": "ぺたんこになって床をつるーっ",
    "→ → + K|飛びかかり": "爪を突き出して野生のまんま飛びかかる",
    "← ← + U|甲羅受け": "甲羅に丸まって、来たらぼよんと突き返す",
@@ -33943,7 +33943,7 @@ const MOVE_FLAVOR = {
    "← → + U|Dish Toss": "Throws the head dish. Feels a bit breezy until it flies home",
    "← → + I|Bubble": "Lobs a wobbly water bubble. Pop! Now their eyes are swimming",
    "→ → + U|Frenzy": "Charges across like an angry eggbeater and finishes with an X",
-   "→ → + I|Water Jet": "Fires a fire-hose squirt straight from the beak. Manners!",
+   "→ → + I|Shell Gate": "Turns round and slams the door: his shell. Then sits down, oops",
    "→ → + J|Belly Slide": "Goes flat as a pancake and slides right in under your nose",
    "→ → + K|Pounce": "Leaps claws-out like a frog that skipped breakfast",
    "← ← + U|Shell Block": "Curls up in the shell; knock, and you get bounced right back",
@@ -33983,7 +33983,7 @@ const MOVE_FLAVOR = {
    "→ → + J|転がり撃ち": "ごろごろ低く滑って、跳ね起きてバン",
    "→ → + K|跳び撃ち": "ぴょーんと高く跳んで、てっぺんから撃ちおろし",
    "← ← + U|ダイナマイト投げ": "火のついた棒をぽい。あとは知らんぷり",
-   "← ← + I|踊れ！": "足元をパンパン撃って「踊れ！」",
+   "← ← + I|双筒": "二丁を一本につないで腹にズドン、反動でつるーっ",
    "← ← + J|宙返り撃ち": "撃ちながら後ろへ宙返り。帽子は気合で固定",
    "← ← + K|決闘": "ホルスターに手を添えて「抜きな」の顔",
    "← → + U|バンクショット": "床でぽんと跳弾させて当てる小技",
@@ -34017,7 +34017,7 @@ const MOVE_FLAVOR = {
    "→ → + J|Roll Shot": "Rolls in under your nose, pops up like toast and fires",
    "→ → + K|Jump Shot": "Leaps way up and shoots down from the top of the hop",
    "← ← + U|Dynamite": "Tosses a sizzling stick and whistles innocently until KABOOM",
-   "← ← + I|Dance!": "Peppers the dirt by their boots. Dance, partner, dance!",
+   "← ← + I|Breech Lance": "Two guns in a row, one big boom, and the kick skates her backward",
    "← ← + J|Flip Shot": "Backflips away while firing, hat somehow still on",
    "← ← + K|Showdown": "Hand hovering at the holster with a face that says \"go on, try\"",
    "← → + U|Bank Shot": "Banks a shot off the floor like a pool shark",
@@ -34604,13 +34604,13 @@ const MOVE_FLAVOR = {
   const TAG = { arm: ['Takes one hit and keeps going (you still lose health).', '一発なら殴られても技が止まらない（ダメージは受ける）。'],
     inv: ['Strikes pass through for part of the move.', '技の一部で、打撃がすり抜ける。'],
     aa: ['Good against someone jumping in.', '飛び込んでくる相手を落とすのが得意。'],
-    brk: ['Smashes through armor. Slow to start, and slow to recover if it misses or is guarded.', 'アーマーごと叩き割る。出が遅く、空振りやガードされると大きなすき。'],
+    brk: ['Smashes through armor. Very fast, but very slow to recover.', 'アーマーごと叩き割る。出はとても速いが、その後のすきがとても大きい。'],
     prj: ['A shot or a thrown thing: it hits from a distance. Jump over it or guard it.', '撃つ技・投げつける技。離れていても当たる。ジャンプで越えるか、ガードする。'],
     can: ['Press ↓ to stop the move partway.', '途中で↓を押すと技を中断できる。'] };
   const OWN = { brawler: { inv: [' Tetsu’s charges are like this only while they start up; shots still hurt him.', 'テツの突進は発生中だけこれ。射撃は当たる。'] },
     mirai: { inv: [' Mirai’s air attacks are like this. Anti-air and armored moves still catch her.', 'ミライの空中攻撃もこれ。対空技とアーマー技は当たる。'] } };
   const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', 'アーマー破り'], prj: ['Projectile', '飛び道具'] };
-  const BRK = { brawler: ['ffJ'], psychic: ['ffU'], paladin: ['ffI'], kappa: ['ffI'], gunman: ['bbI'], salary: ['ffK'], alchemist: ['bbI'], tamer: ['ffK'], miles: ['ffK', 'bbK'] }; // (js/armor-break.js)
+  const BRK = { brawler: ['ffJ'], psychic: ['ffU'], kappa: ['ffI'], gunman: ['bbI'], salary: ['ffK'], alchemist: ['bbI'], tamer: ['ffK'], miles: ['ffK', 'bbK'] }; // (js/armor-break.js)
   // shots and thrown things: what the damage run saw as a projectile (6th number of js/move-damage.js), plus those the engine hits with a box of its own; minus Lyra's spells that appear on the spot
   const PRJ = { ninja: ['air:ffU'], brawler: ['ffO'], psychic: ['bbO', 'air:ffU'], kappa: ['ffI'], gunman: ['bbO', 'ffO'], alchemist: ['air:ffU'], mirai: ['bbO'] }, NOPRJ = { psychic: ['bbJ', 'bbK', 'ffI', 'ffJ'] };
   const DM = [['Hit / counter', 'Guarded', 'Guard meter', 'Their MP: hit / guard'], ['命中・<wbr>カウンター', 'ガード時', 'ガード<wbr>ゲージ', '相手のMP<br>命中/ガード']];
@@ -35068,6 +35068,7 @@ const CPU_OK = {
   paladin: { "Heaven’s Rise launcher": [70,200,70,250,0],
     "Low Cleave launcher": [200,250,250,300,0],
     "Rising Blade juggle": [70,200,70,250,0],
+    "Judgement Thrust": [70,350,70,350,0],
     "Crusader Leap": [70,350,70,350,0],
     "Heavy Thrust into Crusader Leap": [70,300,70,350,0],
     "Aegis": [70,350,70,350,200],
@@ -35187,7 +35188,6 @@ const CPU_OK = {
   tamer: { "Hunt Chain 1: Don: Uppercut, Sora: Air Sweep, Sora: Spin, Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Charge": [70,150,70,200,0],
     "Hunt Chain 2: Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut, Sora: Air Butt, Sora: Spin, Don: Charge": [70,150,70,200,0],
     "Hunt Chain 5: Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut": [70,150,70,200,0],
-    "Hunt Chain 8: Double Gore": [0,-1,200,200,0],
     "Pack Route: Pack Relay": [70,200,70,250,0],
     "Pack Route: Sky Hunt": [70,150,70,250,0],
     "Pack Route: Crossfire (overhead)": [70,150,70,150,0],
@@ -35742,51 +35742,131 @@ const erCrouch = d => d.y <= 0 && (d.state === 'crouch' || !!(d.inp && d.inp.dow
 <script>
 'use strict';
 /* ================= ARMOR BREAK specials, and anti-airs that always win against a jump attack (1.8.4) =================
-   (1) AB = the owner's picks: one existing special per fighter (two for Miles) goes straight through armor (also the Guard Dash's) and hits as if there were none; the armor shatters.
-       It starts later, recovers later when it misses or is guarded and leaves a big minus on guard. As an opener it never leads to a juggle: lifts are plain knock-downs, long stuns are cut.
-       A follow-up into a combo (the opponent already reeling) keeps its old frames: the combos do not change. Tetsu's INVINCIBLE start-up is not armor and still wins.
-       [extra start-up, extra recovery, guard minus, advantage on hit (null = as it was)]. An armor break never has armor itself (Hohen's elbow and Miles's Charge Dash gave it up).
-       Kuro, Mei, Mirai and Kagura have none (not picked). How they look: js/armor-break-looks.js.
+   (1) AB = the owner's picks: one special per fighter (two for Miles) goes straight through armor (also the Guard Dash's) and hits as if there were none; the armor shatters.
+       Owner's frames for all of them: a BODY blow, the first hit on frame 7 (AB_SU, as the training readout counts), AB_REC = 40 recovery on a hit, a guard and a miss alike, -28 on guard.
+       As an opener it never leads to a juggle: lifts are plain knock-downs, long stuns are cut. An armor break never has armor itself.
+       Same animation, new frames: Tanaka, Hohen, Uru, Miles x2. NEW moves (js/armor-break-new.js, AB_NEW): Tetsu, Lyra, Kappa, Jesse; the technique that was on that command
+       still comes out as a follow-up into a combo (the opponent already reeling): there every one of these keeps its old form and frames, so the combos do not change.
+       Row: [guard minus, advantage on hit (null = knock-down)]. Aldric, Kuro, Mei, Mirai and Kagura have none (owner). How they look: js/armor-break-looks.js.
    (2) An anti-air (aaBlow) also goes through the armor of someone who attacks from the air, and Jesse's Sky Shot is aimed at a jumper in reach instead of passing under them.
    AB_ON = false to measure without it. */
 let AB_ON = true;
+const AB_SU = 6, AB_REC = 41, AB_NEW = {}; // (data: the readout shows 7 and 40)
+// (AB_NEW: key -> { from: the label it takes the place of, make(f, o) }, js/armor-break-new.js)
 const AB = {
-  brawler: { 'Qi Scoop': [9, 12, -28, null] }, psychic: { 'Crystal Shard': [18, 0, -28, 6] }, paladin: { 'Judgement Thrust': [10, 12, -28, null] }, kappa: { 'Water Cannon': [0, 12, -28, null] },
-  gunman: { "Make 'em Dance": [9, 12, -28, 6] }, salary: { 'Rush Hour Kick': [10, 12, -28, null] }, alchemist: { 'Elbow Drive': [10, 12, -28, null] }, tamer: { 'Garu: Wall Pounce': [10, 12, -28, null] },
-  miles: { 'Straight Line': [16, 14, -28, 4], 'Charge Dash': [12, 14, -28, null] } };
+  salary: { 'Rush Hour Kick': [-28, null] }, alchemist: { 'Elbow Drive': [-27, 5] }, tamer: { 'Garu: Wall Pounce': [-28, null] }, miles: { 'Straight Line': [-28, 4], 'Charge Dash': [-28, null] },
+  brawler: {}, psychic: {}, kappa: {}, gunman: {} };
 const abRow = (key, mv) => { if (!AB_ON || !mv || !AB[key]) return null; const l = mv.abL || mv.label; return AB[key][l] || null; };
 { const base = armorProbe; armorProbe = function (f) { return abRow(f && f.key, f && f.move) ? false : base.apply(this, arguments); }; } // (no armor, so no guard meter to start it)
 const abBreaks = (a, h) => !!a && !!AB[a.key] && (!!(h && h.proj && AB[a.key][h.label]) || !!(a.state === 'attack' && a.move && a.move.abOn)); // (a shot may land when the shooter's own move is over)
 const abReel = o => !!o && (o.juggle || ['hitstun', 'knock', 'stunned', 'slashed', 'down', 'gbreak'].includes(o.state));
-{ const base = armorProbe; armorProbe = function (f) { return abRow(f && f.key, f && f.move) ? false : base.apply(this, arguments); }; } // (no armor, so no guard meter to start it)
 { const base = startMove; startMove = function (f, mv) {
   const r = base.apply(this, arguments);
-  const m = f && f.state === 'attack' ? f.move : null, row = m && !m.abDone && !m.super && !(f.y > 12) ? abRow(f.key, m) : null; if (!row) return r;
+  let m = f && f.state === 'attack' ? f.move : null; if (!AB_ON || !m || m.abDone || m.super || f.y > 12) return r;
+  const reel = abReel(other(f)), N = AB_NEW[f.key];
+  if (N && m.label === N.from && !reel) { const n = { ...N.make(f, other(f)), startup: AB_SU, recovery: AB_REC, hitbox: null, selfMove: true, antiDone: true, fmDone: true, framesDone: true, noGuardLag: true, guardStalled: true, advByStun: true, flDone: true, noFloor: true, height: 'mid', type: 'mid', t0: m.t0, holdBtn: m.holdBtn };
+    if (f.fd && f.fd.mv === m) { f.fd.mv = n; f.fd.label = n.label; } m = f.move = n; }
+  const row = abRow(f.key, m); if (!row) return r;
   m.abDone = true; m.abOn = true; m.abL = m.label;
-  if (abReel(other(f))) return r; // (inside a combo: the old frames, and it lifts like before)
-  m.abOpen = true; const [su, rc, blk, hit] = row;
-  if (su) { f.pre += su; m.flPre = (m.flPre || 0) + su; if (m.preTotal != null) m.preTotal = f.pre; }
-  m.abRec = rc; m.recovery += rc; m.abAll = m.recovery;
-  if (blk != null) { m.blockAdv = m.advBlock = blk; const t = { ...(m.f171t || {}), blk }; if (hit != null) t.hit = hit; m.f171t = t; f.lastF171t = t; }
+  if (reel) return r; // (inside a combo: the old frames, and it lifts like before)
+  m.abOpen = true; f.pre = 0; m.flPre = 0; if (m.preTotal != null) m.preTotal = 0;
+  const S0 = m.kHits ? AB_SU - 1 : AB_SU, sh = S0 - m.startup; m.startup = S0; /* (the sequence engine's blow comes out a frame later) */ if (m.hitFrom != null) m.hitFrom = null; if (m.kHits) m.kHits = m.kHits.map(h => ({ ...h, su: h.su + sh }));
+  if (m.mlPlan) m.mlPlan = mlPlan(f, other(f), m.id, S0 + 1); // (Miles: his run is planned for the new frames)
+  if (m.id === 'alElbow') { const of = m.onFrame; m.onFrame = function (f2, o2, mf) { const q = of.apply(this, arguments); if (mf < AB_SU) f2.vx = f2.facing * 14; return q; }; } // (he steps in the same way in fewer frames)
+  m.abRec = Math.max(0, AB_REC - m.recovery); m.recovery = m.abAll = AB_REC;
+  const [blk, hit] = row; m.blockAdv = m.advBlock = blk; const t = { ...(m.f171t || {}), su: AB_SU + 1, rec: AB_REC, blk }; if (hit != null) t.hit = hit; m.f171t = t; f.lastF171t = t;
   if (typeof flFd === 'function') flFd(f, m);
   return r; }; }
 { const base = applyHit; applyHit = function (a, d, h) {
-  // (on a hit he is free as early as he always was; the extra frames are put aside while the blow is worked out, or its damage would grow with them)
+  // (the extra recovery is put aside while the blow is worked out, or its damage would grow with it; he plays all of it)
   const m = AB_ON && a && a !== d && a.state === 'attack' && a.move, x = m && m.abOn && m.abRec && m.recovery === m.abAll ? m.abRec : 0; if (x) m.recovery -= x;
-  const open = !!(m && m.abOpen); if (open && h && (h.launch || h.bounce)) h = { ...h, launch: false, bounce: false, launchVy: 0, kd: true };
+  const open = !!(m && m.abOpen); if (open && d && prJumper(d)) return null; // (so fast that a jump has to be the answer: whoever is in the air is safe from all of them)
+  if (open && h) h = { ...h, ovh: false, overhead: false, meteor: false }; // (a body blow: guarded standing or crouching)
+  if (open && h && (h.launch || h.bounce)) h = { ...h, launch: false, bounce: false, launchVy: 0, kd: true };
   const r = base.call(this, a, d, h, ...[].slice.call(arguments, 3));
   if (open && r === 'hit' && d.state === 'knock' && (d.juggle || d.kJug)) { d.juggle = d.kJug = d.bounceOnLand = d.mBounced = false; d.vy = Math.min(d.vy, 5); } // (never the start of a juggle, not on a counter hit either)
   if (d && r === 'hit') d.abDown = !!open; // (Tanaka's call must not turn this knock-down into a juggle: tanaka-style.js)
-  if (m && m.abOn && r === 'hit') m.abRec = 0; else if (x && a.move === m) { m.recovery += x; if (r === 'block' && d.state === 'blockstun' && a.key !== 'alchemist') d.stun += x; }
+  if (x && a.move === m) { m.recovery += x; }
   const R3 = open && abRow(a.key, m), left = R3 ? Math.max(0, m.startup + (m.active || 0) + m.recovery - a.mf) : 0;
-  if (R3 && r === 'block' && (a.key === 'alchemist' || a.key === 'psychic' || a.key === 'gunman') && d.state === 'blockstun') d.stun = Math.max(1, d.st + left + R3[2]); // (his stones and their shots count on their own: set from what is left of the move)
-  if (R3 && r === 'hit' && R3[3] != null && ['hitstun', 'stunned'].includes(d.state)) { if (d.state === 'stunned') setState(d, 'hitstun'); d.pendingStun = 0; d.stunT = 0; d.stun = d.st + left + R3[3]; } // (no long stun: it would lead to a juggle)
+  if (R3 && r === 'block' && d.state === 'blockstun') d.stun = Math.max(1, d.st + left + R3[0]); // (his stones and their shots count on their own: set from what is left of the move)
+  if (R3 && r === 'hit' && R3[1] != null && ['hitstun', 'stunned'].includes(d.state)) { if (d.state === 'stunned') setState(d, 'hitstun'); d.pendingStun = 0; d.stunT = 0; d.stun = d.st + left + R3[1]; } // (no long stun: it would lead to a juggle)
   return r; }; }
 { const base = hasArmor; hasArmor = function (f) { const m = AB_ON && f && f.state === 'attack' && f.move; if (m && m.abOn) return false; return base.apply(this, arguments); }; }
 // Jesse: the Sky Shot looks for the jumper (its length stays the same)
 { const base = shoot; shoot = function (f, o) { const m = f && f.key === 'gunman' && f.state === 'attack' && f.move, d = m && other(f);
   if (AB_ON && m && m.label === 'Sky Shot' && o && d && d.y > 20 && !d.kJug && !d.juggle && d.state !== 'knock') { const s = f.ch.scale || 1, dx = Math.max(10, (d.x - f.x) * f.facing - 34 * s), dy = d.y + 72 - 84 * s, v = Math.hypot(o.vx || 16, o.vy || 0), an = Math.max(0.41, Math.min(1.3, Math.atan2(dy, dx))); o = { ...o, vx: Math.cos(an) * v, vy: -Math.sin(an) * v }; }
   return base.call(this, f, o); }; }
+
+</script>
+<script>
+'use strict';
+/* ================= four NEW armor breaks (1.8.4, owner: 'new moves means think of new moves from pose'; the council's picks, made for this game) =================
+   Tetsu  → → + J  Iron Brow 鉄額       chest arched, both fists thrown behind him, then the whole body whips down over a deep lunge and the forehead goes in; he sags to one knee
+   Lyra   → → + U  Crystal Oar 晶櫂     her feet touch down, the long staff trails behind her, one flat rowing sweep brings the crystal into the belly; its weight pulls her over
+   Kappa  → → + I  Shell Gate 甲門      he turns his back, hops in and slams the shell into them, one eye over his shoulder; then he tips over on his rear, holding his dish
+   Jesse  ← ← + I  Breech Lance 双筒    both revolvers in one line, the rear one braced on the belly, one double blast from a long lunge; the recoil skids her back on her heels, arms wide
+   All: a body blow (guarded standing or crouching), ONE hit, on frame 7, 40F recovery, -28 on guard, goes through armor. The hit box is the drawn part (abnBox: worked out from the strike pose).
+   A dash (Tetsu, Kappa: at most ABN step px, frames 1-6) never touches someone who is off the floor. Pose keys: [frame since the press, pose]; the last one eases back into the stance.
+   The recovery is three pictures, not one frozen pose. Loaded after armor-break.js (the frames), before armor-break-looks.js (cracks, glint, the armor falling apart). */
+const abnP = (t, hd, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l, ex) => ({ t, hd, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l, c: 0, tw: 0, pt: 0, za1: 0, za2: 0, zl1: 0, zl2: 0, ...(ex || {}) });
+const ABN = {
+  'Iron Brow': { step: 84, dmg: 48, hit: 4, at: 'brow', ja: '鉄額', box: 'brow',
+    K: [[3, abnP(-24, 16, -58, -96, -78, -112, 62, 4, -30, -52)], [6, abnP(58, -34, -104, -112, -92, -120, 88, -4, -52, -62)], [16, abnP(62, -34, -108, -118, -96, -124, 90, -6, -54, -64)],
+      [25, abnP(70, -12, 14, 4, -8, -4, 96, -8, -30, -98)], [34, abnP(58, 4, 24, 8, 8, -10, 96, -8, -22, -104)], [46, abnP(36, -10, 40, 14, 60, 18, 88, -6, -26, -92)]] },
+  'Crystal Oar': { step: 0, dmg: 36, hit: 4, at: 'tip', ja: '晶櫂', box: 'staff',
+    K: [[3, abnP(-10, 12, -58, -80, -30, -72, 70, 10, -34, -52, { sx: 0 })], [4.5, abnP(4, 0, 8, 20, -10, 12, 74, 6, -40, -56, { sx: -118 })], [6, abnP(22, -12, 66, 68, 44, 66, 84, -4, -50, -62, { sx: 0 })], [16, abnP(24, -12, 68, 70, 48, 68, 85, -5, -52, -62, { sx: 0 })],
+      [26, abnP(48, -24, 52, 40, 34, 30, 76, -10, -34, -60, { sx: 0 })], [38, abnP(54, -16, 46, 33, 30, 24, 70, -18, -28, -66, { sx: 0 })], [47, abnP(34, -12, 40, 38, 24, 30, 54, -10, -22, -44, { sx: 0 })]] },
+  'Shell Gate': { step: 84, dmg: 52, hit: null, at: 'shell', ja: '甲門', box: 'shell', flip: true,
+    K: [[3, abnP(44, -30, 60, 130, 50, 120, 92, -34, 40, -80)], [6, abnP(22, -6, 40, 100, 30, 96, 62, 40, -24, -34)], [16, abnP(18, -4, 44, 104, 34, 100, 64, 42, -26, -36)],
+      [24, abnP(-14, 6, 120, 60, 100, 40, 84, 70, 56, 30, { hu: 24 })], [31, abnP(-34, 14, 150, 172, 120, 150, 112, 84, 84, 50, { hu: 14 })], [38, abnP(-30, 10, 152, 176, 122, 154, 96, 60, 104, 78, { hu: 14 })], [47, abnP(10, 0, 60, 110, 40, 90, 92, -30, 60, -70, { hu: 24 })]] },
+  'Breech Lance': { step: 42, dmg: 34, hit: 6, at: 'guns', ja: '双筒', box: 'blast',
+    K: [[3, abnP(-10, 8, -36, 60, -52, 40, 74, -8, -14, -50)], [6, abnP(24, -14, 84, 90, 34, 98, 80, -4, -52, -62)], [13, abnP(20, -12, 86, 92, 36, 98, 80, -4, -52, -62)],
+      [18, abnP(-22, 14, 104, 122, -70, -104, 46, 22, 4, -26)], [28, abnP(-26, 16, 74, 60, -86, -118, 44, 26, 2, -30)], [38, abnP(-12, 6, 40, 20, -50, -60, 40, 4, -10, -36)], [47, abnP(14, -4, 26, 30, -10, 10, 40, -6, -22, -40)]] },
+};
+const ABN_C = [...'t hd a1u a1l a2u a2l l1u l1l l2u l2l'.split(' ')], ABN_END = 57, ABN_TURN = 45; // (the kappa turns round to them again as he gets up)
+for (const [n, R] of Object.entries(ABN)) for (const [, p] of R.K) p.hu = p.hu == null ? null : p.hu;
+function abnMix(p, q, k) { const o = { ...p }; for (const c of ABN_C) o[c] = (p[c] || 0) + ((q[c] || 0) - (p[c] || 0)) * k; const h = x => x.hu != null ? x.hu : hipFor(x); o.hu = p.hu != null || q.hu != null ? h(p) + (h(q) - h(p)) * k : null; o.sx = (p.sx || 0) + ((q.sx || 0) - (p.sx || 0)) * k; return o; }
+function abnAt(R, t, from) { // the pose t frames after the press (t counts the move's own clock, so a hit pause holds it)
+  const K = R.K; if (t <= K[0][0]) { const k = Math.max(0, t / K[0][0]); return abnMix(from, K[0][1], 1 - (1 - k) * (1 - k)); }
+  for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const k = (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); return abnMix(K[i - 1][1], K[i][1], i === 1 ? k * k : k * k * (3 - 2 * k)); }
+  const k = Math.min(1, (t - K[K.length - 1][0]) / (ABN_END - K[K.length - 1][0])); return abnMix(K[K.length - 1][1], from, k * k * (3 - 2 * k)); }
+function abnPose(f) { const m = f.move, R = ABN[m.abNew], q = abnAt(R, f.mf, m.abFrom); if (m.sxNow !== undefined || f.key === 'psychic') m.sxNow = q.sx; return q; }
+const ABN_STRIKE = {};
+function abnBox(n, ch) { // [near, far, low, high] in front of the user: the drawn part on the frames it can hit
+  const R = ABN[n]; if (ABN_STRIKE[n]) return ABN_STRIKE[n]; const p = R.K[1][0] === 4.5 ? R.K[2][1] : R.K[1][1], J = solve(p), h = hipFor(p), s = ch.scale || 1, up = y => (y + h) * s; let b;
+  if (R.box === 'brow') b = [0, (J.head[0] + SEG.HEAD + 8) * s, up(J.head[1]) - 26, up(J.head[1]) + 20];
+  else if (R.box === 'staff') b = [30, (J.h1[0] + 122 + LY_STAFF_PLUS) * s, up(J.h1[1]) - 16, up(J.h1[1]) + 18];
+  else if (R.box === 'shell') b = [0, (Math.abs(J.sh[0]) * 0 + 40) * s, up(J.sh[1] / 2) - 28, up(J.sh[1] / 2) + 28];
+  else b = [20, (J.h1[0] + 100) * s, up(J.h1[1]) - 20, up(J.h1[1]) + 20];
+  return ABN_STRIKE[n] = b.map(Math.round); }
+const abnReach = m => m.abBox[1];
+function abnFrame(f, o, mf) {
+  const m = f.move, R = ABN[m.abNew], dir = f.facing; f.vx = 0;
+  if (mf >= 1 && mf <= AB_SU && R.step) { const gap = (o.x - f.x) * dir, room = Math.max(0, gap - Math.max(46, abnReach(m) - 14)), v = Math.min(14, R.step - (m.abWent || 0), o.y > 8 ? 14 : room); if (v > 0 && gap > 0) { m.abWent = (m.abWent || 0) + v; f.x = clamp(f.x + dir * v, WALL_L, WALL_R); if (mf % 2) dustAt(f.x - dir * 12, false); } }
+  if (mf === 1) sfx(f.key === 'gunman' ? 'draw' : 'charge'); if (mf === AB_SU) { sfx(f.key === 'gunman' ? 'shot' : 'swing'); if (f.key === 'gunman') game.shake = Math.max(game.shake, 4); }
+  if (f.key === 'gunman' && mf > AB_SU + 5 && mf <= AB_SU + 13) { f.x = clamp(f.x - dir * 3, WALL_L, WALL_R); if (mf % 3 === 0) dustAt(f.x + dir * 16, false); } // (the recoil: she skids 24 px)
+  if (f.key === 'kappa' && mf === 31) { sfx('land'); dustAt(f.x, true); }
+  if (f.key === 'psychic' && mf === 27) dustAt(f.x + dir * 120, false);
+  if (mf < AB_SU || mf > AB_SU + (m.active || 0) - 1 || f.hitConnected) return;
+  if (R.step >= 84 && o.y > 8 && !(o.state === 'knock')) return; // (a dash: jumped over)
+  selfPunch(f, o, { box: m.abBox, dmg: R.dmg, stun: 20, bstun: 12, push: 2.4, hitstop: 11, gdrain: 12, label: m.abNew, height: 'mid', heavy: true, ...(R.hit == null ? { kd: true, kdVx: 7, kdVy: 5 } : {}) }); }
+for (const [k, name, from] of [['brawler', 'Iron Brow', 'Qi Scoop'], ['psychic', 'Crystal Oar', 'Crystal Shard'], ['kappa', 'Shell Gate', 'Water Cannon'], ['gunman', 'Breech Lance', "Make 'em Dance"]]) {
+  AB_NEW[k] = { from, name, at: ABN[name].at, make: (f, o) => { f.facing = Math.sign(o.x - f.x) || f.facing; return { id: 'ab_' + k, label: name, abNew: name, abFrom: { ...(f.pose || POSES.idle), hu: null, sx: 0 }, abBox: abnBox(name, f.ch), active: 10, dmg: ABN[name].dmg, wind: 'idle', pose: 'idle', poseFn: k === 'kappa' ? null : f2 => abnPose(f2), onFrame: abnFrame, push: 2.4, bstun: 12, stun: 20, hitstop: 11, gdrain: 12 }; } };
+  AB[k][name] = [-27, ABN[name].hit == null ? null : ABN[name].hit + 1]; LABEL_JA[name] = ABN[name].ja; if (HEIGHTS[k]) HEIGHTS[k][name] = 'mid'; if (SPEC[k] && SPEC[k].HT) SPEC[k].HT[name] = 'mid'; }
+for (const T of [HEIGHTS.salary, SPEC.salary && SPEC.salary.HT]) if (T) T['Rush Hour Kick'] = 'mid'; OVH_EXEMPT.add('Rush Hour Kick'); // (Tanaka: same animation, a body blow now)
+// ---- what only these four draw
+let KP_PEEK = false; // (js/draw-fighters.js: the kappa looks back over his shoulder)
+const abnLive = f => f && f.state === 'attack' && f.move && f.move.abNew ? f.move : null;
+function abnFX(f) { const m = abnLive(f); if (!m) return; const t = f.mf - AB_SU, d = f.facing, b = m.abBox, y = GROUND - f.y - (b[2] + b[3]) / 2; if (t < 0 || t > 11) return; const k = t / 11, a = 1 - k * k;
+  ctx.save(); ctx.globalAlpha = a; ctx.lineCap = 'round'; ctx.lineJoin = 'miter'; ctx.translate(f.x + d * b[1], y); ctx.scale(d, 1);
+  const jag = (L, w) => { for (const [ww, c] of [[w + 4, 'rgba(120,12,22,.95)'], [w, '#fff']]) { ctx.lineWidth = ww; ctx.strokeStyle = c; ctx.beginPath(); L.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); } };
+  const e = 10 + 46 * Math.min(1, (t + 1) / 5);
+  if (m.abNew === 'Iron Brow') { jag([[2, -12], [e * 0.5, -26], [e * 0.45, -34], [e, -52]], 3); jag([[4, 0], [e * 0.4, 5], [e * 0.6, -5], [e * 1.15, 2]], 3.6); jag([[2, 12], [e * 0.45, 24], [e * 0.5, 36], [e * 0.9, 50]], 3); }
+  else if (m.abNew === 'Crystal Oar') { ctx.lineWidth = 9 * a + 1; ctx.strokeStyle = 'rgba(190,150,255,.55)'; ctx.beginPath(); ctx.ellipse(-b[1], 0, b[1] - 6, 20, 0, 0.02, Math.PI * (0.5 + 0.45 * (1 - k)), false); ctx.stroke(); ctx.lineWidth = 2.4; ctx.strokeStyle = '#fff'; ctx.stroke(); for (let i = -1; i <= 1; i++) jag([[0, i * 5], [e * 0.4, i * 16 - 4], [e * 0.75, i * 26]], 2.6); } // (the flat sweep, seen from the side)
+  else if (m.abNew === 'Shell Gate') { for (const s of [-1, 1]) { ctx.lineWidth = 5 * a + 1; ctx.strokeStyle = 'rgba(180,240,255,.9)'; ctx.beginPath(); ctx.moveTo(0, s * 18); ctx.quadraticCurveTo(e * 0.5, s * 30, e * 0.9, s * (34 + 20 * k)); ctx.stroke(); } jag([[0, -16], [e * 0.4, -10], [e * 0.35, 2], [e * 0.8, 8]], 3.4); jag([[0, 8], [e * 0.4, 20], [e * 0.7, 26]], 2.8); }
+  else { ctx.translate(-78 * (f.ch.scale || 1), 0); const L = 104 * Math.min(1, (t + 2) / 3) * (1 - 0.3 * k), P = [[0, -5], [L * 0.35, -20], [L * 0.4, -10], [L * 0.8, -26], [L * 0.72, -8], [L, 0], [L * 0.72, 8], [L * 0.8, 26], [L * 0.4, 10], [L * 0.35, 20], [0, 5]]; ctx.beginPath(); P.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(120,12,22,.95)'; ctx.stroke(); ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(210,205,200,.5)'; ctx.beginPath(); ctx.arc(L * 0.3, -14 - 26 * k, 9 + 10 * k, 0, 6.3); ctx.stroke(); }
+  ctx.restore(); }
+{ const base = drawFighter; drawFighter = function (f) { const r = base.apply(this, arguments); if (abnLive(f)) abnFX(f); return r; }; }
 
 </script>
 <script>
@@ -35906,40 +35986,35 @@ for (const k of Object.keys(DRAWERS)) { const base = DRAWERS[k]; DRAWERS[k] = fu
 'use strict';
 /* ================= how an ARMOR BREAK looks (1.8.4, owner: 'make it more to armor break style poses and animations and effects based on the frame data') =================
    DRAWING ONLY (frames, boxes, damage: js/armor-break.js). One language for all of them, one pose of his own for each:
-     press .. frame 8      he loads into ONE big heavy shape (ABL_P)
-     .. 6 before the blow  he holds it, dead still but for a tremble, while up to three jagged white cracks with dark red edges grow on the part that will strike
-     5 before the blow     a glint, then the whole body snaps through; from the last start-up frame on the picture is the move's own (picture = hit box)
+     press .. frame 3      he throws himself into ONE big heavy shape (ABL_P); cracks with dark red edges run over the part that will strike
+     frames 4 .. 6         a glint, and the whole body snaps through; from the first frame that can hit on the picture is the blow itself
      only if armor broke   the armor splits into two halves, white cracks fly (ablSplit)
-     recovery              missed or guarded he hangs in the overreach (ABL_R) for as long as the frame data lasts; on a hit there is none of it
+     40 frames after it    wide open, and it shows: hanging in the overreach (ABL_R), or the new moves' own three-step stumble (js/armor-break-new.js)
    Cracked = armor will not save you; smooth glow and arc = armor. Used inside a combo the move is quick and looks as it always did.
    A new armor break needs its row in ABL_P. ABL_ON = false to see the plain moves. */
 let ABL_ON = true;
-const ABL_IN = 8, ABL_OUT = 5;
+const ABL_IN = 3, ABL_OUT = 3;
 const ablP = (t, hd, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l) => ({ t, hd, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l, c: 0, tw: 0, pt: 0, za1: 0, za2: 0, zl1: 0, zl2: 0 });
 const ABL_P = { // [the load, where the cracks sit]
-  'Qi Scoop': [ablP(46, -36, -72, -46, 34, 96, 104, -24, -46, -98), 'h1'],          // low squat, the scooping palm dragged far behind along the floor
-  'Crystal Shard': [ablP(-12, 10, -64, 74, -66, 12, 66, 12, -34, -54), 'tip'],      // side-on, the staff drawn back at the hip like a spear
-  'Judgement Thrust': [ablP(-14, 12, -96, -50, 44, 74, 72, 8, -36, -58), 'h1'],     // sword drawn right back, shield low in front
-  'Water Cannon': [ablP(-4, 4, -52, 40, -70, 12, 84, -18, 6, -72), 'h1'],           // squat, both cupped hands locked at the rear hip
-  "Make 'em Dance": [ablP(12, -6, -58, 26, -76, -6, 94, -4, -14, -98), 'h1'],       // down on one knee, both guns drawn back beside her hips
   'Rush Hour Kick': [ablP(-18, 14, 206, 228, -92, -66, 128, 26, -8, -18), 'f1'],    // tall, briefcase arm up behind the head, the kicking knee cocked high (overhead)
   'Elbow Drive': [ablP(2, -2, -34, 78, 56, 78, 54, 6, -24, -46), 'e1', 0.55],             // upright, the elbow cocked far behind him
   'Garu: Wall Pounce': [ablP(18, -10, 98, 94, -78, 34, 84, -8, -44, -70), 'garu'],  // braced, one arm pointing the cat at them
   'Straight Line': [ablP(56, -46, 24, 10, -98, -72, 96, -40, -34, -62), 'h1'],      // the sprinter's set
   'Charge Dash': [ablP(26, -18, -82, -104, -98, -122, 84, -16, -18, -70), 'h1'],    // coiled on one leg, both arms thrown back, shoulder first
 };
+for (const N of Object.values(AB_NEW)) ABL_P[N.name] = [ablP(0, 0, 0, 0, 0, 0, 0, 0, 0, 0), N.at];
 const ABL_REST = ablP(48, -26, 44, 18, 14, -6, 78, -12, -34, -64); // hanging over the front knee, arms down
-const ABL_R = { 'Elbow Drive': ablP(10, -4, 58, 66, -34, 4, 56, -4, -34, -56), 'Crystal Shard': ablP(30, -16, 58, 40, 30, 26, 60, -6, -30, -56), "Make 'em Dance": ablP(-16, 12, 128, 146, -40, -10, 92, -4, -12, -96), 'Water Cannon': ablP(36, -20, 62, 40, 40, 22, 80, -14, -20, -76) }; // (Straight Line and Charge Dash run on: they keep their own)
+const ABL_R = { 'Elbow Drive': ablP(10, -4, 58, 66, -34, 4, 56, -4, -34, -56) };
 const ablEase = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
 function ablOf(f) { // { P: its row, w: how much of the load shows, rw: how much of the overreach, left: frames to the first one that can hit, age }
   const mv = ABL_ON && AB_ON && f && f.state === 'attack' && f.y <= 8 ? f.move : null; if (!mv || !mv.abOpen || !ABL_P[mv.abL]) return null;
   let S = f._abl; if (!S || S.m !== mv) S = f._abl = { m: mv, fr: game.frame }; if (S.at === game.frame && S.mf === f.mf) return S.v;
   const S0 = mv.hitFrom != null ? Math.min(mv.hitFrom, mv.startup) : mv.startup, left = (f.pre || 0) + S0 - f.mf, age = game.frame - S.fr, end = mv.startup + (mv.active || 0);
   const w = left <= 0 || f.hitConnected ? 0 : Math.min(ablEase((age + 1) / ABL_IN), left > ABL_OUT ? 1 : 1 - ablEase((ABL_OUT + 1 - left) / ABL_OUT));
-  const t = f.mf - end, rw = t > 0 && f.lastResult !== 'hit' && f.key !== 'miles' ? Math.min(ablEase(t / 6), ablEase((end + (mv.recovery || 0) - f.mf) / 9)) : 0;
+  const t = f.mf - end, rw = t > 0 ? Math.min(ablEase(t / 7), ablEase((end + (mv.recovery || 0) - f.mf) / 10)) : 0;
   S.at = game.frame; S.mf = f.mf; return S.v = { P: ABL_P[mv.abL], R: ABL_R[mv.abL] || ABL_REST, w, rw, left, age, len: age + left }; }
 function ablMix(p, q, k) { const o = { ...p }; for (const c of TELL_K) { const a = p[c] || 0, b = q[c]; if (b == null) continue; o[c] = c[0] === 'a' ? a + (b - a) * k : a + (((b - a + 540) % 360 + 360) % 360 - 180) * k; } return o; }
-function ablPose(f, p) { const A = ablOf(f); if (!A) return null; if (A.w <= 0.01 && A.rw <= 0.01) return null;
+function ablPose(f, p) { const A = ablOf(f); if (!A) return null; if (f.move.abNew) return abnPose(f, A.age); if (A.w <= 0.01 && A.rw <= 0.01) return null;
   if (A.rw > 0) return ablMix(p, A.R, A.rw);
   const q = ablMix(p, A.P[0], A.w); if (A.w > 0.97) { const s = game.frame % 2 ? 1 : -1; q.t += s * 0.9; q.a1l += s * 1.6; q.a2l -= s * 1.2; } return q; }
 { const base = rdW; rdW = function (f) { return ablOf(f) ? 0 : base(f); }; } // (instead of the ordinary start-up shape, js/tells.js)
@@ -35948,26 +36023,25 @@ let ABL_F = null, ABL_J = null;
 { const base = drawBody; drawBody = function (key, pose, x, y, face, hu, o) {
     const f = ABL_F; if (!f || key !== f.key || !pose || key === 'alchemist') { const r = base.apply(this, arguments); if (f && key === f.key && key === 'alchemist' && !(o && (o.tint || o.ghost || o.alpha < 1))) { const h = halPose(f); if (h) ABL_J = { p: { ...pose, ...h }, hu: hipFor({ ...pose, ...h }) }; } return r; }
     const ghost = o && (o.tint || o.ghost || o.alpha < 1), q = ablPose(f, pose); if (!q) { if (!ghost) ABL_J = { p: pose, hu }; return base.apply(this, arguments); }
-    const A = ablOf(f), h = f.y <= 0 && hu ? hu + (hipFor(q) - hu) * Math.max(A.w, A.rw) : hu; if (!ghost) { f.pose = q; f.hipUp = h; ABL_J = { p: q, hu: h }; }
-    const rt = RD_TOP; RD_TOP = true; try { return base.call(this, key, q, x, y, face, h, o); } finally { RD_TOP = rt; } }; }
+    const N = f.move.abNew, A = ablOf(f), h = N ? (q.hu != null ? q.hu : hipFor(q)) : f.y <= 0 && hu ? hu + (hipFor(q) - hu) * Math.max(A.w, A.rw) : hu; if (!ghost) { f.pose = q; f.hipUp = h; ABL_J = { p: q, hu: h }; }
+    const rt = RD_TOP, ex = LYRA_EXT; RD_TOP = true; if (N) { LYRA_SPIN = null; LYRA_EXT = q.sx || 0; KP_PEEK = N === 'Shell Gate' && f.mf < ABN_TURN; } try { return base.call(this, key, q, x, y, N && ABN[N].flip && f.mf < ABN_TURN ? -face : face, h, o); } finally { RD_TOP = rt; if (N) { LYRA_EXT = ex; KP_PEEK = false; } } }; }
 // ---- the cracks: thick white strokes on a dark red edge, always the same three, growing one after the other
 const ABL_C = [[[-20, 10], [-9, 3], [-4, 11], [5, -1], [13, 5], [24, -9]], [[-2, 9], [3, 17], [-3, 24], [4, 34]], [[5, -2], [2, -13], [10, -19], [7, -31]]];
 function ablCrack(x, y, k, s, d) { ctx.save(); ctx.translate(x, y); ctx.scale(d * s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'miter';
   for (const [w, col] of [[7, 'rgba(120,12,22,.95)'], [3.2, '#fff']]) { ctx.lineWidth = w; ctx.strokeStyle = col; ABL_C.forEach((L, i) => { const n = Math.max(0, Math.min(1, k * 3 - i)) * (L.length - 1); if (n <= 0.05) return; ctx.beginPath(); ctx.moveTo(...L[0]); for (let j = 1; j < L.length; j++) { const q = Math.min(1, n - j + 1); if (q <= 0) break; ctx.lineTo(L[j - 1][0] + (L[j][0] - L[j - 1][0]) * q, L[j - 1][1] + (L[j][1] - L[j - 1][1]) * q); } ctx.stroke(); }); }
   ctx.restore(); }
-function ablSpot(f, at) { const J0 = ABL_J; if (!J0) return null; const J = solve(J0.p), s = f.ch.scale || 1, W = a => [f.x + f.facing * a[0] * s, GROUND - f.y - (J0.hu + a[1]) * s];
-  if (at === 'tip') { const h = J.h1, ux = h[0] - J.e1[0], uy = h[1] - J.e1[1] + 9, L = Math.hypot(ux, uy) || 1, q = 113 + LY_STAFF_PLUS; return W([h[0] + ux / L * q, h[1] + uy / L * q]); } // (the crystal of her staff, as js/draw-fighters.js draws it)
+function ablSpot(f, at) { const J0 = ABL_J; if (!J0) return null; const J = solve(J0.p), s = f.ch.scale || 1, fl = f.move && f.move.abNew && ABN[f.move.abNew].flip && f.mf < ABN_TURN ? -1 : 1, W = a => [f.x + f.facing * fl * a[0] * s, GROUND - f.y - (J0.hu + a[1]) * s];
+  if (at === 'tip') { const h = J.h1, ux = h[0] - J.e1[0], uy = h[1] - J.e1[1] + 9, L = Math.hypot(ux, uy) || 1, q = 113 + LY_STAFF_PLUS + (J0.p.sx || 0); return W([h[0] + ux / L * q, h[1] + uy / L * q]); } // (the crystal of her staff, as js/draw-fighters.js draws it)
+  if (at === 'brow') return W([J.head[0] + J.hdir[0] * 11 + J.hdir[1] * 5, J.head[1] + J.hdir[1] * 11 - J.hdir[0] * 5]);
+  if (at === 'shell') return W([J.sh[0] / 2 - J.td[1] * 16, J.sh[1] / 2 + J.td[0] * 16]);
+  if (at === 'guns') return W([J.h1[0] + 8, J.h1[1]]);
   return W(at === 'garu' ? J.h1 : J[at] || J.h1); }
 { const base = drawFighter; drawFighter = function (f) {
     const A = ablOf(f); if (!A) return base.apply(this, arguments);
     const keep = ABL_F, p = f.pose, hu = f.hipUp; ABL_F = f; ABL_J = null; let r; try { r = base.apply(this, arguments); } finally { ABL_F = keep; f.pose = p; f.hipUp = hu; }
-    if (A.left > 0 && !f.hitConnected) { const c = ablSpot(f, A.P[1]), n = Math.max(1, A.len - ABL_OUT - 3); if (c) { ablCrack(c[0], c[1], Math.min(1, Math.max(0, A.age - 3) / n), A.P[2] || 0.85, f.facing);
-        const g = A.left <= ABL_OUT + 1 && A.left > ABL_OUT - 2 ? 1 : 0; if (g) { ctx.save(); ctx.translate(c[0], c[1]); ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(120,12,22,.9)'; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, q = i % 2 ? 4 : 20; ctx.lineTo(Math.cos(a) * q, Math.sin(a) * q); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); } } }
+    if (A.left > 0 && !f.hitConnected || f.move.abNew && f.mf < AB_SU + 10) { const c = ablSpot(f, A.P[1]), n = Math.max(1, A.len - 3); if (c) { ablCrack(c[0], c[1], Math.min(1, Math.max(0, A.age) / n), A.P[2] || (A.P[1] === 'brow' ? 0.5 : 0.85), f.facing);
+        const g = A.left <= ABL_OUT && A.left > ABL_OUT - 2 ? 1 : 0; if (g) { ctx.save(); ctx.translate(c[0], c[1]); ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(120,12,22,.9)'; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, q = i % 2 ? 4 : 20; ctx.lineTo(Math.cos(a) * q, Math.sin(a) * q); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); } } }
     return r; }; }
-// ---- what they shoot is cracked too (only out of an opener)
-{ const base = update; update = function (f) { const r = base.apply(this, arguments); if (ABL_ON && f && (f.key === 'psychic' || f.key === 'gunman')) { const m = f.state === 'attack' && f.move; for (const p of projs) if (p.owner === f && p.ablN == null) p.ablN = !!(m && m.abOpen); } return r; }; }
-function ablShots(f) { for (const p of projs) if (p.owner === f && p.ablN && !p.dead) ablCrack(p.x, p.y, 1, f.key === 'psychic' ? 0.8 : 0.5, Math.sign(p.vx) || f.facing); }
-function ablJet(f) { const m = f.move, k = f.mf - m.startup; if (k < 0 || k > (m.active || 0) || f.key !== 'kappa' || !m.hitbox) return; const [a, b, c, d] = m.hitbox, y = GROUND - f.y - (c + d) / 2; ablCrack(f.x + f.facing * (a + (b - a) * 0.45), y, 1, 0.9, f.facing); ablCrack(f.x + f.facing * (b - 26), y, 1, 1.1, f.facing); } // (the water cannon: a cracked, blunt head)
 // ---- armor really broke: its two halves fall apart
 const ablBits = [];
 function ablSplit(a, d) { const y = GROUND - d.y - 82; ablBits.push({ x: d.x - a.facing * 30, y, d: -a.facing, t: 0 }); if (ablBits.length > 3) ablBits.shift(); game.freeze = Math.max(game.freeze, 5); game.shake = Math.max(game.shake, 8); }
@@ -35976,7 +36050,7 @@ function ablDrawBits() { for (let i = ablBits.length - 1; i >= 0; i--) { const B
     ctx.save(); ctx.globalAlpha = 1 - k * k; for (const s of [-1, 1]) { ctx.save(); ctx.translate(B.x + B.d * (6 + 26 * k), B.y + s * (6 + 30 * k) + 40 * k * k); ctx.rotate(s * B.d * 0.9 * k); ctx.lineCap = 'butt';
       for (const [w, col] of [[13, 'rgba(120,12,22,.9)'], [7, '#fff']]) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); const m = B.d > 0 ? 0 : Math.PI, a0 = m + s * B.d * 0.12, a1 = m + s * B.d * 1.15; ctx.arc(-B.d * 44, 0, 52, a0, a1, s * B.d < 0); ctx.stroke(); } ctx.restore(); }
     ablCrack(B.x, B.y, 1, 0.9 + 0.7 * k, B.d); ctx.restore(); } }
-{ const base = drawFighter; drawFighter = function (f) { const r = base.apply(this, arguments); if (!ABL_ON || !f) return r; if (f.key === 'psychic' || f.key === 'gunman') ablShots(f); if (ablOf(f)) ablJet(f); if (f === fighters[1] && ablBits.length) ablDrawBits(); return r; }; }
+{ const base = drawFighter; drawFighter = function (f) { const r = base.apply(this, arguments); if (!ABL_ON || !f) return r; if (f === fighters[1] && ablBits.length) ablDrawBits(); return r; }; }
 { const base = resetFighter; resetFighter = function () { ablBits.length = 0; return base.apply(this, arguments); }; }
 
 </script>

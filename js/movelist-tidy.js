@@ -49,13 +49,13 @@
   const TAG = { arm: ['Takes one hit and keeps going (you still lose health).', '一発なら殴られても技が止まらない（ダメージは受ける）。'],
     inv: ['Strikes pass through for part of the move.', '技の一部で、打撃がすり抜ける。'],
     aa: ['Good against someone jumping in.', '飛び込んでくる相手を落とすのが得意。'],
-    brk: ['Smashes through armor. Slow to start, and slow to recover if it misses or is guarded.', 'アーマーごと叩き割る。出が遅く、空振りやガードされると大きなすき。'],
+    brk: ['Smashes through armor. Very fast, but very slow to recover.', 'アーマーごと叩き割る。出はとても速いが、その後のすきがとても大きい。'],
     prj: ['A shot or a thrown thing: it hits from a distance. Jump over it or guard it.', '撃つ技・投げつける技。離れていても当たる。ジャンプで越えるか、ガードする。'],
     can: ['Press ↓ to stop the move partway.', '途中で↓を押すと技を中断できる。'] };
   const OWN = { brawler: { inv: [' Tetsu’s charges are like this only while they start up; shots still hurt him.', 'テツの突進は発生中だけこれ。射撃は当たる。'] },
     mirai: { inv: [' Mirai’s air attacks are like this. Anti-air and armored moves still catch her.', 'ミライの空中攻撃もこれ。対空技とアーマー技は当たる。'] } };
   const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', 'アーマー破り'], prj: ['Projectile', '飛び道具'] };
-  const BRK = { brawler: ['ffJ'], psychic: ['ffU'], paladin: ['ffI'], kappa: ['ffI'], gunman: ['bbI'], salary: ['ffK'], alchemist: ['bbI'], tamer: ['ffK'], miles: ['ffK', 'bbK'] }; // (js/armor-break.js)
+  const BRK = { brawler: ['ffJ'], psychic: ['ffU'], kappa: ['ffI'], gunman: ['bbI'], salary: ['ffK'], alchemist: ['bbI'], tamer: ['ffK'], miles: ['ffK', 'bbK'] }; // (js/armor-break.js)
   // shots and thrown things: what the damage run saw as a projectile (6th number of js/move-damage.js), plus those the engine hits with a box of its own; minus Lyra's spells that appear on the spot
   const PRJ = { ninja: ['air:ffU'], brawler: ['ffO'], psychic: ['bbO', 'air:ffU'], kappa: ['ffI'], gunman: ['bbO', 'ffO'], alchemist: ['air:ffU'], mirai: ['bbO'] }, NOPRJ = { psychic: ['bbJ', 'bbK', 'ffI', 'ffJ'] };
   const DM = [['Hit / counter', 'Guarded', 'Guard meter', 'Their MP: hit / guard'], ['命中・<wbr>カウンター', 'ガード時', 'ガード<wbr>ゲージ', '相手のMP<br>命中/ガード']];
