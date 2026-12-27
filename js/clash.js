@@ -13,7 +13,7 @@ function clashActive(d) { const mv = d.state === 'attack' && d.move; return !!mv
 { const base = applyHit; applyHit = function (a, d, h, side, hb, hu) {
   if (a && d && CLASH_USERS.has(a.key) && h && !h.grab && !h.superHit && !h.unblockable) {
     const w = h.clW != null ? h.clW : (!h.proj ? clashWeight(a.state === 'attack' && a.move) : null);
-    if (w != null && clashActive(d) && clashWeight(d.move) === w) {
+    if (w != null && clashActive(d) && clashWeight(d.move) === w && !(!h.proj && typeof prLow === 'function' && PR_ON && prLow(a.key, a.move, h) !== prLow(d.key, d.move))) { // (a low beats a blow that is not: priority-rules.js)
       const suA = h.clSu != null ? h.clSu : (a.state === 'attack' && a.move ? a.move.startup : 0), suD = d.move.startup;
       const cx = hb && hu ? (Math.max(hb.x0, hu.x0) + Math.min(hb.x1, hu.x1)) / 2 : d.x, cy = hb && hu ? GROUND - (Math.max(hb.y0, hu.y0) + Math.min(hb.y1, hu.y1)) / 2 : GROUND - d.y - 90;
       for (const [f, su, other] of [[a, suA, suD], [d, suD, suA]]) { // (the one that is cancelled waits; the slower blow waits 3 frames less)
