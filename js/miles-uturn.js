@@ -76,7 +76,7 @@ function utMove(f, o, mv) {
   if (!UT_ON || !f || f.key !== 'miles' || !isSpec(f) || !o) return base.apply(this, arguments);
   const mv = f.state === 'attack' && f.move, last = mv && f.lastResult;
   // open: the special (or the first U-Turn) has made contact
-  if (mv && !mv.utSeen && f.hitConnected && (last === 'hit' || last === 'block') && ((mv.ut && mv.utU && last === 'hit') || (UT_SRC.has(mv.label) && !mv.mbRoute && !mv.super && mv.mlPlan))) {
+  if (mv && !mv.utSeen && f.hitConnected && (last === 'hit' || last === 'block') && ((mv.ut && mv.utU && last === 'hit') || (UT_SRC.has(mv.label) && !mv.mbRoute && !mv.super && !mv.abOpen && mv.mlPlan))) {
     mv.utSeen = true; const u = mv.utU || { n: 0, used: {}, max: last === 'block' ? 1 : UT_MAX };
     f.ut = u.n < u.max ? { ...u, src: mv, buf: null, end: null } : null; }
   let T = f.ut;
@@ -106,8 +106,8 @@ function utMove(f, o, mv) {
   const g = (st, d) => { st.g = d; return st; }; // (what the partner is ready for from this step on: 's' stands and guards, 'c' crouches and guards)
   const barrage = COMBO_SET.miles.find(d => /Sprint Barrage/.test(d.name));
   const L = [
-    ['Pinball', 'ピンボール', '→ → + K runs through them, U comes back knee first (lift), K runs through again (bounce), then a jump with U and ← ← + K.', '→→＋Kで駆け抜け、Uの膝で戻って打ち上げ、Kでもう一度駆け抜けてバウンド、ジャンプしてU、←←＋K。',
-      { ax: 400, bx: 500, steps: [s('→ → + K', 'start', K, ff), u('U', P), u('K', K), jump(), s('U', 'airHit', P), s('← ← + K', 'cancel', K, bb)] }],
+    ['Pinball', 'ピンボール', '→ → + J slides through them, U comes back knee first (lift), K runs through again (bounce), then a jump with U and ← ← + K.', '→→＋Jで滑り抜け、Uの膝で戻って打ち上げ、Kでもう一度駆け抜けてバウンド、ジャンプしてU、←←＋K。',
+      { ax: 400, bx: 500, steps: [s('→ → + J', 'start', J, ff), u('U', P), u('K', K), jump(), s('U', 'airHit', P), s('← ← + K', 'cancel', K, bb)] }],
     ['Sky Runner', 'スカイランナー', '↓ + I lifts them; jump, J, then → → + K in the air, and again after the bounce.', '↓＋Iで打ち上げ、ジャンプJから空中→→＋K、弾んだところをもう一度空中で。',
       { ax: 400, bx: 470, steps: [s('↓ + I', 'start', H, { down: true }), jump(), s('J', 'airHit', J), s('→ → + K', 'cancel', K, ff), jump(), s('K', 'airHit', K), s('← ← + K', 'cancel', K, bb)] }],
     ['Slingshot', 'スリングショット', '← ← + K charges and crashes in, I flips back over with the heel (bounce), U lifts them again, then a jump with I and ← ← + K.', '←←＋Kでためて突っ込み、Iの宙返りかかとで弾ませ、Uの膝でもう一度打ち上げ、ジャンプしてI、←←＋K。',

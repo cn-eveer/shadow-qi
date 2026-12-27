@@ -680,7 +680,7 @@ function taCallMove(id) { const angel = id === 'taAngelCall', kind = angel ? 'an
 { const base = taStartMode; taStartMode = function (f, kind) { const r = base.apply(this, arguments), o = other(f);
     if (o && o !== f && o.hp > 0 && ['hitstun', 'knock', 'stunned', 'down', 'blockstun'].includes(o.state) && (o.combo || 0) >= 1 && (o.taCalls = (o.taCalls || 0) + 1) <= TA_CALLS) { // a change of form in the combo: the lift and bounce count starts again (1.8.4: twice in one combo at most, or it never ended)
       o.rises = ''; o.ups = 0; o.bounces = 0; o.extendBonus = 0; o.jugSpent = false; o.airT = 0; o.loopGuard = 0; o.mBounced = false; o.relaunched = false; o.relaunchN = 0; o.kRelaunch = false; o.jug = 0; o.jugMoves = 0; o.kAllowUp = false; o.kRose = false; o.liftT = globalT;
-      if (o.state === 'knock') o.juggle = true; popText(o.x, GROUND - o.y - 215, L('COUNT RESET!', '上限リセット！'), '255,235,170'); }
+      if (o.state === 'knock' && (o.juggle || !o.abDown)) o.juggle = true; popText(o.x, GROUND - o.y - 215, L('COUNT RESET!', '上限リセット！'), '255,235,170'); }
     return r; }; }
 // Tanaka's combos allow one lift and one bounce at a time (liftMax / bounceMax in state.js); rAll keeps the whole combo's lifts and bounces for the sample check
 { const base = applyHit; applyHit = function (a, d) { if (a && d && a !== d && a.key === 'salary' && isSpec(a)) { d.taCapOn = true; if (['stand', 'walk', 'crouch', 'guard', 'jump', 'dash', 'attack', 'blockstun'].includes(d.state)) d.taCalls = 0; } return base.apply(this, arguments); }; }

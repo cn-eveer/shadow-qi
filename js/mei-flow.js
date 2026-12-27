@@ -20,6 +20,8 @@
     Object.assign(SPEC_CFG.staff.strings, { 'I, I, I': ['mI2', 'mI3'] });
     Object.assign(SPEC_CFG.staff.stringPose, { mI2: ['thrustW', 'thrust'], mI3: ['thrustW', 'staffJab'] });
   }
+  // ---- → → + U: Cloud Rush is a body blow (1.8.4, the armor break: js/armor-break.js) ----
+  { const r = by('→ → + U'); if (r) { for (const x of r.hits) { x.h = 'mid'; x.a = [15, 75, 62, 108]; } Object.assign(SPEC_CFG.staff.tech['→ → + U'], { poses: ['thrust', 'thrust'], winds: ['thrustW', 'thrustW'] }); } }
   // ---- → → + K: Cyclone Cartwheel ----
   { const r = by('→ → + K'); if (r) {
     r.nm = 'Cyclone Cartwheel';

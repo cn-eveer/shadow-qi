@@ -9,8 +9,6 @@ if (HW_ON && OR_ON) {
       [s('→ → + J', 'start', J, ff), g('U', P), g('J', J), ...end()], 600],
     ['Golem Tackle: two bounces', '石人タックル：2回バウンド', '→ → + I launches, I rams them into the floor (bounce), J hurls them down in front of Hohen (second bounce), then U, U, U.', '→→＋Iで打ち上げ、Iで床へ叩きつけ（バウンド）、Jで博士の前へ投げ落とし（2回目のバウンド）、U、U、U。',
       [s('→ → + I', 'start', H, ff), g('I', H), g('J', J), ...end()], 600],
-    ['Collapse: stomp and lift', '圧潰：踏みつけと打ち上げ', '← ← + U bounces them, K stamps them back into the floor (second bounce), U lifts them, then Hohen’s U, U, U.', '←←＋Uでバウンド、Kで踏みつけ（2回目のバウンド）、Uで打ち上げ、博士のU、U、U。',
-      [s('← ← + U', 'start', P, { bb: true }), g('K', K), g('U', P), ...end()], 595],
   ];
   const n0 = COMBO_SET.alchemist.length;
   const list = L.map(([n, ja, note, jnote, steps, bx], i) => { const tail = steps.map(q => q.key).filter((q, k, a) => a.indexOf(q) === k).join(', ');
