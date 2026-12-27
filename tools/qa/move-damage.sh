@@ -7,7 +7,7 @@ export -f one; echo $K | tr ' ' '\n' | xargs -P 4 -I{} bash -c "one {} $T"
 python3 - "$T" $K <<'P'
 import sys,json
 T,K=sys.argv[1],sys.argv[2:];o={k:json.load(open(f'{T}/{k}.out',encoding='utf8')) for k in K}
-s="'use strict';\n/* measured by tools/qa/move-damage.sh: command -> [damage when it lands, damage through a guard (-1: cannot be guarded), guard meter it takes, MP the opponent gets when hit, when guarding] */\nconst MOVE_DMG = {\n"+',\n'.join(f"  {k}: "+json.dumps(o[k],separators=(',',':')) for k in K)+" };\n"
+s="'use strict';\n/* measured by tools/qa/move-damage.sh: command -> [damage when it lands, damage through a guard (-1: cannot be guarded), guard meter it takes, MP the opponent gets when hit, when guarding, 1 = a projectile] */\nconst MOVE_DMG = {\n"+',\n'.join(f"  {k}: "+json.dumps(o[k],separators=(',',':')) for k in K)+" };\n"
 open('js/move-damage.js','w',encoding='utf8').write(s)
 for k in K: print(k,len(o[k]))
 P

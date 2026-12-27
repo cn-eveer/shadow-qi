@@ -24,6 +24,7 @@
   @media (max-width:640px){.card.tidy tr.cols.num{grid-template-columns:104px 82px minmax(0,1fr)} .card.tidy td.dm{grid-column:1/-1;order:3;border-top:0;padding-top:0} .card.tidy td.dm i{display:block} .card.tidy tr.sec td .dmh{display:none}}
   body.mobile .drawer .card.tidy tr.cols.num{grid-template-columns:104px 82px minmax(0,1fr)} body.mobile .drawer .card.tidy td.dm{grid-column:1/-1;order:3;padding-top:0} body.mobile .drawer .card.tidy td.dm i{display:block} body.mobile .drawer .card.tidy tr.sec td .dmh{display:none}
   .card.tidy td.lab>.tg.brk,.card.tidy .legend .tg.brk{background:#b45309;color:#fff}
+  .card.tidy td.lab>.tg.prj,.card.tidy .legend .tg.prj{background:#0369a1;color:#fff}
   .card.tidy .legend{border:1px solid currentColor;border-radius:8px;padding:6px 10px;margin:6px 0 10px;font-size:12px}
   .card.tidy .legend>b{display:block;margin-bottom:4px}
   .card.tidy .legend>div{display:grid;grid-template-columns:82px minmax(0,1fr);column-gap:8px;align-items:start;margin:3px 0}
@@ -49,11 +50,14 @@
     inv: ['Strikes pass through for part of the move.', '技の一部で、打撃がすり抜ける。'],
     aa: ['Good against someone jumping in.', '飛び込んでくる相手を落とすのが得意。'],
     brk: ['Smashes through armor. Slow to start, and slow to recover if it misses or is guarded.', 'アーマーごと叩き割る。出が遅く、空振りやガードされると大きなすき。'],
+    prj: ['A shot or a thrown thing: it hits from a distance. Jump over it or guard it.', '撃つ技・投げつける技。離れていても当たる。ジャンプで越えるか、ガードする。'],
     can: ['Press ↓ to stop the move partway.', '途中で↓を押すと技を中断できる。'] };
   const OWN = { brawler: { inv: [' Tetsu’s charges are like this only while they start up; shots still hurt him.', 'テツの突進は発生中だけこれ。射撃は当たる。'] },
     mirai: { inv: [' Mirai’s air attacks are like this. Anti-air and armored moves still catch her.', 'ミライの空中攻撃もこれ。対空技とアーマー技は当たる。'] } };
-  const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', 'アーマー破り'] };
-  const BRK = { ninja: 'bbI', brawler: 'ffU', staff: 'ffK', psychic: 'ffI', paladin: 'ffK', kappa: 'ffI', gunman: 'bbU', salary: 'ffI', alchemist: 'bbU', mirai: 'bbI', tamer: 'ffI', miles: 'ffK' }; // (js/armor-break.js)
+  const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', 'アーマー破り'], prj: ['Projectile', '飛び道具'] };
+  const BRK = { ninja: 'ffU', brawler: 'ffU', staff: 'ffK', psychic: 'ffI', paladin: 'ffK', kappa: 'bbI', salary: 'ffI', alchemist: 'bbU', mirai: 'bbK', tamer: 'ffI', miles: 'ffK' }; // (js/armor-break.js)
+  // shots and thrown things: what the damage run saw as a projectile (6th number of js/move-damage.js), plus those the engine hits with a box of its own; minus Lyra's spells that appear on the spot
+  const PRJ = { ninja: ['air:ffU'], brawler: ['ffO'], psychic: ['bbO', 'air:ffU'], kappa: ['ffI'], gunman: ['bbO', 'ffO'], alchemist: ['air:ffU'], mirai: ['bbO'] }, NOPRJ = { psychic: ['bbJ', 'bbK', 'ffI', 'ffJ'] };
   const DM = [['Hit / counter', 'Guarded', 'Guard meter', 'Their MP: hit / guard'], ['命中・<wbr>カウンター', 'ガード時', 'ガード<wbr>ゲージ', '相手のMP<br>命中/ガード']];
   const norm = x => x.replace(/(Punch ?\+ ?Kick|パンチ ?[+＋] ?キック|P ?[+＋] ?K(?![a-z]))/g, 'O').replace(/O ?\/ ?O\b/g, 'O').trim();
   const AIR = /\(in air\)|\(air\)|（空中）|（?空中）?で?\s*[：:]?|in the air\s*[:：]?|in air\s*[:：]?|^air\s/i;
@@ -100,11 +104,14 @@
       const chip = td.querySelector(':scope > .ht'), said = chip ? chip.textContent : '', obs = seen[code(cmd)];
       const extra = td.querySelector('.tg.ovh, .tg.low'), alt = extra ? (extra.classList.contains('ovh') ? 'm' : 'l') : ''; if (extra) extra.remove();
       let c = clsOf(said) || alt; if (c === 'H') c = obs === 'b' ? 'b' : 'h'; if (!c) c = /^U ?\+ ?I$/.test(cmd) ? 't' : obs || '';
+      if (mdCode(cmd) === 'dO') c = 'b'; // (the Guard Dash: a body blow for everyone, guarded standing or crouching)
       if (chip) chip.remove();
       if (c) { used.add(c); const hits = said.split('·')[1]; lab.insertAdjacentHTML('beforeend', `<span class="ht ht-${c}">${HEAD[c][li]}</span>` + (hits ? `<span>${hits.trim()}</span>` : '')); }
       for (const g of td.querySelectorAll('.tg')) { const k = Object.keys(TAG).find(n => g.classList.contains(n)); if (k) used.add(k); lab.appendChild(g); }
       const ck = mdRow(tr), again = !ck || first.has(ck); if (ck) first.add(ck);
       if (!again && BRK[key] === ck) { used.add('brk'); lab.insertAdjacentHTML('beforeend', `<span class="tg brk">${BADGE.brk[li]}</span>`); }
+      const shots = key === 'gunman' && /^(in the air|空中)/i.test(cmd); // (her air shots share one row)
+      if (shots || (!again && !(NOPRJ[key] || []).includes(ck) && ((dmg && dmg[ck] && dmg[ck][5]) || (PRJ[key] || []).includes(ck)))) { used.add('prj'); lab.insertAdjacentHTML('beforeend', `<span class="tg prj">${BADGE.prj[li]}</span>`); }
       tr.insertBefore(lab, tr.children[1]); tr.classList.add('cols');
       const D = dmg && !again && !tr.classList.contains('sub') && dmg[ck]; // (a follow-up that shares its button with a normal has no numbers of its own here)
       if (D) { const v = [D[0], D[1] < 0 ? '–' : D[1], D[2] ? '−' + D[2] : '0', '+' + Math.round(D[3]) + (D[1] < 0 ? '' : ' / +' + Math.round(D[4]))], e = document.createElement('td'); e.className = 'dm';
@@ -114,7 +121,7 @@
     }
     if (!used.size) return;
     const box = document.createElement('div'); box.className = 'legend'; box.innerHTML = `<b>${ja ? 'ラベルの意味' : 'What the labels mean'}</b>`;
-    for (const k of ['h', 'b', 'm', 'l', 't', 'aa', 'arm', 'inv', 'can', 'brk']) {
+    for (const k of ['h', 'b', 'm', 'l', 't', 'aa', 'arm', 'inv', 'can', 'brk', 'prj']) {
       if (!used.has(k)) continue;
       const own = OWN[key] && OWN[key][k], row = document.createElement('div');
       const badge = HEAD[k] ? `<span class="ht ht-${k}">${HEAD[k][li]}</span>` : `<span class="tg ${k}">${BADGE[k][li]}</span>`;
