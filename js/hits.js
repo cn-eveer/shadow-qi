@@ -480,7 +480,7 @@ let UR_LOW = false, UR_AIR_BOUNCE = false; let DUCK_BY_LABEL = false, TC_FIX = t
 const ducksUnder = (d, h, hb) => d.y <= 0 && !h.grab && (d.state === 'crouch' || (!!d.inp && !!d.inp.down && ['stand', 'guard', 'blockstun', 'recover', 'hitstun'].includes(d.state))) && heightTag(h, hb, d) === 'high'; // a crouching fighter is under a high: it misses
 function showHeight(d, side, hb, h, miss) {
   if (!game.training || game.demo || !game.heights || !hb || d.state === 'knock' || d.state === 'down') return; // (not on a juggle or someone lying down)
-  const t = HEIGHT_TAGS[heightTag(h, hb, d)], s = d.ch.scale;
+  const gm = typeof other === 'function' && other(d) && other(d).state === 'attack' && other(d).move, t = gm && (gm.grab || gm.kGrab) && !h.proj ? ['THROW', '投げ', '205,205,215'] : HEIGHT_TAGS[heightTag(h, hb, d)], s = d.ch.scale;
   for (const q of parts) if (q.type === 'htag' && q.who === d) q.life = 0; // (one at a time)
   let ty = clamp((Math.max(hb.y0, 0) + Math.min(hb.y1, d.y + 135 * s)) / 2, 14, 210);
   { const am = typeof other === 'function' && other(d) && other(d).move; if (am && am.giantFist && am.gfSweep) ty = clamp(hb.y1 + 34, 14, 260); } // (1.7.19: Spirit Fist from up close: the tag goes above the fist, not over it)
