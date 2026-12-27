@@ -94,7 +94,7 @@ function drawMeteor(p) { // Falling Star in a combo: a blazing meteor with a fie
 const LY_RAY_END = 400, LY_FIST_TO = 250, LY_CRUSH_X = 300; // Spirit Fist flies out to a fixed spot; Falling Star drops at a fixed spot (both: farthest hit = K's 400)
 const LY_CRUSH_HOLD = 3; // (was 10: the star landed 7 frames after the readout's start-up)
 function spawnCrush(f, o, juggle) { // a giant fist forms above them, then comes down
-  const tx = (juggle || (typeof lyHome === 'function' && lyHome(f, o))) ? o.x : clamp(f.x + f.facing * LY_CRUSH_X, WALL_L, WALL_R); /* (power-up: Falling Star drops on them) */ // (no homing: out of a juggle the fist drops at a fixed spot)
+  const tx = (juggle || (typeof lyHome === 'function' && lyHome(f, o))) ? o.x : typeof lnSpot === 'function' && lnSpot(f, o) != null ? o.x : clamp(f.x + f.facing * LY_CRUSH_X, WALL_L, WALL_R); /* (power-up: Falling Star drops on them) */ // (no homing: out of a juggle the fist drops at a fixed spot)
   const y = juggle ? Math.min(290, o.y + 160) : 280, x = juggle ? clamp(tx - f.facing * 150, 20, W - 20) : tx;
   if (juggle) parts.push({ type: 'skycircle', x, y: GROUND - y, r: 70, life: 14, max: 14 }); // in a combo: the meteor comes out of a magic circle
   projs.push({ id: ++serial, type: 'crush', owner: f, x, tx, y, vx: 0, vy: 0, r: 34, t: 0, hold: juggle ? 4 : LY_CRUSH_HOLD, /* (on its own: it hangs a moment, then drops; 1.7.16: short enough that it lands on the move's own start-up frame) */ juggle, life: 60, dir: f.facing, trail: [],
@@ -200,12 +200,12 @@ function drawCrystal(x, y, r, a, rot) { // a long crystal of light, pale blue to
 function lyraGroundCrystal(f, mv) { // the rune circle shows first, where they stand; then the crystal comes up out of it and stays for as long as the spell lasts
   const s = f.ch.scale, S = mv.startup, A = Math.max(4, mv.active || 4), mf = f.mf, fade = mf > S + A ? Math.max(0, 1 - (mf - S - A) / 6) : 1, rise = clamp((mf - S + 2) / 4, 0, 1);
   if (mv.psyFist) { const x = lyWallX(f.x + f.facing * mv.psyFist[0] * s), y = GROUND - f.y - mv.psyFist[1] * s, r = 12 + (mv.psyFist[2] || 1) * 10;
-    const ca = mf < S ? 0.25 + 0.5 * mf / S : 0.75 * fade, cr = 34 * (mf < S ? 0.4 + 0.6 * mf / S : 1);
+    const ca = mf < S ? 0.25 + 0.5 * mf / S : 0.75 * fade, cr = 34 * (mv.lnBig || 1) * (mf < S ? 0.4 + 0.6 * mf / S : 1);
     if (ca > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(255,190,245,${ca})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, cr, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); } // (the circle: first, and under the crystal while it lasts)
     if (mv.noCrystal) return; // (the U, U, K string: magic circles only)
     if (mf >= S - 2 && fade > 0) drawCrystal(x, y + (1 - rise) * 26, r * (0.55 + 0.45 * rise), fade, 0); // (it comes up out of the circle)
   } else { const x = lyWallX(f.x + f.facing * mv.floorGlyph * s);
-    if (mf >= S - 1 && fade > 0) drawCrystal(x, GROUND - 40 * rise, 16, fade, 0); }
+    if (mf >= S - 1 && fade > 0) drawCrystal(x, GROUND - 40 * rise, 16 * (mv.lnBig || 1), fade, 0); }
 }
 function drawTriCircle(x, y, R, a, spin) { // a triangular magic circle: two rings, a triangle, runes at the corners
   ctx.save(); ctx.translate(x, y); ctx.rotate(spin); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a;

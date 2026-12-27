@@ -421,7 +421,7 @@ function kuroCloneStrike(f, o, s, kc) { // the double's blow this frame: f's own
     drawBody(f.key, p.pose, p.x, GROUND - p.y, f.facing, p.hu, { scale: f.ch.scale, tint: '#5b3aa8', alpha: hot ? 0.85 : 0.6 }); }
   return base.apply(this, arguments); }; }
 // Tetsu's: armor on every attack while it lasts
-{ const base = hasArmor; hasArmor = function (f) { if (f && f.key === 'brawler' && isSpec(f) && f.kAwake > 0 && f.state === 'attack' && f.move && f.move.startup < 900 && f.mf <= f.move.startup + (f.move.active || 0)) return true; return base.apply(this, arguments); }; }
+{ const base = hasArmor; hasArmor = function (f) { if (f && f.key === 'brawler' && isSpec(f) && f.kAwake > 0 && (f.armorHits || 0) < 1 && f.state === 'attack' && f.move && f.move.startup < 900 && f.mf <= f.move.startup + (f.move.active || 0)) return true; return base.apply(this, arguments); }; }
 // Mei's: every forward strike reaches further (and her staff is drawn out to it)
 const meiPowerReach = f => f && f.key === 'staff' && isSpec(f) && f.kAwake > 0 ? (SPEC_POWER.staff.reach || 0) : 0;
 { const base = boxOf; boxOf = function (f, hb) { const R = meiPowerReach(f); if (R && Array.isArray(hb) && hb[1] > 40) arguments[1] = [hb[0], hb[1] + R, hb[2], hb[3]]; return base.apply(this, arguments); }; }
@@ -500,7 +500,7 @@ function kuroCancel(f, o, inp) {
   if (f.kAirGuardT > 0) { f.kAirGuardT--; f.vx *= 0.85; }
   return base.apply(this, arguments);
 }; }
-{ const base = hasArmor; hasArmor = function (f) { const mv = isSpec(f) && f.state === 'attack' && f.move; if (mv && f.key === 'brawler' && f.kAwake > 0 && mv.startup < 900 && f.mf <= mv.startup + (mv.active || 0) + 10) return true; /* (Tetsu's power-up: armor on every attack) */ if (mv && mv.kSpec) return !!(mv.kArm && f.mf >= mv.kArm[0] && f.mf <= mv.kArm[1]); return base.apply(this, arguments); }; }
+{ const base = hasArmor; hasArmor = function (f) { const mv = isSpec(f) && f.state === 'attack' && f.move; if (mv && f.key === 'brawler' && f.kAwake > 0 && (f.armorHits || 0) < 1 /* (1.8.4, owner: too strong powered up: ONE hit per attack) */ && mv.startup < 900 && f.mf <= mv.startup + (mv.active || 0) + 10) return true; /* (Tetsu's power-up: armor on every attack) */ if (mv && mv.kSpec) return !!(mv.kArm && f.mf >= mv.kArm[0] && f.mf <= mv.kArm[1]); return base.apply(this, arguments); }; }
 { const base = heightOfLabel; heightOfLabel = function (key, label) { const S = SPEC[key]; return S && S.HT[label] ? S.HT[label] : base.apply(this, arguments); }; }
 
 // ---------- projectiles ----------
@@ -603,7 +603,7 @@ const KJ_LAUNCH = 13, KJ_HOLD = 3, KJ_LIMIT = 8, KLAUNCH_REC = 6;
 // 1.7.10: technique dashes and leaps run at one steady speed, whatever the gap (before, a leap's speed was its distance over the time left, so far and near ran at different speeds): a fifth slower than before, and never faster than 14 px/frame
 const TECH_DASH = v => 14; // (1.7.16, owner: every dash and leap at the same speed, 14 px/F like Kuro's → →; it was min(14, 0.8 x travel / start-up), slower for short travel)
 const SUP_DASH = 14; // (px per frame: the dash of a super, like the dashing techniques' 11–14)
-const KSCALE = [1, 1, 0.85, 0.75, 0.65, 0.55, 0.45, 0.38, 0.3, 0.25], POWER_DMG = 1.25, POWER_DMG_TETSU = 1.5, powerDmgOf = a => a.key === 'brawler' ? POWER_DMG_TETSU : a.key === 'ninja' ? 1 : POWER_DMG; /* (Kuro's power-up adds no damage: its shadow echoes are the extra) */ // (Tetsu's power-up hits harder than the others': ×1.5)
+const KSCALE = [1, 1, 0.85, 0.75, 0.65, 0.55, 0.45, 0.38, 0.3, 0.25], POWER_DMG = 1.25, POWER_DMG_TETSU = 1.25, powerDmgOf = a => a.key === 'brawler' ? POWER_DMG_TETSU : a.key === 'ninja' ? 1 : POWER_DMG; /* (Kuro's power-up adds no damage: its shadow echoes are the extra) */ // (1.8.4, owner: Tetsu's power-up was too strong, ×1.5 -> ×1.25 like the others')
 const kLight = mv => !!mv && mv.normal && mv.str === 0 && !mv.inString;
 const specChip = (a, h) => { const mv = a.state === 'attack' && a.move; if (!h.dmg) return 0; const k = (mv && mv.super) || h.superHit ? 0.2 : (h.proj || (mv && !mv.normal)) ? 0.12 : 0.05; return Math.max(1, Math.round(h.dmg * k * (a.kAwake > 0 && !((mv && mv.super) || h.superHit) ? powerDmgOf(a) : 1))); };
 const specDmg = (a, d, h) => { const mv = a.state === 'attack' && a.move, n = d.combo || 1; if (h.noDmg) return 0;

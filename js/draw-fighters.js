@@ -629,15 +629,15 @@ function drawHeavyFX(f) {
   if (mv.psyFist) { const [px, py, sc, ang] = mv.psyFist; drawPsyFist(lyWallX(f.x + f.facing * px * s), GROUND - f.y - py * s, sc, f.facing, fade * Math.min(1, t / 2), ang || 0); }
   if (mv.giantFist) { const [gx, gy, sc, ang] = mv.giantFist; drawGiantFist(lyWallX(f.x + f.facing * gx * s), GROUND - f.y - gy * s, sc * (0.85 + 0.15 * Math.min(1, t / 3)), f.facing, fade, ang || 0); }
   if (mv.groundBurst) { // the ground bursts open under them: a rune ring and a tall column of light with crystal shards
-    const gx = lyWallX(f.x + f.facing * mv.groundBurst * s), gy = GROUND - 2, k = Math.min(1, t / 3), hh = 220 * k;
+    const gx = lyWallX(f.x + f.facing * mv.groundBurst * s), gy = GROUND - 2, K = mv.lnBig || 1, k = Math.min(1, t / 3) * K, hh = 220 * k / K;
     ctx.strokeStyle = `rgba(${FC},${0.95 * fade})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(gx, gy, 56 * k, 13 * k, 0, 0, Math.PI * 2); ctx.stroke();
-    const g = ctx.createLinearGradient(gx - 40, 0, gx + 40, 0); g.addColorStop(0, 'rgba(200,170,255,0)'); g.addColorStop(0.5, `rgba(245,235,255,${0.8 * fade})`); g.addColorStop(1, 'rgba(200,170,255,0)');
-    ctx.fillStyle = g; ctx.fillRect(gx - 40, gy - hh, 80, hh);
+    const g = ctx.createLinearGradient(gx - 40 * K, 0, gx + 40 * K, 0); g.addColorStop(0, 'rgba(200,170,255,0)'); g.addColorStop(0.5, `rgba(245,235,255,${0.8 * fade})`); g.addColorStop(1, 'rgba(200,170,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(gx - 40 * K, gy - hh, 80 * K, hh);
     ctx.fillStyle = `rgba(230,215,255,${0.9 * fade})`;
     for (let i = 0; i < 5; i++) { const sx = gx + (i - 2) * 16, sy = gy - hh * (0.3 + 0.14 * i); ctx.beginPath(); ctx.moveTo(sx, sy - 12); ctx.lineTo(sx + 5, sy); ctx.lineTo(sx, sy + 12); ctx.lineTo(sx - 5, sy); ctx.closePath(); ctx.fill(); }
   }
   if (mv.floorGlyph) { // a rune circle flares on the floor under their feet, with light bursting up out of it
-    const gx = lyWallX(f.x + f.facing * mv.floorGlyph * s), gy = GROUND - 2, k = Math.min(1, t / 3), spin = globalT * 0.08;
+    const gx = lyWallX(f.x + f.facing * mv.floorGlyph * s), gy = GROUND - 2, k = Math.min(1, t / 3) * (mv.lnBig || 1), spin = globalT * 0.08;
     ctx.strokeStyle = `rgba(${FC},${0.9 * fade})`; ctx.lineWidth = 2.4;
     ctx.beginPath(); ctx.ellipse(gx, gy, 46 * k, 11 * k, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(gx, gy, 32 * k, 7.5 * k, 0, 0, Math.PI * 2); ctx.stroke();

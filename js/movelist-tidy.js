@@ -43,9 +43,8 @@
     inv: ['Strikes pass through for part of the move.', '技の一部で、打撃がすり抜ける。'],
     aa: ['Good against someone jumping in.', '飛び込んでくる相手を落とすのが得意。'],
     can: ['Press ↓ to stop the move partway.', '途中で↓を押すと技を中断できる。'] };
-  const OWN = { brawler: { inv: [' Tetsu’s tough moves are all like this now. Throws and supers still get him.', 'テツの耐える技はすべてこれ。投げと超必殺技は当たる。'] },
-    mirai: { inv: [' Mirai’s air attacks are like this. Anti-air moves still catch her.', 'ミライの空中攻撃もこれ。対空技は当たる。'] },
-    kappa: { h: [' Kappa is small enough to avoid these just by standing there.', 'カッパ本人は小さいので、立っているだけで当たらない。'] } };
+  const OWN = { brawler: { inv: [' Tetsu’s charges are like this only while they start up; shots still hurt him.', 'テツの突進は発生中だけこれ。射撃は当たる。'] },
+    mirai: { inv: [' Mirai’s air attacks are like this. Anti-air and armored moves still catch her.', 'ミライの空中攻撃もこれ。対空技とアーマー技は当たる。'] } };
   const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'] };
   const norm = x => x.replace(/(Punch ?\+ ?Kick|パンチ ?[+＋] ?キック|P ?[+＋] ?K(?![a-z]))/g, 'O').replace(/O ?\/ ?O\b/g, 'O').trim();
   const AIR = /\(in air\)|\(air\)|（空中）|（?空中）?で?\s*[：:]?|in the air\s*[:：]?|in air\s*[:：]?|^air\s/i;
@@ -58,13 +57,13 @@
     staff: [['A kung fu fighter with a very long pole.', 'She pokes, sweeps and whirls it like a windmill.', 'Both ends of the stick get used.'], ['長い棍を操るカンフー使い。', '突いて、払って、風車みたいに回す。', '棒は先もお尻も使う。']],
     psychic: [['A quiet sage who floats just above the floor.', 'She never punches: magic circles and crystals do it.', 'Every spell comes out of her long staff.'], ['地面から少し浮いた、静かな賢者。', '拳は使わず、魔法陣と水晶で戦う。', '術はすべて長い杖から出る。']],
     paladin: [['A huge knight in full armour.', 'A shield in one arm, a big sword in the other hand.', 'A dome of light protects him from every side.'], ['全身鎧の大きな聖騎士。', '片腕に盾、片手に大剣。', '光のドームで全方向から身を守る。']],
-    kappa: [['A small round kappa with a shell and a water dish.', 'Claws, beak, belly slides and splashes of water.', 'No kicks at all.'], ['甲羅と頭のお皿の、小さなカッパ。', '爪とくちばし、腹すべりと水しぶき。', '蹴りは一つもない。']],
+    kappa: [['A tall, stooping kappa with a shell and a water dish.', 'Claws, beak, belly slides and splashes of water.', 'No kicks at all.'], ['甲羅と頭のお皿の、のっぽのカッパ。', '爪とくちばし、腹すべりと水しぶき。', '蹴りは一つもない。']],
     gunman: [['A gunslinger with a wide hat and two revolvers.', 'Every attack is a shot: no punches, no kicks.', 'She rolls, slides and shoots in midair.'], ['つば広帽と二丁拳銃のガンマン。', '攻撃は全部射撃。パンチもキックもない。', '転がって、滑って、跳びながら撃つ。']],
     salary: [['An office worker with a tie and a briefcase.', 'Cards, staplers and paperwork are his weapons.', 'A tiny angel and devil sit on his shoulders.'], ['ネクタイとカバンの会社員。', '名刺、ホッチキス、書類で戦う。', '両肩に小さな天使と悪魔がいる。']],
     kagu: [['A wandering swordsman with a burning blade.', 'Every attack is a sword cut.', 'Land 5 hits and the blade catches fire: the next cut is stronger.'],
       ['燃える刀を持つ、流浪の剣士。', '攻撃はすべて刀。', '5回当てると刀が燃え、次の一太刀が強くなる。']],
-    mirai: [['A gadget girl with spring fists and jet boots.', '→ → rushes in on jets, ← ← uses a gadget.', 'Her air attacks are invincible, but anti-air still hits her.'],
-      ['バネの拳とジェット靴のガジェット少女。', '→→はジェットで突っ込み、←←は道具を使う。', '空中の攻撃は無敵。対空技だけは当たる。']],
+    mirai: [['A gadget girl with spring fists and jet boots.', '→ → rushes in on jets, ← ← uses a gadget.', 'Her air attacks are invincible, but anti-air and armor beat them.'],
+      ['バネの拳とジェット靴のガジェット少女。', '→→はジェットで突っ込み、←←は道具を使う。', '空中の攻撃は無敵。対空技とアーマー技には負ける。']],
     tamer: [['A boy with a stone spear and three animal friends.', 'Don the mammoth, Garu the tiger, Sora the eagle.', 'The animals appear only while their move is out.'],
       ['石の槍の少年と、3匹の仲間。', 'マンモスのドン、虎のガル、ワシのソラ。', '仲間は、その技を出している間だけ現れる。']],
     miles: [['A runner who fights only with his legs.', 'Everything starts fast and recovers slowly.', 'He is light: he takes more damage than others.'],

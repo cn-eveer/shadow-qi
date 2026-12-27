@@ -47,8 +47,8 @@ function lyraParts(f, mv, o) {
   const s = f.ch.scale, d = f.facing, out = [], at = (lx, ly) => [f.x + d * lx * s, f.y + ly * s], box = (cx, cy, hw, hh) => ({ x0: cx - hw, x1: cx + hw, y0: Math.max(0, cy - hh), y1: cy + hh });
   if (mv.psyFist) { const [px, py, sc] = mv.psyFist, R = Math.max(14, 30 * (sc || 1) * s), c = at(px, py); out.push(box(c[0], c[1], R, R)); }
   if (mv.giantFist) { const [gx, gy, sc] = mv.giantFist, k = (sc || 1) * s, c = at(gx, gy); out.push({ x0: Math.min(c[0] - d * 34 * k, c[0] + d * 28 * k), x1: Math.max(c[0] - d * 34 * k, c[0] + d * 28 * k), y0: Math.max(0, c[1] - 22 * k), y1: c[1] + 22 * k }); }
-  if (mv.floorGlyph) { const gx = f.x + d * mv.floorGlyph * s; out.push({ x0: gx - 38, x1: gx + 38, y0: 0, y1: 40 }); }
-  if (mv.groundBurst) { const gx = f.x + d * mv.groundBurst * s; out.push({ x0: gx - 36, x1: gx + 36, y0: mv.groundHigh ? 100 * s : 0, y1: mv.groundHigh ? 240 * s : 200 }); }
+  if (mv.floorGlyph) { const gx = f.x + d * mv.floorGlyph * s; const k = mv.lnBig || 1; out.push({ x0: gx - 38 * k, x1: gx + 38 * k, y0: 0, y1: 40 * k }); }
+  if (mv.groundBurst) { const gx = f.x + d * mv.groundBurst * s; const k = mv.lnBig || 1; out.push({ x0: gx - 36 * k, x1: gx + 36 * k, y0: mv.groundHigh ? 100 * s : 0, y1: mv.groundHigh ? 240 * s : 200 }); }
   if (mv.shardsTo && o) { const k = (f.mf - mv.startup + 3) / 9; for (let i = 0; i < 3; i++) { const t = clamp(k * 2.2 - i * 0.15, 0, 1), x = lerp(f.x + d * 30, o.x, t), y = lerp(f.y + 100, o.y + 70, t) - (i - 1) * 12; out.push(box(x, y, 14, 9)); } } // (the three shards, where Shard Barrage draws them)
   if (mv.orbitRunes) for (let i = 0; i < 4; i++) { const an = f.mf * 0.4 + i * Math.PI / 2, r = 40 + f.mf * 3; out.push(box(f.x + Math.cos(an) * r, f.y + 90 - Math.sin(an) * r * 0.5, 14, 14)); } // (Orbit Burst's four runes, as drawn)
   if (LY_BOX !== 1) for (const b of out) { // 1.7.14 (owner: every Lyra hit box 60% smaller, range kept): the far edge stays where it was (owner: keep the farthest hit), the box shrinks toward her; ground boxes keep their floor, the others shrink around their middle
@@ -59,7 +59,7 @@ function lyraParts(f, mv, o) {
   return out.length ? out : null;
 }
 const lyWallX = x => Math.max(WALL_L, Math.min(WALL_R, x)); // (1.7.14, owner: Lyra's magic never goes past the stage wall)
-const LY_BOX = 0.52; // Lyra's hit boxes are 40% of the drawn size (60% smaller); the circles are still drawn full size
+const LY_BOX = 0.6; // Lyra's hit boxes are 60% of the drawn size (1.8.4, owner: bigger; was 0.52); the circles are drawn full size
 // Aldric's greatsword: the angle it's held at — along his forearm, raised at the wrist (or whirling). drawGreatsword and the hitbox both read this.
 function swordDir(J, wrist, spinAngle) {
   if (spinAngle != null) return [Math.cos(spinAngle), Math.sin(spinAngle)];
@@ -520,8 +520,8 @@ function applyHit(a, d, h, side, hb, hu) {
   const kDash = d.key === 'kappa' && d.state === 'dash' && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit; // the kappa's dash has armor: hits land, but don't stop him
   const strong = !!(h.heavy || h.tech || h.launch || h.kd || (h.str || 0) >= 1); // (a heavy blow, a technique, a launcher, a knockdown)
   const supArmor = d.state === 'attack' && d.move && d.move.supArmor && d.mf <= d.move.startup && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit && !strong && Math.abs(a.x - d.x) < 220; // Tetsu's and Kuro's supers, before they come out: light hits from up close don't stop it (strong ones and anything from further away do)
-  if (supArmor || kDash || (d.state === 'attack' && d.move && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit && hasArmor(d) && !((d.key === 'brawler' || d.key === 'gunman') && strong && !(d.key === 'brawler' && d.kAwake > 0) && !(typeof aaArmor === 'function' && aaArmor(d))) && (d.pre > 0 || d.move.startup >= 900 || d.mf <= d.move.startup + (d.move.active || 0) + Math.max(d.key === 'brawler' && d.kAwake > 0 ? 10 : 0, typeof ARMOR_TAIL === 'number' ? ARMOR_TAIL : 0)))) { // (Tetsu powered up: strong blows don't stop him either, the armor lasts 10 frames into the recovery, and it takes only 60% of what lands)
-    const dmg = Math.max(1, Math.round(h.dmg * cmdMul(a, h) * (supArmor ? 1 : d.key === 'brawler' && d.kAwake > 0 ? 0.6 : 0.85))); // (the super's armor takes them in full: one that would finish him still does)
+  if (supArmor || kDash || (d.state === 'attack' && d.move && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit && hasArmor(d) && !((d.key === 'brawler' ? (d.armorHits || 0) >= 1 && !d.move.kTackle : d.key === 'gunman' && strong) && !(typeof aaArmor === 'function' && aaArmor(d))) /* (1.8.4: Tetsu's armor soaks ONE hit, whatever its weight; the second one stops him) */ && (d.pre > 0 || d.move.startup >= 900 || d.mf <= d.move.startup + (d.move.active || 0) + Math.max(d.key === 'brawler' && d.kAwake > 0 ? 10 : 0, typeof ARMOR_TAIL === 'number' ? ARMOR_TAIL : 0)))) { // (Tetsu powered up: strong blows don't stop him either, the armor lasts 10 frames into the recovery; 1.8.4: one hit per attack, 85% damage like everyone's armor)
+    const dmg = Math.max(1, Math.round(h.dmg * cmdMul(a, h) * (supArmor ? 1 : 0.85))); // (the super's armor takes them in full: one that would finish him still does)
     const acost = supArmor || kDash || typeof armorCost !== 'function' ? 0 : armorCost(d, h); // (armor costs guard meter, more for a harder blow; with the meter short or empty the armor is gone and the hit lands)
     if (d.hp - dmg > 0 && (!acost || (d.guardOutT <= 0 && d.guard >= acost))) {
       if (acost) { d.guard -= acost; d.guardIdle = 0; d.armorHits = (d.armorHits || 0) + 1; }
