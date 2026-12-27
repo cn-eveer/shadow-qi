@@ -50,7 +50,7 @@ for (const key of ['ninja', 'brawler', 'staff', 'psychic']) specGrabAdd(key);
 // Tetsu's → → + I: ↓ pressed at any time before it hits cancels it — he stops where he is, nothing strikes, and he is back in neutral a moment later
 { const base = update; update = function (f, o, inp) {
   const mv = f && f.key === 'brawler' && isSpec(f) && f.state === 'attack' && f.move && f.move.id === 'tDrivePalm' && f.move.kHits && f.move;
-  if (mv && !mv.kFeint && inp && inp.down && f.mf >= 1 && f.mf <= mv.startup + (mv.active || 0) && !f.hitConnected) {
+  if (mv && !mv.kFeint && !(mv.abOn && AB_ON) /* (the armor break has no cancel) */ && inp && inp.down && f.mf >= 1 && f.mf <= mv.startup + (mv.active || 0) && !f.hitConnected) {
     mv.kFeint = true; mv.kFeintMf = f.mf; mv.kFeintX = f.x; mv.startup = Math.min(mv.startup, f.mf + 8); mv.active = 0; mv.recovery = 4; mv.hitbox = null; mv.kArm = null; mv.armor = null; sfx('draw');
     mv.poseFn = (f2, mf) => lerpPose(POSES.crouch, POSES.idle, ease(clamp((mf - mv.kFeintMf) / 8, 0, 1))); }
   const r = base.apply(this, arguments); if (mv && mv.kFeint) { mv.hitbox = null; f.x = mv.kFeintX; f.vx = 0; } return r; }; }

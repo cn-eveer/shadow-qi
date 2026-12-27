@@ -8,7 +8,7 @@ const SC_CANCEL_GUARD_MAX = 60, SC_CANCEL_ARMOR_MIN = 24; // (1.7.14 owner: the 
 const SC_CANCEL = { shoulder: { min: 1 }, tDrivePalm: { min: 20 } }; // (→ → + K Shoulder Charge and → → + I Qi Drive Palm; min = the shortest guard that follows)
 { const base = runMove; runMove = function (f, o, inp) {
   const mv = f && f.state === 'attack' && f.move;
-  if (mv && f.key === 'brawler' && inp && SC_CANCEL[mv.id]) {
+  if (mv && f.key === 'brawler' && inp && SC_CANCEL[mv.id] && !(mv.abOn && AB_ON)) {
     if (!inp.down || inp.downTap) mv.scReady = true; // (a ↓ that was already held when the move began is not a cancel)
     // any frame from the 2nd on — before the blow, in its active frames, and after it hit or was guarded (the whole recovery)
     if (mv.scReady && (inp.down || inp.downTap) && f.mf >= 2) {

@@ -1,21 +1,24 @@
 'use strict';
-/* ================= one ARMOR BREAK special for every fighter but Kagura and Jesse, and anti-airs that always win against a jump attack (1.8.4) =================
+/* ================= one ARMOR BREAK special for every fighter but Kagura, and anti-airs that always win against a jump attack (1.8.4) =================
    Owner: 'let's create existing specials to be attacks with a higher start frame (for armor break), however heavy minus on guard and heavy recovery, when on hit still. Except Kagura',
    'make sure anti air attacks are properly working'.
    (1) AB: the special goes straight through armor (also the Guard Dash's) and hits as if there were none; the armor shatters. It starts AB_SU frames later, recovers AB_REC frames
        later when it misses or is guarded and leaves AB_BLK on guard. On a HIT it is what it was (damage, recovery), but as an opener it never lifts or bounces.
        A follow-up into a combo (the opponent already reeling) keeps its old frames: the combos do not change. Tetsu's INVINCIBLE start-up is not armor and still wins.
        [extra start-up, extra recovery, guard minus]; the picks and the numbers are tuning: change them here.
-   Owner's rules for a pick: an EXISTING special used as it is (never a low turned into a body blow), not a low, no label before (armor, anti-air, invincible, cancel), not a projectile, never the start of a juggle.
-   Kuro, Mei and Kappa have no such special and Jesse only shoots: they have none. Lyra's, Aldric's, Hohen's and Uru's lift / bounce is a plain knock-down as an opener. An armor break never has armor, not even powered up.
+   Owner's rules for a pick: an EXISTING special on its own command, ONE hit, not a low, never the start of a juggle, preferably a body blow, no projectile (Jesse, who only shoots, excepted: her Fan the Hammer).
+   Where the pick had armor, invincible frames or a cancel (Kuro, Tetsu, Mei, Kappa, Mirai) it gave them up: an armor break never has armor, not even powered up, costs no guard meter and cannot be cancelled.
+   Lyra's, Aldric's, Hohen's and Uru's lift / bounce is a plain knock-down as an opener. Kuro's follow-ups out of the Ox kick need a HIT.
    (2) An anti-air (aaBlow) also goes through the armor of someone who attacks from the air, and Jesse's Sky Shot is aimed at a jumper in reach instead of passing under them.
    AB_ON = false to measure without it. */
 let AB_ON = true;
 const AB = {
-  brawler: { 'Meteor Fist': [9, 12, -28] }, psychic: { 'Psychic Lift': [10, 14, -28] }, paladin: { 'Judgement Thrust': [10, 12, -28] }, salary: { 'Rush Hour Kick': [10, 12, -28] },
-  alchemist: { 'Order: Collapse': [8, 14, -28] }, mirai: { 'Gatling Nail': [9, 12, null] }, tamer: { 'Garu: Wall Pounce': [10, 12, -28] }, miles: { 'Straight Line': [16, 14, -28] } };
+  ninja: { 'Ox Stampede Kick': [10, 12, -28] }, brawler: { 'Qi Drive Palm': [9, 12, -28] }, staff: { 'Long Staff Lunge': [10, 12, null] }, psychic: { 'Psychic Lift': [10, 14, -28] },
+  paladin: { 'Judgement Thrust': [10, 12, -28] }, kappa: { 'Claw Frenzy': [9, 12, -28] }, gunman: { 'Fan the Hammer': [10, 12, -28] }, salary: { 'Rush Hour Kick': [10, 12, -28] },
+  alchemist: { 'Order: Collapse': [8, 14, -28] }, mirai: { 'Jet Knuckle': [8, 12, null] }, tamer: { 'Garu: Wall Pounce': [10, 12, -28] }, miles: { 'Straight Line': [16, 14, -28] } };
 const AB_MILES_HIT = 4; // (Straight Line gave +8: Cutting Line, 8 frames, linked out of it and lifted)
 const abRow = (key, mv) => { if (!AB_ON || !mv || !AB[key]) return null; const l = mv.abL || mv.label; return AB[key][l] || null; };
+{ const base = armorProbe; armorProbe = function (f) { return abRow(f && f.key, f && f.move) ? false : base.apply(this, arguments); }; } // (no armor, so no guard meter to start it)
 const abBreaks = (a, h) => !!a && !!AB[a.key] && (!!(h && h.proj && AB[a.key][h.label]) || !!(a.state === 'attack' && a.move && a.move.abOn)); // (Lyra's falling fist may land when her own move is over)
 const abReel = o => !!o && (o.juggle || ['hitstun', 'knock', 'stunned', 'slashed', 'down', 'gbreak'].includes(o.state));
 { const base = startMove; startMove = function (f, mv) { if (f) { f.abLift = false; if (f.golem && f.key === 'alchemist' && mv && !mv.hwKind) f.golem.abShut = false; }
