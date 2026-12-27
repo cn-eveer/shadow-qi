@@ -660,19 +660,29 @@ function taStartMode(f, kind) { f.taMode = kind; f.taModeT = TA_MODE.t; f.ch = t
 // Only one spirit at a time: calling the other one replaces it. After a possession ends (and a few seconds after each call) he must wait TA_MODE.cd frames to call again.
 // A possession during a combo starts the lift and bounce count again (see taStartMode below): his limit is one lift and one bounce for each form.
 TA_MODE.cd = 0; // (owner: no cooldowns)
+const TA_CALLS = 2;
 function taCallMove(id) { const angel = id === 'taAngelCall', kind = angel ? 'angel' : 'devil';
   return { id, label: angel ? 'Angel Possession' : 'Devil Possession', startup: 3, active: 1, recovery: 3, wind: angel ? 'saPray' : 'sdIdle', pose: 'sArch', aura: true, selfMove: true, noGuardLag: true, framesDone: true, antiDone: true, fmDone: true, taCall: true, hitbox: null, dmg: 0,
-    onFrame(f, o, mf) { f.vx = 0; if (mf === 2) { if (f.taMode === kind) popText(f.x, GROUND - f.y - 200, L('ALREADY POSSESSED', 'すでに憑依中'), '200,200,210');
+    onFrame(f, o, mf) { f.vx = 0; if (mf === 1) { f.taFree = true; if (f.taMode === kind) popText(f.x, GROUND - f.y - 200, L('ALREADY POSSESSED', 'すでに憑依中'), '200,200,210');
         else if (f.taCD > 0 && !(f.taMode && o && o.hp > 0 && ['hitstun', 'knock', 'stunned', 'blockstun'].includes(o.state) && (o.combo || 0) >= 1)) popText(f.x, GROUND - f.y - 200, L('COOLDOWN', 'クールダウン中'), '200,200,210');
         else { startPossession(f, kind); f.taCD = Math.max(f.taCD || 0, TA_MODE.cd); } } } }; }
 { const base = specialMove; specialMove = function (id) { if (id === 'taAngelCall' || id === 'taDevilCall') return taCallMove(id); return base.apply(this, arguments); }; }
+// 1.8.4 (owner: 'no lag after possession'): the call is over the moment the spirit is in him (it held him 12 frames and lost a button pressed in the first ones)
+{ const base = update; update = function (f, o, inp) {
+  if (f && f.key === 'salary') { // (a button pressed during the call comes out as soon as he is free)
+    if (f.state === 'attack' && f.move && f.move.taCall) { if (inp && inp.btn) f.taNext = { ...inp }; }
+    else if (f.taNext) { if (f.state === 'stand' && !(inp && inp.btn)) arguments[2] = inp = { ...inp, ...f.taNext, h: inp ? inp.h : 0 }; f.taNext = null; } }
+  const r = base.apply(this, arguments);
+  if (f && f.taFree) { f.taFree = false; if (f.state === 'attack' && f.move && f.move.taCall) { f.move = null; f.pre = 0; f.atkCD = 0; f.recBuf = null; setState(f, 'stand');
+    const q = other(f); if (q && q.state === 'blockstun') q.stun = Math.min(q.stun, q.st + 1); else if (q && q.state === 'hitstun') q.stun = Math.max(q.st + 1, q.stun - 10); } } // (called out of a guarded blow: both are free at the same time, or he could press on for ever; out of one that hit: the advantage it always had)
+  return r; }; }
 { const base = taStartMode; taStartMode = function (f, kind) { const r = base.apply(this, arguments), o = other(f);
-    if (o && o !== f && o.hp > 0 && ['hitstun', 'knock', 'stunned', 'down', 'blockstun'].includes(o.state) && (o.combo || 0) >= 1) { // a change of form in the combo: the lift and bounce count starts again
+    if (o && o !== f && o.hp > 0 && ['hitstun', 'knock', 'stunned', 'down', 'blockstun'].includes(o.state) && (o.combo || 0) >= 1 && (o.taCalls = (o.taCalls || 0) + 1) <= TA_CALLS) { // a change of form in the combo: the lift and bounce count starts again (1.8.4: twice in one combo at most, or it never ended)
       o.rises = ''; o.ups = 0; o.bounces = 0; o.extendBonus = 0; o.jugSpent = false; o.airT = 0; o.loopGuard = 0; o.mBounced = false; o.relaunched = false; o.relaunchN = 0; o.kRelaunch = false; o.jug = 0; o.jugMoves = 0; o.kAllowUp = false; o.kRose = false; o.liftT = globalT;
       if (o.state === 'knock') o.juggle = true; popText(o.x, GROUND - o.y - 215, L('COUNT RESET!', '上限リセット！'), '255,235,170'); }
     return r; }; }
 // Tanaka's combos allow one lift and one bounce at a time (liftMax / bounceMax in state.js); rAll keeps the whole combo's lifts and bounces for the sample check
-{ const base = applyHit; applyHit = function (a, d) { if (a && d && a !== d && a.key === 'salary' && isSpec(a)) d.taCapOn = true; return base.apply(this, arguments); }; }
+{ const base = applyHit; applyHit = function (a, d) { if (a && d && a !== d && a.key === 'salary' && isSpec(a)) { d.taCapOn = true; if (['stand', 'walk', 'crouch', 'guard', 'jump', 'dash', 'attack', 'blockstun'].includes(d.state)) d.taCalls = 0; } return base.apply(this, arguments); }; }
 { const base = registerRise; registerRise = function (d, kind) { const n0 = (d.rises || '').length, r = base.apply(this, arguments); if (!r && (d.rises || '').length > n0) d.rAll = (d.rAll || '') + kind; return r; }; }
 { const base = update; update = function (f, o, inp) {
   if (f && f.key === 'salary' && isSpec(f)) {
