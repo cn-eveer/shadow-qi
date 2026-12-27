@@ -48,7 +48,7 @@ function orGesture(f) { // the pose for this frame of an order, or null when he 
 let orDrawing = null;
 { const base = drawFighter; drawFighter = function (f) { orDrawing = f; const hu = f && f.hipUp, p = f && orGesture(f); if (p && typeof hipFor === 'function') f.hipUp = hipFor(p);
   try { return base.apply(this, arguments); } finally { orDrawing = null; if (p) f.hipUp = hu; } }; }
-{ const base = drawBody; drawBody = function (key, pose) { const p = orDrawing && key === 'alchemist' && orGesture(orDrawing); if (p) arguments[1] = { ...pose, ...p }; return base.apply(this, arguments); }; }
+{ const base = drawBody; drawBody = function (key, pose) { const p = orDrawing && !RD_TOP && key === 'alchemist' && orGesture(orDrawing); if (p) arguments[1] = { ...pose, ...p }; return base.apply(this, arguments); }; }
 
 /* ---- the three stone shapes. b = the hit boxes of this frame (the picture must fill them), tip last. ---- */
 const orGlowLine = (pts, w, col) => { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.restore(); };

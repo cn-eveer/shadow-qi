@@ -566,6 +566,7 @@ function drawSalary(J, C, o) {
     if (pos !== 'devil' && pos !== 'double' && o.hideMini !== 'devil' && o.hideMini !== 'both') { ctx.save(); ctx.translate(J.sh[0] - n[0] * 24 - td[0] * 10, J.sh[1] - n[1] * 24 - td[1] * 10); ctx.scale(1, -1); drawMini('devil', 0, 0, 1.15, 1); ctx.restore(); }
   }
 }
+var RD_TOP = false; // (js/tells.js: the start-up shape is being drawn, Hohen's gesture layers stay out of it)
 function drawBody(key, pose, x, yS, facing, hipUp, o = {}) {
   const ch = CHARS[key], s = o.scale || ch.scale, J = solve(pose); // (o.scale: a form that changes his size — Tanaka's double possession)
   const C = o.flash ? FLASH : (o.tint || (o.hue && huePal(ch, o.hue)) || (o.alt && ch.altColors) || ch.colors);
