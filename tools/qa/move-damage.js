@@ -4,7 +4,7 @@ const idle={h:0,down:false,up:false,btn:null,sup:false,ff:false,bb:false,charge:
 const B={U:'lp',I:'hp',J:'lk',K:'hk'};
 const tok=c=>{const m=c.match(/^(ff|bb|bf|d)?([UIJKOG])$/);if(!m)return null;const p=m[1]||'',i={...idle};if(m[2]==='O'){i.btn='hp';i.sup=true;}else if(m[2]==='G'){i.btn='hp';i.grab=true;}else i.btn=B[m[2]];if(p==='ff')i.ff=true;if(p==='bb')i.bb=true;if(p==='bf')i.bf=true;if(p==='d')i.down=true;return i;};
 const k=window.MD_ONLY||'ninja',foe=k==='brawler'?'kagu':'brawler',codes=[];
-for(const tr of document.querySelectorAll('article.card[data-lang="en"][data-tab="'+k+'"] .scroll:not(.combo) tbody tr:not(.sec)')){if(tr.children.length<2)continue;const c=window.mdCode(tr.children[tr.children.length-1].textContent.trim());if(c&&!codes.includes(c))codes.push(c);}
+for(const tr of document.querySelectorAll('article.card[data-lang="en"][data-tab="'+k+'"] .scroll:not(.combo) tbody tr:not(.sec)')){if(tr.children.length<2)continue;const c=window.mdRow(tr);if(c&&!codes.includes(c))codes.push(c);}
 game.p1Char=k;game.p2Char=foe;startMatch(true,false,false);trainingUpkeep=function(){};for(let q=0;q<45;q++)fightTick();
 const RE=['hitstun','knock','down','getup','blockstun','stunned','caught','gbreak'];
 function run(code,gap,mode,press){resetPositions();const[a,o]=fighters;for(let q=0;q<4;q++)fightTick();a.x=560;o.x=560+gap;a.hp=o.hp=1000;a.guard=o.guard=100;a.guardOutT=o.guardOutT=0;a.meter=300;o.meter=0;a.facing=1;o.facing=-1;projs.length=0;

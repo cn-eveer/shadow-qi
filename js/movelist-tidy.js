@@ -53,7 +53,7 @@
   const OWN = { brawler: { inv: [' Tetsu’s charges are like this only while they start up; shots still hurt him.', 'テツの突進は発生中だけこれ。射撃は当たる。'] },
     mirai: { inv: [' Mirai’s air attacks are like this. Anti-air and armored moves still catch her.', 'ミライの空中攻撃もこれ。対空技とアーマー技は当たる。'] } };
   const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', 'アーマー破り'] };
-  const BRK = { ninja: 'bbK', brawler: 'ffU', staff: 'ffK', psychic: 'ffI', paladin: 'ffK', kappa: 'ffK', gunman: 'bbU', salary: 'ffI', alchemist: 'bbU', mirai: 'bbI', tamer: 'ffI', miles: 'ffK' }; // (js/armor-break.js)
+  const BRK = { ninja: 'bbI', brawler: 'ffU', staff: 'ffK', psychic: 'ffI', paladin: 'ffK', kappa: 'ffI', gunman: 'bbU', salary: 'ffI', alchemist: 'bbU', mirai: 'bbI', tamer: 'ffI', miles: 'ffK' }; // (js/armor-break.js)
   const DM = [['Hit / counter', 'Guarded', 'Guard meter', 'Their MP: hit / guard'], ['命中・<wbr>カウンター', 'ガード時', 'ガード<wbr>ゲージ', '相手のMP<br>命中/ガード']];
   const norm = x => x.replace(/(Punch ?\+ ?Kick|パンチ ?[+＋] ?キック|P ?[+＋] ?K(?![a-z]))/g, 'O').replace(/O ?\/ ?O\b/g, 'O').trim();
   const AIR = /\(in air\)|\(air\)|（空中）|（?空中）?で?\s*[：:]?|in the air\s*[:：]?|in air\s*[:：]?|^air\s/i;
@@ -63,6 +63,7 @@
     if (/^[UIJK]( [UIJK])+$/.test(x)) x = x.length === 3 && !/^(.) \1$/.test(x) ? '' : x.split(' ').join(', ');
     const r = x.split(/\s*,\s*/).map(y => { const m = y.match(/^(→ → \+ |← ← \+ |← → \+ |↓ \+ )?([UIJKO])$/); if (!m) return null; const d = m[1] || ''; return (d[0] === '↓' ? 'd' : d.startsWith('→') ? 'ff' : d.startsWith('← ←') ? 'bb' : d.startsWith('← →') ? 'bf' : '') + m[2]; });
     return r.every(Boolean) && r.length < 9 ? (air ? 'air:' : '') + r.join(',') : null; };
+  const mdRow = window.mdRow = tr => { const c = mdCode(tr.lastElementChild.textContent.trim()); return c && !c.startsWith('air:') && [...tr.children[0].querySelectorAll('small')].some(s => /^(In the air|空中で)/.test(s.textContent.trim())) ? 'air:' + c : c; }; // (Lyra's air rows say it in the text, not in the command)
   const clsOf = t => /頭|head/i.test(t) ? 'h' : /胴|body/i.test(t) ? 'b' : /中段|^Mid/i.test(t) ? 'm' : /下段|^Low/i.test(t) ? 'l' : /上段|^High/i.test(t) ? 'H' : '';
   // short intros, the same shape for all 13 (owner: the long ones were hard to read): look / how to play / special rule, one line each, in three colours
   const INTRO = {
@@ -102,7 +103,7 @@
       if (chip) chip.remove();
       if (c) { used.add(c); const hits = said.split('·')[1]; lab.insertAdjacentHTML('beforeend', `<span class="ht ht-${c}">${HEAD[c][li]}</span>` + (hits ? `<span>${hits.trim()}</span>` : '')); }
       for (const g of td.querySelectorAll('.tg')) { const k = Object.keys(TAG).find(n => g.classList.contains(n)); if (k) used.add(k); lab.appendChild(g); }
-      const ck = mdCode(cmd), again = !ck || first.has(ck); if (ck) first.add(ck);
+      const ck = mdRow(tr), again = !ck || first.has(ck); if (ck) first.add(ck);
       if (!again && BRK[key] === ck) { used.add('brk'); lab.insertAdjacentHTML('beforeend', `<span class="tg brk">${BADGE.brk[li]}</span>`); }
       tr.insertBefore(lab, tr.children[1]); tr.classList.add('cols');
       const D = dmg && !again && !tr.classList.contains('sub') && dmg[ck]; // (a follow-up that shares its button with a normal has no numbers of its own here)
