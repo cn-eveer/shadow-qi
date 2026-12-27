@@ -3,7 +3,7 @@
 // Lv3 Grand Opus (opusFrame in alchemist.js): the circle stays where the opponent stood; walk, dash or jump out of it.
 // (In a combo, on someone already reeling, both still reach them.) The armour's cannons are unchanged.
 const HO_ON = true;
-const HO = { su: 30, comboSu: 16, v: 9, range: 620, r: 46, grindV: 4, gap: 8, grinds: 3, rec: 30,
+const HO = { su: 30, comboSu: 16, v: 9, range: 440, r: 46, grindV: 4, gap: 8, grinds: 3, rec: 30,
   grind: { dmg: 24, stun: 24, bstun: 16, gdrain: 8, hitstop: 4 }, burst: { dmg: 70, stun: 30, bstun: 14, gdrain: 22, hitstop: 14, kd: true, kdVx: 8, kdVy: 13 } };
 const hoReeling = o => !!o && ['hitstun', 'knock', 'stunned', 'down', 'getup', 'slashed', 'gbreak'].includes(o.state);
 function hoRoll(f, o, mf) {

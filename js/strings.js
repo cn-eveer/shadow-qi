@@ -644,7 +644,7 @@ function projBox(p) {
   }
   if (p.type === 'beam') {
     const f = p.owner, ox = f.x + f.facing * 50 * f.ch.scale;
-    return f.facing > 0 ? { x0: ox, x1: W + 60, y0: 0, y1: 250 } : { x0: -60, x1: ox, y0: 0, y1: 250 }; // (the Great Qi Cannon fills the screen: it can't be jumped, only guarded)
+    return f.facing > 0 ? { x0: ox, x1: f.x + RL_SUPER - 20, y0: 0, y1: 250 } : { x0: f.x - RL_SUPER + 20, x1: ox, y0: 0, y1: 250 }; // (the Great Qi Cannon fills its lane, up to RL_SUPER: it can't be jumped, only guarded)
   }
   if (p.type === 'clone') { const t = other(p.owner), up = p.superHit && !p.fall && t && caughtIn(t) ? Math.max(0, t.y + 60 - p.h1) : 0; return { x0: p.x - p.w, x1: p.x + p.w, y0: p.h0 + (p.yOff || 0), y1: p.h1 + (p.yOff || 0) + up }; } // (in a combo, the super's clones leap up to catch someone already juggled)
   if (p.type === 'decoy' || p.type === 'guardShadow') return { x0: p.x - 25, x1: p.x + 25, y0: 0, y1: 135 };
@@ -771,13 +771,13 @@ function pjDraw(p) {
   ctx.restore();
 }
 // no shot travels further than this from where it was thrown (supers, and the shield that comes back, aside): it fades out
-const PROJ_RANGE = Math.round((WALL_R - WALL_L) / 2) /* (half the stage: no shot flies further, except at someone caught in a juggle) */, PROJ_FREE = new Set(['beam', 'aegis', 'staffBoom', 'decoy', 'guardShadow', 'trap']);
+const PROJ_RANGE = Math.round((WALL_R - WALL_L) / 2) /* (half the stage: no shot flies further; RL_JUG at someone caught in a juggle) */, PROJ_FREE = new Set(['beam', 'aegis', 'staffBoom', 'decoy', 'guardShadow', 'trap']);
 function updateProjs() {
   for (const p of projs) {
     FX_OWNER = p.owner; // (sparks from a projectile are its owner's)
     if (p.dead) continue;
     p.t = (p.t || 0) + 1;
-    if (p.vx && !p.sup && !p.boomerang && p.x0 != null && !PROJ_FREE.has(p.type) && Math.abs(p.x - p.x0) > PROJ_RANGE && !(other(p.owner) && other(p.owner).state === 'knock' && other(p.owner).juggle)) {
+    if (p.vx && !p.sup && !p.boomerang && p.x0 != null && !PROJ_FREE.has(p.type) && Math.abs(p.x - p.x0) > (other(p.owner) && other(p.owner).state === 'knock' && other(p.owner).juggle ? RL_JUG : PROJ_RANGE)) {
       p.dead = true; for (let i = 0; i < 5; i++) parts.push({ type: 'aura', x: p.x, y: GROUND - p.y, vx: rnd(-1, 1), vy: rnd(-1, 1), life: 12, max: 12, r: 3, col: '220,220,235' }); continue; }
     if (PJ.has(p.type)) { pjUpdate(p); continue; }
     if (p.type === 'beam') {
@@ -837,7 +837,7 @@ function updateProjs() {
     if (p.type === 'crush') { // Crushing Fist: hangs above, then slams down
       p.life--;
       if (p.t > p.hold && !p.juggle) { p.vy = Math.max(p.vy - 3, -20); p.y += p.vy; } // on the ground: the giant fist drops straight down, as it always did
-      if (p.t > p.hold && p.juggle) { p.vy = Math.max(p.vy - 3.5, -24); p.y += p.vy; p.tx = tgt0(p).x; p.vx = (p.tx - p.x) * 0.3; p.x += p.vx; // in a combo: a meteor streaking in at an angle, homing on them
+      if (p.t > p.hold && p.juggle) { p.vy = Math.max(p.vy - 3.5, -24); p.y += p.vy; p.tx = rlX(p.owner, tgt0(p), RL_SUPER); p.vx = (p.tx - p.x) * 0.3; p.x += p.vx; // in a combo: a meteor streaking in at an angle, homing on them
         p.trail.push([p.x, p.y]); if (p.trail.length > 8) p.trail.shift();
         if (p.t % 2 === 0) parts.push({ type: 'spark', x: p.x, y: GROUND - p.y, vx: -p.vx * 0.3 + rnd(-1, 1), vy: rnd(-1, 2), life: 12, max: 12, col: R() < 0.5 ? '255,170,90' : '255,200,245' }); }
       if (p.y <= 20) { p.dead = true; dustAt(p.x, true); cracks(p.x); game.shake = Math.max(game.shake, 5); sfx('land'); continue; }

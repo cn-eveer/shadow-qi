@@ -4,7 +4,7 @@
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card salary" data-tab="salary" data-lang="en">
       <h2>TANAKA<span>Salaryman</span></h2>
-      <p class="blurb">An ordinary office worker in a suit and tie, briefcase in hand, with a tiny angel and a tiny devil riding on his shoulders. He fights with what an office has: business cards, a necktie, the briefcase, a stapler, a sheet of paper that cuts like a blade, the morning train. His signature is the Devil Possession: the Rush Hour Express thunders through the whole stage.</p>
+      <p class="blurb">An ordinary office worker in a suit and tie, briefcase in hand, with a tiny angel and a tiny devil riding on his shoulders. He fights with what an office has: business cards, a necktie, the briefcase, a stapler, a sheet of paper that cuts like a blade, the morning train. His signature is the Devil Possession: the Rush Hour Express thunders through.</p>
       <p class="note"><b>Armor (v1.7.14).</b> Paper Cut Dash has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 10 guard meter, and it cannot be used with the guard meter empty or below 10. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every blow's hit box is his fist, foot, briefcase or palms in the pose it is struck in; each move has its own pose and footwork (scurrying in behind a business card, a plain step, a lunge, a plant) and its own paper, dust or spark on the strike.</p>
       <p class="note"><b>Auto guard.</b> Standing still, he guards by himself (except throws). The moment he moves or attacks he can be hit like anyone else.</p>
@@ -42,7 +42,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Drops the briefcase, rushes in, seizes and throws: 200 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Paperwork Avalanche (2 bars)<small>A stack of paper heaved into the air, five flurries of cuts, then the desk comes down. 280 damage (the last counts double); 0.45× inside a combo (about 128). Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
-          <tr class="super"><td>Lv3: Devil Possession: Rush Hour Express (3 bars)<small>The devil takes him, the platform shakes, and the Rush Hour Express thunders through the whole stage, carriage after carriage: eight hits, then the last one. About 395 damage (the last counts double); about 180 inside a combo. Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3: Devil Possession: Rush Hour Express (3 bars)<small>The devil takes him, the platform shakes, and the Rush Hour Express thunders through (about two thirds of the stage), carriage after carriage: eight hits, then the last one. About 395 damage (the last counts double); about 180 inside a combo. Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <h3>Strings</h3>
@@ -71,7 +71,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     </article>
     <article class="card salary" data-tab="salary" data-lang="ja" hidden>
       <h2>田中<span>サラリーマン</span></h2>
-      <p class="blurb">スーツにネクタイ、カバンを提げた平凡な会社員。両肩には小さな天使と小さな悪魔。オフィスにあるもので戦う：名刺、ネクタイ、カバン、ホッチキス、刃のように切れる紙、そして朝の電車。必殺技は悪魔憑依：ラッシュアワー急行が画面全体を駆け抜ける。</p>
+      <p class="blurb">スーツにネクタイ、カバンを提げた平凡な会社員。両肩には小さな天使と小さな悪魔。オフィスにあるもので戦う：名刺、ネクタイ、カバン、ホッチキス、刃のように切れる紙、そして朝の電車。必殺技は悪魔憑依：ラッシュアワー急行が駆け抜ける。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを10消費し、ガードゲージが空（10未満）のときは出せない。Paper Cut Dashは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。すべての攻撃の当たり判定は、その技のポーズでの拳・足・カバン・手のひら。技ごとに専用のポーズと足運び（名刺を差し出してちょこちょこ踏み込む、ふつうの一歩、突っ込み、踏みしめ）と、命中時の紙・砂ぼこり・火花がある。</p>
       <p class="note"><b>オートガード。</b> 静かに立っているときは自動でガードする（投げ以外）。動いたり攻撃した瞬間は普通に当たる。</p>
@@ -109,7 +109,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。最初の1フレームから技の終わりまでアーマー（1発耐える・無敵ではない）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。カバンを放り出して駆け寄り、掴んで投げる：200ダメージ・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2超必殺技：書類雪崩（2ゲージ）<small>書類の山を放り上げ、五連の紙の刃、最後に机を叩きつける。280ダメージ（最後は2倍）、コンボ中は0.45倍（約128）。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
-          <tr class="super"><td>Lv3超必殺技：悪魔憑依・ラッシュアワー急行（3ゲージ）<small>悪魔が乗り移り、ホームが揺れ、満員の急行が画面全体を駆け抜ける：8両、そして最後の一撃。約395ダメージ（最後は2倍）、コンボ中は約180。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3超必殺技：悪魔憑依・ラッシュアワー急行（3ゲージ）<small>悪魔が乗り移り、ホームが揺れ、満員の急行が駆け抜ける（ステージの約3分の2まで）：8両、そして最後の一撃。約395ダメージ（最後は2倍）、コンボ中は約180。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <h3>連続技</h3>

@@ -19,8 +19,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>Rune Seal (obstacle)<small>A fast set-up: a standing rune seal forms on the floor close in front of her (about 130px) and lasts about 5 seconds. Someone on the floor cannot walk or dash through it, and a dashing technique without armor stops at its edge. When they reach it, crystals burst up under them: 60 damage, launches, cannot be guarded, and the seal is spent. A jump goes over it. Only one seal can stand at a time: setting one removes the other. It ends if she is hit.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Far Rune Seal (obstacle)<small>The same rune seal, set at a fixed spot in front of her (about 260px, where K lands, whatever the gap), just as fast. Only one seal can stand at a time: setting one removes the other. It ends if she is hit. When someone is launched by it, her juggle follow-ups reach them at any distance.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>Crystal Smash (in the air)<small>In the air, the staff is smashed down and one giant crystal slams straight down on them, from any distance: a knockdown for 70 damage.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Shard Smash (in the air)<small>In the air, the staff whirls and swings down, and a cluster of shards falls slowly from high above onto them, from any distance (time to see it and get away): a bounce for 70 damage.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Crystal Smash (in the air)<small>In the air, the staff is smashed down and one giant crystal slams straight down on them, up to half the stage away: a knockdown for 70 damage.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Shard Smash (in the air)<small>In the air, the staff whirls and swings down, and a cluster of shards falls slowly from high above onto them, up to half the stage away (time to see it and get away): a bounce for 70 damage.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Ripple and Glyph Burst<small>U, Ripple: fast, short-range homing, a high. I, Glyph Burst: a far-range homing blast that opens on them, close or far.</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
           <tr><td>Floor Glyph<small>Short-range homing. A fast rune circle on the floor under them; it hits low.</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>Gravity Well<small>Heavy kick, a high. Far-range homing. A gravity glyph crushes down on them at chest height. Launches if it counters or punishes.</small></td><td class="keys"><kbd>K</kbd></td></tr>
@@ -72,8 +72,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>魔紋の封印（障害物）<small>素早く出せる設置技：彼女のすぐ前（約130px）の床に魔紋の封印が立ち、約5秒間残る。地上の相手は歩きもダッシュも、アーマーのない突進技も通り抜けられず、封印の縁で止まる。触れると足元から水晶が突き上がる：ダメージ60・打ち上げ・ガード不能で、封印は消える。ジャンプで飛び越えられる。封印は同時に一つまで：新しく立てると、もう一方は消える。彼女がやられると消える。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>遠隔の魔紋封印（障害物）<small>同じ魔紋の封印を、彼女の前方の決まった位置（Kが当たる場所、約260px。相手との距離に関係なし）に素早く立てる。封印は同時に一つまで：新しく立てると、もう一方は消える。彼女がやられると消える。封印で打ち上げた相手には、どれだけ遠くてもジャグルで追撃できる。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>クリスタルスマッシュ（空中）<small>空中で杖を振り下ろし、巨大な水晶を真下に叩きつける。どの距離でも届き、ダウン、70ダメージ。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>シャードスマッシュ（空中）<small>空中で杖を回して振り下ろし、水晶の欠片の束を高いところからゆっくり落とす。どの距離でも届き、落ちてくる間に見て避けられる。バウンド、70ダメージ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>クリスタルスマッシュ（空中）<small>空中で杖を振り下ろし、巨大な水晶を真下に叩きつける。ステージの半分まで届き、ダウン、70ダメージ。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>シャードスマッシュ（空中）<small>空中で杖を回して振り下ろし、水晶の欠片の束を高いところからゆっくり落とす。ステージの半分まで届き、落ちてくる間に見て避けられる。バウンド、70ダメージ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>波紋と紋章爆発<small>U・波紋：速い上段。近距離で追尾する。I・紋章爆発：近くても遠くても相手の位置に出る、遠距離追尾の爆発。</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
           <tr><td>床の紋<small>近距離で追尾する。相手の足元の床に出る、速い魔法陣。下段。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>重力井戸<small>強キック（上段）。重力の紋を相手の胸の高さに叩きつける。遠距離追尾。カウンターで打ち上げ。</small></td><td class="keys"><kbd>K</kbd></td></tr>

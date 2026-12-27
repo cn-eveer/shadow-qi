@@ -204,7 +204,7 @@ const TA_SHOT = { taCard: { l: 'Business Card', h: 'mid', su: 12, rc: 16, g: 6, 
   const l2 = specSeqDef({ nm: 'Lv2 Super: Paperwork Avalanche', hits: hs }, { go: 'dash', goPose: 'taPaperA', winds: ['taPaperA', 'taPaperB', 'taPaperC', 'taPaperB', 'taPaperC', 'taPaperA'], poses: ['taPaperB', 'taPaperC', 'taPaperB', 'taPaperC', 'taPaperB', 'taDesk'] }, { owner: 'salary', sup: 2, name: 'PAPERWORK AVALANCHE', gap: -1 });
   KSEQ.taPaper = l2; SPEC.salary.ids.add('taPaper'); SPEC.salary.HT['Paper Flurry'] = 'mid'; SPEC.salary.HT['Desk Slam'] = 'mid';
   // Lv3 (3 bars): Devil Possession — the devil takes him (the horns, the tail, the red eyes), the platform shakes and the Rush Hour Express thunders through: eight carriages, then the last: 395 in all (the last counts double)
-  const ps = []; for (let i = 0; i < 8; i++) ps.push(hit('Express Carriage', 'mid', i ? 6 : 34, 3, 0, null, null, [-90, 700, 0, 240], i < 4 ? 40 : 39, {})); ps.push(hit('Express Impact', 'mid', 8, 4, 32, null, 'hit:kd', [-110, 360, 0, 260], 79, {}));
+  const ps = []; for (let i = 0; i < 8; i++) ps.push(hit('Express Carriage', 'mid', i ? 6 : 34, 3, 0, null, null, [-90, 520, 0, 240], i < 4 ? 40 : 39, {})); ps.push(hit('Express Impact', 'mid', 8, 4, 32, null, 'hit:kd', [-110, 360, 0, 260], 79, {}));
   const l3 = specSeqDef({ nm: 'Lv3 Super: Rush Hour Express', hits: ps }, { go: 'none', winds: ['taTrainW'], poses: ['taTrain'] }, { owner: 'salary', sup: 3, name: 'DEVIL POSSESSION: RUSH HOUR EXPRESS', gap: -1 });
   KSEQ.taExpress = l3; SPEC.salary.ids.add('taExpress'); SPEC.salary.HT['Express Carriage'] = 'mid'; SPEC.salary.HT['Express Impact'] = 'mid';
   // the grab (U + I): the same as the others', with his own poses (spec-grab.js)
@@ -293,23 +293,25 @@ function taShotMove(id) { const e = TA_SHOT[id], card = id === 'taCard';
       if (mf === 20) { sfx('ko'); cracks(f2.x + f2.facing * 30); } // (the platform shakes: a horn in the distance)
       if (mf >= 14 && mf < S0) game.shake = Math.max(game.shake, 2 + (mf - 14) * 0.15);
       let k = -1; for (let i = 0; i < H.length; i++) if (mf === H[i].su - 1) k = i;
-      if (k >= 0) { const last = k === H.length - 1; sfx(last ? 'hitH' : 'orb'); game.shake = Math.max(game.shake, last ? 10 : 4); taPaper(o2.x, GROUND - o2.y - 80, last ? 16 : 3); parts.push({ type: 'ering', x: o2.x, y: GROUND - 6, r: 20, vr: last ? 16 : 11, life: last ? 20 : 12, max: last ? 20 : 12, col: '255,200,150' }); } }; }
+      if (k >= 0) { const last = k === H.length - 1; sfx(last ? 'hitH' : 'orb'); game.shake = Math.max(game.shake, last ? 10 : 4); const px = rlX(f2, o2, RL_SUPER); taPaper(px, GROUND - o2.y - 80, last ? 16 : 3); parts.push({ type: 'ering', x: px, y: GROUND - 6, r: 20, vr: last ? 16 : 11, life: last ? 20 : 12, max: last ? 20 : 12, col: '255,200,150' }); } }; }
   return mv; }; }
 function taTrainFX(f, o, mv) { // the Rush Hour Express: a train of full carriages crossing the whole stage, from behind him to past them
   const H = mv.kHits, S0 = H[0].su, last = H[H.length - 1].su + H[H.length - 1].act, d = f.kDir || f.facing, mf = f.mf; if (mf < S0 - 18 || mf > last + 12) return;
   const k = clamp((mf - (S0 - 18)) / (last - (S0 - 18)), 0, 1), fade = mf > last ? Math.max(0, 1 - (mf - last) / 12) : 1, y = GROUND - 8, n = 5, CW = 230, GAP = 12;
   if (mf <= S0 - 18 || mv.trainAt == null) mv.trainAt = o ? o.x : f.x + d * 200;
-  if (mf < S0 && o) mv.trainAt = o.x; // (1.7.23, owner: the blows landed while the train was still off to the side: the engine now REACHES them on the frame of the first blow)
+  if (mf < S0 && o) mv.trainAt = rlX(f, o, RL_SUPER); // (1.7.23, owner: the blows landed while the train was still off to the side: the engine now REACHES them on the frame of the first blow)
   const k0 = clamp((mf - (S0 - 18)) / 18, 0, 1), k1 = clamp((mf - S0) / Math.max(1, last - S0), 0, 1), from = f.x - d * 620, at = mv.trainAt + d * 10;
   const head = mf < S0 ? from + (at - from) * k0 : at + d * k1 * 1000; // (the first carriage's front: it arrives at them, then the whole train runs over them)
-  ctx.save(); ctx.globalAlpha = fade;
+  const end = f.x + d * RL_SUPER; ctx.save(); ctx.globalAlpha = fade; ctx.beginPath(); ctx.rect(d > 0 ? end - 4000 : end, -2000, 4000, 4000); ctx.clip(); // (1.8.4: it runs into a gate of light where its reach ends)
+  if (head * d > end * d - 40) { const g = ctx.createLinearGradient(end - d * 60, 0, end, 0); g.addColorStop(0, 'rgba(255,90,70,0)'); g.addColorStop(1, 'rgba(255,200,150,.9)'); mv.trainGate = g; }
   if (mf < S0) { const a = clamp((mf - (S0 - 18)) / 14, 0, 1); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(f.x - d * 420, y - 90, 10, f.x - d * 420, y - 90, 220); g.addColorStop(0, `rgba(255,240,190,${0.6 * a})`); g.addColorStop(1, 'rgba(255,240,190,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x - d * 420, y - 90, 220, 0, Math.PI * 2); ctx.fill(); ctx.globalCompositeOperation = 'source-over'; } // (a headlamp growing down the tracks)
   for (let i = 0; i < n; i++) { const x1 = head - d * i * (CW + GAP), x0 = x1 - d * CW, xa = Math.min(x0, x1), w = CW;
     ctx.fillStyle = i % 2 ? '#c9ccd3' : '#d8dbe2'; ctx.fillRect(xa, y - 160, w, 150); ctx.fillStyle = '#4a7bb5'; ctx.fillRect(xa, y - 110, w, 14); ctx.fillStyle = '#2b2f3a'; ctx.fillRect(xa, y - 160, w, 10); ctx.fillRect(xa, y - 14, w, 10); // the body, the stripe, the roof and the skirt
     for (let j = 0; j < 5; j++) { const wx = xa + 14 + j * 44; ctx.fillStyle = '#fff3c8'; ctx.fillRect(wx, y - 146, 34, 30); ctx.fillStyle = 'rgba(30,30,40,.75)'; for (let m = 0; m < 3; m++) { ctx.beginPath(); ctx.arc(wx + 7 + m * 10, y - 130 + (m % 2) * 2, 4, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(wx + 3 + m * 10, y - 126 + (m % 2) * 2, 8, 10); } } // windows full of salarymen, packed in
     ctx.fillStyle = '#16181f'; for (const wx of [xa + 28, xa + w - 52]) { ctx.beginPath(); ctx.arc(wx + 12, y - 4, 10, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(wx + 36, y - 4, 10, 0, Math.PI * 2); ctx.fill(); } }
   ctx.globalCompositeOperation = 'lighter'; const lx = head + d * 4, g2 = ctx.createRadialGradient(lx, y - 90, 4, lx, y - 90, 90); g2.addColorStop(0, 'rgba(255,250,210,.9)'); g2.addColorStop(1, 'rgba(255,230,140,0)'); ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(lx, y - 90, 90, 0, Math.PI * 2); ctx.fill();
-  if (mf % 2 === 0) for (let i = 0; i < 2; i++) parts.push({ type: 'spark', x: head - d * rnd(0, 800), y: GROUND - rnd(2, 12), vx: -d * rnd(2, 6), vy: -rnd(1, 4), life: 10, max: 10, col: '255,220,150' }); // sparks off the rails
+  if (mv.trainGate) { ctx.fillStyle = mv.trainGate; ctx.fillRect(Math.min(end - d * 60, end), y - 175, 60, 175); }
+  if (mf % 2 === 0) for (let i = 0; i < 2; i++) parts.push({ type: 'spark', x: (d > 0 ? Math.min(head, end) : Math.max(head, end)) - d * rnd(0, 800), y: GROUND - rnd(2, 12), vx: -d * rnd(2, 6), vy: -rnd(1, 4), life: 10, max: 10, col: '255,220,150' }); // sparks off the rails
   ctx.restore();
 }
 JA_SUPER['PAPERWORK AVALANCHE'] = '書類雪崩'; JA_SUPER['DEVIL POSSESSION: RUSH HOUR EXPRESS'] = '悪魔憑依・ラッシュアワー急行'; JA_SUPER['OVERTIME'] = '残業';

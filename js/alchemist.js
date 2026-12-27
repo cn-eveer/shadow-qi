@@ -150,6 +150,7 @@ function trapUpdate(p) {
   if (stepped || p.life <= 0) { pjExplode(p); p.dead = true; }
 }
 function stonePillar(f, o) { // the juggle's second lift: the golem pounds the floor and a pillar of rock rises under them
+  if (!rlIn(f, o.x, RL_SUPER)) return; // (out of reach)
   f.pillars.push({ x: o.x, t: 4, T: 34, h: Math.min(300, o.y + 120), w: 40 }); // (already risen: it's seen at full height through the hit-stop)
   sfx('break'); game.shake = Math.max(game.shake, 5); dustAt(o.x, true);
   const hu = hurtbox(o, true); if (!hu) return;
@@ -269,9 +270,10 @@ function opusFrame(f, o, mf) {
   if (mf === 1) { f.opus = { cfg, cx: o.x, gx: g.x, gy: g.broken ? 0 : g.y, t: 0, stones: [], bind: false, burst: false }; g.broken = true; g.brokenT = 9999; g.hidden = true; g.act = null; g.queue = null; if (g.hold) golemRelease(f, o, false);
     f.opus.fixed = !!cfg.big && !['hitstun', 'knock', 'stunned', 'down', 'getup', 'slashed', 'gbreak'].includes(o.state); } // (Lv3 on someone free: the spot is fixed, they can leave it)
   const c = f.opus; if (!c) return; c.t = mf;
+  if (mf === 1) { c.x0 = f.x; if (c.fixed) c.cx = clamp(c.cx, f.x - RL_SUPER + cfg.rx, f.x + RL_SUPER - cfg.rx); } // (1.8.4: the circle opens at most this far away)
   if (mf === FLY[0]) { sfx('break'); game.shake = Math.max(game.shake, 5); for (let i = 0; i < 18; i++) parts.push({ type: 'spark', x: c.gx + rnd(-40, 40), y: GROUND - rnd(20, 150), vx: rnd(-4, 4), vy: rnd(-2, 4), life: 16, max: 16, col: '200,160,100' }); } // it bursts apart
-  if (!c.fixed && mf > FLY[0] && mf < FLY[1]) c.cx = lerp(c.cx, o.x, 0.35); // (the stones home in on them)
-  if (mf === FLY[1]) { if (!c.fixed) c.cx = clamp(o.x, WALL_L + 40, WALL_R - 40); sfx('hitH'); game.shake = Math.max(game.shake, 7);
+  if (!c.fixed && mf > FLY[0] && mf < FLY[1]) c.cx = clamp(lerp(c.cx, o.x, 0.35), c.x0 - RL_SUPER + 60, c.x0 + RL_SUPER - 60); // (the stones home in on them)
+  if (mf === FLY[1]) { if (!c.fixed) c.cx = clamp(clamp(o.x, c.x0 - RL_SUPER + 60, c.x0 + RL_SUPER - 60), WALL_L + 40, WALL_R - 40); sfx('hitH'); game.shake = Math.max(game.shake, 7);
     const inside = c.fixed && Math.abs(o.x - c.cx) < cfg.rx; // (the marked circle: leaving it is the ONLY way out)
     if (inside) { o.invul = 0; o.airInvOn = false; o.hidden = false; o.move = null; o.juggle = false; o.aegisT = 0; setState(o, o.y > 0 ? 'jump' : 'stand'); } // (no jump, invincibility, armour or parry gets them out of it)
     const grounded = inside || o.y <= 30 || ['hitstun', 'knock', 'stunned', 'gbreak', 'down'].includes(o.state);

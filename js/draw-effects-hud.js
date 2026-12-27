@@ -155,6 +155,7 @@ function drawProjBase(p) {
     ctx.fillStyle = `rgba(${C[0]},.35)`; ctx.fillRect(x0, yc - hh - 10, w, (hh + 10) * 2);
     ctx.fillStyle = `rgba(${C[1]},.65)`; ctx.fillRect(x0, yc - hh, w, hh * 2);
     ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(x0, yc - hh * 0.4, w, hh * 0.8);
+    { const ex = p.owner.facing > 0 ? b.x1 : b.x0, e = ctx.createRadialGradient(ex, yc, 4, ex, yc, hh + 14); e.addColorStop(0, 'rgba(255,255,255,.9)'); e.addColorStop(0.5, `rgba(${C[1]},.6)`); e.addColorStop(1, `rgba(${C[0]},0)`); ctx.fillStyle = e; ctx.beginPath(); ctx.arc(ex, yc, hh + 14, 0, Math.PI * 2); ctx.fill(); } // (the beam bursts where its reach ends)
     const ox = p.owner.x + p.owner.facing * 50 * p.owner.ch.scale;
     const g = ctx.createRadialGradient(ox, yc, 4, ox, yc, 60);
     g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, `rgba(${C[0]},0)`);

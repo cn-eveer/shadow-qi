@@ -94,7 +94,7 @@ function drawMeteor(p) { // Falling Star in a combo: a blazing meteor with a fie
 const LY_RAY_END = 400, LY_FIST_TO = 250, LY_CRUSH_X = 300; // Spirit Fist flies out to a fixed spot; Falling Star drops at a fixed spot (both: farthest hit = K's 400)
 const LY_CRUSH_HOLD = 3; // (was 10: the star landed 7 frames after the readout's start-up)
 function spawnCrush(f, o, juggle) { // a giant fist forms above them, then comes down
-  const tx = (juggle || (typeof lyHome === 'function' && lyHome(f, o))) ? o.x : typeof lnSpot === 'function' && lnSpot(f, o) != null ? o.x : clamp(f.x + f.facing * LY_CRUSH_X, WALL_L, WALL_R); /* (power-up: Falling Star drops on them) */ // (no homing: out of a juggle the fist drops at a fixed spot)
+  const tx = juggle ? rlX(f, o, RL_SUPER) : (typeof lyHome === 'function' && lyHome(f, o)) ? o.x : typeof lnSpot === 'function' && lnSpot(f, o) != null ? o.x : clamp(f.x + f.facing * LY_CRUSH_X, WALL_L, WALL_R); /* (power-up: Falling Star drops on them) */ // (no homing: out of a juggle the fist drops at a fixed spot)
   const y = juggle ? Math.min(290, o.y + 160) : 280, x = juggle ? clamp(tx - f.facing * 150, 20, W - 20) : tx;
   if (juggle) parts.push({ type: 'skycircle', x, y: GROUND - y, r: 70, life: 14, max: 14 }); // in a combo: the meteor comes out of a magic circle
   projs.push({ id: ++serial, type: 'crush', owner: f, x, tx, y, vx: 0, vy: 0, r: 34, t: 0, hold: juggle ? 4 : LY_CRUSH_HOLD, /* (on its own: it hangs a moment, then drops; 1.7.16: short enough that it lands on the move's own start-up frame) */ juggle, life: 60, dir: f.facing, trail: [],
@@ -102,7 +102,7 @@ function spawnCrush(f, o, juggle) { // a giant fist forms above them, then comes
 }
 const LY_LIFT_X = 160, LY_LIFT_HW = 100; // Psychic Lift (1.7.19, owner): close, same reach as U and J: the column fills 60..260 px in front of her (centre 160, half width 100), fixed, and launches
 function spawnLift(f, o, juggle) { // a glowing ring on the floor (or around them), then a column that lifts them
-  const x = (juggle || (typeof lyHome === 'function' && lyHome(f, o))) ? o.x : clamp(f.x + f.facing * LY_LIFT_X, WALL_L, WALL_R); // (power-up: the column rises under them) // (no homing: out of a juggle the column rises at a fixed spot in front of her)
+  const x = juggle ? rlX(f, o, RL_SUPER) : (typeof lyHome === 'function' && lyHome(f, o)) ? o.x : clamp(f.x + f.facing * LY_LIFT_X, WALL_L, WALL_R); // (power-up: the column rises under them) // (no homing: out of a juggle the column rises at a fixed spot in front of her)
   projs.push({ id: ++serial, type: 'lift', owner: f, home: typeof lyHome === 'function' && lyHome(f, o), x, hw: juggle ? 0 : LY_LIFT_HW, y: 0, vx: 0, vy: 0, r: 40, t: 0, erupt: juggle ? 3 : 16, juggle, life: juggle ? 16 : 26, done: false, dir: f.facing });
 }
 function burstRay(f, o, i, n) { // Orb Burst: a ray from an orb (or her hand) straight at them
@@ -126,9 +126,10 @@ function spawnQiOrb(f) { // a slow orb that hits three times
     dmg: 22, lastDmg: 36, stun: 18, bstun: 10, push: 2, hitstop: 5, life: 150, chip: true, hits: 0, max: 3, last: -99, dir: f.facing });
   sfx('qi');
 }
+const WAVE_LIFE = 30; // (1.8.4: the shockwave dies out after 285 px; it ran the whole stage)
 function spawnWave(f) { // a shockwave along the floor: hits low, even someone lying down
   projs.push({ id: ++serial, type: 'wave', owner: f, x: f.x + f.facing * 50, y: 14, vx: f.facing * 9.5, vy: 0, r: 16, w: 22, /* (fast: across mid range quickly) */
-    dmg: 40, stun: 18, bstun: 10, push: 3, kd: true, kdVx: 2, kdVy: 4, low: true, hitstop: 7, life: 80, chip: true, dir: f.facing });
+    dmg: 40, stun: 18, bstun: 10, push: 3, kd: true, kdVx: 2, kdVy: 4, low: true, hitstop: 7, life: WAVE_LIFE, chip: true, dir: f.facing });
 }
 function spawnSpiral(f, o, i) { // qi orbs rising up through a juggled opponent
   projs.push({ id: ++serial, type: 'rain', qi: true, owner: f, idx: i, hx: o.x, hph: i * 1.7, x: o.x + (i % 2 ? 20 : -20), y: Math.max(12, o.y - 50), vx: 0, vy: 10, r: 13,
@@ -187,7 +188,7 @@ function shoot(f, o) { // bullets fly 40% faster than before; o.range (in pixels
   sfx('shot'); if (lvl === 2) sfx('hitH');
 }
 // Lyra's crystals: they form above the opponent and fall on them, wherever they are (up to half the stage away); she never has to move
-const lyNear = (f, o) => Math.abs(o.x - f.x) <= (o.state === 'knock' ? 760 : 400); // (in a juggle her spells reach across the stage: a far rune seal throws them out there)
+const lyNear = (f, o) => Math.abs(o.x - f.x) <= (o.state === 'knock' ? RL_SUPER : 400); // (a juggle is followed further, up to RL_SUPER: no spell crosses the whole stage)
 const LYRA_RANGE = 400, LYRA_FAR = 438; // (her heavy spells reach half the stage at most; only a juggle is followed further)
 function drawCrystal(x, y, r, a, rot) { // a long crystal of light, pale blue to pink
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0); ctx.globalAlpha = a;
@@ -226,7 +227,7 @@ function triExplode(x, y) { // the triangle detonates
 }
 function crystalShatter(x, y, big) { for (let i = 0; i < (big ? 12 : 7); i++) { const an = R() * Math.PI * 2; parts.push({ type: 'spark', x, y, vx: Math.cos(an) * rnd(2, 6), vy: Math.sin(an) * rnd(2, 6) - 1, life: 14, max: 14, col: i % 2 ? '200,225,255' : '255,190,245' }); } parts.push({ type: 'ring', x, y, r: 6, vr: big ? 6 : 4, life: 12, max: 12, col: '230,220,255' }); }
 function lyraCrystals(f, o, mf) { // each juggle hit: crystals form above them and fall; she stays where she is
-  const mv = f.move, n = mv.crystals, near = Math.abs(o.x - f.x) <= (o.state === 'knock' ? 760 : LYRA_RANGE); f.vx = 0; // (a juggle far across the stage — thrown there by a far rune seal — can still be followed up)
+  const mv = f.move, n = mv.crystals, near = Math.abs(o.x - f.x) <= (o.state === 'knock' ? RL_SUPER : LYRA_RANGE); f.vx = 0; if (!near) return; // (out of reach: nothing falls)
   for (let k = 0; k < n; k++) {
     const hitF = mv.startup + k * mv.gap, r = mv.csize || 18;
     if (mf === hitF - 12 && !mv.runes) parts.push({ type: 'skycircle', x: o.x + (k - (n - 1) / 2) * 14, y: GROUND - o.y - 262 - k * 10, r: (mv.csize || 18) * 2.6, life: 18, max: 18 }); // the circle opens first, and holds...
@@ -258,7 +259,7 @@ function lyraAim(f, o, mv) {
 }
 function lyraReach(f, o, maxD, minD) {
   if (!(o.state === 'knock' && o.juggle) && !(f.move && f.move.lyNear && o.state !== 'knock' && o.y <= 12)) return; // (U, J and ↓J on someone standing: the magic lands on them when they are close, never past its maximum) // (no homing: her spells land at the spot they were made for, wherever the opponent is, even in the air — only someone caught in a juggle is found, at any distance)
-  if (o.state === 'knock') maxD = Math.max(maxD, 720); // (a juggle can be followed up at any distance: a rune seal far across the stage launches them out there, and her spells still reach)
+  if (o.state === 'knock') maxD = Math.max(maxD, RL_JUG); // (a juggle is followed further, never across the whole stage)
   const airTarget = o.y > 12 && o.state !== 'down'; // (someone in the air — a jump attack, a dive, an overhead — is aimed at too: her normals work as anti-airs)
   if (f.move && f.move.lyFix && o.state !== 'knock' && !airTarget) return; // (U, J, I, K and the jabs of her strings don't home: only on someone in a juggle or bounce, or in the air)
   const mv = f.move, s = f.ch.scale, ahead = (((typeof other === 'function' && other(f)) || o).x - f.x) * f.facing / s, base = mv.psyFist ? mv.psyFist[0] : mv.floorGlyph != null ? mv.floorGlyph : mv.groundBurst;
