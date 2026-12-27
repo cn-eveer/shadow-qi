@@ -26,7 +26,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Don: Stampede Carry<span class="tg arm">Armor</span><small>High (body). 23F · −19 guarded. Carries them up to 300 px; a wall in that reach = wall splat (they bounce off it and stand stunned: follow up).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Sora: Orbit Dive<small>Mid (overhead). 21F · −17 guarded · ground bounce. Starts with the 崩し call.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Garu: Bounding Bite<small>Low. 19F · −17 guarded · lifts them (juggle). Starts with the 崩し call.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Garu: Wall Pounce<small>High (body). Knockdown (inside a combo it launches, and near a wall Garu bounces them off it). Armor break: it goes straight through armor (the Guard Dash too). First hit on frame 7, 40F recovery, −28 guarded.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Garu: Wall Pounce<small>High (body). Knockdown (inside a combo it launches, and near a wall Garu bounces them off it). Armor break: it goes straight through armor (except the Guard Dash). First hit on frame 7, 40F recovery, −28 guarded.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Don: Wall Counter<small>A parry from the 6th frame for 24 frames (6F start-up); the counter is 4 hits. 59F in all if it catches nothing.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Sora: Sky Talon<span class="tg aa">Anti-air</span><small>High (head): a crouch ducks it. 2 hits. 17F · −23 guarded · launches · 56F if it misses. Sora rises from behind and strikes up and forward; armor against jump attacks and overheads.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Don: Trunk Seize<small>Throw (cannot be guarded; crouch or jump it). 21F · reaches about 200 px · knockdown. Starts with the 崩し call. Don wraps them in his trunk, lifts them high and throws them away.</small></td><td class="cmd">← ← + J</td></tr>
@@ -38,7 +38,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv2 Super: Glacier Hunt (air)<small>12 hits. 9F · -18 guarded · knockdown. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv3 Super: Wrath of the Earth<small>20 hits. 12F · -40 guarded · launches. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3 Super: Wrath of the Earth (air)<small>112 hits. 9F · -40 guarded · launches. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
-          <tr><td>Guard Dash<span class="tg arm">Armor</span> (45% guard meter)<small>Mid. Costs 45% of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg arm">Armor</span> (45% guard meter)<small>Mid. Costs 45% of the guard meter, not MP. Armored from the first frame to the end of the blow (only a low stops it: it takes the damage of anything else and runs on; throws and parries do not work on it either; a jump avoids it; Lv2 / Lv3 supers still hit); it hits on about frame 15–17 from any range up to ~280 px, launches (66 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be used out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). Supers cost whole bars.</p>
@@ -68,7 +68,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ドン：怒涛の運び<span class="tg arm">アーマー</span><small>上段（胴）。発生23F · ガード時−19。相手を最大300px運ぶ。その間に壁があれば壁やられ（跳ね返ってのけぞる：追撃できる）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>ソラ：旋回急降下<small>中段。発生21F · ガード時−17 · バウンド。崩しの呼び声から始まる。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>ガル：跳ね噛み<small>下段。発生19F · ガード時−17 · 浮かせる（追撃可）。崩しの呼び声から始まる。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ガル：壁際の飛びかかり<small>上段（胴）。ダウン。コンボ中は打ち上げ、壁際では壁で跳ね返す。アーマー破り：ガードダッシュも含めてアーマーごと当たる。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ガル：壁際の飛びかかり<small>上段（胴）。ダウン。コンボ中は打ち上げ、壁際では壁で跳ね返す。アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ドン：壁の返し<small>6F目から24F間の当て身（発生6F）。返しは4ヒット。何も取れなければ全体で59F。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>ソラ：天空の爪<span class="tg aa">対空</span><small>上段（頭）：しゃがみでかわせる。2ヒット。発生17F · ガード時−23 · 打ち上げ · 空振り56F。ソラが後ろから舞い上がり、斜め上へ爪を振る。ジャンプ攻撃・中段にアーマー。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>ドン：鼻つかみ<small>投げ（ガード不可。しゃがみかジャンプで避けられる）。発生21F · 届くのは約200px · ダウン。崩しの呼び声から始まる。ドンが鼻で巻き取り、高く持ち上げて投げ飛ばす。</small></td><td class="cmd">← ← + J</td></tr>
@@ -80,7 +80,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv2超必殺技：氷河の狩り（空中）<small>8ヒット。発生9F · ガード時-18 · ダウン。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">← ← + Punch + Kick（空中）</td></tr>
           <tr class="super"><td>Lv3超必殺技：大地の怒り<small>20ヒット。発生12F · ガード時-40 · 打ち上げ。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3超必殺技：大地の怒り（空中）<small>18ヒット。発生9F · ガード時-40 · 打ち上げ。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">→ → + Punch + Kick（空中）</td></tr>
-          <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ45%）<small>中段。MPではなくガードゲージの45%を使う。最初の1フレームから技の終わりまでアーマー（1発耐える・無敵ではない）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ45%）<small>中段。MPではなくガードゲージの45%を使う。最初の1フレームから技の終わりまでアーマー（止められるのは下段だけ。他の攻撃はダメージを受けながら突き進み、投げと当て身も効かない。ジャンプで避けられる。Lv2・Lv3の超必殺技は当たる）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ66）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b>3本（300MP）。超必殺は1本単位で消費する。</p>

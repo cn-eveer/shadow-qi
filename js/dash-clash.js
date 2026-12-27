@@ -15,7 +15,7 @@ const dcTech = m => !!m && !(m.abOn && AB_ON) /* (an armor-break special is not 
     if (mv && !mv.normal && !mv.super && !f.hitConnected && f.mf === f.dcPrevMf && f.mf >= 3) f.dcHeld = (f.dcHeld || 0) + 1; else f.dcHeld = 0;
     f.dcPrevMf = mv ? f.mf : -1;
     const ov = o.state === 'attack' && o.move;
-    if (mv && ov && f.dcHeld >= DC_HOLD && (o.dcHeld >= DC_HOLD || (DC_ONE && dcTech(ov) && dcTech(mv))) && !o.hitConnected && Math.abs(f.x - o.x) < DC_GAP && f.key !== o.key + '!') {
+    if (mv && ov && f.dcHeld >= DC_HOLD && (o.dcHeld >= DC_HOLD || (DC_ONE && dcTech(ov) && dcTech(mv))) && !o.hitConnected && Math.abs(f.x - o.x) < DC_GAP && f.key !== o.key + '!' && !(typeof gdLowPair === 'function' && gdLowPair(f, o))) {
       if (typeof prClash === 'function' && PR_ON && f.y <= 12 && o.y <= 12) { prClash(f, o, 'dash'); f.dcHeld = o.dcHeld = 0; f.dcPrevMf = o.dcPrevMf = -1; } // (1.8.4: both bounce back, priority-rules.js)
       else {
       const cx = (f.x + o.x) / 2, cy = GROUND - 90;

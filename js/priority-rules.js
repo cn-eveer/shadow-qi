@@ -88,8 +88,8 @@ function prShatter(d) {
   if (!h.proj && !sup && !thr && mv && a.y <= 12 && prStrike(mv) && prLowOut(d, a)) { // (3)
     if (!low) return null;
     if (a.key !== 'gunman' && prLowOut({ ...a, hitConnected: false }, d)) { prClash(a, d); return null; } }
-  if (!h.proj && !sup && !thr && prDash(mv) && a.y <= 12 && !a.hitConnected && !(typeof abBreaks === 'function' && AB_ON && (abBreaks(a, h) || (d.move && d.move.abOn))) && prDashOut(d)) { prClash(a, d, 'dash'); return null; } // (two dashes)
-  const worn = d.state === 'attack' && (d.armorHits || 0) >= 1, was = PR_THRU, broke = !sup && !worn && d.state === 'attack' && typeof abBreaks === 'function' && AB_ON && abBreaks(a, h) && hasArmor(d); PR_THRU = !sup && (low || (typeof AB_ON !== 'undefined' && AB_ON && ((d.y > 0 && aaBlow(a, h)) || abBreaks(a, h)))); // (js/armor-break.js: an armor-break special, an anti-air against an air attack)
+  if (!h.proj && !sup && !thr && prDash(mv) && a.y <= 12 && !a.hitConnected && !(typeof abBreaks === 'function' && AB_ON && (abBreaks(a, h) || (d.move && d.move.abOn))) && !(typeof gdLowPair === 'function' && gdLowPair(a, d)) && prDashOut(d)) { prClash(a, d, 'dash'); return null; } // (two dashes)
+  const worn = d.state === 'attack' && (d.armorHits || 0) >= 1, was = PR_THRU, broke = !sup && !(typeof GD_SOAK !== 'undefined' && GD_SOAK) && !worn && d.state === 'attack' && typeof abBreaks === 'function' && AB_ON && abBreaks(a, h) && hasArmor(d); PR_THRU = !sup && !(typeof GD_SOAK !== 'undefined' && GD_SOAK) && (low || (typeof AB_ON !== 'undefined' && AB_ON && ((d.y > 0 && aaBlow(a, h)) || abBreaks(a, h)))); // (js/armor-break.js: an armor-break special, an anti-air against an air attack)
   let r; try { r = base.apply(this, arguments); } finally { PR_THRU = was; }
   if (r === 'armor') { if (d.state === 'dash') d.kdArmT = game.frame; else if (!(a.key === 'mirai' && a.y > 0)) d.armorHits = Math.max(1, d.armorHits || 0); }
   else if (r === 'hit' && (worn || (broke && d))) prShatter(d);
