@@ -1,7 +1,7 @@
 'use strict';
 /* ================= who beats whom (1.8.4, owner; council) =================
-   (1) JUMP OVER A DASH: a blow of a ground dash (Guard Dash, every → → / ← ← technique that runs along the floor) misses a jumper whose feet are PR_FEET px or
-       more off the floor, or who is already past the dasher. Anti-airs, leaps and rising blows still hit them; a juggled opponent is hit as before.
+   (1) JUMP OVER A DASH: a blow of a ground dash (Guard Dash, every → → / ← ← technique that runs along the floor) misses a jumper whose feet are off the
+       floor (PR_FEET), or who is already past the dasher. Anti-airs, leaps and rising blows still hit them; a juggled opponent is hit as before.
    (2) ARMOR = ONE HIT, for everyone and every armored move: the second hit (also of the same multi-hit attack) breaks it, with stone-chip sparks.
        (Mirai's air attacks still count as one hit per attack: js/owner-tune.js.)
    (3) LOW beats 上段 and 中段: a grounded strike that is not low does nothing to someone whose own LOW comes out within PR_WIN frames or is out already and in reach: the
@@ -11,13 +11,13 @@
    (5) DASH against DASH (Guard Dash, armored or not) and the clash of two ordinary attacks: nobody is hurt, both bounce back the same way and recover (PR_KIND).
    Loaded after every other applyHit / hasArmor wrapper. PR_ON = false to measure without it. */
 let PR_ON = true;
-const PR_FEET = 40, PR_WIN = 6, PR_OUT = 12, PR_REC = 20, PR_BACK = 56, PR_FREEZE = 7, PR_RUN = 4;
+const PR_FEET = 1, PR_WIN = 6, PR_OUT = 12, PR_REC = 20, PR_BACK = 56, PR_FREEZE = 7, PR_RUN = 4;
 const PR_DASH = new Set(['shoulder', 'qiSweep', 'tornado', 'swordSlash', 'vanishSlide', 'alElbow', 'alDesperate', 'mlCutting', 'mlLowPass', 'mlStraight', 'mlCharge']);
 const PR_RISE = new Set(['mCloudUpper', 'kgRise', 'kgWheel', 'mrMill']); // (their blow is drawn going up: it still catches a jumper)
 function prDash(mv) {
   if (!mv || mv.super || mv.normal || mv.inString || mv.grab || mv.kGrab || PR_RISE.has(mv.id)) return false;
   return !!(mv.kTackle || PR_DASH.has(mv.id) || (mv.kSeq && ['dash', 'step', 'backstep'].includes(mv.kSeq.go))); }
-const prJumper = d => d.y > 6 && (d.state === 'jump' || d.state === 'attack') && !d.juggle && !d.kJug;
+const prJumper = d => d.y > 0 && (d.state === 'jump' || d.state === 'attack') && !d.juggle && !d.kJug;
 const prLow = (key, mv, h) => { const c = heightOfLabel(key, (h && h.label) || (mv && mv.label)); return c ? c === 'low' : !!(h ? h.low : mv && mv.low); }; // (the label the player reads decides; the engine's own flag only where there is none)
 const prStrike = m => !!m && (!!m.hitbox || !!(m.kHits && m.kHits.length) || PR_DASH.has(m.id) || !!(m.gKind && GOLEM_ACT[m.gKind])); // (a technique has no box before its active frames, its hit rows tell; Hohen's blows are his stones')
 // d's own low: is it about to come out, or out and in reach of `a`?

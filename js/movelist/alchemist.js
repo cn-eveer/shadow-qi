@@ -18,7 +18,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Sky Shard <small>For: anti-air. A stone uppercut from a crouch (frame 13, reach 140px); crouching ducks it. −16 on guard.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Spiral Uppercut <small>For: starting a juggle (frame 18, launches). Punishable when guarded.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Ring Strike <small>A heavy stone fist. Can be guarded (about −8), about +3 on hit, about 40 damage.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Orbit Clutch <small>For: beating a guard. Unblockable stone-arm grab (frame 18, about 150px), 200 damage in all; jump it or hit Hohen. While held, press I to throw them up and follow with a juggle (the grab has already done the 200 damage). Starting a super lets go of them.</small></td><td class="keys"><kbd>U</kbd>+<kbd>I</kbd></td></tr>
+          <tr><td>Orbit Clutch <small>For: beating a guard. Unblockable stone-arm grab (frame 18, about 150px), 200 damage in all; crouch, jump or hit Hohen. While held, press I to throw them up and follow with a juggle (the grab has already done the 200 damage). Starting a super lets go of them.</small></td><td class="keys"><kbd>U</kbd>+<kbd>I</kbd></td></tr>
           <tr><td colspan="2"><b>Specials: one job each</b></td></tr>
           <tr><td>Order: Stone Ward <small>For: shots and pressure. The stones turn into the golem, which stands in front of him for 3 s and stops blows and shots. Lows, throws and supers get through. It also blocks walking and dashing: jump over it. It does not attack. No cooldown; no golem attacks while it stands.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Golem Tackle <small>For: a fast attack from mid range. The golem charges shoulder first (about 300px), launches, 70 damage; −12 on guard. On someone in the air: Golem Meteor, the golem leaps down and bounces them. One golem at a time; no cooldown.</small></td><td class="cmd">→ → + I</td></tr>
@@ -71,7 +71,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tr><td>Ring Wheel <small>4-hit stone wheel, armoured (one blow; lows and throws beat it). Guard −12. 18/20/16・68</small></td><td>(in air) → → + K</td></tr>
         <tr><td>Anvil Drop <small>Overhead, big bounce. Guard −16. 20/16/22・81</small></td><td>(in air) ← ← + I</td></tr>
         <tr><td>Back Geyser <small>Blasts stones down and hops back. Guard −10. 16/15/18・50</small></td><td>(in air) ← ← + J</td></tr>
-        <tr><td>Sky Grip <small>Catches only someone in the air (can’t be guarded) and throws them down; bounce. 18/15/22・109</small></td><td>(in air) ← ← + K</td></tr>
+        <tr><td>Sky Grip <small>Catches only someone who is being juggled (can’t be guarded; a jumper is not caught) and throws them down; bounce. 18/15/22・109</small></td><td>(in air) ← ← + K</td></tr>
         <tr><td>Stone Crane <small>Anti-air: armoured against jump attacks, launches. Guard −18. 16/18/24・75</small></td><td>← ← + J</td></tr>
         <tr><td colspan="2"><small>Not available while a golem is standing.</small></td></tr>
       </table>
@@ -94,7 +94,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>天突き石 <small>用途：対空。しゃがみから石の拳で突き上げる（13F、約140px）。しゃがむと当たらない。ガードで−16。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>螺旋昇り <small>用途：浮かせて空中コンボを始める（18F）。ガードされると反撃を受ける。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>環の打撃 <small>重い石の拳。ガードできる（約−8）、ヒット時約+3、約40ダメージ。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>環の掴み <small>用途：ガードを崩す。石の腕で掴む。ガード不能（18F、約150px）、ダメージは合計200。ジャンプか博士への攻撃で避ける。掴み中にIで放り投げて追撃できる（掴みの時点で200ダメージ）。超必殺技を出すと掴みは離れる。</small></td><td class="keys"><kbd>U</kbd>+<kbd>I</kbd></td></tr>
+          <tr><td>環の掴み <small>用途：ガードを崩す。石の腕で掴む。ガード不能（18F、約150px）、ダメージは合計200。しゃがみ・ジャンプか博士への攻撃で避ける。掴み中にIで放り投げて追撃できる（掴みの時点で200ダメージ）。超必殺技を出すと掴みは離れる。</small></td><td class="keys"><kbd>U</kbd>+<kbd>I</kbd></td></tr>
           <tr><td colspan="2"><b>必殺技：それぞれ役割は一つ</b></td></tr>
           <tr><td>指示：石の盾環 <small>用途：飛び道具や攻めをしのぐ。回る石がゴーレムに変わり、3秒間博士の前に立って打撃と弾を止める。下段・投げ・超必殺技は抜ける。歩きとダッシュも止める（ジャンプで越えられる）。攻撃はしない。クールダウンなし。立っている間はゴーレムの攻撃は出せない。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>石人タックル <small>用途：中距離からの速い攻撃。肩から突進（約300px）、打ち上げ、70ダメージ、ガードで−12。空中の相手にはゴーレムメテオ（飛びかかってバウンド）。ゴーレムは一体だけ。クールダウンなし。</small></td><td class="cmd">→ → + I</td></tr>
@@ -105,7 +105,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td colspan="2"><b>ゴーレムの指示（→→＋U・I・J・Kと←←＋U）の後：博士の硬直が終わって20フレーム以内にU・I・J・Kで追撃を2回まで（同じ技は1回）。ゴーレムの攻撃が当たれば2回ともつながり、空中の相手にはゴーレムが飛びかかる。最後に博士のU、U、Uも入る。打ち上げとバウンドは1コンボに2回ずつまで。ゴーレムが出ている間、石はゴーレムに使われる：博士の攻撃は素手（短く、アーマーなし）。石の掴み・岩肘突進・環の受け・超必殺技・パワーアップは使えない。</b></td></tr>
           <tr><td>天砕き <small>上へ突き上げるアッパー：ジャンプを落とす、打ち上げ、45ダメージ、ガード可能。追撃中：もう一度打ち上げる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>肩砕き <small>その場から突進（約150px）、打ち上げ、60ダメージ、ガード可能。追撃中：床へ叩きつける（バウンド）。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>飛び掴み <small>最後の100pxを飛んで掴む：90ダメージ、ガード不能。ジャンプで避ける。追撃中：空中で掴み、博士の前へ投げ落とす（バウンド）。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>飛び掴み <small>最後の100pxを飛んで掴む：90ダメージ、ガード不能。しゃがみかジャンプで避ける。追撃中：空中で掴み、博士の前へ投げ落とす（バウンド）。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>地鳴らし <small>足元を踏み鳴らす下段。打ち上げる、50ダメージ。追撃中：床へ踏みつける（バウンド）。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>岩肘突進<span class="tg arm">アーマー</span> <small>用途：博士が自分で近づく。アーマー付きの踏み込み（16F）。ガードで−20。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td colspan="2"><b>連続技（ガードされると締めの後は約16〜18フレーム不利）</b></td></tr>
@@ -147,7 +147,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tr><td>環の車輪 <small>4ヒットの石の車輪。アーマー1発（下段と投げには負ける）。ガード−12。 18/20/16・68</small></td><td>（空中）→ → + K</td></tr>
         <tr><td>金床落とし <small>中段。大バウンド。ガード−16。 20/16/22・81</small></td><td>（空中）← ← + I</td></tr>
         <tr><td>後ろ噴石 <small>下に石を噴いて後ろへ逃げる。ガード−10。 16/15/18・50</small></td><td>（空中）← ← + J</td></tr>
-        <tr><td>天掴み <small>空中の相手だけを掴んで叩き落とす（ガード不能）。バウンド。 18/15/22・109</small></td><td>（空中）← ← + K</td></tr>
+        <tr><td>天掴み <small>浮かせた相手だけを掴んで叩き落とす（ガード不能。ジャンプ中の相手には当たらない）。バウンド。 18/15/22・109</small></td><td>（空中）← ← + K</td></tr>
         <tr><td>石の鶴首 <small>対空。飛び込み攻撃にアーマー、打ち上げる。ガード−18。 16/18/24・75</small></td><td>← ← + J</td></tr>
         <tr><td colspan="2"><small>ゴーレムが出ている間は使えない。</small></td></tr>
       </table>

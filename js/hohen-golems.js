@@ -73,7 +73,7 @@ function gwTakes(f, o, w) { // what of theirs touches it this frame: a strike, a
     w.seen['p' + p.id] = 1; if (!p.pierce && !p.hold && p.type !== 'beam' && p.type !== 'flame') p.dead = true;
     return { dmg: Math.round(((p.h && p.h.dmg) || p.dmg || 15) * (o.ch.dmgMul || 1)), low: !!(p.h && p.h.low) || projBox(p).y1 <= 40 }; }
   return null; }
-const hwGrabbable = o => o.y < 8 && !o.hidden && !(o.invul > 0) && ['stand', 'walk', 'crouch', 'guard', 'attack', 'dash', 'land', 'recover'].includes(o.state) && !(o.move && o.move.noPush);
+const hwGrabbable = o => o.y <= 0 && !(typeof thDucks === 'function' && TH_DUCK && thDucks(o)) && /* (1.8.4: crouching avoids every throw) */ !o.hidden && !(o.invul > 0) && ['stand', 'walk', 'crouch', 'guard', 'attack', 'dash', 'land', 'recover'].includes(o.state) && !(o.move && o.move.noPush);
 function gwTick(f, o) {
   const w = f.gw, C = HW[w.kind]; w.t++; w.pt++;
   if (f.ko || f.ch.fused || !f.golem || f.golem.broken) return gwEnd(f, false);

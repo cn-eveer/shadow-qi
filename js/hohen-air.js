@@ -145,7 +145,7 @@ if (HAIR_ON && OR_ON) {
       [up(), jump(), s('(in air) ← ← + I', 'airAny', H, bb), ...stairs()], 555],
     ['Stone Crane anti-air: stairs and the golem', '石の鶴首の対空から階段とゴーレム', '← ← + J catches a jump-in (armoured), then U, U, U (stone stairs) and → → + I (the golem).', '←←＋Jで飛び込みを迎え撃ち（アーマー）、U、U、U（石の階段）、→→＋I（ゴーレム）。',
       [s('← ← + J', 'start', J, bb), U(), U(), U(), golem()], 535, { at: 2, inp: { up: true, h: -1 } }],
-    ['Sky Grip: catch and throw down', '天掴み：掴んで叩き落とす', '← ← + J catches a jump-in, ↓ + I lifts them again, jump, ← ← + K (Sky Grip only catches someone in the air) throws them down, then U and the Stone Comet (K).', '←←＋Jで飛び込みを迎え撃ち、↓＋Iで打ち上げ直してジャンプ、←←＋K（天掴みは空中の相手だけを掴む）で叩き落とし、U、石の彗星（K）。',
+    ['Sky Grip: catch and throw down', '天掴み：掴んで叩き落とす', '← ← + J catches a jump-in, ↓ + I lifts them again, jump, ← ← + K (Sky Grip only catches someone being juggled) throws them down, then U and the Stone Comet (K).', '←←＋Jで飛び込みを迎え撃ち、↓＋Iで打ち上げ直してジャンプ、←←＋K（天掴みは空中の相手だけを掴む）で叩き落とし、U、石の彗星（K）。',
       [s('← ← + J', 'start', J, bb), up(), jump(), s('(in air) ← ← + K', 'airAny', K, bb), U(), s('K', 'chain', K)], 535, { at: 2, inp: { up: true, h: -1 } }],
   ];
   const n0 = COMBO_SET.alchemist.length;
