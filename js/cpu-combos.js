@@ -51,7 +51,7 @@ const CPU_OK = {
     "Lyra mid-air: juggle": [70,350,70,350,0],
     "Staff Ram: launch": [70,350,70,350,0],
     "Gravity Field, then Psychic Lift": [70,350,70,350,100],
-    "Spell Route: 10 inputs": [70,350,70,350,0],
+    "Spell Route: 10 inputs": [70,200,70,250,0],
     "Longest: two lifts and two bounces": [70,350,70,350,0] },
   paladin: { "Heaven’s Rise launcher": [70,200,70,250,0],
     "Low Cleave launcher": [200,250,250,300,0],
