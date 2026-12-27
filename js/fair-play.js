@@ -37,6 +37,6 @@ const fpHeld = s => s === 'hitstun' || s === 'stunned';
   return base.apply(this, arguments); }; }
 /* 3. A new round and the training reset start clean: Kagura's burning blade, Hohen's golem, Lyra's seals, leftover push and float. */
 { const base = resetFighter; resetFighter = function (f) { const r = base.apply(this, arguments);
-  if (FP_ON && f) Object.assign(f, { kgFlame: false, kgHits: 0, kgIgnT: 0, kgOutT: 0, kgBurst: 0, gw: null, hgW: null, hwBuf: null, lyTrap: f.lyTrap ? {} : f.lyTrap, kb: 0, floatT: 0, jugMoves: 0, jug: 0, stunT: 0, kJug: false, fpL: null, fpEnd: 0, fpSafe: 0, fpDrop: null, lyR: null, jbR: null, mbR: null });
+  if (FP_ON && f) Object.assign(f, { mpSer: -1, mpMemo: null, kgFlame: false, kgHits: 0, kgIgnT: 0, kgOutT: 0, kgBurst: 0, gw: null, hgW: null, hwBuf: null, lyTrap: f.lyTrap ? {} : f.lyTrap, kb: 0, floatT: 0, jugMoves: 0, jug: 0, stunT: 0, kJug: false, fpL: null, fpEnd: 0, fpSafe: 0, fpDrop: null, lyR: null, jbR: null, mbR: null });
   return r; }; }
 { const base = resetPositions; resetPositions = function () { if (FP_ON) { game.superFlash = null; game.freeze = 0; game.slow = 0; } return base.apply(this, arguments); }; }

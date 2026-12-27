@@ -616,7 +616,7 @@ const specDmg = (a, d, h) => { const mv = a.state === 'attack' && a.move, n = d.
 { const base = applyHit; applyHit = function (a, d, h) {
   const am = a && a.meter, dm0 = d && d.meter, r = base.apply(this, arguments), dmg = (h && h.dmg) || 0;
   if (dmg && (r === 'hit' || r === 'block') && a && d) {
-    const gA = r === 'hit' ? Math.round(dmg * 0.6 * MP_K) : Math.max(1, Math.round(dmg * 0.08 * MP_K)), gD = r === 'hit' ? Math.round(dmg * 0.4 * MP_K) : Math.max(3, Math.round(dmg * 0.12 * MP_K));
+    const [gA, gD] = mpGain(a, d, h, r); // (js/mp-rules.js)
     if (isSpec(a)) a.meter = a.state === 'attack' && a.move && a.move.super ? am : Math.min(300, am + gA); // (no MP from his own super's hits)
     if (isSpec(d)) d.meter = Math.min(300, dm0 + gD);
   }

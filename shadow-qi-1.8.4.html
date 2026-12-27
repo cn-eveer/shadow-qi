@@ -1042,7 +1042,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Heavy attacks<small>Each fighter has their own heavy punch and heavy kick with longer reach. They hit harder and drain the guard meter, but recover slowly when guarded, so a light attack can punish them up close.</small></td><td class="keys"><kbd>I</kbd> <kbd>K</kbd></td></tr>
           <tr><td>When you can guard<small><b>You can guard</b> while standing, crouching, recovering, or in a back dash (← ←), as long as you hold <b>back</b> (away from them) — or simply stand or crouch still if Auto guard is on in ⚙ Settings. You can’t guard in the air. Standing guard (holding back, or walking back) stops highs, highs and mids but not lows; crouching guard (back + down) stops lows and highs (and ducks under the tall ones), but a mid (jump attack, dive, heel from above) and a technique that stuns (like ← ← + I) get through it. Right after a cross-up you have about 10 frames in which either direction still guards. <b>You cannot guard</b> while attacking, walking or dashing forward, in hit-stun, when knocked down or launched, while getting up or rolling, and never against throws (U + I), unblockable moves, or from behind. An empty guard meter still guards for 5 seconds, but the 6th blow stuns you. In training, when a blow lands on you, the reason is shown above your head.</small></td><td></td></tr>
           <tr><td>Guard meter<small>The thin bar under your health. Guarding drains it, heavy attacks and specials most of all. It refills slowly while you aren’t guarding. While it is above 70%, guarding costs half as much; below 35%, 10% more. Reaching zero does not stun you: it stays at zero for 5 seconds (you can still guard), then comes back at 70%. Guard 6 hits in that time (or take 6 unguarded) and your guard breaks: the blow goes half through, you are stunned for 5 seconds, everything that hits you meanwhile does 30% more — and the moment the stun is over the meter is back at 70%.</small></td><td></td></tr>
-          <tr><td>MP gauge<small>One gauge at the bottom of the screen. It fills slowly as you fight: guarding fills it the most, landing a hit fills it, taking a hit a little less, and getting your attack guarded only a little. An attack that misses fills nothing. (It can’t be charged.)</small></td><td></td></tr>
+          <tr><td>MP gauge<small>One gauge at the bottom of the screen. It fills slowly as you fight: guarding fills it the most (always more than the attacker gets, and more for a heavier blow), then taking a hit, then landing one; getting your attack guarded fills it only a little. An attack that misses fills nothing. (It can’t be charged.)</small></td><td></td></tr>
         </tbody>
       </table></div>
       <h3>Online battle</h3>
@@ -1101,7 +1101,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>強攻撃<small>リーチが長く威力も高いが、ガードされると弱攻撃で反撃される。</small></td><td class="keys"><kbd>I</kbd> <kbd>K</kbd></td></tr>
           <tr><td>ガードできるとき<small><b>ガードできる</b>のは、立ち・しゃがみ・硬直中・後ろダッシュ（←←）のとき、<b>後ろ</b>（相手と反対）を入れているとき。⚙設定のオートガードがオンなら、立ったまま・しゃがんだままでもガードできる。空中ではガードできない。立ちガード（後ろを入れる・後ろに歩く）は上段・中段・頭上段を防ぐが、下段は防げない。しゃがみガード（後ろ+下）は下段と飛び道具を防ぎ上段をくぐるが、中段（ダウンする）・←←Iのような気絶技・頭上段は防げない。入れ替わった（めくり）直後の約10フレームは、どちらの方向でもガードできる。<b>ガードできない</b>のは、攻撃中・前に歩く／ダッシュ中・のけぞり中・吹き飛び中・ダウン中・起き上がり・ロール中、そして投げ（U+I）・ガード不能技・背後からの攻撃。ガードゲージが0でも5秒間はガードできるが、6発目で気絶する。トレーニングでは、攻撃を受けたとき理由が頭の上に表示される。</small></td><td class="cmd"></td></tr>
           <tr><td>ガードゲージ<small>体力の下の細いバー。ガードすると減り、ゲージが70%を超えている間はガードで減る量が半分、35%を下回ると10%増し。0になっても気絶はせず、5秒間0のまま（ガードはできる）で、その後70%に戻る。その間に6回ガード（食らった場合も同じ）するとガードブレイク：ダメージが半分通り、5秒間気絶し、その間に受ける攻撃は30%増し。気絶が終わった瞬間にゲージは70%に戻る。</small></td><td class="cmd"></td></tr>
-          <tr><td>MPゲージ<small>画面下。戦うとゆっくりたまる：ガードが一番たまり、攻撃を当てる・受けるでもたまる。ガードされた攻撃は少しだけ、空振りではたまらない。（チャージはできない）</small></td><td class="cmd"></td></tr>
+          <tr><td>MPゲージ<small>画面下。戦うとゆっくりたまる：ガードが一番たまる（必ず攻撃側より多く、重い攻撃ほど多い）。次に攻撃を受けたとき、その次に当てたとき。ガードされた攻撃は少しだけ、空振りではたまらない。（チャージはできない）</small></td><td class="cmd"></td></tr>
         </tbody>
       </table></div>
       <h3>ノックバック</h3>
@@ -1569,10 +1569,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Theme.</b> Astral crystal · lilac and crystal blue. A calm sage who reads the stars. Signatures: U, U, K Constellation Burst (three runes join into a constellation and burst); U, I Crystal Ascension (crystal spires grow under them; after U, U it only knocks back).</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Rune Seal (obstacle)<small>A fast set-up: a standing rune seal forms on the floor close in front of her (about 130px) and lasts about 5 seconds. Someone on the floor cannot walk or dash through it, and a dashing technique without armor stops at its edge. When they reach it, crystals burst up under them: 60 damage, launches, cannot be guarded, and the seal is spent. A jump goes over it. Only one seal can stand at a time: setting one removes the other. It ends if she is hit.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Rune Seal (obstacle)<small>A fast set-up: a standing rune seal forms on the floor close in front of her (about 130px) and lasts about 5 seconds. Someone on the floor cannot walk or dash through it, and a dashing technique without armor stops at its edge. When they reach it, crystals burst up under them: about 110 damage, launches, cannot be guarded, and the seal is spent. A jump goes over it. Only one seal can stand at a time: setting one removes the other. It ends if she is hit.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Far Rune Seal (obstacle)<small>The same rune seal, set at a fixed spot in front of her (about 260px, where K lands, whatever the gap), just as fast. Only one seal can stand at a time: setting one removes the other. It ends if she is hit. When someone is launched by it, her juggle follow-ups reach them at any distance.</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>Crystal Smash (in the air)<small>In the air, the staff is smashed down and one giant crystal slams straight down on them, up to half the stage away: a knockdown for 70 damage.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Shard Smash (in the air)<small>In the air, the staff whirls and swings down, and a cluster of shards falls slowly from high above onto them, up to half the stage away (time to see it and get away): a bounce for 70 damage.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Crystal Smash (in the air)<small>In the air, the staff is smashed down and one giant crystal slams straight down on them, up to half the stage away: a knockdown for 130 damage.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Shard Smash (in the air)<small>In the air, the staff whirls and swings down, and a cluster of shards falls slowly from high above onto them, up to half the stage away (time to see it and get away): a bounce for 130 damage.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Ripple and Glyph Burst<small>U, Ripple: fast, short-range homing, a high. I, Glyph Burst: a far-range homing blast that opens on them, close or far.</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
           <tr><td>Floor Glyph<small>Short-range homing. A fast rune circle on the floor under them; it hits low.</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>Gravity Well<small>Heavy kick, a high. Far-range homing. A gravity glyph crushes down on them at chest height. Launches if it counters or punishes.</small></td><td class="keys"><kbd>K</kbd></td></tr>
@@ -1585,9 +1585,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Ground Burst<small>She barely moves, only raises her hand, and the ground bursts open under them in a column of light up to head height: a high (crouching ducks under it), three hits. Far-range homing.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Glyph Trip<small>A glyph opens under them (far-range homing): a low that launches them for a juggle. Even guarded, it pops them up off the ground.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Gravity Field (power-up)<small>1 bar. A long gathering — 56 frames, not invincible, a hit cancels it — the staff goes up and whirls, and a field of gravity spreads about 410 px around her for 10 seconds: whoever is inside it walks and dashes at half speed and can barely jump, and her spells home in on them automatically (ground and air; no input), and all her attacks do 1.25× health damage (not more guard-meter damage) — and three orbs orbit her for as long as it lasts: each attack that lands or is guarded is joined by a ray from them, and her Orb Burst fires them all.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash<span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 15–17 from any range up to ~280 px, launches (81 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 15–17 from any range up to ~280 px, launches (100 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 200 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2 Super: Prism Barrage<small>2 bars. The staff held high, six crystals fall on them one after another wherever they are (in the air too); the last knocks them down. 250 damage in all (the last hit counts double); 0.75× inside a combo (about 188). Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv2 Super: Prism Barrage<small>2 bars. The staff held high, six crystals fall on them one after another wherever they are (in the air too); the last knocks them down. 280 damage in all (the last hit counts double); 0.75× inside a combo (about 188). Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3 Super: Crystal Storm<small>3 bars. The staff whirled mid, crystal shards rain in from every side, then one giant crystal. Up close it bounces them back to her. Up to sixteen hits, about 400 damage in all (40% of health, the last hit counts double); 0.75× inside a combo (about 290). Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
@@ -1624,8 +1624,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tbody>
           <tr><td>魔紋の封印（障害物）<small>素早く出せる設置技：彼女のすぐ前（約130px）の床に魔紋の封印が立ち、約5秒間残る。地上の相手は歩きもダッシュも、アーマーのない突進技も通り抜けられず、封印の縁で止まる。触れると足元から水晶が突き上がる：ダメージ60・打ち上げ・ガード不能で、封印は消える。ジャンプで飛び越えられる。封印は同時に一つまで：新しく立てると、もう一方は消える。彼女がやられると消える。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>遠隔の魔紋封印（障害物）<small>同じ魔紋の封印を、彼女の前方の決まった位置（Kが当たる場所、約260px。相手との距離に関係なし）に素早く立てる。封印は同時に一つまで：新しく立てると、もう一方は消える。彼女がやられると消える。封印で打ち上げた相手には、どれだけ遠くてもジャグルで追撃できる。</small></td><td class="cmd">← ← + K</td></tr>
-          <tr><td>クリスタルスマッシュ（空中）<small>空中で杖を振り下ろし、巨大な水晶を真下に叩きつける。ステージの半分まで届き、ダウン、70ダメージ。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>シャードスマッシュ（空中）<small>空中で杖を回して振り下ろし、水晶の欠片の束を高いところからゆっくり落とす。ステージの半分まで届き、落ちてくる間に見て避けられる。バウンド、70ダメージ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>クリスタルスマッシュ（空中）<small>空中で杖を振り下ろし、巨大な水晶を真下に叩きつける。ステージの半分まで届き、ダウン、130ダメージ。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>シャードスマッシュ（空中）<small>空中で杖を回して振り下ろし、水晶の欠片の束を高いところからゆっくり落とす。ステージの半分まで届き、落ちてくる間に見て避けられる。バウンド、130ダメージ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>波紋と紋章爆発<small>U・波紋：速い上段。近距離で追尾する。I・紋章爆発：近くても遠くても相手の位置に出る、遠距離追尾の爆発。</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
           <tr><td>床の紋<small>近距離で追尾する。相手の足元の床に出る、速い魔法陣。下段。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>重力井戸<small>強キック（上段）。重力の紋を相手の胸の高さに叩きつける。遠距離追尾。カウンターで打ち上げ。</small></td><td class="keys"><kbd>K</kbd></td></tr>
@@ -1640,7 +1640,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>重力領域（パワーアップ）<small>1ゲージ。56フレームの長い溜め（無敵なし、攻撃を受けると中断）のあと、杖を掲げて回すと、彼女のまわり約410pxに重力の領域が10秒間広がる。中にいる相手は歩き・ダッシュが半分の速さになり、ほとんどジャンプできない。彼女の術は自動で相手（空中も）に狙いが合う。彼女の攻撃は体力ダメージが1.25倍（ガードゲージへのダメージは変わらない）。その間、3つのオーブが周りを回り、攻撃が当たる（ガードされる）たびに光線を放つ。オーブ破裂は3つ同時に撃つ。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。最初の1フレームから技の終わりまでアーマー（1発耐える・無敵ではない）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ81）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ200・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
-          <tr class="super"><td>Lv2超必殺技：プリズムバラージ<small>2ゲージ。杖を高く掲げ、6つの水晶が相手のいる場所（空中でも）へ次々に降り注ぎ、最後の1発でダウン。合計250ダメージ（最後の1発は2倍）、コンボ中は0.75倍（約188）。発動中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv2超必殺技：プリズムバラージ<small>2ゲージ。杖を高く掲げ、6つの水晶が相手のいる場所（空中でも）へ次々に降り注ぎ、最後の1発でダウン。合計280ダメージ（最後の1発は2倍）、コンボ中は0.75倍（約188）。発動中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv3超必殺技：水晶の嵐<small>3ゲージ。杖を頭上で回し、四方から水晶の欠片が降り注ぎ、最後に巨大な水晶。至近距離なら手前にバウンド。最大16ヒット、合計約400ダメージ（体力の40%、最後の1発は2倍）、コンボ中は0.75倍（約290）。発動中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
@@ -1963,10 +1963,10 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Showdown<small>A parry from the 4th frame for 22 frames: she waits with her hands on the holsters. Attack her from the front and she draws first: Draw!, 60, lifts them into a juggle.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Bank Shot<small>High, 14F, guard −21, hit +2, 57. Fires at the floor in front: the bullet bounces up into them.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Double Heavy Shot<small>High, 23F, guard −21, 85, knocks down. Both guns raised, one huge shot. Slow to come out and very slow to recover.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Rain of Lead (in the air)<small>In the air, both guns pointed straight down and a heavy blast fired down at them: a knockdown for 70 damage.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Ricochet Dive (in the air)<small>In the air, a flip and a shot that bounces off the floor under them: a bounce for 70 damage.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Rain of Lead (in the air)<small>In the air, both guns pointed straight down and a heavy blast fired down at them: a knockdown for 90 damage.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Ricochet Dive (in the air)<small>In the air, a flip and a shot that bounces off the floor under them: a bounce for 94 damage.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Dead-Eye (power-up)<small>1 bar. A long gathering — 56 frames, not invincible, a hit cancels it — one gun to the sky, the other on them, and a golden sight closes on them. For 10 seconds every draw is 3 frames quicker, every bullet flies 35% faster, and every blow does 1.25× health damage (not more guard-meter damage).</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr><td>Guard Dash<span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
+          <tr><td>Guard Dash<span class="tg arm">Armor</span> (1/3 guard meter)<small>Mid. Costs a third of the guard meter, not MP. Armored from the first frame to the end of the blow (absorbs one hit, not invincible); it hits on about frame 15–17 from any range up to ~280 px, launches (71 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be thrown out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U with both guns holstered, then seizes and throws: 200 damage, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2 Super: Bullet Hail<small>2 bars. Five shots fanned from the hip, then a heavy one that knocks them down; the tracers strike wherever they are. 280 damage in all (the last hit counts double); 0.7× inside a combo (about 196). Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3 Super: High Noon<small>3 bars. Everything stops: ten shots at their body (high: guard standing or crouching), then one great last shot that knocks them flat. About 395 damage in all (40% of health); 0.7× inside a combo (about 275). Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
@@ -2019,8 +2019,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>決闘<small>4F目から22F間、ホルスターに手を添えて待つ。正面から攻撃されると先に抜く：抜き撃ち！60、打ち上げて追撃へ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>バンクショット<small>上段、発生14F、ガード−21、ヒット+2、57。目の前の床を撃ち、跳ねた弾が相手に当たる。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>ダブルヘビーショット<small>上段、発生23F、ガード−21、85、ダウン。両方の銃を構えて巨大な一発。発生も硬直もとても遅い。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>鉛の雨（空中）<small>空中で両方の銃を真下に向け、相手に重い一撃を撃ち込む。ダウン、70ダメージ。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>跳弾ダイブ（空中）<small>空中で宙返りして撃ち、床で跳ね返った弾が相手を打つ。バウンド、70ダメージ。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>鉛の雨（空中）<small>空中で両方の銃を真下に向け、相手に重い一撃を撃ち込む。ダウン、90ダメージ。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>跳弾ダイブ（空中）<small>空中で宙返りして撃ち、床で跳ね返った弾が相手を打つ。バウンド、94ダメージ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>デッドアイ（パワーアップ）<small>ゲージ1本。長い溜め（56F、無敵なし、被弾で中断）で片方の銃を空へ、もう一方を相手へ向け、金色の照準が絞られる。10秒間、抜く速さが3F速くなり、弾速が35%上がり、すべての攻撃のダメージが1.25倍（ガードゲージへのダメージは変わらない）。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ1/3）<small>中段。MPではなくガードゲージの1/3を使う。最初の1フレームから技の終わりまでアーマー（1発耐える・無敵ではない）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。両方の銃をしまって→→+Uのように突進し、つかんで投げる：200ダメージ、ダウン。上段：しゃがみかジャンプでかわせる。アーマーなし：突進中・つかみ動作中に攻撃を当てれば止められる。両方のパンチを同時に押す。出たばかりのパンチを上書きする。</small></td><td class="cmd">U + I</td></tr>
@@ -8305,6 +8305,25 @@ function fixAdv(a, d, h, r) {
   if (wasG && r && d.state === 'gbreak' && d.hp > 0) d.st = d.stun; // (any hit on a guard-broken fighter ends the stun)
   if (d && d.guardOutTrip) { d.guardOutTrip = false; popText(d.x, GROUND - d.y - 165, 'GUARD BREAK!', '255,120,130'); if (r === 'hit' && d.y <= 0 && d.state === 'hitstun' && d.hp > 0) { setState(d, 'gbreak'); d.stun = GBREAK_STUN; d.vx = 0; d.move = null; } }
   return r; }; }
+
+</script>
+    <script>
+'use strict';
+/* ================= MP from a blow (1.8.4, owner: 'the more we guard the more MP we should have, more than the person attacking; getting attacked gives more MP as well') =================
+   One rule for all 13 (used by the applyHit wrappers in spec-engine.js and alchemist.js). dmg = the blow's own damage before combo scaling, MP on a gauge of 300.
+     guarded it:  18 % (at least 5 for a move, 2 for each further blow of it)      was a flat 3 (2.4 %)
+     was hit:     14 %                                                             was 8 %
+     landed it:   12 %                                                             unchanged
+     had it guarded: 1.6 % (at least 1)                                            unchanged
+   So the guard always earns more than the attacker, even more than a blow that lands. Supers keep the old numbers (a guarded one of 17 blows would fill a bar). */
+const MP_RULE = { hit: 0.12, blocked: 0.016, taken: 0.14, guard: 0.18, guardMin: 5, guardNext: 2 };
+function mpGain(a, d, h, r) {
+  const M = d.mpMemo; if (M && M.t === game.frame && M.s === a.serial && M.h === h.dmg && M.r === r) return M.g; // (both wrappers ask about the same blow)
+  const g = mpGain0(a, d, h, r); d.mpMemo = { t: game.frame, s: a.serial, h: h.dmg, r, g }; return g; }
+function mpGain0(a, d, h, r) {
+  const dmg = (h && h.dmg) || 0, sup = h.superHit || (a.state === 'attack' && a.move && a.move.super), first = d.mpSer !== a.serial; d.mpSer = a.serial;
+  if (r === 'hit') return [Math.round(dmg * MP_RULE.hit), sup ? Math.round(dmg * 0.08) : Math.round(dmg * MP_RULE.taken)];
+  return [Math.max(1, Math.round(dmg * MP_RULE.blocked)), sup ? Math.max(3, Math.round(dmg * 0.024)) : Math.max(first ? MP_RULE.guardMin : MP_RULE.guardNext, Math.round(dmg * MP_RULE.guard))]; }
 
 </script>
     <script>
@@ -16477,7 +16496,7 @@ const AL_COST = { alFuse: 100, alOpus: 200, alOpusMax: 300, afCannon2: 200, afCa
 { const base = applyHit; applyHit = function (a, d, h) { // (the same meter gain as the spec fighters, on a 300 meter)
   const am = a && a.meter, dm0 = d && d.meter, r = base.apply(this, arguments), dmg = (h && h.dmg) || 0;
   if (dmg && (r === 'hit' || r === 'block') && a && d) {
-    const gA = r === 'hit' ? Math.round(dmg * 0.6 * MP_K) : Math.max(1, Math.round(dmg * 0.08 * MP_K)), gD = r === 'hit' ? Math.round(dmg * 0.4 * MP_K) : Math.max(3, Math.round(dmg * 0.12 * MP_K));
+    const [gA, gD] = mpGain(a, d, h, r); // (js/mp-rules.js)
     if (a.key === 'alchemist') a.meter = a.state === 'attack' && a.move && a.move.super ? am : Math.min(300, am + gA); // (no MP from his own super's hits)
     if (d.key === 'alchemist') d.meter = Math.min(300, dm0 + gD); }
   return r; }; }
@@ -20138,7 +20157,7 @@ const specDmg = (a, d, h) => { const mv = a.state === 'attack' && a.move, n = d.
 { const base = applyHit; applyHit = function (a, d, h) {
   const am = a && a.meter, dm0 = d && d.meter, r = base.apply(this, arguments), dmg = (h && h.dmg) || 0;
   if (dmg && (r === 'hit' || r === 'block') && a && d) {
-    const gA = r === 'hit' ? Math.round(dmg * 0.6 * MP_K) : Math.max(1, Math.round(dmg * 0.08 * MP_K)), gD = r === 'hit' ? Math.round(dmg * 0.4 * MP_K) : Math.max(3, Math.round(dmg * 0.12 * MP_K));
+    const [gA, gD] = mpGain(a, d, h, r); // (js/mp-rules.js)
     if (isSpec(a)) a.meter = a.state === 'attack' && a.move && a.move.super ? am : Math.min(300, am + gA); // (no MP from his own super's hits)
     if (isSpec(d)) d.meter = Math.min(300, dm0 + gD);
   }
@@ -30434,10 +30453,11 @@ if (HD_ON && typeof dmgTune === 'function') {
    (1) A combo without a super never does more than CB_MAX in all. A super inside it is not counted and adds its own damage on top.
    (2) CB_TUNE brings each fighter's strongest full combo (two lifts, two bounces, a finisher) to about that number:
        end  = damage of the blows from the third lift / bounce on (short combos do not change)
+       one / next = damage of the attack alone / of the attacks that follow it in a combo (Lyra, Jesse: owner, 'make them stronger, the combos a little too')
        over = [from, x]: damage of the blows once the combo has done that much (Tetsu, Uru: theirs were above it; Tanaka: his change of form starts the lifts and bounces again)
    Measure with tools/qa/full-course.js. Loaded after damage-tune.js and hohen-damage.js. */
-const CB_ON = true, CB_MAX = 289, CB_TUNE = { brawler: { over: [200, 0.38] }, tamer: { over: [215, 0.55] }, salary: { over: [220, 0.36] }, staff: { end: 1.42 }, psychic: { end: 1.1 }, paladin: { end: 1.4 }, kappa: { end: 1.93 },
-  gunman: { end: 1.11 }, alchemist: { end: 2.2 }, kagu: { end: 2.2 }, mirai: { end: 1.72 }, miles: { end: 1.25 } };
+const CB_ON = true, CB_MAX = 289, CB_TUNE = { brawler: { over: [200, 0.38] }, tamer: { over: [215, 0.55] }, salary: { over: [220, 0.36] }, staff: { end: 1.42 }, psychic: { one: 1.05, next: 1.2, end: 0.64 }, paladin: { end: 1.4 }, kappa: { end: 1.93 },
+  gunman: { one: 1.15, next: 1.2, end: 0.62 }, alchemist: { end: 2.2 }, kagu: { end: 2.2 }, mirai: { end: 1.72 }, miles: { end: 1.25 } };
 const cbDone = d => Math.max(0, (d.cbHp == null ? d.hp : d.cbHp) - d.hp - (d.cbSup || 0)); // what this combo has done so far, supers left out
 const cbRoom = d => CB_ON ? Math.max(0, CB_MAX - cbDone(d)) : 1e9;
 if (CB_ON) { const base = dmgTune;
@@ -30445,7 +30465,9 @@ if (CB_ON) { const base = dmgTune;
     let out = base.apply(this, arguments); const d = other(a); if (!d || h.noDmg) return out;
     if (!(d.combo > 1)) { d.cbHp = d.hp; d.cbSup = 0; }
     if (h.superHit || (a.move && a.move.super)) { d.cbSup += Math.min(out, d.hp); return out; }
-    const q = CB_TUNE[a.key]; if (q && d.combo > 1 && out > 0) { let k = 1; if (q.end && (d.rises || '').length >= 3) k *= q.end; if (q.over && cbDone(d) > q.over[0]) k *= q.over[1]; if (k !== 1) out = Math.max(1, Math.round(out * k)); }
+    const q = CB_TUNE[a.key], own = !(d.combo > 1) || d.comboSerial === a.serial, thr = a.move && (a.move.grab || a.move.kGrab); // (own: the attack that opened the combo, all of its blows)
+    if (q && q.one && own && out > 0 && !thr) out = Math.max(1, Math.round(out * q.one));
+    if (q && d.combo > 1 && out > 0) { let k = q.next && !own ? q.next : 1; if (q.end && (d.rises || '').length >= 3) k *= q.end; if (q.over && cbDone(d) > q.over[0]) k *= q.over[1]; if (k !== 1) out = Math.max(1, Math.round(out * k)); }
     return Math.min(out, cbRoom(d)); }; }
 
 </script>
@@ -30700,6 +30722,8 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
       'ミライ：空中攻撃がアーマー技に負けるように。',
       '全キャラ：ステージの端から端まで届く技をなくしました（大地踏み、水晶の嵐、大いなる業、ラッシュアワー急行、ミライの空中超必殺技など）。',
       'ホーエン：コンボのダメージをさらに下げました。',
+      'MP：ガードすると攻撃側より必ず多くたまるように（重い攻撃ほど多い）。攻撃を受けたときも増えやすく。',
+      'ライラ・ジェシー：攻撃力アップ（ライラ+5％、ジェシー+15％、連続技の2発目以降は+20％）。',
       '田中：憑依の直後からすぐ動けるように。コンボ中の憑依は発生も硬直もなし。直後に押したボタンも出ます。憑依を繰り返して続く終わらないコンボを修正。',
       '全キャラ：超必殺技を使わないコンボは最大289ダメージに。最大コンボの威力もほぼ同じに揃えました。',
       'コンボ見本：11人に「最大」コンボ（打ち上げ2回・バウンド2回・締め）を追加。',
@@ -34689,7 +34713,7 @@ const fpHeld = s => s === 'hitstun' || s === 'stunned';
   return base.apply(this, arguments); }; }
 /* 3. A new round and the training reset start clean: Kagura's burning blade, Hohen's golem, Lyra's seals, leftover push and float. */
 { const base = resetFighter; resetFighter = function (f) { const r = base.apply(this, arguments);
-  if (FP_ON && f) Object.assign(f, { kgFlame: false, kgHits: 0, kgIgnT: 0, kgOutT: 0, kgBurst: 0, gw: null, hgW: null, hwBuf: null, lyTrap: f.lyTrap ? {} : f.lyTrap, kb: 0, floatT: 0, jugMoves: 0, jug: 0, stunT: 0, kJug: false, fpL: null, fpEnd: 0, fpSafe: 0, fpDrop: null, lyR: null, jbR: null, mbR: null });
+  if (FP_ON && f) Object.assign(f, { mpSer: -1, mpMemo: null, kgFlame: false, kgHits: 0, kgIgnT: 0, kgOutT: 0, kgBurst: 0, gw: null, hgW: null, hwBuf: null, lyTrap: f.lyTrap ? {} : f.lyTrap, kb: 0, floatT: 0, jugMoves: 0, jug: 0, stunT: 0, kJug: false, fpL: null, fpEnd: 0, fpSafe: 0, fpDrop: null, lyR: null, jbR: null, mbR: null });
   return r; }; }
 { const base = resetPositions; resetPositions = function () { if (FP_ON) { game.superFlash = null; game.freeze = 0; game.slow = 0; } return base.apply(this, arguments); }; }
 
