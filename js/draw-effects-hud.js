@@ -564,7 +564,7 @@ function drawSuperFX(front) {
   ctx.beginPath(); ctx.moveTo(0, 168); ctx.lineTo(W, 150); ctx.lineTo(W, 206); ctx.lineTo(0, 224); ctx.closePath(); ctx.fill();
   ctx.font = `38px ${HUD}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const slide = (1 - Math.min(1, t / 10)) * 220 * (f.side === 0 ? -1 : 1);
-  ctx.fillText(L(sf.name, superJa(sf.name)), W / 2 + slide, 188);
+  ctx.fillText(L(superEn(sf.name), superJa(sf.name)), W / 2 + slide, 188);
   ctx.restore();
 }
 function drawPreview() {

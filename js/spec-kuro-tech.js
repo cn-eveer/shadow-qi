@@ -53,7 +53,7 @@ for (const k of ['ninja', 'brawler', 'staff']) { const r = SPEC_DATA[k].find(x =
   r.nm = 'Desperation Tackle'; r.c = '↓ + Punch + Kick'; /* (↓ + P + K: P + K is the 1-bar power-up) */ delete r.z; r.hits = [{ l: 'Desperation Tackle', h: 'mid', su: 16, ac: 6, rc: 26, g: -14, ht: 'hit:launch', a: [20, 75, 40, 130], dm: 70, tr: 150, cx: null }]; }
 // the follow-ups: string hits out of a technique (pressed during it, or in the first frames of its recovery)
 const KURO_FOLLOW = { cloneStrike: { lk: 'kfBoar', lp: 'kfSnake', hp: 'kfDog' }, teleKick: { lk: 'kfRat', hk: 'kfBull' }, swordSlash: { hp: 'kfCross' } };
-const KURO_FOLLOW_Z = { 'Snake Strike': '巳', 'Dog Bite Cut': '戌', 'Rat Dash Kick': '子', 'Ox Push': 'B', 'Horse Hoof Dive': 'B', 'Dog Cross Cut': '戌', 'Rat Low Sweep': '子', 'Rat Heel Drop': '子' }; // (the animal each one shows: B is the bull, drawn apart from the ox; in-air ↓ + K, Horse Hoof Dive, shows it too)
+const KURO_FOLLOW_Z = { 'Snake Strike': '巳', 'Dog Bite Cut': '戌', 'Rat Dash Kick': '子', 'Ox Push': 'B', 'Horse Hoof Dive': '午', 'Dog Cross Cut': '戌', 'Rat Low Sweep': '子', 'Rat Heel Drop': '子' }; // (the animal each one shows: B is the bull, drawn apart from the ox)
 // (display rows for the follow-ups: the sample combos and labels name them — the moves themselves are built in spec-engine.js)
 { const D = SPEC_DATA.ninja, by = c => D.find(r => r.c === c), FU = [['→ → + J', 'J', 'Boar Stomp Kick', 'high'], ['→ → + J', 'U', 'Snake Strike', 'low'], ['→ → + J', 'I', 'Dog Bite Cut', 'high'],
   ['→ → + K', 'J', 'Rat Dash Kick', 'mid'], ['→ → + K', 'K', 'Ox Push', 'mid'], ['→ → + I', 'I', 'Dog Cross Cut', 'high'], ['← ← + J', 'J', 'Rat Low Sweep', 'low'], ['← ← + J', 'K', 'Rat Heel Drop', 'high']];

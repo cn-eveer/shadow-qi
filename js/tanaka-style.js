@@ -335,7 +335,7 @@ CHARS.salary.chainRec = new Set(['s2', 's3', 's4', 'sl2']); // (the string ids o
 
 // ---------- no more possession as a form: nothing calls the angel or the devil any more (the pre-round call, the training dummy's form picker) ----------
 { const base = prePossessTick; prePossessTick = function (f, t) { if (f && f.key === 'salary' && isSpec(f)) return; return base.apply(this, arguments); }; }
-{ const base = setDummyForm; setDummyForm = function (f, form) { if (f && f.key === 'salary' && isSpec(f)) return; return base.apply(this, arguments); }; }
+{ const base = setDummyForm; setDummyForm = function (f, form) { if (f && f.key === 'salary' && isSpec(f)) { /* (1.8.4: the angel's and the devil's moves are in the training list, so the dummy takes the form of the chosen one) */ if (form) { if (f.taMode !== form) taStartMode(f, form); f.taModeT = TA_MODE.t; } else if (f.taMode) { f.taMode = null; f.taModeT = 0; f.ch = CHARS.salary; } return; } return base.apply(this, arguments); }; }
 
 // ---------- his sample combos (they are also the CPU's combo routes) ----------
 const TANAKA_COMBOS = [
@@ -702,7 +702,7 @@ Object.assign(SPEC.salary.HT, { 'Overtime Uppercut': 'high', 'Necktie Flick': 'h
 
 // a new demo or round starts with no cooldown (the fighters are reused between demos)
 { const base = setupDemo; setupDemo = function () { const r = base.apply(this, arguments); for (const f of fighters) if (f) { f.taCD = 0; f.rAll = ''; f.taCapOn = false; f.taRecLeft = 0; f.mBounced = false; f.relaunched = false; f.kRelaunch = false; f.kJug = false; f.kSkipLandB = false; f.bounceOnLand = false; f.jug = 0; f.jugMoves = 0; f.kJugN = 0; } return r; }; }
-{ const base = resetPositions; resetPositions = function () { const r = base.apply(this, arguments); for (const f of fighters) if (f && f.key === 'salary') { f.taCD = 0; f.taMode = null; f.taModeT = 0; f.taRecLeft = 0; } return r; }; } // (1.7.16, owner: R in training resets his possession cooldown (and any form) too)
+{ const base = resetPositions; resetPositions = function () { const r = base.apply(this, arguments); for (const f of fighters) if (f && f.key === 'salary') { f.taCD = 0; if (f.taMode && isSpec(f)) f.ch = CHARS.salary; f.taMode = null; f.taModeT = 0; f.taRecLeft = 0; } return r; }; } // (1.7.16, owner: R in training resets his possession cooldown (and any form) too)
 { const base = startRound; startRound = function () { const r = base.apply(this, arguments); for (const f of fighters) if (f) { f.taCD = 0; f.rAll = ''; f.taCapOn = false; f.taRecLeft = 0; } return r; }; }
 
 // ---------- the angel's and the devil's own normals and strings (the possessed forms no longer borrow the office worker's) ----------

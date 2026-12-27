@@ -3,7 +3,7 @@
    (1) AB = the owner's picks: one special per fighter (two for Miles) goes straight through armor (also the Guard Dash's) and hits as if there were none; the armor shatters.
        Owner's frames for all of them: a BODY blow, the first hit on frame 7 (AB_SU, as the training readout counts), AB_REC = 40 recovery on a hit, a guard and a miss alike, -28 on guard.
        As an opener it never leads to a juggle: lifts are plain knock-downs, long stuns are cut. An armor break never has armor itself.
-       Same animation, new frames: Tanaka, Hohen, Uru, Miles x2. NEW moves (js/armor-break-new.js, AB_NEW): Tetsu, Lyra, Kappa, Jesse; the technique that was on that command
+       Same animation, new frames: Tanaka (one in each form: → → + K, as the angel or the devil → → + I), Hohen, Uru, Miles x2. NEW moves (js/armor-break-new.js, AB_NEW): Tetsu, Lyra, Kappa, Jesse; the technique that was on that command
        still comes out as a follow-up into a combo (the opponent already reeling): there every one of these keeps its old form and frames, so the combos do not change.
        Row: [guard minus, advantage on hit (null = knock-down)]. Aldric, Kuro, Mei, Mirai and Kagura have none (owner). How they look: js/armor-break-looks.js.
    (2) An anti-air (aaBlow) also goes through the armor of someone who attacks from the air, and Jesse's Sky Shot is aimed at a jumper in reach instead of passing under them.
@@ -12,7 +12,7 @@ let AB_ON = true;
 const AB_SU = 6, AB_REC = 41, AB_NEW = {}; // (data: the readout shows 7 and 40)
 // (AB_NEW: key -> { from: the label it takes the place of, make(f, o) }, js/armor-break-new.js)
 const AB = {
-  salary: { 'Rush Hour Kick': [-28, null] }, alchemist: { 'Elbow Drive': [-27, 5] }, tamer: { 'Garu: Wall Pounce': [-28, null] }, miles: { 'Straight Line': [-28, 4], 'Charge Dash': [-28, null] },
+  salary: { 'Rush Hour Kick': [-28, null], 'Halo Fist': [-28, null], 'Savage Maul': [-28, null] }, alchemist: { 'Elbow Drive': [-27, 5] }, tamer: { 'Garu: Wall Pounce': [-28, null] }, miles: { 'Straight Line': [-28, 4], 'Charge Dash': [-28, null] },
   brawler: {}, psychic: {}, kappa: {}, gunman: {} };
 const abRow = (key, mv) => { if (!AB_ON || !mv || !AB[key]) return null; const l = mv.abL || mv.label; return AB[key][l] || null; };
 { const base = armorProbe; armorProbe = function (f) { return abRow(f && f.key, f && f.move) ? false : base.apply(this, arguments); }; } // (no armor, so no guard meter to start it)

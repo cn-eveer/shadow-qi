@@ -1,0 +1,18 @@
+// What each ground command really does, for the CPU: [near, far] start gap it hits a standing opponent from, frame of its first hit, guard advantage, height (h head, b body, m overhead, l low),
+// [near, far] against someone jumping in (0,-1 = no anti-air), flags: p projectile, x armor break, t cannot be guarded. = the table CPU_MV in js/cpu-smart.js. Re-run after changing moves.
+// one fighter per process: put window.KS = ['miles'] in front.  node tools/qa/run.js $PWD tools/qa/cpu-moves.js
+trainingUpkeep = () => {}; const out = {}, idle = { h: 0, down: false, up: false, btn: null, sup: false, ff: false, bb: false, charge: false }, B = { U: 'lp', I: 'hp', J: 'lk', K: 'hk' };
+const GAPS = [60, 100, 140, 180, 220, 260, 300, 340, 400, 460], FREE = ['stand', 'crouch', 'walk', 'guard', 'dash'];
+for (const kk of window.KS || [...CHAR_ORDER, 'salary:angel', 'salary:devil']) { const [k, form] = kk.split(':'); out[kk] = {}; const foe = k === 'brawler' ? 'kagu' : 'brawler';
+  const run = (c, gap, mode) => { game.p1Char = k; game.p2Char = foe; startMatch(true, false, false); game.phase = 'fight'; const [a, o] = fighters; for (let i = 0; i < 5; i++) fightTick(); a.x = 480 - gap / 2; o.x = 480 + gap / 2; a.facing = 1; o.facing = -1; a.meter = 300; if (form) startPossession(a, form);
+    let t = 0, sent = 0, hit = -1, res = '', low = 0, aF = -1, dF = -1, fl = '', ab = 0; const p = c.length > 1 ? c.slice(0, -1) : '', inp = { ...idle, btn: B[c.slice(-1)], ff: p === 'ff', bb: p === 'bb', down: p === 'd' }, t0 = mode === 'air' ? 14 : 2;
+    a.ctrl = { read: () => t === t0 ? inp : idle }; o.ctrl = { read: () => mode === 'air' ? { ...idle, up: t < 3, h: t < 3 ? -1 : 0 } : mode === 'gs' ? { ...idle, h: 1 } : mode === 'gc' ? { ...idle, h: 1, down: true } : idle };
+    const base = applyHit; applyHit = function (x, d, h) { const br = x === a && abBreaks(x, h), r = base.apply(this, arguments); if (x === a && d === o && r && hit < 0) { hit = t; res = r; if (h.proj) fl += 'p'; if (br) fl += 'x'; if (mode === 'air' && d.state !== 'knock' && r !== 'hit') hit = -1; } return r; };
+    let lab = ''; for (t = 0; t < 170; t++) { const y0 = o.y; fightTick(); if (a.state === 'attack' && a.move && !lab) lab = a.move.label; if (mode === 'air' && hit === t && y0 <= 10) hit = 999; if (hit >= 0) { if (aF < 0 && a.state !== 'attack' && a.y <= 0) aF = t; if (dF < 0 && FREE.includes(o.state)) dF = t; if (aF >= 0 && dF >= 0 && t > hit + 3) break; } else if (t > 95 || (mode === 'air' && t > 60)) break; }
+    applyHit = base; return { hit, res, f: hit - t0 + 1, adv: aF >= 0 && dF >= 0 ? dF - aF : null, fl, lab }; };
+  for (const p of ['', 'd', 'ff', 'bb']) for (const b of 'UIJK') { const c = p + b; let lo = 0, hi = -1, f = 99, fl = '', lab = ''; const ok = [];
+    for (const g of GAPS) { const r = run(c, g, 'hit'); lab = lab || r.lab; if (r.hit >= 0 && r.res === 'hit') { ok.push(g); f = Math.min(f, r.f); fl = fl || r.fl; } } if (!ok.length) continue; lo = ok[0]; hi = lo; for (const g of GAPS) if (ok.includes(g) && g > hi) { if (GAPS.indexOf(g) - GAPS.indexOf(hi) > 1) break; hi = g; }
+    const mid = ok[ok.length >> 1], gs = run(c, mid, 'gs'), gc = run(c, mid, 'gc'), G = gs.res === 'block' ? gs : gc.res === 'block' ? gc : null; let ht = gs.res === 'hit' && gc.res === 'hit' ? 't' : gs.res === 'hit' ? 'l' : gc.res === 'hit' ? 'm' : gc.res === 'block' ? 'b' : 'h';
+    const air = GAPS.filter(g => g >= 100 && g <= 340).filter(g => { const r = run(c, g, 'air'); return r.hit >= 0 && r.hit < 999 && r.res === 'hit'; });
+    out[kk][c] = [lo, hi, f, G ? G.adv : 0, ht + [...new Set(fl)].join(''), air[0] || 0, air[air.length - 1] || -1, lab]; } }
+return out;

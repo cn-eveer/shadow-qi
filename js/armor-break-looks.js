@@ -12,6 +12,8 @@ const ABL_IN = 3, ABL_OUT = 3;
 const ablP = (t, hd, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l) => ({ t, hd, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l, c: 0, tw: 0, pt: 0, za1: 0, za2: 0, zl1: 0, zl2: 0 });
 const ABL_P = { // [the load, where the cracks sit]
   'Rush Hour Kick': [ablP(-18, 14, 206, 228, -92, -66, 128, 26, -8, -18), 'f1'],    // tall, briefcase arm up behind the head, the kicking knee cocked high (overhead)
+  'Halo Fist': [ablP(-16, 12, -62, 34, 78, 96, 72, 8, -26, -44), 'h1'],              // the angel: the palm drawn far back, chest open, the other hand aiming
+  'Savage Maul': [ablP(-12, 8, 208, 236, 196, 222, 96, 10, -30, -58), 'h1'],         // the devil: both claws high behind the head
   'Elbow Drive': [ablP(2, -2, -34, 78, 56, 78, 54, 6, -24, -46), 'e1', 0.55],             // upright, the elbow cocked far behind him
   'Garu: Wall Pounce': [ablP(18, -10, 98, 94, -78, 34, 84, -8, -44, -70), 'garu'],  // braced, one arm pointing the cat at them
   'Straight Line': [ablP(56, -46, 24, 10, -98, -72, 96, -40, -34, -62), 'h1'],      // the sprinter's set

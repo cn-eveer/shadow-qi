@@ -52,7 +52,7 @@ function abnFrame(f, o, mf) {
 for (const [k, name, from] of [['brawler', 'Iron Brow', 'Qi Scoop'], ['psychic', 'Crystal Oar', 'Crystal Shard'], ['kappa', 'Shell Gate', 'Water Cannon'], ['gunman', 'Breech Lance', "Make 'em Dance"]]) {
   AB_NEW[k] = { from, name, at: ABN[name].at, make: (f, o) => { f.facing = Math.sign(o.x - f.x) || f.facing; return { id: 'ab_' + k, label: name, abNew: name, abFrom: { ...(f.pose || POSES.idle), hu: null, sx: 0 }, abBox: abnBox(name, f.ch), active: 10, dmg: ABN[name].dmg, wind: 'idle', pose: 'idle', poseFn: k === 'kappa' ? null : f2 => abnPose(f2), onFrame: abnFrame, push: 2.4, bstun: 12, stun: 20, hitstop: 11, gdrain: 12 }; } };
   AB[k][name] = [-27, ABN[name].hit == null ? null : ABN[name].hit + 1]; LABEL_JA[name] = ABN[name].ja; if (HEIGHTS[k]) HEIGHTS[k][name] = 'mid'; if (SPEC[k] && SPEC[k].HT) SPEC[k].HT[name] = 'mid'; }
-for (const T of [HEIGHTS.salary, SPEC.salary && SPEC.salary.HT]) if (T) T['Rush Hour Kick'] = 'mid'; OVH_EXEMPT.add('Rush Hour Kick'); // (Tanaka: same animation, a body blow now)
+for (const T of [HEIGHTS.salary, SPEC.salary && SPEC.salary.HT]) if (T) T['Rush Hour Kick'] = T['Halo Fist'] = T['Savage Maul'] = 'mid'; for (const l of ['Rush Hour Kick', 'Savage Maul']) OVH_EXEMPT.add(l); // (Tanaka: same animation, a body blow now)
 // ---- what only these four draw
 let KP_PEEK = false; // (js/draw-fighters.js: the kappa looks back over his shoulder)
 const abnLive = f => f && f.state === 'attack' && f.move && f.move.abNew ? f.move : null;

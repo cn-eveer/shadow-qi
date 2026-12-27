@@ -55,9 +55,9 @@
   const OWN = { brawler: { inv: [' Tetsu’s charges are like this only while they start up; shots still hurt him.', 'テツの突進は発生中だけこれ。射撃は当たる。'] },
     mirai: { inv: [' Mirai’s air attacks are like this. Anti-air and armored moves still catch her.', 'ミライの空中攻撃もこれ。対空技とアーマー技は当たる。'] } };
   const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', 'アーマー破り'], prj: ['Projectile', '飛び道具'] };
-  const BRK = { brawler: ['ffJ'], psychic: ['ffU'], kappa: ['ffI'], gunman: ['bbI'], salary: ['ffK'], alchemist: ['bbI'], tamer: ['ffK'], miles: ['ffK', 'bbK'] }; // (js/armor-break.js)
+  const BRK = { brawler: ['ffJ'], psychic: ['ffU'], kappa: ['ffI'], gunman: ['bbI'], salary: ['ffK', 'angel:ffI', 'devil:ffI'], alchemist: ['bbI'], tamer: ['ffK'], miles: ['ffK', 'bbK'] }; // (js/armor-break.js)
   // shots and thrown things: what the damage run saw as a projectile (6th number of js/move-damage.js), plus those the engine hits with a box of its own; minus Lyra's spells that appear on the spot
-  const PRJ = { ninja: ['air:ffU'], brawler: ['ffO'], psychic: ['bbO', 'air:ffU'], kappa: ['ffI'], gunman: ['bbO', 'ffO'], alchemist: ['air:ffU'], mirai: ['bbO'] }, NOPRJ = { psychic: ['bbJ', 'bbK', 'ffI', 'ffJ'] };
+  const PRJ = { ninja: ['air:ffU'], psychic: ['bbO', 'air:ffU'], gunman: ['bbO', 'ffO'], alchemist: ['air:ffU'], mirai: ['bbO'] }, NOPRJ = { psychic: ['bbJ', 'bbK', 'ffI', 'ffJ'] };
   const DM = [['Hit / counter', 'Guarded', 'Guard meter', 'Their MP: hit / guard'], ['命中・<wbr>カウンター', 'ガード時', 'ガード<wbr>ゲージ', '相手のMP<br>命中/ガード']];
   const norm = x => x.replace(/(Punch ?\+ ?Kick|パンチ ?[+＋] ?キック|P ?[+＋] ?K(?![a-z]))/g, 'O').replace(/O ?\/ ?O\b/g, 'O').trim();
   const AIR = /\(in air\)|\(air\)|（空中）|（?空中）?で?\s*[：:]?|in the air\s*[:：]?|in air\s*[:：]?|^air\s/i;
@@ -67,7 +67,8 @@
     if (/^[UIJK]( [UIJK])+$/.test(x)) x = x.length === 3 && !/^(.) \1$/.test(x) ? '' : x.split(' ').join(', ');
     const r = x.split(/\s*,\s*/).map(y => { const m = y.match(/^(→ → \+ |← ← \+ |← → \+ |↓ \+ )?([UIJKO])$/); if (!m) return null; const d = m[1] || ''; return (d[0] === '↓' ? 'd' : d.startsWith('→') ? 'ff' : d.startsWith('← ←') ? 'bb' : d.startsWith('← →') ? 'bf' : '') + m[2]; });
     return r.every(Boolean) && r.length < 9 ? (air ? 'air:' : '') + r.join(',') : null; };
-  const mdRow = window.mdRow = tr => { const c = mdCode(tr.lastElementChild.textContent.trim()); return c && !c.startsWith('air:') && [...tr.children[0].querySelectorAll('small')].some(s => /^(In the air|空中で)/.test(s.textContent.trim())) ? 'air:' + c : c; }; // (Lyra's air rows say it in the text, not in the command)
+  const formOf = tr => { const b = tr.closest('[data-form]'); return b ? b.dataset.form + ':' : ''; }; // (Tanaka's possessed forms have tables of their own: 'angel:ffU')
+  const mdRow = window.mdRow = tr => { const F = formOf(tr), c0 = mdCode(tr.lastElementChild.textContent.trim()), c = c0 && F ? F + c0 : c0; if (F) return c; return c && !c.startsWith('air:') && [...tr.children[0].querySelectorAll('small')].some(s => /^(In the air|空中で)/.test(s.textContent.trim())) ? 'air:' + c : c; }; // (Lyra's air rows say it in the text, not in the command)
   const clsOf = t => /頭|head/i.test(t) ? 'h' : /胴|body/i.test(t) ? 'b' : /中段|^Mid/i.test(t) ? 'm' : /下段|^Low/i.test(t) ? 'l' : /上段|^High/i.test(t) ? 'H' : '';
   // short intros, the same shape for all 13 (owner: the long ones were hard to read): look / how to play / special rule, one line each, in three colours
   const INTRO = {
@@ -101,9 +102,9 @@
       const td = tr.children[0], cmd = tr.children[1].textContent.trim();
       const name = [...td.childNodes].filter(n => !(n.nodeType === 1 && (n.tagName === 'SMALL' || n.tagName === 'SPAN'))).map(n => n.textContent).join('').trim();
       const lab = document.createElement('td'); lab.className = 'lab';
-      const chip = td.querySelector(':scope > .ht'), said = chip ? chip.textContent : '', obs = seen[code(cmd)];
+      const chip = td.querySelector(':scope > .ht'), said = chip ? chip.textContent : '', obs = formOf(tr) ? '' : seen[code(cmd)];
       const extra = td.querySelector('.tg.ovh, .tg.low'), alt = extra ? (extra.classList.contains('ovh') ? 'm' : 'l') : ''; if (extra) extra.remove();
-      let c = clsOf(said) || alt; if (c === 'H') c = obs === 'b' ? 'b' : 'h'; if (!c) c = /^U ?\+ ?I$/.test(cmd) ? 't' : obs || '';
+      let c = clsOf(said) || alt; if (c === 'H') c = obs === 'b' ? 'b' : 'h'; if (!c) c = /^U ?\+ ?I$/.test(cmd) || /^(Hell Chain|地獄の鎖)$/.test(name) ? 't' : obs || '';
       if (mdCode(cmd) === 'dO') c = 'b'; // (the Guard Dash: a body blow for everyone, guarded standing or crouching)
       if (chip) chip.remove();
       if (c) { used.add(c); const hits = said.split('·')[1]; lab.insertAdjacentHTML('beforeend', `<span class="ht ht-${c}">${HEAD[c][li]}</span>` + (hits ? `<span>${hits.trim()}</span>` : '')); }
@@ -132,7 +133,7 @@
     (card.querySelector('.tidybtn') || card.querySelector('h2')).after(box);
   }
   const group = (tr, cmd) => tr.classList.contains('super') || /Punch ?\+ ?Kick|パンチ ?\+ ?キック|P ?\+ ?K/.test(cmd) && !/↓/.test(cmd) ? 'v'
-    : /↓ ?\+ ?(Punch|P ?\+|パンチ)|^U ?\+ ?I$/.test(cmd) ? 'o' : /in air|空中/i.test(cmd) ? 'a' : /[→←]/.test(cmd) ? 's' : 'n';
+    : /↓ ?\+ ?(Punch|P ?\+|パンチ)|^U ?\+ ?I$/.test(cmd) ? 'o' : /in (the )?air|空中/i.test(cmd) ? 'a' : /[→←]/.test(cmd) ? 's' : 'n';
   for (const card of document.querySelectorAll('article.card[data-lang]')) {
     const ja = card.dataset.lang === 'ja', li = ja ? 1 : 0; card.classList.add('tidy');
     for (const el of card.querySelectorAll('.blurb, p.note, td small, h3')) if (!el.querySelector('*')) el.textContent = clean(el.textContent);
