@@ -23,8 +23,8 @@ const TH_WAY = {
   sling: { rel: 25, vx: 10, vy: 2, grip: 1, v: [[5, 48, 70, 10], [10, 14, 146, -50], [15, -52, 104, -105], [20, 10, 152, -20], [25, 72, 112, 88]], a: [[0, 'reach'], [5, 'clinch'], [10, 'press'], [15, 'back'], [20, 'press'], [25, 'hurl'], [30, 'hurl']] },
   jet:   { rel: 24, vx: 6, vy: -5, grip: 1, fx: 'jet', v: [[5, 46, 70, 10], [10, 40, 120, -60], [14, 26, 164, -180], [19, 50, 172, -300], [24, 76, 104, -270]], a: [[0, 'reach'], [5, 'squat'], [10, 'press'], [14, 'wind'], [19, 'press'], [24, 'hurl'], [29, 'hurl']] },
   float: { rel: 23, vx: 2, vy: -6, grip: 0, fx: 'psy', v: [[6, 92, 86, 14], [14, 98, 150, 46], [19, 98, 158, 74], [23, 112, 34, 90]], a: [[0, 'reach'], [5, 'call'], [18, 'call'], [23, 'cast'], [29, 'cast']] } };
-const TH_OF = { ninja: 'hip', kagu: 'hip', staff: 'sling', miles: 'sling', gunman: 'slam', salary: 'slam', brawler: 'high', paladin: 'high', kappa: 'high', mirai: 'jet', psychic: 'float' };
-const TH_CUT = { ninja: 13, kagu: 13, paladin: 32, kappa: 32, brawler: 24, staff: 29, miles: 29, mirai: 20, psychic: 13, gunman: 9, salary: 9 }; // (frames taken off their time on the floor: the hold is part of the old knockdown time)
+const TH_OF = { ninja: 'hip', kagu: 'hip', staff: 'sling', miles: 'sling', kanade: 'high', gunman: 'slam', salary: 'slam', brawler: 'high', paladin: 'high', kappa: 'high', mirai: 'jet', psychic: 'float' };
+const TH_CUT = { ninja: 13, kagu: 13, paladin: 32, kappa: 32, brawler: 24, staff: 29, miles: 29, kanade: 24, mirai: 20, psychic: 13, gunman: 9, salary: 9 }; // (frames taken off their time on the floor: the hold is part of the old knockdown time)
 const thEase = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 const thOf = a => { const T = a && a.th; return T && a.state === 'attack' && a.move === T.mv ? T : null; };
 function thKey(K, t) { let i = 0; while (i < K.length - 1 && t >= K[i + 1][0]) i++; const A = K[i], B = K[Math.min(i + 1, K.length - 1)]; return [A, B, B === A ? 0 : thEase((t - A[0]) / (B[0] - A[0]))]; }

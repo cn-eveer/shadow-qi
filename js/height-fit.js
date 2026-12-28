@@ -80,7 +80,7 @@ const UR_TRIM_ONLY = true;
 // Every fighter (1.7.16, owner: 'for all the attacks'): whatever built the hit box (limb chain, staff, sword, a single rectangle), it is clipped into the band of
 // the blow's class so a 上段（頭） blow hits the head, a 上段（胴） blow the body and a 下段 blow the legs. Only against a target on their feet; the original
 // is kept when nothing would be left (the limb never got there), Lyra's spells and Uru / Hohen (their own parts) are left alone.
-const HF_CLIP_SKIP = new Set(['psychic', 'alchemist', 'tamer']); // (1.7.16, owner 'hit box = drawing': Uru's blows are his animals' own drawn parts; clipping them to the opponent's band left boxes floating above the tusk / the tiger)
+const HF_CLIP_SKIP = new Set(['psychic', 'alchemist', 'tamer', 'kanade']); // (1.7.16, owner 'hit box = drawing': Uru's blows are his animals' own drawn parts; clipping them to the opponent's band left boxes floating above the tusk / the tiger)
 let HF_STRICT = new Set(['staff']);
 function hfClipAll(a, mv, hb, boxes, o) {
   try {

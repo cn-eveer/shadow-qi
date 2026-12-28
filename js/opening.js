@@ -90,9 +90,11 @@ function opRenderMatch(i, k) { // the live game, filmed: zoomed in on the fight,
   const behind = t => t === 'clone' || t === 'decoy' || t === 'guardShadow';
   drawProjs(projs.filter(p => behind(p.type)));
   for (const f of fighters) if (f.golem && typeof drawGolemBack === 'function') drawGolemBack(f);
+  if (typeof knBack === 'function') for (const f of fighters) knBack(f); // (Kanade's band-mates and stage, behind everyone)
   for (const f of fighters) if (f.spirit) { if (f.alt) drawInAltHue(() => drawSpirit(f)); else drawSpirit(f); } // Kuro's spirit animals, behind everyone (the second fighter's in another hue)
   for (const f of [...fighters].sort((p, q) => (p.state === 'attack' ? 1 : 0) - (q.state === 'attack' ? 1 : 0))) drawFighter(f);
   for (const f of fighters) if (f.golem) drawGolemFront(f); // (Magnum Opus: the stones flying onto them, and the shell of rock)
+  if (typeof knFront === 'function') for (const f of fighters) knFront(f); // (Kanade's sounds, and whoever he put to sleep)
   drawFlood(); // (the Great Flood's water shows in the reel too)
   drawProjs(projs.filter(p => !behind(p.type)));
   drawParts();
@@ -591,10 +593,12 @@ function renderCore() {
   for (const f of fighters) if (!f.hidden && !f.shadow) drawShadow(f.x, f.y, f.ch.scale);
   drawProjs(projs.filter(p => behind(p.type)));
   for (const f of fighters) if (f.golem && typeof drawGolemBack === 'function') drawGolemBack(f);
+  if (typeof knBack === 'function') for (const f of fighters) knBack(f); // (Kanade's band-mates and stage, behind everyone)
   for (const f of fighters) if (f.spirit) { if (f.alt) drawInAltHue(() => drawSpirit(f)); else drawSpirit(f); } // Kuro's spirit animals, behind everyone (the second fighter's in another hue)
   const order = [...fighters].sort((p, q) => (p.state === 'attack' ? 1 : 0) - (q.state === 'attack' ? 1 : 0));
   for (const f of order) drawFighter(f);
   for (const f of fighters) if (f.golem) drawGolemFront(f); // (Hohen: the golem's stones flying onto him, or onto them)
+  if (typeof knFront === 'function') for (const f of fighters) knFront(f); // (Kanade's sounds, and whoever he put to sleep)
   } finally { untweenFighters(held); }
   drawFlood(); // the Great Flood's water, over their feet
   drawProjs(projs.filter(p => !behind(p.type)));
