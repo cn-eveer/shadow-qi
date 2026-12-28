@@ -3,18 +3,18 @@
    Every blow asks where the opponent is NOW, nothing switches the super off:
      jumped over him and behind him = never hit (S.over; only a JUMP across counts, a user who runs past somebody still hits them)
      in front = hit, or guarded (guard always works, standing or crouching, also on landing)
-     SR_ANS, what the picture shows: jump = the blows run low, one jump clears them until it comes down | duck = the blows run at head height, over a crouch for as long as it is held | step = they fall on a mark (SR_R px each side), and only there
+     SR_ANS, what the picture shows: jump = the blows run low, one jump clears them until it comes down | duck = the blows run at head height, over a crouch for as long as it is held | step = they fall on a mark (SR_R px each side), and only there (the drawn pool is 62 px each side, plus half a body); until it touches somebody the user stays SR_SHORT px short of the mark, so what is drawn ends there too; a back dash off the mark carries to SR_OFF px
      over a duck / jump super a jumper whose feet are above SR_HIGH is out of its way too; a second jump in front is not safe.
    A forward jump against a super is carried over its user (srOver: lands SR_BEHIND px behind, at most SR_VX px a frame; in a corner the user makes room by moving forward), like jumping over a Guard Dash.
    The user never turns round while it runs. A super that catches a reeling opponent (combo) connects in full, as before.
    SR_REACT: at least this many frames between the end of the flash and the opening blow. Not in the table: Hohen's (own rules, js/hohen-opus.js). */
 let SR_ON = true;
-const SR_REACT = 20, SR_R = 62, SR_FAR = 380, SR_HIGH = 100, SR_BEHIND = 85, SR_VX = 14, SR_ANS = SR_LIST; // (the answer per super: js/super-answers.js, also read by the move list)
+const SR_REACT = 20, SR_R = 82, SR_SHORT = 100, SR_OFF = 135, SR_FAR = 380, SR_HIGH = 100, SR_BEHIND = 85, SR_VX = 14, SR_ANS = SR_LIST; // (the answer per super: js/super-answers.js, also read by the move list)
 const SR_PASS = /^ml/; // (Miles runs through people: once he is jumped over, his runs play further on, away from them)
 const srReel = d => !!(d.juggle || d.kJug || ['hitstun', 'knock', 'down', 'getup', 'stunned', 'slashed', 'gbreak', 'ko'].includes(d.state));
 const srOpen = m => m.kHits && m.kHits.length ? m.kHits[0].su - 2 + (m.kHits[0].act || 3) + 2 : m.startup + 16; // the last frame of the opening blow
 const srAir = d => (d.y > 0 || game.frame - (d.srLand || -99) < 6) && !srReel(d); // (six frames of grace on landing: time for a held-back guard to come up)
-const srSafe = (S, d) => !!(S.over || !S.raw && ( S.a === 'jump' && srAir(d) && S.jumps < 2 || S.a !== 'step' && srAir(d) && d.y > SR_HIGH && S.jumps < 2 || S.a === 'duck' && d.y <= 6 && (d.state === 'crouch' || d.move && d.move.crouch || (typeof hfCrouchCapOf === 'function' && !!hfCrouchCapOf(d))) || S.a === 'step' && Math.abs(d.x - S.x) > SR_R));
+const srSafe = (S, d) => !!(S.over || !S.raw && ( S.a === 'jump' && srAir(d) && S.jumps < 2 || S.a !== 'step' && srAir(d) && d.y > SR_HIGH && S.jumps < 2 || S.a === 'duck' && d.y <= 6 && (d.state === 'crouch' || d.move && d.move.crouch || (typeof hfCrouchCapOf === 'function' && !!hfCrouchCapOf(d))) || S.a === 'step' && (Math.abs(d.x - S.x) > SR_R || d.srOver && d.y > 40)));
 const srOf = f => { const m = f && f.state === 'attack' && f.move, S = m && m.super && m.sr; return SR_ON && S && !S.got ? S : null; }; // the running super of f that has touched nobody yet
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments), m = f && f.move;
   if (!SR_ON || !m || !mv.super || !m.super || m.sr !== undefined || !SR_ANS[m.id]) return r;
@@ -41,6 +41,8 @@ const srOf = f => { const m = f && f.state === 'attack' && f.move, S = m && m.su
 { const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments), J = f && f.srOver;
   if (f) { if (f.y > 0) f.srUp = true; else if (f.srUp) { f.srUp = false; f.srLand = game.frame; } }
   if (f && o) { const S = srOf(o); if (S && !S.over && f.y > 6 && (f.x - o.x) * S.dir < -4) S.over = true; if (S && S.over && f.y <= 0 && !SR_PASS.test(o.move.id) && (f.x - o.x) * S.dir > 12) S.over = false; }
+  { const S = f && srOf(f), f2 = f; if (S && S.a === 'step' && !S.raw) { const p0 = S.ux == null ? f2.x : S.ux, a0 = (S.x - p0) * S.dir, a1 = (S.x - f2.x) * S.dir; if (a1 < SR_SHORT) f2.x = clamp(S.x - S.dir * Math.min(SR_SHORT, Math.max(a1, a0) + (a0 < SR_SHORT ? 14 : 0)), WALL_L, WALL_R); S.ux = f2.x; } } // (after everything that moves him)
+  if (f && o && f.state === 'bdash' && f.y <= 6) { const S = srOf(o), off = S && S.a === 'step' ? (f.x - S.x) * S.dir : -1; if (off > 0 && off < SR_OFF) f.x = clamp(f.x + S.dir * Math.min(5, SR_OFF - off), WALL_L, WALL_R); }
   if (!J) return r;
   if (f.y <= 0 || f.state !== 'jump' || J.o !== o) { f.srOver = null; return r; }
   const g = G * (f.jumpG || 1), t = Math.max(1, (f.vy + Math.sqrt(Math.max(0, f.vy * f.vy + 2 * g * f.y))) / g), dir = J.S.dir, edge = dir > 0 ? WALL_L : WALL_R, room = Math.abs(o.x - edge);

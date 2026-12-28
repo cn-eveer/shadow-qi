@@ -17,7 +17,7 @@ function cuAnswer(c, f, o) {
   const out = cuIdle(), gap = Math.abs(f.x - o.x);
   if (c.cuW === 'avoid' && !S.got) {
     if (S.a === 'duck') { out.down = true; return out; }
-    if (S.a === 'step') { const off = Math.abs(f.x - S.x); if (off > SR_R + 14) { out.h = dir; return out; } if (!c.cuJ && first > 3) { c.cuJ = true; const room = Math.abs((dir > 0 ? WALL_R : WALL_L) - f.x); if (room > 110) { out.h = dir; out.dashTap = -1; out.bbNow = true; return out; } } if (first <= 1) { out.h = dir; return out; } }
+    if (S.a === 'step') { const off = Math.abs(f.x - S.x); if (off > SR_R + 6) { out.h = dir; return out; } if (!c.cuJ && first > 3) { c.cuJ = true; const room = Math.abs((dir > 0 ? WALL_R : WALL_L) - f.x); if (room > 110) { out.h = dir; out.dashTap = -1; out.bbNow = true; return out; } } if (first <= 1) { out.h = dir; return out; } }
     if (S.a === 'jump' || c.cuJ === 'up') { if (f.state === 'jump') return out; if (!c.cuJ && first <= 20 && first > 2 && gap < 330) { c.cuJ = 'up'; out.up = out.upPress = true; out.h = -dir; return out; } }
   }
   out.h = dir; return out; } // (hold back: guard)
