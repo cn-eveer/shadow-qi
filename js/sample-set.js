@@ -15,7 +15,7 @@ const SAMPLE_SET = {
   psychic: { keep: ["Falling Star: Spirit Fist finish", "Glyph Trip: two juggles", "Spell Route"],
     add: [["↓ + Punch + Kick, ← ← + K*, → → + I_, → → + U_, ← ← + U_, I_", "Guard Dash, Shard Smash, Falling Star, Shard Flurry, Sky Fist, Crystal Meteor"], ["← ← + U, → → + I, ← ← + K*, U_", "Sky Fist, Falling Star, Shard Smash, Rune Burst"]] },
   paladin: { keep: [],
-    add: [["↓ + K, → → + I, ↓ + J_, J_", "Shield Trip, Judgement Thrust, Crouch Sword Poke, Low Cut, Low Cut 2"], ["↓ + Punch + Kick, ↓ + I_, J_, ← ← + K*, U_, ↓ + J_", "Guard Dash, Rising Blade, Low Cut, Shield Drop, Shield Lift, Crouch Sword Poke"], ["K, → → + K, ← ← + K*, ↓ + I_, I_, → → + I_", "Heavy Thrust, Crusader Leap, Shield Drop, Rising Blade, Ascension, Judgement Thrust"]] },
+    add: [["← ← + K, ← ← + K*, ↓ + I_, J_, ↓ + K_", "Floor Breaker, Shield Drop, Rising Blade, Low Cut, Shield Trip"], ["↓ + K, → → + I, ↓ + J_, J_", "Shield Trip, Judgement Thrust, Crouch Sword Poke, Low Cut, Low Cut 2"], ["↓ + Punch + Kick, ↓ + I_, J_, ← ← + K*, U_, ↓ + J_", "Guard Dash, Rising Blade, Low Cut, Shield Drop, Shield Lift, Crouch Sword Poke"], ["K, → → + K, ← ← + K*, ↓ + I_, I_, → → + I_", "Heavy Thrust, Crusader Leap, Shield Drop, Rising Blade, Ascension, Judgement Thrust"]] },
   kappa: { keep: [],
     add: [["↓ + I, I_, ↓ + J_, J_, ↓ + K_", "Surfacing Rake, Geyser Hop, Belly Dive, Ankle Claw, Belly Trip"], ["↓ + Punch + Kick, ↓ + I_, ← ← + K*, J_, K_", "Guard Dash, Surfacing Rake, Shell Drop, Ankle Claw, Belly Trip"], ["↓ + K, → → + K, I_, ← ← + K_, ↓ + J_", "Shell Sweep, Pounce, Geyser Hop, Geyser, Belly Dive"]] },
   gunman: { keep: ["Dynamite: one juggle", "Rain of Lead", "Lead Storm"],

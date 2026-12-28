@@ -44,7 +44,7 @@ const TELL_MOVE = {
     'Staff Vault Smash': 'aSlam', 'Cloud Kick Dive': 'aKick', 'Cloud Rising Thrust': 'aCast', 'Cloud Hop Strike': 'aTuck' },
   psychic: { 'Crystal Shard': 'thrust', 'Sky Fist': 'low', 'Falling Star': 'raise', 'Gravity Pull': 'spin', 'Psychic Lift': 'push', 'Rune Seal': 'stomp', 'Spirit Fist': 'coil', 'Far Rune Seal': 'call',
     'Crystal Smash': 'aSlam', 'Shard Smash': 'aStar' },
-  paladin: { 'Rampart Charge': 'run', 'Judgement Thrust': 'thrust', 'Crouching Slash': 'low', 'Crusader Leap': 'raise', 'Aegis': 'call', 'Smiting Dive': 'aSlam', 'Shield Drop': 'aTuck' },
+  paladin: { 'Rampart Charge': 'run', 'Judgement Thrust': 'thrust', 'Crouching Slash': 'low', 'Crusader Leap': 'raise', 'Floor Breaker': 'stomp', 'Aegis': 'call', 'Smiting Dive': 'aSlam', 'Shield Drop': 'aTuck' },
   kappa: { 'Claw Frenzy': 'coil', 'Water Cannon': 'cast', 'Shell Spin Dash': 'spring', 'Belly Slide': 'low', 'Pounce': 'raise', 'Geyser': 'stomp', 'Claw Plunge': 'aSlam', 'Water Drop': 'aCast', 'Shell Drop': 'aTuck' },
   gunman: { 'Fan the Hammer': 'thrust', 'Dynamite': 'raise', 'Quick Draw': 'coil', "Make 'em Dance": 'low', 'Roll Shot': 'run', 'Backflip Shot': 'spring', 'Jump Shot': 'kick', 'Rain of Lead': 'aCast', 'Ricochet Dive': 'aFlat' },
   salary: { 'Paper Cut Dash': 'run', 'Briefcase Smash': 'raise', 'Wet Floor Slide': 'low', 'Rush Hour Kick': 'kick', 'Briefcase Meteor': 'aSlam', 'Express Dive': 'aFlat' },

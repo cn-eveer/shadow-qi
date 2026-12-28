@@ -144,7 +144,7 @@ const JA_DEMO = {
   "Punish ← ← + I: Riposte Parry": { n: "反撃 ←←+I：リポスト受け流し", tail: '', note: '' },
   "Counter ← ← + J: Aegis": { n: "カウンター ←←+J：Aegis", tail: '', note: '' },
   "Guard ← ← + J: Aegis (safe)": { n: "ガード ←←+J：イージス（安全）", tail: '', note: '' },
-  "Punish ← ← + K: Rising Parry": { n: "反撃 ←←+K：突き上げ受け流し", tail: '', note: '' },
+  "Punish ← ← + K: Floor Breaker": { n: "反撃 ←←+K：床割り盾", tail: '', note: '' },
   "Guard U + J: Sanctuary (safe)": { n: "ガード U+J：Sanctuary（反撃不可）", tail: '', note: '' },
   "Guard → → + U: Plate Throw (safe)": { n: "ガード →→+U：Plate Throw（反撃不可）", tail: '', note: '' },
   "Counter → → + I: Water Cannon": { n: "カウンター →→+I：Water Cannon", tail: '', note: '' },
@@ -344,7 +344,7 @@ const ALDRIC_DEMOS = [
     steps: [S("U", "counterTell", {"btn": "lp"})] },
   { name: "Guard ← ← + J: Aegis (safe)", vs: 'self', tail: '', note: '', ax: 445, bx: 515, dummy: {"at": 4, "inp": {"bb": true, "btn": "lk"}, "guardAfter": true},
     steps: [S('Guard ←', 'guard', {})] }, /* (the dome stays up four seconds and he can attack from it: nothing to punish) */
-  { name: "Punish ← ← + K: Rising Parry", vs: 'self', tail: '', note: '', ax: 445, bx: 515, dummy: {"at": 4, "inp": {"bb": true, "btn": "hk"}, "guardAfter": true},
+  { name: "Punish ← ← + K: Floor Breaker", vs: 'self', tail: '', note: '', ax: 445, bx: 515, dummy: {"at": 4, "inp": {"bb": true, "btn": "hk"}, "guardAfter": true},
     steps: [S('Guard ←', 'guard', {}), S("↓ + I", "punish", {"btn": "hp", "down": true, "reach": 180}), S("U", "air", {"btn": "lp"}), S("U", "chain", {"btn": "lp"}), S("K", "chain", {"btn": "hk"})] },
   { name: "Guard U + J: Sanctuary (safe)", vs: 'self', bMeter: 100, tail: '', note: '', ax: 445, bx: 515, dummy: {"at": 4, "inp": {"sup": true, "btn": "hp"}, "guardAfter": true},
     steps: [S('Guard ←', 'guard', {})] },

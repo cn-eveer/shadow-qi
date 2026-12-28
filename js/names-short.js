@@ -354,6 +354,7 @@ const SHORT_NAMES = {
   "Light Wave": ["Light Wave", "光の波"],
   "Shield Throw": ["Shield Toss", "盾投げ"],
   "Bulwark Parry": ["Rise Parry", "上受け流し"],
+  "Floor Breaker": ["Floor Break", "床割り盾"],
   "Rising Parry": ["Rise Parry", "上受け流し"],
   "Riposte Parry": ["Turn Parry", "返し受け"],
   "Riposte": ["Riposte", "切り返し"],

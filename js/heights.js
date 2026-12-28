@@ -195,6 +195,7 @@ const HEIGHTS = {
     'Crouch Shield Jab': 'low', // ↓ + U
     'Judgement Thrust': 'low', // → → + I
     'Crouching Slash': 'low', // → → + J
+    'Floor Breaker': 'low', // ← ← + K
     'Crusader Leap': 'low', // → → + K
     'Rampart Charge': 'mid', // → → + U
     'Rampart Slam': 'mid', // → → + U

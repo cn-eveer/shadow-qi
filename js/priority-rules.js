@@ -84,7 +84,7 @@ function prShatter(d) {
 { const base = applyHit; applyHit = function (a, d, h) {
   if (!PR_ON || !a || !d || !h || a === d) return base.apply(this, arguments);
   const mv = a.state === 'attack' && a.move, sup = h.superHit || (mv && mv.super), thr = h.grab || (mv && (mv.grab || mv.kGrab)), low = prLow(a.key, mv, h);
-  if (!h.proj && !sup && prJumper(d) && !(mv && aaBlow(a, h)) /* (an anti-air is there to hit jumpers: Tetsu's Cyclone Lariat) */ && (prDash(mv) || h.label === 'Golem Charge') && (d.y >= PR_FEET || (mv && (d.x - a.x) * a.facing < 0))) return null; // (1)
+  if (!h.proj && !sup && prJumper(d) && !(mv && aaBlow(a, h)) /* (an anti-air is there to hit jumpers: Tetsu's Cyclone Lariat) */ && (prDash(mv) || h.label === 'Golem Charge' || h.label === 'Floor Breaker' /* (Aldric's crack of light runs along the floor) */) && (d.y >= PR_FEET || (mv && (d.x - a.x) * a.facing < 0))) return null; // (1)
   if (!h.proj && !sup && !thr && mv && a.y <= 12 && prStrike(mv) && prLowOut(d, a)) { // (3)
     if (!low) return null;
     if (a.key !== 'gunman' && prLowOut({ ...a, hitConnected: false }, d)) { prClash(a, d); return null; } }

@@ -20,7 +20,7 @@ const MOVE_REN = {
     ['Cyclone Cartwheel', 'Whirling Staff Rush', '旋風棍連打', { fe: 'Dash in, stick whirling: whack, whack, whack', fj: '走りこみながら棒をぶんぶん、ぶん。三連打' }],
     ['Back Vault Smash', 'Back Vault Sweep', '後ろ跳び足払い', { en: ['Back Vault'] }], ['Cloud Rising Upper', 'Cloud Double Strike', '雲の二段打ち', { en: ['Cloud Upper'], fe: 'Back way, way off, then sprint in and whack twice', fj: '大きく下がってから猛ダッシュで、棒を二発' }] ],
   psychic: [ ['Gravity Well', 'Crystal Burst', '水晶の炸裂', { fe: 'A crystal circle bursts open on someone, from over there', fj: '離れた相手の上で、水晶の陣がぱーんと弾ける' }], ['Prism Barrage', 'Prism Barrage', 'プリズムバラージ', { en: ['Prism Rain'], ja: ['虹の雨'] }] ],
-  paladin: [ ['Bulwark Parry', 'Shield Parry', '盾受け', { cmd: '← ← + U' }], ['Rising Parry', 'Kneeling Parry', '膝つき受け', { cmd: '← ← + K' }] ],
+  paladin: [ ['Bulwark Parry', 'Shield Parry', '盾受け', { cmd: '← ← + U' }] ],
   kappa: [ ['Shell Sweep', 'Crawling Swipe', '這い爪払い', { fe: 'On all fours, one wet claw mops the floor. Your feet count as dirt', fj: '四つんばいで、濡れた爪が床をさっとひと拭き' }], ['Shell Gate', 'Shell Ram', '甲羅体当たり', { ja: ['甲門'] }] ],
   gunman: [ ['Breech Lance', 'Twin Barrel Thrust', '二丁突き', { ja: ['双筒'] }] ],
   salary: [ ['Fork Jab', 'Low Claw Jab', 'しゃがみ爪突き', { ja: ['フォーク突き'] }], ['Pitchfork Rise', 'Hell Uppercut', '地獄アッパー', { ja: ['三叉槍の突き上げ'] }], ['Savage Maul', 'Savage Claws', '爪の切り裂き'], ['Tail Lash', 'Crawling Claw', '地を這う爪', { ja: ['悪魔の尾打ち'] }] ],
