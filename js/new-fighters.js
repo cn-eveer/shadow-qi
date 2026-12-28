@@ -427,6 +427,9 @@ const mrChainMax = f => f.kAwake > 0 ? MR.chainBoost : MR.chain;
   const r = base.apply(this, arguments);
   if (d && d.key === 'mirai' && isSpec(d) && (r === 'hit' || r === 'block')) d.mrHurtT = MR.hurtHold;
   return r; }; }
+/* the angle of Air Typhoon Core: 38 degrees; when an opponent right under her hands would be passed over at that angle, it is aimed down at their body instead (1.8.6: it missed from up close) */
+function mrTyAim(f) { const o = other(f); if (!o || o.y > 8 || erCrouch(o)) return 38; /* (a crouch still goes under it, as before) */ const dx = (o.x - f.x) * f.facing - 46, h = hurtbox(o, true); if (!h || dx < -40 || f.y + 84 - 0.79 * Math.max(0, dx) <= h.y1 + 10) return 38;
+  return clamp(Math.atan2(f.y + 84 - (h.y1 - 40), Math.max(1, dx)) * 180 / Math.PI, 38, 80); }
 { const base = update; update = function (f, o, inp) {
   if (!(f && f.key === 'mirai' && isSpec(f))) return base.apply(this, arguments);
   const boost = f.kAwake > 0;
@@ -440,7 +443,7 @@ const mrChainMax = f => f.kAwake > 0 ? MR.chainBoost : MR.chain;
   // the small anti-gravity jet in her boots: every jump (forward, up, back) and the Reverse Jet hang a little longer
   if (f.key === 'mirai' && f.y > 4 && f.vy < 0 && !(inp && inp.down && !inp.btn) && (f.state === 'jump' || (mv && mv.id === 'mrBackJet'))) { f.vy += G * 0.24; if (f.mrJetT = ((f.mrJetT || 0) + 1) % 3, f.mrJetT === 0) parts.push({ type: 'spark', x: f.x - f.facing * 6, y: GROUND - f.y - 4, vx: rnd(-0.6, 0.6), vy: rnd(1, 2.5), life: 12, max: 12, col: '255,170,70' }); }
   if (mv && mv.id === 'mrAirTy') { f.vy = 0; f.vx = 0; if (!mv.mrFired && f.mf >= mv.startup + 1) { mv.mrFired = true; sfx('orb');
-    for (const ang of [38]) { const r = ang * Math.PI / 180; spawnPJ(f, 'mrtyphoon', { x: f.x + f.facing * 46, y: f.y + 84, vx: f.facing * 7 * Math.cos(r), vy: -7 * Math.sin(r), g: 0.001, life: 60, r: 20, hits: 1, interval: 3,
+    for (const ang of [mrTyAim(f)]) { const r = ang * Math.PI / 180; spawnPJ(f, 'mrtyphoon', { x: f.x + f.facing * 46, y: f.y + 84, vx: f.facing * 7 * Math.cos(r), vy: -7 * Math.sin(r), g: 0.001, life: 60, r: 20, hits: 1, interval: 3,
       h: { dmg: Math.round(26 * (MR.dmg || 1)), stun: 34, bstun: 8, push: 2, gdrain: 8, kd: false, height: 'mid', label: 'Air Typhoon Core' } }); }
     for (let i = 0; i < 8; i++) parts.push({ type: 'spark', x: f.x + f.facing * 50, y: GROUND - f.y - 84 + rnd(-8, 8), vx: f.facing * rnd(1, 4), vy: rnd(-3, 1), life: 10, max: 10, col: '120,230,255' }); } }
   // the dives (Meteor Punch, Jet Heel Dive): on a hit, a guard or even a miss she springs back up into the air (and can go on), as long as the chain has room

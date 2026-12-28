@@ -33,3 +33,17 @@ function miraiFollowMove(k) { const d = MAC_FU[k]; return { ...d, kSpec: true, s
       if (f.jrFollowT <= 0 || f.state === 'hitstun' || f.state === 'knock' || f.state === 'blockstun') f.jrFollow = null;
       else if (f.y <= 0 && (f.state === 'land' || f.state === 'stand' || f.state === 'jump' && f.y <= 0)) { const k = f.jrFollow; f.jrFollow = null; f.vy = 0; f.y = 0; f.vx = 0; startMove(f, miraiFollowMove(k), 1); } } }
   return base.apply(this, arguments); }; }
+
+/* Touching whiffs (1.8.6): two of her air blows passed an opponent she was already touching. MRT_ON = false to measure without it. */
+let MRT_ON = true;
+const MRT_STOP = 30;
+{ const base = update; update = function (f, o) { /* Jet Rush from close by: she rushed past them before her fist was live. Until it has connected she goes no further than MRT_STOP px short of an opponent who is free on the floor. */
+  const x0 = f ? f.x : 0, r = base.apply(this, arguments), mv = MRT_ON && f && o && f.key === 'mirai' && f.state === 'attack' && f.move;
+  if (!mv || mv.id !== 'mrJetRush') return r;
+  if (mv.mtX0 == null) { mv.mtX0 = x0; mv.mtFree = o.y <= 8 && !o.juggle && !['knock', 'down', 'getup', 'roll', 'broll', 'ko', 'caught'].includes(o.state) && (o.x - x0) * f.facing > 0; mv.mtRoom = Math.max(0, Math.abs(o.x - x0) - MRT_STOP); }
+  if (mv.mtFree && !f.hitConnected && !f.lastResult && f.mf <= mv.startup + mv.active && (f.x - mv.mtX0) * f.facing > mv.mtRoom) f.x = mv.mtX0 + f.facing * mv.mtRoom;
+  return r; }; }
+{ const base = lbHit; lbHit = function (f) { /* Loop Boost: in the loop her whole drawn body goes round, but only the one limb furthest forward was tested (often a leg high above them) */
+  const out = base.apply(this, arguments), mv = MRT_ON && f && f.key === 'mirai' && f.state === 'attack' && f.move;
+  if (!mv || mv.id !== 'mrFlip' || !mv.kHits || f.mf > mv.kHits[0].su - 2 + mv.kHits[0].act) return out;
+  return out.concat(lbBody(f)); }; }
