@@ -19,20 +19,20 @@ const srOf = f => { const m = f && f.state === 'attack' && f.move, S = m && m.su
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments), m = f && f.move;
   if (!SR_ON || !m || !mv.super || !m.super || m.sr !== undefined || !SR_ANS[m.id]) return r;
   m.sr = null; const o = other(f); if (!o || srReel(o)) return r;
-  const dir = Math.sign(o.x - f.x) || f.facing, S = m.sr = { a: SR_ANS[m.id], x: f.x + dir * Math.min(SR_FAR, Math.abs(o.x - f.x)), dir, got: false, miss: false, over: false, jumps: 0, air: o.y > 6 }; S.px = S.x; S.jumps = S.air ? 1 : 0; f.srLast = S; if (m.id === 'alOpus') { S.raw = true; return r; } // (Hohen's boulder rolls and touches by itself: only the jump over him is shared)
+  const dir = Math.sign(o.x - f.x) || f.facing, S = m.sr = { a: SR_ANS[m.id], x: f.x + dir * Math.min(SR_FAR, Math.abs(o.x - f.x)), dir, got: false, miss: false, over: false, jumps: 0, air: o.y > 6, x0: f.x, R: srReach(m.id), C: SR_WIDE[m.id] }; if (srFarOff(S, o.x)) S.x = srAim(S, o.x); S.px = S.x; S.jumps = S.air ? 1 : 0; f.srLast = S; if (m.id === 'alOpus') { S.raw = true; return r; } // (Hohen's boulder rolls and touches by itself: only the jump over him is shared)
   const lack = SR_REACT - (m.kHits && m.kHits.length ? m.kHits[0].su - 1 : m.startup); if (lack > 0) f.pre = (f.pre || 0) + lack;
   const of = m.onFrame, rc = m.recovery; if (m.id === 'thousandFists') m.recovery = 38;
   m.onFrame = function (f2, o2, mf) {
     if (S.got) return of && of.apply(this, arguments);
     S.miss = mf > srOpen(m); // (nobody touched yet: the picture plays dimmer, where they stand or stood)
-    if (S.a !== 'step' && !S.over && o2.y <= 6 && (o2.x - f2.x) * S.dir > 0) S.px = f2.x + S.dir * Math.min(SR_FAR, (o2.x - f2.x) * S.dir); // (a mark on the floor stays where it is: the picture must not follow whoever stepped off it)
-    if (of) { const X = S.a === 'step' ? S.x : S.over && SR_PASS.test(m.id) ? clamp(S.px + S.dir * 220, WALL_L, WALL_R) : S.px, q = Object.create(o2, { x: { value: X, writable: true }, y: { value: 0, writable: true }, vx: { value: 0, writable: true }, vy: { value: 0, writable: true } }); of.call(this, f2, S.over || S.a === 'step' || o2.y > 6 ? q : o2, mf); } // (it flies at the mark, or at the place in front, never after a jumper)
+    if (S.a !== 'step' && !S.over && o2.y <= 6 && (o2.x - f2.x) * S.dir > 0) S.px = srAim(S, o2.x); // (a mark on the floor stays where it is: the picture must not follow whoever stepped off it)
+    if (of) { const X = S.a === 'step' ? S.x : S.over && SR_PASS.test(m.id) ? clamp(S.px + S.dir * 220, WALL_L, WALL_R) : S.px, q = Object.create(o2, { x: { value: X, writable: true }, y: { value: 0, writable: true }, vx: { value: 0, writable: true }, vy: { value: 0, writable: true } }); of.call(this, f2, S.over || S.a === 'step' || o2.y > 6 || srFarOff(S, o2.x) ? q : o2, mf); } // (it flies at the mark, or at the place in front, never after a jumper)
     if (S.over && !S.got) f2.facing = S.dir; };
   S.rc = rc; return r; }; }
 { const base = applyHit; applyHit = function (a, d, h, ...z) { if (h && h.label === 'Crystal Storm') h = { ...h, height: 'mid', low: false }; // (Lyra's Lv3: half of its shards used to go through a standing guard)
   const m = a && a.state === 'attack' && a.move, S = m && m.super ? m.sr : h && h.superHit && a ? a.srLast : null, fists = m && m.id === 'thousandFists';
   if (!SR_ON || !S || S.got || a === d) { const r = base.call(this, a, d, h, ...z); if (r === 'block' && fists) m.recovery = 58; return r; }
-  if (!srReel(d) && srSafe(S, d)) return null;
+  if (!srReel(d) && (srSafe(S, d) || srFarOff(S, d.x) || !sshTouch(a, d))) return null;
   const r = base.call(this, a, d, h, ...z); if (r) { S.got = true; S.miss = false; if (fists) m.recovery = r === 'block' ? 58 : S.rc; } return r; }; } // (guarded, Lyra's Lv3 left her +5: now about -40 like the others')
 /* the jump over him */
 { const base = startJump; startJump = function (f, inp) { const r = base.apply(this, arguments), o = other(f), S = o && srOf(o); f.srOver = null;

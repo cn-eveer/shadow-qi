@@ -292,9 +292,9 @@ function superFX(e) {
   if (id === 'kLv3') {
     const Y = j => [120, 84, 56, 104, 68, 94, 50, 112, 74, 60, 100, 82][j % 12], TILT = [0, -12, 8, -6, 12, -9, 5, -11, 10, -4, 12, -8];
     if (last) { const g = clamp((a - 3) / 12, 0, 1), h = J.h1, x0 = h[0] + (e.f.kHold || 0) + 34; // from his blade, forward through them
-      LK.alpha(A, () => { if (a >= -1 && g < 1) { const k = eo((a + 3) / 3), x1 = mix(x0 + 40, X + 200, k), P = straight(mix(x0, x1, g * .7), mix(h[1], 98, clamp(g * 2, 0, 1)), x1, 92), w = u => 11 * (1 - g) * Math.pow(Math.sin(Math.PI * clamp(u * .94 + .03, 0, 1)), .6); LT.add(.35 * (1 - g), () => band(P, w, 1.7, -1.7, CR)); band(P, w, 1, -1, CR); band(P, w, .55, -.4, '#ffffff'); } }); if (a >= 0) pow(e, X, 95, 66, -6, 17); return; }
+      LK.alpha(A, () => { if (a >= -1 && g < 1) { const k = eo((a + 3) / 3), x1 = mix(x0 + 40, X + (e.sr && e.sr.far ? 60 : 200), k), P = straight(mix(x0, x1, g * .7), mix(h[1], 98, clamp(g * 2, 0, 1)), x1, 92), w = u => 11 * (1 - g) * Math.pow(Math.sin(Math.PI * clamp(u * .94 + .03, 0, 1)), .6); LT.add(.35 * (1 - g), () => band(P, w, 1.7, -1.7, CR)); band(P, w, 1, -1, CR); band(P, w, .55, -.4, '#ffffff'); } }); if (a >= 0) pow(e, X, 95, 66, -6, 17); return; }
     LK.alpha(A, () => { for (const j of [i - 1, i]) { if (j < 0) continue; const age = mf - H[j].su + 1; if (age < 0 || age >= 6) continue;
-      const y = Y(j), m = Math.tan(TILT[j % 12] * RAD), x0 = Math.max(X - 130, e.J.head[0] + 20), x1 = x0 + 260, k = 1, th = 1 - clamp((age - 2) / 4, 0, 1);
+      const y = Y(j), m = Math.tan(TILT[j % 12] * RAD), x0 = Math.max(X - 130, e.J.head[0] + 20), x1 = e.sr && e.sr.far ? Math.max(x0 + 50, X + 60) : x0 + 260, k = 1, th = 1 - clamp((age - 2) / 4, 0, 1);
       const d = j % 2 ? -1 : 1, p0 = [d > 0 ? x0 : x1, 0], p1 = [d > 0 ? x1 : x0, 0]; for (const p of [p0, p1]) p[1] = y + (p[0] - X) * m;
       const P = straight(p0[0], p0[1], mix(p0[0], p1[0], k), mix(p0[1], p1[1], k)), w = u => 3.9 * (.35 + .65 * th) * Math.pow(Math.sin(Math.PI * clamp(u * .94 + .03, 0, 1)), .5);
       LK.alpha(th, () => { LT.add(.4, () => band(P, w, 1.7, -1.7, CR)); band(P, w, 1, -1, CR); band(P, w, .52, -.44, '#ffffff'); }); } });

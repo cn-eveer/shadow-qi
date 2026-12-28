@@ -39,7 +39,7 @@ function lbHit(f) { const { J, s, W } = lbWorld(f), out = [], R = LB_R, ends = {
   for (const b of out) b.y0 = Math.max(-10, b.y0); return out; }
 const lbUnion = bs => bs.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) }));
 // which blows get a limb chain: a fist or a foot throws them (not a thrown kunai, a held weapon, a grab, a super, a projectile, or a blow with its own tuned box)
-function lbHitEligible(a, mv) { return lbOn(a) && LB_HIT.has(a.key) && !(typeof BODY_FIT !== 'undefined' && BODY_FIT.skip.test(mv.label || '')) && mv.hitbox && !mv.proj && !mv.grab && !mv.kGrab && !mv.super && !mv.kunaiBox && !mv.limbJoint && !mv.iai && !mv.sweepBox && !mv.tail && !mv.claw; }
+function lbHitEligible(a, mv) { return lbOn(a) && LB_HIT.has(a.key) && !(typeof BODY_FIT !== 'undefined' && BODY_FIT.skip.test(mv.label || '')) && mv.hitbox && !mv.proj && !mv.grab && !mv.kGrab && !mv.super && !mv.kunaiBox && !mv.limbJoint && !mv.iai && !mv.sweepBox && !mv.tail && !mv.claw && !/^(Claw Plunge|Water Drop|Briefcase Meteor)$/.test(mv.label || ''); /* (those three hit with what they throw in front of them, 1.8.6) */ }
 // the hurt parts of a defender (the limb that is itself throwing a blow is left out, as before); null when the defender isn't fitted
 function lbHurtParts(d) { if (!lbOn(d) || ['knock', 'down'].includes(d.state)) return null; return lbBody(d, lbThrowing(d)); }
 // the first hit box that touches the defender: parts against parts when the defender is fitted, the game's single box otherwise

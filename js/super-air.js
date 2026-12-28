@@ -30,7 +30,7 @@ const SA_TOTAL = { alcLv2Air: 280, alcLv3Air: 385, alLv2Air: 280, alLv3Air: 385,
 /* Hohen's: stones, like his air arts (js/hohen-air.js), in the same frame the others have. Falling Obelisk (Lv2, on a mark), Stone Tide (Lv3, a low tide of rocks along the floor). */
 const SA_HO = { alcLv2Air: { n: 'Falling Obelisk', j: '落ちる石碑', N: 'FALLING OBELISK', h: ['Obelisk', 'Last Obelisk'], jh: ['石碑', '最後の石碑'], k: 6, gap: 12, su: 20, rc: 28, cost: 200, d: 34, e: 76, blk: -18 },
   alcLv3Air: { n: 'Stone Tide', j: '石の大波', N: 'STONE TIDE', h: ['Rock Wave', 'Great Rock Wave'], jh: ['岩波', '大岩波'], k: 13, gap: 13, su: 20, rc: 40, cost: 300, d: 23, e: 86, blk: -39 } };
-for (const [id, D] of Object.entries(SA_HO)) { AL_COST[id] = D.cost; HEIGHTS.alchemist[D.n] = 'mid'; D.h.forEach((l, i) => { HEIGHTS.alchemist[l] = 'mid'; LABEL_JA[l] = D.jh[i]; }); LABEL_JA[D.n] = D.j; JA_SUPER[D.N] = D.j; }
+for (const [id, D] of Object.entries(SA_HO)) { AL_COST[id] = D.cost; HEIGHTS.alchemist[D.n] = 'mid'; D.h.forEach((l, i) => { HEIGHTS.alchemist[l] = 'mid'; OVH_EXEMPT.add(l); /* (guarded crouching too) */ LABEL_JA[l] = D.jh[i]; }); LABEL_JA[D.n] = D.j; JA_SUPER[D.N] = D.j; }
 function saHoMove(id) { const D = SA_HO[id], kHits = []; for (let i = 0; i <= D.k; i++) kHits.push({ su: D.su + 2 + i * D.gap + (i === D.k ? 6 : 0), act: 3 }); const z = kHits[D.k].su + 3;
   return { id, super: true, name: D.N, label: D.n, kHits, startup: D.su, active: z - D.su, recovery: D.rc, air: true, wind: 'alBrace', pose: 'gTwin', hitbox: null, noSmear: true, antiDone: true, selfMove: true, noFloor: true, flDone: true, noGuardLag: true, chain: null, launch: false, kd: false, manualY: true,
     onStart(f) { f.invul = z + 4; f.saN = 0; f.sahX0 = f.x; },
@@ -38,7 +38,7 @@ function saHoMove(id) { const D = SA_HO[id], kHits = []; for (let i = 0; i <= D.
       if (mf >= 2 && mf < z - 8 && gap > 100 && Math.abs(f.x - f.sahX0) < 330) f.x = clamp(f.x + dir * Math.min(14, gap - 100), WALL_L, WALL_R);
       if (mf < z) f.y = Math.max(30, f.y > 30 ? f.y - 12 : 30); else f.y = Math.max(1, 30 * (1 - (mf - z) / D.rc));
       const n = f.saN; if (n > D.k || mf < kHits[n].su) return; if (mf > kHits[n].su + 2) { f.saN++; return; }
-      const real = other(f), hu = hurtbox(real, false), d = f.facing, box = { x0: f.x + (d > 0 ? 0 : -190), x1: f.x + (d > 0 ? 190 : 0), y0: f.y - 40, y1: f.y + 170 }; if (!hu || !overlap(box, hu) || Math.abs(real.x - f.sahX0) > SA_REACH && !(mv.sr && mv.sr.got)) return;
+      const real = other(f), hu = hurtbox(real, false), d = f.facing, box = { x0: f.x + (d > 0 ? 0 : -190), x1: f.x + (d > 0 ? 190 : 0), y0: f.y - 40, y1: f.y + 170 }; if (!hu || !(typeof sshBoxes === 'function' && sshBoxes(f)) && !overlap(box, hu) || Math.abs(real.x - f.sahX0) > SA_REACH && !(mv.sr && mv.sr.got)) return;
       const last = n === D.k, res = applyHit(f, real, { type: 'mid', chip: true, proj: false, str: 1, dmg: last ? D.e : D.d, stun: 30, bstun: 20, push: last ? 3 : 0, hitstop: last ? 12 : 4, gdrain: 5, height: 'mid', label: D.h[last ? 1 : 0], heavy: true, superHit: true, ...(last ? { kd: true, kdVx: 7, kdVy: 11 } : {}) }, d, box, hu);
       if (!res) return; f.saN++; f.hitConnected = true; f.lastResult = res === 'hit' ? 'hit' : 'block';
       if (res === 'block') real.stun = real.st + (last ? Math.max(4, z + D.rc - mf + D.blk) : D.gap + 12); else if (!last) real.stun = Math.max(real.stun, real.st + D.gap + 12); } }; }

@@ -184,7 +184,7 @@ function alAir(mv, key) { const e = ALA[key]; if (!e) return mv; mv.label = e.l;
 
 // ---------- his techniques: each one hit (a sequence built like Mei's), with a pose, a footwork and a light of its own ----------
 const ALQ = { // (the shots and the parries are listed too, for the move list and the CPU)
-  alRampart: { l: 'Rampart Charge', h: 'mid', su: 22, ac: 6, rc: 18, g: -10, ht: 'hit:kd', a: [10, 100, 20, 170], dm: 67, tr: 280, go: 'dash', goPose: 'alRamp', wind: 'alRampW', pose: 'alRamp', armor: 1, wr: 0 },
+  alRampart: { l: 'Rampart Charge', h: 'mid', su: 22, ac: 6, rc: 18, g: -10, ht: 'hit:kd', a: [10, 135, 20, 170], dm: 67, tr: 255, go: 'dash', goPose: 'alRamp', wind: 'alRampW', pose: 'alRamp', armor: 1, wr: 0 },
   alJudge: { l: 'Judgement Thrust', h: 'mid', su: 20, ac: 5, rc: 22, g: -14, ht: 'hit:launch', a: [30, 190, 80, 140], dm: 85, tr: 200, go: 'dash', goPose: 'alJudgeW', wind: 'alJudgeW', pose: 'alJudge', ext: 60, wr: 0 },
   alCrouchSlash: { l: 'Crouching Slash', h: 'low', su: 24, ac: 8, rc: 22, g: -13, ht: 'hit:bounce', a: [20, 150, 0, 60], dm: 81, tr: 260, go: 'dash', goPose: 'alSlashW', wind: 'alSlashW', pose: 'alSlash' },
   alLeap: { l: 'Crusader Leap', h: 'mid', su: 30, ac: 5, rc: 24, g: -15, ht: 'hit:bounce', a: [-30, 140, 0, 120], dm: 85, tr: 320, go: 'leap', goPose: 'alLeapW', wind: 'alLeapW', pose: 'alLeap' },

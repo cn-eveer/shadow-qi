@@ -13,7 +13,7 @@ function mrsLv3(f, o) { const mv = f.move, H = mv.kHits; if (!H || H.length < 9 
   if (k >= 6 && f.y > 0) { const left = Math.max(1, H[8].su - 1 - f.mf); f.y = Math.max(0, f.y - Math.max(0, f.y / left - 8)); } // (the dive lands on the Impact hit)
   o.x = clamp(f.x + dir * MRS_DX, WALL_L, WALL_R); o.y = Math.max(0, f.y - MRS_DY); o.vx = 0; o.vy = 0; if (o.state === 'hitstun') o.stun = Math.max(o.stun, o.st + 8); } // (the carried opponent)
 const MRS_REACH = 340, mrsCap = (G, x) => clamp(x, G.x0 - MRS_REACH, G.x0 + MRS_REACH); // (1.8.4: a fixed flight; it followed them across the whole stage)
-function mrsLunge(f, o, G, dir, mf, tEx) { const q = Math.min(1, mf / tEx), tx = clamp(mrsCap(G, o.x - dir * MRS_GATE_FWD), WALL_L, WALL_R); f.x = G.x0 + (tx - G.x0) * q; f.y = G.y0 + (MRS_GATE_LOW - G.y0) * q; G.ax = f.x; G.ay = f.y; }
+function mrsLunge(f, o, G, dir, mf, tEx) { const q = Math.min(1, mf / tEx), tx = clamp(mrsCap(G, o.x - dir * MRS_GATE_FWD), WALL_L, WALL_R); f.x = D1_ON ? G.x0 + Math.sign(tx - G.x0) * Math.min(Math.abs(tx - G.x0), 14 * mf) : G.x0 + (tx - G.x0) * q; f.y = G.y0 + (MRS_GATE_LOW - G.y0) * q; G.ax = f.x; G.ay = f.y; }
 // air Lv2 (1.7.16): Sky Catch lunge -> Jet Lift x3 (both rise on the pack) -> Drone Strike x3 (drones circle the held opponent) -> Meteor Dive x2 (down together) -> Floor Impact -> Landing Beam
 function mrsLv2Air(f, o) { const mv = f.move, H = mv.kHits; if (!H || H.length < 11) return; const dir = f.kDir || f.facing, mf = f.mf, k = f.hitCount, tEx = H[0].su - 1;
   if (!mv.mrsG) mv.mrsG = { x0: f.x, y0: f.y, ax: null, ay: 0 }; const G = mv.mrsG; f.vx = 0; f.vy = 0;

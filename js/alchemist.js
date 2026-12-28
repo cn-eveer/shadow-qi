@@ -683,7 +683,7 @@ function drawOpusFloor(f) { // under them: the stones he has thrown, and the cir
   ctx.restore();
 }
 function drawOpusFront(f) { // in front of them: the golem's pieces flying in, then the shell of rock around them, glowing as the circle fills
-  const c = f.opus; if (!c || c.burst) return; const o = other(f), t = c.t, pal = golemPal(f);
+  const c = f.opus; if (!c || c.burst) return; const real = other(f), loose = c.fixed && !c.bind, o = loose ? { x: clamp(real.x, c.cx - c.cfg.rx + 45, c.cx + c.cfg.rx - 45), y: 0 } : real, t = c.t, pal = golemPal(f); // (nobody caught: the stones close inside the circle, never on somebody outside it, 1.8.6)
   if (t < c.cfg.fly[0]) return;
   const e = Math.min(1, (t - c.cfg.fly[0]) / (c.cfg.fly[1] - c.cfg.fly[0])), ee = e * e * (3 - 2 * e);
   GOLEM_ROCKS.forEach(([x, y, w, h], i) => { const sx = c.gx + x * 1.4 + w * 0.7, sy = GROUND - c.gy + y * 1.4 + h * 0.7, an = i * 0.7, tx = o.x + Math.cos(an) * 26, ty = GROUND - o.y - 22 - (i * 17) % 130; // (each piece settles somewhere on them, legs to shoulders)

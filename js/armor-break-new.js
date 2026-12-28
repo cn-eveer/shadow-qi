@@ -47,6 +47,7 @@ function abnFrame(f, o, mf) {
   if (f.key === 'kappa' && mf === 31) { sfx('land'); dustAt(f.x, true); }
   if (f.key === 'psychic' && mf === 27) dustAt(f.x + dir * 120, false);
   if (mf < AB_SU || mf > AB_SU + (m.active || 0) - 1 || f.hitConnected) return;
+  m.dbgBox = boxOf(f, m.abBox); m.dbgParts = null; m.dbgBoxMf = mf; // (the H view shows it)
   if (R.step >= 84 && o.y > 8 && !(o.state === 'knock')) return; // (a dash: jumped over)
   selfPunch(f, o, { box: m.abBox, dmg: R.dmg, stun: 20, bstun: 12, push: 2.4, hitstop: 11, gdrain: 12, label: m.abNew, height: 'mid', heavy: true, ...(R.hit == null ? { kd: true, kdVx: 7, kdVy: 5 } : {}) }); }
 for (const [k, name, from] of [['brawler', 'Iron Brow', 'Qi Scoop'], ['psychic', 'Crystal Oar', 'Crystal Shard'], ['kappa', 'Shell Gate', 'Water Cannon'], ['gunman', 'Breech Lance', "Make 'em Dance"]]) {

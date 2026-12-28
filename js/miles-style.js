@@ -159,9 +159,10 @@ function mlZig(f, o, mf, mv) {
   const air = mv.kSeq.go === 'air', T = k => H[k].su - 1, tEnd = T(n - 1) + 1;
   let k = 0; while (k < n && mf > T(k)) k++;
   let x, dr, a = 0.12;
-  if (k >= n) { const dl = z.d0 * ((n - 1) % 2 ? -1 : 1), q = clamp((mf - tEnd) / 8, 0, 1); x = clamp(o.x + dl * (20 + 110 * q), WALL_L, WALL_R); dr = dl; a = 0.5 * (1 - q) + 0.12; }
+  if (k >= n) { const dl = z.d0 * ((n - 1) % 2 ? -1 : 1), q = clamp((mf - tEnd) / 8, 0, 1); x = clamp(o.x + dl * (20 + 110 * q), WALL_L, WALL_R); if (mv.sr && !mv.sr.got && dl === mv.sr.dir && srFarOff(mv.sr, other(f).x)) x = o.x; dr = dl; a = 0.5 * (1 - q) + 0.12; }
   else if (k === 0) { const q = clamp(mf / Math.max(1, T(0)), 0, 1); x = z.x0 + (o.x - z.x0) * q; dr = z.d0; if (mf === T(0)) a = 0.8; }
   else { const dk = z.d0 * ((k - 1) % 2 ? -1 : 1), Tp = T(k - 1), cxp = z.cx[k - 1] != null ? z.cx[k - 1] : o.x; let W = dk > 0 ? WALL_R : WALL_L; if (Math.abs(W - cxp) < 140) W = clamp(cxp + dk * 140, WALL_L, WALL_R);
+    { const S = mv.sr, q = other(f); if (S && !S.got && dk === S.dir && srFarOff(S, q.x)) W = S.x0 + S.dir * Math.max(60, (q.x - S.x0) * S.dir - 150); } // (out of his reach: he turns back short of them, 1.8.6)
     const u = (mf - Tp) / Math.max(1, T(k) - Tp); if (u < 0.5) { x = cxp + (W - cxp) * (u * 2); dr = dk; } else { x = W + (o.x - W) * ((u - 0.5) * 2); dr = -dk; }
     if (mf === Tp + Math.round((T(k) - Tp) / 2)) { sfx('hit'); mlSpark(W, (air ? f.y : 0) + 70, -dk); }
     if (mf === T(k)) { x = o.x; a = 0.8; } if (mf - Tp <= 1) a = 0.8; }

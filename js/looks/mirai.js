@@ -115,7 +115,7 @@ function lv2(e, c) { const J = e.J, fr = e.fr, h = J.h1, x0 = h[0] + 14, end = c
       for (let i = 0; i < 6; i++) { const an = i * 1.05 + c.j, r = 10 + a * 6; if (a >= 0 && a < 10) sliver(x1 + Math.cos(an) * r, FY + Math.sin(an) * r * .8, an, 22 * (1 - a / 10), 4 * (1 - a / 10), i % 2 ? PK.mid : CY.mid); } }
     const nx = c.G[c.j + 1].su - c.mf; if (nx > 3 && nx < 20) { const u = 1 - nx / 20; LK.blob([[x0 + 2, h[1] + 4], [x0 + 12 + u * 4, h[1] + 8], [x0 + 22 + u * 4, h[1]], [x0 + 10, h[1] - 5]], '#e4e9fb', '#4a5378', 1.3); LT.glint(x0 + 12, h[1], 14, c.j % 2 ? CY : PK, u); }
     pop(e, c, Math.min(c.T - 4, 250), FY, 30, c.j % 2 ? PK : CY, 0, c.j * 7); }
-  else { const q = clamp((a + 2) / 4, 0, 1), f = clamp((a - 12) / 12, 0, 1), th = 1 - f, x1 = x0 + mix(60, 400 - 40, q), y = mix(h[1], FY, .7), w = 33 * th * (1 + .08 * Math.sin(fr * 1.9));
+  else { const q = clamp((a + 2) / 4, 0, 1), f = clamp((a - 12) / 12, 0, 1), th = 1 - f, x1 = x0 + mix(60, e.sr && e.sr.far ? clamp(c.T, 70, 360) : 360, q), y = mix(h[1], FY, .7), w = 33 * th * (1 + .08 * Math.sin(fr * 1.9));
     if (th > 0) { const beam = (W, col, al) => { const top = [], bot = []; for (let i = 0; i <= 20; i++) { const u = i / 20, X = mix(x0, x1, u), g = Math.min(1, .3 + u * 5) * (u > .9 ? Math.sqrt(Math.max(0, (1 - u) / .1)) : 1), wob = Math.sin(u * 22 - fr * 1.3) * 1.4; top.push([X, mix(h[1], y, Math.min(1, u * 4)) + W * g + wob]); bot.push([X, mix(h[1], y, Math.min(1, u * 4)) - W * g + wob]); } LT.add(al, () => fill(top.concat(bot.reverse()), col)); };
       LT.behind(() => { beam(w * .74, PK.deep, .75); beam(w * .55, PK.halo, .9); beam(w * .34, PK.mid, 1); ctx.save(); ctx.globalAlpha *= .95; beam(w * .17, '#ffffff', 1); ctx.restore(); });
       for (const s of [1, -1]) { const pts = []; for (let i = 0; i <= 30; i++) { const u = i / 30; pts.push([mix(x0 + 20, x1 - 8, u), y + Math.sin(u * 15 - fr * .9 + (s > 0 ? 0 : Math.PI)) * (w * .78) * Math.min(1, u * 4)]); } neon(pts, 1.3 * th, CY, th * .9); }
@@ -171,7 +171,7 @@ function a2(e, c) { const J = e.J, fr = e.fr, mx = e.sr && !e.sr.got ? e.sr.x : 
 /* air Lv3: straight passes at face height */
 function a3(e, c) { const J = e.J, fr = e.fr, h = J.h1, G = c.G, j = c.j, end = G.length - 1, a = c.a;
   if (j < 0) { LT.glint(J.sh[0] + 4, J.sh[1] - 8, 18, CY, c.pre); if (c.pre > .3) for (const q of [J.f1, J.f2]) flame(q[0], q[1], Math.PI + .1, 36 * c.pre, 8, fr); hair(Math.max(30, h[0] + 20), c.T + 60, FY, c.pre); return; }
-  ctx.save(); ctx.globalAlpha *= c.al; const L = G[j].l, X = clamp(c.T, 70, 340);
+  ctx.save(); ctx.globalAlpha *= c.al; const L = G[j].l, X = clamp(c.T, e.sr && e.sr.far ? -60 : 70, 340);
   const pass = (x0, x1, y, W, P, hold) => { if (a < -1 || a > hold + 9) return; const k = clamp((a + 2) / 2.5, 0, 1), f = clamp((a - hold) / 9, 0, 1); LT.behind(() => LT.lance(x0, y, x1, y, W, P, k, f)); for (const s of [1, -1]) neon([[x0 + 20, y + s * W * .7], [mix(x0, x1, .5), y + s * W * .55], [x1 - 22, y + s * W * .42]], 1, s > 0 ? PK : CY, 1 - f); };
   if (L === 'Gate Pass') { pass(-60, X + 70, FY + 6, 30, CY, 4); cone(X + 40 + a * 8, FY + 6, 30 + a * 3, 1 - a / 14, CY); pop(e, c, X - 8, FY, 38, CY, 0, 2); }
   else if (L.startsWith('Sonic Dive')) { const s = L.endsWith('2') ? 1 : -1; pass(X - 190, X + 80, FY + s * 10, 22, s > 0 ? PK : CY, 2); cone(X + 50 + a * 7, FY + s * 10, 26 + a * 2, 1 - a / 10, s > 0 ? PK : CY); if (e.f.y > 6) for (const q of [J.f1, J.f2]) flame(q[0], q[1], Math.atan2(.8, -.6), 70, 12, fr); pop(e, c, X - 8, FY + s * 8, 30, CY, s * 20, j * 7); }
@@ -179,9 +179,9 @@ function a3(e, c) { const J = e.J, fr = e.fr, h = J.h1, G = c.G, j = c.j, end = 
   else if (L.startsWith('Dive Rush')) { const n = +L.slice(-1), s = n % 2 ? 1 : -1; const x1 = X + 60; pass(s > 0 ? -40 : x1 + 90, s > 0 ? x1 : X - 110, FY + [8, -8, 2][n - 1], 24 + n * 3, n === 2 ? PK : CY, 3);
     if (a >= -1 && a < 14) { const [ft] = lead(J); LT.cres(14, 66, 76, 70, 100, -30, 24, n % 2 ? FL : PK, clamp((a + 2) / 3, 0, 1), clamp((a - 3) / 9, 0, 1)); flame(ft[0], ft[1], Math.PI + .2, 40 * clamp(1 - a / 12, 0, 1), 10, fr); }
     cone(X + s * (30 + a * 6), FY + [8, -8, 2][n - 1], 24 + a * 2, clamp(1 - a / 12, 0, 1), n === 2 ? PK : CY, s > 0 ? 0 : Math.PI); pop(e, c, X - 8, FY + [6, -6, 0][n - 1], 36, n === 2 ? PK : CY, s * 10, j * 9); }
-  else { const q = clamp((a + 2) / 3.5, 0, 1), f = clamp((a - 14) / 14, 0, 1), th = 1 - f, x1 = mix(h[0] + 40, 420, q);
+  else { const q = clamp((a + 2) / 3.5, 0, 1), f = clamp((a - 14) / 14, 0, 1), th = 1 - f, x1 = mix(h[0] + 40, e.sr && e.sr.far ? X : 420, q);
     if (th > 0) { LT.behind(() => { LT.lance(-180, FY, x1 + 30, FY, 62 * th, CY, 1, f, { blunt: true }); LT.lance(h[0], FY, x1, FY, 30 * th, PK, q, f, { blunt: true }); });
-      for (let i = 0; i < 4; i++) { const u = (i + (a % 6) / 6) / 4; cone(mix(X - 150, X + 190, u), FY, (30 + 60 * u) * (.6 + .4 * q), th * (1 - u * .5), i % 2 ? PK : CY); }
+      for (let i = 0; i < 4; i++) { const u = (i + (a % 6) / 6) / 4; cone(mix(X - 150, X + (e.sr && e.sr.far ? 40 : 190), u), FY, (30 + 60 * u) * (.6 + .4 * q), th * (1 - u * .5), i % 2 ? PK : CY); }
       for (const s of [1, -1]) neon([[-150, FY + s * 40 * th], [X, FY + s * 30 * th], [x1 + 20, FY + s * 16]], 1.4, CY, th);
       if (e.f.y > 6) for (const q2 of [J.f1, J.f2]) flame(q2[0], q2[1], Math.PI, 70 * th, 12, fr); }
     pop(e, c, X - 6, FY, 66, CY, 0, 47); }

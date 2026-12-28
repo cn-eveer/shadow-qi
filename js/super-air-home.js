@@ -10,10 +10,10 @@ if (SAH_ON && typeof kuroSeq === 'function') {
     if (!mv || !f || !mv.super || !/Air$/.test(String(id)) || f.key === 'mirai' || mv.sahDone) return mv;
     mv.sahDone = true; const of = mv.onFrame, last = () => (mv.kHits && mv.kHits.length ? mv.kHits[mv.kHits.length - 1].su : 0);
     mv.onFrame = (f2, o2, mf) => {
-      if (of) of(f2, o2, mf);
+      const x0 = f2.x; if (of) of(f2, o2, mf); const own = D1_ON ? Math.abs(f2.x - x0) : 0; // (his own dive counts: 14 px a frame in all)
       if (f2.sahX0 == null || mf <= 1) f2.sahX0 = f2.x;
       const dir = Math.sign(o2.x - f2.x) || f2.facing, gap = Math.abs(o2.x - f2.x);
-      if (mf >= 2 && mf < last() - 2 && gap > SAH_GAP && Math.abs(f2.x - f2.sahX0) < SAH_MAX) f2.x = clamp(f2.x + dir * Math.min(SAH_V, gap - SAH_GAP), WALL_L, WALL_R);
+      if (mf >= 2 && mf < last() - 2 && gap > SAH_GAP && Math.abs(f2.x - f2.sahX0) < SAH_MAX) f2.x = clamp(f2.x + dir * Math.min(Math.max(0, SAH_V - own), gap - SAH_GAP), WALL_L, WALL_R);
       if (mf >= 2 && mf < last() - 2 && o2.y <= 12 && f2.y > SAH_H) f2.y = Math.max(SAH_H, f2.y - 12); // (a hovering super comes down to body height, the boxes are relative to her feet)
     };
     return mv;

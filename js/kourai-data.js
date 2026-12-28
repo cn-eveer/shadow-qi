@@ -9,7 +9,7 @@
 const KO = {
   // ground
   koU: { c: 'U', n: 'Straight Fist', j: '正拳', by: 'he', h: 'high', su: 10, ac: 14, rc: 12, d: 30, g: -6, p: 3, box: [20, 104, 104, 142], W: 'uW', S: 'uS', dx: [[4, 0], [10, 14]], cx: 'tech' },
-  koI: { c: 'I', n: 'Dragon Jaws', j: '竜顎', by: 'dragon', h: 'mid', su: 12, ac: 14, rc: 16, d: 62, g: -10, p: 3, box: [62, 225, 50, 114], W: 'cF', S: 'cF2', cx: 'super' },
+  koI: { c: 'I', n: 'Dragon Jaws', j: '竜顎', by: 'dragon', h: 'mid', su: 12, ac: 14, rc: 16, d: 62, g: -10, p: 3, box: [62, 245, 50, 114], W: 'cF', S: 'cF2', cx: 'super' },
   koJ: { c: 'J', n: 'Shin Cutter', j: '脛蹴り', by: 'he', h: 'low', su: 10, ac: 14, rc: 13, d: 32, g: -8, p: 3, box: [16, 104, 0, 50], W: 'jW', S: 'jS', cx: 'tech' },
   koK: { c: 'K', n: 'Falling Claw', j: '落爪', by: 'dragon', h: 'ovh', su: 16, ac: 14, rc: 16, d: 80, g: -12, p: 4, box: [66, 176, 0, 150], W: 'cU', S: 'cD', cx: 'super' },
   kodU: { c: '↓ + U', n: 'Crouching Fist', j: '屈み拳', by: 'he', h: 'low', su: 10, ac: 12, rc: 12, d: 26, g: -6, p: 3, box: [16, 104, 14, 52], W: 'duW', S: 'duS', cx: 'tech', low: 1 },
@@ -18,7 +18,7 @@ const KO = {
   kodK: { c: '↓ + K', n: 'Floor Tail', j: '地尾', by: 'dragon', h: 'low', su: 14, ac: 14, rc: 18, d: 70, g: -14, p: 'kd', box: [58, 220, 0, 46], W: 'cK', S: 'cK', low: 1 },
   // strings (every last step is -16 on guard)
   koU2: { n: 'Heavy Elbow', j: '肘打ち', by: 'he', h: 'mid', su: 10, ac: 12, rc: 13, d: 34, g: -8, p: 3, box: [14, 92, 74, 124], W: 'u2W', S: 'u2S', dx: [[4, 0], [10, 26]], step: 1 },
-  koUI: { n: 'Closing Jaws', j: '閉顎', by: 'dragon', h: 'mid', su: 13, ac: 14, rc: 18, d: 66, g: -16, p: 'launch', box: [62, 225, 50, 114], W: 'cF', S: 'cF2', dx: [[4, 0], [12, 20]], step: 1 },
+  koUI: { n: 'Closing Jaws', j: '閉顎', by: 'dragon', h: 'mid', su: 13, ac: 14, rc: 18, d: 66, g: -16, p: 'launch', box: [62, 245, 50, 114], W: 'cF', S: 'cF2', dx: [[4, 0], [12, 20]], step: 1 },
   koJ2: { n: 'Step Knee', j: '膝蹴り', by: 'he', h: 'mid', su: 11, ac: 12, rc: 14, d: 38, g: -10, p: 3, box: [12, 86, 58, 112], W: 'j2W', S: 'j2S', dx: [[4, 0], [11, 28]], step: 1 },
   koJK: { n: 'Crushing Claw', j: '砕爪', by: 'dragon', h: 'ovh', su: 15, ac: 14, rc: 18, d: 78, g: -16, p: 'bounce', box: [66, 176, 0, 150], W: 'cU', S: 'cD', dx: [[4, 0], [12, 20]], step: 1 },
   koIK: { n: 'Jaws and Claw', j: '顎爪', by: 'dragon', h: 'ovh', su: 15, ac: 14, rc: 18, d: 74, g: -16, p: 'kd', box: [66, 176, 0, 150], W: 'cU', S: 'cD', dx: [[4, 0], [12, 34]], step: 1 },
@@ -34,7 +34,7 @@ const KO = {
   koTail: { c: '→ → + K', n: 'Skyfall Tail', j: '天墜尾', by: 'dragon', h: 'ovh', su: 20, ac: 15, rc: 22, d: 76, g: -18, p: 'bounce', box: [96, 246, 0, 190], W: 'cU', S: 'cD' },
   koFar: { c: '← ← + I', n: 'Far Jaws', j: '遠顎', by: 'dragon', h: 'low', su: 24, ac: 18, rc: 22, d: 70, g: -14, p: 'launch', box: [256, 346, 0, 190], W: 'cK', S: 'cU' },
   koRoar: { c: '← ← + K', n: 'Emperor Roar', j: '竜皇咆哮', by: 'dragon', h: 'mid', su: 16, ac: 15, rc: 24, d: 60, g: -18, p: 'kd', box: [14, 150, 44, 150], W: 'cF', S: 'cF2' }, // (16F only inside a combo: as an opener it is his armor break, first hit on frame 7: js/armor-break.js)
-  koLeap: { c: '← ← + J', n: 'Dragon Leap', j: '飛竜跳', by: 'dragon', h: 'ovh', su: 32, ac: 15, rc: 22, d: 72, g: -18, p: 'kd', box: [0, 126, -10, 100], W: 'rdW', S: 'rdS', dx: [[6, 0], [22, 30], [32, 200]], leap: [6, 20, 128], drop: 1, keys: [[0, 'idle'], [3, 'jSq'], [6, 'jSq'], [10, 'jR'], [18, 'rdW'], [25, 'rdW'], [29, 'rdS'], [47, 'rdS'], [54, 'jL'], [69, 'idle']] },
+  koLeap: { c: '← ← + J', n: 'Dragon Leap', j: '飛竜跳', by: 'dragon', h: 'ovh', su: 32, ac: 15, rc: 22, d: 72, g: -18, p: 'kd', box: [0, 152, -10, 112], W: 'rdW', S: 'rdS', dx: [[6, 0], [22, 30], [32, 185]], leap: [6, 20, 128], drop: 1, keys: [[0, 'idle'], [3, 'jSq'], [6, 'jSq'], [10, 'jR'], [18, 'rdW'], [25, 'rdW'], [29, 'rdS'], [47, 'rdS'], [54, 'jL'], [69, 'idle']] },
   // jump attacks
   koaU: { c: '(in air) U', n: 'Air Fist', j: '空中拳', by: 'he', h: 'ovh', su: 11, ac: 12, rc: 8, d: 28, g: -6, p: 3, box: [14, 96, -14, 64], W: 'auW', S: 'auS', air: 1 },
   koaI: { c: '(in air) I', n: 'Air Jaws', j: '空顎', by: 'dragon', h: 'ovh', su: 12, ac: 12, rc: 8, d: 58, g: -8, p: 4, box: [44, 190, -34, 96], W: 'aF', S: 'aD', air: 1 },

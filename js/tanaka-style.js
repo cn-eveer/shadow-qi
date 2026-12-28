@@ -192,7 +192,7 @@ const TA_SHOT = { taCard: { l: 'Business Card', h: 'mid', su: 12, rc: 16, g: 6, 
     KSEQ[e.ans] = d; SPEC.salary.ids.add(e.ans); SPEC.salary.HT[e.al] = e.ah; SPEC.salary.HT[e.l] = 'mid'; }
   // the air techniques: → → + I in the air the Briefcase Meteor (the case driven down on them: knockdown), ← ← + K the Express Dive (a diving kick: bounces them): 70 damage each
   const ah = (l, ht, a, su) => ({ l, h: 'mid', su, ac: 4, rc: 24, g: null, ht, a, dm: 70 });
-  KSEQ.taMeteor = specSeqDef({ nm: 'Briefcase Meteor', hits: [ah('Briefcase Meteor', 'hit:kd', [10, 130, 0, 200], 12)] }, { go: 'air', air: 'swoop', floor: true, winds: ['taAirW'], poses: ['taAirMeteor'] }, { owner: 'salary' });
+  KSEQ.taMeteor = specSeqDef({ nm: 'Briefcase Meteor', hits: [ah('Briefcase Meteor', 'hit:kd', [10, 155, 0, 200], 12)] }, { go: 'air', air: 'swoop', floor: true, winds: ['taAirW'], poses: ['taAirMeteor'] }, { owner: 'salary' });
   KSEQ.taDive = specSeqDef({ nm: 'Express Dive', hits: [ah('Express Dive', 'hit:bounce', [-10, 110, 0, 200], 12)] }, { go: 'air', air: 'dive', floor: true, winds: ['taAirW'], poses: ['taAirDive'] }, { owner: 'salary' });
   SPEC.salary.ids.add('taMeteor'); SPEC.salary.ids.add('taDive'); SPEC.salary.HT['Briefcase Meteor'] = 'mid'; SPEC.salary.HT['Express Dive'] = 'mid';
   // the desperation tackle: the Rush Hour Charge (35% of the guard meter, armored from the first frame through the hit)

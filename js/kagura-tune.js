@@ -33,9 +33,9 @@ const KG_STEP_PX = 40, KG_STEP_F = 6, KG_STEP_GAP = 70;
   return r; }; }
 
 /* ===== ← ← + J  Eighth Form: Chasing Ember (1.7.16, owner: 'dash forward; if he is hit in the active frames he hits back, +12 on hit, only a counter, not against lows') =====
-   A parry (kgChase, from the 5th frame for 22F) that runs forward 8 px/F for 14F (about 112 px, stops KG_CHASE_GAP short). A non-low blow that lands in the window is answered by the
+   A parry (kgChase, from the 5th frame for 22F) that runs forward 14 px/F for 8F (about 112 px, stops KG_CHASE_GAP short). A non-low blow that lands in the window is answered by the
    counter (kgChaseHit, unblockable, 52 damage) which leaves +12 on hit. Lows go through (noLowParry in applyHit); projectiles are not parried. A whiff is the full 5+22+28F. */
-const KG_CHASE_SPEED = 8, KG_CHASE_F = 14, KG_CHASE_GAP = 70, KG_CHASE_HIT = 12;
+const KG_CHASE_SPEED = 14, KG_CHASE_F = 8, KG_CHASE_GAP = 70, KG_CHASE_HIT = 12;
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
   const m = f && f.key === 'kagu' && f.state === 'attack' ? f.move : null;
   if (!KG_ON || !m || m.kgChaseDone || (m.id !== 'kgChase' && m.id !== 'kgChaseHit')) return r;

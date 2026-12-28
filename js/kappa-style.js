@@ -92,7 +92,7 @@ const KPA = {
   p0: { l: 'Air Rake', pose: 'kpAirRake', wind: 'kpAirW', dm: 14, set: { hitbox: [10, 96, -40, 90] } },
   k0: { l: 'Air Claw Drop', pose: 'kpAirDrop', wind: 'kpAirW', dm: 16, set: { hitbox: [10, 100, -60, 60] } },
   p1: { l: 'Air Rending Claws', pose: 'kpAirX', wind: 'kpAirW', dm: 23, set: { hitbox: [10, 110, -50, 100] } },
-  k1: { l: 'Water Drop', pose: 'kpAirClaw', wind: 'kpAirW', dm: 20, set: { hitbox: [0, 110, -70, 60] } },
+  k1: { l: 'Water Drop', pose: 'kpAirClaw', wind: 'kpAirW', dm: 20, set: { hitbox: [0, 140, -70, 60] } },
 };
 // the pace: the light blows start up in 14-17 frames, the heavy ones in 18-23; a string's next jab comes only after the one before it has recovered (state.js chainRec)
 CHARS.kappa.frames = {};
@@ -208,7 +208,7 @@ const KPP = { // the counters: a parry from the 5th frame; the counter answers a
   for (const e of Object.values(KPT_SHOT)) { SPEC.kappa.HT[e.l] = e.h; if (e.g != null) SPEC_SHOT[e.l] = { ...(e.ht != null ? { hit: e.ht } : {}), blk: e.g, kd: false }; } // (the bubble lands long after he has recovered: it has no frame advantage, it is a trap: its own stun)
   // the air techniques: → → + I in the air the Claw Plunge (claws first, straight down on them), ← ← + K the Shell Drop (the shell dropped on them): 70 damage each
   const ah = (l, ht, a, su) => ({ l, h: 'mid', su, ac: 4, rc: 24, g: null, ht, a, dm: 70 });
-  KSEQ.kpClawPlunge = specSeqDef({ nm: 'Claw Plunge', hits: [ah('Claw Plunge', 'hit:kd', [10, 130, 0, 200], 12)] }, { go: 'air', air: 'swoop', floor: true, winds: ['kpAirW'], poses: ['kpAirX'] }, { owner: 'kappa' });
+  KSEQ.kpClawPlunge = specSeqDef({ nm: 'Claw Plunge', hits: [ah('Claw Plunge', 'hit:kd', [10, 155, 0, 200], 12)] }, { go: 'air', air: 'swoop', floor: true, winds: ['kpAirW'], poses: ['kpAirX'] }, { owner: 'kappa' });
   KSEQ.kpShellDrop = specSeqDef({ nm: 'Shell Drop', hits: [ah('Shell Drop', 'hit:bounce', [-10, 110, 0, 200], 12)] }, { go: 'air', air: 'dive', floor: true, winds: ['kpAirW'], poses: ['kpAirBall'] }, { owner: 'kappa' });
   for (const id of ['kpClawPlunge', 'kpShellDrop']) { SPEC.kappa.ids.add(id); } SPEC.kappa.HT['Claw Plunge'] = 'mid'; SPEC.kappa.HT['Shell Drop'] = 'mid';
   // the desperation tackle: the Shell Charge (35% of the guard meter, armored from the first frame through the hit)

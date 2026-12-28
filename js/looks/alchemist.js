@@ -137,7 +137,7 @@ function boulder(c, cx, R, moon) { const cy = GROUND - R; ctx.save(); LK.ell(cx,
     return; }
   if (c.burst || !c.cfg.big) return b.apply(this, arguments);
   // Grand Opus: the stones close on them from the floor up to the chest (the face stays clear)
-  const o = other(f), t = c.t; if (t < c.cfg.fly[0] || c.missed) return; const e = clamp((t - c.cfg.fly[0]) / (c.cfg.fly[1] - c.cfg.fly[0]), 0, 1), ee = ss(e), litK = c.stones.filter(s => s.t >= 10).length / c.cfg.throws.length;
+  const real = other(f), o = c.fixed && !c.bind ? { x: clamp(real.x, c.cx - c.cfg.rx + 45, c.cx + c.cfg.rx - 45), y: 0 } : real, t = c.t; if (t < c.cfg.fly[0] || c.missed) return; const e = clamp((t - c.cfg.fly[0]) / (c.cfg.fly[1] - c.cfg.fly[0]), 0, 1), ee = ss(e), litK = c.stones.filter(s => s.t >= 10).length / c.cfg.throws.length;
   for (let i = 0; i < 11; i++) { const side = i % 2 ? 1 : -1, tx = o.x + side * (12 + 22 * rnd(i)) * (1 - i / 18), ty = GROUND - o.y - 8 - i * 8, sx = c.cx + side * c.cfg.rx * (.8 + .3 * rnd(i + 4)); rock(lerp(sx, tx, ee), lerp(GROUND - 6, ty, ee) - Math.sin(Math.PI * e) * 46, 17 - i * .6, i + (1 - ee) * 4 * side, -1, -1); }
   if (e >= 1 && c.bind) LT.orbL(o.x, GROUND - o.y - 52, 34 + 26 * litK, AMB, .3 + .5 * litK); }; }
 /* ---- Grand Opus: the mark is a carved stone seal on the floor, markers rise where the thrown stones land */

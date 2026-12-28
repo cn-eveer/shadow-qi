@@ -102,7 +102,7 @@ function S4(e) { const f = e.f, o = e.o, H = hitsAt(e), mf = f.mf, N = H.length,
   let tx, ty; if (miss) { tx = e.sr.px; ty = 0; } else if (e.sr && !e.sr.got) { tx = e.sr.x; ty = 0; } else { tx = (o.x - e.X) * e.d; ty = o.y; }
   let chest = 92, sh = 112; if (got) { const J = headOf(e, o); sh = J.sh[1]; chest = Math.max(40, sh - 20); }
   const k = ss(clamp(mf / 12, 0, 1)) * clamp((last + 26 - mf) / 10, 0, 1), cue = e.sr && !miss && !got && mf < first + 3 ? clamp((19.5 - rem) / 16, 0, 1) : 0;
-  return { H, mf, N, first, last, rem, miss, got, guard, tx, ty, chest, sh, k, cue, cx: tx - (guard ? 27 : 15), a0: mf - first }; }
+  return { far: !!(e.sr && e.sr.far), H, mf, N, first, last, rem, miss, got, guard, tx, ty, chest, sh, k, cue, cx: tx - (guard ? 27 : 15), a0: mf - first }; }
 /* the gun hand's muzzle, never in front of her own face */
 function mzOf(J) { let [x, y] = muzzle(J); if (Math.abs(y - J.head[1]) < 34) x = Math.max(x, J.head[0] + 40); return [x, y]; }
 const faded = (S, fn) => { ctx.save(); if (S.miss) ctx.globalAlpha *= .45; fn(); ctx.restore(); };
@@ -132,14 +132,14 @@ function markCue(x, k, on) { if (on <= 0) return; const rx = 62 * (.55 + .45 * e
 /* ---- Lv2 BULLET HAIL (duck) ---- */
 const HIGH = 3;
 function hailBg(e, S) { const P = PL(); if (S.k <= 0) return; alpha(.6 * S.k, () => fill([[-1600, -200], [1600, -200], [1600, 1300], [-1600, 1300]], '#040818'));
-  if (S.cue > 0) { const m = mzOf(e.J); lineCue(m[0], Math.max(S.tx + 200, 440), clamp(m[1], 108, 128), S.cue, e.fr); }
+  if (S.cue > 0) { const m = mzOf(e.J); lineCue(m[0], S.far ? S.tx + 60 : Math.max(S.tx + 200, 440), clamp(m[1], 108, 128), S.cue, e.fr); }
   if (S.a0 < 0) return; faded(S, () => { const mz = mzOf(e.J); let lit = 0; for (const t of S.H) { const a = S.mf - t; if (a >= 0 && a < 3) lit = 1 - a / 3; } if (lit) at(mz[0], 2, 0, () => { ctx.scale(1, .15); LT.orbL(0, 0, 150, P.halo, .8 * lit); });
-    for (let i = 0; i < HIGH; i++) { const a = S.mf - S.H[i]; if (a >= 0 && a < 11) tracer(e, mz[0], mz[1], Math.max(S.tx + 240, 480), 118 + (i - 1) * 7, 2.2, clamp((a - 3) / 8, 0, 1)); } }); }
+    for (let i = 0; i < HIGH; i++) { const a = S.mf - S.H[i]; if (a >= 0 && a < 11) tracer(e, mz[0], mz[1], S.far ? S.tx + 60 : Math.max(S.tx + 240, 480), 118 + (i - 1) * 7, 2.2, clamp((a - 3) / 8, 0, 1)); } }); }
 function hailFx(e, S) { const P = PL(), J = e.J, { H, mf, N, tx } = S, mz = mzOf(J); let lit = 0; if (S.a0 < 0) { if (S.rem < 16) LT.glint(mz[0], mz[1], 9, P, 1 - S.rem / 16); return; }
   faded(S, () => { for (let i = 0; i < N; i++) { const a = mf - H[i]; if (a < 0 || a > 48) continue; const fin = i === N - 1, high = i < HIGH; if (a < 3) lit = 1;
-      if (fin) { if (a < 11) tracer(e, mz[0], mz[1], S.got ? S.cx : Math.max(tx + 220, 480), S.got ? S.chest : 90, 2.6, clamp((a - 3) / 8, 0, 1)); muz(S, mz, (S.chest - mz[1]) / 300, a * .7, 1.4, 40); hitFx(S, S.cx, S.chest, a, 28, 5); if (S.got) ring(S.cx, S.chest, a); }
+      if (fin) { if (a < 11) tracer(e, mz[0], mz[1], S.got ? S.cx : (S.far ? tx + 60 : Math.max(tx + 220, 480)), S.got ? S.chest : 90, 2.6, clamp((a - 3) / 8, 0, 1)); muz(S, mz, (S.chest - mz[1]) / 300, a * .7, 1.4, 40); hitFx(S, S.cx, S.chest, a, 28, 5); if (S.got) ring(S.cx, S.chest, a); }
       else { const y = S.got ? [S.chest, S.chest - 30, S.sh - 8, S.chest - 46, S.chest - 14][i % 5] : [96, 62, 108, 40, 80][i % 5];
-        if (!high && a < 7) tracer(e, mz[0], mz[1], S.got ? S.cx : Math.max(tx + 220, 480), y, 1.3, clamp((a - 2) / 5, 0, 1));
+        if (!high && a < 7) tracer(e, mz[0], mz[1], S.got ? S.cx : (S.far ? tx + 60 : Math.max(tx + 220, 480)), y, 1.3, clamp((a - 2) / 5, 0, 1));
         muz(S, mz, high ? 0 : Math.atan2(y - mz[1], Math.max(80, tx - mz[0])) * .7, a, 1, i * 3);
         hitFx(S, S.cx - (high ? 8 : 0), high ? S.sh - 4 : y, a, high ? 11 : 13, i * 7 + 1); }
       rain(e, mz[0] - 40, mz[1] + 2, a, i * 5 + 1); } });
@@ -151,7 +151,7 @@ function noonBg(e, S) { const P = PL(); if (S.k <= 0 && S.cue <= 0) return; LT.d
   if (S.a0 < 0) return; faded(S, () => { const g = clamp((S.mf - S.first) / Math.max(1, S.last - S.first), 0, 1), kk = clamp(S.a0 / 18, 0, 1) * clamp((S.last + 24 - S.mf) / 10, 0, 1), sx = clamp(S.tx * .5, 40, 140), R = 118 + 46 * g;
     sun(sx, R, kk, '#8e2f0e', '#b04a14');
     const hot = noonDark(S); if (hot > 0) { sun(-6, 150, hot, '#c2541a', '#ffab3d'); sun(-6, 104, hot * .8, '#ffab3d', '#ffd28a'); }
-    const mz = mzOf(e.J); for (let i = 1; i < S.N; i++) { const a = S.mf - S.H[i], last = i === S.N - 1; if (a < 0 || a > 16) continue; const y = last ? (S.got ? S.chest : 92) : S.got ? [S.chest, S.chest - 30, S.chest - 12][i % 3] : [92, 60, 108][i % 3], far = Math.max(S.tx + 230, 460);
+    const mz = mzOf(e.J); for (let i = 1; i < S.N; i++) { const a = S.mf - S.H[i], last = i === S.N - 1; if (a < 0 || a > 16) continue; const y = last ? (S.got ? S.chest : 92) : S.got ? [S.chest, S.chest - 30, S.chest - 12][i % 3] : [92, 60, 108][i % 3], far = S.far ? S.tx + 60 : Math.max(S.tx + 230, 460);
       tracer(e, mz[0], mz[1], far, mz[1] + (y - mz[1]) * (far - mz[0]) / Math.max(60, S.tx - mz[0]) * .55, last ? 3.4 : 1.8, clamp((a - 5) / 11, 0, 1)); }
     if (S.a0 < 12) { const x = S.got ? S.cx : S.tx; LT.floor(x, 56, P, S.a0, 9); dust(x, S.a0, 3); } }); }
 const noonDark = S => !S.miss && S.mf >= S.last && S.mf < S.last + 6 ? 1 - Math.max(0, S.mf - S.last - 3) / 3 : 0;
