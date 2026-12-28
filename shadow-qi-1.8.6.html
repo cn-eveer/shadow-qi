@@ -13918,6 +13918,21 @@ function drawPreview() {
 </script>
     <script>
 'use strict';
+/* The battle camera backs off as far as the move is big (1.8.6, owner: 'fix it according to the animation, zoom out maybe').
+   CAM_FIT = how far a move's drawing reaches from the fighter's feet, measured on the finished picture: [behind him, in front, up from the floor]. A move without a row is filmed as before.
+   Used by battleCam (js/opening.js). Picture only: no game number reads the camera. */
+const CAM_FIT_ON = true, CAM_ZMIN = 0.88; // (below 1 the backdrop is drawn larger, so it still fills the screen)
+const CAM_FIT = {
+  kodI: [0, 215, 345], koCannon: [0, 450, 205], koTail: [0, 340, 430], koFar: [0, 435, 355], koLeap: [165, 250, 330], koRoar: [135, 205, 325],
+  koaI: [115, 255, 325], koaK: [115, 155, 390], koBolt: [100, 245, 350], koTwin: [80, 170, 325], koDive: [165, 250, 400],
+  koLv2: [0, 390, 405], koLv3: [250, 560, 480], koLv2Air: [90, 360, 380], koLv3Air: [250, 540, 480], kouraiO: [300, 150, 345],
+  knDrop: [65, 345, 380], knRain: [60, 160, 305], knLv2: [0, 360, 160], knLv3: [215, 250, 365], knLv3Air: [140, 235, 290], kanadeO: [260, 260, 140],
+};
+function camFit(f) { const m = CAM_FIT_ON && f.state === 'attack' && f.move; if (!m) return null; return CAM_FIT[m.koId || m.knId || m.id] || (m.kPower && CAM_FIT[f.key + 'O']) || null; }
+
+</script>
+    <script>
+'use strict';
 /* ================= render loop ================= */
 /* ================= opening movie (drawn in-engine, Smash Bros style) ================= */
 // Timeline in frames (60 per second): a short cold open, real CPU-vs-CPU fights filmed (the two newest fighters among them), then everyone together and the logo.
@@ -14472,13 +14487,14 @@ function drawWalls() {
 }
 function battleCam() {
   const [a, b] = fighters; if (!a || !b) return CAM;
-  const sa = a.ch.scale || 1, sb = b.ch.scale || 1, minX = Math.min(a.x, b.x) - 100, maxX = Math.max(a.x, b.x) + 100;
-  const topY = GROUND - Math.max(Math.min(a.y, 300) + 175 * sa, Math.min(b.y, 300) + 175 * sb) - 20, botY = GROUND + 30;
-  const zT = clamp(Math.min(W / (maxX - minX), (H - 40) / (botY - topY), CAM_ZMAX), 1, CAM_ZMAX);
-  if (!CAM.z || game.camSnap) { CAM.z = zT; game.camSnap = false; } else CAM.z += (zT - CAM.z) * (zT < CAM.z ? 0.3 : 0.08); // (backing off is quick, so nobody leaves the shot; coming back in is slow and smooth)
-  const z = CAM.z, PAD = 85, mxT = clamp((minX + maxX) / 2, W / 2 / z - PAD, W - W / 2 / z + PAD), myT = clamp(GROUND + 58 - H / (2 * z), H / 2 / z, H - H / 2 / z);
+  const sa = a.ch.scale || 1, sb = b.ch.scale || 1; let minX = Math.min(a.x, b.x) - 100, maxX = Math.max(a.x, b.x) + 100, up = 0;
+  if (typeof camFit === 'function') for (const f of [a, b]) { const F = camFit(f); if (!F) continue; const d = f.facing; minX = Math.min(minX, Math.max(WALL_L - 90, f.x - F[d > 0 ? 0 : 1] - 15)); maxX = Math.max(maxX, Math.min(WALL_R + 90, f.x + F[d > 0 ? 1 : 0] + 15)); up = Math.max(up, F[2]); } // (a big move: the whole picture in shot, js/cam-fit.js)
+  const topY = GROUND - Math.max(Math.min(a.y, 300) + 175 * sa, Math.min(b.y, 300) + 175 * sb, up) - 20, botY = GROUND + 30;
+  const zT = clamp(Math.min(W / (maxX - minX), (H - 40) / (botY - topY), CAM_ZMAX), up ? CAM_ZMIN : 1, CAM_ZMAX);
+  if (!CAM.z || game.camSnap) { CAM.z = zT; game.camSnap = false; } else CAM.z += (zT - CAM.z) * (zT < CAM.z ? (up ? 0.17 : 0.3) : 0.08); // (backing off is quick, so nobody leaves the shot; coming back in is slow and smooth)
+  const z = CAM.z, PAD = 85, mxT = clamp((minX + maxX) / 2, W / 2 / z - PAD, W - W / 2 / z + PAD), wide = z < 1, myT = wide ? GROUND - GROUND / z + H / (2 * z) : clamp(GROUND + 58 - H / (2 * z), H / 2 / z, H - H / 2 / z);
   if (CAM.snap0 !== game.round || game.camSnap) { CAM.mx = mxT; CAM.my = myT; CAM.snap0 = game.round; } else { CAM.mx += (mxT - CAM.mx) * 0.2; CAM.my += (myT - CAM.my) * 0.2; }
-  CAM.mx = clamp(CAM.mx, W / 2 / z - PAD, W - W / 2 / z + PAD); CAM.my = clamp(CAM.my, H / 2 / z, H - H / 2 / z);
+  CAM.mx = wide ? W / 2 : clamp(CAM.mx, W / 2 / z - PAD, W - W / 2 / z + PAD); CAM.my = wide ? myT : clamp(CAM.my, H / 2 / z, H - H / 2 / z);
   return CAM;
 }
 let TUTON = false; // the tutorial draws the stage into the right part of the screen (the course list takes the left)
@@ -14501,7 +14517,7 @@ function renderCore() {
   const sh = game.shake, sx = sh ? vrnd(-sh, sh) : 0, sy = sh ? vrnd(-sh, sh) * 0.6 : 0;
   ctx.save(); ctx.translate(sx, sy);
   if (!MENU_MODE() && fighters.length >= 2) { const c = battleCam(); ctx.translate(W / 2, H / 2); ctx.scale(c.z, c.z); ctx.translate(-c.mx, -c.my); } // (the battle camera: close in on the two of them, like a modern fighting game)
-  ctx.imageSmoothingQuality = 'low'; ctx.drawImage(bg, 0, 0, W, H); ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
+  ctx.imageSmoothingQuality = 'low'; { const q = !MENU_MODE() && fighters.length >= 2 && CAM.z > 0 && CAM.z < 1 ? 1 / CAM.z : 1; ctx.drawImage(bg, W / 2 * (1 - q), GROUND * (1 - q), W * q, H * q); } ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
   if (!MENU_MODE() && fighters.length >= 2) drawWalls(); // (past either end of the stage the camera shows a stone wall, so it is plain where the stage stops)
   if (MENU_MODE() || !fighters.length) { drawPreview(); ctx.restore(); return; }
   if (game.superFlash) drawSuperFX(false);
@@ -20227,7 +20243,7 @@ const spk = (e, p, su = e.m.su) => { if (p && e.t >= su - 3 && e.t < su + 8) alp
 const he = part => ({ fx(e) { spk(e, e.J && e.J[part]); } });
 const claw = (X, lo = 74, sc = 1.05) => ({ bg(e) { cir(e, X, 214, 60, 18, 'over'); }, fx(e) { const s0 = e.m.su - 7; if (e.t >= s0) alpha(late(e, 3), () => { const q = ei((e.t - s0) / 7), y = mix(200, lo, q); arm2([X, 212], [X, y + 34]); bigClaw(X, y, -1.57, sc, 'bolt', q * .4); if (q >= 1) floorRing(X, 24 + (e.t - e.m.su) * 6, GO, 4); }); } });
 const jaws = { bg(e) { cir(e, 86, 86, 25, 52, 'body'); }, fx(e) { const s0 = e.m.su - 3; if (e.t >= s0) alpha(late(e, 3), () => drake(u => [88 + u * 82, 86 + Math.sin(u * 3.1) * 7], F2(e, s0, 4), 1, { w: 22, t: e.t, open: e.t < e.m.su + 4 ? 1 : .15, n: 14, cr: 3 })); } };
-const G3 = (X, s) => { if (s < .3) { const k = s / .3; return [X - 290 + 75 * ss(k) + Math.sin(k * 6.28) * -22, mix(-20, 240, k * (1.25 - .25 * k))]; } if (s < .8) { const q = Math.PI - (s - .3) / .5 * 7.2; return [X - 10 + Math.cos(q) * 205, 240 + Math.sin(q) * 80]; } const k = (s - .8) / .2, q = Math.PI - 7.2, p = [X - 10 + Math.cos(q) * 205, 240 + Math.sin(q) * 80], u = 1 - k; return [u * u * p[0] + 2 * u * k * (X + 6) + k * k * X, u * u * p[1] + 2 * u * k * 400 + k * k * 146]; };
+const G3 = (X, s) => { if (s < .3) { const k = s / .3; return [X - 265 + 75 * ss(k) + Math.sin(k * 6.28) * -22, mix(-20, 205, k * (1.25 - .25 * k))]; } if (s < .8) { const q = Math.PI - (s - .3) / .5 * 7.2; return [X - 10 + Math.cos(q) * 180, 205 + Math.sin(q) * 62]; } const k = (s - .8) / .2, q = Math.PI - 7.2, p = [X - 10 + Math.cos(q) * 180, 205 + Math.sin(q) * 62], u = 1 - k; return [u * u * p[0] + 2 * u * k * (X + 6) + k * k * X, u * u * p[1] + 2 * u * k * 345 + k * k * 146]; };
 /* he rides the dragon: its neck lies under his feet along the way he falls, its head goes in front of him */
 const ride = (e, t0) => { const A = Math.min(clamp((e.t - t0) / 5, 0, 1), late(e, 6)); if (A <= 0) return; const dn = e.y < 6 && e.t > t0 + 6, k = dn ? clamp((e.t - e.m.su) / 6, 0, 1) : 0, s = clamp((e.t - t0) / 9, .25, 1), H = [92, mix(6, 34, k)]; // (on the floor its jaws skid forward, level)
   alpha(A, () => drake(u => [mix(-150, H[0], u), Math.max(e.y ? -999 : 14, mix(mix(150, 34, k), H[1], u) + Math.sin(u * 5 + e.t * .1) * 7)].map((v, i) => i ? v + e.y : v), s, 1, { w: 22, t: e.t, open: e.t > e.m.su - 5 ? 1 : .3, n: 20, cr: 4, hs: 1.12, tail: 1 }));
@@ -20267,7 +20283,7 @@ const FX = {
   koLv3: { bg(e) { circ(0, 5, 120, 24, 0, clamp((e.t - 2) / 14, 0, 1), e.t, 'body', 'bolt', clamp((232 - e.t) / 14, 0, 1)); descend(e, 205 + e.x0, e.t); }, fx(e) { pillar(e, 205 + e.x0, e.t); } },
   koLv3Air: { bg(e) { circ(0, e.y - 6, 90, 20, 0, clamp((e.t - 2) / 12, 0, 1), e.t, 'over', 'bolt', late(e, 4)); descend(e, 180, 34 + (e.t - 10) * 1.19); }, fx(e) { pillar(e, 180, 34 + (e.t - 10) * 1.19); } },
   gd: { fx(e) { const p = e.J && e.J.shoulder; if (p) spk(e, p); if (e.v > 6) for (let i = 0; i < 3; i++) line([[-92 - i * 12, 14 + i * 13], [-152 - i * 8, 14 + i * 13]], 2.6, i % 2 ? GO : '#fff3c0'); } },
-  pw: { bg(e) { if (e.t < 64) { const A = clamp((64 - e.t) / 14, 0, 1); circ(0, 5, 130, 27, 0, clamp((e.t - 2) / 16, 0, 1), e.t, 'none', 'bolt', A); circ(0, 78, 108, 108, 0, clamp((e.t - 8) / 14, 0, 1), e.t, 'none', 'bolt', A * .85); const s = clamp((e.t - 8) / 22, 0, 1); alpha(clamp((50 - e.t) / 12, 0, 1), () => drake(LOOM, s, 1, { w: 24, hs: 1.2, tail: 1, t: e.t, open: s > .9 ? 1 : .15, n: 30, cr: 9 })); } }, fx(e) { for (const h of [36, 44]) if (e.t > h && e.t < h + 20) alpha(1 - (e.t - h) / 20, () => floorRing(0, (e.t - h) * 9, GO, 5)); } },
+  pw: { bg(e) { if (e.t < 64) { const A = clamp((64 - e.t) / 14, 0, 1); circ(0, 5, 130, 27, 0, clamp((e.t - 2) / 16, 0, 1), e.t, 'none', 'bolt', A); circ(0, 78, 108, 108, 0, clamp((e.t - 8) / 14, 0, 1), e.t, 'none', 'bolt', A * .85); const s = clamp((e.t - 8) / 22, 0, 1); alpha(clamp((50 - e.t) / 12, 0, 1), () => drake(u => { const p = LOOM(u); return p[0] < 0 ? [p[0] * clamp((e.rb + 70) / 250, .42, 1), p[1]] : p; }, s, 1, { w: 24, hs: 1.2, tail: 1, t: e.t, open: s > .9 ? 1 : .15, n: 30, cr: 9 })); } }, fx(e) { for (const h of [36, 44]) if (e.t > h && e.t < h + 20) alpha(1 - (e.t - h) / 20, () => floorRing(0, (e.t - h) * 9, GO, 5)); } },
 };
 /* the throw: the jaws come out of the circle at his hand, close on them, lift them over and slam them down: the head is always where the victim is (js/throws.js) */
 const jawAt = e => { const n = e.n; if (n == null) { const k = clamp((e.t - e.m.su + 5) / 5, 0, 1); return { H: [mix(50, 70, k), 108], an: .04, s: .82, open: e.t < e.m.su + 6 ? 1 : .05, A: Math.min(clamp((e.t - 6) / 4, 0, 1), late(e, 8)) }; }
@@ -20294,7 +20310,7 @@ function wingK(f, id) { if (id === 'gd') return [.78 * clamp(f.mf / 7, 0, 1) * c
   if (f.y > 0 && (f.state === 'jump' || (f.state === 'attack' && KO[id] && KO[id].air))) { const v = (f.vx || 0) * f.facing; return [ss((f.koJT || 0) / 12) * clamp(f.y / 50, 0, 1), v > 1 ? -1 : v < -1 ? 1 : 0]; } return [0, 0]; }
 /* ---- the layers ---- */
 const RG = { gd: { su: 16, ac: 14, rc: 16 }, grab: { su: 22, ac: 8, rc: 24 }, pw: { su: 36, ac: 1, rc: 20 } };
-const ev = (o, t) => ({ id: o.id, d: o.d, x: o.x, e: { m: o.S, t, q: clamp((t - o.S.su) / o.S.ac, 0, 1), on: t >= o.S.su && t < o.S.su + o.S.ac, x0: (o.wx0 - o.x) * o.d, sx: (o.x - o.wx0) * o.d, y: o.y, J: o.J, v: o.v, n: o.n, vx: o.vx, vy: o.vy } });
+const ev = (o, t) => ({ id: o.id, d: o.d, x: o.x, e: { m: o.S, t, rb: o.d > 0 ? o.x - WALL_L : WALL_R - o.x, /* room behind him */ q: clamp((t - o.S.su) / o.S.ac, 0, 1), on: t >= o.S.su && t < o.S.su + o.S.ac, x0: (o.wx0 - o.x) * o.d, sx: (o.x - o.wx0) * o.d, y: o.y, J: o.J, v: o.v, n: o.n, vx: o.vx, vy: o.vy } });
 function env(f) { const mv = f.state === 'attack' && f.move, id = mv ? (mv.kGrab ? 'grab' : mv.kTackle ? 'gd' : mv.kPower ? 'pw' : mv.koId) : null, R = RG[id] || KO[id];
   if (R && FX[id]) { const T = id === 'grab' && thOf(f), d = T && T.d, o = f.koTail = { id, S: mv.koR || R, t: f.mf, at: game.frame, d: f.facing, x: f.x, y: f.y, wx0: mv.koX0 == null ? f.x : mv.koX0, J: f.koJ, v: Math.abs(f.vx || 0) }; if (d) { o.n = f.mf - T.t0; o.vx = (d.x - f.x) * f.facing; o.vy = d.thS === 1 ? d.thH : 26; } return ev(o, f.mf); }
   const o = f.koTail; if (!o || o.id === 'grab' || ['hitstun', 'knock', 'down', 'blockstun'].includes(f.state)) { f.koTail = null; return null; } // (a move that ended early on a hit still lets the dragon finish; a hit on him sends it away)
@@ -31828,6 +31844,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
         { g: 'ライブが始まった！', items: ['輪の外へ出れば体力は減らない。ビートだけで倒されることもない。'] },
         { g: '遠くの床に魔法陣が開いた！', items: ['出る場所はいつも同じ。前へ踏み込めば当たらない。'] },
       ] },
+      { g: '見やすくなった', items: ['大きな技ではカメラが引いて、竜もピアノも全身が画面に入る。'] },
       { g: '直したところ', items: ['テツのガードダッシュも、出はじめから足元への攻撃で止まるように。'] },
     ] },
   { v: '1.8.5', date: '2026-12-28', head: 'オンライン対戦が、もっとなめらかに',

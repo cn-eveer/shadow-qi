@@ -553,13 +553,14 @@ function drawWalls() {
 }
 function battleCam() {
   const [a, b] = fighters; if (!a || !b) return CAM;
-  const sa = a.ch.scale || 1, sb = b.ch.scale || 1, minX = Math.min(a.x, b.x) - 100, maxX = Math.max(a.x, b.x) + 100;
-  const topY = GROUND - Math.max(Math.min(a.y, 300) + 175 * sa, Math.min(b.y, 300) + 175 * sb) - 20, botY = GROUND + 30;
-  const zT = clamp(Math.min(W / (maxX - minX), (H - 40) / (botY - topY), CAM_ZMAX), 1, CAM_ZMAX);
-  if (!CAM.z || game.camSnap) { CAM.z = zT; game.camSnap = false; } else CAM.z += (zT - CAM.z) * (zT < CAM.z ? 0.3 : 0.08); // (backing off is quick, so nobody leaves the shot; coming back in is slow and smooth)
-  const z = CAM.z, PAD = 85, mxT = clamp((minX + maxX) / 2, W / 2 / z - PAD, W - W / 2 / z + PAD), myT = clamp(GROUND + 58 - H / (2 * z), H / 2 / z, H - H / 2 / z);
+  const sa = a.ch.scale || 1, sb = b.ch.scale || 1; let minX = Math.min(a.x, b.x) - 100, maxX = Math.max(a.x, b.x) + 100, up = 0;
+  if (typeof camFit === 'function') for (const f of [a, b]) { const F = camFit(f); if (!F) continue; const d = f.facing; minX = Math.min(minX, Math.max(WALL_L - 90, f.x - F[d > 0 ? 0 : 1] - 15)); maxX = Math.max(maxX, Math.min(WALL_R + 90, f.x + F[d > 0 ? 1 : 0] + 15)); up = Math.max(up, F[2]); } // (a big move: the whole picture in shot, js/cam-fit.js)
+  const topY = GROUND - Math.max(Math.min(a.y, 300) + 175 * sa, Math.min(b.y, 300) + 175 * sb, up) - 20, botY = GROUND + 30;
+  const zT = clamp(Math.min(W / (maxX - minX), (H - 40) / (botY - topY), CAM_ZMAX), up ? CAM_ZMIN : 1, CAM_ZMAX);
+  if (!CAM.z || game.camSnap) { CAM.z = zT; game.camSnap = false; } else CAM.z += (zT - CAM.z) * (zT < CAM.z ? (up ? 0.17 : 0.3) : 0.08); // (backing off is quick, so nobody leaves the shot; coming back in is slow and smooth)
+  const z = CAM.z, PAD = 85, mxT = clamp((minX + maxX) / 2, W / 2 / z - PAD, W - W / 2 / z + PAD), wide = z < 1, myT = wide ? GROUND - GROUND / z + H / (2 * z) : clamp(GROUND + 58 - H / (2 * z), H / 2 / z, H - H / 2 / z);
   if (CAM.snap0 !== game.round || game.camSnap) { CAM.mx = mxT; CAM.my = myT; CAM.snap0 = game.round; } else { CAM.mx += (mxT - CAM.mx) * 0.2; CAM.my += (myT - CAM.my) * 0.2; }
-  CAM.mx = clamp(CAM.mx, W / 2 / z - PAD, W - W / 2 / z + PAD); CAM.my = clamp(CAM.my, H / 2 / z, H - H / 2 / z);
+  CAM.mx = wide ? W / 2 : clamp(CAM.mx, W / 2 / z - PAD, W - W / 2 / z + PAD); CAM.my = wide ? myT : clamp(CAM.my, H / 2 / z, H - H / 2 / z);
   return CAM;
 }
 let TUTON = false; // the tutorial draws the stage into the right part of the screen (the course list takes the left)
@@ -582,7 +583,7 @@ function renderCore() {
   const sh = game.shake, sx = sh ? vrnd(-sh, sh) : 0, sy = sh ? vrnd(-sh, sh) * 0.6 : 0;
   ctx.save(); ctx.translate(sx, sy);
   if (!MENU_MODE() && fighters.length >= 2) { const c = battleCam(); ctx.translate(W / 2, H / 2); ctx.scale(c.z, c.z); ctx.translate(-c.mx, -c.my); } // (the battle camera: close in on the two of them, like a modern fighting game)
-  ctx.imageSmoothingQuality = 'low'; ctx.drawImage(bg, 0, 0, W, H); ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
+  ctx.imageSmoothingQuality = 'low'; { const q = !MENU_MODE() && fighters.length >= 2 && CAM.z > 0 && CAM.z < 1 ? 1 / CAM.z : 1; ctx.drawImage(bg, W / 2 * (1 - q), GROUND * (1 - q), W * q, H * q); } ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
   if (!MENU_MODE() && fighters.length >= 2) drawWalls(); // (past either end of the stage the camera shows a stone wall, so it is plain where the stage stops)
   if (MENU_MODE() || !fighters.length) { drawPreview(); ctx.restore(); return; }
   if (game.superFlash) drawSuperFX(false);
