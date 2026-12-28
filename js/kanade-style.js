@@ -60,6 +60,7 @@ function knShoot(f, m, R) { const live = f.kAwake > 0, reach = live ? R.shot.liv
   if (!R.sup) { const t = { ...(m.f171t || {}), su: S.su, rec: S.rc, blk: m.abOpen ? -28 : R.g, hit: typeof R.p === 'number' ? R.p : null, ctr: typeof R.p === 'number' ? R.p + 2 : null }; if (t.hit == null) { delete t.hit; delete t.ctr; } m.f171t = t; f.lastF171t = t; }
   if (R.air >= 2) { m.manualY = true; f.vy = 0; }
   m.onFrame = (f2, o2, mf) => knFrame(f2, o2, mf, m, S);
+  if (R.id === 'knTom' && f.y > 0) m.kRot = (f2, mf) => mf < 15 ? f2.facing * Math.PI * 2 * KND.eo(clamp((mf - 1) / 13, 0, 1)) : 0; // (a forward somersault over the kit)
   if (R.w === 'guitar' || R.w === 'voice') m.noSmear = true;
   if (typeof flFd === 'function') flFd(f, m); return r; }; }
 /* ---- sleep ---- */
@@ -98,3 +99,7 @@ function R_sup(m) { return !!(m.knId && KN[m.knId].sup); }
 /* whoever sleeps stands with head and arms hanging, swaying slowly */
 { const base = targetPose; targetPose = function (f) { if (!knAsleep(f)) return base.apply(this, arguments); const p = { ...POSES.knSleep }, w = Math.sin(f.st * .07); p.t += w * 3; p.a1u += w * 4; p.a2u += w * 4; return p; }; }
 { const base = stunFX; stunFX = function (f) { if (knAsleep(f)) return; return base.apply(this, arguments); }; }
+
+/* his jump (drawing pose): knees up on the way up, a rock-star split at the top with the pick hand in the air, feet under him on the way down; he leans the way he travels */
+{ const base = targetPose; targetPose = function (f) { if (!KN_ON || !f || f.key !== 'kanade' || f.state !== 'jump') return base.apply(this, arguments);
+  const v = f.vy, k = clamp(Math.abs(v) / 11, 0, 1), p = KND.lerp(POSES.knju2, v > 0 ? POSES.knju1 : POSES.knju3, k * k * (3 - 2 * k)); p.t += clamp((f.vx || 0) * f.facing * 2.2, -14, 14); return p; }; }

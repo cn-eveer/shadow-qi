@@ -15,6 +15,7 @@
     alchemist: ['→ → + J, → → + I_, ← ← + J_, ← ← + J_, → → + I_', 'Order: Golem Walk, Order: Golem Meteor, Stone Crane, Stone Crane, Order: Golem Meteor'],
     mirai: ['↓ + I, ↓ + I~, ← ← + K*, K^, → → + K, → → + K, K^, → → + I', 'Heart Balloon, Heart Balloon, Loop Boost, Rocket Stomp, Jet Plunge, Jet Charge, Rocket Stomp, Meteor Punch'],
     tamer: ['→ → + I, ↓ + I_, ↓ + I_, K_, → → + I, → → + U_', 'Sora: Orbit Dive, Don: Tusk Uppercut, Don: Tusk Uppercut, Garu: Claw Swipe, Sora: Orbit Dive, Don: Stampede Carry'],
+    kanade: ['→ → + I, ↓ + I_, ↓ + I_, I*, → → + I, ↓ + K_', 'Grand Lid, Cymbal Riser, Cymbal Riser, Air Chord, Key Rain, Sub Drop'],
     miles: ['→ → + I, K~, I~, → → + I_, K*, K^, J_, U_', 'Cutting Line, Return Lap, Hairpin Heel, Cutting Line, Air Heel, Air Heel, Snap Knee, Flash Jab'],
   };
   const BT = { U: 'lp', I: 'hp', J: 'lk', K: 'hk' }, WH = { '*': 'airHit', '^': 'airChain', _: 'air', '~': 'linkBuf' }, JA = { 'Order: Golem Walk': '石人の歩み' };

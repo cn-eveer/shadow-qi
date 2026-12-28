@@ -21,7 +21,7 @@ const LK_G = {
   kagu: { s: LK_LUNGE, run: [24, 42, 10, 56, 66], a: { t: 28, hd: -18, a1u: 54, a1l: 104, a2u: 26, a2l: 72 }, z: { t: 24, hd: -14, a1u: 84, a1l: 94, a2u: 58, a2l: 78 } }, // the closed sheath held across
   mirai: { s: [60, -10, -20, -60], run: [36, 44, 12, 84, 50], a: { t: 16, hd: -8, a1u: 46, a1l: 128, a2u: 64, a2l: 104 }, z: { t: 32, hd: -22, a1u: 60, a1l: 126, a2u: 74, a2l: 104 } }, // stomping, big gloves crossed
   miles: { s: [40, 34, -30, -36], run: [4, 32, 2, 18, 58], pump: 1, a: { t: -4, hd: 6, a1u: 20, a1l: 108, a2u: -20, a2l: 68 }, z: { t: -16, hd: 16, a1u: 124, a1l: 148, a2u: -128, a2l: -112 } },
-  kanade: { s: [70, -24, -30, -66], run: null, a: { t: 40, hd: -26, a1u: 70, a1l: 84, a2u: -40, a2l: -20 }, z: { t: 56, hd: -36, a1u: 100, a1l: 96, a2u: -60, a2l: -60 } } }; // race-walking through the finish tape
+  kanade: { s: [66, -30, -44, -62], run: [22, 36, 14, 50, 54], a: { t: 44, hd: -30, a1u: 74, a1l: 88, a2u: 62, a2l: 96 }, z: { t: 50, hd: -34, a1u: 88, a1l: 92, a2u: 78, a2l: 92 } } }; // shoulder down behind his rolling amp
 const LK_T = {
   ninja: { s: [92, -34, 44, -92], run: [58, 30, 80, 24, 34], claw: 1, a: { t: 50, hd: -36, a1u: 24, a1l: 58, a2u: 4, a2l: 34 }, z: { t: 40, hd: -26, a1u: 72, a1l: 98, a2u: 58, a2l: 92 } }, // a monkey, long hooked hands
   brawler: { s: [40, 6, -30, -40], run: [18, 30, 8, 36, 60], a: { t: 4, hd: 0, a1u: 112, a1l: 116, a2u: 26, a2l: 60 }, z: { t: 14, hd: -6, a1u: 88, a1l: 94, a2u: 56, a2l: 82 } }, // a bear hug

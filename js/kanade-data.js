@@ -40,8 +40,8 @@ const KN = {
   knaK: { c: '(in air) K', n: 'Axe Fall', j: 'アックスフォール', w: 'guitar', h: 'ovh', su: 13, ac: 12, rc: 8, d: 84, g: -10, p: 5, box: [14, 112, -30, 96], W: 'akW', S: 'akS', air: 1 },
   // air techniques (h0: the height he sinks to against someone on the floor, so the blow reaches them from any part of the jump)
   knRain: { c: '(in air) → → + I', n: 'Key Rain', j: 'キーレイン', w: 'piano', h: 'ovh', su: 16, ac: 16, rc: 15, d: 70, g: -16, p: 'bounce', box: [40, 176, -110, 60], W: 'afiW', S: 'afiS', air: 2, h0: 100 },
-  knTom: { c: '(in air) → → + K', n: 'Tom Tumble', j: 'タムタンブル', w: 'drums', h: 'ovh', su: 16, ac: 18, rc: 15, d: [30, 44], g: -18, p: 'launch', box: [24, 116, 0, 120], hits: [16, 24], W: 'fkW', S: 'fkS', seq: [[16, 'fkA'], [24, 'fkS']], air: 2, h0: 44 },
-  knStage: { c: '(in air) ← ← + J', n: 'Stage Drop', j: 'ステージドロップ', w: 'bass', h: 'ovh', su: 18, ac: 15, rc: 20, d: 66, g: -20, p: 'kd', box: [-50, 118, 0, 60], W: 'ajW', S: 'fjS', air: 2, drop: 1 },
+  knTom: { c: '(in air) → → + K', n: 'Tom Tumble', j: 'タムタンブル', w: 'drums', h: 'ovh', su: 16, ac: 18, rc: 15, d: [30, 44], g: -18, p: 'launch', box: [24, 116, 0, 120], hits: [16, 24], W: 'ftW', S: 'fkS', seq: [[16, 'fkA'], [24, 'fkS']], air: 2, h0: 44 },
+  knStage: { c: '(in air) ← ← + J', n: 'Stage Drop', j: 'ステージドロップ', w: 'bass', h: 'ovh', su: 18, ac: 15, rc: 20, d: 66, g: -20, p: 'kd', box: [-50, 118, 0, 60], W: 'asW', S: 'fjS', air: 2, drop: 1 },
   // supers
   knLv2: { c: '← ← + Punch + Kick', n: 'Guitar Solo', j: 'ギターソロ', w: 'guitar', h: 'mid', su: 16, ac: 110, rc: 30, d: [24, 24, 24, 24, 24, 24, 24, 24, 24, 64], g: -24, p: 'kd', box: [30, 296, 20, 140], hits: [16, 28, 40, 50, 58, 66, 74, 82, 100, 120], sup: 2, W: 'fuW', S: 'iS', dx: [[14, 0], [22, 40]],
     seq: [[14, 'iS'], [22, 'uW'], [28, 'uS'], [35, 'iW'], [40, 'iS'], [47, 'uW'], [50, 'uS'], [54, 'uW'], [58, 'uS'], [62, 'uW'], [66, 'uS'], [70, 'uW'], [74, 'uS'], [78, 'uW'], [82, 'uS'], [92, 'fuW'], [98, 'fjS'], [110, 'iW'], [120, 'fuS']] },
@@ -92,11 +92,13 @@ const KNX = {};
     gdGo: P(48, 70, 84, -40, -20, 60, -14, -56, -50, { ga: -20 }), gdS: P(56, 100, 96, -60, -60, 76, 0, -66, -50, { ga: -30 }),
     pwW: P(30, 20, 60, 20, 60, ...CR), pwS: P(-14, 60, 110, 204, 186, 30, 4, -34, -14, { ga: 50 }),
     Win: P(-18, 56, 116, 212, 184, 36, 4, -34, -14, { ga: 58 }), Bow: P(44, 40, 60, 10, 50, 10, 2, -8, -2, { ga: -6 }), Tune: P(10, 60, 122, 10, 92, 20, 2, -20, -10, { ga: 30, hd: 12 }),
-    auW: P(-4, 50, 104, 212, 178, 84, 10, 20, -50, { ga: 34 }), auS: P(24, 50, 84, 50, 60, 90, 20, 30, -60, { ga: -12 }),
-    aiW: P(-16, 54, 118, 236, 226, 80, -10, 20, -70, { ga: 62 }), aiS: P(30, 50, 60, 20, 30, 70, 20, -20, -70, { ga: -40 }),
-    ajW: P(4, 46, 110, 20, 104, 104, -30, 86, -60, { ga: 50 }), ajS: P(26, 30, 56, 6, 60, 70, -40, 40, -80, { ga: -34 }),
-    akW: P(-20, 214, 186, 206, 180, 90, 0, 30, -60, { gh: 126 }), akS: P(40, 60, 40, 50, 30, 70, -10, -10, -80, { gh: -44 }),
-    afiW: P(-6, 206, 184, 214, 190, 84, 0, 30, -60), afiS: P(34, 70, 50, 62, 44, 70, 10, -10, -70),
+    auW: P(-8, 50, 104, 212, 178, 70, -40, -30, -110, { ga: 34 }), auS: P(44, 50, 84, 40, 48, 60, -60, -78, -70, { ga: -12 }),
+    aiW: P(-22, 54, 118, 236, 226, 96, 60, -40, -120, { ga: 62 }), aiS: P(14, 50, 60, 20, 30, 104, 92, -84, -96, { ga: -40 }),
+    ajW: P(-4, 46, 110, 20, 104, 112, -34, 96, -50, { ga: 50 }), ajS: P(2, 30, 56, 6, 60, 6, 2, -6, -10, { ga: -34 }),
+    akW: P(-34, 214, 186, 206, 180, -20, -110, -40, -120, { gh: 126 }), akS: P(58, 60, 40, 50, 30, 96, 20, 40, -60, { gh: -44 }),
+    ju1: P(-6, 50, 100, 196, 150, 104, -40, 60, -86, { ga: 44 }), ju2: P(-10, 52, 110, 172, 176, 102, 88, -88, -100, { ga: 58 }), ju3: P(12, 44, 96, 60, 110, 46, -34, -10, -76, { ga: 10 }),
+    asW: P(74, 170, 164, 200, 206, -66, -84, -84, -96, { ga: -14 }), ftW: P(40, 214, 236, 100, 40, 110, -20, 96, -40),
+    afiW: P(-10, 206, 184, 214, 190, 92, 2, 78, -14), afiS: P(26, 70, 50, 62, 44, 94, 4, 80, -12),
     // moving about: he walks to a beat, the guitar swings on its strap
     Guard: P(-4, 70, 140, 30, 110, 26, 4, -28, -14, { ga: 46 }), Jump: P(8, 46, 104, 6, 84, 80, 10, 10, -60), Land: P(26, 46, 100, 6, 80, 60, -30, -26, -66, { ga: 8 }),
     Dash: P(34, 46, 100, -40, 0, 62, -12, -52, -34, { ga: 6 }), BDash: P(-14, 50, 110, 20, 90, -6, -30, -40, -6, { ga: 34 }),
@@ -137,6 +139,4 @@ const KNX = {};
     } }; }
 for (const R of Object.values(KN)) { LABEL_JA[R.n] = R.j; if (R.sup) LABEL_JA[`Lv${R.sup} Super: ${R.n}`] = `Lv${R.sup}超必殺技：${R.j}`; if (R.hits) R.hits.forEach((_, i) => { LABEL_JA[R.n + ' ' + (i + 1)] = R.j + '・' + (i + 1); }); }
 Object.assign(LABEL_JA, { 'Rest stance': '休符', 'Stage Dive': 'ステージダイブ', 'LIVE Concert (power-up)': 'ライブコンサート', 'LIVE Concert': 'ライブコンサート', 'Cable Wrap': 'ケーブルラップ' });
-NF_COMBOS.kanade = [
-  { type: 'Juggles', n: 'Pick, Riser, Air Chord, Tom Tumble, Sub Drop', tier: 'Long · strong', bars: '0', steps: [{ r: '↓ + I' }, { r: '(in air) I', k: 'juggle', jump: true }, { r: '(in air) → → + K', k: 'aircancel' }, { r: '↓ + J', k: 'juggle', land: true }] },
-];
+NF_COMBOS.kanade = []; // (his samples: js/combo-set.js, js/sample-set.js, js/full-course.js)
