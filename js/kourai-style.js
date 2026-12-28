@@ -58,7 +58,7 @@ const koKeys = (R, base) => { if (R.keys) return R.keys.map(([f, p]) => [f, 'ko'
   if (!KO_ON || !f || f.key !== 'kourai') return base.apply(this, arguments);
   if (f.y > 0 && inp && inp.btn && inp.down && !inp.sup) arguments[2] = { ...inp, down: false }; // (in the air ↓ changes nothing)
   const y0 = f.y, r = base.apply(this, arguments), m = f.state === 'attack' ? f.move : null;
-  if (f.y > 0) { f.koJT = y0 > 0 ? (f.koJT || 0) + 1 : 1; if (y0 <= 0 && f.state === 'jump') f.koHop = { t0: game.frame, x0: f.x, t1: 0 }; } else { if (y0 > 0 && f.koHop && !f.koHop.t1 && ['jump', 'land', 'stand', 'attack', 'walk', 'crouch', 'recover'].includes(f.state)) { f.koHop.t1 = game.frame; f.koHop.x1 = f.x; } f.koJT = 0; } // (drawing only: js/kourai-draw.js)
+  if (f.y > 0) { f.koJT = y0 > 0 ? (f.koJT || 0) + 1 : 1; if (y0 <= 0 && f.state === 'jump') f.koHop = { t0: game.frame, x0: f.x, t1: 0 }; } else { if (y0 > 0 && f.koHop && !f.koHop.t1 && ['jump', 'land', 'stand', 'attack', 'walk', 'crouch', 'recover'].includes(f.state)) { f.koHop.t1 = game.frame; f.koHop.x1 = f.x; } if (y0 > 0 && f.koJT > 5 && !['knock', 'down', 'getup', 'hitstun', 'blockstun', 'stunned'].includes(f.state)) f.koLand = [game.frame, f.x]; f.koJT = 0; } // (drawing only: js/kourai-draw.js)
   if (m && m.koId && KO[m.koId].sup && o && f.hitConnected && f.mf < m.startup + m.active && f.lastResult === 'hit' && o.state === 'hitstun' && o.y <= 12) o.stun = Math.max(o.stun || 0, (o.st || 0) + 8); // (held until the last blow)
   return r; }; }
 { const base = resetFighter; resetFighter = function (f) { const r = base.apply(this, arguments); if (f) { f.koHop = null; f.koTail = null; f.koJT = 0; f.koJ = null; } return r; }; }

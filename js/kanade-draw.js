@@ -25,22 +25,39 @@ function guitar(live) { // origin = the middle of the body, the neck runs along 
   blob([[14, 4], [16, 16], [2, 15], [-10, 24], [-26, 20], [-20, 6], [-28, -8], [-20, -22], [-6, -17], [6, -14], [20, -17], [15, -4]], live ? '#7dffe9' : KC.g1);
   blob([[6, 2], [2, 9], [-10, 11], [-16, 2], [-10, -10], [2, -8]], KC.g2); line([[-14, -5], [-14, 6]], 3, '#fff'); disc(-2, 0, 3, KC.gold);
 }
+/* the hands on the guitar while it hangs on its strap (1.8.6, owner: 'the hand should come from under the neck'): the FAR hand frets, palm below and behind the neck, thumb behind it,
+   fingertips curling up over the lower edge onto the strings; the NEAR hand strums, or does what the pose says when it leaves the strings. Only the picture: boxes come from js/kanade-data.js */
+const reachTo = (S, T, u, l, low) => { const dx = T[0] - S[0], dy = T[1] - S[1], D = Math.hypot(dx, dy) || 1, d = clamp(D, Math.abs(u - l) + 1, u + l - .5), a = Math.atan2(dy, dx), g = Math.acos(clamp((u * u + d * d - l * l) / (2 * u * d), -1, 1)), E = [a - g, a + g].map(q => [S[0] + Math.cos(q) * u, S[1] + Math.sin(q) * u]), e = low ? (E[0][1] < E[1][1] ? E[0] : E[1]) : (E[0][0] < E[1][0] ? E[0] : E[1]); return [e, [S[0] + Math.cos(a) * d, S[1] + Math.sin(a) * d]]; };
+const lp2 = (a, b, k) => [mix(a[0], b[0], k), mix(a[1], b[1], k)], len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+function hands(J, p, gx, gy, t) {
+  const ga = (p.ga == null ? 22 : p.ga) * RAD, on = (d, o) => [gx + Math.cos(ga) * d - Math.sin(ga) * o, gy + Math.sin(ga) * d + Math.cos(ga) * o], rel = q => [(q[0] - gx) * Math.cos(ga) + (q[1] - gy) * Math.sin(ga), (q[1] - gy) * Math.cos(ga) - (q[0] - gx) * Math.sin(ga)];
+  const a = rel(J.h1), w = 1 - ss((Math.hypot(a[0] - clamp(a[0], 14, 62), a[1]) - 13) / 12); // 1 = the pose has a hand on the neck
+  const act = Math.max(ss((J.h2[1] - J.sh[1] + 4) / 14), ss((J.h2[0] - J.sh[0] - 26) / 14)), b1 = Math.max(ss((J.h1[1] - J.sh[1] + 4) / 14), ss((J.h1[0] - J.sh[0] - 40) / 12)), fr = p.loose ? 0 : 1 - (1 - w) * act * b1; // (both arms busy elsewhere: he lets go of the neck)
+  const u = len(J.sh, J.e1), l = len(J.e1, J.h1), fd = 33 + 5 * ss(Math.sin(t * .045) * 2 + .5), S2 = [J.sh[0] + 3, J.sh[1] - 2], F1 = reachTo(S2, on(fd, -6.5), u, l, true);
+  const b = rel(J.h2), away = ss((Math.hypot(b[0] - 10, b[1]) - 30) / 16), st = lp2(on(1, 1 + Math.sin(t * .16) * 3.5), J.h2, away), sw = p.loose ? 0 : Math.max(w, act * (1 - b1)), N1 = reachTo(J.sh, st, u, l, false);
+  return { on, fd, fr, far: [lp2(J.e2, F1[0], fr), lp2(J.h2, F1[1], fr)], near: [lp2(J.e1, away > .5 ? J.e2 : N1[0], sw), lp2(J.h1, away > .5 ? J.h2 : N1[1], sw)], pick: sw * (1 - away) };
+}
+function fretHand(H, front) { if (H.fr < .6) return; const { on, fd } = H, sk = KC.skin, dk = '#a8674f';
+  if (!front) { line([on(fd - 3, -5), on(fd - 4, 4.6)], 4.6, KC.skin2); return; } // the thumb: up behind the neck, only its tip shows above it
+  for (const [w, col] of [[4.6, dk], [3.3, sk]]) for (let i = 0; i < 4; i++) { const d = fd - 6 + i * 4; if (w > 4 || !SIL) line([on(d + 1.6, -7), on(d + .8, -3.4), on(d - .4, 1.4 - (i % 2) * 1.2)], w, col); } }
 function body(J, p, KC, sw, live, flat) {
   const D = (a, b) => [b[0] - a[0], b[1] - a[1]];
-  const strap = p.gh == null, gx = J.waist[0] + 10, gy = J.waist[1] - 2;
+  const strap = p.gh == null, gx = J.waist[0] + 10, gy = J.waist[1] - 2, H = strap ? hands(J, p, gx, gy, p.t || 0) : null;
+  const e2 = H ? H.far[0] : J.e2, h2 = H ? H.far[1] : J.h2, e1 = H ? H.near[0] : J.e1, h1 = H ? H.near[1] : J.h1, up = H && h1[1] > J.sh[1] && (h1[0] < J.head[0] + 16 || h1[1] > J.head[1] - 2);
   // the coat tails, split like a swallow's
   const hb = off(J.hip, J.td, 6, -9);
   blob([hb, [hb[0] - 12 - sw * .3, -16], [-26 - sw, -44], [-34 - sw * 1.2, -58], [-14 - sw * .6, -46], [2, -18]], KC.coat2);
   // back arm
   if (!strap) at(J.h1[0], J.h1[1], p.gh * RAD, () => at(62, 0, Math.PI, () => guitar(live)));
-  taper(J.sh, J.e2, 7, 6, KC.coat2); taper(J.e2, J.h2, 6, 5, KC.coat2); disc(J.h2[0], J.h2[1], 5, KC.skin2);
+  taper(J.sh, e2, 7, 6, KC.coat2); taper(e2, h2, 6, 4.6, KC.coat2); disc(h2[0], h2[1], 5.4, KC.skin2);
   for (const [k, f, col] of [[J.k2, J.f2, KC.trou2], [J.k1, J.f1, KC.trou]]) { taper([0, 2], k, 9.5, 7.5, col); const d = D(k, f), L = Math.hypot(...d), n = [-d[1] / L, d[0] / L]; poly([[k[0] + n[0] * 7, k[1] + n[1] * 7], [f[0] + n[0] * 12, f[1] + n[1] * 12], [f[0] - n[0] * 12, f[1] - n[1] * 12], [k[0] - n[0] * 7, k[1] - n[1] * 7]], col); line([[k[0] + n[0] * 1, k[1]], [f[0] + n[0] * 2, f[1]]], 1.5, KC.line); poly([[f[0] - 7, f[1] - 4], [f[0] + 15, f[1] - 4], [f[0] + 11, f[1] + 3], [f[0] - 6, f[1] + 6]], KC.boot); }
   // torso: a shirt under an open coat
   const s = J.sh, n = [J.td[1], -J.td[0]];
   poly([[n[0] * 9, n[1] * 9 - 3], [s[0] + n[0] * 13, s[1] + n[1] * 13], [s[0] - n[0] * 14, s[1] - n[1] * 14], [-n[0] * 10, -n[1] * 10 - 3]], KC.coat);
   poly([[n[0] * 8, n[1] * 8], [s[0] + n[0] * 10, s[1] + n[1] * 10], [s[0] + n[0] * 1, s[1] + n[1]], [n[0] * 3, n[1] * 3]], KC.shirt);
   line([[n[0] * 3, n[1] * 3], [s[0] + n[0] * 1, s[1] + n[1]]], 2, KC.line); disc(s[0], s[1], 8, KC.coat);
-  if (strap) { line([[s[0] - 6, s[1] + 4], [gx - 14, gy + 4]], 3, '#5a3520'); at(gx, gy, (p.ga == null ? 22 : p.ga) * RAD, () => guitar(live)); }
+  if (strap) { line([[s[0] - 6, s[1] + 4], [gx - 14, gy + 4]], 3, '#5a3520'); fretHand(H, false); at(gx, gy, (p.ga == null ? 22 : p.ga) * RAD, () => guitar(live)); fretHand(H, true); }
+  if (up) nearArm(); // (a raised arm goes behind his head, never over his face)
   // head
   const h = J.head; line([s, h], 8, KC.skin2);
   at(h[0], h[1], -J.ha, () => {
@@ -49,7 +66,9 @@ function body(J, p, KC, sw, live, flat) {
     if (!flat) { p.shut ? line([[5, 0], [10, 1]], 1.8, '#3a2618') : (disc(7.5, 1, 1.9, '#12343a')); line([[3, 5], [11, 5]], 1.6, '#c9b48d'); line([[6, -6], [10, -6]], 1.4, '#a8674f'); }
 poly([[10, 5], [13, 9], [8, 13], [12, 20], [2, 17], [-1, 25], [-8, 17], [-18, 21], [-14, 10], [-20, 5], [-13, 0], [-15, -8], [-8, -4], [-6, 5], [2, 8]], KC.hair); poly([[-1, 13], [9, 13], [17, 3], [8, 7], [4, 5]], KC.hair); disc(-9, -8, 2.2, KC.gold);
   });
-  taper(J.sh, J.e1, 7.5, 6, KC.coat); taper(J.e1, J.h1, 6, 5, KC.coat); line([J.e1, J.h1], 1.5, KC.line); disc(J.h1[0], J.h1[1], 5.2, KC.skin);
+  if (!up) nearArm();
+  function nearArm() { taper(J.sh, e1, 7.5, 6, KC.coat); taper(e1, h1, 6, 5, KC.coat); line([e1, h1], 1.5, KC.line); const L = len(e1, h1) || 1, d = [(h1[0] - e1[0]) / L, (h1[1] - e1[1]) / L]; disc(h1[0], h1[1], 5.2, KC.skin);
+    if (H && H.pick > .6) { poly([off(h1, d, 3, 2), off(h1, d, 11, -1), off(h1, d, 3, -5)], KC.gold); line([off(h1, d, 0, 1), off(h1, d, 6, -1)], 3.4, KC.skin); } }
 }
 const COL = { guitar: '#2fe6cf', drums: '#ff9a3d', bass: '#5b8cff', piano: '#fff7e6', voice: '#ff8fc7' };
 const arcW = (x, y, r, col, w = 6, a0 = -1, a1 = 1) => { for (const [k, q] of [[1, w * 2.2], [.45, w]]) alpha(k === 1 ? .28 : 1, () => { c.strokeStyle = F(k === 1 ? col : '#fff'); c.lineWidth = q; c.beginPath(); c.arc(x, y, Math.max(1, r), a0, a1); c.stroke(); }); c.strokeStyle = F(col); c.lineWidth = w * .5; c.beginPath(); c.arc(x, y, Math.max(1, r) + w * .7, a0, a1); c.stroke(); };
@@ -91,7 +110,7 @@ const MATE = {
     blob([[-12, 56 + b], [-22, 40], [-27, 26], [-10, 34], [0, 54 + b]], q.d); limb([sh[0] + 7, sh[1] - 5], [30, 78 + b], [55, 80 + b - k * 22], 6, q.d, q.s);
     poly([[-13, 55 + b], [-16, 90 + b], [-8, 102 + b], [9, 101 + b], [14, 88 + b], [11, 55 + b]], q.m); poly([[-13, 55 + b], [-16, 90 + b], [-8, 102 + b], [-3, 55 + b]], q.d); poly([[3, 101 + b], [9, 101 + b], [9, 60 + b], [5, 60 + b]], '#e9f0ff'); line([[sh[0], sh[1] + 3], [hd[0] - 3, hd[1] - 8]], 8, q.s);
     HEAD.bass(hd[0], hd[1], q, k);
-    line([[-13, 92 + b], [12, 66 + b]], 3.4, '#10183a'); at(4, 64 + b, .46 - k * .52, () => { blob([[-32, -7], [-31, 11], [-16, 17], [-8, 11], [2, 14], [13, 19], [17, 12], [10, 6], [10, -5], [15, -13], [5, -17], [-8, -11], [-22, -17]], '#eef3ff'); blob([[-30, -6], [-20, -14], [-8, -10], [4, -14], [6, -7], [-10, -3], [-26, 0]], '#9db4ee'); poly([[-4, 8], [8, 8], [4, -8], [-6, -7]], '#1a2550'); poly([[6, 3.4], [86, 2.6], [86, -2.6], [6, -3.4]], '#5a3520'); for (let i = 0; i < 7; i++) line([[18 + i * 9.5, 3], [18 + i * 9.5, -3]], 1, '#d9c39a'); for (const y of [-1.5, 1.2]) line([[-20, y], [90, y * .8]], .8, '#fff'); poly([[84, -4], [103, -6], [106, 3], [88, 5]], '#eef3ff'); for (const x of [90, 96, 102]) disc(x, 7, 2, '#c9d3ea'); });
+    line([[-13, 92 + b], [12, 66 + b]], 3.4, '#10183a'); at(4, 64 + b, .46 - k * .52, () => { blob([[-32, -7], [-31, 11], [-16, 17], [-8, 11], [2, 14], [13, 19], [17, 12], [10, 6], [10, -5], [15, -13], [5, -17], [-8, -11], [-22, -17]], '#eef3ff'); blob([[-30, -6], [-20, -14], [-8, -10], [4, -14], [6, -7], [-10, -3], [-26, 0]], '#9db4ee'); poly([[-4, 8], [8, 8], [4, -8], [-6, -7]], '#1a2550'); poly([[6, 3.4], [86, 2.6], [86, -2.6], [6, -3.4]], '#5a3520'); for (let i = 0; i < 7; i++) line([[18 + i * 9.5, 3], [18 + i * 9.5, -3]], 1, '#d9c39a'); for (const y of [-1.5, 1.2]) line([[-20, y], [90, y * .8]], .8, '#fff'); poly([[84, -4], [103, -6], [106, 3], [88, 5]], '#eef3ff'); for (const x of [90, 96, 102]) disc(x, 7, 2, '#c9d3ea'); for (const [w, col] of [[4.4, '#8d5638'], [3.1, q.s]]) for (let i = 0; i < 4; i++) line([[46 + i * 3.9, -7.5], [45 + i * 3.9, -3], [43.8 + i * 3.9, .8 + (i % 2)]], w, col); });
     limb([sh[0] - 5, sh[1] - 5], [-22, 76 + b], [-2 + Math.sin(t * 1.3) * 3, 63 + b], 6.8, q.m, q.s); },
   piano(q, k, t) { const b = Math.sin(t * .25) * 1.2, ln = k * 5, sh = [1 + ln, 98 + b - k * 2], hd = [11 + ln * 1.6, 119 + b - k * 5], y = 62;
     leg([-3, 60], [-8, 32], [-18, 0], q.d, '#2a2436'); leg([3, 60], [10, 32], [6, 0], '#7a7092', '#2a2436');
@@ -192,7 +211,7 @@ function draw(J, C0, o) {
   if (f && !flat) { if (!busy && f.knGa != null) X.ga = f.knGa + (X.ga - f.knGa) * .3; f.knGa = X.ga; } // (the guitar swings into place on its strap)
   J.ha = clamp(Math.atan2(J.hdir[0], J.hdir[1]) / RAD, -26, 24) * RAD;
   const run = f ? clamp(Math.abs(f.vx || 0), 0, 6) : 0, sw = Math.sin(t * .09) * 3 + run * 2 * (f && (f.vx || 0) * f.facing < 0 ? -1 : 1);
-  if (f && ['knock', 'down', 'getup'].includes(f.state)) X.gh = null;
+  if (f && ['knock', 'down', 'getup'].includes(f.state)) X.gh = null; X.t = t; X.loose = !!(f && ['knock', 'down', 'getup', 'hitstun', 'stunned', 'ko'].includes(f.state));
   body(J, X, KC, sw, !!(f && f.kAwake > 0) && !flat, flat || (f && f.state === 'stunned' && f.stunKind === 'sleep')); }
 /* ---- the layers behind and in front of the fighters ---- */
 function env(f) { const mv = f.state === 'attack' && f.move, id = mv ? (mv.kTackle ? 'gd' : mv.kPower ? 'pw' : mv.kGrab ? 'grab' : mv.knId) : null, R = KN[id] || (id === 'gd' ? { su: 16, ac: 14, rc: 16 } : id === 'grab' ? { su: 22, ac: 12, rc: 24 } : id === 'pw' ? { su: 36, ac: 1, rc: 20 } : null);

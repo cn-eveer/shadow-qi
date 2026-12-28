@@ -63,12 +63,12 @@ const KO_DM = { koU: 30 / 31, koI: 62 / 72, koJ: 32 / 34, koK: 80 / 93, kodU: 26
 for (const id of Object.keys(KO_DM)) KO[id].dm = KO_DM[id];
 CHARS.kourai = {
   name: 'LEO', title: 'The Dragon Emperor', nameJa: 'レオ', titleJa: '竜皇', dmgMul: 1, scale: 1.06, walk: 3.3, back: 2.7, jumpX: 4.3, jumpV: 18, jugDmg: 1,
-  pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.7, auraCol: '255,205,70', fxCol: '255,232,140',
+  pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.7, auraCol: '255,214,26', fxCol: '255,236,90',
   sp: {}, spBF: {}, sup: null,
-  colors: { coat: '#1a1611', coat2: '#0c0a08', lin: '#8a5f10', gold: '#e8b23a', gold2: '#8f5e10', pale: '#fff1c2', skin: '#d9a273', skin2: '#b57e55', line: '#7c4c31', hair: '#14110f', streak: '#ffe9a8', wrap: '#e9e2cf', wrap2: '#b9ad92', tr: '#2a2319', tr2: '#1c1711', boot: '#0b0906', horn: '#f0d79a', horn2: '#a97a35' },
+  colors: { coat: '#111114', coat2: '#060608', lin: '#8f6c00', gold: '#ffd21a', gold2: '#b38600', pale: '#fff7b0', skin: '#d9a273', skin2: '#b57e55', line: '#7c4c31', hair: '#0d0d10', streak: '#ffe14a', wrap: '#1b1b20', wrap2: '#101013', band: '#ffd21a', band2: '#b38600', tr: '#1a1a1f', tr2: '#0f0f13', boot: '#050507', horn: '#ffe88a', horn2: '#b38600' },
   meterCol: ['#d99a12', '#fff3c0'], bannerCol: 'rgba(170,110,0,.9)', idle: 'koidle', chargePose: 'kopwS', winPose: 'kowin', atkCD: 7, recoverT: 8, hitFx: 'ring',
 };
-CHARS.kourai.altColors = { ...CHARS.kourai.colors, coat: '#f0ece2', coat2: '#c9c2b2', lin: '#7a1420', tr: '#5b1722', tr2: '#431019', wrap: '#2a2622', wrap2: '#17140f', hair: '#e9e4d8', streak: '#c43a3a', boot: '#2b1014' };
+CHARS.kourai.altColors = { ...CHARS.kourai.colors, coat: '#f0ece2', coat2: '#c9c2b2', lin: '#7a1420', tr: '#5b1722', tr2: '#431019', wrap: '#2a2622', wrap2: '#17140f', band: '#6a5c50', band2: '#4a4038', hair: '#e9e4d8', streak: '#c43a3a', boot: '#2b1014' };
 CHARS.kourai.key = 'kourai';
 GHOST_TINT.kourai = new Proxy({}, { get: () => '#ffd24a' });
 DEMO_VS.kourai = 'brawler';
