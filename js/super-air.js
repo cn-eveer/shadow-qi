@@ -35,7 +35,7 @@ function saHoMove(id) { const D = SA_HO[id], kHits = []; for (let i = 0; i <= D.
   return { id, super: true, name: D.N, label: D.n, kHits, startup: D.su, active: z - D.su, recovery: D.rc, air: true, wind: 'alBrace', pose: 'gTwin', hitbox: null, noSmear: true, antiDone: true, selfMove: true, noFloor: true, flDone: true, noGuardLag: true, chain: null, launch: false, kd: false, manualY: true,
     onStart(f) { f.invul = z + 4; f.saN = 0; f.sahX0 = f.x; },
     onFrame(f, o, mf) { const mv = f.move, dir = Math.sign(o.x - f.x) || f.facing, gap = Math.abs(o.x - f.x); f.vx = f.vy = 0; f.invul = Math.max(f.invul || 0, mf < z ? 2 : 0);
-      if (mf >= 2 && mf < z - 8 && gap > 100 && Math.abs(f.x - f.sahX0) < 330) f.x = clamp(f.x + dir * Math.min(14, gap - 100), WALL_L, WALL_R);
+      if (mf >= 2 && mf < z - 8 && gap > 100 && Math.abs(f.x - f.sahX0) < (id === 'alcLv3Air' ? 480 : 330)) f.x = clamp(f.x + dir * Math.min(14, gap - 100), WALL_L, WALL_R);
       if (mf < z) f.y = Math.max(30, f.y > 30 ? f.y - 12 : 30); else f.y = Math.max(1, 30 * (1 - (mf - z) / D.rc));
       const n = f.saN; if (n > D.k || mf < kHits[n].su) return; if (mf > kHits[n].su + 2) { f.saN++; return; }
       const real = other(f), hu = hurtbox(real, false), d = f.facing, box = { x0: f.x + (d > 0 ? 0 : -190), x1: f.x + (d > 0 ? 190 : 0), y0: f.y - 40, y1: f.y + 170 }; if (!hu || !(typeof sshBoxes === 'function' && sshBoxes(f)) && !overlap(box, hu) || Math.abs(real.x - f.sahX0) > SA_REACH && !(mv.sr && mv.sr.got)) return;

@@ -36,7 +36,7 @@ const TL_ON = true;
     mirai: [['air → → + U', ['K', 'I'], 'jetF']] };
   const FNAME = { miles: { U: 'Slingshot Knee', I: 'Hairpin Heel', J: 'Skid Trip', K: 'Return Lap' }, alchemist: { U: 'Golem Sky Breaker' }, mirai: { K: 'Jet Landing Axe', I: 'Jet Landing Sweep' } };
   const ORDER = { alchemist: { I: 'Order: Shoulder Break', J: 'Order: Lunge Grab', K: 'Order: Quake Stomp' } };
-  const ROUTE = /Sprint Barrage|Spell Route|Lead Storm|Orrery Route|Set List/;
+  const ROUTE = /Sprint Barrage|Spell Route|Lead Storm|Orrery Route|Set List|Thunder Procession/;
   function trainList(ch) {
     const own = cards(ch, game.lang), en = cards(ch, 'en'), out = [], has = new Set(), C = CHARS[ch], ja = game.lang === 'ja';
     const name = k => { const n = own.get(k) || (ja ? '' : en.get(k)); return n || ''; };

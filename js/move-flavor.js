@@ -1221,6 +1221,7 @@ const MOVE_FLAVOR = {
  },
  "kourai": {
   "ja": {
+   "U, J, U, I, K, → → + J, U, I, K, K|雷竜行進（10ヒット）": "拳と蹴りと竜を順番につないで攻める",
    "U|正拳": "まっすぐな正拳を顔へ打ち込む",
    "J|脛蹴り": "足の外側で、すねを蹴りつける",
    "I|竜顎": "手をかざすと、魔法陣から竜の頭が飛び出して噛みつく",
@@ -1261,6 +1262,7 @@ const MOVE_FLAVOR = {
    "I, K|竜の顎と爪": "竜が噛みつき、続けて上から爪"
   },
   "en": {
+   "U, J, U, I, K, → → + J, U, I, K, K|Thunder Procession (10 hits)": "Fist, boot and dragon take turns",
    "U|Straight Fist": "A straight punch to the face",
    "J|Shin Cutter": "Cuts at the shin with the edge of his boot",
    "I|Dragon Jaws": "Holds out a hand; the dragon's head shoots out of a circle and bites",

@@ -30,7 +30,7 @@ function mrsLv3Air(f, o) { const mv = f.move, H = mv.kHits; if (!H || H.length <
   else if (mf < tp) { f.x = G.ax; f.y = G.ay; }
   else if (f.y > 0 || mf === tp) { if (G.ex == null) { G.ex = clamp(mrsCap(G, o.x - dir * MRS_GATE_BACK), WALL_L, WALL_R); G.top = MRS_GATE_TOP; sfx('super'); } // (out of the second gate, high above and behind them)
     const q = Math.min(1, (mf - tp) / MRS_DIVE_F); f.x = G.ex; f.y = G.top * (1 - q); } } // (supersonic dive: 6F down, so the dive blows land on the floor)
-function mrsLv2(f, o) { const mv = f.move, H = mv.kHits; if (!H) return; mv.manualY = true; // (the strafe and the three tosses are made hovering on the pack; the beam comes down to the floor)
+function mrsLv2(f, o) { const mv = f.move, H = mv.kHits; if (!H) return; mv.manualY = true; mv.longRange = true; /* (its boxes reach 420: without this the engine cut them at 220) */ // (the strafe and the three tosses are made hovering on the pack; the beam comes down to the floor)
   if (f.hitCount < H.length - 1) { mv.mrsY = Math.min(MRS_HOVER, (mv.mrsY || 0) + 6); f.y = mv.mrsY + Math.sin(f.mf * 0.3) * 3; } else mv.mrsY = f.y; }
 { const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments);
   if (MRS_ON && f && f.key === 'mirai' && isSpec(f) && f.state === 'attack' && f.move && f.move.kHits && o) { const id = f.move.id; if (MRS_IDS.includes(id) && f.hitConnected && f.lastResult === 'hit' && f.hitCount < f.move.kHits.length - 1 && o.state === 'hitstun') o.stun = Math.max(o.stun, o.st + 8); /* (the longer gaps: they stay in hit-stun until the last blow) */ if (id === 'mrLv2') mrsLv2(f, o); else if (id === 'mrLv2Air') mrsLv2Air(f, o); else if (id === 'mrLv3') mrsLv3(f, o); else if (id === 'mrLv3Air') mrsLv3Air(f, o); }

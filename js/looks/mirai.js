@@ -108,21 +108,21 @@ function lv2(e, c) { const J = e.J, fr = e.fr, h = J.h1, x0 = h[0] + 14, end = c
   ctx.save(); ctx.globalAlpha *= c.al; const fin = c.j === end, a = c.a;
   const dPos = s => [-14 + s * 26 + (fin ? 10 : 0), (s > 0 ? 190 : 62) + e.y * .3 + Math.sin(fr * .2 + s) * 4];
   for (const s of [1, -1]) { const [dx, dy] = dPos(s); drone(dx, dy, .9, 1, fr, c.fade); }
-  if (c.j === 0) { if (a < 18) { const k = clamp((a + 2) / 3, 0, 1), f = clamp((a - 8) / 9, 0, 1), x1 = Math.min(280, c.T + 50); for (const s of [1, -1]) { const [dx, dy] = dPos(s); bolt(dx + 12, dy, x1, FY + s * 7, 13, k, f, s > 0 ? PK : CY); } pop(e, c, Math.min(c.T - 4, 270), FY, 26, PK, 0, 3); } }
-  else if (!fin) { const x1 = Math.min(260, c.T), s = c.j % 2 ? 1 : -1;
+  if (c.j === 0) { if (a < 18) { const k = clamp((a + 2) / 3, 0, 1), f = clamp((a - 8) / 9, 0, 1), x1 = Math.min(430, c.T + 50); for (const s of [1, -1]) { const [dx, dy] = dPos(s); bolt(dx + 12, dy, x1, FY + s * 7, 13, k, f, s > 0 ? PK : CY); } pop(e, c, Math.min(c.T - 4, 420), FY, 26, PK, 0, 3); } }
+  else if (!fin) { const x1 = Math.min(420, c.T), s = c.j % 2 ? 1 : -1;
     if (a >= -1 && a < 12) { const k = clamp((a + 2) / 3, 0, 1), f = clamp((a - 3) / 8, 0, 1); bolt(x0, h[1], x1, FY + s * 5, 17, k, f, c.j % 2 ? PK : CY);
       if (a < 5) { LT.star4(x0, h[1], 18 - a * 2, a, PK.core, .14); cone(x0 + 30 + a * 14, mix(h[1], FY, .4), 18 + a * 4, 1 - a / 6, PK); }
       for (let i = 0; i < 6; i++) { const an = i * 1.05 + c.j, r = 10 + a * 6; if (a >= 0 && a < 10) sliver(x1 + Math.cos(an) * r, FY + Math.sin(an) * r * .8, an, 22 * (1 - a / 10), 4 * (1 - a / 10), i % 2 ? PK.mid : CY.mid); } }
     const nx = c.G[c.j + 1].su - c.mf; if (nx > 3 && nx < 20) { const u = 1 - nx / 20; LK.blob([[x0 + 2, h[1] + 4], [x0 + 12 + u * 4, h[1] + 8], [x0 + 22 + u * 4, h[1]], [x0 + 10, h[1] - 5]], '#e4e9fb', '#4a5378', 1.3); LT.glint(x0 + 12, h[1], 14, c.j % 2 ? CY : PK, u); }
-    pop(e, c, Math.min(c.T - 4, 250), FY, 30, c.j % 2 ? PK : CY, 0, c.j * 7); }
-  else { const q = clamp((a + 2) / 4, 0, 1), f = clamp((a - 12) / 12, 0, 1), th = 1 - f, x1 = x0 + mix(60, e.sr && e.sr.far ? clamp(c.T, 70, 360) : 360, q), y = mix(h[1], FY, .7), w = 33 * th * (1 + .08 * Math.sin(fr * 1.9));
+    pop(e, c, Math.min(c.T - 4, 420), FY, 30, c.j % 2 ? PK : CY, 0, c.j * 7); }
+  else { const q = clamp((a + 2) / 4, 0, 1), f = clamp((a - 12) / 12, 0, 1), th = 1 - f, x1 = x0 + mix(60, e.sr && e.sr.far ? clamp(c.T, 70, 360) : Math.max(360, Math.min(420, c.T)), q), y = mix(h[1], FY, .7), w = 33 * th * (1 + .08 * Math.sin(fr * 1.9));
     if (th > 0) { const beam = (W, col, al) => { const top = [], bot = []; for (let i = 0; i <= 20; i++) { const u = i / 20, X = mix(x0, x1, u), g = Math.min(1, .3 + u * 5) * (u > .9 ? Math.sqrt(Math.max(0, (1 - u) / .1)) : 1), wob = Math.sin(u * 22 - fr * 1.3) * 1.4; top.push([X, mix(h[1], y, Math.min(1, u * 4)) + W * g + wob]); bot.push([X, mix(h[1], y, Math.min(1, u * 4)) - W * g + wob]); } LT.add(al, () => fill(top.concat(bot.reverse()), col)); };
       LT.behind(() => { beam(w * .74, PK.deep, .75); beam(w * .55, PK.halo, .9); beam(w * .34, PK.mid, 1); ctx.save(); ctx.globalAlpha *= .95; beam(w * .17, '#ffffff', 1); ctx.restore(); });
       for (const s of [1, -1]) { const pts = []; for (let i = 0; i <= 30; i++) { const u = i / 30; pts.push([mix(x0 + 20, x1 - 8, u), y + Math.sin(u * 15 - fr * .9 + (s > 0 ? 0 : Math.PI)) * (w * .78) * Math.min(1, u * 4)]); } neon(pts, 1.3 * th, CY, th * .9); }
       for (const s of [1, -1]) { const [dx, dy] = dPos(s); bolt(dx + 12, dy, x0 + 34, y + s * w * .5, 9, q, f, CY); }
       for (const u of [.3, .62]) cone(mix(x0, x1, (u + (fr % 9) / 40)), y, w + 14, .7 * th, PK);
       LT.star4(x0 + 6, h[1], 26 * th, fr * .3, PK.core, .15); LT.orbL(x0 + 6, h[1], 40 * th, PK.halo, .7); }
-    pop(e, c, Math.min(c.T - 4, 380), FY, 56, PK, 0, 31); }
+    pop(e, c, Math.min(c.T - 4, 420), FY, 56, PK, 0, 31); }
   ctx.restore(); }
 function lv3(e, c) { const J = e.J, fr = e.fr, G = c.G, end = G.length - 1, a = c.a, j = c.j;
   if (j < 0) { LT.glint(J.sh[0] - 18, J.sh[1] - 10, 18, FL, c.pre); if (c.pre > .25) flame(J.sh[0] - 22, J.sh[1] - 16, Math.PI - .3, 34 * c.pre, 9, fr); floorStreak(20, mix(40, Math.min(300, c.T + 40), c.pre), c.pre, fr); return; }
