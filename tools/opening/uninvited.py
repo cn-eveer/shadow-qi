@@ -1,12 +1,12 @@
-# The 59 seconds of "The Uninvited" (Casey and Leo break into the last fight, beat everybody and then meet) between the old track's last fight and its final chord.
-# python3 uninvited.py OLD.mp3 OUT.wav   (run in a copy of this folder; needs numpy, ffmpeg, fluidsynth, fluid-soundfont-gm)
+# The minute of "The Uninvited" (Casey and Leo break into the last fight, each beats two at once, and end up side by side) between the old track's last fight and its final chord.
+# python3 uninvited.py OLD.mp3 OUT.wav   (run in a copy of this folder; needs numpy, ffmpeg, fluidsynth, fluid-soundfont-gm). OLD.mp3 = assets/opening.mp3 as it was in commit e1dce13, before this scene.
 # The old recording is kept as it is: up to the first guitar chord it is untouched, there it is cut dead, and everything from its final chord on is moved to the new title.
-# D minor at 150 bpm like the rest. Beat 0 = the guitar chord, beat 148 = the title; SCENE / TITLE / OLDTITLE are seconds of the film (openingFilm().realOf(1100), .REAL, and .REAL of the film without the scene).
+# D minor at 150 bpm like the rest. Beat 0 = the guitar chord, beat 149 = the title; SCENE / TITLE / OLDTITLE are seconds of the film (openingFilm().realOf(1100), .REAL, and .REAL of the film without the scene).
 import sys,re,subprocess,wave,os,numpy as np
-SCENE=67.429167;TITLE=126.683333;OLDTITLE=68.970833;B0=.05
-# the three fights, in beats (AA, BB, CC in js/opening-film.js): Casey, Leo, Casey against Leo
-AA=34.6;BB=73;CC=121.4
-src=open('sound.py').read().replace("json.load(open('ev.json'))","{'REAL':59.25,'LEN':59.35,'cuts':[0],'ev':[]}");exec(src[:src.index("S={ # K shadow")])
+SCENE=67.429167;TITLE=127.083333;OLDTITLE=68.970833;B0=.05
+# the parts, in beats, as in js/opening-film.js
+AA=25;SP=AA+23;LL=SP+15;BB=LL+11;UG=BB+22;DD=UG+5;PW=DD+14;FL=PW+5.4;CC=PW+17;ED=CC+10;END=ED+7
+src=open('sound.py').read().replace("json.load(open('ev.json'))","{'REAL':59.65,'LEN':59.75,'cuts':[0],'ev':[]}");exec(src[:src.index("S={ # K shadow")])
 s2=open('sound2.py').read();cut=lambda a,b:s2[s2.index(a):s2.index(b)]
 exec(cut("import json","src=open(")+cut("SF='/usr","S={\n"))
 S={}
@@ -66,84 +66,73 @@ notes('rhy',14.5,'0:50+57:1.9 2:46+53:1.9 4:43+50:1.9 6:45+52+57:2.4',88)
 kit(23,'0:kC',118)
 for g in('gl','gr'):notes(g,23,'0:38+45+50:1.9',116)
 notes('lead',23,'0:74+81:1.9',110)
-# 4 a man in gold walks in: low drums, a low drone, no tune (25.4-34.6)
-notes('low',25.5,'0:26+38:4.4 4.5:26+38:4.4',92)
-for i in range(4):notes('taiko',26+2*i,'0:36:2',118);notes('timp',26+2*i,'0:38:1.5',92)
-notes('taiko',26,'1:43:.4 3:43:.4 5:43:.4 5.5:43:.4 7:43:.3 7.25:43:.3 7.5:48:.3 7.75:48:.3 8:36:.8',94)
-# 5 CASEY'S FIGHT: the riff of his band underneath, and one instrument in front for each of his arts
-def riff(b0,n,v=96):
-    for i in range(n):
-        a,c=((38,'50+57'),(38,'50+57'),(46,'46+53'),(48,'48+55'))[i%4];x=b0+i*2
-        notes('bass',x,f'0:{a}:.45 .5:{a}:.25 .75:{a}:.25 1:{a+12 if a<46 else a}:.45 1.5:{a}:.45',v);notes('rhy',x,f'0:{c}:.7 1.5:{c}:.4',v-8)
+kit(24.2,'0:s .2:s .4:a .6:d',110)
+# 4 CASEY'S COMBO: every blow is one instrument, and every instrument that has come in stays: drums, bass, piano, voice, then all at once
 b=AA
-kit(b,'0:kc .5:h 1:s 1.5:h 2:k 2.5:k',104);riff(b,1);notes('bass',b+2,'0:46:.5 .5:46:.5',100);notes('lead',b,'.4:74:.5 1.4:77:.5 2.4:81:.6',108)
-kit(b+3,'0:s .25:s .5:a .75:a 1:b 1.2:d',116);kit(b+4.42,'0:kcC .75:k 1:s 1.5:k 1.75:k 2:sc 2.4:a 2.7:e',122);notes('rhy',b+4.42,'0:38+45+50:2.6',108)
-b=AA+7.4
-notes('bass',b,'0:38:.25 .25:38:.25 .5:41:.25 .75:43:.25 1:45:.25 1.25:43:.25 1.5:41:.25 1.75:36:.25 2:38:.25 2.25:45:.25 2.6:26+38:1.4 4:41:.25 4.25:40:.25 4.5:38:.6',124);kit(b,'0:kh .5:h 1:sh 1.5:h 2:k 2.6:kc 3.6:s 4:k 4.6:s 4.9:s',98)
-b=AA+12.6
-notes('piano',b,'0:50+57+62:.5 .5:65:.25 .75:69:.25 1:74:.4 2:73+76:.4 2.5:74+77:.4 3:86:.2 3.12:84:.2 3.24:81:.2 3.36:77:.2 3.48:74:.2 3.6:69:.2 3.7:62:.2 3.82:26+33+38+45+50:2 4.7:57+61+64:.4 5.2:62+65+69:.7',122);notes('low',b+3.82,'0:26:1.8',104);kit(b,'0:kc 1:s 2:k 3:s 3.82:kC 5:s 5.5:k',98);notes('bass',b,'0:38:.9 1:38:.9 2:45:.9 3:45:.7',90)
-b=AA+18.6
-notes('voice',b,'0:77:1 1:81:.5 1.5:79:.5 2:77:1 3:74:1 4:72:.75 4.75:69:1.1',112);notes('voice',b,'0:69:1 1:74:1 2:70:1 3:67:1 4:64:.75 4.75:62:1.1',92);notes('piano',b,'0:50:1 .33:57:.5 .66:62:.5 1:65:1 2:46:1 2.33:53:.5 2.66:58:.5 3:62:1 4:48:1 4.75:50+57:1',72);notes('clean',b,'0:50+57+65:2 2:46+53+62:2 4:48+55+64:1.8',70)
-b=AA+24.6
-kit(b,'0:k .5:k 1:k 1.5:k 2:kh 2.5:k 3:kh 3.25:h 3.5:k 3.75:h 4:ks 4.25:s 4.5:ks 4.75:s 5:s 5.12:s 5.25:a 5.33:b',112);notes('bass',b,' '.join(f'{i*.5}:{(38,38,41,41,43,43,45,45,45,45)[i]}:.45' for i in range(10)),110)
-notes('rhy',b+1,'0:50+57:.9 1:53+60:.9 2:55+62:.9 3:57+64:1.2',104);notes('piano',b+2,'0:74+77+81:.45 .5:74+77+81:.45 1:76+79+82:.45 1.5:76+79+82:.45 2:76+81+85:.45 2.5:76+81+85:.7',108);notes('voice',b+3,'0:76:1 1:81:1.2',110);notes('lead',b+3.4,'0:69:.25 .25:73:.25 .5:76:.25 .75:81:.25 1:85:.8',110)
-b=AA+30
-for x,l,lo,hi in((0,2.9,'38+45+50+57','74+77+81'),(3,1.9,'46+53+58','74+77+82'),(5,1.9,'48+55+60','72+76+79'),(7,1.4,'50+57+62','74+77+81')):
+kit(b,' '.join(f'{i}:{"kh" if i%2==0 else "sh"} {i+.5}:h' for i in range(13)),96);kit(b,'1:cs 3:cs .75:k 2.75:k 6:cs 6.75:k 9:cs 10.5:k 11:cs 11.75:k',118)
+for i,a in enumerate((38,38,46,48,38,41,46,45,38,38,45)):notes('bass',b+2+i,f'0:{a}:.42 .5:{a}:.22 .75:{a+(12 if a<42 else 0)}:.22',124 if i in(0,3,5,8) else 100)
+notes('rhy',b+3,'0:50+57:.9 1:46+53:.9 2:48+55:1.4 3.5:50+57:.4 4:50+57:.9 5:46+53:.9 6:48+55:.9 7:50+57:.9 8:46+53:.9 9:45+52:.9',90)
+for x,c in((4,'50+62+65+69+74+81'),(8,'46+58+62+65+70+77'),(12,'45+57+61+64+69+76')):notes('piano',b+x,f'0:{c}:.9 .5:{c[-2:]}:.25 .75:{c[-5:-3]}:.25',124)
+notes('piano',b+4.9,'0:69:.25 .25:74:.25 .5:77:.25 .75:81:.3 1.5:74:.25 1.75:77:.25 2.1:70:.4 5:74:.25 5.25:77:.25 5.5:81:.25 5.75:86:.3',84)
+notes('lead',b,'.5:74:.4 1.5:77:.4 2.5:81:.4 3.5:86:.4 5.5:81:.4 6.5:84:.4 8.5:77:.4 9.5:82:.4 10.5:84:.4 11.5:81:.4',104)
+notes('voice',b+13,'0:77:.9 .9:74:1',120);notes('voice',b+13,'0:69:.9 .9:65:1',100);notes('clean',b+13,'0:50+57+65:1.9',74);notes('kit',b+13,'0:42:.2 .5:42:.2 1:42:.2 1.5:46:.3',80)
+kit(b+15,'0:kcs .5:kb 1:kcs 1.5:kd 2:kcs 2.5:a 2.75:b',120);notes('bass',b+15,'0:38:.4 .5:50:.45 1:41:.4 1.5:53:.45 2:43:.45 2.5:45:.5',122);notes('piano',b+15,'0:62+65+69:.4 .5:65+69+74:.4 1:69+74+77:.4 1.5:70+74+79:.4 2:74+77+81:.4 2.5:76+81+85:.4',108);notes('voice',b+15,'0:74:.9 1:77:.9 2:81:.9',108)
+for g in('gl','gr'):notes(g,b+18,'0:46+53+58:.9 1:38+45+50:2.6',122)
+notes('lead',b+18,'0:82+86:.9 1:81+86:2.4',116);notes('bass',b+18,'0:46:.9 1:38:2.4',116);kit(b+18,'0:kc 1:kcC 1.75:k',124);notes('piano',b+18,'0:58+62+65+70:.9 1:50+62+69+74:2.4',110);notes('voice',b+18,'0:82:.9 1:81:2.2',112)
+notes('clean',b+21.3,'0:62:.6 .5:69:.6 1:74:.7',70)
+# 5 the whole band on one stage
+b=SP
+kit(b,'0:k .5:k 1:k 1.5:k 2:kh 2.5:k 3:kh 3.25:h 3.5:k 3.75:h 4:ks 4.25:s 4.5:ks 4.75:s',112);notes('bass',b,' '.join(f'{i*.5}:{(38,38,41,41,43,43,45,45,45,45)[i]}:.45' for i in range(10)),110)
+notes('rhy',b+1,'0:50+57:.9 1:53+60:.9 2:55+62:.9 3:57+64:.9',104);notes('piano',b+2,'0:74+77+81:.45 .5:74+77+81:.45 1:76+79+82:.45 1.5:76+79+82:.45 2:76+81+85:.45 2.5:76+81+85:.4',108);notes('voice',b+3,'0:76:1 1:81:.9',110);notes('lead',b+3.6,'0:69:.25 .25:73:.25 .5:76:.25 .75:81:.25 1:85:.4',110)
+b=SP+5
+for x,l,lo,hi in((0,2.9,'38+45+50+57','74+77+81'),(3,1.9,'46+53+58','74+77+82'),(5,1.9,'48+55+60','72+76+79'),(7,2.7,'50+57+62','74+77+81')):
     for g in('gl','gr'):notes(g,b+x,f'0:{lo}:{l}',122)
     notes('piano',b+x,f'0:{lo}:{l} 0:{hi}:{l} .5:{hi[:2]}:.5 1:{hi[3:5]}:.5',106);notes('voice',b+x,f'0:{hi[-2:]}:{l} 0:{hi[:2]}:{l}',114);notes('bass',b+x,f'0:{int(lo[:2])}:{l}',116)
-notes('lead',b,'0:86:1.4 1.5:84:.5 2:81:1 3:82:1 4:86:1 5:84:.75 5.75:79:.25 6:88:1 7:86:1.4',118);kit(b,'0:kcC .75:k 1:s 1.5:k 2:kh 2.5:h 3:kc 3.5:k 4:s 4.5:h 5:kc 5.5:k 6:s 6.25:s 6.5:s 6.75:a 7:kcC 8:e',116);notes('timp',b,'0:38:3 3:46:1.5 5:36:1.5 7:38:1.5',106)
-# 6 LEO'S FIGHT: only drums and one low string until he has had enough
+notes('lead',b,'0:86:1.4 1.5:84:.5 2:81:1 3:82:1 4:86:1 5:84:.75 5.75:79:.25 6:88:1 7:86:2.7',118);kit(b,'0:kcC .75:k 1:s 1.5:k 2:kh 2.5:h 3:kc 3.5:k 4:s 4.5:h 5:kc 5.5:k 6:s 6.25:s 6.5:s 6.75:a 7:kcC',116);notes('timp',b,'0:38:3 3:46:1.5 5:36:1.5 7:38:2',106)
+# 6 silence, then a heavy man walks in: his steps, a low drone, no tune
+notes('low',LL+3.6,'0:26+38:7.2',76)
+for i in range(3):notes('taiko',LL+3.6+2*i,'0:36:2',118);notes('timp',LL+3.6+2*i,'0:38:1.5',96)
+notes('taiko',LL+8.6,'0:43:.3 .5:43:.3 1:43:.3 1.25:43:.3 1.5:48:.3 1.75:48:.3 2:48:.2 2.2:48:.2',98)
+# 7 LEO'S COMBO: low drums only, one great stroke for each of his blows
 b=BB
-notes('low',b,'0:26+38:6.8 7:26+38:5.8 13:27+39:4.4',84)
-notes('taiko',b,'0:36:.5 .5:43:.3 .75:43:.3 1:36:.5 1.5:43:.3 1.75:48:.3 2:36:.4 2.25:43:.3 2.8:36:1.5 4:43:.3 4.25:43:.3 4.5:48:.4 5:43:.3 5.25:43:.3 5.6:36:1 6.3:43:.3 6.6:43:.3',118)
-notes('taiko',b+7,'0:36:.5 .5:43:.3 .75:43:.3 1:36:.4 1.25:48:.3 1.5:48:.3 2:36:.8 2.6:43:.3 2.85:43:.3 3.1:48:.3 3.6:36:1 4.4:43:.3 4.65:43:.3 5:36:.5 5.5:43:.3 5.75:48:.3',118)
-notes('taiko',b+13,'0:36:.4 .25:43:.2 .5:43:.2 .75:48:.2 1:48:.2 1.4:36:.6 2:43:.25 2.25:43:.25 2.5:43:.25 2.75:43:.25 3:48:.2 3.2:48:.2 3.4:48:.2 3.6:48:.2 3.8:36:1 4.4:36:2.5',122)
-notes('timp',b,'2.8:38:1 5.6:38:1 9:38:.8 10.6:38:1 14.4:39:.8 16.8:39:.6 17.4:38:2.5',112)
-notes('timp',b+18.4,'0:38:.4 .3:38:.4 1.4:38:.4 1.7:38:.4 2.4:38:.4 2.6:38:.4',40);notes('koto',b+19.8,'0:62:1.4',62)
+notes('low',b,'0:26+38:6.9 7:27+39:3.5 10.6:26+38:3.3',88)
+notes('taiko',b,' '.join(f'{x}:36:.9' for x in(2,3,5,6,7,8,9,10.6)),124);notes('timp',b,' '.join(f'{x}:{n}:.8' for x,n in((2,38),(3,38),(5,41),(6,38),(7,43),(8,41),(9,38),(10.6,38))),118)
+notes('taiko',b,' '.join(f'{x+y}:{n}:.2' for x in(0,1,4) for y,n in((0,43),(.25,43),(.5,48),(.75,43))),100);notes('taiko',b,' '.join(f'{x+.5}:43:.2 {x+.75}:48:.2' for x in(2,3,5,6,7,8,9)),98)
+notes('taiko',b+9.5,'.25:43:.2 .5:43:.2 .75:48:.2 .92:48:.2',108);notes('taiko',b+11.4,'0:43:.3 .5:43:.3 1:36:.3 1.25:43:.2 1.5:43:.2 1.75:48:.2 2:48:.2 2.2:48:.2 2.4:48:.2 2.6:48:.2',112)
+notes('taiko',b+14.2,'0:36:1.5',120);notes('timp',b+14.2,'0:39:2',112)
+notes('timp',b+16.8,'0:38:.4 .3:38:.4 1.5:38:.4 1.8:38:.4 3:38:.4 3.3:38:.4 4.2:38:.4 4.45:38:.4',40);notes('koto',b+19.3,'0:62:1.4',62)
 # the dragon: the first brass of the whole scene
-b=BB+22
-notes('tbn',b,'0:38+45+50:2.9',126);notes('horn',b,'0:50+57+62:1 1:57:.5 1.5:58:.5 2:62:.95',124);notes('low',b,'0:26+38:2.9',118);notes('choir',b,'0:62+69+74:2.9',122);notes('timp',b,'0:38:2.5',122);notes('taiko',b,'0:36:1 1:43:.4 1.5:43:.4 2:36:.5 2.5:48:.25 2.75:48:.25',124);kit(b,'0:kcC',126)
-for g in('gl','gr'):notes(g,b,'0:26+38+45:2.8',112)
+b=UG
+notes('tbn',b,'0:38+45+50:3.4 3.5:41+48+53:1.4',126);notes('horn',b,'0:50+57+62:1 1:57:.5 1.5:58:.5 2:62:1.4 3.5:65:.5 4:64:.9',124);notes('low',b,'0:26+38:4.8',118);notes('choir',b,'0:62+69+74:3.4 3.5:65+72+77:1.4',122);notes('timp',b,'0:38:2.5 3.5:41:1',122);notes('taiko',b,'0:36:1 1:43:.4 1.5:43:.4 2:36:.5 2.5:48:.25 2.75:48:.25 3:36:.5 3.5:43:.3 4:48:.25 4.25:48:.25 4.5:48:.25 4.75:48:.25',124);kit(b,'0:kcC',126)
+for g in('gl','gr'):notes(g,b,'0:26+38+45:4.7',112)
+# 8 LEO AND THE DRAGON: brass for the dragon's blows, drums for his own
 def low8(b0,n,q,v=104):notes('str',b0,' '.join(f'{i*.5}:{q}+{q+12}:.4' for i in range(n)),v);notes('low',b0,f'0:{q-12}:{n*.5}',v)
-for b,c,ln,q,k,m in((BB+25,1.6,3.2,50,'38+45+50','62:.4 .4:57:.4 .8:62:.8'),(BB+28.2,1.6,3,51,'39+46+51','63:.4 .4:58:.4 .8:63:.8'),(BB+31.2,1.7,3,53,'41+48+53','65:.4 .4:60:.4 .8:65:.8')):
-    low8(b,3,q);notes('horn',b,'0:'+m[:2]+':.5 .6:'+m[:2]+':.3 .9:'+str(int(m[:2])+1)+':.5',112);notes('taiko',b,f'0:36:.4 .5:43:.3 1:43:.3 1.25:48:.2 {c}:36:1 {c+.7}:43:.3',118)
-    notes('tbn',b+c,f'0:{k}:1.2',124);notes('choir',b+c,f'0:{int(k[-2:])+12}+{int(k[-2:])+19}:1.2',112);notes('timp',b+c,f'0:{k[:2]}:1',116);notes('kit' if 0 else 'horn',b+c,f'0:{m}',116);kit(b+c,'0:kC',116)
-b=BB+34.2
+b=DD
+low8(b,8,50);low8(b+4,8,51);low8(b+8,5,53)
+notes('horn',b,'0:62:.7 .75:62:.25 1:63:.5 1.5:65:.45 2:62:.9 3:57:.45 3.5:58:.45 4:63:.9 5:58:.45 5.5:63:.45 6:65:.9 7:67:.9 8:65:.45 8.5:69:.45 9:74:1.5 10.6:74:1',118)
+for x,k,l in((2,'38+45+50',.9),(4,'39+46+51',.8),(5,'39+46+51',.9),(9,'41+48+53',1.5),(10.6,'38+45+50',2.8)):notes('tbn',b+x,f'0:{k}:{l}',126);notes('choir',b+x,f'0:{int(k[-2:])+12}+{int(k[-2:])+19}:{l}',114);notes('timp',b+x,f'0:{k[:2]}:{l}',118);kit(b+x,'0:kC',116)
+notes('taiko',b,' '.join(f'{x}:36:.8' for x in(2,3,4,5,6,8,9,10.6)),122);notes('taiko',b,' '.join(f'{x+.5}:43:.2 {x+.75}:48:.2' for x in range(9)),100);notes('taiko',b+9.5,'0:43:.2 .25:43:.2 .5:48:.2 .75:48:.2 .92:48:.2',112)
+for g in('gl','gr'):notes(g,b+10.6,'0:38+45+50:2.8',108)
+notes('trem',b+12.4,'0:57+61+64:1.5',84)
+b=PW
 for i,m in enumerate((50,57,62,65,69,74)):n_('trem',m,b+i*.5,3.4-i*.5,70+i*9)
 notes('horn',b,'0:50:.8 .8:57:.8 1.6:58:.8 2.4:62:.95',112);notes('low',b,'0:33:3.3',104);notes('taiko',b,' '.join(f'{i*.25}:{43 if i%2 else 36}:.2' for i in range(13)),112);kit(b+1.4,' '.join(f'{i*.125:.3f}:s' for i in range(16)),92)
-b=BB+37.6
+b=PW+3.4
 notes('tbn',b,'0:38+45+50+53:1.9',124);notes('choir',b,'0:69+74+77+81:1.9',122);notes('horn',b,'0:62+69:1.9',118);notes('low',b,'0:26+38:1.9',114);kit(b,'0:kcC',122);notes('timp',b,'0:38:1.8',118)
-# his flight: the dragon's four notes, broad
-b=BB+39.6
+# the flight: the dragon's four notes, broad
+b=FL
 low8(b,8,50,108);notes('taiko',b,'0:36:.5 .5:43:.3 1:36:.5 1.5:43:.3 2:36:.5 2.5:43:.25 2.75:43:.25 3:48:.25 3.25:48:.25 3.5:48:.25 3.75:48:.2',120)
 notes('horn',b,'0:50+62:.9 1:57+69:.9 2:58+70:.9 3:62+74:.95',122);notes('tbn',b,'0:38+45:1.9 2:46+53:.9 3:45+52+57:.95',116);notes('choir',b,'0:62+69:1.9 2:65+70:.9 3:64+69+73:.95',112)
-b=BB+43.6
-for x,l,lo,hi in((0,1.9,'38+45+50','69+74+77'),(2,1.4,'46+53+58','70+74+77'),(3.4,1.3,'45+52+57','69+73+76')):
+b=FL+4
+for x,l,lo,hi in((0,1.9,'38+45+50','69+74+77'),(2,1.9,'46+53+58','70+74+77'),(4,3.2,'38+45+50','69+74+78')):
     notes('tbn',b+x,f'0:{lo}:{l}',126);notes('choir',b+x,f'0:{hi}:{l}',122);notes('low',b+x,f'0:{int(lo[:2])-12}+{lo[:2]}:{l}',118);notes('str',b+x,f'0:{hi}:{l}',108);notes('timp',b+x,f'0:{lo[:2]}:{l}',118)
     for g in('gl','gr'):notes(g,b+x,f'0:{lo}:{l}',104)
-notes('horn',b,'0:62:.75 .75:69:.75 1.5:70:.5 2:74:1.4 3.4:73:1.3',122);kit(b,'0:kcC 1:k 2:kc 3:k 3.4:kc 4.2:e',118);notes('taiko',b,'0:36:1 1:36:.5 1.5:43:.4 2:36:1 3:43:.3 3.4:36:1 4:43:.3 4.25:43:.3 4.5:48:.3',120)
-# 7 THE TWO OF THEM: he asks, the other answers, then both at once
+notes('horn',b,'0:62:.75 .75:69:.75 1.5:70:.5 2:74:1.4 3.5:72:.5 4:74:3',122);kit(b,'0:kcC 1:k 2:kc 3:k 3.5:s 4:kcC',118);notes('taiko',b,'0:36:1 1:36:.5 1.5:43:.4 2:36:1 3:43:.3 3.5:43:.3 4:36:2',120)
+# 9 a breath: the dragon goes, one soft note of the guitar, a low answer
 b=CC
-notes('lead',b,'1:74:.5 1.5:77:.4',112);notes('rhy',b,'1:50+57:1',96);notes('bass',b,'1:38:1',96);notes('horn',b,'2:50+57:.5 2.5:58+62:.5',118);notes('tbn',b,'2:38+45:.9',108);notes('taiko',b,'0:36:.8 2:43:.4 2.5:48:.25 2.75:48:.25',108);kit(b+1,'0:k .5:h .75:h',94)
-for x,lo,hi in((3,'46+53+58','70+74+77'),(4.4,'46+53+58','74+77+82'),(5.6,'48+55+60','72+76+79'),(6.8,'50+57+62','74+77+81'),(8,'51+58+63','75+79+82'),(9.2,'53+60+65','77+81+84')):
-    l=1.35 if x==3 else 1.15 if x<9 else .85
-    for g in('gl','gr'):notes(g,b+x,f'0:{lo}:{l}',110)
-    notes('choir',b+x,f'0:{hi}:{l}',112);notes('tbn',b+x,f'0:{lo}:{l}',110);notes('str',b+x,f'0:{hi}:{l}',100);notes('bass',b+x,f'0:{lo[:2]}:{l*.5} {l*.5}:{lo[:2]}:{l*.45}',110);notes('timp',b+x,f'0:{lo[:2]}:1',108)
-notes('piano',b+3,' '.join(f'{i*.35:.2f}:{(70,74,77,82)[i%4]+(0,0,0,0,2,2,2,2,4,4,4,4,5,5,5,5,7,7,7,7)[i]}:.3' for i in range(20)),92)
-notes('lead',b+3,'0:77:.7 .7:74:.6 1.4:82:.8 2.2:81:.4 2.6:84:.8 3.4:79:.4 3.8:86:.8 4.6:81:.4 5:87:.8 5.8:82:.4 6.2:89:1 7.2:88:.7',116);notes('horn',b+3,'0:58:1.3 1.4:58:.6 2:65:.6 2.6:67:1.1 3.8:69:1.1 5:70:1.1 6.2:72:.9 7.2:69:.7',116)
-kit(b+3,'0:k .7:s 1.4:kC 2:sk 2.6:kc 3.2:s 3.8:kc 4.4:s 4.7:k 5:kc 5.6:s 5.9:k 6.2:kc 6.5:s 6.8:s 7.1:s 7.4:s 7.7:s',112);notes('taiko',b+3,'1.4:36:.6 2:43:.5 2.6:36:.6 3.2:43:.5 3.8:36:.6 4.4:43:.5 5:36:.6 5.6:43:.3 5.9:43:.3 6.2:36:.5 6.8:43:.3 7.1:48:.3 7.4:48:.3',114)
-# the fist on the wave: everything stops just before it
-for g in('gl','gr'):notes(g,b+10.2,'0:57+61+64:.8',112)
-for i in range(9):n_('kit',38,b+11+i*.125,.1,78+i*5);n_('taiko',43+i%2*5,b+11+i*.125,.2,80+i*4)
-notes('trem',b+11,'0:57+61+64+69:1.1',112)
-b=CC+12.6
-for g in('gl','gr'):notes(g,b,'0:33+40+45:1.6',118)
-notes('tbn',b,'0:33+45:1.7',118);notes('timp',b,'0:33:1.8',118);kit(b,'0:kcC',124)
-# 8 a breath: one line for each of them
-b=CC+14.6
-notes('clean',b,'0:62:2 .02:69:2 .5:74:1.5 1:77:1.8 1.8:81:1.4',92);notes('koto',b+2.6,'0:50:2 .5:57:1.5 1:62:1.5 1.6:65:1',98);notes('horn',b+2.6,'0:50:2',76);notes('low',b,'0:38:4.8',62)
-# 9 side by side, up to the title
-b=CC+19.6
+notes('low',b,'0:38:9.6',58);notes('str',b,'.4:62+69:3.4',52);notes('clean',b+4.6,'0:62:3 .03:69:3 .06:77:3',100);notes('horn',b+6.4,'0:50:3.2 .02:57:3.2',84);notes('koto',b+6.4,'0:50:2 .5:57:1.5 1:62:1.5',84);notes('clean',b+8,'0:74:1.8',72)
+# 10 side by side, up to the title
+b=ED
 for x,l,lo,hi in((0,2,'46+53+58','70+74+77'),(2,2,'48+55+60','72+76+79'),(4,1,'43+50+55','70+74+79'),(5,2,'45+52+57','73+76+81')):
     for g in('gl','gr'):notes(g,b+x,f'0:{lo}:{l*.96}',102)
     notes('str',b+x,f'0:{hi}:{l}',94);notes('choir',b+x,f'0:{hi}:{l}',102);notes('horn',b+x,f'0:{lo}:{l}',102);notes('tbn',b+x,f'0:{lo}:{l}',94);notes('piano',b+x,f'0:{lo}:{l} .5:{hi[:2]}:.5',96)
@@ -161,15 +150,19 @@ for k,x in ST_.items():
     pg=np.array([[np.sqrt((1-p)/2)],[np.sqrt((1+p)/2)]])*1.414;x=x*pg;mu+=x;wet+=x*w
 mu+=conv(wet,hall(1.9,5))*1.25
 fx=np.zeros((2,N));duck=np.ones(N);tb=lambda n:B0+B*n
-EV=[(0,'chord',1,0),(1.6,'wind',.45,0),(14.5,'ghost',.3,-.3),(16.5,'ghost',.3,-.15),(18.5,'ghost',.3,.15),(20.5,'ghost',.35,.3),(23,'land',.6,0),(25.4,'wind',.35,.2),(26,'step',.8,.15),(28,'step',.85,.15),(30,'step',.9,.1),(32,'step',.8,.1)]
-EV+=[(AA+n,k,g,p) for n,k,g,p in((.4,'push',.45,-.1),(1.4,'push',.45,-.1),(2.6,'dash',.5,.2),(3.6,'dash',.6,-.1),(4.42,'cymbal',.95,.1),(5.7,'skid',.4,.3),(9.1,'dash',.55,.2),(9.2,'floor',.6,-.2),(10,'floor',1,.05),(11.6,'step',.5,.2),(13.7,'shot',.7,.35),(14.25,'shot',.7,.35),(15.7,'dash',.5,.3),(16.42,'keys',1.1,.25),(17.7,'step',.5,.3),(19.6,'ghost',.35,-.2),(22,'sleep',.5,.15),(24.9,'ghost',.35,-.3),(30,'chord',1.1,0),(30.05,'meet',.9,0),(30.3,'dash',.6,.3),(32.4,'step',.6,.5))]
-EV+=[(BB+n,k,g,p) for n,k,g,p in((1.9,'dash',.5,-.1),(2.8,'blow',1.05,0),(5.6,'blow',1.05,-.1),(5.9,'skid',.4,-.3),(8.8,'blade',.6,.1),(8.85,'dash',.6,.1),(10.6,'blow',1.05,.2),(10.62,'blade',.5,.2),(10.9,'skid',.45,.3),(14.35,'blade',.6,-.1),(14.4,'dash',.6,0),(16.8,'blow',1.1,0),(17.4,'step',.9,0),(22,'burst',1.3,0),(22.1,'chord',.4,0),(25.7,'circle',.5,.1),(26.6,'jaws',.95,0),(28.6,'circle',.5,.2),(29.8,'blow',1.1,.2),(29.82,'jaws',.6,.2),(31.8,'circle',.5,-.1),(32.8,'roar',.7,-.1),(32.9,'floor',1,-.1),(34.8,'circle',.6,.1),(35.2,'grind',.45,.1),(37.6,'roar',.95,.1),(37.6,'blow',.8,.1),(40.2,'dash',.7,.4),(41,'roar',.8,.2),(43.6,'thunder',1.3,-.1),(43.6,'burst',.8,-.1),(45,'thunder',.5,-.2))]
-EV+=[(CC+n,k,g,p) for n,k,g,p in((1.7,'roar',.55,.3),(3.4,'push',.6,-.2),(4.4,'meet',1,0),(4.5,'grind',.6,0),(7.4,'grind',.6,0),(8.1,'meet',.8,0),(11.1,'dash',.7,.2),(12.6,'fist',1.3,0),(13,'skid',.6,0),(20.2,'roar',.4,.3))]
+EV=[(0,'chord',1,0),(1.6,'wind',.45,0),(14.5,'ghost',.3,-.3),(16.5,'ghost',.3,-.15),(18.5,'ghost',.3,.15),(20.5,'ghost',.35,.3),(23,'land',.6,0),(24.6,'dash',.4,0)]
+EV+=[(AA+n,k,g,p) for n,k,g,p in((.9,'dash',.45,-.3),(1,'cymbal',.85,.3),(2,'floor',.8,-.3),(3,'cymbal',.7,-.35),(4,'keys',1,.3),(5,'floor',.75,.3),(6,'cymbal',.8,-.3),(7,'floor',.75,.3),(8,'keys',.85,-.3),(9,'cymbal',.75,.3),(10,'floor',.75,.35),(11,'cymbal',.75,-.3),(12,'keys',.85,.3),(13.4,'sleep',.5,-.3),(14,'dash',.45,.2),(15,'cymbal',.6,.3),(15.5,'floor',.6,.3),(16,'cymbal',.65,.3),(16.5,'floor',.65,.3),(17,'cymbal',.7,.3),(18,'push',.9,.2),(18.3,'dash',.6,0),(19,'blow',1.15,-.25),(20.3,'skid',.45,-.4))]
+EV+=[(SP+n,k,g,p) for n,k,g,p in((.2,'ghost',.3,.3),(4.2,'dash',.5,-.3),(5,'chord',1.1,0),(5.05,'meet',.9,0),(5.3,'dash',.6,-.3),(7.3,'step',.6,-.5))]
+EV+=[(LL+n,k,g,p) for n,k,g,p in((.4,'wind',.35,.1),(3.6,'step',.8,.2),(5.6,'step',.9,.15),(7.6,'step',1,.1))]
+EV+=[(BB+n,k,g,p) for n,k,g,p in((1,'dash',.6,-.2),(1.02,'blade',.4,-.1),(2,'blow',1.05,-.2),(3,'blow',1.05,.2),(4,'dash',.6,-.2),(5,'blow',1.05,-.2),(5.9,'dash',.5,.2),(6,'floor',.7,.2),(7,'blow',1.1,-.2),(8,'blow',1.05,.3),(9,'blow',1,-.2),(9.6,'dash',.6,0),(10.6,'blow',1.2,.3),(10.62,'blade',.5,.3),(14.1,'dash',.6,0),(14.2,'blade',1.1,0),(14.2,'step',.8,0),(22,'burst',1.3,0),(22.1,'chord',.4,0))]
+EV+=[(DD+n,k,g,p) for n,k,g,p in((1.1,'circle',.45,-.1),(2,'jaws',.95,-.2),(3,'blow',1,.25),(4,'jaws',.7,-.2),(4.2,'circle',.4,.3),(5,'blow',1.1,.35),(5.02,'jaws',.6,.35),(6,'blow',1.05,-.2),(6.9,'dash',.55,.1),(7.7,'step',.5,-.1),(8,'blow',1,-.1),(8.1,'circle',.45,-.2),(9,'floor',1,-.2),(9,'roar',.7,-.2),(10.6,'blow',1.2,-.2),(10.62,'jaws',.6,-.2),(11.3,'step',1.1,-.2))]
+EV+=[(PW+n,k,g,p) for n,k,g,p in((.6,'circle',.6,.1),(1,'grind',.45,.1),(3.4,'roar',.95,.1),(3.4,'blow',.8,.1))]+[(FL+n,k,g,p) for n,k,g,p in((.6,'dash',.7,.4),(1.4,'roar',.8,.2),(4,'thunder',1.3,-.1),(4,'burst',.8,-.1),(6,'thunder',.5,-.2))]
+EV+=[(CC+.7,'ghost',.35,.2),(CC+1.4,'ghost',.25,.3)]
 for n,k,g,p in EV:
     x=np.nan_to_num(S[k]());x=x-x.mean();m=int(.1*SR);x=drv(x*(.3/np.sqrt(run(x**2,m).max())),1.6)*.8;t=tb(n);put(fx,x,t,g,p)
     if k in('chord','thunder','cymbal','floor','keys','meet','fist','burst','jaws','blow'):i=int(t*SR);j=min(int(.5*SR),N-i);duck[i:i+j]=np.minimum(duck[i:i+j],1-.45*np.exp(-np.arange(j)/(.15*SR)))
 fx+=conv(fx,hall(1.3,9))*.28
-AUTO=[(0,2),(5.9,3.5),(14.4,.5),(25.3,-3),(AA,.5),(AA+7.4,.5),(AA+18.6,-2),(AA+24.6,-1.5),(AA+29.75,-12),(AA+29.98,1.5),(BB-.1,-1.5),(BB+7,-1),(BB+18,-5),(BB+21.98,3),(BB+25,-.5),(BB+34.2,-1.5),(BB+37.5,.5),(BB+43.5,1.5),(CC,-1),(CC+3,0),(CC+12.28,-18),(CC+12.58,1),(CC+14.2,-2.5),(CC+19.5,-1.5),(CC+22,-.5),(147.6,-16),(148,-16)];auto=np.zeros(N)
+AUTO=[(0,2),(5.9,3.5),(14.4,.5),(AA-.2,.5),(AA+13,-1),(AA+14.9,1),(AA+20,-3),(SP,-1.5),(SP+4.75,-12),(SP+4.98,1.5),(LL-.1,-6),(LL+3.5,-3),(BB-.1,-.5),(BB+14.6,-5),(UG-.02,3),(DD,0),(PW,-1.5),(PW+3.3,.5),(FL+3.9,1.5),(CC,-6),(ED-.1,-1),(ED+3,0),(END-.4,-16),(END,-16)];auto=np.zeros(N)
 for (a,db),(b,_) in zip(AUTO,AUTO[1:]+[(199,0)]):auto[int(tb(a)*SR):int(min(tb(b)*SR,N))]=db
 auto=run(auto,int(.06*SR))[:N];mu=mu*10**(auto/20)*duck;mu*=.118/loud(mu);fx*=.075/rms(fx);mix=mu+fx
 g=.89/np.abs(mix).max()
@@ -184,4 +177,4 @@ c0=int((SCENE+B0)*SR);t1=int(TITLE*SR);o1=int(OLDTITLE*SR);f=int(.01*SR);out=np.
 a=new[:,int(B0*SR)-f:];a=a*1.;a[:,:f]*=np.linspace(0,1,f);m=min(a.shape[1],t1-c0+f);e=int(.05*SR);a=a[:,:m];a[:,-e:]*=np.linspace(1,0,e);out[:,c0-f:c0-f+m]+=a
 out[:,t1:]+=old[:,o1:];save(sys.argv[2],out)
 db=lambda x:round(20*np.log10(rms(x)),1);print('rms old',db(old[:,:c0]),'new',db(new),'peak old',round(np.abs(old).max(),2),'new',round(np.abs(new).max(),2),'length',round(out.shape[1]/SR,2))
-print('per shot',[(n,db(new[:,int(tb(n)*SR):int(tb(m)*SR)])) for n,m in((0,6),(6,14.5),(14.5,25.4),(25.4,AA),(AA,AA+7.4),(AA+7.4,AA+12.6),(AA+12.6,AA+18.6),(AA+18.6,AA+24.6),(AA+24.6,AA+30),(AA+30,BB),(BB,BB+7),(BB+7,BB+18),(BB+18,BB+22),(BB+22,BB+25),(BB+25,BB+34.2),(BB+34.2,BB+39.6),(BB+39.6,CC),(CC,CC+3),(CC+3,CC+12.6),(CC+12.6,CC+14.4),(CC+14.4,CC+19.6),(CC+19.6,148))])
+Q=(0,6,14.5,AA,AA+13,SP,SP+5,LL,LL+3.5,BB,BB+14,UG,DD,PW,FL,CC,ED,END);print('per shot',[(round(n,1),db(new[:,int(tb(n)*SR):int(tb(m)*SR)])) for n,m in zip(Q,Q[1:])])
