@@ -63,6 +63,17 @@ function urSpearBox(f, label) { const p = f.pose; if (!p) return null; const J =
   const ahead = 74 + (typeof p.sp === 'number' ? (p.sl || 0) : 0), tip = [J.h1[0] + d[0] * ahead, J.h1[1] + d[1] * ahead], tp = [tip[0] + d[0] * (f.kAwake > 0 ? 38 : 26), tip[1] + d[1] * (f.kAwake > 0 ? 38 : 26)], bk = [tip[0] - d[0] * 30, tip[1] - d[1] * 30], nn = [-d[1], d[0]], bd = [J.h2[0] - d[0] * (52 - (typeof p.sp === 'number' ? (p.sl || 0) : 0)), J.h2[1] - d[1] * (52 - (typeof p.sp === 'number' ? (p.sl || 0) : 0))], butt = /Butt|Shin/.test(label || '');   // (the stone leaf strikes; a butt jab strikes with the other end)
   const P = (butt ? [bd, [bd[0] + d[0] * 28, bd[1] + d[1] * 28], [bd[0] + nn[0] * 6, bd[1] + nn[1] * 6], [bd[0] - nn[0] * 6, bd[1] - nn[1] * 6]] : [bk, tp, [tip[0] + nn[0] * 7, tip[1] + nn[1] * 7], [tip[0] - nn[0] * 7, tip[1] - nn[1] * 7]]).map(q => [s * q[0], s * (hu + q[1] + ride)]);
   return [Math.round(Math.min(...P.map(q => q[0])) - 3), Math.round(Math.max(...P.map(q => q[0])) + 3), Math.max(0, Math.round(Math.min(...P.map(q => q[1])) - 4)), Math.round(Math.max(...P.map(q => q[1])) + 4)]; }
+/* Air Thrust: the whole shaft ahead of the front hand strikes, not only the leaf (1.8.6: from up close the leaf was past them while the shaft ran through them). Nothing reaches further than before. A crouch still goes under it, as the move list says (High). */
+const UR_AIR_SHAFT = true;
+function urShaftParts(f, hb) { const p = f.pose, J = solve(p), s = f.ch.scale || 0.84, ride = urRideOf(f) * 54, hu = f.hipUp != null ? f.hipUp : hipFor(p), fc = f.facing > 0 ? 1 : -1;
+  let d = unit2(J.h2, J.h1); if (typeof p.sp === 'number') { const a = p.sp * Math.PI / 180; d = [Math.cos(a), Math.sin(a)]; }
+  const len = 74 + (typeof p.sp === 'number' ? (p.sl || 0) : 0) - 30, out = [];
+  for (let i = 0; i <= 6; i++) { const x = f.x + (f.animDX || 0) + fc * s * (J.h1[0] + d[0] * len * i / 6), y = f.y + s * (hu + J.h1[1] + d[1] * len * i / 6 + ride), b = { x0: x - 7, x1: x + 7, y0: Math.max(0, y - 7), y1: y + 7 };
+    if (fc > 0) b.x1 = Math.min(b.x1, hb.x1); else b.x0 = Math.max(b.x0, hb.x0); if (b.x1 > b.x0) out.push(b); }
+  return out; }
+{ const base = hbAdjust; hbAdjust = function (a, mv, hb, boxes) { let r = base.apply(this, arguments);
+  if (UR_AIR_SHAFT && a && a.key === 'tamer' && a.pose && a.y > 0 && mv && mv.label === 'Air Thrust' && !erCrouch(other(a))) { const parts = [r[0], ...urShaftParts(a, r[0])]; r = [parts.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })), parts]; }
+  return r; }; }
 function unit2(a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; }
 function urDonBox(f, S, label) { const s = f.ch.scale || 0.84, lb = label || '', id = S ? S.id : '';
   let an = S && S.kind === 'mammothTackle' ? 'ram' : UR_ANIM[id] || (/Return/.test(lb) ? 'gore2' : /Gore/.test(lb) ? 'gore' : S && S.crouch ? 'upper' : 'thrust'); const k = S ? S.k : 1, d = S ? S.d : 1, m = urMountAnim(an, Math.min(1, k), d);
@@ -241,6 +252,14 @@ function urMountAnim(an, k, d) {
   else if (an === 'herd') { r.tilt = 0.22 * Math.sin(Math.PI * Math.min(1, k / 2)); r.stomp = 0.6 * Math.sin(Math.PI * Math.min(1, k / 2)); r.hr = 0.2; r.sw = 0.5; }
   return r;
 }
+/* 1.8.6: how far Don's head is stretched forward, worked out from the move alone. The body rules (lbBody, js/tamer-style.js) used UR_LUNGE, which only the last PICTURE had set: online, a device that
+   skipped a picture had another body width (3-4 px) and the two games could part. Same choice of Don's animation as in urFriends below: change both together. */
+function urLungeOf(f) { if (!f || f.y > 6) return 0; const S = urFriendStage(f); if (!S) return 0; let k = S.k, d = S.d, an = null, kd = S.kind;
+  if (kd === 'all') { const H = f.move && f.move.kHits, hi = Math.min(f._urHi || 0, H ? H.length - 1 : 0), hh = H && H[hi], pf = UR_POSE_FRIEND[hh ? hh.pose : 'urRCharge'] || 'mam:charge', hs = f._urHs || 0, su = hh ? hh.su : 8;
+    if (!/^mam/.test(pf)) return 0; k = Math.min(1, Math.max(0, (f.mf - hs) / Math.max(4, su - hs))); d = f.mf - su; an = pf.slice(4); }
+  else if (kd === 'mammothTackle') an = 'ram'; else if (kd === 'mammothGuard') an = 'guard';
+  else if (kd === 'mammoth') { const lb = (S.mv && S.mv.label) || ''; an = UR_ANIM[S.id] || (/Return/.test(lb) ? 'gore2' : /Gore/.test(lb) ? 'gore' : S.crouch ? 'upper' : 'thrust'); }
+  return an ? urMountAnim(an, k, d).lunge : 0; }
 function urFriends(f, J, c, Jh, hang) { // Garu in front of Don's forefeet, Sora circling over the pair (carrying him when he jumps); the friend a move calls leaps in, the others stay
   const S = urFriendStage(f) || { kind: '', k: 1, d: 0, mv: {}, su: 1, id: '' }, fl = Math.min(J.f1[1], J.f2[1]) - 4, air = f.y > 6, gl = air ? -(UR_HIP + f.y / 0.84) : fl, ease = urEase;
   let kd = S.kind, k = S.k, d = S.d, an = null;

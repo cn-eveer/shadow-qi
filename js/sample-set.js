@@ -23,13 +23,17 @@ const SAMPLE_SET = {
   salary: { keep: ["Overtime Uppercut, devil then angel, short", "Longest: three lifts"],
     add: [["↓ + I, J_, → → + J_, → → + I*", "Overtime Uppercut, Shin Kick, Wet Floor Slide, Briefcase Meteor"], ["↓ + Punch + Kick, ↓ + I~, → → + J, K_", "Guard Dash, Overtime Uppercut, Wet Floor Slide, Paperwork Storm"]] },
   alchemist: { keep: ["Clutch: seize", "Ring Wheel", "Anvil Drop", "Sky Grip", "Golem Walk", "Golem Tackle", "Orrery Route", "Armour, close"],
-    add: [] },
+    add: [["↓ + I, U_, → → + I_, → → + I_, → → + I_", "Spiral Uppercut, Rising Stones, Golem Meteor, Rolling Meteor, Falling Mountain"]] },
   kagu: { keep: ["Three rising winds", "Guard Dash: drawn fire", "Kesa, Fire Pillar, Spark Turn, Fire Pillar"],
     add: [["→ → + K, ↓ + I~, U*, ← ← + K_, ↓ + K_", "Fifth Form: Fire Pillar, Rising Wind, Air Thrust, Eleventh Form: Spark Turn, Grass Reap"], ["← ← + K, ↓ + I~, J*, I^, → → + J_", "Ninth Form: Leaping Spark, Rising Wind, Air Reap, Helm Splitter, Fourth Form: Creeping Fire"]] },
   mirai: { keep: ["Roller Kick, Jet Charge", "Typhoon stun", "Jet Charge, catch", "Guard Dash: jet air rave"],
     add: [] },
   tamer: { keep: ["Sky Hunt", "Stampede Wall Crush", "Crossfire (low)"],
     add: [["↓ + Punch + Kick, ↓ + I_, J*, U^, ↓ + K_", "Guard Dash, Don: Tusk Uppercut, Air Butt, Air Thrust, Garu: Low Bite"], ["K, ← ← + I, ↓ + I_, U*, I^, ↓ + J_", "Garu: Claw Swipe, Sora: Sky Talon, Don: Tusk Uppercut, Air Thrust, Plunging Thrust, Shin Jab"]] },
+  kanade: { keep: ["Lullaby", "Set List"],
+    add: [["U, → → + K, ↓ + I_, U*, → → + I, → → + I_, ↓ + K_", "Pick Slash, Drum Roll Rush, Cymbal Riser, Air Pick, Key Rain, Grand Lid, Sub Drop"], ["↓ + U, → → + I, ↓ + I_, K*, → → + K, → → + I*, ↓ + J_", "Slap, Grand Lid, Cymbal Riser, Axe Fall, Tom Tumble, Key Rain, Walking Bass"], ["↓ + Punch + Kick, ↓ + I_, U*, → → + I, → → + I_, ← ← + K_", "Guard Dash, Cymbal Riser, Air Pick, Key Rain, Grand Lid, Guitar Smash"], ["↓ + I, U*, → → + K, → → + I*, → → + J_", "Cymbal Riser, Air Pick, Tom Tumble, Key Rain, Knee Slide"], ["J, → → + K, ↓ + I_, J*, ← ← + J", "Bass Line, Drum Roll Rush, Cymbal Riser, Low Octave, Stage Drop"]] },
+  kourai: { keep: ["Dragon Emperor", "Thunder Procession"],
+    add: [["U, → → + U, ↓ + I, I*, → → + I, ↓ + J_", "Straight Fist, Storm Knuckles, Rising Horn, Air Jaws, Thunderbolt Dive, Floor Leg Sweep"], ["J, → → + K, ↓ + I_, I*, → → + K, ↓ + K_", "Shin Cutter, Skyfall Tail, Rising Horn, Air Jaws, Twin Claws, Floor Tail"], ["↓ + Punch + Kick, ↓ + I, → → + I*, → → + K_, ← ← + J*", "Guard Dash, Rising Horn, Thunderbolt Dive, Skyfall Tail, Dragon Dive"]] },
   miles: { keep: ["Pinball", "Sky Runner", "Slingshot", "Sprint Barrage", "Trick: Now", "Trick: Heel", "Trick: Fake", "Trick: Broken"],
     add: [["↓ + Punch + Kick, ↓ + K_, ↓ + I~, K_, → → + K*, J_, ← ← + I_", "Guard Dash, Slide Sweep, Rising Heel, Flash Roundhouse, Air Line Kick, Snap Knee, Vertical Liner"]] } };
 if (SS_ON) { const BT = { U: 'lp', I: 'hp', J: 'lk', K: 'hk' }, WH = { '*': 'airHit', '^': 'airChain', _: 'air', '~': 'linkBuf' }, bare = n => n.replace(/^\d+\.\s/, ''), ja = l => LABEL_JA[l] || l;

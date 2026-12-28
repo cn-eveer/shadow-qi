@@ -10,6 +10,7 @@ const MOVE_REN = {
     ['Boar Stomp Kick', 'Boar Kick', '猪の前蹴り', { fe: 'Lift the foot, heave-ho, and shove it out like closing a stuck door', fj: 'よいしょと足を上げて、前へドスッと蹴り出す' }], ['Boar Stomp Kick 2', 'Boar Kick 2', '猪の前蹴り・二'],
     ['Snake Rising Fang', 'Crawling Fang', '蛇の地這い牙'], ['Monkey Stoop Slash', 'Monkey Ambush', '猿の不意打ち斬り'] ],
   brawler: [
+    ['Earth Stomp', 'Earth Vein Palm', '地脈掌', { fe: 'Slaps the floor, and the floor slaps back, further away', fj: '床を掌でばしん。気が地面を走って足もとで噴く' }],
     ['Shoulder Charge', 'Shoulder Charge', '肩の体当たり'],
     ['Lv2 Super: Qi Barrage', 'Lv2 Qi Fist Rush', '気功連拳', { en: ['Qi Barrage', 'Lv2: Qi Barrage (2 bars)'], ja: ['気弾連打'], fe: 'Stand in a blaze and hammer away with both fists, again and again', fj: '燃える気の中で、両の拳をこれでもかと連打' }],
     ['Lv2 Super: Meteor Qi Dive (air)', 'Lv2 Diving Kick Rush', '飛び蹴り連拳', { en: ['Meteor Qi Dive', 'Star Dive'], ja: ['流星気落とし'], fe: 'Drops in foot first, lands, and keeps punching', fj: '空から蹴りで飛びこんで、着地したらそのまま連打' }],

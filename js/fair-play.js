@@ -17,7 +17,7 @@ const fpHeld = s => s === 'hitstun' || s === 'stunned';
     if (d.fpSafe >= game.frame) return null;
     if (d.fpDrop && d.state === 'knock' && (h && h.proj ? game.frame - d.fpDrop.t > 20 : a.serial !== d.fpDrop.s)) return null; }
   const mv = a.move, r = base.apply(this, arguments);
-  if (r !== 'hit' || !h || h.superHit || (mv && (mv.super || mv.lyRoute || mv.jbRoute || mv.mbRoute))) return r;
+  if (r !== 'hit' || !h || h.superHit || (mv && (mv.super || mv.lyRoute || mv.jbRoute || mv.krRoute || mv.klRoute || mv.mbRoute))) return r;
   const L = d.fpL || (d.fpL = {}), id = (h.proj ? h.label : mv && mv.label) || h.label || '?', sr = h.proj ? game.frame : a.serial; let q = L[id];
   if (!q) q = L[id] = { n: 1, s: sr }; else if (q.s !== sr && !(h.proj && sr - q.s < 20)) { q.n++; q.s = sr; } // (one use = one press: a move of several blows counts once)
   if (q.n > FP_USES) d.fpEnd = game.frame + FP_FREE; // (acted on in update, once they are reeling on the floor: some knock-ups turn back into hit-stun)
@@ -37,6 +37,6 @@ const fpHeld = s => s === 'hitstun' || s === 'stunned';
   return base.apply(this, arguments); }; }
 /* 3. A new round and the training reset start clean: Kagura's burning blade, Hohen's golem, Lyra's seals, leftover push and float. */
 { const base = resetFighter; resetFighter = function (f) { const r = base.apply(this, arguments);
-  if (FP_ON && f) Object.assign(f, { mpSer: -1, mpMemo: null, kgFlame: false, kgHits: 0, kgIgnT: 0, kgOutT: 0, kgBurst: 0, gw: null, hgW: null, hwBuf: null, lyTrap: f.lyTrap ? {} : f.lyTrap, kb: 0, floatT: 0, jugMoves: 0, jug: 0, stunT: 0, kJug: false, fpL: null, fpEnd: 0, fpSafe: 0, fpDrop: null, lyR: null, jbR: null, mbR: null });
+  if (FP_ON && f) Object.assign(f, { mpSer: -1, mpMemo: null, kgFlame: false, kgHits: 0, kgIgnT: 0, kgOutT: 0, kgBurst: 0, gw: null, hgW: null, hwBuf: null, lyTrap: f.lyTrap ? {} : f.lyTrap, kb: 0, floatT: 0, jugMoves: 0, jug: 0, stunT: 0, kJug: false, fpL: null, fpEnd: 0, fpSafe: 0, fpDrop: null, lyR: null, krR: null, klR: null, klPre: null, klForce: null, jbR: null, mbR: null });
   return r; }; }
 { const base = resetPositions; resetPositions = function () { if (FP_ON) { game.superFlash = null; game.freeze = 0; game.slow = 0; } return base.apply(this, arguments); }; }

@@ -7,7 +7,7 @@ const MAC_DMG = 80;
 function miraiAirCatchMove() { return { id: 'mrAirCatch', label: 'Air Catch', air: true, kSpec: true, noArmor: true, grab: true, airCatch: true, unblockable: true, startup: 17, active: 8, recovery: 22,
   wind: 'mrRush', pose: 'mrRush', hitbox: [10, 125, -90, 110], dmg: MAC_DMG, stun: 30, bstun: 20, push: 0, type: 'mid', height: 'mid', hitstop: 10, gdrain: 0,
   kd: false, launch: 15, kdVx: 3, noGuardLag: true, antiDone: true, fmDone: true, framesDone: true, airFollow: false,
-  onFrame(f) { f.vx = 0; if (!f.hitConnected && f.mf <= 9) { const q = other(f), dx = q ? q.x - f.x : 0, dir = f.facing > 0 ? 1 : -1; if (q && dx * dir > 0) f.x += dir * Math.max(0, Math.min(12, Math.abs(dx) - 70)); else if (!q) f.x += dir * 12; } /* (the same jet rush as → → + U: 12 px/F for 9F, it stops 70 px short of them) */ if (f.mf === 1) f.vy = Math.min(f.vy || 0, 0); if (f.hitConnected && f.mf < 30) f.vy = Math.max(f.vy, 4.5); else if (!f.hitConnected && f.mf <= 17 + 8) { const q = other(f), ty = q ? Math.max(0, q.y) + 25 : f.y; if (f.mf <= 17) { f.y += Math.max(-14, Math.min(14, ty - f.y)); f.vy = 0; } else f.vy = Math.max(f.vy, -1.2); } /* (she glides to their height during the start-up, so the box in front of her hands is where they are) */ /* (she hangs in the air through the 17F start-up and the active frames) */ /* (she rises with them) */ } }; }
+  onFrame(f) { f.vx = 0; if (!f.hitConnected && f.mf <= 8) { const q = other(f), dx = q ? q.x - f.x : 0, dir = f.facing > 0 ? 1 : -1; if (q && dx * dir > 0) f.x += dir * Math.max(0, Math.min(14, Math.abs(dx) - 70)); else if (!q) f.x += dir * 14; } /* (the same jet rush as → → + U: 12 px/F for 9F, it stops 70 px short of them) */ if (f.mf === 1) f.vy = Math.min(f.vy || 0, 0); if (f.hitConnected && f.mf < 30) f.vy = Math.max(f.vy, 4.5); else if (!f.hitConnected && f.mf <= 17 + 8) { const q = other(f), ty = q ? Math.max(0, q.y) + 25 : f.y; if (f.mf <= 17) { f.y += Math.max(-14, Math.min(14, ty - f.y)); f.vy = 0; } else f.vy = Math.max(f.vy, -1.2); } /* (she glides to their height during the start-up, so the box in front of her hands is where they are) */ /* (she hangs in the air through the 17F start-up and the active frames) */ /* (she rises with them) */ } }; }
 { const base = update; update = function (f, o, inp) {
   if (MAC_ON && f && f.key === 'mirai' && isSpec(f) && inp) { const fm = f.state === 'attack' && f.move; if (fm && fm.id === 'mrFlip') { f.flipWin = 40; f.flipHit = !!f.hitConnected; } else if (f.flipWin > 0) f.flipWin--; }
   const flipFollow = MAC_ON && f && f.key === 'mirai' && isSpec(f) && inp && ((inp.sup && !inp.ff && !inp.bb) || (inp.ff && !inp.sup && inp.btn === 'hp')) && f.flipWin > 0 && f.flipHit && f.y > 12; // (← ← + K in the air, then Punch + Kick or → → + I)
@@ -33,3 +33,17 @@ function miraiFollowMove(k) { const d = MAC_FU[k]; return { ...d, kSpec: true, s
       if (f.jrFollowT <= 0 || f.state === 'hitstun' || f.state === 'knock' || f.state === 'blockstun') f.jrFollow = null;
       else if (f.y <= 0 && (f.state === 'land' || f.state === 'stand' || f.state === 'jump' && f.y <= 0)) { const k = f.jrFollow; f.jrFollow = null; f.vy = 0; f.y = 0; f.vx = 0; startMove(f, miraiFollowMove(k), 1); } } }
   return base.apply(this, arguments); }; }
+
+/* Touching whiffs (1.8.6): two of her air blows passed an opponent she was already touching. MRT_ON = false to measure without it. */
+let MRT_ON = true;
+const MRT_STOP = 30;
+{ const base = update; update = function (f, o) { /* Jet Rush from close by: she rushed past them before her fist was live. Until it has connected she goes no further than MRT_STOP px short of an opponent who is free on the floor. */
+  const x0 = f ? f.x : 0, r = base.apply(this, arguments), mv = MRT_ON && f && o && f.key === 'mirai' && f.state === 'attack' && f.move;
+  if (!mv || mv.id !== 'mrJetRush') return r;
+  if (mv.mtX0 == null) { mv.mtX0 = x0; mv.mtFree = o.y <= 8 && !o.juggle && !['knock', 'down', 'getup', 'roll', 'broll', 'ko', 'caught'].includes(o.state) && (o.x - x0) * f.facing > 0; mv.mtRoom = Math.max(0, Math.abs(o.x - x0) - MRT_STOP); }
+  if (mv.mtFree && !f.hitConnected && !f.lastResult && f.mf <= mv.startup + mv.active && (f.x - mv.mtX0) * f.facing > mv.mtRoom) f.x = mv.mtX0 + f.facing * mv.mtRoom;
+  return r; }; }
+{ const base = lbHit; lbHit = function (f) { /* Loop Boost: in the loop her whole drawn body goes round, but only the one limb furthest forward was tested (often a leg high above them) */
+  const out = base.apply(this, arguments), mv = MRT_ON && f && f.key === 'mirai' && f.state === 'attack' && f.move;
+  if (!mv || mv.id !== 'mrFlip' || !mv.kHits || f.mf > mv.kHits[0].su - 2 + mv.kHits[0].act) return out;
+  return out.concat(lbBody(f)); }; }

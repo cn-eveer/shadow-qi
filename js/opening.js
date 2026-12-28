@@ -90,9 +90,11 @@ function opRenderMatch(i, k) { // the live game, filmed: zoomed in on the fight,
   const behind = t => t === 'clone' || t === 'decoy' || t === 'guardShadow';
   drawProjs(projs.filter(p => behind(p.type)));
   for (const f of fighters) if (f.golem && typeof drawGolemBack === 'function') drawGolemBack(f);
+  if (typeof knBack === 'function') for (const f of fighters) knBack(f); // (Kanade's band-mates and stage, behind everyone)
   for (const f of fighters) if (f.spirit) { if (f.alt) drawInAltHue(() => drawSpirit(f)); else drawSpirit(f); } // Kuro's spirit animals, behind everyone (the second fighter's in another hue)
   for (const f of [...fighters].sort((p, q) => (p.state === 'attack' ? 1 : 0) - (q.state === 'attack' ? 1 : 0))) drawFighter(f);
   for (const f of fighters) if (f.golem) drawGolemFront(f); // (Magnum Opus: the stones flying onto them, and the shell of rock)
+  if (typeof knFront === 'function') for (const f of fighters) knFront(f); // (Kanade's sounds, and whoever he put to sleep)
   drawFlood(); // (the Great Flood's water shows in the reel too)
   drawProjs(projs.filter(p => !behind(p.type)));
   drawParts();
@@ -551,12 +553,18 @@ function drawWalls() {
 }
 function battleCam() {
   const [a, b] = fighters; if (!a || !b) return CAM;
-  const sa = a.ch.scale || 1, sb = b.ch.scale || 1, minX = Math.min(a.x, b.x) - 100, maxX = Math.max(a.x, b.x) + 100;
-  const topY = GROUND - Math.max(Math.min(a.y, 300) + 175 * sa, Math.min(b.y, 300) + 175 * sb) - 20, botY = GROUND + 30;
-  const zT = clamp(Math.min(W / (maxX - minX), (H - 40) / (botY - topY), CAM_ZMAX), 1, CAM_ZMAX);
-  if (!CAM.z || game.camSnap) { CAM.z = zT; game.camSnap = false; } else CAM.z += (zT - CAM.z) * (zT < CAM.z ? 0.3 : 0.08); // (backing off is quick, so nobody leaves the shot; coming back in is slow and smooth)
-  const z = CAM.z, PAD = 85, mxT = clamp((minX + maxX) / 2, W / 2 / z - PAD, W - W / 2 / z + PAD), myT = clamp(GROUND + 58 - H / (2 * z), H / 2 / z, H - H / 2 / z);
-  if (CAM.snap0 !== game.round || game.camSnap) { CAM.mx = mxT; CAM.my = myT; CAM.snap0 = game.round; } else { CAM.mx += (mxT - CAM.mx) * 0.2; CAM.my += (myT - CAM.my) * 0.2; }
+  const sa = a.ch.scale || 1, sb = b.ch.scale || 1, minX = Math.min(a.x, b.x) - 100, maxX = Math.max(a.x, b.x) + 100, botY = GROUND + 30;
+  const topY = GROUND - Math.max(Math.min(a.y, 300) + 175 * sa, Math.min(b.y, 300) + 175 * sb) - 20;
+  let zT = clamp(Math.min(W / (maxX - minX), (H - 40) / (botY - topY), CAM_ZMAX), 1, CAM_ZMAX), up = 0, side = 0;
+  if (typeof camFit === 'function') for (const f of [a, b]) { const F = camFit(f); if (F && F[2] >= up) { up = F[2]; side = (F[1] - F[0]) * f.facing; } } // (a big move: js/cam-fit.js)
+  if (up) zT = Math.min(zT, Math.max(CAM_ZFIT, H / (up + 15 + CAM_FLOOR)));
+  // a soft spring: it starts and stops gently; quick only when somebody would leave the shot
+  const snap = !CAM.z || game.camSnap || CAM.snap0 !== game.round, fast = zT < CAM.z && !(up && a.y <= 0 && b.y <= 0), k = zT < CAM.z ? 0.016 : 0.009;
+  if (snap) { CAM.z = zT; CAM.vz = CAM.vx = CAM.vy = 0; } else if (fast) { CAM.vz = (zT - CAM.z) * 0.3; CAM.z += CAM.vz; } else { CAM.vz = (CAM.vz + (zT - CAM.z) * k) * (1 - 1.8 * Math.sqrt(k)); CAM.z = clamp(CAM.z + CAM.vz, 1, CAM_ZMAX); }
+  const z = CAM.z, PAD = 85, mxT = clamp((minX + maxX) / 2 + clamp(side * 0.12, -40, 40), W / 2 / z - PAD, W - W / 2 / z + PAD), low = up ? clamp(H / z - up - 15, CAM_FLOOR, 58) : 58;
+  if (CAM.low == null || snap) CAM.low = low; else CAM.low += (low - CAM.low) * 0.08; // (a tall move: less floor under their feet, more sky above)
+  const myT = clamp(GROUND + CAM.low - H / (2 * z), H / 2 / z, H - H / 2 / z);
+  if (snap) { CAM.mx = mxT; CAM.my = myT; CAM.snap0 = game.round; game.camSnap = false; } else { CAM.mx += (mxT - CAM.mx) * (up ? 0.1 : 0.2); CAM.my += (myT - CAM.my) * 0.2; }
   CAM.mx = clamp(CAM.mx, W / 2 / z - PAD, W - W / 2 / z + PAD); CAM.my = clamp(CAM.my, H / 2 / z, H - H / 2 / z);
   return CAM;
 }
@@ -591,10 +599,12 @@ function renderCore() {
   for (const f of fighters) if (!f.hidden && !f.shadow) drawShadow(f.x, f.y, f.ch.scale);
   drawProjs(projs.filter(p => behind(p.type)));
   for (const f of fighters) if (f.golem && typeof drawGolemBack === 'function') drawGolemBack(f);
+  if (typeof knBack === 'function') for (const f of fighters) knBack(f); // (Kanade's band-mates and stage, behind everyone)
   for (const f of fighters) if (f.spirit) { if (f.alt) drawInAltHue(() => drawSpirit(f)); else drawSpirit(f); } // Kuro's spirit animals, behind everyone (the second fighter's in another hue)
   const order = [...fighters].sort((p, q) => (p.state === 'attack' ? 1 : 0) - (q.state === 'attack' ? 1 : 0));
   for (const f of order) drawFighter(f);
   for (const f of fighters) if (f.golem) drawGolemFront(f); // (Hohen: the golem's stones flying onto him, or onto them)
+  if (typeof knFront === 'function') for (const f of fighters) knFront(f); // (Kanade's sounds, and whoever he put to sleep)
   } finally { untweenFighters(held); }
   drawFlood(); // the Great Flood's water, over their feet
   drawProjs(projs.filter(p => !behind(p.type)));

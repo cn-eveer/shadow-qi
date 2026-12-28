@@ -81,7 +81,7 @@ function staffExtAt(f, mv) {
 function kappaParts(f, mv) {
   const s = f.ch.scale, d = f.facing, hu = f.hipUp || 0, W = p => [f.x + (f.animDX || 0) + d * s * p[0], f.y + s * (p[1] + hu)];
   if (mv.longRange) { const L = Math.max(0, Math.min(mv.jetLen || 680, (f.mf - mv.startup + 1) * 70)), x0 = f.x + d * 38 * s, y = f.y + 128 * s; return [{ x0: Math.min(x0, x0 + d * L), x1: Math.max(x0, x0 + d * L), y0: y - 30, y1: y + 18 }]; } // (as drawn: see its drawFX)
-  if (mv.grab || mv.jug || mv.pose === 'kBelly' || mv.pose === 'kCurl' || (mv.claw && mv.claw[5] === 'tgt')) return null; // (throws, the belly and shell moves, and the juggles — he hops up into them and the claws rake on them, where the slash is drawn — keep their own boxes)
+  if (mv.grab || mv.jug || mv.pose === 'kBelly' || mv.pose === 'kCurl' || (mv.claw && mv.claw[5] === 'tgt') || /^(Claw Plunge|Water Drop)$/.test(mv.label || '')) return null; /* (those two: the crest of water, 1.8.6) */ // (throws, the belly and shell moves, and the juggles — he hops up into them and the claws rake on them, where the slash is drawn — keep their own boxes)
   const J = solve(livePose(f)), r = 13 * s;
   if (/Peck|Bite/.test(mv.label || '') || /kPeck|kBite/.test(mv.pose || '')) { const c = W([J.head[0] + 6, J.head[1] + 4]); return [{ x0: c[0] - 18 * s, x1: c[0] + 18 * s, y0: Math.max(0, c[1] - 16 * s), y1: c[1] + 16 * s }]; } // (a peck or a bite: his beak)
   const both = /kClawX|kPounce|kDive/.test(mv.pose || '');
@@ -97,6 +97,7 @@ function tanakaParts(f, mv) {
   const s = f.ch.scale, d = f.facing, hu = f.hipUp || 0, W = p => [f.x + (f.animDX || 0) + d * s * p[0], f.y + s * (p[1] + hu)], pose = mv.pose || '', lab = mv.label || '';
   const sweep = (key, pts, r) => { const prev = mv[key] && mv[key + 'Mf'] === f.mf - 1 && mv[key].length === pts.length ? mv[key] : null; mv[key] = pts; mv[key + 'Mf'] = f.mf;
     const out = []; for (let i = 0; i < pts.length; i++) for (const t of prev ? [0.5, 1] : [1]) { const p = prev ? [prev[i][0] + (pts[i][0] - prev[i][0]) * t, prev[i][1] + (pts[i][1] - prev[i][1]) * t] : pts[i]; out.push({ x0: p[0] - r, x1: p[0] + r, y0: Math.max(0, p[1] - r), y1: p[1] + r }); } return out; };
+  if (mv.label === 'Briefcase Meteor') return null; // (the case and the ring it leaves on the floor)
   if (mv.id === 'saRay' || mv.id === 'saRayLow') { const low = mv.id === 'saRayLow', J0 = solve(f.pose), ex = f.x + (f.animDX || 0) + d * s * (J0.head[0] + 9), ey = f.y + s * (J0.head[1] + (f.hipUp || 0) + 2), tx = f.x + d * (mv.rayL || (low ? 380 : 420) * s), ty = mv.rayY != null ? mv.rayY : low ? 18 : f.y + 110 * s, n = 22, out = []; // (his eye rays: boxed along the beam as drawn — eyePos to its end; the low one only where it's down at their feet)
     for (let i = 0; i <= n; i++) { const x = ex + (tx - ex) * i / n, y = ey + (ty - ey) * i / n; if (!low || y < 50) out.push({ x0: x - 10, x1: x + 10, y0: Math.max(0, y - 10), y1: y + 10 }); } return out.length ? out : [{ x0: -9999, x1: -9998, y0: -99, y1: -98 }]; }
   if (mv.id === 'smCoffee') { const out = []; for (let i = 0; i < 9; i++) { const k = (f.mf - 9 + i * 0.4) / 10; if (k < 0 || k > 1.1) continue; const x = f.x + d * 60 + d * k * 90, y = f.y + 115 + Math.sin(k * Math.PI) * 30 - i * 3; out.push({ x0: x - 10, x1: x + 10, y0: Math.max(0, y - 10), y1: y + 10 }); } return out.length ? out : [{ x0: f.x + d * 55, x1: f.x + d * 65, y0: f.y + 110, y1: f.y + 120 }]; } // (Hot Coffee: the splash itself, drop by drop, as drawn)
@@ -442,6 +443,7 @@ const JUG_ATTACKS_MAX = 7; // attacks a juggle can take before a new lift or bou
 const JUG_HOLD = 2, JUG_FLOAT = 22; // an ordinary juggle hit doesn't raise them: it barely pushes them up, and they hang (light gravity) for a moment
 const STUN_DECAY_AFTER = 6; // hits in a combo before ground hit-stun starts to shrink
 const COMBO_DECAY = 0.08, COMBO_DECAY_TECH = 0.1, COMBO_FLOOR = 0.25, COMBO_FLOOR_TECH = 0.2; // each hit after the second in a combo does 8% less (10% for techniques), down to a quarter (a fifth for techniques)
+const SUP_COMBO = 0.8; // (1.8.6, owner: 'the supers' damage is less somehow': a super inside a combo does 80 % of its full damage, however long the combo; it was 70 % and down to 48 % after two lifts and two bounces)
 const AFTER_TWO_RISES = 1.0; // (kept for old references)
 const RISE_MULT = [1, 0.94, 0.86, 0.78, 0.7]; // 1.7.7: every lift or bounce the combo has used so far cuts the damage of what follows (none 100%, one 94%, two 86%, three 78%, four 70%)
 // 1.7.2: damage follows the move's recovery — the longer he is stuck after it, the harder it hits (0F: x0.55 ... 20F: x1.05 ... 24F and more: x1.15 of the move's own damage), then +25% (Lyra +40%); the supers keep theirs
@@ -680,8 +682,10 @@ function applyHit(a, d, h, side, hb, hu) {
   const cm = a.move, frames = cm ? Math.min(cm.startup, 60) + (cm.active || 0) + Math.min(cm.recovery || 0, 60) : 30;
   const comboScale = d.combo > 1 && a.serial !== d.comboSerial && !h.fullDmg ? clamp(0.6 + frames / 120, 0.65, 0.95) : 1; // (a few big, separate heavy techniques keep it all)
   let dmg = Math.max(1, Math.round(h.dmg * scale * riseScale * comboScale * (tech ? (airTech ? AIR_TECH : TECH_DMG) : 1) * (h.bounce && h.launch ? BOUNCE_DMG : 1) * (d.ch.takeMul || 1) * (d.state === 'gbreak' ? GBREAK_DMG : 1))); // (takeMul: a form that's harder to hurt — Hohen fused with his golem)
+  if (isSup && !a.ch.dmgFn) { if (d.supSer !== a.serial) { d.supSer = a.serial; d.supC0 = d.combo; } // (Hohen, who has no dmgFn: what the super would do alone, x SUP_COMBO)
+    if (d.supC0 > 1) { const n = d.combo - d.supC0 + 1; dmg = Math.max(1, Math.round(h.dmg * (n <= 1 ? 1 : Math.max(0.5, 0.9 - (tech ? COMBO_DECAY_TECH : COMBO_DECAY) * 0.45 * (n - 1))) * (tech ? TECH_DMG : 1) * (h.bounce && h.launch ? BOUNCE_DMG : 1) * (d.ch.takeMul || 1) * SUP_COMBO)); } }
   if (a.ch.dmgFn) dmg = a.ch.dmgFn(a, d, h, dmg); // (a fighter's own damage rule: Kuro's frame data page)
-  { const rm = RISE_MULT[Math.min((d.rises || '').length, RISE_MULT.length - 1)]; if (rm < 1 && dmg > 0) dmg = Math.max(1, Math.round(dmg * rm)); } // (1.7.7: the more lifts and bounces the combo has used, the less every following blow does)
+  { const rm = RISE_MULT[Math.min((d.rises || '').length, RISE_MULT.length - 1)]; if (rm < 1 && dmg > 0 && !isSup) dmg = Math.max(1, Math.round(dmg * rm)); } // (1.7.7: the more lifts and bounces the combo has used, the less every following blow does)
   dmg = Math.max(1, Math.round(dmg * cmdMul(a, h)));
   if (typeof dmgTune === 'function') dmg = dmgTune(a, h, dmg); // (js/damage-tune.js: throws 200, Lv2 280)
   if (h.noDmg) dmg = 0; // (a blow that only catches them — the devil's Hell Chain drags them in, it doesn't hurt)
@@ -786,7 +790,7 @@ const HB_ADJ = { "paladin|Air Knee": 79, "paladin|Air Shield Drop": 21, "paladin
 // Body fit: a blow thrown with the fighter's own fist, foot, claw or tail has a box that reaches exactly as far as that limb (its tip plus a hand's width) and covers the height the
 // limb is at — whatever the blow's picture adds around it (a summoned animal, a pillar of light, slash marks, sparks) is not part of the box. Blows that are thrown from afar
 // (geysers, cannons, rays, chains, glyphs) and the weapon fighters keep their own boxes.
-const BODY_FIT = { pad: 12, floor: 82, skipKeys: new Set(['staff', 'paladin', 'psychic', 'gunman', 'kagu', 'tamer']), skip: /Back-flip|Moon Leap|Feint Sweep|Rat Low Sweep|Rat Heel Drop|Geyser|Cannon|Gaze|Chain|Surfacing|Bubble|Wave|Spark|Burst|Ripple|Glyph|Crystal|Storm|Beam|Ray|Rain|Shot|Whip|Beckon|Bless|Parry|Ward|Trap/ };
+const BODY_FIT = { pad: 12, floor: 82, skipKeys: new Set(['staff', 'paladin', 'psychic', 'gunman', 'kagu', 'tamer', 'kanade', 'kourai']), skip: /Back-flip|Moon Leap|Feint Sweep|Rat Low Sweep|Rat Heel Drop|Geyser|Cannon|Gaze|Chain|Surfacing|Bubble|Wave|Spark|Burst|Ripple|Glyph|Crystal|Storm|Beam|Ray|Rain|Shot|Whip|Beckon|Bless|Parry|Ward|Trap/ };
 function bodyFit(a, mv, hb) {
   if (BODY_FIT.skipKeys.has(a.key) || !a.pose || mv.proj || mv.grab || mv.super || BODY_FIT.skip.test(mv.label || '')) return hb;
   const J = solve(a.pose), s = a.ch.scale || 1, hu = a.hipUp || 0, d = a.facing > 0 ? 1 : -1; let bt = null;
@@ -853,6 +857,7 @@ function checkHits(a, o) {
   if (lbHitEligible(a, mv) && !(o.state === 'knock' || (o.y > 12 && !(a.y > 12 && mv.kAirTech)))) { boxes = lbHit(a); hb = lbUnion(boxes); mv.dbgBox = hb; mv.dbgParts = boxes; }
   if (HB_GROW_ON && a.key === 'psychic' && !mv.super && !mv.grab && !mv.kGrab) { const g = HB_GROW, gw = b => ({ x0: b.x0 - g, x1: b.x1 + g, y0: b.y0, y1: b.y1 }); hb = gw(hb); if (boxes) boxes = boxes.map(gw); mv.dbgBox = hb; mv.dbgParts = boxes; } // (1.7.19, owner: 'increase the range of the hit area, for all': every melee blow's box is HB_GROW px bigger on every side; height fit below still cuts it back into its class band)
   if (typeof hfClipAll === 'function') { [hb, boxes] = hfClipAll(a, mv, hb, boxes, o); mv.dbgBox = hb; mv.dbgParts = boxes; } // (height fit: whatever made the box, it ends up inside the band of the blow's class) // (the boxes along the limb that throws the blow — against a body on the ground; a juggle in the air keeps the blow's own box)
+  if (mv.super && typeof sshBoxes === 'function') { const B = sshBoxes(a); if (B) { boxes = B; if (B.length) hb = lbUnion(B); mv.dbgBox = hb; mv.dbgParts = B; } } // (a super hits where its light is: js/super-hit.js)
   const grabbing = !!(mv.grab || mv.kGrab || mv.super || a.key === 'staff' || a.key === 'paladin'); // (a grab, a super and a swing of Mei's staff or Aldric's sword are special cases: a grab takes hold of the whole body, a super and a long weapon sweep cover an area — all are tested against the body's whole box, not the thin boxes of its parts)
   const touch = hu && (grabbing ? ((boxes ? boxes.find(b => overlap0(b, hu)) : overlap0(hb, hu) && hb)) : lbOn(o) ? lbTouch(boxes || [hb], hu) : (boxes ? boxes.find(b => overlap(b, hu)) : overlap(hb, hu) && hb)); // (Mei's staff: only the stick itself connects)
   if (!touch) {

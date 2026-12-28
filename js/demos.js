@@ -644,6 +644,8 @@ function comboStep(f, o, steps, st, out) {
   else if (s.when === 'counterTell') go = free && o.state === 'attack' && o.move && ((o.pre > 0 && (o.move.preTotal - o.pre) >= 2) || (o.move.held && !o.move.fired && o.mf >= 2) || (o.move.aegis && o.mf >= 2 && o.mf < 14)); // they're doing their tell (or charging): hit them first
   else if (s.when === 'mbRoute') go = !!(f.mbR && f.mbR.alive && f.mbR.hit && !f.mbR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (a step plays its whole frames: the next press comes in its last 6)
   else if (s.when === 'jbRoute') go = !!(f.jbR && f.jbR.alive && f.jbR.hit && !f.jbR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (Jesse's Lead Storm: same rule as the other routes)
+  else if (s.when === 'krRoute') go = !!(f.krR && f.krR.alive && f.krR.hit && !f.krR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (Kanade's Set List: same rule)
+  else if (s.when === 'klRoute') go = !!(f.klR && f.klR.alive && f.klR.hit && !f.klR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (Leo's Thunder Procession: same rule)
   else if (s.when === 'gwUp') go = !!(f.gw && !f.hwBuf && (f.gw.n || 0) < HW_CHAIN && f.hwWin > 0 && (f.gw.hit || f.gw.ph === 'grab')) // (Hohen: a follow-up of the golem that is holding them or has just hit them)
     || !!(f.golem && !f.gw && !f.hwBuf && f.golem.act && f.golem.act.kind === 'collapse' && f.golem.act.t > GOLEM_ACT.collapse.su + 2 && o.state === 'knock');
   else if (s.when === 'jumpUp') go = free; // (straight up, and an air attack low on the way down)

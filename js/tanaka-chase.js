@@ -1,10 +1,10 @@
 'use strict';
 /* ===== Tanaka ← ← + J in his normal and angel forms: a dashing counter, like Kagura's Chasing Ember (1.7.16, owner) =====
-   Normal form: Rebuttal Rush (taDevilTrap), angel: Halo Rush (taAngelRush, replaces Heaven's Gaze). A parry that runs forward 8 px/F for 14F (stops 70 px short, wall-clamped);
+   Normal form: Rebuttal Rush (taDevilTrap), angel: Halo Rush (taAngelRush, replaces Heaven's Gaze). A parry that runs forward 14 px/F for 8F (stops 70 px short, wall-clamped);
    a non-low, non-projectile blow that lands in its window is answered by an unblockable strike (52 damage) that leaves +12 on hit. Lows go through (noLowParry in applyHit).
    The devil keeps his Hell Chain. TC_ON = false to measure without it. */
 let TC_ON = true;
-const TC_SPEED = 8, TC_F = 14, TC_GAP = 70, TC_HIT = 12;
+const TC_SPEED = 14, TC_F = 8, TC_GAP = 70, TC_HIT = 12;
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
   const m = f && f.key === 'salary' && f.state === 'attack' ? f.move : null;
   if (!TC_ON || !m || m.tcDone || !['taDevilTrap', 'taAngelRush', 'taRebuttal', 'taHaloRush'].includes(m.id)) return r;

@@ -16,6 +16,8 @@ const ARMOR_FX = { // col = main, col2 = bright edge; shape = the particle that 
   mirai:     { col: '80,225,255',  col2: '220,255,255', shape: 'hex'    },  // Mirai: neon hexagons
   tamer:     { col: '110,215,115', col2: '235,255,200', shape: 'aura'   },  // Uru: leaf-green motes
   miles:     { col: '215,255,110', col2: '255,255,225', shape: 'speed'  },  // Miles: speed lines
+  kanade:    { col: '255,154,61',  col2: '255,240,200', shape: 'ring'   },  // Kanade: the drummer's rings
+  kourai:    { col: '255,205,70',  col2: '255,246,200', shape: 'hex'    },  // Kourai: golden scales
 };
 // armor that is live right now: armored AND inside the window where a hit is really soaked (the blow's active frames)
 const armorLive = f => (f && f.cancelArmorT > 0 && f.state !== 'attack' && !(f.invul > 0)) || armorLiveMove(f);
@@ -59,6 +61,8 @@ const INV_FX = { // trail = ghost copies behind him; motif = what moves around h
   mirai:     { trail: 0, motif: 'hexes',  col: '215,250,255' },
   tamer:     { trail: 0, motif: 'leaves', col: '230,255,225' },
   miles:     { trail: 3, motif: 'speed',  col: '245,255,215' },
+  kanade:    { trail: 0, motif: 'hexes',  col: '215,255,248' },
+  kourai:    { trail: 0, motif: 'hexes',  col: '255,244,200' },
 };
 const invLive = f => !!f && f.state === 'attack' && !f.hidden && !!f.move && (f.airInvOn || f.invul > 0);
 function invMotif(f, X, Y, s, fx) { // drawn over the fighter, additive light

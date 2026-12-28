@@ -749,7 +749,7 @@ function specialMoveBase(id) {
     // → → + J: Roll Shot. Slides in low along the floor, then springs up and fires both guns
     case 'gnRoll': return { id, label: 'Roll Shot', startup: 18, active: 2, recovery: 18, wind: 'gLow', pose: 'gTwin', selfMove: true, crouch: true, bodyHurt: true, // (hurtbox fitted to him: low through the roll, full height once he's up to shoot)
       poseFn: (f, mf) => mf <= 2 ? lerpPose(f.prevPose, POSES.slideKick, mf / 2) : mf <= 14 ? POSES.slideKick : mf <= 17 ? lerpPose(POSES.slideKick, POSES.gTwin, (mf - 14) / 3) : null, // (a low slide along the floor like Kuro's Vanish Slide — his hurtbox lies low with him — then he springs up to fire; no invincibility: armor instead, like all his techniques)
-      onFrame(f, o, mf) { if (mf <= 14) { f.vx = f.facing * 8; if (mf % 3 === 0) dustAt(f.x, false); } else f.vx *= 0.5; if (mf === 18) { shoot(f, { y: 122, dmg: 24 }); shoot(f, { y: 116, dmg: 24 }); } } };
+      onFrame(f, o, mf) { if (mf <= 14) { f.vx = f.facing * (mf >= 8 ? 14 : 0); /* (1.8.6: one dash speed, js/dash-one.js) */ if (mf % 3 === 0) dustAt(f.x, false); } else f.vx *= 0.5; if (mf === 18) { shoot(f, { y: 122, dmg: 24 }); shoot(f, { y: 116, dmg: 24 }); } } };
     // → → + K: Jump Shot. Leaps forward and fires three shots down on them
     case 'gnJumpShot': return { id, label: 'Jump Shot', startup: 8, active: 26, recovery: 12, wind: 'jump', pose: 'gAirDown', manualY: true, noPush: true, selfMove: true,
       onFrame(f, o, mf) { f.vx = f.facing * 4.5; f.y = mf <= 34 ? 150 * Math.sin(Math.PI * mf / 34) : 0;

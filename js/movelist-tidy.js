@@ -25,6 +25,7 @@
   body.mobile .drawer .card.tidy tr.cols.num{grid-template-columns:104px 82px minmax(0,1fr)} body.mobile .drawer .card.tidy td.dm{grid-column:1/-1;order:3;padding-top:0} body.mobile .drawer .card.tidy td.dm i{display:block} body.mobile .drawer .card.tidy tr.sec td .dmh{display:none}
   .card.tidy td.lab>.tg.brk,.card.tidy .legend .tg.brk{background:#b45309;color:#fff}
   .card.tidy td.lab>.tg.prj,.card.tidy .legend .tg.prj{background:#0369a1;color:#fff}
+  .card.tidy .tg.jmp,.card.tidy .tg.dck,.card.tidy .tg.stp{background:#0f766e!important;color:#fff!important}
   .card.tidy .legend{border:1px solid currentColor;border-radius:8px;padding:6px 10px;margin:6px 0 10px;font-size:12px}
   .card.tidy .legend>b{display:block;margin-bottom:4px}
   .card.tidy .legend>div{display:grid;grid-template-columns:82px minmax(0,1fr);column-gap:8px;align-items:start;margin:3px 0}
@@ -51,11 +52,14 @@
     aa: ['Good against someone jumping in.', '飛び込んでくる相手を落とすのが得意。'],
     brk: ['Smashes through armor. Very fast, but very slow to recover.', 'アーマーごと叩き割る。出はとても速いが、その後のすきがとても大きい。'],
     prj: ['A shot or a thrown thing: it hits from a distance. Jump over it or guard it.', '撃つ技・投げつける技。離れていても当たる。ジャンプで越えるか、ガードする。'],
+    jmp: ['Avoid it by jumping over the attacker and landing behind. A jump on the spot does not help. Guarding works too.', '前へ跳んで、相手の後ろへ抜ければ当たらない。その場のジャンプではだめ。ガードもできる。'],
+    dck: ['It flies at head height: keep crouching until it is over, or jump over the attacker. Guarding works too.', '頭の高さを飛ぶ。終わるまでしゃがみ続けるか、相手を跳び越す。ガードもできる。'],
+    stp: ['It only falls on the lit spot: dash out of it and stay out. Guarding works too, except against Grand Opus.', '光った場所だけに落ちる。ダッシュで外へ出て、戻らないこと。ガードもできる（大いなる業だけはガード不能）。'],
     can: ['Press ↓ to stop the move partway.', '途中で↓を押すと技を中断できる。'] };
   const OWN = { brawler: { inv: [' Tetsu’s charges are like this only while they start up; shots still hurt him.', 'テツの突進は発生中だけこれ。射撃は当たる。'] },
     mirai: { inv: [' Mirai’s air attacks are like this. Anti-air and armored moves still catch her.', 'ミライの空中攻撃もこれ。対空技とアーマー技は当たる。'] } };
-  const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', '対アーマー'], prj: ['Projectile', '飛び道具'] };
-  const BRK = { brawler: ['ffJ'], psychic: ['ffU'], kappa: ['ffI'], gunman: ['bbI'], salary: ['ffK', 'angel:ffI', 'devil:ffI'], alchemist: ['bbI'], tamer: ['ffK'], miles: ['ffK', 'bbK'] }; // (js/armor-break.js)
+  const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', '対アーマー'], prj: ['Projectile', '飛び道具'], jmp: ['Jump over', '跳び越す'], dck: ['Crouch', 'しゃがむ'], stp: ['Leave the mark', '印から出る'] };
+  const BRK = { brawler: ['ffJ'], psychic: ['ffU'], kappa: ['ffI'], gunman: ['bbI'], salary: ['ffK', 'angel:ffI', 'devil:ffI'], alchemist: ['bbI'], tamer: ['ffK'], miles: ['ffK', 'bbK'], kanade: ['bbK'], kourai: ['bbK'] }; // (js/armor-break.js)
   // shots and thrown things: what the damage run saw as a projectile (6th number of js/move-damage.js), plus those the engine hits with a box of its own; minus Lyra's spells that appear on the spot
   const PRJ = { ninja: ['air:ffU'], psychic: ['bbO', 'air:ffU'], gunman: ['bbO', 'ffO'], alchemist: ['air:ffU'], mirai: ['bbO'] }, NOPRJ = { psychic: ['bbJ', 'bbK', 'ffI', 'ffJ'] };
   const DM = [['Hit / counter', 'Guarded', 'Guard meter', 'Their MP: hit / guard'], ['命中・<wbr>カウンター', 'ガード時', 'ガード<wbr>ゲージ', '相手のMP<br>命中/ガード']];
@@ -88,6 +92,10 @@
       ['石の槍の少年と、3匹の仲間。', 'マンモスのドン、虎のガル、ワシのソラ。', '仲間は、その技を出している間だけ現れる。']],
     miles: [['A runner who fights only with his legs.', 'Everything starts fast and recovers slowly.', 'He is light: he takes more damage than others.'],
       ['脚だけで戦う走り屋。', 'どの技も出は速く、戻りは遅い。', '体は軽く、受けるダメージは大きめ。']],
+    kourai: [['A big man with a golden thunder dragon.', 'He punches and kicks close up; the dragon strikes from circles.', 'Transformed, he grows its claws, tail and horns.'],
+      ['黄金の雷竜を従える、コートの大男。', '近くでは拳と蹴り、離れたら魔法陣の竜が攻撃。', '竜皇化すると、手と尾と角が竜になる。']],
+    kanade: [['A guitarist with a whole band made of light.', 'Drums hit high, guitar the body, bass low, piano from above.', 'His singer can put you to sleep.'],
+      ['光のバンド仲間を連れた、ギター弾き。', 'ドラムは頭、ギターは胴、ベースは足元、ピアノは上から。', '歌姫の子守歌を聞くと、眠ってしまう。']],
     alchemist: [['A doctor in a white coat, circled by stones.', 'The stones turn into armour, fists and boots when he attacks.', 'On his order they become a golem.'],
       ['白衣の博士。まわりを石が回っている。', '攻撃すると、石がよろい・拳・靴になる。', '命令すると、石がゴーレムになる。']] };
   function intro(card, ja) {
@@ -122,7 +130,7 @@
     }
     if (!used.size) return;
     const box = document.createElement('div'); box.className = 'legend'; box.innerHTML = `<b>${ja ? 'ラベルの意味' : 'What the labels mean'}</b>`;
-    for (const k of ['h', 'b', 'm', 'l', 't', 'aa', 'arm', 'inv', 'can', 'brk', 'prj']) {
+    for (const k of ['h', 'b', 'm', 'l', 't', 'aa', 'arm', 'inv', 'can', 'brk', 'prj', 'jmp', 'dck', 'stp']) {
       if (!used.has(k)) continue;
       const own = OWN[key] && OWN[key][k], row = document.createElement('div');
       const badge = HEAD[k] ? `<span class="ht ht-${k}">${HEAD[k][li]}</span>` : `<span class="tg ${k}">${BADGE[k][li]}</span>`;

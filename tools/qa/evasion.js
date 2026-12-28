@@ -1,7 +1,7 @@
 // every special + Guard Dash against a jumper: how many of 15 timed jumps are hit while in the air, and the height of the feet one frame before (split KEYS over processes)
 const idle={h:0,down:false,up:false,btn:null,sup:false,ff:false,bb:false,charge:false};
 const IN={};for(const [n,b] of [['U','lp'],['I','hp'],['J','lk'],['K','hk']]){IN[n]={btn:b};IN['↓'+n]={btn:b,down:true};IN['→→'+n]={btn:b,ff:true};IN['←←'+n]={btn:b,bb:true};}IN['↓O']={btn:'hp',sup:true,down:true};
-const KEYS=['ninja','brawler','staff','psychic','paladin','kappa','gunman','salary','alchemist','kagu','mirai','tamer','miles'];
+const KEYS=['ninja','brawler','staff','psychic','paladin','kappa','gunman','salary','alchemist','kagu','mirai','tamer','miles','kanade','kourai'];
 function setup(k1,k2,gap){game.p1Char=k1;game.p2Char=k2;startMatch(true,false,false);trainingUpkeep=function(){};const[a,o]=fighters;for(let q=0;q<45;q++)fightTick();a.x=600;o.x=600+gap;a.meter=o.meter=0;a.hp=o.hp=1000;a.guard=o.guard=100;return[a,o];}
 // attacker presses at tick T; defender jumps forward at tick J; hit while in the air?
 const out={};

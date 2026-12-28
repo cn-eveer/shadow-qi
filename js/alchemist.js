@@ -274,6 +274,7 @@ function opusFrame(f, o, mf) {
   if (mf === 1) { c.x0 = f.x; if (c.fixed) c.cx = clamp(c.cx, f.x - RL_SUPER + cfg.rx, f.x + RL_SUPER - cfg.rx); } // (1.8.4: the circle opens at most this far away)
   if (mf === FLY[0]) { sfx('break'); game.shake = Math.max(game.shake, 5); for (let i = 0; i < 18; i++) parts.push({ type: 'spark', x: c.gx + rnd(-40, 40), y: GROUND - rnd(20, 150), vx: rnd(-4, 4), vy: rnd(-2, 4), life: 16, max: 16, col: '200,160,100' }); } // it bursts apart
   if (!c.fixed && mf > FLY[0] && mf < FLY[1]) c.cx = clamp(lerp(c.cx, o.x, 0.35), c.x0 - RL_SUPER + 60, c.x0 + RL_SUPER - 60); // (the stones home in on them)
+  if (!c.fixed && mf < FLY[1] && !o.ko) { if (o.state === 'knock' && o.juggle && o.y < 80 && o.vy < 0.6) o.vy = 0.6; else if (o.state === 'hitstun' && o.y <= 0) o.stun = Math.max(o.stun, o.st + 4); } // (1.8.6: somebody he already had in a combo is kept there by the first stones; they used to land and get up before the shell closed, and the super did nothing)
   if (mf === FLY[1]) { if (!c.fixed) c.cx = clamp(clamp(o.x, c.x0 - RL_SUPER + 60, c.x0 + RL_SUPER - 60), WALL_L + 40, WALL_R - 40); sfx('hitH'); game.shake = Math.max(game.shake, 7);
     const inside = c.fixed && Math.abs(o.x - c.cx) < cfg.rx; // (the marked circle: leaving it is the ONLY way out)
     if (inside) { o.invul = 0; o.airInvOn = false; o.hidden = false; o.move = null; o.juggle = false; o.aegisT = 0; setState(o, o.y > 0 ? 'jump' : 'stand'); } // (no jump, invincibility, armour or parry gets them out of it)
@@ -683,7 +684,7 @@ function drawOpusFloor(f) { // under them: the stones he has thrown, and the cir
   ctx.restore();
 }
 function drawOpusFront(f) { // in front of them: the golem's pieces flying in, then the shell of rock around them, glowing as the circle fills
-  const c = f.opus; if (!c || c.burst) return; const o = other(f), t = c.t, pal = golemPal(f);
+  const c = f.opus; if (!c || c.burst) return; const real = other(f), loose = c.fixed && !c.bind, o = loose ? { x: clamp(real.x, c.cx - c.cfg.rx + 45, c.cx + c.cfg.rx - 45), y: 0 } : real, t = c.t, pal = golemPal(f); // (nobody caught: the stones close inside the circle, never on somebody outside it, 1.8.6)
   if (t < c.cfg.fly[0]) return;
   const e = Math.min(1, (t - c.cfg.fly[0]) / (c.cfg.fly[1] - c.cfg.fly[0])), ee = e * e * (3 - 2 * e);
   GOLEM_ROCKS.forEach(([x, y, w, h], i) => { const sx = c.gx + x * 1.4 + w * 0.7, sy = GROUND - c.gy + y * 1.4 + h * 0.7, an = i * 0.7, tx = o.x + Math.cos(an) * 26, ty = GROUND - o.y - 22 - (i * 17) % 130; // (each piece settles somewhere on them, legs to shoulders)

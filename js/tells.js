@@ -55,6 +55,8 @@ const TELL_MOVE = {
   mirai: { 'Jet Knuckle': 'coil', 'Gatling Nail': 'thrust', 'Typhoon Core': 'push', 'Rocket Kick': 'kick', 'Drone Launcher': 'call', 'Jet Charge': 'run', 'Propeller Kick': 'spin',
     'Jet Rush': 'aFlat', 'Air Catch': 'aGrab', 'Air Typhoon Core': 'aCast', 'Jet Heel Dive': 'aKick', 'Reverse Jet': 'aBack', 'Jet Plunge': 'aTuck', 'Loop Boost': 'aStar' },
   tamer: { 'Don: Stampede Carry': 'run', 'Sora: Orbit Dive': 'raise', 'Sora: Sky Talon': 'call', 'Garu: Bounding Bite': 'low', 'Don: Trunk Seize': 'throw', 'Garu: Wall Pounce': 'spring', 'Sora: Eagle Drop': 'spin', 'Hawk Dive': 'aFlat', 'Spin Thrust': 'aStar' },
+  kourai: Object.fromEntries(Object.values(KO).filter(R => R.c && !R.sup).map(R => [R.n, ''])), // (his fist, or the circle the dragon comes out of, already say it: js/kourai-draw.js)
+  kanade: Object.fromEntries(Object.values(KN).filter(R => R.c && !R.sup).map(R => [R.n, ''])), // (his own wind-up poses already say it: js/kanade-data.js)
   miles: { 'Flicker Step': 'spring', 'Wall Kick Dash': 'kick', 'Cutting Line': 'thrust', 'Vertical Liner': 'raise', 'Low Pass': 'low', 'Sky Run': 'call', 'Straight Line': 'run', 'Charge Dash': 'coil',
     'Air Cut Kick': 'aStar', 'Air Rebound Kick': 'aSlam', 'Air Side Pass': 'aFlat', 'Air Back-flip Kick': 'aTuck', 'Air Line Kick': 'aKick', 'Air Back Kick': 'aBack' },
 };

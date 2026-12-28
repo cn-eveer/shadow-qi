@@ -83,7 +83,7 @@ const urMounted = f => f && f.key === 'tamer' && f.y <= 6 && (typeof UR_FOOT ===
   const s = f.ch.scale || 1, dir = f.facing * (typeof tailSxOf === 'function' && tailSxOf(f) < 0 ? -1 : 1), cx = f.x + (f.animDX || 0);
   const hg = typeof urHangOf === 'function' ? urHangOf(f) * UR_HANG_PX : 0; for (const b of out) { b.y0 += (UR_RIDE_PX + hg) * s; b.y1 += (UR_RIDE_PX + hg) * s; }   // (hanging from Sora while Don attacks: his body boxes go up with him, the mammoth stays)
                                     // (he is seated up on the back)
-  for (const [x0, x1, h] of UR_MOUNT) { const ex = x0 > 0 ? 34 * (typeof UR_LUNGE === 'number' ? UR_LUNGE : 0) : 0; const a = cx + dir * s * x0, b = cx + dir * s * (x1 + ex); out.push({ x0: Math.min(a, b), x1: Math.max(a, b), y0: f.y, y1: f.y + s * h, tag: 'mount' }); }
+  for (const [x0, x1, h] of UR_MOUNT) { const ex = x0 > 0 ? 34 * urLungeOf(f) : 0; const a = cx + dir * s * x0, b = cx + dir * s * (x1 + ex); out.push({ x0: Math.min(a, b), x1: Math.max(a, b), y0: f.y, y1: f.y + s * h, tag: 'mount' }); }
   return out;
 }; }
 { const base = hurtbox; hurtbox = function (d) { const hb = base.apply(this, arguments); if (!hb || !urMounted(d)) return hb;
