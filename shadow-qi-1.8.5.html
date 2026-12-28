@@ -8311,7 +8311,7 @@ function checkHits(a, o) {
   if (mv.iai || mv.sweepBox) hb = iaiSweepBox(a, mv, hb); // a tight box on the limb itself, swept along its own path so a fast or diagonal motion can't tunnel past someone between two frames (mv.sweepBox: any other move whose tracked limb moves fast enough to need the same thing — Vanish Drop Kick's diagonal arc, say)
   if (floodOwner(a) && !game.flood.tide) hb = { ...hb, x0: -200, x1: W + 200 }; // the flood carries the kappa's every blow: it reaches them anywhere on the stage // Mei: the staff hits along its front half, out to the tip — not at her fists
   [hb, boxes] = hbAdjust(a, mv, hb, boxes);
-  if (typeof HB_TIGHT !== 'undefined' && HB_TIGHT && a.key === 'miles' && !mv.super && /^(Cutting Line|Straight Line|Charge Dash|Vertical Liner|Low Pass)$/.test(mv.label || '') && typeof lbBody === 'function') { const P = (lbBody(a) || []).map(b => ({ x0: b.x0 - 6, x1: b.x1 + 6, y0: Math.max(0, b.y0 - 6), y1: b.y1 + 6 })); if (P.length) { boxes = P; hb = P.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } } // (Miles's body dashes: he is the blow, so the box is his drawn body, not a big rectangle)
+  if (typeof HB_TIGHT !== 'undefined' && HB_TIGHT && a.key === 'miles' && !mv.super && /^(Cutting Line|Straight Line|Charge Dash|Vertical Liner|Rising Liner|Low Pass)$/.test(mv.label || '') && typeof lbBody === 'function') { const P = (lbBody(a) || []).map(b => ({ x0: b.x0 - 6, x1: b.x1 + 6, y0: Math.max(0, b.y0 - 6), y1: b.y1 + 6 })); if (P.length) { boxes = P; hb = P.reduce((u, b) => ({ x0: Math.min(u.x0, b.x0), x1: Math.max(u.x1, b.x1), y0: Math.min(u.y0, b.y0), y1: Math.max(u.y1, b.y1) })); } } // (Miles's body dashes: he is the blow, so the box is his drawn body, not a big rectangle)
   if (mv.kGrab) { const gd = a.facing > 0 ? 1 : -1, raw = boxOf(a, meleeBox(a, mv.hitbox)), need = Math.max(gd > 0 ? raw.x1 - a.x : a.x - raw.x0, typeof lbContact === 'function' ? lbContact(a) : 0); hb = gd > 0 ? { ...raw, x1: a.x + need } : { ...raw, x0: a.x - need }; boxes = null; } // (the grab, U + I: its own box in front of the body, reaching at least to a body it is touching — never the arms of the pose that heaves them over, which point up and back)
   if (mv.tcCut && TC_FIX) { mv.dbgBoxMf = null; return; } // (Tetsu's 24F cap closed the window: no box is shown or tested any more)
   mv.dbgBox = hb; mv.dbgParts = boxes; mv.dbgBoxMf = a.mf; // training's H overlay reads this back, so it draws exactly the box just computed here — never a separate, possibly stale recomputation (iaiSweepBox in particular keeps its own frame-to-frame state, which a second call would corrupt)
@@ -26894,7 +26894,7 @@ const ML = {
   mlAirFlick: { k: 'flick', nohit: true, air: true }, mlAirSlash: { k: 'pass', air: true }, mlAirSide: { k: 'pass', air: true }, mlAirLineK: { k: 'pass', air: true, down: true },
   mlAirKickoff: { k: 'wall', nohit: true, air: true }, mlAirRebSlash: { k: 'wall', air: true }, mlAirFlip: { k: 'wall', air: true, flip: true }, mlAirBackK: { k: 'wall', air: true },
 };
-const ML_MS = 2, ML_V = 46, ML_CHAIN_MP = 10;
+const ML_MS = 2, ML_V = 46, ML_CHAIN_MP = 10, ML_VERT_GAP = 44, ML_VERT_X = 110;
 
 /* ---- stance: runner's walk, guard, jump ---- */
 { const base = targetPose; targetPose = function (f) {
@@ -26983,6 +26983,9 @@ const ML_AIR_ADJ = { mlAirSlash: 16, mlAirSide: 16, mlAirLineK: 0, mlAirRebSlash
     if (!pl) { if (mlNew(f) && mv && mv.kSeq && mv.kSeq.sup && mv.kHits && mv.kHits.length >= 4) { base.apply(this, arguments); mlZig(f, o, mf, mv); return; } return base.apply(this, arguments); }
     base.apply(this, arguments);
     const i = Math.min(mf, pl.n - 1), px = f.x;
+    if (pl.D0 != null && mf >= pl.D0) { // Vertical Liner: once the rising kick has touched them, the heel comes down ON them (guarding or staggering, on the floor), at most ML_VERT_X px forward; on a miss he drops where he stood (1.8.5: he landed in front of them and the heel missed everyone standing)
+      if (pl.vx == null) pl.vx = f.hitCount > 0 && o.y <= 12 ? clamp((o.x - pl.x0) * pl.dir - ML_VERT_GAP, 0, ML_VERT_X) : 0;
+      for (let j = i; j < pl.n; j++) pl.X[j] = clamp(pl.x0 + pl.dir * pl.vx * clamp((j - pl.D0) / 7, 0, 1), WALL_L, WALL_R); }
     f.x = clamp(pl.X[i], WALL_L, WALL_R); f.y = pl.Y[i]; f.vx = 0; f.mlV = f.x - px; f.mlAlpha = pl.A[i];
     if (pl.c.nohit) mv.hitbox = null;
     if (pl.c.nohit && !mv.mlPaid && mf >= 1) { mv.mlPaid = true; if (f.mlMoveAt != null && game.frame - f.mlMoveAt < 50 && f.meter != null) { f.meter = Math.max(0, f.meter - ML_CHAIN_MP); popText(f.x, GROUND - f.y - 150, '-' + ML_CHAIN_MP + ' MP', '125,235,255'); } f.mlMoveAt = game.frame; } // (a movement move on its own is free; a second one within 50 frames of the last costs a little MP)
@@ -27046,6 +27049,7 @@ function mlZig(f, o, mf, mv) {
   if (vert && k >= V && k < n) { const Tq = j => T(j), u = j => clamp((mf - Tq(j - 1)) / Math.max(1, Tq(j) - Tq(j - 1)), 0, 1);
     if (k > V) x = o.x - dr * 0 + (o.x > f.x ? -6 : 6); f.y = k === V ? 60 * u(V) : k === V + 1 ? 60 + 130 * u(V + 1) : 190 * (1 - u(V + 2)); f.vy = 0; mv.mlRise = true; if (k > V) dr = z.d0; }
   else if (vert && k >= n) f.y = 0;
+  if (o.state === 'blockstun' && k > 0 && k < n) o.sideT = game.frame; // (guarded once = guarded to the end with either direction held, like his Lv3: Lv2's passes come 12 frames apart, just past the 10 frames of grace after a side swap, so a held guard was opened by the second pass: 258 instead of 44, 1.8.5)
   if (mf === 2) f.mlRing = { x: f.x, y: f.y, t: game.frame };
   if (mf % 3 === 0 && mf > 2 && k < n) { f.mlChain = f.mlChain || []; f.mlChain.push({ x: f.x, y: f.y, face: f.facing, pose: f.pose ? { ...f.pose } : null, t: game.frame, k }); if (f.mlChain.length > 12) f.mlChain.shift(); }
   if (k < n && mf === T(n - 1)) { f.mlImpact = { x: o.x, y: Math.max(0, o.y) + 70, t: game.frame, big: n >= 12 }; game.freeze = Math.max(game.freeze || 0, n >= 12 ? 20 : 14); sfx(n >= 12 ? 'super' : 'hitH'); }
@@ -27105,7 +27109,11 @@ WIN.miles = {
     return r; }; }
 
 /* ---- Vertical Liner's heel drop: the box is not cut back to the drawn foot (a guard that was pushed back by the rising kick is still reached) ---- */
-BODY_FIT.skip = new RegExp(BODY_FIT.skip.source + '|^Vertical Liner$');
+BODY_FIT.skip = new RegExp(BODY_FIT.skip.source + '|^(Vertical|Rising) Liner$');
+/* ...and its rising kick goes by its own name and height (上段（胴）, guarded standing or crouching): the move's name made it an overhead that beat a crouching guard on frame 8 (1.8.5) */
+(HEIGHTS.miles = HEIGHTS.miles || {})['Rising Liner'] = 'mid'; OVH_EXEMPT.add('Rising Liner');
+{ const base = checkHits; checkHits = function (a) { const mv = a && a.key === 'miles' && a.state === 'attack' && a.move, up = mv && mv.mlPlan && mv.mlPlan.D0 != null && a.mf < mv.mlPlan.D0 && mv.label === 'Vertical Liner';
+    if (!up) return base.apply(this, arguments); mv.label = 'Rising Liner'; try { return base.apply(this, arguments); } finally { if (mv.label === 'Rising Liner') mv.label = 'Vertical Liner'; } }; }
 
 /* the opponent has his back to Miles: he faces away from where Miles stands */
 function mlBackOK(f, o) { const dir = Math.sign(f.x - o.x); return !!dir && o.facing === -dir && o.state !== 'ko' && o.y <= 60 && Math.abs(o.x - f.x) < 330; }
@@ -30766,7 +30774,7 @@ function cd2Spent(f) { const c = f && f.move && f.move.cd2; return !!(CD2_ON && 
     const AAL = ['Rising Heel', 'Vertical Liner'], tg = (h.h === 'ovh' ? `<span class="tg ovh">${ja ? '中段' : 'Mid'}</span>` : '') + (AAL.includes(r.nm) ? `<span class="tg aa">${ja ? '対空' : 'Anti-air'}</span>` : '') + (mvOnly ? `<span class="tg inv">${ja ? '無敵' : 'Invincible'}</span>` : '');
     const X = { 'Charge Dash': ja ? '340px固定で相手をすり抜ける。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。硬直40F。' : 'Fixed 340 px, runs through them. Armor break: it goes straight through armor (except the Guard Dash). 40F recovery.',
       'Straight Line': ja ? '対アーマー：アーマーごと当たる（ガードダッシュには効かない）。硬直40F。' : 'Armor break: it goes straight through armor (except the Guard Dash). 40F recovery.',
-      'Vertical Liner': ja ? '真上に240px蹴り上げ（打ち上げ・対空：空中攻撃と中段にアーマー）、その場でかかとを落とす（中段・バウンド）。' : 'Straight up 240 px on a rising kick (launcher, anti-air: armor against jump attacks and mids from above), then the heel drops in the same place (mid, bounces).',
+      'Vertical Liner': ja ? '真上に240px蹴り上げ（上段（胴）でよろけ・対空：空中攻撃と中段にアーマー）、当たるかガードされると相手の上へかかとを落とす（中段・バウンド）。空振りならその場に落ちる。' : 'Straight up 240 px on a rising kick (body blow, staggers; anti-air: armor against jump attacks and mids from above). If it hits or is guarded, the heel comes down on them (mid, bounces); on a miss he lands where he stood.',
       'Heel Counter': ja ? 'かかと受け：4F目から構え、戻り8F。構え中に攻撃を受けると反撃の3連蹴り（ダウン）。他のキャラの← ← + Uと同じ役目（マイルの← ← + Uは壁蹴りダッシュなので、↓を押しながら← ← + U）。' : 'A parry (ready on the 4th frame, 8F to recover). If hit while it is up he answers with a 3-kick counter (knockdown). It is what ← ← + U is for the others; Miles\'s ← ← + U is the Wall Kick Dash, so it is ↓ held + ← ← + U.',
       'Back Heel Strike': ja ? '背面専用：相手が自分に背を向けているときだけ出る（発生4F・ダウン）。→ → + U（瞬身）で背後に回った直後が狙い目。相手がこちらを向いているときは、同じ入力が↓ + K（スライド足払い）になる。ガードは可能。' : 'Back attack: only comes out when the opponent is looking AWAY from him (4F start-up, knockdown) — aim for right after a → → + U Flicker Step puts you behind them. If they face him, the same keys are just ↓ + K (Slide Sweep). Guardable.',
       'Rising Heel': ja ? '対空：空中攻撃と中段にアーマー。打ち上げ。' : 'Anti-air: armor against jump attacks and mids from above. Launches.',
@@ -30858,6 +30866,9 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     notes: [
       { g: 'きみのキャラはどう変わった？', who: [
         ['staff', '調整', '空中の ← ← + K のあとにJを押すと、ゲームが止まることがあったのを修正。'],
+        ['miles', '強', '垂直の直線（← ← + I）は、かかとが相手の上へしっかり落ちる。当たればそのままUターン技へ！'],
+        ['miles', '強', 'ジャンプ攻撃を早めに出しても、降りぎわに当たるように。'],
+        ['miles', '調整', 'Lv2超必殺技と垂直の直線の1発目を、ちゃんとガードできるように。'],
         ['salary', '弱', '悪魔の ↓ + I は、コンボの途中だと威力が半分に。2回当てるだけで大ダメージ、はもうなし。'],
       ] },
       { g: '遊びやすく', items: ['画面の描画が全体に軽くなった。超必殺技のあいだも動きが重くなりにくい。', '動きが重いときは、画面を自動で少し軽くして速さを守る。'] },
@@ -33472,6 +33483,7 @@ function otArmored(a) { const m = a && a.state === 'attack' && a.move; if (!m ||
   const r = base.apply(this, arguments);
   if (OT_ON && r === 'armor' && a && a.key === 'mirai' && a.y > 0) d.mrArm = a.serial + '/' + d.serial;
   return r; }; }
+const ML_AIR_OUT = 8;
 const ML_SU = su => Math.max(5, Math.round(su / 2));
 if (typeof MBS === 'object') for (const S of Object.values(MBS)) { const su = ML_SU(S.su); S.sc *= su / S.su; S.su = su; }
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
@@ -33482,6 +33494,7 @@ if (typeof MBS === 'object') for (const S of Object.values(MBS)) { const su = ML
   const fromPre = Math.min(f.pre || 0, cut); f.pre -= fromPre; cut -= fromPre; if (m.preTotal != null) m.preTotal = f.pre;
   cut = Math.min(cut, Math.max(0, m.startup - 3));
   if (cut > 0) { m.startup -= cut; if (m.hitFrom != null) m.hitFrom = Math.max(1, m.hitFrom - cut); if (m.kHits) m.kHits = m.kHits.map(h => ({ ...h, su: Math.max(2, h.su - cut) })); }
+  if (f.y > 0 && m.normal && !m.kAirTech && !m.grab && (m.active || 0) > 0) { m.active += ML_AIR_OUT; if (m.kHits) m.kHits = m.kHits.map((h, i, H) => i === H.length - 1 && h.act != null ? { ...h, act: h.act + ML_AIR_OUT } : h); } // (a jump kick stays out until he comes down to them, as everyone else's does: the halved start-up ended it above their head, 1.8.5)
   if (typeof flFd === 'function') flFd(f, m);
   return r; }; }
 
@@ -33648,9 +33661,9 @@ const MOVE_DMG = {
   salary: {"U":[24,1,1,3,5,0],"J":[35,2,1,5,6,0],"I":[53,2,2,6,8,0],"K":[61,3,2,7,10,0],"dU":[21,1,1,3,5,0],"dJ":[33,2,1,4,5,0],"dI":[78,3,3,9,12,0],"dK":[64,3,3,8,10,0],"air:ffI":[63,7,4,8,10,0],"air:bbK":[74,7,4,8,10,0],"bfU":[28,3,3,4,5,1],"bfI":[43,4,4,5,7,1],"ffU":[59,6,4,8,10,0],"ffI":[83,8,5,10,12,0],"ffJ":[75,8,4,9,12,0],"ffK":[79,8,5,10,12,0],"bfK":[83,8,5,10,12,0],"bbO":[280,48,14,23,33,0],"ffO":[391,76,19,30,42,0],"dO":[53,6,4,7,9,0],"G":[120,-1,40,17,0,0],"angel:U":[25,1,1,4,5,0],"angel:J":[35,2,1,5,6,0],"angel:I":[60,3,3,8,10,0],"angel:K":[64,3,3,9,11,0],"angel:dU":[21,1,1,3,5,0],"angel:dJ":[33,2,1,5,6,0],"angel:dI":[85,4,3,11,14,0],"angel:dK":[66,3,3,10,12,0],"angel:air:ffI":[94,8,5,10,13,0],"angel:air:bbK":[94,8,5,10,13,0],"angel:ffU":[60,7,4,9,11,0],"angel:ffI":[91,11,5,12,16,0],"angel:ffJ":[82,9,5,11,14,0],"angel:ffK":[102,10,5,12,15,0],"angel:bfK":[93,10,5,12,15,0],"devil:U":[51,2,1,6,7,0],"devil:J":[67,3,1,8,10,0],"devil:I":[107,4,3,12,15,0],"devil:K":[118,5,3,13,16,0],"devil:dU":[43,2,1,5,6,0],"devil:dJ":[63,3,1,7,9,0],"devil:dI":[148,5,3,15,19,0],"devil:dK":[122,5,3,13,17,0],"devil:air:ffI":[117,10,5,12,15,0],"devil:air:bbK":[118,10,5,12,15,0],"devil:ffU":[99,10,5,11,14,0],"devil:ffI":[132,12,6,14,18,0],"devil:ffJ":[128,11,6,13,16,0],"devil:ffK":[138,11,6,13,17,0],"devil:bbJ":[2,-1,40,4,0,0],"devil:bfK":[143,12,6,14,18,0],"U,U,U,U,K":[123,7,5,17,32,0],"U,K":[88,4,3,12,17,0],"J,J,K":[113,6,4,16,23,0]},
   alchemist: {"U":[23,1,1,3,5,0],"J":[28,1,1,4,5,0],"K":[40,2,2,5,6,0],"dK":[64,3,2,7,9,0],"dJ":[34,2,1,4,5,0],"dU":[43,2,1,5,7,0],"dI":[58,2,2,7,9,0],"I":[45,2,2,6,7,0],"G":[120,-1,40,5,0,0],"ffI":[69,6,1,8,11,0],"bbU":[65,7,6,4,6,0],"ffJ":[90,-1,40,12,0,0],"bbI":[71,10,5,6,8,0],"U,U,U":[114,5,4,14,20,0],"U,U,J":[85,5,3,10,15,0],"U,U,K":[101,5,4,11,16,0],"U,U,I":[95,5,3,12,17,0],"U,U,dI":[110,5,4,13,19,0],"U,J,U":[118,5,4,15,20,0],"air:ffI":[85,14,7,11,14,1],"bbJ":[75,-1,0,6,0,0],"air:ffU":[33,9,5,6,9,0],"air:ffJ":[60,7,5,5,6,0],"air:ffK":[46,16,7,8,14,0],"air:bbI":[81,9,5,6,7,0],"air:bbJ":[50,7,5,5,6,0]},
   kagu: {"U":[18,2,1,2,7,0],"J":[22,2,1,4,7,0],"I":[38,3,5,6,9,0],"K":[44,3,6,6,11,0],"dU":[15,2,1,2,7,0],"dJ":[21,2,1,3,7,0],"dI":[69,3,4,8,10,0],"dK":[49,3,6,6,11,0],"air:U":[22,2,1,2,7,0],"air:J":[22,2,1,2,7,0],"air:I":[40,3,5,3,9,0],"air:K":[42,3,5,3,9,0],"air:ffI":[67,10,10,11,16,0],"air:bbK":[38,9,13,5,17,0],"bfU":[51,6,8,6,11,1],"ffU":[106,9,8,12,15,0],"ffI":[69,10,11,10,17,0],"ffJ":[88,8,9,12,14,0],"ffK":[118,10,12,11,17,0],"bbI":[77,9,13,11,18,0],"bbK":[93,10,10,15,16,0],"bbO":[280,55,16,15,39,0],"air:bbO":[280,48,15,17,39,0],"ffO":[385,80,20,32,45,0],"air:ffO":[385,80,20,32,45,0],"dO":[66,7,4,8,11,0],"G":[120,-1,40,21,0,0],"J,K":[92,5,3,11,18,0],"I,I":[104,6,7,12,20,0]},
-  mirai: {"U":[19,2,0,2,4,0],"J":[24,2,0,4,4,0],"I":[41,2,2,5,6,0],"K":[45,3,3,6,9,0],"dU":[17,2,0,2,4,0],"dJ":[22,2,0,2,4,0],"dI":[64,2,2,8,10,0],"dK":[28,3,3,4,7,0],"air:U":[25,2,0,2,4,0],"air:J":[25,2,0,2,4,0],"air:I":[44,3,3,3,6,0],"air:K":[48,2,2,4,6,0],"air:ffI":[118,-1,40,11,0,0],"air:bbK":[79,10,7,10,13,0],"air:ffU":[70,6,2,7,9,0],"air:ffJ":[34,5,3,6,8,0],"air:ffK":[57,10,4,6,14,0],"air:bbI":[108,9,6,9,12,1],"air:bbJ":[29,3,2,3,4,0],"air:bfU":[48,4,2,5,6,1],"bfU":[48,4,2,5,6,1],"ffU":[70,6,2,7,9,0],"ffI":[61,11,7,12,13,0],"ffJ":[92,9,4,9,10,0],"ffK":[105,9,5,9,12,0],"bbI":[108,9,6,9,12,1],"bbJ":[28,2,3,2,4,1],"bbK":[79,10,7,10,13,0],"bbO":[280,50,8,22,27,0],"air:bbO":[280,50,5,28,15,0],"ffO":[430,76,9,27,30,0],"air:ffO":[375,76,9,26,24,0],"dO":[72,8,3,8,11,0],"G":[120,-1,40,21,0,0],"J,K":[96,4,1,10,12,0],"U,U,U":[71,7,2,8,14,0]},
+  mirai: {"U":[19,2,0,2,4,0],"J":[24,2,0,4,4,0],"I":[41,2,2,5,6,0],"K":[45,3,3,6,9,0],"dU":[17,2,0,2,4,0],"dJ":[22,2,0,2,4,0],"dI":[64,2,2,8,10,0],"dK":[14,3,3,2,7,0],"air:U":[25,2,0,2,4,0],"air:J":[25,2,0,2,4,0],"air:I":[44,3,3,3,6,0],"air:K":[48,2,2,4,6,0],"air:ffI":[118,-1,40,11,0,0],"air:bbK":[79,10,7,10,13,0],"air:ffU":[70,6,2,7,9,0],"air:ffJ":[34,5,3,6,8,0],"air:ffK":[57,10,4,6,14,0],"air:bbI":[108,9,6,9,12,1],"air:bbJ":[29,3,2,3,4,0],"air:bfU":[48,4,2,5,6,1],"bfU":[48,4,2,5,6,1],"ffU":[70,6,2,7,9,0],"ffI":[61,11,7,12,13,0],"ffJ":[92,9,4,9,10,0],"ffK":[105,9,5,9,12,0],"bbI":[108,9,6,9,12,1],"bbJ":[28,2,3,2,4,1],"bbK":[79,10,7,10,13,0],"bbO":[280,50,8,22,27,0],"air:bbO":[280,50,5,28,15,0],"ffO":[430,76,9,27,30,0],"air:ffO":[375,76,9,26,24,0],"dO":[72,8,3,8,11,0],"G":[120,-1,40,21,0,0],"J,K":[96,4,1,10,12,0],"U,U,U":[71,7,2,8,14,0]},
   tamer: {"U":[17,1,1,3,5,0],"J":[21,1,1,3,5,0],"I":[44,2,2,5,7,0],"K":[50,2,2,6,8,0],"dU":[15,1,0,2,5,0],"dJ":[20,1,1,3,5,0],"dI":[77,3,3,8,11,0],"dK":[56,2,2,7,8,0],"air:U":[22,1,0,2,5,0],"air:J":[22,1,0,2,5,0],"air:I":[40,1,2,4,5,0],"air:K":[43,2,2,4,5,0],"J,K":[93,4,2,10,14,0],"I,I":[110,4,3,12,16,0],"bfU":[62,5,4,6,8,1],"ffU":[121,7,4,8,10,0],"ffI":[66,6,4,7,9,0],"ffJ":[59,5,4,6,8,0],"ffK":[59,5,4,6,8,0],"bbI":[82,9,6,11,13,0],"bbJ":[120,-1,40,8,0,0],"bbK":[79,12,12,15,20,0],"air:ffI":[65,10,7,11,14,0],"air:bbK":[38,9,6,4,13,0],"bbO":[280,46,18,22,48,0],"air:bbO":[280,52,15,25,36,0],"ffO":[313,76,24,18,60,0],"air:ffO":[391,80,23,39,54,0],"dO":[66,7,4,8,11,0]},
-  miles: {"U":[16,1,0,2,5,0],"J":[19,1,1,3,5,0],"I":[33,2,2,5,6,0],"K":[44,2,2,6,7,0],"dU":[14,1,0,2,5,0],"dJ":[18,1,1,3,5,0],"dI":[59,2,2,7,9,0],"dK":[43,2,2,5,7,0],"J,K":[81,3,2,9,13,0],"air:U":[22,1,0,2,5,0],"air:J":[22,1,0,2,5,0],"air:I":[40,1,2,4,5,0],"air:K":[43,2,2,4,5,0],"air:dK":[52,2,2,5,6,0],"air:ffK":[54,5,3,6,8,0],"ffI":[89,7,4,9,11,0],"ffJ":[66,6,4,6,8,0],"ffK":[78,6,4,8,10,0],"bbI":[43,4,3,4,5,0],"bbK":[95,8,4,9,12,0],"bbO":[280,44,11,18,24,0],"air:bbO":[280,47,10,16,21,0],"ffO":[393,65,19,31,45,0],"air:ffO":[351,65,19,31,45,0],"dO":[66,7,4,8,11,0]} };
+  miles: {"U":[16,1,0,2,5,0],"J":[19,1,1,3,5,0],"I":[33,2,2,5,6,0],"K":[44,2,2,6,7,0],"dU":[14,1,0,2,5,0],"dJ":[18,1,1,3,5,0],"dI":[59,2,2,7,9,0],"dK":[43,2,2,5,7,0],"J,K":[81,3,2,9,13,0],"air:U":[22,1,0,2,5,0],"air:J":[22,1,0,2,5,0],"air:I":[40,1,2,4,5,0],"air:K":[43,2,2,4,5,0],"air:dK":[52,2,2,5,6,0],"air:ffK":[54,5,3,6,8,0],"air:bbJ":[41,4,3,4,6,0],"air:bbK":[56,5,3,6,7,0],"ffI":[89,7,4,9,11,0],"ffJ":[66,6,4,6,8,0],"ffK":[78,6,4,8,10,0],"bbI":[82,10,7,12,15,0],"bbK":[95,8,4,9,12,0],"bbO":[280,44,11,18,24,0],"air:bbO":[280,47,10,16,21,0],"ffO":[393,65,19,31,45,0],"air:ffO":[351,65,19,31,45,0],"dO":[66,7,4,8,11,0]} };
 
 </script>
 <script>
