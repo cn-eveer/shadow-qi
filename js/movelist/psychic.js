@@ -77,7 +77,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>波紋と紋章爆発<small>U・波紋：速い上段。近距離で追尾する。I・紋章爆発：近くても遠くても相手の位置に出る、遠距離追尾の爆発。</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
           <tr><td>床の紋<small>近距離で追尾する。相手の足元の床に出る、速い魔法陣。下段。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>重力井戸<small>強キック（上段）。重力の紋を相手の胸の高さに叩きつける。遠距離追尾。カウンターで打ち上げ。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>晶櫂<small>上段（胴）。ヒット+4。足を下ろし、長い杖を真横に漕いで腹へ打ち込む（約260px）。その後は杖の重さによろめく。コンボの途中では従来の水晶の欠片が飛ぶ。アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>晶櫂<small>上段（胴）。ヒット+4。足を下ろし、長い杖を真横に漕いで腹へ打ち込む（約260px）。その後は杖の重さによろめく。コンボの途中では従来の水晶の欠片が飛ぶ。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>落ちる星<span class="tg ovh">中段</span><small>中段。相手の上に巨大な光の拳ができて落下、手前にバウンドさせる。空中コンボ中は魔法陣から燃える星の流星が降り、床に叩きつけてバウンドさせる。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>念動浮上<small>v1.7.22：上段（胴）の技。立ちガード・しゃがみガードのどちらでも防げる。しゃがんでもかわせない。足元に光の輪、そして光の柱で打ち上げる（連続技になる）。UやJと同じ近距離：彼女の前60〜260pxを柱が満たす。前に動かない。先に重力の引き寄せ（←←+I）で集めてから使う。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>霊気の拳<span class="tg aa">対空</span><span class="tg arm">アーマー</span><small>巨大な光の拳が3回殴り、遠くへ押し出す。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>

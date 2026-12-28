@@ -54,7 +54,7 @@
     can: ['Press ↓ to stop the move partway.', '途中で↓を押すと技を中断できる。'] };
   const OWN = { brawler: { inv: [' Tetsu’s charges are like this only while they start up; shots still hurt him.', 'テツの突進は発生中だけこれ。射撃は当たる。'] },
     mirai: { inv: [' Mirai’s air attacks are like this. Anti-air and armored moves still catch her.', 'ミライの空中攻撃もこれ。対空技とアーマー技は当たる。'] } };
-  const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', 'アーマー破り'], prj: ['Projectile', '飛び道具'] };
+  const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', '対アーマー'], prj: ['Projectile', '飛び道具'] };
   const BRK = { brawler: ['ffJ'], psychic: ['ffU'], kappa: ['ffI'], gunman: ['bbI'], salary: ['ffK', 'angel:ffI', 'devil:ffI'], alchemist: ['bbI'], tamer: ['ffK'], miles: ['ffK', 'bbK'] }; // (js/armor-break.js)
   // shots and thrown things: what the damage run saw as a projectile (6th number of js/move-damage.js), plus those the engine hits with a box of its own; minus Lyra's spells that appear on the spot
   const PRJ = { ninja: ['air:ffU'], psychic: ['bbO', 'air:ffU'], gunman: ['bbO', 'ffO'], alchemist: ['air:ffU'], mirai: ['bbO'] }, NOPRJ = { psychic: ['bbJ', 'bbK', 'ffI', 'ffJ'] };

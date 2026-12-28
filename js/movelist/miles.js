@@ -16,8 +16,8 @@
     else { const g = /^(Straight Line|Charge Dash)$/.test(r.nm) ? '−28' /* (js/armor-break.js) */ : typeof h.g === 'number' ? sgn(h.g) : '—', ht = r.nm === 'Straight Line' ? '+4' : r.nm === 'Charge Dash' ? (ja ? 'ダウン' : 'knockdown') : typeof h.ht === 'number' ? sgn(h.ht) : /launch/.test(h.ht || '') ? (ja ? '打ち上げ' : 'launches') : /bounce/.test(h.ht || '') ? (ja ? 'バウンド' : 'bounces') : /hit:(kd|down)/.test(h.ht || '') ? (ja ? 'ダウン' : 'knockdown') : '—';
       info = ja ? `${hj || ''}。発生${su}F · ガード時${g} · ヒット時${ht}。` : `${hh || ''}. ${su}F · ${g} guarded · ${ht} on hit.`; }
     const AAL = ['Rising Heel', 'Vertical Liner'], tg = (h.h === 'ovh' ? `<span class="tg ovh">${ja ? '中段' : 'Mid'}</span>` : '') + (AAL.includes(r.nm) ? `<span class="tg aa">${ja ? '対空' : 'Anti-air'}</span>` : '') + (mvOnly ? `<span class="tg inv">${ja ? '無敵' : 'Invincible'}</span>` : '');
-    const X = { 'Charge Dash': ja ? '340px固定で相手をすり抜ける。アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。硬直40F。' : 'Fixed 340 px, runs through them. Armor break: it goes straight through armor (except the Guard Dash). 40F recovery.',
-      'Straight Line': ja ? 'アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。硬直40F。' : 'Armor break: it goes straight through armor (except the Guard Dash). 40F recovery.',
+    const X = { 'Charge Dash': ja ? '340px固定で相手をすり抜ける。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。硬直40F。' : 'Fixed 340 px, runs through them. Armor break: it goes straight through armor (except the Guard Dash). 40F recovery.',
+      'Straight Line': ja ? '対アーマー：アーマーごと当たる（ガードダッシュには効かない）。硬直40F。' : 'Armor break: it goes straight through armor (except the Guard Dash). 40F recovery.',
       'Vertical Liner': ja ? '真上に240px蹴り上げ（打ち上げ・対空：空中攻撃と中段にアーマー）、その場でかかとを落とす（中段・バウンド）。' : 'Straight up 240 px on a rising kick (launcher, anti-air: armor against jump attacks and mids from above), then the heel drops in the same place (mid, bounces).',
       'Heel Counter': ja ? 'かかと受け：4F目から構え、戻り8F。構え中に攻撃を受けると反撃の3連蹴り（ダウン）。他のキャラの← ← + Uと同じ役目（マイルの← ← + Uは壁蹴りダッシュなので、↓を押しながら← ← + U）。' : 'A parry (ready on the 4th frame, 8F to recover). If hit while it is up he answers with a 3-kick counter (knockdown). It is what ← ← + U is for the others; Miles\'s ← ← + U is the Wall Kick Dash, so it is ↓ held + ← ← + U.',
       'Back Heel Strike': ja ? '背面専用：相手が自分に背を向けているときだけ出る（発生4F・ダウン）。→ → + U（瞬身）で背後に回った直後が狙い目。相手がこちらを向いているときは、同じ入力が↓ + K（スライド足払い）になる。ガードは可能。' : 'Back attack: only comes out when the opponent is looking AWAY from him (4F start-up, knockdown) — aim for right after a → → + U Flicker Step puts you behind them. If they face him, the same keys are just ↓ + K (Slide Sweep). Guardable.',
@@ -48,7 +48,7 @@
       <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。走る距離は決まっています（一直線360px・切り裂く直線320px・低い疾走300px、瞬身は相手の70px後ろ（300px以内）、チャージダッシュ340px、壁蹴りダッシュは最大240px、空中は約300px）。遠すぎると届きません。 空中でJのすぐ後にもう一度J（J, J）で素早い横ステップ（方向キーの向き、無入力なら相手と反対）。1回のジャンプで最大2回、攻撃判定なし。 空中の必殺技が空振り・ガードされると、そのジャンプでは次を出せず、着地後に15Fの硬直。当たれば別の必殺技へ続けられる（1回のジャンプで攻撃は3つまで、同じ技は1度だけ）。</p>
       ${table(true)}
       <h3>Uターン：走る技が当たったあと U・I・J・K（ガードされても1回）</h3>
-      <p class="note"><b>Uターン。</b> 切り裂く直線・低い疾走・垂直の直線が当たると出せる（アーマー破りの一直線・チャージダッシュはコンボ中だけ）。ボタンは技の途中で押しておけば、戻りが終わった瞬間に出る。ヒット時は2回まで（同じボタンは1回）。ガードされたときは1回だけ。空振りでは出ない。届くのは約320pxまで。</p>
+      <p class="note"><b>Uターン。</b> 切り裂く直線・低い疾走・垂直の直線が当たると出せる（対アーマーの一直線・チャージダッシュはコンボ中だけ）。ボタンは技の途中で押しておけば、戻りが終わった瞬間に出る。ヒット時は2回まで（同じボタンは1回）。ガードされたときは1回だけ。空振りでは出ない。届くのは約320pxまで。</p>
       <div class="scroll"><table><tbody><tr><td>弾き返り膝<small>上段（胴）。膝から跳ね返って戻る。相手が浮く。発生6F · ガード時−16 · 打ち上げ。</small></td><td class="keys"><kbd>U</kbd></td></tr><tr><td>折り返しかかと<small>中段。宙返りしてかかとを落とす。相手がバウンドする。発生6F · ガード時−16 · バウンド。しゃがみガードを崩す。</small></td><td class="keys"><kbd>I</kbd></td></tr><tr><td>滑り返し<small>下段。滑って戻り足元を払う。相手が小さく浮く。発生6F · ガード時−16 · 打ち上げ。立ちガードを崩す。</small></td><td class="keys"><kbd>J</kbd></td></tr><tr><td>往復ラップ<small>上段。もう一度駆け抜けて反対側へ。相手がバウンドする。発生6F · ガード時−16 · バウンド。</small></td><td class="keys"><kbd>K</kbd></td></tr></tbody></table></div>
     </article>`);
 })();

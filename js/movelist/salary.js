@@ -146,7 +146,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ペーパーカットダッシュ<span class="tg arm">アーマー</span><small>上段。10F想定（近くで10F、300pxで25Fで当たる）・ガード−6・ダウン。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>カバン叩き<small>中段（頭上から）。近くで16F（遠いと17F）・ガード−13・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>濡れた床スライド<small>下段。12F（遠くからは最大25F）・ガード−13・バウンド。看板を置いて、そのまま足から滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ラッシュアワーキック<small>上段（胴）。ダウン。「遅刻だ！」と飛び蹴り。離れていると走ってから出る。アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ラッシュアワーキック<small>上段（胴）。ダウン。「遅刻だ！」と飛び蹴り。離れていると走ってから出る。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>お辞儀受け<small>返し技。8フレーム目から受付10フレーム。その間に攻撃を受けると、謝罪アッパーで打ち上げる。投げとガードダッシュには負ける。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>反論ダッシュ<small>返し技。8フレーム目から受付15フレーム、約110px前へ踏み込む。その間に受けた攻撃に即座に反撃、ガード不能、52ダメージ、ヒット+12。何も受けなければ全体37F。天使形態では「光輪ダッシュ」（同じ）。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる（投げとガードダッシュには負ける）。成功するとMP+30。近い打撃には反撃、遠くからの武器は弾いてよろけさせ、飛び道具は撃った相手へ返り、その場に出る魔法は砕ける。</small></td><td class="cmd">← ← + J</td></tr>
           <tr class="super"><td>天使憑依<small>肩の小さな天使が舞い上がり、背後で大きくなって彼に入り込む（即時・ゲージ不要：呼んだ直後から動ける）。10秒間：技を当てるたび体力が回復（ヒット+18、ガードされても+6）、ガードゲージが素早く回復し、ガードで減る量は半分、最後に受けた攻撃のダメージは取り戻せる（少しして戻ってくる。次に被弾すると、残りは最新の一撃の分に置き換わる）。受けるダメージが15%減る（与えるダメージも10%減）。技は「天使憑依中の技」の表のものに入れ替わる。← ← + Kで悪魔に交代。</small></td><td class="cmd">← ← + I</td></tr>
@@ -172,7 +172,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>昇る光輪<small>上段（頭）。23F・ガード−10・ヒット：打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>翼払い<small>下段。21F・ガード−4・ヒット+5。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>天使の突き<small>上段（頭）。近くで14F・ガード0・ヒット：ダウン。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>天使の拳<small>上段（胴）。ダウン。アーマー破り：アーマーを貫く（ガードダッシュは除く）。発生7F・硬直40F・ガード−28。コンボ中は打ち上げ。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>天使の拳<small>上段（胴）。ダウン。対アーマー：アーマーを貫く（ガードダッシュは除く）。発生7F・硬直40F・ガード−28。コンボ中は打ち上げ。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>天使の滑空<small>下段。近くで17F・ガード−8・ヒット：バウンド。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>昇天<span class="tg arm">アーマー</span><span class="tg aa">対空</span><small>上段（胴）。近くで19F・ガード−12・ヒット：打ち上げ。1F目からアーマー（1発）。飛び込みにも勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>祝福<small>攻撃ではない。祈っている間、体力が戻る。攻撃を受けると中断。</small></td><td class="cmd">← ← + U</td></tr>
@@ -195,7 +195,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>地獄アッパー<small>上段（頭）。17F・ガード−20・ヒット：打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>しっぽ払い<small>下段。16F・ガード−14・ヒット+6。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>悪魔の飛びかかり<span class="tg arm">アーマー</span><small>上段（胴）。近くで14F・ガード−8・ヒット：ダウン。1F目からアーマー（1発）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>爪の切り裂き<small>上段（胴）。ダウン。アーマー破り：アーマーを貫く（ガードダッシュは除く）。発生7F・硬直40F・ガード−28。コンボ中はバウンド。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>爪の切り裂き<small>上段（胴）。ダウン。対アーマー：アーマーを貫く（ガードダッシュは除く）。発生7F・硬直40F・ガード−28。コンボ中はバウンド。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>地を這う爪<small>下段。近くで12F・ガード−18・ヒット：打ち上げ。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>業火の噴出<span class="tg aa">対空</span><small>上段（胴）。19F・ガード−24・ヒット：打ち上げ。飛び込みに勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>手招き<small>返し技。手招きしている間に殴ると、爪でお返し。</small></td><td class="cmd">← ← + U</td></tr>

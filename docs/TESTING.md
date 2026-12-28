@@ -14,7 +14,7 @@ A change is **ready** only when every applicable item below is measured and pass
 | Advantage / hit frame per move (whiff / guard / hit at 4 gaps) | `node tools/qa/run.js <root> tools/qa/advantage.js` (set `window.__KEYS=['miles']` first to limit it) and diff against the same run on `main` |
 | Guard meter rules | `node tools/qa/run.js <root> tools/qa/guard-meter.js` |
 | Supers, power-up and meter cost gating | `node tools/qa/supers-meter.js`-style snippet (`tools/qa/supers-meter.js`, edit the character key) |
-| What the CPU knows (after changing moves or samples) | `tools/qa/cpu-moves.js` → `CPU_MV` in `js/cpu-smart.js` (also `salary:angel` / `salary:devil`), `tools/qa/cpu-routes.js` → `CPU_OK` in `js/cpu-combos.js`; one fighter per process with `window.KS` |
+| What the CPU knows (after changing moves or samples) | `tools/qa/cpu-moves.js` → `CPU_MV` in `js/cpu-smart.js` (also `salary:angel` / `salary:devil`), `tools/qa/cpu-routes.js` → `CPU_OK` in `js/cpu-combos.js`; `tools/qa/cpu-air.js` → `CPU_AIR` and `tools/qa/cpu-juggles.js` → `CPU_JUG` in `js/cpu-full.js`; one fighter per process with `window.KS` |
 | Near-duplicate samples | `node tools/qa/run.js <root> tools/qa/sample-overlap.js` |
 | Damage columns of the move list | `bash tools/qa/move-damage.sh` |
 | Phone layout rectangles | `node tools/qa/phone-layout.js` |

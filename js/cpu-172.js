@@ -84,7 +84,7 @@ function tanakaRouteBonus(f, r) {
 const TA_TECH = {
   normal: [[{ btn: 'lp', ff: true }, 140, 330, 2], [{ btn: 'hp', ff: true }, 150, 330, 3], [{ btn: 'lk', ff: true }, 120, 300, 2.5], [{ btn: 'hk', ff: true }, 150, 330, 0.7], [{ btn: 'hk', bf: true }, 120, 300, 2.5],
     [{ btn: 'lp', bf: true }, 150, 420, 1.5], [{ btn: 'hp', bf: true }, 150, 420, 1.5]],
-  angel: [[{ btn: 'lp', ff: true }, 110, 300, 2], [{ btn: 'hp', ff: true }, 110, 210, 0.8], [{ btn: 'lk', ff: true }, 150, 380, 2], [{ btn: 'hk', ff: true }, 90, 250, 3], [{ btn: 'lk', bb: true }, 170, 420, 1.5]],
+  angel: [[{ btn: 'lp', ff: true }, 110, 300, 2], [{ btn: 'hp', ff: true }, 110, 210, 0.8], [{ btn: 'lk', ff: true }, 150, 380, 2], [{ btn: 'hk', ff: true }, 90, 250, 3]],
   devil: [[{ btn: 'lp', ff: true }, 90, 270, 3], [{ btn: 'hp', ff: true }, 120, 290, 0.8], [{ btn: 'lk', ff: true }, 120, 350, 2], [{ btn: 'hk', ff: true }, 60, 180, 3]],
 };
 const taPick = (list, dist) => { const ok = list.filter(t => dist >= t[1] && dist <= t[2]); if (!ok.length) return null; let tot = 0; for (const t of ok) tot += t[3]; let x = Math.random() * tot; for (const t of ok) if ((x -= t[3]) <= 0) return { ...t[0] }; return { ...ok[0][0] }; };

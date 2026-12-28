@@ -1359,7 +1359,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card brawler" data-tab="brawler" data-lang="ja" hidden>
       <h2>テツ<span>気の拳士</span></h2>
       <p class="blurb">八極拳の気功使い。震脚で踏み込んで打つ。ガードされても有利な通常技、無敵の突進（気功ドライブ掌・鉄山靠・旋風ラリアット）、遠くからの気弾、飛び込みには昇拳。</p>
-      <p class="note"><b>24F上限（v1.7.16）。</b>鉄の技は発生・持続・硬直のどれも24Fを超えない（アーマー破りの鉄額だけは硬直40F）。突進技（流星拳・気功ドライブ掌・気の掬い・ショルダーチャージ・旋風）は24F目までに当たらなければ手前で止まって硬直に入る：流星拳と旋風は約100〜150px、ショルダーと掬いは約200pxまで。</p>
+      <p class="note"><b>24F上限（v1.7.16）。</b>鉄の技は発生・持続・硬直のどれも24Fを超えない（対アーマーの鉄額だけは硬直40F）。突進技（流星拳・気功ドライブ掌・気の掬い・ショルダーチャージ・旋風）は24F目までに当たらなければ手前で止まって硬直に入る：流星拳と旋風は約100〜150px、ショルダーと掬いは約200pxまで。</p>
       <p class="note"><b>耐える突進。</b>気功ドライブ掌と鉄山靠は発生中だけ打撃に無敵。その後と、飛び道具・射撃に対しては1発だけ耐えるアーマー（2発目で止まる）。ガードダッシュと、パワーアップ中のすべての攻撃はアーマー。投げと超必殺技は当たる。対象の技は出すだけでガードゲージを20使う。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
@@ -1385,7 +1385,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>気弾<small>上段。近くで15F（300px離れると38F）・飛距離403px・ガード−5（遠くからは+4）・ヒット+4（遠くからは+20）。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>流星拳<span class="tg ovh">中段</span><small>中段・2ヒット。近くで19F（300px離れると32F）・ガード−12・ヒット+3。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>気功ドライブ掌<span class="tg inv">無敵</span><span class="tg can">キャンセル可</span><small>上段。振り下ろす手刀。17F・ガード−19・ヒット+14。 発生中は打撃に無敵、その後はアーマー（1発。射撃には常にアーマー）。キャンセル：当たる前も、ヒット／ガード後も、いつでも↓（ヒットストップ中の一瞬の入力も有効）。すぐ動けて、残りのフレーム分だけ自動でガードする。アーマーは本来続くはずだった分だけ続く。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>鉄額<small>上段（胴）。ヒット+4。両拳を後ろへ振り、深く踏み込んで腹に頭突き。その後は片膝をつく。コンボの途中では従来の気の掬い（下段）が出る。アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>鉄額<small>上段（胴）。ヒット+4。両拳を後ろへ振り、深く踏み込んで腹に頭突き。その後は片膝をつく。コンボの途中では従来の気の掬い（下段）が出る。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>鉄山靠<span class="tg inv">無敵</span><span class="tg can">キャンセル可</span><small>上段・2ヒット。近くで17F（200px離れると22F・300px離れると29F）・ガード−19・ヒット：ダウン。 発生中は打撃に無敵、その後はアーマー（1発。射撃には常にアーマー）。 ↓キャンセル：2フレ目以降（当てる前も、当てた・ガードされた後も）に↓を押すと技が止まり、残りの持続・硬直は飛ばして、すぐ動ける。残りのフレーム数（最大60）のあいだ自動でガードする。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>押し受け<small>当て身。8F目から受付15F。取るとガード不能の3連撃（気掌返し・肘返し・投げ返し）でダウン。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる（投げとガードダッシュには負ける）。成功するとMP+30。近い打撃には反撃、遠くからの武器は弾いてよろけさせ、飛び道具は撃った相手へ返り、その場に出る魔法は砕ける。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>気功波<small>中段。近くで16F（300px離れると54F）・飛距離350px・ガード−5（遠くからは+4）・ヒット：気絶。 大きく遅い一発。</small></td><td class="cmd">← ← + I</td></tr>
@@ -1636,7 +1636,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>波紋と紋章爆発<small>U・波紋：速い上段。近距離で追尾する。I・紋章爆発：近くても遠くても相手の位置に出る、遠距離追尾の爆発。</small></td><td class="keys"><kbd>U</kbd> <kbd>I</kbd></td></tr>
           <tr><td>床の紋<small>近距離で追尾する。相手の足元の床に出る、速い魔法陣。下段。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>重力井戸<small>強キック（上段）。重力の紋を相手の胸の高さに叩きつける。遠距離追尾。カウンターで打ち上げ。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>晶櫂<small>上段（胴）。ヒット+4。足を下ろし、長い杖を真横に漕いで腹へ打ち込む（約260px）。その後は杖の重さによろめく。コンボの途中では従来の水晶の欠片が飛ぶ。アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>晶櫂<small>上段（胴）。ヒット+4。足を下ろし、長い杖を真横に漕いで腹へ打ち込む（約260px）。その後は杖の重さによろめく。コンボの途中では従来の水晶の欠片が飛ぶ。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>落ちる星<span class="tg ovh">中段</span><small>中段。相手の上に巨大な光の拳ができて落下、手前にバウンドさせる。空中コンボ中は魔法陣から燃える星の流星が降り、床に叩きつけてバウンドさせる。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>念動浮上<small>v1.7.22：上段（胴）の技。立ちガード・しゃがみガードのどちらでも防げる。しゃがんでもかわせない。足元に光の輪、そして光の柱で打ち上げる（連続技になる）。UやJと同じ近距離：彼女の前60〜260pxを柱が満たす。前に動かない。先に重力の引き寄せ（←←+I）で集めてから使う。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>霊気の拳<span class="tg aa">対空</span><span class="tg arm">アーマー</span><small>巨大な光の拳が3回殴り、遠くへ押し出す。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">→ → + K</td></tr>
@@ -1890,7 +1890,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>皿投げ<small>上段。近くで15F（300px離れると34F）・ガード−5（遠くからは+4）・ヒット+4（遠くからは+21）。頭の皿が回転しながら飛んで戻ってくる（戻るまでは皿なし）。ヒットは1回。遠くから当たるとこちらが有利なのでUが続く。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>水玉<small>中段。投げるまで22F。放物線を描く水泡が約50フレーム後に弾け、相手を濡らして目を回す（ヒット時56Fの気絶）。着弾はカッパが動けるようになったずっと後なのでガード硬直差はなし：罠として使う。</small></td><td class="cmd">← → + I</td></tr>
           <tr><td>狂乱の爪<span class="tg arm">アーマー</span><small>上段。19F・ガード−12・ヒット+3。アーマー付きで画面を駆け抜け、荒々しいX字の爪で叩き伏せる（1ヒット）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>甲門<small>上段（胴）。ダウン。背中を向けて跳び込み、肩越しに見ながら甲羅をぶつける。その後は皿を押さえて尻もち。コンボの途中では従来の水鉄砲が出る。アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>甲門<small>上段（胴）。ダウン。背中を向けて跳び込み、肩越しに見ながら甲羅をぶつける。その後は皿を押さえて尻もち。コンボの途中では従来の水鉄砲が出る。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>腹ばいスライド<small>下段。18F・ガード−8・ヒット+4。平たく伏せて床を滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>飛びかかり<span class="tg ovh">中段</span><span class="tg arm">アーマー</span><small>中段。近くで17F（遠いと28F）・ガード−19・バウンド。野獣のように爪を先に飛びかかる。4フレ目から持続の終わりまでアーマー（1発耐える。中段で唯一アーマーがある技）。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>甲羅受け流し<small>8フレ目から受付14フレの受け流し：甲羅に丸まる。正面の攻撃を受けると甲羅で突き飛ばす（50ダメージ・ダウン）。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる（投げとガードダッシュには負ける）。成功するとMP+30。近い打撃には反撃、遠くからの武器は弾いてよろけさせ、飛び道具は撃った相手へ返り、その場に出る魔法は砕ける。</small></td><td class="cmd">← ← + U</td></tr>
@@ -2021,7 +2021,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ロールショット<span class="tg arm">アーマー</span><small>上段、発生20F、ガード−14、ヒット+4、70。床を低く滑って（上段はほぼ頭上を通る）跳ね起きて撃つ。4フレ目から持続の終わりまでアーマー（1発耐える。ガードゲージを使う）。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>ジャンプショット<span class="tg inv">無敵</span><small>上段、発生21F、ガード−18、ヒット+2、76。高く（230）前へ跳んで頂点から真下に撃ち込む。空中にいる間は無敵（対空技には当たる）。空中にいる間にボタンを押すと、そのまま空中攻撃・空中技へつながる。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ダイナマイト<span class="tg ovh">中段</span><small>中段、発生17F、65、打ち上げ。火のついた棒を投げる。落ちた場所で爆発して相手を宙に吹き飛ばす。爆発は硬直が終わったあとなのでガード不利はない：圧力ではなく置き技。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>双筒<small>上段（胴）。ヒット+6。大きく踏み込み、一直線に構えた二丁で腹に一発。反動でかかとが滑る。コンボの途中では従来の踊れ！が出る。アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>双筒<small>上段（胴）。ヒット+6。大きく踏み込み、一直線に構えた二丁で腹に一発。反動でかかとが滑る。コンボの途中では従来の踊れ！が出る。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>バク転ショット<span class="tg aa">対空</span><span class="tg inv">無敵</span><small>上段、発生20F、ガード−25、ヒット+2、40。後ろへ高く（290）宙返りしながら撃つ。空中にいる間は無敵（ほかの対空技には当たる）。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>決闘<small>4F目から22F間、ホルスターに手を添えて待つ。正面から攻撃されると先に抜く：抜き撃ち！60、打ち上げて追撃へ。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる（投げとガードダッシュには負ける）。成功するとMP+30。近い打撃には反撃、遠くからの武器は弾いてよろけさせ、飛び道具は撃った相手へ返り、その場に出る魔法は砕ける。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>バンクショット<small>上段、発生14F、ガード−21、ヒット+2、57。目の前の床を撃ち、跳ねた弾が相手に当たる。</small></td><td class="cmd">← → + U</td></tr>
@@ -2203,7 +2203,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ペーパーカットダッシュ<span class="tg arm">アーマー</span><small>上段。10F想定（近くで10F、300pxで25Fで当たる）・ガード−6・ダウン。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>カバン叩き<small>中段（頭上から）。近くで16F（遠いと17F）・ガード−13・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>濡れた床スライド<small>下段。12F（遠くからは最大25F）・ガード−13・バウンド。看板を置いて、そのまま足から滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ラッシュアワーキック<small>上段（胴）。ダウン。「遅刻だ！」と飛び蹴り。離れていると走ってから出る。アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ラッシュアワーキック<small>上段（胴）。ダウン。「遅刻だ！」と飛び蹴り。離れていると走ってから出る。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>お辞儀受け<small>返し技。8フレーム目から受付10フレーム。その間に攻撃を受けると、謝罪アッパーで打ち上げる。投げとガードダッシュには負ける。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>反論ダッシュ<small>返し技。8フレーム目から受付15フレーム、約110px前へ踏み込む。その間に受けた攻撃に即座に反撃、ガード不能、52ダメージ、ヒット+12。何も受けなければ全体37F。天使形態では「光輪ダッシュ」（同じ）。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる（投げとガードダッシュには負ける）。成功するとMP+30。近い打撃には反撃、遠くからの武器は弾いてよろけさせ、飛び道具は撃った相手へ返り、その場に出る魔法は砕ける。</small></td><td class="cmd">← ← + J</td></tr>
           <tr class="super"><td>天使憑依<small>肩の小さな天使が舞い上がり、背後で大きくなって彼に入り込む（即時・ゲージ不要：呼んだ直後から動ける）。10秒間：技を当てるたび体力が回復（ヒット+18、ガードされても+6）、ガードゲージが素早く回復し、ガードで減る量は半分、最後に受けた攻撃のダメージは取り戻せる（少しして戻ってくる。次に被弾すると、残りは最新の一撃の分に置き換わる）。受けるダメージが15%減る（与えるダメージも10%減）。技は「天使憑依中の技」の表のものに入れ替わる。← ← + Kで悪魔に交代。</small></td><td class="cmd">← ← + I</td></tr>
@@ -2229,7 +2229,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>昇る光輪<small>上段（頭）。23F・ガード−10・ヒット：打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>翼払い<small>下段。21F・ガード−4・ヒット+5。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>天使の突き<small>上段（頭）。近くで14F・ガード0・ヒット：ダウン。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>天使の拳<small>上段（胴）。ダウン。アーマー破り：アーマーを貫く（ガードダッシュは除く）。発生7F・硬直40F・ガード−28。コンボ中は打ち上げ。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>天使の拳<small>上段（胴）。ダウン。対アーマー：アーマーを貫く（ガードダッシュは除く）。発生7F・硬直40F・ガード−28。コンボ中は打ち上げ。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>天使の滑空<small>下段。近くで17F・ガード−8・ヒット：バウンド。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>昇天<span class="tg arm">アーマー</span><span class="tg aa">対空</span><small>上段（胴）。近くで19F・ガード−12・ヒット：打ち上げ。1F目からアーマー（1発）。飛び込みにも勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>祝福<small>攻撃ではない。祈っている間、体力が戻る。攻撃を受けると中断。</small></td><td class="cmd">← ← + U</td></tr>
@@ -2252,7 +2252,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>地獄アッパー<small>上段（頭）。17F・ガード−20・ヒット：打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>しっぽ払い<small>下段。16F・ガード−14・ヒット+6。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>悪魔の飛びかかり<span class="tg arm">アーマー</span><small>上段（胴）。近くで14F・ガード−8・ヒット：ダウン。1F目からアーマー（1発）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>爪の切り裂き<small>上段（胴）。ダウン。アーマー破り：アーマーを貫く（ガードダッシュは除く）。発生7F・硬直40F・ガード−28。コンボ中はバウンド。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>爪の切り裂き<small>上段（胴）。ダウン。対アーマー：アーマーを貫く（ガードダッシュは除く）。発生7F・硬直40F・ガード−28。コンボ中はバウンド。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>地を這う爪<small>下段。近くで12F・ガード−18・ヒット：打ち上げ。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>業火の噴出<span class="tg aa">対空</span><small>上段（胴）。19F・ガード−24・ヒット：打ち上げ。飛び込みに勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>手招き<small>返し技。手招きしている間に殴ると、爪でお返し。</small></td><td class="cmd">← ← + U</td></tr>
@@ -2389,7 +2389,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td colspan="2"><b>必殺技：それぞれ役割は一つ</b></td></tr>
           <tr><td>指示：石の盾環 <small>用途：飛び道具や攻めをしのぐ。回る石がゴーレムに変わり、3秒間博士の前に立って打撃と弾を止める。下段・投げ・超必殺技は抜ける。歩きとダッシュも止める（ジャンプで越えられる）。攻撃はしない。クールダウンなし。立っている間はゴーレムの攻撃は出せない。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>石人タックル <small>用途：中距離からの速い攻撃。肩から突進（約300px）、打ち上げ、70ダメージ、ガードで−12。空中の相手にはゴーレムメテオ（飛びかかってバウンド）。ゴーレムは一体だけ。クールダウンなし。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>指示：圧潰 <small>用途：中距離で相手の居場所や着地を狙う。ゴーレム（モルタル）がその場で組み上がり、両拳を叩きつける（先に円が出る。34F、ガード−28、ダウン、50ダメージ、ここからゴーレムの追撃は出ない）。落ちる場所は博士の前の決まった位置なので、近くの相手には当たらない。ジャンプか歩きで避けられる。叩いた後、ゴーレムは少しの間壁になる。アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。出が遅く、空振りやガードでは大きなすき。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>指示：圧潰 <small>用途：中距離で相手の居場所や着地を狙う。ゴーレム（モルタル）がその場で組み上がり、両拳を叩きつける（先に円が出る。34F、ガード−28、ダウン、50ダメージ、ここからゴーレムの追撃は出ない）。落ちる場所は博士の前の決まった位置なので、近くの相手には当たらない。ジャンプか歩きで避けられる。叩いた後、ゴーレムは少しの間壁になる。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。出が遅く、空振りやガードでは大きなすき。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>環の受け <small>用途：相手の打撃への切り返し。相手が攻撃を出し始めた瞬間に押す。受付は8Fだけで、受けると石の輪が弾けて打ち上げる（60ダメージ）。空振りは50Fの大きなスキ。輪が落ちている間も使える。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる（投げとガードダッシュには負ける）。成功するとMP+30。近い打撃には反撃、遠くからの武器は弾いてよろけさせ、飛び道具は撃った相手へ返り、その場に出る魔法は砕ける。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>石人の歩み <small>用途：攻めの圧力。ゴーレムが歩いて前進（博士から約320px）。届けば掴んで持ち上げ叩きつける：90ダメージ、ガード不能。叩きつけでバウンドするので、U・I・J・Kで追撃できる（掴んでいる間に押してよい）。ジャンプか下がって避ける。博士は約0.5秒で動ける。ゴーレムに体力はなく、壊れない。待ち時間もなく、次の指示を出すと入れ替わる。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>石人の返し <small>用途：相手の攻撃を止める。ゴーレムが両腕を構えて1.5秒歩く。打撃を受けると殴り返す（90ダメージ、打ち上げ）。下段・胴・頭・空中からの攻撃・アーマー技をすべて受けられる（投げとガードダッシュには負け、飛び道具と魔法にはゴーレムが崩される）。成功するとMP+30。</small></td><td class="cmd">→ → + K</td></tr>
@@ -2398,7 +2398,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>肩砕き <small>その場から突進（約150px）、打ち上げ、60ダメージ、ガード可能。追撃中：床へ叩きつける（バウンド）。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>飛び掴み <small>最後の100pxを飛んで掴む：90ダメージ、ガード不能。しゃがみかジャンプで避ける。追撃中：空中で掴み、博士の前へ投げ落とす（バウンド）。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>地鳴らし <small>足元を踏み鳴らす下段。打ち上げる、50ダメージ。追撃中：床へ踏みつける（バウンド）。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>岩肘突進 <small>用途：博士が自分で近づく。石の肘で踏み込む。ヒットで+4。自分のアーマーはない。アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>岩肘突進 <small>用途：博士が自分で近づく。石の肘で踏み込む。ヒットで+4。自分のアーマーはない。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td colspan="2"><b>連続技（ガードされると締めの後は約16〜18フレーム不利）</b></td></tr>
           <tr><td>U、U → 落月 <small>中段：しゃがみガード不可。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>U</kbd></td></tr>
           <tr><td>U、U → 地走り石 <small>下段：立ちガード不可。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>J</kbd></td></tr>
@@ -2762,7 +2762,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ドン：怒涛の運び<span class="tg arm">アーマー</span><small>上段（胴）。発生23F · ガード時−19。相手を最大300px運ぶ。その間に壁があれば壁やられ（跳ね返ってのけぞる：追撃できる）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>ソラ：旋回急降下<small>中段。発生21F · ガード時−17 · バウンド。崩しの呼び声から始まる。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>ガル：跳ね噛み<small>下段。発生19F · ガード時−17 · 浮かせる（追撃可）。崩しの呼び声から始まる。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ガル：壁際の飛びかかり<small>上段（胴）。ダウン。コンボ中は打ち上げ、壁際では壁で跳ね返す。アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ガル：壁際の飛びかかり<small>上段（胴）。ダウン。コンボ中は打ち上げ、壁際では壁で跳ね返す。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ドン：壁の返し<small>当て身。8F目から受付15F。返しは4ヒット。何も取れなければ全体で37F。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる（投げとガードダッシュには負ける）。成功するとMP+30。近い打撃には反撃、遠くからの武器は弾いてよろけさせ、飛び道具は撃った相手へ返り、その場に出る魔法は砕ける。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>ソラ：天空の爪<span class="tg aa">対空</span><small>上段（頭）：しゃがみでかわせる。2ヒット。発生17F · ガード時−23 · 打ち上げ · 空振り56F。ソラが後ろから舞い上がり、斜め上へ爪を振る。ジャンプ攻撃・中段にアーマー。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>ドン：鼻つかみ<small>投げ（ガード不可。しゃがみかジャンプで避けられる）。発生21F · 届くのは約200px · ダウン。崩しの呼び声から始まる。ドンが鼻で巻き取り、高く持ち上げて投げ飛ばす。</small></td><td class="cmd">← ← + J</td></tr>
@@ -5664,7 +5664,7 @@ class CPU {
       if (this.chainSeq && this.chainSeq.length) { // the next button of its string: only once this hit has connected — guarded, only if the next hit is safe
         if (mv.chain && !f.chainQ) {
           const tok = this.chainSeq[0];
-          if (f.hitConnected && f.lastResult === 'block') { const nx = nextHitBlk(f, mv, tok); if (!nx || nx.gap || (nx.blk < -4 && Math.random() < smart())) this.chainSeq = null; }
+          if (f.hitConnected && f.lastResult === 'block') { const nx = nextHitBlk(f, mv, tok); if (!nx || nx.gap || (nx.blk < -4 && Math.random() < smart() * 0.8)) this.chainSeq = null; }
           else if (!f.hitConnected && f.mf > end) this.chainSeq = null; // (it missed: stop)
           if (this.chainSeq && (f.hitConnected || f.y > 0 || (o.state === 'knock' && f.mf >= end))) { this.chainSeq.shift(); out.btn = tok.replace(/^d/, ''); out.down = tok[0] === 'd'; return out; }
           if (this.chainSeq) return out;
@@ -5676,7 +5676,7 @@ class CPU {
       // Kuro's technique follow-ups (→ → + J: J / U / I, → → + K: J / K, → → + I: I), once the technique has landed
       if (!mv.normal && mv.chain && f.key === 'ninja' && typeof KURO_FOLLOW !== 'undefined' && KURO_FOLLOW[mv.id] && hit && !f.chainQ && this.folFor !== f.serial && f.mf <= end + 8) {
         this.folFor = f.serial;
-        if (Math.random() < cpuP(0.55, 0.85)) { const ks = Object.keys(mv.chain), k = ks.find(b => b[0] === 'h') || ks[Math.random() * ks.length | 0]; out.btn = k; return out; }
+        if (Math.random() < cpuP(0.55, 0.85)) { const ks = Object.keys(mv.chain), k = (Math.random() < 0.4 && ks.find(b => b[0] === 'h')) || ks[Math.random() * ks.length | 0]; out.btn = k; return out; }
       }
       // Kuro, Tetsu, Mei: a normal cancels into a technique (hit or guard) or a super (hit)
       if (isSpec(f) && mv.normal && f.y <= 0 && f.hitConnected && (mv.kCx === 'tech' || mv.kCx === 'super') && this.cxFor !== f.serial && f.mf > mv.startup && f.mf <= end + 4
@@ -26273,7 +26273,7 @@ function tanakaRouteBonus(f, r) {
 const TA_TECH = {
   normal: [[{ btn: 'lp', ff: true }, 140, 330, 2], [{ btn: 'hp', ff: true }, 150, 330, 3], [{ btn: 'lk', ff: true }, 120, 300, 2.5], [{ btn: 'hk', ff: true }, 150, 330, 0.7], [{ btn: 'hk', bf: true }, 120, 300, 2.5],
     [{ btn: 'lp', bf: true }, 150, 420, 1.5], [{ btn: 'hp', bf: true }, 150, 420, 1.5]],
-  angel: [[{ btn: 'lp', ff: true }, 110, 300, 2], [{ btn: 'hp', ff: true }, 110, 210, 0.8], [{ btn: 'lk', ff: true }, 150, 380, 2], [{ btn: 'hk', ff: true }, 90, 250, 3], [{ btn: 'lk', bb: true }, 170, 420, 1.5]],
+  angel: [[{ btn: 'lp', ff: true }, 110, 300, 2], [{ btn: 'hp', ff: true }, 110, 210, 0.8], [{ btn: 'lk', ff: true }, 150, 380, 2], [{ btn: 'hk', ff: true }, 90, 250, 3]],
   devil: [[{ btn: 'lp', ff: true }, 90, 270, 3], [{ btn: 'hp', ff: true }, 120, 290, 0.8], [{ btn: 'lk', ff: true }, 120, 350, 2], [{ btn: 'hk', ff: true }, 60, 180, 3]],
 };
 const taPick = (list, dist) => { const ok = list.filter(t => dist >= t[1] && dist <= t[2]); if (!ok.length) return null; let tot = 0; for (const t of ok) tot += t[3]; let x = Math.random() * tot; for (const t of ok) if ((x -= t[3]) <= 0) return { ...t[0] }; return { ...ok[0][0] }; };
@@ -30745,8 +30745,8 @@ function cd2Spent(f) { const c = f && f.move && f.move.cd2; return !!(CD2_ON && 
     else { const g = /^(Straight Line|Charge Dash)$/.test(r.nm) ? '−28' /* (js/armor-break.js) */ : typeof h.g === 'number' ? sgn(h.g) : '—', ht = r.nm === 'Straight Line' ? '+4' : r.nm === 'Charge Dash' ? (ja ? 'ダウン' : 'knockdown') : typeof h.ht === 'number' ? sgn(h.ht) : /launch/.test(h.ht || '') ? (ja ? '打ち上げ' : 'launches') : /bounce/.test(h.ht || '') ? (ja ? 'バウンド' : 'bounces') : /hit:(kd|down)/.test(h.ht || '') ? (ja ? 'ダウン' : 'knockdown') : '—';
       info = ja ? `${hj || ''}。発生${su}F · ガード時${g} · ヒット時${ht}。` : `${hh || ''}. ${su}F · ${g} guarded · ${ht} on hit.`; }
     const AAL = ['Rising Heel', 'Vertical Liner'], tg = (h.h === 'ovh' ? `<span class="tg ovh">${ja ? '中段' : 'Mid'}</span>` : '') + (AAL.includes(r.nm) ? `<span class="tg aa">${ja ? '対空' : 'Anti-air'}</span>` : '') + (mvOnly ? `<span class="tg inv">${ja ? '無敵' : 'Invincible'}</span>` : '');
-    const X = { 'Charge Dash': ja ? '340px固定で相手をすり抜ける。アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。硬直40F。' : 'Fixed 340 px, runs through them. Armor break: it goes straight through armor (except the Guard Dash). 40F recovery.',
-      'Straight Line': ja ? 'アーマー破り：アーマーごと当たる（ガードダッシュには効かない）。硬直40F。' : 'Armor break: it goes straight through armor (except the Guard Dash). 40F recovery.',
+    const X = { 'Charge Dash': ja ? '340px固定で相手をすり抜ける。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。硬直40F。' : 'Fixed 340 px, runs through them. Armor break: it goes straight through armor (except the Guard Dash). 40F recovery.',
+      'Straight Line': ja ? '対アーマー：アーマーごと当たる（ガードダッシュには効かない）。硬直40F。' : 'Armor break: it goes straight through armor (except the Guard Dash). 40F recovery.',
       'Vertical Liner': ja ? '真上に240px蹴り上げ（打ち上げ・対空：空中攻撃と中段にアーマー）、その場でかかとを落とす（中段・バウンド）。' : 'Straight up 240 px on a rising kick (launcher, anti-air: armor against jump attacks and mids from above), then the heel drops in the same place (mid, bounces).',
       'Heel Counter': ja ? 'かかと受け：4F目から構え、戻り8F。構え中に攻撃を受けると反撃の3連蹴り（ダウン）。他のキャラの← ← + Uと同じ役目（マイルの← ← + Uは壁蹴りダッシュなので、↓を押しながら← ← + U）。' : 'A parry (ready on the 4th frame, 8F to recover). If hit while it is up he answers with a 3-kick counter (knockdown). It is what ← ← + U is for the others; Miles\'s ← ← + U is the Wall Kick Dash, so it is ↓ held + ← ← + U.',
       'Back Heel Strike': ja ? '背面専用：相手が自分に背を向けているときだけ出る（発生4F・ダウン）。→ → + U（瞬身）で背後に回った直後が狙い目。相手がこちらを向いているときは、同じ入力が↓ + K（スライド足払い）になる。ガードは可能。' : 'Back attack: only comes out when the opponent is looking AWAY from him (4F start-up, knockdown) — aim for right after a → → + U Flicker Step puts you behind them. If they face him, the same keys are just ↓ + K (Slide Sweep). Guardable.',
@@ -30777,7 +30777,7 @@ function cd2Spent(f) { const c = f && f.move && f.move.cd2; return !!(CD2_ON && 
       <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。走る距離は決まっています（一直線360px・切り裂く直線320px・低い疾走300px、瞬身は相手の70px後ろ（300px以内）、チャージダッシュ340px、壁蹴りダッシュは最大240px、空中は約300px）。遠すぎると届きません。 空中でJのすぐ後にもう一度J（J, J）で素早い横ステップ（方向キーの向き、無入力なら相手と反対）。1回のジャンプで最大2回、攻撃判定なし。 空中の必殺技が空振り・ガードされると、そのジャンプでは次を出せず、着地後に15Fの硬直。当たれば別の必殺技へ続けられる（1回のジャンプで攻撃は3つまで、同じ技は1度だけ）。</p>
       ${table(true)}
       <h3>Uターン：走る技が当たったあと U・I・J・K（ガードされても1回）</h3>
-      <p class="note"><b>Uターン。</b> 切り裂く直線・低い疾走・垂直の直線が当たると出せる（アーマー破りの一直線・チャージダッシュはコンボ中だけ）。ボタンは技の途中で押しておけば、戻りが終わった瞬間に出る。ヒット時は2回まで（同じボタンは1回）。ガードされたときは1回だけ。空振りでは出ない。届くのは約320pxまで。</p>
+      <p class="note"><b>Uターン。</b> 切り裂く直線・低い疾走・垂直の直線が当たると出せる（対アーマーの一直線・チャージダッシュはコンボ中だけ）。ボタンは技の途中で押しておけば、戻りが終わった瞬間に出る。ヒット時は2回まで（同じボタンは1回）。ガードされたときは1回だけ。空振りでは出ない。届くのは約320pxまで。</p>
       <div class="scroll"><table><tbody><tr><td>弾き返り膝<small>上段（胴）。膝から跳ね返って戻る。相手が浮く。発生6F · ガード時−16 · 打ち上げ。</small></td><td class="keys"><kbd>U</kbd></td></tr><tr><td>折り返しかかと<small>中段。宙返りしてかかとを落とす。相手がバウンドする。発生6F · ガード時−16 · バウンド。しゃがみガードを崩す。</small></td><td class="keys"><kbd>I</kbd></td></tr><tr><td>滑り返し<small>下段。滑って戻り足元を払う。相手が小さく浮く。発生6F · ガード時−16 · 打ち上げ。立ちガードを崩す。</small></td><td class="keys"><kbd>J</kbd></td></tr><tr><td>往復ラップ<small>上段。もう一度駆け抜けて反対側へ。相手がバウンドする。発生6F · ガード時−16 · バウンド。</small></td><td class="keys"><kbd>K</kbd></td></tr></tbody></table></div>
     </article>`);
 })();
@@ -30830,58 +30830,57 @@ class OpDemoCtrl {
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
-  { v: '1.8.4', date: '2026-12-27', head: '崩せ！「アーマー破り」登場', // (head, cards, and groups: { g, who: [[fighter, tag, text]] } or { g, items }, shut: true = folded away)
+  { v: '1.8.4', date: '2026-12-27', head: 'アーマーに勝てる！「対アーマー技」登場', // (head, cards, and groups: { g, who: [[fighter, tag, text]] } or { g, items }, shut: true = folded away)
     cards: [
-      ['アーマー破り', '相手のアーマーごと叩き割る、超高速の一撃。外すとすきだらけ！ 白いひびが目印。'],
-      ['当て身が最強の守りに', '打撃も弾も魔法も、ぜんぶ返せる。決まればMP+30。投げとガードダッシュには注意！'],
+      ['対アーマー技', '相手が耐えて突っ込んできても、アーマーごと叩き割る！ とても速い一撃。白いひびが目印。'],
+      ['当て身が最強の守りに', '打撃も弾も魔法も、ぜんぶ返せる。決まればMP+30。でも投げには負ける！'],
       ['投げが生まれ変わった', '構えは13人みんな別。つかんで、持ち上げて、投げる！ 威力は120に下がったけど、ガードゲージを40削る。'],
     ],
     notes: [
       { g: 'きみのキャラはどう変わった？', who: [
         ['ninja', '調整', '見た目に合わせて技名を変更（猪の前蹴り、蛇の地這い牙など）。'],
-        ['brawler', '新', 'アーマー破り「鉄額」（→ → + J）。渾身の頭突き！'],
+        ['brawler', '新', '対アーマー技「鉄額」（→ → + J）。渾身の頭突き！'],
         ['brawler', '弱', '突進の無敵が短くなり、弾は防げない。パワーアップも少しひかえめに。'],
         ['brawler', '調整', '超必殺技の名前を、見たままの「気功連拳」「大気功乱舞」に。'],
         ['staff', '調整', '見た目に合わせて技名を変更（旋風棍連打、足元連突きなど）。'],
         ['psychic', '強', '魔法が相手のいる場所に開く。しかも大きい！ 攻撃力もアップ。'],
-        ['psychic', '新', 'アーマー破り「晶櫂」（→ → + U）。杖をぶんっと横に振り抜く。'],
+        ['psychic', '新', '対アーマー技「晶櫂」（→ → + U）。杖をぶんっと横に振り抜く。'],
         ['paladin', '強', '受け流しで、頭への攻撃も返せるように。'],
-        ['kappa', '新', 'アーマー破り「甲羅体当たり」（→ → + I）。背中からドーン！'],
+        ['kappa', '新', '対アーマー技「甲羅体当たり」（→ → + I）。背中からドーン！'],
         ['kappa', '調整', '背がのびた！ 立っていると頭への攻撃が当たる。しゃがんでかわそう。'],
         ['gunman', '強', '攻撃力15%アップ！ スカイショットは飛び込みにも負けない。'],
-        ['gunman', '新', 'アーマー破り「二丁突き」（← ← + I）。二丁まとめてズドン。'],
+        ['gunman', '新', '対アーマー技「二丁突き」（← ← + I）。二丁まとめてズドン。'],
         ['salary', '強', '天使・悪魔の憑依が一瞬に。コンボの途中でも、すきなしで変身！'],
-        ['salary', '新', 'どの姿にもアーマー破り。通常は → → + K、天使と悪魔は → → + I。憑依中の技も技表に全部のせました。'],
+        ['salary', '新', 'どの姿にも対アーマー技。通常は → → + K、天使と悪魔は → → + I。憑依中の技も技表に全部のせました。'],
         ['alchemist', '弱', 'コンボのダメージが下がり、石人は弾や魔法が当たると崩れる。'],
-        ['alchemist', '新', '「岩肘突進」（← ← + I）がアーマー破りに。'],
+        ['alchemist', '新', '「岩肘突進」（← ← + I）が対アーマー技に。'],
         ['kagu', '調整', '刀を一新。反り、刃文、つばまで本物の日本刀らしく。'],
         ['kagu', '弱', '攻撃を耐えられるのは、刀を振っている間だけに。'],
         ['mirai', '弱', '空中技は外すと着地まで動けない。飛び越えられるし、アーマー技にも負ける。'],
-        ['tamer', '新', '「ガル：飛びかかり」（→ → + K）がアーマー破りに。'],
-        ['miles', '新', '「一直線」（→ → + K）と「チャージダッシュ」（← ← + K）がアーマー破りに。'],
+        ['tamer', '新', '「ガル：飛びかかり」（→ → + K）が対アーマー技に。'],
+        ['miles', '新', '「一直線」（→ → + K）と「チャージダッシュ」（← ← + K）が対アーマー技に。'],
         ['miles', '弱', '空中技は外すと着地まで動けない。'],
       ] },
       { g: 'これからの戦い方', items: [
         { g: '投げられそう！', items: ['しゃがむか、ジャンプでよけよう。', '飛び越えた相手は、足元を通り抜けていく。'] },
         { g: 'ダッシュ技が来た！', items: ['ジャンプで飛び越えよう。', '頭を狙うアーマー技は、しゃがんでもかわせる。', 'ダッシュどうしがぶつかると、おたがい無傷ではじかれる。'] },
-        { g: 'ガードダッシュが来た！', items: ['止められるのは足元への攻撃だけ。それ以外はジャンプで。', '使うとガードゲージが45減る。連発は禁物。'] },
-        { g: 'アーマー技が来た！', items: ['耐えられるのは1発だけ。2発当てれば割れる。', '足元への攻撃とアーマー破りなら、1発で止まる。', '使うとガードゲージが20減る。'] },
+        { g: '対アーマー技の使いどころ', items: ['相手がアーマー技で突っ込んできたら、すぐ出そう。1発で割れる。', '当たれば有利かダウン。ガードされたり外したりすると、大きなすき！', 'ジャンプした相手には当たらない。ガードダッシュは割れない。', '使えるのは、テツ・ライラ・カッパ・ジェシー・田中・ホーエン・ウル・マイル。', 'ほかのキャラは、足元への攻撃でアーマーを止めよう。'] },
         { g: '足元への攻撃が強くなった', items: ['同時に出せば、ほかの打撃に勝つ。', '足元どうしなら、おたがいはじかれる。'] },
         { g: '当て身のコツ', items: ['手元が光って音が鳴った瞬間から返せる。早すぎると、逆にカウンターをもらう。', '近くの打撃は反撃、長い武器は弾き、弾は送り返し、魔法は砕く。'] },
-        { g: '守りも大事に', items: ['ガードした側のほうが、MPが多くたまる。', '超必殺技なしのコンボは最大289ダメージまで（体力は1000）。一気に倒されにくい。', '画面の端から端まで届く技はなくなった。'] },
+        { g: '守りも大事に', items: ['ガードした側のほうが、MPが多くたまる。', '超必殺技なしのコンボは最大289ダメージまで（体力は1000）。一気に倒されにくい。', '画面の端から端まで届く技はなくなった。', 'アーマー技とガードダッシュは、使うガードゲージが増えた（20と45）。'] },
       ] },
       { g: '見やすく、覚えやすく', items: [
         '必殺技の出始めに、技ごとの構えがついた。見てから反応できる！',
         '技の名前を、見た目に合わせて付け直し。',
         'コンボ見本を選び直し。似たものをなくし、全員ぶん技表で見られる。',
         '技表にダメージ、ガードゲージ、MPの列を追加。',
-        '「飛び道具」「アーマー破り」「対空」のラベルを正しく。',
+        '技表に「対アーマー」「飛び道具」のラベルを追加。',
         '技の光や炎と、実際に当たる範囲がそろった。',
       ] },
       { g: 'CPUが手ごわくなった', shut: true, items: [
-        '新しいコンボと技を使いこなす。',
-        'アーマー技にはアーマー破り、ガードダッシュにはジャンプで対応。',
-        '田中のCPUは、天使と悪魔の技も使い分ける。',
+        '打ち上げたら、そのまま強いコンボへ。技も全キャラ幅広く使う。',
+        'アーマー技には、対アーマー技か足元への攻撃で答える。',
+        '田中は天使・悪魔・いつもの姿を使い分け、反応も少し速い。',
       ] },
       { g: '直した不具合', shut: true, items: [
         '抜けられない繰り返しコンボ（ライラ・アルドリック・カッパ・田中・ミライ・マイル）。',
@@ -34822,7 +34821,7 @@ const MOVE_FLAVOR = {
     can: ['Press ↓ to stop the move partway.', '途中で↓を押すと技を中断できる。'] };
   const OWN = { brawler: { inv: [' Tetsu’s charges are like this only while they start up; shots still hurt him.', 'テツの突進は発生中だけこれ。射撃は当たる。'] },
     mirai: { inv: [' Mirai’s air attacks are like this. Anti-air and armored moves still catch her.', 'ミライの空中攻撃もこれ。対空技とアーマー技は当たる。'] } };
-  const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', 'アーマー破り'], prj: ['Projectile', '飛び道具'] };
+  const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', '対アーマー'], prj: ['Projectile', '飛び道具'] };
   const BRK = { brawler: ['ffJ'], psychic: ['ffU'], kappa: ['ffI'], gunman: ['bbI'], salary: ['ffK', 'angel:ffI', 'devil:ffI'], alchemist: ['bbI'], tamer: ['ffK'], miles: ['ffK', 'bbK'] }; // (js/armor-break.js)
   // shots and thrown things: what the damage run saw as a projectile (6th number of js/move-damage.js), plus those the engine hits with a box of its own; minus Lyra's spells that appear on the spot
   const PRJ = { ninja: ['air:ffU'], psychic: ['bbO', 'air:ffU'], gunman: ['bbO', 'ffO'], alchemist: ['air:ffU'], mirai: ['bbO'] }, NOPRJ = { psychic: ['bbJ', 'bbK', 'ffI', 'ffJ'] };
@@ -35280,6 +35279,29 @@ if (SS_ON) { const BT = { U: 'lp', I: 'hp', J: 'lk', K: 'hk' }, WH = { '*': 'air
 </script>
 <script>
 'use strict';
+/* ================= Tanaka possessed: combos that start in the angel / the devil (1.8.4, owner: 'Tanaka should be able to use different forms properly') =================
+   The CPU had one single combo while possessed. Found by search in the real loop (about 9,500 played, the opponent guards the moment they can). CPU only: the samples on the card stay as they are.
+   Route: _ = on the falling target, ~ = as soon as free, * = jump and press, nothing = cancel. ← ← + I / K inside a route = the change to the angel / the devil.
+   Rows of CPU_OK come from tools/qa/cpu-routes.js. Loaded before cpu-combos.js. */
+{ const T = [
+    ['Angel: ascension, halo, devil', '天使：昇天から悪魔へ', '→ → + K, ↓ + I, → → + J, ← ← + K, → → + K_, I_'],
+    ['Angel: bow uppercut, devil', '天使：土下座アッパーから悪魔へ', '← → + K, ↓ + I~, ← ← + K, J_, K_'],
+    ['Angel: two halos, glide, devil', '天使：光輪二つから悪魔へ', '↓ + I, ↓ + I~, → → + J, ↓ + U, ← ← + K, ← → + K_, ↓ + U_'],
+    ['Angel: glide and two halos', '天使：滑空と光輪二つ', '→ → + J, ↓ + I, ↓ + I, ↓ + K'],
+    ['Devil: tail, pitchfork, geyser, angel', '悪魔：尾・三叉・間欠泉から天使へ', '→ → + J, ↓ + I, → → + K, ← ← + I, ↓ + K_'],
+    ['Devil: tail, pitchfork, bow, angel', '悪魔：尾・三叉・土下座から天使へ', '→ → + J, ↓ + I, ← → + K, ← ← + I, ↓ + J_'],
+    ['Devil: bow, pitchfork, claws', '悪魔：土下座・三叉・爪', '← → + K, ↓ + I, → → + I'],
+    ['Devil: hook into geyser', '悪魔：フックから間欠泉', 'I, → → + K'],
+  ], BT = { U: 'lp', I: 'hp', J: 'lk', K: 'hk' }, WH = { '*': 'airHit', _: 'air', '~': 'linkBuf' };
+  for (const [en, ja, route] of T) { const steps = [];
+    route.split(', ').forEach((t, i) => { const m = /[*_~]$/.test(t) ? t.slice(-1) : '', key = m ? t.slice(0, -1) : t, inp = { btn: BT[key.slice(-1)] };
+      if (/^→ →/.test(key)) inp.ff = true; if (/^← ←/.test(key)) inp.bb = true; if (/^← →/.test(key)) inp.bf = true; if (/^↓/.test(key)) inp.down = true;
+      if (m === '*') steps.push(S('W', 'jump', { up: true })); steps.push(S(key, i ? WH[m] || 'cancel' : 'start', inp)); });
+    DEMOS.salary.push({ name: en, tail: '', note: route + '.', steps, ax: 400, bx: 480, ja: { n: ja, tail: '', note: route } }); } }
+
+</script>
+<script>
+'use strict';
 /* ================= The CPU's combos (1.8.2, owner: "sometimes they never succeed in doing all the combo", "the words come out in English") =================
    The CPU used to draw from EVERY sample ever written, also the ones that no longer connect since the frame rules changed: about one route in five was finished.
    Now it plays only the routes in CPU_OK: each was played by the CPU itself in the real loop against several bodies, with an opponent who guards the moment they can.
@@ -35287,227 +35309,238 @@ if (SS_ON) { const BT = { U: 'lp', I: 'hp', J: 'lk', K: 'hk' }, WH = { '*': 'air
    The table is the output of tools/qa/cpu-routes.js: run it again after changing moves or samples. CC_ON = false brings the old choice back. Loaded after every fighter's file. */
 var CC_ON = window.CC_ON !== false;
 const CPU_OK = {
-  ninja: { "Dragon bounce → Rat Dash Kick → flurry": [70,250,70,300,0],
-    "Rabbit Moon Leap: anti-air bounce": [200,300,70,300,0],
-    "Uppercut launcher → Kunai Rain → Clone → Claw": [70,150,70,150,0],
-    "DP into Lv3": [70,250,70,350,300],
-    "Cross-up punish": [300,300,300,300,200],
-    "Air chain → Bird Wheel → Triangle Kick → Back Kick": [70,150,70,150,0],
-    "Heavy air normal ends the chain (lands first)": [70,150,70,150,0],
-    "Low launcher → Clone Assault → Claw Descent": [70,150,70,150,0],
-    "Tackle launch → flurry": [70,300,70,350,0],
-    "Strongest: two lifts, two bounces, finisher": [200,300,70,300,0],
-    "Dragon Drop Kick into Dog Cross Fang": [70,250,70,300,0] },
-  brawler: { "Axe Combo punish": [200,200,200,200,200],
-    "Rising Fist juggle": [70,150,70,150,0],
-    "Rising Fist air chain": [70,150,70,150,0],
-    "Meteor Fist into Lv3": [70,200,70,250,300],
-    "Wall carry (near the wall)": [70,150,70,150,300],
-    "Low launcher → Rising Fist": [70,150,70,150,0],
-    "Axe Kick into Qi Wave": [70,110,70,110,0],
-    "Qi Wave stun → heavy confirm": [70,110,70,110,0],
-    "Tackle into air juggle": [70,350,70,350,0],
-    "Longest: two lifts and two bounces": [70,150,70,150,0],
-    "Strongest: two lifts, two bounces, finisher": [70,110,70,110,0],
-    "Guard Dash into Air Palm": [70,350,70,350,0],
-    "Qi Drive Palm into Qi Sweep": [70,200,70,200,0],
-    "Shoulder Charge into Qi Scoop": [70,200,70,200,0],
-    "Cyclone Lariat into Qi Sweep": [70,110,70,200,0] },
-  staff: { "Whirling Staff Rush air chain": [70,350,70,350,0],
-    "Double Swing punish": [0,-1,250,250,200],
-    "Rising Staff juggle": [70,200,70,200,0],
-    "Rising Staff air chain": [70,200,70,200,0],
-    "Low Staff Stabs launcher into Lv2": [70,150,70,200,200],
-    "Long Thrust into Lv3": [70,250,70,300,300],
-    "Low Staff Stabs launcher into Lv3": [70,350,70,350,300],
-    "Low launcher → Rising Staff": [70,200,70,200,0],
-    "Staff ram into air juggle": [70,350,70,350,0],
-    "Staff ram into air strike": [70,350,70,350,0],
-    "Staff ram launch → Cloud Launcher": [70,350,70,350,0],
-    "Strongest: two lifts, two bounces, finisher": [70,200,70,200,0],
-    "Guard Dash into Low Sweep": [70,350,70,350,0],
-    "Back Vault Sweep into Low Staff Stabs": [70,110,70,150,0],
-    "Windmill Swing into Sliding Sweep": [70,150,70,200,0] },
-  psychic: { "Glyph Trip: one juggle": [70,350,70,350,0],
-    "Glyph Trip: two juggles": [70,350,70,350,0],
-    "Psychic Lift: one juggle": [70,300,70,300,0],
-    "Psychic Lift: two juggles": [70,300,70,300,0],
-    "Falling Star: one juggle": [70,350,70,350,0],
-    "Falling Star: two juggles": [70,350,70,350,0],
-    "Falling Star: Spirit Fist finish": [70,350,70,350,0],
-    "Ground trap: one juggle": [70,300,70,300,0],
-    "Air trap: two juggles": [70,300,70,300,0],
-    "Max combo: lift, lift, bounce": [70,300,70,300,0],
-    "Lyra string: launcher": [70,350,70,350,0],
-    "Lyra mid-air: juggle": [70,350,70,350,0],
-    "Staff Ram: launch": [70,350,70,350,0],
-    "Gravity Field, then Psychic Lift": [70,350,70,350,100],
-    "Spell Route: 10 inputs": [70,200,70,200,0],
-    "Longest: two lifts and two bounces": [70,350,70,350,0],
-    "Strongest: two lifts, two bounces, finisher": [70,250,70,250,0],
-    "Guard Dash into Crystal Meteor": [70,350,70,350,0],
-    "Sky Fist into Rune Burst": [70,200,70,200,0] },
-  paladin: { "Heaven’s Rise launcher": [70,200,70,250,0],
-    "Low Cleave launcher": [200,250,250,300,0],
-    "Rising Blade juggle": [70,200,70,250,0],
-    "Judgement Thrust": [70,350,70,350,0],
-    "Crusader Leap": [70,350,70,350,0],
-    "Heavy Thrust into Crusader Leap": [70,300,70,300,0],
-    "Aegis": [70,350,70,350,200],
-    "Shield Charge": [70,350,70,350,0],
-    "Oath of Light": [70,300,70,300,300],
-    "Cross of Judgement (Lv2)": [70,300,70,300,200],
-    "Heavy Cleave into Sanctuary": [70,300,70,300,300],
-    "Max combo: bounce, lift": [70,350,70,350,0],
-    "Strongest: two lifts, two bounces, finisher": [70,350,70,350,0],
-    "Shield Trip into Low Cut 2": [70,150,70,200,0],
-    "Guard Dash into Crouch Sword Poke": [70,350,70,350,0],
-    "Heavy Thrust into Judgement Thrust": [70,300,70,300,0] },
-  kappa: { "Whirlpool string: five hits": [70,150,0,-1,0],
-    "Rising Geyser launcher": [70,110,0,-1,0],
-    "Low string: Belly Trip": [70,150,0,-1,0],
-    "Surfacing Rake juggle": [70,110,0,-1,0],
-    "Pounce bounces": [70,350,0,-1,0],
-    "Geyser launcher": [70,350,0,-1,0],
-    "Beak Snap into Pounce": [70,150,0,-1,0],
-    "Rending Claws into Geyser": [70,150,0,-1,0],
-    "Water Bubble stun": [250,350,0,-1,0],
-    "Shell Charge": [70,300,0,-1,0],
-    "High Tide": [70,350,0,-1,300],
-    "Rapids Rake (Lv2)": [70,150,0,-1,200],
-    "Belly Slide into Torrent Fury": [70,350,0,-1,300],
-    "Claw Plunge from the air": [70,110,0,-1,0],
-    "Shell Drop bounces": [70,110,0,-1,0],
-    "Strongest: two lifts, two bounces, finisher": [70,350,0,-1,0],
-    "Surfacing Rake into Belly Trip": [70,110,0,-1,0],
-    "Guard Dash into Belly Trip": [70,300,0,-1,0],
-    "Crawling Swipe into Belly Dive": [70,150,0,-1,0] },
-  gunman: { "Sky Shot: one juggle": [70,200,70,250,0],
-    "Dynamite: one juggle": [70,250,70,250,0],
-    "Twin Shot into Bank Shot": [250,250,250,300,0],
-    "Quick Draw into Bullet Hail": [70,300,70,350,200],
-    "Pistol-Whip Charge launches": [70,350,70,350,0],
-    "Lift, lift": [70,200,70,250,0],
-    "Rain of Lead from the air": [70,200,70,200,0],
-    "Ricochet Dive bounces them": [70,200,70,200,0],
-    "Jesse mid-air: juggle": [70,200,70,250,0],
-    "Lead Storm: 10 hits": [70,110,70,110,0],
-    "Longest: two lifts and two bounces": [70,200,70,200,0],
-    "Strongest: two lifts, two bounces, finisher": [70,200,70,200,0],
-    "Guard Dash into Air Fan": [70,350,70,350,0],
-    "Ground Shot into Shin Shot": [70,200,70,200,0] },
-  salary: { "Promotion launcher": [70,150,70,150,0],
-    "Overtime Uppercut juggle": [70,150,70,150,0],
-    "Briefcase Smash": [70,300,70,350,0],
-    "Wet Floor Slide": [70,250,70,300,0],
-    "Dogeza Uppercut": [70,250,70,300,0],
-    "Rush Hour Charge": [70,350,70,350,0],
-    "Overtime": [70,150,70,150,300],
-    "Paperwork Avalanche (Lv2)": [70,150,70,150,200],
-    "Angel: Angel Glide": [70,200,70,200,0],
-    "Longest: three lifts and three bounces": [70,250,70,300,0],
-    "Launch: Overtime Uppercut, slide, angel (2 bounces)": [70,150,70,150,0],
-    "Launch: Overtime Uppercut, slide, devil (2 bounces)": [70,150,70,150,0],
-    "Launch: Briefcase Smash, slide, angel (2 bounces)": [110,300,110,350,0],
-    "Launch: Briefcase Smash, slide, devil (2 bounces)": [110,300,110,350,0],
-    "Launch: Overtime Uppercut, angel then devil (3 bounces)": [70,150,70,150,0],
-    "Launch: Overtime Uppercut, devil then angel (3 bounces)": [70,150,70,150,0],
-    "Launch: Briefcase Smash, angel then devil (3 bounces)": [110,300,110,350,0],
-    "Launch: Overtime Uppercut, angel then devil, short (3 bounces)": [70,150,70,150,0],
-    "Launch: Overtime Uppercut, devil then angel, short (3 bounces)": [70,150,70,150,0],
-    "Overtime Uppercut into Briefcase Meteor": [70,150,70,150,0],
-    "Guard Dash into Paperwork Storm": [70,350,70,350,0] },
-  alchemist: { "Orrery Route: 10 inputs": [70,110,0,-1,0],
-    "Spiral launch: three rising stones and the Comet": [70,110,70,150,0],
-    "Clutch: seize, heave, stairs": [70,110,70,150,0],
-    "Juggle ender: the Golem Meteor": [70,110,70,150,0],
-    "Grip: stairs into the golem meteor": [70,110,70,150,0],
-    "Tornado: stairs and the pillar": [70,110,70,150,0],
-    "Armour, close: lift, lift, bounce": [70,70,70,70,0],
-    "Armour: pillar spike": [70,70,70,70,0],
-    "Armour: rubble wave": [70,70,70,70,0],
-    "Armour: boulder toss": [70,150,70,150,0],
-    "Ring Wheel juggle": [70,110,70,150,0],
-    "Shard Fan juggle": [70,110,70,150,0],
-    "Anvil Drop: the big bounce": [70,200,70,250,0],
-    "Golem Walk: two bounces": [70,350,70,350,0],
-    "Golem Tackle: two bounces": [70,350,70,350,0],
-    "Golem Hammer: stomp and lift": [150,350,150,350,0],
-    "Strongest: two lifts, two bounces, finisher": [70,150,70,200,0] },
-  kagu: { "Fire Pillar, Spark Turn, Rising Wind, Spark Turn, Kesa Cut": [70,250,70,250,0],
-    "Kesa, Fire Pillar, Spark Turn, Fire Pillar, Spark Turn, Bonfire Moon": [70,110,70,110,0],
-    "Rising Wind, Spark Turn, Rising Wind, Spark Turn, Fire Pillar": [70,250,70,250,0],
-    "Pillar, wind and grass": [70,250,70,250,0],
-    "Pillar and shin reaps": [70,250,70,250,0],
-    "Three rising winds": [70,250,70,250,0],
-    "Two winds and a kesa": [70,250,70,250,0],
-    "Guard Dash: drawn fire": [70,350,70,350,0],
-    "Guard Dash: spark turn": [70,350,70,350,0],
-    "Fire Pillar opener": [70,150,70,200,0],
-    "Leaping spark, dripping fire": [70,110,70,150,0],
-    "Leaping spark, fire pillar": [70,110,70,150,0],
-    "Kesa, pillar, dripping fire": [70,110,70,110,0],
-    "Shin reap, pillar, creeping fire": [70,200,70,200,0],
-    "Pillar into Thousand Lanterns": [70,250,70,250,200],
-    "Rising wind into Thousand Lanterns": [70,250,70,250,200],
-    "Fire Pillar into Thousand Lanterns": [70,150,70,200,200],
-    "Leaping spark into Thousand Lanterns": [70,110,70,150,200],
-    "Kesa into Thousand Lanterns": [70,110,70,110,200],
-    "Guard Dash into Thousand Lanterns": [70,350,70,350,200],
-    "Guard Dash into Twelve Lanterns": [70,350,70,350,300],
-    "Pillar into Twelve Lanterns": [70,250,70,250,300],
-    "Fifth Form: Fire Pillar into Grass Reap": [70,150,70,200,0],
-    "Ninth Form: Leaping Spark into Fourth Form: Creeping Fire": [70,110,70,150,0] },
-  mirai: { "Roller Kick, Jet Charge, Rocket Stomp, Jet Rush, Loop Boost, Air Catch": [70,150,70,150,0],
-    "Roller Kick, plunge and heels": [70,150,70,150,0],
-    "Roller Kick, double charge": [70,150,70,150,0],
-    "Roller Kick, heel, propeller": [70,150,70,150,0],
-    "Jet Heel, dive, air catch": [70,150,70,150,0],
-    "Jet Heel, propeller, late catch": [70,70,70,70,0],
-    "Typhoon stun, charge, catch": [70,110,70,110,0],
-    "Jet Charge, propeller, heel dive": [70,300,70,300,0],
-    "Jet Charge, catch, air triple": [70,300,70,300,0],
-    "Jet Charge, sky whirlwind": [70,300,70,300,0],
-    "Jet Charge, balloon, roller": [70,300,70,300,0],
-    "Twin balloons, charge, jet rush": [70,110,70,150,0],
-    "Twin balloons, stomp, heel": [70,110,70,150,0],
-    "Propeller, plunge, balloon": [70,70,70,70,0],
-    "Twin balloons, jet knuckle": [70,110,70,150,0],
-    "Guard Dash: jet air rave": [70,300,70,350,0],
-    "Guard Dash: balloon and dive": [70,350,70,350,0],
-    "Guard Dash: balloons and whirlwind": [70,300,70,350,0],
-    "Guard Dash: balloon and loop": [70,300,70,350,0],
-    "Roller Kick into Magical Beam": [70,150,70,150,200],
-    "Jet Charge into Magical Beam": [70,300,70,300,200],
-    "Jet Heel into Magical Beam": [70,150,70,150,200],
-    "Twin balloons into Magical Beam": [70,110,70,150,200],
-    "Guard Dash into Magical Beam": [70,300,70,350,200],
-    "Typhoon stun into Full Course": [70,110,70,110,300],
-    "Strongest: two lifts, two bounces, finisher": [70,110,70,150,0] },
-  tamer: { "Hunt Chain 1: Don: Uppercut, Sora: Air Sweep, Sora: Spin, Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Charge": [70,150,70,200,0],
-    "Hunt Chain 2: Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut, Sora: Air Butt, Sora: Spin, Don: Charge": [70,150,70,200,0],
-    "Hunt Chain 5: Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut": [70,150,70,200,0],
-    "Pack Route: Pack Relay": [70,200,70,250,0],
-    "Pack Route: Sky Hunt": [70,150,70,200,0],
-    "Pack Route: Crossfire (overhead)": [70,150,70,150,0],
-    "Pack Route: Crossfire (low)": [70,200,70,250,0],
-    "Strongest: two lifts, two bounces, finisher": [70,150,70,150,0],
-    "Guard Dash into Garu: Low Bite": [70,350,70,350,0],
-    "Garu: Claw Swipe into Shin Jab": [0,-1,70,200,0] },
-  miles: { "Sprint Barrage: 10 hits": [70,150,70,150,0],
-    "Speed Chain 2: Rising Heel, Air Heel, Air Back Kick, Rising Heel, Air Snap Kick, Air Back Kick, Straight Line": [70,150,70,150,0],
-    "Speed Chain 3: Cutting Line, Air Drop Heel, Air Line Kick, Rising Heel, Air Heel, Air Back Kick, Straight Line": [70,350,70,350,0],
-    "Speed Chain 5: Rising Heel, Air Heel, Air Back Kick, Charge Dash, Air Snap Kick, Air Back Kick, Straight Line": [70,150,70,150,0],
-    "Speed Chain 6: Cutting Line, Air Heel, Air Line Kick, Flicker Step, Rising Heel, Air Drop Heel, Air Back Kick, Straight Line": [70,350,70,350,0],
-    "Speed Chain 7: Rising Heel, Air Drop Heel, Air Line Kick, Rising Heel, Air Flick, Air Back Kick, Low Pass": [70,150,70,150,0],
-    "Speed Chain 9: Flash Roundhouse, Crossing Lines": [70,150,70,150,200],
-    "Speed Chain 10: Rising Heel, Air Drop Heel, Crossing Lines (air)": [70,150,70,150,200],
-    "Speed Chain 11: Rising Heel, Air Snap Kick, Hundred Lines (air)": [70,150,70,150,300],
-    "Pinball": [70,350,70,350,0],
-    "Sky Runner": [70,150,70,150,0],
-    "Slingshot": [70,350,70,350,0],
-    "Strongest: two lifts, two bounces, finisher": [70,350,70,350,0],
-    "Guard Dash into Vertical Liner": [70,200,70,250,0] } };
+  ninja: { "Dragon bounce → Rat Dash Kick → flurry": [70,250,70,300,0,190],
+    "Rabbit Moon Leap: anti-air bounce": [200,300,70,300,0,171],
+    "Uppercut launcher → Kunai Rain → Clone → Claw": [70,150,70,150,0,211],
+    "DP into Lv3": [70,250,70,350,300,176],
+    "Cross-up punish": [300,300,300,300,200,114],
+    "Air chain → Bird Wheel → Triangle Kick → Back Kick": [70,150,70,150,0,225],
+    "Heavy air normal ends the chain (lands first)": [70,150,70,150,0,213],
+    "Low launcher → Clone Assault → Claw Descent": [70,150,70,150,0,184],
+    "Tackle launch → flurry": [70,300,70,350,0,155],
+    "Strongest: two lifts, two bounces, finisher": [200,300,70,300,0,289],
+    "Dragon Drop Kick into Dog Cross Fang": [70,250,70,300,0,277] },
+  brawler: { "Axe Combo punish": [200,200,200,200,200,148],
+    "Rising Fist juggle": [70,150,70,150,0,184],
+    "Rising Fist air chain": [70,150,70,150,0,197],
+    "Meteor Fist into Lv3": [70,200,70,250,300,124],
+    "Wall carry (near the wall)": [70,150,70,150,300,134],
+    "Low launcher → Rising Fist": [70,150,70,150,0,184],
+    "Axe Kick into Qi Wave": [0,-1,70,110,0,124],
+    "Qi Wave stun → heavy confirm": [70,110,70,110,0,122],
+    "Kick-Palm Burst": [0,-1,150,150,0,61],
+    "Tackle into air juggle": [70,350,70,350,0,162],
+    "Longest: two lifts and two bounces": [70,150,70,150,0,245],
+    "Strongest: two lifts, two bounces, finisher": [70,110,70,110,0,289],
+    "Guard Dash into Air Palm": [70,350,70,350,0,218],
+    "Qi Drive Palm into Qi Sweep": [70,200,70,200,0,223],
+    "Shoulder Charge into Qi Scoop": [70,200,70,200,0,272],
+    "Cyclone Lariat into Qi Sweep": [70,110,70,200,0,228] },
+  staff: { "Whirling Staff Rush air chain": [70,350,70,350,0,190],
+    "Double Swing punish": [0,-1,250,250,200,133],
+    "Rising Staff juggle": [70,200,70,200,0,211],
+    "Rising Staff air chain": [70,200,70,200,0,207],
+    "Low Staff Stabs launcher into Lv2": [70,150,70,200,200,199],
+    "Long Thrust into Lv3": [70,250,70,300,300,178],
+    "Low Staff Stabs launcher into Lv3": [70,350,70,350,300,154],
+    "Low launcher → Rising Staff": [70,200,70,200,0,211],
+    "Staff ram into air juggle": [70,350,70,350,0,198],
+    "Staff ram into air strike": [70,350,70,350,0,154],
+    "Staff ram launch → Cloud Launcher": [70,350,70,350,0,166],
+    "Strongest: two lifts, two bounces, finisher": [70,200,70,200,0,289],
+    "Guard Dash into Low Sweep": [70,350,70,350,0,289],
+    "Back Vault Sweep into Low Staff Stabs": [70,110,70,150,0,267],
+    "Windmill Swing into Sliding Sweep": [70,150,70,200,0,246] },
+  psychic: { "Glyph Trip: one juggle": [70,350,70,350,0,165],
+    "Glyph Trip: two juggles": [70,350,70,350,0,173],
+    "Psychic Lift: one juggle": [70,300,70,300,0,102],
+    "Psychic Lift: two juggles": [70,300,70,300,0,111],
+    "Falling Star: one juggle": [70,350,70,350,0,190],
+    "Falling Star: two juggles": [70,350,70,350,0,254],
+    "Falling Star: Spirit Fist finish": [70,350,70,350,0,205],
+    "Ground trap: one juggle": [70,300,70,300,0,186],
+    "Air trap: two juggles": [70,300,70,300,0,168],
+    "Max combo: lift, lift, bounce": [70,300,70,300,0,167],
+    "Lyra string: launcher": [70,350,70,350,0,165],
+    "Lyra mid-air: juggle": [70,350,70,350,0,182],
+    "Staff Ram: launch": [70,350,70,350,0,159],
+    "Gravity Field, then Psychic Lift": [70,350,70,350,100,142],
+    "Spell Route: 10 inputs": [70,200,70,200,0,276],
+    "Longest: two lifts and two bounces": [70,350,70,350,0,268],
+    "Strongest: two lifts, two bounces, finisher": [70,250,70,250,0,289],
+    "Guard Dash into Crystal Meteor": [70,350,70,350,0,289],
+    "Sky Fist into Rune Burst": [70,200,70,200,0,235] },
+  paladin: { "Heaven’s Rise launcher": [70,200,70,250,0,165],
+    "Low Cleave launcher": [200,250,250,300,0,165],
+    "Rising Blade juggle": [70,200,70,250,0,182],
+    "Judgement Thrust": [70,350,70,350,0,202],
+    "Crusader Leap": [70,350,70,350,0,170],
+    "Heavy Thrust into Crusader Leap": [70,300,70,300,0,204],
+    "Aegis": [70,350,70,350,200,83],
+    "Shield Charge": [70,350,70,350,0,149],
+    "Oath of Light": [70,300,70,300,300,140],
+    "Cross of Judgement (Lv2)": [70,300,70,300,200,123],
+    "Heavy Cleave into Sanctuary": [70,300,70,300,300,164],
+    "Max combo: bounce, lift": [70,350,70,350,0,191],
+    "Strongest: two lifts, two bounces, finisher": [70,350,70,350,0,289],
+    "Shield Trip into Low Cut 2": [70,150,70,200,0,185],
+    "Guard Dash into Crouch Sword Poke": [70,350,70,350,0,227],
+    "Heavy Thrust into Judgement Thrust": [70,300,70,300,0,266] },
+  kappa: { "Whirlpool string: five hits": [70,150,0,-1,0,126],
+    "Rising Geyser launcher": [70,110,0,-1,0,152],
+    "Low string: Belly Trip": [70,150,0,-1,0,119],
+    "Surfacing Rake juggle": [70,110,0,-1,0,152],
+    "Pounce bounces": [70,350,0,-1,0,172],
+    "Geyser launcher": [70,350,0,-1,0,171],
+    "Beak Snap into Pounce": [70,150,0,-1,0,172],
+    "Rending Claws into Geyser": [70,150,0,-1,0,164],
+    "Water Bubble stun": [250,350,0,-1,0,174],
+    "Shell Charge": [70,300,0,-1,0,141],
+    "High Tide": [70,350,0,-1,300,136],
+    "Rapids Rake (Lv2)": [70,150,0,-1,200,120],
+    "Belly Slide into Torrent Fury": [70,350,0,-1,300,137],
+    "Claw Plunge from the air": [70,110,0,-1,0,116],
+    "Shell Drop bounces": [70,110,0,-1,0,173],
+    "Strongest: two lifts, two bounces, finisher": [70,350,0,-1,0,289],
+    "Surfacing Rake into Belly Trip": [70,110,0,-1,0,219],
+    "Guard Dash into Belly Trip": [70,300,0,-1,0,260],
+    "Crawling Swipe into Belly Dive": [70,150,0,-1,0,246] },
+  gunman: { "Sky Shot: one juggle": [70,200,70,250,0,184],
+    "Dynamite: one juggle": [70,250,70,250,0,180],
+    "Twin Shot into Bank Shot": [250,250,250,300,0,166],
+    "Quick Draw into Bullet Hail": [70,300,70,300,200,110],
+    "Pistol-Whip Charge launches": [70,350,70,350,0,164],
+    "Lift, lift": [70,200,70,250,0,184],
+    "Rain of Lead from the air": [70,200,70,200,0,171],
+    "Ricochet Dive bounces them": [70,200,70,200,0,227],
+    "Jesse mid-air: juggle": [70,200,70,250,0,204],
+    "Lead Storm: 10 hits": [70,110,70,110,0,240],
+    "Longest: two lifts and two bounces": [70,200,70,200,0,269],
+    "Strongest: two lifts, two bounces, finisher": [70,200,70,200,0,289],
+    "Guard Dash into Air Fan": [70,350,70,350,0,246],
+    "Ground Shot into Shin Shot": [70,200,70,200,0,289] },
+  salary: { "Promotion launcher": [70,150,70,150,0,175],
+    "Overtime Uppercut juggle": [70,150,70,150,0,175],
+    "Briefcase Smash": [70,300,70,350,0,182],
+    "Wet Floor Slide": [70,250,70,300,0,172],
+    "Dogeza Uppercut": [70,250,70,300,0,182],
+    "Rush Hour Charge": [70,350,70,350,0,145],
+    "Overtime": [70,150,70,150,300,172],
+    "Paperwork Avalanche (Lv2)": [70,150,70,150,200,131],
+    "Angel: Angel Glide": [70,200,70,200,0,223],
+    "Longest: three lifts and three bounces": [70,250,70,300,0,289],
+    "Launch: Overtime Uppercut, slide, angel (2 bounces)": [70,150,70,150,0,221],
+    "Launch: Overtime Uppercut, slide, devil (2 bounces)": [70,150,70,150,0,289],
+    "Launch: Briefcase Smash, slide, angel (2 bounces)": [110,300,110,350,0,228],
+    "Launch: Briefcase Smash, slide, devil (2 bounces)": [110,300,110,350,0,289],
+    "Launch: Overtime Uppercut, angel then devil (3 bounces)": [70,150,70,150,0,281],
+    "Launch: Overtime Uppercut, devil then angel (3 bounces)": [70,150,70,150,0,284],
+    "Launch: Briefcase Smash, angel then devil (3 bounces)": [70,300,110,350,0,264],
+    "Launch: Overtime Uppercut, angel then devil, short (3 bounces)": [70,150,70,150,0,257],
+    "Launch: Overtime Uppercut, devil then angel, short (3 bounces)": [70,150,70,150,0,282],
+    "Overtime Uppercut into Briefcase Meteor": [70,150,70,150,0,195],
+    "Guard Dash into Paperwork Storm": [70,350,70,350,0,221],
+    "Angel: ascension, halo, devil": [70,200,70,200,0,289],
+    "Angel: bow uppercut, devil": [70,250,70,300,0,289],
+    "Angel: two halos, glide, devil": [70,150,70,150,0,289],
+    "Angel: glide and two halos": [70,200,70,250,0,289],
+    "Devil: tail, pitchfork, geyser, angel": [70,250,70,300,0,289],
+    "Devil: tail, pitchfork, bow, angel": [70,250,70,300,0,289],
+    "Devil: bow, pitchfork, claws": [70,250,70,300,0,289],
+    "Devil: hook into geyser": [150,150,70,150,0,127] },
+  alchemist: { "Orrery Route: 10 inputs": [70,110,0,-1,0,202],
+    "Spiral launch: three rising stones and the Comet": [70,110,70,150,0,147],
+    "Clutch: seize, heave, stairs": [70,110,70,150,0,202],
+    "Juggle ender: the Golem Meteor": [70,110,70,150,0,194],
+    "Grip: stairs into the golem meteor": [70,110,70,150,0,218],
+    "Tornado: stairs and the pillar": [70,110,70,150,0,165],
+    "Armour, close: lift, lift, bounce": [70,70,70,70,0,285],
+    "Armour: pillar spike": [70,70,70,70,0,220],
+    "Armour: rubble wave": [70,70,70,70,0,127],
+    "Armour: boulder toss": [70,150,70,150,0,201],
+    "Ring Wheel juggle": [70,110,70,150,0,251],
+    "Shard Fan juggle": [70,110,70,150,0,180],
+    "Anvil Drop: the big bounce": [70,200,70,250,0,184],
+    "Golem Walk: two bounces": [70,350,70,350,0,240],
+    "Golem Tackle: two bounces": [70,350,70,350,0,219],
+    "Golem Hammer: stomp and lift": [150,350,150,350,0,198],
+    "Strongest: two lifts, two bounces, finisher": [70,150,70,200,0,289] },
+  kagu: { "Fire Pillar, Spark Turn, Rising Wind, Spark Turn, Kesa Cut": [70,250,70,250,0,289],
+    "Kesa, Fire Pillar, Spark Turn, Fire Pillar, Spark Turn, Bonfire Moon": [70,110,70,110,0,289],
+    "Rising Wind, Spark Turn, Rising Wind, Spark Turn, Fire Pillar": [70,250,70,250,0,289],
+    "Pillar, wind and grass": [70,250,70,250,0,289],
+    "Pillar and shin reaps": [70,250,70,250,0,289],
+    "Three rising winds": [70,250,70,250,0,289],
+    "Two winds and a kesa": [70,250,70,250,0,289],
+    "Guard Dash: drawn fire": [70,350,70,350,0,284],
+    "Guard Dash: spark turn": [70,350,70,350,0,289],
+    "Fire Pillar opener": [70,150,70,200,0,289],
+    "Leaping spark, dripping fire": [70,110,70,150,0,273],
+    "Leaping spark, fire pillar": [70,110,70,150,0,289],
+    "Kesa, pillar, dripping fire": [70,110,70,110,0,276],
+    "Shin reap, pillar, creeping fire": [70,200,70,200,0,258],
+    "Pillar into Thousand Lanterns": [70,250,70,250,200,344],
+    "Rising wind into Thousand Lanterns": [70,250,70,250,200,345],
+    "Fire Pillar into Thousand Lanterns": [70,150,70,200,200,382],
+    "Leaping spark into Thousand Lanterns": [70,110,70,150,200,330],
+    "Kesa into Thousand Lanterns": [70,110,70,110,200,333],
+    "Guard Dash into Thousand Lanterns": [70,350,70,350,200,299],
+    "Guard Dash into Twelve Lanterns": [70,350,70,350,300,275],
+    "Pillar into Twelve Lanterns": [70,250,70,250,300,315],
+    "Fifth Form: Fire Pillar into Grass Reap": [70,150,70,200,0,289],
+    "Ninth Form: Leaping Spark into Fourth Form: Creeping Fire": [70,110,70,150,0,273] },
+  mirai: { "Roller Kick, Jet Charge, Rocket Stomp, Jet Rush, Loop Boost, Air Catch": [70,150,70,150,0,194],
+    "Roller Kick, plunge and heels": [70,150,70,150,0,195],
+    "Roller Kick, double charge": [70,150,70,150,0,268],
+    "Roller Kick, heel, propeller": [70,150,70,150,0,171],
+    "Jet Heel, dive, air catch": [70,150,70,150,0,216],
+    "Jet Heel, propeller, late catch": [70,70,70,70,0,219],
+    "Typhoon stun, charge, catch": [70,110,70,110,0,238],
+    "Jet Charge, propeller, heel dive": [70,300,70,300,0,252],
+    "Jet Charge, catch, air triple": [70,300,70,300,0,289],
+    "Jet Charge, sky whirlwind": [70,300,70,300,0,177],
+    "Jet Charge, balloon, roller": [70,300,70,300,0,289],
+    "Twin balloons, charge, jet rush": [70,110,70,150,0,251],
+    "Twin balloons, stomp, heel": [70,110,70,150,0,218],
+    "Propeller, plunge, balloon": [70,70,70,70,0,262],
+    "Twin balloons, jet knuckle": [70,110,70,150,0,235],
+    "Guard Dash: jet air rave": [70,300,70,350,0,209],
+    "Guard Dash: balloon and dive": [70,300,70,350,0,213],
+    "Guard Dash: balloons and whirlwind": [70,300,70,350,0,274],
+    "Guard Dash: balloon and loop": [70,300,70,350,0,270],
+    "Roller Kick into Magical Beam": [70,150,70,150,200,189],
+    "Jet Charge into Magical Beam": [70,300,70,300,200,193],
+    "Jet Heel into Magical Beam": [70,150,70,150,200,155],
+    "Twin balloons into Magical Beam": [70,110,70,150,200,194],
+    "Guard Dash into Magical Beam": [70,300,70,350,200,194],
+    "Typhoon stun into Full Course": [70,110,70,110,300,282],
+    "Strongest: two lifts, two bounces, finisher": [70,110,70,150,0,287] },
+  tamer: { "Hunt Chain 1: Don: Uppercut, Sora: Air Sweep, Sora: Spin, Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Charge": [70,150,70,200,0,285],
+    "Hunt Chain 2: Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut, Sora: Air Butt, Sora: Spin, Don: Charge": [70,150,70,200,0,289],
+    "Hunt Chain 5: Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut": [70,150,70,200,0,239],
+    "Hunt Chain 8: Double Gore": [0,-1,110,110,0,70],
+    "Pack Route: Pack Relay": [70,200,70,250,0,239],
+    "Pack Route: Sky Hunt": [70,150,70,200,0,227],
+    "Pack Route: Crossfire (overhead)": [70,150,70,150,0,225],
+    "Pack Route: Crossfire (low)": [70,200,70,250,0,223],
+    "Strongest: two lifts, two bounces, finisher": [70,150,70,150,0,289],
+    "Guard Dash into Garu: Low Bite": [70,350,70,350,0,236],
+    "Garu: Claw Swipe into Shin Jab": [0,-1,70,200,0,213] },
+  miles: { "Sprint Barrage: 10 hits": [70,150,70,150,0,217],
+    "Speed Chain 2: Rising Heel, Air Heel, Air Back Kick, Rising Heel, Air Snap Kick, Air Back Kick, Straight Line": [70,150,70,150,0,250],
+    "Speed Chain 3: Cutting Line, Air Drop Heel, Air Line Kick, Rising Heel, Air Heel, Air Back Kick, Straight Line": [70,350,70,350,0,289],
+    "Speed Chain 5: Rising Heel, Air Heel, Air Back Kick, Charge Dash, Air Snap Kick, Air Back Kick, Straight Line": [70,150,70,150,0,255],
+    "Speed Chain 6: Cutting Line, Air Heel, Air Line Kick, Flicker Step, Rising Heel, Air Drop Heel, Air Back Kick, Straight Line": [70,350,70,350,0,289],
+    "Speed Chain 7: Rising Heel, Air Drop Heel, Air Line Kick, Rising Heel, Air Flick, Air Back Kick, Low Pass": [70,150,70,150,0,276],
+    "Speed Chain 9: Flash Roundhouse, Crossing Lines": [70,150,70,150,200,124],
+    "Speed Chain 10: Rising Heel, Air Drop Heel, Crossing Lines (air)": [70,150,70,150,200,196],
+    "Speed Chain 11: Rising Heel, Air Snap Kick, Hundred Lines (air)": [70,150,70,150,300,143],
+    "Pinball": [70,350,70,350,0,220],
+    "Sky Runner": [70,150,70,150,0,245],
+    "Slingshot": [70,350,70,350,0,265],
+    "Strongest: two lifts, two bounces, finisher": [70,350,70,350,0,289],
+    "Guard Dash into Vertical Liner": [70,200,70,250,0,289] } };
+const CC_STR = () => game.watch ? 1.6 : ({ easy: 0, medium: 0.7, hard: 1.5, hell: 2.2 }[game.diff] ?? 1); // (how much a combo's damage counts when the CPU picks one)
 const ccBare = n => (n || '').replace(/^\d+\.\s/, ''), ccPool = {};
 if (CC_ON) for (const k of Object.keys(CPU_OK)) {
   const seen = new Set(); ccPool[k] = [];
@@ -35516,17 +35549,18 @@ if (CC_ON) for (const k of Object.keys(CPU_OK)) {
     if (!w || seen.has(d) || d.trick || d.vs === 'self') { if (d.cpu && !seen.has(d)) delete d.cpu; continue; }
     seen.add(d); if (!ccPool[k].some(e => ccBare(e.name) === n)) ccPool[k].push(d); if (!DEMOS[k].includes(d)) DEMOS[k].push(d);
     const fused = !!(d.cpu && d.cpu.fused), need0 = d.cpuNeed;
-    d.cpu = { min: w[0], max: w[1], ...(fused ? { fused } : {}) }; d.ccGauge = w[4];
+    d.cpu = { min: w[0], max: w[1], ...(fused ? { fused } : {}) }; d.ccGauge = w[4]; d.ccDmg = w[5] || 150;
     d.cpuOK = (f, kind, dist) => { const o = other(f), g = dist == null ? Math.abs(o.x - f.x) : dist, q = o.key === 'kappa' ? 2 : 0; // (still possible: distance, gauge, form)
       if (kind !== 'juggle' && kind !== 'stun' && (g < w[q] - 12 || g > w[q + 1] + 12) || w[q + 1] < 0) return false;
       if (f.meter < Math.max(w[4], (typeof need0 === 'function' ? need0(f) : need0) || 0) || ((/ram|tackle/i.test(n) || d.steps[0].key === '↓ + Punch + Kick') && f.guard < 40)) return false;
+      if (w[4] >= 200 && w[4] < 300 && f.ctrl && f.ctrl.cfGoal === 3 && o.hp > 300) return false; // (the gauge is being saved for the Lv3)
       if (k === 'alchemist' && fused !== !!f.ch.fused) return false;
       if (k === 'salary') { const m = /^Angel/.test(n) ? 'angel' : /^Devil/.test(n) ? 'devil' : null; if ((f.taMode || null) !== m) return false; }
       return true; };
   }
 }
 // the command of the blow he has just used: a combo that starts with it goes on from there
-const ccKeyOf = i => !i || !i.btn || i.sup || i.grab ? '' : (i.ff ? '→ → + ' : i.bb ? '← ← + ' : i.bf ? '← → + ' : i.down ? '↓ + ' : '') + { lp: 'U', hp: 'I', lk: 'J', hk: 'K' }[i.btn];
+const ccKeyOf = i => i && i.sup && i.down ? '↓ + Punch + Kick' : !i || !i.btn || i.sup || i.grab ? '' : (i.ff ? '→ → + ' : i.bb ? '← ← + ' : i.bf ? '← → + ' : i.down ? '↓ + ' : '') + { lp: 'U', hp: 'I', lk: 'J', hk: 'K' }[i.btn];
 function ccName(d) { // the name on the screen: no number, and Japanese in a Japanese game (a list of moves is cut to its first part)
   const n = ccBare(d.name), j = d.ja || JA_DEMO[d.name] || {}, cut = (s, max, sep) => { s = ccBare(s); if (s.length <= max) return s; const i = s.search(sep); return i > 7 ? s.slice(0, i) : s.slice(0, max - 1) + '…'; };
   return { text: cut(n, 44, /:/), ja: cut((CC_JA[n] || j.n || d.steps.filter(s => s.key !== 'W').map(s => cmdShow(s.key)).join('、')).replace(/捨て身タックル/, 'ガードダッシュ'), 26, /[：（]/) }; }
@@ -35541,22 +35575,36 @@ if (CC_ON) {
       if (o.state === 'attack' && o.move && dist < 280 && o.mf <= o.move.startup + (o.move.active || 0) && !o.hitConnected) return null;
       if (o.state === 'dash' && dist < 220) return null; }
     let at = 0; const key = kind === 'neutral' ? '' : (c && c.ccKey) || '';
+    if (kind === 'juggle') { // (1.8.4) they are up: join any combo at the point where the blow that launched them stands in it, or at a blow that waits for them to come down
+      const live = f.state === 'attack', C = [], J = typeof CPU_JUG !== 'undefined' && (o.ups || 0) + (o.bounces || 0) <= 1 && (CPU_JUG[f.key === 'salary' && f.taMode ? 'salary:' + f.taMode : f.key] || {})[key.replace('→ → + ', 'ff').replace('← ← + ', 'bb').replace('← → + ', 'bf').replace('↓ + ', 'd').replace('Punch + Kick', 'O')];
+      if (J) for (const [n, j, dm] of J) { const d = P.find(q => ccBare(q.name) === n), s = d && d.steps[j]; if (s && (live || s.when !== 'cancel')) C.push([d, j, Math.pow(dm / 150, CC_STR()) * Math.pow(0.4, (c && c.routeHist || []).filter(x => x === n + j).length)]); } // (what is known to connect after this very blow)
+      if (!C.length) for (const d of P) { if (!d.cpuOK(f, kind, dist)) continue; const S1 = d.steps;
+        for (let j = 1; j < S1.length; j++) { const s = S1[j], p = S1[j - 1], same = p.key === key && !!key, jump = s.key === 'W' && S1[j + 1] && S1[j + 1].when === 'airHit';
+          if (!(same && (s.when === 'air' || s.when === 'linkBuf' || jump || (live && s.when === 'cancel')))) continue;
+          C.push([d, j, (same ? 4 : 1) * Math.pow((d.ccDmg || 150) * (S1.length - j) / S1.length / 80, CC_STR())]); } }
+      if (!C.length) return null; if (!J && o.jug > 3) return null; let x = Math.random() * C.reduce((a, b) => a + b[2], 0), q = C[C.length - 1]; for (const e of C) if ((x -= e[2]) <= 0) { q = e; break; }
+      if (c) { c.routeHist = c.routeHist || []; c.routeHist.push(ccBare(q[0].name) + q[1]); if (c.routeHist.length > 6) c.routeHist.shift(); }
+      return { name: q[0].name, demo: q[0].name, steps: q[0].steps, i: q[1], i0: q[1], wait: null, last: 0, shown: true, kind, d: q[0] }; }
     let L = P.filter(d => { if (!d.cpuOK(f, kind, dist)) return false; if (kind === 'neutral') return true;
       if (kind === 'stun') return d.steps.some(s => s.when === 'stun') || d.cpu.min <= 110; // (stunned: every combo that starts up close connects)
-      return d.steps[0].key === key; });
+      return d.steps[0].key === key && d.steps[1] && ['cancel', 'linkBuf'].includes(d.steps[1].when); }); // (a jab goes on only into what really follows it)
+    if (c && c.ccLeft && typeof CPU_MV !== 'undefined') { const R = CPU_MV[f.key === 'salary' && f.taMode ? 'salary:' + f.taMode : f.key] || {}; L = L.filter(d => { const s = d.steps[0], i = s.inp || {}, r = R[(i.ff ? 'ff' : i.bb ? 'bb' : i.down ? 'd' : '') + { lp: 'U', hp: 'I', lk: 'J', hk: 'K' }[i.btn]]; return !r || i.sup || r[2] <= c.ccLeft; }); } // (an opening: only a combo whose first blow is in time)
     if (!L.length) return null;
     if (f.key === 'kagu' || f.key === 'mirai') { const Q = L.filter(d => d.ccGauge); if (Q.length && Math.random() < 0.8) L = Q; } // (with the gauge for it: the combo that ends in a super)
-    const hist = c ? (c.routeHist = c.routeHist || []) : [], W = L.map(d => (1 + d.steps.length * 0.25 + (d.ccGauge ? 0.6 : 0) + (d.bounce >= 2 ? 1 : 0)) * Math.pow(0.3, hist.filter(x => x === d.name).length)); // (long ones a little more often, one just played much less)
+    const hist = c ? (c.routeHist = c.routeHist || []) : [], W = L.map(d => (1 + d.steps.length * 0.25 + (d.ccGauge ? 0.6 : 0) + (d.bounce >= 2 ? 1 : 0)) * Math.pow((d.ccDmg || 150) / 150, CC_STR()) * Math.pow(0.3, hist.filter(x => x === d.name).length)); // (long ones a little more often, one just played much less)
     let x = Math.random() * W.reduce((a, b) => a + b, 0), d = L[L.length - 1]; for (let i = 0; i < L.length; i++) if ((x -= W[i]) <= 0) { d = L[i]; break; }
     hist.push(d.name); if (hist.length > 6) hist.shift();
-    if (kind === 'confirm' || kind === 'juggle') at = 1; else if (kind === 'stun') at = Math.max(0, d.steps.findIndex(s => s.when === 'stun'));
+    if (kind === 'confirm') at = 1; else if (kind === 'stun') at = Math.max(0, d.steps.findIndex(s => s.when === 'stun'));
     return { name: d.name, demo: d.name, steps: d.steps, i: at, i0: at, wait: null, last: 0, shown: true, kind, d }; };
   { const base = CPU.prototype.read; CPU.prototype.read = function (f, frame, o) {
       // an opening: their blow missed or was guarded and they are still recovering
       const P = ccPool[f.key], mv = o && o.state === 'attack' && o.move;
       if (P && !this.route && mv && mv.startup < 900 && o.y <= 0 && f.y <= 0 && f.atkCD <= 0 && (f.state === 'stand' || f.state === 'crouch' || f.state === 'guard') && this.ccPun !== o.serial && !game.demo && !(f.reloadT > 0)) {
         const left = mv.startup + (mv.active || 0) + (mv.recovery || 0) - o.mf; if (o.mf > mv.startup + (mv.active || 0) && left >= 15) { this.ccPun = o.serial;
-          if (Math.random() < cpuP(0.45, 0.8)) { const r = pickRoute(f, 'neutral', Math.abs(o.x - f.x)); if (r && (left >= 24 || /^(↓ \+ )?[UIJK]$/.test(r.steps[0].key))) this.route = r; } } }
+          if (Math.random() < cpuP(0.45, 0.8)) { this.ccLeft = left; const r = pickRoute(f, 'neutral', Math.abs(o.x - f.x)); this.ccLeft = 0; if (r && (typeof CPU_MV !== 'undefined' || left >= 24 || /^(↓ \+ )?[UIJK]$/.test(r.steps[0].key))) this.route = r; } } }
+      // a blow that launches outside a combo: go on at once, while it can still be cancelled
+      if (P && !this.route && !game.demo && f.state === 'attack' && f.move && !f.move.super && f.hitConnected && f.lastResult === 'hit' && o.state === 'knock' && o.juggle && this.ccJ !== f.serial && !f.ch.fused) { this.ccJ = f.serial;
+        if (Math.random() < cpuP(0.5, 0.92)) { const r = pickRoute(f, 'juggle', Math.abs(o.x - f.x)); if (r) { this.route = r; this.chainSeq = null; } } }
       const out = base.apply(this, arguments), r = this.route;
       // Kagura and Mirai: a full gauge is mostly kept for a combo that ends in a super, not thrown away from a distance (up to 15 seconds)
       if (f.key === 'kagu' || f.key === 'mirai') { if (f.meter < 200) this.ccKeep = 0; else if (!this.ccKeep) this.ccKeep = Math.random() < 0.8 ? 900 : -1; else if (this.ccKeep > 1) this.ccKeep--;
@@ -35634,6 +35682,127 @@ if (CS_ON) { const base = CPU.prototype.read; CPU.prototype.read = function (f, 
   if (out && out.btn && !out.sup && !out.grab && (out.ff || out.bb) && o && !game.demo && !this.route && f.y <= 0 && !abReel(o)) { const c = (out.ff ? 'ff' : 'bb') + { lp: 'U', hp: 'I', lk: 'J', hk: 'K' }[out.btn], r = (CPU_MV[csKey(f)] || {})[c];
     if (r && r[4].includes('x') && (Math.abs(o.x - f.x) > r[1] - 10 || o.y > 0)) return { ...out, btn: null, ff: false, bb: false }; }
   return out; }; }
+
+</script>
+<script>
+'use strict';
+/* ================= The CPU uses everything it has (1.8.4, owner: 'proper and strong combo and all of the techniques for all characters ... Tanaka should use different forms properly, a bit faster response') =================
+   Measured before (12 fights per fighter): 141 of 557 commands were never pressed, Tanaka spent 11 % of the time in the devil and none in the angel.
+   (1) Techniques, normals and strings: when the older plans throw one out in open play, the one that fits the distance and was used least lately comes out instead (cfSwap): as many attacks as before,
+       but all of them. Never against a guard (the mix-up picks there), never as a punish, never an armor break (cpu-smart.js picks the moment for those).
+   (2) Air moves by distance (CPU_AIR, measured by tools/qa/cpu-air.js), air supers included. (3) Counter stances: a slow blow it has seen, or the next blow of a string it is already guarding.
+   (4) The gauge has a goal, power-up / Lv2 / Lv3, and is saved for it; supers go out at someone who cannot guard, seldom at someone who can.
+   (5) Tanaka: angel when hurt or short of guard, devil otherwise, his own form in between (launch combos, card and stapler); thinks and reacts 1.3x faster (CF_FAST).
+   Strong combos: the damage column of CPU_OK (js/cpu-combos.js). CF_ON = false switches (1)-(5) off. Loaded after cpu-smart.js. */
+var CF_ON = window.CF_ON !== false;
+const CF_FAST = 1.3;
+const CPU_AIR = {
+  'ninja': {'bfU':[60,380,16],'a:U':[28,108,181,181],'a:I':[28,108,181,181],'a:J':[28,108,181,181],'a:K':[28,108,181,181],'a:dK':[28,188,92,181],'a:ffU':[7,287,92,181],'a:ffI':[7,268,92,181],'a:ffJ':[47,207,92,92],'a:ffK':[47,207,92,92],'a:bbU':[33,127,92,163],'a:bbI':[28,153,92,181],'a:bbK':[7,233,92,181],'a:bbO':[7,348,92,181]},
+  'brawler': {'bfU':[60,320,17],'a:U':[35,115,181,181],'a:I':[35,115,181,181],'a:J':[35,115,181,181],'a:K':[35,115,181,181],'a:dK':[35,164,92,181],'a:ffU':[19,61,92,92],'a:ffI':[4,244,92,181],'a:ffJ':[19,61,92,92],'a:bbI':[4,35,92,181],'a:bbK':[4,195,92,181],'a:bbO':[4,355,92,181]},
+  'staff': {'bfU':[60,380,16],'bfI':[60,380,17],'a:U':[16,224,228,238],'a:I':[16,263,228,238],'a:J':[16,183,228,238],'a:K':[16,224,228,238],'a:dK':[16,224,188,238],'a:ffI':[16,343,188,238],'a:bbI':[16,304,188,238],'a:bbK':[16,304,188,238],'a:bbO':[16,343,188,238]},
+  'psychic': {'a:ffI':[20,340,92,181],'a:bbK':[20,340,92,181]},
+  'paladin': {'bfU':[60,380,16],'bfI':[60,380,17],'a:U':[48,208,123,123],'a:I':[48,208,123,123],'a:J':[48,128,123,123],'a:K':[48,128,123,123],'a:ffI':[24,184,73,123],'a:bbK':[24,184,73,123]},
+  'kappa': {'bfU':[60,380,16],'bfI':[60,200,17],'a:U':[7,153,193,200],'a:I':[7,153,193,200],'a:J':[7,153,193,200],'a:K':[7,108,193,200],'a:ffI':[7,127,130,200],'a:bbK':[7,153,130,200]},
+  'gunman': {'bfU':[60,260,16],'bfI':[60,320,25],'a:U':[7,233,178,190],'a:I':[7,233,178,190],'a:J':[7,233,178,190],'a:K':[7,268,178,190],'a:ffI':[7,233,111,190],'a:bbK':[7,233,111,190]},
+  'salary': {'bfU':[60,380,15],'bfI':[60,380,18],'bfK':[60,260,14],'a:U':[31,111,181,181],'a:I':[31,111,181,181],'a:J':[31,111,181,181],'a:K':[31,111,181,181],'a:ffI':[2,132,92,181],'a:bbK':[2,158,92,181]},
+  'salary:angel': {'bfK':[60,260,14],'a:ffI':[2,191,92,181],'a:bbK':[2,191,92,181]},
+  'salary:devil': {'bfK':[60,260,14],'a:ffI':[2,191,92,181],'a:bbK':[2,191,92,181]},
+  'alchemist': {'a:U':[51,211,181,181],'a:I':[51,131,181,181],'a:J':[28,188,163,163],'a:K':[51,211,181,181],'a:ffU':[12,211,92,181],'a:ffI':[51,291,181,181],'a:ffJ':[12,268,92,181],'a:ffK':[12,268,92,181],'a:bbI':[12,211,92,181],'a:bbJ':[12,131,92,181]},
+  'kagu': {'bfU':[60,380,16],'a:U':[6,197,193,200],'a:I':[6,197,193,200],'a:J':[6,197,193,200],'a:K':[6,166,193,200],'a:ffI':[64,277,130,200],'a:bbK':[6,277,130,200],'a:bbO':[6,357,130,200],'a:ffO':[6,357,130,200]},
+  'mirai': {'bfU':[60,380,17],'a:U':[11,149,219,224],'a:I':[11,149,219,224],'a:J':[11,149,219,224],'a:K':[11,106,219,224],'a:ffU':[186,346,177,224],'a:ffI':[11,281,177,224],'a:ffJ':[11,149,177,224],'a:ffK':[11,149,177,224],'a:bbI':[186,346,177,224],'a:bbJ':[11,69,177,224],'a:bbK':[106,346,177,224],'a:bfU':[41,41,177,177],'a:bbO':[11,346,177,224],'a:ffO':[11,346,177,224]},
+  'tamer': {'bfU':[60,380,21],'a:U':[86,197,226,235],'a:I':[6,117,226,235],'a:J':[6,117,226,235],'a:K':[86,197,226,235],'a:ffI':[37,357,184,235],'a:bbK':[6,224,184,235],'a:bbO':[6,357,184,235],'a:ffO':[6,357,184,235]},
+  'miles': {'a:U':[20,180,168,223],'a:I':[20,180,168,223],'a:J':[20,140,168,223],'a:K':[20,180,168,223],'a:dK':[20,180,168,223],'a:ffI':[30,270,168,168],'a:ffJ':[30,270,168,168],'a:ffK':[20,340,168,223],'a:bbI':[30,190,168,168],'a:bbJ':[30,270,168,168],'a:bbK':[30,270,168,168],'a:bbO':[20,340,168,223],'a:ffO':[20,340,168,223]} };
+// measured by tools/qa/cpu-juggles.js: after this command has launched them, go on with that combo from that step: [combo, step, damage]
+const CPU_JUG = {
+  'ninja': {"dO":[["Strongest: two lifts, two bounces, finisher",2,249],["Strongest: two lifts, two bounces, finisher",4,241],["Dragon Drop Kick into Dog Cross Fang",1,217],["Strongest: two lifts, two bounces, finisher",5,206],["Air chain → Bird Wheel → Triangle Kick → Back Kick",1,190],["Heavy air normal ends the chain (lands first)",1,181],["Uppercut launcher → Kunai Rain → Clone → Claw",1,178]],"dI":[["Strongest: two lifts, two bounces, finisher",2,247],["Dragon Drop Kick into Dog Cross Fang",1,215],["Strongest: two lifts, two bounces, finisher",4,212],["Strongest: two lifts, two bounces, finisher",5,204],["Air chain → Bird Wheel → Triangle Kick → Back Kick",1,188],["Heavy air normal ends the chain (lands first)",1,179],["Uppercut launcher → Kunai Rain → Clone → Claw",1,176]],"ffK":[["Strongest: two lifts, two bounces, finisher",1,289],["Strongest: two lifts, two bounces, finisher",2,270],["Strongest: two lifts, two bounces, finisher",4,261],["Dragon Drop Kick into Dog Cross Fang",1,237],["Strongest: two lifts, two bounces, finisher",5,226],["Air chain → Bird Wheel → Triangle Kick → Back Kick",1,210],["Heavy air normal ends the chain (lands first)",1,201]],"bbK":[["Strongest: two lifts, two bounces, finisher",1,289],["Strongest: two lifts, two bounces, finisher",2,264],["Strongest: two lifts, two bounces, finisher",4,255],["Dragon Drop Kick into Dog Cross Fang",1,231],["Strongest: two lifts, two bounces, finisher",5,220],["Air chain → Bird Wheel → Triangle Kick → Back Kick",1,204],["Heavy air normal ends the chain (lands first)",1,195]]},
+  'brawler': {"dO":[["Strongest: two lifts, two bounces, finisher",1,263],["Strongest: two lifts, two bounces, finisher",2,263],["Shoulder Charge into Qi Scoop",1,244],["Longest: two lifts and two bounces",2,222],["Cyclone Lariat into Qi Sweep",1,214],["Longest: two lifts and two bounces",1,201],["Strongest: two lifts, two bounces, finisher",3,191]],"dI":[["Strongest: two lifts, two bounces, finisher",2,255],["Shoulder Charge into Qi Scoop",1,254],["Cyclone Lariat into Qi Sweep",1,233],["Longest: two lifts and two bounces",1,220],["Longest: two lifts and two bounces",2,216],["Strongest: two lifts, two bounces, finisher",3,210],["Cyclone Lariat into Qi Sweep",2,209]],"ffK":[["Shoulder Charge into Qi Scoop",1,240],["Cyclone Lariat into Qi Sweep",1,228],["Strongest: two lifts, two bounces, finisher",5,224],["Longest: two lifts and two bounces",2,215],["Shoulder Charge into Qi Scoop",2,194],["Longest: two lifts and two bounces",3,171],["Qi Drive Palm into Qi Sweep",2,168]]},
+  'staff': {"dO":[["Strongest: two lifts, two bounces, finisher",1,278],["Strongest: two lifts, two bounces, finisher",3,265],["Guard Dash into Low Sweep",1,248],["Back Vault Sweep into Low Staff Stabs",1,216],["Windmill Swing into Sliding Sweep",2,216],["Strongest: two lifts, two bounces, finisher",4,190],["Guard Dash into Low Sweep",2,182]],"dI":[["Strongest: two lifts, two bounces, finisher",1,289],["Strongest: two lifts, two bounces, finisher",3,277],["Strongest: two lifts, two bounces, finisher",4,202],["Guard Dash into Low Sweep",1,194],["Whirling Staff Rush air chain",1,192],["Back Vault Sweep into Low Staff Stabs",1,158],["Back Vault Sweep into Low Staff Stabs",2,158]],"bbK":[["Strongest: two lifts, two bounces, finisher",3,217],["Back Vault Sweep into Low Staff Stabs",1,176],["Windmill Swing into Sliding Sweep",2,175],["Strongest: two lifts, two bounces, finisher",4,153],["Guard Dash into Low Sweep",1,149],["Guard Dash into Low Sweep",2,146],["Strongest: two lifts, two bounces, finisher",6,132]]},
+  'psychic': {"dO":[["Guard Dash into Crystal Meteor",1,280],["Strongest: two lifts, two bounces, finisher",1,275],["Sky Fist into Rune Burst",1,239],["Strongest: two lifts, two bounces, finisher",3,233],["Strongest: two lifts, two bounces, finisher",4,228],["Longest: two lifts and two bounces",1,218],["Guard Dash into Crystal Meteor",4,204]],"dK":[["Guard Dash into Crystal Meteor",1,286],["Strongest: two lifts, two bounces, finisher",1,281],["Sky Fist into Rune Burst",1,245],["Strongest: two lifts, two bounces, finisher",3,239],["Strongest: two lifts, two bounces, finisher",4,234],["Longest: two lifts and two bounces",1,224],["Guard Dash into Crystal Meteor",4,210]],"ffI":[["Guard Dash into Crystal Meteor",3,268],["Sky Fist into Rune Burst",2,264],["Strongest: two lifts, two bounces, finisher",3,260],["Strongest: two lifts, two bounces, finisher",4,255],["Guard Dash into Crystal Meteor",4,231],["Falling Star: two juggles",1,218],["Max combo: lift, lift, bounce",1,216]],"ffJ":[["Guard Dash into Crystal Meteor",1,233],["Strongest: two lifts, two bounces, finisher",1,228],["Strongest: two lifts, two bounces, finisher",3,186],["Strongest: two lifts, two bounces, finisher",4,181],["Guard Dash into Crystal Meteor",4,157],["Sky Fist into Rune Burst",2,151],["Falling Star: two juggles",1,144]],"bbU":[["Guard Dash into Crystal Meteor",1,238],["Strongest: two lifts, two bounces, finisher",1,233],["Sky Fist into Rune Burst",1,197],["Sky Fist into Rune Burst",2,195],["Strongest: two lifts, two bounces, finisher",3,191],["Strongest: two lifts, two bounces, finisher",4,186],["Longest: two lifts and two bounces",1,176]],"bbJ":[["Guard Dash into Crystal Meteor",1,289],["Strongest: two lifts, two bounces, finisher",1,286],["Strongest: two lifts, two bounces, finisher",3,244],["Strongest: two lifts, two bounces, finisher",4,239],["Guard Dash into Crystal Meteor",4,215],["Sky Fist into Rune Burst",2,209],["Falling Star: two juggles",1,202]]},
+  'paladin': {"dO":[["Strongest: two lifts, two bounces, finisher",2,228],["Guard Dash into Crouch Sword Poke",1,189],["Strongest: two lifts, two bounces, finisher",3,181],["Shield Trip into Low Cut 2",1,155],["Guard Dash into Crouch Sword Poke",2,141],["Max combo: bounce, lift",1,137],["Shield Trip into Low Cut 2",2,134]],"I":[["Heavy Thrust into Judgement Thrust",1,217],["Shield Trip into Low Cut 2",1,141],["Heavy Thrust into Crusader Leap",1,124],["Strongest: two lifts, two bounces, finisher",5,110]],"dI":[["Strongest: two lifts, two bounces, finisher",2,243],["Guard Dash into Crouch Sword Poke",1,204],["Shield Trip into Low Cut 2",1,160],["Guard Dash into Crouch Sword Poke",2,156],["Max combo: bounce, lift",1,152],["Strongest: two lifts, two bounces, finisher",3,150],["Shield Trip into Low Cut 2",2,148]],"dJ":[["Heavy Thrust into Judgement Thrust",1,200],["Shield Trip into Low Cut 2",1,151],["Heavy Thrust into Crusader Leap",1,107]],"ffI":[["Strongest: two lifts, two bounces, finisher",2,260],["Guard Dash into Crouch Sword Poke",1,221],["Strongest: two lifts, two bounces, finisher",3,213],["Shield Trip into Low Cut 2",1,192],["Guard Dash into Crouch Sword Poke",2,173],["Max combo: bounce, lift",1,169],["Heaven’s Rise launcher",1,161]],"ffK":[["Strongest: two lifts, two bounces, finisher",1,289],["Strongest: two lifts, two bounces, finisher",2,269],["Heavy Thrust into Judgement Thrust",2,224],["Guard Dash into Crouch Sword Poke",1,217],["Heavy Thrust into Judgement Thrust",4,209],["Shield Trip into Low Cut 2",2,175],["Shield Trip into Low Cut 2",1,173]]},
+  'kappa': {"dO":[["Strongest: two lifts, two bounces, finisher",1,260],["Guard Dash into Belly Trip",1,221],["Strongest: two lifts, two bounces, finisher",2,212],["Surfacing Rake into Belly Trip",1,176],["Surfacing Rake into Belly Trip",2,150],["Beak Snap into Pounce",1,142],["Rending Claws into Geyser",1,141]],"J":[["Crawling Swipe into Belly Dive",1,178],["Beak Snap into Pounce",1,127],["Rending Claws into Geyser",1,126]],"dI":[["Guard Dash into Belly Trip",1,231],["Strongest: two lifts, two bounces, finisher",1,222],["Strongest: two lifts, two bounces, finisher",2,222],["Surfacing Rake into Belly Trip",1,186],["Surfacing Rake into Belly Trip",2,160],["Beak Snap into Pounce",1,152],["Rending Claws into Geyser",1,151]],"dJ":[["Crawling Swipe into Belly Dive",1,179],["Beak Snap into Pounce",1,124],["Rending Claws into Geyser",1,123]],"ffK":[["Strongest: two lifts, two bounces, finisher",1,289],["Strongest: two lifts, two bounces, finisher",2,239],["Crawling Swipe into Belly Dive",1,237],["Surfacing Rake into Belly Trip",1,203],["Crawling Swipe into Belly Dive",2,202],["Guard Dash into Belly Trip",1,200],["Surfacing Rake into Belly Trip",2,177]],"bbK":[["Guard Dash into Belly Trip",1,247],["Strongest: two lifts, two bounces, finisher",2,238],["Surfacing Rake into Belly Trip",1,202],["Surfacing Rake into Belly Trip",2,176],["Beak Snap into Pounce",1,168],["Rending Claws into Geyser",1,167],["Shell Drop bounces",1,163]]},
+  'gunman': {"dO":[["Strongest: two lifts, two bounces, finisher",1,270],["Guard Dash into Air Fan",1,211],["Longest: two lifts and two bounces",1,210],["Strongest: two lifts, two bounces, finisher",5,191],["Ricochet Dive bounces them",1,175],["Ground Shot into Shin Shot",3,167],["Jesse mid-air: juggle",1,153]],"dI":[["Strongest: two lifts, two bounces, finisher",1,289],["Guard Dash into Air Fan",1,230],["Longest: two lifts and two bounces",1,229],["Strongest: two lifts, two bounces, finisher",5,210],["Ricochet Dive bounces them",1,194],["Jesse mid-air: juggle",1,172],["Ground Shot into Shin Shot",3,168]]},
+  'salary': {"dO":[["Longest: three lifts and three bounces",2,276],["Longest: three lifts and three bounces",1,270],["Longest: three lifts and three bounces",6,264],["Longest: three lifts and three bounces",5,260],["Longest: three lifts and three bounces",3,257],["Angel: ascension, halo, devil",1,252],["Angel: bow uppercut, devil",1,251]],"dI":[["Longest: three lifts and three bounces",1,289],["Longest: three lifts and three bounces",3,289],["Longest: three lifts and three bounces",5,289],["Angel: bow uppercut, devil",1,276],["Longest: three lifts and three bounces",2,275],["Angel: two halos, glide, devil",1,272],["Longest: three lifts and three bounces",6,268]],"ffI":[["Longest: three lifts and three bounces",3,287],["Longest: three lifts and three bounces",1,281],["Angel: bow uppercut, devil",1,281],["Longest: three lifts and three bounces",6,275],["Longest: three lifts and three bounces",2,270],["Angel: two halos, glide, devil",1,268],["Longest: three lifts and three bounces",5,264]],"ffJ":[["Longest: three lifts and three bounces",1,289],["Longest: three lifts and three bounces",5,289],["Longest: three lifts and three bounces",3,279],["Angel: bow uppercut, devil",1,273],["Longest: three lifts and three bounces",6,265],["Angel: ascension, halo, devil",1,263],["Longest: three lifts and three bounces",4,260]],"bfK":[["Longest: three lifts and three bounces",1,289],["Longest: three lifts and three bounces",6,289],["Longest: three lifts and three bounces",3,287],["Angel: bow uppercut, devil",1,281],["Longest: three lifts and three bounces",2,270],["Angel: two halos, glide, devil",1,268],["Launch: Briefcase Smash, angel then devil (3 bounces)",2,261]]},
+  'salary:angel': {"dO":[["Longest: three lifts and three bounces",5,280],["Longest: three lifts and three bounces",6,277],["Angel: bow uppercut, devil",1,271],["Angel: two halos, glide, devil",1,269],["Launch: Overtime Uppercut, devil then angel (3 bounces)",1,253],["Launch: Overtime Uppercut, devil then angel (3 bounces)",2,253],["Angel: ascension, halo, devil",1,253]],"dI":[["Angel: bow uppercut, devil",1,289],["Angel: two halos, glide, devil",1,282],["Longest: three lifts and three bounces",6,278],["Angel: ascension, halo, devil",1,272],["Longest: three lifts and three bounces",5,256],["Launch: Overtime Uppercut, devil then angel (3 bounces)",2,253],["Launch: Overtime Uppercut, devil then angel, short (3 bounces)",2,252]],"ffJ":[["Longest: three lifts and three bounces",3,289],["Angel: bow uppercut, devil",1,287],["Longest: three lifts and three bounces",4,279],["Longest: three lifts and three bounces",6,273],["Angel: ascension, halo, devil",1,265],["Angel: glide and two halos",1,265],["Longest: three lifts and three bounces",5,253]],"ffK":[["Longest: three lifts and three bounces",6,289],["Angel: ascension, halo, devil",1,289],["Angel: bow uppercut, devil",1,289],["Longest: three lifts and three bounces",5,273],["Launch: Overtime Uppercut, devil then angel (3 bounces)",2,270],["Launch: Overtime Uppercut, devil then angel, short (3 bounces)",2,269],["Launch: Overtime Uppercut, devil then angel (3 bounces)",1,268]],"bfK":[["Angel: bow uppercut, devil",1,289],["Launch: Overtime Uppercut, devil then angel, short (3 bounces)",1,288],["Longest: three lifts and three bounces",6,286],["Angel: ascension, halo, devil",1,280],["Longest: three lifts and three bounces",5,277],["Launch: Overtime Uppercut, devil then angel (3 bounces)",2,261],["Launch: Overtime Uppercut, devil then angel, short (3 bounces)",2,260]]},
+  'salary:devil': {"dO":[["Longest: three lifts and three bounces",2,289],["Devil: tail, pitchfork, geyser, angel",1,289],["Devil: tail, pitchfork, bow, angel",1,289],["Longest: three lifts and three bounces",3,287],["Devil: bow, pitchfork, claws",1,270],["Launch: Briefcase Smash, angel then devil (3 bounces)",1,268],["Launch: Briefcase Smash, angel then devil (3 bounces)",2,261]],"dI":[["Longest: three lifts and three bounces",2,289],["Longest: three lifts and three bounces",3,289],["Devil: tail, pitchfork, geyser, angel",1,289],["Devil: tail, pitchfork, bow, angel",1,289],["Devil: bow, pitchfork, claws",1,289],["Launch: Briefcase Smash, angel then devil (3 bounces)",1,286],["Longest: three lifts and three bounces",9,279]],"ffJ":[["Longest: three lifts and three bounces",3,289],["Longest: three lifts and three bounces",8,289],["Launch: Briefcase Smash, angel then devil (3 bounces)",2,275]],"ffK":[["Devil: tail, pitchfork, geyser, angel",1,289],["Devil: tail, pitchfork, bow, angel",1,289],["Devil: bow, pitchfork, claws",1,288],["Longest: three lifts and three bounces",3,282],["Longest: three lifts and three bounces",8,274],["Longest: three lifts and three bounces",9,269],["Launch: Briefcase Smash, angel then devil (3 bounces)",2,256]],"bfK":[["Longest: three lifts and three bounces",2,289],["Longest: three lifts and three bounces",3,289],["Longest: three lifts and three bounces",8,289],["Launch: Briefcase Smash, angel then devil (3 bounces)",1,281],["Longest: three lifts and three bounces",9,274],["Launch: Briefcase Smash, angel then devil (3 bounces)",2,261],["Devil: tail, pitchfork, geyser, angel",2,258]]},
+  'alchemist': {"dO":[["Ring Wheel juggle",3,184],["Juggle ender: the Golem Meteor",1,152],["Juggle ender: the Golem Meteor",3,146],["Strongest: two lifts, two bounces, finisher",3,146],["Grip: stairs into the golem meteor",2,138],["Shard Fan juggle",3,134],["Shard Fan juggle",4,129]],"dI":[["Ring Wheel juggle",3,173],["Juggle ender: the Golem Meteor",1,141],["Juggle ender: the Golem Meteor",3,135],["Strongest: two lifts, two bounces, finisher",3,135],["Grip: stairs into the golem meteor",2,127],["Shard Fan juggle",3,123],["Shard Fan juggle",4,118]],"ffI":[["Ring Wheel juggle",3,184],["Juggle ender: the Golem Meteor",1,152],["Strongest: two lifts, two bounces, finisher",2,149],["Juggle ender: the Golem Meteor",3,146],["Grip: stairs into the golem meteor",2,138],["Shard Fan juggle",3,134],["Shard Fan juggle",4,129]],"bbJ":[["Ring Wheel juggle",3,190],["Juggle ender: the Golem Meteor",3,152],["Grip: stairs into the golem meteor",5,129],["Shard Fan juggle",5,129],["Ring Wheel juggle",4,121],["Tornado: stairs and the pillar",4,98]]},
+  'kagu': {"dO":[["Rising Wind, Spark Turn, Rising Wind, Spark Turn, Fire Pillar",1,278],["Kesa, Fire Pillar, Spark Turn, Fire Pillar, Spark Turn, Bonfire Moon",2,260],["Fire Pillar, Spark Turn, Rising Wind, Spark Turn, Kesa Cut",2,252],["Fire Pillar, Spark Turn, Rising Wind, Spark Turn, Kesa Cut",5,249],["Rising Wind, Spark Turn, Rising Wind, Spark Turn, Fire Pillar",4,248],["Guard Dash: drawn fire",1,244],["Guard Dash: spark turn",1,242]],"dI":[["Rising Wind, Spark Turn, Rising Wind, Spark Turn, Fire Pillar",1,273],["Kesa, Fire Pillar, Spark Turn, Fire Pillar, Spark Turn, Bonfire Moon",2,263],["Three rising winds",1,263],["Guard Dash: drawn fire",1,260],["Two winds and a kesa",1,250],["Fire Pillar, Spark Turn, Rising Wind, Spark Turn, Kesa Cut",2,247],["Kesa, Fire Pillar, Spark Turn, Fire Pillar, Spark Turn, Bonfire Moon",6,244]],"ffK":[["Fire Pillar, Spark Turn, Rising Wind, Spark Turn, Kesa Cut",2,289],["Kesa, Fire Pillar, Spark Turn, Fire Pillar, Spark Turn, Bonfire Moon",2,289],["Kesa, Fire Pillar, Spark Turn, Fire Pillar, Spark Turn, Bonfire Moon",5,289],["Kesa, Fire Pillar, Spark Turn, Fire Pillar, Spark Turn, Bonfire Moon",6,289],["Rising Wind, Spark Turn, Rising Wind, Spark Turn, Fire Pillar",1,289],["Rising Wind, Spark Turn, Rising Wind, Spark Turn, Fire Pillar",4,289],["Pillar and shin reaps",2,289]]},
+  'mirai': {"dO":[["Strongest: two lifts, two bounces, finisher",1,289],["Guard Dash: balloons and whirlwind",1,274],["Twin balloons, charge, jet rush",1,259],["Guard Dash: balloons and whirlwind",3,247],["Twin balloons, jet knuckle",1,243],["Strongest: two lifts, two bounces, finisher",2,238],["Roller Kick, plunge and heels",1,235]],"dI":[["Strongest: two lifts, two bounces, finisher",1,287],["Guard Dash: balloons and whirlwind",1,266],["Twin balloons, charge, jet rush",1,251],["Roller Kick, double charge",1,247],["Guard Dash: balloons and whirlwind",3,239],["Twin balloons, jet knuckle",1,235],["Guard Dash: balloon and loop",1,232]]},
+  'tamer': {"dO":[["Hunt Chain 5: Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut",4,220],["Pack Route: Pack Relay",2,220],["Strongest: two lifts, two bounces, finisher",2,220],["Hunt Chain 1: Don: Uppercut, Sora: Air Sweep, Sora: Spin, Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Charge",1,213],["Hunt Chain 2: Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut, Sora: Air Butt, Sora: Spin, Don: Charge",1,210],["Hunt Chain 5: Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut",1,209],["Pack Route: Sky Hunt",3,208]],"dI":[["Hunt Chain 5: Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut",4,231],["Strongest: two lifts, two bounces, finisher",2,231],["Pack Route: Pack Relay",2,225],["Hunt Chain 1: Don: Uppercut, Sora: Air Sweep, Sora: Spin, Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Charge",1,224],["Hunt Chain 2: Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut, Sora: Air Butt, Sora: Spin, Don: Charge",1,221],["Hunt Chain 5: Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut",1,220],["Pack Route: Sky Hunt",3,219]],"ffI":[["Strongest: two lifts, two bounces, finisher",1,289],["Hunt Chain 1: Don: Uppercut, Sora: Air Sweep, Sora: Spin, Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Charge",3,224],["Hunt Chain 2: Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut, Sora: Air Butt, Sora: Spin, Don: Charge",3,224],["Hunt Chain 5: Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut",4,220],["Strongest: two lifts, two bounces, finisher",2,220],["Garu: Claw Swipe into Shin Jab",2,216],["Pack Route: Pack Relay",1,214]],"ffJ":[["Hunt Chain 5: Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut",4,213],["Strongest: two lifts, two bounces, finisher",2,213],["Garu: Claw Swipe into Shin Jab",2,209],["Hunt Chain 1: Don: Uppercut, Sora: Air Sweep, Sora: Spin, Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Charge",1,206],["Pack Route: Pack Relay",2,205],["Hunt Chain 2: Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut, Sora: Air Butt, Sora: Spin, Don: Charge",1,203],["Hunt Chain 5: Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut",1,202]],"bbI":[["Strongest: two lifts, two bounces, finisher",2,218],["Hunt Chain 5: Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut",4,215],["Pack Route: Pack Relay",2,215],["Hunt Chain 1: Don: Uppercut, Sora: Air Sweep, Sora: Spin, Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Charge",1,207],["Hunt Chain 2: Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut, Sora: Air Butt, Sora: Spin, Don: Charge",1,205],["Pack Route: Sky Hunt",4,204],["Hunt Chain 5: Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut",1,203]]},
+  'miles': {"dO":[["Speed Chain 3: Cutting Line, Air Drop Heel, Air Line Kick, Rising Heel, Air Heel, Air Back Kick, Straight Line",1,264],["Guard Dash into Vertical Liner",1,248],["Speed Chain 7: Rising Heel, Air Drop Heel, Air Line Kick, Rising Heel, Air Flick, Air Back Kick, Low Pass",1,242],["Speed Chain 6: Cutting Line, Air Heel, Air Line Kick, Flicker Step, Rising Heel, Air Drop Heel, Air Back Kick, Straight Line",1,231],["Strongest: two lifts, two bounces, finisher",1,227],["Guard Dash into Vertical Liner",2,226],["Speed Chain 2: Rising Heel, Air Heel, Air Back Kick, Rising Heel, Air Snap Kick, Air Back Kick, Straight Line",1,222]],"dI":[["Speed Chain 3: Cutting Line, Air Drop Heel, Air Line Kick, Rising Heel, Air Heel, Air Back Kick, Straight Line",1,257],["Guard Dash into Vertical Liner",1,241],["Speed Chain 7: Rising Heel, Air Drop Heel, Air Line Kick, Rising Heel, Air Flick, Air Back Kick, Low Pass",1,235],["Speed Chain 6: Cutting Line, Air Heel, Air Line Kick, Flicker Step, Rising Heel, Air Drop Heel, Air Back Kick, Straight Line",1,224],["Guard Dash into Vertical Liner",2,221],["Strongest: two lifts, two bounces, finisher",1,220],["Strongest: two lifts, two bounces, finisher",2,216]],"dJ":[["Speed Chain 2: Rising Heel, Air Heel, Air Back Kick, Rising Heel, Air Snap Kick, Air Back Kick, Straight Line",3,169],["Speed Chain 5: Rising Heel, Air Heel, Air Back Kick, Charge Dash, Air Snap Kick, Air Back Kick, Straight Line",3,161]],"ffI":[["Speed Chain 2: Rising Heel, Air Heel, Air Back Kick, Rising Heel, Air Snap Kick, Air Back Kick, Straight Line",1,289],["Speed Chain 5: Rising Heel, Air Heel, Air Back Kick, Charge Dash, Air Snap Kick, Air Back Kick, Straight Line",1,289],["Speed Chain 6: Cutting Line, Air Heel, Air Line Kick, Flicker Step, Rising Heel, Air Drop Heel, Air Back Kick, Straight Line",1,289],["Strongest: two lifts, two bounces, finisher",1,289],["Guard Dash into Vertical Liner",1,289],["Speed Chain 3: Cutting Line, Air Drop Heel, Air Line Kick, Rising Heel, Air Heel, Air Back Kick, Straight Line",1,275],["Speed Chain 3: Cutting Line, Air Drop Heel, Air Line Kick, Rising Heel, Air Heel, Air Back Kick, Straight Line",4,267]]} };
+// moves that do no damage by themselves, or that the ground table has no row for: [near, far]
+const CF_X = { psychic: { bbI: [230, 410] }, paladin: { bbJ: [220, 500] }, kappa: { bbJ: [60, 220] }, alchemist: { ffU: [150, 420], ffK: [110, 380] }, miles: { ffU: [130, 330], bbU: [60, 220], bbJ: [180, 420] }, 'salary:angel': { bbU: [320, 700] }, 'salary:devil': { bbJ: [90, 260] } };
+const CF_PARRY = { ninja: ['bbU'], brawler: ['bbU'], staff: ['bbU'], paladin: ['bbU', 'bbI', 'bbK'], kappa: ['bbU'], gunman: ['bbK'], salary: ['bbU', 'bbJ'], 'salary:angel': ['bbJ'], 'salary:devil': ['bbU'], alchemist: ['bbK'], kagu: ['bbU', 'bbJ'], mirai: ['bbU'], tamer: ['bbU'] };
+const cfLvl = () => game.watch ? 0.9 : ({ easy: 0.15, medium: 0.45, hard: 0.7, hell: 0.9 }[game.diff] ?? 0.5);
+const cfOut = c => { const p = c.replace(/^a:/, '').slice(0, -1), b = c.slice(-1); return { h: 0, down: p === 'd', up: false, btn: b === 'O' ? 'hp' : { U: 'lp', I: 'hp', J: 'lk', K: 'hk' }[b], sup: b === 'O', ff: p === 'ff', bb: p === 'bb', bf: p === 'bf', charge: false }; };
+const cfIdOf = i => (i.ff ? 'ff' : i.bb ? 'bb' : i.bf ? 'bf' : i.down ? 'd' : '') + { lp: 'U', hp: 'I', lk: 'J', hk: 'K' }[i.btn];
+const cfOpen = o => ['knock', 'hitstun', 'stunned', 'gbreak', 'recover', 'land'].includes(o.state) || (o.state === 'attack' && !!o.move && o.move.startup < 900 && o.mf > o.move.startup + (o.move.active || 0) && busyLeft(o) >= 10);
+const cfPick = (c, L) => { // [id, weight]: the one used least lately
+  const H = c.cfUse = c.cfUse || []; let tot = 0; const W = L.map(([id, w]) => { const n = H.filter(x => x === id).length, v = w * Math.pow(0.25, n); tot += v; return v; });
+  let x = Math.random() * tot; for (let i = 0; i < L.length; i++) if ((x -= W[i]) <= 0) return L[i][0]; return L.length ? L[L.length - 1][0] : null; };
+const cfNote = (c, id) => { const H = c.cfUse = c.cfUse || []; H.push(id); if (H.length > 24) H.shift(); };
+const cfStr = {}, cfStrings = k => cfStr[k] || (cfStr[k] = trainList(k).filter(r => !r.form && !r.sup && !r.long && r.steps.length > 1 && r.steps.every(s => /^(↓ \+ )?[UIJK]$/.test(s.key))).map(r => r.steps.map(s => (s.inp.down ? 'd' : '') + s.inp.btn)));
+function cfTech(f, o, dist) { const k = csKey(f), L = [];
+  for (const [c, r] of Object.entries(CPU_MV[k] || {})) { if (!/^(ff|bb)/.test(c) || r[4].includes('x') || dist > r[1] - 10 || (r[0] > 60 && dist < r[0])) continue; L.push([c, (r[2] > 28 ? 0.5 : 1) * (r[3] < -30 ? 0.45 : r[3] < -20 ? 0.7 : 1) * (dist < 110 && r[3] < -14 ? 0.5 : 1)]); }
+  for (const [c, r] of Object.entries(CPU_AIR[k] || {})) if (/^bf/.test(c) && dist >= Math.max(110, r[0]) && dist <= r[1]) L.push([c, 0.8]);
+  for (const [c, r] of Object.entries(CF_X[k] || {})) if (dist >= r[0] && dist <= r[1] && !(k === 'paladin' && f.guard < 85) && !(k === 'alchemist' && f.gw)) L.push([c, 0.6]);
+  return L; }
+// what the older plans throw out in open play is swapped for a move of the same sort
+function cfSwap(c, f, o, out) {
+  if (!out || !out.btn || out.sup || out.grab || out.held || out.fuse || c.route || f.y > 0 || o.y > 0 || f.ch.fused || f.reloadT > 0 || f.state === 'attack' || f.state === 'getup' || !['stand', 'walk', 'crouch', 'dash'].includes(o.state) || !CPU_MV[f.key]) return out;
+  if (f.key === 'gunman' && Math.random() < 0.6) return out; // (Jesse's own plan keeps her distance and counts her bullets: only some of it is swapped)
+  const dist = Math.abs(o.x - f.x), k = csKey(f);
+  if (out.ff || out.bb || out.bf) { const id0 = cfIdOf(out), r0 = (CPU_MV[k] || {})[id0]; if ((CF_PARRY[k] || []).includes(id0) || (r0 && r0[4].includes('x')) || (f.key === 'salary' && out.bb && ['hp', 'hk'].includes(out.btn))) return out;
+    const L = cfTech(f, o, dist), id = cfPick(c, L); if (!id) return out; cfNote(c, id); return { ...out, ...cfOut(id), h: 0 }; }
+  if ((c.chainSeq && c.chainSeq.length) || (Math.random() < 0.35 && cfStrings(f.key).length && !(f.key === 'salary' && f.taMode))) { /* (a string: one opener is as good as another) */ const S0 = cfStrings(f.key).filter(s => { const n = s[0][0] !== 'd' && (CPU_MV[k] || {})[{ lp: 'U', hp: 'I', lk: 'J', hk: 'K' }[s[0]]]; return n && dist <= n[1]; });
+    if (!S0.length) return out; const id = cfPick(c, S0.map(s => [s.join(), 1])), s = S0.find(q => q.join() === id); cfNote(c, id); c.chainSeq = s.slice(1); return { ...out, btn: s[0], down: false }; }
+  const L = Object.entries(CPU_MV[k] || {}).filter(([q, r]) => q.length <= 2 && !/^(ff|bb)/.test(q) && dist <= r[1] - 5).map(([q, r]) => [q, (r[2] > 20 ? 0.6 : 1) * (r[3] < -20 ? 0.6 : 1)]), id = L.length > 1 && cfPick(c, L);
+  if (!id) return out; cfNote(c, id); return { ...out, ...cfOut(id), h: out.h || 0 }; }
+// in the air: one decision a jump, pressed where the move really reaches
+function cfAir(c, f, frame, o) {
+  if (f.state !== 'jump') { c.cfJ = null; return null; } if (f.airAttacked || o.state === 'down' || o.state === 'getup' || c.route || f.ch.fused || f.reloadT > 0 || !(o.y <= 12 || o.state === 'knock')) return null;
+  const k = csKey(f), T = CPU_AIR[k] || {}, dist = Math.abs(o.x - f.x), fwd = (o.x - f.x) * f.facing > 0, tall = f.y - (o.y > 12 ? o.y : 0);
+  if (!c.cfJ) { const J = c.cfJ = { go: Math.random() < 0.35 + 0.5 * cfLvl(), id: null }; const L = [];
+    for (const [q, r] of Object.entries(T)) { if (q[0] !== 'a' || /O$/.test(q)) continue; L.push([q, q.length > 4 ? 1 : 0.55]); }
+    const U = /[23]/.test(c.cfGoal) && f.meter >= c.cfGoal * 100 && T[c.cfGoal === 3 ? 'a:ffO' : 'a:bbO'] ? (c.cfGoal === 3 ? 'a:ffO' : 'a:bbO') : null; J.sup = U; J.id = cfPick(c, L); }
+  const J = c.cfJ; if (!J.go || !fwd) return null;
+  if (J.sup && cfOpen(o) && dist <= T[J.sup][1] - 20 && f.y > 50) { cfNote(c, J.sup); J.go = false; return cfOut(J.sup); }
+  const r = J.id && T[J.id]; if (!r || o.y > 12) return null; const tech = J.id.length > 4 || J.id === 'a:dK';
+  if (dist < r[0] - 5 || dist > r[1] || (tech ? tall < Math.min(70, r[2]) || (f.vy > 3 && tall < 110) : f.vy > 0 || tall > 135 || tall < 45)) return null;
+  J.go = false; cfNote(c, J.id); return cfOut(J.id); }
+function cfStance(c, f, frame, o) {
+  const mv = o.state === 'attack' && o.move, L = CF_PARRY[csKey(f)]; if (!L || !mv || c.route || c.cfP === o.serial || o.y > 60 || f.ch.fused || f.golem && typeof hwBare === 'function' && hwBare(f)) return null;
+  if (mv.grab || mv.kGrab || mv.kTackle || mv.id === 'alDesperate' || mv.parry || mv.startup >= 900 || (mv.super && Math.random() < 0.5)) return null;
+  const left = (o.pre || 0) + mv.startup - o.mf, dist = Math.abs(o.x - f.x), seen = frame - (c.csT0 || frame) >= (c.csR || 15) || frame - (c.blockT ?? -99) <= 24; if (!seen || left < 8 || left > 17 || !threatOf(f, o) || dist > 260) return null;
+  c.cfP = o.serial; if (Math.random() > 0.5 * cfLvl()) return null; const id = cfPick(c, L.map(q => [q, 1])); cfNote(c, id); c.def = null; return cfOut(id); }
+// the gauge: what it is saved for
+function cfGoal(c, f, o) { if (f.meter < (c.cfM ?? 0) - 60 || !c.cfGoal) { const r = Math.random(); c.cfGoal = r < 0.32 && !f.golem ? 1 : r < 0.72 ? 2 : 3; } if (c.cfGoal === 1 && (f.kAwake > 0 || f.meter >= 200)) c.cfGoal = 2; if (c.cfGoal === 3 && f.meter < 285 && (f.hp < 350 || o.hp < 350)) c.cfGoal = 2; /* (a round ends before 300 comes together: spend it) */ c.cfM = f.meter; }
+const cfFree = f => ['stand', 'walk', 'crouch', 'guard'].includes(f.state) && f.y <= 0 && !(f.atkCD > 0) && !f.pre;
+// Tanaka's forms: the call takes two frames and costs nothing
+function cfForm(c, f, frame, o) {
+  if (f.key !== 'salary' || !cfFree(f) || c.route || f.kAwake > 0 || frame < (c.cfFormT || 0) || !isSpec(f)) return null; const dist = Math.abs(o.x - f.x), far = dist > 170 || ['down', 'getup', 'knock', 'recover'].includes(o.state) || (o.state === 'attack' && cfOpen(o));
+  if (!far || projs.some(q => q.owner === o && !q.dead) || (o.state === 'attack' && !cfOpen(o))) return null; c.cfFormT = frame + 50 + Math.random() * 50 | 0;
+  const m = f.taMode, hurt = f.hp < 450 || f.guard < 40, well = f.hp > 700 && f.guard > 60, r = Math.random(), call = q => cfOut(q === 'angel' ? 'bbI' : 'bbK');
+  if (!m) return hurt ? (r < 0.75 ? call('angel') : null) : r < 0.45 ? call('devil') : r < 0.6 ? call('angel') : null;
+  if (m === 'angel') return (well || o.hp < 250) && r < 0.45 ? call('devil') : null;
+  return (f.hp < 300 || f.guard < 30) && o.hp > 200 && r < 0.6 ? call('angel') : null; }
+if (CF_ON) {
+  CPU_SKILL.salary = CF_FAST;
+  const base = CPU.prototype.read; CPU.prototype.read = function (f, frame, o) {
+    if (!f || !o || f === o || game.demo || !isSpec(f) || !CPU_MV[f.key]) return base.apply(this, arguments);
+    cfGoal(this, f, o);
+    let u = cfForm(this, f, frame, o) || cfAir(this, f, frame, o) || (cfFree(f) && cfStance(this, f, frame, o)) || null;
+    if (!u && this.cfGoal === 1 && f.meter >= 100 && !this.route && cfFree(f) && (o.state === 'down' || (Math.abs(o.x - f.x) > 220 && !['attack', 'dash', 'jump'].includes(o.state) && !projs.some(q => q.owner === o && !q.dead))) && Math.random() < 0.08) u = cfOut('O');
+    const D = Math.abs(o.x - f.x), sure = o.state === 'stunned' || (o.state === 'knock' && o.juggle && o.y > 20) || (o.state === 'attack' && cfOpen(o) && busyLeft(o) >= 22);
+    if (!u && this.cfGoal >= 2 && f.meter >= this.cfGoal * 100 && !this.route && cfFree(f) && !f.ch.fused && !(f.reloadT > 0) && sure && D < 260 && this.cfSup !== o.serial + o.state) { this.cfSup = o.serial + o.state; if (Math.random() < 0.6 * cfLvl()) { u = cfOut(this.cfGoal === 3 ? 'ffO' : 'bbO'); u.sup = true; } } // (someone who cannot guard: the super)
+    if (f.state === 'jump') this.cfHop = frame + (['gunman', 'psychic'].includes(f.key) ? 600 : 240) + Math.random() * 260; else if (this.cfHop == null) this.cfHop = frame + 120 + Math.random() * 200;
+    if (!u && frame >= this.cfHop && !this.route && cfFree(f) && D > 140 && D < 330 && ['stand', 'walk', 'crouch', 'guard'].includes(o.state)) { this.cfHop = frame + 200; if (Math.random() < 0.7) u = { ...cfOut('U'), btn: null, up: true, h: Math.sign(o.x - f.x) }; } // (a jump-in now and then: the air moves need one)
+    if (!u && f.key === 'mirai' && f.jrWin > 0 && f.jrHit && f.y > 0 && this.cfJr !== f.serial) { this.cfJr = f.serial; if (Math.random() < 0.8) u = cfOut(cfPick(this, [['K', 1], ['I', 1]])); }
+    if (u) { this.chainSeq = null; return u; }
+    let out = base.apply(this, arguments);
+    if (f.key === 'salary' && this.cfSer !== this.csSer) { this.cfSer = this.csSer; this.csR = Math.max(8, this.csR / CF_FAST); }
+    if (out && out.sup && !out.down && !this.route && !f.ch.fused) { const lv = out.ff ? 3 : out.bb ? 2 : 1, fin = lv === 2 && o.hp <= 260;
+      if ((lv < this.cfGoal && !fin) || (lv > 1 && !cfOpen(o) && Math.random() > 0.2)) out = { ...out, sup: false, btn: null, ff: false, bb: false }; }
+    return cfSwap(this, f, o, out); }; }
 
 </script>
 <script>
