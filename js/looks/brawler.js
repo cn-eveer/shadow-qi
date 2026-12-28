@@ -490,3 +490,4 @@ const r4Fx = e => { const k = R4[e.id], T = tm(e), { H, n, i, a, mf, r } = T, J 
 { const b = drawSpecSuperBG; drawSpecSuperBG = function () { const F = fighters.filter(f => f.key === 'brawler'), k = F.map(f => f.kSupT); F.forEach(f => f.kSupT = 0); try { return b.apply(this, arguments); } finally { F.forEach((f, i) => f.kSupT = k[i]); } }; }
 }
 }
+LOOK.brawler.upright = 42; // (his head stays off the opponent)

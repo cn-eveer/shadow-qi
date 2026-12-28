@@ -159,7 +159,7 @@ const markX = (e, H, mf) => (e.sr && !e.sr.got ? e.sr.x : tgt(e)) - (e.f.animDX 
 function cloud(x, k, al, fr, flash) { if (k <= .02 || al <= .02) return; ctx.save(); ctx.globalAlpha *= al * k; const s = .55 + .45 * k, B = [[-58, -4, 30, 17], [-30, 8, 36, 24], [6, 13, 42, 28], [40, 5, 34, 21], [66, -5, 26, 14], [0, -7, 68, 16]];
   for (const [dx, dy, rx, ry] of B) LK.ell(x + dx * s + Math.sin(fr * .05 + dx) * 2, CLOUD + dy * s + 1.5, (rx + 2) * s, (ry + 2) * s, '#3d7580'); for (const [dx, dy, rx, ry] of B) LK.ell(x + dx * s + Math.sin(fr * .05 + dx) * 2, CLOUD + dy * s - 1, rx * s, ry * s, '#163440'); LK.ell(x, CLOUD - 12 * s, 54 * s, 7 * s, '#0d222c'); if (flash > 0) LT.orbL(x, CLOUD - 14, 60, P.halo, .7 * flash); ctx.restore(); }
 /* where the water lands: the crown of their head, as low as they are bowed (the floor when they got out) */
-const crown = e => { if (missed(e)) return null; const o = e.o, J = o.lkJ || lkJ(o, o.pose, o.hipUp); return [(o.x - e.f.x - (e.f.animDX || 0)) * e.d + J.head[0] * o.facing * e.d, clamp(J.head[1] + 9 * (o.ch.scale || 1), 40, 180)]; };
+const crown = e => { if (missed(e) || e.sr && !e.sr.got) return null; const o = e.o, J = o.lkJ || lkJ(o, o.pose, o.hipUp); return [(o.x - e.f.x - (e.f.animDX || 0)) * e.d + J.head[0] * o.facing * e.d, clamp(J.head[1] + 9 * (o.ch.scale || 1), 40, 180)]; };
 /* the water breaking there: a low dome and soft drops curving off to both sides */
 const spill = (x, y, a, sp, al) => { const t = clamp((a + 5) / 9, 0, 1), fade = clamp(1 - (a - 6) / 5, 0, 1) * al; if (fade <= .02) return; ctx.save(); ctx.globalAlpha *= fade;
   LT.orbL(x, y, 34 * sp, P.halo, .7); LK.ell(x, y, 25 * sp, 6 * sp, P.mid); LK.ell(x, y + 1.5, 15 * sp, 3.2 * sp, P.core);

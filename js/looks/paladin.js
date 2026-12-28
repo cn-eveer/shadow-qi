@@ -73,11 +73,11 @@ const beam = (x0, y0, x1, y1, W, a, al = 1) => { if (a < -1 || a > 12) return; c
   ga(al, () => { LT.add(.2 * th, () => body(W * 1.7 * th, P.halo)); LT.add(.45 * th, () => body(W * .85 * th, P.halo)); ga(.85, () => body(W * .42 * th, P.mid)); body(W * .16 * th + .6, P.core); ga(.7 * th, () => { for (const s of [1, -1]) LK.line([[mix(x0, X, .2) + nx * W * .62 * s, mix(y0, Y, .2) + ny * W * .62 * s], [mix(x0, X, .8) + nx * W * .62 * s, mix(y0, Y, .8) + ny * W * .62 * s]], 1.1, P.core); }); }); };
 const BEAMS = [[64, 36], [-4, 30], [114, 36], [8, 30], [52, 36], [128, 36], [-10, 32], [76, 38], [104, 38], [30, 34]];
 function crossFx(e, H, mf, j) { const n = H.length, T = aim(e), al = alOf(e), y = 82, a = mf - H[j].su + 1, end = j === n - 1;
-  if (!end) { for (let i = Math.max(0, j - 1); i <= j; i++) { const [deg, W] = BEAMS[i % BEAMS.length], ag = mf - H[i].su + 1, c = Math.cos(deg * RAD), s = Math.sin(deg * RAD), L = 290, lo = s > .1 ? Math.min(L, (y - 2) / s) : L, up = s < -.1 ? Math.min(L, (y - 2) / -s) : L, dn = deg % 2 ? 1 : 1;
+  if (!end) { for (let i = Math.max(0, j - 1); i <= j; i++) { const [deg, W] = BEAMS[i % BEAMS.length], ag = mf - H[i].su + 1, c = Math.cos(deg * RAD), s = Math.sin(deg * RAD), L = e.sr && !e.sr.got ? Math.min(290, 84 / Math.max(.12, Math.abs(c))) : 290, lo = s > .1 ? Math.min(L, (y - 2) / s) : L, up = s < -.1 ? Math.min(L, (y - 2) / -s) : L, dn = deg % 2 ? 1 : 1;
       if (i % 2) beam(T + c * up, y + s * up, T - c * lo, y - s * lo, W * (1 + i * .03), ag, al * dn); else beam(T - c * lo, y - s * lo, T + c * up, y + s * up, W * (1 + i * .03), ag, al); }
     pop(e, T - 6, y, 26 + j * 2, j % 2 ? 150 : 30, j * 5); return; }
   /* judgement: the shaft from the sky, then the arm across */
-  beam(T, 420, T, -8, 74, a, al); beam(T - 260, y + 14, T + 260, y + 14, 56, a - 2, al); if (a >= 0) { LT.floor(T, 130, P, a, 21); ga(clamp(1 - (a - 10) / 14, 0, 1) * al, () => { crack(T, T - 110, 26, 1); crack(T, T + 110, 26, 1); }); } pop(e, T, y + 14, 56, -90, 33); }
+  beam(T, 420, T, -8, 74, a, al); { const w = e.sr && !e.sr.got ? 84 : 260; beam(T - w, y + 14, T + w, y + 14, 56, a - 2, al); } if (a >= 0) { LT.floor(T, 130, P, a, 21); ga(clamp(1 - (a - 10) / 14, 0, 1) * al, () => { crack(T, T - 110, 26, 1); crack(T, T + 110, 26, 1); }); } pop(e, T, y + 14, 56, -90, 33); }
 /* a low golden wave running out over the floor, one each side */
 const wave = (x, d, h, al) => { if (al <= .02 || h < 3) return; ga(al, () => { const q = bez([[x - d * 92, 2], [x - d * 20, 5], [x + d * 6, h]], 16); LT.add(.45, () => LK.stroke(q, u => h * .42 * u, [[1, P.halo]])); LK.stroke(q, u => h * .2 * Math.pow(u, 1.2) * (u > .9 ? .5 : 1) + .3, [[1.5, P.deep], [1, P.mid], [.4, P.core]]); taper(bez([[x - d * 66, 2], [x - d * 34, 4], [x - d * 20, h * .55]], 10), 1.8, P.core); }); };
 function sanctFx(e, H, mf, j) { const n = H.length, al = alOf(e);
@@ -140,7 +140,8 @@ function superBg(e) { const f = e.f, m = e.mv, H = m.kHits || []; if (!H.length)
 
 /* ---------- power-up, awake sign, win ---------- */
 const edge = (e, al, fr) => { const W = sword(e), h = W.h, u = W.u, s = S(e), at = d => [h[0] + u[0] * d * s, h[1] + u[1] * d * s]; ga(al, () => { LT.add(.35, () => LK.stroke([at(14), at(64), at(116)], v => 7 * Math.sin(v * 3.14) + 1, [[1, P.halo]])); taper([at(16), at(66), at(114)], 2, P.core); const q = (fr % 50) / 50; if (q < .5) LT.star4(...at(mix(16, 116, q * 2)), 9 * Math.sin(q * 2 * 3.14) + 2, .2, P.core, .14); }); };
-const shaft = (x, y1, w, al) => { if (al <= .02) return; LT.add(al * .5, () => fill([[x - w * 1.8, 430], [x + w * .2, 430], [x + w * .5, y1], [x - w * .5, y1]], P.halo)); LT.add(al * .55, () => fill([[x - w * 1.1, 430], [x - w * .5, 430], [x + w * .14, y1], [x - w * .14, y1]], P.mid)); };
+const shaft = (x, y1, w, al) => { if (al <= .02) return; const G = (c, a) => { const g = ctx.createLinearGradient(0, 430, 0, y1); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(.55, `rgba(${c},${a * .6})`); g.addColorStop(1, `rgba(${c},0)`); return g; };
+  LT.add(al, () => { fill([[x - w * .9, 430], [x + w * .5, 430], [x + w * .8, y1], [x - w * .8, y1]], G('255,211,74', .16)); fill([[x - w * .55, 430], [x + w * .2, 430], [x + w * .45, y1], [x - w * .45, y1]], G('255,233,160', .2)); fill([[x - w * .28, 430], [x - w * .06, 430], [x + w * .16, y1], [x - w * .16, y1]], G('255,255,255', .34)); }); };
 function fx(e) {
   const f = e.f, st = e.state, fr = e.fr, J = e.J;
   if (st === 'blockstun' && e.st < 7) { const c = shieldC(e); arch(Math.max(c[0], J.head[0] + 14) + 22, c[1] + 8, 50 * eo(e.st / 3 + .4), 24, 6, 1 - e.st / 7); }

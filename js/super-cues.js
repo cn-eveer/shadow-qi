@@ -20,3 +20,4 @@ const SC_CALM = f => f && (f.key === 'kanade' || f.key === 'kourai');
 { const b = drawFighter; drawFighter = function (f) { if (!SC_CALM(f)) return b.apply(this, arguments); const k = f.kSupT; f.kSupT = 0; try { return b.apply(this, arguments); } finally { f.kSupT = k; } }; }
 { const b = drawSpecSuperBG; drawSpecSuperBG = function () { const HH = fighters.filter(f => SC_CALM(f) && f.kSupT > 0).map(f => [f, f.kSupT]); for (const [f] of HH) f.kSupT = 0; try { b.apply(this, arguments); } finally { for (const [f, v] of HH) f.kSupT = v; }
   for (const [, v] of HH) { ctx.save(); ctx.fillStyle = `rgba(6,4,18,${0.34 * Math.min(1, v / 10)})`; ctx.fillRect(-30, -30, W + 60, H + 60); ctx.restore(); } }; }
+drawAura = function () {}; // (the old oval halo round a body in a counter stance: gone for all fifteen)

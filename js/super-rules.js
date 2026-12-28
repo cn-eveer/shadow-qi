@@ -25,7 +25,7 @@ const srOf = f => { const m = f && f.state === 'attack' && f.move, S = m && m.su
   m.onFrame = function (f2, o2, mf) {
     if (S.got) return of && of.apply(this, arguments);
     S.miss = mf > srOpen(m); // (nobody touched yet: the picture plays dimmer, where they stand or stood)
-    if (!S.over && o2.y <= 6 && (o2.x - f2.x) * S.dir > 0) S.px = f2.x + S.dir * Math.min(SR_FAR, (o2.x - f2.x) * S.dir);
+    if (S.a !== 'step' && !S.over && o2.y <= 6 && (o2.x - f2.x) * S.dir > 0) S.px = f2.x + S.dir * Math.min(SR_FAR, (o2.x - f2.x) * S.dir); // (a mark on the floor stays where it is: the picture must not follow whoever stepped off it)
     if (of) { const X = S.a === 'step' ? S.x : S.over && SR_PASS.test(m.id) ? clamp(S.px + S.dir * 220, WALL_L, WALL_R) : S.px, q = Object.create(o2, { x: { value: X, writable: true }, y: { value: 0, writable: true }, vx: { value: 0, writable: true }, vy: { value: 0, writable: true } }); of.call(this, f2, S.over || S.a === 'step' || o2.y > 6 ? q : o2, mf); } // (it flies at the mark, or at the place in front, never after a jumper)
     if (S.over && !S.got) f2.facing = S.dir; };
   S.rc = rc; return r; }; }

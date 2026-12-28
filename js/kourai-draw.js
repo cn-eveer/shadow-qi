@@ -205,7 +205,7 @@ function env(f) { const mv = f.state === 'attack' && f.move, id = mv ? (mv.kGrab
   const t = o.t + game.frame - o.at; if (t < o.t || t > o.S.su + o.S.ac + 9 || o.t < o.S.su) { f.koTail = null; return null; } o.J = null; return ev(o, t); }
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments); if (r === 'hit' && a && a.key === 'kourai' && a.move) { if (!a.koHit || a.koHit[0] !== a.move) a.koHit = [a.move, game.frame - 1]; } return r; }; }
 function open(x, d) { c = ctx; c.save(); c.translate(x, GROUND); c.scale(d, -1); c.lineCap = 'round'; c.lineJoin = 'round'; }
-function layer(f, front) { const E = env(f), g = E && FX[E.id][front ? 'fx' : 'bg']; if (!g) return; open(E.x, E.d); try { if (!front) cue(E); if (E.e.miss) { c.globalAlpha = .6; const base = c; solid(() => { g(E.e); }); c = base; } else g(E.e); } finally { c.restore(); } }
+function layer(f, front) { const E = env(f), g = E && FX[E.id][front ? 'fx' : 'bg']; if (!g) return; open(E.x, E.d); try { if (!front) cue(E); if (E.e.miss) { c.globalAlpha = .6; INS = true; try { g(E.e); } finally { INS = false; } } else g(E.e); } finally { c.restore(); } }
 /* the jump: a circle and lightning under his feet, a ring of sparks where he lands */
 function hop(f) { const j = f.koHop; if (!j) return; const t = game.frame - j.t0, l = j.t1 ? game.frame - j.t1 : -1; if (t < 0 || t > 300) return;
   if (t < 24) { open(j.x0, 1); circ(0, 4, 64, 13, 0, clamp((t + 1) / 3, 0, 1), t, 'none', 'bolt', clamp((24 - t) / 8, 0, 1)); if (t < 16) alpha(clamp((16 - t) / 8, 0, 1), () => { for (let i = 0; i < 4; i++) zig([(i - 1.5) * 26, 4], [f.x - j.x0 + (i - 1.5) * 9, Math.max(12, f.y + 8)], (t >> 1) + i * 5, i % 2 ? '#fff' : GO, 3.6, 6, 9); }); c.restore(); }
