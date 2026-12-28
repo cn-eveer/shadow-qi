@@ -39,3 +39,8 @@ function lnAt(f, o) { const x = typeof gcAt === 'function' ? gcAt(o) : null; ret
     mv.lyNear = true; // (the box is centred on the circle)
     if (f.mf <= mv.startup + (mv.active || 0)) { if (mv.psyFist) mv.psyFist = [mv.lnX, ...mv.psyFist.slice(1)]; if (mv.floorGlyph) mv.floorGlyph = mv.lnX; if (mv.groundBurst) mv.groundBurst = mv.lnX; } }
   return r; }; }
+// U, J, ↓U, ↓J hit on frame 6 (was 11, owner: faster): her only close normals now. The start-up is undone below the 10F floor of js/frame-limits.js; active, recovery and advantage stay. Later string steps, the route and juggles keep their frames
+const LN_FAST_SU = 4, LN_FAST_L = ['Ripple', 'Floor Glyph', 'Crouch Floor Glyph'];
+{ const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments), m = f && f.key === 'psychic' && f.state === 'attack' ? f.move : null;
+  if (LN_ON && m && !m.lnFast && m.normal && !m.inString && LN_FAST_L.includes(m.label) && lnRange(m)) { m.lnFast = true; f.pre = 0; m.preTotal = 0; m.startup = Math.min(m.startup, LN_FAST_SU); if (typeof flFd === 'function') flFd(f, m); }
+  return r; }; }
