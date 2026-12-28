@@ -967,7 +967,7 @@ body.mobile .tutpanel .tutchar{display:none}
           ><button data-tab="mirai">Mirai</button
           ><button data-tab="tamer">Uru</button
           ><button data-tab="miles">Miles</button
-          ><button data-tab="kanade">Kanade</button
+          ><button data-tab="kanade">Cathy</button
           ><button data-tab="kourai">Kourai</button
           ><button data-tab="alchemist">Hohen</button>
         </div>
@@ -13918,14 +13918,14 @@ function drawPreview() {
 </script>
     <script>
 'use strict';
-/* The battle camera backs off as far as the move is big (1.8.6, owner: 'fix it according to the animation, zoom out maybe').
+/* The battle camera makes room for a big move (1.8.6, owner: 'zoom out maybe', then: 'do not show the entire stage, smoother, only the characters, just more height').
    CAM_FIT = how far a move's drawing reaches from the fighter's feet, measured on the finished picture: [behind him, in front, up from the floor]. A move without a row is filmed as before.
-   Used by battleCam (js/opening.js). Picture only: no game number reads the camera. */
-const CAM_FIT_ON = true, CAM_ZMIN = 0.88; // (below 1 the backdrop is drawn larger, so it still fills the screen)
+   The camera stays on the two fighters, backs off to CAM_ZFIT at most and shows less floor, so the room it gains is height. Used by battleCam (js/opening.js). Picture only. */
+const CAM_FIT_ON = true, CAM_ZFIT = 1.2, CAM_FLOOR = 24;
 const CAM_FIT = {
   kodI: [0, 215, 345], koCannon: [0, 450, 205], koTail: [0, 340, 430], koFar: [0, 435, 355], koLeap: [165, 250, 330], koRoar: [135, 205, 325],
   koaI: [115, 255, 325], koaK: [115, 155, 390], koBolt: [100, 245, 350], koTwin: [80, 170, 325], koDive: [165, 250, 400],
-  koLv2: [0, 390, 405], koLv3: [250, 560, 480], koLv2Air: [90, 360, 380], koLv3Air: [250, 540, 480], kouraiO: [300, 150, 345],
+  koLv2: [0, 390, 405], koLv3: [160, 450, 410], koLv2Air: [90, 360, 380], koLv3Air: [160, 440, 410], kouraiO: [300, 150, 345],
   knDrop: [65, 345, 380], knRain: [60, 160, 305], knLv2: [0, 360, 160], knLv3: [215, 250, 365], knLv3Air: [140, 235, 290], kanadeO: [260, 260, 140],
 };
 function camFit(f) { const m = CAM_FIT_ON && f.state === 'attack' && f.move; if (!m) return null; return CAM_FIT[m.koId || m.knId || m.id] || (m.kPower && CAM_FIT[f.key + 'O']) || null; }
@@ -14487,14 +14487,19 @@ function drawWalls() {
 }
 function battleCam() {
   const [a, b] = fighters; if (!a || !b) return CAM;
-  const sa = a.ch.scale || 1, sb = b.ch.scale || 1; let minX = Math.min(a.x, b.x) - 100, maxX = Math.max(a.x, b.x) + 100, up = 0;
-  if (typeof camFit === 'function') for (const f of [a, b]) { const F = camFit(f); if (!F) continue; const d = f.facing; minX = Math.min(minX, Math.max(WALL_L - 90, f.x - F[d > 0 ? 0 : 1] - 15)); maxX = Math.max(maxX, Math.min(WALL_R + 90, f.x + F[d > 0 ? 1 : 0] + 15)); up = Math.max(up, F[2]); } // (a big move: the whole picture in shot, js/cam-fit.js)
-  const topY = GROUND - Math.max(Math.min(a.y, 300) + 175 * sa, Math.min(b.y, 300) + 175 * sb, up) - 20, botY = GROUND + 30;
-  const zT = clamp(Math.min(W / (maxX - minX), (H - 40) / (botY - topY), CAM_ZMAX), up ? CAM_ZMIN : 1, CAM_ZMAX);
-  if (!CAM.z || game.camSnap) { CAM.z = zT; game.camSnap = false; } else CAM.z += (zT - CAM.z) * (zT < CAM.z ? (up ? 0.17 : 0.3) : 0.08); // (backing off is quick, so nobody leaves the shot; coming back in is slow and smooth)
-  const z = CAM.z, PAD = 85, mxT = clamp((minX + maxX) / 2, W / 2 / z - PAD, W - W / 2 / z + PAD), wide = z < 1, myT = wide ? GROUND - GROUND / z + H / (2 * z) : clamp(GROUND + 58 - H / (2 * z), H / 2 / z, H - H / 2 / z);
-  if (CAM.snap0 !== game.round || game.camSnap) { CAM.mx = mxT; CAM.my = myT; CAM.snap0 = game.round; } else { CAM.mx += (mxT - CAM.mx) * 0.2; CAM.my += (myT - CAM.my) * 0.2; }
-  CAM.mx = wide ? W / 2 : clamp(CAM.mx, W / 2 / z - PAD, W - W / 2 / z + PAD); CAM.my = wide ? myT : clamp(CAM.my, H / 2 / z, H - H / 2 / z);
+  const sa = a.ch.scale || 1, sb = b.ch.scale || 1, minX = Math.min(a.x, b.x) - 100, maxX = Math.max(a.x, b.x) + 100, botY = GROUND + 30;
+  const topY = GROUND - Math.max(Math.min(a.y, 300) + 175 * sa, Math.min(b.y, 300) + 175 * sb) - 20;
+  let zT = clamp(Math.min(W / (maxX - minX), (H - 40) / (botY - topY), CAM_ZMAX), 1, CAM_ZMAX), up = 0, side = 0;
+  if (typeof camFit === 'function') for (const f of [a, b]) { const F = camFit(f); if (F && F[2] >= up) { up = F[2]; side = (F[1] - F[0]) * f.facing; } } // (a big move: js/cam-fit.js)
+  if (up) zT = Math.min(zT, Math.max(CAM_ZFIT, H / (up + 15 + CAM_FLOOR)));
+  // a soft spring: it starts and stops gently; quick only when somebody would leave the shot
+  const snap = !CAM.z || game.camSnap || CAM.snap0 !== game.round, fast = zT < CAM.z && !(up && a.y <= 0 && b.y <= 0), k = zT < CAM.z ? 0.016 : 0.009;
+  if (snap) { CAM.z = zT; CAM.vz = CAM.vx = CAM.vy = 0; } else if (fast) { CAM.vz = (zT - CAM.z) * 0.3; CAM.z += CAM.vz; } else { CAM.vz = (CAM.vz + (zT - CAM.z) * k) * (1 - 1.8 * Math.sqrt(k)); CAM.z = clamp(CAM.z + CAM.vz, 1, CAM_ZMAX); }
+  const z = CAM.z, PAD = 85, mxT = clamp((minX + maxX) / 2 + clamp(side * 0.12, -40, 40), W / 2 / z - PAD, W - W / 2 / z + PAD), low = up ? clamp(H / z - up - 15, CAM_FLOOR, 58) : 58;
+  if (CAM.low == null || snap) CAM.low = low; else CAM.low += (low - CAM.low) * 0.08; // (a tall move: less floor under their feet, more sky above)
+  const myT = clamp(GROUND + CAM.low - H / (2 * z), H / 2 / z, H - H / 2 / z);
+  if (snap) { CAM.mx = mxT; CAM.my = myT; CAM.snap0 = game.round; game.camSnap = false; } else { CAM.mx += (mxT - CAM.mx) * (up ? 0.1 : 0.2); CAM.my += (myT - CAM.my) * 0.2; }
+  CAM.mx = clamp(CAM.mx, W / 2 / z - PAD, W - W / 2 / z + PAD); CAM.my = clamp(CAM.my, H / 2 / z, H - H / 2 / z);
   return CAM;
 }
 let TUTON = false; // the tutorial draws the stage into the right part of the screen (the course list takes the left)
@@ -14517,7 +14522,7 @@ function renderCore() {
   const sh = game.shake, sx = sh ? vrnd(-sh, sh) : 0, sy = sh ? vrnd(-sh, sh) * 0.6 : 0;
   ctx.save(); ctx.translate(sx, sy);
   if (!MENU_MODE() && fighters.length >= 2) { const c = battleCam(); ctx.translate(W / 2, H / 2); ctx.scale(c.z, c.z); ctx.translate(-c.mx, -c.my); } // (the battle camera: close in on the two of them, like a modern fighting game)
-  ctx.imageSmoothingQuality = 'low'; { const q = !MENU_MODE() && fighters.length >= 2 && CAM.z > 0 && CAM.z < 1 ? 1 / CAM.z : 1; ctx.drawImage(bg, W / 2 * (1 - q), GROUND * (1 - q), W * q, H * q); } ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
+  ctx.imageSmoothingQuality = 'low'; ctx.drawImage(bg, 0, 0, W, H); ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
   if (!MENU_MODE() && fighters.length >= 2) drawWalls(); // (past either end of the stage the camera shows a stone wall, so it is plain where the stage stops)
   if (MENU_MODE() || !fighters.length) { drawPreview(); ctx.restore(); return; }
   if (game.superFlash) drawSuperFX(false);
@@ -18927,7 +18932,7 @@ const KN = {
 for (const [ids, k] of [['knU', 30 / 31], ['knI', 62 / 70], ['knJ', 44 / 48], ['knK', 88 / 102], ['kndU', 25 / 27], ['kndI', 85 / 104], ['kndJ', 41 / 46], ['kndK', 80 / 103], ['knWave', 56 / 75], ['knLid', 78 / 110], ['knSlide', 68 / 91], ['knRoll', 90 / 77], ['knSing', 20 / 28], ['knDrop', 75 / 96], ['knSmash', 52 / 75],
   ['knaU', 28 / 40], ['knaI', 58 / 83], ['knaJ', 40 / 58], ['knaK', 84 / 121], ['knRain', 70 / 79], ['knTom', 74 / 59], ['knStage', 66 / 85], ['knU2', .95], ['knJ3', .9], ['knUK', .87], ['knJ2', .9], ['knJK', .87], ['knIK', .87], ['knKK', .87]]) KN[ids].dm = k;
 CHARS.kanade = {
-  name: 'KANADE', title: 'One-Man Band', nameJa: '奏', titleJa: 'ひとりバンド', dmgMul: 1, scale: 0.98, walk: 3.6, back: 3.0, jumpX: 4.4, jumpV: 18, jugDmg: 1,
+  name: 'CATHY', title: 'One-Man Band', nameJa: 'ケイシー', titleJa: 'ひとりバンド', dmgMul: 1, scale: 0.98, walk: 3.6, back: 3.0, jumpX: 4.4, jumpV: 18, jugDmg: 1,
   pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.7, auraCol: '47,230,207', fxCol: '150,255,240',
   sp: {}, spBF: {}, sup: null,
   colors: { coat: '#17242b', coat2: '#0d161b', line: '#00c7ae', shirt: '#f3ead8', trou: '#2a3a42', trou2: '#1d2a31', boot: '#0b1013', skin: '#e9bd97', skin2: '#cf9f7c', hair: '#f6efe0', hair2: '#d8c7a6', gold: '#ffcf4a', g1: '#00c7ae', g2: '#007e74' },
@@ -20195,7 +20200,7 @@ const spikeTail = (p, w) => { const n = p.length; for (let i = 1; i < n; i++) li
 const DARM = '#3a2203', arm2 = (a, b) => { line([a, b], 38, DARM); line([a, b], 30, '#e6a417'); const n = 5; for (let i = 1; i < n; i++) { const p = [mix(a[0], b[0], i / n), mix(a[1], b[1], i / n)]; disc(p[0], p[1], 4, '#fff3c0'); } };
 function whole(fn, s, t) { // the whole dragon: long body, four clawed legs, a finned tail
   const leg = (u, side, sw) => { if (u < .02) return; const a = fn(u - .012), z = fn(u + .012), an = Math.atan2(z[1] - a[1], z[0] - a[0]), up = Math.cos(an) < 0 ? -1 : 1, o = fn(u); at(o[0], o[1], an, () => { c.scale(1, up); const q = Math.sin(t * .12 + sw) * .18 - .5 * side; at(0, -12, q, () => { line([[0, 0], [-20, -28]], 24, '#3a2203'); line([[0, 0], [-20, -28]], 18, side ? '#9a660a' : '#e6a417'); line([[-20, -28], [8, -46]], 19, '#3a2203'); line([[-20, -28], [8, -46]], 13, side ? '#9a660a' : '#f4bf3c'); bigClaw(14, -50, -.3, .42, 'bolt', .2); }); }); };
-  const len = .62, lo = s - len; for (const f of [.72, .34]) leg(lo + len * f, 1, f * 9 + 2); const p = drake(fn, s, len, { w: 30, tail: 1, t, open: s > .79 ? 1 : .3 + .25 * Math.sin(t * .1), hs: 1.95, n: 54, cr: 9, from: 0 }); for (const f of [.8, .42]) leg(lo + len * f, 0, f * 7);
+  const len = .62, lo = s - len; for (const f of [.72, .34]) leg(lo + len * f, 1, f * 9 + 2); const p = drake(fn, s, len, { w: 25, tail: 1, t, open: s > .79 ? 1 : .3 + .25 * Math.sin(t * .1), hs: 1.6, n: 54, cr: 6, from: 0 }); for (const f of [.8, .42]) leg(lo + len * f, 0, f * 7);
   if (lo > .01) { const e = fn(lo), q = fn(lo + .02); at(e[0], e[1], Math.atan2(e[1] - q[1], e[0] - q[0]), () => { for (const z of [-.7, 0, .7]) at(0, 0, z, () => fp([[-6, -7], [16, -11], [46 - Math.abs(z) * 14, 0], [16, 11], [-6, 7]], z ? VI : GO, '#3a2203', 2)); }); } }
 // ---------- the man ----------
 let Q = CHARS.kourai.colors;
@@ -20245,14 +20250,14 @@ const spk = (e, p, su = e.m.su) => { if (p && e.t >= su - 3 && e.t < su + 8) alp
 const he = part => ({ fx(e) { spk(e, e.J && e.J[part]); } });
 const claw = (X, lo = 74, sc = 1.05) => ({ bg(e) { cir(e, X, 214, 60, 18, 'over'); }, fx(e) { const s0 = e.m.su - 7; if (e.t >= s0) alpha(late(e, 3), () => { const q = ei((e.t - s0) / 7), y = mix(200, lo, q); arm2([X, 212], [X, y + 34]); bigClaw(X, y, -1.57, sc, 'bolt', q * .4); if (q >= 1) floorRing(X, 24 + (e.t - e.m.su) * 6, GO, 4); }); } });
 const jaws = { bg(e) { cir(e, 86, 86, 25, 52, 'body'); }, fx(e) { const s0 = e.m.su - 3; if (e.t >= s0) alpha(late(e, 3), () => drake(u => [88 + u * 82, 86 + Math.sin(u * 3.1) * 7], F2(e, s0, 4), 1, { w: 22, t: e.t, open: e.t < e.m.su + 4 ? 1 : .15, n: 14, cr: 3 })); } };
-const G3 = (X, s) => { if (s < .3) { const k = s / .3; return [X - 265 + 75 * ss(k) + Math.sin(k * 6.28) * -22, mix(-20, 205, k * (1.25 - .25 * k))]; } if (s < .8) { const q = Math.PI - (s - .3) / .5 * 7.2; return [X - 10 + Math.cos(q) * 180, 205 + Math.sin(q) * 62]; } const k = (s - .8) / .2, q = Math.PI - 7.2, p = [X - 10 + Math.cos(q) * 180, 205 + Math.sin(q) * 62], u = 1 - k; return [u * u * p[0] + 2 * u * k * (X + 6) + k * k * X, u * u * p[1] + 2 * u * k * 345 + k * k * 146]; };
+const G3 = (X, s) => { if (s < .3) { const k = s / .3; return [X - 236 + 68 * ss(k) + Math.sin(k * 6.28) * -18, mix(-20, 200, k * (1.25 - .25 * k))]; } if (s < .8) { const q = Math.PI - (s - .3) / .5 * 7.2; return [X - 40 + Math.cos(q) * 128, 200 + Math.sin(q) * 52]; } const k = (s - .8) / .2, q = Math.PI - 7.2, p = [X - 40 + Math.cos(q) * 128, 200 + Math.sin(q) * 52], u = 1 - k; return [u * u * p[0] + 2 * u * k * (X + 6) + k * k * X, u * u * p[1] + 2 * u * k * 300 + k * k * 146]; };
 /* he rides the dragon: its neck lies under his feet along the way he falls, its head goes in front of him */
 const ride = (e, t0) => { const A = Math.min(clamp((e.t - t0) / 5, 0, 1), late(e, 6)); if (A <= 0) return; const dn = e.y < 6 && e.t > t0 + 6, k = dn ? clamp((e.t - e.m.su) / 6, 0, 1) : 0, s = clamp((e.t - t0) / 9, .25, 1), H = [92, mix(6, 34, k)]; // (on the floor its jaws skid forward, level)
   alpha(A, () => drake(u => [mix(-150, H[0], u), Math.max(e.y ? -999 : 14, mix(mix(150, 34, k), H[1], u) + Math.sin(u * 5 + e.t * .1) * 7)].map((v, i) => i ? v + e.y : v), s, 1, { w: 22, t: e.t, open: e.t > e.m.su - 5 ? 1 : .3, n: 20, cr: 4, hs: 1.12, tail: 1 }));
   if (e.t >= e.m.su && dn) for (let i = 0; i < 2; i++) { const q = e.t - e.m.su - i * 4; if (q > 0 && q < 18) alpha(1 - q / 18, () => floorRing(60, 20 + q * 8, i ? '#fff' : GO, 5)); } };
 const seals = (e, X, Y, k0) => { const Z = [[X - 112, 150], [X - 104, 46], [X + 104, 40], [X + 100, 168]]; Z.forEach((z, i) => circ(z[0], z[1] + Y, 42, 42, 0, clamp((e.t - 3 - i * 4) / 9, 0, 1), e.t, ['head', 'body', 'low', 'over'][i], ['bolt', 'fire', 'water', 'wind'][i], clamp((e.m.su + e.m.ac + 12 - e.t) / 14, 0, 1))); };
 const four = (e, X, Y, T) => [[X - 112, 150, 'bolt', X - 32, 104], [X - 104, 46, 'fire', X - 34, 74], [X + 104, 40, 'water', X + 38, 58], [X + 100, 168, 'wind', X + 34, 112]].forEach((z, i) => { const s = clamp((e.t - T[i]) / 8, 0, 1); if (s > 0 && e.t < T[i] + 26) alpha(clamp((T[i] + 26 - e.t) / 7, 0, 1), () => drake(u => [mix(z[0], z[3], u), mix(z[1], z[4], u) + Math.sin(u * 3.14) * 12 + Y], s, 1, { k: z[2], w: 18, hs: 1.05, t: e.t, open: 1, n: 12, cr: 3 })); });
-const descend = (e, X, tt, on) => { circ(X - 10, 200, 214, 150, 0, clamp((e.t - 10) / 24, 0, 1), e.t, 'body', 'bolt', .8 * clamp((e.m.su + e.m.ac - e.t) / 16, 0, 1));
+const descend = (e, X, tt, on) => { circ(X - 40, 196, 168, 132, 0, clamp((e.t - 10) / 24, 0, 1), e.t, 'body', 'bolt', .8 * clamp((e.m.su + e.m.ac - e.t) / 16, 0, 1));
   if (e.t >= e.m.su && tt < 190) for (let i = 0; i < 2; i++) { const z = (e.t >> 3) + i * 9; zig([X - 160 + rnd(z) * 300, 400], [X - 60 + rnd(z + 3) * 130, 0], (e.t >> 2) + i, i ? '#fff' : GO, 4, 11, 18); }
   if (tt > 34 && tt < 236) { const s = tt < 190 ? clamp((tt - 34) / 140, 0, 1) * .8 : .8 + .2 * ei((tt - 190) / 7); alpha(clamp((236 - tt) / 16, 0, 1), () => solid(() => whole(u => G3(X, u), s, e.t))); } };
 const pillar = (e, X, tt) => { if (tt < 196) return; const q = (tt - 196) / 34; if (q < 1) alpha(1 - q, () => { for (const z of [-1, 1]) glow(.6, () => poly([[X + z * 40, 0], [X + z * (76 + 60 * q), 0], [X + z * (100 + 60 * q), 360], [X + z * 74, 360]], '#b87f0c')); zig([X, 330], [X, 6], e.t >> 1, GO, 5, 9, 14); }); for (let i = 0; i < 3; i++) { const z = tt - 196 - i * 5; if (z > 0 && z < 26) alpha(1 - z / 26, () => floorRing(X, z * 9, i % 2 ? '#fff' : GO, 6)); } };
@@ -20276,7 +20281,7 @@ const FX = {
   koGuard: { fx(e) { const p = e.J && e.J.fist; if (p && e.t < 24) alpha(clamp((e.t - 3) / 4, 0, 1) * clamp((24 - e.t) / 4, 0, 1), () => { ell(p[0], p[1], 15 + Math.sin(e.t * .5) * 2, 15 + Math.sin(e.t * .5) * 2, e.t >= 7 ? GO : VI, 3); if (e.t >= 7) for (let i = 0; i < 4; i++) { const a = i * 1.57 + e.t * .08; line([[p[0] + Math.cos(a) * 19, p[1] + Math.sin(a) * 19], [p[0] + Math.cos(a) * 27, p[1] + Math.sin(a) * 27]], 3, '#fff'); } }); } },
   koCannon: { bg(e) { circ(90, 88, 38, 76, 0, clamp((e.t - 2) / 10, 0, 1), e.t, 'body', 'bolt', late(e, 6)); if (e.t >= 13) alpha(late(e, 6), () => { const s = clamp((e.t - 13) / 9, 0, 1), HX = 96 + s * 34; if (e.t < 24) { const z = (e.t - 13) / 11; glow(.8, () => disc(HX + 78, 84, 8 + 22 * z, '#c08a10')); disc(HX + 78, 84, 5 + 11 * z, '#fff'); } drake(u => [84 + u * (HX - 74), 90], 1, 1, { w: 34, t: e.t, open: clamp((e.t - 13) / 6, 0, 1), n: 9, hs: 1.55 * (.5 + .5 * s), cr: 2 }); }); },
     fx(e) { if (e.t >= 24) { const L = mix(210, 438, eo((e.t - 23) / 5)), X0 = 202; alpha(late(e, 2), () => { glow(.6, () => poly([[X0, 88], [X0 + 34, 128], [L - 14, 126], [L + 12, 84], [L - 14, 44], [X0 + 34, 44]], '#b87f0c')); poly([[X0, 86], [X0 + 34, 108], [L - 8, 106], [L + 6, 84], [L - 8, 62], [X0 + 34, 62]], GO); poly([[X0 + 6, 85], [X0 + 38, 97], [L - 8, 95], [L, 84], [L - 8, 74], [X0 + 38, 74]], '#fff'); for (let i = 0; i < 4; i++) zig([X0 + 20, 86 + (i - 1.5) * 14], [L, 86 + (i - 1.5) * 28], (e.t >> 1) + i * 3, i % 2 ? '#fff' : VI, 3, 9, 13); }); } } },
-  koTail: { bg(e) { cir(e, 104, 214, 58, 18, 'over', 5); }, fx(e) { if (e.t > 8) alpha(late(e, 5), () => { const s = clamp((e.t - 8) / 5, 0, 1), k = ei((e.t - 13) / 7), q = mix(.75, -1.16, k), p = []; for (let i = 0; i <= 14; i++) { const u = i / 14 * s, an = q + (1 - k) * .5 * u; p.push([104 + Math.cos(an) * 205 * u, Math.max(12, 212 + Math.sin(an) * 215 * u + Math.sin(u * 3.14) * 34 * k)]); } spikeTail(p, 19); if (e.on) floorRing(188, 20 + e.q * 74, GO, 5); }); } },
+  koTail: { bg(e) { cir(e, 104, 214, 58, 18, 'over', 5); }, fx(e) { if (e.t > 8) alpha(late(e, 5), () => { const s = clamp((e.t - 8) / 5, 0, 1), k = ei((e.t - 13) / 7), q = mix(.3, -1.16, k), p = []; for (let i = 0; i <= 14; i++) { const u = i / 14 * s, an = q + (1 - k) * .5 * u; p.push([104 + Math.cos(an) * 205 * u, Math.max(12, 212 + Math.sin(an) * 215 * u + Math.sin(u * 3.14) * 34 * k)]); } spikeTail(p, 19); if (e.on) floorRing(188, 20 + e.q * 74, GO, 5); }); } },
   koFar: { bg(e) { circ(300, 4, 66, 14, 0, O3(e, 8), e.t, 'low', 'bolt', late(e, 6)); if (e.t > 14 && e.t < 24) for (let i = 0; i < 3; i++) zig([260 + i * 40, 2], [270 + i * 30, 26], (e.t >> 1) + i, GO, 3, 4, 7); }, fx(e) { if (e.t >= 21) alpha(late(e, 6), () => drake(u => [300 + Math.sin(u * 4) * 8 * (1 - u), 16 + u * 110], F2(e, 21), 1, { w: 27, t: e.t, open: e.t < 29 ? 1 : .1, n: 14 })); } },
   // the roar: the dragon rears up behind his shoulder and shouts straight ahead; white cracks with dark edges = armor will not save them
   koRoar: { bg(e) { const s0 = Math.max(1, e.m.su - 6), a = late(e, 5); circ(-34, 112, 32, 60, 0, clamp(e.t / 4, 0, 1), e.t, 'body', 'bolt', a); const s = clamp((e.t - s0 + 2) / 5, 0, 1); alpha(a, () => drake(u => { const z = 1 - u; return [z * z * -34 + 2 * z * u * -20 + u * u * 26, z * z * 112 + 2 * z * u * 206 + u * u * 172]; }, s, 1, { w: 24, t: e.t, open: e.t >= e.m.su - 1 ? 1 : .1, n: 14, hs: 1.3, cr: 3 })); },
@@ -31547,11 +31552,11 @@ function cd2Spent(f) { const c = f && f.move && f.move.cd2; return !!(CD2_ON && 
 </script>
     <script>
 'use strict';
-// Move list: Kanade, in English and then Japanese (shown in the ⚙ Settings drawer and used for the training move card).
+// Move list: Cathy (key kanade), in English and then Japanese (shown in the ⚙ Settings drawer and used for the training move card).
 // Loaded before the game scripts; it fills the empty <section id="info"> in index.html. The numbers are those of the table KN in js/kanade-data.js (start-up = hit frame + 1).
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card kanade" data-tab="kanade" data-lang="en">
-      <h2>KANADE<span>One-Man Band</span></h2>
+      <h2>CATHY<span>One-Man Band</span></h2>
       <p class="blurb">He fights with his guitar and calls band members made of light to attack with him. Every attack plays real music.</p>
       <p class="note"><b>The instrument tells you how to guard.</b> Drums aim at the head: crouch and they miss. Guitar hits the body: guard standing or crouching. Bass is low: guard crouching. Piano comes from above: guard standing. The singer puts people to sleep.</p>
       <p class="note"><b>Sleep.</b> Lullaby and Rest put them to sleep for about 1.2 seconds. Any hit wakes them up, so open with a strong move.</p>
@@ -31607,7 +31612,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Cancels.</b> U, J, ↓ + U and ↓ + J cancel into any technique or super; I, K and ↓ + I into a super.</p>
     </article>
     <article class="card kanade" data-tab="kanade" data-lang="ja" hidden>
-      <h2>奏<span>ひとりバンド</span></h2>
+      <h2>ケイシー<span>ひとりバンド</span></h2>
       <p class="blurb">ギターで戦い、光でできたバンド仲間を呼んで一緒に攻撃する。攻撃するたびに本当に曲が鳴る。</p>
       <p class="note"><b>楽器を見れば、ガードのしかたがわかる。</b>ドラムは頭をねらう（しゃがめば当たらない）。ギターは胴（立ちでもしゃがみでもガードできる）。ベースは下段（しゃがんでガード）。ピアノは中段（立ってガード）。ボーカルは相手を眠らせる。</p>
       <p class="note"><b>眠り。</b>ララバイか休符が決まると、相手は約1.2秒動けない。攻撃を当てると起きるので、最初の一発に強い技を選ぶとよい。</p>
@@ -31641,7 +31646,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv2: スカイソロ（空中）（2ゲージ）<small>8ヒット。 合計280ダメージ。発生14F · ガード時−20 · ダウン。</small></td><td class="cmd">空中 ← ← + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: フルバンド（3ゲージ）<small>12ヒット：ドラム、ベース、ピアノ、ボーカル、最後は全員で。 合計390ダメージ。発生18F · ガード時−40 · ダウン。</small></td><td class="cmd">→ → + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: ルーフトップコンサート（空中）（3ゲージ）<small>10ヒット。 合計390ダメージ。発生16F · ガード時−40 · ダウン。</small></td><td class="cmd">空中 → → + パンチ+キック</td></tr>
-          <tr class="super"><td>ライブコンサート（1ゲージ）<small>パワーアップ。発動までが長く、攻撃を受けると止まる。10秒間、奏の曲が流れ、足元にステージが広がる。その中（約210px以内）にいる相手は、ビートに合わせて体力が少しずつ減る（合計で最大80。これだけでは倒れない）。ギター・ベース・ドラムの通常技とフィードバックの射程が25%のびる。</small></td><td class="cmd">パンチ+キック</td></tr>
+          <tr class="super"><td>ライブコンサート（1ゲージ）<small>パワーアップ。発動までが長く、攻撃を受けると止まる。10秒間、ケイシーの曲が流れ、足元にステージが広がる。その中（約210px以内）にいる相手は、ビートに合わせて体力が少しずつ減る（合計で最大80。これだけでは倒れない）。ギター・ベース・ドラムの通常技とフィードバックの射程が25%のびる。</small></td><td class="cmd">パンチ+キック</td></tr>
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ45%）<small>中段。MPではなくガードゲージの45%を使う。最初の1フレームから技の終わりまでアーマー（止められるのは下段だけ。他の攻撃はダメージを受けながら突き進み、投げと当て身も効かない。ジャンプで避けられる。Lv2・Lv3の超必殺技は当たる）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ56）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ120、ガードゲージ−40・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
         </tbody>
@@ -31832,14 +31837,14 @@ class OpDemoCtrl {
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
-  { v: '1.8.6', date: '2026-12-28', head: '新キャラふたり参戦！ バンドの「奏」と、竜の「皇雷」',
+  { v: '1.8.6', date: '2026-12-28', head: '新キャラふたり参戦！ バンドの「ケイシー」と、竜の「皇雷」',
     cards: [
-      ['奏：攻撃が音楽になる', '技を出すたびに、本物のギター・ベース・ドラム・ピアノが鳴る。超必殺技ではまるごと一曲！'],
+      ['ケイシー：攻撃が音楽になる', '技を出すたびに、本物のギター・ベース・ドラム・ピアノが鳴る。超必殺技ではまるごと一曲！'],
       ['皇雷：雷の竜を従える大男', '自分の拳と、魔法陣から飛び出す黄金の竜。ふたりがかりで攻めるパワーファイター。'],
-      ['パワーアップで大変身', '奏は足元がステージになり、自分の曲が流れ出す。皇雷は手・尾・角が竜に変わる。'],
+      ['パワーアップで大変身', 'ケイシーは足元がステージになり、自分の曲が流れ出す。皇雷は手・尾・角が竜に変わる。'],
     ],
     notes: [
-      { g: '奏（カナデ）はこう戦う', who: [
+      { g: 'ケイシーはこう戦う', who: [
         ['kanade', '新', '楽器を見ればガードがわかる。ドラムは頭、ギターは胴、ベースは足元、ピアノは上から。'],
         ['kanade', '新', '歌の「ララバイ」（← ← + U）で相手を眠らせ、とっておきの一発を。'],
         ['kanade', '新', '対空はシンバル（↓ + I）、アーマーはドラム突進（→ → + K）、対アーマーはギターのフルスイング（← ← + K）。'],
@@ -31852,7 +31857,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
         ['kourai', '新', '対空は下から昇る竜の角（↓ + I）、アーマーは三連の拳（→ → + U）、対アーマーは至近距離の咆哮（← ← + K）。'],
       ] },
       { g: 'このふたりが相手のときは', items: [
-        { g: '奏のドラム、皇雷の正拳と昇る角', items: ['頭を狙う技。しゃがめば当たらない。'] },
+        { g: 'ケイシーのドラム、皇雷の正拳と昇る角', items: ['頭を狙う技。しゃがめば当たらない。'] },
         { g: 'ピアノや竜の爪が上から来た！', items: ['立ってガード。'] },
         { g: '眠らされそう！', items: ['歌は遅い。ジャンプか、足元への攻撃で止めよう。'] },
         { g: 'ライブが始まった！', items: ['輪の外へ出れば体力は減らない。ビートだけで倒されることもない。'] },
@@ -33411,7 +33416,7 @@ function applyLang() { // header, drawer, tabs and which language of the command
   const tagEl = document.getElementById('tagline');
   tagEl.textContent = IS_MOBILE ? L('Fifteen fighters. Touch controls: the pad on the left, U I J K on the right.', '15人のファイター。タッチ操作：左のパッドで移動、右のU・I・J・Kで攻撃。') : L('Fifteen fighters. CPU battles on four difficulties, training, sample combos and online battles. Keyboard required.', '15人のファイター。4段階の難易度のCPU戦、トレーニング、コンボ見本、オンライン対戦。キーボードで操作します。');
   tagEl.title = tagEl.textContent; // (the whole line on hover, when it's shortened)
-  const tabNames = { ctl: ['Controls', '操作'], ninja: ['Kuro', 'クロ'], brawler: ['Tetsu', 'テツ'], staff: ['Mei', 'メイ'], psychic: ['Lyra', 'ライラ'], paladin: ['Aldric', 'アルドリック'], kappa: ['Kappa', 'カッパ'], alchemist: ['Hohen', 'ホーエン'], gunman: ['Jesse', 'ジェシー'], salary: ['Tanaka', '田中'], kagu: ['Kagura', 'カグラ'], mirai: ['Mirai', 'ミライ'], tamer: ['Uru', 'ウル'], miles: ['Miles', 'マイル'], kanade: ['Kanade', '奏'], kourai: ['Kourai', '皇雷'] };
+  const tabNames = { ctl: ['Controls', '操作'], ninja: ['Kuro', 'クロ'], brawler: ['Tetsu', 'テツ'], staff: ['Mei', 'メイ'], psychic: ['Lyra', 'ライラ'], paladin: ['Aldric', 'アルドリック'], kappa: ['Kappa', 'カッパ'], alchemist: ['Hohen', 'ホーエン'], gunman: ['Jesse', 'ジェシー'], salary: ['Tanaka', '田中'], kagu: ['Kagura', 'カグラ'], mirai: ['Mirai', 'ミライ'], tamer: ['Uru', 'ウル'], miles: ['Miles', 'マイル'], kanade: ['Cathy', 'ケイシー'], kourai: ['Kourai', '皇雷'] };
   drawer.querySelectorAll('.tabs button').forEach(b => { b.textContent = L(...tabNames[b.dataset.tab]); b.classList.toggle('on', b.dataset.tab === drawerTab); b.setAttribute('aria-selected', String(b.dataset.tab === drawerTab)); });
   drawer.querySelectorAll('article.card').forEach(a => { a.hidden = !(a.dataset.tab === drawerTab && a.dataset.lang === game.lang); });
 }
@@ -35843,7 +35848,7 @@ const MOVE_FLAVOR = {
    "空中 ← ← + O|Lv2: スカイソロ（空中）（2ゲージ）": "空中に浮いたまま弾くギターソロ",
    "→ → + O|Lv3: フルバンド（3ゲージ）": "バンド全員が登場。一人ずつ演奏し、最後は全員で決める",
    "空中 → → + O|Lv3: ルーフトップコンサート（空中）（3ゲージ）": "バンド全員が空中に集まって演奏する",
-   "O|ライブコンサート（1ゲージ）": "足元がステージになり、カナデの曲が流れ出す",
+   "O|ライブコンサート（1ゲージ）": "足元がステージになり、ケイシーの曲が流れ出す",
    "↓ + O|ガードダッシュ（ガードゲージ45%）": "大きなアンプを盾にして突進する",
    "U + I|つかみ技": "バンドの仲間が相手を持ち上げ、ステージの外へ投げる",
    "U, U|ピック＆アップ": "振り下ろしから、振り上げへ",
