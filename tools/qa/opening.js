@@ -7,6 +7,7 @@ await tap('.ofsndbtn');await p.waitForTimeout(5000);console.log('sound  ',JSON.s
 await p.evaluate(()=>toggleSound());await p.waitForTimeout(700);console.log('off    ',JSON.stringify(await st()));
 await p.evaluate(()=>toggleSound());await p.waitForTimeout(1500);console.log('on     ',JSON.stringify(await st()));
 await p.evaluate(()=>{OF.t=60;OF.au.currentTime=60});await p.waitForTimeout(1500);console.log('late   ',JSON.stringify(await st()));
+await p.evaluate(()=>{OF.t=74;OF.au.currentTime=74});await p.waitForTimeout(2500);console.log('guests ',JSON.stringify(await st()));await p.screenshot({path:pre+'5.png'});
 if(mob)await p.tap('#game',{position:{x:200,y:100}});else await p.keyboard.press('Enter');await p.waitForTimeout(2300);console.log('skip   ',JSON.stringify(await st()));await p.screenshot({path:pre+'3.png'});
 if(mob)await p.tap('#game',{position:{x:200,y:100}});else await p.keyboard.press('Enter');await p.waitForTimeout(900);console.log('menu   ',JSON.stringify(await st()));await p.screenshot({path:pre+'4.png'});
 if((await st()).mode!=='menu')console.log('NOT MENU');await (mob?p.tap('[data-act=opening]'):p.click('[data-act=opening]'));await p.waitForTimeout(2500);console.log('again  ',JSON.stringify(await st()));
