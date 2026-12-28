@@ -239,6 +239,7 @@ const CPU_OK = {
     "Slingshot": [70,350,70,350,0,265],
     "Strongest: two lifts, two bounces, finisher": [70,350,70,350,0,289],
     "Guard Dash into Vertical Liner": [70,200,70,250,0,289] },
+  kourai: {"Dragon Emperor: tail, claws, thunder":[70,200,70,200,100,276],"Strongest: two lifts, two bounces, finisher":[110,150,70,150,0,289],"Straight Fist into Floor Leg Sweep":[70,150,70,200,0,197],"Shin Cutter into Floor Tail":[70,110,70,150,0,229],"Guard Dash into Dragon Dive":[70,300,70,300,0,224]},
   kanade: { "Set List: 10 inputs": [70,150,70,200,0,192],
     "Lullaby, then wake up": [70,110,70,110,0,203],
     "Strongest: two lifts, two bounces, finisher": [70,150,70,150,0,289],

@@ -38,6 +38,10 @@ C['miles'].update(hl=lambda:mixs((0,P(body(),1.7)*.6),(0,air(.06,4000,13000,.2)*
 C['tamer'].update(eagle=lambda:lt(S['U_eagle'](),.6),tiger=lambda:lt(S['U_roar'](),.75),mammoth=lambda:lt(S['U_trumpet'](),.9))   # his three friends' voices
 def gt(n,d=.5,p=30):return mixs((0,F(P(O(p,n,1.),1.),d)),(0,F(P(O(p,n+7,1.),1.),d)*.8))   # a power chord
 C['kanade']=dict(sw=lambda:mixs((0,air(.13,900,5000,.4)*.6),(0,F(O(28,64,.5),.12)*.5)),sh=lambda:mixs((0,air(.2,500,3000,.5)*.6),(0,F(O(29,52,.6),.3)*.6)),hl=lambda:mixs((0,F(O(29,64,.6),.3)*.9),(0,body()*.35),(0,F(P(D(38,16),1.1),.12)*.5)),hh=lambda:mixs((0,gt(40,.65)),(0,F(P(D(36,16),1.),.3)),(0,F(P(D(49,16),1.),.6)*.45),(0,body()*.4)),gd=lambda:mixs((0,F(O(28,45,.6),.25)*.8),(0,F(P(D(37,16),1.),.1)*.5)),st=lambda:mixs((0,F(P(D(42,16),1.),.08)*.5),(0,air(.12,700,2400,.4)*.4)),t1=lambda:mixs((0,gt(45,.6)),(.12,F(O(33,33,.8),.45)*.8)),t2=lambda:mixs((0,F(P(D(41,16),1.),.25)),(.1,F(P(D(38,16),1.),.2)*.8),(.2,harp([72,76,79,84],.04,0,.5)*.8)),su=lambda:mixs((0,F(P(D(38,16),1.),.15)*.7),(.12,F(P(D(38,16),1.),.15)*.8),(.24,gt(45,.35)),(.55,gt(40,1.3)),(.55,F(P(D(49,16),1.),1.2)*.6),(.55,vox([64,69,73],1.)*.5)))   # the band: guitar, bass, kit, keys, voice
+zz=lambda d,v=1.:am(nz(d,900,9000,5),47,.9)*v+am(nz(d,2500,13000,8),83,.9)*.5*v                                   # lightning on a blow
+C['kourai']=dict(sw=lambda:mixs((0,air(.18,200,1500,.5)),(.03,zz(.1,.25))),sh=lambda:mixs((0,air(.28,130,1100,.5)),(.03,beast(40,.3,3)*.35)),hl=lambda:mixs((0,P(body(),.92)*.8),(0,zz(.16,.8)),(0,crack(.5))),hh=lambda:mixs((0,boom()),(0,body()*.7),(.01,zz(.45,1.1)),(0,F(P(O(47,38,2.),1.),.6)*.5)),
+ gd=lambda:mixs((0,P(O(116,48),.9)),(0,zz(.12,.35)),(0,thud(.2,120,50,.05)*.6)),st=lambda:mixs((0,P(O(116,46),.9)*.7),(0,nz(.05,300,2200)*.4)),t1=lambda:mixs((0,beast(38,.6,5)),(.02,zz(.4,.35)),(0,air(.5,150,1400,.4)*.6)),t2=lambda:mixs((0,crack(1.1)),(0,zz(.55,1.1)),(.02,boom(.8)*.7)),
+ su=lambda:mixs((0,beast(34,1.5,6)*1.1),(0,crack(1.2)),(.02,zz(1.1,.9)),(.05,boom()*.9),(.5,thud(1.2,60,28,.3)*.8)))
 SST=R.bit_generator.state
 for _ in range(3):
     for k in C:

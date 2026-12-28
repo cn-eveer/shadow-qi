@@ -1,5 +1,5 @@
 const idle={h:0,down:false,up:false,btn:null,sup:false,ff:false,bb:false,charge:false};
-const KEYS=window.__KEYS||['ninja','brawler','staff','psychic','paladin','kappa','gunman','salary','alchemist','kagu','mirai','tamer','miles','kanade'];
+const KEYS=window.__KEYS||['ninja','brawler','staff','psychic','paladin','kappa','gunman','salary','alchemist','kagu','mirai','tamer','miles','kanade','kourai'];
 const B=[['U','lp'],['I','hp'],['J','lk'],['K','hk']];
 const cmds=[]; for(const [n,b] of B){cmds.push([n,{btn:b}]);cmds.push(['d'+n,{btn:b,down:true}]);cmds.push(['ff'+n,{btn:b,ff:true}]);cmds.push(['bb'+n,{btn:b,bb:true}]);cmds.push(['bf'+n,{btn:b,bf:true}]);}
 const free=s=>s==='stand'||s==='crouch'||s==='walk'||s==='guard';

@@ -3,7 +3,7 @@ const { chromium } = require('playwright'), path = require('path');
 (async () => { const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }), p = await b.newPage(), er = []; p.on('pageerror', e => er.push(e.message));
   await p.goto('file://' + path.resolve(process.argv[2])); await p.waitForTimeout(1500);
   const r = await p.evaluate(async () => { window.requestAnimationFrame = () => 0; sound = true; music = false; initAudio(); endOpening(); for (let i = 0; i < 80 && !FS.buf; i++) await new Promise(q => setTimeout(q, 100));
-    const out = { loaded: !!FS.buf, off: FS.off, fighters: {} }, K = Object.keys(CHARS).slice(0, 14), start = Object.getPrototypeOf(AudioBufferSourceNode.prototype); FS.log = [];
+    const out = { loaded: !!FS.buf, off: FS.off, fighters: {} }, K = Object.keys(CHARS).slice(0, 15), start = Object.getPrototypeOf(AudioBufferSourceNode.prototype); FS.log = [];
     const S0 = sfx; let mute = 0; FS.voices = -1e6; // (no limit while counting)
     for (const k of K) { const own = {}, wrong = new Set(), silent = []; const o = k === 'brawler' ? 'ninja' : 'brawler';
       for (const forms of k === 'salary' ? [null, 'angel', 'devil'] : [null]) for (const gd of [0, 1]) for (const c of [{}, { down: 1 }, { ff: 1 }, { bb: 1 }, { sup: 1, down: 1 }, { sup: 1, ff: 1 }, { air: 1 }]) for (const btn of ['lp', 'hp', 'lk', 'hk']) {

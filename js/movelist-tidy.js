@@ -55,7 +55,7 @@
   const OWN = { brawler: { inv: [' Tetsu’s charges are like this only while they start up; shots still hurt him.', 'テツの突進は発生中だけこれ。射撃は当たる。'] },
     mirai: { inv: [' Mirai’s air attacks are like this. Anti-air and armored moves still catch her.', 'ミライの空中攻撃もこれ。対空技とアーマー技は当たる。'] } };
   const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', '対アーマー'], prj: ['Projectile', '飛び道具'] };
-  const BRK = { brawler: ['ffJ'], psychic: ['ffU'], kappa: ['ffI'], gunman: ['bbI'], salary: ['ffK', 'angel:ffI', 'devil:ffI'], alchemist: ['bbI'], tamer: ['ffK'], miles: ['ffK', 'bbK'], kanade: ['bbK'] }; // (js/armor-break.js)
+  const BRK = { brawler: ['ffJ'], psychic: ['ffU'], kappa: ['ffI'], gunman: ['bbI'], salary: ['ffK', 'angel:ffI', 'devil:ffI'], alchemist: ['bbI'], tamer: ['ffK'], miles: ['ffK', 'bbK'], kanade: ['bbK'], kourai: ['bbK'] }; // (js/armor-break.js)
   // shots and thrown things: what the damage run saw as a projectile (6th number of js/move-damage.js), plus those the engine hits with a box of its own; minus Lyra's spells that appear on the spot
   const PRJ = { ninja: ['air:ffU'], psychic: ['bbO', 'air:ffU'], gunman: ['bbO', 'ffO'], alchemist: ['air:ffU'], mirai: ['bbO'] }, NOPRJ = { psychic: ['bbJ', 'bbK', 'ffI', 'ffJ'] };
   const DM = [['Hit / counter', 'Guarded', 'Guard meter', 'Their MP: hit / guard'], ['命中・<wbr>カウンター', 'ガード時', 'ガード<wbr>ゲージ', '相手のMP<br>命中/ガード']];
@@ -88,6 +88,8 @@
       ['石の槍の少年と、3匹の仲間。', 'マンモスのドン、虎のガル、ワシのソラ。', '仲間は、その技を出している間だけ現れる。']],
     miles: [['A runner who fights only with his legs.', 'Everything starts fast and recovers slowly.', 'He is light: he takes more damage than others.'],
       ['脚だけで戦う走り屋。', 'どの技も出は速く、戻りは遅い。', '体は軽く、受けるダメージは大きめ。']],
+    kourai: [['A big man with a golden thunder dragon.', 'He punches and kicks close up; the dragon strikes from circles.', 'Transformed, he grows its claws, tail and horns.'],
+      ['黄金の雷竜を従える、コートの大男。', '近くでは拳と蹴り、離れたら魔法陣の竜が攻撃。', '竜皇化すると、手と尾と角が竜になる。']],
     kanade: [['A guitarist with a whole band made of light.', 'Drums hit high, guitar the body, bass low, piano from above.', 'His singer can put you to sleep.'],
       ['光のバンド仲間を連れた、ギター弾き。', 'ドラムは頭、ギターは胴、ベースは足元、ピアノは上から。', '歌姫の子守歌を聞くと、眠ってしまう。']],
     alchemist: [['A doctor in a white coat, circled by stones.', 'The stones turn into armour, fists and boots when he attacks.', 'On his order they become a golem.'],

@@ -216,8 +216,8 @@ const SPEC_GLOW = {}; const glowTint = rgb => SPEC_GLOW[rgb] || (SPEC_GLOW[rgb] 
     if (auraK > 0.02) drawFlameAura(X, Y, s, (zn && ZOD[zn.z].rgb) || C.aura || '255,255,255', auraK, supK > 0.5); }
   if (glow > 0.02 && f.pose) { const rgb = (zn && ZOD[zn.z] && supK > 0 ? ZOD[zn.z].rgb : C.aura) || '255,255,255', T = glowTint(rgb); // outlined in light: the super (or the power-up) is on
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    const lt = game.lite || game.liteM; // (each outline is a whole body drawn again: two instead of four when it has to be light)
-    for (const [dx, dy] of lt ? [[-3, -2], [3, 2]] : [[-3, 0], [3, 0], [0, -3], [0, 3]]) drawBody(f.key, f.pose, X + dx, Y + dy, f.facing, f.hipUp, { scale: s, tint: T, alpha: (lt ? 0.45 : 0.28) * glow });
+    const lt = game.lite || game.liteM, big = f.key === 'kourai'; // (Kourai's long coat is the costliest body: one. each outline is a whole body drawn again: two instead of four when it has to be light)
+    for (const [dx, dy] of big ? [[-2, -3]] : lt ? [[-3, -2], [3, 2]] : [[-3, 0], [3, 0], [0, -3], [0, 3]]) drawBody(f.key, f.pose, X + dx, Y + dy, f.facing, f.hipUp, { scale: s, tint: T, alpha: (big ? 0.6 : lt ? 0.45 : 0.28) * glow });
     const g = ctx.createRadialGradient(X, Y - 70 * s, 10, X, Y - 70 * s, 110 * s); g.addColorStop(0, `rgba(${rgb},${0.28 * glow})`); g.addColorStop(1, `rgba(${rgb},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y - 70 * s, 110 * s, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
   const r = base.apply(this, arguments);
   if (f.kMot) for (const m of f.kMot) drawZodMotif(m.z, m.x, m.y, game.frame - m.t0, m.dir, m.still);
