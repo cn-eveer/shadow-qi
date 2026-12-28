@@ -26,6 +26,8 @@ function lnSpot(f, o) { if (!LN_ON || !f || f.key !== 'psychic' || !lnFloor(o)) 
     const n = Math.round(Math.max(0, Math.min(LN_FAR, (o.x - f.x) * f.facing) - LN_SLOW_FROM) / LN_SLOW_PX);
     if (n > 0) { f.pre = (f.pre || 0) + n; if (m.preTotal != null) m.preTotal = f.pre; if (typeof flFd === 'function') flFd(f, m); } }
   return r; }; }
+let LN_STAR_X = 308; // (Falling Star, owner: far only as well. It drops no closer than this, so its edge reaches back to about 220 px)
+function lnStar(f, o) { const x = lnSpot(f, o); return x == null ? null : lyWallX(f.x + f.facing * Math.max(LN_STAR_X, (x - f.x) * f.facing)); }
 // the spell opens on Hohen's golem when it stands between them (js/golem-crumble.js: her spells break it)
 function lnAt(f, o) { const x = typeof gcAt === 'function' ? gcAt(o) : null; return x != null && (x - f.x) * f.facing > 0 && (o.x - x) * f.facing > 0 ? x : o.x; }
 { const base = dmgTune, L = ['Glyph Burst', 'Gravity Well', 'Ground Burst', 'Glyph Trip', 'Falling Star']; dmgTune = function (a, h, dmg) { const r = base.apply(this, arguments);

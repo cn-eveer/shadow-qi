@@ -14,7 +14,7 @@ for (const kk of window.KS || [...CHAR_ORDER, 'salary:angel', 'salary:devil']) {
       const id = S1.slice(j).map(q => q.key + q.when + (q.inp.yMax || '')).join(); if (!seen.has(id)) { seen.add(id); tails.push([n, j, S1.slice(j)]); } } }
   for (const c of ['dO', ...['', 'd', 'ff', 'bb', 'bf'].flatMap(p => [...'UIJK'].map(b => p + b))]) { const p = c.slice(0, -1), key = { '': '', d: '↓ + ', ff: '→ → + ', bb: '← ← + ', bf: '← → + ' }[p] + (c === 'dO' ? 'Punch + Kick' : c.slice(-1));
     if (p === 'bf' && !(CPU_AIR[kk] || {})[c] && !(CPU_AIR[k] || {})[c]) continue; if (k === 'salary' && (c === 'bbI' || c === 'bbK')) continue;
-    const st = S(key, 'start', c === 'dO' ? { btn: 'hp', sup: true, down: true } : { btn: B[c.slice(-1)], ...(p === 'd' ? { down: true } : p ? { [p]: true } : {}) }), gap = k === 'psychic' && ['I', 'K', 'dI', 'dK'].includes(c) ? 260 : (p === 'ff' || p === 'bb') ? 130 : 90, solo = play([st], V[0], gap); if (!solo || !solo.up) continue;
+    const st = S(key, 'start', c === 'dO' ? { btn: 'hp', sup: true, down: true } : { btn: B[c.slice(-1)], ...(p === 'd' ? { down: true } : p ? { [p]: true } : {}) }), gap = k === 'psychic' && ['I', 'K', 'dI', 'dK', 'ffI'].includes(c) ? 260 : (p === 'ff' || p === 'bb') ? 130 : 90, solo = play([st], V[0], gap); if (!solo || !solo.up) continue;
     const L = []; for (const [n, j, S2] of tails) { if (performance.now() - T0 > (window.TL || 95000)) break; const r = play([st, ...S2], V[0], gap); if (!r || r.hits <= solo.hits || r.dmg < solo.dmg + 15) continue; const q = play([st, ...S2], V[1], gap); if (q && q.hits > solo.hits) L.push([n, j, Math.min(r.dmg, q.dmg)]); }
     L.sort((x, y) => y[2] - x[2]); if (L.length) R[c] = L.slice(0, 7); } }
 return out;
