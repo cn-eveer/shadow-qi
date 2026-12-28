@@ -14,7 +14,7 @@ const ML = {
   mlAirFlick: { k: 'flick', nohit: true, air: true }, mlAirSlash: { k: 'pass', air: true }, mlAirSide: { k: 'pass', air: true }, mlAirLineK: { k: 'pass', air: true, down: true },
   mlAirKickoff: { k: 'wall', nohit: true, air: true }, mlAirRebSlash: { k: 'wall', air: true }, mlAirFlip: { k: 'wall', air: true, flip: true }, mlAirBackK: { k: 'wall', air: true },
 };
-const ML_MS = 2, ML_V = 46, ML_CHAIN_MP = 10;
+const ML_MS = 2, ML_V = 46, ML_CHAIN_MP = 10, ML_VERT_GAP = 44, ML_VERT_X = 110, ML_AIR_LOW = 90, ML_AIR_DIP = 160;
 
 /* ---- stance: runner's walk, guard, jump ---- */
 { const base = targetPose; targetPose = function (f) {
@@ -74,8 +74,9 @@ function mlPlan(f, o, id, S0, hits) {
     else if (i <= re) { X[i] = cx(fx0 + dir * Math.min(total, v * (i - rs + 1))); A[i] = i === rs ? 0.35 : i >= re - 1 ? 0.55 : 0.07; PH[i] = 'run'; if (i === re) A[i] = 1; }
     else { X[i] = endX; A[i] = 1; PH[i] = 'brake'; }
   }
-  if (c.air) { const yEnd = Math.max(0, y0 - (Dm.drop || 0)); // (level, or a fixed drop: it does not follow their height)
-    for (let i = 0; i < N; i++) { const q = clamp((i - (rs - 1)) / Math.max(1, re - (rs - 1)), 0, 1); Y[i] = y0 + (yEnd - y0) * q; } }
+  if (c.air) { const dip = !c.nohit && o.y <= 12 && !['knock', 'down', 'getup', 'ko'].includes(o.state) ? clamp(y0 - ML_AIR_LOW, 0, ML_AIR_DIP) : 0, yS = y0 - dip, yEnd = Math.max(0, yS - (Dm.drop || 0)); // (level, or a fixed drop: it does not follow their height)
+    // (1.8.5, owner: pressed at the top of the jump he passed over someone standing: against an opponent on the floor he dips to ML_AIR_LOW during the start-up, then runs level as before)
+    for (let i = 0; i < N; i++) { const q = clamp((i - (rs - 1)) / Math.max(1, re - (rs - 1)), 0, 1); Y[i] = i < rs ? y0 - dip * ease(clamp((i - 1) / Math.max(1, rs - 2), 0, 1)) : yS + (yEnd - yS) * q; } }
   else for (let i = 0; i < N; i++) Y[i] = 0;
   return { c, id, dir, X, Y, A, PH, n: N, su, rs, re, x0, y0, end: endX, bx, back, touchW, kickF, wall };
 }
@@ -103,6 +104,9 @@ const ML_AIR_ADJ = { mlAirSlash: 16, mlAirSide: 16, mlAirLineK: 0, mlAirRebSlash
     if (!pl) { if (mlNew(f) && mv && mv.kSeq && mv.kSeq.sup && mv.kHits && mv.kHits.length >= 4) { base.apply(this, arguments); mlZig(f, o, mf, mv); return; } return base.apply(this, arguments); }
     base.apply(this, arguments);
     const i = Math.min(mf, pl.n - 1), px = f.x;
+    if (pl.D0 != null && mf >= pl.D0) { // Vertical Liner: once the rising kick has touched them, the heel comes down ON them (guarding or staggering, on the floor), at most ML_VERT_X px forward; on a miss he drops where he stood (1.8.5: he landed in front of them and the heel missed everyone standing)
+      if (pl.vx == null) pl.vx = f.hitCount > 0 && o.y <= 12 ? clamp((o.x - pl.x0) * pl.dir - ML_VERT_GAP, 0, ML_VERT_X) : 0;
+      for (let j = i; j < pl.n; j++) pl.X[j] = clamp(pl.x0 + pl.dir * pl.vx * clamp((j - pl.D0) / 7, 0, 1), WALL_L, WALL_R); }
     f.x = clamp(pl.X[i], WALL_L, WALL_R); f.y = pl.Y[i]; f.vx = 0; f.mlV = f.x - px; f.mlAlpha = pl.A[i];
     if (pl.c.nohit) mv.hitbox = null;
     if (pl.c.nohit && !mv.mlPaid && mf >= 1) { mv.mlPaid = true; if (f.mlMoveAt != null && game.frame - f.mlMoveAt < 50 && f.meter != null) { f.meter = Math.max(0, f.meter - ML_CHAIN_MP); popText(f.x, GROUND - f.y - 150, '-' + ML_CHAIN_MP + ' MP', '125,235,255'); } f.mlMoveAt = game.frame; } // (a movement move on its own is free; a second one within 50 frames of the last costs a little MP)
@@ -166,6 +170,7 @@ function mlZig(f, o, mf, mv) {
   if (vert && k >= V && k < n) { const Tq = j => T(j), u = j => clamp((mf - Tq(j - 1)) / Math.max(1, Tq(j) - Tq(j - 1)), 0, 1);
     if (k > V) x = o.x - dr * 0 + (o.x > f.x ? -6 : 6); f.y = k === V ? 60 * u(V) : k === V + 1 ? 60 + 130 * u(V + 1) : 190 * (1 - u(V + 2)); f.vy = 0; mv.mlRise = true; if (k > V) dr = z.d0; }
   else if (vert && k >= n) f.y = 0;
+  if (o.state === 'blockstun' && k > 0 && k < n) o.sideT = game.frame; // (guarded once = guarded to the end with either direction held, like his Lv3: Lv2's passes come 12 frames apart, just past the 10 frames of grace after a side swap, so a held guard was opened by the second pass: 258 instead of 44, 1.8.5)
   if (mf === 2) f.mlRing = { x: f.x, y: f.y, t: game.frame };
   if (mf % 3 === 0 && mf > 2 && k < n) { f.mlChain = f.mlChain || []; f.mlChain.push({ x: f.x, y: f.y, face: f.facing, pose: f.pose ? { ...f.pose } : null, t: game.frame, k }); if (f.mlChain.length > 12) f.mlChain.shift(); }
   if (k < n && mf === T(n - 1)) { f.mlImpact = { x: o.x, y: Math.max(0, o.y) + 70, t: game.frame, big: n >= 12 }; game.freeze = Math.max(game.freeze || 0, n >= 12 ? 20 : 14); sfx(n >= 12 ? 'super' : 'hitH'); }
@@ -225,7 +230,11 @@ WIN.miles = {
     return r; }; }
 
 /* ---- Vertical Liner's heel drop: the box is not cut back to the drawn foot (a guard that was pushed back by the rising kick is still reached) ---- */
-BODY_FIT.skip = new RegExp(BODY_FIT.skip.source + '|^Vertical Liner$');
+BODY_FIT.skip = new RegExp(BODY_FIT.skip.source + '|^(Vertical|Rising) Liner$');
+/* ...and its rising kick goes by its own name and height (上段（胴）, guarded standing or crouching): the move's name made it an overhead that beat a crouching guard on frame 8 (1.8.5) */
+(HEIGHTS.miles = HEIGHTS.miles || {})['Rising Liner'] = 'mid'; OVH_EXEMPT.add('Rising Liner');
+{ const base = checkHits; checkHits = function (a) { const mv = a && a.key === 'miles' && a.state === 'attack' && a.move, up = mv && mv.mlPlan && mv.mlPlan.D0 != null && a.mf < mv.mlPlan.D0 && mv.label === 'Vertical Liner';
+    if (!up) return base.apply(this, arguments); mv.label = 'Rising Liner'; try { return base.apply(this, arguments); } finally { if (mv.label === 'Rising Liner') mv.label = 'Vertical Liner'; } }; }
 
 /* the opponent has his back to Miles: he faces away from where Miles stands */
 function mlBackOK(f, o) { const dir = Math.sign(f.x - o.x); return !!dir && o.facing === -dir && o.state !== 'ko' && o.y <= 60 && Math.abs(o.x - f.x) < 330; }

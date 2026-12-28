@@ -81,7 +81,7 @@ function netStep() { // one frame of an online match; false = still waiting for 
   else if (NET.sentFor !== NET.tick) { NET.sentFor = NET.tick; netSendInputs(); } // (it went down: this frame is already sent, a tap waits for the next one)
   if (NET.remote[NET.tick] == null) { if (!NET.stallT++) NET.waits++; if (NET.stallT % 4 === 0) netSendInputs(); const now = performance.now(); if (NET.stallT === 1) NET.stallAt = now; if (now - NET.stallAt > 10000) netEnd(L('The connection timed out.', '接続がタイムアウトしました。')); return false; }
   NET.stallT = 0; NET.cur = NET.tick; NET.spare[NET.tick % 60] = NET.remoteHi - NET.tick; NET.spareOut = Math.min(...NET.spare);
-  tick();
+  try { tick(); } catch (e) { setTimeout(() => { throw e; }); } // (an error in one frame must not hold the match up for ever)
   if (NET.tick % 120 === 0 && game.mode === 'fight') { const h = netHash(); NET.ck[NET.tick] = h; netSend({ t: 'ck', mid: NET.mid, tick: NET.tick, h }); if (NET.host) netSend({ t: 'fix', mid: NET.mid, tick: NET.tick, s: netState() }); }
   delete NET.local[NET.tick - 60]; delete NET.remote[NET.tick - 60]; delete NET.ck[NET.tick - 1200];
   NET.tick++;

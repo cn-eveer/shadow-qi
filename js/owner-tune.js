@@ -25,6 +25,7 @@ function otArmored(a) { const m = a && a.state === 'attack' && a.move; if (!m ||
   const r = base.apply(this, arguments);
   if (OT_ON && r === 'armor' && a && a.key === 'mirai' && a.y > 0) d.mrArm = a.serial + '/' + d.serial;
   return r; }; }
+const ML_AIR_OUT = 8;
 const ML_SU = su => Math.max(5, Math.round(su / 2));
 if (typeof MBS === 'object') for (const S of Object.values(MBS)) { const su = ML_SU(S.su); S.sc *= su / S.su; S.su = su; }
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);
@@ -35,5 +36,6 @@ if (typeof MBS === 'object') for (const S of Object.values(MBS)) { const su = ML
   const fromPre = Math.min(f.pre || 0, cut); f.pre -= fromPre; cut -= fromPre; if (m.preTotal != null) m.preTotal = f.pre;
   cut = Math.min(cut, Math.max(0, m.startup - 3));
   if (cut > 0) { m.startup -= cut; if (m.hitFrom != null) m.hitFrom = Math.max(1, m.hitFrom - cut); if (m.kHits) m.kHits = m.kHits.map(h => ({ ...h, su: Math.max(2, h.su - cut) })); }
+  if (f.y > 0 && m.normal && !m.kAirTech && !m.grab && (m.active || 0) > 0) { m.active += ML_AIR_OUT; if (m.kHits) m.kHits = m.kHits.map((h, i, H) => i === H.length - 1 && h.act != null ? { ...h, act: h.act + ML_AIR_OUT } : h); } // (a jump kick stays out until he comes down to them, as everyone else's does: the halved start-up ended it above their head, 1.8.5)
   if (typeof flFd === 'function') flFd(f, m);
   return r; }; }

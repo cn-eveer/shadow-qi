@@ -49,10 +49,13 @@ const cfLvl = () => game.watch ? 0.9 : ({ easy: 0.15, medium: 0.45, hard: 0.7, h
 const cfOut = c => { const p = c.replace(/^a:/, '').slice(0, -1), b = c.slice(-1); return { h: 0, down: p === 'd', up: false, btn: b === 'O' ? 'hp' : { U: 'lp', I: 'hp', J: 'lk', K: 'hk' }[b], sup: b === 'O', ff: p === 'ff', bb: p === 'bb', bf: p === 'bf', charge: false }; };
 const cfIdOf = i => (i.ff ? 'ff' : i.bb ? 'bb' : i.bf ? 'bf' : i.down ? 'd' : '') + { lp: 'U', hp: 'I', lk: 'J', hk: 'K' }[i.btn];
 const cfOpen = o => ['knock', 'hitstun', 'stunned', 'gbreak', 'recover', 'land'].includes(o.state) || (o.state === 'attack' && !!o.move && o.move.startup < 900 && o.mf > o.move.startup + (o.move.active || 0) && busyLeft(o) >= 10);
+// how often a fighter's CPU has used each command since the page was opened (over all fights): what is new comes first
+const cfEver = {}, cfEv = (c, id) => ((cfEver[c.cfKey] || {})[id] || 0), cfNew = (c, id) => Math.pow(1 + cfEv(c, id), -0.8);
 const cfPick = (c, L) => { // [id, weight]: the one used least lately
-  const H = c.cfUse = c.cfUse || []; let tot = 0; const W = L.map(([id, w]) => { const n = H.filter(x => x === id).length, v = w * Math.pow(0.25, n); tot += v; return v; });
+  const H = c.cfUse = c.cfUse || []; let tot = 0; const W = L.map(([id, w]) => { const n = H.filter(x => x === id).length, v = w * Math.pow(0.25, n) * cfNew(c, id); tot += v; return v; });
   let x = Math.random() * tot; for (let i = 0; i < L.length; i++) if ((x -= W[i]) <= 0) return L[i][0]; return L.length ? L[L.length - 1][0] : null; };
-const cfNote = (c, id) => { const H = c.cfUse = c.cfUse || []; H.push(id); if (H.length > 24) H.shift(); };
+const cfNote = (c, id) => { if (id.includes(',')) c.cfStr = id; /* (a string counts once it is finished) */ else cfCount(c, id); if (id[0] === 'a') c.cfTry = [id, 3]; const H = c.cfUse = c.cfUse || []; H.push(id); if (H.length > 24) H.shift(); };
+const cfCount = (c, id) => { const E = cfEver[c.cfKey] = cfEver[c.cfKey] || {}; E[id] = (E[id] || 0) + 1; };
 const cfStr = {}, cfStrings = k => cfStr[k] || (cfStr[k] = trainList(k).filter(r => !r.form && !r.sup && !r.long && r.steps.length > 1 && r.steps.every(s => /^(↓ \+ )?[UIJK]$/.test(s.key))).map(r => r.steps.map(s => (s.inp.down ? 'd' : '') + s.inp.btn)));
 function cfTech(f, o, dist) { const k = csKey(f), L = [];
   for (const [c, r] of Object.entries(CPU_MV[k] || {})) { if (!/^(ff|bb)/.test(c) || r[4].includes('x') || dist > r[1] - 10 || (r[0] > 60 && dist < r[0])) continue; L.push([c, (r[2] > 28 ? 0.5 : 1) * (r[3] < -30 ? 0.45 : r[3] < -20 ? 0.7 : 1) * (dist < 110 && r[3] < -14 ? 0.5 : 1)]); }
@@ -67,28 +70,54 @@ function cfSwap(c, f, o, out) {
   if (out.ff || out.bb || out.bf) { const id0 = cfIdOf(out), r0 = (CPU_MV[k] || {})[id0]; if ((CF_PARRY[k] || []).includes(id0) || (r0 && r0[4].includes('x')) || (f.key === 'salary' && out.bb && ['hp', 'hk'].includes(out.btn))) return out;
     const L = cfTech(f, o, dist), id = cfPick(c, L); if (!id) return out; cfNote(c, id); return { ...out, ...cfOut(id), h: 0 }; }
   if ((c.chainSeq && c.chainSeq.length) || (Math.random() < 0.35 && cfStrings(f.key).length && !(f.key === 'salary' && f.taMode))) { /* (a string: one opener is as good as another) */ const S0 = cfStrings(f.key).filter(s => { const n = s[0][0] !== 'd' && (CPU_MV[k] || {})[{ lp: 'U', hp: 'I', lk: 'J', hk: 'K' }[s[0]]]; return n && dist <= n[1]; });
-    if (!S0.length) return out; const id = cfPick(c, S0.map(s => [s.join(), 1])), s = S0.find(q => q.join() === id); cfNote(c, id); c.chainSeq = s.slice(1); return { ...out, btn: s[0], down: false }; }
+    if (!S0.length) return out; const id = cfPick(c, S0.map(s => [s.join(), 1])), s = S0.find(q => q.join() === id); cfNote(c, id); c.chainSeq = s.slice(1); c.cfAll = s.length > 2 && Math.random() < 0.3 + 0.35 / (1 + cfEv(c, id)); return { ...out, btn: s[0], down: false }; }
   const L = Object.entries(CPU_MV[k] || {}).filter(([q, r]) => q.length <= 2 && !/^(ff|bb)/.test(q) && dist <= r[1] - 5).map(([q, r]) => [q, (r[2] > 20 ? 0.6 : 1) * (r[3] < -20 ? 0.6 : 1)]), id = L.length > 1 && cfPick(c, L);
   if (!id) return out; cfNote(c, id); return { ...out, ...cfOut(id), h: out.h || 0 }; }
 // in the air: one decision a jump, pressed where the move really reaches
 function cfAir(c, f, frame, o) {
   if (f.state !== 'jump') { c.cfJ = null; return null; } if (f.airAttacked || o.state === 'down' || o.state === 'getup' || c.route || f.ch.fused || f.reloadT > 0 || !(o.y <= 12 || o.state === 'knock')) return null;
-  const k = csKey(f), T = CPU_AIR[k] || {}, dist = Math.abs(o.x - f.x), fwd = (o.x - f.x) * f.facing > 0, tall = f.y - (o.y > 12 ? o.y : 0);
+  const k = csKey(f), T = cfAirOf(k), dist = Math.abs(o.x - f.x), fwd = (o.x - f.x) * f.facing > 0, tall = f.y - (o.y > 12 ? o.y : 0);
   if (!c.cfJ) { const J = c.cfJ = { go: Math.random() < 0.35 + 0.5 * cfLvl(), id: null }; const L = [];
-    for (const [q, r] of Object.entries(T)) { if (q[0] !== 'a' || /O$/.test(q)) continue; L.push([q, q.length > 4 ? 1 : 0.55]); }
-    const U = /[23]/.test(c.cfGoal) && f.meter >= c.cfGoal * 100 && T[c.cfGoal === 3 ? 'a:ffO' : 'a:bbO'] ? (c.cfGoal === 3 ? 'a:ffO' : 'a:bbO') : null; J.sup = U; J.id = cfPick(c, L); }
+    for (const q of Object.keys(CPU_AIR[k] || {})) { if (q[0] !== 'a' || /O$/.test(q)) continue; L.push([q, q.length > 4 ? 1 : 0.55]); }
+    const U = /[23]/.test(c.cfGoal) && f.meter >= c.cfGoal * 100 && T[c.cfGoal === 3 ? 'a:ffO' : 'a:bbO'] ? (c.cfGoal === 3 ? 'a:ffO' : 'a:bbO') : null; J.sup = U; J.id = cfPick(c, L); if (c.cfPlan) { J.id = c.cfPlan; J.go = true; J.plan = true; c.cfPlan = null; } }
   const J = c.cfJ; if (!J.go || !fwd) return null;
-  if (J.sup && cfOpen(o) && dist <= T[J.sup][1] - 20 && f.y > 50) { cfNote(c, J.sup); J.go = false; return cfOut(J.sup); }
+  if (J.sup && (cfOpen(o) || (J.dare = J.dare ?? Math.random() < 0.35 / (1 + cfEv(c, J.sup))) && !['guard', 'blockstun'].includes(o.state)) && dist <= T[J.sup][1] - 20 && f.y > 50) { cfNote(c, J.sup); J.go = false; return cfOut(J.sup); }
+  if (!J.alt && !J.plan && o.y <= 12 && f.vy <= 0 && tall < 95 && tall >= 45) { J.alt = true; const r1 = T[J.id]; // (coming down and the chosen one does not fit: a plain air button that does)
+    if (!r1 || J.id.length > 3 || dist < r1[0] - 5 || dist > r1[1]) { const L = 'UIJK'.split('').map(b => 'a:' + b).filter(q => T[q] && dist >= T[q][0] - 5 && dist <= T[q][1]).map(q => [q, 1]); if (L.length) J.id = cfPick(c, L); } }
   const r = J.id && T[J.id]; if (!r || o.y > 12) return null; const tech = J.id.length > 4 || J.id === 'a:dK';
-  if (dist < r[0] - 5 || dist > r[1] || (tech ? tall < Math.min(70, r[2]) || (f.vy > 3 && tall < 110) : f.vy > 0 || tall > 135 || tall < 45)) return null;
+  if (J.plan && f.vy <= 0 && tall < 100 && tall > 40) { J.go = false; cfNote(c, J.id); return cfOut(J.id); } // (the one it wanted to show: at the latest on the way down)
+  if (dist < r[0] - 5 || dist > r[1] || (tech ? tall < Math.min(70, r[2]) || (f.vy > 3 && tall < 110) : !(tall >= r[2] - 8 && tall <= r[3] + 8) && (f.vy > 0 || tall > 135 || tall < 45))) return null;
   J.go = false; cfNote(c, J.id); return cfOut(J.id); }
+// the older plans' own jump attack is swapped too: what reaches from here and was used least
+function cfAirSwap(c, f, o, out) {
+  if (c.cfJ && c.cfJ.plan && c.cfJ.go && out && out.btn && !out.sup && f.state === 'jump' && o.y <= 12) return { ...out, btn: null, ff: false, bb: false, bf: false, down: false }; // (it is waiting for its own moment)
+  if (!out || !out.btn || out.sup || out.grab || f.state !== 'jump' || f.airAttacked || c.route || o.y > 12 || f.ch.fused || f.reloadT > 0 || ['down', 'getup'].includes(o.state)) return out;
+  const T = CPU_AIR[csKey(f)] || {}, dist = Math.abs(o.x - f.x), tall = f.y, L = [];
+  for (const [q, r] of Object.entries(T)) { if (q[0] !== 'a' || /O$/.test(q) || dist < r[0] - 5 || dist > r[1]) continue; const tech = q.length > 4 || q === 'a:dK';
+    if (tech ? tall >= Math.min(70, r[2]) && !(f.vy > 3 && tall < 110) : (tall >= r[2] - 8 && tall <= r[3] + 8) || (f.vy <= 0 && tall >= 45 && tall <= 135)) L.push([q, 1]); }
+  const id = L.length && cfPick(c, L); if (!id) return out; if (c.cfJ) c.cfJ.go = false; cfNote(c, id); return { ...out, ...cfOut(id), h: out.h || 0 }; }
+// Every few seconds in open play: something this fighter has not shown yet (cfEver), or has shown least: a whole string, a plain button, a jump with one air move
+const cfAirAll = {}, cfAirOf = k => { if (cfAirAll[k]) return cfAirAll[k]; const T = { ...(CPU_AIR[k] || {}) }, form = k.split(':')[1] || ''; // (air moves the table lacks do not reach a standing opponent from any height tried: they are shown now and then all the same)
+  for (const r of trainList(k.split(':')[0])) { if ((r.form || '') !== form || r.sup || r.steps.length !== 2 || r.steps[0].key !== 'W') continue; const q = 'a:' + r.steps[1].key.replace('→ → + ', 'ff').replace('← ← + ', 'bb').replace('← → + ', 'bf').replace('↓ + ', 'd'); if (!T[q] && !/O$/.test(q)) T[q] = [40, 150, 60, 230]; }
+  return cfAirAll[k] = T; };
+function cfShow(c, f, frame, o) {
+  if (c.cfShowT == null) c.cfShowT = frame + 60 + Math.random() * 120; if (frame < c.cfShowT || c.route || !cfFree(f) || f.ch.fused || f.reloadT > 0 || o.y > 0 || !['stand', 'walk', 'crouch', 'guard', 'recover'].includes(o.state) || projs.some(q => q.owner === o && !q.dead)) return null;
+  const k = csKey(f), M = CPU_MV[k] || {}, dist = Math.abs(o.x - f.x), L = [], add = (id, kind) => L.push([id, kind, cfEv(c, id)]);
+  if (!(f.key === 'salary' && f.taMode)) for (const s of cfStrings(f.key)) { const n = s[0][0] !== 'd' && M[{ lp: 'U', hp: 'I', lk: 'J', hk: 'K' }[s[0]]]; if (n && dist <= n[1] - 25) add(s.join(), 's'); }
+  for (const [q, r] of Object.entries(M)) if (q.length <= 2 && dist <= r[1] - 5 && dist >= (r[0] > 60 ? r[0] : 0)) add(q, 'n');
+  const bare = f.key === 'alchemist' && typeof hwBare === 'function' && hwBare(f); // (Hohen's air arts need his stones: not while the golem is out)
+  if (dist > 110 && dist < 260) for (const q of Object.keys(cfAirOf(k))) if (q[0] === 'a' && !/O$/.test(q) && !(bare && q.length > 4)) add(q, 'a');
+  if (!L.length) return null; const lo = Math.min(...L.map(q => q[2])), P = L.filter(q => q[2] === lo), [id, kind] = P[Math.random() * P.length | 0]; c.cfShowT = frame + (lo ? 340 : 130) + Math.random() * 120;
+  c.chainSeq = null; if (kind === 's') { const t = id.split(','); cfNote(c, id); c.cfAll = true; c.chainSeq = t.slice(1); return { ...cfOut('U'), btn: t[0] }; }
+  if (kind === 'n') { cfNote(c, id); return cfOut(id); }
+  c.cfPlan = id; return { ...cfOut('U'), btn: null, up: true, h: Math.sign(o.x - f.x) }; }
 function cfStance(c, f, frame, o) {
   const mv = o.state === 'attack' && o.move, L = CF_PARRY[csKey(f)]; if (!L || !mv || c.route || c.cfP === o.serial || o.y > 60 || f.ch.fused || f.golem && typeof hwBare === 'function' && hwBare(f)) return null;
   if (mv.grab || mv.kGrab || mv.kTackle || mv.id === 'alDesperate' || mv.parry || mv.startup >= 900 || (mv.super && Math.random() < 0.5)) return null;
   const left = (o.pre || 0) + mv.startup - o.mf, dist = Math.abs(o.x - f.x), seen = frame - (c.csT0 || frame) >= (c.csR || 15) || frame - (c.blockT ?? -99) <= 24; if (!seen || left < 8 || left > 17 || !threatOf(f, o) || dist > 260) return null;
   c.cfP = o.serial; if (Math.random() > 0.5 * cfLvl()) return null; const id = cfPick(c, L.map(q => [q, 1])); cfNote(c, id); c.def = null; return cfOut(id); }
 // the gauge: what it is saved for
-function cfGoal(c, f, o) { if (f.meter < (c.cfM ?? 0) - 60 || !c.cfGoal) { const r = Math.random(); c.cfGoal = r < 0.32 && !f.golem ? 1 : r < 0.72 ? 2 : 3; } if (c.cfGoal === 1 && (f.kAwake > 0 || f.meter >= 200)) c.cfGoal = 2; if (c.cfGoal === 3 && f.meter < 285 && (f.hp < 350 || o.hp < 350)) c.cfGoal = 2; /* (a round ends before 300 comes together: spend it) */ c.cfM = f.meter; }
+function cfGoal(c, f, o) { if (f.meter < (c.cfM ?? 0) - 60 || !c.cfGoal) { const r = Math.random(), new3 = !cfEv(c, 'O3') && Math.random() < 0.25; c.cfGoal = new3 ? 3 : r < 0.32 && !f.golem ? 1 : r < 0.72 ? 2 : 3; } if (c.cfGoal === 1 && (f.kAwake > 0 || f.meter >= 200)) c.cfGoal = 2; if (c.cfGoal === 3 && f.meter < 285 && (f.hp < 350 || o.hp < 350)) c.cfGoal = 2; /* (a round ends before 300 comes together: spend it) */ c.cfM = f.meter; }
 const cfFree = f => ['stand', 'walk', 'crouch', 'guard'].includes(f.state) && f.y <= 0 && !(f.atkCD > 0) && !f.pre;
 // Tanaka's forms: the call takes two frames and costs nothing
 function cfForm(c, f, frame, o) {
@@ -101,21 +130,30 @@ function cfForm(c, f, frame, o) {
 if (CF_ON) {
   CPU_SKILL.salary = CF_FAST;
   const base = CPU.prototype.read; CPU.prototype.read = function (f, frame, o) {
-    if (!f || !o || f === o || game.demo || !isSpec(f) || !CPU_MV[f.key]) return base.apply(this, arguments);
-    cfGoal(this, f, o);
+    if (!f || !o || f === o || game.demo || !(isSpec(f) || f.key === 'alchemist') || !CPU_MV[f.key]) return base.apply(this, arguments);
+    this.cfKey = csKey(f); cfGoal(this, f, o);
+    if (f.key === 'alchemist') { let h = this.cfPlan || (this.cfJ && this.cfJ.plan) || f.state !== 'jump' ? cfAir(this, f, frame, o) : null; // (Hohen has his own golem plan: now and then something not shown yet, nothing else is changed; the shared plan cost him 15 of 100 fights)
+      if (this.cfTry) { if (f.state === 'attack') this.cfTry = null; else if (--this.cfTry[1] <= 0) { const E = cfEver.alchemist || {}; if (E[this.cfTry[0]] > 0) E[this.cfTry[0]]--; this.cfTry = null; } }
+      if (this.cfStr && f.state === 'attack' && f.move && f.move.inString && this.chainSeq && !this.chainSeq.length) { cfCount(this, this.cfStr); this.cfStr = null; }
+      if (h) { this.chainSeq = null; return h; } h = cfShow(this, f, frame, o); if (h) return h; h = base.apply(this, arguments); return this.cfJ && this.cfJ.plan && this.cfJ.go && f.state === 'jump' && h && h.btn && !h.sup ? { ...h, btn: null, ff: false, bb: false } : h; }
     let u = cfForm(this, f, frame, o) || cfAir(this, f, frame, o) || (cfFree(f) && cfStance(this, f, frame, o)) || null;
     if (!u && this.cfGoal === 1 && f.meter >= 100 && !this.route && cfFree(f) && (o.state === 'down' || (Math.abs(o.x - f.x) > 220 && !['attack', 'dash', 'jump'].includes(o.state) && !projs.some(q => q.owner === o && !q.dead))) && Math.random() < 0.08) u = cfOut('O');
     const D = Math.abs(o.x - f.x), sure = o.state === 'stunned' || (o.state === 'knock' && o.juggle && o.y > 20) || (o.state === 'attack' && cfOpen(o) && busyLeft(o) >= 22);
-    if (!u && this.cfGoal >= 2 && f.meter >= this.cfGoal * 100 && !this.route && cfFree(f) && !f.ch.fused && !(f.reloadT > 0) && sure && D < 260 && this.cfSup !== o.serial + o.state) { this.cfSup = o.serial + o.state; if (Math.random() < 0.6 * cfLvl()) { u = cfOut(this.cfGoal === 3 ? 'ffO' : 'bbO'); u.sup = true; } } // (someone who cannot guard: the super)
+    if (!u && this.cfGoal >= 2 && f.meter >= this.cfGoal * 100 && !this.route && cfFree(f) && !f.ch.fused && !(f.reloadT > 0) && (sure || (this.cfFull = f.meter >= 300 ? (this.cfFull || 0) + 1 : 0) > 150 && !['guard', 'blockstun', 'down', 'getup'].includes(o.state) && o.state === 'attack') && D < 260 && this.cfSup !== o.serial + o.state) { this.cfSup = o.serial + o.state; if (Math.random() < 0.6 * cfLvl()) { u = cfOut(this.cfGoal === 3 ? 'ffO' : 'bbO'); u.sup = true; if (this.cfGoal === 3) cfNote(this, 'O3'); } } // (someone who cannot guard: the super)
     if (f.state === 'jump') this.cfHop = frame + (['gunman', 'psychic'].includes(f.key) ? 600 : 240) + Math.random() * 260; else if (this.cfHop == null) this.cfHop = frame + 120 + Math.random() * 200;
     if (!u && frame >= this.cfHop && !this.route && cfFree(f) && D > 140 && D < 330 && ['stand', 'walk', 'crouch', 'guard'].includes(o.state)) { this.cfHop = frame + 200; if (Math.random() < 0.7) u = { ...cfOut('U'), btn: null, up: true, h: Math.sign(o.x - f.x) }; } // (a jump-in now and then: the air moves need one)
+    { const S = this.cfGoal >= 2 && f.meter >= this.cfGoal * 100 && (CPU_AIR[f.key] || {})[this.cfGoal === 3 ? 'a:ffO' : 'a:bbO'] ? (this.cfGoal === 3 ? 'a:ffO' : 'a:bbO') : null; // (a full gauge and an air super: up it goes)
+      if (!u && S && frame >= (this.cfSupHop || 0) && !this.route && cfFree(f) && D > 110 && D < 300 && ['stand', 'walk', 'attack', 'recover'].includes(o.state)) { this.cfSupHop = frame + 90; if (Math.random() < 0.5 / (1 + cfEv(this, S))) u = { ...cfOut('U'), btn: null, up: true, h: Math.sign(o.x - f.x) }; } }
     if (!u && f.key === 'mirai' && f.jrWin > 0 && f.jrHit && f.y > 0 && this.cfJr !== f.serial) { this.cfJr = f.serial; if (Math.random() < 0.8) u = cfOut(cfPick(this, [['K', 1], ['I', 1]])); }
+    if (this.cfTry) { if (f.state === 'attack') this.cfTry = null; else if (--this.cfTry[1] <= 0) { const E = cfEver[this.cfKey] || {}; if (E[this.cfTry[0]] > 0) E[this.cfTry[0]]--; this.cfTry = null; } } // (an air move that did not come out does not count as used)
+    if (this.cfStr && f.state === 'attack' && f.move && f.move.inString && this.chainSeq && !this.chainSeq.length) { cfCount(this, this.cfStr); this.cfStr = null; }
     if (u) { this.chainSeq = null; return u; }
+    u = cfShow(this, f, frame, o); if (u) return u;
     let out = base.apply(this, arguments);
     if (f.key === 'salary' && this.cfSer !== this.csSer) { this.cfSer = this.csSer; this.csR = Math.max(8, this.csR / CF_FAST); }
     if (out && out.sup && !out.down && !this.route && !f.ch.fused) { const lv = out.ff ? 3 : out.bb ? 2 : 1, fin = lv === 2 && o.hp <= 260;
       if ((lv < this.cfGoal && !fin) || (lv > 1 && !cfOpen(o) && Math.random() > 0.2)) out = { ...out, sup: false, btn: null, ff: false, bb: false }; }
-    return cfSwap(this, f, o, out); }; }
+    return f.state === 'jump' ? cfAirSwap(this, f, o, out) : cfSwap(this, f, o, out); }; }
 // Lyra's I, K, ↓I, ↓K miss anyone nearer than about 220 px (LN_NEAR_X, js/lyra-near.js): the CPU presses the close spell instead (I -> U, K -> J), as a player has to
 const CF_LYN = 230;
 if (CF_ON) { const base = CPU.prototype.read; CPU.prototype.read = function (f, frame, o) { const out = base.apply(this, arguments);

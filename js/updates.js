@@ -4,6 +4,22 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.8.5', date: '2026-12-28', head: 'オンライン対戦が、もっとなめらかに',
+    cards: [
+      ['オンラインが軽くなった', '少し遅いスマホでも、試合がほぼ本来の速さで進む。ボタンの反応も早くなった。'],
+      ['止まるバグを修正', '試合が固まって動かなくなることがあった問題を直しました。'],
+      ['CPUの技がもっと多彩に', 'まだ見せていない技や連係を、どんどん出してくる！ ホーエンも空中技を使うように。'],
+    ],
+    notes: [
+      { g: 'きみのキャラはどう変わった？', who: [
+        ['staff', '調整', '空中の ← ← + K のあとにJを押すと、ゲームが止まることがあったのを修正。'],
+        ['miles', '強', '垂直の直線（← ← + I）は、かかとが相手の上へしっかり落ちる。当たればそのままUターン技へ！'],
+        ['miles', '強', 'ジャンプ攻撃も空中の必殺技も、高いところで出してもちゃんと当たるように。'],
+        ['miles', '調整', 'Lv2超必殺技と垂直の直線の1発目を、ちゃんとガードできるように。'],
+        ['salary', '弱', '悪魔の ↓ + I は、コンボの途中だと威力が半分に。2回当てるだけで大ダメージ、はもうなし。'],
+      ] },
+      { g: '遊びやすく', items: ['画面の描画が全体に軽くなった。超必殺技のあいだも動きが重くなりにくい。', '動きが重いときは、画面を自動で少し軽くして速さを守る。'] },
+    ] },
   { v: '1.8.4', date: '2026-12-27', head: 'アーマーに勝てる！「対アーマー技」登場', // (head, cards, and groups: { g, who: [[fighter, tag, text]] } or { g, items }, shut: true = folded away)
     cards: [
       ['対アーマー技', '相手が耐えて突っ込んできても、アーマーごと叩き割る！ とても速い一撃。白いひびが目印。'],

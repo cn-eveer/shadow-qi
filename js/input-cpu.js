@@ -323,7 +323,7 @@ class CPU {
       if (this.chainSeq && this.chainSeq.length) { // the next button of its string: only once this hit has connected — guarded, only if the next hit is safe
         if (mv.chain && !f.chainQ) {
           const tok = this.chainSeq[0];
-          if (f.hitConnected && f.lastResult === 'block') { const nx = nextHitBlk(f, mv, tok); if (!nx || nx.gap || (nx.blk < -4 && Math.random() < smart() * 0.8)) this.chainSeq = null; }
+          if (f.hitConnected && f.lastResult === 'block') { const nx = nextHitBlk(f, mv, tok); if (!nx || (!this.cfAll && (nx.gap || (nx.blk < -4 && Math.random() < smart() * 0.8)))) this.chainSeq = null; }
           else if (!f.hitConnected && f.mf > end) this.chainSeq = null; // (it missed: stop)
           if (this.chainSeq && (f.hitConnected || f.y > 0 || (o.state === 'knock' && f.mf >= end))) { this.chainSeq.shift(); out.btn = tok.replace(/^d/, ''); out.down = tok[0] === 'd'; return out; }
           if (this.chainSeq) return out;

@@ -580,7 +580,7 @@ function renderCore() {
   const sh = game.shake, sx = sh ? vrnd(-sh, sh) : 0, sy = sh ? vrnd(-sh, sh) * 0.6 : 0;
   ctx.save(); ctx.translate(sx, sy);
   if (!MENU_MODE() && fighters.length >= 2) { const c = battleCam(); ctx.translate(W / 2, H / 2); ctx.scale(c.z, c.z); ctx.translate(-c.mx, -c.my); } // (the battle camera: close in on the two of them, like a modern fighting game)
-  ctx.drawImage(bg, 0, 0, W, H);
+  ctx.imageSmoothingQuality = 'low'; ctx.drawImage(bg, 0, 0, W, H); ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
   if (!MENU_MODE() && fighters.length >= 2) drawWalls(); // (past either end of the stage the camera shows a stone wall, so it is plain where the stage stops)
   if (MENU_MODE() || !fighters.length) { drawPreview(); ctx.restore(); return; }
   if (game.superFlash) drawSuperFX(false);
@@ -608,18 +608,19 @@ function renderCore() {
 let last = performance.now(), acc = 0, slowAvg = 1000 / 60, qT = 0, RENDER_ALPHA = 0; // RENDER_ALPHA: how far between two game steps this frame is drawn (0–1)
 const STEP = 1000 / 60;
 function loop(now) {
-  let dt = Math.min(100, now - last); last = now;
-  if (dt < 100 && (game.mode === 'fight' || game.mode === 'opening')) { slowAvg = slowAvg * 0.96 + Math.min(dt, 25) * 0.04; /* (one hitch must not lower the picture for good: only a steady slowdown does) */ // too slow for 60 fps? render at a lower resolution
-    if (++qT > 30 && slowAvg > 17.6) { qT = 0; if (DPR > 1.05) { QMAX = Math.max(1, DPR - 0.5); game.lite = true; fitCanvas(); slowAvg = STEP; } else game.lite = true; } } // (quicker to react: 45 frames; first the resolution steps down to 1×, and the 'lite' mode thins the particles)
+  requestAnimationFrame(loop); // (first: an error further down must not end the loop for good, 1.8.5)
+  const netF = NET.on && game.mode === 'fight'; let dt = Math.min(netF ? 250 : 100, now - last); last = now; // (online a slow frame must not lose time: the opponent would have to wait for it)
+  if (dt < (netF ? 250 : 100) && (game.mode === 'fight' || game.mode === 'opening')) { slowAvg = slowAvg * 0.96 + Math.min(dt, 25) * 0.04; /* (one hitch must not lower the picture for good: only a steady slowdown does) */ // too slow for 60 fps? render at a lower resolution
+    if (++qT > 30 && slowAvg > 17.6) { qT = 0; if (DPR > 1.05) { QMAX = Math.max(1, DPR - 0.5); game.lite = true; fitCanvas(); slowAvg = STEP; } else if (game.lite && slowAvg > 21 && DPR > 0.72) { QMAX = Math.max(0.7, DPR - 0.15); fitCanvas(); slowAvg = STEP; } else game.lite = true; } } // (still under about 48 frames a second: a little below 1x as well, 1.8.5)
+  // (quicker to react: 45 frames; first the resolution steps down to 1×, and the 'lite' mode thins the particles)
   if (Math.abs(dt - STEP) < 1.5) dt = STEP; else if (Math.abs(dt - STEP / 2) < 1) dt = STEP / 2; // snap to the screen's refresh, so a frame that arrives a hair early or late doesn't run zero or two game steps
   acc += NET.on && game.mode === 'fight' ? dt * netRate() : dt;
   if (NET.on && game.mode === 'fight') { // online: a wait for the opponent's buttons no longer throws the time away — the steps it cost are caught up (a few per frame) once they arrive, so the match doesn't run in slow motion after every hiccup
-    acc = Math.min(acc, STEP * 8); let ran = 0; while (acc >= STEP && ran < 6) { if (!netStep()) break; acc -= STEP; ran++; } }
-  else while (acc >= STEP) { tick(); acc -= STEP; }
+    acc = Math.min(acc, STEP * 16); let ran = 0; while (acc >= STEP && ran < 12) { if (!netStep()) break; acc -= STEP; ran++; } }
+  else while (acc >= STEP) { acc -= STEP; try { tick(); } catch (e) { setTimeout(() => { throw e; }); } } // (an error in one frame is reported, and the game goes on)
   RENDER_ALPHA = slowAvg < 13 ? clamp(acc / STEP, 0, 1) : 1; // (blend between steps only on fast screens, 90 Hz and up; at 60 Hz every frame shows the newest step, with no added delay)
   render();
   if ((++touchTick & 7) === 0) { updateTouchUI(); updateMoveList(); } // (the touch controls and the rotate screen, checked a few times a second)
-  requestAnimationFrame(loop);
 }
 let touchTick = 0;
 
