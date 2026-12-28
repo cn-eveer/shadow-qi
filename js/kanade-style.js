@@ -55,7 +55,7 @@ function knShoot(f, m, R) { const live = f.kAwake > 0, reach = live ? R.shot.liv
   if (R.counter) { m.noFloor = true; m.onFrame = (f2) => { f2.vx = 0; }; if (typeof flFd === 'function') flFd(f, m); return r; }
   m.knHits = S.hits || [S.su]; m.knDmg = (Array.isArray(R.d) ? R.d : [R.d]).map(d => d * (R.dm || 1)); m.multi = m.knHits.length; m.dmg = m.knDmg[0]; m.lastDmg = m.knDmg[m.multi - 1]; m.interval = 1; m.knDx = S.dx; m.hitbox = null; m.crouch = !!R.low;
   if (R.id === 'knDrop') m.knSpot = Math.min(300, Math.max(90, m.knDir > 0 ? WALL_R - f.x : f.x - WALL_L)); // (it never lands outside the stage)
-  m.noFloor = true; m.blockAdv = m.advBlock = R.g;
+  m.noFloor = true; m.longRange = true; m.blockAdv = m.advBlock = R.g; // (longRange: the engine cuts any other melee box at 220 px)
   const kd = R.p === 'kd', la = R.p === 'launch', bo = R.p === 'bounce'; m.kd = kd; m.launch = la || bo; m.bounce = bo;
   if (!R.sup) { const t = { ...(m.f171t || {}), su: S.su, rec: S.rc, blk: m.abOpen ? -28 : R.g, hit: typeof R.p === 'number' ? R.p : null, ctr: typeof R.p === 'number' ? R.p + 2 : null }; if (t.hit == null) { delete t.hit; delete t.ctr; } m.f171t = t; f.lastF171t = t; }
   if (R.air >= 2) { m.manualY = true; f.vy = 0; }

@@ -12,14 +12,14 @@
    Loaded after every other applyHit / hasArmor wrapper. PR_ON = false to measure without it. */
 let PR_ON = true;
 const PR_FEET = 1, PR_WIN = 6, PR_OUT = 12, PR_REC = 20, PR_BACK = 56, PR_FREEZE = 7, PR_RUN = 4;
-const PR_DASH = new Set(['shoulder', 'qiSweep', 'tornado', 'swordSlash', 'vanishSlide', 'alElbow', 'alDesperate', 'mlCutting', 'mlLowPass', 'mlStraight', 'mlCharge', 'knSlide', 'knRoll']);
+const PR_DASH = new Set(['shoulder', 'qiSweep', 'tornado', 'swordSlash', 'vanishSlide', 'alElbow', 'alDesperate', 'mlCutting', 'mlLowPass', 'mlStraight', 'mlCharge', 'knSlide', 'knRoll', 'koStorm', 'koBoot']);
 const PR_RISE = new Set(['mCloudUpper', 'kgRise', 'kgWheel', 'mrMill']); // (their blow is drawn going up: it still catches a jumper)
 function prDash(mv) {
   if (!mv || mv.super || mv.normal || mv.inString || mv.grab || mv.kGrab || PR_RISE.has(mv.id)) return false;
   return !!(mv.kTackle || PR_DASH.has(mv.id) || (mv.kSeq && ['dash', 'step', 'backstep'].includes(mv.kSeq.go))); }
 const prJumper = d => d.y > 0 && (d.state === 'jump' || d.state === 'attack') && !d.juggle && !d.kJug;
 const prLow = (key, mv, h) => { const c = heightOfLabel(key, (h && h.label) || (mv && mv.label)); return c ? c === 'low' : !!(h ? h.low : mv && mv.low); }; // (the label the player reads decides; the engine's own flag only where there is none)
-const prStrike = m => !!m && (!!m.hitbox || !!m.knHits || !!(m.kHits && m.kHits.length) || PR_DASH.has(m.id) || !!(m.gKind && GOLEM_ACT[m.gKind])); // (a technique has no box before its active frames, its hit rows tell; Hohen's blows are his stones')
+const prStrike = m => !!m && (!!m.hitbox || !!m.knHits || !!m.koHits || !!(m.kHits && m.kHits.length) || PR_DASH.has(m.id) || !!(m.gKind && GOLEM_ACT[m.gKind])); // (a technique has no box before its active frames, its hit rows tell; Hohen's blows are his stones')
 // d's own low: is it about to come out, or out and in reach of `a`?
 function prLowOut(d, a) {
   const m = d.state === 'attack' && d.move; if (!prStrike(m) || d.y > 12 || d.key === 'gunman' || m.super || m.parry || m.grab || m.kGrab || d.hitConnected || !prLow(d.key, m)) return false;

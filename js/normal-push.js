@@ -17,6 +17,7 @@ const NORMAL_PUSH = {
   kagu: {p0s: 16, p1s: 22, k0s: 20, k1s: 18, p0c: 16, k0c: 22, k1c: 30}, // (1.7.9: Kagura, Mirai and Uru were missing here, so their normals pushed almost nothing and could be mashed for ever)
   mirai: {p0s: 42, p1s: 90, k0s: 48, k1s: 60, p0c: 44, k0c: 54, k1c: 70},
   miles: {p0s: 42, p1s: 90, k0s: 48, k1s: 60, p0c: 44, k0c: 54, k1c: 70},
+  kourai: {p0s: 30, p1s: 46, k0s: 32, k1s: 40, p0c: 32, p1c: 40, k0c: 36, k1c: 40},
   kanade: {p0s: 30, p1s: 60, k0s: 34, k1s: 50, p0c: 34, p1c: 40, k0c: 36, k1c: 40},
   tamer: {p0s: 48, p1s: 90, k0s: 48, k1s: 80, p0c: 80, k0c: 74, k1c: 80},
 };

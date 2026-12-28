@@ -2,7 +2,7 @@
 /* ================= audio ================= */
 // Everything here is synthesised on the fly with Web Audio (the fighters' own recorded sounds are in fight-sounds.js and replace the blows, guards and techniques).
 // Master chain: sound effects and music → compressor → limiter → speakers, with a long stereo hall reverb on a send.
-let AC = null, sound = false /* (off by default: the Sound button turns it on) */, noiseBuf = null, music = true, BUS = null, REV = null, MUS = null, musTimer = null, SAT = null, VIB = null, CHOIR_M = null, CHOIR_S = null;
+let AC = null, sound = false /* (off by default: the Sound button turns it on) */, noiseBuf = null, music = true, BUS = null, REV = null, MUS = null, MUSB = null, MUSR = null, musTimer = null, SAT = null, VIB = null, CHOIR_M = null, CHOIR_S = null;
 function initAudio() {
   if (AC) { if (AC.state !== 'running') AC.resume(); if (music && sound && !musTimer) musicStart(); return; }
   const Ctor = window.AudioContext || window.webkitAudioContext;
@@ -26,6 +26,7 @@ function initAudio() {
     const rg = AC.createGain(); rg.gain.value = 0.55; REV.connect(rg); rg.connect(BUS);
     SAT = AC.createWaveShaper(); const cv = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; cv[i] = Math.tanh(x * 2.4) / Math.tanh(2.4); } SAT.curve = cv; SAT.connect(BUS); // warmth for the low booms
     MUS = AC.createGain(); MUS.gain.value = 0.42; MUS.connect(BUS);
+    MUSB = AC.createGain(); MUSB.connect(SAT); MUSR = AC.createGain(); MUSR.connect(REV); // (the music's low drums and its share of the hall: Kanade silences them together with MUS, js/kanade-music.js)
     VIB = AC.createOscillator(); VIB.frequency.value = 5.1; const vg = AC.createGain(); vg.gain.value = 11; VIB.connect(vg); VIB.start(); VIB = vg; // vibrato (in cents) shared by every choir voice
     CHOIR_M = choirBus(MUS, 0.5); CHOIR_S = choirBus(BUS, 0.6);
     if (music && sound) musicStart();
@@ -67,7 +68,7 @@ function choirBus(dest, send) {
   const inp = AC.createGain(), out = AC.createGain(); out.gain.value = 1;
   [[730, 1, 6], [1090, 0.55, 7], [2440, 0.22, 8], [3300, 0.1, 9]].forEach(([f, g, q]) => { const b = AC.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; const bg = AC.createGain(); bg.gain.value = g * 2.6; inp.connect(b); b.connect(bg); bg.connect(out); });
   const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; const lg = AC.createGain(); lg.gain.value = 0.35; inp.connect(lp); lp.connect(lg); lg.connect(out);
-  out.connect(dest); const r = AC.createGain(); r.gain.value = send; out.connect(r); r.connect(REV);
+  out.connect(dest); const r = AC.createGain(); r.gain.value = send; out.connect(r); r.connect(dest === MUS ? MUSR : REV);
   return inp;
 }
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -224,7 +225,7 @@ function musicHeat() { // how hot the fight is, 0 (calm) to 1 (climax)
 function musicStart() {
   if (!AC || !MUS || musTimer) return;
   let step = 0, next = AC.currentTime + 0.12, bar = -1, heat = 0, key = 0;
-  const out = (g, send) => { g.connect(MUS); if (send) { const r = AC.createGain(); r.gain.value = send; g.connect(r); r.connect(REV); } };
+  const out = (g, send) => { g.connect(MUS); if (send) { const r = AC.createGain(); r.gain.value = send; g.connect(r); r.connect(MUSR); } };
   const env = (g, t, v, a, d) => { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(0.0008, t + d); };
   const piano = (m, t, v, len, sx) => { // a few sine partials, the upper ones fading first, and a soft hammer
     const f = mtof(m), ring = Math.max(0.6, Math.min(3.2, len * sx + 1.2)) * (m < 60 ? 1.3 : 1), p = clamp((m - 60) / 30, -0.6, 0.6);
@@ -232,8 +233,8 @@ function musicStart() {
     const h = AC.createBufferSource(), hf = AC.createBiquadFilter(), hg = AC.createGain(); h.buffer = noiseBuf; hf.type = 'lowpass'; hf.frequency.value = 1800; env(hg, t, v * 0.12, 0.001, 0.03); h.connect(hf); hf.connect(hg); out(hg, 0); h.start(t); h.stop(t + 0.04);
   };
   const bass = (m, t, v, len) => { const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o2.type = 'triangle'; o.frequency.value = mtof(m - 12); o2.frequency.value = mtof(m); const g2 = AC.createGain(); g2.gain.value = 0.25;
-    env(g, t, v, 0.02, len); o.connect(g); o2.connect(g2); g2.connect(g); g.connect(SAT); o.start(t); o2.start(t); o.stop(t + len + 0.05); o2.stop(t + len + 0.05); };
-  const taiko = (t, v, f = 48) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f * 2.5, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.25); env(g, t, v, 0.003, 0.45); o.connect(g); g.connect(SAT); const r = AC.createGain(); r.gain.value = 0.2; g.connect(r); r.connect(REV); o.start(t); o.stop(t + 0.5); };
+    env(g, t, v, 0.02, len); o.connect(g); o2.connect(g2); g2.connect(g); g.connect(MUSB); o.start(t); o2.start(t); o.stop(t + len + 0.05); o2.stop(t + len + 0.05); };
+  const taiko = (t, v, f = 48) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f * 2.5, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.25); env(g, t, v, 0.003, 0.45); o.connect(g); g.connect(MUSB); const r = AC.createGain(); r.gain.value = 0.2; g.connect(r); r.connect(MUSR); o.start(t); o.stop(t + 0.5); };
   const snare = (t, v) => { const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = noiseBuf; f.type = 'bandpass'; f.frequency.value = 2200; f.Q.value = 0.6; env(g, t, v, 0.003, 0.2); s.connect(f); f.connect(g); out(g, 0.35); s.start(t); s.stop(t + 0.22); };
   const strings = (m, t, v) => { const o = AC.createOscillator(), fl = AC.createBiquadFilter(), g = AC.createGain(); o.type = 'sawtooth'; o.frequency.value = mtof(m); fl.type = 'lowpass'; fl.frequency.value = 2200; env(g, t, v, 0.012, 0.18); o.connect(fl); fl.connect(g); out(pan(g, m % 2 ? -0.35 : 0.35), 0.3); o.start(t); o.stop(t + 0.2); };
   const crash = (t, v) => { const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = noiseBuf; f.type = 'highpass'; f.frequency.value = 5500; env(g, t, v, 0.004, 1.8); s.connect(f); f.connect(g); out(g, 0.6); s.start(t); s.stop(t + 1.2); };

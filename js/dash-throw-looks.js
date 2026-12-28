@@ -21,7 +21,8 @@ const LK_G = {
   kagu: { s: LK_LUNGE, run: [24, 42, 10, 56, 66], a: { t: 28, hd: -18, a1u: 54, a1l: 104, a2u: 26, a2l: 72 }, z: { t: 24, hd: -14, a1u: 84, a1l: 94, a2u: 58, a2l: 78 } }, // the closed sheath held across
   mirai: { s: [60, -10, -20, -60], run: [36, 44, 12, 84, 50], a: { t: 16, hd: -8, a1u: 46, a1l: 128, a2u: 64, a2l: 104 }, z: { t: 32, hd: -22, a1u: 60, a1l: 126, a2u: 74, a2l: 104 } }, // stomping, big gloves crossed
   miles: { s: [40, 34, -30, -36], run: [4, 32, 2, 18, 58], pump: 1, a: { t: -4, hd: 6, a1u: 20, a1l: 108, a2u: -20, a2l: 68 }, z: { t: -16, hd: 16, a1u: 124, a1l: 148, a2u: -128, a2l: -112 } },
-  kanade: { s: [66, -30, -44, -62], run: [22, 36, 14, 50, 54], a: { t: 44, hd: -30, a1u: 74, a1l: 88, a2u: 62, a2l: 96 }, z: { t: 50, hd: -34, a1u: 88, a1l: 92, a2u: 78, a2l: 92 } } }; // shoulder down behind his rolling amp
+  kanade: { s: [66, -30, -44, -62], run: [22, 36, 14, 50, 54], a: { t: 44, hd: -30, a1u: 74, a1l: 88, a2u: 62, a2l: 96 }, z: { t: 50, hd: -34, a1u: 88, a1l: 92, a2u: 78, a2l: 92 } }, // shoulder down behind his rolling amp
+  kourai: { s: [82, -14, -34, -74], run: [26, 38, 10, 52, 58], a: { t: 44, hd: -30, a1u: 6, a1l: 96, a2u: 16, a2l: 104 }, z: { t: 52, hd: -34, a1u: 10, a1l: 98, a2u: 20, a2l: 106 } } }; // shoulder first, arms folded, the coat swept back like wings
 const LK_T = {
   ninja: { s: [92, -34, 44, -92], run: [58, 30, 80, 24, 34], claw: 1, a: { t: 50, hd: -36, a1u: 24, a1l: 58, a2u: 4, a2l: 34 }, z: { t: 40, hd: -26, a1u: 72, a1l: 98, a2u: 58, a2l: 92 } }, // a monkey, long hooked hands
   brawler: { s: [40, 6, -30, -40], run: [18, 30, 8, 36, 60], a: { t: 4, hd: 0, a1u: 112, a1l: 116, a2u: 26, a2l: 60 }, z: { t: 14, hd: -6, a1u: 88, a1l: 94, a2u: 56, a2l: 82 } }, // a bear hug
@@ -36,7 +37,8 @@ const LK_T = {
   mirai: { s: [58, -14, -20, -58], run: [30, 36, 12, 56, 54], a: { t: 10, hd: -2, a1u: 76, a1l: 98, a2u: 20, a2l: 64 }, z: { t: 20, hd: -12, a1u: 82, a1l: 92, a2u: 60, a2l: 84 } }, // two magnet claws
   tamer: { a: { a1u: 58, a1l: 142, a2u: -20, a2l: 26 }, z: { a1u: 84, a1l: 96, a2u: -20, a2l: 26 } }, // 'come here' (the trunk does the rest; his legs and seat are the engine's)
   miles: { s: [70, 4, -36, -60], run: [22, 48, 10, 70, 72], a: { t: 28, hd: -18, a1u: 82, a1l: 90, a2u: -62, a2l: 26 }, z: { t: 24, hd: -14, a1u: 82, a1l: 94, a2u: 58, a2l: 88 } },
-  kanade: { s: [34, 2, -24, -30], run: [16, 26, 8, 34, 54], a: { t: 8, hd: -2, a1u: 60, a1l: 96, a2u: 150, a2l: 172 }, z: { t: 20, hd: -10, a1u: 86, a1l: 96, a2u: 60, a2l: 90 } } }; // reaching for the baton
+  kanade: { s: [34, 2, -24, -30], run: [16, 26, 8, 34, 54], a: { t: 8, hd: -2, a1u: 60, a1l: 96, a2u: 150, a2l: 172 }, z: { t: 20, hd: -10, a1u: 86, a1l: 96, a2u: 60, a2l: 90 } }, // reaching for the baton
+  kourai: { s: [30, -2, -32, -20], run: [14, 24, 6, 28, 56], a: { t: -2, hd: 0, a1u: 72, a1l: 84, a2u: -46, a2l: 18 }, z: { t: 4, hd: 0, a1u: 86, a1l: 92, a2u: -46, a2l: 18 } } }; // he walks up with one open hand: the jaws come out of the circle in front of it
 const LK_LEG = ['l1u', 'l1l', 'l2u', 'l2l'], lkHip = q => hipFor({ ...q, a1u: 90, a1l: 90, a2u: 90, a2l: 90 });
 const lkKind = (f, mv) => mv.super || mv.airCatch || f.ch.fused ? null : mv.kTackle || mv.id === 'alDesperate' ? (LK_G[f.key] ? 'dash' : null) : mv.kGrab || mv.id === 'urBackThrust' || mv.label === 'Orbit Clutch' ? (LK_T[f.key] ? 'throw' : null) : null;
 function lkOf(f) { // this frame's picture, or null

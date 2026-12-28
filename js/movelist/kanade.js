@@ -4,9 +4,9 @@
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card kanade" data-tab="kanade" data-lang="en">
       <h2>KANADE<span>One-Man Band</span></h2>
-      <p class="blurb">He plays the guitar; the rest of his band are figures of light who appear for one note and strike with him.</p>
-      <p class="note"><b>The instrument tells you how to guard.</b> Drums = head (a crouch ducks them), guitar = body, bass = low, piano = overhead (stand up), voice = sleep.</p>
-      <p class="note"><b>Sleep.</b> Lullaby and Rest put them to sleep for about 1.2 seconds. Any blow wakes them, so take your time and start with your best one.</p>
+      <p class="blurb">He fights with his guitar and calls band members made of light to attack with him. Every attack plays real music.</p>
+      <p class="note"><b>The instrument tells you how to guard.</b> Drums aim at the head: crouch and they miss. Guitar hits the body: guard standing or crouching. Bass is low: guard crouching. Piano comes from above: guard standing. The singer puts people to sleep.</p>
+      <p class="note"><b>Sleep.</b> Lullaby and Rest put them to sleep for about 1.2 seconds. Any hit wakes them up, so open with a strong move.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
@@ -37,7 +37,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv2: Sky Solo (air) (2 bars)<small>8 hits. 280 damage in all. 14F · −20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv3: Full Band (3 bars)<small>12 hits: drums, bass, piano, voice, then all together. 390 damage in all. 18F · −40 guarded · knockdown.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3: Rooftop Concert (air) (3 bars)<small>10 hits. 390 damage in all. 16F · −40 guarded · knockdown.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
-          <tr class="super"><td>Lv1: LIVE Concert (1 bar)<small>Power-up. The gathering is long and unguarded: a hit stops it. For 10 seconds a stage ring follows him: whoever stands inside it (about 210 px) loses a little health on every beat (about 80 at most in all, and it never knocks out). His guitar, bass and drum normals and Feedback reach 25% further.</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr class="super"><td>Lv1: LIVE Concert (1 bar)<small>Power-up. The start is long and a hit stops it. For 10 seconds his own song plays and a stage follows him: an opponent inside it (about 210 px) loses a little health on every beat (80 at most in all, never the last of it). His guitar, bass and drum normals and Feedback reach 25% further.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (45% guard meter)<small>Mid. Costs 45% of the guard meter, not MP. Armored from the first frame to the end of the blow (only a low stops it: it takes the damage of anything else and runs on; throws and parries do not work on it either; a jump avoids it; Lv2 / Lv3 supers still hit); it hits on about frame 15–17 from any range up to ~280 px, launches (56 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be used out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 120 damage, −40 guard meter, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
         </tbody>
@@ -60,9 +60,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     </article>
     <article class="card kanade" data-tab="kanade" data-lang="ja" hidden>
       <h2>カナデ<span>ひとりバンド</span></h2>
-      <p class="blurb">ギターを弾くと、光のバンド仲間が一瞬だけ現れて一緒に攻撃する。</p>
-      <p class="note"><b>楽器でガードがわかる。</b>ドラム＝頭（しゃがめば当たらない）、ギター＝胴、ベース＝下段、ピアノ＝中段（立ちガード）、ボーカル＝眠り。</p>
-      <p class="note"><b>眠り。</b>ララバイか休符で眠らせると約1.2秒動けない。攻撃を当てると起きるので、一番強い始動をゆっくり用意しよう。</p>
+      <p class="blurb">ギターで戦い、光でできたバンド仲間を呼んで一緒に攻撃する。攻撃するたびに本当に曲が鳴る。</p>
+      <p class="note"><b>楽器を見れば、ガードのしかたがわかる。</b>ドラムは頭をねらう（しゃがめば当たらない）。ギターは胴（立ちでもしゃがみでもガードできる）。ベースは下段（しゃがんでガード）。ピアノは中段（立ってガード）。ボーカルは相手を眠らせる。</p>
+      <p class="note"><b>眠り。</b>ララバイか休符が決まると、相手は約1.2秒動けない。攻撃を当てると起きるので、最初の一発に強い技を選ぶとよい。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
       <div class="scroll"><table>
         <tbody>
@@ -93,7 +93,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Lv2: スカイソロ（空中）（2ゲージ）<small>8ヒット。 合計280ダメージ。発生14F · ガード時−20 · ダウン。</small></td><td class="cmd">空中 ← ← + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: フルバンド（3ゲージ）<small>12ヒット：ドラム、ベース、ピアノ、ボーカル、最後は全員で。 合計390ダメージ。発生18F · ガード時−40 · ダウン。</small></td><td class="cmd">→ → + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: ルーフトップコンサート（空中）（3ゲージ）<small>10ヒット。 合計390ダメージ。発生16F · ガード時−40 · ダウン。</small></td><td class="cmd">空中 → → + パンチ+キック</td></tr>
-          <tr class="super"><td>ライブコンサート（1ゲージ）<small>パワーアップ。ためは長く無防備で、被弾で中断される。10秒間、足元にステージの輪が広がり、中（約210px以内）にいる相手の体力がビートに合わせて少しずつ減る（合計で最大約80、これでは倒れない）。ギター・ベース・ドラムの通常技とフィードバックの射程が25%のびる。</small></td><td class="cmd">パンチ+キック</td></tr>
+          <tr class="super"><td>ライブコンサート（1ゲージ）<small>パワーアップ。発動までが長く、攻撃を受けると止まる。10秒間カナデの曲が流れ、足元にステージが広がる。その中（約210px以内）にいる相手は、ビートに合わせて体力が少しずつ減る（合計で最大80。これだけでは倒れない）。ギター・ベース・ドラムの通常技とフィードバックの射程が25%のびる。</small></td><td class="cmd">パンチ+キック</td></tr>
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ45%）<small>中段。MPではなくガードゲージの45%を使う。最初の1フレームから技の終わりまでアーマー（止められるのは下段だけ。他の攻撃はダメージを受けながら突き進み、投げと当て身も効かない。ジャンプで避けられる。Lv2・Lv3の超必殺技は当たる）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ56）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ120、ガードゲージ−40・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
         </tbody>
