@@ -3,7 +3,7 @@
 // Flags: pop (a joint turns > POP deg in one frame), knee/elbow bent the wrong way, both feet off the floor while grounded, head under the hips.
 const POP = 70, REV = 25, FLOAT = 14;
 const idle = { h: 0, down: false, up: false, btn: null, sup: false, ff: false, bb: false, charge: false };
-const KEYS = ['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist', 'kagu', 'mirai', 'tamer', 'miles'];
+const KEYS = ['ninja', 'brawler', 'staff', 'psychic', 'paladin', 'kappa', 'gunman', 'salary', 'alchemist', 'kagu', 'mirai', 'tamer', 'miles', 'kanade'];
 const only = (typeof window !== 'undefined' && window.MA_ONLY) || null;
 const B = [['U', 'lp'], ['I', 'hp'], ['J', 'lk'], ['K', 'hk']], cmds = [];
 for (const [n, b] of B) { cmds.push([n, { btn: b }]); cmds.push(['↓' + n, { btn: b, down: true }]); cmds.push(['→→' + n, { btn: b, ff: true }]); cmds.push(['←←' + n, { btn: b, bb: true }]); }

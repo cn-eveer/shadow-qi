@@ -1,7 +1,7 @@
 #!/bin/bash
 # Re-measures the damage table of the move list: writes js/move-damage.js (about a minute). usage: bash tools/qa/move-damage.sh   (after ANY change to damage, guard or MP numbers)
 cd "$(dirname "$0")/../.." || exit 1
-T=$(mktemp -d); K="ninja brawler staff psychic paladin kappa gunman salary alchemist kagu mirai tamer miles"
+T=$(mktemp -d); K="ninja brawler staff psychic paladin kappa gunman salary alchemist kagu mirai tamer miles kanade"
 one() { (echo "window.MD_ONLY='$1';"; cat tools/qa/move-damage.js) > "$2/$1.js"; node tools/qa/run.js "$PWD" "$2/$1.js" > "$2/$1.out"; }
 export -f one; echo $K | tr ' ' '\n' | xargs -P 4 -I{} bash -c "one {} $T"
 python3 - "$T" $K <<'P'

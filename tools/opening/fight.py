@@ -1,4 +1,4 @@
-# The fight sounds of js/fight-sounds.js: nine for each fighter, layered from the same recordings as the opening film.
+# The fight sounds of js/fight-sounds.js: nine for each fighter (a new fighter goes LAST: the clips before it then stay exactly the same), layered from the same recordings as the opening film.
 # Run in a copy of this folder (see README.md): writes fight.wav (one long track of clips) and fight.json (name -> [start, length, volume]).
 import json
 src2=open('sound2.py').read();exec(src2[:src2.index("SST=R.bit_generator.state")])
@@ -36,6 +36,8 @@ C['mirai'].update(hl=lambda:mixs((0,F(P(O(80,88,.4),(1.8,.6)),.12)*.6),(0,F(O(14
 C['tamer'].update(sw=lambda:mixs((0,air(.15,250,1100,.5)),(.0,P(O(116,74),1.8)*.35)),hl=lambda:mixs((0,P(O(116,67),1.4)),(.03,P(O(116,71),1.5)*.4),(0,body()*.25)),hh=lambda:mixs((0,P(O(116,55),1.)),(.07,P(O(116,60),1.)*.6),(0,P(O(47,45,2.),1.)*.6),(0,body()*.4)))
 C['miles'].update(hl=lambda:mixs((0,P(body(),1.7)*.6),(0,air(.06,4000,13000,.2)*1.1)))
 C['tamer'].update(eagle=lambda:lt(S['U_eagle'](),.6),tiger=lambda:lt(S['U_roar'](),.75),mammoth=lambda:lt(S['U_trumpet'](),.9))   # his three friends' voices
+def gt(n,d=.5,p=30):return mixs((0,F(P(O(p,n,1.),1.),d)),(0,F(P(O(p,n+7,1.),1.),d)*.8))   # a power chord
+C['kanade']=dict(sw=lambda:mixs((0,air(.13,900,5000,.4)*.6),(0,F(O(28,64,.5),.12)*.5)),sh=lambda:mixs((0,air(.2,500,3000,.5)*.6),(0,F(O(29,52,.6),.3)*.6)),hl=lambda:mixs((0,F(O(29,64,.6),.3)*.9),(0,body()*.35),(0,F(P(D(38,16),1.1),.12)*.5)),hh=lambda:mixs((0,gt(40,.65)),(0,F(P(D(36,16),1.),.3)),(0,F(P(D(49,16),1.),.6)*.45),(0,body()*.4)),gd=lambda:mixs((0,F(O(28,45,.6),.25)*.8),(0,F(P(D(37,16),1.),.1)*.5)),st=lambda:mixs((0,F(P(D(42,16),1.),.08)*.5),(0,air(.12,700,2400,.4)*.4)),t1=lambda:mixs((0,gt(45,.6)),(.12,F(O(33,33,.8),.45)*.8)),t2=lambda:mixs((0,F(P(D(41,16),1.),.25)),(.1,F(P(D(38,16),1.),.2)*.8),(.2,harp([72,76,79,84],.04,0,.5)*.8)),su=lambda:mixs((0,F(P(D(38,16),1.),.15)*.7),(.12,F(P(D(38,16),1.),.15)*.8),(.24,gt(45,.35)),(.55,gt(40,1.3)),(.55,F(P(D(49,16),1.),1.2)*.6),(.55,vox([64,69,73],1.)*.5)))   # the band: guitar, bass, kit, keys, voice
 SST=R.bit_generator.state
 for _ in range(3):
     for k in C:

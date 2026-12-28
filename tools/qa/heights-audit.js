@@ -2,7 +2,7 @@
 // Result rows: {key,cmd,air,d,r:[stand,crouch,guardStand,guardCrouch],cls}; r letters: H hit, B blocked, M miss.
 // cls: high1 (ducked), body (both guards, not ducked), mid (中段: standing guard only), low (crouch guard only), ? other.
 const idle={h:0,down:false,up:false,btn:null,sup:false,ff:false,bb:false,charge:false};
-const KEYS=window.__KEYS||['ninja','brawler','staff','psychic','paladin','kappa','gunman','salary','alchemist','kagu','mirai','tamer','miles'];
+const KEYS=window.__KEYS||['ninja','brawler','staff','psychic','paladin','kappa','gunman','salary','alchemist','kagu','mirai','tamer','miles','kanade'];
 const B=[['U','lp'],['I','hp'],['J','lk'],['K','hk']];
 const cmds=[];for(const [n,b] of B){cmds.push([n,{btn:b}]);cmds.push(['d'+n,{btn:b,down:true}]);cmds.push(['ff'+n,{btn:b,ff:true}]);cmds.push(['bb'+n,{btn:b,bb:true}]);cmds.push(['bf'+n,{btn:b,bf:true}]);}
 const modes=['stand','crouch','guardS','guardC'];

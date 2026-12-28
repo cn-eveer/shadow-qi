@@ -14,7 +14,7 @@ function run(code,gap,mode,press){resetPositions();const[a,o]=fighters;for(let q
   a.ctrl={read:()=>{if(air&&t<3)return{...idle,up:true,h:gap>90?1:0};if(i===0){if(t===(air?press:2)){i=1;return{...T[0]};}return idle;}
     if(i<T.length){if(a.move&&a.move!==cur){if(cur!==null&&cur!==a.move){i++;}cur=a.move;}if(i<T.length&&a.move&&a.mf>=a.move.startup+2&&t%4===0)return{...T[i]};}return idle;}};
   o.ctrl={read:()=>{if(mode==='hit')return idle;const m=a.move,low=m&&(heightOfLabel(k,m.label)==='low');return{...idle,h:a.x<=o.x?1:-1,down:mode==='gc'?true:mode==='gs'?false:!!low};}};
-  let max=0;for(t=0;t<330;t++){fightTick();gMin=Math.min(gMin,o.guard);if(t>(air?70:46)&&a.state!=='attack'&&!RE.includes(o.state)&&t-last>50)break;if(o.hp<=0||game.phase!=='fight')break;}applyHit=b;
+  let max=0;for(t=0;t<460;t++){fightTick();gMin=Math.min(gMin,o.guard);if(t>(air?70:46)&&a.state!=='attack'&&!RE.includes(o.state)&&t-last>50)break;if(o.hp<=0||game.phase!=='fight')break;}applyHit=b;
   const steps=i;return{d:Math.round(h0-o.hp),m:Math.round(o.meter*10)/10,g:Math.round(100-gMin),hits,blocks,steps,pr};}
 const projs=typeof projectiles!=='undefined'?projectiles:[];
 const out={};for(const c of codes){let H=null,G=null;const air=/(^|:)air:/.test(c);for(const gap of air?[60,120,200]:[70,130,200,290])for(const pr of air?[10,18,25]:[2]){const r=run(c,gap,'hit',pr);if(r.d>0&&(!H||r.d>H.d))H={...r,gap,pr,pr1:r.pr};}

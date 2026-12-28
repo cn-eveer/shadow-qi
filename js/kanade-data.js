@@ -10,7 +10,7 @@ const KN = {
   knU: { c: 'U', n: 'Pick Slash', j: 'ピックスラッシュ', w: 'guitar', h: 'mid', su: 10, ac: 14, rc: 12, d: 30, g: -6, p: 3, box: [30, 118, 48, 112], W: 'uW', S: 'uS', dx: [[4, 0], [10, 12]], cx: 'tech' },
   knI: { c: 'I', n: 'Power Chord', j: 'パワーコード', w: 'guitar', h: 'mid', su: 11, ac: 14, rc: 15, d: 62, g: -10, p: 3, box: [36, 212, 48, 108], W: 'iW', S: 'iS', dx: [[5, 0], [11, 18]], cx: 'super', live: 1 },
   knJ: { c: 'J', n: 'Bass Line', j: 'ベースライン', w: 'bass', h: 'low', su: 10, ac: 14, rc: 14, d: 44, g: -8, p: 3, box: [20, 172, 0, 32], W: 'jW', S: 'jS', cx: 'tech', live: 1 },
-  knK: { c: 'K', n: 'Crash', j: 'クラッシュ', w: 'drums', h: 'high', su: 12, ac: 14, rc: 16, d: 88, g: -12, p: 4, box: [70, 156, 100, 138], W: 'kW', S: 'kS', cx: 'super', live: 1 },
+  knK: { c: 'K', n: 'Crash', j: 'クラッシュ', w: 'drums', h: 'high', su: 12, ac: 14, rc: 16, d: 88, g: -12, p: 4, box: [70, 156, 110, 148], W: 'kW', S: 'kS', cx: 'super', live: 1 },
   kndU: { c: '↓ + U', n: 'Slap', j: 'スラップ', w: 'bass', h: 'low', su: 10, ac: 12, rc: 14, d: 25, g: -6, p: 3, box: [30, 100, 0, 44], W: 'duW', S: 'duS', cx: 'tech', low: 1 },
   kndI: { c: '↓ + I', n: 'Cymbal Riser', j: 'シンバルライザー', w: 'drums', h: 'high', su: 13, ac: 14, rc: 18, d: 85, g: -14, p: 'launch', box: [20, 98, 84, 226], W: 'diW', S: 'diS', cx: 'super', low: 1 },
   kndJ: { c: '↓ + J', n: 'Walking Bass', j: 'ウォーキングベース', w: 'bass', h: 'low', su: 10, ac: 14, rc: 15, d: 41, g: -8, p: 3, box: [28, 146, 0, 34], W: 'djW', S: 'djS', cx: 'tech', low: 1 },
@@ -18,11 +18,11 @@ const KN = {
   // strings (every last step is -16 on guard)
   knU2: { n: 'Up Pick', j: 'アップピック', w: 'guitar', h: 'mid', su: 10, ac: 14, rc: 14, d: 34, g: -8, p: 3, box: [30, 122, 48, 112], W: 'uS', S: 'u2S', dx: [[3, 0], [10, 26]], step: 1 },
   knJ3: { n: 'Low Outro', j: 'ローアウトロ', w: 'bass', h: 'low', su: 12, ac: 14, rc: 18, d: 52, g: -16, p: 'kd', box: [20, 176, 0, 34], W: 'jW', S: 'jS', dx: [[3, 0], [12, 20]], step: 1 },
-  knUK: { n: 'Crash Accent', j: 'クラッシュアクセント', w: 'drums', h: 'high', su: 13, ac: 14, rc: 18, d: 70, g: -16, p: 4, box: [60, 156, 100, 138], W: 'kW', S: 'kS', dx: [[3, 0], [12, 24]], step: 1 },
+  knUK: { n: 'Crash Accent', j: 'クラッシュアクセント', w: 'drums', h: 'high', su: 13, ac: 14, rc: 18, d: 70, g: -16, p: 4, box: [60, 156, 110, 148], W: 'kW', S: 'kS', dx: [[3, 0], [12, 24]], step: 1 },
   knJ2: { n: 'Octave Run', j: 'オクターブラン', w: 'bass', h: 'low', su: 11, ac: 14, rc: 18, d: 46, g: -16, p: 3, box: [20, 172, 0, 34], W: 'jS', S: 'djS', dx: [[3, 0], [11, 26]], step: 1 },
-  knJK: { n: 'Fill In', j: 'フィルイン', w: 'drums', h: 'high', su: 13, ac: 14, rc: 18, d: 72, g: -16, p: 'kd', box: [60, 156, 100, 138], W: 'kW', S: 'fkS', dx: [[3, 0], [12, 24]], step: 1 },
-  knIK: { n: 'Chord Break', j: 'コードブレイク', w: 'drums', h: 'high', su: 13, ac: 14, rc: 18, d: 74, g: -16, p: 'kd', box: [60, 156, 100, 138], W: 'fkA', S: 'kS', dx: [[3, 0], [12, 30]], step: 1 },
-  knKK: { n: 'Double Crash', j: 'ダブルクラッシュ', w: 'drums', h: 'high', su: 13, ac: 14, rc: 18, d: 78, g: -16, p: 'kd', box: [60, 156, 100, 138], W: 'fkB', S: 'fkS', dx: [[3, 0], [12, 30]], step: 1 },
+  knJK: { n: 'Fill In', j: 'フィルイン', w: 'drums', h: 'high', su: 13, ac: 14, rc: 18, d: 72, g: -16, p: 'kd', box: [60, 156, 110, 148], W: 'kW', S: 'fkS', dx: [[3, 0], [12, 24]], step: 1 },
+  knIK: { n: 'Chord Break', j: 'コードブレイク', w: 'drums', h: 'high', su: 13, ac: 14, rc: 18, d: 74, g: -16, p: 'kd', box: [60, 156, 110, 148], W: 'fkA', S: 'kS', dx: [[3, 0], [12, 30]], step: 1 },
+  knKK: { n: 'Double Crash', j: 'ダブルクラッシュ', w: 'drums', h: 'high', su: 13, ac: 14, rc: 18, d: 78, g: -16, p: 'kd', box: [60, 156, 110, 148], W: 'fkB', S: 'fkS', dx: [[3, 0], [12, 30]], step: 1 },
   // techniques
   knWave: { c: '→ → + U', n: 'Feedback', j: 'フィードバック', w: 'guitar', h: 'mid', su: 17, ac: 20, rc: 22, d: 56, g: -10, p: 3, box: [40, 92, 54, 110], W: 'fuW', S: 'fuS', shot: { v: 18, reach: 350, live: 438 } },
   knLid: { c: '→ → + I', n: 'Grand Lid', j: 'グランドリッド', w: 'piano', h: 'ovh', su: 20, ac: 15, rc: 24, d: 78, g: -18, p: 'bounce', box: [24, 124, 36, 130], W: 'fiW', S: 'fiS' },
@@ -83,7 +83,7 @@ const KNX = {};
     fuW: P(-24, 60, 122, -40, 30, 40, -20, -30, -46, { ga: 74 }), fuS: P(4, 78, 92, 0, 60, 48, 10, -50, -20, { ga: 6 }),
     fiW: P(-6, 206, 184, 214, 190, 16, 4, -24, -10), fiS: P(34, 70, 50, 62, 44, 56, 4, -44, -24),
     fjW: P(-22, 50, 110, 226, 210, 70, -30, -6, -80, { ga: 40 }), fjS: P(-26, 52, 104, 8, 88, 88, 84, 30, -92, { ga: 40 }),
-    fkW: P(26, 20, 110, 0, 104, 60, -30, -30, -70, { ga: 10 }), fkA: P(24, 84, 96, -40, 0, 64, 4, -50, -40), fkB: P(20, -30, 10, 86, 98, 20, -30, -20, -50), fkS: P(-14, 158, 172, 146, 164, 44, 4, -40, -20),
+    fkW: P(-24, 196, 214, 176, 190, 86, -10, -34, -76, { ga: 40 }), fkA: P(24, 84, 96, -40, 0, 64, 4, -50, -40), fkB: P(20, -30, 10, 86, 98, 20, -30, -20, -50), fkS: P(-14, 158, 172, 146, 164, 44, 4, -40, -20),
     buW: P(-20, 62, 250, -30, -20, 18, 4, -22, -10, { hd: -8, shut: 1 }), buS: P(-6, 84, 104, 70, 96, 26, 4, -30, -12, { hd: -10, shut: 1 }),
     biW: P(-10, 196, 182, 10, 84, 18, 4, -28, -10), biS: P(10, 60, 34, 10, 84, 34, 4, -30, -10),
     bjS: P(0, 70, 100, 60, 92, 16, 2, -16, -6, { shut: 1 }), bjH: P(12, 92, 84, -50, -40, 40, 6, -36, -12),
@@ -138,5 +138,5 @@ const KNX = {};
       '↓ + Punch + Kick': { id: 'knTackle', tackle: true, go: 'dash', goPose: 'kngdGo', noPage: true, poses: ['kngdS'], winds: ['kngdGo'] },
     } }; }
 for (const R of Object.values(KN)) { LABEL_JA[R.n] = R.j; if (R.sup) LABEL_JA[`Lv${R.sup} Super: ${R.n}`] = `Lv${R.sup}超必殺技：${R.j}`; if (R.hits) R.hits.forEach((_, i) => { LABEL_JA[R.n + ' ' + (i + 1)] = R.j + '・' + (i + 1); }); }
-Object.assign(LABEL_JA, { 'Rest stance': '休符', 'Stage Dive': 'ステージダイブ', 'LIVE Concert (power-up)': 'ライブコンサート', 'LIVE Concert': 'ライブコンサート', 'Cable Wrap': 'ケーブルラップ' });
+Object.assign(LABEL_JA, { 'Finale': 'フィナーレ', 'Rest stance': '休符', 'Stage Dive': 'ステージダイブ', 'LIVE Concert (power-up)': 'ライブコンサート', 'LIVE Concert': 'ライブコンサート', 'Cable Wrap': 'ケーブルラップ' });
 NF_COMBOS.kanade = []; // (his samples: js/combo-set.js, js/sample-set.js, js/full-course.js)

@@ -238,7 +238,15 @@ const CPU_OK = {
     "Sky Runner": [70,150,70,150,0,245],
     "Slingshot": [70,350,70,350,0,265],
     "Strongest: two lifts, two bounces, finisher": [70,350,70,350,0,289],
-    "Guard Dash into Vertical Liner": [70,200,70,250,0,289] } };
+    "Guard Dash into Vertical Liner": [70,200,70,250,0,289] },
+  kanade: { "Set List: 10 inputs": [70,150,70,200,0,192],
+    "Lullaby, then wake up": [70,110,70,110,0,203],
+    "Strongest: two lifts, two bounces, finisher": [70,150,70,150,0,289],
+    "Pick Slash into Sub Drop": [70,150,70,200,0,211],
+    "Slap into Walking Bass": [70,110,70,150,0,246],
+    "Guard Dash into Guitar Smash": [70,350,70,350,0,222],
+    "Cymbal Riser into Knee Slide": [70,110,70,150,0,205],
+    "Bass Line into Stage Drop": [70,150,70,250,0,194] } };
 const CC_STR = () => game.watch ? 1.6 : ({ easy: 0, medium: 0.7, hard: 1.5, hell: 2.2 }[game.diff] ?? 1); // (how much a combo's damage counts when the CPU picks one)
 const ccBare = n => (n || '').replace(/^\d+\.\s/, ''), ccPool = {};
 if (CC_ON) for (const k of Object.keys(CPU_OK)) {
