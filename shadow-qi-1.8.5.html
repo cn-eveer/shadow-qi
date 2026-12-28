@@ -14495,7 +14495,7 @@ function renderCore() {
   const sh = game.shake, sx = sh ? vrnd(-sh, sh) : 0, sy = sh ? vrnd(-sh, sh) * 0.6 : 0;
   ctx.save(); ctx.translate(sx, sy);
   if (!MENU_MODE() && fighters.length >= 2) { const c = battleCam(); ctx.translate(W / 2, H / 2); ctx.scale(c.z, c.z); ctx.translate(-c.mx, -c.my); } // (the battle camera: close in on the two of them, like a modern fighting game)
-  ctx.drawImage(bg, 0, 0, W, H);
+  ctx.imageSmoothingQuality = 'low'; ctx.drawImage(bg, 0, 0, W, H); ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
   if (!MENU_MODE() && fighters.length >= 2) drawWalls(); // (past either end of the stage the camera shows a stone wall, so it is plain where the stage stops)
   if (MENU_MODE() || !fighters.length) { drawPreview(); ctx.restore(); return; }
   if (game.superFlash) drawSuperFX(false);
@@ -20635,14 +20635,15 @@ function drawRabbit(x, y, k, t, d, fg, eye) {
 
 // a flame aura round the body: tongues of light rising from the feet past the head, flickering (k: how strong; hot: a super)
 function drawFlameAura(X, Y, s, rgb, k, hot) {
-  const t = globalT, n = hot ? 15 : 11; ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const t = globalT, lt = game.lite || game.liteM, n = lt ? 7 : hot ? 15 : 11; // (online, mirror match or slow device: fewer, wider flames)
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
   const g = ctx.createRadialGradient(X, Y - 70 * s, 8, X, Y - 70 * s, (hot ? 120 : 90) * s); g.addColorStop(0, `rgba(${rgb},${0.3 * k})`); g.addColorStop(1, `rgba(${rgb},0)`);
   ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(X, Y - 70 * s, (hot ? 80 : 62) * s, (hot ? 120 : 95) * s, 0, 0, Math.PI * 2); ctx.fill();
   const lg = ctx.createLinearGradient(0, 0, 0, -1); lg.addColorStop(0, `rgba(${rgb},1)`); lg.addColorStop(0.6, `rgba(${rgb},0.6)`); lg.addColorStop(1, `rgba(${rgb},0)`); // (one shared gradient, in unit height: each flame is this, stretched — 25 gradients a frame was slow)
   ctx.fillStyle = lg;
-  for (let layer = 0; layer < 2; layer++) { const sc = layer ? 0.7 : 1; ctx.globalAlpha = (layer ? 0.5 : 0.3) * k;
+  for (let layer = 0; layer < (lt ? 1 : 2); layer++) { const sc = layer ? 0.7 : 1; ctx.globalAlpha = (layer ? 0.5 : lt ? 0.5 : 0.3) * k;
     for (let i = 0; i < n; i++) { const u = i / (n - 1) - 0.5, x = X + u * (hot ? 96 : 76) * s * sc, fl = Math.sin(t * 0.45 + i * 1.9) * 0.5 + Math.sin(t * 0.21 + i * 0.7) * 0.5;
-      const h = ((hot ? 200 : 160) - Math.pow(Math.abs(u) * 2, 1.5) * (hot ? 120 : 110)) * s * sc * (0.85 + 0.18 * fl), w = (hot ? 16 : 12) * s * sc, sway = Math.sin(t * 0.3 + i) * 6 * s, b0 = 4 * s / h;
+      const h = ((hot ? 200 : 160) - Math.pow(Math.abs(u) * 2, 1.5) * (hot ? 120 : 110)) * s * sc * (0.85 + 0.18 * fl), w = (hot ? 16 : 12) * (lt ? 1.7 : 1) * s * sc, sway = Math.sin(t * 0.3 + i) * 6 * s, b0 = 4 * s / h;
       ctx.save(); ctx.translate(x, Y); ctx.scale(1, h); ctx.beginPath(); ctx.moveTo(-w, -b0); ctx.quadraticCurveTo(-w * 0.6 + sway, -0.55, sway * 1.6, -1); ctx.quadraticCurveTo(w * 0.6 + sway, -0.55, w, -b0); ctx.closePath(); ctx.fill(); ctx.restore(); } }
   ctx.globalAlpha = 1;
   if (hot) for (let i = 0; i < 4; i++) { const ph = (t * 0.05 + i * 0.25) % 1; ctx.strokeStyle = `rgba(255,255,255,${0.25 * k * (1 - ph)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(X, Y - 4 * s, (30 + ph * 60) * s, (6 + ph * 10) * s, 0, 0, Math.PI * 2); ctx.stroke(); } // (rings spreading on the floor)
@@ -20662,7 +20663,8 @@ const SPEC_GLOW = {}; const glowTint = rgb => SPEC_GLOW[rgb] || (SPEC_GLOW[rgb] 
     if (auraK > 0.02) drawFlameAura(X, Y, s, (zn && ZOD[zn.z].rgb) || C.aura || '255,255,255', auraK, supK > 0.5); }
   if (glow > 0.02 && f.pose) { const rgb = (zn && ZOD[zn.z] && supK > 0 ? ZOD[zn.z].rgb : C.aura) || '255,255,255', T = glowTint(rgb); // outlined in light: the super (or the power-up) is on
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    for (const [dx, dy] of [[-3, 0], [3, 0], [0, -3], [0, 3]]) drawBody(f.key, f.pose, X + dx, Y + dy, f.facing, f.hipUp, { scale: s, tint: T, alpha: 0.28 * glow });
+    const lt = game.lite || game.liteM; // (each outline is a whole body drawn again: two instead of four when it has to be light)
+    for (const [dx, dy] of lt ? [[-3, -2], [3, 2]] : [[-3, 0], [3, 0], [0, -3], [0, 3]]) drawBody(f.key, f.pose, X + dx, Y + dy, f.facing, f.hipUp, { scale: s, tint: T, alpha: (lt ? 0.45 : 0.28) * glow });
     const g = ctx.createRadialGradient(X, Y - 70 * s, 10, X, Y - 70 * s, 110 * s); g.addColorStop(0, `rgba(${rgb},${0.28 * glow})`); g.addColorStop(1, `rgba(${rgb},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y - 70 * s, 110 * s, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
   const r = base.apply(this, arguments);
   if (f.kMot) for (const m of f.kMot) drawZodMotif(m.z, m.x, m.y, game.frame - m.t0, m.dir, m.still);
@@ -30851,14 +30853,14 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     cards: [
       ['オンラインが軽くなった', '少し遅いスマホでも、試合がほぼ本来の速さで進む。ボタンの反応も早くなった。'],
       ['止まるバグを修正', '試合が固まって動かなくなることがあった問題を直しました。'],
-      ['CPUの技がもっと多彩に', 'まだ見せていない技や連係を、どんどん出してくる！'],
+      ['CPUの技がもっと多彩に', 'まだ見せていない技や連係を、どんどん出してくる！ ホーエンも空中技を使うように。'],
     ],
     notes: [
       { g: 'きみのキャラはどう変わった？', who: [
         ['staff', '調整', '空中の ← ← + K のあとにJを押すと、ゲームが止まることがあったのを修正。'],
         ['salary', '弱', '悪魔の ↓ + I は、コンボの途中だと威力が半分に。2回当てるだけで大ダメージ、はもうなし。'],
       ] },
-      { g: '遊びやすく', items: ['動きが重いときは、画面を自動で少し軽くして速さを守る。'] },
+      { g: '遊びやすく', items: ['画面の描画が全体に軽くなった。超必殺技のあいだも動きが重くなりにくい。', '動きが重いときは、画面を自動で少し軽くして速さを守る。'] },
     ] },
   { v: '1.8.4', date: '2026-12-27', head: 'アーマーに勝てる！「対アーマー技」登場', // (head, cards, and groups: { g, who: [[fighter, tag, text]] } or { g, items }, shut: true = folded away)
     cards: [
@@ -35793,7 +35795,7 @@ const cfEver = {}, cfEv = (c, id) => ((cfEver[c.cfKey] || {})[id] || 0), cfNew =
 const cfPick = (c, L) => { // [id, weight]: the one used least lately
   const H = c.cfUse = c.cfUse || []; let tot = 0; const W = L.map(([id, w]) => { const n = H.filter(x => x === id).length, v = w * Math.pow(0.25, n) * cfNew(c, id); tot += v; return v; });
   let x = Math.random() * tot; for (let i = 0; i < L.length; i++) if ((x -= W[i]) <= 0) return L[i][0]; return L.length ? L[L.length - 1][0] : null; };
-const cfNote = (c, id) => { if (id.includes(',')) c.cfStr = id; /* (a string counts once it is finished) */ else cfCount(c, id); const H = c.cfUse = c.cfUse || []; H.push(id); if (H.length > 24) H.shift(); };
+const cfNote = (c, id) => { if (id.includes(',')) c.cfStr = id; /* (a string counts once it is finished) */ else cfCount(c, id); if (id[0] === 'a') c.cfTry = [id, 3]; const H = c.cfUse = c.cfUse || []; H.push(id); if (H.length > 24) H.shift(); };
 const cfCount = (c, id) => { const E = cfEver[c.cfKey] = cfEver[c.cfKey] || {}; E[id] = (E[id] || 0) + 1; };
 const cfStr = {}, cfStrings = k => cfStr[k] || (cfStr[k] = trainList(k).filter(r => !r.form && !r.sup && !r.long && r.steps.length > 1 && r.steps.every(s => /^(↓ \+ )?[UIJK]$/.test(s.key))).map(r => r.steps.map(s => (s.inp.down ? 'd' : '') + s.inp.btn)));
 function cfTech(f, o, dist) { const k = csKey(f), L = [];
@@ -35844,8 +35846,9 @@ function cfShow(c, f, frame, o) {
   const k = csKey(f), M = CPU_MV[k] || {}, dist = Math.abs(o.x - f.x), L = [], add = (id, kind) => L.push([id, kind, cfEv(c, id)]);
   if (!(f.key === 'salary' && f.taMode)) for (const s of cfStrings(f.key)) { const n = s[0][0] !== 'd' && M[{ lp: 'U', hp: 'I', lk: 'J', hk: 'K' }[s[0]]]; if (n && dist <= n[1] - 25) add(s.join(), 's'); }
   for (const [q, r] of Object.entries(M)) if (q.length <= 2 && dist <= r[1] - 5 && dist >= (r[0] > 60 ? r[0] : 0)) add(q, 'n');
-  if (dist > 110 && dist < 260) for (const q of Object.keys(cfAirOf(k))) if (q[0] === 'a' && !/O$/.test(q)) add(q, 'a');
-  if (!L.length) return null; const lo = Math.min(...L.map(q => q[2])), P = L.filter(q => q[2] === lo), [id, kind] = P[Math.random() * P.length | 0]; c.cfShowT = frame + (lo ? 260 : 110) + Math.random() * 120;
+  const bare = f.key === 'alchemist' && typeof hwBare === 'function' && hwBare(f); // (Hohen's air arts need his stones: not while the golem is out)
+  if (dist > 110 && dist < 260) for (const q of Object.keys(cfAirOf(k))) if (q[0] === 'a' && !/O$/.test(q) && !(bare && q.length > 4)) add(q, 'a');
+  if (!L.length) return null; const lo = Math.min(...L.map(q => q[2])), P = L.filter(q => q[2] === lo), [id, kind] = P[Math.random() * P.length | 0]; c.cfShowT = frame + (lo ? 340 : 130) + Math.random() * 120;
   c.chainSeq = null; if (kind === 's') { const t = id.split(','); cfNote(c, id); c.cfAll = true; c.chainSeq = t.slice(1); return { ...cfOut('U'), btn: t[0] }; }
   if (kind === 'n') { cfNote(c, id); return cfOut(id); }
   c.cfPlan = id; return { ...cfOut('U'), btn: null, up: true, h: Math.sign(o.x - f.x) }; }
@@ -35868,8 +35871,12 @@ function cfForm(c, f, frame, o) {
 if (CF_ON) {
   CPU_SKILL.salary = CF_FAST;
   const base = CPU.prototype.read; CPU.prototype.read = function (f, frame, o) {
-    if (!f || !o || f === o || game.demo || !isSpec(f) || !CPU_MV[f.key]) return base.apply(this, arguments);
+    if (!f || !o || f === o || game.demo || !(isSpec(f) || f.key === 'alchemist') || !CPU_MV[f.key]) return base.apply(this, arguments);
     this.cfKey = csKey(f); cfGoal(this, f, o);
+    if (f.key === 'alchemist') { let h = this.cfPlan || (this.cfJ && this.cfJ.plan) || f.state !== 'jump' ? cfAir(this, f, frame, o) : null; // (Hohen has his own golem plan: now and then something not shown yet, nothing else is changed; the shared plan cost him 15 of 100 fights)
+      if (this.cfTry) { if (f.state === 'attack') this.cfTry = null; else if (--this.cfTry[1] <= 0) { const E = cfEver.alchemist || {}; if (E[this.cfTry[0]] > 0) E[this.cfTry[0]]--; this.cfTry = null; } }
+      if (this.cfStr && f.state === 'attack' && f.move && f.move.inString && this.chainSeq && !this.chainSeq.length) { cfCount(this, this.cfStr); this.cfStr = null; }
+      if (h) { this.chainSeq = null; return h; } h = cfShow(this, f, frame, o); if (h) return h; h = base.apply(this, arguments); return this.cfJ && this.cfJ.plan && this.cfJ.go && f.state === 'jump' && h && h.btn && !h.sup ? { ...h, btn: null, ff: false, bb: false } : h; }
     let u = cfForm(this, f, frame, o) || cfAir(this, f, frame, o) || (cfFree(f) && cfStance(this, f, frame, o)) || null;
     if (!u && this.cfGoal === 1 && f.meter >= 100 && !this.route && cfFree(f) && (o.state === 'down' || (Math.abs(o.x - f.x) > 220 && !['attack', 'dash', 'jump'].includes(o.state) && !projs.some(q => q.owner === o && !q.dead))) && Math.random() < 0.08) u = cfOut('O');
     const D = Math.abs(o.x - f.x), sure = o.state === 'stunned' || (o.state === 'knock' && o.juggle && o.y > 20) || (o.state === 'attack' && cfOpen(o) && busyLeft(o) >= 22);
@@ -35879,6 +35886,7 @@ if (CF_ON) {
     { const S = this.cfGoal >= 2 && f.meter >= this.cfGoal * 100 && (CPU_AIR[f.key] || {})[this.cfGoal === 3 ? 'a:ffO' : 'a:bbO'] ? (this.cfGoal === 3 ? 'a:ffO' : 'a:bbO') : null; // (a full gauge and an air super: up it goes)
       if (!u && S && frame >= (this.cfSupHop || 0) && !this.route && cfFree(f) && D > 110 && D < 300 && ['stand', 'walk', 'attack', 'recover'].includes(o.state)) { this.cfSupHop = frame + 90; if (Math.random() < 0.5 / (1 + cfEv(this, S))) u = { ...cfOut('U'), btn: null, up: true, h: Math.sign(o.x - f.x) }; } }
     if (!u && f.key === 'mirai' && f.jrWin > 0 && f.jrHit && f.y > 0 && this.cfJr !== f.serial) { this.cfJr = f.serial; if (Math.random() < 0.8) u = cfOut(cfPick(this, [['K', 1], ['I', 1]])); }
+    if (this.cfTry) { if (f.state === 'attack') this.cfTry = null; else if (--this.cfTry[1] <= 0) { const E = cfEver[this.cfKey] || {}; if (E[this.cfTry[0]] > 0) E[this.cfTry[0]]--; this.cfTry = null; } } // (an air move that did not come out does not count as used)
     if (this.cfStr && f.state === 'attack' && f.move && f.move.inString && this.chainSeq && !this.chainSeq.length) { cfCount(this, this.cfStr); this.cfStr = null; }
     if (u) { this.chainSeq = null; return u; }
     u = cfShow(this, f, frame, o); if (u) return u;

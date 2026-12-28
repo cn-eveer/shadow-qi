@@ -580,7 +580,7 @@ function renderCore() {
   const sh = game.shake, sx = sh ? vrnd(-sh, sh) : 0, sy = sh ? vrnd(-sh, sh) * 0.6 : 0;
   ctx.save(); ctx.translate(sx, sy);
   if (!MENU_MODE() && fighters.length >= 2) { const c = battleCam(); ctx.translate(W / 2, H / 2); ctx.scale(c.z, c.z); ctx.translate(-c.mx, -c.my); } // (the battle camera: close in on the two of them, like a modern fighting game)
-  ctx.drawImage(bg, 0, 0, W, H);
+  ctx.imageSmoothingQuality = 'low'; ctx.drawImage(bg, 0, 0, W, H); ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
   if (!MENU_MODE() && fighters.length >= 2) drawWalls(); // (past either end of the stage the camera shows a stone wall, so it is plain where the stage stops)
   if (MENU_MODE() || !fighters.length) { drawPreview(); ctx.restore(); return; }
   if (game.superFlash) drawSuperFX(false);

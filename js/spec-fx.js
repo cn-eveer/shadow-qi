@@ -188,14 +188,15 @@ function drawRabbit(x, y, k, t, d, fg, eye) {
 
 // a flame aura round the body: tongues of light rising from the feet past the head, flickering (k: how strong; hot: a super)
 function drawFlameAura(X, Y, s, rgb, k, hot) {
-  const t = globalT, n = hot ? 15 : 11; ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const t = globalT, lt = game.lite || game.liteM, n = lt ? 7 : hot ? 15 : 11; // (online, mirror match or slow device: fewer, wider flames)
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
   const g = ctx.createRadialGradient(X, Y - 70 * s, 8, X, Y - 70 * s, (hot ? 120 : 90) * s); g.addColorStop(0, `rgba(${rgb},${0.3 * k})`); g.addColorStop(1, `rgba(${rgb},0)`);
   ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(X, Y - 70 * s, (hot ? 80 : 62) * s, (hot ? 120 : 95) * s, 0, 0, Math.PI * 2); ctx.fill();
   const lg = ctx.createLinearGradient(0, 0, 0, -1); lg.addColorStop(0, `rgba(${rgb},1)`); lg.addColorStop(0.6, `rgba(${rgb},0.6)`); lg.addColorStop(1, `rgba(${rgb},0)`); // (one shared gradient, in unit height: each flame is this, stretched — 25 gradients a frame was slow)
   ctx.fillStyle = lg;
-  for (let layer = 0; layer < 2; layer++) { const sc = layer ? 0.7 : 1; ctx.globalAlpha = (layer ? 0.5 : 0.3) * k;
+  for (let layer = 0; layer < (lt ? 1 : 2); layer++) { const sc = layer ? 0.7 : 1; ctx.globalAlpha = (layer ? 0.5 : lt ? 0.5 : 0.3) * k;
     for (let i = 0; i < n; i++) { const u = i / (n - 1) - 0.5, x = X + u * (hot ? 96 : 76) * s * sc, fl = Math.sin(t * 0.45 + i * 1.9) * 0.5 + Math.sin(t * 0.21 + i * 0.7) * 0.5;
-      const h = ((hot ? 200 : 160) - Math.pow(Math.abs(u) * 2, 1.5) * (hot ? 120 : 110)) * s * sc * (0.85 + 0.18 * fl), w = (hot ? 16 : 12) * s * sc, sway = Math.sin(t * 0.3 + i) * 6 * s, b0 = 4 * s / h;
+      const h = ((hot ? 200 : 160) - Math.pow(Math.abs(u) * 2, 1.5) * (hot ? 120 : 110)) * s * sc * (0.85 + 0.18 * fl), w = (hot ? 16 : 12) * (lt ? 1.7 : 1) * s * sc, sway = Math.sin(t * 0.3 + i) * 6 * s, b0 = 4 * s / h;
       ctx.save(); ctx.translate(x, Y); ctx.scale(1, h); ctx.beginPath(); ctx.moveTo(-w, -b0); ctx.quadraticCurveTo(-w * 0.6 + sway, -0.55, sway * 1.6, -1); ctx.quadraticCurveTo(w * 0.6 + sway, -0.55, w, -b0); ctx.closePath(); ctx.fill(); ctx.restore(); } }
   ctx.globalAlpha = 1;
   if (hot) for (let i = 0; i < 4; i++) { const ph = (t * 0.05 + i * 0.25) % 1; ctx.strokeStyle = `rgba(255,255,255,${0.25 * k * (1 - ph)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(X, Y - 4 * s, (30 + ph * 60) * s, (6 + ph * 10) * s, 0, 0, Math.PI * 2); ctx.stroke(); } // (rings spreading on the floor)
@@ -215,7 +216,8 @@ const SPEC_GLOW = {}; const glowTint = rgb => SPEC_GLOW[rgb] || (SPEC_GLOW[rgb] 
     if (auraK > 0.02) drawFlameAura(X, Y, s, (zn && ZOD[zn.z].rgb) || C.aura || '255,255,255', auraK, supK > 0.5); }
   if (glow > 0.02 && f.pose) { const rgb = (zn && ZOD[zn.z] && supK > 0 ? ZOD[zn.z].rgb : C.aura) || '255,255,255', T = glowTint(rgb); // outlined in light: the super (or the power-up) is on
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    for (const [dx, dy] of [[-3, 0], [3, 0], [0, -3], [0, 3]]) drawBody(f.key, f.pose, X + dx, Y + dy, f.facing, f.hipUp, { scale: s, tint: T, alpha: 0.28 * glow });
+    const lt = game.lite || game.liteM; // (each outline is a whole body drawn again: two instead of four when it has to be light)
+    for (const [dx, dy] of lt ? [[-3, -2], [3, 2]] : [[-3, 0], [3, 0], [0, -3], [0, 3]]) drawBody(f.key, f.pose, X + dx, Y + dy, f.facing, f.hipUp, { scale: s, tint: T, alpha: (lt ? 0.45 : 0.28) * glow });
     const g = ctx.createRadialGradient(X, Y - 70 * s, 10, X, Y - 70 * s, 110 * s); g.addColorStop(0, `rgba(${rgb},${0.28 * glow})`); g.addColorStop(1, `rgba(${rgb},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y - 70 * s, 110 * s, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
   const r = base.apply(this, arguments);
   if (f.kMot) for (const m of f.kMot) drawZodMotif(m.z, m.x, m.y, game.frame - m.t0, m.dir, m.still);

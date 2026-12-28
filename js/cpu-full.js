@@ -54,7 +54,7 @@ const cfEver = {}, cfEv = (c, id) => ((cfEver[c.cfKey] || {})[id] || 0), cfNew =
 const cfPick = (c, L) => { // [id, weight]: the one used least lately
   const H = c.cfUse = c.cfUse || []; let tot = 0; const W = L.map(([id, w]) => { const n = H.filter(x => x === id).length, v = w * Math.pow(0.25, n) * cfNew(c, id); tot += v; return v; });
   let x = Math.random() * tot; for (let i = 0; i < L.length; i++) if ((x -= W[i]) <= 0) return L[i][0]; return L.length ? L[L.length - 1][0] : null; };
-const cfNote = (c, id) => { if (id.includes(',')) c.cfStr = id; /* (a string counts once it is finished) */ else cfCount(c, id); const H = c.cfUse = c.cfUse || []; H.push(id); if (H.length > 24) H.shift(); };
+const cfNote = (c, id) => { if (id.includes(',')) c.cfStr = id; /* (a string counts once it is finished) */ else cfCount(c, id); if (id[0] === 'a') c.cfTry = [id, 3]; const H = c.cfUse = c.cfUse || []; H.push(id); if (H.length > 24) H.shift(); };
 const cfCount = (c, id) => { const E = cfEver[c.cfKey] = cfEver[c.cfKey] || {}; E[id] = (E[id] || 0) + 1; };
 const cfStr = {}, cfStrings = k => cfStr[k] || (cfStr[k] = trainList(k).filter(r => !r.form && !r.sup && !r.long && r.steps.length > 1 && r.steps.every(s => /^(↓ \+ )?[UIJK]$/.test(s.key))).map(r => r.steps.map(s => (s.inp.down ? 'd' : '') + s.inp.btn)));
 function cfTech(f, o, dist) { const k = csKey(f), L = [];
@@ -105,8 +105,9 @@ function cfShow(c, f, frame, o) {
   const k = csKey(f), M = CPU_MV[k] || {}, dist = Math.abs(o.x - f.x), L = [], add = (id, kind) => L.push([id, kind, cfEv(c, id)]);
   if (!(f.key === 'salary' && f.taMode)) for (const s of cfStrings(f.key)) { const n = s[0][0] !== 'd' && M[{ lp: 'U', hp: 'I', lk: 'J', hk: 'K' }[s[0]]]; if (n && dist <= n[1] - 25) add(s.join(), 's'); }
   for (const [q, r] of Object.entries(M)) if (q.length <= 2 && dist <= r[1] - 5 && dist >= (r[0] > 60 ? r[0] : 0)) add(q, 'n');
-  if (dist > 110 && dist < 260) for (const q of Object.keys(cfAirOf(k))) if (q[0] === 'a' && !/O$/.test(q)) add(q, 'a');
-  if (!L.length) return null; const lo = Math.min(...L.map(q => q[2])), P = L.filter(q => q[2] === lo), [id, kind] = P[Math.random() * P.length | 0]; c.cfShowT = frame + (lo ? 260 : 110) + Math.random() * 120;
+  const bare = f.key === 'alchemist' && typeof hwBare === 'function' && hwBare(f); // (Hohen's air arts need his stones: not while the golem is out)
+  if (dist > 110 && dist < 260) for (const q of Object.keys(cfAirOf(k))) if (q[0] === 'a' && !/O$/.test(q) && !(bare && q.length > 4)) add(q, 'a');
+  if (!L.length) return null; const lo = Math.min(...L.map(q => q[2])), P = L.filter(q => q[2] === lo), [id, kind] = P[Math.random() * P.length | 0]; c.cfShowT = frame + (lo ? 340 : 130) + Math.random() * 120;
   c.chainSeq = null; if (kind === 's') { const t = id.split(','); cfNote(c, id); c.cfAll = true; c.chainSeq = t.slice(1); return { ...cfOut('U'), btn: t[0] }; }
   if (kind === 'n') { cfNote(c, id); return cfOut(id); }
   c.cfPlan = id; return { ...cfOut('U'), btn: null, up: true, h: Math.sign(o.x - f.x) }; }
@@ -129,8 +130,12 @@ function cfForm(c, f, frame, o) {
 if (CF_ON) {
   CPU_SKILL.salary = CF_FAST;
   const base = CPU.prototype.read; CPU.prototype.read = function (f, frame, o) {
-    if (!f || !o || f === o || game.demo || !isSpec(f) || !CPU_MV[f.key]) return base.apply(this, arguments);
+    if (!f || !o || f === o || game.demo || !(isSpec(f) || f.key === 'alchemist') || !CPU_MV[f.key]) return base.apply(this, arguments);
     this.cfKey = csKey(f); cfGoal(this, f, o);
+    if (f.key === 'alchemist') { let h = this.cfPlan || (this.cfJ && this.cfJ.plan) || f.state !== 'jump' ? cfAir(this, f, frame, o) : null; // (Hohen has his own golem plan: now and then something not shown yet, nothing else is changed; the shared plan cost him 15 of 100 fights)
+      if (this.cfTry) { if (f.state === 'attack') this.cfTry = null; else if (--this.cfTry[1] <= 0) { const E = cfEver.alchemist || {}; if (E[this.cfTry[0]] > 0) E[this.cfTry[0]]--; this.cfTry = null; } }
+      if (this.cfStr && f.state === 'attack' && f.move && f.move.inString && this.chainSeq && !this.chainSeq.length) { cfCount(this, this.cfStr); this.cfStr = null; }
+      if (h) { this.chainSeq = null; return h; } h = cfShow(this, f, frame, o); if (h) return h; h = base.apply(this, arguments); return this.cfJ && this.cfJ.plan && this.cfJ.go && f.state === 'jump' && h && h.btn && !h.sup ? { ...h, btn: null, ff: false, bb: false } : h; }
     let u = cfForm(this, f, frame, o) || cfAir(this, f, frame, o) || (cfFree(f) && cfStance(this, f, frame, o)) || null;
     if (!u && this.cfGoal === 1 && f.meter >= 100 && !this.route && cfFree(f) && (o.state === 'down' || (Math.abs(o.x - f.x) > 220 && !['attack', 'dash', 'jump'].includes(o.state) && !projs.some(q => q.owner === o && !q.dead))) && Math.random() < 0.08) u = cfOut('O');
     const D = Math.abs(o.x - f.x), sure = o.state === 'stunned' || (o.state === 'knock' && o.juggle && o.y > 20) || (o.state === 'attack' && cfOpen(o) && busyLeft(o) >= 22);
@@ -140,6 +145,7 @@ if (CF_ON) {
     { const S = this.cfGoal >= 2 && f.meter >= this.cfGoal * 100 && (CPU_AIR[f.key] || {})[this.cfGoal === 3 ? 'a:ffO' : 'a:bbO'] ? (this.cfGoal === 3 ? 'a:ffO' : 'a:bbO') : null; // (a full gauge and an air super: up it goes)
       if (!u && S && frame >= (this.cfSupHop || 0) && !this.route && cfFree(f) && D > 110 && D < 300 && ['stand', 'walk', 'attack', 'recover'].includes(o.state)) { this.cfSupHop = frame + 90; if (Math.random() < 0.5 / (1 + cfEv(this, S))) u = { ...cfOut('U'), btn: null, up: true, h: Math.sign(o.x - f.x) }; } }
     if (!u && f.key === 'mirai' && f.jrWin > 0 && f.jrHit && f.y > 0 && this.cfJr !== f.serial) { this.cfJr = f.serial; if (Math.random() < 0.8) u = cfOut(cfPick(this, [['K', 1], ['I', 1]])); }
+    if (this.cfTry) { if (f.state === 'attack') this.cfTry = null; else if (--this.cfTry[1] <= 0) { const E = cfEver[this.cfKey] || {}; if (E[this.cfTry[0]] > 0) E[this.cfTry[0]]--; this.cfTry = null; } } // (an air move that did not come out does not count as used)
     if (this.cfStr && f.state === 'attack' && f.move && f.move.inString && this.chainSeq && !this.chainSeq.length) { cfCount(this, this.cfStr); this.cfStr = null; }
     if (u) { this.chainSeq = null; return u; }
     u = cfShow(this, f, frame, o); if (u) return u;
