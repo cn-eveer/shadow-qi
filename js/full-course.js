@@ -25,5 +25,5 @@
       if (m === '*') steps.push(S('W', 'jump', { up: true })); steps.push(S(key, i ? WH[m] || 'cancel' : 'start', inp));
       nE += (i ? (m === '*' ? ', jump, ' : m === '_' ? ', then ' : ' ▸ ') : '') + key; nJ += (i ? (m === '*' ? '、ジャンプ・' : m === '_' ? '、' : '▸') : '') + key.replace(/ /g, ''); });
     const n = COMBO_SET[k].length + 1, L = names.split(', ');
-    const d = { name: n + '. Strongest: two lifts, two bounces, finisher', tail: names, note: nE + '.', steps, ax: 430, bx: 530, ja: { n: n + '. 最大：打ち上げ2回・バウンド2回・締め', tail: L.map(x => JA[x] || LABEL_JA[x] || x).join('、'), note: nJ + '。' } };
+    const d = { name: n + '. Strongest: two lifts, two bounces, finisher', tail: names, note: nE + '.' + (k === 'psychic' ? ' Start about a quarter of the stage away.' : ''), steps, ax: k === 'psychic' ? 355 : 430, bx: k === 'psychic' ? 605 : 530, /* (Lyra's ↓ + K opens from 220 px on) */ ja: { n: n + '. 最大：打ち上げ2回・バウンド2回・締め', tail: L.map(x => JA[x] || LABEL_JA[x] || x).join('、'), note: nJ + '。' + (k === 'psychic' ? 'ステージの4分の1ほど離れて始める。' : '') } };
     COMBO_SET[k] = [...COMBO_SET[k], d]; DEMOS[k] = [...(DEMOS[k] || []), d]; } }

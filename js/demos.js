@@ -6,7 +6,7 @@ const S = (key, when, inp) => ({ key, when, inp });
 const KURO_DEMOS = [], TETSU_DEMOS = [], BAO_DEMOS = [];
 const LYRA_DEMOS = [
   { name: '1. Glyph Trip: one juggle', cpu: { min: 0, max: 105 }, tail: 'rune burst, rune chain, trinity burst', ax: 300, bx: 610,
-    note: 'Up close, ↓ + K: a glyph opens under their feet and launches them. Rune burst, rune chain, trinity burst.',
+    note: 'From a step away (a quarter of the stage or more), ↓ + K: a glyph opens under their feet and launches them. Rune burst, rune chain, trinity burst.',
     steps: [S('↓ + K', 'start', { btn: 'hk', down: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '1. Glyph Trip: two juggles', cpu: { min: 0, max: 105 }, tail: 'rune burst, Levitate, rune burst, rune chain, trinity burst', ax: 300, bx: 610,
     note: 'The glyph launches them, rune burst, then → → + J: Levitate lifts them a second time. Rune burst, rune chain, and K: Trinity Burst.',
@@ -257,7 +257,7 @@ const JA_DEMO = {
   '7. Aegis': { n: '7. イージス', tail: '', note: '←←+J：少しの詠唱（その間はカウンターを受ける）の後、光のドームが4秒間どの方向の攻撃も止め、張ったまま自由に動いて攻撃もできる。ダメージは4分の1だけ通りガードが削られ、終わるとガードゲージは半分になる。' },
   '8. Sanctuary (super)': { n: '8. 聖域（超必殺技）', tail: '', note: 'MP満タンでU+J：光の翼、そしてドームが相手を捕らえて焼き、その間に体力とガードが回復。' },
   '9. Push Parry': { n: '9. 盾の押し返し', tail: '盾の押し返し', note: '←←+U：5フレ目から受け流し、盾で押して相手を突き放す（ダメージなし）。' },
-  '1. Glyph Trip: one juggle': { n: '1. 躓きの紋：1回打ち上げ', tail: '浮遊の紋、霊の紋、力の押し出し', note: '至近距離で↓+K：足元に紋が開いて打ち上げる。浮遊の紋・霊の紋・力の押し出し。' },
+  '1. Glyph Trip: one juggle': { n: '1. 躓きの紋：1回打ち上げ', tail: '浮遊の紋、霊の紋、力の押し出し', note: '少し離れて（ステージの4分の1以上）↓+K：足元に紋が開いて打ち上げる。浮遊の紋・霊の紋・力の押し出し。' },
   '1. Glyph Trip: two juggles': { n: '1. 躓きの紋：2回打ち上げ', tail: 'ルーン弾、浮遊、ルーン弾、ルーン連鎖、三位一体の炸裂', note: '足元の紋で打ち上げ、ルーン弾、→→+Jの浮遊で再び浮かせる。ルーン弾、ルーン連鎖、Kの三位一体の炸裂。' },
   '2. Psychic Lift: one juggle': { n: '2. 念動浮上：1回打ち上げ', tail: '浮遊の紋、霊の紋、力の押し出し', note: '画面の端から：足元に光の輪、光の柱が相手を持ち上げて引き寄せる。紋・霊の紋・押し出し。' },
   '2. Psychic Lift: two juggles': { n: '2. 念動浮上：2回打ち上げ', tail: '昇る星、浮遊の紋、霊の紋、力の押し出し', note: '浮上、浮遊の紋のあとIの昇る星で再び持ち上げ、紋・霊の紋・押し出し。' },
