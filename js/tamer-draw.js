@@ -241,6 +241,14 @@ function urMountAnim(an, k, d) {
   else if (an === 'herd') { r.tilt = 0.22 * Math.sin(Math.PI * Math.min(1, k / 2)); r.stomp = 0.6 * Math.sin(Math.PI * Math.min(1, k / 2)); r.hr = 0.2; r.sw = 0.5; }
   return r;
 }
+/* 1.8.6: how far Don's head is stretched forward, worked out from the move alone. The body rules (lbBody, js/tamer-style.js) used UR_LUNGE, which only the last PICTURE had set: online, a device that
+   skipped a picture had another body width (3-4 px) and the two games could part. Same choice of Don's animation as in urFriends below: change both together. */
+function urLungeOf(f) { if (!f || f.y > 6) return 0; const S = urFriendStage(f); if (!S) return 0; let k = S.k, d = S.d, an = null, kd = S.kind;
+  if (kd === 'all') { const H = f.move && f.move.kHits, hi = Math.min(f._urHi || 0, H ? H.length - 1 : 0), hh = H && H[hi], pf = UR_POSE_FRIEND[hh ? hh.pose : 'urRCharge'] || 'mam:charge', hs = f._urHs || 0, su = hh ? hh.su : 8;
+    if (!/^mam/.test(pf)) return 0; k = Math.min(1, Math.max(0, (f.mf - hs) / Math.max(4, su - hs))); d = f.mf - su; an = pf.slice(4); }
+  else if (kd === 'mammothTackle') an = 'ram'; else if (kd === 'mammothGuard') an = 'guard';
+  else if (kd === 'mammoth') { const lb = (S.mv && S.mv.label) || ''; an = UR_ANIM[S.id] || (/Return/.test(lb) ? 'gore2' : /Gore/.test(lb) ? 'gore' : S.crouch ? 'upper' : 'thrust'); }
+  return an ? urMountAnim(an, k, d).lunge : 0; }
 function urFriends(f, J, c, Jh, hang) { // Garu in front of Don's forefeet, Sora circling over the pair (carrying him when he jumps); the friend a move calls leaps in, the others stay
   const S = urFriendStage(f) || { kind: '', k: 1, d: 0, mv: {}, su: 1, id: '' }, fl = Math.min(J.f1[1], J.f2[1]) - 4, air = f.y > 6, gl = air ? -(UR_HIP + f.y / 0.84) : fl, ease = urEase;
   let kd = S.kind, k = S.k, d = S.d, an = null;

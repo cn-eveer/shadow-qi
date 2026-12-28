@@ -72,12 +72,13 @@ const beam = (x0, y0, x1, y1, W, a, al = 1) => { if (a < -1 || a > 12) return; c
   const X = mix(x0, x1, k), Y = mix(y0, y1, k), dx = X - x0, dy = Y - y0, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, body = (w, col) => { const at = (u, s) => [x0 + dx * u + nx * w * s, y0 + dy * u + ny * w * s]; fill([[x0, y0], at(.3, .5), at(.7, .5), [X, Y], at(.7, -.5), at(.3, -.5)], col); };
   ga(al, () => { LT.add(.2 * th, () => body(W * 1.7 * th, P.halo)); LT.add(.45 * th, () => body(W * .85 * th, P.halo)); ga(.85, () => body(W * .42 * th, P.mid)); body(W * .16 * th + .6, P.core); ga(.7 * th, () => { for (const s of [1, -1]) LK.line([[mix(x0, X, .2) + nx * W * .62 * s, mix(y0, Y, .2) + ny * W * .62 * s], [mix(x0, X, .8) + nx * W * .62 * s, mix(y0, Y, .8) + ny * W * .62 * s]], 1.1, P.core); }); }); };
 const BEAMS = [[64, 36], [-4, 30], [114, 36], [8, 30], [52, 36], [128, 36], [-10, 32], [76, 38], [104, 38], [30, 34]];
-function crossFx(e, H, mf, j) { const n = H.length, T = aim(e), al = alOf(e), y = 82, a = mf - H[j].su + 1, end = j === n - 1;
-  if (!end) { for (let i = Math.max(0, j - 1); i <= j; i++) { const [deg, W] = BEAMS[i % BEAMS.length], ag = mf - H[i].su + 1, c = Math.cos(deg * RAD), s = Math.sin(deg * RAD), L = e.sr && !e.sr.got ? Math.min(290, 84 / Math.max(.12, Math.abs(c))) : 290, lo = s > .1 ? Math.min(L, (y - 2) / s) : L, up = s < -.1 ? Math.min(L, (y - 2) / -s) : L, dn = deg % 2 ? 1 : 1;
+/* the beams are light BEHIND both bodies (front = 0, called from superBg); in front only the floor and the point of the blow, so nobody is hidden */
+function crossFx(e, H, mf, j, front) { if (j < 0) return; const n = H.length, T = aim(e), al = alOf(e), y = 82, a = mf - H[j].su + 1, end = j === n - 1;
+  if (!end) { if (!front) for (let i = Math.max(0, j - 1); i <= j; i++) { const [deg, W] = BEAMS[i % BEAMS.length], ag = mf - H[i].su + 1, c = Math.cos(deg * RAD), s = Math.sin(deg * RAD), L = e.sr && !e.sr.got ? Math.min(290, 84 / Math.max(.12, Math.abs(c))) : 290, lo = s > .1 ? Math.min(L, (y - 2) / s) : L, up = s < -.1 ? Math.min(L, (y - 2) / -s) : L, dn = deg % 2 ? 1 : 1;
       if (i % 2) beam(T + c * up, y + s * up, T - c * lo, y - s * lo, W * (1 + i * .03), ag, al * dn); else beam(T - c * lo, y - s * lo, T + c * up, y + s * up, W * (1 + i * .03), ag, al); }
-    pop(e, T - 6, y, 26 + j * 2, j % 2 ? 150 : 30, j * 5); return; }
+    if (front) pop(e, T - 6, y, 16 + j, j % 2 ? 150 : 30, j * 5); return; }
   /* judgement: the shaft from the sky, then the arm across */
-  beam(T, 420, T, -8, 74, a, al); { const w = e.sr && !e.sr.got ? 84 : 260; beam(T - w, y + 14, T + w, y + 14, 56, a - 2, al); } if (a >= 0) { LT.floor(T, 130, P, a, 21); ga(clamp(1 - (a - 10) / 14, 0, 1) * al, () => { crack(T, T - 110, 26, 1); crack(T, T + 110, 26, 1); }); } pop(e, T, y + 14, 56, -90, 33); }
+  if (!front) { beam(T, 420, T, -8, 74, a, al); const w = e.sr && !e.sr.got ? 84 : 260; beam(T - w, y + 14, T + w, y + 14, 56, a - 2, al); return; } if (a >= 0) { LT.floor(T, 130, P, a, 21); ga(clamp(1 - (a - 10) / 14, 0, 1) * al, () => { crack(T, T - 110, 26, 1); crack(T, T + 110, 26, 1); }); } pop(e, T, y + 14, 34, -90, 33); }
 /* a low golden wave running out over the floor, one each side */
 const wave = (x, d, h, al) => { if (al <= .02 || h < 3) return; ga(al, () => { const q = bez([[x - d * 92, 2], [x - d * 20, 5], [x + d * 6, h]], 16); LT.add(.45, () => LK.stroke(q, u => h * .42 * u, [[1, P.halo]])); LK.stroke(q, u => h * .2 * Math.pow(u, 1.2) * (u > .9 ? .5 : 1) + .3, [[1.5, P.deep], [1, P.mid], [.4, P.core]]); taper(bez([[x - d * 66, 2], [x - d * 34, 4], [x - d * 20, h * .55]], 10), 1.8, P.core); }); };
 function sanctFx(e, H, mf, j) { const n = H.length, al = alOf(e);
@@ -127,12 +128,13 @@ function superFx(e) { const m = e.mv, H = m.kHits || []; if (!H.length) return; 
     else if (id === 'alLv2Air') { if (k > .02) ga(.5, () => LK.line([[20, FACE], [mix(20, Math.max(80, aim(e)) + 110, eo(k)), FACE]], 1.5, P.core)); const c = shieldC(e); LT.glint(c[0] + 20, c[1], 15, P, g); }
     else { if (!e.sr || !e.sr.got) pool(aim(e), clamp((24 - rem) / 8, 0, 1) * (.6 + .4 * k)); LT.glint(W.tip[0], W.tip[1], 17, P, g); }
     return; }
-  if (id === 'alOath') { const last = H[H.length - 1].su; if (j < H.length - 1) ga(clamp(1, 0, 1) * alOf(e), () => pool(aim(e), mf < last - 6 ? .8 : 0)); return crossFx(e, H, mf, j); }
+  if (id === 'alOath') { const last = H[H.length - 1].su; if (j < H.length - 1) ga(clamp(1, 0, 1) * alOf(e), () => pool(aim(e), mf < last - 6 ? .8 : 0)); return crossFx(e, H, mf, j, 1); }
   if (id === 'alSanctuary') return sanctFx(e, H, mf, j);
   if (id === 'alLv2Air') return shieldFx(e, H, mf, j);
   if (id === 'alLv3Air') return dawnFx(e, H, mf, j); }
 function superBg(e) { const f = e.f, m = e.mv, H = m.kHits || []; if (!H.length) return; const id = m.id, n = H.length, mf = f.mf, C = i => H[i].su - 1, cL = C(n - 1), rise = clamp(e.t / 8 + mf / 8, 0, 1), fade = clamp(1 - (mf - cL - 14) / 16, 0, 1), al = alOf(e);
   LT.dim((id === 'alLv3Air' || id === 'alSanctuary' ? .5 : .42) * rise * fade);
+  if (id === 'alOath') crossFx(e, H, mf, nowHit(H, mf), 0);
   if (id === 'alSanctuary') { const lit = mf >= C(0) ? clamp(1 - (mf - C(Math.max(0, nowHit(H, mf)))) / 8, 0, 1) * (mf >= cL ? 1 : .5) : 0; windowBg(clamp((mf - C(0) + 4) / 44, 0, 1), lit, fade * al); }
   if (id === 'alLv3Air') { const tip = dawnTip(H, mf), T = aim(e);
     if (mf >= cL - 2) { const k = eo((mf - cL + 2) / 16), fd = fade * al; ctx.save(); ctx.translate(T, 0); ctx.beginPath(); ctx.rect(-600, 0, 1200, 600); ctx.clip(); ga(fd, () => { LT.orbL(0, mix(-20, 26, k), 170, P.halo, .55); ctx.fillStyle = P.mid; ga(.55, () => { ctx.beginPath(); ctx.arc(0, mix(-90, -10, k), 92, 0, 7); ctx.fill(); }); ga(.8, () => { ctx.fillStyle = P.core; ctx.beginPath(); ctx.arc(0, mix(-90, -22, k), 70, 0, 7); ctx.fill(); }); }); ctx.restore(); ga(fd, () => taper([[T - 420 * k, 4], [T, 4], [T + 420 * k, 4]], 3.6, P.core)); }

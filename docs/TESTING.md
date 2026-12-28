@@ -7,6 +7,7 @@ A change is **ready** only when every applicable item below is measured and pass
 | What | Command |
 |---|---|
 | Page errors / version | `node tools/qa/smoke.js` → must print `errors 0` |
+| Drawing never changes a fight | `node tools/qa/draw-skip.js tamer/staff,kourai/miles 700 777` → every pair `same` (pictures skipped at random) |
 | Run any in-page snippet | `node tools/qa/run.js <repo root> <snippet.js>` (the snippet body runs in the page after start-up and `return`s JSON) |
 | Fuzz (all fighters × inputs × air/ground × cancels) | `node tools/qa/run.js <root> tools/qa/fuzz.js` → `{"runs":N,"errs":[]}` |
 | Sample combos, every fighter | `node tools/qa/run.js <root> tools/qa/cstrict2.js > new.json` |

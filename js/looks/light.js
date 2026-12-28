@@ -61,4 +61,12 @@ LT.giant = (e, o) => { const f = e.f; if (!A) { A = layer(); B = layer(); }
   g = B.getContext('2d'); g.globalCompositeOperation = 'destination-in'; const M = g.createLinearGradient(0, 60, 0, cy); M.addColorStop(0, '#fff'); M.addColorStop(.6, '#ffffffd0'); M.addColorStop(.92, '#fff0'); g.fillStyle = M; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
   ctx.save(); ctx.scale(f.facing, -1); ctx.translate(f.lkGx - f.x, -f.lkGy); const a0 = ctx.globalAlpha; ctx.globalAlpha = a0 * (o.a || 1); ctx.drawImage(A, -cx, -cy); ctx.shadowColor = o.rim; ctx.shadowBlur = 18; ctx.drawImage(B, -cx, -cy); ctx.shadowBlur = 0; ctx.restore(); }; }
 /* a grab closes without a star of impact (the crash comes when the body lands) */
+/* nobody is hidden in a super: a flash bigger than LT_FRONT is drawn BEHIND both bodies (at the next picture, by lkLayer), only a small spark of it stays in front. Drawing only. */
+const LT_FRONT = 24; let LT_SUP = null;
+{ const b0 = LT.burst; LT.burst = function (x, y, R, P, h, dir, seed) { const S = LT_SUP; if (!S || !(R > LT_FRONT)) return b0.apply(this, arguments);
+    S.f.lkB.push([S.inv.multiply(ctx.getTransform()), ctx.globalAlpha, [x, y, R * 1.15, P, h, dir, seed]]); return b0.call(this, x, y, LT_FRONT, P, h, dir, seed); }; }
+/* LT.behind(fn): a big light of a super (beam, whirlwind) goes behind both bodies as well */
+LT.behind = fn => { const S = LT_SUP; if (!S) return fn(); S.f.lkB.push([S.inv.multiply(ctx.getTransform()), ctx.globalAlpha, fn]); };
+function ltSuper(f, layer, on) { if (!on) { LT_SUP = null; return; } if (layer === 'fx') { f.lkB = []; if (f.state === 'attack' && f.move && f.move.super) LT_SUP = { f, inv: ctx.getTransform().inverse() }; return; }
+  const L = f.lkB; if (!L || !L.length) return; f.lkB = []; for (const [m, al, a] of L) { ctx.save(); ctx.transform(m.a, m.b, m.c, m.d, m.e, m.f); ctx.globalAlpha = al; if (typeof a === 'function') a(); else LT.burst(...a); ctx.restore(); } }
 { const b0 = LT.burst; let off = false; LT.burst = function () { if (!off) return b0.apply(this, arguments); }; window.LT_GRAB = on => { off = on; }; }
