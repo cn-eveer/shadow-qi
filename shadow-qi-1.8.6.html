@@ -37682,7 +37682,9 @@ function knSleep(d, a) { // (someone in the air drops to the floor instead)
   return r; }; }
 { const base = parryReflect; parryReflect = function (t, p) { const m = t && t.state === 'attack' && t.move; if (KN_ON && m && m.knId === 'knRest' && ctrLive(t)) { p.dead = true; paPay(t); paHold(t); sfx('sheath'); parts.push({ type: 'ering', x: p.x, y: GROUND - (p.y || 80), r: 6, vr: 5, life: 14, max: 14, col: '255,255,255' }); return true; } return base.apply(this, arguments); }; }
 /* ---- every frame ---- */
-{ const base = update; update = function (f, o, inp) { const r = base.apply(this, arguments); if (!KN_ON || !f) return r;
+{ const base = update; update = function (f, o, inp) {
+  if (KN_ON && f && f.key === 'kanade' && f.y > 0 && inp && inp.btn && inp.down && !inp.sup) arguments[2] = { ...inp, down: false }; // (in the air ↓ changes nothing: never the engine's plain knee or dive)
+  const r = base.apply(this, arguments); if (!KN_ON || !f) return r;
   if (f.knSlept && (f.state === 'knock' || f.state === 'down')) f.knSlept = false;
   if (f.key !== 'kanade' || !o) return r;
   const m = f.state === 'attack' ? f.move : null;
