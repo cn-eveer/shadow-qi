@@ -14,7 +14,7 @@ const ML = {
   mlAirFlick: { k: 'flick', nohit: true, air: true }, mlAirSlash: { k: 'pass', air: true }, mlAirSide: { k: 'pass', air: true }, mlAirLineK: { k: 'pass', air: true, down: true },
   mlAirKickoff: { k: 'wall', nohit: true, air: true }, mlAirRebSlash: { k: 'wall', air: true }, mlAirFlip: { k: 'wall', air: true, flip: true }, mlAirBackK: { k: 'wall', air: true },
 };
-const ML_MS = 2, ML_V = 46, ML_CHAIN_MP = 10, ML_VERT_GAP = 44, ML_VERT_X = 110;
+const ML_MS = 2, ML_V = 46, ML_CHAIN_MP = 10, ML_VERT_GAP = 44, ML_VERT_X = 110, ML_AIR_LOW = 90, ML_AIR_DIP = 160;
 
 /* ---- stance: runner's walk, guard, jump ---- */
 { const base = targetPose; targetPose = function (f) {
@@ -74,8 +74,9 @@ function mlPlan(f, o, id, S0, hits) {
     else if (i <= re) { X[i] = cx(fx0 + dir * Math.min(total, v * (i - rs + 1))); A[i] = i === rs ? 0.35 : i >= re - 1 ? 0.55 : 0.07; PH[i] = 'run'; if (i === re) A[i] = 1; }
     else { X[i] = endX; A[i] = 1; PH[i] = 'brake'; }
   }
-  if (c.air) { const yEnd = Math.max(0, y0 - (Dm.drop || 0)); // (level, or a fixed drop: it does not follow their height)
-    for (let i = 0; i < N; i++) { const q = clamp((i - (rs - 1)) / Math.max(1, re - (rs - 1)), 0, 1); Y[i] = y0 + (yEnd - y0) * q; } }
+  if (c.air) { const dip = !c.nohit && o.y <= 12 && !['knock', 'down', 'getup', 'ko'].includes(o.state) ? clamp(y0 - ML_AIR_LOW, 0, ML_AIR_DIP) : 0, yS = y0 - dip, yEnd = Math.max(0, yS - (Dm.drop || 0)); // (level, or a fixed drop: it does not follow their height)
+    // (1.8.5, owner: pressed at the top of the jump he passed over someone standing: against an opponent on the floor he dips to ML_AIR_LOW during the start-up, then runs level as before)
+    for (let i = 0; i < N; i++) { const q = clamp((i - (rs - 1)) / Math.max(1, re - (rs - 1)), 0, 1); Y[i] = i < rs ? y0 - dip * ease(clamp((i - 1) / Math.max(1, rs - 2), 0, 1)) : yS + (yEnd - yS) * q; } }
   else for (let i = 0; i < N; i++) Y[i] = 0;
   return { c, id, dir, X, Y, A, PH, n: N, su, rs, re, x0, y0, end: endX, bx, back, touchW, kickF, wall };
 }
