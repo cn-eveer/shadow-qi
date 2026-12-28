@@ -306,7 +306,7 @@ if (OR_ON) {
   const list = L.map(([n, ja, note, jnote, steps, ex], i) => { const tail = steps.map(q => q.key).filter((q, k, a) => a.indexOf(q) === k).join(', ');
     return { name: (i + 1) + '. ' + n, tail, note, steps, aMeter: 100, gx: ex.ax + 50, ...ex, ja: { n: (i + 1) + '. ' + ja, tail, note: jnote } }; });
   const fused = ALCHEMIST_DEMOS.filter(d => d.armored);
-  COMBO_SET.alchemist = [...list, ...fused.filter(d => d.name.startsWith('13.')).map(d => ({ ...d, name: (list.length + 1) + '. Armour, close: lift, lift, bounce', ja: { ...JA_DEMO[d.name], n: (list.length + 1) + '. アーマー：浮かせ、浮かせ、バウンド' } }))];
+  COMBO_SET.alchemist = [...list, ...fused.filter(d => d.name.startsWith('13.')).map(d => ({ ...d, steps: d.steps.map(q => q.when === 'air' ? { ...q, inp: { ...q.inp, noChase: true } } : q), /* (1.8.6: two pixels too far made him dash first and miss) */ name: (list.length + 1) + '. Armour, close: lift, lift, bounce', ja: { ...JA_DEMO[d.name], n: (list.length + 1) + '. アーマー：浮かせ、浮かせ、バウンド' } }))];
   DEMOS.alchemist = [...COMBO_SET.alchemist, ...FUSED_ROUTES]; PUNISH_SET.alchemist = [];
 }
 /* the low finisher (Skimming Stones after U, U) measured only -10 on a guard; six more frames of recovery put it with the other finishers */

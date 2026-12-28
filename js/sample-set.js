@@ -23,7 +23,7 @@ const SAMPLE_SET = {
   salary: { keep: ["Overtime Uppercut, devil then angel, short", "Longest: three lifts"],
     add: [["↓ + I, J_, → → + J_, → → + I*", "Overtime Uppercut, Shin Kick, Wet Floor Slide, Briefcase Meteor"], ["↓ + Punch + Kick, ↓ + I~, → → + J, K_", "Guard Dash, Overtime Uppercut, Wet Floor Slide, Paperwork Storm"]] },
   alchemist: { keep: ["Clutch: seize", "Ring Wheel", "Anvil Drop", "Sky Grip", "Golem Walk", "Golem Tackle", "Orrery Route", "Armour, close"],
-    add: [] },
+    add: [["↓ + I, U_, → → + I_, → → + I_, → → + I_", "Spiral Uppercut, Rising Stones, Golem Meteor, Rolling Meteor, Falling Mountain"]] },
   kagu: { keep: ["Three rising winds", "Guard Dash: drawn fire", "Kesa, Fire Pillar, Spark Turn, Fire Pillar"],
     add: [["→ → + K, ↓ + I~, U*, ← ← + K_, ↓ + K_", "Fifth Form: Fire Pillar, Rising Wind, Air Thrust, Eleventh Form: Spark Turn, Grass Reap"], ["← ← + K, ↓ + I~, J*, I^, → → + J_", "Ninth Form: Leaping Spark, Rising Wind, Air Reap, Helm Splitter, Fourth Form: Creeping Fire"]] },
   mirai: { keep: ["Roller Kick, Jet Charge", "Typhoon stun", "Jet Charge, catch", "Guard Dash: jet air rave"],

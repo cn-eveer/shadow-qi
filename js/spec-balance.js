@@ -11,7 +11,7 @@
 const SPEC_DMG = {
   D: g => g == null || g >= 0 ? 14 : Math.max(14, Math.min(80, Math.round(16 + 4.2 * -g))),
   FAC: { ninja: 1.0, brawler: 1.12, staff: 1.0, psychic: 1.0 },
-  SUPER_TOTAL: { 2: 245, 3: 395 }, SUPER_TOTAL_NINJA: { 2: 205, 3: 360 }, /* (1.7.22: Kuro's supers finish behind the opponent, so they carry about one hit less) */ SUPER_COMBO_K: 0.7, TACKLE: 60, AIR_TECH: 70,
+  SUPER_TOTAL: { 2: 245, 3: 395 }, SUPER_TOTAL_NINJA: { 2: 205, 3: 360 }, /* (1.7.22: Kuro's supers finish behind the opponent, so they carry about one hit less) */ SUPER_COMBO_K: 0.8, /* (1.8.6, owner: supers did too little; was 0.7, and lifts and bounces cut it again down to 0.49: js/hits.js SUP_COMBO) */ TACKLE: 60, AIR_TECH: 70,
   kind(c) { return /Punch \+ Kick/.test(c) ? (c.startsWith('↓') ? 'tackle' : c === 'Punch + Kick' ? 'power' : /← ←/.test(c) ? 'lv2' : 'lv3') : /^\(in air\) [→←]/.test(c) ? 'airtech' : /^\(in air\) /.test(c) ? 'air'
     : /^[→←] [→←] \+ [UIJK], [UIJK]$/.test(c) || /^← → \+ [UIJK], [UIJK]$/.test(c) ? 'follow' : /[→←]/.test(c) ? 'tech' : /, /.test(c) ? 'string' : 'normal'; },
 };
