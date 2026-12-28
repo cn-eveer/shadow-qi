@@ -8,6 +8,9 @@ A change is **ready** only when every applicable item below is measured and pass
 |---|---|
 | Page errors / version | `node tools/qa/smoke.js` → must print `errors 0` |
 | Drawing never changes a fight | `node tools/qa/draw-skip.js tamer/staff,kourai/miles 700 777` → every pair `same` (pictures skipped at random) |
+| Does it miss when it cannot reach, and one dash speed | `node tools/qa/whiff.js KEY g\|a\|s > DIR/KEY-g.txt` (one fighter, ground / air / supers, 4 at a time), then `python3 tools/qa/whiff-sum.py DIR`: "light on a target it cannot hit" may only list parries, golem bodies, Miles's pass-throughs and Lyra's pull field. It does not see lines thinner than about 6 px: look at a picture too |
+| Every super: stand, guard, crouch-guard, its answer, at 4 distances | `node tools/qa/super-evade.js KEY > DIR/KEY.txt`, then `python3 tools/qa/super-evade-sum.py DIR` |
+| Hit shapes of the supers (after changing a super's drawing, hit frames or reach) | `bash tools/qa/super-shapes.sh [fighters]` rewrites `js/super-shapes.js`; look at them with H in training |
 | Run any in-page snippet | `node tools/qa/run.js <repo root> <snippet.js>` (the snippet body runs in the page after start-up and `return`s JSON) |
 | Fuzz (all fighters × inputs × air/ground × cancels) | `node tools/qa/run.js <root> tools/qa/fuzz.js` → `{"runs":N,"errs":[]}` |
 | Sample combos, every fighter | `node tools/qa/run.js <root> tools/qa/cstrict2.js > new.json` |
