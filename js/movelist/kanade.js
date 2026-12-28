@@ -1,9 +1,9 @@
 'use strict';
-// Move list: Cathy (key kanade), in English and then Japanese (shown in the ⚙ Settings drawer and used for the training move card).
+// Move list: Casey (key kanade), in English and then Japanese (shown in the ⚙ Settings drawer and used for the training move card).
 // Loaded before the game scripts; it fills the empty <section id="info"> in index.html. The numbers are those of the table KN in js/kanade-data.js (start-up = hit frame + 1).
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card kanade" data-tab="kanade" data-lang="en">
-      <h2>CATHY<span>One-Man Band</span></h2>
+      <h2>CASEY<span>One-Man Band</span></h2>
       <p class="blurb">He fights with his guitar and calls band members made of light to attack with him. Every attack plays real music.</p>
       <p class="note"><b>The instrument tells you how to guard.</b> Drums aim at the head: crouch and they miss. Guitar hits the body: guard standing or crouching. Bass is low: guard crouching. Piano comes from above: guard standing. The singer puts people to sleep.</p>
       <p class="note"><b>Sleep.</b> Lullaby and Rest put them to sleep for about 1.2 seconds. Any hit wakes them up, so open with a strong move.</p>

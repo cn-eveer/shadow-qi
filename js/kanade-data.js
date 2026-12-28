@@ -56,7 +56,7 @@ const KN = {
 for (const [ids, k] of [['knU', 30 / 31], ['knI', 62 / 70], ['knJ', 44 / 48], ['knK', 88 / 102], ['kndU', 25 / 27], ['kndI', 85 / 104], ['kndJ', 41 / 46], ['kndK', 80 / 103], ['knWave', 56 / 75], ['knLid', 78 / 110], ['knSlide', 68 / 91], ['knRoll', 90 / 77], ['knSing', 20 / 28], ['knDrop', 75 / 96], ['knSmash', 52 / 75],
   ['knaU', 28 / 40], ['knaI', 58 / 83], ['knaJ', 40 / 58], ['knaK', 84 / 121], ['knRain', 70 / 79], ['knTom', 74 / 59], ['knStage', 66 / 85], ['knU2', .95], ['knJ3', .9], ['knUK', .87], ['knJ2', .9], ['knJK', .87], ['knIK', .87], ['knKK', .87]]) KN[ids].dm = k;
 CHARS.kanade = {
-  name: 'CATHY', title: 'One-Man Band', nameJa: 'ケイシー', titleJa: 'ひとりバンド', dmgMul: 1, scale: 0.98, walk: 3.6, back: 3.0, jumpX: 4.4, jumpV: 18, jugDmg: 1,
+  name: 'CASEY', title: 'One-Man Band', nameJa: 'ケイシー', titleJa: 'ひとりバンド', dmgMul: 1, scale: 0.98, walk: 3.6, back: 3.0, jumpX: 4.4, jumpV: 18, jugDmg: 1,
   pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.7, auraCol: '47,230,207', fxCol: '150,255,240',
   sp: {}, spBF: {}, sup: null,
   colors: { coat: '#17242b', coat2: '#0d161b', line: '#00c7ae', shirt: '#f3ead8', trou: '#2a3a42', trou2: '#1d2a31', boot: '#0b1013', skin: '#e9bd97', skin2: '#cf9f7c', hair: '#f6efe0', hair2: '#d8c7a6', gold: '#ffcf4a', g1: '#00c7ae', g2: '#007e74' },

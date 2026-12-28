@@ -34,7 +34,7 @@ A 2D canvas fighting game that runs in the browser (`index.html`, `js/`, `css/st
 | psychic | Lyra | kagu | Kagura |
 | paladin | Aldric | mirai | Mirai |
 | kappa | Kappa | tamer | Uru |
-| miles | Miles (マイル) | kanade | Cathy (ケイシー; key stays `kanade`, called Kanade in the older notes, renamed by the owner in 1.8.6) |
+| miles | Miles (マイル) | kanade | Casey (ケイシー; key stays `kanade`, called Kanade in the older notes, renamed by the owner in 1.8.6) |
 | kourai | Kourai (皇雷) | | |
 
 Buttons: U = light punch (`lp`), I = heavy punch (`hp`), J = low kick (`lk`), K = mid kick (`hk`), O = P+K (power-up), grab = U+I. Commands are written `→ → + I` (forward double-tap), `← ← + K`, `← → + U`, `↓ + I`, `(in air) …`. **New moves use only `→ →` and `← ←` (and `↓ +` variants), never `← →`** (owner preference, awkward to input).
