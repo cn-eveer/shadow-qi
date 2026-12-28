@@ -3,7 +3,7 @@
 // Loaded before the game scripts; it fills the empty <section id="info"> in index.html. The numbers are those of the table KO in js/kourai-data.js (start-up = hit frame + 1).
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card kourai" data-tab="kourai" data-lang="en">
-      <h2>KOURAI<span>The Dragon Emperor</span></h2>
+      <h2>LEO<span>The Dragon Emperor</span></h2>
       <p class="blurb">A big man in a long coat who commands a golden thunder dragon. It strikes out of magic circles.</p>
       <p class="note"><b>Who attacks.</b> U and J are his own fists and boots. I and K are the dragon, out of a circle. Only while he is transformed are I and K his own claws and tail.</p>
       <p class="note"><b>The sign in the circle tells you how to guard.</b> Horn = head: crouch and it misses. Diamond = body: guard standing or crouching. Teeth = low: guard crouching. Hanging claws = from above: guard standing.</p>
@@ -59,7 +59,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Cancels.</b> U, J, ↓ + U and ↓ + J cancel into any technique or super; I, K and ↓ + I into a super.</p>
     </article>
     <article class="card kourai" data-tab="kourai" data-lang="ja" hidden>
-      <h2>皇雷<span>竜皇</span></h2>
+      <h2>レオ<span>竜皇</span></h2>
       <p class="blurb">黄金の雷竜を従える、ロングコートの大男。魔法陣から竜を呼び出して戦う。</p>
       <p class="note"><b>だれが攻撃するか。</b>UとJは自分の拳と蹴り。IとKは竜（魔法陣から出る）。竜皇化のあいだだけ、IとKも自分の爪と尾になる。</p>
       <p class="note"><b>魔法陣の印で、ガードのしかたがわかる。</b>角＝頭（しゃがめば当たらない）、ひし形＝胴（どちらでもガードできる）、牙＝下段（しゃがんでガード）、垂れた爪＝中段（立ってガード）。</p>

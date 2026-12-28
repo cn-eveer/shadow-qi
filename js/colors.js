@@ -26,7 +26,7 @@ function huePal(ch, v) { // the fighter's colours in colourway v (2 or 3)
   tab[v] = m; return m;
 }
 function applyVariants(fs, v0, v1) { // set when a match starts: a mirror match never has the same colours on both sides
-  v0 = v0 | 0; v1 = v1 | 0; if (fs[0].key === fs[1].key && v0 === v1) v1 = (v1 + 1) % COLOR_N;
+  v0 = v0 | 0; v1 = v1 | 0; const sw = fs[0].key === fs[1].key && v0 === v1; if (sw) v1 = (v1 + 1) % COLOR_N; fs[0].colSwap = false; fs[1].colSwap = sw; // (online the one who joined gives way: both devices work it out the same way)
   [[fs[0], v0], [fs[1], v1]].forEach(([f, v]) => { f.variant = v; f.alt = v === 1; });
   if (fs[0].key === fs[1].key && fs[0].variant === 0 && fs[1].variant === 0) fs[1].alt = true;
 }

@@ -394,7 +394,7 @@ function healthBar(f, x, left) {
   ctx.fillStyle = '#fff'; ctx.fillText(nm(f.ch), left ? x : x + w, ny);
   const nw = ctx.measureText(nm(f.ch)).width;
   ctx.font = SMALL; ctx.fillStyle = 'rgba(255,255,255,.78)';
-  ctx.fillText(game.online ? (f.netName || '') + (f.side === NET.side ? L(' (you)', '（あなた）') : '') : game.watch ? 'CPU ' + (f.side + 1) : game.demo ? (f.side === 0 ? L('DEMO', '見本') : L('DUMMY', 'ダミー')) : f.side === 0 ? L('YOU', 'あなた') : (game.training ? L('DUMMY', 'ダミー') : 'CPU'), left ? x + nw + 8 : x + w - nw - 8, ny + 4);
+  ctx.fillText(game.online ? (f.netName || '') + (f.side === NET.side ? L(' (you)', '（あなた）') : '') + (f.colSwap && game.frame < 420 ? L(' · color changed', '・色変更') : '') : game.watch ? 'CPU ' + (f.side + 1) : game.demo ? (f.side === 0 ? L('DEMO', '見本') : L('DUMMY', 'ダミー')) : f.side === 0 ? L('YOU', 'あなた') : (game.training ? L('DUMMY', 'ダミー') : 'CPU'), left ? x + nw + 8 : x + w - nw - 8, ny + 4);
   if (f.ch.ammo && f.key !== 'alchemist') ammoRow(f, left ? x + w - 52 : x + 52, ny + 9, left);
   if (f.golem) fuseGauge(f, left ? x + w - 52 : x + 52, ny + 9, left); // (Hohen: the fusion gauge, under his stones)
   if (false && f.key === 'mirai' && typeof mrHeartRow === 'function') mrHeartRow(f, left ? x + w - 60 : x + 60, ny + 9, left); // (Mirai: her three hearts)

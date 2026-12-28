@@ -1,5 +1,5 @@
 'use strict';
-/* ================= Kourai (皇雷, key: kourai, 1.8.6): the Dragon Emperor. Fighter, poses, move table =================
+/* ================= Leo (レオ; key stays kourai: he was called Kourai / 皇雷 while 1.8.6 was being made): the Dragon Emperor. Fighter, poses, move table =================
    A big man in a long coat. He calls a golden thunder dragon through magic circles.
    ONE ATTACKER PER MOVE (owner): U and J = he himself (fist, elbow, knee, shin), nothing but a small spark · I and K = the dragon, he only holds an open hand out (I = its head, K = its claw or tail).
    The sign in the circle says how to guard: horn = head · diamond = body · teeth = low · claws hanging down = overhead (中段) · open eye = no attack.
@@ -62,7 +62,7 @@ const KO = {
 const KO_DM = { koU: 30 / 31, koI: 62 / 72, koJ: 32 / 34, koK: 80 / 93, kodU: 26 / 27, kodI: 88 / 107, kodJ: 40 / 46, kodK: 70 / 85, koStorm: 90 / 73, koBoot: 66 / 89, koCannon: 74 / 104, koTail: 76 / 102, koFar: 70 / 94, koRoar: 60 / 86, koLeap: 72 / 97, koaU: 28 / 40, koaI: 58 / 83, koaJ: 34 / 49, koaK: 78 / 112, koDive: 72 / 92, koHeel: 70 / 85, koBolt: 72 / 88, koTwin: 74 / 59, koRake: 68 / 98, koLash: 84 / 125, koU2: .92, koUI: .87, koJ2: .92, koJK: .87, koIK: .87 };
 for (const id of Object.keys(KO_DM)) KO[id].dm = KO_DM[id];
 CHARS.kourai = {
-  name: 'KOURAI', title: 'The Dragon Emperor', nameJa: '皇雷', titleJa: '竜皇', dmgMul: 1, scale: 1.06, walk: 3.3, back: 2.7, jumpX: 4.3, jumpV: 18, jugDmg: 1,
+  name: 'LEO', title: 'The Dragon Emperor', nameJa: 'レオ', titleJa: '竜皇', dmgMul: 1, scale: 1.06, walk: 3.3, back: 2.7, jumpX: 4.3, jumpV: 18, jugDmg: 1,
   pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.7, auraCol: '255,205,70', fxCol: '255,232,140',
   sp: {}, spBF: {}, sup: null,
   colors: { coat: '#1a1611', coat2: '#0c0a08', lin: '#8a5f10', gold: '#e8b23a', gold2: '#8f5e10', pale: '#fff1c2', skin: '#d9a273', skin2: '#b57e55', line: '#7c4c31', hair: '#14110f', streak: '#ffe9a8', wrap: '#e9e2cf', wrap2: '#b9ad92', tr: '#2a2319', tr2: '#1c1711', boot: '#0b0906', horn: '#f0d79a', horn2: '#a97a35' },
