@@ -142,6 +142,6 @@ if (HAL_ON) {
     const m = halMove(f), hu = f && f.hipUp; halDrawing = m ? f : null;
     if (m && m.id === 'alElbow' && typeof hipFor === 'function') f.hipUp = hipFor({ ...f.pose, ...halPose(f) });
     try { const r = base.apply(this, arguments); if (m && m.id === 'alElbow') halElbow(f); return r; } finally { if (halDrawing) { f.hipUp = hu; halDrawing = null; } } }; }
-  { const base = drawBody; drawBody = function (key, pose) { const p = halDrawing && key === 'alchemist' && halPose(halDrawing); if (p) arguments[1] = { ...pose, ...p }; return base.apply(this, arguments); }; }
+  { const base = drawBody; drawBody = function (key, pose) { const p = halDrawing && !RD_TOP && key === 'alchemist' && halPose(halDrawing); if (p) arguments[1] = { ...pose, ...p }; return base.apply(this, arguments); }; }
   { const base = orDrawRing; orDrawRing = function (f, g, front) { if (halMove(f)) return; return base.apply(this, arguments); }; } // (the ring's stones are the object)
 }

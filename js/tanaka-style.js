@@ -204,7 +204,7 @@ const TA_SHOT = { taCard: { l: 'Business Card', h: 'mid', su: 12, rc: 16, g: 6, 
   const l2 = specSeqDef({ nm: 'Lv2 Super: Paperwork Avalanche', hits: hs }, { go: 'dash', goPose: 'taPaperA', winds: ['taPaperA', 'taPaperB', 'taPaperC', 'taPaperB', 'taPaperC', 'taPaperA'], poses: ['taPaperB', 'taPaperC', 'taPaperB', 'taPaperC', 'taPaperB', 'taDesk'] }, { owner: 'salary', sup: 2, name: 'PAPERWORK AVALANCHE', gap: -1 });
   KSEQ.taPaper = l2; SPEC.salary.ids.add('taPaper'); SPEC.salary.HT['Paper Flurry'] = 'mid'; SPEC.salary.HT['Desk Slam'] = 'mid';
   // Lv3 (3 bars): Devil Possession — the devil takes him (the horns, the tail, the red eyes), the platform shakes and the Rush Hour Express thunders through: eight carriages, then the last: 395 in all (the last counts double)
-  const ps = []; for (let i = 0; i < 8; i++) ps.push(hit('Express Carriage', 'mid', i ? 6 : 34, 3, 0, null, null, [-90, 700, 0, 240], i < 4 ? 40 : 39, {})); ps.push(hit('Express Impact', 'mid', 8, 4, 32, null, 'hit:kd', [-110, 360, 0, 260], 79, {}));
+  const ps = []; for (let i = 0; i < 8; i++) ps.push(hit('Express Carriage', 'mid', i ? 6 : 34, 3, 0, null, null, [-90, 520, 0, 240], i < 4 ? 40 : 39, {})); ps.push(hit('Express Impact', 'mid', 8, 4, 32, null, 'hit:kd', [-110, 360, 0, 260], 79, {}));
   const l3 = specSeqDef({ nm: 'Lv3 Super: Rush Hour Express', hits: ps }, { go: 'none', winds: ['taTrainW'], poses: ['taTrain'] }, { owner: 'salary', sup: 3, name: 'DEVIL POSSESSION: RUSH HOUR EXPRESS', gap: -1 });
   KSEQ.taExpress = l3; SPEC.salary.ids.add('taExpress'); SPEC.salary.HT['Express Carriage'] = 'mid'; SPEC.salary.HT['Express Impact'] = 'mid';
   // the grab (U + I): the same as the others', with his own poses (spec-grab.js)
@@ -277,14 +277,14 @@ function taShotMove(id) { const e = TA_SHOT[id], card = id === 'taCard';
     if (mf === S0 - 1) { sfx('rise'); popText(f2.x, GROUND - 210, L('...JUST KIDDING!', '…なんてね！'), '255,200,120'); parts.push({ type: 'lbeam', x: f2.x + f2.facing * 60, w: 22, life: 10, max: 10 }); } };
   if (id === 'taApology' || id === 'taHaloSmite' || id === 'taTailTrip') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === 2) { popText(f2.x, GROUND - 190, id === 'taApology' ? L('...JUST KIDDING!', '…なんてね！') : id === 'taHaloSmite' ? L('BLESS YOU!', '成敗！') : L('GOTCHA!', 'ひっかかったな！'), id === 'taHaloSmite' ? '255,235,160' : id === 'taTailTrip' ? '255,110,80' : '255,200,120'); }
     if (mf === S0 - 1) { if (id === 'taHaloSmite') parts.push({ type: 'ring', x: f2.x + f2.facing * 100, y: GROUND - 110, r: 8, vr: 7, life: 14, max: 14, col: '255,225,130' }); else if (id === 'taTailTrip') { parts.push({ type: 'ering', x: f2.x + f2.facing * 90, y: GROUND - 6, r: 10, vr: 9, life: 14, max: 14, col: '255,100,50' }); dustAt(f2.x + f2.facing * 80, true); } else taPaper(f2.x + f2.facing * 60, GROUND - 120, 5); sfx(id === 'taTailTrip' ? 'hitH' : 'palm'); } };
-  if (id === 'taMeteor' || id === 'taDive') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === S0 - 1) { game.shake = Math.max(game.shake, 6); sfx('hitH'); taPaper(o2.x, GROUND - o2.y - 60, 8); parts.push({ type: 'ring', x: o2.x, y: GROUND - o2.y - 40, r: 8, vr: 7, life: 12, max: 12, col: '240,235,220' }); } };
+  if (id === 'taMeteor' || id === 'taDive') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === S0 - 1) { game.shake = Math.max(game.shake, 6); sfx('hitH'); const q = fxOn(f2, o2); taPaper(q.x, GROUND - q.y - 60, 8); parts.push({ type: 'ring', x: q.x, y: GROUND - q.y - 40, r: 8, vr: 7, life: 12, max: 12, col: '240,235,220' }); } };
   if (id === 'taTackle') { // the shoulder charge: low behind the shoulder, afterimages down the charge (the shared look does the rest)
     const pf = mv.poseFn; mv.poseFn = (f2, mf) => { if (mf < S0 - 7) return mf <= 5 ? lerpPose(f2.prevPose || POSES.taRamSet, POSES.taRamSet, ease(mf / 5)) : lerpPose(POSES.taRamSet, POSES.taRam, ease(clamp((mf - 5) / Math.max(1, S0 - 12), 0, 1))); return pf(f2, mf); };
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === 2) popText(f2.x, GROUND - 190, L('EXCUSE ME—!', 'すみません通ります！'), '255,210,120'); trail(f2, 3); }; }
   if (id === 'taPaper') { mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); let k = -1; for (let i = 0; i < H.length; i++) if (mf === H[i].su - 1) k = i;
       if (mf < 14 && mf % 3 === 0) taPaper(f2.x + f2.facing * rnd(0, 40), GROUND - 150 - rnd(0, 60), 2); // (the stack goes up)
       if (mf === 2) popText(f2.x, GROUND - 200, L('PAPERWORK!', '書類が山のように！'), '240,240,240');
-      if (k >= 0) { const last = k === H.length - 1, x = o2.x, y = GROUND - o2.y - 80; parts.push({ type: 'slashx', x, y, r: last ? 56 : 36, life: 12, max: 12, col: '245,245,250', rot: last ? 0 : (k % 2 ? -1 : 1) * Math.PI / 4 }); taPaper(x, y, last ? 14 : 5); if (last) { parts.push({ type: 'ering', x, y: GROUND - 6, r: 14, vr: 12, life: 18, max: 18, col: '240,235,220' }); dustAt(x, true); } sfx(last ? 'hitH' : 'slash'); game.shake = Math.max(game.shake, last ? 8 : 2); } }; }
+      if (k >= 0) { const q = fxOn(f2, o2), last = k === H.length - 1, x = q.x, y = GROUND - q.y - 80; parts.push({ type: 'slashx', x, y, r: last ? 56 : 36, life: 12, max: 12, col: '245,245,250', rot: last ? 0 : (k % 2 ? -1 : 1) * Math.PI / 4 }); taPaper(x, y, last ? 14 : 5); if (last) { parts.push({ type: 'ering', x, y: GROUND - 6, r: 14, vr: 12, life: 18, max: 18, col: '240,235,220' }); dustAt(x, true); } sfx(last ? 'hitH' : 'slash'); game.shake = Math.max(game.shake, last ? 8 : 2); } }; }
   if (id === 'taExpress') { Object.assign(mv, { longRange: true, wings: false, bpush: 0.4, guardPush: 0.4, push: 0.05 });
     mv.poseFn = (f2, mf) => mf <= 18 ? lerpPose(f2.prevPose || POSES.taTrainW, POSES.taTrainW, ease(clamp(mf / 6, 0, 1))) : mf <= S0 - 1 ? lerpPose(POSES.taTrainW, POSES.taTrain, ease(clamp((mf - 18) / Math.max(1, S0 - 19), 0, 1))) : POSES.taTrain;
     mv.drawFX = (f2, o2) => { if (f2.mf <= 44) possessFX(f2, 'devil'); taTrainFX(f2, o2, mv); }; // (the devil rises off his shoulder, grows behind him and steps into him, as the old Devil Possession did)
@@ -293,23 +293,25 @@ function taShotMove(id) { const e = TA_SHOT[id], card = id === 'taCard';
       if (mf === 20) { sfx('ko'); cracks(f2.x + f2.facing * 30); } // (the platform shakes: a horn in the distance)
       if (mf >= 14 && mf < S0) game.shake = Math.max(game.shake, 2 + (mf - 14) * 0.15);
       let k = -1; for (let i = 0; i < H.length; i++) if (mf === H[i].su - 1) k = i;
-      if (k >= 0) { const last = k === H.length - 1; sfx(last ? 'hitH' : 'orb'); game.shake = Math.max(game.shake, last ? 10 : 4); taPaper(o2.x, GROUND - o2.y - 80, last ? 16 : 3); parts.push({ type: 'ering', x: o2.x, y: GROUND - 6, r: 20, vr: last ? 16 : 11, life: last ? 20 : 12, max: last ? 20 : 12, col: '255,200,150' }); } }; }
+      if (k >= 0) { const last = k === H.length - 1; sfx(last ? 'hitH' : 'orb'); game.shake = Math.max(game.shake, last ? 10 : 4); const px = rlX(f2, o2, RL_SUPER); taPaper(px, GROUND - o2.y - 80, last ? 16 : 3); parts.push({ type: 'ering', x: px, y: GROUND - 6, r: 20, vr: last ? 16 : 11, life: last ? 20 : 12, max: last ? 20 : 12, col: '255,200,150' }); } }; }
   return mv; }; }
 function taTrainFX(f, o, mv) { // the Rush Hour Express: a train of full carriages crossing the whole stage, from behind him to past them
   const H = mv.kHits, S0 = H[0].su, last = H[H.length - 1].su + H[H.length - 1].act, d = f.kDir || f.facing, mf = f.mf; if (mf < S0 - 18 || mf > last + 12) return;
   const k = clamp((mf - (S0 - 18)) / (last - (S0 - 18)), 0, 1), fade = mf > last ? Math.max(0, 1 - (mf - last) / 12) : 1, y = GROUND - 8, n = 5, CW = 230, GAP = 12;
   if (mf <= S0 - 18 || mv.trainAt == null) mv.trainAt = o ? o.x : f.x + d * 200;
-  if (mf < S0 && o) mv.trainAt = o.x; // (1.7.23, owner: the blows landed while the train was still off to the side: the engine now REACHES them on the frame of the first blow)
+  if (mf < S0 && o) mv.trainAt = rlX(f, o, RL_SUPER); // (1.7.23, owner: the blows landed while the train was still off to the side: the engine now REACHES them on the frame of the first blow)
   const k0 = clamp((mf - (S0 - 18)) / 18, 0, 1), k1 = clamp((mf - S0) / Math.max(1, last - S0), 0, 1), from = f.x - d * 620, at = mv.trainAt + d * 10;
   const head = mf < S0 ? from + (at - from) * k0 : at + d * k1 * 1000; // (the first carriage's front: it arrives at them, then the whole train runs over them)
-  ctx.save(); ctx.globalAlpha = fade;
+  const end = f.x + d * RL_SUPER; ctx.save(); ctx.globalAlpha = fade; ctx.beginPath(); ctx.rect(d > 0 ? end - 4000 : end, -2000, 4000, 4000); ctx.clip(); // (1.8.4: it runs into a gate of light where its reach ends)
+  if (head * d > end * d - 40) { const g = ctx.createLinearGradient(end - d * 60, 0, end, 0); g.addColorStop(0, 'rgba(255,90,70,0)'); g.addColorStop(1, 'rgba(255,200,150,.9)'); mv.trainGate = g; }
   if (mf < S0) { const a = clamp((mf - (S0 - 18)) / 14, 0, 1); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(f.x - d * 420, y - 90, 10, f.x - d * 420, y - 90, 220); g.addColorStop(0, `rgba(255,240,190,${0.6 * a})`); g.addColorStop(1, 'rgba(255,240,190,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x - d * 420, y - 90, 220, 0, Math.PI * 2); ctx.fill(); ctx.globalCompositeOperation = 'source-over'; } // (a headlamp growing down the tracks)
   for (let i = 0; i < n; i++) { const x1 = head - d * i * (CW + GAP), x0 = x1 - d * CW, xa = Math.min(x0, x1), w = CW;
     ctx.fillStyle = i % 2 ? '#c9ccd3' : '#d8dbe2'; ctx.fillRect(xa, y - 160, w, 150); ctx.fillStyle = '#4a7bb5'; ctx.fillRect(xa, y - 110, w, 14); ctx.fillStyle = '#2b2f3a'; ctx.fillRect(xa, y - 160, w, 10); ctx.fillRect(xa, y - 14, w, 10); // the body, the stripe, the roof and the skirt
     for (let j = 0; j < 5; j++) { const wx = xa + 14 + j * 44; ctx.fillStyle = '#fff3c8'; ctx.fillRect(wx, y - 146, 34, 30); ctx.fillStyle = 'rgba(30,30,40,.75)'; for (let m = 0; m < 3; m++) { ctx.beginPath(); ctx.arc(wx + 7 + m * 10, y - 130 + (m % 2) * 2, 4, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(wx + 3 + m * 10, y - 126 + (m % 2) * 2, 8, 10); } } // windows full of salarymen, packed in
     ctx.fillStyle = '#16181f'; for (const wx of [xa + 28, xa + w - 52]) { ctx.beginPath(); ctx.arc(wx + 12, y - 4, 10, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(wx + 36, y - 4, 10, 0, Math.PI * 2); ctx.fill(); } }
   ctx.globalCompositeOperation = 'lighter'; const lx = head + d * 4, g2 = ctx.createRadialGradient(lx, y - 90, 4, lx, y - 90, 90); g2.addColorStop(0, 'rgba(255,250,210,.9)'); g2.addColorStop(1, 'rgba(255,230,140,0)'); ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(lx, y - 90, 90, 0, Math.PI * 2); ctx.fill();
-  if (mf % 2 === 0) for (let i = 0; i < 2; i++) parts.push({ type: 'spark', x: head - d * rnd(0, 800), y: GROUND - rnd(2, 12), vx: -d * rnd(2, 6), vy: -rnd(1, 4), life: 10, max: 10, col: '255,220,150' }); // sparks off the rails
+  if (mv.trainGate) { ctx.fillStyle = mv.trainGate; ctx.fillRect(Math.min(end - d * 60, end), y - 175, 60, 175); }
+  if (mf % 2 === 0) for (let i = 0; i < 2; i++) parts.push({ type: 'spark', x: (d > 0 ? Math.min(head, end) : Math.max(head, end)) - d * rnd(0, 800), y: GROUND - rnd(2, 12), vx: -d * rnd(2, 6), vy: -rnd(1, 4), life: 10, max: 10, col: '255,220,150' }); // sparks off the rails
   ctx.restore();
 }
 JA_SUPER['PAPERWORK AVALANCHE'] = '書類雪崩'; JA_SUPER['DEVIL POSSESSION: RUSH HOUR EXPRESS'] = '悪魔憑依・ラッシュアワー急行'; JA_SUPER['OVERTIME'] = '残業';
@@ -333,7 +335,7 @@ CHARS.salary.chainRec = new Set(['s2', 's3', 's4', 'sl2']); // (the string ids o
 
 // ---------- no more possession as a form: nothing calls the angel or the devil any more (the pre-round call, the training dummy's form picker) ----------
 { const base = prePossessTick; prePossessTick = function (f, t) { if (f && f.key === 'salary' && isSpec(f)) return; return base.apply(this, arguments); }; }
-{ const base = setDummyForm; setDummyForm = function (f, form) { if (f && f.key === 'salary' && isSpec(f)) return; return base.apply(this, arguments); }; }
+{ const base = setDummyForm; setDummyForm = function (f, form) { if (f && f.key === 'salary' && isSpec(f)) { /* (1.8.4: the angel's and the devil's moves are in the training list, so the dummy takes the form of the chosen one) */ if (form) { if (f.taMode !== form) taStartMode(f, form); f.taModeT = TA_MODE.t; } else if (f.taMode) { f.taMode = null; f.taModeT = 0; f.ch = CHARS.salary; } return; } return base.apply(this, arguments); }; }
 
 // ---------- his sample combos (they are also the CPU's combo routes) ----------
 const TANAKA_COMBOS = [
@@ -599,7 +601,7 @@ const TA_BURN = { t: 180, every: 18 };
 { const base = applyHit; applyHit = function (a, d) { const r = base.apply(this, arguments);
   if (r === 'hit' && a && d && a !== d && a.key === 'salary' && a.taMode === 'devil' && d.hp > 1) { if (!(d.taBurnT > 0)) popText(d.x, GROUND - d.y - 190, L('BURNING!', '炎上！'), '255,120,60'); d.taBurnT = TA_BURN.t; }
   return r; }; }
-{ const base = update; update = function (f) { if (f && f.taBurnT > 0) { if (game.phase !== 'fight' || f.ko) f.taBurnT = 0; else { f.taBurnT--; if (f.taBurnT % TA_BURN.every === 0 && f.hp > 1) f.hp = Math.max(1, f.hp - 1);
+{ const base = update; update = function (f) { if (f && f.taBurnT > 0) { if (game.phase !== 'fight' || f.ko) f.taBurnT = 0; else { f.taBurnT--; if (f.taBurnT % TA_BURN.every === 0 && f.hp > 1 && !(typeof cbRoom === 'function' && ['hitstun', 'knock', 'down'].includes(f.state) && cbRoom(f) <= 0)) f.hp = Math.max(1, f.hp - 1);
       if (globalT % 5 === 0) parts.push({ type: 'aura', x: f.x + rnd(-16, 16), y: GROUND - f.y - rnd(10, 150), vx: 0, vy: -rnd(0.6, 1.4), life: 18, max: 18, r: rnd(2, 3.5), col: '255,110,50' }); } }
   return base.apply(this, arguments); }; }
 const TA_FORM_SP = { angel: { fP: 'taAJab', fPH: 'taAFist', fK: 'taAGlide', fKH: 'taAAscend', bP: 'saBless', bPH: 'taAngelCall', bK: 'taAngelRush', bKH: 'taDevilCall' },
@@ -658,19 +660,30 @@ function taStartMode(f, kind) { f.taMode = kind; f.taModeT = TA_MODE.t; f.ch = t
 // Only one spirit at a time: calling the other one replaces it. After a possession ends (and a few seconds after each call) he must wait TA_MODE.cd frames to call again.
 // A possession during a combo starts the lift and bounce count again (see taStartMode below): his limit is one lift and one bounce for each form.
 TA_MODE.cd = 0; // (owner: no cooldowns)
+const TA_CALLS = 2;
+function taLetGo(f) { f.move = null; f.pre = 0; f.atkCD = 0; f.recBuf = null; setState(f, f.y > 0 ? 'jump' : 'stand');
+  const q = other(f); if (q && q.state === 'blockstun') q.stun = Math.min(q.stun, q.st + 1); } // (out of a guarded blow both are free at the same time, or he could press on for ever)
 function taCallMove(id) { const angel = id === 'taAngelCall', kind = angel ? 'angel' : 'devil';
   return { id, label: angel ? 'Angel Possession' : 'Devil Possession', startup: 3, active: 1, recovery: 3, wind: angel ? 'saPray' : 'sdIdle', pose: 'sArch', aura: true, selfMove: true, noGuardLag: true, framesDone: true, antiDone: true, fmDone: true, taCall: true, hitbox: null, dmg: 0,
-    onFrame(f, o, mf) { f.vx = 0; if (mf === 2) { if (f.taMode === kind) popText(f.x, GROUND - f.y - 200, L('ALREADY POSSESSED', 'すでに憑依中'), '200,200,210');
+    onFrame(f, o, mf) { f.vx = 0; if (mf === 1) { f.taFree = true; if (f.taMode === kind) popText(f.x, GROUND - f.y - 200, L('ALREADY POSSESSED', 'すでに憑依中'), '200,200,210');
         else if (f.taCD > 0 && !(f.taMode && o && o.hp > 0 && ['hitstun', 'knock', 'stunned', 'blockstun'].includes(o.state) && (o.combo || 0) >= 1)) popText(f.x, GROUND - f.y - 200, L('COOLDOWN', 'クールダウン中'), '200,200,210');
         else { startPossession(f, kind); f.taCD = Math.max(f.taCD || 0, TA_MODE.cd); } } } }; }
 { const base = specialMove; specialMove = function (id) { if (id === 'taAngelCall' || id === 'taDevilCall') return taCallMove(id); return base.apply(this, arguments); }; }
+// 1.8.4 (owner: 'no lag after possession'): the call is over the moment the spirit is in him (it held him 12 frames and lost a button pressed in the first ones)
+{ const base = update; update = function (f, o, inp) {
+  if (f && f.key === 'salary') { // (a button pressed during the call comes out as soon as he is free)
+    if (f.state === 'attack' && f.move && f.move.taCall) { if (inp && inp.btn) f.taNext = { ...inp }; }
+    else if (f.taNext) { if (f.state === 'stand' && !(inp && inp.btn)) arguments[2] = inp = { ...inp, ...f.taNext, h: inp ? inp.h : 0 }; f.taNext = null; } }
+  const r = base.apply(this, arguments);
+  if (f && f.taFree) { f.taFree = false; if (f.state === 'attack' && f.move && f.move.taCall) taLetGo(f); }
+  return r; }; }
 { const base = taStartMode; taStartMode = function (f, kind) { const r = base.apply(this, arguments), o = other(f);
-    if (o && o !== f && o.hp > 0 && ['hitstun', 'knock', 'stunned', 'down', 'blockstun'].includes(o.state) && (o.combo || 0) >= 1) { // a change of form in the combo: the lift and bounce count starts again
+    if (o && o !== f && o.hp > 0 && ['hitstun', 'knock', 'stunned', 'down', 'blockstun'].includes(o.state) && (o.combo || 0) >= 1 && (o.taCalls = (o.taCalls || 0) + 1) <= TA_CALLS) { // a change of form in the combo: the lift and bounce count starts again (1.8.4: twice in one combo at most, or it never ended)
       o.rises = ''; o.ups = 0; o.bounces = 0; o.extendBonus = 0; o.jugSpent = false; o.airT = 0; o.loopGuard = 0; o.mBounced = false; o.relaunched = false; o.relaunchN = 0; o.kRelaunch = false; o.jug = 0; o.jugMoves = 0; o.kAllowUp = false; o.kRose = false; o.liftT = globalT;
-      if (o.state === 'knock') o.juggle = true; popText(o.x, GROUND - o.y - 215, L('COUNT RESET!', '上限リセット！'), '255,235,170'); }
+      if (o.state === 'knock' && (o.juggle || !o.abDown)) o.juggle = true; popText(o.x, GROUND - o.y - 215, L('COUNT RESET!', '上限リセット！'), '255,235,170'); }
     return r; }; }
 // Tanaka's combos allow one lift and one bounce at a time (liftMax / bounceMax in state.js); rAll keeps the whole combo's lifts and bounces for the sample check
-{ const base = applyHit; applyHit = function (a, d) { if (a && d && a !== d && a.key === 'salary' && isSpec(a)) d.taCapOn = true; return base.apply(this, arguments); }; }
+{ const base = applyHit; applyHit = function (a, d) { if (a && d && a !== d && a.key === 'salary' && isSpec(a)) { d.taCapOn = true; if (['stand', 'walk', 'crouch', 'guard', 'jump', 'dash', 'attack', 'blockstun'].includes(d.state)) d.taCalls = 0; } return base.apply(this, arguments); }; }
 { const base = registerRise; registerRise = function (d, kind) { const n0 = (d.rises || '').length, r = base.apply(this, arguments); if (!r && (d.rises || '').length > n0) d.rAll = (d.rAll || '') + kind; return r; }; }
 { const base = update; update = function (f, o, inp) {
   if (f && f.key === 'salary' && isSpec(f)) {
@@ -679,7 +692,7 @@ function taCallMove(id) { const angel = id === 'taAngelCall', kind = angel ? 'an
     // the call cancels out of a blow's recovery (or right after it hits): the combo goes on
     const id = inp && inp.bb && !inp.sup && !(f.kAwake > 0) ? (inp.btn === 'hp' ? 'taAngelCall' : inp.btn === 'hk' ? 'taDevilCall' : null) : null;
     if (id && f.state === 'attack' && f.move && f.move.startup < 900 && !f.move.taCall && !f.move.kTackle && !f.move.super && !f.taCallNow && (f.mf > f.move.startup + (f.move.active || 0) || (f.hitConnected && f.mf > f.move.startup))) {
-      f.taCallNow = true; f.move = null; setState(f, 'stand'); f.atkCD = 0; startMove(f, specialMove(id), 1); arguments[2] = inp = { ...inp, btn: null, bb: false }; }
+      f.taCallNow = true; const kd = id === 'taAngelCall' ? 'angel' : 'devil'; f.serial = ++serial; const chg = f.taMode !== kd, q = other(f); taLetGo(f); if (chg) startPossession(f, kd); if (chg && f.y > 0 && q && (q.combo || 0) >= 1 && (q.taCalls || 0) <= TA_CALLS) f.airAttacked = false; /* (in the air he may strike once more) */ arguments[2] = inp = { ...inp, btn: null, bb: false }; } // (1.8.4, owner: no start-up and no recovery in a combo: he changes on the spot and is free on that very frame)
     if (!inp || !inp.bb) f.taCallNow = false; }
   return base.apply(this, arguments); }; }
 
@@ -689,7 +702,7 @@ Object.assign(SPEC.salary.HT, { 'Overtime Uppercut': 'high', 'Necktie Flick': 'h
 
 // a new demo or round starts with no cooldown (the fighters are reused between demos)
 { const base = setupDemo; setupDemo = function () { const r = base.apply(this, arguments); for (const f of fighters) if (f) { f.taCD = 0; f.rAll = ''; f.taCapOn = false; f.taRecLeft = 0; f.mBounced = false; f.relaunched = false; f.kRelaunch = false; f.kJug = false; f.kSkipLandB = false; f.bounceOnLand = false; f.jug = 0; f.jugMoves = 0; f.kJugN = 0; } return r; }; }
-{ const base = resetPositions; resetPositions = function () { const r = base.apply(this, arguments); for (const f of fighters) if (f && f.key === 'salary') { f.taCD = 0; f.taMode = null; f.taModeT = 0; f.taRecLeft = 0; } return r; }; } // (1.7.16, owner: R in training resets his possession cooldown (and any form) too)
+{ const base = resetPositions; resetPositions = function () { const r = base.apply(this, arguments); for (const f of fighters) if (f && f.key === 'salary') { f.taCD = 0; if (f.taMode && isSpec(f)) f.ch = CHARS.salary; f.taMode = null; f.taModeT = 0; f.taRecLeft = 0; } return r; }; } // (1.7.16, owner: R in training resets his possession cooldown (and any form) too)
 { const base = startRound; startRound = function () { const r = base.apply(this, arguments); for (const f of fighters) if (f) { f.taCD = 0; f.rAll = ''; f.taCapOn = false; f.taRecLeft = 0; } return r; }; }
 
 // ---------- the angel's and the devil's own normals and strings (the possessed forms no longer borrow the office worker's) ----------

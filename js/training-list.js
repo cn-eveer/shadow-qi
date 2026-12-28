@@ -17,7 +17,7 @@ const TL_ON = true;
   }
   function cards(ch, lang) { // command → the name on that language's card
     const m = new Map(); let runMove = null;
-    for (const tr of document.querySelectorAll(`article.card[data-tab="${ch}"][data-lang="${lang}"] .scroll:not(.combo) tbody tr`)) {
+    for (const tr of document.querySelectorAll(`article.card[data-tab="${ch}"][data-lang="${lang}"] .scroll:not(.combo):not([data-form]) tbody tr`)) {
       const td = tr.querySelectorAll('td'); if (td.length < 2) continue;
       const nm = nameOf(td[0]).replace(/^U[,、] ?U → /, ''), kb = [...td[td.length - 1].querySelectorAll('kbd')].map(k => k.textContent.trim());
       let { air, c } = norm(td[td.length - 1].textContent, nm); if (/^[·・]/.test(nm) || /see note|注を参照|after|後に/.test(c) || !c) continue;
@@ -65,6 +65,10 @@ const TL_ON = true;
     // what follows a technique
     for (const [c, bs, w] of FOLLOW[ch] || []) for (const b of bs) { const air = c.startsWith('air '), t = air ? c.slice(4) : c, k = t + ', ' + b;
       add(c + b, (air ? airCmd(t) : t) + ', ' + b, name(k) || lab((FNAME[ch] || {})[b]) || lab((ORDER[ch] || {})[b]).replace(/^指示：/, '石人の').replace(/^Order: /, 'Golem '), [...(air ? [S('W', 'jumpUp', { up: true }), S(t, 'airDown', inpOf(t))] : one(t)), S(b, w, { btn: BT[b] })]); }
+    // Tanaka possessed: the angel's and the devil's own moves (their tables on the card); the dummy takes the form by itself (js/input-cpu.js)
+    for (const [form, call] of ch === 'salary' ? [['angel', '← ← + I'], ['devil', '← ← + K']] : []) for (const tr of document.querySelectorAll(`article.card[data-tab="${ch}"][data-lang="${game.lang}"] [data-form="${form}"] tbody tr`)) {
+      if (tr.children.length < 2) continue; const { air, c } = norm(tr.lastElementChild.textContent, ''); if (!isCmd(c)) continue;
+      add(form + (air ? 'air ' : '') + c, call + ' → ' + (air ? airCmd(c) : c), J(form === 'angel' ? 'Angel: ' : 'Devil: ', form === 'angel' ? '天使：' : '悪魔：') + nameOf(tr.children[0]), air ? [jump(), S(c, 'airAny', inpOf(c))] : one(c), { form }); }
     return out;
   }
   const AIRN = (ch, b) => { const S0 = SPEC[ch], e = S0 && S0.KA && S0.KA[b]; return e && (e.label || e.l); };

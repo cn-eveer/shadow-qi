@@ -327,6 +327,7 @@ const lyTrapOf = (L, k) => L && L.key === 'psychic' && isSpec(L) && L.lyTrap && 
   const r = base.apply(this, arguments);
   for (const q of SEALS) { const T = q.T;
     if (f.y <= 0 && FL.includes(f.state) && (Math.abs(x0 - T.x) < R || Math.abs(f.x - T.x) < R)) { f.x = x0; f.vx = 0; if (f.state === 'dash' || f.state === 'bdash') setState(f, 'stand'); lyTrigger(L, q.k, f); break; }
+    else if (f.y <= 0 && f.state === 'attack' && f.move && (f.move.parry || f.move.deflect) && !(f.invul > 0) && Math.abs(f.x - T.x) < R) { lyTrigger(L, q.k, f); break; } // (1.8.4: a stance no longer makes the seal wait: live, it breaks the seal; in its start-up or recovery it is hit)
     else if (f.state === 'attack' && f.move && !hasArmor(f) && Math.abs(f.x - x0) > 0.01) { // a technique that carries them sideways (a dash, a vanish, a leap, a grab) without armor can't get through the seal: it stops at its edge, whatever it does in between
       const lo = T.x - R, hi = T.x + R, a0 = Math.min(x0, f.x), b0 = Math.max(x0, f.x);
       if (b0 > lo && a0 < hi) { f.x = x0 <= lo ? lo : x0 >= hi ? hi : x0; f.vx = 0; if (!(f.invul > 0 || f.hidden)) lyTrigger(L, q.k, f); break; } } } // (an invincible or vanished one is held at the edge, and the seal waits until it can be hit)
@@ -380,12 +381,12 @@ function lyOrbRay(f, o, i, n) { const [x, y] = sorbPos(f, i, n), [tx, ty] = lyCa
 { const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (!f || f.key !== 'psychic' || (id !== 'lyraCrystalSmash' && id !== 'lyraShardSmash')) return mv;
   const crystal = id === 'lyraCrystalSmash', of = mv.onFrame, H = mv.kHits[0]; mv.lyAim = 0; mv.lySmash = crystal ? 'c' : 's'; mv.lySpin = !crystal; mv.hitbox = null; mv.noGuardLag = true;
   mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); const SU = lySu(f2, H); if (mf < SU - 1 && !crystal && mf > 3) f2.lySpin = globalT * 0.5; if (mf >= SU - 1) f2.lySpin = null;
-    if (mv.hitbox) { const dx = clamp((o2.x - f2.x) * f2.facing, 30, 460); mv.psyFist = [dx, o2.y + 75 - f2.y, crystal ? 1.5 : 1.05, crystal ? 0 : 1]; } else mv.psyFist = null;
-    if (mf === SU - 1) { game.shake = Math.max(game.shake, crystal ? 9 : 6); sfx('hitH'); puffCol(o2.x, o2.y + 40, crystal ? '255,200,250' : '170,220,255'); } };
+    if (mv.hitbox) { const dx = Math.max(30, (rlX(f2, o2, RL_TECH) - f2.x) * f2.facing); mv.psyFist = [dx, o2.y + 75 - f2.y, crystal ? 1.5 : 1.05, crystal ? 0 : 1]; } else mv.psyFist = null;
+    if (mf === SU - 1) { game.shake = Math.max(game.shake, crystal ? 9 : 6); sfx('hitH'); puffCol(rlX(f2, o2, RL_TECH), o2.y + 40, crystal ? '255,200,250' : '170,220,255'); } };
   mv.drawFX = (f2, o2) => lySmashFX(f2, o2, mv, H); return mv; }; }
 const c0 = mv => mv.lySmash === 'c';
 const lySu = (f, H) => (f && f.move && f.move.kHits && f.move.kHits[0] ? f.move.kHits[0].su : H.su); // (the running move's own hit row: the frame rules re-time it after this file built its copy)
-function lySmashFX(f, o, mv, H) { const SU = lySu(f, H), k = f.mf - (SU - 1); const FL = Math.max(6, Math.min(c0(mv) ? 10 : 26, SU - 1)); /* (the fall fits the real start-up: the hit lands as the shards arrive) */ if (k < -FL || k > 8) return; const tx = o.x, ty = GROUND - o.y - 8, c = mv.lySmash === 'c', fall = clamp((k + FL) / FL, 0, 1), e = fall * fall, fade = k > 2 ? Math.max(0, 1 - (k - 2) / 6) : 1;
+function lySmashFX(f, o, mv, H) { const SU = lySu(f, H), k = f.mf - (SU - 1); const FL = Math.max(6, Math.min(c0(mv) ? 10 : 26, SU - 1)); /* (the fall fits the real start-up: the hit lands as the shards arrive) */ if (k < -FL || k > 8) return; const tx = rlX(f, o, RL_TECH), ty = GROUND - o.y - 8, c = mv.lySmash === 'c', fall = clamp((k + FL) / FL, 0, 1), e = fall * fall, fade = k > 2 ? Math.max(0, 1 - (k - 2) / 6) : 1;
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   const shard = (x, y, w, h, a) => { const g = ctx.createLinearGradient(x, y - h, x, y + h * 0.4); g.addColorStop(0, `rgba(255,235,255,${a})`); g.addColorStop(1, `rgba(150,170,255,${a})`); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x, y + h * 0.4); ctx.lineTo(x + w, y - h * 0.3); ctx.lineTo(x + w * 0.4, y - h); ctx.lineTo(x - w * 0.4, y - h); ctx.lineTo(x - w, y - h * 0.3); ctx.closePath(); ctx.fill(); };
   if (c) { const y = ty - 300 * (1 - e); shard(tx, y, 34, 120, 0.9 * fade); ctx.strokeStyle = `rgba(255,220,255,${0.8 * fade})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(tx, y - 120); ctx.lineTo(tx, y - 360); ctx.stroke(); }
@@ -432,5 +433,5 @@ CHARS.psychic.chainRec = new Set(['y2', 'y3', 'y4', 'yl2']); CHARS.gunman.chainR
 // her juggle attacks (mv.jug) are the other way round: they hit only someone in the air, never one on the ground. And she has no jump attacks of her own — only her two air techniques.
 { const base = update; update = function (f, o, inp) { if (f && f.key === 'psychic' && isSpec(f) && f.state === 'jump' && inp && inp.btn && !inp.ff && !inp.bb && !inp.sup && !inp.grab) arguments[2] = inp = { ...inp, btn: null }; return base.apply(this, arguments); }; }
 { const base = applyHit; applyHit = function (a, d, h) { const mv = a && a.key === 'psychic' && isSpec(a) && a.state === 'attack' && a.move;
-  if (mv && mv.normal && !mv.air && d && !(h && h.grab) && !(typeof lyHome === 'function' && lyHome(a, d))) { const airborne = d.y > 25 || (d.state === 'knock' && d.y > 0); if (mv.jug ? !airborne : (airborne && (d.state === 'knock' || !mv.lyFix))) return null; } // (her ground normals U, J, I, K now also catch someone in the air who is not juggled — a jump attack, a dive: they are her anti-airs)
+  if (mv && mv.normal && !mv.air && d && !(h && h.grab) && !(typeof lyHome === 'function' && lyHome(a, d))) { const airborne = d.y > 25 || (d.state === 'knock' && d.y > 0); if (mv.jug ? !airborne : (airborne && (d.state === 'knock' || !mv.lyFix && !(FX_FIT && mv.label === 'Ground Burst')))) return null; } // (her ground normals U, J, I, K now also catch someone in the air who is not juggled — a jump attack, a dive: they are her anti-airs)
   return base.apply(this, arguments); }; }

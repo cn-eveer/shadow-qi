@@ -8,18 +8,21 @@ const DC_GAP = 140, DC_HOLD = 2, DC_PUSH = 9, DC_LAG = 14;
    holds its clock (it waits to reach a body that the other dash keeps in the way) while the other plays out in full; the held one then hit 40-55 frames
    after contact. DC_ONE: one held dash is enough when the opponent is also in a technique (not a normal, super, parry or grab). */
 let DC_ONE = true;
-const dcTech = m => !!m && !m.normal && !m.inString && !m.super && !m.parry && !m.grab && !m.kGrab;
+const dcTech = m => !!m && !(m.abOn && AB_ON) /* (an armor-break special is not stopped by a clash: js/armor-break.js) */ && !m.normal && !m.inString && !m.super && !m.parry && !m.deflect /* (1.8.4: the kappa's shell is a stance, not a dash: it answers the dash) */ && !m.grab && !m.kGrab;
 { const base = update; update = function (f, o, inp) {
   if (f && o) {
     const mv = f.state === 'attack' && f.move;
     if (mv && !mv.normal && !mv.super && !f.hitConnected && f.mf === f.dcPrevMf && f.mf >= 3) f.dcHeld = (f.dcHeld || 0) + 1; else f.dcHeld = 0;
     f.dcPrevMf = mv ? f.mf : -1;
     const ov = o.state === 'attack' && o.move;
-    if (mv && ov && f.dcHeld >= DC_HOLD && (o.dcHeld >= DC_HOLD || (DC_ONE && dcTech(ov) && dcTech(mv))) && !o.hitConnected && Math.abs(f.x - o.x) < DC_GAP && f.key !== o.key + '!') {
+    if (mv && ov && f.dcHeld >= DC_HOLD && (o.dcHeld >= DC_HOLD || (DC_ONE && dcTech(ov) && dcTech(mv))) && !o.hitConnected && Math.abs(f.x - o.x) < DC_GAP && f.key !== o.key + '!' && !(typeof gdLowPair === 'function' && gdLowPair(f, o))) {
+      if (typeof prClash === 'function' && PR_ON && f.y <= 12 && o.y <= 12) { prClash(f, o, 'dash'); f.dcHeld = o.dcHeld = 0; f.dcPrevMf = o.dcPrevMf = -1; } // (1.8.4: both bounce back, priority-rules.js)
+      else {
       const cx = (f.x + o.x) / 2, cy = GROUND - 90;
       for (const [a, b] of [[f, o], [o, f]]) { a.atkCD = Math.max(a.atkCD || 0, DC_LAG); a.recBuf = null; endMove(a); a.dcHeld = 0; a.dcPrevMf = -1; a.vx = (a.x <= b.x ? -1 : 1) * DC_PUSH; a.dcSlide = 8; }
       sparks(cx, cy, 'clash'); sparks(cx, cy, 'block'); sfx('block'); game.freeze = Math.max(game.freeze || 0, 4);
       popText(cx, cy - 40, L('CLASH', '相殺'), '255,235,170');
+      }
     }
     if (f.dcSlide > 0 && f.state !== 'attack') { f.dcSlide--; f.vx = (f.vx || 0) * 0.85; }
   }

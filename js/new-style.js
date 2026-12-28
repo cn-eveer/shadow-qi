@@ -65,7 +65,7 @@ function nsKaguraFX(f) {
   const A = nfAct(f); if (!A) return;
   const cols = NS_FIRE(f), dir = f.facing, gy = GROUND, d = A.d, pw = f.kAwake > 0 ? 1.25 : 1, l = A.l;
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  if (l === 'Fifth Form: Fire Pillar') { const g = nfBump(d, 4, A.act + 2, 12), x = f.x + dir * 50; // a pillar of fire stands where the cut rose
+  if (l === 'Fifth Form: Fire Pillar') { const g = nfBump(d, 2, A.act, 6), x = f.x + dir * KG_PILLAR_X; // a pillar of fire stands where the cut rose
     if (g > 0.02) { for (let i = -2; i <= 2; i++) nsTongue(x + i * 9, gy, 26 - Math.abs(i) * 4, (235 - Math.abs(i) * 46) * g * pw, cols, g, i + 3);
       ctx.strokeStyle = `rgba(${cols[1]},${0.6 * g})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(x, gy - 2, 34 * g, 7, 0, 0, Math.PI * 2); ctx.stroke(); } }
   else if (l === 'Fourth Form: Creeping Fire' && f.kX0 != null) { const g = nfBump(d, 14, A.act + 8, 14), a = Math.min(f.kX0, f.x + dir * 40), b = Math.max(f.kX0, f.x + dir * 40), N = Math.max(1, Math.floor((b - a) / 15)); // the floor burns where the slide passed
@@ -79,9 +79,9 @@ function nsKaguraFX(f) {
     for (let i = 0; i < 4; i++) { const k = (globalT * 0.09 + i * 0.25) % 1; ctx.fillStyle = `rgba(${cols[1]},${0.8 * g * (1 - k)})`; ctx.beginPath(); ctx.ellipse(x - dir * i * 15 - dir * k * 26, y - 20 - i * 13 + k * 30, 3, 6.5 - k * 3, 0, 0, Math.PI * 2); ctx.fill(); } }
   const LN = NS_LANTERN[f.move.id]; // the supers: every blow hangs a lantern round them; the last blow bursts them all into flower
   if (LN && A.n > 1) { const o = other(f), per = LN[0], total = per * (A.n - 1), last = l === LN[1], lit = last ? total : Math.min(total, (A.i + (d >= 0 ? 1 : 0)) * per), burst = last && d >= 0 ? clamp(d / 16, 0, 1) : 0;
-    const cx = o.x, cy = gy - o.y - 86, spin = globalT * 0.012;
-    if (!(last && burst >= 1)) for (let i = 0; i < lit; i++) { const an = -Math.PI / 2 + i * Math.PI * 2 / total + spin, rx = 104 + (last ? burst * 34 : 0), ry = 78 + (last ? burst * 26 : 0), bob = Math.sin(globalT * 0.11 + i) * 3; nsLantern(cx + Math.cos(an) * rx, cy + Math.sin(an) * ry + bob, cols, 1, burst); }
-    if (last && d >= 0 && d < 26) { const g = nfBump(d, 1, 8, 16); for (let i = -3; i <= 3; i++) nsTongue(cx + i * 13, gy, 30 - Math.abs(i) * 3, (300 - Math.abs(i) * 50) * g, cols, g, i + 4); } }
+    const R0 = fxRing(f, o), kr2 = R0 === o ? 1 : 0.6, cx = R0.x, cy = gy - R0.y - 86, spin = globalT * 0.012;
+    if (!(last && burst >= 1)) for (let i = 0; i < lit; i++) { const an = -Math.PI / 2 + i * Math.PI * 2 / total + spin, kr = kr2, rx = kr * (104 + (last ? burst * 34 : 0)), ry = kr * (78 + (last ? burst * 26 : 0)), bob = Math.sin(globalT * 0.11 + i) * 3; nsLantern(cx + Math.cos(an) * rx, cy + Math.sin(an) * ry + bob, cols, 1, burst); }
+    if (last && d >= 0 && d < 26) { const g = nfBump(d, 1, 8, 16); for (let i = -3; i <= 3; i++) nsTongue(cx + i * 13, gy, 30 - Math.abs(i) * 3, (300 - Math.abs(i) * 50) * (kr2 < 1 ? 0.5 : 1) * g, cols, g, i + 4); } }
   ctx.restore();
   // embers off the blade as it cuts; cinders rising from the mantle
   const S = KG_SW[l]; if (S && !S.sheath && d >= -3 && d <= 5 && globalT % 2 === 0 && !(game.lite || game.liteM)) parts.push({ type: 'aura', x: f.x + dir * vrnd(20, 78), y: gy - f.y - vrnd(40, 150), vx: dir * vrnd(-0.5, 2.2), vy: -vrnd(0.6, 2.4), life: 20, max: 20, r: vrnd(1.4, 2.8), col: Math.random() < 0.5 ? cols[1] : cols[0] });
@@ -121,6 +121,7 @@ if (typeof KG_SW !== 'undefined') KG_SW.Grab = { sheath: true };
    The blow's own box from its data stays as the height band — a high cut still passes over a crouching fighter, a low one still has to be guarded low — and the blade adds the reach.
    A blow always reaches a body it is touching. Supers, the grab and the tackle (the hilt, the scabbard) keep their own boxes. */
 const KG_BOX_BLADE = true; // (1.7.16, owner: the box follows the drawn blade wherever it goes; the height class is kept by hfClipAll and by the blade angles in KG_SW)
+const KG_PILLAR_X = 50, KG_PILLAR_W = 22, KG_PILLAR_H = 190; // (1.8.4: the pillar of the Fifth Form burns whoever stands in it; only the blade did)
 function kaguParts(a, mv) {
   if (!mv || !mv.hitbox || mv.super || mv.kGrab || mv.kTackle || mv.proj || typeof KG_SW === 'undefined') return null;
   const A = nfAct(a), S = A && KG_SW[A.l]; if (!S || S.sheath || S.hold != null) return null;
@@ -134,6 +135,7 @@ function kaguParts(a, mv) {
   if (S.th != null) blade(S.th, 1, 1); else { const n = Math.max(1, Math.ceil(Math.abs(S.a[1] - S.a[0]) / 12)); for (let i = 0; i <= n; i++) blade(S.a[0] + (S.a[1] - S.a[0]) * i / n, S.k == null ? 1 : S.k, i / n); }
   if (KG_BOX_BLADE && out.length > 2 && a.y <= 0) out.shift(); // (the page's rectangle goes once the blade itself is boxed: it stuck out where nothing is drawn)
   const far = out.reduce((m, b) => Math.max(m, d > 0 ? b.x1 - a.x : a.x - b.x0), 0), need = Math.max(typeof BODY_FIT !== 'undefined' ? BODY_FIT.floor : 82, typeof lbContact === 'function' ? lbContact(a) : 0);
+  if (A.l === 'Fifth Form: Fire Pillar' && a.y <= 0) out.push({ x0: a.x + d * KG_PILLAR_X - KG_PILLAR_W, x1: a.x + d * KG_PILLAR_X + KG_PILLAR_W, y0: 0, y1: KG_PILLAR_H });
   if (far < need) out.push(d > 0 ? { x0: a.x + far - 4, x1: a.x + need, y0: raw.y0, y1: raw.y1 } : { x0: a.x - need, x1: a.x - far + 4, y0: raw.y0, y1: raw.y1 }); // (touching distance)
   return out;
 }
@@ -247,7 +249,7 @@ Object.assign(AA_LABELS, { kagu: ['Rising Wind', 'Fifth Form: Fire Pillar'] });
     const r = base.apply(this, arguments);
     if (blk != null && !was && f[key] > 0 && f.state === 'jump' && o && o.state === 'blockstun') {
       const lock = Math.max(f[key], 1 - blk); f[key] = lock; o.stun = Math.max(1, (o.st || 0) + lock + blk + SPRING_FIX); }
-    if (hitAdv != null && !was && f[key] > 0 && f.state === 'jump' && o && o.state === 'hitstun' && o.y <= 0) { o.stun = Math.max(1, (o.st || 0) + f[key] + hitAdv + SPRING_FIX); o.advLock = null; } // (and a hit: the declared plus, counted from the end of her lock)
+    if (hitAdv != null && !was && f[key] > 0 && f.state === 'jump' && o && o.state === 'hitstun' && o.y <= 0) { o.stun = Math.max(1, (o.st || 0) + f[key] + hitAdv + SPRING_FIX + (o.ctrPlus || 0)); o.advLock = null; } // (and a hit: the declared plus, counted from the end of her lock)
     return r; }; }
 const SPRING_FIX = 1;
 // the training readout of a spring rush (Mei, Mirai): the move ends at the spring, so its 硬直 read 0F next to a −40 guard. The 硬直 shown is now what it really takes: from the end of the blow

@@ -167,7 +167,7 @@ const HEIGHTS = {
     'Crystal Shard': 'low', // → → + U
     'Levitate': 'low', // → → ↓ + J
     'Spirit Fist Burst': 'high', // → → ↓ + K
-    'Air Glyph Drop': 'high', // jump, J
+    'Air Glyph Drop': 'mid', /* (1.8.4: the circle opens at the feet: it meets a crouching body too) */ // jump, J
     'Psy Meteor': 'low', // jump, ↓ + K
     'Crystal Dive': 'low', // jump, ↓ + U
     'Trinity Burst': 'high', // K (in a juggle)
@@ -195,6 +195,7 @@ const HEIGHTS = {
     'Crouch Shield Jab': 'low', // ↓ + U
     'Judgement Thrust': 'low', // → → + I
     'Crouching Slash': 'low', // → → + J
+    'Floor Breaker': 'low', // ← ← + K
     'Crusader Leap': 'low', // → → + K
     'Rampart Charge': 'mid', // → → + U
     'Rampart Slam': 'mid', // → → + U

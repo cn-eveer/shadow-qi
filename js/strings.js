@@ -249,9 +249,9 @@ Object.assign(STRINGS.staff, {
     drawFX(f) { if (f.mf > 14) return; fxLighter(() => { ctx.strokeStyle = 'rgba(255,210,110,.75)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(f.x, GROUND - f.y - 80, 120, 40, 0, f.mf * 0.7, f.mf * 0.7 + 4.4); ctx.stroke(); }); } }),
 });
 const LY_STR_K = 340, LY_STR_I = 330; // fixed spots in front of her where the string finishers are drawn (K's and I's own spots); the hit zone below reaches from close in (so the string still connects after U) out to K's / I's farthest hit
-const lyStrSpot = (f, o, d) => o && (o.state === 'knock' || (typeof lyHome === 'function' && lyHome(f, o))) ? o.x : clamp(f.x + f.facing * d, WALL_L + 20, WALL_R - 20); // (only someone caught in a juggle is found)
+const lyStrSpot = (f, o, d) => o && (o.state === 'knock' || (typeof lyHome === 'function' && lyHome(f, o))) ? o.x : typeof lnSpot === 'function' && lnSpot(f, o) != null ? o.x : clamp(f.x + f.facing * d, WALL_L + 20, WALL_R - 20); // (only someone caught in a juggle is found)
 const lyStrY = o => o && (o.state === 'knock' || (o.y > 0 && typeof lyHome === 'function' && lyHome(other(o), o))) ? o.y : 0;
-const lyStrHit = (f, o, d, hw, cx) => { const g = (o.x - f.x) * f.facing; if (typeof lyHome === 'function' && lyHome(f, o)) return true; return o.state === 'knock' ? lyNear(f, o) : g >= 90 && g <= d + hw && o.y < 110; }; // (hw: how far past the spot it still reaches; from 90 px out)
+const lyStrHit = (f, o, d, hw, cx) => { const g = (o.x - f.x) * f.facing; if (typeof lyHome === 'function' && lyHome(f, o)) return true; return o.state === 'knock' ? lyNear(f, o) : typeof LN_ON !== 'undefined' && LN_ON ? Math.abs(o.x - cx) <= hw + 10 && o.y < 110 : g >= 90 && g <= d + hw && o.y < 110; }; // (hw: how far past the spot it still reaches; from 90 px out)
 Object.assign(STRINGS.psychic, {
   jRise: { kind: 'p', str: 1, label: 'Crystal Meteor', wind: 'psyRaise', pose: 'psyCast', jug: true, stay: true, startup: 19, active: 3, recovery: 17, dmg: 0, hitbox: null, relaunch: true, // a great magic circle opens high above them and a giant crystal meteor falls out of it
     onFrame: (f, o, mf) => { f.vx = 0; const S = f.move.startup; if (mf === 2) sfx('charge');
@@ -416,7 +416,7 @@ Object.assign(STRINGS.psychic, {
       const S = f.move.startup;
       if (mf === 4 || mf === 8 || mf === 12) sfx('orb');
       if (mf === 2) f.lyCx = lyStrSpot(f, o, LY_STR_K); // (1.7.14, owner: no homing — the constellation forms at K's fixed spot in front of her, not on them)
-      if (mf === S && lyStrHit(f, o, LY_STR_K, 60)) { columnHit(f, o, { dmg: 62, stun: 24, bstun: 14, push: 3, kd: true, kdVx: 10, kdVy: 8, hitstop: 12, gdrain: 16, label: 'Constellation Burst' }); triExplode(f.lyCx, GROUND - lyStrY(o) - 90); }
+      if (mf === S && lyStrHit(f, o, LY_STR_K, 60, f.lyCx)) { columnHit(f, o, { dmg: 62, stun: 24, bstun: 14, push: 3, kd: true, kdVx: 10, kdVy: 8, hitstop: 12, gdrain: 16, label: 'Constellation Burst' }); triExplode(f.lyCx, GROUND - lyStrY(o) - 90); }
     },
     drawFX(f, o) { const S = f.move.startup; if (!o || f.mf < 3 || f.mf > S + 10) return; const a = f.mf <= S ? 1 : 1 - (f.mf - S) / 10, cx = f.lyCx != null ? f.lyCx : o.x, cy = GROUND - lyStrY(o) - 90;
       const pts = [-Math.PI / 2, Math.PI / 6, Math.PI * 5 / 6].map((an, k) => ({ x: cx + Math.cos(an) * 62, y: cy + Math.sin(an) * 62, on: f.mf >= 4 + k * 4 }));
@@ -426,7 +426,7 @@ Object.assign(STRINGS.psychic, {
   yL: { kind: 'p', str: 1, label: 'Crystal Ascension', wind: 'lStaffSweep', pose: 'lStaffUp', startup: 12, active: 2, recovery: 20, hitbox: null, gdrain: 10, advBlock: -12,
     onFrame(f, o, mf) { // crystal spires grow out of the floor under them and lift them
       if (mf === 4) { f.cxs = lyStrSpot(f, o, LY_STR_I); sfx('charge'); } // (no homing: the spires rise at I's fixed spot)
-      if (mf === f.move.startup && lyStrHit(f, o, LY_STR_I, 50)) { columnHit(f, o, { dmg: 44, stun: 22, bstun: 12, push: 0.4, launch: true, launchVy: 14, hitstop: 11, gdrain: 10, label: 'Crystal Ascension' }); sfx('orb'); }
+      if (mf === f.move.startup && lyStrHit(f, o, LY_STR_I, 50, f.cxs)) { columnHit(f, o, { dmg: 44, stun: 22, bstun: 12, push: 0.4, launch: true, launchVy: 14, hitstop: 11, gdrain: 10, label: 'Crystal Ascension' }); sfx('orb'); }
       if (o.state === 'knock' && mf > f.move.startup) f.move.recovery = Math.min(f.move.recovery, 6); },
     drawFX(f) { if (f.mf < 4 || f.mf > f.move.startup + 16 || f.cxs == null) return; const S = f.move.startup, k = Math.min(1, (f.mf - 4) / (S - 4)), a = f.mf <= S + 8 ? 1 : 1 - (f.mf - S - 8) / 8;
       for (const [dx, h, w] of [[-26, 110, 14], [0, 170, 20], [24, 130, 15]]) { const x = f.cxs + dx, top = GROUND - h * k;
@@ -644,7 +644,7 @@ function projBox(p) {
   }
   if (p.type === 'beam') {
     const f = p.owner, ox = f.x + f.facing * 50 * f.ch.scale;
-    return f.facing > 0 ? { x0: ox, x1: W + 60, y0: 0, y1: 250 } : { x0: -60, x1: ox, y0: 0, y1: 250 }; // (the Great Qi Cannon fills the screen: it can't be jumped, only guarded)
+    return f.facing > 0 ? { x0: ox, x1: f.x + RL_SUPER - 20, y0: 0, y1: 250 } : { x0: f.x - RL_SUPER + 20, x1: ox, y0: 0, y1: 250 }; // (the Great Qi Cannon fills its lane, up to RL_SUPER: it can't be jumped, only guarded)
   }
   if (p.type === 'clone') { const t = other(p.owner), up = p.superHit && !p.fall && t && caughtIn(t) ? Math.max(0, t.y + 60 - p.h1) : 0; return { x0: p.x - p.w, x1: p.x + p.w, y0: p.h0 + (p.yOff || 0), y1: p.h1 + (p.yOff || 0) + up }; } // (in a combo, the super's clones leap up to catch someone already juggled)
   if (p.type === 'decoy' || p.type === 'guardShadow') return { x0: p.x - 25, x1: p.x + 25, y0: 0, y1: 135 };
@@ -657,8 +657,8 @@ function projBox(p) {
 // a parry in its active frames sends a travelling projectile straight back at whoever threw it (Lyra's magic still can't be parried)
 function parryReflect(tgt, p) {
   const mv = tgt.state === 'attack' && tgt.move;
-  if (!mv || !mv.parry || tgt.mf <= mv.startup || tgt.mf > mv.startup + mv.active || !p.owner || p.owner.key === 'psychic' || p.reflected) return false;
-  const dir = Math.sign(p.vx) || p.dir || 0; if (mv.frontOnly && dir !== -tgt.facing) return false;
+  if (!mv || !mv.parry || tgt.mf <= mv.startup || tgt.mf > mv.startup + mv.active || !p.owner || (p.owner.key === 'psychic' && (!(typeof PARRY_ALL !== 'undefined' && PARRY_ALL) || mv.projStun)) || p.reflected || ((typeof PARRY_ALL !== 'undefined' && PARRY_ALL) && (p.superHit || (p.h && p.h.superHit)))) return false;
+  const dir = Math.sign(p.vx) || p.dir || 0; if (mv.frontOnly && dir !== -tgt.facing && !(typeof PARRY_ALL !== 'undefined' && PARRY_ALL)) return false;
   p.owner = tgt; p.vx = -p.vx || tgt.facing * 8; p.vy = -(p.vy || 0) * 0.5; p.dir = -(p.dir || dir || 1); p.boomerang = 0; p.ft = 999; p.hold = false; p.reflected = true; p.n = 0; p.life = Math.max(p.life || 0, 40);
   if (p.h) p.h = { ...p.h, label: (p.h.label || '') + ' (reflected)' };
   sparks(p.x, GROUND - (p.y || 80), 'block'); sfx('block'); popText(tgt.x, GROUND - 170, 'PARRY!', '125,235,255'); popText(tgt.x, GROUND - 195, 'REFLECT!', '150,215,255');
@@ -706,7 +706,7 @@ function pjUpdate(p) {
   if (hu && !p.n && !p.passed && !overlap(hb, hu) && hb.x0 < hu.x1 && hb.x1 > hu.x0 && p.h) { p.passed = true; showHeight(tgt, Math.sign(p.vx) || p.dir, hb, { ...p.h, height: fixedHeight(p.owner, p.h, hb, tgt) }, true); } // (over or under them)
   if (tgt.state === 'attack' && tgt.move && tgt.move.reflectAll && tgt.mf > tgt.move.startup && tgt.mf <= tgt.move.startup + tgt.move.active && !p.reflected) { // the kappa's shell sends it straight back at them
     const fb = { x0: tgt.x - 70, x1: tgt.x + 70, y0: 0, y1: 170 };
-    if (overlap(hb, fb) && p.owner.key === 'gunman') { p.dead = true; sparks(p.x, GROUND - p.y, 'block'); sfx('block'); parryStun(tgt, p.owner); return; } // (Jesse's shot: he's left stunned)
+    if (overlap(hb, fb) && p.owner.key === 'gunman' && !(typeof PARRY_ALL !== 'undefined' && PARRY_ALL)) { p.dead = true; sparks(p.x, GROUND - p.y, 'block'); sfx('block'); parryStun(tgt, p.owner); return; } // (Jesse's shot: he's left stunned)
     if (overlap(hb, fb)) { const back = Math.sign(p.owner.x - tgt.x) || -tgt.facing; p.owner = tgt; p.vx = -p.vx || back * 8; p.vy = -p.vy * 0.5; p.dir = -p.dir; p.boomerang = 0; p.reflected = true; p.n = 0; p.life = Math.max(p.life, 40); if (p.h) p.h = { ...p.h, label: (p.h.label || '') + ' (reflected)' };
       popText(tgt.x, GROUND - 160, 'REFLECT!', '150,215,255'); sparks(p.x, GROUND - p.y, 'block'); sfx('block'); return; }
   }
@@ -771,13 +771,13 @@ function pjDraw(p) {
   ctx.restore();
 }
 // no shot travels further than this from where it was thrown (supers, and the shield that comes back, aside): it fades out
-const PROJ_RANGE = Math.round((WALL_R - WALL_L) / 2) /* (half the stage: no shot flies further, except at someone caught in a juggle) */, PROJ_FREE = new Set(['beam', 'aegis', 'staffBoom', 'decoy', 'guardShadow', 'trap']);
+const PROJ_RANGE = Math.round((WALL_R - WALL_L) / 2) /* (half the stage: no shot flies further; RL_JUG at someone caught in a juggle) */, PROJ_FREE = new Set(['beam', 'aegis', 'staffBoom', 'decoy', 'guardShadow', 'trap']);
 function updateProjs() {
   for (const p of projs) {
     FX_OWNER = p.owner; // (sparks from a projectile are its owner's)
     if (p.dead) continue;
     p.t = (p.t || 0) + 1;
-    if (p.vx && !p.sup && !p.boomerang && p.x0 != null && !PROJ_FREE.has(p.type) && Math.abs(p.x - p.x0) > PROJ_RANGE && !(other(p.owner) && other(p.owner).state === 'knock' && other(p.owner).juggle)) {
+    if (p.vx && !p.sup && !p.boomerang && p.x0 != null && !PROJ_FREE.has(p.type) && Math.abs(p.x - p.x0) > (other(p.owner) && other(p.owner).state === 'knock' && other(p.owner).juggle ? RL_JUG : PROJ_RANGE)) {
       p.dead = true; for (let i = 0; i < 5; i++) parts.push({ type: 'aura', x: p.x, y: GROUND - p.y, vx: rnd(-1, 1), vy: rnd(-1, 1), life: 12, max: 12, r: 3, col: '220,220,235' }); continue; }
     if (PJ.has(p.type)) { pjUpdate(p); continue; }
     if (p.type === 'beam') {
@@ -837,7 +837,7 @@ function updateProjs() {
     if (p.type === 'crush') { // Crushing Fist: hangs above, then slams down
       p.life--;
       if (p.t > p.hold && !p.juggle) { p.vy = Math.max(p.vy - 3, -20); p.y += p.vy; } // on the ground: the giant fist drops straight down, as it always did
-      if (p.t > p.hold && p.juggle) { p.vy = Math.max(p.vy - 3.5, -24); p.y += p.vy; p.tx = tgt0(p).x; p.vx = (p.tx - p.x) * 0.3; p.x += p.vx; // in a combo: a meteor streaking in at an angle, homing on them
+      if (p.t > p.hold && p.juggle) { p.vy = Math.max(p.vy - 3.5, -24); p.y += p.vy; p.tx = rlX(p.owner, tgt0(p), RL_SUPER); p.vx = (p.tx - p.x) * 0.3; p.x += p.vx; // in a combo: a meteor streaking in at an angle, homing on them
         p.trail.push([p.x, p.y]); if (p.trail.length > 8) p.trail.shift();
         if (p.t % 2 === 0) parts.push({ type: 'spark', x: p.x, y: GROUND - p.y, vx: -p.vx * 0.3 + rnd(-1, 1), vy: rnd(-1, 2), life: 12, max: 12, col: R() < 0.5 ? '255,170,90' : '255,200,245' }); }
       if (p.y <= 20) { p.dead = true; dustAt(p.x, true); cracks(p.x); game.shake = Math.max(game.shake, 5); sfx('land'); continue; }
@@ -858,8 +858,8 @@ function updateProjs() {
       p.life--;
       if (p.life <= 0) { p.dead = true; continue; }
       if (p.t >= p.erupt && !p.done) {
-        const tgt = other(p.owner), hu = hurtbox(tgt, true), hb = p.hw ? { x0: p.x - p.hw, x1: p.x + p.hw, y0: 0, y1: 330 } : { x0: p.x - 42 * LY_BOX, x1: p.x + 42 * LY_BOX, y0: 0, y1: 330 }; // (Lyra's hit boxes are LY_BOX of what is drawn)
-        if (hu && overlap(hb, hu) && (p.home || !jumpedOver(tgt))) { // (power-up homing: the column follows a jumper up; jump clear of the ring and the column misses)
+        const tgt = other(p.owner), hu = hurtbox(tgt, true), hb = p.hw ? { x0: p.x - p.hw, x1: p.x + p.hw, y0: 0, y1: FX_FIT && !p.home ? LY_LIFT_H : 330 } : { x0: p.x - 42 * LY_BOX, x1: p.x + 42 * LY_BOX, y0: 0, y1: 330 }; // (Lyra's hit boxes are LY_BOX of what is drawn)
+        if (hu && overlap(hb, hu) && (p.home || FX_FIT && p.hw || !jumpedOver(tgt))) { // (power-up homing: the column follows a jumper up; jump clear of the ring and the column misses)
           p.done = true;
           const h = p.juggle ? { dmg: 30, stun: 18, bstun: 10, push: 0.4, jugVy: 10.5, fixedLift: true, type: 'mid', chip: true, hitstop: 8, proj: true, str: 1, gdrain: 6, juggle: true, label: 'Levitate' }
             : { dmg: 46, stun: 20, bstun: 12, push: 1, type: 'mid', chip: true, hitstop: 9, proj: true, str: 1, gdrain: 10, label: 'Psychic Lift', launch: true, launchVy: 13 }; // (1.7.19, owner: it launches, so she can juggle; it was a plain hit)
@@ -951,14 +951,14 @@ function updateProjs() {
     if (tgt.state === 'attack' && tgt.move && tgt.move.destroysProj && tgt.mf > tgt.move.startup && tgt.mf <= tgt.move.startup + tgt.move.active && p.type !== 'beam' && p.type !== 'flame' && p.type !== 'pillar') {
       const fb = tgt.move.reflectAll ? { x0: tgt.x - 90, x1: tgt.x + 90, y0: 0, y1: 150 } : { x0: tgt.x + (tgt.facing > 0 ? 0 : -140), x1: tgt.x + (tgt.facing > 0 ? 140 : 0), y0: 20, y1: 190 }; // (the kappa's shell: all round him)
       if (overlap(projBox(p), fb)) {
-        if (tgt.move.reflectAll && (p.owner.key === 'psychic' || p.owner.key === 'gunman')) { p.dead = true; sparks(p.x, GROUND - p.y, 'block'); sfx('block'); parryStun(tgt, p.owner); continue; } // (Lyra's magic, Jesse's shots: stunned)
+        if (tgt.move.reflectAll && !(typeof PARRY_ALL !== 'undefined' && PARRY_ALL) && (p.owner.key === 'psychic' || p.owner.key === 'gunman')) { p.dead = true; sparks(p.x, GROUND - p.y, 'block'); sfx('block'); parryStun(tgt, p.owner); continue; } // (Lyra's magic, Jesse's shots: stunned)
         if (tgt.move.reflectAll && p.type !== 'clone' && p.type !== 'decoy' && p.type !== 'guardShadow' && p.type !== 'staffBoom' && p.type !== 'aegis' && p.type !== 'trap') { const back = Math.sign(p.owner.x - tgt.x) || -tgt.facing; p.owner = tgt; p.reflected = true; p.vx = -p.vx || back * 8; p.vy = -p.vy * 0.5; p.dir = -p.dir; p.boomerang = 0; popText(tgt.x, GROUND - 180, 'REFLECT!', '150,215,255'); sfx('block'); continue; } // the kappa's shell sends it straight back
         p.dead = true; sparks(p.x, GROUND - p.y, 'clash'); sfx('block'); continue; } // the spinning staff swats it away
     }
     if (hu && typeof kpPass === 'function' && kpPass(p, tgt)) continue; // (Kappa: a head-height shot flies over him)
     if (hu) {
       const hb = projBox(p);
-      if (overlap(hb, hu) && ['qi', 'homing', 'shuriken', 'orb'].includes(p.type) && parryReflect(tgt, p)) continue; // (Earth Stomp's wave isn't sent back: parried, it stops)
+      if (overlap(hb, hu) && (['qi', 'homing', 'shuriken', 'orb'].includes(p.type) || (p.type === 'pfist' && (typeof PARRY_ALL !== 'undefined' && PARRY_ALL))) && parryReflect(tgt, p)) continue; // (Earth Stomp's wave isn't sent back: parried, it stops)
       if (overlap(hb, hu)) {
         const pr = applyHit(p.owner, tgt, { dmg: p.dmg, stun: p.stun, bstun: p.bstun, push: p.push, kd: !!p.kd, type: 'mid', chip: !!p.chip, hitstop: p.hitstop, height: p.height,
           proj: true, str: p.kd ? 2 : 1, superHit: !!p.superHit, gMul: p.gMul, low: !!p.lowHit, overhead: !!p.overhead, kdVx: p.kdVx, kdVy: p.kdVy, jugVy: p.jugVy, fixedLift: !!p.fixedLift, launch: !!p.launch, launchVy: p.launchVy, bounce: !!p.bounce, stunT: p.stunT, stunKind: p.stunKind, gdrain: p.type === 'shuriken' || p.type === 'homing' ? 5 : p.juggle ? 4 : 8,
@@ -976,7 +976,7 @@ function updateProjs() {
   }
   for (let i = 0; i < projs.length; i++) for (let j = i + 1; j < projs.length; j++) {
     const a = projs[i], b = projs[j];
-    if (a.dead || b.dead || a.owner === b.owner || a.hold || b.hold || NO_CLASH.has(a.type) || NO_CLASH.has(b.type)) continue;
+    if (a.dead || b.dead || a.owner === b.owner || a.hold || b.hold || NO_CLASH.has(a.type) || NO_CLASH.has(b.type) || (a.type === b.type && (a.paSet || b.paSet || (a.reflected !== b.reflected && typeof PARRY_ALL !== 'undefined' && PARRY_ALL)))) continue; // (a shot sent back flies on through the rest of its own volley)
     const ba = projBox(a), bb = projBox(b);
     if (!overlap(ba, bb)) continue;
     const ga = a.type === 'guardShadow' ? a : b.type === 'guardShadow' ? b : null;

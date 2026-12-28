@@ -32,7 +32,7 @@ function mrLeft(a) { // frames until she can act again
   if (f && f.key === 'mirai') {
     f.mrLandN = f.state === 'land' ? (f.mrLandN || 0) + 1 : 0;
     const m = o && o.mrAirAdv;
-    if (m && m.src === f) { if (o.state === m.st && f.state !== 'stand' && f.state !== 'walk') o.stun = (o.st || 0) + Math.max(1, mrLeft(f) + m.adv); else o.mrAirAdv = null; } }
+    if (m && m.src === f) { if (o.state === m.st && f.state !== 'stand' && f.state !== 'walk') o.stun = (o.st || 0) + Math.max(1, mrLeft(f) + m.adv + (m.st === 'hitstun' ? o.ctrPlus || 0 : 0)); else o.mrAirAdv = null; } }
   return r; }; }
 
 /* Mirai → → + K Jet Charge (1.7.16, owner: a ground dash charge like the air → → + U that carries them up; she ends in the air, heavy minus on guard, armor):

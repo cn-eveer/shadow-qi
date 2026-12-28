@@ -39,6 +39,7 @@ Object.assign(POSES, {
   alRampW: P(30, -30, 164, 70, 90, 48, 4, -44, -30), alRamp: P(34, -34, 166, 100, 100, 56, 6, -46, -34), // → → + U: low behind the shield, the sword high behind
   alJudgeW: P(2, 30, 70, 56, 84, 30, 6, -30, -12), alJudge: P(28, 96, 98, 52, 80, 70, 8, -56, -80), // → → + I: a lunging thrust
   alSlashW: P(34, 120, 130, 56, 80, 70, 0, -34, -60), alSlash: P(46, 80, 38, 56, 70, 88, -14, 20, -90), // → → + J: a crouched run, the blade low
+  alFloorW: P(-14, -34, 166, 128, 176, 96, 6, -20, -46), alFloor: P(40, -40, 160, 44, 10, 94, -8, 6, -92), // ← ← + K: the shield hauled up, one knee lifted / kneeling, its edge in the floor
   alLeapW: P(-6, 172, 180, 56, 86, 40, 14, -26, -50), alLeap: P(30, 72, 30, 52, 68, 66, 10, -50, -50), // → → + K: the leap's gather / the crash down sword first
   alWaveW: P(-12, 170, 120, 60, 86, ...AL_ST), alWave: P(30, 80, 78, 56, 76, 64, 8, -50, -60), // ← → + U: the sword swept across, light flying off it
   alThrowW: P(8, 40, 80, 150, 160, ...AL_ST), alThrow: P(26, 40, 70, 96, 100, 60, 6, -46, -34), // ← → + I: the shield flung out
@@ -58,7 +59,7 @@ Object.assign(POSES, {
 Object.assign(CHARS.paladin, { dmgMul: 1, pDmg: 1, kDmg: 1, jugDmg: 1, jugHitMul: 1, reachMul: 1, slowTech: 0, normalPre: 0, stringDelay: 0, pushMul: 1, frameMod: null, recPlus: 0, techSpeed: {}, techDelay: {}, meterMax: 300, noJugSp: true, antiAir: 0, reachAdd: 0, sturdy: false });
 Object.assign(CHARS.paladin, { chipFn: specChip, dmgFn: specDmg });
 SPEC.paladin = { key: 'paladin', cfg: {}, KN: {}, KA: {}, HT: {}, sup: { 2: 'alOath', 3: 'alSanctuary' }, airTech: { ffhp: 'alSmite', bbhk: 'alShieldDrop' }, ids: new Set(), trie: {}, tackle: 'alTackle' };
-CHARS.paladin.sp = { fP: 'alRampart', fPH: 'alJudge', fK: 'alCrouchSlash', fKH: 'alLeap', bP: 'plParryRise', bPH: 'plParryStun', bK: 'plAegis', bKH: 'plPray' };
+CHARS.paladin.sp = { fP: 'alRampart', fPH: 'alJudge', fK: 'alCrouchSlash', fKH: 'alLeap', bP: 'plParryRise', bPH: 'plParryStun', bK: 'plAegis', bKH: 'alFloor' }; // (1.8.4, owner: the low parry on ← ← + K became a low attack)
 CHARS.paladin.spBF = { lp: 'alLightWave', hp: 'alShieldThrow' };
 SPEC_CFG.paladin = { idle: 'idleP', crouch: 'crouchP', aura: '190,225,255', power: ['OATH OF LIGHT', '光の誓い'] };
 SPEC_POWER.paladin = { t: 600 }; SPEC_POWER_POSE.paladin = 'alPower';
@@ -187,6 +188,7 @@ const ALQ = { // (the shots and the parries are listed too, for the move list an
   alJudge: { l: 'Judgement Thrust', h: 'mid', su: 20, ac: 5, rc: 22, g: -14, ht: 'hit:launch', a: [30, 190, 80, 140], dm: 85, tr: 200, go: 'dash', goPose: 'alJudgeW', wind: 'alJudgeW', pose: 'alJudge', ext: 60, wr: 0 },
   alCrouchSlash: { l: 'Crouching Slash', h: 'low', su: 24, ac: 8, rc: 22, g: -13, ht: 'hit:bounce', a: [20, 150, 0, 60], dm: 81, tr: 260, go: 'dash', goPose: 'alSlashW', wind: 'alSlashW', pose: 'alSlash' },
   alLeap: { l: 'Crusader Leap', h: 'mid', su: 30, ac: 5, rc: 24, g: -15, ht: 'hit:bounce', a: [-30, 140, 0, 120], dm: 85, tr: 320, go: 'leap', goPose: 'alLeapW', wind: 'alLeapW', pose: 'alLeap' },
+  alFloor: { l: 'Floor Breaker', h: 'low', su: 20, ac: 8, rc: 18, g: -14, ht: 'hit:launch', a: [10, 190, 0, 44], dm: 70, tr: 0, go: 'none', wind: 'alFloorW', pose: 'alFloor', wr: 0 }, // ← ← + K: down on one knee, the shield's edge driven into the floor; a crack of light runs along it
 };
 { const hit = (l, h, su, ac, rc, g, ht, a, dm, o) => ({ l, h, su, ac, rc, g, ht, a, dm, ...(o || {}) });
   for (const [id, e] of Object.entries(ALQ)) { const d = specSeqDef({ nm: e.l, hits: [hit(e.l, e.h, e.su, e.ac, e.rc, e.g, e.ht, e.a, e.dm, { tr: e.tr, cx: e.ht === 'hit:kd' ? null : 'super' })] }, { go: e.go, goPose: e.goPose, winds: [e.wind], poses: [e.pose] }, { owner: 'paladin' });
@@ -290,6 +292,12 @@ function alShotMove(id) { const e = ALT_SHOT[id], wave = id === 'alLightWave';
   return mv; }; }
 
 // ---------- the sequences' own look: the dash, the leap, the supers ----------
+const AL_CRACK = [[44, 4], [66, 15], [84, 6], [108, 24], [128, 9], [150, 20], [168, 5], [190, 12]]; // (px in front of him, spike height: ends where the blow ends)
+function alCrack(f, s0) { const t = f.mf - s0, n = f.move.active || 8; if (t < 0 || t > n + 12) return; const L = 190, a = t <= n ? 1 : 1 - (t - n) / 12, d = f.facing; // (picture = box: full length on the first live frame, gone after the active frames)
+  ctx.save(); ctx.translate(f.x, GROUND); ctx.scale(d, 1); ctx.globalAlpha = Math.max(0, a); ctx.lineJoin = 'miter';
+  const line = (w, c) => { ctx.lineWidth = w; ctx.strokeStyle = c; ctx.beginPath(); ctx.moveTo(40, 0); AL_CRACK.forEach(([x], i) => { if (x <= L) ctx.lineTo(x, i % 2 ? 5 : -4); }); ctx.stroke(); }; line(8, 'rgba(120,170,255,.55)'); line(3, '#fff');
+  if (t <= n) for (const [x, h] of AL_CRACK) if (x <= L) { const H = h * 1.7 * (1 - 0.35 * t / n); ctx.fillStyle = 'rgba(190,225,255,.75)'; ctx.beginPath(); ctx.moveTo(x - 9, 2); ctx.lineTo(x + 4, -H); ctx.lineTo(x + 9, 2); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(x - 3, 2); ctx.lineTo(x + 3, -H * 0.7); ctx.lineTo(x + 4, 2); ctx.closePath(); ctx.fill(); } // (slabs of light standing up out of the crack)
+  ctx.restore(); }
 const alDome = f => { const mv = f.move, last = mv.startup + mv.active, k = Math.min(1, Math.max(0, (f.mf - 10) / 14)), R = 215 * k, fade = f.mf > last ? Math.max(0, 1 - (f.mf - last) / 8) : 1, y = GROUND;
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(f.x, y, R * 0.2, f.x, y, Math.max(1, R)); g.addColorStop(0, `rgba(170,215,255,${0.08 * fade})`); g.addColorStop(0.85, `rgba(170,215,255,${0.22 * fade})`); g.addColorStop(1, 'rgba(170,215,255,0)');
   ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(f.x, y, R, R * 0.92, 0, Math.PI, 2 * Math.PI); ctx.fill();
@@ -305,15 +313,17 @@ const alDome = f => { const mv = f.move, last = mv.startup + mv.active, k = Math
   if (id === 'alRampart') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); trail(f2, 3); if (mf === S0 - 1) { alHoly(f2.x + f2.facing * 80, GROUND - 100, '255,200,150'); sfx('hitH'); game.shake = Math.max(game.shake, 5); } };
   if (id === 'alJudge') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); trail(f2, 4); if (mf === S0 - 1) { sfx('slash'); parts.push({ type: 'slashx', x: f2.x + f2.facing * 170, y: GROUND - 110, r: 34, life: 10, max: 10, col: '190,225,255', rot: Math.PI / 4 }); parts.push({ type: 'lbeam', x: f2.x + f2.facing * 120, w: 22, life: 10, max: 10 }); } };
   if (id === 'alCrouchSlash') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); trail(f2, 3); if (mf === S0 - 1) { sfx('slash'); parts.push({ type: 'slashx', x: f2.x + f2.facing * 110, y: GROUND - 26, r: 44, life: 12, max: 12, col: '190,225,255', rot: Math.PI / 4 }); dustAt(f2.x + f2.facing * 60, true); } };
+  if (id === 'alFloor') { mv.speedFx = false; mv.noSmear = true; mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); f2.vx = 0; if (mf === 3) sfx('charge'); if (mf === S0 - 1) { sfx('hitH'); dustAt(f2.x + f2.facing * 44, true); game.shake = Math.max(game.shake, 7); } };
+    mv.drawFX = f2 => alCrack(f2, S0 - 1); }
   if (id === 'alLeap') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === 3) { sfx('rise'); dustAt(f2.x, true); }
     if (mf === S0 - 1) { for (const dx of [-90, -40, 40, 90]) parts.push({ type: 'ring', x: f2.x + dx, y: GROUND - 10, r: 6, vr: 6, life: 14, max: 14, col: '190,225,255' }); parts.push({ type: 'lbeam', x: f2.x + f2.facing * 30, w: 30, life: 10, max: 10 }); dustAt(f2.x, true); game.shake = Math.max(game.shake, 9); sfx('hitH'); } };
-  if (id === 'alSmite' || id === 'alShieldDrop') { mv.wrist = id === 'alSmite' ? 0 : 0.25; mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === S0 - 1) { game.shake = Math.max(game.shake, 6); sfx('hitH'); parts.push({ type: 'lbeam', x: o2.x, w: 24, life: 12, max: 12 }); alHoly(o2.x, GROUND - o2.y - 30); } }; }
+  if (id === 'alSmite' || id === 'alShieldDrop') { mv.wrist = id === 'alSmite' ? 0 : 0.25; mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === S0 - 1) { game.shake = Math.max(game.shake, 6); sfx('hitH'); const q = fxOn(f2, o2); parts.push({ type: 'lbeam', x: q.x, w: 24, life: 12, max: 12 }); alHoly(q.x, GROUND - q.y - 30); } }; }
   if (id === 'alTackle') { // the shield charge: low behind the shield, afterimages down the charge (the shared look does the rest)
     mv.wrist = 0; mv.poseFn = (f2, mf) => { if (mf < S0 - 7) return mf <= 5 ? lerpPose(f2.prevPose || POSES.alTkSet, POSES.alTkSet, ease(mf / 5)) : lerpPose(POSES.alTkSet, POSES.alTk, ease(clamp((mf - 5) / Math.max(1, S0 - 12), 0, 1))); return pf(f2, mf); }; }
   if (id === 'alOath') { mv.wrist = 0.25; mv.staffExt = 0;
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); let k = -1; for (let i = 0; i < H.length; i++) if (mf === H[i].su - 1) k = i;
       if (mf < 12 && mf % 3 === 0) parts.push({ type: 'aura', x: f2.x + rnd(-24, 24), y: GROUND - rnd(20, 160), vx: 0, vy: -1.5, life: 14, max: 14, r: 3, col: '255,240,190' });
-      if (k >= 0) { const last = k === H.length - 1, x = o2.x, y = GROUND - o2.y - 80; parts.push({ type: 'slashx', x, y, r: last ? 56 : 34, life: 12, max: 12, col: '190,225,255', rot: last ? 0 : (k % 2 ? -1 : 1) * Math.PI / 4 }); if (last) parts.push({ type: 'slashx', x, y, r: 56, life: 14, max: 14, col: '190,225,255', rot: Math.PI / 2 }); sfx(last ? 'hitH' : 'slash'); game.shake = Math.max(game.shake, last ? 8 : 2); } }; }
+      if (k >= 0) { const q = fxOn(f2, o2), last = k === H.length - 1, x = q.x, y = GROUND - q.y - 80; parts.push({ type: 'slashx', x, y, r: last ? 56 : 34, life: 12, max: 12, col: '190,225,255', rot: last ? 0 : (k % 2 ? -1 : 1) * Math.PI / 4 }); if (last) parts.push({ type: 'slashx', x, y, r: 56, life: 14, max: 14, col: '190,225,255', rot: Math.PI / 2 }); sfx(last ? 'hitH' : 'slash'); game.shake = Math.max(game.shake, last ? 8 : 2); } }; }
   if (id === 'alSanctuary') { Object.assign(mv, { wings: true, bpush: 0.4, guardPush: 0.4, push: 0.05 }); mv.poseFn = (f2, mf) => mf <= 14 ? lerpPose(f2.prevPose || POSES.alSancW, POSES.alSancW, ease(clamp(mf / 5, 0, 1))) : mf <= S0 - 1 ? lerpPose(POSES.alSancW, POSES.alSanc, ease(clamp((mf - 14) / Math.max(1, S0 - 15), 0, 1))) : POSES.alSanc;
     mv.drawFX = (f2) => { if (f2.mf > 10) alDome(f2); };
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); f2.vx = 0; if (mf === 3) sfx('charge');
@@ -378,8 +388,8 @@ const ALDRIC_COMBOS = [
   { name: '14. Shield Throw', cpu: { min: 150, max: 420 }, tail: 'shield jab, shield bash', ax: 420, bx: 500,
     note: '← → + I: the shield is flung out spinning. Follow in with U, U.',
     steps: [S('← → + I', 'start', { btn: 'hp', bf: true }), S('U', 'link', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' })] },
-  { name: '15. Rising Parry', cpu: { parry: true }, tail: 'rising strike, blade lift, sword lift, Cross of Judgement', ax: 400, bx: 500, dummy: { at: 5, inp: { btn: 'lk' } },
-    note: '← ← + K: crouch and parry their low kick from the 8th frame, then strike up under them: it launches. U, U, K.',
+  { name: '15. Floor Breaker', cpu: { min: 0, max: 150 }, tail: 'floor breaker, blade lift, sword lift, Cross of Judgement', ax: 400, bx: 500,
+    note: '← ← + K: down on one knee, the shield into the floor: a low that launches. U, U, K.',
     steps: [S('← ← + K', 'start', { btn: 'hk', bb: true }), S('U', 'air', { btn: 'lp' }), S('U', 'chain', { btn: 'lp' }), S('K', 'chain', { btn: 'hk' })] },
   { name: '16. Riposte Parry', cpu: { parry: true }, tail: 'riposte', ax: 400, bx: 500, dummy: { at: 0, inp: { btn: 'hp' } },
     note: '← ← + I: parry from the 5th frame and answer with a riposte that hurts and knocks them away.',
@@ -419,12 +429,12 @@ ALDRIC_DEMOS.length = 0; ALDRIC_DEMOS.push(...ALDRIC_COMBOS);
 DEMOS.paladin = ALDRIC_DEMOS; COMBO_SET.paladin = ALDRIC_DEMOS.filter(d => d.vs !== 'self'); PUNISH_SET.paladin = [];
 
 // ---------- the CPU's Aldric: a knight who answers first and closes in behind his shield ----------
-// parries when a blow is starting (Rising Parry for a low, Bulwark Parry or Riposte for the rest), the Aegis against a barrage or a rush, the Light Wave and the Shield Throw
+// parries when a blow is starting (Bulwark Parry or Riposte), the Aegis against a barrage or a rush, the Light Wave and the Shield Throw
 // from range, the Rampart Charge, the Judgement Thrust, the Crouching Slash or the Crusader Leap to close in, and a jump now and then for the air techniques
 // (the rest — strings by frame advantage, cancels, the power-up, the tackle, the grab and the supers — is the shared plan for Kuro, Tetsu, Mei and Lyra)
 function aldricCpu(f, o, dist, r) {
   const idle = !['attack', 'hitstun', 'knock', 'blockstun', 'down', 'getup'].includes(o.state), proj = projs.some(q => q.owner === o && !q.dead), threat = o.state === 'attack' && o.move && o.y <= 0;
-  if (threat && dist < 150 && o.move.startup >= 10 && o.mf <= Math.max(2, o.move.startup - 6) && r < 0.3 && f.guard >= AL_PARRY_COST + 5 && !(f.guardOutT > 0)) return isLowAtk(o) ? { btn: 'hk', bb: true } : { btn: r < 0.14 ? 'hp' : 'lp', bb: true }; // (a blow is starting: parry it)
+  if (threat && dist < 150 && o.move.startup >= 10 && o.mf <= Math.max(2, o.move.startup - 6) && r < 0.3 && f.guard >= AL_PARRY_COST + 5 && !(f.guardOutT > 0)) return { btn: r < 0.14 ? 'hp' : 'lp', bb: true }; // (a blow is starting: parry it)
   if (!(f.aegisT > 0) && f.guard >= 75 && (proj || (threat && dist < 260)) && r < 0.2) return { btn: 'lk', bb: true }; // (the Aegis against a barrage or a rush)
   if (idle && o.y <= 0 && dist > 230 && dist < 520 && r < 0.3) return r < 0.14 ? { btn: 'lp', bf: true } : r < 0.22 ? { btn: 'hp', bf: true } : { btn: 'lp', ff: true }; // (the wave, the shield, the charge from range)
   if (idle && dist > 150 && dist < 420 && r < 0.5) return r < 0.14 ? { btn: 'lp', ff: true } : r < 0.28 ? { btn: 'hp', ff: true } : r < 0.38 ? { btn: 'lk', ff: true } : { btn: 'hk', ff: true }; // (closing in: the charge, the thrust, the slash, the leap)
@@ -446,7 +456,7 @@ Object.assign(JA_DEMO, {
   '12. Heavy Thrust into Crusader Leap': { n: '12. 大突きから聖戦の跳躍', tail: '跳躍でバウンド、剣上げ、剣上げ、裁きの十字', note: 'K：踏み込みの突き。キャンセルして→→+K：跳躍でバウンドさせる。U、U、K。' },
   '13. Light Wave': { n: '13. 光波', tail: '盾突き、盾殴り', note: '←→+U：光の三日月が画面を飛ぶ。当たるとこちらが有利：U、Uで追撃。' },
   '14. Shield Throw': { n: '14. 盾投げ', tail: '盾突き、盾殴り', note: '←→+I：盾を回転させて投げる。そのままU、Uで追撃。' },
-  '15. Rising Parry': { n: '15. 突き上げ受け流し', tail: '突き上げ、剣上げ、剣上げ、裁きの十字', note: '←←+K：しゃがんで8フレ目から相手の下段蹴りを受け流し、下から突き上げて浮かせる。U、U、K。' },
+  '15. Floor Breaker': { n: '15. 床割り盾', tail: '床割り盾、剣上げ、剣上げ、裁きの十字', note: '←←+K：片膝をついて盾を床へ突き立てる下段技で打ち上げる。U、U、K。' },
   '16. Riposte Parry': { n: '16. リポスト受け流し', tail: 'リポスト', note: '←←+I：5フレ目から受け流し、リポストでダメージを与えて吹き飛ばす。' },
   '17. Bulwark Parry': { n: '17. 盾受け流し', tail: '盾の押し返し、裁きの十字', note: '←←+U：5フレ目から正面の攻撃を盾で受け、ダメージなしで突き放す。先に動けるので、ダッシュで追ってLv2超必殺技。' },
   '18. Aegis': { n: '18. イージス', tail: '裁きの十字', note: '←←+J：短い詠唱（ここを攻撃されるとカウンター）のあと、光の球が4秒間あらゆる方向からの攻撃を止め、その中で自由に動き攻撃できる。ガードゲージの4割を使い、攻撃を受けるたびに削られる。' },

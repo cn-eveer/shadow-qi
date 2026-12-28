@@ -7,14 +7,24 @@
    (3) Miles: every attack starts in about half the frames (barrage steps too).
    OT_ON = false to measure without it. */
 let OT_ON = true;
-const otTetsu = d => d.key === 'brawler' && (d.cancelArmorT > 0 || (d.state === 'attack' && d.move && !d.move.super && !d.move.parry && (d.move.kTackle || hasArmor(d))));
+// 1.8.4 (owner: Jesse always lost to it, and powered up it was too strong): the invincibility covers only the START-UP of his armoured techniques (and the cover after a
+//       ↓ cancel), and never against a SHOT; after that, against shots, in the Guard Dash and in the attacks that are only armoured because he is powered up, it is armor again
+//       (js/hits.js: one hit is soaked, the second stops him).
+const otArm = d => { const k = d.kAwake; d.kAwake = 0; try { return hasArmor(d); } finally { d.kAwake = k; } };
+const otTetsu = (d, h) => d.key === 'brawler' && !h.proj && (d.cancelArmorT > 0 || (d.state === 'attack' && d.move && !d.move.super && !d.move.parry && !d.move.kTackle && d.mf <= d.move.startup && otArm(d)));
 const otMirai = d => d.key === 'mirai' && isSpec(d) && d.y > 0 && d.state === 'attack' && d.move && !d.move.super && !d.move.parry && d.move.id !== 'mrUpper';
+// 1.8.4 (owner: Mirai must lose to armored attacks): her air attacks are not invincible against the blow of an ARMORED attack (a technique with armor at any frame, the Guard Dash, a
+//       powered-up Tetsu), and one air attack of hers uses up only one hit of armor, however many times it hits.
+function otArmored(a) { const m = a && a.state === 'attack' && a.move; if (!m || m.super || m.parry) return false; if (m.otArmed == null) m.otArmed = !!(m.kTackle || armorProbe(a) || (a.key === 'brawler' && a.kAwake > 0)); return m.otArmed; }
 { const base = hasArmor; hasArmor = function (f) { if (OT_ON && f && otMirai(f)) return false; return base.apply(this, arguments); }; }
 { const base = applyHit; applyHit = function (a, d, h) {
   if (OT_ON && d && h && !h.superHit && !(a && a.move && a.move.super)) {
-    if (otTetsu(d) && !h.grab && !(a && a.move && a.move.kGrab)) return null;
-    if (otMirai(d) && !aaBlow(a, h)) return null; }
-  return base.apply(this, arguments); }; }
+    if (otTetsu(d, h) && !h.grab && !(a && a.move && a.move.kGrab)) return null;
+    if (otMirai(d) && !aaBlow(a, h) && !otArmored(a)) return null;
+    if (a && a.key === 'mirai' && a.y > 0 && a.state === 'attack' && d.armorHits > 0 && d.mrArm === a.serial + '/' + d.serial) d.armorHits = 0; } // (the later hits of the same air attack do not wear the armor down)
+  const r = base.apply(this, arguments);
+  if (OT_ON && r === 'armor' && a && a.key === 'mirai' && a.y > 0) d.mrArm = a.serial + '/' + d.serial;
+  return r; }; }
 const ML_SU = su => Math.max(5, Math.round(su / 2));
 if (typeof MBS === 'object') for (const S of Object.values(MBS)) { const su = ML_SU(S.su); S.sc *= su / S.su; S.su = su; }
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments);

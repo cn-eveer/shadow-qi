@@ -1,7 +1,8 @@
 'use strict';
 // Hohen's combo damage (1.8.3, owner: 'the damage is a bit too large, the combo is too strong'). Only Hohen; frames, reach and combo routes are unchanged.
+// 1.8.4 (owner again: 'the combo is too strong'): his best unbroken combo of two lifts, two bounces and a finisher is the lowest of the cast with Mirai's (tools/qa/full-course.js).
 // Every blow after the first of a combo does HD_NEXT of what it did (after the 200 throw: HD_THROWN); two openers are trimmed. Supers are not touched.
-const HD_ON = true, HD_NEXT = 0.7, HD_THROWN = 0.5, HD_SLAM = 110 / 130, HD_ARMOUR = 0.8;
+const HD_ON = true, HD_NEXT = 0.55, HD_THROWN = 0.35, HD_SLAM = 90 / 130, HD_ARMOUR = 0.7; // (1.8.4: was 0.7, 0.5, 110 / 130, 0.8)
 if (HD_ON && typeof dmgTune === 'function') {
   const base = dmgTune;
   dmgTune = function (a, h, dmg) {

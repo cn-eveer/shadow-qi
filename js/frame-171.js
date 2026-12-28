@@ -65,7 +65,7 @@ const F171 = (() => {
   for (const k of ORD) { const t = T[k] = T[k] || {}; t['air.ffhp'] = AIR.ffhp[k] || AIR.ffhp.all; t['air.bbhk'] = AIR.bbhk[k] || AIR.bbhk.all; }
   // 1.7.1: every parry (← ← + U for Kuro, Tetsu, Mei, Aldric, Kappa, Tanaka; Aldric's ← ← + I and prayer, Jesse's Showdown, Tanaka's Devil's Trap): ready on the 4th frame, 8F to recover
   for (const k of ['brawler', 'kappa', 'ninja', 'salary', 'staff', 'paladin']) T[k]['sp.bP'] = { su: 4, rec: 8, parry: true };
-  T.paladin['sp.bPH'] = { su: 4, rec: 8, parry: true }; T.paladin['sp.bKH'] = { su: 4, rec: 8, parry: true }; T.gunman['sp.bKH'] = { su: 4, rec: 8, parry: true }; T.salary['sp.bK'] = { su: 4, rec: 8, parry: true };
+  T.paladin['sp.bPH'] = { su: 4, rec: 8, parry: true }; T.paladin['sp.bKH'] = { su: 20, rec: 16, blk: -14 }; /* (Floor Breaker, 1.8.4: was the low parry) */ T.gunman['sp.bKH'] = { su: 4, rec: 8, parry: true }; T.salary['sp.bK'] = { su: 4, rec: 8, parry: true };
   // 1.7.8: → → + U and → → + J of everyone: no launch, bounce or knockdown (a plain hit), 2F faster, and the hit and the guard of the I (→ → + U) and the K (→ → + J):
   // +3F / −12F and +4F / −8F (the −5 below is the general guard plus; the guard minus bigger than the recovery holds the attacker on guard only)
   { const SU0 = { ninja: [20, 12], brawler: [16, 16], staff: [20, 18], psychic: [15, 20], paladin: [16, 24], kappa: [14, 20], gunman: [17, 17], salary: [10, 24], alchemist: [null, 11] };
@@ -181,7 +181,7 @@ const airBB = (a, mv) => { const S = typeof SPEC !== 'undefined' ? (SPEC[a.ch.lo
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments); const mv = a && a.state === 'attack' && a.move, t = mv && mv.f171t; if (!t || !d || mv.startup >= 900) return r;
   const left = Math.max(0, mv.startup + (mv.active || 0) + mv.recovery - a.mf);
   if (r === 'hit' && d.state === 'hitstun' && d.pendingStun > 0 && typeof t.hit === 'number') { const total = Math.max(2, left + t.hit), pend = Math.min(d.pendingStun, Math.max(1, total - 1)); d.pendingStun = pend; d.stun = total - pend; } // (a hit that leaves them stunned — Thunder Ball, Qi Wave: the hit-stun plus the stun after it add up to the gap)
-  else if (r === 'hit' && d.state === 'hitstun' && typeof t.hit === 'number' && !a.y) d.stun = Math.max(1, left + t.hit + (d.wasCounter ? (typeof t.ctr === 'number' ? t.ctr - t.hit : counterStunOf(a)) : 0));
+  else if (r === 'hit' && d.state === 'hitstun' && typeof t.hit === 'number' && !a.y) d.stun = Math.max(1, left + t.hit + (d.wasCounter && !CTR_OUT ? (typeof t.ctr === 'number' ? t.ctr - t.hit : counterStunOf(a)) : 0));
   else if (r === 'block' && d.state === 'blockstun' && t.blk != null && (!a.y || t.air)) { const stall = !mv.guardStalled && !mv.super && !h.proj ? GUARD_STALL : 0; let want = left + stall + t.blk; if (want < 1) { mv.recovery += 1 - want; want = 1; } d.stun = want; }
   return r; }; }
 

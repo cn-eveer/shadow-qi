@@ -262,7 +262,7 @@ function mlSuperFX(f) {
     const gr = ctx.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, 'rgba(30,150,220,.92)'); gr.addColorStop(0.7, 'rgba(60,200,240,.92)'); gr.addColorStop(1, 'rgba(255,205,90,.95)'); ctx.fillStyle = gr;
     ctx.beginPath(); ctx.moveTo(0, 168); ctx.lineTo(W, 150); ctx.lineTo(W, 206); ctx.lineTo(0, 224); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = '#ffe08a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 166); ctx.lineTo(W, 148); ctx.moveTo(0, 226); ctx.lineTo(W, 208); ctx.stroke();
-    ctx.font = `38px ${HUD}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const slide = (1 - Math.min(1, t / 10)) * 260 * (f.side === 0 ? -1 : 1), txt = L(sf.name, superJa(sf.name));
+    ctx.font = `38px ${HUD}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const slide = (1 - Math.min(1, t / 10)) * 260 * (f.side === 0 ? -1 : 1), txt = L(superEn(sf.name), superJa(sf.name));
     ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(20,90,140,.9)'; ctx.strokeText(txt, W / 2 + slide, 188); ctx.fillStyle = '#fff6d0'; ctx.fillText(txt, W / 2 + slide, 188); ctx.restore(); }; }
 
 // Air Dive guarded: the guard stun is set so the gap after he lands equals the table value (measured: the landing recovery is counted)

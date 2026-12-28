@@ -25,7 +25,7 @@ function twSmashFX(a, d) {
   parts.push({ type: 'ering', x, y: GROUND - y - 60, r: 8, vr: 12, life: 18, max: 18, col: '255,220,150' });
   for (let i = 0; i < 14; i++) parts.push({ type: 'spark', x: x + (d.x < 480 ? -8 : 8), y: GROUND - y - 40 + rnd(-40, 40), vx: rnd(-5, 5) + (d.x < 480 ? 5 : -5), vy: rnd(-6, 2), life: 16, max: 16, col: '255,225,170' });
   for (let i = 0; i < 6; i++) dustAt(x + rnd(-24, 24), true);
-  d.hp = Math.max(1, d.hp - TW_DMG); d.flash = 8; // (the smash itself never knocks out: the next blow does)
+  d.hp = Math.max(1, d.hp - Math.min(TW_DMG, typeof cbRoom === 'function' ? cbRoom(d) : TW_DMG)); d.flash = 8; // (the smash itself never knocks out: the next blow does)
   if (a) { a.meter = Math.min(a.ch.meterMax || 100, a.meter + TW_DMG * MP_HIT); }
   d.combo = (d.combo || 0) + 1;
 }

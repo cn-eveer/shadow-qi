@@ -105,7 +105,7 @@ function repSteps(cmd) { // a command → the presses that do it (as the sample 
   return null;
 }
 function repList(ch) {
-  const rows = lang => [...document.querySelectorAll(`article.card[data-tab="${ch}"][data-lang="${lang}"] .scroll:not(.combo) tbody tr`)];
+  const rows = lang => [...document.querySelectorAll(`article.card[data-tab="${ch}"][data-lang="${lang}"] .scroll:not(.combo):not([data-form]) tbody tr`)];
   const en = rows('en'), loc = rows(game.lang), same = en.length === loc.length, out = [];
   const nameOf = td => [...td.childNodes].filter(n => !(n.nodeType === 1 && (n.tagName === 'SMALL' || n.tagName === 'SPAN'))).map(n => n.textContent).join('').trim();
   for (const c of REP_BASICS) { const r = repSteps(c); if (r) out.push({ label: c, ...r }); }
@@ -537,7 +537,7 @@ const TL_TABS = ['moves', 'combos', 'opp'];
 function moveListOf(ch) {
   const card = document.querySelector(`article.card[data-tab="${ch}"][data-lang="${game.lang}"]`); if (!card) return [];
   const out = []; let parent = null;
-  card.querySelectorAll('.scroll:not(.combo) table tbody tr').forEach(tr => {
+  card.querySelectorAll('.scroll:not(.combo):not([data-form]) table tbody tr').forEach(tr => {
     const td = tr.querySelectorAll('td'); if (td.length < 2) return;
     const name = [...td[0].childNodes].filter(n => !(n.nodeType === 1 && (n.tagName === 'SMALL' || n.tagName === 'SPAN'))).map(n => n.textContent).join('').trim();
     const cmd = td[td.length - 1].textContent.trim();

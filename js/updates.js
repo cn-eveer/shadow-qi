@@ -4,6 +4,66 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.8.4', date: '2026-12-27', head: 'アーマーに勝てる！「対アーマー技」登場', // (head, cards, and groups: { g, who: [[fighter, tag, text]] } or { g, items }, shut: true = folded away)
+    cards: [
+      ['対アーマー技', '相手が耐えて突っ込んできても、アーマーごと叩き割る！ とても速い一撃。白いひびが目印。'],
+      ['当て身が最強の守りに', '打撃も弾も魔法も、ぜんぶ返せる。決まればMP+30。でも投げには負ける！'],
+      ['投げが生まれ変わった', '構えは13人みんな別。つかんで、持ち上げて、投げる！ 威力は120に下がったけど、ガードゲージを40削る。'],
+    ],
+    notes: [
+      { g: 'きみのキャラはどう変わった？', who: [
+        ['ninja', '調整', '見た目に合わせて技名を変更（猪の前蹴り、蛇の地這い牙など）。'],
+        ['brawler', '新', '対アーマー技「鉄額」（→ → + J）。渾身の頭突き！'],
+        ['brawler', '弱', '突進の無敵が短くなり、弾は防げない。パワーアップも少しひかえめに。'],
+        ['brawler', '調整', '超必殺技の名前を、見たままの「気功連拳」「大気功乱舞」に。'],
+        ['staff', '調整', '見た目に合わせて技名を変更（旋風棍連打、足元連突きなど）。'],
+        ['psychic', '強', '魔法が相手を追いかける。UとJは近くで素早く、IとK、落ちる星は遠く専用！ 大きさも攻撃力もアップ。'],
+        ['psychic', '新', '対アーマー技「晶櫂」（→ → + U）。杖をぶんっと横に振り抜く。'],
+        ['paladin', '新', '下段技「床割り盾」（← ← + K）。盾を床に突き立て、光のひびで打ち上げる！ 前の受け流しと入れ替え。'],
+        ['kappa', '新', '対アーマー技「甲羅体当たり」（→ → + I）。背中からドーン！'],
+        ['kappa', '調整', '背がのびた！ 立っていると頭への攻撃が当たる。しゃがんでかわそう。'],
+        ['gunman', '強', '攻撃力15%アップ！ スカイショットは飛び込みにも負けない。'],
+        ['gunman', '新', '対アーマー技「二丁突き」（← ← + I）。二丁まとめてズドン。'],
+        ['salary', '強', '天使・悪魔の憑依が一瞬に。コンボの途中でも、すきなしで変身！'],
+        ['salary', '新', 'どの姿にも対アーマー技。通常は → → + K、天使と悪魔は → → + I。憑依中の技も技表に全部のせました。'],
+        ['alchemist', '弱', 'コンボのダメージが下がり、石人は弾や魔法が当たると崩れる。'],
+        ['alchemist', '新', '「岩肘突進」（← ← + I）が対アーマー技に。'],
+        ['kagu', '調整', '刀を一新。反り、刃文、つばまで本物の日本刀らしく。'],
+        ['kagu', '弱', '攻撃を耐えられるのは、刀を振っている間だけに。'],
+        ['mirai', '弱', '空中技は外すと着地まで動けない。飛び越えられるし、アーマー技にも負ける。'],
+        ['tamer', '新', '「ガル：飛びかかり」（→ → + K）が対アーマー技に。'],
+        ['miles', '新', '「一直線」（→ → + K）と「チャージダッシュ」（← ← + K）が対アーマー技に。'],
+        ['miles', '弱', '空中技は外すと着地まで動けない。'],
+      ] },
+      { g: 'これからの戦い方', items: [
+        { g: '投げられそう！', items: ['しゃがむか、ジャンプでよけよう。', '飛び越えた相手は、足元を通り抜けていく。'] },
+        { g: 'ダッシュ技が来た！', items: ['ジャンプで飛び越えよう。', '頭を狙うアーマー技は、しゃがんでもかわせる。', 'ダッシュどうしがぶつかると、おたがい無傷ではじかれる。'] },
+        { g: '対アーマー技の使いどころ', items: ['相手がアーマー技で突っ込んできたら、すぐ出そう。1発で割れる。', '当たれば有利かダウン。ガードされたり外したりすると、大きなすき！', 'ジャンプした相手には当たらない。ガードダッシュは割れない。', '使えるのは、テツ・ライラ・カッパ・ジェシー・田中・ホーエン・ウル・マイル。', 'ほかのキャラは、足元への攻撃でアーマーを止めよう。'] },
+        { g: '足元への攻撃が強くなった', items: ['同時に出せば、ほかの打撃に勝つ。', '足元どうしなら、おたがいはじかれる。'] },
+        { g: '当て身のコツ', items: ['手元が光って音が鳴った瞬間から返せる。早すぎると、逆にカウンターをもらう。', '近くの打撃は反撃、長い武器は弾き、弾は送り返し、魔法は砕く。'] },
+        { g: '守りも大事に', items: ['ガードした側のほうが、MPが多くたまる。', '超必殺技なしのコンボは最大289ダメージまで（体力は1000）。一気に倒されにくい。', '画面の端から端まで届く技はなくなった。', 'アーマー技とガードダッシュは、使うガードゲージが増えた（20と45）。'] },
+      ] },
+      { g: '見やすく、覚えやすく', items: [
+        '必殺技の出始めに、技ごとの構えがついた。見てから反応できる！',
+        '技の名前を、見た目に合わせて付け直し。',
+        'コンボ見本を選び直し。似たものをなくし、全員ぶん技表で見られる。',
+        '技表にダメージ、ガードゲージ、MPの列を追加。',
+        '技表に「対アーマー」「飛び道具」のラベルを追加。',
+        '技の光や炎と、実際に当たる範囲がそろった。',
+      ] },
+      { g: 'CPUが手ごわくなった', shut: true, items: [
+        '打ち上げたら、そのまま強いコンボへ。技も全キャラ幅広く使う。',
+        'アーマー技には、対アーマー技か足元への攻撃で答える。',
+        '田中は天使・悪魔・いつもの姿を使い分け、反応も少し速い。',
+      ] },
+      { g: '直した不具合', shut: true, items: [
+        '抜けられない繰り返しコンボ（ライラ・アルドリック・カッパ・田中・ミライ・マイル）。',
+        '同じ空中必殺技は、1回のジャンプで1度だけに。',
+        'カウンターヒットの有利が消えることがあった。',
+        '対空技が、空中攻撃のアーマーに負けることがあった。',
+        '飛び越えた相手と重なると、急に押し出されていた。',
+      ] },
+    ] },
   { v: '1.8.3', date: '2026-12-25', notes: [
       'カグラ・ミライ：CPUが使うコンボを大幅に追加。超必殺技で締めるコンボも使う。',
       'カグラ・ミライ：コンボ見本も5つずつ追加。',
@@ -1071,11 +1131,17 @@ const updEl = document.getElementById('upd'), toastEl = document.getElementById(
 document.getElementById('verD').textContent = 'v' + APP_VERSION;
 
 const jaDate = d => { const [y, m, dd] = d.split('-').map(Number); return `${y}年${m}月${dd}日`; };
+// a release with a headline (1.8.4, owner: 'too plain, make it easy to read, group it'): three cards, then groups; per-fighter lines carry the fighter's colour and a tag. Older releases stay plain lists.
+const REL_TAG = { 新: 'n', 強: 'u', 弱: 'd', 調整: 'a' };
+const relWho = rows => { const m = new Map(); for (const [k, t, x] of rows) { if (!m.has(k)) m.set(k, []); m.get(k).push([t, x]); }
+  return `<div class="relwho">${[...m].map(([k, L2]) => `<div class="relc" style="--cc:var(--${k})"><b>${typeof CHARS !== 'undefined' && CHARS[k] ? CHARS[k].nameJa : k}</b>${L2.map(([t, x]) => `<p><i class="rt rt-${REL_TAG[t]}">${t}</i><span>${x}</span></p>`).join('')}</div>`).join('')}</div>`; };
+const relBig = r => `<div class="relhead">${r.head}</div><div class="relcards">${r.cards.map(([t, d]) => `<div><b>${t}</b><p>${d}</p></div>`).join('')}</div>`
+  + r.notes.map(n => { const body = n.who ? relWho(n.who) : n.items.some(x => x.g) ? `<div class="relhow">${n.items.map(x => `<div><b>${x.g}</b>${relList(x.items)}</div>`).join('')}</div>` : relList(n.items); return `<details class="relsec"${n.shut ? '' : ' open'}><summary>${n.g}</summary>${body}</details>`; }).join('');
 const relList = items => `<ul>${items.map(n => typeof n === 'string' ? `<li>${n}</li>` : `<li class="relgi"><b class="relg">${n.g}</b>${relList(n.items)}</li>`).join('')}</ul>`; // (nested bullets: groups, then their changes)
 function renderNews() { // the drawer's release notes
   const el = document.getElementById('news'), newer = updLatest && updLatest !== APP_VERSION;
   el.innerHTML = `<div class="nowver">${L('This page', 'このページ')}：<b>v${APP_VERSION}</b>${newer ? ` · ${L('live', '公開中')}：<b>v${updLatest}</b> <button class="pill" data-u="reload">${L('Reload', '再読み込み')}</button>` : ''}</div>`
-    + RELEASES.map(r => `<div class="rel"><div class="relh"><b>v${r.v}</b><span>${jaDate(r.date)}</span></div>${relList(r.notes)}</div>`).join('');
+    + RELEASES.map(r => `<div class="rel"><div class="relh"><b>v${r.v}</b><span>${jaDate(r.date)}</span></div>${r.head ? relBig(r) : relList(r.notes)}</div>`).join('');
   bindUpd(el);
 }
 function freshReload() { // load the page again around the browser's cache: a new address each time (tidied away once it's loaded)

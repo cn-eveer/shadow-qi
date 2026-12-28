@@ -15,7 +15,7 @@ const ARMOR_TABLE = { // key: { label: [first armored frame, hits absorbed] }  (
   kagu: { 'Third Form: Layered Flames': [6, 1] },
   mirai: { 'Jet Knuckle': [6, 1], 'Jet Charge': [4, 1] },
   tamer: { 'Don: Stampede Carry': [6, 1] },
-  alchemist: { 'Elbow Drive': [6, 1] },
+  alchemist: { 'Elbow Drive': [6, 1] }, // (only inside a combo: as an opener it is an armor break, js/armor-break.js)
   kappa: { 'Pounce': [4, 1] }, // (→ → + K: owner asked for it although it is a 中段 — see ARMOR_KEEP)
 };
 // armor that existed before and is NOT allowed any more: these are 中段 / 下段 moves
@@ -23,11 +23,11 @@ const ARMOR_STRIP = { brawler: ['Cyclone Lariat', 'Rising Fist'], kappa: ['Shell
 const ARMOR_KEEP = { kappa: ['Pounce'], ninja: ['Dragon Drop Kick', 'Rat Feint Sweep'] }; // (owner exceptions to 'no armor on 中段')
 const armorStripped = (f, mv) => !!mv && !(ARMOR_KEEP[f.key] || []).includes(mv.label) && (mv.low === true || mv.overhead === true || (ARMOR_STRIP[f.key] || []).includes(mv.label));
 const armorRow = (f, mv) => mv && ARMOR_TABLE[f.key] && ARMOR_TABLE[f.key][mv.label];
-// guard meter taken by one absorbed hit: about 9 for a jab, 17 for a heavy blow
-function armorCost(d, h) { return Math.max(5, Math.min(18, Math.round((h.gdrain || 6) * 0.9 + (h.dmg || 0) * 0.2))); }
+// guard meter taken by one absorbed hit: about 12 for a jab, 23 for a heavy blow (1.8.4: a third more)
+function armorCost(d, h) { return Math.max(8, Math.min(24, Math.round((h.gdrain || 6) * 1.2 + (h.dmg || 0) * 0.27))); }
 { const base = hasArmor; hasArmor = function (f) {
   const mv = f && f.state === 'attack' && f.move; if (!mv) return base.apply(this, arguments);
-  if (armorStripped(f, mv)) return false;
+  if (armorStripped(f, mv)) return typeof aaArmor === 'function' && aaArmor(f) && (f.armorHits || 0) < 1; // (1.8.4: no armor, except an anti-air against a blow from the air: Tetsu's Rising Fist lost to every jump attack)
   const row = armorRow(f, mv);
   if (row && !mv.super && !mv.parry) return f.mf >= row[0] && (row[2] !== 'half' || f.mf <= mv.startup + (mv.active || 0) + ARMOR_TAIL) && (row[2] !== 'dash' || (mv.id === 'teleKick' ? f.mf <= 10 : !!f.shadowRun)) && (f.armorHits || 0) < row[1] && !(f.guardOutT > 0) && f.guard > 0;
   const r = base.apply(this, arguments);
@@ -42,7 +42,7 @@ const ARMOR_TAIL = 8; // (frames of armor after the active frames; was 0)
    On top of the cost of every absorbed hit (armorCost): starting a technique that has armor at any frame takes ARMOR_USE_COST of the guard meter
    (guardIdle 0 = the meter does not refill at once); with the meter empty (guardOutT) or below the cost the move is refused: it is cancelled the frame it starts and the
    MP it would have cost is given back. Not charged: the Guard Dash (already pays a third), supers, parries, power-ups, a Beast Chain link, Tetsu's awakened state. */
-const ARMOR_USE_COST = 10;
+const ARMOR_USE_COST = 20; // (1.8.4: was 10)
 function armorProbe(f) {
   const mv = f && f.state === 'attack' && f.move; if (!mv || mv.super || mv.parry || mv.kTackle || mv.kPower || mv.kGrab || mv.id === 'alDesperate') return false;
   const row = armorRow(f, mv); if (row && !armorStripped(f, mv)) return true;

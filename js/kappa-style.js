@@ -56,6 +56,7 @@ Object.assign(CHARS.kappa, { dmgMul: 1, pDmg: 1, kDmg: 1, jugDmg: 1, jugHitMul: 
 Object.assign(CHARS.kappa, { chipFn: specChip, dmgFn: specDmg });
 SPEC.kappa = { key: 'kappa', cfg: {}, KN: {}, KA: {}, HT: {}, sup: { 2: 'kpRapids', 3: 'kpGreatFlood' }, airTech: { ffhp: 'kpClawPlunge', bbhk: 'kpShellDrop' }, ids: new Set(), trie: {}, tackle: 'kpTackle' };
 CHARS.kappa.sup = 'kpTackle'; // (as the others: the one-bar slot holds the tackle)
+const KP_GEYSER_H = 105; // (1.8.4: the water is drawn as high as it hits; it used to stand 260 px tall and pass through jumpers)
 CHARS.kappa.sp = { fP: 'kpFrenzyRush', fPH: 'kpWaterCannon', fK: 'kpBellySlide', fKH: 'kpPounceLeap', bP: 'kpShellParry', bPH: 'kpShellSpinDash', bK: 'kpShell', bKH: 'kpGeyserRise' };
 CHARS.kappa.spBF = { lp: 'kpDishThrow', hp: 'kpBubble' };
 SPEC_CFG.kappa = { idle: 'kIdle', crouch: 'kCrouch', aura: '120,215,235', power: ['HIGH TIDE', '満ち潮'] };
@@ -129,7 +130,7 @@ function kpStrikeFx(f, mv, kind) { // where the blow is: the middle of its box
   else if (kind === 'clawX') { clawSwipe(f, [Math.min(hb[1], 130) * 0.8, f.y + 100, 0.9, 58]); clawSwipe(f, [Math.min(hb[1], 130) * 0.8, f.y + 90, -0.9, 58]); kpWater(x, y, 5); game.shake = Math.max(game.shake, 2); }
   else if (kind === 'peck') { kpRing(x, y); kpWater(x, y, 4, '255,225,140'); sfx('block'); }
   else if (kind === 'splashLow') { kpRing(x, GROUND - 10, 8); kpWater(x, GROUND - 10, 6); dustAt(f.x + d * 50, false); sfx('land'); }
-  else if (kind === 'geyserSmall') { parts.push({ type: 'wcol', x: f.x + d * Math.min(hb[1], 110) * 0.8, w: 30, life: 16, max: 16, col: '150,215,255' }); kpWater(x, y, 5); sfx('flame'); game.shake = Math.max(game.shake, 2); }
+  else if (kind === 'geyserSmall') { parts.push({ type: 'wcol', x: f.x + d * Math.min(hb[1], 110) * 0.8, w: 30, h: hb[3], life: 16, max: 16, col: '150,215,255' }); kpWater(x, y, 5); sfx('flame'); game.shake = Math.max(game.shake, 2); }
   else if (kind === 'shell') { kpRing(x, y, 10, '180,235,255'); kpWater(x, y, 6); dustAt(f.x + d * 40, true); sfx('hitH'); game.shake = Math.max(game.shake, 3); }
   else if (kind === 'whirl') { for (let k = 0; k < 2; k++) parts.push({ type: 'ering', x: f.x, y: GROUND - f.y - 60 - k * 20, r: 20, vr: 9, life: 16, max: 16, col: '170,225,255' }); kpWater(f.x, GROUND - 70, 6); sfx('flame'); game.shake = Math.max(game.shake, 3); }
 }
@@ -315,18 +316,18 @@ const kpFloodFx = f => { const mv = f.move, last = mv.startup + mv.active, k = c
       if (mf === 6) { f2.kpGx = clamp(o2.x, f2.x - 430, f2.x + 430); parts.push({ type: 'ring', x: f2.kpGx, y: GROUND - 4, r: 34, vr: -1.4, life: 14, max: 14, col: '150,215,255' }); sfx('charge'); } // (the spot is marked where they stand: step out of it)
       if (f2.kpGx == null) return;
       if (mv.hitbox) { const dx = (f2.kpGx - f2.x) * dir, hb = mv.hitbox.slice(); hb[0] = dx - 30; hb[1] = dx + 30; mv.hitbox = hb; }
-      if (mf === S0 - 1) { parts.push({ type: 'wcol', x: f2.kpGx, w: 46, life: 24, max: 24, col: '150,215,255' }); kpWater(f2.kpGx, GROUND - 100, 10); sfx('flame'); game.shake = Math.max(game.shake, 5); } }; }
+      if (mf === S0 - 1) { parts.push({ type: 'wcol', x: f2.kpGx, w: 46, h: KP_GEYSER_H, life: 24, max: 24, col: '150,215,255' }); kpWater(f2.kpGx, GROUND - 60, 10); sfx('flame'); game.shake = Math.max(game.shake, 5); } }; }
   if (id === 'kpShellDrop') { mv.kRot = (f2, mf) => mf < S0 + 2 ? -f2.facing * mf * 0.55 : 0; // (the shell spins as it drops, and sits still when it lands)
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf < S0 && mf % 2 === 0) parts.push({ type: 'ring', x: f2.x - f2.facing * 10, y: GROUND - f2.y - 36, r: 7, vr: 2.4, life: 9, max: 9, col: '150,215,255' });
       if (mf === S0 - 1) { const hb = mv.hitbox || [-10, 110, 0, 200], bx = f2.x + f2.facing * (hb[0] + hb[1]) / 2, by = GROUND - (hb[2] + hb[3]) / 2; /* (the effect is on the blow's own hit box — its middle, and the floor under it — not on them) */ game.shake = Math.max(game.shake, 5); sfx('hitH'); kpRing(bx, by, 14); kpRing(bx, by, 8); kpWater(bx, by, 8); kpRing(bx, GROUND - 6, 16); kpWater(bx, GROUND - 14, 5); } }; }
-  if (id === 'kpClawPlunge') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === S0 - 1) { game.shake = Math.max(game.shake, 6); sfx('hitH'); kpRing(o2.x, GROUND - o2.y - 30, 10); kpWater(o2.x, GROUND - o2.y - 40, 8); if (id === 'kpClawPlunge') { clawSwipe(f2, [0, 0, 0.9, 60, null, 'tgt'], o2); } } };
+  if (id === 'kpClawPlunge') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === S0 - 1) { game.shake = Math.max(game.shake, 6); sfx('hitH'); const q = fxOn(f2, o2); kpRing(q.x, GROUND - q.y - 30, 10); kpWater(q.x, GROUND - q.y - 40, 8); clawSwipe(f2, [0, 0, 0.9, 60, null, 'tgt'], q); } };
   if (id === 'kpShellBump' || id === 'kpWaterRiposte') mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf === S0 - 1) { sfx('hitH'); game.shake = Math.max(game.shake, 4); kpRing(o2.x, GROUND - o2.y - 60, 10, '180,235,255'); kpWater(o2.x, GROUND - o2.y - 60, 8); if (id === 'kpWaterRiposte') parts.push({ type: 'wcol', x: o2.x, w: 36, life: 18, max: 18, col: '150,215,255' }); else dustAt(o2.x - f2.facing * 20, true); } };
   if (id === 'kpTackle') { // the shell charge: rolled up tight, a spray behind him
     mv.poseFn = (f2, mf) => { if (mf < S0 - 7) return mf <= 5 ? lerpPose(f2.prevPose || POSES.kpTkSet, POSES.kpTkSet, ease(mf / 5)) : lerpPose(POSES.kpTkSet, POSES.kpTk, ease(clamp((mf - 5) / Math.max(1, S0 - 12), 0, 1))); return pf(f2, mf); };
     mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); if (mf % 2 === 0 && mf < S0) kpWater(f2.x - f2.facing * 24, GROUND - 14, 3); }; }
   if (id === 'kpRapids' || id === 'kpGreatFlood') { mv.onFrame = (f2, o2, mf) => { of(f2, o2, mf); let k = -1; for (let i = 0; i < H.length; i++) if (mf === H[i].su - 1) k = i;
       if (mf < 12 && mf % 3 === 0) kpWater(f2.x, GROUND - rnd(20, 120), 2);
-      if (k >= 0) { const last = k === H.length - 1, x = o2.x, y = GROUND - o2.y - 80; clawSwipe(f2, [0, 0, (k % 2 ? -1 : 1) * 0.9, last ? 80 : 56, null, 'tgt'], o2); kpWater(x, y, last ? 12 : 4); if (last) { for (let q = 0; q < 3; q++) parts.push({ type: 'ering', x, y: y + 10 - q * 16, r: 16, vr: 9, life: 18, max: 18, col: '170,225,255' }); } sfx(last ? 'hitH' : 'slash'); game.shake = Math.max(game.shake, last ? 8 : 2); } }; }
+      if (k >= 0) { const p = fxOn(f2, o2), last = k === H.length - 1, x = p.x, y = GROUND - p.y - 80; clawSwipe(f2, [0, 0, (k % 2 ? -1 : 1) * 0.9, last ? 80 : 56, null, 'tgt'], p); kpWater(x, y, last ? 12 : 4); if (last) { for (let q = 0; q < 3; q++) parts.push({ type: 'ering', x, y: y + 10 - q * 16, r: 16, vr: 9, life: 18, max: 18, col: '170,225,255' }); } sfx(last ? 'hitH' : 'slash'); game.shake = Math.max(game.shake, last ? 8 : 2); } }; }
   return mv; }; }
 JA_SUPER['RAPIDS RAKE'] = '急流の爪'; JA_SUPER['TORRENT FURY'] = '激流の乱舞'; JA_SUPER['HIGH TIDE'] = '満ち潮';
 

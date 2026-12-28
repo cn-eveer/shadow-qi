@@ -81,6 +81,13 @@ h1{font-family:var(--hud);font-weight:400;font-size:clamp(24px,3.6vw,36px);line-
 .news ul ul{margin:2px 0 4px;padding-left:1.1em}
 .news .relg{display:block;font-size:14px}
 .news .rel>ul>.relgi>.relg{font-size:15px;color:var(--accent);margin-top:4px}
+/* a release with a headline (js/updates.js, relBig): cards, fighters in their colours, tags */
+.news .relhead{font-size:22px;font-weight:900;line-height:1.35;margin:10px 0 10px;color:var(--accent)}
+.news .relcards{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))} .news .relcards>div{border:2px solid var(--accent);border-radius:12px;padding:10px 12px} .news .relcards b{font-size:16px} .news .relcards p{margin:4px 0 0;font-size:14px;line-height:1.6}
+.news .relsec{margin-top:14px} .news .relsec>summary{cursor:pointer;font-size:17px;font-weight:800;padding:8px 0 6px;border-bottom:2px solid var(--line)}
+.news .relc{border-left:5px solid var(--cc);padding:2px 0 2px 10px;margin:12px 0} .news .relc>b{color:var(--cc);font-size:16px} .news .relc p{display:flex;gap:8px;align-items:flex-start;margin:5px 0 0;font-size:14px;line-height:1.6} .news .relc p span{flex:1;min-width:0}
+.news .rt{flex:0 0 38px;font-style:normal;font-size:12px;font-weight:800;line-height:20px;margin-top:1px;text-align:center;border-radius:5px;color:#fff;background:#4b5563} .news .rt-n{background:#b45309} .news .rt-u{background:#15803d} .news .rt-d{background:#1d4ed8}
+.news .relhow>div{margin:12px 0} .news .relhow b{font-size:15px} .news .relhow ul{margin:4px 0 0}
 .news ul ul li{font-size:14px}
 /* a new version is live: asked over everything; and the note after an update */
 .upd{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,6,20,.62)}

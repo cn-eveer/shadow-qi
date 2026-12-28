@@ -363,7 +363,7 @@ function drawMageStaff(J, C, o) {
   let ux = J.h1[0] - J.e1[0], uy = J.h1[1] - J.e1[1] + 9; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L; // along the forearm, tipped upward
   if (typeof LYRA_SPIN !== 'undefined' && LYRA_SPIN != null) { ux = Math.cos(LYRA_SPIN); uy = Math.sin(LYRA_SPIN); } // (lyra-style.js: the staff whirled round her hand — the power-up and the supers)
   const ext = typeof LYRA_EXT !== 'undefined' ? LYRA_EXT : 0; // (and stretched or drawn in so its crystal reaches the magic it casts)
-  const LP = typeof LY_STAFF_PLUS !== 'undefined' ? LY_STAFF_PLUS : 0, top = [J.h1[0] + ux * (104 + LP + ext), J.h1[1] + uy * (104 + LP + ext)], bot = [J.h1[0] - ux * 24, J.h1[1] - uy * 24]; // (held low down: a short end below her hand, the long end with the crystal out in front)
+  const LP = typeof LY_STAFF_ZERO !== 'undefined' && LY_STAFF_ZERO ? -30 : typeof LY_STAFF_PLUS !== 'undefined' ? LY_STAFF_PLUS : 0, top = [J.h1[0] + ux * (104 + LP + ext), J.h1[1] + uy * (104 + LP + ext)], bot = [J.h1[0] - ux * 24, J.h1[1] - uy * 24]; // (held low down: a short end below her hand, the long end with the crystal out in front)
   seg(bot, top, 5, '#3e2a55'); seg(bot, top, 3, '#7a5aa0'); dot(bot, 3, C.trim);
   const nx = -uy, ny = ux, c = [top[0] + ux * 9, top[1] + uy * 9];
   ctx.strokeStyle = C.trim; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(c[0], c[1], 10, 0, Math.PI * 2); ctx.stroke();      // the ring holding the crystal
@@ -387,7 +387,7 @@ function drawKappa(J, C, o) {
   seg(J.hip, J.k1, 10, C.skin); seg(J.k1, J.f1, 9, C.skin); foot(J.k1, J.f1, 9.5, 7, C.skin);
   seg(J.sh, J.head, 9, C.skin);
   ctx.save(); ctx.translate(J.head[0], J.head[1]); ctx.rotate(-Math.atan2(td[0], td[1]));
-  ctx.scale(1.15, 1.15);
+  ctx.scale(typeof KP_PEEK !== 'undefined' && KP_PEEK ? -1.15 : 1.15, 1.15);
   dot([0, 2], 15, C.skin);                                                                                          // a big round head (extra big: he's a chibi)
   ctx.fillStyle = C.beak; ctx.beginPath(); ctx.moveTo(10, 2); ctx.quadraticCurveTo(22, 0, 20, -4); ctx.quadraticCurveTo(14, -6, 9, -3); ctx.closePath(); ctx.fill();
   dot([5.5, 6], 6, '#ffffff'); dot([7, 5.6], 3.8, '#1a1a1a'); dot([8.2, 7.2], 1.5, '#ffffff'); dot([6.2, 4.2], 0.8, '#ffffff');                            // big shiny eye
@@ -530,7 +530,7 @@ function drawSalary(J, C, o) {
     ctx.fillStyle = '#7a1414'; ctx.beginPath(); ctx.moveTo(J.hip[0] - 40, J.hip[1] + 6); ctx.lineTo(J.hip[0] - 47, J.hip[1] + 2); ctx.lineTo(J.hip[0] - 41, J.hip[1] + 13); ctx.closePath(); ctx.fill(); } // a devil's tail
   seg(J.hip, J.k2, 10, C.suitB); seg(J.k2, J.f2, 9, C.suitB); foot(J.k2, J.f2, 8.5, 6.5, C.shoe);
   seg(J.sh, J.e2, 9, C.suitB); seg(J.e2, J.h2, 8, C.suitB); dot(J.h2, 4.6, C.skin);
-  if (!pos && !o.caseFront) { ctx.fillStyle = C.bag; ctx.fillRect(J.h2[0] - 12, J.h2[1] - 22, 24, 17); ctx.fillStyle = '#c8a46a'; ctx.fillRect(J.h2[0] - 2, J.h2[1] - 8, 4, 3); seg([J.h2[0] - 4, J.h2[1] - 4], [J.h2[0] + 4, J.h2[1] - 4], 2, '#3a2512'); } // briefcase
+  if (!pos && !o.caseFront && !o.caseOff) { ctx.fillStyle = C.bag; ctx.fillRect(J.h2[0] - 12, J.h2[1] - 22, 24, 17); ctx.fillStyle = '#c8a46a'; ctx.fillRect(J.h2[0] - 2, J.h2[1] - 8, 4, 3); seg([J.h2[0] - 4, J.h2[1] - 4], [J.h2[0] + 4, J.h2[1] - 4], 2, '#3a2512'); } // briefcase
   seg(J.hip, J.sh, 19, C.suit);
   seg(mid(J.hip, J.sh, 0.45), [J.sh[0] + n[0] * 2, J.sh[1] + n[1] * 2], 7, C.shirt);                                  // shirt front
   seg(mid(J.hip, J.sh, 0.5), [J.sh[0] + n[0] * 2 - td[0] * 3, J.sh[1] + n[1] * 2 - td[1] * 3], 3.2, C.tie);           // tie
@@ -555,7 +555,7 @@ function drawSalary(J, C, o) {
   if (pos === 'angel' || pos === 'double') { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(255,220,110,${0.85 + 0.15 * Math.sin(t * 0.2)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 18 + Math.sin(t * 0.1) * 1.5, 10, 3, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); } // halo
   ctx.restore();
   seg(J.sh, J.e1, 9, C.suit); seg(J.e1, J.h1, 8, C.suit); seg(mid(J.e1, J.h1, 0.85), J.h1, 6, C.shirt); dot(J.h1, 4.8, pos === 'devil' ? '#e05a4a' : C.skin);
-  if (!pos && o.caseFront) { ctx.save(); ctx.translate(J.h1[0], J.h1[1]); ctx.rotate(Math.atan2(J.h1[1] - J.e1[1], J.h1[0] - J.e1[0])); ctx.fillStyle = C.bag; ctx.fillRect(2, -9, 26, 18); ctx.fillStyle = '#c8a46a'; ctx.fillRect(4, -2, 3, 4); ctx.restore(); } // a briefcase blow: the case swung out in his front hand
+  if (!pos && o.caseFront && !o.caseOff) { ctx.save(); ctx.translate(J.h1[0], J.h1[1]); ctx.rotate(Math.atan2(J.h1[1] - J.e1[1], J.h1[0] - J.e1[0])); ctx.fillStyle = C.bag; ctx.fillRect(2, -9, 26, 18); ctx.fillStyle = '#c8a46a'; ctx.fillRect(4, -2, 3, 4); ctx.restore(); } // a briefcase blow: the case swung out in his front hand
   if (pos === 'angel' && !o.tint && o.praying) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const m = [(J.h1[0] + J.h2[0]) / 2, Math.max(J.h1[1], J.h2[1]) + 10]; // praying: palms pressed together, a thin line of light rising from the fingertips
     ctx.strokeStyle = 'rgba(255,245,200,.7)'; ctx.lineWidth = 2; for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(m[0], m[1]); ctx.lineTo(m[0] + i * 9, m[1] + 30 + (i ? 0 : 12)); ctx.stroke(); } ctx.restore(); }
   else if (pos === 'angel' && !o.tint) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const h of [J.h1, J.h2]) { const g = ctx.createRadialGradient(h[0], h[1], 1, h[0], h[1], 16); g.addColorStop(0, 'rgba(255,250,220,.95)'); g.addColorStop(1, 'rgba(255,220,120,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(h[0], h[1], 16 + Math.sin(t * 0.2) * 2, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); } // fists of light
@@ -566,6 +566,7 @@ function drawSalary(J, C, o) {
     if (pos !== 'devil' && pos !== 'double' && o.hideMini !== 'devil' && o.hideMini !== 'both') { ctx.save(); ctx.translate(J.sh[0] - n[0] * 24 - td[0] * 10, J.sh[1] - n[1] * 24 - td[1] * 10); ctx.scale(1, -1); drawMini('devil', 0, 0, 1.15, 1); ctx.restore(); }
   }
 }
+var RD_TOP = false; // (js/tells.js: the start-up shape is being drawn, Hohen's gesture layers stay out of it)
 function drawBody(key, pose, x, yS, facing, hipUp, o = {}) {
   const ch = CHARS[key], s = o.scale || ch.scale, J = solve(pose); // (o.scale: a form that changes his size — Tanaka's double possession)
   const C = o.flash ? FLASH : (o.tint || (o.hue && huePal(ch, o.hue)) || (o.alt && ch.altColors) || ch.colors);
@@ -629,15 +630,16 @@ function drawHeavyFX(f) {
   if (mv.psyFist) { const [px, py, sc, ang] = mv.psyFist; drawPsyFist(lyWallX(f.x + f.facing * px * s), GROUND - f.y - py * s, sc, f.facing, fade * Math.min(1, t / 2), ang || 0); }
   if (mv.giantFist) { const [gx, gy, sc, ang] = mv.giantFist; drawGiantFist(lyWallX(f.x + f.facing * gx * s), GROUND - f.y - gy * s, sc * (0.85 + 0.15 * Math.min(1, t / 3)), f.facing, fade, ang || 0); }
   if (mv.groundBurst) { // the ground bursts open under them: a rune ring and a tall column of light with crystal shards
-    const gx = lyWallX(f.x + f.facing * mv.groundBurst * s), gy = GROUND - 2, k = Math.min(1, t / 3), hh = 220 * k;
+    const gx = lyWallX(f.x + f.facing * mv.groundBurst * s), gy = GROUND - 2, K = mv.lnBig || 1, k = Math.min(1, t / 3) * K, hh = 220 * k / K;
     ctx.strokeStyle = `rgba(${FC},${0.95 * fade})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(gx, gy, 56 * k, 13 * k, 0, 0, Math.PI * 2); ctx.stroke();
-    const g = ctx.createLinearGradient(gx - 40, 0, gx + 40, 0); g.addColorStop(0, 'rgba(200,170,255,0)'); g.addColorStop(0.5, `rgba(245,235,255,${0.8 * fade})`); g.addColorStop(1, 'rgba(200,170,255,0)');
-    ctx.fillStyle = g; ctx.fillRect(gx - 40, gy - hh, 80, hh);
+    const g = ctx.createLinearGradient(gx - 40 * K, 0, gx + 40 * K, 0); g.addColorStop(0, 'rgba(200,170,255,0)'); g.addColorStop(0.5, `rgba(245,235,255,${0.8 * fade})`); g.addColorStop(1, 'rgba(200,170,255,0)');
+    const b0 = FX_FIT && mv.groundHigh ? Math.min(hh, 112 * s) : 0; if (b0) { ctx.save(); ctx.globalAlpha *= 0.18; ctx.fillStyle = g; ctx.fillRect(gx - 40 * K, gy - b0, 80 * K, b0); ctx.restore(); ctx.beginPath(); ctx.ellipse(gx, gy - b0, 46 * k, 10 * k, 0, 0, Math.PI * 2); ctx.stroke(); } /* (it bursts at head height: a crouch is under it) */
+    ctx.fillStyle = g; ctx.fillRect(gx - 40 * K, gy - hh, 80 * K, hh - b0);
     ctx.fillStyle = `rgba(230,215,255,${0.9 * fade})`;
-    for (let i = 0; i < 5; i++) { const sx = gx + (i - 2) * 16, sy = gy - hh * (0.3 + 0.14 * i); ctx.beginPath(); ctx.moveTo(sx, sy - 12); ctx.lineTo(sx + 5, sy); ctx.lineTo(sx, sy + 12); ctx.lineTo(sx - 5, sy); ctx.closePath(); ctx.fill(); }
+    for (let i = 0; i < 5; i++) { const sx = gx + (i - 2) * 16, sy = gy - (b0 ? b0 + (hh - b0) * (0.15 + 0.17 * i) : hh * (0.3 + 0.14 * i)); ctx.beginPath(); ctx.moveTo(sx, sy - 12); ctx.lineTo(sx + 5, sy); ctx.lineTo(sx, sy + 12); ctx.lineTo(sx - 5, sy); ctx.closePath(); ctx.fill(); }
   }
   if (mv.floorGlyph) { // a rune circle flares on the floor under their feet, with light bursting up out of it
-    const gx = lyWallX(f.x + f.facing * mv.floorGlyph * s), gy = GROUND - 2, k = Math.min(1, t / 3), spin = globalT * 0.08;
+    const gx = lyWallX(f.x + f.facing * mv.floorGlyph * s), gy = GROUND - 2, k = Math.min(1, t / 3) * (mv.lnBig || 1), spin = globalT * 0.08;
     ctx.strokeStyle = `rgba(${FC},${0.9 * fade})`; ctx.lineWidth = 2.4;
     ctx.beginPath(); ctx.ellipse(gx, gy, 46 * k, 11 * k, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(gx, gy, 32 * k, 7.5 * k, 0, 0, Math.PI * 2); ctx.stroke();

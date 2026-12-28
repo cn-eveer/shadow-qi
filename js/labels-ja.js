@@ -470,6 +470,7 @@ const LABEL_JA = {
   "Rising Light": "昇る光",
   "Rising Palm": "昇り掌底",
   "Rising Parry": "突き上げ受け流し",
+  "Floor Breaker": "床割り盾",
   "Rising Pommel": "昇り柄打ち",
   "Rising Rake": "昇りかき",
   "Rising Rake Chain": "昇りかき連携",

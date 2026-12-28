@@ -47,19 +47,20 @@ function lyraParts(f, mv, o) {
   const s = f.ch.scale, d = f.facing, out = [], at = (lx, ly) => [f.x + d * lx * s, f.y + ly * s], box = (cx, cy, hw, hh) => ({ x0: cx - hw, x1: cx + hw, y0: Math.max(0, cy - hh), y1: cy + hh });
   if (mv.psyFist) { const [px, py, sc] = mv.psyFist, R = Math.max(14, 30 * (sc || 1) * s), c = at(px, py); out.push(box(c[0], c[1], R, R)); }
   if (mv.giantFist) { const [gx, gy, sc] = mv.giantFist, k = (sc || 1) * s, c = at(gx, gy); out.push({ x0: Math.min(c[0] - d * 34 * k, c[0] + d * 28 * k), x1: Math.max(c[0] - d * 34 * k, c[0] + d * 28 * k), y0: Math.max(0, c[1] - 22 * k), y1: c[1] + 22 * k }); }
-  if (mv.floorGlyph) { const gx = f.x + d * mv.floorGlyph * s; out.push({ x0: gx - 38, x1: gx + 38, y0: 0, y1: 40 }); }
-  if (mv.groundBurst) { const gx = f.x + d * mv.groundBurst * s; out.push({ x0: gx - 36, x1: gx + 36, y0: mv.groundHigh ? 100 * s : 0, y1: mv.groundHigh ? 240 * s : 200 }); }
+  if (mv.floorGlyph) { const gx = f.x + d * mv.floorGlyph * s; const k = mv.lnBig || 1; out.push({ x0: gx - 38 * k, x1: gx + 38 * k, y0: 0, y1: 40 * k }); }
+  if (mv.groundBurst) { const gx = f.x + d * mv.groundBurst * s; const k = mv.lnBig || 1; out.push({ x0: gx - 36 * k, x1: gx + 36 * k, y0: mv.groundHigh ? 100 * s : 0, y1: mv.groundHigh ? 240 * s : 200 }); }
   if (mv.shardsTo && o) { const k = (f.mf - mv.startup + 3) / 9; for (let i = 0; i < 3; i++) { const t = clamp(k * 2.2 - i * 0.15, 0, 1), x = lerp(f.x + d * 30, o.x, t), y = lerp(f.y + 100, o.y + 70, t) - (i - 1) * 12; out.push(box(x, y, 14, 9)); } } // (the three shards, where Shard Barrage draws them)
   if (mv.orbitRunes) for (let i = 0; i < 4; i++) { const an = f.mf * 0.4 + i * Math.PI / 2, r = 40 + f.mf * 3; out.push(box(f.x + Math.cos(an) * r, f.y + 90 - Math.sin(an) * r * 0.5, 14, 14)); } // (Orbit Burst's four runes, as drawn)
-  if (LY_BOX !== 1) for (const b of out) { // 1.7.14 (owner: every Lyra hit box 60% smaller, range kept): the far edge stays where it was (owner: keep the farthest hit), the box shrinks toward her; ground boxes keep their floor, the others shrink around their middle
-    const w = (b.x1 - b.x0) * LY_BOX; if (mv.lyNear) { const m = (b.x0 + b.x1) / 2; b.x0 = m - w / 2; b.x1 = m + w / 2; } else if (d > 0) b.x0 = b.x1 - w; else b.x1 = b.x0 + w; // (U, J, ↓J: the box is the circle itself, centred on it)
-        const h = (b.y1 - b.y0) * LY_BOX; if (b.y0 > 0) { const m = (b.y0 + b.y1) / 2; b.y0 = m - h / 2; b.y1 = m + h / 2; } else b.y1 = h; }
+  const kB = FX_FIT ? LY_BOX_FX : LY_BOX; if (kB !== 1) for (const b of out) { // 1.7.14 (owner: every Lyra hit box 60% smaller, range kept): the far edge stays where it was (owner: keep the farthest hit), the box shrinks toward her; ground boxes keep their floor, the others shrink around their middle
+    const w = (b.x1 - b.x0) * kB; if (mv.lyNear) { const m = (b.x0 + b.x1) / 2; b.x0 = m - w / 2; b.x1 = m + w / 2; } else if (d > 0) b.x0 = b.x1 - w; else b.x1 = b.x0 + w; // (U, J, ↓J: the box is the circle itself, centred on it)
+        const h = (b.y1 - b.y0) * kB; if (b.y0 > 0) { const m = (b.y0 + b.y1) / 2; b.y0 = m - h / 2; b.y1 = m + h / 2; } else b.y1 = h; }
   if (mv.giantFist && mv.gfSweep && mv.gfPrevGx != null && out.length) { const g = out[mv.psyFist ? 1 : 0], p = at(mv.gfPrevGx, mv.giantFist[1])[0]; if (g) out.push({ x0: Math.min(p, g.x0), x1: Math.max(p, g.x1), y0: g.y0, y1: g.y1 }); } // (1.7.19: Spirit Fist from up close: the stretch the fist flew through since the last frame hits too)
   for (const b of out) { if (b.x1 > WALL_R) { const dx = b.x1 - WALL_R; b.x0 -= dx; b.x1 = WALL_R; } if (b.x0 < WALL_L) { const dx = WALL_L - b.x0; b.x1 += dx; b.x0 = WALL_L; } } // (a spell cast at someone against the wall stays inside the stage: its box is pushed back in, still on them)
   return out.length ? out : null;
 }
 const lyWallX = x => Math.max(WALL_L, Math.min(WALL_R, x)); // (1.7.14, owner: Lyra's magic never goes past the stage wall)
-const LY_BOX = 0.52; // Lyra's hit boxes are 40% of the drawn size (60% smaller); the circles are still drawn full size
+const LY_BOX_FX = 0.9; // (1.8.4: her circles, floor signs and columns hit almost to the drawn edge)
+const LY_BOX = 0.6; // Lyra's hit boxes are 60% of the drawn size (1.8.4, owner: bigger; was 0.52); the circles are drawn full size
 // Aldric's greatsword: the angle it's held at — along his forearm, raised at the wrist (or whirling). drawGreatsword and the hitbox both read this.
 function swordDir(J, wrist, spinAngle) {
   if (spinAngle != null) return [Math.cos(spinAngle), Math.sin(spinAngle)];
@@ -432,7 +433,8 @@ const autoGuardFor = (f, toward) => f.cancelGuardT > 0 || game.autoGuard && !gam
 const GUARD_BACK = 10, GUARD_BACK_CH = 14;
 const TRAIN_CH_GAP = 40; // (training, Counter on: this many frames untouched and the next hit is a new first hit)
 const COUNTER_STUN = 4; // a counter hit (caught as they started something) stuns 4 frames longer: −4 for them, +4 for whoever countered
-const counterStunOf = a => (a && a.move && a.move.counterStun != null) ? a.move.counterStun : (a && a.ch.counterStun) || COUNTER_STUN; // a move's own counter bonus (0 allowed: a counter that adds nothing), or the fighter's, or COUNTER_STUN. Tetsu's counters stun 8 longer
+let CTR_OUT = false; // (js/counter-hit.js: the counter bonus is added once, at the very end)
+const counterStunOf = a => CTR_OUT ? 0 : (a && a.move && a.move.counterStun != null) ? a.move.counterStun : (a && a.ch.counterStun) || COUNTER_STUN; // a move's own counter bonus (0 allowed: a counter that adds nothing), or the fighter's, or COUNTER_STUN. Tetsu's counters stun 8 longer
 const GUARD_STALL = 6;
 // (applyHit, below, reports each first hit or guard to the training frame data: fdContact) // frames an attacker loses when his attack is guarded (shown as a recoil)
 const JUG_HOLD_MAX = 150; // frames (2.5 s) U, U... can keep them up after the last lift or bounce: then only a new lift or the finisher still lands
@@ -480,7 +482,7 @@ let UR_LOW = false, UR_AIR_BOUNCE = false; let DUCK_BY_LABEL = false, TC_FIX = t
 const ducksUnder = (d, h, hb) => d.y <= 0 && !h.grab && (d.state === 'crouch' || (!!d.inp && !!d.inp.down && ['stand', 'guard', 'blockstun', 'recover', 'hitstun'].includes(d.state))) && heightTag(h, hb, d) === 'high'; // a crouching fighter is under a high: it misses
 function showHeight(d, side, hb, h, miss) {
   if (!game.training || game.demo || !game.heights || !hb || d.state === 'knock' || d.state === 'down') return; // (not on a juggle or someone lying down)
-  const t = HEIGHT_TAGS[heightTag(h, hb, d)], s = d.ch.scale;
+  const gm = typeof other === 'function' && other(d) && other(d).state === 'attack' && other(d).move, t = gm && (gm.grab || gm.kGrab) && !h.proj ? ['THROW', '投げ', '205,205,215'] : HEIGHT_TAGS[heightTag(h, hb, d)], s = d.ch.scale;
   for (const q of parts) if (q.type === 'htag' && q.who === d) q.life = 0; // (one at a time)
   let ty = clamp((Math.max(hb.y0, 0) + Math.min(hb.y1, d.y + 135 * s)) / 2, 14, 210);
   { const am = typeof other === 'function' && other(d) && other(d).move; if (am && am.giantFist && am.gfSweep) ty = clamp(hb.y1 + 34, 14, 260); } // (1.7.19: Spirit Fist from up close: the tag goes above the fist, not over it)
@@ -517,14 +519,14 @@ function applyHit(a, d, h, side, hb, hu) {
   if (throwBreak(a, d, h)) return null;
   // armor: Tetsu and Jesse during their techniques (Tetsu's tell included; strong blows still stop them), and Aldric's Rampart Charge — the hits land and hurt,
   // but they don't stop him: the technique keeps going (no counter). They can only be punished afterwards.
-  const kDash = d.key === 'kappa' && d.state === 'dash' && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit; // the kappa's dash has armor: hits land, but don't stop him
+  const kDash = d.key === 'kappa' && d.state === 'dash' && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit && (typeof prDashArm !== 'function' || prDashArm(d)); // the kappa's dash has armor: hits land, but don't stop him
   const strong = !!(h.heavy || h.tech || h.launch || h.kd || (h.str || 0) >= 1); // (a heavy blow, a technique, a launcher, a knockdown)
   const supArmor = d.state === 'attack' && d.move && d.move.supArmor && d.mf <= d.move.startup && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit && !strong && Math.abs(a.x - d.x) < 220; // Tetsu's and Kuro's supers, before they come out: light hits from up close don't stop it (strong ones and anything from further away do)
-  if (supArmor || kDash || (d.state === 'attack' && d.move && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit && hasArmor(d) && !((d.key === 'brawler' || d.key === 'gunman') && strong && !(d.key === 'brawler' && d.kAwake > 0) && !(typeof aaArmor === 'function' && aaArmor(d))) && (d.pre > 0 || d.move.startup >= 900 || d.mf <= d.move.startup + (d.move.active || 0) + Math.max(d.key === 'brawler' && d.kAwake > 0 ? 10 : 0, typeof ARMOR_TAIL === 'number' ? ARMOR_TAIL : 0)))) { // (Tetsu powered up: strong blows don't stop him either, the armor lasts 10 frames into the recovery, and it takes only 60% of what lands)
-    const dmg = Math.max(1, Math.round(h.dmg * cmdMul(a, h) * (supArmor ? 1 : d.key === 'brawler' && d.kAwake > 0 ? 0.6 : 0.85))); // (the super's armor takes them in full: one that would finish him still does)
+  if (supArmor || kDash || (d.state === 'attack' && d.move && !(h.grab || (a.move && a.move.kGrab)) && !h.superHit && hasArmor(d) && !((d.key === 'brawler' ? (d.armorHits || 0) >= 1 && !d.move.kTackle : d.key === 'gunman' && strong) && !(typeof GD_SOAK !== 'undefined' && GD_SOAK) && !(typeof aaArmor === 'function' && aaArmor(d))) /* (1.8.4: Tetsu's armor soaks ONE hit, whatever its weight; the second one stops him) */ && (d.pre > 0 || d.move.startup >= 900 || d.mf <= d.move.startup + (d.move.active || 0) + Math.max(d.key === 'brawler' && d.kAwake > 0 ? 10 : 0, typeof ARMOR_TAIL === 'number' ? ARMOR_TAIL : 0)))) { // (Tetsu powered up: strong blows don't stop him either, the armor lasts 10 frames into the recovery; 1.8.4: one hit per attack, 85% damage like everyone's armor)
+    const dmg = Math.max(1, Math.round(h.dmg * cmdMul(a, h) * (supArmor ? 1 : 0.85))); // (the super's armor takes them in full: one that would finish him still does)
     const acost = supArmor || kDash || typeof armorCost !== 'function' ? 0 : armorCost(d, h); // (armor costs guard meter, more for a harder blow; with the meter short or empty the armor is gone and the hit lands)
-    if (d.hp - dmg > 0 && (!acost || (d.guardOutT <= 0 && d.guard >= acost))) {
-      if (acost) { d.guard -= acost; d.guardIdle = 0; d.armorHits = (d.armorHits || 0) + 1; }
+    if (d.hp - dmg > 0 && (!acost || (typeof GD_SOAK !== 'undefined' && GD_SOAK) || (d.guardOutT <= 0 && d.guard >= acost))) {
+      if (acost) { d.guard = (typeof GD_SOAK !== 'undefined' && GD_SOAK) ? Math.min(d.guard, Math.max(1, d.guard - acost)) : d.guard - acost; /* (the Guard Dash runs on even with the meter short) */ d.guardIdle = 0; d.armorHits = (d.armorHits || 0) + 1; }
       d.hp -= dmg; d.flash = 4; d.healT = 0;
       sparks(cx, cy, 'hit'); sfx('hitL'); d.armorT = game.frame;
       parts.push({ type: 'hex', x: cx, y: cy, r: 8, vr: 3, life: 12, max: 12, col: d.key === 'paladin' ? '200,230,255' : '125,235,255', rot: R() * 3 });
@@ -536,7 +538,7 @@ function applyHit(a, d, h, side, hb, hu) {
   if (d.state === 'attack' && d.move && d.move.counterVanish && d.mf <= d.move.startup && !(d.pre > 0 && d.move.tellPre)) { counterVanish(d, a); return null; } // (his hand signs come first: hit him then and he can't vanish)
   if (h.grab && a.move && a.move.airCatch && d.y <= 0 && (d.state === 'crouch' || (d.crouchHit && d.state === 'hitstun') || (d.inp && d.inp.down && ['stand', 'guard', 'recover'].includes(d.state)))) return null; // (1.7.16: Mirai's air catch whiffs on a crouching opponent)
   if (h.grab && ((d.y > 0 && !(a.move && a.move.airCatch)) || (d.state === 'knock' && !(a.move && a.move.airCatch && d.y > 12)) || d.state === 'down' || d.state === 'getup' || d.invul > 0)) return null; // throws only catch someone on their feet
-  if (d.state === 'attack' && d.move && d.move.deflect && !(a.move && a.move.kGrab) && d.mf >= d.move.deflect[0] && d.mf <= d.move.deflect[1]) { if (d.move.reflectAll && (a.key === 'psychic' || a.key === 'gunman')) parryStun(d, a); // (the kappa's shell: Lyra's magic and Jesse's shots leave them stunned)
+  if (d.state === 'attack' && d.move && d.move.deflect && !(a.move && a.move.kGrab) && d.mf >= d.move.deflect[0] && d.mf <= d.move.deflect[1]) { if (d.move.reflectAll && !(typeof PARRY_ALL !== 'undefined' && PARRY_ALL) && (a.key === 'psychic' || a.key === 'gunman')) parryStun(d, a); // (the kappa's shell: Lyra's magic and Jesse's shots leave them stunned)
     d.deflected = true; // Aldric's rotations: nothing gets through
     sparks(cx, cy, 'block'); sfx('block'); if (!d.passT || game.frame - d.passT > 12) { d.passT = game.frame; popText(d.x, GROUND - d.y - 180, 'DEFLECT!', '255,225,140'); }
     game.freeze = Math.max(game.freeze, 3); return null;
@@ -553,9 +555,9 @@ function applyHit(a, d, h, side, hb, hu) {
     sparks(cx, cy, 'block'); sfx('block'); if (!d.passT || game.frame - d.passT > 12) { d.passT = game.frame; popText(d.x, GROUND - d.y - 180, 'SHIELD', '255,225,140'); }
     game.freeze = Math.max(game.freeze, 3); return 'block';
   }
-  if (d.state === 'attack' && d.move && d.move.parry && !(a.move && a.move.kGrab) && d.mf > d.move.startup && d.mf <= d.move.startup + d.move.active + (d.key === 'paladin' && ((a.y || 0) > 12 || h.meteor || h.overhead || heightOfLabel(a.key, h.label) === 'ovh') ? 12 : 0) /* (Aldric's ← ← + U parry holds longer against jump attacks and overheads) */ && !(d.move.frontOnly && side !== -d.facing) && !(h.proj && d.move.noProjParry) && (a.key !== 'psychic' || d.move.projStun) && !(d.move.lowParry && !h.low && !h.proj && a.key !== 'psychic') && !(d.move.noLowParry && (h.low || (typeof heightOfLabel === 'function' && heightOfLabel(a.key, h.label) === 'low')))) { parryCounter(d, a, h); return null; } // (noProjParry: Tetsu's parries answer blows, not projectiles; Lyra's magic can't be parried — except by Aldric's parries, projStun, which stun whoever shot or cast it)
+  if (d.state === 'attack' && d.move && d.move.parry && !(a.move && a.move.kGrab) && d.mf > d.move.startup && d.mf <= d.move.startup + d.move.active + (d.key === 'paladin' && ((a.y || 0) > 12 || h.meteor || h.overhead || heightOfLabel(a.key, h.label) === 'ovh') ? 12 : 0) /* (Aldric's ← ← + U parry holds longer against jump attacks and overheads) */ && !(d.move.frontOnly && side !== -d.facing && !(typeof PARRY_ALL !== 'undefined' && PARRY_ALL)) && ((typeof PARRY_ALL !== 'undefined' && PARRY_ALL) || (!(h.proj && d.move.noProjParry) && (a.key !== 'psychic' || d.move.projStun) && !(d.move.lowParry && !h.low && !h.proj && a.key !== 'psychic') && !(d.move.noLowParry && (h.low || (typeof heightOfLabel === 'function' && heightOfLabel(a.key, h.label) === 'low')))))) { parryCounter(d, a, h); return null; } // (noProjParry: Tetsu's parries answer blows, not projectiles; Lyra's magic can't be parried — except by Aldric's parries, projStun, which stun whoever shot or cast it)
   if (d.state === 'down') { // ground hit: a low attack on a downed opponent
-    const dmg = Math.max(1, Math.round(h.dmg * 0.6));
+    const dmg = Math.min(Math.max(1, Math.round(h.dmg * 0.6)), typeof cbRoom === 'function' && !h.superHit ? cbRoom(d) : 1e9); // (js/combo-cap.js: it still belongs to the combo that put them down)
     d.hp = Math.max(game.training ? 1 : 0, d.hp - dmg); d.otgUsed = true; d.flash = 7;
     d.st = Math.min(d.st, 22); d.y = 1; d.vy = 3;
     if (d.hp <= 0) d.ko = true;

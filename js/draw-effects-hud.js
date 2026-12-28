@@ -78,7 +78,7 @@ function drawProjBase(p) {
     const hw = p.hw || 0; ctx.beginPath(); ctx.ellipse(p.x, base, hw || 44, 10, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.setLineDash([6, 6]); ctx.lineDashOffset = -globalT * 2; ctx.beginPath(); ctx.ellipse(p.x, base, hw ? hw * 0.7 : 30, 7, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
     if (p.t >= p.erupt) {
-      const e = Math.min(1, (p.t - p.erupt) / 4), fade = Math.min(1, p.life / 8), hh = 330 * e;
+      const e = Math.min(1, (p.t - p.erupt) / 4), fade = Math.min(1, p.life / 8), hh = (FX_FIT && !p.juggle && !p.home ? LY_LIFT_H : 330) * e;
       const cw = p.hw || 34, g = ctx.createLinearGradient(p.x - cw, 0, p.x + cw, 0); g.addColorStop(0, 'rgba(255,120,230,0)'); g.addColorStop(0.5, `rgba(255,225,250,${0.75 * fade})`); g.addColorStop(1, 'rgba(255,120,230,0)');
       ctx.fillStyle = g; ctx.fillRect(p.x - cw, base - hh, cw * 2, hh);
     }
@@ -155,6 +155,7 @@ function drawProjBase(p) {
     ctx.fillStyle = `rgba(${C[0]},.35)`; ctx.fillRect(x0, yc - hh - 10, w, (hh + 10) * 2);
     ctx.fillStyle = `rgba(${C[1]},.65)`; ctx.fillRect(x0, yc - hh, w, hh * 2);
     ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(x0, yc - hh * 0.4, w, hh * 0.8);
+    { const ex = p.owner.facing > 0 ? b.x1 : b.x0, e = ctx.createRadialGradient(ex, yc, 4, ex, yc, hh + 14); e.addColorStop(0, 'rgba(255,255,255,.9)'); e.addColorStop(0.5, `rgba(${C[1]},.6)`); e.addColorStop(1, `rgba(${C[0]},0)`); ctx.fillStyle = e; ctx.beginPath(); ctx.arc(ex, yc, hh + 14, 0, Math.PI * 2); ctx.fill(); } // (the beam bursts where its reach ends)
     const ox = p.owner.x + p.owner.facing * 50 * p.owner.ch.scale;
     const g = ctx.createRadialGradient(ox, yc, 4, ox, yc, 60);
     g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, `rgba(${C[0]},0)`);
@@ -182,7 +183,7 @@ function drawParts() {
     }
     if (p.type === 'wcol') { // a column of water (or fire) bursting up out of the floor
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      const h = 260 * Math.min(1, (p.max - p.life) / 5 + 0.2), w = p.w * (0.6 + 0.4 * a), g = ctx.createLinearGradient(p.x - w, 0, p.x + w, 0);
+      const h = (FX_FIT && p.h || 260) * Math.min(1, (p.max - p.life) / 5 + 0.2), w = p.w * (0.6 + 0.4 * a), g = ctx.createLinearGradient(p.x - w, 0, p.x + w, 0);
       g.addColorStop(0, `rgba(${p.col},0)`); g.addColorStop(0.5, `rgba(${p.col},${0.85 * a})`); g.addColorStop(1, `rgba(${p.col},0)`);
       ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(p.x - w, GROUND);
       for (let k = 0; k <= 8; k++) ctx.lineTo(p.x - w + (2 * w) * k / 8, GROUND - h - Math.sin(globalT * 0.5 + k) * 10 - (k % 2) * 12);
@@ -563,7 +564,7 @@ function drawSuperFX(front) {
   ctx.beginPath(); ctx.moveTo(0, 168); ctx.lineTo(W, 150); ctx.lineTo(W, 206); ctx.lineTo(0, 224); ctx.closePath(); ctx.fill();
   ctx.font = `38px ${HUD}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const slide = (1 - Math.min(1, t / 10)) * 220 * (f.side === 0 ? -1 : 1);
-  ctx.fillText(L(sf.name, superJa(sf.name)), W / 2 + slide, 188);
+  ctx.fillText(L(superEn(sf.name), superJa(sf.name)), W / 2 + slide, 188);
   ctx.restore();
 }
 function drawPreview() {

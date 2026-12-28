@@ -704,7 +704,7 @@ function specialMoveBase(id) {
         for (let i = 0; i <= 16; i++) { const u = i / 16, x = lerp(x0, x1, u); ctx.lineTo(x, GROUND - (16 + 70 * u * u) * k - Math.sin(globalT * 0.4 + i) * 4); }
         ctx.lineTo(x1, GROUND); ctx.closePath(); ctx.fill();
         ctx.strokeStyle = 'rgba(235,250,255,.9)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x1 - d * 10, GROUND - 78 * k, 14 * k, d > 0 ? -Math.PI / 2 : Math.PI / 2, d > 0 ? Math.PI / 2 : Math.PI * 1.5, d < 0); ctx.stroke(); ctx.restore(); } };
-    case 'kpShell': return { id, label: 'Shell Guard', startup: 3, active: 30, recovery: 14, wind: 'crouch', pose: 'kCurl', crouch: true, deflect: [2, 32], destroysProj: true, reflectAll: true,
+    case 'kpShell': return { id, label: 'Shell Guard', startup: 3, active: 30, recovery: 14, wind: 'crouch', pose: 'kCurl', crouch: true, deflect: [4, 33], destroysProj: true, reflectAll: true,
       onStart(f, o) { f.deflected = false; f.facing = -(Math.sign(o.x - f.x) || f.facing); }, // (he turns his back on them: the shell takes it)
       onFrame(f, o, mf) { f.vx = 0; if (mf === 3) sfx('block'); if (f.deflected && mf > 6) { f.deflected = false; startMove(f, specialMove('kpShellSpin'), 1, true); } } };
     case 'kpShellSpin': return { id, label: 'Shell Spin', startup: 4, active: 20, recovery: 16, wind: 'kCurl', pose: 'kCurl', selfMove: true, crouch: true, spin: [4, 24],
@@ -1140,21 +1140,21 @@ function specialMoveBase(id) {
       onStart(f) {},
       onFrame(f, o, mf) {
         if (mf >= 16 && mf <= 88 && (mf - 16) % 3 === 0) { // phantom fists from all around them (twenty-five of them, 1.7.16: +30F)
-          const a = rnd(0, Math.PI * 2), r = 150, cx = o.x, cy = o.y + 80;
+          const a = rnd(0, Math.PI * 2), r = 150, cx = rlX(f, o, RL_SUPER), cy = o.y + 80;
           const x = cx + Math.cos(a) * r, y = Math.max(20, cy + Math.sin(a) * r * 0.7);
           const dx = cx - x, dy = cy - y, L = Math.hypot(dx, dy) || 1;
           spawnPFist(f, { x, y, vx: dx / L * 13, vy: dy / L * 13, sc: 0.55, dmg: 14, push: 0.5, life: 24, juggle: true, superHit: true, stun: 22 });
         }
         if (mf === 92) { // and one giant fist; up close it bounces them back to her
           const close = Math.abs(o.x - f.x) < 240;
-          spawnPFist(f, { x: o.x - f.facing * 160, y: o.y + 90, vx: f.facing * 14, vy: 0, sc: 1.3, dmg: 46, push: 3, life: 20, juggle: true, superHit: true, stun: 24,
+          spawnPFist(f, { x: rlX(f, o, RL_SUPER) - f.facing * 160, y: o.y + 90, vx: f.facing * 14, vy: 0, sc: 1.3, dmg: 46, push: 3, life: 20, juggle: true, superHit: true, stun: 24,
             kd: !close, kdVx: 9, kdVy: 10, launch: close, launchVy: 12, bounce: close, endOwner: close, r: 40 });
         }
       } };
     // Lyra's juggle versions
     case 'jPhantom': return { id, label: 'Shard Flurry', startup: 6, active: 16, recovery: 12, wind: 'psyW', pose: 'psyBoth',
       onFrame(f, o, mf) { if (mf >= 6 && mf <= 21 && (mf - 6) % 5 === 0) {
-        const k = (mf - 6) / 5, x = o.x - f.facing * (40 + k * 6), y = Math.max(10, (caughtIn(o) ? o.y : 0) - 30 + k * 10); // (on someone not in a combo, the shards fly along the ground: jump them)
+        const k = (mf - 6) / 5, x = rlX(f, o, RL_SUPER) - f.facing * (40 + k * 6), y = Math.max(10, (caughtIn(o) ? o.y : 0) - 30 + k * 10); // (on someone not in a combo, the shards fly along the ground: jump them)
         spawnPFist(f, { x, y, vx: f.facing * 6, vy: 6, sc: 0.5, dmg: 14, push: 0.4, life: 18, juggle: true, jugVy: 6, stun: 16 }); } } };
     case 'jCrush': return { id, label: 'Falling Star', startup: 8, active: 6, recovery: 14, wind: 'psyRaise', pose: 'psyDown',
       onFrame(f, o, mf) { if (mf === 6) spawnCrush(f, o, true); } };

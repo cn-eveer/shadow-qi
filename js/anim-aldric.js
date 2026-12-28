@@ -26,7 +26,7 @@ const alKey = (f, mf, keys, last) => { if (mf > keys[keys.length - 1][0] + 2) re
       for (let i = 0; i < 5; i++) if (mf === u(i)) { const d = F(f2); parts.push({ type: 'slashx', x: f2.x + d * 90, y: GROUND - f2.y - [140, 100, 100, 110, 100][i], r: 40, life: 8, max: 8, col: '255,245,200', rot: [-1.1, 0, 0.2, 0, 0][i] }); } }; }
   // (Lv3 Sanctuary: no extra animation, on request — he stays rooted exactly as the original move has it)
   // ---- his techniques: a gather and a second stance before the strike ----
-  const T = { alRampart: [['alCrJabW', 'alRampW'], 'alSideSw'], alJudge: [['alBackSw', 'alJudgeW'], 'alOathA'], alCrouchSlash: [['alPlant', 'alSlashW'], 'alBow'], alLeap: [['alKneelOath', 'alLeapW'], 'alRaiseArms'] }[id];
+  const T = { alRampart: [['alCrJabW', 'alRampW'], 'alSideSw'], alJudge: [['alBackSw', 'alJudgeW'], 'alOathA'], alCrouchSlash: [['alPlant', 'alSlashW'], 'alBow'], alLeap: [['alKneelOath', 'alLeapW'], 'alRaiseArms'], alFloor: [['alPlant', 'alFloorW'], 'alPlant'] }[id];
   if (T && S0) { const w0 = T[0][0], w1 = T[0][1], d0 = Math.max(3, S0 - 8);
     mv.poseFn = (f2, mf) => mf < d0 ? lerpPose(mf < 3 ? f2.prevPose || POSES[w0] : POSES[w0], POSES[w1], ease(clamp((mf - 2) / Math.max(1, d0 - 2), 0, 1))) : pf ? pf(f2, mf) : null; // (the wind-up passes through two stances)
     const kr = mv.kRot; mv.kRot = (f2, mf) => (kr ? kr(f2, mf) : 0) + (mf < S0 ? (id === 'alLeap' ? -1 : 1) * F(f2) * (id === 'alLeap' ? 0.12 : 0.08) * Math.sin(Math.PI * clamp(mf / S0, 0, 1)) : 0); }

@@ -19,7 +19,7 @@ function hfCrouchTop(o) { try { const t = { ...o, state: 'crouch', inp: { ...(o.
 function hfBand(c, z) { return c === 'high' ? { lo: z.sh - 6, hi: z.top + 8, tip: z.sh + 0.55 * (z.top - z.sh) } : c === 'mid' ? { lo: z.hip - 10, hi: z.sh + 6, tip: (z.hip + z.sh) / 2 + 4 } : { lo: 0, hi: z.hip * 0.75, tip: z.hip * 0.25 }; }
 /* Kappa ducks every 上段（頭） blow while he is on his feet (1.7.16, owner: 'he does not have to crouch'): a head blow aimed at him is aimed, drawn and boxed at the head height of a
    standard-height fighter (Kuro, KP_REF), above his body, and applyHit makes it miss him (js/hits.js, KP_DUCK). His hurt box is unchanged. */
-let KP_DUCK = true; const KP_REF = 'ninja';
+let KP_DUCK = false; /* (1.8.4, owner: Kappa is tall now, 上段 blows hit him; he crouches to avoid them like everyone) */ const KP_REF = 'ninja';
 function hfTgtZ(o, c) { if (KP_DUCK && o && o.key === 'kappa' && c === 'high' && CHARS[KP_REF]) return hfZones({ ch: CHARS[KP_REF] }); return hfZones(o); }
 // shots: a projectile whose label (or the move that fired it) is 上段（頭） flies through Kappa instead of stopping on him (js/strings.js, the two projectile loops); the class is read once, near the spawn
 function kpPass(p, d) { if (!KP_DUCK || !p || p.superHit || (p.owner && p.owner.move && p.owner.move.super) || !d || d.key !== 'kappa' || d.y > 12 || ['knock', 'down', 'launched'].includes(d.state) || d.kJug || !p.owner) return false;
@@ -192,7 +192,7 @@ if (HB_TIGHT) { const base = startMove; startMove = function (f) { const r = bas
 /* ===== Kappa: short, bent legs and eyes forward (1.7.16, owner: 'keep Kappa's hurt box, make him look forward or give him smaller legs; he does not have to crouch, he avoids 上段（頭） by himself') =====
    Look only: the drawn stance bends his knees deeply (the legs look short, the drawFighter wrapper in js/char-signature.js puts the feet back on the floor) and keeps his
    head level toward the opponent, in stand / walk / guard / blockstun. f.pose, and so his hurt box and parts, are unchanged. Head blows miss him: KP_DUCK (top of this file, js/hits.js). */
-let KP_LOOK = true, KP_LEGS = { l1u: 72, l1l: -82, l2u: 40, l2l: -98 }, KP_T = 30, KP_HEAD = 8;
+let KP_LOOK = false /* (1.8.4: no short bent legs any more) */, KP_LEGS = { l1u: 72, l1l: -82, l2u: 40, l2l: -98 }, KP_T = 30, KP_HEAD = 8;
 { const base = sigDisplayPose; sigDisplayPose = function (f) { const r = base.apply(this, arguments);
     try { if (!KP_LOOK || !r || f.key !== 'kappa' || f.y > 0 || !(f.state === 'stand' || f.state === 'guard' || f.state === 'blockstun') || f.hfCrouchT != null || f.crouchHeld || (f.state === 'blockstun' && f.cguard)) return r;
       const q = { ...r, ...KP_LEGS, t: Math.min(r.t || 0, KP_T) }; q.hd = KP_HEAD - (q.t || 0) - (q.c || 0);

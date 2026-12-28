@@ -60,6 +60,7 @@ const conductIn = (f, mv, mf) => { // the doctor keeps conducting until the gole
 const holdMul = f => (f.golem && f.golem.hold ? 1.6 : 1); // (the golem is holding them: his blows hit harder)
 const nearO = (f, o) => Math.abs(o.x - f.x) <= 120 && o.y < 100; // close enough for the stone-knuckle
 function selfPunch(f, o, p) { // his own blow (the stone-knuckle)
+  o = other(f); // (the real opponent, not the stand-in a dash is handed: a parry's answer looked for its attacker and found the parrier: 1.8.4)
   const hb = boxOf(f, p.box), hu = hurtbox(o, false, !!p.low); (game.dbgRays = game.dbgRays || []).push({ boxes: [hb], t: game.frame }); /* (training's hitbox view shows it) */ if (!hu || !overlap(hb, hu)) return;
   const res = applyHit(f, o, { type: 'mid', chip: false, proj: false, str: 0, gdrain: 2, label: 'Stone Knuckle', ...p }, Math.sign(o.x - f.x) || f.facing, hb, hu);
   if (res) { f.hitConnected = true; f.lastResult = res; }
@@ -150,6 +151,7 @@ function trapUpdate(p) {
   if (stepped || p.life <= 0) { pjExplode(p); p.dead = true; }
 }
 function stonePillar(f, o) { // the juggle's second lift: the golem pounds the floor and a pillar of rock rises under them
+  if (!rlIn(f, o.x, RL_SUPER)) return; // (out of reach)
   f.pillars.push({ x: o.x, t: 4, T: 34, h: Math.min(300, o.y + 120), w: 40 }); // (already risen: it's seen at full height through the hit-stop)
   sfx('break'); game.shake = Math.max(game.shake, 5); dustAt(o.x, true);
   const hu = hurtbox(o, true); if (!hu) return;
@@ -246,7 +248,7 @@ function bedrockBurst(f, o) { // the end of the Bedrock Stride: his stone skin b
   // ---- 1.6.10: the desperation tackle (↓ + P + K, 35% of the guard meter) and his two air techniques ----
   if (id === 'alDesperate') return { id, label: 'Guard Dash', startup: 6, active: 24, recovery: 16, wind: 'alBrace', pose: 'alBrace', hitbox: null, selfMove: true, stoneSkin: true, noGuardLag: true, noFloor: true, blockAdv: -11, advBlock: -11, antiDone: true, fmDone: true, framesDone: true, // he lowers his shoulder and charges 280 px at one steady speed, armoured in his stone skin: not punished on guard, little recovery
     // 1.7.18: the blow is back — invincible while it runs, then (stone skin) the shoulder drives in and launches them; it stops at their body, after 280 px or when it hits
-    onFrame: (f, o, mf) => { const mv = f.move; if (mf < mv.startup || mv.spent) { f.vx *= 0.5; return; } const gap = Math.abs(o.x - f.x), close = Math.sign(o.x - f.x) === f.facing && gap <= 44; if (!close) { f.vx = f.facing * 18; mv.trav = (mv.trav || 0) + 18; if (mf % 3 === 0) dustAt(f.x, false); } else f.vx = 0;
+    onFrame: (f, o, mf) => { const mv = f.move; if (mf < mv.startup || mv.spent) { f.vx *= 0.5; return; } const gap = Math.abs(o.x - f.x), close = Math.sign(o.x - f.x) === f.facing && gap <= 44 && !(typeof DU_ON !== 'undefined' && DU_ON && duAir(o)); /* (a jumper overhead does not stop him: he runs on under them, dash-under.js) */ if (!close) { f.vx = f.facing * 18; mv.trav = (mv.trav || 0) + 18; if (mf % 3 === 0) dustAt(f.x, false); } else f.vx = 0;
       if (!mv.spent) mv.active = Math.max(1, mf - mv.startup + 1); /* (the active window is the run so far: a guard / hit then counts only the recovery left, so it is 0 on guard like the others) */
       selfPunch(f, o, { box: [10, 100, 30, 165], dmg: 52, stun: 24, bstun: 14, push: 3, hitstop: 10, launch: true, launchVy: 12, gdrain: 15, label: 'Desperate Charge' /* (the heights table knows the blow by this label: Mid) */, heavy: true });
       if (f.hitConnected || close || mv.trav >= 280) { mv.spent = true; mv.active = Math.max(1, mf - mv.startup + 1); } } };
@@ -269,9 +271,10 @@ function opusFrame(f, o, mf) {
   if (mf === 1) { f.opus = { cfg, cx: o.x, gx: g.x, gy: g.broken ? 0 : g.y, t: 0, stones: [], bind: false, burst: false }; g.broken = true; g.brokenT = 9999; g.hidden = true; g.act = null; g.queue = null; if (g.hold) golemRelease(f, o, false);
     f.opus.fixed = !!cfg.big && !['hitstun', 'knock', 'stunned', 'down', 'getup', 'slashed', 'gbreak'].includes(o.state); } // (Lv3 on someone free: the spot is fixed, they can leave it)
   const c = f.opus; if (!c) return; c.t = mf;
+  if (mf === 1) { c.x0 = f.x; if (c.fixed) c.cx = clamp(c.cx, f.x - RL_SUPER + cfg.rx, f.x + RL_SUPER - cfg.rx); } // (1.8.4: the circle opens at most this far away)
   if (mf === FLY[0]) { sfx('break'); game.shake = Math.max(game.shake, 5); for (let i = 0; i < 18; i++) parts.push({ type: 'spark', x: c.gx + rnd(-40, 40), y: GROUND - rnd(20, 150), vx: rnd(-4, 4), vy: rnd(-2, 4), life: 16, max: 16, col: '200,160,100' }); } // it bursts apart
-  if (!c.fixed && mf > FLY[0] && mf < FLY[1]) c.cx = lerp(c.cx, o.x, 0.35); // (the stones home in on them)
-  if (mf === FLY[1]) { if (!c.fixed) c.cx = clamp(o.x, WALL_L + 40, WALL_R - 40); sfx('hitH'); game.shake = Math.max(game.shake, 7);
+  if (!c.fixed && mf > FLY[0] && mf < FLY[1]) c.cx = clamp(lerp(c.cx, o.x, 0.35), c.x0 - RL_SUPER + 60, c.x0 + RL_SUPER - 60); // (the stones home in on them)
+  if (mf === FLY[1]) { if (!c.fixed) c.cx = clamp(clamp(o.x, c.x0 - RL_SUPER + 60, c.x0 + RL_SUPER - 60), WALL_L + 40, WALL_R - 40); sfx('hitH'); game.shake = Math.max(game.shake, 7);
     const inside = c.fixed && Math.abs(o.x - c.cx) < cfg.rx; // (the marked circle: leaving it is the ONLY way out)
     if (inside) { o.invul = 0; o.airInvOn = false; o.hidden = false; o.move = null; o.juggle = false; o.aegisT = 0; setState(o, o.y > 0 ? 'jump' : 'stand'); } // (no jump, invincibility, armour or parry gets them out of it)
     const grounded = inside || o.y <= 30 || ['hitstun', 'knock', 'stunned', 'gbreak', 'down'].includes(o.state);
@@ -783,7 +786,7 @@ const FUSED_CH = { ...CHARS.alchemist, fused: true, lookKey: 'alchemistFused', n
 FUSED_CH.spBF = { ...CHARS.alchemist.spBF }; // (the armour keeps only its own ← → blows)
 Object.assign(CHARS.alchemist.sp, { bP: 'alFan', bPH: 'alElbow' }); Object.assign(CHARS.alchemist.spBF, { hp: 'alPalm', lk: 'alStoneSweep' }); // (1.6.10: ← ← + U Gem Fan, ← ← + I Elbow Drive, ← → + I Transmute Palm, ← → + J Stone Sweep)
 // ---- 1.6.10: three bars. P + K is the golem armour (the power-up, 1 bar), ← ← + P + K Magnum Opus (Lv2, 2 bars), and in the armour → → + P + K the Great Core Cannon (Lv3, 3 bars) ----
-const AL_COST = { alFuse: 100, alOpus: 200, alOpusMax: 300, afCannon2: 200, afCannon: 300 }, AL_TACKLE_GUARD = 100 / 3;
+const AL_COST = { alFuse: 100, alOpus: 200, alOpusMax: 300, afCannon2: 200, afCannon: 300 }, AL_TACKLE_GUARD = 45;
 { const base = resolveSpecial; resolveSpecial = function (f, o, inp) {
   if (f.key === 'alchemist' && inp.btn && (inp.sup || inp.fuse)) {
     const m = f.meter, plain = !inp.ff && !inp.bb, fused = f.ch.fused;
@@ -812,7 +815,7 @@ const AL_COST = { alFuse: 100, alOpus: 200, alOpusMax: 300, afCannon2: 200, afCa
 { const base = applyHit; applyHit = function (a, d, h) { // (the same meter gain as the spec fighters, on a 300 meter)
   const am = a && a.meter, dm0 = d && d.meter, r = base.apply(this, arguments), dmg = (h && h.dmg) || 0;
   if (dmg && (r === 'hit' || r === 'block') && a && d) {
-    const gA = r === 'hit' ? Math.round(dmg * 0.6 * MP_K) : Math.max(1, Math.round(dmg * 0.08 * MP_K)), gD = r === 'hit' ? Math.round(dmg * 0.4 * MP_K) : Math.max(3, Math.round(dmg * 0.12 * MP_K));
+    const [gA, gD] = mpGain(a, d, h, r); // (js/mp-rules.js)
     if (a.key === 'alchemist') a.meter = a.state === 'attack' && a.move && a.move.super ? am : Math.min(300, am + gA); // (no MP from his own super's hits)
     if (d.key === 'alchemist') d.meter = Math.min(300, dm0 + gD); }
   return r; }; }
