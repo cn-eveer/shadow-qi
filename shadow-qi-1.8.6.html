@@ -20354,7 +20354,7 @@ function env(f) { const mv = f.state === 'attack' && f.move, id = mv ? (mv.kGrab
   const t = o.t + game.frame - o.at; if (t < o.t || t > o.S.su + o.S.ac + 9 || o.t < o.S.su) { f.koTail = null; return null; } o.J = null; return ev(o, t); }
 { const base = applyHit; applyHit = function (a, d, h) { const r = base.apply(this, arguments); if (r === 'hit' && a && a.key === 'kourai' && a.move) { if (!a.koHit || a.koHit[0] !== a.move) a.koHit = [a.move, game.frame - 1]; } return r; }; }
 function open(x, d) { c = ctx; c.save(); c.translate(x, GROUND); c.scale(d, -1); c.lineCap = 'round'; c.lineJoin = 'round'; }
-function layer(f, front) { const E = env(f), g = E && FX[E.id][front ? 'fx' : 'bg']; if (!g) return; open(E.x, E.d); try { if (!front) cue(E); if (E.e.miss) { c.globalAlpha = .6; const base = c; solid(() => { g(E.e); }); c = base; } else g(E.e); } finally { c.restore(); } }
+function layer(f, front) { const E = env(f), g = E && FX[E.id][front ? 'fx' : 'bg']; if (!g) return; open(E.x, E.d); try { if (!front) cue(E); if (E.e.miss) { c.globalAlpha = .6; INS = true; try { g(E.e); } finally { INS = false; } } else g(E.e); } finally { c.restore(); } }
 /* the jump: a circle and lightning under his feet, a ring of sparks where he lands */
 function hop(f) { const j = f.koHop; if (!j) return; const t = game.frame - j.t0, l = j.t1 ? game.frame - j.t1 : -1; if (t < 0 || t > 300) return;
   if (t < 24) { open(j.x0, 1); circ(0, 4, 64, 13, 0, clamp((t + 1) / 3, 0, 1), t, 'none', 'bolt', clamp((24 - t) / 8, 0, 1)); if (t < 16) alpha(clamp((16 - t) / 8, 0, 1), () => { for (let i = 0; i < 4; i++) zig([(i - 1.5) * 26, 4], [f.x - j.x0 + (i - 1.5) * 9, Math.max(12, f.y + 8)], (t >> 1) + i * 5, i % 2 ? '#fff' : GO, 3.6, 6, 9); }); c.restore(); }
@@ -31901,6 +31901,7 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
         ['alchemist', '新', 'Lv2「落ちる石碑」、Lv3「石の大波」。'],
       ] },
       { g: '見た目が一新', items: ['13人の技・超必殺技・パワーアップ・勝ちポーズを、ぜんぶ描き直した。', 'テツの ← ← + J は、見た目に合わせて「地脈掌」に。', '技表に、超必殺技のよけかたのラベルがついた。'] },
+      { g: 'オンライン対戦', items: ['ウルの ← ← + J のあと、ふたりの画面がずれることがあったのを直した。'] },
       { g: 'CPU', shut: true, items: ['超必殺技を、よけたりガードしたりするように。やさしいほど、よく失敗する。', '新しい空中の超必殺技も使う。'] },
       { g: '見やすくなった', items: ['大きな技ではカメラが引いて、竜もピアノも全身が画面に入る。'] },
       { g: '直したところ', items: ['テツのガードダッシュも、出はじめから足元への攻撃で止まるように。'] },
@@ -33921,7 +33922,7 @@ const TUT_COURSES = [
     goals: [['j4', ['Bounce them off the floor in a combo', 'コンボで地面にバウンドさせる'], (f, o) => game.combo && game.combo.n >= 2 && o.bounces > 0]] },
   { t: ['Power-up', 'パワーアップ'], steps: [['O  (P + K)', 'Spend 1 bar of MP to power up for a while: your moves get stronger and change (what changes depends on the fighter).', 'MPを1本使って一定時間パワーアップ。技が強くなり、変化する。キャラごとに違う。']], script: [[20, 1, { btn: 'hp', sup: true }]], len: 320, gap: 200, meter: 300,
     goals: [['pw', ['Power up (O)', 'パワーアップする（O）'], (f, o, T) => T.k.has('KeyO')]] },
-  { t: ['Super moves', '超必殺技'], steps: [['A A + O', 'Lv2 super: 2 bars of MP.', 'Lv2超必殺：MP2本。'], ['D D + O', 'Lv3 super: 3 bars of MP.', 'Lv3超必殺：MP3本。'], ['', 'Use them to finish a combo for big damage.', 'コンボの締めに使うと大ダメージ。']], steps2: () => [{ key: '←←+O', when: 'start', inp: { btn: 'hp', sup: true, bb: true } }], len: 320, gap: 110, meter: 300,
+  { t: ['Super moves', '超必殺技'], steps: [['A A + O', 'Lv2 super: 2 bars of MP.', 'Lv2超必殺：MP2本。'], ['D D + O', 'Lv3 super: 3 bars of MP.', 'Lv3超必殺：MP3本。'], ['', 'Use them to finish a combo for big damage.', 'コンボの締めに使うと大ダメージ。'], ['', 'When the opponent does one: jump over them, crouch, or leave the mark on the floor. The move list says which. Guarding works too.', '相手の超必殺技は、跳び越す・しゃがむ・床の印から出る、のどれかでよけられる（技表のラベルを見よう）。ガードもできる。']], steps2: () => [{ key: '←←+O', when: 'start', inp: { btn: 'hp', sup: true, bb: true } }], len: 320, gap: 110, meter: 300,
     goals: [['sup', ['Do a super (A A + O or D D + O)', '超必殺技を出す（A A+O か D D+O）'], (f, o, T) => T.sup]] },
 ];
 const TUT = { c: 0, mode: 'preview', t: 0, k: new Set(), done: {}, x0: 0, crouchAtk: false, sup: false, ok: {} };
@@ -38682,7 +38683,7 @@ const srOf = f => { const m = f && f.state === 'attack' && f.move, S = m && m.su
   m.onFrame = function (f2, o2, mf) {
     if (S.got) return of && of.apply(this, arguments);
     S.miss = mf > srOpen(m); // (nobody touched yet: the picture plays dimmer, where they stand or stood)
-    if (!S.over && o2.y <= 6 && (o2.x - f2.x) * S.dir > 0) S.px = f2.x + S.dir * Math.min(SR_FAR, (o2.x - f2.x) * S.dir);
+    if (S.a !== 'step' && !S.over && o2.y <= 6 && (o2.x - f2.x) * S.dir > 0) S.px = f2.x + S.dir * Math.min(SR_FAR, (o2.x - f2.x) * S.dir); // (a mark on the floor stays where it is: the picture must not follow whoever stepped off it)
     if (of) { const X = S.a === 'step' ? S.x : S.over && SR_PASS.test(m.id) ? clamp(S.px + S.dir * 220, WALL_L, WALL_R) : S.px, q = Object.create(o2, { x: { value: X, writable: true }, y: { value: 0, writable: true }, vx: { value: 0, writable: true }, vy: { value: 0, writable: true } }); of.call(this, f2, S.over || S.a === 'step' || o2.y > 6 ? q : o2, mf); } // (it flies at the mark, or at the place in front, never after a jumper)
     if (S.over && !S.got) f2.facing = S.dir; };
   S.rc = rc; return r; }; }
@@ -38769,6 +38770,7 @@ const SC_CALM = f => f && (f.key === 'kanade' || f.key === 'kourai');
 { const b = drawFighter; drawFighter = function (f) { if (!SC_CALM(f)) return b.apply(this, arguments); const k = f.kSupT; f.kSupT = 0; try { return b.apply(this, arguments); } finally { f.kSupT = k; } }; }
 { const b = drawSpecSuperBG; drawSpecSuperBG = function () { const HH = fighters.filter(f => SC_CALM(f) && f.kSupT > 0).map(f => [f, f.kSupT]); for (const [f] of HH) f.kSupT = 0; try { b.apply(this, arguments); } finally { for (const [f, v] of HH) f.kSupT = v; }
   for (const [, v] of HH) { ctx.save(); ctx.fillStyle = `rgba(6,4,18,${0.34 * Math.min(1, v / 10)})`; ctx.fillRect(-30, -30, W + 60, H + 60); ctx.restore(); } }; }
+drawAura = function () {}; // (the old oval halo round a body in a counter stance: gone for all fifteen)
 
 </script>
 <script>
@@ -41153,6 +41155,7 @@ const r4Fx = e => { const k = R4[e.id], T = tm(e), { H, n, i, a, mf, r } = T, J 
 { const b = drawSpecSuperBG; drawSpecSuperBG = function () { const F = fighters.filter(f => f.key === 'brawler'), k = F.map(f => f.kSupT); F.forEach(f => f.kSupT = 0); try { return b.apply(this, arguments); } finally { F.forEach((f, i) => f.kSupT = k[i]); } }; }
 }
 }
+LOOK.brawler.upright = 42; // (his head stays off the opponent)
 
 </script>
 <script>
@@ -42426,7 +42429,7 @@ const markX = (e, H, mf) => (e.sr && !e.sr.got ? e.sr.x : tgt(e)) - (e.f.animDX 
 function cloud(x, k, al, fr, flash) { if (k <= .02 || al <= .02) return; ctx.save(); ctx.globalAlpha *= al * k; const s = .55 + .45 * k, B = [[-58, -4, 30, 17], [-30, 8, 36, 24], [6, 13, 42, 28], [40, 5, 34, 21], [66, -5, 26, 14], [0, -7, 68, 16]];
   for (const [dx, dy, rx, ry] of B) LK.ell(x + dx * s + Math.sin(fr * .05 + dx) * 2, CLOUD + dy * s + 1.5, (rx + 2) * s, (ry + 2) * s, '#3d7580'); for (const [dx, dy, rx, ry] of B) LK.ell(x + dx * s + Math.sin(fr * .05 + dx) * 2, CLOUD + dy * s - 1, rx * s, ry * s, '#163440'); LK.ell(x, CLOUD - 12 * s, 54 * s, 7 * s, '#0d222c'); if (flash > 0) LT.orbL(x, CLOUD - 14, 60, P.halo, .7 * flash); ctx.restore(); }
 /* where the water lands: the crown of their head, as low as they are bowed (the floor when they got out) */
-const crown = e => { if (missed(e)) return null; const o = e.o, J = o.lkJ || lkJ(o, o.pose, o.hipUp); return [(o.x - e.f.x - (e.f.animDX || 0)) * e.d + J.head[0] * o.facing * e.d, clamp(J.head[1] + 9 * (o.ch.scale || 1), 40, 180)]; };
+const crown = e => { if (missed(e) || e.sr && !e.sr.got) return null; const o = e.o, J = o.lkJ || lkJ(o, o.pose, o.hipUp); return [(o.x - e.f.x - (e.f.animDX || 0)) * e.d + J.head[0] * o.facing * e.d, clamp(J.head[1] + 9 * (o.ch.scale || 1), 40, 180)]; };
 /* the water breaking there: a low dome and soft drops curving off to both sides */
 const spill = (x, y, a, sp, al) => { const t = clamp((a + 5) / 9, 0, 1), fade = clamp(1 - (a - 6) / 5, 0, 1) * al; if (fade <= .02) return; ctx.save(); ctx.globalAlpha *= fade;
   LT.orbL(x, y, 34 * sp, P.halo, .7); LK.ell(x, y, 25 * sp, 6 * sp, P.mid); LK.ell(x, y + 1.5, 15 * sp, 3.2 * sp, P.core);
@@ -42687,11 +42690,11 @@ const beam = (x0, y0, x1, y1, W, a, al = 1) => { if (a < -1 || a > 12) return; c
   ga(al, () => { LT.add(.2 * th, () => body(W * 1.7 * th, P.halo)); LT.add(.45 * th, () => body(W * .85 * th, P.halo)); ga(.85, () => body(W * .42 * th, P.mid)); body(W * .16 * th + .6, P.core); ga(.7 * th, () => { for (const s of [1, -1]) LK.line([[mix(x0, X, .2) + nx * W * .62 * s, mix(y0, Y, .2) + ny * W * .62 * s], [mix(x0, X, .8) + nx * W * .62 * s, mix(y0, Y, .8) + ny * W * .62 * s]], 1.1, P.core); }); }); };
 const BEAMS = [[64, 36], [-4, 30], [114, 36], [8, 30], [52, 36], [128, 36], [-10, 32], [76, 38], [104, 38], [30, 34]];
 function crossFx(e, H, mf, j) { const n = H.length, T = aim(e), al = alOf(e), y = 82, a = mf - H[j].su + 1, end = j === n - 1;
-  if (!end) { for (let i = Math.max(0, j - 1); i <= j; i++) { const [deg, W] = BEAMS[i % BEAMS.length], ag = mf - H[i].su + 1, c = Math.cos(deg * RAD), s = Math.sin(deg * RAD), L = 290, lo = s > .1 ? Math.min(L, (y - 2) / s) : L, up = s < -.1 ? Math.min(L, (y - 2) / -s) : L, dn = deg % 2 ? 1 : 1;
+  if (!end) { for (let i = Math.max(0, j - 1); i <= j; i++) { const [deg, W] = BEAMS[i % BEAMS.length], ag = mf - H[i].su + 1, c = Math.cos(deg * RAD), s = Math.sin(deg * RAD), L = e.sr && !e.sr.got ? Math.min(290, 84 / Math.max(.12, Math.abs(c))) : 290, lo = s > .1 ? Math.min(L, (y - 2) / s) : L, up = s < -.1 ? Math.min(L, (y - 2) / -s) : L, dn = deg % 2 ? 1 : 1;
       if (i % 2) beam(T + c * up, y + s * up, T - c * lo, y - s * lo, W * (1 + i * .03), ag, al * dn); else beam(T - c * lo, y - s * lo, T + c * up, y + s * up, W * (1 + i * .03), ag, al); }
     pop(e, T - 6, y, 26 + j * 2, j % 2 ? 150 : 30, j * 5); return; }
   /* judgement: the shaft from the sky, then the arm across */
-  beam(T, 420, T, -8, 74, a, al); beam(T - 260, y + 14, T + 260, y + 14, 56, a - 2, al); if (a >= 0) { LT.floor(T, 130, P, a, 21); ga(clamp(1 - (a - 10) / 14, 0, 1) * al, () => { crack(T, T - 110, 26, 1); crack(T, T + 110, 26, 1); }); } pop(e, T, y + 14, 56, -90, 33); }
+  beam(T, 420, T, -8, 74, a, al); { const w = e.sr && !e.sr.got ? 84 : 260; beam(T - w, y + 14, T + w, y + 14, 56, a - 2, al); } if (a >= 0) { LT.floor(T, 130, P, a, 21); ga(clamp(1 - (a - 10) / 14, 0, 1) * al, () => { crack(T, T - 110, 26, 1); crack(T, T + 110, 26, 1); }); } pop(e, T, y + 14, 56, -90, 33); }
 /* a low golden wave running out over the floor, one each side */
 const wave = (x, d, h, al) => { if (al <= .02 || h < 3) return; ga(al, () => { const q = bez([[x - d * 92, 2], [x - d * 20, 5], [x + d * 6, h]], 16); LT.add(.45, () => LK.stroke(q, u => h * .42 * u, [[1, P.halo]])); LK.stroke(q, u => h * .2 * Math.pow(u, 1.2) * (u > .9 ? .5 : 1) + .3, [[1.5, P.deep], [1, P.mid], [.4, P.core]]); taper(bez([[x - d * 66, 2], [x - d * 34, 4], [x - d * 20, h * .55]], 10), 1.8, P.core); }); };
 function sanctFx(e, H, mf, j) { const n = H.length, al = alOf(e);
@@ -42754,7 +42757,8 @@ function superBg(e) { const f = e.f, m = e.mv, H = m.kHits || []; if (!H.length)
 
 /* ---------- power-up, awake sign, win ---------- */
 const edge = (e, al, fr) => { const W = sword(e), h = W.h, u = W.u, s = S(e), at = d => [h[0] + u[0] * d * s, h[1] + u[1] * d * s]; ga(al, () => { LT.add(.35, () => LK.stroke([at(14), at(64), at(116)], v => 7 * Math.sin(v * 3.14) + 1, [[1, P.halo]])); taper([at(16), at(66), at(114)], 2, P.core); const q = (fr % 50) / 50; if (q < .5) LT.star4(...at(mix(16, 116, q * 2)), 9 * Math.sin(q * 2 * 3.14) + 2, .2, P.core, .14); }); };
-const shaft = (x, y1, w, al) => { if (al <= .02) return; LT.add(al * .5, () => fill([[x - w * 1.8, 430], [x + w * .2, 430], [x + w * .5, y1], [x - w * .5, y1]], P.halo)); LT.add(al * .55, () => fill([[x - w * 1.1, 430], [x - w * .5, 430], [x + w * .14, y1], [x - w * .14, y1]], P.mid)); };
+const shaft = (x, y1, w, al) => { if (al <= .02) return; const G = (c, a) => { const g = ctx.createLinearGradient(0, 430, 0, y1); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(.55, `rgba(${c},${a * .6})`); g.addColorStop(1, `rgba(${c},0)`); return g; };
+  LT.add(al, () => { fill([[x - w * .9, 430], [x + w * .5, 430], [x + w * .8, y1], [x - w * .8, y1]], G('255,211,74', .16)); fill([[x - w * .55, 430], [x + w * .2, 430], [x + w * .45, y1], [x - w * .45, y1]], G('255,233,160', .2)); fill([[x - w * .28, 430], [x - w * .06, 430], [x + w * .16, y1], [x - w * .16, y1]], G('255,255,255', .34)); }); };
 function fx(e) {
   const f = e.f, st = e.state, fr = e.fr, J = e.J;
   if (st === 'blockstun' && e.st < 7) { const c = shieldC(e); arch(Math.max(c[0], J.head[0] + 14) + 22, c[1] + 8, 50 * eo(e.st / 3 + .4), 24, 6, 1 - e.st / 7); }
@@ -42911,7 +42915,7 @@ function expressBg(e, H, mf) { const n = H.length, S0 = H[0].su, last = H[n - 1]
   train(nose, tail, e, al * out, e.fr);
   withA(al * out, () => { LT.orbL(-40, 60, 70, pal(e.f) === ANG ? ANG.halo : DEV.halo, .55); for (let i = 0; i < 5; i++) { const x = tail + ((e.fr * 43 + i * 97) % Math.max(60, nose - tail)); LK.stroke([[x - 70, 2], [x - 30, 2], [x, 2]], u => 1.6 * Math.sin(u * 3.14), [[1, CITY.core]]); } }); }
 function expressFx(e, H, mf) { const n = H.length, S0 = H[0].su, last = H[n - 1].su, T = Math.max(90, tgt(e)), j = nowHit(H, mf), al = missed(e) ? .6 : 1;
-  if (mf < S0 - 3) { const k = clamp((mf - 8) / Math.max(1, S0 - 16), 0, 1); if (mf > 8) { withA(.55, () => LK.stroke([[-30, 3], [mix(0, T, k) * .5, 4], [mix(20, T + 90, k), 3]], u => .3 + 2.8 * u * (u > .9 ? (1 - u) * 10 : 1), [[1, CITY.mid], [.35, CITY.core]])); for (let i = 0; i < 2; i++) LT.orbL(-22 + i * 9, 26 + i * 4, 9 + 12 * k, CITY.core, k); } return; }
+  if (mf < S0 - 3) { const k = clamp((mf - 8) / Math.max(1, S0 - 16), 0, 1); if (mf > 8) { withA(.55, () => LK.stroke([[-30, 3], [mix(0, T, k) * .5, 4], [mix(20, T + 90, k), 3]], u => .3 + 2.8 * u * (u > .9 ? (1 - u) * 10 : 1), [[1, CITY.mid], [.35, CITY.core]])); const X = mix(-330, -105, ei(k)); for (let i = 0; i < 2; i++) LT.orbL(X + i * 15, 30 + i * 3, 4 + 7 * k, CITY.core, k); } /* two far headlights, coming */ return; }
   const k = clamp((mf - (S0 - 3)) / 4, 0, 1), run = clamp((mf - S0) / Math.max(1, last - S0), 0, 1), nose = mf < S0 + 1 ? mix(-30, T + 26, ei(k)) : T + 26 + run * 150, out = clamp(1 - (mf - last - 4) / 12, 0, 1);
   withA(al * out, () => { LT.orbL(nose + 4, 34, 34, CITY.core, .9); LT.lance(nose, 30, nose + 190, 14, 26, CITY, 1, 0); LK.disc(nose - 2, 32, 4.5, '#ffffff'); });
   if (j < 0) return; const end = j === n - 1; pop(e, Math.min(T - 6, nose), end ? 74 : 34 + (j % 3) * 18, end ? 66 : 30, CITY, end ? -20 : j % 2 ? 30 : -10, j * 3);
