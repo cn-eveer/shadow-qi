@@ -41,6 +41,12 @@
 
 On a phone or tablet, hold it sideways: the pad is on the left, the buttons on the right. Every fighter's full move list is in the game under **Settings**.
 
+## How it is made
+
+Shadow Qi is made by human hands and AI together. One person decides the concept, characters, rules, balance and look, and has checked and corrected the game again and again. Most of the program was written with AI, and AI was also used to make the drawings and music.
+
+Shadow Qiは、人の手とAIの両方で作ったゲームです。企画、キャラクター、ルール、強さの調整、見た目は一人の作者が決め、確認と直しを重ねました。プログラムの大部分はAIで書き、絵と音楽の制作にもAIを使っています。
+
 ## Copyright and licence
 
 **© 2026 Shadow Qi. All rights reserved.** This is not open-source software. You may play the game for free and publish videos, streams and screenshots of it, also on channels that earn money. Copying, changing, re-uploading, selling or reusing the code, characters, art, sound or data is not permitted without written permission.

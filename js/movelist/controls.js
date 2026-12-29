@@ -46,7 +46,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         </tbody>
       </table></div>
       <h3>Online battle</h3>
-      <p class="note">Pick Online on the title screen, enter your username (required) and choose your fighter. Random match pairs you with whoever else is waiting; to play a friend, one of you creates a room with a number and the other joins with the same number. The host plays on the left. Esc leaves the match. Online play needs the page hosted on the web (for example GitHub Pages).</p>
+      <p class="note">Pick Online on the title screen, enter your username (required) and choose your fighter. Random match pairs you with whoever else is waiting; to play a friend, one of you creates a room with a number and the other joins with the same number. The host plays on the left. Esc leaves the match. Online play needs the page hosted on the web (for example the official page).</p>
       <h3>CPU vs CPU</h3>
       <p class="note">Pick CPU vs CPU on the title screen (or press <kbd>C</kbd> there) to watch the two CPUs fight a full match. The fighter you pick plays on the left and the CPU opponent you pick on the right. They play the sample combos: hit-confirming jabs into launchers, punishing with counters, chasing launched or stunned opponents, and the name of each combo shows under the hit counter. Press <kbd>Esc</kbd> to pause or quit.</p>
       <h3>Training mode</h3>
@@ -107,7 +107,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h3>ノックバック</h3>
       <p class="note">攻撃を受けると後ろに押し出される。壁際で相手が下がれないときは、その分だけ攻撃側が押し戻される。空中でも弱攻撃より強攻撃のほうが大きく飛ぶ。</p>
       <h3>オンライン対戦</h3>
-      <p class="note">タイトル画面でオンラインを選び、ユーザー名（必須）を入力してキャラを選ぶ。ランダムマッチは待っている相手と自動で対戦。友だちと遊ぶときは、片方が番号を決めてルームを作り、もう片方が同じ番号で参加する。ルームを作った側が左。Escで退出。オンライン対戦はWeb上（GitHub Pagesなど）に置いたページで動作します。</p>
+      <p class="note">タイトル画面でオンラインを選び、ユーザー名（必須）を入力してキャラを選ぶ。ランダムマッチは待っている相手と自動で対戦。友だちと遊ぶときは、片方が番号を決めてルームを作り、もう片方が同じ番号で参加する。ルームを作った側が左。Escで退出。オンライン対戦はWeb上に置いたページで動作します。</p>
       <h3>CPU対CPUとトレーニング</h3>
       <p class="note">タイトル画面でCPU対CPUを選ぶ（またはC）と、選んだ2人のCPUが対戦する。コンボ見本のルートを使い、コンボ名がヒット数の下に表示される。トレーニングではKOされず、体力は攻撃を受けていない間に自然に回復。ダミーは最初から自動でガードする。Rで位置リセット、Tでダミーの動き切替（常にガード・立ちガード・しゃがみガード・ジャンプ・ガードなし）、MでMP回復のオン・オフ、Hで当たり判定（赤）とやられ判定（青）の表示、Lで技表（Cまたはタップで3つのタブ：技＝技名とコマンドを1つずつ／コンボ＝コンボ見本の入力／相手＝ダミーの技。▶またはBでダミーがその技を繰り返す反撃練習、■で停止、− +または − = で間隔。合間はダミーの設定どおりに守る）。◀ ▶ または , . で切替。攻撃ごとのフレーム（発生・持続・硬直・硬直差）を画面下に表示。攻撃が当たるかガードされるたびに、その高さ（上段・中段・下段。上や下を通り抜けたら「空振り」）を表示する。⚙設定でオフにできる。</p>
       <p class="note">→→は相手の方向に2回、←←は反対方向に2回押してからボタン。→は相手の方向、←はその反対なので、左右が入れ替わると逆になる。ボタンと一緒に↓を押すと、その必殺技の「上昇版」が出る。</p>
