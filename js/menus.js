@@ -159,7 +159,7 @@ function showMenu() { // the title screen: the modes in one centred column, ever
       ${B('watch', 'CPU VS CPU', 'CPU対CPU')}
       ${B('settings', 'SETTINGS', '設定')}
     </div>
-    <div class="mfoot"><button class="vlink" data-act="opening">${L('Opening', 'オープニング')}</button><span>·</span><button class="vlink" data-act="news">v${APP_VERSION} · ${L('What’s new', '更新情報')}</button></div>
+    <div class="mfoot"><button class="vlink" data-act="opening">${L('Opening', 'オープニング')}</button><span>·</span><button class="vlink" data-act="news">v${APP_VERSION} · ${L('What’s new', '更新情報')}</button><span>·</span><a class="vlink" href="terms.html${L('#en', '')}" target="_blank" rel="noopener">${L('Terms', '利用規約')}</a><span>·</span><a class="vlink" href="privacy.html${L('#en', '')}" target="_blank" rel="noopener">${L('Privacy', 'プライバシー')}</a></div>
   </div>`;
   bindOverlay();
   const f = ov.querySelector('[data-act=start]'); if (f) f.focus({ preventScroll: true });

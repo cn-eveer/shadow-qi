@@ -101,7 +101,7 @@ h1{font-family:var(--hud);font-weight:400;font-size:clamp(24px,3.6vw,36px);line-
 .utoast .pill{background:transparent;color:inherit;border-color:rgba(255,255,255,.35);padding:4px 12px}
 /* the version line on the title screen */
 .ver{margin-top:4px}
-.vlink{font:600 12px var(--body);color:rgba(245,242,255,.72);background:none;border:0;padding:2px 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.vlink{white-space:nowrap;font:600 12px var(--body);color:rgba(245,242,255,.72);background:none;border:0;padding:2px 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 body.mobile .panel.menu .ver{display:none}
 canvas{display:block;width:100%;height:100%}
 .overlay{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:2.5%;overflow:auto;
@@ -403,7 +403,7 @@ body.mobile.hasbar .stage{width:min(100vw - env(safe-area-inset-left,0px) - env(
 .mbtn.p1::before{background:#ff7a96}
 .mbtn.p2{border-color:rgba(110,175,255,.7)}
 .mbtn.p2::before{background:#5db1ff}
-.mfoot{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:clamp(8px,1.4cqw,18px);opacity:.75}
+.mfoot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:clamp(8px,1.4cqw,18px);opacity:.75}
 body.mobile .mbtn{min-height:clamp(24px,9cqh,36px);min-width:0;width:min(100%,34cqw);font-size:clamp(11px,3.6cqh,15px)}
 body.mobile .mlist{gap:clamp(3px,1.4cqh,7px)}
 body.mobile .panel.mainmenu .logo{font-size:clamp(20px,9cqh,38px);margin-bottom:clamp(4px,2cqh,12px)}
