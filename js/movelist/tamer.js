@@ -3,7 +3,7 @@
 document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card tamer" data-tab="tamer" data-lang="en">
       <h2>URU<span>Beast Tamer</span></h2>
-      <p class="blurb">An Ice Age boy with a stone-tipped spear who fights on foot (v1.7.19). His friends are not on screen until he calls them: each appears from behind him on the move's first frame and leaves after its recovery. Don (I, ↓ + I, → → + U, ← ← + U / J, ↓ + P + K) comes in rearing up and Uru rides him for that move (and through his supers); Garu (K, ↓ + K, → → + J / K) bounds in; Sora (→ → + I, ← ← + I / K, air dives) circles and climbs, then dives. → → + I, → → + J and ← ← + J start with the same 6-frame call, so the opponent cannot tell an overhead, a low or a throw apart (崩し). Herd Bond (P + K) makes his blows hit harder for 10 seconds.</p>
+      <p class="blurb">An Ice Age boy with a stone-tipped spear who fights on foot (v1.7.19). His friends are not on screen until he calls them: each appears from behind him on the move's first frame and leaves after its recovery. Don (I, ↓ + I, → → + U, ← ← + U / J, ↓ + P + K) comes in rearing up and Uru rides him for that move (and through his supers); Garu (K, ↓ + K, → → + J / K) bounds in; Sora (→ → + I, ← ← + I / K, air dives) circles and climbs, then dives. → → + I, → → + J and ← ← + J start with the same 6-frame call, so the opponent cannot tell an overhead, a low or a throw apart (崩し).</p>
       <p class="note"><b>Armor (v1.7.14).</b> Don: Stampede Carry has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 20 guard meter, and it cannot be used with the guard meter empty or below 20. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
@@ -33,7 +33,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Sora: Eagle Drop<small>Mid. 5 hits. 22F · −27 guarded · launches.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Hawk Dive<small>Mid. 2 hits. 11F · -12 guarded · spikes them down: bounce.</small></td><td class="cmd">(air) → → + I</td></tr>
           <tr><td>Spin Thrust<small>Mid. 2 hits. 15F · -9 guarded · bounce.</small></td><td class="cmd">(air) ← ← + K</td></tr>
-          <tr class="super"><td>Herd Bond (power-up)<small>1 hit. 10F · -24 guarded · knockdown.</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr class="super"><td>Lv1: Bent Spear Vault (1 bar)<span class="tg jmp">Jump over</span><small>An attack for one bar, in place of a power-up. Hits the body. 4 hits, 140 damage in all (a throw does 120); the last one launches, so a combo can follow. 21F after the flash · −20 guarded · reaches about four tenths of the stage. Invincible until its first blow. A jump goes over it; it can be guarded standing or crouching. Inside a combo it does 80 %.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr class="super"><td>Lv2 Super: Glacier Hunt<small>16 hits. 12F · -20 guarded · knockdown. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2 Super: Glacier Hunt (air)<small>12 hits. 9F · -18 guarded · knockdown. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv3 Super: Wrath of the Earth<small>20 hits. 12F · -40 guarded · launches. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
@@ -45,7 +45,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     </article>
     <article class="card tamer" data-tab="tamer" data-lang="ja">
       <h2>ウル<span>獣使いの少年</span></h2>
-      <p class="blurb">石の穂先の槍で戦う氷河期の少年（v1.7.19から徒歩で戦う）。仲間は呼ぶまで画面にいない：技の最初のフレームにウルの後ろから現れ、硬直が終わると帰る。ドン（I、↓＋I、→→＋U、←←＋U／J、↓＋P＋K）は前足を高く上げて現れ、その技の間だけ（超必殺技は最後まで）ウルが乗る。ガル（K、↓＋K、→→＋J／K）は跳ねながら駆け込む。ソラ（→→＋I、←←＋I／K、空中の急降下）はウルの周りを回って高く上がってから急降下。→→＋I・→→＋J・←←＋Jは同じ6Fの呼び声から始まるので、中段・下段・投げの見分けがつかない（崩し）。群れの絆（P＋K）で10秒間、攻撃が強くなる。</p>
+      <p class="blurb">石の穂先の槍で戦う氷河期の少年（v1.7.19から徒歩で戦う）。仲間は呼ぶまで画面にいない：技の最初のフレームにウルの後ろから現れ、硬直が終わると帰る。ドン（I、↓＋I、→→＋U、←←＋U／J、↓＋P＋K）は前足を高く上げて現れ、その技の間だけ（超必殺技は最後まで）ウルが乗る。ガル（K、↓＋K、→→＋J／K）は跳ねながら駆け込む。ソラ（→→＋I、←←＋I／K、空中の急降下）はウルの周りを回って高く上がってから急降下。→→＋I・→→＋J・←←＋Jは同じ6Fの呼び声から始まるので、中段・下段・投げの見分けがつかない（崩し）。</p>
       <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを20消費し、ガードゲージが空（20未満）のときは出せない。ドン：怒涛の運びは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。</p>
       <div class="scroll"><table>
@@ -75,7 +75,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ソラ：大鷲の急落下<small>中段。5ヒット。発生22F · ガード時−27 · 打ち上げ。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>鷲の急降下<small>中段。2ヒット。発生11F · ガード時-12 · 叩き落としてバウンド。</small></td><td class="cmd">→ → + I（空中）</td></tr>
           <tr><td>回転突き<small>中段。2ヒット。発生15F · ガード時-9 · バウンド。</small></td><td class="cmd">← ← + K（空中）</td></tr>
-          <tr class="super"><td>群れの絆<small>1ヒット。発生10F · ガード時-24 · ダウン。</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr class="super"><td>Lv1：棒高跳び（1ゲージ）<span class="tg jmp">跳び越す</span><small>1ゲージの攻撃（パワーアップの代わり）。上段（胴）。4ヒット、合計140ダメージ（投げは120）。最後の一発で打ち上がり、追撃できる。暗転後21F・ガード−20・ステージの約4割先まで届く。出始めは無敵。ジャンプで跳び越せる。ガードは立ちでもしゃがみでもできる。連続技の中では8割のダメージ。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr class="super"><td>Lv2超必殺技：氷河の狩り<small>16ヒット。発生12F · ガード時-20 · ダウン。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2超必殺技：氷河の狩り（空中）<small>8ヒット。発生9F · ガード時-18 · ダウン。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">← ← + Punch + Kick（空中）</td></tr>
           <tr class="super"><td>Lv3超必殺技：大地の怒り<small>20ヒット。発生12F · ガード時-40 · 打ち上げ。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">→ → + Punch + Kick</td></tr>

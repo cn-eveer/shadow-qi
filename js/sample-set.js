@@ -6,8 +6,8 @@
    What is dropped here still belongs to the CPU (DEMOS). Loaded after every fighter's samples and before cpu-combos.js. */
 var SS_ON = window.SS_ON !== false;
 const SAMPLE_SET = {
-  ninja: { keep: ["Uppercut launcher", "Thunder → Ox → Dog → Dragon", "Air chain"],
-    add: [["↓ + Punch + Kick, ↓ + I~, ← ← + K*, → → + K_, I*, K^, ← ← + J_", "Guard Dash, Ox Horn Uppercut, Bird Wheel Kick, Dragon Drop Kick, Bird Talon Slash, Horse Hoof Drop, Rat Feint Sweep"], ["→ → + K, ↓ + I_, I*, ← ← + K^, → → + I_", "Dragon Drop Kick, Ox Horn Uppercut, Bird Talon Slash, Bird Wheel Kick, Dog Cross Fang"]] },
+  ninja: { keep: ["Uppercut launcher", "Air chain"],
+    add: [["Punch + Kick, J*, → → + U, ← ← + U, → → + K", "Black Horse Gate, Rabbit Flying Kick, Rat Kunai Rain, Sheep Clone Assault, Horse Back Kick"], ["↓ + Punch + Kick, ↓ + I~, ← ← + K*, → → + K_, I*, K^, ← ← + J_", "Guard Dash, Ox Horn Uppercut, Bird Wheel Kick, Dragon Drop Kick, Bird Talon Slash, Horse Hoof Drop, Rat Feint Sweep"], ["→ → + K, ↓ + I_, I*, ← ← + K^, → → + I_", "Dragon Drop Kick, Ox Horn Uppercut, Bird Talon Slash, Bird Wheel Kick, Dog Cross Fang"]] },
   brawler: { keep: [],
     add: [["↓ + Punch + Kick, ↓ + I~, U_, J*, I^", "Guard Dash, Rising Fist, Qi Jab, Air Kick, Air Palm"], ["→ → + I, → → + K, I*, J^, ↓ + K_", "Qi Drive Palm, Shoulder Charge, Air Palm, Air Kick, Qi Sweep"], ["→ → + K, ↓ + I_, K*, ← ← + K^, ← ← + I_, → → + J_", "Shoulder Charge, Rising Fist, Axe Drop, Cyclone Air Kick, Qi Wave, Qi Scoop"], ["← ← + K, ↓ + I_, I*, K^, ↓ + K_", "Cyclone Lariat, Rising Fist, Air Palm, Axe Drop, Qi Sweep"]] },
   staff: { keep: ["Cyclone Cartwheel air chain"],
@@ -19,17 +19,17 @@ const SAMPLE_SET = {
   kappa: { keep: [],
     add: [["↓ + I, I_, ↓ + J_, J_, ↓ + K_", "Surfacing Rake, Geyser Hop, Belly Dive, Ankle Claw, Belly Trip"], ["↓ + Punch + Kick, ↓ + I_, ← ← + K*, J_, K_", "Guard Dash, Surfacing Rake, Shell Drop, Ankle Claw, Belly Trip"], ["↓ + K, → → + K, I_, ← ← + K_, ↓ + J_", "Shell Sweep, Pounce, Geyser Hop, Geyser, Belly Dive"]] },
   gunman: { keep: ["Dynamite: one juggle", "Rain of Lead", "Lead Storm"],
-    add: [["↓ + Punch + Kick, ↓ + I_, → → + K, I*", "Guard Dash, Sky Shot, Jump Shot, Air Fan"], ["↓ + K, ← ← + I, ↓ + I~, → → + U_, J_", "Ground Shot, Make 'em Dance, Sky Shot, Fan the Hammer, Shin Shot"]] },
+    add: [["Punch + Kick, I*, ↓ + I_, ← ← + K*, → → + U_", "Lasso Reel, Air Fan, Sky Shot, Ricochet Dive, Fan the Hammer"], ["↓ + Punch + Kick, ↓ + I_, → → + K, I*", "Guard Dash, Sky Shot, Jump Shot, Air Fan"], ["↓ + K, ← ← + I, ↓ + I~, → → + U_, J_", "Ground Shot, Make 'em Dance, Sky Shot, Fan the Hammer, Shin Shot"]] },
   salary: { keep: ["Overtime Uppercut, devil then angel, short", "Longest: three lifts"],
-    add: [["↓ + I, J_, → → + J_, → → + I*", "Overtime Uppercut, Shin Kick, Wet Floor Slide, Briefcase Meteor"], ["↓ + Punch + Kick, ↓ + I~, → → + J, K_", "Guard Dash, Overtime Uppercut, Wet Floor Slide, Paperwork Storm"]] },
+    add: [["Punch + Kick, → → + J_, ← ← + K, I_, → → + I, ↓ + I_", "Approval Stamp, Wet Floor Slide, Devil Possession, Elevator Uppercut, Savage Maul, Pitchfork Rise", { 1: 155 }], ["↓ + I, J_, → → + J_, → → + I*", "Overtime Uppercut, Shin Kick, Wet Floor Slide, Briefcase Meteor"], ["↓ + Punch + Kick, ↓ + I~, → → + J, K_", "Guard Dash, Overtime Uppercut, Wet Floor Slide, Paperwork Storm"]] },
   alchemist: { keep: ["Clutch: seize", "Ring Wheel", "Anvil Drop", "Sky Grip", "Golem Walk", "Golem Tackle", "Orrery Route", "Armour, close"],
     add: [["↓ + I, U_, → → + I_, → → + I_, → → + I_", "Spiral Uppercut, Rising Stones, Golem Meteor, Rolling Meteor, Falling Mountain"]] },
   kagu: { keep: ["Three rising winds", "Guard Dash: drawn fire", "Kesa, Fire Pillar, Spark Turn, Fire Pillar"],
     add: [["→ → + K, ↓ + I~, U*, ← ← + K_, ↓ + K_", "Fifth Form: Fire Pillar, Rising Wind, Air Thrust, Eleventh Form: Spark Turn, Grass Reap"], ["← ← + K, ↓ + I~, J*, I^, → → + J_", "Ninth Form: Leaping Spark, Rising Wind, Air Reap, Helm Splitter, Fourth Form: Creeping Fire"]] },
   mirai: { keep: ["Roller Kick, Jet Charge", "Typhoon stun", "Jet Charge, catch", "Guard Dash: jet air rave"],
-    add: [] },
+    add: [["Punch + Kick, J*, ← ← + K, → → + I", "Rocket Mallet, Air Heel, Loop Boost, Air Catch"]] },
   tamer: { keep: ["Sky Hunt", "Stampede Wall Crush", "Crossfire (low)"],
-    add: [["↓ + Punch + Kick, ↓ + I_, J*, U^, ↓ + K_", "Guard Dash, Don: Tusk Uppercut, Air Butt, Air Thrust, Garu: Low Bite"], ["K, ← ← + I, ↓ + I_, U*, I^, ↓ + J_", "Garu: Claw Swipe, Sora: Sky Talon, Don: Tusk Uppercut, Air Thrust, Plunging Thrust, Shin Jab"]] },
+    add: [["Punch + Kick, J*, → → + I, → → + U_", "Bent Spear Vault, Air Butt, Hawk Dive, Don: Stampede Carry"], ["↓ + Punch + Kick, ↓ + I_, J*, U^, ↓ + K_", "Guard Dash, Don: Tusk Uppercut, Air Butt, Air Thrust, Garu: Low Bite"], ["K, ← ← + I, ↓ + I_, U*, I^, ↓ + J_", "Garu: Claw Swipe, Sora: Sky Talon, Don: Tusk Uppercut, Air Thrust, Plunging Thrust, Shin Jab"]] },
   kanade: { keep: ["Lullaby", "Set List"],
     add: [["U, → → + K, ↓ + I_, U*, → → + I, → → + I_, ↓ + K_", "Pick Slash, Drum Roll Rush, Cymbal Riser, Air Pick, Key Rain, Grand Lid, Sub Drop"], ["↓ + U, → → + I, ↓ + I_, K*, → → + K, → → + I*, ↓ + J_", "Slap, Grand Lid, Cymbal Riser, Axe Fall, Tom Tumble, Key Rain, Walking Bass"], ["↓ + Punch + Kick, ↓ + I_, U*, → → + I, → → + I_, ← ← + K_", "Guard Dash, Cymbal Riser, Air Pick, Key Rain, Grand Lid, Guitar Smash"], ["↓ + I, U*, → → + K, → → + I*, → → + J_", "Cymbal Riser, Air Pick, Tom Tumble, Key Rain, Knee Slide"], ["J, → → + K, ↓ + I_, J*, ← ← + J", "Bass Line, Drum Roll Rush, Cymbal Riser, Low Octave, Stage Drop"]] },
   kourai: { keep: ["Dragon Emperor", "Thunder Procession"],
@@ -41,12 +41,12 @@ if (SS_ON) { const BT = { U: 'lp', I: 'hp', J: 'lk', K: 'hk' }, WH = { '*': 'air
     const find = n => all.find(d => bare(d.name).includes(n)) || D.find(d => bare(d.name).includes(n) && !/^Counter/.test(bare(d.name)));
     const J = d => d.ja || JA_DEMO[d.name];
     for (const d of all) { if (J(d) && !d.ja) d.ja = { ...J(d) }; if (!D.includes(d)) D.push(d); }
-    const made = T.add.map(([route, labels]) => { const steps = [], L = labels.split(', '); let en = '', jn = '';
+    const made = T.add.map(([route, labels, low]) => { const steps = [], L = labels.split(', '); let en = '', jn = '';
       route.split(', ').forEach((t, i) => { const m = /[*^_~]$/.test(t) ? t.slice(-1) : '', key = m ? t.slice(0, -1) : t, inp = /Punch/.test(key) ? { btn: 'hp', sup: true } : { btn: BT[key.slice(-1)] };
-        if (/^→ →/.test(key)) inp.ff = true; if (/^← ←/.test(key)) inp.bb = true; if (/^↓/.test(key)) inp.down = true;
+        if (/^→ →/.test(key)) inp.ff = true; if (/^← ←/.test(key)) inp.bb = true; if (/^↓/.test(key)) inp.down = true; if (low && low[i]) inp.yMax = low[i]; /* (a blow at floor level waits until they have come down that far) */
         if (m === '*') steps.push(S('W', 'jump', { up: true })); steps.push(S(key, i ? WH[m] || 'cancel' : 'start', inp));
         en += (i ? (m === '*' ? ', jump, ' : m === '_' ? ', then ' : ' ▸ ') : '') + key; jn += (i ? (m === '*' ? '、ジャンプ・' : m === '_' ? '、' : '▸') : '') + key.replace(/ /g, ''); });
-      const a = L[0], z = L[L.length - 1], d = { name: a + ' into ' + z, tail: labels, note: en + '.', steps, ax: 430, bx: 530, ja: { n: ja(a) + 'から' + ja(z), tail: L.map(ja).join('、'), note: jn + '。' } }; D.push(d); return d; });
+      const a = L[0], z = L[L.length - 1], d = { name: a + ' into ' + z, tail: labels, note: en + '.', steps, ax: 430, bx: 530, ...(/^Punch/.test(route) ? { aMeter: 100 } : {}), ja: { n: ja(a) + 'から' + ja(z), tail: L.map(ja).join('、'), note: jn + '。' } }; D.push(d); return d; });
     const kept = T.keep.map(n => { const d = find(n); if (!d) console.warn('sample not found', k, n); else if (J(d) && !d.ja) d.ja = { ...J(d) }; return d; }).filter(Boolean);
     const trick = kept.filter(d => d.trick), plain = [...made, ...kept.filter(d => !d.trick)]; if (made.length) plain.sort((x, y) => x.steps.length - y.steps.length);
     for (const d of [...plain, ...trick, ...strong]) if (!out.includes(d)) out.push(d);

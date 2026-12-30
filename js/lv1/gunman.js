@@ -1,5 +1,5 @@
 'use strict';
-/* JESSIE, Lv1 candidates: a = Wagon Wheel Breaker, b = Lasso Reel, c = Saloon Doors. Wood, iron, rope, powder smoke. Drawing is pure. */
+/* JESSE, Lv1 attack: b = Lasso Reel. Wood, iron, rope, powder smoke. Drawing is pure. */
 (() => {
 const { mix, clamp, ss, eo, ei, rnd, arc, at, alpha, curve, blob, P } = LK, TAU = Math.PI * 2;
 const INK = '#24110a', W0 = '#9c6034', W1 = '#643619', W2 = '#d9a468', FE0 = '#4d5362', FE1 = '#272a34', FE2 = '#b9c2d3', RP = '#dcb476', RPD = '#6b431d';
@@ -39,50 +39,6 @@ const chips = (x, y, a, n, S, a0, sp, sd, life = 30) => { if (a < 0 || a > life)
 /* joints for the layer behind her (her last drawn joints are one frame old there) */
 const JN = e => { if (!lv1Of(e.f)) return JJ(e); const p = lv1Pose(e.f); return lkJ(e.f, p, p.hu != null ? p.hu : hipFor(p)); };
 const mzl = (J, n) => { const h = J['h' + n], q = J['e' + n], a = Math.atan2(h[1] - q[1], h[0] - q[0]); return [h[0] + Math.cos(a) * 23, h[1] + Math.sin(a) * 23, a]; };
-
-/* =====================================================  a. WAGON WHEEL BREAKER  ===================================================== */
-const R = 68;
-const A_GO = [[0, 0], [8, -8], [11, -8], [16, 16], [19, 16], [26, -34], [28, -34], [32, -42], [40, -36], [46, -36], [53, -12], [58, -12], [59, -12], [62, 24], [102, 24]];
-const A_X = [[16, 200], [21, 208], [27, 202], [28, 202], [33, 222], [39, 216], [40, 216], [45, 232], [57, 218]], A_Y = [[16, 0], [20, 12], [26, 0], [28, 0], [32, 16], [38, 0], [40, 0], [45, 20], [51, 0]];
-/* hub in press-point coordinates, its height, its turn */
-function wheelAt(e) { const t = e.t, fx = e.ox - e.x0, aim = clamp(fx - R - 13, 58, 206); let x, y = R; if (t < 9) { x = mix(-178, 34, ss(t / 9)); y += Math.abs(Math.sin(t * .75)) * 7 * (1 - t / 9); } else if (t < 12) x = 34 - 3 * Math.sin((t - 9) / 3 * Math.PI); else if (t < 16) x = mix(34, aim, ei((t - 11) / 5)); else x = aim;
-  let r = -x / R * 1.1; for (const [h, q] of [[28, 1.5], [40, 1.9]]) if (t >= h) r -= q * eo((t - h) / 14); let sq = 0; for (const h of [16, 28, 40]) if (t >= h && t < h + 6) sq = Math.cos((t - h) * 1.1) * (1 - (t - h) / 6); if (t > 46) y += Math.sin(t * 2.4) * 1.6 * k01(t, 46, 57); return { x: x + e.x0, y, r, sq }; }
-function wheel(x, y, r, sq, t) { at(x, y, 0, () => { ctx.scale(1 - .07 * sq, 1 + .05 * sq);
-  ctx.save(); ctx.translate(7, 1); ring(R - 5, 12, INK); ring(R - 5, 9, '#3f210f'); ring(R - 1.5, 3, FE1); ctx.restore();               // its thickness, turned a little away
-  ln([[0, 0], [9, 1]], 26, '#3f210f');
-  for (let i = 0; i < 12; i++) at(0, 0, r + i * TAU / 12, () => { const up = Math.cos(r + i * TAU / 12) > 0; fill([[12, -4.6], [34, -3], [R - 12, -3.6], [R - 12, 3.6], [34, 3], [12, 4.6]], W0, INK, 1.3); fill(up ? [[13, -4], [34, -2.6], [R - 12, -3.2], [R - 12, -.6], [34, -.4], [13, -1]] : [[13, 4], [34, 2.6], [R - 12, 3.2], [R - 12, .6], [34, .4], [13, 1]], W1); ln(up ? [[15, 3], [34, 1.7], [R - 14, 2.2]] : [[15, -3], [34, -1.7], [R - 14, -2.2]], 1.2, W2); });
-  ring(R - 8.5, 16, INK); ring(R - 9, 12, W0); ring(R - 13.2, 3.4, W1); ring(R - 5.6, 2, W2, .9, 3.5); ring(R - 13, 1.4, W2, 3.9, 5.6);
-  at(0, 0, r, () => { for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + .26, c = Math.cos(a), s = Math.sin(a); ln([[c * (R - 15), s * (R - 15)], [c * (R - 4), s * (R - 4)]], 1.6, INK); } });
-  ring(R - 1.4, 6.6, INK); ring(R - 1.4, 4.6, FE0); ring(R - .4, 1.6, FE2, 1.1, 3.3);
-  at(0, 0, r, () => { for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + .5; dot(Math.cos(a) * (R - 9), Math.sin(a) * (R - 9), 1.9, FE2); } });
-  dot(0, 0, 17, INK); dot(0, 0, 15.4, FE0); ring(14, 1.8, FE2, 1.2, 3.4); dot(0, 0, 12, W1); dot(-1.5, 1.5, 9.5, W0);
-  at(0, 0, r * .0 + .28 + Math.sin(r) * .1, () => dyna(t)); }); }
-/* three sticks wedged through the hub, a fuse once the first shot has lit it */
-function dyna(t) { for (const [dy, c, d, l] of [[-7, '#a92c1c', '#6d160e', '#e4694c'], [7, '#b3301f', '#74180f', '#ec7455'], [0, '#cf3d27', '#8b2014', '#ff9172']]) { fill([[-25, dy - 4.6], [25, dy - 4.6], [27, dy], [25, dy + 4.6], [-25, dy + 4.6]], c, '#3a0b07', 1.2); fill([[-25, dy - 4.6], [25, dy - 4.6], [26, dy - 2], [-25, dy - 2]], d); ln([[-22, dy + 2.6], [22, dy + 2.6]], 1.5, l); }
-  for (const x of [-13, 9]) { fill([[x, -12.5], [x + 5, -12.5], [x + 5, 12.5], [x, 12.5]], '#5b3a20', INK, .8); ln([[x + 1.4, -10], [x + 1.4, 11]], 1.3, '#c4955a'); }
-  const b = k01(t, 28, 57), f = [[26, 0], [34, 5], [36, 14], [45, 17]], n = 3 - b * 2.6, i = Math.min(2, Math.floor(n)), u = n - i, tip = [mix(f[i][0], f[i + 1][0], u), mix(f[i][1], f[i + 1][1], u)]; ln([...f.slice(0, i + 1), tip], 3.8, INK); ln([...f.slice(0, i + 1), tip], 2, '#e9d3a2');
-  if (t >= 28) for (let j = 0; j < 7; j++) LT.spike(tip[0], tip[1], j * .92 + t * .8, 1, 7 + rnd(t + j) * 11, 1.6, j % 2 ? F2 : F1); }
-/* the wheel in pieces: spokes and rim sections thrown up in a fan */
-function wreck(x, a, front) { const s = 1 - k01(a, 32, 41); if (s <= 0) return;
-  for (let i = 0; i < 12; i++) { if ((i % 4 === 1) !== front) continue; const q = mix(2.25, .6, (i + rnd(i) * .5) / 12), v = 11 + rnd(i + 3) * 8.5, [X, Y, r] = fly(x + Math.cos(q) * 20, R + Math.sin(q) * 20, Math.cos(q) * v * .78, Math.sin(q) * v, .56, a, 4); at(X, Y, q + r * (i % 2 ? .24 : -.19), () => { fill([[-23, -4.4], [2, -2.8], [22, -3.6], [25, .8], [19, 3.6], [2, 2.8], [-23, 4.4]], W0, INK, 1.3); fill([[-23, -4.4], [2, -2.8], [22, -3.6], [22, -.8], [-23, -1]], W1); ln([[-20, 3], [18, 2.2]], 1.2, W2); }, s); }
-  if (front) return; for (let i = 0; i < 6; i++) { const q = mix(2.2, .5, (i + .5) / 6), v = 12.5 + rnd(i + 40) * 6, [X, Y, r] = fly(x + Math.cos(q) * 40, R + Math.sin(q) * 40, Math.cos(q) * v * .85, Math.sin(q) * v, .54, a, 7), D = .42; at(X, Y, q - Math.PI / 2 + r * (i % 2 ? .13 : -.16), () => { ctx.translate(0, -R + 6); const A = Math.PI / 2; ctx.lineCap = 'butt'; ring(R - 8.5, 16, INK, A - D - .03, A + D + .03); ring(R - 9, 12, W0, A - D, A + D); ring(R - 13, 3.4, W1, A - D, A + D); ring(R - 5.6, 1.8, W2, A - D, A + D); ring(R - 1.4, 6, INK, A - D - .05, A + D + .16); ring(R - 1.4, 4.2, FE0, A - D, A + D + .13); ring(R - .4, 1.4, FE2, A - D * .7, A + D * .5); }, s); } }
-/* the charge: solid tongues of fire, then rolling powder smoke */
-function kaboom(x, y, a) { if (a < 0 || a > 38) return; const g = eo((a + 1) / 10), L = [];
-  for (let i = 0; i < 13; i++) { const q = mix(3.0, .14, i / 12), d = (i % 2 ? 34 + rnd(i) * 22 : 62 + rnd(i) * 22) * g + a * .6; L.push([x + Math.cos(q) * d * 1.2, Math.max(8, y - 14 + Math.sin(q) * d * 1.3 + a * 1.1), (17 + rnd(i + 8) * 15) * (.4 + g * .9), i]); } L.push([x - 22, y - 2 + a * 1.1, 38 * g, 20], [x + 20, y + 4 + a * 1.1, 38 * g, 21], [x, y + 42 * g + a * 1.2, 34 * g, 22]); for (let i = 0; i < 3; i++) L.push([x + (i - 1) * 58 * g, [26, 38, 22][i], [30, 42, 36][i] * (.4 + g * .7), i + 30]);
-  cloud(L, .9 * (1 - k01(a, 9, 37)), a < 7 ? ['#6a2a12', '#a5481b', '#d8712a'] : a < 11 ? ['#46302e', '#75493a', '#b0764f'] : SMK);
-  if (a < 10) { const f = 1 - k01(a, 2, 10), l0 = eo((a + 1.4) / 3); [[1.57, 160, 22], [1.12, 124, 18], [2.02, 130, 18], [.6, 96, 14], [2.55, 92, 14], [.14, 66, 10], [3.0, 64, 10]].forEach(([q, l, w], i) => flame(x + Math.cos(q) * a * 4, y + Math.sin(q) * a * 6, q, l * l0 * (.5 + .5 * f), w * f, i + a)); } }
-const KN = [88, 3, -14, -93];
-const a_ = { n: 'Wagon Wheel Breaker', j: '車輪撃ち', hits: [16, 28, 40, 58], end: 102, reach: 285, vy: 14,
-  K: [[5, P(26, 46, 96, -86, -52, 62, -12, -28, -60, { hd: -4 })], [9, P(-24, 58, 112, -104, -62, 66, -4, -30, -44, { hd: 10 })], [12, P(-32, 62, 118, -84, -30, 122, 10, -6, -34, { hd: 14 })], [14, P(-36, 56, 112, -78, -26, 126, 28, -6, -34, { hd: 15 })], [16, P(-46, 20, 62, -98, -56, 98, 94, -14, -34, { hd: 20 })], [19, P(-42, 14, 58, -96, -50, 92, 86, -14, -36, { hd: 18 })], [24, P(26, -16, 40, -34, 46, 66, 0, -36, -52, { hd: -8 })], [27, P(8, 91, 90, -40, 40, 56, 0, -46, -36, { hd: 0 })], [28, P(8, 91, 90, -40, 40, 56, 0, -46, -36, { hd: 0 })], [31, P(-22, 116, 148, -52, 26, 56, 4, -44, -42, { hd: 10 })], [35, P(-4, 60, 112, 10, 70, 50, 0, -42, -36, { hd: 6 })], [39, P(22, -34, 44, 93, 89, 70, 0, -52, -38, { hd: -10 })], [40, P(22, -34, 44, 93, 89, 70, 0, -52, -38, { hd: -10 })], [43, P(-20, -48, 30, 120, 154, 62, 2, -46, -42, { hd: 6 })], [48, P(24, 24, 84, 40, 104, 84, -6, -20, -72, { hd: -14 })], [52, P(8, 70, 96, 58, 104, ...KN, { hd: -4 })], [57, P(16, 80, 77, 62, 94, ...KN, { hd: -8 })], [58, P(16, 80, 77, 62, 94, ...KN, { hd: -8 })], [61, P(-24, 112, 140, 40, 92, ...KN, { hd: 12 })], [63, P(-12, 96, 158, -34, 40, 48, 2, -34, -40, { hd: 6 })], [82, P(-6, 92, 156, -36, 38, ...KN, { hd: 8 })], [92, P(16, 40, 84, -30, 30, 62, -4, -24, -56, { hd: -6 })]],
-  go: t => tr(A_GO, t), foe: t => ({ x: tr(A_X, t), y: tr(A_Y, t) }),
-  bg(e) { const t = e.t, w = wheelAt(e); if (t < 58) { const al = k01(t, -1, 4); for (let i = 0; i < 3; i++) if (t > 1 && t < 11) dust(-120 + i * 55 + e.x0, t - 1 - i * 2.4, .62, i * 9, 3, -.4); if (t > 11 && t < 30) { dust(30 + e.x0, t - 12, .8, 31, 4, -.6); }
-      alpha(al, () => wheel(w.x, w.y, w.r, w.sq, t)); return; }
-    const a = t - 58, x = w.x; kaboom(x, 62, a); wreck(x, a, false); },
-  fx(e) { const t = e.t, w = wheelAt(e), J = JJ(e);
-    if (t >= 16 && t < 40) { const a = t - 16, bx = w.x + R - 2; clash(bx, 78, 26, a, .5); chips(bx, 74, a, 5, .8, 1.2, 2, 4, 18); if (e.landed) dust(e.ox + 8, a, .8, 14, 4, .5); if (a < 8) dust(J.f2[0], a, .5, 77, 3); }
-    for (const [h, n, sd] of [[28, 1, 3], [40, 2, 8]]) if (t >= h && t < h + 24) { const a = t - h, [mx, my, ma] = shotAt(e, a_, h, n), [gx, gy] = shotAt(e, a_, h + 2, n), Y = Math.min(my, 2 * R - 12), px = w.x - Math.sqrt(Math.max(0, R * R - (Y - R) * (Y - R)));
-      if (a === 0) tracer(mx, my, px, Y, 0); if (a < 6 && Math.abs(ma) < 2) muz(mx, my, Math.min(ma, .5), a, 1, sd); gsmoke(gx, gy, a - 3, sd, .8); clash(px, Y, 30, a, .2); sparks(px, Y, 2.55, 2.0, 13, 8.5, a, sd * 9); chips(px, Y, a, 4, .75, 2.2, 1.6, sd + 40, 20); if (e.landed) { clash(w.x + R, 84, 20, a, .7); dust(e.ox + 10, a, .9, sd, 4, .5); } dust(w.x - 14, a, .7, sd + 5, 3, -.5); }
-    if (t >= 58) { const a = t - 58, [sx, sy, sa] = shotAt(e, a_, 58, 1), [gx, gy] = shotAt(e, a_, 63, 1); tracer(sx, sy, w.x - 10, 66, a); muz(sx, sy, sa, a, 1.1, 5); gsmoke(gx, gy, a - 4, 3, .9); wreck(w.x, a, true); chips(w.x, 60, a, 9, 1.35, 1.5, 2.4, 71, 38); sparks(w.x, 60, 1.57, 2.7, 14, 13, a, 17); } } };
 
 /* =====================================================  b. LASSO REEL  ===================================================== */
 /* a laid rope: dark edge, straw body, twist marks, a lit strand */
@@ -125,44 +81,5 @@ const snap = (x, y, a) => { if (a > 6) return; const g = eo((a + 1) / 4), th = 1
 /* the way of the gun butt */
 function swish(J, n, a, over) { if (a > (over ? 5 : 1)) return; const c = J.sh, r = 62, f = a / 6, q = over ? arc(c[0], c[1], r, r, mix(150, 20, f), -8, 14) : arc(c[0], c[1], r, r, mix(-70, 0, f), 26, 14); LK.stroke(q, u => 7 * u * (1 - f), [[1.25, '#5b3420'], [.85, '#d99a55'], [.3, F2]]); }
 
-/* =====================================================  c. SALOON DOORS  ===================================================== */
-const DW = 52, HX = 60, YB = 38, YT = 116;
-const C_GO = [[0, 0], [7, -8], [10, 0], [18, 0], [29, 58], [31, 62], [36, 40], [43, 42], [47, 42], [50, 36], [58, 88], [62, 90], [82, 90], [100, 78]];
-const C_X = [[16, 168], [30, 168], [34, 182], [40, 168], [44, 168], [60, 168]], C_Y = [[16, 0], [19, 10], [24, 0], [30, 0], [33, 14], [38, 0], [44, 0], [47, 16], [53, 0]];
-const cxOf = e => e.x0 + (e.t < 16 || !e.landed ? clamp(e.ox - e.x0, 150, 240) : mix(clamp(mvOf(e.f).lvFx != null ? (mvOf(e.f).lvFx - mvOf(e.f).lvX) * mvOf(e.f).lvD : 168, 150, 240), 168, ss((e.t - 16) / 6)));
-/* how far each door stands open toward us, degrees (0 = shut across the body) */
-const DL = [[9, 96], [13, 82], [16, 4], [19, 44], [23, 66], [28, 58], [30, 2], [31, -8], [35, 54], [41, 88], [44, 3], [47, 46], [51, 66], [58, 50], [60, 8]], DR = [[9, 96], [13, 84], [16, 4], [20, 38], [24, 62], [30, 60], [32, 76], [36, 46], [41, 88], [44, 3], [47, 40], [51, 62], [58, 46], [60, 8]];
-/* one batwing door. side = 1 hangs on the left post, -1 on the right one; lift = turned up about its hinge (the paddle) */
-function door(hx, side, th, up = 0, dx = 0, dy = 0) { const c = Math.cos(th * LK.RAD), s = Math.sin(th * LK.RAD), my = (YB + YT) / 2; ctx.save(); ctx.translate(hx + dx, my + dy); ctx.scale(side, 1); if (up) ctx.rotate(up); const H = YT - YB, q = (u, v) => [u * DW * c + 1.5, (v - .5) * H * (1 + .26 * s * u)];
-  const top = u => .84 + .16 * Math.cos(u * 3.1) * (u < .5 ? 1 : 1), bot = u => .1 - .1 * Math.cos(u * 3.1), E = []; for (let i = 0; i <= 6; i++) E.push(q(i / 6, top(i / 6))); for (let i = 6; i >= 0; i--) E.push(q(i / 6, bot(i / 6)));
-  if (Math.abs(s) > .12) { const z = 6 * s; fill([q(1, bot(1)), q(1, top(1)), [q(1, top(1))[0] + z, q(1, top(1))[1] - 1], [q(1, bot(1))[0] + z, q(1, bot(1))[1] + 1]], '#3f210f', INK, 1.2); }
-  const shade = s > .55; fill(E, shade ? '#7e4a27' : W0, INK, 1.9); fill([q(.17, .12), q(.83, .2), q(.83, .74), q(.17, .86)], '#3a1d0d');
-  for (let i = 0; i < 6; i++) { const v = i / 6, a = (u, w) => q(u, mix(mix(.12, .2, (u - .17) / .66), mix(.86, .74, (u - .17) / .66), v + w / 6)); fill([a(.17, .12), a(.83, .12), a(.83, .8), a(.17, .8)], shade ? '#8a532c' : '#b87a45'); ln([a(.18, .78), a(.82, .78)], 1.5, W2); }
-  ln([q(.06, top(.06) - .03), q(.35, top(.35) - .03), q(.65, top(.65) - .03), q(.95, top(.95) - .03)], 1.8, W2); ln([q(.93, .2), q(.93, .66)], 1.4, shade ? W0 : W2); ln([q(.08, .08), q(.5, .14), q(.92, .23)], 2.4, W1);
-  for (const v of [.2, .8]) { fill([q(-.02, v - .05), q(.3, v - .035), q(.34, v), q(.3, v + .035), q(-.02, v + .05)], FE0, FE1, 1); const p = q(.24, v); dot(p[0], p[1], 1.7, FE2); }
-  ctx.restore(); }
-/* a turned post with an iron cap, hu = how much of it stands out of the street, lean = falling over backwards */
-function post(x, k, fall, sd) { if (k <= 0) return; const h = 146 * k * Math.cos(fall * 1.5), w = 8; if (h < 3) return; fill([[x - w, 0], [x + w, 0], [x + w, h], [x - w, h]], W0, INK, 1.8); fill([[x + 1.5, 0], [x + w, 0], [x + w, h], [x + 1.5, h]], W1); ln([[x - w + 2, 3], [x - w + 2, h - 3]], 2, W2); ln([[x - 2, h * .1], [x - 1, h * .4], [x - 2.4, h * .55]], 1, W1); ln([[x - 3, h * .62], [x - 2, h * .85]], 1, W1);
-  for (const v of [.31, .73]) if (k > .8) { fill([[x - w - 1, h * v - 4], [x + w + 1, h * v - 4], [x + w + 1, h * v + 4], [x - w - 1, h * v + 4]], FE0, FE1, 1); ln([[x - w, h * v + 2.4], [x + w, h * v + 2.4]], 1.3, FE2); }
-  fill([[x - w - 3, h - 3], [x + w + 3, h - 3], [x + w + 1, h + 4], [x + 4, h + 7], [x + 3, h + 12], [x, h + 17], [x - 3, h + 12], [x - 4, h + 7], [x - w - 1, h + 4]], FE0, FE1, 1.4); ln([[x - w - 1, h + 1.4], [x + 2, h + 1.4]], 1.6, FE2); }
-/* broken street: slabs heaved up round a post's foot */
-function heave(x, a, sd, out) { if (a < 0) return; const g = LK.back(k01(a, 0, 5)) * (1 - out); if (g <= 0) return; for (const [d, w, h, r] of [[-20, 20, 9, .5], [16, 22, 11, -.55], [-5, 16, 7, .15]]) at(x + d, 1, r * g, () => { fill([[-w / 2, -4], [w / 2, -4], [w / 2 - 3, h * g], [-w / 2 + 4, h * g * .8]], '#5f4a3d', '#241811', 1.2); ln([[-w / 2 + 5, h * g * .75], [w / 2 - 4, h * g * .92]], 1.6, '#b08f70'); }); }
-const clods = (x, a, sd, n = 6) => { if (a < 0 || a > 24) return; const s = 1 - k01(a, 17, 24); for (let i = 0; i < n; i++) { const q = 1.57 + (rnd(sd + i) - .5) * 1.7, v = 5 + rnd(sd + i + 6) * 6, [X, Y, r] = fly(x, 4, Math.cos(q) * v, Math.sin(q) * v, .7, a), z = (3 + rnd(sd + i + 9) * 5) * s; at(X, Y, r * .2 + i, () => { fill([[-z, -z * .6], [z * .7, -z * .8], [z, z * .3], [0, z * .8], [-z * .8, z * .4]], '#5f4a3d', '#241811', 1); ln([[-z * .7, z * .35], [0, z * .6]], 1.2, '#b08f70'); }); } };
-const SL = [66, 60, 82, -84];
-/* a door ripped off its hinges: kicked up like a paddle, then away and outward (the near one passes BEHIND her: her face stays free) */
-const torn = (x, d, a, s) => { const g = a < 5 ? eo((a + 1) / 5) : 1, b = Math.max(0, a - 5), [px, py, r] = fly(0, 0, -d * 5.4, 10.5, .56, b, -58), up = 1.75 * g + r * .16; alpha(clamp(s * 1.6, 0, 1), () => door(x - d * (HX - 8), d, 8, up, px, py)); };
-const plank = (x, a, i) => { const q = 2.5 - i * .38, v = 11 + rnd(i + 7) * 6, z = 1 - k01(a, 32, 40), [X, Y, r] = fly(x + (i < 3 ? -72 + i * 14 : 44 + (i - 3) * 14), 88, Math.cos(q) * v * .8, Math.sin(q) * v, .6, a); if (z > 0) splint(X, Y, q + r * (i % 2 ? .22 : -.27), 36 * z, 8 * z, i); };
-const c_ = { n: 'Saloon Doors', j: '両開き', hits: [16, 30, 44, 60], end: 104, reach: 290, vy: 13.5,
-  K: [[4, P(-20, 60, 110, -40, 10, 92, -10, -8, -34, { hd: 6 })], [8, P(-34, 104, 138, -76, -30, 130, 30, -4, -32, { hd: 16 })], [10, P(34, 10, 66, -60, -14, 62, -4, -34, -58, { hd: -10 })], [12, P(38, -4, 52, -66, -24, 72, -14, -18, -76, { hd: -16 })], [16, P(18, 20, 74, -52, 0, 58, -2, -40, -50, { hd: -4 })], [21, P(30, 60, 112, -84, -44, 62, 0, -44, -66, { hd: -10 })], [24, P(16, -30, 40, 50, 100, -26, -60, 48, 6, { hd: -8 })], [27, P(-20, -10, 56, -50, 10, 114, 10, -12, -36, { hd: 8 })], [30, P(-50, -34, 24, -96, -60, 98, 95, -14, -32, { hd: 24 })], [33, P(-44, -40, 16, -92, -54, 92, 84, -14, -34, { hd: 22 })], [38, P(-14, -56, 18, -70, 4, 48, -6, -40, -44, { hd: 4 })], [41, P(-28, -72, 10, -88, -10, 52, -2, -42, -50, { hd: 12 })], [44, P(22, 88, 90, 80, 84, 66, 0, -54, -40, { hd: -14 })], [46, P(24, 85, 88, 77, 82, 66, -2, -54, -40, { hd: -16 })], [50, P(38, 40, 96, 10, 70, 84, -8, -6, -70, { hd: -18 })], [55, P(-46, 76, 112, 40, 100, 74, 60, 70, -84, { hd: 28 })], [59, P(-62, 138, 142, 122, 126, ...SL, { hd: 36 })], [60, P(-62, 138, 142, 122, 126, ...SL, { hd: 36 })], [62, P(-68, 152, 168, 138, 156, ...SL, { hd: 42 })], [65, P(-48, 130, 144, 60, 118, ...SL, { hd: 36 })], [78, P(-44, 126, 144, -10, 60, ...SL, { hd: 34 })], [88, P(8, 60, 104, -30, 30, 88, -2, 0, -88, { hd: 0 })], [96, P(10, 34, 80, -26, 30, 46, -2, -26, -40, { hd: -2 })]],
-  go: t => tr(C_GO, t), foe: t => ({ x: tr(C_X, t), y: tr(C_Y, t) }),
-  bg(e) { const t = e.t, x = cxOf(e), out = k01(t, 94, 102); if (t < 9) return; const k = LK.back(k01(t, 8, 14)), fall = ei(k01(t, 76, 86)); alpha(1 - out, () => { for (const s of [-1, 1]) { post(x + s * HX, k, fall, s); } }); if (t >= 65) { const a = t - 60, s = 1 - k01(a, 26, 34); if (s > 0) torn(x, 1, a, s); if (a < 40) for (let i = 0; i < 3; i++) plank(x, a, i); } for (const s of [-1, 1]) if (t > 84) dust(x + s * HX, t - 85, .7, s + 9, 3); },
-  fx(e) { const t = e.t, x = cxOf(e), J = JJ(e), out = k01(t, 94, 102);
-    if (t >= 9 && t < 34) { dust(J.f1[0] + (t > 18 ? 0 : 0), t - 9, .8, 3, 5); for (let i = 0; i < 4; i++) dust(mix(20 + e.x0, x - HX, i / 3), t - 9 - i, .5, i, 3); }
-    for (const s of [-1, 1]) { heave(x + s * HX, t - 9 - (s > 0 ? 1 : 0), s, out); clods(x + s * HX, t - 9, s * 5 + 9); if (t > 9) dust(x + s * HX, t - 10, .9, s + 20, 4); }
-    if (t >= 10 && t < 60) { const r = (1 - LK.back(k01(t, 9, 14))) * -130, sh = t >= 16 ? Math.sin((t - 16) * 2) * 0 : 0; ctx.save(); if (r < -1) { ctx.beginPath(); ctx.rect(-600, 1, 1600, 600); ctx.clip(); } door(x - HX + 8, 1, tr(DL, t), 0, 0, r + sh); door(x + HX - 8, -1, tr(DR, t), 0, 0, r + sh); ctx.restore(); }
-    for (const [H, sd] of [[16, 1], [30, 2], [44, 3]]) if (t >= H && t < H + 22) { const a = t - H, X = H === 30 ? x - 12 : x, Y = 80; clash(X, Y + 12, H === 44 ? 38 : 30, a, .5); chips(X, Y, a, 6, .95, 1.5, 3, sd * 17, 21); if (e.landed) dust(e.ox, a, .8, sd * 4, 5); if (H === 30) { clash(J.f1[0] + 4, J.f1[1], 24, a, .1); } if (H === 44) for (const n of [1, 2]) sparks(J['h' + n][0] + 10, J['h' + n][1], .3, 2, 5, 6, a, n * 5); }
-    if (t >= 60) { const a = t - 60, s = 1 - k01(a, 26, 34); if (s > 0) for (const d of a < 5 ? [1, -1] : [-1]) torn(x, d, a, s);
-      for (const n of [1, 2]) { const S = shotAt(e, c_, 60, n), Q = shotAt(e, c_, 64, n); muz(S[0], S[1], S[2], a, n === 1 ? .95 : .8, n * 7); if (n === 1) gsmoke(Q[0] + 16, Q[1], a - 4, n, .6); }
-      for (const d of [-1, 1]) { sparks(x + d * (HX - 6), 92, 1.57 - d * .3, 2.6, 9, 10, a, 30 + d * 9); clash(x + d * (HX - 6), 92, 28, a, .4); } chips(x, 80, a, 9, 1.45, 1.57, 2.2, 90, 40); if (a < 40) for (let i = a < 5 ? 0 : 3; i < 6; i++) plank(x, a, i); dust(x, a, .95, 50, 6); if (t < 70) dust(J.f1[0], t - 58, .9, 8, 4, .5); } } };
-LV1.gunman = { a: a_, b: b_, c: c_ };
+LV1.gunman = { b: b_ };
 })();

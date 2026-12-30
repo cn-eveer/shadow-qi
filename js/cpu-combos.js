@@ -6,7 +6,8 @@
    The table is the output of tools/qa/cpu-routes.js: run it again after changing moves or samples. CC_ON = false brings the old choice back. Loaded after every fighter's file. */
 var CC_ON = window.CC_ON !== false;
 const CPU_OK = {
-  ninja: { "Dragon bounce → Rat Dash Kick → flurry": [70,250,70,300,0,190],
+  ninja: { "Black Horse Gate into Horse Back Kick": [70,300,70,300,100,219],
+    "Dragon bounce → Rat Dash Kick → flurry": [70,250,70,300,0,190],
     "Rabbit Moon Leap: anti-air bounce": [200,300,70,300,0,171],
     "Uppercut launcher → Kunai Rain → Clone → Claw": [70,150,70,150,0,211],
     "DP into Lv3": [70,250,70,350,300,185],
@@ -104,7 +105,8 @@ const CPU_OK = {
     "Surfacing Rake into Belly Trip": [70,110,0,-1,0,219],
     "Guard Dash into Belly Trip": [70,300,0,-1,0,260],
     "Crawling Swipe into Belly Dive": [70,150,0,-1,0,287] },
-  gunman: { "Sky Shot: one juggle": [70,200,70,250,0,184],
+  gunman: { "Lasso Reel into Fan the Hammer": [70,300,70,350,100,224],
+    "Sky Shot: one juggle": [70,200,70,250,0,184],
     "Dynamite: one juggle": [70,250,70,250,0,180],
     "Twin Shot into Bank Shot": [250,250,250,300,0,166],
     "Quick Draw into Bullet Hail": [70,300,70,350,200,117],
@@ -118,7 +120,8 @@ const CPU_OK = {
     "Strongest: two lifts, two bounces, finisher": [70,200,70,200,0,289],
     "Guard Dash into Air Fan": [70,350,70,350,0,246],
     "Ground Shot into Shin Shot": [70,200,70,200,0,289] },
-  salary: { "Promotion launcher": [70,150,70,150,0,175],
+  salary: { "Approval Stamp into Hell Uppercut": [70,250,70,300,100,274],
+    "Promotion launcher": [70,150,70,150,0,175],
     "Overtime Uppercut juggle": [70,150,70,150,0,175],
     "Briefcase Smash": [70,300,70,350,0,182],
     "Wet Floor Slide": [70,250,70,300,0,172],
@@ -188,7 +191,8 @@ const CPU_OK = {
     "Pillar into Twelve Lanterns": [70,250,70,250,300,333],
     "Fifth Form: Fire Pillar into Grass Reap": [70,150,70,200,0,289],
     "Ninth Form: Leaping Spark into Fourth Form: Creeping Fire": [70,110,70,150,0,273] },
-  mirai: { "Roller Kick, plunge and heels": [70,150,70,150,0,195],
+  mirai: { "Rocket Mallet into Air Catch": [70,300,70,350,100,225],
+    "Roller Kick, plunge and heels": [70,150,70,150,0,195],
     "Roller Kick, double charge": [70,150,70,150,0,259],
     "Roller Kick, heel, propeller": [70,150,70,150,0,171],
     "Jet Heel, dive, air catch": [70,150,70,150,0,216],
@@ -213,7 +217,8 @@ const CPU_OK = {
     "Guard Dash into Magical Beam": [70,300,70,350,200,206],
     "Typhoon stun into Full Course": [70,110,70,110,300,300],
     "Strongest: two lifts, two bounces, finisher": [70,110,70,150,0,287] },
-  tamer: { "Hunt Chain 1: Don: Uppercut, Sora: Air Sweep, Sora: Spin, Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Charge": [70,150,70,200,0,285],
+  tamer: { "Bent Spear Vault into Don: Stampede Carry": [70,350,70,350,100,238],
+    "Hunt Chain 1: Don: Uppercut, Sora: Air Sweep, Sora: Spin, Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Charge": [70,150,70,200,0,285],
     "Hunt Chain 2: Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut, Sora: Air Butt, Sora: Spin, Don: Charge": [70,150,70,200,0,289],
     "Hunt Chain 5: Don: Uppercut, Sora: Air Thrust, Sora: Spin, Don: Uppercut, Sora: Plunge, Sora: Spin, Don: Uppercut": [70,150,70,200,0,239],
     "Pack Route: Pack Relay": [70,200,70,250,0,239],
@@ -272,7 +277,7 @@ if (CC_ON) for (const k of Object.keys(CPU_OK)) {
   }
 }
 // the command of the blow he has just used: a combo that starts with it goes on from there
-const ccKeyOf = i => i && i.sup && i.down ? '↓ + Punch + Kick' : !i || !i.btn || i.sup || i.grab ? '' : (i.ff ? '→ → + ' : i.bb ? '← ← + ' : i.bf ? '← → + ' : i.down ? '↓ + ' : '') + { lp: 'U', hp: 'I', lk: 'J', hk: 'K' }[i.btn];
+const ccKeyOf = i => i && i.sup && i.down ? '↓ + Punch + Kick' : i && i.sup && !i.ff && !i.bb ? 'Punch + Kick' : !i || !i.btn || i.sup || i.grab ? '' : (i.ff ? '→ → + ' : i.bb ? '← ← + ' : i.bf ? '← → + ' : i.down ? '↓ + ' : '') + { lp: 'U', hp: 'I', lk: 'J', hk: 'K' }[i.btn];
 function ccName(d) { // the name on the screen: no number, and Japanese in a Japanese game (a list of moves is cut to its first part)
   const n = ccBare(d.name), j = d.ja || JA_DEMO[d.name] || {}, cut = (s, max, sep) => { s = ccBare(s); if (s.length <= max) return s; const i = s.search(sep); return i > 7 ? s.slice(0, i) : s.slice(0, max - 1) + '…'; };
   return { text: cut(n, 44, /:/), ja: cut((CC_JA[n] || j.n || d.steps.filter(s => s.key !== 'W').map(s => cmdShow(s.key)).join('、')).replace(/捨て身タックル/, 'ガードダッシュ'), 26, /[：（]/) }; }

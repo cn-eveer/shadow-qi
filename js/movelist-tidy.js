@@ -173,7 +173,7 @@
       if (rows.length < 8 || card.dataset.tab === 'ctl') continue; // (the string tables are one list already)
       const by = { n: [], a: [], s: [], v: [], o: [] }; let g = 'n';
       for (const tr of rows) { if (!tr.classList.contains('sub')) g = group(tr, tr.children[tr.children.length - 1].textContent.trim()); by[g].push(tr); } // (a follow-up stays under its move)
-      for (const k of Object.keys(by)) if (by[k].length) { body.insertAdjacentHTML('beforeend', `<tr class="sec"><td colspan="3">${SEC[k][li]}</td></tr>`); for (const tr of by[k]) body.appendChild(tr); }
+      for (const k of Object.keys(by)) if (by[k].length) { body.insertAdjacentHTML('beforeend', `<tr class="sec"><td colspan="3">${k === 'v' && ['ninja', 'gunman', 'salary', 'tamer', 'mirai'].includes(card.dataset.tab) ? ['Supers', '超必殺技'][li] : SEC[k][li]}</td></tr>`); for (const tr of by[k]) body.appendChild(tr); }
     }
     columns(card, ja); intro(card, ja);
   }

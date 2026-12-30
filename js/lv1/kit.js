@@ -1,6 +1,6 @@
 'use strict';
 /* Lv1 ATTACKS (1 bar, the O button): candidates to replace the passive power-up of seven fighters (owner, 1.8.7: 'a normal attack like super Lv2 / Lv3 ... at least 3 for each ... a bit higher than the throw ... results to juggle').
-   NOT loaded by index.html yet: tools/lv1/lab.js loads it for the videos; the owner picks one per fighter first.
+   js/lv1/game.js puts the picked one on the O button; tools/lv1/lab.js loads a fighter's other candidates for the videos.
    LV1[key][letter] = {
      n, j            name EN / JA
      hits            frames (counted from the press) on which a blow lands; the LAST one launches
@@ -23,15 +23,16 @@ function lv1Pose(f) { const m = f.move, K = m.lv1.K, t = f.mf; let p = t < K[0][
 function lv1Frame(f, o0, mf) {
   const m = f.move, C = m.lv1, o = other(f), d = m.lvD, H = C.hits, N = H.length; f.vx = 0; f.facing = d;
   if (C.go) f.x = clamp(m.lvX + d * C.go(mf), WALL_L, WALL_R);
-  const i = H.indexOf(mf), last = i === N - 1;
-  if (i >= 0 && (i === 0 || m.lvRes)) {
-    const share = last ? 0.36 : 0.64 / (N - 1), want = Math.round(LV1_DMG * (last ? 1 : 0.64 * (i + 1) / (N - 1)));
+  if (m.lvRes !== 'hit') m.recovery = C.end - m.startup - m.active; const i = H.indexOf(mf), last = i === N - 1;
+  if (i >= 0 && (i === 0 || m.lvRes)) { const tk = m.lvK * (o.ch.fused ? o.ch.takeMul : o.key === 'paladin' && o.kAwake > 0 ? AL_OATH.take : 1); // (in a combo like every super; the two power-ups that protect still protect)
+    const share = last ? 0.36 : 0.64 / (N - 1), want = Math.round(LV1_DMG * tk * (last ? 1 : 0.64 * (i + 1) / (N - 1)));
     if (i > 0 && m.lvRes === 'hit') { o.y = Math.min(o.y, 40); }
     const far = i === 0 ? C.reach : 420;
-    const hp = o.hp, hb = boxOf(f, [0, far, 0, 190]), hu = hurtbox(o, false, false);
+    const hp = o.hp, dead = last && m.lvD0 != null && m.lvD0 - want <= 0; if (m.lvC0 == null) m.lvC0 = m.lvK < 1 ? o.cbSup || 0 : 0; if (m.lvD0 == null) m.lvD0 = hp; o.hp = dead ? 1 : hp + 1000; /* (only the last blow can end the round: its own numbers are set below) */ const hb = boxOf(f, [0, far, 0, 190]), hu = hurtbox(o, false, false);
     const res = hu && overlap(hb, hu) ? applyHit(f, o, { type: 'mid', height: 'mid', chip: true, proj: false, str: 1, heavy: true, dmg: Math.max(1, Math.round(LV1_DMG * share)), stun: 60, bstun: 40, push: 0, hitstop: last ? 12 : 7, gdrain: 8, label: C.n, superHit: true, ...(last ? { launch: true, launchVy: C.vy || 14 } : {}) }, d, hb, hu) : null;
-    if (res === 'hit') { m.lvRes = 'hit'; m.lvD0 = m.lvD0 == null ? hp : m.lvD0; o.hp = Math.max(0, m.lvD0 - want); f.hitConnected = true; f.lastResult = res; if (!last) { setState(o, 'hitstun'); o.stun = 60; o.juggle = false; o.vy = 0; } else { m.lvDone = true; m.super = false; } /* (js/anti-air.js holds a super's victim down: this launch is meant to go up) */ game.shake = Math.max(game.shake, last ? 9 : 4); }
-    else if (res === 'block') { m.lvRes = m.lvRes || 'block'; f.hitConnected = true; f.lastResult = res; o.stun = o.st + (last ? Math.max(6, C.end - mf - LV1_GUARD) : 40); }
+    if (res !== 'hit') o.hp = dead ? hp : Math.min(hp, Math.max(1, o.hp - 1000)); if (i === 0 && res !== 'hit') m.lvD0 = null;
+    if (res === 'hit') { m.lvRes = 'hit'; o.hp = Math.max(last ? 0 : 1, m.lvD0 - want); if (m.lvK === 1) { o.cbHp = m.lvD0; o.cbSup = 0; } else o.cbSup = m.lvC0 + m.lvD0 - o.hp; /* (as the opener it counts towards the ceiling of 289, js/combo-cap.js; inside a combo it comes on top, like every super) */ f.hitConnected = true; f.lastResult = res; if (!last) { setState(o, 'hitstun'); o.stun = 60; o.juggle = false; o.vy = 0; } else { m.lvDone = true; m.super = false; } /* (js/anti-air.js holds a super's victim down: this launch is meant to go up) */ game.shake = Math.max(game.shake, last ? 9 : 4); }
+    else if (res === 'block') { m.lvRes = m.lvRes || 'block'; m.recovery = C.end - m.startup - m.active; f.hitConnected = true; f.lastResult = res; o.stun = o.st + (last ? Math.max(6, C.end - mf - LV1_GUARD) : 40); }
     else if (i === 0) m.lvRes = null;
     m.lvN = i + 1; m.lvAt = mf;
   } else if (i >= 0) { m.lvN = i + 1; m.lvAt = mf; }
@@ -40,7 +41,7 @@ function lv1Frame(f, o0, mf) {
   if (m.lvRes === 'hit' && !m.lvDone && C.foe && mf >= H[0]) { const q = C.foe(mf); if (m.lvFx == null) { m.lvFx = o.x; m.lvFy = o.y; } const k = LK.ss((mf - H[0]) / 6); o.x = clamp(LK.mix(m.lvFx, m.lvX + d * q.x, k), WALL_L, WALL_R); o.y = Math.max(0, LK.mix(m.lvFy, q.y || 0, k)); o.vx = o.vy = 0; if (o.state === 'hitstun') o.stun = o.st + 30; }
 }
 function lv1Go(f, k) { lv1Ja(); const C = LV1[f.key][k], o = other(f); f.facing = Math.sign(o.x - f.x) || f.facing;
-  const H = C.hits, su = H[0] - 1; startMove(f, { id: 'lv1' + k, label: C.n, name: C.n.toUpperCase(), lv1: C, lvX: f.x, lvD: f.facing, lvFrom: { ...(f.pose || POSES.idle), hu: null }, startup: su, active: H[H.length - 1] - su + 2, recovery: C.end - H[H.length - 1] - 2, hitbox: null, dmg: 0, wind: 'idle', pose: 'idle', super: true, noPush: true, noSmear: true, poseFn: f2 => lv1Pose(f2), onFrame: lv1Frame });
+  const H = C.hits, su = H[0] - 1; startMove(f, { id: 'lv1_' + f.key, lvK: !srReel(o) ? 1 : SUP_COMBO, label: C.n, name: C.n.toUpperCase(), lv1: C, lvX: f.x, lvD: f.facing, lvFrom: { ...(f.pose || POSES.idle), hu: null }, startup: su, active: H[H.length - 1] - su + 2, recovery: C.end - H[H.length - 1] - 2, hitbox: null, dmg: 0, wind: 'idle', pose: 'idle', super: true, noPush: true, noSmear: true, poseFn: f2 => lv1Pose(f2), onFrame: lv1Frame });
   f.pre = 0; const m = f.move; m.startup = su; m.active = H[H.length - 1] - su + 2; m.recovery = C.end - su - m.active; }
 /* free early after a hit: standing still, his body eases out of the last pose instead of popping into the stance */
 const LV1_EASE = 14;

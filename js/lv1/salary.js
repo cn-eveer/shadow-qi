@@ -1,5 +1,5 @@
 'use strict';
-/* TANAKA, Lv1 candidates: a swivel chair, a giant approval stamp, a jammed copier. Real office furniture, drawn seriously; the comedy is in the acting.
+/* TANAKA, Lv1 attack: b = Approval Stamp. Real office furniture, drawn seriously; the comedy is in the acting.
    Everything is laid out in WORLD px from the press point (x forward, y up) and every pose is baked per frame from hip, feet and hands (two-bone reach), so feet stay planted and hands stay on the props. */
 (() => {
 const { mix, clamp, eo, ei, ss, rnd, RAD } = LK, DEG = 180 / Math.PI, sin = a => Math.sin(a * RAD), cos = a => Math.cos(a * RAD);
@@ -62,79 +62,6 @@ const mine = e => !!(e.mv && e.mv.lv1), res = e => e.landed || (mine(e) && e.mv.
 
 /* the joints as they are drawn this frame (in front of the body only: there they are fresh) */
 const now = (e, J) => { if (!mine(e)) return J; const r = { ...J }; for (const k of ['sh', 'e1', 'h1', 'e2', 'h2', 'head']) r[k] = [e.J[k][0] - e.x0, e.J[k][1]]; return r; };
-
-/* ================= a: THE CHAIR ================= */
-const A = (() => {
-  const H = [18, 28, 38, 54], END = 104;
-  const CX = [[0, -165], [4, -120], [9, -14, 'o'], [13, -20], [18, 34, 'i'], [24, 82, 'l'], [30, 98, 'o'], [32, 98], [42, 172, 'o'], [86, 172], [104, 250, 'i']];
-  const SEAT = [[0, 42], [8, 42], [9, 37, 'o'], [12, 42], [43, 42], [46, 27, 'o'], [49, 36], [52, 30], [53, 26], [54, 40, 'i'], [58, 94, 'l'], [60, 104, 'o'], [62, 97], [65, 101], [72, 100], [86, 42, 'q'], [88, 38, 'o'], [92, 42]];
-  const YAW = [[0, -140], [9, 0, 'o'], [24, 0], [28, 330, 'i'], [38, 540, 'q'], [45, 552], [50, 534], [54, 540], [76, 1080, 'q'], [104, 1190]];
-  const cx = t => at(CX, t), seat = t => at(SEAT, t), yaw = t => at(YAW, t);
-  const S = q => q + 8; // (an ankle on the seat)
-  const B = bake(4, [
-    [4, { x: -3, y: 66, t: -7, f1: [18, 4], f2: [-20, 4], a1: [18, 60], a2: [-62, -30] }],
-    [7, { x: -9, y: 70, t: 9, f1: [18, 4], f2: [-34, 28], a1: [30, 60], a2: [-50, -20] }],
-    [9, { x: -11, y: 78, t: 4, f1: [16, 4], f2: [-50, S(39)], a1: [0, 34], a2: [-46, -22] }, 'o'],
-    [13, { x: -25, y: 75, t: -16, f1: [26, 4], f2: [-58, S(41)], a1: [-78, -14], a2: [-34, -20], hd: 18 }],
-    [16, { x: 6, y: 78, t: 20, f1: [-18, 4], f2: [-32, S(41)], a1: [-30, 40], a2: [-50, -40], hd: -14 }, 'l'],
-    [18, { x: 30, y: 84, t: 40, f1: [-38, 26], f2: [-7, S(41)], a1: [88, 91], a2: [-58, -54], hd: -32 }, 'l'],
-    [23, { x: 76, y: 82, t: 34, f1: [6, 34], f2: [38, S(41)], a1: [100, 106], a2: [-66, -50], hd: -30 }, 'l'],
-    [26, { x: 90, y: 60, t: -6, f1: [120, 34], f2: [112, 28], a1: [0, 34], a2: [-40, -20], hd: 2 }],
-    [28, { x: 94, y: 55, t: -36, f1: [164, 80], f2: [160, 62], a1: [-20, 20], a2: [-48, -28], hd: 28 }, 'o'],
-    [30, { x: 97, y: 54, t: -32, f1: [167, 78], f2: [158, 56], a1: [-24, 10], a2: [-48, -28], hd: 26 }, 'l'],
-    [34, { x: 98, y: 66, t: -10, f1: [130, 10], f2: [84, 5], a1: [-110, -76], a2: [40, 90], hd: 8 }],
-    [36, { x: 101, y: 74, t: -14, f1: [138, 6], f2: [76, 5], a1: [-176, -140], a2: [70, 110], hd: 12 }],
-    [38, { x: 112, y: 62, t: 30, f1: [146, 4], f2: [62, 6], a1: [-286, -292], a2: [-60, -30], hd: -22 }, 'o'],
-    [41, { x: 113, y: 58, t: 40, f1: [146, 4], f2: [62, 6], a1: [-312, -316], a2: [-70, -30], hd: -30 }, 'q'],
-    [45, { x: 106, y: 72, t: 2, f1: [140, 4], f2: [80, 4], a1: [-350, -330], a2: [40, 118], hd: 2 }],
-    [49, { x: 105, y: 46, t: 50, f1: [138, 4], f2: [74, 4], a1: [-424, -400], a2: [20, 40], hd: -40 }],
-    [52, { x: 103, y: 42, t: 54, f1: [138, 4], f2: [72, 4], a1: [-434, -410], a2: [20, 40], hd: -44 }],
-    [54, { x: 101, y: 73, t: -4, f1: [136, 4], f2: [80, 4], a1: [-392, -368], a2: [104, 158], hd: 8 }, 'o'],
-    [56, { x: 97, y: 71, t: -17, f1: [132, 5], f2: [76, 4], a1: [-398, -372], a2: [128, 172], hd: 20 }],
-    [59, { x: 98, y: 72, t: 0, f1: [116, 4], f2: [78, 4], a1: [-352, -342], a2: [20, 40], hd: 0 }],
-    [68, { x: 98, y: 72, t: 6, f1: [116, 4], f2: [78, 4], a1: [-354, -346], a2: [30, 132], hd: 2 }],
-    [78, { x: 98, y: 71, t: 9, f1: [116, 4], f2: [78, 4], a1: [-354, -346], a2: [38, 138], hd: 10 }],
-    [84, { x: 98, y: 50, t: 52, f1: [116, 4], f2: [78, 4], a1: [-380, -376], a2: [-8, 6], hd: -6 }],
-    [90, { x: 98, y: 50, t: 50, f1: [116, 4], f2: [78, 4], a1: [-380, -376], a2: [-8, 6], hd: -6 }],
-    [98, { x: 98, y: 72, t: 4, f1: [116, 4], f2: [78, 4], a1: [-338, -322], a2: [8, 20], hd: 0 }],
-  ], t => { const w = ramp(t, 46, 49) * (t < 54 ? 1 : 0), b = ramp(t, 6, 8) * (1 - ramp(t, 14, 17)); return w > 0 ? { h2: [cx(t) - 25, seat(t) - 5, w] } : b > 0 ? { h2: [cx(t) - 27, seat(t) + 46, b] } : null; });
-  B.K.forEach(k => { const p = k[1]; while (p.a1u < -180) { p.a1u += 360; p.a1l += 360; } }); // (the front arm goes round once)
-  const foe = t => ({ x: at([[18, 172], [23, 212, 'l'], [28, 190], [32, 214, 'o'], [37, 184], [44, 176, 'o'], [54, 174]], t), y: t < 44 ? at([[18, 4], [24, 12], [26, 8], [31, 34, 'o'], [36, 40], [38, 36, 'l'], [40, 52, 'o'], [44, 43, 'i']], t) : seat(t) + 1 });
-  /* a real five-star chair: yaw turns the legs, the levers and the backrest */
-  const chair = (x, s, yw, t, al) => fade(al, () => { const sq = s < 30; shade(x, 40); const legs = []; for (let i = 0; i < 5; i++) { const a = yw + 18 + i * 72; legs.push([cos(a) * 36, sin(a), a]); } legs.sort((a, b) => b[1] - a[1]);
-    for (const [lx, z] of legs) { const ex = x + lx, ey = 11 - z * -2.6; L([[x, 20], [x + lx * .55, 17 - z * -1.5], [ex, ey]], 7, EDGE); L([[x, 20], [x + lx * .55, 17 + z * 1.5], [ex, ey]], 4.6, z > .2 ? '#3a4152' : '#5d6679'); L([[x, 21.4], [ex, ey + 1.4]], 1.1, '#aab4ca'); dot(ex, 5 + z * 1.6, 5, '#10131b'); dot(ex, 5 + z * 1.6, 1.9, '#8b93a6'); }
-    const top = s - 10, mid = Math.min(top, 38), up = Math.max(0, top - 38); // the gas lift: three tubes
-    if (up > 0) { const m2 = 38 + up * .5; rr(x - 3.2, 30, x + 3.2, top, 1, '#dfe6f2', 1.6); F([[x - 3, 30], [x - .8, 30], [x - .8, top], [x - 3, top]], '#8792aa'); rr(x - 5, 30, x + 5, m2, 1.5, '#9aa5bb', 1.6); F([[x - 5, 30], [x - 2, 30], [x - 2, m2], [x - 5, m2]], '#5e687e'); L([[x + 2.6, 32], [x + 2.6, m2 - 2]], 1.1, '#eef3ff'); rr(x - 6, m2 - 3, x + 6, m2 + 2, 1.5, '#3a4152'); }
-    rr(x - 7, 13, x + 7, mid, 2, '#39404f', 1.8); L([[x + 3.4, 16], [x + 3.4, mid - 3]], 1.4, '#8d98af'); rr(x - 8.5, mid - 6, x + 8.5, mid - 1, 2, '#4a5264');
-    /* backrest on its curved bar */
-    const c = -cos(yw), bw = 5 + 17 * Math.abs(sin(yw)), bx = x + c * 27, lean = c * 5; LK.curve([[x + c * 8, s - 8], [x + c * 27, s - 6], [bx + lean * .3, s + 16], [bx + lean * .6, s + 30]], 7, EDGE); LK.curve([[x + c * 8, s - 8], [x + c * 27, s - 6], [bx + lean * .3, s + 16], [bx + lean * .6, s + 30]], 4.4, '#4a5264');
-    const Q = (u, v) => [bx + u * bw + lean * (v / 50), s + 14 + v]; curveS([Q(-1, 0), Q(-1.12, 26), Q(-.95, 53), Q(0, 58), Q(.95, 53), Q(1.12, 26), Q(1, 0), Q(0, -3)], '#2f7f86', 2.6); curveS([Q(-1, 1), Q(-1.1, 26), Q(-.9, 50), Q(-.45, 53), Q(-.55, 26), Q(-.4, 0)], '#1d565e'); LK.curve([Q(-.7, 53), Q(0, 56), Q(.8, 51), Q(1, 30)], 1.8, '#8fd6d2'); if (bw > 12) { L([Q(-.8, 18), Q(.8, 18)], 1.2, '#1d565e'); L([Q(-.8, 36), Q(.8, 36)], 1.2, '#1d565e'); }
-    /* seat: pan, cushion squashed by his weight, piping, the lever */
-    const d = sq ? 2 : 0; rr(x - 22, s - 13, x + 22, s - 7, 3, '#2b303d', 1.6); L([[x + 10, s - 10], [x + 27 * Math.max(.4, cos(yw)), s - 9]], 3, '#8d98af'); dot(x + 27 * Math.max(.4, cos(yw)), s - 9, 2.8, '#d8483a');
-    curveS([[x - 32, s - 8], [x - 33, s - 1], [x - 26, s + 2 - d], [x, s - 1 - d], [x + 27, s + 3 - d], [x + 35, s - 1], [x + 33, s - 9], [x, s - 9]], '#2f7f86', 2.6); curveS([[x - 31, s - 7.5], [x - 30, s - 4], [x, s - 5], [x + 32, s - 4], [x + 32, s - 8], [x, s - 8.6]], '#1d565e'); LK.curve([[x - 27, s + .6 - d], [x, s - 1.6 - d], [x + 27, s + 1.6 - d], [x + 32, s - 1]], 1.6, '#8fd6d2'); });
-  const alphaC = t => cl(t / 5) * (1 - ramp(t, 95, 103));
-  const swirl = (t, a, c) => { const k = t - a; if (k < 0 || k > 9) return; const f = cl((k - 4) / 5); for (const [y, r, w] of [[70, 66, 4.6], [54, 54, 3], [88, 48, 2.4]]) { const P = []; for (let i = 0; i <= 12; i++) { const an = -150 + k * 34 + i * 13; P.push([100 + cos(an) * r, y + sin(an) * r * .22]); } smear(P, w, c, (1 - f) * .85); } };
-  const bg = W_((e, t) => { const J = B.J(t), al = alphaC(t), fxp = foeX(e); let a;
-    if (t > 13 && t < 30) { const k = ramp(t, 14, 18) * (1 - ramp(t, 24, 30)); for (let i = 0; i < 4; i++) { const y = [30, 58, 92, 112][i], x = J.x - 34 - i * 7; smear([[x - 60 - 50 * rnd(i) - 30 * k, y], [x - 40, y], [x, y]], 1.9, [[1, i % 2 ? '#fff1dc' : '#ffb7a0']], k * .7); } }
-    papers(t - 16, 16, 88, 5, 3, { dir: 160, spr: 90, v: 6 }); papers(t - 21, 60, 96, 4, 13, { dir: 150, spr: 90, v: 6 });
-    a = since(e, 18); papers(a, 160, 104, 7, 40, { dir: 80, spr: 170, v: 9 }); a = since(e, 38); papers(a, fxp - 10, 116, 6, 60, { dir: 90, spr: 180, v: 8 }); a = since(e, 54); papers(a, cx(54), 100, 11, 80, { dir: 90, spr: 150, v: 13, life: 44, w: 14 });
-    swirl(t, 25, [[1, '#8fd6d2'], [.4, '#f2fffd']]); if (al > 0) chair(cx(t), seat(t), yaw(t), t, al); });
-  const fx = W_((e, t) => { const J = now(e, B.J(t)), X = cx(t), own = mine(e); let a;
-    /* casters: sparks and dust where rubber meets the boards */
-    dust(t - 3, X, 4, 5, { dir: -1, v: 30 }); dust(t - 15, -18, 6, 8, { dir: -1, v: 60, r: 10 }); for (const [q, x] of [[18, 20], [21, 48], [24, 72], [30, 84], [36, 130], [40, 160]]) bits(t - q, x - 6, 5, 6, q, ['#ffd98a', '#ff9a4a', '#fff4d0'], { dir: 150, spr: 60, v: 7, long: 2.4, s: 2.4, life: 10 }); dust(t - 27, 104, 5, 21, { v: 40 }); dust(t - 38, 146, 5, 31, { v: 40 }); dust(t - 44, 172, 6, 33, { v: 50 }); dust(t - 86, 172, 4, 70, { v: 30 });
-    if (own) { if (t >= 14 && t < 34 || t >= 52 && t < 62) tie(e, J, t < 34 ? 172 : 238, t < 34 ? 36 * ramp(t, 14, 18) : 32 * ramp(t, 52, 55) * (1 - ramp(t, 58, 62)), t);
-      if (t >= 16 && t < 23) { const p = caseTip(J, 46), l = 96 * ramp(t, 15, 18); smear([[p[0] - l, p[1] - 9], [p[0] - l * .4, p[1] - 3], [p[0], p[1]]], 14, [[1, '#c98a4a'], [.45, '#fff0cf']], .7 * (1 - ramp(t, 19, 23))); }
-      if (t > 34 && t < 43) { const Q = [], z = Math.min(t, 39); for (let q = Math.max(34, z - 3.5); q <= z; q += .25) { const i = Math.floor(q), k = q - i, A1 = B.J(i), B1 = B.J(i + 1), an = V => Math.atan2(V.h1[1] - V.sh[1], V.h1[0] - V.sh[0]), a0 = an(A1); let a1 = an(B1); if (a1 - a0 > 3.2) a1 -= 6.283; if (a0 - a1 > 3.2) a1 += 6.283; const g = mix(a0, a1, k), r = 78; Q.push([mix(A1.sh[0], B1.sh[0], k) + Math.cos(g) * r, mix(A1.sh[1], B1.sh[1], k) + Math.sin(g) * r]); } if (Q.length > 2) smear(Q, 16, [[1, '#c98a4a'], [.5, '#ffe3ad'], [.2, '#fffaf0']], .85 * (1 - ramp(t, 39, 43))); }
-      brief(e, J); if (t > 45 && t < 54) sweat(J, t); if (t > 78 && t < 90) sweat(J, t, 1); }
-    /* the blows */
-    a = since(e, 18); if (a >= 0) { const x = own ? caseTip(J, 46)[0] : 170; crack(a, x, J.h1[1], 38, 0, 2); bits(a, x, J.h1[1], 8, 4, ['#d9b566', '#fff4d0', '#c98a4a'], { dir: 20, spr: 150, v: 9, long: 1.8 }); }
-    a = since(e, 28); crack(a, 172, 78, 36, 10, 7); bits(a, 172, 76, 9, 9, ['#e8dccc', '#b79a86', '#ffffff'], { dir: 40, v: 8 });
-    a = since(e, 38); crack(a, 184, 112, 42, -40, 12); bits(a, 184, 112, 10, 19, ['#ffd98a', '#c98a4a', '#fff4d0'], { dir: 40, spr: 200, v: 9, long: 1.8 });
-    /* the gas lift lets go: a skirt of cold vapour low on the boards */
-    if (t > 46 && t < 54) dust((t * 2) % 9, X, 4, 41, { v: 34, r: 5, life: 9 }); a = t - 54; dust(a, X, 10, 57, { v: 150, r: 9, life: 13 });
-    dust(a, X, 14, 50, { v: 96, r: 13, life: 22 }); a = since(e, 54); crack(a, X, seat(54) + 8, 50, 90, 17); bits(a, X, 44, 14, 29, ['#ffd98a', '#fff4d0', '#8fd6d2', '#dfe6f2'], { dir: 90, spr: 150, v: 12, long: 2, life: 18 }); });
-  return { n: 'Briefcase Chair Charge', j: '椅子特攻', hits: H, end: END, reach: 200, vy: 10.5, K: B.K, go: B.X, foe, bg, fx, B };
-})();
 
 /* ================= b: THE STAMP ================= */
 const INK = '#c4232b', INKD = '#8a1420', INKL = '#f0625a';
@@ -204,78 +131,6 @@ const Bm = (() => {
   return { n: 'Approval Stamp', j: '決裁印', noCase: true, hits: H, end: END, reach: 235, vy: 10.5, K: B.K, go: B.X, foe, bg, fx, B };
 })();
 
-/* ================= c: THE COPIER ================= */
-const C_ = (() => {
-  const H = [18, 32, 44, 60], END = 106;
-  const CX = [[0, -270], [4, -150, 'i'], [10, 36, 'o'], [13, 30], [18, 84, 'l'], [24, 134, 'o'], [59, 134], [61, 142, 'o'], [65, 139], [86, 139], [103, 330, 'i']];
-  const LID = [[0, 0], [22, 0], [27, 76, 'o'], [29, 82], [32, 18, 'i'], [34, 24, 'o'], [38, 46, 'o'], [42, 40], [44, 9, 'i'], [46, 13, 'o'], [49, 9], [59, 9], [62, 104, 'o'], [66, 98], [78, 100], [84, 0, 'i'], [86, 7, 'o'], [88, 0, 'i']];
-  const cx = t => at(CX, t), lid = t => at(LID, t), hinge = t => [cx(t) - 62, 79], onLid = (t, d) => { const h = hinge(t), a = lid(t); return [h[0] + cos(a) * d - sin(a) * 9, h[1] + sin(a) * d + cos(a) * 9]; };
-  const B = bake(4, [
-    [4, { x: -14, y: 62, t: -24, f1: [18, 4], f2: [-44, 4], a1: [-50, -20], a2: [-70, -50], hd: 18 }],
-    [8, { x: -51, y: 66, t: 2, f1: [-14, 4], f2: [-88, 4], a1: [40, 60], a2: [-20, 40], hd: -4 }],
-    [13, { x: -82, y: 56, t: 4, f1: [-46, 4], f2: [-116, 4], a1: [30, 80], a2: [20, 80], hd: 4 }],
-    [18, { x: -32, y: 58, t: 42, f1: [2, 4], f2: [-98, 5], a1: [70, 90], a2: [60, 90], hd: -32 }, 'l'],
-    [22, { x: 8, y: 60, t: 40, f1: [46, 4], f2: [-56, 5], a1: [80, 90], a2: [70, 90], hd: -32 }],
-    [27, { x: 24, y: 72, t: 2, f1: [48, 4], f2: [6, 4], a1: [110, 130], a2: [100, 130], hd: 2 }],
-    [29, { x: 20, y: 74, t: -14, f1: [44, 10], f2: [0, 4], a1: [130, 150], a2: [120, 150], hd: 12 }],
-    [32, { x: 40, y: 64, t: 40, f1: [58, 4], f2: [-14, 6], a1: [60, 80], a2: [50, 80], hd: -28 }, 'i'],
-    [35, { x: 38, y: 58, t: 36, f1: [58, 4], f2: [6, 4], a1: [60, 80], a2: [50, 80], hd: -26 }],
-    [38, { x: 50, y: 84, t: 14, f1: [52, 20], f2: [18, 22], a1: [40, 60], a2: [30, 60], hd: -8 }],
-    [41, { x: 72, y: 136, t: 8, f1: [104, 118], f2: [66, 104], a1: [120, 150], a2: [-110, -140], hd: -4 }, 'q'],
-    [44, { x: 90, y: 101, t: -16, f1: [142, 116], f2: [134, 100], a1: [96, 130], a2: [-60, -20], hd: 12 }, 'i'],
-    [47, { x: 89, y: 104, t: -4, f1: [138, 108], f2: [118, 72], a1: [40, 70], a2: [-40, -10], hd: 4 }],
-    [51, { x: 53, y: 94, t: 14, f1: [66, 30], f2: [44, 28], a1: [30, 60], a2: [-50, -30], hd: -8 }],
-    [54, { x: 25, y: 66, t: 8, f1: [40, 4], f2: [-6, 4], a1: [20, 60], a2: [-20, 20], hd: -4 }],
-    [57, { x: 16, y: 71, t: -14, f1: [38, 58], f2: [2, 4], a1: [-20, 40], a2: [40, 100], hd: 10 }],
-    [60, { x: 20, y: 71, t: -26, f1: [82, 50], f2: [2, 4], a1: [-50, -20], a2: [50, 90], hd: 18 }, 'i'],
-    [62, { x: 20, y: 71, t: -20, f1: [80, 48], f2: [2, 4], a1: [-40, -10], a2: [40, 80], hd: 14 }],
-    [65, { x: 20, y: 70, t: 2, f1: [42, 4], f2: [0, 4], a1: [30, 60], a2: [-10, 10], hd: 0 }],
-    [72, { x: 34, y: 66, t: 26, f1: [54, 4], f2: [2, 4], a1: [70, 100], a2: [-8, 4], hd: -12 }],
-    [86, { x: 34, y: 64, t: 30, f1: [54, 4], f2: [2, 4], a1: [70, 100], a2: [-8, 4], hd: -16 }],
-    [92, { x: 42, y: 56, t: 48, f1: [72, 4], f2: [4, 4], a1: [80, 110], a2: [-50, -30], hd: -30 }],
-    [100, { x: 38, y: 72, t: 3, f1: [54, 4], f2: [18, 4], a1: [30, 70], a2: [6, 16], hd: 0 }],
-  ], t => { const X = cx(t), push = ramp(t, 9, 12) * (1 - ramp(t, 23, 25)), slam = ramp(t, 25, 27) * (1 - ramp(t, 35, 37)), sit = ramp(t, 43, 44) * (1 - ramp(t, 48, 50)), lean = ramp(t, 68, 72) * (1 - ramp(t, 88, 90)), pull = ramp(t, 2, 4) * (1 - ramp(t, 6, 8));
-    if (push > 0) return { h1: [X - 66, 78, push], h2: [X - 66, 60, push] }; if (slam > 0) return { h1: [...onLid(t, 46), slam], h2: [...onLid(t, 32), slam] }; if (sit > 0) return { h2: [70, 92, sit] }; if (lean > 0) return { h1: [X - 58, 92, lean] }; if (pull > 0) return { h2: [Math.max(X + 40, -58), 78, pull] }; return null; });
-  const foe = t => { const q = at([[18, [204, 3]], [22, [248, 12], 'o'], [27, [196, 72], 'o'], [30, [146, 42], 'i'], [32, [146, 36]], [35, [148, 46], 'o'], [38, [147, 40]], [44, [147, 34], 'i'], [47, [148, 42], 'o'], [52, [147, 38]], [60, [147, 38]]], t); return { x: q[0], y: q[1] }; };
-  const BEI = '#d9ceb6', BED = '#a4967b', BEL = '#f6eeda', GAP = '#6f644f';
-  const jolt = t => { let y = 0; for (const h of [32, 44, 60]) { const a = t - h; if (a >= 0 && a < 7) y += [-2, 3, 5, 3, 0, 1, 0][a] * (h === 60 ? 1.2 : 1); } return y; };
-  const drawer = t => t < 60 ? 0 : 34 * eo((t - 59) / 3) * (1 - ramp(t, 82, 88));
-  const tray = t => at([[14, 0], [18, 36, 'i'], [21, 30, 'o'], [30, 26], [104, 26]], t);
-  const machine = (t, al) => fade(al, () => { const x = cx(t), y = jolt(t), x0 = x - 65, x1 = x + 65, d = drawer(t), tr = tray(t); shade(x, 72);
-    for (const q of [-52, -34, 36, 54]) { rr(x + q - 4, 7, x + q + 4, 14, 1, '#4a4c56'); dot(x + q, 5.4, 5.4, '#14161d'); dot(x + q, 5.4, 2, '#8b93a6'); }
-    ctx.save(); ctx.translate(0, y);
-    /* the by-pass tray on the far side: what hits them in the gut */
-    if (tr > 1) { F([[x1 - 4, 60], [x1 + tr, 66], [x1 + tr, 70], [x1 - 4, 66]], '#8f8268', 2.2); F([[x1 - 4, 64], [x1 + tr, 68.4], [x1 + tr, 70], [x1 - 4, 66]], BEL); rr(x1 + tr - 4, 62, x1 + tr + 3, 73, 1.5, '#5a5f6e', 1.8); }
-    rr(x0, 12, x1, 78, 5, BEI, 3); F([[x0 + 1, 14], [x0 + 14, 14], [x0 + 14, 76], [x0 + 1, 76]], BED); F([[x0 + 14, 13], [x1 - 3, 13], [x1 - 3, 17], [x0 + 14, 17]], BED); L([[x0 + 3, 76.6], [x1 - 4, 76.6]], 2, BEL);
-    L([[x0 + 15, 55], [x1 - 2, 55]], 1.8, GAP); L([[x0 + 15, 53.4], [x1 - 2, 53.4]], 1, BEL);
-    /* two paper drawers; the lower one shoots out when he kicks it */
-    for (const [a, b, o] of [[36, 52, 0], [18, 34, d]]) { if (o > 1) F([[x0 + 22 + o, a], [x1 - 6, a], [x1 - 6, b], [x0 + 22 + o, b]], '#2c2720'); rr(x0 + 20 + o, a, x1 - 6 + o, b, 2, o ? '#e2d8c2' : BEI, 1.8); rr(x0 + 20 + o, a, x1 - 6 + o, a + 4, 1, BED); L([[x0 + 23 + o, b - 1.6], [x1 - 9 + o, b - 1.6]], 1.4, BEL); rr(x - 12 + o, a + 6, x + 22 + o, a + 11, 2, '#4a4438'); L([[x - 10 + o, a + 6.6], [x + 20 + o, a + 6.6]], 1, '#8f846c'); if (o > 6) for (let i = 0; i < 3; i++) L([[x1 - 6, b + 1 + i * 1.6], [x1 - 8 + o, b + 1 + i * 1.6]], 1.4, i % 2 ? '#cfccd0' : '#f3efe4'); }
-    /* vents, control panel with its green display and one red lamp */
-    for (let i = 0; i < 5; i++) L([[x0 + 3.5, 26 + i * 5], [x0 + 11, 26 + i * 5]], 1.6, '#6d624d');
-    F([[x - 6, 57], [x1 - 4, 57], [x1 - 4, 74], [x - 2, 74]], '#363b49', 1.4); rr(x + 2, 61, x + 24, 71, 1.5, '#12301f'); rr(x + 4, 63, x + 22, 69, 1, t >= 32 ? '#9df5a4' : '#5fbf78'); L([[x + 6, 66], [x + (t % 12 < 6 ? 15 : 19), 66]], 1.4, '#12301f'); for (let i = 0; i < 6; i++) dot(x + 31 + (i % 3) * 6, 62.5 + (i > 2 ? 6 : 0), 2, i === 5 ? '#6fd08a' : '#c9ccd6'); dot(x1 - 10, 66, 3, t >= 44 && t % 8 < 5 ? '#ff4a3a' : '#7a2a26');
-    if (t >= 60) { const k = ramp(t, 60, 62); F([[x0 + 1, 40], [x0 + 9 * k, 48], [x0 + 5 * k, 53], [x0 + 1, 58]], '#7a6d55'); L([[x0 + 9 * k, 48], [x0 + 15 * k, 58]], 1.2, GAP); L([[x0 + 9 * k, 48], [x0 + 14 * k, 38]], 1.2, GAP); }
-    ctx.restore(); });
-  const lidDraw = (t, al) => fade(al, () => { const x = cx(t), h = hinge(t), a = lid(t), y = jolt(t);
-    F([[x - 58, 77 + y], [x + 60, 77 + y], [x + 54, 84 + y], [x - 52, 84 + y]], '#2a3a3c', 2); L([[x - 50, 83 + y], [x + 50, 83 + y]], 1.4, '#8fd6d2');
-    put(h[0], h[1] + y + 1, a, () => { rr(-3, 0, 124, 11, 4, BEI, 2.8); rr(-2, 0, 123, 4, 2, a > 25 ? '#eceef0' : BED); L([[2, 9.6], [119, 9.6]], 1.8, BEL); rr(108, 2, 126, 8, 2, '#4a4438'); L([[30, 7], [84, 7]], 1, BED); }); dot(h[0], h[1] + y + 2, 5, '#4a4c56'); dot(h[0], h[1] + y + 2, 2, '#aab4ca'); });
-  /* the scan: a bright green bar runs along the glass and throws a thin fan of light up behind them */
-  const scan = (t, a) => { const k = t - a; if (k < 0 || k > 11) return; const x = cx(t) + mix(-46, 56, k / 11), f = 1 - ramp(k, 8, 11); for (const [w, l, q, c] of [[11, 66, .4, '#7dffa0'], [7, 92, .5, '#a8ffbe'], [3, 116, .9, '#e2ffe8']]) fade(q * f, () => F([[x - w, 84], [x + w, 84], [x + l * .12, 84 + l]], c)); fade(f, () => rr(x - 9, 80, x + 9, 85, 2, '#eaffee')); };
-  /* the jam comes out in one piece: a concertina of paper, thirty sheets folded */
-  const jam = t => { const a = t - 59; if (a < 0 || a > 30) return; const h = 128 * LK.back(cl(a / 6)) * (1 - ei((a - 14) / 16)), X = cx(t) + 14, n = 9, sway = q => Math.sin(q * 2.6 + t * .24) * 9 * q * cl(a / 8); if (h < 4) return; for (let i = 0; i < n; i++) { const y0 = 80 + h * i / n, y1 = 80 + h * (i + 1) / n, w = 27 + 3 * Math.sin(i), s0 = sway(i / n), s1 = sway((i + 1) / n), d = i % 2 ? 1 : -1; F([[X - w + s0 - d * 3, y0], [X + w + s0 - d * 3, y0], [X + w + s1 + d * 3, y1], [X - w + s1 + d * 3, y1]], i % 2 ? '#f6f2e8' : '#c9c6cf', 1.6); if (h > 60 && i % 2) L([[X - w * .6 + (s0 + s1) / 2, (y0 + y1) / 2], [X + w * .4 + (s0 + s1) / 2, (y0 + y1) / 2]], 1.4, '#8a8fa2'); } };
-  const bg = W_((e, t) => { const al = cl(t / 5) * (1 - ramp(t, 96, 104)), X = cx(t); let a;
-    if (t > 13 && t < 25) { const k = ramp(t, 14, 18) * (1 - ramp(t, 21, 25)); for (let i = 0; i < 4; i++) smear([[X - 170 - 40 * rnd(i), 24 + i * 20], [X - 110, 24 + i * 20], [X - 66, 24 + i * 20]], 2.2, [[1, '#f6eeda']], k * .6); }
-    scan(t, 32); scan(t, 45); jam(t); lidDraw(t, al);
-    papers(t - 33, X + 74, 74, 6, 40, { dir: 55, spr: 70, v: 12, life: 40, w: 24, fig: true }); papers(t - 45, X + 74, 74, 8, 60, { dir: 60, spr: 110, v: 14, life: 40, w: 25, fig: true }); papers(t - 61, X + 10, 150, 9, 80, { dir: 90, spr: 200, v: 13, life: 42, w: 24, fig: true }); a = 0; });
-  const fx = W_((e, t) => { const J = now(e, B.J(t)), own = mine(e), al = cl(t / 5) * (1 - ramp(t, 96, 104)), X = cx(t); let a; if (al > 0) machine(t, al);
-    dust(t - 3, -150, 6, 5, { dir: -1, v: 60 }); dust(t - 10, 80, 5, 7, { v: 40 }); dust(t - 15, -10, 6, 9, { dir: -1, v: 60 }); dust(t - 20, 190, 5, 12, { dir: 1, v: 40 }); for (const q of [15, 17, 19]) bits(t - q, cx(q) - 52, 5, 6, q, ['#ffd98a', '#ff9a4a', '#fff4d0'], { dir: 150, spr: 60, v: 7, long: 2.4, s: 2.4, life: 10 }); dust(t - 54, 20, 5, 22, { v: 30 }); dust(t - 86, X, 6, 24, { v: 80 });
-    a = since(e, 18); crack(a, cx(t) + 98, 70, 44, 0, 2); bits(a, 186, 72, 9, 4, ['#f6eeda', '#fff4d0', '#a4967b'], { dir: 30, spr: 160, v: 9, long: 1.7 });
-    a = since(e, 32); crack(a, 168, 92, 46, 30, 7, '#efffe8', '#9df5a4'); bits(a, 168, 92, 10, 14, ['#9df5a4', '#f6eeda', '#a4967b'], { dir: 60, spr: 180, v: 9, long: 1.7 });
-    a = since(e, 44); crack(a, 164, 94, 50, 20, 12, '#efffe8', '#9df5a4'); bits(a, 160, 90, 14, 24, ['#d9ceb6', '#4a4c56', '#9df5a4', '#f6eeda'], { dir: 80, spr: 200, v: 10, long: 1.3, spin: 1 }); dust(t - 44, X, 8, 26, { v: 90, r: 9 });
-    a = t - 60; crack(a, X - 64, 48, 34, 180, 19); a = since(e, 60); crack(a, 152, 98, 54, 90, 17); bits(t - 60, X, 84, 14, 34, ['#d9ceb6', '#4a4c56', '#f6eeda', '#ffd98a'], { dir: 90, spr: 150, v: 11, long: 1.3, spin: 1, life: 20 }); dust(t - 60, X, 10, 36, { v: 100, r: 11, life: 18 });
-    if (own && t > 47 && t < 58) sweat(J, t, 2); if (own && t > 68 && t < 90) sweat(J, t, 2); });
-  return { n: 'Copier Jam', j: 'コピー地獄', noCase: true, hits: H, end: END, reach: 266, vy: 10.5, K: B.K, go: B.X, foe, bg, fx, B };
-})();
-
-const API = { a: A, b: Bm, c: C_ };
+const API = { b: Bm };
 LV1.salary = API;
 })();
