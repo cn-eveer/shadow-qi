@@ -654,6 +654,7 @@ function comboStep(f, o, steps, st, out) {
   else if (s.when === 'utPress') go = !!(f.ut && !f.ut.buf); // (Miles: a U-Turn, pressed as soon as his run special or the first U-Turn has made contact)
   else if (s.when === 'reset') go = free && o.state === 'stand' || free && o.state === 'crouch'; // (the same trick again, once the partner is back on their feet)
   else if (s.when === 'near') { if (!free) { st.nearT = 0; return out; } if ((st.nearT = (st.nearT || 0) + 1) <= (s.inp.wait || 0)) return out; if (dist > demoClose(f, o, s.inp.reach || 70)) { out.h = fwd; return out; } go = true; } // (walk up to them, after a pause, then the press: a throw)
+  else if (s.when === 'orHit') go = o.state === 'hitstun' && f.state === 'attack' && !!f.move && !!(f.golem && f.golem.act && f.golem.act.res === 'hit'); // (Hohen: a jab that hit goes straight into the golem's charge)
   else if (s.when === 'gwOwn') go = free && !hwBare(f) && o.state === 'knock' && o.juggle; // (Hohen himself, once the golem's last blow has landed)
   else if (s.when === 'lyRoute') go = !!(f.lyR && f.lyR.alive && f.lyR.hit && !f.lyR.buf && (f.state !== 'attack' || !f.move || f.mf >= f.move.startup + f.move.active + f.move.recovery - 6)); // (Lyra's Spell Route: the next press in the last 6 frames of the step, once it has made contact)
   else if (s.when === 'chain') go = f.state === 'attack' && f.move && f.move.chain && !f.chainQ && f.mf >= 2;

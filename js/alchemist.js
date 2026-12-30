@@ -14,7 +14,7 @@
      · it has its own health (it can be beaten apart) and lasts thirty seconds before it crumbles; either way it's rebuilt.
    Its blows are resolved from the golem's own position, so a defender guards relative to whoever is attacking. */
 CHARS.alchemist = {
-  name: 'HOHEN', title: 'Golem Doctor', nameJa: 'ホーエン', titleJa: 'ゴーレム博士', dmgMul: 1.15, scale: 1, walk: 1.8, back: 1.5, jumpX: 2.8, noDash: true, jumpV: 17, jugDmg: 1,
+  name: 'HOHEN', title: 'Golem Doctor', nameJa: 'ホーエン', titleJa: 'ゴーレム博士', dmgMul: 1.15, scale: 1, walk: 2.5, back: 1.9, jumpX: 2.8, jumpV: 17, jugDmg: 1,
   pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.6, auraCol: '255,200,120', fxCol: '255,200,120',
   meterMax: 300, // (1.6.10: three bars like the others — P + K the golem armour (1 bar), ← ← + P + K Magnum Opus (2 bars), and in the armour → → + P + K the Great Core Cannon (3 bars))
   // (no stone limit and no stone gauge any more: he throws one stone at a time, as often as he likes)
