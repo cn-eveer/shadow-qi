@@ -5,35 +5,32 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card salary" data-tab="salary" data-lang="en">
       <h2>TANAKA<span>Salaryman</span></h2>
       <p class="blurb">An ordinary office worker in a suit and tie, briefcase in hand, with a tiny angel and a tiny devil riding on his shoulders. He fights with what an office has: business cards, a necktie, the briefcase, a stapler, a sheet of paper that cuts like a blade, the morning train. His signature is the Devil Possession: the Rush Hour Express thunders through.</p>
-      <p class="note"><b>Armor (v1.7.14).</b> Paper Cut Dash has armor only while the blow is out (its active frames; none in the start-up or the recovery): it absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 20 guard meter, and it cannot be used with the guard meter empty or below 20. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
+      <p class="note"><b>Armor (v1.7.14).</b> Holy Ascension (as the angel) has armor only while the blow is out (its active frames; none in the start-up or the recovery): it absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 20 guard meter, and it cannot be used with the guard meter empty or below 20. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every blow's hit box is his fist, foot, briefcase or palms in the pose it is struck in; each move has its own pose and footwork (scurrying in behind a business card, a plain step, a lunge, a plant) and its own paper, dust or spark on the strike.</p>
       <p class="note"><b>Auto guard.</b> Standing still, he guards by himself (except throws). The moment he moves or attacks he can be hit like anyone else.</p>
       <p class="note"><b>The angel and the devil.</b> They are still on his shoulders: ← ← + I calls the angel and ← ← + K the devil, in every form (the standard one and both possessed ones). Only one spirit at a time: calling the other one swaps the form (also in the middle of a combo; free), calling the same one does nothing, and there is no cooldown before he can possess from his normal form again. The call is instant: he can act on the very next frame, a button pressed during it comes out at once. It can be done in the middle of a combo, straight out of a hit (not out of a special that was guarded): <b>if he possesses during a combo, the lift and bounce count of that combo starts again (twice in one combo at most)</b>. Each form has its own commands. The Lv3 is the Devil Possession itself.</p>
-      <p class="note"><b>Pace.</b> Light normals come out in 14–16 frames, heavy ones in 19–21; a jab of a string comes only after the one before it has recovered, so strings are steady, not a flurry.</p>
-      <p class="note"><b>Three modes, three speeds (v1.7.16).</b> Start-up / recovery / guard / hit (first blow, up close):<br>
-        <b>Normal</b> 15–18F start, 13–18F recovery, guard −2…−14, hit +2…+4 (U 15/13/−4, I 17/16/−12, K 17/16/−10, Paper Cut 16/14/−6, Smash 18/18/−12, Rush Hour 18/16/−10, Dogeza 18/18/−14).<br>
-        <b>Angel</b> slow start 18–24F, fast recovery 10–18F, hard to punish: guard 0…−12, hit +2…+5 (each move in the table below).<br>
-        <b>Devil</b> quick start 12–18F, slow recovery 17–24F, easy to punish: guard −8…−24, hit +4…+6 (each move in the table below). Knockdown and launching blows have no hit plus (they put the opponent down).<br>
-        A normal now plays out its whole recovery before a technique: U then ← → + K cannot cancel into it.</p>
+      <p class="note"><b>Pace.</b> A jab of a string comes only after the one before it has recovered, so strings are steady, not a flurry.</p>
+      <p class="note"><b>Three modes.</b> <b>Normal</b>: average. <b>Angel</b>: little damage, hard to punish. <b>Devil</b>: big damage, long recovery, easy to punish. The numbers of every move are in its row.<br>
+        A normal plays out its whole recovery before a technique: U then ← → + K cannot cancel into it.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Business Card Jab<small>High. 10F · −4 guarded · +2 on hit. A business card held out at their face as he scurries in, papers fluttering.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Shin Kick<small>Low. 10F · −6 guarded · +2 on hit. A kick at the shin.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Briefcase Swing<small>High. 14F · −12 guarded · +3 on hit. The briefcase over his shoulder, then down through them.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Rush Shove<small>High. 14F · −10 guarded · +4 on hit. A lunging shove with both hands.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Pen Stab<small>High. 11F · −10 guarded · +3 on hit. A pen stabbed out from a crouch.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Stapler Smack<small>Low. 11F · −12 guarded · +3 on hit. The stapler smacked at the shin.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Overtime Uppercut<small>High. 15F · −16 guarded · launches. A fist from the floor, for a promotion.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Briefcase Trip<small>Low. 14F · −16 guarded · +4 on hit. The briefcase swept along the floor at their feet.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Business Card Jab<small>High. 10F · −6 guarded · +2 on hit (+4 counter) · 10F recovery. A business card held out at their face as he scurries in, papers fluttering.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Shin Kick<small>Low. 10F · −12 guarded · +1 on hit (+3 counter) · 10F recovery. A kick at the shin.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Briefcase Swing<small>High. 14F · −8 guarded · +4 on hit (+7 counter) · 14F recovery. The briefcase over his shoulder, then down through them.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Rush Shove<small>High. 14F · −12 guarded · knocks them down · 18F recovery. A lunging shove with both hands.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Pen Stab<small>High. 11F · −6 guarded · +2 on hit (+4 counter) · 10F recovery. A pen stabbed out from a crouch.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Stapler Smack<small>Low. 11F · −12 guarded · +1 on hit (+3 counter) · 10F recovery. The stapler smacked at the shin.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Overtime Uppercut<small>High. 16F · −12 guarded · +3 on hit, launches on a counter hit · 20F recovery. A fist from the floor, for a promotion.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Briefcase Trip<small>Low. 14F · −16 guarded · +1 on hit (+3 counter) · 12F recovery. The briefcase swept along the floor at their feet.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Card Flick / Air Knee / Air Briefcase Drop / Air Heel Kick<small>Jump attacks (half damage of the ground blows).</small></td><td class="cmd">U / J / I / K in the air</td></tr>
           <tr><td>Briefcase Meteor<small>Mid. The briefcase driven down on them from the air: knockdown, 70 damage.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Express Dive<small>Mid. A diving kick from the air: a bounce, 70 damage.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Business Card<small>High. 15F up close (the flight adds time from afar) · −2 guarded · +4 on hit. A business card flung flat across the stage; long hit-stun and guard-stun, so from far away he is ahead after it. 32.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Stapler Toss<small>High. 18F up close (the flight adds time from afar) · −8 guarded · +12 on hit. The office stapler lobbed in an arc. 46.</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>Paper Cut Dash<span class="tg arm">Armor</span><small>High. 17F planned (it lands at 10F up close, 25F from 300 px) · −17 guarded · knockdown. A crouched run across the stage, a sheet of paper held out like a blade.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Briefcase Smash<small>Mid, mid. 16F up close (17F from afar) · −18 guarded · launches. A desperate leap, the briefcase brought down.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Wet Floor Slide<small>Low. 17F planned (lands 12–26F by distance) · −18 guarded · bounces them. He sets down a sign and slips past it, feet first.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Rush Hour Kick<small>High (body). Knockdown. "I'm late!" A flying kick; from further away he runs in first. Armor break: it goes straight through armor (except the Guard Dash). First hit on frame 14, 40F recovery, −28 guarded.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Paper Cut Dash<small>High (body). 15F · −8 guarded · +2 on hit (+4 counter) · 16F recovery. A crouched run across the stage, a sheet of paper held out like a blade.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Briefcase Smash<small>Mid, mid. 21F · −25 guarded · launches · 34F recovery. A desperate leap, the briefcase brought down.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Wet Floor Slide<small>Low. 20F · −18 guarded · knocks them down · 22F recovery. He sets down a sign and slips past it, feet first.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Rush Hour Kick<small>High (body). 15F · −24 guarded · knocks them down · 34F recovery. "I'm late!" A flying kick; from further away he runs in first. Armor break: it goes straight through armor (except the Guard Dash).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Bow Parry<small>Counter. Ready on the 8th frame, a 10-frame window; a blow that lands on him is answered with a rising apology that launches. Only throws and the Guard Dash beat it.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Rebuttal Rush<small>Counter. Ready on the 8th frame, dashes forward about 110 px; a blow that lands on him in the 15-frame window is answered at once with an unblockable strike, 52 damage, +12 on hit. 37F in all if it catches nothing. Angel form: Halo Rush, the same. It answers everything: low, body and head blows, attacks from the air, shots, magic and armored attacks (only throws and the Guard Dash beat it). A success gives 30 MP. What touches you close up is hit back; a long weapon bounces off and its owner reels; a shot flies back; a spell on the spot breaks.</small></td><td class="cmd">← ← + J</td></tr>
           <tr class="super"><td>Angel Possession<small>The little angel rises off his shoulder, grows behind him and steps into him (instant and free: he can act at once). For 10 s: every blow he lands mends him (+18 HP on a hit, +6 on a guard), his guard meter refills fast, guarding costs half, the damage of the blow that hit him last can be won back (it flows back after a moment; the next hit replaces what was left to recover), he takes 15% less (and deals 10% less). His moves change to the ones in the Angel form table; ← ← + K swaps to the devil.</small></td><td class="cmd">← ← + I</td></tr>
@@ -50,18 +47,18 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p>Slow to start, quick to recover, hard to punish. Every blow he lands heals him.</p>
       <div class="scroll" data-form="angel"><table>
         <tbody>
-          <tr><td>Feather Flick<small>High (head). 11F · 0 guarded · +2 on hit.</small></td><td class="cmd">U</td></tr>
-          <tr><td>Pilgrim Step<small>Low. 11F · −2 guarded · +2 on hit.</small></td><td class="cmd">J</td></tr>
-          <tr><td>Halo Swing<small>High (body). 15F · −4 guarded · +3 on hit.</small></td><td class="cmd">I</td></tr>
-          <tr><td>Wing Gust<small>High (body). 15F · −6 guarded · knockdown.</small></td><td class="cmd">K</td></tr>
-          <tr><td>Quill Prick<small>High (body). 12F · −2 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Sandal Sweep<small>Low. 12F · −2 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Halo<small>High (head). 16F · −16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Wing Sweep<small>Low. 15F · −4 guarded · +5 on hit.</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>Divine Jab<small>High (head). 17F up close · −14 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Halo Fist<small>High (body). Knockdown. Armor break: it goes straight through armor (except the Guard Dash). First hit on frame 15, 40F recovery, −28 guarded. Inside a combo it launches.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Glide<small>Low. 17F up close · −16 guarded · bounces them.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Ascension<span class="tg arm">Armor</span><span class="tg aa">Anti-air</span><small>High (body). 19F up close · −19 guarded · launches. Armor while the blow is out (one hit), and it wins against jump attacks.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Feather Flick<small>High (head). 11F · −6 guarded · +2 on hit (+4 counter) · 10F recovery.</small></td><td class="cmd">U</td></tr>
+          <tr><td>Pilgrim Step<small>Low. 11F · −12 guarded · +1 on hit (+3 counter) · 10F recovery.</small></td><td class="cmd">J</td></tr>
+          <tr><td>Halo Swing<small>High (body). 15F · −8 guarded · +4 on hit (+7 counter) · 14F recovery.</small></td><td class="cmd">I</td></tr>
+          <tr><td>Wing Gust<small>High (body). 15F · −12 guarded · knocks them down · 18F recovery.</small></td><td class="cmd">K</td></tr>
+          <tr><td>Quill Prick<small>High (body). 12F · −6 guarded · +2 on hit (+4 counter) · 10F recovery.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Sandal Sweep<small>Low. 12F · −12 guarded · +1 on hit (+3 counter) · 10F recovery.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Rising Halo<small>High (head). 16F · −11 guarded · +3 on hit, launches on a counter hit · 18F recovery.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Wing Sweep<small>Low. 15F · −16 guarded · +1 on hit (+3 counter) · 12F recovery.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Divine Jab<small>High (head). 15F · −5 guarded · +4 on hit (+7 counter) · 11F recovery.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Halo Fist<small>High (body). 15F · −24 guarded · knocks them down · 34F recovery. Armor break: it goes straight through armor (except the Guard Dash). Inside a combo it launches.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Glide<small>Low. 18F · −18 guarded · knocks them down · 18F recovery.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Ascension<span class="tg arm">Armor</span><span class="tg aa">Anti-air</span><small>High (body). 20F · −25 guarded · launches · 36F recovery. Armor while the blow is out (one hit), and it wins against jump attacks.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Blessing<small>Not an attack: he prays and gets health back. A hit stops it.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Halo Rush<small>Counter. The same as his normal Rebuttal Rush: ready on the 8th frame, 15F window, 52 damage, +12 on hit.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Dogeza Uppercut<span class="tg aa">Anti-air</span><small>High (body). 15F up close · −10 guarded · launches.</small></td><td class="cmd">← → + K</td></tr>
@@ -73,18 +70,18 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p>Quick to start, slow to recover, hits hardest. He takes 15% more damage.</p>
       <div class="scroll" data-form="devil"><table>
         <tbody>
-          <tr><td>Claw Swipe<small>High (head). 9F · −8 guarded · +4 on hit.</small></td><td class="cmd">U</td></tr>
-          <tr><td>Tail Trip<small>Low. 9F · −8 guarded · +4 on hit.</small></td><td class="cmd">J</td></tr>
-          <tr><td>Hell Hook<small>High (body). 13F · −12 guarded · +5 on hit.</small></td><td class="cmd">I</td></tr>
-          <tr><td>Horn Charge<small>High (body). 13F · −14 guarded · knockdown.</small></td><td class="cmd">K</td></tr>
-          <tr><td>Low Claw Jab<small>High (body). 10F · −10 guarded · +5 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Cloven Stomp<small>Low. 10F · −10 guarded · +5 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Hell Uppercut<small>High (head). 14F · −20 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Tail Sweep<small>Low. 13F · −14 guarded · +6 on hit.</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>Beast Lunge<span class="tg arm">Armor</span><small>High (body). 16F up close · −17 guarded · knockdown. Armor while the blow is out (one hit).</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Savage Claws<small>High (body). Knockdown. Armor break: it goes straight through armor (except the Guard Dash). First hit on frame 13, 40F recovery, −28 guarded. Inside a combo it bounces them.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Crawling Claw<small>Low. 16F up close · −18 guarded · launches.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Hellfire<span class="tg aa">Anti-air</span><small>High (body). 19F · −24 guarded · launches. It wins against jump attacks.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Claw Swipe<small>High (head). 9F · −6 guarded · +2 on hit (+4 counter) · 10F recovery.</small></td><td class="cmd">U</td></tr>
+          <tr><td>Tail Trip<small>Low. 9F · −12 guarded · +1 on hit (+3 counter) · 10F recovery.</small></td><td class="cmd">J</td></tr>
+          <tr><td>Hell Hook<small>High (body). 13F · −8 guarded · +4 on hit (+7 counter) · 14F recovery.</small></td><td class="cmd">I</td></tr>
+          <tr><td>Horn Charge<small>High (body). 13F · −12 guarded · knocks them down · 18F recovery.</small></td><td class="cmd">K</td></tr>
+          <tr><td>Low Claw Jab<small>High (body). 10F · −6 guarded · +2 on hit (+4 counter) · 10F recovery.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Cloven Stomp<small>Low. 10F · −12 guarded · +1 on hit (+3 counter) · 10F recovery.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Hell Uppercut<small>High (head). 18F · −25 guarded · launches · 34F recovery.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Tail Sweep<small>Low. 13F · −16 guarded · +1 on hit (+3 counter) · 12F recovery.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Beast Lunge<small>High (body). 19F · −14 guarded · +2 on hit (+4 counter) · 24F recovery.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Savage Claws<small>High (body). 16F · −27 guarded · knocks them down · 38F recovery. Armor break: it goes straight through armor (except the Guard Dash). Inside a combo it bounces them.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Crawling Claw<small>Low. 19F · −20 guarded · knocks them down · 22F recovery.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Hellfire<span class="tg aa">Anti-air</span><small>High (body). 23F · −26 guarded · launches · 35F recovery. It wins against jump attacks.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Beckon<small>Counter. He waves you closer; hit him while he does and he claws back.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Hell Chain<small>A chain that catches from afar and drags them in. It cannot be guarded; crouch or jump.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Dogeza Uppercut<span class="tg aa">Anti-air</span><small>High (body). 15F up close · −18 guarded · launches.</small></td><td class="cmd">← → + K</td></tr>
@@ -118,35 +115,32 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card salary" data-tab="salary" data-lang="ja" hidden>
       <h2>田中<span>サラリーマン</span></h2>
       <p class="blurb">スーツにネクタイ、カバンを提げた平凡な会社員。両肩には小さな天使と小さな悪魔。オフィスにあるもので戦う：名刺、ネクタイ、カバン、ホッチキス、刃のように切れる紙、そして朝の電車。必殺技は悪魔憑依：ラッシュアワー急行が駆け抜ける。</p>
-      <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを20消費し、ガードゲージが空（20未満）のときは出せない。書類斬りダッシュ（→ → + U）は攻撃が出ている間だけアーマー付き（発生中と硬直中はなし）：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
+      <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを20消費し、ガードゲージが空（20未満）のときは出せない。天使の昇天（→ → + K）は攻撃が出ている間だけアーマー付き（発生中と硬直中はなし）：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。すべての攻撃の当たり判定は、その技のポーズでの拳・足・カバン・手のひら。技ごとに専用のポーズと足運び（名刺を差し出してちょこちょこ踏み込む、ふつうの一歩、突っ込み、踏みしめ）と、命中時の紙・砂ぼこり・火花がある。</p>
       <p class="note"><b>オートガード。</b> 静かに立っているときは自動でガードする（投げ以外）。動いたり攻撃した瞬間は普通に当たる。</p>
       <p class="note"><b>天使と悪魔。</b> 両肩にいる。←←+Iで天使、←←+Kで悪魔を呼ぶ（通常でも憑依中でも常に同じ）。憑依は同時に一体だけ：別の方を呼ぶと切り替わり（コンボ中でも可、ゲージ不要）、同じ方は無効、クールダウンはない。呼び出しは即時（呼んだ直後から動け、押したボタンもすぐ出る）で、コンボ中のヒット直後にも出せる（ガードされた必殺技からは出せない）。<b>コンボ中に憑依すると、そのコンボの打ち上げ・バウンドの回数が数え直しになる（1コンボに2回まで）</b>。憑依中は技のコマンドが入れ替わる。Lv3は悪魔憑依そのもの。</p>
-      <p class="note"><b>テンポ。</b> 弱攻撃の発生は14〜16フレーム、強攻撃は19〜21フレーム。連携の弱攻撃は前の一撃の硬直が終わってから出るので、乱打ではなく落ち着いた連携になる。</p>
-      <p class="note"><b>3つのモードで速さが違う（v1.7.16）。</b> 発生／硬直／ガード／ヒット（近距離）：<br>
-        <b>通常</b> 発生15〜18F・硬直13〜18F・ガード−2〜−14・ヒット+2〜+4（U 15/13/−4、I 17/16/−12、K 17/16/−10、ペーパーカット 16/14/−6、スマッシュ 18/18/−12、遅刻キック 18/16/−10、土下座 18/18/−14）。<br>
-        <b>天使</b> 発生は遅い18〜24F・硬直は速い10〜18F・反撃されにくい：ガード0〜−12・ヒット+2〜+5（技ごとの数値は下の表）。<br>
-        <b>悪魔</b> 発生は速い12〜18F・硬直は遅い17〜24F・反撃されやすい：ガード−8〜−24・ヒット+4〜+6（技ごとの数値は下の表）。ダウン・打ち上げの技にヒット＋は無い。<br>
+      <p class="note"><b>テンポ。</b> 連携の弱攻撃は前の一撃の硬直が終わってから出るので、乱打ではなく落ち着いた連携になる。</p>
+      <p class="note"><b>3つのモード。</b> <b>通常</b>：平均的。<b>天使</b>：ダメージは低いが反撃されにくい。<b>悪魔</b>：ダメージは大きいが硬直が長く、反撃されやすい。技ごとの数値はそれぞれの行に。<br>
         通常技は硬直を全部終えてから技が出る：Uのあと← → + Kでキャンセルはできない。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>名刺ジャブ<small>上段。10F・ガード−4・ヒット+2。名刺を相手の顔の前に差し出しながらちょこちょこ踏み込む。書類が舞う。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>すね蹴り<small>下段。10F・ガード−6・ヒット+2。すねへの蹴り。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>カバン振り<small>上段。14F・ガード−12・ダウン。肩越しに構えたカバンを振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>体当たりプッシュ<small>上段。14F・ガード−8・ヒット+4。両手で突き飛ばす踏み込みの押し。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>ペン突き<small>上段。11F・ガード−10・ヒット+3。しゃがんだまま突き出すペン。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>ホッチキス殴り<small>下段。11F・ガード−12・ヒット+3。すねへのホッチキス。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>残業アッパー<small>上段。15F・ガード−16・打ち上げ。昇進をかけて床から振り上げる拳。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>カバン足引っかけ<small>下段。14F・ガード−16・ヒット+4。床を這うように払うカバン。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>名刺ジャブ<small>上段。発生10F・ガード時−6・ヒット時+2・カウンター+4・硬直10F。名刺を相手の顔の前に差し出しながらちょこちょこ踏み込む。書類が舞う。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>すね蹴り<small>下段。発生10F・ガード時−12・ヒット時+1・カウンター+3・硬直10F。すねへの蹴り。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>カバン振り<small>上段。発生14F・ガード時−8・ヒット時+4・カウンター+7・硬直14F。肩越しに構えたカバンを振り下ろす。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>体当たりプッシュ<small>上段。発生14F・ガード時−12・ダウン・硬直18F。両手で突き飛ばす踏み込みの押し。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>ペン突き<small>上段。発生11F・ガード時−6・ヒット時+2・カウンター+4・硬直10F。しゃがんだまま突き出すペン。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>ホッチキス殴り<small>下段。発生11F・ガード時−12・ヒット時+1・カウンター+3・硬直10F。すねへのホッチキス。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>残業アッパー<small>上段。発生16F・ガード時−12・ヒット時+3・カウンターで打ち上げ・硬直20F。昇進をかけて床から振り上げる拳。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>カバン足引っかけ<small>下段。発生14F・ガード時−16・ヒット時+1・カウンター+3・硬直12F。床を這うように払うカバン。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中名刺弾き／空中膝／空中カバン落とし／空中かかと蹴り<small>ジャンプ攻撃（地上技の半分のダメージ）。</small></td><td class="cmd">空中でU／J／I／K</td></tr>
           <tr><td>カバン流星<small>中段。空中からカバンを突き下ろす：ダウン、70ダメージ。</small></td><td class="cmd">空中で→→+I</td></tr>
           <tr><td>急行ダイブ<small>中段。空中からの急降下キック：バウンド、70ダメージ。</small></td><td class="cmd">空中で←←+K</td></tr>
           <tr><td>名刺手裏剣<small>上段。近くで14F（300px離れると29F）・ガード−5（遠くからは+4）・ヒット+4。名刺が画面を真っ直ぐ飛ぶ。のけぞり・ガード硬直が長く、遠くから当たったあとは田中が有利。32。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>ホッチキス投げ<small>上段。近くで18F（遠いと弾の飛行分だけ遅れる）・ガード−8・ヒット+12。オフィスのホッチキスを山なりに投げる。46。</small></td><td class="cmd">← → + I</td></tr>
-          <tr><td>ペーパーカットダッシュ<span class="tg arm">アーマー</span><small>上段。17F想定（近くで10F、300pxで25Fで当たる）・ガード−17・ダウン。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>カバン叩き<small>中段（頭上から）。近くで16F（遠いと17F）・ガード−18・打ち上げ。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>濡れた床スライド<small>下段。17F（遠くからは最大25F）・ガード−18・バウンド。看板を置いて、そのまま足から滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ラッシュアワーキック<small>上段（胴）。ダウン。「遅刻だ！」と飛び蹴り。離れていると走ってから出る。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生14F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ペーパーカットダッシュ<small>上段（胴）。発生15F・ガード時−8・ヒット時+2・カウンター+4・硬直16F。低く構えて画面を駆け、紙を刃のように突き出す。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>カバン叩き<small>中段（頭上から）。発生21F・ガード時−25・打ち上げ・硬直34F。必死の跳躍からカバンを叩きつける。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>濡れた床スライド<small>下段。発生20F・ガード時−18・ダウン・硬直22F。看板を置いて、そのまま足から滑り込む。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>ラッシュアワーキック<small>上段（胴）。発生15F・ガード時−24・ダウン・硬直34F。「遅刻だ！」と飛び蹴り。離れていると走ってから出る。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>お辞儀受け<small>返し技。8フレーム目から受付10フレーム。その間に攻撃を受けると、謝罪アッパーで打ち上げる。投げとガードダッシュには負ける。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>反論ダッシュ<small>返し技。8フレーム目から受付15フレーム、約110px前へ踏み込む。その間に受けた攻撃に即座に反撃、ガード不能、52ダメージ、ヒット+12。何も受けなければ全体37F。天使形態では「光輪ダッシュ」（同じ）。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる（投げとガードダッシュには負ける）。成功するとMP+30。近い打撃には反撃、遠くからの武器は弾いてよろけさせ、飛び道具は撃った相手へ返り、その場に出る魔法は砕ける。</small></td><td class="cmd">← ← + J</td></tr>
           <tr class="super"><td>天使憑依<small>肩の小さな天使が舞い上がり、背後で大きくなって彼に入り込む（即時・ゲージ不要：呼んだ直後から動ける）。10秒間：技を当てるたび体力が回復（ヒット+18、ガードされても+6）、ガードゲージが素早く回復し、ガードで減る量は半分、最後に受けた攻撃のダメージは取り戻せる（少しして戻ってくる。次に被弾すると、残りは最新の一撃の分に置き換わる）。受けるダメージが15%減る（与えるダメージも10%減）。技は「天使憑依中の技」の表のものに入れ替わる。← ← + Kで悪魔に交代。</small></td><td class="cmd">← ← + I</td></tr>
@@ -163,18 +157,18 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p>出は遅め、戻りは速く、反撃されにくい。当てるたび体力が回復する。</p>
       <div class="scroll" data-form="angel"><table>
         <tbody>
-          <tr><td>羽根はじき<small>上段（頭）。11F・ガード0・ヒット+2。</small></td><td class="cmd">U</td></tr>
-          <tr><td>巡礼の足払い<small>下段。11F・ガード−2・ヒット+2。</small></td><td class="cmd">J</td></tr>
-          <tr><td>光輪振り<small>上段（胴）。15F・ガード−4・ヒット+3。</small></td><td class="cmd">I</td></tr>
-          <tr><td>翼の突風<small>上段（胴）。15F・ガード−6・ヒット：ダウン。</small></td><td class="cmd">K</td></tr>
-          <tr><td>羽ペン突き<small>上段（胴）。12F・ガード−2・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>サンダル払い<small>下段。12F・ガード−2・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>昇る光輪<small>上段（頭）。16F・ガード−16・ヒット：打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>翼払い<small>下段。15F・ガード−4・ヒット+5。</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>天使の突き<small>上段（頭）。近くで17F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>天使の拳<small>上段（胴）。ダウン。対アーマー：アーマーを貫く（ガードダッシュは除く）。発生15F・硬直40F・ガード−28。コンボ中は打ち上げ。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>天使の滑空<small>下段。近くで17F・ガード−16・ヒット：バウンド。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>昇天<span class="tg arm">アーマー</span><span class="tg aa">対空</span><small>上段（胴）。近くで19F・ガード−19・ヒット：打ち上げ。攻撃が出ている間だけアーマー（1発）。飛び込みにも勝つ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>羽根はじき<small>上段（頭）。発生11F・ガード時−6・ヒット時+2・カウンター+4・硬直10F。</small></td><td class="cmd">U</td></tr>
+          <tr><td>巡礼の足払い<small>下段。発生11F・ガード時−12・ヒット時+1・カウンター+3・硬直10F。</small></td><td class="cmd">J</td></tr>
+          <tr><td>光輪振り<small>上段（胴）。発生15F・ガード時−8・ヒット時+4・カウンター+7・硬直14F。</small></td><td class="cmd">I</td></tr>
+          <tr><td>翼の突風<small>上段（胴）。発生15F・ガード時−12・ダウン・硬直18F。</small></td><td class="cmd">K</td></tr>
+          <tr><td>羽ペン突き<small>上段（胴）。発生12F・ガード時−6・ヒット時+2・カウンター+4・硬直10F。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>サンダル払い<small>下段。発生12F・ガード時−12・ヒット時+1・カウンター+3・硬直10F。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>昇る光輪<small>上段（頭）。発生16F・ガード時−11・ヒット時+3・カウンターで打ち上げ・硬直18F。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>翼払い<small>下段。発生15F・ガード時−16・ヒット時+1・カウンター+3・硬直12F。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>天使の突き<small>上段（頭）。発生15F・ガード時−5・ヒット時+4・カウンター+7・硬直11F。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>天使の拳<small>上段（胴）。発生15F・ガード時−24・ダウン・硬直34F。対アーマー：アーマーを貫く（ガードダッシュは除く）。コンボ中は打ち上げ。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>天使の滑空<small>下段。発生18F・ガード時−18・ダウン・硬直18F。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>昇天<span class="tg arm">アーマー</span><span class="tg aa">対空</span><small>上段（胴）。発生20F・ガード時−25・打ち上げ・硬直36F。攻撃が出ている間だけアーマー（1発）。飛び込みにも勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>祝福<small>攻撃ではない。祈っている間、体力が戻る。攻撃を受けると中断。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>光輪ダッシュ<small>返し技。通常時の反論ダッシュと同じ：8F目から受付15F、52ダメージ、ヒット+12。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>土下座アッパー<span class="tg aa">対空</span><small>上段（胴）。近くで15F・ガード−10・ヒット：打ち上げ。</small></td><td class="cmd">← → + K</td></tr>
@@ -186,18 +180,18 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p>出は速く、戻りは遅い。威力は最大。受けるダメージが15%増える。</p>
       <div class="scroll" data-form="devil"><table>
         <tbody>
-          <tr><td>爪払い<small>上段（頭）。9F・ガード−8・ヒット+4。</small></td><td class="cmd">U</td></tr>
-          <tr><td>しっぽ足払い<small>下段。9F・ガード−8・ヒット+4。</small></td><td class="cmd">J</td></tr>
-          <tr><td>地獄フック<small>上段（胴）。13F・ガード−12・ヒット+5。</small></td><td class="cmd">I</td></tr>
-          <tr><td>角突進<small>上段（胴）。13F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">K</td></tr>
-          <tr><td>しゃがみ爪突き<small>上段（胴）。10F・ガード−10・ヒット+5。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>蹄踏み<small>下段。10F・ガード−10・ヒット+5。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>地獄アッパー<small>上段（頭）。14F・ガード−20・ヒット：打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>しっぽ払い<small>下段。13F・ガード−14・ヒット+6。</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>悪魔の飛びかかり<span class="tg arm">アーマー</span><small>上段（胴）。近くで16F・ガード−17・ヒット：ダウン。攻撃が出ている間だけアーマー（1発）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>爪の切り裂き<small>上段（胴）。ダウン。対アーマー：アーマーを貫く（ガードダッシュは除く）。発生13F・硬直40F・ガード−28。コンボ中はバウンド。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>地を這う爪<small>下段。近くで16F・ガード−18・ヒット：打ち上げ。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>業火の噴出<span class="tg aa">対空</span><small>上段（胴）。19F・ガード−24・ヒット：打ち上げ。飛び込みに勝つ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>爪払い<small>上段（頭）。発生9F・ガード時−6・ヒット時+2・カウンター+4・硬直10F。</small></td><td class="cmd">U</td></tr>
+          <tr><td>しっぽ足払い<small>下段。発生9F・ガード時−12・ヒット時+1・カウンター+3・硬直10F。</small></td><td class="cmd">J</td></tr>
+          <tr><td>地獄フック<small>上段（胴）。発生13F・ガード時−8・ヒット時+4・カウンター+7・硬直14F。</small></td><td class="cmd">I</td></tr>
+          <tr><td>角突進<small>上段（胴）。発生13F・ガード時−12・ダウン・硬直18F。</small></td><td class="cmd">K</td></tr>
+          <tr><td>しゃがみ爪突き<small>上段（胴）。発生10F・ガード時−6・ヒット時+2・カウンター+4・硬直10F。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>蹄踏み<small>下段。発生10F・ガード時−12・ヒット時+1・カウンター+3・硬直10F。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>地獄アッパー<small>上段（頭）。発生18F・ガード時−25・打ち上げ・硬直34F。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>しっぽ払い<small>下段。発生13F・ガード時−16・ヒット時+1・カウンター+3・硬直12F。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>悪魔の飛びかかり<small>上段（胴）。発生19F・ガード時−14・ヒット時+2・カウンター+4・硬直24F。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>爪の切り裂き<small>上段（胴）。発生16F・ガード時−27・ダウン・硬直38F。対アーマー：アーマーを貫く（ガードダッシュは除く）。コンボ中はバウンド。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>地を這う爪<small>下段。発生19F・ガード時−20・ダウン・硬直22F。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>業火の噴出<span class="tg aa">対空</span><small>上段（胴）。発生23F・ガード時−26・打ち上げ・硬直35F。飛び込みに勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>手招き<small>返し技。手招きしている間に殴ると、爪でお返し。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>地獄の鎖<small>遠くから鎖で捕まえて引き寄せる。ガードできない。しゃがむか跳んで避ける。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>土下座アッパー<span class="tg aa">対空</span><small>上段（胴）。近くで15F・ガード−18・ヒット：打ち上げ。</small></td><td class="cmd">← → + K</td></tr>

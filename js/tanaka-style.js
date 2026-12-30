@@ -170,7 +170,7 @@ function taAir(mv, key, form) { const e = (form && TAA_F[form] && TAA_F[form][ke
 
 // ---------- his techniques: each one hit (a sequence built like Aldric's), with a pose, a footwork and an effect of its own ----------
 const TAQ = { // (the shots and the parries are listed too, for the move list and the CPU)
-  taPaperCut: { l: 'Paper Cut Dash', h: 'high', su: 14, ac: 10, rc: 11, g: -1, ht: 'hit:kd', a: [10, 100, 60, 150], dm: 67, tr: 280, go: 'dash', goPose: 'taCutW', wind: 'taCutW', pose: 'taCut' },
+  taPaperCut: { l: 'Paper Cut Dash', h: 'mid', su: 14, ac: 10, rc: 11, g: -1, ht: 'hit:kd', a: [10, 100, 60, 150], dm: 67, tr: 280, go: 'dash', goPose: 'taCutW', wind: 'taCutW', pose: 'taCut' },
   taSmash: { l: 'Briefcase Smash', h: 'mid', su: 18, ac: 10, rc: 15, g: -5, ht: 'hit:launch', a: [20, 115, 0, 200], dm: 85, tr: 220, go: 'leap', goPose: 'taSmashW', wind: 'taSmashW', pose: 'taSmash' },
   taSlide: { l: 'Wet Floor Slide', h: 'low', su: 14, ac: 10, rc: 15, g: -6, ht: 'hit:bounce', a: [0, 130, 0, 50], dm: 81, tr: 300, go: 'dash', goPose: 'taSlideW', wind: 'taSlideW', pose: 'taSlide' },
   taRushKick: { l: 'Rush Hour Kick', h: 'mid', su: 16, ac: 10, rc: 15, g: -7, ht: 'hit:kd', a: [20, 85, 20, 130], dm: 85, tr: 300, go: 'leap', goPose: 'taRunW', wind: 'taRunW', pose: 'taFlyKick' },

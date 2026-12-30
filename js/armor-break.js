@@ -14,7 +14,7 @@ const AB_REC = 41, AB_NEW = {}; // (data: the readout shows 40)
 const AB_HIT = { psychic: 10, miles: 7, salary: 13, 'salary:angel': 14, 'salary:devil': 12 }, abSu = f => (AB_HIT[f.key + (f.taMode ? ':' + f.taMode : '')] || AB_HIT[f.key] || 12) - 1;
 // (AB_NEW: key -> { from: the label it takes the place of, make(f, o) }, js/armor-break-new.js)
 const AB = {
-  salary: { 'Rush Hour Kick': [-28, null], 'Halo Fist': [-28, null], 'Savage Maul': [-28, null] }, alchemist: { 'Elbow Drive': [-27, 5] }, tamer: { 'Garu: Wall Pounce': [-28, null] }, miles: { 'Straight Line': [-28, 4], 'Charge Dash': [-28, null] },
+  salary: { 'Rush Hour Kick': [-28, null], 'Halo Fist': [-28, null], 'Savage Maul': [-28, null] }, alchemist: { 'Elbow Drive': [-27, 5] }, tamer: { 'Garu: Wall Pounce': [-28, null] }, miles: { 'Straight Line': [-28, 4] },
   brawler: {}, psychic: {}, kappa: {}, gunman: {}, kanade: { 'Guitar Smash': [-28, null] }, kourai: { 'Emperor Roar': [-28, null] } };
 const abRow = (key, mv) => { if (!AB_ON || !mv || !AB[key]) return null; const l = mv.abL || mv.label; return AB[key][l] || null; };
 { const base = armorProbe; armorProbe = function (f) { return abRow(f && f.key, f && f.move) ? false : base.apply(this, arguments); }; } // (no armor, so no guard meter to start it)

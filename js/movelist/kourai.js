@@ -10,26 +10,26 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Straight Fist<small>High (head). 9F · −6 guarded · +3 on hit. His own fist. A crouch ducks it.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Shin Cutter<small>Low. 9F · −8 guarded · +3 on hit. His own leg.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Dragon Jaws<small>High (body). 13F · −10 guarded · +3 on hit. The dragon. Reaches 225 px.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Falling Claw<span class="tg ovh">Mid</span><small>Mid. 15F · −12 guarded · +4 on hit. The dragon. Beats a crouching guard. Reaches 176 px.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Crouching Fist<small>Low. 9F · −6 guarded · +3 on hit. His own fist.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Floor Leg Sweep<small>Low. 11F · −10 guarded · knockdown. His own leg.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Horn<span class="tg aa">Anti-air</span><small>High (head). 14F · −16 guarded · launches. The dragon. Anti-air: it has armor against attacks from the air. The start of most of his combos.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Floor Tail<small>Low. 15F · −14 guarded · knockdown. The dragon. Reaches 220 px.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Straight Fist<small>High (head). 9F · −6 guarded · +2 on hit (+4 counter) · 10F recovery. His own fist. A crouch ducks it.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Shin Cutter<small>Low. 9F · −12 guarded · +1 on hit (+3 counter) · 10F recovery. His own leg.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Dragon Jaws<small>High (body). 13F · −10 guarded · +4 on hit (+7 counter) · 16F recovery. The dragon. Reaches 225 px.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Falling Claw<span class="tg ovh">Mid</span><small>Mid. 15F · −10 guarded · +4 on hit (+7 counter) · 16F recovery. The dragon. Beats a crouching guard. Reaches 176 px.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Crouching Fist<small>Low. 9F · −12 guarded · +1 on hit (+3 counter) · 10F recovery. His own fist.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Floor Leg Sweep<small>Low. 11F · −12 guarded · +1 on hit (+3 counter) · 10F recovery. His own leg.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Rising Horn<span class="tg aa">Anti-air</span><small>High (head). 18F · −21 guarded · launches · 30F recovery. The dragon. Anti-air: it has armor against attacks from the air. The start of most of his combos.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Floor Tail<small>Low. 15F · −18 guarded · +1 on hit (+3 counter) · 14F recovery. The dragon. Reaches 220 px.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Fist<span class="tg ovh">Mid</span><small>Mid. 12F · −6 guarded · +3 on hit. His own fist.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Boot<span class="tg ovh">Mid</span><small>Mid. 12F · −6 guarded · +3 on hit. His own leg.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Air Jaws<span class="tg ovh">Mid</span><small>Mid. 13F · −8 guarded · +4 on hit. The dragon. Reaches 190 px.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Air Claw<span class="tg ovh">Mid</span><small>Mid. 14F · −10 guarded · +5 on hit. The dragon. The strongest jump attack he has.</small></td><td class="cmd">K in the air</td></tr>
-          <tr><td>Storm Knuckles<span class="tg arm">Armor</span><small>High (body). 18F · −21 guarded · launches. His own fists. 3 hits. Armor from the 6th frame: it absorbs one hit. Runs up to 138 px.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Thunder Boot<small>High (body). 17F · −16 guarded · knockdown. His own leg. Runs up to 74 px.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Thunder Dragon Cannon<small>High (body). 25F · −14 guarded · +3 on hit. The dragon. Reaches 340 px, as far as Dragon Leap.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Skyfall Tail<span class="tg ovh">Mid</span><small>Mid. 21F · −18 guarded · bounces them. The dragon. Beats a crouching guard. Hits 96 to 246 px in front of him.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Storm Knuckles<span class="tg arm">Armor</span><small>High (body). 19F · −19 guarded · launches · 28F recovery. His own fists. 3 hits. Armor while the blow is out: it absorbs one hit. Runs up to 138 px.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Thunder Boot<small>High (body). 15F · −8 guarded · +3 on hit (+5 counter) · 16F recovery. His own leg. Runs up to 74 px.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Thunder Dragon Cannon<small>High (body). 25F · −9 guarded · +5 on hit (+8 counter) · 24F recovery. The dragon. Reaches 340 px, as far as Dragon Leap.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Skyfall Tail<span class="tg ovh">Mid</span><small>Mid. 22F · −23 guarded · bounces them · 33F recovery. The dragon. Beats a crouching guard. Hits 96 to 246 px in front of him.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Unbroken Guard<small>A parry: ready on the 8th frame, then 15 frames of window. 37F in all if it catches nothing. It answers everything: low, body and head blows, attacks from the air, shots, magic and armored attacks. Only throws and the Guard Dash beat it. A success gives 30 MP. He strikes back for 60.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Far Jaws<small>Low. 25F · −16 guarded · launches. The dragon. It always comes up on the same spot, 256 to 346 px away: closer than that it misses. Launches.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Dragon Leap<span class="tg ovh">Mid</span><small>Mid. 33F · −18 guarded · knockdown. He rides the dragon, so it is slow (33F): use it to jump over lows and dashes. Travels up to 200 px.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Emperor Roar<small>High (body). The dragon. Beats armor: it hits right through it (not the Guard Dash). First hit on frame 13, 40F recovery, −28 guarded. Close range only: 150 px. It misses anyone who is jumping. In a combo it takes its 16F version.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Far Jaws<small>Low. 25F · −20 guarded · knocks them down · 25F recovery. The dragon. It always comes up on the same spot, 256 to 346 px away: closer than that it misses.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Dragon Leap<span class="tg ovh">Mid</span><small>Mid. 31F · −17 guarded · knocks them down · 24F recovery. He rides the dragon, so it is slow: use it to jump over lows and dashes. Travels up to 200 px.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Emperor Roar<small>High (body). 16F · −25 guarded · knocks them down · 35F recovery. The dragon. Beats armor: it hits right through it (not the Guard Dash). Close range only: 150 px. It misses anyone who is jumping. In a combo it takes its 16F version.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Dragon Dive<span class="tg ovh">Mid</span><small>Mid. 21F · −18 guarded · knockdown. He rides the dragon. Travels up to 170 px forward.</small></td><td class="cmd">← ← + J in the air</td></tr>
           <tr><td>Thunder Heel<span class="tg ovh">Mid</span><small>Mid. 17F · −18 guarded · bounces them. His own leg. Dives up to 96 px forward.</small></td><td class="cmd">→ → + J in the air</td></tr>
           <tr><td>Thunderbolt Dive<span class="tg ovh">Mid</span><small>Mid. 17F · −18 guarded · bounces them. The dragon. Reaches 226 px.</small></td><td class="cmd">→ → + I in the air</td></tr>
@@ -65,26 +65,26 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>正拳<small>上段（頭）。発生9F · ガード時−6 · ヒット時+3。自分の拳。しゃがみでかわせる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>脛蹴り<small>下段。発生9F · ガード時−8 · ヒット時+3。自分の蹴り。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>竜顎<small>上段（胴）。発生13F · ガード時−10 · ヒット時+3。竜の攻撃。約225px届く。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>落爪<span class="tg ovh">中段</span><small>中段。発生15F · ガード時−12 · ヒット時+4。竜の攻撃。しゃがみガードを崩す。約176px届く。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>屈み拳<small>下段。発生9F · ガード時−6 · ヒット時+3。自分の拳。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>足払い<small>下段。発生11F · ガード時−10 · ダウン。自分の蹴り。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>昇角<span class="tg aa">対空</span><small>上段（頭）。発生14F · ガード時−16 · 打ち上げ。竜の攻撃。対空：空中からの攻撃にアーマーで勝つ。コンボの入り口。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>地尾<small>下段。発生15F · ガード時−14 · ダウン。竜の攻撃。約220px届く。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>正拳<small>上段（頭）。発生9F・ガード時−6・ヒット時+2・カウンター+4・硬直10F。自分の拳。しゃがみでかわせる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>脛蹴り<small>下段。発生9F・ガード時−12・ヒット時+1・カウンター+3・硬直10F。自分の蹴り。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>竜顎<small>上段（胴）。発生13F・ガード時−10・ヒット時+4・カウンター+7・硬直16F。竜の攻撃。約225px届く。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>落爪<span class="tg ovh">中段</span><small>中段。発生15F・ガード時−10・ヒット時+4・カウンター+7・硬直16F。竜の攻撃。しゃがみガードを崩す。約176px届く。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>屈み拳<small>下段。発生9F・ガード時−12・ヒット時+1・カウンター+3・硬直10F。自分の拳。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>足払い<small>下段。発生11F・ガード時−12・ヒット時+1・カウンター+3・硬直10F。自分の蹴り。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>昇角<span class="tg aa">対空</span><small>上段（頭）。発生18F・ガード時−21・打ち上げ・硬直30F。竜の攻撃。対空：空中からの攻撃にアーマーで勝つ。コンボの入り口。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>地尾<small>下段。発生15F・ガード時−18・ヒット時+1・カウンター+3・硬直14F。竜の攻撃。約220px届く。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中拳<span class="tg ovh">中段</span><small>中段。発生12F · ガード時−6 · ヒット時+3。自分の拳。</small></td><td class="cmd">空中 U</td></tr>
           <tr><td>空中蹴り<span class="tg ovh">中段</span><small>中段。発生12F · ガード時−6 · ヒット時+3。自分の蹴り。</small></td><td class="cmd">空中 J</td></tr>
           <tr><td>空顎<span class="tg ovh">中段</span><small>中段。発生13F · ガード時−8 · ヒット時+4。竜の攻撃。約190px届く。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>空爪<span class="tg ovh">中段</span><small>中段。発生14F · ガード時−10 · ヒット時+5。竜の攻撃。空中の通常技でいちばん強い。</small></td><td class="cmd">空中 K</td></tr>
-          <tr><td>嵐拳三連<span class="tg arm">アーマー</span><small>上段（胴）。発生18F · ガード時−21 · 打ち上げ。自分の拳。3ヒット。攻撃が出ている間だけアーマー：1発耐える。最大約138px進む。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>雷蹴り<small>上段（胴）。発生17F · ガード時−16 · ダウン。自分の蹴り。最大約74px進む。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>轟竜砲<small>上段（胴）。発生25F · ガード時−14 · ヒット時+3。竜の攻撃。約340px届く（飛竜跳と同じくらい）。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>天墜尾<span class="tg ovh">中段</span><small>中段。発生21F · ガード時−18 · バウンド。竜の攻撃。しゃがみガードを崩す。前方約96〜246pxに当たる。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>嵐拳三連<span class="tg arm">アーマー</span><small>上段（胴）。発生19F・ガード時−19・打ち上げ・硬直28F。自分の拳。3ヒット。攻撃が出ている間だけアーマー：1発耐える。最大約138px進む。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>雷蹴り<small>上段（胴）。発生15F・ガード時−8・ヒット時+3・カウンター+5・硬直16F。自分の蹴り。最大約74px進む。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>轟竜砲<small>上段（胴）。発生25F・ガード時−9・ヒット時+5・カウンター+8・硬直24F。竜の攻撃。約340px届く（飛竜跳と同じくらい）。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>天墜尾<span class="tg ovh">中段</span><small>中段。発生22F・ガード時−23・バウンド・硬直33F。竜の攻撃。しゃがみガードを崩す。前方約96〜246pxに当たる。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>不壊の構え<small>返し技。8フレーム目から15フレームの受付。何も受けなければ全体37F。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる。負けるのは投げとガードダッシュだけ。成功するとMP+30。成功すると60ダメージの反撃。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>遠顎<small>下段。発生25F · ガード時−16 · 打ち上げ。竜の攻撃。いつも同じ場所、約256〜346px先に出る。近くの相手には当たらない。打ち上げる。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>飛竜跳<span class="tg ovh">中段</span><small>中段。発生33F · ガード時−18 · ダウン。竜に乗る技。33Fと遅いが、下段や突進を飛び越えられる。最大約200px進む。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>竜皇咆哮<small>上段（胴）。竜の攻撃。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生13F・硬直40F・ガード時−28。約150pxまでの近距離技。ジャンプした相手には当たらない。コンボの途中では発生16F版が出る。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>遠顎<small>下段。発生25F・ガード時−20・ダウン・硬直25F。竜の攻撃。いつも同じ場所、約256〜346px先に出る。近くの相手には当たらない。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>飛竜跳<span class="tg ovh">中段</span><small>下段や突進を飛び越えられる。中段。発生31F・ガード時−17・ダウン・硬直24F。竜に乗る技。最大約200px進む。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>竜皇咆哮<small>上段（胴）。竜の攻撃。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。約150pxまでの近距離技。ジャンプした相手には当たらない。発生16F・ガード時−25・ダウン・硬直35F。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>飛竜降下<span class="tg ovh">中段</span><small>中段。発生21F · ガード時−18 · ダウン。竜に乗る技。前へ最大約170px進む。</small></td><td class="cmd">空中 ← ← + J</td></tr>
           <tr><td>雷踵<span class="tg ovh">中段</span><small>中段。発生17F · ガード時−18 · バウンド。自分の蹴り。前へ最大約96px進む。</small></td><td class="cmd">空中 → → + J</td></tr>
           <tr><td>雷墜<span class="tg ovh">中段</span><small>中段。発生17F · ガード時−18 · バウンド。竜の攻撃。約226px届く。</small></td><td class="cmd">空中 → → + I</td></tr>

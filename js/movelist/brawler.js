@@ -11,14 +11,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Qi Jab<small>High. 9F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Quick Kick<small>High. 9F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Qi Palm<small>High. 13F · −12 guarded · +3 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Axe Kick<small>Mid. 13F · −8 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Low Jab<small>Low. 9F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Low Kick<small>Low. 9F · −12 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Fist<span class="tg aa">Anti-air</span><small>High. 13F · −16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Qi Sweep<small>Low. 13F · −16 guarded · +5 on hit.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Qi Jab<small>High. 9F · −6 guarded · +2 on hit (+4 counter) · 10F recovery.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Quick Kick<small>High. 9F · −6 guarded · +2 on hit (+4 counter) · 10F recovery.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Qi Palm<small>High. 13F · −8 guarded · +4 on hit (+7 counter) · 14F recovery.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Axe Kick<small>Mid. 13F · −8 guarded · +4 on hit (+7 counter) · 14F recovery.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Low Jab<small>Low. 9F · −12 guarded · +1 on hit (+3 counter) · 10F recovery.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Low Kick<small>Low. 9F · −12 guarded · +1 on hit (+3 counter) · 10F recovery.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Rising Fist<span class="tg aa">Anti-air</span><small>High. 17F · −20 guarded · launches · 28F recovery.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Qi Sweep<small>Low. 13F · −16 guarded · +1 on hit (+3 counter) · 12F recovery.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Jab<small>Mid. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Kick<small>Mid. 9F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Air Palm<small>Mid. 12F · +5 guarded · +12 on hit. Horizontal, for air-to-air.</small></td><td class="cmd">I in the air</td></tr>
@@ -30,14 +30,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Rush Kick<small>Mid · 2 hits. 12F · −10 guarded · carries them 80 px with each kick (160 px).</small></td><td class="cmd">→ → + J in the air</td></tr>
           <tr><td>Wall Smash Palm<small>Mid. 14F · −14 guarded · drives them 330 px sideways. A wall in reach = <b>WALL SMASH</b> (see below); otherwise a knockdown.</small></td><td class="cmd">← ← + I in the air</td></tr>
           <tr><td>Qi Blast<small>High. 15F up close (38F from 300 px away) · travels 403 px · −5 guarded (+4 from far away) · +4 on hit (+20 from far away).</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Meteor Fist<span class="tg ovh">Mid</span><small>Mid · 2 hits. 19F up close (32F from 300 px away) · −12 guarded · +3 on hit.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Qi Drive Palm<span class="tg arm">Armor</span><span class="tg can">Cancel</span><small>High. A downward hand chop (手刀). 17F · −19 guarded · +14 on hit. Armor for one hit while the blow is out (none in the start-up or the recovery). CANCEL: press ↓ before it hits or after it hit, not once it was guarded (a tap during the hit pause counts). He is free at once and guards on his own for the frames that were left; no armor.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Iron Brow<small>High (body). +4 on hit. He throws both fists behind him, lunges and drives his forehead into their belly, then sags to one knee. As a follow-up in a combo the old low Qi Scoop comes out. Armor break: it goes straight through armor (except the Guard Dash). First hit on frame 12, 40F recovery, −28 guarded.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Shoulder Charge<span class="tg arm">Armor</span><span class="tg can">Cancel</span><small>High · 2 hits. 17F up close (22F from 200 px, 29F from 300 px away) · −19 guarded · knocks them down. Armor for one hit while the blow is out (none in the start-up or the recovery). CANCEL: press ↓ from the 2nd frame on — before it hits or after it hit, not once it was guarded — and the charge stops: the rest of its active and recovery frames are skipped, he can move at once, and he guards on his own for as many frames as were left (at most 60).</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Meteor Fist<span class="tg ovh">Mid</span><small>Mid · 2 hits. 19F · −10 guarded · +5 on hit (+8 counter) · 20F recovery.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Qi Drive Palm<span class="tg can">Cancel</span><small>High. A downward hand chop (手刀). 15F · −8 guarded · +3 on hit (+5 counter) · 16F recovery.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Iron Brow<small>High (body). 15F · −24 guarded · +6 on hit (+9 counter) · 34F recovery. He throws both fists behind him, lunges and drives his forehead into their belly, then sags to one knee. As a follow-up in a combo the old low Qi Scoop comes out. Armor break: it goes straight through armor (except the Guard Dash).</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Shoulder Charge<span class="tg arm">Armor</span><span class="tg can">Cancel</span><small>High · 2 hits. 17F · −20 guarded · bounces them · 28F recovery. Armor for one hit while the blow is out (none in the start-up or the recovery). CANCEL: press ↓ from the 2nd frame on — before it hits or after it hit, not once it was guarded — and the charge stops: the rest of its active and recovery frames are skipped, he can move at once, and he guards on his own for as many frames as were left (at most 60).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Push Parry<small>A parry: ready on the 8th frame, then 15 frames of window. A caught strike is answered with 3 unblockable blows (qi palm counter, elbow counter, throw counter) that knock down. It answers everything: low, body and head blows, attacks from the air, shots, magic and armored attacks (only throws and the Guard Dash beat it). A success gives 30 MP. What touches you close up is hit back; a long weapon bounces off and its owner reels; a shot flies back; a spell on the spot breaks.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Qi Wave<small>Mid. 16F up close (54F from 300 px away) · travels 350 px · −9 guarded (+4 from far away) · stuns. One big, slow ball.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Earth Stomp<small>Low. The shockwave runs about half the stage. 16F · −19 guarded · knockdown.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Cyclone Lariat<span class="tg aa">Anti-air</span><span class="tg inv">Invincible</span><small>Mid · 2 hits. 20F up close (34F from 200 px or more away) · −23 guarded · knocks them down. Invincible while he is in the air (frames 10–33, no damage at all); no armor (it is a mid). Anti-air: it has armor against jump attacks and mids from above, so it wins against them. Anti-air blows (Lyra's Spirit Fist, Jesse's Backflip Shot and Sky Shot ...) still hit him.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Qi Wave<small>High (body). 19F · −13 guarded · +12 on hit (+16 counter) · 24F recovery. Travels 350 px. One big, slow ball.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Earth Stomp<small>Low. The shockwave runs about half the stage. 18F · −18 guarded · knocks them down · 20F recovery.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Cyclone Lariat<span class="tg aa">Anti-air</span><span class="tg inv">Invincible</span><small>Mid · 2 hits. 20F · −18 guarded · bounces them · 22F recovery. Invincible while he is in the air (frames 10–33, no damage at all); no armor (it is a mid). Anti-air: it has armor against jump attacks and mids from above, so it wins against them. Anti-air blows (Lyra's Spirit Fist, Jesse's Backflip Shot and Sky Shot ...) still hit him.</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1: Super Saiyan (1 bar)<small>Power-up. The gathering is long and unguarded (40F): a hit stops it. For 10 seconds his attacks hit ×1.25 and I, K, ↓ + I, ↓ + K and his specials have armor for one hit while the blow is out (not in the start-up or the recovery); lows, armor breaks, throws and supers go through it, and a guarded attack loses it.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (45% guard meter)<small>Mid. Costs 45% of the guard meter, not MP. Armored from the first frame to the end of the blow (only a low stops it: it takes the damage of anything else and runs on; throws and parries do not work on it either; a jump avoids it; Lv2 / Lv3 supers still hit); it hits on about frame 15–17 from any range up to ~280 px, launches (59 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be used out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 120 damage, −40 guard meter, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
@@ -77,14 +77,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>気の突き<small>上段。9F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>速蹴り<small>上段。9F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>気掌<small>上段。13F・ガード−12・ヒット+3。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>踵落とし<small>中段。13F・ガード−8・ヒット+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>下段突き<small>下段。9F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>下段蹴り<small>下段。9F・ガード−12・ヒット+3。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>昇拳<span class="tg aa">対空</span><small>上段。13F・ガード−16・ヒット：打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>気払い<small>下段。13F・ガード−16・ヒット+5。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>気の突き<small>上段。発生9F・ガード時−6・ヒット時+2・カウンター+4・硬直10F。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>速蹴り<small>上段。発生9F・ガード時−6・ヒット時+2・カウンター+4・硬直10F。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>気掌<small>上段。発生13F・ガード時−8・ヒット時+4・カウンター+7・硬直14F。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>踵落とし<small>中段。発生13F・ガード時−8・ヒット時+4・カウンター+7・硬直14F。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>下段突き<small>下段。発生9F・ガード時−12・ヒット時+1・カウンター+3・硬直10F。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>下段蹴り<small>下段。発生9F・ガード時−12・ヒット時+1・カウンター+3・硬直10F。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>昇拳<span class="tg aa">対空</span><small>上段。発生17F・ガード時−20・打ち上げ・硬直28F。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>気払い<small>下段。発生13F・ガード時−16・ヒット時+1・カウンター+3・硬直12F。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中弱パンチ<small>中段。8F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で U</td></tr>
           <tr><td>空中弱キック<small>中段。9F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>
           <tr><td>空中掌<small>中段。12F・ガード+5・ヒット+12。 横に振る対空・空対空。</small></td><td class="cmd">空中で I</td></tr>
@@ -96,14 +96,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>突進蹴り<small>中段・2ヒット。12F・ガード−10・1発ごとに80px運ぶ（合計160px）。</small></td><td class="cmd">空中で → → + J</td></tr>
           <tr><td>壁砕き掌<small>中段。14F・ガード−14・横へ330px吹き飛ばす。射程内に壁があれば<b>壁砕き</b>（下記）、なければダウン。</small></td><td class="cmd">空中で ← ← + I</td></tr>
           <tr><td>気弾<small>上段。近くで15F（300px離れると38F）・飛距離403px・ガード−5（遠くからは+4）・ヒット+4（遠くからは+20）。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>流星拳<span class="tg ovh">中段</span><small>中段・2ヒット。近くで19F（300px離れると32F）・ガード−12・ヒット+3。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>気功ドライブ掌<span class="tg arm">アーマー</span><span class="tg can">キャンセル可</span><small>上段。振り下ろす手刀。17F・ガード−19・ヒット+14。 攻撃が出ている間だけアーマー（1発。発生中と硬直中はなし）。キャンセル：当たる前か当てた後に↓、ガードされたら不可（ヒットストップ中の一瞬の入力も有効）。すぐ動けて、残りのフレーム分だけ自動でガードする。アーマーは付かない。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>鉄額<small>上段（胴）。ヒット+4。両拳を後ろへ振り、深く踏み込んで腹に頭突き。その後は片膝をつく。コンボの途中では従来の気の掬い（下段）が出る。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生12F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>鉄山靠<span class="tg arm">アーマー</span><span class="tg can">キャンセル可</span><small>上段・2ヒット。近くで17F（200px離れると22F・300px離れると29F）・ガード−19・ヒット：ダウン。 攻撃が出ている間だけアーマー（1発。発生中と硬直中はなし）。 ↓キャンセル：2フレ目以降（当てる前か当てた後。ガードされたら不可）に↓を押すと技が止まり、残りの持続・硬直は飛ばして、すぐ動ける。残りのフレーム数（最大60）のあいだ自動でガードする。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>流星拳<span class="tg ovh">中段</span><small>中段・2ヒット。発生19F・ガード時−10・ヒット時+5・カウンター+8・硬直20F。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>気功ドライブ掌<span class="tg can">キャンセル可</span><small>上段。振り下ろす手刀。発生15F・ガード時−8・ヒット時+3・カウンター+5・硬直16F。キャンセル：当たる前か当てた後に↓、ガードされたら不可（ヒットストップ中の一瞬の入力も有効）。すぐ動けて、残りのフレーム分だけ自動でガードする。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>鉄額<small>上段（胴）。発生15F・ガード時−24・ヒット時+6・カウンター+9・硬直34F。両拳を後ろへ振り、深く踏み込んで腹に頭突き。その後は片膝をつく。コンボの途中では従来の気の掬い（下段）が出る。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>鉄山靠<span class="tg arm">アーマー</span><span class="tg can">キャンセル可</span><small>上段・2ヒット。発生17F・ガード時−20・バウンド・硬直28F。攻撃が出ている間だけアーマー（1発。発生中と硬直中はなし）。↓キャンセル：2フレ目以降（当てる前か当てた後。ガードされたら不可）に↓を押すと技が止まり、残りの持続・硬直は飛ばして、すぐ動ける。残りのフレーム数（最大60）のあいだ自動でガードする。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>押し受け<small>当て身。8F目から受付15F。取るとガード不能の3連撃（気掌返し・肘返し・投げ返し）でダウン。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる（投げとガードダッシュには負ける）。成功するとMP+30。近い打撃には反撃、遠くからの武器は弾いてよろけさせ、飛び道具は撃った相手へ返り、その場に出る魔法は砕ける。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>気功波<small>中段。近くで16F（300px離れると54F）・飛距離350px・ガード−9（遠くからは+4）・ヒット：気絶。 大きく遅い一発。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>大地踏み<small>下段。衝撃波はステージの約半分まで。16F・ガード−19・ヒット：ダウン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>旋風ラリアット<span class="tg aa">対空</span><span class="tg inv">無敵</span><small>中段・2ヒット。近くで20F（200px以上離れると34F）・ガード−23・ヒット：ダウン。 空中にいる間は無敵（ダメージなし）。中段のためアーマーはなし。 対空：空中攻撃と中段にアーマーで勝つ。 対空技（リラの霊気の拳、ジェシーのバク転ショット・スカイショットなど）には当たる。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>気功波<small>上段（胴）。発生19F・ガード時−13・ヒット時+12・カウンター+16・硬直24F。大きく遅い一発。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>大地踏み<small>下段。衝撃波はステージの約半分まで。発生18F・ガード時−18・ダウン・硬直20F。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>旋風ラリアット<span class="tg aa">対空</span><span class="tg inv">無敵</span><small>中段・2ヒット。発生20F・ガード時−18・バウンド・硬直22F。空中にいる間は無敵（ダメージなし）。中段のためアーマーはなし。対空：空中攻撃と中段にアーマーで勝つ。対空技（リラの霊気の拳、ジェシーのバク転ショット・スカイショットなど）には当たる。</small></td><td class="cmd">← ← + K</td></tr>
           <tr class="super"><td>Lv1：超気（1ゲージ）<small>パワーアップ。気を溜める間は長く無防備（40F）で、攻撃を受けると止まる。10秒間、攻撃のダメージが1.25倍になり、I・K・↓+I・↓+Kと必殺技に、攻撃が出ている間だけ1発耐えるアーマーが付く（発生中と硬直中はなし）。下段・対アーマー技・投げ・超必殺技は貫き、ガードされるとアーマーは消える。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ45%）<small>中段。MPではなくガードゲージの45%を使う。最初の1フレームから技の終わりまでアーマー（止められるのは下段だけ。他の攻撃はダメージを受けながら突き進み、投げと当て身も効かない。ジャンプで避けられる。Lv2・Lv3の超必殺技は当たる）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ59）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ120、ガードゲージ−40・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>

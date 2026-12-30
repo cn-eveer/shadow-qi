@@ -13,7 +13,7 @@ const HAIR = {
   '←←lk': { id: 'haGeyser', label: 'Back Geyser', ja: '後ろ噴石', su: 16, ac: 15, rc: 18, at: [0], box: [0, 120, -110, 40], dmg: 36, blk: -10, h: {} },
   '←←hk': { id: 'haGrip', label: 'Sky Grip', ja: '天掴み', su: 18, ac: 15, rc: 22, at: [0], box: [0, 170, -40, 170], dmg: 54, blk: -18, h: { launch: true, bounce: true, launchVy: 11 }, airOnly: true },
 };
-const HA_CRANE = { id: 'haCrane', label: 'Stone Crane', ja: '石の鶴首', su: 16, ac: 18, rc: 24, at: [0], box: [10, 160, 75, 235], dmg: 46, blk: -18, h: { launch: true, launchVy: 12.5 }, arm: 'air', ground: true };
+const HA_CRANE = { id: 'haCrane', label: 'Stone Crane', ja: '石の鶴首', su: 16, ac: 18, rc: 24, at: [0], box: [10, 160, 75, 235], dmg: 46, blk: -15, h: { launch: true, launchVy: 12.5 }, arm: 'air', ground: true };
 const HA_ALL = [...Object.values(HAIR), HA_CRANE];
 for (const M of HA_ALL) { HEIGHTS.alchemist[M.label] = M.ovh ? 'ovh' : 'mid'; if (typeof LABEL_JA !== 'undefined') LABEL_JA[M.label] = M.ja; }
 

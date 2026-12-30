@@ -6,32 +6,32 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card mirai" data-tab="mirai" data-lang="en">
       <h2>MIRAI<span>Gadget Girl</span></h2>
       <p class="blurb">A gadget girl: spring fists and blasters in the gauntlets, jets in the boots and the pack, wind from her palms. Jets burn orange, wind is white-blue, the blaster is pink. → → moves are rushes on her arm and leg jets; ← ← moves are gadgets. She steers in the air at all times (no air dash). Every attack she makes in the air has armor (v1.7.14, the hearts are gone): the first hit that lands on her during the blow is absorbed (it hurts, but the attack goes on) and costs guard meter; with the guard meter empty there is no armor. Her air techniques also take 20 guard meter to use. Throws and supers go through. Her air techniques leave her in the air: after one hits she can cancel into the next, up to six in one jump (eight in Full Boost). Her gadgets land two or three times each (for the damage of one blow). She takes about 18% more damage (850 HP). P + K is Full Boost for twenty seconds: wings of light, her jumps go about 1.35x as far and 1.15x as high, a heart comes back every 6.5 seconds, +10% damage.</p>
-      <p class="note"><b>Armor (v1.7.14).</b> Jet Knuckle has armor only while the blow is out (its active frames; none in the start-up or the recovery): it absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 20 guard meter, and it cannot be used with the guard meter empty or below 20. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
+      <p class="note"><b>Armor (v1.7.14).</b> Jet Charge has armor only while the blow is out (its active frames; none in the start-up or the recovery): it absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 20 guard meter, and it cannot be used with the guard meter empty or below 20. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Air.</b> Every attack made in the air is invincible, but anti-air blows and armored attacks beat it. An air technique that hits can go on into another one (each once per jump). Missed or guarded, she falls and needs 15F after landing.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Clockwork Punch<small>High. 2 hits. 9F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Jet Heel<small>High. 2 hits. 9F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Laser Baton<small>High. 2 hits. 13F · −7 guarded · +3 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Roller Kick<small>High. 3 hits. 13F · −6 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Mini Drone<small>Low. 2 hits. 9F · −6 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Ankle Snap<small>Low. 2 hits. 9F · −7 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Heart Balloon<small>High. 2 hits. 13F · −16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Jet Slide<small>Low. 3 hits. 13F · −11 guarded · +5 on hit.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Clockwork Punch<small>High. 2 hits. 9F · −6 guarded · +2 on hit (+4 counter) · 10F recovery.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Jet Heel<small>High. 2 hits. 9F · −6 guarded · +2 on hit (+4 counter) · 10F recovery.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Laser Baton<small>High. 2 hits. 13F · −8 guarded · +4 on hit (+7 counter) · 14F recovery.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Roller Kick<small>High. 3 hits. 13F · −8 guarded · +4 on hit (+7 counter) · 14F recovery.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Mini Drone<small>Low. 2 hits. 9F · −12 guarded · +1 on hit (+3 counter) · 10F recovery.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Ankle Snap<small>Low. 2 hits. 9F · −12 guarded · +1 on hit (+3 counter) · 10F recovery.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Heart Balloon<small>High. 2 hits. 17F · −21 guarded · launches · 30F recovery.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Jet Slide<small>Low. 3 hits. 13F · −16 guarded · +1 on hit (+3 counter) · 12F recovery.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Baton<span class="tg ovh">Mid</span><small>Mid. 2 hits. 6F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Heel<span class="tg ovh">Mid</span><small>Mid. 2 hits. 6F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Jet Dive<span class="tg ovh">Mid</span><small>Mid. 3 hits. 9F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Rocket Stomp<span class="tg ovh">Mid</span><small>Mid. 2 hits. 10F · +6 guarded · +14 on hit.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>Pocket Rocket<small>High. 18F up close (33F from 300 px away) · travels 400 px · −3 guarded · +6 on hit.</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>Jet Knuckle<span class="tg arm">Armor</span><small>High. 20F · rushes about 200 px on the arm jet · −16 guarded · −36 on hit. Hit or missed, she springs back up into the air and can act there again 14F later; guarded, she stays on the floor and recovers there.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Gatling Nail<small>High. 5 hits. 19F · −17 guarded · knockdown. Hit or missed, she springs back up into the air and can act there again 18F later; guarded, she stays on the floor and recovers there.</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>Rocket Kick<small>High. 3 hits. 18F · moves about 340 px, flat out (her hurt box is low: a high passes over) · −13 guarded · −35 on hit. Hit or missed, she springs back up into the air and can act there again 14F later; guarded, she stays on the floor and recovers there.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Jet Charge<span class="tg arm">Armor</span><small>High. 17F · a jet charge along the floor like the air → → + U (about 200 px) · launches them into the air and she rises with them (juggle) · armor while the blow is out (one hit) · 0 recovery after the last hit lands (she is free in the air to follow up) · −33 guarded: she ends up in the air with a heavy minus.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Jet Knuckle<small>High. 15F · −8 guarded · +3 on hit (+5 counter) · 17F recovery. Rushes about 200 px on the arm jet.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Gatling Nail<small>High. 5 hits. 18F · −17 guarded · knocks them down · 24F recovery.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Rocket Kick<small>High. 3 hits. 18F · −10 guarded · +3 on hit (+5 counter) · 21F recovery. Moves about 340 px.</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>Jet Charge<span class="tg arm">Armor</span><small>High. 17F · −20 guarded · launches · 30F recovery. A jet charge along the floor, like the air → → + U (about 200 px). On a hit she rises with them and is free in the air to follow up. Armor while the blow is out (one hit).</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Holo Shield<small>A parry ready on the 8th frame, then 15 frames of window; the counter is High · 2 hits. 37F in all if it catches nothing. It answers everything: low, body and head blows, attacks from the air, shots, magic and armored attacks (only throws and the Guard Dash beat it). A success gives 30 MP. What touches you close up is hit back; a long weapon bounces off and its owner reels; a shot flies back; a spell on the spot breaks.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Typhoon Core<small>High. 3 hits. 25F up close (59F from 300 px away) · travels 350 px · −9 guarded · stuns.</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>Drone Launcher<small>High. 2 hits. 16F up close (41F from 300 px away) · travels 380 px · −11 guarded · stuns.</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>Propeller Kick<small>High. 5 hits. 18F · −21 guarded · launches. Hit or missed, she springs back up into the air and can act there again 22F later; guarded, she stays on the floor and recovers there.</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>Typhoon Core<small>High. 3 hits. 28F · −12 guarded · +8 on hit (+11 counter) · 26F recovery. Travels 350 px.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Drone Launcher<small>High. 2 hits. 16F · −11 guarded · +1 on hit (+3 counter) · 24F recovery. Travels 380 px.</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>Propeller Kick<small>High. 5 hits. 18F · −18 guarded · launches · 26F recovery.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Air Catch<small>Grab, unblockable. 17F · rushes in like Jet Rush (about 100 px) and takes an airborne OR a grounded opponent in front, carries them up and starts a juggle · NO armor. (Replaces Meteor Punch.) Also a follow-up: → → + I or Punch + Kick right after a connected ← ← + K in the air. All her air attacks are at most −10 on guard and at least +9 on hit (launches and knockdowns excepted). Whiffs on a crouching opponent.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Loop Boost<span class="tg ovh">Mid</span><small>Mid, then high. 2 hits. 14F · she somersaults OVER them and lands behind: the heel comes from above, then she kicks back at them · −8 guarded · bounces them. Cancels into an air technique on hit.</small></td><td class="cmd">← ← + K in the air</td></tr>
           <tr><td>Jet Rush<span class="tg ovh">Mid</span><small>Mid. 2 hits. 8F · a long flat rush (about 200 px) that comes down to their height on the way · −6 guarded. Cancels into an air technique on hit.</small></td><td class="cmd">→ → + U in the air</td></tr>
@@ -66,32 +66,32 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card mirai" data-tab="mirai" data-lang="ja" hidden>
       <h2>ミライ<span>ガジェット少女</span></h2>
       <p class="blurb">ガジェットで戦う少女。腕にはバネの拳とブラスター、ブーツと背中のパックにジェット、手のひらから風。ジェットはオレンジの炎、風は白と水色、ブラスターはピンクの光。→→の技は腕や脚のジェットで突っ込む技、←←の技はガジェットを使う技。空中ではいつでも動きを操作できる（エアダッシュはなし）。空中で出す攻撃はすべてアーマー付き（v1.7.14・ハートは廃止）：攻撃中に受けた最初の1発は耐えて攻撃が続き、ガードゲージを使う。ガードゲージが空だとアーマーなし。空中技はガードゲージを20使う。投げと超必殺技は貫通する。</p>
-      <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを20消費し、ガードゲージが空（20未満）のときは出せない。Jet Knuckleは攻撃が出ている間だけアーマー付き（発生中と硬直中はなし）：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
+      <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを20消費し、ガードゲージが空（20未満）のときは出せない。ジェットチャージは攻撃が出ている間だけアーマー付き（発生中と硬直中はなし）：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>空中。</b>空中で出す攻撃はすべて無敵。ただし対空技とアーマー技には負ける。空中の必殺技はヒットすると別の空中技へ続けられる（同じ技は1回のジャンプで1度）。空振り・ガード時は落下し、着地後15F動けない。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>ゼンマイパンチ<small>上段。2ヒット。発生9F · ガード時−6 · ヒット時+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>ジェットヒール<small>上段。2ヒット。発生9F · ガード時−6 · ヒット時+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>レーザーバトン<small>上段。2ヒット。発生13F · ガード時−7 · ヒット時+3。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>ローラーキック<small>上段。3ヒット。発生13F · ガード時−6 · ヒット時+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>ミニドローン<small>下段。2ヒット。発生9F · ガード時−6 · ヒット時+3。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>足元スナップ<small>下段。2ヒット。発生9F · ガード時−7 · ヒット時+3。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>ハートバルーン<small>上段。2ヒット。発生13F · ガード時−16 · 打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>ジェットスライド<small>下段。3ヒット。発生13F · ガード時−11 · ヒット時+5。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>ゼンマイパンチ<small>上段。2ヒット。発生9F・ガード時−6・ヒット時+2・カウンター+4・硬直10F。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>ジェットヒール<small>上段。2ヒット。発生9F・ガード時−6・ヒット時+2・カウンター+4・硬直10F。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>レーザーバトン<small>上段。2ヒット。発生13F・ガード時−8・ヒット時+4・カウンター+7・硬直14F。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>ローラーキック<small>上段。3ヒット。発生13F・ガード時−8・ヒット時+4・カウンター+7・硬直14F。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>ミニドローン<small>下段。2ヒット。発生9F・ガード時−12・ヒット時+1・カウンター+3・硬直10F。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>足元スナップ<small>下段。2ヒット。発生9F・ガード時−12・ヒット時+1・カウンター+3・硬直10F。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>ハートバルーン<small>上段。2ヒット。発生17F・ガード時−21・打ち上げ・硬直30F。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>ジェットスライド<small>下段。3ヒット。発生13F・ガード時−16・ヒット時+1・カウンター+3・硬直12F。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>エアバトン<span class="tg ovh">中段</span><small>中段。2ヒット。発生6F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 U</td></tr>
           <tr><td>エアヒール<span class="tg ovh">中段</span><small>中段。2ヒット。発生6F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 J</td></tr>
           <tr><td>ジェットダイブ<span class="tg ovh">中段</span><small>中段。3ヒット。発生9F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>ロケットストンプ<span class="tg ovh">中段</span><small>中段。2ヒット。発生10F · ガード時+6 · ヒット時+14。</small></td><td class="cmd">空中 K</td></tr>
           <tr><td>ポケットロケット<small>上段。近くで18F（300px離れると33F）· 射程400px · ガード時−3 · ヒット時+6。</small></td><td class="cmd">← → + U</td></tr>
-          <tr><td>ジェットナックル<span class="tg arm">アーマー</span><small>上段。発生20F · 腕のジェットで約200px突進 · ガード時−16 · ヒット−36。 ヒットか空振りなら空中に跳び上がり、14F後に再び動ける。ガードされると跳ばずに床で硬直する。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>ガトリング・ネイル<small>上段。5ヒット。発生19F · ガード時−17 · ダウン。 ヒットか空振りなら空中に跳び上がり、18F後に再び動ける。ガードされると跳ばずに床で硬直する。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>ロケットキック<small>上段。3ヒット。発生18F · 低い姿勢で約340px進む（上段は上を通過） · ガード時−13 · ヒット−35。 ヒットか空振りなら空中に跳び上がり、14F後に再び動ける。ガードされると跳ばずに床で硬直する。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ジェットチャージ<span class="tg arm">アーマー</span><small>上段。発生17F · 空中→ → + Uのように床沿いに突進（約200px） · 打ち上げて相手と一緒に空へ上がる（ジャグル） · 4F目からアーマー（1発） · ヒット後は硬直0（空中で追撃できる） · ガード時−33：空中に出て大きな隙。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ジェットナックル<small>上段。発生15F・ガード時−8・ヒット時+3・カウンター+5・硬直17F。空振りすると空中に跳び上がる。当たるかガードされると床で硬直する。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>ガトリング・ネイル<small>上段。5ヒット。発生18F・ガード時−17・ダウン・硬直24F。空振りすると空中に跳び上がる。当たるかガードされると床で硬直する。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>ロケットキック<small>上段。3ヒット。発生18F・ガード時−10・ヒット時+3・カウンター+5・硬直21F。空振りすると空中に跳び上がる。当たるかガードされると床で硬直する。</small></td><td class="cmd">→ → + J</td></tr>
+          <tr><td>ジェットチャージ<span class="tg arm">アーマー</span><small>上段。発生17F・ガード時−20・打ち上げ・硬直30F。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ホロシールド<small>当て身。8F目から受付15F。返しは上段・2ヒット。何も取れなければ全体で37F。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる（投げとガードダッシュには負ける）。成功するとMP+30。近い打撃には反撃、遠くからの武器は弾いてよろけさせ、飛び道具は撃った相手へ返り、その場に出る魔法は砕ける。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>タイフーンコア<small>上段。3ヒット。近くで25F（300px離れると59F）· 射程350px · ガード時−9 · スタン。</small></td><td class="cmd">← ← + I</td></tr>
-          <tr><td>ドローン射出<small>上段。2ヒット。近くで16F（300px離れると41F）· 射程380px · ガード時−11 · スタン。</small></td><td class="cmd">← ← + J</td></tr>
-          <tr><td>プロペラキック<small>上段。5ヒット。発生18F · ガード時−21 · 打ち上げ。 ヒットか空振りなら空中に跳び上がり、22F後に再び動ける。ガードされると跳ばずに床で硬直する。</small></td><td class="cmd">← ← + K</td></tr>
+          <tr><td>タイフーンコア<small>上段。3ヒット。発生28F・ガード時−12・ヒット時+8・カウンター+11・硬直26F。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>ドローン射出<small>上段。2ヒット。発生16F・ガード時−11・ヒット時+1・カウンター+3・硬直24F。</small></td><td class="cmd">← ← + J</td></tr>
+          <tr><td>プロペラキック<small>上段。5ヒット。発生18F・ガード時−18・打ち上げ・硬直26F。空振りすると空中に跳び上がる。当たるかガードされると床で硬直する。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>エアキャッチ<small>投げ（ガード不能）。発生17F · ジェットラッシュのように突進し、前方の空中・地上の相手をつかんで空へ運び、ジャグルを始める · アーマーなし。（メテオパンチの代わり）空中←←+Kがヒットした直後のパンチ+キックでも出せる（→ → + Iでも可）。空中攻撃は全てガード時−10より軽く、ヒット時+9以上（ダウン・打ち上げは除く）。</small></td><td class="cmd">空中で→ → + I</td></tr>
           <tr><td>ループブースト<span class="tg ovh">中段</span><small>中段→上段。2ヒット。発生14F · 相手の頭上を宙返りで越えて背後に着地する。上からかかと、そのあと振り向いて背中へ蹴る · ガード時−8 · 相手が跳ねる。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 ← ← + K</td></tr>
           <tr><td>ジェットラッシュ<span class="tg ovh">中段</span><small>中段。2ヒット。発生8F · 約200px飛ぶ長い水平の突進。飛びながら相手の高さまで降りてくる · ガード時−6。ヒットすれば空中技へキャンセル可。</small></td><td class="cmd">空中 → → + U</td></tr>

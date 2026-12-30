@@ -10,7 +10,7 @@
 let HW_ON = true;
 const HW = { // (dmg: before the damage multipliers; on screen: walk 130, tackle 70, counter 90)
   walk: { speed: 4, max: 320, wait: 20, dmg: 113 },
-  tackle: { speed: 12, max: 300, wait: 18, dmg: 60, blk: -12 },
+  tackle: { speed: 12, max: 300, wait: 17, dmg: 60, blk: -7 },
   counter: { speed: 2.5, max: 240, wait: 14, dur: 90, dmg: 79, reach: 135 },
 };
 const HW_SLAM = 87; // (a bounce counts 1.3 times: 130 on screen as before)

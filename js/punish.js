@@ -51,7 +51,7 @@ const PT_OWN = new Set(['kanade', 'kourai']); // (all their normals play out on 
 const ptKey = f => f.key === 'salary' && (f.taMode === 'angel' || f.taMode === 'devil') ? 'salary:' + f.taMode : f.key;
 const ptOf = (f, m) => m && !m.super && !m.lv1 && !m.kTackle && !m.grab && !m.kGrab && !m.inString && { ...(PT[ptKey(f)] || {}), ...(PT_HAND[f.key] || {}) }[m.ptL || m.label];
 const ptSpecial = m => m && !m.normal && !m.inString && !m.super && !m.lv1 && !m.parry && !m.grab && !m.kGrab && !m.kTackle && !m.kPower && !m.trap && m.dmg > 0 && m.startup < 900;
-const ptStay = f => PT_ON && f.lastResult === 'block'; // (Mirai's and Mei's rushes: guarded, they no longer spring away into the air, they stay and pay)
+const ptStay = f => PT_ON && (f.lastResult === 'block' || (typeof FF_ON !== 'undefined' && FF_ON && !!(f.move && f.move.ffR))); // (Mirai's and Mei's rushes: guarded, they no longer spring away into the air, they stay and pay)
 const ptPaid = f => PT_ON && f.lastResult === 'block' && f.hitConnected && f.move && f.move.ptX != null; // (Tanaka does not call the angel or the devil out of a guarded special, js/tanaka-style.js; out of a guarded normal and in a combo he still does)
 { const base = startMove; startMove = function (f, mv) { const r = base.apply(this, arguments), m = f && f.state === 'attack' ? f.move : null;
   if (!PT_ON || !m || m.ptDone || f.y > 0) return r; m.ptDone = true;

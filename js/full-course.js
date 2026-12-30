@@ -7,11 +7,11 @@
 { const T = {
     ninja: ['← ← + K, ↓ + I_, ← ← + K*, ↓ + I_, U*, K^, ← ← + K, ← ← + I', 'Rabbit Moon Leap, Ox Horn Uppercut, Bird Wheel Kick, Ox Horn Uppercut, Monkey Fist, Horse Hoof Drop, Bird Wheel Kick, Tiger Claw Descent'],
     brawler: ['← ← + I, ↓ + I~, ↓ + I, ← ← + K*, → → + K_, → → + K*, K^, ← ← + I', 'Qi Wave, Rising Fist, Rising Fist, Cyclone Air Kick, Shoulder Charge, Axe Drop, Axe Drop, Wall Smash Palm'],
-    staff: ['↓ + I, ← ← + K*, ↓ + I_, ← ← + K*, ↓ + K_', 'Rising Staff, Cloud Hop Strike, Rising Staff, Cloud Hop Strike, Long Low Sweep'],
-    psychic: ['↓ + K, ← ← + K*, ← ← + U_, ← ← + K*, → → + U_', 'Glyph Trip, Shard Smash, Sky Fist, Shard Smash, Shard Flurry'],
+    staff: ['↓ + Punch + Kick, ← ← + K*, ↓ + I_, ← ← + K*, ↓ + K_', 'Guard Dash, Cloud Hop Strike, Rising Staff, Cloud Hop Strike, Long Low Sweep'],
+    psychic: ['← ← + J, ← ← + K*, ← ← + U_, ← ← + K*, → → + U_', 'Rune Seal, Shard Smash, Sky Fist, Shard Smash, Shard Flurry'],
     paladin: ['→ → + K, ↓ + I, ↓ + I_, → → + K, ↓ + K, → → + I', 'Crusader Leap, Rising Blade, Rising Blade, Crusader Leap, Shield Trip, Judgement Thrust'],
     kappa: ['→ → + K, ↓ + I, ↓ + I_, → → + K, ↓ + K_', 'Pounce, Surfacing Rake, Surfacing Rake, Pounce, Shell Sweep'],
-    gunman: ['↓ + I, ↓ + I_, ← ← + K*, → → + K_, ← ← + K, ↓ + K_, → → + U', 'Sky Shot, Sky Shot, Ricochet Dive, Jump Shot, Ricochet Dive, Ground Shot, Fan the Hammer'],
+    gunman: ['← ← + U, ↓ + I_, ← ← + K*, → → + K_, ← ← + K, ↓ + K_, → → + U', 'Dynamite, Sky Shot, Ricochet Dive, Jump Shot, Ricochet Dive, Ground Shot, Fan the Hammer'],
     alchemist: ['→ → + J, → → + I_, ← ← + J_, ← ← + J_, → → + I_', 'Order: Golem Walk, Order: Golem Meteor, Stone Crane, Stone Crane, Order: Golem Meteor'],
     mirai: ['↓ + I, ↓ + I~, ← ← + K*, K^, → → + K, → → + K, K^, → → + I', 'Heart Balloon, Heart Balloon, Loop Boost, Rocket Stomp, Jet Plunge, Jet Charge, Rocket Stomp, Meteor Punch'],
     tamer: ['→ → + I, ↓ + I_, ↓ + I_, K_, → → + I, → → + U_', 'Sora: Orbit Dive, Don: Tusk Uppercut, Don: Tusk Uppercut, Garu: Claw Swipe, Sora: Orbit Dive, Don: Stampede Carry'],
@@ -22,10 +22,10 @@
   const BT = { U: 'lp', I: 'hp', J: 'lk', K: 'hk' }, WH = { '*': 'airHit', '^': 'airChain', _: 'air', '~': 'linkBuf' }, JA = { 'Order: Golem Walk': '石人の歩み' };
   if (typeof COMBO_SET.paladin !== 'undefined') COMBO_SET.paladin = COMBO_SET.paladin.filter(d => !/Longest/.test(d.name)); // (Aldric's old "Longest" let the opponent go twice on the way)
   for (const k of Object.keys(T)) { const [route, names] = T[k], steps = []; let nE = '', nJ = '';
-    route.split(', ').forEach((t, i) => { const m = /[*^_~]$/.test(t) ? t.slice(-1) : '', key = m ? t.slice(0, -1) : t, inp = { btn: BT[key.slice(-1)] };
+    route.split(', ').forEach((t, i) => { const m = /[*^_~]$/.test(t) ? t.slice(-1) : '', key = m ? t.slice(0, -1) : t, inp = /Punch/.test(key) ? { btn: 'hp', sup: true } : { btn: BT[key.slice(-1)] };
       if (/^→ →/.test(key)) inp.ff = true; if (/^← ←/.test(key)) inp.bb = true; if (/^↓/.test(key)) inp.down = true;
       if (m === '*') steps.push(S('W', 'jump', { up: true })); steps.push(S(key, i ? WH[m] || 'cancel' : 'start', inp));
       nE += (i ? (m === '*' ? ', jump, ' : m === '_' ? ', then ' : ' ▸ ') : '') + key; nJ += (i ? (m === '*' ? '、ジャンプ・' : m === '_' ? '、' : '▸') : '') + key.replace(/ /g, ''); });
     const n = COMBO_SET[k].length + 1, L = names.split(', ');
-    const d = { name: n + '. Strongest: two lifts, two bounces, finisher', tail: names, note: nE + '.' + (k === 'psychic' ? ' Start about a quarter of the stage away.' : ''), steps, ax: k === 'psychic' ? 355 : 430, bx: k === 'psychic' ? 605 : 530, /* (Lyra's ↓ + K opens from 220 px on) */ ja: { n: n + '. 最大：打ち上げ2回・バウンド2回・締め', tail: L.map(x => JA[x] || LABEL_JA[x] || x).join('、'), note: nJ + '。' + (k === 'psychic' ? 'ステージの4分の1ほど離れて始める。' : '') } };
+    const d = { name: n + '. Strongest: two lifts, two bounces, finisher', tail: names, note: nE + '.', steps, ax: 430, bx: 530, ja: { n: n + '. 最大：打ち上げ2回・バウンド2回・締め', tail: L.map(x => JA[x] || LABEL_JA[x] || x).join('、'), note: nJ + '。' } };
     COMBO_SET[k] = [...COMBO_SET[k], d]; DEMOS[k] = [...(DEMOS[k] || []), d]; } }
