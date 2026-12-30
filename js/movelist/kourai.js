@@ -77,7 +77,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>空中蹴り<span class="tg ovh">中段</span><small>中段。発生12F · ガード時−6 · ヒット時+3。自分の蹴り。</small></td><td class="cmd">空中 J</td></tr>
           <tr><td>空顎<span class="tg ovh">中段</span><small>中段。発生13F · ガード時−8 · ヒット時+4。竜の攻撃。約190px届く。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>空爪<span class="tg ovh">中段</span><small>中段。発生14F · ガード時−10 · ヒット時+5。竜の攻撃。空中の通常技でいちばん強い。</small></td><td class="cmd">空中 K</td></tr>
-          <tr><td>嵐拳三連<span class="tg arm">アーマー</span><small>上段（胴）。発生18F · ガード時−21 · 打ち上げ。自分の拳。3ヒット。6フレーム目からアーマー：1発耐える。最大約138px進む。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>嵐拳三連<span class="tg arm">アーマー</span><small>上段（胴）。発生18F · ガード時−21 · 打ち上げ。自分の拳。3ヒット。攻撃が出ている間だけアーマー：1発耐える。最大約138px進む。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>雷蹴り<small>上段（胴）。発生17F · ガード時−16 · ダウン。自分の蹴り。最大約74px進む。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>轟竜砲<small>上段（胴）。発生25F · ガード時−14 · ヒット時+3。竜の攻撃。約340px届く（飛竜跳と同じくらい）。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>天墜尾<span class="tg ovh">中段</span><small>中段。発生21F · ガード時−18 · バウンド。竜の攻撃。しゃがみガードを崩す。前方約96〜246pxに当たる。</small></td><td class="cmd">→ → + K</td></tr>

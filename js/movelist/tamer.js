@@ -4,7 +4,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card tamer" data-tab="tamer" data-lang="en">
       <h2>URU<span>Beast Tamer</span></h2>
       <p class="blurb">An Ice Age boy with a stone-tipped spear who fights on foot (v1.7.19). His friends are not on screen until he calls them: each appears from behind him on the move's first frame and leaves after its recovery. Don (I, ↓ + I, → → + U, ← ← + U / J, ↓ + P + K) comes in rearing up and Uru rides him for that move (and through his supers); Garu (K, ↓ + K, → → + J / K) bounds in; Sora (→ → + I, ← ← + I / K, air dives) circles and climbs, then dives. → → + I, → → + J and ← ← + J start with the same 6-frame call, so the opponent cannot tell an overhead, a low or a throw apart (崩し).</p>
-      <p class="note"><b>Armor (v1.7.14).</b> Don: Stampede Carry has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 20 guard meter, and it cannot be used with the guard meter empty or below 20. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
+      <p class="note"><b>Armor (v1.7.14).</b> Don: Stampede Carry has armor only while the blow is out (its active frames; none in the start-up or the recovery): it absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 20 guard meter, and it cannot be used with the guard meter empty or below 20. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
@@ -46,7 +46,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card tamer" data-tab="tamer" data-lang="ja">
       <h2>ウル<span>獣使いの少年</span></h2>
       <p class="blurb">石の穂先の槍で戦う氷河期の少年（v1.7.19から徒歩で戦う）。仲間は呼ぶまで画面にいない：技の最初のフレームにウルの後ろから現れ、硬直が終わると帰る。ドン（I、↓＋I、→→＋U、←←＋U／J、↓＋P＋K）は前足を高く上げて現れ、その技の間だけ（超必殺技は最後まで）ウルが乗る。ガル（K、↓＋K、→→＋J／K）は跳ねながら駆け込む。ソラ（→→＋I、←←＋I／K、空中の急降下）はウルの周りを回って高く上がってから急降下。→→＋I・→→＋J・←←＋Jは同じ6Fの呼び声から始まるので、中段・下段・投げの見分けがつかない（崩し）。</p>
-      <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを20消費し、ガードゲージが空（20未満）のときは出せない。ドン：怒涛の運びは6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
+      <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを20消費し、ガードゲージが空（20未満）のときは出せない。ドン：怒涛の運びは攻撃が出ている間だけアーマー付き（発生中と硬直中はなし）：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。</p>
       <div class="scroll"><table>
         <tbody>

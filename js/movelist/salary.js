@@ -5,7 +5,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card salary" data-tab="salary" data-lang="en">
       <h2>TANAKA<span>Salaryman</span></h2>
       <p class="blurb">An ordinary office worker in a suit and tie, briefcase in hand, with a tiny angel and a tiny devil riding on his shoulders. He fights with what an office has: business cards, a necktie, the briefcase, a stapler, a sheet of paper that cuts like a blade, the morning train. His signature is the Devil Possession: the Rush Hour Express thunders through.</p>
-      <p class="note"><b>Armor (v1.7.14).</b> Paper Cut Dash has armor from frame 6 to the end of its active frames: it absorbs a hit (it hurts, but the move keeps going; the armor lasts 8 frames longer than the active frames, v1.7.14) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 20 guard meter, and it cannot be used with the guard meter empty or below 20. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
+      <p class="note"><b>Armor (v1.7.14).</b> Paper Cut Dash has armor only while the blow is out (its active frames; none in the start-up or the recovery): it absorbs a hit (it hurts, but the move keeps going) and costs guard meter, about 9 for a jab and 17 for a heavy blow. Using an armored move also takes 20 guard meter, and it cannot be used with the guard meter empty or below 20. With the meter short or empty the armor is gone. Armor only exists on high and body-height blows, never on mid (overhead) or low moves; grabs and supers go through it, and a multi-hit blow wears it out.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage. Every blow's hit box is his fist, foot, briefcase or palms in the pose it is struck in; each move has its own pose and footwork (scurrying in behind a business card, a plain step, a lunge, a plant) and its own paper, dust or spark on the strike.</p>
       <p class="note"><b>Auto guard.</b> Standing still, he guards by himself (except throws). The moment he moves or attacks he can be hit like anyone else.</p>
       <p class="note"><b>The angel and the devil.</b> They are still on his shoulders: ← ← + I calls the angel and ← ← + K the devil, in every form (the standard one and both possessed ones). Only one spirit at a time: calling the other one swaps the form (also in the middle of a combo; free), calling the same one does nothing, and there is no cooldown before he can possess from his normal form again. The call is instant: he can act on the very next frame, a button pressed during it comes out at once. It can be done in the middle of a combo, straight out of a hit (not out of a special that was guarded): <b>if he possesses during a combo, the lift and bounce count of that combo starts again (twice in one combo at most)</b>. Each form has its own commands. The Lv3 is the Devil Possession itself.</p>
@@ -61,7 +61,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Divine Jab<small>High (head). 17F up close · −14 guarded · knockdown.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Halo Fist<small>High (body). Knockdown. Armor break: it goes straight through armor (except the Guard Dash). First hit on frame 15, 40F recovery, −28 guarded. Inside a combo it launches.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Glide<small>Low. 17F up close · −16 guarded · bounces them.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Ascension<span class="tg arm">Armor</span><span class="tg aa">Anti-air</span><small>High (body). 19F up close · −19 guarded · launches. Armor from the first frame (one hit), and it wins against jump attacks.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Ascension<span class="tg arm">Armor</span><span class="tg aa">Anti-air</span><small>High (body). 19F up close · −19 guarded · launches. Armor while the blow is out (one hit), and it wins against jump attacks.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Blessing<small>Not an attack: he prays and gets health back. A hit stops it.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Halo Rush<small>Counter. The same as his normal Rebuttal Rush: ready on the 8th frame, 15F window, 52 damage, +12 on hit.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Dogeza Uppercut<span class="tg aa">Anti-air</span><small>High (body). 15F up close · −10 guarded · launches.</small></td><td class="cmd">← → + K</td></tr>
@@ -81,7 +81,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Cloven Stomp<small>Low. 10F · −10 guarded · +5 on hit.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Hell Uppercut<small>High (head). 14F · −20 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Tail Sweep<small>Low. 13F · −14 guarded · +6 on hit.</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>Beast Lunge<span class="tg arm">Armor</span><small>High (body). 16F up close · −17 guarded · knockdown. Armor from the first frame (one hit).</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Beast Lunge<span class="tg arm">Armor</span><small>High (body). 16F up close · −17 guarded · knockdown. Armor while the blow is out (one hit).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Savage Claws<small>High (body). Knockdown. Armor break: it goes straight through armor (except the Guard Dash). First hit on frame 13, 40F recovery, −28 guarded. Inside a combo it bounces them.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Crawling Claw<small>Low. 16F up close · −18 guarded · launches.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Hellfire<span class="tg aa">Anti-air</span><small>High (body). 19F · −24 guarded · launches. It wins against jump attacks.</small></td><td class="cmd">→ → + K</td></tr>
@@ -118,7 +118,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card salary" data-tab="salary" data-lang="ja" hidden>
       <h2>田中<span>サラリーマン</span></h2>
       <p class="blurb">スーツにネクタイ、カバンを提げた平凡な会社員。両肩には小さな天使と小さな悪魔。オフィスにあるもので戦う：名刺、ネクタイ、カバン、ホッチキス、刃のように切れる紙、そして朝の電車。必殺技は悪魔憑依：ラッシュアワー急行が駆け抜ける。</p>
-      <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを20消費し、ガードゲージが空（20未満）のときは出せない。書類斬りダッシュ（→ → + U）は6フレ目から持続の終わりまでアーマー付き：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
+      <p class="note"><b>アーマー（v1.7.14）。</b>アーマー付きの技は出すだけでガードゲージを20消費し、ガードゲージが空（20未満）のときは出せない。書類斬りダッシュ（→ → + U）は攻撃が出ている間だけアーマー付き（発生中と硬直中はなし）：1発は受けてもダメージだけで技は止まらない。受けるとガードゲージを使う（弱い技で約9、強い技で約17）。ゲージが足りない・空のときはアーマーなし。アーマーは上段・上段（胴）の技だけで、中段・下段の技にはない。投げと超必殺技は通り抜け、多段技は削られる。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。すべての攻撃の当たり判定は、その技のポーズでの拳・足・カバン・手のひら。技ごとに専用のポーズと足運び（名刺を差し出してちょこちょこ踏み込む、ふつうの一歩、突っ込み、踏みしめ）と、命中時の紙・砂ぼこり・火花がある。</p>
       <p class="note"><b>オートガード。</b> 静かに立っているときは自動でガードする（投げ以外）。動いたり攻撃した瞬間は普通に当たる。</p>
       <p class="note"><b>天使と悪魔。</b> 両肩にいる。←←+Iで天使、←←+Kで悪魔を呼ぶ（通常でも憑依中でも常に同じ）。憑依は同時に一体だけ：別の方を呼ぶと切り替わり（コンボ中でも可、ゲージ不要）、同じ方は無効、クールダウンはない。呼び出しは即時（呼んだ直後から動け、押したボタンもすぐ出る）で、コンボ中のヒット直後にも出せる（ガードされた必殺技からは出せない）。<b>コンボ中に憑依すると、そのコンボの打ち上げ・バウンドの回数が数え直しになる（1コンボに2回まで）</b>。憑依中は技のコマンドが入れ替わる。Lv3は悪魔憑依そのもの。</p>
@@ -174,7 +174,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>天使の突き<small>上段（頭）。近くで17F・ガード−14・ヒット：ダウン。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>天使の拳<small>上段（胴）。ダウン。対アーマー：アーマーを貫く（ガードダッシュは除く）。発生15F・硬直40F・ガード−28。コンボ中は打ち上げ。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>天使の滑空<small>下段。近くで17F・ガード−16・ヒット：バウンド。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>昇天<span class="tg arm">アーマー</span><span class="tg aa">対空</span><small>上段（胴）。近くで19F・ガード−19・ヒット：打ち上げ。1F目からアーマー（1発）。飛び込みにも勝つ。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>昇天<span class="tg arm">アーマー</span><span class="tg aa">対空</span><small>上段（胴）。近くで19F・ガード−19・ヒット：打ち上げ。攻撃が出ている間だけアーマー（1発）。飛び込みにも勝つ。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>祝福<small>攻撃ではない。祈っている間、体力が戻る。攻撃を受けると中断。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>光輪ダッシュ<small>返し技。通常時の反論ダッシュと同じ：8F目から受付15F、52ダメージ、ヒット+12。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>土下座アッパー<span class="tg aa">対空</span><small>上段（胴）。近くで15F・ガード−10・ヒット：打ち上げ。</small></td><td class="cmd">← → + K</td></tr>
@@ -194,7 +194,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>蹄踏み<small>下段。10F・ガード−10・ヒット+5。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>地獄アッパー<small>上段（頭）。14F・ガード−20・ヒット：打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>しっぽ払い<small>下段。13F・ガード−14・ヒット+6。</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>悪魔の飛びかかり<span class="tg arm">アーマー</span><small>上段（胴）。近くで16F・ガード−17・ヒット：ダウン。1F目からアーマー（1発）。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>悪魔の飛びかかり<span class="tg arm">アーマー</span><small>上段（胴）。近くで16F・ガード−17・ヒット：ダウン。攻撃が出ている間だけアーマー（1発）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>爪の切り裂き<small>上段（胴）。ダウン。対アーマー：アーマーを貫く（ガードダッシュは除く）。発生13F・硬直40F・ガード−28。コンボ中はバウンド。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>地を這う爪<small>下段。近くで16F・ガード−18・ヒット：打ち上げ。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>業火の噴出<span class="tg aa">対空</span><small>上段（胴）。19F・ガード−24・ヒット：打ち上げ。飛び込みに勝つ。</small></td><td class="cmd">→ → + K</td></tr>

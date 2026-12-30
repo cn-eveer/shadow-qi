@@ -79,9 +79,9 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>エアコード<span class="tg ovh">中段</span><small>中段。発生13F · ガード時−8 · ヒット時+4。 ギター。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>アックスフォール<span class="tg ovh">中段</span><small>中段。発生14F · ガード時−10 · ヒット時+5。 ギター。</small></td><td class="cmd">空中 K</td></tr>
           <tr><td>フィードバック<small>上段（胴）。発生18F · ガード時−10 · ヒット時+3。 ギター。音の波が約350px飛んで消える（ライブコンサート中は約438px）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>グランドリッド<span class="tg ovh">中段</span><span class="tg arm">アーマー</span><small>中段。発生21F · ガード時−19 · バウンド。 ピアノ。6フレーム目からアーマー：1発耐える。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>グランドリッド<span class="tg ovh">中段</span><span class="tg arm">アーマー</span><small>中段。発生21F · ガード時−19 · バウンド。 ピアノ。攻撃が出ている間だけアーマー：1発耐える。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>ニースライド<small>下段。発生17F · ガード時−16 · ダウン。 ベース。最大約190px滑る。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ドラムロールラッシュ<span class="tg arm">アーマー</span><small>上段（頭）。発生19F · ガード時−21 · 打ち上げ。 ドラム。3ヒット。6フレーム目からアーマー：1発耐える。最大約176px進む。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ドラムロールラッシュ<span class="tg arm">アーマー</span><small>上段（頭）。発生19F · ガード時−21 · 打ち上げ。 ドラム。3ヒット。攻撃が出ている間だけアーマー：1発耐える。最大約176px進む。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ララバイ<span class="tg arm">アーマー</span><small>上段（胴）。発生25F · ガード時−20 · ヒット時+3。 ボーカル。20ダメージで、約1.2秒眠らせる。攻撃が当たると起きる。眠っている相手に投げは当たらず、超必殺技は半分のダメージ。次に眠らせられるのは、一度ダウンしたあと。約240px届く。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>ピアノドロップ<span class="tg ovh">中段</span><small>中段。発生31F · ガード時−16 · バウンド。 ピアノ。いつも同じ場所、約300px先に落ちる。影が目印。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>休符<small>返し技。8フレーム目から15フレームの受付。何も受けなければ全体37F。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる（投げとガードダッシュには負ける）。成功するとMP+30。ダメージはなし：打ってきた相手を眠らせる。弾は消すだけ。次に眠らせられるのは、一度ダウンしたあと。</small></td><td class="cmd">← ← + J</td></tr>
