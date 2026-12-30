@@ -5,7 +5,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
     <article class="card kourai" data-tab="kourai" data-lang="en">
       <h2>LEO<span>The Dragon Emperor</span></h2>
       <p class="blurb">A big man in a long coat who commands a golden thunder dragon. It strikes out of magic circles.</p>
-      <p class="note"><b>Who attacks.</b> U and J are his own fists and boots. I and K are the dragon, out of a circle. Only while he is transformed are I and K his own claws and tail.</p>
+      <p class="note"><b>Who attacks.</b> U and J are his own fists and boots. I and K are the dragon, out of a circle.</p>
       <p class="note"><b>The sign in the circle tells you how to guard.</b> Horn = head: crouch and it misses. Diamond = body: guard standing or crouching. Teeth = low: guard crouching. Hanging claws = from above: guard standing.</p>
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
@@ -16,31 +16,29 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Falling Claw<span class="tg ovh">Mid</span><small>Mid. 15F · −12 guarded · +4 on hit. The dragon. Beats a crouching guard. Reaches 176 px.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Crouching Fist<small>Low. 9F · −6 guarded · +3 on hit. His own fist.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Floor Leg Sweep<small>Low. 11F · −10 guarded · knockdown. His own leg.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Horn<span class="tg aa">Anti-air</span><small>High (head). 14F · −14 guarded · launches. The dragon. Anti-air: it has armor against attacks from the air. The start of most of his combos.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Rising Horn<span class="tg aa">Anti-air</span><small>High (head). 14F · −16 guarded · launches. The dragon. Anti-air: it has armor against attacks from the air. The start of most of his combos.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Floor Tail<small>Low. 15F · −14 guarded · knockdown. The dragon. Reaches 220 px.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Fist<span class="tg ovh">Mid</span><small>Mid. 12F · −6 guarded · +3 on hit. His own fist.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Boot<span class="tg ovh">Mid</span><small>Mid. 12F · −6 guarded · +3 on hit. His own leg.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Air Jaws<span class="tg ovh">Mid</span><small>Mid. 13F · −8 guarded · +4 on hit. The dragon. Reaches 190 px.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Air Claw<span class="tg ovh">Mid</span><small>Mid. 14F · −10 guarded · +5 on hit. The dragon. The strongest jump attack he has.</small></td><td class="cmd">K in the air</td></tr>
-          <tr><td>Storm Knuckles<span class="tg arm">Armor</span><small>High (body). 18F · −16 guarded · launches. His own fists. 3 hits. Armor from the 6th frame: it absorbs one hit. Runs up to 138 px.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Storm Knuckles<span class="tg arm">Armor</span><small>High (body). 18F · −21 guarded · launches. His own fists. 3 hits. Armor from the 6th frame: it absorbs one hit. Runs up to 138 px.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Thunder Boot<small>High (body). 17F · −16 guarded · knockdown. His own leg. Runs up to 74 px.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Thunder Dragon Cannon<small>High (body). 25F · −14 guarded · +3 on hit. The dragon. Reaches 340 px, as far as Dragon Leap.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Skyfall Tail<span class="tg ovh">Mid</span><small>Mid. 21F · −18 guarded · bounces them. The dragon. Beats a crouching guard. Hits 96 to 246 px in front of him.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Unbroken Guard<small>A parry: ready on the 8th frame, then 15 frames of window. 37F in all if it catches nothing. It answers everything: low, body and head blows, attacks from the air, shots, magic and armored attacks. Only throws and the Guard Dash beat it. A success gives 30 MP. He strikes back for 60.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Far Jaws<small>Low. 25F · −14 guarded · launches. The dragon. It always comes up on the same spot, 256 to 346 px away: closer than that it misses. Launches.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Far Jaws<small>Low. 25F · −16 guarded · launches. The dragon. It always comes up on the same spot, 256 to 346 px away: closer than that it misses. Launches.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Dragon Leap<span class="tg ovh">Mid</span><small>Mid. 33F · −18 guarded · knockdown. He rides the dragon, so it is slow (33F): use it to jump over lows and dashes. Travels up to 200 px.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Emperor Roar<small>High (body). The dragon. Beats armor: it hits right through it (not the Guard Dash). First hit on frame 13, 40F recovery, −28 guarded. Close range only: 150 px. It misses anyone who is jumping. In a combo it takes its 16F version.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Dragon Dive<span class="tg ovh">Mid</span><small>Mid. 21F · −18 guarded · knockdown. He rides the dragon. Travels up to 170 px forward.</small></td><td class="cmd">← ← + J in the air</td></tr>
           <tr><td>Thunder Heel<span class="tg ovh">Mid</span><small>Mid. 17F · −18 guarded · bounces them. His own leg. Dives up to 96 px forward.</small></td><td class="cmd">→ → + J in the air</td></tr>
           <tr><td>Thunderbolt Dive<span class="tg ovh">Mid</span><small>Mid. 17F · −18 guarded · bounces them. The dragon. Reaches 226 px.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Dragon Toss<span class="tg ovh">Mid</span><small>Mid. 17F · −18 guarded · launches. The dragon bites, then throws them up. 2 hits.</small></td><td class="cmd">→ → + K in the air</td></tr>
-          <tr><td>Dragon Rake (transformed)<small>High (body). 13F · −10 guarded · +3 on hit. Only as Dragon Emperor. His own claws.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Emperor Tail (transformed)<small>High (body). 15F · −12 guarded · launches. Only as Dragon Emperor. His own tail.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr class="super"><td>Lv2: Four Seals (2 bars)<small>9 hits. 280 damage in all. 16F · −24 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Seals in the Sky (air) (2 bars)<small>8 hits. 280 damage in all. 14F · −20 guarded · knockdown.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
           <tr class="super"><td>Lv3: The Thunder Dragon Descends (3 bars)<small>10 hits. 390 damage in all. 18F · −40 guarded · knockdown.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
           <tr class="super"><td>Lv3: Sky Thunder Dragon (air) (3 bars)<small>10 hits. 390 damage in all. 16F · −40 guarded · knockdown.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
-          <tr class="super"><td>Lv1: Dragon Emperor (1 bar)<small>Power-up. The start is long and a hit stops it. For 10 seconds he has dragon claws, a tail and horns: I becomes Dragon Rake and K Emperor Tail, blows of his own instead of the dragon's.</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr class="super"><td>Lv1: Thunder Dragon Ascension (1 bar)<span class="tg jmp">Jump over</span><small>An attack for one bar, in place of a power-up. Hits the body. 4 hits, 140 damage in all (a throw does 120); the last one launches, so a combo can follow. 21F after the flash · −20 guarded · reaches about four tenths of the stage. Invincible until its first blow. A jump goes over it; it can be guarded standing or crouching. Inside a combo it does 80 %.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (45% guard meter)<small>Mid. Costs 45% of the guard meter, not MP. Armored from the first frame to the end of the blow (only a low stops it: it takes the damage of anything else and runs on; throws and parries do not work on it either; a jump avoids it; Lv2 / Lv3 supers still hit); it hits on about frame 15–17 from any range up to ~280 px, launches (56 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be used out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 120 damage, −40 guard meter, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
         </tbody>
@@ -57,12 +55,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Thunder Procession (10 hits)<small>Starts when Straight Fist hits or is guarded. Press the buttons in this order, each one as the move before it ends. The first four also come out on guard (−10, −16 after the fourth); from the fifth on, the blow before it must have hit.</small></td><td class="cmd">U, J, U, I, K, → → + J, U, I, K, K</td></tr>
         </tbody>
       </table></div>
-      <p class="note"><b>Cancels.</b> U, J, ↓ + U and ↓ + J cancel into any technique or super; I, K and ↓ + I into a super.</p>
+      <p class="note"><b>Cancels.</b> U, J, ↓ + U and ↓ + J cancel into any technique or super on a hit; I, K and ↓ + I into a super. Guarded, every one of them plays its whole recovery.</p>
     </article>
     <article class="card kourai" data-tab="kourai" data-lang="ja" hidden>
       <h2>レオ<span>竜皇</span></h2>
       <p class="blurb">黄金の雷竜を従える、ロングコートの大男。魔法陣から竜を呼び出して戦う。</p>
-      <p class="note"><b>だれが攻撃するか。</b>UとJは自分の拳と蹴り。IとKは竜（魔法陣から出る）。竜皇化のあいだだけ、IとKも自分の爪と尾になる。</p>
+      <p class="note"><b>だれが攻撃するか。</b>UとJは自分の拳と蹴り。IとKは竜（魔法陣から出る）。</p>
       <p class="note"><b>魔法陣の印で、ガードのしかたがわかる。</b>角＝頭（しゃがめば当たらない）、ひし形＝胴（どちらでもガードできる）、牙＝下段（しゃがんでガード）、垂れた爪＝中段（立ってガード）。</p>
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
       <div class="scroll"><table>
@@ -73,31 +71,29 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>落爪<span class="tg ovh">中段</span><small>中段。発生15F · ガード時−12 · ヒット時+4。竜の攻撃。しゃがみガードを崩す。約176px届く。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>屈み拳<small>下段。発生9F · ガード時−6 · ヒット時+3。自分の拳。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>足払い<small>下段。発生11F · ガード時−10 · ダウン。自分の蹴り。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>昇角<span class="tg aa">対空</span><small>上段（頭）。発生14F · ガード時−14 · 打ち上げ。竜の攻撃。対空：空中からの攻撃にアーマーで勝つ。コンボの入り口。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>昇角<span class="tg aa">対空</span><small>上段（頭）。発生14F · ガード時−16 · 打ち上げ。竜の攻撃。対空：空中からの攻撃にアーマーで勝つ。コンボの入り口。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>地尾<small>下段。発生15F · ガード時−14 · ダウン。竜の攻撃。約220px届く。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中拳<span class="tg ovh">中段</span><small>中段。発生12F · ガード時−6 · ヒット時+3。自分の拳。</small></td><td class="cmd">空中 U</td></tr>
           <tr><td>空中蹴り<span class="tg ovh">中段</span><small>中段。発生12F · ガード時−6 · ヒット時+3。自分の蹴り。</small></td><td class="cmd">空中 J</td></tr>
           <tr><td>空顎<span class="tg ovh">中段</span><small>中段。発生13F · ガード時−8 · ヒット時+4。竜の攻撃。約190px届く。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>空爪<span class="tg ovh">中段</span><small>中段。発生14F · ガード時−10 · ヒット時+5。竜の攻撃。空中の通常技でいちばん強い。</small></td><td class="cmd">空中 K</td></tr>
-          <tr><td>嵐拳三連<span class="tg arm">アーマー</span><small>上段（胴）。発生18F · ガード時−16 · 打ち上げ。自分の拳。3ヒット。6フレーム目からアーマー：1発耐える。最大約138px進む。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>嵐拳三連<span class="tg arm">アーマー</span><small>上段（胴）。発生18F · ガード時−21 · 打ち上げ。自分の拳。3ヒット。6フレーム目からアーマー：1発耐える。最大約138px進む。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>雷蹴り<small>上段（胴）。発生17F · ガード時−16 · ダウン。自分の蹴り。最大約74px進む。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>轟竜砲<small>上段（胴）。発生25F · ガード時−14 · ヒット時+3。竜の攻撃。約340px届く（飛竜跳と同じくらい）。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>天墜尾<span class="tg ovh">中段</span><small>中段。発生21F · ガード時−18 · バウンド。竜の攻撃。しゃがみガードを崩す。前方約96〜246pxに当たる。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>不壊の構え<small>返し技。8フレーム目から15フレームの受付。何も受けなければ全体37F。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる。負けるのは投げとガードダッシュだけ。成功するとMP+30。成功すると60ダメージの反撃。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>遠顎<small>下段。発生25F · ガード時−14 · 打ち上げ。竜の攻撃。いつも同じ場所、約256〜346px先に出る。近くの相手には当たらない。打ち上げる。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>遠顎<small>下段。発生25F · ガード時−16 · 打ち上げ。竜の攻撃。いつも同じ場所、約256〜346px先に出る。近くの相手には当たらない。打ち上げる。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>飛竜跳<span class="tg ovh">中段</span><small>中段。発生33F · ガード時−18 · ダウン。竜に乗る技。33Fと遅いが、下段や突進を飛び越えられる。最大約200px進む。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>竜皇咆哮<small>上段（胴）。竜の攻撃。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生13F・硬直40F・ガード時−28。約150pxまでの近距離技。ジャンプした相手には当たらない。コンボの途中では発生16F版が出る。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>飛竜降下<span class="tg ovh">中段</span><small>中段。発生21F · ガード時−18 · ダウン。竜に乗る技。前へ最大約170px進む。</small></td><td class="cmd">空中 ← ← + J</td></tr>
           <tr><td>雷踵<span class="tg ovh">中段</span><small>中段。発生17F · ガード時−18 · バウンド。自分の蹴り。前へ最大約96px進む。</small></td><td class="cmd">空中 → → + J</td></tr>
           <tr><td>雷墜<span class="tg ovh">中段</span><small>中段。発生17F · ガード時−18 · バウンド。竜の攻撃。約226px届く。</small></td><td class="cmd">空中 → → + I</td></tr>
           <tr><td>竜放り<span class="tg ovh">中段</span><small>中段。発生17F · ガード時−18 · 打ち上げ。竜がかみつき、空へ放り上げる。2ヒット。</small></td><td class="cmd">空中 → → + K</td></tr>
-          <tr><td>竜爪連（竜皇化中）<small>上段（胴）。発生13F · ガード時−10 · ヒット時+3。竜皇化のあいだだけ。自分の爪。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>竜尾打ち（竜皇化中）<small>上段（胴）。発生15F · ガード時−12 · 打ち上げ。竜皇化のあいだだけ。自分の尾。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr class="super"><td>Lv2: 四門竜嵐（2ゲージ）<small>9ヒット。 合計280ダメージ。発生16F · ガード時−24 · ダウン。</small></td><td class="cmd">← ← + パンチ+キック</td></tr>
           <tr class="super"><td>Lv2: 天空四門（空中）（2ゲージ）<small>8ヒット。 合計280ダメージ。発生14F · ガード時−20 · ダウン。</small></td><td class="cmd">空中 ← ← + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: 天雷竜 降臨（3ゲージ）<small>10ヒット。 合計390ダメージ。発生18F · ガード時−40 · ダウン。</small></td><td class="cmd">→ → + パンチ+キック</td></tr>
           <tr class="super"><td>Lv3: 天翔雷竜（空中）（3ゲージ）<small>10ヒット。 合計390ダメージ。発生16F · ガード時−40 · ダウン。</small></td><td class="cmd">空中 → → + パンチ+キック</td></tr>
-          <tr class="super"><td>竜皇化（1ゲージ）<small>パワーアップ。発動までが長く、攻撃を受けると止まる。10秒間、竜の手・尾・角が生える。Iは「竜爪連」、Kは「竜尾打ち」に変わり、竜ではなく自分で攻撃する。</small></td><td class="cmd">パンチ+キック</td></tr>
+          <tr class="super"><td>Lv1：雷龍昇天（1ゲージ）<span class="tg jmp">跳び越す</span><small>1ゲージの攻撃（パワーアップの代わり）。上段（胴）。4ヒット、合計140ダメージ（投げは120）。最後の一発で打ち上がり、追撃できる。暗転後21F・ガード−20・ステージの約4割先まで届く。出始めは無敵。ジャンプで跳び越せる。ガードは立ちでもしゃがみでもできる。連続技の中では8割のダメージ。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ45%）<small>中段。MPではなくガードゲージの45%を使う。最初の1フレームから技の終わりまでアーマー（止められるのは下段だけ。他の攻撃はダメージを受けながら突き進み、投げと当て身も効かない。ジャンプで避けられる。Lv2・Lv3の超必殺技は当たる）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ56）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ120、ガードゲージ−40・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
         </tbody>
@@ -114,6 +110,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>雷竜行進（10ヒット）<small>正拳がヒットかガードされると始まる。前の技が終わる直前に、順番どおりに押す。4つ目まではガードされても出せる（ガード時−10、4つ目は−16）。5つ目からは、前の一撃がヒットしたときだけ。</small></td><td class="cmd">U, J, U, I, K, → → + J, U, I, K, K</td></tr>
         </tbody>
       </table></div>
-      <p class="note"><b>キャンセル。</b> U・J・↓+U・↓+Jは必殺技か超必殺技へ、I・K・↓+Iは超必殺技へキャンセルできる。</p>
+      <p class="note"><b>キャンセル。</b> U・J・↓+U・↓+Jはヒット時に必殺技か超必殺技へ、I・K・↓+Iは超必殺技へキャンセルできる。ガードされたら、どの技も硬直を最後まで受ける。</p>
     </article>
 `);

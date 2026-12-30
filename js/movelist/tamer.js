@@ -14,7 +14,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Garu: Claw Swipe<small>High. 1 hit. 13F · -6 guarded · +1 on hit.</small></td><td class="cmd">K</td></tr>
           <tr><td>Low Thrust<small>Low. 1 hit. 9F · -7 guarded · +1 on hit.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Shin Jab<small>Low. 1 hit. 9F · -9 guarded · +1 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Don: Tusk Uppercut<small>High. 1 hit. 13F · -15 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Don: Tusk Uppercut<small>High. 1 hit. 13F · -−16 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Garu: Low Bite<small>Low. 1 hit. 13F · -15 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Thrust<small>High. 1 hit. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">(air) U</td></tr>
           <tr><td>Air Butt<small>Mid. 1 hit. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">(air) J</td></tr>
@@ -56,7 +56,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ガル：爪の一撃<small>上段。1ヒット。発生13F · ガード時-6 · +1（ヒット時）。</small></td><td class="cmd">K</td></tr>
           <tr><td>下段突き<small>下段。1ヒット。発生9F · ガード時-7 · +1（ヒット時）。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>すね突き<small>下段。1ヒット。発生9F · ガード時-9 · +1（ヒット時）。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>ドン：牙の突き上げ<small>上段。1ヒット。発生13F · ガード時-15 · 打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>ドン：牙の突き上げ<small>上段。1ヒット。発生13F · ガード時−16 · 打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>ガル：足元への噛みつき<small>下段。1ヒット。発生13F · ガード時-15 · +1（ヒット時）。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中突き<small>上段。1ヒット。発生8F · ガード時+2 · +10（ヒット時）。</small></td><td class="cmd">U（空中）</td></tr>
           <tr><td>空中石突き<small>中段。1ヒット。発生8F · ガード時+2 · +10（ヒット時）。</small></td><td class="cmd">J（空中）</td></tr>

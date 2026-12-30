@@ -92,8 +92,8 @@
       ['石の槍の少年と、3匹の仲間。', 'マンモスのドン、虎のガル、ワシのソラ。', '仲間は、その技を出している間だけ現れる。']],
     miles: [['A runner who fights only with his legs.', 'Everything starts fast and recovers slowly.', 'He is light: he takes more damage than others.'],
       ['脚だけで戦う走り屋。', 'どの技も出は速く、戻りは遅い。', '体は軽く、受けるダメージは大きめ。']],
-    kourai: [['A big man with a golden thunder dragon.', 'He punches and kicks close up; the dragon strikes from circles.', 'Transformed, he grows its claws, tail and horns.'],
-      ['黄金の雷竜を従える、コートの大男。', '近くでは拳と蹴り、離れたら魔法陣の竜が攻撃。', '竜皇化すると、手と尾と角が竜になる。']],
+    kourai: [['A big man with a golden thunder dragon.', 'He punches and kicks close up; the dragon strikes from circles.', 'For one bar it carries them up into the sky.'],
+      ['黄金の雷竜を従える、コートの大男。', '近くでは拳と蹴り、離れたら魔法陣の竜が攻撃。', '1ゲージで、昇る龍が相手を空へ運ぶ。']],
     kanade: [['A guitarist with a whole band made of light.', 'Drums hit high, guitar the body, bass low, piano from above.', 'His singer can put you to sleep.'],
       ['光のバンド仲間を連れた、ギター弾き。', 'ドラムは頭、ギターは胴、ベースは足元、ピアノは上から。', '歌姫の子守歌を聞くと、眠ってしまう。']],
     alchemist: [['A doctor in a white coat, circled by stones.', 'The stones turn into armour, fists and boots when he attacks.', 'On his order they become a golem.'],
@@ -173,7 +173,7 @@
       if (rows.length < 8 || card.dataset.tab === 'ctl') continue; // (the string tables are one list already)
       const by = { n: [], a: [], s: [], v: [], o: [] }; let g = 'n';
       for (const tr of rows) { if (!tr.classList.contains('sub')) g = group(tr, tr.children[tr.children.length - 1].textContent.trim()); by[g].push(tr); } // (a follow-up stays under its move)
-      for (const k of Object.keys(by)) if (by[k].length) { body.insertAdjacentHTML('beforeend', `<tr class="sec"><td colspan="3">${k === 'v' && ['ninja', 'gunman', 'salary', 'tamer', 'mirai'].includes(card.dataset.tab) ? ['Supers', '超必殺技'][li] : SEC[k][li]}</td></tr>`); for (const tr of by[k]) body.appendChild(tr); }
+      for (const k of Object.keys(by)) if (by[k].length) { body.insertAdjacentHTML('beforeend', `<tr class="sec"><td colspan="3">${k === 'v' && ['ninja', 'gunman', 'salary', 'tamer', 'mirai', 'miles', 'kourai'].includes(card.dataset.tab) ? ['Supers', '超必殺技'][li] : SEC[k][li]}</td></tr>`); for (const tr of by[k]) body.appendChild(tr); }
     }
     columns(card, ja); intro(card, ja);
   }

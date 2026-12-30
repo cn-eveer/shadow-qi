@@ -240,7 +240,7 @@ function lyAir(mv, key) { const e = LYA[key]; if (!e) return mv; mv.label = e.l;
   mv.poseFn = (f, mf) => { if (f.key !== 'psychic') return pf(f, mf); const R = POSES.idleL, C = POSES.lyPowerSet, P = POSES.lyPower; // (she sinks, then the staff goes up and whirls over her head)
     return mf <= 18 ? lerpPose(f.prevPose || R, C, ease(Math.min(1, mf / 10))) : mf <= 48 ? lerpPose(C, P, ease(Math.min(1, (mf - 18) / 14))) : lerpPose(P, R, ease(Math.min(1, (mf - 48) / 18))); };
   mv.onFrame = (f, o, mf) => { of(f, o, mf); if (f.key !== 'psychic') return;
-    f.lySpin = mf > 20 && mf < 56 ? globalT * 0.5 : null; f.y = mf > 18 && mf < 52 ? 14 * Math.sin(Math.PI * (mf - 18) / 34) : 0; mv.manualY = true;
+    f.lySpin = mf > 20 && mf < 56 ? globalT * 0.5 : null; f.y = 0; mv.manualY = true; /* (1.8.7: she no longer floats up 14 px: every dash went under her while she gathered) */
     if (mf > 4 && mf < 48 && mf % 3 === 0) for (let i = 0; i < 2; i++) { const an = rnd(0, Math.PI * 2); parts.push({ type: 'aura', x: f.x + Math.cos(an) * 90, y: GROUND - 8 - rnd(0, 20), vx: -Math.cos(an) * 2.4, vy: -0.4, life: 22, max: 22, r: 4, col: '215,170,255' }); } // (the field gathers inward from the floor)
     if (mf === 48) { for (const r of [10, 6]) parts.push({ type: 'ering', x: f.x, y: GROUND - 4, r, vr: 14 + r, life: 26, max: 26, col: '215,170,255' }); } };
   return mv; }; }

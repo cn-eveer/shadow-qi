@@ -16,18 +16,18 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Crash<small>High (head). 13F · −12 guarded · +4 on hit. Drums. A crouch ducks it.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Slap<small>Low. 9F · −6 guarded · +3 on hit. Bass.</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>Walking Bass<small>Low. 9F · −8 guarded · +3 on hit. Bass.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Cymbal Riser<span class="tg aa">Anti-air</span><small>High (head). 14F · −14 guarded · launches. Drums. Anti-air: it has armor against jump attacks and mids from above. Starts most of his combos.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Cymbal Riser<span class="tg aa">Anti-air</span><small>High (head). 14F · −16 guarded · launches. Drums. Anti-air: it has armor against jump attacks and mids from above. Starts most of his combos.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Sub Drop<small>Low. 15F · −16 guarded · knockdown. Bass.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Pick<span class="tg ovh">Mid</span><small>Mid. 12F · −6 guarded · +3 on hit. Guitar.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Low Octave<span class="tg ovh">Mid</span><small>Mid. 12F · −8 guarded · +3 on hit. Bass. Hits straight below him.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Air Chord<span class="tg ovh">Mid</span><small>Mid. 13F · −8 guarded · +4 on hit. Guitar.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Axe Fall<span class="tg ovh">Mid</span><small>Mid. 14F · −10 guarded · +5 on hit. Guitar.</small></td><td class="cmd">K in the air</td></tr>
           <tr><td>Feedback<small>High (body). 18F · −10 guarded · +3 on hit. Guitar. The wave flies 350 px (438 px during LIVE Concert), then it is gone.</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>Grand Lid<span class="tg ovh">Mid</span><span class="tg arm">Armor</span><small>Mid. 21F · −18 guarded · bounces them. Piano. Armor from the 6th frame: it absorbs one hit.</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>Grand Lid<span class="tg ovh">Mid</span><span class="tg arm">Armor</span><small>Mid. 21F · −19 guarded · bounces them. Piano. Armor from the 6th frame: it absorbs one hit.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Knee Slide<small>Low. 17F · −16 guarded · knockdown. Bass. Slides up to 190 px.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Drum Roll Rush<span class="tg arm">Armor</span><small>High (head). 19F · −18 guarded · launches. Drums. 3 hits. Armor from the 6th frame: it absorbs one hit. Runs up to 176 px.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Drum Roll Rush<span class="tg arm">Armor</span><small>High (head). 19F · −21 guarded · launches. Drums. 3 hits. Armor from the 6th frame: it absorbs one hit. Runs up to 176 px.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Lullaby<span class="tg arm">Armor</span><small>High (body). 25F · −20 guarded · +3 on hit. Voice. 20 damage and they fall asleep for about 1.2 seconds. Any blow wakes them, a throw misses a sleeper, a super does half damage to one. Only once until they have been knocked down. Reaches 240 px.</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>Piano Drop<span class="tg ovh">Mid</span><small>Mid. 31F · −14 guarded · bounces them. Piano. It always falls on the same spot, about 300 px in front of him. The shadow shows where.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Piano Drop<span class="tg ovh">Mid</span><small>Mid. 31F · −16 guarded · bounces them. Piano. It always falls on the same spot, about 300 px in front of him. The shadow shows where.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Rest<small>A parry: ready on the 8th frame, then 15 frames of window. 37F in all if it catches nothing. It answers everything: low, body and head blows, attacks from the air, shots, magic and armored attacks (only throws and the Guard Dash beat it). A success gives 30 MP. No damage: whoever strikes him falls asleep; a shot is only wiped out. Sleep works once until they have been knocked down.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>Guitar Smash<small>High. Guitar. Beats armor: it hits right through it (not the Guard Dash). First hit on frame 13, 40F recovery, −28 guarded. It misses anyone who is jumping. In a combo it takes its 16F version.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Key Rain<span class="tg ovh">Mid</span><small>Mid. 17F · −16 guarded · bounces them. Piano.</small></td><td class="cmd">→ → + I in the air</td></tr>
@@ -56,7 +56,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Set List (10 hits)<small>Starts when Pick Slash hits or is guarded. Press the buttons in this order, each one as the move before it ends. The first four also come out on guard (−10, −16 after the fourth); from the fifth on, the blow before it must have hit.</small></td><td class="cmd">U, J, U, K, I, → → + U, J, ← ← + I, K, K</td></tr>
         </tbody>
       </table></div>
-      <p class="note"><b>Cancels.</b> U, J, ↓ + U and ↓ + J cancel into any technique or super; I, K and ↓ + I into a super.</p>
+      <p class="note"><b>Cancels.</b> U, J, ↓ + U and ↓ + J cancel into any technique or super on a hit; I, K and ↓ + I into a super. Guarded, every one of them plays its whole recovery.</p>
     </article>
     <article class="card kanade" data-tab="kanade" data-lang="ja" hidden>
       <h2>ケイシー<span>ひとりバンド</span></h2>
@@ -72,18 +72,18 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>クラッシュ<small>上段（頭）。発生13F · ガード時−12 · ヒット時+4。 ドラム。しゃがみでかわせる。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>スラップ<small>下段。発生9F · ガード時−6 · ヒット時+3。 ベース。</small></td><td class="cmd">↓ + U</td></tr>
           <tr><td>ウォーキングベース<small>下段。発生9F · ガード時−8 · ヒット時+3。 ベース。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>シンバルライザー<span class="tg aa">対空</span><small>上段（頭）。発生14F · ガード時−14 · 打ち上げ。 ドラム。対空：空中攻撃と中段にアーマーで勝つ。コンボの入り口。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>シンバルライザー<span class="tg aa">対空</span><small>上段（頭）。発生14F · ガード時−16 · 打ち上げ。 ドラム。対空：空中攻撃と中段にアーマーで勝つ。コンボの入り口。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>サブドロップ<small>下段。発生15F · ガード時−16 · ダウン。 ベース。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>エアピック<span class="tg ovh">中段</span><small>中段。発生12F · ガード時−6 · ヒット時+3。 ギター。</small></td><td class="cmd">空中 U</td></tr>
           <tr><td>ローオクターブ<span class="tg ovh">中段</span><small>中段。発生12F · ガード時−8 · ヒット時+3。 ベース。真下に強い。</small></td><td class="cmd">空中 J</td></tr>
           <tr><td>エアコード<span class="tg ovh">中段</span><small>中段。発生13F · ガード時−8 · ヒット時+4。 ギター。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>アックスフォール<span class="tg ovh">中段</span><small>中段。発生14F · ガード時−10 · ヒット時+5。 ギター。</small></td><td class="cmd">空中 K</td></tr>
           <tr><td>フィードバック<small>上段（胴）。発生18F · ガード時−10 · ヒット時+3。 ギター。音の波が約350px飛んで消える（ライブコンサート中は約438px）。</small></td><td class="cmd">→ → + U</td></tr>
-          <tr><td>グランドリッド<span class="tg ovh">中段</span><span class="tg arm">アーマー</span><small>中段。発生21F · ガード時−18 · バウンド。 ピアノ。6フレーム目からアーマー：1発耐える。</small></td><td class="cmd">→ → + I</td></tr>
+          <tr><td>グランドリッド<span class="tg ovh">中段</span><span class="tg arm">アーマー</span><small>中段。発生21F · ガード時−19 · バウンド。 ピアノ。6フレーム目からアーマー：1発耐える。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>ニースライド<small>下段。発生17F · ガード時−16 · ダウン。 ベース。最大約190px滑る。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ドラムロールラッシュ<span class="tg arm">アーマー</span><small>上段（頭）。発生19F · ガード時−18 · 打ち上げ。 ドラム。3ヒット。6フレーム目からアーマー：1発耐える。最大約176px進む。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ドラムロールラッシュ<span class="tg arm">アーマー</span><small>上段（頭）。発生19F · ガード時−21 · 打ち上げ。 ドラム。3ヒット。6フレーム目からアーマー：1発耐える。最大約176px進む。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ララバイ<span class="tg arm">アーマー</span><small>上段（胴）。発生25F · ガード時−20 · ヒット時+3。 ボーカル。20ダメージで、約1.2秒眠らせる。攻撃が当たると起きる。眠っている相手に投げは当たらず、超必殺技は半分のダメージ。次に眠らせられるのは、一度ダウンしたあと。約240px届く。</small></td><td class="cmd">← ← + U</td></tr>
-          <tr><td>ピアノドロップ<span class="tg ovh">中段</span><small>中段。発生31F · ガード時−14 · バウンド。 ピアノ。いつも同じ場所、約300px先に落ちる。影が目印。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>ピアノドロップ<span class="tg ovh">中段</span><small>中段。発生31F · ガード時−16 · バウンド。 ピアノ。いつも同じ場所、約300px先に落ちる。影が目印。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>休符<small>返し技。8フレーム目から15フレームの受付。何も受けなければ全体37F。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる（投げとガードダッシュには負ける）。成功するとMP+30。ダメージはなし：打ってきた相手を眠らせる。弾は消すだけ。次に眠らせられるのは、一度ダウンしたあと。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>ギタースマッシュ<small>上段（胴）。ギター。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生13F・硬直40F・ガード−28。ジャンプした相手には当たらない。コンボの途中では発生16F版が出る。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>キーレイン<span class="tg ovh">中段</span><small>中段。発生17F · ガード時−16 · バウンド。 ピアノ。</small></td><td class="cmd">空中 → → + I</td></tr>
@@ -112,6 +112,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>セットリスト（10ヒット）<small>ピックスラッシュがヒットかガードされると始まる。前の技が終わる直前に、順番どおりに押す。4つ目まではガードされても出せる（ガード時−10、4つ目は−16）。5つ目からは、前の一撃がヒットしたときだけ。</small></td><td class="cmd">U, J, U, K, I, → → + U, J, ← ← + I, K, K</td></tr>
         </tbody>
       </table></div>
-      <p class="note"><b>キャンセル。</b> U・J・↓+U・↓+Jは必殺技か超必殺技へ、I・K・↓+Iは超必殺技へキャンセルできる。</p>
+      <p class="note"><b>キャンセル。</b> U・J・↓+U・↓+Jはヒット時に必殺技か超必殺技へ、I・K・↓+Iは超必殺技へキャンセルできる。ガードされたら、どの技も硬直を最後まで受ける。</p>
     </article>
 `);

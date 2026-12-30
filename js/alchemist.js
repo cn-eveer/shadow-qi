@@ -181,7 +181,7 @@ function bedrockBurst(f, o) { // the end of the Bedrock Stride: his stone skin b
     onStart(f) { f.invul = OPUS_CFG[id].fly[1] + 4; }, onFrame: opusFrame, // (he throws: the arm winds back and whips through for each stone)
     poseFn: (f, mf) => { const k = mf - (f.move.throwT || -99); return k >= 0 && k < 7 ? lerpPose(POSES.hoThrowW, POSES.hoThrow, clamp(k / 3, 0, 1)) : null; } };
   if (id === 'alFuse') return { id, label: 'Golem Fusion', startup: FUSE_IN[1] + 2, active: 2, recovery: 12, wind: 'alOpus', pose: 'alOpus', aura: true, hitbox: null, antiDone: true,
-    onStart(f) { f.invul = FUSE_IN[1] + 20; f.fuseG = 0; game.superFlash = { f, name: 'GOLEM FUSION', t: SUPER_CUT, max: SUPER_CUT }; sfx('super'); }, onFrame: fuseFrame,
+    onStart(f) { f.invul = 0; /* (1.8.7: a hit stops him until the armour closes, like every other gathering; it was untouchable from start to end) */ f.fuseG = 0; game.superFlash = { f, name: 'GOLEM FUSION', t: SUPER_CUT, max: SUPER_CUT }; sfx('super'); }, onFrame: fuseFrame,
     poseFn: (f, mf) => mf > FUSE_IN[1] - 4 ? lerpPose(POSES.alOpus, POSES.alBrace, clamp((mf - FUSE_IN[1] + 4) / 5, 0, 1)) : null }; // (arms up as the stones come, then he sets himself as the helmet locks)
   // in the golem armour: Tetsu's commands, each with its own stone-and-core look (the timing and reach of his techniques, not their animation)
   const fused = (base, ex) => { const m = smb(base); if (!m) return null; const mv = { ...m, id, fx: null, trail: null, aura: false, burst: null, ...ex }; delete mv.onFrame; if (ex.onFrame) mv.onFrame = ex.onFrame; else if (m.onFrame && !ex.noBase) mv.onFrame = m.onFrame; return mv; };
@@ -315,7 +315,7 @@ function fuseFrame(f, o, mf) {
   const c = f.fuse; if (!c) return;
   for (let i = c.n; i < ARMOR_PARTS.length && mf >= fusePartAt(i); i++) { c.n = i + 1; const y = GROUND - f.y - ARMOR_PARTS[i][1] * f.ch.scale; // a piece locks on: a clack and a spark where it lands
     sfx(i === ARMOR_PARTS.length - 1 ? 'hitH' : 'block'); parts.push({ type: 'ring', x: f.x, y, r: 5, vr: 3, life: 10, max: 10, col: '255,210,130' }); for (let k = 0; k < 4; k++) parts.push({ type: 'spark', x: f.x + rnd(-14, 14), y, vx: rnd(-3, 3), vy: rnd(-2, 2), life: 9, max: 9, col: '255,220,150' }); }
-  if (mf === FUSE_IN[1]) { f.ch = FUSED_CH; f.fuseT = FUSE_T; f.fuse = null; game.shake = Math.max(game.shake, 10); game.freeze = Math.max(game.freeze, 4); sfx('bounce');
+  if (mf === FUSE_IN[1]) { f.invul = 20; f.ch = FUSED_CH; f.fuseT = FUSE_T; f.fuse = null; game.shake = Math.max(game.shake, 10); game.freeze = Math.max(game.freeze, 4); sfx('bounce');
     popText(f.x, GROUND - 240, L('GOLEM ARMOUR!', 'ゴーレムアーマー！'), '255,215,140');
     { const o = other(f); if (o && !o.ko && o.y < 60 && Math.abs(o.x - f.x) < 170 && !['down', 'knock', 'getup', 'stunned'].includes(o.state) && !(o.invul > 0)) { o.move = null; o.vx = 0; setState(o, 'stunned'); o.stunT = 60; o.stunKind = 'shock'; o.st0 = ++serial; popText(o.x, GROUND - 185, L('STUNNED!', 'スタン！'), '255,215,140'); } } // (the armour slamming on: anyone close is left stunned)
     parts.push({ type: 'ring', x: f.x, y: GROUND - 110, r: 12, vr: 9, life: 20, max: 20, col: '255,200,110' }, { type: 'ering', x: f.x, y: GROUND, r: 10, vr: 9, life: 18, max: 18, col: '255,210,130' });

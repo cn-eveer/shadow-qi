@@ -210,7 +210,7 @@ const MEI_SPRING = { mLunge: 'both', mCloudRush: 'block', mCloudDive: 'hit' }, M
 { const base = update; update = function (f, o, inp) {
   if (!(f && f.key === 'staff' && f.ch === CHARS.staff)) return base.apply(this, arguments);
   const mv = f.state === 'attack' && f.move, mode = mv && MEI_SPRING[mv.id];
-  if (mode && f.y <= 0 && !mv.meHop && f.hitConnected && f.mf >= (mv.startup + mv.active) && f.mf - (f.lastHitMf || 0) >= 3 && ((mode !== 'block' && f.lastResult === 'hit') || (mode !== 'hit' && f.lastResult === 'block'))) {
+  if (mode && f.y <= 0 && !mv.meHop && !ptStay(f) && f.hitConnected && f.mf >= (mv.startup + mv.active) && f.mf - (f.lastHitMf || 0) >= 3 && ((mode !== 'block' && f.lastResult === 'hit') || (mode !== 'hit' && f.lastResult === 'block'))) {
     mv.meHop = true; f.y = 10; endMove(f); f.state = 'jump'; f.vy = 15; f.vx = -f.facing * 1.8; f.airAttacked = false; f.meLockT = MEI_SPRING_F; }
   if (f.meLockT > 0) { f.meLockT--; if (f.y <= 0 || f.state !== 'jump') f.meLockT = 0; else if (inp && inp.btn) arguments[2] = inp = { ...inp, btn: null, ff: false, bb: false, sup: false, fuse: false }; }
   return base.apply(this, arguments);

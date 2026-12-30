@@ -20,8 +20,9 @@ function du2Pick(c, T, d, ok) { const L = T.filter(r => d >= r[1] && d <= r[2] &
 const du2Safe = (f, o, d) => (o.state === 'down' && o.st < 8 && d > 170) || (d > 400 && ['stand', 'walk', 'crouch'].includes(o.state));
 // what an opponent who can act beats on sight up close: the start-up is replaced by a quick low (lows also win against most blows that come out at the same time), or he guards
 const DU2_CLOSE = { kourai: [['J', 0, 130, 9, 3], ['U', 0, 145, 9, 1], ['dU', 0, 120, 9, 1]], kanade: [['J', 0, 172, 9, 4], ['dJ', 0, 150, 9, 2], ['U', 0, 140, 9, 1]] };
+const du2Lv1 = f => typeof LV1_PICK !== 'undefined' && !!LV1_PICK[f.key]; // (Leo's O is an attack now: js/lv1/game.js decides when)
 function du2Calm(c, f, o, out) {
-  const d = Math.abs(o.x - f.x), lv = cfLvl(); if (out.sup) { if (!out.ff && !out.bb && !out.down && !f.kAwake && !du2Safe(f, o, d) && Math.random() < 0.4 + 0.6 * lv) return { ...out, sup: false, btn: null }; return out; }
+  const d = Math.abs(o.x - f.x), lv = cfLvl(); if (out.sup) { if (!out.ff && !out.bb && !out.down && !f.kAwake && !du2Lv1(f) && !du2Safe(f, o, d) && Math.random() < 0.4 + 0.6 * lv) return { ...out, sup: false, btn: null }; return out; }
   if (out.grab || !['stand', 'walk', 'crouch', 'guard', 'dash', 'attack', 'getup'].includes(o.state) || (o.state === 'attack' && cfOpen(o)) || o.y > 4) return out;
   const id = cfIdOf(out), r = (CPU_MV[f.key] || {})[id]; if (!r || r[2] < 13 || d > (r[2] >= 20 ? 270 : 190) || r[4].includes('x') || (CF_PARRY[f.key] || []).includes(id) || Math.random() > 0.15 + 0.8 * lv) return out;
   c.chainSeq = null; return du2Pick(c, DU2_CLOSE[f.key], d, () => true) || (d > 150 && du2Pick(c, DU2[f.key].poke, d, r => r[3] < 17)) || { ...out, btn: null, ff: false, bb: false, down: false }; }
@@ -33,7 +34,7 @@ function du2(c, f, frame, o) {
     if (left >= 11) { c.du2M = o.serial; if (Math.random() < 0.25 + 0.65 * lv) { const u = du2Pick(c, T.miss, d, r => r[3] <= left - 1); if (u) return u; } } return null; }
   if (projs.some(q => q.owner === o && !q.dead) || o.y > 4) return null;
   // (4) the power-up while they are on the floor
-  if (du2Safe(f, o, d) && !on && f.meter >= 100 && f.meter < 285 && c.du2P !== o.kdSerial) { c.du2P = o.kdSerial; if (Math.random() < 0.2 + 0.55 * lv) return cfOut('O'); }
+  if (du2Safe(f, o, d) && !on && !du2Lv1(f) && f.meter >= 100 && f.meter < 285 && c.du2P !== o.kdSerial) { c.du2P = o.kdSerial; if (Math.random() < 0.2 + 0.55 * lv) return cfOut('O'); }
   // (3) they are getting up
   if (o.state === 'getup' && c.du2G !== o.kdSerial) { if (o.st < 6) return null; c.du2G = o.kdSerial; if (Math.random() < 0.15 + 0.5 * lv) return du2Pick(c, T.rise, d, () => true); return null; }
   if (!['stand', 'walk', 'crouch', 'dash'].includes(o.state) || o.wakeT > 0) return null;

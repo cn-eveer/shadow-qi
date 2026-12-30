@@ -72,7 +72,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tr><td>Anvil Drop <small>Overhead, big bounce. Guard −16. 20/16/22・81</small></td><td>(in air) ← ← + I</td></tr>
         <tr><td>Back Geyser <small>Blasts stones down and hops back. Guard −10. 16/15/18・50</small></td><td>(in air) ← ← + J</td></tr>
         <tr><td>Sky Grip <small>Catches only someone who is being juggled (can’t be guarded; a jumper is not caught) and throws them down; bounce. 18/15/22・109</small></td><td>(in air) ← ← + K</td></tr>
-        <tr><td>Stone Crane <small>Anti-air: armoured against jump attacks, launches. Guard −18. 16/18/24・75</small></td><td>← ← + J</td></tr>
+        <tr><td>Stone Crane <small>Anti-air: armoured against jump attacks, launches. Guard −19. 16/18/24・75</small></td><td>← ← + J</td></tr>
         <tr><td colspan="2"><small>Not available while a golem is standing.</small></td></tr>
       </table>
       </div>
@@ -98,7 +98,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td colspan="2"><b>必殺技：それぞれ役割は一つ</b></td></tr>
           <tr><td>指示：石の盾環 <small>用途：飛び道具や攻めをしのぐ。回る石がゴーレムに変わり、3秒間博士の前に立って打撃と弾を止める。下段・投げ・超必殺技は抜ける。歩きとダッシュも止める（ジャンプで越えられる）。攻撃はしない。クールダウンなし。立っている間はゴーレムの攻撃は出せない。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>石人タックル <small>用途：中距離からの速い攻撃。肩から突進（約300px）、打ち上げ、70ダメージ、ガードで−12。空中の相手にはゴーレムメテオ。連続技の中で最大3回、毎回ちがう技になる。ゴーレムは一体だけ。クールダウンなし。</small></td><td class="cmd">→ → + I</td></tr>
-          <tr><td>指示：圧潰 <small>用途：中距離で相手の居場所や着地を狙う。ゴーレム（モルタル）がその場で組み上がり、両拳を叩きつける（先に円が出る。34F、ガード−28、ダウン、50ダメージ、ここからゴーレムの追撃は出ない）。落ちる場所は博士の前の決まった位置なので、近くの相手には当たらない。ジャンプか歩きで避けられる。叩いた後、ゴーレムは少しの間壁になる。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。出が遅く、空振りやガードでは大きなすき。</small></td><td class="cmd">← ← + U</td></tr>
+          <tr><td>指示：圧潰 <small>用途：中距離で相手の居場所や着地を狙う。ゴーレム（モルタル）がその場で組み上がり、両拳を叩きつける（先に円が出る。26F、バウンド、65ダメージ、ガード−11）。落ちる場所は博士の前の決まった位置なので、近くの相手には当たらない。ジャンプか歩きで避けられる。叩いた後、ゴーレムは少しの間壁になる。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>環の受け <small>用途：相手の打撃への切り返し。相手が攻撃を出し始めた瞬間に押す。受付は8Fだけで、受けると石の輪が弾けて打ち上げる（60ダメージ）。空振りは50Fの大きなスキ。輪が落ちている間も使える。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる（投げとガードダッシュには負ける）。成功するとMP+30。近い打撃には反撃、遠くからの武器は弾いてよろけさせ、飛び道具は撃った相手へ返り、その場に出る魔法は砕ける。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>石人の歩み <small>用途：攻めの圧力。ゴーレムが歩いて前進（博士から約320px）。届けば掴んで持ち上げ叩きつける：90ダメージ、ガード不能。叩きつけでバウンドするので、U・I・J・Kで追撃できる（掴んでいる間に押してよい）。ジャンプか下がって避ける。博士は約0.5秒で動ける。ゴーレムに体力はなく、壊れない。待ち時間もなく、次の指示を出すと入れ替わる。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>石人の返し <small>用途：相手の攻撃を止める。ゴーレムが両腕を構えて1.5秒歩く。打撃を受けると殴り返す（90ダメージ、打ち上げ）。下段・胴・頭・空中からの攻撃・アーマー技をすべて受けられる（投げとガードダッシュには負け、飛び道具と魔法にはゴーレムが崩される）。成功するとMP+30。</small></td><td class="cmd">→ → + K</td></tr>
@@ -148,7 +148,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
         <tr><td>金床落とし <small>中段。大バウンド。ガード−16。 20/16/22・81</small></td><td>（空中）← ← + I</td></tr>
         <tr><td>後ろ噴石 <small>下に石を噴いて後ろへ逃げる。ガード−10。 16/15/18・50</small></td><td>（空中）← ← + J</td></tr>
         <tr><td>天掴み <small>浮かせた相手だけを掴んで叩き落とす（ガード不能。ジャンプ中の相手には当たらない）。バウンド。 18/15/22・109</small></td><td>（空中）← ← + K</td></tr>
-        <tr><td>石の鶴首 <small>対空。飛び込み攻撃にアーマー、打ち上げる。ガード−18。 16/18/24・75</small></td><td>← ← + J</td></tr>
+        <tr><td>石の鶴首 <small>対空。飛び込み攻撃にアーマー、打ち上げる。ガード−19。 16/18/24・75</small></td><td>← ← + J</td></tr>
         <tr><td colspan="2"><small>ゴーレムが出ている間は使えない。</small></td></tr>
       </table>
       </div>

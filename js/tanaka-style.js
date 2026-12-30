@@ -691,7 +691,7 @@ function taCallMove(id) { const angel = id === 'taAngelCall', kind = angel ? 'an
     if (f.taModeT === 1) f.taCD = Math.max(f.taCD || 0, TA_MODE.cd); // (the possession is about to end: the cooldown starts now)
     // the call cancels out of a blow's recovery (or right after it hits): the combo goes on
     const id = inp && inp.bb && !inp.sup && !(f.kAwake > 0) ? (inp.btn === 'hp' ? 'taAngelCall' : inp.btn === 'hk' ? 'taDevilCall' : null) : null;
-    if (id && f.state === 'attack' && f.move && f.move.startup < 900 && !f.move.taCall && !f.move.kTackle && !f.move.super && !f.taCallNow && (f.mf > f.move.startup + (f.move.active || 0) || (f.hitConnected && f.mf > f.move.startup))) {
+    if (id && f.state === 'attack' && f.move && f.move.startup < 900 && !f.move.taCall && !f.move.kTackle && !f.move.super && !f.taCallNow && !ptPaid(f) && (f.mf > f.move.startup + (f.move.active || 0) || (f.hitConnected && f.mf > f.move.startup))) {
       f.taCallNow = true; const kd = id === 'taAngelCall' ? 'angel' : 'devil'; f.serial = ++serial; const chg = f.taMode !== kd, q = other(f); taLetGo(f); if (chg) startPossession(f, kd); if (chg && f.y > 0 && q && (q.combo || 0) >= 1 && (q.taCalls || 0) <= TA_CALLS) f.airAttacked = false; /* (in the air he may strike once more) */ arguments[2] = inp = { ...inp, btn: null, bb: false }; } // (1.8.4, owner: no start-up and no recovery in a combo: he changes on the spot and is free on that very frame)
     if (!inp || !inp.bb) f.taCallNow = false; }
   return base.apply(this, arguments); }; }

@@ -5,10 +5,10 @@
    GUARD: standing or crouching, then hit him, he is 20 behind; or be further away than his reach.
    Invincible up to his first blow, like Lv2 and Lv3 (measured with only 12 frames of it: any jab mashed at touching distance stopped it).
    Inside a combo it does 80 % like every super. A new pick: put its letter here, load its file in index.html. */
-const LV1_PICK = { ninja: 'a', gunman: 'b', salary: 'b', tamer: 'b', mirai: 'c' }, LV1_CUT = 34;
+const LV1_PICK = { ninja: 'a', gunman: 'b', salary: 'b', tamer: 'b', mirai: 'c', miles: 'f', kourai: 'd' }, LV1_CUT = 34;
 const lv1Pick = f => f && LV1_PICK[f.key] && LV1[f.key] && LV1[f.key][LV1_PICK[f.key]] || null;
 const LV1_ID = key => 'lv1_' + key;
-for (const k of Object.keys(LV1_PICK)) { SR_LIST[LV1_ID(k)] = 'jump'; SR_REACH[LV1_ID(k)] = LV1[k][LV1_PICK[k]].reach + 100; }
+for (const k of Object.keys(LV1_PICK)) { SR_LIST[LV1_ID(k)] = 'jump'; SR_REACH[LV1_ID(k)] = (LV1[k][LV1_PICK[k]].from || LV1[k][LV1_PICK[k]].reach) + 100; }
 lv1Ja(); for (const k of Object.keys(LV1_PICK)) { const C = LV1[k][LV1_PICK[k]]; LABEL_JA[C.n] = C.j; }
 { const base = startMove; startMove = function (f, mv, ...z) {
   if (mv && mv.kPower && lv1Pick(f) && f.y <= 0) { const m0 = f.meter; lv1Go(f, LV1_PICK[f.key]); f.meter = Math.max(0, m0 - 100); f.invul = (f.pre || 0) + f.move.startup + 1; if (game.superFlash && game.superFlash.f === f) game.superFlash.t = game.superFlash.max = LV1_CUT; return; }
@@ -20,6 +20,6 @@ lv1Ja(); for (const k of Object.keys(LV1_PICK)) { const C = LV1[k][LV1_PICK[k]];
   const D = Math.abs(o.x - f.x), reach = D < C.reach + 50, sure = o.state === 'stunned' || (o.state === 'knock' && o.juggle && o.y > 20 && o.y < 150) || (o.state === 'attack' && cfOpen(o) && busyLeft(o) >= 24) || (o.state === 'recover' && busyLeft(o) >= 24);
   if (out.sup && !out.ff && !out.bb && !out.down) { if (reach && (sure || (!['guard', 'blockstun', 'down', 'getup', 'jump'].includes(o.state) && Math.random() < 0.3))) return out; return { ...out, sup: false, btn: null }; }
   if (f.meter < 100 || !cfFree(f) || !reach || out.sup || this.l1S === o.serial + o.state) return out;
-  if (sure && (this.cfGoal === 1 || f.meter < 200)) { this.l1S = o.serial + o.state; if (Math.random() < 0.55 * cfLvl()) { this.chainSeq = null; return cfOut('O'); } }
-  else if (this.cfGoal === 1 && D > 110 && ['walk', 'stand', 'attack'].includes(o.state) && Math.random() < 0.006) return cfOut('O');
+  if (sure && (this.cfGoal === 1 || f.meter < 200 || f.key === 'kourai')) { this.l1S = o.serial + o.state; if (Math.random() < 0.55 * cfLvl()) { this.chainSeq = null; return cfOut('O'); } }
+  else if (this.cfGoal === 1 && D > 110 && ['walk', 'stand', 'attack'].includes(o.state) && Math.random() < (f.key === 'kourai' ? 0.03 : 0.006)) /* (Leo's own plan leaves him few free moments) */ return cfOut('O');
   return out; }; }
