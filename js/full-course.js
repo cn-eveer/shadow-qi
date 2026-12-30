@@ -16,7 +16,7 @@
     mirai: ['↓ + I, ↓ + I~, ← ← + K*, K^, → → + K, → → + K, K^, → → + I', 'Heart Balloon, Heart Balloon, Loop Boost, Rocket Stomp, Jet Plunge, Jet Charge, Rocket Stomp, Meteor Punch'],
     tamer: ['→ → + I, ↓ + I_, ↓ + I_, K_, → → + I, → → + U_', 'Sora: Orbit Dive, Don: Tusk Uppercut, Don: Tusk Uppercut, Garu: Claw Swipe, Sora: Orbit Dive, Don: Stampede Carry'],
     kanade: ['→ → + I, ↓ + I_, ↓ + I_, I*, → → + I, ↓ + K_', 'Grand Lid, Cymbal Riser, Cymbal Riser, Air Chord, Key Rain, Sub Drop'],
-    kourai: ['→ → + K, ↓ + I_, ↓ + I_, K*, → → + I, → → + K', 'Skyfall Tail, Rising Horn, Rising Horn, Air Claw, Thunderbolt Dive, Twin Claws'],
+    kourai: ['→ → + K, ↓ + I_, ↓ + I_, K*, → → + I, → → + K', 'Skyfall Tail, Rising Horn, Rising Horn, Air Claw, Thunderbolt Dive, Dragon Toss'],
     miles: ['→ → + I, K~, I~, → → + I_, K*, K^, J_, U_', 'Cutting Line, Return Lap, Hairpin Heel, Cutting Line, Air Heel, Air Heel, Snap Knee, Flash Jab'],
   };
   const BT = { U: 'lp', I: 'hp', J: 'lk', K: 'hk' }, WH = { '*': 'airHit', '^': 'airChain', _: 'air', '~': 'linkBuf' }, JA = { 'Order: Golem Walk': '石人の歩み' };

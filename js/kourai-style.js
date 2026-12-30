@@ -40,7 +40,7 @@ const koKeys = (R, base) => { if (R.keys) return R.keys.map(([f, p]) => [f, 'ko'
   const m = f && f.key === 'kourai' && f.state === 'attack' ? f.move : null; let R = koOf(m); if (!KO_ON || !m || !R || m.koId) return r;
   if (f.kAwake > 0 && f.y <= 0) { const q = R.id === 'koI' ? KO.koRake : R.id === 'koK' ? KO.koLash : null; if (q) { R = q; m.label = R.n; if (f.fd && f.fd.mv === m) f.fd.label = R.n; } } // (transformed: his own claws and tail)
   m.koId = R.id; m.koX0 = f.x; m.koDir = f.facing;
-  let S = { ...R }; if (m.abOpen) S = { ...R, su: 7, ac: 15, rc: 40 };
+  let S = { ...R }; if (m.abOpen) S = { ...R, su: abSu(f) + 1, ac: 15, rc: 40 };
   const N = koKeys(S, R.low ? 'kocrouch' : f.y > 0 ? 'kojT' : 'koidle'); if (R.air && !R.drop) N[N.length - 1][1] = 'kojF'; m.koR = S;
   m.poseFn = (f2, mf) => { const p = KND.poseAt(N, Math.max(0, mf)); return mf < 4 && f2.prevPose && !m.inString ? KND.lerp(f2.prevPose, p, Math.min(1, (mf + 1) / 4)) : p; };
   if (R.by === 'dragon') m.noSmear = true;

@@ -10,13 +10,13 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage (the frame data page’s values).</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Staff Tap<small>High. 14F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Butt Strike<small>High. 14F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Long Staff Thrust<small>High. 14F · −12 guarded · +3 on hit. The longest reach on the ground.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Windmill Swing<small>High. 14F · −8 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Low Tap<small>Low. 14F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Low Sweep<small>Low. 15F · −10 guarded · knockdown.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Rising Staff<small>High. 14F · −16 guarded · launches. Anti-air. Invincible 1–13F.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Staff Tap<small>High. 12F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Butt Strike<small>High. 12F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Long Staff Thrust<small>High. 15F · −12 guarded · +3 on hit. The longest reach on the ground.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Windmill Swing<small>High. 15F · −8 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Low Tap<small>Low. 12F · −10 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Low Sweep<small>Low. 14F · −10 guarded · knockdown.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Rising Staff<small>High. 15F · −16 guarded · launches. Anti-air. Invincible 1–13F.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Long Low Sweep<small>Low. 25F · −24 guarded · knockdown, −7 on hit. Reaches about 40 px further than ↓ + J.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Tap<small>Mid. 10F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Butt Strike<small>Mid. 11F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
@@ -47,14 +47,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is still coming out (pressed after it, it’s a separate attack). On hit they always connect; guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Staff Flurry<small>Staff Tap, Staff Tap 2, Pole Drive. High, High. 14F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>Staff Cloud Lift<small>Staff Tap, Staff Tap 2, Rising Staff Finish. High. 14F · −16 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>Staff Ram Chain<small>Staff Tap, Staff Tap 2, Butt Drive. High, High. 14F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
-          <tr><td>Twin Butt Strike<small>Butt Strike, Butt Strike 2. High. 14F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>Butt Smash<small>Butt Strike, Butt Smash. High, High. 14F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Butt Chain Smash<small>Butt Strike, Butt Strike 2, Butt Smash. High, High. 14F · −16 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>Triple Dragon Thrust<small>Long Staff Thrust, Dragon Thrust 2, Dragon Thrust 3. High. 14F · −16 guarded · +4 on hit. Three thrusts, each a little further out (1.7.16).</small></td><td class="cmd">I, I, I</td></tr>
-          <tr><td>Double Swing<small>Windmill Swing, Back Swing (mid). High, High. 14F · −16 guarded · knocks them down. Ends with a mid: guard standing.</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>Staff Flurry<small>Staff Tap, Staff Tap 2, Pole Drive. High, High. 12F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>Staff Cloud Lift<small>Staff Tap, Staff Tap 2, Rising Staff Finish. High. 12F · −16 guarded · knocks them back, no launch.</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>Staff Ram Chain<small>Staff Tap, Staff Tap 2, Butt Drive. High, High. 12F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>Twin Butt Strike<small>Butt Strike, Butt Strike 2. High. 12F · −6 guarded.</small></td><td class="cmd">J, J</td></tr>
+          <tr><td>Butt Smash<small>Butt Strike, Butt Smash. High, High. 12F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>Butt Chain Smash<small>Butt Strike, Butt Strike 2, Butt Smash. High, High. 12F · −16 guarded · knockdown.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Triple Dragon Thrust<small>Long Staff Thrust, Dragon Thrust 2, Dragon Thrust 3. High. 15F · −16 guarded · +4 on hit. Three thrusts, each a little further out (1.7.16).</small></td><td class="cmd">I, I, I</td></tr>
+          <tr><td>Double Swing<small>Windmill Swing, Back Swing (mid). High, High. 15F · −16 guarded · knocks them down. Ends with a mid: guard standing.</small></td><td class="cmd">K, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars and can be cancelled into from any normal or technique that hits.</p>
@@ -71,13 +71,13 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時（フレームデータページの値）。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>杖突き<small>上段。14F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>石突き<small>上段。14F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>長棍突き<small>上段。14F・ガード−12・ヒット+3。 地上で最長のリーチ。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>風車旋回<small>上段。14F・ガード−8・ヒット+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>下段突き<small>下段。14F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>足払い<small>下段。15F・ガード−10・ヒット：ダウン。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>昇り棍<small>上段。14F・ガード−16・ヒット：打ち上げ。 対空。 1〜13F無敵。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>杖突き<small>上段。12F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>石突き<small>上段。12F・ガード−6・ヒット+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>長棍突き<small>上段。15F・ガード−12・ヒット+3。 地上で最長のリーチ。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>風車旋回<small>上段。15F・ガード−8・ヒット+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>下段突き<small>下段。12F・ガード−10・ヒット+3。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>足払い<small>下段。14F・ガード−10・ヒット：ダウン。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>昇り棍<small>上段。15F・ガード−16・ヒット：打ち上げ。 対空。 1〜13F無敵。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>長足払い<small>下段。25F・ガード−24・ヒット：ダウン（−7）。↓ + J より約40px遠くまで届く。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中突き<small>中段。10F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で U</td></tr>
           <tr><td>空中石突き<small>中段。11F・ガード+2・ヒット+10。</small></td><td class="cmd">空中で J</td></tr>
@@ -108,14 +108,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の攻撃が出ている間に次のボタンを押す（後から押すと別の攻撃になる）。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>杖連打<small>杖突き→杖突き2→棍の押し込み。上段・上段。14F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
-          <tr><td>雲昇り連打<small>杖突き→杖突き2→昇り棍（締め）。上段。14F・ガード−16・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
-          <tr><td>杖突き連撃<small>杖突き→杖突き2→石突き押し。上段・上段。14F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
-          <tr><td>石突き連打<small>石突き→石突き2。上段。14F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>石突き砕き<small>石突き→石突き砕き。上段・上段。14F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>石突き連鎖<small>石突き→石突き2→石突き砕き。上段・上段。14F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>三連龍突き<small>長棍突き→龍突き2→龍突き3。上段。14F・ガード−16・ヒット+4。一突きごとに少しずつ伸びる三連突き（1.7.16）。</small></td><td class="cmd">I, I, I</td></tr>
-          <tr><td>二連旋回<small>風車旋回→返し打ち（上段）。上段・上段。14F・ガード−16・ヒット：ダウン。 上段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
+          <tr><td>杖連打<small>杖突き→杖突き2→棍の押し込み。上段・上段。12F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>雲昇り連打<small>杖突き→杖突き2→昇り棍（締め）。上段。12F・ガード−16・ヒット：ノックバック（打ち上げなし）。</small></td><td class="cmd">U, U, I</td></tr>
+          <tr><td>杖突き連撃<small>杖突き→杖突き2→石突き押し。上段・上段。12F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">U, U, K</td></tr>
+          <tr><td>石突き連打<small>石突き→石突き2。上段。12F・ガード−6。</small></td><td class="cmd">J, J</td></tr>
+          <tr><td>石突き砕き<small>石突き→石突き砕き。上段・上段。12F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>石突き連鎖<small>石突き→石突き2→石突き砕き。上段・上段。12F・ガード−16・ヒット：ダウン。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>三連龍突き<small>長棍突き→龍突き2→龍突き3。上段。15F・ガード−16・ヒット+4。一突きごとに少しずつ伸びる三連突き（1.7.16）。</small></td><td class="cmd">I, I, I</td></tr>
+          <tr><td>二連旋回<small>風車旋回→返し打ち（上段）。上段・上段。15F・ガード−16・ヒット：ダウン。 上段で締める：立ちガード。</small></td><td class="cmd">K, K</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技はゲージを本数で使い、当たった通常技・必殺技からキャンセルできる。</p>

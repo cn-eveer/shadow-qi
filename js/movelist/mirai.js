@@ -11,14 +11,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Clockwork Punch<small>High. 2 hits. 11F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Jet Heel<small>High. 2 hits. 11F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Laser Baton<small>High. 2 hits. 11F · −7 guarded · +3 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Roller Kick<small>High. 3 hits. 11F · −6 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Mini Drone<small>Low. 2 hits. 11F · −6 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Ankle Snap<small>Low. 2 hits. 11F · −7 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Heart Balloon<small>High. 2 hits. 11F · −11 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Jet Slide<small>Low. 3 hits. 11F · −11 guarded · +5 on hit.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Clockwork Punch<small>High. 2 hits. 9F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Jet Heel<small>High. 2 hits. 9F · −6 guarded · +2 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Laser Baton<small>High. 2 hits. 13F · −7 guarded · +3 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Roller Kick<small>High. 3 hits. 13F · −6 guarded · +4 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Mini Drone<small>Low. 2 hits. 9F · −6 guarded · +3 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Ankle Snap<small>Low. 2 hits. 9F · −7 guarded · +3 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Heart Balloon<small>High. 2 hits. 13F · −11 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Jet Slide<small>Low. 3 hits. 13F · −11 guarded · +5 on hit.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Baton<span class="tg ovh">Mid</span><small>Mid. 2 hits. 6F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Heel<span class="tg ovh">Mid</span><small>Mid. 2 hits. 6F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Jet Dive<span class="tg ovh">Mid</span><small>Mid. 3 hits. 9F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
@@ -55,8 +55,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is still coming out. On hit they always connect; guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Heel and Booster<small>Jet Heel › Booster Finish. High. 4 hits. 11F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Triple Clockwork<small>Clockwork Punch › Clockwork Punch 2 › Twin Blaster. High. 7 hits. 11F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>Heel and Booster<small>Jet Heel › Booster Finish. High. 4 hits. 9F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>Triple Clockwork<small>Clockwork Punch › Clockwork Punch 2 › Twin Blaster. High. 7 hits. 9F · −16 guarded · knockdown.</small></td><td class="cmd">U, U, U</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars.</p>
@@ -71,14 +71,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>数値の見方。</b> 発生F・ガード時・ヒット時。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>ゼンマイパンチ<small>上段。2ヒット。発生6F · ガード時−6 · ヒット時+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>ジェットヒール<small>上段。2ヒット。発生5F · ガード時−6 · ヒット時+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>レーザーバトン<small>上段。2ヒット。発生9F · ガード時−7 · ヒット時+3。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>ローラーキック<small>上段。3ヒット。発生7F · ガード時−6 · ヒット時+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>ミニドローン<small>下段。2ヒット。発生11F · ガード時−6 · ヒット時+3。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>足元スナップ<small>下段。2ヒット。発生11F · ガード時−7 · ヒット時+3。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>ハートバルーン<small>上段。2ヒット。発生11F · ガード時−11 · 打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>ジェットスライド<small>下段。3ヒット。発生11F · ガード時−11 · ヒット時+5。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>ゼンマイパンチ<small>上段。2ヒット。発生9F · ガード時−6 · ヒット時+2。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>ジェットヒール<small>上段。2ヒット。発生9F · ガード時−6 · ヒット時+2。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>レーザーバトン<small>上段。2ヒット。発生13F · ガード時−7 · ヒット時+3。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>ローラーキック<small>上段。3ヒット。発生13F · ガード時−6 · ヒット時+4。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>ミニドローン<small>下段。2ヒット。発生9F · ガード時−6 · ヒット時+3。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>足元スナップ<small>下段。2ヒット。発生9F · ガード時−7 · ヒット時+3。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>ハートバルーン<small>上段。2ヒット。発生13F · ガード時−11 · 打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>ジェットスライド<small>下段。3ヒット。発生13F · ガード時−11 · ヒット時+5。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>エアバトン<span class="tg ovh">中段</span><small>中段。2ヒット。発生6F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 U</td></tr>
           <tr><td>エアヒール<span class="tg ovh">中段</span><small>中段。2ヒット。発生6F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 J</td></tr>
           <tr><td>ジェットダイブ<span class="tg ovh">中段</span><small>中段。3ヒット。発生9F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
@@ -115,8 +115,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の攻撃が出ている間に次のボタンを押す。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>ヒール・ブースター<small>ジェットヒール › ブースターフィニッシュ. 上段。4ヒット。発生11F · ガード時−16 · ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>三連ゼンマイ<small>ゼンマイパンチ › ゼンマイパンチ二 › ツインブラスター. 上段。7ヒット。発生11F · ガード時−16 · ダウン。</small></td><td class="cmd">U, U, U</td></tr>
+          <tr><td>ヒール・ブースター<small>ジェットヒール › ブースターフィニッシュ. 上段。4ヒット。発生9F · ガード時−16 · ダウン。</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>三連ゼンマイ<small>ゼンマイパンチ › ゼンマイパンチ二 › ツインブラスター. 上段。7ヒット。発生9F · ガード時−16 · ダウン。</small></td><td class="cmd">U, U, U</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技は本数分を消費。</p>

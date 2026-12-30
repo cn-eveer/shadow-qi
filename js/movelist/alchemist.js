@@ -10,13 +10,13 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td colspan="2"><b>Flicks and pokes</b></td></tr>
-          <tr><td>Stone Flick <small>For: poking. A stone-fist jab (hits on frame 12, reach about 170px, 23 damage), −4 on guard. U again: Cross Flick (high). If it HITS, → → + I follows as a combo.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Stone Thrust <small>For: starting the Orrery Route. A stone boot (frame 15, reach 150px, 28 damage, −4 on guard).</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Saturn Ring <small>For: clearing space; a high stone kick that also sweeps behind him (frame 19, reach 190px). Guarded −17. It does not knock down on its own.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Stone Flick <small>For: poking. A stone-fist jab (hits on frame 9, reach about 170px, 23 damage), −4 on guard. U again: Cross Flick (high). If it HITS, → → + I follows as a combo.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Stone Thrust <small>For: starting the Orrery Route. A stone boot (frame 11, reach 150px, 28 damage, −4 on guard).</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Saturn Ring <small>For: clearing space; a high stone kick that also sweeps behind him (frame 15, reach 190px). Guarded −17. It does not knock down on its own.</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>Ground Roll <small>For: a heavy low (stand guard fails). Slow, −21 on guard. It does not knock down on its own.</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>Skimming Stones <small>For: a quick, safe low poke (frame 16, −4 on guard).</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>Sky Shard <small>For: anti-air. A stone uppercut from a crouch (frame 13, reach 140px); crouching ducks it. −16 on guard.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Spiral Uppercut <small>For: starting a juggle (frame 18, launches). Punishable when guarded.</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>Skimming Stones <small>For: a quick, safe low poke (frame 12, −4 on guard).</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Sky Shard <small>For: anti-air. A stone uppercut from a crouch (frame 10, reach 140px); crouching ducks it. −16 on guard.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Spiral Uppercut <small>For: starting a juggle (frame 14, launches). Punishable when guarded.</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>Ring Strike <small>A heavy stone fist. Can be guarded (about −8), about +3 on hit, about 40 damage.</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>Orbit Clutch <small>For: beating a guard. Unblockable stone-arm grab (frame 18, about 150px), 120 damage in all, −40 guard meter; crouch, jump or hit Hohen. While held, press I to throw them up and follow with a juggle (the grab has already done the 120 damage). Starting a super lets go of them.</small></td><td class="keys"><kbd>U</kbd>+<kbd>I</kbd></td></tr>
           <tr><td colspan="2"><b>Specials: one job each</b></td></tr>
@@ -31,7 +31,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Shoulder Break <small>The golem charges from where it is (about 150px), launches, 60 damage, can be guarded. In a juggle: rams them into the floor (bounce).</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>Lunge Grab <small>It leaps the last 100px and grabs: 90, can’t be guarded. Jump it. In a juggle: catches them and hurls them down in front of Hohen (bounce).</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>Quake Stomp <small>It stamps the ground around its feet: a low that launches, 50 damage. In a juggle: stamps them into the floor (bounce).</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Elbow Drive <small>For: getting close himself. He steps in with a stone elbow. +4 on hit. No armor of its own. Armor break: it goes straight through armor (except the Guard Dash). First hit on frame 7, 40F recovery, −28 guarded.</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>Elbow Drive <small>For: getting close himself. He steps in with a stone elbow. +4 on hit. No armor of its own. Armor break: it goes straight through armor (except the Guard Dash). First hit on frame 12, 40F recovery, −28 guarded.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td colspan="2"><b>Strings (guarded, the finisher leaves him about 16–18 frames behind)</b></td></tr>
           <tr><td>U, U → Falling Moons <small>Overhead (mid): a crouching guard fails.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>U</kbd></td></tr>
           <tr><td>U, U → Skimming Stones <small>Low: a standing guard fails.</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>J</kbd></td></tr>
@@ -86,13 +86,13 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <div class="scroll"><table>
         <tbody>
           <tr><td colspan="2"><b>石弾きと牽制</b></td></tr>
-          <tr><td>石弾き <small>用途：牽制。石の拳のジャブ（12F、約170px、23ダメージ）。ガードで−4。もう一度Uで返し石（上段）。ヒットすれば→→＋Iがつながる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>石突き <small>用途：星環連撃の始動。石の靴の蹴り（15F、約150px、28ダメージ）。ガードで−4。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>星環薙ぎ <small>用途：間合いを取り直す。後ろまで薙ぐ石の上段蹴り（19F、約190px）。ガードで−17。単発ではダウンしない。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>石弾き <small>用途：牽制。石の拳のジャブ（9F、約170px、23ダメージ）。ガードで−4。もう一度Uで返し石（上段）。ヒットすれば→→＋Iがつながる。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>石突き <small>用途：星環連撃の始動。石の靴の蹴り（11F、約150px、28ダメージ）。ガードで−4。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>星環薙ぎ <small>用途：間合いを取り直す。後ろまで薙ぐ石の上段蹴り（15F、約190px）。ガードで−17。単発ではダウンしない。</small></td><td class="keys"><kbd>K</kbd></td></tr>
           <tr><td>転がり石払い <small>用途：重い下段（立ちガード不可）。遅く、ガードで−21。単発ではダウンしない。</small></td><td class="cmd">↓ + K</td></tr>
-          <tr><td>地走り石 <small>用途：速くて安全な下段の牽制（16F、ガードで−4）。</small></td><td class="cmd">↓ + J</td></tr>
-          <tr><td>天突き石 <small>用途：対空。しゃがみから石の拳で突き上げる（13F、約140px）。しゃがむと当たらない。ガードで−16。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>螺旋昇り <small>用途：浮かせて空中コンボを始める（18F）。ガードされると反撃を受ける。</small></td><td class="cmd">↓ + I</td></tr>
+          <tr><td>地走り石 <small>用途：速くて安全な下段の牽制（12F、ガードで−4）。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>天突き石 <small>用途：対空。しゃがみから石の拳で突き上げる（10F、約140px）。しゃがむと当たらない。ガードで−16。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>螺旋昇り <small>用途：浮かせて空中コンボを始める（14F）。ガードされると反撃を受ける。</small></td><td class="cmd">↓ + I</td></tr>
           <tr><td>環の打撃 <small>重い石の拳。ガードできる（約−8）、ヒット時約+3、約40ダメージ。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>環の掴み <small>用途：ガードを崩す。石の腕で掴む。ガード不能（18F、約150px）、ダメージは合計120、ガードゲージ−40。しゃがみ・ジャンプか博士への攻撃で避ける。掴み中にIで放り投げて追撃できる（掴みの時点で120ダメージ）。超必殺技を出すと掴みは離れる。</small></td><td class="keys"><kbd>U</kbd>+<kbd>I</kbd></td></tr>
           <tr><td colspan="2"><b>必殺技：それぞれ役割は一つ</b></td></tr>
@@ -107,7 +107,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>肩砕き <small>その場から突進（約150px）、打ち上げ、60ダメージ、ガード可能。追撃中：床へ叩きつける（バウンド）。</small></td><td class="keys"><kbd>I</kbd></td></tr>
           <tr><td>飛び掴み <small>最後の100pxを飛んで掴む：90ダメージ、ガード不能。しゃがみかジャンプで避ける。追撃中：空中で掴み、博士の前へ投げ落とす（バウンド）。</small></td><td class="keys"><kbd>J</kbd></td></tr>
           <tr><td>地鳴らし <small>足元を踏み鳴らす下段。打ち上げる、50ダメージ。追撃中：床へ踏みつける（バウンド）。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>岩肘突進 <small>用途：博士が自分で近づく。石の肘で踏み込む。ヒットで+4。自分のアーマーはない。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">← ← + I</td></tr>
+          <tr><td>岩肘突進 <small>用途：博士が自分で近づく。石の肘で踏み込む。ヒットで+4。自分のアーマーはない。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生12F・硬直40F・ガード−28。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td colspan="2"><b>連続技（ガードされると締めの後は約16〜18フレーム不利）</b></td></tr>
           <tr><td>U、U → 落月 <small>中段：しゃがみガード不可。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>U</kbd></td></tr>
           <tr><td>U、U → 地走り石 <small>下段：立ちガード不可。</small></td><td class="keys"><kbd>U</kbd> <kbd>U</kbd> <kbd>J</kbd></td></tr>

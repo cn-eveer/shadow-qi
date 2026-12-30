@@ -5,10 +5,10 @@
    - Feedback is a real shot (18 px a frame, 350 px, 438 in the Concert); the Lullaby's box is the ring that travels; Piano Drop lands on a fixed spot;
    - SLEEP: KN_SLEEP frames, once until they have been knocked down (Lullaby and Rest share it). Any blow wakes them, throws miss them, a super does half to them;
    - REST (← ← + J): a counter that does no damage: the one who strikes it falls asleep, a shot is only wiped out;
-   - LIVE CONCERT (P + K, 10 s): on every beat (30F) an opponent within KN_BEAT.r px loses 4 HP, 80 at most, never the last one; Power Chord, Bass Line and Crash reach 25 % further.
+   - LIVE CONCERT (P + K, 10 s): on every beat (30F) an opponent within KN_BEAT.r px loses 3 HP, 60 at most, never the last one; Power Chord, Bass Line and Crash reach 25 % further.
    KN_ON = false leaves only the engine's version. */
 let KN_ON = true; HF_SKIP.add('kanade'); // (his blows are sounds and his band's, not his fists: the aiming of js/height-fit.js would bend his arm for nothing)
-const KN_SLEEP = 75, KN_BEAT = { r: 219, every: 30, dmg: 4, cap: 80 }, KN_LIVE = 1.25, KN_BODY = 58;
+const KN_SLEEP = 75, KN_BEAT = { r: 219, every: 30, dmg: 3, cap: 60 }, KN_LIVE = 1.25, KN_BODY = 58;
 const KN_BY = {}; for (const [id, R] of Object.entries(KN)) { R.id = id; KN_BY[R.n] = R; }
 const knAsleep = o => !!o && o.state === 'stunned' && o.stunKind === 'sleep';
 const knReel = o => !!o && (o.juggle || ['hitstun', 'knock', 'stunned', 'slashed', 'down', 'gbreak'].includes(o.state));
@@ -47,7 +47,7 @@ function knShoot(f, m, R) { const live = f.kAwake > 0, reach = live ? R.shot.liv
   const m = f && f.key === 'kanade' && f.state === 'attack' ? f.move : null, R = knOf(m); if (!KN_ON || !m || !R || m.knId) return r;
   const o = other(f); m.knId = R.id; m.knX0 = f.x; m.knDir = f.facing; m.knLive = !!(R.live && f.kAwake > 0);
   const base0 = R.low ? 'knCrouch' : f.y > 0 ? 'knJump' : 'knIdle', rest = R.air && !R.drop ? 'knJump' : R.low ? 'knCrouch' : 'knIdle';
-  let S = { ...R }; if (m.abOpen) S = { ...R, su: 7, ac: 15, rc: 40, dx: [[2, 0], [8, 34]] };
+  let S = { ...R }; if (m.abOpen) S = { ...R, su: abSu(f) + 1, ac: 15, rc: 40, dx: [[3, 0], [13, 34]] };
   const keys = KND.keysOf(S, base0); keys[keys.length - 1][1] = rest; m.knKeys = keys; m.knR = S; const N = keys;
   m.poseFn = (f2, mf) => { const p = KND.poseAt(N, Math.max(0, mf)); return mf < 4 && f2.prevPose && !m.inString ? KND.lerp(f2.prevPose, p, Math.min(1, (mf + 1) / 4)) : p; };
   if (R.air === 1) { m.dmg = R.d * R.dm; m.startup = S.su - 1; m.active = S.ac; f.pre = 0; m.flPre = 0; if (m.preTotal != null) m.preTotal = 0; m.hitFrom = null; if (typeof flFd === 'function') flFd(f, m); return r; } // (a jump attack keeps the engine's jump and landing)

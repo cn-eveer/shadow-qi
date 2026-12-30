@@ -8,25 +8,25 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Numbers.</b> Startup · guard advantage · hit advantage.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Short Thrust<small>High. 1 hit. 11F · −6 guarded · 0 on hit.</small></td><td class="cmd">U</td></tr>
-          <tr><td>Butt Jab<small>High. 1 hit. 11F · −6 guarded · 0 on hit.</small></td><td class="cmd">J</td></tr>
-          <tr><td>Don: Tusk Thrust<small>High. 1 hit. 11F · -10 guarded · 0 on hit.</small></td><td class="cmd">I</td></tr>
-          <tr><td>Garu: Claw Swipe<small>High. 1 hit. 11F · -6 guarded · +1 on hit.</small></td><td class="cmd">K</td></tr>
-          <tr><td>Low Thrust<small>Low. 1 hit. 11F · -7 guarded · +1 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Shin Jab<small>Low. 1 hit. 11F · -9 guarded · +1 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Short Thrust<small>High. 1 hit. 9F · −6 guarded · 0 on hit.</small></td><td class="cmd">U</td></tr>
+          <tr><td>Butt Jab<small>High. 1 hit. 9F · −6 guarded · 0 on hit.</small></td><td class="cmd">J</td></tr>
+          <tr><td>Don: Tusk Thrust<small>High. 1 hit. 13F · -10 guarded · 0 on hit.</small></td><td class="cmd">I</td></tr>
+          <tr><td>Garu: Claw Swipe<small>High. 1 hit. 13F · -6 guarded · +1 on hit.</small></td><td class="cmd">K</td></tr>
+          <tr><td>Low Thrust<small>Low. 1 hit. 9F · -7 guarded · +1 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Shin Jab<small>Low. 1 hit. 9F · -9 guarded · +1 on hit.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Don: Tusk Uppercut<small>High. 1 hit. 13F · -15 guarded · launches.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Garu: Low Bite<small>Low. 1 hit. 11F · -15 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Garu: Low Bite<small>Low. 1 hit. 13F · -15 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Thrust<small>High. 1 hit. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">(air) U</td></tr>
           <tr><td>Air Butt<small>Mid. 1 hit. 8F · +2 guarded · +10 on hit.</small></td><td class="cmd">(air) J</td></tr>
           <tr><td>Plunging Thrust<small>Mid. 1 hit. 11F · +5 guarded · +12 on hit.</small></td><td class="cmd">(air) I</td></tr>
           <tr><td>Air Sweep<small>Mid. 1 hit. 12F · +6 guarded · +14 on hit.</small></td><td class="cmd">(air) K</td></tr>
-          <tr><td>Butt and Claw<small>High. 2 hits. 11F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Don: Double Gore<small>High. 2 hits. 11F · −16 guarded · knockdown. The second gore follows a guarding opponent in (up to 130 px).</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>Butt and Claw<small>High. 2 hits. 9F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>Don: Double Gore<small>High. 2 hits. 13F · −16 guarded · knockdown. The second gore follows a guarding opponent in (up to 130 px).</small></td><td class="cmd">I, I</td></tr>
           <tr><td>Spear Throw<small>High. 1 hit. 21F · −7 guarded · +2 on hit.</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>Don: Stampede Carry<span class="tg arm">Armor</span><small>High (body). 23F · −19 guarded. Carries them up to 300 px; a wall in that reach = wall splat (they bounce off it and stand stunned: follow up).</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Sora: Orbit Dive<small>Mid (overhead). 21F · −17 guarded · ground bounce. Starts with the 崩し call.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Garu: Bounding Bite<small>Low. 19F · −17 guarded · lifts them (juggle). Starts with the 崩し call.</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>Garu: Wall Pounce<small>High (body). Knockdown (inside a combo it launches, and near a wall Garu bounces them off it). Armor break: it goes straight through armor (except the Guard Dash). First hit on frame 7, 40F recovery, −28 guarded.</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>Garu: Wall Pounce<small>High (body). Knockdown (inside a combo it launches, and near a wall Garu bounces them off it). Armor break: it goes straight through armor (except the Guard Dash). First hit on frame 13, 40F recovery, −28 guarded.</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>Don: Wall Counter<small>A parry ready on the 8th frame, then 15 frames of window; the counter is 4 hits. 37F in all if it catches nothing. It answers everything: low, body and head blows, attacks from the air, shots, magic and armored attacks (only throws and the Guard Dash beat it). A success gives 30 MP. What touches you close up is hit back; a long weapon bounces off and its owner reels; a shot flies back; a spell on the spot breaks.</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>Sora: Sky Talon<span class="tg aa">Anti-air</span><small>High (head): a crouch ducks it. 2 hits. 17F · −23 guarded · launches · 56F if it misses. Sora rises from behind and strikes up and forward; armor against jump attacks and overheads.</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>Don: Trunk Seize<small>Throw (cannot be guarded; crouch or jump it). 21F · reaches about 200 px · knockdown. Starts with the 崩し call. Don wraps them in his trunk, lifts them high and throws them away.</small></td><td class="cmd">← ← + J</td></tr>
@@ -50,25 +50,25 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>数値。</b>発生 · ガード時 · ヒット時。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>短突き<small>上段。1ヒット。発生11F · ガード時−6 · 0（ヒット時）。</small></td><td class="cmd">U</td></tr>
-          <tr><td>石突き打ち<small>上段。1ヒット。発生11F · ガード時−6 · 0（ヒット時）。</small></td><td class="cmd">J</td></tr>
-          <tr><td>ドン：牙の突き<small>上段。1ヒット。発生11F · ガード時-10 · 0（ヒット時）。</small></td><td class="cmd">I</td></tr>
-          <tr><td>ガル：爪の一撃<small>上段。1ヒット。発生11F · ガード時-6 · +1（ヒット時）。</small></td><td class="cmd">K</td></tr>
-          <tr><td>下段突き<small>下段。1ヒット。発生11F · ガード時-7 · +1（ヒット時）。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>すね突き<small>下段。1ヒット。発生10F · ガード時-9 · +1（ヒット時）。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>短突き<small>上段。1ヒット。発生9F · ガード時−6 · 0（ヒット時）。</small></td><td class="cmd">U</td></tr>
+          <tr><td>石突き打ち<small>上段。1ヒット。発生9F · ガード時−6 · 0（ヒット時）。</small></td><td class="cmd">J</td></tr>
+          <tr><td>ドン：牙の突き<small>上段。1ヒット。発生13F · ガード時-10 · 0（ヒット時）。</small></td><td class="cmd">I</td></tr>
+          <tr><td>ガル：爪の一撃<small>上段。1ヒット。発生13F · ガード時-6 · +1（ヒット時）。</small></td><td class="cmd">K</td></tr>
+          <tr><td>下段突き<small>下段。1ヒット。発生9F · ガード時-7 · +1（ヒット時）。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>すね突き<small>下段。1ヒット。発生9F · ガード時-9 · +1（ヒット時）。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>ドン：牙の突き上げ<small>上段。1ヒット。発生13F · ガード時-15 · 打ち上げ。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>ガル：足元への噛みつき<small>下段。1ヒット。発生11F · ガード時-15 · +1（ヒット時）。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>ガル：足元への噛みつき<small>下段。1ヒット。発生13F · ガード時-15 · +1（ヒット時）。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中突き<small>上段。1ヒット。発生8F · ガード時+2 · +10（ヒット時）。</small></td><td class="cmd">U（空中）</td></tr>
           <tr><td>空中石突き<small>中段。1ヒット。発生8F · ガード時+2 · +10（ヒット時）。</small></td><td class="cmd">J（空中）</td></tr>
           <tr><td>落とし突き<small>中段。1ヒット。発生11F · ガード時+5 · +12（ヒット時）。</small></td><td class="cmd">I（空中）</td></tr>
           <tr><td>空中払い<small>中段。1ヒット。発生12F · ガード時+6 · +14（ヒット時）。</small></td><td class="cmd">K（空中）</td></tr>
-          <tr><td>石突きと爪<small>上段。2ヒット。発生11F · ガード時−16 · ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>ドン：二連串刺し<small>上段。2ヒット。発生11F · ガード時−16 · ダウン。2撃目はガード中の相手を追って届く（最大130px）。</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>石突きと爪<small>上段。2ヒット。発生9F · ガード時−16 · ダウン。</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>ドン：二連串刺し<small>上段。2ヒット。発生13F · ガード時−16 · ダウン。2撃目はガード中の相手を追って届く（最大130px）。</small></td><td class="cmd">I, I</td></tr>
           <tr><td>投げ槍<small>上段。1ヒット。発生21F · ガード時−7 · +2（ヒット時）。</small></td><td class="cmd">← → + U</td></tr>
           <tr><td>ドン：怒涛の運び<span class="tg arm">アーマー</span><small>上段（胴）。発生23F · ガード時−19。相手を最大300px運ぶ。その間に壁があれば壁やられ（跳ね返ってのけぞる：追撃できる）。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>ソラ：旋回急降下<small>中段。発生21F · ガード時−17 · バウンド。崩しの呼び声から始まる。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>ガル：跳ね噛み<small>下段。発生19F · ガード時−17 · 浮かせる（追撃可）。崩しの呼び声から始まる。</small></td><td class="cmd">→ → + J</td></tr>
-          <tr><td>ガル：壁際の飛びかかり<small>上段（胴）。ダウン。コンボ中は打ち上げ、壁際では壁で跳ね返す。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生7F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + K</td></tr>
+          <tr><td>ガル：壁際の飛びかかり<small>上段（胴）。ダウン。コンボ中は打ち上げ、壁際では壁で跳ね返す。対アーマー：アーマーごと当たる（ガードダッシュには効かない）。発生13F・硬直40F・ガード−28。</small></td><td class="cmd">→ → + K</td></tr>
           <tr><td>ドン：壁の返し<small>当て身。8F目から受付15F。返しは4ヒット。何も取れなければ全体で37F。下段・胴・頭・空中からの攻撃・飛び道具・魔法・アーマー技をすべて受けられる（投げとガードダッシュには負ける）。成功するとMP+30。近い打撃には反撃、遠くからの武器は弾いてよろけさせ、飛び道具は撃った相手へ返り、その場に出る魔法は砕ける。</small></td><td class="cmd">← ← + U</td></tr>
           <tr><td>ソラ：天空の爪<span class="tg aa">対空</span><small>上段（頭）：しゃがみでかわせる。2ヒット。発生17F · ガード時−23 · 打ち上げ · 空振り56F。ソラが後ろから舞い上がり、斜め上へ爪を振る。ジャンプ攻撃・中段にアーマー。</small></td><td class="cmd">← ← + I</td></tr>
           <tr><td>ドン：鼻つかみ<small>投げ（ガード不可。しゃがみかジャンプで避けられる）。発生21F · 届くのは約200px · ダウン。崩しの呼び声から始まる。ドンが鼻で巻き取り、高く持ち上げて投げ飛ばす。</small></td><td class="cmd">← ← + J</td></tr>

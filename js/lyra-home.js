@@ -1,6 +1,6 @@
 'use strict';
 /* ================= Lyra's power-up: homing + a field that slows and grounds them (1.7.21, owner) =================
-   While her power-up lasts (f.kAwake > 0) and the opponent is within LH_RANGE (410 px = her farthest reach):
+   While her power-up lasts (f.kAwake > 0) and the opponent is within LH_RANGE (300 px since 1.8.7, the ring drawn on the floor; was 410):
    (1) HOMING (automatic, no input): the spell spots of her ground and air moves lock onto where the opponent stands when the move starts
        (the spot slides in to them, never farther than the move's own fixed spot; height follows them, also in the air); Triple Ray, Falling Star,
        Psychic Lift and Spirit Fist aim at them (Lift under them, Falling Star on them); the Crystal Shard steers up/down toward their height in flight.
@@ -8,10 +8,10 @@
    (2) FIELD: the slow-down is the Gravity Field of lyra-style.js (LY_FIELD, widened to 410 px = the same range, LY_FIELD_SLOW 0.5); here only the jump is cut to LH_JUMP x its take-off speed (almost no hop).
    Switch off for measuring: LH_ON = true. */
 let LH_ON = true;
-const LH_RANGE = 410, LH_SLOW = 0.5, LH_JUMP = 0.3, LH_JUMPX = 0.6;
+const LH_RANGE = 300 /* (1.8.7: was 410; = the ring on the floor) */, LH_JUMP = 0.6, LH_JUMPX = 0.8 /* (1.8.7: 0.3 / 0.6 before) */;
 const lyPow = f => LH_ON && f && f.key === 'psychic' && isSpec(f) && f.kAwake > 0 && game.phase === 'fight';
 function lyHome(f, o) { o = o || other(f); return lyPow(f) && o && !o.ko && Math.abs(o.x - f.x) <= LH_RANGE; }
-const lyField = f => { const L = other(f); return !!(L && L !== f && lyPow(L) && !f.ko && Math.abs(f.x - L.x) <= LH_RANGE); };
+const lyField = f => { const L = other(f); return !!(L && L !== f && lyPow(L) && !f.ko && Math.abs(f.x - L.x) <= LY_FIELD); };
 { const base = update; update = function (f, o, inp) {
     const r = base.apply(this, arguments);
   const mv = f.move;

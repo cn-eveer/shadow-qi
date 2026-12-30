@@ -41,13 +41,13 @@ let ABL_F = null, ABL_J = null;
     const f = ABL_F; if (!f || key !== f.key || !pose || key === 'alchemist') { const r = base.apply(this, arguments); if (f && key === f.key && key === 'alchemist' && !(o && (o.tint || o.ghost || o.alpha < 1))) { const h = halPose(f); if (h) ABL_J = { p: { ...pose, ...h }, hu: hipFor({ ...pose, ...h }) }; } return r; }
     const ghost = o && (o.tint || o.ghost || o.alpha < 1), q = ablPose(f, pose); if (!q) { if (!ghost) ABL_J = { p: pose, hu }; return base.apply(this, arguments); }
     const N = f.move.abNew, A = ablOf(f), h = N ? (q.hu != null ? q.hu : hipFor(q)) : f.y <= 0 && hu ? hu + (hipFor(q) - hu) * Math.max(A.w, A.rw) : hu; if (!ghost) { f.pose = q; f.hipUp = h; ABL_J = { p: q, hu: h }; }
-    const rt = RD_TOP, ex = LYRA_EXT; RD_TOP = true; if (N) { LYRA_SPIN = null; LYRA_EXT = q.sx || 0; KP_PEEK = N === 'Shell Gate' && f.mf < ABN_TURN; } try { return base.call(this, key, q, x, y, N && ABN[N].flip && f.mf < ABN_TURN ? -face : face, h, o); } finally { RD_TOP = rt; if (N) { LYRA_EXT = ex; KP_PEEK = false; } } }; }
+    const rt = RD_TOP, ex = LYRA_EXT; RD_TOP = true; if (N) { LYRA_SPIN = null; LYRA_EXT = q.sx || 0; KP_PEEK = N === 'Shell Gate' && abT(f.move, f.mf) < ABN_TURN; } try { return base.call(this, key, q, x, y, N && ABN[N].flip && abT(f.move, f.mf) < ABN_TURN ? -face : face, h, o); } finally { RD_TOP = rt; if (N) { LYRA_EXT = ex; KP_PEEK = false; } } }; }
 // ---- the cracks: thick white strokes on a dark red edge, always the same three, growing one after the other
 const ABL_C = [[[-20, 10], [-9, 3], [-4, 11], [5, -1], [13, 5], [24, -9]], [[-2, 9], [3, 17], [-3, 24], [4, 34]], [[5, -2], [2, -13], [10, -19], [7, -31]]];
 function ablCrack(x, y, k, s, d) { ctx.save(); ctx.translate(x, y); ctx.scale(d * s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'miter';
   for (const [w, col] of [[7, 'rgba(120,12,22,.95)'], [3.2, '#fff']]) { ctx.lineWidth = w; ctx.strokeStyle = col; ABL_C.forEach((L, i) => { const n = Math.max(0, Math.min(1, k * 3 - i)) * (L.length - 1); if (n <= 0.05) return; ctx.beginPath(); ctx.moveTo(...L[0]); for (let j = 1; j < L.length; j++) { const q = Math.min(1, n - j + 1); if (q <= 0) break; ctx.lineTo(L[j - 1][0] + (L[j][0] - L[j - 1][0]) * q, L[j - 1][1] + (L[j][1] - L[j - 1][1]) * q); } ctx.stroke(); }); }
   ctx.restore(); }
-function ablSpot(f, at) { const J0 = ABL_J; if (!J0) return null; const J = solve(J0.p), s = f.ch.scale || 1, fl = f.move && f.move.abNew && ABN[f.move.abNew].flip && f.mf < ABN_TURN ? -1 : 1, W = a => [f.x + f.facing * fl * a[0] * s, GROUND - f.y - (J0.hu + a[1]) * s];
+function ablSpot(f, at) { const J0 = ABL_J; if (!J0) return null; const J = solve(J0.p), s = f.ch.scale || 1, fl = f.move && f.move.abNew && ABN[f.move.abNew].flip && abT(f.move, f.mf) < ABN_TURN ? -1 : 1, W = a => [f.x + f.facing * fl * a[0] * s, GROUND - f.y - (J0.hu + a[1]) * s];
   if (at === 'tip') { const h = J.h1, ux = h[0] - J.e1[0], uy = h[1] - J.e1[1] + 9, L = Math.hypot(ux, uy) || 1, q = 113 + LY_STAFF_PLUS + (J0.p.sx || 0); return W([h[0] + ux / L * q, h[1] + uy / L * q]); } // (the crystal of her staff, as js/draw-fighters.js draws it)
   if (at === 'brow') return W([J.head[0] + J.hdir[0] * 11 + J.hdir[1] * 5, J.head[1] + J.hdir[1] * 11 - J.hdir[0] * 5]);
   if (at === 'shell') return W([J.sh[0] / 2 - J.td[1] * 16, J.sh[1] / 2 + J.td[0] * 16]);
@@ -56,7 +56,7 @@ function ablSpot(f, at) { const J0 = ABL_J; if (!J0) return null; const J = solv
 { const base = drawFighter; drawFighter = function (f) {
     const A = ablOf(f); if (!A) return base.apply(this, arguments);
     const keep = ABL_F, p = f.pose, hu = f.hipUp; ABL_F = f; ABL_J = null; let r; try { r = base.apply(this, arguments); } finally { ABL_F = keep; f.pose = p; f.hipUp = hu; }
-    if (A.left > 0 && !f.hitConnected || f.move.abNew && f.mf < AB_SU + 10) { const c = ablSpot(f, A.P[1]), n = Math.max(1, A.len - 3); if (c) { ablCrack(c[0], c[1], Math.min(1, Math.max(0, A.age) / n), A.P[2] || (A.P[1] === 'brow' ? 0.5 : 0.85), f.facing);
+    if (A.left > 0 && !f.hitConnected || f.move.abNew && f.mf < f.move.abS + 10) { const c = ablSpot(f, A.P[1]), n = Math.max(1, A.len - 3); if (c) { ablCrack(c[0], c[1], Math.min(1, Math.max(0, A.age) / n), A.P[2] || (A.P[1] === 'brow' ? 0.5 : 0.85), f.facing);
         const g = A.left <= ABL_OUT && A.left > ABL_OUT - 2 ? 1 : 0; if (g) { ctx.save(); ctx.translate(c[0], c[1]); ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(120,12,22,.9)'; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, q = i % 2 ? 4 : 20; ctx.lineTo(Math.cos(a) * q, Math.sin(a) * q); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); } } }
     return r; }; }
 // ---- armor really broke: its two halves fall apart

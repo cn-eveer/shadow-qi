@@ -85,7 +85,7 @@ for (const key of Object.keys(MAXDMG)) { const all = (DEMOS[key] || []).filter(d
   d.ja = { n: '雷竜行進：10ヒット', tail: d.tail.split(', ').map(l => LABEL_JA[l] || l).join('、'), note: 'U、J、U、Iはガードされても続く。K、→ → + J、U、I、K、Kは前の技がヒットしたときだけつながる。' }; (COMBO_SET.kourai = COMBO_SET.kourai || []).push(d); (DEMOS.kourai = DEMOS.kourai || []).push(d); }
 // Kourai's transformation (1.8.6): the gathering, then his own tail starts the combo
 { const ST = [['Punch + Kick', 'start', { btn: 'hp', sup: true }], ['K', 'start', { btn: 'hk' }], ['W', 'jump', { up: true }], ['→ → + K', 'airHit', { btn: 'hk', ff: true }], ['W', 'jump', { up: true }], ['→ → + I', 'airHit', { btn: 'hp', ff: true }], ['→ → + K', 'cancel', { btn: 'hk', ff: true }], ['→ → + J', 'cancel', { btn: 'lk', ff: true }]];
-  const d = { name: 'Dragon Emperor: tail, claws, thunder', steps: ST.map(([key, when, inp]) => ({ key, when, inp: { ...inp } })), aMeter: 100, ax: 430, bx: 535, note: 'Punch + Kick first. K, jump, → → + K, jump, → → + I ▸ → → + K ▸ → → + J.', tail: 'Dragon Emperor, Emperor Tail, Twin Claws, Thunderbolt Dive, Twin Claws, Thunder Heel' };
+  const d = { name: 'Dragon Emperor: tail, claws, thunder', steps: ST.map(([key, when, inp]) => ({ key, when, inp: { ...inp } })), aMeter: 100, ax: 430, bx: 535, note: 'Punch + Kick first. K, jump, → → + K, jump, → → + I ▸ → → + K ▸ → → + J.', tail: 'Dragon Emperor, Emperor Tail, Dragon Toss, Thunderbolt Dive, Dragon Toss, Thunder Heel' };
   d.ja = { n: '竜皇化：尾、爪、雷', tail: '竜皇化、' + d.tail.split(', ').slice(1).map(l => LABEL_JA[l] || l).join('、'), note: 'パンチ+キックで竜皇化してから。K、ジャンプ・→→+K、ジャンプ・→→+I▸→→+K▸→→+J。' }; (COMBO_SET.kourai = COMBO_SET.kourai || []).push(d); (DEMOS.kourai = DEMOS.kourai || []).push(d); }
 const COMBO_PICK = {
   alchemist: [],

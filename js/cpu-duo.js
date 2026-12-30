@@ -7,19 +7,19 @@
    (5) sleep: Casey sings at someone who cannot get away in time. Everything goes by the level (cfLvl), nothing is faster than a person. DU2_ON = false switches it off. Loaded after cpu-full.js. */
 var DU2_ON = window.DU2_ON !== false;
 const DU2 = { // [command, near, far, first hit frame, weight]
-  kourai: { miss: [['dI', 0, 172, 14, 5], ['dK', 0, 250, 15, 2], ['I', 0, 250, 13, 2], ['ffK', 90, 285, 21, 3], ['bbI', 235, 385, 25, 3], ['ffI', 200, 445, 25, 3]],
-    poke: [['I', 150, 250, 13, 3], ['dK', 150, 248, 15, 3], ['K', 175, 212, 17, 2], ['ffI', 320, 440, 25, 2], ['bbI', 280, 380, 25, 1.2], ['J', 0, 130, 11, 1.5], ['U', 0, 140, 11, 1]],
-    rise: [['dK', 60, 240, 15, 3], ['K', 60, 210, 17, 3], ['J', 0, 125, 11, 1]],
-    awake: [['K', 0, 165, 16, 4], ['I', 0, 150, 13, 2], ['dK', 100, 240, 15, 1], ['J', 0, 125, 11, 1]] },
-  kanade: { miss: [['dI', 0, 132, 14, 5], ['J', 0, 172, 11, 2], ['I', 0, 290, 12, 2.5], ['dK', 0, 210, 15, 2], ['bbU', 80, 280, 25, 3], ['ffU', 200, 390, 18, 2]],
-    poke: [['I', 170, 290, 12, 3], ['dK', 130, 205, 15, 2], ['J', 90, 172, 11, 2.5], ['ffU', 210, 385, 18, 3], ['bbI', 235, 330, 31, 1.5], ['bbU', 150, 270, 25, 0.8], ['K', 170, 205, 13, 1]],
-    rise: [['dK', 60, 205, 15, 3], ['ffI', 60, 170, 21, 1.5], ['J', 0, 165, 11, 1.5]],
+  kourai: { miss: [['dI', 0, 172, 14, 5], ['dK', 0, 250, 15, 2], ['I', 0, 250, 13, 2], ['ffK', 90, 285, 21, 3], ['bbI', 235, 385, 25, 3], ['ffI', 200, 345, 25, 3]],
+    poke: [['I', 150, 250, 13, 3], ['dK', 150, 248, 15, 3], ['K', 175, 212, 15, 2], ['ffI', 250, 340, 25, 2], ['bbI', 280, 380, 25, 1.2], ['J', 0, 130, 9, 1.5], ['U', 0, 140, 9, 1]],
+    rise: [['dK', 60, 240, 15, 3], ['K', 60, 210, 15, 3], ['J', 0, 125, 9, 1]],
+    awake: [['K', 0, 165, 16, 4], ['I', 0, 150, 13, 2], ['dK', 100, 240, 15, 1], ['J', 0, 125, 9, 1]] },
+  kanade: { miss: [['dI', 0, 132, 14, 5], ['J', 0, 172, 9, 2], ['I', 0, 290, 13, 2.5], ['dK', 0, 210, 15, 2], ['bbU', 80, 280, 25, 3], ['ffU', 200, 390, 18, 2]],
+    poke: [['I', 170, 290, 13, 3], ['dK', 130, 205, 15, 2], ['J', 90, 172, 9, 2.5], ['ffU', 210, 385, 18, 3], ['bbI', 235, 330, 31, 1.5], ['bbU', 150, 270, 25, 0.8], ['K', 170, 205, 13, 1]],
+    rise: [['dK', 60, 205, 15, 3], ['ffI', 60, 170, 21, 1.5], ['J', 0, 165, 9, 1.5]],
     awake: null } };
 function du2Pick(c, T, d, ok) { const L = T.filter(r => d >= r[1] && d <= r[2] && ok(r)).map(r => [r[0], r[4]]), id = L.length && cfPick(c, L); if (!id) return null; cfNote(c, id); c.chainSeq = null; return cfOut(id); }
 // the gathering of the power-up takes over a second: only when they have just hit the floor out of reach, or are far away
 const du2Safe = (f, o, d) => (o.state === 'down' && o.st < 8 && d > 170) || (d > 400 && ['stand', 'walk', 'crouch'].includes(o.state));
 // what an opponent who can act beats on sight up close: the start-up is replaced by a quick low (lows also win against most blows that come out at the same time), or he guards
-const DU2_CLOSE = { kourai: [['J', 0, 130, 11, 3], ['U', 0, 145, 11, 1], ['dU', 0, 120, 11, 1]], kanade: [['J', 0, 172, 11, 4], ['dJ', 0, 150, 11, 2], ['U', 0, 140, 11, 1]] };
+const DU2_CLOSE = { kourai: [['J', 0, 130, 9, 3], ['U', 0, 145, 9, 1], ['dU', 0, 120, 9, 1]], kanade: [['J', 0, 172, 9, 4], ['dJ', 0, 150, 9, 2], ['U', 0, 140, 9, 1]] };
 function du2Calm(c, f, o, out) {
   const d = Math.abs(o.x - f.x), lv = cfLvl(); if (out.sup) { if (!out.ff && !out.bb && !out.down && !f.kAwake && !du2Safe(f, o, d) && Math.random() < 0.4 + 0.6 * lv) return { ...out, sup: false, btn: null }; return out; }
   if (out.grab || !['stand', 'walk', 'crouch', 'guard', 'dash', 'attack', 'getup'].includes(o.state) || (o.state === 'attack' && cfOpen(o)) || o.y > 4) return out;

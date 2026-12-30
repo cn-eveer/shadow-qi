@@ -12,14 +12,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Tuned (v1.7.16).</b> Normals push the opponent back less; techniques recover 18–22F (was 27–37F) with −6…−14 on guard (was −15…−33), start-up 16F (Ninth Form 20F); every string hit steps her forward about 40 px. A normal started with the opponent a little out of reach (about 130–250 px away) dashes her in during start-up (up to 110 px), so it still connects on the same frame.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Tip Thrust<small>High. 2 hits. 11F · −6 guarded · 0 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>Shin Reap<small>High. 2 hits. 11F · −6 guarded · 0 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>Kesa Cut<small>High. 3 hits. 11F · −8 guarded · 0 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>Body Reap<small>High. 3 hits. 11F · −6 guarded · +1 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>Low Thrust<small>Low. 2 hits. 11F · −7 guarded · +1 on hit.</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>Foot Cut<small>Low. 2 hits. 11F · −9 guarded · +1 on hit.</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>Tip Thrust<small>High. 2 hits. 9F · −6 guarded · 0 on hit.</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>Shin Reap<small>High. 2 hits. 9F · −6 guarded · 0 on hit.</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>Kesa Cut<small>High. 3 hits. 13F · −8 guarded · 0 on hit.</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>Body Reap<small>High. 3 hits. 13F · −6 guarded · +1 on hit.</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>Low Thrust<small>Low. 2 hits. 9F · −7 guarded · +1 on hit.</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>Foot Cut<small>Low. 2 hits. 9F · −9 guarded · +1 on hit.</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>Rising Wind<span class="tg aa">Anti-air</span><small>High. 2 hits. 13F · −10 guarded · launches. Anti-air: it has armor against jump attacks and mids from above, so it wins against them.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>Grass Reap<small>Low. 3 hits. 11F · −6 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>Grass Reap<small>Low. 3 hits. 13F · −6 guarded · +1 on hit.</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>Air Thrust<span class="tg ovh">Mid</span><small>Mid. 2 hits. 11F · +2 guarded · +10 on hit.</small></td><td class="cmd">U in the air</td></tr>
           <tr><td>Air Reap<span class="tg ovh">Mid</span><small>Mid. 2 hits. 11F · +2 guarded · +10 on hit.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Helm Splitter<span class="tg ovh">Mid</span><small>Mid. 3 hits. 11F · +5 guarded · +12 on hit.</small></td><td class="cmd">I in the air</td></tr>
@@ -48,8 +48,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">Press the next button while the previous hit is still coming out. On hit they always connect; guarded, the numbers are for the last hit.</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Double Reap<small>Shin Reap › Through Cut. High. 5 hits. 11F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>Kesa and Return<small>Kesa Cut › Reverse Kesa. High. 6 hits. 11F · −16 guarded · knockdown. The second cut follows a guarding opponent in (up to 130 px).</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>Double Reap<small>Shin Reap › Through Cut. High. 5 hits. 9F · −16 guarded · knockdown.</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>Kesa and Return<small>Kesa Cut › Reverse Kesa. High. 6 hits. 13F · −16 guarded · knockdown. The second cut follows a guarding opponent in (up to 130 px).</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>Meter.</b> Three bars (300 MP). A hit gives you 60% of its damage in MP (them 40%); a guarded hit 8% (them 12%). Supers cost whole bars.</p>
@@ -65,14 +65,14 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>調整（v1.7.16）。</b> 通常技の押し戻しを弱くした。技の硬直は18〜22F（以前27〜37F）、ガード−6〜−14（以前−15〜−33）、発生は16F（玖ノ型は20F）。連携の各段で約40px前へ踏み込む。少し遠い相手（約130〜250px）に通常技を出すと、発生中に自動で踏み込んで（最大110px）同じフレームで届く。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>切先突き<small>上段。2ヒット。発生8F · ガード時−6 · ヒット時0。</small></td><td class="keys"><kbd>U</kbd></td></tr>
-          <tr><td>脛薙ぎ<small>上段。2ヒット。発生7F · ガード時−6 · ヒット時0。</small></td><td class="keys"><kbd>J</kbd></td></tr>
-          <tr><td>袈裟斬り<small>上段。3ヒット。発生10F · ガード時−8 · ヒット時0。</small></td><td class="keys"><kbd>I</kbd></td></tr>
-          <tr><td>胴薙ぎ<small>上段。3ヒット。発生10F · ガード時−6 · ヒット時+1。</small></td><td class="keys"><kbd>K</kbd></td></tr>
-          <tr><td>下段突き<small>下段。2ヒット。発生11F · ガード時−7 · ヒット時+1。</small></td><td class="cmd">↓ + U</td></tr>
-          <tr><td>足元斬り<small>下段。2ヒット。発生11F · ガード時−9 · ヒット時+1。</small></td><td class="cmd">↓ + J</td></tr>
+          <tr><td>切先突き<small>上段。2ヒット。発生9F · ガード時−6 · ヒット時0。</small></td><td class="keys"><kbd>U</kbd></td></tr>
+          <tr><td>脛薙ぎ<small>上段。2ヒット。発生9F · ガード時−6 · ヒット時0。</small></td><td class="keys"><kbd>J</kbd></td></tr>
+          <tr><td>袈裟斬り<small>上段。3ヒット。発生13F · ガード時−8 · ヒット時0。</small></td><td class="keys"><kbd>I</kbd></td></tr>
+          <tr><td>胴薙ぎ<small>上段。3ヒット。発生13F · ガード時−6 · ヒット時+1。</small></td><td class="keys"><kbd>K</kbd></td></tr>
+          <tr><td>下段突き<small>下段。2ヒット。発生9F · ガード時−7 · ヒット時+1。</small></td><td class="cmd">↓ + U</td></tr>
+          <tr><td>足元斬り<small>下段。2ヒット。発生9F · ガード時−9 · ヒット時+1。</small></td><td class="cmd">↓ + J</td></tr>
           <tr><td>逆風<span class="tg aa">対空</span><small>上段。2ヒット。発生13F · ガード時−10 · 打ち上げ。 対空：空中攻撃と中段にアーマーで勝つ。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>草薙ぎ<small>下段。3ヒット。発生11F · ガード時−6 · ヒット時+1。</small></td><td class="cmd">↓ + K</td></tr>
+          <tr><td>草薙ぎ<small>下段。3ヒット。発生13F · ガード時−6 · ヒット時+1。</small></td><td class="cmd">↓ + K</td></tr>
           <tr><td>空中突き<span class="tg ovh">中段</span><small>中段。2ヒット。発生8F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 U</td></tr>
           <tr><td>空中薙ぎ<span class="tg ovh">中段</span><small>中段。2ヒット。発生8F · ガード時+2 · ヒット時+10。</small></td><td class="cmd">空中 J</td></tr>
           <tr><td>兜割り<span class="tg ovh">中段</span><small>中段。3ヒット。発生11F · ガード時+5 · ヒット時+12。</small></td><td class="cmd">空中 I</td></tr>
@@ -101,8 +101,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note">前の攻撃が出ている間に次のボタンを押す。ヒットすれば必ずつながる。ガード時の数値は最後の一撃のもの。</p>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>二段薙ぎ<small>脛薙ぎ › 抜き胴. 上段。5ヒット。発生11F · ガード時−16 · ダウン。</small></td><td class="cmd">J, K</td></tr>
-          <tr><td>袈裟・逆袈裟<small>袈裟斬り › 逆袈裟. 上段。6ヒット。発生11F · ガード時−16 · ダウン。2撃目はガード中の相手を追って届く（最大130px）。</small></td><td class="cmd">I, I</td></tr>
+          <tr><td>二段薙ぎ<small>脛薙ぎ › 抜き胴. 上段。5ヒット。発生9F · ガード時−16 · ダウン。</small></td><td class="cmd">J, K</td></tr>
+          <tr><td>袈裟・逆袈裟<small>袈裟斬り › 逆袈裟. 上段。6ヒット。発生13F · ガード時−16 · ダウン。2撃目はガード中の相手を追って届く（最大130px）。</small></td><td class="cmd">I, I</td></tr>
         </tbody>
       </table></div>
       <p class="note"><b>ゲージ。</b> 3本（300 MP）。ヒットでダメージの60%（相手は40%）、ガードされると8%（相手は12%）たまる。超必殺技は本数分を消費。</p>

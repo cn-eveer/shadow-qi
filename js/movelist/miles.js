@@ -4,7 +4,7 @@
 (() => {
   const rows = SPEC_DATA.miles, JA = typeof LABEL_JA !== 'undefined' ? LABEL_JA : {};
   const HJ = { high: '上段', mid: '上段', low: '下段', overhead: '中段', ovh: '中段' }, HE = { high: 'High', mid: 'High', low: 'Low', overhead: 'Mid', ovh: 'Mid' };
-  const SU = {"U": 6, "I": 6, "J": 6, "K": 6, "↓ + U": 6, "↓ + I": 6, "↓ + J": 6, "↓ + K": 6, "→ → + I": 9, "→ → + J": 9, "→ → + K": 7, "← ← + I": 9, "← ← + K": 7}; // (measured, hit frame + 1: his attacks start in about half the frames of his table, js/owner-tune.js)
+  const SU = {"U": 6, "I": 8, "J": 6, "K": 8, "↓ + U": 6, "↓ + I": 8, "↓ + J": 6, "↓ + K": 8, "→ → + I": 9, "→ → + J": 9, "→ → + K": 8, "← ← + I": 9, "← ← + K": 8}; // (measured, hit frame + 1: his attacks start in about half the frames of his table, js/owner-tune.js)
   const sgn = n => n > 0 ? '+' + n : n < 0 ? '−' + (-n) : '0';
   const cmdKeys = c => { const m = c.match(/^(\(in air\) )?(.*)$/), air = !!m[1], b = m[2]; return (air ? '<span class="cmd">' : '<span class="cmd">') + (air ? '空中 ' : '') + b.replace(/Punch/g, 'U + I').replace(/Kick/g, 'J + K') + '</span>'; };
   const keyCell = c => /^[UIJK]$/.test(c) ? `<td class="keys"><kbd>${c}</kbd></td>` : `<td class="cmd">${c.replace(/\(in air\)/, 'In the air:')}</td>`;

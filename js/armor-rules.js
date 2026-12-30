@@ -20,7 +20,7 @@ const ARMOR_TABLE = { // key: { label: [first armored frame, hits absorbed] }  (
 };
 // armor that existed before and is NOT allowed any more: these are 中段 / 下段 moves
 const ARMOR_STRIP = { brawler: ['Cyclone Lariat', 'Rising Fist'], kappa: ['Shell Spin Dash'], alchemist: ['Bedrock Stride'] };
-const ARMOR_KEEP = { kappa: ['Pounce'], ninja: ['Dragon Drop Kick', 'Rat Feint Sweep'] }; // (owner exceptions to 'no armor on 中段')
+const ARMOR_KEEP = { kappa: ['Pounce'], ninja: ['Dragon Drop Kick', 'Rat Feint Sweep'], kanade: ['Grand Lid'] }; // (owner exceptions; Casey's piano lid, 1.8.7 to 'no armor on 中段')
 const armorStripped = (f, mv) => !!mv && !(ARMOR_KEEP[f.key] || []).includes(mv.label) && (mv.low === true || mv.overhead === true || (ARMOR_STRIP[f.key] || []).includes(mv.label));
 const armorRow = (f, mv) => mv && ARMOR_TABLE[f.key] && ARMOR_TABLE[f.key][mv.label];
 // guard meter taken by one absorbed hit: about 12 for a jab, 23 for a heavy blow (1.8.4: a third more)
