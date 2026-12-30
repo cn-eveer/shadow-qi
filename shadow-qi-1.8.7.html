@@ -41685,7 +41685,7 @@ const own = e => { const mv = e.mv; if (!mv || e.sup || !mv.kHits || !mv.kHits.l
 const guardArms = (e, w, k) => { if (w <= 0) return; sc_ = sc(e.f); for (const n of ['2', '1']) { const el = e.J['e' + n], h = e.J['h' + n], m = [mix(el[0], h[0], .5), mix(el[1], h[1], .5)]; LT.orbL(m[0], m[1], 19, P.halo, .6 * w); sleeve([el, m, h], k, w * (n === '1' ? 1 : .75), 6.5); if (n === '1') tongues(e, h, [-.3, .95], k * .55, w * .9, 2, 1); } };
 function fx(e) {
   const f = e.f, J = e.J, L = e.label, s = e.state, mv = e.mv; sc_ = sc(f);
-  if (s === 'jump' || e.y > 4) f.lkbAir = game.frame; else if (f.lkbAir === game.frame - 1 && s !== 'knock') { f.lkbLand = game.frame; f.lkbLX = f.x; }
+  if (s === 'jump' || e.y > 4) f.lkbAir = game.frame; else if (f.lkbAir === game.frame - 1 && s !== 'knock' && s !== 'hitstun') { f.lkbLand = game.frame; f.lkbLX = f.x; }
   const ld = game.frame - (f.lkbLand || -99); if (ld >= 0 && ld < 15) LT.floor((f.lkbLX - f.x) * f.facing, 46, P, ld, 2);
   if (!mv) {
     if (s === 'stand') { const c = (e.fr + f.side * 110) % 220; for (const [n, c0] of [['h1', 18], ['h2', 30]]) if (c >= c0 && c < c0 + 9) { const h = c - c0, p = J[n], w = 1 - h / 9; LT.orbL(p[0], p[1], 15, P.halo, w); LT.orbL(p[0], p[1], 7, P.core, .7 * w); tongues(e, p, [-.25, .97], .35, w, 2, c0); } }

@@ -13,6 +13,7 @@
    }
    Rules: 140 damage in all, -20 on guard, start-up 14-18, a drawing function never changes the state of the game and never uses Math.random / R() (use LK.rnd(n)). */
 const LV1 = {}, LV1_DMG = 140, LV1_GUARD = 20;
+const lv1Ja = () => { for (const L of Object.values(LV1)) for (const C of Object.values(L)) JA_SUPER[C.n.toUpperCase()] = C.j; };
 const lv1Of = f => f && f.state === 'attack' && f.move && f.move.lv1 ? f.move.lv1 : null;
 /* a key without hu stands on its legs: mixed with a key that has one, its own height is worked out first */
 function lv1Mix(a, b, k) { const o = LK.lerpP(a, b, k); if (a.hu != null || b.hu != null) o.hu = LK.mix(a.hu != null ? a.hu : hipFor(a), b.hu != null ? b.hu : hipFor(b), k); else delete o.hu; return o; }
@@ -35,11 +36,11 @@ function lv1Frame(f, o0, mf) {
     m.lvN = i + 1; m.lvAt = mf;
   } else if (i >= 0) { m.lvN = i + 1; m.lvAt = mf; }
   /* guarded: they stay where the blows are (no push out of the picture), on their feet */
-  if (m.lvRes === 'block' && C.foe && mf >= H[0] && mf <= H[N - 1]) { const q = C.foe(mf); if (m.lvFx == null) m.lvFx = o.x; o.x = clamp(LK.mix(m.lvFx, m.lvX + d * q.x, LK.ss((mf - H[0]) / 6)), WALL_L, WALL_R); o.vx = o.guardPush = 0; }
+  if (m.lvRes === 'block' && C.foe && mf >= H[0] && mf <= H[N - 1]) { const q = C.foe(mf); if (m.lvFx == null) { m.lvFx = o.x; m.lvFy = o.y; } o.x = clamp(LK.mix(m.lvFx, m.lvX + d * q.x, LK.ss((mf - H[0]) / 6)), WALL_L, WALL_R); o.vx = o.guardPush = 0; }
   if (m.lvRes === 'hit' && !m.lvDone && C.foe && mf >= H[0]) { const q = C.foe(mf); if (m.lvFx == null) { m.lvFx = o.x; m.lvFy = o.y; } const k = LK.ss((mf - H[0]) / 6); o.x = clamp(LK.mix(m.lvFx, m.lvX + d * q.x, k), WALL_L, WALL_R); o.y = Math.max(0, LK.mix(m.lvFy, q.y || 0, k)); o.vx = o.vy = 0; if (o.state === 'hitstun') o.stun = o.st + 30; }
 }
-function lv1Go(f, k) { const C = LV1[f.key][k], o = other(f); f.facing = Math.sign(o.x - f.x) || f.facing;
-  const H = C.hits, su = H[0] - 1; startMove(f, { id: 'lv1' + k, label: C.n, lv1: C, lvX: f.x, lvD: f.facing, lvFrom: { ...(f.pose || POSES.idle), hu: null }, startup: su, active: H[H.length - 1] - su + 2, recovery: C.end - H[H.length - 1] - 2, hitbox: null, dmg: 0, wind: 'idle', pose: 'idle', super: true, noPush: true, noSmear: true, poseFn: f2 => lv1Pose(f2), onFrame: lv1Frame });
+function lv1Go(f, k) { lv1Ja(); const C = LV1[f.key][k], o = other(f); f.facing = Math.sign(o.x - f.x) || f.facing;
+  const H = C.hits, su = H[0] - 1; startMove(f, { id: 'lv1' + k, label: C.n, name: C.n.toUpperCase(), lv1: C, lvX: f.x, lvD: f.facing, lvFrom: { ...(f.pose || POSES.idle), hu: null }, startup: su, active: H[H.length - 1] - su + 2, recovery: C.end - H[H.length - 1] - 2, hitbox: null, dmg: 0, wind: 'idle', pose: 'idle', super: true, noPush: true, noSmear: true, poseFn: f2 => lv1Pose(f2), onFrame: lv1Frame });
   f.pre = 0; const m = f.move; m.startup = su; m.active = H[H.length - 1] - su + 2; m.recovery = C.end - su - m.active; }
 /* free early after a hit: standing still, his body eases out of the last pose instead of popping into the stance */
 const LV1_EASE = 14;
@@ -54,3 +55,6 @@ for (const [k, L] of Object.entries(LOOK)) for (const n of ['pose', 'bg', 'fx'])
 { const b = sigDisplayPose; sigDisplayPose = function (f) { return lv1Of(f) ? lv1Pose(f) : lv1Out(f, b.apply(this, arguments)); }; }
 { const b = knBack; knBack = function (f) { b(f); lv1Layer(f, 'bg'); }; }
 { const b = knFront; knFront = function (f) { b(f); lv1Layer(f, 'fx'); }; }
+
+/* Tanaka's big props need both hands: his little everyday case is put away (C.noCase) */
+{ const b = drawBody; drawBody = function (key, pose, x, y, face, hu, o) { const f = LKF_NOW, A = f && f.key === key && lv1Live(f); return b.call(this, key, pose, x, y, face, hu, A && A.m.lv1.noCase ? { ...o, caseOff: true } : o); }; }
