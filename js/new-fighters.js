@@ -451,7 +451,7 @@ function mrTyAim(f) { const o = other(f); if (!o || o.y > 8 || erCrouch(o)) retu
     && (f.hitConnected ? f.mf - (f.lastHitMf || 0) >= 3 && (f.lastResult === 'hit' || f.lastResult === 'block') : false)) { // (1.8.4: no spring on a miss)
     const hit = f.lastResult === 'hit'; mv.mrReb = true; f.y = Math.max(f.y, 10); endMove(f); f.vy = hit ? 18 : 10; f.vx = -f.facing * 2.2; f.airAttacked = !hit; /* (1.8.4: guarded, she hops off and has to land first, js/mirai-land.js) */ f.mrLockT = MR.lockF; }
   // the ground rushes (Jet Knuckle, Rocket Kick, Gatling Nail, Propeller Kick): when the blow is over, hit, guarded or missed, she springs back up into the air, ready for an air technique
-  if (mv && MR_UP.has(mv.id) && f.y <= 0 && !mv.mrReb && f.mf >= (mv.startup + mv.active) && (!f.hitConnected || f.mf - (f.lastHitMf || 0) >= 3)) {
+  if (mv && MR_UP.has(mv.id) && f.y <= 0 && !mv.mrReb && !ptStay(f) && f.mf >= (mv.startup + mv.active) && (!f.hitConnected || f.mf - (f.lastHitMf || 0) >= 3)) {
     mv.mrReb = true; f.y = 10; endMove(f); f.vy = 18; f.vx = -f.facing * 1.8; f.airAttacked = false; f.mrChain = 0; f.mrLockT = MR.lockF; }
   // 15 frames of recovery after any spring into the air (hit, guard or miss): she cannot act, so a guarded blow leaves her at a minus and a hit leaves them some stun
   // ↓ in the air drops her faster than gravity (about 1.8x), also out of an air recovery (it never snaps her down)

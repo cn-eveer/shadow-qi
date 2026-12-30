@@ -605,7 +605,8 @@ const KJ_LAUNCH = 13, KJ_HOLD = 3, KJ_LIMIT = 8, KLAUNCH_REC = 6;
 const D1_ON = true; // (1.8.6: false = the old dashes that ran faster the further away the opponent stood)
 const TECH_DASH = v => 14; // (1.7.16, owner: every dash and leap at the same speed, 14 px/F like Kuro's → →; it was min(14, 0.8 x travel / start-up), slower for short travel)
 const SUP_DASH = 14; // (px per frame: the dash of a super, like the dashing techniques' 11–14)
-const KSCALE = [1, 1, 0.85, 0.75, 0.65, 0.55, 0.45, 0.38, 0.3, 0.25], POWER_DMG = 1.25, POWER_DMG_TETSU = 1.25, powerDmgOf = a => a.key === 'brawler' ? POWER_DMG_TETSU : a.key === 'ninja' ? 1 : POWER_DMG; /* (Kuro's power-up adds no damage: its shadow echoes are the extra) */ // (1.8.4, owner: Tetsu's power-up was too strong, ×1.5 -> ×1.25 like the others')
+const POWER_DMG_KEY = { psychic: 1.1, kanade: 1.2, kappa: 1.33, staff: 1.4, kagu: 1.4 }; // (1.8.7: measured with tools/qa/power-worth.js, every power-up worth about the same)
+const KSCALE = [1, 1, 0.85, 0.75, 0.65, 0.55, 0.45, 0.38, 0.3, 0.25], POWER_DMG = 1.25, POWER_DMG_TETSU = 1.25, powerDmgOf = a => a.key === 'brawler' ? POWER_DMG_TETSU : a.key === 'ninja' ? 1 : POWER_DMG_KEY[a.key] || POWER_DMG; /* (Kuro's power-up adds no damage: its shadow echoes are the extra) */ // (1.8.4, owner: Tetsu's power-up was too strong, ×1.5 -> ×1.25 like the others')
 const kLight = mv => !!mv && mv.normal && mv.str === 0 && !mv.inString;
 const specChip = (a, h) => { const mv = a.state === 'attack' && a.move; if (!h.dmg) return 0; const k = (mv && mv.super) || h.superHit ? 0.2 : (h.proj || (mv && !mv.normal)) ? 0.12 : 0.05; return Math.max(1, Math.round(h.dmg * k * (a.kAwake > 0 && !((mv && mv.super) || h.superHit) ? powerDmgOf(a) : 1))); };
 const specDmg = (a, d, h) => { const mv = a.state === 'attack' && a.move, n = d.combo || 1; if (h.noDmg) return 0;

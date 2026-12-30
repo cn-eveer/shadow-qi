@@ -11,7 +11,7 @@ let OT_ON = true;
 //       ↓ cancel), and never against a SHOT; after that, against shots, in the Guard Dash and in the attacks that are only armoured because he is powered up, it is armor again
 //       (js/hits.js: one hit is soaked, the second stops him).
 const otArm = d => { const k = d.kAwake; d.kAwake = 0; try { return hasArmor(d); } finally { d.kAwake = k; } };
-const otTetsu = (d, h) => d.key === 'brawler' && !h.proj && (d.cancelArmorT > 0 || (d.state === 'attack' && d.move && !d.move.super && !d.move.parry && !d.move.kTackle && d.mf <= d.move.startup && otArm(d)));
+const otTetsu = (d, h) => d.key === 'brawler' && !h.proj && !(typeof pwaTetsu === 'function' && pwaTetsu(d)) /* (1.8.7: powered up it is armor, not invincibility) */ && (d.cancelArmorT > 0 || (d.state === 'attack' && d.move && !d.move.super && !d.move.parry && !d.move.kTackle && d.mf <= d.move.startup && otArm(d)));
 const otMirai = d => d.key === 'mirai' && isSpec(d) && d.y > 0 && d.state === 'attack' && d.move && !d.move.super && !d.move.parry && d.move.id !== 'mrUpper';
 // 1.8.4 (owner: Mirai must lose to armored attacks): her air attacks are not invincible against the blow of an ARMORED attack (a technique with armor at any frame, the Guard Dash, a
 //       powered-up Tetsu), and one air attack of hers uses up only one hit of armor, however many times it hits.

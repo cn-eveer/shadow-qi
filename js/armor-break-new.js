@@ -4,7 +4,7 @@
    Lyra   → → + U  Crystal Oar 晶櫂     her feet touch down, the long staff trails behind her, one flat rowing sweep brings the crystal into the belly; its weight pulls her over
    Kappa  → → + I  Shell Gate 甲門      he turns his back, hops in and slams the shell into them, one eye over his shoulder; then he tips over on his rear, holding his dish
    Jesse  ← ← + I  Breech Lance 双筒    both revolvers in one line, the rear one braced on the belly, one double blast from a long lunge; the recoil skids her back on her heels, arms wide
-   All: a body blow (guarded standing or crouching), ONE hit, on frame 7, 40F recovery, -28 on guard, goes through armor. The hit box is the drawn part (abnBox: worked out from the strike pose).
+   All: a body blow (guarded standing or crouching), ONE hit, as fast as their own I (1.8.7; the pose keys below are written for a strike on frame 6 and are stretched: abT), 40F recovery, -28 on guard, goes through armor. The hit box is the drawn part (abnBox: worked out from the strike pose).
    A dash (Tetsu, Kappa: at most ABN step px, frames 1-6) never touches someone who is off the floor. Pose keys: [frame since the press, pose]; the last one eases back into the stance.
    The recovery is three pictures, not one frozen pose. Loaded after armor-break.js (the frames), before armor-break-looks.js (cracks, glint, the armor falling apart). */
 const abnP = (t, hd, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l, ex) => ({ t, hd, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l, c: 0, tw: 0, pt: 0, za1: 0, za2: 0, zl1: 0, zl2: 0, ...(ex || {}) });
@@ -29,7 +29,8 @@ function abnAt(R, t, from) { // the pose t frames after the press (t counts the 
   const K = R.K; if (t <= K[0][0]) { const k = Math.max(0, t / K[0][0]); return abnMix(from, K[0][1], 1 - (1 - k) * (1 - k)); }
   for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const k = (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); return abnMix(K[i - 1][1], K[i][1], i === 1 ? k * k : k * k * (3 - 2 * k)); }
   const k = Math.min(1, (t - K[K.length - 1][0]) / (ABN_END - K[K.length - 1][0])); return abnMix(K[K.length - 1][1], from, k * k * (3 - 2 * k)); }
-function abnPose(f) { const m = f.move, R = ABN[m.abNew], q = abnAt(R, f.mf, m.abFrom); if (m.sxNow !== undefined || f.key === 'psychic') m.sxNow = q.sx; return q; }
+const abT = (m, t) => { const S = m.abS || m.startup; return t < S ? t * 6 / S : t - S + 6; };
+function abnPose(f) { const m = f.move, R = ABN[m.abNew], q = abnAt(R, abT(m, f.mf), m.abFrom); if (m.sxNow !== undefined || f.key === 'psychic') m.sxNow = q.sx; return q; }
 const ABN_STRIKE = {};
 function abnBox(n, ch) { // [near, far, low, high] in front of the user: the drawn part on the frames it can hit
   const R = ABN[n]; if (ABN_STRIKE[n]) return ABN_STRIKE[n]; const p = R.K[1][0] === 4.5 ? R.K[2][1] : R.K[1][1], J = solve(p), h = hipFor(p), s = ch.scale || 1, up = y => (y + h) * s; let b;
@@ -40,13 +41,13 @@ function abnBox(n, ch) { // [near, far, low, high] in front of the user: the dra
   return ABN_STRIKE[n] = b.map(Math.round); }
 const abnReach = m => m.abBox[1];
 function abnFrame(f, o, mf) {
-  const m = f.move, R = ABN[m.abNew], dir = f.facing; f.vx = 0;
-  if (mf >= 1 && mf <= AB_SU && R.step) { const gap = (o.x - f.x) * dir, room = Math.max(0, gap - Math.max(46, abnReach(m) - 14)), v = Math.min(14, R.step - (m.abWent || 0), o.y > 8 ? 14 : room); if (v > 0 && gap > 0) { m.abWent = (m.abWent || 0) + v; f.x = clamp(f.x + dir * v, WALL_L, WALL_R); if (mf % 2) dustAt(f.x - dir * 12, false); } }
-  if (mf === 1) sfx(f.key === 'gunman' ? 'draw' : 'charge'); if (mf === AB_SU) { sfx(f.key === 'gunman' ? 'shot' : 'swing'); if (f.key === 'gunman') game.shake = Math.max(game.shake, 4); }
-  if (f.key === 'gunman' && mf > AB_SU + 5 && mf <= AB_SU + 13) { f.x = clamp(f.x - dir * 3, WALL_L, WALL_R); if (mf % 3 === 0) dustAt(f.x + dir * 16, false); } // (the recoil: she skids 24 px)
-  if (f.key === 'kappa' && mf === 31) { sfx('land'); dustAt(f.x, true); }
-  if (f.key === 'psychic' && mf === 27) dustAt(f.x + dir * 120, false);
-  if (mf < AB_SU || mf > AB_SU + (m.active || 0) - 1 || f.hitConnected) return;
+  const m = f.move, R = ABN[m.abNew], dir = f.facing, S = m.abS || m.startup, X = S - 6; f.vx = 0;
+  if (mf >= 1 + X && mf <= S && R.step) { const gap = (o.x - f.x) * dir, room = Math.max(0, gap - Math.max(46, abnReach(m) - 14)), v = Math.min(14, R.step - (m.abWent || 0), o.y > 8 ? 14 : room); if (v > 0 && gap > 0) { m.abWent = (m.abWent || 0) + v; f.x = clamp(f.x + dir * v, WALL_L, WALL_R); if (mf % 2) dustAt(f.x - dir * 12, false); } }
+  if (mf === 1) sfx(f.key === 'gunman' ? 'draw' : 'charge'); if (mf === S) { sfx(f.key === 'gunman' ? 'shot' : 'swing'); if (f.key === 'gunman') game.shake = Math.max(game.shake, 4); }
+  if (f.key === 'gunman' && mf > S + 5 && mf <= S + 13) { f.x = clamp(f.x - dir * 3, WALL_L, WALL_R); if (mf % 3 === 0) dustAt(f.x + dir * 16, false); } // (the recoil: she skids 24 px)
+  if (f.key === 'kappa' && mf === 31 + X) { sfx('land'); dustAt(f.x, true); }
+  if (f.key === 'psychic' && mf === 27 + X) dustAt(f.x + dir * 120, false);
+  if (mf < S || mf > S + (m.active || 0) - 1 || f.hitConnected) return;
   m.dbgBox = boxOf(f, m.abBox); m.dbgParts = null; m.dbgBoxMf = mf; // (the H view shows it)
   if (R.step >= 84 && o.y > 8 && !(o.state === 'knock')) return; // (a dash: jumped over)
   selfPunch(f, o, { box: m.abBox, dmg: R.dmg, stun: 20, bstun: 12, push: 2.4, hitstop: 11, gdrain: 12, label: m.abNew, height: 'mid', heavy: true, ...(R.hit == null ? { kd: true, kdVx: 7, kdVy: 5 } : {}) }); }
@@ -57,7 +58,7 @@ for (const T of [HEIGHTS.salary, SPEC.salary && SPEC.salary.HT]) if (T) T['Rush 
 // ---- what only these four draw
 let KP_PEEK = false; // (js/draw-fighters.js: the kappa looks back over his shoulder)
 const abnLive = f => f && f.state === 'attack' && f.move && f.move.abNew ? f.move : null;
-function abnFX(f) { const m = abnLive(f); if (!m) return; const t = f.mf - AB_SU, d = f.facing, b = m.abBox, y = GROUND - f.y - (b[2] + b[3]) / 2; if (t < 0 || t > 11) return; const k = t / 11, a = 1 - k * k;
+function abnFX(f) { const m = abnLive(f); if (!m) return; const t = f.mf - (m.abS || m.startup), d = f.facing, b = m.abBox, y = GROUND - f.y - (b[2] + b[3]) / 2; if (t < 0 || t > 11) return; const k = t / 11, a = 1 - k * k;
   ctx.save(); ctx.globalAlpha = a; ctx.lineCap = 'round'; ctx.lineJoin = 'miter'; ctx.translate(f.x + d * b[1], y); ctx.scale(d, 1);
   const jag = (L, w) => { for (const [ww, c] of [[w + 4, 'rgba(120,12,22,.95)'], [w, '#fff']]) { ctx.lineWidth = ww; ctx.strokeStyle = c; ctx.beginPath(); L.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); } };
   const e = 10 + 46 * Math.min(1, (t + 1) / 5);

@@ -7,13 +7,13 @@
    W / S = wind-up and strike pose · dx = [[frame, px forward] …] (fixed, stops at the opponent) · hits = the frames of several hits · seq = the poses of several hits. */
 const KN = {
   // ground
-  knU: { c: 'U', n: 'Pick Slash', j: 'ピックスラッシュ', w: 'guitar', h: 'mid', su: 10, ac: 14, rc: 12, d: 30, g: -6, p: 3, box: [30, 118, 48, 112], W: 'uW', S: 'uS', dx: [[4, 0], [10, 12]], cx: 'tech' },
-  knI: { c: 'I', n: 'Power Chord', j: 'パワーコード', w: 'guitar', h: 'mid', su: 11, ac: 14, rc: 15, d: 62, g: -10, p: 3, box: [36, 212, 48, 108], W: 'iW', S: 'iS', dx: [[5, 0], [11, 18]], cx: 'super', live: 1 },
-  knJ: { c: 'J', n: 'Bass Line', j: 'ベースライン', w: 'bass', h: 'low', su: 10, ac: 14, rc: 14, d: 44, g: -8, p: 3, box: [20, 172, 0, 32], W: 'jW', S: 'jS', cx: 'tech', live: 1 },
+  knU: { c: 'U', n: 'Pick Slash', j: 'ピックスラッシュ', w: 'guitar', h: 'mid', su: 8, ac: 14, rc: 12, d: 30, g: -6, p: 3, box: [30, 118, 48, 112], W: 'uW', S: 'uS', dx: [[3, 0], [8, 12]], cx: 'tech' },
+  knI: { c: 'I', n: 'Power Chord', j: 'パワーコード', w: 'guitar', h: 'mid', su: 12, ac: 14, rc: 15, d: 62, g: -10, p: 3, box: [36, 212, 48, 108], W: 'iW', S: 'iS', dx: [[5, 0], [11, 18]], cx: 'super', live: 1 },
+  knJ: { c: 'J', n: 'Bass Line', j: 'ベースライン', w: 'bass', h: 'low', su: 8, ac: 14, rc: 14, d: 44, g: -8, p: 3, box: [20, 172, 0, 32], W: 'jW', S: 'jS', cx: 'tech', live: 1 },
   knK: { c: 'K', n: 'Crash', j: 'クラッシュ', w: 'drums', h: 'high', su: 12, ac: 14, rc: 16, d: 88, g: -12, p: 4, box: [70, 156, 110, 148], W: 'kW', S: 'kS', cx: 'super', live: 1 },
-  kndU: { c: '↓ + U', n: 'Slap', j: 'スラップ', w: 'bass', h: 'low', su: 10, ac: 12, rc: 14, d: 25, g: -6, p: 3, box: [30, 100, 0, 44], W: 'duW', S: 'duS', cx: 'tech', low: 1 },
+  kndU: { c: '↓ + U', n: 'Slap', j: 'スラップ', w: 'bass', h: 'low', su: 8, ac: 12, rc: 14, d: 25, g: -6, p: 3, box: [30, 100, 0, 44], W: 'duW', S: 'duS', cx: 'tech', low: 1 },
   kndI: { c: '↓ + I', n: 'Cymbal Riser', j: 'シンバルライザー', w: 'drums', h: 'high', su: 13, ac: 14, rc: 18, d: 85, g: -14, p: 'launch', box: [20, 98, 84, 226], W: 'diW', S: 'diS', cx: 'super', low: 1 },
-  kndJ: { c: '↓ + J', n: 'Walking Bass', j: 'ウォーキングベース', w: 'bass', h: 'low', su: 10, ac: 14, rc: 15, d: 41, g: -8, p: 3, box: [28, 146, 0, 34], W: 'djW', S: 'djS', cx: 'tech', low: 1 },
+  kndJ: { c: '↓ + J', n: 'Walking Bass', j: 'ウォーキングベース', w: 'bass', h: 'low', su: 8, ac: 14, rc: 15, d: 41, g: -8, p: 3, box: [28, 146, 0, 34], W: 'djW', S: 'djS', cx: 'tech', low: 1 },
   kndK: { c: '↓ + K', n: 'Sub Drop', j: 'サブドロップ', w: 'bass', h: 'low', su: 14, ac: 14, rc: 20, d: 80, g: -16, p: 'kd', box: [28, 196, 0, 40], W: 'dkW', S: 'dkS', low: 1 },
   // strings (every last step is -16 on guard)
   knU2: { n: 'Up Pick', j: 'アップピック', w: 'guitar', h: 'mid', su: 10, ac: 14, rc: 14, d: 34, g: -8, p: 3, box: [30, 122, 48, 112], W: 'uS', S: 'u2S', dx: [[3, 0], [10, 26]], step: 1 },
@@ -32,7 +32,7 @@ const KN = {
   knSing: { c: '← ← + U', n: 'Lullaby', j: 'ララバイ', w: 'voice', h: 'mid', su: 24, ac: 15, rc: 24, d: 20, g: -20, p: 3, W: 'buW', S: 'buS', ring: 1, box: [40, 242, 34, 122], sleep: 1 },
   knDrop: { c: '← ← + I', n: 'Piano Drop', j: 'ピアノドロップ', w: 'piano', h: 'ovh', su: 30, ac: 16, rc: 20, d: 75, g: -14, p: 'bounce', box: [252, 348, 0, 150], W: 'biW', S: 'biS' },
   knRest: { c: '← ← + J', n: 'Rest', j: '休符', w: 'voice', h: null, su: 8, ac: 15, rc: 15, d: 0, g: null, p: null, box: [-26, 40, 0, 140], W: 'bjS', S: 'bjS', counter: 1 },
-  knSmash: { c: '← ← + K', n: 'Guitar Smash', j: 'ギタースマッシュ', w: 'guitar', h: 'mid', su: 16, ac: 15, rc: 24, d: 52, g: -18, p: 'kd', box: [18, 118, 40, 106], W: 'bkW', S: 'bkS', dx: [[6, 0], [17, 34]] }, // (16F only inside a combo: as an opener it is his armor break, first hit on frame 7: js/armor-break.js)
+  knSmash: { c: '← ← + K', n: 'Guitar Smash', j: 'ギタースマッシュ', w: 'guitar', h: 'mid', su: 16, ac: 15, rc: 24, d: 52, g: -18, p: 'kd', box: [18, 118, 40, 106], W: 'bkW', S: 'bkS', dx: [[6, 0], [17, 34]] }, // (16F only inside a combo: as an opener it is his armor break, as fast as his I: js/armor-break.js)
   // jump attacks
   knaU: { c: '(in air) U', n: 'Air Pick', j: 'エアピック', w: 'guitar', h: 'ovh', su: 11, ac: 12, rc: 8, d: 28, g: -6, p: 3, box: [20, 104, -30, 60], W: 'auW', S: 'auS', air: 1 },
   knaI: { c: '(in air) I', n: 'Air Chord', j: 'エアコード', w: 'guitar', h: 'ovh', su: 12, ac: 12, rc: 8, d: 58, g: -8, p: 4, box: [20, 136, -60, 60], W: 'aiW', S: 'aiS', air: 1 },
@@ -126,8 +126,8 @@ const KNX = {};
     strings: { 'U, U': ['knU2'], 'U, U, J': ['knU2', 'knJ3'], 'U, K': ['knUK'], 'J, J': ['knJ2'], 'J, K': ['knJK'], 'I, K': ['knIK'], 'K, K': ['knKK'] },
     stringPose: Object.fromEntries(['knU2', 'knJ3', 'knUK', 'knJ2', 'knJK', 'knIK', 'knKK'].map(id => [id, [p(KN[id].W), p(KN[id].S)]])),
     tech: {
-      '→ → + U': sq('knWave', 'fP'), '→ → + I': sq('knLid', 'fPH'), '→ → + J': sq('knSlide', 'fK'), '→ → + K': sq('knRoll', 'fKH', { armor: [6, 42] }),
-      '← ← + U': sq('knSing', 'bP'), '← ← + I': sq('knDrop', 'bPH'), '← ← + K': sq('knSmash', 'bKH'),
+      '→ → + U': sq('knWave', 'fP'), '→ → + I': sq('knLid', 'fPH', { armor: [6, 20] }), '→ → + J': sq('knSlide', 'fK'), '→ → + K': sq('knRoll', 'fKH', { armor: [6, 42] }),
+      '← ← + U': sq('knSing', 'bP', { armor: [8, 24] }), '← ← + I': sq('knDrop', 'bPH'), '← ← + K': sq('knSmash', 'bKH'),
       '← ← + J': { id: 'knRest', slot: 'bK', mode: 'parry', counter: 'knRestHit', base: 'pushParry', parryPose: 'knbjS', poses: ['knbjH'], winds: ['knbjS'] },
       '(in air) → → + I': { ...sq('knRain'), go: 'air', air: 'stay' }, '(in air) → → + K': { ...sq('knTom'), go: 'air', air: 'stay' }, '(in air) ← ← + J': { ...sq('knStage'), go: 'air', air: 'stay' },
     },

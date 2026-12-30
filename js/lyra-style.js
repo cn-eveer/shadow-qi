@@ -48,7 +48,7 @@ SPEC.psychic = { key: 'psychic', cfg: {}, KN: {}, KA: {}, HT: {}, sup: { 2: 'lyr
 CHARS.psychic.sp = { ...CHARS.psychic.sp, bK: 'lyraGroundTrap', bKH: 'lyraAirTrap' }; // (← ← + J the ground trap, ← ← + K the air trap: the orb summons are gone — her orbs come with the power-up)
 SPEC_CFG.psychic = { idle: 'idleL', crouch: 'crouchL', aura: '205,160,255', power: ['GRAVITY FIELD', '重力領域'] };
 SPEC_POWER.psychic = { t: 600 }; SPEC_POWER_POSE.psychic = 'lyPower';
-const LY_FIELD = 410, LY_FIELD_SLOW = 0.5; // (the Gravity Field: the opponent within 330 px moves at 55% speed while it lasts)
+const LY_FIELD = 300, LY_FIELD_SLOW = 0.8; // (1.8.7: 410 / 0.5 made her power-up worth twice the others')
 
 // ---------- the frame data: 発生 su (from the nearest hit to the furthest: suFar), 持続 act, 硬直 rc, 硬直差 on guard g / on hit ht, damage dm, height h ----------
 const LY_SHRINK = 0.8; // (every spell lands 20% closer and its circle is 20% smaller)
@@ -240,7 +240,7 @@ function lyAir(mv, key) { const e = LYA[key]; if (!e) return mv; mv.label = e.l;
   mv.poseFn = (f, mf) => { if (f.key !== 'psychic') return pf(f, mf); const R = POSES.idleL, C = POSES.lyPowerSet, P = POSES.lyPower; // (she sinks, then the staff goes up and whirls over her head)
     return mf <= 18 ? lerpPose(f.prevPose || R, C, ease(Math.min(1, mf / 10))) : mf <= 48 ? lerpPose(C, P, ease(Math.min(1, (mf - 18) / 14))) : lerpPose(P, R, ease(Math.min(1, (mf - 48) / 18))); };
   mv.onFrame = (f, o, mf) => { of(f, o, mf); if (f.key !== 'psychic') return;
-    f.lySpin = mf > 20 && mf < 56 ? globalT * 0.5 : null; f.y = mf > 18 && mf < 52 ? 14 * Math.sin(Math.PI * (mf - 18) / 34) : 0; mv.manualY = true;
+    f.lySpin = mf > 20 && mf < 56 ? globalT * 0.5 : null; f.y = 0; mv.manualY = true; /* (1.8.7: she no longer floats up 14 px: every dash went under her while she gathered) */
     if (mf > 4 && mf < 48 && mf % 3 === 0) for (let i = 0; i < 2; i++) { const an = rnd(0, Math.PI * 2); parts.push({ type: 'aura', x: f.x + Math.cos(an) * 90, y: GROUND - 8 - rnd(0, 20), vx: -Math.cos(an) * 2.4, vy: -0.4, life: 22, max: 22, r: 4, col: '215,170,255' }); } // (the field gathers inward from the floor)
     if (mf === 48) { for (const r of [10, 6]) parts.push({ type: 'ering', x: f.x, y: GROUND - 4, r, vr: 14 + r, life: 26, max: 26, col: '215,170,255' }); } };
   return mv; }; }
@@ -328,7 +328,7 @@ const lyTrapOf = (L, k) => L && L.key === 'psychic' && isSpec(L) && L.lyTrap && 
   for (const q of SEALS) { const T = q.T;
     if (f.y <= 0 && FL.includes(f.state) && (Math.abs(x0 - T.x) < R || Math.abs(f.x - T.x) < R)) { f.x = x0; f.vx = 0; if (f.state === 'dash' || f.state === 'bdash') setState(f, 'stand'); lyTrigger(L, q.k, f); break; }
     else if (f.y <= 0 && f.state === 'attack' && f.move && (f.move.parry || f.move.deflect) && !(f.invul > 0) && Math.abs(f.x - T.x) < R) { lyTrigger(L, q.k, f); break; } // (1.8.4: a stance no longer makes the seal wait: live, it breaks the seal; in its start-up or recovery it is hit)
-    else if (f.state === 'attack' && f.move && !hasArmor(f) && Math.abs(f.x - x0) > 0.01) { // a technique that carries them sideways (a dash, a vanish, a leap, a grab) without armor can't get through the seal: it stops at its edge, whatever it does in between
+    else if (f.state === 'attack' && f.move && !erArmored(f, f.move) && Math.abs(f.x - x0) > 0.01) { // a technique that carries them sideways (a dash, a vanish, a leap, a grab) without armor can't get through the seal: it stops at its edge, whatever it does in between
       const lo = T.x - R, hi = T.x + R, a0 = Math.min(x0, f.x), b0 = Math.max(x0, f.x);
       if (b0 > lo && a0 < hi) { f.x = x0 <= lo ? lo : x0 >= hi ? hi : x0; f.vx = 0; if (!(f.invul > 0 || f.hidden)) lyTrigger(L, q.k, f); break; } } } // (an invincible or vanished one is held at the edge, and the seal waits until it can be hit)
   return r; }; }

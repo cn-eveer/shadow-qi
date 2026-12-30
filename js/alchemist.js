@@ -14,7 +14,7 @@
      · it has its own health (it can be beaten apart) and lasts thirty seconds before it crumbles; either way it's rebuilt.
    Its blows are resolved from the golem's own position, so a defender guards relative to whoever is attacking. */
 CHARS.alchemist = {
-  name: 'HOHEN', title: 'Golem Doctor', nameJa: 'ホーエン', titleJa: 'ゴーレム博士', dmgMul: 1.15, scale: 1, walk: 1.8, back: 1.5, jumpX: 2.8, noDash: true, jumpV: 17, jugDmg: 1,
+  name: 'HOHEN', title: 'Golem Doctor', nameJa: 'ホーエン', titleJa: 'ゴーレム博士', dmgMul: 1.15, scale: 1, walk: 2.5, back: 1.9, jumpX: 2.8, jumpV: 17, jugDmg: 1,
   pDmg: 1, kDmg: 1, pReach: 1, kReach: 1, chargeRate: 0.6, auraCol: '255,200,120', fxCol: '255,200,120',
   meterMax: 300, // (1.6.10: three bars like the others — P + K the golem armour (1 bar), ← ← + P + K Magnum Opus (2 bars), and in the armour → → + P + K the Great Core Cannon (3 bars))
   // (no stone limit and no stone gauge any more: he throws one stone at a time, as often as he likes)
@@ -181,7 +181,7 @@ function bedrockBurst(f, o) { // the end of the Bedrock Stride: his stone skin b
     onStart(f) { f.invul = OPUS_CFG[id].fly[1] + 4; }, onFrame: opusFrame, // (he throws: the arm winds back and whips through for each stone)
     poseFn: (f, mf) => { const k = mf - (f.move.throwT || -99); return k >= 0 && k < 7 ? lerpPose(POSES.hoThrowW, POSES.hoThrow, clamp(k / 3, 0, 1)) : null; } };
   if (id === 'alFuse') return { id, label: 'Golem Fusion', startup: FUSE_IN[1] + 2, active: 2, recovery: 12, wind: 'alOpus', pose: 'alOpus', aura: true, hitbox: null, antiDone: true,
-    onStart(f) { f.invul = FUSE_IN[1] + 20; f.fuseG = 0; game.superFlash = { f, name: 'GOLEM FUSION', t: SUPER_CUT, max: SUPER_CUT }; sfx('super'); }, onFrame: fuseFrame,
+    onStart(f) { f.invul = 0; /* (1.8.7: a hit stops him until the armour closes, like every other gathering; it was untouchable from start to end) */ f.fuseG = 0; game.superFlash = { f, name: 'GOLEM FUSION', t: SUPER_CUT, max: SUPER_CUT }; sfx('super'); }, onFrame: fuseFrame,
     poseFn: (f, mf) => mf > FUSE_IN[1] - 4 ? lerpPose(POSES.alOpus, POSES.alBrace, clamp((mf - FUSE_IN[1] + 4) / 5, 0, 1)) : null }; // (arms up as the stones come, then he sets himself as the helmet locks)
   // in the golem armour: Tetsu's commands, each with its own stone-and-core look (the timing and reach of his techniques, not their animation)
   const fused = (base, ex) => { const m = smb(base); if (!m) return null; const mv = { ...m, id, fx: null, trail: null, aura: false, burst: null, ...ex }; delete mv.onFrame; if (ex.onFrame) mv.onFrame = ex.onFrame; else if (m.onFrame && !ex.noBase) mv.onFrame = m.onFrame; return mv; };
@@ -315,7 +315,7 @@ function fuseFrame(f, o, mf) {
   const c = f.fuse; if (!c) return;
   for (let i = c.n; i < ARMOR_PARTS.length && mf >= fusePartAt(i); i++) { c.n = i + 1; const y = GROUND - f.y - ARMOR_PARTS[i][1] * f.ch.scale; // a piece locks on: a clack and a spark where it lands
     sfx(i === ARMOR_PARTS.length - 1 ? 'hitH' : 'block'); parts.push({ type: 'ring', x: f.x, y, r: 5, vr: 3, life: 10, max: 10, col: '255,210,130' }); for (let k = 0; k < 4; k++) parts.push({ type: 'spark', x: f.x + rnd(-14, 14), y, vx: rnd(-3, 3), vy: rnd(-2, 2), life: 9, max: 9, col: '255,220,150' }); }
-  if (mf === FUSE_IN[1]) { f.ch = FUSED_CH; f.fuseT = FUSE_T; f.fuse = null; game.shake = Math.max(game.shake, 10); game.freeze = Math.max(game.freeze, 4); sfx('bounce');
+  if (mf === FUSE_IN[1]) { f.invul = 20; f.ch = FUSED_CH; f.fuseT = FUSE_T; f.fuse = null; game.shake = Math.max(game.shake, 10); game.freeze = Math.max(game.freeze, 4); sfx('bounce');
     popText(f.x, GROUND - 240, L('GOLEM ARMOUR!', 'ゴーレムアーマー！'), '255,215,140');
     { const o = other(f); if (o && !o.ko && o.y < 60 && Math.abs(o.x - f.x) < 170 && !['down', 'knock', 'getup', 'stunned'].includes(o.state) && !(o.invul > 0)) { o.move = null; o.vx = 0; setState(o, 'stunned'); o.stunT = 60; o.stunKind = 'shock'; o.st0 = ++serial; popText(o.x, GROUND - 185, L('STUNNED!', 'スタン！'), '255,215,140'); } } // (the armour slamming on: anyone close is left stunned)
     parts.push({ type: 'ring', x: f.x, y: GROUND - 110, r: 12, vr: 9, life: 20, max: 20, col: '255,200,110' }, { type: 'ering', x: f.x, y: GROUND, r: 10, vr: 9, life: 18, max: 18, col: '255,210,130' });
@@ -782,7 +782,7 @@ STRINGS.alchemist = { // the duet strings (any mix of U and J, three presses, th
 const FUSED_LOOK = {}; for (const k of ['ck0', 'jk0', 'jk1']) FUSED_LOOK[k] = CHARS.alchemist.normalLook[k];
 Object.assign(FUSED_LOOK, { sk0: hStone('Stone Knuckle / Throw', DUET1), sk1: { label: 'Boulder Kick' }, ck1: { label: 'Rock Sweep' } }); // (in the armour the golem is part of him: J, K and ↓ + K are his own — the stone-knuckle, a boulder kick and a low sweep — not orders to a golem that isn't there)
 Object.assign(FUSED_LOOK, { sp0: { label: 'Stone Jab', advHit: 11, push: 2 }, cp0: { label: 'Low Stone Jab' }, sp1: { label: 'Stone Smash' }, cp1: { label: 'Stone Uppercut' }, jp0: { label: 'Air Stone Jab' }, jp1: { label: 'Air Stone Smash' } }); // (his own stone fists)
-const FUSED_CH = { ...CHARS.alchemist, fused: true, lookKey: 'alchemistFused', normalLook: FUSED_LOOK, dmgMul: 1.15 * 1.3, takeMul: 0.7, scale: 1.12, idle: 'alArmorIdle', walk: 2.0, back: 1.7, noDash: false, /* (in the golem armour he can dash and back dash) */ pDmg: 1.1,
+const FUSED_CH = { ...CHARS.alchemist, fused: true, lookKey: 'alchemistFused', normalLook: FUSED_LOOK, dmgMul: 1.15 * 2.2, takeMul: 0.75, /* (1.8.7, owner: hardly punishable; 0.55 taken before, 1.75 dealt) */ /* (1.8.7: 1.3 / 0.7 left him weaker in the armour than out of it) */ scale: 1.12, idle: 'alArmorIdle', walk: 3.4, back: 2.6, noDash: false, /* (in the golem armour he can dash and back dash) */ pDmg: 1.1,
   sp: { fP: 'afBeam', fPH: 'afBoulder', fK: 'afSlide', fKH: 'afShoulder', bP: 'afBoulderRoll', bPH: 'afWall', bK: 'afQuake', bKH: 'afCyclone', dP: 'afPillar' }, sup: 'afCannon', fuseSp: null }; // (Tetsu's commands, his own techniques)
 FUSED_CH.spBF = { ...CHARS.alchemist.spBF }; // (the armour keeps only its own ← → blows)
 Object.assign(CHARS.alchemist.sp, { bP: 'alFan', bPH: 'alElbow' }); Object.assign(CHARS.alchemist.spBF, { hp: 'alPalm', lk: 'alStoneSweep' }); // (1.6.10: ← ← + U Gem Fan, ← ← + I Elbow Drive, ← → + I Transmute Palm, ← → + J Stone Sweep)

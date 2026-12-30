@@ -20,6 +20,7 @@ A change is **ready** only when every applicable item below is measured and pass
 | Supers, power-up and meter cost gating | `node tools/qa/supers-meter.js`-style snippet (`tools/qa/supers-meter.js`, edit the character key) |
 | What the CPU knows (after changing moves or samples) | `tools/qa/cpu-moves.js` → `CPU_MV` in `js/cpu-smart.js` (also `salary:angel` / `salary:devil`), `tools/qa/cpu-routes.js` → `CPU_OK` in `js/cpu-combos.js`; `tools/qa/cpu-air.js` → `CPU_AIR` and `tools/qa/cpu-juggles.js` → `CPU_JUG` in `js/cpu-full.js`; one fighter per process with `window.KS` |
 | Near-duplicate samples | `node tools/qa/run.js <root> tools/qa/sample-overlap.js` |
+| The approved frame numbers of every opener (start, guard, hit, counter, recovery) | `bash tools/qa/final-frames.sh check` (40 s) compares the game with `tools/qa/final-frames.json`; without `check` it writes the table into `js/final-frames.js` and recalibrates (about a minute a round) |
 | Damage columns of the move list | `bash tools/qa/move-damage.sh` |
 | Phone layout rectangles | `node tools/qa/phone-layout.js` |
 

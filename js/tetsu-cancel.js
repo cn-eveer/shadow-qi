@@ -14,7 +14,7 @@ const SC_CANCEL = { shoulder: { min: 1 }, tDrivePalm: { min: 20 } }; // (→ →
     if (mv.scReady && (inp.down || inp.downTap) && f.mf >= 2) {
       const rest = Math.max(SC_CANCEL[mv.id].min, mv.startup + (mv.active || 0) + (mv.recovery || 0) - f.mf);
       f.vx *= 0.35; endMove(f); f.atkCD = 0; f.cancelGuardT = Math.min(SC_CANCEL_GUARD_MAX, rest); f.cancelGuardAt = game.frame; f.armorT = game.frame;
-      f.cancelArmorT = Math.max(SC_CANCEL_ARMOR_MIN, mv.startup + (mv.active || 0) + (typeof ARMOR_TAIL === 'number' ? ARMOR_TAIL : 0) - f.mf); // (the armor the move would still have had runs on, cancel or not)
+      f.cancelArmorT = typeof PWA_ON !== 'undefined' && PWA_ON ? 0 /* (1.8.7: armor only while a blow is out; after a cancel he only guards) */ : Math.max(SC_CANCEL_ARMOR_MIN, mv.startup + (mv.active || 0) + (typeof ARMOR_TAIL === 'number' ? ARMOR_TAIL : 0) - f.mf); // (the armor the move would still have had runs on, cancel or not)
       sfx('block');
       for (let k = 0; k < 8; k++) parts.push({ type: 'spark', x: f.x + f.facing * 30, y: GROUND - 60 - rnd(0, 70), vx: rnd(-3, 3), vy: -rnd(1, 4), life: 16, max: 16, col: '255,205,110' });
       return;

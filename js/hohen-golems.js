@@ -1,7 +1,7 @@
 'use strict';
 /* ================= Hohen: three golem moves (1.7.23, owner approved the table) =================
    → → + J Golem Walk: the golem walks forward slowly (up to 320 px from Hohen) and, if it reaches them, grabs, lifts and slams (130, unguardable;
-     jump it or break it). Hohen is free again after about half a second.
+     jump it or break it). Hohen is free again after 34 frames (14 / 6 / 14).
    → → + I Golem Tackle: it charges shoulder first (about 300 px, knocks down, 70; guardable, -12 for Hohen). On a juggled opponent: the Golem Meteor, as before.
    → → + K Golem Counter: it walks forward with its arms up for 1.5 s; a strike or a shot against it is caught and it swings back (90).
      Lows and throws break its stance.
@@ -9,9 +9,9 @@
    Replaces Stone Lob, Trap Stone and the Comet Lance. Loaded after hohen-armor.js. HW_ON = false: the old three. */
 let HW_ON = true;
 const HW = { // (dmg: before the damage multipliers; on screen: walk 130, tackle 70, counter 90)
-  walk: { speed: 4, max: 320, wait: 20, dmg: 113 },
-  tackle: { speed: 12, max: 300, wait: 18, dmg: 60, blk: -12 },
-  counter: { speed: 2.5, max: 240, wait: 14, dur: 90, dmg: 79, reach: 135 },
+  walk: { speed: 5.5, max: 320, wait: 20, dmg: 113 },
+  tackle: { speed: 14, max: 300, wait: 14, dmg: 60, blk: -7 },
+  counter: { speed: 3.5, max: 240, wait: 14, dur: 90, dmg: 79, reach: 135 },
 };
 const HW_SLAM = 87; // (a bounce counts 1.3 times: 130 on screen as before)
 const HW_HP = 120, HW_START = 58, HW_W = 34, HW_SIZE = 0.75;
@@ -33,7 +33,7 @@ if (HW_ON) { const smb = specialMoveBase; specialMoveBase = function (id) {
   const r = base.apply(this, arguments), m = f && f.move;
   if (!HW_ON || !m || !m.hwKind || f.key !== 'alchemist') return r;
   f.pre = 0; m.flDone = true; m.noFloor = true;
-  const t = m.hwKind === 'tackle' ? [HW.tackle.wait, 25, 18] : [16, 15, 15];
+  const t = m.hwKind === 'tackle' ? [HW.tackle.wait, 25, 18] : [14, 6, 14];
   [m.startup, m.active, m.recovery] = t;
   const d = f.fd; if (d && d.mv === m && !d.live && !d.done) { d.su = m.startup + 1; d.act = m.active; d.rec = m.recovery; }
   return r; }; }

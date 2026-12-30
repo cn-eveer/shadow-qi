@@ -170,7 +170,7 @@ function taAir(mv, key, form) { const e = (form && TAA_F[form] && TAA_F[form][ke
 
 // ---------- his techniques: each one hit (a sequence built like Aldric's), with a pose, a footwork and an effect of its own ----------
 const TAQ = { // (the shots and the parries are listed too, for the move list and the CPU)
-  taPaperCut: { l: 'Paper Cut Dash', h: 'high', su: 14, ac: 10, rc: 11, g: -1, ht: 'hit:kd', a: [10, 100, 60, 150], dm: 67, tr: 280, go: 'dash', goPose: 'taCutW', wind: 'taCutW', pose: 'taCut' },
+  taPaperCut: { l: 'Paper Cut Dash', h: 'mid', su: 14, ac: 10, rc: 11, g: -1, ht: 'hit:kd', a: [10, 100, 60, 150], dm: 67, tr: 280, go: 'dash', goPose: 'taCutW', wind: 'taCutW', pose: 'taCut' },
   taSmash: { l: 'Briefcase Smash', h: 'mid', su: 18, ac: 10, rc: 15, g: -5, ht: 'hit:launch', a: [20, 115, 0, 200], dm: 85, tr: 220, go: 'leap', goPose: 'taSmashW', wind: 'taSmashW', pose: 'taSmash' },
   taSlide: { l: 'Wet Floor Slide', h: 'low', su: 14, ac: 10, rc: 15, g: -6, ht: 'hit:bounce', a: [0, 130, 0, 50], dm: 81, tr: 300, go: 'dash', goPose: 'taSlideW', wind: 'taSlideW', pose: 'taSlide' },
   taRushKick: { l: 'Rush Hour Kick', h: 'mid', su: 16, ac: 10, rc: 15, g: -7, ht: 'hit:kd', a: [20, 85, 20, 130], dm: 85, tr: 300, go: 'leap', goPose: 'taRunW', wind: 'taRunW', pose: 'taFlyKick' },
@@ -691,7 +691,7 @@ function taCallMove(id) { const angel = id === 'taAngelCall', kind = angel ? 'an
     if (f.taModeT === 1) f.taCD = Math.max(f.taCD || 0, TA_MODE.cd); // (the possession is about to end: the cooldown starts now)
     // the call cancels out of a blow's recovery (or right after it hits): the combo goes on
     const id = inp && inp.bb && !inp.sup && !(f.kAwake > 0) ? (inp.btn === 'hp' ? 'taAngelCall' : inp.btn === 'hk' ? 'taDevilCall' : null) : null;
-    if (id && f.state === 'attack' && f.move && f.move.startup < 900 && !f.move.taCall && !f.move.kTackle && !f.move.super && !f.taCallNow && (f.mf > f.move.startup + (f.move.active || 0) || (f.hitConnected && f.mf > f.move.startup))) {
+    if (id && f.state === 'attack' && f.move && f.move.startup < 900 && !f.move.taCall && !f.move.kTackle && !f.move.super && !f.taCallNow && !ptPaid(f) && (f.mf > f.move.startup + (f.move.active || 0) || (f.hitConnected && f.mf > f.move.startup))) {
       f.taCallNow = true; const kd = id === 'taAngelCall' ? 'angel' : 'devil'; f.serial = ++serial; const chg = f.taMode !== kd, q = other(f); taLetGo(f); if (chg) startPossession(f, kd); if (chg && f.y > 0 && q && (q.combo || 0) >= 1 && (q.taCalls || 0) <= TA_CALLS) f.airAttacked = false; /* (in the air he may strike once more) */ arguments[2] = inp = { ...inp, btn: null, bb: false }; } // (1.8.4, owner: no start-up and no recovery in a combo: he changes on the spot and is free on that very frame)
     if (!inp || !inp.bb) f.taCallNow = false; }
   return base.apply(this, arguments); }; }

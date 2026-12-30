@@ -106,8 +106,8 @@ function utMove(f, o, mv) {
   const g = (st, d) => { st.g = d; return st; }; // (what the partner is ready for from this step on: 's' stands and guards, 'c' crouches and guards)
   const barrage = COMBO_SET.miles.find(d => /Sprint Barrage/.test(d.name));
   const L = [
-    ['Pinball', 'ピンボール', '→ → + J slides through them, U comes back knee first (lift), K runs through again (bounce), then a jump with U and ← ← + K.', '→→＋Jで滑り抜け、Uの膝で戻って打ち上げ、Kでもう一度駆け抜けてバウンド、ジャンプしてU、←←＋K。',
-      { ax: 400, bx: 500, steps: [s('→ → + J', 'start', J, ff), u('U', P), u('K', K), jump(), s('U', 'airHit', P), s('← ← + K', 'cancel', K, bb)] }],
+    ['Pinball', 'ピンボール', '← ← + I bounces them with the heel, U comes back knee first (lift), K runs through again (bounce), then a jump with U and ← ← + K.', '←←＋Iのかかとで弾ませ、Uの膝で戻って打ち上げ、Kでもう一度駆け抜けてバウンド、ジャンプしてU、←←＋K。',
+      { ax: 430, bx: 530, steps: [s('← ← + I', 'start', H, bb), u('U', P), u('K', K), jump(), s('U', 'airHit', P), s('← ← + K', 'cancel', K, bb)] }],
     ['Sky Runner', 'スカイランナー', '↓ + I lifts them; jump, J, then → → + K in the air, and again after the bounce.', '↓＋Iで打ち上げ、ジャンプJから空中→→＋K、弾んだところをもう一度空中で。',
       { ax: 400, bx: 470, steps: [s('↓ + I', 'start', H, { down: true }), jump(), s('J', 'airHit', J), s('→ → + K', 'cancel', K, ff), jump(), s('K', 'airHit', K), s('← ← + K', 'cancel', K, bb)] }],
     ['Slingshot', 'スリングショット', '→ → + I cuts through them, I flips back over with the heel (bounce), U lifts them again, then a jump with I and ← ← + K.', '→→＋Iで駆け抜け、Iの宙返りかかとで弾ませ、Uの膝でもう一度打ち上げ、ジャンプしてI、←←＋K。',

@@ -233,7 +233,7 @@ const AL_PARRY_COST = 0, /* (owner, 1.7.14: a parry no longer uses the guard met
   return f.meter >= 100 && !(f.kAwake > 0) ? 'specPower' : null; }; }
 // the power-up (P + K, 1 bar): the Oath of Light. A long, unguarded gathering — a hit cancels it — then 10 s in which a halo of light wards him:
 // his guard meter refills fast and each guarded hit costs him half as much, his moves are 3 frames less punishable on guard, and (as for the others) every blow does 1.25 x damage
-const AL_OATH = { refill: 0.3, cost: 0.5, adv: 3 };
+const AL_OATH = { refill: 0.3, cost: 0.5, adv: 3, take: 0.8 }; // (take, 1.8.7: he loses a fifth less health while the oath lasts)
 { const base = specPowerMove; specPowerMove = function () { const mv = base.apply(this, arguments), pf = mv.poseFn, of = mv.onFrame;
   mv.poseFn = (f, mf) => { if (f.key !== 'paladin') return pf(f, mf); const R = POSES.idleP, C = POSES.alPowerSet, P_ = POSES.alPower; // (he kneels to the planted sword, then sword and shield go up to the sky)
     return mf <= 18 ? lerpPose(f.prevPose || R, C, ease(Math.min(1, mf / 10))) : mf <= 48 ? lerpPose(C, P_, ease(Math.min(1, (mf - 18) / 14))) : lerpPose(P_, R, ease(Math.min(1, (mf - 48) / 18))); };
@@ -248,6 +248,7 @@ const AL_OATH = { refill: 0.3, cost: 0.5, adv: 3 };
     if (f.shieldOut && !projs.some(p => p.owner === f && p.type === 'alshield' && !p.dead)) f.shieldOut = false; // (the thrown shield is back on his arm)
   }
   return base.apply(this, arguments); }; }
+{ const base = applyHit; applyHit = function (a, d, h) { if (d && d.key === 'paladin' && isSpec(d) && d.kAwake > 0 && h && h.dmg) arguments[2] = { ...h, dmg: Math.max(1, Math.round(h.dmg * AL_OATH.take)) }; return base.apply(this, arguments); }; }
 { const base = guardCost; guardCost = function (a, d, h, big) { const r = base.apply(this, arguments); return d && d.key === 'paladin' && isSpec(d) && d.kAwake > 0 ? r * AL_OATH.cost : r; }; }
 { const base = applyHit; applyHit = function (a, d, h) {
   const mv = a && a.key === 'paladin' && isSpec(a) && a.kAwake > 0 && a.state === 'attack' && a.move;
