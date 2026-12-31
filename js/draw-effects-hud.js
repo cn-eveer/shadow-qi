@@ -147,6 +147,7 @@ function drawProjBase(p) {
       }
     }
     ctx.restore();
+  } else if (p.type === 'beam' && p.coreBeam) { drawCoreBeam(p);
   } else if (p.type === 'beam') {
     const b = projBox(p), grow = Math.min(1, p.t / 6), fade = Math.min(1, p.life / 8);
     const cb = p.coreBeam, lv = p.coreLv || 3, yc = GROUND - (cb ? 88 : 125), hh = (cb ? (lv === 2 ? 40 : 98 + Math.sin(p.t * 0.9) * 5) : 110 + Math.sin(p.t * 0.9) * 6) * grow * fade, C = cb ? (lv === 2 ? ['255,95,50', '255,175,120'] : ['255,200,70', '255,245,200']) : ['60,200,255', '140,240,255']; // (Hohen's Core Cannon, out of his belly: Lv2 a thin ember-red beam, Lv3 a thick white-gold one)
@@ -162,6 +163,18 @@ function drawProjBase(p) {
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ox, yc, 60, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
+}
+/* Hohen's cannons in the golem armour (1.8.8): out of the fist he drives forward, at head height; the lower edge stays above a crouch. Lv2 thin and ember red, Lv3 thick and white-gold. */
+function drawCoreBeam(p) {
+  const f = p.owner, d = f.facing, lv2 = p.coreLv === 2, b = projBox(p), J = lkJ(f, f.pose, f.hipUp), s = f.ch.scale || 1, H = J.h1[0] > J.h2[0] ? J.h1 : J.h2, hx = H[0] + 12, hy = H[1], L = Math.abs(d > 0 ? b.x1 - f.x : f.x - b.x0);
+  const grow = Math.min(1, (p.t + 1) / 6), fade = Math.min(1, p.life / 9), w = grow * fade, hh = (lv2 ? 20 : 41) + Math.sin(p.t * 0.9) * (lv2 ? 1.5 : 3), yc = 107 + hh * 1.1 * Math.max(w, 0.2), C = lv2 ? ['255,84,40', '255,150,84', '255,226,190'] : ['255,170,50', '255,214,110', '255,250,226'], len = Math.min(L, hx + 130 * (p.t + 1)), t = p.t;
+  const lane = (k, seed) => { ctx.beginPath(); ctx.moveTo(hx - 6, hy); const N = 14, X = i => hx + (len - hx) * i / N, Y = (i, q) => yc + (hy - yc) * Math.exp(-i * 0.9) + q * hh * k * w * (1 - Math.exp(-(i + 0.35) * 1.5)) * (1 + 0.07 * Math.sin(i * 2.1 - t * 1.3 + seed)); for (let i = 0; i <= N; i++) ctx.lineTo(X(i), Y(i, 1)); ctx.quadraticCurveTo(len + hh * k * 0.9, yc, X(N), Y(N, -1)); for (let i = N; i >= 0; i--) ctx.lineTo(X(i), Y(i, -1)); ctx.closePath(); ctx.fill(); };
+  ctx.save(); ctx.translate(f.x + (f.animDX || 0), GROUND); ctx.scale(d, -1); ctx.lineCap = 'round';
+  ctx.fillStyle = `rgba(${C[0]},.5)`; lane(1.12, 0); ctx.fillStyle = `rgba(${C[0]},1)`; lane(0.94, 1); ctx.fillStyle = `rgba(${C[1]},1)`; lane(0.7, 2); ctx.fillStyle = `rgba(${C[2]},1)`; lane(0.42, 3);
+  for (let i = 0; i < (lv2 ? 5 : 9); i++) { const u = ((t * 0.055 + i * 0.37) % 1), x = hx + (len - hx) * u, y = yc + hh * w * 0.86 * Math.sin(i * 2.4 + 0.7), l = lv2 ? 46 : 74; if (x - l < hx + 26) continue; ctx.strokeStyle = `rgba(${C[2]},${(0.8 * w).toFixed(2)})`; ctx.lineWidth = lv2 ? 1.6 : 2.4; ctx.beginPath(); ctx.moveTo(x - l, y); ctx.lineTo(x, y); ctx.stroke(); } // (streaks of stone dust carried along)
+  const g = ctx.createRadialGradient(hx, hy, 1, hx, hy, lv2 ? 20 : 27); g.addColorStop(0, `rgba(255,255,255,${w.toFixed(2)})`); g.addColorStop(0.45, `rgba(${C[1]},${(0.85 * w).toFixed(2)})`); g.addColorStop(1, `rgba(${C[0]},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy, lv2 ? 20 : 27, 0, 7); ctx.fill();
+  if (t < 9) { const k = (t + 1) / 9, r = (lv2 ? 26 : 38) * (0.5 + k); ctx.strokeStyle = `rgba(${C[1]},${(1 - k).toFixed(2)})`; ctx.lineWidth = 5 * (1 - k) + 1; ctx.beginPath(); ctx.ellipse(hx + 14 * k, hy, r * 0.3, r, 0, 0, 7); ctx.stroke(); } // (the shock ring off the fist)
+  ctx.restore();
 }
 function drawParts() {
   ctx.lineCap = 'round';

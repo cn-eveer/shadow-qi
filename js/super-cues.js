@@ -3,9 +3,9 @@
    One language for everybody, from the end of the flash to the first blow, in the fighter's own colour (js/super-rules.js decides which): a thin streak along the floor = jump over them,
    a hairline at face height = crouch, a pool of light on the floor = get out of it. Fighters whose own look already draws it (SC_OWN) are left alone. Drawing only. */
 const SC_ON = true, SC_OWN = ['ninja', 'brawler', 'staff', 'psychic', 'gunman', 'kappa', 'miles', 'alchemist'];
-const SC_COL = { ninja: '#b4c2ec', gunman: '#ffd27a', paladin: '#ffe9a0', salary: '#fff4ea', kagu: '#ffb347', mirai: '#8ff0ff', tamer: '#dff6ff', kanade: '#ffd0f0', kourai: '#ffd95a' };
+const SC_COL = { ninja: '#b4c2ec', gunman: '#ffd27a', paladin: '#ffe9a0', salary: '#fff4ea', kagu: '#ffb347', mirai: '#8ff0ff', tamer: '#dff6ff', kanade: '#ffd0f0', kourai: '#ffd95a', alchemist: '#ffe2a0' };
 function scCue(f, front) {
-  const m = f.state === 'attack' && f.move, S = m && m.super && m.sr; if (!SC_ON || !S || S.raw || game.superFlash || (SC_OWN.includes(f.key) && !m.lv1)) return;
+  const m = f.state === 'attack' && f.move, S = m && m.super && m.sr; if (!SC_ON || !S || S.raw || game.superFlash || (SC_OWN.includes(f.key) && !m.lv1 && !/^afCannon/.test(m.id))) return;
   const first = (m.kHits && m.kHits.length ? m.kHits[0].su : m.startup) + (f.pre || 0) - f.mf; if (first < -2) return;
   const u = clamp(1 - first / SR_REACT, 0, 1), k = Math.min(1, 0.3 + u), a = first < 0 ? 0.5 + first * 0.2 : 1, col = SC_COL[f.key] || '#ffffff';
   ctx.save(); ctx.fillStyle = col; ctx.strokeStyle = col;

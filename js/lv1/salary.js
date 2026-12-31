@@ -128,7 +128,7 @@ const Bm = (() => {
     if (t >= 46 && t < 52) { const k = ramp(t, 46, 52); for (const d of [-1, 1]) smear([[130 + d * (60 + 40 * k), 3], [130 + d * (100 + 50 * k), 6], [130 + d * (120 + 60 * k), 14 + 6 * k]], 4 * (1 - k), [[1, '#e8c9b8']], 1); }
     if (own && t > 50 && t < 66) sweat(J, t, 3); if (own && t > 74 && t < 94) sweat(J, t, 2);
     a = since(e, 66); { const q = rot(168, 52, tip(66)); crack(a, q[0], q[1], 52, 90, 17); bits(a, q[0], q[1], 14, 29, ['#ffd98a', '#fff4d0', '#c98a4a', INK], { dir: 90, spr: 130, v: 12, long: 2, life: 18 }); } dust(t - 66, 92, 6, 33, { v: 40 }); dust(t - 76, 150, 10, 90, { v: 70, r: 11 }); });
-  return { n: 'Approval Stamp', j: '決裁印', noCase: true, hits: H, end: END, reach: 235, vy: 10.5, K: B.K, go: B.X, foe, bg, fx, B };
+  return { n: 'Approval Stamp', j: '決裁印', noCase: true, hits: H, end: END, reach: 235, lunge: [258, 80], vy: 10.5, K: B.K, go: B.X, foe, bg, fx, B };
 })();
 
 const API = { b: Bm };

@@ -18,3 +18,4 @@ const tfRow = (f, m) => f && f.key === 'salary' && f.taMode && m && TF[f.taMode]
   if (f && f.key === 'salary' && f.taMode && inp && inp.btn && inp.sup && !inp.ff && !inp.bb && !inp.down && f.state === 'jump' && f.y > 24 && !f.airAttacked && f.meter >= 100 && LV1.salary[f.taMode + 'Air']) { const m0 = f.meter; f.airAttacked = true; lv1Go(f, f.taMode + 'Air'); f.meter = Math.max(0, m0 - 100); f.invul = f.move.startup + 1; if (game.superFlash && game.superFlash.f === f) game.superFlash.t = game.superFlash.max = LV1_CUT; f.recBuf = null; arguments[2] = { ...inp, btn: null, sup: false }; }
   return base.apply(this, arguments); }; }
 lv1Ja(); for (const k of ['angel', 'devil', 'angelAir', 'devilAir']) if (LV1.salary[k]) LABEL_JA[LV1.salary[k].n] = LV1.salary[k].j;
+for (const C of Object.values(LV1.salary)) if (C && C.air) OVH_EXEMPT.add(C.n); // (he hovers, but these are no jump attacks: guarded standing or crouching, like every Lv1)

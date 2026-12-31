@@ -207,7 +207,7 @@ function loopAt(e, S) { const J = e.J, hd = J.head;
     if (u <= 0) return { x: over[0] + Math.cos(e.fr * .55) * 7, y: over[1] + Math.sin(e.fr * .55) * 3, rx: 34 * k, ry: 9 * k, spin: e.fr * .55, al: 1 };
     return { x: mix(over[0], S.tx, eo(u)), y: mix(over[1], FACEY, u * u), rx: mix(34, 40, u), ry: mix(9, 2.6, u), spin: e.fr * .55, al: 1, fly: u }; }
   const a = S.a0;
-  if (S.miss) { const u = clamp(a / 24, 0, 1), d = ei(clamp((a - 8) / 16, 0, 1)); return { x: S.tx + 96 * eo(u), y: mix(FACEY, 7, d), rx: mix(40, 30, u), ry: mix(2.6, 5, d), al: clamp((S.last + 18 - S.mf) / 10, 0, 1) }; }
+  if (S.miss) { const u = clamp(a / 12, 0, 1); /* (nobody caught: the loop keeps sweeping at face height, over a crouch, and closes on whoever stands up) */ return { x: S.tx + 26 * u * Math.sin(a * .24), y: FACEY + 4 * u + 2.5 * u * Math.sin(a * .48), rx: 40, ry: 2.6 + 2.4 * u, al: clamp((S.last + 18 - S.mf) / 10, 0, 1) }; }
   if (!S.got) return { x: S.tx, y: FACEY, rx: 40, ry: 2.6, al: 1 };
   if (S.guard) { if (a > 22) return null; return { x: S.tx - 26 - a * 5, y: S.chest + 14 + a * 7 - .26 * a * a, rx: 30, ry: 4 + Math.abs(Math.sin(a * .45)) * 20, al: clamp((22 - a) / 10, 0, 1), free: 1 }; }
   const u = eo(a / 6); let tw = 0; for (const t of S.H) { const b = S.mf - t; if (b >= 0 && b < 5) tw = 1 - b / 5; } const tight = clamp((S.mf - (S.last - 9)) / 6, 0, 1);
@@ -215,18 +215,18 @@ function loopAt(e, S) { const J = e.J, hd = J.head;
 function ropeLine(e, S, L) { const h = S.a0 < 0 ? (e.J.h1[1] > e.J.h2[1] ? e.J.h1 : e.J.h2) : ropeHand(e.J), end = [L.x - L.rx, L.y], mid = [mix(h[0], end[0], .5), mix(h[1], end[1], .5)];
   if (S.a0 < 0) { if (!L.fly) return [h, [mix(h[0], L.x - L.rx * .6, .5), h[1] + 8], [L.x - L.rx * .8, L.y - L.ry * .5]]; return [h, [mix(h[0], end[0], .3), mix(h[1], end[1], .3) - 10], [mix(h[0], end[0], .7), mix(h[1], end[1], .7) - 4], end]; }
   if (L.free) return [h, [mid[0], mid[1] - S.a0 * 3], [mix(mid[0], end[0], .6), Math.max(4, mid[1] - S.a0 * 6)], end];
-  const sag = S.miss ? 26 * clamp(S.a0 / 14, 0, 1) : Math.sin(S.a0 * 1.9) * 4 * (L.tw || 0); return [h, [mid[0], mid[1] - sag], end]; }
+  if (S.miss) return [h, [mix(h[0], end[0], .35), Math.max(mix(h[1], end[1], .7), 112)], end]; const sag = Math.sin(S.a0 * 1.9) * 4 * (L.tw || 0); return [h, [mid[0], mid[1] - sag], end]; }
 /* the rope and the loop's near side go in front; its far side goes behind the body it holds */
 const halfLoop = (L, near) => arc(L.x, L.y, L.rx, L.ry, near ? 180 : 0, near ? 360 : 180, 16);
 function lassoBg(e, S) { const P = PL(); if (S.k <= 0 && S.cue <= 0) return; LT.dim(.52 * S.k);
   if (S.cue > 0) { const x0 = e.J.head[0] + 24; lineCue(x0, Math.max(S.tx + 90, 260), FACEY, S.cue * (S.rem < 12 ? 1 : .75), e.fr); }
   const L = loopAt(e, S); if (S.a0 < 0) { if (L && L.fly > .5) { rope(ropeLine(e, S, L)); rope(halfLoop(L, 0)); rope(halfLoop(L, 1)); } return; } faded(S, () => { if (L) alpha(L.al, () => rope(halfLoop(L, 0))); }); }
 function lassoFx(e, S) { const P = PL(), J = e.J, mz = mzOf(J), L = loopAt(e, S), { H, mf, N, tx } = S; let lit = 0;
-  faded(S, () => {     const gy = S.got ? S.chest - 6 : S.miss ? 10 : 110, far = S.miss ? tx + 96 : tx + 230; if (S.a0 >= 0) {
+  faded(S, () => {     const gy = S.got ? S.chest - 6 : S.miss ? 142 : 110, far = tx + 230; if (S.a0 >= 0) {
     if (S.guard && S.a0 < 12) sparks(S.cx, S.chest + 8, S.a0, 26, 3, 1);
     for (let i = 0; i < N; i++) { const a = mf - H[i]; if (a < 0 || a > 40) continue; const last = i === N - 1; if (a < 3) lit = 1;
       if (i === 0) { if (!S.guard) hitFx(S, S.cx, S.chest, a, 14, 4); continue; }
-      const y = S.got ? gy + [0, -14, 8][i % 3] : S.miss ? [8, 16, 5][i % 3] : [112, 98, 122][i % 3];
+      const y = S.got ? gy + [0, -14, 8][i % 3] : S.miss ? [138, 146, 142][i % 3] : [112, 98, 122][i % 3];
       if (last) { if (a < 14) tracer(e, mz[0], mz[1], S.got ? S.cx : S.miss ? far : tx + 260, gy, 2.8, clamp((a - 4) / 10, 0, 1)); muz(S, mz, Math.atan2(gy - mz[1], Math.max(60, tx - mz[0])) * .5, a * .65, 1.4, i); hitFx(S, S.cx, gy, a, 28, 5); smoke(mz[0] + 6, mz[1], a - 8, 2); }
       else { if (a < 9) tracer(e, mz[0], mz[1], S.got ? S.cx : far, y, 1.4, clamp((a - 2) / 7, 0, 1)); muz(S, mz, Math.atan2(y - mz[1], Math.max(40, tx - mz[0])), a, 1, i * 3); hitFx(S, S.cx, y, a, 12, i * 7); }
       rain(e, mz[0] - 40, mz[1] + 2, a, i * 5 + 1); } }

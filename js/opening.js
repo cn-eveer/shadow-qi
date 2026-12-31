@@ -88,7 +88,7 @@ function opRenderMatch(i, k) { // the live game, filmed: zoomed in on the fight,
   if (game.superFlash) drawSuperFX(false);
   for (const f of fighters) if (!f.hidden && !f.shadow) drawShadow(f.x, f.y, f.ch.scale);
   const behind = t => t === 'clone' || t === 'decoy' || t === 'guardShadow';
-  drawProjs(projs.filter(p => behind(p.type)));
+  drawProjs(projs.filter(p => behind(p.type) || p.coreBeam));
   for (const f of fighters) if (f.golem && typeof drawGolemBack === 'function') drawGolemBack(f);
   if (typeof knBack === 'function') for (const f of fighters) knBack(f); // (Kanade's band-mates and stage, behind everyone)
   for (const f of fighters) if (f.spirit) { if (f.alt) drawInAltHue(() => drawSpirit(f)); else drawSpirit(f); } // Kuro's spirit animals, behind everyone (the second fighter's in another hue)
@@ -96,7 +96,7 @@ function opRenderMatch(i, k) { // the live game, filmed: zoomed in on the fight,
   for (const f of fighters) if (f.golem) drawGolemFront(f); // (Magnum Opus: the stones flying onto them, and the shell of rock)
   if (typeof knFront === 'function') for (const f of fighters) knFront(f); // (Kanade's sounds, and whoever he put to sleep)
   drawFlood(); // (the Great Flood's water shows in the reel too)
-  drawProjs(projs.filter(p => !behind(p.type)));
+  drawProjs(projs.filter(p => !behind(p.type) && !p.coreBeam));
   drawParts();
   ctx.restore();
   untweenFighters(held); // (back to where the game has them)
@@ -608,7 +608,7 @@ function renderCore() {
   const clipW = wallInView(); if (clipW) { ctx.save(); ctx.beginPath(); ctx.rect(WALL_L - WALL_EDGE, -2000, WALL_R - WALL_L + 2 * WALL_EDGE, 5000); ctx.clip(); wallFills = []; for (const f of fighters) f.x += wallSlide(f); } // (1.8.8, owner: nothing goes over the wall: fighters, attacks and light end where the stone begins)
   try {
   for (const f of fighters) if (!f.hidden && !f.shadow) drawShadow(f.x, f.y, f.ch.scale);
-  drawProjs(projs.filter(p => behind(p.type)));
+  drawProjs(projs.filter(p => behind(p.type) || p.coreBeam));
   for (const f of fighters) if (f.golem && typeof drawGolemBack === 'function') drawGolemBack(f);
   if (typeof knBack === 'function') for (const f of fighters) knBack(f); // (Kanade's band-mates and stage, behind everyone)
   for (const f of fighters) if (f.spirit) { if (f.alt) drawInAltHue(() => drawSpirit(f)); else drawSpirit(f); } // Kuro's spirit animals, behind everyone (the second fighter's in another hue)
@@ -618,7 +618,7 @@ function renderCore() {
   if (typeof knFront === 'function') for (const f of fighters) knFront(f); // (Kanade's sounds, and whoever he put to sleep)
   } catch (e) { wallFills = null; throw e; } finally { untweenFighters(held); }
   drawFlood(); // the Great Flood's water, over their feet
-  drawProjs(projs.filter(p => !behind(p.type)));
+  drawProjs(projs.filter(p => !behind(p.type) && !p.coreBeam));
   for (const f of fighters) { const mv = f.move; if (f.state === 'attack' && mv && mv.giantFist && mv.gfSweep && typeof drawGiantFistTop === 'function') drawGiantFistTop(f); } // (1.7.19: Spirit Fist from up close: the fist on top of both bodies)
   drawParts();
   if (clipW) { ctx.restore(); wallDim(); }

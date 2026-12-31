@@ -92,7 +92,7 @@ const strand = (a, b, w, sag) => { const P = []; for (let i = 0; i <= 10; i++) {
     if (hit && t > 47 && t < 76) { const k = 1 - ramp(t, 70, 76), al = k; for (let i = 0; i < 3; i++) { const p = [f[0] - 2, f[1] + (i - 1) * 13], q = [b[0] + (i - 1) * 3, b[1] + 84 + i * 15], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (t < 70) strand(p, q, clamp(6.5 - d * .03, 2.4, 6), clamp(d * .14, 3, 16)); else fade(al, () => { strand(p, [mix(p[0], q[0], .34 * k), mix(p[1], q[1], .34 * k) - (t - 69) * 4], 3.4 * k + .6, 0); strand([mix(p[0], q[0], 1 - .3 * k), mix(p[1], q[1], 1 - .3 * k)], q, 3.4 * k + .6, 0); }); } }
     { const s = since(e, 66); drops(s, 176, 110, 26, 91, { dir: 92, spr: 110, v: 14, life: 24 }); bits(s, 176, 90, 14, 41, { dir: 90, spr: 100, v: 13 }); }
     if (t > 78 && t < 98) bits(t - 80, f[0], f[1], 16, 9, { dir: 90, spr: 120, v: 4, g: -.05, life: 16 }); });
-  LV1.salary.devil = { n: 'Fine Print', j: '小さな文字の契約', noCase: true, hits: H, end: END, reach: 235, vy: 12, K: B.K, go: B.X, foe, bg, fx, B }; }
+  LV1.salary.devil = { n: 'Fine Print', j: '小さな文字の契約', noCase: true, hits: H, end: END, reach: 235, lunge: [258, 80], vy: 12, K: B.K, go: B.X, foe, bg, fx, B }; }
 
 /* ================= in the air: SIGN HERE. A barbed pen as long as he is ================= */
 { const H = [18, 32, 46, 66], END = 104, HOV = 34, up = e => e.mv && e.mv.lv1 ? e.y : e.t > 66 ? HOV : e.y;
