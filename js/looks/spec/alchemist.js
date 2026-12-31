@@ -116,7 +116,7 @@ function sprite(f, front, P, h) { if (front && !P.front && !(P.gate > 0) && !(P.
   const t = ctx.getTransform(), q = Math.ceil(clamp(Math.hypot(t.a, t.b), 0.5, 2) * 4) / 4;
   let key = FX + (f.alt ? 'b,' : ',') + q + ',' + Math.round(h * 6) + ',' + Math.floor(game.frame / 8) + ',' + (P.front || '') + (P.gold ? 'g' : '') + (P.goldFar ? 'G' : '') + (P.open ? 'o' : '');
   for (const v of [P.lean * 30, P.sq * 30, P.drop / 2, P.near[0] / 3, P.near[1] / 3, P.far[0] / 3, P.far[1] / 3, P.nearFoot[0] / 3, P.nearFoot[1] / 3, P.farFoot[0] / 3, P.farFoot[1] / 3, (P.prow || 0) * 6, (P.gate || 0) * 6, (P.eye || 0) * 6, (P.gaunt || 0) * 6]) key += ',' + Math.round(v);
-  if (L.key !== key && (!L.cv || Math.abs(game.frame - L.at) > 1)) { if (!L.cv) L.cv = document.createElement('canvas'); const w = Math.ceil(BW * q), hh = Math.ceil(BH * q); if (L.cv.width !== w || L.cv.height !== hh) { L.cv.width = w; L.cv.height = hh; }
+  if (L.key !== key && (!L.cv || Math.abs(game.frame - L.at) > (game.lite || game.liteM ? 2 : 1))) { if (!L.cv) L.cv = document.createElement('canvas'); const w = Math.ceil(BW * q), hh = Math.ceil(BH * q); if (L.cv.width !== w || L.cv.height !== hh) { L.cv.width = w; L.cv.height = hh; }
     const c = L.cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, hh); c.setTransform(q, 0, 0, q, BX * q, BY * q); c.lineCap = 'round'; c.lineJoin = 'round'; OFF = c; try { golem(P, h, game.frame, front); } finally { OFF = null; } L.key = key; L.at = game.frame; L.q = q; }
   ctx.drawImage(L.cv, -BX, -BY, L.cv.width / L.q, L.cv.height / L.q); }
 

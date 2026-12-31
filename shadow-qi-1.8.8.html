@@ -10492,7 +10492,7 @@ function tick() {
 function fightTick() {
   for (const f of fighters) { // how many steps an attacking fighter's pose has stayed exactly the same (hit-stop not counted): drawing keeps a held pose alive, see tweenFighters
     if (!(game.freeze > 0) && f.tw && f.tw[2] && f.pose) { let d = 0; for (const k of PK) d = Math.max(d, Math.abs(f.pose[k] - f.tw[2][k])); f.stillN = f.state === 'attack' && d < 0.3 ? (f.stillN || 0) + 1 : 0; }
-    f.tw = [f.x, f.y, f.pose, f.hipUp || 0]; } // (where everyone was before this step: drawing blends from here)
+    f.tw0 = f.tw; f.tw = [f.x, f.y, f.pose, f.hipUp || 0]; } game.slowA = 0; // (where everyone was before this step: drawing blends from here)
   if (!game.superFlash) { FX_OWNER = game.flood ? game.flood.owner : null; floodTick(); FX_OWNER = null; } // (the flood runs on every frame of the fight, hit-stop included; its bubbles and splashes are its kappa's colour)
   if (!game.superFlash) for (const f of fighters) { loopGuardTick(f); liftCapTick(f); }
   updateParts();
@@ -10502,7 +10502,7 @@ function fightTick() {
     else { if (globalT % 2 === 0) auraParticle(game.superFlash.f); return; }
   }
   if (game.freeze > 0) { game.freeze--; return; }
-  if (game.slow > 0) { game.slow--; if (game.slow % 2 === 0) return; }
+  if (game.slow > 0) { game.slow--; if (game.slow % 2 === 0) { game.slowA = 2; for (const f of fighters) if (f.tw0) f.tw = f.tw0; return; } game.slowA = 1; } // (the K.O. slow motion: a step every second frame; slowA tells the drawing which half of it to show, so it glides instead of stuttering, 1.8.8)
   step();
   pressed.clear();
 }
@@ -14542,6 +14542,7 @@ function showSplash() { // the first screen: a click or key starts the opening m
 // Between two game steps (60 a second) the fighters are drawn part of the way from where they were to where they are, body pose included,
 // so motion is smooth on 90–144 Hz screens and when a frame comes late. (Drawing only: the game itself never sees these positions.)
 function tweenFighters(A) {
+  if (game.slowA) A = Math.min(0.999, (game.slowA - 1 + A) / 2); // (slow motion: half a step per picture)
   const held = fighters.map(f => [f.x, f.y, f.pose, f.hipUp]);
   for (const f of fighters) if (f.tw && A > 0 && A < 1 && Math.abs(f.x - f.tw[0]) < 90 && Math.abs(f.y - f.tw[1]) < 90) { // (a jump cut — a reset, a teleport — isn't smoothed)
     f.x = lerp(f.tw[0], f.x, A); f.y = lerp(f.tw[1], f.y, A); f.hipUp = lerp(f.tw[3], f.hipUp, A); if (f.tw[2] && f.pose && f.tw[2] !== f.pose) f.pose = lerpPose(f.tw[2], f.pose, A); }
@@ -14611,6 +14612,16 @@ function render() {
   }
   renderCore();
 }
+/* online and on slow devices the bars, names and counters are painted into a picture of their own every third frame and laid down from there: about 110 small drawings less per picture (1.8.8). Not in training, where the numbers must be of this very frame. */
+let HUDP = null;
+function hudNow() {
+  if (!(game.lite || game.liteM) || game.training || game.demo || TUTON) { if (HUDP) HUDP.at = -9; drawHUD(); return; }
+  if (!HUDP) { const c = document.createElement('canvas'); HUDP = { c, g: c.getContext('2d'), at: -9 }; }
+  const w = Math.ceil(W * DPR), h = Math.ceil(HUD_H * DPR), low = !!(game.combo || game.routeName), P = HUDP; if (P.c.width !== w || P.c.height !== h) { P.c.width = w; P.c.height = h; P.at = -9; }
+  if (globalT - P.at >= 3 || globalT < P.at || P.low !== low || P.r !== game.round) { const k = ctx; P.at = globalT; P.low = low; P.r = game.round; P.g.setTransform(1, 0, 0, 1, 0, 0); P.g.clearRect(0, 0, w, h); P.g.setTransform(DPR, 0, 0, DPR, 0, 0); ctx = P.g; try { drawHUD(); } finally { ctx = k; } }
+  const y = Math.min(h, Math.ceil((low ? HUD_H : HUD_TOP) * DPR)); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(P.c, 0, 0, w, y, 0, 0, w, y); ctx.imageSmoothingEnabled = true;
+}
+const HUD_TOP = 126, HUD_H = 236;
 function renderCore() {
   baseT();
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
@@ -14619,12 +14630,12 @@ function renderCore() {
   const sh = game.shake, sx = sh ? vrnd(-sh, sh) : 0, sy = sh ? vrnd(-sh, sh) * 0.6 : 0;
   ctx.save(); ctx.translate(sx, sy);
   if (!MENU_MODE() && fighters.length >= 2) { let c = battleCam(); if (typeof DRAMA !== 'undefined') c = DRAMA.camera(c); VIEW = c; ctx.translate(W / 2, H / 2); ctx.scale(c.z, c.z); ctx.translate(-c.mx, -c.my); } // (the battle camera: close in on the two of them, like a modern fighting game)
-  ctx.imageSmoothingQuality = 'low'; ctx.drawImage(bg, 0, 0, W, H); ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
+  ctx.imageSmoothingQuality = 'low'; if (!(typeof DRAMA !== 'undefined' && !game.superFlash && DRAMA.covers())) ctx.drawImage(bg, 0, 0, W, H); /* (nothing is painted that a Lv3 world covers completely) */ ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
   if (!MENU_MODE() && fighters.length >= 2) drawWalls(); // (past either end of the stage the camera shows a stone wall, so it is plain where the stage stops)
   if (MENU_MODE() || !fighters.length) { drawPreview(); ctx.restore(); return; }
   if (game.superFlash) drawSuperFX(false);
   if (typeof DRAMA !== 'undefined') DRAMA.back(); // (a Lv3 brings its own world: js/looks/spec/drama.js)
-  { ctx.save(); baseT(); drawHUD(); ctx.restore(); } // (the bars are drawn behind the fighters: one who jumps up passes in front of them)
+  { ctx.save(); baseT(); hudNow(); ctx.restore(); } // (the bars are drawn behind the fighters: one who jumps up passes in front of them)
   const held = tweenFighters(RENDER_ALPHA); // (drawn in between the last two game steps: smooth on any screen)
   const behind = t => t === 'clone' || t === 'decoy' || t === 'guardShadow';
   const clipW = wallInView(); if (clipW) { ctx.save(); ctx.beginPath(); ctx.rect(WALL_L - WALL_EDGE, -2000, WALL_R - WALL_L + 2 * WALL_EDGE, 5000); ctx.clip(); wallFills = []; for (const f of fighters) f.x += wallSlide(f); } // (1.8.8, owner: nothing goes over the wall: fighters, attacks and light end where the stone begins)
@@ -32548,12 +32559,12 @@ class OpDemoCtrl {
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
-  { v: '1.8.8', date: '2026-12-31', head: 'ダウンを取ったら攻めどき！',
+  { v: '1.8.8', date: '2026-12-31', head: 'Lv3は、最初の一撃にすべてを懸けろ！',
     cards: [
-      ['起き上がりは無敵に頼れない', '立った直後から攻撃が当たる。ガードの用意を。'],
-      ['転がりにすき', '転がり終わりはガードもできない。先読みで反撃。'],
       ['Lv3は最初の一撃で決まる', '当たれば時間が止まり、自分の世界が開く。防がれたら大ピンチ。'],
-      ['動きを作り直した', '構え、歩き、攻撃まで、その人らしい本格的な動きに。'],
+      ['動きも技も作り直した', '15人全員、その人らしい本格的な動きと技の見た目に。'],
+      ['ダウンを取ったら攻めどき', '起き上がりの無敵が短くなり、転がりにもすきができた。'],
+      ['オンラインが軽くなった', 'K.O.の場面もなめらかに。'],
     ],
     notes: [
       { g: 'こう戦おう', items: ['ダウンを取ったら：起き上がりに攻撃を重ねる。転がったら終わりを狙う。', 'ダウンしたら：まずガード。立った直後の投げは少しだけ当たらない。', '後ろ転がりは安全寄り。前転がりは相手をすり抜けるが、すきが長い。', 'CPUも起き上がりと転がり終わりを狙ってくる。', 'しゃがんだままでは前へ進めなくなった。'] },
@@ -32579,15 +32590,15 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
         ['tamer', '新', 'はしゃぐ野生の少年。3匹は本物の動物のように歩き、跳び、舞う。'],
         ['kanade', '新', '形になった音と、牙をむく楽器。'],
       ] },
-      { g: 'オンライン', items: ['続けて遊んだ人と初めての人とで、まれに試合の内容がずれていたのを直した（ライラの「天突きの拳」など）。'] },
-      { g: '超必殺技のよけ方をそろえた', who: [
+      { g: '軽さとオンライン', items: ['K.O.のスローモーションがカクカクしていたのを直した。', 'オンラインと動きの重い端末で、Lv3の舞台やゲージの描き方を軽くした。見た目はほとんど同じ。', '続けて遊んだ人と初めての人とで、まれに試合の内容がずれていたのを直した（ライラの「天突きの拳」など）。'] },
+      { g: '超必殺技のよけ方をそろえた', shut: true, who: [
         ['alchemist', '弱', 'アーマー中の2つの大砲は、拳から頭の高さに飛ぶ。しゃがむか、跳び越えればよけられる（前はガードだけ）。'],
         ['salary', '調整', '憑依中の空中Lv1攻撃は、しゃがみガードでも防げる。'],
         ['kourai', '調整', '空中Lv2の竜は頭の高さだけを通る。'],
         ['gunman', '調整', '空中Lv3の縄は、よけられても頭の高さで回りつづける。'],
         ['mirai', '調整', '遠めのLv1攻撃は、踏み込んで武器がきちんと届く（田中も同じ）。'],
       ] },
-      { g: '壁ぎわで当たるようになった技', who: [
+      { g: '壁ぎわで当たるようになった技', shut: true, who: [
         ['ninja', '調整', '超必殺技Lv2が最後まで当たる。「犬の十字牙」で、遠くから出すと背中を向けていたのを直した。'],
         ['miles', '調整', '超必殺技Lv2・Lv3が最後まで当たる。'],
         ['psychic', '調整', '超必殺技Lv3の水晶が全部当たる。'],
@@ -45180,7 +45191,7 @@ let EC = null; const echo = (f, h, col, al) => { if (al <= .03 || !h) return; co
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 4; i++) { const y = H - 40 - 30 - i * 33 - (i % 2) * 9; g.fillRect(h.d > 0 ? 0 : W / 2 - 4, y, W / 2 + 4, 2 + (i % 2) * 2); } g.globalCompositeOperation = 'source-over';
   ctx.save(); ctx.scale(f.facing, -1); ctx.translate(-(f.x + (f.animDX || 0)), -GROUND); ctx.globalAlpha *= al; ctx.drawImage(EC, h.x - W / 2, GROUND - h.y - (H - 40)); ctx.restore(); };
 const echoes = (e, al = 1) => { const f = e.f, T = f.mlkH || []; if (T.length < 3) return; const now = T[T.length - 1]; let last = now, n = 0;
-  for (let i = T.length - 3; i >= 0 && n < 2; i -= 2) { const h = T[i]; if (e.fr - h.fr > 12) break; if (Math.abs(h.x - last.x) + Math.abs(h.y - last.y) < 46) continue; echo(f, h, n ? P.halo : P.mid, al * (n ? .26 : .45)); last = h; n++; } };
+  for (let i = T.length - 3, most = game.lite || game.liteM ? 1 : 2; i >= 0 && n < most; i -= 2) { const h = T[i]; if (e.fr - h.fr > 12) break; if (Math.abs(h.x - last.x) + Math.abs(h.y - last.y) < 46) continue; echo(f, h, n ? P.halo : P.mid, al * (n ? .26 : .45)); last = h; n++; } };
 const off = e => LOOK.miles.back ? LOOK.miles.back(e.f) : 0; /* how far back he is drawn (js/looks/show/miles.js) */
 const lx = (f, wx) => (wx - f.x - (f.animDX || 0)) * f.facing;
 const SUP = /^mlLv[23]/;
@@ -47218,7 +47229,7 @@ function sprite(f, front, P, h) { if (front && !P.front && !(P.gate > 0) && !(P.
   const t = ctx.getTransform(), q = Math.ceil(clamp(Math.hypot(t.a, t.b), 0.5, 2) * 4) / 4;
   let key = FX + (f.alt ? 'b,' : ',') + q + ',' + Math.round(h * 6) + ',' + Math.floor(game.frame / 8) + ',' + (P.front || '') + (P.gold ? 'g' : '') + (P.goldFar ? 'G' : '') + (P.open ? 'o' : '');
   for (const v of [P.lean * 30, P.sq * 30, P.drop / 2, P.near[0] / 3, P.near[1] / 3, P.far[0] / 3, P.far[1] / 3, P.nearFoot[0] / 3, P.nearFoot[1] / 3, P.farFoot[0] / 3, P.farFoot[1] / 3, (P.prow || 0) * 6, (P.gate || 0) * 6, (P.eye || 0) * 6, (P.gaunt || 0) * 6]) key += ',' + Math.round(v);
-  if (L.key !== key && (!L.cv || Math.abs(game.frame - L.at) > 1)) { if (!L.cv) L.cv = document.createElement('canvas'); const w = Math.ceil(BW * q), hh = Math.ceil(BH * q); if (L.cv.width !== w || L.cv.height !== hh) { L.cv.width = w; L.cv.height = hh; }
+  if (L.key !== key && (!L.cv || Math.abs(game.frame - L.at) > (game.lite || game.liteM ? 2 : 1))) { if (!L.cv) L.cv = document.createElement('canvas'); const w = Math.ceil(BW * q), hh = Math.ceil(BH * q); if (L.cv.width !== w || L.cv.height !== hh) { L.cv.width = w; L.cv.height = hh; }
     const c = L.cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, hh); c.setTransform(q, 0, 0, q, BX * q, BY * q); c.lineCap = 'round'; c.lineJoin = 'round'; OFF = c; try { golem(P, h, game.frame, front); } finally { OFF = null; } L.key = key; L.at = game.frame; L.q = q; }
   ctx.drawImage(L.cv, -BX, -BY, L.cv.width / L.q, L.cv.height / L.q); }
 
@@ -53088,18 +53099,29 @@ const firstOf = m => m.kHits && m.kHits.length ? m.kHits[0].su - 1 : m.startup;
 const V = new WeakMap(); let cam = null;
 const state = f => { const m = f.state === 'attack' && f.move, live = LV3(m); let v = V.get(f); if (live && (!v || v.m !== m)) V.set(f, v = { m, k: 0, n: 0, g: game.frame, c: -1 }); if (!v) return null;
   const c = globalT; if (v.c !== c) { const step = v.c < 0 ? 1 : Math.min(4, Math.max(1, c - v.c)); v.c = c; v.n += step; const sf = game.superFlash && game.superFlash.f === f, m2 = v.m, a = m2.drA == null ? -1 : c - m2.drA, past = (!live && a < 0) || (a > DR_STOP + 16) || (m2.drA == null && f.mf > lastOf(m2) + 8);
-    const want = past ? 0 : 1; v.k += (want > v.k ? 1 / 12 : -1 / 26) * step; v.k = clamp01(v.k); if (!live && v.k <= 0) { V.delete(f); return null; } v.live = live; v.h = m2.l3A == null ? -1 : c - m2.l3A; v.flash = sf ? clamp01(1 - (game.superFlash.t - 1) / Math.max(1, (game.superFlash.max || 45) - 1)) : -1; v.a = a; }
+    const want = past ? 0 : 1; v.k += (want > v.k ? 1 / 12 : want < v.k ? -1 / 26 : 0) * step; v.k = clamp01(v.k); if (!live && v.k <= 0) { V.delete(f); return null; } v.live = live; v.h = m2.l3A == null ? -1 : c - m2.l3A; v.flash = sf ? clamp01(1 - (game.superFlash.t - 1) / Math.max(1, (game.superFlash.max || 45) - 1)) : -1; v.a = a; }
   return v; };
 const env = (f, v) => { const m = v.m, o = other(f), L = lastOf(m), F0 = firstOf(m), t = v.live ? f.mf : L + 40; return { f, o, d: f.facing, fx: f.x, fy: f.y, ox: o.x, oy: o.y, t, T: L, u: v.flash >= 0 ? 0 : clamp01((t - F0) / Math.max(1, L - F0)), k: ss(v.k), b: v.live && v.a < 0 && v.flash < 0 ? ss((t - (L - DR_BREATH)) / (DR_BREATH - 3)) * (t <= L + 2 ? 1 : 0) : 0, a: v.a, hit: v.a >= 0, flash: v.flash, n: v.n, x: m.drX, y: m.drY, s: v.h, hx: m.l3X, hy: m.l3Y, id: idOf(m), air: /Air$/.test(m.id), open: !L3_ON || !l3Is(m) && m.id !== 'l3fail' ? 1 : v.h < 0 ? 0 : Math.min(1, v.h / 13 * (0.55 + 0.45 * v.h / 13)) }; };
 const pic = id => { if (PIC[id]) return PIC[id]; const D = T[id]; if (!D || !D.paint) return null; const c = document.createElement('canvas'); c.width = Math.round((W1 - W0) * RES); c.height = Math.round((Y1 - Y0) * RES); const g = c.getContext('2d'), q = ctx; g.setTransform(RES, 0, 0, -RES, -W0 * RES, Y1 * RES); g.lineCap = g.lineJoin = 'round'; ctx = g; try { D.paint(g); } finally { ctx = q; } return PIC[id] = c; };
 /* hard rays from the point of contact: one path, two tones */
 const rays = (x, y, a, col, seed = 3) => { const n = 18, w = clamp01(1 - a / 16); if (w <= 0) return; for (let j = 0; j < 2; j++) { ctx.fillStyle = j ? `rgba(255,255,255,${(0.75 * w).toFixed(3)})` : `rgba(${col},${(0.9 * w).toFixed(3)})`; ctx.beginPath(); for (let i = 0; i < n; i++) { const r = LK.rnd(seed * 31 + i * 7 + j * 101), an = (i + r * 0.8) / n * 6.2832, wd = (j ? 0.012 : 0.034) * (0.5 + r) * (0.5 + w), r0 = 74 + a * 9 + 50 * LK.rnd(seed + i * 13 + j * 57), r1 = 620; ctx.moveTo(x + Math.cos(an) * r0, y + Math.sin(an) * r0); ctx.lineTo(x + Math.cos(an - wd) * r1, y + Math.sin(an - wd) * r1); ctx.lineTo(x + Math.cos(an + wd) * r1, y + Math.sin(an + wd) * r1); ctx.closePath(); } ctx.fill(); } };
+const darkOf = (q, P, lit) => { const f1 = q.s >= 0 ? 1 - ss((q.s - 20) / 22) : 0; return q.open <= 0 ? 0.78 : P ? clamp01(0.3 + 0.38 * q.b - 0.3 * Math.max(lit, f1 * 0.7)) : clamp01(0.66 + 0.2 * q.b - 0.42 * lit); };
+/* online and on slow devices the finished world (painting + dark + its moving parts) is put together in ONE picture, renewed every third frame, and laid down once: four full layers less per picture (1.8.8) */
+let BK = null; const lite = () => !!(game.lite || game.liteM), whole = q => q.open >= 1 && q.k >= 0.999;
+function baked(q, v, D, P, lit) { if (!lite() || !whole(q)) return null; if (!BK) { const c = document.createElement('canvas'); c.width = P.width; c.height = P.height; BK = { c, g: c.getContext('2d'), v: null, at: -9, dark: -1 }; }
+  const dark = darkOf(q, P, lit); if (BK.v === v && globalT - BK.at < 3 && globalT >= BK.at && Math.abs(dark - BK.dark) < 0.05) return BK.c;
+  const g = BK.g, k = ctx; BK.v = v; BK.at = globalT; BK.dark = dark; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.drawImage(P, 0, 0); if (dark > 0.01) { g.fillStyle = `rgba(5,3,12,${dark.toFixed(3)})`; g.fillRect(0, 0, BK.c.width, BK.c.height); }
+  if (D.live) { g.save(); g.setTransform(RES, 0, 0, -RES, -W0 * RES, Y1 * RES); g.lineCap = g.lineJoin = 'round'; ctx = g; try { D.live(q); } finally { ctx = k; g.restore(); } } return BK.c; }
+/* does a world hide the whole stage right now? */
+function covers() { if (!ON || MENU_MODE() || game.shake > 20) return false; for (const f of fighters) { const v = state(f); if (v && v.k > 0) { const q = env(f, v); if (whole(q) && pic(idOf(v.m))) return true; } } return false; }
 function back() { if (!ON || MENU_MODE()) return; if (game.phase === 'intro') for (const id in T) if (!PIC[id] && T[id].paint && fighters.some(f => f.key === T[id].key)) { pic(id); break; } /* (painted before the round, one per picture) */ for (const f of fighters) { const v = state(f); if (!v || v.k <= 0) continue; const q = env(f, v), id = idOf(v.m), D = T[id] || {}, col = D.col || f.ch.auraCol, P = q.open > 0 ? pic(id) : null, lit = q.hit && q.a < 40 ? 1 - ss((q.a - DR_STOP) / 26) : 0;
     ctx.save(); ctx.beginPath(); ctx.rect(WALL_L - WALL_EDGE, -400, WALL_R - WALL_L + 2 * WALL_EDGE, 1400); ctx.clip();
     if (q.open > 0 && q.open < 1) { ctx.fillStyle = `rgba(5,3,12,${(.78 * q.k).toFixed(3)})`; ctx.fillRect(W0, -400, W1 - W0, 1400); ctx.beginPath(); ctx.arc(q.hx, GROUND - q.hy, 40 + 1250 * q.open, 0, 7); ctx.clip(); }
+    const CB = P && baked(q, v, D, P, lit); if (CB) { ctx.imageSmoothingQuality = 'low'; ctx.drawImage(CB, W0, GROUND - Y1, W1 - W0, Y1 - Y0); ctx.imageSmoothingQuality = 'high'; ctx.translate(0, GROUND); ctx.scale(1, -1); ctx.lineCap = ctx.lineJoin = 'round'; }
+    else {
     if (P) { ctx.globalAlpha = q.k; ctx.imageSmoothingQuality = 'low'; ctx.drawImage(P, W0, GROUND - Y1, W1 - W0, Y1 - Y0); ctx.imageSmoothingQuality = 'high'; } ctx.globalAlpha = 1;
-    const f1 = q.s >= 0 ? 1 - ss((q.s - 20) / 22) : 0, dark = q.open <= 0 ? 0.78 : P ? clamp01(0.3 + 0.38 * q.b - 0.3 * Math.max(lit, f1 * 0.7)) : clamp01(0.66 + 0.2 * q.b - 0.42 * lit); if (dark > 0.01) { ctx.fillStyle = `rgba(5,3,12,${(dark * q.k).toFixed(3)})`; ctx.fillRect(W0, -400, W1 - W0, 1400); }
-    ctx.translate(0, GROUND); ctx.scale(1, -1); ctx.lineCap = ctx.lineJoin = 'round'; ctx.globalAlpha = q.k; if (D.live && q.open > 0) { ctx.save(); try { D.live(q); } finally { ctx.restore(); } }
+    const dark = darkOf(q, P, lit); if (dark > 0.01) { ctx.fillStyle = `rgba(5,3,12,${(dark * q.k).toFixed(3)})`; ctx.fillRect(W0, -400, W1 - W0, 1400); }
+    ctx.translate(0, GROUND); ctx.scale(1, -1); ctx.lineCap = ctx.lineJoin = 'round'; ctx.globalAlpha = q.k; if (D.live && q.open > 0) { ctx.save(); try { D.live(q); } finally { ctx.restore(); } } }
     if (q.s >= 0 && q.s < 60) { ctx.save(); ctx.globalAlpha = 1; try { ROYAL.draw(q, col); } finally { ctx.restore(); } }
     if (q.hit && q.a < 60) { ctx.save(); ctx.globalAlpha = 1; try { if (D.burst) D.burst(q); else rays(q.x, q.y, q.a, col); } finally { ctx.restore(); } } ctx.restore(); sound(v, q); } }
 /* the camera: C = what the battle camera wants (js/opening.js battleCam) */
@@ -53118,7 +53140,7 @@ const clear = fn => function (f) { const v = ON && f && V.get(f), D = v && v.k >
 { const L0 = LOOK; for (const k in L0) if (L0[k].bg) { const b = L0[k].bg; L0[k].bg = function (e) { return clear(() => b.apply(this, arguments))(e && e.f); }; } } knBack = clear(knBack);
 /* one flash is enough: the older full-screen card of a last blow is left out where the world itself lights up */
 if (typeof LT !== 'undefined' && LT.card) { const b = LT.card; LT.card = function (e) { const v = ON && e && e.f && V.get(e.f), D = v && v.k > 0.05 && T[idOf(v.m)]; if (D && D.paint) return; return b.apply(this, arguments); }; }
-return { add(key, M) { for (const id in M) { T[id] = M[id]; T[id].key = key; } }, back, camera, rays, is: LV3, T, warm: () => { for (const id in T) if (!PIC[id]) { pic(id); return true; } return false; }, set on(v) { ON = v; }, get on() { return ON; } }; })();
+return { add(key, M) { for (const id in M) { T[id] = M[id]; T[id].key = key; } }, back, covers, camera, rays, is: LV3, T, warm: () => { for (const id in T) if (!PIC[id]) { pic(id); return true; } return false; }, set on(v) { ON = v; }, get on() { return ON; } }; })();
 
 </script>
 <script>

@@ -520,6 +520,7 @@ function showSplash() { // the first screen: a click or key starts the opening m
 // Between two game steps (60 a second) the fighters are drawn part of the way from where they were to where they are, body pose included,
 // so motion is smooth on 90–144 Hz screens and when a frame comes late. (Drawing only: the game itself never sees these positions.)
 function tweenFighters(A) {
+  if (game.slowA) A = Math.min(0.999, (game.slowA - 1 + A) / 2); // (slow motion: half a step per picture)
   const held = fighters.map(f => [f.x, f.y, f.pose, f.hipUp]);
   for (const f of fighters) if (f.tw && A > 0 && A < 1 && Math.abs(f.x - f.tw[0]) < 90 && Math.abs(f.y - f.tw[1]) < 90) { // (a jump cut — a reset, a teleport — isn't smoothed)
     f.x = lerp(f.tw[0], f.x, A); f.y = lerp(f.tw[1], f.y, A); f.hipUp = lerp(f.tw[3], f.hipUp, A); if (f.tw[2] && f.pose && f.tw[2] !== f.pose) f.pose = lerpPose(f.tw[2], f.pose, A); }
@@ -589,6 +590,16 @@ function render() {
   }
   renderCore();
 }
+/* online and on slow devices the bars, names and counters are painted into a picture of their own every third frame and laid down from there: about 110 small drawings less per picture (1.8.8). Not in training, where the numbers must be of this very frame. */
+let HUDP = null;
+function hudNow() {
+  if (!(game.lite || game.liteM) || game.training || game.demo || TUTON) { if (HUDP) HUDP.at = -9; drawHUD(); return; }
+  if (!HUDP) { const c = document.createElement('canvas'); HUDP = { c, g: c.getContext('2d'), at: -9 }; }
+  const w = Math.ceil(W * DPR), h = Math.ceil(HUD_H * DPR), low = !!(game.combo || game.routeName), P = HUDP; if (P.c.width !== w || P.c.height !== h) { P.c.width = w; P.c.height = h; P.at = -9; }
+  if (globalT - P.at >= 3 || globalT < P.at || P.low !== low || P.r !== game.round) { const k = ctx; P.at = globalT; P.low = low; P.r = game.round; P.g.setTransform(1, 0, 0, 1, 0, 0); P.g.clearRect(0, 0, w, h); P.g.setTransform(DPR, 0, 0, DPR, 0, 0); ctx = P.g; try { drawHUD(); } finally { ctx = k; } }
+  const y = Math.min(h, Math.ceil((low ? HUD_H : HUD_TOP) * DPR)); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(P.c, 0, 0, w, y, 0, 0, w, y); ctx.imageSmoothingEnabled = true;
+}
+const HUD_TOP = 126, HUD_H = 236;
 function renderCore() {
   baseT();
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
@@ -597,12 +608,12 @@ function renderCore() {
   const sh = game.shake, sx = sh ? vrnd(-sh, sh) : 0, sy = sh ? vrnd(-sh, sh) * 0.6 : 0;
   ctx.save(); ctx.translate(sx, sy);
   if (!MENU_MODE() && fighters.length >= 2) { let c = battleCam(); if (typeof DRAMA !== 'undefined') c = DRAMA.camera(c); VIEW = c; ctx.translate(W / 2, H / 2); ctx.scale(c.z, c.z); ctx.translate(-c.mx, -c.my); } // (the battle camera: close in on the two of them, like a modern fighting game)
-  ctx.imageSmoothingQuality = 'low'; ctx.drawImage(bg, 0, 0, W, H); ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
+  ctx.imageSmoothingQuality = 'low'; if (!(typeof DRAMA !== 'undefined' && !game.superFlash && DRAMA.covers())) ctx.drawImage(bg, 0, 0, W, H); /* (nothing is painted that a Lv3 world covers completely) */ ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
   if (!MENU_MODE() && fighters.length >= 2) drawWalls(); // (past either end of the stage the camera shows a stone wall, so it is plain where the stage stops)
   if (MENU_MODE() || !fighters.length) { drawPreview(); ctx.restore(); return; }
   if (game.superFlash) drawSuperFX(false);
   if (typeof DRAMA !== 'undefined') DRAMA.back(); // (a Lv3 brings its own world: js/looks/spec/drama.js)
-  { ctx.save(); baseT(); drawHUD(); ctx.restore(); } // (the bars are drawn behind the fighters: one who jumps up passes in front of them)
+  { ctx.save(); baseT(); hudNow(); ctx.restore(); } // (the bars are drawn behind the fighters: one who jumps up passes in front of them)
   const held = tweenFighters(RENDER_ALPHA); // (drawn in between the last two game steps: smooth on any screen)
   const behind = t => t === 'clone' || t === 'decoy' || t === 'guardShadow';
   const clipW = wallInView(); if (clipW) { ctx.save(); ctx.beginPath(); ctx.rect(WALL_L - WALL_EDGE, -2000, WALL_R - WALL_L + 2 * WALL_EDGE, 5000); ctx.clip(); wallFills = []; for (const f of fighters) f.x += wallSlide(f); } // (1.8.8, owner: nothing goes over the wall: fighters, attacks and light end where the stone begins)

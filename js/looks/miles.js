@@ -25,7 +25,7 @@ let EC = null; const echo = (f, h, col, al) => { if (al <= .03 || !h) return; co
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 4; i++) { const y = H - 40 - 30 - i * 33 - (i % 2) * 9; g.fillRect(h.d > 0 ? 0 : W / 2 - 4, y, W / 2 + 4, 2 + (i % 2) * 2); } g.globalCompositeOperation = 'source-over';
   ctx.save(); ctx.scale(f.facing, -1); ctx.translate(-(f.x + (f.animDX || 0)), -GROUND); ctx.globalAlpha *= al; ctx.drawImage(EC, h.x - W / 2, GROUND - h.y - (H - 40)); ctx.restore(); };
 const echoes = (e, al = 1) => { const f = e.f, T = f.mlkH || []; if (T.length < 3) return; const now = T[T.length - 1]; let last = now, n = 0;
-  for (let i = T.length - 3; i >= 0 && n < 2; i -= 2) { const h = T[i]; if (e.fr - h.fr > 12) break; if (Math.abs(h.x - last.x) + Math.abs(h.y - last.y) < 46) continue; echo(f, h, n ? P.halo : P.mid, al * (n ? .26 : .45)); last = h; n++; } };
+  for (let i = T.length - 3, most = game.lite || game.liteM ? 1 : 2; i >= 0 && n < most; i -= 2) { const h = T[i]; if (e.fr - h.fr > 12) break; if (Math.abs(h.x - last.x) + Math.abs(h.y - last.y) < 46) continue; echo(f, h, n ? P.halo : P.mid, al * (n ? .26 : .45)); last = h; n++; } };
 const off = e => LOOK.miles.back ? LOOK.miles.back(e.f) : 0; /* how far back he is drawn (js/looks/show/miles.js) */
 const lx = (f, wx) => (wx - f.x - (f.animDX || 0)) * f.facing;
 const SUP = /^mlLv[23]/;
