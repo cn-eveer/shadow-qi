@@ -6,12 +6,14 @@
    Invincible up to his first blow, like Lv2 and Lv3 (measured with only 12 frames of it: any jab mashed at touching distance stopped it).
    Inside a combo it does 80 % like every super. A new pick: put its letter here, load its file in index.html. */
 const LV1_PICK = { ninja: 'a', gunman: 'b', salary: 'b', tamer: 'b', mirai: 'c', miles: 'f', kourai: 'd' }, LV1_CUT = 34;
-const lv1Pick = f => f && LV1_PICK[f.key] && LV1[f.key] && LV1[f.key][LV1_PICK[f.key]] || null;
+/* Tanaka possessed has Lv1 attacks of his own, one per form, on the floor and in the air (js/tanaka-forms.js) */
+const lv1Key = f => { const F = f.key === 'salary' && f.taMode ? f.taMode + (f.y > 0 ? 'Air' : '') : null; return F && LV1.salary[F] ? F : LV1_PICK[f.key]; };
+const lv1Pick = f => f && LV1_PICK[f.key] && LV1[f.key] && LV1[f.key][lv1Key(f)] || null;
 const LV1_ID = key => 'lv1_' + key;
 for (const k of Object.keys(LV1_PICK)) { SR_LIST[LV1_ID(k)] = 'jump'; SR_REACH[LV1_ID(k)] = (LV1[k][LV1_PICK[k]].from || LV1[k][LV1_PICK[k]].reach) + 100; }
 lv1Ja(); for (const k of Object.keys(LV1_PICK)) { const C = LV1[k][LV1_PICK[k]]; LABEL_JA[C.n] = C.j; }
 { const base = startMove; startMove = function (f, mv, ...z) {
-  if (mv && mv.kPower && lv1Pick(f) && f.y <= 0) { const m0 = f.meter; lv1Go(f, LV1_PICK[f.key]); f.meter = Math.max(0, m0 - 100); f.invul = (f.pre || 0) + f.move.startup + 1; if (game.superFlash && game.superFlash.f === f) game.superFlash.t = game.superFlash.max = LV1_CUT; return; }
+  if (mv && mv.kPower && lv1Pick(f) && f.y <= 0) { const m0 = f.meter; lv1Go(f, lv1Key(f)); f.meter = Math.max(0, m0 - 100); f.invul = (f.pre || 0) + f.move.startup + 1; if (game.superFlash && game.superFlash.f === f) game.superFlash.t = game.superFlash.max = LV1_CUT; return; }
   return base.call(this, f, mv, ...z); }; }
 { const base = resetFighter; resetFighter = function (f) { if (f) f.lvL = null; return base.apply(this, arguments); }; }
 /* the CPU: as a punish, on somebody it already has in the air, and now and then from the middle of the stage; never out of reach (its combos after it: CPU_JUG 'O', js/cpu-full.js) */

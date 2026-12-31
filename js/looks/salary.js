@@ -152,8 +152,9 @@ function planeFx(e, H, mf) { const n = H.length, S0 = H[0].su, last = H[n - 1].s
   if (e.hit > 0 && !missed(e)) flecks(T, FACE, e.hit - 1, end ? 9 : 2, pal(e.f), end ? 14 : 10, 1.8); }
 
 const SUP = { taPaper: [stack, paperFx], taExpress: [expressBg, expressFx], taLv2Air: [stampBg, stampFx], taLv3Air: [planeBg, planeFx] };
+const supOf = m => m.taForm && SUP[m.id + '_' + m.taForm] || SUP[m.id];
 function bg(e) { const m = e.mv; if (!m || !e.sup || !SUP[m.id]) return; const H = m.kHits || []; if (!H.length) return; const mf = e.f.mf; LT.dim(.3 * clamp(mf / 8, 0, 1) * clamp((m.startup + m.active + m.recovery - mf) / 14, 0, 1));
-  ctx.save(); ctx.translate(0, 0); SUP[m.id][0](e, H, mf); ctx.restore();
+  ctx.save(); ctx.translate(0, 0); supOf(m)[0](e, H, mf); ctx.restore();
   if (m.id === 'taExpress' && nowHit(H, mf) === H.length - 1) { const a = mf - H[H.length - 1].su; if (a >= 0 && a < 3 && !missed(e)) LT.card(e, Math.max(90, tgt(e)), 80); }
   if (m.id === 'taLv3Air' && nowHit(H, mf) === H.length - 1) { const a = mf - H[H.length - 1].su; if (a >= 0 && a < 3 && !missed(e)) LT.card(e, Math.max(90, tgt(e)), FACE); } }
 
@@ -181,7 +182,7 @@ function fx(e) { const f = e.f, P = pal(f), st = e.state, m = e.mv;
   shots(e);
   if (!m) return;
   if (e.id === 'specPower') return power(e);
-  if (e.sup) { const H = m.kHits || []; if (H.length && SUP[m.id]) SUP[m.id][1](e, H, f.mf); return; }
+  if (e.sup) { const H = m.kHits || []; if (H.length && SUP[m.id]) supOf(m)[1](e, H, f.mf); return; }
   if (m.grab || m.kGrab || String(m.id).startsWith('grab')) { const h = e.J.h1; if (e.t < e.S) LT.glint(h[0] + 8, h[1], 13, P, e.wind); else if (e.hit > 0) flecks(h[0] + 14, h[1], e.hit - 1, 5, P, 12, 1.8); return; }
   if (f.taMode && e.label === 'Beckon') { const h = e.J.h1, k = clamp((e.t - 5) / 4, 0, 1) * clamp((e.end + 4 - e.t) / 6, 0, 1); if (k > 0) LT.glint(h[0] + 9, h[1] + 7, 13, P, k * (.75 + .25 * Math.sin(e.t * .5))); return; } // (one finger, no blade)
   const face = f.taMode && e.J.head; if (face) { ctx.save(); ctx.beginPath(); ctx.rect(-1500, -1500, 3000, 3000); ctx.moveTo(face[0] + 17, face[1]); ctx.arc(face[0], face[1], 17, 0, TAU); ctx.clip('evenodd'); } // (possessed: no light over his face, it passes behind the head)
@@ -195,7 +196,7 @@ function pose(e, p) { const f = e.f, m = e.mv; let q = p;
   if (m && !e.sup && e.id !== 'specPower' && !m.grab && !m.kGrab) { const a = e.t - e.S; if (a > -10 && a <= -3) q = { ...p, t: (p.t || 0) - 9 * clamp((a + 10) / 5, 0, 1) }; else if (a >= 0 && a < 8) q = { ...p, t: (p.t || 0) + 7 * (1 - a / 8) }; if (q !== p) return q; }
   return q; }
 PAL.salary = BASE;
-LOOK.salary = { mute: true, pose, bg, fx };
+LOOK.salary = { mute: true, pose, bg, fx, SUP };
 /* the game's own papers, beams, train and demon are not drawn over his supers and power-up (drawing only) */
 { const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (!mv || !f || f.key !== 'salary' || !SUP[id]) return mv; mv.drawFX = null; const of = mv.onFrame; if (of) mv.onFrame = function () { const n = parts.length, r = of.apply(this, arguments); if (parts.length > n) parts.length = n; return r; }; return mv; }; }
 { const base = specPowerMove; specPowerMove = function () { const mv = base.apply(this, arguments), of = mv.onFrame; mv.onFrame = function (f) { const n = parts.length, r = of.apply(this, arguments); if (f.key === 'salary' && parts.length > n) parts.length = n; return r; }; return mv; }; }

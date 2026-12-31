@@ -78,7 +78,7 @@ const LV3 = { open: [[0.16, V(75, 0, 1, [12], [-11], [24, 62], [-12, 60], { tw: 
     { w: V(72, -10, 10, [4, 66], [-4], [24, 96], [4, 104], { tw: -58, pt: -48, hy: -12 }), s: V(74, -40, 35, [82, 96], [-6], [-20, 92], [-58, 82], { hx: 0, tw: -84, pt: -30, hy: -18, ext: 'f1' }) },
     V(33, 0, 2, [62], [-54], [86, 86], [-24, 56], { hx: 14, tw: 86, pt: -70, ext: 'h1' }),
     V(33, 10, -4, [68], [-61, 5], [-26, 54], [88, 78], { hx: 26, tw: -90, pt: -62, hy: -16, ext: 'h2' })],
-  last: { w: V(50, -9, 10, [34, 24], [-34], [-34, 88], [-30, 62], { hx: -14, tw: -88, pt: -50, hy: -20, o1: 1, o2: 1 }), s: PALMS, f: { ...PALMS, t: 10 } }, tail: 0, mod: root };
+  last: { w: V(66, -15, 15, [38, 50], [-20], [-58, 124], [-54, 92], { hx: -6, tw: -84, pt: -44, hy: -20, o1: 1, o2: 1 }), s: PALMS, e: k => Math.pow(clamp((k - 0.42) / 0.58, 0, 1), 1.8), f: { ...PALMS, t: 10 } }, tail: 0, mod: root };
 
 /* ================= Lv2 in the air: one kick from the sky, then the cutting hands ================= */
 const COMET = A(46, -26, 22, [52, -7], [16, 32], [-46, 86], [26, 98], { tw: -56, pt: 40, k1: 0.4 });
@@ -111,7 +111,7 @@ const LV3A = { open: [[0.2, A(66, 0, 2, [20, 24], [-14, 6], [44, 100], [-20, 96]
     { w: V(44, -4, 5, [54], [-48], [46, 86], [-40, 92], { tw: 10, pt: -70, hy: -14 }), s: V(31, 10, -3, [62], [-54], [-34, 64], [76, 58], { hx: 12, tw: -80, pt: -76, hy: -20 }) },
     V(30, 12, -3, [64], [-56], [80, 56], [-26, 52], { hx: 16, tw: 88, pt: -60 }),
     V(29, 15, -5, [68], [-60, 5], [-28, 48], [84, 56], { hx: 24, tw: -90, pt: -62, hy: -16 })],
-  last: { w: V(68, -12, 12, [32, 48], [-12, 4], [-42, 128], [38, 124], { hx: -6, tw: -64, pt: -30, hy: -14, o1: 1, o2: 1 }), s: SLAM, f: { ...SLAM, t: 24 } }, tail: 0, mod: root };
+  last: { w: V(76, -14, 14, [34, 56], [-12, 4], [-44, 146], [26, 158], { hx: -6, tw: -64, pt: -30, hy: -14, o1: 1, o2: 1 }), s: SLAM, e: k => Math.pow(clamp((k - 0.4) / 0.6, 0, 1), 1.8), f: { ...SLAM, t: 24 } }, tail: 0, mod: root };
 /* the star arrives 8 frames after the throw and the game stands still there: he keeps the finished blow until then, and only then the next one leaves the hip */
 { const h = LV3A.hits, s = i => h[i].s || h[i]; for (let i = h.length - 1; i > 0; i--) if (!h[i].w) h[i] = { w: s(i - 1), s: s(i), e: k => Math.pow(clamp((k - 0.26) / 0.74, 0, 1), 1.12) }; }
 S.sup({ tLv2: LV2, tLv3: LV3, tLv2Air: LV2A, tLv3Air: LV3A });

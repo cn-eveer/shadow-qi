@@ -534,7 +534,7 @@ function untweenFighters(held) { fighters.forEach((f, n) => { if (held[n]) [f.x,
 // ---------- the battle camera ----------
 // Street Fighter 6's framing: a fighter stands about 40% of the screen's height (here 1.5× the stage drawing: about 215 of 540 px), the camera holds both of them in shot and
 // follows them along the stage, backing off as they move apart (or one jumps high) and coming in as they close. Nothing in the game's own numbers changes: it only films the stage closer.
-const CAM_ZMAX = 1.5, CAM = { z: 0, mx: W / 2, my: H / 2 };
+const CAM_ZMAX = 1.5, CAM = { z: 0, mx: W / 2, my: H / 2 }; let VIEW = CAM; /* (what is really on the screen: the Lv3 close-up has a camera of its own, js/looks/spec/drama.js) */
 // the stage's two walls: stone, with a bright edge and a shadow along it, drawn wherever the camera looks past the end of the stage (the fighters stop WALL_EDGE short of it)
 const WALL_EDGE = 42; let wallTile = null;
 // A super darkens the whole screen with one big fill: those are kept while the clip is on and laid over the wall afterwards, or the wall would stay bright.
@@ -545,9 +545,9 @@ function wallSlide(f) { if (!f.pose || f.state === 'attack' || (f.x < WALL_R - 9
   return -clamp(a > 0 ? a : b, -90, 90); }
 function wallDim() { const L = wallFills; wallFills = null; if (!L || !L.length) return; ctx.save(); ctx.beginPath(); ctx.rect(-2000, -2000, 2000 + WALL_L - WALL_EDGE, 5000); ctx.rect(WALL_R + WALL_EDGE, -2000, 3000, 5000); ctx.clip();
   for (const [st, al, op, tr, x, y, w, h] of L) { ctx.setTransform(tr); ctx.globalAlpha = al; ctx.globalCompositeOperation = op; ctx.fillStyle = st; ctx.fillRect(x, y, w, h); } ctx.restore(); }
-const wallInView = () => { const z = CAM.z || 1; return CAM.mx - W / 2 / z < WALL_L - WALL_EDGE || CAM.mx + W / 2 / z > WALL_R + WALL_EDGE; };
+const wallInView = () => { const z = VIEW.z || 1; return VIEW.mx - W / 2 / z < WALL_L - WALL_EDGE || VIEW.mx + W / 2 / z > WALL_R + WALL_EDGE; };
 function drawWalls() {
-  const z = CAM.z || 1, L = CAM.mx - W / 2 / z, R = CAM.mx + W / 2 / z, top = CAM.my - H / 2 / z - 20, bot = CAM.my + H / 2 / z + 20, xl = WALL_L - WALL_EDGE, xr = WALL_R + WALL_EDGE;
+  const z = VIEW.z || 1, L = VIEW.mx - W / 2 / z, R = VIEW.mx + W / 2 / z, top = VIEW.my - H / 2 / z - 20, bot = VIEW.my + H / 2 / z + 20, xl = WALL_L - WALL_EDGE, xr = WALL_R + WALL_EDGE;
   if (L >= xl && R <= xr) return;
   if (!wallTile) { const t = document.createElement('canvas'); t.width = 96; t.height = 64; const c = t.getContext('2d'); c.fillStyle = '#3b3050'; c.fillRect(0, 0, 96, 64); c.strokeStyle = 'rgba(15,10,30,.75)'; c.lineWidth = 2;
     for (let r = 0; r < 4; r++) { const y = r * 16; c.beginPath(); c.moveTo(0, y); c.lineTo(96, y); c.stroke(); for (let x = (r & 1) * 24 + 24; x < 120; x += 48) { c.beginPath(); c.moveTo(x - (r & 1 ? 0 : 0), y); c.lineTo(x, y + 16); c.stroke(); } }
@@ -596,7 +596,7 @@ function renderCore() {
   if (game.mode === 'opening') { renderOpening(); return; }
   const sh = game.shake, sx = sh ? vrnd(-sh, sh) : 0, sy = sh ? vrnd(-sh, sh) * 0.6 : 0;
   ctx.save(); ctx.translate(sx, sy);
-  if (!MENU_MODE() && fighters.length >= 2) { let c = battleCam(); if (typeof DRAMA !== 'undefined') c = DRAMA.camera(c); ctx.translate(W / 2, H / 2); ctx.scale(c.z, c.z); ctx.translate(-c.mx, -c.my); } // (the battle camera: close in on the two of them, like a modern fighting game)
+  if (!MENU_MODE() && fighters.length >= 2) { let c = battleCam(); if (typeof DRAMA !== 'undefined') c = DRAMA.camera(c); VIEW = c; ctx.translate(W / 2, H / 2); ctx.scale(c.z, c.z); ctx.translate(-c.mx, -c.my); } // (the battle camera: close in on the two of them, like a modern fighting game)
   ctx.imageSmoothingQuality = 'low'; ctx.drawImage(bg, 0, 0, W, H); ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
   if (!MENU_MODE() && fighters.length >= 2) drawWalls(); // (past either end of the stage the camera shows a stone wall, so it is plain where the stage stops)
   if (MENU_MODE() || !fighters.length) { drawPreview(); ctx.restore(); return; }

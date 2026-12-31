@@ -205,7 +205,7 @@ const TA_SHOT = { taCard: { l: 'Business Card', h: 'mid', su: 12, rc: 16, g: 6, 
   KSEQ.taPaper = l2; SPEC.salary.ids.add('taPaper'); SPEC.salary.HT['Paper Flurry'] = 'mid'; SPEC.salary.HT['Desk Slam'] = 'mid';
   // Lv3 (3 bars): Devil Possession — the devil takes him (the horns, the tail, the red eyes), the platform shakes and the Rush Hour Express thunders through: eight carriages, then the last: 395 in all (the last counts double)
   const ps = []; for (let i = 0; i < 8; i++) ps.push(hit('Express Carriage', 'mid', i ? 6 : 34, 3, 0, null, null, [-90, 520, 0, 240], i < 4 ? 40 : 39, {})); ps.push(hit('Express Impact', 'mid', 8, 4, 32, null, 'hit:kd', [-110, 360, 0, 260], 79, {}));
-  const l3 = specSeqDef({ nm: 'Lv3 Super: Rush Hour Express', hits: ps }, { go: 'none', winds: ['taTrainW'], poses: ['taTrain'] }, { owner: 'salary', sup: 3, name: 'DEVIL POSSESSION: RUSH HOUR EXPRESS', gap: -1 });
+  const l3 = specSeqDef({ nm: 'Lv3 Super: Rush Hour Express', hits: ps }, { go: 'none', winds: ['taTrainW'], poses: ['taTrain'] }, { owner: 'salary', sup: 3, name: 'RUSH HOUR EXPRESS', gap: -1 });
   KSEQ.taExpress = l3; SPEC.salary.ids.add('taExpress'); SPEC.salary.HT['Express Carriage'] = 'mid'; SPEC.salary.HT['Express Impact'] = 'mid';
   // the grab (U + I): the same as the others', with his own poses (spec-grab.js)
   if (typeof specGrabAdd === 'function') specGrabAdd('salary', { reach: 'taGrabReach', hold: 'taGrabHold', throw: 'taGrabThrow' });
@@ -314,7 +314,7 @@ function taTrainFX(f, o, mv) { // the Rush Hour Express: a train of full carriag
   if (mf % 2 === 0) for (let i = 0; i < 2; i++) parts.push({ type: 'spark', x: (d > 0 ? Math.min(head, end) : Math.max(head, end)) - d * rnd(0, 800), y: GROUND - rnd(2, 12), vx: -d * rnd(2, 6), vy: -rnd(1, 4), life: 10, max: 10, col: '255,220,150' }); // sparks off the rails
   ctx.restore();
 }
-JA_SUPER['PAPERWORK AVALANCHE'] = '書類雪崩'; JA_SUPER['DEVIL POSSESSION: RUSH HOUR EXPRESS'] = '悪魔憑依・ラッシュアワー急行'; JA_SUPER['OVERTIME'] = '残業';
+JA_SUPER['PAPERWORK AVALANCHE'] = '書類雪崩'; JA_SUPER['RUSH HOUR EXPRESS'] = 'ラッシュアワー急行'; JA_SUPER['OVERTIME'] = '残業';
 
 // ---------- his juggles keep his own moves (the strings from the ground, in a juggle) ----------
 { const base = tryAttack; tryAttack = function (f, o, inp, noLight) {
@@ -397,7 +397,7 @@ const TANAKA_COMBOS = [
     note: 'K, then ← ← + P + K (2 bars): he heaves a stack of paper up, five flurries, then the desk comes down. 245 damage alone (the last hit counts double), about 112 in a combo.',
     steps: [S('K', 'start', { btn: 'hk' }), S('← ← + P + K', 'cancel', { btn: 'hp', sup: true, bb: true })] },
   { name: '21. Rush Hour Express (Lv3)', cpu: { min: 0, max: 220, meter: true }, tail: '', ax: 380, bx: 470, aMeter: 300,
-    note: '→ → + P + K (3 bars): Devil Possession. The devil takes him, the platform shakes, and the Rush Hour Express thunders through: eight carriages, then the last one. About 395 damage alone (the last hit counts double), 180 in a combo.',
+    note: '→ → + P + K (3 bars): Devil Possession. The platform shakes, and the Rush Hour Express thunders through: eight carriages, then the last one. About 395 damage alone (the last hit counts double), 180 in a combo.',
     steps: [S('→ → + P + K', 'start', { btn: 'hp', sup: true, ff: true })] },
   { name: '22. Briefcase Smash into Express', cpu: { min: 0, max: 105, meter: true }, tail: '', ax: 380, bx: 470, aMeter: 300,
     note: 'K, → → + I (the Briefcase Smash launches), then → → + P + K in the juggle: the Rush Hour Express.',
@@ -569,7 +569,7 @@ Object.assign(JA_DEMO, {
   '18. Rush Hour Charge': { n: '18. 満員電車タックル', tail: 'カバン持ち上げ、ネクタイ打ち、書類の嵐', note: '↓+P+K：満員電車タックル（MPではなくガードゲージの35%）。最初からアーマーが付き、打ち上げる。U、U、K。' },
   '19. Overtime': { n: '19. 残業', tail: '体当たり、Lv2超必殺技', note: 'P+K（1ゲージ）：長い溜め（缶コーヒーをあおる。当てられると中断）のあと10秒間、天使が彼を癒し（ガードゲージが素早く回復、ガードの消耗は半分、最後に受けた攻撃のダメージが戻る）、悪魔が全ての攻撃を後押しする：技はガードされても2フレーム軽くなり、ダメージ1.25倍。ここではK、そしてLv2超必殺技。' },
   '20. Paperwork Avalanche (Lv2)': { n: '20. 書類雪崩（Lv2）', tail: '', note: 'K、続けて←←+P+K（2ゲージ）：書類の山を放り上げ、五連の紙の刃、最後に机を叩きつける。単発で245ダメージ（最後のヒットは2倍）、コンボ中は約112。' },
-  '21. Rush Hour Express (Lv3)': { n: '21. ラッシュアワー急行（Lv3）', tail: '', note: '→→+P+K（3ゲージ）：悪魔憑依。悪魔が乗り移り、ホームが揺れ、満員の急行が駆け抜ける：8両、そして最後の一撃。単発で約395ダメージ（最後のヒットは2倍）、コンボ中は約180。' },
+  '21. Rush Hour Express (Lv3)': { n: '21. ラッシュアワー急行（Lv3）', tail: '', note: '→→+P+K（3ゲージ）：悪魔憑依。ホームが揺れ、満員の急行が駆け抜ける：8両、そして最後の一撃。単発で約395ダメージ（最後のヒットは2倍）、コンボ中は約180。' },
   '22. Briefcase Smash into Express': { n: '22. カバン叩きから急行', tail: '', note: 'K、→→+I（カバン叩きで打ち上げ）、空中の相手に→→+P+K：ラッシュアワー急行。' },
   '23. Grab': { n: '23. つかみ', tail: '', note: 'U+I：カバンを放り出して駆け寄り、掴む。ガード不能。上段なのでしゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。150ダメージ。' },
 });

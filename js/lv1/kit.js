@@ -23,12 +23,14 @@ function lv1Pose(f) { const m = f.move, K = m.lv1.K, t = f.mf; let p = t < K[0][
 function lv1Frame(f, o0, mf) {
   const m = f.move, C = m.lv1, o = other(f), d = m.lvD, H = C.hits, N = H.length; f.vx = 0; f.facing = d;
   if (C.go) f.x = clamp(m.lvX + d * C.go(mf), WALL_L, WALL_R);
+  if (C.air) { /* in the air: he glides to C.near px in front of them (200 px at most) and to C.hover px over the floor before the first blow, stays there, and sinks after the last */ if (m.lvY0 == null) { m.lvY0 = f.y; m.lvX0 = f.x; } const h = C.hover || 34, g = (o.x - f.x) * d;
+    if (mf < H[0] - 2 && g > (C.near || 120) && Math.abs(f.x - m.lvX0) < 200) { f.x = clamp(f.x + d * Math.min(14, g - (C.near || 120)), WALL_L, WALL_R); m.lvX = f.x; } f.vy = 0; f.y = mf <= H[N - 1] + 8 ? Math.max(h, m.lvY0 + (h - m.lvY0) * Math.min(1, mf / (H[0] - 2))) : Math.max(1, h * (1 - (mf - H[N - 1] - 8) / Math.max(4, C.end - H[N - 1] - 10))); }
   if (m.lvRes !== 'hit') m.recovery = C.end - m.startup - m.active; const i = H.indexOf(mf), last = i === N - 1;
   if (i >= 0 && (i === 0 || m.lvRes)) { const tk = m.lvK * (o.ch.fused ? o.ch.takeMul : o.key === 'paladin' && o.kAwake > 0 ? AL_OATH.take : 1); // (in a combo like every super; the two power-ups that protect still protect)
     const share = last ? 0.36 : 0.64 / (N - 1), want = Math.round(LV1_DMG * tk * (last ? 1 : 0.64 * (i + 1) / (N - 1)));
     if (i > 0 && m.lvRes === 'hit') { o.y = Math.min(o.y, 40); }
     const far = i === 0 ? C.reach : 420;
-    const hp = o.hp, dead = last && m.lvD0 != null && m.lvD0 - want <= 0; if (m.lvC0 == null) m.lvC0 = m.lvK < 1 ? o.cbSup || 0 : 0; if (m.lvD0 == null) m.lvD0 = hp; o.hp = dead ? 1 : hp + 1000; /* (only the last blow can end the round: its own numbers are set below) */ const hb = boxOf(f, [0, far, 0, 190]), hu = hurtbox(o, false, false);
+    const hp = o.hp, dead = last && m.lvD0 != null && m.lvD0 - want <= 0; if (m.lvC0 == null) m.lvC0 = m.lvK < 1 ? o.cbSup || 0 : 0; if (m.lvD0 == null) m.lvD0 = hp; o.hp = dead ? 1 : hp + 1000; /* (only the last blow can end the round: its own numbers are set below) */ const hb = boxOf(f, [0, far, C.air ? -40 : 0, 190]), hu = hurtbox(o, false, false);
     if (last) { o.lvFree = true; o.jugSpent = false; o.airT = 0; o.jugMoves = 0; o.jug = 0; o.kJugN = 0; o.fpDrop = null; } /* (this lift is on top of the two lifts and two bounces: js/lv1/game.js) */ const res = hu && overlap(hb, hu) ? applyHit(f, o, { type: 'mid', height: 'mid', chip: true, proj: false, str: 1, heavy: true, dmg: Math.max(1, Math.round(LV1_DMG * share)), stun: 60, bstun: 40, push: 0, hitstop: last ? 12 : 7, gdrain: 8, label: C.n, superHit: true, ...(last ? { launch: true, launchVy: C.vy || 14 } : {}) }, d, hb, hu) : null;
     o.lvFree = false;
     if (res !== 'hit') o.hp = dead ? hp : Math.min(hp, Math.max(1, o.hp - 1000)); if (i === 0 && res !== 'hit') m.lvD0 = null;
@@ -42,7 +44,7 @@ function lv1Frame(f, o0, mf) {
   if (m.lvRes === 'hit' && !m.lvDone && C.foe && mf >= H[0]) { const q = C.foe(mf); if (m.lvFx == null) { m.lvFx = o.x; m.lvFy = o.y; } const k = LK.ss((mf - H[0]) / 6); o.x = clamp(LK.mix(m.lvFx, m.lvX + d * q.x, k), WALL_L, WALL_R); o.y = Math.max(0, LK.mix(m.lvFy, q.y || 0, k)); o.vx = o.vy = 0; if (o.state === 'hitstun') o.stun = o.st + 30; }
 }
 function lv1Go(f, k) { lv1Ja(); const C = LV1[f.key][k], o = other(f); f.facing = Math.sign(o.x - f.x) || f.facing;
-  const H = C.hits, su = H[0] - 1; startMove(f, { id: 'lv1_' + f.key, lvK: !srReel(o) ? 1 : SUP_COMBO, label: C.n, name: C.n.toUpperCase(), lv1: C, lvX: f.x, lvD: f.facing, lvFrom: { ...(f.pose || POSES.idle), hu: null }, startup: su, active: H[H.length - 1] - su + 2, recovery: C.end - H[H.length - 1] - 2, hitbox: null, dmg: 0, wind: 'idle', pose: 'idle', super: true, noPush: true, noSmear: true, poseFn: f2 => lv1Pose(f2), onFrame: lv1Frame });
+  const H = C.hits, su = H[0] - 1; startMove(f, { id: 'lv1_' + f.key, lvK: !srReel(o) ? 1 : SUP_COMBO, label: C.n, name: C.n.toUpperCase(), lv1: C, lvX: f.x, lvD: f.facing, lvFrom: { ...(f.pose || POSES.idle), hu: null }, startup: su, active: H[H.length - 1] - su + 2, recovery: C.end - H[H.length - 1] - 2, hitbox: null, dmg: 0, wind: 'idle', pose: 'idle', super: true, noPush: true, noSmear: true, ...(C.air ? { air: true, manualY: true, airFollow: true } : {}), poseFn: f2 => lv1Pose(f2), onFrame: lv1Frame });
   f.pre = 0; const m = f.move; m.startup = su; m.active = H[H.length - 1] - su + 2; m.recovery = C.end - su - m.active; }
 /* free early after a hit: standing still, his body eases out of the last pose instead of popping into the stance */
 const LV1_EASE = 14;

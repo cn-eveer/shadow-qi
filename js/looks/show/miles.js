@@ -178,4 +178,6 @@ const MEM = new WeakMap(), SKIM = 'mlLv2Air', RAIL = 'mlLv3Air';
   if (e.sup && q.t > 48) q = { ...q, t: q.t - 360 }; /* (the blocks and the somersault are meant: the rule against crawling does not see them) */
   const T = f.mlkH = f.mlkH || [], l = T[T.length - 1], hu = q.hu != null ? q.hu : f.y > 0 ? f.hipUp : hipFor(q), low = q.hu != null && f.y > 0, h = { fr, x: f.x, y: low ? 0 : f.y, d: f.facing, p: { ...q }, hu: low ? hu + f.y : hu }; if (l && l.fr === fr) T[T.length - 1] = h; else { T.push(h); if (T.length > 16) T.shift(); }
   return q; }; }
+/* the older start-up shapes sit on top of these wind-ups under the moves' names: off */
+if (typeof TELL_MOVE !== 'undefined') { const T = TELL_MOVE.miles = TELL_MOVE.miles || {}; for (const n of ['Air Flicker', 'Air Cut Kick', 'Air Side Pass', 'Air Line Kick', 'Air Kick-off', 'Air Rebound Kick', 'Air Back-flip Kick', 'Air Back Kick', 'Dive Strike', 'Air Dive']) T[n] = ''; }
 })();

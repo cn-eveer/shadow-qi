@@ -136,4 +136,8 @@ KNX.knShow = { ga: 22 };
   const old = new Map(), names = [undefined, 'knJump', 'knLand']; for (const n of names) { old.set(n, KNX[n]); KNX[n] = X; } try { return b.apply(this, arguments); } finally { for (const n of names) if (old.get(n) === undefined) delete KNX[n]; else KNX[n] = old.get(n); } }; }
 /* the pale streak behind the old arm of his air attacks has no arm to follow (his ground chords have none either) */
 { const b = drawSmear; drawSmear = function (f, mv) { if (f && f.key === KEY && mv && AIR.test(mv.label || '')) { f.smear = null; return; } return b.apply(this, arguments); }; }
+/* the victim of his supers is a white cut-out for two pictures a blow, not as long as time stands still (as js/looks/palettes.js does it for the others) */
+{ const b = drawFighter, M = new WeakMap(); drawFighter = function (f) { const o = f && fighters.find(z => z !== f); if (!f || !o || !(o.key === KEY || o.key === 'kourai') || !(o.move && o.move.super)) return b.apply(this, arguments);
+  let m = M.get(f); if (!m) M.set(f, m = { n: 0, w: 0, h: f.hp, t: -1 }); const k = f.flash || 0; if (k > m.w || f.hp !== m.h) m.n = 0; m.w = k; m.h = f.hp; if (m.t !== globalT) { m.t = globalT; m.n++; } if (!k || m.n <= 2) return b.apply(this, arguments);
+  f.flash = 0; try { return b.apply(this, arguments); } finally { f.flash = k; } }; }
 })();

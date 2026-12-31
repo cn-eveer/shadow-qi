@@ -1,7 +1,7 @@
 #!/bin/bash
 # every super's hit shape from its own drawing -> js/super-shapes.js (4 fighters at a time; name fighters to redo only those: bash super-shapes.sh ninja kourai)
 cd "$(dirname "$0")"; export NODE_PATH=${NODE_PATH:-$(npm root -g)}; T=$(mktemp -d)
-echo "${*:-ninja brawler staff psychic paladin kappa gunman salary alchemist kagu mirai tamer miles kanade kourai}" | tr ' ' '\n' | xargs -P4 -I{} sh -c "timeout 170 node super-shapes.js {} > $T/{}.txt"
+echo "${*:-ninja brawler staff psychic paladin kappa gunman salary salary:angel salary:devil alchemist kagu mirai tamer miles kanade kourai}" | tr ' ' '\n' | xargs -P4 -I{} sh -c "timeout 170 node super-shapes.js {} > $T/{}.txt"
 python3 - $T ../../js/super-shapes.js <<'PY'
 import sys,json,glob
 D={}
