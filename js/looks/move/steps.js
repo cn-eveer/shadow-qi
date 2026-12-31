@@ -11,4 +11,4 @@
       if (!busy) { const i = Math.abs(F[0].off) >= Math.abs(F[1].off) ? 0 : 1, g = F[i]; if (Math.abs(g.off) > (Math.abs(m.v) > 0.3 ? 9 : 3)) { g.t = 0; g.a = g.w; g.lead = clamp(m.v * 4, -13, 13); } }
       F.forEach((g, i) => { const home = X + H[i][0]; g.w = clamp(g.w, home - 24, home + 24); }); }
     const r = { ...q, hu }; ['f1', 'f2'].forEach((n, i) => kit.place(r, n, m.F[i].w - X, H[i][1] + (m.F[i].h || 0), 1)); return r; };
-  for (const key of Object.keys(CHARS)) { const kit = MO.make(key), L = LOOK[key] || kit.add({}), b = L.pose || ((e, p) => p); L.pose = function (e, p) { return steps(e, b.apply(this, arguments) || p, kit); }; } }
+  for (const key of Object.keys(CHARS)) { const kit = MO.make(key), L = MO.host(key), b = L.pose || ((e, p) => p); L.pose = function (e, p) { return steps(e, b.apply(this, arguments) || p, kit); }; } }

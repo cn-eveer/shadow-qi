@@ -1,0 +1,4 @@
+// Commands of the picture tools: U I J K, d / ff / bb in front, a in front = in the air (jump first), O = P + K (bbO = Lv2, ffO = Lv3, abbO / affO in the air). Runs inside the page: CMD(c, t0) -> { read(t), t0, sup }
+const CMD = (c, t0) => { const I = { h: 0, down: false, up: false, upPress: false, btn: null, sup: false, ff: false, bb: false, charge: false }, air = c[0] === 'a', cc = air ? c.slice(1) : c, b = cc.slice(-1), p = cc.slice(0, -1), B = { U: 'lp', I: 'hp', J: 'lk', K: 'hk', O: 'hp' }, ju = t0 - (window.AIR_AT || 13);
+  const hit = { ...I, btn: B[b], sup: b === 'O', ff: p === 'ff', bb: p === 'bb', down: p === 'd' }; return { air, sup: b === 'O', read: t => t === t0 ? hit : air && t >= ju && t < ju + 3 ? { ...I, up: true, upPress: t === ju } : p === 'd' && !air && t > t0 - 4 && t < t0 + 26 ? { ...I, down: true } : I }; };
+if (typeof module !== 'undefined') module.exports = 'window.CMD = ' + CMD.toString();
