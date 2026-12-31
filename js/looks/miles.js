@@ -118,16 +118,18 @@ function lv2Fx(e, H, mf, back) { const f = e.f, n = H.length, C = i => H[i].su -
   if (!back && j >= 0 && !missed(e) && e.hit > 0) cut(lx(f, aim(e, j)) - (guarded(e) ? 16 : 0), FACE, (j === n - 1 ? 60 : 36) * (guarded(e) ? .6 : 1), ANG2[j % 12] + (j % 2 ? 35 : -35), e.hit - 1, j === n - 1 ? O : P); }
 /* Lv3: low lines on the floor, a star map behind */
 const STARS = [[-250, 170], [-165, 262], [-70, 208], [12, 300], [105, 232], [196, 286], [262, 178], [160, 142], [48, 172], [-58, 138], [-150, 160], [-214, 250], [-40, 320], [120, 330], [235, 236]];
-function starMap(e, H, mf) { const n = H.length, C = i => H[i].su - 1, cL = C(n - 1), j = hitN(H, mf); if (j < 2) return; const f = e.f; if (f.mlkW == null) f.mlkW = aim(e, 2); const X = lx(f, f.mlkW), al = (missed(e) ? .45 : .8) * clamp(1 - (mf - cL - 14) / 16, 0, 1), fl = clamp(1 - (mf - cL) / 12, 0, 1) * (mf >= cL ? 1 : 0); if (al <= .02) return;
+function starMap(e, H, mf) { const n = H.length, C = i => H[i].su - 1, cL = C(n - 1), j = hitN(H, mf); if (j < 2) return; const f = e.f; if (f.mlkW == null) f.mlkW = aim(e, 2); const X = lx(f, f.mlkW), al = (missed(e) ? .25 : .42) * (mf >= cL - 1 ? 0 : 1 - .7 * ss((mf - cL + 22) / 12)), fl = 0; /* (thin, and gone for the last blow: the floodlights have it) */ if (al <= .02) return;
   const N = Math.min(STARS.length, j - 1 + Math.round((STARS.length - n + 2) * clamp((mf - C(2)) / Math.max(1, cL - C(2)), 0, 1))), pt = i => [X + STARS[i][0], STARS[i][1] * .8];
-  for (let i = 0; i < N; i++) { const q = pt(i); if (i) { const p = pt(i - 1); ln(p[0], p[1], q[0], q[1], 2 + fl * 3, al * (.55 + fl * .45), P, .5); } const r = (i % 3 ? 6 : 9) * (1 + fl); if (!(mf >= cL && mf < cL + 5)) LT.orbL(q[0], q[1], r * 1.7, P.halo, al * .8); else continue; ctx.save(); ctx.globalAlpha *= al; LT.star4(q[0], q[1], r, 0, i % 4 === 3 ? HOT : P.core, .13); ctx.restore(); }
+  for (let i = 0; i < N; i++) { const q = pt(i); if (i) { const p = pt(i - 1); ln(p[0], p[1], q[0], q[1], 1.3, al * .7, P, .5); } const r = (i % 3 ? 4 : 6) * (1 + fl); if (!(mf >= cL && mf < cL + 5)) LT.orbL(q[0], q[1], r * 1.7, P.halo, al * .8); else continue; ctx.save(); ctx.globalAlpha *= al; LT.star4(q[0], q[1], r, 0, i % 4 === 3 ? HOT : P.core, .13); ctx.restore(); }
   if (N === STARS.length) { const a = pt(N - 1), b = pt(3); ln(a[0], a[1], b[0], b[1], 2, al * .5); } }
-function lv3Fx(e, H, mf, back) { const f = e.f, n = H.length, C = i => H[i].su - 1, cL = C(n - 1), al = missed(e) ? .6 : 1, j = hitN(H, mf); if (mf < C(0) - 2) return;
-  if (back) { starMap(e, H, mf); for (let i = 0; i <= j; i++) { const age = mf - C(i); if (age < 8 || age > 34) continue; const X = lx(f, aim(e, i)); ln(X - 190, 5 + (i % 3) * 8, X + 190, 5 + ((i + 1) % 3) * 8, 2.4, al * (1 - (age - 8) / 26) * .7, P, .5); } return; }
-  if (j < 0) return; const age = mf - C(j), X = lx(f, aim(e, j)), vert = j >= n - 3, d = j % 2 ? -1 : 1;
+/* the tape: one thin white ribbon over his chest, both ends streaming back; low lines on the floor under it */
+function tape(e, a, al) { const s = e.J.sh, x = s[0] + 9, y = s[1] - 20, q = 1 - ss((a - 5) / 7), t = e.fr * .22; if (q <= .02) return; ctx.save(); ctx.globalAlpha *= al * q; for (const [d, L] of [[1, 150], [-1, 118]]) { const P0 = []; for (let i = 0; i <= 12; i++) { const u = i / 12; P0.push([x - L * u, y + d * (4 + 30 * u * u) + Math.sin(u * 6 - t + d) * 6 * u]); } LK.stroke(P0, u => 2.6 * (1 - u * .5), [[1, '#ffffff']]); } LK.stroke([[x, y + 6], [x + 2, y], [x, y - 6]], u => 3.4, [[1, '#ffffff']]); ctx.restore(); }
+function lv3Fx(e, H, mf, back) { const f = e.f, n = H.length, C = i => H[i].su - 1, cL = C(n - 1), al = missed(e) ? .6 : 1, j = hitN(H, mf); if (mf < C(0) - 2) return; /* the last blow: the tape and nothing on the bodies */
+  if (back) { starMap(e, H, mf); if (j === n - 1 && mf < cL + 12) { const w = 1 - (mf - cL) / 12, X = lx(f, aim(e, j)); for (const [y, l, c] of [[5, 330, P], [13, 250, O], [58, 300, P], [112, 220, P]]) ln(-l, y, y < 20 ? X + 60 : -26, y, 3 * w, al * w, c, .85); } for (let i = 0; i <= j; i++) { const age = mf - C(i); if (age < 8 || age > 34) continue; const X = lx(f, aim(e, i)); ln(X - 190, 5 + (i % 3) * 8, X + 190, 5 + ((i + 1) % 3) * 8, 2.4, al * (1 - (age - 8) / 26) * .7, P, .5); } return; }
+  if (j < 0) return; if (j === n - 1) { tape(e, mf - cL, al); return; } const age = mf - C(j), X = lx(f, aim(e, j)), vert = j >= n - 3, d = j % 2 ? -1 : 1;
   if (j === 0 && age < 16) { const k = clamp((age + 3) / 3, 0, 1), q = clamp((age - 4) / 12, 0, 1); ln(X - 200, 12, mix(X - 120, X + 80, k), 10, 19 * (1 - q), al * (1 - q), P, .88); ln(X - 170, 3, X + 30, 3, 8 * (1 - q), al * (1 - q), O, .8); }
   if (!vert) { if (age < 9) { const y0 = [10, 34, 6, 26][j % 4], y1 = [30, 8, 24, 6][j % 4]; ln(X - d * 205, y0, X + d * 205, y1, mix(14, 3, age / 8), al * (1 - age / 11), P, .7); ln(X - d * 120, 3, X + d * 40, 3, 5, al * (1 - age / 9), O, .75); } }
-  else if (age < 12) { const up = j < n - 1; ln(X + (up ? -14 : 12), up ? 4 : 330, X + (up ? 12 : -4), up ? 270 : 2, mix(20, 3, clamp(age / 10, 0, 1)), al * (1 - age / 12), j === n - 1 ? O : P, .85); if (!up && !missed(e)) LT.floor(X, 120, O, age, 9); }
+  else if (age < 12) { ln(X - 14, 4, X + 12, 230, mix(9, 2, clamp(age / 10, 0, 1)), al * (1 - age / 12), P, .85); }
   if (!missed(e) && e.hit > 0) cut(X - (guarded(e) ? 16 : 0), vert ? 80 : 30, (j === n - 1 ? 66 : 34) * (guarded(e) ? .6 : 1), [18, -32, 52, -8][j % 4], e.hit - 1, j === n - 1 ? O : P); }
 /* air Lv2: down on the floor, skimming: every pass a skid mark of heat and a low line */
 function lv2AirFx(e, H, mf, back) { const f = e.f, n = H.length, C = i => H[i].su - 1, al = missed(e) ? .6 : 1, j = hitN(H, mf); if (mf < C(0) - 2) return;
@@ -142,11 +144,14 @@ function lv2AirFx(e, H, mf, back) { const f = e.f, n = H.length, C = i => H[i].s
 function track(e, H, mf, back) { const f = e.f, n = H.length, C = i => H[i].su - 1, cL = C(n - 1), al = missed(e) ? .6 : 1, j = hitN(H, mf); if (mf < C(0) - 2) return;
   const x0 = lx(f, WALL_L + 24), x1 = lx(f, WALL_R - 24), L = Math.min(x0, x1), R = e.sr && e.sr.far ? Math.max(Math.min(x0, x1) + 60, e.sr.px + 60) : Math.max(x0, x1), g = eo((mf - C(0) + 3) / 6), brk = clamp((mf - cL - 6) / 14, 0, 1), here = lx(f, f.x), mid = clamp(here, L, R), a = mix(mid, L, g), b = mix(mid, R, g), yN = 112, yF = 146, fade = 1 - brk;
   const rail = (y, w, o) => { if (brk <= 0) return ln(a, y, b, y, w, o, P, .5); for (let k = 0; k < 7; k++) { const u = mix(a, b, (k + brk * .3) / 7), v = mix(a, b, (k + 1 - brk * .5) / 7), dy = (k % 2 ? 1 : -1) * brk * 16; ln(u, y + dy, v, y + dy * .4, w * fade, o * fade, P, .5); } };
-  if (back) { rail(yF, 2.6, al * .55); ctx.save(); ctx.globalAlpha *= al * .6 * fade; for (const [X, s] of [[a, -1], [b, 1]]) { if (g < 1) continue; const q = []; for (let i = 0; i <= 14; i++) { const t = -90 + i / 14 * 180; q.push([X + s * Math.cos(t * RAD) * 34, (yN + yF) / 2 + Math.sin(t * RAD) * (yF - yN) / 2]); } LK.stroke(q, u => 1.6, [[1, P.mid]]); }
+  const end = j === n - 1, low = end ? .3 : 1 - .5 * ss((mf - cL + 20) / 12);
+  if (back) { if (end && mf < cL + 9) { const w = 1 - (mf - cL) / 9, q = e.J.head, s = Math.sin(.5), c = Math.cos(.5); for (const [o, l] of [[0, 300], [14, 200], [-14, 230]]) ln(q[0] - c * l - 10, q[1] + s * l + o, q[0] - 14, q[1] + o * .5, o ? 2.4 : 5, al * w, o ? O : P, .95); } /* (the line of his body, drawn on behind him) */
+    ctx.globalAlpha *= low; rail(yF, 2.6, al * .55); ctx.save(); ctx.globalAlpha *= al * .6 * fade; for (const [X, s] of [[a, -1], [b, 1]]) { if (g < 1) continue; const q = []; for (let i = 0; i <= 14; i++) { const t = -90 + i / 14 * 180; q.push([X + s * Math.cos(t * RAD) * 34, (yN + yF) / 2 + Math.sin(t * RAD) * (yF - yN) / 2]); } LK.stroke(q, u => 1.6, [[1, P.mid]]); }
       for (let k = 0; k < 9; k++) { const x = mix(a, b, (k + .5) / 9); ln(x, yN, x + 12, yF, 1.8, .7, P, .5); } ctx.restore(); rail(yN, 3.4, al * .85); return; }
   // the lap: a long bright run of line behind him on the near rail
   const d = (f.kDir || f.facing) * f.facing || 1, age = j >= 0 ? mf - C(j) : 99;
-  if (mf < cL + 8) { ln(here - d * 210, yN, here + d * 26, yN, 11 * fade, al, P, .9); ln(here - d * 130, yN - 9, here - d * 6, yN - 9, 3.6, al, O, .85); }
+  if (mf < cL) { ctx.globalAlpha *= .6 + .4 * low; ln(here - d * 210, yN, here + d * 26, yN, 11 * fade, al, P, .9); ln(here - d * 130, yN - 9, here - d * 6, yN - 9, 3.6, al, O, .85); }
+  if (end) { if (!missed(e) && e.hit > 0 && age < 9) { const p = e.J.f1; for (let i = -1; i <= 1; i++) sliver(p[0] + 6, p[1], -.5 + i * .95, 40 * (1 - age / 9), 5 * (1 - age / 9), i ? P.mid : P.core); } return; }
   if (age < 8 && j >= 0) { const X = lx(f, aim(e, j)), W = (j === n - 1 ? 24 : 12) * (guarded(e) ? .7 : 1); ln(X - 175, yN + 4, X + 175, yN + 4, mix(W, 2, age / 8), al * (1 - age / 10), P, .5); }
   if (j >= 0 && !missed(e) && e.hit > 0) cut(lx(f, aim(e, j)) - (guarded(e) ? 16 : 0), FACE, (j === n - 1 ? 62 : 32) * (guarded(e) ? .6 : 1), [72, -64, 30][j % 3], e.hit - 1, j === n - 1 ? O : P); }
 const SFX = { mlLv2: lv2Fx, mlLv3: lv3Fx, mlLv2Air: lv2AirFx, mlLv3Air: track };
@@ -165,7 +170,7 @@ function bg(e) { const f = e.f, m = e.mv;
   if (e.sup && m && SFX[m.id]) { const H = m.kHits || []; if (!H.length) return; const mf = f.mf, cL = H[H.length - 1].su - 1;
     LT.dim(.34 * clamp(e.t / 8, 0, 1) * clamp(1 - (mf - cL - 14) / 14, 0, 1));
     if (m.id === 'mlLv3' && mf >= cL && mf < cL + 3 && !missed(e) && !guarded(e)) LT.card(e, lx(f, aim(e, H.length - 1)), 90);
-    SFX[m.id](e, H, mf, true); if (mf > 2 && mf < cL + 8) echoes(e, missed(e) ? .7 : 1); return; }
+    SFX[m.id](e, H, mf, true); if (mf > 2 && mf < cL + (/Lv3/.test(m.id) ? 0 : 8)) echoes(e, missed(e) ? .7 : 1); return; }
   if (m && m.mlPlan) { runFx(e, true); echoes(e); return; }
   if (m && m.id === 'mlTackle') echoes(e);
   else if (e.state === 'dash' || e.state === 'bdash') echoes(e, .8); }
