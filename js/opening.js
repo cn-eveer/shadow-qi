@@ -536,7 +536,16 @@ function untweenFighters(held) { fighters.forEach((f, n) => { if (held[n]) [f.x,
 // follows them along the stage, backing off as they move apart (or one jumps high) and coming in as they close. Nothing in the game's own numbers changes: it only films the stage closer.
 const CAM_ZMAX = 1.5, CAM = { z: 0, mx: W / 2, my: H / 2 };
 // the stage's two walls: stone, with a bright edge and a shadow along it, drawn wherever the camera looks past the end of the stage (the fighters stop WALL_EDGE short of it)
-const WALL_EDGE = 30; let wallTile = null;
+const WALL_EDGE = 42; let wallTile = null;
+// A super darkens the whole screen with one big fill: those are kept while the clip is on and laid over the wall afterwards, or the wall would stay bright.
+let wallFills = null; { const base = ctx.fillRect; ctx.fillRect = function (x, y, w, h) { if (wallFills && this === ctx && w >= W && h >= H) wallFills.push([this.fillStyle, this.globalAlpha, this.globalCompositeOperation, this.getTransform(), x, y, w, h]); return base.call(this, x, y, w, h); }; }
+// Somebody lying, falling or reeling at the wall is drawn far enough from it to fit (the picture only: x is put back by untweenFighters).
+function wallSlide(f) { if (!f.pose || f.state === 'attack' || (f.x < WALL_R - 90 && f.x > WALL_L + 90)) return 0;
+  const J = solve(f.pose), s = f.ch.scale || 1, E = WALL_EDGE - 10; let a = 0, b = 0; for (const k in J) { const v = J[k]; if (!Array.isArray(v) || typeof v[0] !== 'number') continue; const x = f.x + (f.animDX || 0) + f.facing * s * v[0]; a = Math.max(a, x - WALL_R - E); b = Math.min(b, x - WALL_L + E); }
+  return -clamp(a > 0 ? a : b, -90, 90); }
+function wallDim() { const L = wallFills; wallFills = null; if (!L || !L.length) return; ctx.save(); ctx.beginPath(); ctx.rect(-2000, -2000, 2000 + WALL_L - WALL_EDGE, 5000); ctx.rect(WALL_R + WALL_EDGE, -2000, 3000, 5000); ctx.clip();
+  for (const [st, al, op, tr, x, y, w, h] of L) { ctx.setTransform(tr); ctx.globalAlpha = al; ctx.globalCompositeOperation = op; ctx.fillStyle = st; ctx.fillRect(x, y, w, h); } ctx.restore(); }
+const wallInView = () => { const z = CAM.z || 1; return CAM.mx - W / 2 / z < WALL_L - WALL_EDGE || CAM.mx + W / 2 / z > WALL_R + WALL_EDGE; };
 function drawWalls() {
   const z = CAM.z || 1, L = CAM.mx - W / 2 / z, R = CAM.mx + W / 2 / z, top = CAM.my - H / 2 / z - 20, bot = CAM.my + H / 2 / z + 20, xl = WALL_L - WALL_EDGE, xr = WALL_R + WALL_EDGE;
   if (L >= xl && R <= xr) return;
@@ -595,6 +604,7 @@ function renderCore() {
   { ctx.save(); baseT(); drawHUD(); ctx.restore(); } // (the bars are drawn behind the fighters: one who jumps up passes in front of them)
   const held = tweenFighters(RENDER_ALPHA); // (drawn in between the last two game steps: smooth on any screen)
   const behind = t => t === 'clone' || t === 'decoy' || t === 'guardShadow';
+  const clipW = wallInView(); if (clipW) { ctx.save(); ctx.beginPath(); ctx.rect(WALL_L - WALL_EDGE, -2000, WALL_R - WALL_L + 2 * WALL_EDGE, 5000); ctx.clip(); wallFills = []; for (const f of fighters) f.x += wallSlide(f); } // (1.8.8, owner: nothing goes over the wall: fighters, attacks and light end where the stone begins)
   try {
   for (const f of fighters) if (!f.hidden && !f.shadow) drawShadow(f.x, f.y, f.ch.scale);
   drawProjs(projs.filter(p => behind(p.type)));
@@ -605,11 +615,12 @@ function renderCore() {
   for (const f of order) drawFighter(f);
   for (const f of fighters) if (f.golem) drawGolemFront(f); // (Hohen: the golem's stones flying onto him, or onto them)
   if (typeof knFront === 'function') for (const f of fighters) knFront(f); // (Kanade's sounds, and whoever he put to sleep)
-  } finally { untweenFighters(held); }
+  } catch (e) { wallFills = null; throw e; } finally { untweenFighters(held); }
   drawFlood(); // the Great Flood's water, over their feet
   drawProjs(projs.filter(p => !behind(p.type)));
   for (const f of fighters) { const mv = f.move; if (f.state === 'attack' && mv && mv.giantFist && mv.gfSweep && typeof drawGiantFistTop === 'function') drawGiantFistTop(f); } // (1.7.19: Spirit Fist from up close: the fist on top of both bodies)
   drawParts();
+  if (clipW) { ctx.restore(); wallDim(); }
   if (game.training && game.showHitboxes) drawHitboxDebug();
   ctx.restore();
   if (!game.paused) drawAnnounce(); // keep round banners from showing through the pause menu

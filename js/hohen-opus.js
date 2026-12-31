@@ -17,7 +17,7 @@ function hoRoll(f, o, mf) {
   c.a += (c.d * v) / HO.r; c.cx = nx;
   if (mf % 3 === 0) { dustAt(c.cx - c.d * 30, false); parts.push({ type: 'spark', x: c.cx - c.d * HO.r * 0.6, y: GROUND - 4, vx: -c.d * rnd(1, 4), vy: rnd(1, 4), life: 12, max: 12, col: '200,160,100' }); }
   const box = { x0: c.cx - HO.r + 8, x1: c.cx + HO.r - 8, y0: 0, y1: HO.r * 2 - 12 }, hu = !o.ko && hurtbox(o, true), touch = !!hu && overlap(box, hu);
-  const done = stopped || Math.abs(c.cx - c.x0) >= HO.range;
+  const done = (stopped && !(hoReeling(o) && o.y > 20 && mf < mv.startup + 60)) /* (at the wall it grinds on until a juggled opponent has come down onto it) */ || Math.abs(c.cx - c.x0) >= HO.range;
   if (c.n ? mf - c.last >= HO.gap : touch) {
     const last = c.n >= HO.grinds; c.last = mf; c.n++;
     if (touch || (c.n > 1 && c.hit)) columnHit(f, o, { ...(last ? HO.burst : HO.grind), box: touch ? box : { x0: o.x - 20, x1: o.x + 20, y0: 0, y1: 400 }, push: 0, height: 'mid', label: mv.label, superHit: true }); // (guarded standing or crouching)

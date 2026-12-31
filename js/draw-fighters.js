@@ -871,7 +871,7 @@ function drawFighter(f) {
   if (f.hidden) return;
   if (f.shadow) { drawShadowForm(f); return; }
   const aura = f.state === 'charge' || (f.state === 'attack' && f.move && f.move.aura) || (game.superFlash && game.superFlash.f === f);
-  const blink = (f.state === 'getup' || f.state === 'roll' || f.state === 'broll' || (f.invul > 0 && f.state === 'stand')) && globalT % 4 < 2;
+  const blink = (f.state === 'getup' || (f.state === 'roll' && f.st <= rollOf(f).inv) || f.state === 'broll' || (f.invul > 0 && f.state === 'stand')) && globalT % 4 < 2;
   const blade = f.state === 'attack' && f.move && f.move.blade && f.mf > 2;
   const mv = f.state === 'attack' ? f.move : null;
   const sword = mv && mv.sword && (mv.iai ? f.mf > 16 && f.mf < 45 : f.mf >= 8);
@@ -902,7 +902,7 @@ function drawFighter(f) {
   if (mv && mv.spinStaff && f.mf > Math.max(1, mv.startup - 4)) staffSpin = staffSpinAt(f, mv); // (by the move's own frame, so the hitbox can follow it)
   if (mv && mv.spinWind && f.mf <= mv.startup) staffSpin = globalT * 0.9 * f.facing; // twirls the staff to wind up
   if (f.key === 'staff' && (f.state === 'stand' || f.state === 'jump' && f.dj) && (globalT + f.side * 97) % 220 < 34) staffSpin = globalT * 0.55 * f.facing; // twirls it now and then
-  let rot = f.state === 'roll' ? -(f.st / 24) * Math.PI * 2 * f.rollDir * f.facing : f.state === 'broll' ? (Math.max(0, f.st - 4) / 20) * Math.PI * 2 : 0;
+  let rot = f.state === 'roll' ? -(Math.min(1, f.st / rollOf(f).inv)) * Math.PI * 2 * f.rollDir * f.facing : f.state === 'broll' ? (Math.max(0, f.st - 4) / 20) * Math.PI * 2 : 0;
   if (f.flipT > 0) rot = -(1 - f.flipT / (f.flipMax || 20)) * Math.PI * 2; // somersault
   if (mv && mv.speedFx && f.mf > mv.startup - 6 && f.mf <= mv.startup + mv.active) // afterimages on fast techniques
     for (let k = 3; k >= 1; k--) drawBody(f.key, f.pose, f.x - (f.vx || f.facing * 4) * k * 1.6, GROUND - f.y, f.facing, f.hipUp, { scale: f.ch.scale, alpha: 0.1 * (4 - k), tint: GHOST_TINT[f.key], staffExt, staffSpin, floorSpin: !!(mv && mv.floorSpin), sword });

@@ -299,7 +299,7 @@ function poseHurtbox(d, bodyOnly) { // (bodyOnly: the torso, head and legs — n
   return { x0: x0 - padX, x1: x1 + padX, y0: Math.max(0, y0 - pad), y1: y1 + pad };
 }
 function hurtbox(d, juggle, low) {
-  if (d.invul > 0 || d.hidden || d.ko || d.state === 'getup' || d.state === 'roll' || d.state === 'slashed') return null;
+  if (d.invul > 0 || d.hidden || d.ko || d.state === 'getup' || (d.state === 'roll' && d.st <= rollOf(d).inv) || d.state === 'slashed') return null;
   if (d.loopGuard > 0) return null; // stuck too long in one combo: nothing more can hit them until they're free (no endless loops)
   // lying down: only a low attack can still reach, once per knockdown
   if (d.state === 'down') return (low && !d.otgUsed && d.st > 4) ? { x0: d.x - 58, x1: d.x + 58, y0: 0, y1: 28 } : null;
@@ -539,7 +539,7 @@ function applyHit(a, d, h, side, hb, hu) {
   }
   if (d.state === 'attack' && d.move && d.move.counterVanish && d.mf <= d.move.startup && !(d.pre > 0 && d.move.tellPre)) { counterVanish(d, a); return null; } // (his hand signs come first: hit him then and he can't vanish)
   if (h.grab && a.move && a.move.airCatch && d.y <= 0 && (d.state === 'crouch' || (d.crouchHit && d.state === 'hitstun') || (d.inp && d.inp.down && ['stand', 'guard', 'recover'].includes(d.state)))) return null; // (1.7.16: Mirai's air catch whiffs on a crouching opponent)
-  if (h.grab && ((d.y > 0 && !(a.move && a.move.airCatch)) || (d.state === 'knock' && !(a.move && a.move.airCatch && d.y > 12)) || d.state === 'down' || d.state === 'getup' || d.invul > 0)) return null; // throws only catch someone on their feet
+  if (h.grab && ((d.y > 0 && !(a.move && a.move.airCatch)) || (d.state === 'knock' && !(a.move && a.move.airCatch && d.y > 12)) || d.state === 'down' || d.state === 'getup' || d.invul > 0 || d.wakeThr > 0)) return null; // throws only catch someone on their feet
   if (d.state === 'attack' && d.move && d.move.deflect && !(a.move && a.move.kGrab) && d.mf >= d.move.deflect[0] && d.mf <= d.move.deflect[1]) { if (d.move.reflectAll && !(typeof PARRY_ALL !== 'undefined' && PARRY_ALL) && (a.key === 'psychic' || a.key === 'gunman')) parryStun(d, a); // (the kappa's shell: Lyra's magic and Jesse's shots leave them stunned)
     d.deflected = true; // Aldric's rotations: nothing gets through
     sparks(cx, cy, 'block'); sfx('block'); if (!d.passT || game.frame - d.passT > 12) { d.passT = game.frame; popText(d.x, GROUND - d.y - 180, 'DEFLECT!', '255,225,140'); }

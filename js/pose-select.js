@@ -326,7 +326,8 @@ function targetPose(f) {
     case 'knock': return POSES.knock;
     case 'down': return POSES.down;
     case 'getup': return lerpPose(POSES.down, POSES.crouch, Math.min(1, f.st / 14));
-    case 'roll': case 'broll': return POSES.tuck;
+    case 'roll': { const R = rollOf(f); return f.st <= R.inv - 3 ? POSES.tuck : lerpPose(POSES.tuck, POSES.crouch, Math.min(1, (f.st - R.inv + 3) / 6)); }
+    case 'broll': return POSES.tuck;
     case 'dash': return POSES.dash;
     case 'bdash': return f.st < 7 ? POSES.guard : lerpPose(POSES.guard, POSES.idle, (f.st - 7) / 5);
     case 'slashed': { const p = { ...POSES.staggered }; p.t += Math.sin(f.st * 0.9) * 3; return p; }
@@ -374,7 +375,7 @@ function updatePose(f) {
     const cap = (f.state === 'hitstun' || f.state === 'knock') ? 45 : 30; if (d > cap) f.pose = lerpPose(was, f.pose, cap / d); } // a big change of pose (out of a tucked flip into a stance, into a swim) is spread over a few frames instead of jumping
   const swim = f.key === 'kappa' && floodOwner(f) && f.state === 'stand' && Math.abs(f.vx) > 0.5;
   const air = f.y > 0 || f.state === 'knock';
-  const target = air ? 55 : (f.state === 'roll' || f.state === 'broll') ? 34 : swim ? 26 : hipFor(f.pose);
+  const target = air ? 55 : ((f.state === 'roll' && f.st <= rollOf(f).inv) || f.state === 'broll') ? 34 : swim ? 26 : hipFor(f.pose);
   f.hipUp = f.hipUp == null ? target : lerp(f.hipUp, target, air ? 0.35 : 0.5);
 }
 

@@ -34,7 +34,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h3>Launchers and juggles</h3>
       <p class="note">Most fighters launch with ↓ + I. While the opponent is in the air, U, I, J and K become juggle attacks, and you can jump after them for an air combo. One combo can launch them twice and bounce them twice; after that they fall. A guarded launcher leaves a big opening.</p>
       <h3>Knockdowns</h3>
-      <p class="note">Big hits that aren’t guarded knock the opponent down: roundhouses, the Sky Drop Kick, slide kicks, the Vanish Drop Kick, sweeps and more. A low kick can still hit someone lying down, once. Getting up takes a moment and you can’t be hit while rising. Tap <kbd>←</kbd> or <kbd>→</kbd> while down to roll that way instead, or press an attack while rising to strike as soon as you’re up.</p>
+      <p class="note">Big hits that aren’t guarded knock the opponent down: roundhouses, the Sky Drop Kick, slide kicks, the Vanish Drop Kick, sweeps and more. A low kick can still hit someone lying down, once. You can’t be hit while rising, but you can the moment you stand (throws need a moment longer): be ready to guard. Tap <kbd>←</kbd> or <kbd>→</kbd> while down to roll that way instead: safe at first, wide open at the end. Or press an attack while rising to strike as soon as you’re up.</p>
       <h3>Light, heavy and guarding</h3>
       <div class="scroll"><table>
         <tbody>
@@ -93,7 +93,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h3>打ち上げと追撃</h3>
       <p class="note">打ち上げた相手が空中にいる間、U・I・Kは追撃技になる。近くでジャンプすると空中連続技。1回のコンボで打ち上げ（L）は2回、バウンド（B）は2回まで（順番は自由）。空中追撃のU、U、Iも打ち上げに数える。それを超えると（「打ち上げ上限」／「バウンド上限」）打ち上げ技やバウンド技も当たるが浮かなくなり、相手は落ちながらも攻撃を受ける。気絶は数えない。</p>
       <h3>ダウンと起き上がり</h3>
-      <p class="note">大きな攻撃を受けるとダウンする。倒れた相手には下段蹴りが一度だけ当たる。起き上がりは無敵。倒れている間に←か→で転がって移動、起き上がり中に攻撃を押すとすぐ反撃。</p>
+      <p class="note">大きな攻撃を受けるとダウンする。倒れた相手には下段蹴りが一度だけ当たる。起き上がり中は無敵だが、立った直後から攻撃が当たる（投げは少しだけ待つ）。ガードの用意を。倒れている間に←か→で転がれるが、転がり終わりはすきだらけ。起き上がり中に攻撃を押すとすぐ反撃。</p>
       <h3>弱・強とガード</h3>
       <div class="scroll"><table>
         <tbody>

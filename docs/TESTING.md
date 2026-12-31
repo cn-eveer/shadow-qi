@@ -52,7 +52,7 @@ For each move measure (at gaps of 50/90/130/200/300 px where relevant):
 - **Range:** fixed travel (same end position at 150/300/600 px gaps), falls short and whiffs when too far, stops at the stage edge; hit box equals what is drawn.
 - **Facing after every move** equals the side of the opponent unless a real switch happened. Run this for each move at two gaps and for CPU games.
 - **Meter/HP/state side effects:** meter before/after a move, power-up lasts the designed time, supers only start under their conditions, supers' hit count and total damage as designed, no free infinite loops.
-- Wall/corner: run each travelling move with the user at a wall.
+- Wall/corner: run each travelling move with the user at a wall. `tools/qa/wall.js` (every command at both walls against mid-stage; `window.KS`, `window.WMODE` = stand / guard / jug, one fighter per process) and `tools/qa/wall-samples.js` (every sample with the opponent at the wall).
 
 ## 4. Visual check (screenshots, `deviceScaleFactor: 1` for your own look, 2 for anything the owner will see)
 

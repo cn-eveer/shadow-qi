@@ -4,6 +4,23 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.8.8', date: '2026-12-31', head: 'ダウンを取ったら攻めどき！',
+    cards: [
+      ['起き上がりは無敵に頼れない', '立った直後から攻撃が当たる。ガードの用意を。'],
+      ['転がりにすき', '転がり終わりはガードもできない。先読みで反撃。'],
+      ['壁ぎわでも技がしっかり当たる', '壁の向こうへ飛び出さなくなった。'],
+    ],
+    notes: [
+      { g: 'こう戦おう', items: ['ダウンを取ったら：起き上がりに攻撃を重ねる。転がったら終わりを狙う。', 'ダウンしたら：まずガード。立った直後の投げは少しだけ当たらない。', '後ろ転がりは安全寄り。前転がりは相手をすり抜けるが、すきが長い。', 'CPUも起き上がりと転がり終わりを狙ってくる。'] },
+      { g: '壁ぎわで当たるようになった技', who: [
+        ['ninja', '調整', '超必殺技Lv2が最後まで当たる。'],
+        ['miles', '調整', '超必殺技Lv2・Lv3が最後まで当たる。'],
+        ['psychic', '調整', '超必殺技Lv3の水晶が全部当たる。'],
+        ['alchemist', '調整', '超必殺技Lv2の大岩が、浮いた相手にも当たる。'],
+        ['brawler', '調整', '旋風ラリアットの2発目が当たる。'],
+        ['gunman', '調整', '壁を背にした後ろ宙返り撃ちが当たる。'],
+      ] },
+    ] },
   { v: '1.8.7', date: '2026-12-30', head: '1ゲージで大技！ ガードしたら反撃だ',
     cards: [
       ['7人に新しいLv1攻撃', 'Oが、1ゲージで打ち上げる大技に。そのまま追撃できる。'],
