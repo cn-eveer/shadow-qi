@@ -219,6 +219,9 @@ function drawGiantFist(x, y, sc, dir, alpha, ang = 0, solid = false) {
   ctx.strokeStyle = `rgba(220,200,255,${0.5 * alpha})`; for (let k = 1; k <= 3; k++) { ctx.beginPath(); ctx.moveTo(-60 - k * 14, -12 + k * 6); ctx.lineTo(-40 - k * 14, -12 + k * 6); ctx.stroke(); } // speed lines
   ctx.restore();
 }
+/* the hem of Lyra's robe: from foot to foot, but never narrower than a robe is (it used to pinch to a point whenever her feet passed each other) */
+const lyHem = (J, n, sway) => { const A = [J.f2[0] - n[0] * 8 - sway, J.f2[1] + 10], B = [J.f1[0] + n[0] * 8 + sway, J.f1[1] + 10]; if (n[0] < 0.75) return [A, B]; const a = Math.min(J.f1[0], J.f2[0]), b = Math.max(J.f1[0], J.f2[0]), c = (a + b) / 2, w = Math.max(21, (b - a) / 2 + 8), y = Math.min(J.f1[1], J.f2[1]) + 8, dy = clampN((B[1] - A[1]) * 0.25, 4); return [[c - w - sway - 2, y + dy], [c + w + sway * 0.5 - 2, y - dy]]; };
+const clampN = (v, m) => Math.max(-m, Math.min(m, v));
 function drawLyra(J, C, o) {
   const t = globalT, td = J.td, n = [td[1], -td[0]];
   // long silver hair streaming behind
@@ -230,19 +233,18 @@ function drawLyra(J, C, o) {
   // back arm in a wide sleeve
   seg(J.sh, J.e2, 11, C.robeB); seg(J.e2, J.h2, 12, C.robeB); dot(J.h2, 4.6, C.skin);
   // the robe: shoulders down past the knees, flaring with the legs
-  const sway = Math.sin(t * 0.09) * 3;
+  const sway = Math.sin(t * 0.09) * 3, [hA, hB] = lyHem(J, n, sway);
   ctx.fillStyle = C.robe; ctx.beginPath();
   ctx.moveTo(J.sh[0] - n[0] * 11, J.sh[1] - n[1] * 11);
   ctx.lineTo(J.hip[0] - n[0] * 15, J.hip[1] - n[1] * 15);
-  ctx.lineTo(J.f2[0] - n[0] * 8 - sway, J.f2[1] + 10);
-  ctx.lineTo(J.f1[0] + n[0] * 8 + sway, J.f1[1] + 10);
+  ctx.lineTo(hA[0], hA[1]); ctx.quadraticCurveTo((hA[0] + hB[0]) / 2, (hA[1] + hB[1]) / 2 - 4, hB[0], hB[1]);
   ctx.lineTo(J.hip[0] + n[0] * 15, J.hip[1] + n[1] * 15);
   ctx.lineTo(J.sh[0] + n[0] * 11, J.sh[1] + n[1] * 11);
   ctx.closePath(); ctx.fill();
   ctx.strokeStyle = C.trim; ctx.lineWidth = 2.2;
-  ctx.beginPath(); ctx.moveTo(J.f2[0] - n[0] * 8 - sway, J.f2[1] + 10); ctx.lineTo(J.f1[0] + n[0] * 8 + sway, J.f1[1] + 10); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(hA[0], hA[1]); ctx.quadraticCurveTo((hA[0] + hB[0]) / 2, (hA[1] + hB[1]) / 2 - 4, hB[0], hB[1]); ctx.stroke();
   seg([J.sh[0] + td[0] * 2, J.sh[1] + td[1] * 2], [J.hip[0] + n[0] * 3, J.hip[1] + n[1] * 3], 2.4, C.trim);
-  foot(J.k2, J.f2, 7, 5.5, C.shoe); foot(J.k1, J.f1, 7, 5.5, C.shoe);
+  foot(J.k2, J.f2, 9, 6.5, C.shoe); foot(J.k1, J.f1, 9, 6.5, C.shoe);
   // sash with tails
   const bp = [J.hip[0] + td[0] * 10, J.hip[1] + td[1] * 10];
   seg([bp[0] - n[0] * 13, bp[1] - n[1] * 13], [bp[0] + n[0] * 13, bp[1] + n[1] * 13], 6, C.sash);
@@ -314,21 +316,24 @@ function drawPaladin(J, C, o) {
   // back leg: greave, knee cop, sabaton
   seg(J.hip, J.k2, 14, C.plateD); seg(J.k2, J.f2, 12, C.plateD); dot(J.k2, 6.6, C.plateB); foot(J.k2, J.f2, 10, 8.5, C.plateD);
   // back arm (it carries the shield)
-  seg(J.sh, J.e2, 12, C.plateD); seg(J.e2, J.h2, 11, C.plateD); dot(J.e2, 6, C.plateB); dot(J.h2, 6.5, C.plateD);
-  // tabard over the breastplate, with the cross
-  seg(J.hip, J.sh, 26, C.plate);
-  seg([J.hip[0] + n[0] * 5, J.hip[1] + n[1] * 5], [J.sh[0] + n[0] * 5 - td[0] * 4, J.sh[1] + n[1] * 5 - td[1] * 4], 4, C.plateB); // edge of the breastplate
-  { const a = mid(J.hip, J.sh, 0.1), k = mid(mid(J.k1, J.k2, 0.5), J.hip, 0.25);
-    ctx.fillStyle = C.tabard; ctx.beginPath();
-    ctx.moveTo(J.sh[0] - n[0] * 9 - td[0] * 6, J.sh[1] - n[1] * 9 - td[1] * 6); ctx.lineTo(J.sh[0] + n[0] * 9 - td[0] * 6, J.sh[1] + n[1] * 9 - td[1] * 6);
-    ctx.lineTo(a[0] + n[0] * 11, a[1] + n[1] * 11); ctx.lineTo(k[0] + n[0] * 10, k[1] - 6); ctx.lineTo(k[0] - n[0] * 10, k[1] - 6); ctx.lineTo(a[0] - n[0] * 11, a[1] - n[1] * 11);
-    ctx.closePath(); ctx.fill();
-    const c = mid(J.hip, J.sh, 0.6); seg([c[0] - td[0] * 14, c[1] - td[1] * 14], [c[0] + td[0] * 10, c[1] + td[1] * 10], 4.4, C.cross); seg([c[0] - n[0] * 8, c[1] - n[1] * 8], [c[0] + n[0] * 8, c[1] + n[1] * 8], 4.4, C.cross); }
+  const lit = !o.tint && !o.flash, T = (a, b) => [J.sh[0] + n[0] * a + td[0] * (b - 48), J.sh[1] + n[1] * a + td[1] * (b - 48)], S1 = J.s1 || J.sh, S2 = J.s2 || J.sh; // (T: across the chest, up the chest; 48 = the neck)
+  const poly = (c, ...q) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); for (let i = 1; i < q.length; i++) q[i].length === 4 ? ctx.quadraticCurveTo(q[i][0], q[i][1], q[i][2], q[i][3]) : ctx.lineTo(q[i][0], q[i][1]); ctx.closePath(); ctx.fill(); }, qc = (a, b) => [a[0], a[1], b[0], b[1]];
+  paladinArm(S2, J.e2, J.h2, C, lit, C.plateD, C.plateB, false);
+  // the breastplate: one curved plate, fullest over the ribs, shaded at the back, a lit edge at the front
+  seg(J.hip, T(0, 22), 24, C.plate);
+  poly(C.plate, T(-12, 12), qc(T(-15, 32), T(-9, 46)), T(8, 47), qc(T(17.5, 36), T(12.5, 12)));
+  poly(C.plateB, T(-12, 12), qc(T(-15, 32), T(-9, 46)), T(-5, 46), qc(T(-10, 30), T(-7, 12)));
+  if (lit) { const a = T(12.4, 18), b = T(15.6, 35), c = T(8.5, 45); ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(b[0], b[1], c[0], c[1]); ctx.stroke(); }
+  { const k = mid(mid(J.k1, J.k2, 0.5), J.hip, 0.25), a = mid(J.hip, J.sh, 0.1); // the surcoat over it, open at the neck, with the cross
+    poly(C.tabard, T(-8, 41), qc(T(1, 35), T(9.5, 40)), qc(T(12.5, 28), [a[0] + n[0] * 11, a[1] + n[1] * 11]), [k[0] + n[0] * 10, k[1] - 6], [k[0] - n[0] * 10, k[1] - 6], [a[0] - n[0] * 11, a[1] - n[1] * 11]);
+    if (lit) { seg(T(1.6, 46), T(1.6, 39.5), 1.3, 'rgba(255,255,255,.6)'); seg(T(0, 46), T(0, 39), 1.2, 'rgba(60,72,92,.35)'); seg(T(-7, 38), T(-9.4, 12), 2, 'rgba(70,84,110,.16)'); } // (the ridge down the plate, the fold at the side)
+    seg(T(3.5, 15), T(3.5, 33), 4.2, C.cross); seg(T(-3.5, 26.5), T(10, 26.5), 4.2, C.cross); }
   const bp = mid(J.hip, J.sh, 0.12); seg([bp[0] - n[0] * 13, bp[1] - n[1] * 13], [bp[0] + n[0] * 13, bp[1] + n[1] * 13], 6, C.trimB); dot(bp, 3.6, C.trim); // sword belt and buckle
   // front leg
   seg(J.hip, J.k1, 14, C.plate); seg(J.k1, J.f1, 12, C.plate); dot(J.k1, 7, C.plateB); seg(mid(J.k1, J.f1, 0.25), mid(J.k1, J.f1, 0.75), 2, C.plateB); foot(J.k1, J.f1, 10, 8.5, C.plateB);
   // head: a great helm with a visor slit, gold trim and a red plume
   seg(J.sh, J.head, 10, C.plateD);
+  poly(C.plateB, T(-10, 44), T(-7, 54), T(7.5, 54), T(10.5, 44), qc(T(0, 40), T(-10, 44))); if (lit) seg(T(-7.6, 49), T(8.8, 49), 1.1, 'rgba(60,72,92,.45)'); { const a = T(-10, 44), b = T(0, 40), c = T(10.5, 44); ctx.strokeStyle = C.trim; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(b[0], b[1], c[0], c[1]); ctx.stroke(); } // the gorget
   ctx.save(); ctx.translate(J.head[0], J.head[1]); ctx.rotate(-Math.atan2(td[0], td[1]));
   for (let i = 0; i < 5; i++) seg([-2 - i * 3, 13], [-10 - i * 4.5, 15 - i * 2 + Math.sin(t * 0.15 + i) * 1.5], 5 - i * 0.6, C.plume); // plume streaming back
   ctx.fillStyle = C.plate; ctx.beginPath(); ctx.moveTo(-11, -12); ctx.lineTo(10, -12); ctx.lineTo(12, 4); ctx.quadraticCurveTo(10, 14, 0, 14); ctx.quadraticCurveTo(-11, 14, -12, 4); ctx.closePath(); ctx.fill();
@@ -352,11 +357,21 @@ function drawPaladin(J, C, o) {
     }
     if (o.bladeHalo) { const an = globalT * 0.42; ctx.save(); ctx.translate(J.hip[0], J.sh[1] - 10); ctx.rotate(an); drawGreatsword({ h1: [0, 0], e1: [-1, 0], sh: [0, 0] }, C, { staffSpin: 0 }); ctx.restore(); }
   }
-  // front arm: pauldron, vambrace, gauntlet
-  seg(J.sh, J.e1, 12, C.plate); seg(J.e1, J.h1, 11, C.plate); dot(J.e1, 6, C.plateB); dot(J.h1, 7, C.plateB);
-  ctx.fillStyle = C.plateB; ctx.beginPath(); ctx.arc(J.sh[0], J.sh[1], 14, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = C.plate; ctx.beginPath(); ctx.arc(J.sh[0] + 1, J.sh[1] + 1, 11.5, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = C.trim; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(J.sh[0], J.sh[1], 12.5, Math.PI * 1.1, Math.PI * 1.95); ctx.stroke();
+  paladinArm(S1, J.e1, J.h1, C, lit, C.plate, C.plateB, true); // front arm: pauldron, vambrace, gauntlet
+}
+/* one armoured arm: upper arm, a cop on the elbow, a vambrace that narrows to the wrist, a gauntlet with a flared cuff, and three curved lames on the shoulder that turn with the upper arm */
+function paladinArm(s, e, h, C, lit, main, dark, front) {
+  const dir = (a, b) => { const x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; return [x / l, y / l, l]; }, u = dir(s, e), v = dir(e, h), ln = 'rgba(50,62,84,.5)';
+  const at = (o, d, a, w) => [o[0] + d[0] * a - d[1] * w, o[1] + d[1] * a + d[0] * w], side = u[0] * v[1] - u[1] * v[0] > 0 ? -1 : 1, top = u[0] >= 0 ? 1 : -1; // (side: the outside of the elbow; top: the side of the shoulder the light falls on)
+  const shape = (c, q) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); for (let i = 1; i < q.length; i++) q[i][2] ? ctx.quadraticCurveTo(q[i][0][0], q[i][0][1], q[i][1][0], q[i][1][1]) : ctx.lineTo(q[i][0], q[i][1]); ctx.closePath(); ctx.fill(); };
+  seg(s, e, 10, main);
+  shape(main, [at(e, v, -1, 5.2), at(e, v, v[2] * 0.4, 5.6), at(e, v, v[2] - 3, 3.8), at(e, v, v[2] - 3, -3.8), at(e, v, v[2] * 0.4, -5.6), at(e, v, -1, -5.2)]);
+  if (lit) seg(at(e, v, 6, side * 2.6), at(e, v, v[2] - 9, side * 2), 1.3, front ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.2)');
+  dot(e, 5.3, dark); { const m = [u[0] - v[0], u[1] - v[1]], l = Math.hypot(m[0], m[1]); if (l > 0.3) { const p = [e[0] + m[0] / l * 7.4, e[1] + m[1] / l * 7.4]; shape(dark, [[e[0] - m[1] / l * 4.6, e[1] + m[0] / l * 4.6], p, [e[0] + m[1] / l * 4.6, e[1] - m[0] / l * 4.6]]); } } // the cop, pointed on the outside
+  shape(dark, [at(h, v, -11, 6.2), at(h, v, -4, 4.4), at(h, v, -4, -4.4), at(h, v, -11, -6.2)]); dot(h, 5.4, dark); if (lit) { seg(at(h, v, -11, 5.6), at(h, v, -11, -5.6), 1.3, C.trim); seg(at(h, v, 1, 3.6), at(h, v, 1, -3.6), 1.1, ln); } // cuff and knuckles
+  for (const [d, w] of [[11, 6.6], [6.4, 7.4], [1.4, 8]]) { const up = d < 2; shape(up ? main : dark, up ? [at(s, u, d, w), [at(s, u, -9.5, w * 0.95), at(s, u, -8, 0), 1], [at(s, u, -9.5, -w * 0.95), at(s, u, d, -w), 1], [at(s, u, d + 5, 0), at(s, u, d, w), 1]] : [at(s, u, d - 6, w), at(s, u, d, w), [at(s, u, d + 4.6, 0), at(s, u, d, -w), 1], at(s, u, d - 6, -w)]);
+    if (up || lit) { const a = at(s, u, d, w), m = at(s, u, d + 4.8, 0), b = at(s, u, d, -w); ctx.strokeStyle = up ? C.trim : ln; ctx.lineWidth = up ? 1.5 : 1.1; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(m[0], m[1], b[0], b[1]); ctx.stroke(); } }
+  if (lit && front) seg(at(s, u, -1, top * 4.6), at(s, u, -6.2, top * 2.2), 1.6, 'rgba(255,255,255,.75)');
 }
 // Lyra's staff: a slender rod topped with a glowing crystal; she points it to cast
 function drawMageStaff(J, C, o) {

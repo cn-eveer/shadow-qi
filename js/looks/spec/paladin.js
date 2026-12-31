@@ -37,7 +37,7 @@ const put = (pts, x, y, r, sx, sy) => { const c = Math.cos(r * RAD), s = Math.si
 /* a hard star where it struck: uneven points, long ones forward */
 const star = (x, y, r, ang, seed, cols) => { if (r < 2) return; for (const [c, k] of cols) { const p = [], n = 9; for (let i = 0; i < n * 2; i++) { const q = (ang + i * 180 / n) * RAD, f = 0.62 + 0.38 * Math.cos(q - ang * RAD), L = i % 2 ? 0.26 : (0.5 + 0.55 * rnd(seed + i)) * (0.55 + 0.6 * f); p.push([x + Math.cos(q) * r * L * k, y + Math.sin(q) * r * L * k]); } SP.fp(p, c); } };
 const rim = e => [e.J.h2[0] + 25, e.J.h2[1] - 8]; // the front of his shield, as drawn
-const blade = e => { const w = e.mv.wrist || 0, th = Math.atan2(e.J.h1[1] - e.J.e1[1], e.J.h1[0] - e.J.e1[0]) + w, L = 116 * (e.f.ch.scale || 1); return { h: e.J.h1, th, tip: [e.J.h1[0] + Math.cos(th) * L, e.J.h1[1] + Math.sin(th) * L] }; };
+const blade = e => { const q = AL_TH(e.f), th = q != null ? q : Math.atan2(e.J.h1[1] - e.J.e1[1], e.J.h1[0] - e.J.e1[0]) + (e.mv.wrist || 0), L = 116 * (e.f.ch.scale || 1); return { h: e.J.h1, th, tip: [e.J.h1[0] + Math.cos(th) * L, e.J.h1[1] + Math.sin(th) * L] }; };
 
 
 /* ================= the steel ================= */
@@ -71,7 +71,7 @@ const KS = {
     const g = back(lin(a, -2, 1)), at = cres(x - 60, y, () => 60, -66 * g, 54 * g, 21 * g, 1), P = steel(at, 0, 1, a < 1 ? 9 : 15); if (a < 3) paint(P, NAVY, 4.5); else fly(P, a - 2, NAVY, 4, { from: [x - 60, y], v: 3, push: 2.4, up: 1, life: 14 });
     if (e.hit > 0) { star(x + 4, y, 44 * (1 - lin(e.hit, 1, 5)), 0, 3, ICE); filings(x, y, e.hit, 26, 5, 6, 62, 7); } },
   fall(e) { const a = when(e), B = blade(e); if (a < -2) return gleam(B.h, B.tip, e.y > 6 ? 0 : lin(e.t, e.S - 9, e.S - 2), 4.5);
-    if (a < -1) return; const [cx, cy, rf, A0, A1] = sweep(B, a), at = cres(cx, cy, rf, A0, A1, 30, 1, 1.25), P = steel(at, 0, a < 0 ? 0.6 : 1, 14);
+    if (a < -1 || (a <= 0 && e.y <= 6 && (e.mv.kLeapN != null ? e.mv.kLeapN > 0 && !(e.hit > 0) : e.dist > 188))) return; const [cx, cy, rf, A0, A1] = sweep(B, a), at = cres(cx, cy, rf, A0, A1, 30, 1, 1.25), P = steel(at, 0, a < 0 ? 0.6 : 1, 14);
     if (a < 3) paint(P, NAVY, 4.5); else fly(P, a - 2, NAVY, 4, { from: [70, 70], v: 4.2, push: 1.6, up: 1.4, life: 13, spin: 40 });
     if (e.hit > 0) { const x = near(e, 14, 70, 140), y = 52; star(x, y, 46 * (1 - lin(e.hit, 1, 5)), -50, 11, ICE); filings(x, y, e.hit, 22, 15, 20, 80, 7); } else if (e.y < 8 && a >= 0) filings(B.tip[0], 4, a, 10, 25, 70, 50, 5); },
   edge(e) { const a = e.t - e.S, R = rim(e), x0 = R[0] - 18; if (a < -1) return gleam([R[0] - 38, R[1] + 24], [R[0] - 19, R[1] - 36], lin(e.t, e.S - 8, e.S - 2), 5);

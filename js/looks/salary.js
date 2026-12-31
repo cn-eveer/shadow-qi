@@ -34,6 +34,7 @@ const CUT = { 'Business Card Jab': ['lance', .72, 15], 'Shin Kick': ['cres', .8,
 const HEAVY = /Swing|Uppercut|Sweep|Trip|Panic|Smash|Drop|Plunge|Maul|Geyser|Lunge|Holy|Wing/;
 function normal(e, P) { const l = e.label, m = e.mv, tech = !m.normal && !m.inString, c = CUT[l], B_ = boxOf(e);
   const o = { s: c && c[0], k: c ? c[1] : tech ? 1.25 : 1, W: c ? c[2] : 28, R: tech ? 40 : 32, len: c && c[0] === 'lance' ? (/Jab|Stab|Flick|Prick/.test(l) ? 46 : 80) : 130, ext: 18 }; if (c && c[3]) o.arc = c[3];
+  if (e.f.taMode && (!c || c[0] === 'lance')) { const J = e.J; o.len = clamp(Math.max(J.h1[0], J.h2[0]) - J.sh[0] + 4, 24, 46); o.W *= .72; } // (possessed: the light starts at the hand, in front of the shoulder)
   const R = LT.strike(e, P, o); if (!R || R.B.a <= 0) return; const B = R.B, q = R.p, f = R.f;
   if (/Sweep|Trip/.test(l) && R.L.piv) { const piv = R.L.piv, r = Math.hypot(q[0] - piv[0], q[1] - piv[1]) + 2, a = Math.atan2(q[1] - piv[1], q[0] - piv[0]) / RAD, arc = o.arc || [a + 105, a]; ink(piv[0], piv[1], r * .82, r * .82, arc[0], arc[1], 7 * o.k, clamp((B.a - 4) / 9, 0, 1)); }
   const hx = Math.min(q[0] + 30, Math.max(q[0] + 8, e.dist - 14));
@@ -182,8 +183,9 @@ function fx(e) { const f = e.f, P = pal(f), st = e.state, m = e.mv;
   if (e.id === 'specPower') return power(e);
   if (e.sup) { const H = m.kHits || []; if (H.length && SUP[m.id]) SUP[m.id][1](e, H, f.mf); return; }
   if (m.grab || m.kGrab || String(m.id).startsWith('grab')) { const h = e.J.h1; if (e.t < e.S) LT.glint(h[0] + 8, h[1], 13, P, e.wind); else if (e.hit > 0) flecks(h[0] + 14, h[1], e.hit - 1, 5, P, 12, 1.8); return; }
-  if (technique(e, P, e.label)) return;
-  normal(e, P); }
+  if (f.taMode && e.label === 'Beckon') { const h = e.J.h1, k = clamp((e.t - 5) / 4, 0, 1) * clamp((e.end + 4 - e.t) / 6, 0, 1); if (k > 0) LT.glint(h[0] + 9, h[1] + 7, 13, P, k * (.75 + .25 * Math.sin(e.t * .5))); return; } // (one finger, no blade)
+  const face = f.taMode && e.J.head; if (face) { ctx.save(); ctx.beginPath(); ctx.rect(-1500, -1500, 3000, 3000); ctx.moveTo(face[0] + 17, face[1]); ctx.arc(face[0], face[1], 17, 0, TAU); ctx.clip('evenodd'); } // (possessed: no light over his face, it passes behind the head)
+  try { if (!technique(e, P, e.label)) normal(e, P); } finally { if (face) ctx.restore(); } }
 
 /* ---------- the body: a coil before the blow, a little overshoot after; the win performance ---------- */
 const W = (t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l, hd) => LK.P(t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l, { hd });

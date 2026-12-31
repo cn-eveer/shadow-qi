@@ -334,7 +334,7 @@ const pose = (e, p) => { if (RAW) return null; const f = e.f, st = e.state; if (
   if (!q) return null; return lvlHead(q); };
 /* the short sword / kunai in his closed hand */
 const held = e => { const l = (e.mv && e.mv.label) || '', J = e.J; if (e.sup) return; const dir = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) / RAD; const sword = /Tiger Claw|Rising Fang/i.test(l) && !e.air; if (!sword) return;
-  const al = clamp(e.t / 4, 0, 1) * clamp((e.end + e.rc - e.t) / 5, 0, 1), a = dir(J.e1, J.h1) + (/Tiger/.test(l) ? (e.t < e.S ? 40 : 22) : 0); LK.alpha(al, () => LK.at(J.h1[0], J.h1[1], a * RAD, () => { const len = /Tiger/.test(l) ? 46 : 26; fp([[3, 1.8], [len - 7, 2.4], [len, -1], [3, -1.8]], '#dfe8f8'); LK.line([[3, 1.8], [len - 7, 2.4], [len, -1]], 1.1, '#ffffff'); LK.line([[3, -4.5], [3, 4.5]], 2.6, '#8a96b4'); LK.line([[-9, 0], [2, 0]], 3.4, '#8c0f24'); })); };
+  const al = clamp(e.t / 4, 0, 1) * clamp((e.end + e.rc - e.t) / 5, 0, 1), a = dir(J.e1, J.h1) + (/Tiger/.test(l) ? (e.t < e.S ? 40 : 22) : e.t > e.end + 3 ? 180 : 0); /* (Rising Fang ends with the blade reversed along the forearm) */ LK.alpha(al, () => LK.at(J.h1[0], J.h1[1], a * RAD, () => { const len = /Tiger/.test(l) ? 46 : 26; fp([[3, 1.8], [len - 7, 2.4], [len, -1], [3, -1.8]], '#dfe8f8'); LK.line([[3, 1.8], [len - 7, 2.4], [len, -1]], 1.1, '#ffffff'); LK.line([[3, -4.5], [3, 4.5]], 2.6, '#8a96b4'); LK.line([[-9, 0], [2, 0]], 3.4, '#8c0f24'); })); };
 
 /* ---- behind ---- */
 const hid = e => e.f.shadow || e.f.kRabbit;

@@ -8,7 +8,7 @@ const ga = (al, fn) => { if (al <= .01) return; ctx.save(); ctx.globalAlpha *= M
 const taper = (pts, w, col) => LK.stroke(pts, u => .15 + Math.sin(u * 3.14) * w, [[1, col]]);
 const S = e => e.f.ch.scale || 1;
 /* the blade as drawn: hand, direction, tip */
-const sword = e => { const J = e.J, w = e.mv && e.mv.wrist != null ? e.mv.wrist : .6, th = Math.atan2(J.h1[1] - J.e1[1], J.h1[0] - J.e1[0]) + w, u = [Math.cos(th), Math.sin(th)], L = (116 + (e.mv && e.mv.staffExt || 0)) * S(e); return { h: J.h1, u, tip: [J.h1[0] + u[0] * L, J.h1[1] + u[1] * L] }; };
+const sword = e => { const J = e.J, w = e.mv && e.mv.wrist != null ? e.mv.wrist : .6, q = AL_TH(e.f), th = q != null ? q : Math.atan2(J.h1[1] - J.e1[1], J.h1[0] - J.e1[0]) + w, u = [Math.cos(th), Math.sin(th)], L = (116 + (e.mv && e.mv.staffExt || 0)) * S(e); return { h: J.h1, u, tip: [J.h1[0] + u[0] * L, J.h1[1] + u[1] * L] }; };
 const shieldC = e => [e.J.h2[0] + 6 * S(e), e.J.h2[1] - 6 * S(e)];
 /* THE cut: a crescent of morning light with a leaded inner line and two short mullions, like one pane of a tall window */
 const pane = (cx, cy, rx, ry, a0, a1, W, k, f) => { if (k <= 0 || f >= 1) return; LT.cres(cx, cy, rx, ry, a0, a1, W, P, k, f);

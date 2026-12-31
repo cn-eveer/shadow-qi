@@ -59,7 +59,7 @@ function pose(e, p) {
   if (k === 'gd' && t > S - 3 && t <= S + e.ac) q = s;
   return { ...p, ...q }; }
 /* ---- blows: light from the real tip of the stones */
-const STY = { lp: ['lance', 22], lp2: ['lance', 24], lowp: ['lance', 20], lowj: ['lance', 26], lowk: ['floor', 24], ring: ['cres', 34, 150, 4], hp: ['cres', 36, 118, -6], upper: ['cres', 36, -70, 66], rise: ['cres', 26, -55, 50], ham: ['cres', 44, 130, -20], gd: ['lance', 40], grab: ['none', 0], order: ['none', 0] };
+const STY = { lp: ['lance', 22], lp2: ['lance', 24], lowp: ['lance', 20], lowj: ['lance', 26], lowk: ['floor', 24], ring: ['cres', 34, 66, 4], hp: ['cres', 36, 118, -6], upper: ['cres', 36, -70, 66], rise: ['cres', 26, -55, 50], ham: ['cres', 44, 130, -20], gd: ['lance', 40], grab: ['none', 0], order: ['none', 0] };
 function tipOf(e) { const g = e.f.golem, a = act(e.f), B = g && g.orbB && a && g.orbAct === a.id && g.orbB.length ? g.orbB[g.orbB.length - 1] : null; if (B) return [(B.cx - e.f.x - (e.f.animDX || 0)) * e.d, B.cy];
   const J = e.J, k = /Kick|Sweep|Thrust|Ring$|Roll/.test(e.label || '') ? 'f' : 'h', q = J[k + '1'][0] > J[k + '2'][0] ? J[k + '1'] : J[k + '2']; return [q[0] + 18, q[1]]; }
 function blow(e) { if (!e.mv) return; const k = e.air ? 'air' : kindOf(e), a = e.f.mf - e.mv.startup, T = e.f.alT && e.f.alT.mv === e.mv ? e.f.alT : (e.f.alT = { mv: e.mv, p: null, hit: 0 });
