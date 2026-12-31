@@ -116,7 +116,7 @@ const hairTail = (e) => { const J = e.J; if (!J.head) return; const t = e.fr, ai
   stroke(pts.slice().reverse(), u => 8 * u + 1, [[1, '#c9c2e8'], [.55, '#f1eefc']]); stroke(pts.map(([x, y], i) => [x + i, y - i * 2.2]).reverse(), u => 4 * u + 1, [[1, '#c9c2e8']]);
   if (!casting) { const h = J.hip; const r = []; for (let i = 0; i <= 6; i++) { const u = i / 6; r.push([h[0] - 6 + (air ? -26 : -60) * u, h[1] - 8 + (air ? clamp(-vy * 4, -50, 40) : -22) * u + Math.sin(u * 4 - t * .2) * 5 * u]); }
     stroke(r.reverse(), u => 12 * u + .5, [[1, C.ol, 2.5], [1, '#4a2370'], [.3, C.m]]); } };
-const staffTop = e => { const J = e.J, s = e.f.ch.scale || 1; let ux = J.h1[0] - J.e1[0], uy = J.h1[1] - J.e1[1] + 9 * s; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L; return [J.h1[0] + ux * 163 * s, J.h1[1] + uy * 163 * s, Math.atan2(uy, ux)]; };
+const staffTop = e => { const Z = typeof lyStaffAt === 'function' && lyStaffAt(e); if (Z) return Z; const J = e.J, s = e.f.ch.scale || 1; let ux = J.h1[0] - J.e1[0], uy = J.h1[1] - J.e1[1] + 9 * s; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L; return [J.h1[0] + ux * 163 * s, J.h1[1] + uy * 163 * s, Math.atan2(uy, ux)]; };
 
 /* ---------- layers ---------- */
 const supK = e => { const tot = e.S + e.ac + e.rc; return { in: eo(e.t / 16), brk: clamp((e.t - (e.S + e.ac - 2)) / 16, 0, 1), tot }; };

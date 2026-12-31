@@ -88,7 +88,7 @@ function opRenderMatch(i, k) { // the live game, filmed: zoomed in on the fight,
   if (game.superFlash) drawSuperFX(false);
   for (const f of fighters) if (!f.hidden && !f.shadow) drawShadow(f.x, f.y, f.ch.scale);
   const behind = t => t === 'clone' || t === 'decoy' || t === 'guardShadow';
-  drawProjs(projs.filter(p => behind(p.type)));
+  drawProjs(projs.filter(p => behind(p.type) || p.coreBeam));
   for (const f of fighters) if (f.golem && typeof drawGolemBack === 'function') drawGolemBack(f);
   if (typeof knBack === 'function') for (const f of fighters) knBack(f); // (Kanade's band-mates and stage, behind everyone)
   for (const f of fighters) if (f.spirit) { if (f.alt) drawInAltHue(() => drawSpirit(f)); else drawSpirit(f); } // Kuro's spirit animals, behind everyone (the second fighter's in another hue)
@@ -96,7 +96,7 @@ function opRenderMatch(i, k) { // the live game, filmed: zoomed in on the fight,
   for (const f of fighters) if (f.golem) drawGolemFront(f); // (Magnum Opus: the stones flying onto them, and the shell of rock)
   if (typeof knFront === 'function') for (const f of fighters) knFront(f); // (Kanade's sounds, and whoever he put to sleep)
   drawFlood(); // (the Great Flood's water shows in the reel too)
-  drawProjs(projs.filter(p => !behind(p.type)));
+  drawProjs(projs.filter(p => !behind(p.type) && !p.coreBeam));
   drawParts();
   ctx.restore();
   untweenFighters(held); // (back to where the game has them)
@@ -520,6 +520,7 @@ function showSplash() { // the first screen: a click or key starts the opening m
 // Between two game steps (60 a second) the fighters are drawn part of the way from where they were to where they are, body pose included,
 // so motion is smooth on 90–144 Hz screens and when a frame comes late. (Drawing only: the game itself never sees these positions.)
 function tweenFighters(A) {
+  if (game.slowA) A = Math.min(0.999, (game.slowA - 1 + A) / 2); // (slow motion: half a step per picture)
   const held = fighters.map(f => [f.x, f.y, f.pose, f.hipUp]);
   for (const f of fighters) if (f.tw && A > 0 && A < 1 && Math.abs(f.x - f.tw[0]) < 90 && Math.abs(f.y - f.tw[1]) < 90) { // (a jump cut — a reset, a teleport — isn't smoothed)
     f.x = lerp(f.tw[0], f.x, A); f.y = lerp(f.tw[1], f.y, A); f.hipUp = lerp(f.tw[3], f.hipUp, A); if (f.tw[2] && f.pose && f.tw[2] !== f.pose) f.pose = lerpPose(f.tw[2], f.pose, A); }
@@ -534,11 +535,20 @@ function untweenFighters(held) { fighters.forEach((f, n) => { if (held[n]) [f.x,
 // ---------- the battle camera ----------
 // Street Fighter 6's framing: a fighter stands about 40% of the screen's height (here 1.5× the stage drawing: about 215 of 540 px), the camera holds both of them in shot and
 // follows them along the stage, backing off as they move apart (or one jumps high) and coming in as they close. Nothing in the game's own numbers changes: it only films the stage closer.
-const CAM_ZMAX = 1.5, CAM = { z: 0, mx: W / 2, my: H / 2 };
+const CAM_ZMAX = 1.5, CAM = { z: 0, mx: W / 2, my: H / 2 }; let VIEW = CAM; /* (what is really on the screen: the Lv3 close-up has a camera of its own, js/looks/spec/drama.js) */
 // the stage's two walls: stone, with a bright edge and a shadow along it, drawn wherever the camera looks past the end of the stage (the fighters stop WALL_EDGE short of it)
-const WALL_EDGE = 30; let wallTile = null;
+const WALL_EDGE = 42; let wallTile = null;
+// A super darkens the whole screen with one big fill: those are kept while the clip is on and laid over the wall afterwards, or the wall would stay bright.
+let wallFills = null; { const base = ctx.fillRect; ctx.fillRect = function (x, y, w, h) { if (wallFills && this === ctx && w >= W && h >= H) wallFills.push([this.fillStyle, this.globalAlpha, this.globalCompositeOperation, this.getTransform(), x, y, w, h]); return base.call(this, x, y, w, h); }; }
+// Somebody lying, falling or reeling at the wall is drawn far enough from it to fit (the picture only: x is put back by untweenFighters).
+function wallSlide(f) { if (!f.pose || f.state === 'attack' || (f.x < WALL_R - 90 && f.x > WALL_L + 90)) return 0;
+  const J = solve(f.pose), s = f.ch.scale || 1, E = WALL_EDGE - 10; let a = 0, b = 0; for (const k in J) { const v = J[k]; if (!Array.isArray(v) || typeof v[0] !== 'number') continue; const x = f.x + (f.animDX || 0) + f.facing * s * v[0]; a = Math.max(a, x - WALL_R - E); b = Math.min(b, x - WALL_L + E); }
+  return -clamp(a > 0 ? a : b, -90, 90); }
+function wallDim() { const L = wallFills; wallFills = null; if (!L || !L.length) return; ctx.save(); ctx.beginPath(); ctx.rect(-2000, -2000, 2000 + WALL_L - WALL_EDGE, 5000); ctx.rect(WALL_R + WALL_EDGE, -2000, 3000, 5000); ctx.clip();
+  for (const [st, al, op, tr, x, y, w, h] of L) { ctx.setTransform(tr); ctx.globalAlpha = al; ctx.globalCompositeOperation = op; ctx.fillStyle = st; ctx.fillRect(x, y, w, h); } ctx.restore(); }
+const wallInView = () => { const z = VIEW.z || 1; return VIEW.mx - W / 2 / z < WALL_L - WALL_EDGE || VIEW.mx + W / 2 / z > WALL_R + WALL_EDGE; };
 function drawWalls() {
-  const z = CAM.z || 1, L = CAM.mx - W / 2 / z, R = CAM.mx + W / 2 / z, top = CAM.my - H / 2 / z - 20, bot = CAM.my + H / 2 / z + 20, xl = WALL_L - WALL_EDGE, xr = WALL_R + WALL_EDGE;
+  const z = VIEW.z || 1, L = VIEW.mx - W / 2 / z, R = VIEW.mx + W / 2 / z, top = VIEW.my - H / 2 / z - 20, bot = VIEW.my + H / 2 / z + 20, xl = WALL_L - WALL_EDGE, xr = WALL_R + WALL_EDGE;
   if (L >= xl && R <= xr) return;
   if (!wallTile) { const t = document.createElement('canvas'); t.width = 96; t.height = 64; const c = t.getContext('2d'); c.fillStyle = '#3b3050'; c.fillRect(0, 0, 96, 64); c.strokeStyle = 'rgba(15,10,30,.75)'; c.lineWidth = 2;
     for (let r = 0; r < 4; r++) { const y = r * 16; c.beginPath(); c.moveTo(0, y); c.lineTo(96, y); c.stroke(); for (let x = (r & 1) * 24 + 24; x < 120; x += 48) { c.beginPath(); c.moveTo(x - (r & 1 ? 0 : 0), y); c.lineTo(x, y + 16); c.stroke(); } }
@@ -580,6 +590,16 @@ function render() {
   }
   renderCore();
 }
+/* online and on slow devices the bars, names and counters are painted into a picture of their own every third frame and laid down from there: about 110 small drawings less per picture (1.8.8). Not in training, where the numbers must be of this very frame. */
+let HUDP = null;
+function hudNow() {
+  if (!(game.lite || game.liteM) || game.training || game.demo || TUTON) { if (HUDP) HUDP.at = -9; drawHUD(); return; }
+  if (!HUDP) { const c = document.createElement('canvas'); HUDP = { c, g: c.getContext('2d'), at: -9 }; }
+  const w = Math.ceil(W * DPR), h = Math.ceil(HUD_H * DPR), low = !!(game.combo || game.routeName), P = HUDP; if (P.c.width !== w || P.c.height !== h) { P.c.width = w; P.c.height = h; P.at = -9; }
+  if (globalT - P.at >= 3 || globalT < P.at || P.low !== low || P.r !== game.round) { const k = ctx; P.at = globalT; P.low = low; P.r = game.round; P.g.setTransform(1, 0, 0, 1, 0, 0); P.g.clearRect(0, 0, w, h); P.g.setTransform(DPR, 0, 0, DPR, 0, 0); ctx = P.g; try { drawHUD(); } finally { ctx = k; } }
+  const y = Math.min(h, Math.ceil((low ? HUD_H : HUD_TOP) * DPR)); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(P.c, 0, 0, w, y, 0, 0, w, y); ctx.imageSmoothingEnabled = true;
+}
+const HUD_TOP = 126, HUD_H = 236;
 function renderCore() {
   baseT();
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
@@ -587,17 +607,19 @@ function renderCore() {
   if (game.mode === 'opening') { renderOpening(); return; }
   const sh = game.shake, sx = sh ? vrnd(-sh, sh) : 0, sy = sh ? vrnd(-sh, sh) * 0.6 : 0;
   ctx.save(); ctx.translate(sx, sy);
-  if (!MENU_MODE() && fighters.length >= 2) { const c = battleCam(); ctx.translate(W / 2, H / 2); ctx.scale(c.z, c.z); ctx.translate(-c.mx, -c.my); } // (the battle camera: close in on the two of them, like a modern fighting game)
-  ctx.imageSmoothingQuality = 'low'; ctx.drawImage(bg, 0, 0, W, H); ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
+  if (!MENU_MODE() && fighters.length >= 2) { let c = battleCam(); if (typeof DRAMA !== 'undefined') c = DRAMA.camera(c); VIEW = c; ctx.translate(W / 2, H / 2); ctx.scale(c.z, c.z); ctx.translate(-c.mx, -c.my); } // (the battle camera: close in on the two of them, like a modern fighting game)
+  ctx.imageSmoothingQuality = 'low'; if (!(typeof DRAMA !== 'undefined' && !game.superFlash && DRAMA.covers())) ctx.drawImage(bg, 0, 0, W, H); /* (nothing is painted that a Lv3 world covers completely) */ ctx.imageSmoothingQuality = 'high'; // (the finest filter on the soft backdrop was more than half the cost of a frame and looks the same, 1.8.5)
   if (!MENU_MODE() && fighters.length >= 2) drawWalls(); // (past either end of the stage the camera shows a stone wall, so it is plain where the stage stops)
   if (MENU_MODE() || !fighters.length) { drawPreview(); ctx.restore(); return; }
   if (game.superFlash) drawSuperFX(false);
-  { ctx.save(); baseT(); drawHUD(); ctx.restore(); } // (the bars are drawn behind the fighters: one who jumps up passes in front of them)
+  if (typeof DRAMA !== 'undefined') DRAMA.back(); // (a Lv3 brings its own world: js/looks/spec/drama.js)
+  { ctx.save(); baseT(); hudNow(); ctx.restore(); } // (the bars are drawn behind the fighters: one who jumps up passes in front of them)
   const held = tweenFighters(RENDER_ALPHA); // (drawn in between the last two game steps: smooth on any screen)
   const behind = t => t === 'clone' || t === 'decoy' || t === 'guardShadow';
+  const clipW = wallInView(); if (clipW) { ctx.save(); ctx.beginPath(); ctx.rect(WALL_L - WALL_EDGE, -2000, WALL_R - WALL_L + 2 * WALL_EDGE, 5000); ctx.clip(); wallFills = []; for (const f of fighters) f.x += wallSlide(f); } // (1.8.8, owner: nothing goes over the wall: fighters, attacks and light end where the stone begins)
   try {
   for (const f of fighters) if (!f.hidden && !f.shadow) drawShadow(f.x, f.y, f.ch.scale);
-  drawProjs(projs.filter(p => behind(p.type)));
+  drawProjs(projs.filter(p => behind(p.type) || p.coreBeam));
   for (const f of fighters) if (f.golem && typeof drawGolemBack === 'function') drawGolemBack(f);
   if (typeof knBack === 'function') for (const f of fighters) knBack(f); // (Kanade's band-mates and stage, behind everyone)
   for (const f of fighters) if (f.spirit) { if (f.alt) drawInAltHue(() => drawSpirit(f)); else drawSpirit(f); } // Kuro's spirit animals, behind everyone (the second fighter's in another hue)
@@ -605,11 +627,12 @@ function renderCore() {
   for (const f of order) drawFighter(f);
   for (const f of fighters) if (f.golem) drawGolemFront(f); // (Hohen: the golem's stones flying onto him, or onto them)
   if (typeof knFront === 'function') for (const f of fighters) knFront(f); // (Kanade's sounds, and whoever he put to sleep)
-  } finally { untweenFighters(held); }
+  } catch (e) { wallFills = null; throw e; } finally { untweenFighters(held); }
   drawFlood(); // the Great Flood's water, over their feet
-  drawProjs(projs.filter(p => !behind(p.type)));
+  drawProjs(projs.filter(p => !behind(p.type) && !p.coreBeam));
   for (const f of fighters) { const mv = f.move; if (f.state === 'attack' && mv && mv.giantFist && mv.gfSweep && typeof drawGiantFistTop === 'function') drawGiantFistTop(f); } // (1.7.19: Spirit Fist from up close: the fist on top of both bodies)
   drawParts();
+  if (clipW) { ctx.restore(); wallDim(); }
   if (game.training && game.showHitboxes) drawHitboxDebug();
   ctx.restore();
   if (!game.paused) drawAnnounce(); // keep round banners from showing through the pause menu

@@ -426,6 +426,7 @@ const HEIGHTS = {
 // Hits whose height is part of the technique's design, one hit to the next (a super's mid, then low, then overhead waves): not in the table
 const HEIGHT_BY_HIT = { ninja: ['Shadow Army'], psychic: ['Crystal Storm'] };
 const HEIGHTS_LATE = []; // (labels hit that the table doesn't list: kept as first worked out, so a test can say which to add)
+const HEIGHTS_NOW = {}, HEIGHTS_SET = { 'psychic|Sky Fist': 'mid' }; // (worked out in this match / said here because the box alone could read as a low; not in the table: its box must stay tall, it is an anti-air)
 function heightOfLabel(key, label) { const t = HEIGHTS[key]; return t && label ? t[label] : undefined; }
 // The one height of a blow: from the table (by the blow's own name, then by the technique it came out of).
 function fixedHeight(a, h, hb, d) { const r = fixedHeight0(a, h, hb, d); return h && h.proj && r === 'high' ? 'mid' : r; } // (a shot is never a high: 中段)
@@ -436,8 +437,10 @@ function fixedHeight0(a, h, hb, d) {
   const t = heightOfLabel(k, h.label) || (!h.label && heightOfLabel(k, ml)) || undefined;
   if (t) return t;
   const label = h.label || ml;
+  if (label && HEIGHTS_SET[k + '|' + label]) return HEIGHTS_SET[k + '|' + label];
   if (!label || !hb) return h.height;
+  if (HEIGHTS_NOW[k + '|' + label]) return HEIGHTS_NOW[k + '|' + label];
   const first = heightTag(h, hb, d);
-  (HEIGHTS[k] = HEIGHTS[k] || {})[label] = first; HEIGHTS_LATE.push(k + ': ' + label + ' = ' + first);
+  HEIGHTS_NOW[k + '|' + label] = first; HEIGHTS_LATE.push(k + ': ' + label + ' = ' + first); // (1.8.8: for this match only, never into the table: js/draw-pure.js)
   return first;
 }

@@ -1,0 +1,7 @@
+// Every sample combo with the opponent against the wall, against the same sample where it starts (real loop: tick()). A row = fewer steps, blows or damage at the wall.
+// window.KS = [...] in front limits it.   node tools/qa/run.js $PWD tools/qa/wall-samples.js
+trainingUpkeep = function () {}; const out = []; for (const key of window.KS || CHAR_ORDER) (COMBO_SET[key] || []).forEach((d, i) => { if (d.trick) return;
+  const run = back => { game.p1Char = key; game.p2Char = 'brawler'; game.demoSet = 'combos'; startMatch(true, false, true); setupDemo(i); game.phase = 'fight'; game.demoState.phase = 'run'; game.demoState.t = 0; rngState = 777; const [a, b] = fighters; if (back != null) { const s = WALL_R - back - b.x; a.x += s; b.x += s; if (a.golem) a.golem.x += s; }
+    let hp = b.hp, cur = null, n = 0, com = 0; const mv = []; for (let t = 0; t < 1500; t++) { tick(); if (a.state === 'attack' && a.move && (!cur || cur.mv !== a.move)) { cur = { mv: a.move, l: a.move.label, n: 0 }; mv.push(cur); } if (b.hp < hp) { n++; if (cur) cur.n++; } hp = b.hp; com = Math.max(com, b.combo || 0); if (game.demoState.phase === 'outro') break; }
+    return { s: game.demoState.i, n, dmg: Math.round((b.maxHp || 1000) - b.hp), com, miss: mv.filter(m => !m.n).map(m => m.l) }; };
+  const m = run(null); for (const back of [0, 120]) { const w = run(back); if (w.s < m.s || w.com < m.com || w.n < m.n) out.push(`${key} | ${d.name} | -${back} | steps ${m.s}>${w.s}/${d.steps.length} combo ${m.com}>${w.com} hits ${m.n}>${w.n} | ${w.miss.join(', ')}`); } }); return out;

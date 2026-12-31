@@ -34,6 +34,7 @@ const CUT = { 'Business Card Jab': ['lance', .72, 15], 'Shin Kick': ['cres', .8,
 const HEAVY = /Swing|Uppercut|Sweep|Trip|Panic|Smash|Drop|Plunge|Maul|Geyser|Lunge|Holy|Wing/;
 function normal(e, P) { const l = e.label, m = e.mv, tech = !m.normal && !m.inString, c = CUT[l], B_ = boxOf(e);
   const o = { s: c && c[0], k: c ? c[1] : tech ? 1.25 : 1, W: c ? c[2] : 28, R: tech ? 40 : 32, len: c && c[0] === 'lance' ? (/Jab|Stab|Flick|Prick/.test(l) ? 46 : 80) : 130, ext: 18 }; if (c && c[3]) o.arc = c[3];
+  if (e.f.taMode && (!c || c[0] === 'lance')) { const J = e.J; o.len = clamp(Math.max(J.h1[0], J.h2[0]) - J.sh[0] + 4, 24, 46); o.W *= .72; } // (possessed: the light starts at the hand, in front of the shoulder)
   const R = LT.strike(e, P, o); if (!R || R.B.a <= 0) return; const B = R.B, q = R.p, f = R.f;
   if (/Sweep|Trip/.test(l) && R.L.piv) { const piv = R.L.piv, r = Math.hypot(q[0] - piv[0], q[1] - piv[1]) + 2, a = Math.atan2(q[1] - piv[1], q[0] - piv[0]) / RAD, arc = o.arc || [a + 105, a]; ink(piv[0], piv[1], r * .82, r * .82, arc[0], arc[1], 7 * o.k, clamp((B.a - 4) / 9, 0, 1)); }
   const hx = Math.min(q[0] + 30, Math.max(q[0] + 8, e.dist - 14));
@@ -95,13 +96,13 @@ const train = (nose, tail, e, al, fr) => { if (nose - tail < 30) return; withA(a
     for (const wx of [x0 + 26, x0 + 52, x1 - 52, x1 - 26]) { LK.disc(wx, 11, 10, '#0b0d18'); LK.disc(wx, 11, 3.5, '#77809c'); }
     LK.line([[x0, top], [head ? x1 - 52 : x1, top]], 1.6, '#aab8e0'); } }); };
 function expressBg(e, H, mf) { const n = H.length, S0 = H[0].su, last = H[n - 1].su, T = Math.max(90, tgt(e)), out = clamp(1 - (mf - last - 8) / 14, 0, 1), al = missed(e) ? .6 : 1;
-  if (mf < S0 - 3 || out <= 0) return; const k = clamp((mf - (S0 - 3)) / 4, 0, 1), run = clamp((mf - S0) / Math.max(1, last - S0), 0, 1), j = nowHit(H, mf);
-  const nose = mf < S0 + 1 ? mix(-30, T + 26, ei(k)) : T + 26 + run * (e.sr && e.sr.far ? 60 : 150) + (j >= 0 ? 16 * clamp(1 - (mf - H[j].su + 1) / 4, 0, 1) : 0) + (mf > last && !(e.sr && e.sr.far) ? (mf - last) * 40 : 0), tail = mf > last + 6 ? -40 + (mf - last - 6) * 45 : -40;
+  if (mf < S0 - 7 || out <= 0) return; const k = clamp((mf - (S0 - 7)) / 4, 0, 1), run = clamp((mf - S0) / Math.max(1, last - S0), 0, 1), j = nowHit(H, mf);
+  const nose = mf < S0 - 2 ? mix(-30, T + 26, ei(k)) : T + 26 + run * (e.sr && e.sr.far ? 60 : 150) + (j >= 0 ? 16 * clamp(1 - (mf - H[j].su + 1) / 4, 0, 1) : 0) + (mf > last && !(e.sr && e.sr.far) ? (mf - last) * 40 : 0), tail = mf > last + 6 ? -40 + (mf - last - 6) * 45 : -40;
   train(nose, tail, e, al * out, e.fr);
   withA(al * out, () => { LT.orbL(-40, 60, 70, pal(e.f) === ANG ? ANG.halo : DEV.halo, .55); for (let i = 0; i < 5; i++) { const x = tail + ((e.fr * 43 + i * 97) % Math.max(60, nose - tail)); LK.stroke([[x - 70, 2], [x - 30, 2], [x, 2]], u => 1.6 * Math.sin(u * 3.14), [[1, CITY.core]]); } }); }
 function expressFx(e, H, mf) { const n = H.length, S0 = H[0].su, last = H[n - 1].su, T = Math.max(90, tgt(e)), j = nowHit(H, mf), al = missed(e) ? .6 : 1;
-  if (mf < S0 - 3) { const k = clamp((mf - 8) / Math.max(1, S0 - 16), 0, 1); if (mf > 8) { withA(.55, () => LK.stroke([[-30, 3], [mix(0, T, k) * .5, 4], [mix(20, T + 90, k), 3]], u => .3 + 2.8 * u * (u > .9 ? (1 - u) * 10 : 1), [[1, CITY.mid], [.35, CITY.core]])); const X = mix(-330, -105, ei(k)); for (let i = 0; i < 2; i++) LT.orbL(X + i * 15, 30 + i * 3, 4 + 7 * k, CITY.core, k); } /* two far headlights, coming */ return; }
-  const k = clamp((mf - (S0 - 3)) / 4, 0, 1), run = clamp((mf - S0) / Math.max(1, last - S0), 0, 1), nose = mf < S0 + 1 ? mix(-30, T + 26, ei(k)) : T + 26 + run * (e.sr && e.sr.far ? 60 : 150), out = clamp(1 - (mf - last - 4) / 12, 0, 1);
+  if (mf < S0 - 7) { const k = clamp((mf - 8) / Math.max(1, S0 - 16), 0, 1); if (mf > 8) { withA(.55, () => LK.stroke([[-30, 3], [mix(0, T, k) * .5, 4], [mix(20, T + 90, k), 3]], u => .3 + 2.8 * u * (u > .9 ? (1 - u) * 10 : 1), [[1, CITY.mid], [.35, CITY.core]])); const X = mix(-330, -105, ei(k)); for (let i = 0; i < 2; i++) LT.orbL(X + i * 15, 30 + i * 3, 4 + 7 * k, CITY.core, k); } /* two far headlights, coming */ return; }
+  const k = clamp((mf - (S0 - 7)) / 4, 0, 1), run = clamp((mf - S0) / Math.max(1, last - S0), 0, 1), nose = mf < S0 - 2 ? mix(-30, T + 26, ei(k)) : T + 26 + run * (e.sr && e.sr.far ? 60 : 150), out = clamp(1 - (mf - last - 4) / 12, 0, 1);
   withA(al * out, () => { LT.orbL(nose + 4, 34, 34, CITY.core, .9); LT.lance(nose, 30, nose + 190, 14, 26, CITY, 1, 0); LK.disc(nose - 2, 32, 4.5, '#ffffff'); });
   if (j < 0) return; const end = j === n - 1; pop(e, Math.min(T - 6, nose), end ? 74 : 34 + (j % 3) * 18, end ? 66 : 30, CITY, end ? -20 : j % 2 ? 30 : -10, j * 3);
   if (end) { const a = mf - H[j].su; if (a >= 0 && a < 12) withA(al, () => LT.cres(T - 80, 62, 110, 84, 80, -60, 36, CITY, clamp((a + 2) / 3, 0, 1), clamp((a - 4) / 8, 0, 1))); LT.floor(T, 120, CITY, a, 11); if (!missed(e) && e.hit > 0) flecks(T, 80, e.hit - 1, 10, pal(e.f), 14, 1.8); }
@@ -151,8 +152,9 @@ function planeFx(e, H, mf) { const n = H.length, S0 = H[0].su, last = H[n - 1].s
   if (e.hit > 0 && !missed(e)) flecks(T, FACE, e.hit - 1, end ? 9 : 2, pal(e.f), end ? 14 : 10, 1.8); }
 
 const SUP = { taPaper: [stack, paperFx], taExpress: [expressBg, expressFx], taLv2Air: [stampBg, stampFx], taLv3Air: [planeBg, planeFx] };
+const supOf = m => m.taForm && SUP[m.id + '_' + m.taForm] || SUP[m.id];
 function bg(e) { const m = e.mv; if (!m || !e.sup || !SUP[m.id]) return; const H = m.kHits || []; if (!H.length) return; const mf = e.f.mf; LT.dim(.3 * clamp(mf / 8, 0, 1) * clamp((m.startup + m.active + m.recovery - mf) / 14, 0, 1));
-  ctx.save(); ctx.translate(0, 0); SUP[m.id][0](e, H, mf); ctx.restore();
+  ctx.save(); ctx.translate(0, 0); supOf(m)[0](e, H, mf); ctx.restore();
   if (m.id === 'taExpress' && nowHit(H, mf) === H.length - 1) { const a = mf - H[H.length - 1].su; if (a >= 0 && a < 3 && !missed(e)) LT.card(e, Math.max(90, tgt(e)), 80); }
   if (m.id === 'taLv3Air' && nowHit(H, mf) === H.length - 1) { const a = mf - H[H.length - 1].su; if (a >= 0 && a < 3 && !missed(e)) LT.card(e, Math.max(90, tgt(e)), FACE); } }
 
@@ -180,10 +182,11 @@ function fx(e) { const f = e.f, P = pal(f), st = e.state, m = e.mv;
   shots(e);
   if (!m) return;
   if (e.id === 'specPower') return power(e);
-  if (e.sup) { const H = m.kHits || []; if (H.length && SUP[m.id]) SUP[m.id][1](e, H, f.mf); return; }
+  if (e.sup) { const H = m.kHits || []; if (H.length && SUP[m.id]) supOf(m)[1](e, H, f.mf); return; }
   if (m.grab || m.kGrab || String(m.id).startsWith('grab')) { const h = e.J.h1; if (e.t < e.S) LT.glint(h[0] + 8, h[1], 13, P, e.wind); else if (e.hit > 0) flecks(h[0] + 14, h[1], e.hit - 1, 5, P, 12, 1.8); return; }
-  if (technique(e, P, e.label)) return;
-  normal(e, P); }
+  if (f.taMode && e.label === 'Beckon') { const h = e.J.h1, k = clamp((e.t - 5) / 4, 0, 1) * clamp((e.end + 4 - e.t) / 6, 0, 1); if (k > 0) LT.glint(h[0] + 9, h[1] + 7, 13, P, k * (.75 + .25 * Math.sin(e.t * .5))); return; } // (one finger, no blade)
+  const face = f.taMode && e.J.head; if (face) { ctx.save(); ctx.beginPath(); ctx.rect(-1500, -1500, 3000, 3000); ctx.moveTo(face[0] + 17, face[1]); ctx.arc(face[0], face[1], 17, 0, TAU); ctx.clip('evenodd'); } // (possessed: no light over his face, it passes behind the head)
+  try { if (!technique(e, P, e.label)) normal(e, P); } finally { if (face) ctx.restore(); } }
 
 /* ---------- the body: a coil before the blow, a little overshoot after; the win performance ---------- */
 const W = (t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l, hd) => LK.P(t, a1u, a1l, a2u, a2l, l1u, l1l, l2u, l2l, { hd });
@@ -193,7 +196,7 @@ function pose(e, p) { const f = e.f, m = e.mv; let q = p;
   if (m && !e.sup && e.id !== 'specPower' && !m.grab && !m.kGrab) { const a = e.t - e.S; if (a > -10 && a <= -3) q = { ...p, t: (p.t || 0) - 9 * clamp((a + 10) / 5, 0, 1) }; else if (a >= 0 && a < 8) q = { ...p, t: (p.t || 0) + 7 * (1 - a / 8) }; if (q !== p) return q; }
   return q; }
 PAL.salary = BASE;
-LOOK.salary = { mute: true, pose, bg, fx };
+LOOK.salary = { mute: true, pose, bg, fx, SUP };
 /* the game's own papers, beams, train and demon are not drawn over his supers and power-up (drawing only) */
 { const base = kuroSeq; kuroSeq = function (id, f) { const mv = base.apply(this, arguments); if (!mv || !f || f.key !== 'salary' || !SUP[id]) return mv; mv.drawFX = null; const of = mv.onFrame; if (of) mv.onFrame = function () { const n = parts.length, r = of.apply(this, arguments); if (parts.length > n) parts.length = n; return r; }; return mv; }; }
 { const base = specPowerMove; specPowerMove = function () { const mv = base.apply(this, arguments), of = mv.onFrame; mv.onFrame = function (f) { const n = parts.length, r = of.apply(this, arguments); if (f.key === 'salary' && parts.length > n) parts.length = n; return r; }; return mv; }; }

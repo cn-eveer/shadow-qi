@@ -50,7 +50,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (45% guard meter)<small>Mid. Costs 45% of the guard meter, not MP. Armored from the first frame to the end of the blow (only a low stops it: it takes the damage of anything else and runs on; throws and parries do not work on it either; a jump avoids it; Lv2 / Lv3 supers still hit); it hits on about frame 7–15 from any range up to ~280 px, launches (69 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be used out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="keys"><kbd>↓</kbd> + <kbd>U</kbd> + <kbd>J</kbd></td></tr>
           <tr><td>Falling Boulder <small>In the air. One great stone hurled down at them.</small></td><td class="cmd">→ → + I <small>(air)</small></td></tr>
           <tr><td><b>Golem Armour</b> <small>Power-up: P + K, 1 bar (of the three-bar meter, like the others’ power-up; no separate fusion gauge). The golem comes apart and its pieces lock onto him one by one, boots to helmet. As the armour slams on, anyone standing close is left stunned. For ten seconds he fights in it himself, hitting harder, taking a quarter less damage, his techniques armoured for one hit only while the blow is out (not in the start-up or the recovery); lows and armor breaks go through (J his stone-knuckle, K a boulder kick, ↓ + K a low rock sweep); then it crumbles and the golem rises again. In it, his commands are like Tetsu’s:</small></td><td class="keys"><kbd>U</kbd> + <kbd>J</kbd></td></tr>
-          <tr><td>· Core Cannon <small>Lv2 super (2 bars): a thin ember-red beam of core light from his belly. Can be guarded.</small></td><td class="cmd">← ← + U + J</td></tr>
+          <tr><td>· Core Cannon <span class="tg dck">Crouch</span><small>Lv2 super (2 bars): a thin ember-red beam out of his fist, at head height. Guard standing, crouch under it or jump over him.</small></td><td class="cmd">← ← + U + J</td></tr>
           <tr><td>· Stone fists <small>U U U U K, U U I (pillar upper, a launcher), U U K; in a juggle U U U, I, K (a burst of core light from his belly).</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>· Core Beam <small>The core in his belly fires a slow ball of light.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>· Boulder Toss <small>Rocks pack into a boulder in his hands; he hurls it over in an arc and it crashes down on them (a mid; bounces them). In a juggle: Boulder Crash, a boulder called down out of the sky onto them.</small></td><td class="cmd">→ → + I</td></tr>
@@ -61,7 +61,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>· Quake Fist <small>Low: both fists into the floor; rock spikes burst along it.</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>· Rock Eruption <small>Three pillars of rock erupt in a line, marching out from him; the last throws them up.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>· Pillar Spike <small>He stays planted and a spike of rock shoots up just in front of him: it catches jumps and launches.</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>· Great Core Cannon <small>Lv3 super (3 bars, in the armour): a thick white-gold beam out of his belly, charged longer. Can be guarded.</small></td><td class="cmd">→ → + U + J</td></tr>
+          <tr><td>· Great Core Cannon <span class="tg dck">Crouch</span><small>Lv3 super (3 bars, in the armour): a thick white-gold beam out of his fist, at head height, charged longer. Guard standing, crouch under it or jump over him.</small></td><td class="cmd">→ → + U + J</td></tr>
         </tbody>
       </table>
       <table>
@@ -126,7 +126,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ45%）<small>中段。MPではなくガードゲージの45%を使う。最初の1フレームから技の終わりまでアーマー（止められるのは下段だけ。他の攻撃はダメージを受けながら突き進み、投げと当て身も効かない。ジャンプで避けられる。Lv2・Lv3の超必殺技は当たる）。約280pxまでどこからでも7〜15Fで当たり、打ち上げる（ダメージ69）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="keys"><kbd>↓</kbd> + <kbd>U</kbd> + <kbd>J</kbd></td></tr>
           <tr><td>落下大岩 <small>空中。大きな石を相手へ投げ下ろす。</small></td><td class="cmd">→ → + I <small>（空中）</small></td></tr>
           <tr><td><b>ゴーレムアーマー</b> <small>1ゲージ消費（3ゲージの超必殺ゲージから。他のキャラのパワーアップと同じ。専用の融合ゲージはなくなった）。ゴーレムが砕け、ブーツからヘルメットまで一つずつ博士に装着される。装着される瞬間、近くの相手はスタンする。10秒間、博士自身が鎧で戦う——攻撃力が上がり、受けるダメージが4分の1減り、必殺技に、攻撃が出ている間だけ1発耐えるアーマーが付く（発生中と硬直中はなし。下段と対アーマー技は貫く。Jは石拳、Kは岩の蹴り、↓＋Kは低い岩払い）。その後鎧は崩れ、ゴーレムが復活する。鎧の間のコマンドはテツと同じ：</small></td><td class="keys"><kbd>U</kbd> + <kbd>J</kbd></td></tr>
-          <tr><td>・コアキャノン <small>Lv2超必殺技（2ゲージ）：腹のコアから出る細い赤橙のビーム。ガード可能。</small></td><td class="cmd">← ← + U + J</td></tr>
+          <tr><td>・コアキャノン <span class="tg dck">しゃがむ</span><small>Lv2超必殺技（2ゲージ）：拳から頭の高さに出る細い赤橙のビーム。立ちガード、しゃがむ、本人を跳び越す、で防げる。</small></td><td class="cmd">← ← + U + J</td></tr>
           <tr><td>・石の拳 <small>U U U U K、U U I（石柱アッパー・浮かせ）、U U K。空中コンボはU U U、I、K（腹のコアから光の炸裂）。</small></td><td class="keys"><kbd>U</kbd></td></tr>
           <tr><td>・コアビーム <small>腹のコアからゆっくり進む光の玉。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>・ボルダートス <small>岩が手に集まって大岩になり、弧を描いて投げ落とす（中段・バウンド）。空中コンボ中は：空から大岩を呼び落とすボルダークラッシュ。</small></td><td class="cmd">→ → + I</td></tr>
@@ -137,7 +137,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>・クエイクフィスト <small>下段：両拳を床に打ち込み、岩の棘が床を走る。</small></td><td class="cmd">← ← + J</td></tr>
           <tr><td>・ロックイラプション <small>岩の柱が三本、博士から順に噴き出し、最後の一本で打ち上げる。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>・ピラースパイク <small>その場から動かず、目の前に岩の棘が突き上がる。ジャンプを落とし、浮かせる。</small></td><td class="cmd">↓ + I</td></tr>
-          <tr><td>・大コアキャノン <small>Lv3超必殺技（3ゲージ・アーマー中）：腹から出る太い白金のビーム。溜めが長く、ガード可能。</small></td><td class="cmd">→ → + U + J</td></tr>
+          <tr><td>・大コアキャノン <span class="tg dck">しゃがむ</span><small>Lv3超必殺技（3ゲージ・アーマー中）：拳から頭の高さに出る太い白金のビーム。溜めが長い。立ちガード、しゃがむ、本人を跳び越す、で防げる。</small></td><td class="cmd">→ → + U + J</td></tr>
         </tbody>
       </table>
       <table>

@@ -35,8 +35,8 @@ const foot = r => { const w = Math.max(2, r * .11);
   disc(-.08 * r, .34 * r, .2 * r, WHT); };
 /* an elbow: a thick bent arm with a round point at +x */
 const elbow = r => { cap(-1.0 * r, .75 * r, .3 * r, 0, .9 * r, COB, NAV, 3); cap(-.7 * r, -.6 * r, .3 * r, 0, .9 * r, COB, NAV, 3); cap(-.8 * r, .7 * r, .25 * r, .1 * r, .34 * r, CYA, null); ball(.42 * r, 0, r * .58); };
-/* the prow of the charges: a great round shoulder with two stubby bull horns, nose at +x */
-const prow = r => { for (const d of [1, -1]) blob(U([[-.5, d * .8], [.1, d * 1.3], [.95, d * 1.28], [.6, d * .92], [.3, d * .6]], r), BLU, NAV, 3.5);
+/* the prow of the charges: a great round shoulder, nose at +x */
+const prow = r => {
   blob(U([[-.6, -1.02], [.2, -1.08], [.9, -.6], [1.12, 0], [.9, .6], [.2, 1.08], [-.6, 1.02], [-.22, .4], [-.22, -.4]], r), COB, NAV, 4);
   blob(U([[-.34, .9], [.22, .94], [.74, .58], [.9, .1], [.4, .06], [-.02, .3]], r), CYA);
   blob(U([[.3, .66], [.66, .46], [.72, .2], [.36, .3]], r), WHT); };

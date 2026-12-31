@@ -68,7 +68,7 @@ const TL_ON = true;
     // Tanaka possessed: the angel's and the devil's own moves (their tables on the card); the dummy takes the form by itself (js/input-cpu.js)
     for (const [form, call] of ch === 'salary' ? [['angel', '← ← + I'], ['devil', '← ← + K']] : []) for (const tr of document.querySelectorAll(`article.card[data-tab="${ch}"][data-lang="${game.lang}"] [data-form="${form}"] tbody tr`)) {
       if (tr.children.length < 2) continue; const { air, c } = norm(tr.lastElementChild.textContent, ''); if (!isCmd(c)) continue;
-      add(form + (air ? 'air ' : '') + c, call + ' → ' + (air ? airCmd(c) : c), J(form === 'angel' ? 'Angel: ' : 'Devil: ', form === 'angel' ? '天使：' : '悪魔：') + nameOf(tr.children[0]), air ? [jump(), S(c, 'airAny', inpOf(c))] : one(c), { form }); }
+      add(form + (air ? 'air ' : '') + c, call + ' → ' + (air ? airCmd(c) : c), J(form === 'angel' ? 'Angel: ' : 'Devil: ', form === 'angel' ? '天使：' : '悪魔：') + nameOf(tr.children[0]), air ? [jump(), S(c, 'airAny', inpOf(c))] : one(c), /O$/.test(c) ? { form, sup: true } : { form }); }
     return out;
   }
   const AIRN = (ch, b) => { const S0 = SPEC[ch], e = S0 && S0.KA && S0.KA[b]; return e && (e.label || e.l); };

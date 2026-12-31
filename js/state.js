@@ -436,6 +436,7 @@ function update(f, o, inp) {
   if (f.ch.regen && f.hp > 0 && f.hp < 1000 && !f.ko) { f.hp = Math.min(1000, f.hp + f.ch.regen); f.healT = Math.max(f.healT || 0, 20); } // the angel heals him slowly
   if (f.ch.drain && f.hp > 1 && !f.ko && game.phase === 'fight') { f.hp = Math.max(1, f.hp - f.ch.drain * (f.wholeRound && f.ch.possess !== 'double' ? 0.35 : 1)); if (globalT % 10 === 0) parts.push({ type: 'aura', x: f.x + rnd(-20, 20), y: GROUND - f.y - rnd(40, 160), vx: 0, vy: -1.2, life: 16, max: 16, r: 3, col: '170,40,40' }); } // the devil eats his health (both spirits at once: always the full drain, and nothing heals him)
   if (f.meteorFX > 0) { f.meteorFX--; if (f.y <= 2 && f.meteorFX < 19) { f.meteorFX = 0; parts.push({ type: 'ring', x: f.x, y: GROUND - 6, r: 10, vr: 10, life: 16, max: 16, col: '255,180,120' }); for (let i = 0; i < 10; i++) parts.push({ type: 'spark', x: f.x, y: GROUND - 8, vx: rnd(-7, 7), vy: -rnd(3, 8), life: 18, max: 18, col: i % 2 ? '255,190,120' : '255,210,250' }); cracks(f.x); dustAt(f.x, true); game.shake = Math.max(game.shake, 6); sfx('land'); } }
+  if (f.wakeThr > 0) f.wakeThr--;
   if (f.wakeT > 0 && --f.wakeT === 0) parts.push({ type: 'ring', x: f.x, y: GROUND - f.y - 70, r: 30, vr: -1.6, life: 10, max: 10, col: '255,150,120' }); // the invincibility ends: a ring closes in (now they can be hit)
   if (f.poisonT > 0) { f.poisonT--; if (f.hp > 1 && !f.ko) f.hp = Math.max(1, f.hp - 0.17); if (globalT % 5 === 0) parts.push({ type: 'aura', x: f.x + rnd(-22, 22), y: GROUND - f.y - rnd(30, 150), vx: 0, vy: -rnd(0.8, 1.6), life: 18, max: 18, r: rnd(2.5, 4.5), col: '120,220,90' }); }
   if (f.venomT > 0 && --f.venomT === 0) f.venom = 0;
@@ -461,7 +462,7 @@ function update(f, o, inp) {
       if (inp.dashTap === -1 && !f.ch.noDash) { setState(f, 'bdash'); sfx('swing'); break; }
       if (inp.up) { startJump(f, inp); break; }
       // (charging MP by holding P has been removed: MP fills only by fighting)
-      if (inp.down) { if (f.state !== 'crouch') setState(f, 'crouch'); f.vx = !f.backHeld && Math.sign(inp.h) === toward ? toward * f.ch.walk * 0.45 * (f.poisonT > 0 ? 0.6 : 1) * floodWalkMul(f) : 0; break; } // (crouching, ↓ + forward edges forward; ↓ + back stays the crouching guard)
+      if (inp.down) { if (f.state !== 'crouch') setState(f, 'crouch'); f.vx = 0; break; } // (nobody moves while crouching: owner, 1.8.8)
       if ((f.backHeld || autoGuardFor(f, toward)) && threatened(f, o)) { if (f.state !== 'guard') setState(f, 'guard'); f.vx = 0; break; } // (auto guard: standing still is enough)
       if (f.state !== 'stand') setState(f, 'stand');
       f.vx = inp.h * (f.backHeld ? f.ch.back : f.ch.walk) * (f.ctrl instanceof CPU && !game.watch ? 0.88 : 1) * (f.poisonT > 0 ? 0.6 : 1) * floodWalkMul(f); // the CPU walks slower against a player; poison slows anyone; in the flood the kappa swims fast and the other wades
@@ -514,13 +515,13 @@ function update(f, o, inp) {
     case 'blockstun': if (guardParry(f, o, inp)) break; if (f.st >= f.stun) { setState(f, inp.down ? 'crouch' : 'guard'); f.settleT = 10; } break;
     case 'down': // lie on the ground a while; tap ← or → to roll away instead of standing up in place
       if (f.ko) break;
-      if (f.st >= 18 && inp.tap) { setState(f, 'roll'); f.rollDir = inp.tap; sfx('land'); }
+      if (f.st >= 18 && inp.tap) { setState(f, 'roll'); f.rollDir = inp.tap; f.rollIn = inp.tap === toward; sfx('land'); }
       else if (f.st >= 46) { setState(f, 'getup'); f.wakeQ = null; }
       break;
     case 'getup': // can't be hit while rising; an attack pressed now comes out the moment you're up
       if (inp.btn) f.wakeQ = { ...inp };
       if (f.st >= 18) {
-        setState(f, 'stand'); f.invul = 8; f.wakeT = 8; f.combo = 0; f.otgUsed = false; // (wakeT: the invincible moment after standing up, shown on screen)
+        setState(f, 'stand'); f.invul = f.wakeT = WAKE.inv; f.wakeThr = WAKE.thr; f.combo = 0; f.otgUsed = false; // (wakeT: the invincible moment after standing up, shown on screen)
         if (f.wakeQ) { const w = f.wakeQ; f.wakeQ = null; f.facing = toward; tryAttack(f, o, w); }
       }
       break;
@@ -549,8 +550,8 @@ function update(f, o, inp) {
       if (f.st >= f.stun) { setState(f, 'knock'); f.vy = 2.5; f.vx = f.slashDir * 1.2; f.y = 1; }
       break;
     case 'roll':
-      f.vx = f.rollDir * 5.5;
-      if (f.st >= 24) { setState(f, 'stand'); f.vx = 0; f.invul = 6; f.combo = 0; f.otgUsed = false; }
+      { const R = rollOf(f); f.vx = f.rollDir * (f.st <= R.inv ? R.px * 0.85 / R.inv : R.px * 0.15 / (R.n - R.inv)); // (a quick tumble, then he comes up out of it on one knee: open there)
+      if (f.st >= R.n) { setState(f, 'stand'); f.vx = 0; f.combo = 0; f.otgUsed = false; f.wakeThr = 0; } }
       break;
     case 'charge':
       f.facing = toward;

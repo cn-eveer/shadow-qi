@@ -12,6 +12,7 @@ const MOVE_REN = {
   brawler: [
     ['Earth Stomp', 'Earth Vein Palm', '地脈掌', { fe: 'Slaps the floor, and the floor slaps back, further away', fj: '床を掌でばしん。気が地面を走って足もとで噴く' }],
     ['Shoulder Charge', 'Shoulder Charge', '肩の体当たり'],
+    ['Ascending Dragon', 'Ascending Qi', '昇り気'], ['Rising Dragon Fist', 'Rising Qi Fist', '突き上げ拳'],
     ['Lv2 Super: Qi Barrage', 'Lv2 Qi Fist Rush', '気功連拳', { en: ['Qi Barrage', 'Lv2: Qi Barrage (2 bars)'], ja: ['気弾連打'], fe: 'Stand in a blaze and hammer away with both fists, again and again', fj: '燃える気の中で、両の拳をこれでもかと連打' }],
     ['Lv2 Super: Meteor Qi Dive (air)', 'Lv2 Diving Kick Rush', '飛び蹴り連拳', { en: ['Meteor Qi Dive', 'Star Dive'], ja: ['流星気落とし'], fe: 'Drops in foot first, lands, and keeps punching', fj: '空から蹴りで飛びこんで、着地したらそのまま連打' }],
     ['Lv3 Super: Great Qi Cannon', 'Lv3 Great Qi Rush', '大気功乱舞', { en: ['Great Qi Cannon', 'Qi Cannon'], ja: ['大気功砲'], fe: 'Fists, elbows, head and shoulder: everything he has, all at once', fj: '拳、肘、頭、肩。持っているもの全部でどかどか' }],
@@ -19,7 +20,12 @@ const MOVE_REN = {
   staff: [
     ['Cloud Rush', 'Low Staff Stabs', '足元連突き'], ['Sliding Staff Sweep', 'Sliding Sweep', '滑り足払い', { en: ['Spin Kick'], ja: ['棒回し蹴り'] }],
     ['Cyclone Cartwheel', 'Whirling Staff Rush', '旋風棍連打', { fe: 'Dash in, stick whirling: whack, whack, whack', fj: '走りこみながら棒をぶんぶん、ぶん。三連打' }],
-    ['Back Vault Smash', 'Back Vault Sweep', '後ろ跳び足払い', { en: ['Back Vault'] }], ['Cloud Rising Upper', 'Cloud Double Strike', '雲の二段打ち', { en: ['Cloud Upper'], fe: 'Back way, way off, then sprint in and whack twice', fj: '大きく下がってから猛ダッシュで、棒を二発' }] ],
+    ['Back Vault Smash', 'Back Vault Sweep', '後ろ跳び足払い', { en: ['Back Vault'] }], ['Cloud Rising Upper', 'Cloud Double Strike', '雲の二段打ち', { en: ['Cloud Upper'], fe: 'Back way, way off, then sprint in and whack twice', fj: '大きく下がってから猛ダッシュで、棒を二発' }],
+    // 1.8.8, owner: no animals for Mei
+    ['Triple Dragon Thrust', 'Triple Cloud Thrust', '三連雲突き', { en: ['Triple Thrust'] }], ['Lv3 Super: Cloud Dragon Barrage', 'Lv3 Golden Cloud Barrage', '金雲乱舞', { en: ['Cloud Dragon Barrage', 'Dragon Barrage'], fe: 'A river of golden cloud runs at you and breaks upward', fj: '金の雲が川になって押し寄せ、空へ跳ね上げる' }],
+    ['Rising Dragon', 'Rising Cloud', '昇り雲'], ['Dragon Thrust 1', 'Cloud Thrust 1', '雲突き1'], ['Dragon Thrust 2', 'Cloud Thrust 2', '雲突き2'], ['Dragon Thrust 3', 'Cloud Thrust 3', '雲突き3'], ['Dragon Thrust 4', 'Cloud Thrust 4', '雲突き4'], ['Dragon Thrust 5', 'Cloud Thrust 5', '雲突き5'], ['Dragon Thrust 6', 'Cloud Thrust 6', '雲突き6'] ],
+  kourai: [ // 1.8.8, owner: a head comes down instead of the tail
+    ['Skyfall Tail', 'Skyfall Jaws', '天墜顎', { fe: 'The dragon leans down out of a ring in the sky and slams its head on the floor', fj: '空の魔法陣から竜が身を乗り出し、頭を床へ叩きつける' }] ],
   psychic: [ ['Gravity Well', 'Crystal Burst', '水晶の炸裂', { fe: 'A crystal circle bursts open on someone, from over there', fj: '離れた相手の上で、水晶の陣がぱーんと弾ける' }], ['Prism Barrage', 'Prism Barrage', 'プリズムバラージ', { en: ['Prism Rain'], ja: ['虹の雨'] }] ],
   paladin: [ ['Bulwark Parry', 'Shield Parry', '盾受け', { cmd: '← ← + U' }] ],
   kappa: [ ['Shell Sweep', 'Crawling Swipe', '這い爪払い', { fe: 'On all fours, one wet claw mops the floor. Your feet count as dirt', fj: '四つんばいで、濡れた爪が床をさっとひと拭き' }], ['Shell Gate', 'Shell Ram', '甲羅体当たり', { ja: ['甲門'] }] ],
@@ -32,7 +38,7 @@ const MOVE_REN = {
   kagu: [ ['Shin Reap', 'Hip Reap', '腰薙ぎ', { fe: 'Drops low and swishes at your hips like trimming the hedge', fj: '腰を落として、生け垣を刈るみたいに腰のあたりをシャッ' }] ],
   mirai: [], tamer: [ ['Garu: Wall Pounce', 'Garu: Long Pounce', 'ガル：飛びかかり'] ],
   miles: [ ['Shoulder Rush', 'Guard Dash', 'ガードダッシュ', { ja: ['肩当てダッシュ'] }] ] };
-const MN_BANNER = { 'QI BARRAGE': ['QI FIST RUSH', '気功連拳'], 'METEOR QI DIVE (AIR)': ['DIVING KICK RUSH', '飛び蹴り連拳'], 'GREAT QI CANNON': ['GREAT QI RUSH', '大気功乱舞'], 'GREAT QI CANNON (AIR)': ['GREAT QI RUSH (AIR)', '大気功乱舞（空中）'],
+const MN_BANNER = { 'CLOUD DRAGON BARRAGE': ['GOLDEN CLOUD BARRAGE', '金雲乱舞'], 'CLOUD DRAGON BARRAGE (AIR)': ['GOLDEN CLOUD BARRAGE (AIR)', '金雲乱舞（空中）'], 'QI BARRAGE': ['QI FIST RUSH', '気功連拳'], 'METEOR QI DIVE (AIR)': ['DIVING KICK RUSH', '飛び蹴り連拳'], 'GREAT QI CANNON': ['GREAT QI RUSH', '大気功乱舞'], 'GREAT QI CANNON (AIR)': ['GREAT QI RUSH (AIR)', '大気功乱舞（空中）'],
   'HUNDRED LINES (AIR)': ['HUNDRED LINES (AIR)', '百の直線（空中）'] }; // (the super's banner)
 const superEn = n => MN_ON && MN_BANNER[n] ? MN_BANNER[n][0] : n;
 let mnText = (k, s) => s; // (any text about fighter k with the old names changed)

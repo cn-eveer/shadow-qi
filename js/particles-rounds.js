@@ -331,7 +331,7 @@ function tick() {
 function fightTick() {
   for (const f of fighters) { // how many steps an attacking fighter's pose has stayed exactly the same (hit-stop not counted): drawing keeps a held pose alive, see tweenFighters
     if (!(game.freeze > 0) && f.tw && f.tw[2] && f.pose) { let d = 0; for (const k of PK) d = Math.max(d, Math.abs(f.pose[k] - f.tw[2][k])); f.stillN = f.state === 'attack' && d < 0.3 ? (f.stillN || 0) + 1 : 0; }
-    f.tw = [f.x, f.y, f.pose, f.hipUp || 0]; } // (where everyone was before this step: drawing blends from here)
+    f.tw0 = f.tw; f.tw = [f.x, f.y, f.pose, f.hipUp || 0]; } game.slowA = 0; // (where everyone was before this step: drawing blends from here)
   if (!game.superFlash) { FX_OWNER = game.flood ? game.flood.owner : null; floodTick(); FX_OWNER = null; } // (the flood runs on every frame of the fight, hit-stop included; its bubbles and splashes are its kappa's colour)
   if (!game.superFlash) for (const f of fighters) { loopGuardTick(f); liftCapTick(f); }
   updateParts();
@@ -341,7 +341,7 @@ function fightTick() {
     else { if (globalT % 2 === 0) auraParticle(game.superFlash.f); return; }
   }
   if (game.freeze > 0) { game.freeze--; return; }
-  if (game.slow > 0) { game.slow--; if (game.slow % 2 === 0) return; }
+  if (game.slow > 0) { game.slow--; if (game.slow % 2 === 0) { game.slowA = 2; for (const f of fighters) if (f.tw0) f.tw = f.tw0; return; } game.slowA = 1; } // (the K.O. slow motion: a step every second frame; slowA tells the drawing which half of it to show, so it glides instead of stuttering, 1.8.8)
   step();
   pressed.clear();
 }

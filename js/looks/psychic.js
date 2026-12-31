@@ -53,7 +53,7 @@ const hitFx = (x, y, R, P, h, dir = 0, seed = 0) => { if (h < 0 || h > 12) retur
   for (let i = 0; i < 7; i++) { const a = d + i / 7 * 6.283 + (rnd(seed + i) - .5) * .8, L = R * (.7 + rnd(seed + i + 9) * .8); LT.spike(x, y, a, L * mix(.2, .9, Math.max(f, g * .3)), L * mix(.6, 1.45, g), R * .08 * (1 - f) * (i % 2 ? .7 : 1.2), i % 3 === 0 ? P.core : i % 3 === 1 ? P.mid : (P.acc || P.halo)); } };
 /* a thin beam of light from the staff to the spot */
 const raisedLen = J => { let ux = J.h1[0] - J.e1[0], uy = J.h1[1] - J.e1[1] + 9; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L; return { ux, uy, len: clamp((J.head[1] + 76 - J.h1[1]) / Math.max(.4, uy) - 9, 34, 96) }; };
-const staffTop = e => { const J = e.J, s = e.f.ch.scale || 1; if (e.state === 'attack' && lyRaiseOn(e.f)) { const R = raisedLen({ h1: [J.h1[0] / s, J.h1[1] / s], e1: [J.e1[0] / s, J.e1[1] / s], head: [J.head[0] / s, J.head[1] / s] }); return [J.h1[0] + R.ux * (R.len + 9) * s, J.h1[1] + R.uy * (R.len + 9) * s, Math.atan2(R.uy, R.ux)]; }
+const staffTop = e => { const Z = typeof lyStaffAt === 'function' && lyStaffAt(e); if (Z) return Z; /* (js/looks/move/psychic.js: where the crystal is drawn) */ const J = e.J, s = e.f.ch.scale || 1; if (e.state === 'attack' && lyRaiseOn(e.f)) { const R = raisedLen({ h1: [J.h1[0] / s, J.h1[1] / s], e1: [J.e1[0] / s, J.e1[1] / s], head: [J.head[0] / s, J.head[1] / s] }); return [J.h1[0] + R.ux * (R.len + 9) * s, J.h1[1] + R.uy * (R.len + 9) * s, Math.atan2(R.uy, R.ux)]; }
   let ux = J.h1[0] - J.e1[0], uy = J.h1[1] - J.e1[1] + 9 * s; const L = Math.hypot(ux, uy) || 1; return [J.h1[0] + ux / L * 163 * s, J.h1[1] + uy / L * 163 * s, Math.atan2(uy, ux)]; };
 const beam = (e, x, y, a) => { if (a < 0 || a > 3) return; const [tx, ty] = staffTop(e), pts = []; for (let i = 0; i <= 12; i++) pts.push([mix(tx, x, i / 12), mix(ty, y, i / 12)]); const k = 1 - a / 4;
   LT.add(.25 * k, () => stroke(pts, u => 5.5 - u * 3, [[1, C.halo]])); LT.add(.9 * k, () => stroke(pts, u => 2 - u * 1.4, [[1, C.ice], [.45, '#ffffff']])); LT.orbL(tx, ty, 13, C.ice, k * .7); LT.star4(tx, ty, 9 * k, .3, '#ffffff', .1); };
@@ -394,7 +394,7 @@ let LY2_F = null;
 const taper = (a, c, z, w, col) => { const pts = []; for (let i = 0; i <= 8; i++) { const u = i / 8, v = 1 - u; pts.push([v * v * a[0] + 2 * u * v * c[0] + u * u * z[0], v * v * a[1] + 2 * u * v * c[1] + u * u * z[1]]); } stroke(pts, u => w * Math.sin(Math.PI * (.12 + u * .8)), [[1, col]]); };
 const cloth = (a, m, z, c2, col, edge) => { ctx.beginPath(); ctx.moveTo(...a); ctx.quadraticCurveTo(m[0], m[1], z[0], z[1]); ctx.quadraticCurveTo(c2[0][0], c2[0][1], c2[1][0], c2[1][1]); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.beginPath(); ctx.moveTo(...a); ctx.quadraticCurveTo(m[0], m[1], z[0], z[1]); ctx.strokeStyle = edge; ctx.lineWidth = 1.2; ctx.stroke(); };
 const dress = (J, C) => { const f = LY2_F, t = globalT, td = J.td, n = [td[1], -td[0]], sway = Math.sin(t * .09) * 3, flat = C.robe === C.skin;
-  const A = [J.f2[0] - n[0] * 8 - sway, J.f2[1] + 10], B = [J.f1[0] + n[0] * 8 + sway, J.f1[1] + 10], W0 = [J.hip[0] + td[0] * 7, J.hip[1] + td[1] * 7];
+  const [A, B] = lyHem(J, n, sway), W0 = [J.hip[0] + td[0] * 7, J.hip[1] + td[1] * 7];
   const vx = (f.vx || 0) * f.facing, move = f.state === 'walk' ? 1 : f.state === 'dash' || f.state === 'attack' ? .7 : f.y > 0 ? .9 : .25, up = f.y > 0 ? clamp(-(f.vy || 0) * 2.4, -12, 26) : move * 9, L = 16 + move * 18 + Math.min(14, Math.abs(vx) * 3), w = Math.sin(t * .14) * 4;
   const back = A[0] < B[0] ? A : B, front = back === A ? B : A, dir = -1;
   cloth([back[0] + 8, back[1] + 14], [back[0] + dir * L * .5, back[1] + 4 + up * .2], [back[0] + dir * L, back[1] + 1 + up + w], [[back[0] + dir * L * .45, back[1] - 5 + up * .3], [mix(back[0], front[0], .3), back[1] - 1]], C.robe, C.trim); // the hem lifts behind
@@ -402,7 +402,7 @@ const dress = (J, C) => { const f = LY2_F, t = globalT, td = J.td, n = [td[1], -
   for (const [e, h, col] of [[J.e2, J.h2, C.robeB], [J.e1, J.h1, C.robe]]) { const m = [mix(e[0], h[0], .72), mix(e[1], h[1], .72)], tip = [Math.min(e[0], m[0]) - 9 - move * 12, Math.min(e[1], m[1]) - 24 + up * .7 + w * .6];
     cloth(m, [m[0] - 6, m[1] - 16], tip, [[e[0] - 8, e[1] - 10], e], col, C.trim); } };
 { const b = drawMageStaff; drawMageStaff = function (J, C, o) { const f = LY2_F; if (!f) return b.apply(this, arguments);
-  if (f.state !== 'down' && !(f.move && f.move.kTackle && f.state === 'attack')) { ctx.save(); dress(J, C); ctx.restore(); }
+  if (f.state !== 'down' && !(f.move && f.move.kTackle && f.state === 'attack')) { ctx.save(); dress(J.own || J, C); ctx.restore(); } if (J.bareHand) return;
   const oar = f.state === 'attack' && f.move && f.move.abNew && f.mf >= f.move.startup - 2 && f.mf < f.move.startup + 14;
   const bare = () => { const C2 = new Proxy(C, { get: (t, k) => k === 'trim' ? 'rgba(0,0,0,0)' : t[k] }); return b.call(this, J, C2, o); };
   const hurt = ['down', 'getup', 'knock', 'hitstun'].includes(f.state);

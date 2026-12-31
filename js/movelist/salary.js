@@ -36,11 +36,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>Angel Possession<small>The little angel rises off his shoulder, grows behind him and steps into him (instant and free: he can act at once). For 10 s: every blow he lands mends him (+18 HP on a hit, +6 on a guard), his guard meter refills fast, guarding costs half, the damage of the blow that hit him last can be won back (it flows back after a moment; the next hit replaces what was left to recover), he takes 15% less (and deals 10% less). His moves change to the ones in the Angel form table; ← ← + K swaps to the devil.</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>Devil Possession<small>The little devil rises off his shoulder, grows behind him and steps into him (instant and free: he can act at once). For 10 s: every blow does 30% more and is 2 frames less punishable on guard, but he takes 15% more. His moves change to the ones in the Devil form table; ← ← + I swaps to the angel.</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>Dogeza Uppercut<span class="tg aa">Anti-air</span><small>High. 18F · −14 guarded · launches. He dashes in bowed low in a full apology... then springs up with an uppercut.</small></td><td class="cmd">← → + K</td></tr>
-          <tr class="super"><td>Lv1: Approval Stamp (1 bar)<span class="tg jmp">Jump over</span><small>An attack for one bar, in place of a power-up. Hits the body. 4 hits, 140 damage in all (a throw does 120); the last one launches, so a combo can follow. 21F after the flash · −20 guarded · reaches about four tenths of the stage. Invincible until its first blow. A jump goes over it; it can be guarded standing or crouching. Inside a combo it does 80 %.</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr class="super"><td>Lv1: Approval Stamp (1 bar)<span class="tg jmp">Jump over</span><small>An attack for one bar, in place of a power-up. Hits the body. 4 hits, 140 damage in all (a throw does 120); the last one always launches (it does not use up a lift or a bounce), so a combo can follow. 21F after the flash · −20 guarded · reaches about four tenths of the stage. Invincible until its first blow. A jump goes over it; it can be guarded standing or crouching. Inside a combo it does 80 %.</small></td><td class="cmd">Punch + Kick</td></tr>
           <tr><td>Guard Dash<span class="tg arm">Armor</span> (45% guard meter)<small>Mid. Costs 45% of the guard meter, not MP. Armored from the first frame to the end of the blow (only a low stops it: it takes the damage of anything else and runs on; throws and parries do not work on it either; a jump avoids it; Lv2 / Lv3 supers still hit); it hits on about frame 15–17 from any range up to ~280 px, launches (53 damage) and can be juggled; blocked: −6 on guard, no launch. 16F recovery. Can be used out of any recovery, but not out of hit-stun or guard-stun.</small></td><td class="cmd">↓ + Punch + Kick</td></tr>
           <tr><td>Grab<small>Cannot be guarded. Drops the briefcase, rushes in, seizes and throws: 120 damage, −40 guard meter, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush stops it.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Paperwork Avalanche (2 bars)<small>A stack of paper heaved into the air, five flurries of cuts, then the desk comes down. 280 damage (the last counts double); 0.45× inside a combo (about 128). Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
-          <tr class="super"><td>Lv3: Devil Possession: Rush Hour Express (3 bars)<small>The devil takes him, the platform shakes, and the Rush Hour Express thunders through (about two thirds of the stage), carriage after carriage: eight hits, then the last one. About 395 damage (the last counts double); about 180 inside a combo. Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3: Rush Hour Express (3 bars)<small>The platform shakes, and the Rush Hour Express thunders through (about two thirds of the stage), carriage after carriage: eight hits, then the last one. About 395 damage (the last counts double); about 180 inside a combo. Invincible while it plays. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <h3>Angel form (after ← ← + I, 10 s)</h3>
@@ -64,6 +64,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Dogeza Uppercut<span class="tg aa">Anti-air</span><small>High (body). 15F up close · −10 guarded · launches.</small></td><td class="cmd">← → + K</td></tr>
           <tr><td>Halo Smash<small>Mid. Knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Wing Dive<small>Mid. Bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr class="super"><td>Lv1: Seal of Mercy (1 bar)<span class="tg jmp">Jump over</span><small>About 140 damage in all; the last blow always launches. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr class="super"><td>Lv1: Falling Halo (1 bar)<span class="tg jmp">Jump over</span><small>About 140 damage in all; the last blow always launches. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">Punch + Kick in the air</td></tr>
+          <tr class="super"><td>Lv2: Thousand Pardons (2 bars)<span class="tg dck">Crouch</span><small>About 280 damage in all; knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3: Procession of the Low Gate (3 bars)<span class="tg jmp">Jump over</span><small>About 390 damage in all; knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv2: The Weighing (2 bars)<span class="tg stp">Leave the mark</span><small>About 280 damage in all; knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
+          <tr class="super"><td>Lv3: Seraph's Commute (3 bars)<span class="tg dck">Crouch</span><small>About 385 damage in all; knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
         </tbody>
       </table></div>
       <h3>Devil form (after ← ← + K, 10 s)</h3>
@@ -87,6 +93,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Dogeza Uppercut<span class="tg aa">Anti-air</span><small>High (body). 15F up close · −18 guarded · launches.</small></td><td class="cmd">← → + K</td></tr>
           <tr><td>Claw Plunge<small>Mid. Knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Hellfire Dive<small>Mid. Bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
+          <tr class="super"><td>Lv1: Fine Print (1 bar)<span class="tg jmp">Jump over</span><small>About 150 damage in all (with the burn); the last blow always launches. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr class="super"><td>Lv1: Sign Here (1 bar)<span class="tg jmp">Jump over</span><small>About 150 damage in all (with the burn); the last blow always launches. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">Punch + Kick in the air</td></tr>
+          <tr class="super"><td>Lv2: Clause Storm (2 bars)<span class="tg dck">Crouch</span><small>About 345 damage in all (with the burn); knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3: Overtime Pit (3 bars)<span class="tg jmp">Jump over</span><small>About 475 damage in all (with the burn); knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv2: Garnishment (2 bars)<span class="tg stp">Leave the mark</span><small>About 345 damage in all (with the burn); knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
+          <tr class="super"><td>Lv3: Red-Eye Repossession (3 bars)<span class="tg dck">Crouch</span><small>About 475 damage in all (with the burn); knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
         </tbody>
       </table></div>
       <h3>Strings</h3>
@@ -146,11 +158,11 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr class="super"><td>天使憑依<small>肩の小さな天使が舞い上がり、背後で大きくなって彼に入り込む（即時・ゲージ不要：呼んだ直後から動ける）。10秒間：技を当てるたび体力が回復（ヒット+18、ガードされても+6）、ガードゲージが素早く回復し、ガードで減る量は半分、最後に受けた攻撃のダメージは取り戻せる（少しして戻ってくる。次に被弾すると、残りは最新の一撃の分に置き換わる）。受けるダメージが15%減る（与えるダメージも10%減）。技は「天使憑依中の技」の表のものに入れ替わる。← ← + Kで悪魔に交代。</small></td><td class="cmd">← ← + I</td></tr>
           <tr class="super"><td>悪魔憑依<small>肩の小さな悪魔が舞い上がり、背後で大きくなって彼に入り込む（即時・ゲージ不要：呼んだ直後から動ける）。10秒間：攻撃のダメージが30%増え、ガードされても2フレ有利になるが、受けるダメージが15%増える。技は「悪魔憑依中の技」の表のものに入れ替わる。← ← + Iで天使に交代。</small></td><td class="cmd">← ← + K</td></tr>
           <tr><td>土下座アッパー<span class="tg aa">対空</span><small>上段。18F・ガード−14・打ち上げ。深々と頭を下げたまま駆け寄り…跳ね起きてアッパー。</small></td><td class="cmd">← → + K</td></tr>
-          <tr class="super"><td>Lv1：決裁印（1ゲージ）<span class="tg jmp">跳び越す</span><small>1ゲージの攻撃（パワーアップの代わり）。上段（胴）。4ヒット、合計140ダメージ（投げは120）。最後の一発で打ち上がり、追撃できる。暗転後21F・ガード−20・ステージの約4割先まで届く。出始めは無敵。ジャンプで跳び越せる。ガードは立ちでもしゃがみでもできる。連続技の中では8割のダメージ。</small></td><td class="cmd">パンチ + キック</td></tr>
+          <tr class="super"><td>Lv1：決裁印（1ゲージ）<span class="tg jmp">跳び越す</span><small>1ゲージの攻撃（パワーアップの代わり）。上段（胴）。4ヒット、合計140ダメージ（投げは120）。最後の一発で必ず打ち上がり（打ち上げ・バウンドの回数に数えない）、追撃できる。暗転後21F・ガード−20・ステージの約4割先まで届く。出始めは無敵。ジャンプで跳び越せる。ガードは立ちでもしゃがみでもできる。連続技の中では8割のダメージ。</small></td><td class="cmd">パンチ + キック</td></tr>
           <tr><td>ガードダッシュ<span class="tg arm">アーマー</span>（ガードゲージ45%）<small>中段。MPではなくガードゲージの45%を使う。最初の1フレームから技の終わりまでアーマー（止められるのは下段だけ。他の攻撃はダメージを受けながら突き進み、投げと当て身も効かない。ジャンプで避けられる。Lv2・Lv3の超必殺技は当たる）。約280pxまでどこからでも15〜17Fで当たり、打ち上げる（ダメージ53）ので追撃できる。ガードされると−6F・打ち上げなし。技後の硬直は16F。どの硬直からでも出せるが、のけぞり・ガード硬直中は不可。</small></td><td class="cmd">↓ + パンチ + キック</td></tr>
           <tr><td>つかみ<small>ガード不能。カバンを放り出して駆け寄り、掴んで投げる：120ダメージ、ガードゲージ−40・ダウン。上段：しゃがみやジャンプで避けられ、走り込む途中で一撃を当てれば止められる。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2超必殺技：書類雪崩（2ゲージ）<small>書類の山を放り上げ、五連の紙の刃、最後に机を叩きつける。280ダメージ（最後は2倍）、コンボ中は0.45倍（約128）。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
-          <tr class="super"><td>Lv3超必殺技：悪魔憑依・ラッシュアワー急行（3ゲージ）<small>悪魔が乗り移り、ホームが揺れ、満員の急行が駆け抜ける（ステージの約3分の2まで）：8両、そして最後の一撃。約395ダメージ（最後は2倍）、コンボ中は約180。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3超必殺技：ラッシュアワー急行（3ゲージ）<small>ホームが揺れ、満員の急行が駆け抜ける（ステージの約3分の2まで）：8両、そして最後の一撃。約395ダメージ（最後は2倍）、コンボ中は約180。演出中は無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <h3>天使憑依中の技（← ← + I のあと10秒）</h3>
@@ -174,6 +186,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>土下座アッパー<span class="tg aa">対空</span><small>上段（胴）。近くで15F・ガード−10・ヒット：打ち上げ。</small></td><td class="cmd">← → + K</td></tr>
           <tr><td>光輪叩き<small>中段。ダウン。</small></td><td class="cmd">空中で → → + I</td></tr>
           <tr><td>翼の飛び込み<small>中段。バウンド。</small></td><td class="cmd">空中で ← ← + K</td></tr>
+          <tr class="super"><td>Lv1：慈悲の封蝋（1ゲージ）<span class="tg jmp">跳び越す</span><small>合計約140。最後の一撃で必ず打ち上げ。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">パンチ + キック</td></tr>
+          <tr class="super"><td>Lv1：落ちる光輪（1ゲージ）<span class="tg jmp">跳び越す</span><small>合計約140。最後の一撃で必ず打ち上げ。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">空中で パンチ + キック</td></tr>
+          <tr class="super"><td>Lv2：千の赦し（2ゲージ）<span class="tg dck">しゃがむ</span><small>合計約280。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3：天門の行列（3ゲージ）<span class="tg jmp">跳び越す</span><small>合計約390。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv2：天秤の裁き（2ゲージ）<span class="tg stp">印から出る</span><small>合計約280。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">空中で ← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3：熾天使の通勤（3ゲージ）<span class="tg dck">しゃがむ</span><small>合計約385。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">空中で → → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <h3>悪魔憑依中の技（← ← + K のあと10秒）</h3>
@@ -197,6 +215,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>土下座アッパー<span class="tg aa">対空</span><small>上段（胴）。近くで15F・ガード−18・ヒット：打ち上げ。</small></td><td class="cmd">← → + K</td></tr>
           <tr><td>爪の急降下<small>中段。ダウン。</small></td><td class="cmd">空中で → → + I</td></tr>
           <tr><td>地獄の飛び込み<small>中段。バウンド。</small></td><td class="cmd">空中で ← ← + K</td></tr>
+          <tr class="super"><td>Lv1：小さな文字の契約（1ゲージ）<span class="tg jmp">跳び越す</span><small>合計約150（炎のダメージ込み）。最後の一撃で必ず打ち上げ。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">パンチ + キック</td></tr>
+          <tr class="super"><td>Lv1：署名の牙（1ゲージ）<span class="tg jmp">跳び越す</span><small>合計約150（炎のダメージ込み）。最後の一撃で必ず打ち上げ。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">空中で パンチ + キック</td></tr>
+          <tr class="super"><td>Lv2：違約の嵐（2ゲージ）<span class="tg dck">しゃがむ</span><small>合計約345（炎のダメージ込み）。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3：残業地獄（3ゲージ）<span class="tg jmp">跳び越す</span><small>合計約475（炎のダメージ込み）。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv2：差し押さえの爪（2ゲージ）<span class="tg stp">印から出る</span><small>合計約345（炎のダメージ込み）。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">空中で ← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3：真夜中の取り立て（3ゲージ）<span class="tg dck">しゃがむ</span><small>合計約475（炎のダメージ込み）。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">空中で → → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <h3>連続技</h3>

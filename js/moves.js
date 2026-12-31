@@ -1141,7 +1141,7 @@ function specialMoveBase(id) {
       onFrame(f, o, mf) {
         if (mf >= 16 && mf <= 88 && (mf - 16) % 3 === 0) { // phantom fists from all around them (twenty-five of them, 1.7.16: +30F)
           const a = rnd(0, Math.PI * 2), r = 150, cx = rlX(f, o, RL_SUPER), cy = o.y + 80;
-          const x = cx + Math.cos(a) * r, y = Math.max(20, cy + Math.sin(a) * r * 0.7);
+          let x = cx + Math.cos(a) * r; const y = Math.max(20, cy + Math.sin(a) * r * 0.7); if (x < WALL_L || x > WALL_R) x = 2 * cx - x; /* (never from behind the wall: from the other side instead) */
           const dx = cx - x, dy = cy - y, L = Math.hypot(dx, dy) || 1;
           spawnPFist(f, { x, y, vx: dx / L * 13, vy: dy / L * 13, sc: 0.55, dmg: 14, push: 0.5, life: 24, juggle: true, superHit: true, stun: 22 });
         }

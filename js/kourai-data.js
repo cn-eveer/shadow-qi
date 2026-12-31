@@ -23,7 +23,7 @@ const KO = {
   koJK: { n: 'Crushing Claw', j: '砕爪', by: 'dragon', h: 'ovh', su: 15, ac: 14, rc: 18, d: 78, g: -16, p: 'bounce', box: [66, 176, 0, 150], W: 'cU', S: 'cD', dx: [[4, 0], [12, 20]], step: 1 },
   koIK: { n: 'Jaws and Claw', j: '顎爪', by: 'dragon', h: 'ovh', su: 15, ac: 14, rc: 18, d: 74, g: -16, p: 'kd', box: [66, 176, 0, 150], W: 'cU', S: 'cD', dx: [[4, 0], [12, 34]], step: 1 },
   // techniques: his own
-  koStorm: { c: '→ → + U', n: 'Storm Knuckles', j: '嵐拳三連', by: 'he', h: 'mid', su: 17, ac: 24, rc: 22, d: [24, 26, 40], g: -16, p: 'launch', box: [16, 108, 66, 126], hits: [17, 26, 36], W: 'fiW', S: 'fiS',
+  koStorm: { c: '→ → + U', n: 'Storm Knuckles', j: '嵐拳三連', by: 'he', h: 'mid', su: 17, ac: 24, rc: 22, d: [24, 26, 40], g: -16, p: 'kd', box: [16, 108, 66, 126], hits: [17, 26, 36], W: 'fiW', S: 'fiS',
     seq: [[17, 'fiA'], [23, 'fiA'], [26, 'fiB'], [32, 'fiB'], [36, 'fiS']], dx: [[7, 0], [17, 108], [36, 138]], armor: [6, 41] },
   koBoot: { c: '→ → + J', n: 'Thunder Boot', j: '雷蹴り', by: 'he', h: 'mid', su: 16, ac: 15, rc: 22, d: 66, g: -16, p: 'kd', box: [20, 124, 50, 122], W: 'tbW', S: 'tbS', dx: [[7, 0], [16, 74]],
     keys: [[0, 'idle'], [4, 'tbW'], [10, 'tbW2'], [14, 'tbS'], [29, 'tbS'], [37, 'tbR'], [54, 'idle']] },

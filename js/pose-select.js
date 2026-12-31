@@ -326,7 +326,8 @@ function targetPose(f) {
     case 'knock': return POSES.knock;
     case 'down': return POSES.down;
     case 'getup': return lerpPose(POSES.down, POSES.crouch, Math.min(1, f.st / 14));
-    case 'roll': case 'broll': return POSES.tuck;
+    case 'roll': { const R = rollOf(f); return f.st <= R.inv - 3 ? POSES.tuck : lerpPose(POSES.tuck, POSES.crouch, Math.min(1, (f.st - R.inv + 3) / 6)); }
+    case 'broll': return POSES.tuck;
     case 'dash': return POSES.dash;
     case 'bdash': return f.st < 7 ? POSES.guard : lerpPose(POSES.guard, POSES.idle, (f.st - 7) / 5);
     case 'slashed': { const p = { ...POSES.staggered }; p.t += Math.sin(f.st * 0.9) * 3; return p; }
@@ -355,7 +356,6 @@ function finerMotion(f, p) { // little secondary motions layered on top of the p
     const b = Math.sin(t * 0.06); p.a2u += Math.sin(t * 0.07 + 1) * 5; p.a2l += Math.sin(t * 0.09) * 7; p.l1l += b * 4; p.l2l -= b * 4; p.t += b * 1.2;
   }
   if (idle && f.key === 'kappa' && t % 110 === 0) parts.push({ type: 'aura', x: f.x + f.facing * 6, y: GROUND - f.y - 150 * f.ch.scale, vx: vrnd(-0.6, 0.6), vy: 1.2, life: 22, max: 22, r: 2.5, col: '150,215,255' }); // a drop spills from his dish
-  if (f.key === 'psychic' && t % 18 === 0) parts.push({ type: 'aura', x: f.x + vrnd(-26, 26), y: GROUND - f.y - vrnd(10, 40), vx: 0, vy: -vrnd(0.3, 0.8), life: 30, max: 30, r: 1.8, col: '210,190,255' }); // motes of light rising where she floats
   if (idle && f.key === 'paladin' && t % 140 === 0) parts.push({ type: 'spark', x: f.x + f.facing * 30, y: GROUND - f.y - vrnd(130, 190), vx: 0, vy: -0.4, life: 12, max: 12, col: '235,245,255' }); // a glint runs along the blade
   return p;
 }
@@ -374,7 +374,7 @@ function updatePose(f) {
     const cap = (f.state === 'hitstun' || f.state === 'knock') ? 45 : 30; if (d > cap) f.pose = lerpPose(was, f.pose, cap / d); } // a big change of pose (out of a tucked flip into a stance, into a swim) is spread over a few frames instead of jumping
   const swim = f.key === 'kappa' && floodOwner(f) && f.state === 'stand' && Math.abs(f.vx) > 0.5;
   const air = f.y > 0 || f.state === 'knock';
-  const target = air ? 55 : (f.state === 'roll' || f.state === 'broll') ? 34 : swim ? 26 : hipFor(f.pose);
+  const target = air ? 55 : ((f.state === 'roll' && f.st <= rollOf(f).inv) || f.state === 'broll') ? 34 : swim ? 26 : hipFor(f.pose);
   f.hipUp = f.hipUp == null ? target : lerp(f.hipUp, target, air ? 0.35 : 0.5);
 }
 

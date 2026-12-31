@@ -215,9 +215,9 @@ const CPU_OK = {
     "Grand Lid into Knee Slide": [70,150,70,150,0,198],
     "Bass Line into Stage Drop": [70,150,70,250,0,187] },
   kourai: { "Thunder Procession: 10 hits": [70,150,70,200,0,250],
-    "Strongest: two lifts, two bounces, finisher": [110,150,70,150,0,289],
-    "Thunder Dragon Ascension into Thunderbolt Dive": [70,350,70,350,100,245],
-    "Straight Fist into Floor Leg Sweep": [70,150,70,200,0,202],
+    "Strongest: two lifts, two bounces, finisher": [70,150,70,150,0,289],
+    "Thunder Dragon Ascension into Thunderbolt Dive": [70,350,70,350,100,241],
+    "Rising Horn into Storm Knuckles": [70,150,70,200,0,263],
     "Shin Cutter into Floor Tail": [70,110,70,150,0,224],
     "Guard Dash into Dragon Dive": [70,300,70,300,0,224] } };
 const CC_STR = () => game.watch ? 1.6 : ({ easy: 0, medium: 0.7, hard: 1.5, hell: 2.2 }[game.diff] ?? 1); // (how much a combo's damage counts when the CPU picks one)

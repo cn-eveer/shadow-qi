@@ -278,11 +278,12 @@ class CPU {
     }
     const dx = o.x - f.x, dist = Math.abs(dx), fwd = Math.sign(dx) || f.facing, N = f.key === 'ninja', gdir = golemGuardDir(f, o) || fwd; // (gdir: which way to guard — toward the golem when it is the one attacking, else toward the alchemist)
     if (f.state === 'down' && !f.ko) { // roll away or get up
-      if (this.wakeFor !== f.kdSerial) { this.wakeFor = f.kdSerial; const r = Math.random(); this.wakeRoll = r < 0.3 ? -fwd : r < 0.42 ? fwd : 0; this.wakeAtk = Math.random() < 0.3; }
+      if (this.wakeFor !== f.kdSerial) { this.wakeFor = f.kdSerial; const r = Math.random(); this.wakeRoll = r < 0.22 ? -fwd : r < 0.34 ? fwd : 0; this.wakeAtk = Math.random() < 0.15; }
       if (this.wakeRoll && f.st >= 20) out.tap = this.wakeRoll;
       return out;
     }
     if (f.state === 'getup') {
+      if (!this.wakeAtk) { out.h = -fwd; this.guardUntil = Math.max(this.guardUntil || 0, frame + (Math.random() < 0.8 ? 16 : 0)); } // (up on their feet with the guard ready: there is hardly any protection any more)
       if (this.wakeAtk && f.st >= 8) { this.wakeAtk = false; out.btn = N ? 'lp' : 'hp'; out.down = !N; }
       return out;
     }

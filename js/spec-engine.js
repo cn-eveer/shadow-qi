@@ -331,7 +331,8 @@ function kuroOld(mv, id) {
     if (f.hitConnected && f.y <= 0 && d.go !== 'leap' && id !== 'teleKick' && id !== 'vanishDrop' && id !== 'swordSlash') { const g = Math.abs(o.x - f.x); if (g > 56) f.x = clamp(f.x + Math.sign(o.x - f.x) * Math.min(3, g - 56), WALL_L, WALL_R); } // (between hits he keeps up with them, a little)
     const rel = mf - mv.startup; let k = -1; for (let i = 0; i < H.length; i++) if (rel >= H[i].su - s0 + 1 && rel <= H[i].su - s0 + H[i].act) k = i;
     if (k < 0) return; const h = H[k]; if (f.hitCount < k) f.hitCount = k;
-    if (Math.sign(o.x - f.x) === -f.facing && Math.abs(o.x - f.x) > 10) { f.facing = -f.facing; mv.kPassed = true; } // (it carried him past them: the next hit is toward them)
+    const ox = other(f).x; // (the real opponent: `o` can be the stand-in of dashFrozen, right beside him; Dog Cross Fang turned its back on them from 185 px on)
+    if (Math.sign(ox - f.x) === -f.facing && Math.abs(ox - f.x) > 10) { f.facing = -f.facing; mv.kPassed = true; } // (it carried him past them: the next hit is toward them)
     const x0 = mv.kPassed ? 0 : h.a[0];
     mv.hitbox = f.hitCount > k ? null : h.floor ? [x0, h.a[1], h.a[2] - f.y, h.a[3] - f.y] : [x0, h.a[1], h.a[2], h.a[3]]; mv.height = h.h; mv.dmg = h.dmg;
   };

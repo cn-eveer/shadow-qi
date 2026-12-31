@@ -677,3 +677,34 @@ body.mobile .tlist .ttabs{gap:10px;margin-bottom:6px}
 body.mobile .tlist>button{width:36px}
 .tuttitle{white-space:nowrap}
 body.mobile .tutpanel .tutchar{display:none}
+
+/* 1.8.8: online on phones: once the fighter is chosen the grid makes room; name and buttons in the middle, the room list in its own tall column out to the right edge of the phone */
+.selright .sra,.selright .srb{display:contents}
+@media (max-height:520px){
+  body.mobile .selscr.online.confirmed .selgrid,body.mobile .selscr.online.confirmed .selinfo{display:none}
+  body.mobile .selscr.online.confirmed .selmid{left:1.5cqw;top:auto;bottom:2cqh;width:22cqw}
+  body.mobile .selscr.online.confirmed .selright{left:25cqw;right:0;width:auto;background:rgba(12,10,28,.92);top:16cqh;bottom:2cqh;padding:8px;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1.5fr);gap:6px 10px}
+  body.mobile .selscr.online.confirmed .selright.waits{grid-template-columns:minmax(0,1fr)}
+  body.mobile .selscr.online.confirmed .sra{display:flex;flex-direction:column;gap:7px;min-height:0;overflow-y:auto}
+  body.mobile .selscr.online.confirmed .srb{display:flex;flex-direction:column;gap:5px;min-height:0;grid-row:1/3;grid-column:2}
+  body.mobile .selscr.online.confirmed .sra>*{flex-shrink:0}
+  body.mobile .selscr.online.confirmed .roomnew{flex-direction:column}
+  body.mobile .selscr.online.confirmed .roomnew .netin{flex:none}
+  body.mobile .selscr.online.confirmed .netin{min-height:36px;font-size:16px}
+  body.mobile .selscr.online.confirmed #netTitle::placeholder{font-size:12px}
+  body.mobile .selscr.online.confirmed .roomnew .go.sm{min-height:36px;font-size:14px}
+  body.mobile .selscr.online.confirmed .roomhead{font-size:15px}
+  body.mobile .selscr.online.confirmed .roomhead .ghost.sm{height:30px;min-height:0;padding:0 14px;font-size:13px}
+  body.mobile .selscr.online.confirmed .roomlist{max-height:none;flex:1;gap:6px;padding:6px}
+  body.mobile .selscr.online.confirmed .room{padding:7px 8px 7px 12px;flex-shrink:0;background:rgba(255,255,255,.13)}
+  body.mobile .selscr.online.confirmed .rinfo b{font-size:16px;line-height:1.25}
+  body.mobile .selscr.online.confirmed .rinfo small{font-size:12px;opacity:.85}
+  body.mobile .selscr.online.confirmed .room .go.sm{height:38px;min-height:38px;font-size:15px;padding:0 16px}
+  body.mobile .selscr.online.confirmed .rempty{font-size:15px}
+  body.mobile .selscr.online.confirmed .netstat{min-height:0;padding:5px 8px;font-size:12px}
+  body.mobile .selscr.online.confirmed .netstat.empty{display:none}
+}
+@supports selector(:has(a)){@media (max-height:520px){
+  body.mobile .stage:has(.selscr.online.confirmed),body.mobile .stage:has(.selscr.online.confirmed) .overlay{overflow:visible}
+  body.mobile .selscr.online.confirmed .selright{right:calc(-1 * var(--sideR,0px))}
+}}

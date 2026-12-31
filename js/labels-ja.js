@@ -461,7 +461,7 @@ const LABEL_JA = {
   "Rising Claw": "昇り爪",
   "Rising Cleave": "昇り大斬り",
   "Rising Dragon": "昇り龍",
-  "Rising Dragon Fist": "昇龍拳",
+  "Rising Dragon Fist": "突き上げ拳",
   "Rising Fist": "昇り拳",
   "Rising Glyph Flare": "昇る紋章の閃光",
   "Rising Kick": "昇り蹴り",

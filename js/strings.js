@@ -644,6 +644,7 @@ function projBox(p) {
   }
   if (p.type === 'beam') {
     const f = p.owner, ox = f.x + f.facing * 50 * f.ch.scale;
+    if (p.coreBeam && !p.hits && !srReel(other(f))) { const y0 = 104, y1 = p.coreLv === 2 ? 156 : 200; return f.facing > 0 ? { x0: ox, x1: f.x + RL_SUPER - 20, y0, y1 } : { x0: f.x - RL_SUPER + 20, x1: ox, y0, y1 }; } // (Hohen's cannons, out of his raised fist: at head height, a crouch is under them; whoever they have caught stays in them)
     return f.facing > 0 ? { x0: ox, x1: f.x + RL_SUPER - 20, y0: 0, y1: 250 } : { x0: f.x - RL_SUPER + 20, x1: ox, y0: 0, y1: 250 }; // (the Great Qi Cannon fills its lane, up to RL_SUPER: it can't be jumped, only guarded)
   }
   if (p.type === 'clone') { const t = other(p.owner), up = p.superHit && !p.fall && t && caughtIn(t) ? Math.max(0, t.y + 60 - p.h1) : 0; return { x0: p.x - p.w, x1: p.x + p.w, y0: p.h0 + (p.yOff || 0), y1: p.h1 + (p.yOff || 0) + up }; } // (in a combo, the super's clones leap up to catch someone already juggled)

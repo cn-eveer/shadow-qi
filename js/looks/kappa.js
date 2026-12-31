@@ -222,13 +222,14 @@ const hand = (h, e, col, nail) => { const dx = h[0] - e[0], dy = h[1] - e[1], L 
 const toes = (f, col) => { for (const [x, y] of [[7, 3.5], [10.5, .5], [7.5, -2.5]]) { seg([f[0] + 1, f[1]], [f[0] + x, f[1] + y], 3.6, col); dot([f[0] + x, f[1] + y], 2.2, col); } };
 DRAWERS.kappa = (J, C, o) => { const f = LKF_NOW, mine = f && f.key === 'kappa'; if (mine && f.kpHide) return; const td = J.td, fr = game.frame, flat = C === FLASH || C.skin === C.belly, nailB = flat ? C.claw : '#d6c99a', nail = flat ? C.claw : '#fbf0c4';
   shellSide(J, flat ? C.skin : null);
+  const kq = mine ? f.pose : null, kh = kq && kq.kh != null ? kq.kh : null; if (kq && kq.nk) J = { ...J, head: [J.head[0] + kq.nk, J.head[1] - kq.nk * 0.2] }; // (1.8.8 movement: his neck shoots out and draws in; the face has its own tilt)
   seg(J.hip, J.k2, 10, C.skinB); seg(J.k2, J.f2, 9, C.skinB); foot(J.k2, J.f2, 9, 7, C.skinB); toes(J.f2, C.skinB);
   seg(J.sh, J.e2, 8, C.skinB); seg(J.e2, J.h2, 8, C.skinB); hand(J.h2, J.e2, C.skinB, nailB);
   seg(J.hip, J.sh, 28, C.skin); seg(mid(J.hip, J.sh, 0.1), mid(J.hip, J.sh, 0.9), 18, C.belly);
   if (!flat) { const n = [td[1], -td[0]], q = (u, b) => { const m = mid(J.hip, J.sh, u); return [m[0] - n[0] * b, m[1] - n[1] * b]; }; for (const [a, b] of [[1.08, .84], [-.08, .16]]) LK.stroke([q(a, 6), q((a + b) / 2, 13), q(b, 12)], u => .6 + Math.sin(u * 3.14) * 2.2, [[1, SH.rim]]); } // (the lip of the shell over shoulder and hip: worn, not glued)
   seg(J.hip, J.k1, 10, C.skin); seg(J.k1, J.f1, 9, C.skin); foot(J.k1, J.f1, 9.5, 7, C.skin); toes(J.f1, C.skin);
   seg(J.sh, J.head, 9, C.skin);
-  ctx.save(); ctx.translate(J.head[0], J.head[1]); ctx.rotate(-Math.atan2(td[0], td[1])); ctx.scale(typeof KP_PEEK !== 'undefined' && KP_PEEK ? -1.15 : 1.15, 1.15);
+  ctx.save(); ctx.translate(J.head[0], J.head[1]); ctx.rotate(kh != null ? -kh * RAD : -Math.atan2(td[0], td[1])); ctx.scale(typeof KP_PEEK !== 'undefined' && KP_PEEK ? -1.15 : 1.15, 1.15);
   dot([0, 2], 15, C.skin);
   ctx.fillStyle = C.beak; ctx.beginPath(); ctx.moveTo(10, 2); ctx.quadraticCurveTo(22, 0, 20, -4); ctx.quadraticCurveTo(14, -6, 9, -3); ctx.closePath(); ctx.fill();
   const grin = !flat && mine && f.state === 'win' && f.st >= 100;
@@ -236,7 +237,7 @@ DRAWERS.kappa = (J, C, o) => { const f = LKF_NOW, mine = f && f.key === 'kappa';
   else { dot([5.5, 6], 6, flat ? C.skin : '#ffffff'); }
   if (!flat && !grin) { dot([7, 5.6], 3.8, '#1a1a1a'); dot([8.2, 7.2], 1.5, '#ffffff'); dot([6.2, 4.2], 0.8, '#ffffff'); dot([3, -2], 2.6, 'rgba(255,140,160,.6)'); }
   for (let i = 0; i < 7; i++) { const x = -11 + i * 3.4; fill([[x - 2, 13], [x, 18 + (i % 2) * 2], [x + 2, 13]], C.hair); }
-  if (!o.plateOut) { const v = mine ? clamp((f.vx || 0) * f.facing, -5, 5) : 0, s = Math.sin(fr * .16) * 1.3 + v * .35; ctx.translate(-1, 17);
+  if (!o.plateOut) { const v = mine ? clamp((f.vx || 0) * f.facing, -5, 5) : 0, s = Math.sin(fr * .16) * 1.3 + v * .35; ctx.translate(-1, 17); if (kh != null) ctx.rotate(kh * RAD); // (whatever the head does, the water in the dish stays level)
     LK.ell(0, 0, 12, 4.2, flat ? C.plate : '#b9d8d0'); LK.ell(0, .5, 9.6, 2.8, flat ? C.water : P.deep);
     if (!flat) { LT.orbL(0, 2, 15, P.halo, .35); LK.stroke([[-9, 1 - s], [-3, 2.4 + s * .4], [3, 1.6 - s * .4], [9, 1 + s]], u => .4 + Math.sin(u * 3.14) * 1.9, [[1, P.mid], [.5, P.core]]);
       if (mine && f.kAwake > 0) { const al = Math.min(1, f.kAwake / 40), q = (fr % 46) / 46; ctx.save(); ctx.globalAlpha *= al; LT.orbL(0, 3, 21 + Math.sin(fr * .09) * 2, P.halo, .65); LK.stroke(LK.arc(0, .5, 11, 6 + Math.sin(fr * .13), 8, 172, 14), u => .5 + Math.sin(u * 3.14) * 1.7, [[1.4, P.mid], [.7, P.core]]); LT.star4(-4 + Math.sin(fr * .05) * 3, 5.4, 3.5 + 1.5 * Math.sin(fr * .2), 0, P.core, .14);

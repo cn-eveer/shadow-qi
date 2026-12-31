@@ -20,6 +20,8 @@ A change is **ready** only when every applicable item below is measured and pass
 | Supers, power-up and meter cost gating | `node tools/qa/supers-meter.js`-style snippet (`tools/qa/supers-meter.js`, edit the character key) |
 | What the CPU knows (after changing moves or samples) | `tools/qa/cpu-moves.js` → `CPU_MV` in `js/cpu-smart.js` (also `salary:angel` / `salary:devil`), `tools/qa/cpu-routes.js` → `CPU_OK` in `js/cpu-combos.js`; `tools/qa/cpu-air.js` → `CPU_AIR` and `tools/qa/cpu-juggles.js` → `CPU_JUG` in `js/cpu-full.js`; one fighter per process with `window.KS` |
 | Near-duplicate samples | `node tools/qa/run.js <root> tools/qa/sample-overlap.js` |
+| Getting up from a knockdown, every choice against every choice | `tools/qa/wakeup.js` (set `window.V`, `A`, `OV`, `CORNER` in front of it, see its head; one attacker per process) |
+| A fighter's specials frame by frame, in the real game | `node tools/lv1/spec-lab.js sheet ninja ffU,ffI,dI out.png 190` or `clip ninja ffU outdir 190` |
 | The approved frame numbers of every opener (start, guard, hit, counter, recovery) | `bash tools/qa/final-frames.sh check` (40 s) compares the game with `tools/qa/final-frames.json`; without `check` it writes the table into `js/final-frames.js` and recalibrates (about a minute a round) |
 | Damage columns of the move list | `bash tools/qa/move-damage.sh` |
 | Phone layout rectangles | `node tools/qa/phone-layout.js` |
@@ -52,7 +54,7 @@ For each move measure (at gaps of 50/90/130/200/300 px where relevant):
 - **Range:** fixed travel (same end position at 150/300/600 px gaps), falls short and whiffs when too far, stops at the stage edge; hit box equals what is drawn.
 - **Facing after every move** equals the side of the opponent unless a real switch happened. Run this for each move at two gaps and for CPU games.
 - **Meter/HP/state side effects:** meter before/after a move, power-up lasts the designed time, supers only start under their conditions, supers' hit count and total damage as designed, no free infinite loops.
-- Wall/corner: run each travelling move with the user at a wall.
+- Wall/corner: run each travelling move with the user at a wall. `tools/qa/wall.js` (every command at both walls against mid-stage; `window.KS`, `window.WMODE` = stand / guard / jug, one fighter per process) and `tools/qa/wall-samples.js` (every sample with the opponent at the wall).
 
 ## 4. Visual check (screenshots, `deviceScaleFactor: 1` for your own look, 2 for anything the owner will see)
 
@@ -82,3 +84,5 @@ Finish with: what changed; a table of measured numbers vs design; checks run wit
 `node tools/qa/opening.js <url or file> desk|'iPhone 13'|'Pixel 7' <png prefix>`: muted start, sound button, Sound off/on, a late jump, skip, menu, replay, end by itself, then a fight. `t` and `au` must agree within 0.1 s while the sound plays, `bgm` must be false during the film, `q` must be back to its old value in the menu, errors 0. Read the pictures.
 
 `node tools/qa/sounds.js <single-file html>`: every command of every fighter with the sound on; `wrong` (another fighter's clip) and `silent moves` must be 0.
+
+- **Match memory:** `node tools/qa/match-memory.js psychic/kagu,ninja/staff 1100`: the same fight on a fresh page and after other matches must be `same` (online). **Drawing-only changes:** the same scripted fights in the old and new build must end in the same state, `draw-skip.js` `same`, `cstrict2` byte-identical. **Looks of specials:** `tools/lv1/spec-lab.js` (sheet), `spec-perf.js` (cost, compare with the old build on an idle machine), `spec-video.js` (film).

@@ -71,7 +71,7 @@ Every fighter's sample combos (title screen → *combos*) show these patterns, t
 
 | Move | Keys |
 |---|---|
-| Walk / jump / crouch | A D / W / S — or the arrow keys (crouch + forward edges forward) (hold back to guard standing: everything but lows; back + down to guard crouching: lows and mids, but not mid + lows) |
+| Walk / jump / crouch | A D / W / S — or the arrow keys (hold back to guard standing: everything but lows; back + down to guard crouching: lows and mids, but not mid + lows) |
 | Light / heavy punch | U / I |
 | Light / heavy kick | J / K |
 | Techniques | tap forward twice (→ →) or back twice (← ←) + a button; some also have ↑, ↓ or → versions |

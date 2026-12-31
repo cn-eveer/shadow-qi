@@ -1,0 +1,64 @@
+'use strict';
+/* Kuro's Lv3 worlds (js/looks/spec/drama.js).
+   Twelve Beasts Barrage: a bamboo forest at night in ink wash. A huge pale moon rises behind the two; at the last draw one line goes through the whole picture and moon and bamboo slide apart along it.
+   Shadow Stitch: the hall of a temple with paper walls lit from outside. One screen after another goes dark, only the one behind the two still glows; at the last pull the whole wall burns white and every post throws its shadow at us. */
+{ const { ss, rnd } = LK, DK = [5, 3, 12], c01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const lit = q => q.hit ? 1 - ss((q.a - 14) / 26) : 0, tone = (c, q, k = 1) => { const d = c01(0.3 + 0.38 * q.b - 0.3 * lit(q)) * k; return 'rgb(' + c.map((v, i) => Math.round(v + (DK[i] - v) * d)).join(',') + ')'; }; // (what moves gets exactly the darkness that lies over the painted world)
+  const lg = (g, y0, y1, S) => { const q = g.createLinearGradient(0, y0, 0, y1); for (const [k, c] of S) q.addColorStop(k, c); return q; };
+  // the cut is made once: where he goes afterwards does not move or turn it
+  const CUT = new WeakMap(), fix = q => { const m = (q.fx + q.ox) / 2; if (!q.hit) { CUT.delete(q.f); return { m, d: q.d }; } let c = CUT.get(q.f); if (!c) CUT.set(q.f, c = { m, d: q.d }); return c; };
+  /* ---- the forest ---- */
+  const leaf = (g, x, y, an, l, w) => { const c = Math.cos(an), s = Math.sin(an); g.moveTo(x, y); g.quadraticCurveTo(x + c * l * 0.4 - s * w, y + s * l * 0.4 + c * w, x + c * l, y + s * l); g.quadraticCurveTo(x + c * l * 0.4 + s * w * 0.4, y + s * l * 0.4 - c * w * 0.4, x, y); };
+  // one stalk from y0 to y1: joints, a slight lean; every section is its own piece with a hair of light between them
+  const stalk = (g, x, y0, y1, w, lean, step) => { for (let y = Math.floor(y0 / step) * step; y < y1; y += step) { const a = Math.max(y0, y), b = Math.min(y1, y + step - 2.4); if (b <= a) continue; const xa = x + lean * a, xb = x + lean * b, e = b === y + step - 2.4 ? 1.3 : 0; g.moveTo(xa - w / 2, a); g.lineTo(xa + w / 2, a); g.lineTo(xb + w / 2, b - 4); g.lineTo(xb + w / 2 + e, b); g.lineTo(xb - w / 2 - e, b); g.lineTo(xb - w / 2, b - 4); g.closePath(); } };
+  const spray = (g, x, y, n, l, d, sd) => { for (let i = 0; i < n; i++) leaf(g, x + d * rnd(sd + i) * 10, y - rnd(sd + i * 3) * 8, d > 0 ? -0.15 - i * 0.42 : Math.PI + 0.15 + i * 0.42, l * (0.7 + 0.5 * rnd(sd + i * 7)), l * 0.11); };
+  const layer = (g, X, col, w, step, y0, sd, L) => { g.fillStyle = col; g.beginPath(); X.forEach((x, i) => { const r = rnd(sd + i * 3), ln = (r - 0.5) * 0.09; stalk(g, x, y0, 620, w * (0.75 + 0.5 * r), ln, step * (0.85 + 0.3 * r)); for (let j = 0; j < L; j++) { const y = 250 + 330 * rnd(sd + i * 11 + j * 5); spray(g, x + ln * y, y, 4, w * 3.2 + 14, rnd(sd + i + j * 9) > 0.5 ? 1 : -1, sd + i * 17 + j); } }); g.fill(); };
+  const row = (a, b, n, sd) => Array.from({ length: n }, (_, i) => a + (b - a) * (i + 0.7 * rnd(sd + i)) / n);
+  const forest = g => { g.fillStyle = lg(g, 40, 600, [[0, '#a9bcc0'], [0.2, '#7f98a2'], [0.5, '#46606f'], [1, '#17242f']]); g.fillRect(-120, 40, 1200, 560);
+    layer(g, row(-120, 1080, 34, 3), '#75909b', 7, 40, 50, 11, 1); g.fillStyle = lg(g, 40, 260, [[0, 'rgba(176,196,200,.95)'], [1, 'rgba(150,175,184,0)']]); g.fillRect(-120, 40, 1200, 220);
+    layer(g, row(-120, 1080, 17, 41), '#3e5665', 13, 58, 50, 77, 1); g.fillStyle = lg(g, 40, 170, [[0, 'rgba(150,174,182,.9)'], [1, 'rgba(120,148,158,0)']]); g.fillRect(-120, 40, 1200, 130);
+    // the ground: moss, and a trodden path that opens toward us
+    g.fillStyle = lg(g, -80, 62, [[0, '#0a1016'], [0.6, '#16222a'], [1, '#2b3e47']]); g.fillRect(-120, -80, 1200, 142); g.fillStyle = lg(g, -80, 62, [[0, '#33464f'], [1, '#8ea5aa']]); g.beginPath(); g.moveTo(390, 62); g.quadraticCurveTo(330, 24, -60, -80); g.lineTo(1020, -80); g.quadraticCurveTo(630, 24, 570, 62); g.fill();
+    g.strokeStyle = 'rgba(14,24,32,.32)'; g.lineWidth = 2; for (const [y, a] of [[50, 0.2], [36, 0.34], [18, 0.5], [-6, 0.7], [-38, 0.9]]) { g.beginPath(); for (let i = 0; i < 7; i++) { const x = 480 + (i - 3) * (60 + 230 * a) + 40 * rnd(i + y); g.moveTo(x - 60 * a - 14, y); g.lineTo(x + 60 * a + 14, y + 1.5); } g.stroke(); }
+    g.fillStyle = '#1a2831'; g.beginPath(); for (let i = 0; i < 150; i++) { const x = -120 + i * 8 + 5 * rnd(i), k = Math.abs(x - 480); if (k < 96) continue; leaf(g, x, 58, 1.57 + (rnd(i * 3) - 0.5) * 1.3, 12 + 18 * rnd(i * 5), 2); } g.fill();
+    layer(g, [-96, -40, 22, 962, 1010, 1062], '#0b131b', 25, 92, -80, 5, 3); };
+  const NEAR = [66, 128, 196, 268, 342, 420, 498, 574, 646, 716, 790, 862, 918];
+  let NP = null; const nearPic = () => { if (NP) return NP; const c = document.createElement('canvas'); c.width = 1200; c.height = 600; const g = c.getContext('2d'); g.setTransform(1, 0, 0, -1, 120, 640); g.fillStyle = '#0f1922'; g.beginPath(); NEAR.forEach((x, i) => { stalk(g, x, 44, 640, 15 + 5 * rnd(i), (rnd(i * 5) - 0.5) * 0.05, 66 + 14 * rnd(i * 3)); spray(g, x, 280 + 110 * rnd(i * 7), 5, 30, i % 2 ? 1 : -1, i * 9); }); g.fill(); return NP = c; };
+  const HALF = { f: null, m: 0, P: [] }, halfPic = k => { if (!HALF.P[k]) { const c = HALF.P[k] = document.createElement('canvas'); c.width = 1200; c.height = 600; } return HALF.P[k]; };
+  const ANG = 0.2, slide = q => q.hit ? 30 * ss((q.a - 2) / 12) + 26 * ss((q.a - 12) / 40) : 0;
+  const night = q => { const { m, d } = fix(q), up = q.hit ? 1 : ss(q.u), R = q.hit ? 132 : 86 + 24 * up + 14 * q.b, my = q.hit ? 142 : 84 + 50 * up + 4 * q.b, s = slide(q), an = ANG * d, ca = Math.cos(an), sa = Math.sin(an), cy = 112, gap = Math.min(13, s * 0.5);
+    // y of the cut at x; the upper half moves along it
+    const cut = x => cy + (x - m) * sa / ca, dx = s * ca * d, dy = s * sa * d + gap, moon = (c0, c1) => { ctx.fillStyle = c1; ctx.beginPath(); ctx.arc(m, my, R * 1.16, 0, 7); ctx.fill(); ctx.fillStyle = c0; ctx.beginPath(); ctx.arc(m, my, R, 0, 7); ctx.fill(); ctx.fillStyle = c1; ctx.beginPath(); for (const [x, y, r] of [[-0.42, 0.5, 0.17], [0.5, 0.36, 0.11], [-0.68, 0.06, 0.09], [0.16, 0.74, 0.08], [0.66, -0.1, 0.14]]) { ctx.moveTo(m + (x + r) * R, my + y * R); ctx.arc(m + x * R, my + y * R, r * R, 0, 7); } ctx.globalAlpha *= 0.26; ctx.fill(); ctx.globalAlpha /= 0.26; };
+    const half = up2 => { ctx.beginPath(); const E = up2 ? 900 : -300; ctx.moveTo(-400, cut(-400)); ctx.lineTo(1400, cut(1400)); ctx.lineTo(1400, E); ctx.lineTo(-400, E); ctx.closePath(); ctx.clip(); };
+    // the near bamboo is one picture; the stretch round the moon is left out, between two stalks
+    const wood = () => { const P = nearPic(); let a = -120, b = 1080; for (const x of NEAR) { if (x <= m - 104) a = Math.max(a, x + 46); if (x >= m + 104) b = Math.min(b, x - 46); } ctx.save(); ctx.imageSmoothingQuality = 'low'; ctx.scale(1, -1); if (a > -120) ctx.drawImage(P, 0, 0, a + 120, 600, -120, -640, a + 120, 600); if (b < 1080) ctx.drawImage(P, b + 120, 0, 1080 - b, 600, b, -640, 1080 - b, 600); ctx.restore(); };
+    const all = () => { ctx.save(); ctx.beginPath(); ctx.rect(-200, 60, 1400, 800); ctx.clip(); moon(tone([240, 243, 232], q, 0.8), tone([176, 198, 200], q)); ctx.restore(); wood(); };
+    // cut: both halves are painted once, at the moment of the blow, and then only slide
+    if (s <= 0) { HALF.f = null; all(); } else { if (HALF.f !== q.f || HALF.m !== m) { HALF.f = q.f; HALF.m = m; const keep = ctx; [0, 1].forEach(k => { const g = halfPic(k).getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1200, 600); g.save(); g.setTransform(1, 0, 0, -1, 120, 640); ctx = g; try { half(!!k); all(); } finally { ctx = keep; g.restore(); } }); }
+      ctx.save(); ctx.imageSmoothingQuality = 'low'; ctx.scale(1, -1); ctx.drawImage(halfPic(0), -120, -640); ctx.drawImage(halfPic(1), -120 + dx, -640 - dy); ctx.restore(); }
+    // leaves come down, slowly
+    ctx.fillStyle = tone([14, 22, 30], q); ctx.beginPath(); for (let i = 0; i < 16; i++) { const t = q.n * (0.5 + 0.4 * rnd(i)) + i * 71, y = 470 - t % 480, x = (rnd(i * 13) * 1100 + 26 * Math.sin(t * 0.035 + i) + t * 0.2) % 1100 - 60; leaf(ctx, x, y, Math.sin(t * 0.05 + i) * 0.9 - 0.4, 15, 2.6); } ctx.fill(); };
+  // no rays: ONE line from edge to edge
+  const oneCut = q => { const { m, d } = fix(q), w = 1 - ss((q.a - 1) / 13); if (w <= 0) return; const L = 760, k = c01((q.a + 2) / 4); ctx.translate(m, 114); ctx.rotate(ANG * d); const e = d * (-L + 2 * L * k); for (const [h, c] of [[17 * w, '#0a0a12'], [11 * w, '#c81e34'], [6 * w, '#ffffff']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-d * L, 0); ctx.quadraticCurveTo(d * 40, h, e, 0); ctx.quadraticCurveTo(d * 40, -h, -d * L, 0); ctx.fill(); } };
+  /* ---- the hall ---- */
+  const PW = 150, P0 = -120, N = 8, BASE = 84, TOP = 372; // eight screens
+  const hall = g => { g.fillStyle = '#120a10'; g.fillRect(-120, -80, 1200, 680);
+    g.fillStyle = lg(g, BASE, TOP, [[0, '#ffd894'], [0.55, '#f3a95a'], [1, '#b8643a']]); g.fillRect(-120, BASE, 1200, TOP - BASE);
+    // beams of the roof, the carved board between them
+    g.fillStyle = lg(g, TOP, 600, [[0, '#43212a'], [1, '#0c060c']]); g.fillRect(-120, TOP, 1200, 230); g.fillStyle = '#1a0c14'; g.fillRect(-120, TOP, 1200, 20); g.fillRect(-120, 432, 1200, 14); g.fillStyle = 'rgba(240,150,80,.34)'; for (let i = 0; i < 30; i++) g.fillRect(-114 + i * 40, 398, 28, 28); g.fillStyle = '#1a0c14'; for (let i = 0; i < 30; i++) { g.fillRect(-102 + i * 40, 396, 4, 34); g.fillRect(-116 + i * 40, 410, 34, 4); }
+    g.fillStyle = '#2a121a'; for (let i = 0; i < 9; i++) { const x = 480 + (i - 4) * 150, X = 480 + (i - 4) * 290; g.beginPath(); g.moveTo(x - 10, 446); g.lineTo(x + 10, 446); g.lineTo(X + 24, 600); g.lineTo(X - 24, 600); g.fill(); }
+    // polished boards running toward us
+    g.fillStyle = lg(g, -80, 62, [[0, '#1c0c10'], [0.5, '#4c2320'], [1, '#a45a36']]); g.fillRect(-120, -80, 1200, 142); g.strokeStyle = 'rgba(20,6,10,.55)'; g.lineWidth = 2; g.beginPath(); for (let i = -14; i <= 14; i++) { g.moveTo(480 + i * 44, 62); g.lineTo(480 + i * 118, -80); } g.stroke(); g.fillStyle = '#1a0c14'; g.fillRect(-120, 58, 1200, 26); g.fillStyle = 'rgba(255,190,120,.3)'; g.fillRect(-120, 80, 1200, 2.5); };
+  const lamp = q => { const m = (q.fx + q.ox) / 2, mi = Math.max(0, Math.min(N - 1, Math.floor((m - P0) / PW))), L = lit(q), far = Math.max(mi, N - 1 - mi);
+    const P = i => P0 + i * PW;
+    // the lights outside go out, from the far ends of the hall toward the middle; before the last pull only the screen behind the two is left
+    const on = i => { const d = Math.abs(i - mi); if (q.hit) return 1; if (d === 0) return 1; const at = 0.95 * (1 - (d - 0.5) / (far + 0.2)); return 1 - ss((q.u - at + 0.05) / 0.1); };
+    for (let i = 0; i < N; i++) { const k = on(i), x = P(i); if (k < 1) { ctx.save(); ctx.globalAlpha *= 0.86 * (1 - k); ctx.fillStyle = '#170b14'; ctx.fillRect(x, BASE, PW, TOP - BASE); ctx.restore(); } }
+    if (q.hit) { ctx.save(); ctx.globalAlpha *= L; ctx.fillStyle = '#fff1d2'; ctx.fillRect(-120, BASE, 1200, TOP - BASE); ctx.restore(); } else if (q.b > 0) { ctx.save(); ctx.globalAlpha *= 0.5 * q.b; ctx.fillStyle = '#ffdf9e'; ctx.fillRect(P(mi), BASE, PW, TOP - BASE); ctx.restore(); }
+    // frames and posts in front of the paper
+    ctx.fillStyle = tone([44, 20, 26], q); ctx.beginPath(); for (let i = 0; i < N; i++) { const x = P(i); for (const u of [0.25, 0.5, 0.75]) ctx.rect(x + PW * u - 1.4, BASE + 62, 2.8, TOP - BASE - 62); for (const y of [146, 202, 258, 314]) ctx.rect(x, y, PW, 2.8); ctx.rect(x, BASE, PW, 5); ctx.rect(x + 1, BASE, 5, 300); ctx.rect(x + PW - 6, BASE, 5, 300); } ctx.fill();
+    // the shadows of the posts lie across the boards: longer as the light sinks, out to us at the last pull
+    const len = q.hit ? 142 : 24 + 96 * ss(q.u) + 20 * q.b; ctx.save(); ctx.globalAlpha *= q.hit ? 0.8 : 0.5; ctx.fillStyle = '#10060c'; ctx.beginPath(); for (let i = 0; i <= N; i++) { const x = P(i), dx = (x - m) * 0.0105 * len, w = 7 + len * 0.13; ctx.moveTo(x - 7, 60); ctx.lineTo(x + 7, 60); ctx.lineTo(x + dx + w, 60 - len); ctx.lineTo(x + dx - w, 60 - len); ctx.closePath(); } ctx.fill(); ctx.restore();
+    ctx.fillStyle = tone([26, 11, 18], q); ctx.beginPath(); for (let i = 0; i <= N; i++) { ctx.rect(P(i) - 9, 58, 18, 322); ctx.rect(P(i) - 13, 54, 26, 10); } ctx.fill();
+    if (q.hit && L > 0) { ctx.save(); ctx.globalAlpha *= 0.55 * L; ctx.fillStyle = '#ffe6b4'; ctx.beginPath(); for (let i = 0; i < N; i++) { const a = P(i) + 16, b = P(i) + PW - 16, f = 1 + 0.0105 * 110; ctx.moveTo(a, 54); ctx.lineTo(b, 54); ctx.lineTo(m + (b - m) * f - 10, -56); ctx.lineTo(m + (a - m) * f + 10, -56); ctx.closePath(); } ctx.fill(); ctx.restore(); } };
+  DRAMA.add('ninja', { kLv3: { col: '220,40,60', paint: g => { nearPic(); halfPic(0); halfPic(1); forest(g); }, live: night, burst: oneCut }, kLv3Air: { col: '200,30,50', paint: hall, live: lamp } }); }

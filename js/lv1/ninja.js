@@ -50,6 +50,8 @@ const sword = (e, ang, o = {}) => { if (!e.mv || !e.mv.lv1) return; const h = e.
 // the way the tip has just come: always hangs on the point of the blade
 const tipTrail = (e, ang, sweep, a, w = 6) => { if (a < 0 || a > 5 || !e.mv || !e.mv.lv1) return; const h = e.J.h1, c = e.J.sh, T = pol(h, ang, 66), R = Math.hypot(T[0] - c[0], T[1] - c[1]), q = Math.atan2(T[1] - c[1], T[0] - c[0]) / RAD, f = ss((a - 0.5) / 5); LK.stroke(arc(c[0], c[1], R, R, q - sweep * (1 - f), q, 16), u => w * Math.pow(u, 0.8) * (1 - Math.pow(u, 9)) * (1 - f), [[1, INK, 0.9], [0.8, '#8fa2d8'], [0.34, EDGE]]); };
 
+LK.ink = { S, cat, tube, dot, add, fp, form, tear, drops, pool, impact, dust, INK, DEEP, LIT, MIDL, RIM, RED, DRED, BONE, BONE2, STEEL, EDGE }; // (the same ink for his specials)
+
 /* ================= a: BLACK HORSE GATE ================= */
 // the horse: angles in degrees, 0 = forward, 90 = up; legs: 0 = straight down, + = forward
 const HP = (x, y, sp, nk, hd, f1, f1b, f2, f2b, b1, b1b, b1c, b2, b2b, b2c, sx = 1) => ({ x, y, sp, nk, hd, f1, f1b, f2, f2b, b1, b1b, b1c, b2, b2b, b2c, sx });

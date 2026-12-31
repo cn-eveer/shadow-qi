@@ -3,7 +3,7 @@
 // Not for the Desperate Staff Ram (Guard Dash: the staff itself is the hit) or grabs.
 let LY_RAISE_ON = true;
 const LY_RAISE_W = { t: -2, c: 0, a1u: 100, a1l: 150, a2u: 20, a2l: 100 }, LY_RAISE = { t: -4, c: 0, a1u: 168, a1l: 176, a2u: 20, a2l: 100 }, LY_RAISE_OUT = 6;
-function lyRaiseOn(f) { const mv = f && f.state === 'attack' && f.move; return !!(LY_RAISE_ON && mv && f.key === 'psychic' && !mv.kTackle && !mv.grab && !mv.throw && !/Staff Ram|Guard Dash|Grab|Throw/.test(mv.label || '')); }
+function lyRaiseOn(f) { const mv = f && f.state === 'attack' && f.move; return !!(LY_RAISE_ON && mv && f.key === 'psychic' && !mv.kTackle && !mv.grab && !mv.throw && mv.id !== 'l3fail' && !/Staff Ram|Guard Dash|Grab|Throw/.test(mv.label || '')); }
 function lyRaisePose(f, p) { // legs/body from the move, arms raised: wind over the start-up, held through active, eased out over the last 6F
   const mv = f.move, su = Math.max(1, mv.startup || 1), mf = f.mf || 0, tot = su + (mv.active || 0) + (mv.recovery || 0);
   let k, W;

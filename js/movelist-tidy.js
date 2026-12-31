@@ -26,6 +26,7 @@
   .card.tidy td.lab>.tg.brk,.card.tidy .legend .tg.brk{background:#b45309;color:#fff}
   .card.tidy td.lab>.tg.prj,.card.tidy .legend .tg.prj{background:#0369a1;color:#fff}
   .card.tidy .tg.jmp,.card.tidy .tg.dck,.card.tidy .tg.stp{background:#0f766e!important;color:#fff!important}
+  .card.tidy .tg.fst{background:#a16207!important;color:#fff!important}
   .card.tidy .legend{border:1px solid currentColor;border-radius:8px;padding:6px 10px;margin:6px 0 10px;font-size:12px}
   .card.tidy .legend>b{display:block;margin-bottom:4px}
   .card.tidy .legend>div{display:grid;grid-template-columns:82px minmax(0,1fr);column-gap:8px;align-items:start;margin:3px 0}
@@ -55,9 +56,10 @@
     jmp: ['Avoid it by jumping over the attacker and landing behind. A jump on the spot does not help. Guarding works too.', '前へ跳んで、相手の後ろへ抜ければ当たらない。その場のジャンプではだめ。ガードもできる。'],
     dck: ['It flies at head height: keep crouching until it is over, or jump over the attacker. Guarding works too.', '頭の高さを飛ぶ。終わるまでしゃがみ続けるか、相手を跳び越す。ガードもできる。'],
     stp: ['It only falls on the lit spot: dash out of it and stay out. Guarding works too, except against Grand Opus.', '光った場所だけに落ちる。ダッシュで外へ出て、戻らないこと。ガードもできる（大いなる業だけはガード不能）。'],
+    fst: ['Only goes on if its first hit lands. Guarded (−46) or missed, it stops at once and the user is wide open.', '最初の一撃が当たった時だけ続く。ガードされる（−46）か外れると、そこで終わって大きなすき。'],
     can: ['Press ↓ to stop the move partway.', '途中で↓を押すと技を中断できる。'] };
   const OWN = { mirai: { inv: [' Mirai’s air attacks are like this. Anti-air and armored moves still catch her.', 'ミライの空中攻撃もこれ。対空技とアーマー技は当たる。'] } };
-  const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', '対アーマー'], prj: ['Projectile', '飛び道具'], jmp: ['Jump over', '跳び越す'], dck: ['Crouch', 'しゃがむ'], stp: ['Leave the mark', '印から出る'] };
+  const BADGE = { aa: ['Anti-air', '対空'], arm: ['Armor', 'アーマー'], inv: ['Invincible', '無敵'], can: ['Cancel', 'キャンセル可'], brk: ['Armor break', '対アーマー'], prj: ['Projectile', '飛び道具'], jmp: ['Jump over', '跳び越す'], dck: ['Crouch', 'しゃがむ'], stp: ['Leave the mark', '印から出る'], fst: ['First hit decides', '初撃しだい'] };
   const BRK = { brawler: ['ffJ'], psychic: ['ffU'], kappa: ['ffI'], gunman: ['bbI'], salary: ['ffK', 'angel:ffI', 'devil:ffI'], alchemist: ['bbI'], tamer: ['ffK'], miles: ['ffK'], kanade: ['bbK'], kourai: ['bbK'] }; // (js/armor-break.js)
   // shots and thrown things: what the damage run saw as a projectile (6th number of js/move-damage.js), plus those the engine hits with a box of its own; minus Lyra's spells that appear on the spot
   const PRJ = { ninja: ['air:ffU'], psychic: ['bbO', 'air:ffU'], gunman: ['bbO', 'ffO'], alchemist: ['air:ffU'], mirai: ['bbO'] }, NOPRJ = { psychic: ['bbJ', 'bbK', 'ffI', 'ffJ'] };
@@ -129,7 +131,7 @@
     }
     if (!used.size) return;
     const box = document.createElement('div'); box.className = 'legend'; box.innerHTML = `<b>${ja ? 'ラベルの意味' : 'What the labels mean'}</b>`;
-    for (const k of ['h', 'b', 'm', 'l', 't', 'aa', 'arm', 'inv', 'can', 'brk', 'prj', 'jmp', 'dck', 'stp']) {
+    for (const k of ['h', 'b', 'm', 'l', 't', 'aa', 'arm', 'inv', 'can', 'brk', 'prj', 'jmp', 'dck', 'stp', 'fst']) {
       if (!used.has(k)) continue;
       const own = OWN[key] && OWN[key][k], row = document.createElement('div');
       const badge = HEAD[k] ? `<span class="ht ht-${k}">${HEAD[k][li]}</span>` : `<span class="tg ${k}">${BADGE[k][li]}</span>`;

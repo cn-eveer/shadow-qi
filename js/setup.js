@@ -9,6 +9,9 @@ let DPR = 1; // backing pixels per game unit; fitCanvas() keeps it matched to th
 const ov = document.getElementById('overlay');
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
+// Getting up from a knockdown (1.8.8, owner: 'the one who gets down should be weaker but not too weak'; council; the numbers are ours). Before: 8 untouchable frames after standing up, both rolls untouchable for all of their 24 frames and 6 more.
+// inv: untouchable frames after standing up; thr: throws miss for this long; back / fwd (through the opponent): n = the whole roll, inv = its untouchable part (nothing can be done in the rest, not even guard), px = its length
+const WAKE = { inv: 2, thr: 5, back: { n: 30, inv: 20, px: 110 }, fwd: { n: 32, inv: 16, px: 132 } }, rollOf = f => f.rollIn ? WAKE.fwd : WAKE.back;
 let rngState = 12345;
 function R() { rngState = (Math.imul(rngState, 1664525) + 1013904223) >>> 0; return rngState / 4294967296; } // seeded: game logic only
 const rnd = (a, b) => a + R() * (b - a);

@@ -1,5 +1,5 @@
 'use strict';
-/* MEI v2: SPEED AND CLOUD. A clean stick (nothing tied to it), film-light strikes anchored at the tip, painted mist, a golden dragon. Drawing only. */
+/* MEI v2: SPEED AND CLOUD. A clean stick (nothing tied to it), film-light strikes anchored at the tip, painted mist, a river of golden scroll cloud (Lv3; no creatures: owner). Drawing only. */
 {
 const { clamp, mix, eo, ei, ss, lerpP, rnd, RAD } = LK, TAU = Math.PI * 2, P = PAL.staff;
 const EDGE = '#a9581a', CORAL = '#ff6f61', CREAM = '#fff3c4';
@@ -44,26 +44,19 @@ function blow(e) { const B = LT.beat(e); if (!B) return; const f = e.f, tip = ti
   if (e.hit > 0 && e.hit < 14) { const x = clamp(e.dist - 10, 30, Math.max(34, hitAt[0] + 14)), low = kind === 'low', y = low ? clamp(tip[1], 14, 45) : clamp(hitAt[1], 16, e.J.head[1] + 40), R0 = (e.sup ? 50 + B.i * 2 : e.mv.normal || e.mv.inString ? 38 : 56) * (e.hitKind === 'block' ? 0.55 : 1);
     LT.burst(x, y, R0, e.hitKind === 'block' ? { ...PP, acc: PP.core } : PP, e.hit - 1, kind === 'up' ? 60 : kind === 'down' || kind === 'pogo' ? -50 : low ? 20 : 0, B.i * 7 + (f.hitCount || 0)); } }
 
-/* ---------- the golden dragon (Lv3) and the storm (Lv2) ---------- */
+/* ---------- the river of golden cloud (Lv3) and the storm (Lv2) ---------- */
 const ribbonAt = (pts, off) => pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [p[0] - (b[1] - a[1]) / L * off(i / (pts.length - 1)), p[1] + (b[0] - a[0]) / L * off(i / (pts.length - 1))]; });
-const flow = (x, y, ang, len, w, col, fr, ph, bend = 0) => { const p = [], c = Math.cos(ang), s = Math.sin(ang); for (let i = 0; i <= 12; i++) { const u = i / 12, q = Math.sin(u * 5 - fr * 0.25 + ph) * len * 0.08 * u + bend * u * u * len; p.push([x + c * len * u - s * q, y + s * len * u + c * q]); } LK.stroke(p, u => w * (1 - u), [[1, col, 0.3]]); };
-function head(x, y, ang, s, fr, open) { LK.at(x, y, ang, () => { const up = Math.cos(ang) < 0 ? -1 : 1; ctx.scale(1, up);
-  LT.orbL(s * 0.4, 0, s * 2.6, P.halo, 0.25);
-  for (let i = 0; i < 3; i++) flow(-s * 0.55, s * (0.5 - i * 0.55), Math.PI - 0.42 + i * 0.42, s * (2.7 - i * 0.25), s * 0.3, i === 1 ? CORAL : i ? P.deep : P.mid, fr, i * 2);
-  for (const [dy, col, k] of [[0.62, P.deep, 0.82], [0.78, CREAM, 1]]) { const bx = -s * 0.25, p = [[bx, s * dy * 0.8], [bx - s * 0.9 * k, s * (dy + 0.55)], [bx - s * 1.8 * k, s * (dy + 0.85)], [bx - s * 2.7 * k, s * (dy + 1.45)]]; LK.stroke(spline(p, 6), u => s * 0.14 * (1 - u * 0.95), [[1, col]]); LK.stroke([p[1], [p[1][0] - s * 0.15, p[1][1] + s * 0.45], [p[1][0] - s * 0.65, p[1][1] + s * 0.85]], u => s * 0.09 * (1 - u), [[1, col]]); }
-  const jaw = open * s * 0.42;
-  const low = [[-s * 0.6, -s * 0.2], [s * 0.3, -s * 0.28], [s * 1.25, -s * 0.3 - jaw], [s * 1.45, -s * 0.42 - jaw], [s * 0.75, -s * 0.62 - jaw * 0.7], [-s * 0.55, -s * 0.62]];
-  const top = [[-s * 0.75, s * 0.12], [-s * 0.4, s * 0.62], [s * 0.15, s * 0.72], [s * 0.6, s * 0.4], [s * 1.35, s * 0.3], [s * 1.78, s * 0.5], [s * 1.95, s * 0.18], [s * 1.55, 0], [s * 0.45, -s * 0.06], [-s * 0.55, -s * 0.3]];
-  LK.poly(low, P.deep, '#5a2408', 2.5); LK.poly(top, P.mid, '#5a2408', 2.5);
-  LK.stroke(spline([[-s * 0.5, s * 0.45], [s * 0.12, s * 0.58], [s * 0.7, s * 0.26], [s * 1.6, s * 0.3]], 6), u => s * 0.09 * Math.sin(u * 3.1), [[1, CREAM]]);
-  LK.path([[s * 0.1, s * 0.34], [s * 0.78, s * 0.2], [s * 0.3, s * 0.15]], true); ctx.fillStyle = P.core; ctx.fill(); LK.line([[-s * 0.05, s * 0.5], [s * 0.85, s * 0.24]], 2, '#6a3410');
-  for (const fx of [0.95, 1.4]) LK.poly([[s * fx, s * 0.02], [s * (fx + 0.08), -s * 0.3], [s * (fx + 0.22), s * 0.02]], P.core);
-  flow(s * 1.65, s * 0.3, Math.PI - 0.55, s * 4.2, s * 0.085, CREAM, fr, 0, 0.14); flow(s * 1.55, s * 0.05, Math.PI + 0.3, s * 3.4, s * 0.07, P.mid, fr, 3, -0.1);
-  for (let i = 0; i < 2; i++) flow(s * (0.1 - i * 0.4), -s * 0.55, Math.PI + 0.5 + i * 0.2, s * 1.4, s * 0.17, i ? P.deep : P.mid, fr, i); }); }
+/* rolls of cloud: discs in one piece, their spirals in another */
+const roll = (Q, L, x, y, r, a, d) => { Q.moveTo(x + r, y); Q.arc(x, y, r, 0, TAU); Q.closePath(); for (let i = 0; i <= 8; i++) { const u = i / 8, q = a + d * u * 6.6, k = r * 0.72 * (1 - 0.8 * u); L[i ? 'lineTo' : 'moveTo'](x + Math.cos(q) * k, y + Math.sin(q) * k); } };
+/* the front of the river: one great roll breaking forward over smaller ones, foam heaped behind it. open = how far it breaks */
+function crest(x, y, ang, s, fr, open) { LK.at(x, y, ang, () => { ctx.scale(1, Math.cos(ang) < 0 ? -1 : 1); LT.orbL(s * 0.4, 0, s * 2.6, P.halo, 0.25); const w = Math.sin(fr * 0.3) * 0.05, k = 0.86 + 0.14 * open;
+  const heap = (R, fill, ink, spin) => { const Q = new Path2D(), L = new Path2D(); for (const [dx, dy, r, d] of R) roll(Q, L, s * dx, s * dy, s * r, d < 0 ? 2.6 : 0.6 + spin, d); ctx.strokeStyle = '#4a1e08'; ctx.lineWidth = 4; ctx.stroke(Q); ctx.fillStyle = fill; ctx.fill(Q); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke(L); };
+  heap([[-0.5, 0.62, 0.6, -1], [-1.3, 0.62 + w, 0.52, -1], [-2.05, 0.5 - w, 0.42, -1], [0.1, 0.92 + w, 0.44, -1]], P.mid, '#8a4a10', 0); // foam behind
+  LK.stroke([[-s * 1.5, -s * 0.5], [-s * 0.4, -s * 0.86], [s * 0.7, -s * 0.8], [s * 1.35, -s * 0.36]], u => s * 0.2 * Math.sin(0.25 + u * 2.7), [[1, '#2f9c84']]); // jade water under it
+  heap([[0.25, 0.28, 0.78, -1], [1.08 * k, 0.42 + w, 0.56, 1], [1.12 * k, -0.34 - w, 0.42, 1]], CREAM, '#a8691a', 0);
+  ctx.fillStyle = CREAM; for (let i = 0; i < 6; i++) { const u = (rnd(i) + fr * 0.06) % 1, a = 1.1 - i * 0.42, d = s * (1.7 + 0.8 * u), r = s * 0.1 * (1 - u), C = (q, m) => [s * 0.5 + Math.cos(q) * m, Math.sin(q) * m]; LK.path([C(a, d + r * 2), C(a + 0.07, d), C(a, d - r), C(a - 0.07, d)], true); ctx.fill(); } }); }
 const hitsOf = e => { const H = (e.mv && e.mv.kHits) || [], last = H.length ? H[H.length - 1].su : e.S + e.ac, r = H.find(h => !/Thrust/.test(h.l || '')); return { H, last, rise: r ? r.su : Math.round(last * 0.45) }; };
 const tint = (col, al) => { if (al <= 0) return; ctx.save(); ctx.globalAlpha = al; ctx.fillStyle = col; ctx.fillRect(-1600, -200, 3200, 1500); ctx.restore(); };
-const claw = (p, ang, r, s, fr) => { const c = Math.cos(ang), sn = Math.sin(ang), el = [p[0] + c * s * 1.1, p[1] + sn * s * 1.1], h = [el[0] + Math.cos(ang + 1.1) * s, el[1] + Math.sin(ang + 1.1) * s];
-  LK.stroke([p, el, h], u => r * (1 - u * 0.5), [[1, EDGE, 1.2], [1, P.deep], [0.5, P.mid]]); for (const d of [-0.75, 0, 0.75]) { const a = ang + 1.1 + d, t = [h[0] + Math.cos(a) * s * 0.75, h[1] + Math.sin(a) * s * 0.75]; LK.stroke([h, t, [t[0] + Math.cos(a + 0.9) * s * 0.35, t[1] + Math.sin(a + 0.9) * s * 0.35]], u => s * 0.14 * (1 - u), [[1, CREAM, 0.4]]); } };
 /* ---------- the two layers ---------- */
 function bg(e) { const f = e.f, fr = e.fr, air = f.y > 9, B = e.mv ? LT.beat(e) : null;
   if (f.s2AirF !== fr) { if ((f.s2Air && !air) || (!f.s2Air && air && f.vy > 0)) { f.s2Puff = fr; f.s2Px = f.x; } f.s2Air = air; f.s2AirF = fr; }
@@ -170,7 +163,7 @@ const hitsA = e => (e.mv.kHits || []).map(h => h.su);
 function a2Pose(e) { const f = e.f; const q = Q(20, 76, 96, -112, -96, 62, -30, 4, -74, { hd: -6 }); const H = f.hipUp; const a = joint(f, q, H, 'f1'), b = joint(f, q, H, 'f2');
   f.s3R = [a, b]; hold(f, [b[0] - 62, b[1] + 16], [a[0] + 74, a[1] - 22], H, true); return { ...q, hu: H }; }
 /* ---------- the four supers. Each shows its answer before the first blow, then ONE shape per blow, all behind the fighters.
-   Lv2 DUCK: a level blue whirl at face height. Lv3 JUMP: the golden dragon runs along the floor, then rises.
+   Lv2 DUCK: a level blue whirl at face height. Lv3 JUMP: a river of golden cloud runs along the floor, then rises (its path and size are the hit area: js/super-shapes.js).
    air Lv2 STEP: a lit mark, jade cuts fall on it. air Lv3 JUMP: her pillar strikes beside them, a flat gold wave runs out. ---------- */
 const SUPS = { mLv2: { lv: 2 }, mLv3: { lv: 3 }, mLv2Air: { lv: 2, air: 1 }, mLv3Air: { lv: 3, air: 1 } };
 const supOf = e => e.mv && SUPS[e.id];
@@ -215,9 +208,11 @@ function lv3Bg(e, c, F) { const mf = c.mf, fr = e.fr;
   const rest = 50, i0 = Math.max(0, idx - rest + Math.round((1 - out) * rest * 0.9)); if (idx - i0 < 8) return;
   const low = 1 - ss((a - 6) / 14), body = full.slice(i0, idx + 1), L = body.length, W = mix(17, 14, 1 - low) * (0.4 + 0.6 * out), w = u => W * Math.min(1, 0.05 + u * 1.35) * (u > 0.86 ? 1 - (u - 0.86) * 3.4 : 1);
   ctx.save(); ctx.globalAlpha *= mix(0.62, 1, Math.max(low, dv)) * out;
-  for (let i = 6; i < L - 8; i += 7) { const u = i / (L - 1), p = body[i], q = body[i + 2], an = Math.atan2(q[1] - p[1], q[0] - p[0]), r = w(u); flow(p[0] - Math.sin(an) * r * 0.8, p[1] + Math.cos(an) * r * 0.8, an + Math.PI - 0.55, r * 1.6, r * 0.4, P.deep, fr, i); }
-  LK.stroke(body, w, [[1, '#4a1e08', 2], [1, P.deep]]); LK.stroke(ribbonAt(body, u => w(u) * 0.2), u => w(u) * 0.68, [[1, low > 0.5 || dv > 0 ? P.mid : '#e8a828']]); LK.stroke(ribbonAt(body, u => -w(u) * 0.55), u => w(u) * 0.28, [[1, '#f6dd9a']]);
-  const p = body[L - 1], q = body[L - 5]; head(p[0], Math.max(24, p[1]), Math.atan2(p[1] - q[1], p[0] - q[0]), 22, fr, dv > 0 || Math.abs(a) < 8 ? 1 : 0.4);
+  const RQ = new Path2D(), RL = new Path2D(), top = low > 0.5 || dv > 0 ? P.mid : '#e8a828'; let run = 0, k = 0; // rolls of cloud, shoulder to shoulder along its back: one body with them
+  for (let i = 2; i < L - 3; i++) { const p = body[i], q = body[i + 1], r = w(i / (L - 1)), s = r * [0.98, 0.76, 0.9][k % 3]; run += Math.hypot(p[0] - body[i - 1][0], p[1] - body[i - 1][1]); if (r < 5 || run < s * 1.85) continue; run = 0; k++; const an = Math.atan2(q[1] - p[1], q[0] - p[0]); roll(RQ, RL, p[0] - Math.sin(an) * r * 0.62, p[1] + Math.cos(an) * r * 0.62, s, an + 2.6, -1); }
+  LK.stroke(body, w, [[1, '#4a1e08', 2], [1, P.deep]]); LK.stroke(ribbonAt(body, u => -w(u) * 0.62), u => w(u) * 0.27, [[1, '#3fae92']]); LK.stroke(ribbonAt(body, u => w(u) * 0.22), u => w(u) * 0.7, [[1, top]]); ctx.fillStyle = top; ctx.fill(RQ);
+  ctx.strokeStyle = '#8a4a10'; ctx.lineWidth = 2; ctx.stroke(RL); LK.path(ribbonAt(body, u => -w(u) * 0.3)); ctx.strokeStyle = '#fff3c4'; ctx.lineWidth = 2.6; ctx.stroke();
+  const p = body[L - 1], q = body[L - 5]; crest(p[0], Math.max(24, p[1]), Math.atan2(p[1] - q[1], p[0] - q[0]), 22, fr, dv > 0 || Math.abs(a) < 8 ? 1 : 0.4);
   ctx.restore();
   if (a >= 0 && a < 18) mist(F - 30, 1, 22, 1 - a / 18); }
 /* ---- air Lv2 ---- */

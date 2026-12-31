@@ -34,7 +34,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h3>Launchers and juggles</h3>
       <p class="note">Most fighters launch with ↓ + I. While the opponent is in the air, U, I, J and K become juggle attacks, and you can jump after them for an air combo. One combo can launch them twice and bounce them twice; after that they fall. A guarded launcher leaves a big opening.</p>
       <h3>Knockdowns</h3>
-      <p class="note">Big hits that aren’t guarded knock the opponent down: roundhouses, the Sky Drop Kick, slide kicks, the Vanish Drop Kick, sweeps and more. A low kick can still hit someone lying down, once. Getting up takes a moment and you can’t be hit while rising. Tap <kbd>←</kbd> or <kbd>→</kbd> while down to roll that way instead, or press an attack while rising to strike as soon as you’re up.</p>
+      <p class="note">Big hits that aren’t guarded knock the opponent down: roundhouses, the Sky Drop Kick, slide kicks, the Vanish Drop Kick, sweeps and more. A low kick can still hit someone lying down, once. You can’t be hit while rising, but you can the moment you stand (throws need a moment longer): be ready to guard. Tap <kbd>←</kbd> or <kbd>→</kbd> while down to roll that way instead: safe at first, wide open at the end. Or press an attack while rising to strike as soon as you’re up.</p>
       <h3>Light, heavy and guarding</h3>
       <div class="scroll"><table>
         <tbody>
@@ -60,7 +60,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>Escaping supers.</b> Every super can be escaped one way, and every super lands about the same damage in full (except the kappa’s Great Flood and Aldric’s Sanctuary). The four biggest — Tetsu’s Great Qi Cannon, Lyra’s Crystal Storm, — fill the screen: they can only be <b>guarded</b>. The others take a moment longer to come out (the fighter can’t be hit while it gathers) and only hit where they land: <b>jump</b> over Jesse’s High Noon (it hits mid: guard it standing or crouching if you stay down); <b>dash</b> off the golden mark of Mei’s Great Sage Pillar and out of Aldric’s Sanctuary before the dome reaches you; and jump Kuro’s Shadow Army clones, then dash away from the one diving from above. As the super freeze ends, a hint over the target says which: JUMP! / DASH AWAY! / GUARD IT! (The Kappa’s Great Flood doesn’t hit at all: it floods the stage for ten seconds — he swims, attacks faster, heals, and his blows reach you anywhere; you wade, attack slower and slowly drown.)</p>
       <p class="note"><b>Guarded attacks.</b> When an attack is guarded, its user is rocked back off balance for a moment (every fighter loses a few frames, and you can see it), and the one who guarded lowers their guard gradually.</p>
       <p class="note"><b>Ranged attacks can be jumped.</b> Every projectile and ranged spell — bullets, lightning balls, rays, the Psychic Lift ring, the Geyser and the rest — can be cleared with a well-timed jump (forward, back or straight up). Once you’re juggled in a combo, they still follow you into the air.</p>
-      <p class="note"><b>Crouch-walk.</b> Every fighter can edge forward while crouching: hold ↓ and forward (↓ + back is still the crouching guard).</p>
       <p class="note"><b>Dive strike (new).</b> Every fighter: ↓ + U in the air dives straight down with their weapon or fist — a mid crashing down from above: guard it standing. Kuro: Kunai Dive · Tetsu: Meteor Elbow · Mei: Staff Pogo Strike · Lyra: Crystal Dive · Aldric: Shield Dive · Kappa: Claw Dive · Jesse: Rain of Lead.</p>
       <p class="note"><b>Two juggles beat one.</b> For every fighter: when a combo adds its second lift or bounce (juggle → bounce → finisher instead of juggle → finisher), it earns a one-time bonus of +26 damage (EXTENDED +26), on top of the extra hits — so the longer route always does clearly more. Hits after it do their normal damage, and the limits (two lifts or bounces, then only the finisher) are unchanged.</p>
     </article>
@@ -93,7 +92,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <h3>打ち上げと追撃</h3>
       <p class="note">打ち上げた相手が空中にいる間、U・I・Kは追撃技になる。近くでジャンプすると空中連続技。1回のコンボで打ち上げ（L）は2回、バウンド（B）は2回まで（順番は自由）。空中追撃のU、U、Iも打ち上げに数える。それを超えると（「打ち上げ上限」／「バウンド上限」）打ち上げ技やバウンド技も当たるが浮かなくなり、相手は落ちながらも攻撃を受ける。気絶は数えない。</p>
       <h3>ダウンと起き上がり</h3>
-      <p class="note">大きな攻撃を受けるとダウンする。倒れた相手には下段蹴りが一度だけ当たる。起き上がりは無敵。倒れている間に←か→で転がって移動、起き上がり中に攻撃を押すとすぐ反撃。</p>
+      <p class="note">大きな攻撃を受けるとダウンする。倒れた相手には下段蹴りが一度だけ当たる。起き上がり中は無敵だが、立った直後から攻撃が当たる（投げは少しだけ待つ）。ガードの用意を。倒れている間に←か→で転がれるが、転がり終わりはすきだらけ。起き上がり中に攻撃を押すとすぐ反撃。</p>
       <h3>弱・強とガード</h3>
       <div class="scroll"><table>
         <tbody>
@@ -119,7 +118,6 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
       <p class="note"><b>超必殺技のかわし方。</b>どの超必殺技にも、かわし方がひとつある。また、すべての超必殺技はフルヒットでほぼ同じダメージ（カッパの大洪水とアルドリックの聖域を除く）。いちばん大きい4つ（テツの大気功砲、ライラの水晶の嵐）は画面を覆うので、<b>ガード</b>するしかない。それ以外は出るまでに少し時間がかかり（その間、使う側は無敵）、当たる場所が決まっている：ジェシーの真昼の決闘（中段：その場に残るなら立ち・しゃがみどちらでもガード可）は<b>ジャンプ</b>でかわす。メイの斉天大聖の柱は金色の印から、アルドリックの聖域は光のドームが届く前に<b>ダッシュ</b>で逃げる。クロの影分身・軍勢は、分身をジャンプでかわしてから、上から落ちてくる一体をダッシュでよける。超必殺技の暗転が終わると、狙われた側の頭上に「ジャンプでかわせ！」「ダッシュで逃げろ！」「ガードしろ！」と表示される。（カッパの大洪水は攻撃ではなく、10秒間ステージを水没させる：カッパは速く泳ぎ、攻撃も速くどこにいても届き、体力も回復する。相手は動きも攻撃も遅くなり、溺れて体力が減る。）</p>
       <p class="note"><b>ガードされた攻撃。</b>攻撃をガードされると、攻撃した側は一瞬体勢を崩す（全キャラ共通で少し隙が増え、のけぞりが見える）。ガードした側は構えをゆっくり解く。</p>
       <p class="note"><b>遠距離攻撃はジャンプでかわせる。</b>弾・雷の玉・光線・念動浮上の輪・間欠泉など、すべての飛び道具と遠距離の術はタイミングよくジャンプ（前・後ろ・垂直）すればかわせる。ただしコンボで浮かされている間は、空中まで追ってくる。</p>
-      <p class="note"><b>しゃがみ歩き。</b>どのキャラも、しゃがんだまま前に進める：↓と前を押す（↓と後ろはこれまで通りしゃがみガード）。</p>
       <p class="note"><b>急降下攻撃（新）。</b>全キャラ：空中で↓+U、武器や拳で真下へ急降下する（上からの振り下ろしなので中段：立ちガードで防ぐ）。クロ：苦無急降下／テツ：流星肘／メイ：棍ホッピング突き／ライラ：水晶急降下／アルドリック：盾急降下／カッパ：爪急降下／ジェシー：鉛の雨。</p>
       <p class="note"><b>2回打ち上げは1回より強い。</b>全キャラ共通：コンボに2回目の打ち上げ・バウンドを入れると（空中追撃→締め ではなく 空中追撃→バウンド→締め）、追加の攻撃に加えて一度だけ+26の追撃ボーナス（「追撃ボーナス +26」）。長いルートは必ずはっきり強くなる。そのあとの攻撃は通常のダメージ。回数制限（打ち上げ・バウンドは2回まで、あとは締めの一撃だけ）はそのまま。</p>
     </article>

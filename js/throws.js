@@ -8,7 +8,7 @@
        (two-bone reach to the chest and the hips), the crash comes when they land. Damage and the knockdown advantage are what they were (TH_CUT).
        Victim keys: [frame, px in front of the thrower, height of the hips, degrees (90 = flat on the back, -270 = the same after a turn over the head)]. */
 let TH_ON = true, TH_DUCK = true;
-const thDucks = d => d.y <= 12 && (d.state === 'crouch' || !!(d.inp && d.inp.down && ['stand', 'walk', 'guard', 'blockstun', 'recover', 'land'].includes(d.state)) || !!(d.state === 'attack' && d.move && d.move.crouch && !d.move.super));
+const thDucks = d => d.wakeThr > 0 || d.y <= 12 && (d.state === 'crouch' || !!(d.inp && d.inp.down && ['stand', 'walk', 'guard', 'blockstun', 'recover', 'land'].includes(d.state)) || !!(d.state === 'attack' && d.move && d.move.crouch && !d.move.super));
 const TH_HELD = new Set(['Golem Slam', 'Golem Heave']); // (the end of a hold)
 const thIsThrow = (a, h) => { const m = a && a.state === 'attack' && a.move; return !!(h.grab || (m && !h.proj && (m.grab || m.kGrab || m.id === 'urBackThrust'))) && !TH_HELD.has(h.label) && !(m && (m.airCatch || m.super)) && !h.superHit; };
 
