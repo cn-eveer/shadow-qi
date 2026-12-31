@@ -214,7 +214,7 @@ const CPU_OK = {
     "Guard Dash into Guitar Smash": [70,350,70,350,0,222],
     "Grand Lid into Knee Slide": [70,150,70,150,0,198],
     "Bass Line into Stage Drop": [70,150,70,250,0,187] },
-  kourai: { "Thunder Procession: 10 hits": [70,150,70,150,0,250],
+  kourai: { "Thunder Procession: 10 hits": [70,150,70,200,0,250],
     "Strongest: two lifts, two bounces, finisher": [70,150,70,150,0,289],
     "Thunder Dragon Ascension into Thunderbolt Dive": [70,350,70,350,100,241],
     "Rising Horn into Storm Knuckles": [70,150,70,200,0,263],
