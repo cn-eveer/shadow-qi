@@ -19,7 +19,7 @@ if (SPEC.psychic) Object.assign(SPEC.psychic.HT, { 'Falling Star': 'ovh' });
 if (SPEC.paladin) Object.assign(SPEC.paladin.HT, { 'Crusader Leap': 'ovh' });
 if (SPEC.kappa) Object.assign(SPEC.kappa.HT, { 'Pounce': 'ovh' });
 if (SPEC.gunman) Object.assign(SPEC.gunman.HT, { 'Dynamite': 'ovh' });
-if (SPEC.ninja) Object.assign(SPEC.ninja.HT, { 'Dragon Drop Kick': 'ovh', 'Dragon Drop Kick (dive)': 'ovh' }); // (a dive from above: an overhead, like every attack made in the air)
+if (SPEC.ninja) Object.assign(SPEC.ninja.HT, { 'Dragon Drop Kick': 'ovh', 'Dragon Drop Kick (dive)': 'ovh', 'Rabbit Moon Leap': 'ovh' }); // (a dive from above: an overhead, like every attack made in the air)
 
 // Lv2 and Lv3 supers (every fighter): an opponent in the air (launched, bounced, juggled) is held there while the super lasts, so every hit lands — before, one who fell and
 // landed during the dash, the gathering or the storm was missed by the rest of the hits

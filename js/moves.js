@@ -20,6 +20,7 @@ const NLABEL = {
 };
 // Kuro's → → dashes all run at the same 14 px/frame
 const KURO_DASH_V = 14, KURO_CAP_Q = 176, KURO_CAP_T = 176; // (14 px/F; two front dashes (88 px each) for every dash technique)
+const VD_SHORT = 62, VD_OVER = 38; // Rabbit Moon Leap: lands this far in front of them when it cannot get at least VD_OVER past them
 function stretchReach(mv, k) { // Lyra: every attack reaches further (the glyphs and fists appear further out to match)
   if (!mv || !k || !mv.hitbox) return mv;
   const hb = mv.hitbox.slice(); hb[1] = hb[0] + (hb[1] - hb[0]) * k; mv.hitbox = hb;
@@ -289,6 +290,7 @@ function specialMoveBase(id) {
           f.shadow = false; f.vx = 0; f.facing = side; f.invul = 2; puff(f.x, 30);
           const want = o.x + side * 65; // over the opponent, but never more than about a third of the stage
           f.leap = { x0: f.x, tx: clamp(f.x + side * Math.min(Math.abs(want - f.x), 230), WALL_L, WALL_R) };
+          { const rel = (f.leap.tx - o.x) * side; if (rel > -VD_SHORT && rel < VD_OVER && o.y <= 30) f.leap.tx = clamp(o.x - side * VD_SHORT, WALL_L, WALL_R); } /* (1.8.9: too far away to get over them he used to land on their very spot, and the foot, about 60 px in front of him, came down behind them; now he lands in front and the foot is on them) */
           // Rabbit Moon Leap: against a jumper he does not leap over — he vanishes and comes back out ABOVE them (50 px in front of where they are), then drops on them
           f.vdAbove = o.y > 30 && Math.abs(o.x - f.x) <= 330 ? { y0: clamp(o.y + 95, 120, 230), x1: clamp(o.x - side * 45, WALL_L, WALL_R) } : null;
           if (f.vdAbove) { f.x = f.vdAbove.x1; f.y = f.vdAbove.y0; puff(f.x, f.y + 40); f.leap = { x0: f.x, tx: clamp(f.x + side * 40, WALL_L, WALL_R) }; }

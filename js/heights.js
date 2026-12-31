@@ -27,7 +27,7 @@ const HEIGHTS = {
     'Low Punch': 'mid', // ↓ + U
     'Lightning Ball': 'mid', // ← ← + I
     'Rat Feint Sweep': 'low', 'Rat Low Sweep': 'low', 'Rat Heel Drop': 'high', // ← ← + J (J: low; K: an overhead)
-    'Rabbit Moon Leap': 'high', // ← ← + K
+    'Rabbit Moon Leap': 'ovh', // ← ← + K (1.8.9: 中段, it comes down on a crouch too)
     'Fire Breath': 'high', // ← ← + U
     'Full Moon Tempest': 'high', // ← → + I
     'Moon Tempest': 'high', // ← → + U

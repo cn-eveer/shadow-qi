@@ -4,6 +4,16 @@
 // version.json on the server says which version is live. When the two differ, the player is asked to reload without the
 // browser's cache, or to erase the site's saved data and reload.
 const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups nest)
+  { v: '1.8.9', date: '2026-12-31', head: 'クロの「兎の月跳び」が、しゃがみにも当たる！',
+    cards: [
+      ['しゃがんでもムダ', '← ← + K が中段に。しゃがみガードをくずしてバウンド。'],
+      ['すり抜けなくなった', '中くらいの距離でも、足がちゃんと届く。'],
+      ['防ぐなら立ちガード', '防いだら大きなすき。しっかり反撃しよう。'],
+    ],
+    notes: [
+      { g: '自分のキャラ', who: [['ninja', '強', '← ← + K 兎の月跳び：上段から中段に。しゃがんだ相手にも当たる。少し離れた相手には手前に降りて当てる。']] },
+      { g: 'こう戦おう', items: ['クロが高く跳んだら：立ってガード。しゃがみガードでは防げない。'] },
+    ] },
   { v: '1.8.8', date: '2026-12-31', head: 'Lv3は、最初の一撃にすべてを懸けろ！',
     cards: [
       ['Lv3は最初の一撃で決まる', '当たれば時間が止まり、自分の世界が開く。防がれたら大ピンチ。'],
