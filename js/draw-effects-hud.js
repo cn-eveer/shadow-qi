@@ -112,7 +112,7 @@ function drawProjBase(p) {
     drawShadow(p.x, 0, 1);
     drawBody('ninja', pose, p.x, GROUND, p.dir, hipFor(pose), {});
   } else if (p.type === 'guardShadow') {
-    drawBody('ninja', POSES.guard, p.x, GROUND, p.dir, hipFor(POSES.guard), { tint: SHADOW_TINT, alpha: 0.7 + 0.15 * Math.sin(p.t * 0.6) });
+    { const h = hipFor(POSES.guard), K = typeof LK !== 'undefined' && LK.ink && LK.ink.TINT; if (K) drawBody('ninja', POSES.guard, p.x - 1.8, GROUND - 1.6, p.dir, h, { tint: LK.ink.RIMT, alpha: 0.9 }); drawBody('ninja', POSES.guard, p.x, GROUND, p.dir, h, { tint: K || SHADOW_TINT, alpha: K ? 0.94 : 0.7 }); } // (the double he leaves behind is ink too)
   } else if (p.type === 'flame') {
     const f = p.owner, s = f.ch.scale, b = projBox(p), len = b.x1 - b.x0, ox = f.facing > 0 ? b.x0 : b.x1, fade = Math.min(1, p.life / 8);
     ctx.save(); ctx.globalCompositeOperation = 'lighter';

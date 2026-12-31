@@ -753,6 +753,37 @@ body.mobile .tlist>button{width:36px}
 .tuttitle{white-space:nowrap}
 body.mobile .tutpanel .tutchar{display:none}
 
+/* 1.8.8: online on phones: once the fighter is chosen the grid makes room; name and buttons in the middle, the room list in its own tall column out to the right edge of the phone */
+.selright .sra,.selright .srb{display:contents}
+@media (max-height:520px){
+  body.mobile .selscr.online.confirmed .selgrid,body.mobile .selscr.online.confirmed .selinfo{display:none}
+  body.mobile .selscr.online.confirmed .selmid{left:1.5cqw;top:auto;bottom:2cqh;width:22cqw}
+  body.mobile .selscr.online.confirmed .selright{left:25cqw;right:0;width:auto;background:rgba(12,10,28,.92);top:16cqh;bottom:2cqh;padding:8px;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1.5fr);gap:6px 10px}
+  body.mobile .selscr.online.confirmed .selright.waits{grid-template-columns:minmax(0,1fr)}
+  body.mobile .selscr.online.confirmed .sra{display:flex;flex-direction:column;gap:7px;min-height:0;overflow-y:auto}
+  body.mobile .selscr.online.confirmed .srb{display:flex;flex-direction:column;gap:5px;min-height:0;grid-row:1/3;grid-column:2}
+  body.mobile .selscr.online.confirmed .sra>*{flex-shrink:0}
+  body.mobile .selscr.online.confirmed .roomnew{flex-direction:column}
+  body.mobile .selscr.online.confirmed .roomnew .netin{flex:none}
+  body.mobile .selscr.online.confirmed .netin{min-height:36px;font-size:16px}
+  body.mobile .selscr.online.confirmed #netTitle::placeholder{font-size:12px}
+  body.mobile .selscr.online.confirmed .roomnew .go.sm{min-height:36px;font-size:14px}
+  body.mobile .selscr.online.confirmed .roomhead{font-size:15px}
+  body.mobile .selscr.online.confirmed .roomhead .ghost.sm{height:30px;min-height:0;padding:0 14px;font-size:13px}
+  body.mobile .selscr.online.confirmed .roomlist{max-height:none;flex:1;gap:6px;padding:6px}
+  body.mobile .selscr.online.confirmed .room{padding:7px 8px 7px 12px;flex-shrink:0;background:rgba(255,255,255,.13)}
+  body.mobile .selscr.online.confirmed .rinfo b{font-size:16px;line-height:1.25}
+  body.mobile .selscr.online.confirmed .rinfo small{font-size:12px;opacity:.85}
+  body.mobile .selscr.online.confirmed .room .go.sm{height:38px;min-height:38px;font-size:15px;padding:0 16px}
+  body.mobile .selscr.online.confirmed .rempty{font-size:15px}
+  body.mobile .selscr.online.confirmed .netstat{min-height:0;padding:5px 8px;font-size:12px}
+  body.mobile .selscr.online.confirmed .netstat.empty{display:none}
+}
+@supports selector(:has(a)){@media (max-height:520px){
+  body.mobile .stage:has(.selscr.online.confirmed),body.mobile .stage:has(.selscr.online.confirmed) .overlay{overflow:visible}
+  body.mobile .selscr.online.confirmed .selright{right:calc(-1 * var(--sideR,0px))}
+}}
+
 </style>
   </head>
   <body>
@@ -13447,7 +13478,7 @@ function drawProjBase(p) {
     drawShadow(p.x, 0, 1);
     drawBody('ninja', pose, p.x, GROUND, p.dir, hipFor(pose), {});
   } else if (p.type === 'guardShadow') {
-    drawBody('ninja', POSES.guard, p.x, GROUND, p.dir, hipFor(POSES.guard), { tint: SHADOW_TINT, alpha: 0.7 + 0.15 * Math.sin(p.t * 0.6) });
+    { const h = hipFor(POSES.guard), K = typeof LK !== 'undefined' && LK.ink && LK.ink.TINT; if (K) drawBody('ninja', POSES.guard, p.x - 1.8, GROUND - 1.6, p.dir, h, { tint: LK.ink.RIMT, alpha: 0.9 }); drawBody('ninja', POSES.guard, p.x, GROUND, p.dir, h, { tint: K || SHADOW_TINT, alpha: K ? 0.94 : 0.7 }); } // (the double he leaves behind is ink too)
   } else if (p.type === 'flame') {
     const f = p.owner, s = f.ch.scale, b = projBox(p), len = b.x1 - b.x0, ox = f.facing > 0 ? b.x0 : b.x1, fade = Math.min(1, p.life / 8);
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
@@ -14939,12 +14970,12 @@ function showOnline(msg) { // the online lobby: username and fighter on the left
     : ph === 'join' ? `<div class="roombox waiting"><span class="spin"></span><div><b>${L('Joining the room…', 'ルームに参加中…')}</b></div></div>`
     : `<div class="roomnew"><input id="netTitle" class="netin" maxlength="24" placeholder="${L('Room title / comment (required)', 'ルーム名・コメント（必須）')}" value="${esc(draftTitle)}" ${busy ? 'disabled' : ''}><button class="go sm" data-net="create" ${busy ? 'disabled' : ''}>${L('Create room', 'ルーム作成')}</button></div>`;
   const ok = !!NET.charOK || busy;
-  const rightHTML = ok ? `
+  const rightHTML = ok ? `<div class="sra">
         <div class="lbl">${L('Username (required)', 'ユーザー名（必須）')}</div>
         <input id="netName" class="netin" maxlength="12" autocomplete="nickname" placeholder="${L('Your name', 'あなたの名前')}" value="${esc(saved)}" ${busy ? 'disabled' : ''}>
         ${randBtn}
         ${roomBox}
-                ${wait ? `<button class="ghost cancel" data-net="cancel">${L('Cancel', 'キャンセル')}</button>` : `<div class="roomhead"><span>${L('Open rooms', 'ルーム一覧')}</span><button class="ghost sm" data-net="refresh">${L('Refresh', '更新')}</button></div><div class="roomlist loading" id="roomList"><div class="rempty">${L('Looking for rooms…', 'ルームを探しています…')}</div></div>`}
+        ${wait ? `<button class="ghost cancel" data-net="cancel">${L('Cancel', 'キャンセル')}</button>` : ''}</div>${wait ? '' : `<div class="srb"><div class="roomhead"><span>${L('Open rooms', 'ルーム一覧')}</span><button class="ghost sm" data-net="refresh">${L('Refresh', '更新')}</button></div><div class="roomlist loading" id="roomList"><div class="rempty">${L('Looking for rooms…', 'ルームを探しています…')}</div></div></div>`}
         <div class="netstat ${ph} ${text || wait ? '' : 'empty'}" id="netStatus" role="status" aria-live="polite">${wait ? '<span class="spin"></span>' : ''}<span class="nst">${esc(text)}</span></div>`
     : `<div class="rwait"><b>${L('Choose your fighter first', 'まずキャラクターを選んでください')}</b><span>${L('Press OK to confirm. Then you can start a random match, create a room or join one.', 'OKで確定すると、ランダムマッチ・ルーム作成・ルーム参加ができます。')}</span></div>`;
   ov.innerHTML = `<div class="selscr online ${ok ? 'confirmed' : ''} ${busy ? 'busy' : ''}">
@@ -14952,7 +14983,7 @@ function showOnline(msg) { // the online lobby: username and fighter on the left
     <div class="seltop"><div class="logo sm">${L('ONLINE BATTLE', 'オンライン対戦')}</div><div class="selask">${ok ? (busy ? L('Fighter locked while you wait', '待機中はキャラを変更できません') : L('Ready — find a match', '準備OK — 対戦相手を探そう')) : L('Choose your fighter', 'あなたのキャラクターを選んでください')}</div></div>
     <div class="selmid"><div class="selgrid">${selGridHTML(c, ok)}</div>${ok ? '' : colorRowHTML(c, game.p1Var)}${ok ? `<button class="go selok" data-net="change" ${busy ? 'disabled' : ''}>${L('Change fighter', 'キャラを変更')}</button>` : `<button class="go selok" data-net="ok">OK</button>`}</div>
     ${selInfoHTML(c, 'L', !ok)}
-    <div class="selright ${ok ? '' : 'off'}">${rightHTML}</div>
+    <div class="selright ${ok ? '' : 'off'} ${wait ? 'waits' : ''}">${rightHTML}</div>
   </div>`;
   const nameEl = document.getElementById('netName'), titleEl = document.getElementById('netTitle');
   if (nameEl) nameEl.addEventListener('input', () => { NET.name = nameEl.value.slice(0, 12); });
@@ -32339,11 +32370,12 @@ const RELEASES = [ // notes: a string, or { g: 'group', items: [...] } (groups n
     cards: [
       ['起き上がりは無敵に頼れない', '立った直後から攻撃が当たる。ガードの用意を。'],
       ['転がりにすき', '転がり終わりはガードもできない。先読みで反撃。'],
-      ['壁ぎわでも技がしっかり当たる', '壁の向こうへ飛び出さなくなった。'],
+      ['クロの技に墨の動物', '蛇、犬、牛、龍、虎、鼠、兎、羊が一緒に戦う。'],
     ],
     notes: [
       { g: 'こう戦おう', items: ['ダウンを取ったら：起き上がりに攻撃を重ねる。転がったら終わりを狙う。', 'ダウンしたら：まずガード。立った直後の投げは少しだけ当たらない。', '後ろ転がりは安全寄り。前転がりは相手をすり抜けるが、すきが長い。', 'CPUも起き上がりと転がり終わりを狙ってくる。'] },
       { g: 'Lv1攻撃（O）', items: ['最後の打ち上げが、打ち上げ2回・バウンド2回の上限に数えられなくなった。コンボの最後でも必ず浮く。'] },
+      { g: '見た目・画面', items: ['クロの地上必殺技9つに、墨の動物が登場。性能は同じ。', 'スマホのオンライン画面で、ルーム一覧が大きく見やすくなった。'] },
       { g: '壁ぎわで当たるようになった技', who: [
         ['ninja', '調整', '超必殺技Lv2が最後まで当たる。「犬の十字牙」で、遠くから出すと背中を向けていたのを直した。'],
         ['miles', '調整', '超必殺技Lv2・Lv3が最後まで当たる。'],
@@ -34193,6 +34225,7 @@ function layoutTouch() {
   Object.assign(pause.style, side ? { left: (vw - ins.r - side / 2 - ps / 2) + 'px', top: (ins.t + vh0 - vh + 6) + 'px', width: ps + 'px', height: ps + 'px', right: 'auto', fontSize: Math.round(ps * 0.38) + 'px' }
     : (() => { const r = stageEl.getBoundingClientRect(); return { left: (low ? ins.l + usable / 2 - ps / 2 : r.right - ps - 10) + 'px', top: (low ? ins.t + vh0 - ps - 8 : r.top + r.height * 0.2) + 'px', width: ps + 'px', height: ps + 'px', right: 'auto', fontSize: Math.round(ps * 0.38) + 'px' }; })());
   document.documentElement.style.setProperty('--appH', appH + 'px');
+  document.documentElement.style.setProperty('--sideR', Math.max(0, Math.round((usable - stH * 16 / 9) / 2) - 8) + 'px'); // (the empty strip beside the game screen: the online room list reaches into it)
   fitCanvas();
 }
 if (IS_MOBILE) { layoutTouch(); addEventListener('resize', layoutTouch); if (window.visualViewport) { visualViewport.addEventListener('resize', layoutTouch); visualViewport.addEventListener('scroll', layoutTouch); } addEventListener('orientationchange', () => setTimeout(layoutTouch, 200)); }
@@ -35378,7 +35411,7 @@ const MOVE_FLAVOR = {
    "K|馬の蹴り": "片足立ちで後ろの足をビョーン。行儀は悪い",
    "↓ + U|蛇の牙突き": "しゃがんで低ーくチクッ。机の下から失礼します",
    "↓ + J|犬の噛みつき": "丸くなって足元をカプッと蹴る。わんこサイズ",
-   "↓ + I|牛の角昇り": "下からぐいっと拳を突き上げる。天井チェック",
+   "↓ + I|牛の角昇り": "床から墨の牛がぬっと顔を出し、拳と一緒に角で突き上げる",
    "↓ + K|蛇の尾払い": "しゃがんだまま脚でくるり。床掃除ついで",
    "空中で U|猿の拳": "宙で丸まって拳をポン。空飛ぶおだんご",
    "空中で J|兎の飛び蹴り": "空中で足をピーンと出して突っ込むだけ",
@@ -35393,14 +35426,14 @@ const MOVE_FLAVOR = {
    "空中で ← ← + U|羊の影分身連携": "分身が前から後ろから上から。順番は守る",
    "空中で ← ← + I|虎の爪降ろし": "爪を構えて斜め下へシャッ、シャッ、シャッ",
    "← → + U|猪牙の嵐": "刃の三日月をビュンと飛ばす。お届け物です",
-   "→ → + U|蛇の昇り牙": "地面すれすれを這うように突進。鼻をこすりそう",
-   "→ → + I|犬の十字牙": "紫の残像を引いて刀で駆け抜ける。通り抜け注意",
-   "→ → + J|牛の突進蹴り": "全力で走り込んで勢いのまま蹴り。急に止まれない",
-   "→ → + K|龍の落とし蹴り": "走って、消えて、頭の上からドーン。忙しい",
-   "← ← + U|羊毛の身代わり": "羊を置いておとなしく待つ。引っかかれば背後へ",
-   "← ← + I|虎の雷球": "虎の形の雷玉を投げて、自分も後を追っかける",
-   "← ← + J|鼠の見せ足払い": "消えてシュタタ。着いたら足元をサッと狙う",
-   "← ← + K|兎の月跳び": "消えてぴょーんと跳び、頭の上から降ってくる",
+   "→ → + U|蛇の昇り牙": "床に刀を走らせると墨の大蛇が鎌首をもたげ、すねにガブリ",
+   "→ → + I|犬の十字牙": "墨の猟犬と走り抜けてガブリ。振り返って、もうひと噛み",
+   "→ → + J|牛の突進蹴り": "墨の牛と肩を並べて突撃。角と蹴りが同時に届く",
+   "→ → + K|龍の落とし蹴り": "空に墨だまりが開いて龍が登場。その上に乗って急降下",
+   "← ← + U|羊毛の身代わり": "殴ったと思ったら墨の羊。本人はもう背後にいる",
+   "← ← + I|虎の雷球": "手のひらの後ろから墨の虎がぬうっ。雷玉と一緒にかぶりつく",
+   "← ← + J|鼠の見せ足払い": "墨の鼠の群れと走りこみ、足首にわらわら",
+   "← ← + K|兎の月跳び": "墨の兎の背中でぴょーん。降りるときは後ろ脚と一緒に蹴る",
    "O|Lv1：墨馬の門（1ゲージ）": "床から刀を引き抜くと、墨の黒馬が飛び出す。駆け抜けて、振り向いて、後ろ足でドカンと空へ",
    "← ← + O|Lv2：猿兎虎消影連撃（2ゲージ）": "猿と兎と虎を呼び、残像まみれでボコボコ連打",
    "空中で ← ← + O|Lv2：兎蛇鼠落とし（空中）（2ゲージ）": "空中から兎と蛇と鼠が順番に降ってくる大落下",
@@ -35430,7 +35463,7 @@ const MOVE_FLAVOR = {
    "K|Hoof Kick": "Balance on one leg and fling the other out. Terrible manners, great kick",
    "↓ + U|Fang Jab": "Squat and sneak a low prick, like poking someone from under the table",
    "↓ + J|Dog Nip": "Curl up tiny and nip at the ankles. Puppy-sized mischief",
-   "↓ + I|Horn Rise": "Scoop the fist up from below, as if checking the ceiling is still there",
+   "↓ + I|Horn Rise": "An ox of ink shoves its head up through the floor and tosses, fist and horns together",
    "↓ + K|Tail Sweep": "Stay low and swish a leg around. Sweeping the floor while you're at it",
    "U in the air|Monkey Fist": "Ball up in midair and bop. A flying dumpling with a fist",
    "J in the air|Hare Kick": "Stick your feet out in front mid-jump and let the air do the rest",
@@ -35445,14 +35478,14 @@ const MOVE_FLAVOR = {
    "← ← + U in the air|Clone Assault": "Clones hit from front, back and above, politely taking turns",
    "← ← + I in the air|Claw Descent": "Claw your way down the slope: scratch, scratch, scratch",
    "← → + U|Tusk Storm": "Fling a flying crescent off the blade. Special delivery!",
-   "→ → + U|Rising Fang": "Skim the floor so low you could sniff it, fist first",
-   "→ → + I|Cross Fang": "Zoom straight through, sword out, leaving purple blur behind. Excuse me!",
-   "→ → + J|Ox Charge": "Run full tilt and let the foot arrive first. Brakes sold separately",
-   "→ → + K|Dragon Drop": "Run, vanish, fall out of the sky. A very busy afternoon",
-   "← ← + U|Wool Decoy": "Hold out a fluffy sheep and wait. Whoever bites finds you behind them",
-   "← ← + I|Thunder Ball": "Lob a tiger-shaped thunder ball, then chase it like your own pet",
-   "← ← + J|Feint Sweep": "Vanish, pitter-patter over, then swipe at the ankles",
-   "← ← + K|Moon Leap": "Disappear, go boing, and drop in from upstairs uninvited",
+   "→ → + U|Rising Fang": "His blade runs along the floor, and out of the ink rears a serpent that bites the shins",
+   "→ → + I|Cross Fang": "He runs with a hound of ink: one bite going in, one more from behind",
+   "→ → + J|Ox Charge": "Shoulder to shoulder with an ox of ink. Horns and heel arrive together",
+   "→ → + K|Dragon Drop": "Ink opens in the sky, a dragon pours out, and he rides it down",
+   "← ← + U|Wool Decoy": "Congratulations, you hit a sheep of ink. He is behind you",
+   "← ← + I|Thunder Ball": "A tiger of ink climbs out behind his palms and bites down with the thunder",
+   "← ← + J|Feint Sweep": "He runs in with a pack of ink rats, and they are all over the ankles",
+   "← ← + K|Moon Leap": "Up off the back of an ink hare, then down with its hind feet beside his own",
    "O|Lv1: Black Horse Gate (1 bar)": "He wrenches his sword out of the floor and a horse of black ink charges through them, turns, and kicks them into the sky",
    "← ← + O|Lv2 Vanish Barrage": "Monkey, rabbit and tiger join in: a blur of afterimages and bonks",
    "← ← + O in the air|Lv2 Hare Dive": "Plunge from the sky with rabbit, snake and rat piling on",
@@ -45313,6 +45346,204 @@ a.SWk = a.SW.map(([t, v]) => [t, { a: v }]);
 
 
 LV1.ninja = { a };
+})();
+
+</script>
+<script>
+'use strict';
+/* KURO's ground specials, look A 'ink animals' (1.8.8, owner: 'use ink animals please'): each art's own animal, made of the same living ink as the Black Horse, does the blow with him. He stays a man; faces are never covered.
+   Snake Rising Fang, Dog Cross Fang, Dragon Drop Kick, Ox Stampede Kick, Ox Horn Uppercut, Tiger Thunder Ball, Rat Feint Sweep, Rabbit Moon Leap, Sheep Wool Decoy (its answer). DRAWING ONLY: frames, path, hit area and damage are the game's.
+   a = frames since the blow goes live (negative before it). */
+(() => {
+const { clamp, mix, eo, ei, ss, back, rnd, RAD } = LK, { S, cat, tube, dot, add, fp, form, drops, pool, impact, dust, INK, DEEP, LIT, MIDL, RIM, RED, DRED, BONE, BONE2, STEEL, EDGE } = LK.ink;
+const lin = (t, a, b) => clamp((t - a) / (b - a), 0, 1), pol = (p, a, L) => [p[0] + Math.cos(a * RAD) * L, p[1] + Math.sin(a * RAD) * L];
+const WHICH = l => /Snake Rising Fang/.test(l) ? 'snake' : /Dog Cross Fang/.test(l) ? 'dog' : /Dragon Drop/.test(l) ? 'dragon' : /Ox Stampede/.test(l) ? 'ox' : /Ox Horn/.test(l) ? 'horn' : /Tiger Thunder/.test(l) ? 'tiger' : /^Rat (Feint|Low) Sweep|Rat Heel Drop/.test(l) ? 'rat' : /Rabbit Moon Leap/.test(l) ? 'rabbit' : null;
+const world = (e, X, d, fn) => { ctx.save(); ctx.translate((X - e.X) * e.d, 0); ctx.scale(d * e.d, 1); try { fn(); } finally { ctx.restore(); } };
+const above = fn => { ctx.save(); ctx.beginPath(); ctx.rect(-900, -7, 1800, 900); ctx.clip(); try { fn(); } finally { ctx.restore(); } };
+/* his sword, drawn here: ang in degrees */
+const sword = (e, ang, k = 1, hand = 'h1') => { if (k <= 0.05) return; const h = e.J[hand]; ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(ang * RAD); fp([[-13, -2.6], [7, -2.6], [7, 2.6], [-13, 2.6]], '#1a1524'); for (let i = 0; i < 4; i++) LK.line([[-11 + i * 4.6, -2.3], [-8 + i * 4.6, 2.3]], 1.3, RED); fp([[7, -6.4], [10, -6.4], [10, 6.4], [7, 6.4]], '#8d97b0');
+  const L = 10 + 62 * k, m = L - 9 * k; fp([[10, -2.7], [m, -2.4], [L, 2.7], [10, 2.7]], STEEL); fp([[10, -2.7], [m, -2.4], [L - 5 * k, 0], [10, -0.4]], '#5d6a8c'); LK.line([[11, 2.5], [L - 1, 2.5]], 1, EDGE); ctx.restore(); dot(h[0], h[1], 4.6, '#12101c'); };
+const at = (p, a, sc, fn) => { ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(a * RAD); ctx.scale(sc, Math.abs(sc)); try { fn(); } finally { ctx.restore(); } };
+const rot = (pts, a, c = [0, 0]) => pts.map(p => { const x = p[0] - c[0], y = p[1] - c[1], C = Math.cos(a * RAD), s = Math.sin(a * RAD); return [c[0] + x * C - y * s, c[1] + x * s + y * C]; });
+const cord = (pts, w = 2.6) => { LK.curve(pts, w + 1.4, DRED); LK.curve(pts, w, RED); };
+
+/* ================= the ink animals ================= */
+let PART = 0; // (1 = only the body, drawn behind him; 2 = only the head, in front: so the animal never covers the man)
+// serpent: a wedge head with hood, fangs, forked tongue. open 0..1
+function serpentHead(p, a, open, sc = 1, t = 0) { at(p, a, sc, () => { const up = 26 * open, dn = -30 * open;
+  if (open > 0.15) { const tl = 20 + 12 * Math.sin(t * 0.9), tg = [[8, 0], [22, -2], [34 + tl * 0.4, 2 + Math.sin(t) * 3]]; LK.curve(tg, 2.4, RED); const q = tg[2]; LK.line([q, [q[0] + 9, q[1] + 5]], 1.6, RED); LK.line([q, [q[0] + 9, q[1] - 4]], 1.6, RED); fp([[-4, 6], [16, 8 + up * 0.3], [18, -8 - up * 0.3], [-4, -6]], '#4a1020'); }
+  const J = new Path2D(); add(J, rot([[-12, -1], [6, -2], [22, -3], [34, -4.5], [36, -7], [26, -10], [8, -12], [-10, -11]], dn, [-10, -3]), true); form(J, { r: 1.4, lit: MIDL, sx: 2, sy: -3 });
+  if (open > 0.2) fp(rot([[25, -4], [28.5, -4.5], [28, 6]], dn, [-10, -3]), BONE);
+  const H = new Path2D(); add(H, rot([[-26, -8], [-28, 6], [-18, 16], [-4, 17], [8, 15], [22, 12], [36, 8], [42, 3], [40, -1], [30, -1], [12, 0], [-6, -4], [-14, -10]], up, [-10, 0]), true); form(H, { sx: 4, sy: -5, extra: () => { fp(rot([[-20, 6], [0, 11], [24, 8], [2, 6]], up, [-10, 0]), '#3b3660'); } });
+  if (open > 0.12) { fp(rot([[30, 0], [35, 0.6], [31, -14]], up, [-10, 0]), BONE); fp(rot([[21, 0], [24.5, 0], [22, -8]], up, [-10, 0]), BONE2); }
+  fp(rot([[6, 10], [14, 11.6], [20, 7.4], [12, 6]], up, [-10, 0]), RED); fp(rot([[12.4, 10.6], [14, 10.6], [13.8, 6.8], [12.4, 6.8]], up, [-10, 0]), '#ffe3dc'); LK.line(rot([[3, 13], [13, 14], [22, 9]], up, [-10, 0]), 1.6, RIM); dot(...rot([[37, 4.5]], up, [-10, 0])[0], 1.2, '#05040a'); }); }
+function serpent(e, pts, W, t, open, ang, o = {}) { const Q = new Path2D(), n = pts.length, ws = pts.map((_, i) => { const u = i / (n - 1); return W * Math.min(1, 0.12 + u * 2.2) * (u > 0.8 ? mix(1, 0.72, (u - 0.8) / 0.2) : 1) * (o.k == null ? 1 : o.k); }); add(Q, tube(pts, ws, 6));
+  form(Q, { sx: 1, sy: -6, extra: () => { const c = cat(pts, 6); for (let i = 4; i < c.length - 1; i += 2) { const a = c[i - 1], b = c[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / L, ny = (b[0] - a[0]) / L, w = W * 0.9; LK.line([[c[i][0] - nx * w * 0.2, c[i][1] - ny * w * 0.2], [c[i][0] - nx * w - 2, c[i][1] - ny * w]], 1.4, '#4a466e'); if (i % 4 === 0) fp([[c[i][0] + nx * w * 0.2, c[i][1] + ny * w * 0.2], [c[i][0] + nx * w * 0.75 + 3, c[i][1] + ny * w * 0.75], [c[i][0] + nx * w * 0.2 + 6, c[i][1] + ny * w * 0.2]], '#3b3660'); } } });
+  const c = cat(pts, 6), q = c[Math.max(1, c.length - 7)], z = c[Math.max(0, c.length - 8)], L = Math.hypot(q[0] - z[0], q[1] - z[1]) || 1, nx = -(q[1] - z[1]) / L * W * 0.86, ny = (q[0] - z[0]) / L * W * 0.86; cord([[q[0] + nx, q[1] + ny], [q[0] + ny * 0.2, q[1]], [q[0] - nx, q[1] - ny]]); const s = [q[0] + nx, q[1] + ny]; LK.stroke([s, [s[0] - 14, s[1] + 5 + Math.sin(t * 0.5) * 4], [s[0] - 32, s[1] + 2 + Math.sin(t * 0.5 - 1) * 7]], u => 2.2 * (1 - u) + 0.5, [[1, RED]]);
+  serpentHead(pts[n - 1], ang, open, o.sc || 1, t); }
+// hound: the front half of a running dog that comes out of the wave of ink. open 0..1
+const ROT = rot;
+function hound(p, a, open, t, sc = 1, legs = 1) { at(p, a, sc, () => { const mz = q => q.map(v => [v[0] > 8 ? 8 + (v[0] - 8) * 0.7 : v[0], v[0] > 8 ? v[1] * 1.08 : v[1]]), rot = (q, b, c) => ROT(mz(q), b, c); const w = (i, k) => Math.sin(t * 0.6 - i) * k, up = 16 * open, dn = -34 * open, N = [-34, -4];
+  if (PART !== 2) { const M = new Path2D(); for (let i = 0; i < 7; i++) { const s = [-30 - i * 12, 12 - i * 2.4], L = 34 + rnd(i) * 26; add(M, tube([s, pol(s, 150 - i * 4, L * 0.4), pol(s, 168 + w(i, 8), L)], [7, 5, 0.2], 4)); } form(M, { sx: 2, sy: -3 });
+  if (legs) { const s = Math.sin(t * 0.75), F = new Path2D(), leg = (h, q) => { const k = pol(h, -52 + q * 34, 30), f = pol(k, -18 + q * 46, 27), b = pol(f, 6 + q * 30, 13); return tube([h, k, f, b], [11, 7, 4.6, 5.4], 4); }; add(F, leg([-62, -16], -s)); form(F, { rim: '#6f7cab', lit: MIDL, base: DEEP, r: 1.3 }); const G = new Path2D(); add(G, leg([-54, -14], s)); form(G, { sx: 3, sy: -3 }); }
+  const B = new Path2D(); add(B, tube([[-150, -26], [-112, -14], [-74, -7], [-44, 1], [-18, 7]], [0.4, 17, 23, 18, 13], 6)); form(B, { sx: 5, sy: -7, extra: () => { fp(tube([[-84, 6], [-66, -8], [-56, -24]], [0.3, 4.4, 0.3], 4), LIT); fp(tube([[-50, 12], [-36, 4], [-26, -6]], [0.3, 3.4, 0.3], 4), MIDL); } });
+  cord([[-39, 19], [-33, 4], [-37, -14]], 3.4); { const s = [-40, 18]; LK.stroke([s, [s[0] - 18, s[1] + 12 + w(2, 4)], [s[0] - 44, s[1] + 12 + w(3, 8)]], u => 2.6 * (1 - u) + 0.6, [[1, RED]]); }
+  } if (PART === 1) return;
+  if (open > 0.1) { fp([[-6, 5], [20, 6 + up * 0.35], [18, -10 - 10 * open], [-8, -8]], '#5a1022'); LK.stroke([[0, -5 - open * 5], [14, -7 - open * 8], [26, -6 - open * 9]], u => 3.4 * (1 - u * 0.6), [[1, '#c22a44']]); }
+  const J = new Path2D(); add(J, rot([[-14, -4], [2, -4], [18, -5], [32, -6], [35, -9], [28, -12.5], [8, -14], [-14, -12]], dn, [-12, -4]), true); form(J, { r: 1.3, lit: MIDL, sx: 2, sy: -3 }); for (const [x, h] of [[31, 10], [25, 5], [19, 5], [13, 4]]) fp(rot([[x - 2.4, -5.5], [x + 1.8, -5.8], [x, -5.5 + h]], dn, [-12, -4]), BONE);
+  const H = new Path2D(); add(H, rot([[-26, -8], [-28, 10], [-16, 18], [-2, 18], [8, 12], [24, 10.5], [38, 9], [43, 5], [42, 0], [34, -2.5], [14, -2], [-4, -5], [-14, -12]], up, [-12, 0]), true); add(H, rot([[-6, 15], [-20, 32], [-31, 35], [-33, 23], [-24, 10]], up, [-12, 0])); form(H, { sx: 4, sy: -5, extra: () => fp(rot([[-14, 8], [4, 9], [30, 5], [6, 4]], up, [-12, 0]), '#3b3660') });
+  for (const [x, h] of [[37, 11], [30, 5.5], [24, 5.5], [18, 5], [12, 4]]) fp(rot([[x - 2.2, -2], [x + 2, -1.8], [x + 0.4, -2 - h]], up, [-12, 0]), x === 37 ? EDGE : BONE);
+  fp(rot([[-2, 12], [6, 12.4], [12, 8.4], [3, 8]], up, [-12, 0]), RED); fp(rot([[4, 11.4], [6, 11.2], [6, 8.8], [4, 8.8]], up, [-12, 0]), '#ffe3dc'); LK.line(rot([[-6, 15.6], [6, 15], [13, 9.6]], up, [-12, 0]), 1.7, RIM); fp(rot([[38, 9.4], [43.6, 7], [43.6, 3.4], [39, 4]], up, [-12, 0]), DEEP); LK.line(rot([[-17, 18], [-27, 31]], up, [-12, 0]), 1.6, DRED); }); }
+// dragon head: long snout, two horns swept back, mane, whiskers. open 0..1
+function dragonHead(p, a, open, t, sc = 1) { at(p, a, sc, () => { const w = (i, k) => Math.sin(t * 0.55 - i * 0.9) * k, up = 20 * open, dn = -30 * open, c = [-16, 0], R = q => rot(q, up, c), D = q => rot(q, dn, c);
+  const M = new Path2D(); for (let i = 0; i < 9; i++) { const s = [-20 - (i % 3) * 5, 18 - i * 4.6], L = 42 + rnd(i + 2) * 34; add(M, tube([s, pol(s, 152 + i * 7, L * 0.4), pol(s, 170 + i * 3 + w(i, 9), L)], [7, 5, 0.2], 4)); } form(M, { sx: 2, sy: -3 });
+  for (const [y, k, col] of [[12, 0.86, 0], [16, 1, 1]]) { const h = R([[-10, y], [-30 * k, y + 16 * k], [-54 * k, y + 21 * k], [-76 * k, y + 15 * k]]), Q = new Path2D(); add(Q, tube(h, [5.6, 4.6, 3, 0.3], 5)); form(Q, { r: 1.2, rim: EDGE, lit: col ? BONE : BONE2, base: col ? '#8f9bc0' : '#59638a', sx: 1, sy: -2 }); const m = R([[-34 * k, y + 17 * k], [-37 * k, y + 29 * k], [-46 * k, y + 34 * k]]); LK.stroke(m, u => 2.6 * (1 - u), [[1, BONE]]); }
+  if (open > 0.1) { fp([[-10, 8], [22, 9 + up * 0.4], [20, -10 - 9 * open], [-10, -8]], '#6a1226'); LK.stroke([[0, -4 - 5 * open], [18, -6 - 8 * open], [32, -2 - 7 * open]], u => 3.6 * (1 - u * 0.7), [[1, '#e0404e']]); }
+  const J = new Path2D(); add(J, D([[-18, -4], [2, -5], [22, -6], [38, -6], [42, -10], [32, -14.5], [8, -16], [-18, -13]]), true); add(J, D([[0, -14], [-6, -26], [-14, -33], [-10, -18]])); add(J, D([[14, -14], [10, -24], [4, -30], [6, -16]])); form(J, { r: 1.3, lit: MIDL, sx: 2, sy: -3 }); for (const [x, h] of [[37, 11], [30, 5], [23, 5], [16, 5]]) fp(D([[x - 2.4, -5.8], [x + 2, -6], [x, -5.8 + h]]), BONE);
+  const H = new Path2D(); add(H, R([[-30, -8], [-32, 12], [-18, 21], [-4, 22], [6, 16], [20, 12], [36, 13], [47, 11], [52, 5], [50, -1], [38, -3], [16, -2], [-4, -5], [-16, -12]]), true); form(H, { sx: 4, sy: -6, extra: () => { fp(R([[-16, 10], [4, 11], [34, 8], [6, 5]]), '#3b3660'); for (let i = 0; i < 4; i++) LK.line(R([[14 + i * 7, 11], [17 + i * 7, 5]]), 1.2, '#4a466e'); } });
+  for (const [x, h] of [[46, 13], [38, 6], [30, 6], [22, 5.5], [14, 5]]) fp(R([[x - 2.6, -2], [x + 2.2, -1.6], [x, -2 - h]]), x === 46 ? EDGE : BONE);
+  fp(R([[-2, 14.4], [8, 14.6], [15, 9.4], [4, 9.4]]), RED); fp(R([[5.4, 13.8], [7.8, 13.6], [7.6, 10], [5.4, 10]]), '#ffe3dc'); LK.line(R([[-7, 19], [8, 18], [17, 11.4]]), 2, RIM); dot(...R([[46, 9]])[0], 1.8, '#4a1020');
+  for (const s of [1, -1]) { const q = R([[45, s > 0 ? 9 : 2]])[0]; LK.stroke(cat([q, [q[0] - 6, q[1] + s * 18 + w(1, 3)], [q[0] - 34, q[1] + s * 26 + w(2, 6)], [q[0] - 66, q[1] + s * 20 + w(3, 10)]], 6), u => 2 * (1 - u) + 0.5, [[1.5, INK], [1, RED]]); } }); }
+
+const skyPool = (x, y, w, k, t) => { if (k <= 0.03) return; const Q = new Path2D(), p = []; for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2, r = 1 + (rnd(i) - 0.5) * 0.22 + Math.sin(t * 0.25 + i * 2) * 0.03; p.push([x + Math.cos(a) * w * k * r, y + Math.sin(a) * 12 * r * k]); } add(Q, p, true); for (let i = 0; i < 6; i++) { const X = x + (i / 5 - 0.5) * 1.5 * w * k, L = (14 + 26 * rnd(i + 4)) * k * (0.7 + 0.3 * Math.sin(t * 0.3 + i)); add(Q, tube([[X, y], [X + 1, y - L * 0.6], [X, y - 10 - L]], [6, 2.6, 2.8], 4)); } form(Q, { rim: RIM, lit: LIT, base: DEEP, sx: 0, sy: -5, r: 2 }); LK.line([[x - w * k * 0.5, y + 3], [x + w * k * 0.2, y + 4]], 1.4, '#5a608c'); };
+
+// hooves and paws of a gallop: h = shoulder joint, s = -1..1 swing
+const limb = (Q, h, s, L, w, end) => { const k = pol(h, -62 + s * 34, L * 0.52), f = pol(k, -84 + s * 40 - 24 * Math.max(0, -s), L * 0.5); add(Q, tube([h, k, f], [w, w * 0.62, w * 0.42], 4)); end(f, s); };
+// ox: a wall of shoulder, the head carried low, horns first. toss = how far the head is thrown up (degrees)
+function ox(p, a, t, o = {}) { const sc = o.sc || 1, toss = o.toss || 0, C = [-34, 2], H0 = q => rot(q, toss, C); at(p, a, sc, () => { const w = (i, k) => Math.sin(t * 0.55 - i) * k, s = Math.sin(t * 0.62);
+  if (o.body !== 0 && PART !== 2) { const M = new Path2D(); for (let i = 0; i < 8; i++) { const q = [-58 - i * 13, 40 - i * 3.4], L = 26 + rnd(i + 3) * 26; add(M, tube([q, pol(q, 142 + i * 3, L * 0.45), pol(q, 166 + w(i, 9), L)], [9, 6, 0.2], 4)); } form(M, { sx: 2, sy: -3 });
+    const hoof = f => {}, F = new Path2D(); limb(F, [-72, -22], -s, 56, 12, hoof); form(F, { rim: '#6f7cab', lit: MIDL, base: DEEP, r: 1.3 }); const G = new Path2D(); limb(G, [-60, -20], s, 56, 13, hoof); form(G, { sx: 3, sy: -3 });
+    const B = new Path2D(); add(B, tube([[-176, -34], [-138, -16], [-98, 2], [-66, 10], [-40, 6], [-16, -2]], [0.4, 22, 33, 33, 24, 15], 6)); form(B, { sx: 6, sy: -9, extra: () => { fp(tube([[-104, 26], [-82, 6], [-76, -22]], [0.3, 6, 0.3], 4), LIT); fp(tube([[-66, 32], [-50, 14], [-44, -10]], [0.3, 5, 0.3], 4), MIDL); for (let i = 0; i < 5; i++) LK.line([[-52 - i * 9, 33 + i * 0.6], [-58 - i * 9, 22]], 1.5, '#4a466e'); } });
+    cord([[-46, 30], [-38, 6], [-44, -20]], 3.6); LK.stroke([[-47, 29], [-68, 40 + w(1, 4)], [-98, 38 + w(2, 8)]], u => 3 * (1 - u) + 0.6, [[1, RED]]); }
+  if (PART === 1) return; // the far horn, the skull, the near horn
+  const horn = (dy, k, near) => { const h = H0([[-14, 14 + dy], [-4, 30 * k + dy], [18, 38 * k + dy], [46, 27 * k + dy], [62, 33 * k + dy]]), Q = new Path2D(); add(Q, tube(h, [7.5, 7, 5.6, 3.4, 0.2], 6)); form(Q, { r: 1.4, rim: EDGE, lit: near ? BONE : BONE2, base: near ? '#8f9bc0' : '#59638a', sx: 1, sy: -3 }); LK.stroke(H0([[-14, 14 + dy], [-9, 24 * k + dy]]), () => 7.4, [[1, DRED]]); };
+  ctx.save(); ctx.translate(10, 4); horn(4, 0.86, 0); ctx.restore();
+  const H = new Path2D(); add(H, H0([[-36, -14], [-34, 14], [-20, 25], [-2, 23], [10, 13], [20, 2], [31, -5], [38, -14], [37, -26], [28, -33], [14, -31], [2, -25], [-12, -22], [-24, -24]]), true); add(H, H0([[-22, 12], [-40, 20], [-50, 12], [-38, 6], [-24, 4]]), true); form(H, { sx: 4, sy: -6, extra: () => { fp(H0([[-14, 8], [6, 4], [27, -10], [6, -8]]), '#3b3660'); LK.line(H0([[-8, 19], [6, 12], [12, 6]]), 2, '#4a466e'); } });
+  { const q = H0([[33, -29]])[0]; ctx.beginPath(); ctx.arc(q[0], q[1] - 3, 6.5, Math.PI * 0.9, Math.PI * 2.1); ctx.lineWidth = 2.6; ctx.strokeStyle = RED; ctx.stroke(); } dot(...H0([[33, -17]])[0], 2.2, '#05040a');
+  fp(H0([[-2, 8], [6, 7.4], [12, 0.6], [3, 1.4]]), RED); fp(H0([[4.4, 6.8], [6.4, 6.4], [6.6, 2.4], [4.4, 2.6]]), '#ffe3dc');
+  for (let i = 0; i < 4; i++) { const q = H0([[-24 + i * 6, 23 - i * 0.8]])[0], Q = new Path2D(); add(Q, tube([q, pol(q, 120 + toss + w(i, 8), 9), pol(q, 150 + toss + w(i, 14), 20)], [5, 4, 0.2], 3)); form(Q, { r: 1, sx: 1, sy: -2 }); }
+  horn(0, 1, 1);
+  if (o.snort) { const q = H0([[39, -20]])[0], k = (t % 9) / 9; LK.alpha(0.55 * (1 - k), () => { for (const d of [-18, 6]) dot(...pol(q, d - 14, 6 + 20 * k), 3 + 5 * k, '#aeb7dc'); }); } }); }
+// tiger: heavy ruff, short muzzle, long canines, stripes; the forepaws reach past the jaws. open 0..1
+function tiger(p, a, open, t, body, o = {}) { const w = (i, k) => Math.sin(t * 0.6 - i) * k, B = new Path2D(), W = body.map((_, i) => [0.5, 16, 23, 24, 20, 15][Math.min(5, i)]); add(B, tube(body, W, 6)); const c = cat(body, 6);
+  if (PART !== 2) form(B, { sx: 5, sy: -7, extra: () => { for (let i = 5; i < c.length - 3; i += 4) { const u = c[i - 1], v = c[i + 1], L = Math.hypot(v[0] - u[0], v[1] - u[1]) || 1, nx = -(v[1] - u[1]) / L, ny = (v[0] - u[0]) / L; for (const s of [1, -1]) fp(tube([[c[i][0] + nx * 26 * s, c[i][1] + ny * 26 * s], [c[i][0] + nx * 14 * s - ny * 3, c[i][1] + ny * 14 * s + nx * 3], [c[i][0] + nx * 4 * s, c[i][1] + ny * 4 * s]], [4, 3.2, 0.2], 3), '#8f9bc6'); } } });
+  if (PART === 1) return;
+  at(p, a, o.sc || 1, () => { const up = 20 * open, dn = -34 * open, c = [-14, 0], U = q => rot(q, up, c), D = q => rot(q, dn, c);
+    const M = new Path2D(); for (let i = 0; i < 9; i++) { const q = [-18 - (i % 2) * 6, 24 - i * 6], L = 20 + 16 * rnd(i + 5); add(M, tube([q, pol(q, 128 + i * 13, L * 0.5), pol(q, 138 + i * 12 + w(i, 7), L)], [8, 6, 0.2], 4)); } form(M, { sx: 2, sy: -3 });
+    if (open > 0.1) { fp([[-10, 6], [18, 6 + up * 0.35], [16, -9 - 10 * open], [-10, -8]], '#5a1022'); LK.stroke([[-2, -5 - open * 5], [10, -8 - open * 8], [20, -7 - open * 9]], u => 5 * (1 - u * 0.5), [[1, '#c22a44']]); }
+    const J = new Path2D(); add(J, D([[-20, -4], [0, -5], [16, -5], [26, -5], [29, -10], [22, -16], [6, -18], [-18, -15]]), true); form(J, { r: 1.3, lit: MIDL, sx: 2, sy: -3 }); for (const [x, h] of [[24, 13], [17, 5], [11, 5], [5, 4]]) fp(D([[x - 2.8, -5], [x + 2.2, -5.2], [x + 0.6, -5 + h]]), BONE);
+    const H = new Path2D(); add(H, U([[-30, -10], [-34, 12], [-24, 26], [-6, 29], [6, 22], [16, 14], [28, 12], [33, 6], [32, 0], [26, -3], [8, -2], [-6, -5], [-16, -12]]), true); add(H, U([[-26, 20], [-32, 36], [-20, 41], [-10, 34], [-10, 24]]), true); form(H, { sx: 4, sy: -6, extra: () => { for (const q of [[[-20, 29], [-14, 21], [-8, 18]], [[-8, 29], [-4, 22], [0, 19]], [[-32, 14], [-24, 11], [-16, 12]], [[-30, 2], [-22, 2], [-14, 5]], [[12, 14], [16, 9], [20, 8]]]) fp(tube(U(q), [3.4, 2.6, 0.2], 3), '#8f9bc6'); } }); fp(U([[-25, 26], [-27, 35], [-19, 36], [-15, 28]]), DRED);
+    for (const [x, h] of [[26, 17], [18, 5], [12, 5], [6, 4]]) fp(U([[x - 3, -2], [x + 2.6, -1.8], [x - 0.6, -2 - h]]), x === 26 ? EDGE : BONE);
+    fp(U([[-2, 14], [8, 14.4], [14, 8.6], [3, 8.6]]), RED); fp(U([[4.6, 13.6], [7, 13.4], [7, 9.4], [4.6, 9.4]]), '#ffe3dc'); LK.line(U([[-8, 20], [6, 18.6], [15, 11]]), 2.2, RIM); fp(U([[27, 12.6], [33.4, 9.6], [33, 5], [28, 5.6]]), DRED);
+    for (const s of [0, 1, 2]) LK.stroke(U([[27, 4], [16, 2 - s * 4], [2, 1 - s * 8]]), u => 0.9 * (1 - u) + 0.3, [[1, '#c9d3f2']]); });
+  if (o.paws) for (const [i, q] of o.paws.entries()) { const [h, k, f, an] = q, Q = new Path2D(); add(Q, tube([h, k, f], [12, 9, 8.4], 5)); add(Q, tube([f, pol(f, an, 11)], [10, 8.4], 3)); for (let j = -1; j <= 1; j++) fp((q => [pol(q, an + 90, 2.6), pol(q, an - 14, 15), pol(q, an - 90, 2.6)])(pol(pol(f, an, 12), an + 90, j * 6)), EDGE); form(Q, i ? { sx: 3, sy: -3, extra: () => { for (const u of [0.35, 0.6, 0.85]) { const m = [mix(k[0], f[0], u), mix(k[1], f[1], u)]; fp(tube([pol(m, an + 90, 10), m], [2.6, 0.3], 2), '#8f9bc6'); } } } : { rim: '#6f7cab', lit: MIDL, base: DEEP, r: 1.3 }); } }
+// a rat, 44 px long, tail not counted. up = reared (degrees)
+function rat(x, y, d, t, sc, up = 0, bite = 0) { at([x, y], up * d, sc * d, () => { const s = Math.sin(t * 1.25), bob = Math.abs(Math.cos(t * 1.25)) * 2; ctx.scale(d < 0 && sc * d < 0 ? 1 : 1, 1); LK.stroke(cat([[-19, 8 + bob], [-31, 5 + s * 2], [-43, 9 - s * 3], [-56, 7 + s * 4]], 5), u => 2 * (1 - u) + 0.6, [[1.35, INK], [1, '#b03a50']]);
+  const F = new Path2D(); for (const [hx, k] of [[-13, 1], [8, -1]]) add(F, tube([[hx, 7 + bob], [hx + 6 * s * k, 3], [hx + 9 * s * k + 2, 0.5]], [4.4, 2.6, 1.7], 3)); form(F, { r: 1, lit: MIDL, sx: 1, sy: -2 });
+  const B = new Path2D(); add(B, [[-23, 6 + bob], [-21, 14 + bob], [-11, 20 + bob], [0, 16 + bob], [6, 13 + bob], [13, 17 + bob], [20, 13 + bob], [30, 7.5 + bob], [27, 4.6 + bob], [15, 4 + bob], [6, 5 + bob], [-12, 2 + bob]], true); form(B, { r: 1.4, sx: 2, sy: -4 }); const E = new Path2D(); add(E, [[5, 16 + bob], [2, 23 + bob], [8, 25 + bob], [13, 21 + bob], [12, 16 + bob]], true); form(E, { r: 1.1, lit: DRED, base: DRED, sx: 1, sy: -1 });
+  if (bite) fp([[24, 5 + bob], [27, 5.4 + bob], [25.6, 0.5 + bob]], EDGE); fp([[15, 13.6 + bob], [19, 13 + bob], [18, 10.4 + bob], [15, 11 + bob]], RED); dot(28, 7.6 + bob, 1.4, '#d8788a'); }); }
+// a hare, about 120 px nose to tail: tuck = legs folded, reach = legs thrown out behind, ears stream back
+function hare(p, a, sc, t, tuck, reach) { at(p, a, sc, () => { const w = (i, k) => Math.sin(t * 0.6 - i) * k; for (const far of [1, 0]) { const Q = new Path2D(), o = far ? [7, 3] : [0, 0];
+    const hip = [-34 + o[0], -2 + o[1]], kn = [mix(-14, -52, reach) + o[0], mix(-20, -16, reach) + o[1]], an = [mix(-42, -78, reach) + o[0], mix(-26, -30, reach) + o[1]], ft = [mix(-14, -112, reach) + o[0], mix(-30, -44, reach) + o[1]]; add(Q, tube([hip, kn, an], [17, 11, 6], 5)); add(Q, tube([an, ft], [6.4, 5], 3)); const sh = [20 + o[0], -4 + o[1]], el = [mix(20, 40, reach) + o[0], -20 + o[1]], pw = [mix(36, 66, reach) + o[0], mix(-22, -20, reach) + o[1]]; add(Q, tube([sh, el, pw], [9, 6, 4], 4)); form(Q, far ? { rim: '#6f7cab', lit: MIDL, base: DEEP, r: 1.3 } : { sx: 3, sy: -4 }); }
+  const B = new Path2D(); add(B, tube([[-56, 0], [-34, 8], [-6, 7], [18, 4], [36, 12]], [9, 23, 19, 17, 11], 6)); add(B, [[-52, 4], [-66, 2], [-72, 10], [-64, 18], [-52, 16]], true); form(B, { sx: 4, sy: -7, extra: () => { fp(tube([[-44, 20], [-24, 8], [-22, -10]], [0.3, 4.6, 0.3], 4), LIT); } });
+  for (const [k, dy, c] of [[0.88, 4, 1], [1, 0, 0]]) { const Q = new Path2D(), e = [[36, 24 + dy], [16, 42 * k + dy + w(1, 3)], [-10, 52 * k + dy + w(2, 6)], [-34, 48 * k + dy + w(3, 9)]]; add(Q, tube(e, [4, 8, 7, 0.3], 5)); form(Q, { r: 1.3, lit: c ? MIDL : LIT, sx: 2, sy: -4 }); if (!c) LK.stroke(e.slice(0, 3), u => 3 * Math.sin(Math.PI * (0.15 + u * 0.8)), [[1, DRED]]); }
+  const H = new Path2D(); add(H, [[24, 10], [24, 24], [36, 31], [50, 27], [61, 18], [62, 12], [54, 8], [38, 5]], true); form(H, { sx: 3, sy: -5 }); fp([[44, 23], [51, 22], [51, 17.6], [44, 18]], RED); fp([[48.4, 21.8], [50.2, 21.6], [50.2, 18.6], [48.4, 18.8]], '#ffe3dc'); dot(61.4, 15.6, 1.8, '#d8788a'); cord([[24, 26], [30, 14], [27, 2]], 3); LK.stroke([[24, 25], [6, 33 + w(1, 4)], [-20, 31 + w(2, 8)]], u => 2.4 * (1 - u) + 0.5, [[1, RED]]); }); }
+// a sheep of ink wool: a cloud of curls, a dark face, two rolled horns
+function sheep(x, y, r, d, t, k) { at([x, y], r, d * k, () => { const F = new Path2D(); for (const X of [-24, -10, 10, 24]) add(F, tube([[X, 8], [X + 1, -12], [X + 2, -26]], [6, 4.4, 4], 3)); form(F, { r: 1.3, lit: MIDL, sx: 1, sy: -2 }); const W = new Path2D(); for (let i = 0; i < 12; i++) { const q = i / 12 * 360, c = [Math.cos(q * RAD) * 32, 18 + Math.sin(q * RAD) * 20], R = 13 + 2 * Math.sin(t * 0.2 + i * 2); add(W, [0, 1, 2, 3, 4, 5, 6, 7].map(j => pol(c, j * 45, R)), true); } add(W, [0, 1, 2, 3, 4, 5, 6, 7].map(j => { const q = pol([0, 18], j * 45, 32); return q; }), true); form(W, { sx: 4, sy: -7, extra: () => { for (let i = 0; i < 9; i++) { const c = [-28 + (i * 23) % 60, 6 + (i * 17) % 34]; LK.curve([pol(c, 200, 7), pol(c, 90, 7), pol(c, -10, 7), pol(c, -80, 3)], 1.7, '#565180'); } } });
+  const H = new Path2D(); add(H, [[36, 34], [50, 36], [62, 26], [66, 14], [58, 8], [46, 12], [36, 20]], true); form(H, { sx: 3, sy: -4, base: DEEP }); LK.curve([[42, 36], [30, 40], [24, 30], [32, 22], [40, 26], [38, 32]], 5.6, '#59638a'); LK.curve([[42, 36], [30, 40], [24, 30], [32, 22], [40, 26], [38, 32]], 3.4, BONE); fp([[51, 27], [57, 26], [57, 22], [51, 23]], RED); }); }
+
+/* ================= the moves ================= */
+const KS = {};
+// ---- poses: hands and feet from the hip, heights from the floor
+const runP = t => { const s = Math.sin(t * 0.62), c = Math.cos(t * 0.62); return S(46, 40, -26, [26 * s + 4, Math.max(0, 14 * c)], [-26 * s - 6, Math.max(0, -14 * c)], [-34, 62], [-42, 50], { tw: 10 }); };
+const LUNGE = S(36, 40, -28, [44, 0], [-52, 0], [52, 36], [-44, 66], { tw: 26 }), GATHER = S(44, 22, -12, [24, 0], [-34, 0], [-36, 58], [-22, 48], { tw: -18 }), UPP = S(62, -6, 4, [30, 0], [-34, 0], [40, 118], [-30, 70], { tw: 20 }), REST = S(58, 8, -2, [24, 0], [-28, 0], [24, 60], [-18, 62], { tw: 6 });
+const trackG = (e, wind, strike, follow, L = 26) => { const a = e.t - e.S, moving = Math.abs(e.vx) > 6 && a < 0; if (moving && e.t > 2) return LK.lerpP(wind, runP(e.t), 0.75); if (a < -2) return LK.keys([[0, REST], [6, wind]], e.t); return LK.keys([[-2, wind], [0, strike], [7, strike], [14, follow], [22, follow], [L + 8, REST]], a); };
+const near = (e, d, lo, hi) => clamp(e.dist - d, lo, hi);
+
+/* A SNAKE: he drives the blade along the floor; the ink runs out of it, lifts its head and bites the shins */
+KS.snake = { pose: e => trackG(e, GATHER, LUNGE, S(42, 30, -20, [40, 0], [-48, 0], [46, 48], [-40, 74], { tw: 20 })),
+  bg(e) { const a = e.t - e.S, t = e.t, out = ss(lin(a, 15, 25)); if (t < 2 || out >= 1) return; pool(-34, 46, eo(lin(t, 2, 8)) * (1 - out), t, 4); if (a < 12) drops(-34, 0, t - 3, 9, 20, 6, 100, 40, 4.5, 14); },
+  fx(e) { const a = e.t - e.S, t = e.t, out = ss(lin(a, 15, 25)), g = lin(t, 4, 10), J = e.J; const ang = LK.keys([[0, { a: -40 }], [6, { a: 200 }], [e.S - 2, { a: 200 }], [e.S, { a: 346 }], [e.S + 12, { a: 352 }], [e.S + 26, { a: 300 }]], t).a; sword(e, ang, eo(lin(t, 1, 5)) * (1 - lin(a, 24, 30)));
+    if (g <= 0 || out >= 1) return; const tx = near(e, 16, 40, 132), lunge = a < -2 ? 0 : eo(lin(a, -2, 0.5)), rise = ss(lin(t, 6, Math.max(9, e.S - 3))) * (1 - lunge), hx = mix(mix(-10, Math.min(62, tx - 40), eo(g)), tx, lunge), hy = mix(20 + 62 * rise, 26 + 26 * eo(lin(a, 4, 12)), a < -2 ? 0 : lunge), x0 = -64 - 14 * g, w = (u, k) => Math.sin(u * 8.4 - t * 0.42) * k;
+    const bx = mix(hx - 34, hx - 66, lunge), pts = [[x0, 2], [mix(x0, bx, 0.28), 9 + w(0.28, 5)], [mix(x0, bx, 0.55), 11 + w(0.55, 7)], [mix(x0, bx, 0.8), 11 + w(0.8, 5)], [bx + 4, 12 + 8 * rise], [bx + 12 - 22 * rise, 20 + 26 * rise], [mix(bx, hx, 0.55) - 6 * rise, mix(16 + 40 * rise, hy, 0.6)], [hx - 14, hy]];
+    ctx.save(); above(() => { ctx.translate(0, -out * 70); serpent(e, pts, 14, t, a < -4 ? 0.35 * rise : a < 0.5 ? 1 : 0.42 + 0.2 * Math.max(0, 1 - a / 4), a < -2 ? -14 * (1 - rise) - 6 : -10 + 26 * lin(a, 4, 12), { sc: 1.12 }); }); ctx.restore();
+    if (out > 0) for (const x of [x0 + 30, mix(x0, bx, 0.6), hx - 20]) drops(x, 4, a - 16, 7, 40 + x, 6, 90, 50, 4.5, 13);
+    if (e.hit > 0) { impact(tx + 6, 34, e.hit - 1, 40, 12, 1.2); } dust(J.f1[0], a, 6, 3); } };
+/* A DOG: the run itself becomes a hound of ink; it snaps on the first cut and once more, from behind, on the second */
+KS.dog = { pose: e => { const a = e.t - e.S; if (e.f.mf >= 31) return LK.keys([[31, S(44, 26, -16, [38, 0], [-44, 0], [-30, 104], [34, 60], { tw: -20 })], [35, S(42, 30, -18, [40, 0], [-46, 0], [52, 58], [-34, 70], { tw: 28 })], [44, S(48, 20, -12, [36, 0], [-40, 0], [48, 50], [-30, 66], { tw: 20 })], [56, REST]], e.f.mf); if (Math.abs(e.vx) > 6 && e.t > 2) return a > 4 ? LK.lerpP(LUNGE, runP(e.t), 0.3) : runP(e.t); return LK.keys([[-10, GATHER], [-1, GATHER], [1, LUNGE], [8, LUNGE]], a); },
+  bg(e) { const t = e.t, a = t - e.S; if (t > 2 && t < e.S + 14) { pool(Math.min(0, e.x0) - 20, 50, eo(lin(t, 2, 7)) * (1 - lin(a, 4, 14)), t, 7); if (e.f.mf < 30) drops(Math.min(0, e.x0) - 16, 0, t - 3, 12, 8, 7, 110, 40, 5, 15); } },
+  beast(e) { const f = e.f, t = e.t, a = t - e.S, mf = f.mf, sw = LK.keys([[0, { a: 210 }], [e.S - 1, { a: 205 }], [e.S + 1, { a: 348 }], [30, { a: 350 }], [31, { a: 210 }], [35, { a: 342 }], [50, { a: 320 }]], t).a; if (PART === 2) sword(e, sw, eo(lin(t, 1, 5)) * (1 - lin(mf, 46, 54)));
+    if (f.kcMv !== e.mv) { f.kcMv = e.mv; f.kcX = null; } if (e.hit > 0 && f.kcX == null) { f.kcX = e.o.x; f.kcD = e.d; f.kcA = t; }
+    const tx = near(e, 14, 34, 96), g = eo(lin(t, 3, 8)); // first hound: beside him, a little ahead
+    if (g > 0 && mf < 27) { const out = ss(lin(a, 9, 14)), snap = a < -1 ? lin(t, 5, e.S - 1) : 1 - eo(lin(a, 0, 1.6)) * 0.86, hx = mix(-46, a < -1 ? Math.min(66, tx - 6) : tx, a < -1 ? g : eo(lin(a, -1, 0.5)) * 0.5 + 0.5), y = 46 + 4 * Math.sin(t * 0.7) + 6 * lin(a, 0, 3); above(() => { ctx.translate(0, -out * 120); hound([hx, y], a < 0 ? 2 : 4, snap, t, 0.94); }); if (out > 0 && PART === 2) { drops(hx - 60, 30, a - 9, 14, 61, 7, 90, 80, 6, 14); drops(hx - 10, 50, a - 9, 8, 71, 6, 60, 60, 5, 14); } }
+    if (PART === 2 && e.hit > 0) impact(tx + 8, 74, e.hit - 1, 10, 22, 1.25);
+    if (f.kcX != null && mf >= 28) world(e, f.kcX, -f.kcD, () => { const k = eo(lin(mf, 28, 32)), snap = mf < 33 ? 1 : 1 - eo(lin(mf, 33, 34.6)) * 0.88, out = ss(lin(mf, 42, 50)); if (out < 1) above(() => { ctx.translate(0, -out * 120); hound([mix(-92, -14, k), 60], 2, snap, mf, 0.96, 1); }); if (PART === 1) { pool(-86, 46, k * (1 - lin(mf, 44, 52)), mf, 9); return; } if (mf >= 34) impact(-2, 80, mf - 34, 20, 33, 1.35); if (out > 0) drops(-60, 40, mf - 42, 16, 91, 7, 90, 80, 6, 14); }); } };
+/* A DRAGON: a pool opens in the sky, the dragon pours out of it and he rides its jaw down, foot first */
+const DROPP = S(60, -22, 26, [44, 6], [-6, 46], [-34, 112], [26, 102], { tw: -20, hu: 1 }), TUCK = S(56, 14, -8, [16, 26], [-8, 30], [30, 86], [-30, 84], { hu: 1 });
+const footOf = e => e.J.f1, dropPose = e => { const mf = e.f.mf; if (e.y <= 0) return mf < 12 ? (Math.abs(e.vx) > 4 ? runP(e.t) : S(36, 34, -20, [24, 0], [-34, 0], [22, 40], [-26, 48])) : LK.keys([[0, S(34, 30, -18, [34, 0], [-38, 0], [34, 30], [-34, 54])], [12, S(40, 24, -14, [32, 0], [-36, 0], [30, 44], [-30, 60])], [30, REST]], e.t - e.end); return LK.lerpP(TUCK, DROPP, ss(lin(mf, 11, 17))); };
+const skyMem = e => { const f = e.f; if (f.ksMv !== e.mv) { f.ksMv = e.mv; f.ks0 = null; f.ksL = null; } if (e.y > 90 && !f.ks0) f.ks0 = { X: e.X, y: e.y, t: e.t, d: e.d }; if (f.ks0 && e.y <= 0 && f.ksL == null) f.ksL = e.t; return f.ks0; };
+KS.dragon = { pose: dropPose,
+  bg(e) { const s = skyMem(e), t = e.t, a = t - e.S; if (!s) { if (t > 2) { pool(0, 44, eo(lin(t, 2, 8)), t, 2); drops(0, 0, t - 5, 14, 4, 8, 90, 40, 5, 14); } return; }
+    const q = t - s.t, dead = e.hit > 0 ? ss(lin(e.hit, 8, 20)) : e.y <= 0 ? ss(lin(t - e.f.ksL, 0, 10)) : 0, sx = (s.X - e.X) * e.d - 34, sy = s.y + 128; skyPool(sx, sy, 58, eo(lin(q, -1, 4)) * (1 - dead), t); if (dead >= 1) return;
+    const F = footOf(e), H = e.J.hip, p = [[sx, sy + 4], [sx - 26, sy - 34], [H[0] - 62, mix(sy, H[1] + 40, 0.6)], [H[0] - 66, H[1] + 34], [H[0] - 34, H[1] + 6], [H[0] - 26, H[1] - 26], [F[0] - 34, F[1] + 4], [F[0] - 8, F[1] - 2]], Q = new Path2D(), W = 19 * (1 - dead), c = cat(p, 6);
+    const M = new Path2D(); for (let i = 3; i < c.length - 6; i += 2) { const a1 = c[i - 1], b = c[i + 1], L = Math.hypot(b[0] - a1[0], b[1] - a1[1]) || 1, nx = (b[1] - a1[1]) / L, ny = -(b[0] - a1[0]) / L, tx = -(b[0] - a1[0]) / L, ty = -(b[1] - a1[1]) / L, k = W * 0.8, h = (13 + 8 * rnd(i)) * (1 - dead); add(M, [[c[i][0] + nx * k - tx * 5, c[i][1] + ny * k - ty * 5], [c[i][0] + nx * (k + h) + tx * 14, c[i][1] + ny * (k + h) + ty * 14], [c[i][0] + nx * k + tx * 6, c[i][1] + ny * k + ty * 6]]); } form(M, { r: 1.2, rim: '#ff6a5c', lit: RED, base: DRED, sx: 1, sy: -2 });
+    add(Q, tube(p, [W * 0.4, W * 0.8, W, W * 1.05, W, W * 0.94, W * 0.86, W * 0.8], 6)); form(Q, { sx: 4, sy: -6, extra: () => { for (let i = 2; i < c.length - 1; i += 2) { const a1 = c[i - 1], b = c[i + 1], L = Math.hypot(b[0] - a1[0], b[1] - a1[1]) || 1, nx = -(b[1] - a1[1]) / L, ny = (b[0] - a1[0]) / L; LK.curve([[c[i][0] - nx * W * 0.7, c[i][1] - ny * W * 0.7], [c[i][0] + (b[0] - a1[0]) / L * 7, c[i][1] + (b[1] - a1[1]) / L * 7], [c[i][0] + nx * W * 0.7, c[i][1] + ny * W * 0.7]], 1.5, '#4a466e'); } } }); if (dead > 0) for (const i of [8, 18, 28, 38]) if (c[i]) drops(c[i][0], c[i][1], e.hit > 0 ? e.hit - 9 : t - e.f.ksL, 6, i, 5, 90, 120, 5, 15); },
+  fx(e) { const s = skyMem(e); if (!s) return; const F = footOf(e), dead = e.hit > 0 ? ss(lin(e.hit, 8, 18)) : e.y <= 0 ? 1 : 0, op = e.hit > 0 ? 1 - eo(lin(e.hit, 1, 3)) * 0.8 : 0.45 + 0.55 * lin(e.t - s.t, 3, 12); if (dead < 1) dragonHead([F[0] - 2, F[1] - 6], -46, op, e.t, 1.1 * (1 - dead)); if (e.hit > 0) impact(F[0] + 30, F[1] - 24, e.hit - 1, -40, 51, 1.6); if (dead > 0 && e.hit > 0) drops(F[0] + 6, F[1] - 6, e.hit - 9, 14, 88, 7, 90, 120, 6, 16); if (e.f.ksL != null) dust(0, e.t - e.f.ksL, 8, 6, 0, 1.2); } };
+
+
+/* AN OX: it breaks out of the wave behind him, shoulder to shoulder with him, and the horns go in with his heel */
+const KICK = S(58, -18, 14, [66, 76], [-14, 0], [-34, 66], [26, 74], { tw: -16 }), CHAMB = S(50, 10, -4, [30, 44], [-18, 0], [34, 70], [-34, 62], { tw: 14 });
+const still = (e, L, X, fn) => { const f = e.f; if (f.kiMv !== e.mv) { f.kiMv = e.mv; f.kiX = null; } if (e.t >= L && f.kiX == null) { f.kiX = e.X + X * e.d; f.kiD = e.d; } if (f.kiX == null) fn(); else world(e, f.kiX - X * f.kiD, f.kiD, fn); }; // (from frame L on the animal stays where it struck, however he slides)
+KS.ox = { pose: e => { const a = e.t - e.S; if (a < -2 && e.vx > 6 && e.t > 2) return runP(e.t); return LK.keys([[-12, S(36, 36, -20, [34, 0], [-46, 0], [-30, 40], [30, 34])], [-4, CHAMB], [-1, CHAMB], [1, KICK], [10, KICK], [18, S(50, 6, -2, [40, 0], [-28, 0], [30, 66], [-26, 62])], [e.ac + 12, REST]], a); },
+  bg(e) { const t = e.t, a = t - e.S, x = Math.min(0, e.x0) - 40; if (t > 2 && a < 26) { pool(x, 52, eo(lin(t, 2, 7)) * (1 - ss(lin(a, 12, 24))), t, 3); drops(x, 0, t - 3, 14, 6, 8, 80, 45, 5.5, 15); } },
+  beast(e) { const t = e.t, a = t - e.S, g = eo(lin(t, 3, 9)), out = ss(lin(a, 11, 20)); if (g <= 0) return; const tx = near(e, 30, 30, 84);
+    still(e, e.S + 5, 0, () => { const run = a < -2 ? 0 : eo(lin(a, -2, 1)), px = mix(mix(-70, Math.min(40, tx - 20), g), tx - 10, run), py = 42 + 3 * Math.sin(t * 0.62) - 6 * run + 8 * lin(a, 2, 7); if (out < 1) above(() => { ctx.translate(0, -out * 130); ox([px, py], a < 0 ? -4 : 0, t, { sc: 0.84, toss: a < 0 ? -14 * lin(t, 5, e.S - 1) : -14 + 40 * eo(lin(a, 0, 5)), snort: a < 0 }); }); if (out > 0 && PART === 2) { drops(px - 90, 30, a - 11, 16, 61, 7, 90, 80, 6.5, 15); drops(px - 20, 46, a - 11, 9, 71, 6, 60, 60, 5, 14); } if (a >= 0 && PART === 2) dust(px - 70, a, 8, 14, -1, 1.2); });
+    if (PART === 2 && e.hit > 0) impact(tx + 14, 66, e.hit - 1, 14, 22, 1.5); } };
+/* OX HORNS: the head comes up out of the floor under them and tosses */
+const HORNP = S(66, -10, 10, [26, 0], [-24, 0], [36, 152], [-26, 66], { tw: 22 });
+KS.horn = { pose: e => { const a = e.t - e.S; return LK.keys([[-14, S(38, 28, -14, [26, 0], [-32, 0], [6, 30], [-24, 40], { tw: -18 })], [-2, S(34, 32, -16, [30, 0], [-34, 0], [12, 24], [-26, 42], { tw: -20 })], [1, HORNP], [12, HORNP], [22, S(56, 6, 0, [24, 0], [-26, 0], [30, 74], [-22, 62])], [e.ac + 24, REST]], a); },
+  bg(e) { const t = e.t, a = t - e.S, X = near(e, 4, 40, 72); if (t > 3) still(e, e.S - 1, X, () => { pool(X, 58, eo(lin(t, 3, e.S - 2)) * (1 - ss(lin(a, 17, 28))), t, 5); }); },
+  fx(e) { const t = e.t, a = t - e.S, X = near(e, 4, 40, 72); if (t < 4) return; still(e, e.S - 1, X, () => { const pre = lin(t, 6, e.S - 1), up = eo(lin(a, -1, 3)), out = ss(lin(a, 12, 22)); if (out >= 1) return; const y = mix(-62 + 26 * pre, 58, up) - out * 130;
+      above(() => { const N = new Path2D(), hx = X - 30; add(N, tube([[X - 62, -40], [X - 58, y - 34], [hx - 14, y - 10], [hx, y]], [34, 31, 26, 18], 5)); form(N, { sx: 6, sy: -8, extra: () => { for (let i = 0; i < 6; i++) LK.line([[X - 70 + i * 5, y - 60 + i * 9], [X - 58 + i * 5, y - 66 + i * 9]], 1.6, '#4a466e'); } }); cord([[hx - 34, y + 6], [hx - 12, y - 14], [hx + 10, y - 26]], 3.4); ox([X, y], 22, t, { sc: 0.86, body: 0, toss: -26 + 62 * up - 8 * lin(a, 5, 12) }); });
+      if (a >= -1) drops(X - 10, 0, a + 1, 18, 12, 9, 90, 50, 6, 17); if (out > 0) drops(X - 30, 30, a - 13, 14, 71, 6, 90, 80, 6, 14); });
+    if (e.hit > 0) { impact(near(e, 0, 36, 78), 96, e.hit - 1, 78, 9, 1.45); } } };
+/* A TIGER: it climbs out of the ink behind his hands with the thunder in its jaws, and bites when the ball lands */
+KS.tiger = { pose: e => { const a = e.t - e.S; const PALM = S(46, 24, -12, [44, 0], [-46, 0], [64, 84], [52, 74], { tw: 4 }); if (e.vx > 6 && a > 0 && !(e.hit > 0)) return LK.lerpP(PALM, runP(e.t), 0.45); return LK.keys([[-18, S(50, 14, -8, [24, 0], [-28, 0], [-18, 72], [-24, 60], { tw: -20 })], [-3, S(36, 24, -12, [32, 0], [-40, 0], [-24, 46], [-14, 54], { tw: -26 })], [0, PALM], [e.ac + 4, PALM], [e.ac + 24, REST]], a); },
+  bg(e) { const t = e.t, a = t - e.S; if (t < 3 || a > 34) return; pool(-16, 54, eo(lin(t, 3, 12)) * (1 - ss(lin(a, 22, 32))), t, 8); drops(-20, 0, t - 5, 10, 31, 6, 95, 40, 5, 15); },
+  beast(e) { const t = e.t, a = t - e.S, g = ss(lin(t, 5, e.S - 2)), out = ss(lin(a, 22, 32)); if (g <= 0 || out >= 1) return; const lu = eo(lin(a, -2, 2)), bite = e.hit > 0 ? eo(lin(e.hit, 1, 3)) : 0, tx = near(e, 12, 52, 92), hx = mix(Math.min(56, tx - 14), tx - 6, lu), hy = mix(26, 56, g) + 4 * lu, op = a < 0 ? 0.35 + 0.65 * lin(t, e.S - 7, e.S - 1) : e.hit > 0 ? 1 - 0.8 * bite : 1;
+    above(() => { ctx.translate(0, -out * 130 - (1 - g) * 50); const k = t * 0.3, B = [[-70, -14], [-46, 2], [-14, 14 + 4 * lu], [mix(6, 14, lu), mix(26, 34, lu)], [mix(8, hx - 34, lu), mix(48, 58, lu)], [hx - 16, hy - 2]]; tiger([hx, hy], a < 0 ? 10 : -4, op, t, B, { sc: 0.86, paws: [[[B[3][0] + 4, B[3][1]], [mix(26, 38, lu), 36], [mix(38, tx - 2, lu), mix(18, 46, lu) + 5 * Math.sin(k)], mix(-60, 4, lu)], [[B[3][0] - 6, B[3][1] - 8], [mix(20, 34, lu), 20], [mix(30, tx - 12, lu), mix(6, 28, lu) + 4 * Math.sin(k + 2)], mix(-70, -8, lu)]] }); });
+    if (PART === 1) return; if (e.hit > 0) { impact(tx + 10, 76, e.hit - 1, 10, 44, 1.45); } if (out > 0) { drops(-20, 26, a - 22, 14, 61, 7, 90, 80, 6, 14); drops(hx - 20, 40, a - 22, 8, 65, 6, 60, 70, 5, 14); } } };
+/* RATS: the pack runs with him; when he stops they wait with him, then they are all over the ankles */
+const CROUCH = S(30, 30, -14, [26, 0], [-34, 0], [30, 26], [-28, 40]), SWEEP = S(27, -8, 14, [70, 2], [-18, 0], [-32, 8], [32, 58], { tw: -20 }), HEELUP = S(60, -14, 12, [44, 112], [-14, 0], [-30, 74], [28, 82], { hu: 1 }), HEELDN = S(48, 26, -14, [54, 14], [-34, 0], [-36, 70], [30, 66]);
+const ratRun = e => e.f.mf >= 7 && e.f.mf < (e.mv.ratArr || 21) && !/Low Sweep|Heel/.test(e.label);
+KS.rat = { pose: e => { const mf = e.f.mf, a = e.t - e.S, l = e.label; if (/Low Sweep/.test(l) && a > -5) return LK.keys([[-5, CROUCH], [-1, S(28, 20, -8, [-12, 6], [-30, 0], [34, 40], [-30, 36], { tw: 20 })], [1, SWEEP], [9, SWEEP], [16, CROUCH], [28, REST]], a); if (/Heel/.test(l) && a > -9) return LK.keys([[-9, CROUCH], [-3, HEELUP], [-1, HEELUP], [1, HEELDN], [9, HEELDN], [24, REST]], a); if (ratRun(e)) return S(34, 52, -34, [28 * Math.sin(e.t * 0.8), Math.max(0, 12 * Math.cos(e.t * 0.8))], [-28 * Math.sin(e.t * 0.8), Math.max(0, -12 * Math.cos(e.t * 0.8))], [-40, 44], [-46, 34]); return mf < 7 ? LK.keys([[0, REST], [5, CROUCH]], mf) : CROUCH; },
+  bg(e) { const t = e.t; if (t > 1) { pool(Math.min(0, e.x0) - 20, 46, eo(lin(t, 1, 6)) * (1 - lin(t, 14, 26)), t, 7); drops(Math.min(0, e.x0) - 16, 0, t - 3, 10, 8, 6, 100, 50, 4.5, 14); } this.pack(e, 1); },
+  fx(e) { this.pack(e, 0); if (e.hit > 0) { const h = /Heel/.test(e.label); impact(near(e, 0, 40, 84), h ? 92 : 20, e.hit - 1, h ? -30 : 20, 17, 1.2); } },
+  pack(e, far) { const t = e.t, a = t - e.S, l = e.label, go = /Low Sweep|Heel/.test(l), g = eo(lin(t, 3, 9)), out = ss(lin(a, 13, 22)); if (g <= 0 || go && out >= 1) return; const tx = near(e, 0, 34, 96), run = go ? eo(lin(a, -2, 2)) : 0, mv = ratRun(e) || go && a > -3;
+    for (let i = far ? 0 : 1; i < 7; i += 2) { const r = rnd(i + 2), hop = Math.max(0, Math.sin(t * 0.5 + i * 1.9)) * (mv ? 7 : 1.5), x0 = mix(-60, -66 + i * 22, g), climb = go && i % 4 !== 3 ? run : 0, bx = tx - 16 + ((i * 3) % 7 - 3) * 13, x = mix(x0, bx, run), y = hop * (1 - climb) + climb * (i % 4 === 1 ? 10 + 12 * r : 0) + (far ? 7 : -5); above(() => { ctx.translate(0, -out * 40 - (1 - g) * 26); rat(x, y, 1, mv ? t + i * 2 : i, (far ? 0.95 : 1.16) * (0.92 + 0.2 * r), climb * (i % 4 === 1 ? 26 : 6), climb); }); if (go && out > 0) drops(x, 4, a - 13, 4, i * 9, 5, 90, 60, 4, 12); } } };
+/* A HARE: he leaps off its back into the moon; on the way down its hind feet kick with his heel */
+KS.rabbit = { pose: e => { const mf = e.f.mf; if (e.y <= 0) return e.f.mf < 24 ? S(34, 34, -20, [22, 0], [-34, 0], [-30, 44], [-22, 36]) : LK.keys([[0, S(32, 32, -18, [32, 0], [-36, 0], [34, 28], [-32, 54])], [10, S(42, 22, -12, [30, 0], [-34, 0], [30, 46], [-28, 58])], [26, REST]], e.t - this.land(e)); return LK.lerpP(TUCK, DROPP, ss(lin(mf, 40, 46))); },
+  land(e) { const f = e.f; if (f.krMv !== e.mv) { f.krMv = e.mv; f.krL = null; f.krUp = null; } if (e.y > 0 && f.krUp == null) f.krUp = { X: e.X - 6 * e.d, d: e.d, fr: e.fr }; if (f.krUp && e.y <= 0 && f.krL == null) f.krL = e.t; return f.krL == null ? e.t : f.krL; },
+  bg(e) { this.land(e); const f = e.f, t = e.t, mf = f.mf, U = f.krUp, x = Math.min(0, e.x0); if (!U) { pool(x - 14, 48, eo(lin(mf, 2, 14)), t, 6); above(() => { const k = eo(lin(mf, 4, 18)); ctx.translate(0, -(1 - k) * 60); hare([-14, 30], 4, 0.94, t, 1, 0); }); return; }
+    const q = e.fr - U.fr; if (q < 16) world(e, U.X, U.d, () => { pool(-10, 48, 1 - lin(q, 4, 16), t, 6); drops(-6, 0, q, 12, 9, 7, 90, 50, 5, 14); dust(-6, q, 7, 5, 0, 1); });
+    const dead = e.hit > 0 ? ss(lin(e.hit, 7, 16)) : f.krL != null ? 1 : 0; if (dead >= 1) return; const H = e.J.hip, dn = ss(lin(mf, 38, 46)), tn = lin(q, 0, 6); // (up: under him, stretched; down: turned about, hind feet first)
+    if (dn < 0.5) hare([mix(-14, H[0] - 34, tn), mix(34, H[1] - 26, tn)], mix(20, 34, tn) * (1 - lin(q, 7, 14)) - 6, 0.94 * (1 - 0.0 * dn), t, 0, 1 - 0.8 * lin(mf, 32, 38)); else { const F = e.J.f1; hare([F[0] - 58, F[1] + 40], 14, -0.94 * (1 - dead), t, 0, eo(lin(mf, 42, 47))); } if (dead > 0) drops(H[0] - 20, H[1], e.hit - 8, 14, 77, 6, 90, 130, 6, 16); },
+  fx(e) { const F = footOf(e), L = e.f.krL; if (e.hit > 0) impact(F[0] + 14, F[1] - 12, e.hit - 1, -40, 51, 1.45); if (L != null) { dust(0, e.t - L, 8, 6, 0, 1.1); } } };
+
+/* ================= plugged in ================= */
+const now = e => { const l = e && e.mv && !e.mv.super && e.f && e.f.key === 'ninja' && e.y != null && WHICH(e.mv.label || ''); return l ? KS[l] : null; };
+for (const k in KS) { const K = KS[k]; if (!K.beast) continue; const bg = K.bg; K.bg = e => { bg.call(K, e); PART = 1; try { K.beast(e); } finally { PART = 0; } }; K.fx = e => { PART = 2; try { K.beast(e); } finally { PART = 0; } }; } // (body behind, head in front)
+for (const n of ['pose', 'bg', 'fx']) { const b = LOOK.ninja[n]; LOOK.ninja[n] = function (e, p) { const K = now(e); if (K) { if (n === 'pose') return K.pose(e, p); e.f.ksTail = { K, e, fr: game.frame }; return K[n](e); } // (a move that is cut short leaves its ink behind for 13 frames, instead of losing it at once)
+  const T = n !== 'pose' && e && e.f && e.f.ksTail, k = T ? game.frame - T.fr : 99; if (k > 0 && k < 13 && e.f.key === 'ninja') { const q = { ...T.e, t: T.e.t + k, hit: T.e.hit ? T.e.hit + k : 0 }; ctx.save(); ctx.scale(e.d, 1); ctx.translate(q.X - e.X, 0); ctx.scale(q.d, 1); LK.alpha(1 - ss(k / 13), () => T.K[n](q)); ctx.restore(); } return b.apply(this, arguments); }; }
+// A SHEEP: the one they hit was never him. It stands where he stood, takes the blow, and runs out as ink (behind both; the old log never showed: it waited for the stance's id, not the answer's)
+{ const b = LOOK.ninja.bg; LOOK.ninja.bg = function (e) { const r = b.apply(this, arguments), f = e && e.f; if (!e || !e.mv || f.key !== 'ninja' || !/^kuroCounter/.test(e.id || '')) return r;
+  if (f.kwMv !== e.mv) { f.kwMv = e.mv; f.kwX = e.X + e.d * (e.dist + 74); f.kwD = -e.d; f.kwF = e.fr; } const a = e.fr - f.kwF; if (a > 62) return r;
+  world(e, f.kwX, f.kwD, () => { const q = 1 - ss(lin(a, 40, 56)), hop = Math.max(0, 14 - (a - 6) * (a - 6) * 0.4); pool(0, 50, q, a, 3); if (q > 0.05) above(() => { ctx.translate(0, -(1 - q) * 70); sheep(0, 28 + hop, 5 * Math.sin(a * 0.5) * Math.max(0, 1 - a / 26), 1, a, 1.05); }); if (a < 18) drops(0, 34, a, 16, 5, 7, 90, 120, 5.5, 16); if (a >= 40) drops(0, 24, a - 40, 12, 9, 6, 90, 80, 5, 14); }); return r; }; }
+const inkOn = f => !!(f && f.key === 'ninja' && f.state === 'attack' && f.move && !f.move.super && WHICH(f.move.label || ''));
+{ const b = drawFighter; drawFighter = function (f) { if (!inkOn(f)) return b.apply(this, arguments); const m = f.move, k = [f.spirit, f.shadowRun, f.shadow, m.trail, f.kRabbit]; f.spirit = null; f.kRabbit = false; f.shadowRun = f.shadow = false; m.trail = null; try { return b.apply(this, arguments); } finally { [f.spirit, f.shadowRun, f.shadow, m.trail, f.kRabbit] = k; } }; } // (the old pale spirit steps aside)
+{ const b = drawSpirit; drawSpirit = function (f) { return inkOn(f) ? undefined : b.apply(this, arguments); }; }
+{ const b = DRAWERS.ninja; DRAWERS.ninja = (J, C, o) => b(J, C, inkOn(LKF_NOW) && o && o.blade ? { ...o, blade: false } : o); }
+LK.ink.sheep = sheep; LK.ink.TINT = { cloth: '#15111f', back: '#0c0a15', dark: '#05040a', wrap: '#2b2646', glove: '#05040a', accent: '#d8243a', skin: '#322d52' }; LK.ink.RIMT = new Proxy({}, { get: () => RIM });
 })();
 
 </script>

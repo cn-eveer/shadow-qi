@@ -21,7 +21,7 @@ A change is **ready** only when every applicable item below is measured and pass
 | What the CPU knows (after changing moves or samples) | `tools/qa/cpu-moves.js` → `CPU_MV` in `js/cpu-smart.js` (also `salary:angel` / `salary:devil`), `tools/qa/cpu-routes.js` → `CPU_OK` in `js/cpu-combos.js`; `tools/qa/cpu-air.js` → `CPU_AIR` and `tools/qa/cpu-juggles.js` → `CPU_JUG` in `js/cpu-full.js`; one fighter per process with `window.KS` |
 | Near-duplicate samples | `node tools/qa/run.js <root> tools/qa/sample-overlap.js` |
 | Getting up from a knockdown, every choice against every choice | `tools/qa/wakeup.js` (set `window.V`, `A`, `OV`, `CORNER` in front of it, see its head; one attacker per process) |
-| Candidate looks for Kuro's specials (not in the game) | `node tools/lv1/spec-lab.js sheet A,B,C ffU,ffI,ffK out.png 190` or `clip A ffU outdir 190` |
+| A fighter's specials frame by frame, in the real game | `node tools/lv1/spec-lab.js sheet ninja ffU,ffI,dI out.png 190` or `clip ninja ffU outdir 190` |
 | The approved frame numbers of every opener (start, guard, hit, counter, recovery) | `bash tools/qa/final-frames.sh check` (40 s) compares the game with `tools/qa/final-frames.json`; without `check` it writes the table into `js/final-frames.js` and recalibrates (about a minute a round) |
 | Damage columns of the move list | `bash tools/qa/move-damage.sh` |
 | Phone layout rectangles | `node tools/qa/phone-layout.js` |

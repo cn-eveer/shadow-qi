@@ -498,6 +498,7 @@ function layoutTouch() {
   Object.assign(pause.style, side ? { left: (vw - ins.r - side / 2 - ps / 2) + 'px', top: (ins.t + vh0 - vh + 6) + 'px', width: ps + 'px', height: ps + 'px', right: 'auto', fontSize: Math.round(ps * 0.38) + 'px' }
     : (() => { const r = stageEl.getBoundingClientRect(); return { left: (low ? ins.l + usable / 2 - ps / 2 : r.right - ps - 10) + 'px', top: (low ? ins.t + vh0 - ps - 8 : r.top + r.height * 0.2) + 'px', width: ps + 'px', height: ps + 'px', right: 'auto', fontSize: Math.round(ps * 0.38) + 'px' }; })());
   document.documentElement.style.setProperty('--appH', appH + 'px');
+  document.documentElement.style.setProperty('--sideR', Math.max(0, Math.round((usable - stH * 16 / 9) / 2) - 8) + 'px'); // (the empty strip beside the game screen: the online room list reaches into it)
   fitCanvas();
 }
 if (IS_MOBILE) { layoutTouch(); addEventListener('resize', layoutTouch); if (window.visualViewport) { visualViewport.addEventListener('resize', layoutTouch); visualViewport.addEventListener('scroll', layoutTouch); } addEventListener('orientationchange', () => setTimeout(layoutTouch, 200)); }

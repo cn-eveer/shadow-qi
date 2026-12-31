@@ -351,12 +351,12 @@ function showOnline(msg) { // the online lobby: username and fighter on the left
     : ph === 'join' ? `<div class="roombox waiting"><span class="spin"></span><div><b>${L('Joining the room…', 'ルームに参加中…')}</b></div></div>`
     : `<div class="roomnew"><input id="netTitle" class="netin" maxlength="24" placeholder="${L('Room title / comment (required)', 'ルーム名・コメント（必須）')}" value="${esc(draftTitle)}" ${busy ? 'disabled' : ''}><button class="go sm" data-net="create" ${busy ? 'disabled' : ''}>${L('Create room', 'ルーム作成')}</button></div>`;
   const ok = !!NET.charOK || busy;
-  const rightHTML = ok ? `
+  const rightHTML = ok ? `<div class="sra">
         <div class="lbl">${L('Username (required)', 'ユーザー名（必須）')}</div>
         <input id="netName" class="netin" maxlength="12" autocomplete="nickname" placeholder="${L('Your name', 'あなたの名前')}" value="${esc(saved)}" ${busy ? 'disabled' : ''}>
         ${randBtn}
         ${roomBox}
-                ${wait ? `<button class="ghost cancel" data-net="cancel">${L('Cancel', 'キャンセル')}</button>` : `<div class="roomhead"><span>${L('Open rooms', 'ルーム一覧')}</span><button class="ghost sm" data-net="refresh">${L('Refresh', '更新')}</button></div><div class="roomlist loading" id="roomList"><div class="rempty">${L('Looking for rooms…', 'ルームを探しています…')}</div></div>`}
+        ${wait ? `<button class="ghost cancel" data-net="cancel">${L('Cancel', 'キャンセル')}</button>` : ''}</div>${wait ? '' : `<div class="srb"><div class="roomhead"><span>${L('Open rooms', 'ルーム一覧')}</span><button class="ghost sm" data-net="refresh">${L('Refresh', '更新')}</button></div><div class="roomlist loading" id="roomList"><div class="rempty">${L('Looking for rooms…', 'ルームを探しています…')}</div></div></div>`}
         <div class="netstat ${ph} ${text || wait ? '' : 'empty'}" id="netStatus" role="status" aria-live="polite">${wait ? '<span class="spin"></span>' : ''}<span class="nst">${esc(text)}</span></div>`
     : `<div class="rwait"><b>${L('Choose your fighter first', 'まずキャラクターを選んでください')}</b><span>${L('Press OK to confirm. Then you can start a random match, create a room or join one.', 'OKで確定すると、ランダムマッチ・ルーム作成・ルーム参加ができます。')}</span></div>`;
   ov.innerHTML = `<div class="selscr online ${ok ? 'confirmed' : ''} ${busy ? 'busy' : ''}">
@@ -364,7 +364,7 @@ function showOnline(msg) { // the online lobby: username and fighter on the left
     <div class="seltop"><div class="logo sm">${L('ONLINE BATTLE', 'オンライン対戦')}</div><div class="selask">${ok ? (busy ? L('Fighter locked while you wait', '待機中はキャラを変更できません') : L('Ready — find a match', '準備OK — 対戦相手を探そう')) : L('Choose your fighter', 'あなたのキャラクターを選んでください')}</div></div>
     <div class="selmid"><div class="selgrid">${selGridHTML(c, ok)}</div>${ok ? '' : colorRowHTML(c, game.p1Var)}${ok ? `<button class="go selok" data-net="change" ${busy ? 'disabled' : ''}>${L('Change fighter', 'キャラを変更')}</button>` : `<button class="go selok" data-net="ok">OK</button>`}</div>
     ${selInfoHTML(c, 'L', !ok)}
-    <div class="selright ${ok ? '' : 'off'}">${rightHTML}</div>
+    <div class="selright ${ok ? '' : 'off'} ${wait ? 'waits' : ''}">${rightHTML}</div>
   </div>`;
   const nameEl = document.getElementById('netName'), titleEl = document.getElementById('netTitle');
   if (nameEl) nameEl.addEventListener('input', () => { NET.name = nameEl.value.slice(0, 12); });
