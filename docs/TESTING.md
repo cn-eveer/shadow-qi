@@ -84,3 +84,5 @@ Finish with: what changed; a table of measured numbers vs design; checks run wit
 `node tools/qa/opening.js <url or file> desk|'iPhone 13'|'Pixel 7' <png prefix>`: muted start, sound button, Sound off/on, a late jump, skip, menu, replay, end by itself, then a fight. `t` and `au` must agree within 0.1 s while the sound plays, `bgm` must be false during the film, `q` must be back to its old value in the menu, errors 0. Read the pictures.
 
 `node tools/qa/sounds.js <single-file html>`: every command of every fighter with the sound on; `wrong` (another fighter's clip) and `silent moves` must be 0.
+
+- **Match memory:** `node tools/qa/match-memory.js psychic/kagu,ninja/staff 1100`: the same fight on a fresh page and after other matches must be `same` (online). **Drawing-only changes:** the same scripted fights in the old and new build must end in the same state, `draw-skip.js` `same`, `cstrict2` byte-identical. **Looks of specials:** `tools/lv1/spec-lab.js` (sheet), `spec-perf.js` (cost, compare with the old build on an idle machine), `spec-video.js` (film).

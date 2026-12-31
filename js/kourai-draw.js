@@ -133,33 +133,133 @@ function cue(E) { const e = E.e, kind = CUE[E.id]; if (!kind || !E.sr || E.rem =
   for (let i = 0; i <= n; i++) pts.push([mix(x0, x1, i / n), duck ? 118 + (i % 2 ? 1 : -1) * rnd(i + (globalT >> 2)) * 2 : 2 + (i % 2) * (1 + 4 * rnd(i + (globalT >> 2)))]);
   if (duck) { alpha(a * .55, () => line(pts, 1.5, '#fff3c0')); return; }
   alpha(a * .55, () => { c.lineJoin = 'miter'; for (let i = 1; i < pts.length; i++) line([pts[i - 1], pts[i]], .8 + 3.2 * Math.sin((i - .5) / (pts.length - 1) * 3.14) * (.5 + .5 * k), '#fff3c0'); c.lineJoin = 'round'; }); }
+/* ---- the ground specials: solid actors (drawing only) ---- */
+const INK = '#171300', AU = '#ffc800', DEEP = '#a87f00', PALE = '#fff3c0';
+const trace = P => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); };
+const sh = (P, col, ol = 2.2) => { trace(P); if (ol) { c.strokeStyle = F(INK); c.lineWidth = ol * 2; c.stroke(); } c.fillStyle = F(col); c.fill(); };
+const many = (L, col, ol = 0) => { c.beginPath(); for (const P of L) { P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); } if (ol) { c.strokeStyle = F(INK); c.lineWidth = ol * 2; c.stroke(); } c.fillStyle = F(col); c.fill(); };
+const gone = (e, from = -4, n = 11) => clamp((e.t - (e.m.su + e.m.ac + from)) / n, 0, 1); // (0 while the actor is here, 1 when it has left)
+// a thick seal: scale spikes, a band of gold plates, a solid sign; it breaks apart as it leaves
+const SIGN = { head: [[[-50, 40], [-24, 46], [0, -14], [24, 46], [50, 40], [10, -52], [-10, -52]]], body: [[[-52, 0], [0, 54], [52, 0], [0, -54]]], low: [[[-56, -30], [-38, 22], [-20, -30]], [[-21, -30], [0, 46], [21, -30]], [[20, -30], [38, 22], [56, -30]], [[-60, -46], [60, -46], [60, -30], [-60, -30]]], over: [[[-56, 30], [-42, -26], [-20, 30]], [[-21, 30], [2, -52], [21, 30]], [[20, 30], [44, -26], [56, 30]], [[-60, 30], [60, 30], [60, 46], [-60, 46]]] };
+function seal(x, y, rx, ry, til, t, open, a, shape) { if (open <= 0 || a <= 0) return; const k = .3 + .7 * eo(open), br = (1 - a) * 46; alpha(Math.min(1, a * 1.8), () => at(x, y, til, () => { c.scale(rx / 100 * k, ry / 100 * k); c.lineJoin = 'round';
+  alpha(.55, () => disc(0, 0, 76, INK));
+  const P = (q, r) => [Math.cos(q) * r, Math.sin(q) * r], spikes = [], plates = [], lit = [], pips = [];
+  for (let i = 0; i < 12; i++) { const q = i * .5236 + t * .025, o = br * (.5 + rnd(i)), w = (r, d) => P(q + d, r + o);
+    spikes.push([w(96, -.17), w(128, .1), w(96, .19)]); (i % 2 ? plates : lit).push([w(76, -.235), w(102, -.235), w(108, 0), w(102, .235), w(76, .235), w(84, 0)]); pips.push([w(88, 0), w(96, .07), w(101, 0), w(96, -.07)]); }
+  many(spikes, DEEP, 4); many(plates, AU, 4); many(lit, GO, 4); many(pips, PALE);
+  if (open > .45 && SIGN[shape]) alpha((open - .45) * 2 * a, () => many(SIGN[shape], PALE, 6)); })); }
+// cracks in the floor: dark wedges with a gold bed
+function cracks(x, R, a, sd = 1) { if (a <= 0 || R <= 2) return; const A = [], B = []; for (let i = 0; i < 7; i++) { const q = i * .9 + rnd(sd + i) * .5, L = R * (.6 + .5 * rnd(sd * 3 + i)), ux = Math.cos(q), uy = Math.sin(q) * .2, nx = -Math.sin(q) * 5, ny = Math.cos(q) * 3, m = [x + ux * L * .55 + nx * (i % 2 ? 1.6 : -1.6), 4 + uy * L * .55], e = [x + ux * L, 4 + uy * L];
+    A.push([[x + nx, 4 + ny], [m[0] + nx * .7, m[1] + ny * .7], e, [m[0] - nx * .7, m[1] - ny * .7], [x - nx, 4 - ny]]); B.push([[x + nx * .4, 4 + ny * .4], [m[0] + nx * .2, m[1]], [x + ux * L * .8, 4 + uy * L * .8], [m[0] - nx * .2, m[1]], [x - nx * .4, 4 - ny * .4]]); }
+  alpha(a, () => { many(A, INK, 1.5); many(B, GO); }); }
+// a hit: a star of solid shards
+function star(x, y, q, R = 30, n = 9) { if (q < 0 || q >= 10) return; const k = eo((q + 1) / 4), th = 1 - clamp((q - 3) / 7, 0, 1), L = []; for (let i = 0; i < n; i++) { const g = i * 6.283 / n + rnd(i + R), r = R * (.7 + .6 * rnd(i * 3 + R)) * (.5 + .5 * k), r0 = R * .2 + q * R * .09, ux = Math.cos(g), uy = Math.sin(g), w = R * .14 * th; L.push([[x + ux * r0 - uy * w, y + uy * r0 + ux * w], [x + ux * (r0 + r), y + uy * (r0 + r)], [x + ux * r0 + uy * w, y + uy * r0 - ux * w]]); } many(L, GO, 1.6); if (q < 4) disc(x, y, R * .3 * (1 - q / 5), '#fff'); }
+// a dragon's limb along a line of points: outline, gold hide, lit back, plated belly, scale rows, spines. belly = +1 / -1: the side the plates are on
+function hide(pts, wid, belly = 1, o = {}) { const n = pts.length; if (n < 3) return; const N = pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], z = pts[Math.min(n - 1, i + 1)], L = Math.hypot(z[0] - a[0], z[1] - a[1]) || 1; return [-(z[1] - a[1]) / L * belly, (z[0] - a[0]) / L * belly]; });
+  const S = (i, k) => [pts[i][0] + N[i][0] * wid(i / (n - 1)) * k, pts[i][1] + N[i][1] * wid(i / (n - 1)) * k], ids = pts.map((_, i) => i), band = (k0, k1) => ids.map(i => S(i, k0)).concat(ids.map(i => S(n - 1 - i, k1)));
+  const spine = []; for (let i = 1; i < n - 1; i += 1) { const a = S(i - 1, -.8), z = S(i, -.8), d = [pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]], L = Math.hypot(...d) || 1, h = wid(i / (n - 1)) * (i % 2 ? 1.95 : 1.6); spine.push([a, [pts[i][0] - N[i][0] * h - d[0] / L * 9, pts[i][1] - N[i][1] * h - d[1] / L * 9], z]); }
+  many(spine, o.spine || PALE, 2); sh(band(1, -1), AU, 3);
+  c.fillStyle = F(GO); trace(band(-.28, -.88)); c.fill(); c.fillStyle = F(DEEP); trace(band(.3, .02)); c.fill(); c.fillStyle = F(PALE); trace(band(.97, .3)); c.fill();
+  c.strokeStyle = F(INK); c.lineWidth = 1.8; c.beginPath(); for (let i = 1; i < n - 1; i++) { const a = S(i, .97), m = S(i, .62), z = S(i, .3), b = S(i - 1, .62); c.moveTo(a[0], a[1]); c.quadraticCurveTo((m[0] + b[0]) / 2, (m[1] + b[1]) / 2, z[0], z[1]); }
+  for (let i = 1; i < n - 1; i++) for (const k of [-.55, -.1]) { const a = S(i, k - .22), m = S(i - 1, k), z = S(i, k + .22); c.moveTo(a[0], a[1]); c.quadraticCurveTo(m[0], m[1], z[0], z[1]); } c.stroke();
+  c.strokeStyle = F('#fff'); c.lineWidth = 2; c.beginPath(); for (let i = 1; i < n - 1; i++) { const a = S(i, -.93); if (i === 1) c.moveTo(a[0], a[1]); else c.lineTo(a[0], a[1]); } c.stroke(); }
+const talons = (x, y, dir, s = 1) => at(x, y, 0, () => { c.scale(dir * s, s); sh([[-26, 20], [-6, 30], [14, 22], [20, 8], [-8, 6]], AU, 2.4); for (const [a, b] of [[-14, 0], [2, 1], [18, 2]]) { sh([[a - 8, 18], [a + 4, 24], [a + 12, 10], [a + 2, 6]], b === 1 ? GO : AU, 2); sh([[a + 1, 12], [a + 11, 12], [a + 16, 2], [a + 14, -9], [a + 9, 0]], PALE, 1.8); } });
+// Storm Knuckles: gauntlets of solid lightning with three dragon talons, on his own fists
+function gauntlet(p, el, k, sd, t, far) { if (!p || !el || k <= 0) return; const an = Math.atan2(p[1] - el[1], p[0] - el[0]); at(p[0], p[1], an, () => { c.scale(1, Math.cos(an) < 0 ? -1 : 1);
+  if (k < 1) { for (let i = 0; i < 2; i++) zig([-46, (i ? -1 : 1) * 16], [8, 0], (t >> 1) + i * 5 + sd, i ? GO : '#fff', 3, 5, 9); }
+  const g = (.55 + .45 * eo(k)) * (far ? .82 : .96), a = far ? DEEP : AU, b = far ? AU : GO; c.scale(g, g);
+  sh([[-44, 8], [-52, 24], [-30, 14], [-32, 30], [-12, 16], [-8, 34], [6, 16], [-6, 11]], b, 2);
+  sh([[-38, -9], [-50, -23], [-28, -15], [-26, -27], [-10, -15], [-4, -11]], b, 2);
+  if (k > .35) sh([[-40, -10], [-22, -14], [-20, 14], [-42, 10]], a, 2.2);
+  sh([[-24, -15], [-6, -17], [-1, 17], [-22, 16]], b, 2.2);
+  sh([[-8, -16], [11, -17], [20, -6], [20, 10], [8, 19], [-8, 17], [-3, 0]], a, 2.6);
+  if (k > .6) { for (const [y, L, w] of [[13, 30, 5], [1, 36, 6], [-12, 28, 5]]) sh([[12, y + w], [22, y + w + 2], [L - 2, y - 2], [L, y - 11], [23, y - 2], [12, y - w]], PALE, 2); for (const y of [12, 0, -12]) sh([[10, y + 5], [20, y], [10, y - 5], [5, y]], b, 1.6); }
+  if (!far) { c.strokeStyle = F('#fff'); c.lineWidth = 2; c.beginPath(); c.moveTo(-40, 9); c.lineTo(-24, 13); c.lineTo(-22, 15); c.lineTo(-7, 15); c.lineTo(8, 17); c.lineTo(18, 9); c.stroke(); sh([[-18, 2], [-11, 8], [-4, 2], [-11, -6]], '#fff', 1.4); } }); }
+const shatter = (p, q, sd) => { if (q <= 0 || q >= 1 || !p) return; const L = []; for (let i = 0; i < 9; i++) { const g = i * .7 + rnd(sd + i), r = q * (30 + 34 * rnd(sd * 3 + i)), x = p[0] - 14 + Math.cos(g) * (8 + r), y = p[1] + Math.sin(g) * (8 + r) - q * q * 34, s = (1 - q) * (6 + 5 * rnd(i)), w = g + q * 6; L.push([[x + Math.cos(w) * s * 1.6, y + Math.sin(w) * s * 1.6], [x + Math.cos(w + 2.3) * s, y + Math.sin(w + 2.3) * s], [x + Math.cos(w - 2.3) * s, y + Math.sin(w - 2.3) * s]]); } many(L, GO, 1.6); };
+function rake(cx, cy, R, a0, a1, q, w) { if (q < -1 || q > 6) return; const head = clamp((q + 2) / 3, 0, 1), tail = clamp((q - 1) / 5, 0, 1); if (head - tail < .05) return; const L = [], core = [];
+  for (let j = -1; j < 2; j++) { const rr = R + j * 11, A = [], B = [], C = []; for (let i = 0; i <= 10; i++) { const u = mix(tail, head, i / 10), g = mix(a0, a1, u), th = w * (j ? .75 : 1) * Math.pow(i / 10, .8) * (i === 10 ? 0 : 1 - .5 * Math.pow(i / 10, 6)), x = cx + Math.cos(g) * rr, y = cy + Math.sin(g) * rr, ux = Math.cos(g), uy = Math.sin(g); A.push([x + ux * th * .8, y + uy * th * .8]); B.unshift([x - ux * th * .4, y - uy * th * .4]); C.push([x + ux * th * .15, y + uy * th * .15]); } L.push(A.concat(B)); core.push(C.concat([[cx + Math.cos(mix(a0, a1, head)) * rr, cy + Math.sin(mix(a0, a1, head)) * rr]])); }
+  many(L, GO, 2.2); many(core, PALE); }
+const HELD = new WeakMap(); // (his arms as they were in the last frame of the move, so the gauntlets can break off them after it)
+const storm = front => function (e) { if (e.J) HELD.set(e.m, e.J); const J = e.J || HELD.get(e.m); if (!J || !J.el) return; const t = e.t, H = e.m.hits || [17, 26, 36], out = H[2] + 3, k = clamp((t - 2) / 7, 0, 1), sq = clamp((t - out) / 9, 0, 1);
+  if (!front) { if (t < out) gauntlet(J.fist2, J.el2, k, 7, t, true); else shatter(J.fist2, sq, 11); return; }
+  if (t < out) gauntlet(J.fist, J.el, k, 1, t, false); else shatter(J.fist, sq, 3);
+  const P = [J.fist, J.fist2, J.fist], arc = [[.7, -.95, 46, 7], [-1, .55, 46, 7], [-1.2, .45, 52, 8.5]];
+  H.forEach((h, i) => { const p = P[i], q = t - h, [a0, a1, R, w] = arc[i]; if (!p || q < -1 || q > 8) return; rake(p[0] + 27 - R, Math.min(p[1] - 4, 94), R, a0, a1, q, w); if (e.hit > 0) star(p[0] + 22, p[1], q, i === 2 ? 26 : 17, 8); }); };
+// Unbroken Guard: a wall of great dragon scales, one over the next
+const SCALES = [[48, 22], [61, 35], [47, 48], [62, 61], [48, 74], [61, 87], [47, 100], [57, 112]];
+const scale = (x, y, r, s, lit) => at(x, y, r, () => { c.scale(s, s); sh([[-17, 14], [-6, 21], [8, 20], [18, 11], [16, -4], [8, -18], [0, -25], [-9, -16], [-17, -2]], lit ? GO : AU, 2.4); c.fillStyle = F(lit ? PALE : GO); trace([[-13, 12], [-4, 17], [-1, -18], [-8, -12], [-13, -1]]); c.fill(); c.fillStyle = F(DEEP); trace([[2, -20], [8, -14], [13, -3], [14, 9], [8, 13], [6, -2]]); c.fill(); c.strokeStyle = F(lit ? '#fff' : PALE); c.lineWidth = 2.2; c.beginPath(); c.moveTo(-15, 13); c.lineTo(-5, 19); c.lineTo(8, 18); c.lineTo(16, 10); c.stroke(); c.strokeStyle = F(INK); c.lineWidth = 1.6; c.beginPath(); c.moveTo(0, 16); c.lineTo(0, -19); c.stroke(); });
+const guard = e => { const t = e.t, su = e.m.su, end = su + e.m.ac, live = t >= su - 1 && t < end, q = clamp((t - end) / 9, 0, 1); if (q >= 1) return; cracks(52, 40 * eo(t / su), 1 - q, 5);
+  SCALES.forEach(([x, y], i) => { const k = clamp((t - 1 - i * .6) / 3, 0, 1); if (k <= 0) return; const fall = q * q, glint = live && ((t - su + 1) * 1.3 % 12 | 0) === i; alpha(1 - q * q, () => scale(x + (1 - eo(k)) * -18 + q * (18 + 22 * rnd(i)), Math.max(6, y - (1 - eo(k)) * 12 - fall * y), (rnd(i + 3) - .5) * q * 4 + (i % 2 ? -.12 : .12), (.55 + .45 * eo(k)) * (live ? 1.06 : 1), glint || (live && t < su + 2))); });
+  if (live && t < su + 3) star(68, 112, t - su + 1, 16, 6); };
+// the catch: the wall flares out and its scales fly at them (never past the reply's box)
+const reply = e => { const t = e.t, su = e.m.su, q = clamp((t - su - 4) / 10, 0, 1); spk(e, e.J && e.J.fist); if (q >= 1) return; const k = eo((t + 1) / su);
+  SCALES.forEach(([x, y], i) => { const g = -1.25 + i * .357, R = 46 + (i % 2) * 8, X = mix(x, 34 + Math.cos(g) * (R + 10), k) + q * 5 * rnd(i), Y = mix(y, 76 + Math.sin(g) * R, k) - q * q * 70; alpha(1 - q, () => scale(X, Math.max(8, Y), mix(0, g - 1.5708, k) - q * (rnd(i) - .5) * 4, .84 - .3 * q, t < su + 3)); });
+  if (e.hit > 0 || t >= su) star(88, 92, t - su, 30, 11); };
+// Skyfall Tail: the whole tail swings down out of the seal
+const skyTail = front => function (e) { const su = e.m.su, t = e.t, k = ei((t - su + 7) / 7), out = gone(e, -3, 10), s = clamp((t - 5) / 8, 0, 1) * (1 - ei(out)), q = mix(.3, -1.16, k), P = [];
+  if (!front) { seal(104, 214, 62, 22, 0, t, clamp(t / 7, 0, 1), 1 - clamp((out - .7) / .3, 0, 1), 'over'); if (k >= 1) cracks(188, 62 * eo((t - su + 1) / 3), 1 - out, 9); }
+  if (s < .1) return; for (let i = 0; i <= 14; i++) { const u = i / 14 * s, an = q + (1 - k) * .5 * u; P.push([104 + Math.cos(an) * 205 * u, Math.max(12, 214 + Math.sin(an) * 217 * u + Math.sin(u * 3.14) * 34 * k)]); }
+  const a = P[13], z = P[14], an = Math.atan2(z[1] - a[1], z[0] - a[0]), fin = () => at(z[0], z[1], an, () => { sh([[-6, 6], [6, 24], [34, 30], [18, 12], [36, 0], [18, -12], [34, -30], [6, -24], [-6, -6]], GO, 2.6); sh([[0, 3], [30, 0], [0, -3]], PALE, 1); c.strokeStyle = F(DEEP); c.lineWidth = 2.4; c.beginPath(); c.moveTo(0, 7); c.lineTo(22, 22); c.moveTo(0, -7); c.lineTo(22, -22); c.stroke(); });
+  if (!front) { hide(P, u => mix(27, 11, u), -1); fin(); return; }
+  if (k >= 1) { hide(P.slice(10), u => mix(14, 11, u), -1); fin(); } if (e.hit > 0) star(184, 40, e.hit - 1, 36, 11); };
+// Far Jaws: the floor breaks, a neck with plated throat shoots up and the jaws snap shut
+const farJaws = front => function (e) { const su = e.m.su, t = e.t, out = gone(e, -5, 12), up = ei((t - su + 5) / 5), peek = eo((t - 7) / (su - 12)), dy = t < 7 ? -300 : mix(mix(-250, -186, peek), 0, up) - 270 * ei(out);
+  const open = t < su - 1 ? mix(.55, 1, clamp((t - su + 8) / 6, 0, 1)) : t < su + 4 ? .1 : mix(.1, .8, clamp((t - su - 4) / 4, 0, 1));
+  if (!front) { seal(300, 4, 70, 15, 0, t, clamp(t / 9, 0, 1), 1 - clamp((out - .65) / .35, 0, 1), 'low'); cracks(300, mix(26, 84, up) * clamp((t - 5) / 6, 0, 1), 1 - out, 4);
+    c.save(); c.beginPath(); c.rect(150, 2, 320, 460); c.clip(); c.translate(0, dy); const P = []; for (let i = 0; i <= 9; i++) { const u = i / 9; P.push([300 + Math.sin(u * 3.6) * 17 * (1 - u * .4) - 2, -34 + u * 158]); } hide(P, u => mix(33, 23, u), 1);
+    dHead(P[9][0], P[9][1] - 6, Math.PI / 2 + .36, 27 / 16, 'bolt', open, t); c.restore(); if (up > .2) { alpha(1 - out, () => { talons(264, 4, -1, 1.1 * eo(up)); talons(338, 4, 1, 1.1 * eo(up)); }); } return; }
+  if (t > 8 && t < su + 8) { const L = []; for (let i = 0; i < 7; i++) { const q = clamp((t - su + 6 - (i % 3)) / 10, 0, 1), x = 254 + i * 15 + (i % 2) * 6, h = t < su - 5 ? 4 + 8 * rnd(i + (t >> 2)) : Math.sin(q * 3.14) * (34 + 50 * rnd(i)), r = (4 + 6 * rnd(i + 2)) * (1 - q * .6); L.push([[x - r, h + 4], [x, h + 4 + r * 1.3], [x + r, h + 6], [x + 1, h + 1]]); } many(L, DEEP, 2); }
+  if (e.hit > 0) star(292, 92, e.hit - 1, 28, 10); };
+// Rising Horn: a horned skull under the floor rams its one great horn up through them
+function hornSkull(t) { const P = []; for (let i = 0; i <= 8; i++) { const u = i / 8; P.push([-22 + Math.sin(u * 2.6) * -6 + u * 14, -60 + u * 100]); } hide(P, u => mix(30, 21, u), 1);
+  sh([[-12, 68], [-34, 88], [-58, 104], [-86, 128], [-60, 92], [-36, 72], [-22, 52]], DEEP, 2.4);
+  for (const [y, L] of [[56, 58], [42, 66], [27, 52]]) sh([[-14, y + 9], [-L, y + 10], [-L + 20, y], [-14, y - 9]], PALE, 2);
+  const h = [], n = 14, B = u => { const z = 1 - u; return [z * z * z * 2 + 3 * z * z * u * -26 + 3 * z * u * u * -10 + u * u * u * 44, z * z * z * 66 + 3 * z * z * u * 128 + 3 * z * u * u * 208 + u * u * u * 244]; }; for (let i = 0; i <= n; i++) h.push(B(i / n));
+  const N = h.map((p, i) => { const a = h[Math.max(0, i - 1)], z = h[Math.min(n, i + 1)], L = Math.hypot(z[0] - a[0], z[1] - a[1]) || 1; return [-(z[1] - a[1]) / L, (z[0] - a[0]) / L]; }), W = i => 23 * Math.pow(1 - i / n, .75) + .6, S = (i, k) => [h[i][0] + N[i][0] * W(i) * k, h[i][1] + N[i][1] * W(i) * k], ids = h.map((_, i) => i), band = (a, b) => ids.map(i => S(i, a)).concat(ids.map(i => S(n - i, b)));
+  sh(band(1, -1), PALE, 3.4); c.fillStyle = F(AU); trace(band(-.05, -1)); c.fill(); c.fillStyle = F('#fff'); trace(band(.86, .44)); c.fill();
+  const rings = []; for (let i = 1; i < 10; i += 2) rings.push([S(i, 1.16), S(i + 1, 1.02), S(i + 1, -1.02), S(i, -1.16)]); many(rings, GO, 2);
+  sh([[S(4, -1)[0], S(4, -1)[1]], [S(5, -1)[0] - 28, S(5, -1)[1] + 8], S(7, -1)], AU, 2.4);
+  sh([[-28, 46], [-24, 76], [-2, 92], [22, 84], [36, 64], [52, 48], [62, 34], [56, 20], [40, 18], [26, 30], [6, 26], [-20, 28]], AU, 3);
+  sh([[-18, 72], [-2, 86], [18, 80], [30, 66], [12, 70], [-4, 66]], GO, 1.6); sh([[30, 62], [48, 46], [58, 34], [46, 40], [28, 54]], GO, 1.4);
+  sh([[-16, 30], [4, 26], [24, 30], [42, 16], [54, 18], [40, 4], [18, 8], [-6, 10]], DEEP, 2.6);
+  for (let i = 0; i < 4; i++) { sh([[22 + i * 9, 30 - i * 2], [27 + i * 9, 17 - i * 2], [31 + i * 9, 29 - i * 3]], '#fff', 1); }
+  sh([[-4, 62], [14, 76], [30, 62], [28, 56], [14, 64], [0, 54]], INK, 0); sh([[5, 58], [20, 64], [27, 56], [16, 52]], '#fff', 1.6); line([[19, 63], [17, 53]], 2.6, INK);
+  sh([[-6, 62], [14, 78], [34, 60], [30, 72], [14, 88], [-10, 76]], DEEP, 2); disc(54, 34, 3, INK);
+  sh([[-24, 52], [-6, 44], [8, 36], [-6, 34], [-30, 36]], GO, 1.8); const w = [[56, 28], [78, 40 + Math.sin(t * .3) * 5], [84, 62], [96, 70 + Math.sin(t * .22) * 6]]; curve(w, 6, INK); curve(w, 2.8, GO); }
+const riseHorn = front => function (e) { const su = e.m.su, t = e.t, up = ei((t - su + 3) / 3), out = gone(e, -3, 10), dy = mix(mix(-234, -184, eo((t - 3) / (su - 7))), 0, up) - 245 * ei(out) + (t < su - 3 ? (t & 1) * 3 : 0);
+  if (!front) { seal(104, 4, 56, 13, 0, t, clamp(t / 6, 0, 1), 1 - clamp((out - .65) / .35, 0, 1), 'head'); cracks(108, mix(30, 70, up) * clamp((t - 2) / 6, 0, 1), 1 - out, 2);
+    if (t < 3) return; c.save(); c.beginPath(); c.rect(-40, 2, 300, 460); c.clip(); c.translate(98, dy); hornSkull(t); c.restore(); return; }
+  if (t > su - 3 && t < su + 14) { const q = clamp((t - su + 3) / 16, 0, 1), L = []; for (let i = 0; i < 6; i++) { const d = i < 3 ? -1 : 1, x = 104 + d * (34 + (i % 3) * 13 + q * 26), h = Math.sin(q * 3.14) * (22 + 40 * rnd(i)), r = 8 * (1 - q * .7); L.push([[x - r, h + 3], [x + d * 2, h + 3 + r * 1.4], [x + r, h + 5]]); } many(L, DEEP, 2); }
+  if (e.hit > 0) star(132, 96, e.hit - 1, 30, 10); };
+// a shout: thick wave fronts, each a solid crescent
+const wave = (x, y, r, w, col) => { const A = [], B = []; for (let i = 0; i <= 12; i++) { const g = -1.05 + i / 12 * 2, th = w * Math.sin(Math.max(.08, i / 12) * 3.14 * .96); A.push([x + Math.cos(g) * r, y + Math.sin(g) * r * .84]); B.unshift([x + Math.cos(g) * (r - th), y + Math.sin(g) * (r - th) * .84]); } sh(A.concat(B), col, 2); };
 const FX = {
-  koU: he('fist'), koU2: he('elbow'), koJ: he('foot'), koJ2: he('knee'), kodU: he('fist'), kodJ: he('foot'), koaU: he('fist'), koaJ: he('foot'), koGuardHit: he('fist'),
+  koU: he('fist'), koU2: he('elbow'), koJ: he('foot'), koJ2: he('knee'), kodU: he('fist'), kodJ: he('foot'), koaU: he('fist'), koaJ: he('foot'), koGuardHit: { fx: reply },
   koI: jaws, koUI: jaws, koK: claw(120), koJK: claw(120), koIK: claw(120),
-  kodI: { bg(e) { cir(e, 110, 4, 50, 11, 'head'); if (e.t >= 10) alpha(late(e, 4), () => drake(u => [110 + Math.sin(u * 6) * 6 * (1 - u), 14 + u * 150], F2(e, 10), 1, { w: 21, t: e.t, open: .8, n: 20 })); } },
+  kodI: { bg: riseHorn(false), fx: riseHorn(true) },
   kodK: { bg(e) { cir(e, 72, 4, 42, 10, 'low'); }, fx(e) { if (e.t >= 10) alpha(late(e, 3), () => { const s = F2(e, 10, 4), p = []; for (let i = 0; i <= 12; i++) { const u = i / 12 * s; p.push([72 + u * 120, 15 + Math.sin(u * 3.14) * 16 + Math.sin(u * 6 - e.t * .3) * 5 * u]); } spikeTail(p, 14); }); } },
-  koStorm: { fx(e) { for (const [h, k] of [[17, 'fist'], [26, 'fist2'], [36, 'fist']]) spk(e, e.J && e.J[k], h); } },
+  koStorm: { bg: storm(false), fx: storm(true) },
   // Thunder Boot: lightning comes down into his raised boot, he slides in behind it on a burning track, the heel is the point of a thunderbolt; if it lands, the bolt goes right through them
   koBoot: { bg(e) { const a = clamp((44 - e.t) / 12, 0, 1); if (e.t >= 10) alpha(a, () => { const x0 = -e.sx - 26, x1 = 34; for (const [w, col] of [[13, '#4d3b00'], [7, GO], [2.6, '#fff']]) line([[x0, 4], [x1, 4]], w, col); for (let i = 0; i < 4; i++) { const q = (e.t * 3 + i * 27) % 100 / 100, x = mix(x0, x1, q); zig([x, 4], [x - 20 - i * 4, 22 + rnd(i + (e.t >> 2)) * 34], (e.t >> 2) + i * 5, i % 2 ? '#fff' : GO, 3, 4, 6); } });
       if (e.t >= 13) alpha(late(e, 3), () => { for (let i = 0; i < 5; i++) { const h = (i - 2) * 20; zig([84, 86 + h * .7], [-128 - (i % 2) * 54, 84 + h * 1.5], (e.t >> 1) + i * 7, i % 2 ? '#fff' : GO, 5, 9, 11); } }); // (his wake: behind him)
-      if (e.t >= 3 && e.t < 14) alpha(clamp((14 - e.t) / 5, 0, 1), () => { for (let i = 0; i < 2; i++) floorRing(0, 72 - ((e.t * 6 + i * 34) % 68), i ? '#fff' : GO, 5); }); },
+      if (e.t >= 3) cracks(4, 62 * eo((e.t - 2) / 8), clamp((24 - e.t) / 10, 0, 1), 7); },
     fx(e) { const p = e.J && e.J.foot || [112, 84], t = e.t, T = [Math.min(p[0] + 8, 118), clamp(p[1], 76, 96)];
       if (t < 13) { const k = clamp((t - 2) / 7, 0, 1); if (t >= 5 && t < 11) { const B = i => [p[0] + 40 + i * 46, 420]; for (let i = 0; i < 2; i++) zig(B(i), p, (t >> 1) + i * 9, i ? GO : '#fff', i ? 5 : 8, 11, 20); }
         if (k > 0) { glow(.6, () => disc(p[0], p[1], 14 + 20 * k, '#c29500')); disc(p[0], p[1], 5 + 9 * k, GO); disc(p[0], p[1], 3 + 5 * k, '#fff'); for (let i = 0; i < 5; i++) { const q = i * 1.257 + t * .5, r = 48 * (1 - k * .45); zig([p[0] + Math.cos(q) * r, p[1] + Math.sin(q) * r], p, (t >> 1) + i, i % 2 ? '#fff' : GO, 2.6, 4, 6); } } return; }
       alpha(late(e, 3), () => { const [x, y] = T, f = t & 1 ? 1 : .9; // the thunderbolt: its point is his heel, its wings sweep back along the leg
         for (const z of [1, -1]) { fp([[x + 10, y], [x - 14, y + 32 * f * z], [x - 50, y + 37 * z], [x - 34, y + 27 * z], [x - 80, y + 31 * z], [x - 26, y + 17 * z], [x - 6, y + 8 * z]], GO, '#4d3b00', 1.6); poly([[x + 6, y + 2 * z], [x - 13, y + 25 * f * z], [x - 36, y + 31 * z], [x - 17, y + 18 * z]], '#fff'); }
-        for (let i = 0; i < 2; i++) { const q = ((t + i * 5) % 10) / 10; alpha(1 - q, () => { c.strokeStyle = F(i ? '#fff' : GO); c.lineWidth = 5 - 3 * q; c.beginPath(); c.ellipse(x - 4 - q * 60, y, 9 + q * 9, 18 + q * 18, 0, 0, 7); c.stroke(); }); } });
+        for (let i = 0; i < 2; i++) { const q = ((t + i * 5) % 10) / 10, X = x - 16 - q * 58, H = 24 + q * 20, W = 9 * (1 - q); if (W > 1.5) for (const z of [1, -1]) sh([[X + 8, y + z * 6], [X - 8, y + z * H], [X - 8 - W, y + z * (H - 5)], [X + 8 - W, y + z * 6]], i ? '#fff' : GO, 1.6); } });
       if (e.hit > 0 && e.hit < 18) alpha(clamp((18 - e.hit) / 9, 0, 1), () => { const [x, y] = T, k = eo(e.hit / 6); for (let i = 0; i < 6; i++) { const g = (i - 2.5) * .27, r = (96 + (i % 2) * 44) * k; zig([x + 18, y + (i - 2.5) * 6], [x + 18 + Math.cos(g) * r, y + Math.sin(g) * r], (t >> 1) + i * 3, i % 2 ? GO : '#fff', i % 2 ? 6 : 4, 7, 12); } }); } },
-  koGuard: { fx(e) { const p = e.J && e.J.fist; if (p && e.t < 24) alpha(clamp((e.t - 3) / 4, 0, 1) * clamp((24 - e.t) / 4, 0, 1), () => { ell(p[0], p[1], 15 + Math.sin(e.t * .5) * 2, 15 + Math.sin(e.t * .5) * 2, e.t >= 7 ? GO : VI, 3); if (e.t >= 7) for (let i = 0; i < 4; i++) { const a = i * 1.57 + e.t * .08; line([[p[0] + Math.cos(a) * 19, p[1] + Math.sin(a) * 19], [p[0] + Math.cos(a) * 27, p[1] + Math.sin(a) * 27]], 3, '#fff'); } }); } },
-  koCannon: { bg(e) { circ(90, 88, 38, 76, 0, clamp((e.t - 2) / 10, 0, 1), e.t, 'body', 'bolt', late(e, 6)); if (e.t >= 13) alpha(late(e, 6), () => { const s = clamp((e.t - 13) / 9, 0, 1), HX = 96 + s * 34; if (e.t < 24) { const z = (e.t - 13) / 11; glow(.8, () => disc(HX + 78, 84, 8 + 22 * z, '#cc9c00')); disc(HX + 78, 84, 5 + 11 * z, '#fff'); } drake(u => [84 + u * (HX - 74), 90], 1, 1, { w: 34, t: e.t, open: clamp((e.t - 13) / 6, 0, 1), n: 9, hs: 1.55 * (.5 + .5 * s), cr: 2 }); }); },
+  koGuard: { fx: guard },
+  koCannon: { bg(e) { seal(90, 88, 38, 76, 0, e.t, clamp((e.t - 1) / 10, 0, 1), late(e, 6), 'body'); if (e.t >= 13) alpha(late(e, 6), () => { const s = clamp((e.t - 13) / 9, 0, 1), HX = 96 + s * 34; if (e.t < 24) { const z = (e.t - 13) / 11; glow(.8, () => disc(HX + 78, 84, 8 + 22 * z, '#cc9c00')); disc(HX + 78, 84, 5 + 11 * z, '#fff'); } drake(u => [84 + u * (HX - 74), 90], 1, 1, { w: 34, t: e.t, open: clamp((e.t - 13) / 6, 0, 1), n: 9, hs: 1.55 * (.5 + .5 * s), cr: 2 }); }); },
     fx(e) { if (e.t >= 24) { const L = mix(210, 338, eo((e.t - 23) / 5)), X0 = 202; alpha(late(e, 2), () => { glow(.6, () => poly([[X0, 88], [X0 + 34, 128], [L - 14, 126], [L + 12, 84], [L - 14, 44], [X0 + 34, 44]], '#c29500')); poly([[X0, 86], [X0 + 34, 108], [L - 8, 106], [L + 6, 84], [L - 8, 62], [X0 + 34, 62]], GO); poly([[X0 + 6, 85], [X0 + 38, 97], [L - 8, 95], [L, 84], [L - 8, 74], [X0 + 38, 74]], '#fff'); for (let i = 0; i < 4; i++) zig([X0 + 20, 86 + (i - 1.5) * 14], [L, 86 + (i - 1.5) * 28], (e.t >> 1) + i * 3, i % 2 ? '#fff' : VI, 3, 9, 13); }); } } },
-  koTail: { bg(e) { cir(e, 104, 214, 58, 18, 'over', 5); }, fx(e) { if (e.t > 8) alpha(late(e, 5), () => { const s = clamp((e.t - 8) / 5, 0, 1), k = ei((e.t - 13) / 7), q = mix(.3, -1.16, k), p = []; for (let i = 0; i <= 14; i++) { const u = i / 14 * s, an = q + (1 - k) * .5 * u; p.push([104 + Math.cos(an) * 205 * u, Math.max(12, 212 + Math.sin(an) * 215 * u + Math.sin(u * 3.14) * 34 * k)]); } spikeTail(p, 19); if (e.on) floorRing(188, 20 + e.q * 74, GO, 5); }); } },
-  koFar: { bg(e) { circ(300, 4, 66, 14, 0, O3(e, 8), e.t, 'low', 'bolt', late(e, 6)); if (e.t > 14 && e.t < 24) for (let i = 0; i < 3; i++) zig([260 + i * 40, 2], [270 + i * 30, 26], (e.t >> 1) + i, GO, 3, 4, 7); }, fx(e) { if (e.t >= 21) alpha(late(e, 6), () => drake(u => [300 + Math.sin(u * 4) * 8 * (1 - u), 16 + u * 110], F2(e, 21), 1, { w: 27, t: e.t, open: e.t < 29 ? 1 : .1, n: 14 })); } },
+  koTail: { bg: skyTail(false), fx: skyTail(true) },
+  koFar: { bg: farJaws(false), fx: farJaws(true) },
   // the roar: the dragon rears up behind his shoulder and shouts straight ahead; white cracks with dark edges = armor will not save them
-  koRoar: { bg(e) { const s0 = Math.max(1, e.m.su - 6), a = late(e, 5); circ(-34, 112, 32, 60, 0, clamp(e.t / 4, 0, 1), e.t, 'body', 'bolt', a); const s = clamp((e.t - s0 + 2) / 5, 0, 1); alpha(a, () => drake(u => { const z = 1 - u; return [z * z * -34 + 2 * z * u * -20 + u * u * 26, z * z * 112 + 2 * z * u * 206 + u * u * 172]; }, s, 1, { w: 24, t: e.t, open: e.t >= e.m.su - 1 ? 1 : .1, n: 14, hs: 1.3, cr: 3 })); },
-    fx(e) { const q = e.t - e.m.su; if (q < -1) return; const a = late(e, 0); alpha(a, () => { for (let i = 0; i < 4; i++) { const r = ((q * 5.5 + i * 25) % 100) + 14; if (r > (q + 2) * 16) continue; alpha(1 - r / 125, () => { c.strokeStyle = F(i % 2 ? '#fff' : GO); c.lineWidth = 7 - r * .035; c.beginPath(); c.ellipse(66, 112, r * .82, r * .72, -.5, -1.1, 1.0); c.stroke(); }); }
+  koRoar: { bg(e) { const s0 = Math.max(1, e.m.su - 6), a = late(e, 5); seal(-34, 112, 32, 60, 0, e.t, clamp(e.t / 4, 0, 1), a, 'body'); const s = clamp((e.t - s0 + 2) / 5, 0, 1); alpha(a, () => drake(u => { const z = 1 - u; return [z * z * -34 + 2 * z * u * -20 + u * u * 26, z * z * 112 + 2 * z * u * 206 + u * u * 172]; }, s, 1, { w: 24, t: e.t, open: e.t >= e.m.su - 1 ? 1 : .1, n: 14, hs: 1.3, cr: 3 })); },
+    fx(e) { const q = e.t - e.m.su; if (q < -1) return; const a = late(e, 0); alpha(a, () => { if (q >= 0) for (let i = 0; i < 3; i++) { const r = ((q * 5 + i * 21 + 42) % 63) + 24; wave(62, 106, r, 17 * (1 - r / 150), i === 1 ? GO : '#fff'); } if (q >= 0) cracks(78, 60 * eo((q + 1) / 4), 1, 12);
       if (q < 12) alpha(clamp((12 - q) / 5, 0, 1), () => { for (let i = 0; i < 4; i++) { const g = -.95 + i * .52, r = Math.min(1, (q + 2) / 4), P = [0, .35, .7, 1].map((u, j) => [78 + Math.cos(g) * 70 * u * r + (j % 2 ? 5 : -5) * Math.sin(g), 108 + Math.sin(g) * 58 * u * r + (j % 2 ? 6 : -6) * Math.cos(g)]); crackOn(P, 7 - i % 2 * 2); } }); }); } },
-  koLeap: { bg(e) { circ(-e.sx, 4, 58, 13, 0, O3(e), e.t, 'over', 'bolt', clamp((24 - e.t) / 8, 0, 1)); }, fx(e) { ride(e, 15); } },
+  koLeap: { bg(e) { seal(-e.sx, 4, 60, 14, 0, e.t, O3(e), clamp((24 - e.t) / 8, 0, 1), 'over'); if (e.t > 4) cracks(-e.sx, 56 * eo((e.t - 4) / 5), clamp((30 - e.t) / 10, 0, 1), 8); }, fx(e) { ride(e, 15); } },
   koDive: { bg(e) { circ(-34, e.y + 128, 54, 18, -.5, O3(e), e.t, 'over', 'bolt', clamp((22 - e.t) / 7, 0, 1)); }, fx(e) { ride(e, 6); } },
   koHeel: { fx(e) { spk(e, e.J && e.J.foot); if (e.t > 11 && e.t < 18) for (let i = 0; i < 3; i++) line([[-30 - i * 16, e.y + 70 + i * 12], [-58 - i * 16, e.y + 100 + i * 12]], 2.6, i % 2 ? GO : '#fff3c0'); if (e.t > 16 && e.t < 32) alpha((32 - e.t) / 16, () => floorRing(46, 14 + (e.t - 16) * 6, GO, 5)); } },
   koaI: { bg(e) { cir(e, 62, e.y + 74, 24, 50, 'over', 3, -.7); }, fx(e) { if (e.t > 8) alpha(late(e, 2), () => drake(u => [60 + u * 58, e.y + 76 - u * 48], F2(e, 8, 4), 1, { w: 17, t: e.t, open: e.t < 16 ? 1 : .3, n: 10, cr: 2 })); } },
@@ -193,7 +293,7 @@ function draw(J, C0, o) {
   J.ha = clamp(Math.atan2(J.hdir[0], J.hdir[1]) / RAD, -26, 24) * RAD;
   const live = !!f && !flat, form = live && (f.kAwake > 0 || (id === 'pw' && f.mf > 34)), run = f ? clamp(Math.abs(f.vx || 0), 0, 6) : 0;
   if (live) { const p = f.pose; J.a1l = p.a1l; J.a2l = p.a2l; const s = f.ch.scale || 1, W = q => [q[0] * s, (q[1] + (f.hipUp || 0)) * s + f.y], n = [J.td[1], -J.td[0]], u = J.td, H = (q, k) => W([q[0] + n[0] * k - u[0] * 4, q[1] + n[1] * k - u[1] * 4]);
-    f.koJ = { fist: H(J.h1, 10), fist2: H(J.h2, -11), elbow: W([J.e1[0] + 10, J.e1[1]]), foot: W([J.f1[0] + 14, J.f1[1]]), knee: W([J.k1[0] + 6, J.k1[1]]), shoulder: W([J.sh[0] + 14, J.sh[1]]) }; }
+    f.koJ = { fist: H(J.h1, 10), fist2: H(J.h2, -11), elbow: W([J.e1[0] + 10, J.e1[1]]), foot: W([J.f1[0] + 14, J.f1[1]]), knee: W([J.k1[0] + 6, J.k1[1]]), shoulder: W([J.sh[0] + 14, J.sh[1]]), el: H(J.e1, 10), el2: H(J.e2, -11) }; }
   else { J.a1l = Math.atan2(J.h1[0] - J.e1[0], -(J.h1[1] - J.e1[1])) / RAD; J.a2l = Math.atan2(J.h2[0] - J.e2[0], -(J.h2[1] - J.e2[1])) / RAD; }
   const sw = Math.sin(t * .09) * 3 + run * 2.4 * (f && (f.vx || 0) * f.facing < 0 ? -1 : 1), hu = f ? f.hipUp || 72 : 72;
   let wing = 0, wdir = 0; if (live) [wing, wdir] = wingK(f, id); if (wing > .05) { const s = J.sh, b = [s[0] - J.td[0] * 4 - 2, s[1] - J.td[1] * 4]; wingOf(b, wing, wdir, t, true); wingOf(b, wing, wdir, t, false); }

@@ -39,7 +39,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Grab<small>Cannot be guarded. Rushes in like → → + U, then seizes and throws: 120 damage, −40 guard meter, knockdown. A high: ducking or jumping avoids it. No armor: any hit on the grabber during the rush or the reach stops it. Press both punches together; it takes over a punch that has just started.</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2: Staff Storm (2 bars)<small>8 hits. 7F · −20 guarded · knockdown (a wall splat near a wall). Invincible through startup and active frames. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
           <tr class="super"><td>Lv2: Cloud Meteor Dive (air) (2 bars)<small>7 hits. 7F · −18 guarded · knockdown. Invincible through startup and active frames. Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
-          <tr class="super"><td>Lv3: Cloud Dragon Barrage (3 bars)<small>15 hits: six dragon thrusts, five cloud whirls, then the Rising Dragon that launches. 10F · −40 guarded · launches. Invincible through startup and active frames. Also in the air (12 hits, falling to the ground). Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3: Cloud Dragon Barrage (3 bars)<small>15 hits: six cloud thrusts, five cloud whirls, then the Rising Dragon that launches. 10F · −40 guarded · launches. Invincible through startup and active frames. Also in the air (12 hits, falling to the ground). Active frames +30F, more hits (1.7.16).</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
         </tbody>
       </table></div>
       <h3>Strings</h3>
@@ -99,7 +99,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>つかみ技<small>ガード不能。→ → + U のように踏み込んで掴み、投げる：ダメージ120、ガードゲージ−40・ダウン。上段：しゃがみやジャンプで避けられる。アーマーなし：突進中や掴む前に攻撃を当てれば止められる。パンチ2つを同時押し（出たばかりのパンチは掴みに切り替わる）。</small></td><td class="cmd">U + I</td></tr>
           <tr class="super"><td>Lv2：棍嵐（2ゲージ）<small>8ヒット。7F・ガード−20・ヒット：ダウン（壁際なら壁張り付き）。 発生から持続まで無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
           <tr class="super"><td>Lv2：雲流星落とし（空中）（2ゲージ）<small>7ヒット。7F・ガード−18・ヒット：ダウン。 発生から持続まで無敵。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">空中で ← ← + パンチ + キック</td></tr>
-          <tr class="super"><td>Lv3：雲龍乱舞（3ゲージ）<small>15ヒット：龍突き6発 → 雲回し5発 → 打ち上げの昇り龍。10F・ガード−40・ヒット：打ち上げ。 発生から持続まで無敵。 空中でも出せる（12ヒット、地面へ落ちながら）。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3：雲龍乱舞（3ゲージ）<small>15ヒット：雲突き6発 → 雲回し5発 → 打ち上げの昇り龍。10F・ガード−40・ヒット：打ち上げ。 発生から持続まで無敵。 空中でも出せる（12ヒット、地面へ落ちながら）。 持続フレーム+30F、ヒット数も増加。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <h3>連続技</h3>
