@@ -4,9 +4,8 @@
    How the guitar follows a pose (hands() in js/kanade-draw.js): it hangs at the waist at the angle `ga`; hand 1 of a pose says 'on the neck' and the FAR arm is drawn fretting there; hand 2 is the pick hand, drawn with the NEAR arm. With hold = 1 he has it by the neck (hand 1 = end of the neck, body of the guitar 62 px on in direction gh).
    P(hip height, lean, head, foot1, foot2, pick, ga, x): pick = 0 on the strings, or [angle, reach] from the shoulder (0 = down, 90 = to the front, 180 = up, -45 = swung past his hip). N(... hand on the neck, gh, x) = the guitar held by its neck. */
 (() => { const { clamp, mix, ss, RAD } = LK, KEY = 'kanade', PROPS = ['ga', 'gh', 'hold', 'shut'], kit = MO.make(KEY, { props: PROPS, lead: { a2u: 0, a1u: 0 } }), { place } = kit, Z = kit.Z;
-/* he has no LOOK entry: one hook into the pose is taken here. js/looks/move/steps.js (loaded later) gets the same one: its own easing would stand still with the clock while the banner is up */
-const bare = MO.make(KEY), L = bare.add({}); { const b = L.pose; L.pose = function (e, p) { bare.mem(e.f).fr = -99; return b.apply(this, arguments); }; }
-{ const mk = MO.make; MO.make = function (key) { const k = mk.apply(this, arguments), add = k.add; if (key === KEY) k.add = M => (Object.keys(M).length ? add(M) : L); return k; }; }
+/* he has no LOOK entry: the pose hook of the kit, without a second easing layer */
+const L = MO.host(KEY);
 const S = STAGE_ACT(KEY, { ...kit, add: () => L }, { v2: 1, mixProps: PROPS });
 const sn = a => Math.sin(a * RAD), cs = a => Math.cos(a * RAD), dir = (o, a, r) => [o[0] + sn(a) * r, o[1] - cs(a) * r];
 const P = (H, t, hd, f1, f2, s, ga, x) => { const g = [sn(t) * 20 + 10, H + cs(t) * 20 - 2], c = (x && x.c) || 0, sh = [sn(t) * 20 + sn(t + c) * 28, H + cs(t) * 20 + cs(t + c) * 28], r = ga > 40 ? 30 : 25;
@@ -20,6 +19,8 @@ const mill = (q, t, t0, t1, n) => { if (t <= t0 || t >= t1) return; const u = li
 const hop = (q, e, L) => { if (e.y > 4) return; for (const [a, b, h] of L) if (e.t > a && e.t < b) { const u = lin(e.t, a, b); q.hu += 4 * h * u * (1 - u) / Z; } };
 /* once he is low his boots are on the boards */
 const low = (q, e) => { if (e.y > 4) { const w = ss((44 - e.y) / 30); if (w > 0) q.hu = mix(q.hu, hipFor(q) - e.y / Z, w); } };
+/* a jump attack that is about to touch down: the boots look for the boards while the note still rings */
+const reach = (q, e) => { if (e.y > 62 || e.y <= 4 || e.vy > 0) return; const w = ss((62 - e.y) / 44); q.hu = mix(q.hu, 62 / Z, w); place(q, 'f1', 20, 5, w); place(q, 'f2', -18, 5, w); };
 const shake = (q, e, a, b, k) => { if (e.t > a && e.t < b) q.ga += k * Math.sin(e.t * 1.5) * Math.min(1, (b - e.t) / 4, (e.t - a) / 4); };
 
 S.sup({
@@ -38,7 +39,7 @@ knLv2: { at, tail: 42,
     { w: P(59, -20, 18, [50], [-36], [78, 47], 62), s: P(48, -27, 23, [52], [-44], 0, 68), f: P(48, -28, 24, [52], [-44], [-30, 46], 70) },
     { w: P(46, 12, -2, [44], [-40], [150, 48], 20), s: P(50, -37, 28, [54], [-34], 0, 82, SHUT), f: P(51, -40, 30, [54], [-34], [-78, 48], 84, SHUT) }],
   last: { w: P(60, -20, 18, [36], [-34], 0, 40), s: P(47, 24, -10, [56], [-48], 0, -10), f: P(46, 28, -12, [56], [-48], [-58, 48], -14) },
-  fin: [[.16, P(46, 27, -11, [56], [-48], [-58, 48], -13)], [.38, P(62, -8, 10, [38], [-32], [-10, 46], 46)], [.56, P(68, -16, 16, [28], [-24], [100, 48], 78)], [.66, P(68, -17, 17, [28], [-24], [112, 49], 80)], [.86, P(68, -16, 16, [28], [-24], [110, 49], 78)], [1, P(71, -4, 6, [20], [-16], [30, 46], 30)]] },
+  fin: [[.16, P(46, 27, -11, [56], [-48], [-58, 48], -13)], [.38, P(62, -8, 10, [38], [-32], [-10, 46], 46)], [.52, P(68, -16, 16, [28], [-24], [40, 47], 78)], [.68, P(66, -4, 7, [34], [-24], [101, 49], 4)], [.86, P(66, -5, 8, [34], [-24], [103, 49], 3)], [1, P(71, -4, 6, [20], [-16], [30, 46], 30)]] },
 
 /* ---- FULL BAND: he gives each of them the cue (a look, a nod, an open arm to the back), then plays WITH them: stamping with the drums, prowling with the bass, on his toes with the piano, on one knee for the voice; all of them, and one leap into the last chord ---- */
 knLv3: { at: e => { const H = at(e), z = H[H.length - 1]; return H.slice(0, -1).concat([z - 22, z - 7, z]); }, tail: 44,
@@ -52,14 +53,14 @@ knLv3: { at: e => { const H = at(e), z = H[H.length - 1]; return H.slice(0, -1).
     { w: P(62, -14, 6, [30], [-30], [-80, 48], 6), s: P(43, 21, -8, [54], [-36], 0, -26), f: P(42, 23, -9, [54], [-36], [40, 47], -28) },
     { w: P(50, 8, 0, [48], [-46], [66, 47], -14), s: P(45, -12, 12, [40], [-54], 0, -8), f: P(45, -13, 13, [40], [-54], [40, 47], -8) },
     { w: P(52, 4, 2, [48], [-46], [70, 47], -10), s: P(41, 32, -14, [56], [-34], 0, -38), f: P(41, 34, -15, [56], [-34], PAST, -40) },
-    { w: P(70, -10, 14, [16], [-16], [176, 49], 34), s: P(74, -7, 8, [14, 2], [-10, 2], 0, 54), f: P(74, -9, 10, [14, 2], [-10, 2], [74, 47], 56) },
+    { w: P(70, -10, 14, [16], [-16], [176, 49], 34), s: P(74, -7, 8, [14, 2], [-10, 8], 0, 54), f: P(74, -9, 10, [14, 2], [-10, 8], [74, 47], 56) },
     { w: P(70, -4, 8, [14, 8], [-12], [96, 47], 44), s: P(71, -13, 14, [28, 40], [-4], 0, 44), f: P(71, -14, 15, [28, 42], [-4], [74, 47], 44) },
     { w: P(66, 2, 4, [18, 14], [-18, 10], [120, 48], 26), s: P(66, -27, 24, [58, 40], [-14], 0, 30), f: P(66, -29, 25, [59, 42], [-14], PAST, 32) },
-    { w: P(58, -12, 10, [40], [-32], [-88, 49], 40), s: P(37, -21, 20, [34], [-28, 2], 0, 70, SHUT), f: P(36, -25, 23, [34], [-28, 2], [78, 49], 74, SHUT) },
+    { w: P(58, -12, 10, [40], [-32], [-88, 49], 40), s: P(37, -21, 20, [34], [-28, 8], 0, 70, SHUT), f: P(36, -25, 23, [34], [-28, 8], [78, 49], 74, SHUT) },
     { s: P(68, -13, 12, [26], [-24], [-92, 49], 46), e: ss, f: P(48, 12, 2, [30], [-30], 0, 16) },
     { s: P(60, -12, 12, [44, 24], [-46, 22], 0, 40), e: ss }],
-  last: { s: P(45, 22, -6, [58], [-52], 0, -8), f: P(43, 27, -8, [58], [-52], [-62, 48], -14) },
-  fin: [[.16, P(43, 26, -7, [58], [-52], [-62, 48], -13)], [.4, P(33, -14, 14, [2, 2], [-16, 2], [120, 48], 56)], [.54, P(31, -28, 24, [-2, 2], [-20, 2], [168, 49], 78)], [.76, P(31, -30, 25, [-2, 2], [-20, 2], [172, 49], 80)], [.89, P(48, -2, 6, [28], [-26, 2], [70, 46], 40)], [1, P(69, -5, 7, [22], [-18], [34, 46], 28)]] },
+  last: { s: P(50, -7, 9, [54], [-52], 0, -4), f: P(48, -13, 13, [55], [-53], [-66, 48], 6) },
+  fin: [[.16, P(48, -12, 12, [55], [-53], [-66, 48], 6)], [.4, P(33, -14, 14, [2, 8], [-16, 8], [120, 48], 56)], [.54, P(31, -28, 24, [-2, 8], [-20, 8], [168, 49], 78)], [.76, P(31, -30, 25, [-2, 8], [-20, 8], [172, 49], 80)], [.89, P(48, -2, 6, [28], [-26, 8], [70, 46], 40)], [1, P(69, -5, 7, [22], [-18], [34, 46], 28)]] },
 
 /* ---- SKY SOLO: played while falling: hung backwards in the air, a kick, then running on nothing up the scale; he folds over the last note. On the boards he takes the guitar off and leans on it ---- */
 knLv2Air: { at, tail: 44,
@@ -74,7 +75,7 @@ knLv2Air: { at, tail: 44,
     { w: P(60, -12, 13, [16, 20], [10, 20], [78, 47], 48), s: P(59, -19, 18, [30, 38], [-14, 6], 0, 64), f: P(59, -21, 19, [30, 38], [-16, 6], [-30, 46], 66) },
     { w: P(58, 8, 2, [18, 34], [4, 32], [130, 48], 26), s: P(64, -34, 28, [40, 12], [-44, 14], 0, 80, SHUT), f: P(64, -37, 30, [42, 12], [-46, 14], [-84, 48], 82, SHUT) }],
   last: { w: P(58, -16, 16, [18, 34], [-10, 34], 0, 44), s: P(58, 32, -14, [22, 34], [-52, 34], 0, -22), f: P(57, 37, -17, [22, 36], [-55, 38], [-60, 48], -28) },
-  fin: [[.16, P(60, 14, -4, [22, 14], [-32, 14], [-40, 47], -4)], [.36, P(38, 20, -4, [28], [-26, 2], [10, 46], -30)], [.54, P(64, -5, 8, [22], [-20], [150, 36], 72)], [.595, P(68, -7, 9, [20], [-20], [150, 40], 78)], [.605, N(68, -7, 9, [20], [-20], [28, 148], -102)], [.74, N(70, 6, 2, [18], [-16, 0], [38, 92], -88, {})], [.93, N(70, 7, 1, [18], [-16, 0], [38, 92], -88, {})], [1, N(71, 0, 5, [18], [-16], [40, 106], -110)]] },
+  fin: [[.16, P(60, 14, -4, [22, 14], [-32, 14], [-40, 47], -4)], [.36, P(38, 20, -4, [28], [-26, 8], [10, 46], -30)], [.54, P(64, -5, 8, [22], [-20], [150, 36], 72)], [.595, P(68, -7, 9, [20], [-20], [150, 40], 78)], [.605, N(68, -7, 9, [20], [-20], [28, 148], -102)], [.74, N(70, 6, 2, [18], [-16, 0], [38, 92], -88)], [.84, N(70, 7, 1, [18], [-16, 0], [38, 92], -88)], [.93, N(68, -7, 9, [20], [-20], [28, 148], -102)], [.94, P(68, -7, 9, [20], [-20], [150, 40], 78)], [1, P(70, -4, 6, [20], [-18], [80, 46], 48)]] },
 
 /* ---- ROOFTOP CONCERT: scissor jumps with the drums, one boot on a monitor that is not there for the bass, knees back for the piano, an open arm for the voice; one tight tuck and the biggest jump of the night ---- */
 knLv3Air: { at, tail: 44,
@@ -91,47 +92,48 @@ knLv3Air: { at, tail: 44,
     { w: P(58, -14, 15, [-6, 18], [-26, 22], [110, 48], 50), s: P(56, -38, 30, [-18, 14], [-38, 22], 0, 80, SHUT), f: P(56, -40, 31, [-19, 14], [-40, 23], [-60, 47], 82, SHUT) },
     { w: P(60, -16, 14, [10, 12], [-14, 12], [-90, 49], 44), s: P(63, -6, 8, [22, 2], [6, -6], 0, 34, SHUT), f: P(63, -9, 11, [24, 2], [6, -7], [98, 49], 38, SHUT) }],
   last: { w: P(56, 14, 0, [14, 40], [2, 38], 0, 24), s: P(64, 17, -6, [60, 26], [-60, 30], 0, -14), f: P(64, 21, -8, [61, 28], [-61, 33], [-62, 48], -18) },
-  fin: [[.2, P(62, 12, -3, [28, 12], [-34, 14], [-40, 47], 0)], [.36, P(36, 24, -4, [34], [-28, 2], [-14, 46], -32)], [.5, P(37, 16, 4, [34], [-28, 2], [30, 44], -4)], [.66, P(38, -14, 16, [34], [-28, 2], [118, 49], 66)], [.84, P(38, -16, 17, [34], [-28, 2], [122, 49], 70)], [1, P(68, -5, 7, [22], [-18], [36, 46], 28)]] } });
+  fin: [[.2, P(62, 12, -3, [28, 12], [-34, 14], [-40, 47], 0)], [.36, P(36, 24, -4, [34], [-28, 8], [-14, 46], -32)], [.5, P(37, 16, 4, [34], [-28, 8], [30, 44], -4)], [.66, P(38, -8, 11, [34], [-28, 8], [166, 49], 2)], [.84, P(38, -10, 12, [34], [-28, 8], [171, 49], 0)], [1, P(68, -5, 7, [22], [-18], [36, 46], 28)]] } });
 
 /* ---- nine buttons, seven stage jumps ---- */
 S.air({
-/* knees to the chest, then one leg stays high and the other is kicked away behind the pick stroke */
-'Air Pick': { at, pre: [[.4, P(58, -8, 10, [24, 36], [6, 32], [130, 48], 34)], [.72, P(58, -13, 14, [22, 40], [4, 36], [172, 49], 40)]],
-  hits: [{ s: P(60, 20, -8, [26, 36], [-54, 26], 0, 8), f: P(60, 24, -10, [25, 36], [-57, 30], PAST, 4) }], fin: [[.8, P(68, 6, 0, [16, 6], [-18, 4], [20, 46], 14)]] },
+/* knees to the chest, then both heels fly up behind him with the pick stroke */
+'Air Pick': { at, mod: reach, pre: [[.4, P(58, -8, 10, [24, 36], [6, 32], [130, 48], 34)], [.72, P(58, -13, 14, [22, 40], [4, 36], [172, 49], 40)]],
+  hits: [{ s: P(58, -10, 10, [-30, 38], [-42, 34], 0, -10), f: P(58, -14, 13, [-31, 44], [-43, 40], PAST, -14) }], fin: [[.8, P(68, 6, 0, [16, 6], [-18, 4], [20, 46], 14)]] },
 /* the scissor split: chest thrown back, both boots level, the chord goes down in front of him */
-'Air Chord': { at, pre: [[.4, P(58, 8, 0, [12, 30], [-10, 28], [60, 47], 10)], [.72, P(60, -16, 14, [30, 34], [-30, 30], UP, 16)]],
-  hits: [{ s: P(62, -16, 13, [62, 42], [-58, 38], 0, -20), f: P(62, -19, 15, [63, 45], [-59, 41], PAST, -26) }], fin: [[.8, P(68, 0, 4, [20, 6], [-20, 4], [20, 46], 10)]] },
+'Air Chord': { at, mod: reach, pre: [[.4, P(58, 8, 0, [12, 30], [-10, 28], [60, 47], 10)], [.72, P(60, -16, 14, [30, 34], [-30, 30], UP, 16)]],
+  hits: [{ s: P(62, -16, 13, [64, 36], [-60, 40], 0, 30), f: P(62, -20, 16, [65, 39], [-60, 43], PAST, 34) }], fin: [[.8, P(68, 0, 4, [20, 6], [-20, 4], [20, 46], 10)]] },
 /* both boots together, straight down on the pedal */
-'Low Octave': { at, pre: [[.42, P(56, 12, 0, [22, 40], [12, 38], [70, 47], 20)], [.74, P(55, 16, -2, [22, 46], [12, 44], [84, 47], 30)]],
-  hits: [{ s: P(74, -4, 14, [8, 2], [-1, 0], 0, -36), f: P(75, -6, 17, [8, 0], [-1, 0], [-38, 47], -40) }], fin: [[.8, P(70, 2, 5, [14, 4], [-12, 2], [10, 46], 0)]] },
+'Low Octave': { at, mod: reach, pre: [[.42, P(56, 12, 0, [22, 40], [12, 38], [70, 47], 20)], [.74, P(55, 16, -2, [22, 46], [12, 44], [84, 47], 30)]],
+  hits: [{ s: P(74, -4, 14, [8, 2], [-1, 0], 0, -36), f: P(75, -6, 17, [8, 0], [-1, 0], [-38, 47], -40) }], fin: [[.8, P(70, 2, 5, [14, 4], [-12, 8], [10, 46], 0)]] },
 /* the guitar by its neck, bent back like a bow, then folded over it */
-'Axe Fall': { at, pre: [[.3, P(60, -8, 10, [0, 16], [-20, 20], [60, 47], 40)], [.34, N(60, -10, 12, [-2, 18], [-22, 22], [30, 140], 150)], [.62, N(60, -28, 24, [-22, 22], [-40, 32], [-6, 158], 134)], [.78, N(60, -34, 27, [-26, 24], [-45, 36], [-14, 154], 128)]],
+'Axe Fall': { at, mod: reach, pre: [[.3, P(60, -8, 10, [0, 16], [-20, 20], [160, 48], 40)], [.34, N(60, -10, 12, [-2, 18], [-22, 22], [30, 140], 150)], [.62, N(60, -28, 24, [-22, 22], [-40, 32], [-6, 158], 134)], [.78, N(60, -34, 27, [-26, 24], [-45, 36], [-14, 154], 128)]],
   hits: [{ s: N(56, 48, -26, [40, 34], [22, 24], [70, 62], -44), f: N(56, 53, -29, [40, 38], [20, 28], [66, 56], -50), lk: 'h1 h2', ln: 12 }], fin: [[.7, N(64, 14, -4, [20, 6], [-14, 4], [44, 90], -30)]] },
 /* seated in the air like a conductor: the arm that was up falls, and the keys fall with it */
 'Key Rain': { at, tail: 0, mod(q, e) { low(q, e); }, pre: [[.36, P(56, -6, 9, [30, 24], [22, 12], [110, 48], 40)], [.8, P(57, -15, 15, [34, 28], [24, 14], [176, 49], 58)]],
-  hits: [{ s: P(56, 10, -2, [32, 18], [14, 8], [66, 49], 26), f: P(56, 14, -4, [30, 16], [10, 8], [48, 49], 20) }], fin: [[.3, P(58, 8, 0, [26, 12], [0, 8], 0, 18)], [.8, P(68, 0, 4, [18, 2], [-18, 2], 0, 22)]] },
+  hits: [{ s: P(56, 10, -2, [32, 18], [14, 8], [66, 49], 26), f: P(56, 14, -4, [30, 16], [10, 8], [48, 49], 20) }], fin: [[.3, P(58, 8, 0, [26, 12], [0, 8], 0, 18)], [.8, P(68, 0, 4, [18, 2], [-18, 8], 0, 22)]] },
 /* over the kit in a ball, one boot on the drum, then everything opens */
-'Tom Tumble': { at, roll: 1, mod(q, e) { low(q, e); }, pre: [[.3, P(50, 34, 0, [16, 34], [6, 32], 0, 30)], [.8, P(50, 30, 0, [16, 34], [6, 32], [120, 47], 24)]],
+'Tom Tumble': { at, roll: 1, mod(q, e) { low(q, e); }, pre: [[.3, P(50, 34, 0, [16, 34], [6, 32], [120, 47], 30)], [.8, P(50, 30, 0, [16, 34], [6, 32], [120, 47], 24)]],
   hits: [{ s: P(60, 24, -8, [44, 14], [-26, 22], 0, -10), f: P(59, 26, -9, [44, 14], [-28, 24], PAST, -14) }],
-  last: { w: P(56, 14, 0, [26, 20], [-8, 22], [60, 47], 14), s: P(66, -20, 18, [38, 8], [-40, 10], [160, 49], 52), f: P(66, -23, 20, [40, 8], [-42, 10], [172, 49], 56) }, fin: [[.7, P(68, -4, 6, [18, 2], [-18, 2], [60, 46], 30)]] },
+  last: { w: P(56, 14, 0, [26, 20], [-8, 22], [60, 47], 14), s: P(66, -20, 18, [38, 8], [-40, 10], [160, 49], 52), f: P(66, -23, 20, [40, 8], [-42, 10], [172, 49], 56) }, fin: [[.7, P(68, -4, 6, [18, 2], [-18, 8], [60, 46], 30)]] },
 /* arms wide to the crowd, he lets himself go; the knees come up and hit the boards first */
-'Stage Drop': { at, mod(q, e) { low(q, e); }, pre: [[.34, P(66, -16, 18, [12, 4], [-14, 6], [-88, 49], 30)], [.6, P(64, -22, 22, [8, 8], [-22, 14], [-108, 49], 40)], [.84, P(52, 6, 6, [6, 30], [-10, 32], [100, 48], 34)]],
-  hits: [{ s: P(33, 10, 2, [-4, 2], [-22, 2], 0, -8), f: P(31, -16, 18, [-2, 2], [-20, 2], PAST, 34) }], fin: [[.3, P(31, -20, 20, [-2, 2], [-20, 2], PAST, 44)], [.65, P(46, 4, 4, [28], [-24, 2], [20, 46], 26)], [1, P(70, -2, 4, [20], [-18], 0, 22)]] } });
-S.jump({ up: P(66, -8, 10, [16, 18], [-20, -4], [164, 48], 46), top: P(60, -12, 13, [44, 36], [-44, 32], [150, 48], 54), fall: P(68, 6, 2, [18, 6], [-16, 2], [62, 46], 14), land: P(40, 18, -4, [30], [-28, 2], [8, 46], -4) });
+'Stage Drop': { at, mod(q, e) { low(q, e); }, pre: [[.32, P(66, -16, 18, [12, 4], [-14, 6], [-52, 49], 30)], [.5, P(64, -22, 22, [8, 8], [-22, 14], [-88, 49], 40)], [.88, P(52, 6, 6, [6, 30], [-10, 32], [10, 46], 34)]],
+  hits: [{ s: P(33, 10, 2, [-4, 8], [-22, 8], 0, -8), f: P(31, -16, 18, [-2, 8], [-20, 8], PAST, 34) }], fin: [[.3, P(31, -20, 20, [-2, 8], [-20, 8], PAST, 44)], [.65, P(46, 4, 4, [28], [-24, 8], [20, 46], 26)], [1, P(70, -2, 4, [20], [-18], 0, 22)]] } });
+S.jump({ up: P(66, -8, 10, [16, 18], [-20, -4], [128, 47], 46), top: P(60, -12, 13, [44, 36], [-44, 32], [150, 48], 54), fall: P(68, 6, 2, [18, 6], [-16, 8], [62, 46], 14), land: P(40, 18, -4, [30], [-28, 8], [-26, 47], -4) });
 
 /* ---- the guitar of the picture: angle and hold go to the drawing for this one figure and are taken back at once ---- */
-const G = new WeakMap(), AIR = /^(Air Pick|Air Chord|Low Octave|Axe Fall)$/;
+const G = new WeakMap(), AIR = /^(Air Pick|Air Chord|Low Octave|Axe Fall|Key Rain|Tom Tumble( \d)?|Stage Drop)$/;
 { const b = L.pose; L.pose = function (e, p) { const f = e.f, k = kit.mem(f), fr = game.frame; let g = G.get(f); if (!g) G.set(f, g = { air: -99, ga: 22 }); const g0 = f.knGa == null ? 22 : f.knGa;
   if (e.y > 4) g.air = fr; const r = b.call(this, e, { ...p, ga: g0, gh: g0 - 180, hold: 0, shut: 0 }) || p, mine = k.own === fr, d = fr - g.air; g.on = false;
   if (mine && f.state === 'jump') { const v = e.vy, want = v > 4 ? mix(54, 44, clamp((v - 4) / 8, 0, 1)) : mix(12, 54, ss((v + 7) / 9)); if (g.fr !== fr) g.ga = g0 + clamp((want - g0) * .3, -9, 9); r.ga = g.ga; r.gh = r.ga - 180; g.on = true; g.hold = 0; g.shut = 0; }
   else if (mine) { g.on = true; g.ga = r.ga; g.gh = r.gh; g.hold = r.hold; g.shut = r.shut; }
-  else if (!e.mv && d > 0 && d < 24 && (f.state === 'stand' || f.state === 'recover' || f.state === 'land')) { /* (the guitar still swings on its strap when his knees have taken the landing) */ if (g.fr !== fr) g.ga = g0 + clamp(22 - 34 * Math.exp(-d / 8) * Math.sin(d * .42) - g0, -9, 9); g.on = true; g.hold = 0; g.shut = 0; }
+  else if (!e.mv && d > 0 && d < 24 && (f.state === 'stand' || f.state === 'recover' || f.state === 'land')) { /* (the guitar still swings on its strap when his knees have taken the landing) */ if (g.fr !== fr) { const s0 = g.hold > .5 ? -32 : g0; /* (swung by its neck: it comes back to the strap neck low in front, not past his face) */ g.ga = s0 + clamp(22 - 34 * Math.exp(-d / 8) * Math.sin(d * .42) - s0, -9, 9); } g.on = true; g.hold = 0; g.shut = 0; }
+  if (!mine) { k.last = { ...r, hu: r.hu == null ? (e.y > 0 ? f.hipUp : hipFor(r)) : r.hu }; k.fr = fr; } // (the next blow or jump grows out of what is on the screen)
   g.fr = fr; g.at = fr; return r; }; }
 KNX.knShow = { ga: 22 };
-{ const b = DRAWERS.kanade, KEYS = [['0', 'knShow']]; KEYS[0][0] = 0; DRAWERS.kanade = function () { const f = NF.cur && NF.cur.key === KEY ? NF.cur : null, g = f && G.get(f); if (!g || !g.on || g.at !== game.frame) return b.apply(this, arguments);
+{ const b = DRAWERS.kanade, KEYS = [[0, 'knShow']]; DRAWERS.kanade = function () { const f = NF.cur && NF.cur.key === KEY ? NF.cur : null, g = f && G.get(f); if (!g || !g.on || g.at !== game.frame) return b.apply(this, arguments);
   const X = KNX.knShow, m = f.state === 'attack' && f.move; X.ga = g.ga; X.gh = g.hold > .5 ? g.gh : null; X.shut = g.shut > .5; f.knGa = g.ga;
   if (m) { const k = m.knKeys; m.knKeys = KEYS; try { return b.apply(this, arguments); } finally { m.knKeys = k; } }
   const old = new Map(), names = [undefined, 'knJump', 'knLand']; for (const n of names) { old.set(n, KNX[n]); KNX[n] = X; } try { return b.apply(this, arguments); } finally { for (const n of names) if (old.get(n) === undefined) delete KNX[n]; else KNX[n] = old.get(n); } }; }
-/* the pale streak behind the old arm of his jump attacks has no arm to follow (his ground chords have none either) */
+/* the pale streak behind the old arm of his air attacks has no arm to follow (his ground chords have none either) */
 { const b = drawSmear; drawSmear = function (f, mv) { if (f && f.key === KEY && mv && AIR.test(mv.label || '')) { f.smear = null; return; } return b.apply(this, arguments); }; }
 })();
