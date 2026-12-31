@@ -1,12 +1,12 @@
 'use strict';
 /* ================= A Lv3 super lives or dies by its first blow (1.8.8; owner: 'only succeeds if the first attack hits, or else everything will be cancelled and have great minus') =================
    hit      time stands still for L3_STOP frames, the stage tears open into the fighter's own world (js/looks/spec/drama.js) and the rest of the super runs as before
-   guarded  the rest is cancelled: the user is stuck L3_BLOCK frames longer than the guarder (only the first blow's chip damage)
+   guarded  the rest is cancelled: the user is stuck L3_BLOCK + 1 frames longer than the guarder (-46 in the readout) (only the first blow's chip damage)
    missed   (nobody touched by the last frame on which its first blow can land) the rest is cancelled: L3_MISS frames wide open
    A soaked first blow (armour) counts as a hit; a counter stance ends the super as before. On somebody already in a combo the first blow gets L3_LATE frames more to meet the falling body.
    Fighters without a Lv3 row in L3_END use the end of their first blow. */
 let L3_ON = true;
-const L3_STOP = 22, L3_BLOCK = 46, L3_MISS = 72, L3_LATE = 40, L3_LAND = 12, L3_GSTUN = 18;
+const L3_STOP = 22, L3_BLOCK = 45, L3_MISS = 72, L3_LATE = 40, L3_LAND = 12, L3_GSTUN = 18;
 const L3_ID = /Lv3(Air)?$/, L3_ALSO = ['thousandFists', 'alSanctuary', 'kpGreatFlood', 'jeNoon', 'taExpress', 'alOpusMax', 'afCannon'];
 const L3_END = { thousandFists: 30, jeNoon: 33, taExpress: 42, koLv3Air: 30, alOpusMax: 64, afCannon: 44 }; // the last frame (move clock) on which the first blow can land, measured at every distance
 const l3Is = m => !!(m && m.super && !m.lv1 && (L3_ID.test(m.id) || L3_ALSO.includes(m.id)));
@@ -16,7 +16,7 @@ function l3Fail(f, o, kind) { const m0 = f.move, rec = kind === 'block' ? L3_GST
   for (const p of projs) if (p.owner === f && (p.type === 'beam' || p.superHit || p.h && p.h.superHit)) p.dead = true;
   const m = f.move = { id: 'l3fail', l3id: m0.id, l3: kind, label: 'Broken Super', name: '', startup: 0, active: 0, recovery: rec, hitbox: null, dmg: 0, manualY: true, noSmear: true, wind: 'idle', pose: 'idle', poseFn: l3Pose };
   m.onFrame = (f2, o2, mf) => { f2.hidden = false; f2.vx = mf < 10 && kind !== 'block' ? f2.facing * 2.4 * (1 - mf / 10) : 0; if (f2.y > 0) { f2.vy = Math.max(-16, Math.min(0, f2.vy) - 1.1); f2.y = Math.max(0, f2.y + f2.vy); if (f2.y <= 0) { f2.vy = 0; m.recovery = Math.max(m.recovery, mf + L3_LAND + 20); dustAt(f2.x, false); } } else f2.vy = 0; };
-  f.mf = 0; f.pre = 0; f.invul = 0; f.airInvOn = false; f.hidden = false; f.shadow = false; f.guardLagUntil = 0; f.kSupT = 0; f.animDX = 0; f.vy = Math.min(0, f.vy || 0); f.vx = 0; f.chainQ = null; f.followQ = null; f.koTail = f.knTail = null; if (f.fd && f.fd.mv === m0) { f.fd.rec = rec; }
+  f.mf = 0; f.pre = 0; f.invul = 0; f.airInvOn = false; f.hidden = false; f.shadow = false; f.guardLagUntil = 0; f.kSupT = 0; f.animDX = 0; f.vy = Math.min(0, f.vy || 0); f.vx = 0; f.chainQ = null; f.followQ = null; f.koTail = f.knTail = null; if (f.fd && f.fd.mv === m0) { const d = f.fd; d.mv = m; d.live = true; d.liveN = Math.max(1, d.liveN || 0); d.act = d.act0 = d.liveN; d.recN = 0; d.rec = rec; } /* (the training readout goes on with the real recovery) */
   if (kind !== 'block') { sfx('break'); } }
 /* off balance, down on one knee, a long breath, up again */
 const L3_P = { trip: { t: 30, hd: -12, a1u: 62, a1l: 34, a2u: -38, a2l: -12, l1u: 46, l1l: -8, l2u: -34, l2l: -62 }, knee: { t: 27, hd: -2, a1u: 38, a1l: 62, a2u: 6, a2l: 22, l1u: 92, l1l: -12, l2u: -30, l2l: -104 }, up: { t: 14, hd: 0, a1u: 22, a1l: 46, a2u: 4, a2l: 26, l1u: 34, l1l: -14, l2u: -22, l2l: -44 } };
