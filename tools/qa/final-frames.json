@@ -239,7 +239,7 @@
     "Rising Horn": ["dI", 17, -21, "j", 80, 30, ""],
     "Floor Leg Sweep": ["dJ", 10, -12, 1, 34, 10, "n"],
     "Floor Tail": ["dK", 14, -18, 1, 60, 14, "n"],
-    "Storm Knuckles": ["ffU", 18, -19, "j", 84, 28, ""],
+    "Storm Knuckles": ["ffU", 18, -19, "d", 84, 28, ""],
     "Thunder Dragon Cannon": ["ffI", 24, -9, 5, 112, 24, "S"],
     "Thunder Boot": ["ffJ", 14, -8, 3, 72, 16, "P"],
     "Skyfall Tail": ["ffK", 21, -23, "b", 80, 33, ""],

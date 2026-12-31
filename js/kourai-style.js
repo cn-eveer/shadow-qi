@@ -68,3 +68,5 @@ const koKeys = (R, base) => { if (R.keys) return R.keys.map(([f, p]) => [f, 'ko'
   if (f.state === 'land') return POSES.koland; if (f.state === 'dash') return POSES.kodash; if (f.state === 'bdash') return POSES.kobdash;
   if (f.state !== 'jump') return base.apply(this, arguments);
   const v = f.vy, h = (f.vx || 0) * f.facing, a = h > 1 ? 'f' : h < -1 ? 'b' : 'j', k = clamp(Math.abs(v) / 11, 0, 1), top = POSES['ko' + a + 'T']; return KND.lerp(top, v > 0 ? POSES['ko' + a + 'R'] : POSES.kojF, k * k * (3 - 2 * k)); }; }
+// Storm Knuckles (1.8.8): once a punch has landed he walks on with the next ones, so all three land from the edge of his reach too (at most 6 px a frame, never closer than 96 px)
+{ const base = runMove; runMove = function (f, o) { const r = base.apply(this, arguments), m = f && f.key === 'kourai' && f.state === 'attack' && f.move; if (m && m.id === 'koStorm' && f.hitConnected && f.mf <= m.startup + m.active) { const d = other(f), g = (d.x - f.x) * f.facing; if (g > 96) f.x = clamp(f.x + f.facing * Math.min(6, g - 96), WALL_L, WALL_R); } return r; }; }

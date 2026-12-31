@@ -22,7 +22,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Air Boot<span class="tg ovh">Mid</span><small>Mid. 12F · −6 guarded · +3 on hit. His own leg.</small></td><td class="cmd">J in the air</td></tr>
           <tr><td>Air Jaws<span class="tg ovh">Mid</span><small>Mid. 13F · −8 guarded · +4 on hit. The dragon. Reaches 190 px.</small></td><td class="cmd">I in the air</td></tr>
           <tr><td>Air Claw<span class="tg ovh">Mid</span><small>Mid. 14F · −10 guarded · +5 on hit. The dragon. The strongest jump attack he has.</small></td><td class="cmd">K in the air</td></tr>
-          <tr><td>Storm Knuckles<span class="tg arm">Armor</span><small>High (body). 19F · −19 guarded · launches · 28F recovery. His own fists. 3 hits. Armor while the blow is out: it absorbs one hit. Runs up to 138 px.</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>Storm Knuckles<span class="tg arm">Armor</span><small>High (body). 19F · −19 guarded · knockdown · 28F recovery. His own fists. 3 hits. No juggle. Armor while the blow is out: it absorbs one hit. Runs up to 138 px.</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>Thunder Boot<small>High (body). 15F · −8 guarded · +3 on hit (+5 counter) · 16F recovery. His own leg. Runs up to 74 px.</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>Thunder Dragon Cannon<small>High (body). 25F · −9 guarded · +5 on hit (+8 counter) · 24F recovery. The dragon. Reaches 340 px, as far as Dragon Leap.</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>Skyfall Tail<span class="tg ovh">Mid</span><small>Mid. 22F · −23 guarded · bounces them · 33F recovery. The dragon. Beats a crouching guard. Hits 96 to 246 px in front of him.</small></td><td class="cmd">→ → + K</td></tr>
@@ -77,7 +77,7 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>空中蹴り<span class="tg ovh">中段</span><small>中段。発生12F · ガード時−6 · ヒット時+3。自分の蹴り。</small></td><td class="cmd">空中 J</td></tr>
           <tr><td>空顎<span class="tg ovh">中段</span><small>中段。発生13F · ガード時−8 · ヒット時+4。竜の攻撃。約190px届く。</small></td><td class="cmd">空中 I</td></tr>
           <tr><td>空爪<span class="tg ovh">中段</span><small>中段。発生14F · ガード時−10 · ヒット時+5。竜の攻撃。空中の通常技でいちばん強い。</small></td><td class="cmd">空中 K</td></tr>
-          <tr><td>嵐拳三連<span class="tg arm">アーマー</span><small>上段（胴）。発生19F・ガード時−19・打ち上げ・硬直28F。自分の拳。3ヒット。攻撃が出ている間だけアーマー：1発耐える。最大約138px進む。</small></td><td class="cmd">→ → + U</td></tr>
+          <tr><td>嵐拳三連<span class="tg arm">アーマー</span><small>上段（胴）。発生19F・ガード時−19・ダウン・硬直28F。自分の拳。3ヒット。浮かない。攻撃が出ている間だけアーマー：1発耐える。最大約138px進む。</small></td><td class="cmd">→ → + U</td></tr>
           <tr><td>雷蹴り<small>上段（胴）。発生15F・ガード時−8・ヒット時+3・カウンター+5・硬直16F。自分の蹴り。最大約74px進む。</small></td><td class="cmd">→ → + J</td></tr>
           <tr><td>轟竜砲<small>上段（胴）。発生25F・ガード時−9・ヒット時+5・カウンター+8・硬直24F。竜の攻撃。約340px届く（飛竜跳と同じくらい）。</small></td><td class="cmd">→ → + I</td></tr>
           <tr><td>天墜尾<span class="tg ovh">中段</span><small>中段。発生22F・ガード時−23・バウンド・硬直33F。竜の攻撃。しゃがみガードを崩す。前方約96〜246pxに当たる。</small></td><td class="cmd">→ → + K</td></tr>
