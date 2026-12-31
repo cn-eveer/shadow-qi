@@ -7,10 +7,10 @@
    (5) sleep: Casey sings at someone who cannot get away in time. Everything goes by the level (cfLvl), nothing is faster than a person. DU2_ON = false switches it off. Loaded after cpu-full.js. */
 var DU2_ON = window.DU2_ON !== false;
 const DU2 = { // [command, near, far, first hit frame, weight]
-  kourai: { miss: [['dI', 0, 172, 18, 5], ['dK', 0, 250, 15, 2], ['I', 0, 250, 13, 2], ['ffK', 90, 285, 22, 3], ['bbI', 235, 385, 25, 3], ['ffI', 200, 345, 25, 3]],
-    poke: [['I', 150, 250, 13, 3], ['dK', 150, 248, 15, 3], ['K', 175, 212, 15, 2], ['ffI', 250, 340, 25, 2], ['bbI', 280, 380, 25, 1.2], ['J', 0, 130, 9, 1.5], ['U', 0, 140, 9, 1]],
-    rise: [['dK', 60, 240, 15, 3], ['K', 60, 210, 15, 3], ['J', 0, 125, 9, 1]],
-    awake: [['K', 0, 165, 15, 4], ['I', 0, 150, 13, 2], ['dK', 100, 240, 15, 1], ['J', 0, 125, 9, 1]] },
+  kourai: { miss: [['dI', 0, 172, 20, 5], ['dK', 0, 250, 17, 2], ['I', 0, 250, 15, 2], ['ffK', 90, 285, 24, 3], ['bbI', 235, 385, 27, 3], ['ffI', 200, 345, 27, 3]],
+    poke: [['I', 150, 250, 15, 3], ['dK', 150, 248, 17, 3], ['K', 175, 212, 17, 2], ['ffI', 250, 340, 27, 2], ['bbI', 280, 380, 27, 1.2], ['J', 0, 130, 11, 1.5], ['U', 0, 140, 11, 1]],
+    rise: [['dK', 60, 240, 17, 3], ['K', 60, 210, 17, 3], ['J', 0, 125, 11, 1]],
+    awake: [['K', 0, 165, 17, 4], ['I', 0, 150, 15, 2], ['dK', 100, 240, 17, 1], ['J', 0, 125, 11, 1]] },
   kanade: { miss: [['dI', 0, 132, 17, 5], ['J', 0, 172, 9, 2], ['I', 0, 290, 13, 2.5], ['dK', 0, 210, 15, 2], ['bbU', 80, 280, 27, 3], ['ffU', 200, 390, 16, 2]],
     poke: [['I', 170, 290, 13, 3], ['dK', 130, 205, 15, 2], ['J', 90, 172, 9, 2.5], ['ffU', 210, 385, 16, 3], ['bbI', 235, 330, 29, 1.5], ['bbU', 150, 270, 27, 0.8], ['K', 170, 205, 13, 1]],
     rise: [['dK', 60, 205, 15, 3], ['ffI', 60, 170, 21, 1.5], ['J', 0, 165, 9, 1.5]],
@@ -26,13 +26,13 @@ function du2Pick(c, T, d, ok) { const L = T.filter(r => d >= r[1] && d <= r[2] &
 // the gathering of the power-up takes over a second: only when they have just hit the floor out of reach, or are far away
 const du2Safe = (f, o, d) => (o.state === 'down' && o.st < 8 && d > 170) || (d > 400 && ['stand', 'walk', 'crouch'].includes(o.state));
 // what an opponent who can act beats on sight up close: the start-up is replaced by a quick low (lows also win against most blows that come out at the same time), or he guards
-const DU2_CLOSE = { kourai: [['J', 0, 130, 9, 3], ['U', 0, 145, 9, 1], ['dU', 0, 120, 9, 1]], kanade: [['J', 0, 172, 9, 4], ['dJ', 0, 150, 9, 2], ['U', 0, 140, 9, 1]], alchemist: [['U', 0, 175, 9, 3], ['dJ', 0, 140, 10, 3]] };
+const DU2_CLOSE = { kourai: [['J', 0, 130, 11, 3], ['U', 0, 145, 11, 1], ['dU', 0, 120, 11, 1]], kanade: [['J', 0, 172, 9, 4], ['dJ', 0, 150, 9, 2], ['U', 0, 140, 9, 1]], alchemist: [['U', 0, 175, 9, 3], ['dJ', 0, 140, 10, 3]] };
 const du2Lv1 = f => typeof LV1_PICK !== 'undefined' && !!LV1_PICK[f.key]; // (Leo's O is an attack now: js/lv1/game.js decides when)
 function du2Calm(c, f, o, out) {
   const d = Math.abs(o.x - f.x), lv = cfLvl(); if (out.sup) { if (!out.ff && !out.bb && !out.down && !f.kAwake && !du2Lv1(f) && !du2Safe(f, o, d) && Math.random() < 0.4 + 0.6 * lv) return { ...out, sup: false, btn: null }; return out; }
   if (out.grab || !['stand', 'walk', 'crouch', 'guard', 'dash', 'attack', 'getup'].includes(o.state) || (o.state === 'attack' && cfOpen(o)) || o.y > 4) return out;
   const id = cfIdOf(out), r = (CPU_MV[f.key] || {})[id]; if (!r || r[2] < 13 || d > (r[2] >= 20 ? 270 : 190) || r[4].includes('x') || (CF_PARRY[f.key] || []).includes(id) || Math.random() > 0.15 + 0.8 * lv) return out;
-  c.chainSeq = null; return du2Pick(c, DU2_CLOSE[f.key], d, () => true) || (d > 150 && du2Pick(c, DU2[f.key].poke, d, r => r[3] < 17)) || { ...out, btn: null, ff: false, bb: false, down: false }; }
+  c.chainSeq = null; return du2Pick(c, DU2_CLOSE[f.key], d, () => true) || (d > 150 && du2Pick(c, DU2[f.key].poke, d, r => r[3] < (f.key === 'kourai' ? 20 : 17))) || { ...out, btn: null, ff: false, bb: false, down: false }; }
 function du2(c, f, frame, o) {
   const T = DU2[f.key], lv = cfLvl(), d = Math.abs(o.x - f.x), mv = o.state === 'attack' && o.move, on = f.kAwake > 0;
   if (c.du2W != null && frame < c.du2W && !mv) { if (['down', 'getup'].includes(o.state)) return null; } // (nothing planned)
