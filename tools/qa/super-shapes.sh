@@ -8,6 +8,7 @@ D={}
 for f in sorted(glob.glob(sys.argv[1]+'/*.txt')):
     for l in open(f):
         i,g,c,s=json.loads(l);D.setdefault(i,{})[g]=[c,s]
+for i in ('taLv2Air_devil', 'mlLv2'): D.pop(i, None) # (kept by hand: the claw closes from both sides round an empty middle, Miles's lane of light only shows on a hit; without a row the plain form's shape is used)
 import re
 R={re.match(r'  (\w+): ',l).group(1):l.rstrip().rstrip(',') for l in open(sys.argv[2]) if re.match(r'  \w+: ',l)}
 R.update({i:'  %s: { %s }'%(i,', '.join('%d: [%d, %s]'%(g,v[0],json.dumps(v[1])) for g,v in sorted(d.items()))) for i,d in D.items()})

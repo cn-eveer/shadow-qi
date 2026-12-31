@@ -122,8 +122,9 @@ S.sup({ mlLv3Air: laps(A3, i => ({ d: 0.2, up: 0, sky: 1 }), {
 const OUT3 = [[0, DEEP], [6, k(27, 32, -18, [28, 4], [12, 4], [58, 42], [52, 36])], [15, k(38, 30, -16, [38, 4], [6, 6], [46, 60], [22, 50])], [24, k(62, 10, -4, [34, 4], [-12, 12], [26, 74], [-18, 70])], [32, k(68, 12, 0, [22, 4], [-14, 4], [24, 54], [-22, 68])], [37, k(68, 13, 0, [22, 4], [-14, 4], [16, 40], [-22, 68])], [42, k(68, 12, 0, [22, 4], [-14, 4], [25, 54], [-22, 68])], [47, k(68, 13, 0, [22, 4], [-14, 4], [16, 40], [-22, 68])], [56, HIPS], [66, IDLE]];
 
 /* the last blow of both Lv3s: he is DRAWN a little further back (the game has them chest to chest), so that both are seen whole while time stands still */
-const APART = { mlLv3: 92, mlLv3Air: 112 }, back = f => { const m = f && f.key === 'miles' && f.state === 'attack' && f.move, g = m && APART[m.id], H = g && m.kHits; if (!H || !H.length || game.superFlash) return 0; const c = H[H.length - 1].su - 1, o = other(f), d = (o.x - f.x) * f.facing; if (d < -6 || d > g) return 0;
+const APART = { mlLv3: 92, mlLv3Air: 101 }, back = f => { const m = f && f.key === 'miles' && f.state === 'attack' && f.move, g = m && APART[m.id], H = g && m.kHits; if (!H || !H.length || game.superFlash) return 0; const c = H[H.length - 1].su - 1, o = other(f), d = (o.x - f.x) * f.facing; if (d < -6 || d > g) return 0;
   return -(g - d) * (m.id === 'mlLv3' ? ss((f.mf - c + 8) / 7) : ss((f.mf - c + 2) / 2)) * (1 - ss((f.mf - c - 1) / 5) * (m.id === 'mlLv3' ? 0 : 1)); };
+LOOK.miles.back = back; /* (the light goes with him: js/looks/miles.js) */
 { const b = drawFighter; drawFighter = function (f) { const d = back(f); if (!d) return b.apply(this, arguments); const k0 = f.animDX; f.animDX = (k0 || 0) + d * f.facing; try { return b.apply(this, arguments); } finally { f.animDX = k0; } }; }
 { const b = drawShadow; drawShadow = function (x, y, s) { for (const f of fighters) if (f.key === 'miles' && x === f.x) { x += back(f) * f.facing; break; } return b.call(this, x, y, s); }; }
 

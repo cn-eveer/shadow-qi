@@ -26,6 +26,7 @@ let EC = null; const echo = (f, h, col, al) => { if (al <= .03 || !h) return; co
   ctx.save(); ctx.scale(f.facing, -1); ctx.translate(-(f.x + (f.animDX || 0)), -GROUND); ctx.globalAlpha *= al; ctx.drawImage(EC, h.x - W / 2, GROUND - h.y - (H - 40)); ctx.restore(); };
 const echoes = (e, al = 1) => { const f = e.f, T = f.mlkH || []; if (T.length < 3) return; const now = T[T.length - 1]; let last = now, n = 0;
   for (let i = T.length - 3; i >= 0 && n < 2; i -= 2) { const h = T[i]; if (e.fr - h.fr > 12) break; if (Math.abs(h.x - last.x) + Math.abs(h.y - last.y) < 46) continue; echo(f, h, n ? P.halo : P.mid, al * (n ? .26 : .45)); last = h; n++; } };
+const off = e => LOOK.miles.back ? LOOK.miles.back(e.f) : 0; /* how far back he is drawn (js/looks/show/miles.js) */
 const lx = (f, wx) => (wx - f.x - (f.animDX || 0)) * f.facing;
 const SUP = /^mlLv[23]/;
 
@@ -123,9 +124,9 @@ function starMap(e, H, mf) { const n = H.length, C = i => H[i].su - 1, cL = C(n 
   for (let i = 0; i < N; i++) { const q = pt(i); if (i) { const p = pt(i - 1); ln(p[0], p[1], q[0], q[1], 1.3, al * .7, P, .5); } const r = (i % 3 ? 4 : 6) * (1 + fl); if (!(mf >= cL && mf < cL + 5)) LT.orbL(q[0], q[1], r * 1.7, P.halo, al * .8); else continue; ctx.save(); ctx.globalAlpha *= al; LT.star4(q[0], q[1], r, 0, i % 4 === 3 ? HOT : P.core, .13); ctx.restore(); }
   if (N === STARS.length) { const a = pt(N - 1), b = pt(3); ln(a[0], a[1], b[0], b[1], 2, al * .5); } }
 /* the tape: one thin white ribbon over his chest, both ends streaming back; low lines on the floor under it */
-function tape(e, a, al) { const s = e.J.sh, x = s[0] + 9, y = s[1] - 20, q = 1 - ss((a - 5) / 7), t = e.fr * .22; if (q <= .02) return; ctx.save(); ctx.globalAlpha *= al * q; for (const [d, L] of [[1, 150], [-1, 118]]) { const P0 = []; for (let i = 0; i <= 12; i++) { const u = i / 12; P0.push([x - L * u, y + d * (4 + 30 * u * u) + Math.sin(u * 6 - t + d) * 6 * u]); } LK.stroke(P0, u => 2.6 * (1 - u * .5), [[1, '#ffffff']]); } LK.stroke([[x, y + 6], [x + 2, y], [x, y - 6]], u => 3.4, [[1, '#ffffff']]); ctx.restore(); }
+function tape(e, a, al) { const s = e.J.sh, x = s[0] + 9 + off(e), y = s[1] - 20, q = 1 - ss((a - 5) / 7), t = e.fr * .22; if (q <= .02) return; ctx.save(); ctx.globalAlpha *= al * q; for (const [d, L] of [[1, 150], [-1, 118]]) { const P0 = []; for (let i = 0; i <= 12; i++) { const u = i / 12; P0.push([x - L * u, y + d * (4 + 30 * u * u) + Math.sin(u * 6 - t + d) * 6 * u]); } LK.stroke(P0, u => 2.6 * (1 - u * .5), [[1, '#ffffff']]); } LK.stroke([[x, y + 6], [x + 2, y], [x, y - 6]], u => 3.4, [[1, '#ffffff']]); ctx.restore(); }
 function lv3Fx(e, H, mf, back) { const f = e.f, n = H.length, C = i => H[i].su - 1, cL = C(n - 1), al = missed(e) ? .6 : 1, j = hitN(H, mf); if (mf < C(0) - 2) return; /* the last blow: the tape and nothing on the bodies */
-  if (back) { starMap(e, H, mf); if (j === n - 1 && mf < cL + 12) { const w = 1 - (mf - cL) / 12, X = lx(f, aim(e, j)); for (const [y, l, c] of [[5, 330, P], [13, 250, O], [58, 300, P], [112, 220, P]]) ln(-l, y, y < 20 ? X + 60 : -26, y, 3 * w, al * w, c, .85); } for (let i = 0; i <= j; i++) { const age = mf - C(i); if (age < 8 || age > 34) continue; const X = lx(f, aim(e, i)); ln(X - 190, 5 + (i % 3) * 8, X + 190, 5 + ((i + 1) % 3) * 8, 2.4, al * (1 - (age - 8) / 26) * .7, P, .5); } return; }
+  if (back) { starMap(e, H, mf); if (j === n - 1 && mf < cL + 12) { const w = 1 - (mf - cL) / 12, X = lx(f, aim(e, j)); for (const [y, l, c] of [[5, 330, P], [13, 250, O], [58, 300, P], [112, 220, P]]) ln(off(e) - l, y, y < 20 ? X + 60 : off(e) - 26, y, 3 * w, al * w, c, .85); } for (let i = 0; i <= j; i++) { const age = mf - C(i); if (age < 8 || age > 34) continue; const X = lx(f, aim(e, i)); ln(X - 190, 5 + (i % 3) * 8, X + 190, 5 + ((i + 1) % 3) * 8, 2.4, al * (1 - (age - 8) / 26) * .7, P, .5); } return; }
   if (j < 0) return; if (j === n - 1) { tape(e, mf - cL, al); return; } const age = mf - C(j), X = lx(f, aim(e, j)), vert = j >= n - 3, d = j % 2 ? -1 : 1;
   if (j === 0 && age < 16) { const k = clamp((age + 3) / 3, 0, 1), q = clamp((age - 4) / 12, 0, 1); ln(X - 200, 12, mix(X - 120, X + 80, k), 10, 19 * (1 - q), al * (1 - q), P, .88); ln(X - 170, 3, X + 30, 3, 8 * (1 - q), al * (1 - q), O, .8); }
   if (!vert) { if (age < 9) { const y0 = [10, 34, 6, 26][j % 4], y1 = [30, 8, 24, 6][j % 4]; ln(X - d * 205, y0, X + d * 205, y1, mix(14, 3, age / 8), al * (1 - age / 11), P, .7); ln(X - d * 120, 3, X + d * 40, 3, 5, al * (1 - age / 9), O, .75); } }
@@ -145,13 +146,13 @@ function track(e, H, mf, back) { const f = e.f, n = H.length, C = i => H[i].su -
   const x0 = lx(f, WALL_L + 24), x1 = lx(f, WALL_R - 24), L = Math.min(x0, x1), R = e.sr && e.sr.far ? Math.max(Math.min(x0, x1) + 60, e.sr.px + 60) : Math.max(x0, x1), g = eo((mf - C(0) + 3) / 6), brk = clamp((mf - cL - 6) / 14, 0, 1), here = lx(f, f.x), mid = clamp(here, L, R), a = mix(mid, L, g), b = mix(mid, R, g), yN = 112, yF = 146, fade = 1 - brk;
   const rail = (y, w, o) => { if (brk <= 0) return ln(a, y, b, y, w, o, P, .5); for (let k = 0; k < 7; k++) { const u = mix(a, b, (k + brk * .3) / 7), v = mix(a, b, (k + 1 - brk * .5) / 7), dy = (k % 2 ? 1 : -1) * brk * 16; ln(u, y + dy, v, y + dy * .4, w * fade, o * fade, P, .5); } };
   const end = j === n - 1, low = end ? .3 : 1 - .5 * ss((mf - cL + 20) / 12);
-  if (back) { if (end && mf < cL + 9) { const w = 1 - (mf - cL) / 9, q = e.J.head, s = Math.sin(.5), c = Math.cos(.5); for (const [o, l] of [[0, 300], [14, 200], [-14, 230]]) ln(q[0] - c * l - 10, q[1] + s * l + o, q[0] - 14, q[1] + o * .5, o ? 2.4 : 5, al * w, o ? O : P, .95); } /* (the line of his body, drawn on behind him) */
+  if (back) { if (end && mf < cL + 9) { const w = 1 - (mf - cL) / 9, q = e.J.head, s = Math.sin(.5), c = Math.cos(.5); for (const [o, l] of [[0, 300], [14, 200], [-14, 230]]) ln(q[0] + off(e) - c * l - 40, q[1] + s * (l + 34) + o, q[0] + off(e) - 34, q[1] + s * 34 + o * .5, o ? 2.4 : 5, al * w, o ? O : P, .95); } /* (the line of his body, drawn on behind him) */
     ctx.globalAlpha *= low; rail(yF, 2.6, al * .55); ctx.save(); ctx.globalAlpha *= al * .6 * fade; for (const [X, s] of [[a, -1], [b, 1]]) { if (g < 1) continue; const q = []; for (let i = 0; i <= 14; i++) { const t = -90 + i / 14 * 180; q.push([X + s * Math.cos(t * RAD) * 34, (yN + yF) / 2 + Math.sin(t * RAD) * (yF - yN) / 2]); } LK.stroke(q, u => 1.6, [[1, P.mid]]); }
       for (let k = 0; k < 9; k++) { const x = mix(a, b, (k + .5) / 9); ln(x, yN, x + 12, yF, 1.8, .7, P, .5); } ctx.restore(); rail(yN, 3.4, al * .85); return; }
   // the lap: a long bright run of line behind him on the near rail
   const d = (f.kDir || f.facing) * f.facing || 1, age = j >= 0 ? mf - C(j) : 99;
   if (mf < cL) { ctx.globalAlpha *= .6 + .4 * low; ln(here - d * 210, yN, here + d * 26, yN, 11 * fade, al, P, .9); ln(here - d * 130, yN - 9, here - d * 6, yN - 9, 3.6, al, O, .85); }
-  if (end) { if (!missed(e) && e.hit > 0 && age < 9) { const p = e.J.f1; for (let i = -1; i <= 1; i++) sliver(p[0] + 6, p[1], -.5 + i * .95, 40 * (1 - age / 9), 5 * (1 - age / 9), i ? P.mid : P.core); } return; }
+  if (end) { if (!missed(e) && e.hit > 0 && age < 9) { const p = e.J.f1; for (let i = -1; i <= 1; i++) sliver(p[0] + off(e) + 6, p[1], -.5 + i * .95, 40 * (1 - age / 9), 5 * (1 - age / 9), i ? P.mid : P.core); } return; }
   if (age < 8 && j >= 0) { const X = lx(f, aim(e, j)), W = (j === n - 1 ? 24 : 12) * (guarded(e) ? .7 : 1); ln(X - 175, yN + 4, X + 175, yN + 4, mix(W, 2, age / 8), al * (1 - age / 10), P, .5); }
   if (j >= 0 && !missed(e) && e.hit > 0) cut(lx(f, aim(e, j)) - (guarded(e) ? 16 : 0), FACE, (j === n - 1 ? 62 : 32) * (guarded(e) ? .6 : 1), [72, -64, 30][j % 3], e.hit - 1, j === n - 1 ? O : P); }
 const SFX = { mlLv2: lv2Fx, mlLv3: lv3Fx, mlLv2Air: lv2AirFx, mlLv3Air: track };
@@ -176,7 +177,7 @@ function bg(e) { const f = e.f, m = e.mv;
   else if (e.state === 'dash' || e.state === 'bdash') echoes(e, .8); }
 function fx(e) { const f = e.f, m = e.mv, st = e.state, fr = e.fr, J = e.J;
   if (f.y > 0) f.mlkAir = fr; else if (f.mlkAir === fr - 1 && ['stand', 'jump', 'attack', 'walk', 'land'].includes(st)) f.mlkLand = fr;
-  LT.floor(0, 34, P, fr - (f.mlkLand || -99), 5);
+  if (!off(e)) LT.floor(0, 34, P, fr - (f.mlkLand || -99), 5);
   if (st === 'dash' || st === 'bdash') { const d = st === 'dash' ? 1 : -1, k = clamp((e.st + 2) / 4, 0, 1); ln(-d * 120, 34, -d * 16, 40, 3.4 * k, .9, P, .85); ln(-d * 96, 82, -d * 24, 80, 2.4 * k, .8, P, .85); ln(-d * 80, 4, 0, 4, 4.5 * k, 1, O, .9); }
   if (st === 'jump' && e.st < 9 && f.vy > 0) { ln(-4, 0, J.hip[0] - 6, Math.max(8, J.hip[1] - 20), 5 * (1 - e.st / 9), 1 - e.st / 9, P, .85); }
   if (st === 'blockstun' && e.st < 7) { const k = 1 - e.st / 7, x = Math.max(J.h1[0], J.head[0] + 14) + 12, y = J.h1[1] - 8; ln(x + 8, y - 36, x - 4, y + 34, 7 * k, k, P, .5); ln(x + 1, y - 22, x - 6, y + 22, 3 * k, k, O, .5); }

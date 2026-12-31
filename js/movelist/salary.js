@@ -93,12 +93,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Dogeza Uppercut<span class="tg aa">Anti-air</span><small>High (body). 15F up close · −18 guarded · launches.</small></td><td class="cmd">← → + K</td></tr>
           <tr><td>Claw Plunge<small>Mid. Knockdown.</small></td><td class="cmd">→ → + I in the air</td></tr>
           <tr><td>Hellfire Dive<small>Mid. Bounces them.</small></td><td class="cmd">← ← + K in the air</td></tr>
-          <tr class="super"><td>Lv1: Fine Print (1 bar)<span class="tg jmp">Jump over</span><small>About 150 damage in all (with the burn); the last blow always launches. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">Punch + Kick</td></tr>
-          <tr class="super"><td>Lv1: Sign Here (1 bar)<span class="tg jmp">Jump over</span><small>About 150 damage in all (with the burn); the last blow always launches. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">Punch + Kick in the air</td></tr>
-          <tr class="super"><td>Lv2: Clause Storm (2 bars)<span class="tg dck">Crouch</span><small>About 345 damage in all (with the burn); knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
-          <tr class="super"><td>Lv3: Overtime Pit (3 bars)<span class="tg jmp">Jump over</span><small>About 475 damage in all (with the burn); knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
-          <tr class="super"><td>Lv2: Garnishment (2 bars)<span class="tg stp">Leave the mark</span><small>About 345 damage in all (with the burn); knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
-          <tr class="super"><td>Lv3: Red-Eye Repossession (3 bars)<span class="tg dck">Crouch</span><small>About 475 damage in all (with the burn); knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
+          <tr class="super"><td>Lv1: Fine Print (1 bar)<span class="tg jmp">Jump over</span><small>About 140 damage in all (with the burn); the last blow always launches. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">Punch + Kick</td></tr>
+          <tr class="super"><td>Lv1: Sign Here (1 bar)<span class="tg jmp">Jump over</span><small>About 140 damage in all (with the burn); the last blow always launches. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">Punch + Kick in the air</td></tr>
+          <tr class="super"><td>Lv2: Clause Storm (2 bars)<span class="tg dck">Crouch</span><small>About 335 damage in all (with the burn); knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">← ← + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv3: Overtime Pit (3 bars)<span class="tg jmp">Jump over</span><small>About 470 damage in all (with the burn); knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">→ → + Punch + Kick</td></tr>
+          <tr class="super"><td>Lv2: Garnishment (2 bars)<span class="tg stp">Leave the mark</span><small>About 335 damage in all (with the burn); knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">← ← + Punch + Kick in the air</td></tr>
+          <tr class="super"><td>Lv3: Red-Eye Repossession (3 bars)<span class="tg dck">Crouch</span><small>About 470 damage in all (with the burn); knocks them down. Invincible until it strikes, very open when guarded.</small></td><td class="cmd">→ → + Punch + Kick in the air</td></tr>
         </tbody>
       </table></div>
       <h3>Strings</h3>
@@ -215,12 +215,12 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>土下座アッパー<span class="tg aa">対空</span><small>上段（胴）。近くで15F・ガード−18・ヒット：打ち上げ。</small></td><td class="cmd">← → + K</td></tr>
           <tr><td>爪の急降下<small>中段。ダウン。</small></td><td class="cmd">空中で → → + I</td></tr>
           <tr><td>地獄の飛び込み<small>中段。バウンド。</small></td><td class="cmd">空中で ← ← + K</td></tr>
-          <tr class="super"><td>Lv1：小さな文字の契約（1ゲージ）<span class="tg jmp">跳び越す</span><small>合計約150（炎のダメージ込み）。最後の一撃で必ず打ち上げ。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">パンチ + キック</td></tr>
-          <tr class="super"><td>Lv1：署名の牙（1ゲージ）<span class="tg jmp">跳び越す</span><small>合計約150（炎のダメージ込み）。最後の一撃で必ず打ち上げ。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">空中で パンチ + キック</td></tr>
-          <tr class="super"><td>Lv2：違約の嵐（2ゲージ）<span class="tg dck">しゃがむ</span><small>合計約345（炎のダメージ込み）。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
-          <tr class="super"><td>Lv3：残業地獄（3ゲージ）<span class="tg jmp">跳び越す</span><small>合計約475（炎のダメージ込み）。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
-          <tr class="super"><td>Lv2：差し押さえの爪（2ゲージ）<span class="tg stp">印から出る</span><small>合計約345（炎のダメージ込み）。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">空中で ← ← + パンチ + キック</td></tr>
-          <tr class="super"><td>Lv3：真夜中の取り立て（3ゲージ）<span class="tg dck">しゃがむ</span><small>合計約475（炎のダメージ込み）。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">空中で → → + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv1：小さな文字の契約（1ゲージ）<span class="tg jmp">跳び越す</span><small>合計約140（炎のダメージ込み）。最後の一撃で必ず打ち上げ。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">パンチ + キック</td></tr>
+          <tr class="super"><td>Lv1：署名の牙（1ゲージ）<span class="tg jmp">跳び越す</span><small>合計約140（炎のダメージ込み）。最後の一撃で必ず打ち上げ。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">空中で パンチ + キック</td></tr>
+          <tr class="super"><td>Lv2：違約の嵐（2ゲージ）<span class="tg dck">しゃがむ</span><small>合計約335（炎のダメージ込み）。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3：残業地獄（3ゲージ）<span class="tg jmp">跳び越す</span><small>合計約470（炎のダメージ込み）。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">→ → + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv2：差し押さえの爪（2ゲージ）<span class="tg stp">印から出る</span><small>合計約335（炎のダメージ込み）。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">空中で ← ← + パンチ + キック</td></tr>
+          <tr class="super"><td>Lv3：真夜中の取り立て（3ゲージ）<span class="tg dck">しゃがむ</span><small>合計約470（炎のダメージ込み）。ダウン。出し始めは無敵。ガードされると大きな隙。</small></td><td class="cmd">空中で → → + パンチ + キック</td></tr>
         </tbody>
       </table></div>
       <h3>連続技</h3>

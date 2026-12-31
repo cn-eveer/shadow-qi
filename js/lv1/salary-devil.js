@@ -38,7 +38,7 @@ const bake = (rows, o = {}) => { let R = { x: 0, h: 70, t: -10, c: 52, hd: 18, f
 return { C, smooth, cl, ramp, sin, cos, fade, F, L, S, soft, put, plate, cuts, bits, flame, chain, page, bake, D }; })();
 (() => {
 const { mix, clamp, eo, ss, rnd } = LK, { C, cl, ramp, sin, cos, fade, F, L, S, soft, put, plate, cuts, bits, flame, chain, bake } = TDV;
-const since = (e, h) => e.landed || (e.mv && e.mv.lvRes) ? e.t - h : -1, W_ = fn => e => { ctx.save(); ctx.translate(e.x0, 0); try { fn(e, e.t); } finally { ctx.restore(); } };
+const since = (e, h) => e.landed || (e.mv && e.mv.lvRes) ? e.t - h : -1, wear = e => { /* wings, tail, wrists and the tilt of the face as the keys say (js/looks/move/salary.js draws them) */ const X = window.TA_BODY && window.TA_BODY(e.f); if (!X || !e.mv || !e.mv.lv1) return; const p = lv1Pose(e.f), z = (v, d) => v == null ? d : v; X.v = { fa: z(p.fa, 4), w1: z(p.w1, 0), w2: z(p.w2, 0), tx: z(p.tx, -48), ty: z(p.ty, 30) + (e.y > 0 ? e.y : 0), wg: z(p.wg, .5) }; X.fr = game.frame; X.mode = 'devil'; }, W_ = fn => e => { wear(e); ctx.save(); ctx.translate(e.x0, 0); try { fn(e, e.t); } finally { ctx.restore(); } };
 /* ---------- red wax ---------- */
 const drops = (a, x, y, n, seed, o) => bits(a, x, y, n, seed, { cols: [C.wax, C.waxD, C.wax, C.waxL], s: 4.2, long: 1.5, g: .5, life: 20, v: 9, ...o });
 const splat = (a, x, y, R, ang, seed) => { if (a < 0 || a > 7) return; const g = eo((a + 1.5) / 4), f = ramp(a, 3, 7); put(x, y, ang, () => { for (const [c, k] of [[C.waxD, 1], [C.wax, .82]]) { const P = []; for (let i = 0; i < 18; i++) { const an = i / 18 * 6.2832, l = R * k * (i % 2 ? .5 : .9 + rnd(seed + i) * .55) * g * (1 - f * .55); P.push([Math.cos(an) * l * .62, Math.sin(an) * l]); } soft(P, c); } }); };
