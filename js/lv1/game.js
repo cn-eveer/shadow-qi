@@ -23,3 +23,5 @@ lv1Ja(); for (const k of Object.keys(LV1_PICK)) { const C = LV1[k][LV1_PICK[k]];
   if (sure && (this.cfGoal === 1 || f.meter < 200 || f.key === 'kourai')) { this.l1S = o.serial + o.state; if (Math.random() < 0.55 * cfLvl()) { this.chainSeq = null; return cfOut('O'); } }
   else if (this.cfGoal === 1 && D > 110 && ['walk', 'stand', 'attack'].includes(o.state) && Math.random() < (f.key === 'kourai' ? 0.03 : 0.006)) /* (Leo's own plan leaves him few free moments) */ return cfOut('O');
   return out; }; }
+/* Its launch is free (1.8.8, owner: 'should enable juggle up, it should not count to 2 bounce and 2 juggle'): it always lifts, also after two lifts and two bounces, and uses up neither. */
+{ const base = registerRise; registerRise = function (d, kind) { if (d && d.lvFree) { d.liftT = globalT; d.kAllowUp = true; d.kRose = false; return false; } return base.apply(this, arguments); }; }
