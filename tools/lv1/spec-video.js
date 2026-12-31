@@ -1,7 +1,7 @@
 // All ground specials of the given fighters as numbered pictures with a caption: node tools/lv1/spec-video.js OUTDIR key[,key] [gap]   then ffmpeg -r 60 -i OUTDIR/key/%05d.jpg ...
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), root = path.join(__dirname, '../..');
 (async () => { const [out, keys, gap = '160'] = process.argv.slice(2), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 720 } }); p.on('pageerror', e => console.log('ERR', e.message.slice(0, 200)));
-  await p.goto('file://' + root + '/index.html'); await p.waitForTimeout(900); await p.evaluate(() => { try { skipOpening(); } catch (e) {} window.requestAnimationFrame = () => 0; drawHUD = () => {}; trainingUpkeep = () => {}; });
+  await p.goto('file://' + root + '/index.html'); await p.waitForTimeout(900); if (process.env.CAND) { const [k, L] = process.env.CAND.split(':'); await p.evaluate(L => { window.CAND_PICK = L; }, L); await p.addScriptTag({ path: require('path').join(__dirname, 'cand', k + '.js') }); } await p.evaluate(() => { try { skipOpening(); } catch (e) {} window.requestAnimationFrame = () => 0; drawHUD = () => {}; trainingUpkeep = () => {}; });
   const FAR = { psychic: { ffI: 300, bbK: 300, dI: 300 } };
   for (const key of keys.split(',')) { const dir = path.join(out, key); fs.mkdirSync(dir, { recursive: true }); let k = 0;
     for (const c of ['ffU', 'ffI', 'ffJ', 'ffK', 'bbU', 'bbI', 'bbJ', 'bbK', 'dI']) { const g = (FAR[key] || {})[c] || +gap;

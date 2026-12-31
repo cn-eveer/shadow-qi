@@ -50,8 +50,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>Fist and Elbow<small>Straight Fist › Heavy Elbow. High (head). 2 hits. 9F · −8 guarded · +3 on hit.</small></td><td class="cmd">U, U</td></tr>
           <tr><td>Fists into Jaws<small>Straight Fist › Heavy Elbow › Closing Jaws. High (head). 3 hits. 9F · −16 guarded · launches.</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>Shin and Knee<small>Shin Cutter › Step Knee. Low. 2 hits. 9F · −10 guarded · +3 on hit.</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>Kicks into Claw<small>Shin Cutter › Step Knee › Crushing Claw. Low. 3 hits. 9F · −16 guarded · bounces them.</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>Jaws and Claw<small>Dragon Jaws › Jaws and Claw. High (body). 2 hits. 13F · −16 guarded · knockdown.</small></td><td class="cmd">I, K</td></tr>
+          <tr><td>Kicks into Fang<small>Shin Cutter › Step Knee › Crushing Fang. Low. 3 hits. 9F · −16 guarded · bounces them.</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>Double Jaws<small>Dragon Jaws › Second Bite. High (body). 2 hits. 13F · −16 guarded · knockdown.</small></td><td class="cmd">I, K</td></tr>
           <tr><td>Thunder Procession (10 hits)<small>Starts when Straight Fist hits or is guarded. Press the buttons in this order, each one as the move before it ends. The first four also come out on guard (−10, −16 after the fourth); from the fifth on, the blow before it must have hit.</small></td><td class="cmd">U, J, U, I, K, → → + J, U, I, K, K</td></tr>
         </tbody>
       </table></div>
@@ -105,8 +105,8 @@ document.getElementById('info').insertAdjacentHTML('beforeend', `
           <tr><td>拳と肘<small>正拳 › 肘打ち。上段（頭）。2ヒット。発生9F · ガード時−8 · ヒット時+3。</small></td><td class="cmd">U, U</td></tr>
           <tr><td>拳から竜の顎<small>正拳 › 肘打ち › 閉顎。上段（頭）。3ヒット。発生9F · ガード時−16 · 打ち上げ。</small></td><td class="cmd">U, U, I</td></tr>
           <tr><td>脛から膝<small>脛蹴り › 膝蹴り。下段。2ヒット。発生9F · ガード時−10 · ヒット時+3。</small></td><td class="cmd">J, J</td></tr>
-          <tr><td>蹴りから竜の爪<small>脛蹴り › 膝蹴り › 砕爪。下段。3ヒット。発生9F · ガード時−16 · バウンド。</small></td><td class="cmd">J, J, K</td></tr>
-          <tr><td>竜の顎と爪<small>竜顎 › 顎爪。上段（胴）。2ヒット。発生13F · ガード時−16 · ダウン。</small></td><td class="cmd">I, K</td></tr>
+          <tr><td>蹴りから竜の牙<small>脛蹴り › 膝蹴り › 砕牙。下段。3ヒット。発生9F · ガード時−16 · バウンド。</small></td><td class="cmd">J, J, K</td></tr>
+          <tr><td>竜の二度噛み<small>竜顎 › 重ね牙。上段（胴）。2ヒット。発生13F · ガード時−16 · ダウン。</small></td><td class="cmd">I, K</td></tr>
           <tr><td>雷竜行進（10ヒット）<small>正拳がヒットかガードされると始まる。前の技が終わる直前に、順番どおりに押す。4つ目まではガードされても出せる（ガード時−10、4つ目は−16）。5つ目からは、前の一撃がヒットしたときだけ。</small></td><td class="cmd">U, J, U, I, K, → → + J, U, I, K, K</td></tr>
         </tbody>
       </table></div>
