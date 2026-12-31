@@ -24,10 +24,8 @@ const MOVE_REN = {
     // 1.8.8, owner: no animals for Mei
     ['Triple Dragon Thrust', 'Triple Cloud Thrust', '三連雲突き', { en: ['Triple Thrust'] }], ['Lv3 Super: Cloud Dragon Barrage', 'Lv3 Golden Cloud Barrage', '金雲乱舞', { en: ['Cloud Dragon Barrage', 'Dragon Barrage'], fe: 'A river of golden cloud runs at you and breaks upward', fj: '金の雲が川になって押し寄せ、空へ跳ね上げる' }],
     ['Rising Dragon', 'Rising Cloud', '昇り雲'], ['Dragon Thrust 1', 'Cloud Thrust 1', '雲突き1'], ['Dragon Thrust 2', 'Cloud Thrust 2', '雲突き2'], ['Dragon Thrust 3', 'Cloud Thrust 3', '雲突き3'], ['Dragon Thrust 4', 'Cloud Thrust 4', '雲突き4'], ['Dragon Thrust 5', 'Cloud Thrust 5', '雲突き5'], ['Dragon Thrust 6', 'Cloud Thrust 6', '雲突き6'] ],
-  kourai: [ // 1.8.8, owner: only the heads of the dragon (no claws, no tails, no single horn)
-    ['Falling Claw', 'Falling Fang', '落牙', { fe: 'A dragon head drops out of a ring overhead and bites', fj: '頭上の輪から竜の頭が落ちてきて噛みつく' }], ['Rising Horn', 'Rising Jaws', '昇顎', { fe: 'The floor opens and a dragon head shoots up, jaws first', fj: '床が割れて、竜の頭が真上へ突き上がる' }],
-    ['Floor Tail', 'Floor Jaws', '地顎', { fe: 'A dragon head slides along the floor and bites the feet', fj: '竜の頭が床を滑り、足に噛みつく' }], ['Crushing Claw', 'Crushing Fang', '砕牙'], ['Jaws and Claw', 'Second Bite', '重ね牙'],
-    ['Skyfall Tail', 'Skyfall Jaws', '天墜顎', { fe: 'A long neck swings a great dragon head down out of the sky ring', fj: '空の輪から長い首が伸び、大きな竜の頭が振り下ろされる' }], ['Air Claw', 'Air Fang', '空牙', { fe: 'A dragon head drops from a ring above the opponent', fj: '相手の上の輪から竜の頭が落ちてくる' }], ['Dragon Tail', 'Dragon Bite', '竜の一噛み'] ],
+  kourai: [ // 1.8.8, owner: a head comes down instead of the tail
+    ['Skyfall Tail', 'Skyfall Jaws', '天墜顎', { fe: 'The dragon leans down out of a ring in the sky and slams its head on the floor', fj: '空の魔法陣から竜が身を乗り出し、頭を床へ叩きつける' }] ],
   psychic: [ ['Gravity Well', 'Crystal Burst', '水晶の炸裂', { fe: 'A crystal circle bursts open on someone, from over there', fj: '離れた相手の上で、水晶の陣がぱーんと弾ける' }], ['Prism Barrage', 'Prism Barrage', 'プリズムバラージ', { en: ['Prism Rain'], ja: ['虹の雨'] }] ],
   paladin: [ ['Bulwark Parry', 'Shield Parry', '盾受け', { cmd: '← ← + U' }] ],
   kappa: [ ['Shell Sweep', 'Crawling Swipe', '這い爪払い', { fe: 'On all fours, one wet claw mops the floor. Your feet count as dirt', fj: '四つんばいで、濡れた爪が床をさっとひと拭き' }], ['Shell Gate', 'Shell Ram', '甲羅体当たり', { ja: ['甲門'] }] ],
